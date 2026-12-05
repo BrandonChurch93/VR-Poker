@@ -39850,6 +39850,94 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:10 AM MT",
    "file": "out/work/sound/rest-cuts/D5.08a.take1/D5.08a.wav"
+  },
+  "608adcd561617472ced4386c5d0d812540e55e5bccd31cc4e940ef839ed7e7f7:small.en": {
+   "text": "Full house, of course he does",
+   "words": [
+    {
+     "w": "Full",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.703
+    },
+    {
+     "w": "house,",
+     "start": 0.56,
+     "end": 1.16,
+     "p": 0.582
+    },
+    {
+     "w": "of",
+     "start": 1.44,
+     "end": 2.14,
+     "p": 0.935
+    },
+    {
+     "w": "course",
+     "start": 2.14,
+     "end": 2.46,
+     "p": 0.998
+    },
+    {
+     "w": "he",
+     "start": 2.46,
+     "end": 2.72,
+     "p": 0.805
+    },
+    {
+     "w": "does",
+     "start": 2.72,
+     "end": 2.98,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:11 AM MT",
+   "file": "audio/voice/source/A8.11.take1.wav"
+  },
+  "096a7ff75be84b9b47f49b74ab2d935c44ba28ee95ce9405da2c6b6bc5dea3c9:small.en": {
+   "text": "Full house, of course he does",
+   "words": [
+    {
+     "w": "Full",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.663
+    },
+    {
+     "w": "house,",
+     "start": 0.5,
+     "end": 1.1,
+     "p": 0.46
+    },
+    {
+     "w": "of",
+     "start": 1.4,
+     "end": 2.1,
+     "p": 0.876
+    },
+    {
+     "w": "course",
+     "start": 2.1,
+     "end": 2.4,
+     "p": 0.997
+    },
+    {
+     "w": "he",
+     "start": 2.4,
+     "end": 2.66,
+     "p": 0.819
+    },
+    {
+     "w": "does",
+     "start": 2.66,
+     "end": 2.96,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:11 AM MT",
+   "file": "out/work/sound/rest-cuts/A8.11.take1/A8.11.wav"
   }
  },
  "rows": {
@@ -54823,6 +54911,54 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:10 AM MT"
+  },
+  "A8.11": {
+   "id": "A8.11",
+   "piece": "rest9",
+   "take": "A8.11.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Full house, of course he does.",
+   "cut": {
+    "file": "audio/voice/source/A8.11.take1.wav",
+    "start": 0.05,
+    "end": 3.28
+   },
+   "sha256": "096a7ff75be84b9b",
+   "first": {
+    "model": "small.en",
+    "heard": "Full house, of course he does",
+    "pass": true,
+    "want": [
+     "full",
+     "house",
+     "of",
+     "course",
+     "he",
+     "does"
+    ],
+    "got": [
+     "full",
+     "house",
+     "of",
+     "course",
+     "he",
+     "does"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:11 AM MT"
   }
  }
 }

@@ -1,0 +1,410 @@
+{
+ "id": "A8.11",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A8.11",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A8.11.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a call, then disgusted] Full house, [scoffs] of course he does.",
+ "scene": {
+  "file": "audio/voice/source/A8.11.take1.wav",
+  "start": 0.05,
+  "end": 3.28
+ },
+ "seconds": 3.23,
+ "words": {
+  "start": 0.27,
+  "end": 3.31
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.281,
+   "end": 0.281
+  },
+  {
+   "c": "F",
+   "start": 0.281,
+   "end": 0.401
+  },
+  {
+   "c": "u",
+   "start": 0.401,
+   "end": 0.421
+  },
+  {
+   "c": "l",
+   "start": 0.421,
+   "end": 0.502
+  },
+  {
+   "c": "l",
+   "start": 0.502,
+   "end": 0.522
+  },
+  {
+   "c": " ",
+   "start": 0.522,
+   "end": 0.682
+  },
+  {
+   "c": "h",
+   "start": 0.682,
+   "end": 0.863
+  },
+  {
+   "c": "o",
+   "start": 0.863,
+   "end": 0.883
+  },
+  {
+   "c": "u",
+   "start": 0.883,
+   "end": 0.983
+  },
+  {
+   "c": "s",
+   "start": 0.983,
+   "end": 1.003
+  },
+  {
+   "c": "e",
+   "start": 1.003,
+   "end": 1.043
+  },
+  {
+   "c": ",",
+   "start": 1.043,
+   "end": 1.043
+  },
+  {
+   "c": " ",
+   "start": 1.043,
+   "end": 2.026
+  },
+  {
+   "c": " ",
+   "start": 1.043,
+   "end": 2.026
+  },
+  {
+   "c": "o",
+   "start": 2.026,
+   "end": 2.046
+  },
+  {
+   "c": "f",
+   "start": 2.046,
+   "end": 2.066
+  },
+  {
+   "c": " ",
+   "start": 2.066,
+   "end": 2.227
+  },
+  {
+   "c": "c",
+   "start": 2.227,
+   "end": 2.327
+  },
+  {
+   "c": "o",
+   "start": 2.327,
+   "end": 2.347
+  },
+  {
+   "c": "u",
+   "start": 2.347,
+   "end": 2.367
+  },
+  {
+   "c": "r",
+   "start": 2.367,
+   "end": 2.448
+  },
+  {
+   "c": "s",
+   "start": 2.448,
+   "end": 2.468
+  },
+  {
+   "c": "e",
+   "start": 2.468,
+   "end": 2.488
+  },
+  {
+   "c": " ",
+   "start": 2.488,
+   "end": 2.548
+  },
+  {
+   "c": "h",
+   "start": 2.548,
+   "end": 2.608
+  },
+  {
+   "c": "e",
+   "start": 2.608,
+   "end": 2.628
+  },
+  {
+   "c": " ",
+   "start": 2.628,
+   "end": 2.728
+  },
+  {
+   "c": "d",
+   "start": 2.728,
+   "end": 2.829
+  },
+  {
+   "c": "o",
+   "start": 2.829,
+   "end": 2.869
+  },
+  {
+   "c": "e",
+   "start": 2.869,
+   "end": 2.929
+  },
+  {
+   "c": "s",
+   "start": 2.929,
+   "end": 3.09
+  },
+  {
+   "c": ".",
+   "start": 3.09,
+   "end": 3.09
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Full",
+   "start": 0.281,
+   "end": 0.522
+  },
+  {
+   "w": "house,",
+   "start": 0.682,
+   "end": 1.043
+  },
+  {
+   "w": "of",
+   "start": 2.026,
+   "end": 2.066
+  },
+  {
+   "w": "course",
+   "start": 2.227,
+   "end": 2.488
+  },
+  {
+   "w": "he",
+   "start": 2.548,
+   "end": 2.628
+  },
+  {
+   "w": "does.",
+   "start": 2.728,
+   "end": 3.09
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "096a7ff75be84b9b",
+  "sound": {
+   "from": 0.03,
+   "to": 3.11
+  },
+  "firstWordAfterSound": 0.251,
+  "movedBy": {
+   "start": {
+    "w": "course",
+    "by": 0.123,
+    "timing": 2.35,
+    "tool": 2.227
+   },
+   "end": {
+    "w": "of",
+    "by": 0.124,
+    "timing": 2.19,
+    "tool": 2.066
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.248,
+   "end": 0.27
+  },
+  {
+   "c": "F",
+   "start": 0.27,
+   "end": 0.33
+  },
+  {
+   "c": "u",
+   "start": 0.33,
+   "end": 0.39
+  },
+  {
+   "c": "l",
+   "start": 0.39,
+   "end": 0.45
+  },
+  {
+   "c": "l",
+   "start": 0.45,
+   "end": 0.51
+  },
+  {
+   "c": " ",
+   "start": 0.51,
+   "end": 0.67
+  },
+  {
+   "c": "h",
+   "start": 0.67,
+   "end": 0.766
+  },
+  {
+   "c": "o",
+   "start": 0.766,
+   "end": 0.862
+  },
+  {
+   "c": "u",
+   "start": 0.862,
+   "end": 0.958
+  },
+  {
+   "c": "s",
+   "start": 0.958,
+   "end": 1.054
+  },
+  {
+   "c": "e",
+   "start": 1.054,
+   "end": 1.15
+  },
+  {
+   "c": ",",
+   "start": 1.15,
+   "end": 1.27
+  },
+  {
+   "c": " ",
+   "start": 1.27,
+   "end": 1.39
+  },
+  {
+   "c": " ",
+   "start": 1.99,
+   "end": 2.03
+  },
+  {
+   "c": "o",
+   "start": 2.03,
+   "end": 2.11
+  },
+  {
+   "c": "f",
+   "start": 2.11,
+   "end": 2.19
+  },
+  {
+   "c": " ",
+   "start": 2.19,
+   "end": 2.35
+  },
+  {
+   "c": "c",
+   "start": 2.35,
+   "end": 2.377
+  },
+  {
+   "c": "o",
+   "start": 2.377,
+   "end": 2.403
+  },
+  {
+   "c": "u",
+   "start": 2.403,
+   "end": 2.43
+  },
+  {
+   "c": "r",
+   "start": 2.43,
+   "end": 2.457
+  },
+  {
+   "c": "s",
+   "start": 2.457,
+   "end": 2.483
+  },
+  {
+   "c": "e",
+   "start": 2.483,
+   "end": 2.51
+  },
+  {
+   "c": " ",
+   "start": 2.51,
+   "end": 2.59
+  },
+  {
+   "c": "h",
+   "start": 2.59,
+   "end": 2.63
+  },
+  {
+   "c": "e",
+   "start": 2.63,
+   "end": 2.67
+  },
+  {
+   "c": " ",
+   "start": 2.67,
+   "end": 2.75
+  },
+  {
+   "c": "d",
+   "start": 2.75,
+   "end": 2.83
+  },
+  {
+   "c": "o",
+   "start": 2.83,
+   "end": 2.91
+  },
+  {
+   "c": "e",
+   "start": 2.91,
+   "end": 2.99
+  },
+  {
+   "c": "s",
+   "start": 2.99,
+   "end": 3.07
+  },
+  {
+   "c": ".",
+   "start": 3.07,
+   "end": 3.31
+  }
+ ]
+}

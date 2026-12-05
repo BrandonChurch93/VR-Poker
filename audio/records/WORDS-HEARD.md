@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 301 cut files heard; 286 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
+Counts: 302 cut files heard; 287 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -52,7 +52,7 @@ None.
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (286)
+## Passed (287)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -258,6 +258,7 @@ None.
 | `A8.01` | rest9 | New guy's got nothing. | New guy's got nothing. | not needed | passed |
 | `A8.05` | rest9 | Two pair over here. | Two pair over here. | not needed | passed |
 | `A8.07` | rest9 | Three of a kind. New guy's got trips. | Three of a kind. New guy's got trips. | not needed | passed |
+| `A8.11` | rest9 | Full house, of course he does. | Full house, of course he does | not needed | passed |
 | `A9.01` | rest9 | Nothing! I had nothing and I'd do it again. | Nothing! I had nothing and I'd do it again! | not needed | passed |
 | `A9.03` | rest9 | Nothing. | Nothing. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A9.05` | rest9 | I got nothing, but I looked good doing it. | I got nothing, but I looked good doing it. | not needed | passed |
