@@ -37,6 +37,9 @@ export const plateOf = (orders: number, droppedAtTick: number | null, tick: numb
  * dropped order of it in `world.shop.full`. The same plate as the engine's on every tick (tests/shop.guard.test.ts).
  */
 export const plateFromWorld = (shop: Pick<ShopSlice, "orders" | "serve" | "full">, item: string): ShopPlate => {
-  const orders = shop.orders.reduce((n, o) => n + (o.item === item ? 1 : 0), 0) + (shop.serve?.item === item ? 1 : 0);
-  return { word: shop.full.some((f) => f.item === item) ? "TABLE'S FULL" : orders > 0 ? "ORDERED" : "BUY", orders };
+  // A world from an old take or a broken one may lack a list: then nothing of it is ordered or full.
+  const waiting = Array.isArray(shop.orders) ? shop.orders : [];
+  const full = Array.isArray(shop.full) ? shop.full : [];
+  const orders = waiting.reduce((n, o) => n + (o && o.item === item ? 1 : 0), 0) + (shop.serve && shop.serve.item === item ? 1 : 0);
+  return { word: full.some((f) => f && f.item === item) ? "TABLE'S FULL" : orders > 0 ? "ORDERED" : "BUY", orders };
 };
