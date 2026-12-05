@@ -311,18 +311,11 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     vince: 0.88,
     donnie: 0.0,
   };
-  // B1086 (1)(b) Per-man, per-tier baked rest-pose skin AO strength (multiplies skin direct+indirect diffuse; OFF unless ?menlight=trial).
-  const HEAD_AO_STRENGTH: Record<"rough" | "film", Record<ManKey, number>> = {
-    rough: {
-      sal: parseNumParam("sal_ao") ?? 6.2,
-      vince: parseNumParam("vince_ao") ?? 0.65,
-      donnie: parseNumParam("donnie_ao") ?? 0.0,
-    },
-    film: {
-      sal: parseNumParam("sal_ao") ?? 10.5,
-      vince: parseNumParam("vince_ao") ?? 1.25,
-      donnie: parseNumParam("donnie_ao") ?? 0.0,
-    },
+  // B1127 (2) Per-man baked rest-pose skin AO exponent (one exponent per man across both tiers; OFF unless ?menlight=trial).
+  const HEAD_AO_STRENGTH: Record<ManKey, number> = {
+    sal: parseNumParam("sal_ao") ?? 1.05,
+    vince: parseNumParam("vince_ao") ?? 0.35,
+    donnie: parseNumParam("donnie_ao") ?? 0.0,
   };
   const headAoSeen = new WeakSet<THREE.Material>();
   let headAoTaggedCount = 0;
@@ -741,7 +734,7 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
         if (!manKey) return;
         const m = o as THREE.Mesh;
         if (!m.geometry || !m.geometry.attributes || !m.geometry.attributes._head_ao) return;
-        const strength = Math.max(0, Math.min(14.0, HEAD_AO_STRENGTH[tierKey][manKey]));
+        const strength = Math.max(0, Math.min(4.0, HEAD_AO_STRENGTH[manKey]));
         if (strength <= 0) return;
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         for (const mat of mats) {

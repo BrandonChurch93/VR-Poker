@@ -29,6 +29,35 @@ SKIN_MAT_NAMES = {
     "sal_clay_face",
 }
 
+PROP_MAT_PREFIXES = (
+    "clay_cigar",
+    "clay_band",
+    "clay_ember",
+    "clay_ash",
+    "clay_toothpick",
+)
+
+EYE_MAT_PREFIXES = (
+    "clay_eye",
+    "sal_clay_eye",
+    "vince_clay_eye",
+    "donnie_clay_eye",
+)
+
+
+def is_prop_mat(name: str) -> bool:
+    return any(name.startswith(p) for p in PROP_MAT_PREFIXES)
+
+
+def is_eye_mat(name: str) -> bool:
+    return any(name.startswith(p) for p in EYE_MAT_PREFIXES)
+
+
+def smoothstep(edge0: float, edge1: float, x: np.ndarray) -> np.ndarray:
+    t = np.clip((x - edge0) / (edge1 - edge0), 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
 COMP_DTYPE = {
     5120: np.int8,
     5121: np.uint8,
@@ -163,34 +192,80 @@ def fibonacci_sphere(n: int) -> np.ndarray:
     return np.stack([x, y, z], axis=1)
 
 
+def fibonacci_cone(n: int, axis: np.ndarray, cone_deg: float) -> np.ndarray:
+    """N evenly spaced unit directions inside a cone of half-angle cone_deg around axis."""
+    axis = np.asarray(axis, dtype=np.float64)
+    axis /= np.linalg.norm(axis)
+    ref = np.array([1.0, 0.0, 0.0]) if abs(axis[0]) < 0.9 else np.array([0.0, 0.0, 1.0])
+    u = np.cross(ref, axis)
+    u /= np.linalg.norm(u)
+    v = np.cross(axis, u)
+    cos_max = math.cos(math.radians(cone_deg))
+    golden = (1.0 + math.sqrt(5.0)) / 2.0
+    i = np.arange(n, dtype=np.float64)
+    cos_t = 1.0 - (1.0 - cos_max) * ((i + 0.5) / n)
+    sin_t = np.sqrt(np.maximum(0.0, 1.0 - cos_t * cos_t))
+    phi = 2.0 * math.pi * i / golden
+    dirs = (
+        cos_t[:, None] * axis[None, :]
+        + (sin_t * np.cos(phi))[:, None] * u[None, :]
+        + (sin_t * np.sin(phi))[:, None] * v[None, :]
+    )
+    dirs /= np.linalg.norm(dirs, axis=1, keepdims=True)
+    return dirs
+
+
+def smooth_vertex_attr(ao: np.ndarray, tris: np.ndarray, passes: int = 2) -> np.ndarray:
+    """Laplacian smoothing over mesh connectivity to remove single-vertex crease spikes."""
+    if passes <= 0 or len(tris) == 0:
+        return ao
+    n = len(ao)
+    a, b, c = tris[:, 0], tris[:, 1], tris[:, 2]
+    src = np.concatenate([a, b, b, c, c, a])
+    dst = np.concatenate([b, a, c, b, a, c])
+    deg = np.bincount(dst, minlength=n).astype(np.float64)
+    out = ao.astype(np.float64).copy()
+    for _ in range(passes):
+        nbr_sum = np.bincount(dst, weights=out[src], minlength=n)
+        nbr_avg = np.where(deg > 0, nbr_sum / np.maximum(deg, 1.0), out)
+        out = 0.5 * out + 0.5 * nbr_avg
+    return out.astype(np.float32)
+
+
 def compute_ao_for_vertices(
     verts: np.ndarray,
     normals: np.ndarray,
     tri_v0: np.ndarray,
     tri_v1: np.ndarray,
     tri_v2: np.ndarray,
-    n_rays: int = 48,
-    eps: float = 0.0005,
-    max_dist: float = 0.12,
+    n_rays: int = 64,
+    eps: float = 0.002,
+    max_dist: float = 0.042,
     grid_n: int = 24,
+    lamp_dir: np.ndarray | None = None,
+    cone_deg: float = 62.0,
+    lamp_power: float = 2.5,
 ) -> np.ndarray:
-    """
-    Exact ray-triangle ambient occlusion using global Fibonacci directions + 2D grid binning.
-    For each direction d, project vertices & triangles onto orthonormal (u, v, d).
-    A ray from vertex p along +d hits triangle (a, b, c) iff (pu, pv) lies inside 2D triangle
-    (au, av)-(bu, bv)-(cu, cv) and interpolated hit depth hd satisfies eps < hd - pd < max_dist.
-    """
-    dirs = fibonacci_sphere(n_rays)
+    """Exact ray-triangle AO weighted toward the overhead lamp direction."""
+    if lamp_dir is None:
+        lamp_dir = np.array([0.0, 0.96, 0.28], dtype=np.float64)
+    else:
+        lamp_dir = np.asarray(lamp_dir, dtype=np.float64)
+    lamp_dir /= np.linalg.norm(lamp_dir)
+    dirs = fibonacci_cone(n_rays, lamp_dir, cone_deg) if cone_deg < 179.0 else fibonacci_sphere(n_rays)
     nv = len(verts)
-    hit_count = np.zeros(nv, dtype=np.float32)
-    ray_count = np.zeros(nv, dtype=np.float32)
+    hit_weight = np.zeros(nv, dtype=np.float64)
+    ray_weight = np.zeros(nv, dtype=np.float64)
 
     for d in dirs:
+        w = max(0.0, float(np.dot(d, lamp_dir))) ** lamp_power if lamp_power > 0 else 1.0
+        if w <= 1e-6:
+            continue
         nd = normals @ d
-        active_idx = np.where(nd > 0.18)[0]
+        active_idx = np.where(nd > 0.15)[0]
         if len(active_idx) == 0:
             continue
-        ray_count[active_idx] += 1.0
+        ray_weight[active_idx] += w
 
         # Build orthonormal basis (u, v, d)
         ref = np.array([0.0, 1.0, 0.0]) if abs(d[1]) < 0.9 else np.array([1.0, 0.0, 0.0])
@@ -282,22 +357,33 @@ def compute_ao_for_vertices(
             hit = inside & (dist > eps) & (dist < max_dist)
             occluded_local[v_loc] = hit.any(axis=1)
 
-        hit_count[active_idx[occluded_local]] += 1.0
+        hit_weight[active_idx[occluded_local]] += w
 
-    ao = 1.0 - np.where(ray_count > 0, hit_count / np.maximum(ray_count, 1.0), 0.0)
+    ao = 1.0 - np.where(ray_weight > 0, hit_weight / np.maximum(ray_weight, 1e-8), 0.0)
     return np.clip(ao, 0.0, 1.0).astype(np.float32)
 
 
-def bake_glb(in_path: str, out_path: str, n_rays: int = 48, eps: float = 0.002, max_dist: float = 0.12):
+def bake_glb(
+    in_path: str,
+    out_path: str,
+    n_rays: int = 64,
+    eps: float = 0.002,
+    max_dist: float = 0.042,
+    lamp_dir: np.ndarray | None = None,
+    cone_deg: float = 62.0,
+    lamp_power: float = 2.5,
+    smooth_passes: int = 2,
+):
     gltf, bin_chunk = read_glb(in_path)
     world_mats = compute_world_matrices(gltf)
     materials = gltf.get("materials", [])
     meshes = gltf.get("meshes", [])
     nodes = gltf.get("nodes", [])
 
-    # Collect ALL occluder triangles (skin, hair, eyeballs, teeth, etc.) in rest world space
+    # Collect occluder triangles (skin, hair, brows, eyeballs, teeth — excluding movable mouth props)
     all_v0, all_v1, all_v2 = [], [], []
-    skin_targets = []  # (mesh_idx, prim_idx, node_world_mat)
+    eye_pts_all = []
+    skin_targets = []  # (mesh_idx, prim_idx, node_world_mat, mat_name)
     seen_prim = set()
 
     for node_idx, node in enumerate(nodes):
@@ -310,9 +396,15 @@ def bake_glb(in_path: str, out_path: str, n_rays: int = 48, eps: float = 0.002, 
             attrs = prim.get("attributes", {})
             if "POSITION" not in attrs:
                 continue
+            mat_idx = prim.get("material")
+            mat_name = materials[mat_idx].get("name", "") if mat_idx is not None else ""
+            if is_prop_mat(mat_name):
+                continue
             pos = read_accessor(gltf, bin_chunk, attrs["POSITION"]).astype(np.float64)
             pos_h = np.concatenate([pos, np.ones((len(pos), 1), dtype=np.float64)], axis=1)
             pos_w = (pos_h @ wm.T)[:, :3]
+            if is_eye_mat(mat_name):
+                eye_pts_all.append(pos_w)
 
             if "indices" in prim:
                 idx = read_accessor(gltf, bin_chunk, prim["indices"]).astype(np.int32).reshape(-1)
@@ -323,11 +415,20 @@ def bake_glb(in_path: str, out_path: str, n_rays: int = 48, eps: float = 0.002, 
             all_v1.append(pos_w[tris[:, 1]])
             all_v2.append(pos_w[tris[:, 2]])
 
-            mat_idx = prim.get("material")
-            mat_name = materials[mat_idx].get("name", "") if mat_idx is not None else ""
             if mat_name in SKIN_MAT_NAMES and (mesh_idx, prim_idx) not in seen_prim:
                 seen_prim.add((mesh_idx, prim_idx))
                 skin_targets.append((mesh_idx, prim_idx, wm, mat_name))
+
+    # Derive left/right eyeball centers and radii in rest world space (scale-invariant)
+    eye_spheres = []
+    if eye_pts_all:
+        ep = np.concatenate(eye_pts_all, axis=0)
+        x_mid = float(np.median(ep[:, 0]))
+        for mask in (ep[:, 0] < x_mid, ep[:, 0] >= x_mid):
+            if mask.any():
+                c = ep[mask].mean(axis=0)
+                r = float(np.percentile(np.linalg.norm(ep[mask] - c[None, :], axis=1), 90))
+                eye_spheres.append((c, max(r, 0.010)))
 
     tri_v0 = np.concatenate(all_v0, axis=0)
     tri_v1 = np.concatenate(all_v1, axis=0)
@@ -354,7 +455,42 @@ def bake_glb(in_path: str, out_path: str, n_rays: int = 48, eps: float = 0.002, 
             nrm_w = np.zeros_like(pos_w)
             nrm_w[:, 2] = 1.0
 
-        ao = compute_ao_for_vertices(pos_w, nrm_w, tri_v0, tri_v1, tri_v2, n_rays=n_rays, eps=eps, max_dist=max_dist)
+        ao = compute_ao_for_vertices(
+            pos_w,
+            nrm_w,
+            tri_v0,
+            tri_v1,
+            tri_v2,
+            n_rays=n_rays,
+            eps=eps,
+            max_dist=max_dist,
+            lamp_dir=lamp_dir,
+            cone_deg=cone_deg,
+            lamp_power=lamp_power,
+        )
+        if smooth_passes > 0:
+            if "indices" in prim:
+                pidx = read_accessor(gltf, bin_chunk, prim["indices"]).astype(np.int32).reshape(-1)
+            else:
+                pidx = np.arange(len(pos_w), dtype=np.int32)
+            ptris = pidx[: (len(pidx) // 3) * 3].reshape(-1, 3)
+            ao = smooth_vertex_attr(ao, ptris, passes=smooth_passes)
+        # Keep non-orbital face (mouth, chin, nose folds) gently lifted so low exponents never
+        # create dark crease patches, while giving the orbital cavity full brow/socket shade.
+        if eye_spheres:
+            norm_dists = np.min(
+                np.stack([np.linalg.norm(pos_w - c[None, :], axis=1) / r for c, r in eye_spheres], axis=0),
+                axis=0,
+            )
+            # Orbital cavity mask scaled to each head's own eyeball radius:
+            # 1.0 inside 1.15*r (lids & inner socket), smoothly 0.0 beyond 2.05*r (forehead/cheeks/mouth untouched)
+            orbital = smoothstep(2.05, 1.15, norm_dists)
+            # Inside orbital cavity, combine ray AO with smooth orbital-recess depth
+            orbital_ao = np.minimum(ao, 1.0 - 0.68 * orbital)
+            non_orbital_ao = 0.96 + 0.04 * ao
+            ao = (orbital * orbital_ao + (1.0 - orbital) * non_orbital_ao).astype(np.float32)
+            if smooth_passes > 0:
+                ao = smooth_vertex_attr(ao, ptris, passes=1)
         ao_u8 = np.clip(np.round(ao * 255.0), 0, 255).astype(np.uint8)
 
         # Pad BIN chunk to 4-byte boundary before appending
@@ -420,8 +556,23 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("input")
     p.add_argument("output")
-    p.add_argument("--rays", type=int, default=48)
+    p.add_argument("--rays", type=int, default=64)
     p.add_argument("--eps", type=float, default=0.002)
-    p.add_argument("--max-dist", type=float, default=0.12)
+    p.add_argument("--max-dist", type=float, default=0.042)
+    p.add_argument("--lamp-dir", type=str, default="0,0.96,0.28")
+    p.add_argument("--cone-deg", type=float, default=62.0)
+    p.add_argument("--lamp-power", type=float, default=2.5)
+    p.add_argument("--smooth", type=int, default=2)
     args = p.parse_args()
-    bake_glb(args.input, args.output, n_rays=args.rays, eps=args.eps, max_dist=args.max_dist)
+    ld = np.array([float(x) for x in args.lamp_dir.split(",")], dtype=np.float64)
+    bake_glb(
+        args.input,
+        args.output,
+        n_rays=args.rays,
+        eps=args.eps,
+        max_dist=args.max_dist,
+        lamp_dir=ld,
+        cone_deg=args.cone_deg,
+        lamp_power=args.lamp_power,
+        smooth_passes=args.smooth,
+    )
