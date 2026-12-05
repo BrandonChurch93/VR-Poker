@@ -1,0 +1,184 @@
+{
+ "note": "Brandon's own head of Vince, made in Tripo, sent 12:04 PM MT Dec 5 (lead's B971). The file is in the repo's draft release tripo-heads-20261205, outside git. Everything here is MEASURED from the file by still_head.py's rules or read from the old head (8d815493) where said.",
+ "file": "vince_head_tripo_e754451b.glb",
+ "bytes": 146987832,
+ "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+ "collar": {
+  "note": "the roll collar is told from the skin by colour: the skin's red less green is 79 to 90 (face, middle 86), the collar's 49 to 53; its upper edge is the 97th height in 100 of the collar's points in each of 72 sectors round the neck's upright middle line, evened; the head is what stands over that edge.",
+  "redOver": 110,
+  "redLessGreen": [
+   35,
+   66
+  ],
+  "underY": 0.345,
+  "sectors": 72,
+  "percentile": 97,
+  "aboveBy": 0.002
+ },
+ "frame": {
+  "note": "the file's units are not metres; y up, the face toward +z. The irises' middles (dark points inside each eye's white): his right x -0.1243 y 0.6053 z 0.2133, his left x 0.0981 y 0.6114 z 0.2199. The ears stand at x -0.2873 and +0.2871 and the nose's tip at x -0.0017, so the middle is x 0 and the eyes are not alike about it. Size: the hair's top stands 0.392 units over the eye line and the old head's 0.187 m: 0.477 m a unit (by the irises' distance it would be 0.457, by the ears' 0.503).",
+  "middleX": 0.0,
+  "eyeLineY": 0.6083,
+  "irisFrontZ": 0.2166,
+  "eyeballRadiusM": 0.029,
+  "metresAUnit": 0.477
+ },
+ "rootStepM": [
+  0,
+  0,
+  0.10773
+ ],
+ "neck": {
+  "note": "under the cut a plain neck runs down to the old head's ring (8d815493: y -0.244, middle z -0.1281, half width 0.0639, half depth 0.0530), where the body's collar was built round the old neck.",
+  "ringYM": -0.244,
+  "ringMiddleXZM": [
+   0.0,
+   -0.1281
+  ],
+  "ringHalfXZM": [
+   0.0639,
+   0.053
+  ]
+ },
+ "roughness": 0.78,
+ "tiers": {
+  "film": {
+   "triangles": 46000,
+   "picture": 2048,
+   "chartCost": 40.0,
+   "padding": 4,
+   "patch": 24,
+   "jpegQuality": 90,
+   "normalWeight": 0.6,
+   "unwrapSmoothings": 15,
+   "normalEvery": 4,
+   "normalBell": 1.0
+  },
+  "rough": {
+   "triangles": 11600,
+   "picture": 1024,
+   "chartCost": 40.0,
+   "padding": 3,
+   "patch": 16,
+   "jpegQuality": 90,
+   "normalWeight": 0.6,
+   "unwrapSmoothings": 15,
+   "normalEvery": 4,
+   "normalBell": 1.0
+  }
+ },
+ "names": [
+  "eyeBlinkLeft",
+  "eyeLookDownLeft",
+  "eyeLookInLeft",
+  "eyeLookOutLeft",
+  "eyeLookUpLeft",
+  "eyeSquintLeft",
+  "eyeWideLeft",
+  "eyeBlinkRight",
+  "eyeLookDownRight",
+  "eyeLookInRight",
+  "eyeLookOutRight",
+  "eyeLookUpRight",
+  "eyeSquintRight",
+  "eyeWideRight",
+  "jawForward",
+  "jawLeft",
+  "jawRight",
+  "jawOpen",
+  "mouthClose",
+  "mouthFunnel",
+  "mouthPucker",
+  "mouthLeft",
+  "mouthRight",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthDimpleLeft",
+  "mouthDimpleRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekPuff",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "tongueOut",
+  "viseme_sil",
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_TH",
+  "viseme_DD",
+  "viseme_kk",
+  "viseme_CH",
+  "viseme_SS",
+  "viseme_nn",
+  "viseme_RR",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_I",
+  "viseme_O",
+  "viseme_U",
+  "vince_toothpickBite"
+ ],
+ "proof": {
+  "note": "the old head's proof camera and lamp (export_head.py studio and views, vince.json proofs), and the numbers that lay a sheet's panel beside a still: read from the old head's build (geometry.json originShiftM, fit.json metres a pixel) so the two heads' pairs are laid alike.",
+  "oldOriginShiftM": [
+   0.0,
+   0.00783,
+   0.004
+  ],
+  "frontMetresAPixel": 0.00061203559731366,
+  "profileMetresAPixel": 0.0009736842105263157,
+  "views": {
+   "front": [
+    [
+     0,
+     -0.045,
+     -0.045
+    ],
+    0.56,
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "side": [
+    [
+     0,
+     0.06,
+     -0.045
+    ],
+    0.56,
+    [
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "size": [
+   920,
+   920
+  ],
+  "lensMm": 110,
+  "sensorMm": 24
+ }
+}
