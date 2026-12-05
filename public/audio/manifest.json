@@ -10616,6 +10616,117 @@
     ]
    }
   },
+  "B12.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B12.09",
+     "seconds": 3.36,
+     "loop": null,
+     "lufs": -23.8,
+     "peakDb": -5,
+     "index": 0,
+     "id": "B12.09",
+     "take": 1,
+     "source": "audio/voice/cuts/B12.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.24
+    },
+    "firstWordAfterSound": 1.539,
+    "words": [
+     {
+      "w": "Now",
+      "start": 1.569,
+      "end": 1.831
+     },
+     {
+      "w": "it's",
+      "start": 1.972,
+      "end": 2.092
+     },
+     {
+      "w": "a",
+      "start": 2.173,
+      "end": 2.193
+     },
+     {
+      "w": "card",
+      "start": 2.334,
+      "end": 2.636
+     },
+     {
+      "w": "game.",
+      "start": 2.736,
+      "end": 3.159
+     }
+    ]
+   }
+  },
+  "B12.10": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B12.10",
+     "seconds": 1.85,
+     "loop": null,
+     "lufs": -18.1,
+     "peakDb": -3.4,
+     "index": 0,
+     "id": "B12.10",
+     "take": 1,
+     "source": "audio/voice/cuts/B12.10.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.73
+    },
+    "firstWordAfterSound": 0.13,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.16,
+      "end": 0.2
+     },
+     {
+      "w": "could",
+      "start": 0.24,
+      "end": 0.4
+     },
+     {
+      "w": "use",
+      "start": 0.48,
+      "end": 0.64
+     },
+     {
+      "w": "a",
+      "start": 0.72,
+      "end": 0.8
+     },
+     {
+      "w": "second",
+      "start": 0.88,
+      "end": 1.2
+     },
+     {
+      "w": "car.",
+      "start": 1.28,
+      "end": 1.68
+     }
+    ]
+   }
+  },
   "C2.10": {
    "kind": "line",
    "pieces": [
@@ -18629,6 +18740,24 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"Pal,\" (score 0.021, at 0.1 to 0.381 s): its own score for the word is under 0.1; its 6 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+   ]
+  },
+  {
+   "row": "B12.09",
+   "id": "B12.09",
+   "piece": "rest.B12.m02",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Now\" starts at 1.569 s, the file sounds from 0.03 s, 1.539 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "B12.10",
+   "id": "B12.10",
+   "piece": "rest.B12.m02",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -52870,6 +52999,207 @@
       "timing": "public/audio/mp3/voice/B12.08.json"
      }
     }
+   },
+   {
+    "id": "B12.09",
+    "piece": "rest.B12.m02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B12.09.wav",
+    "gainDb": 0,
+    "seconds": 3.36,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.24
+     },
+     "firstWordAfterSound": 1.539,
+     "movedBy": {
+      "start": {
+       "w": "Now",
+       "by": 0.101,
+       "timing": 1.67,
+       "tool": 1.569
+      },
+      "end": {
+       "w": "a",
+       "by": 0.037,
+       "timing": 2.23,
+       "tool": 2.193
+      }
+     },
+     "words": [
+      {
+       "w": "Now",
+       "start": 1.569,
+       "end": 1.831
+      },
+      {
+       "w": "it's",
+       "start": 1.972,
+       "end": 2.092
+      },
+      {
+       "w": "a",
+       "start": 2.173,
+       "end": 2.193
+      },
+      {
+       "w": "card",
+       "start": 2.334,
+       "end": 2.636
+      },
+      {
+       "w": "game.",
+       "start": 2.736,
+       "end": 3.159
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B12.09.ogg",
+      "bytes": 30021,
+      "sha256": "d00cc6cce1959bf3",
+      "seconds": 3.36,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 161280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.360 s on disk against 3.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.0 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -23.8,
+      "timing": "public/audio/opus/voice/B12.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B12.09.mp3",
+      "bytes": 27284,
+      "sha256": "2063f88a3cc848ed",
+      "seconds": 3.36,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 161280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.360 s on disk against 3.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.5 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -24.1,
+      "timing": "public/audio/mp3/voice/B12.09.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Now\" starts at 1.569 s, the file sounds from 0.03 s, 1.539 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "B12.10",
+    "piece": "rest.B12.m02",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/B12.10.wav",
+    "gainDb": 0,
+    "seconds": 1.85,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.73
+     },
+     "firstWordAfterSound": 0.13,
+     "words": [
+      {
+       "w": "I",
+       "start": 0.16,
+       "end": 0.2
+      },
+      {
+       "w": "could",
+       "start": 0.24,
+       "end": 0.4
+      },
+      {
+       "w": "use",
+       "start": 0.48,
+       "end": 0.64
+      },
+      {
+       "w": "a",
+       "start": 0.72,
+       "end": 0.8
+      },
+      {
+       "w": "second",
+       "start": 0.88,
+       "end": 1.2
+      },
+      {
+       "w": "car.",
+       "start": 1.28,
+       "end": 1.68
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B12.10.ogg",
+      "bytes": 18060,
+      "sha256": "1c5f7be4d55ea4bf",
+      "seconds": 1.85,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 88800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.850 s on disk against 1.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/opus/voice/B12.10.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B12.10.mp3",
+      "bytes": 15380,
+      "sha256": "4ae3b5d3041cd7a7",
+      "seconds": 1.85,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 88800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.850 s on disk against 1.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.0 dB against -3.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.3,
+      "timing": "public/audio/mp3/voice/B12.10.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "C2.10",

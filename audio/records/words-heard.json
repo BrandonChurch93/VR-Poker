@@ -35372,6 +35372,162 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:51 AM MT",
    "file": "out/work/sound/rest-cuts/C11.15.take1/C11.15.wav"
+  },
+  "c72dcb856d579aa1f304164f0789d18feb7e8c146a226770ebb00e5b12084ea6:small.en": {
+   "text": "Now it's a card game. I could use a second car.",
+   "words": [
+    {
+     "w": "Now",
+     "start": 1.06,
+     "end": 1.74,
+     "p": 0.399
+    },
+    {
+     "w": "it's",
+     "start": 1.74,
+     "end": 2.12,
+     "p": 0.925
+    },
+    {
+     "w": "a",
+     "start": 2.12,
+     "end": 2.26,
+     "p": 0.994
+    },
+    {
+     "w": "card",
+     "start": 2.26,
+     "end": 2.6,
+     "p": 0.989
+    },
+    {
+     "w": "game.",
+     "start": 2.6,
+     "end": 3.08,
+     "p": 0.996
+    },
+    {
+     "w": "I",
+     "start": 3.86,
+     "end": 3.9,
+     "p": 0.967
+    },
+    {
+     "w": "could",
+     "start": 3.9,
+     "end": 4.06,
+     "p": 0.98
+    },
+    {
+     "w": "use",
+     "start": 4.06,
+     "end": 4.32,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 4.32,
+     "end": 4.54,
+     "p": 0.99
+    },
+    {
+     "w": "second",
+     "start": 4.54,
+     "end": 4.82,
+     "p": 0.99
+    },
+    {
+     "w": "car.",
+     "start": 4.82,
+     "end": 5.22,
+     "p": 0.642
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:51 AM MT",
+   "file": "audio/voice/source/rest.B12.m02.take1.wav"
+  },
+  "8eaa5f8b5e9be391e7f24efeecd9c77a0b2385c7f3ec99c12da7e503c15c5308:small.en": {
+   "text": "Now it's a card game!",
+   "words": [
+    {
+     "w": "Now",
+     "start": 1,
+     "end": 1.74,
+     "p": 0.42
+    },
+    {
+     "w": "it's",
+     "start": 1.74,
+     "end": 2.12,
+     "p": 0.909
+    },
+    {
+     "w": "a",
+     "start": 2.12,
+     "end": 2.26,
+     "p": 0.995
+    },
+    {
+     "w": "card",
+     "start": 2.26,
+     "end": 2.58,
+     "p": 0.978
+    },
+    {
+     "w": "game!",
+     "start": 2.58,
+     "end": 2.98,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:51 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B12.m02.take1/B12.09.wav"
+  },
+  "e8e562d49f9ffac01947ff34373c114d1306c3733e24cfa9171a66028ce56ee4:small.en": {
+   "text": "I could use a second car.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.913
+    },
+    {
+     "w": "could",
+     "start": 0.22,
+     "end": 0.4,
+     "p": 0.985
+    },
+    {
+     "w": "use",
+     "start": 0.4,
+     "end": 0.66,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 0.66,
+     "end": 0.86,
+     "p": 0.989
+    },
+    {
+     "w": "second",
+     "start": 0.86,
+     "end": 1.16,
+     "p": 0.984
+    },
+    {
+     "w": "car.",
+     "start": 1.16,
+     "end": 1.54,
+     "p": 0.962
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:51 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B12.m02.take1/B12.10.wav"
   }
  },
  "rows": {
@@ -48101,6 +48257,100 @@
      "dont",
      "tell",
      "him"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:51 AM MT"
+  },
+  "B12.09": {
+   "id": "B12.09",
+   "piece": "rest.B12.m02",
+   "take": "rest.B12.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Now it's a card game.",
+   "cut": {
+    "file": "audio/voice/source/rest.B12.m02.take1.wav",
+    "start": 0.01,
+    "end": 3.37
+   },
+   "sha256": "8eaa5f8b5e9be391",
+   "first": {
+    "model": "small.en",
+    "heard": "Now it's a card game!",
+    "pass": true,
+    "want": [
+     "now",
+     "its",
+     "a",
+     "card",
+     "game"
+    ],
+    "got": [
+     "now",
+     "its",
+     "a",
+     "card",
+     "game"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:51 AM MT"
+  },
+  "B12.10": {
+   "id": "B12.10",
+   "piece": "rest.B12.m02",
+   "take": "rest.B12.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I could use a second car.",
+   "cut": {
+    "file": "audio/voice/source/rest.B12.m02.take1.wav",
+    "start": 3.68,
+    "end": 5.53
+   },
+   "sha256": "e8e562d49f9ffac0",
+   "first": {
+    "model": "small.en",
+    "heard": "I could use a second car.",
+    "pass": true,
+    "want": [
+     "i",
+     "could",
+     "use",
+     "a",
+     "second",
+     "car"
+    ],
+    "got": [
+     "i",
+     "could",
+     "use",
+     "a",
+     "second",
+     "car"
     ],
     "missing": [],
     "twice": [],
