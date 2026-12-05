@@ -11,9 +11,12 @@ It reads pictures only and marks nothing by hand.
              the sum over the seven columns (how much eye is seen, not only how tall it is in the middle).
   2 mouth    measure_mouth.py's opening: its width over its height down the middle.
   3 teeth    measure_mouth.py's lower teeth: pixels, the columns they span, and whether any lie on the middle column.
-  4 mustache against the nose. A pixel is mustache when it is dark (luminance under 105: the lip's skin in the
-             nose's shade is lighter), brown rather than red (red minus green under 54: the shade under the nose
-             and the lips are redder) and not the mouth's inside (green over red above 0.5), between 40 and 145 mm
+  4 mustache against the nose. A pixel is mustache when it is dark (luminance under 88: the lip's skin in the
+             nose's shade is lighter; at 105 the shade the built nose casts on the lip in the laugh, luminance 87
+             to 111, joined the patch; the sheet's laughing tile reads the same top, base, lower edge and bow at
+             105, 95 and 88 and its outer end 0.5 mm less at 88; the sheet's rest tile reads its top 1 mm lower
+             at 88 than at 105), brown rather than red (red minus green under 54: the shade under the nose and the
+             lips are redder) and not the mouth's inside (green over red above 0.5), between 40 and 145 mm
              under the eye line and within 85 mm of the middle. Gaps of up to 4 px (light strands) are closed. Thin
              lines of such pixels (the crease under the nose, a fold's shade) are dropped by opening the mask
              with a 5 x 5 square; the mustache is the largest joined patch left, and a second one if it is at
@@ -29,6 +32,9 @@ It reads pictures only and marks nothing by hand.
              row of the patch) on each side: end less middle, in mm, plus is lower. The bar's number is the
              picture's left side, the lit one on the sheet (on its shaded side the cheek's shade joins the end). Also the
              patch's outer ends in mm from the middle, beside the mouth's corners from 2.
+  6 mouth over face   the opening's width from 2 over the face's width on the row of the opening's corners. The
+             face's edge is looked for from 72 mm beside the middle outward (outside the mustache's ends) by
+             measure_face.py's rule: the sheet's light ground, or a fall of luminance to under 0.8 of the 12 px before.
 """
 import argparse
 import json
@@ -68,7 +74,7 @@ def longest_run(col):
 
 def mustache(a):
     L = lum(a)
-    m = (L < 105) & (a[..., 0] - a[..., 1] < 54) & (a[..., 1] / np.maximum(a[..., 0], 1) > 0.5)
+    m = (L < 88) & (a[..., 0] - a[..., 1] < 54) & (a[..., 1] / np.maximum(a[..., 0], 1) > 0.5)
     m[:TOP] = False; m[BOTTOM:] = False; m[:, :MID - 170] = False; m[:, MID + 170:] = False
     m = ndimage.binary_closing(m, structure=np.ones((3, 3), bool), iterations=2)
     core = ndimage.binary_opening(m, structure=np.ones((5, 5), bool))
@@ -115,6 +121,22 @@ def mustache(a):
                 bowEndLessMiddleLowerEdgeMm=ends["pictureLeft"]["endLessMiddleLowerEdgeMm"], runs=runs)
 
 
+def face_width(half, row):
+    L = half.mean(axis=2); mx = half.max(axis=2); mn = half.min(axis=2)
+    ground = ((mx - mn) / np.maximum(mx, 1) < 0.06) & (mx > 170)
+    prof = np.median(L[row - 2:row + 3], axis=0); gr = ground[row - 2:row + 3].sum(axis=0) >= 3
+    edge = []
+    for sg in (-1, 1):
+        x = int(MID + sg * 72 * PX)
+        while 14 < x < HALF - 15:
+            ref = np.median(prof[x - 12:x] if sg > 0 else prof[x + 1:x + 13])
+            if gr[x] or prof[x] < 0.8 * ref:
+                break
+            x += sg
+        edge.append(x)
+    return edge
+
+
 def eyes(half):
     out = {}
     for e, x in eye_profile.EYES.items():
@@ -145,6 +167,10 @@ def main():
         mouth = dict(widePx=mo["wide"]["px"], tallPx=mo["tall"]["px"], wideOverTall=round(mo["wide"]["px"] / max(mo["tall"]["px"], 1e-6), 2),
                      cornersMmFromMiddle=[round((MID - mo["wide"]["cornerColumns"][0]) / PX, 1), round((mo["wide"]["cornerColumns"][1] - MID) / PX, 1)],
                      upperTeethPx=mo["upperTeeth"]["px"] if mo["upperTeeth"] else None)
+        crow = int(round(float(np.mean(mo["wide"]["cornerRows"]))))
+        fe = face_width(hl, crow)
+        mouth["overFace"] = dict(row=crow, faceEdgesPx=fe, faceWidePx=fe[1] - fe[0], mouthOverFace=round(mo["wide"]["px"] / float(fe[1] - fe[0]), 3))
+        marks[crow, x0 + fe[0]:x0 + fe[0] + 12] = (0, 255, 255); marks[crow, x0 + fe[1] - 12:x0 + fe[1]] = (0, 255, 255)
         lt = mo["lowerTeeth"]
         teeth = dict(pixels=lt["pixels"], columns=lt["columns"], seenOnTheMiddleColumn=lt["rowsAtColumnsFromTheMiddle"]["0"] is not None,
                      rowsAtColumnsFromTheMiddle=lt["rowsAtColumnsFromTheMiddle"])
@@ -167,6 +193,7 @@ def main():
         "3 lower teeth, pixels and whether on the middle column": dict(sheet=[s["lowerTeeth"]["pixels"], s["lowerTeeth"]["seenOnTheMiddleColumn"]], render=[r["lowerTeeth"]["pixels"], r["lowerTeeth"]["seenOnTheMiddleColumn"]]),
         "4 mustache top less nose base, mm": dict(sheet=s["mustacheInTheLaugh"] and s["mustacheInTheLaugh"]["topLessNoseBaseMm"], render=r["mustacheInTheLaugh"] and r["mustacheInTheLaugh"]["topLessNoseBaseMm"]),
         "5 bow: end less middle lower edge, mm (picture's left)": dict(sheet=s["mustacheInTheLaugh"] and s["mustacheInTheLaugh"]["bowEndLessMiddleLowerEdgeMm"], render=r["mustacheInTheLaugh"] and r["mustacheInTheLaugh"]["bowEndLessMiddleLowerEdgeMm"]),
+        "6 mouth's width over the face's width on the corners' row": dict(sheet=s["mouth"]["overFace"]["mouthOverFace"], render=r["mouth"]["overFace"]["mouthOverFace"]),
     }
     print(json.dumps(res, indent=1))
 

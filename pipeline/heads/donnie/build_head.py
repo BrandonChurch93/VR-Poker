@@ -931,6 +931,30 @@ def build_core(T):
         P = P2
     if D.get("lipsMeet"):
         fitted["lipsMeetAtRest"] = lips_meet(P, shapes["jawOpen"], skin_i)
+    # the lower side teeth under the bite: the template carried onto Donnie leaves the tops of the lower side teeth
+    # above the lower edge of the upper row (they stand in among the upper teeth), and an open mouth shows them as
+    # blocks high beside the tongue. Each column of the lower row is set down until its top is clearMm under the
+    # upper row's lower edge; the gum that holds it goes with it, less the further it is from a tooth.
+    ub = D.get("lowerTeethUnderTheBite")
+    if ub:
+        lt_ = np.where(part_k == "teeth_lower")[0]; ut_ = np.where(part_k == "teeth_upper")[0]
+        xs_ = np.arange(0.0, ub["toXMm"] + 0.01, ub["binMm"])
+        in_bin = lambda idx, x: idx[np.abs(np.abs(P[idx, 0]) - x) < ub["binMm"]]
+        bite = float(np.median([P[in_bin(ut_, x), 2].min() for x in xs_ if x <= ub["biteReadToXMm"] and len(in_bin(ut_, x))]))
+        tops = np.array([P[in_bin(lt_, x), 2].max() if len(in_bin(lt_, x)) else -1e9 for x in xs_])
+        drop = np.maximum(tops - (bite - ub["clearMm"]), 0.0) * smooth01((xs_ - ub["fromXMm"][0]) / (ub["fromXMm"][1] - ub["fromXMm"][0]))   # the front teeth stay
+        for _ in range(ub["evenRounds"]):
+            drop = np.maximum(drop, np.convolve(np.pad(drop, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid"))
+        fall = lambda idx: np.interp(np.abs(P[idx, 0]), xs_, drop)
+        lg_ = np.where((part_k == "gums") & (shapes["jawOpen"][:, 2] < -0.3 * np.abs(shapes["jawOpen"][lt_, 2]).max()))[0]
+        nearest = np.full(len(lg_), 1e9)
+        for a_ in range(0, len(lt_), 500):
+            nearest = np.minimum(nearest, np.linalg.norm(P[lg_][:, None] - P[lt_[a_:a_ + 500]][None], axis=2).min(1))
+        wg = 1.0 - smooth01((nearest - ub["gumWholeWithinMm"]) / (ub["gumNoneBeyondMm"] - ub["gumWholeWithinMm"]))
+        P[lg_, 2] -= fall(lg_) * wg
+        P[lt_, 2] -= fall(lt_)
+        fitted["lowerTeethSetUnderTheBite"] = dict(upperRowsLowerEdgeMm=round(bite, 2), setDownByMmAtX={str(int(x)): round(float(v), 2) for x, v in zip(xs_, drop)},
+                                                   gumPointsMoved=int((wg * fall(lg_) > 0.05).sum()))
     fitted["teethBroughtOutOfTissueAtRest"] = out_of_lining(P, polys, part_k, D["lipsOffTeeth"]["restClearMm"])
     # the top of the upper gum and the roots of the upper teeth, which no face ever shows, lean back out of the way of
     # the fold of the upper lip: a grin with the lip raised lifts that fold up over them
