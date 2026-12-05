@@ -33878,6 +33878,68 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:40 AM MT",
    "file": "out/work/sound/rest-cuts/B5.07.take1/B5.07.wav"
+  },
+  "e4bdcac07696e53168b7c5a19b0c006bdd8f6d8fa98acd044cbedf629be22442:small.en": {
+   "text": "DAMMIT!",
+   "words": [
+    {
+     "w": "DAMMIT!",
+     "start": 0,
+     "end": 0.68,
+     "p": 0.647
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:41 AM MT",
+   "file": "audio/voice/source/A10.34.take1.wav"
+  },
+  "e4bdcac07696e53168b7c5a19b0c006bdd8f6d8fa98acd044cbedf629be22442:medium.en": {
+   "text": "DAMN IT!",
+   "words": [
+    {
+     "w": "DAMN",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.552
+    },
+    {
+     "w": "IT!",
+     "start": 0.54,
+     "end": 0.7,
+     "p": 0.581
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:41 AM MT",
+   "file": "audio/voice/source/A10.34.take1.wav"
+  },
+  "73e6735fc28e21c049f7314f91f44e5d07ebd787848a8d1c2ba44d096e2ca44a:small.en": {
+   "text": "DAMMIT!",
+   "words": [
+    {
+     "w": "DAMMIT!",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.65
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:41 AM MT",
+   "file": "out/work/sound/rest-cuts/A10.34.take1/A10.34.wav"
+  },
+  "73e6735fc28e21c049f7314f91f44e5d07ebd787848a8d1c2ba44d096e2ca44a:medium.en": {
+   "text": "DAMMIT",
+   "words": [
+    {
+     "w": "DAMMIT",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.565
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:41 AM MT",
+   "file": "out/work/sound/rest-cuts/A10.34.take1/A10.34.wav"
   }
  },
  "rows": {
