@@ -1198,6 +1198,38 @@ REC["eyeballThroughLidMixes"].update({
 })
 del alone0
 lap("lids clear in mixes " + json.dumps({k: REC["eyeballThroughLidMixes"][k] for k in ("mixes", "before", "rounds", "after")}))
+# the trough under the lower lid's edge filled, on the rest alone and after every shape is made (a shape is a move, so it
+# rides on the filled skin as it did on the trough, and no shape's stored moves change). The lid lies on the ball and
+# follows it back, and the bag's crown stands forward again under it: between the two the skin lay behind both (MEASURED
+# Dec 5 on the points at x 48 mm: 3 mm behind, 7 mm under the lid's edge), seen as a second line where F2's bag is one
+# dome. For each point of lidEven's set (none on the lids' edges, none on the folds) the skin's outer points inside the
+# mound's rim within lidEven.fill.halfColumnMm of it across the face, under the opening, are taken as one
+# profile up the face; where the point lies behind the straight line between two points of that profile that stand
+# farther forward above and below it, it comes forward to the line (at most lidEven.fill.mostMm). Forward only: a dome
+# keeps its crown.
+if LE and LE.get("fill"):
+    _FI = LE["fill"]; _fy = np.zeros(len(V)); _inzi = np.zeros(len(V), dtype=bool); _inzi[_zi] = True
+    for _side in ("L", "R"):
+        _rim = np.array(_mound["rim"][_side], dtype=float) * 1e-3
+        _ci = np.where(_cand)[0]; _ci = _ci[_inside(V[_ci][:, [0, 2]], _rim)]
+        _cz = eyes[_side]["c"][2] + _FI["splitOverEyeMm"] * 1e-3
+        for _half in (-1.0,):                               # under the opening only: over it the lid's dome has no such trough
+            _hi = _ci[(V[_ci, 2] - _cz) * _half > 0]
+            for i in _hi[_inzi[_hi]]:
+                _m = _hi[np.abs(V[_hi, 0] - V[i, 0]) < _FI["halfColumnMm"] * 1e-3]
+                _o = _m[np.argsort(V[_m, 2])]; _hull = []
+                for _z, _y in zip(V[_o, 2], V[_o, 1]):
+                    while len(_hull) >= 2 and (_hull[-1][1] - _hull[-2][1]) * (_z - _hull[-2][0]) >= (_y - _hull[-2][1]) * (_hull[-1][0] - _hull[-2][0]):
+                        _hull.pop()
+                    _hull.append((_z, _y))
+                _hz = np.array(_hull)
+                # none toward the corners, where the profile up the face is the nose's flank or the temple and not lid and bag
+                _fy[i] = min(float(np.interp(V[i, 2], _hz[:, 0], _hz[:, 1])) - V[i, 1], 0.0) * (1 - smooth(_FI["acrossMm"][0] * 1e-3, _FI["acrossMm"][1] * 1e-3, abs(V[i, 0] - eyes[_side]["c"][0])))
+    for _ in range(int(_FI["smoothRounds"])):
+        _fy[_zi] = 0.5 * _fy[_zi] + 0.5 * np.array([_fy[_nb[i]].mean() for i in _zi])
+    _fy = np.maximum(_fy * _w * _FI.get("share", 1.0), -_FI["mostMm"] * 1e-3)
+    V[:, 1] += _fy
+    REC["lidFill"] = {"points": int((_fy < -5e-5).sum()), "broughtForwardAtMostMm": round(float(-_fy.min()) * 1e3, 2), "points1mmOrMore": int((_fy < -1e-3).sum())}
 
 # ------------------------------------------------------------------ teeth: no root stands through the mouth's lining at rest
 def crossings(P, soft_tr):
