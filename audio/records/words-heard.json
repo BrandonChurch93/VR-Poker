@@ -23316,6 +23316,134 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:37 AM MT",
    "file": "out/work/sound/rest-cuts/A6.33.take1/A6.33.wav"
+  },
+  "6feb1ba7cb3e33641efbe1870130d66ae1b9da4ac3b2fc3f225ed1768b6c343e:small.en": {
+   "text": "Race. Sorry. Sorry, kid.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.481
+    },
+    {
+     "w": "Sorry.",
+     "start": 1.14,
+     "end": 1.36,
+     "p": 0.987
+    },
+    {
+     "w": "Sorry,",
+     "start": 1.92,
+     "end": 2.2,
+     "p": 0.993
+    },
+    {
+     "w": "kid.",
+     "start": 2.3,
+     "end": 2.52,
+     "p": 0.945
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:38 AM MT",
+   "file": "audio/voice/source/A6.53.take1.wav"
+  },
+  "6feb1ba7cb3e33641efbe1870130d66ae1b9da4ac3b2fc3f225ed1768b6c343e:medium.en": {
+   "text": "Race. Sorry. Sorry, kid.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.831
+    },
+    {
+     "w": "Sorry.",
+     "start": 1.16,
+     "end": 1.44,
+     "p": 0.994
+    },
+    {
+     "w": "Sorry,",
+     "start": 1.86,
+     "end": 2.28,
+     "p": 0.994
+    },
+    {
+     "w": "kid.",
+     "start": 2.46,
+     "end": 2.54,
+     "p": 0.957
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 3:38 AM MT",
+   "file": "audio/voice/source/A6.53.take1.wav"
+  },
+  "5f2cdc55eaaf3af4faaeb9e61e4dba9065a2ac25f48a45b9b6ff561d8e80b11f:small.en": {
+   "text": "Race. Sorry. Sorry, kid.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.256
+    },
+    {
+     "w": "Sorry.",
+     "start": 1.02,
+     "end": 1.28,
+     "p": 0.985
+    },
+    {
+     "w": "Sorry,",
+     "start": 1.88,
+     "end": 2.12,
+     "p": 0.992
+    },
+    {
+     "w": "kid.",
+     "start": 2.22,
+     "end": 2.42,
+     "p": 0.951
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:38 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.53.take1/A6.53.wav"
+  },
+  "5f2cdc55eaaf3af4faaeb9e61e4dba9065a2ac25f48a45b9b6ff561d8e80b11f:medium.en": {
+   "text": "Race. Sorry. Sorry, kid.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.818
+    },
+    {
+     "w": "Sorry.",
+     "start": 1.06,
+     "end": 1.36,
+     "p": 0.99
+    },
+    {
+     "w": "Sorry,",
+     "start": 1.78,
+     "end": 2.18,
+     "p": 0.992
+    },
+    {
+     "w": "kid.",
+     "start": 2.36,
+     "end": 2.44,
+     "p": 0.96
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 3:38 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.53.take1/A6.53.wav"
   }
  },
  "rows": {
