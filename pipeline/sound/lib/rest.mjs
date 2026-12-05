@@ -131,6 +131,18 @@ export const REST9 = {
 export const B626 = { rule: "the lead's ruling B626 (a), Dec 5, 2026", stays: "stays", ships: "ships", out: "out" };
 export const shipOrStay = ({ inList, passes, held }) => (passes && !held ? B626.ships : inList ? B626.stays : B626.out);
 
+/**
+ * The lead's mail B1082 (3), Dec 5, 2026, 2:58 PM MT: "from here it runs every test file of yours that reads what a
+ * unit writes (tests/sound.retime.test.ts among them) before each push, beside the two pinned tests. Say the seconds
+ * this adds a unit; if it is over 60 s, say so and run it every third unit instead, with no push between."
+ * The files: every tests/sound.*.test.ts (48 files, 616 tests). MEASURED Dec 5, 2026, 3:03 to 3:07 PM MT: 247 s,
+ * over 60 s; so every third unit, and once more when the run stops with a commit not pushed. Why: the loop ran only
+ * the two pinned tests, and pushed 15 tips on which tests/sound.retime.test.ts read failed (C6.04, this owner's fault).
+ */
+export const OWN_GATE = { rule: "the lead's mail B1082 (3), Dec 5, 2026", files: /^sound\..+\.test\.ts$/, measuredSeconds: 247, overSeconds: 60, every: 3 };
+/** Are the files run and the branch pushed now? `unpushed`: the units committed since the last push. Pure. */
+export const ownGateDue = ({ unpushed, stopping = false, every = OWN_GATE.every }) => unpushed > 0 && (stopping || unpushed >= every);
+
 /** The parts of the script whose rows are the shop's: none of them is bought unless its id is on the lead's list. */
 export const SHOP_PARTS = ["G", "H"];
 

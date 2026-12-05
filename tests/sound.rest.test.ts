@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
 import { unitState } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
-import { REST9, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9 } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9, OWN_GATE, ownGateDue } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
@@ -376,5 +376,48 @@ describe("a second take's words and its one line of why stand in the plan's row 
     expect(g.ok).toBe(true);
     expect(g.note!.startsWith("remake of take 1 of 1: failed check, ")).toBe(true);
     expect(g.note).toContain(why);
+  });
+});
+
+describe("the loop's gate: my own test files before each push, and a unit that does not fit is skipped (the lead's mail B1082 (3) and (4))", () => {
+  const src = readFileSync(join(root, "pipeline/sound/restbuyer.mjs"), "utf8");
+
+  it("the files are every tests/sound.*.test.ts; they took 247 s, over 60 s, so they run every third unit with no push between", () => {
+    expect(OWN_GATE.measuredSeconds).toBe(247);
+    expect(OWN_GATE.measuredSeconds).toBeGreaterThan(OWN_GATE.overSeconds);
+    expect(OWN_GATE.overSeconds).toBe(60);
+    expect(OWN_GATE.every).toBe(3);
+    expect(OWN_GATE.files.test("sound.retime.test.ts")).toBe(true);
+    expect(OWN_GATE.files.test("sound.listenfirst.test.ts")).toBe(true);
+    expect(OWN_GATE.files.test("talk.siren.test.ts")).toBe(false);
+    expect(ownGateDue({ unpushed: 0 })).toBe(false);
+    expect(ownGateDue({ unpushed: 1 })).toBe(false);
+    expect(ownGateDue({ unpushed: 2 })).toBe(false);
+    expect(ownGateDue({ unpushed: 3 })).toBe(true);
+    // When the run stops, what is committed and not pushed is tested and pushed; nothing to push, nothing run.
+    expect(ownGateDue({ unpushed: 1, stopping: true })).toBe(true);
+    expect(ownGateDue({ unpushed: 0, stopping: true })).toBe(false);
+  });
+
+  it("the loop pushes in one place only, after the files read 0 failed; a failed file stops the run with nothing pushed", () => {
+    expect(src.split('git("push"').length - 1).toBe(1);
+    const fn = src.indexOf("const ownGateAndPush = ");
+    const run = src.indexOf('sh("npx", ["vitest", "run", ...files])', fn);
+    const failed = src.indexOf("if (t.status !== 0)", run);
+    const push = src.indexOf('git("push"', fn);
+    expect(fn).toBeGreaterThan(0);
+    expect(run).toBeGreaterThan(fn);
+    expect(failed).toBeGreaterThan(run);
+    expect(push).toBeGreaterThan(failed);
+    expect(src.slice(failed, push)).toContain(", 28)");
+    expect(src).toContain("if (ownGateDue({ unpushed })) ownGateAndPush();");
+    expect(src).toContain("ownGateDue({ unpushed, stopping: true })");
+  });
+
+  it("a unit that does not fit is skipped for the next that fits: the run no longer stops there", () => {
+    expect(src).not.toContain("no smaller unit after it is bought in its place");
+    expect(src).toContain("is skipped for the next that fits");
+    // The order's walk is what picks it, as before (above: "one that does not fit is passed over"): the loop takes its first.
+    expect(src).toContain("let unit = walk.buy[0] ?? null;");
   });
 });
