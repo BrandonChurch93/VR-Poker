@@ -463,3 +463,84 @@ The rough frame by owner against the shares on `e5575f45` (`drawlines.mjs`, clea
 | the whole frame | 204 | 100 | 396,100 | 200,000 | 104 draws, 196,100 triangles |
 
 Drawn in the shadow pass against the ruling: the shop's house card (6 draws), Donnie's glass (5), Vince's glass (2).
+
+## Fourth round, from 8:12 PM MT (the lead's rulings B402, B406 and the mail after 8:27 PM MT)
+
+Every number below is MEASURED by me on this machine unless it says STATED.
+
+### What was merged, in order (each `git merge --no-ff`, each with the trailer)
+
+| # | unit | commit taken | merge commit | conflicts |
+|---|---|---|---|---|
+| 1 | Sal's scene (`agent/scene-sal-body`) | `9e4494f7c9621b640cbe593106021ffcb52f8745`, the branch's tip then; it holds `9f5af827` (`git merge-base --is-ancestor`, exit 0) | `eeca847053663e9a7cb5679927000c80c183239b` | none |
+| 2 | the words (`agent/ui-words-phase7`) | `1b8f9ae149ae91c5fe91442da603a10f978d6db1` | `34dc29661c96dedac46a613545496b7ab67dd49d` | one, `src/scenes/table/draw.ts` (below) |
+| 3 | the shop (`agent/shop-unit`) | `f4a8ab12` (not `5c8bb3ab`: B406, 5) | `74a21b55c5e1396e0542feb2d0b0e263c50c9389` | none |
+| 4 | Sal's scene again | `0fa46116e53ca211c61884fc50cdb3f588211214` (the rough collar, named by the lead after 8:27 PM MT, before the whole test began) | `cf6bd1b1c8086b1a8bba335f9e2053c44ed4b609` | none |
+
+Between 3 and 4, a commit of the join's own: `2560ee9c28f1117c87989d8487c827b59ac63080`, `drawlines.mjs --help-open` (B402, 2).
+
+The hands: no mail from their unit with a whole `npm test` at 0 failed and the browser project on a named tip had reached me when the shop was in. The round is closed on the three (B406, 3); the hands open the next one.
+
+`places.json`: `npm run sal:places` was run after merge 1 and after merge 4 and leaves the file as merged both times; sha256 `f35fb1f504c0b2ba59c64cef85768d0457f83d427a4e35e7f7711a96e019190d`.
+
+`src/sound/PLAYED.md`: the shop's merge moves lines in `src/shop/`. The tool was run (`npm run sound:played`: 88 rows, 19 played today, 69 planned, 0 UNKNOWN) and leaves the file as merged; sha256 `42074fb75569114f1b3bd54906cbb075404d5f7de83227545b8275eede67e8fb`. Not edited by hand.
+
+### The one conflict: the ranking card's face in `src/scenes/table/draw.ts`
+
+- The table unit's side builds the face's texture, material and geometry once in `buildTable` (so `draw()` allocates nothing). Kept.
+- The words unit's side makes the face a lit material on both tiers (roughness 0.86, both sides, zero self-light), gives it a dog-ear (a plane of 8 by 10 with a lifted corner) and sets it 0.2 mm above the card. Taken, built once as the table's side does.
+- The words unit also set `castShadow = true` on the face. The table's test `tests/table.pbr-and-budget.test.ts` (line 358) holds that the face casts none. With both in one tree that test failed (`[film] ranking_card face castShadow: expected true to be false`). The table's rule is kept: `castShadow = false`. No test of the words asks for the shadow. After it: `tests/table.pbr-and-budget`, `tests/table.draw`, `tests/ui.words.*`: 3 files, 12 of 12 passed.
+
+### `npx tsc --noEmit` exits 1: three errors that are the words unit's own
+
+The same three lines print on the words unit's own tree at `1b8f9ae1` (checked out alone in a scratch worktree, tsc run there). Not mended by me: reported.
+
+- `src/ui/system.ts(174,15)`: TS2339, `ready` does not exist on the type the variable `words` is given.
+- `tests/ui.words.pass5.browser.test.ts(76,11)`: TS2353, `others` does not exist in `PlacerInput`.
+- `tests/ui.words.roughbudget.test.ts(9,90)`: TS2305, `../src/core/world` has no exported member `Tier`.
+
+`npm run build` does not run tsc and exits 0. Vitest does not check types.
+
+### Targeted tests after the three merges (on `74a21b55`)
+
+`npx vitest run --project unit tests/shop. tests/talk tests/scene.sal tests/join.`: 65 files passed, 554 tests passed, 0 failed, 319.87 s.
+
+### Stage 3 on `cf6bd1b1c8086b1a8bba335f9e2053c44ed4b609` (clean tree)
+
+| check | exit | numbers |
+|---|---|---|
+| `npx tsc --noEmit` | 1 | the three errors above |
+| `npm run build` | 0 | `dist/` 1,631 files, 157,135,486 bytes (157.14 MB of 400 MB) |
+| `npm run hostcheck -- --strict` | 0 | 14 of 14 lines PASS; first load 2 files, 1,912,266 bytes; until ready 426 files, 30,634,971 bytes, 17.2 s |
+| `npm run parts` | 1 | 0 of 1,836 parts pass: all 1,836 rows read `stand-in` |
+| the whole `npm test` | running since 8:31 PM MT | to be written here |
+
+Largest hosted files: `models/hands/left-hand.film.glb` 9,351,456 bytes; `models/hands/right-hand.film.glb` 8,951,516; `assets/men/sal-head.film.glb` 8,671,736. None is over 9.5 MB.
+
+### The rough frame by owner against the shares, on `cf6bd1b1` (`drawlines.mjs`, exit 1; `drawlines_rough.json` and its record)
+
+Frame: `hand.before-draw` frame 33, `room.v1`, 1280x720, one sample. Draws and triangles are of both passes.
+
+| owner | draws | share | triangles | share | still over |
+|---|---|---|---|---|---|
+| room | 22 | 20 | 44,410 | 40,000 | 2 draws, 4,410 triangles |
+| table | 53 (24 in the shadow pass) | 20 | 57,708 | 45,000 | 33 draws, 12,708 triangles |
+| Sal | 13 (was 30) | 12 | 28,724 (was 57,156) | 25,000 | 1 draw, 3,724 triangles: his head group 10 draws of 4 and 18,848 triangles of 14,000; his body 2 and 1 of 2 and 1, 9,876 of 10,000, within |
+| Vince | 24 | 12 | 18,176 | 25,000 | 12 draws: body 8 and 8 of 2 and 1, 16,856 triangles of 10,000; glass 2 and 2 of 1 and 0 |
+| Donnie | 37 | 12 | 23,312 | 25,000 | 25 draws: body 12 and 12 of 2 and 1, 22,496 triangles of 10,000; glass 5 and 5 of 1 and 0 |
+| hands | 22 | 6 | 194,448 | 30,000 | 16 draws, 164,448 triangles (not in this round) |
+| shop | 12 | 10 | 24 | 8,000 | 2 draws (the house card: 6 and 6 in the shadow pass) |
+| smoke | 4 | 4 | 1,024 | 1,100 | nothing |
+| words | 0 in this frame; 3 in the frame below | 2 | 472 | none set | 1 draw |
+| the whole frame | 187 (was 204) | 100 | 367,826 (was 396,100) | 200,000 | 87 draws, 167,826 triangles |
+
+The table's triangles went from 57,550 to 57,708 (158 more): the ranking card's face is now a plane of 8 by 10 (160 triangles) where it was 2.
+
+### The words' line, on a frame with a caption up and the help open (B402, 2)
+
+`drawlines.mjs --tier rough --preset night.first --frame 300 --help-open` on `cf6bd1b1` (`drawlines_rough_night.first_300_help.json` and its record). At the frame drawn: 1 caption up (Sal's, placed), the help open.
+
+- `ui.words.rough.lit`: 1 draw, 468 triangles, none in the shadow pass.
+- `ui.words.rough.unlit`: 2 draws, 4 triangles counted (8 in its shape), none in the shadow pass. It is one mesh with one material; the renderer draws it twice. Why: UNKNOWN (not looked into; it is the words unit's mesh).
+- The words together: 3 draws of 2, 472 triangles, 0 in the shadow pass. STATED by the words unit for its own tree: 2 draws, 476 triangles.
+- The whole frame there: 188 draws, 368,178 triangles.

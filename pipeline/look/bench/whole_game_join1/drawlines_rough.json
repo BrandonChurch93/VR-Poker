@@ -1,7 +1,7 @@
 {
  "whole": {
-  "triangles": 396100,
-  "draws": 204
+  "triangles": 367826,
+  "draws": 187
  },
  "lines": [
   {
@@ -16,22 +16,6 @@
    "inMainPass": 12,
    "inShadowPass": 12,
    "trianglesInItsShapes": 11248,
-   "castsShadow": true,
-   "seeThrough": false,
-   "bendsLight": false
-  },
-  {
-   "owner": "Sal",
-   "line": "Sal: body (Scene/sal_skeleton, skinned)",
-   "file": "src/scenes/sal/built/man.ts",
-   "part": "body",
-   "shapes": 10,
-   "materials": 10,
-   "draws": 20,
-   "triangles": 38308,
-   "inMainPass": 10,
-   "inShadowPass": 10,
-   "trianglesInItsShapes": 19154,
    "castsShadow": true,
    "seeThrough": false,
    "bendsLight": false
@@ -133,6 +117,22 @@
    "bendsLight": false
   },
   {
+   "owner": "Sal",
+   "line": "Sal: body (Scene/sal_skeleton, skinned)",
+   "file": "src/scenes/sal/built/man.ts",
+   "part": "body",
+   "shapes": 2,
+   "materials": 2,
+   "draws": 3,
+   "triangles": 9876,
+   "inMainPass": 2,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 7294,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
    "owner": "table",
    "line": "table: ranking_card",
    "file": "src/scenes/table/draw.ts",
@@ -140,10 +140,10 @@
    "shapes": 2,
    "materials": 2,
    "draws": 3,
-   "triangles": 26,
+   "triangles": 184,
    "inMainPass": 2,
    "inShadowPass": 1,
-   "trianglesInItsShapes": 14,
+   "trianglesInItsShapes": 172,
    "castsShadow": true,
    "seeThrough": false,
    "bendsLight": false
@@ -1158,14 +1158,19 @@
   }
  ],
  "sumOfLines": {
-  "draws": 204,
-  "triangles": 396100
+  "draws": 187,
+  "triangles": 367826
  },
  "withoutShapesThatBendLight": {
-  "triangles": 396100,
-  "draws": 204
+  "triangles": 367826,
+  "draws": 187
  },
- "shapes": 115,
+ "shapes": 107,
+ "ui": {
+  "captionsUp": 0,
+  "captions": [],
+  "helpOpen": false
+ },
  "info": {
   "samples": 1,
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
@@ -1174,7 +1179,7 @@
   {
    "owner": "table",
    "draws": 53,
-   "triangles": 57550,
+   "triangles": 57708,
    "inShadowPass": 24
   },
   {
@@ -1182,12 +1187,6 @@
    "draws": 37,
    "triangles": 23312,
    "inShadowPass": 18
-  },
-  {
-   "owner": "Sal",
-   "draws": 30,
-   "triangles": 57156,
-   "inShadowPass": 11
   },
   {
    "owner": "Vince",
@@ -1206,6 +1205,12 @@
    "draws": 22,
    "triangles": 44410,
    "inShadowPass": 0
+  },
+  {
+   "owner": "Sal",
+   "draws": 13,
+   "triangles": 28724,
+   "inShadowPass": 2
   },
   {
    "owner": "shop",
@@ -1249,7 +1254,7 @@
     "draws": 53,
     "inMainPass": 29,
     "inShadowPass": 24,
-    "triangles": 57550,
+    "triangles": 57708,
     "share": {
      "draws": 20,
      "triangles": 45000,
@@ -1257,23 +1262,23 @@
     },
     "over": [
      "33 draws",
-     "12550 triangles"
+     "12708 triangles"
     ]
    },
    {
     "name": "Sal",
     "inner": false,
-    "draws": 30,
-    "inMainPass": 19,
-    "inShadowPass": 11,
-    "triangles": 57156,
+    "draws": 13,
+    "inMainPass": 11,
+    "inShadowPass": 2,
+    "triangles": 28724,
     "share": {
      "draws": 12,
      "triangles": 25000
     },
     "over": [
-     "18 draws",
-     "32156 triangles"
+     "1 draw",
+     "3724 triangles"
     ]
    },
    {
@@ -1296,20 +1301,16 @@
    {
     "name": "Sal: body",
     "inner": true,
-    "draws": 20,
-    "inMainPass": 10,
-    "inShadowPass": 10,
-    "triangles": 38308,
+    "draws": 3,
+    "inMainPass": 2,
+    "inShadowPass": 1,
+    "triangles": 9876,
     "share": {
      "mainDraws": 2,
      "shadowDraws": 1,
      "triangles": 10000
     },
-    "over": [
-     "8 draws in the main pass",
-     "9 draws in the shadow pass",
-     "28308 triangles"
-    ]
+    "over": []
    },
    {
     "name": "Sal: held cards",
@@ -1635,17 +1636,17 @@
    {
     "name": "the whole frame",
     "inner": false,
-    "draws": 204,
+    "draws": 187,
     "inMainPass": null,
     "inShadowPass": null,
-    "triangles": 396100,
+    "triangles": 367826,
     "share": {
      "draws": 100,
      "triangles": 200000
     },
     "over": [
-     "104 draws",
-     "196100 triangles"
+     "87 draws",
+     "167826 triangles"
     ]
    }
   ],
