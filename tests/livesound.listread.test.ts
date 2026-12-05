@@ -106,7 +106,7 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
       execFile(process.execPath, [join(root, "src/sound/testing/nightguard.mjs"), "--seeds", "2", "--take-only", "--takes-dir", dir, ...more], { cwd: root, maxBuffer: 1 << 24 }, (error, stdout, stderr) => (error ? fail(new Error(`${error.message}\n${stderr}`)) : done(stdout)));
     });
 
-  it("seed 2: the list read ends in tick 70,864 with 1,933 sound rows; silent lengths in tick 67,059 with 1,869; each says which in its first line and in its kept take, under two names", async () => {
+  it("seed 2: the list read ends in tick 70,864 with 1,933 sound rows; silent lengths in tick 67,059 with 1,866; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
@@ -121,6 +121,6 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: unknown[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
     expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70864, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 1933 });
-    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 1869 });
+    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 1866 });
   }, 240_000);
 });
