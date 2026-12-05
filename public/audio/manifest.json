@@ -27027,6 +27027,49 @@
     ]
    }
   },
+  "G5.06": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G5.06",
+     "seconds": 0.99,
+     "loop": null,
+     "lufs": -15.7,
+     "peakDb": -2,
+     "index": 0,
+     "id": "G5.06",
+     "take": 1,
+     "source": "audio/voice/cuts/G5.06.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.87
+    },
+    "firstWordAfterSound": 0.111,
+    "words": [
+     {
+      "w": "Even",
+      "start": 0.141,
+      "end": 0.303
+     },
+     {
+      "w": "it",
+      "start": 0.404,
+      "end": 0.444
+     },
+     {
+      "w": "up.",
+      "start": 0.586,
+      "end": 0.647
+     }
+    ]
+   }
+  },
   "G5.12": {
    "kind": "line",
    "pieces": [
@@ -30432,6 +30475,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Brisk.\" starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G5.06",
+   "id": "G5.06",
+   "piece": "G5.06",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Even\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -95241,6 +95293,101 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Brisk.\" starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "G5.06",
+    "piece": "G5.06",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/G5.06.wav",
+    "gainDb": 0,
+    "seconds": 0.99,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.87
+     },
+     "firstWordAfterSound": 0.111,
+     "movedBy": {
+      "start": {
+       "w": "Even",
+       "by": 0.101,
+       "timing": 0.242,
+       "tool": 0.141
+      },
+      "end": {
+       "w": "up.",
+       "by": 0.123,
+       "timing": 0.77,
+       "tool": 0.647
+      }
+     },
+     "words": [
+      {
+       "w": "Even",
+       "start": 0.141,
+       "end": 0.303
+      },
+      {
+       "w": "it",
+       "start": 0.404,
+       "end": 0.444
+      },
+      {
+       "w": "up.",
+       "start": 0.586,
+       "end": 0.647
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G5.06.ogg",
+      "bytes": 9784,
+      "sha256": "58b261f1337d5c72",
+      "seconds": 0.99,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 47520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.990 s on disk against 0.990 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -15.7,
+      "timing": "public/audio/opus/voice/G5.06.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G5.06.mp3",
+      "bytes": 8468,
+      "sha256": "df19a12e26922a72",
+      "seconds": 0.99,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 47520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.990 s on disk against 0.990 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -16.1,
+      "timing": "public/audio/mp3/voice/G5.06.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Even\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

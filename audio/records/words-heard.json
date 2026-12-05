@@ -56031,6 +56031,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:15 PM MT",
    "file": "out/work/sound/rest-cuts/C14.07.take1/C14.07.wav"
+  },
+  "8ab994d50cf553e1d68ccfd2372e2af99bef2d9c0445e4461ff36ec066490042:small.en": {
+   "text": "Even it up.",
+   "words": [
+    {
+     "w": "Even",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.657
+    },
+    {
+     "w": "it",
+     "start": 0.4,
+     "end": 0.56,
+     "p": 0.899
+    },
+    {
+     "w": "up.",
+     "start": 0.56,
+     "end": 0.8,
+     "p": 0.972
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:16 PM MT",
+   "file": "audio/voice/source/G5.06.take1.wav"
+  },
+  "09c02dcb03422e309e5f160c0b7a5ad83792f6bcf2bdc0267e95f98986dc6469:small.en": {
+   "text": "Even it up.",
+   "words": [
+    {
+     "w": "Even",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.655
+    },
+    {
+     "w": "it",
+     "start": 0.3,
+     "end": 0.44,
+     "p": 0.883
+    },
+    {
+     "w": "up.",
+     "start": 0.44,
+     "end": 0.66,
+     "p": 0.973
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:16 PM MT",
+   "file": "out/work/sound/rest-cuts/G5.06.take1/G5.06.wav"
   }
  },
  "rows": {
@@ -78382,6 +78434,48 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:15 PM MT"
+  },
+  "G5.06": {
+   "id": "G5.06",
+   "piece": "rest9",
+   "take": "G5.06.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Even it up.",
+   "cut": {
+    "file": "audio/voice/source/G5.06.take1.wav",
+    "start": 0.11,
+    "end": 1.1
+   },
+   "sha256": "09c02dcb03422e30",
+   "first": {
+    "model": "small.en",
+    "heard": "Even it up.",
+    "pass": true,
+    "want": [
+     "even",
+     "it",
+     "up"
+    ],
+    "got": [
+     "even",
+     "it",
+     "up"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:16 PM MT"
   }
  }
 }

@@ -1,0 +1,195 @@
+{
+ "id": "G5.06",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "G5.06",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G5.06.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, an order] Even it up.",
+ "scene": {
+  "file": "audio/voice/source/G5.06.take1.wav",
+  "start": 0.11,
+  "end": 1.1
+ },
+ "seconds": 0.99,
+ "words": {
+  "start": 0.242,
+  "end": 1.01
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "E",
+   "start": 0.141,
+   "end": 0.182
+  },
+  {
+   "c": "v",
+   "start": 0.182,
+   "end": 0.263
+  },
+  {
+   "c": "e",
+   "start": 0.263,
+   "end": 0.283
+  },
+  {
+   "c": "n",
+   "start": 0.283,
+   "end": 0.303
+  },
+  {
+   "c": " ",
+   "start": 0.303,
+   "end": 0.404
+  },
+  {
+   "c": "i",
+   "start": 0.404,
+   "end": 0.424
+  },
+  {
+   "c": "t",
+   "start": 0.424,
+   "end": 0.444
+  },
+  {
+   "c": " ",
+   "start": 0.444,
+   "end": 0.586
+  },
+  {
+   "c": "u",
+   "start": 0.586,
+   "end": 0.626
+  },
+  {
+   "c": "p",
+   "start": 0.626,
+   "end": 0.647
+  },
+  {
+   "c": ".",
+   "start": 0.647,
+   "end": 0.647
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Even",
+   "start": 0.141,
+   "end": 0.303
+  },
+  {
+   "w": "it",
+   "start": 0.404,
+   "end": 0.444
+  },
+  {
+   "w": "up.",
+   "start": 0.586,
+   "end": 0.647
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "09c02dcb03422e30",
+  "sound": {
+   "from": 0.03,
+   "to": 0.87
+  },
+  "firstWordAfterSound": 0.111,
+  "movedBy": {
+   "start": {
+    "w": "Even",
+    "by": 0.101,
+    "timing": 0.242,
+    "tool": 0.141
+   },
+   "end": {
+    "w": "up.",
+    "by": 0.123,
+    "timing": 0.77,
+    "tool": 0.647
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.194,
+   "end": 0.242
+  },
+  {
+   "c": "E",
+   "start": 0.242,
+   "end": 0.254
+  },
+  {
+   "c": "v",
+   "start": 0.254,
+   "end": 0.266
+  },
+  {
+   "c": "e",
+   "start": 0.266,
+   "end": 0.278
+  },
+  {
+   "c": "n",
+   "start": 0.278,
+   "end": 0.29
+  },
+  {
+   "c": " ",
+   "start": 0.29,
+   "end": 0.37
+  },
+  {
+   "c": "i",
+   "start": 0.37,
+   "end": 0.41
+  },
+  {
+   "c": "t",
+   "start": 0.41,
+   "end": 0.45
+  },
+  {
+   "c": " ",
+   "start": 0.45,
+   "end": 0.53
+  },
+  {
+   "c": "u",
+   "start": 0.53,
+   "end": 0.65
+  },
+  {
+   "c": "p",
+   "start": 0.65,
+   "end": 0.77
+  },
+  {
+   "c": ".",
+   "start": 0.77,
+   "end": 1.01
+  }
+ ]
+}
