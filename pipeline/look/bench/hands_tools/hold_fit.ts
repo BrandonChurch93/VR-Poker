@@ -162,9 +162,11 @@ const solve = async (side: HandSide, plate5: Pose, thumb: number, around: number
   for (let n = 5; n >= 1; n--) {
     const plate = plateForCount(plate5, n);
     const cards = cardsAt(plate, n);
+    // a finger that reaches no card of a smaller fan stays where it was for the fan one card larger
     const curl = fitFingers(clays, thumb, around, cards, rest);
+    rest = curl.slice(1);
     const [r, f] = clays.map((c) => measure(c, curl, 0, around, cards));
-    console.log(`  // ${side}, ${n}: rough / film, mm in: pad ${mm(r!.front["thumb pad"])} / ${mm(f!.front["thumb pad"])}; ${FINGERS.map((g) => `${g} ${mm(r!.back[g])} / ${mm(f!.back[g])}`).join("; ")}; cut: thumb root ${mm(r!.cut["thumb root"])} / ${mm(f!.cut["thumb root"])}, palm ${mm(r!.cut.palm)} / ${mm(f!.cut.palm)}, pad ${mm(r!.cut["thumb pad"])} / ${mm(f!.cut["thumb pad"])}, fingers ${FINGERS.map((g) => `${mm(r!.cut[g])} / ${mm(f!.cut[g])}`).join(", ")}`);
+    console.log(`  // ${side}, ${n}: rough / film, mm in: pad on the top card ${mm(r!.top["thumb pad"])} / ${mm(f!.top["thumb pad"])} (${r!.overTop["thumb pad"]} / ${f!.overTop["thumb pad"]} points over it), on any card ${mm(r!.front["thumb pad"])} / ${mm(f!.front["thumb pad"])}; ${FINGERS.map((g) => `${g} ${mm(r!.back[g])} / ${mm(f!.back[g])}`).join("; ")}; cut: thumb root ${mm(r!.cut["thumb root"])} / ${mm(f!.cut["thumb root"])}, palm ${mm(r!.cut.palm)} / ${mm(f!.cut.palm)}, pad ${mm(r!.cut["thumb pad"])} / ${mm(f!.cut["thumb pad"])}, fingers ${FINGERS.map((g) => `${mm(r!.cut[g])} / ${mm(f!.cut[g])}`).join(", ")}`);
     console.log(`  { p: [${plate.p.map((x) => x.toFixed(5)).join(", ")}], q: [${plate.q.map((x) => x.toFixed(6)).join(", ")}], curl: [${curl.map((x) => x.toFixed(3)).join(", ")}] },`);
   }
 };
