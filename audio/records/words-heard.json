@@ -16244,6 +16244,158 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:26 AM MT",
    "file": "out/work/sound/rest-cuts/B1.13.take1/B1.13.wav"
+  },
+  "93a86f26536272548ab1f94bb58a76e69f5ca6a38e299d8a39e362216c7fcbda:small.en": {
+   "text": "Prepare for the new guy.",
+   "words": [
+    {
+     "w": "Prepare",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.101
+    },
+    {
+     "w": "for",
+     "start": 0.36,
+     "end": 0.52,
+     "p": 0.993
+    },
+    {
+     "w": "the",
+     "start": 0.52,
+     "end": 0.64,
+     "p": 0.991
+    },
+    {
+     "w": "new",
+     "start": 0.64,
+     "end": 0.8,
+     "p": 0.987
+    },
+    {
+     "w": "guy.",
+     "start": 0.8,
+     "end": 1.08,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:26 AM MT",
+   "file": "audio/voice/source/A8.03.take1.wav"
+  },
+  "93a86f26536272548ab1f94bb58a76e69f5ca6a38e299d8a39e362216c7fcbda:medium.en": {
+   "text": "Prepare for the new guy!",
+   "words": [
+    {
+     "w": "Prepare",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.589
+    },
+    {
+     "w": "for",
+     "start": 0.36,
+     "end": 0.56,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 0.56,
+     "end": 0.66,
+     "p": 0.993
+    },
+    {
+     "w": "new",
+     "start": 0.66,
+     "end": 0.82,
+     "p": 0.972
+    },
+    {
+     "w": "guy!",
+     "start": 0.82,
+     "end": 1.1,
+     "p": 0.997
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:26 AM MT",
+   "file": "audio/voice/source/A8.03.take1.wav"
+  },
+  "6e089812fd9edb575aebd8fb639a6ad933390aa0333c7b00f2f8518ccc246d64:small.en": {
+   "text": "Prepare for the new guy!",
+   "words": [
+    {
+     "w": "Prepare",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.261
+    },
+    {
+     "w": "for",
+     "start": 0.22,
+     "end": 0.4,
+     "p": 0.993
+    },
+    {
+     "w": "the",
+     "start": 0.4,
+     "end": 0.52,
+     "p": 0.992
+    },
+    {
+     "w": "new",
+     "start": 0.52,
+     "end": 0.68,
+     "p": 0.986
+    },
+    {
+     "w": "guy!",
+     "start": 0.68,
+     "end": 0.96,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:26 AM MT",
+   "file": "out/work/sound/rest-cuts/A8.03.take1/A8.03.wav"
+  },
+  "6e089812fd9edb575aebd8fb639a6ad933390aa0333c7b00f2f8518ccc246d64:medium.en": {
+   "text": "Prepare for the new guy.",
+   "words": [
+    {
+     "w": "Prepare",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.519
+    },
+    {
+     "w": "for",
+     "start": 0.22,
+     "end": 0.44,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 0.44,
+     "end": 0.54,
+     "p": 0.993
+    },
+    {
+     "w": "new",
+     "start": 0.54,
+     "end": 0.7,
+     "p": 0.973
+    },
+    {
+     "w": "guy.",
+     "start": 0.7,
+     "end": 0.96,
+     "p": 0.997
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:26 AM MT",
+   "file": "out/work/sound/rest-cuts/A8.03.take1/A8.03.wav"
   }
  },
  "rows": {
