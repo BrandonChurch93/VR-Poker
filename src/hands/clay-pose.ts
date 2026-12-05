@@ -7,7 +7,7 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
-import { CUFF, SLEEVE as ARM, SLEEVE_THIN_GLSL, armAimDrawn, type ArmPose } from "./sleeve";
+import { CUFF, SLEEVE as ARM, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAimDrawn, type ArmPose } from "./sleeve";
 import { cuffRide } from "./watch-seat";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
@@ -228,7 +228,7 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   return rig;
 }
 
-type Program = { vertexShader: string; fragmentShader: string };
+type Program = { vertexShader: string; fragmentShader: string; uniforms?: Record<string, { value: unknown }> };
 type Compiled = { onBeforeCompile: (shader: Program, renderer: unknown) => void; customProgramCacheKey: () => string; userData: Record<string, unknown>; needsUpdate: boolean };
 const MAIN = "void main() {";
 const CLIP = "#include <clipping_planes_fragment>";
@@ -257,6 +257,8 @@ function thinSleeveEnd(root: THREE.Object3D): void {
         if (!shader.vertexShader.includes(MAIN) || !shader.fragmentShader.includes(MAIN) || !shader.fragmentShader.includes(CLIP)) {
           throw new Error(`hands: the sleeve's end cannot be thinned: the program of ${mesh.name || "a hand's mesh"} has no place for the rule. The arm's cut end is not drawn whole in its place.`);
         }
+        // the sample's place in the shutter: one number for every material that carries the rule (sleeve.ts, SLEEVE_SHUTTER)
+        (shader.uniforms ??= {})[SLEEVE_THIN_GLSL.shutterUniform] = SLEEVE_SHUTTER;
         shader.vertexShader = shader.vertexShader.replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}`);
         shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${SLEEVE_THIN_GLSL.fragmentHead}\n${MAIN}`).replace(CLIP, `${CLIP}\n\t${SLEEVE_THIN_GLSL.fragmentBody}`);
       };

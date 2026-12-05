@@ -10,12 +10,12 @@ import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose,
 import { captureClayHandRest, disposeClayHandRig, poseClayHand, showClayWatch, type ClayHandRig } from "./clay-pose";
 import { clamp01 } from "./math";
 import { REACH } from "./reach";
-import type { ArmPose } from "./sleeve";
+import { SLEEVE_SHUTTER, sleeveSampleShare, type ArmPose } from "./sleeve";
 import { pageWatchDrawn } from "./watch-seat";
 
 export interface BuiltHands {
   /** Poses both hands from the world; the frame, if given, names the wrists of the ticks before (the sleeve's ease). */
-  draw(world: Readonly<World>, frame?: Pick<FrameInfo, "wristsBefore">): void;
+  draw(world: Readonly<World>, frame?: Partial<Pick<FrameInfo, "wristsBefore" | "shutter" | "tier">>): void;
   dispose(): void;
 }
 
@@ -74,6 +74,9 @@ export const loadBuiltHands = async (
     draw(world, frame) {
       if (disposed) return;
       const lean = headLean(world);
+      // the sleeve's end thins by the samples' coverage: each sample of the frame's tier moves the pattern on by its
+      // own share (sleeve.ts, sleeveSampleShare; ruling B866). 0 with one sample, and where no frame is named.
+      SLEEVE_SHUTTER.value = sleeveSampleShare(frame?.shutter ?? 0, (frame?.tier && config.tiers[frame.tier]?.samples) || 1);
       for (const side of HAND_SIDES) {
         const g = builtHandPose(world, side);
         // no forearm is given: the poser aims the sleeve at the elbow (./sleeve.ts), on the mean line of this tick

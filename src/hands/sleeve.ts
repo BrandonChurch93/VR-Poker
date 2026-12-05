@@ -477,8 +477,43 @@ const half2 = (x: number, y: number): number => {
 };
 /** The level of the picture point (x, y) in the fixed pattern of 4 by 4: one of 0, 1/16 ... 15/16, each once. */
 export const sleeveThinLevel = (x: number, y: number): number => half2(x, y) + half2(x * 0.5, y * 0.5) * 0.25;
-/** Is cloth thinned by `thin` drawn at the picture point (x, y)? The shader's own rule (SLEEVE_THIN_GLSL). */
-export const sleeveThinDrawn = (thin: number, x: number, y: number): boolean => !(thin > sleeveThinLevel(x, y));
+/**
+ * The thinning by the samples' coverage (ruling B866, the dots). A drawn frame is the mean of its tier's samples
+ * (src/core/sampler.ts), and each sample is told where in the open shutter it sits (FrameInfo.shutter: one sample in
+ * each equal slice of the open time, 0 where the tier has one sample). The slice names the sample, and the pattern's
+ * level at a picture point is moved on by that sample's share (sleeveSampleShare): over a frame's 16 samples every
+ * picture point draws the cloth on the same count of them, 16 x (1 - thin) rounded down, so the film tier's cloth
+ * gives out evenly with no dot; over 4 samples the count is within one of 4 x (1 - thin). With one sample the share
+ * is 0 and the pattern stands as it was. The built hands set it at each draw (built.ts); every material that
+ * carries the rule reads this one number.
+ */
+export const SLEEVE_SHUTTER = { value: 0 };
+/**
+ * How far the pattern is moved on for the sample that sits at `shutter` of the open shutter, of a tier of `samples`:
+ * the sample's number (its slice of the shutter) with its binary digits turned about the point, so the samples'
+ * shares are the multiples of 1 / samples, each once (for 4 and 16), and neighbours in time are not neighbours in
+ * the pattern.
+ */
+export const sleeveSampleShare = (shutter: number, samples: number): number => {
+  const n = Math.max(1, Math.floor(samples));
+  if (n === 1 || !Number.isFinite(shutter)) return 0;
+  let i = Math.min(n - 1, Math.max(0, Math.floor(shutter * n + 1e-9)));
+  let f = 1, r = 0;
+  while (i > 0) {
+    f /= 2;
+    r += f * (i % 2);
+    i = Math.floor(i / 2);
+  }
+  return r;
+};
+/**
+ * Is cloth thinned by `thin` drawn at the picture point (x, y) by a sample whose share is `share`
+ * (sleeveSampleShare)? The shader's own rule (SLEEVE_THIN_GLSL).
+ */
+export const sleeveThinDrawn = (thin: number, x: number, y: number, share = 0): boolean => {
+  const level = sleeveThinLevel(x, y) + share;
+  return !(thin > level - Math.floor(level));
+};
 
 /**
  * The same rule for the drawing: what is put into the vertex and the fragment programs of a material that draws the
@@ -486,13 +521,16 @@ export const sleeveThinDrawn = (thin: number, x: number, y: number): boolean => 
  * to the files or to the shapes.
  */
 export const SLEEVE_THIN_GLSL = {
-  key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}`,
+  key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}.by-samples`,
+  /** The uniform that carries the sample's share (SLEEVE_SHUTTER). */
+  shutterUniform: "uSleeveShutter",
   vertexHead: "varying float vSleeveZ;",
   vertexBody: "vSleeveZ = position.z;",
   fragmentHead: [
     "varying float vSleeveZ;",
+    "uniform float uSleeveShutter;",
     "float sleeveHalf2( vec2 p ) { vec2 a = mod( floor( p ), 2.0 ); return fract( a.x * 0.5 + a.y * 0.75 ); }",
     "float sleeveThinLevel( vec2 p ) { return sleeveHalf2( p ) + sleeveHalf2( p * 0.5 ) * 0.25; }",
   ].join("\n"),
-  fragmentBody: `if ( clamp( ( vSleeveZ - ${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)} ) / ${SLEEVE.thinM.toFixed(4)}, 0.0, 1.0 ) > sleeveThinLevel( gl_FragCoord.xy ) ) discard;`,
+  fragmentBody: `if ( clamp( ( vSleeveZ - ${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)} ) / ${SLEEVE.thinM.toFixed(4)}, 0.0, 1.0 ) > fract( sleeveThinLevel( gl_FragCoord.xy ) + uSleeveShutter ) ) discard;`,
 } as const;
