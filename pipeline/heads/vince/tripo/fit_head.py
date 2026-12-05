@@ -442,11 +442,72 @@ def lay(Hd, name):
     w = np.clip((P[:, 1] - K["ringStaysUnderYM"]) / K["ringBlendM"], 0, 1)
     res *= w[:, None]; X = P + (X - P) * w[:, None]
     Y = X + res
+    Ypre = Y.copy()                                                     # before the push out of the eyeballs
     # nothing of the skin inside an eyeball
     pushed = 0
     for c in balls_new:
         v = Y - c; r = np.linalg.norm(v, axis=1); m = (r < R_new + K["lidClearM"]) & (part == 0)
         Y[m] = c + v[m] / r[m, None] * (R_new + K["lidClearM"]); pushed += int(m.sum())
+    # no showing triangle above the neck line turned over against the old head's (lead's B1083 B: on a lid a turned
+    # triangle is a dark speck at the laugh; on the hair's one-sided shell it is a hole). The press turns them
+    # (MEASURED on film: 1 after the bend, 209 after the press and the push out of the eyeballs). Round by round,
+    # where one is turned: what the eyeballs' push itself turned slides toward its neighbours' middle and is pushed
+    # out again; the rest have the press's steps of their points and of the points round them (unturn.rings rings,
+    # one more for every two rounds a triangle stays turned, unturn.ringsMost at most) taken from the steps round
+    # those (each the mean of its neighbours'), so the points leave his surface there; and a sliver still turned
+    # after unturn.sliverAfterRounds has its point over its longest side take that side's step. Left alone: a
+    # triangle the bend itself turned (no step of the press mends it), the triangles under unturn.notUnderYM (the
+    # neck: the lead's ruling waits on the collar), and every point the neck's ring holds.
+    U = K["unturn"]; tsh_ = Hd["tri"][(st[Hd["tri"]] == 0).all(1)]; f0_ = np.cross(P[tsh_[:, 1]] - P[tsh_[:, 0]], P[tsh_[:, 2]] - P[tsh_[:, 0]])
+    turned_ = lambda Q_: (np.cross(Q_[tsh_[:, 1]] - Q_[tsh_[:, 0]], Q_[tsh_[:, 2]] - Q_[tsh_[:, 0]]) * f0_).sum(1) < 0
+    knots_ = lambda Q_: np.stack([np.bincount(winv, weights=Q_[:, c], minlength=nW) for c in range(3)], 1) / cntw[:, None]
+
+    def out_of_the_balls(Q_):
+        Q_ = Q_.copy()
+        for c in balls_new:
+            v = Q_ - c; r = np.linalg.norm(v, axis=1); m = (r < R_new + K["lidClearM"]) & (part == 0)
+            Q_[m] = c + v[m] / r[m, None] * (R_new + K["lidClearM"])
+        return Q_
+    wt_ = ~turned_(X) & (P[tsh_].mean(1)[:, 1] > U["notUnderYM"]); held_w = np.bincount(winv, weights=(w < 1), minlength=nW) > 0; Y_was = Y.copy(); res_ = Ypre - X; skin_w = np.bincount(winv, weights=(part == 0), minlength=nW) > 0
+    region = np.zeros(nW, dtype=bool); slid = np.zeros(nW, dtype=bool); stuck = np.zeros(len(tsh_), dtype=np.int64)
+    low_ = P[tsh_].mean(1)[:, 1] <= U["notUnderYM"]
+    unturned = {"turnedBefore": int((turned_(Y) & wt_).sum()), "rounds": 0, "turnedByTheBendLeftAlone": int(turned_(X).sum()), "turnedUnderTheNeckLineBefore": int((turned_(Y) & low_).sum())}
+    for rnd in range(U["rounds"]):
+        pre = turned_(X + res_) & wt_; Y = out_of_the_balls(X + res_)
+        for _ in range(U["slideRounds"]):
+            b_ = turned_(Y) & wt_ & ~pre
+            if not b_.any():
+                break
+            sl = np.zeros(nW, dtype=bool); sl[winv[tsh_[b_]].ravel()] = True; sl &= skin_w; slid |= sl
+            Yw = knots_(Y); Yw[sl] = 0.5 * Yw[sl] + 0.5 * ((Aw @ Yw) / degw[:, None])[sl]
+            m = sl[winv] & outer; Y[m] = Yw[winv[m]]; Y = out_of_the_balls(Y)
+        m = slid[winv] & outer; res_[m] = Y[m] - X[m]
+        b_ = turned_(Y) & wt_
+        if not b_.any():
+            break
+        unturned["rounds"] = rnd + 1; stuck[b_] += 1
+        for k_ in np.unique(stuck[b_]):
+            new = np.zeros(nW, dtype=bool); new[winv[tsh_[b_ & (stuck == k_)]].ravel()] = True
+            for _ in range(min(U["rings"] + (int(k_) - 1) // 2, U["ringsMost"])):
+                new |= (Aw @ new.astype(np.float64)) > 0
+            region |= new
+        region &= ~held_w
+        rw = knots_(res_)
+        for _ in range(U["evenings"]):
+            rw[region] = ((Aw @ rw) / degw[:, None])[region]
+        m = region[winv] & outer; res_[m] = rw[winv[m]]
+        for t_ in np.where(b_ & (stuck >= U["sliverAfterRounds"]))[0]:
+            q_ = X[tsh_[t_]]; L_ = [np.linalg.norm(q_[(i_ + 1) % 3] - q_[(i_ + 2) % 3]) for i_ in range(3)]; i_ = int(np.argmax(L_))
+            ia, ib, ic = tsh_[t_][(i_ + 1) % 3], tsh_[t_][(i_ + 2) % 3], tsh_[t_][i_]
+            tt = np.clip(((X[ic] - X[ia]) @ (X[ib] - X[ia])) / max(L_[i_] ** 2, 1e-18), 0, 1)
+            res_[(winv == winv[ic]) & outer] = (1 - tt) * res_[ia] + tt * res_[ib]
+    Y = out_of_the_balls(X + res_); mvd_ = np.linalg.norm(Y - Y_was, axis=1)
+    unturned.update({"turnedAfter": int((turned_(Y) & wt_).sum()), "pointsMoved": int((mvd_ > 1e-7).sum()), "movedMostMm": round(float(mvd_.max() * 1e3), 2), "movedMiddleMm": round(float(np.median(mvd_[mvd_ > 1e-7]) * 1e3), 2) if (mvd_ > 1e-7).any() else 0.0})
+    unturned["turnedUnderTheNeckLineAfter"] = int((turned_(Y) & low_).sum()); unturned["turnedByTheBendAndStillTurned"] = int((turned_(Y) & turned_(X)).sum())
+    lf_ = np.where(turned_(Y) & wt_)[0]; im_ = int(np.argmax(mvd_))
+    unturned["stillTurnedAtMmAndItsHairPoints"] = [[round(float(v_ * 1e3), 1) for v_ in Y[tsh_[t_]].mean(0)] + [int((part[tsh_[t_]] == 6).sum())] for t_ in lf_]
+    unturned["mostMovedAtMmAndItsPart"] = [round(float(v_ * 1e3), 1) for v_ in Y[im_]] + [int(part[im_])]
+    unturned["movedOver3Mm"] = int((mvd_ > 0.003).sum()); unturned["hairMovedOver3Mm"] = int(((mvd_ > 0.003) & (part == 6)).sum())
     # the mouth's parts and the skin behind the lips stay under his surface
     inn = np.where((st == 4) | (st == 2))[0]
     d, nb = tree_A.query(Y[inn]); sd = ((Y[inn] - A_P[nb]) * A_N[nb]).sum(1)
@@ -459,7 +520,7 @@ def lay(Hd, name):
     turned = {k_: int(((np.cross(Q_[tsh[:, 1]] - Q_[tsh[:, 0]], Q_[tsh[:, 2]] - Q_[tsh[:, 0]]) * f0).sum(1) < 0).sum()) for k_, Q_ in (("afterTheBend", Hd["X"]), ("afterThePress", Y))}
     rec = {"points": int(len(P)), "showingTriangles": int(len(tsh)), "showingTrianglesTurnedOver": turned, "pressedOntoHisSurface": int((got & ((st == 0) | (st == 3))).sum()), "noPlaceFound": int((~got & ((st == 0) | (st == 3))).sum()),
            "pressStepMm": {"middle": round(float(np.median(off[got]) * 1e3), 2), "p95": round(float(np.percentile(off[got], 95) * 1e3), 2), "most": round(float(off[got].max() * 1e3), 2)},
-           "skinPushedOutOfTheEyeballs": pushed, "mouthPointsPushedUnderHisSurface": int(m.sum()),
+           "skinPushedOutOfTheEyeballs": pushed, "turnedOverUnturned": unturned, "mouthPointsPushedUnderHisSurface": int(m.sum()),
            "show": int((st == 0).sum()), "inTheEyeOpenings": int((st == 1).sum()), "behindTheLips": int((st == 2).sum()), "skinUnderTheHair": int((st == 3).sum()), "mouthParts": int((st == 4).sum())}
     # the shapes: each move through the bend's local frame; the hair's own shell stays still (skin that lies on his
     # painted hair or cloth moves as the old head's skin did: stilled, it tore from its neighbours)
@@ -587,6 +648,10 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     outer_t = np.isin(part[tri[:, 0]], (0, 6))
     # skin wholly out of sight (all three corners in an eye opening, behind the lips or under the hair) takes no room in the pictures
     allhid = np.isin(st[tri], (1, 2, 3)).all(1) & outer_t
+    # but skin under the hair keeps its room: the shell does not cover all of it from every place (MEASURED from the
+    # seat: on film a strip at the temple, on rough a patch over the ear's top, drew the parked texel, white and
+    # stretched along the triangles' edges); with room it takes his hair's colour there
+    allhid &= ~(st[tri] == 3).any(1)
     Fo = tri[outer_t & ~allhid]; Fm = tri[~outer_t | allhid]
     used = np.unique(Fo); re = -np.ones(len(Y), dtype=np.int64); re[used] = np.arange(len(used))
     V = Y[used]; Fc = re[Fo]
@@ -799,10 +864,19 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     nopic = np.isin(part[src_of], (0, 6)) & ~np.isin(np.arange(len(src_of)), slot)
     lin = np.where(SKIN_RGB / 255 <= 0.04045, SKIN_RGB / 255 / 12.92, ((SKIN_RGB / 255 + 0.055) / 1.055) ** 2.4)
     col[nopic, :3] = (lin * full).astype(col.dtype) if col.dtype.kind == "u" else lin
+    # the hair's shell is drawn one-sided: a triangle of it wound against its points' stored facings is a hole from
+    # outside (lead's B1083 A). Each such is wound the other way; no point moves and no facing changes. The hair here
+    # is what the file calls hair: the shell's points and the skin's that lie on his painted hair.
+    fT = np.cross(pos[tris[:, 1]] - pos[tris[:, 0]], pos[tris[:, 2]] - pos[tris[:, 0]]); against = (fT * NRM[tris].sum(1)).sum(1) < 0
+    hair_t = (partn[tris] == 6).any(1); rewound = against & hair_t
+    tris[rewound] = tris[rewound][:, [0, 2, 1]]
+    wound = {"hairTrianglesWoundAgainstTheirFacingsRewound": int(rewound.sum()), "ofThoseWhollyOfTheHair": int((rewound & (partn[tris] == 6).all(1)).sum()), "otherTrianglesOfTheHeadWoundAgainstTheirFacings": int((against & ~hair_t).sum())}
+    lap(f"{name} winding: " + json.dumps(wound))
     rec = {"charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()), "roughnessPicture": S3, "roughnessBytes": len(rb_.getvalue()), "hairTexels": int((A_K[near[:, 0]] == 2).sum()),
            "hairNormal": hair_normal, "texelsDrawn": int(done.sum()), "texelsInTheEyeOpeningsOrBehindTheLips": int(hidden.sum()), "texelsLeftFlat": int((~good).sum() + over.sum()),
            "turnFromTheLaidSurfaceToHisDegrees": {"middle": round(float(np.median(turn[good])), 2), "p95": round(float(np.percentile(turn[good], 95)), 2)},
            "farthestHisSurfaceFromATexelMm": round(float(dist[:, 0].max() * 1e3), 2)}
+    rec["winding"] = wound
     lap(f"{name} unwrapped and drawn: " + json.dumps(rec))
     return {"pos": pos, "nrm": NRM, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "src_of": src_of}, rec
 

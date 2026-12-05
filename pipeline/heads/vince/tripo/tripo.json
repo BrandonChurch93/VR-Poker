@@ -282,6 +282,16 @@
   ],
   "eyeFrontWithinM": 0.006,
   "lidClearM": 0.0004,
+  "unturn": {
+   "rings": 1,
+   "ringsMost": 12,
+   "rounds": 60,
+   "evenings": 400,
+   "slideRounds": 40,
+   "sliverAfterRounds": 3,
+   "notUnderYM": -0.110,
+   "note": "lead's B1083 B: no showing triangle above the neck line (the old head's y over notUnderYM) turned over against the old head's. MEASURED before: film 209 after the press (66 of them under the neck line, 1 turned by the bend itself), rough 7 (2 under the neck line)."
+  },
   "lidRise": {
    "note": "eyeSquint and cheekSquint turn the lower lid up round its eyeball's middle by this much where eyeSquint's own rise is largest (lead's B1069 (3) with the bar of B1097 (1): at the laugh's peak the gap at the ball's middle 0.33 to 0.45 of the iris's width, 0.55 to 0.70 of the closing from the lower lid); the field is evened 'evenings' times over the net; in both shapes the upper lid is held where it is, whole where the blink carries a point down by upperLidHeldOverM or more",
    "eyeSquintM": 0.0019,
