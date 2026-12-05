@@ -520,6 +520,8 @@ def main():
             if (new & ~lining_f[fc]).any():
                 deepest = max(deepest, float(dep[new & ~lining_f[fc]].max()))
                 row.setdefault("secondReading", {})[k] = second.said(b, Q, Pk[new & ~lining_f[fc]])
+                w_ = Pk[new & ~lining_f[fc]]
+                row["secondReading"][k]["whereThePointsLieInTheFilesOwnAxes"] = dict(low=[round(float(v), 4) for v in w_.min(0)], high=[round(float(v), 4) for v in w_.max(0)])
         row["toothGumOrTonguePointsInSkin"] = tooth_skin; row["deepestMm"] = round(deepest, 2); row["pointsInTheMouthLining"] = tooth_lining
         row["skinPointsInsideAnEyeball"] = int(sum((np.linalg.norm(Q[near_eye] - c, axis=1) < R - TOL).sum() for c in eyes.values()))
         # and inside the eye as it is in this face: the ball with its dome over the iris, turned by the eyeLook shares

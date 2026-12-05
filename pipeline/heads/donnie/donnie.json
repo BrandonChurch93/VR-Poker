@@ -3481,7 +3481,8 @@
   "arch": {"halfWidthMm": 39.5, "depthMm": 37.0, "frontYMm": -34.5},
   "upper": {
    "edgeZMm": -94.5, "leanMmPerMm": 0.2, "cornerPower": 4.0, "roundPower": 3.0, "widerBy": 0.06,
-   "teeth": [[14.0, 12.0, 0.0, 1.8, 6.5], [10.5, 11.0, 0.6, 1.8, 6.0], [9.5, 11.5, 0.3, 2.6, 7.0], [8.5, 9.5, 1.2, 5.0, 8.0], [8.5, 9.0, 1.5, 5.5, 8.5], [10.5, 8.5, 1.8, 7.0, 9.5]],
+   "teeth": [[14.0, 16.0, 0.0, 1.8, 7.0], [10.5, 15.0, 0.8, 1.8, 6.5], [9.5, 15.0, 1.8, 2.6, 7.5], [8.5, 12.5, 3.2, 5.0, 8.0], [8.5, 11.5, 4.2, 5.5, 8.5], [10.5, 10.5, 4.6, 7.0, 9.5]],
+   "teethNote": "MEASURED on the first build (3x laughing mouth): with teeth 12 mm high the gum showed as a band 4 mm high over them, the lip's edge standing 13.5 mm over the biting edge; F3 shows no gum. The teeth are 16 mm high at the middle and the gum starts 0.9 of the way up. F3's row rises to the sides (its fifth tooth's edge about 5.8 mm over the middle one's on the 3x pair): each tooth's edge stands that much higher from the middle out.",
    "film": {"fineTeeth": 5, "rings": [-0.97, -0.85, -0.55, 0.0, 0.55, 0.85, 0.97], "round": 10, "ringsBehind": [-0.8, 0.0, 0.8], "roundBehind": 6},
    "rough": {"fineTeeth": 5, "rings": [-0.9, -0.6, 0.0, 0.6, 0.9], "round": 8, "ringsBehind": [-0.8, 0.0, 0.8], "roundBehind": 6}
   },
@@ -3492,9 +3493,10 @@
    "rough": {"fineTeeth": 5, "rings": [-0.8, 0.0, 0.8], "round": 6, "ringsBehind": [-0.8, 0.0, 0.8], "roundBehind": 5}
   },
   "gums": {
-   "heightMm": 9.0, "crownShownShare": 0.8, "pastLastToothMm": 1.0,
+   "heightMm": 6.5, "heightNote": "MEASURED on the build with the gum 9 mm high over the taller teeth: 3 of the rough gum's points stood 2.35 mm inside the lining at the open laugh; at 6.5 see the record.", "crownShownShare": 0.9, "pastLastToothMm": 1.0,
    "film": {"stations": 41, "loop": [[0.0, 0.4, 0.0], [0.0, 1.0, 0.35], [0.1, 0.6, 1.0], [0.9, -0.6, 1.0], [1.0, -1.0, 0.35], [1.0, -0.4, 0.0]]},
-   "rough": {"stations": 15, "loop": [[0.0, 0.5, 0.0], [0.05, 0.8, 1.0], [0.95, -0.8, 1.0], [1.0, -0.5, 0.0]]}
+   "rough": {"stations": 15, "loop": [[0.0, 0.2, 0.0], [0.3, -0.6, 1.0], [0.95, -0.8, 1.0], [1.0, -0.5, 0.0]]},
+   "roughNote": "MEASURED at the open laugh on the rough head with the gum's front standing 0.8 mm outside the teeth's: 6 of its points at the middle (x within 8.4 mm, 73.6 to 80.1 mm under the eye line) lay up to 2.35 mm inside the thinned upper lip. The rough gum's front now leans back from the neck up."
   },
   "tongue": {
    "tipYMm": -25.5, "widestYMm": -4.0, "backYMm": 34.0, "halfWidthMm": 22.0, "floorZMm": -105.0,
