@@ -133,7 +133,7 @@
     "note": "MEASURED Dec 4: one point of an upper front tooth lay level with the line where the lips meet (z -109.29 mm): a line to the front crossed the lips 0 times 0.1 mm lower and 2 times 0.1 mm higher, and the exporter counted it as 1 point through. A tooth point that lies level with such an edge is moved this far into its own row (upper up, lower down)."},
   "colours": {
     "note": "sRGB 0-255, read off the sheets by eye; turned to linear in the file",
-    "skin": [212, 160, 138], "hair": [50, 46, 50], "brow": [56, 52, 58], "teeth": [226, 216, 190], "tongue": [186, 104, 100], "gums": [168, 88, 88],
+    "skin": [212, 160, 138], "hair": [37, 22, 28], "brow": [56, 52, 58], "teeth": [226, 216, 190], "tongue": [186, 104, 100], "gums": [168, 88, 88],
     "mouth_interior": [52, 20, 20], "eye": [203, 190, 177], "iris": [26, 17, 15], "toothpick": [214, 170, 112]
   }
 }
