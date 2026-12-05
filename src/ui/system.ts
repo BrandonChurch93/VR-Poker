@@ -3,7 +3,7 @@
 // the help is open, the name of the player's hand, and which screen the page is on.
 // init and step run with no browser; the drawing is in words3d.ts, loaded only by build.
 import { copy } from "../copy";
-import { readingFocusDepthM, stepReadingFocus, type FocusRamp } from "../capture/focus";
+import { readingFocusTarget, stepReadingFocus, type FocusRamp } from "../capture/focus";
 import type { ManName } from "../game/events";
 import type { ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
@@ -355,8 +355,14 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   (u as { refusalLine?: string | null }).refusalLine =
     cache.refusalText !== null && tick < cache.refusalUntilTick ? cache.refusalText : null;
 
-  // B542 (2): Dynamic thin-lens reading focus (0.2 s to raised watch/card, 0.2 s back when lowered).
-  (u as { focus?: FocusRamp }).focus = stepReadingFocus(cache.focusRamp, readingFocusDepthM(world), ctx.clock.tickHz);
+  // B542 (2) & B550 (3): Dynamic thin-lens reading focus (0.2 s to raised watch/help or looked-at player card, 0.2 s back).
+  const focusTarget = readingFocusTarget(world, Boolean(cache.focusRamp.heldEngaged));
+  (u as { focus?: FocusRamp }).focus = stepReadingFocus(
+    cache.focusRamp,
+    focusTarget.depthM,
+    ctx.clock.tickHz,
+    focusTarget.heldEngaged,
+  );
 
   // Captions: every spoken line being said shows the part of its words that is due now.
   const before = u.captions;
