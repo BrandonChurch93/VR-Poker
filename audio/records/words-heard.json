@@ -50214,6 +50214,110 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 8:47 AM MT",
    "file": "out/work/sound/rest-cuts/B7.17.take1/B7.17.wav"
+  },
+  "66e0458c3f2b68a8527937edd4218946fe0bc5376747ff94cced7cd41357f794:small.en": {
+   "text": "Oh, man down!",
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.636
+    },
+    {
+     "w": "man",
+     "start": 0.96,
+     "end": 1.46,
+     "p": 0.845
+    },
+    {
+     "w": "down!",
+     "start": 1.46,
+     "end": 2.02,
+     "p": 0.974
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:47 AM MT",
+   "file": "audio/voice/source/C5.02.take1.wav"
+  },
+  "66e0458c3f2b68a8527937edd4218946fe0bc5376747ff94cced7cd41357f794:medium.en": {
+   "text": "Oh, man down!",
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.695
+    },
+    {
+     "w": "man",
+     "start": 1.04,
+     "end": 1.46,
+     "p": 0.91
+    },
+    {
+     "w": "down!",
+     "start": 1.46,
+     "end": 2.06,
+     "p": 0.995
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:48 AM MT",
+   "file": "audio/voice/source/C5.02.take1.wav"
+  },
+  "0e3ee0956ffdf3102e6d1db8c9f0aaccca5b564800fc5c51ca3161906bd4de53:small.en": {
+   "text": "Oh, man down!",
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.637
+    },
+    {
+     "w": "man",
+     "start": 0.9,
+     "end": 1.4,
+     "p": 0.829
+    },
+    {
+     "w": "down!",
+     "start": 1.4,
+     "end": 1.98,
+     "p": 0.976
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:48 AM MT",
+   "file": "out/work/sound/rest-cuts/C5.02.take1/C5.02.wav"
+  },
+  "0e3ee0956ffdf3102e6d1db8c9f0aaccca5b564800fc5c51ca3161906bd4de53:medium.en": {
+   "text": "Oh, man down!",
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.663
+    },
+    {
+     "w": "man",
+     "start": 0.98,
+     "end": 1.4,
+     "p": 0.903
+    },
+    {
+     "w": "down!",
+     "start": 1.4,
+     "end": 2.02,
+     "p": 0.996
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:48 AM MT",
+   "file": "out/work/sound/rest-cuts/C5.02.take1/C5.02.wav"
   }
  },
  "rows": {
