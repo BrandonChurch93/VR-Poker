@@ -130,8 +130,10 @@ const nightOf = (seed: number): Read => {
  * the men's night.
  * Dec 5, 3:57 PM MT: 22 / 25 / 38 counted on 2abc67ed, the tree for the eleventh WITHOUT Sal's b5a45067 and aec69cdb
  * (the lead's B1128 (2)), wrong 0 and big equal to the old rule's on all three.
+ * Dec 5, 4:15 PM MT: 15 / 31 / 38 counted on af61f94a, the same tree WITHOUT Sal's f4ddd9d4 as well (B963 (3), the
+ * lead's B1156): the counts of ad6669fb, wrong 0 and big equal to the old rule's on all three.
  */
-const PINNED: Record<number, number> = { 2: 22, 3: 25, 1987: 38 };
+const PINNED: Record<number, number> = { 2: 15, 3: 31, 1987: 38 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {
