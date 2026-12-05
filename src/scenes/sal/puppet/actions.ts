@@ -733,7 +733,11 @@ export const LOOK_ACTIONS: readonly string[] = ["look at the player", "look at a
 export const LOOK_VARIANTS = 3;
 
 export const actionOf = (name: string): ActionDef => {
-  const def = ACTIONS[name];
+  const def = Object.prototype.hasOwnProperty.call(ACTIONS, name) ? ACTIONS[name] : undefined;
   if (!def) throw new Error(`men: no action "${name}" in the action table`);
   return def;
 };
+
+/** Safe lookup for runtime state that may contain an unknown or corrupted action name: falls back to `idle`. */
+export const safeActionOf = (name: string): ActionDef =>
+  Object.prototype.hasOwnProperty.call(ACTIONS, name) ? ACTIONS[name]! : ACTIONS.idle!;

@@ -1,0 +1,134 @@
+{
+  "commit": "ad1e5dba",
+  "distM": 0.295,
+  "rough": {
+    "help": {
+      "darkRGB": [
+        20,
+        10,
+        5
+      ],
+      "darkL": 0.0038,
+      "brightRGB": [
+        173,
+        137,
+        104
+      ],
+      "brightL": 0.2778,
+      "contrastRatio": 6.1
+    },
+    "watch": {
+      "darkRGB": [
+        10,
+        2,
+        0
+      ],
+      "darkL": 0.0011,
+      "brightRGB": [
+        168,
+        131,
+        99
+      ],
+      "brightL": 0.2546,
+      "contrastRatio": 5.96
+    }
+  },
+  "preview": {
+    "help": {
+      "darkRGB": [
+        23,
+        27,
+        39
+      ],
+      "darkL": 0.0111,
+      "brightRGB": [
+        173,
+        137,
+        103
+      ],
+      "brightL": 0.2775,
+      "contrastRatio": 5.36
+    },
+    "watch": {
+      "darkRGB": [
+        18,
+        8,
+        1
+      ],
+      "darkL": 0.003,
+      "brightRGB": [
+        166,
+        130,
+        98
+      ],
+      "brightL": 0.2495,
+      "contrastRatio": 5.65
+    }
+  },
+  "filmTable": {
+    "help": {
+      "darkRGB": [
+        22,
+        29,
+        39
+      ],
+      "darkL": 0.012,
+      "brightRGB": [
+        173,
+        137,
+        103
+      ],
+      "brightL": 0.2775,
+      "contrastRatio": 5.29
+    },
+    "watch": {
+      "darkRGB": [
+        21,
+        9,
+        2
+      ],
+      "darkL": 0.0036,
+      "brightRGB": [
+        165,
+        129,
+        95
+      ],
+      "brightL": 0.2453,
+      "contrastRatio": 5.51
+    }
+  },
+  "filmCard": {
+    "intercepted": true,
+    "focusM": 0.295,
+    "help": {
+      "darkRGB": [
+        14,
+        22,
+        32
+      ],
+      "darkL": 0.0077,
+      "brightRGB": [
+        173,
+        137,
+        104
+      ],
+      "brightL": 0.2778,
+      "contrastRatio": 5.68
+    },
+    "watch": {
+      "darkRGB": [
+        16,
+        3,
+        0
+      ],
+      "darkL": 0.0018,
+      "brightRGB": [
+        167,
+        132,
+        99
+      ],
+      "brightL": 0.2562,
+      "contrastRatio": 5.92
+    }
+  }
+}

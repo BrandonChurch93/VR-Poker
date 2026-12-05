@@ -19,7 +19,7 @@
 import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
 import { CRATE, ROOM, SEATS, SIDE_TABLE, TABLE, type Box } from "./layout";
-import { kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
+import { hasKind, kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 
 export const SIM = {
   gravity: 9.81,
@@ -34,16 +34,68 @@ export const SIM = {
   bounceMin: 0.35,
   /** No thing is thrown faster than this, metres a second. */
   maxSpeed: 18,
+  /** Maximum angular speed accepted from external spin inputs, rad/s. */
+  maxSpin: 100,
   /** A knock from another thing faster than this puts a tall thing on its side. */
   tipSpeed: 0.45,
   /** A held thing dipped less than this into a top lies on the top; deeper, it is put outside the side. */
   dipM: 0.12,
   /** How much of its speed a thing keeps off a wall, a man or the side of the table. */
   wallBounce: 0.25,
+  /**
+   * A flat thing wider than the rail (today the house card: 0.125 m against the rail's 0.083 m) cannot lie
+   * on the rail, nor on the felt with an end up the rail's inner face: it slides toward the middle of the
+   * table at this speed, metres a second, until the whole of it lies on the felt. kit/13-SHOP.md, line 29:
+   * the house card "lies on the player's side of the table".
+   */
+  railSlipSpeed: 0.3,
+  /** Minimum ticks between repeated physics impact events for the same thing and surface (~50 ms at 60 Hz). */
+  impactCooldownTicks: 3,
 } as const;
 
-export const isFlat = (t: Thing): boolean => kindOf(t.kind).flat;
-export const tipped = (t: Thing): boolean => t.data.tip === true;
+/** Clamps a 3D point to finite coordinates inside the room bounds (`ROOM`), for safe spatial audio & event placement. */
+export const clampInRoom = (at: Vec3): Vec3 => {
+  const rx = Array.isArray(at) ? at[0] : NaN;
+  const ry = Array.isArray(at) ? at[1] : NaN;
+  const rz = Array.isArray(at) ? at[2] : NaN;
+  const x = Number.isFinite(rx) ? Math.min(ROOM.x1, Math.max(ROOM.x0, rx)) : (rx === Infinity ? ROOM.x1 : rx === -Infinity ? ROOM.x0 : 0);
+  const y = Number.isFinite(ry) ? Math.min(ROOM.ceiling, Math.max(0, ry)) : (ry === Infinity ? ROOM.ceiling : ry === -Infinity ? 0 : TABLE.feltY);
+  const z = Number.isFinite(rz) ? Math.min(ROOM.z1, Math.max(ROOM.z0, rz)) : (rz === Infinity ? ROOM.z1 : rz === -Infinity ? ROOM.z0 : 0);
+  return [x, y, z];
+};
+
+/** Clamps an event speed to a finite non-negative number bounded by `SIM.maxSpeed`. */
+export const sanitizeEventSpeed = (speed: number): number =>
+  Number.isFinite(speed) ? Math.max(0, Math.min(SIM.maxSpeed, speed)) : 0;
+
+/** Replaces non-finite velocity components with 0 and clamps magnitude to `maxSpeed` without overflow or Infinity*0 NaNs. */
+export const clampVelocity = (v: Vec3, maxSpeed: number = SIM.maxSpeed): Vec3 => {
+  if (!Array.isArray(v) || v.length < 3) return [0, 0, 0];
+  const x = Number.isFinite(v[0]) ? v[0] : 0;
+  const y = Number.isFinite(v[1]) ? v[1] : 0;
+  const z = Number.isFinite(v[2]) ? v[2] : 0;
+  const speed = Math.hypot(x, y, z);
+  if (!Number.isFinite(speed)) {
+    const m = Math.max(Math.abs(x), Math.abs(y), Math.abs(z));
+    if (!Number.isFinite(m) || m === 0) return [0, 0, 0];
+    const nx = x / m;
+    const ny = y / m;
+    const nz = z / m;
+    const n = Math.hypot(nx, ny, nz) || 1;
+    return [(nx / n) * maxSpeed, (ny / n) * maxSpeed, (nz / n) * maxSpeed];
+  }
+  if (speed > maxSpeed) {
+    const keep = maxSpeed / speed;
+    return [x * keep, y * keep, z * keep];
+  }
+  return [x, y, z];
+};
+
+/** Replaces non-finite angular velocity components with 0 and caps spin magnitude to `SIM.maxSpin`. */
+export const sanitizeSpin = (w: Vec3): Vec3 => clampVelocity(w, SIM.maxSpin);
+
+export const isFlat = (t: Thing): boolean => Boolean(t && hasKind(t.kind) && kindOf(t.kind).flat);
+export const tipped = (t: Thing): boolean => Boolean(t?.data?.tip === true);
 /** Half the height of a thing as it stands or lies now. */
 export const halfOf = (t: Thing): number => {
   const kind = kindOf(t.kind);
@@ -52,7 +104,8 @@ export const halfOf = (t: Thing): number => {
 export const radiusOf = (t: Thing): number => plainRadius(kindOf(t.kind));
 export const undersideOf = (t: Thing): number => t.p[1] - halfOf(t);
 /** A thing the solver moves: not held, not with a man, not put away, not on a computed path. */
-export const isFree = (t: Thing): boolean => t.heldBy === null && (t.where === "table" || t.where === "floor" || t.where === "air") && !t.data.path;
+export const isFree = (t: Thing): boolean =>
+  Boolean(t && hasKind(t.kind) && t.heldBy === null && (t.where === "table" || t.where === "floor" || t.where === "air") && !t.data?.path);
 
 // ---- the solids ----
 export interface Ground {
@@ -114,13 +167,14 @@ export const pileUnder = (list: readonly Thing[], self: Thing): number => {
   let selfAt = -1;
   for (let i = 0; i < list.length; i++) {
     const g = list[i];
+    if (!g || g === self || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
     const dx = x - g.p[0];
     if (dx > FAR || dx < -FAR) continue;
     const dz = z - g.p[2];
     if (dz > FAR || dz < -FAR) continue;
-    if (g === self || g.p[1] > y) continue;
+    if (g.p[1] > y) continue;
     // A flat thing that lies on something holds up what lies on it, moving or not; one in the air holds up nothing.
-    if (g.heldBy !== null || g.data.path || (g.where !== "table" && g.where !== "floor") || !isFlat(g)) continue;
+    if (g.heldBy !== null || g.data?.path || (g.where !== "table" && g.where !== "floor") || !isFlat(g)) continue;
     if (g.p[1] === y) {
       // Two at the very same height (two cards that slid to one spot): the earlier of the list is the lower.
       if (selfAt < 0) selfAt = list.indexOf(self);
@@ -151,10 +205,15 @@ export const supportOf = (list: readonly Thing[], t: Thing): number => groundAt(
  * out of every solid. Dipped a little into a top, it lies on the top; deeper, it is outside the nearest side.
  */
 export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
-  let [x, y, z] = p;
+  const px = Array.isArray(p) ? p[0] : NaN;
+  const py = Array.isArray(p) ? p[1] : NaN;
+  const pz = Array.isArray(p) ? p[2] : NaN;
+  let x = Number.isFinite(px) ? px : (px === Infinity ? ROOM.x1 - radius : px === -Infinity ? ROOM.x0 + radius : 0);
+  let y = Number.isFinite(py) ? py : (py === Infinity ? ROOM.ceiling - half : py === -Infinity ? half : TABLE.feltY + half);
+  let z = Number.isFinite(pz) ? pz : (pz === Infinity ? ROOM.z1 - radius : pz === -Infinity ? ROOM.z0 + radius : 0);
   x = Math.min(ROOM.x1 - radius, Math.max(ROOM.x0 + radius, x));
   z = Math.min(ROOM.z1 - radius, Math.max(ROOM.z0 + radius, z));
-  y = Math.min(ROOM.ceiling - half, y);
+  y = Math.min(ROOM.ceiling - half, Math.max(half, y));
   for (const m of MEN_SOLIDS) {
     const d = Math.hypot(x - m.x, z - m.z);
     if (d < m.r + radius) {
@@ -164,6 +223,8 @@ export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
       z = m.z + nz * (m.r + radius);
     }
   }
+  const cx = x;
+  const cz = z;
   const ground = groundAt(x, z);
   if (y - half < ground.y) {
     const deep = ground.y - (y - half);
@@ -175,7 +236,7 @@ export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
       x = nx * (TABLE.radius + radius + 1e-6);
       z = nz * (TABLE.radius + radius + 1e-6);
       // Outside the table it may still be over a side spot or in a man: then it lies on the table's top after all.
-      if (insideASolid([x, y, z], half, radius) !== null) { x = p[0]; z = p[2]; y = ground.y + half; }
+      if (insideASolid([x, y, z], half, radius) !== null) { x = cx; z = cz; y = ground.y + half; }
     } else y = ground.y + half;
   }
   return [x, y, z];
@@ -184,9 +245,62 @@ export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
 // ---- making and waking ----
 export const wake = (t: Thing) => {
   t.asleep = false;
+  if (!t.data) t.data = {};
   t.data.rest = 0;
 };
-const say = (things: ThingsSlice, row: ThingHappening) => void things.happened.push(row);
+const say = (things: ThingsSlice, row: ThingHappening) => {
+  const safeRow: ThingHappening = {
+    ...row,
+    at: clampInRoom(row.at),
+    speed: sanitizeEventSpeed(row.speed),
+  };
+  if (safeRow.what === "hit" || safeRow.what === "landed") {
+    for (let i = things.happened.length - 1; i >= 0; i--) {
+      const prev = things.happened[i];
+      if (prev.what === safeRow.what && prev.id === safeRow.id && prev.on === safeRow.on) {
+        if (safeRow.speed > prev.speed) {
+          prev.speed = safeRow.speed;
+          prev.at = safeRow.at;
+        }
+        return;
+      }
+    }
+  }
+  things.happened.push(safeRow);
+};
+/**
+ * Emits a physics impact ("hit" or "landed") with per-thing/per-surface cooldown stored in `t.data`
+ * (plain world state per kit/03-METHOD.md, never a side WeakMap) so substep/piece chatter cannot flood audio.
+ */
+const sayImpact = (
+  things: ThingsSlice,
+  t: Thing,
+  what: "hit" | "landed",
+  at: Vec3,
+  speed: number,
+  on: string,
+  tick?: number,
+) => {
+  if (!t.data) t.data = {};
+  if (tick !== undefined && Number.isFinite(tick)) {
+    const tickKey = what === "hit" ? "lastHitTick" : "lastLandTick";
+    const onKey = what === "hit" ? "lastHitOn" : "lastLandOn";
+    const prevTick = t.data[tickKey];
+    const prevOn = t.data[onKey];
+    if (
+      prevOn === on &&
+      typeof prevTick === "number" &&
+      Number.isFinite(prevTick) &&
+      tick > prevTick &&
+      tick - prevTick < SIM.impactCooldownTicks
+    ) {
+      return;
+    }
+    t.data[tickKey] = tick;
+    t.data[onKey] = on;
+  }
+  say(things, { what, id: t.id, at, speed, on });
+};
 const q3 = (p: Vec3): Vec3 => [p[0], p[1], p[2]];
 
 export const makeThing = (things: ThingsSlice, kind: string, at: Vec3, more: Partial<Pick<Thing, "id" | "q" | "owner" | "data" | "where">> = {}): Thing => {
@@ -213,9 +327,23 @@ export const thingById = (things: ThingsSlice, id: string): Thing | undefined =>
 
 /** Sets a thing down at rest at a place, by rule: on the top under it and on any flat things there. */
 export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Quat) => {
-  const ground = groundAt(x, z);
-  t.p = [x, 1e9, z];
-  t.q = q;
+  const r = radiusOf(t);
+  const rx = Number.isFinite(x) ? x : (x === Infinity ? ROOM.x1 - r : x === -Infinity ? ROOM.x0 + r : 0);
+  const rz = Number.isFinite(z) ? z : (z === Infinity ? ROOM.z1 - r : z === -Infinity ? ROOM.z0 + r : 0);
+  let sx = Math.min(ROOM.x1 - r, Math.max(ROOM.x0 + r, rx));
+  let sz = Math.min(ROOM.z1 - r, Math.max(ROOM.z0 + r, rz));
+  t.q = qUnit(q);
+  // A thing too wide for the rail is never laid on it, nor half on it: asked for there, it is laid at the
+  // nearest place where the whole of it lies on the felt. So no sleeper rests on the rail (ruling B356;
+  // the house card "lies on the player's side of the table", kit/13-SHOP.md line 29).
+  const kind = hasKind(t.kind) ? kindOf(t.kind) : null;
+  const far = Math.hypot(sx, sz);
+  if (kind && tooWideForRail(kind) && far > 1e-9 && far <= TABLE.radius) {
+    const most = TABLE.feltRadius - reachAlong(t.q, kind, sx / far, sz / far) - 1e-6;
+    if (far > most) { sx *= Math.max(0, most) / far; sz *= Math.max(0, most) / far; }
+  }
+  const ground = groundAt(sx, sz);
+  t.p = [sx, 1e9, sz];
   t.v = [0, 0, 0];
   t.w = [0, 0, 0];
   t.heldBy = null;
@@ -224,7 +352,8 @@ export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Qu
   t.data.rest = 0;
   t.where = ground.name === "floor" ? "floor" : "table";
   t.data.on = ground.name;
-  t.p[1] = ground.y + pileUnder(things.list, t) + halfOf(t);
+  if (ground.name !== "floor" && "leftTable" in t.data) delete t.data.leftTable;
+  t.p[1] = Math.min(ROOM.ceiling - halfOf(t), ground.y + pileUnder(things.list, t) + halfOf(t));
 };
 
 // ---- one thing, one piece of its path ----
@@ -237,7 +366,7 @@ const bounceOff = (t: Thing, nx: number, nz: number, keep: number) => {
 };
 
 /** Moves a thing by one piece of path and keeps it out of every solid. Returns what it touched. */
-const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: number, kind: Kind) => {
+const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: number, kind: Kind, tick?: number) => {
   const half = halfOf(t);
   const r = radiusOf(t);
   const under = t.p[1] - half;
@@ -284,8 +413,9 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
     } else if (was <= TABLE.feltRadius && now > TABLE.feltRadius) {
       const nx = -x / now;
       const nz = -z / now;
-      x = -nx * TABLE.feltRadius;
-      z = -nz * TABLE.feltRadius;
+      const inset = TABLE.feltRadius - SIM.eps;
+      x = -nx * inset;
+      z = -nz * inset;
       bounceOff(t, nx, nz, 0.1);
       touched = "rail";
     }
@@ -338,7 +468,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
     y = top + half;
     const fall = -t.v[1];
     if (fall > SIM.bounceMin) {
-      say(things, { what: "landed", id: t.id, at: [x, y, z], speed: fall, on: ground.name });
+      sayImpact(things, t, "landed", [x, y, z], fall, ground.name, tick);
       t.v[1] = fall * kind.bounce;
       t.v[0] *= 0.8;
       t.v[2] *= 0.8;
@@ -354,7 +484,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
     touched = "wall";
   }
   t.p[1] = y;
-  if (touched && speed > SIM.bounceMin) say(things, { what: "hit", id: t.id, at: q3(t.p), speed, on: touched });
+  if (touched && speed > SIM.bounceMin) sayImpact(things, t, "hit", q3(t.p), speed, touched, tick);
   return touched;
 };
 
@@ -370,13 +500,69 @@ const settleTurn = (t: Thing, kind: Kind) => {
   t.w = [0, 0, 0];
 };
 
-const stepOne = (things: ThingsSlice, t: Thing, h: number) => {
+const isBadPos = (p: unknown): boolean =>
+  !Array.isArray(p) ||
+  p.length < 3 ||
+  !Number.isFinite(p[0]) ||
+  !Number.isFinite(p[1]) ||
+  !Number.isFinite(p[2]) ||
+  Math.abs(p[0]) > 1e3 ||
+  Math.abs(p[1]) > 1e3 ||
+  Math.abs(p[2]) > 1e3;
+
+const isBadQuat = (q: unknown): boolean =>
+  !Array.isArray(q) || q.length < 4 || !Number.isFinite(q[0]) || !Number.isFinite(q[1]) || !Number.isFinite(q[2]) || !Number.isFinite(q[3]);
+
+const isBadVec3 = (v: unknown): boolean =>
+  !Array.isArray(v) || v.length < 3 || !Number.isFinite(v[0]) || !Number.isFinite(v[1]) || !Number.isFinite(v[2]);
+
+/**
+ * How far a flat thing reaches from its middle along a way on the table (nx, nz, of length one), as it
+ * is turned: half of its own rectangle's breadth that way.
+ */
+const reachAlong = (q: Quat, kind: Kind, nx: number, nz: number): number => {
+  const ax = qTurn(q, [1, 0, 0]);
+  const az = qTurn(q, [0, 0, 1]);
+  return (Math.abs(nx * ax[0] + nz * ax[2]) * kind.size[0] + Math.abs(nx * az[0] + nz * az[2]) * kind.size[2]) / 2;
+};
+/** A flat thing wider than the rail cannot lie on it: today the house card alone (0.19 x 0.125 m; the rail is 0.083 m). */
+const tooWideForRail = (kind: Kind): boolean => !!kind.flat && Math.min(kind.size[0], kind.size[2]) > TABLE.radius - TABLE.feltRadius;
+
+/**
+ * The way toward the middle of the table for a flat thing that is wider than the rail and does not lie
+ * wholly on the felt (its middle on the rail, or on the felt nearer the rail than its own reach that way);
+ * null for every other thing and place.
+ */
+export const slipOffRail = (t: Thing, kind: Kind): [number, number] | null => {
+  if (!tooWideForRail(kind)) return null;
+  const d = Math.hypot(t.p[0], t.p[2]);
+  if (!(d > 1e-9) || d > TABLE.radius) return null;
+  const nx = -t.p[0] / d;
+  const nz = -t.p[2] / d;
+  return d > TABLE.feltRadius - reachAlong(t.q, kind, nx, nz) ? [nx, nz] : null;
+};
+
+const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
+  if (!hasKind(t.kind)) return;
+  if (!t.data) t.data = {};
   const kind = kindOf(t.kind);
   const half = halfOf(t);
+  if (isBadPos(t.p)) {
+    t.p = keepOut(t.p, half, radiusOf(t));
+  }
+  if (isBadQuat(t.q)) {
+    t.q = qUnit(t.q);
+  }
+  if (isBadVec3(t.v)) {
+    t.v = clampVelocity(t.v, SIM.maxSpeed);
+  }
+  if (isBadVec3(t.w)) {
+    t.w = sanitizeSpin(t.w);
+  }
   const top = supportOf(things.list, t);
   const onSomething = t.p[1] - half <= top + SIM.eps && t.v[1] <= 0;
   if (onSomething) {
-    t.p[1] = top + half;
+    t.p[1] = Math.min(ROOM.ceiling - half, top + half);
     t.v[1] = 0;
     // Sliding or rolling: the surface slows it by a fixed amount each step and stops it dead at the end.
     const speed = Math.hypot(t.v[0], t.v[2]);
@@ -390,6 +576,14 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number) => {
       t.v[2] *= keep;
     }
     if (t.w[0] !== 0 || t.w[1] !== 0 || t.w[2] !== 0 || t.kind === "card") settleTurn(t, kind);
+    const slip = slipOffRail(t, kind);
+    if (slip) {
+      const inward = t.v[0] * slip[0] + t.v[2] * slip[1];
+      if (inward < SIM.railSlipSpeed) {
+        t.v[0] += (SIM.railSlipSpeed - inward) * slip[0];
+        t.v[2] += (SIM.railSlipSpeed - inward) * slip[1];
+      }
+    }
   } else {
     t.v[1] -= SIM.gravity * h;
     const keep = Math.max(0, 1 - kind.air * h);
@@ -400,22 +594,18 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number) => {
     const wn = Math.hypot(t.w[0], t.w[1], t.w[2]);
     if (wn > 0) t.q = qUnit(qMul(qAxis([t.w[0] / wn, t.w[1] / wn, t.w[2] / wn], wn * h), t.q));
   }
-  const speed = Math.hypot(t.v[0], t.v[1], t.v[2]);
-  if (speed > SIM.maxSpeed) {
-    const keep = SIM.maxSpeed / speed;
-    t.v = [t.v[0] * keep, t.v[1] * keep, t.v[2] * keep];
-  }
+  t.v = clampVelocity(t.v, SIM.maxSpeed);
   const dx = t.v[0] * h;
   const dy = t.v[1] * h;
   const dz = t.v[2] * h;
   const far = Math.hypot(dx, dy, dz);
-  if (far === 0) return;
+  if (!Number.isFinite(far) || far === 0) return;
   const pieces = Math.max(1, Math.ceil(far / SIM.pieceM));
-  for (let i = 0; i < pieces; i++) movePiece(things, t, t.v[0] * h / pieces, t.v[1] * h / pieces, t.v[2] * h / pieces, kind);
+  for (let i = 0; i < pieces; i++) movePiece(things, t, t.v[0] * h / pieces, t.v[1] * h / pieces, t.v[2] * h / pieces, kind, tick);
 };
 
 /** Things that are not flat push each other apart, seen from above, and the tall ones may go over. */
-const pushApart = (things: ThingsSlice) => {
+const pushApart = (things: ThingsSlice, tick?: number) => {
   // The free things that are not flat, in the order of the list: nothing in here makes a thing free or not
   // free, so the pairs are the same pairs in the same order as over the whole list.
   const list = things.list.filter((t) => isFree(t) && !isFlat(t));
@@ -446,15 +636,15 @@ const pushApart = (things: ThingsSlice) => {
         for (const [t, dv] of [[a, push / ma], [b, push / mb]] as const) {
           if (kindOf(t.kind).tips && !tipped(t) && dv > SIM.tipSpeed) tipOver(things, t);
         }
-        if (closing > SIM.bounceMin) say(things, { what: "hit", id: a.id, at: q3(a.p), speed: closing, on: b.id });
+        if (closing > SIM.bounceMin) sayImpact(things, a, "hit", q3(a.p), closing, b.id, tick);
       }
       // Apart, by weight, each along the line between them; a solid in the way stops its share.
       const over = ra + rb - d;
       const shareA = mb / (ma + mb);
       wake(a);
       wake(b);
-      movePiece(things, a, -nx * over * shareA, 0, -nz * over * shareA, kindOf(a.kind));
-      movePiece(things, b, nx * over * (1 - shareA), 0, nz * over * (1 - shareA), kindOf(b.kind));
+      movePiece(things, a, -nx * over * shareA, 0, -nz * over * shareA, kindOf(a.kind), tick);
+      movePiece(things, b, nx * over * (1 - shareA), 0, nz * over * (1 - shareA), kindOf(b.kind), tick);
     }
   }
 };
@@ -464,12 +654,16 @@ export const tipOver = (things: ThingsSlice, t: Thing) => {
   if (tipped(t) || !kindOf(t.kind).tips) return;
   const under = undersideOf(t);
   t.data.tip = true;
-  t.p[1] = under + halfOf(t);
-  t.q = qOnItsSide(Math.atan2(t.v[0], t.v[2]) + Math.PI / 2);
+  t.p[1] = Number.isFinite(under) ? under + halfOf(t) : TABLE.feltY + halfOf(t);
+  t.p = clampInRoom(t.p);
+  const vx = Number.isFinite(t.v[0]) ? t.v[0] : 0;
+  const vz = Number.isFinite(t.v[2]) ? t.v[2] : 0;
+  t.q = qOnItsSide(Math.atan2(vx, vz) + Math.PI / 2);
   wake(t);
-  say(things, { what: "tipped", id: t.id, at: q3(t.p), speed: Math.hypot(t.v[0], t.v[2]), on: String(t.data.on) });
-  if (typeof t.data.fill === "number" && t.data.fill > 0) {
-    say(things, { what: "spill", id: t.id, at: q3(t.p), speed: t.data.fill, on: String(t.data.on) });
+  say(things, { what: "tipped", id: t.id, at: q3(t.p), speed: Math.hypot(vx, vz), on: String(t.data.on ?? "felt") });
+  if (typeof t.data.fill === "number" && Number.isFinite(t.data.fill) && t.data.fill > 0) {
+    const fill = Math.min(1, t.data.fill);
+    say(things, { what: "spill", id: t.id, at: q3(t.p), speed: fill, on: String(t.data.on ?? "felt") });
     t.data.fill = 0;
   }
 };
@@ -500,7 +694,7 @@ interface Seen {
 }
 const seen = new WeakMap<ThingsSlice, Seen>();
 const WHERE_CODE: Record<string, number> = { table: 1, floor: 2, hand: 3, man: 4, air: 5, away: 6 };
-const flagsOf = (t: Thing): number => (t.asleep ? 1 : 0) + (t.heldBy !== null ? 2 : 0) + (t.data.path ? 4 : 0) + (t.data.tip === true ? 8 : 0) + 16 * (WHERE_CODE[t.where] ?? 7);
+const flagsOf = (t: Thing): number => (t.asleep ? 1 : 0) + (t.heldBy !== null ? 2 : 0) + (t.data?.path ? 4 : 0) + (t.data?.tip === true ? 8 : 0) + 16 * (WHERE_CODE[t.where] ?? 7);
 const remember = (things: ThingsSlice) => {
   const list = things.list;
   let s = seen.get(things);
@@ -511,11 +705,11 @@ const remember = (things: ThingsSlice) => {
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
     const o = i * SEEN_PER;
-    s.ids[i] = t.id;
-    s.kinds[i] = t.kind;
-    s.n[o] = t.p[0]; s.n[o + 1] = t.p[1]; s.n[o + 2] = t.p[2];
-    s.n[o + 3] = t.q[0]; s.n[o + 4] = t.q[1]; s.n[o + 5] = t.q[2]; s.n[o + 6] = t.q[3];
-    s.n[o + 7] = flagsOf(t);
+    s.ids[i] = t?.id ?? "";
+    s.kinds[i] = t?.kind ?? "";
+    s.n[o] = t?.p?.[0] ?? 0; s.n[o + 1] = t?.p?.[1] ?? 0; s.n[o + 2] = t?.p?.[2] ?? 0;
+    s.n[o + 3] = t?.q?.[0] ?? 0; s.n[o + 4] = t?.q?.[1] ?? 0; s.n[o + 5] = t?.q?.[2] ?? 0; s.n[o + 6] = t?.q?.[3] ?? 1;
+    s.n[o + 7] = t ? flagsOf(t) : 0;
   }
 };
 /**
@@ -530,10 +724,17 @@ const changedSince = (things: ThingsSlice): number[] | null => {
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
     const o = i * SEEN_PER;
-    if (s.ids[i] !== t.id || s.kinds[i] !== t.kind) return null;
+    if (!t || s.ids[i] !== t.id || s.kinds[i] !== t.kind) return null;
     const n = s.n;
-    if (n[o] === t.p[0] && n[o + 1] === t.p[1] && n[o + 2] === t.p[2] && n[o + 3] === t.q[0] && n[o + 4] === t.q[1] && n[o + 5] === t.q[2] && n[o + 6] === t.q[3] && n[o + 7] === flagsOf(t)) continue;
-    out.push(n[o], n[o + 2], t.p[0], t.p[2]);
+    const px = t.p?.[0] ?? NaN;
+    const py = t.p?.[1] ?? NaN;
+    const pz = t.p?.[2] ?? NaN;
+    const qx = t.q?.[0] ?? NaN;
+    const qy = t.q?.[1] ?? NaN;
+    const qz = t.q?.[2] ?? NaN;
+    const qw = t.q?.[3] ?? NaN;
+    if (n[o] === px && n[o + 1] === py && n[o + 2] === pz && n[o + 3] === qx && n[o + 4] === qy && n[o + 5] === qz && n[o + 6] === qw && n[o + 7] === flagsOf(t)) continue;
+    out.push(n[o], n[o + 2], px, pz);
   }
   return out;
 };
@@ -542,32 +743,37 @@ const changedSince = (things: ThingsSlice): number[] | null => {
 export const forgetWhatWasSeen = (things: ThingsSlice): void => void seen.delete(things);
 
 /** One tick of every free thing: the substeps of the fixed clock, then what rests goes to sleep, then what lost its support wakes. */
-export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
+export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: number) => {
   const h = 1 / (clock.tickHz * clock.physicsSubsteps);
   const list = things.list;
   // Nothing free is awake: no substep moves anything and no pair is pushed apart (a pair needs one awake).
   let awake = false;
-  for (let i = 0; i < list.length && !awake; i++) awake = !list[i].asleep && isFree(list[i]);
+  for (let i = 0; i < list.length && !awake; i++) awake = Boolean(list[i] && !list[i].asleep && isFree(list[i]));
   if (awake) {
     for (let s = 0; s < clock.physicsSubsteps; s++) {
-      for (const t of list) if (isFree(t) && !t.asleep) stepOne(things, t, h);
-      pushApart(things);
+      for (const t of list) if (isFree(t) && !t.asleep) stepOne(things, t, h, tick);
+      pushApart(things, tick);
     }
     for (const t of list) {
       if (!isFree(t) || t.asleep) continue;
+      if (!t.data) t.data = {};
       const ground = groundAt(t.p[0], t.p[2]);
       const on = undersideOf(t) <= supportOf(list, t) + SIM.eps;
       const was = t.where;
       t.where = !on ? "air" : ground.name === "floor" ? "floor" : "table";
       if (on) t.data.on = ground.name;
-      if (t.where === "floor" && was !== "floor") say(things, { what: "left_table", id: t.id, at: q3(t.p), speed: Math.hypot(t.v[0], t.v[1], t.v[2]), on: "floor" });
+      if (t.where === "table" && "leftTable" in t.data) delete t.data.leftTable;
+      if (t.where === "floor" && was !== "floor" && t.data.leftTable !== true) {
+        t.data.leftTable = true;
+        say(things, { what: "left_table", id: t.id, at: q3(t.p), speed: Math.hypot(t.v[0], t.v[1], t.v[2]), on: "floor" });
+      }
       const slow = on && Math.hypot(t.v[0], t.v[1], t.v[2]) < SIM.restSpeed;
       t.data.rest = slow ? Number(t.data.rest ?? 0) + 1 : 0;
       if (slow && Number(t.data.rest) >= SIM.restTicks) {
         t.v = [0, 0, 0];
         settleTurn(t, kindOf(t.kind));
         // Laid to rest by rule: on the top under it and on the flat things lying lower there.
-        t.p[1] = supportOf(list, t) + halfOf(t);
+        t.p[1] = Math.min(ROOM.ceiling - halfOf(t), supportOf(list, t) + halfOf(t));
         t.asleep = true;
       }
     }
@@ -578,7 +784,15 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
   const changed = changedSince(things);
   if (changed === null || changed.length > 0) {
     for (const t of list) {
-      if (!t.asleep || !isFree(t)) continue;
+      if (!t || !t.asleep || !isFree(t)) continue;
+      if (isBadPos(t.p) || isBadQuat(t.q) || isBadVec3(t.v) || isBadVec3(t.w)) {
+        if (isBadPos(t.p)) t.p = keepOut(t.p, halfOf(t), radiusOf(t));
+        if (isBadQuat(t.q)) t.q = qUnit(t.q);
+        if (isBadVec3(t.v)) t.v = clampVelocity(t.v, SIM.maxSpeed);
+        if (isBadVec3(t.w)) t.w = sanitizeSpin(t.w);
+        wake(t);
+        continue;
+      }
       if (changed !== null) {
         let near = false;
         for (let c = 0; c < changed.length && !near; c += 2) near = Math.abs(t.p[0] - changed[c]) <= FAR && Math.abs(t.p[2] - changed[c + 1]) <= FAR;
@@ -595,9 +809,11 @@ export const letFly = (t: Thing, v: Vec3, w: Vec3 = [0, 0, 0]) => {
   t.heldBy = null;
   t.data.path = false;
   t.where = "air";
-  const speed = Math.hypot(v[0], v[1], v[2]);
-  const keep = speed > SIM.maxSpeed ? SIM.maxSpeed / speed : 1;
-  t.v = [v[0] * keep, v[1] * keep, v[2] * keep];
-  t.w = [w[0], w[1], w[2]];
+  if (!Number.isFinite(t.p[0]) || !Number.isFinite(t.p[1]) || !Number.isFinite(t.p[2])) {
+    t.p = keepOut(t.p, halfOf(t), radiusOf(t));
+  }
+  t.q = qUnit(t.q);
+  t.v = clampVelocity(v, SIM.maxSpeed);
+  t.w = sanitizeSpin(w);
   wake(t);
 };

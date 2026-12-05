@@ -1,0 +1,32 @@
+{
+  "made": "Dec 4, 2026, 5:39 PM MT",
+  "commit": "852228e6a3bb4c42d21c4115b4c42beb4f7b58cc",
+  "changes": 0,
+  "what": "table proof",
+  "file": "crop_felt_rail_film.jpg",
+  "sha256": "7dc82ac59f4fa9745fcc0c07d3b4e7ce106da99d5df8b6bef3093ab2fea353f1",
+  "left": "the build, 3x",
+  "right": "approved picture V1, 3x (a /tmp copy; sha256 417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26)",
+  "zoom": 3,
+  "resample": "bicubic",
+  "tier": "film",
+  "view": "room.v1",
+  "boxes": [
+    {
+      "what": "felt and rail, near left",
+      "buildBoxAt2720": [
+        470,
+        1170,
+        640,
+        360
+      ],
+      "approvedBoxAt2720": [
+        180,
+        1170,
+        640,
+        360
+      ]
+    }
+  ],
+  "stillCommit": "852228e6"
+}

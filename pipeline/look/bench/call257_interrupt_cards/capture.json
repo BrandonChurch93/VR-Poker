@@ -1,0 +1,105 @@
+{
+  "capturedAt": "2026-12-04T05:32:51.681Z",
+  "elapsedSeconds": 80.5,
+  "shots": [
+    {
+      "id": "idle_rest",
+      "label": "idle-at-the-table.1 @ s0 (home rest)",
+      "action": "idle",
+      "variant": 0,
+      "step": 0,
+      "totalSteps": 44,
+      "befores": [],
+      "look": "straight",
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call257_interrupt_cards/raw/idle_rest.png"
+    },
+    {
+      "id": "sip_to_fold_s3",
+      "label": "Tile 5: sip@s25 -> fold @ s3/9 (mid-sip interrupt)",
+      "action": "fold",
+      "variant": 0,
+      "step": 3,
+      "totalSteps": 33,
+      "befores": [
+        {
+          "action": "sip",
+          "variant": 0,
+          "prevSteps": 25
+        }
+      ],
+      "look": "straight",
+      "tick": 4487,
+      "draws": 240.75,
+      "triangles": 494940,
+      "rawFile": "pipeline/look/bench/call257_interrupt_cards/raw/sip_to_fold_s3.png"
+    },
+    {
+      "id": "double_interrupt_s2",
+      "label": "Tile 6 FIXED: sip@s25 -> fold@s3 -> idle @ s2/9 (double interrupt)",
+      "action": "idle",
+      "variant": 0,
+      "step": 2,
+      "totalSteps": 44,
+      "befores": [
+        {
+          "action": "fold",
+          "variant": 0,
+          "prevSteps": 3
+        },
+        {
+          "action": "sip",
+          "variant": 0,
+          "prevSteps": 25
+        }
+      ],
+      "look": "straight",
+      "tick": 4487,
+      "draws": 240.5,
+      "triangles": 494898.75,
+      "rawFile": "pipeline/look/bench/call257_interrupt_cards/raw/double_interrupt_s2.png"
+    },
+    {
+      "id": "sip_to_idle_s2",
+      "label": "sip@s25 -> idle @ s2/9 (single interrupt mid-blend)",
+      "action": "idle",
+      "variant": 0,
+      "step": 2,
+      "totalSteps": 44,
+      "befores": [
+        {
+          "action": "sip",
+          "variant": 0,
+          "prevSteps": 25
+        }
+      ],
+      "look": "straight",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call257_interrupt_cards/raw/sip_to_idle_s2.png"
+    },
+    {
+      "id": "sip_to_idle_s10",
+      "label": "sip@s25 -> idle @ s10 (post-blend recovery, fan back in hand)",
+      "action": "idle",
+      "variant": 0,
+      "step": 10,
+      "totalSteps": 44,
+      "befores": [
+        {
+          "action": "sip",
+          "variant": 0,
+          "prevSteps": 25
+        }
+      ],
+      "look": "straight",
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call257_interrupt_cards/raw/sip_to_idle_s10.png"
+    }
+  ]
+}

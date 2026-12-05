@@ -1,0 +1,54 @@
+{
+  "git_sha": "2a30cc5d904501b39ca9adb80cfa8572708e4fce",
+  "git_short": "2a30cc5d",
+  "git_branch": "agent/scene-vince",
+  "git_clean": true,
+  "vince_seat_blender": [
+    -0.859,
+    0.0,
+    0.0
+  ],
+  "table_felt_z": 0.735,
+  "table_rail_top_z": 0.747,
+  "glass_table_pos_blender": [
+    -0.39,
+    0.112,
+    0.735
+  ],
+  "glass_table_radius_from_center_m": 0.4058,
+  "glass_table_clearance_inside_felt_m": 0.1112,
+  "actions": {
+    "idle_home": {
+      "glass_mode": "table",
+      "card_fan_min_z_m": 0.8759,
+      "card_fan_clearance_above_rail_m": 0.1289,
+      "glass_min_z_m": 0.735,
+      "glass_clearance_above_rail_m": -0.012,
+      "glass_to_head_clearance_m": 0.4271
+    },
+    "look_at_cards_f12": {
+      "glass_mode": "table",
+      "card_fan_min_z_m": 0.9534,
+      "card_fan_clearance_above_rail_m": 0.2064,
+      "glass_min_z_m": 0.735,
+      "glass_clearance_above_rail_m": -0.012,
+      "glass_to_head_clearance_m": 0.4508
+    },
+    "push_a_bet_f14": {
+      "glass_mode": "table",
+      "card_fan_min_z_m": 0.8759,
+      "card_fan_clearance_above_rail_m": 0.1289,
+      "glass_min_z_m": 0.735,
+      "glass_clearance_above_rail_m": -0.012,
+      "glass_to_head_clearance_m": 0.4886
+    },
+    "sip_drink_f26": {
+      "glass_mode": "hand",
+      "card_fan_min_z_m": 0.8759,
+      "card_fan_clearance_above_rail_m": 0.1289,
+      "glass_min_z_m": 1.1932,
+      "glass_clearance_above_rail_m": 0.4462,
+      "glass_to_head_clearance_m": 0.0799
+    }
+  }
+}

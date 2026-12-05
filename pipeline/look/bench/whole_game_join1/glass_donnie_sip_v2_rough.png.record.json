@@ -1,0 +1,104 @@
+{
+  "made": "Dec 5, 2026, 12:05 AM MT",
+  "agent": "whole_game_joiner",
+  "commit": "d9b37b72313d36b3c70f2b2a9312e2972ea5e4fb",
+  "configSha256": "174dc43ee166c3f2dc4a3d2c2617d45a0bfb91fd1b5dc08609aa27d4c0255033",
+  "lookSha256": "b05e11984984d01eb8f7571b58652c89ecf7a291f8bc57b3c8572fe959e2fbf7",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "whole-game join: Donnie's sip from the seat (B471)",
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "name": "1280x720"
+  },
+  "seed": 2,
+  "preset": "night.first",
+  "live": {
+    "tick": 6042
+  },
+  "view": "room.v2",
+  "seats": {
+    "Sal": {
+      "action": "idle",
+      "tableGlasses": 1,
+      "tableAt": [
+        [
+          0.219,
+          0.783,
+          -0.38
+        ]
+      ],
+      "tableWhere": [
+        "table"
+      ],
+      "ownGlasses": 0,
+      "ownMeshes": [],
+      "drawn": 1
+    },
+    "Vince": {
+      "action": "idle",
+      "tableGlasses": 1,
+      "tableAt": [
+        [
+          -0.39,
+          0.783,
+          -0.112
+        ]
+      ],
+      "tableWhere": [
+        "table"
+      ],
+      "ownGlasses": 1,
+      "ownMeshes": [
+        {
+          "mesh": "vince.prop.glassWall",
+          "under": "vince.prop.glassWall",
+          "at": [
+            -0.335,
+            0.783,
+            -0.158
+          ],
+          "triangles": 152
+        }
+      ],
+      "drawn": 2
+    },
+    "Donnie": {
+      "action": "sip",
+      "tableGlasses": 1,
+      "tableAt": [
+        [
+          0.398,
+          0.783,
+          -0.143
+        ]
+      ],
+      "tableWhere": [
+        "table"
+      ],
+      "ownGlasses": 1,
+      "ownMeshes": [
+        {
+          "mesh": "donnie_glass",
+          "under": "donnie_glass",
+          "at": [
+            0.56,
+            1.17,
+            0.01
+          ],
+          "triangles": 181
+        }
+      ],
+      "drawn": 2
+    }
+  }
+}

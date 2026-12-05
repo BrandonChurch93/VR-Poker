@@ -1,0 +1,55 @@
+{
+  "made": "Dec 4, 2026, 3:59 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "one frame of a gag's take from the seat (view room.v1), in the middle of the first line said for the gag's event",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "gag": "temper.sal.3",
+  "preset": "gag.temper.sal.3",
+  "event": {
+    "event": "temper.sal.3",
+    "when": "Sal, at the last step, has taken his fine from the money in front of the player",
+    "man": "Sal",
+    "moment": "H2.m02",
+    "temper": 0
+  },
+  "frame": 387,
+  "tickOfTheTake": 774,
+  "line": {
+    "id": "H2.02",
+    "speaker": "Sal",
+    "startTick": 714,
+    "endTick": 1014
+  },
+  "linesOfTheMomentInTheTake": [
+    {
+      "id": "H2.02",
+      "speaker": "Sal",
+      "startTick": 714,
+      "endTick": 1014
+    }
+  ],
+  "bought": [],
+  "take": {
+    "ticks": 1320,
+    "sha256": "bf3ae703d4b00e8bfe833b524320c5b3b47ce15d79ac02a31a7e324941fa090a"
+  },
+  "drawSeconds": 3.61
+}

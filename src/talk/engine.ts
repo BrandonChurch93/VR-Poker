@@ -121,6 +121,8 @@ interface Play {
   keepUntilHand: number;
   /** Goes ahead of the other waiting moments of its level. */
   ahead: boolean;
+  /** An exchange on a buy: what is left unsaid of it is dropped for the night once an answer that goes ahead has started in front of it. */
+  givesWay?: boolean;
   /** A paused story whose hand ended: it waits for the next shuffle (D3.m04, then D3.m03). */
   held: boolean;
   /** Its first line does not start before this tick (D1.m15: its own wait after the siren's fall). */
@@ -568,6 +570,7 @@ export const createTalk = (options: TalkOptions): Talk => {
       keepUntilHand: fire.keepUntilHand ?? 0,
       ahead: !!fire.ahead,
       held: false,
+      ...(fire.givesWay ? { givesWay: true } : {}),
     };
     queue.push(play);
     return play;
@@ -665,6 +668,15 @@ export const createTalk = (options: TalkOptions): Talk => {
         if (other === play || !other.started || other.level < 3 || play.level > 2) continue;
         if (other.kind === "story") pause(other);
         else drop(other, "cut by a line of level 1 or 2 and dropped for the night");
+      }
+    // A line of an answer that goes ahead has the floor now. An exchange on a buy that had started, and has
+    // lines not yet said, is dropped for the night by the same rule: it is not
+    // finished and not started again that night (the lead's ruling B369). No line is stopped by this: the answer
+    // waited for the line that was being said to end, as any line of its level does.
+    if (!under && play.ahead)
+      for (const other of [...queue]) {
+        if (other === play || !other.givesWay || !other.started || other.level !== play.level) continue;
+        drop(other, `an answer to what the player did (${play.moment.id}) went ahead of the rest of it: dropped for the night`);
       }
   };
 

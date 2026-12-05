@@ -1,0 +1,363 @@
+# The table unit's working notes (table_builder_twenty)
+
+A running log so the work can be picked up from the repo alone. Times are Mountain Time, Dec 4, 2026.
+
+- 1:54 PM. Merged `origin/main` (fc7c1554) into `agent/blender-table` (tip c40998ad): merge commit b95384a4. MEASURED: 0 conflicts; `main` changed no file in the table's folders since the merge base 49b92567, and the branch changed no file outside them.
+- 1:55 PM. On b95384a4: `npx tsc --noEmit` exit 0 (MEASURED); `npm run build` exit 0 (MEASURED); the whole `npm test` started.
+- 2:30 PM. The whole run is still going (browser files). One file has failed so far: `tests/page.contextlost.test.ts`, third test, at 240,008 ms (the test's own limit). The first two tests of that file took 181,921 ms and 183,005 ms. To be settled: whether the table's built models (drawn on this branch, not on `main`) make the page slow enough to cross that limit.
+
+## Dec 4, 2026, 2:56 PM MT: why `tests/page.contextlost.test.ts` test 3 times out on the merge (b95384a4)
+
+All MEASURED on this machine (4 cores, headless Chrome drawing in software, 1280x720, rough tier), with a
+copy of test 3's own steps that prints the time of each step (not a test; `out/work/prof/t3.mjs`, git-ignored).
+
+| step of test 3 | `origin/main` fc7c1554 | this branch b95384a4 |
+|---|---|---|
+| open the page on `hand.before-draw` until ready | 13.8 s | 19.0 s |
+| "Sit down" until seated | 23.5 s | 36.2 s |
+| hand 1 with money in the pot | 3.2 s | 4.4 s |
+| 10 + 10 live frames | 36.3 s | 47.3 s |
+| loss, 10 frames, end, 10 frames, restore | 2.0 s | 2.6 s |
+| 20 frames standing | 38.2 s | 51.2 s |
+| "Sit down" again | 23.2 s | 31.3 s |
+| 30 live frames | 51.0 s | 67.6 s |
+| the whole of test 3 | 191.3 s | 259.6 s |
+
+The test's own limit is 240 s. `main` has 49 s to spare on this machine; the branch is 20 s over. The
+difference is the table: on `main` it is unlit stand-ins, on this branch it is the built models, lit by
+the room's nine lights. One still of `room.v1`: 1.72 s on `main`, 2.20 to 2.30 s on the branch, 1.72 s
+on the branch with the table hidden.
+
+Where the table's time goes (one still, best of 3 or 4, each step on top of the one before):
+every opaque table material drawn on one side instead of two 2.17 -> 1.93; no normal maps 1.88; no
+shadows cast by the table 1.84; everything but the felt hidden 1.78; all hidden 1.72.
+Texture filtering (anisotropy 8 -> 1), the roughness and metal maps, shadows received, and the glass:
+each within the noise (0.05 s).
+
+Next: draw the opaque table things on one side only (the models are closed solids; checked by counting
+open edges in the GLB files), order the draw so hidden parts are not shaded, then run the file again.
+The limit is not touched.
+
+## Dec 4, 2026, 3:13 PM MT: the table's solid materials drawn on the outer side only
+
+MEASURED, same machine and method as above. `src/scenes/table/draw.ts`, `outerSideOnly`.
+
+- One still of `room.v1` at 1280x720: 2.20 to 2.32 s before, 1.93 to 2.01 s after (`main`: 1.72 s).
+- The copy of test 3's steps: 259.6 s before, 230.5 s after (`main`: 191.3 s; the limit is 240 s).
+  That leaves under 10 s, so more is still to be found before the whole run is made again.
+- Pixels changed, of 921,600 in each still (rough tier, `hand.before-draw`, frame 33): `table.top` 35,
+  `room.v1` 21, `room.v2` 7, `room.v3` 21, `table.player` 32. Looked at: one-pixel lines, where an inner
+  face (a divider in the beer case) showed through a seam when both sides were drawn.
+- `still.mjs` says `table.side` and `table.crate` do not exist yet and draws `room.v1` in their place.
+- Each of these alone changed the still's time by 0.05 s or less (the noise): texture filtering 8 -> 1,
+  2 or 4; no normal maps; no shadows from the small things; the order the table is drawn in; drawing
+  the table before the room.
+
+## Dec 4, 2026, 3:32 PM MT: the context-loss file alone, on 4eb0edcf
+
+MEASURED: `npx vitest run tests/page.contextlost.test.ts`: 3 passed of 3, 609.82 s. Case 1: 161.7 s,
+case 2: 161.1 s (182 s each on the merge), case 3: 237.3 s of its 240 s (over 240 s on the merge).
+A live frame: 2.09 s (62,813 ms for 30 frames); 2.36 s on the merge.
+
+Case 3 has 2.7 s to spare on this machine. What was tried to find more and what it gave (one still of
+`room.v1`, 1280x720): the table's eight model parts unlit 1.96 -> 1.84 s; every solid table thing unlit
+1.75 s (the time on `main`); the plain material in place of the physical one, with or without the
+normal and roughness maps: no change. So what is left of the table's time is the lighting of its pixels
+by the room's ten lights, the same sum every lit surface of the room and the men pays. Nothing more was
+found that leaves the picture as it is.
+
+The build crop boxes in `crops.json` are now set on the build's own `room.v1` still. The glass crop of
+the build is the glass at the left seat, because the hands at rest cover the player's glass.
+
+## Dec 4, 2026, 3:48 PM MT: pass 19 proofs; the lead's two meeting points
+
+Pass 19 proofs are in `pipeline/look/bench/table_pass19/` (proof commit `ba60b5ed`, drawn from clean
+`d1d66b70`).
+
+Point (a), the WeakMap test (`tests/table.audio-and-events.test.ts`): it now allows a named list, each
+made at module level: `seen` in `things.ts` and `grabHoldCache` in `draw.ts`; any other `new WeakMap`
+in `src/scenes/table/`, or one of those two inside a function, fails. MEASURED: on this branch 4 passed
+of 4 (one map). On the join `e7ed1b71` as it stands 1 failed (it names `draw.ts:810`, the map made
+inside `buildTable`). On the join with that one line moved to module level (scratch, not pushed)
+4 passed of 4 (two maps).
+
+Point (b), read tick by tick with a copy of the hands' test that writes the card's state each tick
+(scratch, `/tmp/wg`). MEASURED: the test aims the hand at the card's place of that tick, every tick, so
+the hand chases the card. Tick 0: the hand steps 0.085 m in one tick and the card takes its speed,
+5.07 m/s (both trees). On `main`'s table code the card stops dead at the felt's edge on tick 16; on
+this branch it slides along the edge, the hand takes it on tick 25 while both move, and lets it go on
+tick 28 with its middle at radius 0.520 m, 3 mm past the felt's 0.517 m: it rests `on: rail`. Tick
+200: the hand steps 0.96 m in one tick to the card on the far rail; the push is the step times 60,
+clamped to `SIM.maxSpeed` 18: the card leaves at 17.84 m/s with nothing between the rail and the room.
+
+## Dec 4, 2026, 4:05 PM MT: (a) and (b) reported; main merged again; pass 19 measured
+
+(a) and (b) were sent to the lead and to the joiner at 4:00 PM MT. MEASURED on a scratch tree (the
+join `48677a8c` + this branch's `86e2c8b9` + Sal's hoist `557c995c`): `tests/hands.vr-and-perf.test.ts`
+5 passed of 5; the table's files 20 passed, 1 failed of 21 (157 tests passed, 1 failed, 111.92 s). The
+one failure is `tests/table.hands.test.ts` line 292: the hands' port `layout()` on the join returns
+`feltRadius` and `railRise` too, and the test expects the object without them. It passes on this
+branch. Not mended here: reported.
+
+`origin/main` `7f168897` merged (`f47d180c`): kit notes only, 4 files, 0 conflicts. `npx tsc --noEmit`
+exit 0, `npm run build` exit 0. The whole `npm test` was started on `f47d180c` at 3:59 PM MT.
+
+Pass 19, the differences measured on the film tier of the seat view (`room.v1` beside V1). Each is the
+mean of a small box on the same thing in each picture, CIE Lab, and dE2000 between the two means.
+
+| Thing | Build Lab | V1 Lab | dE2000 | What else |
+|---|---|---|---|---|
+| Rail, near left | 23.9, 13.7, 18.2 | 24.0, 21.4, 16.6 | 6.0 | spread of L 2.5 against 10.5 |
+| Rail, above the tape | 27.9, 15.0, 19.7 | 33.0, 25.6, 21.8 | 7.5 | spread of L 3.7 against 7.5 |
+| Rail, right | 29.2, 17.7, 19.6 | 21.0, 20.5, 15.1 | 7.3 | spread of L 3.7 against 6.4 |
+| Rail, far | 30.9, 12.2, 16.3 | 49.4, 32.8, 24.6 | 19.7 | V1's far rail carries a broad highlight |
+| The tape on the rail | 45.6, 8.1, 17.0 | 55.7, 8.8, 11.7 | 10.8 | spread of L 7.0 against 11.9; a woven band against flat grey tape |
+| Card back, the player's row | 44.8, 27.8, 19.8 | 62.3, 15.9, 4.7 | 19.7 | against the men's held fans in V1: 44.6 to 51.7, 20.4 to 25.1, 9.5 to 16.6 |
+| Whiskey in a glass | 31.1, 18.2, 26.5 | 42.2, 22.9, 40.8 | 11.0 | |
+| The ashtray (whole crop) | | | 19.84 | detail 0.44 of V1's |
+| The bottle and two glasses (whole crop) | | | 9.88 | detail 0.43 of V1's |
+| Bill paper on a banded stack | 82.7, 8.7, 27.9 | 72.0, 11.7, 21.9 | 8.9 | detail 0.48 of V1's; the pot is three banded stacks where V1 has two rolls on loose bills |
+| Felt, clear of things | 50.6, -16.6, 22.7 | 45.0, -10.9, 17.0 | 6.9 | spread of L 5.1 against 12.6 |
+| The lighter's body | 27.0, 9.1, 34.8 | 27.5, 1.2, 31.7 | 6.1 | about 100 px tall against about 210 px |
+| A die | 74.5, 7.7, 20.6 | 21.2, 35.9, 23.5 (a red one) | 55.3 | the build has two ivory dice; V1 two ivory and two red; kit/02 line 37 says two dice |
+
+The card back was ruled by the manager (M145 point 27, STATED): the back follows the men's held fans,
+no medallion. Against those fans the build's back is within dE 8; against V1's own cards on the felt
+it is 19.7 away. That is a ruling to ask of the lead, not a thing to mend unasked.
+
+The five largest, worst first: (1) the rail's leather and its tape; (2) the glass things (bottle,
+glasses, ashtray); (3) the money (paper, print, the pot's make-up); (4) the card backs, if V1's felt
+cards are the target; (5) the felt's evenness. Pass 20 takes the rail and the tape.
+
+## Dec 4, 2026, 4:20 PM MT: ruling B356 (a throw is the hand's last few ticks; the house card laid on the felt)
+
+The lead's ruling B356 (4:07 PM MT), two mends on the table's side.
+
+A release. Before, a thing let go left with the hand's velocity of the last tick alone, clamped only to
+`SIM.maxSpeed` 18 m/s. Now `throwOf` (`src/scenes/table/queries.ts`) keeps the hand's velocity of each of
+its last `HAND.throwTicks` (4) ticks in `world.things.handWas[side].moved` and a release leaves with
+their mean; ticks the record does not hold count as standing still. A tick faster than `HAND.jumpSpeed`
+(18 m/s, which is `SIM.maxSpeed`: a step of 0.30 m in one tick), or not a number, is a jump of the
+tracking: the record is emptied, the release has no speed and no spin. No line of the kit or of
+`config/showcase.json` gives a number for either; 4 ticks are 1/15 s. One line of `src/core/world.ts`
+changed: the things slice's `handWas` gains the optional `moved`.
+
+`layAt` (`src/scenes/table/things.ts`). A flat thing wider than the rail (the house card alone today)
+asked for on the rail, or nearer the rail than its own reach, is laid at the nearest place on the same
+line from the table's middle where the whole of it lies on the felt.
+
+Tests: `tests/table.hand-arrives.test.ts` now 17 (8 new). `tests/table.hands.test.ts` line 248: the
+real hand now moves at its speed for the four ticks before it lets go, where before the speed was set
+on the last tick alone; the numbers it expects are the same. MEASURED: the table's and the hands'
+files 30 passed of 30, 256 tests, 100.88 s; `npx tsc --noEmit` exit 0; the new file against the old
+code 6 failed, 11 passed (of the 8 new tests 6 fail on the old code; the two that pass there are the
+steady sweep and the coming back, which hold on both).
+
+## Dec 4, 2026, 4:33 PM MT: pass 20, the rail's leather and its tape (code)
+
+What changed, all in `pipeline/blender/table/textures.py` (the models are rebuilt from it):
+- The rail's colours: base (0.315, 0.221, 0.213), worn (0.400, 0.280, 0.262), dark (0.120, 0.078, 0.070);
+  before (0.276, 0.226, 0.190), (0.344, 0.287, 0.243), (0.126, 0.098, 0.079). A first try at
+  (0.300, 0.185, 0.180) drew green at 0.37 to 0.41 of red where V1 has 0.45 to 0.49; this one draws 0.45 to 0.49.
+- A seam round the rail at v 0.33, soft creases across the roll, roughness base 0.62 clipped to 0.44 to 0.80
+  (before 0.80, clipped to 0.70 to 0.92).
+- The tape: grey (0.60, 0.62, 0.65) (before 0.48, 0.48, 0.47), the weave cut from 0.10 to 0.03, long folds,
+  roughness 0.33 (before 0.42). Its shape is not changed.
+- `tests/blender.table.color.test.ts`: the rail's authored colour in the test follows the code, [80, 56, 54]
+  (before [71, 58, 49]); the check itself (the packed colour within 3 of 255 of the authored one) is unchanged.
+
+MEASURED before the commit, on scratch stills of `room.v1`, film tier, same boxes as pass 19 (mean Lab, dE2000
+against V1): rail near left 23.3, 20.9, 18.5 (dE 1.5; pass 19: 6.0); rail above the tape 26.8, 22.2, 19.4
+(5.1; 7.5); rail right 28.7, 26.2, 18.8 (6.4; 7.3); tape 58.5, 7.9, 12.6 (2.9; 10.8). Spread of lightness:
+near left 2.6 (V1 10.5), above the tape 5.1 (7.5), right 6.4 (6.4). The clean proofs give the numbers that count.
+The far rail's box of pass 19 was set partly off the rail (its lightness spread 22); it is set again for pass 20.
+
+Still different, seen on the same stills: the build's rail stands 12 mm over the felt (`TABLE.railRise`) and
+draws about 20 px tall at the far side, where V1's padded roll draws about 45 px tall under Sal's hand; the
+tape is one clean band where V1 has two torn pieces, one lying on to the felt; V1's leather has a broad
+highlight along its top that the build's has not.
+
+Proof tools: `table.side` and `table.crate` are drawn with `still.mjs`'s free camera (`crops.json`, `closes`),
+each beside its part of V2 or V3 (the lead's ruling, 4:22 PM MT).
+
+## Dec 4, 2026, 5:55 PM MT: pass 20's clean proofs; the bought things (ruling B357)
+
+Pass 20 proofs: `pipeline/look/bench/table_pass20/` (commit `9b86f7f8`), drawn from `852228e6`, an empty commit
+whose tree is the tested `4bd04e4a`'s. They were drawn twice: a measuring script of mine wrote a `__pycache__`
+into this folder during the first drawing and ten still records said `+changes`. Every Python run in the tree
+now writes no bytecode (`PYTHONDONTWRITEBYTECODE=1`, or `python3 -B`).
+
+MEASURED on the clean V1 still (film, dE2000 of patch means; pass 19 in brackets): rail near left 1.5 (6.0),
+above the tape 5.1 (7.5), right 6.4 (7.3), far 6.3, tape 2.9 (10.8), felt 7.2. The whole felt-and-rail crop went
+the other way, 9.65 (9.01), build lighter by dL 10.09 (8.66): the patch sits on the tape's lit top; over the whole
+crop the build's tape is one wide pale band. Side table sheet 10.69 and crate sheet 5.51 (first sheets; the
+free camera is not the approved pictures' camera, so the numbers compare two framings).
+
+The bought things. The shop's `f5bb20d1` is merged whole (`85ee892a`): the kinds of the bought things are rows
+of `kinds.ts` (the shop's commit; `BOUGHT` says what each menu thing is made as), and `world.shop` carries
+`serve`, `orders`, `bought[].uid`, `gone`. The table reads them and is the one writer of `world.things`:
+- `landing.ts`: the landing place. One pass at the tick the slide starts. Every place of a 2 cm grid inside the
+  reach line, in twelve turns, the thing's own outline (a rectangle, or a 16-sided round); the place with the
+  most room wins (room = the least of: the gap at rest to every thing, pile, card place, the pot's disc and the
+  two resting hands' boxes; the gap on its last 7 cm of slide; the gap to the reach line). Room under 2 mm, or an
+  arc over 0.45 m, is no place: the thing goes by the floor, to [0.352, 0.86], between the chair
+  (`chairSideX` 0.235, my number: the chair is a solid in no unit) and the side table.
+- `bought.ts`: `stepBought` in the table system's step. Nothing while Sal takes the price or reaches under.
+  On the first `sliding` tick seen the things are made (`<uid>`, `<uid>.2`, `<uid>.3`; `data.bought` = the uid)
+  over the rail on Sal's left and sent on a path timed to end on `since` + round(slideAcrossSeconds x 60).
+  A floor thing is `away` until it comes out from under the table's edge. `gone` sets each thing of the order
+  `away` unless a hand holds it.
+- No clear SLIDING way exists on T's table for a circle of radius 3 cm or more (MEASURED, 1 cm grid, 1 cm
+  clearance; radius 2 cm has one). So a felt thing is carried over in a low arc and slides the last 7 cm.
+  Asked of the lead: is that what "carry it" means, or does something give way.
+
+Ruling B361 (5:46 PM MT), coded in the same commit:
+- The arc is accepted as Sal's hand's path. `serveWayOf(list, thing)` gives the whole way (from, come-down,
+  rest, their ticks, the arc's lift, the turn) and `servePoseAt(list, thing, tick)` the pose at any tick, for
+  Sal's scene. Until his scene plays the hand, the thing moves with NO HAND ON IT; a proof of a serve says so.
+- The come-down is `config.table.serve.comeDownShortM` (0.07 m before the place) and the push takes
+  `config.table.serve.pushSeconds` (0.28 s): numbers in the config, to be ruled again if the come-down lies
+  beyond Sal's reach. (A dealt card's own slide stays `PATH.slideM` in `cards.ts`.)
+- The places are tried on the 2 cm grid and then on a 1 cm grid (`fineGridM`); the fine grid's place is taken
+  unless its arc is higher. The fine pass measures only places the field says could beat the coarse best.
+  MEASURED: the camera's arc 0.186 m (0.345 m on the coarse grid alone), room 7.4 mm (2.3 mm).
+- The bottle rocket is ruled 0.28 m and on the felt; the row is the shop's to change. MEASURED: a 0.28 m stick
+  lands at [-0.25, 0.11] turned 60 degrees, 4.9 mm clear, arc 0.315 m; a 0.29 m stick has no place.
+- One search, both grids, on this machine with nothing else running: 2.6 to 38 ms a thing; the two dice
+  together 56 ms, the three darts 50 ms, all in the one tick the slide starts. On the headset UNKNOWN.
+
+MEASURED on T's table (seed 1987), before B361's finer grid: 16 of the 18 menu things land on the felt; the boombox (0.45 m) and the
+bottle rocket (0.30 m; a 0.28 m stick fits) go by the floor. Least rooms: camera 2.3 mm (7.4 mm on a 1 cm
+grid), clippers 4.2 mm, extinguisher 11.6 mm, flare 12 mm, peanuts 12.6 mm. One search takes 2.0 to 11.5 ms on
+this machine with two renders running (5 to 53 ms on a 1 cm grid, which is why the grid is 2 cm); on the
+headset UNKNOWN.
+
+## Dec 4, 2026, 6:30 PM MT: the landing search spread over the ticks before the slide (ruling B365)
+
+Outside the table's folders in this commit: `config/showcase.json` gets `table.serve.searchTickMsMost` (4) beside
+`comeDownShortM` and `pushSeconds` (the `table.serve` block came with the reader, accepted in B365).
+
+- `landing.ts`: the search is written as steps (`landingSteps`, `foundSteps`): it counts its own work in rough
+  microseconds of the build machine (`COST`, fitted to MEASURED times of each part) and stops each time
+  `LANDING.sliceWork` (700) is done. `landingFor` runs the same steps to their end at once.
+- `bought.ts`, `stepBought`: from the first tick a serve is seen (`taking_payment` or `reaching_under`) one slice
+  a tick; on the first `sliding` tick the things are made at the places found. The search is kept beside the
+  world in `servePlans` (a WeakMap by the things' slice): it is work done early and nothing else. A serve cut
+  short drops it and nothing lands. A world that meets the slide with no search done (a take taken up at that
+  tick) does the whole search on that tick and makes the same things at the same places (tested).
+- When the table moves under a search. `tableState(list)` gives a number for the room on the felt (every
+  thing on or over the table that is in no hand and not wholly inside the pot's disc or a card place) and
+  the things that lie wholly inside those fixed places. The number changed, or a thing gone from a fixed
+  place or moved in it: the search begins again. A thing come to lie inside a fixed place (a bet into the
+  pot, a card dealt to its place) takes no room the place had not taken and can only raise an arc, so the
+  search goes on and on the slide's tick the arcs of the places found are measured again (`landingAgain`,
+  two measurements a thing) and the choice between the two grids made again: the landing is the one the
+  whole search gives on that tick's table (tested against it, in a played night and with a bet put in by hand).
+- A square thing (the die) is tried in the turns under a quarter turn only: a quarter turn on is the same
+  outline. Same places; the two dice take 30 ms of search in place of 52.
+- NOT covered, said plainly: a thing that leaves or comes to the felt outside the fixed places in the last
+  ticks before the slide (a stack leaving a man's pile for the pot is one: the pile is not a fixed place)
+  begins the search again, and if fewer ticks are left than the search has slices, the rest is done on the
+  slide's tick. Slices needed on T's table: 6 (boombox) to 76 (three darts), of the 149 ticks of the reach.
+- `tests/table.audio-and-events.test.ts` allows a WeakMap in the table's folder only by name; `servePlans`
+  was added to its names with this commit and is put to the lead (the two before it: `seen`, and
+  `grabHoldCache` by the lead's ruling).
+
+MEASURED on this machine, nothing else running, the table's whole step tick by tick, least of 5 plays of each
+tick (`out/work/worst.ts`, not in the repo; the test measures the same):
+- before (`c9a362d4`): worst tick 61.11 ms (dice), darts 47.76, clippers 40.00, flare 26.14, bottle rocket
+  24.84, camera 18.44, lighter 16.79, tonic 16.05, firecrackers 13.93, the others 3.95 to 8; all on the tick
+  the slide starts. Median tick 0.020 ms.
+- after: worst tick 2.12 ms (bottle rocket), flare 1.90, darts 1.67, clippers 1.58, dice 1.41, lighter 1.41,
+  the others 0.91 to 1.12. Median tick while a serve is on 0.113 ms (the table's number is taken every tick).
+- places on T's table: the same as at `c9a362d4` for all 18 things (place, turn, room, arc).
+- a played night (`night.later`, flare, darts, dice bought at ticks 30 to 32): each serve had its place before
+  the slide; the dice's search began twice (Vince's stack left his pile for the pot while Sal reached under).
+On the headset: UNKNOWN.
+
+## Dec 4, 2026, 6:43 PM MT: Sal's hand on the thing (ruling B368), and what it found
+
+Ruled: his hand stays on the thing for the whole carried part and the last stretch is a push with the
+fingers. Built in `landing.ts` and `bought.ts`:
+
+- Which hand: `serveSide(rest x)`: his left (the player's right) for x >= 0, his right for x < 0.
+  `serveStart(kind, side)` is the same place mirrored. `Carry` (landing.ts) gives the search the start for
+  each place and turns away a place his hand does not reach.
+- The reach (`SAL_REACH`): Sal's scene's measurement on his seated skeleton leaning 25 degrees
+  (`src/scenes/sal/built/places.json` at `fd0c73de` on `agent/scene-sal-body`; the file is not on this branch,
+  the numbers are copied): shoulders L [0.3313, 0.9484, -0.6092], R [-0.3347, 0.9478, -0.6079], palm 0.6577 m,
+  fingertip 0.7369 m.
+- What "the palm is on the thing" is taken to mean (`servePalm`), said plainly because it decides which
+  places there are: the point of the thing nearest the carrying shoulder (of its box in its turn, or of its
+  round side, no higher than its top) is within 0.6577 m, and its middle is within 0.7369 m. `serveWayOf`
+  gives that point as `palm` (a step from the thing's middle, the same the whole way) and the hand as `side`.
+  MEASURED with the stricter reading (the thing's MIDDLE within 0.6577 m): peanuts, camera, firecrackers,
+  extinguisher and clippers have no place on the felt at any come-down from 0.03 to 0.30 m, and the glass
+  none from 0.12 m on.
+- With the come-down 0.07 m short, the same point of the thing is within his fingertips' reach at rest
+  (0.6577 + 0.07 < 0.7369): his fingers need never leave it. With 0.12 m they would, by up to 4 cm.
+- The trial of `comeDownShortM` 0.12 (B368, a), on T's table, 1 cm grid: camera and extinguisher have no place
+  on the felt (the longest clear push: camera 0.10 m with 2 mm of room, 0.09 m with 7 mm; extinguisher 0.11 m
+  with 3 mm); peanuts are left 2.9 mm of room. So 0.07 stays. At 0.07 every menu thing but the boombox has a
+  place on the felt, the least room 7.4 mm (camera).
+
+Found on the way, and mended in the same commit because the mirrored start fell into it:
+- `arcOver` measured the lift with a round bound and skipped a thing whose bound still overlapped at the
+  come-down. A dart turned 150 degrees, carried from Sal's right, went through Vince's roll 1.4 mm under its
+  top (the old test of "touching nothing" caught it). The lift is now measured against the outlines
+  themselves, for exactly the stretch the thing is over each (`overStretch`).
+- With exact lifts nearly every way passes over nothing, so the old rule "the finer grid's place only if its
+  arc is no higher" turned on a millimetre of plain arc. It now compares the lift forced by what is passed
+  over (`liftOf`). The camera's place is the same as before (7.4 mm of room).
+- Test numbers measured again, none loosened: a stick has a place on the felt up to 0.32 m (was 0.28: the
+  round bound turned 0.29 to 0.32 away for their arcs); the bottle rocket (0.30 m row) is on the felt.
+
+NOT true today and not mended: the things of one order leave Sal from one place at one tick. Two darts that
+land on the same side pass through each other for the first 34 of 78 ticks. One hand cannot carry three
+things to three places; put to the lead.
+
+`config.table.serve.searchWorkATick` (700) replaces `LANDING.sliceWork` (ruling B371, 3): a slice ends by a
+count of the search's own steps, never by the clock.
+
+## Dec 4, 2026, 8:25 PM MT: `world.shop.made`; the lists of places (ruling B371, 4); one order is one group (B380, 3)
+
+`world.shop.made` is read by the table in commit `d9fa379e` (its message says "Heartbeat": my heartbeat tool
+pushed the working copy's tree by mistake; the diff is the `made` change alone). `bought.ts`, `makeMade`;
+`tests/table.made.test.ts`.
+
+The search in slices is gone (`landingSteps`, `servePlans`, `tableNumber`, `searchWorkATick`). What stands:
+- `src/scenes/table/serve-places.json`: for each order of the menu up to `config.table.serve.placesTriedMost`
+  (20) places, first choice first. Made by `src/scenes/table/serve-list.ts` with the search (`landingFor`):
+  `npx tsx pipeline/table/make_serve_places.ts` (`--check` to compare). After a change to the layout, a size
+  in `kinds.ts`, `SAL_REACH`, `LANDING`, `config.table.serve` or T's key: make the file again, or
+  `tests/table.serve.places.test.ts` fails.
+- A list's order depends on the order's outline, the table's fixed layout AND T's key as `setPictureT` sets
+  it (the places with the most room on that table first, then places of the bare felt). Not on any tick's world.
+- While the game plays: nothing on the ticks before the slide. On the slide's tick `orderChoice` takes the
+  first place of the list that is clear (`firstClear`, landing.ts): what the order sweeps from its come-down
+  to its rest is `LANDING.clearLeastM` or more from every loose thing's own outline, and the arc over what
+  lies between is `arcMostM` or less. None clear: by the floor. Nothing is kept between ticks, so a world cut
+  at any tick lands the same.
+- MEASURED (build machine; Headset: UNKNOWN): worst tick of a serve 1.09 ms (whiskey bottle) against 4 ms;
+  with a thing moved by hand on each of the last 76 ticks, lighter 0.90 ms and 2 places looked at; the most
+  places a tick can look at is the list's length (20 for lighter and dice).
+- MEASURED against the search it replaces (a scratch comparison, 60 runs of 5 random orders on T's table):
+  orders on the felt by position in the run, search 60 37 33 30 23, list 60 37 33 29 22; the first order the
+  same place 60 of 60; mean room where both land 20.1 mm (search) and 18.5 mm (list). So after several
+  buys the list sends a thing by the floor a little more often than the search did, and lands with less room.
+- MEASURED: a fourth three of darts, with a die on each of the three places before it, goes by the floor.
+
+One order is one group: `orderKind(item)` is the one outline the place is chosen for (the box around two
+dice or three darts, `SERVE.besideM` 8 mm apart); `memberStep` is each thing's step from its middle;
+`serveWayOf` gives `item`, `count`, `index`, one `side` and one palm point in the room for the whole order.
+MEASURED: least gap between two things of an order on every tick of the way and at rest, 8.00 mm.
+
+The stick (B380, 4). MEASURED on T's table, sticks 0.28 to 0.32 m: the arc by the stick's own outline is
+0.090 to 0.091 m at the place the search takes; by the round bound the old search measured with it is 3.5 to
+7.7 m, over `arcMostM` 0.45. The old search turned a long thing through the same 12 turns. So the cause is
+the arc's measure, not a new turn.
+
+Arcs over 0.15 m with the group, MEASURED over every place of every list that is clear on T's table and on
+a later night's table (222 clear places): two, both over Vince's roll of bills: lighter place 10 at
+[-0.24, 0.10] 0.317 m, flare place 5 at [-0.22, 0.10] 0.438 m (0.087 m without the roll). The first places
+on T's table: 0.085 to 0.094 m.

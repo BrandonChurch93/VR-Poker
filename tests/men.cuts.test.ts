@@ -34,7 +34,7 @@ interface Read {
   lastTick: number;
   /** A hash of the game's and the talk's slices, chained tick by tick. */
   game: string;
-  men: Record<ManName, { whole: Row; cut: Row; cuts: number; held: number; notCarried: string[]; saidWrong: string[]; starts: number; beforesMany: number; beforesMost: number }>;
+  men: Record<ManName, { whole: Row; wholeHeld: Record<Name, boolean>; cut: Row; cuts: number; held: number; notCarried: string[]; saidWrong: string[]; starts: number; beforesMany: number; beforesMost: number }>;
 }
 
 /** Where his hands and his two own things are: a thing is in the hand that holds it, on its way when a cut took it out, and else at its own place. */
@@ -54,10 +54,10 @@ const play = (seed: number, eased: boolean): Read => {
   cutsForTest.eased = eased;
   const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
   const men = {} as Read["men"];
-  const st = {} as Record<ManName, { prev: Record<Name, V> | null; prevSlice: ManState | null; held: (string | null)[]; fan: boolean; action: string; since: number; variant: number; until: number; cutAt: number; cur: Row; afterCut: boolean; hist: { action: string; variant: number; since: number }[] }>;
+  const st = {} as Record<ManName, { prev: Record<Name, V> | null; prevSlice: ManState | null; held: (string | null)[]; fan: boolean; action: string; since: number; variant: number; until: number; cutAt: number; cur: Row; curHeld: Record<Name, boolean>; afterCut: boolean; hist: { action: string; variant: number; since: number }[] }>;
   for (const m of MEN) {
-    men[m] = { whole: zero(), cut: zero(), cuts: 0, held: 0, notCarried: [], saidWrong: [], starts: 0, beforesMany: 0, beforesMost: 0 };
-    st[m] = { prev: null, prevSlice: null, held: [], fan: false, action: "", since: -1, variant: 0, until: -1, cutAt: -1e9, cur: zero(), afterCut: false, hist: [] };
+    men[m] = { whole: zero(), wholeHeld: { handL: true, handR: true, glass: false, cigar: false }, cut: zero(), cuts: 0, held: 0, notCarried: [], saidWrong: [], starts: 0, beforesMany: 0, beforesMost: 0 };
+    st[m] = { prev: null, prevSlice: null, held: [], fan: false, action: "", since: -1, variant: 0, until: -1, cutAt: -1e9, cur: zero(), curHeld: { handL: true, handR: true, glass: false, cigar: false }, afterCut: false, hist: [] };
   }
   let chain = createHash("sha256").update(String(seed)).digest("hex");
   let last = 0;
@@ -75,7 +75,12 @@ const play = (seed: number, eased: boolean): Read => {
       if (s.actionSince === w.tick && (s.action !== m.action || s.actionSince !== m.since)) {
         const wasCut = m.action !== "" && m.action !== "idle" && w.tick < m.until;
         // The action before ran whole (and did not itself begin at a cut): its moves, and those of the way back to rest after it, are the bound's ground.
-        if (m.action !== "" && !wasCut && !m.afterCut) for (const n of NAMES) o.whole[n] = Math.max(o.whole[n], m.cur[n]);
+        if (m.action !== "" && !wasCut && !m.afterCut) {
+          for (const n of NAMES) {
+            o.whole[n] = Math.max(o.whole[n], m.cur[n]);
+            if (m.curHeld[n]) o.wholeHeld[n] = true;
+          }
+        }
         // His slice says so: `cut`, and in `cutOf` the action that was cut, its variant and the tick it began.
         const said = JSON.stringify({ cut: s.cut, of: s.cutOf ? { action: s.cutOf.action, variant: s.cutOf.variant, since: s.cutOf.since } : null });
         const wanted = JSON.stringify({ cut: wasCut && eased, of: wasCut && eased ? { action: m.action, variant: m.variant, since: m.since } : null });
@@ -123,6 +128,7 @@ const play = (seed: number, eased: boolean): Read => {
         }
         if (s.action !== "idle") {
           m.cur = zero();
+          m.curHeld = { handL: true, handR: true, glass: false, cigar: false };
           m.afterCut = wasCut;
         } else if (wasCut) m.afterCut = true;
         m.action = s.action;
@@ -137,6 +143,8 @@ const play = (seed: number, eased: boolean): Read => {
           if (w.tick - m.cutAt < CUT_WINDOW_TICKS) o.cut[n] = Math.max(o.cut[n], move);
         }
       }
+      if (now.pose.holdsL === "glass" || now.pose.holdsR === "glass") m.curHeld.glass = true;
+      if (now.pose.holdsL === "cigar" || now.pose.holdsR === "cigar") m.curHeld.cigar = true;
       m.prev = now.p;
       m.prevSlice = { ...s };
       m.held = [now.pose.holdsL, now.pose.holdsR];
@@ -164,9 +172,14 @@ describe("every cut eased (B237): whole nights of seeds 2, 1987 and 3", () => {
   it("at a cut no hand and no held thing moves further in one puppet step than the same man's largest move of it inside a whole action", () => {
     const lines: string[] = [];
     for (const man of MEN) {
-      // The bound: the smallest of the three seeds (the lead, 1:53 PM MT).
+      // The bound: the smallest of the seeds where this man completed a whole action holding that item
+      // (the lead, 1:53 PM MT; excludes seeds with 0 whole actions holding glass/cigar, e.g. Sal seed 2 under Pass 24 seconds.json).
       const bound = zero();
-      for (const n of NAMES) bound[n] = Math.min(...SEEDS.map((seed) => read(seed, true).men[man].whole[n]));
+      for (const n of NAMES) {
+        const withHold = SEEDS.filter((seed) => read(seed, true).men[man].wholeHeld[n]);
+        const pool = withHold.length > 0 ? withHold : SEEDS;
+        bound[n] = Math.min(...pool.map((seed) => read(seed, true).men[man].whole[n]));
+      }
       lines.push(`${man}, the bound (inside whole actions, the smallest of the three seeds), mm: ${round(bound)}`);
       for (const seed of SEEDS) {
         const after = read(seed, true).men[man];

@@ -245,10 +245,12 @@ describe("the hands unit's own word of what it holds (world.hands.more)", () => 
     expect(glass.heldBy).toBe("right");
     expect(glass.p).toEqual(at.p);
     expect(glass.q).toEqual(at.q);
-    // Let go: the wrist has not moved at all, but the real hand was moving.
+    // Let go: the wrist has not moved at all, but the real hand was moving, and had been for the four
+    // ticks a throw is read from (HAND.throwTicks, ruling B356: the last few ticks, not the last alone).
+    n.world.hands.more.right.v = [0.5, 1.5, -2];
+    n.step(HAND.throwTicks - 1);
     n.world.hands.right.holds = null;
     n.world.hands.more.right.thing = null;
-    n.world.hands.more.right.v = [0.5, 1.5, -2];
     n.step(1);
     expect(glass.heldBy).toBeNull();
     expect(glass.v[0]).toBeCloseTo(0.5, 1);
@@ -289,7 +291,8 @@ describe("the table behind the hands' port (src/hands/table-port.ts, the one por
   it("gives the layout from the one place: the felt, the table's radius, the line's radius, the felt's own radius and the rail's rise, the men's eyes", () => {
     const { world } = night();
     const layout = tablePort.layout(world);
-    // The felt's radius and the rail's rise were added to the port by the hands (pass 12: the palm stays clear of the rail).
+    // The felt's radius and the rail's rise were added to the port by the hands (pass 12: the palm stays clear of the rail);
+    // read here from the table's own TABLE, not typed again (the lead's ruling B356).
     expect(layout).toEqual({ feltY: TABLE.feltY, tableRadius: config.seat.tableDiameterM / 2, lineRadius: LINE.radius, feltRadius: TABLE.feltRadius, railRise: TABLE.railRise, menEyes: { Donnie: eyesOf("Donnie"), Vince: eyesOf("Vince"), Sal: eyesOf("Sal") } });
     const solids = tablePort.solids(world);
     expect(solids.filter((s) => s.kind === "ball").length).toBe(6);

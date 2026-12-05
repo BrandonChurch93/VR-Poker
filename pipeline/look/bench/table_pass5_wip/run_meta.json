@@ -1,0 +1,149 @@
+{
+  "renderer": {
+    "file": "src/scenes/table/draw.ts",
+    "function": "buildTable",
+    "sceneModule": "src/scenes/table/index.ts",
+    "diagnostic": "none"
+  },
+  "carriedLight": {
+    "lampIntensity": 4.10736,
+    "lampAngleDeg": 38,
+    "lampPenumbra": 0.22,
+    "lampCastShadow": true,
+    "wideIntensity": 0,
+    "bounceIntensity": 1.176
+  },
+  "shots": {
+    "raw_table_from_seat_film": {
+      "calls": 1073,
+      "triangles": 7367266,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 86,
+      "programs": 29,
+      "perSample": {
+        "calls": 66,
+        "triangles": 460452
+      }
+    },
+    "raw_table_lamp_out_film": {
+      "calls": 1073,
+      "triangles": 7367266,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 86,
+      "programs": 29,
+      "perSample": {
+        "calls": 66,
+        "triangles": 460452
+      }
+    },
+    "raw_close_glasses_bottle_lighter": {
+      "calls": 1041,
+      "triangles": 7283554,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 86,
+      "programs": 29,
+      "perSample": {
+        "calls": 64,
+        "triangles": 455220
+      }
+    },
+    "raw_close_glass_over_dark": {
+      "calls": 1025,
+      "triangles": 7267170,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 86,
+      "programs": 29,
+      "perSample": {
+        "calls": 63,
+        "triangles": 454196
+      }
+    },
+    "raw_close_bills_and_roll": {
+      "calls": 993,
+      "triangles": 7266946,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 86,
+      "programs": 29,
+      "perSample": {
+        "calls": 61,
+        "triangles": 454182
+      }
+    },
+    "raw_close_card_faces": {
+      "calls": 1009,
+      "triangles": 7283330,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 105,
+      "textures": 86,
+      "programs": 29,
+      "perSample": {
+        "calls": 62,
+        "triangles": 455206
+      }
+    },
+    "raw_table_from_seat_rough": {
+      "calls": 68,
+      "triangles": 82398,
+      "points": 0,
+      "lines": 0,
+      "samples": 1,
+      "geometries": 40,
+      "textures": 164,
+      "programs": 26,
+      "perSample": {
+        "calls": 66,
+        "triangles": 82394
+      }
+    }
+  },
+  "cardFaceCloseUp": {
+    "count": 52,
+    "picks": [
+      {
+        "idx": 51,
+        "name": "As",
+        "x": -0.115,
+        "z": -0.23,
+        "yaw": 0.06
+      },
+      {
+        "idx": 37,
+        "name": "Kh",
+        "x": -0.045,
+        "z": -0.235,
+        "yaw": 0.02
+      },
+      {
+        "idx": 11,
+        "name": "Kc",
+        "x": 0.025,
+        "z": -0.235,
+        "yaw": -0.02
+      },
+      {
+        "idx": 18,
+        "name": "7d",
+        "x": 0.095,
+        "z": -0.23,
+        "yaw": -0.06
+      }
+    ]
+  }
+}

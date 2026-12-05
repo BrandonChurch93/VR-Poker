@@ -2,7 +2,8 @@
 // is a plain unlit stand-in that flags itself (draw.ts); the layout, the rules and the timing are real.
 //
 // One tick, always in this order, so the same seed and the same inputs give the same things:
-//   1. what the game said a tick ago is shown (cards dealt, a man's stacks pushed, the pot pushed)
+//   1. what the game said a tick ago is shown (cards dealt, a man's stacks pushed, the pot pushed), and
+//      what the shop said: a bought thing is made as it begins to slide, a thing sent away is taken away
 //   2. the player's two hands, left then right: let go, take, carry, knock, push
 //   3. things on a computed path move to where the path is at this tick
 //   4. the free things take clock.physicsSubsteps steps of the same length
@@ -12,17 +13,18 @@ import { HAND_SIDES } from "../../core/world";
 import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
-import { SIM, stepFreeThings } from "./things";
-import { DEAL_GAP_SECONDS, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanDown, leavesOf, pickUpRow, spotOf, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { SIM, clampVelocity, sanitizeSpin, stepFreeThings } from "./things";
+import { DEAL_GAP_SECONDS, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanDown, leavesOf, pickUpRow, salLaysCardsDown, spotOf, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, pastTheLine, pushWith, readKnock, release, knockAt } from "./queries";
+import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, pastTheLine, pushWith, readKnock, release, knockAt, throwOf } from "./queries";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
 import { stepLiquids } from "./glass";
+import { stepBought } from "./bought";
 
 export * from "./layout";
 export * from "./kinds";
@@ -32,6 +34,8 @@ export * from "./money";
 export * from "./queries";
 export * from "./setup";
 export * from "./glass";
+export * from "./landing";
+export * from "./bought";
 
 type Clock = Ctx["clock"];
 
@@ -188,6 +192,30 @@ const dealWaiting = (world: World, tick: number, clock: Clock) => {
   things.waitingDeal = null;
 };
 
+const safeVec3 = (v: Vec3, fallback: Vec3 = [0, 0, 0]): Vec3 =>
+  v.every(Number.isFinite) ? [v[0], v[1], v[2]] : [fallback[0], fallback[1], fallback[2]];
+
+/** Test toggle for proving `syncSalFan` leaves gameplay (hands dealt, bets, pots) identical (M194 3g). */
+export const syncSalFanForTest = { enabled: true };
+
+/** Keeps Sal's cards in a fan while his puppet holds them (e.g. "look at his cards"), and laid down while both hands work the deck or he lifts his left hand to sip. */
+const syncSalFan = (world: World, tick: number) => {
+  if (!syncSalFanForTest.enabled) return;
+  const sal = world.men.Sal;
+  if (!sal) return;
+  const things = world.things;
+  if (salLaysCardsDown(sal, tick)) {
+    if (cardsAt(things, "fan", "Sal").length > 0) layFanDown(things, "Sal", false);
+    return;
+  }
+  if (sal.cards === "held") {
+    const row = cardsAt(things, "row", "Sal");
+    if (row.length > 0 && row.every((t) => !t.data.path && t.data.faceUp !== true)) {
+      pickUpRow(things, "Sal", holdPoseOf("Sal"));
+    }
+  }
+};
+
 const handPoint = (world: World, side: HandSide): Vec3 => gripPointOf(world.hands[side].wrist);
 
 export const system: System = {
@@ -198,24 +226,31 @@ export const system: System = {
     world.things.list = [];
     world.things.made = {};
     world.things.happened = [];
+    world.things.waitingDeal = null;
     setTable(world.things);
-    for (const side of HAND_SIDES) world.things.handWas[side] = { p: handPoint(world, side), holds: null };
+    for (const side of HAND_SIDES) world.things.handWas[side] = { p: safeVec3(handPoint(world, side)), holds: null };
   },
 
   step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
     const things = world.things;
     const clock = ctx.clock;
+    const safeTick = Number.isFinite(tick) ? tick : 0;
     things.happened = [];
 
     // 1. The game's happenings of the tick before (the game steps after the things).
-    for (const e of world.game.happenings) show(world, e, tick, clock);
-    dealWaiting(world, tick, clock);
+    for (const e of world.game.happenings) show(world, e, safeTick, clock);
+    dealWaiting(world, safeTick, clock);
+    syncSalFan(world, safeTick);
+    // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
+    // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
+    stepBought(world, safeTick, clock);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {
       const hand = world.hands[side];
       const was = things.handWas[side];
-      const now = handPoint(world, side);
+      const rawNow = handPoint(world, side);
+      const now = safeVec3(rawNow, was.p);
       // The hands unit (src/hands) says where the held thing is and how fast the real hand moves. Until it
       // steps (a stand-in hand, a test that sets a wrist), the stand-in grip point of queries.ts is used.
       const more = world.hands.more?.[side];
@@ -223,10 +258,13 @@ export const system: System = {
       const byGrip = held !== null;
       let knockTick = was.knockTick;
       const grip = held && hand.holds !== null ? heldPoseOf(things, hand.holds, held) : gripPoseOf(hand.wrist);
-      const v: Vec3 = was.byGrip && more ? [more.v[0], more.v[1], more.v[2]] : [(now[0] - was.p[0]) * clock.tickHz, (now[1] - was.p[1]) * clock.tickHz, (now[2] - was.p[2]) * clock.tickHz];
-      const w: Vec3 = was.byGrip && more ? [more.w[0], more.w[1], more.w[2]] : [0, 0, 0];
-      const speed = Math.hypot(v[0], v[1], v[2]);
-      if (speed > SIM.maxSpeed) for (let i = 0; i < 3; i++) v[i] *= SIM.maxSpeed / speed;
+      const rawV: Vec3 = was.byGrip && more ? [more.v[0], more.v[1], more.v[2]] : [(now[0] - was.p[0]) * clock.tickHz, (now[1] - was.p[1]) * clock.tickHz, (now[2] - was.p[2]) * clock.tickHz];
+      const rawW: Vec3 = was.byGrip && more ? [more.w[0], more.w[1], more.w[2]] : [0, 0, 0];
+      // What is let go leaves with the hand's motion over its last few ticks; a tick in which the hand
+      // jumped is no motion at all (queries.ts, throwOf).
+      const thrown = throwOf(was.moved, rawV);
+      const v = clampVelocity(thrown.v, SIM.maxSpeed);
+      const w = thrown.record.length > 0 ? sanitizeSpin(rawW) : ([0, 0, 0] as Vec3);
       if (was.holds !== hand.holds) {
         if (was.holds !== null) release(things, was.holds, v, w);
         if (hand.holds !== null) hold(things, hand.holds, side, grip);
@@ -236,25 +274,25 @@ export const system: System = {
         // A knock the hands unit read from the real knuckles comes first; the stand-in reading of the
         // wrist is for a hand nobody steps. One knock is one knock: none again from the same hand at once.
         const told = world.hands.more?.knocks.find((k) => k.side === side);
-        const free = was.knockTick === undefined || tick - was.knockTick >= Math.round(handsTuning.knockAgainSeconds * clock.tickHz);
-        if (free && (told ? knockAt(things, side, told.at, told.speed) : readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = tick;
+        const free = was.knockTick === undefined || !Number.isFinite(was.knockTick) || safeTick < was.knockTick || safeTick - was.knockTick >= Math.round(handsTuning.knockAgainSeconds * clock.tickHz);
+        if (free && (told ? knockAt(things, side, told.at, told.speed) : readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = safeTick;
         pushWith(things, was.p, now, null, clock.tickHz);
       }
-      things.handWas[side] = { p: now, holds: hand.holds, ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}) };
+      things.handWas[side] = { p: now, holds: hand.holds, ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}), ...(thrown.record.length > 0 ? { moved: thrown.record } : {}) };
     }
 
     // 3 and 4. Paths, then the free things.
-    stepPaths(things, tick);
-    stepFreeThings(things, clock);
+    stepPaths(things, safeTick);
+    stepFreeThings(things, clock, safeTick);
 
     // 5. Liquids and strays.
     stepLiquids(things);
-    bringBackStrays(things, tick, clock);
+    bringBackStrays(things, safeTick, clock);
   },
 
   async build(stage: Stage, ctx: Ctx) {
     const { buildTable } = await import("./draw");
-    buildTable(stage, ctx);
+    await buildTable(stage, ctx);
   },
   draw(world: Readonly<World>, frame: FrameInfo) {
     drawer?.(world, frame);

@@ -1,0 +1,24 @@
+{
+  "note": "Boxes are [x, y, width, height] in pixels of a 2720x1530 picture; the rough tier scales them by 1280/2720. A row's build box and approved box have the same size, each set on the same thing in its own picture, because the build places things by picture T (settled S1) and V1 places some elsewhere. Every crop is shown at 3x.",
+  "closes_note": "The two close views kit/07-QUALITY-BAR.md names for the table and the page has no camera for yet (table.side, table.crate). make_proofs.sh draws each with still.mjs's free camera (place, aim, fov; the player's eyes turned to the thing) and make_sheets.py sets it beside the named part of the approved picture, [x, y, width, height] at 2720x1530, 16 to 9, scaled to the still's size.",
+  "closes": [
+    { "name": "side", "view": "table.side", "key": "V2", "place": [0, 1.2, 0.898], "aim": [0.697, 0.74, 0.806], "fov": 42, "approved": [925, 520, 1795, 1010] },
+    { "name": "crate", "view": "table.crate", "key": "V3", "place": [0, 1.2, 0.898], "aim": [-0.699, 0.40, 0.815], "fov": 50, "approved": [0, 150, 2311, 1300] }
+  ],
+  "crops": [
+    { "name": "felt_rail", "view": "v1", "key": "V1", "rows": [
+      {"what": "felt and rail, near left", "build": [470, 1170, 640, 360], "approved": [180, 1170, 640, 360]} ] },
+    { "name": "cards", "view": "v1", "key": "V1", "rows": [
+      {"what": "the player's cards", "build": [1020, 1340, 640, 190], "approved": [860, 1340, 640, 190]},
+      {"what": "the deck", "build": [935, 948, 320, 190], "approved": [820, 1160, 320, 190]} ] },
+    { "name": "money", "view": "v1", "key": "V1", "rows": [
+      {"what": "the pot", "build": [1100, 967, 520, 240], "approved": [1140, 1070, 520, 240]},
+      {"what": "a man's banded stacks", "build": [620, 1250, 400, 210], "approved": [1820, 1110, 400, 210]} ] },
+    { "name": "glasses_bottle", "view": "v1", "key": "V1", "rows": [
+      {"what": "the bottle and two glasses", "build": [1679, 829, 420, 460], "approved": [1500, 690, 420, 460]},
+      {"what": "a whiskey glass (build: the glass at the left seat, clear of the hands; approved: the player's)", "build": [850, 873, 220, 250], "approved": [1870, 1280, 220, 250]} ] },
+    { "name": "ashtray_lighter", "view": "v1", "key": "V1", "rows": [
+      {"what": "the ashtray", "build": [988, 1126, 320, 180], "approved": [440, 1170, 320, 180]},
+      {"what": "the lighter", "build": [1891, 1137, 220, 240], "approved": [2080, 1150, 220, 240]} ] }
+  ]
+}

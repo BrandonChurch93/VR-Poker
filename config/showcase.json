@@ -1015,13 +1015,13 @@
     },
     "budgets": {
       "film": {
-        "headPoints": 30000
+        "headPoints": 45000
       },
       "rough": {
         "headPoints": 8000,
-        "shapes": "the 15 speech shapes and the shapes the presets use"
+        "shapes": "every shape name its film file carries"
       },
-      "note": "STATED starting numbers, not measured; Phase 0 measures three morphing heads in the workspace browser."
+      "note": "STATED starting numbers, not measured; Phase 0 measures three morphing heads in the workspace browser. film.headPoints raised from 30000 to 45000 by the lead's ruling B508 (Dec 5, 2026): Sal's depth head (b95be212) has 42,672 points and is not thinned; rough.headPoints 8000 does not move. rough.shapes reworded by B512 (Dec 5, 2026) from 'the 15 speech shapes and the shapes the presets use': talk-line files under public/faces/ and src/scenes/sal/built/places.tool.ts name shapes beyond that set."
     },
     "earlyPieces": [
       "bottle",
@@ -1227,7 +1227,20 @@
     "flareBurnSeconds": 20,
     "sootFadeSeconds": 8,
     "dryOffSeconds": 8,
-    "note": "Prices are in dollars of the game's money. frostThawSeconds is Brandon's 'over the course of a few seconds'. The other seconds and counts are starting numbers the builder may tune, each change logged."
+    "reachUnderSeconds": 2.48,
+    "slideAcrossSeconds": 1.31,
+    "cameraRechargeSeconds": 3,
+    "printDevelopSeconds": 4,
+    "note": "Prices are in dollars of the game's money. frostThawSeconds is Brandon's 'over the course of a few seconds'. The other seconds and counts are starting numbers the builder may tune, each change logged. Call 231 (Dec 3, 2026): moved reachUnderSeconds, slideAcrossSeconds, cameraRechargeSeconds, and printDevelopSeconds from shop code into config.shop; set reachUnderSeconds=2.48 (was 0.6) to match shop.under length in src/sound/ranked.json (2.48 s), slideAcrossSeconds=1.31 (was 0.7) to match shop.slide longest take in src/sound/ranked.json (1.31 s; takes 1.24, 1.18, 1.31 s), cameraRechargeSeconds=3 (was 2.0) to match camera.charge (3 s), and printDevelopSeconds=4 (was 3.0) for Polaroid print fade-in (kit/13-SHOP.md:65)."
+  },
+  "table": {
+    "serve": {
+      "comeDownShortM": 0.07,
+      "pushSeconds": 0.28,
+      "searchTickMsMost": 4,
+      "placesTriedMost": 20,
+      "note": "A bought thing Sal sends over the felt (rulings B357 and B361): it is carried in a low arc from his edge, comes down comeDownShortM before its landing place and is pushed that last stretch in pushSeconds. The whole way takes shop.slideAcrossSeconds. The lead rules the come-down again if it lies beyond the reach of Sal's hand, so it is a number here and not in the code. placesTriedMost (rulings B371, 3 and 4): on the tick a serve begins to slide the table looks at the places of the order's list (src/scenes/table/serve-places.json), first to last, and takes the first that is clear; this is the most places it looks at on that tick, and the most a list holds. It is a count, never the clock, so two plays of one take do the same work on the same tick. Nothing is done on the ticks before. searchTickMsMost: what the count is chosen to meet, in milliseconds a tick on the build machine (Headset: UNKNOWN); tests/table.bought.spread.test.ts measures it."
+    }
   },
   "tiers": {
     "rough": {
@@ -1258,7 +1271,69 @@
       "triangles": 200000,
       "drawCalls": 100,
       "textureMb": 256,
-      "note": "STATED starting numbers for a Quest 3 browser, not measured; Plan 3 owns the real ones"
+      "note": "STATED starting numbers for a Quest 3 browser, not measured; Plan 3 owns the real ones",
+      "shares": {
+        "note": "Each owner's share of the rough frame's drawCalls and triangles (the lead's ruling B373 and its corrections, Dec 4, 2026). Both passes are counted: the main pass and the lamp's shadow pass, as the renderer counts them. Measured by pipeline/look/bench/whole_game_join1/drawlines.mjs at the seat view room.v1, preset hand.before-draw, frame 33; that command prints each owner against its share and exits 1 when one is over. The draws sum to 100 and the triangles to 199,100. In the shadow pass a share is spent only on shapes whose shadow a viewer would miss: bodies, heads, hands, the things on the felt as one merged or instanced line each, a fan of held cards as one line; the men's glasses and the house card cast none.",
+        "room": {
+          "draws": 20,
+          "triangles": 40000
+        },
+        "table": {
+          "draws": 20,
+          "triangles": 45000,
+          "note": "with everything it draws on the felt"
+        },
+        "eachMan": {
+          "draws": 12,
+          "triangles": 25000,
+          "note": "36 draws and 75,000 triangles for the three. Inside a man's 12: the head group 4, the body 2 and 1 in the shadow pass, the held cards 1 and 1 in the shadow pass, the glass 1, and 2 spare.",
+          "head": {
+            "draws": 4,
+            "triangles": 14000,
+            "note": "skin, hair, eyes, teeth, tongue, cigar or toothpick"
+          },
+          "body": {
+            "mainDraws": 2,
+            "shadowDraws": 1,
+            "triangles": 10000
+          },
+          "heldCards": {
+            "mainDraws": 1,
+            "shadowDraws": 1
+          },
+          "glass": {
+            "mainDraws": 1,
+            "shadowDraws": 0
+          },
+          "heldCardsAndGlass": {
+            "triangles": 1000
+          },
+          "spare": {
+            "draws": 2
+          }
+        },
+        "hands": {
+          "draws": 6,
+          "triangles": 30000,
+          "note": "the player's hands with cuffs"
+        },
+        "shop": {
+          "draws": 10,
+          "triangles": 8000,
+          "note": "the shop, the house card and the bought things it draws"
+        },
+        "smoke": {
+          "draws": 4,
+          "triangles": 1100
+        },
+        "words": {
+          "draws": 2,
+          "note": "words in the world"
+        },
+        "spare": {
+          "draws": 2
+        }
+      }
     },
     "film": {
       "note": "no live budget; drawn frame by frame"

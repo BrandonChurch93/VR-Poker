@@ -107,7 +107,17 @@ const FAN_UP = {
  * behind, the faces to the player's eyes and tipped back a little, the forearm coming in from the lower corner. Any
  * other thing: fingers up, the palm (and the thing's face) to his eyes.
  */
-export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Vec3): HandPose => {
+export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Vec3, kind?: string): HandPose => {
+  if (kind === "ranking_card") {
+    // B397 (a): Held lower under the overhead lamp cone and tilted 47 deg upward so the card face
+    // catches the overhead lamp directly (~10 deg off square to the eye, 0 self-light).
+    const p: Vec3 = [sideX(side) * 0.06, c.seat.tableHeightM + 0.1, 0.39];
+    const tilt = (47 * Math.PI) / 180;
+    const toEyeHoriz = norm([eyes[0] - p[0], 0, eyes[2] - p[2]]);
+    const palm: Vec3 = norm([toEyeHoriz[0] * Math.cos(tilt), Math.sin(tilt), toEyeHoriz[2] * Math.cos(tilt)]);
+    const fingers: Vec3 = norm([-toEyeHoriz[0] * Math.sin(tilt), Math.cos(tilt), -toEyeHoriz[2] * Math.sin(tilt)]);
+    return { p, q: qFacing(fingers, palm), ...closedFor(grip) };
+  }
   if (grip.up) {
     const at: Vec3 = [sideX(side) * FAN_UP.look.out, c.seat.tableHeightM + FAN_UP.look.above, FAN_UP.look.z];
     // from the line to his eyes the faces are turned a little away from the table's middle, about the upright, so that
@@ -139,13 +149,22 @@ export const knockPose = (side: HandSide, c: ShowcaseConfig, at: Vec3, above: nu
   const k = pts.knuckles[1];
   return { p: [at[0] - k[0], c.seat.tableHeightM + above + drop, at[2] - k[2]], q, pinch: 0, curl: CURLS.knock };
 };
-/** The left wrist raised to the reading pose (~28–30 cm from the eyes, inside the lamp cone), card square to the eye, level with the room, clear of every man's head and the player's head. */
+/** The left wrist raised to the reading pose (~28–30 cm from the eyes, inside the lamp cone), tilted 12 deg toward the overhead lamp (within 15 deg of square to the eye; B436 3), level with the room, clear of every man's head and the player's head. */
 export const watchPose = (_c: ShowcaseConfig, eyes: Vec3): HandPose => {
   const p: Vec3 = [eyes[0] - 0.08, eyes[1] - 0.165, eyes[2] - 0.34];
   const toEyes = norm(sub(eyes, p));
-  const rawRight = cross([0, 1, 0], toEyes);
+  const upPerp = norm([0 - toEyes[0] * toEyes[1], 1 - toEyes[1] * toEyes[1], 0 - toEyes[2] * toEyes[1]]);
+  const tilt = (12 * Math.PI) / 180;
+  const cTilt = Math.cos(tilt);
+  const sTilt = Math.sin(tilt);
+  const faceNormal = norm([
+    toEyes[0] * cTilt + upPerp[0] * sTilt,
+    toEyes[1] * cTilt + upPerp[1] * sTilt,
+    toEyes[2] * cTilt + upPerp[2] * sTilt,
+  ]);
+  const rawRight = cross([0, 1, 0], faceNormal);
   const right = Math.hypot(rawRight[0], rawRight[1], rawRight[2]) > 1e-6 ? norm(rawRight) : ([1, 0, 0] as Vec3);
-  return { p, q: qFacing(right, [-toEyes[0], -toEyes[1], -toEyes[2]]), pinch: 0, curl: CURLS.loose };
+  return { p, q: qFacing(right, [-faceNormal[0], -faceNormal[1], -faceNormal[2]]), pinch: 0, curl: CURLS.loose };
 };
 /** The right hand pointing, its index tip `off` metres above a spot of the watch (in the left wrist's frame). `ready`: drawn back to the player's side first. */
 export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, off: number, ready = false): HandPose => {

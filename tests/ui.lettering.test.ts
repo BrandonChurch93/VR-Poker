@@ -7,7 +7,9 @@ import { copy } from "../src/copy";
 import mouseKeys from "../src/hands/mouse-keys.json";
 import { LINES } from "../src/talk/data";
 import { nameOfScore } from "../src/game/cards";
-import { capPxFor, captionCard, captionSize, handNameCard, helpCard, rankingCard } from "../src/ui/cards";
+import { CAPTION_MAX_ROW_CAPS, capPxFor, captionCard, captionPlateWidthCaps, captionSize, handNameCard, helpCard, rankingCard, watchFaceCard } from "../src/ui/cards";
+import { captionParts } from "../src/talk/captions";
+import { speakerPortrait } from "../src/ui/portraits";
 import { CAP, hasGlyph, letters, missingLetters } from "../src/ui/lettering/glyphs";
 import { INK_UNITS, drawText, makePixels, measureText, wrapWords } from "../src/ui/lettering/lettering";
 import { capMetresFor } from "../src/ui/placer";
@@ -61,14 +63,14 @@ describe("the lettering", () => {
     const card = captionCard({ rows: ["Ante up."], face: null, speaker: "Sal", capPx: 35 });
     expect([card.pixels.width, card.pixels.height]).toMatchInlineSnapshot(`
       [
-        344,
-        193,
+        776,
+        201,
       ]
     `);
-    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"63dba7a753bfe5bae1470d64f9a5839bf6ab32c44ff5db1ae28360a151236984"`);
+    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"45a5a5623cb8129b1c24a967a7aa19d2a9608f3023bce72bbddc655724a58e9a"`);
   });
   it("reads no wall clock, no unseeded random number and no font in its source", () => {
-    for (const file of ["src/ui/lettering/glyphs.ts", "src/ui/lettering/lettering.ts", "src/ui/cards.ts", "src/ui/placer.ts", "src/ui/system.ts", "src/ui/words3d.ts"]) {
+    for (const file of ["src/ui/lettering/glyphs.ts", "src/ui/lettering/lettering.ts", "src/ui/cards.ts", "src/ui/portraits.ts", "src/ui/watch3d.ts", "src/ui/placer.ts", "src/ui/system.ts", "src/ui/words3d.ts"]) {
       const text = readFileSync(file, "utf8");
       expect(text, file).not.toMatch(/Math\.random|Date\.now|performance\.now|new Date|setTimeout|setInterval|requestAnimationFrame|fillText|document\.fonts/);
     }
@@ -159,9 +161,8 @@ describe("the lettering", () => {
       expect(spot.x1).toBeLessThan(1);
       expect(spot.y1).toBeGreaterThan(spot.y0);
     }
-    // Side by side, "Set my seat again" on the left, with room between them.
-    expect(card.spots.leave.x0).toBeGreaterThan(card.spots.setSeat.x1);
-    expect(card.spots.leave.y0).toBe(card.spots.setSeat.y0);
+    // Stacked cleanly with a gap: "Leave the table" set apart below "Set my seat again" (B351 B4), each on one line.
+    expect(card.spots.leave.y0).toBeGreaterThan(card.spots.setSeat.y1);
     // A hold shows: the held item's picture differs from the card at rest.
     expect(sha(helpCard({ capPx: 30, hold: { item: "leave", share: 0.5 } }).pixels.data)).not.toBe(sha(card.pixels.data));
   });
@@ -188,6 +189,63 @@ describe("the lettering", () => {
     const row = Math.floor(soft.height / 2) * soft.width * 4;
     const alphas = Array.from({ length: 12 }, (_, x) => soft.data[row + x * 4 + 3]);
     for (let x = 1; x < alphas.length; x++) expect(alphas[x]).toBeGreaterThanOrEqual(alphas[x - 1]);
+  });
+  it("caption backing is fully opaque inside the edge and its ground under words spreads at most 3 sRGB units (B401 1a)", () => {
+    const capPx = 35;
+    const card = captionCard({ rows: ["   "], face: null, speaker: "Sal", capPx }).pixels;
+    const pad = Math.ceil((ui.backing.pad + ui.backing.soft.feather) * capPx);
+    const faceEnd = Math.ceil((ui.backing.pad + 0.6 + ui.backing.soft.feather + ui.caption.face + ui.caption.faceGap) * capPx);
+    let minR = 255, maxR = 0, minG = 255, maxG = 0, minB = 255, maxB = 0;
+    let sampled = 0;
+    for (let y = pad; y < card.height - pad; y++) {
+      for (let x = faceEnd; x < card.width - pad; x++) {
+        const i = (y * card.width + x) * 4;
+        expect(card.data[i + 3]).toBe(255);
+        minR = Math.min(minR, card.data[i]);
+        maxR = Math.max(maxR, card.data[i]);
+        minG = Math.min(minG, card.data[i + 1]);
+        maxG = Math.max(maxG, card.data[i + 1]);
+        minB = Math.min(minB, card.data[i + 2]);
+        maxB = Math.max(maxB, card.data[i + 2]);
+        sampled++;
+      }
+    }
+    expect(sampled).toBeGreaterThan(200);
+    expect(maxR - minR).toBeLessThanOrEqual(3);
+    expect(maxG - minG).toBeLessThanOrEqual(3);
+    expect(maxB - minB).toBeLessThanOrEqual(3);
+  });
+  it("draws distinct, deterministic clay portraits for Sal, Vince and Donnie with no pure black or white", () => {
+    const sal = speakerPortrait("Sal", 96);
+    const vince = speakerPortrait("Vince", 96);
+    const donnie = speakerPortrait("Donnie", 96);
+    expect(sha(sal.data)).toBe(sha(speakerPortrait("Sal", 96).data));
+    expect(sha(sal.data)).not.toBe(sha(vince.data));
+    expect(sha(sal.data)).not.toBe(sha(donnie.data));
+    expect(sha(vince.data)).not.toBe(sha(donnie.data));
+    for (const p of [sal, vince, donnie]) {
+      let pure = 0;
+      for (let i = 0; i < p.width * p.height; i++) {
+        if (p.data[i * 4 + 3] === 0) continue;
+        const sum = p.data[i * 4] + p.data[i * 4 + 1] + p.data[i * 4 + 2];
+        if (sum === 0 || sum === 765) pure++;
+      }
+      expect(pure).toBe(0);
+    }
+  });
+  it("draws a deterministic analog watch dial that advances with the game clock and avoids pure black or white", () => {
+    const a = watchFaceCard(128, 0, 60);
+    const b = watchFaceCard(128, 0, 60);
+    const c = watchFaceCard(128, 60 * 15, 60);
+    expect(sha(a.data)).toBe(sha(b.data));
+    expect(sha(a.data)).not.toBe(sha(c.data));
+    let pure = 0;
+    for (let i = 0; i < a.width * a.height; i++) {
+      if (a.data[i * 4 + 3] === 0) continue;
+      const sum = a.data[i * 4] + a.data[i * 4 + 1] + a.data[i * 4 + 2];
+      if (sum === 0 || sum === 765) pure++;
+    }
+    expect(pure).toBe(0);
   });
 });
 
@@ -216,5 +274,29 @@ describe("the page's words", () => {
     expect(copy.page.sitDown).toBe("Sit down");
     expect(copy.howTo.title).toBe("How to play");
     expect(copy.credits.title).toBe("Credits");
+  });
+});
+
+describe("caption one width and one breaking rule (B401 1e, Fault 7)", () => {
+  it("gives all three men one standard plate width and wraps every spoken line by rendered width <= CAPTION_MAX_ROW_CAPS", () => {
+    const std = captionPlateWidthCaps(config);
+    const sal = captionCard({ rows: ["Check."], face: null, speaker: "Sal", capPx: 40 });
+    const vince = captionCard({ rows: ["Five-card draw, that's two", "hundred in front of you."], face: null, speaker: "Vince", capPx: 40 });
+    const donnie = captionCard({ rows: ["I'm in. Let's see it."], face: null, speaker: "Donnie", capPx: 40 });
+    expect(sal.pixels.width).toBe(vince.pixels.width);
+    expect(vince.pixels.width).toBe(donnie.pixels.width);
+    expect(sal.widthCaps).toBeCloseTo(std, 1);
+
+    for (const row of LINES) {
+      if (row.kind !== "line") continue;
+      for (const part of captionParts(row.id, 0, 600, config)) {
+        for (const [a, b] of part.rows) {
+          const text = row.spoken.slice(a, b);
+          if (text.includes(" ")) {
+            expect(measureText(text, 100) / 100, `${row.id}: "${text}"`).toBeLessThanOrEqual(CAPTION_MAX_ROW_CAPS);
+          }
+        }
+      }
+    }
   });
 });
