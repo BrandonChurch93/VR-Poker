@@ -36,6 +36,9 @@ const a = args();
 const cfg = config();
 const outFile = resolve(a.flag("out", "out/work/table_pack/glmem.json"));
 const sendAll = a.has ? a.has("all") : process.argv.includes("--all");
+// B1019 (2): another take and frame than the first hand's frame 33 (the ledger's worst frame of the whole hand).
+const PRESET = a.flag("preset", "hand.before-draw");
+const FRAME = Number(a.flag("frame", "33"));
 const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
 
 const hook = () => {
@@ -101,15 +104,15 @@ const served = await serveDirs([site.dir, ...[site.publicDir].filter((d) => exis
 const { browser, page, consoleLines } = await launch({ width: 1280, height: 720 });
 try {
   await page.addInitScript(hook);
-  const q = new URLSearchParams({ mode: "capture", tier: "rough", w: "1280", h: "720", preset: "hand.before-draw", seed: String(cfg.seed) });
+  const q = new URLSearchParams({ mode: "capture", tier: "rough", w: "1280", h: "720", preset: PRESET, seed: String(cfg.seed) });
   await page.goto(`${served.address}?${q}`, { waitUntil: "load" });
   await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: 600000 });
   await page.evaluate(() => window.vrPoker.ready);
-  const out = await page.evaluate(async ({ seed, sendAll }) => {
+  const out = await page.evaluate(async ({ seed, sendAll, PRESET, FRAME }) => {
     const v = window.vrPoker;
-    const t = await v.makeTake({ preset: "hand.before-draw", seed });
+    const t = await v.makeTake({ preset: PRESET, seed });
     await v.loadTake(t.text);
-    v.still("room.v1", 33);
+    v.still("room.v1", FRAME);
     let scene = window.vrPokerWorld.lights.group;
     while (scene.parent) scene = scene.parent;
     const game = scene.getObjectByName("the game");
@@ -118,7 +121,7 @@ try {
     game.traverse((o) => { if (!hooked && o.isMesh && o.visible) hooked = o; });
     const own = hooked.onBeforeRender;
     hooked.onBeforeRender = function (r, ...rest) { renderer = r; return own.call(this, r, ...rest); };
-    v.still("room.v1", 33);
+    v.still("room.v1", FRAME);
     hooked.onBeforeRender = own;
     // --all: every picture any shape of the game holds is sent to the card, seen or hidden (a hidden shape's
     // picture is sent the first time it is shown: the side crate, the beer, the words' cards), then the frame is
@@ -140,9 +143,9 @@ try {
           if (m.uniforms) for (const u of Object.values(m.uniforms)) send(u?.value);
         }
       });
-      v.still("room.v1", 33);
+      v.still("room.v1", FRAME);
     }
-    const png = v.still("room.v1", 33);
+    const png = v.still("room.v1", FRAME);
     const OWNER = (topName) => {
       const man = /^(sal|vince|donnie)\.built$/.exec(topName)?.[1];
       if (man) return man[0].toUpperCase() + man.slice(1);
@@ -212,7 +215,7 @@ try {
       renderer: { memory: { ...renderer.info.memory }, render: { ...renderer.info.render }, programs: renderer.info.programs?.length ?? null },
       canvas: { w: gl.drawingBufferWidth, h: gl.drawingBufferHeight, antialias: gl.getContextAttributes().antialias, samples: gl.getParameter(gl.SAMPLES) },
     };
-  }, { seed: cfg.seed, sendAll });
+  }, { seed: cfg.seed, sendAll, PRESET, FRAME });
   const MB = (b) => +(b / 1048576).toFixed(2);
   // A texture's maker: the call's stack at createTexture, each line with the built script's own text at that place.
   const scripts = new Map();

@@ -1,0 +1,1532 @@
+{
+ "whole": {
+  "triangles": 194232,
+  "draws": 102
+ },
+ "lines": [
+  {
+   "owner": "Sal",
+   "line": "Sal: other held thing (cigar)",
+   "file": "src/scenes/sal/built/man.ts",
+   "part": "other",
+   "shapes": 4,
+   "materials": 4,
+   "draws": 8,
+   "triangles": 2300,
+   "inMainPass": 4,
+   "inShadowPass": 4,
+   "trianglesInItsShapes": 1150,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "Sal",
+   "line": "Sal: head, eyes and cigar (under sal_head_mount)",
+   "file": "src/scenes/sal/built/man.ts",
+   "part": "head",
+   "shapes": 5,
+   "materials": 5,
+   "draws": 6,
+   "triangles": 17698,
+   "inMainPass": 5,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 9617,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "Vince",
+   "line": "Vince: head, eyes and cigar (under vince_head_mount)",
+   "file": "src/scenes/vince/built/man.ts",
+   "part": "head",
+   "shapes": 4,
+   "materials": 4,
+   "draws": 4,
+   "triangles": 13952,
+   "inMainPass": 4,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 13952,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "Donnie",
+   "line": "Donnie: head, eyes and cigar (under donnie_head_mount)",
+   "file": "src/scenes/donnie/built/man.ts",
+   "part": "head",
+   "shapes": 4,
+   "materials": 4,
+   "draws": 4,
+   "triangles": 13867,
+   "inMainPass": 4,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 13867,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "Vince",
+   "line": "Vince: body (Scene/Armature, skinned)",
+   "file": "src/scenes/vince/built/man.ts",
+   "part": "body",
+   "shapes": 2,
+   "materials": 2,
+   "draws": 3,
+   "triangles": 9928,
+   "inMainPass": 2,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 9928,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "Donnie",
+   "line": "Donnie: body (Scene/donnie_skeleton, skinned)",
+   "file": "src/scenes/donnie/built/man.ts",
+   "part": "body",
+   "shapes": 2,
+   "materials": 2,
+   "draws": 3,
+   "triangles": 9880,
+   "inMainPass": 2,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 9880,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "Sal",
+   "line": "Sal: body (Scene/sal_skeleton, skinned)",
+   "file": "src/scenes/sal/built/man.ts",
+   "part": "body",
+   "shapes": 2,
+   "materials": 2,
+   "draws": 3,
+   "triangles": 9063,
+   "inMainPass": 2,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 6481,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: ashtray",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 2,
+   "materials": 2,
+   "draws": 3,
+   "triangles": 1374,
+   "inMainPass": 3,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 870,
+   "castsShadow": false,
+   "seeThrough": true,
+   "bendsLight": false
+  },
+  {
+   "owner": "hands",
+   "line": "hands: left_hand",
+   "file": "src/hands/built.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 15152,
+   "inMainPass": 1,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 15152,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "hands",
+   "line": "hands: right_hand",
+   "file": "src/hands/built.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 14676,
+   "inMainPass": 1,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 14676,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every stack",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 6720,
+   "inMainPass": 1,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 3360,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every peanut_bowl",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 5376,
+   "inMainPass": 1,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 2688,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every glass",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 3168,
+   "inMainPass": 2,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 1584,
+   "castsShadow": false,
+   "seeThrough": true,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every roll",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 2240,
+   "inMainPass": 1,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 1120,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every whiskey_bottle",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 1536,
+   "inMainPass": 2,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 768,
+   "castsShadow": false,
+   "seeThrough": true,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every liquid",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 1440,
+   "inMainPass": 2,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 720,
+   "castsShadow": false,
+   "seeThrough": true,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every keys",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 1336,
+   "inMainPass": 1,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 668,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every cigar_box",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 1104,
+   "inMainPass": 1,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 552,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every lighter",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 792,
+   "inMainPass": 1,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 396,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "smoke",
+   "line": "smoke: world.smoke.sheets",
+   "file": "src/world/smoke.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 640,
+   "inMainPass": 2,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 40,
+   "castsShadow": false,
+   "seeThrough": true,
+   "bendsLight": false
+  },
+  {
+   "owner": "smoke",
+   "line": "smoke: world.smoke.threads",
+   "file": "src/world/smoke.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 384,
+   "inMainPass": 2,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 96,
+   "castsShadow": false,
+   "seeThrough": true,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every die",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 240,
+   "inMainPass": 1,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 120,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: carried liquid",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 152,
+   "inMainPass": 2,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 414,
+   "castsShadow": false,
+   "seeThrough": true,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: ranking_card",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 2,
+   "materials": 2,
+   "draws": 2,
+   "triangles": 20,
+   "inMainPass": 2,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 20,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "other",
+   "line": "other: table.caster/",
+   "file": "UNKNOWN",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 6922,
+   "inMainPass": 0,
+   "inShadowPass": 1,
+   "trianglesInItsShapes": 11306,
+   "castsShadow": true,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.walls",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 6714,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 6714,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.beads/room.beads.strands",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 6250,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 6250,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.crates",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 4368,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 4368,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.kegs",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 3864,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 3864,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.lamp/room.lamp",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 3278,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 3278,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.shelf",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 2844,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 2844,
+   "castsShadow": false,
+   "seeThrough": true,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.floor",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 2570,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 2570,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.fan/room.fan.rotor",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 2552,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 2552,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every cap",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 2520,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 2520,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: Scene/tabletable",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 2440,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 2440,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: Scene/tablethe-line",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 2304,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 2304,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every card",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 2288,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 2288,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.phone",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 1810,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 1810,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: Scene/tablerail",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 1536,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 1536,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: Scene/tablefelt",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 1216,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 1216,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every cigar_cutter",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 996,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 996,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.lamp/room.lamp.bulb",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 840,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 840,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.lamp/room.lamp.inside",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 832,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 832,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.neon-sign/room.neon-sign.tube",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 704,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 704,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.lamp-chain",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 660,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 660,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: Scene/tablechairs",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 624,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 624,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.fan",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 544,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 544,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.dartboard",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 528,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 528,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "the page's words",
+   "line": "words: ui.words/ui.words.rough.lit",
+   "file": "src/ui/words3d.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 418,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 418,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: Scene/tablerailtape",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 360,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 360,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.door",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 340,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 340,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every bottle_opener",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 292,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 292,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.neon-sign",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 240,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 240,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.calendar",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 96,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 96,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.radio",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 88,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 88,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: every matchbook",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 84,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 84,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "room",
+   "line": "room: room.beads/room.beads.rail",
+   "file": "src/scenes/room/build.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 32,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 32,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "hands",
+   "line": "hands: left_watch_dial",
+   "file": "src/hands/built.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 18,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 18,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "shop",
+   "line": "shop: shop.scene/shop.house-card.lit",
+   "file": "src/shop/draw3d.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 12,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 12,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "the page's words",
+   "line": "words: ui.words/ui.words.rough.unlit",
+   "file": "src/ui/words3d.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 10,
+   "inMainPass": 1,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 48,
+   "castsShadow": false,
+   "seeThrough": true,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: Scene/tableside-crate",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 0,
+   "triangles": 0,
+   "inMainPass": 0,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 372,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: Scene/tableside-table",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 1,
+   "materials": 1,
+   "draws": 0,
+   "triangles": 0,
+   "inMainPass": 0,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 192,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  },
+  {
+   "owner": "table",
+   "line": "table: beer_case",
+   "file": "src/scenes/table/draw.ts",
+   "part": null,
+   "shapes": 2,
+   "materials": 2,
+   "draws": 0,
+   "triangles": 0,
+   "inMainPass": 0,
+   "inShadowPass": 0,
+   "trianglesInItsShapes": 1392,
+   "castsShadow": false,
+   "seeThrough": false,
+   "bendsLight": false
+  }
+ ],
+ "sumOfLines": {
+  "draws": 102,
+  "triangles": 194232
+ },
+ "withoutShapesThatBendLight": {
+  "triangles": 194232,
+  "draws": 102
+ },
+ "theFramesOwn": {
+  "triangles": 2,
+  "draws": 1
+ },
+ "renderersCount": {
+  "whole": {
+   "triangles": 194234,
+   "draws": 103
+  },
+  "withoutShapesThatBendLight": {
+   "triangles": 194234,
+   "draws": 103
+  }
+ },
+ "shapes": 82,
+ "ui": {
+  "captionsUp": 1,
+  "captions": [
+   {
+    "speaker": "Donnie",
+    "placed": true
+   }
+  ],
+  "helpOpen": false
+ },
+ "info": {
+  "samples": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "owners": [
+  {
+   "owner": "table",
+   "draws": 38,
+   "triangles": 40158,
+   "inShadowPass": 7
+  },
+  {
+   "owner": "room",
+   "draws": 20,
+   "triangles": 39154,
+   "inShadowPass": 0
+  },
+  {
+   "owner": "Sal",
+   "draws": 17,
+   "triangles": 29061,
+   "inShadowPass": 6
+  },
+  {
+   "owner": "Vince",
+   "draws": 7,
+   "triangles": 23880,
+   "inShadowPass": 1
+  },
+  {
+   "owner": "Donnie",
+   "draws": 7,
+   "triangles": 23747,
+   "inShadowPass": 1
+  },
+  {
+   "owner": "hands",
+   "draws": 5,
+   "triangles": 29846,
+   "inShadowPass": 2
+  },
+  {
+   "owner": "smoke",
+   "draws": 4,
+   "triangles": 1024,
+   "inShadowPass": 0
+  },
+  {
+   "owner": "the page's words",
+   "draws": 2,
+   "triangles": 428,
+   "inShadowPass": 0
+  },
+  {
+   "owner": "other",
+   "draws": 1,
+   "triangles": 6922,
+   "inShadowPass": 1
+  },
+  {
+   "owner": "shop",
+   "draws": 1,
+   "triangles": 12,
+   "inShadowPass": 0
+  }
+ ],
+ "sumHeld": {
+  "linesThatBendNoLightAndTheFramesOwn": {
+   "draws": 103,
+   "triangles": 194234
+  },
+  "renderersCountWithoutShapesThatBendLight": {
+   "triangles": 194234,
+   "draws": 103
+  },
+  "holds": true
+ },
+ "theBendingPass": {
+  "draws": 0,
+  "triangles": 0
+ },
+ "shares": {
+  "from": "config/showcase.json, budgets.rough.shares",
+  "rows": [
+   {
+    "name": "room",
+    "inner": false,
+    "draws": 20,
+    "inMainPass": 20,
+    "inShadowPass": 0,
+    "triangles": 39154,
+    "share": {
+     "draws": 20,
+     "triangles": 40000
+    },
+    "over": []
+   },
+   {
+    "name": "table",
+    "inner": false,
+    "draws": 38,
+    "inMainPass": 31,
+    "inShadowPass": 7,
+    "triangles": 40158,
+    "share": {
+     "draws": 20,
+     "triangles": 45000,
+     "note": "with everything it draws on the felt"
+    },
+    "over": [
+     "18 draws"
+    ]
+   },
+   {
+    "name": "Sal",
+    "inner": false,
+    "draws": 17,
+    "inMainPass": 11,
+    "inShadowPass": 6,
+    "triangles": 29061,
+    "share": {
+     "draws": 12,
+     "triangles": 25000
+    },
+    "over": [
+     "5 draws",
+     "4061 triangles"
+    ]
+   },
+   {
+    "name": "Sal: head group",
+    "inner": true,
+    "draws": 6,
+    "inMainPass": 5,
+    "inShadowPass": 1,
+    "triangles": 17698,
+    "share": {
+     "draws": 4,
+     "triangles": 14000,
+     "note": "skin, hair, eyes, teeth, tongue, cigar or toothpick"
+    },
+    "over": [
+     "2 draws",
+     "3698 triangles"
+    ]
+   },
+   {
+    "name": "Sal: body",
+    "inner": true,
+    "draws": 3,
+    "inMainPass": 2,
+    "inShadowPass": 1,
+    "triangles": 9063,
+    "share": {
+     "mainDraws": 2,
+     "shadowDraws": 1,
+     "triangles": 10000
+    },
+    "over": []
+   },
+   {
+    "name": "Sal: held cards",
+    "inner": true,
+    "draws": 0,
+    "inMainPass": 0,
+    "inShadowPass": 0,
+    "triangles": 0,
+    "share": {
+     "mainDraws": 1,
+     "shadowDraws": 1
+    },
+    "over": []
+   },
+   {
+    "name": "Sal: glass",
+    "inner": true,
+    "draws": 0,
+    "inMainPass": 0,
+    "inShadowPass": 0,
+    "triangles": 0,
+    "share": {
+     "mainDraws": 1,
+     "shadowDraws": 0
+    },
+    "over": []
+   },
+   {
+    "name": "Sal: held cards and glass together",
+    "inner": true,
+    "draws": 0,
+    "inMainPass": 0,
+    "inShadowPass": 0,
+    "triangles": 0,
+    "share": {
+     "triangles": 1000
+    },
+    "over": []
+   },
+   {
+    "name": "Sal: anything else (from his spare)",
+    "inner": true,
+    "draws": 8,
+    "inMainPass": 4,
+    "inShadowPass": 4,
+    "triangles": 2300,
+    "share": {
+     "draws": 2
+    },
+    "over": [
+     "6 draws"
+    ]
+   },
+   {
+    "name": "Vince",
+    "inner": false,
+    "draws": 7,
+    "inMainPass": 6,
+    "inShadowPass": 1,
+    "triangles": 23880,
+    "share": {
+     "draws": 12,
+     "triangles": 25000
+    },
+    "over": []
+   },
+   {
+    "name": "Vince: head group",
+    "inner": true,
+    "draws": 4,
+    "inMainPass": 4,
+    "inShadowPass": 0,
+    "triangles": 13952,
+    "share": {
+     "draws": 4,
+     "triangles": 14000,
+     "note": "skin, hair, eyes, teeth, tongue, cigar or toothpick"
+    },
+    "over": []
+   },
+   {
+    "name": "Vince: body",
+    "inner": true,
+    "draws": 3,
+    "inMainPass": 2,
+    "inShadowPass": 1,
+    "triangles": 9928,
+    "share": {
+     "mainDraws": 2,
+     "shadowDraws": 1,
+     "triangles": 10000
+    },
+    "over": []
+   },
+   {
+    "name": "Vince: held cards",
+    "inner": true,
+    "draws": 0,
+    "inMainPass": 0,
+    "inShadowPass": 0,
+    "triangles": 0,
+    "share": {
+     "mainDraws": 1,
+     "shadowDraws": 1
+    },
+    "over": []
+   },
+   {
+    "name": "Vince: glass",
+    "inner": true,
+    "draws": 0,
+    "inMainPass": 0,
+    "inShadowPass": 0,
+    "triangles": 0,
+    "share": {
+     "mainDraws": 1,
+     "shadowDraws": 0
+    },
+    "over": []
+   },
+   {
+    "name": "Vince: held cards and glass together",
+    "inner": true,
+    "draws": 0,
+    "inMainPass": 0,
+    "inShadowPass": 0,
+    "triangles": 0,
+    "share": {
+     "triangles": 1000
+    },
+    "over": []
+   },
+   {
+    "name": "Vince: anything else (from his spare)",
+    "inner": true,
+    "draws": 0,
+    "inMainPass": 0,
+    "inShadowPass": 0,
+    "triangles": 0,
+    "share": {
+     "draws": 2
+    },
+    "over": []
+   },
+   {
+    "name": "Donnie",
+    "inner": false,
+    "draws": 7,
+    "inMainPass": 6,
+    "inShadowPass": 1,
+    "triangles": 23747,
+    "share": {
+     "draws": 12,
+     "triangles": 25000
+    },
+    "over": []
+   },
+   {
+    "name": "Donnie: head group",
+    "inner": true,
+    "draws": 4,
+    "inMainPass": 4,
+    "inShadowPass": 0,
+    "triangles": 13867,
+    "share": {
+     "draws": 4,
+     "triangles": 14000,
+     "note": "skin, hair, eyes, teeth, tongue, cigar or toothpick"
+    },
+    "over": []
+   },
+   {
+    "name": "Donnie: body",
+    "inner": true,
+    "draws": 3,
+    "inMainPass": 2,
+    "inShadowPass": 1,
+    "triangles": 9880,
+    "share": {
+     "mainDraws": 2,
+     "shadowDraws": 1,
+     "triangles": 10000
+    },
+    "over": []
+   },
+   {
+    "name": "Donnie: held cards",
+    "inner": true,
+    "draws": 0,
+    "inMainPass": 0,
+    "inShadowPass": 0,
+    "triangles": 0,
+    "share": {
+     "mainDraws": 1,
+     "shadowDraws": 1
+    },
+    "over": []
+   },
+   {
+    "name": "Donnie: glass",
+    "inner": true,
+    "draws": 0,
+    "inMainPass": 0,
+    "inShadowPass": 0,
+    "triangles": 0,
+    "share": {
+     "mainDraws": 1,
+     "shadowDraws": 0
+    },
+    "over": []
+   },
+   {
+    "name": "Donnie: held cards and glass together",
+    "inner": true,
+    "draws": 0,
+    "inMainPass": 0,
+    "inShadowPass": 0,
+    "triangles": 0,
+    "share": {
+     "triangles": 1000
+    },
+    "over": []
+   },
+   {
+    "name": "Donnie: anything else (from his spare)",
+    "inner": true,
+    "draws": 0,
+    "inMainPass": 0,
+    "inShadowPass": 0,
+    "triangles": 0,
+    "share": {
+     "draws": 2
+    },
+    "over": []
+   },
+   {
+    "name": "hands",
+    "inner": false,
+    "draws": 5,
+    "inMainPass": 3,
+    "inShadowPass": 2,
+    "triangles": 29846,
+    "share": {
+     "draws": 6,
+     "triangles": 30000,
+     "note": "the player's hands with cuffs"
+    },
+    "over": []
+   },
+   {
+    "name": "shop",
+    "inner": false,
+    "draws": 1,
+    "inMainPass": 1,
+    "inShadowPass": 0,
+    "triangles": 12,
+    "share": {
+     "draws": 10,
+     "triangles": 8000,
+     "note": "the shop, the house card and the bought things it draws"
+    },
+    "over": []
+   },
+   {
+    "name": "smoke",
+    "inner": false,
+    "draws": 4,
+    "inMainPass": 4,
+    "inShadowPass": 0,
+    "triangles": 1024,
+    "share": {
+     "draws": 4,
+     "triangles": 1100
+    },
+    "over": []
+   },
+   {
+    "name": "words in the world",
+    "inner": false,
+    "draws": 2,
+    "inMainPass": 2,
+    "inShadowPass": 0,
+    "triangles": 428,
+    "share": {
+     "draws": 2,
+     "note": "words in the world"
+    },
+    "over": []
+   },
+   {
+    "name": "no owner's line (from the spare)",
+    "inner": false,
+    "draws": 1,
+    "inMainPass": 0,
+    "inShadowPass": 1,
+    "triangles": 6922,
+    "share": {
+     "draws": 2
+    },
+    "over": []
+   },
+   {
+    "name": "the whole frame",
+    "inner": false,
+    "draws": 102,
+    "inMainPass": null,
+    "inShadowPass": null,
+    "triangles": 194232,
+    "share": {
+     "draws": 100,
+     "triangles": 200000
+    },
+    "over": [
+     "2 draws"
+    ]
+   }
+  ],
+  "shouldCastNoShadow": [],
+  "over": [
+   "table",
+   "Sal",
+   "the whole frame"
+  ]
+ }
+}

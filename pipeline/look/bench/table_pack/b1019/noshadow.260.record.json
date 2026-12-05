@@ -1,0 +1,43 @@
+{
+ "tier": "rough",
+ "width": 1280,
+ "height": 720,
+ "preset": "hand.whole",
+ "frame": 260,
+ "views": [
+  "room.v1",
+  "room.v2",
+  "room.v3"
+ ],
+ "groups": {
+  "base": {
+   "re": "",
+   "count": {
+    "draws": 103,
+    "triangles": 194234
+   },
+   "shapesPutOff": []
+  },
+  "sal.cigar": {
+   "re": "^sal\\.built.*cigar",
+   "count": {
+    "draws": 99,
+    "triangles": 193084
+   },
+   "shapesPutOff": [
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/shoulder_R/upper_arm_R/forearm_R/hand_R/sal_hold_R/cigar/cigar_1",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/shoulder_R/upper_arm_R/forearm_R/hand_R/sal_hold_R/cigar/cigar_2",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/shoulder_R/upper_arm_R/forearm_R/hand_R/sal_hold_R/cigar/cigar_3",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/shoulder_R/upper_arm_R/forearm_R/hand_R/sal_hold_R/cigar/cigar_4"
+   ]
+  },
+  "base2": {
+   "re": "",
+   "count": {
+    "draws": 103,
+    "triangles": 194234
+   },
+   "shapesPutOff": []
+  }
+ }
+}

@@ -1,0 +1,22 @@
+every picture sent: {"asked":125,"already":104,"sentNow":21,"failed":0}
+58704d210c245f127397fde0b3336954ba129384+changes: the renderer says {"geometries":77,"textures":137}; the GL calls: 141 textures alive (141 made, 0 deleted), 201.22 MB; renderbuffers 45.7 MB; the canvas 1280x720 7.03 MB (stated); whole 253.95 MB of 256; hook error null; unknown formats none
+     70.62 MB   85 textures  table
+      30.4 MB   13 textures  hands
+     23.43 MB    8 textures  Sal
+     23.29 MB    9 textures  room
+     19.13 MB    6 textures  Vince
+     11.41 MB    6 textures  Donnie
+         8 MB    2 textures  the frame's own
+      7.03 MB    6 textures  not met by the walk
+      5.67 MB    2 textures  the page's words
+      1.33 MB    1 textures  smoke
+      0.91 MB    3 textures  shop
+  not met: 7.03 MB 1280x720 0x881a levels 1 target true 0x8ce0 empty
+  not met: 0 MB 16x16 0x822f levels 1 target false  Uint16Array
+  not met: 0 MB 1x1 x6 0x1908 levels 1 target false  Uint8Array
+  not met: 0 MB 1x1 0x1908 levels 1 target false  Uint8Array
+  not met: 0 MB 1x1 0x1908 levels 1 target false  3d
+  not met: 0 MB 1x1 0x1908 levels 1 target false  3d
+  renderbuffer: 28.13 MB 1280x720 samples 4 0x881a
+  renderbuffer: 14.06 MB 1280x720 samples 4 0x81a6
+  renderbuffer: 3.52 MB 1280x720 samples 1 0x81a6

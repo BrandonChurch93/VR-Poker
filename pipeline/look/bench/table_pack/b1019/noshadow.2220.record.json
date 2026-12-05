@@ -1,0 +1,58 @@
+{
+ "tier": "rough",
+ "width": 1280,
+ "height": 720,
+ "preset": "hand.whole",
+ "frame": 2220,
+ "views": [
+  "room.v1",
+  "room.v2",
+  "room.v3"
+ ],
+ "groups": {
+  "base": {
+   "re": "",
+   "count": {
+    "draws": 98,
+    "triangles": 206272
+   },
+   "shapesPutOff": []
+  },
+  "vince.head": {
+   "re": "vince_head_mount",
+   "count": {
+    "draws": 97,
+    "triangles": 193292
+   },
+   "shapesPutOff": [
+    "vince.built/Scene/Armature/hips/spine_1/spine_2/chest/neck/head/vince_head_mount/Scene/vince_head/head"
+   ]
+  },
+  "sal.head": {
+   "re": "sal_head_mount",
+   "count": {
+    "draws": 97,
+    "triangles": 198191
+   },
+   "shapesPutOff": [
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/cigar/cigar_1",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/cigar/cigar_2",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/cigar/cigar_3",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/cigar/cigar_4",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/eyeball_L/eyeball_L_1",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/eyeball_L/eyeball_L_2",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/eyeball_R/eyeball_R_1",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/eyeball_R/eyeball_R_2"
+   ]
+  },
+  "base2": {
+   "re": "",
+   "count": {
+    "draws": 98,
+    "triangles": 206272
+   },
+   "shapesPutOff": []
+  }
+ }
+}

@@ -1,0 +1,107 @@
+at the frame drawn: 1 caption(s) up (1 placed), the help shut.
+rough 640x360, hand.whole frame 260, one sample: the whole frame 102 draws, 194232 triangles; 63 lines of 82 shapes sum to 102 draws, 194232 triangles; the rest (0 draws, 0 triangles) is the whole frame's own (the pass for shapes that bend light: without them the frame is 102 draws).
+the renderer's own count of that frame: 103 draws, 194234 triangles, of which 1 draw(s) and 2 triangles are the frame's own with no shape of the game seen. The sum is held to it: the lines that bend no light and the frame's own make 103 draws, 194234 triangles; the renderer counts 103 and 194234 without the shapes that bend light: HOLDS.
+draws  main  shadow  tri      shapes  line                                                          file
+8      4     4       2300     4       Sal: other held thing (cigar)                                 src/scenes/sal/built/man.ts
+6      5     1       17698    5       Sal: head, eyes and cigar (under sal_head_mount)              src/scenes/sal/built/man.ts
+4      4     0       13952    4       Vince: head, eyes and cigar (under vince_head_mount)          src/scenes/vince/built/man.ts
+4      4     0       13867    4       Donnie: head, eyes and cigar (under donnie_head_mount)        src/scenes/donnie/built/man.ts
+3      2     1       9928     2       Vince: body (Scene/Armature, skinned)                         src/scenes/vince/built/man.ts
+3      2     1       9880     2       Donnie: body (Scene/donnie_skeleton, skinned)                 src/scenes/donnie/built/man.ts
+3      2     1       9063     2       Sal: body (Scene/sal_skeleton, skinned)                       src/scenes/sal/built/man.ts
+3      3     0       1374     2       table: ashtray                                                src/scenes/table/draw.ts
+2      1     1       15152    1       hands: left_hand                                              src/hands/built.ts
+2      1     1       14676    1       hands: right_hand                                             src/hands/built.ts
+2      1     1       6720     1       table: every stack                                            src/scenes/table/draw.ts
+2      1     1       5376     1       table: every peanut_bowl                                      src/scenes/table/draw.ts
+2      2     0       3168     1       table: every glass                                            src/scenes/table/draw.ts
+2      1     1       2240     1       table: every roll                                             src/scenes/table/draw.ts
+2      2     0       1536     1       table: every whiskey_bottle                                   src/scenes/table/draw.ts
+2      2     0       1440     1       table: every liquid                                           src/scenes/table/draw.ts
+2      1     1       1336     1       table: every keys                                             src/scenes/table/draw.ts
+2      1     1       1104     1       table: every cigar_box                                        src/scenes/table/draw.ts
+2      1     1       792      1       table: every lighter                                          src/scenes/table/draw.ts
+2      2     0       640      1       smoke: world.smoke.sheets                                     src/world/smoke.ts
+2      2     0       384      1       smoke: world.smoke.threads                                    src/world/smoke.ts
+2      1     1       240      1       table: every die                                              src/scenes/table/draw.ts
+2      2     0       152      1       table: carried liquid                                         src/scenes/table/draw.ts
+2      2     0       20       2       table: ranking_card                                           src/scenes/table/draw.ts
+1      0     1       6922     1       other: table.caster/                                          UNKNOWN
+1      1     0       6714     1       room: room.walls                                              src/scenes/room/build.ts
+1      1     0       6250     1       room: room.beads/room.beads.strands                           src/scenes/room/build.ts
+1      1     0       4368     1       room: room.crates                                             src/scenes/room/build.ts
+1      1     0       3864     1       room: room.kegs                                               src/scenes/room/build.ts
+1      1     0       3278     1       room: room.lamp/room.lamp                                     src/scenes/room/build.ts
+1      1     0       2844     1       room: room.shelf                                              src/scenes/room/build.ts
+1      1     0       2570     1       room: room.floor                                              src/scenes/room/build.ts
+1      1     0       2552     1       room: room.fan/room.fan.rotor                                 src/scenes/room/build.ts
+1      1     0       2520     1       table: every cap                                              src/scenes/table/draw.ts
+1      1     0       2440     1       table: Scene/tabletable                                       src/scenes/table/draw.ts
+1      1     0       2304     1       table: Scene/tablethe-line                                    src/scenes/table/draw.ts
+1      1     0       2288     1       table: every card                                             src/scenes/table/draw.ts
+1      1     0       1810     1       room: room.phone                                              src/scenes/room/build.ts
+1      1     0       1536     1       table: Scene/tablerail                                        src/scenes/table/draw.ts
+1      1     0       1216     1       table: Scene/tablefelt                                        src/scenes/table/draw.ts
+1      1     0       996      1       table: every cigar_cutter                                     src/scenes/table/draw.ts
+1      1     0       840      1       room: room.lamp/room.lamp.bulb                                src/scenes/room/build.ts
+1      1     0       832      1       room: room.lamp/room.lamp.inside                              src/scenes/room/build.ts
+1      1     0       704      1       room: room.neon-sign/room.neon-sign.tube                      src/scenes/room/build.ts
+1      1     0       660      1       room: room.lamp-chain                                         src/scenes/room/build.ts
+1      1     0       624      1       table: Scene/tablechairs                                      src/scenes/table/draw.ts
+1      1     0       544      1       room: room.fan                                                src/scenes/room/build.ts
+1      1     0       528      1       room: room.dartboard                                          src/scenes/room/build.ts
+1      1     0       418      1       words: ui.words/ui.words.rough.lit                            src/ui/words3d.ts
+1      1     0       360      1       table: Scene/tablerailtape                                    src/scenes/table/draw.ts
+1      1     0       340      1       room: room.door                                               src/scenes/room/build.ts
+1      1     0       292      1       table: every bottle_opener                                    src/scenes/table/draw.ts
+1      1     0       240      1       room: room.neon-sign                                          src/scenes/room/build.ts
+1      1     0       96       1       room: room.calendar                                           src/scenes/room/build.ts
+1      1     0       88       1       room: room.radio                                              src/scenes/room/build.ts
+1      1     0       84       1       table: every matchbook                                        src/scenes/table/draw.ts
+1      1     0       32       1       room: room.beads/room.beads.rail                              src/scenes/room/build.ts
+1      1     0       18       1       hands: left_watch_dial                                        src/hands/built.ts
+1      1     0       12       1       shop: shop.scene/shop.house-card.lit                          src/shop/draw3d.ts
+1      1     0       10       1       words: ui.words/ui.words.rough.unlit                          src/ui/words3d.ts
+by owner:
+38           7       40158            table
+20           0       39154            room
+17           6       29061            Sal
+7            1       23880            Vince
+7            1       23747            Donnie
+5            2       29846            hands
+4            0       1024             smoke
+2            0       428              the page's words
+1            1       6922             other
+1            0       12               shop
+against the shares (config/showcase.json, budgets.rough.shares):
+  who                                         draws         triangles           
+  room                                        20 of 20      39154 of 40000      within
+! table                                       38 of 20      40158 of 45000      OVER by 18 draws
+! Sal                                         17 of 12      29061 of 25000      OVER by 5 draws and 4061 triangles
+    Sal: head group                           6 of 4        17698 of 14000      OVER by 2 draws and 3698 triangles
+    Sal: body                                 2+1 of 2+1    9063 of 10000       within
+    Sal: held cards                           0+0 of 1+1    0                   within
+    Sal: glass                                0+0 of 1+0    0                   within
+    Sal: held cards and glass together        0             0 of 1000           within
+    Sal: anything else (from his spare)       8 of 2        2300                OVER by 6 draws
+  Vince                                       7 of 12       23880 of 25000      within
+    Vince: head group                         4 of 4        13952 of 14000      within
+    Vince: body                               2+1 of 2+1    9928 of 10000       within
+    Vince: held cards                         0+0 of 1+1    0                   within
+    Vince: glass                              0+0 of 1+0    0                   within
+    Vince: held cards and glass together      0             0 of 1000           within
+    Vince: anything else (from his spare)     0 of 2        0                   within
+  Donnie                                      7 of 12       23747 of 25000      within
+    Donnie: head group                        4 of 4        13867 of 14000      within
+    Donnie: body                              2+1 of 2+1    9880 of 10000       within
+    Donnie: held cards                        0+0 of 1+1    0                   within
+    Donnie: glass                             0+0 of 1+0    0                   within
+    Donnie: held cards and glass together     0             0 of 1000           within
+    Donnie: anything else (from his spare)    0 of 2        0                   within
+  hands                                       5 of 6        29846 of 30000      within
+  shop                                        1 of 10       12 of 8000          within
+  smoke                                       4 of 4        1024 of 1100        within
+  words in the world                          2 of 2        428                 within
+  no owner's line (from the spare)            1 of 2        6922                within
+! the whole frame                             102 of 100    194232 of 200000    OVER by 2 draws
+OVER its share: table, Sal, the whole frame.

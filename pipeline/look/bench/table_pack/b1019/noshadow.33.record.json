@@ -1,0 +1,169 @@
+{
+ "tier": "rough",
+ "width": 1280,
+ "height": 720,
+ "preset": "hand.before-draw",
+ "frame": 33,
+ "views": [
+  "room.v1",
+  "room.v2",
+  "room.v3"
+ ],
+ "groups": {
+  "base": {
+   "re": "",
+   "count": {
+    "draws": 96,
+    "triangles": 193282
+   },
+   "shapesPutOff": []
+  },
+  "sal.head": {
+   "re": "sal_head_mount",
+   "count": {
+    "draws": 95,
+    "triangles": 185201
+   },
+   "shapesPutOff": [
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/cigar/cigar_1",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/cigar/cigar_2",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/cigar/cigar_3",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/cigar/cigar_4",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/eyeball_L/eyeball_L_1",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/eyeball_L/eyeball_L_2",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/eyeball_R/eyeball_R_1",
+    "sal.built/Scene/sal_skeleton/root/hips/spine_1/spine_2/chest/neck/head/sal_head_mount/Scene/head/eyeball_R/eyeball_R_2"
+   ]
+  },
+  "sal.body": {
+   "re": "^sal\\.built(?!.*head_mount)",
+   "count": {
+    "draws": 95,
+    "triangles": 190700
+   },
+   "shapesPutOff": [
+    "sal.built/Scene/sal_skeleton/sal_jacket"
+   ]
+  },
+  "vince.body": {
+   "re": "^vince\\.built(?!.*head_mount)",
+   "count": {
+    "draws": 95,
+    "triangles": 191782
+   },
+   "shapesPutOff": [
+    "vince.built/Scene/Armature/vince_body"
+   ]
+  },
+  "donnie.body": {
+   "re": "^donnie\\.built(?!.*head_mount)",
+   "count": {
+    "draws": 95,
+    "triangles": 191882
+   },
+   "shapesPutOff": [
+    "donnie.built/Scene/donnie_skeleton/donnie_body"
+   ]
+  },
+  "hands": {
+   "re": "^hands\\.",
+   "count": {
+    "draws": 94,
+    "triangles": 183972
+   },
+   "shapesPutOff": [
+    "hands.built.left/left_hand_rig/left_hand",
+    "hands.built.right/right_hand_rig/right_hand"
+   ]
+  },
+  "table.caster": {
+   "re": "table\\.caster",
+   "count": {
+    "draws": 95,
+    "triangles": 186360
+   },
+   "shapesPutOff": [
+    "table.caster"
+   ]
+  },
+  "stack": {
+   "re": "^table/every stack",
+   "count": {
+    "draws": 95,
+    "triangles": 189922
+   },
+   "shapesPutOff": [
+    "table/every stack"
+   ]
+  },
+  "peanut_bowl": {
+   "re": "^table/every peanut_bowl",
+   "count": {
+    "draws": 95,
+    "triangles": 190594
+   },
+   "shapesPutOff": [
+    "table/every peanut_bowl"
+   ]
+  },
+  "roll": {
+   "re": "^table/every roll",
+   "count": {
+    "draws": 95,
+    "triangles": 192162
+   },
+   "shapesPutOff": [
+    "table/every roll"
+   ]
+  },
+  "keys": {
+   "re": "^table/every keys",
+   "count": {
+    "draws": 95,
+    "triangles": 192614
+   },
+   "shapesPutOff": [
+    "table/every keys"
+   ]
+  },
+  "cigar_box": {
+   "re": "^table/every cigar_box",
+   "count": {
+    "draws": 95,
+    "triangles": 192730
+   },
+   "shapesPutOff": [
+    "table/every cigar_box"
+   ]
+  },
+  "lighter": {
+   "re": "^table/every lighter",
+   "count": {
+    "draws": 95,
+    "triangles": 192886
+   },
+   "shapesPutOff": [
+    "table/every lighter"
+   ]
+  },
+  "die": {
+   "re": "^table/every die",
+   "count": {
+    "draws": 95,
+    "triangles": 193162
+   },
+   "shapesPutOff": [
+    "table/every die"
+   ]
+  },
+  "base2": {
+   "re": "",
+   "count": {
+    "draws": 96,
+    "triangles": 193282
+   },
+   "shapesPutOff": []
+  }
+ }
+}

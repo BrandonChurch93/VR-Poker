@@ -1,0 +1,4 @@
+rough 640x360 hand.whole: 343 of 3421 frames drawn (every 10th from 0); the renderer's own count, the frame's own draw in it
+most draws: frame 260: 103 draws, 194234 triangles
+most triangles: frame 2220: 98 draws, 206272 triangles
+least: 96 draws (frame 0), 192922 triangles (frame 3020)

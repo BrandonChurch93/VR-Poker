@@ -1,0 +1,57 @@
+{"frame": "33", "lampPassOffFor": "base2", "picture": "room.v1", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "base2", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "base2", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "cigar_box", "picture": "room.v1", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "cigar_box", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "cigar_box", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "die", "picture": "room.v1", "width": 1280, "height": 720, "differ": 38, "largestStep": 48, "over1": 37, "over8": 26, "over32": 6, "box": [687, 558, 728, 568]}
+{"frame": "33", "lampPassOffFor": "die", "picture": "room.v2", "width": 1280, "height": 720, "differ": 95, "largestStep": 57, "over1": 84, "over8": 59, "over32": 15, "box": [85, 580, 161, 621]}
+{"frame": "33", "lampPassOffFor": "die", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "donnie.body", "picture": "room.v1", "width": 1280, "height": 720, "differ": 5303, "largestStep": 185, "over1": 5166, "over8": 4314, "over32": 2624, "box": [827, 462, 1125, 720]}
+{"frame": "33", "lampPassOffFor": "donnie.body", "picture": "room.v2", "width": 1280, "height": 720, "differ": 3636, "largestStep": 172, "over1": 3559, "over8": 3147, "over32": 2132, "box": [266, 387, 699, 632]}
+{"frame": "33", "lampPassOffFor": "donnie.body", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "hands", "picture": "room.v1", "width": 1280, "height": 720, "differ": 2839, "largestStep": 123, "over1": 2785, "over8": 2568, "over32": 2166, "box": [424, 591, 837, 720]}
+{"frame": "33", "lampPassOffFor": "hands", "picture": "room.v2", "width": 1280, "height": 720, "differ": 4825, "largestStep": 123, "over1": 4744, "over8": 4429, "over32": 3817, "box": [197, 554, 416, 720]}
+{"frame": "33", "lampPassOffFor": "hands", "picture": "room.v3", "width": 1280, "height": 720, "differ": 5273, "largestStep": 112, "over1": 5178, "over8": 4798, "over32": 3832, "box": [881, 531, 1165, 677]}
+{"frame": "33", "lampPassOffFor": "keys", "picture": "room.v1", "width": 1280, "height": 720, "differ": 1, "largestStep": 14, "over1": 1, "over8": 1, "over32": 0, "box": [402, 575, 403, 576]}
+{"frame": "33", "lampPassOffFor": "keys", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "keys", "picture": "room.v3", "width": 1280, "height": 720, "differ": 2, "largestStep": 4, "over1": 2, "over8": 0, "over32": 0, "box": [1011, 452, 1013, 453]}
+{"frame": "33", "lampPassOffFor": "lighter", "picture": "room.v1", "width": 1280, "height": 720, "differ": 831, "largestStep": 91, "over1": 815, "over8": 755, "over32": 626, "box": [930, 570, 976, 633]}
+{"frame": "33", "lampPassOffFor": "lighter", "picture": "room.v2", "width": 1280, "height": 720, "differ": 573, "largestStep": 87, "over1": 559, "over8": 516, "over32": 431, "box": [407, 462, 442, 507]}
+{"frame": "33", "lampPassOffFor": "lighter", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "peanut_bowl", "picture": "room.v1", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "peanut_bowl", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "peanut_bowl", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "roll", "picture": "room.v1", "width": 1280, "height": 720, "differ": 441, "largestStep": 85, "over1": 432, "over8": 386, "over32": 330, "box": [456, 437, 593, 622]}
+{"frame": "33", "lampPassOffFor": "roll", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "roll", "picture": "room.v3", "width": 1280, "height": 720, "differ": 769, "largestStep": 87, "over1": 756, "over8": 698, "over32": 578, "box": [1079, 430, 1199, 603]}
+{"frame": "33", "lampPassOffFor": "sal.body", "picture": "room.v1", "width": 1280, "height": 720, "differ": 42, "largestStep": 45, "over1": 34, "over8": 20, "over32": 13, "box": [543, 394, 673, 429]}
+{"frame": "33", "lampPassOffFor": "sal.body", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "sal.body", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "sal.head", "picture": "room.v1", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "sal.head", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "sal.head", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "stack", "picture": "room.v1", "width": 1280, "height": 720, "differ": 3819, "largestStep": 109, "over1": 3716, "over8": 3430, "over32": 2913, "box": [310, 443, 903, 696]}
+{"frame": "33", "lampPassOffFor": "stack", "picture": "room.v2", "width": 1280, "height": 720, "differ": 851, "largestStep": 110, "over1": 769, "over8": 654, "over32": 529, "box": [0, 456, 373, 586]}
+{"frame": "33", "lampPassOffFor": "stack", "picture": "room.v3", "width": 1280, "height": 720, "differ": 3342, "largestStep": 108, "over1": 3294, "over8": 3090, "over32": 2667, "box": [907, 379, 1280, 544]}
+{"frame": "33", "lampPassOffFor": "table.caster", "picture": "room.v1", "width": 1280, "height": 720, "differ": 1243, "largestStep": 106, "over1": 1119, "over8": 626, "over32": 34, "box": [181, 485, 1056, 720]}
+{"frame": "33", "lampPassOffFor": "table.caster", "picture": "room.v2", "width": 1280, "height": 720, "differ": 4879, "largestStep": 107, "over1": 4570, "over8": 2219, "over32": 1451, "box": [479, 463, 629, 615]}
+{"frame": "33", "lampPassOffFor": "table.caster", "picture": "room.v3", "width": 1280, "height": 720, "differ": 22255, "largestStep": 108, "over1": 21794, "over8": 12575, "over32": 7039, "box": [391, 392, 1263, 720]}
+{"frame": "33", "lampPassOffFor": "vince.body", "picture": "room.v1", "width": 1280, "height": 720, "differ": 4636, "largestStep": 111, "over1": 4328, "over8": 3622, "over32": 2500, "box": [142, 408, 459, 720]}
+{"frame": "33", "lampPassOffFor": "vince.body", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "33", "lampPassOffFor": "vince.body", "picture": "room.v3", "width": 1280, "height": 720, "differ": 7277, "largestStep": 113, "over1": 7072, "over8": 6417, "over32": 4886, "box": [637, 278, 1162, 540]}
+{"frame": "2220", "lampPassOffFor": "base2", "picture": "room.v1", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "2220", "lampPassOffFor": "base2", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "2220", "lampPassOffFor": "base2", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "2220", "lampPassOffFor": "sal.head", "picture": "room.v1", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "2220", "lampPassOffFor": "sal.head", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "2220", "lampPassOffFor": "sal.head", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "2220", "lampPassOffFor": "vince.head", "picture": "room.v1", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "2220", "lampPassOffFor": "vince.head", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "2220", "lampPassOffFor": "vince.head", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "260", "lampPassOffFor": "base2", "picture": "room.v1", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "260", "lampPassOffFor": "base2", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "260", "lampPassOffFor": "base2", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "260", "lampPassOffFor": "sal.cigar", "picture": "room.v1", "width": 1280, "height": 720, "differ": 406, "largestStep": 88, "over1": 393, "over8": 180, "over32": 40, "box": [572, 377, 602, 429]}
+{"frame": "260", "lampPassOffFor": "sal.cigar", "picture": "room.v2", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
+{"frame": "260", "lampPassOffFor": "sal.cigar", "picture": "room.v3", "width": 1280, "height": 720, "differ": 0, "largestStep": 0, "over1": 0, "over8": 0, "over32": 0, "box": null}
