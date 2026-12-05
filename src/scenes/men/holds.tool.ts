@@ -208,39 +208,67 @@ const handPointsOf = (man: Joined, side: Side = "R"): HandPoints[] => {
  */
 const mouthOf = (head: Head): THREE.Vector3 => lipsOf(head).mouth;
 
-/** The lips' points (both lips, as above), the head's own forward, right and up in the room, and the point between the lips at their front. */
-const lipsOf = (head: Head): { mouth: THREE.Vector3; points: THREE.Vector3[]; forward: THREE.Vector3; right: THREE.Vector3; up: THREE.Vector3 } => {
-  const lip = (shape: string): THREE.Vector3[] => {
-    const all: { at: THREE.Vector3; far: number }[] = [];
+export interface Lips {
+  /** The point between the lips at their front. */
+  mouth: THREE.Vector3;
+  /** Both lips' points, in the room. */
+  points: THREE.Vector3[];
+  /** The head's own forward, right and up in the room. */
+  forward: THREE.Vector3;
+  right: THREE.Vector3;
+  up: THREE.Vector3;
+}
+
+/** The shapes a lip is found by: the points a lip's shapes move more than half as far as the point they move the most. */
+export interface LipShapes { upper: readonly string[]; lower: readonly string[] }
+/** As `npm run sal:places` finds Sal's mouth, and as every measure of Vince and Donnie here does. */
+export const LIPS_BY_ROLL: LipShapes = { upper: ["mouthRollUpper"], lower: ["mouthRollLower"] };
+
+/**
+ * A reader of the lips as they are NOW (the face's shapes and the bones as last drawn): which points are a lip's
+ * is found once, at the call (by the shapes' own moves, which no pose changes); each read then takes those points alone.
+ * `by`: the shapes that find each lip (a point's move is the most any of a lip's shapes moves it); left out, the roll shapes.
+ */
+export const lipsReaderOf = (head: Head, by: LipShapes = LIPS_BY_ROLL): (() => Lips) => {
+  type Reader = THREE.Mesh & { getVertexPosition(i: number, v: THREE.Vector3): THREE.Vector3 };
+  const lipOf = (shapes: readonly string[]): { mesh: Reader; i: number }[] => {
+    const all: { mesh: Reader; i: number; far: number }[] = [];
     const d = new THREE.Vector3();
     for (const skin of head.skins) {
-      const k = skin.at[shape];
-      const moves = k === undefined ? undefined : skin.mesh.geometry.morphAttributes.position?.[k];
-      if (!moves) continue;
-      const reader = skin.mesh as THREE.Mesh & { getVertexPosition(i: number, v: THREE.Vector3): THREE.Vector3 };
-      for (let i = 0; i < moves.count; i++) {
-        const far = d.fromBufferAttribute(moves, i).length();
-        if (far > 0) all.push({ at: reader.getVertexPosition(i, new THREE.Vector3()).applyMatrix4(skin.mesh.matrixWorld), far });
+      const moves = shapes.map((shape) => (skin.at[shape] === undefined ? undefined : skin.mesh.geometry.morphAttributes.position?.[skin.at[shape]!])).filter((m) => m !== undefined);
+      if (moves.length === 0) continue;
+      for (let i = 0; i < moves[0]!.count; i++) {
+        let far = 0;
+        for (const m of moves) far = Math.max(far, d.fromBufferAttribute(m!, i).length());
+        if (far > 0) all.push({ mesh: skin.mesh as Reader, i, far });
       }
     }
-    if (all.length === 0) throw new Error(`men:holds: no skin of the head carries the shape ${shape}`);
+    if (all.length === 0) throw new Error(`men:holds: no skin of the head carries the shape ${shapes.join(" or ")}`);
     const most = Math.max(...all.map((x) => x.far));
-    return all.filter((x) => x.far > most / 2).map((x) => x.at);
+    return all.filter((x) => x.far > most / 2);
   };
-  const upper = lip("mouthRollUpper");
-  const lower = lip("mouthRollLower");
+  const upperOf = lipOf(by.upper);
+  const lowerOf = lipOf(by.lower);
   const mean = (vs: THREE.Vector3[]): THREE.Vector3 => vs.reduce((sum, v) => sum.add(v), new THREE.Vector3()).multiplyScalar(1 / vs.length);
-  const forward = new THREE.Vector3(0, 0, 1).transformDirection(head.root.matrixWorld);
-  const mouth = mean(upper).add(mean(lower)).multiplyScalar(0.5);
-  const front = Math.max(...[...upper, ...lower].map((v) => v.dot(forward)));
-  return {
-    mouth: mouth.addScaledVector(forward, front - mouth.dot(forward)),
-    points: [...upper, ...lower],
-    forward,
-    right: new THREE.Vector3(1, 0, 0).transformDirection(head.root.matrixWorld),
-    up: new THREE.Vector3(0, 1, 0).transformDirection(head.root.matrixWorld),
+  return () => {
+    const at = (list: { mesh: Reader; i: number }[]): THREE.Vector3[] => list.map((x) => x.mesh.getVertexPosition(x.i, new THREE.Vector3()).applyMatrix4(x.mesh.matrixWorld));
+    const upper = at(upperOf);
+    const lower = at(lowerOf);
+    const forward = new THREE.Vector3(0, 0, 1).transformDirection(head.root.matrixWorld);
+    const mouth = mean(upper).add(mean(lower)).multiplyScalar(0.5);
+    const front = Math.max(...[...upper, ...lower].map((v) => v.dot(forward)));
+    return {
+      mouth: mouth.addScaledVector(forward, front - mouth.dot(forward)),
+      points: [...upper, ...lower],
+      forward,
+      right: new THREE.Vector3(1, 0, 0).transformDirection(head.root.matrixWorld),
+      up: new THREE.Vector3(0, 1, 0).transformDirection(head.root.matrixWorld),
+    };
   };
 };
+
+/** The lips now (as `lipsReaderOf`, read once). */
+const lipsOf = (head: Head): Lips => lipsReaderOf(head)();
 
 /**
  * How far a thing's points stand THROUGH the lips (the lead's B954 (4)): of the points that lie within the
