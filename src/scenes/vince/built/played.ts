@@ -70,6 +70,10 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
   const inFile = countOf(part, names);
   if (inFile === 0) return { kind: "NONE", name: null, why: `the file holds no performance of ${part}` };
   const variants = ACTIONS[action]?.variants ?? 1;
+  // The puppet's k of an action is drawn by the file's clip ((k - 1) mod n) + 1 (the lead's ruling B520, Dec 5,
+  // 2026): where the puppet has more of an action than the file has clips the clips go round, and no action
+  // of his that the file holds is left at the home pose.
+  const number = (((variant % inFile) + inFile) % inFile) + 1;
   if (variants !== inFile) {
     if (variants === 1) {
       return {
@@ -81,11 +85,15 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
             : `the puppet has 1 of it, the file has ${inFile} of ${part}; number 1 plays`,
       };
     }
-    return { kind: "UNKNOWN", name: null, why: `the puppet has ${variants} of it, the file has ${inFile} of ${part}; holds home pose` };
+    return {
+      kind: "PLAYS",
+      name: `${part}.${number}`,
+      why: `the puppet has ${variants} of it, the file has ${inFile} of ${part}; the puppet's k plays ${part}.<((k - 1) mod ${inFile}) + 1>`,
+    };
   }
   return {
     kind: "PLAYS",
-    name: `${part}.${variant + 1}`,
+    name: `${part}.${number}`,
     why: variants === 1 ? "one in the puppet, one in the file" : `variant v plays ${part}.<v + 1> (${variants} and ${inFile})`,
   };
 };
