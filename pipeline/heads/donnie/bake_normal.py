@@ -244,6 +244,8 @@ def bake(film_path, rough_path, out_path, S):
     Pt = (P[tris[t]] * wt[:, :, None]).sum(1); Nt = unit((N[tris[t]] * wt[:, :, None]).sum(1))
 
     FT = F["T"]; FP = F["P"]; FN = unit(F["N"])
+    if S.get("filmKeep"):                                       # a yes or no for each of the film's triangles, in the file's order (his painted eyes are left out)
+        FT = FT[np.load(S["filmKeep"]).astype(bool)]
     tree = BVHTree.FromPolygons([tuple(p) for p in FP], [tuple(int(i) for i in tr) for tr in FT])
     fface = unit(np.cross(FP[FT[:, 1]] - FP[FT[:, 0]], FP[FT[:, 2]] - FP[FT[:, 0]]))
     hit_t = np.full(len(Pt), -1, dtype=np.int64); hit_p = np.zeros((len(Pt), 3)); how = np.zeros(len(Pt), dtype=np.int8)
@@ -327,7 +329,7 @@ def bake(film_path, rough_path, out_path, S):
                 sh = np.roll(cfill, (dy, dx), axis=(0, 1)); nb += np.roll(cpic, (dy, dx), axis=(0, 1)) * sh[:, :, None]; cnt += sh
             grow = (~cfill) & (cnt > 0)
             cpic[grow] = nb[grow] / cnt[grow][:, None]; cfill |= grow
-        cpic[~cfill] = mean
+        cpic[~cfill] = np.array(S["colourFill"], dtype=float) if S.get("colourFill") is not None else mean   # texels with no film skin in reach
         cdata = png_bytes(np.clip(np.round(cpic * 255), 0, 255).astype(np.uint8))
         J2, B2 = glb_open(out_path)
         total = glb_with_image(J2, B2, colour_image(R), cdata, "image/png", out_path)
