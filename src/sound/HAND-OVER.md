@@ -1,3 +1,124 @@
+# HAND-OVER of src/sound (the sound engine's eleventh owner, sound_engine_eleven)
+
+Written Dec 5, 2026, 12:58 AM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`). One job
+of one hour for the lead (B514, B519), started 12:44 AM MT from `origin/main` `7c1be21a`, on the
+branch `agent/sound-guardcount`. Nobody in the build can hear: nothing here says how anything
+sounds. Every number is marked MEASURED, STATED or UNKNOWN. `references/approved/` was never opened
+or touched. No paid call, no key, no sound bought. No file under `public/audio/` or `audio/` is
+changed by these commits. This part stands on top; the tenth owner's hand-over and the earlier
+owners' follow whole below.
+
+## What is pushed
+
+`origin/agent/sound-guardcount`, over `origin/main` `7c1be21a`. Not on `main`: only the lead writes `main`.
+
+| Commit | What |
+|---|---|
+| `ea48a5a4` | The player: `player.stats()` takes a reading of the guard's count when it is asked for (`src/sound/player.ts`), with its own test in `tests/livesound.player.test.ts` |
+| `12bfaaaa` | The tool: `renderTake` (`src/sound/testing/offline.ts`) reads the count through the render's last second; the worst case of `tests/livesound.browser.test.ts` is one function that prints its case; a test that names D1.r01; `README.md` |
+| `f1aa8aef` | Two more tests: the list's second and third line by peak over loudness as the held line |
+| Tip (`git log -1 origin/agent/sound-guardcount`) | This `HAND-OVER.md` |
+
+## The fault (STATED by the sound files' owner, 12:34 AM MT Dec 5; then MEASURED by me)
+
+The test "B74 (b): the three loudest one-shots of the list in one tick over a held line, the five
+beds and the radio" picks its held line from `public/audio/manifest.json`: the line with the highest
+peak over loudness. On `main` that is C6.21 (2.54 s, -26.7 LUFS, peak -1.6 dB: 25.1 dB). On
+`origin/agent/pipeline-sound` `0f5f2cce` C6.21 is a shorter file (2.08 s, -17.9 LUFS: 16.3 dB,
+STATED), so the held line is D1.r01 (1.26 s, -26.3 LUFS, peak -3.4 dB: 22.9 dB), and the test fails:
+"expected 1 to be 2".
+
+MEASURED, 12:46 AM MT, the manifest and the 28 C6.21 files of `0f5f2cce` checked out onto `7c1be21a`
+and not committed (the lead's way): the player's stats 1 hold, 0.02 ms, deepest -0.006 dB, 0.000 s
+not seen; by hand 2 holds, 0.08 ms, deepest -0.122 dB.
+
+## The cause (ALL MEASURED)
+
+- The samples before the guard ARE the same in the render without the guard and in the render with
+  it (its own tap, `renderTake(..., { tap: true })`): 114,442 and 120,876 of 156,800 frames differ in
+  two tries, by 5.96e-8 at the most (half a step of a 32-bit float near 1; the README's known
+  difference of two renders). The same four frames are over `mix.truePeakMaxDb` (-1.0 dB) in both:
+  frame 12,196 (tick 15.24, -0.9470 dB) and frames 153,710 to 153,712 (tick 192.14; -0.9627,
+  -0.7295, -0.8728 dB).
+- The take of D1.r01 lasts 136 ticks = 108,800 frames. `renderTake` renders one second more
+  (`tailSeconds`), to frame 156,800, and no tick comes in that second. `glass.tip` piece 0 (4 s) and
+  `beer.crate` piece 1 (3 s), started in tick 20, sound on in it.
+- The player's count was read at every tick and nowhere else. It read frames 0 to 108,799 and was
+  right for them: 1 hold. The hand count ran over all 156,800 and was right for them: 2 holds.
+  `guardCounter` is right. What was wrong: the player's stats spoke for a second nobody had read,
+  and said "0.000 s not seen".
+- With main's C6.21 the take lasts 213 ticks (frame 170,400; the last tick's reading at 170,496), so
+  frames 153,710 to 153,712 lay inside the ticks. The test passed by the take's length.
+
+## What I changed
+
+1. `player.stats()` takes a reading first, while the player runs (`ea48a5a4`). The stats then speak
+   for every frame up to the moment they are asked for: counted, or added to `guardUnseenSeconds`
+   where the look-back (`TUNING.guardWatchFrames`, 4096 frames) no longer holds it. A frame is still
+   counted once. Nothing that sounds is changed. Its test (the made-up graph): one second with no
+   drawn frame and three samples over the threshold in the newest look-back. MEASURED: before
+   "expected +0 to be 1"; after, 1 hold and 1 s less 4096 frames told as not seen;
+   `tests/livesound.player.test.ts` 43 passed.
+2. `renderTake` asks for the player's stats at every tick's time of the tail and once when the render
+   is whole (`12bfaaaa`). It plays no row and moves nothing. Why this way and not the take's ticks
+   carried past the end: `sync` in the tail would let the player act there (rows that wait, sounds
+   let go), and that could move the numbers of every night ever rendered; a reading moves none.
+3. The test (`12bfaaaa`, `f1aa8aef`). The case is one function, `guardWorstCase(held)`. The hand
+   count runs over the WHOLE render, as before. The three expectations on the count
+   (`guardHolds`, `guardHeldSeconds`, `guardDeepestDb`) stand word for word. No timeout is
+   lengthened: each test has the 180 s the one test had. Each prints its case. Four tests:
+   the list's first, second and third line by peak over loudness, and D1.r01 by name.
+
+MEASURED on main's list, D1.r01 at tick 20:
+
+| Tree | The player's stats | By hand, whole render | The test |
+|---|---|---|---|
+| before both (`7c1be21a` and the new test) | 1 hold, 0.02 ms, -0.006 dB, 0.000 s not seen | 2 holds, 0.08 ms, -0.122 dB | fails: "expected 1 to be 2" |
+| `ea48a5a4` alone | 2 holds, 0.08 ms, -0.122 dB, 0.915 s not seen | the same | fails: "expected 0.9146666666666666 to be +0" (so does the test over C6.21 on this commit alone) |
+| `12bfaaaa` | 2 holds, 0.08 ms, -0.122 dB, 0.000 s not seen | 2 holds, 0.08 ms, -0.122 dB | passes |
+
+MEASURED, every case of the four tests, the player's count and the hand's the same in each, 0.000 s
+not seen in each (the three one-shots are `glass.tip` piece 0, -0.9 dB; `ball.wall` piece 0, -1 dB;
+`beer.crate` piece 1, -1 dB; 5 beds; `radio.last_kiss_goodnight`):
+
+| Held line (s, LUFS, peak dB: peak over loudness) | On which list, as number | Tick | Holds, ms, deepest dB | True peak without the guard, with it, dB | Frames with a plain sample over -1.0 dB behind the guard; the highest, dB |
+|---|---|---|---|---|---|
+| C6.21 of main (2.54, -26.7, -1.6: 25.1) | main 1 | 20 | 2, 0.10, -0.122 | -0.727, -0.953 | 0; -1.0000020 |
+| C6.21 of main | main 1 | 177 | 1, 0.04, -0.074 | -0.750, -0.953 | 0; -1.0017478 |
+| D1.r01 (1.26, -26.3, -3.4: 22.9) | main 2, sound branch 1 | 20 | 2, 0.08, -0.122 | -0.727, -0.997 | 0; -1.0000009 |
+| D1.81 (2.29, -26.7, -5.5: 21.2) | main 3, sound branch 2 | 20 | 2, 0.17, -0.159 | -0.675, -0.994 | 0; -1.0000009 |
+| D2.06 (4.99, -21.4, -1.2: 20.2) | sound branch 3 (main 4) | 20 | 1, 0.06, -0.327 | -0.474, -0.987 | 0; -1.0001078 |
+| D2.06 | sound branch 3 (main 4) | 177 | 2, 0.13, -0.327 | -0.474, -0.987 | 0; -1.0000020 |
+
+The last column was MEASURED once, on main's list, with a scratch test that is not committed. Tick
+177 is tried only where the take is longer than 207 ticks.
+
+## Told to the lead, on the lead's open list (B519, point 3): no level and no limit changed
+
+The true peak WITH the guard stands a hair over `mix.truePeakMaxDb` (-1.0 dB) in every case above:
+-0.953 to -0.997 dB, 0.003 to 0.047 dB over, and 0.85 dB or more under the page's own limit of
+-0.1 dB, which the tests hold. No plain sample is over -1.0 dB behind the guard in the six takes.
+By the README this is the known kind (review.hand with the page's guard: -0.87 dB, STATED there).
+
+## What I did not do
+
+- `nightguard.mjs`, `takepeak.mjs` and `peakplaces.mjs` print the player's count. Through
+  `renderTake` they now read a take's last second too. No night and no take was run again. Whether
+  a count in the tables of README.md or of the hand-overs below moves is UNKNOWN.
+- `standUpAtTick`: after `standUp()` the player does not run and reads nothing, so the tail of such
+  a render is still in no count and in no "not seen". Left as it is; on the page the master is shut
+  there.
+- The hand count is made on the render without the guard and the player's on the render with it.
+  The two differ by 5.96e-8 at the most, so a sample that close to -1.0 dB could be over the line in
+  one and under it in the other. Not met in any case tried. Not mended.
+- Tick 177 was found by the search of Dec 2 over the C6.21 of that day. No new search was made for
+  any other held line.
+- The whole `npm test` on this tip: its numbers are in my message to the lead; they cannot stand in
+  the file the run is made on.
+- Nothing outside `src/sound/` and `tests/livesound*.ts` is changed.
+
+---
+
 # HAND-OVER of src/sound (the sound engine's tenth owner, sound_engine_ten)
 
 Written Dec 2, 2026, 10:30 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
