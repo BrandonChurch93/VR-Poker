@@ -55815,6 +55815,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:11 PM MT",
    "file": "out/work/sound/rest-cuts/C11.10.take1/C11.10.wav"
+  },
+  "e2d4e993314650b8f656d48fe029f71f86318e020e9497abde6982bfbc007de5:small.en": {
+   "text": "Recess is over.",
+   "words": [
+    {
+     "w": "Recess",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.931
+    },
+    {
+     "w": "is",
+     "start": 0.62,
+     "end": 0.8,
+     "p": 0.995
+    },
+    {
+     "w": "over.",
+     "start": 0.8,
+     "end": 1.14,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:13 PM MT",
+   "file": "audio/voice/source/G3.10.take1.wav"
+  },
+  "e771f75cc4341a97d36c97ce9e93839bcc0aafc5437deae21ba2ba91e63f2e39:small.en": {
+   "text": "Recess is over.",
+   "words": [
+    {
+     "w": "Recess",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.962
+    },
+    {
+     "w": "is",
+     "start": 0.54,
+     "end": 0.72,
+     "p": 0.996
+    },
+    {
+     "w": "over.",
+     "start": 0.72,
+     "end": 1.04,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:13 PM MT",
+   "file": "out/work/sound/rest-cuts/G3.10.take1/G3.10.wav"
   }
  },
  "rows": {
@@ -78030,6 +78082,48 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:11 PM MT"
+  },
+  "G3.10": {
+   "id": "G3.10",
+   "piece": "rest9",
+   "take": "G3.10.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Recess is over.",
+   "cut": {
+    "file": "audio/voice/source/G3.10.take1.wav",
+    "start": 0.09,
+    "end": 1.59
+   },
+   "sha256": "e771f75cc4341a97",
+   "first": {
+    "model": "small.en",
+    "heard": "Recess is over.",
+    "pass": true,
+    "want": [
+     "recess",
+     "is",
+     "over"
+    ],
+    "got": [
+     "recess",
+     "is",
+     "over"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:13 PM MT"
   }
  }
 }
