@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3359044,
- "sha256": "5f8ff051ffccd10283f201d90d98aa5aa7de3bca03f615a19fc271df910b8889",
+ "bytes": 3370844,
+ "sha256": "7c9bb7cf7e3f8c5fe0306f8b1e901287bb0cee6f5cc9afdcda33c36741d58115",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -476,5 +476,28 @@
    }
   ],
   "note": "the hair builder's 1.5 x 1.5 normal picture (foot1.5) laid over the 2 x 2 one of c3138d54; the colour picture and every point are as they were"
+ },
+ "hairNormalPastedIn": {
+  "tool": "paste_in.py",
+  "file": "donnie-head.rough.glb",
+  "bytes": 3370844,
+  "material": "donnie_clay_face",
+  "picture": "normal",
+  "px": [
+   1024,
+   1024
+  ],
+  "pasted": "donnie_hair_normal_in_his_atlas.rough.png",
+  "sha256": "a60639892d59221106fb29356fd8980135d810c1dd1926dd09d2151cc9cf6f07",
+  "texelsPasted": 119512,
+  "ofThemChanged": 119062,
+  "box": [
+   0,
+   595,
+   393,
+   994
+  ],
+  "pictureWasBytes": 847683,
+  "pictureBytes": 859481
  }
 }
