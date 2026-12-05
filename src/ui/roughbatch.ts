@@ -263,7 +263,7 @@ export class RoughUnlitWordsBatch {
       depthWrite: false,
       depthTest: false,
       toneMapped: false,
-      side: THREE.DoubleSide,
+      side: THREE.FrontSide,
       forceSinglePass: true,
     });
     const mesh = new THREE.Mesh(this.geometry, this.material);
@@ -625,7 +625,7 @@ export class RoughLitWordsBatch {
       roughness: 0.72,
       metalness: 0.08,
       alphaTest: 0.05,
-      side: THREE.DoubleSide,
+      side: THREE.FrontSide,
     });
     const mesh = new THREE.Mesh(this.geometry, this.material);
     mesh.name = "ui.words.rough.lit";
@@ -674,7 +674,7 @@ export class RoughLitWordsBatch {
       roughness: 0.85,
       metalness: 0.0,
       alphaTest: 0.05,
-      side: THREE.DoubleSide,
+      side: THREE.FrontSide,
     });
     const hMesh = new THREE.Mesh(this.helpGeometry, this.helpMaterial);
     hMesh.name = "ui.words.rough.help";
