@@ -2127,6 +2127,21 @@ def build(tier, out_dir, core, record):
     lay_uv(head, corners)
     head["eyeTurnDegrees"] = TPL["eyeTurnDegrees"]
     head["blinkShutAt"] = {"left": 1.0, "right": 1.0}
+    # Extend the open bottom neck boundary straight down below the proof frame so no sawtooth rim appears.
+    bpy.context.view_layer.objects.active = head
+    bpy.ops.object.mode_set(mode="EDIT")
+    bm = bmesh.from_edit_mesh(head.data)
+    bm.verts.ensure_lookup_table()
+    bm.edges.ensure_lookup_table()
+    neck_edges = [e for e in bm.edges if e.is_boundary and min(v.co.z for v in e.verts) < -0.115]
+    if neck_edges:
+        ret = bmesh.ops.extrude_edge_only(bm, edges=neck_edges)
+        ext_verts = [g for g in ret["geom"] if isinstance(g, bmesh.types.BMVert)]
+        z_floor = min(v.co.z for v in ext_verts) - 0.055
+        for v in ext_verts:
+            v.co.z = z_floor
+        bmesh.update_edit_mesh(head.data)
+    bpy.ops.object.mode_set(mode="OBJECT")
     decimate(head, tp["skinRatio"])
     made["head"] = head
     for nm, parts, mat, ratio in (("teeth_upper", ["teeth_upper"], "teeth", tp["teethRatio"]), ("teeth_lower", ["teeth_lower"], "teeth", tp["teethRatio"]),
@@ -2180,6 +2195,27 @@ def build(tier, out_dir, core, record):
         cigar["ridesOn"] = "head"
         cigar["rideM"] = ride_m
         made["cigar"] = cigar
+    # Join teeth, gums, and brows into `head` (keeping skin as material slot 0 so head.primitives[0] stays pure skin)
+    # so all deforming face parts share the single `head` shape-key set in both Three.js and frozen proof_render.py.
+    join_names = [nm for nm in ("teeth_upper", "teeth_lower", "gums", "brow_L", "brow_R") if nm in made]
+    if join_names:
+        head_key_names = [kb.name for kb in head.data.shape_keys.key_blocks]
+        for nm in join_names:
+            ob = made[nm]
+            if not ob.data.shape_keys:
+                ob.shape_key_add(name="Basis", from_mix=False)
+            existing = set(kb.name for kb in ob.data.shape_keys.key_blocks)
+            for kn in head_key_names:
+                if kn not in existing:
+                    ob.shape_key_add(name=kn, from_mix=False)
+        bpy.ops.object.select_all(action="DESELECT")
+        head.select_set(True)
+        for nm in join_names:
+            made[nm].select_set(True)
+        bpy.context.view_layer.objects.active = head
+        bpy.ops.object.join()
+        for nm in join_names:
+            made.pop(nm, None)
     ev, ef, ec, en = build_eye(tp["eyeSegments"], D["eye"]["ringsDeg"][tier])
     for nm, c in (("eyeball_L", core["eyeC"][0]), ("eyeball_R", core["eyeC"][1])):
         made[nm] = make_object(nm, ev + c, ef, ec, mats["eye"], None, root, origin=c, normals=en)

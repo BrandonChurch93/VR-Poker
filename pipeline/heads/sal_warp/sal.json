@@ -63,17 +63,17 @@
   ],
   [
    138,
-   100
+   94
   ],
   [
    165,
-   105
+   98
   ]
  ],
  "heightsNote": "[the template's height times scale, Donnie's height]: chin, under the lower lip, the line of the mouth, top of the upper lip, under the nose, nose tip, the eye band kept, brow. The mouth's line is 91 under the eyes and the lower lip ends at 106 (read again on F3's rest panel with a ruled grid)",
  "profile": [
   [
-   100,
+   94,
    28.0
   ],
   [
@@ -130,23 +130,23 @@
   ],
   [
    -26,
-   -51.0
+   -49.5
   ],
   [
    -32,
-   -55.0
+   -53.0
   ],
   [
    -37,
-   -56.5
+   -53.8
   ],
   [
    -43,
-   -56.0
+   -53.2
   ],
   [
    -48,
-   -52.0
+   -51.0
   ],
   [
    -52,
@@ -211,12 +211,12 @@
  ],
  "widths": [
   [
-   100,
-   38
+   94,
+   42
   ],
   [
-   92,
-   54
+   86,
+   56
   ],
   [
    82,
@@ -264,35 +264,35 @@
   ],
   [
    -60,
-   113
+   114
   ],
   [
    -75,
-   111
+   114
   ],
   [
    -90,
-   108
+   113
   ],
   [
    -105,
-   102
+   109
   ],
   [
    -120,
-   92
+   102
   ],
   [
    -135,
-   82
+   94
   ],
   [
    -150,
-   76
+   88
   ],
   [
    -170,
-   74
+   86
   ]
  ],
  "widthLevels": [],
@@ -492,36 +492,36 @@
    "line": [
     [
      -11,
-     14.0
+     13.5
     ],
     [
-     -24,
-     21.0
+     -23,
+     23.0
     ],
     [
-     -38,
-     24.5
+     -37,
+     27.5
     ],
     [
-     -52,
-     23.5
+     -51,
+     25.5
     ],
     [
-     -64,
-     19.0
+     -63,
+     19.5
     ],
     [
-     -73,
-     13.0
+     -72,
+     12.5
     ]
    ],
    "half": [
-    5.0,
-    7.2,
-    7.6,
-    6.6,
-    4.8,
-    2.4
+    4.2,
+    5.8,
+    6.2,
+    5.2,
+    3.8,
+    2.0
    ],
    "thick": 4.4,
    "groove": 0.0,
@@ -542,36 +542,36 @@
    "line": [
     [
      11,
-     14.0
+     13.5
     ],
     [
-     24,
-     21.0
+     23,
+     23.0
     ],
     [
-     38,
-     24.5
+     37,
+     27.5
     ],
     [
-     52,
-     23.5
+     51,
+     25.5
     ],
     [
-     64,
-     19.0
+     63,
+     19.5
     ],
     [
-     73,
-     13.0
+     72,
+     12.5
     ]
    ],
    "half": [
-    5.0,
-    7.2,
-    7.6,
-    6.6,
-    4.8,
-    2.4
+    4.2,
+    5.8,
+    6.2,
+    5.2,
+    3.8,
+    2.0
    ],
    "thick": 4.4,
    "groove": 0.0,
@@ -871,44 +871,43 @@
   "relaxAfterLayingRounds": 10
  },
  "eye": {
-  "pupilDeg": 11.8,
-  "irisDeg": 21.2,
-  "rimDeg": 2.3,
+  "pupilDeg": 7.5,
+  "irisDeg": 13.8,
+  "rimDeg": 1.4,
   "ringsDeg": {
    "film": [
-    1.5,
-    4.5,
-    7.3,
-    10,
-    11.3,
-    12.3,
-    14.5,
-    17.5,
-    20.7,
-    21.7,
-    23.0,
-    24.0,
-    26.5,
-    30,
-    36,
-    60,
-    100,
-    150
+    1.2,
+    3.5,
+    6.0,
+    7.2,
+    8.0,
+    10.0,
+    12.0,
+    13.4,
+    14.2,
+    15.2,
+    16.5,
+    20.0,
+    26.0,
+    36.0,
+    60.0,
+    100.0,
+    150.0
    ],
    "rough": [
-    4.5,
-    11.3,
-    12.3,
-    20.7,
-    24.0,
-    26.5,
-    36,
-    90,
-    150
+    3.5,
+    7.2,
+    8.0,
+    13.4,
+    15.2,
+    20.0,
+    36.0,
+    90.0,
+    150.0
    ]
   },
   "radiusMm": 23.5,
-  "openingHeightTimes": 0.84,
+  "openingHeightTimes": 1.02,
   "fullWithinMm": 4,
   "fadeOverMm": 26,
   "note": "radiusMm: Donnie's eyeball (the template's, scaled, is eyeballRadiusMm; its cornea's place is kept). The opening's width follows radiusMm / eyeballRadiusMm; openingHeightTimes multiplies its height, openingUpMm carries it up the ball, cornersDown lowers its two corners, cornersBlunt carries the upper lid up beside each corner and cornersClose lays the lids on the ball there (see eyes in build_head.py). Angles are measured at the ball's middle from straight ahead: the pupil ends at pupilDeg, the iris at irisDeg, its dark rim rimDeg further. cornea.domeMm is the raised dome over the iris, cosine squared out to overDeg, as on Sal's head (agent/blender-look, HANDOVER.md, letter I2; 2 mm there); the lids are kept off it as off the ball, and lidLayers keeps a lid's inner rim and outer skin apart where it lies over the dome. roughness, coat, coatRoughness: Sal's numbers (0.05, coat 1.0, coat roughness 0.075), a wet eye with nothing painted on it; its highlight is the lamp's (B404). cornersOut turns what lies toward a corner about the ball's upright line, by that many millimetres on the ball (minus: toward the pupil). whiteShade: the white runs to this colour between fromDeg and toDeg from straight ahead. lidThick and forms: see eye_forms; paintLines: lines of colour on the skin along the same lines; lashLine: the dark edge of the upper lid, faded toward the corners. sidePads: skin beside each eye brought forward, one zone after another: lengths from the eye's middle (toward the temple; up); a point further than keepBehindMm behind the ball's front comes forward by share of the rest, at most mostMm; the lid's inner rim (within offBallFromMm of the ball) stays on the ball. The lids' shapes (blink, squint) read the lid's rim by its distance from the ball with the pads left out, so a pad does not change which points are the rim. colourStops: the pupil, the iris and its rim as colours at angles from straight ahead, run together between (F3: a soft-edged dark brown pupil, an iris lighter in its outer half, a thin dark rim); past the last stop the white and its shade as before. pupilDeg, irisDeg and rimDeg still say where each ends for the measures.",
@@ -918,8 +917,8 @@
   "coat": 1.0,
   "coatRoughness": 0.075,
   "cornea": {
-   "domeMm": 1.6,
-   "overDeg": 25.6
+   "domeMm": 1.3,
+   "overDeg": 17.5
   },
   "lidThick": {
    "outMm": 1.2,
@@ -1093,12 +1092,12 @@
    }
   },
   "whiteShade": {
-   "fromDeg": 25.6,
-   "toDeg": 58,
+   "fromDeg": 18.0,
+   "toDeg": 58.0,
    "colour": [
-    172,
-    124,
-    110
+    216,
+    198,
+    190
    ]
   },
   "cornersDown": {
@@ -1240,73 +1239,65 @@
    [
     0,
     [
-     42,
-     25,
+     36,
+     20,
+     20
+    ]
+   ],
+   [
+    6.8,
+    [
+     36,
+     20,
+     20
+    ]
+   ],
+   [
+    7.8,
+    [
+     48,
+     28,
      26
     ]
    ],
    [
-    10,
+    9.2,
     [
-     42,
-     25,
-     26
-    ]
-   ],
-   [
-    11.3,
-    [
-     50,
-     30,
-     31
-    ]
-   ],
-   [
-    12.3,
-    [
-     72,
+     74,
      46,
-     44
+     42
     ]
    ],
    [
-    14.5,
+    11.5,
     [
-     82,
-     53,
-     50
-    ]
-   ],
-   [
-    17.5,
-    [
-     96,
-     65,
-     61
-    ]
-   ],
-   [
-    20.7,
-    [
-     86,
-     56,
+     92,
+     60,
      52
     ]
    ],
    [
-    21.7,
+    13.4,
     [
-     54,
-     33,
-     31
+     80,
+     50,
+     44
     ]
    ],
    [
-    23.0,
+    14.2,
     [
-     54,
-     33,
-     31
+     46,
+     28,
+     25
+    ]
+   ],
+   [
+    15.2,
+    [
+     46,
+     28,
+     25
     ]
    ]
   ]
@@ -1318,8 +1309,8 @@
  "tiers": {
   "film": {
    "skinRatio": 1.0,
-   "teethRatio": 0.35,
-   "gumsRatio": 0.3,
+   "teethRatio": 1.0,
+   "gumsRatio": 0.7,
    "pieceGrid": {
     "brow_R": [
      30,
@@ -1341,8 +1332,8 @@
   },
   "rough": {
    "skinRatio": 0.355,
-   "teethRatio": 0.12,
-   "gumsRatio": 0.1,
+   "teethRatio": 0.6,
+   "gumsRatio": 0.4,
    "pieceGrid": {
     "brow_R": [
      12,
@@ -1495,36 +1486,36 @@
    "what": "smooth mid-crown egg dome lift (eliminates saddle dip cleanly)",
    "at": [
     0,
-    56,
-    94
+    36,
+    92
    ],
    "radius": [
-    78,
-    50,
-    28
+    84,
+    54,
+    34
    ],
    "push": [
     0.0,
-    0.0,
-    16.0
+    -6.0,
+    24.0
    ]
   },
   {
    "what": "gently round rear crown peak into one smooth stocky dome",
    "at": [
     0,
-    132,
-    108
+    108,
+    106
    ],
    "radius": [
-    84,
-    58,
-    30
+    86,
+    52,
+    34
    ],
    "push": [
     0.0,
     0.0,
-    -14.0
+    -24.0
    ]
   },
   {
@@ -1554,13 +1545,13 @@
     -29
    ],
    "radius": [
+    18,
     16,
-    15,
-    11
+    12
    ],
    "push": [
     0.0,
-    -4.5,
+    -3.5,
     0.5
    ]
   },
@@ -1568,53 +1559,53 @@
    "what": "bulbous nose main potato ball \u2014 big, wide, soft, round",
    "at": [
     0,
-    -55,
+    -53,
     -37
    ],
    "radius": [
-    19,
-    17,
-    16
+    20,
+    18,
+    17
    ],
    "push": [
     0.0,
     -5.0,
-    -3.0
+    -4.5
    ]
   },
   {
    "what": "bulbous nose lower-ball rounding (fills underside pinch into round ball)",
    "at": [
     0,
-    -54,
+    -51,
     -44
    ],
    "radius": [
+    17,
     16,
-    15,
-    11
+    12
    ],
    "push": [
     0.0,
-    -5.5,
-    -2.5
+    -4.0,
+    -3.5
    ]
   },
   {
    "what": "bulbous nose side-ball cheeks",
    "at": [
-    11,
-    -50,
+    13,
+    -49,
     -38
    ],
    "radius": [
+    13,
     12,
-    12,
-    11
+    12
    ],
    "push": [
-    3.5,
-    -3.5,
+    3.0,
+    -3.0,
     -2.0
    ],
    "both": true
@@ -1622,18 +1613,18 @@
   {
    "what": "compact round nose wings hugging the ball",
    "at": [
-    24,
+    23,
     -44,
     -42
    ],
    "radius": [
-    9,
     10,
-    9
+    10,
+    10
    ],
    "push": [
-    -2.0,
-    -2.0,
+    1.0,
+    -2.5,
     -2.0
    ],
    "both": true
@@ -1679,19 +1670,19 @@
   {
    "what": "jowls \u2014 heavy drooping wide U-shaped mobster jowls",
    "at": [
-    60,
-    -12,
-    -88
+    54,
+    -20,
+    -86
    ],
    "radius": [
-    40,
-    44,
+    38,
+    42,
     34
    ],
    "push": [
-    3.5,
-    -6.0,
-    -7.0
+    7.5,
+    -10.5,
+    -9.0
    ],
    "both": true
   },
@@ -1703,13 +1694,13 @@
     -114
    ],
    "radius": [
-    30,
-    18,
-    15
+    32,
+    20,
+    16
    ],
    "push": [
     0.0,
-    -4.0,
+    8.0,
     -2.0
    ]
   },
@@ -1717,18 +1708,18 @@
    "what": "double chin \u2014 big fleshy rounded cushion right under chin",
    "at": [
     0,
-    6,
-    -128
+    10,
+    -124
    ],
    "radius": [
-    58,
-    48,
-    22
+    68,
+    56,
+    30
    ],
    "push": [
     0.0,
-    -28.0,
-    -14.0
+    -4.0,
+    -28.0
    ]
   },
   {
@@ -1803,6 +1794,100 @@
     -2.0,
     0.0
    ]
+  },
+  {
+   "what": "lower jowl / heavy mandible mass into neck (B463a)",
+   "at": [
+    56,
+    18,
+    -110
+   ],
+   "radius": [
+    40,
+    48,
+    30
+   ],
+   "push": [
+    8.5,
+    -6.0,
+    -15.0
+   ],
+   "both": true
+  },
+  {
+   "what": "thick submental / front neck cushion under double chin (B463a)",
+   "at": [
+    0,
+    10,
+    -124
+   ],
+   "radius": [
+    68,
+    56,
+    30
+   ],
+   "push": [
+    0.0,
+    -4.0,
+    -28.0
+   ]
+  },
+  {
+   "what": "nasolabial upper cheek pad from nose wing to mouth corner (B463a)",
+   "at": [
+    37,
+    -36,
+    -54
+   ],
+   "radius": [
+    15,
+    14,
+    15
+   ],
+   "push": [
+    2.0,
+    -6.5,
+    -2.0
+   ],
+   "both": true
+  },
+  {
+   "what": "nasolabial crease groove below cheek pad (B463a)",
+   "at": [
+    31,
+    -38,
+    -62
+   ],
+   "radius": [
+    7,
+    10,
+    15
+   ],
+   "push": [
+    0.0,
+    4.5,
+    0.0
+   ],
+   "both": true
+  },
+  {
+   "what": "glabellar furrow between arched brows (B463d)",
+   "at": [
+    6,
+    -30,
+    14
+   ],
+   "radius": [
+    5,
+    8,
+    10
+   ],
+   "push": [
+    0.0,
+    3.8,
+    0.0
+   ],
+   "both": true
   }
  ],
  "sculptNote": "clay put on and taken off, as numbers: at [x, y, z] (y is minus toward his front), each lobe moves the space round it by push, fading over radius; 'both' does the same on the other side",
@@ -2442,7 +2527,7 @@
   "note": "P1 back of head profile [height_mm, back_y_mm], including Sal's nape roll below z=-70",
   "profile": [
    [
-    100,
+    94,
     106
    ],
    [
@@ -2513,12 +2598,12 @@
    -72.0
   ],
   "axis": [
-   0.58,
+   0.6,
    -0.8,
-   -0.14
+   -0.04
   ],
-  "radiusMm": 11.2,
-  "lengthMm": 84.0,
+  "radiusMm": 11.4,
+  "lengthMm": 86.0,
   "insideMm": 16.0
  }
 }
