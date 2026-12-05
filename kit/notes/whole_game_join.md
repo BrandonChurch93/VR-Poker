@@ -913,3 +913,51 @@ In the puff (`idle-at-the-table.1`, `.4`, `.5`, `sal.act.E8.06.1`) the cigar sta
 Film frame, seat V1, `hand.before-draw` frame 33, one sample, read from the page: with the join's head 1,993,406 triangles in 311 draws; with the depth head 2,081,035 triangles in 311 draws. The head group: 9 draws with either; 42,209 triangles and 29,310 points with the join's head, 71,440 triangles and 44,325 points with the depth head (skin alone 42,672). `config/showcase.json` holds no frame limit for the film tier ("no live budget; drawn frame by frame").
 
 `tests/join.portraits.test.ts` (B498 3) is written and kept beside the head, uncommitted: 4 of 4 with the depth head `b95be212`, broken once (the older head put back: "a portrait's sha256 is that of the film head file under public/assets/men/" fails). On today's join it would fail for Sal, since `15eaf229` brought the depth head's portrait (B508 5).
+
+## The pace against what is drawn (B448 3)
+
+MEASURED by `kit/notes/pace-against-drawn.probe.ts` on `d842a90d` (zero changes): three nights played to their end on paper and drawn by the joined scene's own players, `night.first`, seeds 2, 5 and 9 (13, 18 and 24 hands; 1,699 waits; 2,989 actions). Numbers in `kit/notes/pace-against-drawn.json`. Seconds are medians. "Drawn" is the farthest step of the clip the scene reached, over 15 steps a second: the scene plays a clip only for as long as the engine's action lasts (`actionUntil - actionSince`) and neither stretches nor quickens it, so a clip longer than its action is cut there. "The file's clip" is the clip's own length in the body's file.
+
+| Key of `paceSeconds` | `gaps.ts` | Wait as played (count) | Action drawn over the step: man, action, clip | Drawn | The file's clip | Drawn minus `gaps.ts` |
+|---|---|---|---|---|---|---|
+| `beforeAnteCall` | 2 | 2.02 (57; the night's first up to 31.08) | none; it ends in Sal's `call the ante` | | | |
+| `manAnte` | 0.5 | 0.52 (159) | the man's `ante`, begun as his step fires: `sal.action.push-a-bet.{1,2,3}`, `vince.action.push-a-bet.{1,2,3}`, `donnie.action.push-a-bet.{1,2,3}`. In the first man's wait also Sal's `call the ante`, `sal.action.call-the-ante.1` | ante 0.87; the call 0.40 | push-a-bet: Sal 2.40, Vince 1.73, Donnie 1.53; the call 2.20 | ante +0.37 (it runs on under the next man's ante); the call -0.10 |
+| `beforeShuffle` | 1 | 1.02 (54) | none; it ends in the shuffle | | | |
+| `shuffle` | 4 | 4.02 (54) | Sal, `shuffle`, `sal.action.shuffle.{1,2,3}` | 3.80 | 4.00 | -0.20 |
+| `deal` | 5 | one wait with `beforeBetting`: 6.50 (55) | Sal, `deal`, `sal.action.deal.{1,2,3}` (the puppet asks 4.80; the clip ends first). Under it each man's `look at his cards`: `sal.action.look-at-his-cards.{1,2,3}` and `donnie.action.look-at-his-cards.{1,2,3}`; Vince none (home pose held) | deal 4.20; the look 1.33 | deal 4.20; the look: Sal 3.53, Donnie 1.67 | deal -0.80 |
+| `beforeBetting` | 1.5 | after the draw: 1.52 (53) | Sal, `dealer draws` (50 of 53), `sal.action.deal-the-draw.1` | 1.33 | 4.13 | -0.17 |
+| `manMove` | 1 to 3.5 | 2.45 (401; 1.07 to 8.72) | none while he thinks. His move begins as the step fires and lies under the next step: `call` (`<man>.action.call.{1,2,3}`), `raise`, `push a bet`, `knock` (Donnie `donnie.action.check.{1,2,3}`; Vince and Sal none), `fold` (Sal, Donnie; Vince none), Sal's `take a fold` and `wave it back` none | call 0.87, raise 0.93, push a bet 0.87, knock 0.67, fold 0.80 | call: Sal 2.60, Vince 1.60, Donnie 1.40; raise: Sal 3.20, Donnie 1.53; knock: Donnie 1.00 to 1.33; fold: Sal 2.40, Donnie 1.53 | none over the step |
+| `beforeDraw` | 1.5 | 1.52 (54) | none of its own (the last man's call ends in it) | | | |
+| `manDraw` | 2 to 3.5 | 2.77 (144) | the man's `ask for cards`, begun as his step fires (Donnie `donnie.action.ask-for-cards.{1,2,3}`; Vince none), then Sal's `deal the draw`, `sal.action.deal-the-draw.1` | 0.87, then 1.33 | 1.53; 4.13 | the two together 2.20 against the wait's 2.77: -0.57 |
+| `beforeShowdown` | 1.5 | 1.52 (54) | none of its own; it ends in Sal's `call for the cards`, which draws no performance | | | |
+| `manShows` | 2 | 2.02 (116) | the man's `show his cards` (Donnie `donnie.action.show-his-cards.{1,2,3}`; Vince and Sal none) and Sal's `read a hand` (none) | 1.20 (Donnie) | 1.67 | -0.80 |
+| `readingTheHands` | 1.5 | 1.52 (54) | none (Sal's `read a hand` and `show his cards` hold the home pose) | | | |
+| `potPush` | 2.5 | 2.98 (54) | Sal, `push the pot`, `sal.action.push-the-pot.1`; under it Donnie's `lean back` or `laugh` (Vince none) | 2.27; Donnie 1.47 or 1.60 | 2.47; Donnie 1.93 or 1.67 | -0.23 |
+| `gatherCards` | 2 | 2.02 (54) | Sal's `gather the cards`: none. The winner's `pull in the pot`: Donnie `donnie.action.pull-in-the-pot.{1,2,3}` (the puppet asks 1.80; the clip ends first); Vince none | 1.53 (Donnie) | 1.53 | -0.47 |
+| `manMatchesKeys` | 1.5 | 1.97 (3) | `match the keys`, `<man>.action.push-a-bet.1` | Sal and Donnie 0.87; Vince 0.40 | 2.40, 1.53, 1.47 | -0.63 |
+| `goodNight` | 4 | 12.03 (3; one of 4.02) | Sal's `good night`: none | | | |
+
+The player's own steps, as the made-up player took them: ante 3.82 s, turn 5.28, draw 5.20, show 2.03, the keys 13.40 (2 times).
+
+Actions that draw no performance in these three nights (the man holds his home pose; the reason for each is in the json's `why`): Sal `read a hand` 122, `call for the cards` 54, `gather the cards` 54, `take a fold` 40, `show his cards` 35, `knock` 11, and `nudge`, `wave it back`, `break a roll`, `offer the keys hand`, `good night` (for all but `knock` and `show his cards`, `src/scenes/sal/parts.ts` names no part; for those two the puppet has 3 of the action and the file 1). Vince `sip` 61, `look at his cards` 54, `lean back` 51, `ask for cards` 40, `show his cards` 34, `fold` 20, `knock` 19, `laugh` 12, `pull in the pot` 12 (the puppet has 3 of each, the file 1 or 2). Donnie `take stacks back` 2. Sal's sips in seed 2: 7 of 8 are cut before their middle.
+
+### The made-up player's numbers: where each is read
+
+All of `madeUpPlayer` (`src/game/gaps.ts:49`) is read in `src/game/player.ts`, from the seeded stream "player":
+
+| Number | Read at |
+|---|---|
+| `leavesAfterHands` | `player.ts:81` |
+| `showsCardsChance`, `poursChance`, `showsAfterWinChance` | `player.ts:89-91` |
+| `move`, `slowMoveChance`, `slowMove` (plus `game.commitSeconds`) | `player.ts:93` |
+| `betsPairChance` | `player.ts:122` |
+| `bluffChance` | `player.ts:127`, `140` |
+| `callWeakChance` | `player.ts:145` |
+| `ante`, `slowAnteChance`, `slowAnte` | `player.ts:172` |
+| `stakesKeysChance`, `keys` | `player.ts:176-177` |
+| `show` | `player.ts:179`; also `src/scenes/sal/puppet/actions.ts:228` and `238` (the length of two of Sal's actions is `show[0] * 0.9`) |
+| `fumbleChance`, `afterFumble` | `player.ts:181-182` |
+| `fumbleTooFewShare` | `player.ts:193` |
+| `outOfTurnChance`, `outOfTurnPushShare` | `player.ts:221` |
+
+Who calls the made-up player: `src/game/night.ts:101` (a night on paper), `src/core/standins/moves.ts:40` (the page, when the hands are not the player), `src/hands/player-script.ts:127`.
