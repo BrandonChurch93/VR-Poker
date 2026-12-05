@@ -528,7 +528,7 @@ for _ in range(UF["rounds"]):
 # Dec 5 with three separate balls: a dark slit either side of the tip from the front, and one in front of the wing in
 # profile). gauge of a ball: 1 on it, under 1 inside it; the body is where g0 - log(sum exp(-k (g - g0))) / k = 1 with g0
 # the smallest gauge (k: nose.joinSharp; the larger, the tighter the bed).
-BALLS = [(tc, th, TP["roundXY"], TP["roundYZ"], TP["halfBehindMm"] * 1e-3)] + [(place(WG["c"], sgn), wh, 2.0, 2.0, WG["halfBehindMm"] * 1e-3) for sgn in (1, -1)]
+BALLS = [(tc, th, TP["roundXY"], TP["roundYZ"], TP["halfBehindMm"] * 1e-3, TP["narrowsAbove"])] + [(place(WG["c"], sgn), wh, 2.0, 2.0, WG["halfBehindMm"] * 1e-3, 0.0) for sgn in (1, -1)]
 KJ = NZ["joinSharp"]
 
 
@@ -537,10 +537,13 @@ def gauges(P):
     front leaves a pocket between itself and the cheek (MEASURED Dec 5: its back at x 33 mm, 15 mm behind the root, the
     cheek at x 37 standing 12 mm behind it), and a tip round at the back has an under side that climbs to the lip."""
     G = []
-    for c, half, m, n, behind in BALLS:
+    for c, half, m, n, behind, narrows in BALLS:
         D = P - c
         hz = np.where(D[:, 2] > 0, half[2], half[3]); hy = np.where(D[:, 1] > 0, behind, half[1])
-        G.append(((np.abs(D[:, 0]) / half[0]) ** m + (np.abs(D[:, 1]) / hy) ** n + (np.abs(D[:, 2]) / hz) ** n) ** (1.0 / n))
+        # the tip is no ball on a stalk: above its middle it narrows and draws back into the bridge (narrowsAbove: the share
+        # of its half width and half depth lost at its top, growing as the square of the height, so no edge at its middle)
+        f = 1.0 - narrows * np.clip(D[:, 2] / half[2], 0.0, 1.0) ** 2
+        G.append(((np.abs(D[:, 0]) / (half[0] * f)) ** m + (np.abs(D[:, 1]) / (hy * f)) ** n + (np.abs(D[:, 2]) / hz) ** n) ** (1.0 / n))
     return np.array(G)
 
 
@@ -581,7 +584,40 @@ for sgn in (1, -1):
     pull = np.maximum(pull, np.where(side > 0, smooth(WG["pullOutward"][1] * wh[0], WG["pullOutward"][0] * wh[0], side), smooth(1.15 * wh[0], 0.95 * wh[0], -side))
                       * smooth(wc[2] - 1.1 * wh[3], wc[2] - 0.8 * wh[3], Pn[:, 2]) * smooth(wc[2] + 1.1 * wh[2], wc[2] + 0.8 * wh[2], Pn[:, 2])
                       * smooth(wc[1] + WG["pullBehind"][1] * wh[1], wc[1] + WG["pullBehind"][0] * wh[1], Pn[:, 1]))
-body_out, body_in = onto_body(nose_i, pull)
+# 2c. The template's nostril is a pocket and its wing groove a fold. Laid on to the body point by point, a pocket's walls
+# land on top of each other whichever way each point is moved (MEASURED Dec 5: 251 triangles facing into the body with
+# lines from the balls' middles, 555 along the gauge's climb; the pocket's far points went to the BACK of the body, inside
+# the head, and the sheet diving in after them was the dark cut beside the tip). So every point that the body takes is
+# first laid on one smooth sheet stretched between the points that stay (each at the mean of its neighbours: a soap film,
+# which has no pocket and no fold), and from the sheet goes forward on to the body's front along a line from ONE place
+# behind the face (nose.seenFrom), to the furthest place on that line that is still in the body. Seen from one place a
+# sheet without folds lands without folds.
+S_m = (body(Pn) < 1.0) | (pull > 0.02)
+s_i = nose_i[S_m]; s_pull = pull[S_m]; s_orig = V[s_i].copy(); s_was_in = body(s_orig) < 1.0; s_n = len(s_i)
+s_slot = np.full(len(V), -1); s_slot[s_i] = np.arange(s_n)
+s_tr = stris[(s_slot[stris] >= 0).any(1)]
+s_e = np.concatenate([s_tr[:, [0, 1]], s_tr[:, [1, 2]], s_tr[:, [2, 0]], s_tr[:, [1, 0]], s_tr[:, [2, 1]], s_tr[:, [0, 2]]])
+s_e = np.unique(s_e[s_slot[s_e[:, 0]] >= 0], axis=0)
+s_A = np.zeros((s_n, s_n)); s_B = np.zeros((s_n, 3))
+s_A[np.arange(s_n), np.arange(s_n)] = np.maximum(np.bincount(s_slot[s_e[:, 0]], minlength=s_n), 1)
+s_inner = s_slot[s_e[:, 1]] >= 0
+np.add.at(s_A, (s_slot[s_e[s_inner, 0]], s_slot[s_e[s_inner, 1]]), -1.0)
+np.add.at(s_B, s_slot[s_e[~s_inner, 0]], V[s_e[~s_inner, 1]])
+sheet = np.linalg.solve(s_A, s_B)
+seen_from = place(NZ["seenFrom"])
+ray = sheet - seen_from; ray /= np.linalg.norm(ray, axis=1)[:, None]
+t_in = np.full(s_n, np.nan)
+for t in np.arange(0.0, 0.18, 0.0005):
+    t_in[body(seen_from + ray * t) < 1.0] = t
+s_hit = ~np.isnan(t_in)
+lo = np.where(s_hit, t_in, 0.0); hi = lo + 0.0005
+for _ in range(14):
+    md = 0.5 * (lo + hi); ins = body(seen_from + ray * md[:, None]) < 1.0
+    lo = np.where(ins, md, lo); hi = np.where(ins, hi, md)
+V[s_i[s_hit]] = s_orig[s_hit] + (seen_from + ray[s_hit] * lo[s_hit, None] - s_orig[s_hit]) * np.where(s_was_in[s_hit], back_gate(s_i[s_hit]), s_pull[s_hit])[:, None]
+onto_body(s_i[~s_hit], s_pull[~s_hit])                         # a point whose line misses the body lies beside it: the short way in
+body_out, body_in = int(s_was_in.sum()), int((~s_was_in).sum())
+sheet_missed = int((~s_hit).sum())
 RX = NZ["relax"]
 in_set = np.zeros(len(V), dtype=bool); in_set[nose_i[np.linalg.norm(V[nose_i] - before_balls, axis=1) > 2e-4]] = True
 is_nose = np.zeros(len(V), dtype=bool); is_nose[nose_i] = True
@@ -622,7 +658,7 @@ facing = (nb * grad).sum(1) / (np.linalg.norm(nb, axis=1) * np.linalg.norm(grad,
 facing *= np.sign(np.median(facing))
 by2 = np.array([V[mid[np.abs(V[mid, 2] - z) < 0.0025], 1].min() if (np.abs(V[mid, 2] - z) < 0.0025).any() else np.nan for z in bz])
 REC["nose"] = {"rootM": [root_y, root_z], "tipOutBeforeM": root_y - tip_before, "tipOutAfterM": root_y - float(np.nanmin(by2)), "bridgeMostMoveM": float(np.abs(dy).max()),
-               "wingPointsUnfolded": int(len(u_i)), "trianglesOnTheBody": int(len(tb)), "ofThemFacingIn": int((facing < 0).sum()), "pointsOutOnToTheBody": body_out, "pointsDrawnIn": body_in, "pointsEvenedOut": int(len(rel)),
+               "wingPointsUnfolded": int(len(u_i)), "trianglesOnTheBody": int(len(tb)), "ofThemFacingIn": int((facing < 0).sum()), "pointsOutOnToTheBody": body_out, "pointsDrawnIn": body_in, "pointsWhoseLineMissed": sheet_missed, "pointsEvenedOut": int(len(rel)),
                "lowestM": float(V[nose_i[(np.abs(V[nose_i, 0]) < 0.012) & (V[nose_i, 1] < tc[1] + 0.01)], 2].min()), "widestM": float(np.abs(V[nose_i[V[nose_i, 1] < root_y + 0.01], 0]).max())}
 lap("the nose " + json.dumps(REC["nose"]))
 # thumb marks: shallow dents pressed along the surface's own direction
