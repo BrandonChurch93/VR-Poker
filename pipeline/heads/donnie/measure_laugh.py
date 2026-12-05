@@ -25,7 +25,8 @@ It reads pictures only and marks nothing by hand.
              columns are kept from 8 mm beside the middle outward while each run touches the one before (within
              5 px), until 3 columns in a row do not. The mustache's top is the median of the tops over the columns
              8 to 16 mm beside the middle on the picture's left (on the right the nose's shade lies on the lip
-             under both lights and joins the patch). The nose's base is, in those same columns, the darkest row
+             under both lights and joins the patch). Where a band of shade lies on the mustache's top and
+             joins the patch, the top is taken under the light line between the two (see the code). The nose's base is, in those same columns, the darkest row
              of the 16 mm above the mustache's top (the nostril or the crease under the nose), median. The gap is
              the top less the base, in mm. The same reading is made on the rest pair.
   5 bow      the mustache's lower edge at the middle (median over the same columns) against its end (the lowest
@@ -103,6 +104,24 @@ def mustache(a):
         return None
     near = [c for c in runs if 16 <= MID - c <= 32]
     top = float(np.median([runs[c][0] for c in near])); low = float(np.median([runs[c][1] for c in near]))
+    # a band of shade lying on the mustache's top (the nose's shade on the lip) is as dark as the piece and joins
+    # the patch. It is told from the piece by the light line between the two: a row, in the upper 0.4 of the run,
+    # whose luminance (median over these columns) is at least 1.12 of the three rows above it and 1.25 of the
+    # three rows two below it. The top is then the first row under the lowest such line that is nearer the dark
+    # below than the line.
+    rowmed = lambda r: float(np.median(L[r, near]))
+    t0 = int(round(top)); line = None
+    for r in range(t0 + 1, t0 + int(0.4 * (low - top))):
+        above = float(np.median([rowmed(q) for q in range(r - 4, r - 1)])); below = float(np.median([rowmed(q) for q in range(r + 2, r + 5)]))
+        if rowmed(r) >= 1.12 * above and rowmed(r) >= 1.25 * below:
+            line = (r, below)
+    if line is not None:
+        r = line[0] + 1
+        while rowmed(r) > 0.5 * (rowmed(line[0]) + line[1]):
+            r += 1
+        top = float(r)
+        for c in near:
+            runs[c] = (r, runs[c][1])
     base = []
     for c in near:
         t = runs[c][0]
