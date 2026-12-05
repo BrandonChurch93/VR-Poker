@@ -256,3 +256,20 @@ MEASURED Dec 5, 3:41 to 4:00 PM MT, in a scratch tree, nothing pushed from it.
 - `tests/talk.siren.test.ts`, the file alone: 11 of 13 on `a981e328` (`ddab8c53` + the join's `4cbb5116`, before the mend), 11 of 13 on the join's `49c2772d` ALONE (nothing of this branch), 11 of 13 on the merge of `493b9124` with `49c2772d`. The same two tests each time, the same line: seed 2's chain `ef3ac5353cd495b4` against the pinned `3908ea50de4f0f16`.
 - The three chains of the night with no siren, by a throwaway test calling `sirenNight(seed, [])`: on `49c2772d` alone and on `6050785c` (`493b9124` + `49c2772d`) the same: seed 2 last tick 67,059 `ef3ac5353cd495b4`; seed 3 96,524 `f94a8bc23542f4bf`; seed 1987 113,921 `717e881280732330`; lines said 385, 524, 658 on both. So this branch moves none of the three.
 - What the mend does move, on the shop's own ten nights (a buy pressed every 300 ticks, the head looking round, a stand-in table; `a981e328` against `6050785c`, `world.game` and `world.talk` hashed apart on every tick): seeds 1 and 3 to 10: nothing, on any tick. Seed 2: one event more, `buy.short` on tick 17,501; `world.game` differs from tick 17,502 to the night's end (6,794 of 24,295 ticks) by one row and its count: `world.game.happenings` holds `{kind: "thing_done", name: "buy.short", man: null, happenedTick: 17500, tick: 17501, hand: 4}` on tick 17,502 where it was empty, `happeningsBefore` is 1 more from tick 17,503 on, and `view.tick` reads 17,501 for 17,439 on ticks 17,502 and 17,503; nothing else in `world.game` at ticks 17,502, 17,503, 17,600 and 24,295. `world.talk`: the same on every tick of the night. Lines said: 132 and 132, the same ids, speakers and ticks; round the event Sal's `A5.01` 17,541 to 17,630, Donnie's `A5.14` 17,712 to 17,747, Sal's `A5.05` 17,802 to 17,891 on both. No line added, none moved, no man speaking twice inside 90 ticks.
+
+## The one still shape (B930, 7): what is built and not yet pushed, 23:14 UTC
+
+Not pushed as code: on the rough tier the joined shape of each resting bought thing with no label is hidden and its
+corners are drawn in one mesh, `shop.things.still`, with one material, rebuilt only when the set changes
+(`src/shop/roughthing.ts`, `src/shop/draw3d.ts`, `tests/shop.onestill.test.ts`; page switch `?shopOneStill=off|on`).
+
+- MEASURED: tsc 0 with it. The shop's 46 files with it on and before its own test file was there: 43 files pass,
+  537 of 540 tests, 180.72 s. The three that fail, by name:
+  - `tests/shop.vr-and-culling.test.ts` "[rough] passes 72-heading 360-degree VR frustum-culling audit ...": it
+    counts visible meshes, 7 where it asks 22 or more.
+  - `tests/shop.vr-and-perf.test.ts` "[rough] guarantees valid finite bounding boxes/spheres and zero false frustum
+    culls ...": 11 where it asks 22 or more.
+  - `tests/shop.tier-switch.test.ts` "produces identical ?lamp=0 and lampLevel ...": the material of
+    `shop.things.still` is in the rough tier's list of materials that are not a bought thing's.
+- UNKNOWN: whether a picture differs by a pixel with it on. Nothing drawn yet.
+- Free space 856 MB.
