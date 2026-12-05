@@ -1,0 +1,122 @@
+{
+ "made": "Dec 5, 2026, 2:31 PM MT",
+ "agent": "shop_builder_thirtyone",
+ "commit": "9b6be5483ea9e1328d8a0b9ea71f19c1605bda99",
+ "what": "the house card at 3x from the seat: left the card's face of roughness 0.72, metalness 0.0, envMapIntensity not set; right roughness 1.0, metalness 0.0, envMapIntensity 0.0",
+ "left": {
+  "commit": "48b7c1f1d0251a6f0139907ec9e639c0217265b0+changes",
+  "changes": "pipeline/look/bench/shop_tools/capstrip.mjs alone, copied from the right half's commit into the earlier commit's tree (the lead's B1007, 2); nothing under src/ changed",
+  "made": "Dec 5, 2026, 2:42 PM MT",
+  "file": "film_on_c1830.png",
+  "sha256": "337b0f4ba4573988e367fcf5ec654613c0bd7c5dd2427d97c304fd6eee9e80c5",
+  "takeSha256": "bb357ea65bc493bbf3274d078c0f0f372643825991c10d13de136f4aee4b7410",
+  "partOfItsFrame": {
+   "x": 680,
+   "y": 0,
+   "w": 1360,
+   "h": 1530
+  }
+ },
+ "right": {
+  "commit": "9b6be5483ea9e1328d8a0b9ea71f19c1605bda99",
+  "made": "Dec 5, 2026, 2:31 PM MT",
+  "file": "film_on_c1830.png",
+  "sha256": "43b650781d06731dc9145a5f2c3f51f2a6b75ad0473c1e7ba5eee98306c9957c",
+  "takeSha256": "bb357ea65bc493bbf3274d078c0f0f372643825991c10d13de136f4aee4b7410",
+  "partOfItsFrame": {
+   "x": 680,
+   "y": 0,
+   "w": 1360,
+   "h": 1530
+  }
+ },
+ "made_by": "/tmp/b907/compose_film.py with PIL, outside the repo: the middle half of the width of each still, pixel for pixel, side by side; saved JPEG at quality 90; nothing drawn on it",
+ "tier": "film",
+ "format": {
+  "width": 2720,
+  "height": 1530
+ },
+ "seed": 1987,
+ "preset": "shop.lighter",
+ "script": "9 rows: buys glass, whiskey_bottle, peanuts, hairspray, beer, ball, whiskey_bottle every 330 ticks from 300, whiskey_bottle at 2610, the head -35 degrees down and still",
+ "tick": 4440,
+ "ticksAfterTheNinthsPress": 1830,
+ "times": 3,
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "aim": [
+   0,
+   0.766,
+   0.24
+  ],
+  "fov": 26.27556255681157
+ },
+ "lamp": "on, as the take has it",
+ "shop": {
+  "left": {
+   "tick": 4410,
+   "orders": [],
+   "full": [
+    {
+     "item": "whiskey_bottle",
+     "tick": 4410
+    }
+   ],
+   "cardDollars": 90,
+   "bought": [
+    "bought.1:lighter",
+    "bought.2:glass",
+    "bought.3:whiskey_bottle",
+    "bought.4:peanuts",
+    "bought.5:hairspray",
+    "bought.6:beer",
+    "bought.7:ball",
+    "bought.8:whiskey_bottle"
+   ],
+   "serve": null
+  },
+  "right": {
+   "tick": 4410,
+   "orders": [],
+   "full": [
+    {
+     "item": "whiskey_bottle",
+     "tick": 4410
+    }
+   ],
+   "cardDollars": 90,
+   "bought": [
+    "bought.1:lighter",
+    "bought.2:glass",
+    "bought.3:whiskey_bottle",
+    "bought.4:peanuts",
+    "bought.5:hairspray",
+    "bought.6:beer",
+    "bought.7:ball",
+    "bought.8:whiskey_bottle"
+   ],
+   "serve": null
+  }
+ },
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "configSha256": {
+  "left": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+  "right": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929"
+ },
+ "lookSha256": {
+  "left": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "right": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de"
+ }
+}

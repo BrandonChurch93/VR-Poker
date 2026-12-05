@@ -173,4 +173,31 @@ MEASURED on this machine (4 cores, software drawing), Dec 5, 2:22 PM MT, from `9
 | the still at 1,830 ticks is drawn and read | 578.1 |
 
 The whole take: 580 s, exit 0. The take itself costs 4 s; each still drawn at this tier costs 176 to 210 s. Three stills are drawn, two are kept.
-The two takes side by side that had not ended after 21 min 4 s drew nine stills each (lamp on and off, 1x and 3x).
+The two takes side by side that had not ended after 21 min 4 s drew five stills each (the first, then two plates at 1x and 3x), one take
+with the lamp on and one with it off. (A line of this section as first pushed in `95a0e7ac` said nine stills each: that was wrong.)
+
+## The card's face on film (the lead's B1007, 3 and B1029, 4)
+
+`9b6be548/film/`: `m_film_on_c<418|1830>.jpg`, the house card at 3x from the seat, lamp on, 2720 by 1530, the middle half of the width of
+each still side by side. Left `48b7c1f1` (the face of roughness 0.72, metalness 0.0, envMapIntensity not set), right `9b6be548` (roughness
+1.0, metalness 0.0, envMapIntensity 0.0, as in `2fce10b1`). c418 is the plate saying ORDERED, c1830 TABLE'S FULL.
+`<commit>_film_on_c<n>_plate.png` is the plate's part of the still, 408 by 106 px; the ground's RGB is the mean of a patch of 34 by 32 px of
+the plate's ground left of its word, read from that file.
+
+The left half is drawn from `48b7c1f1` with `pipeline/look/bench/shop_tools/capstrip.mjs` of `9b6be548` copied over that commit's own (the
+lead's B1007, 2), so its records name `48b7c1f1...+changes`: that one file is the change, nothing under `src/`. The right half is from
+`9b6be548` with nothing changed. Both takes have the same sha256 (`bb357ea6...`) and the same shop rows on the two ticks. One take at a time,
+582 s and 580 s.
+
+| plate | drawn | 48b7c1f1: mean (least to most) | 9b6be548: mean (least to most) |
+|---|---|---|---|
+| ORDERED | 30, 23, 18 | 87.8, 64.3, 46.9 (87, 64, 46 to 88, 65, 47) | 42.0, 25.9, 15.0 (42, 25, 15 to 42, 26, 15) |
+| TABLE'S FULL | 42, 24, 20 | 98.3, 65.0, 47.9 (98, 64, 47 to 99, 66, 48) | 56.2, 26.7, 17.0 (56, 26, 17 to 57, 27, 17) |
+
+The paper beside the plate (the brightest pixel of the same files' x 4 to 28, y 2 to 13, the rough tier's patch scaled by 2720 / 1280):
+243, 207, 171 on `48b7c1f1`, 241, 204, 164 on `9b6be548`, on both plates.
+
+Beside the rough tier's numbers above (`e43bdec6` and `eef6d38b`): ORDERED 87.9, 64.4, 47.0 and 42.0, 25.9, 15.0; TABLE'S FULL 98.4, 65.2, 48.0
+and 56.3, 26.8, 17.0; the paper 243, 207, 171 and 241, 204, 164. No number of the film tier is more than 0.2 from the rough tier's.
+What still differs from the drawn colour on film with the new face: ORDERED +12.0, +2.9, -3.0; TABLE'S FULL +14.2, +2.7, -3.0.
+Lamp off and 1x were not drawn on film (the lead's B1029, 4: 3x, lamp on only).
