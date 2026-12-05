@@ -55,7 +55,7 @@ import { writeGate } from "./gate.mjs";
 import { oneWordTwice, ONE_WORD_ONCE, B559, HALVES, restCutOf } from "./halves.mjs";
 import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, roadRow, laughEnd, laughWords, laughLevel, laughRuns, pulsesFields } from "./lib/laugh.mjs";
 import { hearing } from "./lib/words.mjs";
-import { REST9, isRest9Row, rest9Charged, rest9Guard, B626, shipOrStay } from "./lib/rest.mjs";
+import { REST9, isRest9Row, rest9Charged, rest9Guard, restSettings, FIRST_SHIPS9, firstShips, B626, shipOrStay } from "./lib/rest.mjs";
 import { writeFaceFields } from "./facefields.mjs";
 import { NOWORD9, burstsOf, burstsLine, burstsWords, STOPSTART9, MEASURED_AGAIN, noWordReasons, SCENE_NOWORD9, sceneKeep } from "./lib/noword.mjs";
 import { restNow } from "./restplan.mjs";
@@ -549,7 +549,7 @@ const voicePrice = (rows) => measuredPrice(rows, "voice") ?? E.statedPrices.voic
 const historyOf = (requestId, sinceUnix, firstText) => {
   const { status, json } = getJson("/v1/history?page_size=20");
   if (status !== 200 || !json || !Array.isArray(json.history)) return { found: false, why: `the history could not be read (HTTP ${status})` };
-  const pick = (h, by) => ({ found: true, by, history_item_id: h.history_item_id, request_id: h.request_id, model_id: h.model_id, source: h.source, charged: Number.isFinite(h.character_count_change_to - h.character_count_change_from) ? h.character_count_change_to - h.character_count_change_from : null });
+  const pick = (h, by) => ({ found: true, by, history_item_id: h.history_item_id, request_id: h.request_id, model_id: h.model_id, source: h.source, settings: h.settings ?? null, item: h, charged: Number.isFinite(h.character_count_change_to - h.character_count_change_from) ? h.character_count_change_to - h.character_count_change_from : null });
   const byRequest = requestId ? json.history.find((h) => h.request_id === requestId) : null;
   if (byRequest) return pick(byRequest, "the request id");
   const recent = json.history.filter((h) => Number(h.date_unix) >= sinceUnix - 5 && ((typeof h.text === "string" && h.text.includes(firstText)) || (Array.isArray(h.dialogue) && h.dialogue.some((x) => x.text === firstText))));
@@ -1155,6 +1155,16 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
     });
     if (index >= 0) { rows = rows.map((r) => ({ ...r })); rows[index].note = `${rows[index].note}; ${MEASURED_AGAIN.says}`; }
   }
+  // kit/addenda/009, section 5, and the lead's mail B777 (1): the first take of a line alone whose one remake was not
+  // kept ships, named to listen to first. Only with --first-ships, with no call; every other check must pass.
+  const firstShipsAsk = flag("first-ships") === true;
+  if (firstShipsAsk) {
+    const fs_ = firstShips(rows, key);
+    if (!fs_.ok || unit.how !== "line") fail(`${fs_.ok ? `${key} is not a line made alone.` : fs_.why} Nothing was done.`, 7);
+    index = fs_.index;
+    rows = rows.map((r) => ({ ...r }));
+    rows[index].note = `${rows[index].note}; ${FIRST_SHIPS9.says}`;
+  }
   if (index < 0) fail(`${key} has no kept take of the lines without a voice that waits to be measured. Nothing was done.`, 7);
   const stem = /\bkept ([^\s;]+)\.wav/.exec(rows[index].note)[1];
   const kept = path.join(P.voiceSource, `${stem}.wav`);
@@ -1173,7 +1183,8 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
   // kit/addenda/009, section 5 (M24): a line voiced alone that both hearings hear with the same other word has its
   // one remake. In this job that is the line's one second take, after the whole first pass; until then the take is
   // a take that missed a check, and its cut is not kept.
-  if (unit.how === "line") lines.push({ name: "a line voiced alone is not heard with the same other word by both hearings", pass: words.remake.length === 0, detail: `STATED by a tool (${STT_TOOL}; ${STT_MODELS.join(" then ")}), not a hearing: ${words.remake.length ? `both hearings hear the same other word in ${words.remake.join(", ")}: ${words.listen.filter((x) => words.remake.includes(x.id)).map((x) => x.why).join(" | ")}` : "no line of this take is heard so"}` });
+  if (unit.how === "line" && firstShipsAsk) lines.push({ name: `the first take of a line alone whose one remake was not kept ships, named to listen to first (${FIRST_SHIPS9.rule})`, pass: true, detail: `STATED by a tool (${STT_TOOL}; ${STT_MODELS.join(" then ")}), not a hearing: ${words.remake.length ? `both hearings hear the same other word in ${words.remake.join(", ")}: ${words.listen.filter((x) => words.remake.includes(x.id)).map((x) => x.why).join(" | ")}` : "no line of this take is heard so at this measuring"}. Not marked failed and not silent; UNKNOWN to the build which word is said` });
+  else if (unit.how === "line") lines.push({ name: FIRST_SHIPS9.check, pass: words.remake.length === 0, detail: `STATED by a tool (${STT_TOOL}; ${STT_MODELS.join(" then ")}), not a hearing: ${words.remake.length ? `both hearings hear the same other word in ${words.remake.join(", ")}: ${words.listen.filter((x) => words.remake.includes(x.id)).map((x) => x.why).join(" | ")}` : "no line of this take is heard so"}` });
   // The lead's ruling B559 (3): a one-word take that holds its word more than once counts as missed, whatever the
   // two hearings say. Measured on the take's own sound. `halves.mjs --line <row>` may then cut it with no call, if
   // a stretch of it holds every measure (B544 (3)); if none does, the row waits for its one second take.
@@ -1224,6 +1235,12 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
         const record = JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8"));
         fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, noWord: { rule: NOWORD9.rule, stopStart: STOPSTART9.rule, bursts, seconds: cut.seconds, listenFirst: noWordReasons(bursts, cut.seconds)[0] }, ...pulsesFields(cut.mono, cut.rate) }, null, 1) + "\n");
       }
+      // The listen-first list reads these two off the cut's record (pipeline/sound/listenfirst.mjs).
+      if (firstShipsAsk || take.settings_sent) {
+        const record = JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8"));
+        const heard = words.listen.filter((x) => x.id === id).map((x) => x.why).join(" | ");
+        fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, ...(firstShipsAsk ? { firstTakeShips: { rule: FIRST_SHIPS9.rule, heard } } : {}), ...(take.settings_sent ? { madeWith: { rule: REST9.secondNow.rule, settings: take.settings_sent, readBack: take.settingsReadBack?.historyItemSettings ?? null, same: take.settingsReadBack?.same ?? null } } : {}) }, null, 1) + "\n");
+      }
       // A row with no word kept from inside a scene carries its bursts too, for the listen-first list.
       const within = sceneWordless.find((w) => w.id === id);
       if (within) {
@@ -1260,7 +1277,7 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
     "",
     `- Why this call: ${row.note.split(";")[0]}`,
     `- Its place in the order when it was bought: ${Number.isFinite(r.place) ? f(r.place, 4) : "not recorded"} plays in a night for each credit, by its most played row ${r.mostPlayed ?? "not recorded"} (\`pipeline/sound/rest/voice-plays-by-line.json\`, the mean of the three kinds of night)`,
-    `- Tool: ElevenLabs Text to Dialogue with timestamps, \`POST /v1/text-to-dialogue/with-timestamps\`${dry ? " (DRY RUN: no call was made)" : ""}; settings: none sent (the service's own), output_format ${take.output_format}`,
+    `- Tool: ElevenLabs Text to Dialogue with timestamps, \`POST /v1/text-to-dialogue/with-timestamps\`${dry ? " (DRY RUN: no call was made)" : ""}; settings: ${take.settings_sent ? `${JSON.stringify(take.settings_sent)} sent with this call and with no other (${REST9.secondNow.rule}); read back off the service's history item of the call: ${take.settingsReadBack?.historyItemSettings ? `${JSON.stringify(take.settingsReadBack.historyItemSettings)}, ${take.settingsReadBack.same ? "the setting sent (MEASURED)" : "NOT the setting sent (MEASURED)"}` : "the item holds no settings, UNKNOWN whether the setting was used"}` : "none sent (the service's own)"}, output_format ${take.output_format}`,
     `- Model: ${r.modelLine ?? `sent as \`model_id\` \`${take.model_sent}\``}`,
     "- Text as sent, one input a row:",
     ...sceneRows.map((x, i) => `  - ${x.id} (${x.speaker}, \`${inputs[i].voice_id}\`, ${x.kind}): "${inputs[i].text}"`),
@@ -1403,6 +1420,8 @@ const cmdScene = () => {
     console.log(`  the ledger's total: ${runningTotal(ledger)} of ${E.cap}; with this call ${runningTotal(ledger) + planned}`);
     console.log(`  the guard (the order's next unit; one take of every unit before any second; the ceiling; no call after a charge more than ${Math.round(REST9.chargeOverPlanStops * 100)} in 100 over its plan): ${g.ok ? `open: "${g.note}"` : `closed: ${g.why}`}`);
     console.log(`  the cap: ${may.ok ? "not passed" : may.why}`);
+    const planSettings = restSettings(key, typeof flag("second") === "string" ? flag("second") : null);
+    console.log(`  settings: ${planSettings ? `${JSON.stringify(planSettings)} sent with this call and with no other (${REST9.secondNow.rule}); read back off the call's history item` : "none sent (the service's own)"}`);
     console.log(`  kept if bought: audio/voice/source/${key}.take1${flag("second") ? ".remake" : ""}.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest ${key} --measure`);
     process.exit(g.ok && may.ok ? 0 : 7);
   }
@@ -1545,7 +1564,10 @@ const cmdScene = () => {
     if (before.left < planned) fail(`Not bought: the account has ${before.left} credits left and this call is planned at ${planned}. The manager is told.`, 4);
     if (noteSum) console.log(`  Addenda 012 and 013 together: ${noteSum.charged} credits charged so far + ${planned} planned = ${noteSum.sum} of the ceiling of ${NOTE.ceiling}.`);
 
-    const body = { inputs, model_id: E.voiceModel };
+    // The one second take of a unit of REST9.secondNow sends a setting (the lead's mails B766 (1) and B777 (2)); every other call sends none.
+    const settingsSent = restUnit ? restSettings(key, second) : null;
+    const body = { inputs, model_id: E.voiceModel, ...(settingsSent ? { settings: settingsSent } : {}) };
+    if (settingsSent) console.log(`  settings sent with this call, and with no other: ${JSON.stringify(settingsSent)} (${REST9.secondNow.rule})`);
     const planned_ = planRow(rows, { time_mt: mtNow(), row_id: key, kind: "voice", model: E.voiceModel, seconds_or_characters: String(characters), planned_credits: String(planned), note: `${why}; ${lineOf ? `${LINE_NOTE}, of the piece ${lineOf}` : `one scene of ${sceneRows.length} rows`} (${piece.ids.join(" ")}); format ${format}; account before ${before.left}` });
     rows = planned_.rows;
     writeLedger(P.ledger, rows);
@@ -1654,7 +1676,11 @@ const cmdScene = () => {
     const { audio_base64: _sound, ...rest } = answer;
     // M81: a scene bought from now on is cut by the rule that keeps a word's last release with its word, and says so in its record.
     const joinRule = JOIN_KEEPS_RELEASE.on ? JOIN_KEEPS_RELEASE.decision : null;
-    const takeRecord = { piece: key, take: stem, when: mtNow(), model_sent: E.voiceModel, model_named: named, output_format: format, inputs, headers: res.headers, history: hist, failedRows: null, ...(joinRule ? { joinRule } : {}), ...(laughCall ? { laugh: { ...laughCall, planned, charged, chargedBy: how, accountBefore: before.left, accountAfter: after.left, shape } } : {}), ...(restUnit ? { rest: { unit: key, how: restUnit.how, moment: restUnit.moment, ids: restUnit.ids, keep: restUnit.keep, mostPlayed: restUnit.mostPlayed, place: restUnit.place, planned, charged, chargedBy: how, accountBefore: before.left, accountAfter: after.left, drop, shape, modelLine } } : {}), answer: rest };
+    // The setting is read back off the service's own history item of the call (the lead's mail B777 (2)): the item is kept whole on the record of such a take.
+    const { item: histItem, ...histKept } = hist;
+    const readBack = settingsSent ? { sent: settingsSent, historyItemSettings: hist.found ? (hist.settings ?? null) : null, same: hist.found && hist.settings ? Object.entries(settingsSent).every(([k, v]) => Number(hist.settings[k]) === Number(v)) : null, historyItem: hist.found ? histItem : null } : null;
+    if (settingsSent) console.log(`  settings read back: ${!hist.found ? `UNKNOWN: ${hist.why}` : hist.settings ? `the service's history item of the call (${hist.history_item_id}) holds ${JSON.stringify(hist.settings)}: ${readBack.same ? "the setting sent (MEASURED)" : "NOT the setting sent (MEASURED)"}` : `the service's history item of the call (${hist.history_item_id}) holds no settings: UNKNOWN whether the setting was used; the call was answered with HTTP 200 (MEASURED)`}`);
+    const takeRecord = { piece: key, take: stem, when: mtNow(), model_sent: E.voiceModel, model_named: named, output_format: format, inputs, ...(settingsSent ? { settings_sent: settingsSent, settingsReadBack: readBack } : {}), headers: res.headers, history: histKept, failedRows: null, ...(joinRule ? { joinRule } : {}), ...(laughCall ? { laugh: { ...laughCall, planned, charged, chargedBy: how, accountBefore: before.left, accountAfter: after.left, shape } } : {}), ...(restUnit ? { rest: { unit: key, how: restUnit.how, moment: restUnit.moment, ids: restUnit.ids, keep: restUnit.keep, mostPlayed: restUnit.mostPlayed, place: restUnit.place, planned, charged, chargedBy: how, accountBefore: before.left, accountAfter: after.left, drop, shape, modelLine } } : {}), answer: rest };
     fs.writeFileSync(path.join(P.voiceSource, `${stem}.json`), JSON.stringify(takeRecord, null, 1) + "\n");
     if (laughCall) {
       // The speech-to-text tool does not run inside the credential's wrapper (MEASURED by the owners before), so

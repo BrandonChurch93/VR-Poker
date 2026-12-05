@@ -1,0 +1,137 @@
+// The second takes bought now (the lead's mails B766 (1), B777 and B778, Dec 5, 2026). No call is made here. What is
+// held: which units send a setting on their one second take, and that no other call sends one; that each such take
+// carries its line of what is changed in what is sent and why; the lead's order; that the guard opens these second
+// takes before the first pass is over, once; and the kit's rule of a line voiced alone whose one remake is not kept
+// (kit/addenda/009, section 5): its first take ships, named to listen to first, not failed and not silent.
+import { describe, expect, it } from "vitest";
+// @ts-expect-error a plain module with no types
+import { REST9, FIRST_SHIPS9, firstShips, restSettings, secondWhySetting, secondWhyKit, secondNowOrder, rest9Guard, isRest9Row } from "../pipeline/sound/lib/rest.mjs";
+// @ts-expect-error a plain module with no types
+import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
+// @ts-expect-error a plain module with no types
+import { measuredReasons } from "../pipeline/sound/listenfirst.mjs";
+
+type L = Record<string, string>;
+const SAME = "a line voiced alone is not heard with the same other word by both hearings";
+const bought = (rows: L[], key: string, tail: string, why = `${REST9.reason}: take 1 of 1`): L[] => {
+  const p = planRow(rows, { time_mt: "Dec 5, 2026, 1:00:00 AM MT", row_id: key, kind: "voice", model: "eleven_v4", seconds_or_characters: "20", planned_credits: "20", note: `${why}; one line alone` });
+  return closeRow(p.rows, p.index, { charged: 20, accountRemaining: 1, note: tail });
+};
+const unit = (key: string, plays = 1, how = "line") => ({ key, how, ids: [key], keep: [key], characters: 40, credits: 20, plays, place: 0.1, perCredit: plays / 20, held: [] as string[], mostPlayed: key });
+const verdict = /checks passed|check not passed/;
+
+describe("the second takes bought now", () => {
+  it("nine units send stability 1 on their one second take; a first take, a unit not listed and the kit's remakes send no settings", () => {
+    expect(REST9.secondNow.keys).toEqual(["A3.01", "A8.03", "B1.04", "A2.03", "A5.24", "A6.53", "A6.60", "A9.29", "E2.03"]);
+    expect(REST9.secondNow.kit.keys).toEqual(["rest.D2.m05", "rest.C10.m04", "A9.07", "E2.05", "A10.30"]);
+    expect(REST9.secondNow.settings).toEqual({ stability: 1 });
+    for (const key of REST9.secondNow.keys) {
+      expect(restSettings(key, "why"), key).toEqual({ stability: 1 });
+      expect(restSettings(key, null), key).toBeNull();
+    }
+    for (const key of [...REST9.secondNow.kit.keys, "A1.01", "rest.D2.m03", "A10.34"]) expect(restSettings(key, "why"), key).toBeNull();
+    // The lead's mail B777 (2): "on no line whose bracket asks for feeling": E2.05 is not among the ten.
+    // E2.05 ("then relishing it") and A9.07 ("hoping it holds") are not among them.
+    expect(REST9.secondNow.keys).not.toContain("E2.05");
+    expect(REST9.secondNow.keys).not.toContain("A9.07");
+  });
+
+  it("the why-line names what is changed in what is sent and why, and holds no verdict phrase and no semicolon", () => {
+    const lines = [{ id: "A3.01", spoken: "Knock or bet." }];
+    const w = secondWhySetting({ unit: unit("A3.01"), missed: `${SAME}; no cut passes`, lines }) as string;
+    expect(w).toContain("what is changed in what is sent: settings.stability 1, where take 1 and every other voice call sent no settings");
+    expect(w).toContain("why it answers the miss");
+    expect(w).toContain("A3.01 Knock or bet.");
+    expect(w).toContain("STATED by the service and UNKNOWN for this model");
+    expect(w).not.toMatch(verdict);
+    expect(w).not.toContain(";");
+    for (const key of REST9.secondNow.kit.keys) {
+      const k = secondWhyKit({ unit: unit(key), missed: "check not passed: words" }) as string;
+      expect(k, key).toContain(REST9.secondNow.kit.why[key]);
+      expect(k, key).not.toMatch(verdict);
+      expect(k, key).not.toContain(";");
+      expect(k, key).not.toMatch(/failed call|refused|thrown away|cut off/i);
+    }
+    // B778 (1): the two tags of the scene, before and after. B778 (3): no setting.
+    expect(REST9.secondNow.kit.why["rest.D2.m05"]).toContain("'[flat, that's the whole answer]' and is '[flat, curt]'");
+    expect(REST9.secondNow.kit.why["rest.D2.m05"]).toContain("'[flat, that was the name]' and is '[flat, matter-of-fact]'");
+    expect(REST9.secondNow.kit.why["E2.05"]).toContain("as sent the first time, no setting");
+  });
+
+  it("the order: the ten by plays in a night, the most first, then the kit's remakes as the lead numbers them", () => {
+    const units = [unit("E2.05", 9), unit("A9.29", 0.3), unit("rest.C10.m04", 5, "scene"), unit("A3.01", 6.4), unit("A10.30", 7), unit("A8.03", 5.4), unit("rest.D2.m05", 1, "scene"), unit("Z1.01", 99)];
+    expect((secondNowOrder(units) as { key: string }[]).map((u) => u.key)).toEqual(["A3.01", "A8.03", "A9.29", "rest.D2.m05", "rest.C10.m04", "E2.05", "A10.30"]);
+    expect((secondNowOrder([unit("A10.30"), unit("A9.07"), unit("E2.05")]) as { key: string }[]).map((u) => u.key)).toEqual(["A9.07", "E2.05", "A10.30"]);
+  });
+
+  it("the guard opens such a second take before the first pass is over, once, and only after a missed check", () => {
+    const other = unit("Z1.01", 99);
+    for (const key of [...REST9.secondNow.keys, ...REST9.secondNow.kit.keys]) {
+      const u = unit(key);
+      const one = bought([], key, `kept ${key}.take1.wav; check not passed: ${SAME}`);
+      const g = rest9Guard(one, u, [other, u], 20, { second: "failed check, why" });
+      expect(g.ok, key).toBe(true);
+      expect(g.note, key).toMatch(/^remake of take 1 of 1: failed check, why; /);
+      expect(g.note, key).toContain("before the first pass is over on the lead's word");
+      expect(isRest9Row({ note: g.note }), key).toBe(true);
+      expect(rest9Guard(bought(one, key, `kept ${key}.take1.remake.wav`, g.note), u, [other, u], 20, { second: "x" }).why, key).toContain("has had its one second take");
+      expect(rest9Guard(bought([], key, "kept x.wav; checks passed"), u, [other, u], 20, { second: "x" }).why, key).toContain("missed no check");
+      expect(rest9Guard(one, u, [other, u], 20, { second: "x", ceiling: 30 }).ok, key).toBe(false);
+    }
+    // A unit on neither list waits for the whole first pass, as before.
+    const z = unit("A10.34");
+    expect(rest9Guard(bought([], "A10.34", `kept x.wav; check not passed: ${SAME}`), z, [other, z], 20, { second: "x" }).why).toContain("the first pass is not over");
+  });
+});
+
+describe("a line voiced alone whose one remake is not kept: the first take ships (kit/addenda/009, section 5; B777 (1))", () => {
+  const key = "A3.01";
+  const first = bought([], key, `kept ${key}.take1.wav; check not passed: ${SAME}`);
+  const remakeWhy = `remake of take 1 of 1: failed check, why; ${REST9.reason}: the one second take`;
+
+  it("the nine rows of the lead's mail, and the phrase written into the first take's row holds no verdict", () => {
+    expect(FIRST_SHIPS9.keys).toEqual(["A3.01", "A8.03", "A9.07", "B1.04", "A2.03", "A5.24", "E2.03", "E2.05", "A10.30"]);
+    expect(FIRST_SHIPS9.check).toBe(SAME);
+    expect(FIRST_SHIPS9.says).not.toMatch(verdict);
+    expect(FIRST_SHIPS9.says).not.toMatch(/failed call|refused|thrown away|cut off|\bkept [^\s;]+\.wav/i);
+    expect(FIRST_SHIPS9.says).not.toContain(";");
+  });
+
+  it("not before the remake, not before it is measured, not if it passed; then yes, once", () => {
+    expect(firstShips(first, key).why).toContain("the remake comes first");
+    const unmeasured = bought(first, key, `kept ${key}.take1.remake.wav`, remakeWhy);
+    expect(firstShips(unmeasured, key).why).toContain("not measured yet");
+    const passed = bought(first, key, `kept ${key}.take1.remake.wav; checks passed`, remakeWhy);
+    expect(firstShips(passed, key).why).toContain("the remake ships");
+    const missed = bought(first, key, `kept ${key}.take1.remake.wav; check not passed: ${SAME}`, remakeWhy);
+    const ok = firstShips(missed, key);
+    expect(ok.ok).toBe(true);
+    expect(ok.index).toBe(0);
+    const done = missed.map((r, i) => (i === 0 ? { ...r, note: `${r.note}; ${FIRST_SHIPS9.says}; checks passed` } : r));
+    expect(firstShips(done, key).ok).toBe(false);
+  });
+
+  it("only a row the lead names, and only a first take that missed the check of the same other word and no other", () => {
+    const k = "A6.60";
+    const rows = bought(bought([], k, `kept ${k}.take1.wav; check not passed: ${SAME}`), k, `kept ${k}.take1.remake.wav; check not passed: ${SAME}`, remakeWhy);
+    expect(firstShips(rows, k).why).toContain("is not a row the lead's mail names");
+    const two = bought(bought([], key, `kept ${key}.take1.wav; check not passed: ${SAME} + the cut's shape`), key, `kept ${key}.take1.remake.wav; check not passed: ${SAME}`, remakeWhy);
+    expect(firstShips(two, key).why).toContain("not only the check of the same other word");
+  });
+
+  it("the listen-first list names a row made with the setting, and a first take shipped so, each with its reason", () => {
+    const withSetting = measuredReasons({ id: "A3.01", of: REST9.of, made: "one line alone", madeWith: { rule: REST9.secondNow.rule, settings: { stability: 1 }, readBack: { stability: 1 }, same: true } }, "Knock or bet.", null) as string[];
+    expect(withSetting).toHaveLength(1);
+    expect(withSetting[0]).toContain("settings.stability 1 where every other voice call sent no settings");
+    expect(withSetting[0]).toContain('{"stability":1}, the setting sent (MEASURED)');
+    expect(withSetting[0]).toContain("UNKNOWN what the setting does");
+    const unread = measuredReasons({ id: "A3.01", of: REST9.of, made: "one line alone", madeWith: { rule: REST9.secondNow.rule, settings: { stability: 1 }, readBack: null, same: null } }, "Knock or bet.", null) as string[];
+    expect(unread[0]).toContain("UNKNOWN whether the setting was used");
+    const firstTake = measuredReasons({ id: "A3.01", of: REST9.of, made: "one line alone", firstTakeShips: { rule: FIRST_SHIPS9.rule, heard: "A3.01: heard 'knock a bet'" } }, "Knock or bet.", null) as string[];
+    expect(firstTake).toHaveLength(1);
+    expect(firstTake[0]).toContain("its first take, shipped because its one remake was not kept");
+    expect(firstTake[0]).toContain("not marked failed and not silent");
+    expect(firstTake[0]).toContain("A3.01: heard 'knock a bet'");
+    expect(measuredReasons({ id: "A1.01", of: REST9.of, made: "one line alone" }, "Ante up.", null)).toEqual([]);
+  });
+});

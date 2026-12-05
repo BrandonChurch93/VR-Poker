@@ -1,7 +1,7 @@
 {
  "note": "Made by pipeline/sound/partslist.mjs --write. No call.",
  "total": 783,
- "own": 463,
+ "own": 488,
  "groups": {
   "sound": {
    "rows": 132,
@@ -13,7 +13,7 @@
   },
   "voice": {
    "rows": 645,
-   "own": 328
+   "own": 353
   },
   "mix": {
    "rows": 1,
@@ -3060,6 +3060,181 @@
    "files": [
     "public/audio/opus/voice/D2.12.ogg",
     "public/audio/mp3/voice/D2.12.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.29",
+   "files": [
+    "public/audio/opus/voice/D2.29.ogg",
+    "public/audio/mp3/voice/D2.29.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.30",
+   "files": [
+    "public/audio/opus/voice/D2.30.ogg",
+    "public/audio/mp3/voice/D2.30.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.31",
+   "files": [
+    "public/audio/opus/voice/D2.31.ogg",
+    "public/audio/mp3/voice/D2.31.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.32",
+   "files": [
+    "public/audio/opus/voice/D2.32.ogg",
+    "public/audio/mp3/voice/D2.32.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.33",
+   "files": [
+    "public/audio/opus/voice/D2.33.ogg",
+    "public/audio/mp3/voice/D2.33.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.34",
+   "files": [
+    "public/audio/opus/voice/D2.34.ogg",
+    "public/audio/mp3/voice/D2.34.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.35",
+   "files": [
+    "public/audio/opus/voice/D2.35.ogg",
+    "public/audio/mp3/voice/D2.35.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.36",
+   "files": [
+    "public/audio/opus/voice/D2.36.ogg",
+    "public/audio/mp3/voice/D2.36.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.37",
+   "files": [
+    "public/audio/opus/voice/D2.37.ogg",
+    "public/audio/mp3/voice/D2.37.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.38",
+   "files": [
+    "public/audio/opus/voice/D2.38.ogg",
+    "public/audio/mp3/voice/D2.38.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.39",
+   "files": [
+    "public/audio/opus/voice/D2.39.ogg",
+    "public/audio/mp3/voice/D2.39.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.40",
+   "files": [
+    "public/audio/opus/voice/D2.40.ogg",
+    "public/audio/mp3/voice/D2.40.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.57",
+   "files": [
+    "public/audio/opus/voice/D2.57.ogg",
+    "public/audio/mp3/voice/D2.57.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.58",
+   "files": [
+    "public/audio/opus/voice/D2.58.ogg",
+    "public/audio/mp3/voice/D2.58.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.59",
+   "files": [
+    "public/audio/opus/voice/D2.59.ogg",
+    "public/audio/mp3/voice/D2.59.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.60",
+   "files": [
+    "public/audio/opus/voice/D2.60.ogg",
+    "public/audio/mp3/voice/D2.60.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.61",
+   "files": [
+    "public/audio/opus/voice/D2.61.ogg",
+    "public/audio/mp3/voice/D2.61.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.62",
+   "files": [
+    "public/audio/opus/voice/D2.62.ogg",
+    "public/audio/mp3/voice/D2.62.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.63",
+   "files": [
+    "public/audio/opus/voice/D2.63.ogg",
+    "public/audio/mp3/voice/D2.63.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.64",
+   "files": [
+    "public/audio/opus/voice/D2.64.ogg",
+    "public/audio/mp3/voice/D2.64.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.65",
+   "files": [
+    "public/audio/opus/voice/D2.65.ogg",
+    "public/audio/mp3/voice/D2.65.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.66",
+   "files": [
+    "public/audio/opus/voice/D2.66.ogg",
+    "public/audio/mp3/voice/D2.66.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.67",
+   "files": [
+    "public/audio/opus/voice/D2.67.ogg",
+    "public/audio/mp3/voice/D2.67.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.68",
+   "files": [
+    "public/audio/opus/voice/D2.68.ogg",
+    "public/audio/mp3/voice/D2.68.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.69",
+   "files": [
+    "public/audio/opus/voice/D2.69.ogg",
+    "public/audio/mp3/voice/D2.69.mp3"
    ]
   },
   {

@@ -1,6 +1,6 @@
 {
-  "rows": 138,
-  "withFile": 258,
+  "rows": 153,
+  "withFile": 283,
   "list": [
     {
       "id": "A1.01",
@@ -1291,6 +1291,187 @@
       ],
       "reasons": [
         "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.244 s, the file sounds from 0.03 s, 0.214 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.30",
+      "speaker": "Sal",
+      "spoken": "You're making that up.",
+      "files": [
+        "public/audio/opus/voice/D2.30.ogg",
+        "public/audio/mp3/voice/D2.30.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"You're\" starts at 1.348 s, the file sounds from 0.03 s, 1.318 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.31",
+      "speaker": "Donnie",
+      "spoken": "I'm not! She could lift me over her head. She did it at dinner once.",
+      "files": [
+        "public/audio/opus/voice/D2.31.ogg",
+        "public/audio/mp3/voice/D2.31.mp3"
+      ],
+      "reasons": [
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"I'm\" (score 0.011, at 0.161 to 0.241 s): its own score for the word is under 0.1; its 15 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+      ]
+    },
+    {
+      "id": "D2.32",
+      "speaker": "Vince",
+      "spoken": "Why?",
+      "files": [
+        "public/audio/opus/voice/D2.32.ogg",
+        "public/audio/mp3/voice/D2.32.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Why?\" starts at 0.182 s, the file sounds from 0.03 s, 0.152 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.33",
+      "speaker": "Donnie",
+      "spoken": "I asked her to. It was our anniversary — two weeks.",
+      "files": [
+        "public/audio/opus/voice/D2.33.ogg",
+        "public/audio/mp3/voice/D2.33.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.34",
+      "speaker": "Sal",
+      "spoken": "So what happened?",
+      "files": [
+        "public/audio/opus/voice/D2.34.ogg",
+        "public/audio/mp3/voice/D2.34.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"So\" starts at 0.789 s, the file sounds from 0.03 s, 0.759 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.36",
+      "speaker": "Vince",
+      "spoken": "How'd she take it?",
+      "files": [
+        "public/audio/opus/voice/D2.36.ogg",
+        "public/audio/mp3/voice/D2.36.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"How'd she take it?\"; small.en heard \"And she'd take it.\"; medium.en heard \"Don't you think it?\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+      ]
+    },
+    {
+      "id": "D2.37",
+      "speaker": "Donnie",
+      "spoken": "Real well, real mature. ...I woke up in the parking lot.",
+      "files": [
+        "public/audio/opus/voice/D2.37.ogg",
+        "public/audio/mp3/voice/D2.37.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -22.4 LUFS with its loudest sample at -2.7 dB. To reach mix.voiceLufs (-19) it would be turned up 3.4 dB; mix.truePeakMaxDb (-1) lets it be turned up 1.7 dB. It plays 1.7 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.38",
+      "speaker": "Sal",
+      "spoken": "She threw you out?",
+      "files": [
+        "public/audio/opus/voice/D2.38.ogg",
+        "public/audio/mp3/voice/D2.38.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"She\" starts at 1.205 s, the file sounds from 0.03 s, 1.175 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.57",
+      "speaker": "Sal",
+      "spoken": "You know how I got this bar, new guy? Poker game, one hand.",
+      "files": [
+        "public/audio/opus/voice/D2.57.ogg",
+        "public/audio/mp3/voice/D2.57.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"You\" starts at 1.142 s, the file sounds from 0.03 s, 1.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.58",
+      "speaker": "Vince",
+      "spoken": "Here it comes.",
+      "files": [
+        "public/audio/opus/voice/D2.58.ogg",
+        "public/audio/mp3/voice/D2.58.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Here\" starts at 1.185 s, the file sounds from 0.02 s, 1.165 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.60",
+      "speaker": "Donnie",
+      "spoken": "I love this story.",
+      "files": [
+        "public/audio/opus/voice/D2.60.ogg",
+        "public/audio/mp3/voice/D2.60.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.221 s, the file sounds from 0.02 s, 0.201 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.64",
+      "speaker": "Sal",
+      "spoken": "I won it in spirit!",
+      "files": [
+        "public/audio/opus/voice/D2.64.ogg",
+        "public/audio/mp3/voice/D2.64.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"I won it in spirit!\"; small.en heard \"I WANT IT IN SPIRIT!\"; medium.en heard \"I WANT IT IN SPIRIT!\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+        "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.66",
+      "speaker": "Donnie",
+      "spoken": "Wait, Grandma owns the bar?",
+      "files": [
+        "public/audio/opus/voice/D2.66.ogg",
+        "public/audio/mp3/voice/D2.66.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Wait,\" starts at 0.523 s, the file sounds from 0.03 s, 0.493 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.67",
+      "speaker": "Sal",
+      "spoken": "Deal the cards!",
+      "files": [
+        "public/audio/opus/voice/D2.67.ogg",
+        "public/audio/mp3/voice/D2.67.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Deal the cards!\"; small.en heard \"DEAL THE CODDS!\"; medium.en heard \"Steal the cards!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+      ]
+    },
+    {
+      "id": "D2.69",
+      "speaker": "Sal",
+      "spoken": "Then I'm dealing the cards!",
+      "files": [
+        "public/audio/opus/voice/D2.69.ogg",
+        "public/audio/mp3/voice/D2.69.mp3"
+      ],
+      "reasons": [
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"I'm\" (score 0.047, at 0.263 to 0.384 s): its own score for the word is under 0.1; its 5 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
       ]
     },
     {
