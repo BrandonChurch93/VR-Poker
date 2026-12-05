@@ -19,6 +19,11 @@
 // both passes, as the renderer counts them), and the command EXITS 1 when an owner, or the whole frame, is over.
 // The limits inside a man's share (head, body, held cards, glass) are printed with "over" or "within" beside
 // them; they do not change the exit code by themselves. It is a bench command: no part of `npm test`.
+// The words' line (the lead's ruling B402, item 2): a frame with no caption up and the help shut measures nothing
+// of the page's words. `--help-open` presses the watch's help at the take's first tick (the script row
+// { tick: 1, presses: ["watch.help"] }, the page's own way), and the captions up and the help's state at the
+// frame drawn are written with the numbers. The words' line is counted so:
+//   node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough --preset night.first --frame 300 --help-open
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -35,17 +40,20 @@ const height = Number(a.flag("height", "720"));
 const preset = a.flag("preset", "hand.before-draw");
 const frame = Number(a.flag("frame", "33"));
 const top = Math.max(1, Math.round(Number(a.flag("top", "20"))));
+const helpOpen = process.argv.includes("--help-open");
 const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
 const fullCommit = () => git("rev-parse", "HEAD") + (git("status", "--porcelain").length > 0 ? "+changes" : "");
 const outDir = join(root, "out", "work", "whole_game_join1");
 mkdirSync(outDir, { recursive: true });
 const { page, close } = await openPage({ width, height, tier, seed: cfg.seed, query: { preset } });
 try {
-  const out = await page.evaluate(async ({ seed, PRESET, FRAME, VIEW }) => {
+  const out = await page.evaluate(async ({ seed, PRESET, FRAME, VIEW, HELP }) => {
     const v = window.vrPoker;
-    const t = await v.makeTake({ preset: PRESET, seed });
+    const t = await v.makeTake({ preset: PRESET, seed, ...(HELP ? { script: [{ tick: 1, presses: ["watch.help"] }] } : {}) });
     await v.loadTake(t.text);
     v.still(VIEW, FRAME);
+    const uiNow = v.state().ui;
+    const ui = { captionsUp: uiNow.captions.length, captions: uiNow.captions.map((c) => ({ speaker: c.speaker, placed: !!c.place })), helpOpen: !!uiNow.helpOpen };
     let scene = window.vrPokerWorld.lights.group;
     while (scene.parent) scene = scene.parent;
     const game = scene.getObjectByName("the game");
@@ -111,17 +119,18 @@ try {
     const noBend = count((s) => !s.bends);
     for (const s of shapes) s.o.layers.mask = s.mask;
     v.still(VIEW, FRAME);
-    return { whole, lines, sumOfLines: { draws: lines.reduce((n, l) => n + l.draws, 0), triangles: lines.reduce((n, l) => n + l.triangles, 0) }, withoutShapesThatBendLight: noBend, shapes: shapes.length, info: { samples: v.info().samples, renderer: v.info().renderer } };
-  }, { seed: cfg.seed, PRESET: preset, FRAME: frame, VIEW: "room.v1" });
+    return { whole, lines, sumOfLines: { draws: lines.reduce((n, l) => n + l.draws, 0), triangles: lines.reduce((n, l) => n + l.triangles, 0) }, withoutShapesThatBendLight: noBend, shapes: shapes.length, ui, info: { samples: v.info().samples, renderer: v.info().renderer } };
+  }, { seed: cfg.seed, PRESET: preset, FRAME: frame, VIEW: "room.v1", HELP: helpOpen });
   out.lines.sort((x, y) => y.draws - x.draws || y.triangles - x.triangles);
   const owners = {};
   for (const l of out.lines) { const o = (owners[l.owner] ??= { draws: 0, triangles: 0, inShadowPass: 0 }); o.draws += l.draws; o.triangles += l.triangles; o.inShadowPass += l.inShadowPass; }
   out.owners = Object.entries(owners).map(([owner, n]) => ({ owner, ...n })).sort((x, y) => y.draws - x.draws);
   out.theBendingPass = { draws: out.whole.draws - out.sumOfLines.draws, triangles: out.whole.triangles - out.sumOfLines.triangles };
-  const file = join(outDir, `drawlines_${tier}${preset === "hand.before-draw" && frame === 33 ? "" : `_${preset}_${frame}`}.json`);
+  const file = join(outDir, `drawlines_${tier}${preset === "hand.before-draw" && frame === 33 ? "" : `_${preset}_${frame}`}${helpOpen ? "_help" : ""}.json`);
   writeFileSync(file, JSON.stringify(out, null, 1) + "\n");
-  writeRecord(file, { commit: fullCommit(), what: "whole-game join: the draws of one frame from the seat, line by line", tier, format: { width, height }, seed: cfg.seed, view: "room.v1", preset, frame, samples: out.info.samples, renderer: out.info.renderer });
+  writeRecord(file, { commit: fullCommit(), what: "whole-game join: the draws of one frame from the seat, line by line", tier, format: { width, height }, seed: cfg.seed, view: "room.v1", preset, frame, helpPressedAtTick1: helpOpen, ui: out.ui, samples: out.info.samples, renderer: out.info.renderer });
   const pad = (s, n) => String(s).padEnd(n);
+  console.log(`at the frame drawn: ${out.ui.captionsUp} caption(s) up (${out.ui.captions.filter((c) => c.placed).length} placed), the help ${out.ui.helpOpen ? "open" : "shut"}.`);
   console.log(`${tier} ${width}x${height}, ${preset} frame ${frame}, one sample: the whole frame ${out.whole.draws} draws, ${out.whole.triangles} triangles; ${out.lines.length} lines of ${out.shapes} shapes sum to ${out.sumOfLines.draws} draws, ${out.sumOfLines.triangles} triangles; the rest (${out.theBendingPass.draws} draws, ${out.theBendingPass.triangles} triangles) is the whole frame's own (the pass for shapes that bend light: without them the frame is ${out.withoutShapesThatBendLight.draws} draws).`);
   console.log(`${pad("draws", 7)}${pad("main", 6)}${pad("shadow", 8)}${pad("tri", 9)}${pad("shapes", 8)}${pad("line", 62)}file`);
   for (const l of out.lines.slice(0, top)) console.log(`${pad(l.draws, 7)}${pad(l.inMainPass, 6)}${pad(l.inShadowPass, 8)}${pad(l.triangles, 9)}${pad(l.shapes, 8)}${pad(l.line, 62)}${l.file}`);
