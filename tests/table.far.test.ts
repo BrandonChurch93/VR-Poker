@@ -3,10 +3,11 @@
 //
 // What was MEASURED on the page (rough, 1280 by 720, hand.before-draw frame 33, join 4a1e7ed3): the table drew 19
 // times into the lamp's shadow picture. With what never moves in one caster (`table.caster`) and the cap, the
-// matchbook, the bottle opener and the cigar cutter casting nothing while they lie at rest: 8.
+// matchbook, the bottle opener and the cigar cutter casting nothing while they lie at rest: 8. With the peanut
+// bowls and the cigar box at rest out of it too (B1045 (1)): 6.
 //
 // This file builds the table from the real files with no page and counts the shapes that would be drawn into the
-// lamp's pass (shown, `castShadow`, once for each material of the shape): 8 or fewer as it stands, and more than
+// lamp's pass (shown, `castShadow`, once for each material of the shape): 6 or fewer as it stands, and more than
 // 8 with both asked off, so the first test fails without the change. The frame's own count (100 or fewer) can
 // only be read on a page: tests/table.far.browser.test.ts.
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -20,7 +21,7 @@ import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "..
 
 type Tier = "rough" | "film";
 const FRAME = { diagnostic: "none" } as FrameInfo;
-const REST_KINDS = ["cap", "matchbook", "bottle_opener", "cigar_cutter"];
+const REST_KINDS = ["cap", "matchbook", "bottle_opener", "cigar_cutter", "peanut_bowl", "cigar_box"];
 /** The speed, m/s, that slides each thing about 50 mm over the table by the world's own step (MEASURED in the test's own line). */
 const PUSH: Record<string, number> = { ashtray: 0.73, cap: 0.64 };
 
@@ -94,12 +95,12 @@ afterEach(() => {
 });
 
 describe("the table's lamp's pass on the rough tier (B886, B967)", () => {
-  it("as it stands: 8 draws or fewer, one of them the caster, and the four small kinds cast nothing at rest", async () => {
+  it("as it stands: 6 draws or fewer, one of them the caster, and the six kinds of B967 and B1045 cast nothing at rest", async () => {
     const t = await built("rough");
     dispose = t.dispose;
     const draws = lampDraws(t.root);
     console.log(`MEASURED rough, picture T at rest, no page: the lamp's pass of the table ${draws.length} draws: ${draws.join(", ")}; the caster ${casterTriangles(t.root)} triangles`);
-    expect(draws.length).toBeLessThanOrEqual(8);
+    expect(draws.length).toBeLessThanOrEqual(6);
     expect(draws).toContain("table.caster");
     for (const kind of REST_KINDS) expect(draws, `every ${kind} at rest`).not.toContain(`every ${kind}`);
     expect(draws, "the keys keep their shadow (B967, 2b)").toContain("every keys");
@@ -188,7 +189,7 @@ describe("the table's lamp's pass on the rough tier (B886, B967)", () => {
     }
   });
 
-  it("film: no caster is built and the four small kinds cast at rest", async () => {
+  it("film: no caster is built and the six kinds cast at rest", async () => {
     const t = await built("film");
     dispose = t.dispose;
     const draws = lampDraws(t.root);

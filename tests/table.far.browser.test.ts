@@ -1,6 +1,7 @@
 // The seated frame's draws on the rough tier (the lead's ruling B967 (5)(i), Dec 5, 2026): on hand.before-draw,
-// frame 33, the table draws 8 times or fewer into the lamp's shadow picture and the whole frame is 100 draws or
-// fewer. MEASURED on the join 4a1e7ed3 before the change: 19 and 106 (the budget is 100).
+// frame 33, the table draws 6 times or fewer into the lamp's shadow picture (8 before B1045 (1) took the peanut
+// bowls and the cigar box at rest out of it) and the whole frame is 100 draws or fewer. MEASURED on the join
+// 4a1e7ed3 before the change: 19 and 106 (the budget is 100).
 //
 // The counts are the renderer's own (vrPoker.stats().calls for one drawing), as
 // pipeline/look/bench/table_pack/far_count.mjs takes them: the frame is the drawing with every shape of the game
@@ -69,11 +70,11 @@ const counted = async (query: Record<string, string> = {}): Promise<Counted> => 
 };
 
 describe("the seated frame on the rough tier: the table's lamp's pass and the frame's draws (B967)", () => {
-  it("as it stands: the table's lamp's pass is 8 draws or fewer and the frame 100 or fewer", async () => {
+  it("as it stands: the table's lamp's pass is 6 draws or fewer and the frame 100 or fewer", async () => {
     const r = await counted();
     console.log(`MEASURED rough, ${TAKE} frame ${FRAME}, room.v1, 320 by 180: the frame ${r.frame} draws; the table ${r.tableMain} in the main pass and ${r.tableLamp} in the lamp's pass`);
     expect(r.caster).toBe(true);
-    expect(r.tableLamp).toBeLessThanOrEqual(8);
+    expect(r.tableLamp).toBeLessThanOrEqual(6);
     expect(r.frame).toBeLessThanOrEqual(100);
   }, 180000);
 
