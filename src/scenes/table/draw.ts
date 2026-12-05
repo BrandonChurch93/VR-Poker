@@ -82,6 +82,7 @@ const cloneGroupZeroAlloc = (src: THREE.Group): THREE.Group => {
     out.quaternion.copy(node.quaternion);
     out.scale.copy(node.scale);
     out.castShadow = node.castShadow;
+    if (node.customDepthMaterial) out.customDepthMaterial = node.customDepthMaterial;
     out.receiveShadow = node.receiveShadow;
     out.renderOrder = node.renderOrder;
     out.frustumCulled = node.frustumCulled;
@@ -264,6 +265,35 @@ const PROP_GLB_NAME: Readonly<Record<string, string>> = {
 
 const CLEAR_GLASS_KINDS = new Set(["glass", "whiskey_bottle", "ashtray"]);
 
+/**
+ * TUNING (the lead's B442, 4, Dec 4, 2026): how much of the lamp's light a clear thing stops on its way to the
+ * felt, on the film tier. A glass, the bottle and the ashtray's glass throw a thin shadow, not a solid one: this
+ * share of the points of the lamp's shadow picture is written, in a fixed pattern of 4 by 4 points, and the
+ * lamp's own softening spreads it. One number for a kind; no number is a look judged yet. The rough tier draws
+ * none of it: each would be one more draw in the lamp's shadow pass, and the table's share there is spent.
+ */
+export const THIN_SHADOW_COVER: Readonly<Record<string, number>> = { glass: 0.375, whiskey_bottle: 0.5, ashtray: 0.375 };
+
+/** The share for a kind on a tier: none on the rough tier, none for a kind that is not clear glass. */
+export const thinShadowCover = (kindName: string, tier: Stage["tier"]): number | undefined => (tier === "film" ? THIN_SHADOW_COVER[kindName] : undefined);
+
+/** The depth material of a thin shadow: three.js's own, less the points the pattern leaves out. */
+export const thinShadowMaterial = (cover: number): THREE.MeshDepthMaterial => {
+  const m = new THREE.MeshDepthMaterial();
+  m.name = `thin shadow ${cover}`;
+  m.userData.cover = cover;
+  m.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace("void main() {", "float thinBayer2( vec2 a ) { a = floor( a ); return fract( a.x / 2.0 + a.y * a.y * 0.75 ); }\nvoid main() {")
+      .replace(
+        "#include <clipping_planes_fragment>",
+        `#include <clipping_planes_fragment>\n\tif ( thinBayer2( 0.5 * gl_FragCoord.xy ) * 0.25 + thinBayer2( gl_FragCoord.xy ) >= ${cover.toFixed(4)} ) discard;`,
+      );
+  };
+  m.customProgramCacheKey = () => `table.thin-shadow.${cover.toFixed(4)}`;
+  return m;
+};
+
 interface LoadedGlbProp {
   geometry?: THREE.BufferGeometry;
   material?: THREE.Material | THREE.Material[];
@@ -392,6 +422,13 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
               ? configured.some((m) => m.transparent)
               : configured.transparent;
             c.castShadow = !isTransparent;
+            // The ashtray's glass throws a thin shadow on the film tier (B442, 4); what lies in it casts as before.
+            const cover = isTransparent ? thinShadowCover(kindName, tier) : undefined;
+            if (cover !== undefined) {
+              c.castShadow = true;
+              c.customDepthMaterial = thinShadowMaterial(cover);
+              trackKeptMat(c.customDepthMaterial);
+            }
             c.receiveShadow = true;
             if (isTransparent) c.renderOrder = 2;
           }
@@ -678,7 +715,11 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           m.mesh.receiveShadow = true;
         } else if (CLEAR_GLASS_KINDS.has(kindName)) {
           m.mesh.renderOrder = 2;
-          m.mesh.castShadow = false;
+          // A glass and the bottle throw a thin shadow on the felt on the film tier (B442, 4): one more draw each
+          // in the lamp's shadow pass there. On the rough tier they cast none.
+          const cover = thinShadowCover(kindName, stage.tier);
+          m.mesh.castShadow = cover !== undefined;
+          if (cover !== undefined) m.mesh.customDepthMaterial = trackMaterial(thinShadowMaterial(cover));
           m.mesh.receiveShadow = true;
         } else {
           m.mesh.castShadow = true;
