@@ -21,6 +21,10 @@
 //             of the shop on those ticks (the orders not yet served, the card's dollars, what is bought) are written
 //   <name>.json  the ticks, the order named, the head's turn on each frame and how far the thing was from straight
 //             ahead, the things standing before and after
+//   --plates 418,1830,2100 [--again 500]  (the lead's B907, 3 and B930, 3) instead of all the above: the head
+//             never turns, so the ninth order waits to the guard's limit. For each number, <name>_c<number>: the
+//             house card at 3x on that many ticks after the ninth's press, with the take's own row of the shop on
+//             that tick (orders, serve, full). --again presses the ninth thing once more that many ticks after.
 // A drawn frame is 2 ticks. Nothing is said of how a picture looks.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -46,6 +50,8 @@ const BACK = Number(a.flag("back", "300"));
 const YAW = Number(a.flag("yaw", "170"));
 const PITCH = Number(a.flag("pitch", "-35"));
 const JPEG = a.has("jpeg");
+const PLATES = a.flag("plates", "").split(",").map((n) => Number(n)).filter((n) => Number.isFinite(n) && n > 0);
+const AGAIN = Number(a.flag("again", "0"));
 const STEP = 8;
 const format = tier === "film" ? { width: 2720, height: 1530 } : { width: 1280, height: 720 };
 const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
@@ -62,14 +68,15 @@ const buyNinth = START + (things.length - 1) * GAP;
 const turnAt = buyNinth + LOOK + Math.round((cfg.shop.reachUnderSeconds + 0.5) * cfg.clock.tickHz);
 const turnTicks = Math.ceil(Math.abs(YAW) / STEP);
 const backAt = turnAt + turnTicks + AWAY;
-const lastTick = backAt + turnTicks + BACK;
+const lastTick = PLATES.length > 0 ? buyNinth + Math.max(...PLATES) + 8 : backAt + turnTicks + BACK;
 const yawOn = (tick) => Math.sign(YAW) * (tick < turnAt ? 0 : tick < backAt ? Math.min(Math.abs(YAW), (tick - turnAt + 1) * STEP) : Math.max(0, Math.abs(YAW) - (tick - backAt + 1) * STEP));
 const script = [
   ...things.slice(1).map((t, i) => ({ tick: START + i * GAP, presses: [`shop.buy:${t}`] })),
   { tick: buyNinth, presses: [`shop.buy:${NINTH}`] },
 ];
+if (PLATES.length > 0 && AGAIN > 0) script.push({ tick: buyNinth + AGAIN, presses: [`shop.buy:${NINTH}`] });
 script.push({ tick: 0, head: headAt(0) });
-for (let t = turnAt; t <= backAt + turnTicks; t++) script.push({ tick: t, head: headAt(yawOn(t)) });
+if (PLATES.length === 0) for (let t = turnAt; t <= backAt + turnTicks; t++) script.push({ tick: t, head: headAt(yawOn(t)) });
 script.sort((x, y) => x.tick - y.tick);
 const preset = `shop.${things[0]}`;
 
@@ -93,9 +100,58 @@ try {
       last = now;
     }
     const most = Math.max(...take.slices.things.map(([, part]) => standing(part.list).length));
-    const shopRows = (take.slices.shop ?? []).map(([at, part]) => ({ tick: at, orders: part?.orders ?? null, cardDollars: part?.card?.dollars ?? null, bought: (part?.bought ?? []).map((b) => `${b.uid}:${b.item ?? b.itemId ?? ""}`), serve: part?.serve ? { uid: part.serve.uid ?? null, phase: part.serve.phase ?? null } : null }));
+    const shopRows = (take.slices.shop ?? []).map(([at, part]) => ({ tick: at, orders: part?.orders ?? null, full: part?.full ?? null, cardDollars: part?.card?.dollars ?? null, bought: (part?.bought ?? []).map((b) => `${b.uid}:${b.item ?? b.itemId ?? ""}`), serve: part?.serve ? { uid: part.serve.uid ?? null, phase: part.serve.phase ?? null } : null }));
     return { sha256: t.sha256, ticksPerFrame: info.tickHz / info.captureFps, went, before, most, end: last, rowsOfThings: take.slices.things.length, shopRows };
   }, { preset, seed: cfg.seed, script, ticks: lastTick + 4 });
+  if (PLATES.length > 0) {
+    // The plates alone: the card at 3x on each asked tick, the head still.
+    const per = made.ticksPerFrame;
+    const ext = JPEG ? "jpg" : "png";
+    const frameOf = (n) => Math.floor((buyNinth + n) / per);
+    await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: frameOf(PLATES[0]) });
+    const cardAt = await page.evaluate((cardName) => {
+      let scene = window.vrPokerWorld.lights.group;
+      while (scene.parent) scene = scene.parent;
+      const shop = scene.getObjectByName("shop.scene");
+      const c = shop ? shop.getObjectByName(cardName) : null;
+      if (!c) return null;
+      c.updateWorldMatrix(true, false);
+      c.geometry.computeBoundingBox();
+      const b = c.geometry.boundingBox;
+      const e = c.matrixWorld.elements;
+      const cx = (b.min.x + b.max.x) / 2, cy = (b.min.y + b.max.y) / 2, cz = (b.min.z + b.max.z) / 2;
+      return { at: [e[0] * cx + e[4] * cy + e[8] * cz + e[12], e[1] * cx + e[5] * cy + e[9] * cz + e[13], e[2] * cx + e[6] * cy + e[10] * cz + e[14]] };
+    }, "shop.house-card.lit");
+    if (!cardAt) { console.error("capstrip.mjs: no shop.house-card.lit under shop.scene"); process.exit(1); }
+    const fov3 = (2 * Math.atan(Math.tan((70 * Math.PI) / 360) / 3) * 180) / Math.PI;
+    const shopOn = (tick) => { let row = null; for (const r of made.shopRows) if (r.tick <= tick) row = r; return row; };
+    const camera = { place: EYE, aim: cardAt.at, fov: fov3 };
+    const said = `${script.length} rows: buys ${things.slice(1).join(", ")} every ${GAP} ticks from ${START}, ${NINTH} at ${buyNinth}${AGAIN > 0 ? ` and again at ${buyNinth + AGAIN}` : ""}, the head ${PITCH} degrees down and still`;
+    const pictures = [];
+    for (const n of PLATES) {
+      const frame = frameOf(n);
+      await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), camera);
+      const url = await page.evaluate(({ frame, jpeg }) => {
+        const png = window.vrPoker.still("room.v1", frame);
+        return jpeg ? document.querySelector("canvas").toDataURL("image/jpeg", 0.9) : png;
+      }, { frame, jpeg: JPEG });
+      await page.evaluate(() => window.vrPoker.setCamera(null));
+      const name = `${NAME}_c${n}.${ext}`;
+      const file = join(outDir, name);
+      writeFileSync(file, JPEG ? Buffer.from(url.split(",")[1], "base64") : pngOf(url));
+      const row = { file: name, frame, tick: frame * per, ticksAfterTheNinthsPress: frame * per - buyNinth, shop: shopOn(frame * per), view: "free camera", camera };
+      pictures.push(row);
+      writeRecord(file, { commit: fullCommit(), what: "the house card at 3x, from the seat", tier, format, seed: cfg.seed, preset, takeSha256: made.sha256, script: said, ...row });
+    }
+    const out = { commit: fullCommit(), what: "the house card at 3x, from the seat", tier, preset, seed: cfg.seed, takeSha256: made.sha256, bought: [...things, NINTH], ninthBoughtAtTick: buyNinth, againAtTick: AGAIN > 0 ? buyNinth + AGAIN : null, lastTick, mostStandingOnAnyTick: made.most, ticksPerFrame: per, times: 3, fovDegrees: fov3, pictures };
+    const json = join(outDir, `${NAME}.json`);
+    writeFileSync(json, `${JSON.stringify(out, null, 1)}\n`);
+    writeRecord(json, { commit: out.commit, what: out.what, tier, preset, takeSha256: made.sha256 });
+    for (const p of pictures) console.log(`${p.file}: tick ${p.tick} (${p.ticksAfterTheNinthsPress} after the ninth's press), the take's shop row ${JSON.stringify(p.shop)}`);
+    console.log(`commit ${out.commit}`);
+    await close();
+    process.exit(0);
+  }
   if (!made.went) { console.error(`capstrip.mjs: no bought thing went in ${lastTick} ticks (most standing ${made.most})`); process.exit(1); }
   const per = made.ticksPerFrame;
   const goneTick = made.went.tick;
