@@ -604,3 +604,79 @@ Named by builders after this tree was made, not taken: the words' `3b49f911` and
 - Failed, each a whole-night simulation that ran past its own limit while every other file of the list ran beside it: `tests/table.dealjoin.test.ts` "no man's look at his cards ends after the round opens ... (B161)" 713.4 s (limit 300 s; 90.5 s in the fourth round's whole test); "simulates 21+ live hands across 3 nights ..." 300.4 s (38.2 s before); "achieves bit-exact determinism across two independent 3-night, 21+ hand runs ..." 649.2 s (77.2 s before); "drives createEngine/makeSystems through 3 consecutive hands via mouseHands ..." 65.3 s.
 - Cause UNKNOWN until each is timed alone on `f75ff834` and on `cf6bd1b1`: the load of this one run, or a night's tick made slower by a merge of this round. No limit is changed. The whole test is not started on this tree until this is known.
 - B441 (the parts register, one writer): read. The room's 17 rows and the code's 6 are being listed from the join's tree; nothing is written to `parts/PARTS.json` before the lead has the list.
+
+### The fifth round is held: the words' `ui` step (9:58 PM MT)
+
+- Correction of the entry above: it was written at 9:50 PM MT, not 9:55 PM.
+- The targeted run was stopped by me after 21 minutes with 4 of its files ended (3 workers at 100% each, load 3.2 on 4 cores): `tests/hands.gestures.test.ts` 10 of 10; `tests/table.dealjoin.test.ts` 1 failed of 5 (713.4 s); `tests/shop.economy-stress.test.ts` 2 failed of 4 (300.4 s, 649.2 s); `tests/hands.playthrough.test.ts` 1 failed of 5 (65.3 s; 15.3 s in the fourth round's whole test).
+- `tests/table.dealjoin.test.ts` alone on `950a12a1` (scratch worktree): 5 of 5 passed, the B161 test 86.3 s, 105.8 s in all.
+- MEASURED by a private probe (`out/work/wgj_tools/ticktime2.test.ts`, copied untracked into `tests/` to run and taken out again; each system's `step` wrapped with `performance.now()`; `startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true })`):
+
+| tree | ticks | whole, us a tick | `ui`, us a tick | `ui` on the 11,696 ticks with one line speaking |
+|---|---|---|---|---|
+| `950a12a1` (words at `1b8f9ae1`) | 20,000 | 339.2 | 110.5 | 187.9 |
+| `f75ff834` (words at `0188e2e9`) | 20,000 | 2,636.4 | 2,380.2 | 4,068.3 |
+
+- Every other system on `f75ff834` against `950a12a1`, us a tick: things 75.7 (67.8), shop 54.0, moves 44.5, hands 15.7, sal 13.4, game 11.3.
+- The words' commits, each alone on its own branch (12 systems, no shop), 6,000 ticks, `ui` us a tick: `1b8f9ae1` 124.9; `bd099bad` 238.8; `db3991fc` 236.5; `5625f31e` 235.9; `e8839384` 547.5; `c67d2f2d` 534.1; `138147c0` 1,097.3; `b287e4b2` 1,028.0; `0188e2e9` 943.9. (The dealjoin test was running beside these on two of the four cores.)
+- Sort (b), the words unit's own code: not mended by me. Sent to the lead and to `page_perf_join50` at 9:58 PM MT. No whole test on `f75ff834`.
+
+### The parts register (B441), before any row is written
+
+**1. Can a hand edit keep `npm run parts:made` passing? MEASURED: yes, with no change to `parts/make-parts.mjs`.**
+
+- `parts/make-parts.mjs --check` makes the file's text again from the rows already there (each kept as it is) and from `counts` counted fresh, and fails if one byte differs. So an edit of a row alone fails it on `counts` and on the row's own form (one row a line, `JSON.stringify`).
+- The way that passes: edit the rows (state, files, one more history entry), then run `node parts/make-parts.mjs` with no flag: it adds no row (0 to add), keeps `made`, writes every row in its own form and counts again. It rehashes nothing without `--rehash`, and `--rehash` only touches rows still `stand-in`.
+- Trial in the scratch worktree on `950a12a1`, thrown away after: `code.how-sal-plays` set to `built` with `src/game/men.ts`; the tool then printed `By state: {"stand-in":1835,"built":1}`; `node parts/make-parts.mjs --check`: "up to date: 1836 parts, 1835 of them stand-ins", exit 0; `node tools/parts.mjs --unit code`: "1 of 6 parts pass; 5 in state stand-in". The diff: the one row's line and two lines of `counts.byState`.
+- `tools/parts.mjs` also wants every named file to exist, and for a unit (`--unit`) pictures drawn with `--diagnostic standins` given as `--standins`; without them the unit's line reads NOT MEASURED and the unit does not pass.
+
+**2. The code's six rows, read on `f75ff834`.** No flag call with a `code.` id is under `src/` (MEASURED: search). Proposed `by`: the lead names it (no running owner); `commit`: the join's commit the files were read on.
+
+| id | files that make it | still a stand-in in truth? |
+|---|---|---|
+| `code.rules-of-the-game` | `src/game/cards.ts`, `events.ts`, `game.ts`, `night.ts`, `numbers.ts`, `referee.ts`, `system.ts`, `transcript.ts`, `gaps.ts`, `player.ts` | The rules: no. READ in `src/game/gaps.ts`, its own heading: `paceSeconds` and `madeUpPlayer` are "the rules builder's stand-ins (Dec 1, 2026), to be replaced by the real lengths of the men's actions once those exist, or moved into the config by the lead"; "None of them is a rule of the poker". `player.ts` is the made-up player of a night on paper. Proposed: `built`, the note naming `gaps.ts`. |
+| `code.how-sal-plays` | `src/game/men.ts` | no. One file holds all three men (numbers in the config, key `game.men`). Proposed: `built`. |
+| `code.how-vince-plays` | `src/game/men.ts` | no. Proposed: `built`. |
+| `code.how-donnie-plays` | `src/game/men.ts` | no. Proposed: `built`. |
+| `code.talk-engine` | `src/talk/adapter.ts`, `bench.ts`, `captions.ts`, `check.ts`, `conditions.ts`, `data.ts`, `engine.ts`, `facts.ts`, `hook.ts`, `ids.ts`, `index.ts`, `list.ts`, `paper-night.ts`, `repeats.ts`, `system.ts`, `triggers.ts`, `tuning.ts`, `write-list.ts`, `write-repeats.ts`, `starting-rules.json`, `repeats-before-m8.json`, `repeats-first-reading.json` | no word of a stand-in found in the folder. Proposed: `built`. (`src/talk/captions.ts` was last changed by the words' `138147c0`.) |
+| `code.engine-and-frame-interface` | `src/core/address.ts`, `config.ts`, `contexthold.ts`, `engine.ts`, `headset.ts`, `headsetgrade.ts`, `inputs.ts`, `instances.ts`, `parts.ts`, `random.ts`, `sampler.ts`, `storage.ts`, `systems.ts`, `tick.ts`, `validate.ts`, `world.ts`, `required-keys.json`; `src/capture/api.ts`, `emulated.ts`, `gamescene.ts`, `headset.ts`, `meninfo.ts`, `pagewords.ts`, `presets.ts`, `reviewhand.ts`, `take.ts`, `tierscenes.ts`, `views.ts`, `wordtimes.ts`, `worldtake.ts`; `src/main.ts` | In part, READ: (a) two of the kit's modes answer with a stub: `stubModeNames = ["probe", "face"]` (`src/capture/api.ts:35`; `face` is real only in a build with the face viewer, `src/main.ts:58-60`); (b) `src/core/standins/moves.ts` and `src/core/standins/layout.ts` are still in the tree and read (`src/core/systems.ts:16`); (c) the `FOR NOW` keys A, B, D, S, Y, 1 to 5 beside the hands (`src/main.ts:83-84`). Proposed: stays `stand-in` until the lead rules on (a) to (c). |
+
+- Two flag calls with the HANDS' ids sit in these code files, where the hands' builder cannot take them out of its own source: `src/core/standins/moves.ts:37` `standIn("hands.move-reading")` (the made-up player by name, a night with nobody playing) and `src/capture/gamescene.ts:68` `stage.standIn("hands.scripted-hands", ball)` (a ball at each tracked wrist, "until its system is in the list"). While they stand, those two rows of the hands cannot pass.
+- STATED by `kit/notes/phase7_readiness_audit.md` (on `main` at `f63f61ac`): the first five "READY", the sixth "PARTIAL".
+
+**3. The room's seventeen rows, read on `f75ff834`.** Every one is flagged twice: `src/scenes/room/shapes.ts:553-568` and `:570` (the drawing in use) and `src/scenes/room/build.ts:212-227` and `:229` (the blockout's boxes, drawn only if the shapes' file cannot be read, `index.ts`). Not removed by me. Shared by every row below: `src/scenes/room/shapes.ts`, `layout.ts`, `index.ts`, `public/models/room/room.rough.glb` (1,064,560 bytes), `room.film.glb` (6,954,036 bytes), made by `pipeline/blender/room/build_room.py` from `pipeline/blender/room/room.layout.json`.
+
+| id | its own files beside the shared ones | still a stand-in in truth? (READ in the code; no look is judged) |
+|---|---|---|
+| `room.walls` | `src/scenes/room/surfaces.ts` (`wallsMaterial`) | made shape, its own material, light map. Flag only. |
+| `room.floor` | `surfaces.ts` (`floorMaterial`) | the same. |
+| `room.door` | `surfaces.ts` (`doorFrameMaterial`) | the same. |
+| `room.beads` | `surfaces.ts` (`buildBeadStrandGeometry`, `buildBeadsRailGeometry`, their materials), `src/scenes/room/room.ts` (the sway) | shapes made in code, live lit. Flag only. |
+| `room.fan` | `src/scenes/room/fan.ts`, `room.ts` (the turn) | made in code (rod, rotor, tassel), live lit. Flag only. |
+| `room.lamp` | `src/scenes/room/lamp.ts`, `room.ts` (the swing, the level) | shade and inside made in code, the chain links from the model. Flag only. |
+| `room.lamp-chain` | `surfaces.ts` (`buildPullCordGeometry`, `pullCordMaterial`), `room.ts` (the pull) | made in code. Flag only. |
+| `room.shelf` | `surfaces.ts` (`reshapeShelfGeometry`, `shelfMaterial`) | model's shape reshaped, own material. Flag only. |
+| `room.crates` | `surfaces.ts` (`reshapeCratesGeometry`, `cratesMaterial`) | the same. |
+| `room.kegs` | `surfaces.ts` (`kegsMaterial`) | made shape, own material. Flag only. |
+| `room.radio` | `surfaces.ts` (`radioMaterial`), `room.ts` (the radio's state) | the same. |
+| `room.phone` | `surfaces.ts` (`buildPhoneGeometry`, `buildPhoneCradleGeometry`, their materials) | the same. |
+| `room.calendar` | `surfaces.ts` (`calendarMaterial`) | the same. |
+| `room.dartboard` | `src/scenes/room/dartboard.ts` | the same. |
+| `room.neon-sign` | `surfaces.ts` (`buildNeonTubeGeometry`, `neonTubeMaterial`, `neonBackingMaterial`), `room.ts` (the stutter) | the same. |
+| `room.light-bake` | `public/models/room/room.rough.light.png` (1,884,085 bytes), `room.rough.light.json`, `room.film.light.png` (1,986,266 bytes), `room.film.light.json`; `pipeline/blender/room/bake_light.py`, `mix_light.py` (the light builder's, Rule 9) | The map of three groups is made and read (`loadLight`). The flag `standIn("room.light-bake")` at `shapes.ts:570` is called whether or not the map was read; the plain stand-in light is drawn only when the map is missing. The row's files are the light builder's: who signs `by` is the lead's call. |
+| `room.smoke-in-the-room` | `src/world/smoke.ts`, the smoke's numbers in `config/look.json` | YES, by the code's own word (`shapes.ts:548-549`): "Still flagged as a stand-in: nothing disturbs it yet and it does not thicken over the night." Also the ten smoke numbers changed by Sal's branch are not ruled yet (Rule 9). Proposed: stays `stand-in`. |
+
+- So, of 17: 15 are shapes made in Blender or in code with their own materials whose only stand-in mark READ is the flag call; the light bake is made but its files have another owner; the smoke is a stand-in by its own code. UNKNOWN to me for all 17: whether each passes its own checks of `kit/03-METHOD.md` ("no part is built until its own checks pass", `shapes.ts:3`); no owner has run them. The room's tests are 18 files, `tests/room.*.test.ts`.
+- Nothing is written to `parts/PARTS.json` for the room or the code until the lead answers.
+
+**4. Sound, a count only (no row written).** MEASURED on `f75ff834` from `parts/PARTS.json`, `public/audio/manifest.json` and the files under `public/audio/opus` and `public/audio/mp3` (a row "has its file" when the manifest holds its id and every piece is on disk in both sets):
+
+| group | rows | with their file | without |
+|---|---|---|---|
+| sound | 132 | 130 | 2: `tape.load`, `rocket.launch` (both of the group `shop`; the manifest's `notShipped` says their takes did not pass the machine checks) |
+| music | 5 | 5 | 0 |
+| voice | 645 | 72 (Sal 30 of 289, Vince 19 of 170, Donnie 23 of 186) | 573 |
+| mix | 1 | no hosted file belongs to it: it is code (`tools/mix.mjs`, `src/sound/`) | |
+
+- Hosted files: 303 in `sfx`, 5 in `music`, 152 in `voice` (76 sound files and 76 `.json`) in each of the two sets. The manifest has 76 `line` items; 4 of them are not voice rows of the register (`D1.r01`, `D1.r03`, `D2.r01`, `D2.r04`).
+- `src/sound/PLAYED.md` (made by the tool, not edited): of the 88 rows that are not of the group `shop`, 19 are played today by a line of the code and 69 are planned (nothing plays them today). So a file on disk is not a sound that plays: of the 130 with a file, 44 are the shop's (42 with a file) and 88 are the game's own, 19 of them played.
