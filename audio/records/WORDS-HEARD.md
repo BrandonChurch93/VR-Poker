@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 362 cut files heard; 343 pass (17 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
+Counts: 363 cut files heard; 344 pass (17 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -56,7 +56,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (343)
+## Passed (344)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -244,6 +244,7 @@ None.
 | `A1.10` | rest9 | One stack past the line, new guy. | One stack past the line, new guy. | not needed | passed |
 | `A1.11` | rest9 | We're all waiting on your ten, new guy. | We're all waiting on your 10, new guy. | not needed | passed |
 | `A2.07` | rest9 | Fresh hand, fresh chance to lose to me. | Fresh hand, fresh chance to lose to me! | not needed | passed |
+| `A3.01` | rest9 | On you, new guy. Knock or bet. | On you, new guy. Knock or bet. | not needed | passed |
 | `A3.02` | rest9 | Your move, new guy. | Your move, new guy. | not needed | passed |
 | `A3.10` | rest9 | Twenty to you. | 20 to you. | not needed | passed |
 | `A3.16` | rest9 | Forty to you. | 40 to you. | not needed | passed |

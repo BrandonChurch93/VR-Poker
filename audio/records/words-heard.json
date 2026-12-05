@@ -47454,6 +47454,106 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 7:59 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.r02.wav"
+  },
+  "e4577903c3ca8879346a9fc48344beff6b5a231a108e20912f34bdc532db23dc:small.en": {
+   "text": "On you, new guy. Knock or bet.",
+   "words": [
+    {
+     "w": "On",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.6
+    },
+    {
+     "w": "you,",
+     "start": 0.26,
+     "end": 0.48,
+     "p": 0.939
+    },
+    {
+     "w": "new",
+     "start": 0.64,
+     "end": 0.68,
+     "p": 0.97
+    },
+    {
+     "w": "guy.",
+     "start": 0.68,
+     "end": 0.94,
+     "p": 0.995
+    },
+    {
+     "w": "Knock",
+     "start": 1.6,
+     "end": 1.66,
+     "p": 0.971
+    },
+    {
+     "w": "or",
+     "start": 1.66,
+     "end": 2.02,
+     "p": 0.942
+    },
+    {
+     "w": "bet.",
+     "start": 2.02,
+     "end": 2.3,
+     "p": 0.853
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:09 AM MT",
+   "file": "audio/voice/source/A3.01.take1.remake.wav"
+  },
+  "1db379dd9c6417b6c64a0b127f97ce9a7954a5b18b1ee2cdfc3434bca390bc01:small.en": {
+   "text": "On you, new guy. Knock or bet.",
+   "words": [
+    {
+     "w": "On",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.552
+    },
+    {
+     "w": "you,",
+     "start": 0.22,
+     "end": 0.44,
+     "p": 0.937
+    },
+    {
+     "w": "new",
+     "start": 0.58,
+     "end": 0.62,
+     "p": 0.967
+    },
+    {
+     "w": "guy.",
+     "start": 0.62,
+     "end": 0.9,
+     "p": 0.995
+    },
+    {
+     "w": "Knock",
+     "start": 1.54,
+     "end": 1.6,
+     "p": 0.967
+    },
+    {
+     "w": "or",
+     "start": 1.6,
+     "end": 1.98,
+     "p": 0.954
+    },
+    {
+     "w": "bet.",
+     "start": 1.98,
+     "end": 2.26,
+     "p": 0.886
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:09 AM MT",
+   "file": "out/work/sound/rest-cuts/A3.01.take1.remake/A3.01.wav"
   }
  },
  "rows": {
@@ -65611,6 +65711,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:59 AM MT"
+  },
+  "A3.01": {
+   "id": "A3.01",
+   "piece": "rest9",
+   "take": "A3.01.take1.remake",
+   "kind": "line",
+   "alone": true,
+   "spoken": "On you, new guy. Knock or bet.",
+   "cut": {
+    "file": "audio/voice/source/A3.01.take1.remake.wav",
+    "start": 0.05,
+    "end": 2.56
+   },
+   "sha256": "1db379dd9c6417b6",
+   "first": {
+    "model": "small.en",
+    "heard": "On you, new guy. Knock or bet.",
+    "pass": true,
+    "want": [
+     "on",
+     "you",
+     "new",
+     "guy",
+     "knock",
+     "or",
+     "bet"
+    ],
+    "got": [
+     "on",
+     "you",
+     "new",
+     "guy",
+     "knock",
+     "or",
+     "bet"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:09 AM MT"
   }
  }
 }
