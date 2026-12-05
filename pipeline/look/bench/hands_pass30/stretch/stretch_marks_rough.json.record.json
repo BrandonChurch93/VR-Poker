@@ -1,7 +1,7 @@
 {
- "made": "Dec 5, 2026, 2:52 PM MT",
+ "made": "Dec 5, 2026, 3:42 PM MT",
  "agent": "hands_unit_twentyfive",
- "commit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
- "what": "the 20 most stretched edges of each grip on the rough files, their pixels on the frames and which of 11 places along each the eye reaches",
- "command": "npx tsx pipeline/look/bench/hands_tools/stretch_marks.mts --raw out/work/stretch --tier rough"
+ "commit": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+ "what": "the 20 most stretched edges of each grip on the rough files (the drawn hand only; the shadow pass's hand is not counted), their pixels on the frames and which of 11 places along each the eye reaches",
+ "command": "npx tsx pipeline/look/bench/hands_tools/run_views.ts --out out/work/stretch2 --tier rough --only stretch; npx tsx pipeline/look/bench/hands_tools/stretch_marks.mts --raw out/work/stretch2 --tier rough"
 }

@@ -1,0 +1,172 @@
+{
+ "made": "Dec 5, 2026, 3:42 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+ "what": "a chip pinched, the rough hand alone from the player's eyes at 3x, the knuckles' part cut out of the frame's own pixels and shown larger; for each hand three cells: plain; the 60 edges the grip makes longest in red with the edges that lie on the hand's outline in blue; the rough hand's outline in blue with the film hand's outline in the same pose in green. JPEG at quality 90; no number is read from this file's pixels.",
+ "command": "run_views.ts --out out/work/stretch2 --tier rough --only stretch; stretch_dump.mts --dir public/models/hands --tier rough --raw out/work/stretch2 --dump <d> --top 60; stretch_dump.mts --dir public/models/hands --tier film --raw out/work/stretch --dump <d> --top 60; knuckle_sheet.py --raw out/work/stretch2 --dumps <d> --film-dumps <d>",
+ "note": "the film hand's pose for the green outline is read from the record of the film frame of 9cc4fcfd (the same pose; this commit's film frames were still rendering); the film file itself is this commit's",
+ "numbers": {
+  "left": {
+   "frame": "stretch_chip_left_rough.png",
+   "frameCommit": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+   "columns": [
+    1038,
+    1665
+   ],
+   "roughClay": {
+    "edges": 11539,
+    "inTheFileMm": {
+     "median": 3.55,
+     "p95": 9.01,
+     "most": 23.5,
+     "over10": 370
+    }
+   },
+   "filmClay": {
+    "edges": 204554,
+    "inTheFileMm": {
+     "median": 0.92,
+     "p95": 1.34,
+     "most": 7.34,
+     "over10": 0
+    }
+   },
+   "the60Longest": {
+    "longerMm": [
+     12.0,
+     20.3
+    ],
+    "atTheThumb": 0,
+    "onTheFingers": 60,
+    "ofThosePassAFirstBoneWhole": 27,
+    "theFingersOnesInTheFileMm": [
+     9.38,
+     12.89,
+     23.5
+    ],
+    "theFingersOnesPosedMm": [
+     21.45,
+     28.15,
+     39.68
+    ],
+    "onTheOutline": 0,
+    "byTheBonesAtTheirEnds": {
+     "middle-first | wrist": 10,
+     "middle-first | middle-middle": 9,
+     "ring-middle | wrist": 8,
+     "ring-first | wrist": 8,
+     "pinky-middle | wrist": 7,
+     "pinky-first | pinky-middle": 6,
+     "ring-first | ring-first": 4,
+     "ring-first | ring-middle": 3,
+     "index-middle | wrist": 3,
+     "pinky-first | wrist": 2
+    }
+   },
+   "outline": {
+    "edges": 74,
+    "longerByOver2Mm": 12,
+    "longerByOver5Mm": 6,
+    "mostLongerMm": 10.79,
+    "inTheFileMm": {
+     "median": 2.49,
+     "most": 11.84
+    },
+    "posedMm": {
+     "median": 2.59,
+     "most": 20.62
+    },
+    "cornersOver20Deg": 32,
+    "ofThoseAtAnEndOfOneOfTheFingersLongest": 21
+   },
+   "roughOutlineUnderTheFilmsPx": {
+    "mean": 6.5,
+    "most": 26.2,
+    "columnsOver4": 294,
+    "ofColumns": 628
+   },
+   "pxAMm": 4.43
+  },
+  "right": {
+   "frame": "stretch_chip_right_rough.png",
+   "frameCommit": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+   "columns": [
+    1056,
+    1679
+   ],
+   "roughClay": {
+    "edges": 11569,
+    "inTheFileMm": {
+     "median": 3.57,
+     "p95": 8.99,
+     "most": 23.37,
+     "over10": 384
+    }
+   },
+   "filmClay": {
+    "edges": 204357,
+    "inTheFileMm": {
+     "median": 0.92,
+     "p95": 1.34,
+     "most": 7.21,
+     "over10": 0
+    }
+   },
+   "the60Longest": {
+    "longerMm": [
+     10.88,
+     19.64
+    ],
+    "atTheThumb": 0,
+    "onTheFingers": 60,
+    "ofThosePassAFirstBoneWhole": 27,
+    "theFingersOnesInTheFileMm": [
+     7.14,
+     12.23,
+     23.37
+    ],
+    "theFingersOnesPosedMm": [
+     18.7,
+     26.73,
+     41.47
+    ],
+    "onTheOutline": 0,
+    "byTheBonesAtTheirEnds": {
+     "pinky-first | pinky-middle": 13,
+     "ring-middle | wrist": 9,
+     "ring-first | ring-middle": 9,
+     "middle-first | middle-middle": 9,
+     "middle-first | wrist": 9,
+     "ring-first | wrist": 6,
+     "pinky-middle | wrist": 2,
+     "index-middle | wrist": 1,
+     "ring-first | ring-first": 1,
+     "index-first | index-middle": 1
+    }
+   },
+   "outline": {
+    "edges": 70,
+    "longerByOver2Mm": 12,
+    "longerByOver5Mm": 6,
+    "mostLongerMm": 9.55,
+    "inTheFileMm": {
+     "median": 3.12,
+     "most": 11.93
+    },
+    "posedMm": {
+     "median": 3.57,
+     "most": 18.31
+    },
+    "cornersOver20Deg": 33,
+    "ofThoseAtAnEndOfOneOfTheFingersLongest": 19
+   },
+   "roughOutlineUnderTheFilmsPx": {
+    "mean": 5.5,
+    "most": 20.5,
+    "columnsOver4": 276,
+    "ofColumns": 624
+   },
+   "pxAMm": 4.1
+  }
+ }
+}
