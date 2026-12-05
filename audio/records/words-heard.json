@@ -67051,6 +67051,94 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:33 PM MT",
    "file": "out/work/sound/rest-cuts/rest.G2.m06.take1/G2.08.wav"
+  },
+  "ee812668284204b8e74d3697901aa3552fc9c82bb770e34e6e73521a96c4845c:small.en": {
+   "text": "To your health, you'll need it.",
+   "words": [
+    {
+     "w": "To",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.874
+    },
+    {
+     "w": "your",
+     "start": 0.26,
+     "end": 0.42,
+     "p": 0.977
+    },
+    {
+     "w": "health,",
+     "start": 0.42,
+     "end": 0.8,
+     "p": 0.989
+    },
+    {
+     "w": "you'll",
+     "start": 1.46,
+     "end": 1.64,
+     "p": 0.982
+    },
+    {
+     "w": "need",
+     "start": 1.64,
+     "end": 1.86,
+     "p": 0.997
+    },
+    {
+     "w": "it.",
+     "start": 1.86,
+     "end": 2.1,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:34 PM MT",
+   "file": "audio/voice/source/C3.06.take1.wav"
+  },
+  "f7e22ab9c89320bcde3995f37b579420b26376153eb5f6b82395717b2e98d982:small.en": {
+   "text": "To your health, you'll need it.",
+   "words": [
+    {
+     "w": "To",
+     "start": 0,
+     "end": 0.16,
+     "p": 0.807
+    },
+    {
+     "w": "your",
+     "start": 0.16,
+     "end": 0.32,
+     "p": 0.963
+    },
+    {
+     "w": "health,",
+     "start": 0.32,
+     "end": 0.72,
+     "p": 0.991
+    },
+    {
+     "w": "you'll",
+     "start": 1.2,
+     "end": 1.54,
+     "p": 0.984
+    },
+    {
+     "w": "need",
+     "start": 1.54,
+     "end": 1.78,
+     "p": 0.996
+    },
+    {
+     "w": "it.",
+     "start": 1.78,
+     "end": 1.98,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:34 PM MT",
+   "file": "out/work/sound/rest-cuts/C3.06.take1/C3.06.wav"
   }
  },
  "rows": {
@@ -94597,6 +94685,54 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:33 PM MT"
+  },
+  "C3.06": {
+   "id": "C3.06",
+   "piece": "rest9",
+   "take": "C3.06.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "To your health. You'll need it.",
+   "cut": {
+    "file": "audio/voice/source/C3.06.take1.wav",
+    "start": 0.1,
+    "end": 2.3
+   },
+   "sha256": "f7e22ab9c89320bc",
+   "first": {
+    "model": "small.en",
+    "heard": "To your health, you'll need it.",
+    "pass": true,
+    "want": [
+     "to",
+     "your",
+     "health",
+     "youll",
+     "need",
+     "it"
+    ],
+    "got": [
+     "to",
+     "your",
+     "health",
+     "youll",
+     "need",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:34 PM MT"
   }
  }
 }

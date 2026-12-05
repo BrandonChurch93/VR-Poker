@@ -1,0 +1,251 @@
+{
+ "id": "C3.06",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "C3.06",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C3.06.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, then dry] To your health. You'll need it.",
+ "scene": {
+  "file": "audio/voice/source/C3.06.take1.wav",
+  "start": 0.1,
+  "end": 2.3
+ },
+ "seconds": 2.2,
+ "words": {
+  "start": -0.02,
+  "end": 2.38
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "T",
+   "start": 0.04,
+   "end": 0.101
+  },
+  {
+   "c": "o",
+   "start": 0.101,
+   "end": 0.121
+  },
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.182
+  },
+  {
+   "c": "y",
+   "start": 0.182,
+   "end": 0.242
+  },
+  {
+   "c": "o",
+   "start": 0.242,
+   "end": 0.262
+  },
+  {
+   "c": "u",
+   "start": 0.262,
+   "end": 0.303
+  },
+  {
+   "c": "r",
+   "start": 0.303,
+   "end": 0.323
+  },
+  {
+   "c": " ",
+   "start": 0.323,
+   "end": 0.383
+  },
+  {
+   "c": "h",
+   "start": 0.383,
+   "end": 0.464
+  },
+  {
+   "c": "e",
+   "start": 0.464,
+   "end": 0.505
+  },
+  {
+   "c": "a",
+   "start": 0.505,
+   "end": 0.525
+  },
+  {
+   "c": "l",
+   "start": 0.525,
+   "end": 0.585
+  },
+  {
+   "c": "t",
+   "start": 0.585,
+   "end": 0.626
+  },
+  {
+   "c": "h",
+   "start": 0.626,
+   "end": 0.646
+  },
+  {
+   "c": ".",
+   "start": 0.646,
+   "end": 0.646
+  },
+  {
+   "c": " ",
+   "start": 0.646,
+   "end": 1.312
+  },
+  {
+   "c": "Y",
+   "start": 1.312,
+   "end": 1.352
+  },
+  {
+   "c": "o",
+   "start": 1.352,
+   "end": 1.372
+  },
+  {
+   "c": "u",
+   "start": 1.372,
+   "end": 1.433
+  },
+  {
+   "c": "'",
+   "start": 1.433,
+   "end": 1.453
+  },
+  {
+   "c": "l",
+   "start": 1.453,
+   "end": 1.534
+  },
+  {
+   "c": "l",
+   "start": 1.534,
+   "end": 1.574
+  },
+  {
+   "c": " ",
+   "start": 1.574,
+   "end": 1.635
+  },
+  {
+   "c": "n",
+   "start": 1.635,
+   "end": 1.675
+  },
+  {
+   "c": "e",
+   "start": 1.675,
+   "end": 1.756
+  },
+  {
+   "c": "e",
+   "start": 1.756,
+   "end": 1.796
+  },
+  {
+   "c": "d",
+   "start": 1.796,
+   "end": 1.817
+  },
+  {
+   "c": " ",
+   "start": 1.817,
+   "end": 1.917
+  },
+  {
+   "c": "i",
+   "start": 1.917,
+   "end": 1.938
+  },
+  {
+   "c": "t",
+   "start": 1.938,
+   "end": 2.018
+  },
+  {
+   "c": ".",
+   "start": 2.018,
+   "end": 2.018
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "To",
+   "start": 0.04,
+   "end": 0.121
+  },
+  {
+   "w": "your",
+   "start": 0.182,
+   "end": 0.323
+  },
+  {
+   "w": "health.",
+   "start": 0.383,
+   "end": 0.646
+  },
+  {
+   "w": "You'll",
+   "start": 1.312,
+   "end": 1.574
+  },
+  {
+   "w": "need",
+   "start": 1.635,
+   "end": 1.817
+  },
+  {
+   "w": "it.",
+   "start": 1.917,
+   "end": 2.018
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f7e22ab9c89320bc",
+  "sound": {
+   "from": 0.03,
+   "to": 2.08
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "To",
+    "by": 0.06,
+    "timing": -0.02,
+    "tool": 0.04
+   },
+   "end": {
+    "w": "health.",
+    "by": 0.134,
+    "timing": 0.78,
+    "tool": 0.646
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "To"
+  ]
+ }
+}
