@@ -140,7 +140,9 @@ try {
   const plain = out.lines.filter((l) => !l.bendsLight).reduce((n, l) => ({ draws: n.draws + l.draws, triangles: n.triangles + l.triangles }), { ...out.theFramesOwn });
   out.sumHeld = { linesThatBendNoLightAndTheFramesOwn: plain, renderersCountWithoutShapesThatBendLight: out.renderersCount.withoutShapesThatBendLight, holds: plain.draws === out.renderersCount.withoutShapesThatBendLight.draws && plain.triangles === out.renderersCount.withoutShapesThatBendLight.triangles };
   out.theBendingPass = { draws: out.whole.draws - out.sumOfLines.draws, triangles: out.whole.triangles - out.sumOfLines.triangles };
-  const file = join(outDir, `drawlines_${tier}${preset === "hand.before-draw" && frame === 33 ? "" : `_${preset}_${frame}`}${helpOpen ? "_help" : ""}.json`);
+  // A count at another size than 1280x720 is written under its own name (the browser test counts at 640x360: the
+  // draws and triangles of a frame do not move with its size, the seconds do), so it never overwrites the bench's file.
+  const file = join(outDir, `drawlines_${tier}${preset === "hand.before-draw" && frame === 33 ? "" : `_${preset}_${frame}`}${helpOpen ? "_help" : ""}${width === 1280 && height === 720 ? "" : `_${width}x${height}`}.json`);
   writeFileSync(file, JSON.stringify(out, null, 1) + "\n");
   writeRecord(file, { commit: fullCommit(), what: "whole-game join: the draws of one frame from the seat, line by line", tier, format: { width, height }, seed: cfg.seed, view: "room.v1", preset, frame, helpPressedAtTick1: helpOpen, ui: out.ui, samples: out.info.samples, renderer: out.info.renderer });
   const pad = (s, n) => String(s).padEnd(n);
