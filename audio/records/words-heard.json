@@ -35528,6 +35528,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:51 AM MT",
    "file": "out/work/sound/rest-cuts/rest.B12.m02.take1/B12.10.wav"
+  },
+  "6be47d3064c79b2cf5568c574f7b2ff2f5f6b282e00132384913e3a7454ad3c8:small.en": {
+   "text": "Ahem, kid, you're humming.",
+   "words": [
+    {
+     "w": "Ahem,",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.514
+    },
+    {
+     "w": "kid,",
+     "start": 0.72,
+     "end": 1.1,
+     "p": 0.866
+    },
+    {
+     "w": "you're",
+     "start": 1.54,
+     "end": 1.86,
+     "p": 0.92
+    },
+    {
+     "w": "humming.",
+     "start": 1.86,
+     "end": 2.12,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:52 AM MT",
+   "file": "audio/voice/source/D5.08.take1.wav"
+  },
+  "bfc72eaa1f05054399cf0953f943e4c85fcea9fc008466a001f0375b5020f41a:small.en": {
+   "text": "Ahem, kid, you're humming.",
+   "words": [
+    {
+     "w": "Ahem,",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.519
+    },
+    {
+     "w": "kid,",
+     "start": 0.88,
+     "end": 1.04,
+     "p": 0.86
+    },
+    {
+     "w": "you're",
+     "start": 1.48,
+     "end": 1.8,
+     "p": 0.922
+    },
+    {
+     "w": "humming.",
+     "start": 1.8,
+     "end": 2.06,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:52 AM MT",
+   "file": "out/work/sound/rest-cuts/D5.08.take1/D5.08.wav"
   }
  },
  "rows": {
@@ -48366,6 +48430,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:51 AM MT"
+  },
+  "D5.08": {
+   "id": "D5.08",
+   "piece": "rest9",
+   "take": "D5.08.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Kid, you're humming.",
+   "cut": {
+    "file": "audio/voice/source/D5.08.take1.wav",
+    "start": 0.05,
+    "end": 2.5
+   },
+   "sha256": "bfc72eaa1f050543",
+   "first": {
+    "model": "small.en",
+    "heard": "Ahem, kid, you're humming.",
+    "pass": true,
+    "want": [
+     "kid",
+     "youre",
+     "humming"
+    ],
+    "got": [
+     "kid",
+     "youre",
+     "humming"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ahem"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:52 AM MT"
   }
  }
 }

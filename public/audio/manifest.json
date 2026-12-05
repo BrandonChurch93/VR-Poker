@@ -15973,6 +15973,49 @@
     ]
    }
   },
+  "D5.08": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D5.08",
+     "seconds": 2.45,
+     "loop": null,
+     "lufs": -21.3,
+     "peakDb": -3.6,
+     "index": 0,
+     "id": "D5.08",
+     "take": 1,
+     "source": "audio/voice/cuts/D5.08.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 2.33
+    },
+    "firstWordAfterSound": 0.8,
+    "words": [
+     {
+      "w": "Kid,",
+      "start": 0.83,
+      "end": 1.07
+     },
+     {
+      "w": "you're",
+      "start": 1.63,
+      "end": 1.79
+     },
+     {
+      "w": "humming.",
+      "start": 1.87,
+      "end": 2.19
+     }
+    ]
+   }
+  },
   "E2.01": {
    "kind": "line",
    "pieces": [
@@ -19083,6 +19126,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"You\" starts at 0.23 s, the file sounds from 0.03 s, 0.2 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D5.08",
+   "id": "D5.08",
+   "piece": "D5.08",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Kid,\" starts at 0.83 s, the file sounds from 0.03 s, 0.8 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -63176,6 +63228,87 @@
      "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"I love this game.\"; small.en heard \"Ah, ah, I love this game.\"; medium.en heard \"Ah. Ah. I love this game.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
      "a voice row held by its peak (Decision B50): the file that ships measures -22 LUFS with its loudest sample at -2.7 dB. To reach mix.voiceLufs (-19) it would be turned up 3 dB; mix.truePeakMaxDb (-1) lets it be turned up 1.7 dB. It plays 1.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
      "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 2.152 s, the file sounds from 0.03 s, 2.122 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "D5.08",
+    "piece": "D5.08",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D5.08.wav",
+    "gainDb": 0,
+    "seconds": 2.45,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.33
+     },
+     "firstWordAfterSound": 0.8,
+     "words": [
+      {
+       "w": "Kid,",
+       "start": 0.83,
+       "end": 1.07
+      },
+      {
+       "w": "you're",
+       "start": 1.63,
+       "end": 1.79
+      },
+      {
+       "w": "humming.",
+       "start": 1.87,
+       "end": 2.19
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D5.08.ogg",
+      "bytes": 22014,
+      "sha256": "803cf87be1b6f6f3",
+      "seconds": 2.45,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 117600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.450 s on disk against 2.450 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -21.3,
+      "timing": "public/audio/opus/voice/D5.08.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D5.08.mp3",
+      "bytes": 20180,
+      "sha256": "ec7e753e36602fed",
+      "seconds": 2.45,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 117600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.450 s on disk against 2.450 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.7,
+      "timing": "public/audio/mp3/voice/D5.08.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Kid,\" starts at 0.83 s, the file sounds from 0.03 s, 0.8 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
