@@ -17562,6 +17562,69 @@
     ]
    }
   },
+  "E8.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E8.02",
+     "seconds": 3.38,
+     "loop": null,
+     "lufs": -23.4,
+     "peakDb": -5.6,
+     "index": 0,
+     "id": "E8.02",
+     "take": 1,
+     "source": "audio/voice/cuts/E8.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 3.38
+    },
+    "firstWordAfterSound": -0.01,
+    "words": [
+     {
+      "w": "When",
+      "start": 0.02,
+      "end": 0.18
+     },
+     {
+      "w": "Vince's",
+      "start": 0.26,
+      "end": 0.66
+     },
+     {
+      "w": "toothpick",
+      "start": 0.74,
+      "end": 1.22
+     },
+     {
+      "w": "stops...",
+      "start": 1.3,
+      "end": 1.78
+     },
+     {
+      "w": "I'm",
+      "start": 2.42,
+      "end": 2.58
+     },
+     {
+      "w": "just",
+      "start": 2.66,
+      "end": 2.82
+     },
+     {
+      "w": "saying.",
+      "start": 2.86,
+      "end": 3.22
+     }
+    ]
+   }
+  },
   "E9.01": {
    "kind": "line",
    "pieces": [
@@ -67474,6 +67537,104 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"See\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "E8.02",
+    "piece": "E8.02",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/E8.02.wav",
+    "gainDb": 0,
+    "seconds": 3.38,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.38
+     },
+     "firstWordAfterSound": -0.01,
+     "words": [
+      {
+       "w": "When",
+       "start": 0.02,
+       "end": 0.18
+      },
+      {
+       "w": "Vince's",
+       "start": 0.26,
+       "end": 0.66
+      },
+      {
+       "w": "toothpick",
+       "start": 0.74,
+       "end": 1.22
+      },
+      {
+       "w": "stops...",
+       "start": 1.3,
+       "end": 1.78
+      },
+      {
+       "w": "I'm",
+       "start": 2.42,
+       "end": 2.58
+      },
+      {
+       "w": "just",
+       "start": 2.66,
+       "end": 2.82
+      },
+      {
+       "w": "saying.",
+       "start": 2.86,
+       "end": 3.22
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E8.02.ogg",
+      "bytes": 27078,
+      "sha256": "04296f5980eeb57d",
+      "seconds": 3.38,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 162240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.380 s on disk against 3.380 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.6 dB against -6.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -23.4,
+      "timing": "public/audio/opus/voice/E8.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E8.02.mp3",
+      "bytes": 27476,
+      "sha256": "6bb0c9c473118d25",
+      "seconds": 3.38,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 162240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.380 s on disk against 3.380 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.7 dB against -6.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      },
+      "lufs": -23.2,
+      "timing": "public/audio/mp3/voice/E8.02.json"
+     }
+    }
    },
    {
     "id": "E9.01",

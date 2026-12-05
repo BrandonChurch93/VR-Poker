@@ -37928,6 +37928,106 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 6:52 AM MT",
    "file": "out/work/sound/rest-cuts/E2.05.take1/E2.05.wav"
+  },
+  "fd4435ff0d33b71a5747105bc7bf2a5464ae6735d9e84c9dfa8d53ec0751f663:small.en": {
+   "text": "When Vince's toothpick stops, I'm just saying.",
+   "words": [
+    {
+     "w": "When",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.794
+    },
+    {
+     "w": "Vince's",
+     "start": 0.22,
+     "end": 0.74,
+     "p": 0.665
+    },
+    {
+     "w": "toothpick",
+     "start": 0.74,
+     "end": 1.22,
+     "p": 0.988
+    },
+    {
+     "w": "stops,",
+     "start": 1.22,
+     "end": 1.76,
+     "p": 0.996
+    },
+    {
+     "w": "I'm",
+     "start": 2.4,
+     "end": 2.66,
+     "p": 0.987
+    },
+    {
+     "w": "just",
+     "start": 2.66,
+     "end": 2.8,
+     "p": 0.998
+    },
+    {
+     "w": "saying.",
+     "start": 2.8,
+     "end": 3.16,
+     "p": 0.966
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:53 AM MT",
+   "file": "audio/voice/source/E8.02.take1.wav"
+  },
+  "61382d779d761c5631a42b61681b0f49191a5e1b9f67bd6f4b43e54c14676bd8:small.en": {
+   "text": "When Vince's toothpick stops, I'm just saying.",
+   "words": [
+    {
+     "w": "When",
+     "start": 0,
+     "end": 0.16,
+     "p": 0.805
+    },
+    {
+     "w": "Vince's",
+     "start": 0.16,
+     "end": 0.68,
+     "p": 0.699
+    },
+    {
+     "w": "toothpick",
+     "start": 0.68,
+     "end": 1.16,
+     "p": 0.988
+    },
+    {
+     "w": "stops,",
+     "start": 1.16,
+     "end": 1.72,
+     "p": 0.996
+    },
+    {
+     "w": "I'm",
+     "start": 2.34,
+     "end": 2.6,
+     "p": 0.992
+    },
+    {
+     "w": "just",
+     "start": 2.6,
+     "end": 2.74,
+     "p": 0.998
+    },
+    {
+     "w": "saying.",
+     "start": 2.74,
+     "end": 3.1,
+     "p": 0.977
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:53 AM MT",
+   "file": "out/work/sound/rest-cuts/E8.02.take1/E8.02.wav"
   }
  },
  "rows": {
@@ -51833,6 +51933,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 6:51 AM MT"
+  },
+  "E8.02": {
+   "id": "E8.02",
+   "piece": "rest9",
+   "take": "E8.02.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "When Vince's toothpick stops... I'm just saying.",
+   "cut": {
+    "file": "audio/voice/source/E8.02.take1.wav",
+    "start": 0.06,
+    "end": 3.44
+   },
+   "sha256": "61382d779d761c56",
+   "first": {
+    "model": "small.en",
+    "heard": "When Vince's toothpick stops, I'm just saying.",
+    "pass": true,
+    "want": [
+     "when",
+     "vinces",
+     "toothpick",
+     "stops",
+     "im",
+     "just",
+     "saying"
+    ],
+    "got": [
+     "when",
+     "vinces",
+     "toothpick",
+     "stops",
+     "im",
+     "just",
+     "saying"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 6:53 AM MT"
   }
  }
 }
