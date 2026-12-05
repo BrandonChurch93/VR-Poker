@@ -272,12 +272,50 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     return null;
   };
   const HEAD_SKIN_MATS = new Set(["clay_head", "clay_head.002", "clay_head.004", "donnie_clay_face", "vince_clay_face", "sal_clay_face"]);
-  const HEAD_HAIR_MATS = new Set(["sal_clay_hair", "vince_clay_hair", "donnie_clay_hair", "_PART 6"]);
+  const HEAD_HAIR_MATS = new Set(["sal_clay_hair", "vince_clay_hair", "donnie_clay_hair"]);
   const parseNumParam = (key: string): number | null => {
     const raw = trialQuery?.get(key);
     if (!raw) return null;
     const n = Number(raw);
     return Number.isFinite(n) ? n : null;
+  };
+  // B1034 (6) Per-man, per-tier men's light rig trial (key/top, fill, face shadow map strength; OFF by default).
+  const parseLightTriple = (key: string): { top: number; fill: number; shadow: number | null } | null => {
+    const raw = trialQuery?.get(key);
+    if (!raw) return null;
+    const parts = raw.split(",").map(Number);
+    if (parts.length < 2 || !Number.isFinite(parts[0]) || !Number.isFinite(parts[1])) return null;
+    const sh = parts.length >= 3 && Number.isFinite(parts[2]) ? parts[2] : null;
+    return { top: parts[0], fill: parts[1], shadow: sh };
+  };
+  const MEN_LIGHT_TRIAL_ON = trialQuery?.get("menlight") === "trial";
+  const MEN_LIGHT_OVERRIDES: Record<SeatName, { top: number; fill: number; shadow: number | null } | null> = {
+    sal: parseLightTriple("sal_l"),
+    vince: parseLightTriple("vince_l"),
+    donnie: parseLightTriple("donnie_l"),
+  };
+  const MEN_LIGHT_TRIAL_TABLE: Record<"rough" | "film", Record<SeatName, { top: number; fill: number; shadow: number | null }>> = {
+    rough: {
+      sal: { top: 0.85, fill: 0.0, shadow: null },
+      vince: { top: 1.55, fill: 0.0, shadow: null },
+      donnie: { top: 2.35, fill: 0.0, shadow: null },
+    },
+    film: {
+      sal: { top: 0.92, fill: 1.15, shadow: 0.95 },
+      vince: { top: 1.62, fill: 0.62, shadow: 0.82 },
+      donnie: { top: 3.70, fill: 0.05, shadow: 0.05 },
+    },
+  };
+  const HEAD_FELT_TRIAL_SCALE: Record<ManKey, number> = {
+    sal: 0.90,
+    vince: 0.72,
+    donnie: 0.0,
+  };
+  const menLightGainOf = (seat: SeatName, tier: string): { top: number; fill: number; shadow: number | null } => {
+    const ov = MEN_LIGHT_OVERRIDES[seat];
+    if (ov) return ov;
+    if (!MEN_LIGHT_TRIAL_ON) return { top: 1, fill: 1, shadow: null };
+    return tier === "rough" ? MEN_LIGHT_TRIAL_TABLE.rough[seat] : MEN_LIGHT_TRIAL_TABLE.film[seat];
   };
   // B1025 (2) Hair roughness trial (OFF by default; starts from files' own: Vince 0.4183, Sal 0.6637, Donnie 0.6380 @ 25edc1cb).
   const HAIR_ROUGH_PRESET = trialQuery?.get("hairrough") === "tripo";
@@ -446,9 +484,17 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       const [ux, uz] = SEAT_DIRECTIONS[seat];
       const swingGain = menSwingGain(now.bulb, now.pivot, seat, menCfg.swing);
       const seatScale = now.lamp * menCfg.seats[seat] * swingGain;
-      placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, seatScale);
+      const gain = menLightGainOf(seat, frame.tier);
+      const trialActive = Boolean(MEN_LIGHT_TRIAL_ON || MEN_LIGHT_OVERRIDES[seat]);
+      placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, seatScale * gain.top);
       men[seat].top.castShadow = menCast;
-      placeMenSpot(men[seat].fill, menCfg.fill, restX, restY, restZ, ux, uz, seatScale);
+      if (menCast && topShadowCfg) {
+        men[seat].top.shadow.intensity = gain.shadow ?? topShadowCfg.intensity;
+      }
+      const fillSpec = trialActive
+        ? { ...menCfg.fill, dy: -0.78, ty: 1.13, angleDegrees: 16 }
+        : menCfg.fill;
+      placeMenSpot(men[seat].fill, fillSpec, restX, restY, restZ, ux, uz, seatScale * gain.fill);
     }
     const neonReachLit = typeof (g.neon as { reachWhenLitM?: number }).reachWhenLitM === "number"
       ? (g.neon as { reachWhenLitM: number }).reachWhenLitM
@@ -555,7 +601,10 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         for (const mat of mats) {
           if (!mat || headFeltSeen.has(mat) || !HEAD_SKIN_MATS.has(mat.name)) continue;
-          const spec = HEAD_FELT_SPECS[manKey];
+          const baseSpec = HEAD_FELT_SPECS[manKey];
+          const spec = MEN_LIGHT_TRIAL_ON
+            ? { ...baseSpec, strength: baseSpec.strength * HEAD_FELT_TRIAL_SCALE[manKey] }
+            : baseSpec;
           headFeltSeen.add(mat);
           headFeltTaggedCount++;
           const gradeScale =
@@ -568,7 +617,7 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|headFeltV3:${manKey}:${mat.name}${gradeScale ? "|mg1" : ""}${salRimOn ? "|sr2" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}`;
+            `${prevKey ? prevKey() : ""}|headFeltV3:${manKey}:${mat.name}${gradeScale ? "|mg1" : ""}${salRimOn ? "|sr2" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}${MEN_LIGHT_TRIAL_ON ? "|mlt1" : ""}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
