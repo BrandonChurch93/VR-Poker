@@ -1,0 +1,133 @@
+{
+ "id": "G4.22",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G4.22",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G4.22.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[very quiet, very slow] [exhales] That was lit.",
+ "scene": {
+  "file": "audio/voice/source/G4.22.take1.wav",
+  "start": 0.21,
+  "end": 3
+ },
+ "seconds": 2.79,
+ "words": {
+  "start": 1.31,
+  "end": 2.83
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.014,
+   "end": 0.03
+  },
+  {
+   "c": " ",
+   "start": 1.23,
+   "end": 1.31
+  },
+  {
+   "c": "T",
+   "start": 1.31,
+   "end": 1.37
+  },
+  {
+   "c": "h",
+   "start": 1.37,
+   "end": 1.43
+  },
+  {
+   "c": "a",
+   "start": 1.43,
+   "end": 1.49
+  },
+  {
+   "c": "t",
+   "start": 1.49,
+   "end": 1.55
+  },
+  {
+   "c": " ",
+   "start": 1.55,
+   "end": 1.63
+  },
+  {
+   "c": "w",
+   "start": 1.63,
+   "end": 1.71
+  },
+  {
+   "c": "a",
+   "start": 1.71,
+   "end": 1.79
+  },
+  {
+   "c": "s",
+   "start": 1.79,
+   "end": 1.87
+  },
+  {
+   "c": " ",
+   "start": 1.87,
+   "end": 2.11
+  },
+  {
+   "c": "l",
+   "start": 2.11,
+   "end": 2.243
+  },
+  {
+   "c": "i",
+   "start": 2.243,
+   "end": 2.377
+  },
+  {
+   "c": "t",
+   "start": 2.377,
+   "end": 2.51
+  },
+  {
+   "c": ".",
+   "start": 2.51,
+   "end": 2.83
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "That",
+   "start": 1.31,
+   "end": 1.55
+  },
+  {
+   "w": "was",
+   "start": 1.63,
+   "end": 1.87
+  },
+  {
+   "w": "lit.",
+   "start": 2.11,
+   "end": 2.51
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "8a5ee24b22689104",
+  "sound": {
+   "from": 0.03,
+   "to": 2.67
+  },
+  "firstWordAfterSound": 1.28
+ }
+}

@@ -62315,6 +62315,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:57 PM MT",
    "file": "out/work/sound/rest-cuts/H1.09.take1/H1.09.wav"
+  },
+  "fb8e4f8af8fb107b532f8ba53d7f5fc9054605c949e008e115fe3e01bc8de951:small.en": {
+   "text": "Phew, that was lit.",
+   "words": [
+    {
+     "w": "Phew,",
+     "start": 0,
+     "end": 0.82,
+     "p": 0.48
+    },
+    {
+     "w": "that",
+     "start": 1.3,
+     "end": 1.74,
+     "p": 0.981
+    },
+    {
+     "w": "was",
+     "start": 1.74,
+     "end": 2.02,
+     "p": 0.999
+    },
+    {
+     "w": "lit.",
+     "start": 2.02,
+     "end": 2.56,
+     "p": 0.975
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:58 PM MT",
+   "file": "audio/voice/source/G4.22.take1.wav"
+  },
+  "8a5ee24b22689104299e60c70580c7f9391534460b7ff33f66656b5d6577f58e:small.en": {
+   "text": "Phew. That was lit.",
+   "words": [
+    {
+     "w": "Phew.",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.489
+    },
+    {
+     "w": "That",
+     "start": 1.18,
+     "end": 1.52,
+     "p": 0.98
+    },
+    {
+     "w": "was",
+     "start": 1.52,
+     "end": 1.82,
+     "p": 0.998
+    },
+    {
+     "w": "lit.",
+     "start": 1.82,
+     "end": 2.34,
+     "p": 0.971
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:58 PM MT",
+   "file": "out/work/sound/rest-cuts/G4.22.take1/G4.22.wav"
   }
  },
  "rows": {
@@ -87848,6 +87912,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:57 PM MT"
+  },
+  "G4.22": {
+   "id": "G4.22",
+   "piece": "rest9",
+   "take": "G4.22.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "That was lit.",
+   "cut": {
+    "file": "audio/voice/source/G4.22.take1.wav",
+    "start": 0.21,
+    "end": 3
+   },
+   "sha256": "8a5ee24b22689104",
+   "first": {
+    "model": "small.en",
+    "heard": "Phew. That was lit.",
+    "pass": true,
+    "want": [
+     "that",
+     "was",
+     "lit"
+    ],
+    "got": [
+     "that",
+     "was",
+     "lit"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "phew"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:58 PM MT"
   }
  }
 }
