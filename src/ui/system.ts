@@ -3,6 +3,7 @@
 // the help is open, the name of the player's hand, and which screen the page is on.
 // init and step run with no browser; the drawing is in words3d.ts, loaded only by build.
 import { copy } from "../copy";
+import { readingFocusTarget, stepReadingFocus, type FocusRamp } from "../capture/focus";
 import type { ManName } from "../game/events";
 import type { ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
@@ -187,6 +188,7 @@ interface WorldUiCache {
   refusalCount: number;
   refusalText: string | null;
   refusalUntilTick: number;
+  focusRamp: FocusRamp;
 }
 const uiCacheMap = new WeakMap<object, WorldUiCache>();
 const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
@@ -205,6 +207,7 @@ const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
       refusalCount: 0,
       refusalText: null,
       refusalUntilTick: -1,
+      focusRamp: { blend: 0, nearM: 1.25 },
     };
     uiCacheMap.set(world, c);
   }
@@ -215,8 +218,9 @@ const init = (world: World, ctx: Ctx): void => {
   // The capture switch (config captions.captureSwitch) may already have been set on the slice; it is kept.
   const on = world.ui ? world.ui.captionsOn : ctx.config.captions.on;
   world.ui = { captionsOn: on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
-  (world.ui as { rankingOpen?: number; refusalLine?: string | null }).rankingOpen = 0;
-  (world.ui as { rankingOpen?: number; refusalLine?: string | null }).refusalLine = null;
+  (world.ui as { rankingOpen?: number; refusalLine?: string | null; focus?: FocusRamp }).rankingOpen = 0;
+  (world.ui as { rankingOpen?: number; refusalLine?: string | null; focus?: FocusRamp }).refusalLine = null;
+  (world.ui as { rankingOpen?: number; refusalLine?: string | null; focus?: FocusRamp }).focus = { blend: 0, nearM: 1.25 };
   uiCacheMap.set(world, {
     slideTargets: new Map(),
     lastCheckTick: -999,
@@ -230,6 +234,7 @@ const init = (world: World, ctx: Ctx): void => {
     refusalCount: 0,
     refusalText: null,
     refusalUntilTick: -1,
+    focusRamp: { blend: 0, nearM: 1.25 },
   });
   helpFoldMap.set(world, { foldedDown: false, foldSince: 0 });
 };
@@ -349,6 +354,15 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   }
   (u as { refusalLine?: string | null }).refusalLine =
     cache.refusalText !== null && tick < cache.refusalUntilTick ? cache.refusalText : null;
+
+  // B542 (2) & B550 (3): Dynamic thin-lens reading focus (0.2 s to raised watch/help or looked-at player card, 0.2 s back).
+  const focusTarget = readingFocusTarget(world, Boolean(cache.focusRamp.heldEngaged));
+  (u as { focus?: FocusRamp }).focus = stepReadingFocus(
+    cache.focusRamp,
+    focusTarget.depthM,
+    ctx.clock.tickHz,
+    focusTarget.heldEngaged,
+  );
 
   // Captions: every spoken line being said shows the part of its words that is due now.
   const before = u.captions;

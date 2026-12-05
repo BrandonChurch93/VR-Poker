@@ -17,6 +17,7 @@ import { headsetSource, type HeadsetSource } from "../core/headset";
 import { useHeadsetGrade } from "../core/headsetgrade";
 import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hands";
 import { startHeadsetSession, type HeadsetSession } from "./headset";
+import { lensForEyes } from "./focus";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
 import { assetsOf, builtUnits, manInfoOf, type ManInfo } from "./meninfo";
@@ -234,7 +235,7 @@ export const createStage = (o: StageOptions) => {
       camera: g.camera,
       samples,
       grade: grade(),
-      lens: look.lens,
+      lens: named ? look.lens : lensForEyes(world, look.lens),
       rotate: [valueAt(world.seed, 31, turn), valueAt(world.seed, 32, turn), valueAt(world.seed, 33, turn)],
       beforeSample:
         samples > 1
