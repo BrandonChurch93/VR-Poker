@@ -22416,6 +22416,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:31 AM MT",
    "file": "out/work/sound/rest-cuts/A7.13.take1/A7.13.wav"
+  },
+  "741e2381cd2c530bae48f52996dadf29207b3b13beb7bc0369b552e9426941ad:small.en": {
+   "text": "Don't ask.",
+   "words": [
+    {
+     "w": "Don't",
+     "start": 0,
+     "end": 1.3,
+     "p": 0.876
+    },
+    {
+     "w": "ask.",
+     "start": 1.3,
+     "end": 1.58,
+     "p": 0.954
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:32 AM MT",
+   "file": "audio/voice/source/A12.04.take1.wav"
+  },
+  "1056213993aaa777c2851c3c6a00393d805bef0aad507fc46b8b77b780914610:small.en": {
+   "text": "Don't ask.",
+   "words": [
+    {
+     "w": "Don't",
+     "start": 0,
+     "end": 1.14,
+     "p": 0.89
+    },
+    {
+     "w": "ask.",
+     "start": 1.14,
+     "end": 1.4,
+     "p": 0.929
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:32 AM MT",
+   "file": "out/work/sound/rest-cuts/A12.04.take1/A12.04.wav"
   }
  },
  "rows": {
@@ -30917,6 +30957,46 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:31 AM MT"
+  },
+  "A12.04": {
+   "id": "A12.04",
+   "piece": "rest9",
+   "take": "A12.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Don't ask.",
+   "cut": {
+    "file": "audio/voice/source/A12.04.take1.wav",
+    "start": 0.15,
+    "end": 1.96
+   },
+   "sha256": "1056213993aaa777",
+   "first": {
+    "model": "small.en",
+    "heard": "Don't ask.",
+    "pass": true,
+    "want": [
+     "dont",
+     "ask"
+    ],
+    "got": [
+     "dont",
+     "ask"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:32 AM MT"
   }
  }
 }
