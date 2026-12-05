@@ -1,10 +1,10 @@
 {
  "what": "The order of buying for the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3). Written by node pipeline/sound/restplan.mjs --write; no call.",
- "written": "Dec 5, 2026, 9:48:16 AM MT",
+ "written": "Dec 5, 2026, 9:55:36 AM MT",
  "price": 0.43985691505408786,
  "ceiling": 7500,
  "sources": {
-  "script/lines.json": "0aaf5fd60186fff5371fa05871e658bfd7f9499c1498bd92ace0a4b392a1897f",
+  "script/lines.json": "07351567e181f7cae6f55ea28756543818b2de689556272d432588557d461d7c",
   "script/moments.json": "865b75d31fd559216474ca869330497f5b8790d8ab56e2efee9a3e1849d3e8ef",
   "public/audio/manifest.json": "65e12c43dd6bd2afdfa6c430538daee959ef21d0580723a8796f0b117653b11c",
   "pipeline/sound/rest/voice-plays-by-line.json": "5dcc34533889c0127990ec74e4bce0d720e3ec42ba7946a2832bcfa8f259b62c",
@@ -17,8 +17,8 @@
    "sounds": 39,
    "cues": 6,
    "spoken": 8016,
-   "characters": 14368,
-   "credits": 6320
+   "characters": 14370,
+   "credits": 6321
   },
   "byMan": {
    "Sal": {
@@ -27,8 +27,8 @@
     "sounds": 14,
     "cues": 3,
     "spoken": 4321,
-    "characters": 7416,
-    "credits": 3262
+    "characters": 7413,
+    "credits": 3261
    },
    "Vince": {
     "rows": 71,
@@ -45,8 +45,8 @@
     "sounds": 11,
     "cues": 2,
     "spoken": 2656,
-    "characters": 4465,
-    "credits": 1964
+    "characters": 4470,
+    "credits": 1967
    }
   },
   "byPart": {
@@ -83,8 +83,8 @@
     "sounds": 0,
     "cues": 2,
     "spoken": 711,
-    "characters": 1412,
-    "credits": 622
+    "characters": 1409,
+    "credits": 620
    },
    "E": {
     "rows": 14,
@@ -119,8 +119,8 @@
     "sounds": 0,
     "cues": 0,
     "spoken": 1004,
-    "characters": 1553,
-    "credits": 684
+    "characters": 1558,
+    "credits": 686
    }
   },
   "shop": {
@@ -129,8 +129,8 @@
    "sounds": 0,
    "cues": 2,
    "spoken": 4474,
-   "characters": 7017,
-   "credits": 3087
+   "characters": 7022,
+   "credits": 3089
   },
   "shopLines": {
    "rows": 115,
@@ -138,10 +138,10 @@
    "sounds": 0,
    "cues": 0,
    "spoken": 4474,
-   "characters": 6939,
-   "credits": 3053
+   "characters": 6944,
+   "credits": 3055
   },
-  "asUnits": 6952,
+  "asUnits": 6953,
   "units": 212,
   "scenes": 36
  },
@@ -223,9 +223,9 @@
   "endsAt": 7496
  },
  "pastTheCeiling": {
-  "units": 128,
-  "rows": 153,
-  "credits": 3996
+  "units": 153,
+  "rows": 205,
+  "credits": 5297
  },
  "boughtOnceNotKept": {
   "units": [
@@ -410,9 +410,7 @@
    "mostPlayed": "C15.03",
    "place": 0.008516,
    "perCredit": 0.014598,
-   "held": [
-    "C15.04: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -432,9 +430,7 @@
    "mostPlayed": "B9.01",
    "place": 0.013651,
    "perCredit": 0.013651,
-   "held": [
-    "B9.01: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -484,9 +480,7 @@
    "mostPlayed": "D1.154",
    "place": 0.009767,
    "perCredit": 0.011002,
-   "held": [
-    "D1.157: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -510,9 +504,7 @@
    "mostPlayed": "D1.08",
    "place": 0.009618,
    "perCredit": 0.010197,
-   "held": [
-    "D1.08 D1.10: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -592,15 +584,13 @@
     "D1.07",
     "D1.r02"
    ],
-   "characters": 175,
-   "credits": 77,
+   "characters": 172,
+   "credits": 76,
    "plays": 0.7433,
    "mostPlayed": "D1.05",
-   "place": 0.007366,
-   "perCredit": 0.009654,
-   "held": [
-    "D1.05 D1.06: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "place": 0.007611,
+   "perCredit": 0.009781,
+   "held": [],
    "first": null
   },
   {
@@ -666,9 +656,7 @@
    "mostPlayed": "D1.15",
    "place": 0.01053,
    "perCredit": 0.009167,
-   "held": [
-    "D1.15: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -708,9 +696,7 @@
    "mostPlayed": "C4.03",
    "place": 0.009167,
    "perCredit": 0.009167,
-   "held": [
-    "C4.03: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -798,9 +784,7 @@
    "mostPlayed": "B5.09",
    "place": 0.008593,
    "perCredit": 0.008593,
-   "held": [
-    "B5.09: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -1089,9 +1073,7 @@
    "mostPlayed": "B12.15",
    "place": 0.007317,
    "perCredit": 0.007574,
-   "held": [
-    "B12.15: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -1635,9 +1617,7 @@
    "mostPlayed": "G3.02",
    "place": 0.009242,
    "perCredit": 0.00598,
-   "held": [
-    "G3.02: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -1951,9 +1931,7 @@
    "mostPlayed": "C5.05",
    "place": 0.004826,
    "perCredit": 0.004826,
-   "held": [
-    "C5.05: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -2097,9 +2075,7 @@
    "mostPlayed": "G5.13",
    "place": 0.002642,
    "perCredit": 0.004392,
-   "held": [
-    "G5.13: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -2119,9 +2095,7 @@
    "mostPlayed": "C5.04",
    "place": 0.004286,
    "perCredit": 0.004286,
-   "held": [
-    "C5.04: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -2315,9 +2289,7 @@
    "mostPlayed": "G4.05",
    "place": 0.003235,
    "perCredit": 0.003929,
-   "held": [
-    "G4.05 G4.06: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -2399,9 +2371,7 @@
    "mostPlayed": "C6.03",
    "place": 0.00359,
    "perCredit": 0.00381,
-   "held": [
-    "C6.03 C6.04: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -2423,9 +2393,7 @@
    "mostPlayed": "G3.17",
    "place": 0.003611,
    "perCredit": 0.003743,
-   "held": [
-    "G3.17: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -2699,9 +2667,7 @@
    "mostPlayed": "G3.01",
    "place": 0.003417,
    "perCredit": 0.003417,
-   "held": [
-    "G3.01: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -2787,9 +2753,7 @@
    "mostPlayed": "G5.03",
    "place": 0.002786,
    "perCredit": 0.003344,
-   "held": [
-    "G5.04: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -2949,9 +2913,7 @@
    "mostPlayed": "C9.03",
    "place": 0.00293,
    "perCredit": 0.00293,
-   "held": [
-    "C9.03: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -3011,9 +2973,7 @@
    "mostPlayed": "G3.08",
    "place": 0.002894,
    "perCredit": 0.002894,
-   "held": [
-    "G3.08: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -3133,9 +3093,7 @@
    "mostPlayed": "A3.19",
    "place": 0.002821,
    "perCredit": 0.002821,
-   "held": [
-    "A3.19: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -3195,9 +3153,7 @@
    "mostPlayed": "G1.03",
    "place": 0.002662,
    "perCredit": 0.002662,
-   "held": [
-    "G1.03: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -3239,9 +3195,7 @@
    "mostPlayed": "G5.01",
    "place": 0.003065,
    "perCredit": 0.002631,
-   "held": [
-    "G5.01: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -3641,9 +3595,7 @@
    "mostPlayed": "D3.23",
    "place": 0.000714,
    "perCredit": 0.000714,
-   "held": [
-    "D3.23: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -3663,9 +3615,7 @@
    "mostPlayed": "A11.01",
    "place": 0.00069,
    "perCredit": 0.00069,
-   "held": [
-    "A11.01: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -4619,15 +4569,13 @@
    "keep": [
     "H2.06"
    ],
-   "characters": 82,
-   "credits": 37,
+   "characters": 87,
+   "credits": 39,
    "plays": 0,
    "mostPlayed": "H2.06",
    "place": 0,
    "perCredit": 0,
-   "held": [
-    "H2.06: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -4647,9 +4595,7 @@
    "mostPlayed": "G5.15",
    "place": 0,
    "perCredit": 0,
-   "held": [
-    "G5.15: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -4669,9 +4615,7 @@
    "mostPlayed": "H2.02",
    "place": 0,
    "perCredit": 0,
-   "held": [
-    "H2.02: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   },
   {
@@ -4715,9 +4659,7 @@
    "mostPlayed": "D1.164",
    "place": 0,
    "perCredit": 0,
-   "held": [
-    "D1.165: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026)"
-   ],
+   "held": [],
    "first": null
   }
  ]

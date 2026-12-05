@@ -7500,11 +7500,11 @@
   "lands": "starts it",
   "gap_seconds": null,
   "tone_shared": false,
-  "tag": "[grumbling, self-pitying]",
+  "tag": "[grumbling, plaintive]",
   "added": false,
   "sound_lead": "sighs",
   "sound_mid": [],
-  "v4": "[grumbling, self-pitying] [sighs] Doctor says I gotta quit the cigars."
+  "v4": "[grumbling, plaintive] [sighs] Doctor says I gotta quit the cigars."
  },
  {
   "id": "D1.06",
@@ -15196,11 +15196,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[mock stern]",
+  "tag": "[stern, wavering]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[mock stern] Okay, pal, now I'm getting mad. I'm serious. This is my serious face."
+  "v4": "[stern, wavering] Okay, pal, now I'm getting mad. I'm serious. This is my serious face."
  },
  {
   "id": "H2.07",

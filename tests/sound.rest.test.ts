@@ -248,13 +248,15 @@ describe("the plan on the real files", () => {
     // holds a clause, which is not bought before the lead has ruled a shorter tag for it (REST9.tagHeld).
     for (const u of units.filter((x) => x.held.length)) {
       const byName = u.keep.every((id) => named.includes(id));
-      const byTag = u.keep.some((id) => REST9.tagHeld.ids.includes(id));
-      expect(byName || byTag, u.key).toBe(true);
-      expect(u.held, u.key).toHaveLength(Number(byName) + Number(byTag));
-      if (byName) expect(u.held.some((h) => h.includes("not bought twice in this pass")), u.key).toBe(true);
-      if (byTag) expect(u.held.some((h) => h.includes("the tag held a clause") && h.includes("B846 (3)")), u.key).toBe(true);
+      // From 9:47 AM MT the second cause is gone (the lead's mail B869 (2): "THE 29 HELD UNITS ARE FREE TO BUY"): he
+      // read the 33 shorter tags, and no unit is held for its tag any more.
+      expect(byName, u.key).toBe(true);
+      expect(u.held, u.key).toHaveLength(1);
+      expect(u.held.some((h) => h.includes("not bought twice in this pass")), u.key).toBe(true);
+      expect(u.held.some((h) => h.includes("the tag held a clause")), u.key).toBe(false);
     }
-    for (const u of units.filter((x) => !x.held.length)) expect(u.keep.some((id) => REST9.tagHeld.ids.includes(id)), u.key).toBe(false);
+    expect(REST9.tagHeld.freed).toContain("B869 (2)");
+    expect(units.filter((x) => !x.held.length && x.keep.some((id) => REST9.tagHeld.ids.includes(id))).length).toBeGreaterThan(0);
     expect(Math.max(...units.map((x) => x.characters))).toBeLessThanOrEqual(now.config.elevenlabs.dialogueMaxCharacters);
   });
 

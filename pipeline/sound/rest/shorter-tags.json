@@ -13,8 +13,8 @@
    "id": "D1.157",
    "before": "[quiet, perfect, to no one]",
    "after": "[quiet, to himself]",
-   "v4Before": "[quiet, perfect, to no one] Jag älskar dig.",
-   "v4After": "[quiet, to himself] Jag älskar dig."
+   "v4Before": "[quiet, perfect, to no one] Jag \u00e4lskar dig.",
+   "v4After": "[quiet, to himself] Jag \u00e4lskar dig."
   },
   {
    "id": "B9.01",
@@ -40,9 +40,10 @@
   {
    "id": "D1.05",
    "before": "[grumbling, wants sympathy]",
-   "after": "[grumbling, self-pitying]",
+   "after": "[grumbling, plaintive]",
    "v4Before": "[grumbling, wants sympathy] [sighs] Doctor says I gotta quit the cigars.",
-   "v4After": "[grumbling, self-pitying] [sighs] Doctor says I gotta quit the cigars."
+   "v4After": "[grumbling, plaintive] [sighs] Doctor says I gotta quit the cigars.",
+   "changedByTheLead": "the lead's mail B869 (1), Dec 5, 2026, 9:47 AM MT: was [grumbling, self-pitying] as the ninth owner wrote it"
   },
   {
    "id": "D1.06",
@@ -139,8 +140,8 @@
    "id": "G3.01",
    "before": "[dry, a warning in it]",
    "after": "[dry, warning]",
-   "v4Before": "[dry, a warning in it] Darts — the board's on the wall. I'm not the board.",
-   "v4After": "[dry, warning] Darts — the board's on the wall. I'm not the board."
+   "v4Before": "[dry, a warning in it] Darts \u2014 the board's on the wall. I'm not the board.",
+   "v4After": "[dry, warning] Darts \u2014 the board's on the wall. I'm not the board."
   },
   {
    "id": "G5.04",
@@ -174,8 +175,8 @@
    "id": "G5.01",
    "before": "[dry, a shrug in it]",
    "after": "[dry, offhand]",
-   "v4Before": "[dry, a shrug in it] Clippers — don't look at me, I got nothing left to cut.",
-   "v4After": "[dry, offhand] Clippers — don't look at me, I got nothing left to cut."
+   "v4Before": "[dry, a shrug in it] Clippers \u2014 don't look at me, I got nothing left to cut.",
+   "v4After": "[dry, offhand] Clippers \u2014 don't look at me, I got nothing left to cut."
   },
   {
    "id": "G1.03",
@@ -208,9 +209,10 @@
   {
    "id": "H2.06",
    "before": "[trying to be stern, failing]",
-   "after": "[mock stern]",
+   "after": "[stern, wavering]",
    "v4Before": "[trying to be stern, failing] Okay, pal, now I'm getting mad. I'm serious. This is my serious face.",
-   "v4After": "[mock stern] Okay, pal, now I'm getting mad. I'm serious. This is my serious face."
+   "v4After": "[stern, wavering] Okay, pal, now I'm getting mad. I'm serious. This is my serious face.",
+   "changedByTheLead": "the lead's mail B869 (1), Dec 5, 2026, 9:47 AM MT: was [mock stern] as the ninth owner wrote it"
   },
   {
    "id": "G5.15",
@@ -233,5 +235,6 @@
    "v4Before": "[a breath out, forced casual] [exhales] Where were we?",
    "v4After": "[forced casual] [exhales] Where were we?"
   }
- ]
+ ],
+ "read": "The lead read all 33 (his mail B869, Dec 5, 2026, 9:47 AM MT): two changed by him (H2.06 to [stern, wavering]: he fails at it, he does not pretend. D1.05 to [grumbling, plaintive]: he wants sympathy, self-pity is harder than the line), the other 31 stand; the 29 units that keep one of these rows are free to buy (B869 (2))."
 }
