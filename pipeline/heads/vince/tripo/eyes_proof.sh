@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # One face of the faces' player on two builds of the fitted head (an earlier commit's and this one's): beside F2 through
 # the proof camera, and from the seat at 3x on both tiers with the head's pitch of that tick on the head bone.
-#   bash pipeline/heads/vince/tripo/eyes_proof.sh <his file, outside the tree> <scratch worktree of the game; holes.mjs is copied into its src/world/bench> <pick: laughPeak | smile | blink> <samples> <folder of the earlier build: vince-head.film.glb, vince-head.rough.glb, fit_head.json> <its full commit>
+#   bash pipeline/heads/vince/tripo/eyes_proof.sh <his file, outside the tree> <scratch worktree of the game; holes.mjs is copied into its src/world/bench> <pick: laughPeak | smile | blink | one of tripo.json proof.ownPicks> <samples> <folder of the earlier build: vince-head.film.glb, vince-head.rough.glb, fit_head.json> <its full commit>
+# With ONLY_STILLS=1 in the environment: the proof camera's two pictures and no seat.
 # Commit the code first: the records name the commit and its count of changes. At most two render processes at a time
 # (one Blender and one page). The sheet is copied to /tmp first. His file never enters the tree.
 set -euo pipefail
@@ -21,6 +22,16 @@ if [ ! -f "$WORK/laugh.json" ]; then
 fi
 # the face: the tick's shapes, the tick's pitch of the head (the player's pitch is down when over 0; headBackDeg is back
 # when over 0) and each eyeball's two angles from the tick's eyeLook weights
+# the picks of tripo.json proof.ownPicks (no faces of the player: one shape at a weight, to show that shape) stand
+# beside the player's picks, with no tick and no pitch
+python3 - "$WORK/laugh.json" <<'P'
+import json, sys
+d = json.load(open(sys.argv[1])); own = json.load(open("pipeline/heads/vince/tripo/tripo.json"))["proof"]["ownPicks"]
+for k, v in own.items():
+    if k != "note":
+        d["picks"][k] = {"shapes": v["shapes"], "tick": None, "offsetSeconds": None, "blink": None, "bodyMouthOpen": None, "headPitchDeg": 0.0, "headYawDeg": 0.0, "line": v["line"]}
+json.dump(d, open(sys.argv[1], "w"), indent=1)
+P
 FACES="$(python3 -c "
 import json, sys
 p = json.load(open(sys.argv[1]))['picks'][sys.argv[2]]
@@ -35,6 +46,13 @@ seat() { # <folder with the two files> <out folder>
       node src/world/bench/holes.mjs --tier $t --normals 1 --place 0,1.2,0.9 --aim -0.83,1.285,0.0 --fov 16.67 --name seat3x --out "$ROOT/$2/$t" --faces "$FACES" > "$ROOT/$2/$t.log" 2>&1
     done )
 }
+if [ "${ONLY_STILLS:-0}" = "1" ]; then # the proof camera's two pictures and no seat: the two builds' stills side by side in time
+  $BL --background --factory-startup --python pipeline/heads/vince/tripo/proof_stills.py -- "$WORK/shell/vince-head.film.glb" "$WORK/stills_$PICK" film "$SAMPLES" "$WORK/laugh.json" "$PICK" > "$WORK/stills_$PICK.log" 2>&1 &
+  $BL --background --factory-startup --python pipeline/heads/vince/tripo/proof_stills.py -- "$WORK/before/vince-head.film.glb" "$WORK/before/stills_$PICK" film "$SAMPLES" "$WORK/laugh.json" "$PICK" > "$WORK/before/stills_$PICK.log" 2>&1 &
+  wait
+  python3 pipeline/heads/vince/tripo/pair_eyes.py "$WORK" "$SHEETS" "$OUT" "$PICK" "$BEFORE_COMMIT"
+  exit 0
+fi
 $BL --background --factory-startup --python pipeline/heads/vince/tripo/proof_stills.py -- "$WORK/shell/vince-head.film.glb" "$WORK/stills_$PICK" film "$SAMPLES" "$WORK/laugh.json" "$PICK" > "$WORK/stills_$PICK.log" 2>&1 &
 seat "$WORK/before" "$WORK/before/game_$PICK"
 wait

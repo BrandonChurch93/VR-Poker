@@ -191,7 +191,18 @@
    "note": "which of F2's panels a pick of laugh_faces.ts is laid beside",
    "laughPeak": "laugh",
    "smile": "laugh",
-   "blink": "rest"
+   "blink": "rest",
+   "eyeLookDownAt1": "rest"
+  },
+  "ownPicks": {
+   "note": "no faces of the player: one shape at a weight, to show that shape through the proof tools",
+   "eyeLookDownAt1": {
+    "shapes": {
+     "eyeLookDownLeft": 1,
+     "eyeLookDownRight": 1
+    },
+    "line": "eyeLookDown at 1 on both eyes and nothing else"
+   }
   },
   "tornOverM": 0.004,
   "hair": {
@@ -277,6 +288,10 @@
    "cheekSquintM": 0.0024,
    "evenings": 8,
    "upperLidHeldOverM": 0.004,
+   "eyeLookDownUpperLid": {
+    "Left": 0.797,
+    "Right": 0.787
+   },
    "underDeg": [
     -30,
     -55

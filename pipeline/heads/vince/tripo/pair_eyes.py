@@ -28,7 +28,8 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 T = json.load(open(os.path.join(HERE, "tripo.json"))); PRF = T["proof"]; R = T["fit"]["eyeballRadiusM"]
 GREY = (128, 128, 128)
 os.makedirs(OUT, exist_ok=True)
-NAMES = {"laughPeak": "laughs_peak", "smile": "smile", "blink": "blink"}
+NAMES = {"laughPeak": "laughs_peak", "smile": "smile", "blink": "blink", "eyeLookDownAt1": "eyeLookDown_at_1"}
+ONLY_STILLS = os.environ.get("ONLY_STILLS") == "1"            # the proof camera's two pictures and no seat
 DIRS = {"before": os.path.join(WORK, "before"), "now": os.path.join(WORK, "shell")}
 
 
@@ -44,10 +45,12 @@ COMMIT = git("rev-parse", "HEAD"); P8 = COMMIT[:8]; B8 = BEFORE[:8]
 CHANGES = len([l for l in git("status", "--porcelain", "--untracked-files=no").splitlines() if l.strip()])
 BUILD = {k: json.load(open(os.path.join(d, "fit_head.json"))) for k, d in DIRS.items()}
 LAUGH = json.load(open(os.path.join(WORK, "laugh.json"))); PK = LAUGH["picks"][PICK]
-G = json.load(open(os.path.join(WORK, "game.json")))
+G = None if ONLY_STILLS else json.load(open(os.path.join(WORK, "game.json")))
+# a pick of tripo.json proof.ownPicks is no face of the player: it has no tick
+OF = "of the faces' player" if PK["tick"] is not None else "which is not a face of the player (" + PK["line"] + ")"
 FACE = {"row": LAUGH["row"], "rowSeconds": LAUGH["rowSeconds"], "seed": LAUGH["seed"], "pick": PICK, "rule": LAUGH["note"], "tick": PK["tick"], "secondsAfterTheRowBegan": PK["offsetSeconds"], "shapes": PK["shapes"],
         "headPitchDegOfThatTick": PK["headPitchDeg"], "headYawDegOfThatTickNotApplied": PK["headYawDeg"], "playersBlink": PK["blink"],
-        "facesPlayer": "src/faces faceAt of the scratch worktree at " + G["scratchWorktreeCommit"]}
+        "facesPlayer": ("src/faces faceAt of the scratch worktree at " + G["scratchWorktreeCommit"]) if G else None}
 CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}; NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
 
@@ -168,7 +171,7 @@ panel = f2.crop((FP["at"][0] * w2, FP["at"][1] * h2, FP["at"][0] * w2 + w2, FP["
 ref = sheet_at(panel, PRF["frontMetresAPixel"], FP["eyeMidPx"], mpp, (eye_col, eye_row), tuple(S))
 fronts = [Image.open(os.path.join(DIRS["before"], f"stills_{PICK}", "film_front.png")).convert("RGB"), Image.open(os.path.join(WORK, f"stills_{PICK}", "film_front.png")).convert("RGB"), ref]
 STILL = {"engine": "Cycles, CPU", "light": LIGHT, "metresPerPixel": mpp, "sheetEyeLineRow": eye_row, "samples": SH["now"]["samples"], "views": SH["now"]["views"], "shapesWorn": SH["now"]["shapesWorn"], "shapesAskedAndNotInTheFile": SH["now"]["shapesAskedAndNotInTheFile"]}
-WHAT = f"the film tier of the fitted head wearing the shapes of the pick '{PICK}' of the faces' player, alone, from the front through the old head's proof camera (the head not pitched; each eyeball turned by the two angles its eyeLook weights stand for), "
+WHAT = f"the film tier of the fitted head wearing the shapes of the pick '{PICK}' {OF}, alone, from the front through the old head's proof camera (the head not pitched; each eyeball turned by the two angles its eyeLook weights stand for), "
 n = f"{P8}_{NM}_proof_camera_film_front_left_{B8}_middle_{P8}_right_F2_{PANEL}_panel.jpg"
 row_of(fronts).save(os.path.join(OUT, n), quality=90)
 record(n, WHAT + f"left: the build of the commit {BEFORE}. middle: the build of this commit. right: a copy of F2's {PANEL} panel at the same scale with its eye line on the same row.", STILL)
@@ -178,17 +181,19 @@ box = (round(eye_col - wide), round(eye_row - half), round(eye_col + wide), roun
 n = f"{P8}_{NM}_proof_camera_film_front_the_eyes_x2_rows_{B8}_{P8}_F2_{PANEL}_panel.jpg"
 col_of([x.crop(box).resize(((box[2] - box[0]) * 2, (box[3] - box[1]) * 2), Image.LANCZOS) for x in fronts]).save(os.path.join(OUT, n), quality=90)
 record(n, WHAT + f"a band of 190 by 70 mm about the eye line at twice the size. rows from the top: the build of the commit {BEFORE}; the build of this commit; a copy of F2's {PANEL} panel at the same scale.", STILL | {"bandPx": list(box)})
-SEAT = {"engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree", "light": "the game's own light at the scratch worktree's commit; skin, eye white and hair colour from the seat are the light's", "game": G,
-        "headBoneBackDeg": -PK["headPitchDeg"], "eyeballsTurnedDeg": eye_turn.turns(PK["shapes"]), "notApplied": "the tick's turn of the head (yaw), the body's action of the tick"}
 num = {}
-for k, d in DIRS.items():
-    num[k] = {}
-    for t in ("film", "rough"):
-        r = {x["face"]: x for x in json.load(open(os.path.join(d, f"game_{PICK}", t, f"{t}.seat3x.rows.json")))}[PICK]
-        num[k][t] = {"headPixels": r["headPixels"], "backFirstPixels": r["backFirst"], "ofThoseTheRoomShowsThrough": r["nothingOfTheHeadBehind"]}
-n = f"{P8}_{NM}_from_the_seat_x3_head_pitched_rows_film_rough_left_{B8}_right_{P8}.jpg"
-col_of([row_of([Image.open(os.path.join(DIRS[k], f"game_{PICK}", t, f"{t}.{PICK}.seat3x.lit.png")).convert("RGB") for k in ("before", "now")]) for t in ("film", "rough")]).save(os.path.join(OUT, n), quality=90)
-record(n, f"the fitted head standing on Vince's body in the game's own scene, drawn by the game's page from the seat (camera at 0, 1.2, 0.9 looking at -0.83, 1.285, 0.0, field of view 16.67 degrees: 3x), wearing the shapes of the pick '{PICK}' of the faces' player, the head bone pitched by the tick's pitch. rows: the film tier, the rough tier. left: the build of the commit {BEFORE}. right: the build of this commit. The files stood in for public/assets/men/vince-head.*.glb in the scratch worktree only.",
-       SEAT | {"numbers": num})
+if not ONLY_STILLS:
+    SEAT = {"engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree", "light": "the game's own light at the scratch worktree's commit; skin, eye white and hair colour from the seat are the light's", "game": G,
+            "headBoneBackDeg": -PK["headPitchDeg"], "eyeballsTurnedDeg": eye_turn.turns(PK["shapes"]), "notApplied": "the tick's turn of the head (yaw), the body's action of the tick"}
+    num = {}
+    for k, d in DIRS.items():
+        num[k] = {}
+        for t in ("film", "rough"):
+            r = {x["face"]: x for x in json.load(open(os.path.join(d, f"game_{PICK}", t, f"{t}.seat3x.rows.json")))}[PICK]
+            num[k][t] = {"headPixels": r["headPixels"], "backFirstPixels": r["backFirst"], "ofThoseTheRoomShowsThrough": r["nothingOfTheHeadBehind"]}
+    n = f"{P8}_{NM}_from_the_seat_x3_head_pitched_rows_film_rough_left_{B8}_right_{P8}.jpg"
+    col_of([row_of([Image.open(os.path.join(DIRS[k], f"game_{PICK}", t, f"{t}.{PICK}.seat3x.lit.png")).convert("RGB") for k in ("before", "now")]) for t in ("film", "rough")]).save(os.path.join(OUT, n), quality=90)
+    record(n, f"the fitted head standing on Vince's body in the game's own scene, drawn by the game's page from the seat (camera at 0, 1.2, 0.9 looking at -0.83, 1.285, 0.0, field of view 16.67 degrees: 3x), wearing the shapes of the pick '{PICK}' {OF}, the head bone pitched by the tick's pitch. rows: the film tier, the rough tier. left: the build of the commit {BEFORE}. right: the build of this commit. The files stood in for public/assets/men/vince-head.*.glb in the scratch worktree only.",
+           SEAT | {"numbers": num})
 print(json.dumps({"pick": PICK, "lids": LIDS, "seat": num, "eyes": EYES}))
 print("pictures written:", sorted(x for x in os.listdir(OUT) if x.startswith(P8)))

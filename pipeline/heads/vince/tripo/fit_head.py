@@ -505,6 +505,12 @@ def lay(Hd, name):
             lid_rise[nm_ + side] = e; lid_held[nm_ + side] = held
     for (ix, d_), nm_ in zip(Hd["tg"], Hd["names"]):
         nd = np.einsum("nij,nj->ni", Js[ix], d_)
+        if nm_.startswith("eyeLookDown"):
+            # the upper lid follows the eye down by the iris's own travel and no more (lead's B1132 (1)): the old head's
+            # shape carried its edge further at the ball's middle (MEASURED on film at 1: 15.55 / 15.75 mm where the
+            # iris goes 12.4), which at the laugh's eyeLookDown closed the eye from above
+            sd_ = nm_[len("eyeLookDown"):]
+            nd = nd * (1 - lid_held["eyeSquint" + sd_][ix] * (1 - K["lidRise"]["eyeLookDownUpperLid"][sd_]))[:, None]
         if nm_ in lid_rise:
             full = lid_rise[nm_].copy(); full[ix] += nd * (1 - lid_held[nm_][ix])[:, None]; old = np.zeros((len(P), 3)); old[ix] = d_
             ix = np.where(np.linalg.norm(full, axis=1) > 0)[0]; nd = full[ix]; d_ = old[ix]
