@@ -188,27 +188,44 @@ export const BUILT_PARTS: ReadonlySet<string> = new Set([
 ]);
 
 /**
+ * The parts of bought things whose model the shop has built (src/shop/props3d.ts). The table makes no shape
+ * for a thing of such a part, plain or otherwise: the shop's drawer (src/shop/draw3d.ts) draws it wherever
+ * it is, and says so on the stage's root while it is up (`userData.shopDrawsBought`). Asked to draw one all
+ * the same (no drawer of the shop's on this stage, or a thing with no `data.bought`), the table fails by the
+ * part's name. Rulings B441 (3), B500 (1) and B522 (5); the shop's commit 10d0e034, taken in by the table's hand.
+ */
+const SHOP_DRAWS = new Set<string>();
+const shopDrawsIt = (part: string): (() => never) => {
+  SHOP_DRAWS.add(part);
+  return (): never => {
+    throw new Error(`The table was asked to draw a thing of the part ${part}. The shop has built its model and draws it itself; no stand-in shape is drawn for it. The shop's scene is not up on this stage, or the thing carries no data.bought.`);
+  };
+};
+/** The parts the shop draws: a test reads them. */
+export const SHOP_DRAWN_PARTS: ReadonlySet<string> = SHOP_DRAWS;
+/**
  * Flags a loose thing's shape by the part it stands in for, for the parts that are not built yet. Each id is
  * written out in its own call: the parts check reads the source for them.
  */
 const FLAG: Record<string, (stage: Stage, o: THREE.Object3D) => void> = {
   "table.thing.banded-stack": (s, o) => s.standIn("table.thing.banded-stack", o),
   "shop.house-card": (s, o) => s.standIn("shop.house-card", o),
-  "shop.item.darts": (s, o) => s.standIn("shop.item.darts", o),
+  "shop.item.darts": shopDrawsIt("shop.item.darts"),
   // The bought things that are not a second copy of a thing of the table (the lead's ruling, Dec 4, 2026,
   // 4:27 PM MT): the shop's builder writes their rows in kinds.ts; a thing of such a kind draws as its
   // stand-in shape under its own part of parts/PARTS.json until the shop builds its model.
-  "shop.item.ball": (s, o) => s.standIn("shop.item.ball", o),
+  // Eight of them, and the darts above, have their model: no stand-in is flagged for them and none is made.
+  "shop.item.ball": shopDrawsIt("shop.item.ball"),
   "shop.item.quarters": (s, o) => s.standIn("shop.item.quarters", o),
   "shop.item.camera": (s, o) => s.standIn("shop.item.camera", o),
-  "shop.item.boombox": (s, o) => s.standIn("shop.item.boombox", o),
-  "shop.item.hairspray": (s, o) => s.standIn("shop.item.hairspray", o),
-  "shop.item.flare": (s, o) => s.standIn("shop.item.flare", o),
+  "shop.item.boombox": shopDrawsIt("shop.item.boombox"),
+  "shop.item.hairspray": shopDrawsIt("shop.item.hairspray"),
+  "shop.item.flare": shopDrawsIt("shop.item.flare"),
   "shop.item.firecrackers": (s, o) => s.standIn("shop.item.firecrackers", o),
-  "shop.item.bottle-rocket": (s, o) => s.standIn("shop.item.bottle-rocket", o),
-  "shop.item.extinguisher": (s, o) => s.standIn("shop.item.extinguisher", o),
-  "shop.item.clippers": (s, o) => s.standIn("shop.item.clippers", o),
-  "shop.item.tonic": (s, o) => s.standIn("shop.item.tonic", o),
+  "shop.item.bottle-rocket": shopDrawsIt("shop.item.bottle-rocket"),
+  "shop.item.extinguisher": shopDrawsIt("shop.item.extinguisher"),
+  "shop.item.clippers": shopDrawsIt("shop.item.clippers"),
+  "shop.item.tonic": shopDrawsIt("shop.item.tonic"),
 };
 /** Every kind's part is built (BUILT_PARTS) or has a flag above, never both: a kind added without either fails in the browser's first build and in tests/table.draw.test.ts. */
 export const FLAGGED_PARTS: readonly string[] = Object.keys(FLAG);
@@ -733,6 +750,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const manyOf = (name: string, kindName: string, room: () => number, geometry: () => THREE.BufferGeometry, material: () => THREE.Material | THREE.Material[], part: string): Instances => {
     let m = many.get(name);
     if (!m) {
+      // Before any shape is made: a part whose model the shop has built gets none here.
+      if (SHOP_DRAWS.has(part)) FLAG[part](stage, root);
       const given = material();
       const isGlbProp = Boolean(glb?.props.has(kindName));
       const isLit = isGlbProp || Boolean(glb);
@@ -798,6 +817,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const shapeOf = (t: Thing): THREE.Object3D => {
     let obj = shapes.get(t.id);
     if (!obj) {
+      if (SHOP_DRAWS.has(kindOf(t.kind).part)) FLAG[kindOf(t.kind).part](stage, root);
       const grp = glb?.props.get(t.kind)?.group;
       if (grp) {
         obj = cloneGroupZeroAlloc(grp);
@@ -885,6 +905,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   // Pre-allocate all prop geometries, materials, and instanced meshes during buildTable so draw()
   // performs zero per-tick BufferGeometry / Material / Texture / InstancedBufferAttribute allocations.
   for (const [kindName, kind] of Object.entries(KINDS)) {
+    // Nothing is made for a kind the shop draws.
+    if (SHOP_DRAWS.has(kind.part)) continue;
     if (isAlone(kindName)) {
       if (!glb?.props.get(kindName)?.group) {
         geometryOf(kindName);
@@ -1035,8 +1057,14 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       }
     }
     const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t?.kind === kindName ? 1 : 0), 0));
+    // One copy of a bought thing (rulings B408 and B421, point 3): while the shop's scene is up it draws its
+    // own model of every thing that carries `data.bought`, and says so on the stage's root. Such a thing is
+    // passed over here by its own `data.bought`, not by its kind: the table's own lighter, glasses, bottle
+    // and dice carry none and are drawn. The same words as boughtUidOf in src/shop/things.ts.
+    const shopDrawsBought = stage.root.userData.shopDrawsBought === true;
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
+      if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0) continue;
       const override = salPropPoses.get(t.id);
       const pos = sanitizeDrawPos(override ? override.p : t.p);
       const quat = sanitizeDrawQuat(override ? override.q : t.q);

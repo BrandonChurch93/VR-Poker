@@ -22,9 +22,9 @@ import {
 } from "./menu";
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { KINDS } from "../scenes/table/kinds";
-import { buildShopPropMesh, buildShopThingMesh, disposeObject3D } from "./props3d";
+import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
 import { buildFlareFx } from "./flare3d";
-import { drawnThings, SHOP_MODEL_OF_KIND } from "./things";
+import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 
 export {
   applyHouseCardHoverHit,
@@ -1351,15 +1351,16 @@ export const buildShopScene = (
   cardMesh.visible = false;
   group.add(cardMesh);
 
-  // The shop's models of the loose things that are the shop's to draw (src/shop/things.ts), each at the pose of
-  // its thing in world.things (the lead's ruling B357: the table makes, slides and takes away every bought thing;
-  // the shop draws its model where the thing is, held or loose, and places none itself).
+  // The shop's model of every bought thing (src/shop/things.ts), each at the pose of its thing in world.things
+  // (the lead's ruling B357: the table makes, slides and takes away every bought thing; the shop draws its model
+  // where the thing is, held or loose, and places none itself). One copy (the lead's rulings B408 and B421,
+  // point 3): while this scene is up it says so on the stage's root, and the table's draw passes over every
+  // thing that carries `data.bought`; taken down, it takes the word back and the table draws them again.
   const activePropsGroup = new THREE.Group();
   activePropsGroup.name = "shop.active.props";
   group.add(activePropsGroup);
+  stage.root.userData.shopDrawsBought = true;
   const thingModels = new Map<string, THREE.Group>();
-  /** The table's plain shapes of the kinds the shop draws ("every <kind>"), hidden while the shop draws them. */
-  const hiddenKindShapes = new Map<string, THREE.Object3D>();
   let lastThings: readonly Thing[] = [];
   let lastServe: World["shop"]["serve"] = null;
 
@@ -1501,19 +1502,37 @@ export const buildShopScene = (
    * thing that stands or lies on the felt neither sinks into it nor floats.
    */
   const buildThingModel = (t: Thing): THREE.Group | null => {
-    const item = SHOP_MODEL_OF_KIND[t.kind] as ShopItemId;
-    const model = buildShopThingMesh(item);
+    const item = (SHOP_MODEL_OF_KIND[t.kind] as ShopItemId | undefined) ?? null;
+    const row = KINDS[t.kind];
+    const model = buildShopKindMesh(t.kind, item, { shape: row.shape, size: row.size, colour: row.colour });
     if (!model) return null;
     model.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(model);
+    if (box.isEmpty()) return null;
+    const want = row.size;
+    // The lighter (B535, 1): the table's kind stands now (0.0684 x 0.0694 x 0.013 m, src/scenes/table/kinds.ts)
+    // and the model comes laid on its back with its lid toward -z. While the kind's box is taller than it is
+    // deep and the model lies, the model is turned up again, lid on top, to stand in its kind's box. Without
+    // this the lying model, 0.016 m high, was scaled until that height was the box's 0.0694 m: drawn
+    // 0.247 x 0.069 x 0.300 m (MEASURED by tests/shop.props3d.audit.test.ts and tests/shop.things3d.test.ts).
+    if (t.kind === "lighter" && want[1] > want[2]) {
+      const lying = box.getSize(new THREE.Vector3());
+      if (lying.y < lying.z) {
+        const up = new THREE.Matrix4().makeRotationX(Math.PI / 2);
+        for (const child of model.children) child.applyMatrix4(up);
+        model.updateMatrixWorld(true);
+        box.setFromObject(model);
+      }
+    }
     const size = box.getSize(new THREE.Vector3());
     const centre = box.getCenter(new THREE.Vector3());
-    const want = KINDS[t.kind].size;
     const axis = want[0] >= want[1] && want[0] >= want[2] ? 0 : want[1] >= want[2] ? 1 : 2;
     const have = size.getComponent(axis);
     const k = have > 1e-6 ? want[axis] / have : 1;
     model.scale.setScalar(k);
     model.userData.thing = t.id;
+    model.userData.thingId = t.id;
+    model.userData.boughtUid = boughtUidOf(t);
     model.userData.kind = t.kind;
     model.userData.item = item;
     model.userData.scale = k;
@@ -1521,20 +1540,6 @@ export const buildShopScene = (
     return model;
   };
   const scratchMiddle = new THREE.Vector3();
-
-  const hideKindShape = (kind: string): void => {
-    let shape = hiddenKindShapes.get(kind);
-    if (!shape || !shape.parent) {
-      shape = stage.root.getObjectByName(`every ${kind}`) ?? undefined;
-      if (shape) hiddenKindShapes.set(kind, shape);
-      else hiddenKindShapes.delete(kind);
-    }
-    if (shape) shape.visible = false;
-  };
-  const showKindShapes = (): void => {
-    for (const shape of hiddenKindShapes.values()) shape.visible = true;
-    hiddenKindShapes.clear();
-  };
 
   const syncThings = (world: Readonly<World>, hideForBench: boolean): void => {
     activePropsGroup.visible = !hideForBench;
@@ -1561,7 +1566,6 @@ export const buildShopScene = (
       holder.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
       scratchMiddle.set(middle[0], middle[1], middle[2]).applyQuaternion(holder.quaternion);
       holder.position.set(t.p[0] - scratchMiddle.x, t.p[1] - scratchMiddle.y, t.p[2] - scratchMiddle.z);
-      hideKindShape(t.kind);
       changed = true;
     }
     if (thingModels.size > list.length) {
@@ -1747,7 +1751,7 @@ export const buildShopScene = (
         disposeObject3D(holder);
       }
       thingModels.clear();
-      showKindShapes();
+      delete stage.root.userData.shopDrawsBought;
       lastThings = [];
       lastServe = null;
       flareFx.dispose();

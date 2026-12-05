@@ -23,7 +23,7 @@ import { drawnCountOf, middleOfModel, SHOP_DRAWN_ITEMS, testPlaceOf, withTable }
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
 // game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
-// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+// things on the menu the shop draws a model for each thing of all eighteen (B421, point 3; it was eleven).
 const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 
 /** A model is on its thing: the middle of its box on the thing's `p`, turned as the thing is turned. */
@@ -529,22 +529,19 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
       const itsThings = world.things.list.filter((t) => t.data && t.data.bought === world.shop.bought[0].uid);
       expect(itsThings, `${item.id} things`).toHaveLength(BOUGHT[item.id].count);
       for (const t of itsThings) expect(t.kind, `${item.id} kind`).toBe(BOUGHT[item.id].kind);
-      if (!SHOP_DRAWN_ITEMS.includes(item.id)) {
-        // A second copy of one of the table's own things: the table's model is the one drawn, the shop draws none.
-        expect(drawer.activePropsGroup.children, `${item.id} is the table's to draw`).toHaveLength(0);
-        engine.onNewNight();
-        soundCursor = engine.syncWorld(world, soundCursor);
-        drawer.draw(world, makeFrame(i * 3 + 2), engine.menu, engine.availableDollars);
-        expect(world.shop.bought, `${item.id} world.shop.bought cleared`).toHaveLength(0);
-        expect(world.things.list.filter((t) => t.data && typeof t.data.bought === "string"), `${item.id} things cleared`).toHaveLength(0);
-        continue;
+      // B421, point 3: every bought thing is the shop's to draw, the seven second copies too (before it the shop
+      // drew none for them and this test passed them by): a model for each thing the table made for the order
+      // (two dice, three darts), each on its own thing with its foot on the felt.
+      expect(SHOP_DRAWN_ITEMS, item.id).toContain(item.id);
+      expect(drawer.activePropsGroup.children, `${item.id} mounted prop`).toHaveLength(BOUGHT[item.id].count);
+      for (const one of drawer.activePropsGroup.children) {
+        expect(one.name).toBe(item.id === "dice" ? "shop.thing.die" : item.id === "darts" ? "shop.thing.dart" : `shop.prop.${item.id}`);
+        expectModelOnThing(one, itsThings.find((t) => t.id === one.userData.thing)!, item.id);
+        one.updateMatrixWorld(true);
+        expect(new THREE.Box3().setFromObject(one).min.y, `${item.id} foot on the felt`).toBeCloseTo(TABLE.feltY, 4);
       }
-      expect(drawer.activePropsGroup.children, `${item.id} mounted prop`).toHaveLength(1);
-      const mounted = drawer.activePropsGroup.children[0];
-      expect(mounted.name).toBe(`shop.prop.${item.id}`);
-      expectModelOnThing(mounted, itsThings[0], item.id);
-      mounted.updateMatrixWorld(true);
-      expect(new THREE.Box3().setFromObject(mounted).min.y, `${item.id} foot on the felt`).toBeCloseTo(TABLE.feltY, 4);
+      expect(new Set(drawer.activePropsGroup.children.map((c) => c.userData.thing)).size, `${item.id}: one model a thing`).toBe(BOUGHT[item.id].count);
+      const mounted = drawer.activePropsGroup;
 
       // Spy on EVERY Three.js geometry, material, and texture owned by this mounted 3D prop
       const res = collectResources(mounted);
@@ -577,7 +574,8 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
       for (const spy of texSpies) expect(spy, `${item.id} leaked texture`).toHaveBeenCalledTimes(1);
     }
 
-    // Part B: all 18 bought at once: a model for each of the eleven that are the shop's to draw, each on its thing.
+    // Part B: all 18 bought at once: a model for each of the 21 things of the eighteen orders, each on its thing
+    // (B421, point 3; it was eleven models when the seven second copies were the table's to draw).
     // (This part also measured that no two models at the shop's fixed places touched. The places are gone: where a
     // bought thing lands is the table's system's to choose and to test.)
     world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ uid: `bought.${idx + 1}`, item: item.id, tick: 100 + idx }));
@@ -594,12 +592,14 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
       },
       200,
     );
-    expect(drawnCountOf(world.shop.bought)).toBe(11);
-    expect(drawer.activePropsGroup.children).toHaveLength(11);
+    expect(drawnCountOf(world.shop.bought)).toBe(21);
+    expect(drawer.activePropsGroup.children).toHaveLength(21);
     for (const model of drawer.activePropsGroup.children) {
       const thing = world.things.list.find((t) => t.id === model.userData.thing)!;
       expect(thing, model.name).toBeDefined();
-      expect(model.name).toBe(`shop.prop.${thing.data.item}`);
+      // B421, point 3: one die and one dart are models of their own names (the order's model was the pair, the three).
+      const item = thing.data.item as string;
+      expect(model.name).toBe(item === "dice" ? "shop.thing.die" : item === "darts" ? "shop.thing.dart" : `shop.prop.${item}`);
       expectModelOnThing(model, thing, model.name);
     }
 

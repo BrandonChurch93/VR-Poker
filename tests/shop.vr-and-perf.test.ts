@@ -30,7 +30,7 @@ import { drawnCountOf, tableStandIn, withTable } from "./shop.things-helper";
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
 // game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
-// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+// things on the menu the shop draws a model for each thing of all eighteen (B421, point 3; it was eleven).
 const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 const DRAWN_OF_18 = drawnCountOf(SHOP_ITEMS.map((item) => ({ item: item.id })));
 
@@ -368,7 +368,8 @@ describe("Shop Pass 27: 360-degree VR Frustum-Culling Safety & 1,000-Tick Zero-G
           // Draw without external updateMatrixWorld to verify drawer keeps matrixWorld fresh immediately
           drawer.draw(world, makeFrame(poseIdx), state, 200);
 
-          expect(DRAWN_OF_18).toBe(11);
+          // B421, point 3: a model for each thing of all eighteen (two dice, three darts), 21; it was eleven.
+          expect(DRAWN_OF_18).toBe(21);
           expect(drawer.activePropsGroup.children.length).toBe(DRAWN_OF_18);
           const meshes = collectMeshes(drawer.group).filter((m) => m.visible);
           expect(meshes.length).toBeGreaterThanOrEqual(DRAWN_OF_18 + 1);
@@ -511,7 +512,7 @@ describe("Shop Pass 27: 360-degree VR Frustum-Culling Safety & 1,000-Tick Zero-G
           sys.draw!(world, makeFrame(simTick));
         }
 
-        // Open house card; all 18 bought things are on the table, eleven of them the shop's models
+        // Open house card; all 18 bought things are on the table, all the shop's models (21; B421, point 3)
         sys.step(world, makeInputs(["shop.card.pick"]), simTick++, ctx);
         tableStandIn(world);
         sys.draw!(world, makeFrame(simTick));

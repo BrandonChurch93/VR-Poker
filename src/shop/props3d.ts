@@ -787,6 +787,54 @@ export const buildShopThingMesh = (id: ShopItemId): THREE.Group => {
   return g;
 };
 
+/**
+ * The shop's model of one thing of a kind, as it is in the room. An order of dice is two things and an order of
+ * darts three, each with its own place: one die, one dart, lying along +z as the kind's row says, and not the
+ * pair or the three of the card's picture. A kind with no model of the shop's yet (a loose quarter, one
+ * firecracker, a print) is a plain piece of the kind's size and colour.
+ */
+export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: { shape: "disc" | "box"; size: readonly [number, number, number]; colour: number }): THREE.Group => {
+  if (kind === "die") {
+    const g = new THREE.Group();
+    g.name = "shop.thing.die";
+    const atlasTex = dieAtlasTexture();
+    addMesh(g, makeDieGeometry(0.022, [2, 5, 3, 4, 1, 6]), new THREE.MeshStandardMaterial({ color: atlasTex ? 0xffffff : 0x9c1e1a, map: atlasTex, roughness: 0.62, metalness: 0.02 }), [0, 0.011, 0]);
+    return mergeByMaterial(g);
+  }
+  if (kind === "dart") {
+    const g = new THREE.Group();
+    g.name = "shop.thing.dart";
+    // Two materials a dart, so an order of three is six meshes (an item's bound is eight): the brass barrel and
+    // the steel point are one metal, their two colours in the corners (the order's model of three had them apart,
+    // roughness 0.36 and 0.30, metalness 0.65 and 0.80).
+    const metal = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.34, metalness: 0.7 });
+    const red = mat(0xb52420, 0.74, 0.0);
+    addMesh(g, withVertexColor(new THREE.CylinderGeometry(0.004, 0.003, 0.044, 12), 0xc59a3a), metal, [0, 0.007, 0], [Math.PI / 2, 0, 0]);
+    addMesh(g, withVertexColor(new THREE.ConeGeometry(0.0022, 0.022, 10), 0x9ea2a6), metal, [0, 0.007, 0.032], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.002, 0.002, 0.028, 10), red, [0, 0.007, -0.034], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.BoxGeometry(0.016, 0.0014, 0.020), red, [0, 0.007, -0.044]);
+    addMesh(g, new THREE.BoxGeometry(0.0014, 0.014, 0.020), red, [0, 0.007, -0.044]);
+    return mergeByMaterial(g);
+  }
+  if (item) {
+    const g = buildShopThingMesh(item);
+    // The table's lighter lies flat, 57 mm long along z and 13 mm high (src/scenes/table/kinds.ts); the model of
+    // the card's picture stands. Laid on its back, its face up and its lid toward -z.
+    if (kind === "lighter") {
+      const m = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
+      for (const child of g.children) child.applyMatrix4(m);
+      g.updateMatrixWorld(true);
+    }
+    return g;
+  }
+  const g = new THREE.Group();
+  g.name = `shop.thing.plain.${kind}`;
+  const [x, y, z] = plain.size;
+  const shape = plain.shape === "disc" ? new THREE.CylinderGeometry(x / 2, x / 2, y, 16) : new THREE.BoxGeometry(x, y, z);
+  addMesh(g, shape, mat(plain.colour, 0.7, 0.0), [0, y / 2, 0]);
+  return g;
+};
+
 /** A point of a model of buildShopPropMesh, in the model as buildShopThingMesh turns it. */
 export const pointInThingMesh = (id: ShopItemId, p: readonly [number, number, number]): [number, number, number] => {
   const turn = THING_TURN[id];

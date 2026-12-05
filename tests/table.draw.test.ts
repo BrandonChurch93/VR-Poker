@@ -194,11 +194,12 @@ describe("the table drawn as plain shapes, with no browser", () => {
     expect(plane.width).toBeLessThanOrEqual(box[0] + 1e-9);
     expect(plane.height).toBeLessThanOrEqual(box[2] + 1e-9);
     expect(plane.width / plane.height).toBeCloseTo(widthM / heightM, 9);
-    // Its upper side, facing up, just over the card. And the open end, written down where it is seen: the
-    // card on the felt is smaller than the size its words are read at.
+    // Its upper side, facing up, just over the card. The picture is not shrunk: since the words' B485 the
+    // page's picture takes its size from the card's own box (KINDS.ranking_card.size), so the card on the felt
+    // is the size its words are read at. (Before the join carried B485 this line held the open end, `< 1`.)
     face.updateWorldMatrix(true, false);
     expect(new THREE.Vector3(0, 0, 1).transformDirection(face.matrixWorld).y).toBeGreaterThan(0.999);
-    expect(shrink).toBeLessThan(1);
+    expect(shrink).toBeCloseTo(1, 9);
   });
 
   it("draws the line on the ring of LINE.radius, an arc before every seat, just over the felt", async () => {
