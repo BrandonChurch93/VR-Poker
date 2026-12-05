@@ -389,8 +389,8 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
         const drawer = buildShopScene(stage, makeCtx());
 
         // Verify tier-specific House Card canvas texture dimensions & anisotropy
-        const cardMats = drawer.cardMesh.material as THREE.MeshStandardMaterial[];
-        const faceTex = cardMats[2].map as THREE.CanvasTexture;
+        const cardMat = drawer.cardMesh.material as THREE.MeshStandardMaterial;
+        const faceTex = cardMat.map as THREE.CanvasTexture;
         expect(faceTex, `cycle ${cycle} (${tier}) card face texture`).toBeInstanceOf(THREE.CanvasTexture);
         expect(faceTex.anisotropy).toBe(tier === "rough" ? 2 : 8);
         const faceCanvas = faceTex.image as HTMLCanvasElement;
