@@ -3874,15 +3874,18 @@ def apply_pass19_step3_rest_sculpt(H):
         Q[:, 0] -= np.sign(x) * 0.0022 * w_chin_cor
         Q[:, 1] += 0.0014 * w_chin_cor
 
-        # --- Step 3(e): Broaden upper crown dome toward F1's 127 px at 10 px below top ---
-        w_cr_z = _sm(0.050, 0.092, z)
-        w_cr_x = _sm(0.010, 0.048, ax)
-        # Gently widen upper crown dome (+3.5 mm per side near top, smooth round arch)
-        Q[:, 0] += np.sign(x) * 0.0035 * w_cr_z * w_cr_x
+        # --- Step 3(e): B592 (3)(b) Smooth, broad, taller rounded crown dome (W/H 0.82 -> ~0.74) ---
+        w_cr_z = _sm(0.042, 0.092, z)
+        w_cr_x = _sm(0.012, 0.052, ax)
+        # Broaden upper forehead/crown smoothly (+7.5 mm per side so dome is wide & round, never pinched at temples)
+        Q[:, 0] += np.sign(x) * 0.0075 * w_cr_z * w_cr_x * (1.0 - _sm(0.092, 0.125, ax))
         w_sh_x = _sm(0.020, 0.052, ax) * (1.0 - _sm(0.072, 0.096, ax))
         Q[:, 2] += 0.0010 * _sm(0.072, 0.094, z) * w_sh_x
+        # Lift entire upper crown dome smoothly (+13.5 mm +Z) across full head width (no temple step)
+        w_dome_tall = _sm(0.028, 0.092, z) * (1.0 - _sm(0.100, 0.145, ax)) * (1.0 - _sm(0.125, 0.185, y))
+        Q[:, 2] += 0.0135 * w_dome_tall
 
-        # --- Step 3(f): B537 (e) + B549 (3) Ears, Outline (jowls/lower cheeks), and Arched Thick Brows ---
+        # --- Step 3(f): B537 (e) + B549 (3) + B592 (3)(b) Ears, Pear-Shaped Lower Face / Jowls / Ball Chin / Double Chin ---
         # 1. Lift & flare ONLY the ear pinna (y in 0.090..0.155) upward (+14 mm Z) and outward (+8.5 mm X)
         #    so the ear's widest rim sits at cheek_ear (dy=+42) matching F1 instead of drooping to nose_base.
         w_ear_x = _sm(0.088, 0.104, ax)
@@ -3893,8 +3896,8 @@ def apply_pass19_step3_rest_sculpt(H):
         Q[:, 1] -= 0.0040 * w_ear_base + 0.0030 * w_ear_mid
         Q[:, 2] += 0.0060 * w_ear_mid
 
-        # 2. Broaden heavy lower cheeks & jowls (z in -0.155..-0.058, full side-cheek depth y < 0.125)
-        #    so nose_base, mouth_hi, and jowl_chin land within 3 mm of F1 on both sides while keeping eye_line clean.
+        # 2. Broaden & hang lower jowls smoothly from lower cheek down to jaw corner
+        #    so width at 0.85 H reaches ~0.92-0.95 W (F1 0.94) with a smooth U/pear outline (no mushroom flare).
         w_jowl_out = (
             _sm(0.050, 0.076, ax)
             * _sm(-0.155, -0.120, z)
@@ -3902,6 +3905,55 @@ def apply_pass19_step3_rest_sculpt(H):
             * (1.0 - _sm(0.105, 0.135, y))
         )
         Q[:, 0] += np.sign(x) * 0.0062 * w_jowl_out
+
+        # B592 (3)(b) Smooth heavy lower jowls (z = -168..-75 mm) filling the jaw taper cleanly + hanging jowl in side view
+        w_jowl_low = (
+            _sm(0.038, 0.076, ax)
+            * _sm(-0.172, -0.136, z)
+            * (1.0 - _sm(-0.095, -0.062, z))
+            * (1.0 - _sm(0.065, 0.110, y))
+        )
+        Q[:, 0] += np.sign(x) * 0.0125 * w_jowl_low
+        Q[:, 1] -= 0.0035 * w_jowl_low
+        Q[:, 2] -= 0.0090 * w_jowl_low
+
+        # B592 (3)(b) Labiomental fold directly under lower lip (z ~ -96 mm) separating lower lip from ball chin
+        w_mento = (
+            np.exp(-0.5 * (ax / 0.030) ** 2)
+            * np.exp(-0.5 * ((z - (-0.096)) / 0.0060) ** 2)
+            * (1.0 - _sm(-0.022, -0.002, y))
+        )
+        Q[:, 1] += 0.0068 * w_mento
+
+        # B592 (3)(b) Protruding round ball chin (z ~ -124 mm, curved across x) eliminating flat horizontal chin bottom
+        w_ball_chin = (
+            np.exp(-0.5 * (ax / 0.033) ** 2)
+            * np.exp(-0.5 * ((z - (-0.124)) / 0.016) ** 2)
+            * (1.0 - _sm(-0.012, 0.015, y))
+        )
+        Q[:, 1] -= 0.0125 * w_ball_chin
+        Q[:, 2] -= 0.0085 * w_ball_chin
+
+        # B592 (3)(b) Crisp submental crease directly under ball chin (z ~ -148 mm) separating ball chin & second chin
+        w_sub_crease = (
+            np.exp(-0.5 * (ax / 0.052) ** 2)
+            * np.exp(-0.5 * ((z - (-0.148)) / 0.0055) ** 2)
+            * _sm(-0.050, -0.028, y)
+            * (1.0 - _sm(-0.004, 0.018, y))
+        )
+        Q[:, 1] += 0.0055 * w_sub_crease
+        Q[:, 2] += 0.0055 * w_sub_crease
+
+        # B592 (3)(b) Rounded hanging second chin / submental roll beneath ball chin & jowls (deepest at x=0, curving up at sides)
+        w_dbl_chin = (
+            np.exp(-0.5 * (ax / 0.056) ** 2)
+            * _sm(-0.188, -0.164, z)
+            * (1.0 - _sm(-0.146, -0.130, z))
+            * _sm(-0.036, -0.008, y)
+            * (1.0 - _sm(0.046, 0.080, y))
+        )
+        Q[:, 1] -= 0.0095 * w_dbl_chin
+        Q[:, 2] -= 0.0185 * w_dbl_chin
 
         # B568 (4): Fill sub-zygomatic cheek hollow beside the mouth (-3.6 mm -Y) so dark shadow blotches even out
         w_hollow_fill = (
