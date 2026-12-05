@@ -469,6 +469,9 @@ describe("Shop Pass 27: 360-degree VR Frustum-Culling Safety & 1,000-Tick Zero-G
         const ctx = makeCtx();
         const stage = makeStage(tier);
         const world = makeWorldWithHouseCard(null, false);
+        // The cap (B813, src/shop/cap.ts): with eight bought things in the head's view a ninth order waits under
+        // the table. The head looks behind the player, so every order comes and the oldest goes before it.
+        world.hands.head.q = [0, 1, 0, 0];
 
         sys.init(world, ctx);
         await sys.build!(stage, ctx);

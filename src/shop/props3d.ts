@@ -716,10 +716,19 @@ const buildPeanuts = (asThing = false): THREE.Group => {
   const h = (card: number, thing: number): number => (asThing ? thing : card);
 
   // Bowl foot, flared body, rim lip, and roasted base mound
-  addMesh(g, new THREE.CylinderGeometry(0.022, 0.020, h(0.006, 0.004), 20), bowlWood, [0, h(0.003, 0.002), 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.038, 0.022, h(0.026, 0.017), 20), bowlWood, [0, h(0.019, 0.0125), 0]);
-  addMesh(g, new THREE.TorusGeometry(0.037, 0.0028, 10, 22), bowlWood, [0, h(0.032, 0.0212), 0], [Math.PI / 2, 0, 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.033, 0.024, 0.008, 16), moundBase, [0, h(0.027, 0.0165), 0]);
+  // The bowl that stands in the room is cut with fewer sides (the lead's B813: 2,284 triangles to 804), and its
+  // foot and body have no end faces: the foot stands on the cloth, the body's mouth is filled by the mound.
+  if (asThing) {
+    addMesh(g, new THREE.CylinderGeometry(0.022, 0.020, 0.004, 12, 1, true), bowlWood, [0, 0.002, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.038, 0.022, 0.017, 16, 1, true), bowlWood, [0, 0.0125, 0]);
+    addMesh(g, new THREE.TorusGeometry(0.037, 0.0028, 5, 16), bowlWood, [0, 0.0212, 0], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.033, 0.024, 0.008, 12), moundBase, [0, 0.0165, 0]);
+  } else {
+    addMesh(g, new THREE.CylinderGeometry(0.022, 0.020, 0.006, 20), bowlWood, [0, 0.003, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.038, 0.022, 0.026, 20), bowlWood, [0, 0.019, 0]);
+    addMesh(g, new THREE.TorusGeometry(0.037, 0.0028, 10, 22), bowlWood, [0, 0.032, 0], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.033, 0.024, 0.008, 16), moundBase, [0, 0.027, 0]);
+  }
 
   // Heaped peanut shells across the top of the bowl
   const shells: readonly { pos: [number, number, number]; rot: [number, number, number]; warm: boolean }[] = [
@@ -734,7 +743,7 @@ const buildPeanuts = (asThing = false): THREE.Group => {
     { pos: [0.023, h(0.032, 0.0222), -0.002], rot: [Math.PI / 2 - 0.16, -0.30, -0.25], warm: false },
   ];
   for (const s of shells) {
-    addMesh(g, new THREE.CapsuleGeometry(0.0056, 0.0095, 4, 10), s.warm ? shellWarm : shellLight, s.pos, s.rot);
+    addMesh(g, new THREE.CapsuleGeometry(0.0056, 0.0095, asThing ? 2 : 4, asThing ? 6 : 10), s.warm ? shellWarm : shellLight, s.pos, s.rot);
   }
   return mergeByMaterial(g);
 };

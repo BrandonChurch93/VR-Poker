@@ -174,8 +174,9 @@ describe("a bought thing on the rough tier: one shape, one material, the film ti
       expect(model.scale.distanceTo(other.scale), `${thing}: scale`).toBeLessThan(1e-12);
       expect(model.userData.middle, `${thing}: middle`).toEqual(other.userData.middle);
     }
-    // 9,402 triangles for the eighteen buys, as counted on the join's rough frame (shop_pass41)
-    expect(triangles).toBe(9402);
+    // 7,922 triangles for the eighteen buys. It was 9,402, as counted on the join's rough frame (shop_pass41),
+    // until the bowl of peanuts was cut from 2,284 to 804 (the lead's B813).
+    expect(triangles).toBe(7922);
     console.log(`MEASURED the eighteen buys, rough against film: ${triangles} triangles carry the same colour, roughness and metalness; the boxes differ by ${(worst * 1000).toExponential(2)} mm at most`);
     rough.shop.dispose();
     film.shop.dispose();

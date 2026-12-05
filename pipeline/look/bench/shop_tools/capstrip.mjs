@@ -1,0 +1,149 @@
+#!/usr/bin/env node
+// VRPOKER_AGENT=<name> node pipeline/look/bench/shop_tools/capstrip.mjs --out <folder outside the repo> [--tier rough]
+//     [--things a,b,c,...] [--ninth <thing>] [--gap 330] [--look 240] [--away 400] [--back 300] [--yaw 170] [--pitch -35] [--jpeg]
+// THE CAP ON BOUGHT THINGS, AS PICTURES FROM THE SEAT (the lead's B813; src/shop/cap.ts).
+// One take: the things of --things are bought one after another until eight stand in the room, the head looking at
+// the table as it does with no hands on (the take's own still head). Then --ninth is bought; it waits under the
+// table while the head's view holds every thing. --look ticks later the head turns --yaw degrees to the player's
+// left (8 degrees a tick) and comes level, stays turned --away ticks and turns back. The take's rows of things say on which tick
+// an order went: the first tick a bought thing is "away".
+// Written, each with its record:
+//   <name>_1  the drawn frame before the head starts to turn: the player's eyes
+//   <name>_2  the last drawn frame on which the thing still stands: the player's eyes (turned away)
+//   <name>_3  the first drawn frame on which it is gone: the player's eyes (turned away)
+//   <name>_4  --back ticks after the head has turned back: the player's eyes
+//   <name>_2p, <name>_3p  the same two frames by the free camera at the seat's eye place, aimed at the place the
+//             thing stood on (what the player does not see on those frames)
+//   <name>_1p, <name>_4p  frames 1 and 4 by that same camera
+//   <name>.json  the ticks, the order named, the head's turn on each frame and how far the thing was from straight
+//             ahead, the things standing before and after
+// A drawn frame is 2 ticks. Nothing is said of how a picture looks.
+import { execFileSync } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { args, openPage, pngOf, writeRecord } from "../../../../tools/lib/page.mjs";
+import { root, config } from "../../../../tools/lib/paths.mjs";
+
+const a = args();
+const cfg = config();
+const tier = a.flag("tier", "rough");
+const outFlag = a.flag("out", "");
+if (!outFlag) { console.error("capstrip.mjs: give --out <folder>"); process.exit(2); }
+const outDir = resolve(outFlag);
+mkdirSync(outDir, { recursive: true });
+const things = a.flag("things", "lighter,glass,whiskey_bottle,peanuts,hairspray,beer,ball,quarters").split(",").map((s) => s.trim()).filter(Boolean);
+const NINTH = a.flag("ninth", "camera");
+const NAME = a.flag("name", "s");
+const START = 300;
+const GAP = Number(a.flag("gap", "330"));
+const LOOK = Number(a.flag("look", "240"));
+const AWAY = Number(a.flag("away", "400"));
+const BACK = Number(a.flag("back", "300"));
+const YAW = Number(a.flag("yaw", "170"));
+const PITCH = Number(a.flag("pitch", "-35"));
+const JPEG = a.has("jpeg");
+const STEP = 8;
+const format = tier === "film" ? { width: 2720, height: 1530 } : { width: 1280, height: 720 };
+const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
+const fullCommit = () => git("rev-parse", "HEAD") + (git("status", "--porcelain").length > 0 ? "+changes" : "");
+
+const EYE = [0, cfg.seat.eyeHeightM, cfg.seat.tableDiameterM / 2 + 0.3];
+const headQ = (yawDeg, pitchDeg) => {
+  const y = (yawDeg * Math.PI) / 360;
+  const p = (pitchDeg * Math.PI) / 360;
+  return [Math.cos(y) * Math.sin(p), Math.sin(y) * Math.cos(p), -Math.sin(y) * Math.sin(p), Math.cos(y) * Math.cos(p)];
+};
+const headAt = (yawDeg) => ({ p: EYE, q: headQ(yawDeg, PITCH * (1 - yawDeg / YAW)) });
+const buyNinth = START + (things.length - 1) * GAP;
+const turnAt = buyNinth + LOOK + Math.round((cfg.shop.reachUnderSeconds + 0.5) * cfg.clock.tickHz);
+const turnTicks = Math.ceil(YAW / STEP);
+const backAt = turnAt + turnTicks + AWAY;
+const lastTick = backAt + turnTicks + BACK;
+const yawOn = (tick) => (tick < turnAt ? 0 : tick < backAt ? Math.min(YAW, (tick - turnAt + 1) * STEP) : Math.max(0, YAW - (tick - backAt + 1) * STEP));
+const script = [
+  ...things.slice(1).map((t, i) => ({ tick: START + i * GAP, presses: [`shop.buy:${t}`] })),
+  { tick: buyNinth, presses: [`shop.buy:${NINTH}`] },
+];
+script.push({ tick: 0, head: headAt(0) });
+for (let t = turnAt; t <= backAt + turnTicks; t++) script.push({ tick: t, head: headAt(yawOn(t)) });
+script.sort((x, y) => x.tick - y.tick);
+const preset = `shop.${things[0]}`;
+
+const { page, close } = await openPage({ width: format.width, height: format.height, tier, seed: cfg.seed, query: { preset } });
+let code = 0;
+try {
+  const made = await page.evaluate(async ({ preset, seed, script, ticks }) => {
+    const v = window.vrPoker;
+    const t = await v.makeTake({ preset, seed, script, ticks });
+    const take = JSON.parse(t.text);
+    await v.loadTake(t.text);
+    const info = v.info();
+    const standing = (list) => list.filter((x) => x && x.where !== "away" && x.data && typeof x.data.bought === "string").map((x) => ({ thing: x.id, item: x.data.item, order: x.data.bought, where: x.where, p: x.p.map((n) => Math.round(n * 1000) / 1000) }));
+    let before = null;
+    let went = null;
+    let last = [];
+    for (const [at, part] of take.slices.things) {
+      const now = standing(part.list);
+      const lost = last.filter((x) => !now.some((y) => y.thing === x.thing));
+      if (!went && lost.length > 0) { went = { tick: at, things: lost, after: now }; before = last; }
+      last = now;
+    }
+    const most = Math.max(...take.slices.things.map(([, part]) => standing(part.list).length));
+    return { sha256: t.sha256, ticksPerFrame: info.tickHz / info.captureFps, went, before, most, end: last, rowsOfThings: take.slices.things.length };
+  }, { preset, seed: cfg.seed, script, ticks: lastTick + 4 });
+  if (!made.went) { console.error(`capstrip.mjs: no bought thing went in ${lastTick} ticks (most standing ${made.most})`); process.exit(1); }
+  const per = made.ticksPerFrame;
+  const goneTick = made.went.tick;
+  const place = made.went.things[0].p;
+  const frames = {
+    1: Math.floor((turnAt - 1) / per),
+    2: Math.floor((goneTick - 1) / per),
+    3: Math.ceil(goneTick / per),
+    4: Math.ceil(lastTick / per),
+  };
+  const degreesOff = (yawDeg, at) => {
+    const [x, y, z, w] = headAt(yawDeg).q;
+    const f = [-(2 * (x * z + w * y)), -(2 * (y * z - w * x)), -(1 - 2 * (x * x + y * y))];
+    const d = [at[0] - EYE[0], at[1] - EYE[1], at[2] - EYE[2]];
+    return (Math.acos((f[0] * d[0] + f[1] * d[1] + f[2] * d[2]) / Math.hypot(...d)) * 180) / Math.PI;
+  };
+  const ext = JPEG ? "jpg" : "png";
+  const pictures = [];
+  const save = async (label, frame, camera) => {
+    if (camera) await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), camera);
+    const url = await page.evaluate(({ frame, view, jpeg }) => {
+      const png = window.vrPoker.still(view, frame);
+      if (!jpeg) return png;
+      return document.querySelector("canvas").toDataURL("image/jpeg", 0.9);
+    }, { frame, view: camera ? "room.v1" : "eyes", jpeg: JPEG });
+    if (camera) await page.evaluate(() => window.vrPoker.setCamera(null));
+    const file = join(outDir, `${NAME}_${label}.${ext}`);
+    writeFileSync(file, JPEG ? Buffer.from(url.split(",")[1], "base64") : pngOf(url));
+    const tick = frame * per;
+    const row = { file: `${NAME}_${label}.${ext}`, frame, tick, headYawDegrees: yawOn(tick), thingFromStraightAheadDegrees: Math.round(degreesOff(yawOn(tick), place) * 10) / 10, view: camera ? "free camera" : "the player's eyes", camera: camera ?? null };
+    pictures.push(row);
+    writeRecord(file, { commit: fullCommit(), what: "the cap on bought things, from the seat", tier, format, seed: cfg.seed, preset, takeSha256: made.sha256, script: `${script.length} rows: buys ${things.slice(1).join(", ")} every ${GAP} ticks from ${START}, ${NINTH} at ${buyNinth}, the head ${PITCH} degrees down, turned ${YAW} degrees and level from tick ${turnAt} to ${backAt}`, ...row });
+  };
+  const at = { place: EYE, aim: place, fov: 50 };
+  for (const n of [1, 2, 3, 4]) {
+    await save(String(n), frames[n], null);
+    await save(`${n}p`, frames[n], at);
+  }
+  const out = {
+    commit: fullCommit(), what: "the cap on bought things, from the seat", tier, preset, seed: cfg.seed, takeSha256: made.sha256,
+    bought: [...things, NINTH], ninthBoughtAtTick: buyNinth, headTurnsAtTick: turnAt, headTurnsBackAtTick: backAt, headYawDegrees: YAW, headPitchDegrees: PITCH, lastTick,
+    firstTickAThingIsAway: goneTick, went: made.went.things, standingBefore: made.before, standingAfter: made.went.after, standingAtTheEnd: made.end, mostStandingOnAnyTick: made.most, ticksPerFrame: per, pictures,
+  };
+  const json = join(outDir, `${NAME}.json`);
+  writeFileSync(json, `${JSON.stringify(out, null, 1)}\n`);
+  writeRecord(json, { commit: out.commit, what: out.what, tier, preset, takeSha256: made.sha256 });
+  console.log(`ninth bought at tick ${buyNinth}; head turns at ${turnAt}, back at ${backAt}; first tick a thing is away ${goneTick}: ${made.went.things.map((t) => `${t.item} (${t.thing})`).join(", ")}; standing before ${made.before.length}, after ${made.went.after.length}, at the end ${made.end.length}; most on any tick ${made.most}`);
+  for (const p of pictures) console.log(`${p.file}: frame ${p.frame}, tick ${p.tick}, head ${p.headYawDegrees} degrees, the place ${p.thingFromStraightAheadDegrees} degrees from straight ahead, ${p.view}`);
+  console.log(`commit ${out.commit}`);
+} catch (e) {
+  console.error(String(e && e.stack ? e.stack : e).split("\n").slice(0, 6).join("\n"));
+  code = 1;
+} finally {
+  await close();
+}
+process.exit(code);

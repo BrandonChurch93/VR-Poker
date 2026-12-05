@@ -98,7 +98,12 @@ export interface ServeStepOutput {
   }[];
   /** Any additional out-of-view items evicted on this tick after moving out of view past the cap. */
   readonly evictedUids: string[];
+  /** Set, and true, on a tick the order under the table may not come yet (src/shop/cap.ts: nothing may go to make room). */
+  readonly waits?: boolean;
 }
+
+/** Asked when an order is about to come out from under the table: what goes first, or that it waits (src/shop/cap.ts). */
+export type ServeCap = (itemId: ShopItemId) => { readonly go: readonly string[]; readonly waits: boolean };
 
 export const REACH_UNDER_SECONDS = config.shop.reachUnderSeconds;
 export const SLIDE_ACROSS_SECONDS = config.shop.slideAcrossSeconds;
@@ -371,8 +376,10 @@ export const stepServeQueue = (
   gate: ServeGate,
   c: ShowcaseConfig = config,
   wallet?: PlayerWallet,
+  cap?: ServeCap,
 ): ServeStepOutput => {
   const safeTick = sanitizeTick(tick, 0);
+  let waits = false;
   if (wallet) {
     wallet.looseStacks = sanitizeWalletCount(wallet.looseStacks, 0);
     wallet.rolls = sanitizeWalletCount(wallet.rolls, 0);
@@ -435,9 +442,19 @@ export const stepServeQueue = (
 
   if (active) {
     if (active.phase === "reaching_under" && safeTick - active.phaseSinceTick >= reachTicks) {
-      active.phase = "sliding";
-      active.phaseSinceTick = safeTick;
-      sounds.push({ id: "shop.slide", tick: safeTick, source: "Sal" });
+      // The cap (B813): what must go first is named on this tick and the order comes; if nothing may go, the
+      // order stays under the table, out of sight, and is asked again on the next tick.
+      const call = cap ? cap(active.itemId) : { go: [], waits: false };
+      if (call.waits) waits = true;
+      else {
+        if (call.go.length > 0) {
+          evictedUids.push(...call.go);
+          buying.looseItems = buying.looseItems.filter((item) => !call.go.includes(orderUidOfThing(item.uid) ?? item.uid));
+        }
+        active.phase = "sliding";
+        active.phaseSinceTick = safeTick;
+        sounds.push({ id: "shop.slide", tick: safeTick, source: "Sal" });
+      }
     } else if (active.phase === "sliding" && safeTick - active.phaseSinceTick >= slideTicks) {
       active.phase = "delivered";
       active.phaseSinceTick = safeTick;
@@ -497,7 +514,7 @@ export const stepServeQueue = (
   // Prune delivered orders from the active queue.
   buying.queue = buying.queue.filter((o) => o.phase !== "delivered");
 
-  return { sounds, events, spends, delivered, evictedUids };
+  return waits ? { sounds, events, spends, delivered, evictedUids, waits } : { sounds, events, spends, delivered, evictedUids };
 };
 
 /**

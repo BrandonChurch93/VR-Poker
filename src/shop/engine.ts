@@ -2,11 +2,14 @@
 // Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
-import type { ShopBlast, ShopFlare, ShopMade, ShopSpend, Vec3, World } from "../core/world";
+import type { ShopBlast, ShopFlare, ShopMade, ShopSpend, Thing, Vec3, World } from "../core/world";
 import { addSound } from "../core/world";
 import type { ManName } from "../game/events";
 import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
+import { orderChoice } from "../scenes/table/bought";
+import { BOUGHT } from "../scenes/table/kinds";
 import { placeOf } from "../sound/places";
+import { capCall, standingOrders } from "./cap";
 import {
   createBuyingState,
   netAvailableDollars,
@@ -16,6 +19,7 @@ import {
   settleTakingPayment,
   stepServeQueue,
   type BuyingState,
+  type ServeCap,
   type PaymentResult,
   type PendingServe,
   type PlayerWallet,
@@ -140,6 +144,34 @@ export class ShopEngine {
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
   private lastValidTick: number;
+  /** The table's things and the head as last read (`readWorld`): what the cap counts from. Never written. */
+  private roomThings: readonly Thing[] | null = null;
+  private roomHead: { p: readonly number[]; q: readonly number[] } | null = null;
+  /**
+   * The cap (src/shop/cap.ts, B813), asked as an order is about to come out from under the table: the orders to
+   * go first, or that it waits. With no room read yet nothing stands, so nothing goes and nothing waits.
+   */
+  private readonly capOf: ServeCap = (itemId) => {
+    const list = this.roomThings;
+    if (!list) return { go: [], waits: false };
+    return capCall(standingOrders(list, this.roomHead), BOUGHT[itemId]?.count ?? 1, (gone) => {
+      // The table's choice is a search of the floor: asked again only when a thing has moved, come or gone.
+      let sum = 0;
+      let count = 0;
+      for (const t of list) {
+        if (!t || t.where === "away" || !Array.isArray(t.p)) continue;
+        count += 1;
+        sum += t.p[0] * 3 + t.p[1] * 5 + t.p[2] * 7;
+      }
+      const key = `${itemId}|${gone.join(",")}|${count}|${sum}`;
+      if (this.capAsked?.key === key) return this.capAsked.byFloor;
+      const left = gone.length === 0 ? list : list.filter((t) => !t || !t.data || !gone.includes(t.data.bought as string));
+      const byFloor = orderChoice(left, itemId)?.landing.on === "floor";
+      this.capAsked = { key, byFloor };
+      return byFloor;
+    });
+  };
+  private capAsked: { key: string; byFloor: boolean } | null = null;
 
   constructor(options: ShopEngineOptions = {}) {
     this.config = options.config ?? config;
@@ -280,7 +312,7 @@ export class ShopEngine {
     this.ensureValidWallet();
     this.tick = baseTick + 1;
     this.lastValidTick = this.tick;
-    const serve = stepServeQueue(this.buying, this.tick, gate, this.config, this.wallet);
+    const serve = stepServeQueue(this.buying, this.tick, gate, this.config, this.wallet, this.capOf);
     for (const s of serve.sounds) this.sounds.push(s);
     for (const sp of serve.spends) this.pendingSpends.push(sp);
     // What the rule of shop.maxLooseOfAKind sent away on this tick: told to the table in world.shop.gone.
@@ -620,6 +652,8 @@ export class ShopEngine {
   /** Reads where tonight's bought things are and whether the head sees them, from world.things and world.hands.head
    *  (the table's and the hands' slices; nothing is written). The rule of shop.maxLooseOfAKind then counts from that. */
   readWorld(world: Readonly<World>): void {
+    this.roomThings = Array.isArray(world.things?.list) ? world.things.list : null;
+    this.roomHead = world.hands?.head ?? null;
     readLooseFromWorld(this.buying, world.things?.list, world.hands?.head);
     // A burning flare that has left the room is gone (kit/13-SHOP.md, section 5: "A bought thing that leaves the
     // room's reach is gone"): it lights nothing from then on. Its smoke clears as after any flare.
