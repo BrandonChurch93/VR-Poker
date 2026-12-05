@@ -29,9 +29,23 @@ at commit `38c28c95dd9a1099e857dedc6434d79ab7c482ba`, rough tier, the same play 
   seat: 4.8, 18.5, 14.6 mm in the wrist's frame with the watch raised) and the words' own flat strap under its case.
 - The one watch is not yet in the one place: the words' own place (-2, 25, -8 mm) stands 24.2 mm from the hands' face at the seat
   (4.8, 20.4, 14.8 mm) until the words' builder reads `watchSeat()` from `src/hands`.
-- The film tier's count: UNKNOWN (no film frame of the raised watch was made).
+- The film tier's count: see `one_watch_film/` below.
 - The record's `agent` field of `one_watch/` reads "lead" because `VRPOKER_AGENT` was not set in that shell; it was made
   by the hands' builder.
+
+## one_watch_film/: the same count on the film tier (B575 2a)
+
+Made by `node pipeline/look/bench/hands_tools/watch_count.mjs --tier film --out pipeline/look/bench/hands_pass30/one_watch_film`
+at the merge `395922035664b5c5455c7cc81a9ec996842054e4` (it carries the one-watch code `38c28c95`), the same play and key,
+1360 x 765, about 27 minutes for the two frames. All numbers MEASURED unless marked.
+
+- Watches drawn: 1, by the words (`ui.watch`, 1,820 vertices, its group at -2, 25, -8 mm in the wrist's frame, its middle
+  at -2.0, 22.3, -10.3 mm). The hands' `left_watch_case` and `left_watch_dial` are in the scene and not shown.
+- Straps drawn: 2. The hands' `left_watch_strap` is shown (185 vertices); the words' watch draws a strap of its own under
+  its case (SEEN in `watch_raised_x3_film.png`; its mesh spans 79.4 mm across the wrist where a case with lugs spans 41.6).
+- The words' group stands 24.5 mm from the hands' face at the seat (4.8, 20.4, 14.8 mm): the same fault as on the rough
+  tier, until the words' builder reads `watchSeat()`.
+- `watch_raised_eyes_film.png` is the player's frame; `watch_raised_x3_film.png` is the same eye, three times nearer.
 
 ## broken/: the new test shown failing (never proofs; made from changed files, which were then put back)
 
