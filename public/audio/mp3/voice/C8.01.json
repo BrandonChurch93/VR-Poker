@@ -1,0 +1,249 @@
+{
+ "id": "C8.01",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.C8.m01",
+ "take": "rest.C8.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[startled, then accusing] Hey! Who turned out the... pal!",
+ "scene": {
+  "file": "audio/voice/source/rest.C8.m01.take1.wav",
+  "start": 0.02,
+  "end": 2.315
+ },
+ "seconds": 2.295,
+ "words": {
+  "start": 0.06,
+  "end": 2.387
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "H",
+   "start": 0.04,
+   "end": 0.181
+  },
+  {
+   "c": "e",
+   "start": 0.181,
+   "end": 0.221
+  },
+  {
+   "c": "y",
+   "start": 0.221,
+   "end": 0.242
+  },
+  {
+   "c": "!",
+   "start": 0.242,
+   "end": 0.242
+  },
+  {
+   "c": " ",
+   "start": 0.242,
+   "end": 0.624
+  },
+  {
+   "c": "W",
+   "start": 0.624,
+   "end": 0.644
+  },
+  {
+   "c": "h",
+   "start": 0.644,
+   "end": 0.725
+  },
+  {
+   "c": "o",
+   "start": 0.725,
+   "end": 0.745
+  },
+  {
+   "c": " ",
+   "start": 0.745,
+   "end": 0.825
+  },
+  {
+   "c": "t",
+   "start": 0.825,
+   "end": 0.886
+  },
+  {
+   "c": "u",
+   "start": 0.886,
+   "end": 0.906
+  },
+  {
+   "c": "r",
+   "start": 0.906,
+   "end": 0.946
+  },
+  {
+   "c": "n",
+   "start": 0.946,
+   "end": 0.986
+  },
+  {
+   "c": "e",
+   "start": 0.986,
+   "end": 1.007
+  },
+  {
+   "c": "d",
+   "start": 1.007,
+   "end": 1.027
+  },
+  {
+   "c": " ",
+   "start": 1.027,
+   "end": 1.107
+  },
+  {
+   "c": "o",
+   "start": 1.107,
+   "end": 1.127
+  },
+  {
+   "c": "u",
+   "start": 1.127,
+   "end": 1.168
+  },
+  {
+   "c": "t",
+   "start": 1.168,
+   "end": 1.188
+  },
+  {
+   "c": " ",
+   "start": 1.188,
+   "end": 1.248
+  },
+  {
+   "c": "t",
+   "start": 1.248,
+   "end": 1.268
+  },
+  {
+   "c": "h",
+   "start": 1.268,
+   "end": 1.309
+  },
+  {
+   "c": "e",
+   "start": 1.309,
+   "end": 1.329
+  },
+  {
+   "c": ".",
+   "start": 1.329,
+   "end": 1.329
+  },
+  {
+   "c": ".",
+   "start": 1.329,
+   "end": 1.329
+  },
+  {
+   "c": ".",
+   "start": 1.329,
+   "end": 1.329
+  },
+  {
+   "c": " ",
+   "start": 1.329,
+   "end": 1.651
+  },
+  {
+   "c": "p",
+   "start": 1.651,
+   "end": 1.973
+  },
+  {
+   "c": "a",
+   "start": 1.973,
+   "end": 2.154
+  },
+  {
+   "c": "l",
+   "start": 2.154,
+   "end": 2.194
+  },
+  {
+   "c": "!",
+   "start": 2.194,
+   "end": 2.194
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Hey!",
+   "start": 0.04,
+   "end": 0.242
+  },
+  {
+   "w": "Who",
+   "start": 0.624,
+   "end": 0.745
+  },
+  {
+   "w": "turned",
+   "start": 0.825,
+   "end": 1.027
+  },
+  {
+   "w": "out",
+   "start": 1.107,
+   "end": 1.188
+  },
+  {
+   "w": "the...",
+   "start": 1.248,
+   "end": 1.329
+  },
+  {
+   "w": "pal!",
+   "start": 1.651,
+   "end": 2.194
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "af6f76c155c35f60",
+  "sound": {
+   "from": 0.03,
+   "to": 2.23
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "turned",
+    "by": 0.075,
+    "timing": 0.9,
+    "tool": 0.825
+   },
+   "end": {
+    "w": "pal!",
+    "by": 0.186,
+    "timing": 2.38,
+    "tool": 2.194
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "pal!"
+  ]
+ }
+}

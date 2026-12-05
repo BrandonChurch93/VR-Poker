@@ -42422,6 +42422,290 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:28 AM MT",
    "file": "out/work/sound/rest-cuts/rest.C12.m02.take1/C12.05.wav"
+  },
+  "53c0559b21ad48a7e5575d5e9bc4cc9fa8501868417939bb92bd474e22e9de87:small.en": {
+   "text": "Hey! Who turned out the... Pal? Nobody touch the pot! Nobody touch the pot! I can still see your cards, kid.",
+   "words": [
+    {
+     "w": "Hey!",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.854
+    },
+    {
+     "w": "Who",
+     "start": 0.56,
+     "end": 0.78,
+     "p": 0.983
+    },
+    {
+     "w": "turned",
+     "start": 0.78,
+     "end": 1.02,
+     "p": 0.989
+    },
+    {
+     "w": "out",
+     "start": 1.02,
+     "end": 1.2,
+     "p": 0.978
+    },
+    {
+     "w": "the...",
+     "start": 1.2,
+     "end": 1.82,
+     "p": 0.71
+    },
+    {
+     "w": "Pal?",
+     "start": 1.82,
+     "end": 1.92,
+     "p": 0.456
+    },
+    {
+     "w": "Nobody",
+     "start": 2.48,
+     "end": 2.74,
+     "p": 0.901
+    },
+    {
+     "w": "touch",
+     "start": 2.74,
+     "end": 3.04,
+     "p": 0.707
+    },
+    {
+     "w": "the",
+     "start": 3.04,
+     "end": 3.3,
+     "p": 0.993
+    },
+    {
+     "w": "pot!",
+     "start": 3.3,
+     "end": 3.54,
+     "p": 0.974
+    },
+    {
+     "w": "Nobody",
+     "start": 4.06,
+     "end": 4.28,
+     "p": 0.847
+    },
+    {
+     "w": "touch",
+     "start": 4.28,
+     "end": 4.78,
+     "p": 0.983
+    },
+    {
+     "w": "the",
+     "start": 4.78,
+     "end": 5.1,
+     "p": 0.996
+    },
+    {
+     "w": "pot!",
+     "start": 5.1,
+     "end": 5.44,
+     "p": 0.983
+    },
+    {
+     "w": "I",
+     "start": 5.9,
+     "end": 6.12,
+     "p": 0.978
+    },
+    {
+     "w": "can",
+     "start": 6.12,
+     "end": 6.28,
+     "p": 0.993
+    },
+    {
+     "w": "still",
+     "start": 6.28,
+     "end": 6.62,
+     "p": 0.999
+    },
+    {
+     "w": "see",
+     "start": 6.62,
+     "end": 6.94,
+     "p": 0.997
+    },
+    {
+     "w": "your",
+     "start": 6.94,
+     "end": 7.12,
+     "p": 0.854
+    },
+    {
+     "w": "cards,",
+     "start": 7.12,
+     "end": 7.5,
+     "p": 0.885
+    },
+    {
+     "w": "kid.",
+     "start": 7.8,
+     "end": 7.88,
+     "p": 0.924
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:29 AM MT",
+   "file": "audio/voice/source/rest.C8.m01.take1.wav"
+  },
+  "af6f76c155c35f60b7fd7c002bb8e1b2063fa30336331b3ae1297701b605c807:small.en": {
+   "text": "Hey! Who turned out the... Pal?!",
+   "words": [
+    {
+     "w": "Hey!",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.853
+    },
+    {
+     "w": "Who",
+     "start": 0.56,
+     "end": 0.76,
+     "p": 0.982
+    },
+    {
+     "w": "turned",
+     "start": 0.76,
+     "end": 1,
+     "p": 0.99
+    },
+    {
+     "w": "out",
+     "start": 1,
+     "end": 1.18,
+     "p": 0.975
+    },
+    {
+     "w": "the...",
+     "start": 1.18,
+     "end": 1.76,
+     "p": 0.723
+    },
+    {
+     "w": "Pal?!",
+     "start": 1.76,
+     "end": 2.26,
+     "p": 0.316
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:29 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C8.m01.take1/C8.01.wav"
+  },
+  "4f3ef982aa199c459a7be9b2e305bc71fbbc160eb674f97ea7c135c60df573dc:small.en": {
+   "text": "Nobody touch the pot! Nobody touch the pot!",
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.727
+    },
+    {
+     "w": "touch",
+     "start": 0.4,
+     "end": 0.7,
+     "p": 0.714
+    },
+    {
+     "w": "the",
+     "start": 0.7,
+     "end": 0.92,
+     "p": 0.996
+    },
+    {
+     "w": "pot!",
+     "start": 0.92,
+     "end": 1.18,
+     "p": 0.94
+    },
+    {
+     "w": "Nobody",
+     "start": 1.7,
+     "end": 1.98,
+     "p": 0.903
+    },
+    {
+     "w": "touch",
+     "start": 1.98,
+     "end": 2.42,
+     "p": 0.983
+    },
+    {
+     "w": "the",
+     "start": 2.42,
+     "end": 2.72,
+     "p": 0.998
+    },
+    {
+     "w": "pot!",
+     "start": 2.72,
+     "end": 3.08,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:29 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C8.m01.take1/C8.02.wav"
+  },
+  "df808fbbbae84c816dad01f25a732e211fab6e15809c88f3be044c16347ab56d:small.en": {
+   "text": "I can still see your cards, kid.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.914
+    },
+    {
+     "w": "can",
+     "start": 0.2,
+     "end": 0.36,
+     "p": 0.982
+    },
+    {
+     "w": "still",
+     "start": 0.36,
+     "end": 0.7,
+     "p": 0.992
+    },
+    {
+     "w": "see",
+     "start": 0.7,
+     "end": 1.02,
+     "p": 0.993
+    },
+    {
+     "w": "your",
+     "start": 1.02,
+     "end": 1.2,
+     "p": 0.729
+    },
+    {
+     "w": "cards,",
+     "start": 1.2,
+     "end": 1.6,
+     "p": 0.913
+    },
+    {
+     "w": "kid.",
+     "start": 1.9,
+     "end": 1.96,
+     "p": 0.933
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:29 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C8.m01.take1/C8.03.wav"
   }
  },
  "rows": {
@@ -58435,6 +58719,156 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:28 AM MT"
+  },
+  "C8.01": {
+   "id": "C8.01",
+   "piece": "rest.C8.m01",
+   "take": "rest.C8.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Hey! Who turned out the... pal!",
+   "cut": {
+    "file": "audio/voice/source/rest.C8.m01.take1.wav",
+    "start": 0.02,
+    "end": 2.315
+   },
+   "sha256": "af6f76c155c35f60",
+   "first": {
+    "model": "small.en",
+    "heard": "Hey! Who turned out the... Pal?!",
+    "pass": true,
+    "want": [
+     "hey",
+     "who",
+     "turned",
+     "out",
+     "the",
+     "pal"
+    ],
+    "got": [
+     "hey",
+     "who",
+     "turned",
+     "out",
+     "the",
+     "pal"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:29 AM MT"
+  },
+  "C8.02": {
+   "id": "C8.02",
+   "piece": "rest.C8.m01",
+   "take": "rest.C8.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Nobody touch the pot! Nobody touch the pot!",
+   "cut": {
+    "file": "audio/voice/source/rest.C8.m01.take1.wav",
+    "start": 2.36,
+    "end": 5.73
+   },
+   "sha256": "4f3ef982aa199c45",
+   "first": {
+    "model": "small.en",
+    "heard": "Nobody touch the pot! Nobody touch the pot!",
+    "pass": true,
+    "want": [
+     "nobody",
+     "touch",
+     "the",
+     "pot",
+     "nobody",
+     "touch",
+     "the",
+     "pot"
+    ],
+    "got": [
+     "nobody",
+     "touch",
+     "the",
+     "pot",
+     "nobody",
+     "touch",
+     "the",
+     "pot"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:29 AM MT"
+  },
+  "C8.03": {
+   "id": "C8.03",
+   "piece": "rest.C8.m01",
+   "take": "rest.C8.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I can still see your cards, kid.",
+   "cut": {
+    "file": "audio/voice/source/rest.C8.m01.take1.wav",
+    "start": 5.92,
+    "end": 8.15
+   },
+   "sha256": "df808fbbbae84c81",
+   "first": {
+    "model": "small.en",
+    "heard": "I can still see your cards, kid.",
+    "pass": true,
+    "want": [
+     "i",
+     "can",
+     "still",
+     "see",
+     "your",
+     "cards",
+     "kid"
+    ],
+    "got": [
+     "i",
+     "can",
+     "still",
+     "see",
+     "your",
+     "cards",
+     "kid"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:29 AM MT"
   }
  }
 }
