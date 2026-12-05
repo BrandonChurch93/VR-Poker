@@ -32,11 +32,28 @@ export const TEST_PLACES: readonly { x: number; z: number; yaw: number }[] = [
   { x: -0.09, z: -0.44, yaw: 0.1 },
 ];
 
-/** The eleven things of the menu the shop draws its own model for; the other seven are second copies of the table's own things. */
+/**
+ * The things of the menu the shop draws its own model for: all eighteen, since the lead's ruling B421, point 3
+ * (a bought thing is drawn once, by the shop; the table's draw passes over a thing by its own `data.bought`).
+ * Before it there were eleven, and the seven second copies were the table's to draw.
+ */
 export const SHOP_DRAWN_ITEMS: readonly string[] = Object.keys(BOUGHT).filter((item) => SHOP_DRAWN_KINDS.includes(BOUGHT[item].kind));
 
-/** How many of the shop's models a list of bought rows is drawn as: one for each row whose thing the shop draws. */
-export const drawnCountOf = (bought: readonly { item: string }[]): number => bought.filter((b) => SHOP_DRAWN_ITEMS.includes(b.item)).length;
+/**
+ * How many of the shop's models a list of bought rows is drawn as: one for each thing the table makes for a row
+ * (two dice for the dice, three darts for the darts, one for every other).
+ */
+export const drawnCountOf = (bought: readonly { item: string }[]): number => bought.reduce((n, b) => n + (SHOP_DRAWN_ITEMS.includes(b.item) ? BOUGHT[b.item].count : 0), 0);
+
+/** The name of the shop's model of one thing of an item: one die and one dart have names of their own (B421, point 3). */
+export const modelNameOf = (item: string): string => (item === "dice" ? "shop.thing.die" : item === "darts" ? "shop.thing.dart" : `shop.prop.${item}`);
+
+/**
+ * The bought things of the room a model is owed for, in the order of the table's list, by this file's own
+ * reading of the rows (not the shop's): a thing not put away whose `data.bought` is a string that is not empty.
+ */
+export const boughtThingsInRoom = (world: World): Thing[] =>
+  world.things.list.filter((t) => t.where !== "away" && !!t.data && typeof t.data.bought === "string" && t.data.bought.length > 0);
 
 const yawQ = (yaw: number): [number, number, number, number] => [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)];
 
@@ -149,5 +166,11 @@ export const picturesOf = (root: Drawn): string[] => {
   return [...seen.values()].sort();
 };
 
-/** The pictures of the shop's scene with every thing of the menu bought: the house card's face, the flare's two, and one each on the two models the shop draws that wear a label. */
-export const PICTURES_WITH_ALL_BOUGHT: readonly string[] = ["shop.flare.smoke", "shop.flare.spot", "shop.house-card.lit", "thing.extinguisher", "thing.tonic"];
+/**
+ * The pictures of the shop's scene with every thing of the menu bought: the house card's face, the flare's two,
+ * and the pictures on the models that wear one. Before the lead's ruling B421, point 3, the shop drew eleven of
+ * the eighteen and two of them wore a label (the extinguisher, the tonic). It now draws all eighteen, and four
+ * more pictures come with the seven second copies, each named here: the beer's label, the whiskey bottle's
+ * label, and the pips of the two dice (each die is a thing of its own and has its own).
+ */
+export const PICTURES_WITH_ALL_BOUGHT: readonly string[] = ["shop.flare.smoke", "shop.flare.spot", "shop.house-card.lit", "thing.beer", "thing.dice", "thing.dice", "thing.extinguisher", "thing.tonic", "thing.whiskey_bottle"];

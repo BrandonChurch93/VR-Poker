@@ -18,13 +18,15 @@ import { buildShopScene as buildShopSceneAlone } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
 import { shopSystem } from "../src/shop/system";
 import { buildLights } from "../src/world/lights";
-import { SHOP_DRAWN_ITEMS, withTable } from "./shop.things-helper";
+import { BOUGHT } from "../src/scenes/table/kinds";
+import { drawnCountOf, modelNameOf, SHOP_DRAWN_ITEMS, withTable } from "./shop.things-helper";
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
 // game (tests/shop.things-helper.ts). Of the eighteen things on the menu the shop draws a model for eleven; the
 // other seven are the table's own things.
 const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 const DRAWN_ITEMS = SHOP_ITEMS.filter((item) => SHOP_DRAWN_ITEMS.includes(item.id));
+const DRAWN_MODELS = drawnCountOf(DRAWN_ITEMS.map((item) => ({ item: item.id })));
 
 const makeStage = (tier: Stage["tier"]): Stage => {
   const scene = new THREE.Scene();
@@ -187,19 +189,24 @@ describe("Shop Pass 20 — End-to-end 18-prop table clearance, active-effect wir
       }
     }
 
-    expect(DRAWN_ITEMS).toHaveLength(11);
-    expect(film.drawer.activePropsGroup.children).toHaveLength(DRAWN_ITEMS.length);
-    expect(rough.drawer.activePropsGroup.children).toHaveLength(DRAWN_ITEMS.length);
+    // B421, point 3: every one of the eighteen is the shop's to draw, a model for each thing of each (two dice,
+    // three darts): 21 models (it was eleven, one for each item the shop drew). Each model is measured as before.
+    expect(DRAWN_ITEMS).toHaveLength(18);
+    expect(DRAWN_MODELS).toBe(21);
+    expect(film.drawer.activePropsGroup.children).toHaveLength(DRAWN_MODELS);
+    expect(rough.drawer.activePropsGroup.children).toHaveLength(DRAWN_MODELS);
+    expect(film.drawer.activePropsGroup.children.map((c) => c.userData.item)).toEqual(DRAWN_ITEMS.flatMap((item) => Array.from({ length: BOUGHT[item.id].count }, () => item.id)));
 
     let filmTotalDraws = 0;
     let roughTotalDraws = 0;
 
-    for (let i = 0; i < DRAWN_ITEMS.length; i++) {
+    for (let i = 0; i < DRAWN_MODELS; i++) {
       const fp = film.drawer.activePropsGroup.children[i];
       const rp = rough.drawer.activePropsGroup.children[i];
-      const itemId = DRAWN_ITEMS[i].id;
-      expect(fp.name).toBe(`shop.prop.${itemId}`);
-      expect(rp.name).toBe(`shop.prop.${itemId}`);
+      const itemId = fp.userData.item as string;
+      expect(rp.userData.thing).toBe(fp.userData.thing);
+      expect(fp.name).toBe(modelNameOf(itemId));
+      expect(rp.name).toBe(modelNameOf(itemId));
 
       // Identical slot placement
       expect(fp.position.distanceTo(rp.position), `${itemId} slot position parity`).toBeLessThan(
@@ -387,10 +394,10 @@ describe("Shop Pass 20 — End-to-end 18-prop table clearance, active-effect wir
     expect(engine.onShuffleStart()).toBe(true);
     expect(engine.recovery.hair.salShufflePending).toBe(false);
 
-    // All 18 bought things on the felt (eleven of them the shop's models) before hand end + night rollover
+    // All 18 bought things on the felt (21 models of the shop's; B421, point 3) before hand end + night rollover
     world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ uid: `bought.${idx + 1}`, item: item.id, tick: 70 + idx }));
     drawer.draw(world, makeFrame("film", 70), engine.menu, engine.availableDollars);
-    expect(drawer.activePropsGroup.children).toHaveLength(DRAWN_ITEMS.length);
+    expect(drawer.activePropsGroup.children).toHaveLength(DRAWN_MODELS);
 
     // Hand end tidies between-hands mess and keeps all state finite
     stepTick(80, [

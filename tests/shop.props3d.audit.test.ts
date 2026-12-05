@@ -7,11 +7,11 @@ import { CARD_PALETTE } from "../src/shop/card";
 import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
 import { buildShopScene as buildShopSceneAlone, renderHouseCardCanvas } from "../src/shop/draw3d";
 import { BOUGHT, KINDS } from "../src/scenes/table/kinds";
-import { SHOP_DRAWN_ITEMS, withTable } from "./shop.things-helper";
+import { drawnCountOf, modelNameOf, SHOP_DRAWN_ITEMS, withTable } from "./shop.things-helper";
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
 // game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
-// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+// things on the menu the shop draws a model for each thing of all eighteen (B421, point 3; it was eleven).
 const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 const DRAWN_ITEMS = SHOP_ITEMS.filter((item) => SHOP_DRAWN_ITEMS.includes(item.id));
 import type { HouseCardState } from "../src/shop/menu";
@@ -378,7 +378,7 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
     const tierResults = new Map<
       Stage["tier"],
       {
-        props: Map<ShopItemId, PropAuditStats>;
+        props: Map<string, PropAuditStats>;
         cardWorldBox: THREE.Box3;
         canvasSize: readonly [number, number];
         anisotropy: number;
@@ -418,16 +418,21 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
       expect(cardWorldBox.isEmpty()).toBe(false);
 
       // Every bought thing the shop draws, on the felt
-      expect(DRAWN_ITEMS).toHaveLength(11);
-      expect(drawer.activePropsGroup.children).toHaveLength(DRAWN_ITEMS.length);
-      const propsMap = new Map<ShopItemId, PropAuditStats>();
+      // B421, point 3: all eighteen items are the shop's to draw, a model for each thing of each (two dice, three
+      // darts): 21 models, each audited as an item's model was, and kept under its thing's id (it was eleven
+      // models kept under the item's id). The mean of draw calls is still taken over the items.
+      expect(DRAWN_ITEMS).toHaveLength(18);
+      expect(drawer.activePropsGroup.children).toHaveLength(drawnCountOf(DRAWN_ITEMS.map((item) => ({ item: item.id }))));
+      expect(drawer.activePropsGroup.children).toHaveLength(21);
+      const propsMap = new Map<string, PropAuditStats>();
       let tierDrawCalls = 0;
-      for (let i = 0; i < DRAWN_ITEMS.length; i++) {
-        const id = DRAWN_ITEMS[i].id;
-        const prop = drawer.activePropsGroup.children[i];
-        expect(prop.name).toBe(`shop.prop.${id}`);
+      for (const prop of drawer.activePropsGroup.children) {
+        const id = prop.userData.item as ShopItemId;
+        expect(DRAWN_ITEMS.some((item) => item.id === id), prop.name).toBe(true);
+        expect(prop.name).toBe(modelNameOf(id));
         const stats = auditPropGroup(prop, id, tier, TABLE.feltY);
-        propsMap.set(id, stats);
+        expect(propsMap.has(prop.userData.thing as string), `${prop.userData.thing} drawn once`).toBe(false);
+        propsMap.set(prop.userData.thing as string, stats);
         tierDrawCalls += stats.drawCalls;
       }
       expect(tierDrawCalls / DRAWN_ITEMS.length).toBeLessThanOrEqual(5);
@@ -456,9 +461,12 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
     expect(rough.cardWorldBox.max.distanceTo(film.cardWorldBox.max)).toBeLessThan(1e-6);
 
     // Every model the shop draws has matching draw calls, mesh/tri counts, and world placement bounds across rough and film
-    for (const item of DRAWN_ITEMS) {
-      const r = rough.props.get(item.id)!;
-      const f = film.props.get(item.id)!;
+    expect([...rough.props.keys()]).toEqual([...film.props.keys()]);
+    expect(film.props.size).toBe(21);
+    for (const thingId of film.props.keys()) {
+      const item = { id: thingId };
+      const r = rough.props.get(thingId)!;
+      const f = film.props.get(thingId)!;
       expect(r.meshCount, `${item.id} meshCount rough vs film`).toBe(f.meshCount);
       expect(r.drawCalls, `${item.id} drawCalls rough vs film`).toBe(f.drawCalls);
       expect(r.triangles, `${item.id} triangles rough vs film`).toBe(f.triangles);

@@ -28,7 +28,7 @@ import {
 } from "../src/shop/draw3d";
 import { makeThing } from "../src/scenes/table/things";
 import { MAX_DRAWN_THINGS } from "../src/shop/things";
-import { SHOP_DRAWN_ITEMS, withTable } from "./shop.things-helper";
+import { boughtThingsInRoom, drawnCountOf, modelNameOf, withTable } from "./shop.things-helper";
 import {
   applyHouseCardHit,
   applyHouseCardNav,
@@ -63,7 +63,7 @@ import {
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
 // game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
-// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+// things on the menu the shop draws a model for each thing of all eighteen (B421, point 3; it was eleven).
 const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 
 // ---- Deterministic PRNG (mulberry32) ----
@@ -830,7 +830,10 @@ const runDeterministicFuzz = (
       }
 
       // Invariant 3: Zero duplicate active 3D props; every mounted prop matches a unique (item, tick).
-      const drawnRows = world.shop.bought.filter((b) => SHOP_DRAWN_ITEMS.includes(b.item));
+      // B421, point 3: a model for each bought THING in the room (two dice, three darts for one row), found by the
+      // thing and not by the row; it was one model a row of the eleven items the shop drew.
+      const drawnRows = boughtThingsInRoom(world);
+      expect(drawnRows.length).toBe(drawnCountOf(world.shop.bought.filter((b) => !world.shop.gone.includes(b.uid))));
       const expectedPropCount = Math.min(drawnRows.length, MAX_DRAWN_THINGS);
       expect(drawer.activePropsGroup.children.length).toBe(expectedPropCount);
       maxActivePropsSeen = Math.max(maxActivePropsSeen, expectedPropCount);
@@ -844,8 +847,9 @@ const runDeterministicFuzz = (
       }
       for (let i = 0; i < expectedPropCount; i++) {
         const child = drawer.activePropsGroup.children[i];
-        expect(child.name).toBe(`shop.prop.${drawnRows[i].item}`);
-        expect(child.userData.thing).toBe(drawnRows[i].uid);
+        expect(child.name).toBe(modelNameOf(drawnRows[i].data.item as string));
+        expect(child.userData.thing).toBe(drawnRows[i].id);
+        expect(child.userData.boughtUid).toBe(drawnRows[i].data.bought);
         expect(Number.isFinite(child.position.x)).toBe(true);
         expect(Number.isFinite(child.position.y)).toBe(true);
         expect(Number.isFinite(child.position.z)).toBe(true);
