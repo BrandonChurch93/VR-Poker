@@ -323,23 +323,35 @@ TUCK = {"rounds": 12, "stepM": 0.0005, "fullM": 0.003, "reachM": 0.010}
 
 
 def odd_points(P, polys, hard):
-    """a point of the teeth or the tongue is THROUGH when a ray from it straight to the front crosses the soft surface
-    (skin and the inside of the mouth) an odd number of times. Per part: (flags, how far from the nearest soft surface)."""
-    front = Vector((0, -1, 0))
+    """a point of the teeth or the tongue is THROUGH when a ray from it to the front crosses the soft surface (skin and
+    the inside of the mouth) an odd number of times. A ray that runs along the lip line or out between the lining's rim
+    and the lip can miscount (MEASURED Dec 5: molar tops 13 to 20 mm from any flesh counted as through in three mixes),
+    so a point the straight ray calls through is asked twice more, with rays tilted 4 degrees up-and-out and
+    down-and-in, and counts only if at least two of the three say so. Per part: (flags, how far from the nearest soft
+    surface)."""
     tree = BVHTree.FromPolygons([tuple(float(x) for x in v) for v in P], polys)
+
+    def odd(o, way):
+        hits = 0
+        while hits < 12:
+            hit = tree.ray_cast(o, way, 0.3)
+            if hit[0] is None:
+                break
+            hits += 1
+            o = hit[0] + way * 1e-5
+        return hits % 2
+
+    front = Vector((0, -1, 0))
     res = {}
     for n, ii in hard.items():
         flags, depth = np.zeros(len(ii), bool), np.zeros(len(ii))
         for a, i in enumerate(ii):
-            o, hits = Vector(tuple(float(x) for x in P[i])), 0
-            while hits < 12:
-                hit = tree.ray_cast(o, front, 0.3)
-                if hit[0] is None:
-                    break
-                hits += 1
-                o = hit[0] + front * 1e-5
-            if hits % 2:
-                near = tree.find_nearest(Vector(tuple(float(x) for x in P[i])))
+            o = Vector(tuple(float(x) for x in P[i]))
+            if not odd(o, front):
+                continue
+            side = 0.05 if o.x >= 0 else -0.05
+            if odd(o, Vector((side, -1, 0.07)).normalized()) + odd(o, Vector((-side, -1, -0.07)).normalized()) >= 1:
+                near = tree.find_nearest(o)
                 flags[a], depth[a] = True, (near[3] if near[0] is not None else 0.0)
         res[n] = (flags, depth)
     return res
@@ -442,14 +454,80 @@ def through_table(H, names):
     return rows
 
 
+def face_mixes():
+    pre = json.load(open(os.path.join(HERE, "presets.json")))
+    return list(pre["faces"].items()) + list(pre.get("more", {}).items())
+
+
+def tuck_faces(H, passes=3):
+    """the faces of presets.json are mixes, and a mix can put a tooth in the flesh where none of its shapes alone does
+    (MEASURED Dec 5 before this: laugh 6 points, scowl 62, smile 51, sideEye 8, the rest preset 1; nearly all the under
+    side of the lower teeth in the floor of the mouth, and the tops of the upper front teeth in the lip's lining).
+    Mix by mix the flesh gives way first: the soft points within reachM of a point that is through move away from that
+    tooth's own body, a step a round. What is still through is then drawn onto the nearest point of its own part that
+    is not. Either move m is shared among the mix's shapes k as m * w_k / sum(w^2), so the mix as a whole moves by
+    exactly m and each shape by less. The shapes alone are counted again afterwards by through_table."""
+    V = H["verts"]
+    polys, hard = soft_and_hard(H)
+    rest = odd_points(V, polys, hard)
+    soft_i = np.where(np.isin(H["part"], SOFT))[0]
+    out = {}
+    for _ in range(passes):
+        dirty = False
+        for nm, mix in face_mixes():
+            ws = {k: w for k, w in mix.items() if k in H["shapes"] and w}
+            s2 = sum(w * w for w in ws.values())
+            row = out.setdefault(nm, {"fleshMovedOffPoints": 0, "toothPointsDrawn": 0})
+
+            def bad_now():
+                P = V + sum(w * H["shapes"][k] for k, w in ws.items())
+                now = odd_points(P, polys, hard)
+                Q, D, I = [], [], []
+                for n, ii in hard.items():
+                    f = now[n][0] & ~rest[n][0]
+                    if not f.any():
+                        continue
+                    safe = P[ii[~f]]
+                    for i in ii[f]:
+                        dd = np.linalg.norm(safe - P[i], axis=1)
+                        body = safe[dd < 0.008].mean(0) if (dd < 0.008).any() else safe[dd.argmin()]
+                        way = P[i] - body
+                        Q.append(P[i]); D.append(way / max(np.linalg.norm(way), 1e-9)); I.append((i, safe[dd.argmin()] - P[i]))
+                return P, np.array(Q), np.array(D), I
+
+            for _r in range(TUCK["rounds"]):
+                P, Q, D, I = bad_now()
+                if not len(Q):
+                    break
+                dirty = True
+                row["fleshMovedOffPoints"] = max(row["fleshMovedOffPoints"], len(Q))
+                dd = np.linalg.norm(P[soft_i][:, None, :] - Q[None, :, :], axis=2)
+                near = dd.argmin(1)
+                dist = dd[np.arange(len(soft_i)), near]
+                t = np.clip((dist - TUCK["fullM"]) / (TUCK["reachM"] - TUCK["fullM"]), 0, 1)
+                move = D[near] * ((1.0 - t * t * (3 - 2 * t)) * TUCK["stepM"])[:, None]
+                for k, w in ws.items():
+                    H["shapes"][k][soft_i] += move * (w / s2)
+            for _r in range(4):
+                P, Q, D, I = bad_now()
+                if not len(Q):
+                    break
+                row["toothPointsDrawn"] += len(I)
+                for i, m in I:
+                    for k, w in ws.items():
+                        H["shapes"][k][i] += m * (w / s2)
+        if not dirty:
+            break
+    return out
+
+
 def through_faces(H):
     """the same count for every face of presets.json as a whole mix (the shapes are counted one at a time above)."""
     V = H["verts"]
     polys, hard = soft_and_hard(H)
     rest = odd_points(V, polys, hard)
-    pre = json.load(open(os.path.join(HERE, "presets.json")))
     rows = []
-    for nm, mix in list(pre["faces"].items()) + list(pre.get("more", {}).items()):
+    for nm, mix in face_mixes():
         d = np.zeros_like(V)
         for k, w in mix.items():
             d = d + w * H["shapes"][k]
@@ -568,12 +646,15 @@ def main():
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     tucked = tuck(H, NAMES)
+    tucked_faces = tuck_faces(H)
+    lap("and face by face as mixes: " + json.dumps(tucked_faces))
     lap("teeth and tongue drawn out of the flesh, shape by shape: " + json.dumps(tucked)[:600])
     if MODE == "export":
         film, rough = ARGS[2], ARGS[3]
         rec = {"film": export(H, NAMES, film, 10)}
         lap("film written: " + json.dumps(rec["film"]))
         rec["tuckedFilm"] = tucked
+        rec["tuckedFacesFilm"] = tucked_faces
         rec["throughFilm"] = through_table(H, NAMES)
         rec["throughFacesFilm"] = through_faces(H)
         lap("through table")
@@ -581,6 +662,7 @@ def main():
             bpy.data.objects.remove(o)
         R = reduce(H, NAMES)
         rec["tuckedRough"] = tuck(R, NAMES)
+        rec["tuckedFacesRough"] = tuck_faces(R)
         rec["throughRough"] = through_table(R, NAMES)
         rec["throughFacesRough"] = through_faces(R)
         lap("rough: drawn out and counted")
