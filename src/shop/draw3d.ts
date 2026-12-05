@@ -64,6 +64,12 @@ export const isHouseCardPrintedFace = (face: { normal: { y: number } } | null | 
   !!face && face.normal.y > 0.5;
 /** The pixel of the card's picture, from its top left, that the edges and the back are coloured by: bare card stock outside the border. */
 export const HOUSE_CARD_STOCK_PIXEL = 3;
+/**
+ * The colour the card's four edges and its back are seen in: the colour their own material had while the card was
+ * six groups. The one material multiplies the stock texel by a colour held on each corner (`color`): 1 on the
+ * printed face, and on the edges and the back this colour over the stock's, so nothing seen changes.
+ */
+export const HOUSE_CARD_EDGE_COLOR = 0xd8c8a8;
 
 export interface HouseCardRaycastResult extends HouseCardHitResult {
   readonly hitMesh: boolean;
@@ -1330,13 +1336,15 @@ export const buildShopScene = (
     map: tex,
     roughness: 0.72,
     metalness: 0.0,
+    vertexColors: true,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
 
   // Card mesh: one shape, one material, one picture, so one draw. The top face (+Y) carries the printed menu;
-  // the four edges and the back are given one texel of the picture's bare card stock, outside its border.
+  // the four edges and the back are given one texel of the picture's bare card stock, outside its border,
+  // times a colour on their corners that brings it to HOUSE_CARD_EDGE_COLOR, the colour they had before.
   // On the rough tier it casts no shadow in the lamp's pass (it is 1.6 mm thick); on the film tier it does.
   const cardGeo = new THREE.BoxGeometry(CARD_WIDTH_M, CARD_THICKNESS_M, CARD_HEIGHT_M);
   {
@@ -1344,8 +1352,19 @@ export const buildShopScene = (
     const uv = cardGeo.getAttribute("uv") as THREE.BufferAttribute;
     const su = (HOUSE_CARD_STOCK_PIXEL + 0.5) / pxW;
     const sv = 1 - (HOUSE_CARD_STOCK_PIXEL + 0.5) / pxH;
-    for (let i = 0; i < uv.count; i++) if (Math.floor(i / 4) !== 2) uv.setXY(i, su, sv);
+    // The colour on each corner, in the renderer's working (linear) colours: the edge's colour over the stock's.
+    const edge = new THREE.Color(HOUSE_CARD_EDGE_COLOR);
+    const stock = new THREE.Color(PALETTE.cardBg);
+    const tint = new Float32Array(uv.count * 3);
+    for (let i = 0; i < uv.count; i++) {
+      const printed = Math.floor(i / 4) === 2;
+      if (!printed) uv.setXY(i, su, sv);
+      tint[i * 3] = printed ? 1 : edge.r / stock.r;
+      tint[i * 3 + 1] = printed ? 1 : edge.g / stock.g;
+      tint[i * 3 + 2] = printed ? 1 : edge.b / stock.b;
+    }
     uv.needsUpdate = true;
+    cardGeo.setAttribute("color", new THREE.BufferAttribute(tint, 3));
     cardGeo.clearGroups();
   }
   cardGeo.computeBoundingBox();
