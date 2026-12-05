@@ -711,27 +711,42 @@ def build_core(T):
     E_, _c = edges_of(polys)
     E_ = E_[(part_k[E_[:, 0]] == "skin") & (part_k[E_[:, 1]] == "skin")]
     deg_ = np.maximum(np.bincount(E_.ravel(), minlength=len(P)).astype(float), 1.0)
-    rg = sp["region"]
     ax = np.abs(P[:, 0])
-    w_sp = (part_k == "skin") * smooth01((-fn0[:, 1] - 0.05) / 0.3)
-    w_sp = w_sp * smooth01((ax - rg["x"][0]) / rg["fadeMm"]) * smooth01((rg["x"][1] - ax) / rg["fadeMm"])
-    w_sp = w_sp * smooth01((P[:, 2] - rg["z"][0]) / rg["fadeMm"]) * smooth01((rg["z"][1] - P[:, 2]) / rg["fadeMm"])
     spread_rec = {}
-    for nm in list(shapes):
-        if not any(nm == b or nm == b + "Left" or nm == b + "Right" for b in sp["shapes"]):
-            continue
-        d0 = shapes[nm]
-        d1 = d0.copy()
-        for _ in range(sp["rounds"]):
-            L_ = np.zeros_like(d1)
-            np.add.at(L_, E_[:, 0], d1[E_[:, 1]]); np.add.at(L_, E_[:, 1], d1[E_[:, 0]])
-            d1 += sp["ease"] * w_sp[:, None] * (L_ / deg_[:, None] - d1)
-        sk_ = skin_i[w_sp[skin_i] > 0]
-        Q = off_eyes(P + d1, sk_, rest=P)
-        d1[sk_] = Q[sk_] - P[sk_]
-        spread_rec[nm] = round(float(np.linalg.norm(d1 - d0, axis=1).max()), 2)
-        shapes[nm] = d1
-    fitted["travelSpreadOverTheCheek"] = dict(skinPointsInTheRegion=int((w_sp > 0.5).sum()), mostAPointsMoveChangedMm=spread_rec)
+    for sp_ in [sp] + sp.get("more", []):
+        rg = sp_["region"]
+        w_sp = (part_k == "skin") * smooth01((-fn0[:, 1] - 0.05) / 0.3)
+        if rg["x"][0] > 0:                                            # a region that begins at the middle line has no inner rim
+            w_sp = w_sp * smooth01((ax - rg["x"][0]) / rg["fadeMm"])
+        w_sp = w_sp * smooth01((rg["x"][1] - ax) / rg["fadeMm"])
+        w_sp = w_sp * smooth01((P[:, 2] - rg["z"][0]) / rg["fadeMm"]) * smooth01((rg["z"][1] - P[:, 2]) / rg["fadeMm"])
+        for nm in list(shapes):
+            if not any(nm == b or nm == b + "Left" or nm == b + "Right" for b in sp_["shapes"]):
+                continue
+            d0 = shapes[nm]
+            d1 = d0.copy()
+            for _ in range(sp_["rounds"]):
+                L_ = np.zeros_like(d1)
+                np.add.at(L_, E_[:, 0], d1[E_[:, 1]]); np.add.at(L_, E_[:, 1], d1[E_[:, 0]])
+                d1 += sp_["ease"] * w_sp[:, None] * (L_ / deg_[:, None] - d1)
+            sk_ = skin_i[w_sp[skin_i] > 0]
+            Q = off_eyes(P + d1, sk_, rest=P)
+            d1[sk_] = Q[sk_] - P[sk_]
+            spread_rec[nm] = round(float(np.linalg.norm(d1 - d0, axis=1).max()), 2)
+            shapes[nm] = d1
+        if sp_ is sp:
+            in_cheek = int((w_sp > 0.5).sum())
+    # a shape kept to the middle of the mouth: its travel is whole within fullWithinMm of the middle line and none
+    # beyond noneBeyondMm (the template's lower lip comes down from corner to corner and bares the side teeth)
+    narrow_rec = {}
+    for nw in D["shapeForms"].get("narrow", []):
+        wn = 1.0 - smooth01((ax - nw["fullWithinMm"]) / (nw["noneBeyondMm"] - nw["fullWithinMm"]))
+        for side in ("Left", "Right"):
+            before = float(np.linalg.norm(shapes[nw["shape"] + side], axis=1).max())
+            shapes[nw["shape"] + side] = shapes[nw["shape"] + side] * wn[:, None]
+            narrow_rec[nw["shape"] + side] = dict(mostTravelBeforeMm=round(before, 2), afterMm=round(float(np.linalg.norm(shapes[nw["shape"] + side], axis=1).max()), 2))
+    fitted["shapesKeptToTheMiddle"] = narrow_rec
+    fitted["travelSpreadOverTheCheek"] = dict(skinPointsInTheRegion=in_cheek, mostAPointsMoveChangedMm=spread_rec)
     # forms of our own laid on a shape (the template's travel alone is a mild, young face): each is a soft lobe of
     # skin pushed by so much when the shape is at 1. A shape named without its side is done on both, mirrored.
     form_rec = {}
@@ -883,7 +898,9 @@ def build_core(T):
             dd = shapes[base + side]
             got = {}
             if lf.get("lowerUpShare"):
-                got["lowerLidRisesUpToMm"] = round(turn(lo, zl_rest + lf["lowerUpShare"] * opening, zl_rest, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd)[0], 2)
+                # even: the same rise in every column (the share of the opening at its tallest), so the lid's line keeps its form
+                rise = lf["lowerUpShare"] * (opening.max() if lf.get("even") else opening)
+                got["lowerLidRisesUpToMm"] = round(turn(lo, np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd)[0], 2)
             if "upperDownShare" in lf:                                    # 0 holds the upper lid's edge where it is at rest
                 got["upperLidComesDownUpToMm"] = round(turn(up, zu_rest - lf["upperDownShare"] * opening, zu_rest, lf.get("upperFadeMm", ld["upperFadeMm"]), 1, dd)[0], 2)
             both = np.concatenate([up, lo])
