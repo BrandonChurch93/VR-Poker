@@ -43,7 +43,9 @@ try {
       if (!head) throw new Error("no head of Donnie's found");
       const meshes = []; head.traverse((o) => { if (o.isMesh) meshes.push(o); });
       // the head turned about the room's upright line through its mount's own middle (a turn of the neck), the body left as it is
-      let piv = null; if (face.turnDeg) { piv = new T.Group(); const kids = head.children.slice(); head.add(piv); kids.forEach((k) => piv.add(k)); g.scene.updateMatrixWorld(true); const ax = new T.Vector3(0, 1, 0).applyQuaternion(head.getWorldQuaternion(new T.Quaternion()).invert()).normalize(); piv.quaternion.setFromAxisAngle(ax, (face.turnDeg * Math.PI) / 180); }
+      let piv = null; if (face.turnDeg || face.pitchDeg) { piv = new T.Group(); const kids = head.children.slice(); head.add(piv); kids.forEach((k) => piv.add(k)); g.scene.updateMatrixWorld(true); const ax = new T.Vector3(0, 1, 0).applyQuaternion(head.getWorldQuaternion(new T.Quaternion()).invert()).normalize(); piv.quaternion.setFromAxisAngle(ax, ((face.turnDeg ?? 0) * Math.PI) / 180);
+        // and tipped forward about the room's level line across his face (his chin down), after the turn
+        if (face.pitchDeg) { const qi = head.getWorldQuaternion(new T.Quaternion()); const fw = new T.Vector3(0, 0, 1).applyQuaternion(qi); fw.y = 0; fw.normalize(); const right = new T.Vector3().crossVectors(new T.Vector3(0, 1, 0), fw).normalize().applyQuaternion(qi.clone().invert()); piv.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(right, (face.pitchDeg * Math.PI) / 180)); } }
       const keptInfl = meshes.map((m) => (m.morphTargetInfluences ? m.morphTargetInfluences.slice() : null));
       for (const m of meshes) if (m.morphTargetDictionary) for (const [k, i] of Object.entries(m.morphTargetDictionary)) m.morphTargetInfluences[i] = face.shapes[k] ?? 0;
       // the game's own finished picture of this face: while it draws, what it writes into the head's shapes is dropped
@@ -82,7 +84,7 @@ try {
     }, { face, W, H, noMap: !!a.flag("nonormalmap") });
     const stem = `${tier}.${fname}.${face.name ?? name}`;
     writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); writeFileSync(`${out}/${stem}.game.png`, pngOf(r.game)); writeFileSync(`${out}/${stem}.normals.png`, pngOf(r.normalsUrl)); writeFileSync(`${out}/${stem}.skin.png`, pngOf(r.skinUrl)); writeFileSync(`${out}/${stem}.solo.png`, pngOf(r.soloUrl)); writeFileSync(`${out}/${stem}.both.png`, pngOf(r.bothUrl));
-    const row = { tier, face: fname, head: r.head, turnDeg: face.turnDeg ?? 0, placeM: face.place ?? place, aimM: face.aim ?? aim, fovDeg: face.fov ?? fov, px: [W, H], normalInfo: r.normalInfo };
+    const row = { tier, face: fname, head: r.head, turnDeg: face.turnDeg ?? 0, pitchDeg: face.pitchDeg ?? 0, placeM: face.place ?? place, aimM: face.aim ?? aim, fovDeg: face.fov ?? fov, px: [W, H], normalInfo: r.normalInfo };
     rows.push(row); console.log(JSON.stringify(row));
   }
 } finally { await close(); }

@@ -1,0 +1,41 @@
+{
+ "file": "seat_at_3x_games_light_lamp_on_head_turned_42_degrees_to_his_right_film_left_rough_right__dc6730dd.png",
+ "layout": "film left, rough right, 16 grey pixels between; each the whole frame, 960 px a side",
+ "commit": "dc6730dd6634c7baecf4e4c36275ab98b198d2a3",
+ "changes": 0,
+ "headFilesSha256": {
+  "film: pipeline/heads/donnie/tripo/donnie-head.film.glb": "2e557e6bd535b6804c16bdaa5588bc4f59d5010b4043e8b74b5bf567e5b44799",
+  "rough: pipeline/heads/donnie/tripo/donnie-head.rough.glb": "5f8ff051ffccd10283f201d90d98aa5aa7de3bca03f615a19fc271df910b8889"
+ },
+ "shapes": {},
+ "whatWasDrawn": "the page of the join's code (agent/whole-game at 4a1e7ed3) with this commit's two head files copied into its public/assets/men/ in the place of donnie-head.film.glb and donnie-head.rough.glb, byte for byte. One line of that worktree is not the join's: in src/capture/api.ts it hands the scene to the measuring script. The game's own finished picture (still 33) of Donnie on his body in the room.",
+ "tool": "dnorm.mjs, kept outside the branch; a copy is beside these proofs (tools/)",
+ "preset": "hand.before-draw",
+ "lamp": 1,
+ "still": 33,
+ "cameraM": {
+  "place": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aim": [
+   0.827,
+   1.26,
+   0.0
+  ],
+  "fovDeg": 17,
+  "px": [
+   960,
+   960
+  ]
+ },
+ "light": "the game's own, lamp on (config/look.json as the join's code has it); not the proof light of this folder's front and side pictures; the page lights the film and the rough tier each in its own way",
+ "sourceFile": {
+  "name": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "inGit": false
+ },
+ "headTurnedDeg": -42,
+ "turnIs": "every part of the head's file turned by this angle about the room's upright line through its mount's middle, inside the page, the body left as it stood; a turn of the neck by the tool, not by the game's player"
+}
