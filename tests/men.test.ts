@@ -402,7 +402,8 @@ describe("the men: every happening of the game has its action, inside the game's
       // Rulings B112 and B133: his deal starts at `deal_done` (the cards have their names) and the round opens only after it.
       { action: "deal", from: "deal_done", to: ["betting_round_started"], seconds: paceSeconds.deal },
       { action: "push the pot", from: "pot_ended", to: ["pot_pushed"], seconds: paceSeconds.potPush },
-      { action: "gather the cards", from: "pot_pushed", to: ["hand_ended"], seconds: paceSeconds.gatherCards },
+      // Ruling B931 (2): his gather starts at `hand_ended` (when the table gathers the cards) and finishes before the next hand's ante call.
+      { action: "gather the cards", from: "hand_ended", to: ["ante_called", "night_ended"], seconds: paceSeconds.beforeAnteCall },
     ];
     for (const span of spans) {
       expect(actionOf(span.action).seconds(["Donnie", "You", "Vince", "Sal"])).toBeLessThanOrEqual(span.seconds);
