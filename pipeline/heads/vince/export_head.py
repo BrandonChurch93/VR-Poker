@@ -8,7 +8,7 @@ export: reads <work>/head.npz and geometry.json (finish_head.py), writes both fi
 render: Cycles stills of the film head on his body: one soft light, a plain mid-grey ground behind him.
 """
 import json, math, os, sys, time
-import bpy
+import bpy, bmesh
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
@@ -479,8 +479,9 @@ def studio(samples):
     sc.collection.objects.link(lo)
     lo.rotation_euler = (Vector((0, 0, -0.03)) - lo.location).to_track_quat("-Z", "Y").to_euler()
     # A wet ball mirrors the wide lamp as a grey patch as wide as the iris. The game's lamp is small in the eye, so for the
-    # eyeballs alone the wide lamp is split in two that stand where it stands: one as wide that lights them and is not
-    # mirrored, and a small one (mirrorSizeM, as bright a surface) that is only mirrored. Nothing else is lit by either.
+    # eyeballs alone the wide lamp is split in two: one as wide, where it stands, that lights them and is not mirrored, and
+    # a small one (mirrorSizeM across, at mirrorAtM, its surface mirrorGain times as bright) that is only mirrored. Nothing
+    # else is lit by either.
     balls = [o for o in bpy.data.objects if o.name.startswith("eyeball_")]
     if balls:
         def only(name, state):
@@ -492,15 +493,34 @@ def studio(samples):
             return c
         lo.light_linking.receiver_collection = only("all_but_the_eyeballs", "EXCLUDE")
         eyes_only = only("the_eyeballs", "INCLUDE")
-        for name, size, watts, diffuse, glossy in (("key_eyes_lit", LAMP["sizeM"], LAMP["watts"], True, False),
-                                                   ("key_eyes_mirrored", LAMP["mirrorSizeM"], LAMP["watts"] * (LAMP["mirrorSizeM"] / LAMP["sizeM"]) ** 2, False, True)):
+        for name, size, watts, at, diffuse, glossy in (("key_eyes_lit", LAMP["sizeM"], LAMP["watts"], LAMP["atM"], True, False),
+                                                       ("key_eyes_mirrored", LAMP["mirrorSizeM"], LAMP["watts"] * LAMP["mirrorGain"] * (LAMP["mirrorSizeM"] / LAMP["sizeM"]) ** 2, LAMP["mirrorAtM"], False, True)):
             L2 = bpy.data.lights.new(name, "AREA")
-            L2.energy, L2.size = watts, size
+            L2.energy, L2.size, L2.shape = watts, size, "DISK"
             o2 = bpy.data.objects.new(name, L2)
-            o2.location, o2.rotation_euler = lo.location, lo.rotation_euler
+            o2.location = tuple(at)
+            o2.rotation_euler = (Vector((0, 0, -0.03)) - o2.location).to_track_quat("-Z", "Y").to_euler()
             o2.visible_diffuse, o2.visible_glossy = diffuse, glossy
             sc.collection.objects.link(o2)
             o2.light_linking.receiver_collection = eyes_only
+        # The even sky is mirrored in a wet ball too: a grey veil over the iris from the front, and from the side the iris
+        # seen edge-on turns as pale as the sky. The game's room is dark round its lamps. So the sky itself is taken out of
+        # all mirror images and a shell that shines as the sky does, seen only in mirror images, gives them back to
+        # everything but the eyeballs.
+        w.cycles_visibility.glossy = False
+        me = bpy.data.meshes.new("sky_mirrored")
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=40.0); bm.to_mesh(me); bm.free()
+        m = bpy.data.materials.new("sky_mirrored"); m.use_nodes = True
+        m.node_tree.nodes.clear()
+        em_, out_ = m.node_tree.nodes.new("ShaderNodeEmission"), m.node_tree.nodes.new("ShaderNodeOutputMaterial")
+        em_.inputs[0].default_value = tuple(bg.inputs[0].default_value); em_.inputs[1].default_value = LAMP["skyStrength"]
+        m.node_tree.links.new(em_.outputs[0], out_.inputs["Surface"])
+        me.materials.append(m)
+        shell = bpy.data.objects.new("sky_mirrored", me)
+        sc.collection.objects.link(shell)
+        shell.visible_camera = shell.visible_diffuse = shell.visible_transmission = shell.visible_shadow = shell.visible_volume_scatter = False
+        shell.visible_glossy = True
+        shell.light_linking.receiver_collection = only("all_but_the_eyeballs_sky", "EXCLUDE")
     cam = bpy.data.cameras.new("cam")
     cam.sensor_fit, cam.sensor_height, cam.lens = "VERTICAL", 24, 110
     co = bpy.data.objects.new("cam", cam)
