@@ -1,0 +1,31 @@
+diff --git a/src/scenes/table/handsteps.ts b/src/scenes/table/handsteps.ts
+index 50d6fc49..aa4255f7 100644
+--- a/src/scenes/table/handsteps.ts
++++ b/src/scenes/table/handsteps.ts
+@@ -191,7 +191,7 @@ export interface MoveBy {
+ /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
+ export const STAMP_KEPT_SECONDS = 20;
+ 
+-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvFace", "mvAction", "mvVariant", "mvSince", "mvKnown", "mvCut"] as const;
++const STAMP_KEYS = ["mvTx", "mvTy", "mvTz", "mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvFace", "mvAction", "mvVariant", "mvSince", "mvKnown", "mvCut"] as const;
+ 
+ /** Takes the stamp off a thing: its next way is nobody's hand's. */
+ export const unstampMove = (t: Thing) => {
+@@ -241,6 +241,9 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
+       t.data.mvSince = man.actionSince;
+       t.data.mvKnown = tick;
+       t.data.mvCut = null;
++      // SCRATCH (not committed): the highest of the move.
++      const top = list.find((u) => u && u.data && u.data.mvSeat === t.data.mvSeat && u.data.mvKind === t.data.mvKind && u.data.mvOf === t.data.mvOf && u.data.mvNth === 0 && Math.abs(Number(u.data.mvFirst) - first) <= 3 * Number(t.data.mvOf) + 2);
++      if (top) { t.data.mvTx = top.data.mvFx; t.data.mvTy = top.data.mvFy; t.data.mvTz = top.data.mvFz; }
+     } else if (t.data.mvCut === null && man.actionSince !== t.data.mvSince) t.data.mvCut = tick;
+   }
+ };
+@@ -280,5 +283,6 @@ export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
+     variant: Number(d.mvVariant),
+     actionSince: d.mvSince,
+     cutAt: typeof d.mvCut === "number" ? d.mvCut : null,
+-  };
++    ...(typeof d.mvTx === "number" ? { top: [Number(d.mvTx), Number(d.mvTy), Number(d.mvTz)] } : {}),
++  } as HandMove;
+ };

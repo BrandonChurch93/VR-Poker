@@ -28,10 +28,23 @@
 //
 // Before the touch and after the last let go the solve is eased in and out, so a hand that is not attached
 // (no reach) and one that is draw the same pose on the clip's first and last steps.
+//
+// A TOUCH THAT COMES LATER (the lead's ruling B890 (3), rule (a), Dec 5, 2026): "when the wrist starts farther
+// from the first touch than the clip's way in allows at 60 mm a tick, the action begins on the same tick and
+// its touch comes later by as many steps as the way needs; whatever is keyed to the touch (the stack's move,
+// the sound's cue) stays keyed to the touch and moves with it." The count of steps (`lateOf`) is a closed
+// form of the clip and the place of the highest stack of the move, so the body and the giver have the same:
+// the way from the wrist of the home pose to the wrist at the first touch and `REACH.startM` more (the hand
+// does not start at the home pose's place to the millimetre), over 60 mm, less the steps the clip has to its
+// first touch. The body's way in is stretched over those steps more; from the touch on the
+// clip's own steps are drawn that many steps later, and its last ones (the hand home and standing) are not
+// drawn: the performance is as long as it was. The giver's touch and let go are that many steps later.
+// The highest stack of the move is read off the move (`HandMove.top`) and off the things' stamps (`TOP`):
+// the table writes them. Where there is none the count is 0 and everything is as before.
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../core/config";
 import type { ManState, Vec3, World } from "../../core/world";
-import { registerHandSteps, type HandMove, type HandMoveKind, type HandSteps, type StepsGiver } from "../table/handsteps";
+import { registerHandSteps, STEPS, type HandMove, type HandMoveKind, type HandSteps, type StepsGiver } from "../table/handsteps";
 import { moneySpots, placeOf, TABLE } from "../table/layout";
 import type { Drawn } from "./drawn";
 
@@ -87,7 +100,27 @@ export const REACH = {
   shoveM: 0.051,
   /** A stack further than this from both of his piles' spots, flat, lies on neither, metres. */
   pileM: 0.045,
+  /** A hand's way in a tick, at most: the bar the lead set (B843 (2), B890 (3)), the table's own for a thing (STEPS.stepMostM). Metres. */
+  stepMostM: STEPS.stepMostM,
+  /**
+   * How much longer than the way counted from his home pose's wrist the hand's way in may be, metres: the
+   * hand starts where the breath, the shoulders' turn with his look and the pose he was in have it, and the
+   * giver knows none of them. MEASURED Dec 5, 2026 on night.first seeds 2, 1987, 3, list read, rough, 302
+   * ways in: the drawn way was at most 32.0 mm (Vince), 19.7 mm (Donnie) longer than the counted one.
+   */
+  startM: 0.035,
+  /**
+   * The way over the table's edge (the lead's B926 (2)), for a hand that comes into a push from under the
+   * table's top (Donnie's, out of his pocket after a top up): how far over the rail's top the wrist's joint
+   * goes before it comes in over the table, and how far out from the table's middle it is when it does.
+   * MEASURED on his rough body: the pads of that hand hang to 71 mm under the wrist and 120 mm ahead of it.
+   */
+  edgeOverM: 0.088,
+  edgeOutM: 0.7,
 } as const;
+
+/** The stamp's keys of the place the highest thing of a move lay at (the table writes them: src/scenes/table/handsteps.ts). */
+export const TOP = ["mvTx", "mvTy", "mvTz"] as const;
 
 /** What the reach needs of a built man. */
 export interface ReachBody {
@@ -103,6 +136,8 @@ interface NowLike {
   name: string;
   step: number;
   as: string;
+  /** The same performance on the step its going-over began (src/scenes/men/drawn.ts, `Drawn.over`). */
+  over?: { name: string; step: number; as: string };
 }
 
 /** How he came into the action he is doing (src/scenes/men/drawn.ts, `enteredAt`). */
@@ -143,6 +178,8 @@ interface Track {
   grabs: Grab[];
   /** On every step: how far under the hand's joint the lowest point of the five pads is, metres (negative: under). */
   low: number[];
+  /** How many of the clip's last steps have the hand where the last step has it (the last one counted). */
+  tail: number;
 }
 
 /** What `Reach.apply` did on a drawing: for tests and probes. */
@@ -151,6 +188,8 @@ export interface Reached {
   share: number;
   /** How far the wrist was left from where it was asked to be, metres (0: the arm reached). */
   shortM: number;
+  /** How many steps later than the clip's the first touch of this performance comes (0: on the clip's own step). */
+  late: number;
 }
 
 export interface Reach {
@@ -170,8 +209,29 @@ export interface Reach {
    * the touch on the clip's own way.
    */
   apply(world: ThingsOf, s: Readonly<ManState>, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null;
+  /**
+   * What to pose him as on this drawing: `now` itself, or, where the first touch of the push he is on comes
+   * later (rule (a) at the head of this file), the same performance on the clip's step for this step of it.
+   * Call it before the pose is written; `apply` takes `now` as the performance has it.
+   */
+  drawnOf<T extends NowLike>(world: ThingsOf, s: Readonly<ManState>, now: T): T;
+  /**
+   * How many steps later than the clip's the first touch comes for a push whose highest stack lies at `top`
+   * (null: 0), and the way's length it is counted from, metres. Null for a clip with no reach.
+   */
+  lateOf(clip: string, top: Readonly<Vec3> | null): { late: number; wayM: number; first: number; tail: number } | null;
+  /** The clip's step drawn on a step of its performance whose first touch is `late` steps late. */
+  clipStepOf(clip: string, step: number, late: number): number;
+  /** The wrist of his home pose in the room: where the count of late steps takes the hand to start from. */
+  homeWrist: Readonly<Vec3>;
   giver: StepsGiver;
 }
+
+/** The place of the highest thing of a move as the table wrote it on a move, or null. */
+const topOfMove = (move: Readonly<HandMove>): Vec3 | null => {
+  const t = (move as { top?: unknown }).top;
+  return Array.isArray(t) && t.length === 3 && t.every((n) => typeof n === "number" && Number.isFinite(n)) ? (t as unknown as Vec3) : null;
+};
 
 const UP = new THREE.Vector3(0, 1, 0);
 const share = (u: number): number => Math.min(1, Math.max(0, u));
@@ -260,9 +320,10 @@ const PAD = /^(thumb|index|middle|ring|little|pinky)_3_R$/;
 
 /**
  * Reads a seated man's push clips and makes his reach. `clipOf` is his played.ts: the clip his body plays for
- * an action and variant of the puppet's. The man is left in the pose of `home`.
+ * an action and variant of the puppet's. The man is left in the pose of `home`. `held`: the performance whose
+ * step 0 he holds when nothing plays (his played.ts's HOME_PERFORMANCE); without it `home`.
  */
-export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, clipOf: (action: string, variant: number) => string | null, home: string): Reach | null => {
+export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, clipOf: (action: string, variant: number) => string | null, home: string, held?: string): Reach | null => {
   const clock = clockNumbers(cfg);
   const k = Math.max(1, Math.round(clock.tickHz / clock.puppetStepHz));
   const names = [...man.clips.keys()].filter((n) => PUSH_STEPS[n]).sort();
@@ -303,7 +364,7 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
   for (const name of names) {
     const steps = man.clips.get(name)!.steps;
     const pairs = PUSH_STEPS[name]!;
-    const track: Track = { steps, pairs, hand: [], pad: new Map(fingers.map((f) => [f, []])), grabs: [], low: [] };
+    const track: Track = { steps, pairs, hand: [], pad: new Map(fingers.map((f) => [f, []])), grabs: [], low: [], tail: 1 };
     const middle = new Map<string, THREE.Vector3>();
     const low = new Map<string, number>();
     for (let s = 0; s < steps; s++) {
@@ -355,9 +416,15 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
       track.grabs[pair] = best;
     }
     if (track.grabs.length !== pairs.length || track.grabs.some((g) => !g)) return null;
+    const last = track.hand[steps - 1]!.elements;
+    while (track.tail < steps && track.hand[steps - 1 - track.tail]!.elements.every((e, i) => Math.abs(e - last[i]!) < 1e-6)) track.tail++;
     tracks.set(name, track);
   }
   const midPiles: readonly [number, number] = [(spots[0]![0] + spots[1]![0]) / 2, (spots[0]![1] + spots[1]![1]) / 2];
+  // The wrist where he holds still at the table: the count of late steps takes the hand to start from there.
+  man.pose(held ?? home, 0);
+  man.root.updateMatrixWorld(true);
+  const homeAt = hand.getWorldPosition(new THREE.Vector3());
   man.pose(home, 0);
   man.root.updateMatrixWorld(true);
 
@@ -448,6 +515,69 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
   const qNow = new THREE.Quaternion();
   const wrist = new THREE.Vector3();
 
+  const gF = new THREE.Vector3();
+  const wF = new THREE.Vector3();
+  const tF = new THREE.Quaternion();
+  /** The wrist's joint and the hand's turn at the clip's first touch, the reach whole: the grip hangs on the hand as in the hand's own frame, turned with it. */
+  const wristAtFirst = (track: Track, tops: readonly number[], wheres: readonly Where[], out: THREE.Vector3, turn: THREE.Quaternion): void => {
+    const first = track.pairs[0]![0];
+    wantAt(track, first, tops, wheres, gF, turn);
+    m.copy(track.hand[first]!).decompose(_c, qClip, _scale);
+    out.copy(track.grabs[0]!.grip).multiply(_scale).applyQuaternion(turn).negate().add(gF);
+  };
+  /**
+   * Rule (a): the steps the first touch is late by. The way is taken from the wrist of his home pose (the
+   * giver knows no more of where the hand is than that; where the body's hand starts elsewhere the body's way
+   * is another: tests/men.reach.test.ts counts those) to the wrist at the first touch for the highest stack
+   * of the move. The clip's own way in has `first + 1` steps: from the step before the action's first to the touch.
+   */
+  const lateOn = (track: Track, top: Readonly<Vec3> | null): { late: number; wayM: number } => {
+    if (!top) return { late: 0, wayM: 0 };
+    const where = elsewhere(top[0], top[2]);
+    wristAtFirst(
+      track,
+      track.pairs.map((_, q) => (q === 0 ? top[1] : NaN)),
+      track.pairs.map((_, q) => (q === 0 ? where : null)),
+      wF,
+      tF,
+    );
+    const wayM = wF.distanceTo(homeAt);
+    return { late: Math.max(0, Math.ceil((wayM + REACH.startM) / REACH.stepMostM - 1e-9) - (track.pairs[0]![0] + 1)), wayM };
+  };
+  /** The clip's step on a step of its performance: the way in stretched over `late` steps more, the rest that many steps later. */
+  const stepOn = (track: Track, step: number, late: number): number => {
+    const first = track.pairs[0]![0];
+    return late <= 0 ? step : step <= first + late ? Math.round((step * first) / (first + late)) : step - late;
+  };
+  /** His stacks on the move of the action he is doing: the top one of each grab, and the place of the highest of the move as the stamps have it. Null: none. */
+  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null } | null => {
+    const tops: number[] = track.pairs.map(() => NaN);
+    const wheres: Where[] = track.pairs.map(() => null);
+    let top: Vec3 | null = null;
+    let any = false;
+    for (const t of world.things?.list ?? []) {
+      const d = t?.data;
+      if (!d || d.mvSeat !== seat || d.mvSince !== s.actionSince || !PUSH_KINDS.has(d.mvKind as HandMoveKind)) continue;
+      any = true;
+      if (!top && TOP.every((key) => typeof d[key] === "number" && Number.isFinite(d[key]))) top = [Number(d[TOP[0]]), Number(d[TOP[1]]), Number(d[TOP[2]])];
+      const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
+      if (Number(d.mvFy) <= tops[pair]!) continue;
+      tops[pair] = Number(d.mvFy);
+      wheres[pair] = elsewhere(Number(d.mvFx), Number(d.mvFz));
+    }
+    return any ? { tops, wheres, top } : null;
+  };
+  const drawnOf = <T extends NowLike>(world: ThingsOf, s: Readonly<ManState>, now: T): T => {
+    if (now.as !== "PLAYS") return now;
+    const track = tracks.get(now.name);
+    if (!track) return now;
+    const on = onMove(world, s, track);
+    const late = on ? lateOn(track, on.top).late : 0;
+    if (late <= 0) return now;
+    const over = now.over && now.over.name === now.name ? { ...now.over, step: stepOn(track, now.over.step, late) } : now.over;
+    return { ...now, step: stepOn(track, now.step, late), ...(over ? { over } : {}) };
+  };
+
   // Where the hand came from into the action: the wrist and the hand's turn on the step before it.
   const cameWrist = new THREE.Vector3();
   const cameTurn = new THREE.Quaternion();
@@ -455,67 +585,90 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
   const keepQ = man.bones.map(() => new THREE.Quaternion());
   const keepS = man.bones.map(() => new THREE.Vector3());
 
+  /** Reads `cameWrist` and `cameTurn`: the hand in the pose of the step before the action's first. The bones are put back as they were. */
+  const cameAt = (came: CameIn, poseBefore: (d: CameIn["before"]) => void): void => {
+    for (let i = 0; i < man.bones.length; i++) {
+      const o = man.bones[i]!;
+      keepP[i]!.copy(o.position);
+      keepQ[i]!.copy(o.quaternion);
+      keepS[i]!.copy(o.scale);
+    }
+    poseBefore(came.before);
+    man.root.updateMatrixWorld(true);
+    hand.getWorldPosition(cameWrist);
+    hand.getWorldQuaternion(cameTurn);
+    for (let i = 0; i < man.bones.length; i++) {
+      const o = man.bones[i]!;
+      o.position.copy(keepP[i]!);
+      o.quaternion.copy(keepQ[i]!);
+      o.scale.copy(keepS[i]!);
+    }
+    man.root.updateMatrixWorld(true);
+  };
+
+  /**
+   * The way over the table's edge (the lead's B926 (2), B965 (1)): a push clip with no stack on its own move
+   * (his stacks went with the top up before it: B843 (3)), come into from a pose whose wrist is under the
+   * rail's top. The clip's way in is laid over the pose he was in and takes the wrist through the table. Here
+   * the wrist goes up outside the edge to `edgeOverM` over the rail's top, then in to the clip's own wrist on
+   * its first touch's step: the same length on every step to that step. Nothing rides it. Null: not such a way.
+   */
+  const edgeAt = new THREE.Vector3();
+  const overEdge = (track: Track, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
+    const first = track.pairs[0]![0];
+    if (!entered || !poseBefore || now.step > first) return null;
+    const came = entered();
+    if (!came || now.step < came.step || first <= came.step) return null;
+    cameAt(came, poseBefore);
+    const railTop = TABLE.feltY + TABLE.railRise;
+    if (cameWrist.y >= railTop) return null;
+    m.copy(track.hand[first]!).decompose(wF, tF, _scale);
+    const r = Math.hypot(cameWrist.x, cameWrist.z);
+    const out = r > 1e-6 ? Math.max(r, REACH.edgeOutM) / r : 1;
+    edgeAt.set(cameWrist.x * out, railTop + REACH.edgeOverM, cameWrist.z * out);
+    const up = cameWrist.distanceTo(edgeAt);
+    const all = up + edgeAt.distanceTo(wF);
+    const along = (now.step - came.step + 1) / (first - came.step + 1);
+    const gone = along * all;
+    if (gone <= up) wrist.lerpVectors(cameWrist, edgeAt, up > 1e-9 ? gone / up : 1);
+    else wrist.lerpVectors(edgeAt, wF, all - up > 1e-9 ? (gone - up) / (all - up) : 1);
+    t0.copy(qNow.copy(cameTurn).slerp(tF, along));
+    return { share: along, shortM: solveArm(upper, fore, hand, wrist, t0), late: 0 };
+  };
+
   const apply = (world: ThingsOf, s: Readonly<ManState>, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     if (now.as !== "PLAYS") return null;
     const track = tracks.get(now.name);
     if (!track) return null;
-    const shares = sharesAt(track, now.step);
+    // His stacks on this action's move, and the top one of each grab.
+    const on = onMove(world, s, track);
+    if (!on) return overEdge(track, now, entered, poseBefore);
+    const { tops, wheres } = on;
+    // The first touch, later by the steps the way needs (rule (a)); the clip's step that is drawn.
+    const late = lateOn(track, on.top).late;
+    const first = track.pairs[0]![0] + late;
+    const step = stepOn(track, now.step, late);
+    const shares = sharesAt(track, step);
     // The way in from where the hand was: every step to the first touch, not the last `easeSteps` alone.
-    const first = track.pairs[0]![0];
     const came = entered && poseBefore && now.step <= first ? entered() : null;
     const paced = came !== null && now.step >= came.step && first > came.step;
     if (shares.abs <= 0 && !paced) return null;
-    // His stacks on this action's move, and the top one of each grab.
-    const tops: number[] = track.pairs.map(() => NaN);
-    const wheres: Where[] = track.pairs.map(() => null);
-    let any = false;
-    for (const t of world.things?.list ?? []) {
-      const d = t?.data;
-      if (!d || d.mvSeat !== seat || d.mvSince !== s.actionSince || !PUSH_KINDS.has(d.mvKind as HandMoveKind)) continue;
-      any = true;
-      const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
-      if (Number(d.mvFy) <= tops[pair]!) continue;
-      tops[pair] = Number(d.mvFy);
-      wheres[pair] = elsewhere(Number(d.mvFx), Number(d.mvFz));
-    }
-    if (!any) return null;
     if (paced && came) {
       // Where the wrist was: the pose of the step before the action's first, with what this drawing laid on
       // its own pose (the shoulders' turn and the breath move the hand and are not in a pose). The bones are
       // put back as they were.
-      for (let i = 0; i < man.bones.length; i++) {
-        const o = man.bones[i]!;
-        keepP[i]!.copy(o.position);
-        keepQ[i]!.copy(o.quaternion);
-        keepS[i]!.copy(o.scale);
-      }
-      poseBefore!(came.before);
-      man.root.updateMatrixWorld(true);
-      hand.getWorldPosition(cameWrist);
-      hand.getWorldQuaternion(cameTurn);
-      for (let i = 0; i < man.bones.length; i++) {
-        const o = man.bones[i]!;
-        o.position.copy(keepP[i]!);
-        o.quaternion.copy(keepQ[i]!);
-        o.scale.copy(keepS[i]!);
-      }
+      cameAt(came, poseBefore!);
       // The wrist at the first touch, the reach whole; then as far along the straight way to it from where it
       // was as the steps drawn are of the steps there are: the same length on every step.
-      wantAt(track, first, tops, wheres, g0, t0);
-      man.root.updateMatrixWorld(true);
-      hand.getWorldPosition(wNow);
-      hand.getWorldQuaternion(qNow);
-      gNow.copy(track.grabs[0]!.grip).applyMatrix4(hand.matrixWorld);
-      _a.copy(gNow).sub(wNow).applyQuaternion(_q.copy(qNow).invert()).applyQuaternion(t0);
-      wrist.copy(g0).sub(_a);
+      wristAtFirst(track, tops, wheres, wrist, t0);
       const along = (now.step - came.step + 1) / (first - came.step + 1);
       wrist.lerpVectors(cameWrist, wrist, along);
       t0.copy(qNow.copy(cameTurn).slerp(t0, along));
       // Over the table the wrist's joint is kept over the felt's top.
       if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
-      return { share: along, shortM: solveArm(upper, fore, hand, wrist, t0) };
+      return { share: along, shortM: solveArm(upper, fore, hand, wrist, t0), late };
     }
-    wantAt(track, now.step, tops, wheres, g0, t0);
+    wantAt(track, step, tops, wheres, g0, t0);
     man.root.updateMatrixWorld(true);
     hand.getWorldPosition(wNow);
     hand.getWorldQuaternion(qNow);
@@ -526,7 +679,7 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
     _a.copy(gNow).sub(wNow).applyQuaternion(_q.copy(qNow).invert()).applyQuaternion(t0);
     wrist.copy(g0).sub(_a);
     const shortM = solveArm(upper, fore, hand, wrist, t0);
-    return { share: shares.abs, shortM };
+    return { share: shares.abs, shortM, late };
   };
 
   const giver: StepsGiver = (move: Readonly<HandMove>): HandSteps | null => {
@@ -540,8 +693,10 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
     const pile = Math.hypot(move.from[0] - spots[0]![0], move.from[2] - spots[0]![1]) <= Math.hypot(move.from[0] - spots[1]![0], move.from[2] - spots[1]![1]) ? 0 : 1;
     const where = elsewhere(move.from[0], move.from[2]);
     const top = where ? move.from[1] : move.from[1] + REACH.stackM * Math.floor((move.nth - firstOf(pair, move.of)) / 2);
-    const touch = Math.max(move.first, move.actionSince + touchStep * k);
-    const letGo = Math.max(touch, move.actionSince + letGoStep * k);
+    // Rule (a): the first touch later by the steps the way to the highest stack of the move needs, and all after it with it.
+    const late = lateOn(track, topOfMove(move)).late;
+    const touch = Math.max(move.first, move.actionSince + (touchStep + late) * k);
+    const letGo = Math.max(touch, move.actionSince + (letGoStep + late) * k);
     const tops = track.pairs.map((_, q) => (q === pair ? top : NaN));
     const wheres = track.pairs.map((_, q) => (q === pair ? where : null));
     /** The pad over the stack's pile on a whole step, the reach whole. */
@@ -561,13 +716,21 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
       letGo,
       // On whole steps, as his body is drawn: between two steps the hand stands, and so does what it holds.
       holdAt: (tick: number): Vec3 => {
-        padAt(Math.floor((tick - move.actionSince) / k), pa);
+        padAt(stepOn(track, Math.floor((tick - move.actionSince) / k), late), pa);
         return [pa.x, pa.y, pa.z];
       },
     };
   };
 
-  return { seat, piles: spots, clips: names, grabsOf: (clip) => tracks.get(clip)?.grabs ?? [], apply, giver };
+  const lateOf = (clip: string, top: Readonly<Vec3> | null) => {
+    const track = tracks.get(clip);
+    return track ? { ...lateOn(track, top), first: track.pairs[0]![0], tail: track.tail } : null;
+  };
+  const clipStepOf = (clip: string, step: number, late: number): number => {
+    const track = tracks.get(clip);
+    return track ? stepOn(track, step, late) : step;
+  };
+  return { seat, piles: spots, clips: names, grabsOf: (clip) => tracks.get(clip)?.grabs ?? [], apply, drawnOf, lateOf, clipStepOf, homeWrist: [homeAt.x, homeAt.y, homeAt.z], giver };
 };
 
 /** Registers a reach's giver with the table. Returns what takes it away again. */

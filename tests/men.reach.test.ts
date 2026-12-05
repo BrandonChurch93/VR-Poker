@@ -16,11 +16,11 @@
 import { describe, expect, it } from "vitest";
 import { gamePresets } from "../src/capture/presets";
 import { clockNumbers, config } from "../src/core/config";
-import { PUSH_KINDS, PUSH_STEPS, REACH, pairOf, sharesAt } from "../src/scenes/men/reach";
-import { CLIP_STEPS as DONNIE_STEPS } from "../src/scenes/donnie/built/played";
+import { PUSH_KINDS, PUSH_STEPS, REACH, TOP, pairOf, sharesAt } from "../src/scenes/men/reach";
+import { CLIP_STEPS as DONNIE_STEPS, playedFor as donniePlayedFor } from "../src/scenes/donnie/built/played";
 import { STEPS, handStepsOf, type HandMove } from "../src/scenes/table/handsteps";
 import { moneySpots } from "../src/scenes/table/layout";
-import { CLIP_STEPS as VINCE_STEPS } from "../src/scenes/vince/built/played";
+import { CLIP_STEPS as VINCE_STEPS, playedFor as vincePlayedFor } from "../src/scenes/vince/built/played";
 import { MEN, evenStepM, measureNight, seatMen, sumOf, type NightMeasure, type Tier } from "./men.reach.helpers";
 
 const clock = clockNumbers(config);
@@ -164,6 +164,62 @@ describe("Vince's and Donnie's hands are at the stacks they put in the pot (B795
           expect(seated.reach[who].giver({ ...move, kind: "top_up" as never })).toBeNull();
           expect(seated.reach[who].giver({ ...move, seat: "Sal" })).toBeNull();
         }
+        // The lead's B890 (3), rule (a): where the highest stack of the move lies too far for the clip's steps
+        // to its first touch at 60 mm a tick, the touch comes later by the steps the way needs, the same count
+        // for the giver (the move's `top`) and the body (the stamps' TOP); the hold is the same, that many
+        // steps later; with no `top` nothing is late.
+        const lateLines: string[] = [];
+        for (const who of MEN) {
+          const reach = seated.reach[who];
+          const spot = moneySpots(who).stacks[0]!.at;
+          // A stack pulled out for the push stands in the air at his hand's place (src/scenes/table/money.ts): 200 mm over the felt.
+          const high: [number, number, number] = [who === "Vince" ? -0.499 : 0.497, 0.94, 0];
+          for (const clip of reach.clips) {
+            const [touchStep, letGoStep] = PUSH_STEPS[clip]![0]!;
+            expect(reach.lateOf(clip, null), clip).toMatchObject({ late: 0, first: touchStep });
+            const low = reach.lateOf(clip, [spot[0], 0.743, spot[1]])!;
+            const far = reach.lateOf(clip, high)!;
+            for (const row of [low, far]) expect(row.late, clip).toBe(Math.max(0, Math.ceil((row.wayM + REACH.startM) / BAR_M - 1e-9) - (touchStep + 1)));
+            lateLines.push(`${clip}: first touch on step ${touchStep}, the last ${far.tail} steps stand; a stack on the felt: way ${(low.wayM * 1000).toFixed(1)} mm, late ${low.late}; a stack 200 mm up at his hand's place: way ${(far.wayM * 1000).toFixed(1)} mm, late ${far.late}`);
+            // Whatever the count: the steps that are not drawn at the performance's end are steps the hand stands on.
+            expect(far.late, `${clip}: late steps against the steps the hand stands at its end`).toBeLessThanOrEqual(far.tail);
+            // The clip's step by the performance's: never back, the touch's step on the late touch, and from there that many steps behind.
+            const late = Math.max(1, far.late);
+            let before = 0;
+            for (let st = 0; st < 40; st++) {
+              const c = reach.clipStepOf(clip, st, late);
+              expect(c, clip).toBeGreaterThanOrEqual(before);
+              expect(c - before, clip).toBeLessThanOrEqual(1);
+              before = c;
+              if (st >= touchStep + late) expect(c, clip).toBe(st - late);
+              expect(reach.clipStepOf(clip, st, 0), clip).toBe(st);
+            }
+            // The body: posed on that step when the stamps carry the highest stack's place, and as it was when they do not.
+            const stamp = { mvSeat: who, mvKind: "bet", mvFirst: 1000, mvNth: 0, mvOf: 1, mvFx: high[0], mvFy: high[1], mvFz: high[2], mvSince: 1000 };
+            const state = { actionSince: 1000 } as never;
+            for (const st of [0, 1, touchStep, touchStep + far.late, touchStep + far.late + 1, letGoStep + far.late]) {
+              const now = { name: clip, step: st, as: "PLAYS" };
+              expect(reach.drawnOf({ things: { list: [{ data: stamp }] } } as never, state, now), clip).toBe(now);
+              expect(reach.drawnOf({ things: { list: [{ data: { ...stamp, [TOP[0]]: high[0], [TOP[1]]: high[1], [TOP[2]]: high[2] } }] } } as never, state, now).step, clip).toBe(reach.clipStepOf(clip, st, far.late));
+            }
+            // The giver: the touch and the let go that many steps later, the hold the same on each of them.
+            const action = clip.includes(".push-a-bet.") ? "push a bet" : clip.includes(".call.") ? "call" : "raise";
+            const playedFor = who === "Vince" ? vincePlayedFor : donniePlayedFor;
+            const names = (seated.men[who] as unknown as { names: ReadonlySet<string> }).names;
+            const variant = [0, 1, 2, 3, 4, 5].find((v) => playedFor(action, v, names).name === clip);
+            expect(variant, `${clip}: a variant of "${action}" that plays it`).toBeDefined();
+            const move: HandMove = { seat: who, kind: "bet", thing: "stack.test.2", thingKind: "stack", first: 1000, nth: 0, of: 1, from: high, to: [0, 0.745, 0], action, variant: variant!, actionSince: 1000, cutAt: null };
+            const plain = reach.giver(move)!;
+            const later = reach.giver({ ...move, top: high } as HandMove)!;
+            expect(plain, clip).not.toBeNull();
+            expect(later, clip).not.toBeNull();
+            expect(plain.touch, clip).toBe(1000 + touchStep * k);
+            expect(later.touch, clip).toBe(1000 + (touchStep + far.late) * k);
+            expect(later.letGo, clip).toBe(plain.letGo + far.late * k);
+            for (let t = plain.touch; t <= plain.letGo; t++) expect(later.holdAt(t + far.late * k), clip).toEqual(plain.holdAt(t));
+          }
+        }
+        console.log(`rule (a), ${tier}: the count of late steps by clip\n${lateLines.join("\n")}`);
       } finally {
         seated.leave();
       }
