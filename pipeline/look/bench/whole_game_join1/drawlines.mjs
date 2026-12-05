@@ -14,6 +14,11 @@
 // more; that cost shows in the whole frame and is given apart ("the bending pass"), not on a line.
 // Writes out/work/whole_game_join1/drawlines_<tier>[_<preset>_<frame>].json and its .record.json (the full
 // commit, "+changes" if the tree is not clean), and prints the largest lines by draws.
+// The shares (the lead's ruling B373 and its corrections, Dec 4, 2026): on the rough tier every owner is printed
+// against its share of the frame, read from config/showcase.json (budgets.rough.shares; draws and triangles of
+// both passes, as the renderer counts them), and the command EXITS 1 when an owner, or the whole frame, is over.
+// The limits inside a man's share (head, body, held cards, glass) are printed with "over" or "within" beside
+// them; they do not change the exit code by themselves. It is a bench command: no part of `npm test`.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -52,12 +57,12 @@ try {
       if (man) {
         const Man = man[0].toUpperCase() + man.slice(1);
         const props = man === "vince" ? "src/scenes/vince/puppet/props.ts" : man === "donnie" ? "src/scenes/donnie/built/props.ts" : "src/scenes/sal/built/man.ts";
-        if (/standin_head/.test(whole)) return [Man, `${Man}: stand-in head (${m.name})`, `src/scenes/${man}/built/man.ts`];
-        if (/head_mount/.test(whole)) return [Man, `${Man}: head, eyes and cigar (under ${man}_head_mount)`, `src/scenes/${man}/built/man.ts`];
-        if (/card/i.test(whole)) return [Man, `${Man}: held cards (${path.find((p) => /card/i.test(p))})`, props];
-        if (/glass/i.test(whole)) return [Man, `${Man}: glass (${path.find((p) => /glass/i.test(p))})`, props];
-        if (m.isSkinnedMesh) return [Man, `${Man}: body (${second}/${third}, skinned)`, `src/scenes/${man}/built/man.ts`];
-        return [Man, `${Man}: other held thing (${path[path.length - 2] ?? m.name})`, props];
+        if (/standin_head/.test(whole)) return [Man, `${Man}: stand-in head (${m.name})`, `src/scenes/${man}/built/man.ts`, "head"];
+        if (/head_mount/.test(whole)) return [Man, `${Man}: head, eyes and cigar (under ${man}_head_mount)`, `src/scenes/${man}/built/man.ts`, "head"];
+        if (/card/i.test(whole)) return [Man, `${Man}: held cards (${path.find((p) => /card/i.test(p))})`, props, "heldCards"];
+        if (/glass/i.test(whole)) return [Man, `${Man}: glass (${path.find((p) => /glass/i.test(p))})`, props, "glass"];
+        if (m.isSkinnedMesh) return [Man, `${Man}: body (${second}/${third}, skinned)`, `src/scenes/${man}/built/man.ts`, "body"];
+        return [Man, `${Man}: other held thing (${path[path.length - 2] ?? m.name})`, props, "other"];
       }
       if (topName === "table") return ["table", `table: ${second}${second === "Scene" ? `/${third}` : ""}`, "src/scenes/table/draw.ts"];
       if (topName === "room.smoke-in-the-room") return ["smoke", `smoke: ${third ?? second}`, "src/world/smoke.ts"];
@@ -76,8 +81,8 @@ try {
         const g = o.geometry;
         const tris = g ? Math.round(((g.index ? g.index.count : (g.attributes.position?.count ?? 0)) / 3) * (o.isInstancedMesh ? o.count : 1)) : 0;
         const mats = [o.material].flat();
-        const [owner, line, file] = LINE(p, o);
-        shapes.push({ o, mask: o.layers.mask, owner, line, file, tris, materials: mats.length, bends: mats.some((x) => x && x.transmission > 0), casts: !!o.castShadow, seeThrough: mats.some((x) => x && x.transparent) });
+        const [owner, line, file, part] = LINE(p, o);
+        shapes.push({ o, mask: o.layers.mask, owner, line, file, part: part ?? null, tris, materials: mats.length, bends: mats.some((x) => x && x.transmission > 0), casts: !!o.castShadow, seeThrough: mats.some((x) => x && x.transparent) });
       }
       for (const c of o.children) walk(c, p, here);
     };
@@ -98,7 +103,7 @@ try {
       const noShadow = count((s) => s.line === name);
       for (const s of mine) s.o.castShadow = s.casts;
       return {
-        owner: mine[0].owner, line: name, file: mine[0].file, shapes: mine.length, materials: mine.reduce((n, s) => n + s.materials, 0),
+        owner: mine[0].owner, line: name, file: mine[0].file, part: mine[0].part, shapes: mine.length, materials: mine.reduce((n, s) => n + s.materials, 0),
         draws: alone.draws, triangles: alone.triangles, inMainPass: noShadow.draws, inShadowPass: alone.draws - noShadow.draws,
         trianglesInItsShapes: mine.reduce((n, s) => n + s.tris, 0), castsShadow: mine.some((s) => s.casts), seeThrough: mine.some((s) => s.seeThrough), bendsLight: mine.some((s) => s.bends),
       };
@@ -122,6 +127,58 @@ try {
   for (const l of out.lines.slice(0, top)) console.log(`${pad(l.draws, 7)}${pad(l.inMainPass, 6)}${pad(l.inShadowPass, 8)}${pad(l.triangles, 9)}${pad(l.shapes, 8)}${pad(l.line, 62)}${l.file}`);
   console.log("by owner:");
   for (const o of out.owners) console.log(`${pad(o.draws, 7)}${pad("", 6)}${pad(o.inShadowPass, 8)}${pad(o.triangles, 9)}${pad("", 8)}${o.owner}`);
+  // Each owner against its share (rough tier only: the shares are budgets.rough.shares).
+  const shares = cfg.budgets?.[tier]?.shares;
+  if (shares) {
+    const sum = (pick) => out.lines.filter(pick).reduce((n, l) => ({ draws: n.draws + l.draws, main: n.main + l.inMainPass, shadow: n.shadow + l.inShadowPass, triangles: n.triangles + l.triangles }), { draws: 0, main: 0, shadow: 0, triangles: 0 });
+    const rows = [];
+    // One row: what was counted against what the share allows. A share with no number for triangles limits draws only.
+    const row = (name, got, share, inner = false) => {
+      const over = [];
+      const many = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
+      if (share.draws !== undefined && got.draws > share.draws) over.push(many(got.draws - share.draws, "draw"));
+      if (share.mainDraws !== undefined && got.main > share.mainDraws) over.push(`${many(got.main - share.mainDraws, "draw")} in the main pass`);
+      if (share.shadowDraws !== undefined && got.shadow > share.shadowDraws) over.push(`${many(got.shadow - share.shadowDraws, "draw")} in the shadow pass`);
+      if (share.triangles !== undefined && got.triangles > share.triangles) over.push(many(got.triangles - share.triangles, "triangle"));
+      rows.push({ name, inner, draws: got.draws, inMainPass: got.main, inShadowPass: got.shadow, triangles: got.triangles, share, over });
+    };
+    const men = ["Sal", "Vince", "Donnie"];
+    row("room", sum((l) => l.owner === "room"), shares.room);
+    row("table", sum((l) => l.owner === "table"), shares.table);
+    for (const man of men) {
+      const m = shares.eachMan;
+      row(man, sum((l) => l.owner === man), { draws: m.draws, triangles: m.triangles });
+      row(`${man}: head group`, sum((l) => l.owner === man && l.part === "head"), m.head, true);
+      row(`${man}: body`, sum((l) => l.owner === man && l.part === "body"), m.body, true);
+      row(`${man}: held cards`, sum((l) => l.owner === man && l.part === "heldCards"), m.heldCards, true);
+      row(`${man}: glass`, sum((l) => l.owner === man && l.part === "glass"), m.glass, true);
+      row(`${man}: held cards and glass together`, sum((l) => l.owner === man && (l.part === "heldCards" || l.part === "glass")), m.heldCardsAndGlass, true);
+      row(`${man}: anything else (from his spare)`, sum((l) => l.owner === man && l.part === "other"), m.spare, true);
+    }
+    row("hands", sum((l) => l.owner === "hands"), shares.hands);
+    row("shop", sum((l) => l.owner === "shop"), shares.shop);
+    row("smoke", sum((l) => l.owner === "smoke"), shares.smoke);
+    row("words in the world", sum((l) => l.owner === "the page's words"), shares.words);
+    row("no owner's line (from the spare)", sum((l) => l.owner === "other"), shares.spare);
+    row("the whole frame", { draws: out.whole.draws, main: NaN, shadow: NaN, triangles: out.whole.triangles }, { draws: cfg.budgets[tier].drawCalls, triangles: cfg.budgets[tier].triangles });
+    // The ruling's shadow rule: the men's glasses and the house card cast no shadow.
+    const castNone = out.lines.filter((l) => (l.part === "glass" || /house-card/.test(l.line)) && l.inShadowPass > 0).map((l) => ({ line: l.line, inShadowPass: l.inShadowPass }));
+    out.shares = { from: `config/showcase.json, budgets.${tier}.shares`, rows, shouldCastNoShadow: castNone, over: rows.filter((r) => !r.inner && r.over.length > 0).map((r) => r.name) };
+    writeFileSync(file, JSON.stringify(out, null, 1) + "\n");
+    const of = (got, share) => (share === undefined ? pad(got, 14) : pad(`${got} of ${share}`, 14));
+    console.log(`against the shares (config/showcase.json, budgets.${tier}.shares):`);
+    console.log(`${pad("", 2)}${pad("who", 44)}${pad("draws", 14)}${pad("triangles", 20)}`);
+    for (const r of rows) {
+      const draws = r.share.draws !== undefined ? of(r.draws, r.share.draws) : r.share.mainDraws !== undefined ? pad(`${r.inMainPass}+${r.inShadowPass} of ${r.share.mainDraws}+${r.share.shadowDraws}`, 14) : pad(r.draws, 14);
+      const tris = r.share.triangles !== undefined ? pad(`${r.triangles} of ${r.share.triangles}`, 20) : pad(r.triangles, 20);
+      console.log(`${pad(r.inner ? "" : r.over.length ? "!" : " ", 2)}${pad((r.inner ? "  " : "") + r.name, 44)}${draws}${tris}${r.over.length ? `OVER by ${r.over.join(" and ")}` : "within"}`);
+    }
+    for (const c of castNone) console.log(`  drawn in the shadow pass against the ruling (${c.inShadowPass} draws): ${c.line}`);
+    if (out.shares.over.length > 0) {
+      console.log(`OVER its share: ${out.shares.over.join(", ")}.`);
+      process.exitCode = 1;
+    } else console.log("Every owner is within its share.");
+  } else console.log(`no shares for the ${tier} tier in config/showcase.json (budgets.${tier}.shares): nothing to compare.`);
 } finally {
   await close();
 }
