@@ -58,4 +58,5 @@ export const SAL_FLAGGED: readonly string[] = [
   "play with his chain",
   "drum the rail",
   "eat a peanut",
+  "serve",
 ];
