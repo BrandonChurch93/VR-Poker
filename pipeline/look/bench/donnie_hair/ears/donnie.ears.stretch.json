@@ -1,0 +1,70 @@
+{
+ "film": {
+  "hisLeft": {
+   "middleTexelsAMm": 4.83,
+   "thinnestDirectionTexelsAMm_5_25_50": [
+    0.0,
+    1.79,
+    2.67
+   ],
+   "trianglesUnderAFifthOfTheMiddle": 255,
+   "their_mm2": 392.1,
+   "underATenth": 180,
+   "inAnyOfThreeLists_sharedNoTexelThin": {
+    "triangles": 505,
+    "mm2": 1046.3,
+    "ofTheEars_mm2": 5529.2
+   }
+  },
+  "hisRight": {
+   "middleTexelsAMm": 4.78,
+   "thinnestDirectionTexelsAMm_5_25_50": [
+    0.0,
+    1.67,
+    2.63
+   ],
+   "trianglesUnderAFifthOfTheMiddle": 277,
+   "their_mm2": 419.1,
+   "underATenth": 202,
+   "inAnyOfThreeLists_sharedNoTexelThin": {
+    "triangles": 507,
+    "mm2": 1000.2,
+    "ofTheEars_mm2": 5557.2
+   }
+  }
+ },
+ "rough": {
+  "hisLeft": {
+   "middleTexelsAMm": 1.74,
+   "thinnestDirectionTexelsAMm_5_25_50": [
+    0.0,
+    0.87,
+    1.17
+   ],
+   "trianglesUnderAFifthOfTheMiddle": 80,
+   "their_mm2": 161.4,
+   "underATenth": 64,
+   "inAnyOfThreeLists_sharedNoTexelThin": {
+    "triangles": 240,
+    "mm2": 1079.9,
+    "ofTheEars_mm2": 5375.4
+   }
+  },
+  "hisRight": {
+   "middleTexelsAMm": 1.84,
+   "thinnestDirectionTexelsAMm_5_25_50": [
+    0.14,
+    0.89,
+    1.24
+   ],
+   "trianglesUnderAFifthOfTheMiddle": 75,
+   "their_mm2": 206.2,
+   "underATenth": 47,
+   "inAnyOfThreeLists_sharedNoTexelThin": {
+    "triangles": 221,
+    "mm2": 886.3,
+    "ofTheEars_mm2": 5208.3
+   }
+  }
+ }
+}

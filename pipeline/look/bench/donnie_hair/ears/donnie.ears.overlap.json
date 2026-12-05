@@ -1,0 +1,58 @@
+{
+ "film": {
+  "hisLeft": {
+   "earTexels": 97992,
+   "texelsTwoTrianglesOver1mmApartBothCover": 6862,
+   "share": 0.07,
+   "ofThemWithATriangleFromOutsideTheBox": 0,
+   "earTrianglesWithOverHalfTheirTexelsSo": 287,
+   "their_mm2": 788.5,
+   "ofTheEars_mm2": 5529.2,
+   "earTrianglesThatCoverNoTexelMiddle": 154,
+   "their2_mm2": 129.0,
+   "earTexelsDarkUnder100": 45780,
+   "darkShare": 0.467
+  },
+  "hisRight": {
+   "earTexels": 99100,
+   "texelsTwoTrianglesOver1mmApartBothCover": 5556,
+   "share": 0.056,
+   "ofThemWithATriangleFromOutsideTheBox": 0,
+   "earTrianglesWithOverHalfTheirTexelsSo": 253,
+   "their_mm2": 688.3,
+   "ofTheEars_mm2": 5557.2,
+   "earTrianglesThatCoverNoTexelMiddle": 187,
+   "their2_mm2": 161.7,
+   "earTexelsDarkUnder100": 43876,
+   "darkShare": 0.443
+  }
+ },
+ "rough": {
+  "hisLeft": {
+   "earTexels": 16462,
+   "texelsTwoTrianglesOver1mmApartBothCover": 1372,
+   "share": 0.083,
+   "ofThemWithATriangleFromOutsideTheBox": 0,
+   "earTrianglesWithOverHalfTheirTexelsSo": 159,
+   "their_mm2": 977.5,
+   "ofTheEars_mm2": 5375.4,
+   "earTrianglesThatCoverNoTexelMiddle": 74,
+   "their2_mm2": 84.0,
+   "earTexelsDarkUnder100": 6886,
+   "darkShare": 0.418
+  },
+  "hisRight": {
+   "earTexels": 16531,
+   "texelsTwoTrianglesOver1mmApartBothCover": 1278,
+   "share": 0.077,
+   "ofThemWithATriangleFromOutsideTheBox": 0,
+   "earTrianglesWithOverHalfTheirTexelsSo": 148,
+   "their_mm2": 749.7,
+   "ofTheEars_mm2": 5208.3,
+   "earTrianglesThatCoverNoTexelMiddle": 58,
+   "their2_mm2": 66.0,
+   "earTexelsDarkUnder100": 6468,
+   "darkShare": 0.391
+  }
+ }
+}
