@@ -123,6 +123,16 @@ class Glb:
             nd = self.j["nodes"][i]; nd.pop("mesh", None); nd.pop("skin", None); nd["name"] = "removed." + nd["name"]
         return drop
 
+    def keep_faces(self, node_i, mask):
+        """Leaves only the triangles of a mesh node where `mask` (in mesh_arrays' order) is true: new index lists, the
+        points stay. The old index data is dropped by compact()."""
+        m = self.j["meshes"][self.j["nodes"][node_i]["mesh"]]; o = 0
+        for pr in m["primitives"]:
+            f = self.acc(pr["indices"]).astype(np.int64).reshape(-1, 3); k = mask[o:o + len(f)]; o += len(f)
+            if k.all(): continue
+            pr["indices"] = self.add_accessor(f[k].reshape(-1), 5125, "SCALAR", target=34963)
+        assert o == len(mask)
+
     def compact(self):
         """Rebuilds the file without nodes, meshes, materials, accessors and bytes nothing points at. Order kept."""
         j = self.j

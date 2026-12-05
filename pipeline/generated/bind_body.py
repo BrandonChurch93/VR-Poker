@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Step 3 of a generated body: bind the thinned mesh to OUR skeleton, bring it into OUR rest pose, colour it, write the file.
 
-  python3 pipeline/generated/bind_body.py <fit.json> <prep.npz> <base-body.glb> <front.png> <back.png> <out.glb> <texture px> <record.json> <man>
+  python3 pipeline/generated/bind_body.py <fit.json> <prep.npz> <base-body.glb> <front.png> <back.png> <out.glb> <texture px> <record.json> <man> [pass1]
 
 The skeleton, its bone names, its rest pose, the named points and every performance are the base file's, byte for
 byte (two digests are compared at the end). Taken out of the base file: its cloth meshes. Kept: <man>_body (our
@@ -19,12 +19,20 @@ import numpy as np
 from PIL import Image
 from scipy.spatial import cKDTree
 from scipy import ndimage, sparse
+from scipy.sparse import csgraph
 from scipy.spatial.transform import Rotation
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbio import Glb
 
-CLOTH = ("jacket", "shirt", "tie", "waistcoat", "trousers", "buttons", "pocket_square", "shoes")
+MEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "men.json")))        # one row a man
 DARK = (26, 22, 22)        # inside of a cuff and of the collar: the caps' colour
+# Pass 2's settings (each can be set from the environment for a trial, GEN_<NAME>; the record names the values used)
+SET = dict(EASE=60, LO=0.9, HI=99.0,       # ease(): rounds, and the least and most an edge may be of its stance length
+           REST_W=24, MU=0.3, FINER=2,     # rest_weights(): smoothing rounds, weight of "which part", times the hand-built cloth is made finer
+           FOREARM=0.97,                   # the forearm's sleeve is brought to this share of the hand-built sleeve's radius (the table's top is 4 mm under it in the worst reach)
+           CUFF=0.003, WINDOW=1, DEPTH=0.004,
+           BALL=1)                         # shoulders(): 1 = the shoulder caps are brought to the hand-built radii round the arm's top joint   # sleeve end kept this far outside our shirt cuff; WINDOW=0 leaves the generated chest as it is over our shirt and tie; else it is pressed DEPTH under them
+SET = {k: type(v)(os.environ.get("GEN_" + k, v)) for k, v in SET.items()}
 
 def unit(v): return v / np.linalg.norm(v)
 
@@ -52,7 +60,7 @@ def bones(fit, names):
     out = []
     for n in names:
         if n in B: out.append(B[n]); continue
-        sfx = n[-2:]; assert n.split("_")[0] in ("thumb", "index", "middle", "ring", "little"), n
+        sfx = n[-2:]; assert n.split("_")[0] in ("thumb", "index", "middle", "ring", "little", "pinky"), n
         out.append(B["hand" + sfx])
     return out
 
@@ -117,17 +125,233 @@ def loops(f):
         out.append(lp)
     return out
 
-def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, rec_path, man):
+
+# ---- Pass 2: the gross shape of trunk and sleeves is brought to the hand-built body's, part by part ----
+ARM_HAND = ("hand", "thumb", "index", "middle", "ring", "little", "pinky")
+
+def part_weights(Wd, names):
+    """dense weights (n x bones) -> the share of each point that belongs to trunk, upper arm L/R, forearm L/R"""
+    col = lambda f: np.array([f(n) for n in names])
+    out = {"trunk": Wd[:, col(lambda n: n in ("root", "hips", "spine_1", "spine_2", "chest", "neck", "head", "shoulder_L", "shoulder_R"))].sum(1)}
+    for s in "LR":
+        out["upper_arm_" + s] = Wd[:, col(lambda n: n == "upper_arm_" + s)].sum(1)
+        out["forearm_" + s] = Wd[:, col(lambda n: n == "forearm_" + s or (n.endswith("_" + s) and n.split("_")[0] in ARM_HAND))].sum(1)
+    return out
+
+class Tube:
+    """A part seen as a tube round a straight line: radius by place along the line (t) and angle round it (th)."""
+    def __init__(self, a, b, t0, t1, nt, nth):
+        self.a = np.array(a, float); L = np.linalg.norm(np.array(b) - self.a); self.d = (np.array(b) - self.a) / L; self.L = L
+        ref = np.array([0.0, 0.0, 1.0]) if abs(self.d[1]) > 0.9 else np.array([0.0, 1.0, 0.0])
+        self.u = unit(ref - (ref @ self.d) * self.d); self.w = np.cross(self.d, self.u); self.t0, self.t1, self.nt, self.nth = t0, t1, nt, nth; self.fade = (1e-6, 1e-6)
+    def coords(self, P):
+        x = P - self.a; h = x @ self.d; rad = x - np.outer(h, self.d); return h / self.L, np.arctan2(rad @ self.w, rad @ self.u), np.linalg.norm(rad, axis=1), rad
+    def profile(self, P, pct=90, least=6):
+        t, th, r, _ = self.coords(P); R = np.full((self.nt, self.nth), np.nan)
+        ti = np.floor((t - self.t0) / (self.t1 - self.t0) * self.nt).astype(int); hi = np.floor((th + np.pi) / (2 * np.pi) * self.nth).astype(int) % self.nth
+        ok = (ti >= 0) & (ti < self.nt); key = ti[ok] * self.nth + hi[ok]; rr = r[ok]; o = np.argsort(key, kind="stable"); key = key[o]; rr = rr[o]
+        st = np.concatenate([[0], np.where(np.diff(key))[0] + 1, [len(key)]])
+        for i in range(len(st) - 1):
+            if st[i + 1] - st[i] >= least: R[key[st[i]] // self.nth, key[st[i]] % self.nth] = np.percentile(rr[st[i]:st[i + 1]], pct)
+        filled = int(np.isfinite(R).sum())
+        for row in R:                                                   # gaps round the line: from the neighbours round the line
+            m = np.isfinite(row)
+            if m.any() and not m.all():
+                k = np.where(m)[0]; row[~m] = np.interp(np.where(~m)[0], np.concatenate([k - self.nth, k, k + self.nth]), np.tile(row[m], 3))
+        rows = np.isfinite(R).all(1)                                    # empty rows: from the nearest row with points
+        if rows.any():
+            k = np.where(rows)[0]
+            for i in np.where(~rows)[0]: R[i] = R[k[np.argmin(np.abs(k - i))]]
+        R = ndimage.gaussian_filter1d(R, 1.0, axis=1, mode="wrap"); R = ndimage.gaussian_filter1d(R, 1.0, axis=0, mode="nearest")
+        return R, filled, rows
+    def sample(self, R, t, th):
+        x = np.clip((t - self.t0) / (self.t1 - self.t0) * self.nt - 0.5, 0, self.nt - 1); y = (th + np.pi) / (2 * np.pi) * self.nth - 0.5
+        x0 = np.floor(x).astype(int); x1 = np.minimum(x0 + 1, self.nt - 1); fx = x - x0; y0 = np.floor(y).astype(int); fy = y - y0
+        g = lambda i, j: R[i, j % self.nth]
+        return (g(x0, y0) * (1 - fx) + g(x1, y0) * fx) * (1 - fy) + (g(x0, y0 + 1) * (1 - fx) + g(x1, y0 + 1) * fx) * fy
+
+class Ball:
+    """A shoulder seen as a ball round the arm's top joint: radius by direction, for the points within `reach`."""
+    def __init__(self, c, reach=0.20, n=(10, 16)):
+        self.c = np.array(c, float); self.reach = reach; self.n = n
+    def coords(self, P):
+        x = P - self.c; r = np.linalg.norm(x, axis=1); d = x / np.maximum(r, 1e-9)[:, None]
+        lat = np.arccos(np.clip(d[:, 1], -1, 1)) / np.pi * self.n[0]; lon = (np.arctan2(d[:, 2], d[:, 0]) + np.pi) / (2 * np.pi) * self.n[1]
+        return lat, lon, r, x
+    def profile(self, P, pct=90, least=4):
+        lat, lon, r, _ = self.coords(P); m = r < self.reach; R = np.full(self.n, np.nan)
+        li = np.clip(np.floor(lat[m]).astype(int), 0, self.n[0] - 1); lo = np.floor(lon[m]).astype(int) % self.n[1]; key = li * self.n[1] + lo; rr = r[m]
+        for k in np.unique(key):
+            q = rr[key == k]
+            if len(q) >= least: R[k // self.n[1], k % self.n[1]] = np.percentile(q, pct)
+        return R
+    def sample(self, R, lat, lon):
+        x = np.clip(lat - 0.5, 0, self.n[0] - 1); y = lon - 0.5; x0 = np.floor(x).astype(int); x1 = np.minimum(x0 + 1, self.n[0] - 1); fx = x - x0; y0 = np.floor(y).astype(int); fy = y - y0
+        g = lambda i, j: R[i, j % self.n[1]]
+        return (g(x0, y0) * (1 - fx) + g(x1, y0) * fx) * (1 - fy) + (g(x0, y0 + 1) * (1 - fx) + g(x1, y0 + 1) * fx) * fy
+
+def shoulders(P, base_P, R):
+    """The shoulder caps, where neither the trunk's tube nor the upper arm's reaches: each point within 20 cm of an arm's
+    top joint is moved straight to or from the joint by the ratio of the hand-built radius to the generated radius in
+    its direction (90th percentile a cell of 18 x 22.5 degrees, cells with points on both bodies only, ratio 0.6 to
+    1.4, smoothed), in full within 11 cm and fading to nothing at 20 cm. Down the arm and into the trunk both bodies
+    fill the ball to its edge, so the ratio there is 1 and nothing moves."""
+    out = P.copy(); rec = {}
+    for s in "LR":
+        b = Ball(R["upper_arm_" + s]); Rh = b.profile(base_P); Rg = b.profile(P); ratio = np.clip(Rh / Rg, 0.6, 1.4); both = np.isfinite(ratio); raw = ratio[both]; ratio[~both] = 1.0
+        ratio = ndimage.gaussian_filter1d(ratio, 0.7, axis=1, mode="wrap"); ratio = ndimage.gaussian_filter1d(ratio, 0.7, axis=0, mode="nearest")
+        lat, lon, r, x = b.coords(out); k = b.sample(ratio, lat, lon); w = np.clip((b.reach - r) / (b.reach - 0.11), 0, 1); w = w * w * (3 - 2 * w)
+        moved = (w * (k - 1.0))[:, None] * x; out += moved
+        rec["shoulder_" + s] = dict(cellsWithBoth=int(both.sum()), cells=int(ratio.size), points=int((w > 0).sum()), ratioMeanWithin11cm=round(float(k[w > 0.99].mean()), 3) if (w > 0.99).any() else None,
+                                    ratioLeast=round(float(raw.min()), 3), ratioMost=round(float(raw.max()), 3), movedMostM=round(float(np.linalg.norm(moved, axis=1).max()), 4))
+    return out, rec
+
+def envelope(base_P, base_W, names, R, ours=None):
+    """Returns move(points, dense weights) -> points, and a record. Each part's points are moved straight out from or in
+    to the part's line by the ratio of the hand-built radius to the generated radius there (both the 90th percentile in
+    a cell, smoothed), so creases and edges stay and the gross size becomes the hand-built body's."""
+    # the trunk's tube ends 2 cm under the shoulder joints and fades in over the 10 cm below that: a shoulder's top is
+    # nearly level, and moving it straight out from an upright line would draw it into a plate
+    y0 = R["hips"][1] - 0.12; y1 = R["upper_arm_L"][1] - 0.02
+    tubes = {"trunk": Tube([0.0, y0, R["chest"][2]], [0.0, y1, R["chest"][2]], 0.0, 1.0, 24, 32)}; tubes["trunk"].fade = (0.02, 0.10 / (y1 - y0))
+    for s in "LR":
+        tubes["upper_arm_" + s] = Tube(R["upper_arm_" + s], R["forearm_" + s], 0.0, 1.1, 11, 16); tubes["upper_arm_" + s].fade = (0.3, 0.02)
+        tubes["forearm_" + s] = Tube(R["forearm_" + s], R["hand_" + s], -0.1, 1.1, 12, 16); tubes["forearm_" + s].fade = (0.02, 0.02)
+    bw = part_weights(base_W, names); prof = {}; rec = {}; floor = {}
+    for k, tb in tubes.items():
+        prof[k], n, rows = tb.profile(base_P[bw[k] > 0.5]); rec[k] = dict(handBuiltCellsWithPoints=n, cells=tb.nt * tb.nth)
+        if k.startswith("forearm"):
+            prof[k] = prof[k] * SET["FOREARM"]
+            if ours is not None and (ours & (bw[k] > 0.5)).sum() > 20:        # our shirt cuff stays: the sleeve's end is kept outside it
+                Rc, nc, rows_c = tb.profile(base_P[ours & (bw[k] > 0.5)], pct=100, least=1); Rc[~rows_c] = 0.0; floor[k] = Rc; rec[k]["cuffRows"] = int(rows_c.sum())
+        if not np.isfinite(prof[k]).all(): prof[k] = None; rec[k]["left"] = "the hand-built part has no points to read a shape from: this part is not moved"
+    def move(P, Wd, tell=None):
+        pw = part_weights(Wd, names); out = P.copy()
+        for k, tb in tubes.items():
+            sel = pw[k] > 0.5
+            if prof[k] is None or (tell is None and sel.sum() < 50) or (tell is not None and k not in tell): continue
+            Rg, n, rows_g = tb.profile(P[sel]) if tell is None else tell[k]
+            if not np.isfinite(Rg).all(): continue
+            t, th, r, rad = tb.coords(P); ratio = np.clip(tb.sample(prof[k], t, th) / np.maximum(tb.sample(Rg, t, th), 1e-4), 0.55, 1.6)
+            inside = (t > tb.t0) & (t < tb.t1)
+            fade = np.clip((t - tb.t0) / tb.fade[0], 0, 1) * np.clip((tb.t1 - t) / tb.fade[1], 0, 1); fade = fade * fade * (3 - 2 * fade)        # no step where a part's tube ends
+            out += (pw[k] * inside * fade * (ratio - 1.0))[:, None] * rad
+            if k in floor:
+                t2, th2, r2, rad2 = tb.coords(out); need = tb.sample(floor[k], t2, th2); need = np.where(need > 0.01, need + SET["CUFF"], 0.0)
+                m = sel & inside & (r2 < need) & (r2 > 1e-4); out[m] += (need[m] / r2[m] - 1.0)[:, None] * rad2[m]
+                if tell is None: rec[k]["pointsHeldOutsideOurCuff"] = int(m.sum())
+            if tell is None:
+                m = sel & inside; rec[k].update(generatedCellsWithPoints=n, ratioMean=round(float(ratio[m].mean()), 3), ratioLeast=round(float(ratio[m].min()), 3), ratioMost=round(float(ratio[m].max()), 3),
+                                                generatedRadiusMeanM=round(float(r[m].mean()), 4), handBuiltRadiusThereM=round(float((r[m] * ratio[m]).mean()), 4))
+                move.told[k] = (Rg, n, rows_g)
+        return out
+    move.told = {}
+    return move, rec
+
+def ease(rest, stance, f, lo, hi, rounds):
+    """The unposed cloth is crumpled in places (armpit, shoulder top): an edge there is far shorter or longer at rest than
+    it was in the generated stance, and then stretches in a performance. Each edge is asked to be between lo and hi
+    times its stance length (edges already in between keep the length they have); the points are moved, a little each
+    round, toward the mean of what their edges ask."""
+    e = np.unique(np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1), axis=0)
+    ls = np.linalg.norm(stance[e[:, 0]] - stance[e[:, 1]], axis=1); ok = ls > 1e-6; e = e[ok]; ls = ls[ok]
+    d = rest[e[:, 0]] - rest[e[:, 1]]; l0 = np.linalg.norm(d, axis=1); goal = np.clip(l0, lo * ls, hi * ls)
+    deg = np.bincount(e.ravel(), minlength=len(rest)).astype(float); deg[deg == 0] = 1; x = rest.copy()
+    out0 = int(((l0 < lo * ls) | (l0 > hi * ls)).sum())
+    for _ in range(rounds):
+        d = x[e[:, 0]] - x[e[:, 1]]; l = np.linalg.norm(d, axis=1); l[l < 1e-9] = 1e-9
+        c = (0.5 * (l - goal) / l)[:, None] * d; mv = np.zeros_like(x); np.add.at(mv, e[:, 0], -c); np.add.at(mv, e[:, 1], c)
+        x += 0.9 * mv / deg[:, None]
+    l = np.linalg.norm(x[e[:, 0]] - x[e[:, 1]], axis=1); mvd = np.linalg.norm(x - rest, axis=1)
+    return x, dict(lo=lo, hi=hi, rounds=rounds, edges=int(len(e)), edgesOutsideBefore=out0, edgesOutsideAfterBy5pct=int(((l < 0.95 * lo * ls) | (l > 1.05 * hi * ls)).sum()),
+                   movedM=dict(mean=round(float(mvd.mean()), 4), most=round(float(mvd.max()), 4), pointsOver5mm=int((mvd > 0.005).sum())))
+
+def under_ours(rest, Wd, base_P, base_F, base_W, ours, names, R, cut=None):
+    """OUR shirt (collar, cuffs) and tie stay in the file where the hand-built body shows them. `seen` = the cells
+    (6 mm x 2 degrees round the trunk's line) on the front where they are the outermost hand-built cloth. Then:
+      1. a whole piece of ours on the trunk's front that the hand-built jacket and waistcoat hid over more than half of
+         it is taken out (the shirt's front panel: its outline was never made to be seen);
+      2. of a piece that stays and belongs to a mesh named in the man's `oursCutHidden` (Sal: the tie), a triangle with
+         no corner within 2 cells of `seen` is taken out (the tie's end under the waistcoat); the other pieces stay whole;
+      3. where a piece that stays is seen (grown by one cell), the generated cloth is pressed in under it, DEPTH under
+         the deepest of ours there. No generated triangle is taken out.
+    Every edge that shows is then an edge the hand-built piece already had, or a cut across the tie where the
+    hand-built waistcoat crossed it (ragged by the tie's own triangles there). Returns the generated points, a keep mask over the hand-built triangles, the record."""
+    tb = Tube([0.0, R["hips"][1] - 0.12, R["chest"][2]], [0.0, R["upper_arm_L"][1] + 0.16, R["chest"][2]], 0.0, 1.0, 137, 180)        # cells 6 mm x 2 degrees
+    cell = lambda P: (lambda t, th, r, rad: (np.floor(t * tb.nt).astype(int), np.floor((th + np.pi) / (2 * np.pi) * tb.nth).astype(int) % tb.nth, r, rad))(*tb.coords(P))
+    Pf, _, Of = finer(base_P, base_P, ours[:, None].astype(np.float32), base_F, 2); mine = Of[:, 0] > 0.5
+    ti, hi, r, _ = cell(Pf); ok = (ti >= 0) & (ti < tb.nt)
+    Ro = np.zeros((tb.nt, tb.nth)); Rn = np.zeros((tb.nt, tb.nth))
+    np.maximum.at(Ro, (ti[ok & mine], hi[ok & mine]), r[ok & mine]); np.maximum.at(Rn, (ti[ok & ~mine], hi[ok & ~mine]), r[ok & ~mine])
+    ang = np.abs(np.arange(tb.nth) + 0.5 - tb.nth / 2) * (360.0 / tb.nth); front = ang < 80
+    seen = (Ro > Rn) & (Ro > 0) & front[None, :]; seen = ndimage.binary_closing(seen, np.ones((3, 3))); near = ndimage.binary_dilation(seen, np.ones((5, 5)))
+    # 1. whole pieces, 2. hidden triangles of the pieces that stay
+    trunk0 = part_weights(base_W, names)["trunk"] > 0.5; keep_f = np.ones(len(base_F), bool); of = np.where(ours[base_F].all(1))[0]
+    _, place = np.unique(np.round(base_P / 2e-5).astype(np.int64), axis=0, return_inverse=True); place = place.ravel()        # the files repeat a point at every seam: pieces are found on one point a place
+    e = place[np.concatenate([base_F[of][:, [0, 1]], base_F[of][:, [1, 2]]])]; npc, lab = csgraph.connected_components(sparse.coo_matrix((np.ones(len(e), np.int8), (e[:, 0], e[:, 1])), shape=(int(place.max()) + 1,) * 2), directed=False); lab = lab[place]
+    tri = base_P[base_F[of]]; hid = np.ones(len(of), bool); onfront = trunk0[base_F[of]].all(1)
+    for q in (tri[:, 0], tri[:, 1], tri[:, 2], tri.mean(1)):
+        ti, hi, r, _ = cell(q); ok = (ti >= 0) & (ti < tb.nt); inn = np.zeros(len(q), bool); inn[ok] = near[ti[ok], hi[ok]]; hid &= ok & front[hi] & ~inn; onfront &= ok & front[hi]
+    pieces = []
+    for pc in np.unique(lab[base_F[of][:, 0]]):
+        m = lab[base_F[of][:, 0]] == pc; share = float(hid[m].mean()); whole = bool(onfront[m].mean() > 0.5 and share > 0.5)
+        part = (hid[m] & onfront[m]) if (cut is not None and cut[base_F[of[m]][:, 0]].all()) else np.zeros(int(m.sum()), bool)
+        keep_f[of[m]] = ~(np.ones(int(m.sum()), bool) if whole else part)
+        pieces.append(dict(triangles=int(m.sum()), hiddenShare=round(share, 3), onTrunkFrontShare=round(float(onfront[m].mean()), 3), takenOut=("whole" if whole else int(part.sum()))))
+    # the deepest of ours that is left, a cell
+    kept_pts = np.zeros(len(base_P), bool); kept_pts[base_F[keep_f & ours[base_F].all(1)].ravel()] = True
+    Pk, _, Kf = finer(base_P, base_P, kept_pts[:, None].astype(np.float32), base_F[keep_f], 2); kk = Kf[:, 0] > 0.5
+    ti, hi, r, _ = cell(Pk); ok = (ti >= 0) & (ti < tb.nt) & kk
+    Rlow = np.full((tb.nt, tb.nth), 9.0); np.minimum.at(Rlow, (ti[ok], hi[ok]), r[ok])
+    win = ndimage.binary_dilation(seen & (Rlow < 9.0), np.ones((3, 3)))
+    if os.environ.get("GEN_WIN"): np.savez(os.environ["GEN_WIN"], win=win, Ro=Ro, Rn=Rn, seen=seen)
+    low = np.where(Rlow < 9.0, Rlow, np.inf); low = ndimage.minimum_filter(low, 3); low[~np.isfinite(low)] = 0.0
+    ti, hi, r, rad = cell(rest); ok = (ti >= 0) & (ti < tb.nt); trunk = part_weights(Wd, names)["trunk"] > 0.5
+    need = np.zeros(len(rest)); inw = np.zeros(len(rest), bool); inw[ok] = win[ti[ok], hi[ok]]; need[ok] = low[ti[ok], hi[ok]] - SET["DEPTH"]
+    m = inw & (need > 0.02) & (r > need) & (r < need + 0.06) & trunk; out = rest.copy(); out[m] += (need[m] / r[m] - 1.0)[:, None] * rad[m]
+    return out, keep_f, dict(cells=[tb.nt, tb.nth], cellsUnderOurs=int(win.sum()), pointsPressedUnder=int(m.sum()), deepestM=round(float((r[m] - need[m]).max()) if m.any() else 0.0, 4), depthUnderOursM=SET["DEPTH"],
+                             piecesOfOurs=sorted(pieces, key=lambda d: -d["triangles"])[:24], piecesOfOursCount=len(pieces), trianglesOfOursTakenOut=int((~keep_f).sum()), trianglesOfOursKept=int((keep_f & ours[base_F].all(1)).sum()))
+
+def finer(P, N, W, F, times):
+    """each triangle into 4, `times` times; a new point takes the mean place, facing and weights of its edge's two ends"""
+    for _ in range(times):
+        e = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1); u, inv = np.unique(e, axis=0, return_inverse=True); inv = inv.ravel() + len(P)
+        n = len(F); m01, m12, m20 = inv[:n], inv[n:2 * n], inv[2 * n:]
+        P = np.concatenate([P, (P[u[:, 0]] + P[u[:, 1]]) / 2]); N = np.concatenate([N, (N[u[:, 0]] + N[u[:, 1]]) / 2]); W = np.concatenate([W, (W[u[:, 0]] + W[u[:, 1]]) / 2])
+        F = np.concatenate([np.stack([F[:, 0], m01, m20], 1), np.stack([F[:, 1], m12, m01], 1), np.stack([F[:, 2], m20, m12], 1), np.stack([m01, m12, m20], 1)])
+    return P, N, W
+
+def rest_weights(rest, f, base_P, base_N, base_W, W1, names, rounds=4, mu=0.30, base_F=None, times=0):
+    """Second weights, taken where both bodies are in OUR rest pose: each generated point takes the weights of the 6
+    nearest hand-built cloth points (place + 0.05 x facing + 0.3 x which part it is), then rounds of smoothing. With
+    `times`, the hand-built cloth is first made finer (each triangle into 4, weights running evenly along its edges),
+    so a weight changes between two hand-built points as evenly on the generated cloth as it does on the hand-built."""
+    if times and base_F is not None: base_P, base_N, base_W = finer(base_P, base_N, base_W.astype(np.float32), base_F, times)
+    cls = lambda Wd: np.stack(list(part_weights(Wd, names).values()), 1)
+    lam = 0.05; rn = vertex_normals(rest, f)
+    tree = cKDTree(np.concatenate([base_P, lam * base_N, mu * cls(base_W)], 1)); dist, idx = tree.query(np.concatenate([rest, lam * rn, mu * cls(W1)], 1), k=6)
+    w = 1.0 / (dist ** 2 + 1e-6); w /= w.sum(1, keepdims=True); Wg = np.einsum("nk,nkb->nb", w, base_W[idx])
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); e = np.concatenate([e, e[:, ::-1]])
+    A = sparse.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(rest), len(rest))).tocsr(); A.data[:] = 1.0
+    deg = np.asarray(A.sum(1)).ravel(); deg[deg == 0] = 1
+    for _ in range(rounds): Wg = 0.5 * Wg + 0.5 * (A @ Wg) / deg[:, None]
+    return Wg / Wg.sum(1, keepdims=True)
+
+def top4(Wg):
+    top = np.argsort(-Wg, 1)[:, :4]; tw = np.take_along_axis(Wg, top, 1); tw[tw < 0.01] = 0; tw /= tw.sum(1, keepdims=True); top[tw == 0] = 0
+    return top, tw
+
+def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, rec_path, man, mode="pass2"):
     fit = json.load(open(fit_path)); d = np.load(prep_path); v = d["v"].astype(float); f = d["f"].astype(np.int64)
     g = Glb(base_path); names, par, W, _ = g.skeleton(); B = bones(fit, names)
     dig0 = (g.skeleton_digest(), g.animation_digest(), len(g.j.get("animations", [])))
     # --- weights from the base body's cloth, posed into the generated stance
-    P = []; N = []; JN = []; WT = []
+    P = []; N = []; JN = []; WT = []; P0 = []; N0 = []; F0 = []; O0 = []; F0_span = []; ours_keep = None; C0 = []; ours_names = [f"{man}_{c}" for c in MEN[man].get("ours", [])] if mode != "pass1" else []
     for i, n in g.mesh_nodes():
-        if not any(n["name"] == f"{man}_{c}" for c in CLOTH if c not in ("buttons", "pocket_square")): continue
+        if not any(n["name"] == f"{man}_{c}" for c in MEN[man]["weightsFrom"]): continue
         p, _, fc, jn, wt, _ = g.mesh_arrays(i); wt = wt / wt.sum(1, keepdims=True)
-        q = pose_forward(p, jn, wt, B); P.append(q); N.append(vertex_normals(q, fc)); JN.append(jn); WT.append(wt)
-    P = np.concatenate(P); N = np.concatenate(N); JN = np.concatenate(JN); WT = np.concatenate(WT)
+        q = pose_forward(p, jn, wt, B); P.append(q); N.append(vertex_normals(q, fc)); JN.append(jn); WT.append(wt); F0_span.append((i, sum(len(x) for x in F0), len(fc))); F0.append(fc + sum(len(x) for x in P0)); P0.append(p.astype(float)); O0.append(np.full(len(p), n["name"] in ours_names)); C0.append(np.full(len(p), n["name"] in [f"{man}_{c}" for c in MEN[man].get("oursCutHidden", [])])); N0.append(vertex_normals(p.astype(float), fc))
+    P = np.concatenate(P); N = np.concatenate(N); JN = np.concatenate(JN); WT = np.concatenate(WT); P0 = np.concatenate(P0); N0 = np.concatenate(N0); F0 = np.concatenate(F0); O0 = np.concatenate(O0); C0 = np.concatenate(C0)
     nb = len(names); dense = np.zeros((len(P), nb)); np.add.at(dense, (np.repeat(np.arange(len(P)), 4), JN.ravel()), WT.ravel())
     lam = 0.05; vn = vertex_normals(v, f)
     tree = cKDTree(np.concatenate([P, lam * N], 1)); dist, idx = tree.query(np.concatenate([v, lam * vn], 1), k=6)
@@ -138,6 +362,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     A = sparse.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(v), len(v))).tocsr(); A.data[:] = 1.0
     deg = np.asarray(A.sum(1)).ravel(); deg[deg == 0] = 1
     for _ in range(12): Wg = 0.5 * Wg + 0.5 * (A @ Wg) / deg[:, None]
+    Wg /= Wg.sum(1, keepdims=True)        # a point no triangle uses has no neighbours and would lose its weights round by round
     top = np.argsort(-Wg, 1)[:, :4]; tw = np.take_along_axis(Wg, top, 1); tw[tw < 0.01] = 0; tw /= tw.sum(1, keepdims=True)
     top[tw == 0] = 0
     # --- colour: front picture on forward faces, back picture on the rest
@@ -150,7 +375,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     inset = lambda t: 0.5 / half + t * (1 - 1.0 / half)
     uv_f = np.stack([inset(ux) * 0.5, uy], 1); uv_b = np.stack([0.5 + inset(1 - ux) * 0.5, uy], 1)
     # --- caps on the three cut rims, sunk 3 cm: the collar's dark, a cuff's in the cuff rim's own colour at 0.6
-    cap_v = []; cap_w = []; cap_j = []; cap_f = []; cap_n = 0; base_n = len(v); cap_rec = []; cap_slot = [0]; cap_slots_used = []        # slot 0 = the dark patch
+    cap_v = []; cap_w = []; cap_j = []; cap_f = []; cap_loops = []; cap_n = 0; base_n = len(v); cap_rec = []; cap_slot = [0]; cap_slots_used = []        # slot 0 = the dark patch
     rims = [("collar", np.array(fit["nape"]), None)] + [(a, np.array(fit[a]["cuff_end"]), np.array(fit[a]["axis"])) for a in ("arm_L", "arm_R")]
     nape = np.array(fit["nape"]); tline = np.array(fit["chin_notch"]) - nape; cn = unit(np.array([0.0, -tline[2], tline[1]])); cn = cn if cn[1] > 0 else -cn
     for lp in loops(f):
@@ -166,7 +391,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
         else: slot = 0
         cap_slot += [slot if nm != "collar" else 0] * (len(lp) + 1)
         if nm != "collar": cap_slots_used.append(slot)
-        ring = [v[i] for i in lp]; cap_v += ring + [c - 0.03 * nvec]
+        cap_loops.append(lp); ring = [v[i] for i in lp]; cap_v += ring + [c - 0.03 * nvec]
         for i in lp: cap_j.append(top[i]); cap_w.append(tw[i])
         m = Wg[lp].mean(0); t4 = np.argsort(-m)[:4]; cap_j.append(t4); cap_w.append(m[t4] / m[t4].sum())
         for a in range(len(lp)):
@@ -176,14 +401,43 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
             cap_f.append(tri)
         cap_n += len(lp) + 1; cap_rec.append(dict(rim=nm, points=len(lp)))
     # --- unpose, normals on the welded mesh, then split the points along the picture seam
-    rest = unpose(v, top, tw, B); rn = vertex_normals(rest, f)
+    rest = unpose(v, top, tw, B); env_rec = None; Rj = {k: np.array(x) for k, x in fit["rest"].items()}
+    if cap_n: cv = np.array(cap_v); cj = np.array(cap_j); cw = np.array(cap_w); cr = unpose(cv, cj, cw, B)
+    if mode != "pass1":
+        if SET["EASE"]:
+            eased, eased_rec = ease(rest, v * 1.0, f, SET["LO"], SET["HI"], SET["EASE"])
+            if cap_n:
+                o = 0
+                for lp in cap_loops: cr[o:o + len(lp)] = eased[lp]; cr[o + len(lp)] += (eased[lp] - rest[lp]).mean(0); o += len(lp) + 1
+            rest = eased
+        else: eased_rec = None
+        move, env_rec = envelope(P0, dense, names, Rj, O0 if O0.any() else None); before = rest.copy(); sh_rec = None
+        if SET["BALL"]: rest, sh_rec = shoulders(rest, P0[~O0], Rj)
+        rest = move(rest, Wg); env_rec["shoulderCaps"] = sh_rec; env_rec["eased"] = eased_rec; env_rec["settings"] = SET
+        env_rec["movedM"] = dict(mean=round(float(np.linalg.norm(rest - before, axis=1).mean()), 4), most=round(float(np.linalg.norm(rest - before, axis=1).max()), 4))
+        if cap_n:
+            cd = np.zeros((len(cv), nb)); np.add.at(cd, (np.repeat(np.arange(len(cv)), 4), cj.ravel()), cw.ravel()); cr = move(cr, cd, tell=move.told)
+        if SET["REST_W"]: Wg = rest_weights(rest, f, P0, N0, dense, Wg, names, rounds=SET["REST_W"], mu=SET["MU"], base_F=F0, times=SET["FINER"]); top, tw = top4(Wg)
+        if O0.any() and SET["WINDOW"]:
+            pressed, ours_keep, env_rec["underOurs"] = under_ours(rest, Wg, P0, F0, dense, O0, names, Rj, C0)
+            if cap_n:
+                o = 0
+                for lp in cap_loops: cr[o:o + len(lp)] = pressed[lp]; cr[o + len(lp)] += (pressed[lp] - rest[lp]).mean(0); o += len(lp) + 1
+            rest = pressed
+        if cap_n:        # a cap's rim carries its rim points' new weights, its middle their mean
+            cj = []; cw = []
+            for lp in cap_loops:
+                cj += list(top[lp]); cw += list(tw[lp]); m = Wg[lp].mean(0); t4 = np.argsort(-m)[:4]; cj.append(t4); cw.append(m[t4] / m[t4].sum())
+            cj = np.array(cj); cw = np.array(cw)
+    if os.environ.get("GEN_DUMP"): np.savez(os.environ["GEN_DUMP"], v=v, rest=rest, f=f, top=top, tw=tw, names=np.array(names))
+    rn = vertex_normals(rest, f)
     chunks = []
     for sel, uv in ((front, uv_f), (~front, uv_b)):
         ff = f[sel]; used = np.unique(ff); remap = -np.ones(len(v), np.int64); remap[used] = np.arange(len(used))
         chunks.append((rest[used], rn[used], uv[used], top[used], tw[used], remap[ff]))
     if cap_n:
-        cv = np.array(cap_v); cj = np.array(cap_j); cw = np.array(cap_w); cf = np.array(cap_f) - base_n
-        cr = unpose(cv, cj, cw, B); duv = np.stack([(12 * np.array(cap_slot[1:]) + 6.0) / tex, np.full(len(cv), 1 - 6.0 / tex)], 1)
+        cf = np.array(cap_f) - base_n
+        duv = np.stack([(12 * np.array(cap_slot[1:]) + 6.0) / tex, np.full(len(cv), 1 - 6.0 / tex)], 1)
         chunks.append((cr, vertex_normals(cr, cf), duv, cj, cw, cf))
     off = 0; Pn = []; Nn = []; UV = []; Jn = []; Wn = []; Fn = []
     for p, n, uv, j, wt, ff in chunks:
@@ -191,7 +445,10 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     Pn = np.concatenate(Pn).astype(np.float32); Nn = np.concatenate(Nn).astype(np.float32); UV = np.concatenate(UV).astype(np.float32)
     Jn = np.concatenate(Jn).astype(np.uint8); Wn = np.concatenate(Wn).astype(np.float32); Fn = np.concatenate(Fn).astype(np.uint32)
     # --- the file
-    g.remove_mesh_nodes({f"{man}_{c}" for c in CLOTH})
+    g.remove_mesh_nodes({f"{man}_{c}" for c in MEN[man]["cloth"]} | ({f"{man}_{c}" for c in MEN[man].get("ours", [])} if mode == "pass1" else set()))
+    if ours_keep is not None:
+        for i, a0, n0 in F0_span:
+            if not ours_keep[a0:a0 + n0].all(): g.keep_faces(i, ours_keep[a0:a0 + n0])
     buf = io.BytesIO(); Image.fromarray(atlas).save(buf, "JPEG", quality=88, optimize=False, subsampling=0); jpg = buf.getvalue()
     t = g.add_image(jpg, "image/jpeg", f"{man}_gen_projected")
     g.j["materials"].append({"name": f"{man}_gen_projected", "doubleSided": True, "pbrMetallicRoughness": {"baseColorTexture": {"index": t}, "metallicFactor": 0.0, "roughnessFactor": 0.85}})
@@ -209,10 +466,12 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     rec = dict(file=os.path.basename(out_path), sha256=sha, bytes=os.path.getsize(out_path), triangles=tris, trianglesTotal=int(sum(tris.values())),
                points=int(len(Pn)), texture=dict(px=[tex, tex], bytes=len(jpg), kind="projected, not generated", frontBox=fbox, backBox=bbox, frontFaces=int(front.sum()), backFaces=int((~front).sum())),
                skeletonDigest=dig1[0], performancesDigest=dig1[1], performances=dig1[2], sameAsBase=True, base=dict(file=base_path, sha256=hashlib.sha256(open(base_path, "rb").read()).hexdigest()),
-               caps=cap_rec, kept=[f"{man}_body", f"{man}_ring"], removed=[f"{man}_{c}" for c in CLOTH],
+               caps=cap_rec, kept=MEN[man]["keep"] + ([f"{man}_{c}" for c in MEN[man].get("ours", [])] if mode != "pass1" else []), removed=[f"{man}_{c}" for c in MEN[man]["cloth"]] + ([f"{man}_{c}" for c in MEN[man].get("ours", [])] if mode == "pass1" else []),
                stretchAlongBone={n: round(float(B[names.index(n)]["k"]), 4) for n in ("spine_1", "upper_arm_L", "forearm_L", "upper_arm_R", "forearm_R", "thigh_L", "shin_L", "thigh_R", "shin_R")},
                shoulderMoveM={s: [round(float(x), 4) for x in (R["upper_arm" + s] - R["chest"]) - (Jf["upper_arm" + s] - Jf["chest"])] for s in ("_L", "_R")},
-               widen=fit["widen"], weights=dict(source="nearest 6 posed base cloth points, place + 0.05 x facing", smoothingRounds=12, bonesPerPoint=4),
+               widen=fit["widen"], mode=mode, envelope=env_rec, budget=dict(triangles=MEN[man].get("bodyBudgetFilm"), within=(None if not MEN[man].get("bodyBudgetFilm") or "rough" in os.path.basename(out_path) else bool(sum(tris.values()) <= MEN[man]["bodyBudgetFilm"]))),
+               weights=dict(source="nearest 6 posed base cloth points, place + 0.05 x facing", smoothingRounds=12, bonesPerPoint=4) if mode == "pass1" else
+                       dict(forUnposing="nearest 6 posed base cloth points, place + 0.05 x facing, 12 smoothing rounds", inTheFile="nearest 6 points of the hand-built cloth (made finer) in our rest pose, place + 0.05 x facing + MU x part, REST_W smoothing rounds", bonesPerPoint=4),
                restBounds=[Pn.min(0).round(4).tolist(), Pn.max(0).round(4).tolist()])
     json.dump(rec, open(rec_path, "w"), indent=1)
     print("BIND", out_path, sha[:16], rec["bytes"], "bytes", rec["trianglesTotal"], "triangles", "caps", cap_rec)
@@ -220,4 +479,4 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    build(a[0], a[1], a[2], a[3], a[4], a[5], int(a[6]), a[7], a[8])
+    build(a[0], a[1], a[2], a[3], a[4], a[5], int(a[6]), a[7], a[8], a[9] if len(a) > 9 else "pass2")

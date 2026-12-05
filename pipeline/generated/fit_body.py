@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Step 1 of a generated body: where our skeleton's joints lie inside a generated standing A-pose mesh.
 
-  python3 pipeline/generated/fit_body.py <raw.glb> <base-body.glb> <standing height m> <out dir>
+  python3 pipeline/generated/fit_body.py <raw.glb> <base-body.glb> <standing height m> <out dir> [man]
 
 Reads the raw generated mesh (glb frame: +x his left, +y up, +z front) and the current body's file
 (for the skeleton's rest pose). Writes <out>/fit.json (scale, shift, the fitted joints, cut planes) and
@@ -15,6 +15,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbio import Glb
 
 RES = 0.005  # metres per cell of the outline grid
+MEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "men.json")))
+TRUNK_SHAPE = MEN["sal"]["trunkShape"]        # set from the man's row in __main__
+WIDEN_SHARE = float(os.environ.get("GEN_WIDEN_SHARE", "0.5"))      # share of the arm-length mismatch taken by widening the whole mesh sideways; the rest is taken along the arm bones.
+# MEASURED on Sal's stand-in with the Pass 2 envelope (seat still rows 700/760/820/840, V1 510/558/632/667; upper-arm stretch, every 4th step):
+#   0.5 -> 515/629/612/613 px, x2.90/x2.87      0 -> 500/665/630/596 px, x3.64/x3.21.   0.5 is kept.
 
 def runs(row):
     d = np.diff(np.concatenate([[0], row.astype(np.int8), [0]]))
@@ -23,7 +28,7 @@ def runs(row):
 def fit(raw_path, base_path, height_m, out, widen=1.0):
     os.makedirs(out, exist_ok=True)
     g = Glb(base_path); names, par, W, _ = g.skeleton(); R = {n: W[i][:3, 3].copy() for i, n in enumerate(names)}
-    shoes = next(g.mesh_arrays(i)[0] for i, n in g.mesh_nodes() if n["name"].endswith("shoes"))
+    shoes = next(g.mesh_arrays(i)[0] for i, n in g.mesh_nodes() if n["name"].endswith("shoes"))        # every man's table row has a mesh named <man>_shoes
     ankle_h = float(R["foot_L"][1] - shoes[:, 1].min())
     m = trimesh.load(raw_path, force="mesh", process=False)
     v = np.asarray(m.vertices, float)
@@ -57,7 +62,7 @@ def fit(raw_path, base_path, height_m, out, widen=1.0):
     v[:, 0] -= cx; x0 -= cx; cx_col = int((0 - x0) / RES)
     crotch_y = Y(crotch_r)
     # depth: the generated trunk's middle at our chest joint's height is set on the current body's trunk middle there
-    hb = np.concatenate([g.mesh_arrays(i)[0] for i, n in g.mesh_nodes() if any(n["name"].endswith(k) for k in ("jacket", "waistcoat"))])
+    hb = np.concatenate([g.mesh_arrays(i)[0] for i, n in g.mesh_nodes() if any(n["name"].endswith("_" + k) for k in TRUNK_SHAPE)])
     y_c = R["chest"][1]; q = hb[(np.abs(hb[:, 1] - y_c) < 0.02) & (np.abs(hb[:, 0]) < 0.15)]; hb_mid = (q[:, 2].min() + q[:, 2].max()) / 2
     q = v[(np.abs(v[:, 1] - y_c) < 0.02) & (np.abs(v[:, 0]) < 0.15)]; g_mid = (q[:, 2].min() + q[:, 2].max()) / 2
     dz = hb_mid - g_mid
@@ -148,9 +153,10 @@ def fit(raw_path, base_path, height_m, out, widen=1.0):
         if p[1] >= R["chest"][1]: return np.array([p[0], p[1] - drop, p[2]])
         return np.array([p[0], hip_y + (p[1] - R["hips"][1]) * k_tr, p[2]])
     J = {}
-    for n in ("root", "hips", "spine_1", "spine_2", "chest", "neck", "head"): J[n] = trunk(R[n])
+    for n in ("root", "hips", "spine_1", "spine_2", "chest", "neck", "head"):
+        if n in R: J[n] = trunk(R[n])        # Vince's skeleton has no bone named root
     J["neck_tip"] = trunk(R["neck"] + np.array([0, 0.1, 0])); J["hips_low"] = np.array([0.0, hip_y - 0.1, R["hips"][2]])
-    J["root"] = np.array([0.0, 0.0, R["root"][2]])
+    if "root" in R: J["root"] = np.array([0.0, 0.0, R["root"][2]])
     for sfx, arm, lg in (("_L", armL, legL), ("_R", armR, legR)):
         J["shoulder" + sfx] = trunk(R["shoulder" + sfx]); J["upper_arm" + sfx] = np.array(arm["shoulder"]); J["forearm" + sfx] = np.array(arm["elbow"]); J["hand" + sfx] = np.array(arm["wrist"])
         J["thigh" + sfx] = trunk(R["thigh" + sfx])
@@ -207,19 +213,27 @@ def fit_widen(raw_path, base_path, height_m, out):
     shares: the whole mesh is widened sideways (one factor, x only) until the stretch left along the bones is
     sqrt(s1); the bones take the rest. The factor is found here, not typed: at most 5 fits."""
     S = lambda k: float(np.mean([fit(raw_path, base_path, height_m, out, k)[a]["stretch"]["arm"] for a in ("arm_L", "arm_R")]))
-    s1 = S(1.0); goal = float(np.sqrt(s1))
-    k0, f0 = 1.0, s1 - goal; k1 = float(np.sqrt(s1)); f1 = S(k1) - goal; tries = [(k0, f0 + goal), (k1, f1 + goal)]
+    s1 = S(1.0); goal = float(s1 ** (1.0 - WIDEN_SHARE))
+    if WIDEN_SHARE == 0:        # Pass 2: nothing is widened; the bones take the whole mismatch along their length
+        rec = fit(raw_path, base_path, height_m, out, 1.0); rec["stretch_at_no_widening"] = s1; rec["stretch_goal"] = s1; rec["widen_tries"] = [[1.0, round(s1, 4)]]; rec["widen_share"] = 0.0
+        bad = [k for k, p in rec["joints"].items() if not np.all(np.isfinite(p))]
+        assert not bad, f"no place found in the mesh for {bad}: the outline does not read as a standing man with his arms out from the trunk"
+        json.dump(rec, open(os.path.join(out, "fit.json"), "w"), indent=1); return rec
+    k0, f0 = 1.0, s1 - goal; k1 = float(s1 ** WIDEN_SHARE); f1 = S(k1) - goal; tries = [(k0, f0 + goal), (k1, f1 + goal)]
     for _ in range(3):
         if abs(f1) < 0.004 or f1 == f0: break
         k0, k1, f0 = k1, float(np.clip(k1 - f1 * (k1 - k0) / (f1 - f0), 0.9, 1.5)), f1
         f1 = S(k1) - goal; tries.append((k1, f1 + goal))
     rec = fit(raw_path, base_path, height_m, out, k1)
+    bad = [k for k, p in rec["joints"].items() if not np.all(np.isfinite(p))]
+    assert not bad, f"no place found in the mesh for {bad}: the outline does not read as a standing man with his arms out from the trunk"
     rec["stretch_at_no_widening"] = s1; rec["stretch_goal"] = goal
     rec["widen_tries"] = [[round(float(a), 4), round(float(b), 4)] for a, b in tries]
     json.dump(rec, open(os.path.join(out, "fit.json"), "w"), indent=1)
     return rec
 
 if __name__ == "__main__":
+    if len(sys.argv) > 5: TRUNK_SHAPE = MEN[sys.argv[5]]["trunkShape"]
     r = fit_widen(sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4])
     print(json.dumps({k: r[k] for k in ("scale", "widen", "widen_tries", "shift_x", "shift_z", "crotch_y", "hip_y", "shoulder_y", "lower_trunk_stretch", "chest_drop_m", "arm_angle_from_down_deg", "nape", "chin_notch")}, indent=1))
     print({k: [round(x, 3) for x in p] for k, p in r["joints"].items()})

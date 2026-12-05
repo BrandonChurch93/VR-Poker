@@ -1,0 +1,27 @@
+{
+ "_about": "One row a man, read by fit_body.py, bind_body.py, measure_body.py, build_body.sh, arrive.sh. standingM = seat.vinceStandingM x seat.heightsRelativeToVince in config/showcase.json (1.8 x 1.0 / 0.95 / 0.83; STATED by the config, which calls them starting numbers). cloth = the hand-built cloth meshes a generated body takes the place of; weightsFrom = those of them whose bone weights and gross shape the generated cloth takes; trunkShape = those that set the trunk's depth; skin and keep stay in the file as they are (our rigged hands, wrists, neck). ours = hand-built meshes that stay and show through a window opened in the generated cloth (Sal: his shirt, which is collar, front and the two cuffs, and his tie; 21,532 triangles in the film file, so the generated cloth is asked for 29,600 to stay under bodyBudgetFilm; with MODE=pass1 they are replaced too). film and rough = triangles asked of the generated cloth. seatScene: whether a seat still from the player's eye can be drawn for this man today (only Sal has a built head and the sal=built page). side = which of his own sides the derived side picture shows.",
+ "sal": {
+  "standingM": 1.494, "film": 31500, "rough": 9300, "bodyBudgetFilm": 55038,
+  "skin": "sal_body", "keep": ["sal_body", "sal_ring"],
+  "cloth": ["jacket", "waistcoat", "trousers", "buttons", "pocket_square", "shoes"], "ours": ["shirt", "tie"], "oursCutHidden": ["tie"],
+  "weightsFrom": ["jacket", "shirt", "tie", "waistcoat", "trousers", "shoes"], "trunkShape": ["jacket", "waistcoat"],
+  "base": "agent/blender-sal 2a7d9c65, bash pipeline/blender/sal/make_body.sh quick (Pass 26 body and head)", "head": "ours: sal-head.film.glb, 68 face shapes, on sal_head_mount",
+  "seatScene": true, "side": "right", "tableZ": 0.859
+ },
+ "vince": {
+  "standingM": 1.8, "film": 50600, "rough": 16000, "bodyBudgetFilm": null,
+  "skin": "vince_body", "keep": ["vince_body", "vince_standin_head"],
+  "cloth": ["jacket", "turtleneck", "trousers", "belt", "buckle", "buttons", "shoes"],
+  "weightsFrom": ["jacket", "turtleneck", "trousers", "shoes"], "trunkShape": ["jacket"],
+  "base": "public/assets/men/vince-body.film.glb and .rough.glb at whole-game 155057ae", "head": "stand-in head inside the body file (vince_standin_head); no built head of ours yet",
+  "seatScene": false, "side": "right", "tableZ": null
+ },
+ "donnie": {
+  "standingM": 1.71, "film": 50600, "rough": 16000, "bodyBudgetFilm": null,
+  "skin": "donnie_skin", "keep": ["donnie_skin", "donnie_standin_head"],
+  "cloth": ["jacket_body", "jacket_rib", "sleeves", "sleeve_stripes", "tee", "zipper", "pockets", "chain", "jeans", "jeans_stitch", "shoes"],
+  "weightsFrom": ["jacket_body", "jacket_rib", "sleeves", "tee", "jeans", "shoes"], "trunkShape": ["jacket_body"],
+  "base": "public/assets/men/donnie-body.film.glb and .rough.glb at whole-game 155057ae", "head": "stand-in head inside the body file (donnie_standin_head); no built head of ours yet",
+  "seatScene": false, "side": "left", "tableZ": null
+ }
+}
