@@ -1,0 +1,66 @@
+{
+ "what": "B1081 (1): windings against the points' normals, each piece as it stands in --pieces",
+ "failures": [],
+ "pieces": {
+  "donnie.film": {
+   "trianglesOfTheBody": 20242,
+   "opposedInTheBody": 0,
+   "trianglesOfTheRim": 1016,
+   "opposedInTheRim_notChanged": 508,
+   "sha256": {
+    "glb": "9effe3866000f531238010ebb70556d58186975977740209b9b6c56ec0c4c43b",
+    "npz": "fe4f02c84e40120695386aec6ef59b95c1b74b2b4b4dc9aaf0c528304d040bbd"
+   }
+  },
+  "donnie.rough": {
+   "trianglesOfTheBody": 2463,
+   "opposedInTheBody": 0,
+   "trianglesOfTheRim": 398,
+   "opposedInTheRim_notChanged": 199,
+   "sha256": {
+    "glb": "f1b127424586995b183c9007d97800698da89fb9a251a18964f3b1bf603c0bb2",
+    "npz": "f268fed7d8f3818d25deda5e1528f566cca8f3f43012edffe4a9666445770cc6"
+   }
+  },
+  "vince.film": {
+   "trianglesOfTheBody": 10611,
+   "opposedInTheBody": 0,
+   "trianglesOfTheRim": 362,
+   "opposedInTheRim_notChanged": 181,
+   "sha256": {
+    "glb": "6fbcc53b56aef25f45f964995a6edb3e014c4388607874328ab5aa17cc2151be",
+    "npz": "63179225e22974519920631dc6518fa62704bff1c03b7d4eea3bda5a3b4b6498"
+   }
+  },
+  "vince.rough": {
+   "trianglesOfTheBody": 2498,
+   "opposedInTheBody": 0,
+   "trianglesOfTheRim": 180,
+   "opposedInTheRim_notChanged": 90,
+   "sha256": {
+    "glb": "63172c7d79379e236741d3984c257f1abe6eeb82f75045c189964b28c85cf229",
+    "npz": "20846835cdce447ac0329122540a8bfd38c770eddfe7cb2287d49d0fb83afd45"
+   }
+  },
+  "sal.film": {
+   "trianglesOfTheBody": 9998,
+   "opposedInTheBody": 0,
+   "trianglesOfTheRim": 392,
+   "opposedInTheRim_notChanged": 196,
+   "sha256": {
+    "glb": "4b1fde0dab2c6089fc6074fea82c047b86594bb01f07a332eaa2593bf416ad51",
+    "npz": "84464105ea90c4276dea176fd5892f14cf580f6b933a67b7e1d944b83dcda5da"
+   }
+  },
+  "sal.rough": {
+   "trianglesOfTheBody": 1596,
+   "opposedInTheBody": 0,
+   "trianglesOfTheRim": 180,
+   "opposedInTheRim_notChanged": 90,
+   "sha256": {
+    "glb": "08cace836a68e3e32d87c39d54ec866d728c0d2fa2972d16fa0782d5bb7e6def",
+    "npz": "88e5de0af4d4f73ce3f08ce87f9dcf161631ed1a0e54e6a6772e6558018fcb81"
+   }
+  }
+ }
+}

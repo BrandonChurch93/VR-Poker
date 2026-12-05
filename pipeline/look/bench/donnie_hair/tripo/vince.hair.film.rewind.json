@@ -1,0 +1,94 @@
+{
+ "piece": "vince_hair.film",
+ "points": 5578,
+ "triangles": 10973,
+ "trianglesBeforeTheRim": 10611,
+ "before": {
+  "opposedInTheBody": 3,
+  "opposedInTheRim": 181,
+  "trianglesOfTheRim": 362,
+  "edgesRunTheSameWayByTwoTriangles": 0
+ },
+ "after": {
+  "opposedInTheBody": 0,
+  "opposedInTheRim": 181,
+  "trianglesOfTheRim": 362,
+  "edgesRunTheSameWayByTwoTriangles": 9
+ },
+ "rewound": [
+  {
+   "triangle": 8528,
+   "was": [
+    4318,
+    4326,
+    4352
+   ],
+   "now": [
+    4318,
+    4352,
+    4326
+   ],
+   "middle": [
+    0.1716,
+    0.9165,
+    -0.1143
+   ],
+   "mm2": 1.47
+  },
+  {
+   "triangle": 10608,
+   "was": [
+    4085,
+    4076,
+    4061
+   ],
+   "now": [
+    4085,
+    4061,
+    4076
+   ],
+   "middle": [
+    0.1476,
+    0.8678,
+    0.0731
+   ],
+   "mm2": 0.23
+  },
+  {
+   "triangle": 10610,
+   "was": [
+    4846,
+    4863,
+    4853
+   ],
+   "now": [
+    4846,
+    4853,
+    4863
+   ],
+   "middle": [
+    0.2258,
+    0.5204,
+    -0.0075
+   ],
+   "mm2": 0.17
+  }
+ ],
+ "rimTrianglesLeftOut": null,
+ "readBack": {
+  "glbTrianglesAreTheNpz": true,
+  "everyOtherKeyOfTheNpzUnchanged": true,
+  "everyOtherViewOfTheGlbUnchanged": true,
+  "sameTrianglesAsSetsOfPoints": true
+ },
+ "sha256": {
+  "before": {
+   "glb": "34e02831916aaae752eaf6cd3e449d38daba1fe7b25ca78ed4f145d342e73c26",
+   "npz": "a0e285b7308f4b8988e03d017f29aff192f8f0a58e5b6dd55385b156ac68314e"
+  },
+  "after": {
+   "glb": "6fbcc53b56aef25f45f964995a6edb3e014c4388607874328ab5aa17cc2151be",
+   "npz": "63179225e22974519920631dc6518fa62704bff1c03b7d4eea3bda5a3b4b6498"
+  }
+ }
+}

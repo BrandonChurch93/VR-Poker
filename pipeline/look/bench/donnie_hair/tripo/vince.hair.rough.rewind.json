@@ -1,0 +1,113 @@
+{
+ "piece": "vince_hair.rough",
+ "points": 1385,
+ "triangles": 2678,
+ "trianglesBeforeTheRim": 2498,
+ "before": {
+  "opposedInTheBody": 4,
+  "opposedInTheRim": 90,
+  "trianglesOfTheRim": 180,
+  "edgesRunTheSameWayByTwoTriangles": 0
+ },
+ "after": {
+  "opposedInTheBody": 0,
+  "opposedInTheRim": 90,
+  "trianglesOfTheRim": 180,
+  "edgesRunTheSameWayByTwoTriangles": 10
+ },
+ "rewound": [
+  {
+   "triangle": 240,
+   "was": [
+    152,
+    159,
+    158
+   ],
+   "now": [
+    152,
+    158,
+    159
+   ],
+   "middle": [
+    -0.2269,
+    0.5187,
+    -0.0231
+   ],
+   "mm2": 2.69
+  },
+  {
+   "triangle": 241,
+   "was": [
+    158,
+    157,
+    152
+   ],
+   "now": [
+    158,
+    152,
+    157
+   ],
+   "middle": [
+    -0.2273,
+    0.5185,
+    -0.0192
+   ],
+   "mm2": 0.59
+  },
+  {
+   "triangle": 1959,
+   "was": [
+    1003,
+    1000,
+    995
+   ],
+   "now": [
+    1003,
+    995,
+    1000
+   ],
+   "middle": [
+    0.1498,
+    0.8706,
+    0.0737
+   ],
+   "mm2": 4.39
+  },
+  {
+   "triangle": 1960,
+   "was": [
+    1016,
+    995,
+    1014
+   ],
+   "now": [
+    1016,
+    1014,
+    995
+   ],
+   "middle": [
+    0.1491,
+    0.8665,
+    0.0714
+   ],
+   "mm2": 0.06
+  }
+ ],
+ "rimTrianglesLeftOut": null,
+ "readBack": {
+  "glbTrianglesAreTheNpz": true,
+  "everyOtherKeyOfTheNpzUnchanged": true,
+  "everyOtherViewOfTheGlbUnchanged": true,
+  "sameTrianglesAsSetsOfPoints": true
+ },
+ "sha256": {
+  "before": {
+   "glb": "417612ee362cb32e53272e2af2c427357524113adceeb7694eecf8bf417b8b38",
+   "npz": "2b1628d17797ca3b752d4ae10c19813b05db0bfff3d02b7d3a7158976a2057ca"
+  },
+  "after": {
+   "glb": "63172c7d79379e236741d3984c257f1abe6eeb82f75045c189964b28c85cf229",
+   "npz": "20846835cdce447ac0329122540a8bfd38c770eddfe7cb2287d49d0fb83afd45"
+  }
+ }
+}

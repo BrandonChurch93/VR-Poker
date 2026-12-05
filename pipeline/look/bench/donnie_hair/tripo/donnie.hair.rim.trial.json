@@ -1,0 +1,236 @@
+{
+ "what": "B1081 (2): Donnie's piece with the rim behind z -0.02 (the file's frame) left out of the triangle list; front camera of tripo_hair_views.py; counted by tripo_hair_seen.py",
+ "clock": "3:02 PM MT",
+ "rough": {
+  "before": {
+   "piece": "donnie_hair.rough.npz",
+   "picture": [
+    510,
+    600
+   ],
+   "rimTrianglesInThePiece": 398,
+   "rimTrianglesFacingTheCamera": 240,
+   "rimTrianglesNearestAndFacingAtSomePixel": 186,
+   "pixelsOfTheWholePicture": {
+    "noTriangle": 138169,
+    "rimFacingTheCamera": 1732,
+    "bodyFacingTheCamera": 64609,
+    "facingAway": 101490
+   },
+   "pixelsOfTheBand": {
+    "noTriangle": 6529,
+    "rimFacingTheCamera": 688,
+    "bodyFacingTheCamera": 648,
+    "facingAway": 3355
+   },
+   "bandRows": [
+    523,
+    544
+   ],
+   "line": {
+    "rule": "the still's pixels in rows 523 to 544, columns 135 to 395, luma under 30 (ground 46)",
+    "pixels": 340,
+    "noTriangle": 1,
+    "rimFacingTheCamera": 312,
+    "bodyFacingTheCamera": 27,
+    "facingAway": 0
+   },
+   "pixelsOfTheStillOffTheGroundInTheBandAndColumns": 913
+  },
+  "rewound": {
+   "piece": "donnie_hair.rough.npz",
+   "picture": [
+    510,
+    600
+   ],
+   "rimTrianglesInThePiece": 398,
+   "rimTrianglesFacingTheCamera": 240,
+   "rimTrianglesNearestAndFacingAtSomePixel": 186,
+   "pixelsOfTheWholePicture": {
+    "noTriangle": 138169,
+    "rimFacingTheCamera": 1732,
+    "bodyFacingTheCamera": 64607,
+    "facingAway": 101492
+   },
+   "pixelsOfTheBand": {
+    "noTriangle": 6529,
+    "rimFacingTheCamera": 688,
+    "bodyFacingTheCamera": 646,
+    "facingAway": 3357
+   },
+   "bandRows": [
+    523,
+    544
+   ],
+   "line": {
+    "rule": "the still's pixels in rows 523 to 544, columns 135 to 395, luma under 30 (ground 46)",
+    "pixels": 340,
+    "noTriangle": 1,
+    "rimFacingTheCamera": 312,
+    "bodyFacingTheCamera": 27,
+    "facingAway": 0
+   },
+   "pixelsOfTheStillOffTheGroundInTheBandAndColumns": 913
+  },
+  "norim": {
+   "piece": "donnie_hair.rough.norim.npz",
+   "picture": [
+    510,
+    600
+   ],
+   "rimTrianglesInThePiece": 90,
+   "rimTrianglesFacingTheCamera": 41,
+   "rimTrianglesNearestAndFacingAtSomePixel": 35,
+   "pixelsOfTheWholePicture": {
+    "noTriangle": 138182,
+    "rimFacingTheCamera": 538,
+    "bodyFacingTheCamera": 64636,
+    "facingAway": 102644
+   },
+   "pixelsOfTheBand": {
+    "noTriangle": 6542,
+    "rimFacingTheCamera": 0,
+    "bodyFacingTheCamera": 668,
+    "facingAway": 4010
+   },
+   "bandRows": [
+    523,
+    544
+   ],
+   "line": {
+    "rule": "the still's pixels in rows 523 to 544, columns 135 to 395, luma under 30 (ground 46)",
+    "pixels": 17,
+    "noTriangle": 0,
+    "rimFacingTheCamera": 0,
+    "bodyFacingTheCamera": 17,
+    "facingAway": 0
+   },
+   "pixelsOfTheStillOffTheGroundInTheBandAndColumns": 196
+  },
+  "leftOut": {
+   "behindZ": -0.02,
+   "triangles": 308,
+   "pointsLeftUnused": 153
+  },
+  "trialPieceSha256": {
+   "glb": "abb21c82dafa77f17ad545d70ef992d58ea2f7dbc1dc7c1883a012d5c0f2dbbe",
+   "npz": "32c7e10f84560dfafc40f45c0bbb031a426add1917a112ae4681fb0626b17824"
+  }
+ },
+ "film": {
+  "before": {
+   "piece": "donnie_hair.film.npz",
+   "picture": [
+    510,
+    600
+   ],
+   "rimTrianglesInThePiece": 1016,
+   "rimTrianglesFacingTheCamera": 587,
+   "rimTrianglesNearestAndFacingAtSomePixel": 445,
+   "pixelsOfTheWholePicture": {
+    "noTriangle": 137603,
+    "rimFacingTheCamera": 1904,
+    "bodyFacingTheCamera": 65307,
+    "facingAway": 101186
+   },
+   "pixelsOfTheBand": {
+    "noTriangle": 6238,
+    "rimFacingTheCamera": 982,
+    "bodyFacingTheCamera": 536,
+    "facingAway": 3464
+   },
+   "bandRows": [
+    523,
+    544
+   ],
+   "line": {
+    "rule": "the still's pixels in rows 523 to 544, columns 135 to 395, luma under 30 (ground 46)",
+    "pixels": 453,
+    "noTriangle": 2,
+    "rimFacingTheCamera": 440,
+    "bodyFacingTheCamera": 10,
+    "facingAway": 1
+   },
+   "pixelsOfTheStillOffTheGroundInTheBandAndColumns": 970
+  },
+  "rewound": {
+   "piece": "donnie_hair.film.npz",
+   "picture": [
+    510,
+    600
+   ],
+   "rimTrianglesInThePiece": 1016,
+   "rimTrianglesFacingTheCamera": 587,
+   "rimTrianglesNearestAndFacingAtSomePixel": 445,
+   "pixelsOfTheWholePicture": {
+    "noTriangle": 137603,
+    "rimFacingTheCamera": 1904,
+    "bodyFacingTheCamera": 65310,
+    "facingAway": 101183
+   },
+   "pixelsOfTheBand": {
+    "noTriangle": 6238,
+    "rimFacingTheCamera": 982,
+    "bodyFacingTheCamera": 536,
+    "facingAway": 3464
+   },
+   "bandRows": [
+    523,
+    544
+   ],
+   "line": {
+    "rule": "the still's pixels in rows 523 to 544, columns 135 to 395, luma under 30 (ground 46)",
+    "pixels": 453,
+    "noTriangle": 2,
+    "rimFacingTheCamera": 440,
+    "bodyFacingTheCamera": 10,
+    "facingAway": 1
+   },
+   "pixelsOfTheStillOffTheGroundInTheBandAndColumns": 970
+  },
+  "norim": {
+   "piece": "donnie_hair.film.norim.npz",
+   "picture": [
+    510,
+    600
+   ],
+   "rimTrianglesInThePiece": 334,
+   "rimTrianglesFacingTheCamera": 116,
+   "rimTrianglesNearestAndFacingAtSomePixel": 96,
+   "pixelsOfTheWholePicture": {
+    "noTriangle": 137625,
+    "rimFacingTheCamera": 338,
+    "bodyFacingTheCamera": 65325,
+    "facingAway": 102712
+   },
+   "pixelsOfTheBand": {
+    "noTriangle": 6259,
+    "rimFacingTheCamera": 0,
+    "bodyFacingTheCamera": 543,
+    "facingAway": 4418
+   },
+   "bandRows": [
+    523,
+    544
+   ],
+   "line": {
+    "rule": "the still's pixels in rows 523 to 544, columns 135 to 395, luma under 30 (ground 46)",
+    "pixels": 9,
+    "noTriangle": 0,
+    "rimFacingTheCamera": 0,
+    "bodyFacingTheCamera": 9,
+    "facingAway": 0
+   },
+   "pixelsOfTheStillOffTheGroundInTheBandAndColumns": 80
+  },
+  "leftOut": {
+   "behindZ": -0.02,
+   "triangles": 682,
+   "pointsLeftUnused": 340
+  },
+  "trialPieceSha256": {
+   "glb": "5239e81ca58ef9037992cc3f9ffb663a9ed24bc4ca3755fa93f80c02b84fb0f8",
+   "npz": "f5ff074216e61c301e6bbb13bb9392367f19deddaf2005fc7cf86814aa805b51"
+  }
+ }
+}

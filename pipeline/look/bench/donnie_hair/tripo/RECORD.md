@@ -444,3 +444,52 @@ Also MEASURED in my own pieces: triangles whose winding opposes their normals: r
 ## B1068 (5): the 7 turned triangles of the fit on Donnie's film piece: tried, NOT mended
 
 The 7 (MEASURED): thin triangles near the edge, 1.6 to 7.5 mm2 with heights of 0.4 to 1.5 mm, their points moved 0.03 to 5.7 mm; five have two or three edge points. Tried in `tripo_hair_fit.py --mend 1` (off unless asked): the moves of their points and neighbours meaned, edge points laid again, then the three points of each still-turned triangle given one move. Result: 7 came to 2 by the tenth round and stayed at 2 to the sixtieth, and 7 points went under the scalp, the laid edge up to 4.05 mm off it. Worse than unmended on what the fit is for, so it is not the default. Also tried without the mend: the edge's pull reach 6 and 3 mm (6 and 7 turned), the gap's ramp 12 mm (6 turned). The rough piece's fit has none turned. The fitted film piece as it stands: 7 of 21,258 triangles turned, none under the scalp, none short of the gap.
+
+## B1081 (1): body triangles whose winding opposed their normals, re-wound in the pieces (2:57 to 3:03 PM MT)
+
+`tripo_hair_rewind.py` (new, numpy only): a triangle is opposed when the normal its winding gives points against the mean of its three points' normals. In the body (the triangles before `trianglesBeforeTheRim`) each opposed triangle has its second and third points changed over. No point, normal, tangent or uv is touched; the glb is the same file with only its index bytes changed. `tripo_hair_winding_test.py` (new): a made-up shell first, then the six pieces by name.
+
+MEASURED (`<name>.hair.<tier>.rewind.json`, each with the triangles' numbers, their points before and after, and the sha256 before and after; `hair.winding.test.json`, the test's run on the pieces as they now stand, PASSED):
+
+| piece | opposed in the body, before | after | area re-wound, mm2 | rim's triangles opposed (not changed) | edges two triangles run the same way, before | after |
+|---|---|---|---|---|---|---|
+| Donnie rough | 10 | 0 | 258.5 | 199 of 398 | 0 | 28 |
+| Donnie film | 11 | 0 | 4.9 | 508 of 1,016 | 6 | 37 |
+| Vince rough | 4 | 0 | 7.7 | 90 of 180 | 0 | 10 |
+| Vince film | 3 | 0 | 1.9 | 181 of 362 | 0 | 9 |
+| Sal film | 1 | 0 | 0.7 | 196 of 392 | 0 | 3 |
+| Sal rough | 0 | 0 | none; the file is not changed | 90 of 180 | 0 | 0 |
+
+Read back for each changed piece, MEASURED: the glb's triangles are the npz's; every other key of the npz and every other view of the glb is byte for byte what it was; the triangles are the same sets of three points.
+
+The rim's opposed half, named: the rim is the strip turned in under the cut edge, two triangles to each edge point. MEASURED on Donnie's rough: each point of its second ring carries its edge point's normal exactly; STATED: so one triangle of each pair reads against its normals and the other does not. Left as it is.
+
+How narrowly the test decides, MEASURED after the re-winding: re-wound triangles whose winding's normal still stands more than 60 degrees from the mean of their points' normals: Donnie rough 8 of 10 (least 30, most 89 degrees); Donnie film 8 of 11 (least 24, most 89 degrees); Vince rough 0 of 4 (least 38, most 58 degrees); Vince film 2 of 3 (least 50, most 85 degrees); Sal film 0 of 1 (least 44, most 44 degrees). These span creases where the three points' normals part from each other; the re-winding puts them on the side of the mean, by a small margin in those.
+
+The last two columns, MEASURED, are the cost: before, the triangles of each piece agreed with their neighbours about which side is the front across every edge (all but 6 on Donnie's film). The opposed ones were triangles the reducer left folded over under normals that point outward. Re-wound, each shows its front to the side its normals point to and so disagrees with its neighbours across those edges. STATED: a page draws each triangle on its own, so I know of no effect there; whether a tool of a head builder that walks the surface for one winding minds is UNKNOWN.
+
+On my stills (Donnie, the same camera and lamp, the file's own column the same at every pixel in both runs), pixels that differ by more than 8 of 255 between the piece before and re-wound: rough front 5, side 33, back 0; film 0, 0, 0. The two large rough triangles (109 and 41 mm2, above the forehead) are not the nearest surface in the front view.
+
+New sha256 are in `<name>.hair.SHA256SUMS.txt` and the three pages. The pieces before are kept at `/tmp/tripo/out/hair_b1081_before/`. Not done: the fitted pieces of 2:21 (unsent) are of the old winding; Donnie's rough hair as it stands inside his head's file carries the old winding until his builder changes the 10 triangles there (the points do not change, so the picture a6063989 stands).
+
+## B1081 (2): the thin wavy line: one trial with the rim of the back's lower edge left out
+
+Choice: the rim is cut off, not closed against the scalp. Closing needs new points laid on his scalp, which changes the points' numbers his builder pastes by, and the fit to his scalp is not taken. Here: the rim's triangles whose middle lies behind z -0.02 in the file's frame (10.6 mm behind its origin; the front of the eye is at +0.2268) are left out of the triangle list (`tripo_hair_rewind.py --cutRimBehind -0.02`). Their points stay in the file unused, so no number changes. Rough: 308 of 398 rim triangles left out, 153 points unused. Film: 682 of 1,016, 340 unused. A trial: the pieces are at `/tmp/tripo/hair/rw/donnie_hair.<tier>.norim.{glb,npz}`, not delivered.
+
+`tripo_hair_seen.py` (new): a plain z-buffer in the views tool's front camera; the line is the still's pixels 149 to 163 mm under the eye line, columns 135 to 395, luma under 30 (ground 46). The 329 and 302 of 2:52 PM were counted by a rule that was not kept in a file; this rule gives 340 and 312 on the same still.
+
+MEASURED (`donnie.hair.rim.trial.json`, `donnie.hair.rim.trial.jpg` the band at 3x, `donnie.hair.rim.trial.views.jpg` the rough piece whole, re-wound above, trial below):
+
+| front still | line pixels | nearest a rim triangle facing the camera | a body triangle facing it | facing away | none |
+|---|---|---|---|---|---|
+| rough, before | 340 | 312 | 27 | 0 | 1 |
+| rough, re-wound | 340 | 312 | 27 | 0 | 1 |
+| rough, trial | 17 | 0 | 17 | 0 | 0 |
+| film, before | 453 | 440 | 10 | 1 | 2 |
+| film, trial | 9 | 0 | 9 | 0 | 0 |
+
+Over the whole front picture, pixels whose nearest triangle is of the rim and faces the camera: rough 1,732 before, 538 in the trial (688 and 0 inside the band); film 1,904 and 338 (982 and 0). The ones left (35 triangles on rough) lie in front of z -0.02, along the hairline at the temples and forehead, from 100 mm above the eye line to 33 mm under it: the front edge's own rim, seen from outside, not through the open inside.
+
+What stays on the line: 17 pixels (rough) and 9 (film) of body triangles facing the camera, which is what the reducer left of the under-turn.
+
+The cost, MEASURED on the stills, pixels that differ by more than 8 of 255 between re-wound and trial: rough front 1,147, side 161, back 21; film 1,442, 235, 28. UNKNOWN: how the back's lower edge reads with no turn-in from behind and below at the seat, and whether any of this is seen at all once the head and neck stand inside (my stills hold the hair alone; on the page the material is double-sided, so the inside of the back hair is drawn there whatever the rim does).

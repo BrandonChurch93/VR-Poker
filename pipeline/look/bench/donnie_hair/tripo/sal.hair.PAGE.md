@@ -8,9 +8,9 @@ Made by: `sh tripo_hair_all.sh /tmp/tripo sal /tmp/tripo/out/hair 10000 1600 -1e
 
 | file | bytes | sha256 |
 |---|---|---|
-| `sal_hair.film.glb` | 587,280 | 6aa9ceba92eef053238c7635bb1444075eeeb715b4b67706898764d4eadb8da1 |
+| `sal_hair.film.glb` | 587,280 | 4b1fde0dab2c6089fc6074fea82c047b86594bb01f07a332eaa2593bf416ad51 |
 | `sal_hair.rough.glb` | 41,728 | 08cace836a68e3e32d87c39d54ec866d728c0d2fa2972d16fa0782d5bb7e6def |
-| `sal_hair.film.npz` | 382,872 | b4017ada703b6e1b157fc2fff087e309a1c6ffdea3c6ba7ccfe3e3da66f487dc |
+| `sal_hair.film.npz` | 382,872 | 84464105ea90c4276dea176fd5892f14cf580f6b933a67b7e1d944b83dcda5da |
 | `sal_hair.rough.npz` | 68,952 | 88e5de0af4d4f73ce3f08ce87f9dcf161631ed1a0e54e6a6772e6558018fcb81 |
 | `sal_hair.film.edge.npy` | 2,480 | d3b74ddb1bf2605c6a94b33e208ace82db4e95aa27ec6cc2241f65461672edab |
 | `sal_hair.rough.edge.npy` | 1,208 | e195f75f7104c643d9a3f24475754c69e68f1f41585e6d5bf8ba51223ec041ac |

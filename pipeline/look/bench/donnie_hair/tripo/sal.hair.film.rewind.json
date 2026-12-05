@@ -1,0 +1,56 @@
+{
+ "piece": "sal_hair.film",
+ "points": 5294,
+ "triangles": 10390,
+ "trianglesBeforeTheRim": 9998,
+ "before": {
+  "opposedInTheBody": 1,
+  "opposedInTheRim": 196,
+  "trianglesOfTheRim": 392,
+  "edgesRunTheSameWayByTwoTriangles": 0
+ },
+ "after": {
+  "opposedInTheBody": 0,
+  "opposedInTheRim": 196,
+  "trianglesOfTheRim": 392,
+  "edgesRunTheSameWayByTwoTriangles": 3
+ },
+ "rewound": [
+  {
+   "triangle": 9393,
+   "was": [
+    679,
+    728,
+    726
+   ],
+   "now": [
+    679,
+    726,
+    728
+   ],
+   "middle": [
+    -0.1742,
+    0.5145,
+    0.1026
+   ],
+   "mm2": 0.68
+  }
+ ],
+ "rimTrianglesLeftOut": null,
+ "readBack": {
+  "glbTrianglesAreTheNpz": true,
+  "everyOtherKeyOfTheNpzUnchanged": true,
+  "everyOtherViewOfTheGlbUnchanged": true,
+  "sameTrianglesAsSetsOfPoints": true
+ },
+ "sha256": {
+  "before": {
+   "glb": "6aa9ceba92eef053238c7635bb1444075eeeb715b4b67706898764d4eadb8da1",
+   "npz": "b4017ada703b6e1b157fc2fff087e309a1c6ffdea3c6ba7ccfe3e3da66f487dc"
+  },
+  "after": {
+   "glb": "4b1fde0dab2c6089fc6074fea82c047b86594bb01f07a332eaa2593bf416ad51",
+   "npz": "84464105ea90c4276dea176fd5892f14cf580f6b933a67b7e1d944b83dcda5da"
+  }
+ }
+}

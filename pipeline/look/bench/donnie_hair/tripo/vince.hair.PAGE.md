@@ -8,10 +8,10 @@ Made by: `sh tripo_hair_all.sh /tmp/tripo vince /tmp/tripo/out/hair 10600 2500 -
 
 | file | bytes | sha256 |
 |---|---|---|
-| `vince_hair.film.glb` | 839,476 | 34e02831916aaae752eaf6cd3e449d38daba1fe7b25ca78ed4f145d342e73c26 |
-| `vince_hair.rough.glb` | 61,580 | 417612ee362cb32e53272e2af2c427357524113adceeb7694eecf8bf417b8b38 |
-| `vince_hair.film.npz` | 403,320 | a0e285b7308f4b8988e03d017f29aff192f8f0a58e5b6dd55385b156ac68314e |
-| `vince_hair.rough.npz` | 101,424 | 2b1628d17797ca3b752d4ae10c19813b05db0bfff3d02b7d3a7158976a2057ca |
+| `vince_hair.film.glb` | 839,476 | 6fbcc53b56aef25f45f964995a6edb3e014c4388607874328ab5aa17cc2151be |
+| `vince_hair.rough.glb` | 61,580 | 63172c7d79379e236741d3984c257f1abe6eeb82f75045c189964b28c85cf229 |
+| `vince_hair.film.npz` | 403,320 | 63179225e22974519920631dc6518fa62704bff1c03b7d4eea3bda5a3b4b6498 |
+| `vince_hair.rough.npz` | 101,424 | 20846835cdce447ac0329122540a8bfd38c770eddfe7cb2287d49d0fb83afd45 |
 | `vince_hair.film.edge.npy` | 2,300 | baacd1cc90f69812a665d3b993f9b941cc222b20465cd08c63bd0912c665cccc |
 | `vince_hair.rough.edge.npy` | 1,208 | 351fddc5fa138fb5850dea58a103bc16c6d507761fc1b116da17fcde6c1dfe88 |
 | `vince_hair.rough.colour.jpg` | 15,730 | 168506e541266080eee52778af1ed147a56dbd60fa7fe6c8021c07490eda359c |

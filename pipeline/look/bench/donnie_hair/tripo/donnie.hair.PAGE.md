@@ -8,10 +8,10 @@ Made by: `sh tripo_hair_all.sh /tmp/tripo donnie /tmp/tripo/out/hair 20300 2500 
 
 | file | bytes | sha256 |
 |---|---|---|
-| `donnie_hair.film.glb` | 1,193,540 | 80860667e83898210b350fae00e26bc9831a7be72a9a3c86c6fbb3995d425966 |
-| `donnie_hair.rough.glb` | 67,352 | 990caae15786732310c557acbae703410b16122cf022965cb6bb40c1b178a42c |
-| `donnie_hair.film.npz` | 785,740 | e9e4bf51b117ed66fc8218223f983209fa369487dd03a96deeef41a835377d52 |
-| `donnie_hair.rough.npz` | 111,936 | 38900209349badc50aae57cac410c42c51506a51a26f2091e254bfab69c2164d |
+| `donnie_hair.film.glb` | 1,193,540 | 9effe3866000f531238010ebb70556d58186975977740209b9b6c56ec0c4c43b |
+| `donnie_hair.rough.glb` | 67,352 | f1b127424586995b183c9007d97800698da89fb9a251a18964f3b1bf603c0bb2 |
+| `donnie_hair.film.npz` | 785,740 | fe4f02c84e40120695386aec6ef59b95c1b74b2b4b4dc9aaf0c528304d040bbd |
+| `donnie_hair.rough.npz` | 111,936 | f268fed7d8f3818d25deda5e1528f566cca8f3f43012edffe4a9666445770cc6 |
 | `donnie_hair.film.edge.npy` | 6,116 | ba56196917e5a8af5c97868625e874f2b4ed94ba69bdeeaeeefb76df5960b159 |
 | `donnie_hair.rough.edge.npy` | 2,516 | 7d2bd17d0e9e71ee7b7ae7d3a4ff84117170c24186c36c8ac2d3d3e7bbd4c450 |
 | `donnie_hair.rough.colour.jpg` | 19,323 | e589897538f63ad81570c5a9a9c6da5f3c64ed48efc0073d78c22c4fcb08e81d |
