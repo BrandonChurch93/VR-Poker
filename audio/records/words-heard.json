@@ -30996,6 +30996,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 4:10 AM MT",
    "file": "out/work/sound/rest-cuts/C11.06.take1/C11.06.wav"
+  },
+  "cb50ccc51cec52e423082bde0f613dbdfe85dfdceb4bbbb97d91d7ef4d0c15f7:small.en": {
+   "text": "obliged.",
+   "words": [
+    {
+     "w": "obliged.",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.775
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:11 AM MT",
+   "file": "audio/voice/source/C2.10.take1.wav"
+  },
+  "70433eb1944d01c04a7729322573e4841d4d334780e4a9fbcabc570b0a980ccb:small.en": {
+   "text": "obliged.",
+   "words": [
+    {
+     "w": "obliged.",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.679
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:11 AM MT",
+   "file": "out/work/sound/rest-cuts/C2.10.take1/C2.10.wav"
   }
  },
  "rows": {
@@ -40777,6 +40805,44 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 4:10 AM MT"
+  },
+  "C2.10": {
+   "id": "C2.10",
+   "piece": "rest9",
+   "take": "C2.10.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Obliged.",
+   "cut": {
+    "file": "audio/voice/source/C2.10.take1.wav",
+    "start": 0.16,
+    "end": 1.1
+   },
+   "sha256": "70433eb1944d01c0",
+   "first": {
+    "model": "small.en",
+    "heard": "obliged.",
+    "pass": true,
+    "want": [
+     "obliged"
+    ],
+    "got": [
+     "obliged"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:11 AM MT"
   }
  }
 }
