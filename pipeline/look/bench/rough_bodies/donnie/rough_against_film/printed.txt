@@ -1,0 +1,18 @@
+rest (idle), seat: outline rough against film mean 1.429 px, 99th 25.406 px, greatest 39.051 px = 70.1 mm at the man
+    felt beside hand L (232 px): rough 77.74, film 80.48, differ 2.74; with nothing of his casting rough 106.18, film 106.87; in film's shadow (174 px): rough 68.17, film 71.05, rough with none 105.35
+    felt beside hand R: no felt seen
+rest (idle), x3: outline rough against film mean 2.797 px, 99th 46.634 px, greatest 50.596 px = 41.0 mm at the man
+    felt beside hand L (922 px): rough 83.37, film 87.31, differ 3.94; with nothing of his casting rough 105.01, film 106.25; in film's shadow (546 px): rough 68.02, film 72.48, rough with none 103.0
+    felt beside hand R: no felt seen
+cards (look at his cards), seat: outline rough against film mean 1.007 px, 99th 4.123 px, greatest 8.544 px = 15.34 mm at the man
+    felt beside hand L (8 px): rough 87.24, film 88.06, differ 0.82; with nothing of his casting rough 87.24, film 88.06; in film's shadow (0 px): none
+    felt beside hand R: no felt seen
+cards (look at his cards), x3: outline rough against film mean 1.241 px, 99th 5.0 px, greatest 8.544 px = 6.92 mm at the man
+    felt beside hand L (98 px): rough 84.27, film 85.91, differ 1.64; with nothing of his casting rough 84.27, film 85.91; in film's shadow (0 px): none
+    felt beside hand R: no felt seen
+action (sip), seat: outline rough against film mean 1.847 px, 99th 33.1 px, greatest 42.755 px = 76.75 mm at the man
+    felt beside hand L (220 px): rough 68.76, film 69.93, differ 1.17; with nothing of his casting rough 103.79, film 104.39; in film's shadow (219 px): rough 68.75, film 69.85, rough with none 103.85
+    felt beside hand R: no felt seen
+action (sip), x3: outline rough against film mean 2.943 px, 99th 43.821 px, greatest 70.0 px = 56.94 mm at the man
+    felt beside hand L (101 px): rough 75.31, film 80.46, differ 5.15; with nothing of his casting rough 99.55, film 101.56; in film's shadow (79 px): rough 72.9, film 77.94, rough with none 102.69
+    felt beside hand R: no felt seen
