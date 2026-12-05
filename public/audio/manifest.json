@@ -27975,6 +27975,49 @@
     ]
    }
   },
+  "G5.17": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G5.17",
+     "seconds": 1.27,
+     "loop": null,
+     "lufs": -21.3,
+     "peakDb": -4.5,
+     "index": 0,
+     "id": "G5.17",
+     "take": 1,
+     "source": "audio/voice/cuts/G5.17.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.15
+    },
+    "firstWordAfterSound": 0.131,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.161,
+      "end": 0.181
+     },
+     {
+      "w": "have",
+      "start": 0.282,
+      "end": 0.464
+     },
+     {
+      "w": "hair.",
+      "start": 0.585,
+      "end": 0.847
+     }
+    ]
+   }
+  },
   "H1.02": {
    "kind": "line",
    "pieces": [
@@ -31434,6 +31477,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Even\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G5.17",
+   "id": "G5.17",
+   "piece": "G5.17",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -97938,6 +97990,101 @@
       "timing": "public/audio/mp3/voice/G5.12.json"
      }
     }
+   },
+   {
+    "id": "G5.17",
+    "piece": "G5.17",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/G5.17.wav",
+    "gainDb": 0,
+    "seconds": 1.27,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.15
+     },
+     "firstWordAfterSound": 0.131,
+     "movedBy": {
+      "start": {
+       "w": "I",
+       "by": 0.051,
+       "timing": 0.11,
+       "tool": 0.161
+      },
+      "end": {
+       "w": "hair.",
+       "by": 0.143,
+       "timing": 0.99,
+       "tool": 0.847
+      }
+     },
+     "words": [
+      {
+       "w": "I",
+       "start": 0.161,
+       "end": 0.181
+      },
+      {
+       "w": "have",
+       "start": 0.282,
+       "end": 0.464
+      },
+      {
+       "w": "hair.",
+       "start": 0.585,
+       "end": 0.847
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G5.17.ogg",
+      "bytes": 10627,
+      "sha256": "d4b2ab0c6a7497a6",
+      "seconds": 1.27,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 60960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.270 s on disk against 1.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -21.3,
+      "timing": "public/audio/opus/voice/G5.17.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G5.17.mp3",
+      "bytes": 10580,
+      "sha256": "4a0b39fc281f8e70",
+      "seconds": 1.27,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 60960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.270 s on disk against 1.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.0 dB against -4.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.7,
+      "timing": "public/audio/mp3/voice/G5.17.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "H1.02",

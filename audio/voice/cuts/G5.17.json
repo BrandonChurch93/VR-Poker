@@ -1,0 +1,205 @@
+{
+ "id": "G5.17",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "G5.17",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G5.17.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, patient] I have hair.",
+ "scene": {
+  "file": "audio/voice/source/G5.17.take1.wav",
+  "start": 0.37,
+  "end": 1.64
+ },
+ "seconds": 1.27,
+ "words": {
+  "start": 0.11,
+  "end": 1.39
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.161
+  },
+  {
+   "c": "I",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": " ",
+   "start": 0.181,
+   "end": 0.282
+  },
+  {
+   "c": "h",
+   "start": 0.282,
+   "end": 0.363
+  },
+  {
+   "c": "a",
+   "start": 0.363,
+   "end": 0.403
+  },
+  {
+   "c": "v",
+   "start": 0.403,
+   "end": 0.443
+  },
+  {
+   "c": "e",
+   "start": 0.443,
+   "end": 0.464
+  },
+  {
+   "c": " ",
+   "start": 0.464,
+   "end": 0.585
+  },
+  {
+   "c": "h",
+   "start": 0.585,
+   "end": 0.726
+  },
+  {
+   "c": "a",
+   "start": 0.726,
+   "end": 0.746
+  },
+  {
+   "c": "i",
+   "start": 0.746,
+   "end": 0.806
+  },
+  {
+   "c": "r",
+   "start": 0.806,
+   "end": 0.847
+  },
+  {
+   "c": ".",
+   "start": 0.847,
+   "end": 0.847
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "w": "have",
+   "start": 0.282,
+   "end": 0.464
+  },
+  {
+   "w": "hair.",
+   "start": 0.585,
+   "end": 0.847
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "cf0c480aa6bc42c1",
+  "sound": {
+   "from": 0.03,
+   "to": 1.15
+  },
+  "firstWordAfterSound": 0.131,
+  "movedBy": {
+   "start": {
+    "w": "I",
+    "by": 0.051,
+    "timing": 0.11,
+    "tool": 0.161
+   },
+   "end": {
+    "w": "hair.",
+    "by": 0.143,
+    "timing": 0.99,
+    "tool": 0.847
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.07,
+   "end": 0.11
+  },
+  {
+   "c": "I",
+   "start": 0.11,
+   "end": 0.19
+  },
+  {
+   "c": " ",
+   "start": 0.19,
+   "end": 0.27
+  },
+  {
+   "c": "h",
+   "start": 0.27,
+   "end": 0.33
+  },
+  {
+   "c": "a",
+   "start": 0.33,
+   "end": 0.39
+  },
+  {
+   "c": "v",
+   "start": 0.39,
+   "end": 0.45
+  },
+  {
+   "c": "e",
+   "start": 0.45,
+   "end": 0.51
+  },
+  {
+   "c": " ",
+   "start": 0.51,
+   "end": 0.59
+  },
+  {
+   "c": "h",
+   "start": 0.59,
+   "end": 0.69
+  },
+  {
+   "c": "a",
+   "start": 0.69,
+   "end": 0.79
+  },
+  {
+   "c": "i",
+   "start": 0.79,
+   "end": 0.89
+  },
+  {
+   "c": "r",
+   "start": 0.89,
+   "end": 0.99
+  },
+  {
+   "c": ".",
+   "start": 0.99,
+   "end": 1.39
+  }
+ ]
+}
