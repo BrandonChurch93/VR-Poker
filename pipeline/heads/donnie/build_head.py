@@ -559,36 +559,45 @@ def under_jaw(P, polys, part, skin_i, uj):
     ax = np.array(uj["axis"], float)
     c_none = math.cos(math.radians(uj["behindNoneDeg"]))
 
-    def target(Q):
+    def target(Q, on=None):
         z = Q[:, 2]
         a = np.interp(z, lv[:, 0], lv[:, 1]); b = np.interp(z, lv[:, 0], lv[:, 2]); n = np.interp(z, lv[:, 0], lv[:, 3])
         v = Q[:, :2] - ax
         r = np.maximum(np.linalg.norm(v, axis=1), 1e-6)
         c = -v[:, 1] / r; s_ = np.abs(v[:, 0]) / r                      # c: 1 toward his front, 0 to the side
         rt = np.where(c > 0, (np.abs(np.maximum(c, 0) / a) ** n + (s_ / b) ** n) ** (-1 / n), b)
-        w = smooth01((uj["fromMm"] - z) / (uj["fromMm"] - uj["fullMm"])) * smooth01((z - uj["lowNoneMm"]) / (uj["lowFullMm"] - uj["lowNoneMm"]))
-        w = w * smooth01((c - c_none) / (0 - c_none))
+        top = smooth01((uj["fromMm"] - z) / (uj["fromMm"] - uj["fullMm"]))
+        if on is not None:
+            top = np.where(on, 1.0, top)             # a point already brought out stays on the outline wherever the spreading takes it
+        w = top * smooth01((z - uj["lowNoneMm"]) / (uj["lowFullMm"] - uj["lowNoneMm"])) * smooth01((c - c_none) / (0 - c_none))
         return v, r, w * rt
 
-    def out(Q):
-        v, r, t = target(Q[skin_i])
+    def out(Q, on=None):
+        v, r, t = target(Q[skin_i], on)
         m = r < t
         Q[skin_i[m], :2] = ax + v[m] / r[m, None] * t[m, None]
         return Q
     P0 = P.copy()
     P = out(P.copy())
     moved = np.linalg.norm(P - P0, axis=1)
-    fill = np.where(moved > 0.5)[0]
     E, _c = edges_of(polys)
     E = E[(part[E[:, 0]] == "skin") & (part[E[:, 1]] == "skin")]
+    took = moved > 0.5
+    for _ in range(uj["spreadRings"]):               # the skin next to what was brought out is spread with it, or it stays bunched along the join
+        grow = took.copy()
+        grow[E[:, 0]] |= took[E[:, 1]]; grow[E[:, 1]] |= took[E[:, 0]]
+        took = grow
+    took &= (P[:, 2] < uj["fromMm"]) & (P[:, 2] > uj["lowNoneMm"])          # the neck's open edge and the rows by it are not spread
+    fill = np.where(took)[0]
+    on = took[skin_i]
     deg = np.maximum(np.bincount(E.ravel(), minlength=len(P)).astype(float), 1.0)
     for _ in range(uj["relaxRounds"]):
         L_ = np.zeros_like(P)
         np.add.at(L_, E[:, 0], P[E[:, 1]]); np.add.at(L_, E[:, 1], P[E[:, 0]])
         P[fill] += uj["relaxEase"] * (L_[fill] / deg[fill, None] - P[fill])
-        P = out(P)
+        P = out(P, on)
     d = np.linalg.norm(P - P0, axis=1)[fill]
-    rec = dict(pointsBroughtOut=int(len(fill)), meanMm=round(float(d.mean()), 1) if len(fill) else 0.0, mostMm=round(float(d.max()), 1) if len(fill) else 0.0)
+    rec = dict(pointsBroughtOutOrSpread=int(len(fill)), meanMm=round(float(d.mean()), 1) if len(fill) else 0.0, mostMm=round(float(d.max()), 1) if len(fill) else 0.0)
     return P, rec
 
 

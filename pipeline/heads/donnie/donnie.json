@@ -887,13 +887,13 @@
    ],
    [
     -60,
-    124,
+    126,
     165,
     255
    ],
    [
     -68,
-    127,
+    128,
     150,
     254
    ],
@@ -1171,7 +1171,7 @@
    ],
    "radius": [
     28,
-    38
+    34.5
    ],
    "fromHalfWidthMm": 88,
    "rimMm": 2.5,
@@ -3029,51 +3029,63 @@
   }
  },
  "underJaw": {
-  "note": "clay under the jaw: the second chin and the under side of the jowls, running down into the neck. At each height [mm from the eye line, reach toward the front, half width, how blunt its front is (2 = an ellipse, more is blunter)] is an outline round `axis` (the neck's own, [to the side, to the back]) to which skin lying inside it is brought out; nothing above fromMm, all of it from fullMm down; nothing under lowNoneMm (the open edge of the neck keeps its ring); nothing further round the neck than behindNoneDeg from the front. Then the points brought out are spread evenly (relaxRounds, relaxEase). F3: 160 mm under the eye line the lit skin is 74 to 77.5 mm wide each side; P3: the line under the chin runs from 35 mm in front of the eyes' centres at 147 mm under to 8 mm behind them at 193 mm under",
+  "note": "clay under the jaw: the second chin and the under side of the jowls, running down into the neck. At each height [mm from the eye line, reach toward the front, half width, how blunt its front is (2 = an ellipse, more is blunter)] is an outline round `axis` (the neck's own, [to the side, to the back]) to which skin lying inside it is brought out; nothing above fromMm, all of it from fullMm down; nothing under lowNoneMm (the open edge of the neck keeps its ring); nothing further round the neck than behindNoneDeg from the front. Then the points brought out, and the skin within spreadRings points of them, are spread evenly over the outline (relaxRounds, relaxEase). F3: 160 mm under the eye line the lit skin is 74 to 77.5 mm wide each side; P3: the line under the chin runs from 35 mm in front of the eyes' centres at 147 mm under to 8 mm behind them at 193 mm under",
   "axis": [
    0,
    92
   ],
   "levels": [
    [
+    -130,
+    131,
+    88,
+    2.6
+   ],
+   [
     -140,
     131,
     86,
-    2.0
+    2.6
    ],
    [
     -150,
     130,
-    83,
-    2.0
-   ],
-   [
-    -160,
-    127.5,
-    80,
-    2.3
-   ],
-   [
-    -170,
-    123,
-    76,
+    82,
     2.6
    ],
    [
+    -156,
+    128.5,
+    79.5,
+    2.6
+   ],
+   [
+    -162,
+    127,
+    77,
+    2.6
+   ],
+   [
+    -170,
+    118,
+    74,
+    2.7
+   ],
+   [
     -180,
-    114,
-    71,
+    106,
+    70,
     2.8
    ],
    [
     -190,
-    101,
+    92,
     66.5,
     2.6
    ],
    [
     -200,
-    83,
+    78,
     63,
     2.2
    ],
@@ -3084,12 +3096,13 @@
     2.0
    ]
   ],
-  "fromMm": -143,
-  "fullMm": -155,
+  "fromMm": -131,
+  "fullMm": -140,
   "lowNoneMm": -208,
   "lowFullMm": -198,
   "behindNoneDeg": 115,
-  "relaxRounds": 40,
-  "relaxEase": 0.5
+  "relaxRounds": 300,
+  "relaxEase": 0.5,
+  "spreadRings": 3
  }
 }
