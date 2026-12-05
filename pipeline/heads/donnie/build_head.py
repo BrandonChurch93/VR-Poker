@@ -1328,10 +1328,13 @@ def tier_of(most):
     return "film" if most == D["tiers"]["film"]["hairPointsMost"] else "rough"
 
 
-def build_fringe(skin, nu, nv):
-    """the fringe: long thin locks of clay that come out from under the roll near the middle and fan out over the
-    forehead, each one lying over the next, each ending in a point (F3)."""
+def build_fringe(skin, nu, nv, hair=None):
+    """the fringe: locks of clay that start on the front of the roll, come down over its lower edge and fan out over
+    the forehead, each one lying over the next, each ending in a point (F3). Where the roll is behind a lock the
+    lock lies on the roll; below the roll's edge it comes back to the forehead no faster than fallPerMm."""
     fr = D["hair"]["fringe"]
+    over = fr.get("overRoll")
+    hb = BVHTree.FromPolygons([Vector(p) for p in hair[0]], [tuple(int(i) for i in f) for f in hair[1]]) if (hair is not None and over) else None
     V, F, UV = [], [], []
     for q, lock in enumerate(fr["locks"]):
         base = len(V)
@@ -1339,6 +1342,7 @@ def build_fringe(skin, nu, nv):
         ax = t - r; L = np.linalg.norm(ax); nrm = np.array([-ax[1], ax[0]]) / L
         ctrl = (r + t) / 2 + nrm * lock.get("bend", 0.0)
         W = lock["width"] / 2
+        depth = [0.0] * nv
         for i in range(nu):
             u = i / (nu - 1)
             c = (1 - u) ** 2 * r + 2 * u * (1 - u) * ctrl + u * u * t
@@ -1346,12 +1350,23 @@ def build_fringe(skin, nu, nv):
             nn = np.array([-tg[1], tg[0]])
             w = W * (1 - u ** fr["pointed"]) + 0.3
             lift = fr["liftRootMm"] * (1 - u) ** 1.5 + fr["liftTipMm"] + fr["layerMm"] * lock.get("layer", 0) * (1 - 0.6 * u)
+            if hb is not None:
+                lift = fr["liftTipMm"] + fr["layerMm"] * lock.get("layer", 0) * (1 - 0.6 * u)
             for j in range(nv):
                 v = -1 + 2 * j / (nv - 1)
                 qq = c + nn * v * w
                 hit, n, fi = skin.from_front(qq[0], qq[1])
                 if hit is None:
                     hit, n, fi, _ = skin.nearest((qq[0], -60.0, qq[1]))
+                if hb is not None:
+                    hh, _, _, _ = hb.ray_cast(Vector((qq[0], -400.0, qq[1])), Vector((0, 1, 0)))
+                    want = hit[1] - lift                                      # on the forehead
+                    if hh is not None and hh[1] - over["standMm"] < want:
+                        want = hh[1] - over["standMm"] - fr["layerMm"] * lock.get("layer", 0)       # on the roll
+                    if i > 0:
+                        want = min(want, depth[j] + over["fallPerMm"] * L / (nu - 1))
+                    depth[j] = want
+                    hit = np.array([hit[0], want + lift, hit[2]])
                 h = fr["thick"] * (1 - abs(v) ** 2.2) * (0.5 + 0.5 * (1 - u) ** 0.5) * (1 + fr["groove"] * math.cos(math.pi * fr["strands"] * v))
                 if j in (0, nv - 1):
                     h = -fr["thick"] * 0.35
@@ -1578,7 +1593,7 @@ def build(tier, out_dir, core, record):
     hv, hf, huv = build_hair(tp["hairGrid"][0], tp["hairGrid"][1], skin, tp["hairSkinMm"], tp["hairPointsMost"])
     made["hair"] = make_object("hair", hv, hf, np.tile(COL["hair"], (len(hv), 1)), mats["hair"], None, root)
     lay_uv(made["hair"], huv)
-    fv, ff, fuv = build_fringe(skin, tp["fringeGrid"][0], tp["fringeGrid"][1])
+    fv, ff, fuv = build_fringe(skin, tp["fringeGrid"][0], tp["fringeGrid"][1], hair=(hv, hf))
     made["fringe"] = make_object("fringe", fv, ff, np.tile(COL["hair"], (len(fv), 1)), mats["hair"], None, root)
     lay_uv(made["fringe"], fuv)
     ev, ef, ec = build_eye(tp["eyeSegments"], D["eye"]["ringsDeg"][tier])
