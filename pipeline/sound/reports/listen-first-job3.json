@@ -1,6 +1,6 @@
 {
-  "rows": 134,
-  "withFile": 254,
+  "rows": 138,
+  "withFile": 258,
   "list": [
     {
       "id": "A1.01",
@@ -322,6 +322,18 @@
       ]
     },
     {
+      "id": "A6.56",
+      "speaker": "Donnie",
+      "spoken": "I raise. That's right, me!",
+      "files": [
+        "public/audio/opus/voice/A6.56.ogg",
+        "public/audio/mp3/voice/A6.56.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
       "id": "A6.64",
       "speaker": "Sal",
       "spoken": "Fold.",
@@ -586,6 +598,30 @@
       ],
       "reasons": [
         "the first word starts late after the file's first sound (Decision B48): \"Full\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "A9.33",
+      "speaker": "Donnie",
+      "spoken": "Full house! I love this game, I love you guys!",
+      "files": [
+        "public/audio/opus/voice/A9.33.ogg",
+        "public/audio/mp3/voice/A9.33.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Full\" starts at 0.241 s, the file sounds from 0.02 s, 0.221 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "A9.34",
+      "speaker": "Sal",
+      "spoken": "Look at it, look at it! Somebody frame this.",
+      "files": [
+        "public/audio/opus/voice/A9.34.ogg",
+        "public/audio/mp3/voice/A9.34.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Look\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     },
     {
@@ -1640,6 +1676,18 @@
       "reasons": [
         "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 5.68 s long; 5 bursts of 0.77, 0.19, 0.82, 1.42, 1.14 s, gaps of 0.16, 0.19, 0.40, 0.17 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it",
         "a first take kept whole by its bursts (the lead's mails B612 (3) and B637 (2)): it missed the 0.3 s number of B591 and was measured again with no call by the four lines of B612 (2), which do not name it (MEASURED). Both hearings write only \"ha\" on it (STATED by a tool): no word of its bracket is heard. The tool writes no token for a snort or a cough: UNKNOWN whether it holds one"
+      ]
+    },
+    {
+      "id": "G4.23",
+      "speaker": "Vince",
+      "spoken": "Brisk.",
+      "files": [
+        "public/audio/opus/voice/G4.23.ogg",
+        "public/audio/mp3/voice/G4.23.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Brisk.\" starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     }
   ],

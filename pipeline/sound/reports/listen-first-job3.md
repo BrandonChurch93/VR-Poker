@@ -2,12 +2,12 @@
 
 For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node pipeline/sound/listenfirst.mjs --write`; no call. Nobody in the build can hear: each reason is a measured number (MEASURED) or a tool's words (STATED), never a judgement of how a line sounds.
 
-134 of the 254 rows of Job 3 that have a file in the game's list are named here.
+138 of the 258 rows of Job 3 that have a file in the game's list are named here.
 
 ## By reason
 
 - 15: a voice row heard with another word: `A1.01`, `A4.07`, `A5.08`, `A5.09`, `A6.05`, `A6.12`, `A6.18`, `A9.03`, `A9.22`, `A10.22a`, `A13.01`, `B5.04`, `D3.07`, `E1.06`, `E4.08`
-- 94: the first word starts late after the file's first sound: `A1.01`, `A3.16`, `A4.07`, `A4.09`, `A5.05`, `A5.09`, `A5.13`, `A5.15`, `A5.21`, `A5.26`, `A6.04`, `A6.07`, `A6.12`, `A6.23`, `A6.33`, `A6.45`, `A6.54`, `A6.64`, `A6.70`, `A6.76`, `A6.82`, `A7.05`, `A7.19`, `A8.10`, `A8.11`, `A9.01`, `A9.05`, `A9.11`, `A9.24`, `A9.26`, `A9.28`, `A9.30`, `A9.31`, `A10.08`, `A10.13`, `A10.20`, `A10.22`, `A10.22a`, `A10.27`, `A10.38`, `A10.39`, `A11.11`, `A12.04`, `A12.09`, `A13.04`, `A13.06`, `A13.08a`, `B1.03`, `B1.09`, `B1.10`, `B2.03`, `B2.04`, `B2.13`, `B3.07`, `B5.07`, `B6.01`, `B6.06`, `B6.08`, `B12.09`, `B12.10`, `B13.05`, `C2.10`, `C3.09`, `C7.02`, `C7.05`, `C11.01`, `C11.05`, `C11.06`, `C11.08`, `C11.14`, `D1.42`, `D1.46`, `D1.106`, `D1.107`, `D1.124`, `D1.125`, `D1.150`, `D2.110`, `D2.113`, `D3.07`, `D3.08`, `D3.27`, `D4.02`, `D5.01`, `D5.08`, `D5.08a`, `E1.03`, `E1.08`, `E1.10`, `E1.12`, `E2.02`, `E4.06`, `E4.09`, `E9.01`
+- 98: the first word starts late after the file's first sound: `A1.01`, `A3.16`, `A4.07`, `A4.09`, `A5.05`, `A5.09`, `A5.13`, `A5.15`, `A5.21`, `A5.26`, `A6.04`, `A6.07`, `A6.12`, `A6.23`, `A6.33`, `A6.45`, `A6.54`, `A6.56`, `A6.64`, `A6.70`, `A6.76`, `A6.82`, `A7.05`, `A7.19`, `A8.10`, `A8.11`, `A9.01`, `A9.05`, `A9.11`, `A9.24`, `A9.26`, `A9.28`, `A9.30`, `A9.31`, `A9.33`, `A9.34`, `A10.08`, `A10.13`, `A10.20`, `A10.22`, `A10.22a`, `A10.27`, `A10.38`, `A10.39`, `A11.11`, `A12.04`, `A12.09`, `A13.04`, `A13.06`, `A13.08a`, `B1.03`, `B1.09`, `B1.10`, `B2.03`, `B2.04`, `B2.13`, `B3.07`, `B5.07`, `B6.01`, `B6.06`, `B6.08`, `B12.09`, `B12.10`, `B13.05`, `C2.10`, `C3.09`, `C7.02`, `C7.05`, `C11.01`, `C11.05`, `C11.06`, `C11.08`, `C11.14`, `D1.42`, `D1.46`, `D1.106`, `D1.107`, `D1.124`, `D1.125`, `D1.150`, `D2.110`, `D2.113`, `D3.07`, `D3.08`, `D3.27`, `D4.02`, `D5.01`, `D5.08`, `D5.08a`, `E1.03`, `E1.08`, `E1.10`, `E1.12`, `E2.02`, `E4.06`, `E4.09`, `E9.01`, `G4.23`
 - 10: the words were placed by a second way, a hearing's word times: `A1.10`, `A2.07`, `A3.02`, `A7.11`, `A7.14`, `B1.06`, `B1.11`, `B11.05`, `B12.06`, `D1.105`
 - 6: the timing that ships did not pass the check: `A3.16`, `A9.11`, `A9.20`, `A13.06`, `B6.04`, `C11.06`
 - 18: a voice row held by its peak: `A6.01`, `A6.29`, `A7.07`, `A8.11`, `A9.03`, `A12.04`, `B3.01`, `B6.04`, `B6.06`, `B6.r01`, `D2.113`, `D3.14a`, `D5.01`, `E1.03`, `E1.05`, `E1.07`, `E1.21`, `E9.03`
@@ -81,6 +81,8 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
     - the first word starts late after the file's first sound (Decision B48): "Raise." starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `A6.54` Donnie, "Raise!" (`public/audio/opus/voice/A6.54.ogg`, `public/audio/mp3/voice/A6.54.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Raise!" starts at 0.29 s, the file sounds from 0.03 s, 0.26 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `A6.56` Donnie, "I raise. That's right, me!" (`public/audio/opus/voice/A6.56.ogg`, `public/audio/mp3/voice/A6.56.mp3`)
+    - the first word starts late after the file's first sound (Decision B48): "I" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `A6.64` Sal, "Fold." (`public/audio/opus/voice/A6.64.ogg`, `public/audio/mp3/voice/A6.64.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Fold." starts at 0.42 s, the file sounds from 0.03 s, 0.39 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `A6.70` Vince, "Fold." (`public/audio/opus/voice/A6.70.ogg`, `public/audio/mp3/voice/A6.70.mp3`)
@@ -128,6 +130,10 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
     - the first word starts late after the file's first sound (Decision B48): "Flush!" starts at 0.202 s, the file sounds from 0.03 s, 0.172 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `A9.31` Sal, "Full house, this is why I own the building." (`public/audio/opus/voice/A9.31.ogg`, `public/audio/mp3/voice/A9.31.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Full" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `A9.33` Donnie, "Full house! I love this game, I love you guys!" (`public/audio/opus/voice/A9.33.ogg`, `public/audio/mp3/voice/A9.33.mp3`)
+    - the first word starts late after the file's first sound (Decision B48): "Full" starts at 0.241 s, the file sounds from 0.02 s, 0.221 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `A9.34` Sal, "Look at it, look at it! Somebody frame this." (`public/audio/opus/voice/A9.34.ogg`, `public/audio/mp3/voice/A9.34.mp3`)
+    - the first word starts late after the file's first sound (Decision B48): "Look" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `A10.08` Donnie, "Yes!" (`public/audio/opus/voice/A10.08.ogg`, `public/audio/mp3/voice/A10.08.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Yes!" starts at 0.285 s, the file sounds from 0 s, 0.285 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `A10.13` Sal, "Look at that pile. That's a boat payment." (`public/audio/opus/voice/A10.13.ogg`, `public/audio/mp3/voice/A10.13.mp3`)
@@ -322,6 +328,8 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
 - `F1.35` Donnie, "" (`public/audio/opus/voice/F1.35.ogg`, `public/audio/mp3/voice/F1.35.mp3`)
     - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 5.68 s long; 5 bursts of 0.77, 0.19, 0.82, 1.42, 1.14 s, gaps of 0.16, 0.19, 0.40, 0.17 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
     - a first take kept whole by its bursts (the lead's mails B612 (3) and B637 (2)): it missed the 0.3 s number of B591 and was measured again with no call by the four lines of B612 (2), which do not name it (MEASURED). Both hearings write only "ha" on it (STATED by a tool): no word of its bracket is heard. The tool writes no token for a snort or a cough: UNKNOWN whether it holds one
+- `G4.23` Vince, "Brisk." (`public/audio/opus/voice/G4.23.ogg`, `public/audio/mp3/voice/G4.23.mp3`)
+    - the first word starts late after the file's first sound (Decision B48): "Brisk." starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 
 ## Named by the lead, not of Job 3
 

@@ -1,7 +1,7 @@
 {
  "note": "Made by pipeline/sound/partslist.mjs --write. No call.",
  "total": 783,
- "own": 459,
+ "own": 463,
  "groups": {
   "sound": {
    "rows": 132,
@@ -13,7 +13,7 @@
   },
   "voice": {
    "rows": 645,
-   "own": 324
+   "own": 328
   },
   "mix": {
    "rows": 1,
@@ -1705,6 +1705,13 @@
    ]
   },
   {
+   "part": "sound.voice.A6.56",
+   "files": [
+    "public/audio/opus/voice/A6.56.ogg",
+    "public/audio/mp3/voice/A6.56.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.A6.58",
    "files": [
     "public/audio/opus/voice/A6.58.ogg",
@@ -2010,6 +2017,20 @@
    "files": [
     "public/audio/opus/voice/A9.32.ogg",
     "public/audio/mp3/voice/A9.32.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A9.33",
+   "files": [
+    "public/audio/opus/voice/A9.33.ogg",
+    "public/audio/mp3/voice/A9.33.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A9.34",
+   "files": [
+    "public/audio/opus/voice/A9.34.ogg",
+    "public/audio/mp3/voice/A9.34.mp3"
    ]
   },
   {
@@ -3578,6 +3599,13 @@
    "files": [
     "public/audio/opus/voice/F1.35.ogg",
     "public/audio/mp3/voice/F1.35.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G4.23",
+   "files": [
+    "public/audio/opus/voice/G4.23.ogg",
+    "public/audio/mp3/voice/G4.23.mp3"
    ]
   }
  ]
