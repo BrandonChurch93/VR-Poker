@@ -57985,6 +57985,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:34 PM MT",
    "file": "out/work/sound/rest-cuts/B12.19.take1/B12.19.wav"
+  },
+  "486cbffbe9ec133d0822dc7f2c362e3717568d0a3a95dcadd8d770651fec4b64:small.en": {
+   "text": "You missed the glass.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.746
+    },
+    {
+     "w": "missed",
+     "start": 0.38,
+     "end": 0.58,
+     "p": 0.675
+    },
+    {
+     "w": "the",
+     "start": 0.58,
+     "end": 0.78,
+     "p": 0.996
+    },
+    {
+     "w": "glass.",
+     "start": 0.78,
+     "end": 1.12,
+     "p": 0.982
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:35 PM MT",
+   "file": "audio/voice/source/H1.11.take1.wav"
+  },
+  "6ef393b4f46517306ff34b69cffda8656c12ed5678058512fb346de3d986224d:small.en": {
+   "text": "You missed the glass.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.705
+    },
+    {
+     "w": "missed",
+     "start": 0.22,
+     "end": 0.4,
+     "p": 0.658
+    },
+    {
+     "w": "the",
+     "start": 0.4,
+     "end": 0.62,
+     "p": 0.996
+    },
+    {
+     "w": "glass.",
+     "start": 0.62,
+     "end": 0.96,
+     "p": 0.979
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:35 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.11.take1/H1.11.wav"
   }
  },
  "rows": {
@@ -81267,6 +81331,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:34 PM MT"
+  },
+  "H1.11": {
+   "id": "H1.11",
+   "piece": "rest9",
+   "take": "H1.11.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "You missed the glass.",
+   "cut": {
+    "file": "audio/voice/source/H1.11.take1.wav",
+    "start": 0.16,
+    "end": 1.6
+   },
+   "sha256": "6ef393b4f4651730",
+   "first": {
+    "model": "small.en",
+    "heard": "You missed the glass.",
+    "pass": true,
+    "want": [
+     "you",
+     "missed",
+     "the",
+     "glass"
+    ],
+    "got": [
+     "you",
+     "missed",
+     "the",
+     "glass"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:35 PM MT"
   }
  }
 }
