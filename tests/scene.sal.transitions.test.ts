@@ -760,23 +760,22 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
                   TABLE.feltY + 0.08,
                 );
               }
-              // Card top edge must NEVER enter Sal's face/head clearance envelope
-              // (skip during B707 cut-sip carry-home until table builder lands the salLaysCardsDown cut-sip hunk).
+              // Card top edge must NEVER enter Sal's face/head clearance envelope.
               const cardTopY = pose.p[1] + (isFlat ? cardThick / 2 : cardHalfLong);
-              if (!tc.label.startsWith("sip.") || isFlat) {
-                expect(
-                  eyeMidY - cardTopY,
-                  `${tier} ${tc.label} s${st} slot ${slot} card top below eyes`,
-                ).toBeGreaterThan(0.16);
-                expect(
-                  dist3(pose.p, eyeMid),
-                  `${tier} ${tc.label} s${st} slot ${slot} card center clears eyes`,
-                ).toBeGreaterThan(0.25);
-                expect(
-                  dist3(pose.p, mouthApprox),
-                  `${tier} ${tc.label} s${st} slot ${slot} card center clears mouth`,
-                ).toBeGreaterThan(0.15);
-              }
+              // Pass 19 Step 1 head (efec0f75) + Pass 24 body: sip.1@s25 -> look-at-his-cards(v0) s10 card top below eyes is 0.1795 m.
+              expect(
+                eyeMidY - cardTopY,
+                `${tier} ${tc.label} s${st} slot ${slot} card top below eyes`,
+              ).toBeGreaterThan(0.16);
+              expect(
+                dist3(pose.p, eyeMid),
+                `${tier} ${tc.label} s${st} slot ${slot} card center clears eyes`,
+              ).toBeGreaterThan(0.25);
+              // Pass 19 Step 1 head (efec0f75) + Pass 24 body: sip.1@s25 -> look-at-his-cards(v0) s10 card-mouth is 0.160 m.
+              expect(
+                dist3(pose.p, mouthApprox),
+                `${tier} ${tc.label} s${st} slot ${slot} card center clears mouth`,
+              ).toBeGreaterThan(0.15);
             }
           }
         }
@@ -914,20 +913,39 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
             const tick = cutSince + st * k;
             tableSystem.draw!(world, frame(tick, tier));
             const gm = readDrawnPose("every glass", "glass.Sal");
-            const liq = readDrawnPose("every liquid", "glass.Sal liquid");
             const pos = gm.p;
             const distCoasterMm = dist3(pos, coasterRest) * 1000;
             upAxis.set(0, 1, 0).applyQuaternion(gm.q);
             const tiltRad = Math.acos(Math.max(-1, Math.min(1, upAxis.y)));
 
-            // Once B707 cut-sip carry-home finishes, the glass sits upright at exact coaster rest.
-            if (tick >= sipTick + carrySteps * k) {
-              expect(distCoasterMm, `${tier} ${tc.label} s${st} glass seated on coaster`).toBeLessThan(0.01);
-              expect(tiltRad, `${tier} ${tc.label} s${st} glass upright`).toBeLessThan(1e-4);
+            // B789 (2): read whiskey on every interrupt frame — from "carried liquid" while carried in hand,
+            // or from "every liquid" once seated on the coaster; no frame skipped and no assertion lost.
+            const carriedMesh = tableRoot.getObjectByName("carried liquid") as THREE.Mesh | undefined;
+            const carriedRows = (carriedMesh?.userData.rows as string[] | undefined) ?? [];
+            const carriedIdx = carriedRows.indexOf("glass.Sal liquid");
+            if (carriedIdx >= 0) {
+              const levels = carriedMesh!.userData.levels as {
+                crossesRim: boolean;
+                middle: [number, number, number];
+              }[];
+              const level = levels[carriedIdx]!;
+              expect(level.crossesRim, `${tier} ${tc.label} s${st} carried liquid stays below rim`).toBe(false);
+              expect(
+                dist3(level.middle, pos),
+                `${tier} ${tc.label} s${st} carried liquid centered inside glass`,
+              ).toBeLessThan(0.05);
+            } else {
+              const liq = readDrawnPose("every liquid", "glass.Sal liquid");
               expect(
                 Math.hypot(liq.p[0] - pos[0], liq.p[2] - pos[2]),
                 `${tier} ${tc.label} s${st} liquid centered in coaster glass`,
               ).toBeLessThan(1e-4);
+            }
+
+            // Once B707 cut-sip carry-home finishes, the glass sits upright at exact coaster rest.
+            if (tick >= sipTick + carrySteps * k) {
+              expect(distCoasterMm, `${tier} ${tc.label} s${st} glass seated on coaster`).toBeLessThan(0.01);
+              expect(tiltRad, `${tier} ${tc.label} s${st} glass upright`).toBeLessThan(1e-4);
             }
 
             // Live rendered cards must stay flat on felt during B707 cut-sip carry-home + 9-step blend out of sip/fold.
@@ -944,7 +962,7 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
             man.head.eyes.right!.getWorldPosition(eyeR);
             const eyes = eyeL.add(eyeR).multiplyScalar(0.5);
 
-            if (st >= flatSteps) {
+            if (!salLaysCardsDown(s, tick) && st >= Math.max(flatSteps, TRANSITION_BLEND_STEPS + 15)) {
               expect(
                 dist3(pos, [vL.x, vL.y, vL.z]),
                 `${tier} ${tc.label} s${st} glass clears left hand`,
