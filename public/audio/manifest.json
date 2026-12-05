@@ -33251,6 +33251,84 @@
     ]
    }
   },
+  "H1.13": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/H1.13",
+     "seconds": 3.05,
+     "loop": null,
+     "lufs": -16.7,
+     "peakDb": -2.5,
+     "index": 0,
+     "id": "H1.13",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/H1.13.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.93
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "Hey,",
+      "start": 0.06,
+      "end": 0.281
+     },
+     {
+      "w": "hey,",
+      "start": 0.421,
+      "end": 0.562
+     },
+     {
+      "w": "hey!",
+      "start": 0.662,
+      "end": 0.923
+     },
+     {
+      "w": "Do",
+      "start": 1.324,
+      "end": 1.405
+     },
+     {
+      "w": "you",
+      "start": 1.445,
+      "end": 1.525
+     },
+     {
+      "w": "know",
+      "start": 1.585,
+      "end": 1.686
+     },
+     {
+      "w": "how",
+      "start": 1.746,
+      "end": 1.826
+     },
+     {
+      "w": "long",
+      "start": 1.946,
+      "end": 2.187
+     },
+     {
+      "w": "this",
+      "start": 2.247,
+      "end": 2.388
+     },
+     {
+      "w": "takes?",
+      "start": 2.468,
+      "end": 2.769
+     }
+    ]
+   }
+  },
   "H1.14": {
    "kind": "line",
    "pieces": [
@@ -113471,6 +113549,147 @@
       },
       "lufs": -20,
       "timing": "public/audio/mp3/voice/H1.11.json"
+     }
+    }
+   },
+   {
+    "id": "H1.13",
+    "piece": "H1.13",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/H1.13.wav",
+    "gainDb": -0.3,
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -2,
+      "mp3": -0.8
+     },
+     "turnedDownDb": 0.3,
+     "after": {
+      "opus": -2.5,
+      "mp3": -2.2
+     },
+     "steps": 1,
+     "held": true
+    },
+    "seconds": 3.05,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.93
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "hey!",
+       "by": 0.245,
+       "timing": 0.907,
+       "tool": 0.662
+      },
+      "end": {
+       "w": "hey!",
+       "by": 0.117,
+       "timing": 1.04,
+       "tool": 0.923
+      }
+     },
+     "words": [
+      {
+       "w": "Hey,",
+       "start": 0.06,
+       "end": 0.281
+      },
+      {
+       "w": "hey,",
+       "start": 0.421,
+       "end": 0.562
+      },
+      {
+       "w": "hey!",
+       "start": 0.662,
+       "end": 0.923
+      },
+      {
+       "w": "Do",
+       "start": 1.324,
+       "end": 1.405
+      },
+      {
+       "w": "you",
+       "start": 1.445,
+       "end": 1.525
+      },
+      {
+       "w": "know",
+       "start": 1.585,
+       "end": 1.686
+      },
+      {
+       "w": "how",
+       "start": 1.746,
+       "end": 1.826
+      },
+      {
+       "w": "long",
+       "start": 1.946,
+       "end": 2.187
+      },
+      {
+       "w": "this",
+       "start": 2.247,
+       "end": 2.388
+      },
+      {
+       "w": "takes?",
+       "start": 2.468,
+       "end": 2.769
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/H1.13.ogg",
+      "bytes": 27838,
+      "sha256": "d2be3702294fd43f",
+      "seconds": 3.05,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 146400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.050 s on disk against 3.050 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -16.7,
+      "timing": "public/audio/opus/voice/H1.13.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/H1.13.mp3",
+      "bytes": 24980,
+      "sha256": "013dea847aae84a5",
+      "seconds": 3.05,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 146400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.050 s on disk against 3.050 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17,
+      "timing": "public/audio/mp3/voice/H1.13.json"
      }
     }
    },
