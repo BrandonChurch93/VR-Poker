@@ -305,9 +305,10 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
               assertPbrMaterialBounds(m, `BuiltSal.raw(${tier}).${mesh.name}/${m.name}`);
             }
           });
-          // Ruling (c): Pass 24 body (43427b1f) + Pass 19 Step 1 head (efec0f75) have 19 meshes, 16 materials.
-          expect(rawMeshCount).toBe(19);
-          expect(rawMats.size).toBe(16);
+          // Film: 10 body + 9 head = 19 meshes, 16 materials.
+          // Rough (B373): 2 merged body skinned meshes (sal_jacket + sal_body) + 9 head = 11 meshes, 9 materials.
+          expect(rawMeshCount).toBe(tier === "rough" ? 11 : 19);
+          expect(rawMats.size).toBe(tier === "rough" ? 9 : 16);
 
           // 2. Apply wearWorld and re-audit every material
           const wear = wearWorld(man.root, tier);
@@ -330,7 +331,7 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
               assertPbrMaterialBounds(m, `BuiltSal.worn(${tier}).${mesh.name}/${m.name}`);
             }
           });
-          expect(wornMats.size).toBe(16);
+          expect(wornMats.size).toBe(tier === "rough" ? 9 : 16);
 
           // 3. Stand-in buildMan()
           const standInRoot = new THREE.Group();
@@ -414,8 +415,8 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
               }
             }
           });
-          // Ruling (c): Pass 24 body (43427b1f) carries wool on 2 meshes sharing world.layer.wool.<px>
-          expect(checkedUniformData).toBeGreaterThanOrEqual(2);
+          // Film carries wool on 2 meshes (jacket + trousers); rough (B373) merges jacket+trousers into 1 skinned wool mesh.
+          expect(checkedUniformData).toBeGreaterThanOrEqual(tier === "rough" ? 1 : 2);
 
           // Stand-in buildMan() procedural world layers
           const standInRoot = new THREE.Group();
@@ -520,10 +521,11 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
           seatSal(man, config);
           const world = emptyWorld(config, 2);
 
-          // 1. At rest (Ruling (c) + B356: 18 non-ember meshes + 1 ember mesh carrying file base emissiveStrength 2.4)
+          // 1. At rest (film: 18 non-ember meshes; rough B373: 10 non-ember meshes + 1 ember mesh carrying file base emissiveStrength 2.4)
+          const expectedNonEmissive = tier === "rough" ? 10 : 18;
           man.drawAt(world, 0, { play: { name: HOME_PERFORMANCE, step: 0 } });
           const restAudit = assertNonEmissiveDiscipline(man, `BuiltSal.rest(${tier})`);
-          expect(restAudit.nonEmissiveMeshes).toBe(18);
+          expect(restAudit.nonEmissiveMeshes).toBe(expectedNonEmissive);
           const ember = restAudit.emberMats[0]!;
           const restEmissiveHex = ember.emissive.getHex();
           const restIntensity = ember.emissiveIntensity;
@@ -533,7 +535,7 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
           // 2. At peak puff draw (sal.action.idle-at-the-table.1 step 12 -> builtPuffAt = 1)
           man.drawAt(world, 60, { play: { name: "sal.action.idle-at-the-table.1", step: 12 } });
           const puffAudit = assertNonEmissiveDiscipline(man, `BuiltSal.puff(${tier})`);
-          expect(puffAudit.nonEmissiveMeshes).toBe(18);
+          expect(puffAudit.nonEmissiveMeshes).toBe(expectedNonEmissive);
           expect(ember.emissiveIntensity).toBeGreaterThan(restIntensity + 5.0);
           expect(Number.isFinite(ember.emissiveIntensity)).toBe(true);
 
@@ -677,9 +679,21 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
         expect(standInRoughStats.triangles).toBeLessThanOrEqual(standInFilmStats.triangles);
         expect(standInRoughStats.drawCalls).toBeLessThanOrEqual(standInFilmStats.drawCalls);
 
-        // 4. Structural parity between film and rough BuiltSal
-        expect(roughWorn.meshNames).toEqual(filmWorn.meshNames);
-        expect(roughWorn.plainMaterialNames).toEqual(filmWorn.plainMaterialNames);
+        // 4. B373 rough-body share & structural parity between film and rough BuiltSal
+        let roughBodyMeshes = 0;
+        let roughBodyTris = 0;
+        roughMan.root.traverse((o) => {
+          const m = o as THREE.SkinnedMesh;
+          if (!m.isSkinnedMesh) return;
+          roughBodyMeshes++;
+          const g = m.geometry;
+          roughBodyTris += g.index ? g.index.count / 3 : (g.getAttribute("position")?.count ?? 0) / 3;
+        });
+        expect(roughBodyMeshes, "B373 rough body skinned meshes <= 2").toBeLessThanOrEqual(2);
+        expect(roughBodyTris, "B373 rough body triangles <= 10,000").toBeLessThanOrEqual(10_000);
+        // Every rough mesh name and material exists in film; skeleton and animation clips match identically.
+        for (const name of roughWorn.meshNames) expect(filmWorn.meshNames).toContain(name);
+        for (const mat of roughWorn.plainMaterialNames) expect(filmWorn.plainMaterialNames).toContain(mat);
         expect(roughMan.bones.length).toBe(filmMan.bones.length);
         expect([...roughMan.names].sort()).toEqual([...filmMan.names].sort());
 

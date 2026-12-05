@@ -218,7 +218,7 @@ describe("Call 261: 360-Degree VR Skinned-Mesh Frustum-Culling & NaN/Infinity In
           }
         });
 
-        expect(skinnedCount, `${tier} skinned mesh count`).toBeGreaterThanOrEqual(10);
+        expect(skinnedCount, `${tier} skinned mesh count`).toBeGreaterThanOrEqual(tier === "rough" ? 2 : 10);
         expect(morphCount, `${tier} morph-target head mesh count`).toBeGreaterThanOrEqual(1);
         // Ruling (c): Pass 19 Step 1 head (efec0f75) has 8 rigid eye+cigar mesh primitives.
         expect(rigidCount, `${tier} rigid eye+cigar mesh count`).toBeGreaterThanOrEqual(8);

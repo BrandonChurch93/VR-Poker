@@ -37,12 +37,13 @@ export const loadBuiltSal = async (o: LoadOptions): Promise<BuiltSal> => {
   man.root.userData.set = headSetOf(o.tier);
   // He wears the look's materials (wear.ts): the body's suit and skin are changed for the world's wool and clay by name.
   man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);
-  // Every mesh throws and takes shadow as the
-  // stand-in's shapes do. A skinned mesh is never culled by its rest box: the bones move it out of it.
+  // Every mesh throws and takes shadow on film/preview. On rough tier (B373), only the cloth shell (`sal_jacket`)
+  // throws shadow so Sal's rough body costs 1 draw in the shadow pass (2 in the main pass, <= 10,000 triangles).
+  // A skinned mesh is never culled by its rest box: the bones move it out of it.
   man.root.traverse((x) => {
     const mesh = x as THREE.Mesh;
     if (!mesh.isMesh) return;
-    mesh.castShadow = true;
+    mesh.castShadow = o.tier === "rough" && (mesh as THREE.SkinnedMesh).isSkinnedMesh ? mesh.name !== "sal_body" : true;
     mesh.receiveShadow = true;
     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
   });
