@@ -17,7 +17,8 @@ owners' follow whole below.
 | `ea48a5a4` | The player: `player.stats()` takes a reading of the guard's count when it is asked for (`src/sound/player.ts`), with its own test in `tests/livesound.player.test.ts` |
 | `12bfaaaa` | The tool: `renderTake` (`src/sound/testing/offline.ts`) reads the count through the render's last second; the worst case of `tests/livesound.browser.test.ts` is one function that prints its case; a test that names D1.r01; `README.md` |
 | `f1aa8aef` | Two more tests: the list's second and third line by peak over loudness as the held line |
-| Tip (`git log -1 origin/agent/sound-guardcount`) | This `HAND-OVER.md` |
+| `c83b4d3f` | This `HAND-OVER.md`, first writing |
+| Tip (`git log -1 origin/agent/sound-guardcount`) | A fault of my own mended (a comment of `player.ts` back to one line, see below), and this `HAND-OVER.md` |
 
 ## The fault (STATED by the sound files' owner, 12:34 AM MT Dec 5; then MEASURED by me)
 
@@ -100,7 +101,26 @@ The true peak WITH the guard stands a hair over `mix.truePeakMaxDb` (-1.0 dB) in
 -0.1 dB, which the tests hold. No plain sample is over -1.0 dB behind the guard in the six takes.
 By the README this is the known kind (review.hand with the page's guard: -0.87 dB, STATED there).
 
+## A fault of my own (found 1:17 AM MT, told to the lead at once)
+
+`ea48a5a4` made a comment in `src/sound/player.ts` five lines longer. `PLAYED.md` names
+`src/sound/player.ts:145` for `bed.radio_static`; the line moved to 150, and
+`tests/livesound.played.test.ts` ("B206, the plan ...") failed: 15 of 16 on `c83b4d3f`, 16 of 16 on
+`origin/main` (MEASURED). The mend is in the tip: the comment is one line, line 145 stands where
+main has it, `PLAYED.md` is not touched. MEASURED after it: `tests/livesound.played.test.ts` 16 of
+16, `tests/livesound.player.test.ts` 43 of 43. For the next owner: a line added above line 145 of
+`player.ts` (or above any line `PLAYED.md` names) needs `npm run sound:played` or it fails that test.
+
 ## What I did not do
+
+- The whole `npm test` was run on `c83b4d3f`, not on the tip: the tip differs from it by that one
+  comment and by this file. On the tip only the sound's own test files were run again. The numbers
+  are in my message to the lead.
+- THE NIGHT THROUGH `nightguard.mjs`, BEFORE AND AFTER THESE COMMITS (asked by the lead at 12:58 AM
+  MT): NOT RUN, no minutes were left. OPEN, WITH NO OWNER; the lead has it on the list. What to
+  run: `npm run sound:nightguard -- --seeds 2 --page` on `7c1be21a` and on this tip, and set the
+  line "The count (M37, read before the limiter)" of the two beside each other. What may move is
+  that count alone, by what sounds over `mix.truePeakMaxDb` in the night's last second: UNKNOWN.
 
 - `nightguard.mjs`, `takepeak.mjs` and `peakplaces.mjs` print the player's count. Through
   `renderTake` they now read a take's last second too. No night and no take was run again. Whether
@@ -113,8 +133,6 @@ By the README this is the known kind (review.hand with the page's guard: -0.87 d
   one and under it in the other. Not met in any case tried. Not mended.
 - Tick 177 was found by the search of Dec 2 over the C6.21 of that day. No new search was made for
   any other held line.
-- The whole `npm test` on this tip: its numbers are in my message to the lead; they cannot stand in
-  the file the run is made on.
 - Nothing outside `src/sound/` and `tests/livesound*.ts` is changed.
 
 ---

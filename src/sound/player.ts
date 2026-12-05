@@ -95,12 +95,7 @@ export interface PlayerStats {
   guardHolds: number;
   guardHeldSeconds: number;
   guardDeepestDb: number;
-  /**
-   * Sound the count did not see, in seconds: the frames between two readings that neither reached,
-   * because more than TUNING.guardWatchFrames came between them. A reading is taken at every drawn
-   * frame while the player runs, and once more when these stats are asked for, so the numbers speak
-   * for every frame up to that moment. While the player does not run nothing is read.
-   */
+  /** Sound the count did not see, in seconds: the frames between two readings that neither reached, because more than TUNING.guardWatchFrames came between them. A reading is taken at every drawn frame while the player runs and once more when these stats are asked for (see `guardStats`), so the numbers speak for every frame up to that moment. While the player does not run nothing is read. */
   guardUnseenSeconds: number;
   /** false: this context cannot be watched, or the player was made without the guard. The four numbers above are then 0 and mean nothing. */
   guardWatched: boolean;
