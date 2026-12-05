@@ -19,6 +19,9 @@
 // times, its rows as they stand are put again 50 times with one row a hair higher on every other time
 // (`userData.rebuildBench`, 50 rebuilds in one reading of the clock), and 1,000 times with every row moved (4
 // rebuilds in one reading); the time of one rebuild is the reading over the count.
+// B863 (item 3): the timers and `userData.rebuildBench` are out of oneshape.ts. Where a one shape has none, the
+// time inside the writing and the bulk part are not read (null, and no bulk line); the bytes, the calls and the
+// time inside the calls are read as before, and the calls are also counted by name (`bufferSubData` apart).
 // What this does not say: the card's own time to take the bytes (the calls return before the card has them), and
 // anything about the headset.
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -49,7 +52,7 @@ try {
     // The clock's step.
     let step = Infinity; { let p = performance.now(); for (let i = 0; i < 20000; i++) { const n = performance.now(); if (n > p) { step = Math.min(step, n - p); p = n; } } }
     // The card's buffers: bytes and time in the calls.
-    const gl = { bytes: 0, ms: 0, calls: 0 };
+    const gl = { bytes: 0, ms: 0, calls: 0, subCalls: 0, subBytes: 0 };
     let ctx = null;
     for (const name of ["bufferData", "bufferSubData"]) {
       const was = WebGL2RenderingContext.prototype[name];
@@ -59,7 +62,9 @@ try {
         const t0 = performance.now();
         const r = was.apply(this, given);
         gl.ms += performance.now() - t0; gl.calls++;
-        gl.bytes += typeof data === "number" ? data : data && data.byteLength !== undefined ? (given.length > (name === "bufferData" ? 4 : 4) ? given[given.length - 1] * (data.BYTES_PER_ELEMENT ?? 1) : data.byteLength) : 0;
+        const n = typeof data === "number" ? data : data && data.byteLength !== undefined ? (given.length > (name === "bufferData" ? 4 : 4) ? given[given.length - 1] * (data.BYTES_PER_ELEMENT ?? 1) : data.byteLength) : 0;
+        gl.bytes += n;
+        if (name === "bufferSubData") { gl.subCalls++; gl.subBytes += n; }
         return r;
       };
     }
@@ -71,25 +76,25 @@ try {
     while (scene.parent) scene = scene.parent;
     const table = scene.getObjectByName("the game").children.find((c) => c.name === "table");
     const ones = table.children.filter((c) => c.isMesh && !c.isInstancedMesh && c.name.startsWith("every thing on ") && c.userData.sent);
-    const read = () => ones.map((m) => ({ frames: m.userData.sent.frames, corners: m.userData.sent.corners, n: m.userData.sent.ms.length }));
+    const read = () => ones.map((m) => ({ frames: m.userData.sent.frames, corners: m.userData.sent.corners, n: m.userData.sent.ms ? m.userData.sent.ms.length : 0 }));
     const run = (pick, count, label) => {
       const rows = [];
       v.still("room.v1", pick(1)); v.still("room.v1", pick(0));
       for (let i = 0; i < count; i++) {
-        for (const m of ones) m.userData.sent.ms.length = 0;
-        const s0 = read(); gl.bytes = 0; gl.ms = 0; gl.calls = 0;
+        for (const m of ones) if (m.userData.sent.ms) m.userData.sent.ms.length = 0;
+        const s0 = read(); gl.bytes = 0; gl.ms = 0; gl.calls = 0; gl.subCalls = 0; gl.subBytes = 0;
         const t0 = performance.now();
         v.still("room.v1", pick(i + 1));
         const whole = performance.now() - t0;
         const s1 = read();
         if ((i + 1) % 100 === 0) console.log(`bench: ${label}, ${i + 1} of ${count} drawings`);
-        rows.push({ whole, glBytes: gl.bytes, glMs: gl.ms, glCalls: gl.calls, sentFrames: s1.reduce((n, s, k) => n + s.frames - s0[k].frames, 0), sentCorners: s1.reduce((n, s, k) => n + s.corners - s0[k].corners, 0), rebuildMs: ones.reduce((n, m) => n + m.userData.sent.ms.reduce((x, y) => x + y, 0), 0) });
+        rows.push({ whole, glBytes: gl.bytes, glMs: gl.ms, glCalls: gl.calls, glSubCalls: gl.subCalls, glSubBytes: gl.subBytes, sentFrames: s1.reduce((n, s, k) => n + s.frames - s0[k].frames, 0), sentCorners: s1.reduce((n, s, k) => n + s.corners - s0[k].corners, 0), rebuildMs: ones.some((m) => m.userData.sent.ms) ? ones.reduce((n, m) => n + (m.userData.sent.ms ?? []).reduce((x, y) => x + y, 0), 0) : null });
       }
       return rows;
     };
     const changing = run((i) => (i % 2 === 0 ? 0 : b), frames, "rows changing");
     const still = run(() => b, stillFrames, "no row changing");
-    const bulk = ones.map((m) => {
+    const bulk = ones.filter((m) => typeof m.userData.rebuildBench === "function").map((m) => {
       const one = [], all = [];
       for (let i = 0; i < 1000; i++) one.push(m.userData.rebuildBench(false, 25) / 50);
       for (let i = 0; i < 1000; i++) all.push(m.userData.rebuildBench(true, 2) / 4);
@@ -103,7 +108,7 @@ try {
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, JSON.stringify(full) + "\n");
   const stat = (xs) => { const s = [...xs].sort((x, y) => x - y); return { median: s[Math.floor(s.length / 2)], worst: s[s.length - 1], mean: s.reduce((x, y) => x + y, 0) / s.length }; };
-  const line = (name, rows) => { const w = stat(rows.map((r) => r.whole)), g = stat(rows.map((r) => r.glMs)), by = stat(rows.map((r) => r.glBytes)), rb = stat(rows.map((r) => r.rebuildMs)), c = stat(rows.map((r) => r.sentCorners)); return `${name} (${rows.length} drawings): buffers ${Math.round(by.median)} bytes median, ${Math.round(by.worst)} worst, in ${stat(rows.map((r) => r.glCalls)).median} calls; time in those calls ${g.median.toFixed(3)} ms median, ${g.mean.toFixed(4)} mean, ${g.worst.toFixed(3)} worst; one shapes wrote ${c.median} corners median, ${c.worst} worst, in ${rb.median.toFixed(3)} ms median, ${rb.mean.toFixed(4)} mean, ${rb.worst.toFixed(3)} worst; whole drawing ${w.median.toFixed(1)} ms median, ${w.worst.toFixed(1)} worst`; };
+  const line = (name, rows) => { const w = stat(rows.map((r) => r.whole)), g = stat(rows.map((r) => r.glMs)), by = stat(rows.map((r) => r.glBytes)), rb = stat(rows.map((r) => r.rebuildMs)), c = stat(rows.map((r) => r.sentCorners)); return `${name} (${rows.length} drawings): buffers ${Math.round(by.median)} bytes median, ${Math.round(by.worst)} worst, in ${stat(rows.map((r) => r.glCalls)).median} calls (${stat(rows.map((r) => r.glCalls)).worst} worst; of them bufferSubData ${stat(rows.map((r) => r.glSubCalls ?? 0)).median} calls, ${Math.round(stat(rows.map((r) => r.glSubBytes ?? 0)).median)} bytes); time in those calls ${g.median.toFixed(3)} ms median, ${g.mean.toFixed(4)} mean, ${g.worst.toFixed(3)} worst; one shapes wrote ${c.median} corners median, ${c.worst} worst${rows.some((r) => r.rebuildMs === null) ? " (the writing is not timed: no timer in oneshape.ts)" : `, in ${rb.median.toFixed(3)} ms median, ${rb.mean.toFixed(4)} mean, ${rb.worst.toFixed(3)} worst`}; whole drawing ${w.median.toFixed(1)} ms median, ${w.worst.toFixed(1)} worst`; };
   console.log(`${full.commit}, trial ${full.trialAsked ? "on" : "off"}, preset ${preset}: frames 0 and ${out.frameB} (${out.stacksElsewhere} stacks elsewhere), clock step ${out.clockStepMs} ms, card ${out.card?.renderer} (SUBPIXEL_BITS ${out.card?.subpixelBits}), one shapes: ${out.ones.join(", ") || "none"}`);
   console.log("  " + line("rows changing", out.changing));
   console.log("  " + line("no row changing", out.still));

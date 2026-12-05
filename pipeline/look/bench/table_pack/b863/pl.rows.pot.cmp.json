@@ -1,0 +1,1455 @@
+{
+ "off": {
+  "commit": "377fe5fecb161296eeae3fe59afb7bb5586dc20c+changes",
+  "trialAsked": false
+ },
+ "on": {
+  "commit": "377fe5fecb161296eeae3fe59afb7bb5586dc20c+changes",
+  "trialAsked": true
+ },
+ "preset": "hand.pot",
+ "frames": [
+  {
+   "frame": 0,
+   "rowsOff": 138,
+   "rowsOn": 143,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 1,
+      "corners": 6420
+     }
+    }
+   ]
+  },
+  {
+   "frame": 6,
+   "rowsOff": 138,
+   "rowsOn": 143,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 2,
+      "corners": 6800
+     }
+    }
+   ]
+  },
+  {
+   "frame": 12,
+   "rowsOff": 138,
+   "rowsOn": 143,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 3,
+      "corners": 7560
+     }
+    }
+   ]
+  },
+  {
+   "frame": 18,
+   "rowsOff": 138,
+   "rowsOn": 143,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 4,
+      "corners": 8700
+     }
+    }
+   ]
+  },
+  {
+   "frame": 24,
+   "rowsOff": 138,
+   "rowsOn": 143,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 5,
+      "corners": 9650
+     }
+    }
+   ]
+  },
+  {
+   "frame": 30,
+   "rowsOff": 138,
+   "rowsOn": 143,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 6,
+      "corners": 10220
+     }
+    }
+   ]
+  },
+  {
+   "frame": 36,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 42,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 48,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 54,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 60,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 66,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 72,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 78,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 84,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 90,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 96,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 102,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 108,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 114,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 120,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 126,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 132,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 138,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 144,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 150,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 156,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 162,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 168,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  },
+  {
+   "frame": 174,
+   "rowsOff": 139,
+   "rowsOn": 144,
+   "onlyOff": [],
+   "onlyOn": [
+    "Scene/tablecast",
+    "Scene/tableflat",
+    "ashtray/tablethingashtray_2",
+    "beer_case/tablethingbeer-case_1",
+    "beer_case/tablethingbeer-case_2"
+   ],
+   "placesThatDiffer": 0,
+   "onOneShape": 75,
+   "oneShapeRowsNotAtTheWorldsPlace": 0,
+   "greatestOfThoseM": 0.0,
+   "oneShapeRowsSetCornerForCorner": 74,
+   "corners": 13741,
+   "rowsWithAnotherCornerCount": 0,
+   "greatestCornerDifferenceM": 1.0000000005838672e-07,
+   "shapes": [
+    {
+     "name": "every thing on table.sheet.solid",
+     "instanced": false,
+     "visible": true,
+     "rows": 11,
+     "corners": 7614,
+     "triangles": 7618,
+     "sent": {
+      "frames": 1,
+      "corners": 7614
+     }
+    },
+    {
+     "name": "every thing on table.sheet.sharp",
+     "instanced": false,
+     "visible": true,
+     "rows": 64,
+     "corners": 6420,
+     "triangles": 4480,
+     "sent": {
+      "frames": 7,
+      "corners": 10410
+     }
+    }
+   ]
+  }
+ ],
+ "kindsOnOneShapeRowsSummedOverFrames": {
+  "ashtray": 30,
+  "die": 60,
+  "cigar_box": 30,
+  "cigar_cutter": 30,
+  "matchbook": 30,
+  "peanut_bowl": 30,
+  "bottle_opener": 30,
+  "cap": 90,
+  "stack": 1800,
+  "roll": 120
+ },
+ "rowsThatChangedPlaceBetweenDrawnFramesByKind": {
+  "glass": 6,
+  "stack": 42,
+  "card": 82
+ },
+ "rowsHeldByAHandSummedOverFramesByKind": {},
+ "rowsInTheAirSummedOverFramesByKind": {
+  "stack": 30,
+  "card": 54
+ },
+ "shapesTheyAreDrawnInWithTheTrialOn": {
+  "in the air stack": [
+   "every thing on table.sheet.sharp"
+  ],
+  "in the air card": [
+   "every card"
+  ]
+ },
+ "greatestDistanceOfAOneShapeRowFromTheWorldsPlaceM": 0.0,
+ "greatestCornerDifferenceM": 1.0000000005838672e-07
+}

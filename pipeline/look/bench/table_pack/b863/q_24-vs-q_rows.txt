@@ -1,0 +1,2 @@
+{"before": "out/work/table_pack/q_24.seat.png", "after": "out/work/table_pack/q_rows.seat.png", "crop": null, "width": 1280, "height": 720, "pixels": 921600, "differ": 0, "largestStep": 0, "meanStep": 0.0, "over1": 0, "over2": 0, "over4": 0, "over8": 0, "over16": 0, "over32": 0}
+{"before": "out/work/table_pack/q_24.3x.png", "after": "out/work/table_pack/q_rows.3x.png", "crop": null, "width": 3840, "height": 2160, "pixels": 8294400, "differ": 0, "largestStep": 0, "meanStep": 0.0, "over1": 0, "over2": 0, "over4": 0, "over8": 0, "over16": 0, "over32": 0}

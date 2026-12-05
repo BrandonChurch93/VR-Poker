@@ -21,13 +21,19 @@
 // ticks a kind. The rows of a script are not eased: the hand jumps. Sixty frames spread over the ticks the script
 // uses are drawn unless --frames says others. Whether each thing was in fact held is in the output
 // (`things[].heldBy`), and oneshape_places.py counts it.
+// --pictures <folder> (B863, item 3: only the changed rows are sent to the card). The places above are read from
+// the page's own arrays and say nothing of what the card holds; the picture does. With this flag each frame's
+// picture from the seat (1280x720), drawn in the order the frames are given, is written to the folder as
+// <number in the order>.f<frame>.png and its sha256 is put in the record (`pictures`). Two runs of one order with
+// two versions of oneshape.ts (the whole geometry sent, only the rows sent) are then compared picture by picture.
 import { writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 const root = process.cwd();
 const lib = (f) => import(pathToFileURL(resolve(root, "tools/lib", f)).href);
-const { args, openPage } = await lib("page.mjs");
+const { args, openPage, pngOf } = await lib("page.mjs");
 const { config } = await lib("paths.mjs");
 const a = args();
 const cfg = config();
@@ -35,10 +41,11 @@ const outFile = resolve(a.flag("out", "out/work/table_pack/places.json"));
 const preset = a.flag("preset", "hand.before-draw");
 const asked = a.flag("frames", "");
 const carry = a.flag("carry", "");
+const pictures = a.flag("pictures", "");
 const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
 const { page, close } = await openPage({ width: 1280, height: 720, tier: "rough", seed: cfg.seed, query: { preset } });
 try {
-  const out = await page.evaluate(async ({ seed, preset, asked, carry }) => {
+  const out = await page.evaluate(async ({ seed, preset, asked, carry, pictures }) => {
     const v = window.vrPoker;
     let t = await v.makeTake({ preset, seed });
     await v.loadTake(t.text);
@@ -70,8 +77,10 @@ try {
     const table = scene.getObjectByName("the game").children.find((c) => c.name === "table");
     const mul = (m, p) => [m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]];
     const result = [];
+    window.__pictures = [];
     for (const f of frames) {
-      v.still("room.v1", f);
+      const png = v.still("room.v1", f);
+      if (pictures) window.__pictures.push(png);
       const list = v.state().things.list.filter((x) => x && typeof x === "object").map((x) => ({ id: x.id, kind: x.kind, where: x.where, heldBy: x.heldBy ?? null, p: [...x.p], q: [...x.q] }));
       const kindOf = new Map(list.map((x) => [x.id, x.kind]));
       const every = table.children.filter((c) => c.isMesh && c.name.startsWith("every "));
@@ -117,7 +126,17 @@ try {
       result.push({ frame: f, things: list, rows, shapes });
     }
     return { frames, lastFrame: last - 1, carried, ticks: t.ticks, result };
-  }, { seed: cfg.seed, preset, asked, carry });
+  }, { seed: cfg.seed, preset, asked, carry, pictures });
+  if (pictures) {
+    mkdirSync(resolve(pictures), { recursive: true });
+    out.pictures = [];
+    for (let i = 0; i < out.frames.length; i++) {
+      const png = pngOf(await page.evaluate((k) => window.__pictures[k], i));
+      const name = `${String(i).padStart(3, "0")}.f${out.frames[i]}.png`;
+      writeFileSync(resolve(pictures, name), png);
+      out.pictures.push({ name, sha256: createHash("sha256").update(png).digest("hex") });
+    }
+  }
   const full = { commit: git("rev-parse", "HEAD") + (git("status", "--porcelain").length > 0 ? "+changes" : ""), trialAsked: process.env.VITE_TABLE_ONE_SHAPE === "1", preset, ...out };
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, JSON.stringify(full) + "\n");
