@@ -231,6 +231,42 @@ describe("Shop Pass 16: audio/event wiring & VR/keyboard edge-case regressions",
     expect(engine.raisedEvents.filter((e) => e.event === "buy.short")).toHaveLength(3);
   });
 
+  // The lead's B1094, 2. MEASURED before it on seed 2's night with the head looking round: a lighter left the line
+  // with the player's dollars at 0 and no event raised, because a tap on a struck Buy had raised `buy.short` 72
+  // ticks before and the gap between two is 90 ticks. The gap is for taps; an order that leaves raises its own.
+  it("an order that leaves the line for too few dollars raises its own buy.short whatever was raised just before (B1094, 2): a tap on a struck Buy raises one; two orders dropped at the serve on the next tick, inside talk.betweenCausesSeconds, raise one each; a tap right after raises none", () => {
+    const engine = createShopEngine({
+      config,
+      startTick: 0,
+      wallet: { looseStacks: 3, rolls: 0, potDollars: 500 },
+    });
+    const shorts = (): number => engine.raisedEvents.filter((e) => e.event === "buy.short").length;
+    // two orders pressed while Sal deals: neither begun, neither paid for
+    const lighter = engine.buyDirect("lighter").order;
+    const glass = engine.buyDirect("glass").order;
+    expect(lighter).not.toBeNull();
+    expect(glass).not.toBeNull();
+    engine.step({ level1TalkActive: false, salDealing: true });
+    expect(engine.buying.queue.map((o) => `${o.itemId}:${o.paid}`)).toEqual(["lighter:false", "glass:false"]);
+    expect(shorts()).toBe(0);
+    // the money goes (lost at cards); a tap on a struck Buy
+    engine.wallet.looseStacks = 0;
+    engine.tapTile("boombox");
+    expect(engine.tapBuy().menu.blockedReason).toBe("insufficient_funds");
+    expect(shorts()).toBe(1);
+    // Sal comes to serve on the next tick: both orders leave, each with its event
+    engine.step({ level1TalkActive: false, salDealing: false });
+    expect(engine.buying.queue).toEqual([]);
+    expect(shorts()).toBe(3);
+    const shortTicks = engine.raisedEvents.filter((e) => e.event === "buy.short").map((e) => e.tick);
+    expect(shortTicks.map((t) => t - shortTicks[0]), "the tap's, then the two orders' a tick later").toEqual([0, 1, 1]);
+    expect(secondsToTicks(config.talk.betweenCausesSeconds, config)).toBeGreaterThan(1);
+    // a tap right after an order's event is still inside the gap
+    engine.tapTile("boombox");
+    engine.tapBuy();
+    expect(shorts()).toBe(3);
+  });
+
   it("prevents held trigger/confirm or back from double-firing across ticks and across card open/close transitions", () => {
     const engine = createShopEngine({
       config,

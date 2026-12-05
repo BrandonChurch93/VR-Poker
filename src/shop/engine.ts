@@ -333,7 +333,8 @@ export class ShopEngine {
     const settled = settleTakingPayment(this.buying, tick + 1, gate, this.capOf);
     if (settled.evictedUids) this.gone.push(...settled.evictedUids);
     for (const s of settled.sounds) this.sounds.push(s);
-    for (const eventName of settled.events) this.recordShopEvent(eventName);
+    // An order that leaves here leaves with its event whatever was raised just before (B1094, 2).
+    for (const eventName of settled.events) this.recordShopEvent(eventName, true);
   }
 
   // ---- Simulation stepping ----
@@ -360,7 +361,9 @@ export class ShopEngine {
     }
     for (const eventName of serve.events) {
       // buy.clippers triggers G5.m01 which requires sal=bald (addendum 001 §6).
-      this.recordShopEvent(eventName);
+      // A `buy.short` of the serve is an order leaving the line unserved: it is raised whatever was raised just
+      // before (B1094, 2).
+      this.recordShopEvent(eventName, true);
     }
     if (gate.nightOver) {
       this.menu.open = false;
@@ -843,11 +846,18 @@ export class ShopEngine {
     }
   }
 
-  private recordShopEvent(eventName: string): RaisedShopEvent | null {
+  /**
+   * `anOrderLeaves`: the event is the serve's, for an order that leaves the line unserved. A `buy.short` of a press
+   * on a struck Buy is raised at most once in `talk.betweenCausesSeconds`; an order's is raised always, one for each
+   * order (the lead's B1094, 2). MEASURED before this on seed 2's night, the head looking round: a lighter left the
+   * line on tick 17,502 with the player's dollars at 0 and no event, because a press on a struck Buy had raised
+   * `buy.short` 72 ticks before (tick 17,430; the gap is 90 ticks).
+   */
+  private recordShopEvent(eventName: string, anOrderLeaves = false): RaisedShopEvent | null {
     const tick = this.ensureValidTick();
     if (eventName === "buy.short") {
       const debounceTicks = secondsToTicks(this.config.talk.betweenCausesSeconds, this.config);
-      if (this.lastBuyShortTick !== null && tick - this.lastBuyShortTick < debounceTicks) {
+      if (!anOrderLeaves && this.lastBuyShortTick !== null && tick - this.lastBuyShortTick < debounceTicks) {
         return null;
       }
       this.lastBuyShortTick = tick;

@@ -14,7 +14,7 @@ import { guardClockTicks, type ServeGate } from "../src/shop/buying";
 import { SHOP_CAP, SHOP_CAP_VIEW_DEGREES, SHOP_WAIT_LIMIT_SECONDS } from "../src/shop/cap";
 import { secondsToTicks, type ShopItemId } from "../src/shop/catalog";
 import { createShopEngine } from "../src/shop/engine";
-import { TAKE_OFF, createTakeOffState, stepTakeOff, takeOffChoice, type TakeOffAsk, type TakeOffThing } from "../src/shop/takeoff";
+import { TAKE_OFF, createTakeOffState, stepTakeOff, takeOffChoice, takeOffChoices, takeOffSet, type TakeOffAsk, type TakeOffThing } from "../src/shop/takeoff";
 
 // The ruling's numbers, written out: a test fails by its count if the code's numbers move.
 const WAIT = 600;
@@ -137,7 +137,10 @@ describe("the take-off (B930, 2): the rule", () => {
     const asked: string[] = [];
     expect(stepTakeOff(two, ask(100 + WAIT, { capWithout: (gone) => { asked.push(gone.map((t) => t.id).join("+")); return { waits: gone.length < 2 }; } }))).toBe("named");
     expect(two.field).toEqual({ thing: "bought.1", since: 100 + WAIT });
-    expect(asked).toEqual(["bought.1", "bought.1+bought.2"]);
+    // THE CLAIM CHANGED HERE AGAIN (the lead's B1094, 3). Up to ddab8c53 this line said the cap is asked with the
+    // oldest one, then the oldest two, "and no further". Now each taken thing but the newest is asked about once
+    // more, the newest first: is there still room with it put back? Here one more ask, with bought.2 alone gone.
+    expect(asked).toEqual(["bought.1", "bought.1+bought.2", "bought.2"]);
     // The missing room is the floor's today and with one and two things gone; with three gone the cap no longer
     // waits (three darts at a table of eight, three orders by the floor): the oldest is named.
     const three = createTakeOffState();
@@ -149,7 +152,23 @@ describe("the take-off (B930, 2): the rule", () => {
     const askedOf: string[] = [];
     expect(stepTakeOff(refused, ask(100 + WAIT, { mayTakeOff: (_l, t) => t.id !== "bought.1", capWithout: (gone) => { askedOf.push(gone.map((t) => t.id).join("+")); return floorUntilThree(gone); } }))).toBe("named");
     expect(refused.field).toEqual({ thing: "bought.2", since: 100 + WAIT });
-    expect(askedOf).toEqual(["bought.2", "bought.2+bought.5", "bought.2+bought.5+bought.6"]);
+    // (B1094, 3: then bought.5 put back, then bought.2 put back; neither leaves room, so the three stay.)
+    expect(askedOf).toEqual(["bought.2", "bought.2+bought.5", "bought.2+bought.5+bought.6", "bought.2+bought.6", "bought.5+bought.6"]);
+    // B1094, 3. A thing is put back when there is still room without it: the room is made by bought.1, bought.2
+    // and bought.7 gone and by no fewer. Oldest first reaches room at all five; bought.6 is put back, then
+    // bought.5; bought.2 and bought.1 are not. The cap is asked 5 + 4 = 9 times, under twice the felt's five.
+    const fewer = createTakeOffState();
+    const askedFewer: string[] = [];
+    const roomBy127 = (gone: readonly TakeOffThing[]) => {
+      askedFewer.push(gone.map((t) => t.id.replace("bought.", "")).join("+"));
+      return ["bought.1", "bought.2", "bought.7"].every((id) => gone.some((t) => t.id === id)) ? { waits: false } : { waits: true, floor: true };
+    };
+    expect(takeOffSet(takeOffChoices(eightRows(), () => true), { waits: true, floor: true }, roomBy127).map((t) => t.id)).toEqual(["bought.1", "bought.2", "bought.7"]);
+    expect(askedFewer).toEqual(["1", "1+2", "1+2+5", "1+2+5+6", "1+2+5+6+7", "1+2+5+7", "1+2+7", "1+7", "2+7"]);
+    askedFewer.length = 0;
+    expect(stepTakeOff(fewer, ask(100 + WAIT, { cap: { waits: true, floor: true }, capWithout: roomBy127 }))).toBe("named");
+    expect(fewer.field).toEqual({ thing: "bought.1", since: 100 + WAIT });
+    expect(askedFewer.length).toBeLessThan(2 * 5);
     // An order that needs three: the last of the three must be away before the limit, so the first is named no
     // later than 2 x (REST + 1) ticks before the last tick of an order that needs one.
     {
@@ -637,7 +656,13 @@ describe("the guard's clock (B993, 3): it counts the ticks in which an order is 
     expect(w.things.list.filter(isBought).map((t) => `${t.data.bought}:${t.where}`)).toEqual(ONE_BY_FLOOR_STAND);
   }, 60_000);
 
-  it(`B1029, 3, the camera as the ninth order at the night of eight single things (B1041, 3): with one, two, three or four things off the felt it would still come by the floor, where three orders lie; with all five off it comes on the felt. Five things are named for it, the oldest first, each on the tick after the one before is done, the fifth done ${WAIT + 1 + 5 * REST + 4} ticks after the press; the camera is served on the felt and four things stand`, () => {
+  // THE CLAIM CHANGED HERE (the lead's B1094, 3). Up to ddab8c53 this test said: "Five things are named for it, the
+  // oldest first, each on the tick after the one before is done, the fifth done WAIT + 1 + 5 x REST + 4 ticks after
+  // the press; the camera is served on the felt and four things stand". MEASURED then by trying every set of the
+  // five felt things: no one thing and no pair makes room; the lighter, the glass and the ball do. Now oldest first
+  // until there is room, then each taken thing, the newest first, is put back if there is still room without it:
+  // the hairspray and the beer bottle stay.
+  it(`B1029, 3 and B1094, 3, the camera as the ninth order at the night of eight single things: with one, two, three or four of the oldest things off the felt it would still come by the floor, where three orders lie; with the lighter, the glass and the ball off it comes on the felt. Those three are named for it, the oldest first, each on the tick after the one before is done, the third done ${WAIT + 1 + 3 * REST + 2} ticks after the press; the hairspray and the beer bottle are never named; the camera is served on the felt and six things stand`, () => {
     const night = nightOfEight(yes);
     const { shop, w, step } = night;
     const pressed = night.tick;
@@ -653,11 +678,11 @@ describe("the guard's clock (B993, 3): it counts the ticks in which an order is 
     expect(shop.fullOrders, "the guard dropped nothing").toEqual([]);
     const at = (n: number): number => WAIT + 1 + n * (REST + 1);
     expect(shop.takeOffLog.map((l) => `${l.did}@${l.tick - pressed}:${l.thing}:${l.orderId}`)).toEqual(
-      ["bought.1", "bought.2", "bought.5", "bought.6", "bought.7"].flatMap((t, n) => [`named@${at(n)}:${t}:${camera.orderId}`, `done@${at(n) + REST}:${t}:${camera.orderId}`]),
+      ["bought.1", "bought.2", "bought.7"].flatMap((t, n) => [`named@${at(n)}:${t}:${camera.orderId}`, `done@${at(n) + REST}:${t}:${camera.orderId}`]),
     );
-    expect(reach - pressed, "the reach begins on the tick the fifth is done, under the guard's limit").toBe(at(4) + REST);
+    expect(reach - pressed, "the reach begins on the tick the third is done, under the guard's limit").toBe(at(2) + REST);
     expect(reach - pressed).toBeLessThan(LIMIT);
-    expect(w.things.list.filter(isBought).map((t) => `${t.data.bought}:${t.where}`)).toEqual(["bought.3:floor", "bought.4:floor", "bought.8:floor", `${camera.uid}:table`]);
+    expect(w.things.list.filter(isBought).map((t) => `${t.data.bought}:${t.where}`)).toEqual(["bought.3:floor", "bought.4:floor", "bought.5:table", "bought.6:table", "bought.8:floor", `${camera.uid}:table`]);
   }, 60_000);
 
   it(`the price (B1077, 1): the ninth order pressed, the player's dollars then one stack under its price. On the tick a thing would be named (${WAIT} ticks waited) nothing is named, and on no tick after while the dollars are under the price; all eight stand. On the tick the dollars are at the price again the oldest thing is named, and the order is served as any other`, () => {

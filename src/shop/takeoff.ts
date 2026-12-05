@@ -28,6 +28,8 @@
 // time: the order NEEDS the fewest of them with which the cap no longer waits. A thing is named when there is such
 // a number. Nothing is named when, even with every thing gone for which the table says yes, the cap still waits
 // (for the floor's room, or because too few things may be taken off): a thing does not leave for nothing.
+// Which they are (B1094, 3): the oldest first until there is room, then each of those, the newest first, is put
+// back if there is still room without it (`takeOffSet`).
 // Things are named one at a time, the oldest first, the next no sooner than the tick after the one before is
 // done; the cap is asked anew on every tick, so no more are named than the order needs (the order begins on the
 // first tick the cap no longer waits). On the tick a thing is named, the last of the things still needed must be
@@ -149,15 +151,32 @@ export const takeOffChoices = <T extends TakeOffThing>(list: readonly T[] | null
 };
 
 /**
- * How many things the first order needs off the table (B1029, 3): the fewest of `things` (the oldest first) with
- * which the cap no longer waits, or 0 when even with all of them gone it still waits.
+ * The things the first order needs off the table (B1029, 3; B1094, 3), the oldest first; none when even with all
+ * of `things` gone the cap still waits.
+ *
+ * Oldest first until there is room; then each taken thing in turn, the newest first, is put back if there is
+ * still room without it. So a thing does not leave that need not: MEASURED on the camera as the ninth order at
+ * the night of eight single things, oldest first alone took all five felt things, where the lighter, the glass
+ * and the ball make the room (no one thing and no pair does). The newest of the first run is not asked about: the
+ * run one shorter was asked and waits. The cap is asked at most 2 x things - 1 times on a tick.
  */
-export const takeOffsNeeded = <T extends TakeOffThing>(things: readonly T[], cap: TakeOffAsk<T>["cap"], capWithout: TakeOffAsk<T>["capWithout"]): number => {
-  if (things.length === 0 || !cap.waits) return 0;
-  if (!capWithout) return cap.floor === true ? 0 : 1;
-  for (let n = 1; n <= things.length; n++) if (capWithout(things.slice(0, n)).waits !== true) return n;
-  return 0;
+export const takeOffSet = <T extends TakeOffThing>(things: readonly T[], cap: TakeOffAsk<T>["cap"], capWithout: TakeOffAsk<T>["capWithout"]): T[] => {
+  if (things.length === 0 || !cap.waits) return [];
+  if (!capWithout) return cap.floor === true ? [] : [things[0]];
+  let run = 0;
+  for (let n = 1; n <= things.length && run === 0; n++) if (capWithout(things.slice(0, n)).waits !== true) run = n;
+  if (run === 0) return [];
+  let set = things.slice(0, run);
+  for (let i = run - 2; i >= 0; i--) {
+    const without = set.filter((t) => t !== things[i]);
+    if (capWithout(without).waits !== true) set = without;
+  }
+  return set;
 };
+
+/** How many things the first order needs off the table: the size of `takeOffSet`, 0 when the room cannot be made. */
+export const takeOffsNeeded = <T extends TakeOffThing>(things: readonly T[], cap: TakeOffAsk<T>["cap"], capWithout: TakeOffAsk<T>["capWithout"]): number =>
+  takeOffSet(things, cap, capWithout).length;
 
 /** What a tick's step did, for the tests and the counts. */
 export type TakeOffStep = "none" | "named" | "runs" | "taken_by_player" | "order_left" | "done" | "gave_up";
@@ -209,15 +228,16 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
   if (tick < state.notBefore || state.gaveUpFor === first.orderId) return "none";
   // An order he cannot pay for on this tick sends nothing off the felt (B1077, 1).
   if (ask.covered === false) return "none";
-  // The room must be one take-offs can make (B1029, 3): with the oldest `needed` things gone the cap no longer
+  // The room must be one take-offs can make (B1029, 3): with the things of `takeOffSet` gone the cap no longer
   // waits. If even every thing the table says yes for does not make it, nothing leaves the felt.
-  const things = takeOffChoices(ask.list, ask.mayTakeOff);
-  const needed = takeOffsNeeded(things, ask.cap, ask.capWithout);
+  const set = takeOffSet(takeOffChoices(ask.list, ask.mayTakeOff), ask.cap, ask.capWithout);
+  const needed = set.length;
   if (needed === 0) return "none";
   // The last of them must be away before the guard's limit on this order, or the order would be dropped with
   // things gone: each one before the last takes restTicks and the next is named on the tick after.
   if (tick + (needed - 1) * (TAKE_OFF.restTicks + 1) + TAKE_OFF.awayTicks >= first.orderedAtTick + (first.behindTicks ?? 0) + ask.limitTicks) return "none";
-  const thing = things[0];
+  // The oldest of them is named; the cap is asked anew for the next when this one is done.
+  const thing = set[0];
   state.field = { thing: thing.id, since: tick };
   state.forOrder = first.orderId;
   return "named";
