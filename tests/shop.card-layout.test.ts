@@ -24,9 +24,11 @@ import {
   formatShopDollars,
   houseCardUvToWorldPoint,
   raycastHouseCard,
+  PLATE_LOOK,
   renderHouseCardCanvas,
 } from "../src/shop/draw3d";
 import { createHouseCardState, type HouseCardState } from "../src/shop/menu";
+import type { ShopPlate } from "../src/shop/plate";
 import { shopSystem } from "../src/shop/system";
 
 interface TextDrawRecord {
@@ -755,11 +757,21 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
     expect(engine.buying.queue[0].phase).toBe("queued");
     expect(engine.availableDollars).toBe(10);
 
-    // While payment is pending: whiskey_bottle ($20) flips to struck BUY, while lighter ($10) stays affordable
+    // While payment is pending, the whiskey's own page says what its order does (the lead's B907, 3): its plate
+    // reads ORDERED, not BUY, and is not struck. (Before B907 this test held "BUY", struck, on this page.)
     latestCapture.texts.length = 0;
     latestCapture.strokeSegments.length = 0;
     drawer.draw(world, frame, engine.menu, engine.availableDollars);
     expect(latestCapture.texts.some((t) => t.text === "Bottle of whiskey")).toBe(true);
+    expect(latestCapture.texts.some((t) => t.text === "ORDERED")).toBe(true);
+    expect(latestCapture.texts.some((t) => t.text === "BUY")).toBe(false);
+    expect(latestCapture.strokeSegments.some((s) => s.strokeStyle === "#841715"), "an ORDERED plate is not struck").toBe(false);
+    // What the test held before is held on a $20 thing with no order of its own: with $10 net left while the
+    // whiskey's payment is pending, the darts' page ($20) shows BUY struck through.
+    latestCapture.texts.length = 0;
+    latestCapture.strokeSegments.length = 0;
+    drawer.draw(world, frame, { ...engine.menu, category: "Fun and games", selectedItemId: "darts" }, engine.availableDollars);
+    expect(latestCapture.texts.some((t) => t.text === "Three darts")).toBe(true);
     expect(latestCapture.texts.some((t) => t.text === "BUY")).toBe(true);
     expect(
       latestCapture.strokeSegments.some((s) => s.strokeStyle === "#841715"),
@@ -784,6 +796,104 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
       expect(t.text).not.toMatch(/NaN|Infinity/);
     }
 
+    drawer.dispose();
+  });
+
+  it("the BUY plate says what the thing's order does (B907, 3; B930, 3): ORDERED, ORDERED x2, TABLE'S FULL in the words' builder's numbers, inside the plate, never struck, on all 18 pages and both canvas sizes; BUY as before with no plate", () => {
+    const plates: readonly ShopPlate[] = [
+      { word: "ORDERED", orders: 1 },
+      { word: "ORDERED", orders: 2 },
+      { word: "ORDERED", orders: 12 },
+      { word: "TABLE'S FULL", orders: 0 },
+      { word: "TABLE'S FULL", orders: 1 },
+    ];
+    expect(PLATE_LOOK).toEqual({ orderedFill: "#1e1712", fullFill: "#2a1814", border: "#9c7b43", borderFocus: "#c8a564", ink: "#f8efda", borderPxAt1024: 2, typeOfWidth: 0.04 });
+    let drawn = 0;
+    for (const res of RESOLUTIONS) {
+      for (const item of SHOP_ITEMS) {
+        for (const plate of plates) {
+          for (const c of [
+            { dollars: 0, focus: "buy" as const },
+            { dollars: 99_999, focus: "buy" as const },
+            { dollars: 99_999, focus: "back" as const },
+          ]) {
+            const state: HouseCardState = { ...createHouseCardState(config), open: true, category: item.category, view: "detail", selectedItemId: item.id, detailFocus: c.focus };
+            const cap = makeAuditCanvas(res.w, res.h);
+            const strokes: { style: string; width: number }[] = [];
+            const ctx2d = cap.canvas.getContext("2d") as unknown as { stroke: () => void; strokeStyle: string; lineWidth: number };
+            const stroke = ctx2d.stroke.bind(ctx2d);
+            ctx2d.stroke = () => { strokes.push({ style: ctx2d.strokeStyle, width: ctx2d.lineWidth }); stroke(); };
+            renderHouseCardCanvas(cap.canvas, state, c.dollars, config, { ownedCounts: {}, plate });
+            const buyRect = uvBoxToCanvasRect(getHouseCardLayout(state, config).buy!.uv, res.w, res.h);
+            const said = plate.word === "ORDERED" && plate.orders > 1 ? `ORDERED x${plate.orders}` : plate.word;
+            const where = `${res.label} ${item.id} ${said} $${c.dollars} focus ${c.focus}`;
+            const words = cap.texts.filter((t) => !t.isLocalTransformed && t.top >= buyRect.y && t.bottom <= buyRect.y + buyRect.h);
+            expect(words.map((t) => t.text), `${where}: the words on the plate`).toEqual([said]);
+            expect(cap.texts.some((t) => t.text === "BUY"), `${where}: no BUY`).toBe(false);
+            expect(words[0].fontPx, `${where}: the type`).toBe(Math.round(res.w * 0.04));
+            expect(words[0].left, `${where}: inside the plate, left`).toBeGreaterThan(buyRect.x);
+            expect(words[0].right, `${where}: inside the plate, right`).toBeLessThan(buyRect.x + buyRect.w);
+            const ground = cap.rects.filter((r) => r.kind === "roundRect" && Math.abs(r.x - buyRect.x) < 0.5 && Math.abs(r.y - buyRect.y) < 0.5 && Math.abs(r.w - buyRect.w) < 0.5);
+            expect(ground.map((r) => r.fillStyle), `${where}: the plate's ground`).toEqual([plate.word === "ORDERED" ? "#1e1712" : "#2a1814"]);
+            // never struck: no line drawn across the plate
+            expect(cap.strokeSegments.filter((sg) => sg.y0 > buyRect.y && sg.y0 < buyRect.y + buyRect.h && sg.x0 >= buyRect.x), `${where}: no line through it`).toEqual([]);
+            // the border: brass, 2 px of 1024 and 1 px of 512; the lighter brass only for ORDERED in focus while he can pay
+            const lighter = plate.word === "ORDERED" && c.focus === "buy" && c.dollars >= item.price;
+            expect(strokes.filter((k) => k.style === "#9c7b43" || k.style === "#c8a564"), `${where}: the border`).toEqual([{ style: lighter ? "#c8a564" : "#9c7b43", width: res.w === 1024 ? 2 : 1 }]);
+            // the key the drawer redraws by tells the states apart
+            expect(buildHouseCardRenderKey(state, c.dollars, {}, plate)).toBe(`${buildHouseCardRenderKey(state, c.dollars, {})}|${said}`);
+            drawn += 1;
+          }
+        }
+        // With no plate, or one that says BUY, the page is drawn as before: BUY on the plate, and the same key.
+        const state: HouseCardState = { ...createHouseCardState(config), open: true, category: item.category, view: "detail", selectedItemId: item.id, detailFocus: "buy" };
+        const none = makeAuditCanvas(res.w, res.h);
+        renderHouseCardCanvas(none.canvas, state, 99_999, config, { ownedCounts: {} });
+        const buy = makeAuditCanvas(res.w, res.h);
+        renderHouseCardCanvas(buy.canvas, state, 99_999, config, { ownedCounts: {}, plate: { word: "BUY", orders: 0 } });
+        expect(buy.texts.map((t) => `${t.text}@${t.left.toFixed(1)},${t.top.toFixed(1)}`)).toEqual(none.texts.map((t) => `${t.text}@${t.left.toFixed(1)},${t.top.toFixed(1)}`));
+        expect(buy.rects.map((r) => r.fillStyle)).toEqual(none.rects.map((r) => r.fillStyle));
+        expect(none.texts.some((t) => t.text === "BUY")).toBe(true);
+        expect(buildHouseCardRenderKey(state, 99_999, {}, { word: "BUY", orders: 0 })).toBe(buildHouseCardRenderKey(state, 99_999, {}));
+      }
+    }
+    expect(drawn).toBe(2 * 18 * 5 * 3);
+  });
+
+  it("the drawer reads the plate from the world alone: ORDERED while world.shop.orders or world.shop.serve holds the thing, TABLE'S FULL while world.shop.full holds it, BUY otherwise; one redraw for each change and none between", () => {
+    let cap!: CanvasAuditCapture;
+    const drawer = buildShopScene(makeStage("film"), makeCtx(), { createCanvas: (w, h) => { cap = makeAuditCanvas(w, h); return cap.canvas; } });
+    const world = makeWorldWithHouseCard(null);
+    const state: HouseCardState = { ...createHouseCardState(config), open: true, category: "Fun and games", view: "detail", selectedItemId: "camera", detailFocus: "buy" };
+    const frame = makeFrame();
+    const plateSays = (): string[] => {
+      cap.texts.length = 0;
+      drawer.draw(world, frame, state, 500);
+      return cap.texts.filter((t) => ["BUY", "TABLE'S FULL"].includes(t.text) || t.text.startsWith("ORDERED")).map((t) => t.text);
+    };
+    expect(plateSays()).toEqual(["BUY"]);
+    expect(plateSays(), "nothing changed: no redraw").toEqual([]);
+    world.shop.orders = [{ uid: "bought.9", item: "camera", tick: 10 }];
+    expect(plateSays()).toEqual(["ORDERED"]);
+    expect(plateSays(), "nothing changed: no redraw").toEqual([]);
+    world.shop.orders = [{ uid: "bought.9", item: "camera", tick: 10 }, { uid: "bought.10", item: "camera", tick: 40 }, { uid: "bought.11", item: "flare", tick: 50 }];
+    expect(plateSays()).toEqual(["ORDERED x2"]);
+    world.shop.orders = [{ uid: "bought.10", item: "camera", tick: 40 }, { uid: "bought.11", item: "flare", tick: 50 }];
+    world.shop.serve = { uid: "bought.9", item: "camera", phase: "reaching_under", since: 60 };
+    expect(plateSays(), "one waits and one is under way: still two").toEqual([]);
+    world.shop.orders = [{ uid: "bought.11", item: "flare", tick: 50 }];
+    expect(plateSays()).toEqual(["ORDERED"]);
+    world.shop.serve = null;
+    expect(plateSays()).toEqual(["BUY"]);
+    world.shop.full = [{ item: "camera", tick: 70 }];
+    expect(plateSays()).toEqual(["TABLE'S FULL"]);
+    world.shop.orders = [{ uid: "bought.11", item: "flare", tick: 50 }, { uid: "bought.12", item: "camera", tick: 90 }];
+    expect(plateSays(), "the world still holds the dropped order: TABLE'S FULL says no count, so one more in the queue is no redraw").toEqual([]);
+    world.shop.full = [];
+    expect(plateSays()).toEqual(["ORDERED"]);
+    // another thing's order or drop does not change this page
+    world.shop.full = [{ item: "flare", tick: 95 }];
+    expect(plateSays()).toEqual([]);
     drawer.dispose();
   });
 

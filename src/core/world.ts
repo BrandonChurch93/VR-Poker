@@ -712,6 +712,8 @@ export interface ShopSlice {
   bangTick: number | null;
   /** The camera's prints that are kept, oldest first (at most shop.printsKept). */
   prints: ShopPrint[];
+  /** B930 (2). The thing Sal takes off the table by hand, named by the shop (`thing`: its id in world.things; `since`: the tick it was named; Sal's hand touches at since + 48, the thing is away at since + 196), or null. */ takeOff: { thing: string; since: number } | null;
+  /** B930 (3). The orders the guard dropped for want of room (`item`: the menu's id; `tick`: the tick it left the queue), kept while that thing's plate says TABLE'S FULL. */ full: { item: string; tick: number }[];
 }
 
 export interface World {
@@ -961,6 +963,8 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       flashTick: null,
       bangTick: null,
       prints: [],
+      takeOff: null,
+      full: [],
     },
   };
 };

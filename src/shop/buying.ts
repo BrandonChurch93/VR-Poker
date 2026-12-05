@@ -3,6 +3,7 @@ import { config, type ShowcaseConfig } from "../core/config";
 import type { ShopSpend } from "../core/world";
 import { findShopItem, priceInStacks, secondsToTicks, type ShopItemId, type ShopSoundHook } from "./catalog";
 import { sanitizeNonNegFinite, sanitizeTick, sanitizeWalletCount } from "./memory";
+import { SHOP_WAIT_LIMIT_SECONDS } from "./cap";
 
 export interface PlayerWallet {
   /** Loose stacks in front of the player (each worth game.stackValue, $10). */
@@ -104,12 +105,15 @@ export interface ServeStepOutput {
   }[];
   /** Any additional out-of-view items evicted on this tick after moving out of view past the cap. */
   readonly evictedUids: string[];
+  /** The orders the guard dropped on this tick (B907, 2a): not paid for, held by the cap past the limit. */
+  readonly full?: { readonly orderId: string; readonly uid: string; readonly itemId: ShopItemId }[];
   /** Set, and true, on a tick the next order may not begin yet (src/shop/cap.ts: nothing may go to make room): it is `waiting`. */
   readonly waits?: boolean;
 }
 
 /** Asked before Sal's reach for an order begins: what goes first, or that the order waits (src/shop/cap.ts; B851, 1). */
-export type ServeCap = (itemId: ShopItemId) => { readonly go: readonly string[]; readonly waits: boolean };
+/** `headHoldsNothing` true: asked for a paid order past the guard's limit; the head's view holds no order back. */
+export type ServeCap = (itemId: ShopItemId, headHoldsNothing?: boolean) => { readonly go: readonly string[]; readonly waits: boolean };
 
 export const REACH_UNDER_SECONDS = config.shop.reachUnderSeconds;
 export const SLIDE_ACROSS_SECONDS = config.shop.slideAcrossSeconds;
@@ -426,6 +430,9 @@ export const stepServeQueue = (
 
   const reachTicks = secondsToTicks(c.shop.reachUnderSeconds, c);
   const slideTicks = secondsToTicks(c.shop.slideAcrossSeconds, c);
+  const limitTicks = secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, c);
+  const pastLimit = (o: PendingServe): boolean => safeTick - o.orderedAtTick >= limitTicks;
+  const full: NonNullable<ServeStepOutput["full"]> = [];
 
   // Find active serve in progress, if any.
   let active = buying.queue.find(
@@ -444,8 +451,15 @@ export const stepServeQueue = (
       // room, this order waits: unpaid, no serve, Sal in his rest. No later order passes it. What goes is named
       // on the tick the reach begins, not before: an order he cannot pay for when its wait ends is dropped as
       // any such order is (`buy.short`), and sends nothing away (B870, 2).
-      const call = cap ? cap(next.itemId) : { go: [], waits: false };
+      // The guard (B907, 2a): an order paid for and held past the limit comes with the head where it is.
+      const call = cap ? cap(next.itemId, next.paid && next.phase === "waiting" && pastLimit(next)) : { go: [], waits: false };
       if (call.waits) {
+        if (!next.paid && pastLimit(next)) {
+          // The guard: not paid for, no room, the limit past. It leaves; nothing is taken; the next is asked.
+          buying.queue.splice(nextIdx, 1);
+          full.push({ orderId: next.orderId, uid: next.uid, itemId: next.itemId });
+          continue;
+        }
         waits = true;
         if (next.phase !== "waiting") {
           next.phase = "waiting";
@@ -486,6 +500,21 @@ export const stepServeQueue = (
       sounds.push({ id: "shop.under", tick: safeTick, source: "Sal" });
       active = next;
       break;
+    }
+  }
+
+  // The guard on every tick, whatever Sal is doing (a line spoken, a deal, a serve under way): an order not paid
+  // for, past the limit, for which the cap has no room on this tick, leaves the queue. An order past the limit
+  // that the cap has room for is not held by the table but by Sal's turn, and stays.
+  if (cap && !gate.nightOver) {
+    for (let i = 0; i < buying.queue.length; ) {
+      const o = buying.queue[i];
+      if (!o.paid && (o.phase === "queued" || o.phase === "waiting") && pastLimit(o) && cap(o.itemId).waits) {
+        buying.queue.splice(i, 1);
+        full.push({ orderId: o.orderId, uid: o.uid, itemId: o.itemId });
+        continue;
+      }
+      i++;
     }
   }
 
@@ -554,7 +583,8 @@ export const stepServeQueue = (
   // Prune delivered orders from the active queue.
   buying.queue = buying.queue.filter((o) => o.phase !== "delivered");
 
-  return waits ? { sounds, events, spends, delivered, evictedUids, waits } : { sounds, events, spends, delivered, evictedUids };
+  const out: ServeStepOutput = waits ? { sounds, events, spends, delivered, evictedUids, waits } : { sounds, events, spends, delivered, evictedUids };
+  return full.length > 0 ? { ...out, full } : out;
 };
 
 /**

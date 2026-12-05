@@ -1,0 +1,3241 @@
+{
+ "summary": {
+  "commit": "8c8e7ce863736137e426a28a7ded6c6eb18c9137",
+  "linesTimed": "THE LIST READ (411 items, from public/audio/manifest.json on disk): 276 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 276 lines handed to the captions, 256 kept.",
+  "cap": {
+   "things": 8,
+   "floorOrders": 3
+  },
+  "nights": {
+   "preset": "night.later",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "autoplay": true
+  },
+  "menu": "all",
+  "items": [
+   "lighter",
+   "whiskey_bottle",
+   "glass",
+   "beer",
+   "dice",
+   "peanuts",
+   "darts",
+   "ball",
+   "quarters",
+   "camera",
+   "boombox",
+   "hairspray",
+   "flare",
+   "firecrackers",
+   "bottle_rocket",
+   "extinguisher",
+   "clippers",
+   "tonic"
+  ],
+  "every": 300,
+  "first": 30,
+  "to": "end",
+  "head": "sweep",
+  "orders": 130,
+  "served": 124,
+  "dropped": 6,
+  "stillWaitingAtTheEnd": 0,
+  "droppedLastSeen": "seed 2 lighter waiting on tick 17500 of 24263, waited 19.22 s, the player's dollars 0 against the price 10; seed 4 flare waiting on tick 6947 of 33425, waited 8.03 s, the player's dollars 10 against the price 20; seed 4 ball waiting on tick 13980 of 33425, waited 6.87 s, the player's dollars 0 against the price 10; seed 4 quarters queued on tick 13980 of 33425, waited 0 s, the player's dollars 0 against the price 10; seed 4 peanuts queued on tick 30520 of 33425, waited 0 s, the player's dollars 0 against the price 10; seed 9 lighter waiting on tick 19611 of 26660, waited 7.9 s, the player's dollars 0 against the price 10",
+  "droppedWithDollarsShort": 6,
+  "droppedAtTheNightsEnd": 0,
+  "waitedAndNeverServed": [
+   "seed 2 lighter: pressed on tick 15631, waiting 19.22 s, last seen waiting on tick 17500 of 24263",
+   "seed 4 flare: pressed on tick 2431, waiting 8.03 s, last seen waiting on tick 6947 of 33425",
+   "seed 4 ball: pressed on tick 11731, waiting 6.87 s, last seen waiting on tick 13980 of 33425",
+   "seed 9 lighter: pressed on tick 18931, waiting 7.9 s, last seen waiting on tick 19611 of 26660"
+  ],
+  "queuedBehindAndNeverServed": [
+   0,
+   0,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "servedThatWaited": 55,
+  "waitSecondsPerServedOrder": {
+   "median": 0,
+   "nineInTen": 8.73,
+   "longest": 31.35
+  },
+  "waitSecondsOfThoseThatWaited": {
+   "median": 7.33,
+   "nineInTen": 18.7,
+   "longest": 31.35
+  },
+  "stillWaitingSecondsSoFar": [],
+  "ordersByFloorANight": [
+   11,
+   12,
+   5,
+   12,
+   5,
+   3,
+   4,
+   5,
+   9,
+   5
+  ],
+  "mostStanding": 8,
+  "mostByFloor": 3,
+  "ordersNamedToGo": 66,
+  "viewDegrees": 70,
+  "nearestNamedDegrees": 70.7
+ },
+ "nights": [
+  {
+   "seed": 1,
+   "ticks": 21588,
+   "over": true,
+   "presses": 72,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 180,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.whiskey_bottle"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "whiskey_bottle",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 170,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.glass"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "glass",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 160,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.beer"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "beer",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 150,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.dice"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "dice",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.peanuts"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "peanuts",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 2242,
+      "from": "sliding",
+      "playerDollars": 110,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "darts",
+     "pressedTick": 1531,
+     "waitTicks": 482,
+     "servedTick": 2242,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2241
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 3650,
+      "from": "sliding",
+      "playerDollars": 100,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "ball",
+     "pressedTick": 1831,
+     "waitTicks": 1050,
+     "servedTick": 3650,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 3649
+    },
+    {
+     "orderId": "order_8",
+     "left": {
+      "tick": 3880,
+      "from": "sliding",
+      "playerDollars": 90,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.quarters"
+      ]
+     },
+     "uid": "bought.8",
+     "item": "quarters",
+     "pressedTick": 2131,
+     "waitTicks": 0,
+     "servedTick": 3880,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 3879
+    },
+    {
+     "orderId": "order_9",
+     "left": {
+      "tick": 4264,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.camera"
+      ]
+     },
+     "uid": "bought.9",
+     "item": "camera",
+     "pressedTick": 2431,
+     "waitTicks": 0,
+     "servedTick": 4264,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 4263
+    },
+    {
+     "orderId": "order_10",
+     "left": {
+      "tick": 5120,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.10",
+     "item": "boombox",
+     "pressedTick": 2731,
+     "waitTicks": 613,
+     "servedTick": 5120,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 5119
+    },
+    {
+     "orderId": "order_11",
+     "left": {
+      "tick": 11394,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.11",
+     "item": "glass",
+     "pressedTick": 11131,
+     "waitTicks": 34,
+     "servedTick": 11394,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 11393
+    },
+    {
+     "orderId": "order_12",
+     "left": {
+      "tick": 12098,
+      "from": "sliding",
+      "playerDollars": 130,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.12",
+     "item": "beer",
+     "pressedTick": 11431,
+     "waitTicks": 252,
+     "servedTick": 12098,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 12097
+    },
+    {
+     "orderId": "order_13",
+     "left": {
+      "tick": 12802,
+      "from": "sliding",
+      "playerDollars": 110,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.13",
+     "item": "dice",
+     "pressedTick": 11731,
+     "waitTicks": 456,
+     "servedTick": 12802,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 12801
+    },
+    {
+     "orderId": "order_14",
+     "left": {
+      "tick": 13537,
+      "from": "sliding",
+      "playerDollars": 100,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.14",
+     "item": "peanuts",
+     "pressedTick": 12031,
+     "waitTicks": 505,
+     "servedTick": 13537,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 13536
+    },
+    {
+     "orderId": "order_15",
+     "left": {
+      "tick": 14285,
+      "from": "sliding",
+      "playerDollars": 70,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.15",
+     "item": "darts",
+     "pressedTick": 12331,
+     "waitTicks": 518,
+     "servedTick": 14285,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 14284
+    },
+    {
+     "orderId": "order_16",
+     "left": {
+      "tick": 14515,
+      "from": "sliding",
+      "playerDollars": 60,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.16",
+     "item": "ball",
+     "pressedTick": 12631,
+     "waitTicks": 0,
+     "servedTick": 14515,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 14514
+    },
+    {
+     "orderId": "order_17",
+     "left": {
+      "tick": 14915,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.17",
+     "item": "quarters",
+     "pressedTick": 12931,
+     "waitTicks": 151,
+     "servedTick": 14915,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 14914
+    },
+    {
+     "orderId": "order_18",
+     "left": {
+      "tick": 15618,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.18",
+     "item": "camera",
+     "pressedTick": 13231,
+     "waitTicks": 473,
+     "servedTick": 15618,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 15617
+    },
+    {
+     "orderId": "order_19",
+     "left": {
+      "tick": 16322,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.lighter"
+      ]
+     },
+     "uid": "bought.19",
+     "item": "lighter",
+     "pressedTick": 15931,
+     "waitTicks": 143,
+     "servedTick": 16322,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 16321
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 3,
+   "headYawMoved": 170,
+   "refusedSpends": 0,
+   "named": 14,
+   "namedThings": 17,
+   "nearestNamedDegrees": 70.7
+  },
+  {
+   "seed": 2,
+   "ticks": 24263,
+   "over": true,
+   "presses": 81,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 190,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.glass"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "glass",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 180,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.beer"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "beer",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 170,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.dice"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "dice",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1311,
+      "from": "sliding",
+      "playerDollars": 160,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.peanuts"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "peanuts",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1311,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1310
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1541,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "darts",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1541,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1540
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 2242,
+      "from": "sliding",
+      "playerDollars": 120,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "ball",
+     "pressedTick": 1531,
+     "waitTicks": 359,
+     "servedTick": 2242,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2241
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2947,
+      "from": "sliding",
+      "playerDollars": 110,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.quarters"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "quarters",
+     "pressedTick": 1831,
+     "waitTicks": 475,
+     "servedTick": 2947,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2946
+    },
+    {
+     "orderId": "order_8",
+     "left": {
+      "tick": 3535,
+      "from": "sliding",
+      "playerDollars": 70,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.camera"
+      ]
+     },
+     "uid": "bought.8",
+     "item": "camera",
+     "pressedTick": 2131,
+     "waitTicks": 0,
+     "servedTick": 3535,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 3534
+    },
+    {
+     "orderId": "order_9",
+     "left": {
+      "tick": 3765,
+      "from": "sliding",
+      "playerDollars": 20,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.9",
+     "item": "boombox",
+     "pressedTick": 2431,
+     "waitTicks": 0,
+     "servedTick": 3765,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 3764
+    },
+    {
+     "orderId": "order_10",
+     "left": {
+      "tick": 4354,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.10",
+     "item": "hairspray",
+     "pressedTick": 2731,
+     "waitTicks": 359,
+     "servedTick": 4354,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 4353
+    },
+    {
+     "orderId": "order_11",
+     "left": {
+      "tick": 10760,
+      "from": "sliding",
+      "playerDollars": 130,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.whiskey_bottle"
+      ]
+     },
+     "uid": "bought.11",
+     "item": "whiskey_bottle",
+     "pressedTick": 10531,
+     "waitTicks": 0,
+     "servedTick": 10760,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 10759
+    },
+    {
+     "orderId": "order_12",
+     "left": {
+      "tick": 11393,
+      "from": "sliding",
+      "playerDollars": 120,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.12",
+     "item": "glass",
+     "pressedTick": 10831,
+     "waitTicks": 333,
+     "servedTick": 11393,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 11392
+    },
+    {
+     "orderId": "order_13",
+     "left": {
+      "tick": 12097,
+      "from": "sliding",
+      "playerDollars": 100,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.13",
+     "item": "beer",
+     "pressedTick": 11131,
+     "waitTicks": 435,
+     "servedTick": 12097,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 12096
+    },
+    {
+     "orderId": "order_14",
+     "left": {
+      "tick": 12888,
+      "from": "sliding",
+      "playerDollars": 90,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.14",
+     "item": "dice",
+     "pressedTick": 11431,
+     "waitTicks": 379,
+     "servedTick": 12888,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 12887
+    },
+    {
+     "orderId": "order_15",
+     "left": {
+      "tick": 14240,
+      "from": "sliding",
+      "playerDollars": 70,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.15",
+     "item": "peanuts",
+     "pressedTick": 11731,
+     "waitTicks": 1122,
+     "servedTick": 14240,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 14239
+    },
+    {
+     "orderId": "order_16",
+     "left": {
+      "tick": 14935,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.16",
+     "item": "darts",
+     "pressedTick": 12031,
+     "waitTicks": 462,
+     "servedTick": 14935,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 14934
+    },
+    {
+     "orderId": "order_17",
+     "left": {
+      "tick": 15618,
+      "from": "sliding",
+      "playerDollars": 40,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.17",
+     "item": "ball",
+     "pressedTick": 12331,
+     "waitTicks": 453,
+     "servedTick": 15618,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 15617
+    },
+    {
+     "orderId": "order_18",
+     "left": {
+      "tick": 15888,
+      "from": "sliding",
+      "playerDollars": 30,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.18",
+     "item": "quarters",
+     "pressedTick": 12631,
+     "waitTicks": 0,
+     "servedTick": 15888,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 15887
+    },
+    {
+     "orderId": "order_19",
+     "left": {
+      "tick": 16347,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.19",
+     "item": "hairspray",
+     "pressedTick": 13531,
+     "waitTicks": 77,
+     "servedTick": 16347,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 16346
+    },
+    {
+     "orderId": "order_20",
+     "left": {
+      "tick": 17501,
+      "from": "waiting",
+      "playerDollars": 0,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": []
+     },
+     "uid": "bought.20",
+     "item": "lighter",
+     "pressedTick": 15631,
+     "waitTicks": 1153,
+     "servedTick": null,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": true,
+     "lastPhase": "waiting",
+     "lastTick": 17500
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 3,
+   "headYawMoved": 170,
+   "refusedSpends": 0,
+   "named": 13,
+   "namedThings": 17,
+   "nearestNamedDegrees": 72.8
+  },
+  {
+   "seed": 3,
+   "ticks": 10979,
+   "over": true,
+   "presses": 37,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 190,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.beer"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "beer",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 170,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.dice"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "dice",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 160,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.peanuts"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "peanuts",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "darts",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 130,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "ball",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 2242,
+      "from": "sliding",
+      "playerDollars": 120,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.quarters"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "quarters",
+     "pressedTick": 1531,
+     "waitTicks": 433,
+     "servedTick": 2242,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2241
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2947,
+      "from": "sliding",
+      "playerDollars": 80,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.camera"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "camera",
+     "pressedTick": 1831,
+     "waitTicks": 377,
+     "servedTick": 2947,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2946
+    },
+    {
+     "orderId": "order_8",
+     "left": {
+      "tick": 3733,
+      "from": "sliding",
+      "playerDollars": 30,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.8",
+     "item": "boombox",
+     "pressedTick": 2131,
+     "waitTicks": 545,
+     "servedTick": 3733,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 3732
+    },
+    {
+     "orderId": "order_9",
+     "left": {
+      "tick": 4354,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.9",
+     "item": "hairspray",
+     "pressedTick": 2431,
+     "waitTicks": 391,
+     "servedTick": 4354,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 4353
+    },
+    {
+     "orderId": "order_10",
+     "left": {
+      "tick": 6466,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.lighter"
+      ]
+     },
+     "uid": "bought.10",
+     "item": "lighter",
+     "pressedTick": 4531,
+     "waitTicks": 1706,
+     "servedTick": 6466,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 6465
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 2,
+   "headYawMoved": 170,
+   "refusedSpends": 0,
+   "named": 5,
+   "namedThings": 5,
+   "nearestNamedDegrees": 76.5
+  },
+  {
+   "seed": 4,
+   "ticks": 33425,
+   "over": true,
+   "presses": 112,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 190,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.dice"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "dice",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 170,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.peanuts"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "peanuts",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 150,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "darts",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "ball",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 130,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.quarters"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "quarters",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 3650,
+      "from": "sliding",
+      "playerDollars": 90,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.camera"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "camera",
+     "pressedTick": 1531,
+     "waitTicks": 1709,
+     "servedTick": 3650,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 3649
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 4354,
+      "from": "sliding",
+      "playerDollars": 40,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "boombox",
+     "pressedTick": 1831,
+     "waitTicks": 473,
+     "servedTick": 4354,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 4353
+    },
+    {
+     "orderId": "order_8",
+     "left": {
+      "tick": 6465,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.8",
+     "item": "hairspray",
+     "pressedTick": 2131,
+     "waitTicks": 1881,
+     "servedTick": 6465,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 6464
+    },
+    {
+     "orderId": "order_9",
+     "left": {
+      "tick": 6948,
+      "from": "waiting",
+      "playerDollars": 10,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": []
+     },
+     "uid": "bought.9",
+     "item": "flare",
+     "pressedTick": 2431,
+     "waitTicks": 482,
+     "servedTick": null,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": true,
+     "lastPhase": "waiting",
+     "lastTick": 6947
+    },
+    {
+     "orderId": "order_10",
+     "left": {
+      "tick": 10760,
+      "from": "sliding",
+      "playerDollars": 60,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.beer"
+      ]
+     },
+     "uid": "bought.9",
+     "item": "beer",
+     "pressedTick": 10531,
+     "waitTicks": 0,
+     "servedTick": 10760,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 10759
+    },
+    {
+     "orderId": "order_11",
+     "left": {
+      "tick": 11393,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.10",
+     "item": "dice",
+     "pressedTick": 10831,
+     "waitTicks": 298,
+     "servedTick": 11393,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 11392
+    },
+    {
+     "orderId": "order_12",
+     "left": {
+      "tick": 12133,
+      "from": "sliding",
+      "playerDollars": 40,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.11",
+     "item": "peanuts",
+     "pressedTick": 11131,
+     "waitTicks": 510,
+     "servedTick": 12133,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 12132
+    },
+    {
+     "orderId": "order_13",
+     "left": {
+      "tick": 13510,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.12",
+     "item": "darts",
+     "pressedTick": 11431,
+     "waitTicks": 1147,
+     "servedTick": 13510,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 13509
+    },
+    {
+     "orderId": "order_14",
+     "left": {
+      "tick": 13981,
+      "from": "waiting",
+      "playerDollars": 0,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.short"
+      ]
+     },
+     "uid": "bought.13",
+     "item": "ball",
+     "pressedTick": 11731,
+     "waitTicks": 412,
+     "servedTick": null,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": true,
+     "lastPhase": "waiting",
+     "lastTick": 13980
+    },
+    {
+     "orderId": "order_15",
+     "left": {
+      "tick": 13981,
+      "from": "queued",
+      "playerDollars": 0,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.short"
+      ]
+     },
+     "uid": "bought.14",
+     "item": "quarters",
+     "pressedTick": 12031,
+     "waitTicks": 0,
+     "servedTick": null,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": true,
+     "lastPhase": "queued",
+     "lastTick": 13980
+    },
+    {
+     "orderId": "order_16",
+     "left": {
+      "tick": 16337,
+      "from": "sliding",
+      "playerDollars": 60,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.13",
+     "item": "beer",
+     "pressedTick": 15931,
+     "waitTicks": 177,
+     "servedTick": 16337,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 16336
+    },
+    {
+     "orderId": "order_17",
+     "left": {
+      "tick": 17027,
+      "from": "sliding",
+      "playerDollars": 40,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.14",
+     "item": "dice",
+     "pressedTick": 16231,
+     "waitTicks": 460,
+     "servedTick": 17027,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 17026
+    },
+    {
+     "orderId": "order_18",
+     "left": {
+      "tick": 17732,
+      "from": "sliding",
+      "playerDollars": 30,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.15",
+     "item": "peanuts",
+     "pressedTick": 16531,
+     "waitTicks": 247,
+     "servedTick": 17732,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 17731
+    },
+    {
+     "orderId": "order_19",
+     "left": {
+      "tick": 18436,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.16",
+     "item": "darts",
+     "pressedTick": 16831,
+     "waitTicks": 474,
+     "servedTick": 18436,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 18435
+    },
+    {
+     "orderId": "order_20",
+     "left": {
+      "tick": 18680,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.17",
+     "item": "ball",
+     "pressedTick": 17131,
+     "waitTicks": 0,
+     "servedTick": 18680,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 18679
+    },
+    {
+     "orderId": "order_21",
+     "left": {
+      "tick": 25474,
+      "from": "sliding",
+      "playerDollars": 120,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.clippers"
+      ]
+     },
+     "uid": "bought.18",
+     "item": "clippers",
+     "pressedTick": 25231,
+     "waitTicks": 14,
+     "servedTick": 25474,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 25473
+    },
+    {
+     "orderId": "order_22",
+     "left": {
+      "tick": 26930,
+      "from": "sliding",
+      "playerDollars": 80,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.tonic"
+      ]
+     },
+     "uid": "bought.19",
+     "item": "tonic",
+     "pressedTick": 25531,
+     "waitTicks": 1170,
+     "servedTick": 26930,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 26929
+    },
+    {
+     "orderId": "order_23",
+     "left": {
+      "tick": 28314,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.lighter"
+      ]
+     },
+     "uid": "bought.20",
+     "item": "lighter",
+     "pressedTick": 25831,
+     "waitTicks": 1108,
+     "servedTick": 28314,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 28313
+    },
+    {
+     "orderId": "order_24",
+     "left": {
+      "tick": 28544,
+      "from": "sliding",
+      "playerDollars": 30,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.whiskey_bottle"
+      ]
+     },
+     "uid": "bought.21",
+     "item": "whiskey_bottle",
+     "pressedTick": 26131,
+     "waitTicks": 0,
+     "servedTick": 28544,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 28543
+    },
+    {
+     "orderId": "order_25",
+     "left": {
+      "tick": 28994,
+      "from": "sliding",
+      "playerDollars": 20,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.glass"
+      ]
+     },
+     "uid": "bought.22",
+     "item": "glass",
+     "pressedTick": 26431,
+     "waitTicks": 220,
+     "servedTick": 28994,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 28993
+    },
+    {
+     "orderId": "order_26",
+     "left": {
+      "tick": 29698,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.23",
+     "item": "beer",
+     "pressedTick": 26731,
+     "waitTicks": 474,
+     "servedTick": 29698,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 29697
+    },
+    {
+     "orderId": "order_27",
+     "left": {
+      "tick": 30488,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.24",
+     "item": "dice",
+     "pressedTick": 27031,
+     "waitTicks": 560,
+     "servedTick": 30488,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 30487
+    },
+    {
+     "orderId": "order_28",
+     "left": {
+      "tick": 30521,
+      "from": "queued",
+      "playerDollars": 0,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.short"
+      ]
+     },
+     "uid": "bought.25",
+     "item": "peanuts",
+     "pressedTick": 27331,
+     "waitTicks": 0,
+     "servedTick": null,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": true,
+     "lastPhase": "queued",
+     "lastTick": 30520
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 3,
+   "headYawMoved": 170,
+   "refusedSpends": 0,
+   "named": 18,
+   "namedThings": 27,
+   "nearestNamedDegrees": 71.2
+  },
+  {
+   "seed": 5,
+   "ticks": 10157,
+   "over": true,
+   "presses": 34,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 190,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.peanuts"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "peanuts",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 170,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "darts",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 964,
+      "from": "sliding",
+      "playerDollars": 160,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "ball",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 964,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 963
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1194,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.quarters"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "quarters",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1194,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1193
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 100,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.camera"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "camera",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 1760,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "boombox",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 1760,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1759
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2946,
+      "from": "sliding",
+      "playerDollars": 20,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "hairspray",
+     "pressedTick": 1831,
+     "waitTicks": 601,
+     "servedTick": 2946,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2945
+    },
+    {
+     "orderId": "order_8",
+     "left": {
+      "tick": 3650,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.8",
+     "item": "flare",
+     "pressedTick": 2131,
+     "waitTicks": 474,
+     "servedTick": 3650,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 3649
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 3,
+   "headYawMoved": 170,
+   "refusedSpends": 0,
+   "named": 2,
+   "namedThings": 2,
+   "nearestNamedDegrees": 73.1
+  },
+  {
+   "seed": 6,
+   "ticks": 9214,
+   "over": true,
+   "presses": 31,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 180,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.darts"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "darts",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 170,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "ball",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 150,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.quarters"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "quarters",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 110,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.camera"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "camera",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 60,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "boombox",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 1993,
+      "from": "sliding",
+      "playerDollars": 40,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "hairspray",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 1993,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1992
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2277,
+      "from": "sliding",
+      "playerDollars": 20,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "flare",
+     "pressedTick": 1831,
+     "waitTicks": 54,
+     "servedTick": 2277,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2276
+    },
+    {
+     "orderId": "order_8",
+     "left": {
+      "tick": 2507,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.firecrackers"
+      ]
+     },
+     "uid": "bought.8",
+     "item": "firecrackers",
+     "pressedTick": 2131,
+     "waitTicks": 0,
+     "servedTick": 2507,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2506
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 3,
+   "headYawMoved": 170,
+   "refusedSpends": 0,
+   "named": 1,
+   "namedThings": 3,
+   "nearestNamedDegrees": 149.1
+  },
+  {
+   "seed": 7,
+   "ticks": 11208,
+   "over": true,
+   "presses": 38,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 190,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "ball",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 180,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.quarters"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "quarters",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.camera"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "camera",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 90,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "boombox",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 70,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "hairspray",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 1760,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "flare",
+     "pressedTick": 1531,
+     "waitTicks": 0,
+     "servedTick": 1760,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1759
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2242,
+      "from": "sliding",
+      "playerDollars": 20,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.firecrackers"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "firecrackers",
+     "pressedTick": 1831,
+     "waitTicks": 83,
+     "servedTick": 2242,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2241
+    },
+    {
+     "orderId": "order_8",
+     "left": {
+      "tick": 3560,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.lighter"
+      ]
+     },
+     "uid": "bought.8",
+     "item": "lighter",
+     "pressedTick": 3331,
+     "waitTicks": 0,
+     "servedTick": 3560,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 3559
+    }
+   ],
+   "mostStanding": 7,
+   "mostByFloor": 3,
+   "headYawMoved": 170,
+   "refusedSpends": 0,
+   "named": 1,
+   "namedThings": 1,
+   "nearestNamedDegrees": 76.7
+  },
+  {
+   "seed": 8,
+   "ticks": 9952,
+   "over": true,
+   "presses": 34,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 190,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.quarters"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "quarters",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 140,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.camera"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "camera",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 90,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "boombox",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 70,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "hairspray",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "flare",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 2242,
+      "from": "sliding",
+      "playerDollars": 30,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.firecrackers"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "firecrackers",
+     "pressedTick": 1531,
+     "waitTicks": 373,
+     "servedTick": 2242,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2241
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 2996,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.bottle_rocket"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "bottle_rocket",
+     "pressedTick": 1831,
+     "waitTicks": 524,
+     "servedTick": 2996,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2995
+    }
+   ],
+   "mostStanding": 5,
+   "mostByFloor": 3,
+   "headYawMoved": 170,
+   "refusedSpends": 0,
+   "named": 2,
+   "namedThings": 2,
+   "nearestNamedDegrees": 76.7
+  },
+  {
+   "seed": 9,
+   "ticks": 26660,
+   "over": true,
+   "presses": 89,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 160,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.camera"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "camera",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 110,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "boombox",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 860,
+      "from": "sliding",
+      "playerDollars": 90,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "hairspray",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 860,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 859
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1160,
+      "from": "sliding",
+      "playerDollars": 70,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "flare",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1160,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1159
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1460,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.firecrackers"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "firecrackers",
+     "pressedTick": 1231,
+     "waitTicks": 0,
+     "servedTick": 1460,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1459
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 2241,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.bottle_rocket"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "bottle_rocket",
+     "pressedTick": 1531,
+     "waitTicks": 383,
+     "servedTick": 2241,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2240
+    },
+    {
+     "orderId": "order_7",
+     "left": {
+      "tick": 3194,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.lighter"
+      ]
+     },
+     "uid": "bought.7",
+     "item": "lighter",
+     "pressedTick": 2731,
+     "waitTicks": 0,
+     "servedTick": 3194,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 3193
+    },
+    {
+     "orderId": "order_8",
+     "left": {
+      "tick": 6260,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.8",
+     "item": "hairspray",
+     "pressedTick": 6031,
+     "waitTicks": 0,
+     "servedTick": 6260,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 6259
+    },
+    {
+     "orderId": "order_9",
+     "left": {
+      "tick": 8360,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.9",
+     "item": "lighter",
+     "pressedTick": 8131,
+     "waitTicks": 0,
+     "servedTick": 8360,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 8359
+    },
+    {
+     "orderId": "order_10",
+     "left": {
+      "tick": 10760,
+      "from": "sliding",
+      "playerDollars": 30,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.quarters"
+      ]
+     },
+     "uid": "bought.10",
+     "item": "quarters",
+     "pressedTick": 10531,
+     "waitTicks": 0,
+     "servedTick": 10760,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 10759
+    },
+    {
+     "orderId": "order_11",
+     "left": {
+      "tick": 12133,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.again"
+      ]
+     },
+     "uid": "bought.11",
+     "item": "hairspray",
+     "pressedTick": 11431,
+     "waitTicks": 440,
+     "servedTick": 12133,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 12132
+    },
+    {
+     "orderId": "order_12",
+     "left": {
+      "tick": 14960,
+      "from": "sliding",
+      "playerDollars": 30,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.dice"
+      ]
+     },
+     "uid": "bought.12",
+     "item": "dice",
+     "pressedTick": 14731,
+     "waitTicks": 0,
+     "servedTick": 14960,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 14959
+    },
+    {
+     "orderId": "order_13",
+     "left": {
+      "tick": 15650,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.peanuts"
+      ]
+     },
+     "uid": "bought.13",
+     "item": "peanuts",
+     "pressedTick": 15031,
+     "waitTicks": 390,
+     "servedTick": 15650,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 15649
+    },
+    {
+     "orderId": "order_14",
+     "left": {
+      "tick": 16337,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": [
+       "buy.ball"
+      ]
+     },
+     "uid": "bought.14",
+     "item": "ball",
+     "pressedTick": 15631,
+     "waitTicks": 332,
+     "servedTick": 16337,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 16336
+    },
+    {
+     "orderId": "order_15",
+     "left": {
+      "tick": 19137,
+      "from": "sliding",
+      "playerDollars": 10,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.tonic"
+      ]
+     },
+     "uid": "bought.15",
+     "item": "tonic",
+     "pressedTick": 18631,
+     "waitTicks": 277,
+     "servedTick": 19137,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 19136
+    },
+    {
+     "orderId": "order_16",
+     "left": {
+      "tick": 19612,
+      "from": "waiting",
+      "playerDollars": 0,
+      "priceDollars": 10,
+      "nightOver": false,
+      "events": []
+     },
+     "uid": "bought.16",
+     "item": "lighter",
+     "pressedTick": 18931,
+     "waitTicks": 474,
+     "servedTick": null,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": true,
+     "lastPhase": "waiting",
+     "lastTick": 19611
+    }
+   ],
+   "mostStanding": 8,
+   "mostByFloor": 3,
+   "headYawMoved": 170,
+   "refusedSpends": 0,
+   "named": 8,
+   "namedThings": 8,
+   "nearestNamedDegrees": 74.2
+  },
+  {
+   "seed": 10,
+   "ticks": 10481,
+   "over": true,
+   "presses": 35,
+   "orders": [
+    {
+     "orderId": "order_1",
+     "left": {
+      "tick": 260,
+      "from": "sliding",
+      "playerDollars": 150,
+      "priceDollars": 50,
+      "nightOver": false,
+      "events": [
+       "buy.boombox"
+      ]
+     },
+     "uid": "bought.1",
+     "item": "boombox",
+     "pressedTick": 31,
+     "waitTicks": 0,
+     "servedTick": 260,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 259
+    },
+    {
+     "orderId": "order_2",
+     "left": {
+      "tick": 560,
+      "from": "sliding",
+      "playerDollars": 130,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.hairspray"
+      ]
+     },
+     "uid": "bought.2",
+     "item": "hairspray",
+     "pressedTick": 331,
+     "waitTicks": 0,
+     "servedTick": 560,
+     "byFloor": false,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 559
+    },
+    {
+     "orderId": "order_3",
+     "left": {
+      "tick": 964,
+      "from": "sliding",
+      "playerDollars": 110,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.flare"
+      ]
+     },
+     "uid": "bought.3",
+     "item": "flare",
+     "pressedTick": 631,
+     "waitTicks": 0,
+     "servedTick": 964,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 963
+    },
+    {
+     "orderId": "order_4",
+     "left": {
+      "tick": 1194,
+      "from": "sliding",
+      "playerDollars": 80,
+      "priceDollars": 20,
+      "nightOver": false,
+      "events": [
+       "buy.firecrackers"
+      ]
+     },
+     "uid": "bought.4",
+     "item": "firecrackers",
+     "pressedTick": 931,
+     "waitTicks": 0,
+     "servedTick": 1194,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1193
+    },
+    {
+     "orderId": "order_5",
+     "left": {
+      "tick": 1537,
+      "from": "sliding",
+      "playerDollars": 50,
+      "priceDollars": 30,
+      "nightOver": false,
+      "events": [
+       "buy.bottle_rocket"
+      ]
+     },
+     "uid": "bought.5",
+     "item": "bottle_rocket",
+     "pressedTick": 1231,
+     "waitTicks": 43,
+     "servedTick": 1537,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 1536
+    },
+    {
+     "orderId": "order_6",
+     "left": {
+      "tick": 2289,
+      "from": "sliding",
+      "playerDollars": 0,
+      "priceDollars": 40,
+      "nightOver": false,
+      "events": [
+       "buy.extinguisher"
+      ]
+     },
+     "uid": "bought.6",
+     "item": "extinguisher",
+     "pressedTick": 1531,
+     "waitTicks": 416,
+     "servedTick": 2289,
+     "byFloor": true,
+     "stillWaiting": false,
+     "dropped": false,
+     "lastPhase": "sliding",
+     "lastTick": 2288
+    }
+   ],
+   "mostStanding": 4,
+   "mostByFloor": 3,
+   "headYawMoved": 170,
+   "refusedSpends": 0,
+   "named": 2,
+   "namedThings": 2,
+   "nearestNamedDegrees": 74.4
+  }
+ ]
+}

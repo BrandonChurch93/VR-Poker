@@ -1050,14 +1050,31 @@ describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrit
     tracker.restore();
   });
 
+  // The two runs of one event stream are made in two tests, one run each (the lead's B851, 5): together in one
+  // test they took 76 to 77.5 s of its 90 s. What was asserted in the one test is asserted in the two: the first
+  // run plays 21 hands or more; the second run is the first, deeply equal and the same JSON. No limit is changed.
+  // The second test, run without the first (a name filter), makes the first run itself.
+  const determinismSeeds: readonly [number, number, number] = [3101, 3102, 3103];
+  const oneDeterminismRun = (): ReturnType<typeof runThreeNightLiveSession> => runThreeNightLiveSession({ seeds: determinismSeeds, handsPerNight: 7, verify3D: false });
+  let determinismRunA: ReturnType<typeof runThreeNightLiveSession> | null = null;
+
+  it(
+    "plays the first of two independent 3-night, 21+ hand runs of the same event stream",
+    () => {
+      determinismRunA = oneDeterminismRun();
+      expect(determinismRunA.totalHandsPlayed).toBeGreaterThanOrEqual(21);
+    },
+    90_000,
+  );
+
   it(
     "achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream",
     () => {
-      const seeds: readonly [number, number, number] = [3101, 3102, 3103];
-      const runA = runThreeNightLiveSession({ seeds, handsPerNight: 7, verify3D: false });
-      const runB = runThreeNightLiveSession({ seeds, handsPerNight: 7, verify3D: false });
+      const runA = determinismRunA ?? oneDeterminismRun();
+      const runB = oneDeterminismRun();
 
       expect(runA.totalHandsPlayed).toBeGreaterThanOrEqual(21);
+      expect(runB).not.toBe(runA);
       expect(runB).toEqual(runA);
       expect(JSON.stringify(runB)).toBe(JSON.stringify(runA));
     },
