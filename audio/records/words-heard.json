@@ -21852,6 +21852,262 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:27 AM MT",
    "file": "out/work/sound/rest-cuts/A6.82.take1/A6.82.wav"
+  },
+  "a7a66bba449084bb74cec68e3fe0ce9bf2290874ef773b5141a2a5107a198085:small.en": {
+   "text": "Vince, I can pay you back. Next week. That was good.",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.756
+    },
+    {
+     "w": "I",
+     "start": 0.94,
+     "end": 0.96,
+     "p": 0.979
+    },
+    {
+     "w": "can",
+     "start": 0.96,
+     "end": 1.12,
+     "p": 0.994
+    },
+    {
+     "w": "pay",
+     "start": 1.12,
+     "end": 1.28,
+     "p": 0.999
+    },
+    {
+     "w": "you",
+     "start": 1.28,
+     "end": 1.4,
+     "p": 0.996
+    },
+    {
+     "w": "back.",
+     "start": 1.4,
+     "end": 1.72,
+     "p": 0.998
+    },
+    {
+     "w": "Next",
+     "start": 2.24,
+     "end": 2.42,
+     "p": 0.991
+    },
+    {
+     "w": "week.",
+     "start": 2.42,
+     "end": 2.76,
+     "p": 0.993
+    },
+    {
+     "w": "That",
+     "start": 3.34,
+     "end": 3.44,
+     "p": 0.766
+    },
+    {
+     "w": "was",
+     "start": 3.44,
+     "end": 3.64,
+     "p": 0.998
+    },
+    {
+     "w": "good.",
+     "start": 3.64,
+     "end": 3.9,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:28 AM MT",
+   "file": "audio/voice/source/rest.A10.m03.take1.wav"
+  },
+  "a7a66bba449084bb74cec68e3fe0ce9bf2290874ef773b5141a2a5107a198085:medium.en": {
+   "text": "Vince, I can pay you back! Next week. That was good.",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.891
+    },
+    {
+     "w": "I",
+     "start": 0.8,
+     "end": 0.98,
+     "p": 0.989
+    },
+    {
+     "w": "can",
+     "start": 0.98,
+     "end": 1.12,
+     "p": 0.994
+    },
+    {
+     "w": "pay",
+     "start": 1.12,
+     "end": 1.28,
+     "p": 0.998
+    },
+    {
+     "w": "you",
+     "start": 1.28,
+     "end": 1.46,
+     "p": 0.998
+    },
+    {
+     "w": "back!",
+     "start": 1.46,
+     "end": 1.78,
+     "p": 0.999
+    },
+    {
+     "w": "Next",
+     "start": 2.28,
+     "end": 2.48,
+     "p": 0.953
+    },
+    {
+     "w": "week.",
+     "start": 2.48,
+     "end": 2.8,
+     "p": 0.996
+    },
+    {
+     "w": "That",
+     "start": 3.3,
+     "end": 3.48,
+     "p": 0.973
+    },
+    {
+     "w": "was",
+     "start": 3.48,
+     "end": 3.66,
+     "p": 0.998
+    },
+    {
+     "w": "good.",
+     "start": 3.66,
+     "end": 3.94,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 3:28 AM MT",
+   "file": "audio/voice/source/rest.A10.m03.take1.wav"
+  },
+  "868b1c7595dde37b7c655bac7e3a447b2b20299261cd3fbde07391f664fbb0d7:small.en": {
+   "text": "Vince, I can pay you back, next week.",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.555
+    },
+    {
+     "w": "I",
+     "start": 0.94,
+     "end": 0.98,
+     "p": 0.982
+    },
+    {
+     "w": "can",
+     "start": 0.98,
+     "end": 1.12,
+     "p": 0.988
+    },
+    {
+     "w": "pay",
+     "start": 1.12,
+     "end": 1.28,
+     "p": 0.998
+    },
+    {
+     "w": "you",
+     "start": 1.28,
+     "end": 1.4,
+     "p": 0.996
+    },
+    {
+     "w": "back,",
+     "start": 1.4,
+     "end": 1.7,
+     "p": 0.998
+    },
+    {
+     "w": "next",
+     "start": 2.1,
+     "end": 2.42,
+     "p": 0.99
+    },
+    {
+     "w": "week.",
+     "start": 2.42,
+     "end": 2.74,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:28 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.A10.m03.take1/A10.22.wav"
+  },
+  "fc0aea0bd398a985a7c54212f14b38245aa010bd97e5ef00a3a0018e9eec4b86:small.en": {
+   "text": "That was good.",
+   "words": [
+    {
+     "w": "That",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.474
+    },
+    {
+     "w": "was",
+     "start": 0.3,
+     "end": 0.48,
+     "p": 0.997
+    },
+    {
+     "w": "good.",
+     "start": 0.48,
+     "end": 0.76,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:28 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.A10.m03.take1/A10.22a.wav"
+  },
+  "fc0aea0bd398a985a7c54212f14b38245aa010bd97e5ef00a3a0018e9eec4b86:medium.en": {
+   "text": "That was good.",
+   "words": [
+    {
+     "w": "That",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.633
+    },
+    {
+     "w": "was",
+     "start": 0.32,
+     "end": 0.54,
+     "p": 0.997
+    },
+    {
+     "w": "good.",
+     "start": 0.54,
+     "end": 0.8,
+     "p": 0.995
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 3:28 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.A10.m03.take1/A10.22a.wav"
   }
  },
  "rows": {
@@ -30042,6 +30298,131 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:27 AM MT"
+  },
+  "A10.22": {
+   "id": "A10.22",
+   "piece": "rest.A10.m03",
+   "take": "rest.A10.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Vince, I can pay you back! Next week.",
+   "cut": {
+    "file": "audio/voice/source/rest.A10.m03.take1.wav",
+    "start": 0,
+    "end": 3.055
+   },
+   "sha256": "868b1c7595dde37b",
+   "first": {
+    "model": "small.en",
+    "heard": "Vince, I can pay you back, next week.",
+    "pass": true,
+    "want": [
+     "vince",
+     "i",
+     "can",
+     "pay",
+     "you",
+     "back",
+     "next",
+     "week"
+    ],
+    "got": [
+     "vince",
+     "i",
+     "can",
+     "pay",
+     "you",
+     "back",
+     "next",
+     "week"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:28 AM MT"
+  },
+  "A10.22a": {
+   "id": "A10.22a",
+   "piece": "rest.A10.m03",
+   "take": "rest.A10.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Now is good.",
+   "cut": {
+    "file": "audio/voice/source/rest.A10.m03.take1.wav",
+    "start": 3.14,
+    "end": 4.23
+   },
+   "sha256": "fc0aea0bd398a985",
+   "first": {
+    "model": "small.en",
+    "heard": "That was good.",
+    "pass": false,
+    "want": [
+     "now",
+     "is",
+     "good"
+    ],
+    "got": [
+     "that",
+     "was",
+     "good"
+    ],
+    "missing": [
+     "now",
+     "is"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "that",
+     "was"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "That was good.",
+    "pass": false,
+    "want": [
+     "now",
+     "is",
+     "good"
+    ],
+    "got": [
+     "that",
+     "was",
+     "good"
+    ],
+    "missing": [
+     "now",
+     "is"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "that",
+     "was"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 3:28 AM MT"
   }
  }
 }

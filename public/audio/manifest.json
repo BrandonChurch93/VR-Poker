@@ -7479,6 +7479,117 @@
     ]
    }
   },
+  "A10.22": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A10.22",
+     "seconds": 3.055,
+     "loop": null,
+     "lufs": -17.2,
+     "peakDb": -1.8,
+     "index": 0,
+     "id": "A10.22",
+     "take": 1,
+     "source": "audio/voice/cuts/A10.22.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 2.94
+    },
+    "firstWordAfterSound": 0.241,
+    "words": [
+     {
+      "w": "Vince,",
+      "start": 0.261,
+      "end": 0.543
+     },
+     {
+      "w": "I",
+      "start": 0.904,
+      "end": 0.925
+     },
+     {
+      "w": "can",
+      "start": 1.005,
+      "end": 1.105
+     },
+     {
+      "w": "pay",
+      "start": 1.166,
+      "end": 1.266
+     },
+     {
+      "w": "you",
+      "start": 1.306,
+      "end": 1.387
+     },
+     {
+      "w": "back!",
+      "start": 1.467,
+      "end": 1.728
+     },
+     {
+      "w": "Next",
+      "start": 2.311,
+      "end": 2.492
+     },
+     {
+      "w": "week.",
+      "start": 2.573,
+      "end": 2.754
+     }
+    ]
+   }
+  },
+  "A10.22a": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A10.22a",
+     "seconds": 1.09,
+     "loop": null,
+     "lufs": -17.8,
+     "peakDb": -3.4,
+     "index": 0,
+     "id": "A10.22a",
+     "take": 1,
+     "source": "audio/voice/cuts/A10.22a.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 0.97
+    },
+    "firstWordAfterSound": 0.11,
+    "words": [
+     {
+      "w": "Now",
+      "start": 0.14,
+      "end": 0.3
+     },
+     {
+      "w": "is",
+      "start": 0.38,
+      "end": 0.54
+     },
+     {
+      "w": "good.",
+      "start": 0.62,
+      "end": 0.86
+     }
+    ]
+   }
+  },
   "A10.38": {
    "kind": "line",
    "pieces": [
@@ -12682,6 +12793,16 @@
    ]
   },
   {
+   "row": "A10.22a",
+   "id": "A10.22a",
+   "piece": "rest.A10.m03",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Now is good.\"; small.en heard \"That was good.\"; medium.en heard \"That was good.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+    "the first word starts late after the file's first sound (Decision B48): \"Now\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
    "row": "A13.01",
    "id": "A13.01",
    "piece": "rest.A13.m02",
@@ -13964,6 +14085,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"I'm\" starts at 0.201 s, the file sounds from 0.02 s, 0.181 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A10.22",
+   "id": "A10.22",
+   "piece": "rest.A10.m03",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Vince,\" starts at 0.261 s, the file sounds from 0.02 s, 0.241 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -42157,6 +42287,208 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"I'm\" starts at 0.201 s, the file sounds from 0.02 s, 0.181 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A10.22",
+    "piece": "rest.A10.m03",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/A10.22.wav",
+    "gainDb": 0,
+    "seconds": 3.055,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 2.94
+     },
+     "firstWordAfterSound": 0.241,
+     "movedBy": {
+      "start": {
+       "w": "Next",
+       "by": 0.071,
+       "timing": 2.24,
+       "tool": 2.311
+      },
+      "end": {
+       "w": "week.",
+       "by": 0.366,
+       "timing": 3.12,
+       "tool": 2.754
+      }
+     },
+     "words": [
+      {
+       "w": "Vince,",
+       "start": 0.261,
+       "end": 0.543
+      },
+      {
+       "w": "I",
+       "start": 0.904,
+       "end": 0.925
+      },
+      {
+       "w": "can",
+       "start": 1.005,
+       "end": 1.105
+      },
+      {
+       "w": "pay",
+       "start": 1.166,
+       "end": 1.266
+      },
+      {
+       "w": "you",
+       "start": 1.306,
+       "end": 1.387
+      },
+      {
+       "w": "back!",
+       "start": 1.467,
+       "end": 1.728
+      },
+      {
+       "w": "Next",
+       "start": 2.311,
+       "end": 2.492
+      },
+      {
+       "w": "week.",
+       "start": 2.573,
+       "end": 2.754
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A10.22.ogg",
+      "bytes": 28215,
+      "sha256": "ae514bd14a793f4f",
+      "seconds": 3.055,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 146640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.055 s on disk against 3.055 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.2,
+      "timing": "public/audio/opus/voice/A10.22.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A10.22.mp3",
+      "bytes": 24980,
+      "sha256": "3819a3e98a7b4257",
+      "seconds": 3.055,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 146640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.055 s on disk against 3.055 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -17.4,
+      "timing": "public/audio/mp3/voice/A10.22.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Vince,\" starts at 0.261 s, the file sounds from 0.02 s, 0.241 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A10.22a",
+    "piece": "rest.A10.m03",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A10.22a.wav",
+    "gainDb": 0,
+    "seconds": 1.09,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.97
+     },
+     "firstWordAfterSound": 0.11,
+     "words": [
+      {
+       "w": "Now",
+       "start": 0.14,
+       "end": 0.3
+      },
+      {
+       "w": "is",
+       "start": 0.38,
+       "end": 0.54
+      },
+      {
+       "w": "good.",
+       "start": 0.62,
+       "end": 0.86
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A10.22a.ogg",
+      "bytes": 11199,
+      "sha256": "44c6cc748d3aa7e5",
+      "seconds": 1.09,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 52320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.090 s on disk against 1.090 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.8,
+      "timing": "public/audio/opus/voice/A10.22a.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A10.22a.mp3",
+      "bytes": 9236,
+      "sha256": "10eb3642c2dbd427",
+      "seconds": 1.09,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 52320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.090 s on disk against 1.090 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/mp3/voice/A10.22a.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Now is good.\"; small.en heard \"That was good.\"; medium.en heard \"That was good.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+     "the first word starts late after the file's first sound (Decision B48): \"Now\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
