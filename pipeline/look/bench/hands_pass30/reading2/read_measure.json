@@ -1,12 +1,54 @@
 {
  "rough": {
-  "face_px": 79314,
-  "face_centre": [
-   1138,
-   784
-  ],
-  "face_radius_px": 158.9,
-  "cloth_px_within_1_25_radius": 0,
-  "face_radius_px_before_in_hands_pass30_reading": 112.8
+  "now": {
+   "face_px": 79314,
+   "face_centre": [
+    1138,
+    784
+   ],
+   "face_radius_px": 158.9,
+   "cloth_px_within_1_25_radius": 0,
+   "step_mean_within_0_9_radius": 2.23,
+   "step_99th_within_0_9_radius": 39.6,
+   "brightness_mean_within_0_9_radius": 89.7
+  },
+  "before": {
+   "face_px": 40001,
+   "face_centre": [
+    1210,
+    764
+   ],
+   "face_radius_px": 112.8,
+   "cloth_px_within_1_25_radius": 0,
+   "step_mean_within_0_9_radius": 3.14,
+   "step_99th_within_0_9_radius": 54.1,
+   "brightness_mean_within_0_9_radius": 89.5
+  }
+ },
+ "film": {
+  "now": {
+   "face_px": 66003,
+   "face_centre": [
+    1137,
+    787
+   ],
+   "face_radius_px": 144.9,
+   "cloth_px_within_1_25_radius": 0,
+   "step_mean_within_0_9_radius": 1.09,
+   "step_99th_within_0_9_radius": 7.5,
+   "brightness_mean_within_0_9_radius": 93.3
+  },
+  "before": {
+   "face_px": 33003,
+   "face_centre": [
+    1209,
+    767
+   ],
+   "face_radius_px": 102.5,
+   "cloth_px_within_1_25_radius": 0,
+   "step_mean_within_0_9_radius": 1.36,
+   "step_99th_within_0_9_radius": 9.3,
+   "brightness_mean_within_0_9_radius": 93.2
+  }
  }
 }
