@@ -131,7 +131,11 @@ on Dec 4, 2026:
 
 ## What a man's scene reads to answer a use with his body and face (B369, point 4; B381, point 3)
 
-Written and not yet run on this branch (Dec 5, 02:31 sandbox UTC); it is the commit after the talk's.
+In the commit `5c8bb3ab37926051700767ecdf2d5d216e82eaad`. MEASURED on it by `tests/shop.through-game.test.ts`
+(99 tests): each of the 98 events with a moment, played by its gag, is one `thing_done` in
+`world.game.happenings` on the tick after the shop's step took it up, is in the night's transcript, and is told
+to the talk exactly once; a line of its moment starts. Broken on purpose once (the shop's own telling left on
+beside the game's): 98 of 99 failed. The talk's and the shop's test files on it: 44 files, 564 tests, 0 failed.
 
 - The field: `world.game.happenings`, a happening `{ kind: "thing_done", name, man, tick, hand }`. `name` is the
   event's name in `script/shop_events.json` (`use.lighter.flame.sal`, `hands.slap.vince`, `buy.flare`), `man` the
