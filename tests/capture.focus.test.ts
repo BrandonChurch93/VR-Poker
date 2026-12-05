@@ -4,7 +4,7 @@
 // and returns to base focusM within 0.2 s when lowered or looked away from.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config, look } from "../src/core/config";
-import { lensForEyes } from "../src/capture/focus";
+import { lensForEyes, readingFocusTarget, readingRadiusShare } from "../src/capture/focus";
 import { system as uiSystem } from "../src/ui/system";
 import type { Ctx, Inputs, Quat, World } from "../src/core/world";
 
@@ -141,5 +141,42 @@ describe("desktop film-tier reading focus (B542 2 & B550 3-4)", () => {
       uiSystem.step(world, inputs, world.tick, ctx);
     }
     expect(lensForEyes(world, base).focusM).toBeCloseTo(base.focusM, 4);
+  });
+
+  it("B725 (1): narrows lens radius only as needed for <= 1 px corner blur circle at 2720x1530, never under 0.15 of rest", () => {
+    const base = look.lens;
+    const tanHalf = Math.tan(((70 * Math.PI) / 180) / 2);
+
+    // At 0 delta (square to eye), share is 1 (no narrowing).
+    expect(readingRadiusShare(0, base.radiusM)).toBe(1);
+    // Moderate tilt requiring narrowing: CoC at returned radius equals 1 px exactly.
+    const midDelta = 0.6; // 1/m -> R_max = tan(35 deg) / (1530 * 0.6) = 0.0007628 m -> share ~0.5085 at 1.5 mm rest
+    const midShare = readingRadiusShare(midDelta, base.radiusM);
+    expect(midShare).toBeGreaterThan(0.15);
+    expect(midShare).toBeLessThan(1);
+    const midCocPx = (1530 / tanHalf) * (base.radiusM * midShare) * midDelta;
+    expect(midCocPx).toBeCloseTo(1, 5);
+    // Extreme tilt floors at 0.15 of rest radius.
+    expect(readingRadiusShare(10, base.radiusM)).toBe(0.15);
+
+    // Verify lensForEyes blends radiusM by share * blend.
+    const { world, ctx, inputs } = makeWorld();
+    const ticks02s = Math.round(0.2 * ctx.clock.tickHz);
+    // Steeply tilted ranking card (45 deg pitch from vertical) at 0.35 m so corners span depth.
+    const tiltRad = (45 * Math.PI) / 180;
+    const cardQ: Quat = [Math.sin(tiltRad / 2), 0, 0, Math.cos(tiltRad / 2)];
+    (world.things as unknown as { list: unknown[] }).list = [
+      { id: "ranking_card", kind: "ranking_card", where: "hand", heldBy: "right", owner: "You", p: [0, 1.32, 0.37], q: cardQ },
+    ];
+    const target = readingFocusTarget(world);
+    expect(target.maxInvDelta).toBeGreaterThan(0.4);
+    for (let i = 1; i <= ticks02s; i++) {
+      world.tick = i;
+      uiSystem.step(world, inputs, world.tick, ctx);
+    }
+    const lens = lensForEyes(world, base);
+    const expectedShare = readingRadiusShare(target.maxInvDelta, base.radiusM);
+    expect(lens.radiusM).toBeCloseTo(base.radiusM * expectedShare, 6);
+    expect(lens.radiusM).toBeGreaterThanOrEqual(base.radiusM * 0.15 - 1e-9);
   });
 });

@@ -289,7 +289,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   const roughUnlit = roughBatch ? new RoughUnlitWordsBatch() : null;
   const roughLit = roughBatch ? new RoughLitWordsBatch() : null;
   if (roughUnlit && roughLit) {
-    group.add(roughUnlit.mesh, roughLit.mesh);
+    group.add(roughUnlit.mesh, roughLit.mesh, roughLit.helpMesh);
   }
 
   /** The speakers' round face pictures, once the heads are built; until then a caption wears a flagged disc. */

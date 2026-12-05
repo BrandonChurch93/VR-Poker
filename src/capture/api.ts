@@ -73,8 +73,9 @@ const note = (text: string) => console.warn(`VR Poker: ${text}`);
 
 export const createStage = (o: StageOptions) => {
   const clock = clockNumbers();
-  const roughSamples = Math.max(1, Math.floor(config.tiers.rough.samples));
-  const gl = o.canvas.getContext("webgl2", { antialias: roughSamples > 1, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+  // B767 (2): the flat-screen canvas only receives the final graded fullscreen quad (samples are paid for once
+  // inside Sampler's msaaSample target, never twice on the default framebuffer).
+  const gl = o.canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
   if (!gl) throw new Error("no-webgl2");
   const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, context: gl });
   renderer.setPixelRatio(1);
@@ -643,6 +644,9 @@ export const createStage = (o: StageOptions) => {
         // Open item for the Look lock (Phase 3): the look in the headset, seen in a headset.
         const g = gradeNumbers();
         useHeadsetGrade(renderer, { exposure: g.exposure, toneCurve: g.toneCurve, gain: [g.gain[0], g.gain[1], g.gain[2]], lift: [g.lift[0], g.lift[1], g.lift[2]], saturation: g.saturation });
+        // B767 (2): release flat-screen sampler targets at headset session start (drawHeadset renders straight to XR);
+        // they are reallocated on demand when flat-screen drawing resumes after the session ends.
+        sampler.releaseTargets();
         headsetHands = headsetSource(() => started.latest(), night.engine.lastInputs ?? stillInputs(night.engine.world.tick, config));
         headset = started;
         return api.headset.state();

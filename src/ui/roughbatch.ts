@@ -85,17 +85,45 @@ class RgbaAtlas {
         this.data.set(src.data.subarray(srcStart, srcStart + rowBytes), dstStart);
       }
     } else {
+      // Box-averaged downsample so shrinking a caption plate into the 1024x1024 atlas preserves crisp anti-aliased strokes (B738 2c).
+      const scaleX = src.width / w;
+      const scaleY = src.height / h;
       for (let y = 0; y < h; y++) {
-        const sy = Math.min(src.height - 1, Math.floor(((y + 0.5) * src.height) / h));
+        const sy0 = Math.max(0, Math.floor(y * scaleY));
+        const sy1 = Math.min(src.height, Math.max(sy0 + 1, Math.ceil((y + 1) * scaleY)));
         const atlasRow = this.height - 1 - (dstY + y);
         let dstOff = (atlasRow * this.width + dstX) * 4;
         for (let x = 0; x < w; x++) {
-          const sx = Math.min(src.width - 1, Math.floor(((x + 0.5) * src.width) / w));
-          const srcOff = (sy * src.width + sx) * 4;
-          this.data[dstOff] = src.data[srcOff];
-          this.data[dstOff + 1] = src.data[srcOff + 1];
-          this.data[dstOff + 2] = src.data[srcOff + 2];
-          this.data[dstOff + 3] = src.data[srcOff + 3];
+          const sx0 = Math.max(0, Math.floor(x * scaleX));
+          const sx1 = Math.min(src.width, Math.max(sx0 + 1, Math.ceil((x + 1) * scaleX)));
+          let r = 0;
+          let g = 0;
+          let b = 0;
+          let a = 0;
+          let cnt = 0;
+          for (let sy = sy0; sy < sy1; sy++) {
+            let srcOff = (sy * src.width + sx0) * 4;
+            for (let sx = sx0; sx < sx1; sx++) {
+              const sa = src.data[srcOff + 3];
+              r += src.data[srcOff] * sa;
+              g += src.data[srcOff + 1] * sa;
+              b += src.data[srcOff + 2] * sa;
+              a += sa;
+              cnt++;
+              srcOff += 4;
+            }
+          }
+          if (a > 0) {
+            this.data[dstOff] = Math.round(r / a);
+            this.data[dstOff + 1] = Math.round(g / a);
+            this.data[dstOff + 2] = Math.round(b / a);
+            this.data[dstOff + 3] = Math.round(a / cnt);
+          } else {
+            this.data[dstOff] = 0;
+            this.data[dstOff + 1] = 0;
+            this.data[dstOff + 2] = 0;
+            this.data[dstOff + 3] = 0;
+          }
           dstOff += 4;
         }
       }
@@ -125,12 +153,12 @@ class RgbaAtlas {
   }
 }
 
-/** 4 fixed slots in a 2048x2048 unlit atlas: Sal, Vince, Donnie captions + hand-name plate. */
+/** 4 fixed slots in a 1024x1024 unlit atlas (B738 2c): Sal, Vince, Donnie captions + hand-name plate. */
 const UNLIT_SLOTS = [
-  { x: 2, y: 2, maxW: 2044, maxH: 540 },
-  { x: 2, y: 550, maxW: 2044, maxH: 540 },
-  { x: 2, y: 1098, maxW: 2044, maxH: 540 },
-  { x: 2, y: 1646, maxW: 2044, maxH: 390 },
+  { x: 2, y: 2, maxW: 1020, maxH: 268 },
+  { x: 2, y: 274, maxW: 1020, maxH: 268 },
+  { x: 2, y: 546, maxW: 1020, maxH: 268 },
+  { x: 2, y: 818, maxW: 1020, maxH: 196 },
 ] as const;
 
 const QUAD_LOCAL_CORNERS = [
@@ -186,7 +214,7 @@ const MAX_UNLIT_QUADS = 24;
  */
 export class RoughUnlitWordsBatch {
   readonly mesh: THREE.Mesh;
-  private readonly atlas = new RgbaAtlas(2048, 2048);
+  private readonly atlas = new RgbaAtlas(1024, 1024);
   private readonly solidUv: UvRect;
   private readonly geometry: THREE.BufferGeometry;
   private readonly material: THREE.MeshBasicMaterial;
@@ -202,7 +230,7 @@ export class RoughUnlitWordsBatch {
   private activeQuads = 0;
 
   constructor() {
-    this.solidUv = this.atlas.fillSolid(2044, 2044, 4, 4, 255, 255, 255, 255);
+    this.solidUv = this.atlas.fillSolid(2, 1018, 4, 4, 255, 255, 255, 255);
     const geom = new THREE.BufferGeometry();
     this.posAttr = new THREE.BufferAttribute(this.positions, 3);
     this.posAttr.setUsage(THREE.DynamicDrawUsage);
@@ -462,10 +490,8 @@ const trs = (pos: [number, number, number], rot: [number, number, number] = [0, 
   return m.compose(new THREE.Vector3(pos[0], pos[1], pos[2]), q, new THREE.Vector3(1, 1, 1));
 };
 
-const HELP_SLOT = { x: 4, y: 4, maxW: 1016, maxH: 1490 } as const;
-const DIAL_SLOT = { x: 4, y: 1520, maxW: 192, maxH: 192 } as const;
-const LEATHER_SLOT = { x: 220, y: 1520, maxW: 128, maxH: 128 } as const;
-const WHITE_SLOT = { x: 372, y: 1520, w: 16, h: 16 } as const;
+const DIAL_SLOT = { x: 4, y: 4, maxW: 192, maxH: 192 } as const;
+const WHITE_SLOT = { x: 204, y: 4, w: 16, h: 16 } as const;
 
 export interface RoughLitUpdate {
   watchVisible: boolean;
@@ -479,18 +505,24 @@ export interface RoughLitUpdate {
 }
 
 /**
- * Single room-lit draw call for the watch hardware, analog dial, and pocket help card (front + back)
- * on the rough tier. Zero emissive, zero shadow casting.
+ * Room-lit rough-tier watch (256x256 atlas: dial + solid white) plus a separate lazy help-card mesh
+ * whose texture is allocated once on first helpOpen and kept for the rest of the night (B738 2a, 2d).
+ * Zero emissive, zero shadow casting.
  */
 export class RoughLitWordsBatch {
   readonly mesh: THREE.Mesh;
-  private readonly atlas = new RgbaAtlas(1024, 2048);
+  readonly helpMesh: THREE.Mesh;
+  private readonly atlas = new RgbaAtlas(256, 256);
+  private helpAtlas: RgbaAtlas | null = null;
+  private helpWhiteUv: UvRect = { u0: 0, v0: 0, u1: 0, v1: 0 };
   private readonly watchPart: BakedPart;
   private readonly helpFrontPart: BakedPart;
-  private readonly helpBackPart: BakedPart;
-  private readonly helpTabPart: BakedPart;
+  private helpBackPart: BakedPart;
+  private helpTabPart: BakedPart;
   private readonly geometry: THREE.BufferGeometry;
   private readonly material: THREE.MeshStandardMaterial;
+  private readonly helpGeometry: THREE.BufferGeometry;
+  private readonly helpMaterial: THREE.MeshStandardMaterial;
   private readonly positions: Float32Array;
   private readonly normals: Float32Array;
   private readonly uvs: Float32Array;
@@ -501,6 +533,16 @@ export class RoughLitWordsBatch {
   private readonly uvAttr: THREE.BufferAttribute;
   private readonly colAttr: THREE.BufferAttribute;
   private readonly idxAttr: THREE.BufferAttribute;
+  private readonly helpPositions: Float32Array;
+  private readonly helpNormals: Float32Array;
+  private readonly helpUvs: Float32Array;
+  private readonly helpColors: Float32Array;
+  private readonly helpIndices: Uint16Array;
+  private readonly helpPosAttr: THREE.BufferAttribute;
+  private readonly helpNormAttr: THREE.BufferAttribute;
+  private readonly helpUvAttr: THREE.BufferAttribute;
+  private readonly helpColAttr: THREE.BufferAttribute;
+  private readonly helpIdxAttr: THREE.BufferAttribute;
   private readonly normalMat = new THREE.Matrix3();
   private readonly tmp = new THREE.Vector3();
   private lastDialSecond = -1;
@@ -547,8 +589,8 @@ export class RoughLitWordsBatch {
     // Fault 17 (B401 4c) + B690 (2)(a)/(b): neat cardstock fold tab clear of the watch dial and bezel.
     this.helpTabPart = bakePart(new THREE.BoxGeometry(0.022, 0.008, 0.0012), trs([0, 0, 0]), 0xf2eada, whiteUv, true);
 
-    const maxVerts = this.watchPart.vertexCount + this.helpFrontPart.vertexCount + this.helpBackPart.vertexCount + this.helpTabPart.vertexCount;
-    const maxIndices = this.watchPart.indices.length + this.helpFrontPart.indices.length + this.helpBackPart.indices.length + this.helpTabPart.indices.length;
+    const maxVerts = this.watchPart.vertexCount;
+    const maxIndices = this.watchPart.indices.length;
     this.positions = new Float32Array(maxVerts * 3);
     this.normals = new Float32Array(maxVerts * 3);
     this.uvs = new Float32Array(maxVerts * 2);
@@ -595,51 +637,128 @@ export class RoughLitWordsBatch {
     mesh.receiveShadow = false;
     mesh.userData.roughBatch = true;
     this.mesh = mesh;
+
+    const helpMaxVerts = this.helpFrontPart.vertexCount + this.helpBackPart.vertexCount + this.helpTabPart.vertexCount;
+    const helpMaxIndices = this.helpFrontPart.indices.length + this.helpBackPart.indices.length + this.helpTabPart.indices.length;
+    this.helpPositions = new Float32Array(helpMaxVerts * 3);
+    this.helpNormals = new Float32Array(helpMaxVerts * 3);
+    this.helpUvs = new Float32Array(helpMaxVerts * 2);
+    this.helpColors = new Float32Array(helpMaxVerts * 3);
+    this.helpIndices = new Uint16Array(helpMaxIndices);
+
+    const hGeom = new THREE.BufferGeometry();
+    this.helpPosAttr = new THREE.BufferAttribute(this.helpPositions, 3);
+    this.helpPosAttr.setUsage(THREE.DynamicDrawUsage);
+    this.helpNormAttr = new THREE.BufferAttribute(this.helpNormals, 3);
+    this.helpNormAttr.setUsage(THREE.DynamicDrawUsage);
+    this.helpUvAttr = new THREE.BufferAttribute(this.helpUvs, 2);
+    this.helpUvAttr.setUsage(THREE.DynamicDrawUsage);
+    this.helpColAttr = new THREE.BufferAttribute(this.helpColors, 3);
+    this.helpColAttr.setUsage(THREE.DynamicDrawUsage);
+    this.helpIdxAttr = new THREE.BufferAttribute(this.helpIndices, 1);
+    this.helpIdxAttr.setUsage(THREE.DynamicDrawUsage);
+    hGeom.setAttribute("position", this.helpPosAttr);
+    hGeom.setAttribute("normal", this.helpNormAttr);
+    hGeom.setAttribute("uv", this.helpUvAttr);
+    hGeom.setAttribute("color", this.helpColAttr);
+    hGeom.setIndex(this.helpIdxAttr);
+    hGeom.setDrawRange(0, 0);
+    this.helpGeometry = hGeom;
+
+    this.helpMaterial = new THREE.MeshStandardMaterial({
+      map: null,
+      color: 0xffffff,
+      vertexColors: true,
+      emissive: 0x000000,
+      emissiveIntensity: 0,
+      roughness: 0.85,
+      metalness: 0.0,
+      alphaTest: 0.05,
+      side: THREE.DoubleSide,
+    });
+    const hMesh = new THREE.Mesh(this.helpGeometry, this.helpMaterial);
+    hMesh.name = "ui.words.rough.help";
+    hMesh.visible = false;
+    hMesh.frustumCulled = false;
+    hMesh.castShadow = false;
+    hMesh.receiveShadow = false;
+    hMesh.userData.roughBatch = true;
+    this.helpMesh = hMesh;
   }
 
-  private appendPart(
+  private appendInto(
+    dst: { positions: Float32Array; normals: Float32Array; uvs: Float32Array; colors: Float32Array; indices: Uint16Array },
     part: BakedPart,
     matrixWorld: THREE.Matrix4,
     vOff: number,
     iOff: number,
     overrideUv: UvRect | null = null,
+    solidUv: UvRect | null = null,
   ): { vOff: number; iOff: number } {
     this.normalMat.getNormalMatrix(matrixWorld);
     const n = part.vertexCount;
     for (let i = 0; i < n; i++) {
       this.tmp.set(part.positions[i * 3], part.positions[i * 3 + 1], part.positions[i * 3 + 2]).applyMatrix4(matrixWorld);
       const dstP = (vOff + i) * 3;
-      this.positions[dstP] = this.tmp.x;
-      this.positions[dstP + 1] = this.tmp.y;
-      this.positions[dstP + 2] = this.tmp.z;
+      dst.positions[dstP] = this.tmp.x;
+      dst.positions[dstP + 1] = this.tmp.y;
+      dst.positions[dstP + 2] = this.tmp.z;
 
       this.tmp.set(part.normals[i * 3], part.normals[i * 3 + 1], part.normals[i * 3 + 2]).applyMatrix3(this.normalMat).normalize();
-      this.normals[dstP] = this.tmp.x;
-      this.normals[dstP + 1] = this.tmp.y;
-      this.normals[dstP + 2] = this.tmp.z;
+      dst.normals[dstP] = this.tmp.x;
+      dst.normals[dstP + 1] = this.tmp.y;
+      dst.normals[dstP + 2] = this.tmp.z;
     }
-    this.colors.set(part.colors, vOff * 3);
+    dst.colors.set(part.colors, vOff * 3);
     if (overrideUv) {
       // PlaneGeometry(1, 1) vertex order: TL(0,1), TR(1,1), BL(0,0), BR(1,0).
       const uOff = vOff * 2;
-      this.uvs[uOff] = overrideUv.u0;
-      this.uvs[uOff + 1] = overrideUv.v1;
-      this.uvs[uOff + 2] = overrideUv.u1;
-      this.uvs[uOff + 3] = overrideUv.v1;
-      this.uvs[uOff + 4] = overrideUv.u0;
-      this.uvs[uOff + 5] = overrideUv.v0;
-      this.uvs[uOff + 6] = overrideUv.u1;
-      this.uvs[uOff + 7] = overrideUv.v0;
+      dst.uvs[uOff] = overrideUv.u0;
+      dst.uvs[uOff + 1] = overrideUv.v1;
+      dst.uvs[uOff + 2] = overrideUv.u1;
+      dst.uvs[uOff + 3] = overrideUv.v1;
+      dst.uvs[uOff + 4] = overrideUv.u0;
+      dst.uvs[uOff + 5] = overrideUv.v0;
+      dst.uvs[uOff + 6] = overrideUv.u1;
+      dst.uvs[uOff + 7] = overrideUv.v0;
+    } else if (solidUv) {
+      const midU = (solidUv.u0 + solidUv.u1) * 0.5;
+      const midV = (solidUv.v0 + solidUv.v1) * 0.5;
+      for (let i = 0; i < n; i++) {
+        dst.uvs[(vOff + i) * 2] = midU;
+        dst.uvs[(vOff + i) * 2 + 1] = midV;
+      }
     } else {
-      this.uvs.set(part.uvs, vOff * 2);
+      dst.uvs.set(part.uvs, vOff * 2);
     }
     for (let k = 0; k < part.indices.length; k++) {
-      this.indices[iOff + k] = part.indices[k] + vOff;
+      dst.indices[iOff + k] = part.indices[k] + vOff;
     }
     return { vOff: vOff + n, iOff: iOff + part.indices.length };
   }
 
+  private ensureHelpAtlas(src: RgbaPixels): RgbaAtlas {
+    if (!this.helpAtlas) {
+      // B738 (2)(a, d): Allocate help card texture once on first helpOpen at native size + 24 px strip for solid white UV, and keep it.
+      const w = Math.max(64, src.width + 8);
+      const h = Math.max(64, src.height + 28);
+      const atlas = new RgbaAtlas(w, h);
+      this.helpWhiteUv = atlas.fillSolid(4, src.height + 8, 16, 16, 255, 255, 255, 255);
+      this.helpAtlas = atlas;
+      this.helpMaterial.map = atlas.texture;
+      this.helpMaterial.needsUpdate = true;
+    }
+    return this.helpAtlas;
+  }
+
   update(u: RoughLitUpdate): void {
+    const watchDst = {
+      positions: this.positions,
+      normals: this.normals,
+      uvs: this.uvs,
+      colors: this.colors,
+      indices: this.indices,
+    };
     let vOff = 0;
     let iOff = 0;
 
@@ -648,21 +767,9 @@ export class RoughLitWordsBatch {
         this.atlas.blit(watchFaceCard(192, u.dialSecond, 1), DIAL_SLOT.x, DIAL_SLOT.y, DIAL_SLOT.maxW, DIAL_SLOT.maxH);
         this.lastDialSecond = u.dialSecond;
       }
-      const next = this.appendPart(this.watchPart, u.watchMatrixWorld, vOff, iOff);
+      const next = this.appendInto(watchDst, this.watchPart, u.watchMatrixWorld, vOff, iOff);
       vOff = next.vOff;
       iOff = next.iOff;
-    }
-
-    if (u.helpVisible && u.helpKey !== null && u.helpPixels !== null) {
-      if (u.helpKey !== this.lastHelpKey) {
-        this.helpUv = this.atlas.blit(u.helpPixels, HELP_SLOT.x, HELP_SLOT.y, HELP_SLOT.maxW, HELP_SLOT.maxH);
-        this.lastHelpKey = u.helpKey;
-      }
-      const front = this.appendPart(this.helpFrontPart, u.helpMatrixWorld, vOff, iOff, this.helpUv);
-      const back = this.appendPart(this.helpBackPart, u.helpMatrixWorld, front.vOff, front.iOff);
-      const tab = this.appendPart(this.helpTabPart, u.helpTabMatrixWorld, back.vOff, back.iOff);
-      vOff = tab.vOff;
-      iOff = tab.iOff;
     }
 
     this.geometry.setDrawRange(0, iOff);
@@ -675,11 +782,48 @@ export class RoughLitWordsBatch {
       this.idxAttr.needsUpdate = true;
     }
     this.atlas.flush();
+
+    let hvOff = 0;
+    let hiOff = 0;
+    if (u.helpVisible && u.helpKey !== null && u.helpPixels !== null) {
+      const hAtlas = this.ensureHelpAtlas(u.helpPixels);
+      if (u.helpKey !== this.lastHelpKey) {
+        this.helpUv = hAtlas.blit(u.helpPixels, 4, 4, hAtlas.width - 8, hAtlas.height - 28);
+        this.lastHelpKey = u.helpKey;
+      }
+      const helpDst = {
+        positions: this.helpPositions,
+        normals: this.helpNormals,
+        uvs: this.helpUvs,
+        colors: this.helpColors,
+        indices: this.helpIndices,
+      };
+      const front = this.appendInto(helpDst, this.helpFrontPart, u.helpMatrixWorld, hvOff, hiOff, this.helpUv);
+      const back = this.appendInto(helpDst, this.helpBackPart, u.helpMatrixWorld, front.vOff, front.iOff, null, this.helpWhiteUv);
+      const tab = this.appendInto(helpDst, this.helpTabPart, u.helpTabMatrixWorld, back.vOff, back.iOff, null, this.helpWhiteUv);
+      hvOff = tab.vOff;
+      hiOff = tab.iOff;
+      hAtlas.flush();
+    }
+
+    this.helpGeometry.setDrawRange(0, hiOff);
+    this.helpMesh.visible = hiOff > 0;
+    if (hiOff > 0) {
+      this.helpPosAttr.needsUpdate = true;
+      this.helpNormAttr.needsUpdate = true;
+      this.helpUvAttr.needsUpdate = true;
+      this.helpColAttr.needsUpdate = true;
+      this.helpIdxAttr.needsUpdate = true;
+    }
   }
 
   dispose(): void {
     this.geometry.dispose();
     this.material.dispose();
     this.atlas.dispose();
+    this.helpGeometry.dispose();
+    this.helpMaterial.dispose();
+    this.helpAtlas?.dispose();
+    this.helpAtlas = null;
   }
 }

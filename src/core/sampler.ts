@@ -107,10 +107,11 @@ void main() {
 }`;
 
 export class Sampler {
-  private sample: THREE.WebGLRenderTarget;
+  private sample: THREE.WebGLRenderTarget | null = null;
   private msaaSample: THREE.WebGLRenderTarget | null = null;
   private msaaCount = 0;
-  private sum: THREE.WebGLRenderTarget;
+  private sum: THREE.WebGLRenderTarget | null = null;
+  private readonly floatTargets: boolean;
   private quad: THREE.Mesh;
   private quadScene = new THREE.Scene();
   private quadCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -121,12 +122,9 @@ export class Sampler {
 
   constructor(readonly renderer: THREE.WebGLRenderer) {
     const gl = renderer.getContext();
-    const floatTargets = !!gl.getExtension("EXT_color_buffer_float");
-    const options = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, colorSpace: THREE.LinearSRGBColorSpace };
-    this.sample = new THREE.WebGLRenderTarget(1, 1, { ...options, type: THREE.HalfFloatType, depthBuffer: true });
-    this.sum = new THREE.WebGLRenderTarget(1, 1, { ...options, type: floatTargets ? THREE.FloatType : THREE.HalfFloatType, depthBuffer: false });
+    this.floatTargets = !!gl.getExtension("EXT_color_buffer_float");
     this.sumMaterial = new THREE.ShaderMaterial({
-      uniforms: { tSample: { value: this.sample.texture }, weight: { value: 1 } },
+      uniforms: { tSample: { value: null }, weight: { value: 1 } },
       vertexShader: quadVertex,
       fragmentShader: sumFragment,
       depthTest: false,
@@ -140,7 +138,7 @@ export class Sampler {
     });
     this.gradeMaterial = new THREE.ShaderMaterial({
       uniforms: {
-        tSum: { value: this.sum.texture },
+        tSum: { value: null },
         exposure: { value: 1 },
         gain: { value: new THREE.Vector3(1, 1, 1) },
         lift: { value: new THREE.Vector3(0, 0, 0) },
@@ -161,29 +159,84 @@ export class Sampler {
     if (width === this.width && height === this.height) return;
     this.width = width;
     this.height = height;
-    this.sample.setSize(width, height);
-    this.sum.setSize(width, height);
+    this.sample?.setSize(width, height);
+    this.msaaSample?.setSize(width, height);
+    this.sum?.setSize(width, height);
+  }
+
+  /** Which internal render targets are currently allocated (for memory budget & headset-release tests, B779). */
+  targetState() {
+    return { sample: this.sample !== null, msaaSample: this.msaaSample !== null, sum: this.sum !== null };
+  }
+
+  /** Releases all render targets (e.g. at WebXR headset session start, where drawHeadset renders straight to the XR layer). */
+  releaseTargets() {
+    this.sample?.dispose();
+    this.sample = null;
+    this.msaaSample?.dispose();
+    this.msaaSample = null;
+    this.msaaCount = 0;
+    this.sum?.dispose();
+    this.sum = null;
+    this.sumMaterial.uniforms.tSample.value = null;
+    this.gradeMaterial.uniforms.tSum.value = null;
   }
 
   private sampleTarget(requestedMsaa: number): THREE.WebGLRenderTarget {
     const msaa = roughMsaaSamples(requestedMsaa, this.renderer.capabilities.maxSamples);
-    if (msaa <= 0) return this.sample;
+    const w = Math.max(1, this.width);
+    const h = Math.max(1, this.height);
+    const baseOpts: THREE.RenderTargetOptions = {
+      minFilter: THREE.NearestFilter,
+      magFilter: THREE.NearestFilter,
+      generateMipmaps: false,
+      colorSpace: THREE.LinearSRGBColorSpace,
+      type: THREE.HalfFloatType,
+      depthBuffer: true,
+    };
+    if (msaa <= 0) {
+      if (this.msaaSample) {
+        this.msaaSample.dispose();
+        this.msaaSample = null;
+        this.msaaCount = 0;
+      }
+      if (!this.sample) {
+        this.sample = new THREE.WebGLRenderTarget(w, h, baseOpts);
+      } else if (this.sample.width !== w || this.sample.height !== h) {
+        this.sample.setSize(w, h);
+      }
+      return this.sample;
+    }
+    if (this.sample) {
+      this.sample.dispose();
+      this.sample = null;
+    }
     if (!this.msaaSample || this.msaaCount !== msaa) {
       this.msaaSample?.dispose();
-      this.msaaSample = new THREE.WebGLRenderTarget(Math.max(1, this.width), Math.max(1, this.height), {
+      this.msaaSample = new THREE.WebGLRenderTarget(w, h, { ...baseOpts, samples: msaa });
+      this.msaaCount = msaa;
+    } else if (this.msaaSample.width !== w || this.msaaSample.height !== h) {
+      this.msaaSample.setSize(w, h);
+    }
+    return this.msaaSample;
+  }
+
+  private sumTarget(): THREE.WebGLRenderTarget {
+    const w = Math.max(1, this.width);
+    const h = Math.max(1, this.height);
+    if (!this.sum) {
+      this.sum = new THREE.WebGLRenderTarget(w, h, {
         minFilter: THREE.NearestFilter,
         magFilter: THREE.NearestFilter,
         generateMipmaps: false,
         colorSpace: THREE.LinearSRGBColorSpace,
-        type: THREE.HalfFloatType,
-        depthBuffer: true,
-        samples: msaa,
+        type: this.floatTargets ? THREE.FloatType : THREE.HalfFloatType,
+        depthBuffer: false,
       });
-      this.msaaCount = msaa;
-    } else if (this.msaaSample.width !== this.width || this.msaaSample.height !== this.height) {
-      this.msaaSample.setSize(this.width, this.height);
+    } else if (this.sum.width !== w || this.sum.height !== h) {
+      this.sum.setSize(w, h);
     }
-    return this.msaaSample;
+    return this.sum;
   }
 
   /** Draws one frame to the canvas. Leaves the camera as it found it. */
@@ -191,6 +244,7 @@ export class Sampler {
     const { renderer } = this;
     const { camera, scene } = o;
     const n = Math.max(1, Math.floor(o.samples));
+    const singlePass = n === 1;
     const sampleTarget = this.sampleTarget(o.msaaSamples ?? 0);
     const [turnLensA, turnLensB, turnShutter] = o.rotate ?? [0, 0, 0];
     const keepAutoClear = renderer.autoClear;
@@ -208,45 +262,61 @@ export class Sampler {
     const lensRadius = o.lens?.radiusM ?? 0;
     const focus = Math.max(0.05, o.lens?.focusM ?? 1);
 
-    renderer.setRenderTarget(this.sum);
-    renderer.setClearColor(0x000000, 0);
-    renderer.clear(true, false, false);
-
-    for (let i = 0; i < n; i++) {
-      // Pixel: the same pattern every frame, so edges do not shimmer from frame to frame.
-      const px = n === 1 ? 0 : radicalInverse(i + 1, 2) - 0.5;
-      const py = n === 1 ? 0 : radicalInverse(i + 1, 3) - 0.5;
-      // Lens: a point on the disc of the opening, turned per frame.
-      let lx = 0;
-      let ly = 0;
-      if (lensRadius > 0 && n > 1) {
-        const r = Math.sqrt(frac(radicalInverse(i + 1, 5) + turnLensA));
-        const a = 2 * Math.PI * frac(radicalInverse(i + 1, 7) + turnLensB);
-        lx = lensRadius * r * Math.cos(a);
-        ly = lensRadius * r * Math.sin(a);
+    let gradeInput: THREE.Texture;
+    if (singlePass) {
+      // B767 (2): when n === 1, skip allocating and copying into `this.sum`; grade directly from `sampleTarget.texture`.
+      if (this.sum) {
+        this.sum.dispose();
+        this.sum = null;
       }
-      // Shutter: one sample in each equal slice of the open time.
-      const shutter = n === 1 ? 0 : (i + frac(radicalInverse(i + 1, 11) + turnShutter)) / n;
-
-      const e = camera.projectionMatrix.copy(baseProjection).elements;
-      e[8] += -(2 * px) / this.width - (e[0] * lx) / focus;
-      e[9] += -(2 * py) / this.height - (e[5] * ly) / focus;
-      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-      camera.position.copy(basePosition).addScaledVector(right, lx).addScaledVector(up, ly);
-      camera.updateMatrixWorld(true);
-
-      o.beforeSample?.({ index: i, count: n, shutter });
-
+      o.beforeSample?.({ index: 0, count: 1, shutter: 0 });
       renderer.setRenderTarget(sampleTarget);
       renderer.autoClear = true;
       renderer.render(scene, camera);
+      gradeInput = sampleTarget.texture;
+    } else {
+      const sum = this.sumTarget();
+      renderer.setRenderTarget(sum);
+      renderer.setClearColor(0x000000, 0);
+      renderer.clear(true, false, false);
 
-      this.quad.material = this.sumMaterial;
-      this.sumMaterial.uniforms.tSample.value = sampleTarget.texture;
-      this.sumMaterial.uniforms.weight.value = 1 / n;
-      renderer.setRenderTarget(this.sum);
-      renderer.autoClear = false;
-      renderer.render(this.quadScene, this.quadCamera);
+      for (let i = 0; i < n; i++) {
+        // Pixel: the same pattern every frame, so edges do not shimmer from frame to frame.
+        const px = radicalInverse(i + 1, 2) - 0.5;
+        const py = radicalInverse(i + 1, 3) - 0.5;
+        // Lens: a point on the disc of the opening, turned per frame.
+        let lx = 0;
+        let ly = 0;
+        if (lensRadius > 0) {
+          const r = Math.sqrt(frac(radicalInverse(i + 1, 5) + turnLensA));
+          const a = 2 * Math.PI * frac(radicalInverse(i + 1, 7) + turnLensB);
+          lx = lensRadius * r * Math.cos(a);
+          ly = lensRadius * r * Math.sin(a);
+        }
+        // Shutter: one sample in each equal slice of the open time.
+        const shutter = (i + frac(radicalInverse(i + 1, 11) + turnShutter)) / n;
+
+        const e = camera.projectionMatrix.copy(baseProjection).elements;
+        e[8] += -(2 * px) / this.width - (e[0] * lx) / focus;
+        e[9] += -(2 * py) / this.height - (e[5] * ly) / focus;
+        camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+        camera.position.copy(basePosition).addScaledVector(right, lx).addScaledVector(up, ly);
+        camera.updateMatrixWorld(true);
+
+        o.beforeSample?.({ index: i, count: n, shutter });
+
+        renderer.setRenderTarget(sampleTarget);
+        renderer.autoClear = true;
+        renderer.render(scene, camera);
+
+        this.quad.material = this.sumMaterial;
+        this.sumMaterial.uniforms.tSample.value = sampleTarget.texture;
+        this.sumMaterial.uniforms.weight.value = 1 / n;
+        renderer.setRenderTarget(sum);
+        renderer.autoClear = false;
+        renderer.render(this.quadScene, this.quadCamera);
+      }
+      gradeInput = sum.texture;
     }
 
     camera.position.copy(basePosition);
@@ -255,6 +325,7 @@ export class Sampler {
     camera.updateMatrixWorld(true);
 
     const u = this.gradeMaterial.uniforms;
+    u.tSum.value = gradeInput;
     u.exposure.value = o.grade.exposure;
     u.gain.value.set(...o.grade.gain);
     u.lift.value.set(...o.grade.lift);
@@ -269,10 +340,7 @@ export class Sampler {
   }
 
   dispose() {
-    this.sample.dispose();
-    this.msaaSample?.dispose();
-    this.msaaSample = null;
-    this.sum.dispose();
+    this.releaseTargets();
     this.sumMaterial.dispose();
     this.gradeMaterial.dispose();
     this.quad.geometry.dispose();
