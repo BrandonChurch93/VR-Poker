@@ -1,0 +1,265 @@
+{
+ "what": "The eye marked by hand on the pair `pairs/rest_front__eye_after_02eeea7b.png` (F3's rest tile left, the render of commit 02eeea7b3ecad874b43dba54ff3a82c647c4a00d right, 0 changes), each eye cut out at 8 times its size with a ruler in the pair's own pixels by `pipeline/heads/donnie/eye_at_8x.py`.",
+ "rules": {
+  "width": "corner to corner; a corner is where the upper lid's edge and the lower lid's edge meet (at the nose's side the tip of the pink corner counts as inside; at the temple's side the point where the two dark edge lines run into one)",
+  "height": "at the iris's middle column, from the lower edge of the upper lid's dark line to the lower lid's upper edge",
+  "lidBand": "at the same column, from the lower edge of the crease's shadow above the lid to the upper edge of the upper lid's dark line",
+  "bag": "at the same column, from the lower lid's upper edge to the lowest dark row of the crease under the bag",
+  "iris": "across the dark disc on the eye line"
+ },
+ "readings": "first: the picture as it is. second: the same picture with its brightness curve changed (power 0.6). The render's two eyes were read both ways; F3's left eye both ways, F3's right eye once (its corners twice in marks__before_c4bdf815.json).",
+ "betweenThePupilsPx": {
+  "F3": 182.8,
+  "render": 187.8,
+  "renderByItsGeometry": 184.3,
+  "from": "measure_face.py on the same pair (darkDiscsApartPx); the render's eye middles are 92.16 mm apart in the file, 184.3 px at the pair's 2 px a mm, and the dark shape at each outer corner draws the measured discs 3.5 px apart"
+ },
+ "F3": {
+  "pictureLeftEye": {
+   "corners": {
+    "first": [
+     166,
+     247
+    ],
+    "second": [
+     166,
+     247.5
+    ]
+   },
+   "lashLineTop": [
+    237.5,
+    237
+   ],
+   "lashLineLowerEdge": [
+    240,
+    240
+   ],
+   "lowerLid": [
+    266,
+    266
+   ],
+   "creaseLowerEdge": [
+    229,
+    228.5
+   ],
+   "bagLowestDarkRow": [
+    289.5,
+    290
+   ],
+   "iris": [
+    190,
+    226
+   ],
+   "highlight": "199 to 206 across, 239 to 246 down, a slanted bar"
+  },
+  "pictureRightEye": {
+   "corners": {
+    "first": [
+     352,
+     430.5
+    ]
+   },
+   "lashLineTop": [
+    236
+   ],
+   "lashLineLowerEdge": [
+    239
+   ],
+   "lowerLid": [
+    265
+   ],
+   "creaseLowerEdge": [
+    229.5
+   ],
+   "bagLowestDarkRow": [
+    291
+   ],
+   "iris": [
+    373.5,
+    409
+   ],
+   "highlight": "383 to 388 across, 238 to 245 down"
+  },
+  "widthPx": [
+   81,
+   81.5,
+   78.5
+  ],
+  "heightPx": [
+   26,
+   26,
+   26
+  ],
+  "lidBandPx": [
+   8.5,
+   8.5,
+   6.5
+  ],
+  "bagPx": [
+   23.5,
+   24,
+   26
+  ],
+  "irisPx": [
+   36,
+   35.5
+  ]
+ },
+ "render": {
+  "pictureLeftEye": {
+   "corners": {
+    "first": [
+     165,
+     243.5
+    ],
+    "second": [
+     165.5,
+     243.5
+    ]
+   },
+   "lashLineTop": [
+    235,
+    235
+   ],
+   "lashLineLowerEdge": [
+    238,
+    238
+   ],
+   "lowerLid": [
+    264.5,
+    264.5
+   ],
+   "creaseLowerEdge": [
+    229,
+    228.5
+   ],
+   "bagLowestDarkRow": [
+    284,
+    283.5
+   ],
+   "iris": [
+    190,
+    226
+   ],
+   "highlight": "199 to 204 across, 239 to 244 down"
+  },
+  "pictureRightEye": {
+   "corners": {
+    "first": [
+     356.5,
+     433
+    ]
+   },
+   "lashLineTop": [
+    235
+   ],
+   "lashLineLowerEdge": [
+    237.5
+   ],
+   "lowerLid": [
+    264
+   ],
+   "creaseLowerEdge": [
+    229
+   ],
+   "bagLowestDarkRow": [
+    284
+   ],
+   "iris": [
+    375,
+    409
+   ],
+   "highlight": "383 to 388 across, 239 to 244 down"
+  },
+  "widthPx": [
+   78.5,
+   78,
+   76.5
+  ],
+  "heightPx": [
+   26.5,
+   26.5,
+   26.5
+  ],
+  "lidBandPx": [
+   6,
+   6.5,
+   6
+  ],
+  "bagPx": [
+   19.5,
+   19,
+   20
+  ],
+  "irisPx": [
+   36,
+   34
+  ]
+ },
+ "sharesOfTheDistanceBetweenThePupils": {
+  "width": {
+   "F3MeanPx": 80.33,
+   "renderMeanPx": 77.67,
+   "F3Share": 0.439,
+   "renderShare": 0.414,
+   "renderShareByItsGeometry": 0.421,
+   "renderOverF3": 0.941,
+   "renderOverF3ByItsGeometry": 0.959,
+   "within3Percent": false
+  },
+  "height": {
+   "F3MeanPx": 26.0,
+   "renderMeanPx": 26.5,
+   "F3Share": 0.142,
+   "renderShare": 0.141,
+   "renderShareByItsGeometry": 0.144,
+   "renderOverF3": 0.992,
+   "renderOverF3ByItsGeometry": 1.011,
+   "within3Percent": true
+  },
+  "lidBand": {
+   "F3MeanPx": 7.83,
+   "renderMeanPx": 6.17,
+   "F3Share": 0.043,
+   "renderShare": 0.033,
+   "renderShareByItsGeometry": 0.033,
+   "renderOverF3": 0.766,
+   "renderOverF3ByItsGeometry": 0.781,
+   "within3Percent": false
+  },
+  "bag": {
+   "F3MeanPx": 24.5,
+   "renderMeanPx": 19.5,
+   "F3Share": 0.134,
+   "renderShare": 0.104,
+   "renderShareByItsGeometry": 0.106,
+   "renderOverF3": 0.775,
+   "renderOverF3ByItsGeometry": 0.789,
+   "within3Percent": false
+  },
+  "iris": {
+   "F3MeanPx": 35.75,
+   "renderMeanPx": 35.0,
+   "F3Share": 0.196,
+   "renderShare": 0.186,
+   "renderShareByItsGeometry": 0.19,
+   "renderOverF3": 0.953,
+   "renderOverF3ByItsGeometry": 0.971,
+   "within3Percent": false
+  }
+ },
+ "leadsNumbersForF3": {
+  "width": 0.428,
+  "height": 0.144,
+  "lidBand": [
+   0.044,
+   0.056
+  ],
+  "bagLowerEdge": 0.139,
+  "highlightPx": [
+   4,
+   8
+  ]
+ },
+ "label": "MEASURED by hand and eye on a ruler to about one pixel (the crease and the bag's lower edge are soft: about two); one person, so the readings are not independent of each other."
+}
