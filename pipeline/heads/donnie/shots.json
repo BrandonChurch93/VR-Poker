@@ -95,6 +95,21 @@
     "eyeBlinkRight": 1
    }
   },
+  "blink_half_front": {
+   "turnDeg": 0,
+   "frameMm": [
+    420,
+    520
+   ],
+   "centreMm": [
+    0,
+    -40
+   ],
+   "shapes": {
+    "eyeBlinkLeft": 0.5,
+    "eyeBlinkRight": 0.5
+   }
+  },
   "blink_side": {
    "turnDeg": 90,
    "frameMm": [
