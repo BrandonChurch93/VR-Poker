@@ -421,3 +421,33 @@ silent line lengths), run on `f4a8ab12`:
   the line being said ended at 2.22 s).
 - Of the 279 moments, 43 have a first line that lands "cuts in": 30 are the shop's, 13 are not (A4.m02; B5.m01,
   B9.m01, B10.m01, B12.m03, B13.m01, C1.m03, C2.m02, C5.m02, C5.m04, C6.m05, C8.m01; E5.m02).
+
+## For the sound's owner: the shop's lines by id (B445, point 2)
+
+MEASURED on Dec 5 (sandbox UTC) from `script/shop_events.json`, `script/moments.json`, `script/lines.json` and `public/audio/manifest.json`. No file under `script/` differs between `origin/main` and this branch, and nothing in this proposal or in the commits of the lateness work changed one: no line is cut, shortened, reworded or given another `lands`. So every id below stays as written; none changes and none goes. The letter after an id is the speaker (S Sal, V Vince, D Donnie).
+
+The shop's 95 moments hold 126 entries: 124 lines and 2 cues. 4 lines have a voice file; 120 have none.
+
+| block | entries | ids | has a voice file |
+|---|---|---|---|
+| B8 | 3 | B8.01 V, B8.03 V, B8.06 D | none |
+| B9 | 3 | B9.07 V, B9.09 S, B9.11 D | none |
+| C6 | 6 | C6.03 S, C6.04 D, C6.07 V, C6.09 V, C6.10 V, C6.11 D | none |
+| C9 | 2 | C9.03 S, C9.04 V | none |
+| C10 | 5 | C10.01 S, C10.05 V, C10.06 D, C10.06a V, C10.07 S | none |
+| C14 | 5 | C14.01 S, C14.02 D, C14.03 V, C14.04 S, C14.07 V | C14.01, C14.02, C14.03, C14.04 |
+| G1 | 3 | G1.01 S, G1.02 S, G1.03 S | none |
+| G2 | 8 | G2.01 S, G2.02 S, G2.03 S, G2.04 D, G2.05 S, G2.06 S, G2.07 D, G2.08 S | none |
+| G3 | 23 | G3.01 S, G3.02 V, G3.03 D, G3.04 S, G3.05 V, G3.06 D, G3.07 D, G3.08 D, G3.09 S, G3.10 V, G3.11 S, G3.12 D, G3.13 S, G3.14 S, G3.15 V, G3.16 D, G3.17 D, G3.18 S, G3.19 D, G3.20 S, G3.21 V, G3.22 D, G3.23 V | none |
+| G4 | 24 | G4.01 D, G4.02 S, G4.03 D, G4.04 S, G4.05 D, G4.06 S, G4.07 V, G4.08 S, G4.09 V, G4.10 D, G4.11 V, G4.12 S, G4.13 D, G4.14 V, G4.15 S, G4.16 D, G4.17 V, G4.18 D, G4.19 S, G4.20 V, G4.21 S, G4.22 S, G4.23 V, G4.24 D | none |
+| G5 | 19 | G5.01 S, G5.02 D, G5.03 D, G5.04 S, G5.05 D, G5.06 V, G5.07 S, G5.08 S, G5.09 S, G5.10 S, G5.11 D, G5.12 V, G5.13 S, G5.14 D, G5.15 S, G5.16 D, G5.17 V, G5.r01 S (cue), G5.r02 V (cue) | none |
+| H1 | 17 | H1.01 S, H1.02 V, H1.03 D, H1.04 S, H1.05 V, H1.06 D, H1.07 S, H1.08 V, H1.09 D, H1.10 S, H1.11 V, H1.12 D, H1.13 D, H1.14 V, H1.15 S, H1.16 S, H1.17 D | none |
+| H2 | 8 | H2.01 S, H2.02 S, H2.03 S, H2.04 V, H2.05 V, H2.06 D, H2.07 D, H2.08 D | none |
+
+Parts G and H: 102 entries, 100 lines and 2 cues (G5.r01 Sal, G5.r02 Vince). All stay as written.
+
+Outside G and H: 24 lines, in six blocks (B8, B9, C6, C9, C10, C14). 4 have a voice file (C14.01 to C14.04), 20 have none. The four blocks B8, B9, C10 and C14 hold 16 of them, 12 without a voice file; C6 and C9 hold the other 8.
+
+By speaker, over the 126: Sal 51, Donnie 40, Vince 35.
+
+What the lateness work changed is how often some of them are said, not the lines: in the 98 gag nights the words on buying a thing are often not said because the gag uses the thing at once (the section above, "How often the words on a buy are dropped unsaid"). Each of those lines is still said in other nights and needs its voice once. The second line of a two-line buy (G2.05, G2.08, G3.18, G4.02, G5.02) is one line each, bought once.
