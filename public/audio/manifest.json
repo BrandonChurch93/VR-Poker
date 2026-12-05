@@ -14230,6 +14230,175 @@
     ]
    }
   },
+  "B12.12": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B12.12",
+     "seconds": 3.79,
+     "loop": null,
+     "lufs": -17.9,
+     "peakDb": -1.6,
+     "index": 0,
+     "id": "B12.12",
+     "take": 1,
+     "source": "audio/voice/cuts/B12.12.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 3.75
+    },
+    "firstWordAfterSound": 1.464,
+    "words": [
+     {
+      "w": "Damn!",
+      "start": 1.484,
+      "end": 2.106
+     },
+     {
+      "w": "He",
+      "start": 2.426,
+      "end": 2.547
+     },
+     {
+      "w": "keeps",
+      "start": 2.647,
+      "end": 2.888
+     },
+     {
+      "w": "the",
+      "start": 2.988,
+      "end": 3.088
+     },
+     {
+      "w": "car!",
+      "start": 3.168,
+      "end": 3.73
+     }
+    ]
+   }
+  },
+  "B12.13": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B12.13",
+     "seconds": 3.14,
+     "loop": null,
+     "lufs": -15.7,
+     "peakDb": -1.1,
+     "index": 0,
+     "id": "B12.13",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/B12.13.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.05
+    },
+    "firstWordAfterSound": 0.151,
+    "words": [
+     {
+      "w": "Yes!",
+      "start": 0.181,
+      "end": 0.503
+     },
+     {
+      "w": "Pal,",
+      "start": 1.027,
+      "end": 1.268
+     },
+     {
+      "w": "you're",
+      "start": 1.61,
+      "end": 1.832
+     },
+     {
+      "w": "driving",
+      "start": 1.872,
+      "end": 2.254
+     },
+     {
+      "w": "me",
+      "start": 2.315,
+      "end": 2.395
+     },
+     {
+      "w": "home!",
+      "start": 2.496,
+      "end": 3.019
+     }
+    ]
+   }
+  },
+  "B12.14": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B12.14",
+     "seconds": 2.76,
+     "loop": null,
+     "lufs": -18.7,
+     "peakDb": -2,
+     "index": 0,
+     "id": "B12.14",
+     "take": 1,
+     "source": "audio/voice/cuts/B12.14.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.64
+    },
+    "firstWordAfterSound": 0.151,
+    "words": [
+     {
+      "w": "Shame.",
+      "start": 0.181,
+      "end": 0.584
+     },
+     {
+      "w": "I'd",
+      "start": 1.229,
+      "end": 1.37
+     },
+     {
+      "w": "already",
+      "start": 1.43,
+      "end": 1.733
+     },
+     {
+      "w": "picked",
+      "start": 1.833,
+      "end": 2.035
+     },
+     {
+      "w": "a",
+      "start": 2.115,
+      "end": 2.135
+     },
+     {
+      "w": "color.",
+      "start": 2.216,
+      "end": 2.639
+     }
+    ]
+   }
+  },
   "B12.15": {
    "kind": "line",
    "pieces": [
@@ -33420,6 +33589,16 @@
    ]
   },
   {
+   "row": "B12.14",
+   "id": "B12.14",
+   "piece": "rest.B12.m03",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Shame. I'd already picked a color.\"; small.en heard \"Shane, I'd already picked a color.\"; medium.en heard \"Shane, I'd already picked a color.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+    "the first word starts late after the file's first sound (Decision B48): \"Shame.\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
    "row": "C9.04",
    "id": "C9.04",
    "piece": "C9.04",
@@ -35191,6 +35370,24 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "B12.12",
+   "id": "B12.12",
+   "piece": "rest.B12.m03",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Damn!\" starts at 1.484 s, the file sounds from 0.02 s, 1.464 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "B12.13",
+   "id": "B12.13",
+   "piece": "rest.B12.m03",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Yes!\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -76726,6 +76923,332 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "B12.12",
+    "piece": "rest.B12.m03",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B12.12.wav",
+    "gainDb": 0,
+    "seconds": 3.79,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 3.75
+     },
+     "firstWordAfterSound": 1.464,
+     "movedBy": {
+      "start": {
+       "w": "Damn!",
+       "by": 0.044,
+       "timing": 1.44,
+       "tool": 1.484
+      },
+      "end": {
+       "w": "car!",
+       "by": 0.19,
+       "timing": 3.92,
+       "tool": 3.73
+      }
+     },
+     "words": [
+      {
+       "w": "Damn!",
+       "start": 1.484,
+       "end": 2.106
+      },
+      {
+       "w": "He",
+       "start": 2.426,
+       "end": 2.547
+      },
+      {
+       "w": "keeps",
+       "start": 2.647,
+       "end": 2.888
+      },
+      {
+       "w": "the",
+       "start": 2.988,
+       "end": 3.088
+      },
+      {
+       "w": "car!",
+       "start": 3.168,
+       "end": 3.73
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B12.12.ogg",
+      "bytes": 33277,
+      "sha256": "b71be3efc4e4d317",
+      "seconds": 3.79,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 181920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.790 s on disk against 3.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.9,
+      "timing": "public/audio/opus/voice/B12.12.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B12.12.mp3",
+      "bytes": 30740,
+      "sha256": "3293a453ecb446b5",
+      "seconds": 3.79,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 181920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.790 s on disk against 3.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.2,
+      "timing": "public/audio/mp3/voice/B12.12.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Damn!\" starts at 1.484 s, the file sounds from 0.02 s, 1.464 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "B12.13",
+    "piece": "rest.B12.m03",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/B12.13.wav",
+    "gainDb": -0.5,
+    "seconds": 3.14,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.05
+     },
+     "firstWordAfterSound": 0.151,
+     "movedBy": {
+      "start": {
+       "w": "me",
+       "by": 0.045,
+       "timing": 2.36,
+       "tool": 2.315
+      },
+      "end": {
+       "w": "home!",
+       "by": 0.221,
+       "timing": 3.24,
+       "tool": 3.019
+      }
+     },
+     "words": [
+      {
+       "w": "Yes!",
+       "start": 0.181,
+       "end": 0.503
+      },
+      {
+       "w": "Pal,",
+       "start": 1.027,
+       "end": 1.268
+      },
+      {
+       "w": "you're",
+       "start": 1.61,
+       "end": 1.832
+      },
+      {
+       "w": "driving",
+       "start": 1.872,
+       "end": 2.254
+      },
+      {
+       "w": "me",
+       "start": 2.315,
+       "end": 2.395
+      },
+      {
+       "w": "home!",
+       "start": 2.496,
+       "end": 3.019
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B12.13.ogg",
+      "bytes": 28769,
+      "sha256": "395639c90cf18b74",
+      "seconds": 3.14,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 150720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.140 s on disk against 3.140 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -15.7,
+      "timing": "public/audio/opus/voice/B12.13.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B12.13.mp3",
+      "bytes": 25556,
+      "sha256": "e86b5a49dd78c148",
+      "seconds": 3.14,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 150720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.140 s on disk against 3.140 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -15.9,
+      "timing": "public/audio/mp3/voice/B12.13.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Yes!\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "B12.14",
+    "piece": "rest.B12.m03",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/B12.14.wav",
+    "gainDb": 0,
+    "seconds": 2.76,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.64
+     },
+     "firstWordAfterSound": 0.151,
+     "movedBy": {
+      "start": {
+       "w": "color.",
+       "by": 0.184,
+       "timing": 2.4,
+       "tool": 2.216
+      },
+      "end": {
+       "w": "Shame.",
+       "by": 0.096,
+       "timing": 0.68,
+       "tool": 0.584
+      }
+     },
+     "words": [
+      {
+       "w": "Shame.",
+       "start": 0.181,
+       "end": 0.584
+      },
+      {
+       "w": "I'd",
+       "start": 1.229,
+       "end": 1.37
+      },
+      {
+       "w": "already",
+       "start": 1.43,
+       "end": 1.733
+      },
+      {
+       "w": "picked",
+       "start": 1.833,
+       "end": 2.035
+      },
+      {
+       "w": "a",
+       "start": 2.115,
+       "end": 2.135
+      },
+      {
+       "w": "color.",
+       "start": 2.216,
+       "end": 2.639
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B12.14.ogg",
+      "bytes": 24766,
+      "sha256": "2db0780a160b8cc8",
+      "seconds": 2.76,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 132480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.760 s on disk against 2.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -18.7,
+      "timing": "public/audio/opus/voice/B12.14.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B12.14.mp3",
+      "bytes": 22484,
+      "sha256": "fe16d8bbca97195d",
+      "seconds": 2.76,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 132480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.760 s on disk against 2.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/mp3/voice/B12.14.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Shame. I'd already picked a color.\"; small.en heard \"Shane, I'd already picked a color.\"; medium.en heard \"Shane, I'd already picked a color.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+     "the first word starts late after the file's first sound (Decision B48): \"Shame.\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

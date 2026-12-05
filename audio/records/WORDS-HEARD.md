@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 542 cut files heard; 512 pass (29 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
+Counts: 545 cut files heard; 514 pass (29 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -24,7 +24,7 @@ None.
 | `B9.06` | rest9 | Lou's in Florida now. | Lose in Florida now. | Lose in Florida now. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `E2.05` | rest9 | After the draw it's two stacks a bet. That's when it hurts. | After the draw, it's two stacks of bet, that's when it hurts. | After the draw, it's two stacks of bet. Heh, that's when it hurts. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
-## Not failed, to listen to first, with what was heard (32)
+## Not failed, to listen to first, with what was heard (33)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -34,6 +34,7 @@ None.
 | `A10.22a` | rest.A10.m03 | Now is good. | That was good. | That was good. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A13.01` | rest.A13.m02 | Who dealt this? | WHO DELT THIS?! | WHO DELT THIS?! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A4.07` | rest.A4.m03 | Sal, it's you. | So, it's you. | So, it's you. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
+| `B12.14` | rest.B12.m03 | Shame. I'd already picked a color. | Shane, I'd already picked a color. | Shane, I'd already picked a color. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `B3.05` | rest.B3.m02 | Ohh, that one stung. I felt it from here. | Oh, that one stung! I felt it from here! | Oh, that one stung! I felt it from here! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `C10.05` | rest.C10.m02 | For the kid's debt. | for the kids dead. | for the kids dead. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D1.157` | rest.D1.m14 | Jag älskar dig. | Yogelskade | Jörg Elsgårdet | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
@@ -70,7 +71,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (512)
+## Passed (514)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -149,6 +150,8 @@ None.
 | `B12.08` | rest.B12.m01 | It's nice! It's... it runs. | It's nice. It's... it runs. | not needed | passed |
 | `B12.09` | rest.B12.m02 | Now it's a card game. | Now it's a card game! | not needed | passed |
 | `B12.10` | rest.B12.m02 | I could use a second car. | I could use a second car. | not needed | passed |
+| `B12.12` | rest.B12.m03 | Damn! He keeps the car! | Ha ha ha! Damn! He keeps the car! | not needed | passed |
+| `B12.13` | rest.B12.m03 | Yes! Pal, you're driving me home! | Yes! Pal, you're driving me home! | not needed | passed |
 | `B12.15` | rest.B12.m04 | Well, that's the car. Long walk, new guy. Take a peanut for the road. | Well, that's the car. Long walk, new guy. Take a peanut for the road. | not needed | passed |
 | `B12.16` | rest.B12.m04 | I'll call you a cab. You got cab money? Right. | I'll call you a cab. You got cab money? Right. | not needed | passed |
 | `B12.17` | rest.B12.m04 | Pleasure doing business. | Pleasure doing business. | not needed | passed |
