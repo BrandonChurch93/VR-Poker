@@ -152,8 +152,17 @@ describe("a pair of the same words said, added on the lead's word (B778 (4))", (
   });
 
   it("the row measured again with no call is the one the lead names, and the phrase written into its row holds no verdict", () => {
-    expect(REST9.recheck.keys).toEqual(["A10.34", "E2.03"]);
+    expect(REST9.recheck.keys).toEqual(["A10.34", "E2.03", "C5.02"]);
     for (const says of [REST9.recheck.says, ...Object.values(REST9.recheck.saysOf as Record<string, string>)]) expect(says).not.toMatch(/checks passed|check not passed|failed call|refused|thrown away|cut off|;/);
+  });
+
+  it("'Ohh! Man down!' heard as 'Oh, man down!' is the row's words on the lead's word (B827 (4)); 'Aw' for 'Oh' is not", () => {
+    expect(same.some((s: { said: string; heard: string; added: string }) => s.said === "ohh" && s.heard === "oh" && s.added.includes("B827 (4)") && s.added.includes("C5.02"))).toBe(true);
+    expect(hear("Ohh! Man down!", "Oh, man down!").pass).toBe(true);
+    expect(hearing({ spoken: "Ohh! Man down!", heard: "Oh, man down!", same: same.filter((s: { said: string }) => s.said !== "ohh"), syllables: wordless.syllables }).pass).toBe(false);
+    expect(hear("Ohh! Man down!", "Aw, man down!").pass).toBe(false);
+    expect(hear("Oh, come on.", "Aw, come on.").pass).toBe(false);
+    expect(same.some((s: { said: string; heard: string }) => /^(aw|a|race)$/.test(s.said) || /^(aw|of|raise)$/.test(s.heard))).toBe(false);
   });
 
   it("'in to fold' heard as 'into fold' is the row's words on the lead's word (B801 (1)); 'in the fold' is not", () => {

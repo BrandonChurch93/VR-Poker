@@ -1,6 +1,6 @@
 {
-  "rows": 171,
-  "withFile": 313,
+  "rows": 172,
+  "withFile": 314,
   "list": [
     {
       "id": "A1.01",
@@ -1214,6 +1214,19 @@
       ],
       "reasons": [
         "the first word starts late after the file's first sound (Decision B48): \"The\" starts at 0.143 s, the file sounds from 0.03 s, 0.113 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "C5.02",
+      "speaker": "Donnie",
+      "spoken": "Ohh! Man down!",
+      "files": [
+        "public/audio/opus/voice/C5.02.ogg",
+        "public/audio/mp3/voice/C5.02.mp3"
+      ],
+      "reasons": [
+        "the first word starts late after the file's first sound (Decision B48): \"Ohh!\" starts at 0.262 s, the file sounds from 0.03 s, 0.232 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again",
+        "a first take that passes only by a pair of the same words said, measured again with no call after the pair 'ohh' and 'oh' was added to the config's short list of the same words said (the lead's mail B827 (4), Dec 5, 2026): this take, the first and the only one bought, is heard as \"Oh, man down!\" (STATED by a tool, not a hearing). No second take of it was bought. UNKNOWN to the build which words are said"
       ]
     },
     {

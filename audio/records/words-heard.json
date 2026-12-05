@@ -70035,6 +70035,48 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 8:48 AM MT"
+  },
+  "C5.02": {
+   "id": "C5.02",
+   "piece": "rest9",
+   "take": "C5.02.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Ohh! Man down!",
+   "cut": {
+    "file": "audio/voice/source/C5.02.take1.wav",
+    "start": 0.06,
+    "end": 2.56
+   },
+   "sha256": "0e3ee0956ffdf310",
+   "first": {
+    "model": "small.en",
+    "heard": "Oh, man down!",
+    "pass": true,
+    "want": [
+     "oh",
+     "man",
+     "down"
+    ],
+    "got": [
+     "oh",
+     "man",
+     "down"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 9:47 AM MT"
   }
  }
 }

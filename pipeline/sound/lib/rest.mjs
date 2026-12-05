@@ -80,7 +80,10 @@ export const REST9 = {
   // The lead's mail B801 (1), Dec 5, 2026, 8:22 AM MT: "E2.03: yes, the pair 'in to' / 'into' goes on the config's list with its
   // log line (the same sounds in another spelling). The remake is then measured again with no call and ships if every
   // other check passes; it stays on the listen-first list with what was heard on both takes."
-  recheck: { rule: "the lead's mails B778 (4) and B801 (1), Dec 5, 2026", keys: ["A10.34", "E2.03"], says: "measured again with no call after the pair 'damn it' and 'dammit' was added to the config's short list of the same words said (the lead's mail B778 (4), Dec 5, 2026)", saysOf: { "E2.03": "measured again with no call after the pair 'in to' and 'into' was added to the config's short list of the same words said (the lead's mail B801 (1), Dec 5, 2026)" } },
+  // The lead's mail B827 (4), Dec 5, 2026, 9:08 AM MT: "'Ohh' and 'Oh' are one sound in two spellings: on the config's list
+  // with its log line; C5.02 measured again at no call, and if every check holds it ships, listen-first, with what was
+  // heard. 'Aw' and 'Oh' (A10.30) are two sounds: no pair." C5.02 has one take only: it is the first that is measured.
+  recheck: { rule: "the lead's mails B778 (4), B801 (1) and B827 (4), Dec 5, 2026", keys: ["A10.34", "E2.03", "C5.02"], says: "measured again with no call after the pair 'damn it' and 'dammit' was added to the config's short list of the same words said (the lead's mail B778 (4), Dec 5, 2026)", saysOf: { "E2.03": "measured again with no call after the pair 'in to' and 'into' was added to the config's short list of the same words said (the lead's mail B801 (1), Dec 5, 2026)", "C5.02": "measured again with no call after the pair 'ohh' and 'oh' was added to the config's short list of the same words said (the lead's mail B827 (4), Dec 5, 2026)" } },
   // The three kinds of night of the joiner's table, each counted alike in the order (this owner's choice, told to the lead).
   runs: ["first", "later", "doing"],
 };
