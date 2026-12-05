@@ -11,7 +11,9 @@ import { gripFor } from "../grips";
 import { add, clamp01, cross, dist, lerp, lerp3, norm, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
+import { REACH, shoulderShift } from "../reach";
 import { jointsOf, qFacing } from "../skeleton";
+import { shoulderOf } from "../sleeve";
 
 /** One line of a script. Places on the table are [x, z] in room metres. */
 export type ScriptStep =
@@ -62,6 +64,8 @@ interface State {
   gaze: Vec3;
   gazeTo: Vec3;
   stream: StreamState;
+  /** How far the head has leaned from its place over the seat, after the shoulder of the hand that reaches (../reach.ts). Kept only on that flag. */
+  lean?: Vec3;
 }
 export interface ScriptedHands extends InputSource {
   /** Adds lines to the end of the script. */
@@ -313,8 +317,19 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     }
     // the eyes: they go to what the hand is about to do, quickly at first
     s.gaze = tidy3(lerp3(s.gaze, s.gazeTo, 0.16));
+    // the lean (../reach.ts, on its flag): the head follows the shoulder of the hand that is farther out, REACH.leanMostM
+    // at the most. No draw from the stream.
+    if (REACH.on) {
+      const shifts = (["left", "right"] as const).map((side) => shoulderShift(shoulderOf(side, c), s[side].p));
+      const far = (v: Vec3) => Math.hypot(v[0], v[1], v[2]);
+      let to = far(shifts[0]!) >= far(shifts[1]!) ? shifts[0]! : shifts[1]!;
+      if (far(to) > REACH.leanMostM) to = scale(to, REACH.leanMostM / far(to));
+      s.lean = tidy3(lerp3(s.lean ?? [0, 0, 0], to, REACH.headFollow));
+    }
     s.stream = stream.save();
   };
+  /** Where the head is: over the seat, and leaned after a reach (on the flag of ../reach.ts). */
+  const headNow = (): Vec3 => (REACH.on && s.lean ? add(headAt, s.lean) : headAt);
 
   const input = (side: HandSide): HandInput => {
     const h = s[side];
@@ -323,7 +338,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     if (!options.fingersOnly) out.holds = h.holds;
     return out;
   };
-  const headTurn = (): Quat => qFacing(norm(sub(s.gaze, headAt)), [0, -1, 0.0001]);
+  const headTurn = (): Quat => qFacing(norm(sub(s.gaze, headNow())), [0, -1, 0.0001]);
 
   return {
     name: "scripted",
@@ -339,7 +354,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       }
       // the head looks along its own -z with its -y down: the same frame as a hand's wrist
       const q = headTurn();
-      return { tick: Math.max(0, s.tick), head: { p: headAt, q: tidyQ(q) }, hands: { left: input("left"), right: input("right") }, presses: [] };
+      return { tick: Math.max(0, s.tick), head: { p: headNow(), q: tidyQ(q) }, hands: { left: input("left"), right: input("right") }, presses: [] };
     },
     add(more) {
       steps.push(...more);

@@ -8,6 +8,7 @@
 import { config, type ShowcaseConfig } from "../core/config";
 import type { HandSide, Pose, Quat, Vec3 } from "../core/world";
 import { cross, dot, len, norm, qAxis, qConj, rot, sub } from "./math";
+import { REACH, shoulderShift } from "./reach";
 
 export const SLEEVE = {
   /** From the wrist to the sleeve's end cap, metres (pipeline/blender/hands/build_hands.py, SLEEVE_FAR_END_M). */
@@ -106,6 +107,17 @@ export const elbowOf = (side: HandSide, c: ShowcaseConfig = config): Vec3 => [
 export const shoulderOf = (side: HandSide, c: ShowcaseConfig = config): Vec3 => [(side === "left" ? -1 : 1) * 0.2, c.seat.tableHeightM + 0.3, c.seat.tableDiameterM / 2 + 0.3];
 
 /** The sleeve running straight on from the hand (a studio picture of a hand alone asks for it by name). */
+/**
+ * Where the shoulder is for a wrist: over the seat (shoulderOf), and past the arm's comfortable length drawn toward
+ * the hand, so the hand is never held back and never farther off than the arm goes (./reach.ts; off its flag this is
+ * shoulderOf).
+ */
+export const shoulderFor = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config): Vec3 => {
+  const S = shoulderOf(side, c);
+  const by = shoulderShift(S, wrist.p);
+  return [S[0] + by[0], S[1] + by[1], S[2] + by[2]];
+};
+
 export const SLEEVE_STRAIGHT: Pose = { p: [0, 0, 0], q: [0, 0, 0, 1] };
 
 /** How far a forearm's line, in the hand's own frame, stands out of the plane the wrist bends palm-ward and back in: the wrist's sideways bend, radians, signed. */
@@ -140,7 +152,7 @@ export const elbowFor = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config
   const handX = rot(wrist.q, [1, 0, 0]);
   const handZ = rot(wrist.q, [0, 0, 1]);
   const sideOf = (e: Vec3): number => Math.abs(Math.asin(Math.max(-1, Math.min(1, dot(handX, norm(sub(e, wrist.p)))))));
-  const S = shoulderOf(side, c);
+  const S = shoulderFor(side, wrist, c);
   const U = SLEEVE.upperArmM;
   const F = SLEEVE.forearmM;
   const top = c.seat.eyeHeightM - SLEEVE.elbowBelowEyesM;
@@ -253,7 +265,8 @@ export const elbowFor = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config
   phi = Math.atan2(Math.sin(phi), Math.cos(phi));
   const ring = best[0] > EPS ? held(onCircle(phi)) : onCircle(phi);
   // over the last of the arm's reach the elbow goes over to the seat's, so the sleeve does not jump as the arm straightens
-  const lifted = smooth((U + F - d) / SLEEVE.reachFadeM);
+  // (with the shoulder drawn toward the hand, ./reach.ts, the wrist is never past the reach: the elbow stays on its circle)
+  const lifted = REACH.on ? 1 : smooth((U + F - d) / SLEEVE.reachFadeM);
   if (lifted >= 1) return { elbow: ring, swivel: phi, lifted, side: sideOf(ring) };
   const by = held(toward(seat));
   const elbow = held(toward([by[0] + (ring[0] - by[0]) * lifted, by[1] + (ring[1] - by[1]) * lifted, by[2] + (ring[2] - by[2]) * lifted]));
@@ -389,7 +402,7 @@ export const armAim = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config, 
   if (!(lifted > 0)) return straight;
   const line = rot(forearm.q, [0, 0, 1]);
   const elbow: Vec3 = [forearm.p[0] + line[0] * SLEEVE.forearmM, forearm.p[1] + line[1] * SLEEVE.forearmM, forearm.p[2] + line[2] * SLEEVE.forearmM];
-  const shoulder = rot(qConj(wrist.q), sub(shoulderOf(side, c), wrist.p));
+  const shoulder = rot(qConj(wrist.q), sub(shoulderFor(side, wrist, c), wrist.p));
   const toShoulder = sub(shoulder, elbow);
   if (!toShoulder.every(Number.isFinite) || len(toShoulder) < 1e-6) return straight;
   const want = norm(toShoulder);
