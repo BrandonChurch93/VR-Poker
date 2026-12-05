@@ -33,7 +33,8 @@
    "over1p5Mm": {
     "points": 0,
     "byGroup": {}
-   }
+   },
+   "over2Mm": 0
   },
   {
    "pose": "the fan of five",
@@ -49,17 +50,30 @@
    "pointByPoint": {
     "meanMm": 0,
     "p95Mm": 0.0001,
-    "mostMm": 0.0084
+    "mostMm": 0.0022
+   },
+   "edgesStretched": {
+    "was": {
+     "edges": 204554,
+     "longerByOver2Mm": 387,
+     "mostMm": 10.603
+    },
+    "now": {
+     "edges": 204554,
+     "longerByOver2Mm": 386,
+     "mostMm": 10.603
+    }
    },
    "newToNearestOld": {
     "meanMm": 0,
     "p95Mm": 0.0001,
-    "mostMm": 0.0084
+    "mostMm": 0.0022
    },
    "over1p5Mm": {
     "points": 0,
     "byGroup": {}
    },
+   "over2Mm": 0,
    "gapsMm": {
     "thumb pad": {
      "was": 0.274,
@@ -110,19 +124,32 @@
    "pinch": 0,
    "around": 1,
    "pointByPoint": {
-    "meanMm": 0.0001,
+    "meanMm": 0,
     "p95Mm": 0.0001,
-    "mostMm": 0.0384
+    "mostMm": 0.0065
+   },
+   "edgesStretched": {
+    "was": {
+     "edges": 204554,
+     "longerByOver2Mm": 354,
+     "mostMm": 51.858
+    },
+    "now": {
+     "edges": 204554,
+     "longerByOver2Mm": 354,
+     "mostMm": 51.858
+    }
    },
    "newToNearestOld": {
-    "meanMm": 0.0001,
+    "meanMm": 0,
     "p95Mm": 0.0001,
-    "mostMm": 0.0384
+    "mostMm": 0.0065
    },
    "over1p5Mm": {
     "points": 0,
     "byGroup": {}
    },
+   "over2Mm": 0,
    "gapsMm": {
     "thumb pad": {
      "was": 0.146,
@@ -175,17 +202,30 @@
    "pointByPoint": {
     "meanMm": 0,
     "p95Mm": 0.0001,
-    "mostMm": 0.0157
+    "mostMm": 0.0023
+   },
+   "edgesStretched": {
+    "was": {
+     "edges": 204554,
+     "longerByOver2Mm": 712,
+     "mostMm": 20.156
+    },
+    "now": {
+     "edges": 204554,
+     "longerByOver2Mm": 713,
+     "mostMm": 20.156
+    }
    },
    "newToNearestOld": {
     "meanMm": 0,
     "p95Mm": 0.0001,
-    "mostMm": 0.0157
+    "mostMm": 0.0023
    },
    "over1p5Mm": {
     "points": 0,
     "byGroup": {}
    },
+   "over2Mm": 0,
    "gapsMm": {
     "thumb pad": {
      "was": 2.518,
@@ -225,6 +265,7 @@
    }
   }
  ],
- "mostPointByPointMm": 0.0384,
- "mostGapMoveMm": 0
+ "mostPointByPointMm": 0.0065,
+ "mostGapMoveMm": 0,
+ "pointsOver2MmOverThePoses": 0
 }

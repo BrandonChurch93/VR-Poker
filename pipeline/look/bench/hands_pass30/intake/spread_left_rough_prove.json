@@ -4,7 +4,7 @@
  "side": "left",
  "points": {
   "was": 70694,
-  "now": 7686
+  "now": 7689
  },
  "triangles": {
   "was": 133910,
@@ -23,12 +23,13 @@
    "newToNearestOld": {
     "meanMm": 0,
     "p95Mm": 0,
-    "mostMm": 0.0004
+    "mostMm": 0.0003
    },
    "over1p5Mm": {
     "points": 0,
     "byGroup": {}
-   }
+   },
+   "over2Mm": 0
   },
   {
    "pose": "the fan of five",
@@ -41,15 +42,28 @@
    ],
    "pinch": 0,
    "around": 0,
+   "edgesStretched": {
+    "was": {
+     "edges": 204554,
+     "longerByOver2Mm": 387,
+     "mostMm": 10.603
+    },
+    "now": {
+     "edges": 17819,
+     "longerByOver2Mm": 594,
+     "mostMm": 20.123
+    }
+   },
    "newToNearestOld": {
     "meanMm": 0,
     "p95Mm": 0,
-    "mostMm": 0.0047
+    "mostMm": 0.0006
    },
    "over1p5Mm": {
     "points": 0,
     "byGroup": {}
    },
+   "over2Mm": 0,
    "gapsMm": {
     "thumb pad": {
      "was": 0.274,
@@ -99,15 +113,28 @@
    ],
    "pinch": 0,
    "around": 1,
+   "edgesStretched": {
+    "was": {
+     "edges": 204554,
+     "longerByOver2Mm": 354,
+     "mostMm": 51.858
+    },
+    "now": {
+     "edges": 17819,
+     "longerByOver2Mm": 648,
+     "mostMm": 52.386
+    }
+   },
    "newToNearestOld": {
-    "meanMm": 0.0001,
-    "p95Mm": 0.0001,
-    "mostMm": 0.0224
+    "meanMm": 0,
+    "p95Mm": 0,
+    "mostMm": 0.0008
    },
    "over1p5Mm": {
     "points": 0,
     "byGroup": {}
    },
+   "over2Mm": 0,
    "gapsMm": {
     "thumb pad": {
      "was": 0.146,
@@ -116,8 +143,8 @@
     },
     "thumb root": {
      "was": -1.807,
-     "now": -1.073,
-     "moved": 0.734
+     "now": -1.365,
+     "moved": 0.442
     },
     "index": {
      "was": 0.117,
@@ -157,15 +184,28 @@
    ],
    "pinch": 0,
    "around": 0,
+   "edgesStretched": {
+    "was": {
+     "edges": 204554,
+     "longerByOver2Mm": 712,
+     "mostMm": 20.156
+    },
+    "now": {
+     "edges": 17819,
+     "longerByOver2Mm": 854,
+     "mostMm": 22.945
+    }
+   },
    "newToNearestOld": {
     "meanMm": 0,
     "p95Mm": 0.0001,
-    "mostMm": 0.0087
+    "mostMm": 0.0006
    },
    "over1p5Mm": {
     "points": 0,
     "byGroup": {}
    },
+   "over2Mm": 0,
    "gapsMm": {
     "thumb pad": {
      "was": 2.518,
@@ -206,5 +246,6 @@
   }
  ],
  "mostPointByPointMm": null,
- "mostGapMoveMm": 0.734
+ "mostGapMoveMm": 0.442,
+ "pointsOver2MmOverThePoses": 0
 }

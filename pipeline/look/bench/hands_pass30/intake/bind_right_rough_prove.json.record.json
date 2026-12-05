@@ -1,7 +1,7 @@
 {
- "made": "Dec 5, 2026, 2:06 PM MT",
+ "made": "Dec 5, 2026, 2:21 PM MT",
  "agent": "hands_unit_twentyfive",
- "commit": "7a91f905610acf8d47eff4044679270c978dfbb6",
+ "commit": "60bba3143b6a6aab103409f98c49776645d8b44c",
  "what": "the stand-in 'bind' through the tool, its right rough file posed beside the built right film hand by the page's poser: bind pose and three grips",
  "command": "prove.mts --side right --was public/models/hands/right-hand.film.glb --now out_bind/right-hand.rough.glb"
 }

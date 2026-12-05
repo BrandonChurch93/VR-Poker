@@ -1,7 +1,7 @@
 {
- "made": "Dec 5, 2026, 2:08 PM MT",
+ "made": "Dec 5, 2026, 2:24 PM MT",
  "agent": "hands_unit_twentyfive",
- "commit": "7a91f905610acf8d47eff4044679270c978dfbb6",
+ "commit": "60bba3143b6a6aab103409f98c49776645d8b44c",
  "what": "the stand-in 'other' through the tool, its left rough file posed beside the built left film hand by the page's poser: bind pose and three grips",
  "command": "prove.mts --side left --was public/models/hands/left-hand.film.glb --now out_other/left-hand.rough.glb"
 }

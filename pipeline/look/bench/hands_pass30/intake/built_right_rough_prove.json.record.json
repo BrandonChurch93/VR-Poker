@@ -1,7 +1,7 @@
 {
- "made": "Dec 5, 2026, 2:08 PM MT",
+ "made": "Dec 5, 2026, 2:24 PM MT",
  "agent": "hands_unit_twentyfive",
- "commit": "7a91f905610acf8d47eff4044679270c978dfbb6",
+ "commit": "60bba3143b6a6aab103409f98c49776645d8b44c",
  "what": "today's built right rough hand beside the built right film hand, the same measure: what the tool's rough file is read against",
  "command": "prove.mts --side right --now public/models/hands/right-hand.rough.glb"
 }

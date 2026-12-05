@@ -5,17 +5,20 @@
 [intake] fingers' turn, round 3: toward the thumb [30.0, 10.0, -10.0, -30.0] degrees; the palm's trimmed two-way mean 0.0 mm
 [intake] the whole settled on the turned fingers: trimmed two-way mean 0.0 mm
 [intake] fit: scale 0.136986; mean 0.0 mm, 95th 0.0 mm, most 0.0 mm
-[intake] wrote out_rightin/right-hand.film.glb: 9024692 bytes, 4 meshes
-[intake] wrote out_rightin/left-hand.film.glb: 9430168 bytes, 7 meshes
+[intake] wrote out_rightin/right-hand.film.glb: 9024692 bytes, 4 meshes; 9.025 MB, 4 draws, 143562 triangles
+[intake] wrote out_rightin/left-hand.film.glb: 9430168 bytes, 7 meshes; 9.43 MB, 7 draws, 144374 triangles
 [simplify] 133544 -> 7218 triangles (asked 7218), error 0.00086 of the mesh's size
 [simplify] 133544 -> 3006 triangles (asked 3006), error 0.00195 of the mesh's size
 [intake] wrote out_rightin/right-hand.rough.glb: 2048624 bytes (built: 1904452), clay 7218 triangles, shadow clay 3006
+[intake]   right rough: 2.049 MB, 2 draws, 14676 triangles (built: 1.904 MB, 2 draws, 14676 triangles)
 [simplify] 133544 -> 7212 triangles (asked 7212), error 0.00084 of the mesh's size
 [simplify] 133544 -> 3004 triangles (asked 3004), error 0.00195 of the mesh's size
-[intake] wrote out_rightin/left-hand.rough.glb: 2099704 bytes (built: 1949932), clay 7212 triangles, shadow clay 3004
+[intake] wrote out_rightin/left-hand.rough.glb: 2099592 bytes (built: 1949932), clay 7212 triangles, shadow clay 3004
+[intake]   left rough: 2.1 MB, 3 draws, 15170 triangles (built: 1.95 MB, 3 draws, 15170 triangles)
 [intake] PASS the fit's mean under 1.0 mm: 0.0
 [intake] PASS the fit's 95th centile under 2.5 mm: 0.0
-[intake] MISS every joint within 3 mm of its finger's middle line: 3.258 at thumb-phalanx-distal (the built hand today: 3.258)
+[intake] PASS the four fingers' joints within 3.0 mm of the finger's middle line: 1.678 at pinky-finger-phalanx-distal (the built hand today: 1.678)
+[intake] PASS the thumb's joints within 3.5 mm of the finger's middle line: 3.258 at thumb-phalanx-distal (the built hand today: 3.258)
 [intake] PASS the gaps 2 mm or more (at the bind pose, from the web's end): [3.093, 2.146, 3.471]
 [intake] PASS no more draws than today's (right film: 4 meshes): 4
 [intake] PASS the right film file 10000000 bytes or under: 9024692

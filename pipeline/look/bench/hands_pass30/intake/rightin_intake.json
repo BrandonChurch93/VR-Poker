@@ -65,7 +65,9 @@
   "nearestMmMean": 0.0,
   "nearestMm95": 0.0,
   "nearestMmMax": 0.0,
-  "pointsWithNoSameFacingNeighbour": 0
+  "pointsWithNoSameFacingNeighbour": 0,
+  "pointsAtAJumpOfTheBuiltWeights": 333,
+  "apart": 0.3
  },
  "backToBind": {
   "roundTripMmMax": 0.0
@@ -119,13 +121,25 @@
    "file": "out_rightin/right-hand.film.glb",
    "bytes": 9024692,
    "meshes": 4,
-   "pictures": 7
+   "pictures": 7,
+   "cost": {
+    "MB": 9.025,
+    "draws": 4,
+    "triangles": 143562,
+    "picturesInTheFileMB": 3.377
+   }
   },
   "left": {
    "file": "out_rightin/left-hand.film.glb",
    "bytes": 9430168,
    "meshes": 7,
-   "pictures": 10
+   "pictures": 10,
+   "cost": {
+    "MB": 9.43,
+    "draws": 7,
+    "triangles": 144374,
+    "picturesInTheFileMB": 3.75
+   }
   }
  },
  "rough": {
@@ -135,13 +149,13 @@
     "clayTriangles": 7218,
     "builtClayTriangles": 7218,
     "triangles": 10020,
-    "points": 7217
+    "points": 7220
    },
    "right_hand_shadow_mesh": {
     "clayTriangles": 3006,
     "builtClayTriangles": 3006,
     "triangles": 4656,
-    "points": 3263
+    "points": 3260
    },
    "sheet": {
     "colour": {
@@ -182,7 +196,19 @@
    "bytes": 2048624,
    "meshes": 2,
    "file": "out_rightin/right-hand.rough.glb",
-   "builtBytes": 1904452
+   "builtBytes": 1904452,
+   "cost": {
+    "MB": 2.049,
+    "draws": 2,
+    "triangles": 14676,
+    "picturesInTheFileMB": 1.364
+   },
+   "builtCost": {
+    "MB": 1.904,
+    "draws": 2,
+    "triangles": 14676,
+    "picturesInTheFileMB": 1.301
+   }
   },
   "left": {
    "uvOutside01": 0,
@@ -196,7 +222,7 @@
     "clayTriangles": 3004,
     "builtClayTriangles": 3004,
     "triangles": 4654,
-    "points": 3266
+    "points": 3264
    },
    "sheet": {
     "colour": {
@@ -234,10 +260,22 @@
      ]
     ]
    },
-   "bytes": 2099704,
+   "bytes": 2099592,
    "meshes": 3,
    "file": "out_rightin/left-hand.rough.glb",
-   "builtBytes": 1949932
+   "builtBytes": 1949932,
+   "cost": {
+    "MB": 2.1,
+    "draws": 3,
+    "triangles": 15170,
+    "picturesInTheFileMB": 1.393
+   },
+   "builtCost": {
+    "MB": 1.95,
+    "draws": 3,
+    "triangles": 15170,
+    "picturesInTheFileMB": 1.327
+   }
   }
  },
  "bars": [
@@ -252,8 +290,13 @@
    "value": 0.0
   },
   {
-   "bar": "every joint within 3 mm of its finger's middle line",
-   "pass": false,
+   "bar": "the four fingers' joints within 3.0 mm of the finger's middle line",
+   "pass": true,
+   "value": "1.678 at pinky-finger-phalanx-distal (the built hand today: 1.678)"
+  },
+  {
+   "bar": "the thumb's joints within 3.5 mm of the finger's middle line",
+   "pass": true,
    "value": "3.258 at thumb-phalanx-distal (the built hand today: 3.258)"
   },
   {

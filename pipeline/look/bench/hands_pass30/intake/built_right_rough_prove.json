@@ -28,7 +28,8 @@
    "over1p5Mm": {
     "points": 0,
     "byGroup": {}
-   }
+   },
+   "over2Mm": 0
   },
   {
    "pose": "the fan of five",
@@ -41,6 +42,18 @@
    ],
    "pinch": 0,
    "around": 0,
+   "edgesStretched": {
+    "was": {
+     "edges": 204357,
+     "longerByOver2Mm": 428,
+     "mostMm": 10.588
+    },
+    "now": {
+     "edges": 16535,
+     "longerByOver2Mm": 729,
+     "mostMm": 19.687
+    }
+   },
    "newToNearestOld": {
     "meanMm": 0.3143,
     "p95Mm": 0.5195,
@@ -50,6 +63,7 @@
     "points": 0,
     "byGroup": {}
    },
+   "over2Mm": 0,
    "gapsMm": {
     "thumb pad": {
      "was": 0.276,
@@ -99,6 +113,18 @@
    ],
    "pinch": 0,
    "around": 1,
+   "edgesStretched": {
+    "was": {
+     "edges": 204357,
+     "longerByOver2Mm": 379,
+     "mostMm": 52.109
+    },
+    "now": {
+     "edges": 16535,
+     "longerByOver2Mm": 715,
+     "mostMm": 52.152
+    }
+   },
    "newToNearestOld": {
     "meanMm": 0.3162,
     "p95Mm": 0.5205,
@@ -108,6 +134,7 @@
     "points": 0,
     "byGroup": {}
    },
+   "over2Mm": 0,
    "gapsMm": {
     "thumb pad": {
      "was": 0.213,
@@ -157,6 +184,18 @@
    ],
    "pinch": 0,
    "around": 0,
+   "edgesStretched": {
+    "was": {
+     "edges": 204357,
+     "longerByOver2Mm": 790,
+     "mostMm": 20.147
+    },
+    "now": {
+     "edges": 16535,
+     "longerByOver2Mm": 1129,
+     "mostMm": 22.858
+    }
+   },
    "newToNearestOld": {
     "meanMm": 0.3147,
     "p95Mm": 0.5285,
@@ -166,6 +205,7 @@
     "points": 0,
     "byGroup": {}
    },
+   "over2Mm": 0,
    "gapsMm": {
     "thumb pad": {
      "was": 2.621,
@@ -206,5 +246,6 @@
   }
  ],
  "mostPointByPointMm": null,
- "mostGapMoveMm": 0.706
+ "mostGapMoveMm": 0.706,
+ "pointsOver2MmOverThePoses": 0
 }
