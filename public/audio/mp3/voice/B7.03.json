@@ -1,0 +1,108 @@
+{
+ "id": "B7.03",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "B7.03",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B7.03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, dry] Nice pair.",
+ "scene": {
+  "file": "audio/voice/source/B7.03.take1.wav",
+  "start": 0.08,
+  "end": 1.36
+ },
+ "seconds": 1.28,
+ "words": {
+  "start": 0.08,
+  "end": 1.04
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.053,
+   "end": 0.08
+  },
+  {
+   "c": "N",
+   "start": 0.08,
+   "end": 0.14
+  },
+  {
+   "c": "i",
+   "start": 0.14,
+   "end": 0.2
+  },
+  {
+   "c": "c",
+   "start": 0.2,
+   "end": 0.26
+  },
+  {
+   "c": "e",
+   "start": 0.26,
+   "end": 0.32
+  },
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "p",
+   "start": 0.4,
+   "end": 0.5
+  },
+  {
+   "c": "a",
+   "start": 0.5,
+   "end": 0.6
+  },
+  {
+   "c": "i",
+   "start": 0.6,
+   "end": 0.7
+  },
+  {
+   "c": "r",
+   "start": 0.7,
+   "end": 0.8
+  },
+  {
+   "c": ".",
+   "start": 0.8,
+   "end": 1.04
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Nice",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "w": "pair.",
+   "start": 0.4,
+   "end": 0.8
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "08581ec8f107c134",
+  "sound": {
+   "from": 0.03,
+   "to": 1.04
+  },
+  "firstWordAfterSound": 0.05
+ }
+}

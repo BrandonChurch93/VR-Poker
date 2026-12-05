@@ -56187,6 +56187,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:18 PM MT",
    "file": "out/work/sound/rest-cuts/A7.21.take1/A7.21.wav"
+  },
+  "f273671f10bc8bcdabdc2ab4d0c9c91968888949711d49da2b5fd29647c25e9b:small.en": {
+   "text": "Nice pair.",
+   "words": [
+    {
+     "w": "Nice",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.825
+    },
+    {
+     "w": "pair.",
+     "start": 0.4,
+     "end": 0.78,
+     "p": 0.914
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:19 PM MT",
+   "file": "audio/voice/source/B7.03.take1.wav"
+  },
+  "08581ec8f107c1343add326549bb26861068c0d3f9db832b59128d344533fed1:small.en": {
+   "text": "Nice pair.",
+   "words": [
+    {
+     "w": "Nice",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.655
+    },
+    {
+     "w": "pair.",
+     "start": 0.32,
+     "end": 0.7,
+     "p": 0.917
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:19 PM MT",
+   "file": "out/work/sound/rest-cuts/B7.03.take1/B7.03.wav"
   }
  },
  "rows": {
@@ -78664,6 +78704,46 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:18 PM MT"
+  },
+  "B7.03": {
+   "id": "B7.03",
+   "piece": "rest9",
+   "take": "B7.03.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Nice pair.",
+   "cut": {
+    "file": "audio/voice/source/B7.03.take1.wav",
+    "start": 0.08,
+    "end": 1.36
+   },
+   "sha256": "08581ec8f107c134",
+   "first": {
+    "model": "small.en",
+    "heard": "Nice pair.",
+    "pass": true,
+    "want": [
+     "nice",
+     "pear"
+    ],
+    "got": [
+     "nice",
+     "pear"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:19 PM MT"
   }
  }
 }

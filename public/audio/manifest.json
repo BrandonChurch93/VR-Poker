@@ -12148,6 +12148,44 @@
     ]
    }
   },
+  "B7.03": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B7.03",
+     "seconds": 1.28,
+     "loop": null,
+     "lufs": -20.7,
+     "peakDb": -5.7,
+     "index": 0,
+     "id": "B7.03",
+     "take": 1,
+     "source": "audio/voice/cuts/B7.03.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.04
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "Nice",
+      "start": 0.08,
+      "end": 0.32
+     },
+     {
+      "w": "pair.",
+      "start": 0.4,
+      "end": 0.8
+     }
+    ]
+   }
+  },
   "B7.17": {
    "kind": "line",
    "pieces": [
@@ -67354,6 +67392,79 @@
       },
       "lufs": -19.2,
       "timing": "public/audio/mp3/voice/B7.01.json"
+     }
+    }
+   },
+   {
+    "id": "B7.03",
+    "piece": "B7.03",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/B7.03.wav",
+    "gainDb": 0,
+    "seconds": 1.28,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.04
+     },
+     "firstWordAfterSound": 0.05,
+     "words": [
+      {
+       "w": "Nice",
+       "start": 0.08,
+       "end": 0.32
+      },
+      {
+       "w": "pair.",
+       "start": 0.4,
+       "end": 0.8
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B7.03.ogg",
+      "bytes": 11584,
+      "sha256": "2de9efbba8a06c1f",
+      "seconds": 1.28,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 61440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.280 s on disk against 1.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.7 dB against -5.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.7,
+      "timing": "public/audio/opus/voice/B7.03.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B7.03.mp3",
+      "bytes": 10772,
+      "sha256": "6b4e5ff2dfebbb26",
+      "seconds": 1.28,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 61440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.280 s on disk against 1.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.1 dB against -5.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.9,
+      "timing": "public/audio/mp3/voice/B7.03.json"
      }
     }
    },
