@@ -96,10 +96,10 @@ const TOOL = "pipeline/table/pack_rough.mjs";
 // ---------------------------------------------------------------- arguments
 const argv = process.argv.slice(2);
 const usage = () => {
-  console.error(`usage: node ${TOOL} (--keep-shapes | --merge-table) <table.rough.glb> <table_props.rough.glb> <table out.glb> <props out.glb>\n       [--size <sheet>=<W>x<H>]... [--scale <material>=<factor>]... [--quality <1-100>] [--gutter <pixels>]\n       [--names cast=<name>,flat=<name>] [--pack-cards] [--sheet <name>=<material>,...]... [--align <power of two>]\n       [--lossless] [--no-specular-picture] [--own-materials] [--own-samplers] [--pictures <folder>] [--record <file.json>]\n       sheets: ${SHEETS.join(", ")}`);
+  console.error(`usage: node ${TOOL} (--keep-shapes | --merge-table) <table.rough.glb> <table_props.rough.glb> <table out.glb> <props out.glb>\n       [--size <sheet>=<W>x<H>]... [--scale <material>=<factor>]... [--quality <1-100>] [--gutter <pixels>]\n       [--names cast=<name>,flat=<name>] [--pack-cards] [--sheet <name>=<material>,...]... [--keep <material>,...] [--align <power of two>]\n       [--lossless] [--no-specular-picture] [--own-materials] [--own-samplers] [--pictures <folder>] [--record <file.json>]\n       sheets: ${SHEETS.join(", ")}`);
   process.exit(2);
 };
-const opt = { sheet: {}, mode: null, size: {}, scale: {}, quality: 90, gutter: 4, names: { cast: "table.cast", flat: "table.flat" }, packCards: false, pictures: null, record: null, lossless: false, own: false, ownSamplers: false, specularPicture: true, align: 1 };
+const opt = { keep: [], sheet: {}, mode: null, size: {}, scale: {}, quality: 90, gutter: 4, names: { cast: "table.cast", flat: "table.flat" }, packCards: false, pictures: null, record: null, lossless: false, own: false, ownSamplers: false, specularPicture: true, align: 1 };
 const paths = [];
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
@@ -112,6 +112,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === "--gutter") { opt.gutter = Number(next()); if (!Number.isInteger(opt.gutter) || opt.gutter < 0) usage(); }
   else if (a === "--names") { for (const part of next().split(",")) { const m = /^(cast|flat)=(.+)$/.exec(part); if (!m) usage(); opt.names[m[1]] = m[2]; } }
   else if (a === "--pack-cards") opt.packCards = true;
+  else if (a === "--keep") opt.keep.push(...next().split(","));
   else if (a === "--lossless") opt.lossless = true;
   else if (a === "--own-materials") opt.own = true;
   else if (a === "--own-samplers") opt.ownSamplers = true;
@@ -433,9 +434,10 @@ const placeLowest = (rects, W) => {
 };
 
 // ---------------------------------------------------------------- one file
-const record = { tool: TOOL, mode: opt.mode, arguments: { size: opt.size, sheet: opt.sheet, scale: opt.scale, quality: opt.quality, gutter: opt.gutter, names: opt.names, packCards: opt.packCards, lossless: opt.lossless, specularPicture: opt.specularPicture, ownMaterials: opt.own, ownSamplers: opt.ownSamplers, align: opt.align }, files: [], sheets: [], shapes: [] };
+const record = { tool: TOOL, mode: opt.mode, arguments: { size: opt.size, sheet: opt.sheet, keep: opt.keep, scale: opt.scale, quality: opt.quality, gutter: opt.gutter, names: opt.names, packCards: opt.packCards, lossless: opt.lossless, specularPicture: opt.specularPicture, ownMaterials: opt.own, ownSamplers: opt.ownSamplers, align: opt.align }, files: [], sheets: [], shapes: [] };
 const pictureFiles = [];
 
+const keepMet = new Set();
 const pack = (inPath, outPath, sheetOf, merge) => {
   const file = readGlb(inPath);
   const { gltf } = file;
@@ -447,6 +449,8 @@ const pack = (inPath, outPath, sheetOf, merge) => {
   // Which sheet each material goes to (null: kept as it is), and the runs of triangles that use it.
   const keptMaterials = new Set();
   gltf.meshes.forEach((mesh) => { if (KEPT.includes(mesh.name) && !opt.packCards) for (const p of mesh.primitives) keptMaterials.add(p.material); });
+  // --keep <material>,...: a material left out of the sheets, on its own pictures byte for byte, as the cards are.
+  gltf.materials.forEach((m, i) => { if (opt.keep.includes(m.name)) { keptMaterials.add(i); keepMet.add(m.name); } });
   const runs = [];
   gltf.meshes.forEach((mesh, meshIndex) => {
     mesh.primitives.forEach((p, primitiveIndex) => {
@@ -932,6 +936,7 @@ const pack = (inPath, outPath, sheetOf, merge) => {
 
 pack(tableIn, tableOut, () => "table", opt.mode === "merge-table");
 pack(propsIn, propsOut, (_m, numbers) => (numbers.blend ? "clear" : "solid"), false);
+for (const name of opt.keep) if (!keepMet.has(name)) { console.error(`${TOOL}: --keep ${name}: neither file has a material of that name (the files are written as if it were not asked)`); process.exitCode = 1; }
 if (record.unknownScale) { const known = record.unknownScale.filter((n) => !record.sheets.some((s) => s.places.some((p) => p.material === n))); if (known.length) throw new Error(`--scale names a material that is in neither file: ${known.join(", ")}`); delete record.unknownScale; }
 
 if (opt.pictures) {

@@ -14,6 +14,21 @@ node pipeline/table/pack_rough.mjs --keep-shapes \
   --pictures out/work/table_pack/sheets --record out/work/table_pack/record.json
 ```
 
+The setting the lead took for the merged table's trial (B709, "R3"), with what item 4 of B709 measured added
+(the whiskey on a sheet of its own; the lighter and the keys left on their own pictures):
+
+```
+node pipeline/table/pack_rough.mjs --merge-table \
+  public/models/table/table.rough.glb public/models/table/table_props.rough.glb \
+  out/work/table_pack/table.rough.glb out/work/table_pack/table_props.rough.glb \
+  --align 16 --gutter 8 --sheet sharp=prop.stack.mat,prop.roll.mat \
+  --sheet liquid=prop.liquid.mat --keep prop.lighter.mat,prop.keys.mat \
+  --record out/work/table_pack/record.json
+```
+
+Whether the last line of options stands is the lead's to rule; the counts are in
+`pipeline/look/bench/table_pack/B709.md`.
+
 The four paths are: the exported table, the exported things, the packed table, the packed things. The two
 packed files are then copied over the two public files and committed by the table's builder (not by this tool:
 an output path that is one of the inputs is refused, so the export can always be packed again).
@@ -29,6 +44,7 @@ an output path that is one of the inputs is refused, so the export can always be
 | `--names cast=<name>,flat=<name>` | the two merged shapes' names |
 | `--pack-cards` | puts the cards on the solid sheet too (the card shader of `draw.ts` cannot read that; off) |
 | `--sheet <name>=<material>,<material>...` | puts the named materials on a sheet of their own, `table.sheet.<name>` (one more material). For the page as it stands: `--sheet sharp=prop.stack.mat,prop.roll.mat`, because `draw.ts` sets anisotropy 8 on a stack's and a roll's colour picture and a shared picture would carry that to every thing on the sheet |
+| `--keep <material>,<material>...` | leaves the named materials out of the sheets, each on its own material and its own three pictures byte for byte, as the cards are (B709). A name neither file has is an error (exit 1) |
 | `--align <A>` | each place is put where its pixels sat in their own picture, give or take a whole A (a power of two), and its box is a whole A; the sheet's smaller copies then hold the very pixels the picture's own smaller copies held, down to the copy where one pixel is A x A. Costs memory (see below); off when not given |
 | `--no-specular-picture` | leaves the small specular picture out: one index and one specular colour a sheet, the alpha of the rough-metal picture then stands for both (the tool as it was at `7c8824a5`) |
 | `--lossless` | writes the colour and the normal pictures as PNG, not JPEG |
