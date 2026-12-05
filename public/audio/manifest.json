@@ -32895,6 +32895,79 @@
     ]
    }
   },
+  "G5.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G5.07",
+     "seconds": 3.11,
+     "loop": null,
+     "lufs": -17.3,
+     "peakDb": -3.1,
+     "index": 0,
+     "id": "G5.07",
+     "take": 1,
+     "source": "audio/voice/cuts/G5.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.99
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "That's",
+      "start": 0.06,
+      "end": 0.261
+     },
+     {
+      "w": "all",
+      "start": 0.361,
+      "end": 0.482
+     },
+     {
+      "w": "I",
+      "start": 0.582,
+      "end": 0.602
+     },
+     {
+      "w": "had!",
+      "start": 0.722,
+      "end": 1.063
+     },
+     {
+      "w": "That",
+      "start": 1.505,
+      "end": 1.605
+     },
+     {
+      "w": "was",
+      "start": 1.645,
+      "end": 1.746
+     },
+     {
+      "w": "the",
+      "start": 1.806,
+      "end": 1.906
+     },
+     {
+      "w": "whole",
+      "start": 1.986,
+      "end": 2.167
+     },
+     {
+      "w": "collection!",
+      "start": 2.247,
+      "end": 2.949
+     }
+    ]
+   }
+  },
   "G5.08": {
    "kind": "line",
    "pieces": [
@@ -113180,6 +113253,128 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Even\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "G5.07",
+    "piece": "G5.07",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G5.07.wav",
+    "gainDb": 0,
+    "seconds": 3.11,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.99
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "had!",
+       "by": 0.198,
+       "timing": 0.92,
+       "tool": 0.722
+      },
+      "end": {
+       "w": "had!",
+       "by": 0.097,
+       "timing": 1.16,
+       "tool": 1.063
+      }
+     },
+     "words": [
+      {
+       "w": "That's",
+       "start": 0.06,
+       "end": 0.261
+      },
+      {
+       "w": "all",
+       "start": 0.361,
+       "end": 0.482
+      },
+      {
+       "w": "I",
+       "start": 0.582,
+       "end": 0.602
+      },
+      {
+       "w": "had!",
+       "start": 0.722,
+       "end": 1.063
+      },
+      {
+       "w": "That",
+       "start": 1.505,
+       "end": 1.605
+      },
+      {
+       "w": "was",
+       "start": 1.645,
+       "end": 1.746
+      },
+      {
+       "w": "the",
+       "start": 1.806,
+       "end": 1.906
+      },
+      {
+       "w": "whole",
+       "start": 1.986,
+       "end": 2.167
+      },
+      {
+       "w": "collection!",
+       "start": 2.247,
+       "end": 2.949
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G5.07.ogg",
+      "bytes": 27944,
+      "sha256": "bfe4ee24d17129b5",
+      "seconds": 3.11,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 149280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.110 s on disk against 3.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.3,
+      "timing": "public/audio/opus/voice/G5.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G5.07.mp3",
+      "bytes": 25364,
+      "sha256": "42df38f36ba0d9f9",
+      "seconds": 3.11,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 149280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.110 s on disk against 3.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.6,
+      "timing": "public/audio/mp3/voice/G5.07.json"
+     }
+    }
    },
    {
     "id": "G5.08",

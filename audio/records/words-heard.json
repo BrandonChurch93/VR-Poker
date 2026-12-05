@@ -69817,6 +69817,130 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:20 PM MT",
    "file": "out/work/sound/rest-cuts/G2.06.take1/G2.06.wav"
+  },
+  "c5c7d2d283e29c7014e17773d7f32d6dffdead93cf5d95b3a6a84b63e8692046:small.en": {
+   "text": "That's all I had! That was the whole collection!",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.891
+    },
+    {
+     "w": "all",
+     "start": 0.36,
+     "end": 0.48,
+     "p": 0.993
+    },
+    {
+     "w": "I",
+     "start": 0.48,
+     "end": 0.68,
+     "p": 0.986
+    },
+    {
+     "w": "had!",
+     "start": 0.68,
+     "end": 1.14,
+     "p": 0.998
+    },
+    {
+     "w": "That",
+     "start": 1.46,
+     "end": 1.64,
+     "p": 0.977
+    },
+    {
+     "w": "was",
+     "start": 1.64,
+     "end": 1.78,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 1.78,
+     "end": 1.98,
+     "p": 0.994
+    },
+    {
+     "w": "whole",
+     "start": 1.98,
+     "end": 2.2,
+     "p": 0.952
+    },
+    {
+     "w": "collection!",
+     "start": 2.2,
+     "end": 2.66,
+     "p": 0.976
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:25 PM MT",
+   "file": "audio/voice/source/G5.07.take1.wav"
+  },
+  "12818a64833b6efe232813a9e9f5c220b4d03368dfff5ff09dc67b3dd09af28c:small.en": {
+   "text": "That's all I had! That was the whole collection!",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.889
+    },
+    {
+     "w": "all",
+     "start": 0.32,
+     "end": 0.44,
+     "p": 0.994
+    },
+    {
+     "w": "I",
+     "start": 0.44,
+     "end": 0.64,
+     "p": 0.99
+    },
+    {
+     "w": "had!",
+     "start": 0.64,
+     "end": 1.1,
+     "p": 0.998
+    },
+    {
+     "w": "That",
+     "start": 1.42,
+     "end": 1.6,
+     "p": 0.968
+    },
+    {
+     "w": "was",
+     "start": 1.6,
+     "end": 1.74,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 1.74,
+     "end": 1.94,
+     "p": 0.991
+    },
+    {
+     "w": "whole",
+     "start": 1.94,
+     "end": 2.16,
+     "p": 0.955
+    },
+    {
+     "w": "collection!",
+     "start": 2.16,
+     "end": 2.58,
+     "p": 0.976
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:25 PM MT",
+   "file": "out/work/sound/rest-cuts/G5.07.take1/G5.07.wav"
   }
  },
  "rows": {
@@ -98343,6 +98467,60 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:20 PM MT"
+  },
+  "G5.07": {
+   "id": "G5.07",
+   "piece": "rest9",
+   "take": "G5.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "That's all I had! That was the whole collection!",
+   "cut": {
+    "file": "audio/voice/source/G5.07.take1.wav",
+    "start": 0.04,
+    "end": 3.15
+   },
+   "sha256": "12818a64833b6efe",
+   "first": {
+    "model": "small.en",
+    "heard": "That's all I had! That was the whole collection!",
+    "pass": true,
+    "want": [
+     "thats",
+     "all",
+     "i",
+     "had",
+     "that",
+     "was",
+     "the",
+     "whole",
+     "collection"
+    ],
+    "got": [
+     "thats",
+     "all",
+     "i",
+     "had",
+     "that",
+     "was",
+     "the",
+     "whole",
+     "collection"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:25 PM MT"
   }
  }
 }
