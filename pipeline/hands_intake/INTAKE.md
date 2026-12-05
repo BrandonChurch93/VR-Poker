@@ -63,9 +63,15 @@ The watch
 
 - Fingers too close. Under about twice the fit's own error between two skins, a point takes the other finger's
   bones and tears off in a grip. The gap bar (2 mm) and the spread pose are for this.
-- Creases. The same, where the thumb's root folds on the palm. On the fatter stand-in (0.5 mm out along the
-  normals, 60,000 triangles, spread) 69 of 33,244 points stand over 1.5 mm off the built skin in the wrapped grip,
-  the farthest 8.6 mm, in the palm and the thumb's root; none at the bind pose. Not mended.
+- Jumps in the built hand's own weights. The built film hand's weights are not smooth everywhere: 692 of its edges
+  carry a jump over 0.3 between their two ends, most at the thumb's root, where the wrist's points and the thumb's
+  lie an edge apart. A grip stretches those edges on the built hand itself (prove.mts prints them, was and now:
+  edges longer by over 2 mm, and the longest). A file's point that blended both sides stood in the middle of the
+  stretch: on the fatter stand-in (0.5 mm out along the normals, 60,000 triangles, spread) 69 of 33,244 points
+  stood over 1.5 mm off the built skin in the wrapped grip, the farthest 8.6 mm. Now a point takes one side (the
+  donors whose weights lie within 0.3 of its nearest same-facing donor's), so the file carries the same jump the
+  built hand has, no wider. The bar for a hand that is not the built surface (ruling B1052, 2): no point over
+  2 mm off at any of the four poses. Smoothing the built hand's jump itself is not this tool's work.
 - A right hand, or a mirrored picture. A flat hand fits nearly as well mirrored; the two numbers are printed and the
   worse-by-little case is said.
 - Joints off the middle of a finger. A longer, shorter or thicker finger bends beside its joint. The tool prints

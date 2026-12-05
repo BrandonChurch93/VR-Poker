@@ -209,15 +209,24 @@ def fit_turns(rig, ref, wd4, X, rng, thumb_sign):
 
 
 # ---------------------------------------------------------------- 4. bind
-def carry_weights(X, XN, ref, refn, wd, k=8, eps=1e-5):
+def carry_weights(X, XN, ref, refn, wd, k=8, eps=1e-5, apart=0.3):
+    """Each point's weights from the built points nearest it that face its way. The built hand's weights are not
+    smooth everywhere: at the thumb's root the wrist's points and the thumb's lie side by side, an edge apart (692
+    edges of the left film hand carry a jump over 0.3), and in a grip those edges stretch. A point that blended both
+    sides would stand in the middle of the stretch, off both. So a point takes one side: the donors whose weights
+    lie within `apart` (half the summed difference) of its nearest same-facing donor's, and no others."""
     d, i = cKDTree(ref).query(X, k=k)
-    face = np.einsum("vkj,vj->vk", refn[i], XN)
-    a = 1.0 / (d ** 2 + eps ** 2) * (face > 0.3)
-    none = a.sum(axis=1) <= 0
-    a[none, 0] = 1.0
+    face = np.einsum("vkj,vj->vk", refn[i], XN) > 0.3
+    none = ~face.any(axis=1)
+    face[none, 0] = True
+    first = np.argmax(face, axis=1)
+    lead = wd[i[np.arange(len(X)), first]]
+    same = np.abs(wd[i] - lead[:, None, :]).sum(axis=2) / 2 < apart
+    a = 1.0 / (d ** 2 + eps ** 2) * (face & same)
     a = a / a.sum(axis=1, keepdims=True)
     w = np.einsum("vk,vkj->vj", a, wd[i])
-    return w, {"nearestMmMean": mm(d[:, 0].mean()), "nearestMm95": mm(np.quantile(d[:, 0], 0.95)), "nearestMmMax": mm(d[:, 0].max()), "pointsWithNoSameFacingNeighbour": int(none.sum())}
+    return w, {"nearestMmMean": mm(d[:, 0].mean()), "nearestMm95": mm(np.quantile(d[:, 0], 0.95)), "nearestMmMax": mm(d[:, 0].max()), "pointsWithNoSameFacingNeighbour": int(none.sum()),
+               "pointsAtAJumpOfTheBuiltWeights": int((face & ~same).any(axis=1).sum()), "apart": apart}
 
 
 # ---------------------------------------------------------------- 6. write
@@ -540,6 +549,15 @@ def joints_off_middle(P, wd, rig, world):
     return out
 
 
+def cost_of(path):
+    """What a file costs the frame (ruling B1043, 4): megabytes, draws (primitives) and triangles."""
+    g = Glb(path)
+    prims = [p for m in g.json["meshes"] for p in m["primitives"]]
+    tris = sum(g.json["accessors"][p["indices"]]["count"] // 3 for p in prims if "indices" in p)
+    pics = sum(g.json["bufferViews"][im["bufferView"]]["byteLength"] for im in g.json.get("images", []) if "bufferView" in im)
+    return {"MB": round(os.path.getsize(path) / 1e6, 3), "draws": len(prims), "triangles": int(tris), "picturesInTheFileMB": round(pics / 1e6, 3)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="src", required=True)
@@ -643,7 +661,8 @@ def main():
         size = write_hand(f"{a.models}/{side}-hand.film.glb", f"{side}_hand_clay_mesh", path, P0 * mirror, N0 * mirror, UV, F if sx > 0 else F[:, ::-1], J4, W4, src_g, src_mat)
         g2 = Glb(path)
         out[side] = {"file": path, "bytes": size, "meshes": len(g2.json["meshes"]), "pictures": len(g2.json.get("images", []))}
-        say(f"wrote {path}: {size} bytes, {len(g2.json['meshes'])} meshes")
+        out[side]["cost"] = cost_of(path)
+        say(f"wrote {path}: {size} bytes, {len(g2.json['meshes'])} meshes; {out[side]['cost']['MB']} MB, {out[side]['cost']['draws']} draws, {out[side]['cost']['triangles']} triangles")
     rep["out"] = out
     rep["rough"] = {}
     for side, sx in ((a.side, 1.0), (other, -1.0)):
@@ -652,7 +671,10 @@ def main():
         rep["rough"][side] = write_rough(f"{a.models}/{side}-hand.rough.glb", side, path, P0 * mirror, N0 * mirror, UV, F if sx > 0 else F[:, ::-1], J4, W4, src_g, src_mat)
         rep["rough"][side]["file"] = path
         rep["rough"][side]["builtBytes"] = os.path.getsize(f"{a.models}/{side}-hand.rough.glb")
+        rep["rough"][side]["cost"] = cost_of(path)
+        rep["rough"][side]["builtCost"] = cost_of(f"{a.models}/{side}-hand.rough.glb")
         say(f"wrote {path}: {rep['rough'][side]['bytes']} bytes (built: {rep['rough'][side]['builtBytes']}), clay {rep['rough'][side][side + '_hand_mesh']['clayTriangles']} triangles, shadow clay {rep['rough'][side][side + '_hand_shadow_mesh']['clayTriangles']}")
+        say(f"  {side} rough: {rep['rough'][side]['cost']['MB']} MB, {rep['rough'][side]['cost']['draws']} draws, {rep['rough'][side]['cost']['triangles']} triangles (built: {rep['rough'][side]['builtCost']['MB']} MB, {rep['rough'][side]['builtCost']['draws']} draws, {rep['rough'][side]['builtCost']['triangles']} triangles)")
 
     bars = []
     def bar(name, ok, value):
@@ -660,9 +682,12 @@ def main():
         say(("PASS " if ok else "MISS ") + name + ": " + str(value))
     bar("the fit's mean under 1.0 mm", rep["fit"]["meanMm"] < 1.0, rep["fit"]["meanMm"])
     bar("the fit's 95th centile under 2.5 mm", rep["fit"]["p95Mm"] < 2.5, rep["fit"]["p95Mm"])
-    offs = [v for v in rep["jointsOffTheMiddleLineMm"].values() if v is not None]
-    worst = max(rep["jointsOffTheMiddleLineMm"], key=lambda k: rep["jointsOffTheMiddleLineMm"][k] or 0)
-    bar("every joint within 3 mm of its finger's middle line", len(offs) > 0 and max(offs) <= 3.0, f"{max(offs) if offs else None} at {worst} (the built hand today: {rep['jointsOffTheMiddleLineBuiltMm'][worst]})")
+    # ruling B1052, 1: the four fingers' joints within 3 mm of the finger's middle line, the thumb's within 3.5 mm
+    for who, limit in (("the four fingers' joints", 3.0), ("the thumb's joints", 3.5)):
+        rows = {k: v for k, v in rep["jointsOffTheMiddleLineMm"].items() if k.startswith("thumb") == who.startswith("the thumb")}
+        offs = [v for v in rows.values() if v is not None]
+        worst = max(rows, key=lambda k: rows[k] or 0)
+        bar(f"{who} within {limit} mm of the finger's middle line", len(offs) == len(rows) and max(offs) <= limit, f"{max(offs) if offs else None} at {worst} (the built hand today: {rep['jointsOffTheMiddleLineBuiltMm'][worst]})")
     gaps = rep["gapsMm"]["atTheBindPose"]
     bar("the gaps 2 mm or more (at the bind pose, from the web's end)", all(g is not None and g >= 2.0 for g in gaps), gaps)
     for side in out:

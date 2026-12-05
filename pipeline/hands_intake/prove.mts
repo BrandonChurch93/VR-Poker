@@ -23,7 +23,7 @@ const GROUPS = ["thumb pad", "thumb root", "index", "middle", "ring", "little", 
 const groupOf = (bone: string): number =>
   /^thumb-(tip|phalanx-distal)/.test(bone) ? 0 : /^thumb/.test(bone) ? 1 : /metacarpal|wrist/.test(bone) ? 6 : /^index/.test(bone) ? 2 : /^middle/.test(bone) ? 3 : /^ring/.test(bone) ? 4 : 5;
 
-interface Clay { rig: ClayHandRig; mesh: THREE.SkinnedMesh; idx: number[]; group: Uint8Array; meshes: number; tris: number }
+interface Clay { rig: ClayHandRig; mesh: THREE.SkinnedMesh; idx: number[]; group: Uint8Array; meshes: number; tris: number; edges: number[] }
 const load = async (file: string): Promise<Clay> => {
   const g = globalThis as Record<string, unknown>;
   g.self ??= globalThis;
@@ -41,7 +41,19 @@ const load = async (file: string): Promise<Clay> => {
   const group = new Uint8Array(idx.length);
   idx.forEach((i, n) => { let best = 0, bw = -1; for (let k = 0; k < 4; k++) if (sw.getComponent(i, k) > bw) { bw = sw.getComponent(i, k); best = si.getComponent(i, k); } group[n] = groupOf(mesh!.skeleton.bones[best]?.name ?? ""); });
   let tris = 0; const ix = mesh.geometry.index!; for (let t = 0; t < ix.count; t += 3) if (!part || Math.round(part.getX(ix.getX(t))) === 0) tris++;
-  return { rig, mesh, idx, group, meshes, tris };
+  // the clay's edges, once each, by place in idx: how far a grip stretches them tells where the weights jump
+  const at = new Map<number, number>(); idx.forEach((i, n) => at.set(i, n));
+  const seen = new Set<number>(); const edges: number[] = [];
+  for (let t = 0; t < ix.count; t += 3) { const tri = [at.get(ix.getX(t)), at.get(ix.getX(t + 1)), at.get(ix.getX(t + 2))]; if (tri.some((x) => x === undefined)) continue;
+    for (let e = 0; e < 3; e++) { const p = Math.min(tri[e]!, tri[(e + 1) % 3]!), q = Math.max(tri[e]!, tri[(e + 1) % 3]!); const key = p * idx.length + q; if (!seen.has(key)) { seen.add(key); edges.push(p, q); } } }
+  return { rig, mesh, idx, group, meshes, tris, edges };
+};
+/** The edges a pose makes longer than they lie in the file: how many by over 2 mm, and the most, mm. */
+const stretch = (edges: number[], bind: Float64Array, posed: Float64Array) => {
+  const len = (p: Float64Array, a: number, b: number) => Math.hypot(p[a * 3]! - p[b * 3]!, p[a * 3 + 1]! - p[b * 3 + 1]!, p[a * 3 + 2]! - p[b * 3 + 2]!);
+  let over = 0, most = 0;
+  for (let e = 0; e < edges.length; e += 2) { const more = len(posed, edges[e]!, edges[e + 1]!) - len(bind, edges[e]!, edges[e + 1]!); if (more > 0.002) over++; if (more > most) most = more; }
+  return { edges: edges.length / 2, longerByOver2Mm: over, mostMm: +(most * 1000).toFixed(3) };
 };
 const v = new THREE.Vector3();
 const points = (c: Clay, pose: null | { pinch: number; curl: FiveFingers; around: number }): Float64Array => {
@@ -88,23 +100,32 @@ for (const [name, shape] of [["the fan of five", fan], ["a glass, wrapped", glas
 }
 const same = was.group.length === now.group.length;
 const out: Record<string, unknown> = { was: flag("was", ""), now: flag("now", ""), side, points: { was: was.group.length, now: now.group.length }, triangles: { was: was.tris, now: now.tris }, meshes: { was: was.meshes, now: now.meshes }, poses: [] };
-let worst = 0, worstGap = 0;
+let worst = 0, worstGap = 0, over2 = 0;
+const strays: { pose: string; points: [number, number][] }[] = [];
+let bindA: Float64Array | undefined, bindB: Float64Array | undefined;
 for (const p of poses) {
   // the bind pose is read first, before any pose is set on either rig
   const a = points(was, p.pose), b = points(now, p.pose);
   const row: Record<string, unknown> = { pose: p.name, curl: p.pose?.curl ?? null, pinch: p.pose?.pinch ?? null, around: p.pose?.around ?? null };
   if (same) { const d: number[] = []; for (let k = 0; k < a.length / 3; k++) d.push(Math.hypot(a[k * 3]! - b[k * 3]!, a[k * 3 + 1]! - b[k * 3 + 1]!, a[k * 3 + 2]! - b[k * 3 + 2]!)); row.pointByPoint = stats(d); worst = Math.max(worst, (row.pointByPoint as { mostMm: number }).mostMm); }
+  bindA ??= a; bindB ??= b;
+  if (p.pose) row.edgesStretched = { was: stretch(was.edges, bindA, a), now: stretch(now.edges, bindB, b) };
   const near = nearest(b, a);
   row.newToNearestOld = stats(near);
   // the points that stand off: how many are over 1.5 mm from the old skin, and in which group of bones the tool put them
   const off: Record<string, number> = {}; let offCount = 0; near.forEach((d, k) => { if (d > 0.0015) { offCount++; off[GROUPS[now.group[k]!]!] = (off[GROUPS[now.group[k]!]!] ?? 0) + 1; } });
   row.over1p5Mm = { points: offCount, byGroup: off };
+  // the bar for a hand that is not the built surface (ruling B1052, 2): no point over 2 mm off at any pose
+  row.over2Mm = near.filter((d) => d > 0.002).length; over2 += row.over2Mm as number;
+  if (flag("strays", "")) strays.push({ pose: p.name, points: near.map((d, k) => [now.idx[k]!, +(d * 1000).toFixed(3)] as [number, number]).filter((r) => r[1] > 1.5) });
   if (p.body) { const ga = gaps(a, was.group, p.body), gb = gaps(b, now.group, p.body); row.gapsMm = Object.fromEntries(GROUPS.map((g, k) => [g, { was: ga[k], now: gb[k], moved: ga[k] !== null && gb[k] !== null ? +(gb[k]! - ga[k]!).toFixed(3) : null }]));
     for (const k of GROUPS.keys()) if (ga[k] !== null && gb[k] !== null && Math.min(ga[k]!, gb[k]!) < 10) worstGap = Math.max(worstGap, Math.abs(gb[k]! - ga[k]!)); }
   (out.poses as unknown[]).push(row);
   console.log(`[prove] ${p.name}: ${same ? "point by point " + JSON.stringify(row.pointByPoint) + "; " : ""}new to nearest old ${JSON.stringify(row.newToNearestOld)}; over 1.5 mm: ${JSON.stringify(row.over1p5Mm)}`);
+  if (p.pose) console.log(`[prove]   edges the pose makes longer by over 2 mm (was / now): ${JSON.stringify((row.edgesStretched as { was: unknown }).was)} / ${JSON.stringify((row.edgesStretched as { now: unknown }).now)}`);
   if (p.body) console.log(`[prove]   gaps mm (was / now): ${GROUPS.map((g) => `${g} ${(row.gapsMm as Record<string, { was: number; now: number }>)[g]!.was} / ${(row.gapsMm as Record<string, { was: number; now: number }>)[g]!.now}`).join("; ")}`);
 }
-out.mostPointByPointMm = same ? worst : null; out.mostGapMoveMm = +worstGap.toFixed(3);
-console.log(`[prove] ${same ? `most point by point over the four poses: ${worst} mm (bar 0.5); ` : ""}most a grip's gap moved (groups within 10 mm of the thing): ${worstGap.toFixed(3)} mm (bar 2)`);
+out.mostPointByPointMm = same ? worst : null; out.mostGapMoveMm = +worstGap.toFixed(3); out.pointsOver2MmOverThePoses = over2;
+if (flag("strays", "")) fs.writeFileSync(flag("strays", ""), JSON.stringify(strays) + "\n");
+console.log(`[prove] ${same ? `most point by point over the four poses: ${worst} mm (bar 0.5); ` : ""}most a grip's gap moved (groups within 10 mm of the thing): ${worstGap.toFixed(3)} mm (bar 2); points over 2 mm off, the four poses together: ${over2}`);
 if (flag("json", "")) fs.writeFileSync(flag("json", ""), JSON.stringify(out, null, 1) + "\n");
