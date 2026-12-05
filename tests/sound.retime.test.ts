@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { TIMING, STATE, BY, SECOND_WAY, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
 // @ts-expect-error a plain module with no types
 import { readAligned, firstWordGap, heldForItsWords, isRestCut } from "../pipeline/sound/timing.mjs";
 // @ts-expect-error a plain module with no types
@@ -387,7 +387,24 @@ describe("the second way: a hearing's word times place the words the tool could 
 
   it("the two rows the lead names ship their wordless start, and no other row's times are written by this rule", () => {
     const withStart = readdirSync("audio/voice/cuts").filter((n) => n.endsWith(".json")).map((n) => JSON.parse(readFileSync(`audio/voice/cuts/${n}`, "utf8"))).filter((c) => c.timing?.wordlessStart);
-    expect(withStart.map((c) => c.id).sort()).toEqual(["C4.05", "D2.41"]);
+    expect(withStart.map((c) => c.id).sort()).toEqual(["C4.05", "C6.04", "D2.41"]);
+    // The way is held to the ids of the code's list, each with the number of the lead's mail that put it there
+    // (B1082 (2): "No row joins the list without a number of mine"). C6.04 was bought Dec 5, 2026, 2:28 PM MT, and
+    // the tool wrote its wordless start before any mail named it: this owner's fault, told; B1082 (1) said yes.
+    expect(WORDLESS_START.rows).toEqual([{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }]);
+    const asked = new Set(["C4.05", "C6.04", "D2.38"]);
+    expect(mayHaveWordlessStart("C4.05", asked)).toBe(true);
+    expect(mayHaveWordlessStart("C6.04", asked)).toBe(true);
+    expect(mayHaveWordlessStart("D2.38", asked)).toBe(false); // asked for by the script, not named by the lead
+    expect(mayHaveWordlessStart("D2.41", asked)).toBe(false); // named by the lead, not asked for by the script
+    expect(wordlessRuleOf("C4.05")).toBe(WORDLESS_START.rule);
+    expect(wordlessRuleOf("C6.04")).toContain("B1082 (1)");
+    expect(wordlessRuleOf("D2.38")).toBeNull();
+    const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8"));
+    const inList = Object.entries(list.items as Record<string, { timing?: { wordlessStart?: unknown } }>).filter(([, e]) => e.timing?.wordlessStart).map(([id]) => id).sort();
+    expect(inList).toEqual(["C4.05", "C6.04", "D2.41"]);
+    expect(withStart.find((c) => c.id === "C6.04").timing.wordlessStart.rule).toContain("B1082 (1)");
+    expect(withStart.find((c) => c.id === "C4.05").timing.wordlessStart.rule).toBe(WORDLESS_START.rule);
     const syllables: string[] = JSON.parse(readFileSync("config/showcase.json", "utf8")).elevenlabs.checks.sameWords.wordless.syllables;
     const items = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")).items;
     for (const c of withStart) {

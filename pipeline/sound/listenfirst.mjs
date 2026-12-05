@@ -15,10 +15,62 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { oneWordTwice, wordsSpoken, B559 } from "./halves.mjs";
 import { REST9 } from "./lib/rest.mjs";
-import { noWordReasons, MEASURED_AGAIN } from "./lib/noword.mjs";
+import { noWordReasons, MEASURED_AGAIN, burstsOf } from "./lib/noword.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const f3 = (x) => Number(x).toFixed(3);
+
+/**
+ * The rows Brandon's ear is asked about before any other, each with the row's word and what both hearings wrote in
+ * its place. The lead's mail B1056 (2), Dec 5, 2026: "Put the two rows first on the listen-first list with the tool's
+ * two writings beside each ("twenty's" as "20's", "Lou's" as "Lose"), so Brandon's ear is asked the right thing."
+ */
+export const ASK_FIRST = {
+  rule: "the lead's mails B1056 (2) and B1082 (1), Dec 5, 2026",
+  rows: [
+    { id: "B5.02", word: "twenty's", written: "20's", note: "the tool wrote the number in figures" },
+    { id: "B9.06", word: "Lou's", written: "Lose", note: "the tool wrote another word of English" },
+    // B1082 (1): third, with the span's reading and the tool's writing beside it; what the sound is, is not named.
+    { id: "C6.04", wordlessStart: true, rule: "the lead's mail B1082 (1), Dec 5, 2026" },
+  ],
+};
+
+const f2 = (x) => Number(x).toFixed(2);
+const f1 = (x) => Number(x).toFixed(1);
+
+/**
+ * The reading of a stretch of a file that holds no word of its row, as Vince's C6.21 takes were read (B1082 (1)):
+ * its bursts (lib/noword.mjs `burstsOf`: slices of 10 ms within 25 dB of the stretch's loudest, dips under 0.15 s
+ * joined), the longest silence between two of them, and the stretch's mean level (RMS, dB against full scale)
+ * beside that of the words after it. `span` and `words`: { start, end } in seconds from the file's start.
+ * MEASURED on the samples given; no call. Pure.
+ */
+export const spanReading = (mono, rate, span, words) => {
+  const part = (a, b) => mono.slice(Math.round(a * rate), Math.round(b * rate));
+  const level = (x) => { let t = 0; for (const v of x) t += v * v; return x.length && t > 0 ? Math.round(200 * Math.log10(Math.sqrt(t / x.length))) / 10 : null; };
+  const b = burstsOf(part(span.start, span.end), rate);
+  return { start: span.start, end: span.end, bursts: b.count, lengths: b.lengths, gaps: b.gaps, widest: b.widest, levelDb: level(part(span.start, span.end)), wordsStart: words.start, wordsEnd: words.end, wordsLevelDb: level(part(words.start, words.end)) };
+};
+
+/**
+ * The lines of the list's first section, in the order of ASK_FIRST. `rows`: the list's rows; `readings`: by id,
+ * the reading of a row's wordless start (`spanReading` with `heard`: the hearing's writing). Pure.
+ */
+export const askFirstLines = (rows, readings = {}) => {
+  const got = ASK_FIRST.rows.map((a) => ({ a, r: rows.find((x) => x.id === a.id), g: readings[a.id] })).filter((x) => x.r && (!x.a.wordlessStart || x.g));
+  if (!got.length) return [];
+  const files = (r) => r.files.map((f) => `\`${f}\``).join(", ");
+  return [
+    "## First of all",
+    "",
+    `The rows Brandon's ear is asked about before any other, in this order (${ASK_FIRST.rule}). Each is in the list below too, with every reason.`,
+    "",
+    ...got.map(({ a, r, g }) => a.wordlessStart
+      ? `- \`${r.id}\` ${r.speaker}, "${r.spoken}" (${files(r)}): the file starts with a sound that is no word of the row, ${f2(g.start)} to ${f2(g.end)} s (MEASURED), written into its times as its wordless start (${a.rule}). The span MEASURED: ${g.bursts} burst${g.bursts === 1 ? "" : "s"} of ${g.lengths.map(f2).join(", ")} s; longest silence between two bursts ${f2(g.widest)} s; level ${f1(g.levelDb)} dBFS beside the words' ${f1(g.wordsLevelDb)} dBFS. The hearing wrote "${g.heard}" (STATED by a tool, not a hearing). UNKNOWN to the build what the sound is. The ear is asked: is the sound before the words what the line's direction asks for?`
+      : `- \`${r.id}\` ${r.speaker}, "${r.spoken}" (${files(r)}): its first take, shipped because its one remake was written the same way by both hearings (kit/addenda/009, section 5): not marked failed, not silent, no third take; the row's word is "${a.word}"; both hearings wrote "${a.written}" (STATED by a tool, not a hearing; ${a.note}). UNKNOWN to the build which is said. The ear is asked: is "${a.word}" what is said?`),
+    "",
+  ];
+};
 
 /** The row whose other saying is named beside the one that ships (the lead's mail B1003 (2)). */
 export const OTHER_SAYING = { rows: ["C9.04"], rule: "the lead's mail B1003 (2), Dec 5, 2026" };
@@ -114,6 +166,16 @@ export function listenFirstJob3(base = root) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { rows, withFile, also } = listenFirstJob3();
+  // The reading of each wordless start that is asked about first: from the cut's own samples and its record.
+  const readings = {};
+  for (const a of ASK_FIRST.rows.filter((x) => x.wordlessStart)) {
+    const f = path.join(root, "audio/voice/cuts", `${a.id}.json`);
+    const ws = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")).timing : null;
+    if (!ws?.wordlessStart) continue;
+    const x = samplesOf(path.join(root, "audio/voice/cuts", `${a.id}.wav`));
+    if (!x) continue;
+    readings[a.id] = { ...spanReading(Float32Array.from(x.samples, (v) => v / 32768), x.rate, { start: ws.wordlessStart.start, end: ws.wordlessStart.end }, { start: ws.wordlessStart.end, end: ws.sound.to }), heard: ws.wordlessStart.heard };
+  }
   const head = (w) => String(w).split(/[:(]/)[0].trim();
   const kinds = new Map();
   for (const r of rows) for (const w of r.reasons) kinds.set(head(w), [...(kinds.get(head(w)) ?? []), r.id]);
@@ -124,6 +186,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     "",
     `${rows.length} of the ${withFile} rows of Job 3 that have a file in the game's list are named here.`,
     "",
+    ...askFirstLines(rows, readings),
     "## By reason",
     "",
     ...[...kinds].map(([k, ids]) => `- ${ids.length}: ${k}: ${ids.map((i) => `\`${i}\``).join(", ")}`),
@@ -137,7 +200,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (process.argv.includes("--write")) {
     const dir = path.join(root, "pipeline/sound/reports");
     fs.writeFileSync(path.join(dir, "listen-first-job3.md"), out);
-    fs.writeFileSync(path.join(dir, "listen-first-job3.json"), JSON.stringify({ rows: rows.length, withFile, list: rows, also }, null, 2) + "\n");
+    fs.writeFileSync(path.join(dir, "listen-first-job3.json"), JSON.stringify({ rows: rows.length, withFile, first: ASK_FIRST.rows.filter((a) => rows.some((r) => r.id === a.id) && (!a.wordlessStart || readings[a.id])).map((a) => (readings[a.id] ? { ...a, reading: readings[a.id] } : a)), list: rows, also }, null, 2) + "\n");
     console.log(`Wrote pipeline/sound/reports/listen-first-job3.md and .json: ${rows.length} of ${withFile} rows${also.length ? `, and ${also.length} named by the lead that are not of Job 3` : ""}.`);
   } else console.log(out);
 }

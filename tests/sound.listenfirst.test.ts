@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { measuredReasons, ofJob3 } from "../pipeline/sound/listenfirst.mjs";
+import { measuredReasons, ofJob3, ASK_FIRST, askFirstLines, spanReading } from "../pipeline/sound/listenfirst.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const rate = 48000;
@@ -54,6 +54,65 @@ describe("the listen-first rows of Job 3, one list with reasons (B559 (6))", () 
     const third = measuredReasons({ id: "F1.26", of: "rest9", made: "one line alone", take: "F1.26.take1.third", seconds: 0.59, noWord: { bursts: { count: 1, lengths: [0.15], gaps: [] } } }, "", null);
     expect(third.some((w: string) => w.includes("its one third take") && w.includes('"[dry] Hah!"') && w.includes("B979 (3)") && w.includes("0.15 s") && w.includes("0.30 s"))).toBe(true);
     expect(measuredReasons({ id: "F1.26", of: "rest9", made: "one line alone", take: "F1.26.take1.remake", seconds: 0.59, noWord: { bursts: { count: 1, lengths: [0.15], gaps: [] } } }, "", null).some((w: string) => w.includes("third take"))).toBe(false);
+  });
+
+  it("B5.02 and B9.06 stand first on the list, each with the row's word and what both hearings wrote beside it (B1056 (2))", () => {
+    const row = (id: string, spoken: string) => ({ id, speaker: "Sal", spoken, files: [`public/audio/opus/voice/${id}.ogg`], reasons: ["x"] });
+    const lines: string[] = askFirstLines([row("A1.01", "Ante up."), row("B9.06", "Lou's in Florida now."), row("B5.02", "Easy, twenty's the bet. Nobody needs a hero.")]);
+    expect(lines[0]).toBe("## First of all");
+    const items = lines.filter((l) => l.startsWith("- "));
+    expect(items.length).toBe(2);
+    expect(items[0].startsWith("- `B5.02` Sal")).toBe(true);
+    expect(items[1].startsWith("- `B9.06` Sal")).toBe(true);
+    expect(items[0]).toContain(`the row's word is "twenty's"; both hearings wrote "20's"`);
+    expect(items[1]).toContain(`the row's word is "Lou's"; both hearings wrote "Lose"`);
+    for (const l of items) { expect(l).toContain("STATED by a tool, not a hearing"); expect(l).toContain("UNKNOWN to the build which is said"); }
+    expect(lines.join("\n")).toContain("B1056 (2)");
+    expect(askFirstLines([row("A1.01", "Ante up.")])).toEqual([]);
+    // Third, C6.04 (B1082 (1)): its wordless start with the span's measured reading and the tool's writing beside it.
+    const reading = { start: 0.03, end: 2.02, bursts: 3, lengths: [0.4, 0.5, 0.3], widest: 0.21, levelDb: -24.1, wordsLevelDb: -20.3, heard: "Hahaha" };
+    const three: string[] = askFirstLines([row("C6.04", "Right off the head!"), row("B9.06", "Lou's in Florida now."), row("B5.02", "Easy, twenty's the bet. Nobody needs a hero.")], { "C6.04": reading }).filter((l: string) => l.startsWith("- "));
+    expect(three.map((l) => l.slice(0, 9))).toEqual(["- `B5.02`", "- `B9.06`", "- `C6.04`"]);
+    expect(three[2]).toContain("0.03 to 2.02 s");
+    expect(three[2]).toContain("3 bursts of 0.40, 0.50, 0.30 s");
+    expect(three[2]).toContain("longest silence between two bursts 0.21 s");
+    expect(three[2]).toContain("-24.1 dBFS beside the words' -20.3 dBFS");
+    expect(three[2]).toContain(`"Hahaha" (STATED by a tool, not a hearing)`);
+    expect(three[2]).toContain("UNKNOWN to the build what the sound is");
+    expect(three[2]).toContain("B1082 (1)");
+    expect(three[2].toLowerCase()).not.toMatch(/a laugh|is laughing|laughter/);
+    // With no reading the row is not written half: it is left out of the section.
+    expect(askFirstLines([row("C6.04", "Right off the head!")]).filter((l: string) => l.startsWith("- ")).length).toBe(0);
+    // The reading itself: bursts, the longest silence between two, the span's level beside the words' (pure, on samples).
+    const rate = 16000;
+    const tone = (sec: number, amp: number) => Array.from({ length: Math.round(sec * rate) }, (_, i) => amp * Math.sin((2 * Math.PI * 220 * i) / rate));
+    const hush = (sec: number) => new Array(Math.round(sec * rate)).fill(0);
+    const mono = Float32Array.from([...hush(0.1), ...tone(0.3, 0.2), ...hush(0.4), ...tone(0.3, 0.2), ...hush(0.1), ...tone(0.8, 0.4), ...hush(0.1)]);
+    const got = spanReading(mono, rate, { start: 0.1, end: 1.2 }, { start: 1.2, end: 2.0 });
+    expect(got.bursts).toBe(2);
+    expect(got.widest).toBeCloseTo(0.4, 1);
+    expect(got.lengths.length).toBe(2);
+    expect(got.wordsLevelDb - got.levelDb).toBeGreaterThan(6);
+    expect(got.start).toBe(0.1);
+    expect(got.end).toBe(1.2);
+    // The two writings are the tool's own, as each cut's record holds them; and the list written on this branch opens with the section.
+    for (const a of ASK_FIRST.rows.filter((x: { word?: string }) => x.word)) {
+      const cut = JSON.parse(readFileSync(join(root, `audio/voice/cuts/${a.id}.json`), "utf8"));
+      expect(cut.firstTakeShips.heard, a.id).toContain(a.word);
+      expect(cut.firstTakeShips.heard, a.id).toContain(a.written);
+    }
+    const md = readFileSync(join(root, "pipeline/sound/reports/listen-first-job3.md"), "utf8");
+    expect(md.indexOf("## First of all")).toBeGreaterThan(0);
+    expect(md.indexOf("## First of all")).toBeLessThan(md.indexOf("## By reason"));
+    const json = JSON.parse(readFileSync(join(root, "pipeline/sound/reports/listen-first-job3.json"), "utf8"));
+    expect(json.first.map((f: { id: string }) => f.id)).toEqual(["B5.02", "B9.06", "C6.04"]);
+    const c604 = json.first[2];
+    const cut604 = JSON.parse(readFileSync(join(root, "audio/voice/cuts/C6.04.json"), "utf8"));
+    expect(c604.reading.start).toBe(cut604.timing.wordlessStart.start);
+    expect(c604.reading.end).toBe(cut604.timing.wordlessStart.end);
+    expect(c604.reading.heard).toBe(cut604.timing.wordlessStart.heard);
+    expect(c604.reading.bursts).toBeGreaterThan(0);
+    expect(md.indexOf("- `B9.06`")).toBeLessThan(md.indexOf("- `C6.04`"));
   });
 
   it("a cut of Job 3 is a line made alone for it, or a row of one of its scenes", () => {

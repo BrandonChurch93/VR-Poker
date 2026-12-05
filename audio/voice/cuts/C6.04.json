@@ -182,7 +182,7 @@
      "end": 1.82
     }
    ],
-   "rule": "the lead's mails B827 (5) and B854 (3), Dec 5, 2026",
+   "rule": "the lead's mail B1082 (1), Dec 5, 2026",
    "note": "the file starts with a sound that is no word of the row: `start` is the file's first sounding slice (MEASURED), `end` the start of the row's first word as the hearing places it, `heard` what that hearing wrote for it (STATED by a tool, not a hearing by a person); every syllable of it is on the config's list of wordless syllables and the script's `sound_lead` asks for a wordless sound there"
   },
   "movedBy": {
