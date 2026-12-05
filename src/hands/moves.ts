@@ -7,7 +7,6 @@
 // saw his cards".
 import type { PlayerInput } from "../game/game";
 type ManName = "Donnie" | "Vince" | "Sal";
-import { standIn } from "../core/parts";
 import type { Ctx, System, World } from "../core/world";
 import { dist, dot, norm, sub, toRoom } from "./math";
 import { HAND_SIDES } from "../core/world";
@@ -27,7 +26,6 @@ export const movesSystem = (port: TablePort): System => {
   name: "moves",
   slot: "moves",
   init(world) {
-    standIn("hands.move-reading");
     lastValidTick = 0;
     moreOf(world).reader = emptyReader();
     world.hands.reading = [];

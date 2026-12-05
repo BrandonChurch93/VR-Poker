@@ -4,7 +4,6 @@
 // hands.checks.blendInSeconds, keeps the clay hand out of the table, the walls and the men, reads a
 // knock and the watch, and says where the held thing is and how fast the real hand moves, so the
 // table can carry it and throw it.
-import { standIn } from "../core/parts";
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, isWrapped, wrapAxis, type Grip } from "./grips";
@@ -592,8 +591,6 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     name: "hands",
     slot: "hands",
     init(world) {
-      standIn("hands.left-hand");
-      standIn("hands.right-hand");
       lastValidTick = 0;
       world.hands.more = emptyHandsMore(world.hands.left.wrist, world.hands.right.wrist);
     },
@@ -618,11 +615,24 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const w = more.watch;
       if (!(allSkipped && headStill && w.helpOpen === world.ui.helpOpen && (w.touching === null || w.given))) stepWatch(world, safeTick, ctx);
     },
-    // Drawing, in a browser only: the stand-in hands of draw.ts (three.js is loaded there, not here).
+    // Drawing (three.js is loaded in ./built and ./draw, not here). In a browser: the two built clay hands of the
+    // tier (./built.ts). A file that does not load is an error thrown from here, by name: no stand-in is drawn in
+    // the hands' place. With no browser (a test) there is no file to load and nothing is ever drawn; the joints'
+    // balls and bones of ./draw.ts are built there, so that a test can read the skeleton off a scene.
     async build(stage) {
       const gen = ++buildGen;
       drawer?.dispose();
       drawer = null;
+      const { loadBuiltHands } = await import("./built");
+      const built = await loadBuiltHands(stage);
+      if (gen !== buildGen) {
+        built?.dispose();
+        return;
+      }
+      if (built) {
+        drawer = Object.assign((world: Readonly<World>, _frame: FrameInfo) => built.draw(world), { dispose: () => built.dispose() });
+        return;
+      }
       const { buildHands } = await import("./draw");
       if (gen !== buildGen) return;
       drawer = buildHands(stage);

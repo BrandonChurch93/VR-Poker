@@ -4,7 +4,6 @@
 // are alike (the seeded stream "hands.motion"); nothing moves in a straight line or at a constant
 // speed. The source is stepped once per tick, in order; its whole state is plain data (save, load).
 import type { ShowcaseConfig } from "../../core/config";
-import { standIn } from "../../core/parts";
 import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
@@ -85,7 +84,6 @@ const easeBoth = (u: number) => u * u * u * (u * (u * 6 - 15) + 10);
 const easeOf = (kind: Phase["ease"], u: number) => (kind === "in" ? u * u : kind === "out" ? 1 - (1 - u) * (1 - u) : easeBoth(u));
 
 export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random, script: readonly ScriptStep[] = [], options: ScriptedOptions = {}): ScriptedHands => {
-  standIn("hands.scripted-hands");
   const stream = random.stream("hands.motion");
   const hz = c.clock.tickHz;
   const ticks = (seconds: number) => Math.max(1, Math.round(seconds * hz));

@@ -8,7 +8,6 @@
 // same poses (kit/05, Determinism). The source makes poses only; what is held, where a thing goes
 // and what move was made are decided by the hands system and the move reader, as for any source.
 import type { ShowcaseConfig } from "../../core/config";
-import { standIn } from "../../core/parts";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
 import { gripFor } from "../grips";
@@ -111,7 +110,6 @@ const easeOf = (kind: Phase["ease"], u: number) => (kind === "in" ? u * u : kind
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
 
 export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOptions = {}): MouseHands => {
-  standIn("hands.mouse-hands");
   const hz = c.clock.tickHz;
   const ticks = (seconds: number) => Math.max(1, Math.round(seconds * hz));
   const feltY = c.seat.tableHeightM;

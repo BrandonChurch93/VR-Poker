@@ -230,7 +230,6 @@ export const depthInHeld = (side: HandSide, curl: FiveFingers, held: Pose, shape
 /** The grip of a thing for one hand: its whole-hand core grip where one is authored, else a generic grip. */
 export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
   if (isWrapped(shape)) {
-    standIn(`hands.grip.${WRAP_GRIPS[shape.kind]!.replace(/ /g, "-")}`);
     return wrapGrip(side, shape);
   }
   return genericGripFor(side, shape);
