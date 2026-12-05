@@ -56,3 +56,7 @@ From commit 54f14d944cb454cfe9f8631f9294d6876c09cd9c, tree clean, the list read 
 The take-offs of the stand-in, each: all-end, seed 1: bought.1 named on tick 12,631 (the field null again on 12,859), bought.2 on 23,984, bought.3 on 24,213, bought.4 on 26,730. all-end-lookround: seed 1 bought.1 on tick 2,972; seed 3 bought.2 on 5,177; seed 4 bought.1 on 2,320 and bought.1.2 on 5,001. Each was done 228 ticks after its naming; none was taken by the player, given up or ended by its order leaving.
 
 A night with a take-off is not the same night after it: all-end seed 1 ends on tick 59,061 with none (98 orders, 16 served, 82 dropped by the guard) and on tick 35,144 with the stand-in (32 orders, 27 served, 5 dropped by the guard). The other nine nights of all-end have the same length in ticks and the same count of orders and of dropped orders with and without (nothing was named on them).
+
+## The OWNED badge (B980, 2a), from 74ef2676
+
+Stills: `74ef2676/owned/o_c418.jpg` and `o_c1830.jpg`, one take on rough (seed 1987, preset shop.lighter, the ninth order a second bottle of whiskey), the house card at 3x from the seat, 418 and 1,830 ticks after the ninth's press. Read from the JPEG of `o_c418.jpg` (a box's size in pixels, not a colour): the badge's dark box is 22 px wide and 10 px tall in the 1,280 x 720 still at 3x; its word is about 4 px tall and its letters are not apart in the picture. On the card's 512 px canvas of rough the badge's type is 10 px (20 px on the 1,024 px canvas of film).
