@@ -1,0 +1,126 @@
+{
+ "what": "Parts of the pairs of this folder at twice their size, by pipeline/heads/donnie/pair_at_2x.py: the same box of both halves (the sheet's tile left, the render right), 12 grey pixels between. No word or mark in any picture.",
+ "rendersFromCommit": "1b381be7e62db4ff7caea1fc50e0ef3959192511",
+ "changes": 0,
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "oneLightForEveryPictureOfThisStep": true,
+ "whatTheProofLightDoes": "One wide round lamp at the viewer's left and an even sky light the clay; their numbers are those of the light commit aba87f47. A mirror-like surface (the wet eye's coat) does not see that lamp, the sky, the ground or the head itself: what it mirrors is one small round lamp (0.6 m across at 2.6 m, 7 W, 15 degrees to the viewer's left and 24 up), which gives the eye its gleam and adds no light to the clay's colour. Nothing is added to the head's file; the eye's material is the file's own (roughness 0.05, coat 1.0, coat roughness 0.075).",
+ "pictures": [
+  {
+   "file": "rest_front_eyes_at_2x__eye2_after_1b381be7.png",
+   "cutFrom": "rest_front__eye2_after_1b381be7.png",
+   "boxInPixelsOfAHalf": [
+    110,
+    190,
+    490,
+    320
+   ],
+   "times": 2
+  },
+  {
+   "file": "laugh_eyes_at_2x__eye2_after_1b381be7.png",
+   "cutFrom": "laugh__eye2_after_1b381be7.png",
+   "boxInPixelsOfAHalf": [
+    110,
+    190,
+    490,
+    320
+   ],
+   "times": 2
+  },
+  {
+   "file": "scowl_eyes_at_2x__eye2_after_1b381be7.png",
+   "cutFrom": "scowl__eye2_after_1b381be7.png",
+   "boxInPixelsOfAHalf": [
+    110,
+    190,
+    490,
+    320
+   ],
+   "times": 2
+  },
+  {
+   "file": "side_eye_eyes_at_2x__eye2_after_1b381be7.png",
+   "cutFrom": "side_eye__eye2_after_1b381be7.png",
+   "boxInPixelsOfAHalf": [
+    110,
+    190,
+    490,
+    320
+   ],
+   "times": 2
+  },
+  {
+   "file": "rest_side_eye_at_2x__eye2_after_1b381be7.png",
+   "cutFrom": "rest_side__eye2_after_1b381be7.png",
+   "boxInPixelsOfAHalf": [
+    30,
+    200,
+    270,
+    350
+   ],
+   "times": 2
+  }
+ ],
+ "frontViewLight": {
+  "by": "pipeline/heads/donnie/measure_light.py --pair rest_front__eye2_after_1b381be7.png",
+  "renderOverF3": {
+   "foreheadLeft": 0.976,
+   "foreheadRight": 0.936,
+   "foreheadMiddle": 1.059,
+   "cheekLeft": 1.028,
+   "cheekRight": 1.081,
+   "jawLeft": 1.029,
+   "jawRight": 1.077
+  },
+  "rightOverLeftForehead": {
+   "F3": 0.74,
+   "render": 0.71
+  },
+  "allWithin10Percent": true
+ },
+ "sideViewLight": {
+  "by": "pipeline/heads/donnie/measure_light_side.py --pair rest_side__eye2_after_1b381be7.png",
+  "renderOverP3": {
+   "forehead": 1.021,
+   "cheek": 1.089
+  },
+  "cheekOverForehead": {
+   "P3": 0.849,
+   "render": 0.906
+  },
+  "allWithin10Percent": true
+ },
+ "highlightInTheFrontPair": {
+  "by": "light pixels (over 110 of 255) wholly inside the dark iris, in the pair",
+  "F3": [
+   "9 x 8 px, brightest 225",
+   "7 x 7 px, brightest 208"
+  ],
+  "render": [
+   "6 x 6 px, brightest 219",
+   "6 x 6 px, brightest 217"
+  ]
+ },
+ "label": "MEASURED"
+}
