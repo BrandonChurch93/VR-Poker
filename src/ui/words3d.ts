@@ -26,7 +26,8 @@ import { capMetresFor, turnedTo } from "./placer";
 import { captionRows, helpFoldStateOf, playerCardsBox } from "./system";
 import { ui } from "./tuning";
 import { captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
-import { buildWatch3D, WATCH_LOCAL_POS } from "./watch3d";
+import { watchSeat } from "../hands/watch-seat";
+import { buildWatch3D } from "./watch3d";
 
 const turnByQ = (v: Vec3, q: readonly [number, number, number, number]): Vec3 => {
   const [qx, qy, qz, qw] = q;
@@ -469,11 +470,10 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     if (roughLit) {
       const watchVisible = u.watchUp || u.helpOpen;
       if (watchVisible) {
-        const wrist = world.hands.left.wrist;
-        wristTurn.fromArray(wrist.q);
+        const seat = watchSeat(world.hands.left.wrist, ctx.config);
+        wristTurn.fromArray(seat.q);
         watchQuat.copy(wristTurn).multiply(onWrist);
-        offset.copy(WATCH_LOCAL_POS).applyQuaternion(wristTurn);
-        watchPos.fromArray(wrist.p).add(offset);
+        watchPos.fromArray(seat.p);
         watchMatrix.compose(watchPos, watchQuat, watchScale);
       }
       const dialSecond = Math.floor(Math.max(0, frame.tick) / Math.max(1, ctx.clock.tickHz));
