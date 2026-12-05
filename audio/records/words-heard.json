@@ -69941,6 +69941,166 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:25 PM MT",
    "file": "out/work/sound/rest-cuts/G5.07.take1/G5.07.wav"
+  },
+  "0ddf2d7028c3dda9888ee2bbe27573c61906904a1f615f9515ad43f356edd828:small.en": {
+   "text": "Did I blink? I blinked. Do another one. I'll do the face.",
+   "words": [
+    {
+     "w": "Did",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.861
+    },
+    {
+     "w": "I",
+     "start": 0.36,
+     "end": 0.52,
+     "p": 0.99
+    },
+    {
+     "w": "blink?",
+     "start": 0.52,
+     "end": 0.7,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 1.26,
+     "end": 1.46,
+     "p": 0.973
+    },
+    {
+     "w": "blinked.",
+     "start": 1.46,
+     "end": 1.76,
+     "p": 0.992
+    },
+    {
+     "w": "Do",
+     "start": 2.42,
+     "end": 2.48,
+     "p": 0.978
+    },
+    {
+     "w": "another",
+     "start": 2.48,
+     "end": 2.7,
+     "p": 0.996
+    },
+    {
+     "w": "one.",
+     "start": 2.7,
+     "end": 2.94,
+     "p": 0.996
+    },
+    {
+     "w": "I'll",
+     "start": 3.18,
+     "end": 3.32,
+     "p": 0.991
+    },
+    {
+     "w": "do",
+     "start": 3.32,
+     "end": 3.44,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 3.44,
+     "end": 3.56,
+     "p": 0.997
+    },
+    {
+     "w": "face.",
+     "start": 3.56,
+     "end": 3.8,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:26 PM MT",
+   "file": "audio/voice/source/G3.16.take1.wav"
+  },
+  "c9fe4200e8701780ad3c123903b9224aec2cd1823c9c5f5ca2b4f216588df054:small.en": {
+   "text": "Did I blink? I blinked. Do another one. I'll do the face.",
+   "words": [
+    {
+     "w": "Did",
+     "start": 0,
+     "end": 0.14,
+     "p": 0.876
+    },
+    {
+     "w": "I",
+     "start": 0.14,
+     "end": 0.3,
+     "p": 0.994
+    },
+    {
+     "w": "blink?",
+     "start": 0.3,
+     "end": 0.48,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 1.06,
+     "end": 1.26,
+     "p": 0.981
+    },
+    {
+     "w": "blinked.",
+     "start": 1.26,
+     "end": 1.54,
+     "p": 0.993
+    },
+    {
+     "w": "Do",
+     "start": 2.04,
+     "end": 2.26,
+     "p": 0.98
+    },
+    {
+     "w": "another",
+     "start": 2.26,
+     "end": 2.48,
+     "p": 0.996
+    },
+    {
+     "w": "one.",
+     "start": 2.48,
+     "end": 2.74,
+     "p": 0.997
+    },
+    {
+     "w": "I'll",
+     "start": 2.98,
+     "end": 3.1,
+     "p": 0.993
+    },
+    {
+     "w": "do",
+     "start": 3.1,
+     "end": 3.22,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 3.22,
+     "end": 3.36,
+     "p": 0.997
+    },
+    {
+     "w": "face.",
+     "start": 3.36,
+     "end": 3.58,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:26 PM MT",
+   "file": "out/work/sound/rest-cuts/G3.16.take1/G3.16.wav"
   }
  },
  "rows": {
@@ -98521,6 +98681,66 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:25 PM MT"
+  },
+  "G3.16": {
+   "id": "G3.16",
+   "piece": "rest9",
+   "take": "G3.16.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Did I blink? I blinked. Do another one, I'll do the face.",
+   "cut": {
+    "file": "audio/voice/source/G3.16.take1.wav",
+    "start": 0.21,
+    "end": 4.12
+   },
+   "sha256": "c9fe4200e8701780",
+   "first": {
+    "model": "small.en",
+    "heard": "Did I blink? I blinked. Do another one. I'll do the face.",
+    "pass": true,
+    "want": [
+     "did",
+     "i",
+     "blink",
+     "i",
+     "blinked",
+     "do",
+     "another",
+     "one",
+     "ill",
+     "do",
+     "the",
+     "face"
+    ],
+    "got": [
+     "did",
+     "i",
+     "blink",
+     "i",
+     "blinked",
+     "do",
+     "another",
+     "one",
+     "ill",
+     "do",
+     "the",
+     "face"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:26 PM MT"
   }
  }
 }

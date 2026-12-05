@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 566 cut files heard; 535 pass (31 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
+Counts: 567 cut files heard; 536 pass (31 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -71,7 +71,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (535)
+## Passed (536)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -575,6 +575,7 @@ None.
 | `G3.11` | rest9 | Quarters, for the jukebox I don't have. | Quarters for the jukebox. I don't have | not needed | passed |
 | `G3.12` | rest9 | Keep it coming, pal! That's laundry money! | Keep it coming, pal! That's laundry money! | not needed | passed |
 | `G3.15` | rest9 | I'll hold on to that. | Oh, hold on to that. | I'll hold on to that. | passed |
+| `G3.16` | rest9 | Did I blink? I blinked. Do another one, I'll do the face. | Did I blink? I blinked. Do another one. I'll do the face. | not needed | passed |
 | `G4.04` | rest9 | I'm bald! What's it gonna hold? | I'm bald! What's it gonna hold? | not needed | passed |
 | `G4.08` | rest9 | I already had a light. | I already had a light. | not needed | passed |
 | `G4.09` | rest9 | I said I quit. | I said I quit. | not needed | passed |
