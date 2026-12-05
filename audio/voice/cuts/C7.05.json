@@ -1,0 +1,430 @@
+{
+ "id": "C7.05",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "C7.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C7.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[excited, bad advice] Seven, lucky seven! Bet big, pal!",
+ "scene": {
+  "file": "audio/voice/source/C7.05.take1.wav",
+  "start": 0,
+  "end": 3.26
+ },
+ "seconds": 3.26,
+ "words": {
+  "start": 0.16,
+  "end": 3.28
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.161
+  },
+  {
+   "c": "S",
+   "start": 0.161,
+   "end": 0.302
+  },
+  {
+   "c": "e",
+   "start": 0.302,
+   "end": 0.382
+  },
+  {
+   "c": "v",
+   "start": 0.382,
+   "end": 0.463
+  },
+  {
+   "c": "e",
+   "start": 0.463,
+   "end": 0.503
+  },
+  {
+   "c": "n",
+   "start": 0.503,
+   "end": 0.543
+  },
+  {
+   "c": ",",
+   "start": 0.543,
+   "end": 0.543
+  },
+  {
+   "c": " ",
+   "start": 0.543,
+   "end": 0.845
+  },
+  {
+   "c": "l",
+   "start": 0.845,
+   "end": 0.946
+  },
+  {
+   "c": "u",
+   "start": 0.946,
+   "end": 0.966
+  },
+  {
+   "c": "c",
+   "start": 0.966,
+   "end": 1.026
+  },
+  {
+   "c": "k",
+   "start": 1.026,
+   "end": 1.147
+  },
+  {
+   "c": "y",
+   "start": 1.147,
+   "end": 1.167
+  },
+  {
+   "c": " ",
+   "start": 1.167,
+   "end": 1.348
+  },
+  {
+   "c": "s",
+   "start": 1.348,
+   "end": 1.509
+  },
+  {
+   "c": "e",
+   "start": 1.509,
+   "end": 1.57
+  },
+  {
+   "c": "v",
+   "start": 1.57,
+   "end": 1.67
+  },
+  {
+   "c": "e",
+   "start": 1.67,
+   "end": 1.69
+  },
+  {
+   "c": "n",
+   "start": 1.69,
+   "end": 1.731
+  },
+  {
+   "c": "!",
+   "start": 1.731,
+   "end": 1.731
+  },
+  {
+   "c": " ",
+   "start": 1.731,
+   "end": 2.093
+  },
+  {
+   "c": "B",
+   "start": 2.093,
+   "end": 2.173
+  },
+  {
+   "c": "e",
+   "start": 2.173,
+   "end": 2.274
+  },
+  {
+   "c": "t",
+   "start": 2.274,
+   "end": 2.294
+  },
+  {
+   "c": " ",
+   "start": 2.294,
+   "end": 2.395
+  },
+  {
+   "c": "b",
+   "start": 2.395,
+   "end": 2.495
+  },
+  {
+   "c": "i",
+   "start": 2.495,
+   "end": 2.576
+  },
+  {
+   "c": "g",
+   "start": 2.576,
+   "end": 2.596
+  },
+  {
+   "c": ",",
+   "start": 2.596,
+   "end": 2.596
+  },
+  {
+   "c": " ",
+   "start": 2.596,
+   "end": 2.717
+  },
+  {
+   "c": "p",
+   "start": 2.717,
+   "end": 2.898
+  },
+  {
+   "c": "a",
+   "start": 2.898,
+   "end": 2.918
+  },
+  {
+   "c": "l",
+   "start": 2.918,
+   "end": 2.938
+  },
+  {
+   "c": "!",
+   "start": 2.938,
+   "end": 2.938
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Seven,",
+   "start": 0.161,
+   "end": 0.543
+  },
+  {
+   "w": "lucky",
+   "start": 0.845,
+   "end": 1.167
+  },
+  {
+   "w": "seven!",
+   "start": 1.348,
+   "end": 1.731
+  },
+  {
+   "w": "Bet",
+   "start": 2.093,
+   "end": 2.294
+  },
+  {
+   "w": "big,",
+   "start": 2.395,
+   "end": 2.596
+  },
+  {
+   "w": "pal!",
+   "start": 2.717,
+   "end": 2.938
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "8a53758b1edf61c2",
+  "sound": {
+   "from": 0.01,
+   "to": 3.14
+  },
+  "firstWordAfterSound": 0.151,
+  "movedBy": {
+   "start": {
+    "w": "lucky",
+    "by": 0.045,
+    "timing": 0.8,
+    "tool": 0.845
+   },
+   "end": {
+    "w": "pal!",
+    "by": 0.102,
+    "timing": 3.04,
+    "tool": 2.938
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.147,
+   "end": 0.16
+  },
+  {
+   "c": "S",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "c": "e",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "c": "v",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "e",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": "n",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "c": ",",
+   "start": 0.56,
+   "end": 0.68
+  },
+  {
+   "c": " ",
+   "start": 0.68,
+   "end": 0.8
+  },
+  {
+   "c": "l",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": "u",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": "c",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "c": "k",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "c": "y",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "c": " ",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "c": "s",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "c": "e",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "c": "v",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "c": "e",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "c": "n",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "c": "!",
+   "start": 1.76,
+   "end": 1.92
+  },
+  {
+   "c": " ",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "c": "B",
+   "start": 2.08,
+   "end": 2.133
+  },
+  {
+   "c": "e",
+   "start": 2.133,
+   "end": 2.187
+  },
+  {
+   "c": "t",
+   "start": 2.187,
+   "end": 2.24
+  },
+  {
+   "c": " ",
+   "start": 2.24,
+   "end": 2.4
+  },
+  {
+   "c": "b",
+   "start": 2.4,
+   "end": 2.453
+  },
+  {
+   "c": "i",
+   "start": 2.453,
+   "end": 2.507
+  },
+  {
+   "c": "g",
+   "start": 2.507,
+   "end": 2.56
+  },
+  {
+   "c": ",",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "c": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "c": "p",
+   "start": 2.72,
+   "end": 2.827
+  },
+  {
+   "c": "a",
+   "start": 2.827,
+   "end": 2.933
+  },
+  {
+   "c": "l",
+   "start": 2.933,
+   "end": 3.04
+  },
+  {
+   "c": "!",
+   "start": 3.04,
+   "end": 3.28
+  }
+ ]
+}

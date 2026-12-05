@@ -42154,6 +42154,94 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:27 AM MT",
    "file": "out/work/sound/rest-cuts/A7.14.take1/A7.14.wav"
+  },
+  "2f7213083162c730780354bfcd8fbc31e2f10fc4487a2a5370b2d92baeb74a7c:small.en": {
+   "text": "Seven! Lucky seven! Bet big, pal!",
+   "words": [
+    {
+     "w": "Seven!",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.604
+    },
+    {
+     "w": "Lucky",
+     "start": 0.92,
+     "end": 1.06,
+     "p": 0.973
+    },
+    {
+     "w": "seven!",
+     "start": 1.06,
+     "end": 1.68,
+     "p": 0.661
+    },
+    {
+     "w": "Bet",
+     "start": 2.18,
+     "end": 2.24,
+     "p": 0.957
+    },
+    {
+     "w": "big,",
+     "start": 2.24,
+     "end": 2.58,
+     "p": 0.888
+    },
+    {
+     "w": "pal!",
+     "start": 2.92,
+     "end": 2.92,
+     "p": 0.925
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:27 AM MT",
+   "file": "audio/voice/source/C7.05.take1.wav"
+  },
+  "8a53758b1edf61c24d626237e18d678dd473130726eecab312497d7bdad4710a:small.en": {
+   "text": "Seven! Lucky seven! Bet big, pal!",
+   "words": [
+    {
+     "w": "Seven!",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.558
+    },
+    {
+     "w": "Lucky",
+     "start": 0.92,
+     "end": 1.06,
+     "p": 0.973
+    },
+    {
+     "w": "seven!",
+     "start": 1.06,
+     "end": 1.68,
+     "p": 0.649
+    },
+    {
+     "w": "Bet",
+     "start": 2.18,
+     "end": 2.24,
+     "p": 0.954
+    },
+    {
+     "w": "big,",
+     "start": 2.24,
+     "end": 2.58,
+     "p": 0.883
+    },
+    {
+     "w": "pal!",
+     "start": 2.92,
+     "end": 2.92,
+     "p": 0.928
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:27 AM MT",
+   "file": "out/work/sound/rest-cuts/C7.05.take1/C7.05.wav"
   }
  },
  "rows": {
@@ -58006,6 +58094,54 @@
      "down",
      "new",
      "guy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:27 AM MT"
+  },
+  "C7.05": {
+   "id": "C7.05",
+   "piece": "rest9",
+   "take": "C7.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Seven, lucky seven! Bet big, pal!",
+   "cut": {
+    "file": "audio/voice/source/C7.05.take1.wav",
+    "start": 0,
+    "end": 3.26
+   },
+   "sha256": "8a53758b1edf61c2",
+   "first": {
+    "model": "small.en",
+    "heard": "Seven! Lucky seven! Bet big, pal!",
+    "pass": true,
+    "want": [
+     "seven",
+     "lucky",
+     "seven",
+     "bet",
+     "big",
+     "pal"
+    ],
+    "got": [
+     "seven",
+     "lucky",
+     "seven",
+     "bet",
+     "big",
+     "pal"
     ],
     "missing": [],
     "twice": [],
