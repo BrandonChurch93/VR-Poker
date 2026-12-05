@@ -110,6 +110,10 @@ export const FAN_UP = {
   show: { out: 0.3, above: 0.41, z: 0.6 },
   showLeanDeg: { left: 0, right: -15 },
 } as const;
+/** The ranking card held to read: the wrist's place (out from the seat's middle line, over the felt, from the table's middle) and the face's tilt up from the level line to the eyes, degrees. */
+export const RANK_READ = { out: 0.06, above: 0.1, z: 0.39, tiltDeg: 47 };
+/** The watch raised to read: the left wrist's place from the eyes, metres, and the back of the hand's tilt toward the lamp overhead, degrees. */
+export const WATCH_READ = { off: [-0.08, -0.165, -0.34] as Vec3, tiltDeg: 12 };
 /**
  * A thing held up to look. The card fan: seen from its thumb side, the thumb's pad on the top card's face, the fingers
  * behind, the faces to the player's eyes and tipped back a little, the forearm coming in from the lower corner. Any
@@ -119,8 +123,8 @@ export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Ve
   if (kind === "ranking_card") {
     // B397 (a): Held lower under the overhead lamp cone and tilted 47 deg upward so the card face
     // catches the overhead lamp directly (~10 deg off square to the eye, 0 self-light).
-    const p: Vec3 = [sideX(side) * 0.06, c.seat.tableHeightM + 0.1, 0.39];
-    const tilt = (47 * Math.PI) / 180;
+    const p: Vec3 = [sideX(side) * RANK_READ.out, c.seat.tableHeightM + RANK_READ.above, RANK_READ.z];
+    const tilt = (RANK_READ.tiltDeg * Math.PI) / 180;
     const toEyeHoriz = norm([eyes[0] - p[0], 0, eyes[2] - p[2]]);
     const palm: Vec3 = norm([toEyeHoriz[0] * Math.cos(tilt), Math.sin(tilt), toEyeHoriz[2] * Math.cos(tilt)]);
     const fingers: Vec3 = norm([-toEyeHoriz[0] * Math.sin(tilt), Math.cos(tilt), -toEyeHoriz[2] * Math.sin(tilt)]);
@@ -223,12 +227,12 @@ export const knockPose = (side: HandSide, c: ShowcaseConfig, at: Vec3, above: nu
   const k = pts.knuckles[1];
   return { p: [at[0] - k[0], c.seat.tableHeightM + above + drop, at[2] - k[2]], q, pinch: 0, curl: CURLS.knock };
 };
-/** The left wrist raised to the reading pose (~28–30 cm from the eyes, inside the lamp cone), tilted 12 deg toward the overhead lamp (within 15 deg of square to the eye; B436 3), level with the room, clear of every man's head and the player's head. */
+/** The left wrist raised to the reading pose (WATCH_READ, inside the lamp cone), tilted WATCH_READ.tiltDeg toward the overhead lamp (within 15 deg of square to the eye; B436 3), level with the room, clear of every man's head and the player's head. */
 export const watchPose = (_c: ShowcaseConfig, eyes: Vec3): HandPose => {
-  const p: Vec3 = [eyes[0] - 0.08, eyes[1] - 0.165, eyes[2] - 0.34];
+  const p: Vec3 = add(eyes, WATCH_READ.off);
   const toEyes = norm(sub(eyes, p));
   const upPerp = norm([0 - toEyes[0] * toEyes[1], 1 - toEyes[1] * toEyes[1], 0 - toEyes[2] * toEyes[1]]);
-  const tilt = (12 * Math.PI) / 180;
+  const tilt = (WATCH_READ.tiltDeg * Math.PI) / 180;
   const cTilt = Math.cos(tilt);
   const sTilt = Math.sin(tilt);
   const faceNormal = norm([
