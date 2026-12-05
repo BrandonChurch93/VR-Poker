@@ -65375,6 +65375,94 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:22 PM MT",
    "file": "out/work/sound/rest-cuts/H1.15.take1.remake/H1.15.wav"
+  },
+  "8188464c742ad8d92784be8cd84cfb145f9c360c0a089cc9c48bbe6839cf7c32:small.en": {
+   "text": "Eight months! That was eight months!",
+   "words": [
+    {
+     "w": "Eight",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.526
+    },
+    {
+     "w": "months!",
+     "start": 0.38,
+     "end": 0.9,
+     "p": 0.983
+    },
+    {
+     "w": "That",
+     "start": 1.6,
+     "end": 1.82,
+     "p": 0.969
+    },
+    {
+     "w": "was",
+     "start": 1.82,
+     "end": 2.02,
+     "p": 0.998
+    },
+    {
+     "w": "eight",
+     "start": 2.02,
+     "end": 2.46,
+     "p": 0.884
+    },
+    {
+     "w": "months!",
+     "start": 2.46,
+     "end": 3.06,
+     "p": 0.941
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:24 PM MT",
+   "file": "audio/voice/source/G5.05.take1.wav"
+  },
+  "342980f2bca6121c039b4ad96cf8be92535cc85c62dca75b3da518fce5ee504f:small.en": {
+   "text": "Eight months! That was eight months!",
+   "words": [
+    {
+     "w": "Eight",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.503
+    },
+    {
+     "w": "months!",
+     "start": 0.3,
+     "end": 0.82,
+     "p": 0.982
+    },
+    {
+     "w": "That",
+     "start": 1.52,
+     "end": 1.76,
+     "p": 0.97
+    },
+    {
+     "w": "was",
+     "start": 1.76,
+     "end": 1.96,
+     "p": 0.997
+    },
+    {
+     "w": "eight",
+     "start": 1.96,
+     "end": 2.4,
+     "p": 0.885
+    },
+    {
+     "w": "months!",
+     "start": 2.4,
+     "end": 2.98,
+     "p": 0.946
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:24 PM MT",
+   "file": "out/work/sound/rest-cuts/G5.05.take1/G5.05.wav"
   }
  },
  "rows": {
@@ -92193,6 +92281,54 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:22 PM MT"
+  },
+  "G5.05": {
+   "id": "G5.05",
+   "piece": "rest9",
+   "take": "G5.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Eight months! That was eight months!",
+   "cut": {
+    "file": "audio/voice/source/G5.05.take1.wav",
+    "start": 0.07,
+    "end": 3.58
+   },
+   "sha256": "342980f2bca6121c",
+   "first": {
+    "model": "small.en",
+    "heard": "Eight months! That was eight months!",
+    "pass": true,
+    "want": [
+     "eight",
+     "months",
+     "that",
+     "was",
+     "eight",
+     "months"
+    ],
+    "got": [
+     "eight",
+     "months",
+     "that",
+     "was",
+     "eight",
+     "months"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:24 PM MT"
   }
  }
 }
