@@ -30326,6 +30326,84 @@
     ]
    }
   },
+  "G3.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G3.01",
+     "seconds": 3.75,
+     "loop": null,
+     "lufs": -20.3,
+     "peakDb": -2,
+     "index": 0,
+     "id": "G3.01",
+     "take": 1,
+     "source": "audio/voice/cuts/G3.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.64
+    },
+    "firstWordAfterSound": 0.11,
+    "words": [
+     {
+      "w": "Darts",
+      "start": 0.14,
+      "end": 0.501
+     },
+     {
+      "w": "the",
+      "start": 1.103,
+      "end": 1.183
+     },
+     {
+      "w": "board's",
+      "start": 1.243,
+      "end": 1.584
+     },
+     {
+      "w": "on",
+      "start": 1.664,
+      "end": 1.705
+     },
+     {
+      "w": "the",
+      "start": 1.765,
+      "end": 1.845
+     },
+     {
+      "w": "wall.",
+      "start": 1.885,
+      "end": 2.146
+     },
+     {
+      "w": "I'm",
+      "start": 2.727,
+      "end": 2.828
+     },
+     {
+      "w": "not",
+      "start": 2.908,
+      "end": 3.048
+     },
+     {
+      "w": "the",
+      "start": 3.108,
+      "end": 3.189
+     },
+     {
+      "w": "board.",
+      "start": 3.249,
+      "end": 3.529
+     }
+    ]
+   }
+  },
   "G3.02": {
    "kind": "line",
    "pieces": [
@@ -36878,6 +36956,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"A\" starts at 0.682 s, the file sounds from 0.03 s, 0.652 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G3.01",
+   "id": "G3.01",
+   "piece": "G3.01",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Darts\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -107846,6 +107933,136 @@
       "timing": "public/audio/mp3/voice/G2.08.json"
      }
     }
+   },
+   {
+    "id": "G3.01",
+    "piece": "G3.01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G3.01.wav",
+    "gainDb": 0,
+    "seconds": 3.75,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.64
+     },
+     "firstWordAfterSound": 0.11,
+     "movedBy": {
+      "start": {
+       "w": "board.",
+       "by": 0.141,
+       "timing": 3.39,
+       "tool": 3.249
+      },
+      "end": {
+       "w": "Darts",
+       "by": 0.129,
+       "timing": 0.63,
+       "tool": 0.501
+      }
+     },
+     "words": [
+      {
+       "w": "Darts",
+       "start": 0.14,
+       "end": 0.501
+      },
+      {
+       "w": "the",
+       "start": 1.103,
+       "end": 1.183
+      },
+      {
+       "w": "board's",
+       "start": 1.243,
+       "end": 1.584
+      },
+      {
+       "w": "on",
+       "start": 1.664,
+       "end": 1.705
+      },
+      {
+       "w": "the",
+       "start": 1.765,
+       "end": 1.845
+      },
+      {
+       "w": "wall.",
+       "start": 1.885,
+       "end": 2.146
+      },
+      {
+       "w": "I'm",
+       "start": 2.727,
+       "end": 2.828
+      },
+      {
+       "w": "not",
+       "start": 2.908,
+       "end": 3.048
+      },
+      {
+       "w": "the",
+       "start": 3.108,
+       "end": 3.189
+      },
+      {
+       "w": "board.",
+       "start": 3.249,
+       "end": 3.529
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G3.01.ogg",
+      "bytes": 34452,
+      "sha256": "dd52c8352ee3799e",
+      "seconds": 3.75,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 180000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.750 s on disk against 3.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.3,
+      "timing": "public/audio/opus/voice/G3.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G3.01.mp3",
+      "bytes": 30548,
+      "sha256": "d7a256c5af3b65f8",
+      "seconds": 3.75,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 180000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.750 s on disk against 3.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -20.6,
+      "timing": "public/audio/mp3/voice/G3.01.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Darts\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "G3.02",

@@ -1,0 +1,368 @@
+{
+ "id": "G3.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G3.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G3.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, warning] Darts — the board's on the wall. I'm not the board.",
+ "scene": {
+  "file": "audio/voice/source/G3.01.take1.wav",
+  "start": 0.09,
+  "end": 3.84
+ },
+ "seconds": 3.75,
+ "words": {
+  "start": 0.15,
+  "end": 3.83
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.14,
+   "end": 0.14
+  },
+  {
+   "c": "D",
+   "start": 0.14,
+   "end": 0.281
+  },
+  {
+   "c": "a",
+   "start": 0.281,
+   "end": 0.321
+  },
+  {
+   "c": "r",
+   "start": 0.321,
+   "end": 0.421
+  },
+  {
+   "c": "t",
+   "start": 0.421,
+   "end": 0.481
+  },
+  {
+   "c": "s",
+   "start": 0.481,
+   "end": 0.501
+  },
+  {
+   "c": " ",
+   "start": 0.501,
+   "end": 1.103
+  },
+  {
+   "c": "—",
+   "start": 0.501,
+   "end": 1.103
+  },
+  {
+   "c": " ",
+   "start": 0.501,
+   "end": 1.103
+  },
+  {
+   "c": "t",
+   "start": 1.103,
+   "end": 1.123
+  },
+  {
+   "c": "h",
+   "start": 1.123,
+   "end": 1.143
+  },
+  {
+   "c": "e",
+   "start": 1.143,
+   "end": 1.183
+  },
+  {
+   "c": " ",
+   "start": 1.183,
+   "end": 1.243
+  },
+  {
+   "c": "b",
+   "start": 1.243,
+   "end": 1.364
+  },
+  {
+   "c": "o",
+   "start": 1.364,
+   "end": 1.384
+  },
+  {
+   "c": "a",
+   "start": 1.384,
+   "end": 1.424
+  },
+  {
+   "c": "r",
+   "start": 1.424,
+   "end": 1.484
+  },
+  {
+   "c": "d",
+   "start": 1.484,
+   "end": 1.524
+  },
+  {
+   "c": "'",
+   "start": 1.524,
+   "end": 1.544
+  },
+  {
+   "c": "s",
+   "start": 1.544,
+   "end": 1.584
+  },
+  {
+   "c": " ",
+   "start": 1.584,
+   "end": 1.664
+  },
+  {
+   "c": "o",
+   "start": 1.664,
+   "end": 1.684
+  },
+  {
+   "c": "n",
+   "start": 1.684,
+   "end": 1.705
+  },
+  {
+   "c": " ",
+   "start": 1.705,
+   "end": 1.765
+  },
+  {
+   "c": "t",
+   "start": 1.765,
+   "end": 1.785
+  },
+  {
+   "c": "h",
+   "start": 1.785,
+   "end": 1.805
+  },
+  {
+   "c": "e",
+   "start": 1.805,
+   "end": 1.845
+  },
+  {
+   "c": " ",
+   "start": 1.845,
+   "end": 1.885
+  },
+  {
+   "c": "w",
+   "start": 1.885,
+   "end": 2.025
+  },
+  {
+   "c": "a",
+   "start": 2.025,
+   "end": 2.066
+  },
+  {
+   "c": "l",
+   "start": 2.066,
+   "end": 2.126
+  },
+  {
+   "c": "l",
+   "start": 2.126,
+   "end": 2.146
+  },
+  {
+   "c": ".",
+   "start": 2.146,
+   "end": 2.146
+  },
+  {
+   "c": " ",
+   "start": 2.146,
+   "end": 2.727
+  },
+  {
+   "c": "I",
+   "start": 2.727,
+   "end": 2.787
+  },
+  {
+   "c": "'",
+   "start": 2.787,
+   "end": 2.807
+  },
+  {
+   "c": "m",
+   "start": 2.807,
+   "end": 2.828
+  },
+  {
+   "c": " ",
+   "start": 2.828,
+   "end": 2.908
+  },
+  {
+   "c": "n",
+   "start": 2.908,
+   "end": 2.948
+  },
+  {
+   "c": "o",
+   "start": 2.948,
+   "end": 3.008
+  },
+  {
+   "c": "t",
+   "start": 3.008,
+   "end": 3.048
+  },
+  {
+   "c": " ",
+   "start": 3.048,
+   "end": 3.108
+  },
+  {
+   "c": "t",
+   "start": 3.108,
+   "end": 3.128
+  },
+  {
+   "c": "h",
+   "start": 3.128,
+   "end": 3.168
+  },
+  {
+   "c": "e",
+   "start": 3.168,
+   "end": 3.189
+  },
+  {
+   "c": " ",
+   "start": 3.189,
+   "end": 3.249
+  },
+  {
+   "c": "b",
+   "start": 3.249,
+   "end": 3.369
+  },
+  {
+   "c": "o",
+   "start": 3.369,
+   "end": 3.389
+  },
+  {
+   "c": "a",
+   "start": 3.389,
+   "end": 3.449
+  },
+  {
+   "c": "r",
+   "start": 3.449,
+   "end": 3.509
+  },
+  {
+   "c": "d",
+   "start": 3.509,
+   "end": 3.529
+  },
+  {
+   "c": ".",
+   "start": 3.529,
+   "end": 3.529
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Darts",
+   "start": 0.14,
+   "end": 0.501
+  },
+  {
+   "w": "the",
+   "start": 1.103,
+   "end": 1.183
+  },
+  {
+   "w": "board's",
+   "start": 1.243,
+   "end": 1.584
+  },
+  {
+   "w": "on",
+   "start": 1.664,
+   "end": 1.705
+  },
+  {
+   "w": "the",
+   "start": 1.765,
+   "end": 1.845
+  },
+  {
+   "w": "wall.",
+   "start": 1.885,
+   "end": 2.146
+  },
+  {
+   "w": "I'm",
+   "start": 2.727,
+   "end": 2.828
+  },
+  {
+   "w": "not",
+   "start": 2.908,
+   "end": 3.048
+  },
+  {
+   "w": "the",
+   "start": 3.108,
+   "end": 3.189
+  },
+  {
+   "w": "board.",
+   "start": 3.249,
+   "end": 3.529
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "b913a415fedf0d33",
+  "sound": {
+   "from": 0.03,
+   "to": 3.64
+  },
+  "firstWordAfterSound": 0.11,
+  "movedBy": {
+   "start": {
+    "w": "board.",
+    "by": 0.141,
+    "timing": 3.39,
+    "tool": 3.249
+   },
+   "end": {
+    "w": "Darts",
+    "by": 0.129,
+    "timing": 0.63,
+    "tool": 0.501
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

@@ -68399,6 +68399,142 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:42 PM MT",
    "file": "out/work/sound/rest-cuts/H1.16.take1/H1.16.wav"
+  },
+  "b456ebeeaabe95557493eacf3f0229467091296e60ecdbaeb99f8a5187de593a:small.en": {
+   "text": "Darts the boards on the wall. I'm not the board",
+   "words": [
+    {
+     "w": "Darts",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.822
+    },
+    {
+     "w": "the",
+     "start": 0.62,
+     "end": 1.28,
+     "p": 0.147
+    },
+    {
+     "w": "boards",
+     "start": 1.28,
+     "end": 1.58,
+     "p": 0.579
+    },
+    {
+     "w": "on",
+     "start": 1.58,
+     "end": 1.8,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 1.8,
+     "end": 1.94,
+     "p": 0.999
+    },
+    {
+     "w": "wall.",
+     "start": 1.94,
+     "end": 2.24,
+     "p": 0.981
+    },
+    {
+     "w": "I'm",
+     "start": 2.36,
+     "end": 2.96,
+     "p": 0.998
+    },
+    {
+     "w": "not",
+     "start": 2.96,
+     "end": 3.1,
+     "p": 0.988
+    },
+    {
+     "w": "the",
+     "start": 3.1,
+     "end": 3.28,
+     "p": 0.999
+    },
+    {
+     "w": "board",
+     "start": 3.28,
+     "end": 3.58,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:43 PM MT",
+   "file": "audio/voice/source/G3.01.take1.wav"
+  },
+  "b913a415fedf0d33d2e62b45deb0f9e54f00df5175131ffa47cefee3cfe54e31:small.en": {
+   "text": "Darts the board's on the wall. I'm not the board",
+   "words": [
+    {
+     "w": "Darts",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.823
+    },
+    {
+     "w": "the",
+     "start": 0.58,
+     "end": 1.18,
+     "p": 0.149
+    },
+    {
+     "w": "board's",
+     "start": 1.18,
+     "end": 1.6,
+     "p": 0.685
+    },
+    {
+     "w": "on",
+     "start": 1.6,
+     "end": 1.72,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 1.72,
+     "end": 1.84,
+     "p": 0.999
+    },
+    {
+     "w": "wall.",
+     "start": 1.84,
+     "end": 2.18,
+     "p": 0.98
+    },
+    {
+     "w": "I'm",
+     "start": 2.28,
+     "end": 2.88,
+     "p": 0.997
+    },
+    {
+     "w": "not",
+     "start": 2.88,
+     "end": 3.02,
+     "p": 0.982
+    },
+    {
+     "w": "the",
+     "start": 3.02,
+     "end": 3.18,
+     "p": 0.998
+    },
+    {
+     "w": "board",
+     "start": 3.18,
+     "end": 3.48,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:43 PM MT",
+   "file": "out/work/sound/rest-cuts/G3.01.take1/G3.01.wav"
   }
  },
  "rows": {
@@ -96344,6 +96480,62 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:42 PM MT"
+  },
+  "G3.01": {
+   "id": "G3.01",
+   "piece": "rest9",
+   "take": "G3.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Darts — the board's on the wall. I'm not the board.",
+   "cut": {
+    "file": "audio/voice/source/G3.01.take1.wav",
+    "start": 0.09,
+    "end": 3.84
+   },
+   "sha256": "b913a415fedf0d33",
+   "first": {
+    "model": "small.en",
+    "heard": "Darts the board's on the wall. I'm not the board",
+    "pass": true,
+    "want": [
+     "darts",
+     "the",
+     "boards",
+     "on",
+     "the",
+     "wall",
+     "im",
+     "not",
+     "the",
+     "board"
+    ],
+    "got": [
+     "darts",
+     "the",
+     "boards",
+     "on",
+     "the",
+     "wall",
+     "im",
+     "not",
+     "the",
+     "board"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:43 PM MT"
   }
  }
 }
