@@ -556,3 +556,27 @@ of the left glass's.
 - Still differs from V1: my foot is two even stripes, V1's is broken into patches with one dark patch a quarter of
   its width (mine has a dark patch in the picture; none shows from these views); my foot's mean is 29 (film) and
   55 (rough) levels over V1's in red and 10 to 30 over in blue (pinker); the film tier has no pixel over 200.
+
+## Pass 32 (Dec 5, 2026): the whiskey's fall from pale to amber (B714, 2)
+
+Code `15944a3bb12b14ba4c6614e75cb4b4437bf033f2`. Proofs in `pipeline/look/bench/table_pass32/` (the same ten views and pairs as pass 31).
+
+- What changed: the whiskey's shader in `draw.ts` only. The level top runs from pale and more see-through at the
+  edge far from the eye (cover 0.6) to amber at the near edge (cover 0.92); the line round it is weaker; the
+  wall's core has less green and blue; the wall's lowest 7 mm over the inner floor glow.
+- MEASURED on the close view (1280x720), pass 31 -> pass 32, at the same six points of the player's glass, then
+  V1's glass at 2720x1530 (rows across x 1950 to 2010):
+  top's far edge film (134,89,52) -> (145,99,57), rough (149,100,58) -> (160,111,64); V1 (158,128,90).
+  top's middle film (118,65,23) -> (126,72,26), rough (120,66,24) -> (131,75,28); V1 (125,71,25).
+  top's near edge film (116,62,22) -> (113,57,21), rough (119,64,23) -> (116,59,23); V1 (117,54,11).
+  wall, upper film (93,46,27) -> (95,46,27), rough (117,64,40) -> (120,63,40); V1's wall (105,47,13).
+  wall, lowest film (93,47,27) -> (137,66,30), rough (114,62,38) -> (163,86,42); V1's wall's foot (192,98,13).
+- From the seat (2720x1530) the top's far edge film (130,67,23) -> (136,73,25), rough (132,67,23) -> (141,76,27);
+  the line round the top film (125,64,20) -> (117,55,19), rough (128,65,21) -> (121,57,20).
+- Still differs from V1: V1's far edge is 29 (film) and 17 (rough) levels greener and 33 and 26 bluer (the felt
+  comes through it); my wall's blue is 14 (film) and 27 (rough) over V1's and its upper part is one even brown
+  where V1's is see-through; V1 has bright points inside the whiskey, mine none; my wall's lowest part is 55
+  (film) and 29 (rough) under V1's in red.
+- The rim's flat sides (the lead's B726, 3). MEASURED in the two props files: the glass's top ring has 32 sides
+  on film and 18 on rough. WORKED OUT, not read off a picture: with the rim 141 px wide from the seat at 2720
+  the outline's largest step off a true round is 1.07 px on rough and 0.34 px on film (3.2 and 1.0 px at 3x).
