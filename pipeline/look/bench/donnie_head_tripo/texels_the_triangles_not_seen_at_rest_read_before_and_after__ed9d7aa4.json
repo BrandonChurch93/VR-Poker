@@ -1,0 +1,102 @@
+{
+ "tool": "rims_read.py",
+ "borderTexels": 4,
+ "heads": {
+  "filmBefore": {
+   "file": "film.3a9782c5.glb",
+   "bytes": 9754720,
+   "picturePx": 2048,
+   "laterTrianglesAre": "triangles whose corners all carry point colour 1",
+   "firstTriangles": 18744,
+   "laterTriangles": 8028,
+   "texelsTheFirstCover": 3097941,
+   "texelsTheLaterCover": 1,
+   "ofThemNoFirstCovers": 0,
+   "ofThemFurtherThanTheBorder": 0,
+   "laterTrianglesNearAFarTexel": 0,
+   "laterTrianglesLongestUvEdgeTexels": {
+    "middle": 0.0,
+    "most": 0.0,
+    "over64": 0
+   },
+   "farTexelsMeanColour255": null,
+   "farTexelsOver16Of255FromTheNearestTexelInsideTheFirst": 0,
+   "farTexelsMostOf255FromIt": 0
+  },
+  "roughBefore": {
+   "file": "rough.3a9782c5.glb",
+   "bytes": 3370844,
+   "picturePx": 1024,
+   "laterTrianglesAre": "triangles whose corners all carry point colour 1",
+   "firstTriangles": 9603,
+   "laterTriangles": 1339,
+   "texelsTheFirstCover": 658212,
+   "texelsTheLaterCover": 1,
+   "ofThemNoFirstCovers": 1,
+   "ofThemFurtherThanTheBorder": 1,
+   "laterTrianglesNearAFarTexel": 1339,
+   "laterTrianglesLongestUvEdgeTexels": {
+    "middle": 0.0,
+    "most": 0.0,
+    "over64": 0
+   },
+   "farTexelsMeanColour255": [
+    199.0,
+    128.0,
+    122.0
+   ],
+   "farTexelsOver16Of255FromTheNearestTexelInsideTheFirst": 1,
+   "farTexelsMostOf255FromIt": 63
+  },
+  "film": {
+   "file": "donnie-head.film.glb",
+   "bytes": 9994112,
+   "picturePx": 2048,
+   "laterTrianglesAre": "the 8295 triangles of the draw after its first 18477",
+   "firstTriangles": 18477,
+   "laterTriangles": 8295,
+   "texelsTheFirstCover": 3097940,
+   "texelsTheLaterCover": 43150,
+   "ofThemNoFirstCovers": 6682,
+   "ofThemFurtherThanTheBorder": 1225,
+   "laterTrianglesNearAFarTexel": 332,
+   "laterTrianglesLongestUvEdgeTexels": {
+    "middle": 0.0,
+    "most": 227.9,
+    "over64": 85
+   },
+   "farTexelsMeanColour255": [
+    204.0,
+    125.4,
+    121.0
+   ],
+   "farTexelsOver16Of255FromTheNearestTexelInsideTheFirst": 5,
+   "farTexelsMostOf255FromIt": 20
+  },
+  "rough": {
+   "file": "donnie-head.rough.glb",
+   "bytes": 3108020,
+   "picturePx": 1024,
+   "laterTrianglesAre": "the 1339 triangles of the draw after its first 6742",
+   "firstTriangles": 6742,
+   "laterTriangles": 1339,
+   "texelsTheFirstCover": 543727,
+   "texelsTheLaterCover": 5091,
+   "ofThemNoFirstCovers": 1167,
+   "ofThemFurtherThanTheBorder": 43,
+   "laterTrianglesNearAFarTexel": 31,
+   "laterTrianglesLongestUvEdgeTexels": {
+    "middle": 2.1,
+    "most": 49.0,
+    "over64": 0
+   },
+   "farTexelsMeanColour255": [
+    218.8,
+    134.2,
+    132.5
+   ],
+   "farTexelsOver16Of255FromTheNearestTexelInsideTheFirst": 0,
+   "farTexelsMostOf255FromIt": 0
+  }
+ }
+}
