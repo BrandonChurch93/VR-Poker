@@ -323,7 +323,7 @@
    98,
    28,
    27
-  ],
+  ], "mouthDeep": [54, 18, 17], "tongueBack": [40, 13, 13],
   "gums": [
    170,
    90,
@@ -2796,6 +2796,12 @@
    }
   ]
  },
+ "insideDarkens": {
+  "note": "B839 (2), B834 (2): the inside of the mouth carries its own dark. The game's light does not shade the inside of the mouth (no lip casts on it there), so the tongue, the gums and the walls read as one pale pink field on the page. F3's inside, read on the 3x mouth pair down the middle: (52, 19, 17) behind the upper teeth, (124, 55, 48) 6 mm over the lower teeth, (202, 118, 103) at them. The colour of each point of these parts goes to `colour` by `share` between fromYMm and toYMm (y, minus is the front: the lower front teeth stand at -33, the tongue's tip at -29, its back at 18).",
+  "parts": {"tongue": {"fromYMm": -15.0, "toYMm": 6.0, "share": 1.0, "sideMm": [15.0, 25.0], "colour": "tongueBack"}, "mouth_interior": {"fromYMm": -20.0, "toYMm": -2.0, "share": 0.6}},
+  "tongueBody": {"zMm": [-103.0, -78.0], "xHalfMm": 29.0, "yBackMm": 18.0, "edgeMm": 3.0, "note": "the box at rest that holds the tongue's top and back where they lie in the gums' part (the roof lies over -70, the floor under -108, the back wall at 18.8)"},
+  "colour": "mouthDeep"
+ },
  "insideOfLips": {
   "note": "skin of the lips that lies inside the mouth is painted `colour` (not the lining's own colour, so the measure that tells lining from skin still counts it as skin). A point is inside when a line from it straight out to the front meets skin within withinMm; the paint comes in over overMm of that skin's thickness from fromMm.",
   "box": {
@@ -2814,7 +2820,7 @@
  },
  "mouthSocket": {
   "note": "points of the gums part farther than gumBandMm from any tooth are the socket of the mouth and are painted `colour` over fadeMm; the tongue keeps its own colour",
-  "colour": "mouth",
+  "colour": "mouthDeep",
   "gumBandMm": 5.0,
   "fadeMm": 6.0,
   "everyNthToothPoint": 3
@@ -3439,7 +3445,7 @@
   "crownZMm": [-93.0, -82.0],
   "bins": 48,
   "evenRounds": 6,
-  "alongShare": 0.92, "alongShareWas": "0.78: teeth_count.py read the two middle teeth 11.0 and 12.3 mm wide on the 3x mouth pair where F3 has 13.3 and 14.8, and 9 teeth where F3 shows 6 to 8",
+  "alongShare": 0.92, "alongShareLower": 0.55, "tongueKeepsOff": {"wholeWithinMm": 2.5, "noneBeyondMm": 7.0, "downMm": 8.0}, "lowerRowSinks": [{"fromAlongMm": 21.0, "fullAlongMm": 25.0, "mm": 7.0, "note": "with the lower row narrower its back teeth came forward into the opening, whole crowns seen from above; F3 shows the tips of about eight"}], "alongShareLowerNote": "B839 (2): F3's laugh shows about eight small lower teeth over 42 mm (mouth_inside.py: its lower row is seen from 26 mm on one side of the middle to 16 on the other); with 0.92 the render showed four, each about 9 mm wide", "alongShareWas": "0.78: teeth_count.py read the two middle teeth 11.0 and 12.3 mm wide on the 3x mouth pair where F3 has 13.3 and 14.8, and 9 teeth where F3 shows 6 to 8",
   "upright": true,
   "uprightNotWithinMmOfTheMiddle": 1.0,
   "middleTeethApartMm": 0.1,

@@ -7,43 +7,43 @@
   "slices": [
    [
     178,
-    24,
-    90,
-    116
+    30,
+    68,
+    138
    ],
    [
     172,
-    30,
-    78,
-    128
+    46,
+    56,
+    150
    ],
    [
     166,
-    51,
-    62,
-    147
+    56,
+    44,
+    160
    ],
    [
     160,
-    66,
+    62,
     36,
     167
    ],
    [
     154,
-    80,
+    75,
     19,
     182
    ],
    [
     148,
-    87,
+    83,
     10.6,
     190.7
    ],
    [
     142,
-    95,
+    92,
     2,
     200
    ],
@@ -308,16 +308,20 @@
     36
    ],
    [
-    90,
+    89,
     14
    ],
    [
+    90,
+    -14
+   ],
+   [
     92,
-    -16
+    -24
    ],
    [
     97,
-    -28
+    -30
    ],
    [
     105,
@@ -342,8 +346,8 @@
   ],
   "crown": {
    "fromMm": 160,
-   "topMm": 167.0,
-   "note": "P3's crown is lower than F3's top of the hair (MEASURED on sheet_rows.json: the first row with hair is 168 to 170 on P3, 176 on F3). Slices above fromMm are squeezed so the top slice lands at topMm; the dome adds its own lift (2.4 mm) on top"
+   "topMm": 173.5,
+   "note": "P3's crown is lower than F3's top of the hair (MEASURED on sheet_rows.json: the first row with hair is 168 to 170 on P3, 176 on F3). Slices above fromMm are squeezed so the top slice lands at topMm; the dome adds its own lift (2.4 mm) on top. B825 (2): F3 wins on the crown: the top follows F3's 176 mm from the front, and from the side it may stand up to 6 mm over P3's 170.0."
   },
   "tips": {
    "note": "pointed locks at the lower edge of the mullet: count of them from one side of the neck round the back to the other (fromDeg is where the first sits, 0 = beside the neck, 90 = middle of the back); each starts sunkMm inside the lump at rootZ, hangs lengthMm (x0.75..1.15), kicks outward by flare at its point (more beside the neck than at the back), is widthMm wide and thickMm thick and narrows late to a rounded end (pointed: how late; roundPower: 1 = a point, 0.5 = a round end; P3 and F3 show rounded ends)",
@@ -432,18 +436,18 @@
   "note": "the clay's own ridges along the deep grooves of the picture. Off (0): at 9,000 points an edge is about 6 mm and the ridges came out as zigzags (STATED on the 6 px/mm pair of c1); the locks are in the picture only"
  },
  "flow": {
-  "note": "which way the strands run, as a direction at every place: round a line through the head from ear to ear (centre [y, z]): up the front of the roll, back over the top, down the back; a fan from the root of the fringe (fanFrom, strength fan, fading over fanReachMm); under hangFromZ the strands turn to hang straight down (wholly by hangToZ). The place of each point across the strands (u) and along them (v) is then solved on the hair's own surface so that strands keep one width everywhere: no pinch and no rings.",
+  "note": "which way the strands run, as a direction at every place: round a line through the head from ear to ear (centre [y, z]): up the front of the roll, back over the top, down the back; a fan from a point under the roll (fanFrom, strength fan, fading over fanReachMm): each strand leans sideways by its distance from the middle over its distance from that point; fanEvenAtMm: at that distance from the point a fanned strand is as wide as the picture's, nearer it is narrower and further it is wider, as in a true fan; under hangFromZ the strands turn to hang straight down (wholly by hangToZ). The place of each point across the strands (u) and along them (v) is then solved on the hair's own surface so that strands keep one width everywhere: no pinch and no rings. F3's strands on the roll lean about 22 degrees at 40 mm from the middle, as if fanned from a point far under the roll: fanFrom lies at 35 mm over the eye line.",
   "centre": [
    48.0,
    -150.0
   ],
   "fanFrom": [
    0.0,
-   -95.0,
-   100.0
+   -22.0,
+   50.0
   ],
-  "fan": 4.0,
-  "fanReachMm": 90.0,
+  "fan": 2.0,
+  "fanReachMm": 120.0,
   "hangFromZ": -40.0,
   "hangToZ": -120.0,
   "anchor": [
@@ -454,23 +458,24 @@
   "templeComb": {
    "fromHalfWidthMm": [
     70,
-    100
+    95
    ],
    "depth": [
-    90,
-    170
+    130,
+    185
    ],
    "z": [
-    0,
-    115
+    -45,
+    135
    ],
-   "strength": 0.6,
-   "back": 0.45,
-   "note": "where: further than fromHalfWidthMm[0] from the middle (wholly by [1]), in front of depth[1] (wholly by depth[0]), between the heights z; strength against the main direction's 1; back: how far back the combed direction leans for each millimetre down"
-  }
+   "strength": 3.0,
+   "back": 0.5,
+   "note": "where: further than fromHalfWidthMm[0] from the middle (wholly by [1]), in front of depth[1] (wholly by depth[0]), between the heights z; strength against the main direction's 1; back: how far back the combed direction leans for each millimetre down. The lead's ruling B820: each view matches its own sheet and F3 wins: a strand that runs down and back reads as running down the side of the head from the front and as a slant from the side."
+  },
+  "fanEvenAtMm": 90.0
  },
  "strandPicture": {
-  "note": "one repeat across (tileAcrossMm) holds `strands` fine strands of uneven width (widthSwing, a share of the mean width), gathered into locks of lockStrands[0] to [1] strands. A lock is a rounded bundle lockDeepMm high (lockSquare: how flat its top is) with a deep groove on each side; each strand on it is a fine roll fineDeepMm high; the groove between two strands of one lock goes down a share of that drawn between grooveShare[0] and [1] and swells and fades along the strand (fadeAlong). MEASURED on a 6 px/mm copy of F3 (tools/measure.py): 33 grooves across 100 mm of the crown, with finer lines about 1.1 mm apart inside them. colour: the points' colour is multiplied by a grey picture: 1 on a lock's top down to grooveTimes in the groove between two locks, times 1 on a strand's top down to fineGrooveTimes between two strands; each strand lighter or darker by at most strandSwing. On the rough head (px 256 or under) the picture does not change along the strand.",
+  "note": "one repeat across (tileAcrossMm) holds `strands` fine strands of uneven width (widthSwing, a share of the mean width), gathered into locks of lockStrands[0] to [1] strands. A lock is a rounded bundle lockDeepMm high (lockSquare: how flat its top is) with a deep groove on each side; each strand on it is a fine roll fineDeepMm high; the groove between two strands of one lock goes down a share of that drawn between grooveShare[0] and [1] and swells and fades along the strand (fadeAlong). MEASURED on a 6 px/mm copy of F3 (tools/measure.py): 33 grooves across 100 mm of the crown, with finer lines about 1.1 mm apart inside them. colour: the points' colour is multiplied by a grey picture: 1 on a lock's top down to grooveTimes in the groove between two locks, times 1 on a strand's top down to fineGrooveTimes between two strands; each strand lighter or darker by at most strandSwing. On the rough head (px 256 or under) the picture does not change along the strand. B825 (4): the grooves are not to read as evenly spaced: the strands' widths differ by widthSwing, the locks hold 2 to 9 strands, differ in height (lockTopSwing) and in how dark and wide their groove reads (lockGrooveSwing). wanderShare is 0: the picture repeats along the strand often enough that a sideways wander read as a regular wiggle (STATED on the 2 px/mm pair).",
   "px": {
    "film": 512,
    "rough": 256
@@ -478,29 +483,31 @@
   "strands": 40,
   "tileAcrossMm": 45.0,
   "tileAlongMm": 70.0,
-  "widthSwing": 0.4,
+  "widthSwing": 0.75,
   "grooveShare": [
-   0.55,
+   0.7,
    1.0
   ],
   "fadeAlong": 0.35,
-  "wanderShare": 0.006,
+  "wanderShare": 0.0,
   "seed": 7,
   "colour": {
    "grooveTimes": 0.22,
    "gamma": 0.8,
-   "strandSwing": 0.1,
+   "strandSwing": 0.2,
    "jpegQuality": 88,
    "seed": 11,
-   "fineGrooveTimes": 0.6
+   "fineGrooveTimes": 0.42
   },
   "lockStrands": [
-   3,
-   8
+   2,
+   9
   ],
   "lockDeepMm": 1.3,
-  "fineDeepMm": 0.35,
-  "lockSquare": 2.6
+  "fineDeepMm": 0.6,
+  "lockSquare": 2.2,
+  "lockTopSwing": 0.55,
+  "lockGrooveSwing": 0.6
  },
  "fringe": {
   "note": "fat locks that come out from under the roll and hang over the forehead, read off F3 on a millimetre grid: root and tip are [x, z] on the front view; widthMm at the belly; bend bows the lock sideways (mm); layer: which lies in front. Each is a rounded arch of clay thickMm high at its belly with a round tip (tipFromShare: where along the lock the narrowing to the tip starts). The root is sunk rootSunkMm into the roll; the tip stands tipStandMm in front of the forehead (P3: the fringe's front is 12 to 20 mm in front of the skin at 66 to 78 mm over the eye line), less toward the temples (tipStandSideMm at |x| = 90). strandScale: how many millimetres of the strand picture one millimetre across a lock shows (under 1 = wider strands than the hair's).",
@@ -511,10 +518,10 @@
      106
     ],
     "tip": [
-     -83,
-     73
+     -77,
+     71
     ],
-    "widthMm": 16,
+    "widthMm": 19,
     "bend": -4,
     "layer": 0
    },
@@ -527,7 +534,7 @@
      -68,
      75
     ],
-    "widthMm": 16,
+    "widthMm": 17,
     "bend": -4,
     "layer": 1
    },
@@ -540,7 +547,7 @@
      -52,
      69
     ],
-    "widthMm": 16,
+    "widthMm": 19,
     "bend": -3,
     "layer": 0
    },
@@ -553,7 +560,7 @@
      -34,
      79
     ],
-    "widthMm": 15,
+    "widthMm": 16,
     "bend": -2,
     "layer": 2
    },
@@ -566,7 +573,7 @@
      -10,
      67
     ],
-    "widthMm": 17,
+    "widthMm": 18,
     "bend": -2,
     "layer": 1
    },
@@ -579,7 +586,7 @@
      38,
      70
     ],
-    "widthMm": 17,
+    "widthMm": 19,
     "bend": 4,
     "layer": 1
    },
@@ -592,7 +599,7 @@
      62,
      74
     ],
-    "widthMm": 16,
+    "widthMm": 17,
     "bend": 4,
     "layer": 0
    },
@@ -602,16 +609,16 @@
      107
     ],
     "tip": [
-     82,
-     74
+     76,
+     72
     ],
-    "widthMm": 16,
+    "widthMm": 18,
     "bend": 4,
     "layer": 1
    }
   ],
-  "thickMm": 4.0,
-  "tipFromShare": 0.3,
+  "thickMm": 5.5,
+  "tipFromShare": 0.35,
   "rootShare": 0.8,
   "rootSunkMm": 4.0,
   "tipStandMm": 15.0,
@@ -628,8 +635,8 @@
     4
    ]
   },
-  "strandScale": 0.7,
-  "tipPower": 0.6
+  "strandScale": 1.0,
+  "tipPower": 0.55
  },
  "brows": {
   "note": "one brow on the front view, for his left (x > 0); the right is its mirror. line: [x, z] from the inner end to the tail; half: half the thickness at each point of the line (mm); the inner end is rounded over innerRoundMm, the tail runs to a point over tailRoundMm; thickMm: how far the clay stands off the skin; slantMm: how far the hairs lean outward from the lower edge to the upper; tileMm: one repeat of the strand picture along the brow",

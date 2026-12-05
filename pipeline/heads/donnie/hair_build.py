@@ -21,6 +21,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.geometry import barycentric_transform
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 H = json.load(open(os.path.join(HERE, "hair.json")))
@@ -112,11 +113,13 @@ def strand_height(U, Vv):
     tl = (Ul - le[q]) / (le[q + 1] - le[q])
     pw = sp["lockSquare"]
     lrod = np.clip(1 - np.abs(2 * tl - 1) ** pw, 0, 1) ** (1 / pw)            # a bundle seen across, flatter on top than a roll
-    ltop = (1.0 - 0.3 * np.random.default_rng(sp["seed"] + 2).uniform(0, 1, len(le)))[q]
+    dice = np.random.default_rng(sp["seed"] + 2)
+    ltop = (1.0 - sp["lockTopSwing"] * dice.uniform(0, 1, len(le)))[q]         # the locks differ in height
+    lsoft = (1.0 + sp["lockGrooveSwing"] * dice.uniform(-1, 1, len(le)))[q]     # and in how dark and wide their groove reads
     fine = top[k] * (1 - (1 - rod) * g)
     h = sp["lockDeepMm"] * ltop * lrod + sp["fineDeepMm"] * fine * (0.35 + 0.65 * lrod)
     sc = sp["colour"]
-    light = (sc["grooveTimes"] + (1 - sc["grooveTimes"]) * lrod ** sc["gamma"]) * (sc["fineGrooveTimes"] + (1 - sc["fineGrooveTimes"]) * fine)
+    light = (sc["grooveTimes"] + (1 - sc["grooveTimes"]) * lrod ** (sc["gamma"] * lsoft)) * (sc["fineGrooveTimes"] + (1 - sc["fineGrooveTimes"]) * fine)
     return h, k, light
 
 
@@ -167,7 +170,10 @@ def flow_dir(P):
     rad = P - root
     dist = np.linalg.norm(rad, axis=1)
     fan = f["fan"] * np.exp(-dist / f["fanReachMm"])
-    d = rot + fan[:, None] * unit(rad)
+    # the fan leans a strand sideways only, by its distance from the middle over its distance from the fan's root
+    # along the strand (a lean pointing into the clay made the strands kink at every row of points)
+    lean = P[:, 0] / np.maximum(np.hypot(rad[:, 1], rad[:, 2]), 20.0)
+    d = rot + (fan * lean)[:, None] * np.array([[1.0, 0.0, 0.0]])
     # beside the forehead the strands are combed down the side of the head (F3 shows them running down there; P3
     # shows the temple's strands level. The two sheets differ; this strip follows F3, behind it P3's direction returns)
     tc = f["templeComb"]
@@ -226,7 +232,14 @@ def flow_uv(V, faces, key):
     d = unit(d - (d * n).sum(1)[:, None] * n)
     g = np.cross(n, d)
     e = V[J] - V[I]
-    tu = (e * g).sum(1) / sp["tileAcrossMm"]
+    # a fan cannot keep one strand width: its strands widen with the distance from the fan's root. Where the fan
+    # leads, the width asked for is that of a true fan (fanEvenAtMm from the root it is the picture's own width)
+    f_ = H["flow"]
+    r_ = np.linalg.norm(mid - np.array(f_["fanFrom"], float), axis=1)
+    fw = f_["fan"] * np.exp(-r_ / f_["fanReachMm"])
+    fw = np.clip(fw, 0.0, 1.0)
+    wide = (1 - fw) + fw * np.clip(r_ / f_["fanEvenAtMm"], 0.7, 2.0)
+    tu = (e * g).sum(1) / (sp["tileAcrossMm"] * wide)
     tv = (e * d).sum(1) / sp["tileAlongMm"]
     u, it_u = solve_field(len(V), I, J, tu)
     v, it_v = solve_field(len(V), I, J, tv)
@@ -475,8 +488,19 @@ def build_hair(nth, nz, skin, voxel, most):
     n_tips = tp_["count"][tier] * tp_["grid"][tier][0] * tp_["grid"][tier][1]
     room = most - tp_["lumpGivesUp"][tier]                                     # the tips' points come out of the same budget
     if len(V) > room:
+        # the strands' places are solved once, on the dense surface, and carried to the thinned points (each takes
+        # the place of the nearest spot on the dense surface): solved again on few points the strands came out as zigzags
+        Vd, ud, vd = V, u, v
+        tri = [(fc[0], fc[q_], fc[q_ + 1]) for fc in faces for q_ in range(1, len(fc) - 1)]
+        dense = BVHTree.FromPolygons([Vector(p_) for p_ in Vd], tri)
         V, faces = _thin(V, faces, room / len(V))
-        u, v = flow_uv(V, faces, tier)
+        u = np.zeros(len(V)); v = np.zeros(len(V))
+        for i, p_ in enumerate(V):
+            loc, _n, ti, _d = dense.find_nearest(Vector(p_))
+            a_, b_, c_ = tri[ti]
+            w_ = barycentric_transform(loc, Vector(Vd[a_]), Vector(Vd[b_]), Vector(Vd[c_]), Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)))
+            w_ = np.clip(np.array(w_[:]), 0, 1); w_ /= w_.sum()
+            u[i] = w_ @ ud[[a_, b_, c_]]; v[i] = w_ @ vd[[a_, b_, c_]]
     uv = [[(float(u[i]), float(v[i])) for i in fc] for fc in faces]
     RECORD.setdefault("hair", {})[tier] = dict(lumpPoints=int(len(V)), tipPoints=int(n_tips))
     Vt, Ft, UVt = _tips(S, tier)
@@ -586,15 +610,30 @@ def build_fringe(skin, nu, nv, hair=None):
         ty = hit[1] - (fr["tipStandMm"] + (fr["tipStandSideMm"] - fr["tipStandMm"]) * side)
         ty -= fr["layerMm"] * lock.get("layer", 0)
         r3 = np.array([rx, ry, rz]); t3 = np.array([tx, ty, tz])
-        ax = t3 - r3; L = float(np.linalg.norm(ax))
-        sideways = unit(np.cross(ax, fwd))
-        ctrl = (r3 + t3) / 2 + sideways * lock.get("bend", 0.0) + fwd * fr["bulgeMm"]
+        L = float(np.linalg.norm(t3 - r3))
+        sideways = unit(np.cross(t3 - r3, fwd))
+        ctrl = (r3 + t3) / 2 + sideways * lock.get("bend", 0.0)
         W = lock["widthMm"] / 2
-        for i in range(gu):
-            s = i / (gu - 1)
-            uu = 1 - (1 - s) ** 1.5                                      # more rows near the tip, to round it
+
+        def skin_y(x_, z_):
+            h_ = skin.from_front(x_, z_)[0]
+            if h_ is None:
+                h_ = skin.nearest((x_, -60.0, z_))[0]
+            return float(h_[1])
+        root_stand = skin_y(rx, rz) - ry
+        tip_stand = skin_y(tx, tz) - ty
+        # the lock's middle line: its place on the front view is the bowed line from root to tip; its distance in
+        # front of the skin goes from the root's to the tip's, so the lock follows the forehead and never cuts it
+        us = [1 - (1 - i / (gu - 1)) ** 1.5 for i in range(gu)]                # more rows near the tip, to round it
+        cs = []
+        for uu in us:
             c = (1 - uu) ** 2 * r3 + 2 * uu * (1 - uu) * ctrl + uu * uu * t3
-            tg = unit(2 * (1 - uu) * (ctrl - r3) + 2 * uu * (t3 - ctrl))
+            stand = root_stand + (tip_stand - root_stand) * float(smooth01(uu)) + fr["bulgeMm"] * 4 * uu * (1 - uu)
+            c[1] = skin_y(c[0], c[2]) - max(stand, fr["thickMm"] * 0.5 + 1.0)
+            cs.append(c)
+        for i in range(gu):
+            uu = us[i]; c = cs[i]
+            tg = unit(cs[min(i + 1, gu - 1)] - cs[max(i - 1, 0)])
             across = unit(np.cross(tg, fwd))
             nrm = unit(np.cross(across, tg))
             if nrm[1] > 0:

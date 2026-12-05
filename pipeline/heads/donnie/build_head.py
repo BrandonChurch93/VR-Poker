@@ -731,6 +731,9 @@ def teeth_arch(P, part_k, aw, polys):
     def moved(idx, pieces=None):
         Q = P[idx]
         f = phi(Q)
+        # the lower row has its own share along the row (F3's laugh shows about eight small lower teeth where the upper row shows six)
+        lower_ = (part_k[idx] == "teeth_lower") | ((part_k[idx] == "gums") & (Q[:, 2] < aw["crownZMm"][0]))
+        share = np.where(lower_, aw.get("alongShareLower", aw["alongShare"]), aw["alongShare"])
         n = rad(Q) - np.interp(f, mid, r_old)
         s = np.interp(f, mid_s, s_old_s)
         if pieces:                                  # each tooth stands upright along the row: its place along the row no longer changes with height
@@ -761,8 +764,8 @@ def teeth_arch(P, part_k, aw, polys):
                         s[k_] = c_ + (s[k_] - c_) * g_
                         widened.append(round(float(g_.max()), 2))
                 if np.abs(Q[k_, 0]).min() <= aw["uprightNotWithinMmOfTheMiddle"]:              # the two middle teeth meet on the middle line
-                    s[k_] = s[k_] - (s[k_].min() - aw["middleTeethApartMm"] * 0.5 / aw["alongShare"])
-        s = aw["alongShare"] * np.maximum(s, 0.0)
+                    s[k_] = s[k_] - (s[k_].min() - aw["middleTeethApartMm"] * 0.5 / float(share[k_[0]]))
+        s = share * np.maximum(s, 0.0)
         s_tooth = s.copy()                          # each tooth's own middle along the row (the gum's points keep their own place)
         if pieces:
             for pc in pieces:
@@ -778,6 +781,8 @@ def teeth_arch(P, part_k, aw, polys):
         bx, by = np.interp(s, s_new, line[:, 0]), np.interp(s, s_new, line[:, 1])
         nx, ny = np.interp(s, s_new, nor[:, 0]), np.interp(s, s_new, nor[:, 1])
         out = Q.copy()
+        for sd in aw.get("lowerRowSinks", []):      # the lower teeth behind the ones the laugh shows stand lower in the gum (each tooth whole): they stay under the lip's edge
+            out[:, 2] -= lower_ * sd["mm"] * smooth01((np.where(part_k[idx] == "teeth_lower", s_tooth, s) - sd["fromAlongMm"]) / (sd["fullAlongMm"] - sd["fromAlongMm"]))
         out[:, 0] = np.sign(Q[:, 0]) * (bx + n * nx)
         out[:, 1] = by + n * ny
         return out
@@ -792,6 +797,14 @@ def teeth_arch(P, part_k, aw, polys):
     newG = P[gums] + wg[:, None] * (moved(gums) - P[gums])
     P[teeth] = newT
     P[gums] = newG
+    tk = aw.get("tongueKeepsOff")
+    if tk:      # the tongue's piece is the template's box (the floor beside the tongue with it), as wide as the old row: with the lower row drawn in, its teeth stood inside it
+        tg = np.where(part_k == "tongue")[0]
+        lt = P[part_k == "teeth_lower"][:, :2]
+        d_ = np.full(len(tg), 1e9)
+        for a_ in range(0, len(lt), 400):
+            d_ = np.minimum(d_, np.linalg.norm(P[tg][:, None, :2] - lt[a_:a_ + 400][None], axis=2).min(1))
+        P[tg, 2] -= tk["downMm"] * (1.0 - smooth01((d_ - tk["wholeWithinMm"]) / (tk["noneBeyondMm"] - tk["wholeWithinMm"])))
     cr2 = P[crown]
     return dict(upperCrownsOuterFaceBeforeMm=[[round(float(a), 1), round(float(b), 1)] for a, b in zip(ox[::6], oy[::6])],
                 rowLengthBeforeMm=round(float(s_old[-1]), 1), teethPointsMoved=int(len(teeth)), mostATeethPointMovedMm=round(float(np.linalg.norm(newT - T0, axis=1).max()), 1),
@@ -1757,11 +1770,25 @@ def build_core(T):
 
 
 # -------------------------------------------------------------------- colours
+def inside_dark(Q, r_):
+    """how far a point inside the mouth goes to the dark: by its place front to back (y), and, if `sideMm` is given, by its place off the middle."""
+    w_ = smooth01((Q[:, 1] - r_["fromYMm"]) / (r_["toYMm"] - r_["fromYMm"]))
+    if r_.get("sideMm"):
+        w_ = np.maximum(w_, smooth01((np.abs(Q[:, 0]) - r_["sideMm"][0]) / (r_["sideMm"][1] - r_["sideMm"][0])))
+    return r_["share"] * w_
+
+
 def skin_colours(core):
     P, part = core["P"], core["part"]
     C = np.zeros((len(P), 3))
     for k, name in (("skin", "skin"), ("mouth_interior", "mouth"), ("gums", "gums"), ("tongue", "tongue"), ("teeth_upper", "teeth"), ("teeth_lower", "teeth")):
         C[part == k] = COL[name]
+    dk = D.get("insideDarkens")
+    if dk:      # THE INSIDE OF THE MOUTH CARRIES ITS OWN DARK: the tongue, the gums and the walls go to the deep colour toward the back
+        for k, r_ in dk["parts"].items():
+            i_ = np.where(part == k)[0]
+            w_ = inside_dark(P[i_], r_)
+            C[i_] = C[i_] * (1 - w_[:, None]) + np.array(COL[r_.get("colour", dk["colour"])])[None] * w_[:, None]
     sk = np.where(part == "skin")[0]
     for lobe in D["paint"]:
         c = np.array(lobe["at"]); r = np.array(lobe["radius"])
@@ -1819,6 +1846,15 @@ def skin_colours(core):
     w = smooth01((dist - so["gumBandMm"]) / so["fadeMm"])
     C[gm] = C[gm] * (1 - w[:, None]) + np.array(COL[so["colour"]])[None] * w[:, None]
     core["fitted"]["gumPointsPaintedAsTheDarkSocket"] = int((w > 0.5).sum())
+    tb = dk.get("tongueBody") if dk else None
+    if tb:      # the tongue's piece ends at the template's box; the tongue's back and top run on in the gums' part. They take the tongue's colour at their place, so no edge is drawn round the tongue
+        r_ = dk["parts"]["tongue"]
+        w_ = inside_dark(P[gm], r_)
+        tcol = np.array(COL["tongue"])[None] * (1 - w_[:, None]) + np.array(COL[r_.get("colour", dk["colour"])])[None] * w_[:, None]
+        e_ = tb["edgeMm"]
+        wt = smooth01((P[gm, 2] - tb["zMm"][0]) / e_) * smooth01((tb["zMm"][1] - P[gm, 2]) / e_) * smooth01((tb["xHalfMm"] - np.abs(P[gm, 0])) / e_) * smooth01((tb["yBackMm"] - P[gm, 1]) / e_)
+        C[gm] = C[gm] * (1 - wt[:, None]) + tcol * wt[:, None]
+        core["fitted"]["gumPointsPaintedAsTheTonguesBack"] = int((wt > 0.5).sum())
     return C
 
 
