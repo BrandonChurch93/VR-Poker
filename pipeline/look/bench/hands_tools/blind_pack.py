@@ -56,6 +56,26 @@ def record_of(path):
     return json.load(open(r)) if os.path.exists(r) else None
 
 
+def view_of(rec):
+    """The camera's name and how far it looks below the level, for the key (the lead's ruling B450, 7)."""
+    cam = (rec or {}).get("camera")
+    if not cam:
+        return None
+    import math
+    d = [cam["aim"][i] - cam["place"][i] for i in range(3)]
+    below = math.degrees(math.atan2(-d[1], math.hypot(d[0], d[2])))
+    page = (rec or {}).get("page")
+    if page == "studio":
+        name = "the bench's studio camera (no room; the lens on the hand)"
+    elif abs(below - 10.1) < 0.2:
+        name = "the page's own view from the seat (room.v1)"
+    elif abs(below - 21.8) < 0.2:
+        name = "the bench's steeper view from the seat's place (SEAT_CAM)"
+    else:
+        name = "the bench's own camera from the seat's place"
+    return {"name": name, "degreesBelowTheLevel": round(below, 1), "fovDegrees": round(cam["fov"], 2), "place": cam["place"], "aim": cam["aim"]}
+
+
 def beside(left, right):
     out = Image.new("RGB", (left.width + a.gap + right.width, max(left.height, right.height)), GAP_COLOUR)
     out.paste(left, (0, 0)); out.paste(right, (left.width + a.gap, 0))
@@ -81,7 +101,7 @@ def main():
         img = beside(appr[t["target"]].crop((x0, y0, x1, y1)), frame.crop((fx, fy, fx + w, fy + h)))
         out = os.path.join(a.out, t["file"]); img.save(out)
         key["pictures"].append({"file": t["file"], "what": t["what"], "left": {"copyOf": t["target"], "box": t["box"], **({"knuckles": t["knuckles"]} if "knuckles" in t else {})},
-                                "right": {"frame": t["frame"], "tier": a.tier, "box": [fx, fy, fx + w, fy + h], "camera": rec.get("camera") if rec else None, "knuckles": rec["marks"][t["mark"]] if "mark" in t else None, "frameSha256": sha(frame_path), "commit": rec.get("commit") if rec else None},
+                                "right": {"frame": t["frame"], "tier": a.tier, "box": [fx, fy, fx + w, fy + h], "camera": rec.get("camera") if rec else None, "view": view_of(rec), "knuckles": rec["marks"][t["mark"]] if "mark" in t else None, "frameSha256": sha(frame_path), "commit": rec.get("commit") if rec else None},
                                 "sha256": sha(out)})
     frame_path = os.path.join(a.rough, WHOLE["frame"])
     frame = Image.open(frame_path).convert("RGB")
@@ -91,7 +111,7 @@ def main():
     out = os.path.join(a.out, WHOLE["file"]); img.save(out)
     rec = record_of(frame_path)
     key["pictures"].append({"file": WHOLE["file"], "what": WHOLE["what"], "left": {"copyOf": "H5", "box": [0, 0, h5.width, h5.height], "scale": 0.5},
-                            "right": {"frame": WHOLE["frame"], "tier": "rough", "frameSize": list(frame.size), "scale": 0.5, "frameSha256": sha(frame_path), "commit": rec.get("commit") if rec else None},
+                            "right": {"frame": WHOLE["frame"], "tier": "rough", "frameSize": list(frame.size), "scale": 0.5, "view": view_of(rec), "frameSha256": sha(frame_path), "commit": rec.get("commit") if rec else None},
                             "sha256": sha(out)})
     json.dump(key, open(os.path.join(a.out, "key.json"), "w"), indent=1)
     print(f"[pack] {len(key['pictures'])} pictures -> {a.out}")
