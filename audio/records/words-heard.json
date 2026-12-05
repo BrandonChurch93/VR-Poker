@@ -40454,6 +40454,262 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:13 AM MT",
    "file": "out/work/sound/rest-cuts/D4.03.take1/D4.03.wav"
+  },
+  "9e26fb5f8af05001ae5471b64d7435e61ca80c0b90b8440c81998928fd7742eb:small.en": {
+   "text": "Pinch the cards you don't want and slide them to me. Up to three. Love them all? Keep them all.",
+   "words": [
+    {
+     "w": "Pinch",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.938
+    },
+    {
+     "w": "the",
+     "start": 0.24,
+     "end": 0.4,
+     "p": 0.997
+    },
+    {
+     "w": "cards",
+     "start": 0.4,
+     "end": 0.62,
+     "p": 0.986
+    },
+    {
+     "w": "you",
+     "start": 0.62,
+     "end": 0.78,
+     "p": 0.989
+    },
+    {
+     "w": "don't",
+     "start": 0.78,
+     "end": 1.02,
+     "p": 0.996
+    },
+    {
+     "w": "want",
+     "start": 1.02,
+     "end": 1.26,
+     "p": 0.997
+    },
+    {
+     "w": "and",
+     "start": 1.26,
+     "end": 1.52,
+     "p": 0.798
+    },
+    {
+     "w": "slide",
+     "start": 1.52,
+     "end": 1.84,
+     "p": 0.987
+    },
+    {
+     "w": "them",
+     "start": 1.84,
+     "end": 2,
+     "p": 0.696
+    },
+    {
+     "w": "to",
+     "start": 2,
+     "end": 2.14,
+     "p": 0.997
+    },
+    {
+     "w": "me.",
+     "start": 2.14,
+     "end": 2.34,
+     "p": 0.997
+    },
+    {
+     "w": "Up",
+     "start": 2.62,
+     "end": 2.68,
+     "p": 0.986
+    },
+    {
+     "w": "to",
+     "start": 2.68,
+     "end": 2.86,
+     "p": 0.997
+    },
+    {
+     "w": "three.",
+     "start": 2.86,
+     "end": 3.14,
+     "p": 0.779
+    },
+    {
+     "w": "Love",
+     "start": 3.58,
+     "end": 3.7,
+     "p": 0.983
+    },
+    {
+     "w": "them",
+     "start": 3.7,
+     "end": 3.82,
+     "p": 0.195
+    },
+    {
+     "w": "all?",
+     "start": 3.82,
+     "end": 4.1,
+     "p": 0.997
+    },
+    {
+     "w": "Keep",
+     "start": 4.44,
+     "end": 4.56,
+     "p": 0.994
+    },
+    {
+     "w": "them",
+     "start": 4.56,
+     "end": 4.74,
+     "p": 0.489
+    },
+    {
+     "w": "all.",
+     "start": 4.74,
+     "end": 5.02,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:13 AM MT",
+   "file": "audio/voice/source/E2.04.take1.wav"
+  },
+  "0833f07424510e78642b7f05bc52f12065c77c83f3fd5e85024ddfa5e93c1f9d:small.en": {
+   "text": "Pinch the cards you don't want and slide them to me, up to three. Love them all, keep them all.",
+   "words": [
+    {
+     "w": "Pinch",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.933
+    },
+    {
+     "w": "the",
+     "start": 0.22,
+     "end": 0.38,
+     "p": 0.996
+    },
+    {
+     "w": "cards",
+     "start": 0.38,
+     "end": 0.6,
+     "p": 0.986
+    },
+    {
+     "w": "you",
+     "start": 0.6,
+     "end": 0.76,
+     "p": 0.99
+    },
+    {
+     "w": "don't",
+     "start": 0.76,
+     "end": 1,
+     "p": 0.996
+    },
+    {
+     "w": "want",
+     "start": 1,
+     "end": 1.24,
+     "p": 0.997
+    },
+    {
+     "w": "and",
+     "start": 1.24,
+     "end": 1.5,
+     "p": 0.834
+    },
+    {
+     "w": "slide",
+     "start": 1.5,
+     "end": 1.82,
+     "p": 0.987
+    },
+    {
+     "w": "them",
+     "start": 1.82,
+     "end": 1.98,
+     "p": 0.704
+    },
+    {
+     "w": "to",
+     "start": 1.98,
+     "end": 2.12,
+     "p": 0.996
+    },
+    {
+     "w": "me,",
+     "start": 2.12,
+     "end": 2.32,
+     "p": 0.997
+    },
+    {
+     "w": "up",
+     "start": 2.6,
+     "end": 2.68,
+     "p": 0.992
+    },
+    {
+     "w": "to",
+     "start": 2.68,
+     "end": 2.84,
+     "p": 0.997
+    },
+    {
+     "w": "three.",
+     "start": 2.84,
+     "end": 3.12,
+     "p": 0.848
+    },
+    {
+     "w": "Love",
+     "start": 3.58,
+     "end": 3.68,
+     "p": 0.981
+    },
+    {
+     "w": "them",
+     "start": 3.68,
+     "end": 3.8,
+     "p": 0.244
+    },
+    {
+     "w": "all,",
+     "start": 3.8,
+     "end": 4.08,
+     "p": 0.997
+    },
+    {
+     "w": "keep",
+     "start": 4.42,
+     "end": 4.54,
+     "p": 0.98
+    },
+    {
+     "w": "them",
+     "start": 4.54,
+     "end": 4.72,
+     "p": 0.689
+    },
+    {
+     "w": "all.",
+     "start": 4.72,
+     "end": 5,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:13 AM MT",
+   "file": "out/work/sound/rest-cuts/E2.04.take1/E2.04.wav"
   }
  },
  "rows": {
@@ -55506,6 +55762,82 @@
      "get",
      "a",
      "vote"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:13 AM MT"
+  },
+  "E2.04": {
+   "id": "E2.04",
+   "piece": "rest9",
+   "take": "E2.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Pinch the cards you don't want and slide 'em to me, up to three. Love 'em all, keep 'em all.",
+   "cut": {
+    "file": "audio/voice/source/E2.04.take1.wav",
+    "start": 0.02,
+    "end": 5.18
+   },
+   "sha256": "0833f07424510e78",
+   "first": {
+    "model": "small.en",
+    "heard": "Pinch the cards you don't want and slide them to me, up to three. Love them all, keep them all.",
+    "pass": true,
+    "want": [
+     "pinch",
+     "the",
+     "cards",
+     "you",
+     "dont",
+     "want",
+     "and",
+     "slide",
+     "them",
+     "to",
+     "me",
+     "up",
+     "to",
+     "three",
+     "love",
+     "them",
+     "all",
+     "keep",
+     "them",
+     "all"
+    ],
+    "got": [
+     "pinch",
+     "the",
+     "cards",
+     "you",
+     "dont",
+     "want",
+     "and",
+     "slide",
+     "them",
+     "to",
+     "me",
+     "up",
+     "to",
+     "three",
+     "love",
+     "them",
+     "all",
+     "keep",
+     "them",
+     "all"
     ],
     "missing": [],
     "twice": [],
