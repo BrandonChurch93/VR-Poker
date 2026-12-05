@@ -1,0 +1,47 @@
+{
+ "id": "C6.21",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "peanut",
+ "take": "peanut.note.laugh2",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[bursts out laughing, loud, fast and breathless, cannot stop] Hahahahahahahaha!",
+ "scene": {
+  "file": "audio/voice/source/peanut.note.laugh2.wav",
+  "start": 4.46,
+  "end": 8.37
+ },
+ "seconds": 3.91,
+ "words": null,
+ "characters": [],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. This cut is a laugh with no word in it: it has no spoken character.",
+ "laughWrittenOut": {
+  "letters": "Hahahahahahahaha!",
+  "note": "The laugh was sent written out in letters. It is the row's sound, not a word of the row: no letter of it is timed here and none is a caption part."
+ },
+ "laughEndsInside": {
+  "cutEnds": 3.91,
+  "how": "in the measured silence of 0.20 s (3.81 to 4.01 s of the work cut) inside the laugh, at its middle",
+  "secondsLeftOut": 0.05
+ },
+ "onBrandonsWord": "call 2 of 4 on Brandon's word on Vince's laugh (kit/notes/brief-sound-ninth-owner.md, Job 1)",
+ "trial": "not shipped: a cut for Brandon's ear only (the lead's mail B503)",
+ "wordTimes": [],
+ "timing": {
+  "passed": true,
+  "state": "no words",
+  "by": "nothing to time",
+  "why": "the row has no spoken word",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": null,
+  "cut": "e40ba1fa5c921ba9",
+  "sound": {
+   "from": 0.03,
+   "to": 3.83
+  },
+  "firstWordAfterSound": null
+ }
+}

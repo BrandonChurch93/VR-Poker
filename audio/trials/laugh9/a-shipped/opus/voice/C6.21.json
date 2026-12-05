@@ -1,0 +1,47 @@
+{
+ "id": "C6.21",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "peanut",
+ "take": "peanut.note.laugh3",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[bursts out laughing, loud, fast and breathless, cannot stop] Hahahahaha!",
+ "scene": {
+  "file": "audio/voice/source/peanut.note.laugh3.wav",
+  "start": 4.54,
+  "end": 6.62
+ },
+ "seconds": 2.08,
+ "words": null,
+ "characters": [],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. This cut is a laugh with no word in it: it has no spoken character.",
+ "laughWrittenOut": {
+  "letters": "Hahahahaha!",
+  "note": "The laugh was sent written out in letters. It is the row's sound, not a word of the row: no letter of it is timed here and none is a caption part."
+ },
+ "laughEndsInside": {
+  "cutEnds": 2.08,
+  "how": "in the measured silence of 0.20 s (1.98 to 2.18 s of the work cut) inside the laugh, at its middle, where the level is -47.6 dB against the cut's loudest sample; the 1.82 s of the take's laughing that follow that silence are left out, because the whole cut (4.130 s) is longer than the 4 s of mark 3",
+  "secondsLeftOut": 1.82,
+  "note": "The take's laughing goes on after this file ends. The file ends in a measured silence inside the laugh. Times are seconds from the start of this file."
+ },
+ "onBrandonsWord": "Brandon's word on Vince's laugh, read Dec 4, 2026 (kit/notes/brief-sound-ninth-owner.md, Job 1): call 3 of 4, road a; made in one call with C6.20, whose cut was not kept",
+ "wordTimes": [],
+ "timing": {
+  "passed": true,
+  "state": "no words",
+  "by": "nothing to time",
+  "why": "the row has no spoken word",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": null,
+  "cut": "8699c3f3b8a20a93",
+  "sound": {
+   "from": 0.03,
+   "to": 2.08
+  },
+  "firstWordAfterSound": null
+ }
+}
