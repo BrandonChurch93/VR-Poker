@@ -43600,6 +43600,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:39 AM MT",
    "file": "out/work/sound/rest-cuts/A9.34.take1/A9.34.wav"
+  },
+  "9ec953db91388798a069deb1cc9b3e247558ec61e6334ecd6320a7a9c0afd555:small.en": {
+   "text": "Brisk",
+   "words": [
+    {
+     "w": "Brisk",
+     "start": 0,
+     "end": 0.7,
+     "p": 0.717
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:40 AM MT",
+   "file": "audio/voice/source/G4.23.take1.wav"
+  },
+  "c9035f08a6c58d75bb626475f8515fa487b88b56c74724b89d53f5216e8aef68:small.en": {
+   "text": "Brisk.",
+   "words": [
+    {
+     "w": "Brisk.",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.742
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:40 AM MT",
+   "file": "out/work/sound/rest-cuts/G4.23.take1/G4.23.wav"
   }
  },
  "rows": {
@@ -60243,6 +60271,44 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:39 AM MT"
+  },
+  "G4.23": {
+   "id": "G4.23",
+   "piece": "rest9",
+   "take": "G4.23.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Brisk.",
+   "cut": {
+    "file": "audio/voice/source/G4.23.take1.wav",
+    "start": 0.09,
+    "end": 0.94
+   },
+   "sha256": "c9035f08a6c58d75",
+   "first": {
+    "model": "small.en",
+    "heard": "Brisk.",
+    "pass": true,
+    "want": [
+     "brisk"
+    ],
+    "got": [
+     "brisk"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:40 AM MT"
   }
  }
 }

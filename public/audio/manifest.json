@@ -21109,6 +21109,39 @@
     "words": []
    }
   },
+  "G4.23": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G4.23",
+     "seconds": 0.85,
+     "loop": null,
+     "lufs": -18.5,
+     "peakDb": -3,
+     "index": 0,
+     "id": "G4.23",
+     "take": 1,
+     "source": "audio/voice/cuts/G4.23.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.73
+    },
+    "firstWordAfterSound": 0.112,
+    "words": [
+     {
+      "w": "Brisk.",
+      "start": 0.142,
+      "end": 0.506
+     }
+    ]
+   }
+  },
   "radio.last_kiss_goodnight": {
    "kind": "music",
    "pieces": [
@@ -23924,6 +23957,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Leaving?\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G4.23",
+   "id": "G4.23",
+   "piece": "G4.23",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Brisk.\" starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -77448,6 +77490,91 @@
       "timing": "public/audio/mp3/voice/F1.35.json"
      }
     }
+   },
+   {
+    "id": "G4.23",
+    "piece": "G4.23",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/G4.23.wav",
+    "gainDb": 0,
+    "seconds": 0.85,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.73
+     },
+     "firstWordAfterSound": 0.112,
+     "movedBy": {
+      "start": {
+       "w": "Brisk.",
+       "by": 0.008,
+       "timing": 0.15,
+       "tool": 0.142
+      },
+      "end": {
+       "w": "Brisk.",
+       "by": 0.124,
+       "timing": 0.63,
+       "tool": 0.506
+      }
+     },
+     "words": [
+      {
+       "w": "Brisk.",
+       "start": 0.142,
+       "end": 0.506
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G4.23.ogg",
+      "bytes": 7465,
+      "sha256": "7e05185a6e14bd8e",
+      "seconds": 0.85,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.850 s on disk against 0.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -18.5,
+      "timing": "public/audio/opus/voice/G4.23.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G4.23.mp3",
+      "bytes": 7316,
+      "sha256": "5e678cbee33c7410",
+      "seconds": 0.85,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.850 s on disk against 0.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.5,
+      "timing": "public/audio/mp3/voice/G4.23.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Brisk.\" starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    }
   ],
   "music": [
