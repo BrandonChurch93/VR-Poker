@@ -11,7 +11,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { STAND_IN_MARK, markStandIn } from "../src/core/parts";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { KINDS, START_FILL, TABLE, kindOf, makeThing, setPictureT, system } from "../src/scenes/table";
-import { BUILT_PARTS, FLAGGED_PARTS, WHISKEY_FIT_ATTR, buildTable, disposeTable, SHOP_DRAWN_PARTS, whiskeyFitOf, whiskeyOutline } from "../src/scenes/table/draw";
+import { BUILT_PARTS, FLAGGED_PARTS, GLASS_LOOK, WHISKEY_FIT, WHISKEY_LOOK, WHISKEY_FIT_ATTR, buildTable, disposeTable, SHOP_DRAWN_PARTS, whiskeyFitOf, whiskeyOutline } from "../src/scenes/table/draw";
 
 const FRAME = { diagnostic: "none" } as FrameInfo;
 const TABLE_PARTS = ["table.table", "table.felt", "table.rail", "table.the-line", "table.chairs", "table.side-table", "table.side-crate"];
@@ -184,6 +184,39 @@ describe("the whiskey is fitted to its vessel", () => {
   };
 
   for (const tier of ["film", "rough"] as const) {
+    // The lead's B598 (2), Dec 5, 2026: V1's tumbler narrows to its foot (0.76 of the rim as drawn from the seat,
+    // where the foot is the farther; 0.81 in the model), has a lip 0.053 of its width across and a solid base
+    // 0.17 of its height. Before: foot 0.87 of the rim, lip 3.6 mm.
+    it(`[${tier}] the glass narrows to its foot (0.81 of the rim), its lip is 4.6 mm across and its solid base 0.18 of its height`, async () => {
+      aBrowser();
+      const { scene } = await parseGlbFromDisk(`public/models/table/table_props.${tier}.glb`);
+      const glass = meshOf(scene, "tablethingwhiskeyglass");
+      const p = glass.getAttribute("position");
+      glass.computeBoundingBox();
+      const low = glass.boundingBox!.min.y, tall = glass.boundingBox!.max.y - low;
+      expect(tall).toBeCloseTo(0.085, 4);
+      const wall = wallOf(glass);
+      // Toward a corner of the model's ring (the film file has 32, the rough 18; both have one at angle 0).
+      const foot = wall(low + 0.0026, 0), rim = wall(low + tall - 0.0021, 0);
+      expect(rim).toBeCloseTo(0.039, 3);
+      expect(foot / rim, "foot over rim").toBeGreaterThan(0.79);
+      expect(foot / rim, "foot over rim").toBeLessThan(0.83);
+      // The lip: at the very top the glass's corners lie on one ring, 2.3 mm inside the rim's outside; 2 mm under
+      // the top the wall is 4.6 mm thick (its outside at the rim, its inside 4.6 mm nearer the axis).
+      let inner = Infinity, outer = 0, floor = Infinity;
+      for (let i = 0; i < p.count; i++) {
+        const r = Math.hypot(p.getX(i), p.getZ(i)), up = p.getY(i) - low;
+        if (Math.abs(up - (tall - 0.002)) < 1e-4) { inner = Math.min(inner, r); outer = Math.max(outer, r); }
+        // The inner floor: the corners near the axis that are not on the underside.
+        if (r < 0.02 && up > 0.001) floor = Math.min(floor, up);
+      }
+      expect(outer - inner, "the lip, across").toBeCloseTo(0.0046, 4);
+      expect(floor / tall, "the solid base over the height").toBeGreaterThan(0.16);
+      expect(floor / tall, "the solid base over the height").toBeLessThan(0.19);
+      expect(floor).toBeCloseTo(WHISKEY_FIT.glass.floor, 4);
+      expect(WHISKEY_FIT.glass.round.footR / WHISKEY_FIT.glass.round.rimR).toBeCloseTo(foot / rim, 2);
+    });
+
     it(`[${tier}] the outline the whiskey is drawn to lies inside the outer wall of the glass and of the bottle, no more than 2.5 mm from it, from its bottom to the tallest it is drawn`, async () => {
       aBrowser(); // the file's pictures are read as a browser reads them
       const { scene } = await parseGlbFromDisk(`public/models/table/table_props.${tier}.glb`);
@@ -288,4 +321,33 @@ describe("the whiskey is fitted to its vessel", () => {
       expect(place(leaning)[0]).toBeLessThan(whiskeyFitOf("glass")!.rad);
     });
   }
+});
+
+describe("the glass over the whiskey is clear glass, not a brown film", () => {
+  it("the tumbler's and the bottle's thin wall take no more than 0.2 off any colour behind them, and cover it 0.3 or less", () => {
+    for (const kindName of ["glass", "whiskey_bottle"] as const) {
+      const look = GLASS_LOOK[kindName];
+      const [r, g, b] = look.tint;
+      console.log(`MEASURED ${kindName}: tint ${r}, ${g}, ${b}; widest gap ${(Math.max(r, g, b) - Math.min(r, g, b)).toFixed(2)}; thin wall's cover ${look.body}`);
+      expect(Math.max(r, g, b) - Math.min(r, g, b)).toBeLessThanOrEqual(0.2);
+      expect(Math.min(r, g, b)).toBeGreaterThanOrEqual(0.8);
+      expect(look.body).toBeLessThanOrEqual(0.3);
+    }
+  });
+});
+
+describe("the whiskey falls from pale to amber", () => {
+  it("its level top is paler and more see-through at the far edge than toward the eye, and its wall glows over the inner floor", () => {
+    const w = WHISKEY_LOOK;
+    console.log(`MEASURED top ${w.top.join(", ")}; far ${w.topFar.join(", ")}; cover far ${w.coverFar}; core ${w.core.join(", ")}; glow ${w.glow.join(", ")}`);
+    for (let c = 0; c < 3; c++) {
+      expect(w.topFar[c]).toBeGreaterThan(w.top[c]);
+      expect(w.glow[c]).toBeGreaterThan(w.core[c]);
+    }
+    // Paler, not only brighter: green and blue rise by more than red does.
+    expect(w.topFar[1] / w.top[1]).toBeGreaterThan(w.topFar[0] / w.top[0]);
+    expect(w.topFar[2] / w.top[2]).toBeGreaterThan(w.topFar[0] / w.top[0]);
+    expect(w.coverFar).toBeLessThan(0.92);
+    expect(w.coverFar).toBeGreaterThanOrEqual(0.5);
+  });
 });

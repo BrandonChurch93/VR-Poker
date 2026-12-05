@@ -328,6 +328,19 @@ export const FLAT_ON_THE_TOP: ReadonlySet<string> = new Set(["tablefelt", "table
 /** Whether a solid shape of the table is drawn into the lamp's shadow picture on a tier. */
 export const castsOnTier = (shape: string, tier: Stage["tier"]): boolean => tier === "film" || !FLAT_ON_THE_TOP.has(shape);
 
+/**
+ * Whether a shape of the table's own file is drawn into the lamp's shadow picture (the lead's B657 3 and B704 1).
+ * A packed rough file (`pipeline/table/pack_rough.mjs --merge-table`) joins the table's eight shapes into two,
+ * `table.cast` and `table.flat`, and says on each which it is: `castShadow` in the node's extras, which three hands
+ * on as the mesh's `userData`. Where that word is there it decides on the rough tier; where it is not (today's
+ * files, one shape a part) the shape's name decides as before. On the film tier every shape casts.
+ */
+export const tableShapeCasts = (shape: string, userData: { castShadow?: unknown } | undefined, tier: Stage["tier"]): boolean => {
+  if (tier === "film") return true;
+  if (typeof userData?.castShadow === "boolean") return userData.castShadow;
+  return castsOnTier(shape, tier);
+};
+
 /** The depth material of a thin shadow: three.js's own, less the points the pattern leaves out. */
 export const thinShadowMaterial = (cover: number): THREE.MeshDepthMaterial => {
   const m = new THREE.MeshDepthMaterial();
@@ -419,10 +432,16 @@ interface GlassLook {
   edgeLight: number;
   /** The bright line that runs just inside the dark edge, where a round wall gathers the lamp: its cover, 0 to 1. */
   streak: number;
+  /**
+   * How far the light on thick glass (the base, the lip, a painted point) is taken as the light on a level top,
+   * 0 to 1: thick glass gathers the lamp from above and is lit on the side turned from it too (V1's tumbler: the
+   * base toward the seat is its brightest part). 0 or left out: lit as its skin lies.
+   */
+  through?: number;
 }
 export const GLASS_LOOK: Readonly<Record<string, GlassLook>> = {
-  glass: { body: 0.3, thick: 0.5, least: 0.06, tint: [1, 0.92, 0.84], edge: 0.85, edgePower: 3, edgeLight: 0.02, streak: 0.4 },
-  whiskey_bottle: { body: 0.4, thick: 0.7, least: 0.22, tint: [0.85, 0.45, 0.26], edge: 0.9, edgePower: 2, edgeLight: 0.015, streak: 0.45 },
+  glass: { body: 0.3, thick: 0.5, least: 0.06, tint: [1, 0.92, 0.84], edge: 0.85, edgePower: 3, edgeLight: 0.02, streak: 0.4, through: 0.75 },
+  whiskey_bottle: { body: 0.3, thick: 0.7, least: 0.08, tint: [1, 0.93, 0.86], edge: 0.9, edgePower: 2, edgeLight: 0.015, streak: 0.45, through: 0.33 },
   ashtray: { body: 0.16, thick: 0.32, least: 0.18, tint: [0.85, 0.84, 0.8], edge: 0.8, edgePower: 2.5, edgeLight: 0.02, streak: 0.5 },
 };
 const glsl = (n: number): string => (Number.isInteger(n) ? `${n}.0` : `${n}`);
@@ -430,13 +449,21 @@ const vec3Of = (v: readonly number[]): string => `vec3( ${v.map(glsl).join(", ")
 const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: string): M => {
   const look = GLASS_LOOK[kindName];
   if (!look) return mat;
+  const through = look.through ?? 0;
   mat.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <normal_fragment_maps>",
+        `#include <normal_fragment_maps>
+        vec3 gSkin = normal;
+        normal = normalize( mix( normal, normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ), ${glsl(through)} * smoothstep( 0.14, 0.30, diffuseColor.a ) ) );`,
+      )
+      .replace(
       "#include <opaque_fragment>",
       `{
         float gClear = 1.0 - smoothstep( 0.80, 0.95, diffuseColor.a );
         float gA = mix( diffuseColor.a, max( diffuseColor.a, ${glsl(look.least)} ), gClear );
-        float gTurn = 1.0 - abs( dot( normal, normalize( vViewPosition ) ) );
+        float gTurn = 1.0 - abs( dot( gSkin, normalize( vViewPosition ) ) );
         float gEdge = pow( gTurn, ${glsl(look.edgePower)} ) * ${glsl(look.edge)} * gClear;
         float gThick = smoothstep( 0.14, 0.30, diffuseColor.a ) * gClear;
         vec3 gShine = max( outgoingLight - totalDiffuse - totalEmissiveRadiance, vec3( 0.0 ) );
@@ -453,7 +480,7 @@ const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: st
       #include <opaque_fragment>`,
     );
   };
-  mat.customProgramCacheKey = () => `table/clear-glass-v5/${kindName}`;
+  mat.customProgramCacheKey = () => `table/clear-glass-v7/${kindName}`;
   return mat;
 };
 
@@ -467,15 +494,24 @@ const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: st
  */
 export const WHISKEY_LOOK = {
   /** Each is a multiple of the whiskey's own painted colour (the props file's picture), red, green, blue. */
-  core: [0.28, 0.25, 0.09],
+  core: [0.3, 0.22, 0.03],
   side: [0.9, 1.0, 0.5],
   /** How far the light on the column's side is taken as the light on a level top, 0 to 1. */
   through: 0.8,
   foot: [1.25, 1.5, 0.9],
-  top: [0.7, 0.45, 0.06],
-  line: [1.0, 1.1, 0.7],
+  /** The whiskey's wall glows in its lowest 7 mm over the vessel's inner floor (V1's reads (210,119,23) there, (105,47,13) over it). */
+  glow: [1.3, 1.5, 0.1],
+  /**
+   * The level top falls from pale to amber (the lead's B714, 2): pale and more see-through at its far edge
+   * (`topFar`, `coverFar`), amber at the edge toward the eye (`top`); V1's reads (157,120,77) far and
+   * (117,52,10) near. `line` is the line where it meets the wall.
+   */
+  top: [1.7, 2.1, 0.05],
+  topFar: [2.5, 4.6, 2.0],
+  coverFar: 0.6,
+  line: [2.4, 3.2, 0.6],
   /** The bright bent streaks on the whiskey's top (the approved seat view's: gold on amber): how much brighter than the top, red, green, blue. */
-  streak: [1.7, 2.0, 1.6],
+  streak: [1.6, 1.0, 0.3],
   /** How much of the room's mirrored picture the whiskey keeps (the props file gives 1). */
   mirror: 0.1,
   /** How much of what is behind the whiskey it covers, through its middle and at its two sides. */
@@ -494,7 +530,7 @@ export const WHISKEY_LOOK = {
  * bottle's shoulder): the whiskey is drawn no higher, so a full bottle reads as filled to its shoulder.
  */
 export const WHISKEY_FIT = {
-  glass: { inset: 0.0006, bottom: 0.003, heel: 0.0035, heelScale: 1, floor: 0.0155, top: 0.0795, round: { footR: 0.034, rimR: 0.039, footH: 0.0025, rimH: 0.0825 } },
+  glass: { inset: 0.0006, bottom: 0.003, heel: 0.0035, heelScale: 1, floor: 0.0155, top: 0.0795, round: { footR: 0.0316, rimR: 0.039, footH: 0.0025, rimH: 0.083 } },
   whiskey_bottle: { inset: 0.0012, bottom: 0.002, heel: 0.008, heelScale: 0.9, floor: 0.012, top: 0.176, square: { half: 0.046 * 0.98, power: 3.3 } },
 } as const;
 export interface WhiskeyFit {
@@ -574,14 +610,21 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
         #else
           float wTurn = 0.0;
         #endif
-        vWhiskeyOver = vec4( wOver, ${WHISKEY_FIT_ATTR}.w, wTall, wTurn );`;
+        vWhiskeyOver = vec4( wOver, ${WHISKEY_FIT_ATTR}.w, wTall, wTurn );
+        // How far over the column's middle line this point lies from the eye, in the column's radius: 1 at the far edge.
+        #ifdef USE_INSTANCING
+          mat4 wSet = modelViewMatrix * instanceMatrix;
+        #else
+          mat4 wSet = modelViewMatrix;
+        #endif
+        vWhiskeyFar = ( ( wSet * vec4( 0.0, transformed.y, 0.0, 1.0 ) ).z - ( wSet * vec4( transformed, 1.0 ) ).z ) / max( length( wSet[ 0 ].xyz ) * wWide, 0.00001 );`;
     const turned = `
         if ( ${WHISKEY_FIT_ATTR}.x < 0.0 && abs( normal.y ) < 0.5 && length( position.xz ) > 0.00001 ) {
           // The bottle's rounded square: its side faces the way that shape's own slope turns.
           vec2 wFace = pow( abs( normalize( position.xz ) ), vec2( - ${WHISKEY_FIT_ATTR}.x - 1.0 ) ) * sign( position.xz );
           objectNormal = normalize( vec3( wFace.x, objectNormal.y, wFace.y ) );
         }`;
-    const declared = `#include <common>\nattribute vec4 ${WHISKEY_FIT_ATTR};\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;\nvarying vec4 vWhiskeyOver;`;
+    const declared = `#include <common>\nattribute vec4 ${WHISKEY_FIT_ATTR};\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;\nvarying vec4 vWhiskeyOver;\nvarying float vWhiskeyFar;`;
     const read = shader.vertexShader.includes("#include <begin_vertex>") && shader.vertexShader.includes("#include <beginnormal_vertex>");
     if (!read) throw new Error("table: three.js's vertex program is not as it was read (r185); the whiskey cannot be fitted to its vessel.");
     shader.vertexShader = shader.vertexShader
@@ -589,7 +632,7 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
       .replace("#include <beginnormal_vertex>", `#include <beginnormal_vertex>${turned}`)
       .replace("#include <begin_vertex>", `#include <begin_vertex>${fitted}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;\nvarying vec4 vWhiskeyOver;")
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;\nvarying vec4 vWhiskeyOver;\nvarying float vWhiskeyFar;")
       .replace(
         "#include <normal_fragment_maps>",
         `#include <normal_fragment_maps>
@@ -607,7 +650,10 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
           float wFoot = vWhiskeyOver.y > 0.0 ? 1.0 - smoothstep( vWhiskeyOver.y - 0.003, vWhiskeyOver.y + 0.001, vWhiskeyOver.x ) : smoothstep( -0.2, -0.5, vWhiskeyAt.y );
           vec3 wWall = mix( ${vec3Of(w.side)}, ${vec3Of(w.core)}, wDeep );
           wWall = mix( wWall, ${vec3Of(w.foot)}, wFoot * 0.7 );
-          vec3 wLevel = mix( ${vec3Of(w.top)}, ${vec3Of(w.line)}, smoothstep( 0.84, 0.98, length( vWhiskeyAt.xz ) ) );
+          float wGlow = vWhiskeyOver.y > 0.0 ? ( 1.0 - smoothstep( vWhiskeyOver.y + 0.001, vWhiskeyOver.y + 0.008, vWhiskeyOver.x ) ) * ( 1.0 - wFoot ) : 0.0;
+          wWall = mix( wWall, ${vec3Of(w.glow)}, wGlow * 0.8 );
+          float wFar = smoothstep( -0.7, 0.9, vWhiskeyFar );
+          vec3 wLevel = mix( mix( ${vec3Of(w.top)}, ${vec3Of(w.topFar)}, wFar ), ${vec3Of(w.line)}, smoothstep( 0.84, 0.98, length( vWhiskeyAt.xz ) ) * 0.6 );
           // Three bent streaks of light on the top, turned by the vessel's own turn.
           vec2 wOn = mat2( cos( vWhiskeyOver.w ), sin( vWhiskeyOver.w ), - sin( vWhiskeyOver.w ), cos( vWhiskeyOver.w ) ) * vWhiskeyAt.xz;
           vec2 wA = wOn - vec2( 0.0, 0.9 );
@@ -618,12 +664,12 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
           wStreak += smoothstep( 0.055, 0.0, abs( length( wC ) - 0.45 ) ) * smoothstep( 0.5, 0.25, abs( atan( - wC.y, - wC.x ) + 0.54 ) );
           wLevel *= 1.0 + ${vec3Of(w.streak)} * min( wStreak, 1.0 );
           diffuseColor.rgb *= mix( wWall, wLevel, wTop );
-          diffuseColor.a = mix( mix( ${glsl(w.coverSide)}, ${glsl(w.coverCore)}, wDeep ), 0.92, wTop );
+          diffuseColor.a = mix( mix( ${glsl(w.coverSide)}, ${glsl(w.coverCore)}, wDeep ), mix( 0.92, ${glsl(w.coverFar)}, wFar ), wTop );
         }
         #include <emissivemap_fragment>`,
       );
   };
-  mat.customProgramCacheKey = () => "table/whiskey-v4";
+  mat.customProgramCacheKey = () => "table/whiskey-v6";
   return mat;
 };
 
@@ -674,7 +720,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
     tableGltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
         ensureBounds(obj.geometry);
-        obj.castShadow = castsOnTier(obj.name, tier);
+        obj.castShadow = tableShapeCasts(obj.name, obj.userData, tier);
         obj.receiveShadow = true;
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         for (const m of mats) {
@@ -1319,13 +1365,19 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     // for the three men: the cards of a built man's fan stand in his left hold, fanned in the frame `fanAt` makes of
     // that hold's pose at this tick; at the steps where his cards are not in his hand (`down`) they lie face down
     // in his row. Each man's frame and steps are his scene's (Sal: cards.ts; Vince, Donnie: src/scenes/men/holds.ts).
+    // A man's bones are put in this frame's pose once for his fan and his glass, when his step or a hold of his is
+    // first asked for.
+    const shownOf = new Map<HeldBody, HeldNow>();
+    const nowOf = (man: HeldBody): HeldNow => {
+      let shown = shownOf.get(man);
+      if (!shown) shownOf.set(man, (shown = man.drawAt(world as never, frame.tick).now));
+      return shown;
+    };
     const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, down: (now: () => HeldNow) => boolean, fanAt: (holdL: Pose) => Pose): void => {
       if (!man || !world.men?.[name] || !frame || !Number.isFinite(frame.tick)) return;
       const fan = list.filter((t) => t && t.kind === "card" && t.data?.seat === name && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
       if (fan.length === 0) return;
-      // The man's bones are put in this frame's pose once, when his step or his hold is first asked for.
-      let shown: HeldNow | null = null;
-      const now = (): HeldNow => (shown ??= man.drawAt(world as never, frame.tick).now);
+      const now = (): HeldNow => nowOf(man);
       if (down(now)) {
         fan.forEach((t) => salPropPoses.set(t.id, rowCardPose(name, Number(t.data.slot), false)));
         return;
@@ -1340,13 +1392,20 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       if (held) carryFan(name, held.man as unknown as HeldBody, (now) => held.fanDown(now()), held.fanHold);
     }
     // The men's glasses (B510: one glass at each place, the table's). One reading for the three men: while a man
-    // sips, his glass is carried from its rest by the turn and the move, since the step `grab`, of the hold of the
-    // hand that lifts it; each man's steps and hand are in his built/glass.json (Sal's own; src/scenes/men/holds.ts).
+    // plays a sip between its steps `grab` and `back`, his glass is carried from its rest by the turn and the move,
+    // since the step `grab`, of the hold of the hand that lifts it; each man's steps and hand are in his
+    // built/glass.json (Sal's own; src/scenes/men/holds.ts). What the man plays decides (B708, 3), and he is asked
+    // while the game has him sip and through the action that was started over a sip (`cut` and `cutOf` of his
+    // state): so a man whose sip the game has cut can carry the glass home in his hand, and it is let go at its
+    // place, at the first tick he plays no step between `grab` and `back`. At every other tick he is not posed
+    // for this.
     const carryGlass = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, hand: "L" | "R", rowOf: (now: HeldNow, clipSteps?: number) => GlassRow | null): void => {
       const glass = list.find((t) => t && t.id === `glass.${name}`);
-      if (!man || !glass || !frame || !Number.isFinite(frame.tick) || world.men?.[name]?.action !== "sip") return;
+      const state = world.men?.[name];
+      if (!man || !glass || !state || !frame || !Number.isFinite(frame.tick)) return;
+      if (state.action !== "sip" && !(state.cut === true && state.cutOf?.action === "sip")) return;
       if (glass.where !== "table" || glass.data.on !== "felt" || tiltOf(glass) >= 0.25) return;
-      const now = man.drawAt(world as never, frame.tick).now;
+      const now = nowOf(man);
       const row = rowOf(now, man.clips.get(now.name)?.steps);
       if (!row || now.step <= row.grab || now.step >= row.back) return;
       const holdNow = readHoldLPose(man.body.holds[hand] as THREE.Object3D);
@@ -1414,7 +1473,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const kind = kindOf(t.kind);
       // With the models: the whiskey is fitted to its vessel (WHISKEY_FIT). Without them the plain column of before.
       const fit = glb ? whiskeyFitOf(t.kind) : null;
-      const plainRad = t.kind === "whiskey_bottle" ? kind.size[0] * 0.44 : kind.size[0] * 0.41;
+      // The plain column of a glass that leans: 0.39 of the glass's width (it was 0.41), inside the narrower foot of B598 (2).
+      const plainRad = t.kind === "whiskey_bottle" ? kind.size[0] * 0.44 : kind.size[0] * 0.39;
       const plainLift = glb ? (t.kind === "glass" ? 0.0155 : t.kind === "whiskey_bottle" ? 0.012 : 0) : 0;
       if (override) {
         // A glass a man carries (carryGlass; B651, 3): the inside of the glass cut by a level plane, so the top of

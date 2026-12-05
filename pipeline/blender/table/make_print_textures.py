@@ -16,6 +16,7 @@ Run via:
 from __future__ import annotations
 
 import argparse
+import random
 import math
 from pathlib import Path
 
@@ -633,9 +634,45 @@ def make_whiskey_bottle_texture(out_dir: Path, size: int) -> None:
     img = Image.new("RGBA", (S, S), (218, 224, 220, 28))
     d = ImageDraw.Draw(img)
 
-    # Thick glass base (glTF v in [0.00, 0.12] -> PIL y in [S - 0.12*S, S]): slightly higher alpha (88)
-    y_base = S - int(round(S * 0.12))
-    d.rectangle([0, y_base, S, S], fill=(214, 218, 210, 88))
+    # The thick heel (glTF v in [0.00, 0.045], the lowest 9 mm -> PIL y in [S - 0.045*S, S]): more cover, warm.
+    # It was v to 0.12 (30 mm) in grey: with the bottle's glass no longer tinted brown in draw.ts that band would
+    # lie pale over the whiskey.
+    y_base = S - int(round(S * 0.045))
+    d.rectangle([0, y_base, S, S], fill=(236, 196, 156, 70))
+
+    # THE HEEL AND THE STREAKS (the lead's B598, 2). V1's bottle gathers the lamp in its thick heel as bent orange
+    # streaks with a few white points among them, and carries pale upright streaks where its wall turns (the two
+    # corners beside the label, the shoulder, the neck). The profile's v: 0.04 is 8 mm over the foot, 0.64 is 178 mm.
+    rng = random.Random(2511)
+    for i in range(26):
+        u0 = (i + rng.uniform(0.1, 0.9)) / 26.0
+        v0 = rng.uniform(0.022, 0.085)
+        length = rng.uniform(0.035, 0.11)
+        bend = rng.uniform(-0.012, 0.012)
+        thick = max(2, int(S * rng.uniform(0.005, 0.010)))
+        cover = int(rng.uniform(150, 235))
+        pts = []
+        for k in range(9):
+            t = k / 8.0
+            pts.append(((u0 + length * t) * S, S - (v0 + bend * math.sin(t * math.pi) + 0.0015 * math.sin(t * 9.0 + i)) * S))
+        d.line(pts, fill=(255, 176, 84, cover), width=thick)
+        if u0 + length > 1.0:
+            d.line([(x - S, y) for x, y in pts], fill=(255, 176, 84, cover), width=thick)
+    for i in range(9):
+        u0 = (i + rng.uniform(0.2, 0.8)) / 9.0
+        v0 = rng.uniform(0.024, 0.050)
+        rx, ry = S * rng.uniform(0.006, 0.011), S * rng.uniform(0.003, 0.005)
+        d.ellipse([u0 * S - rx, S - v0 * S - ry, u0 * S + rx, S - v0 * S + ry], fill=(250, 250, 255, 255))
+    for u0, v_lo, v_hi, wide, cover in (
+        (0.612, 0.060, 0.660, 0.0080, 96),
+        (0.888, 0.060, 0.660, 0.0080, 96),
+        (0.362, 0.060, 0.660, 0.0080, 80),
+        (0.138, 0.060, 0.660, 0.0080, 80),
+        (0.700, 0.745, 0.795, 0.0050, 96),
+    ):
+        # Soft at its two sides: three bars, the middle one covering most.
+        for part, share in ((1.0, 0.40), (0.62, 0.70), (0.28, 1.0)):
+            d.rectangle([(u0 - wide * part) * S, S - v_hi * S, (u0 + wide * part) * S, S - v_lo * S], fill=(250, 232, 214, int(cover * share)))
 
     # Neck dark collar band & threaded cap (glTF v in [0.84, 1.00] -> PIL y in [0, 0.16*S]): opaque dark brown-black
     y_cap = int(round(S * 0.16))
