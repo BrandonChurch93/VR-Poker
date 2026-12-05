@@ -128,8 +128,11 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
         man.props.cardFan.getWorldPosition(cardPos);
         expect(cardPos.y).toBeGreaterThan(tblY - 0.02);
 
-        // Whiskey glass lifted in right hand during sip drink (f26), clear of table rail and head
-        man.drawAt(world, 104, { play: { name: "vince.action.sip.1", step: 26 } });
+        // Whiskey glass lifted in right hand during sip drink, clear of table rail and head. The step is 19, the
+        // sip's nearest to his lips. It was 26 until the lead's ruling B614 (6) (Dec 5, 2026): step 26 is on the
+        // way back down, and since that ruling his hand takes and sets the glass at the table's own place for it
+        // (felt height) and no longer 49 mm above it, so at step 26 the glass is 73 mm over the felt, not 100.
+        man.drawAt(world, 76, { play: { name: "vince.action.sip.1", step: 19 } });
         expect(man.props.whiskeyGlass.parent).toBe(man.props.handGlassAnchor);
         const glassPos = new THREE.Vector3();
         const headPos = new THREE.Vector3();

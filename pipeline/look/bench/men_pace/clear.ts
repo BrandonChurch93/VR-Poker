@@ -13,6 +13,9 @@
 //            vertex is THROUGH it; how deep is the way left after the crossing, mm.
 //   gap      for the back frame, the way from the vertex straight back to the first surface, mm; for the
 //            forward frame, the way from the vertex straight down to the first surface, mm.
+//   under    for the forward frame: the vertex lies below the first surface met looking straight down from
+//            1 m above it (the thing's top at that place), by that many mm. A hand in a lap under the table
+//            reads as under; the bone named beside the number says what it is.
 //   inside   for the forward frame: an odd count of surfaces straight below the vertex (it is in a solid).
 //            The table's meshes are open surfaces (the rail, the felt, the body are separate), so this count
 //            is a hint and no more: a hand below the rail's top reads as inside.
@@ -121,7 +124,7 @@ interface Vert { mesh: THREE.Mesh; index: number; bone: string }
 interface Worst { count: number; deepestMm: number; at: string }
 interface Measured {
   frame: { clip: string; step: number; headMm: number };
-  against: Record<string, { verts: number; through: Worst; inside?: Worst; leastGapMm: number | null; leastGapAt: string; restLeastGapMm: number | null; restLeastGapAt: string }>;
+  against: Record<string, { verts: number; through: Worst; inside?: Worst; under?: Worst; leastGapMm: number | null; leastGapAt: string; restLeastGapMm: number | null; restLeastGapAt: string }>;
 }
 
 const measure = async (man: Man, tier: "rough" | "film", every: number, pick: { back?: string; forward?: string }) => {
@@ -215,6 +218,7 @@ const measure = async (man: Man, tier: "rough" | "film", every: number, pick: { 
   const a = new THREE.Vector3();
   const c = new THREE.Vector3();
   const d = new THREE.Vector3();
+  const up1 = new THREE.Vector3();
   const run = (frame: { clip: string; step: number; mm: number }, groups: Record<string, RegExp>, things: THREE.Mesh[], way: THREE.Vector3, parity: boolean): Measured => {
     built.pose(frame.clip, frame.step);
     const posed = new Float32Array(verts.length * 3);
@@ -224,6 +228,7 @@ const measure = async (man: Man, tier: "rough" | "film", every: number, pick: { 
       for (const thing of things) {
         const through: Worst = { count: 0, deepestMm: 0, at: "" };
         const inside: Worst = { count: 0, deepestMm: 0, at: "" };
+        const under: Worst = { count: 0, deepestMm: 0, at: "" };
         let least: number | null = null, leastAt = "", restLeast: number | null = null, restLeastAt = "", n = 0;
         verts.forEach((vt, i) => {
           if (!bones.test(vt.bone)) return;
@@ -250,11 +255,25 @@ const measure = async (man: Man, tier: "rough" | "film", every: number, pick: { 
             inside.count += 1;
             if (hits[0]!.distance * 1000 > inside.deepestMm) { inside.deepestMm = hits[0]!.distance * 1000; inside.at = vt.bone; }
           } else if (!isThrough && hits.length > 0 && (least === null || hits[0]!.distance * 1000 < least)) { least = hits[0]!.distance * 1000; leastAt = vt.bone; }
+          if (parity) {
+            // under: the first surface met looking straight down from 1 m above the vertex is the thing's top
+            // there; a vertex below that top is under it by the difference. This does not use the way from the
+            // rest (a hand that goes up and over the rail has a straight way through it and is still above it).
+            ray.near = 0; ray.far = 1.4;
+            ray.set(up1.set(c.x, c.y + 1, c.z), way);
+            const top = ray.intersectObject(thing, false);
+            if (top.length > 0 && top[0]!.point.y - c.y > 1e-5) {
+              under.count += 1;
+              const deep = (top[0]!.point.y - c.y) * 1000;
+              if (deep > under.deepestMm) { under.deepestMm = deep; under.at = vt.bone; }
+            }
+            ray.near = 0; ray.far = 1.5;
+          }
           ray.set(a, way);
           const atRest = ray.intersectObject(thing, false);
           if (atRest.length > 0 && !(parity && atRest.length % 2 === 1) && (restLeast === null || atRest[0]!.distance * 1000 < restLeast)) { restLeast = atRest[0]!.distance * 1000; restLeastAt = vt.bone; }
         });
-        against[`${group} | ${thing.name}`] = { verts: n, through, ...(parity ? { inside } : {}), leastGapMm: least, leastGapAt: leastAt, restLeastGapMm: restLeast, restLeastGapAt: restLeastAt };
+        against[`${group} | ${thing.name}`] = { verts: n, through, ...(parity ? { inside, under } : {}), leastGapMm: least, leastGapAt: leastAt, restLeastGapMm: restLeast, restLeastGapAt: restLeastAt };
       }
     }
     return { frame: { clip: frame.clip, step: frame.step, headMm: Math.round(frame.mm * 10) / 10 }, against };
@@ -281,7 +300,7 @@ for (const man of MEN) {
   for (const [what, side] of [["farthest back", m.back], ["farthest forward", m.forwardFrame]] as const) {
     console.log(`  ${what}: ${side.frame.clip} step ${side.frame.step}, head ${side.frame.headMm} mm toward the table from the rest`);
     for (const [name, r] of Object.entries(side.against)) {
-      console.log(`    ${name}: ${r.verts} vertices; through ${r.through.count}${r.through.count ? ` (deepest ${r.through.deepestMm.toFixed(1)} mm, ${r.through.at})` : ""}${r.inside ? `; inside ${r.inside.count}${r.inside.count ? ` (${r.inside.deepestMm.toFixed(1)} mm under, ${r.inside.at})` : ""}` : ""}; least gap ${f1(r.leastGapMm)}${r.leastGapAt ? ` (${r.leastGapAt})` : ""}; in the rest ${f1(r.restLeastGapMm)}${r.restLeastGapAt ? ` (${r.restLeastGapAt})` : ""}`);
+      console.log(`    ${name}: ${r.verts} vertices; through ${r.through.count}${r.through.count ? ` (deepest ${r.through.deepestMm.toFixed(1)} mm, ${r.through.at})` : ""}${r.inside ? `; inside ${r.inside.count}${r.inside.count ? ` (${r.inside.deepestMm.toFixed(1)} mm under, ${r.inside.at})` : ""}` : ""}${r.under ? `; under its top ${r.under.count}${r.under.count ? ` (deepest ${r.under.deepestMm.toFixed(1)} mm, ${r.under.at})` : ""}` : ""}; least gap ${f1(r.leastGapMm)}${r.leastGapAt ? ` (${r.leastGapAt})` : ""}; in the rest ${f1(r.restLeastGapMm)}${r.restLeastGapAt ? ` (${r.restLeastGapAt})` : ""}`);
     }
   }
 }
