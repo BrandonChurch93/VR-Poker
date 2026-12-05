@@ -15437,6 +15437,99 @@
     "words": []
    }
   },
+  "C9.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C9.01",
+     "seconds": 3.76,
+     "loop": null,
+     "lufs": -23.6,
+     "peakDb": -5.9,
+     "index": 0,
+     "id": "C9.01",
+     "take": 1,
+     "source": "audio/voice/cuts/C9.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.66
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "Careful",
+      "start": 0.08,
+      "end": 0.442
+     },
+     {
+      "w": "with",
+      "start": 0.503,
+      "end": 0.623
+     },
+     {
+      "w": "that",
+      "start": 0.664,
+      "end": 0.784
+     },
+     {
+      "w": "near",
+      "start": 0.844,
+      "end": 0.985
+     },
+     {
+      "w": "my",
+      "start": 1.025,
+      "end": 1.126
+     },
+     {
+      "w": "hair.",
+      "start": 1.227,
+      "end": 1.468
+     },
+     {
+      "w": "There's",
+      "start": 1.991,
+      "end": 2.192
+     },
+     {
+      "w": "a",
+      "start": 2.252,
+      "end": 2.272
+     },
+     {
+      "w": "lot",
+      "start": 2.393,
+      "end": 2.594
+     },
+     {
+      "w": "of",
+      "start": 2.654,
+      "end": 2.694
+     },
+     {
+      "w": "hairspray",
+      "start": 2.755,
+      "end": 3.217
+     },
+     {
+      "w": "in",
+      "start": 3.277,
+      "end": 3.318
+     },
+     {
+      "w": "here.",
+      "start": 3.398,
+      "end": 3.639
+     }
+    ]
+   }
+  },
   "C10.07": {
    "kind": "line",
    "pieces": [
@@ -74161,6 +74254,148 @@
       },
       "lufs": -24.5,
       "timing": "public/audio/mp3/voice/C8.r01.json"
+     }
+    }
+   },
+   {
+    "id": "C9.01",
+    "piece": "C9.01",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/C9.01.wav",
+    "gainDb": 0,
+    "seconds": 3.76,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.66
+     },
+     "firstWordAfterSound": 0.05,
+     "movedBy": {
+      "start": {
+       "w": "hair.",
+       "by": 0.133,
+       "timing": 1.36,
+       "tool": 1.227
+      },
+      "end": {
+       "w": "a",
+       "by": 0.088,
+       "timing": 2.36,
+       "tool": 2.272
+      }
+     },
+     "words": [
+      {
+       "w": "Careful",
+       "start": 0.08,
+       "end": 0.442
+      },
+      {
+       "w": "with",
+       "start": 0.503,
+       "end": 0.623
+      },
+      {
+       "w": "that",
+       "start": 0.664,
+       "end": 0.784
+      },
+      {
+       "w": "near",
+       "start": 0.844,
+       "end": 0.985
+      },
+      {
+       "w": "my",
+       "start": 1.025,
+       "end": 1.126
+      },
+      {
+       "w": "hair.",
+       "start": 1.227,
+       "end": 1.468
+      },
+      {
+       "w": "There's",
+       "start": 1.991,
+       "end": 2.192
+      },
+      {
+       "w": "a",
+       "start": 2.252,
+       "end": 2.272
+      },
+      {
+       "w": "lot",
+       "start": 2.393,
+       "end": 2.594
+      },
+      {
+       "w": "of",
+       "start": 2.654,
+       "end": 2.694
+      },
+      {
+       "w": "hairspray",
+       "start": 2.755,
+       "end": 3.217
+      },
+      {
+       "w": "in",
+       "start": 3.277,
+       "end": 3.318
+      },
+      {
+       "w": "here.",
+       "start": 3.398,
+       "end": 3.639
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C9.01.ogg",
+      "bytes": 36482,
+      "sha256": "922275714e53fdc7",
+      "seconds": 3.76,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 180480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.760 s on disk against 3.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.9 dB against -6.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -23.6,
+      "timing": "public/audio/opus/voice/C9.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C9.01.mp3",
+      "bytes": 30548,
+      "sha256": "aeac7d9e4a4527c2",
+      "seconds": 3.76,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 180480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.760 s on disk against 3.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -6.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -23.8,
+      "timing": "public/audio/mp3/voice/C9.01.json"
      }
     }
    },

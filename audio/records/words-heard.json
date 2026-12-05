@@ -57483,6 +57483,178 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:29 PM MT",
    "file": "out/work/sound/rest-cuts/C2.01.take1/C2.01.wav"
+  },
+  "5e97b787d1ccbd0f95344a8c2f60888bf86d7b563ebcfe22e35a236524f814a4:small.en": {
+   "text": "Careful with that near my hair. There's a lot of hairspray in here.",
+   "words": [
+    {
+     "w": "Careful",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.918
+    },
+    {
+     "w": "with",
+     "start": 0.5,
+     "end": 0.62,
+     "p": 0.989
+    },
+    {
+     "w": "that",
+     "start": 0.62,
+     "end": 0.78,
+     "p": 0.99
+    },
+    {
+     "w": "near",
+     "start": 0.78,
+     "end": 0.96,
+     "p": 0.986
+    },
+    {
+     "w": "my",
+     "start": 0.96,
+     "end": 1.16,
+     "p": 0.999
+    },
+    {
+     "w": "hair.",
+     "start": 1.16,
+     "end": 1.5,
+     "p": 0.999
+    },
+    {
+     "w": "There's",
+     "start": 1.96,
+     "end": 2.2,
+     "p": 0.974
+    },
+    {
+     "w": "a",
+     "start": 2.2,
+     "end": 2.3,
+     "p": 0.985
+    },
+    {
+     "w": "lot",
+     "start": 2.3,
+     "end": 2.56,
+     "p": 0.974
+    },
+    {
+     "w": "of",
+     "start": 2.56,
+     "end": 2.72,
+     "p": 0.998
+    },
+    {
+     "w": "hairspray",
+     "start": 2.72,
+     "end": 3.22,
+     "p": 0.921
+    },
+    {
+     "w": "in",
+     "start": 3.22,
+     "end": 3.34,
+     "p": 0.995
+    },
+    {
+     "w": "here.",
+     "start": 3.34,
+     "end": 3.58,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:30 PM MT",
+   "file": "audio/voice/source/C9.01.take1.wav"
+  },
+  "6eebcea0723a0233532ba63a59e688808abf572e8627221d9b9e476e0bb3d100:small.en": {
+   "text": "Careful with that near my hair. There's a lot of hairspray in here",
+   "words": [
+    {
+     "w": "Careful",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.908
+    },
+    {
+     "w": "with",
+     "start": 0.5,
+     "end": 0.62,
+     "p": 0.99
+    },
+    {
+     "w": "that",
+     "start": 0.62,
+     "end": 0.78,
+     "p": 0.99
+    },
+    {
+     "w": "near",
+     "start": 0.78,
+     "end": 0.96,
+     "p": 0.986
+    },
+    {
+     "w": "my",
+     "start": 0.96,
+     "end": 1.16,
+     "p": 0.999
+    },
+    {
+     "w": "hair.",
+     "start": 1.16,
+     "end": 1.5,
+     "p": 0.999
+    },
+    {
+     "w": "There's",
+     "start": 1.94,
+     "end": 2.2,
+     "p": 0.974
+    },
+    {
+     "w": "a",
+     "start": 2.2,
+     "end": 2.3,
+     "p": 0.987
+    },
+    {
+     "w": "lot",
+     "start": 2.3,
+     "end": 2.56,
+     "p": 0.977
+    },
+    {
+     "w": "of",
+     "start": 2.56,
+     "end": 2.72,
+     "p": 0.998
+    },
+    {
+     "w": "hairspray",
+     "start": 2.72,
+     "end": 3.22,
+     "p": 0.925
+    },
+    {
+     "w": "in",
+     "start": 3.22,
+     "end": 3.34,
+     "p": 0.995
+    },
+    {
+     "w": "here",
+     "start": 3.34,
+     "end": 3.56,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:30 PM MT",
+   "file": "out/work/sound/rest-cuts/C9.01.take1/C9.01.wav"
   }
  },
  "rows": {
@@ -80548,6 +80720,68 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:29 PM MT"
+  },
+  "C9.01": {
+   "id": "C9.01",
+   "piece": "rest9",
+   "take": "C9.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Careful with that near my hair. There's a lot of hairspray in here.",
+   "cut": {
+    "file": "audio/voice/source/C9.01.take1.wav",
+    "start": 0,
+    "end": 3.76
+   },
+   "sha256": "6eebcea0723a0233",
+   "first": {
+    "model": "small.en",
+    "heard": "Careful with that near my hair. There's a lot of hairspray in here",
+    "pass": true,
+    "want": [
+     "careful",
+     "with",
+     "that",
+     "near",
+     "my",
+     "hair",
+     "theres",
+     "a",
+     "lot",
+     "of",
+     "hairspray",
+     "in",
+     "here"
+    ],
+    "got": [
+     "careful",
+     "with",
+     "that",
+     "near",
+     "my",
+     "hair",
+     "theres",
+     "a",
+     "lot",
+     "of",
+     "hairspray",
+     "in",
+     "here"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:30 PM MT"
   }
  }
 }
