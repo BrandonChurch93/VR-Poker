@@ -2,55 +2,71 @@
  "tier": "film",
  "unwrapping": "MINIMUM_STRETCH",
  "chartsAskedFor": 1,
- "charts": 2,
+ "charts": 1,
  "seamEdges": 0,
- "pointsBeforeSeamsAndRim": 10939,
- "pointsOfTheRim": 363,
- "points": 11295,
- "triangles": 22228,
- "trianglesOfTheRim": 728,
+ "pointsBeforeSeamsAndRim": 10968,
+ "pointsOfTheRim": 518,
+ "points": 11490,
+ "triangles": 22462,
+ "trianglesOfTheRim": 1040,
  "rimInward": 0.003,
  "loopsOfTheCut": [
-  328,
-  30,
-  3,
-  3
+  516,
+  4
  ],
+ "loopsOfTheCutThatDoNotClose": 0,
  "cage": 0.012,
  "raysReach": 0.03,
+ "tangents": "Blender's (MikkTSpace) at the corners, one a point; xyz in the file's frame, w the bitangent's sign as glTF's TANGENT",
+ "cornersTangentsPartFromThePoints_deg_mean_p99": [
+  0.02,
+  0.03
+ ],
+ "pointsWithCornersOfBothSigns": 7,
  "pictureDrawnAt": 4096,
  "pictureKeptAt": 1024,
  "box": [
   [
    -0.24466000497341156,
-   0.19742000102996826,
+   0.21166999638080597,
    -0.28033000230789185
   ],
   [
-   0.24015000462532043,
-   0.8529700040817261,
-   0.24166999757289886
+   0.2399500012397766,
+   0.8529800176620483,
+   0.24211999773979187
   ]
  ],
  "hisFile": {
   "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
   "hair": {
-   "loopsOfTheCut": 2,
-   "pointsInTheLongestLoops": [
-    5889,
-    11
+   "trianglesOfKind2": 2358419,
+   "lightLine": 61.9,
+   "hairsLuminance_50_99": [
+    48.7,
+    54.0
    ],
-   "eulerNumber": -7,
+   "trianglesPulledOffTheEdgeForTheirColour": 7546,
+   "roundsOfPulling": 9,
+   "below": 0.212,
+   "trianglesBelowThePlane": 10649,
+   "underTo": 0.275,
+   "trianglesOfTheUnderTurn": 33004,
+   "trianglesInScrapsDropped": 8169,
+   "loopsOfTheCut": 1,
+   "pointsInTheLongestLoops": [
+    7653
+   ],
+   "eulerNumber": -132,
    "mostHisNormalsPartAtAWeldedPlaceDeg": 0.03,
-   "trianglesOfKindHair": 2358419,
-   "trianglesInTheLargestPiece": 2358419,
-   "points": 1182162,
-   "edgesOnTheCut": 5919,
+   "trianglesInThePiece": 2299051,
+   "points": 1153340,
+   "edgesOnTheCut": 7893,
    "edgesSharedByMoreThanTwo": 0,
    "box": [
     [
      -0.24451999366283417,
-     0.1960500031709671,
+     0.21145999431610107,
      -0.2805199921131134
     ],
     [
@@ -60,66 +76,58 @@
     ]
    ],
    "hisMeanRoughness": 0.638,
-   "hisMeanMetal": 0.0082,
+   "hisMeanMetal": 0.0078,
    "hisMeanColour8bit": [
-    71.9,
-    37.1,
-    41.3
+    72.3,
+    37.2,
+    41.4
    ],
-   "area": 0.88833
+   "area": 0.8611
   }
  },
- "raysInsideTheChartsThatFoundNoHair": 0.00272,
- "raysOutsideTheChartsThatFoundHair": 0.00022,
- "keptTexelsWithHair": 0.7804,
+ "raysInsideTheChartsThatFoundNoHair": 0.00262,
+ "raysOutsideTheChartsThatFoundHair": 0.00021,
+ "keptTexelsWithHair": 0.7815,
  "mostTiltKeptDeg": 70.0,
- "raysThatMetASideTurnedAway": 0.01325,
- "keptTexelsHeldToTheMostTilt": 0.00089,
+ "raysThatMetASideTurnedAway": 0.00804,
+ "keptTexelsHeldToTheMostTilt": 0.00067,
  "dotsInTheNormals": {
   "what": "share of kept texels inside the charts whose normal stands more than 30 degrees off the middle one of its eight neighbours; and the middle such angle",
   "meanOfTheRays": [
-   0.00846,
-   2.3
+   0.0121,
+   2.21
   ],
   "oneRayATexel": [
-   0.02015,
-   2.53
+   0.02635,
+   2.38
   ]
  },
  "normalJpegAgainstPng_degrees_mean_p99": [
-  1.89,
-  6.99
+  1.82,
+  6.9
  ],
  "file": {
   "glb": "donnie_hair.film.glb",
-  "bytes": 1087684,
-  "bytesOfPointsAndTriangles": 494811,
+  "bytes": 1224340,
+  "bytesOfPointsAndTriangles": 686296,
   "picturesInside": true,
-  "colourJpgBytes": 94599,
-  "normalJpgBytes": 496718,
-  "normalPngBytes": 1465044,
+  "colourJpgBytes": 66982,
+  "normalJpgBytes": 469358,
+  "normalPngBytes": 1424402,
   "material": "donnie_clay_hair",
   "roughnessFactor": 0.638,
   "metallicFactor": 0.0,
   "doubleSided": false,
-  "tangents": "none in the file"
+  "tangents": "TANGENT in the file: the ones the normals were drawn in"
  },
  "loopsOfTheCut_points_and_length": [
   [
-   328,
-   3.3168
+   516,
+   4.2775
   ],
   [
-   30,
-   0.2935
-  ],
-  [
-   3,
-   0.0058
-  ],
-  [
-   3,
-   0.0026
+   4,
+   0.0222
   ]
  ]
 }

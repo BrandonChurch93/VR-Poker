@@ -1,0 +1,45 @@
+{
+ "trianglesOfKind2": 2358419,
+ "lightLine": 61.9,
+ "hairsLuminance_50_99": [
+  48.7,
+  54.0
+ ],
+ "trianglesPulledOffTheEdgeForTheirColour": 7546,
+ "roundsOfPulling": 9,
+ "below": 0.212,
+ "trianglesBelowThePlane": 10649,
+ "underTo": 0.275,
+ "trianglesOfTheUnderTurn": 33004,
+ "trianglesInScrapsDropped": 8169,
+ "loopsOfTheCut": 1,
+ "pointsInTheLongestLoops": [
+  7653
+ ],
+ "eulerNumber": -132,
+ "mostHisNormalsPartAtAWeldedPlaceDeg": 0.03,
+ "trianglesInThePiece": 2299051,
+ "points": 1153340,
+ "edgesOnTheCut": 7893,
+ "edgesSharedByMoreThanTwo": 0,
+ "box": [
+  [
+   -0.24451999366283417,
+   0.21145999431610107,
+   -0.2805199921131134
+  ],
+  [
+   0.24036000669002533,
+   0.8528000116348267,
+   0.24195000529289246
+  ]
+ ],
+ "hisMeanRoughness": 0.638,
+ "hisMeanMetal": 0.0078,
+ "hisMeanColour8bit": [
+  72.3,
+  37.2,
+  41.4
+ ],
+ "area": 0.8611
+}

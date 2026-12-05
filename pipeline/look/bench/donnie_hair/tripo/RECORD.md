@@ -120,6 +120,8 @@ MEASURED: sha256 `cafbfc00...89cc`, as in his list. 2,533,952 points (2,499,942 
 
 ## Donnie's hair as a piece of its own (B972 (5)(b) and (c)), run 12:49 to 1:03 PM MT
 
+The numbers and proofs of this run are superseded by the run of 1:25 to 1:29 PM MT under B1002 (last section but one of this file names what changed); the `donnie.hair.*` files in this folder are the later run's.
+
 The two files are outside git, in `/tmp/tripo/out/hair/` (sha256 in `donnie.hair.SHA256SUMS.txt`); they are made again from his file by the five tools below and `donnie.kinds.tri.npz`.
 
 How it is made:
@@ -194,3 +196,34 @@ Budget: the film tier was built at 10,600 triangles so that it stands at his old
 `vince.hair.views.jpg`: rows front, side, back; columns the sheet (copies of F2 and P2), his file's hair cut out, film, rough. The sheet's panel numbers are in `vince.hair.panels.json` and were MEASURED by the hair's builder from the eye marks, not by his head builder. STATED from the picture: the three hair columns show the same outline and the same strands; his file's hair is violet-black where the sheet's is black; in the front view of both tiers a thin line runs round the opening down to the nape (the turned-in rim and the lower edge seen from in front, with no head inside); the rough tier's front view shows one small dark speck inside the opening on the picture's left; light specks stand at the tips of the sideburns in all three.
 
 UNKNOWN: how either tier draws in the game; how it sits on his reduced head.
+
+## Donnie's hair piece again under B1002, run 1:25 to 1:29 PM MT (this takes the place of the 1:03 run above)
+
+`sh tripo_hair_all.sh /tmp/tripo donnie /tmp/tripo/out/hair 21500 3250 0.212 0.275 529.262`. The plane y 0.212 is agreed with his head builder (his own collar plane y 0.1882 drops nothing of the hair; he set his piece to the hair's line, STATED by him at 1:08 PM). The rough tier's own triangles were lowered from 3,450 to 3,250 because the under-turn cut made the cut's edge, and so the rim, twice as long.
+
+MEASURED (`donnie.hair.prep.json`, `.reduce.json`, `.film.json`, `.rough.json`, `.check.json`, `.lower_edge.json`):
+
+| | film | rough |
+|---|---|---|
+| points in the file (after unwrapping and rim) | 11,490 | 2,011 |
+| triangles (of them the rim) | 22,462 (1,040) | 3,770 (508) |
+| charts; seam edges; loops of the cut (points) | 1; 0; 516 and 4 | 1; 0; 254 |
+| share of the square the chart fills (drawn against summed) | 78.1% (0.7810 against 0.7807) | 78.9% (0.7893 against 0.7889) |
+| stretch by area at the 5th, 50th, 95th hundredth | 0.38, 0.72, 2.67 | 0.21, 0.51, 3.81 |
+| points to his nearest point: mean, 99th hundredth, most (mm) | 0.19, 0.46, 1.37 | 0.44, 1.57, 3.66 |
+| folded over by the reducer, before and after the mend | 69, 6 | 76, 22 |
+| GLB bytes (points and triangles alone) | 1,224,340 with TANGENT and the two 1024 pictures (686,296) | 88,164 (86,972) |
+| rays inside the chart that found no hair | 0.26% | 0.82% |
+| rays that met a side of his hair turned away | 0.80% | 0.21% |
+| texels more than 30 degrees off the middle of their eight neighbours: mean of 16 rays against one ray | 1.21% against 2.64% | 3.59% against 8.64% |
+| sha256 | 656cf03909ade5754e3b8e8c1f54a23f3c606025bc88ef5f37f7eeb228917e95 | 2e2c430e4e786fde4e83219e5c6c28195a2fba600070f91cb0ba7c355932c596 |
+
+Prep: 2,358,419 triangles of kind 2; light line 61.9 (hair's luminance 48.7 at the middle, 54.0 at the 99th hundredth); 7,546 triangles pulled off the edge in 9 rounds; 10,649 below the plane; 33,004 of the under-turn; 8,169 in scraps; the piece 2,299,051 triangles, one loop of 7,653 points.
+
+The rough tier's dark upright line inside the opening, cause MEASURED on the 1:03 mesh: one tall thin triangle at the back's middle groove (middle (-0.003, 0.323, -0.256), y 0.261 to 0.370) whose own normal stood against his hair's nearest normal (dot -0.92): the reducer had folded it over, and from in front its wrong side showed. STATED from `donnie.hair.views.jpg`: no upright line stands inside the opening of the rough tier's front view now.
+
+The dark scraps along the collar line. STATED from the picture: in the column of his file's hair cut out they no longer show between the two side locks (two small bits stay at the foot of each lock). In the film and rough columns a thin wavy dark line still runs between the locks at that height. MEASURED (`donnie.hair.lower_edge.json`): behind the head's middle and below y 0.26 the film tier has 315 triangles of the turned-in rim and 228 of the hair whose own normal faces the front; the rough tier's counts are in the same file. So the line in the tiers is the rim, with what the reducer left of the under-turn. It is seen only where no head stands inside; whether the neck and collar hide it on his reduced head is UNKNOWN.
+
+STATED from the pictures, further: the rough tier shows a field of small dots on the crown in its side and back views (the film tier does not); cause not yet named. In `donnie.hair.pictures.jpg` the light streaks outside the chart are fewer than at 1:03; light patches stay at two places on the film's edge, and one small light speck stands inside the rough tier's chart.
+
+UNKNOWN: how either tier draws in the game; whether the one-sided material shows a gap from below the fringe. Both are his head builder's to draw (B1002 (3)).
