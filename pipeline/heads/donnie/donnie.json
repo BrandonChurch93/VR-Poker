@@ -315,9 +315,9 @@
    106
   ],
   "hair": [
-   65,
-   47,
-   43
+   80,
+   54,
+   47
   ],
   "mouth": [
    98,
@@ -370,19 +370,19 @@
    40
   ],
   "brow": [
-   122,
-   84,
-   72
+   118,
+   80,
+   68
   ],
   "mustache": [
-   109,
-   70,
-   64
+   121,
+   75,
+   68
   ],
   "noseTip": [
-   189,
-   104,
-   92
+   186,
+   98,
+   87
   ]
  },
  "paint": [
@@ -1305,11 +1305,22 @@
     ]
    ],
    "colour": {
-    "lightTimes": 1.5,
+    "lightTimes": 1.6,
     "darkTimes": 0.3,
     "gamma": 1.0,
     "jpegQuality": 85,
-    "note": "across the strands the colour runs from darkTimes in the groove to lightTimes on the crown, then is scaled so the middle strand has the piece's own colour; kept in the file as a grey picture the points' colour is multiplied by"
+    "note": "across the strands the colour runs from darkTimes in the groove to lightTimes on the crown, then is scaled so the middle strand has the piece's own colour; kept in the file as a grey picture the points' colour is multiplied by; strandTimes is [darkest, lightest] for the locks and for the strands in them (the first two layers): each gets its own share between the two",
+    "strandTimes": [
+     [
+      0.85,
+      1.2
+     ],
+     [
+      0.9,
+      1.12
+     ]
+    ],
+    "seed": 11
    }
   },
   "relaxAfterLayingRounds": 10,
@@ -1666,14 +1677,15 @@
       -8
      ]
     ],
-    "widthMm": 1.0,
-    "strength": 0.65,
+    "widthMm": 1.8,
+    "strength": 0.4,
     "fadeEndsMm": 6,
     "colour": [
      176,
      118,
      100
-    ]
+    ],
+    "note": "softened in the colour commit (was 1.0 mm at 0.65): F3's crease under the bag is a soft shade, not a drawn line; paint alone, no point moved"
    }
   ],
   "lidLayers": {

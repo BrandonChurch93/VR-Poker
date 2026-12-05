@@ -22,7 +22,7 @@ REST = {
     "browPictureRight": dict(box=(338, 185, 470, 232), kind="dark", under=150),
     "mustache": dict(box=(185, 385, 415, 460), kind="dark", under=150),
     "hairTop": dict(box=(200, 20, 400, 90), kind="dark", under=150),
-    "hairSidePictureRight": dict(box=(470, 120, 560, 330), kind="dark", under=150),
+    "hairSidePictureRight": dict(box=(500, 110, 540, 220), kind="dark", under=110),
     "noseTip": dict(box=(284, 338, 316, 362), kind="all"),
     "noseBridge": dict(box=(290, 262, 310, 300), kind="all"),
     "cheekPictureLeft": dict(box=(140, 330, 190, 380), kind="all"),

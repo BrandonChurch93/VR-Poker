@@ -1309,10 +1309,12 @@ def strand_picture(path, px=512):
     # the strands are not all one width: the count across is squeezed here and spread there, the same for every
     # layer, so fine hairs stay inside their lock
     Uw = U + sum(b_ * np.sin(2 * math.pi * (n_ * U + rng.uniform())) for n_, b_ in sp["uneven"])
+    which = []
     for k, deep, sharp in sp["layers"]:
         own = sp["ownSwing"] * sum(np.sin(2 * math.pi * (j * Vv + rng.integers(1, 4) * U + rng.uniform())) / j for j in (1, 2))
         vary = 1 + 0.3 * np.sin(2 * math.pi * (U * rng.integers(1, 4) + Vv * rng.integers(1, 3) + rng.uniform()))
         h += deep * vary * np.abs(np.cos(math.pi * k * (Uw + wander) + own)) ** sharp
+        which.append((k, np.rint(k * (Uw + wander) + own / math.pi).astype(int) % k))   # which strand of this layer
     mm_px = sp["tileAcrossMm"] / px, sp["tileAlongMm"] / px
     du = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * mm_px[0])
     dv = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / (2 * mm_px[1])
@@ -1331,6 +1333,12 @@ def strand_picture(path, px=512):
     # in the grooves. It repeats with the normal map and lies on the same strands.
     hn = (h - h.min()) / (h.max() - h.min())
     m = sc["darkTimes"] + (sc["lightTimes"] - sc["darkTimes"]) * hn ** sc["gamma"]
+    # and the strands are not all one colour: each lock, and each strand in it, is a little lighter or darker than
+    # its neighbour; the step from one to the next falls in the groove between them. Its own dice, so the normal
+    # map's are left as they were.
+    dice = np.random.default_rng(sc.get("seed", 11))
+    for (k, idx), span in zip(which, sc.get("strandTimes", [])):
+        m = m * dice.uniform(span[0], span[1], k)[idx]
     m = m / np.median(m)                       # the middle strand keeps the piece's own colour
     STRAND_GAIN["times"] = float(m.max())      # what the points carry: the lightest strand's colour
     m = m / m.max()
