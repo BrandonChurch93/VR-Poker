@@ -19894,6 +19894,102 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:05 AM MT",
    "file": "out/work/sound/rest-cuts/A6.04.take1/A6.04.wav"
+  },
+  "bfe533a65194f61480d253524cf0286afef6791abd99e32e6908b2547effab3a:small.en": {
+   "text": "Are these cards sticky? They're seasoned!",
+   "words": [
+    {
+     "w": "Are",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.861
+    },
+    {
+     "w": "these",
+     "start": 0.24,
+     "end": 0.48,
+     "p": 0.994
+    },
+    {
+     "w": "cards",
+     "start": 0.48,
+     "end": 0.84,
+     "p": 0.997
+    },
+    {
+     "w": "sticky?",
+     "start": 0.84,
+     "end": 1.44,
+     "p": 0.964
+    },
+    {
+     "w": "They're",
+     "start": 2.1,
+     "end": 2.58,
+     "p": 0.958
+    },
+    {
+     "w": "seasoned!",
+     "start": 2.58,
+     "end": 2.9,
+     "p": 0.968
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:06 AM MT",
+   "file": "audio/voice/source/rest.D1.m10.take1.wav"
+  },
+  "f63ba1991cf8ab54bd980972dd4360876c361c9bfc8e87f862e34de577c99b92:small.en": {
+   "text": "They're seasoned!",
+   "words": [
+    {
+     "w": "They're",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.82
+    },
+    {
+     "w": "seasoned!",
+     "start": 0.4,
+     "end": 0.86,
+     "p": 0.895
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:06 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m10.take1/D1.100.wav"
+  },
+  "af459c976c50bed4a424bcb51b321e6d3d01777bfef19e4413a8236481a9dca2:small.en": {
+   "text": "Are these cards sticky?",
+   "words": [
+    {
+     "w": "Are",
+     "start": 0,
+     "end": 0.16,
+     "p": 0.846
+    },
+    {
+     "w": "these",
+     "start": 0.16,
+     "end": 0.4,
+     "p": 0.99
+    },
+    {
+     "w": "cards",
+     "start": 0.4,
+     "end": 0.78,
+     "p": 0.997
+    },
+    {
+     "w": "sticky?",
+     "start": 0.78,
+     "end": 1.36,
+     "p": 0.935
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:06 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m10.take1/D1.99.wav"
   }
  },
  "rows": {
@@ -26903,6 +26999,90 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:05 AM MT"
+  },
+  "D1.100": {
+   "id": "D1.100",
+   "piece": "rest.D1.m10",
+   "take": "rest.D1.m10.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "They're seasoned.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m10.take1.wav",
+    "start": 2.06,
+    "end": 3.38
+   },
+   "sha256": "f63ba1991cf8ab54",
+   "first": {
+    "model": "small.en",
+    "heard": "They're seasoned!",
+    "pass": true,
+    "want": [
+     "theyre",
+     "seasoned"
+    ],
+    "got": [
+     "theyre",
+     "seasoned"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:06 AM MT"
+  },
+  "D1.99": {
+   "id": "D1.99",
+   "piece": "rest.D1.m10",
+   "take": "rest.D1.m10.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Are these cards sticky?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m10.take1.wav",
+    "start": 0.07,
+    "end": 1.95
+   },
+   "sha256": "af459c976c50bed4",
+   "first": {
+    "model": "small.en",
+    "heard": "Are these cards sticky?",
+    "pass": true,
+    "want": [
+     "are",
+     "these",
+     "cards",
+     "sticky"
+    ],
+    "got": [
+     "are",
+     "these",
+     "cards",
+     "sticky"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:06 AM MT"
   }
  }
 }
