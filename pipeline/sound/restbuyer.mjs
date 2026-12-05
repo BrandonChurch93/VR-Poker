@@ -4,9 +4,11 @@
 // credential; its ledger row; the take measured outside the wrapper (no call); the cuts that passed shipped into the
 // two sets (no call); the gate's table; a commit; main fetched and merged; a push. Only then the next call.
 //
-//   SOUND_CREDENTIAL=<handle of the saved credential> node pipeline/sound/restbuyer.mjs --calls <n> [--minutes <m>] [--until <job credits>] [--second]
+//   SOUND_CREDENTIAL=<handle of the saved credential> node pipeline/sound/restbuyer.mjs --calls <n> [--minutes <m>] [--until <job credits>] [--mark <job credits>] [--second]
 //
 // --until: the run stops once the job's charged credits reach this number (the lead is written to there).
+// --mark: the run stops BEFORE a unit whose planned credits would carry the job past this number (B997 (3)); the
+//   plan's number is read against the mark before the call. A unit that ends exactly on the mark is bought.
 // --second: the second pass. Only when no unit of the first pass that fits is left: each unit whose one take missed
 //   a check is bought once more, once. A unit that misses twice is set aside and named (B514).
 // The key is never seen here: `pplx credentials run <handle> -- node pipeline/sound/sound.mjs ...` adds it on the way out.
@@ -36,6 +38,9 @@ if (!handle && !dryDir) {
 const maxCalls = Number(flag("calls", 1));
 const until = Date.now() + Number(flag("minutes", 9)) * 60000;
 const untilCredits = flag("until") ? Number(flag("until")) : Infinity;
+// The lead's mail B997 (3), Dec 5, 2026, 12:58 PM MT: "the loop stops BEFORE a unit whose planned charge would carry
+// Job 3 past the mark: read the plan's number against the mark before the call, not the log after it."
+const markCredits = flag("mark") ? Number(flag("mark")) : Infinity;
 const secondPass = flag("second") === true;
 const branch = "agent/pipeline-sound";
 const cap = JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8")).elevenlabs.cap;
@@ -124,6 +129,7 @@ for (;;) {
   if (unit && unit === walk.buy[0] && firstOver && now.units.indexOf(firstOver) < now.units.indexOf(unit)) stop(`the order's next unit ${firstOver.key} is planned at ${firstOver.credits} credits and ${REST9.ceiling - charged} are left of the ceiling of ${REST9.ceiling}: it does not fit, and no smaller unit after it is bought in its place (${REST9.kitRemake.rule})`);
   // B827 (2): "THE LEDGER NEVER OVER 23,000 BY JOB 3".
   if (runningTotal(ledger) + unit.credits > REST9.ledgerMax) stop(`${unit.key} is planned at ${unit.credits} credits and the ledger stands at ${runningTotal(ledger)}: with it the ledger would pass ${REST9.ledgerMax} (the lead's mail B827 (2))`);
+  if (charged + unit.credits > markCredits) stop(`${unit.key} is planned at ${unit.credits} credits and the job has ${charged} charged: with it the job would pass the mark of ${markCredits} given to this run, so the unit is not begun and no call is made (the lead's mail B997 (3))`);
   if (dryDir && !dryPlan.answers?.[unit.key]) stop(`the dry run holds no made-up answer for the order's next unit ${unit.key}`, 19);
   if (!dryDir && git("status", "--short").stdout.trim()) stop("the work tree is not clean before a paid call: the last call's files are committed and pushed first", 11);
 

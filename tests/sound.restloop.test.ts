@@ -137,6 +137,30 @@ describe("the loop of the lines without a voice, end to end, with no call (B524 
     expect(repoState()).toBe(before);
   }, 300000);
 
+  it("the mark read before the call: a unit whose planned charge would carry the job past the mark is not begun (B997 (3))", () => {
+    // The lead's mail B997 (3), Dec 5, 2026, 12:58 PM MT: twice the mark was passed by a unit already begun (8,526
+    // and 9,545). The loop reads the plan's number against the mark before the call, not the log after it.
+    const before = repoState();
+    const { dry, ledgerFile } = prepare("mark");
+    const start = readLedger(ledgerFile) as Row[];
+    const job = rest9Charged(start);
+    const [first] = orderOf(ledgerFile).buy;
+    const short = loop(dry, "--calls", "5", "--mark", String(job + first.credits - 1));
+    expect(short.code).toBe(0);
+    expect(short.out).toContain(`${first.key} is planned at ${first.credits} credits and the job has ${job} charged: with it the job would pass the mark of ${job + first.credits - 1}`);
+    expect(short.out).toContain("Calls made in this run: 0.");
+    expect((readLedger(ledgerFile) as Row[]).length).toBe(start.length);
+    // A unit that ends exactly on the mark is bought; the next one is then stopped before its call.
+    const exact = loop(dry, "--calls", "5", "--mark", String(job + first.credits));
+    expect(exact.code).toBe(0);
+    expect(exact.out).toContain("Calls made in this run: 1.");
+    expect(exact.out).toContain(`would pass the mark of ${job + first.credits}`);
+    const rows = readLedger(ledgerFile) as Row[];
+    expect(rows.length).toBe(start.length + 1);
+    expect(rest9Charged(rows)).toBe(job + first.credits);
+    expect(repoState()).toBe(before);
+  }, 300000);
+
   it("the guard refuses a unit that is not the order's next, on paper and at the call, and writes no row", () => {
     const before = repoState();
     const { dry, ledgerFile } = prepare("order-refused");
