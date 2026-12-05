@@ -683,9 +683,13 @@ def build_core(T):
     part_k[tongue] = "tongue"
     eyeC = np.array([[32 * S, EYE_BACK, 0], [-32 * S, EYE_BACK, 0]])
 
-    def off_eyes(Q, idx, rest=None):
+    LID_DIP = D["eye"]["lidLayers"].get("midTravelMayDipMm", 0.0)
+
+    def off_eyes(Q, idx, rest=None, dip=0.0):
         """skin kept off the eyeballs. With `rest` given (a shape's end place), the end is set far enough out
-        that the straight line from rest to it, which is how a shape travels, never dips into the ball."""
+        that the straight line from rest to it, which is how a shape travels, never dips into the ball. `dip`: how far
+        under the clearance the middle of that line may pass (it stays off the ball): the lids' own shapes, whose
+        rims otherwise end further off the ball than they lie at rest and show a dark line along the lid's edge."""
         for c in eyeC:
             v = Q[idx] - c
             r = np.linalg.norm(v, axis=1)
@@ -703,7 +707,7 @@ def build_core(T):
                 need = np.maximum(need, need - D["lidClearMm"] + (h0 - d0) * (1 - smooth01((h0 - lk["keepToMm"]) / (lk["noneFromMm"] - lk["keepToMm"]))))
                 near = (r < 1.6 * R_EYE) & (r0 < 1.6 * R_EYE)
                 cosh = np.sqrt(np.clip((1 + (v * v0).sum(1) / np.maximum(r * r0, 1e-9)) / 2, 0.25, 1.0))      # cos of half the angle swept
-                want = np.where(near, np.maximum(need, 2 * (need + 0.05) / cosh - r0), need)
+                want = np.where(near, np.maximum(need, 2 * (need + 0.05 - dip) / cosh - r0), need)
                 inside = near & (r < want)
             else:
                 inside = r < want
@@ -1078,19 +1082,35 @@ def build_core(T):
         # brow presses the upper lid down. Each is a share of the opening at rest.
         side = nm[len("eyeBlink"):]
         before_ = {}
+        zc_ = D["lidForms"].get("endsClose") or {}
+        # THE LOWER LID DOES NOT RISE PAST THE LINE BETWEEN THE EYE'S CORNERS. An even rise (the same in every column)
+        # carried the lid past the upper lid's edge wherever the eye at rest is lower than the rise, 5 to 7 mm in
+        # from each corner: the eye lost that length, and there the ends were shut by the blink's move, whose share
+        # went from 0.1 to 1 within 6 mm, so the upper lid's edge fell 6 mm beside a neighbour that fell 0.5 and the
+        # triangles between them turned over (the flaps and dark slits at the laughing eye's outer corner). With
+        # notPastTheCornersLine the shapes a laugh plays together rise, added up, no further than that line.
+        chord = line[ja] + (line[jb] - line[ja]) * (xs - xs[ja]) / max(xs[jb] - xs[ja], 1e-6) if kc else None
+        played_ = sum(v_ * D["lidForms"]["shapes"].get(b_, {}).get("lowerUpShare", 0.0) for b_, v_ in zc_.get("playedAt", {}).items()
+                      if D["lidForms"]["shapes"].get(b_, {}).get("notPastTheCornersLine"))
+
+        def lower_rise(lf):
+            r_ = lf.get("lowerUpShare", 0.0) * (opening.max() if lf.get("even") else opening)
+            if lf.get("notPastTheCornersLine") and kc and played_ > 0:
+                r_ = np.minimum(r_, lf["lowerUpShare"] * np.maximum(chord - zl_rest, 0.0) / played_)
+            return r_
         for base, lf in D["lidForms"]["shapes"].items():
             dd = shapes[base + side]
             got = {}
             before_[base] = dd.copy()
             if lf.get("lowerUpShare"):
                 # even: the same rise in every column (the share of the opening at its tallest), so the lid's line keeps its form
-                rise = lf["lowerUpShare"] * (opening.max() if lf.get("even") else opening)
+                rise = lower_rise(lf)
                 # (never under where it lies at rest: beside the corners, where the lids lie together, the 0.5 mm kept under the upper lid had drawn it down and opened a slit)
                 got["lowerLidRisesUpToMm"] = round(turn(lo, np.maximum(np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest) if kc else np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd)[0], 2)
             if "upperDownShare" in lf:                                    # 0 holds the upper lid's edge where it is at rest
                 got["upperLidComesDownUpToMm"] = round(turn(up, zu_rest - lf["upperDownShare"] * opening, zu_rest, lf.get("upperFadeMm", ld["upperFadeMm"]), 1, dd)[0], 2)
             both = np.concatenate([up, lo])
-            Q = off_eyes(P + dd, both, rest=P)
+            Q = off_eyes(P + dd, both, rest=P, dip=LID_DIP)
             dd[both] = Q[both] - P[both]
             lid_rec[base + side] = got
         # THE LAUGH'S EYE IS A CRESCENT. On F3 the laughing eye is an arch over a nearly level lower lid: the opening
@@ -1109,13 +1129,16 @@ def build_core(T):
             rise_ = np.zeros(len(xs))
             for base, v_ in zc["playedAt"].items():
                 lf = D["lidForms"]["shapes"].get(base, {})
-                rise_ += v_ * lf.get("lowerUpShare", 0.0) * (opening.max() if lf.get("even") else opening)
+                rise_ += v_ * (lower_rise(lf) + lf.get("upperDownShare", 0.0) * opening)
             own = np.maximum(opening - rise_, 0.5)                       # the laugh's own opening, column by column
             xm_ = (xs[ja] + xs[jb]) / 2
             a_ = (xs[jb] - xs[ja]) / 2 - zc["shorterAtEachEndMm"]
             arch = own[int(np.argmin(np.abs(xs - xm_)))] * np.maximum(1 - np.abs((xs - xm_) / a_) ** zc["archExponent"], 0.0)
             wx = 1 - np.clip(arch / own, 0.0, 1.0)
-            wx[:ja] = 1.0; wx[jb + 1:] = 1.0
+            # beyond the corners one sees at rest the lids lie together as they do at rest: all of the blink there (as
+            # it was) made a step of the blink's whole move between the corner's column and the next (a post of lid
+            # standing at the outer corner)
+            wx[:ja] = zc.get("beyondTheCorners", 1.0); wx[jb + 1:] = zc.get("beyondTheCorners", 1.0)
             w_ = np.zeros(len(P))
             w_[both] = col(wx, P[both, 0])
             for base, share in zc["shapes"].items():
@@ -1125,7 +1148,8 @@ def build_core(T):
             lid_rec["endsClose " + side] = dict(lidPointsMoved=int((w_ > 0.02).sum()), shares=zc["shapes"], halfLengthOfTheLaughingEyeMm=round(float(a_), 2),
                                                  ownOpeningInTheMiddleMm=round(float(own[int(np.argmin(np.abs(xs - xm_)))]), 2),
                                                  blinkShareByColumn=[[round(float(x), 1), round(float(w), 2)] for x, w in zip(xs[::2], wx[::2])])
-            lid_jobs.append(dict(side=side, c=c, lo=lo, both=both, w=w_, blink=d, depth=col(zl_rest, P[lo, 0]) - P[lo, 2]))
+            lid_jobs.append(dict(side=side, c=c, lo=lo, both=both, w=w_, blink=d, depth=col(zl_rest, P[lo, 0]) - P[lo, 2],
+                                 rim=lo[np.linalg.norm(P[lo] - c, axis=1) - R_EYE < ld.get("seam", {}).get("liningWithinMm", 1.0)]))
     fitted["lidsSeam"] = lid_rec
     # a fold that lies where the lids leave the skin (the pouch under a laughing eye) is drawn after the lids have moved
     for fo in D["shapeForms"].get("folds", []):
@@ -1134,7 +1158,7 @@ def build_core(T):
             for side in ("Left", "Right"):
                 nm = fo["shape"] + side
                 mv = skin_i[np.linalg.norm(shapes[nm][skin_i], axis=1) > 0]
-                Q = off_eyes(P + shapes[nm], mv, rest=P)
+                Q = off_eyes(P + shapes[nm], mv, rest=P, dip=LID_DIP)
                 shapes[nm][mv] = Q[mv] - P[mv]
     # THE LOWER LID STAYS ON THE BALL IN A LAUGH. The cheek's rise comes forward as well as up and took the lower
     # lid's edge with it: in the open laugh the edge stood 6 to 7 mm in front of the ball (a shelf one looked down
@@ -1163,8 +1187,23 @@ def build_core(T):
             Ql[:, 1:] = c[1:] + (Ql[:, 1:] - c[1:]) * k_
             dd[lo] = Ql - P[lo]
             dd[both] += share * w_[both, None] * d[both]
-            Q = off_eyes(P + dd, both, rest=P)
+            Q = off_eyes(P + dd, both, rest=P, dip=LID_DIP)
             dd[both] = Q[both] - P[both]
+            # THE LOWER LID'S RIM AND ITS INSIDE LIE AS NEAR THE BALL IN A LAUGH AS AT REST. They ended 1.0 mm off the
+            # ball where they lie 0.4 mm off it at rest (the rule for a shape's straight travel, above), while the
+            # skin in front of them kept its distance: a dark line between the lid's edge and the ball under the
+            # iris, and beside the corners, where the lid is thin, the inside stood in front of its own skin. Each
+            # such point keeps, at the shape's end, the distance from the ball's middle it has at rest (and the
+            # clearance over the iris's dome).
+            rim = job["rim"]
+            if len(rim):
+                v = P[rim] + dd[rim] - c
+                r = np.linalg.norm(v, axis=1)
+                Q = P + dd
+                Q[rim] = c + v / r[:, None] * np.minimum(r, np.linalg.norm(P[rim] - c, axis=1))[:, None]
+                Q = off_eyes(Q, rim)
+                got[base + " rimBroughtInByUpToMm"] = round(float((r - np.linalg.norm(Q[rim] - c, axis=1)).max()), 2)
+                dd[rim] = Q[rim] - P[rim]
         lid_rec["lowerLidKeptOnTheBall " + job["side"]] = dict(broughtBackByUpToMm=got)
     # at rest his upper lids lie on the iris (F3): a share of the blink is the rest; a blink at 1 still shuts
     a = ld["restBlink"]
@@ -1175,7 +1214,7 @@ def build_core(T):
                 d *= (1 - a)
             mv = skin_i[np.linalg.norm(d[skin_i], axis=1) > 0]
             if len(mv):
-                Q = off_eyes(P2 + d, mv, rest=P2)
+                Q = off_eyes(P2 + d, mv, rest=P2, dip=0.0 if nm in ("eyeBlinkLeft", "eyeBlinkRight") else LID_DIP)
                 d[mv] = Q[mv] - P2[mv]
         P = P2
     if D.get("lipsMeet"):

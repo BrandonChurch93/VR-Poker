@@ -1745,6 +1745,8 @@
    }
   ],
   "lidLayers": {
+   "midTravelMayDipMm": 0.2,
+   "midTravelNote": "a shape travels in a straight line; the rule set its end far enough off the ball that the line's middle kept the clearance and 0.05 mm more, which left a lid's rim 0.6 mm further off the ball at the end of a laugh than at rest (a dark line along the lower lid's edge). In the lids' own shapes other than the blink the middle may pass this far under the clearance (lidClearMm 0.4: it stays off the ball)",
    "keepToMm": 3.0,
    "noneFromMm": 7.0
   },
@@ -3167,12 +3169,14 @@
    "cheekSquint": {
     "lowerUpShare": 0.26,
     "even": true,
+    "notPastTheCornersLine": true,
     "lowerFadeMm": 18,
     "upperDownShare": 0.0
    },
    "mouthSmile": {
     "lowerUpShare": 0.07,
     "even": true,
+    "notPastTheCornersLine": true,
     "lowerFadeMm": 18
    },
    "eyeSquint": {
@@ -3185,7 +3189,8 @@
   },
   "endsClose": {
    "note": "the laugh's eye is a crescent: column by column the lids' own move in the shapes named gives way to a share of the blink's, the share that leaves open an arch's height: 1 - (distance from the eye's middle / half length) ^ archExponent of the laugh's own opening in the middle, the half length being that of the opening one sees at rest less shorterAtEachEndMm; all of the blink beyond the arch's ends. `shapes` gives each shape's share of the blink at its value 1 and `playedAt` the values the open laugh plays, so that 0.75 x 0.6 + 1 x 0.55 = 1.0 of the blink closes the ends there.",
-   "shorterAtEachEndMm": 1.0,
+   "shorterAtEachEndMm": -3.0,
+   "beyondTheCorners": 0.0,
    "archExponent": 3.0,
    "playedAt": {
     "cheekSquint": 0.75,
