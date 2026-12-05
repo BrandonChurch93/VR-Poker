@@ -1,0 +1,771 @@
+{
+ "id": "G4.06",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.G4.m04",
+ "take": "rest.G4.m04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[slow, stunned] He made a flamethrower. At my table. Out of the kid's hairspray.",
+ "scene": {
+  "file": "audio/voice/source/rest.G4.m04.take1.wav",
+  "start": 4.33,
+  "end": 9.92
+ },
+ "seconds": 5.59,
+ "words": {
+  "start": 0.07,
+  "end": 5.76
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "c": "H",
+   "start": 0.12,
+   "end": 0.2
+  },
+  {
+   "c": "e",
+   "start": 0.2,
+   "end": 0.22
+  },
+  {
+   "c": " ",
+   "start": 0.22,
+   "end": 0.361
+  },
+  {
+   "c": "m",
+   "start": 0.361,
+   "end": 0.481
+  },
+  {
+   "c": "a",
+   "start": 0.481,
+   "end": 0.541
+  },
+  {
+   "c": "d",
+   "start": 0.541,
+   "end": 0.561
+  },
+  {
+   "c": "e",
+   "start": 0.561,
+   "end": 0.601
+  },
+  {
+   "c": " ",
+   "start": 0.601,
+   "end": 0.661
+  },
+  {
+   "c": "a",
+   "start": 0.661,
+   "end": 0.681
+  },
+  {
+   "c": " ",
+   "start": 0.681,
+   "end": 0.882
+  },
+  {
+   "c": "f",
+   "start": 0.882,
+   "end": 0.962
+  },
+  {
+   "c": "l",
+   "start": 0.962,
+   "end": 1.102
+  },
+  {
+   "c": "a",
+   "start": 1.102,
+   "end": 1.182
+  },
+  {
+   "c": "m",
+   "start": 1.182,
+   "end": 1.202
+  },
+  {
+   "c": "e",
+   "start": 1.202,
+   "end": 1.342
+  },
+  {
+   "c": "t",
+   "start": 1.342,
+   "end": 1.382
+  },
+  {
+   "c": "h",
+   "start": 1.382,
+   "end": 1.443
+  },
+  {
+   "c": "r",
+   "start": 1.443,
+   "end": 1.583
+  },
+  {
+   "c": "o",
+   "start": 1.583,
+   "end": 1.623
+  },
+  {
+   "c": "w",
+   "start": 1.623,
+   "end": 1.743
+  },
+  {
+   "c": "e",
+   "start": 1.743,
+   "end": 1.763
+  },
+  {
+   "c": "r",
+   "start": 1.763,
+   "end": 1.803
+  },
+  {
+   "c": ".",
+   "start": 1.803,
+   "end": 1.803
+  },
+  {
+   "c": " ",
+   "start": 1.803,
+   "end": 2.464
+  },
+  {
+   "c": "A",
+   "start": 2.464,
+   "end": 2.484
+  },
+  {
+   "c": "t",
+   "start": 2.484,
+   "end": 2.504
+  },
+  {
+   "c": " ",
+   "start": 2.504,
+   "end": 2.625
+  },
+  {
+   "c": "m",
+   "start": 2.625,
+   "end": 2.725
+  },
+  {
+   "c": "y",
+   "start": 2.725,
+   "end": 2.765
+  },
+  {
+   "c": " ",
+   "start": 2.765,
+   "end": 2.925
+  },
+  {
+   "c": "t",
+   "start": 2.925,
+   "end": 3.086
+  },
+  {
+   "c": "a",
+   "start": 3.086,
+   "end": 3.206
+  },
+  {
+   "c": "b",
+   "start": 3.206,
+   "end": 3.286
+  },
+  {
+   "c": "l",
+   "start": 3.286,
+   "end": 3.326
+  },
+  {
+   "c": "e",
+   "start": 3.326,
+   "end": 3.346
+  },
+  {
+   "c": ".",
+   "start": 3.346,
+   "end": 3.346
+  },
+  {
+   "c": " ",
+   "start": 3.346,
+   "end": 4.047
+  },
+  {
+   "c": "O",
+   "start": 4.047,
+   "end": 4.067
+  },
+  {
+   "c": "u",
+   "start": 4.067,
+   "end": 4.107
+  },
+  {
+   "c": "t",
+   "start": 4.107,
+   "end": 4.127
+  },
+  {
+   "c": " ",
+   "start": 4.127,
+   "end": 4.167
+  },
+  {
+   "c": "o",
+   "start": 4.167,
+   "end": 4.187
+  },
+  {
+   "c": "f",
+   "start": 4.187,
+   "end": 4.208
+  },
+  {
+   "c": " ",
+   "start": 4.208,
+   "end": 4.248
+  },
+  {
+   "c": "t",
+   "start": 4.248,
+   "end": 4.268
+  },
+  {
+   "c": "h",
+   "start": 4.268,
+   "end": 4.288
+  },
+  {
+   "c": "e",
+   "start": 4.288,
+   "end": 4.308
+  },
+  {
+   "c": " ",
+   "start": 4.308,
+   "end": 4.388
+  },
+  {
+   "c": "k",
+   "start": 4.388,
+   "end": 4.468
+  },
+  {
+   "c": "i",
+   "start": 4.468,
+   "end": 4.548
+  },
+  {
+   "c": "d",
+   "start": 4.548,
+   "end": 4.608
+  },
+  {
+   "c": "'",
+   "start": 4.608,
+   "end": 4.628
+  },
+  {
+   "c": "s",
+   "start": 4.628,
+   "end": 4.668
+  },
+  {
+   "c": " ",
+   "start": 4.668,
+   "end": 4.708
+  },
+  {
+   "c": "h",
+   "start": 4.708,
+   "end": 4.809
+  },
+  {
+   "c": "a",
+   "start": 4.809,
+   "end": 4.829
+  },
+  {
+   "c": "i",
+   "start": 4.829,
+   "end": 4.909
+  },
+  {
+   "c": "r",
+   "start": 4.909,
+   "end": 5.029
+  },
+  {
+   "c": "s",
+   "start": 5.029,
+   "end": 5.129
+  },
+  {
+   "c": "p",
+   "start": 5.129,
+   "end": 5.189
+  },
+  {
+   "c": "r",
+   "start": 5.189,
+   "end": 5.309
+  },
+  {
+   "c": "a",
+   "start": 5.309,
+   "end": 5.37
+  },
+  {
+   "c": "y",
+   "start": 5.37,
+   "end": 5.39
+  },
+  {
+   "c": ".",
+   "start": 5.39,
+   "end": 5.39
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He",
+   "start": 0.12,
+   "end": 0.22
+  },
+  {
+   "w": "made",
+   "start": 0.361,
+   "end": 0.601
+  },
+  {
+   "w": "a",
+   "start": 0.661,
+   "end": 0.681
+  },
+  {
+   "w": "flamethrower.",
+   "start": 0.882,
+   "end": 1.803
+  },
+  {
+   "w": "At",
+   "start": 2.464,
+   "end": 2.504
+  },
+  {
+   "w": "my",
+   "start": 2.625,
+   "end": 2.765
+  },
+  {
+   "w": "table.",
+   "start": 2.925,
+   "end": 3.346
+  },
+  {
+   "w": "Out",
+   "start": 4.047,
+   "end": 4.127
+  },
+  {
+   "w": "of",
+   "start": 4.167,
+   "end": 4.208
+  },
+  {
+   "w": "the",
+   "start": 4.248,
+   "end": 4.308
+  },
+  {
+   "w": "kid's",
+   "start": 4.388,
+   "end": 4.668
+  },
+  {
+   "w": "hairspray.",
+   "start": 4.708,
+   "end": 5.39
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "7d25ab7dc6ce954c",
+  "sound": {
+   "from": 0.03,
+   "to": 5.47
+  },
+  "firstWordAfterSound": 0.09,
+  "movedBy": {
+   "start": {
+    "w": "table.",
+    "by": 0.225,
+    "timing": 3.15,
+    "tool": 2.925
+   },
+   "end": {
+    "w": "hairspray.",
+    "by": 0.36,
+    "timing": 5.75,
+    "tool": 5.39
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "hairspray."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.061,
+   "end": 0.07
+  },
+  {
+   "c": "H",
+   "start": 0.07,
+   "end": 0.19
+  },
+  {
+   "c": "e",
+   "start": 0.19,
+   "end": 0.31
+  },
+  {
+   "c": " ",
+   "start": 0.31,
+   "end": 0.39
+  },
+  {
+   "c": "m",
+   "start": 0.39,
+   "end": 0.43
+  },
+  {
+   "c": "a",
+   "start": 0.43,
+   "end": 0.47
+  },
+  {
+   "c": "d",
+   "start": 0.47,
+   "end": 0.51
+  },
+  {
+   "c": "e",
+   "start": 0.51,
+   "end": 0.55
+  },
+  {
+   "c": " ",
+   "start": 0.55,
+   "end": 0.63
+  },
+  {
+   "c": "a",
+   "start": 0.63,
+   "end": 0.79
+  },
+  {
+   "c": " ",
+   "start": 0.79,
+   "end": 0.87
+  },
+  {
+   "c": "f",
+   "start": 0.87,
+   "end": 0.95
+  },
+  {
+   "c": "l",
+   "start": 0.95,
+   "end": 1.03
+  },
+  {
+   "c": "a",
+   "start": 1.03,
+   "end": 1.11
+  },
+  {
+   "c": "m",
+   "start": 1.11,
+   "end": 1.19
+  },
+  {
+   "c": "e",
+   "start": 1.19,
+   "end": 1.27
+  },
+  {
+   "c": "t",
+   "start": 1.27,
+   "end": 1.35
+  },
+  {
+   "c": "h",
+   "start": 1.35,
+   "end": 1.43
+  },
+  {
+   "c": "r",
+   "start": 1.43,
+   "end": 1.51
+  },
+  {
+   "c": "o",
+   "start": 1.51,
+   "end": 1.59
+  },
+  {
+   "c": "w",
+   "start": 1.59,
+   "end": 1.67
+  },
+  {
+   "c": "e",
+   "start": 1.67,
+   "end": 1.75
+  },
+  {
+   "c": "r",
+   "start": 1.75,
+   "end": 1.83
+  },
+  {
+   "c": ".",
+   "start": 1.83,
+   "end": 2.11
+  },
+  {
+   "c": " ",
+   "start": 2.11,
+   "end": 2.39
+  },
+  {
+   "c": "A",
+   "start": 2.39,
+   "end": 2.47
+  },
+  {
+   "c": "t",
+   "start": 2.47,
+   "end": 2.55
+  },
+  {
+   "c": " ",
+   "start": 2.55,
+   "end": 2.63
+  },
+  {
+   "c": "m",
+   "start": 2.63,
+   "end": 2.75
+  },
+  {
+   "c": "y",
+   "start": 2.75,
+   "end": 2.87
+  },
+  {
+   "c": " ",
+   "start": 2.87,
+   "end": 3.15
+  },
+  {
+   "c": "t",
+   "start": 3.15,
+   "end": 3.206
+  },
+  {
+   "c": "a",
+   "start": 3.206,
+   "end": 3.262
+  },
+  {
+   "c": "b",
+   "start": 3.262,
+   "end": 3.318
+  },
+  {
+   "c": "l",
+   "start": 3.318,
+   "end": 3.374
+  },
+  {
+   "c": "e",
+   "start": 3.374,
+   "end": 3.43
+  },
+  {
+   "c": ".",
+   "start": 3.43,
+   "end": 3.71
+  },
+  {
+   "c": " ",
+   "start": 3.71,
+   "end": 3.99
+  },
+  {
+   "c": "O",
+   "start": 3.99,
+   "end": 4.017
+  },
+  {
+   "c": "u",
+   "start": 4.017,
+   "end": 4.043
+  },
+  {
+   "c": "t",
+   "start": 4.043,
+   "end": 4.07
+  },
+  {
+   "c": " ",
+   "start": 4.07,
+   "end": 4.15
+  },
+  {
+   "c": "o",
+   "start": 4.15,
+   "end": 4.17
+  },
+  {
+   "c": "f",
+   "start": 4.17,
+   "end": 4.19
+  },
+  {
+   "c": " ",
+   "start": 4.19,
+   "end": 4.23
+  },
+  {
+   "c": "t",
+   "start": 4.23,
+   "end": 4.257
+  },
+  {
+   "c": "h",
+   "start": 4.257,
+   "end": 4.283
+  },
+  {
+   "c": "e",
+   "start": 4.283,
+   "end": 4.31
+  },
+  {
+   "c": " ",
+   "start": 4.31,
+   "end": 4.39
+  },
+  {
+   "c": "k",
+   "start": 4.39,
+   "end": 4.443
+  },
+  {
+   "c": "i",
+   "start": 4.443,
+   "end": 4.497
+  },
+  {
+   "c": "d",
+   "start": 4.497,
+   "end": 4.55
+  },
+  {
+   "c": "'",
+   "start": 4.55,
+   "end": 4.63
+  },
+  {
+   "c": "s",
+   "start": 4.63,
+   "end": 4.71
+  },
+  {
+   "c": " ",
+   "start": 4.71,
+   "end": 4.75
+  },
+  {
+   "c": "h",
+   "start": 4.75,
+   "end": 4.79
+  },
+  {
+   "c": "a",
+   "start": 4.79,
+   "end": 4.87
+  },
+  {
+   "c": "i",
+   "start": 4.87,
+   "end": 4.95
+  },
+  {
+   "c": "r",
+   "start": 4.95,
+   "end": 5.03
+  },
+  {
+   "c": "s",
+   "start": 5.03,
+   "end": 5.11
+  },
+  {
+   "c": "p",
+   "start": 5.11,
+   "end": 5.27
+  },
+  {
+   "c": "r",
+   "start": 5.27,
+   "end": 5.43
+  },
+  {
+   "c": "a",
+   "start": 5.43,
+   "end": 5.59
+  },
+  {
+   "c": "y",
+   "start": 5.59,
+   "end": 5.75
+  },
+  {
+   "c": ".",
+   "start": 5.75,
+   "end": 5.76
+  }
+ ]
+}

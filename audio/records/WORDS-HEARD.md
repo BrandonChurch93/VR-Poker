@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 531 cut files heard; 501 pass (28 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
+Counts: 534 cut files heard; 504 pass (28 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -70,7 +70,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (501)
+## Passed (504)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -319,6 +319,9 @@ None.
 | `G3.23` | rest.G3.m18 | There's a good part? | There's a good part? | not needed | passed |
 | `G4.01` | rest.G4.m01 | Is that my hairspray? | Is that my hairspray? | not needed | passed |
 | `G4.02` | rest.G4.m01 | Not anymore. | Not anymore. | not needed | passed |
+| `G4.05` | rest.G4.m04 | Whoa, whoa! That's super dangerous! What are you doing, man? | Whoa, whoa! That's super dangerous! What are you doing, man? | not needed | passed |
+| `G4.06` | rest.G4.m04 | He made a flamethrower. At my table. Out of the kid's hairspray. | He made a flamethrower at my table out of the kid's hairspray. | not needed | passed |
+| `G4.07` | rest.G4.m04 | It's a good one. | It's a good one. | not needed | passed |
 | `G4.12` | rest.G4.m08 | That is a road flare! You see a road in here? | That is a road flare! You see a road in here? | not needed | passed |
 | `G4.13` | rest.G4.m08 | Everybody looks so cool right now. | Everybody looks so cool right now. | not needed | passed |
 | `G4.14` | rest.G4.m08 | I can't see my cards. | I can't see my cards. | not needed | passed |

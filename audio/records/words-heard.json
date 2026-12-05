@@ -64767,6 +64767,350 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:17 PM MT",
    "file": "out/work/sound/rest-cuts/G4.08.take1/G4.08.wav"
+  },
+  "34f761304921e99f39e467636d2cbc68b0b0f374dd8841b7bea5dfa7fa7304ef:small.en": {
+   "text": "Whoa, whoa! That's super dangerous! What are you doing, man? He made a flamethrower at my table out of the kid's hairspray. It's a good one.",
+   "words": [
+    {
+     "w": "Whoa,",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.692
+    },
+    {
+     "w": "whoa!",
+     "start": 0.56,
+     "end": 0.98,
+     "p": 0.916
+    },
+    {
+     "w": "That's",
+     "start": 1.16,
+     "end": 1.6,
+     "p": 0.991
+    },
+    {
+     "w": "super",
+     "start": 1.6,
+     "end": 1.84,
+     "p": 0.988
+    },
+    {
+     "w": "dangerous!",
+     "start": 1.84,
+     "end": 2.32,
+     "p": 0.995
+    },
+    {
+     "w": "What",
+     "start": 2.82,
+     "end": 2.88,
+     "p": 0.992
+    },
+    {
+     "w": "are",
+     "start": 2.88,
+     "end": 2.98,
+     "p": 0.933
+    },
+    {
+     "w": "you",
+     "start": 2.98,
+     "end": 3.06,
+     "p": 0.995
+    },
+    {
+     "w": "doing,",
+     "start": 3.06,
+     "end": 3.52,
+     "p": 0.999
+    },
+    {
+     "w": "man?",
+     "start": 3.62,
+     "end": 3.84,
+     "p": 0.995
+    },
+    {
+     "w": "He",
+     "start": 4.3,
+     "end": 4.58,
+     "p": 0.926
+    },
+    {
+     "w": "made",
+     "start": 4.58,
+     "end": 4.88,
+     "p": 0.999
+    },
+    {
+     "w": "a",
+     "start": 4.88,
+     "end": 5.1,
+     "p": 0.999
+    },
+    {
+     "w": "flamethrower",
+     "start": 5.1,
+     "end": 6.02,
+     "p": 0.95
+    },
+    {
+     "w": "at",
+     "start": 6.02,
+     "end": 6.84,
+     "p": 0.363
+    },
+    {
+     "w": "my",
+     "start": 6.84,
+     "end": 7.12,
+     "p": 0.977
+    },
+    {
+     "w": "table",
+     "start": 7.12,
+     "end": 7.68,
+     "p": 0.999
+    },
+    {
+     "w": "out",
+     "start": 7.68,
+     "end": 8.44,
+     "p": 0.529
+    },
+    {
+     "w": "of",
+     "start": 8.44,
+     "end": 8.54,
+     "p": 0.937
+    },
+    {
+     "w": "the",
+     "start": 8.54,
+     "end": 8.68,
+     "p": 0.986
+    },
+    {
+     "w": "kid's",
+     "start": 8.68,
+     "end": 9.04,
+     "p": 0.704
+    },
+    {
+     "w": "hairspray.",
+     "start": 9.04,
+     "end": 9.8,
+     "p": 0.911
+    },
+    {
+     "w": "It's",
+     "start": 10.16,
+     "end": 10.44,
+     "p": 0.981
+    },
+    {
+     "w": "a",
+     "start": 10.44,
+     "end": 10.56,
+     "p": 0.998
+    },
+    {
+     "w": "good",
+     "start": 10.56,
+     "end": 10.78,
+     "p": 0.999
+    },
+    {
+     "w": "one.",
+     "start": 10.78,
+     "end": 11.04,
+     "p": 1
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:19 PM MT",
+   "file": "audio/voice/source/rest.G4.m04.take1.wav"
+  },
+  "b212f6eb30e113824941bf42f15efe2d74b1fe9d598689f5aa1cb49e93c255a0:small.en": {
+   "text": "Whoa, whoa! That's super dangerous! What are you doing, man?",
+   "words": [
+    {
+     "w": "Whoa,",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.68
+    },
+    {
+     "w": "whoa!",
+     "start": 0.56,
+     "end": 1,
+     "p": 0.893
+    },
+    {
+     "w": "That's",
+     "start": 1.16,
+     "end": 1.6,
+     "p": 0.991
+    },
+    {
+     "w": "super",
+     "start": 1.6,
+     "end": 1.82,
+     "p": 0.984
+    },
+    {
+     "w": "dangerous!",
+     "start": 1.82,
+     "end": 2.32,
+     "p": 0.995
+    },
+    {
+     "w": "What",
+     "start": 2.82,
+     "end": 2.88,
+     "p": 0.991
+    },
+    {
+     "w": "are",
+     "start": 2.88,
+     "end": 2.98,
+     "p": 0.929
+    },
+    {
+     "w": "you",
+     "start": 2.98,
+     "end": 3.06,
+     "p": 0.994
+    },
+    {
+     "w": "doing,",
+     "start": 3.06,
+     "end": 3.52,
+     "p": 0.999
+    },
+    {
+     "w": "man?",
+     "start": 3.62,
+     "end": 3.82,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:19 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m04.take1/G4.05.wav"
+  },
+  "7d25ab7dc6ce954cb8d21dcd908dc452adf27e37315845756dbe7d2a914f103d:small.en": {
+   "text": "He made a flamethrower at my table out of the kid's hairspray.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.833
+    },
+    {
+     "w": "made",
+     "start": 0.26,
+     "end": 0.56,
+     "p": 0.996
+    },
+    {
+     "w": "a",
+     "start": 0.56,
+     "end": 0.76,
+     "p": 0.998
+    },
+    {
+     "w": "flamethrower",
+     "start": 0.76,
+     "end": 1.72,
+     "p": 0.931
+    },
+    {
+     "w": "at",
+     "start": 1.72,
+     "end": 2.52,
+     "p": 0.694
+    },
+    {
+     "w": "my",
+     "start": 2.52,
+     "end": 2.8,
+     "p": 0.984
+    },
+    {
+     "w": "table",
+     "start": 2.8,
+     "end": 3.36,
+     "p": 0.998
+    },
+    {
+     "w": "out",
+     "start": 3.36,
+     "end": 4.12,
+     "p": 0.7
+    },
+    {
+     "w": "of",
+     "start": 4.12,
+     "end": 4.22,
+     "p": 0.968
+    },
+    {
+     "w": "the",
+     "start": 4.22,
+     "end": 4.32,
+     "p": 0.989
+    },
+    {
+     "w": "kid's",
+     "start": 4.32,
+     "end": 4.72,
+     "p": 0.711
+    },
+    {
+     "w": "hairspray.",
+     "start": 4.72,
+     "end": 5.44,
+     "p": 0.881
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:19 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m04.take1/G4.06.wav"
+  },
+  "d4c0af58623ffdf99a13ee8c95e355879e93c9c46891835a378f2362f852fa98:small.en": {
+   "text": "It's a good one.",
+   "words": [
+    {
+     "w": "It's",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.922
+    },
+    {
+     "w": "a",
+     "start": 0.3,
+     "end": 0.4,
+     "p": 0.992
+    },
+    {
+     "w": "good",
+     "start": 0.4,
+     "end": 0.64,
+     "p": 0.992
+    },
+    {
+     "w": "one.",
+     "start": 0.64,
+     "end": 0.9,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:19 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m04.take1/G4.07.wav"
   }
  },
  "rows": {
@@ -91377,6 +91721,166 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:17 PM MT"
+  },
+  "G4.05": {
+   "id": "G4.05",
+   "piece": "rest.G4.m04",
+   "take": "rest.G4.m04.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Whoa, whoa! That's super dangerous! What are you doing, man?",
+   "cut": {
+    "file": "audio/voice/source/rest.G4.m04.take1.wav",
+    "start": 0,
+    "end": 4.11
+   },
+   "sha256": "b212f6eb30e11382",
+   "first": {
+    "model": "small.en",
+    "heard": "Whoa, whoa! That's super dangerous! What are you doing, man?",
+    "pass": true,
+    "want": [
+     "whoa",
+     "whoa",
+     "thats",
+     "super",
+     "dangerous",
+     "what",
+     "are",
+     "you",
+     "doing",
+     "man"
+    ],
+    "got": [
+     "whoa",
+     "whoa",
+     "thats",
+     "super",
+     "dangerous",
+     "what",
+     "are",
+     "you",
+     "doing",
+     "man"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:19 PM MT"
+  },
+  "G4.06": {
+   "id": "G4.06",
+   "piece": "rest.G4.m04",
+   "take": "rest.G4.m04.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "He made a flamethrower. At my table. Out of the kid's hairspray.",
+   "cut": {
+    "file": "audio/voice/source/rest.G4.m04.take1.wav",
+    "start": 4.33,
+    "end": 9.92
+   },
+   "sha256": "7d25ab7dc6ce954c",
+   "first": {
+    "model": "small.en",
+    "heard": "He made a flamethrower at my table out of the kid's hairspray.",
+    "pass": true,
+    "want": [
+     "he",
+     "made",
+     "a",
+     "flamethrower",
+     "at",
+     "my",
+     "table",
+     "out",
+     "of",
+     "the",
+     "kids",
+     "hairspray"
+    ],
+    "got": [
+     "he",
+     "made",
+     "a",
+     "flamethrower",
+     "at",
+     "my",
+     "table",
+     "out",
+     "of",
+     "the",
+     "kids",
+     "hairspray"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:19 PM MT"
+  },
+  "G4.07": {
+   "id": "G4.07",
+   "piece": "rest.G4.m04",
+   "take": "rest.G4.m04.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "It's a good one.",
+   "cut": {
+    "file": "audio/voice/source/rest.G4.m04.take1.wav",
+    "start": 10.14,
+    "end": 11.28
+   },
+   "sha256": "d4c0af58623ffdf9",
+   "first": {
+    "model": "small.en",
+    "heard": "It's a good one.",
+    "pass": true,
+    "want": [
+     "its",
+     "a",
+     "good",
+     "one"
+    ],
+    "got": [
+     "its",
+     "a",
+     "good",
+     "one"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:19 PM MT"
   }
  }
 }
