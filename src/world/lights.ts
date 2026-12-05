@@ -450,10 +450,8 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
           headFeltTaggedCount++;
           const gradeScale =
             MEN_GRADE_TRIAL && mat.name === "clay_head"
-              ? "vec3(0.95, 1.01, 1.30)"
-              : MEN_GRADE_TRIAL && mat.name === "donnie_clay_face"
-                ? "vec3(0.95, 1.01, 1.33)"
-                : null;
+              ? "vec3(0.965, 1.008, 1.205)"
+              : null;
           const salRimOn = SAL_RIM_TRIAL && mat.name === "clay_head.004";
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
@@ -476,7 +474,7 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
               ? `\n  if (dot(uHeadFeltLamp, vec3(1.0)) > 0.0001) {\n    reflectedLight.directDiffuse *= ${gradeScale};\n    reflectedLight.indirectDiffuse *= ${gradeScale};\n  }`
               : "";
             const rimSnippet = salRimOn
-              ? `\n  {\n    float srDir = smoothstep(0.18, 0.80, dot(hfN, normalize(vec3(0.90, 0.18, -0.40))));\n    float srFres = pow(1.0 - clamp(abs(normal.z), 0.0, 1.0), 1.85);\n    float srUp = smoothstep(-0.35, 0.25, vHeadFeltObjNormalY);\n    float srSide = smoothstep(0.045, 0.095, abs(vHeadFeltObjPosX));\n    reflectedLight.indirectDiffuse += (0.28 + 0.72 * diffuseColor.rgb) * uSalRimColor * (srDir * srFres * srUp * srSide * 1.35);\n  }`
+              ? `\n  {\n    float srDir = smoothstep(0.45, 0.90, dot(hfN, normalize(vec3(0.95, 0.04, -0.30))));\n    float srFres = pow(1.0 - clamp(abs(normal.z), 0.0, 1.0), 3.6);\n    float srUp = smoothstep(-0.45, 0.10, vHeadFeltObjNormalY);\n    float srSide = smoothstep(0.065, 0.095, abs(vHeadFeltObjPosX));\n    reflectedLight.indirectDiffuse += uSalRimColor * (srDir * srFres * srUp * srSide * 1.65);\n  }`
               : "";
             shader.fragmentShader = shader.fragmentShader
               .replace(
@@ -504,7 +502,7 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
     }
     if (frame.tier === "rough" && now.neon > 0) {
       const ns = Math.min(1, now.neon);
-      uSalRimColor.value.set(1.0 * ns, 0.16 * ns, 0.66 * ns);
+      uSalRimColor.value.set(0.24 * ns, 0.05 * ns, 1.0 * ns);
     } else {
       uSalRimColor.value.set(0, 0, 0);
     }
