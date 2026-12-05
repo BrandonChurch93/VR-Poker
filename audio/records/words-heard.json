@@ -60677,6 +60677,102 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:42 PM MT",
    "file": "out/work/sound/rest-cuts/A3.13.take1/A3.13.wav"
+  },
+  "e65058ab530c9cba59332b58f74172605505d4b05c302c969eb29bddfbb9f819:small.en": {
+   "text": "He's puffing. I AM NOT PUFFING!",
+   "words": [
+    {
+     "w": "He's",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.898
+    },
+    {
+     "w": "puffing.",
+     "start": 0.44,
+     "end": 1.06,
+     "p": 0.967
+    },
+    {
+     "w": "I",
+     "start": 1.46,
+     "end": 1.64,
+     "p": 0.948
+    },
+    {
+     "w": "AM",
+     "start": 1.64,
+     "end": 1.84,
+     "p": 0.401
+    },
+    {
+     "w": "NOT",
+     "start": 1.84,
+     "end": 2.24,
+     "p": 0.995
+    },
+    {
+     "w": "PUFFING!",
+     "start": 2.24,
+     "end": 2.92,
+     "p": 0.849
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:44 PM MT",
+   "file": "audio/voice/source/rest.E8.m03.take1.wav"
+  },
+  "2507323f75ecd5e75ea480ee27bcf6dde83955cc4bbeeee1520494b37e58ed9f:small.en": {
+   "text": "He's puffing.",
+   "words": [
+    {
+     "w": "He's",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.898
+    },
+    {
+     "w": "puffing.",
+     "start": 0.28,
+     "end": 0.82,
+     "p": 0.959
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:44 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.E8.m03.take1/E8.05.wav"
+  },
+  "da6369c3c185d432156aba777a72a2c53d856975230e6d0168f9db5eaf246814:small.en": {
+   "text": "I AM NOT PUFFING!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.895
+    },
+    {
+     "w": "AM",
+     "start": 0.26,
+     "end": 0.44,
+     "p": 0.606
+    },
+    {
+     "w": "NOT",
+     "start": 0.44,
+     "end": 0.82,
+     "p": 0.993
+    },
+    {
+     "w": "PUFFING!",
+     "start": 0.82,
+     "end": 1.5,
+     "p": 0.901
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:44 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.E8.m03.take1/E8.06.wav"
   }
  },
  "rows": {
@@ -85454,6 +85550,90 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:42 PM MT"
+  },
+  "E8.05": {
+   "id": "E8.05",
+   "piece": "rest.E8.m03",
+   "take": "rest.E8.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "He's puffing.",
+   "cut": {
+    "file": "audio/voice/source/rest.E8.m03.take1.wav",
+    "start": 0.15,
+    "end": 1.31
+   },
+   "sha256": "2507323f75ecd5e7",
+   "first": {
+    "model": "small.en",
+    "heard": "He's puffing.",
+    "pass": true,
+    "want": [
+     "hes",
+     "puffing"
+    ],
+    "got": [
+     "hes",
+     "puffing"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:44 PM MT"
+  },
+  "E8.06": {
+   "id": "E8.06",
+   "piece": "rest.E8.m03",
+   "take": "rest.E8.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I am not puffing!",
+   "cut": {
+    "file": "audio/voice/source/rest.E8.m03.take1.wav",
+    "start": 1.4,
+    "end": 3.17
+   },
+   "sha256": "da6369c3c185d432",
+   "first": {
+    "model": "small.en",
+    "heard": "I AM NOT PUFFING!",
+    "pass": true,
+    "want": [
+     "i",
+     "am",
+     "not",
+     "puffing"
+    ],
+    "got": [
+     "i",
+     "am",
+     "not",
+     "puffing"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:44 PM MT"
   }
  }
 }

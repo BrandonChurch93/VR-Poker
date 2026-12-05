@@ -28208,6 +28208,92 @@
     ]
    }
   },
+  "E8.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E8.05",
+     "seconds": 1.16,
+     "loop": null,
+     "lufs": -21.6,
+     "peakDb": -3.5,
+     "index": 0,
+     "id": "E8.05",
+     "take": 1,
+     "source": "audio/voice/cuts/E8.05.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.04
+    },
+    "firstWordAfterSound": 0.011,
+    "words": [
+     {
+      "w": "He's",
+      "start": 0.041,
+      "end": 0.224
+     },
+     {
+      "w": "puffing.",
+      "start": 0.366,
+      "end": 0.895
+     }
+    ]
+   }
+  },
+  "E8.06": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E8.06",
+     "seconds": 1.77,
+     "loop": null,
+     "lufs": -17.6,
+     "peakDb": -2.5,
+     "index": 0,
+     "id": "E8.06",
+     "take": 1,
+     "source": "audio/voice/cuts/E8.06.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.65
+    },
+    "firstWordAfterSound": 0.151,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.181,
+      "end": 0.201
+     },
+     {
+      "w": "am",
+      "start": 0.362,
+      "end": 0.402
+     },
+     {
+      "w": "not",
+      "start": 0.603,
+      "end": 0.805
+     },
+     {
+      "w": "puffing!",
+      "start": 1.026,
+      "end": 1.649
+     }
+    ]
+   }
+  },
   "E9.01": {
    "kind": "line",
    "pieces": [
@@ -33251,6 +33337,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.194 s, the file sounds from 0.03 s, 0.164 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "E8.06",
+   "id": "E8.06",
+   "piece": "rest.E8.m03",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -99947,6 +100042,193 @@
       "timing": "public/audio/mp3/voice/E8.02.json"
      }
     }
+   },
+   {
+    "id": "E8.05",
+    "piece": "rest.E8.m03",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/E8.05.wav",
+    "gainDb": 0,
+    "seconds": 1.16,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.04
+     },
+     "firstWordAfterSound": 0.011,
+     "movedBy": {
+      "start": {
+       "w": "He's",
+       "by": 0.031,
+       "timing": 0.01,
+       "tool": 0.041
+      },
+      "end": {
+       "w": "He's",
+       "by": 0.106,
+       "timing": 0.33,
+       "tool": 0.224
+      }
+     },
+     "words": [
+      {
+       "w": "He's",
+       "start": 0.041,
+       "end": 0.224
+      },
+      {
+       "w": "puffing.",
+       "start": 0.366,
+       "end": 0.895
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E8.05.ogg",
+      "bytes": 10541,
+      "sha256": "0b766daec5d7cf85",
+      "seconds": 1.16,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 55680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.160 s on disk against 1.160 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -21.6,
+      "timing": "public/audio/opus/voice/E8.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E8.05.mp3",
+      "bytes": 9812,
+      "sha256": "ccb7ac75bd7d59c7",
+      "seconds": 1.16,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 55680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.160 s on disk against 1.160 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -21.8,
+      "timing": "public/audio/mp3/voice/E8.05.json"
+     }
+    }
+   },
+   {
+    "id": "E8.06",
+    "piece": "rest.E8.m03",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/E8.06.wav",
+    "gainDb": 0,
+    "seconds": 1.77,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.65
+     },
+     "firstWordAfterSound": 0.151,
+     "movedBy": {
+      "start": {
+       "w": "am",
+       "by": 0.402,
+       "timing": -0.04,
+       "tool": 0.362
+      },
+      "end": {
+       "w": "puffing!",
+       "by": 0.409,
+       "timing": 1.24,
+       "tool": 1.649
+      }
+     },
+     "words": [
+      {
+       "w": "I",
+       "start": 0.181,
+       "end": 0.201
+      },
+      {
+       "w": "am",
+       "start": 0.362,
+       "end": 0.402
+      },
+      {
+       "w": "not",
+       "start": 0.603,
+       "end": 0.805
+      },
+      {
+       "w": "puffing!",
+       "start": 1.026,
+       "end": 1.649
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E8.06.ogg",
+      "bytes": 16037,
+      "sha256": "5bf09b99b06f3f9c",
+      "seconds": 1.77,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 84960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.770 s on disk against 1.770 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.6,
+      "timing": "public/audio/opus/voice/E8.06.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E8.06.mp3",
+      "bytes": 14612,
+      "sha256": "ed0bdd0e7b62f73b",
+      "seconds": 1.77,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 84960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.770 s on disk against 1.770 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -17.9,
+      "timing": "public/audio/mp3/voice/E8.06.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "E9.01",
