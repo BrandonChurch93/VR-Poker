@@ -25,7 +25,7 @@ SOFT = ("skin", "mouth_interior")
 FILM = {"teeth_upper": 1250, "teeth_lower": 1250, "gums": 900, "tongue": 420}     # the film head's hidden parts are thinned; skin, hair and brows keep every point
 HAIR_ROUGH = 0.46
 BROW_ROUGH = 0.5        # the brow is the hair's clay, worked as smooth: its strands catch the light as F2's do
-ROUGH = {"budget": 6600, "browRimSinkMm": 0.8, "normalsFromFilm": True, "normalsKeepOwnUnder": 0.0, "parts": {"hair": 1200, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 240, "tongue": 120, "mouth_interior": 220}}
+ROUGH = {"budget": 6600, "browRimSinkMm": 0.8, "normalsFromFilm": False, "normalsKeepOwnUnder": 0.0, "parts": {"hair": 1200, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 240, "tongue": 120, "mouth_interior": 220}}
 # The rough file is drawn in 4 draws and under 14,000 triangles (lead's B383 (5), B496 (4)): the skin with the hair, the
 # teeth and the tongue as ONE primitive under the skin's material, each eyeball one primitive, the pick one. So on the
 # rough head the hair has the skin's roughness and no comb-line picture: its points lie on the flat margin of the skin's
@@ -525,6 +525,10 @@ def reduce(H, keep_names, plan=None):
         # median, 73 at the most). Each thinned point takes the normal the film head's surface has at the place it lies
         # nearest to, the same place its colour and its shapes are read from. No point moves, no triangle changes. Where
         # the film's normal there looks away from the point's own (a fold the thinning closed), the own one is kept.
+        # TESTED AND LAID ASIDE (ROUGH.normalsFromFilm false): MEASURED in the game's scene from the seat at 3x (proofs of
+        # d019636a), the line across the cheek falls 26 % over 1.4 mm with the rough head's own normals, 27 % with the
+        # film's, and 27 % on the film head itself: the line is the lamp's edge over the form, on both tiers. With the
+        # film's normals a dark smear stood on the neck under the jaw, so the rough head keeps its own.
         if plan is None and ROUGH.get("normalsFromFilm", True):
             n_old = np.zeros_like(old)
             fn = np.cross(old[tris[:, 1]] - old[tris[:, 0]], old[tris[:, 2]] - old[tris[:, 0]])
@@ -922,7 +926,7 @@ def main():
         rec["draws"] = {"film": glb_draws(film), "rough": glb_draws(rough)}
         rec["neckCap"] = {"film": CAPPED.get(False), "rough": CAPPED.get(True)}
         rec["roughBrowRim"] = dict(BROW_RIM)
-        rec["roughNormalsFromFilm"] = dict(CARRIED)
+        rec["roughNormalsFromFilm"] = dict(CARRIED) if CARRIED else "off (ROUGH.normalsFromFilm false)"
         d = rec["draws"]["rough"]
         if d["draws"] > 4 or d["triangles"] >= 14000 or d["casting"] != ["head"] or rec["draws"]["film"]["casting"] != ["head"]:
             raise SystemExit("the rough head is over its share (4 draws, under 14,000 triangles, the head alone casting): " + json.dumps(rec["draws"]))
