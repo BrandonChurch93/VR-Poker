@@ -85,6 +85,7 @@ def pchip(xs, ys):
     return f
 
 
+STRAND_GAIN = {}    # hair.strandPicture.colour: the lightest strand over the middle one, set when the picture is made
 PAD_FWD = {}        # eye.sidePads: how far forward the last call of eye_forms brought each point, mm
 
 
@@ -1322,7 +1323,23 @@ def strand_picture(path, px=512):
     img.pixels.foreach_set(rgba.ravel())
     img.filepath_raw = path; img.file_format = "PNG"; img.save()
     img.colorspace_settings.name = "Non-Color"
-    return img
+    sc = sp.get("colour")
+    if not sc:
+        return img, None
+    # the strands' colour: a strand's crown is lighter than the groove beside it. A grey picture that the piece's
+    # own colour (its points' colour, which is the crown's) is multiplied by: 1 on the crowns, darkTimes / lightTimes
+    # in the grooves. It repeats with the normal map and lies on the same strands.
+    hn = (h - h.min()) / (h.max() - h.min())
+    m = sc["darkTimes"] + (sc["lightTimes"] - sc["darkTimes"]) * hn ** sc["gamma"]
+    m = m / np.median(m)                       # the middle strand keeps the piece's own colour
+    STRAND_GAIN["times"] = float(m.max())      # what the points carry: the lightest strand's colour
+    m = m / m.max()
+    enc = np.where(m <= 0.0031308, m * 12.92, 1.055 * m ** (1 / 2.4) - 0.055)
+    tint = bpy.data.images.new("donnie_hair_strand_colour", px, px, alpha=False)
+    rgba = np.ones((px, px, 4), np.float32); rgba[..., :3] = enc[..., None]
+    tint.pixels.foreach_set(rgba.ravel())
+    tint.filepath_raw = path[:-4] + "-colour.jpg"; tint.file_format = "JPEG"; tint.save(quality=sc["jpegQuality"])
+    return img, tint
 
 
 class FaceRelief:
@@ -1757,7 +1774,13 @@ def build_eye(nseg, rings):
     e = D["eye"]
     ws = e.get("whiteShade")
 
+    stops = e.get("colourStops")
+
     def colour(deg):
+        if stops and deg <= stops[-1][0]:                 # pupil, iris and rim as colours at angles, run together between
+            ds = [st[0] for st in stops]
+            cs = np.array([srgb(st[1]) for st in stops])
+            return tuple(float(np.interp(deg, ds, cs[:, k])) for k in range(3))
         if deg < e["pupilDeg"]:
             return COL["pupil"]
         if deg < e["irisDeg"]:
@@ -1769,7 +1792,7 @@ def build_eye(nseg, rings):
         t = float(smooth01((deg - ws["fromDeg"]) / (ws["toDeg"] - ws["fromDeg"])))
         return tuple(np.array(COL["eye"]) * (1 - t) + np.array(srgb(ws["colour"])) * t)
     r0 = R_EYE + float(dome_mm(0.0))
-    V.append((0, -r0, 0)); C.append(COL["pupil"]); A.append(0.0)
+    V.append((0, -r0, 0)); C.append(colour(0.0)); A.append(0.0)
     for deg in rings:
         a = math.radians(deg)
         rr = R_EYE + float(dome_mm(deg))
@@ -1843,13 +1866,20 @@ def outward(V, F, direction):
 
 
 # --------------------------------------------------------------------- Blender
-def material(name, rough, sheen=0.0, coat=0.0, relief=None, strength=1.0, coat_rough=0.08, ior=None, spec=None):
+def material(name, rough, sheen=0.0, coat=0.0, relief=None, strength=1.0, coat_rough=0.08, ior=None, spec=None, tint=None):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
     vc = nt.nodes.new("ShaderNodeVertexColor"); vc.layer_name = "Col"
-    nt.links.new(vc.outputs["Color"], bsdf.inputs["Base Color"])
+    if tint is None:
+        nt.links.new(vc.outputs["Color"], bsdf.inputs["Base Color"])
+    else:                                                            # the points' colour times a picture (glTF: COLOR_0 x baseColorTexture)
+        tt = nt.nodes.new("ShaderNodeTexImage"); tt.image = tint
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"
+        mx.inputs["Factor"].default_value = 1.0
+        nt.links.new(vc.outputs["Color"], mx.inputs["A"]); nt.links.new(tt.outputs["Color"], mx.inputs["B"])
+        nt.links.new(mx.outputs["Result"], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = rough
     if relief is not None:                                           # a normal map that rides the surface
         tex = nt.nodes.new("ShaderNodeTexImage"); tex.image = relief
@@ -1961,15 +1991,23 @@ def stretch_of(P, tris, shapes, over, under):
     return out
 
 
+def hair_colour(name):
+    """the colour laid on the points of the hair, a brow or the mustache: its own colour (the hair's if it has none)
+    times what the lightest strand is of the middle one, since the strands' colour picture is 1 on the lightest strand
+    and less on the others (so `colours.hair`, `.brow`, `.mustache` are the colour of the middle strand)"""
+    c = np.array(COL.get(name, COL["hair"]))
+    return tuple(np.minimum(c * STRAND_GAIN.get("times", 1.0), 1.0))
+
+
 def build(tier, out_dir, core, record):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     tp = D["tiers"][tier]
     P, part, polys = core["P"], core["part"], core["polys"]
     C = skin_colours(core)
     skin = Skin(core)
-    strands = strand_picture(os.path.join(out_dir, f"donnie-hair-strands.{tier}.png"), D["hair"]["strandPicture"]["px"][tier])
+    strands, strand_tint = strand_picture(os.path.join(out_dir, f"donnie-hair-strands.{tier}.png"), D["hair"]["strandPicture"]["px"][tier])
     marks = FaceRelief(skin, core["eyeC"], os.path.join(out_dir, f"donnie-face-marks.{tier}.jpg"), tier)
-    mats = dict(face=material("donnie_clay_face", 0.86, relief=marks.image, strength=D["faceRelief"]["strength"]), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"]), mouth=material("donnie_clay_mouth", 0.6),
+    mats = dict(face=material("donnie_clay_face", 0.86, relief=marks.image, strength=D["faceRelief"]["strength"]), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"], tint=strand_tint), mouth=material("donnie_clay_mouth", 0.6),
                 teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", D["eye"]["roughness"], coat=D["eye"]["coat"], coat_rough=D["eye"]["coatRoughness"], ior=D["eye"].get("ior"), spec=D["eye"].get("specularLevel")))
     root = bpy.data.objects.new("donnie_head", None)
     bpy.context.scene.collection.objects.link(root)
@@ -2019,13 +2057,13 @@ def build(tier, out_dir, core, record):
         else:
             sh = piece_shapes(binds, core, ride=ride_line(skin, spec, V) if "rideLine" in spec else None)
         pieces[nm] = dict(V=V, F=F, shapes=sh, binds=binds)
-        made[nm] = make_object(nm, V, F, np.tile(COL["hair"], (len(V), 1)), mats["hair"], sh, root)
+        made[nm] = make_object(nm, V, F, np.tile(hair_colour("brow" if nm.startswith("brow") else nm), (len(V), 1)), mats["hair"], sh, root)
         lay_uv(made[nm], puv)
     hv, hf, huv = build_hair(tp["hairGrid"][0], tp["hairGrid"][1], skin, tp["hairSkinMm"], tp["hairPointsMost"])
-    made["hair"] = make_object("hair", hv, hf, np.tile(COL["hair"], (len(hv), 1)), mats["hair"], None, root)
+    made["hair"] = make_object("hair", hv, hf, np.tile(hair_colour("hair"), (len(hv), 1)), mats["hair"], None, root)
     lay_uv(made["hair"], huv)
     fv, ff, fuv = build_fringe(skin, tp["fringeGrid"][0], tp["fringeGrid"][1], hair=(hv, hf))
-    made["fringe"] = make_object("fringe", fv, ff, np.tile(COL["hair"], (len(fv), 1)), mats["hair"], None, root)
+    made["fringe"] = make_object("fringe", fv, ff, np.tile(hair_colour("hair"), (len(fv), 1)), mats["hair"], None, root)
     lay_uv(made["fringe"], fuv)
     ev, ef, ec, en = build_eye(tp["eyeSegments"], D["eye"]["ringsDeg"][tier])
     for nm, c in (("eyeball_L", core["eyeC"][0]), ("eyeball_R", core["eyeC"][1])):

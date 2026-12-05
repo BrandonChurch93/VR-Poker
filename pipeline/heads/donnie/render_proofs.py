@@ -38,14 +38,33 @@ def commit():
 
 def colour_from_points(mat):
     """The page reads the colour from the points of the mesh; the importer here does not, so the same colour is
-    wired to the base colour by hand. Nothing else is touched: roughness, the normal map and every other number
-    of the material are the file's own, and nothing is added that the file does not hold."""
+    wired to the base colour by hand, times the file's own colour picture where a material has one. Nothing else
+    is touched: roughness, the normal map and every other number of the material are the file's own, and nothing
+    is added that the file does not hold."""
     nt = mat.node_tree
     bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    # the file's own colour picture, if the material has one (the hair's strands): the page multiplies the points'
+    # colour by it (glTF: COLOR_0 x baseColorTexture), and so does this
+    picture, seen, todo = None, set(), [l.from_node for l in bsdf.inputs["Base Color"].links]
+    while todo:
+        n = todo.pop()
+        if n.name in seen:
+            continue
+        seen.add(n.name)
+        if n.type == "TEX_IMAGE":
+            picture = n
+            break
+        todo += [l.from_node for i in n.inputs for l in i.links]
     for l in list(bsdf.inputs["Base Color"].links):
         nt.links.remove(l)
     att = nt.nodes.new("ShaderNodeVertexColor")
-    nt.links.new(att.outputs["Color"], bsdf.inputs["Base Color"])
+    if picture is None:
+        nt.links.new(att.outputs["Color"], bsdf.inputs["Base Color"])
+        return
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"
+    mx.inputs["Factor"].default_value = 1.0
+    nt.links.new(att.outputs["Color"], mx.inputs["A"]); nt.links.new(picture.outputs["Color"], mx.inputs["B"])
+    nt.links.new(mx.outputs["Result"], bsdf.inputs["Base Color"])
 
 
 def main():
@@ -222,7 +241,7 @@ def main():
                    eyeRow=eye_row, midColumn=scn.render.resolution_x / 2.0 - v["centreMm"][0] * px, cameraM=dist, turnDeg=v["turnDeg"], shapes=mix, preset=v.get("preset"),
                    blender=bpy.app.version_string,
                    light=dict(SHOTS["light"], kind="one soft round lamp" + (" for the clay's colour; a small lamp (mirrorLamp) gives only the gleam" if ML else ""), mirrorLamp=ML, skyStrength=SHOTS["skyStrength"], backdropGrey=SHOTS["backdropGrey"], groundSeenGrey=SHOTS.get("groundSeenGrey"), bodyShown=SHOTS.get("bodyShown", True)),
-                   addedAtRender="nothing: every material number and the normal maps are the file's own; only the colour of the points is wired to the base colour, as the page reads it")
+                   addedAtRender="nothing: every material number and the normal maps are the file's own; only the colour of the points is wired to the base colour (times the file's own colour picture where a material has one), as the page reads it")
         json.dump(rec, open(os.path.join(out, name + ".json"), "w"), indent=1)
         print("RENDERED", name, rec["commitLabel"])
 

@@ -339,7 +339,7 @@
  "names": 67,
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 9013388,
+  "bytes": 9039936,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -1432,7 +1432,7 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2841252,
+  "bytes": 2851324,
   "blenderPoints": {
    "head": 4789,
    "teeth_upper": 293,
