@@ -41162,6 +41162,138 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:18 AM MT",
    "file": "out/work/sound/rest-cuts/A8.09.take1/A8.09.wav"
+  },
+  "5e187ffa669238bab440eb6d8e820675804a95b67910d61d46bb08173a23b678:small.en": {
+   "text": "Ah, ah, best sound there is.",
+   "words": [
+    {
+     "w": "Ah,",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.538
+    },
+    {
+     "w": "ah,",
+     "start": 1.14,
+     "end": 1.52,
+     "p": 0.544
+    },
+    {
+     "w": "best",
+     "start": 2.18,
+     "end": 2.28,
+     "p": 0.953
+    },
+    {
+     "w": "sound",
+     "start": 2.28,
+     "end": 2.78,
+     "p": 0.999
+    },
+    {
+     "w": "there",
+     "start": 2.78,
+     "end": 3.06,
+     "p": 0.997
+    },
+    {
+     "w": "is.",
+     "start": 3.06,
+     "end": 3.54,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:18 AM MT",
+   "file": "audio/voice/source/C4.05.take1.wav"
+  },
+  "9cf8bacd47a01d21d3113ceed252495f1602d2635f5d9547f500fbc980b171fc:small.en": {
+   "text": "Ah, ah, best sound there is.",
+   "words": [
+    {
+     "w": "Ah,",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.488
+    },
+    {
+     "w": "ah,",
+     "start": 1.08,
+     "end": 1.48,
+     "p": 0.497
+    },
+    {
+     "w": "best",
+     "start": 2.14,
+     "end": 2.26,
+     "p": 0.947
+    },
+    {
+     "w": "sound",
+     "start": 2.26,
+     "end": 2.74,
+     "p": 0.999
+    },
+    {
+     "w": "there",
+     "start": 2.74,
+     "end": 3.02,
+     "p": 0.997
+    },
+    {
+     "w": "is.",
+     "start": 3.02,
+     "end": 3.48,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:19 AM MT",
+   "file": "out/work/sound/rest-cuts/C4.05.take1/C4.05.wav"
+  },
+  "9cf8bacd47a01d21d3113ceed252495f1602d2635f5d9547f500fbc980b171fc:medium.en": {
+   "text": "Ah, ah, best sound there is.",
+   "words": [
+    {
+     "w": "Ah,",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.337
+    },
+    {
+     "w": "ah,",
+     "start": 1.72,
+     "end": 1.72,
+     "p": 0.645
+    },
+    {
+     "w": "best",
+     "start": 2.1,
+     "end": 2.32,
+     "p": 0.82
+    },
+    {
+     "w": "sound",
+     "start": 2.32,
+     "end": 2.8,
+     "p": 0.998
+    },
+    {
+     "w": "there",
+     "start": 2.8,
+     "end": 3.04,
+     "p": 0.998
+    },
+    {
+     "w": "is.",
+     "start": 3.04,
+     "end": 3.4,
+     "p": 1
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 7:19 AM MT",
+   "file": "out/work/sound/rest-cuts/C4.05.take1/C4.05.wav"
   }
  },
  "rows": {
@@ -56547,6 +56679,78 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:18 AM MT"
+  },
+  "C4.05": {
+   "id": "C4.05",
+   "piece": "rest9",
+   "take": "C4.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Best sound there is.",
+   "cut": {
+    "file": "audio/voice/source/C4.05.take1.wav",
+    "start": 0.04,
+    "end": 3.78
+   },
+   "sha256": "9cf8bacd47a01d21",
+   "first": {
+    "model": "small.en",
+    "heard": "Ah, ah, best sound there is.",
+    "pass": true,
+    "want": [
+     "best",
+     "sound",
+     "there",
+     "is"
+    ],
+    "got": [
+     "best",
+     "sound",
+     "there",
+     "is"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ah",
+     "ah"
+    ]
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Ah, ah, best sound there is.",
+    "pass": true,
+    "want": [
+     "best",
+     "sound",
+     "there",
+     "is"
+    ],
+    "got": [
+     "best",
+     "sound",
+     "there",
+     "is"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ah",
+     "ah"
+    ]
+   },
+   "verdict": "passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "tail": true,
+   "when": "Dec 5, 2026, 7:19 AM MT"
   }
  }
 }

@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 5, 2026, 7:18 AM MT)
+# The Phase 5 gate, measured (Dec 5, 2026, 7:19 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -17,12 +17,13 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 - Named not shipped by the manifest: `rocket.launch` take 1: take 1 (`rocket.launch.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 - Named not shipped by the manifest: `rocket.launch` take 2: take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 - Named not shipped by the manifest: `B3.05` take 1: the line `B3.05` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in
+- Named not shipped by the manifest: `C4.05` take 1: the line `C4.05` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in
 
 ## 2. Rows that wait, with their planned cost
 
 - The buy menu's sounds (group `shop`): 0 rows of 44, 0 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 0.0 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
-- At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 16618 + 0 = 16618 of 25000.
-- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 16618 + 0 = 16618 of 25000.
+- At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 16641 + 0 = 16641 of 25000.
+- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 16641 + 0 = 16641 of 25000.
 - Each row with its calls and its cost at the measured price:
 
 | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
@@ -72,9 +73,9 @@ Kept takes that ship: 298 source files of 130 rows; shipped files read: 1222 (tw
 
 ## 4. The ledger
 
-- Rows (calls): 566. Credits charged, summed row by row: 16618. The last row's running total: 16618. They agree. Cap: 25000; at or under it.
-- Rows that name a kept file: 564. Kept takes that ship and have no ledger row: 0.
-- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 3182 of the 16618 spent, in 69 ledger rows.
+- Rows (calls): 567. Credits charged, summed row by row: 16641. The last row's running total: 16641. They agree. Cap: 25000; at or under it.
+- Rows that name a kept file: 565. Kept takes that ship and have no ledger row: 0.
+- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 3205 of the 16641 spent, in 70 ledger rows.
 
 ## 5. The music lines
 
