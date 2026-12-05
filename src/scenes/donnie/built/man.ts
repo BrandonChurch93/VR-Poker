@@ -10,7 +10,7 @@ import { applyFace, type Head } from "../../../faces/head";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
-import { performanceAt, playedFor, type Now } from "./played";
+import { enteredOf, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
@@ -335,7 +335,22 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
     // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
     // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
-    const reached = man.reach && !o.play ? man.reach.apply(world as ThingsOf, s, now) : null;
+    // Its way in is paced from where the hand was on the step before the action's first: that pose with this
+    // drawing's turn of the shoulders and its breath.
+    const reached =
+      man.reach && !o.play
+        ? man.reach.apply(
+            world as ThingsOf,
+            s,
+            now,
+            () => enteredOf(s, k, names),
+            (d) => {
+              poseDrawn(d);
+              yawOnTop(chest, face.shoulders.yaw);
+              riseOnTop(chest, breathM);
+            },
+          )
+        : null;
     if (reached) order.push("reach");
 
     // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).

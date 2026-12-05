@@ -13,7 +13,7 @@ import type { Face, Performance } from "../../../faces/types";
 import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
-import { performanceAt, playedFor, type Now } from "./played";
+import { enteredOf, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 
@@ -348,7 +348,20 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
 
     // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
     // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
-    const reached = man.reach && !o.play ? man.reach.apply(world, s, now) : null;
+    // Its way in is paced from where the hand was on the step before the action's first: that pose with this drawing's breath.
+    const reached =
+      man.reach && !o.play
+        ? man.reach.apply(
+            world,
+            s,
+            now,
+            () => enteredOf(s, k, names),
+            (d) => {
+              poseDrawn(d);
+              riseOnTop(chest, breathM);
+            },
+          )
+        : null;
     if (reached) order.push("reach");
 
     // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).

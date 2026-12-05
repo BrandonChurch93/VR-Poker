@@ -260,9 +260,14 @@ describe("a missing head file is said aloud: no built body with a plain ball", (
         built.dispose();
       }
     }
-    // Vince's files carry the word from 233d9335 (his builder's count: film 7 draws, 2 cast; rough 4 draws, 1 casts).
-    expect(said["Vince film"]).toEqual({ draws: 7, cast: 2, carriesTheWord: true });
-    expect(said["Vince rough"]).toEqual({ draws: 4, cast: 1, carriesTheWord: true });
+    // Vince's files carry the word from 233d9335 (his builder's count: film 7 draws, 2 cast; rough 4 draws, 1
+    // casts). His film head from 3b0d4952 is 10 draws, 3 casting (STATED by his builder and the joiner, B700).
+    // The counts are the head's file's own and move with it; what is held here is what does not: each of his
+    // files says of some draw that it casts none (fewer cast than are drawn). The loop above holds the counts
+    // themselves to each file.
+    expect(said["Vince film"]!.carriesTheWord, `Vince film: ${JSON.stringify(said["Vince film"])}`).toBe(true);
+    expect(said["Vince rough"]!.carriesTheWord, `Vince rough: ${JSON.stringify(said["Vince rough"])}`).toBe(true);
+    console.log(`Vince's heads: film ${JSON.stringify(said["Vince film"])}, rough ${JSON.stringify(said["Vince rough"])}`);
   });
 
   it("the drawers print the error and draw the stand-in whole, with the real loaders", async () => {

@@ -21,7 +21,7 @@ import { CLIP_STEPS as DONNIE_STEPS } from "../src/scenes/donnie/built/played";
 import { STEPS, handStepsOf, type HandMove } from "../src/scenes/table/handsteps";
 import { moneySpots } from "../src/scenes/table/layout";
 import { CLIP_STEPS as VINCE_STEPS } from "../src/scenes/vince/built/played";
-import { MEN, measureNight, seatMen, sumOf, type NightMeasure, type Tier } from "./men.reach.helpers";
+import { MEN, evenStepM, measureNight, seatMen, sumOf, type NightMeasure, type Tier } from "./men.reach.helpers";
 
 const clock = clockNumbers(config);
 const k = Math.round(clock.tickHz / clock.puppetStepHz);
@@ -64,6 +64,9 @@ describe("the push clips' rows", () => {
   });
 });
 
+/** The bar's own number (the lead's B843 (2)): no wrist moves more than this in one tick, metres. */
+const BAR_M = 0.06;
+
 const hold = (tier: Tier, nights: readonly NightMeasure[], label: string, whole: boolean): void => {
   // Said first, held to after: a bar that is not kept still leaves every number in the log.
   const lines: string[] = [`${label}, ${tier}, list read: ${nights.map((n) => `seed ${n.seed} ${n.over ? "over" : "not over"} at tick ${n.endTick}`).join("; ")}`];
@@ -74,6 +77,24 @@ const hold = (tier: Tier, nights: readonly NightMeasure[], label: string, whole:
   const count = (f: (n: NightMeasure) => number): number => nights.reduce((a, n) => a + f(n), 0);
   lines.push(`pierces while the hand has a stack ${inHand.length} of ${count((n) => n.inHand)} drawings; at other times of a push clip ${other.length} of ${count((n) => n.drawings - n.inHand)}${other.length ? `: ${other.slice(0, 4).join(" | ")}` : ""}`);
   for (const who of MEN) lines.push(`${who}: drawings with a pad's point under the felt while the hand has a stack ${count((n) => n.padsUnder[who])}; the wrist's longest step in a tick through push clips ${(Math.max(...nights.map((n) => n.wristStepMostM[who])) * 1000).toFixed(1)} mm`);
+  // B843 (2): the hand's way in to its stacks, paced from where the wrist was.
+  const mm = (x: number): string => (x * 1000).toFixed(1);
+  const ways = MEN.map((who) => {
+    const all = nights.flatMap((n) => n.wayIn[who].ways).filter((w) => w.steps > 0);
+    const own = all.filter((w) => !w.foreign);
+    // The touch is the clip's step: a way longer than 60 mm times its steps cannot be gone in steps of 60.
+    const soon = own.filter((w) => evenStepM(w) > BAR_M);
+    const longest = all.reduce((a, b) => (b.mostM > a.mostM ? b : a), all[0]!);
+    const bySoon = new Map<string, number>();
+    for (const w of soon) bySoon.set(w.clip, (bySoon.get(w.clip) ?? 0) + 1);
+    lines.push(
+      `${who}: ways in to the first touch ${all.length}, wrist steps ${all.reduce((a, w) => a + w.steps, 0)}, over 60 mm ${all.reduce((a, w) => a + w.over60, 0)}; longest step ${all.length ? `${mm(longest.mostM)} mm (${longest.at})` : "none"}; ` +
+        `ways whose stacks carry another action than his (no reach yet, B843 (3)) ${all.length - own.length}, their steps over 60 mm ${all.filter((w) => w.foreign).reduce((a, w) => a + w.over60, 0)}; ` +
+        `ways too long for the clip's steps to its touch at 60 mm a step ${soon.length}${soon.length ? ` (${[...bySoon].map(([c, n]) => `${c} ${n}`).join(", ")}; the longest even step ${mm(Math.max(...soon.map((w) => evenStepM(w))))} mm; their stacks stand ${(Math.min(...soon.map((w) => w.highestM)) * 1000).toFixed(0)} to ${(Math.max(...soon.map((w) => w.highestM)) * 1000).toFixed(0)} mm over the felt), their steps over 60 mm ${soon.reduce((a, w) => a + w.over60, 0)}` : ""}; ` +
+        `the furthest a step is over its way's even step ${mm(Math.max(0, ...own.map((w) => w.mostM - evenStepM(w))))} mm; first steps not seen ${nights.reduce((a, n) => a + n.wayIn[who].unseen, 0)}`,
+    );
+    return { who, all, own };
+  });
   lines.push(`no steps, by the table's count: ${JSON.stringify(nights.map((n) => n.noSteps))}`);
   console.log(lines.join("\n"));
 
@@ -93,7 +114,19 @@ const hold = (tier: Tier, nights: readonly NightMeasure[], label: string, whole:
     for (const r of sum.none) expect(["top up", ""], `${who}: no steps for a ${r.kind} at tick ${r.first} of seed ${r.seed}, his action ${r.action}`).toContain(r.action);
     expect(count((n) => n.padsUnder[who]), `${who}: pads under the felt while the hand has a stack`).toBe(0);
   }
+  // The lead's B843 (2): no wrist moves more than 60 mm in one tick. Here: on the hand's way in to its stacks,
+  // which the reach paces. Every way in is gone in even steps (no step more than 2 mm over the way's length by
+  // its steps), and no step is over 60 mm unless the even step itself is (the way is too long for the steps the
+  // clip has to its touch: the clip's, said in the log by clip, not the reach's). A way whose stacks carry
+  // another action than his has no reach yet (B843 (3)) and is counted in the log.
+  for (const { who, all, own } of ways) {
+    expect(all.length, `${who}: ways in seen`).toBeGreaterThan(0);
+    expect(count((n) => n.wayIn[who].unseen), `${who}: first steps of a way in not seen`).toBe(0);
+    for (const w of own) expect(w.mostM, `${who}: the longest wrist step of the way in at ${w.at}, its even step ${mm(evenStepM(w))} mm`).toBeLessThanOrEqual(Math.max(BAR_M, evenStepM(w) + 0.002));
+  }
   expect(inHand, "pierces while the hand has a stack").toEqual([]);
+  // The lead's B853 (2): 0 drawings of a push clip with a wrist or an elbow under the felt, with a stack or without.
+  expect(other, "a wrist or an elbow under the felt at other times of a push clip").toEqual([]);
 };
 
 describe("Vince's and Donnie's hands are at the stacks they put in the pot (B795 (1))", () => {

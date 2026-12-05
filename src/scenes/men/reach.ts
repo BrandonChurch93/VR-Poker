@@ -33,6 +33,7 @@ import { clockNumbers, type ShowcaseConfig } from "../../core/config";
 import type { ManState, Vec3, World } from "../../core/world";
 import { registerHandSteps, type HandMove, type HandMoveKind, type HandSteps, type StepsGiver } from "../table/handsteps";
 import { moneySpots, placeOf, TABLE } from "../table/layout";
+import type { Drawn } from "./drawn";
 
 export type ReachSeat = "Vince" | "Donnie";
 
@@ -104,6 +105,14 @@ interface NowLike {
   as: string;
 }
 
+/** How he came into the action he is doing (src/scenes/men/drawn.ts, `enteredAt`). */
+export interface CameIn {
+  /** The step of the action's performance that was drawn first. */
+  step: number;
+  /** What was drawn of him on the puppet step before it. */
+  before: Drawn;
+}
+
 /** The world's things, as far as the reach reads them (a face's world, drawn on a bench, has none). */
 export type ThingsOf = { readonly things?: Readonly<World["things"]> };
 
@@ -152,8 +161,15 @@ export interface Reach {
   clips: readonly string[];
   /** The grabs of a clip, in the order of its row of PUSH_STEPS. */
   grabsOf(clip: string): readonly Grab[];
-  /** Solves his right arm for what is drawn. Null: nothing was done (no push clip, no stack of his on a move, or outside the eases). */
-  apply(world: ThingsOf, s: Readonly<ManState>, now: Readonly<NowLike>): Reached | null;
+  /**
+   * Solves his right arm for what is drawn. Null: nothing was done (no push clip, no stack of his on a move, or
+   * outside the eases). With `entered` (his played.ts's `enteredOf`) and `poseBefore` (writes the pose it is
+   * given with what this drawing laid on top of its own: the shoulders' turn, the breath) the hand's way in
+   * to the first touch is paced evenly from where the wrist was drawn on the step before the action's first:
+   * the same length on every step of it. Without them: the solve eased in over the last `easeSteps` before
+   * the touch on the clip's own way.
+   */
+  apply(world: ThingsOf, s: Readonly<ManState>, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null;
   giver: StepsGiver;
 }
 
@@ -432,12 +448,23 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
   const qNow = new THREE.Quaternion();
   const wrist = new THREE.Vector3();
 
-  const apply = (world: ThingsOf, s: Readonly<ManState>, now: Readonly<NowLike>): Reached | null => {
+  // Where the hand came from into the action: the wrist and the hand's turn on the step before it.
+  const cameWrist = new THREE.Vector3();
+  const cameTurn = new THREE.Quaternion();
+  const keepP = man.bones.map(() => new THREE.Vector3());
+  const keepQ = man.bones.map(() => new THREE.Quaternion());
+  const keepS = man.bones.map(() => new THREE.Vector3());
+
+  const apply = (world: ThingsOf, s: Readonly<ManState>, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     if (now.as !== "PLAYS") return null;
     const track = tracks.get(now.name);
     if (!track) return null;
     const shares = sharesAt(track, now.step);
-    if (shares.abs <= 0) return null;
+    // The way in from where the hand was: every step to the first touch, not the last `easeSteps` alone.
+    const first = track.pairs[0]![0];
+    const came = entered && poseBefore && now.step <= first ? entered() : null;
+    const paced = came !== null && now.step >= came.step && first > came.step;
+    if (shares.abs <= 0 && !paced) return null;
     // His stacks on this action's move, and the top one of each grab.
     const tops: number[] = track.pairs.map(() => NaN);
     const wheres: Where[] = track.pairs.map(() => null);
@@ -452,6 +479,42 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
       wheres[pair] = elsewhere(Number(d.mvFx), Number(d.mvFz));
     }
     if (!any) return null;
+    if (paced && came) {
+      // Where the wrist was: the pose of the step before the action's first, with what this drawing laid on
+      // its own pose (the shoulders' turn and the breath move the hand and are not in a pose). The bones are
+      // put back as they were.
+      for (let i = 0; i < man.bones.length; i++) {
+        const o = man.bones[i]!;
+        keepP[i]!.copy(o.position);
+        keepQ[i]!.copy(o.quaternion);
+        keepS[i]!.copy(o.scale);
+      }
+      poseBefore!(came.before);
+      man.root.updateMatrixWorld(true);
+      hand.getWorldPosition(cameWrist);
+      hand.getWorldQuaternion(cameTurn);
+      for (let i = 0; i < man.bones.length; i++) {
+        const o = man.bones[i]!;
+        o.position.copy(keepP[i]!);
+        o.quaternion.copy(keepQ[i]!);
+        o.scale.copy(keepS[i]!);
+      }
+      // The wrist at the first touch, the reach whole; then as far along the straight way to it from where it
+      // was as the steps drawn are of the steps there are: the same length on every step.
+      wantAt(track, first, tops, wheres, g0, t0);
+      man.root.updateMatrixWorld(true);
+      hand.getWorldPosition(wNow);
+      hand.getWorldQuaternion(qNow);
+      gNow.copy(track.grabs[0]!.grip).applyMatrix4(hand.matrixWorld);
+      _a.copy(gNow).sub(wNow).applyQuaternion(_q.copy(qNow).invert()).applyQuaternion(t0);
+      wrist.copy(g0).sub(_a);
+      const along = (now.step - came.step + 1) / (first - came.step + 1);
+      wrist.lerpVectors(cameWrist, wrist, along);
+      t0.copy(qNow.copy(cameTurn).slerp(t0, along));
+      // Over the table the wrist's joint is kept over the felt's top.
+      if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
+      return { share: along, shortM: solveArm(upper, fore, hand, wrist, t0) };
+    }
     wantAt(track, now.step, tops, wheres, g0, t0);
     man.root.updateMatrixWorld(true);
     hand.getWorldPosition(wNow);
