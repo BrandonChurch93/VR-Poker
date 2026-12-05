@@ -1,0 +1,11 @@
+{
+ "note": "named points given by hand for donnie_head_tripo_5b6fceb5.glb, in the file's own units (read off a drawing by points at 1600 px a unit)",
+ "irisLeft": [0.0856, 0.519],
+ "irisRight": [-0.0881, 0.519],
+ "irisSearch": 0.012,
+ "irisDarkSum": 330,
+ "irisesApartMm": 92.16,
+ "irisFrontMm": 6.0,
+ "levelTheIrises": true,
+ "clothes": {"underMm": -110.0, "allUnderMm": -200.0, "darkRedUnder": 58, "lightRedOver": 150, "lightGreenOverRedOver": 0.78, "pieceTrianglesOver": 20000}
+}

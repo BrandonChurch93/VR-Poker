@@ -266,8 +266,8 @@ def bake(film_path, rough_path, out_path, S):
     b1 = np.clip((d11 * d20 - d01 * d21) / den, 0, 1); b2 = np.clip((d00 * d21 - d01 * d20) / den, 0, 1); b0 = 1 - b1 - b2
     fw = np.stack([b0, b1, b2], axis=1)
     Nf = unit((FN[ft] * fw[:, :, None]).sum(1))
+    fuv = F["UV"]
     if detail is not None:
-        fuv = F["UV"]
         Tf, Bf = frame(v0, v1, fuv[ft[:, 1]] - fuv[ft[:, 0]], fuv[ft[:, 2]] - fuv[ft[:, 0]], Nf)
         want = shaded(Tf, Bf, Nf, bilinear(detail, (fuv[ft] * fw[:, :, None]).sum(1)), F["scale"], F["tangents"])
         flat_frame = ((Tf * Tf).sum(1) < 1e-12)
@@ -310,6 +310,28 @@ def bake(film_path, rough_path, out_path, S):
     rows8 = np.clip(np.round(pic * 255), 0, 255).astype(np.uint8)
     data = png_bytes(rows8)
     total = glb_with_image(R["J"], R["B"], R["image"], data, "image/png", out_path)
+    colour_info = None
+    if S.get("colour"):
+        # the film's colour at the same places, into the rough file's colour picture (as a PNG; values as the file has them)
+        def colour_image(X):
+            m = next(m for m in X["J"]["materials"] if m["name"] == X["material"])
+            return int(X["J"]["textures"][m["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"])
+        fcol = picture_rows(F["J"], F["B"], colour_image(F))
+        cpic = np.zeros((h, w, 3)); cfill = np.zeros((h, w), dtype=bool)
+        cval = bilinear(fcol, (fuv[ft] * fw[:, :, None]).sum(1))
+        cpic[yy, xx] = cval; cfill[yy, xx] = True
+        mean = cval.mean(0)
+        for _ in range(int(S.get("colourBorderPx", 12))):
+            nb = np.zeros_like(cpic); cnt = np.zeros((h, w))
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                sh = np.roll(cfill, (dy, dx), axis=(0, 1)); nb += np.roll(cpic, (dy, dx), axis=(0, 1)) * sh[:, :, None]; cnt += sh
+            grow = (~cfill) & (cnt > 0)
+            cpic[grow] = nb[grow] / cnt[grow][:, None]; cfill |= grow
+        cpic[~cfill] = mean
+        cdata = png_bytes(np.clip(np.round(cpic * 255), 0, 255).astype(np.uint8))
+        J2, B2 = glb_open(out_path)
+        total = glb_with_image(J2, B2, colour_image(R), cdata, "image/png", out_path)
+        colour_info = {"isPx": [w, h], "bytesAsPng": len(cdata), "texelsDrawn": int(len(yy)), "meanOfTheDrawn": [round(float(v), 4) for v in mean]}
     seen = right_way & use
     won = np.bincount(t_all, minlength=len(tris))
     info = {
@@ -328,6 +350,9 @@ def bake(film_path, rough_path, out_path, S):
         "errorAfter8BitsDeg": {"median": round(float(np.median(err)), 3), "p99": round(float(np.percentile(err, 99)), 3)},
         "filmDetailPictureRead": detail is not None, "settings": dict(S),
     }
+    if colour_info:
+        info["colourPicture"] = colour_info
+        info["fileBytes"]["is"] = total
     return info
 
 
