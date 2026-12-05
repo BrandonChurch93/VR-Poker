@@ -20,6 +20,7 @@ import { wearWorld } from "../src/scenes/sal/built/wear";
 import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
 import {
+  FAN_WAY_TICKS,
   SAL_TRANSITION_BLEND_STEPS,
   dealCard,
   holdPoseOf,
@@ -925,8 +926,13 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
 
             // Live rendered cards must stay flat on felt during B707 cut-sip carry-home + 9-step blend out of sip/fold.
             const card0 = readDrawnPose("every card", "card.0");
+            // Back in hand once the cards' way up from the row is gone: FAN_WAY_TICKS ticks from the tick the fan
+            // is taken up (the lead's B785 (4): no card goes the whole way in one tick). On the way it is off the felt.
+            const wayStepsUp = Math.ceil(FAN_WAY_TICKS / k);
             if (tc.nextAction === "fold" || st < flatSteps) {
               expect(card0.p[1], `${tier} ${tc.label} s${st} drawn card flat on felt`).toBeLessThan(TABLE.feltY + 0.01);
+            } else if (st < flatSteps + wayStepsUp) {
+              expect(card0.p[1], `${tier} ${tc.label} s${st} drawn card on its way up`).toBeGreaterThan(TABLE.feltY + 0.01);
             } else {
               expect(card0.p[1], `${tier} ${tc.label} s${st} drawn card back in hand`).toBeGreaterThan(TABLE.feltY + 0.08);
             }
