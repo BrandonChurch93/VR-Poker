@@ -21334,6 +21334,292 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:28 AM MT",
    "file": "out/work/halves/D3.07.take1.second.wav"
+  },
+  "73a0fcd308e1877f9b0943a26f522ae6794de561588ff286c6ebc4b3183bcc48:small.en": {
+   "text": "Vince, that thing Thursday. Handled. And the other thing? Also handled. What thing? Play your cards, kid.",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.835
+    },
+    {
+     "w": "that",
+     "start": 0.84,
+     "end": 1.1,
+     "p": 0.938
+    },
+    {
+     "w": "thing",
+     "start": 1.1,
+     "end": 1.4,
+     "p": 0.983
+    },
+    {
+     "w": "Thursday.",
+     "start": 1.4,
+     "end": 1.88,
+     "p": 0.945
+    },
+    {
+     "w": "Handled.",
+     "start": 2.66,
+     "end": 3.08,
+     "p": 0.767
+    },
+    {
+     "w": "And",
+     "start": 3.6,
+     "end": 3.78,
+     "p": 0.948
+    },
+    {
+     "w": "the",
+     "start": 3.78,
+     "end": 3.9,
+     "p": 0.993
+    },
+    {
+     "w": "other",
+     "start": 3.9,
+     "end": 4.06,
+     "p": 0.999
+    },
+    {
+     "w": "thing?",
+     "start": 4.06,
+     "end": 4.36,
+     "p": 0.997
+    },
+    {
+     "w": "Also",
+     "start": 4.78,
+     "end": 5.18,
+     "p": 0.987
+    },
+    {
+     "w": "handled.",
+     "start": 5.18,
+     "end": 5.72,
+     "p": 0.939
+    },
+    {
+     "w": "What",
+     "start": 6.3,
+     "end": 6.48,
+     "p": 0.843
+    },
+    {
+     "w": "thing?",
+     "start": 6.48,
+     "end": 6.88,
+     "p": 0.983
+    },
+    {
+     "w": "Play",
+     "start": 7.34,
+     "end": 7.6,
+     "p": 0.985
+    },
+    {
+     "w": "your",
+     "start": 7.6,
+     "end": 7.78,
+     "p": 0.959
+    },
+    {
+     "w": "cards,",
+     "start": 7.78,
+     "end": 8.2,
+     "p": 0.997
+    },
+    {
+     "w": "kid.",
+     "start": 8.52,
+     "end": 8.58,
+     "p": 0.953
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:24 AM MT",
+   "file": "audio/voice/source/rest.D1.m07.take1.wav"
+  },
+  "2dba719a03d271d533fde940b2d949a1c45b646f55fb3dfd3ba77e4689d0917a:small.en": {
+   "text": "Vince that thing Thursday",
+   "words": [
+    {
+     "w": "Vince",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.713
+    },
+    {
+     "w": "that",
+     "start": 0.46,
+     "end": 1.1,
+     "p": 0.104
+    },
+    {
+     "w": "thing",
+     "start": 1.1,
+     "end": 1.4,
+     "p": 0.901
+    },
+    {
+     "w": "Thursday",
+     "start": 1.4,
+     "end": 1.7,
+     "p": 0.949
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:24 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m07.take1/D1.42.wav"
+  },
+  "933209be8621682e8847fdf8ea2e98119a6d046a664aff9665691dbc7721bd2f:small.en": {
+   "text": "handled",
+   "words": [
+    {
+     "w": "handled",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.496
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:24 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m07.take1/D1.43.wav"
+  },
+  "5c69be272f8a7d117db4f5a5d1c6ad1a96d6bb80b129891ed85b3a6c876b9305:small.en": {
+   "text": "Any other thing?",
+   "words": [
+    {
+     "w": "Any",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.352
+    },
+    {
+     "w": "other",
+     "start": 0.22,
+     "end": 0.48,
+     "p": 0.994
+    },
+    {
+     "w": "thing?",
+     "start": 0.48,
+     "end": 0.74,
+     "p": 0.977
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:24 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m07.take1/D1.44.wav"
+  },
+  "98512335b2b0213202c0be4d7673d65df2571c0670dc4316b3a9f0d0ab09b591:small.en": {
+   "text": "Also handled.",
+   "words": [
+    {
+     "w": "Also",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.689
+    },
+    {
+     "w": "handled.",
+     "start": 0.4,
+     "end": 0.92,
+     "p": 0.929
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:24 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m07.take1/D1.45.wav"
+  },
+  "d787373621f873ab7dd52426dc6eb326491311b36068bd18c5c5a766eb22686d:small.en": {
+   "text": "WHAT THING?!",
+   "words": [
+    {
+     "w": "WHAT",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.23
+    },
+    {
+     "w": "THING?!",
+     "start": 0.32,
+     "end": 1.02,
+     "p": 0.776
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:24 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m07.take1/D1.46.wav"
+  },
+  "2098aa86ef395f462929728aa6a291eaca072bc04c99dcd26d546a7dc378fe20:small.en": {
+   "text": "Play your cards, kid.",
+   "words": [
+    {
+     "w": "Play",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.833
+    },
+    {
+     "w": "your",
+     "start": 0.26,
+     "end": 0.44,
+     "p": 0.917
+    },
+    {
+     "w": "cards,",
+     "start": 0.44,
+     "end": 0.86,
+     "p": 0.994
+    },
+    {
+     "w": "kid.",
+     "start": 1.18,
+     "end": 1.24,
+     "p": 0.94
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:24 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m07.take1/D1.47.wav"
+  },
+  "5c69be272f8a7d117db4f5a5d1c6ad1a96d6bb80b129891ed85b3a6c876b9305:medium.en": {
+   "text": "And the other thing?",
+   "words": [
+    {
+     "w": "And",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.926
+    },
+    {
+     "w": "the",
+     "start": 0.2,
+     "end": 0.34,
+     "p": 0.994
+    },
+    {
+     "w": "other",
+     "start": 0.34,
+     "end": 0.5,
+     "p": 0.999
+    },
+    {
+     "w": "thing?",
+     "start": 0.5,
+     "end": 0.76,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 3:24 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m07.take1/D1.44.wav"
   }
  },
  "rows": {
@@ -29157,6 +29443,281 @@
    "listenFirst": true,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:06 AM MT"
+  },
+  "D1.42": {
+   "id": "D1.42",
+   "piece": "rest.D1.m07",
+   "take": "rest.D1.m07.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Vince, that thing Thursday.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m07.take1.wav",
+    "start": 0,
+    "end": 2.24
+   },
+   "sha256": "2dba719a03d271d5",
+   "first": {
+    "model": "small.en",
+    "heard": "Vince that thing Thursday",
+    "pass": true,
+    "want": [
+     "vince",
+     "that",
+     "thing",
+     "thursday"
+    ],
+    "got": [
+     "vince",
+     "that",
+     "thing",
+     "thursday"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:24 AM MT"
+  },
+  "D1.43": {
+   "id": "D1.43",
+   "piece": "rest.D1.m07",
+   "take": "rest.D1.m07.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Handled.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m07.take1.wav",
+    "start": 2.49,
+    "end": 3.38
+   },
+   "sha256": "933209be8621682e",
+   "first": {
+    "model": "small.en",
+    "heard": "handled",
+    "pass": true,
+    "want": [
+     "handled"
+    ],
+    "got": [
+     "handled"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:24 AM MT"
+  },
+  "D1.44": {
+   "id": "D1.44",
+   "piece": "rest.D1.m07",
+   "take": "rest.D1.m07.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "And the other thing?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m07.take1.wav",
+    "start": 3.59,
+    "end": 4.58
+   },
+   "sha256": "5c69be272f8a7d11",
+   "first": {
+    "model": "small.en",
+    "heard": "Any other thing?",
+    "pass": false,
+    "want": [
+     "and",
+     "the",
+     "other",
+     "thing"
+    ],
+    "got": [
+     "any",
+     "other",
+     "thing"
+    ],
+    "missing": [
+     "and",
+     "the"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "any"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "And the other thing?",
+    "pass": true,
+    "want": [
+     "and",
+     "the",
+     "other",
+     "thing"
+    ],
+    "got": [
+     "and",
+     "the",
+     "other",
+     "thing"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 3:24 AM MT"
+  },
+  "D1.45": {
+   "id": "D1.45",
+   "piece": "rest.D1.m07",
+   "take": "rest.D1.m07.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Also handled.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m07.take1.wav",
+    "start": 4.79,
+    "end": 6.06
+   },
+   "sha256": "98512335b2b02132",
+   "first": {
+    "model": "small.en",
+    "heard": "Also handled.",
+    "pass": true,
+    "want": [
+     "also",
+     "handled"
+    ],
+    "got": [
+     "also",
+     "handled"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:24 AM MT"
+  },
+  "D1.46": {
+   "id": "D1.46",
+   "piece": "rest.D1.m07",
+   "take": "rest.D1.m07.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "What thing?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m07.take1.wav",
+    "start": 6.17,
+    "end": 7.23
+   },
+   "sha256": "d787373621f873ab",
+   "first": {
+    "model": "small.en",
+    "heard": "WHAT THING?!",
+    "pass": true,
+    "want": [
+     "what",
+     "thing"
+    ],
+    "got": [
+     "what",
+     "thing"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:24 AM MT"
+  },
+  "D1.47": {
+   "id": "D1.47",
+   "piece": "rest.D1.m07",
+   "take": "rest.D1.m07.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Play your cards, kid.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m07.take1.wav",
+    "start": 7.35,
+    "end": 8.85
+   },
+   "sha256": "2098aa86ef395f46",
+   "first": {
+    "model": "small.en",
+    "heard": "Play your cards, kid.",
+    "pass": true,
+    "want": [
+     "play",
+     "your",
+     "cards",
+     "kid"
+    ],
+    "got": [
+     "play",
+     "your",
+     "cards",
+     "kid"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:24 AM MT"
   }
  }
 }

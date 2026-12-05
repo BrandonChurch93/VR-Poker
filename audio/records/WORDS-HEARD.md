@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 163 cut files heard; 151 pass (10 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 19 not failed and named to listen to first.
+Counts: 169 cut files heard; 157 pass (11 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 19 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -48,7 +48,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (151)
+## Passed (157)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -118,6 +118,12 @@ None.
 | `B2.01` | rest.B2.m01 | Look at that, the new guy can play. | Look at that! The new guy can play! | not needed | passed |
 | `B2.02` | rest.B2.m01 | That's my buddy! I brought him! | That's my buddy! I brought him! | not needed | passed |
 | `B2.03` | rest.B2.m01 | Beginner's luck. | Heh, begin his luck. | Heh. Beginner's luck. | passed |
+| `D1.42` | rest.D1.m07 | Vince, that thing Thursday. | Vince that thing Thursday | not needed | passed |
+| `D1.43` | rest.D1.m07 | Handled. | handled | not needed | passed |
+| `D1.44` | rest.D1.m07 | And the other thing? | Any other thing? | And the other thing? | passed |
+| `D1.45` | rest.D1.m07 | Also handled. | Also handled. | not needed | passed |
+| `D1.46` | rest.D1.m07 | What thing? | WHAT THING?! | not needed | passed |
+| `D1.47` | rest.D1.m07 | Play your cards, kid. | Play your cards, kid. | not needed | passed |
 | `D1.99` | rest.D1.m10 | Are these cards sticky? | Are these cards sticky? | not needed | passed |
 | `D1.100` | rest.D1.m10 | They're seasoned. | They're seasoned! | not needed | passed |
 | `A1.10` | rest9 | One stack past the line, new guy. | One stack past the line, new guy. | not needed | passed |
