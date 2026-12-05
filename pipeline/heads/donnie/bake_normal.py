@@ -216,7 +216,10 @@ def bake(film_path, rough_path, out_path, S):
     mm = 0.001 if span < 5 else 1.0
     reach = S["reachMm"] * mm
     uv = R["UV"]; P = R["P"]; N = unit(R["N"])
-    tris = R["T"][R["skin"]]
+    own_ = R["skin"]
+    if S.get("ownFirst"):                   # only the first so many triangles of the primitive own texels (fit.py's unwrapped ones)
+        own_ = own_ & (np.arange(len(R["T"])) < int(S["ownFirst"]))
+    tris = R["T"][own_]
     e1 = P[tris[:, 1]] - P[tris[:, 0]]; e2 = P[tris[:, 2]] - P[tris[:, 0]]
     d1 = uv[tris[:, 1]] - uv[tris[:, 0]]; d2 = uv[tris[:, 2]] - uv[tris[:, 0]]
     area_uv = 0.5 * (d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0])

@@ -2,7 +2,7 @@
 
     blender --background --python bake_tier.py -- --source source.glb --tier donnie-head.film.glb --size 2048
             --skin source.skin.npy --hair source.hair.npy [--hair-size 1024] [--reach-mm 6]
-            [--fill 199,128,122] [--hair-fill 75,40,44] [--neck-under-mm -196] [--hair-pass 0] [--report x.json]
+            [--fill 199,128,122] [--hair-fill 75,40,44] [--neck-under-mm -196] [--hair-pass 0] [--own-first N] [--report x.json]
 
 --skin and --hair say yes or no for each of the source's triangles (his skin with brows, moustache and lips; his hair; his
 painted eyes are in neither, so no texel is drawn from them). The skin's texels are drawn from his skin and, where none of it
@@ -27,6 +27,7 @@ hair_fill = [int(v) / 255.0 for v in opt.get("hair-fill", "75,40,44").split(",")
 size = int(opt.get("size", 1024)); reach = float(opt.get("reach-mm", 6.0)); under = float(opt.get("neck-under-mm", -196.0)) * 0.001
 skin = dict(filmFirst=opt["skin"], filmSecond=opt["hair"], secondNotBelow=under, colourFill=fill, colourFillFirst=True, nearestAlong=0.7)
 hair = dict(filmKeep=opt["hair"], colourFill=hair_fill, colourFillFirst=True, nearestAlong=0.7)
+if "own-first" in opt: skin["ownFirst"] = int(opt["own-first"])
 passes = []
 if "donnie_clay_hair" in names:
     passes = [("skin", "donnie_clay_face", None, size, skin), ("hair", "donnie_clay_hair", None, int(opt.get("hair-size", 1024)), hair)]
