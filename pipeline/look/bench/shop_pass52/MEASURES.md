@@ -273,3 +273,24 @@ corners are drawn in one mesh, `shop.things.still`, with one material, rebuilt o
     `shop.things.still` is in the rough tier's list of materials that are not a bought thing's.
 - UNKNOWN: whether a picture differs by a pixel with it on. Nothing drawn yet.
 - Free space 856 MB.
+
+## The one still shape: the first pixel and draw counts on the page (B1173, 2a and 2b), not yet proofs
+
+MEASURED 23:25 to 23:28 UTC from clean trees, 1280x720, the rough tier, `manybought.mjs`; the pictures are in scratch
+and are drawn again before they are committed (the tool is being mended: it counted the one shape as a thing with
+no name, and the picture from above is drawn after the tool's own counting has switched shadows off and on).
+
+| Picture | `26f54d59` against `d0af8b5e` (the one shape on) | `26f54d59` against `d0af8b5e` with `--one-still off` |
+| --- | --- | --- |
+| 21 things, from the seat | 10 of 921,600 pixels; nine by 1 of 255 in one channel, one by 7 | 1 pixel, (254, 677), by 16 |
+| nine ordered, from the seat | 1 pixel, (771, 544), by 1 | 0 |
+| nine ordered, from above | 6 pixels, the largest step 42 | 0 |
+
+- The bar of 0 pixels from the seat is NOT met: 10 and 1.
+- Where, read on the pictures: the seat's ten are on the boombox (eight), on the camera's striped front (one) and on
+  the boombox seen through the bottle that stands before it (one). From above: four on the lower outline of the
+  camera, two on the felt's ring of beads (beside the lighter, beside the ashtray), which is no shape of the shop;
+  what moves those two is UNKNOWN and is read again with the tool mended.
+- Draws on the page: 21 things: the whole frame 130 without it, 117 with it; the shop alone 24 and 11; shapes of
+  bought things 22 and 9; 14 things in the one shape (5,998 corners, 4,932 triangles). Nine ordered (six had come):
+  the whole frame 109 and 107; 224 triangles more sent with it.
