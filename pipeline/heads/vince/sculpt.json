@@ -70,6 +70,17 @@
     "box": {"y": [0.085, 0.205], "z": [-0.105, 0.05]}, "fromXM": [0.110, 0.120], "lobeZM": -0.082, "backYM": 0.177, "tall": 1.37, "wide": 1.12, "standOffM": 0.013, "lowOutM": 0.004, "lowZM": [-0.01, -0.045], "lowNote": "MEASURED Dec 5 on the proof picture: the ears' lower halves stood 2.5 to 4.9 mm inside F2's at rows 430 to 490; they stand out lowOutM further, in full under lowZM[1], not at all over lowZM[0]"
   },
   "thumbMarks": {"count": 46, "seed": 7, "radiusM": [0.007, 0.013], "depthM": [0.00035, 0.0008]},
+  "browSetBack": {
+    "note": "P2 shows the brow of his left side (the side camera stands on his left) starting 50.5 mm in front of the eye's middle, about 8 mm behind the profile's outline, and ending 4.5 mm behind it; with F2's left brow (the same brow from the front, nose end to nose end, peak to peak, tail to tail) that puts the skin under the brow far behind the template's brow ridge, about as deep as the eye. backByX: [mm from the middle line, mm the skin is moved back]; middleByX: [mm from the middle line, the band's middle in mm over the eye line] (the mean of F2's two brows' middles); the band is halfBandMm to each side of that middle and fades to nothing fadeUpMm over it and fadeDownMm under it. noneWithinMm: nothing moves this near the middle line (the profile's outline is the middle line's). Both sides alike (P2 shows one side). Not met by this: F2's left brow has its outer end raised and P2's has not, so behind the peak P2's edges lie 6 to 9 mm under F2's at the same share of the way along; F2 holds from the front (B415).",
+    "on": true,
+    "backByX": [[0, 0], [7, 0], [13, 6.0], [21, 14.7], [31, 18.5], [43, 20.6], [55, 19.6], [67, 15.5], [77, 13.0], [82, 11.5], [87, 9.0], [91.5, 5.0], [97, 0], [140, 0]],
+    "middleByX": [[0, 40], [22, 40.3], [34, 41.8], [46, 45.0], [59, 48.5], [71, 51.0], [81, 48.0], [91, 37.0], [97, 30], [140, 30]],
+    "halfBandMm": 10.0,
+    "fadeUpMm": 34.0,
+    "fadeDownMm": 16.0,
+    "smoothPasses": 12,
+    "noneWithinMm": 5.0
+  },
   "brows": {
     "note": "each brow is a roll of dark clay stood on the skin: a wall straight off the skin (wallMm) with a quarter-round rim over it (rimRadiusMm) and a low crown (crownMm), lifted along the skin's normal (the mean normal within normalSmoothMm of each foot, so a crease under the roll does not turn it) and bound to the skin under it. sheet: the brow's edges on a COPY of F2's rest tile as brow_measure.py's mask reads them, column by column from the nose end to the tail: [x, lower edge z, upper edge z] in mm as the front frame shows them (x his left, z over the eye line). The builder puts the roll where the proof's front camera (frontFrame, metres from the middle of the eyes) shows exactly these edges with the rest face's shapes on (presets.json faces.rest; his left brow's outer end is raised in it). Under fullAtWideMm of width the wall, the rim and the crown shrink with the width, so the tail runs out to a point on the skin; the nose end keeps its full wall. hairsPitchM: combed grooves across the crown.",
     "sheet": {

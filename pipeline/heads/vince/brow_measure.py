@@ -5,7 +5,9 @@ The pair picture has the sheet's tile in its left 1200 columns and the head's st
 (the hair and the eye do). Five stations stand at 0.1, 0.3, 0.5, 0.7 and 0.9 of the SHEET's brow, by column; at each the
 upper and the lower edge of both brows are given in mm over the eye line, as the picture shows them (no allowance for
 the camera's nearness). From the front the station's place is mm to his left of the middle column; from the side it is
-mm behind the eye's middle. System Python (numpy, scipy, Pillow). Lead's B563 (3)(b)."""
+mm behind the eye's middle. The side camera stands on his LEFT (export_head.py shoot: centre + direction x distance,
+direction [1, 0, 0], and +x is his left), so the side picture shows his left brow, the one F2 shows on the picture's right
+with its outer end raised. System Python (numpy, scipy, Pillow). Lead's B563 (3)(b)."""
 import sys, json, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
@@ -13,7 +15,7 @@ view, path = sys.argv[1], sys.argv[2]
 im = np.asarray(Image.open(path).convert('RGB')).astype(int)
 MPP = {'front': 0.548384 / 896 * 1000, 'side': 0.436211 / 896 * 1000}[view]
 ROW0 = {'front': 448 + (-38.666) / MPP, 'side': 448 + (-4.0) / MPP}[view]       # the eye line's row
-BOX = {'front': {'R': (405, 255, 600, 400), 'L': (600, 255, 800, 400)}, 'side': {'R': (330, 270, 640, 440)}}[view]
+BOX = {'front': {'R': (405, 255, 600, 400), 'L': (600, 255, 800, 400)}, 'side': {'L': (330, 270, 640, 440)}}[view]
 def brow(a, box):
     x0, y0, x1, y1 = box; r = a[y0:y1, x0:x1]
     m = (r.max(2) < 125) & (r[:, :, 0] - r[:, :, 1:].min(2) < 22)      # dark and grey: the skin's shade under the brow is dark and red

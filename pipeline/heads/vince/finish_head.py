@@ -440,6 +440,24 @@ for dm in SC["domes"]["spots"]:
             e = eyes["L" if sgn > 0 else "R"]
             r2e = ((e["c"][0] - c[0]) / (dm["halfWide"] * 1e-3)) ** 2 + ((e["c"][2] - c[1]) / (dm["halfHigh"] * 1e-3)) ** 2
             e["c"][1] -= dm["h"] * 1e-3 * max(1 - r2e, 0.0) ** dm["steep"]
+# the brows' band set back: P2 shows the brow lying well behind the nose's root, on skin about as deep as the eye, where the
+# template has a ridge running out from the root over the eye. The skin is moved back by a table over |x| in a band that
+# follows the brow (its middle line by |x|), fading out above and below; nothing moves on the middle line, so the profile
+# stays, and nothing moves in x or z, so the front outline stays.
+SBK = SC["browSetBack"]
+if SBK.get("on", True):
+    _t = np.array(SBK["backByX"], dtype=float); _c = np.array(SBK["middleByX"], dtype=float)
+    _g = np.arange(0.0, 140.0, 0.5); _a = np.interp(_g, _t[:, 0], _t[:, 1]); _m = np.interp(_g, _c[:, 0], _c[:, 1])
+    for _ in range(int(SBK["smoothPasses"])):
+        _a[1:-1] = (_a[:-2] + 2 * _a[1:-1] + _a[2:]) / 4; _m[1:-1] = (_m[:-2] + 2 * _m[1:-1] + _m[2:]) / 4
+    _a[_g <= SBK["noneWithinMm"]] = 0.0
+    ax = np.abs(xz[:, 0]) * 1e3
+    dz = (xz[:, 1] - E["centreZM"]) * 1e3 - np.interp(ax, _g, _m)
+    wz = np.where(dz > 0, 1 - smooth(SBK["halfBandMm"], SBK["halfBandMm"] + SBK["fadeUpMm"], dz), 1 - smooth(SBK["halfBandMm"], SBK["halfBandMm"] + SBK["fadeDownMm"], -dz))
+    set_back = np.interp(ax, _g, _a) * wz * 1e-3
+    V[face, 1] += set_back
+    REC["browSetBack"] = {"mostMm": round(float(set_back.max()) * 1e3, 2), "pointsMoved1mmOrMore": int((set_back > 1e-3).sum()),
+                          "onTheMiddleLineMm": round(float(set_back[ax < 3.0].max()) * 1e3, 3)}
 # nothing is sculpted on the lid edges or the lips' meeting line (they must still shut)
 lip_z = float(S_xz[[13, 14], 1].mean())
 guard = np.ones(len(V))
