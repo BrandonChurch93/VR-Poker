@@ -125,6 +125,8 @@ interface Reach {
   atReach: { handToThingM: number; thingWhere: string; thingGoneM: number } | null;
   atLeaving: { handToThingM: number; handGoneM: number } | null;
   atLanding: { handToThingM: number; handGoneM: number } | null;
+  /** B528: over the steps shown, the least distance of each hold to where the thing lay before it moved (and the step), and to where it landed. */
+  nearest: { toStart: Record<"L" | "R", { m: number; step: number }>; toLanding: Record<"L" | "R", { m: number; step: number }>; start: [number, number, number]; landing: [number, number, number] } | null;
 }
 const turns: Turn[] = [];
 const reaches: Reach[] = [];
@@ -188,7 +190,7 @@ for (const seed of seeds) {
       seed, man: o.man, action: o.action, variant: o.variant, since: o.since, until: endTick, performance: o.performance, hand: side,
       stepsShown: shown, reachStep: reach.step, reachTick, reachM: reach.m,
       thing, thingKind: thing ? gone.get(thing)!.kind : null, thingFlew: thing ? gone.get(thing)!.flew : null, leftTick: thing ? gone.get(thing)!.first : null, landedTick: thing ? gone.get(thing)!.last : null,
-      atReach: null, atLeaving: null, atLanding: null,
+      atReach: null, atLeaving: null, atLanding: null, nearest: null,
     };
     if (thing) {
       const e = gone.get(thing)!;
@@ -204,6 +206,12 @@ for (const seed of seeds) {
       out.atLeaving = { handToThingM: d(handAt(e.first), e.start), handGoneM: handAt(e.first).distanceTo(hand[side][0]!) };
       const l = placeAt(e.last);
       out.atLanding = { handToThingM: d(handAt(e.last), l.p), handGoneM: handAt(e.last).distanceTo(hand[side][0]!) };
+      const least = (sd: "L" | "R", p: readonly number[]): { m: number; step: number } => {
+        let m = Infinity, step = 0;
+        hand[sd].forEach((h, i) => { const x = d(h, p); if (x < m) { m = x; step = i; } });
+        return { m, step };
+      };
+      out.nearest = { toStart: { L: least("L", e.start), R: least("R", e.start) }, toLanding: { L: least("L", l.p), R: least("R", l.p) }, start: e.start, landing: l.p };
     }
     reaches.push(out);
   };
