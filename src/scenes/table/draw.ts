@@ -288,7 +288,10 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     const shrink = Math.min(box[0] / widthM, box[2] / heightM);
     const pw = widthM * shrink;
     const ph = heightM * shrink;
-    const geo = new THREE.PlaneGeometry(pw, ph, 8, 10);
+    // B431 (4): rough tier <= 16 triangles (2x2 = 8 tris); film tier keeps the 8x10 dog-ear mesh.
+    const segsX = stage.tier === "rough" ? 2 : 8;
+    const segsY = stage.tier === "rough" ? 2 : 10;
+    const geo = new THREE.PlaneGeometry(pw, ph, segsX, segsY);
     // Subtle physical dog-ear lift on the lower-right corner (+x, -y in PlaneGeometry before -PI/2 X rotation).
     const pos = geo.getAttribute("position");
     const hw = pw / 2;
@@ -319,7 +322,7 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     face.name = "ranking_card face";
     face.rotation.x = -Math.PI / 2;
     face.position.y = Math.max(box[1], 0.0008) / 2 + 0.0002;
-    face.castShadow = true;
+    face.castShadow = false;
     face.receiveShadow = true;
     face.userData.readAt = { widthM, heightM, shrink };
     stage.standIn("table.words.ranking-card", face);
