@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 514 cut files heard; 484 pass (25 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
+Counts: 517 cut files heard; 487 pass (26 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -70,7 +70,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (484)
+## Passed (487)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -315,6 +315,9 @@ None.
 | `G4.01` | rest.G4.m01 | Is that my hairspray? | Is that my hairspray? | not needed | passed |
 | `G4.02` | rest.G4.m01 | Not anymore. | Not anymore. | not needed | passed |
 | `G4.17` | rest.G4.m10 | Are we playing? | Are we playin'? | Are we playing? | passed |
+| `G5.13` | rest.G5.m11 | What is that? What's... is that hair? That's hair! | What is that? Is that hair? That's hair! | What is that? What's... is that hair? That's hair! | passed |
+| `G5.14` | rest.G5.m11 | Uncle Sal... you're beautiful. | Uncle Sal, you're beautiful. | not needed | passed |
+| `G5.r02` | rest.G5.m11 | (no words: a cue or a wordless sound) | Huh... | not needed | passed |
 | `A1.06` | rest9 | Ten bucks buys you five cards and a dream. | Ten bucks buys you five cards and a dream. | not needed | passed |
 | `A1.10` | rest9 | One stack past the line, new guy. | One stack past the line, new guy. | not needed | passed |
 | `A1.11` | rest9 | We're all waiting on your ten, new guy. | We're all waiting on your 10, new guy. | not needed | passed |

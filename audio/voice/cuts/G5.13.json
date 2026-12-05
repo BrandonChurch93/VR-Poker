@@ -1,0 +1,626 @@
+{
+ "id": "G5.13",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.G5.m11",
+ "take": "rest.G5.m11.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[whispered, then loud] [inhales sharply] What is that? What's... is that hair? That's hair!",
+ "scene": {
+  "file": "audio/voice/source/rest.G5.m11.take1.remake.wav",
+  "start": 0.06,
+  "end": 4.68
+ },
+ "seconds": 4.62,
+ "words": {
+  "start": 0.74,
+  "end": 4.767
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.743,
+   "end": 0.743
+  },
+  {
+   "c": " ",
+   "start": 0.743,
+   "end": 0.743
+  },
+  {
+   "c": "W",
+   "start": 0.743,
+   "end": 0.783
+  },
+  {
+   "c": "h",
+   "start": 0.783,
+   "end": 0.824
+  },
+  {
+   "c": "a",
+   "start": 0.824,
+   "end": 0.844
+  },
+  {
+   "c": "t",
+   "start": 0.844,
+   "end": 0.884
+  },
+  {
+   "c": " ",
+   "start": 0.884,
+   "end": 0.964
+  },
+  {
+   "c": "i",
+   "start": 0.964,
+   "end": 0.984
+  },
+  {
+   "c": "s",
+   "start": 0.984,
+   "end": 1.024
+  },
+  {
+   "c": " ",
+   "start": 1.024,
+   "end": 1.105
+  },
+  {
+   "c": "t",
+   "start": 1.105,
+   "end": 1.125
+  },
+  {
+   "c": "h",
+   "start": 1.125,
+   "end": 1.225
+  },
+  {
+   "c": "a",
+   "start": 1.225,
+   "end": 1.265
+  },
+  {
+   "c": "t",
+   "start": 1.265,
+   "end": 1.306
+  },
+  {
+   "c": "?",
+   "start": 1.306,
+   "end": 1.306
+  },
+  {
+   "c": " ",
+   "start": 1.306,
+   "end": 1.768
+  },
+  {
+   "c": "W",
+   "start": 1.768,
+   "end": 1.788
+  },
+  {
+   "c": "h",
+   "start": 1.788,
+   "end": 1.848
+  },
+  {
+   "c": "a",
+   "start": 1.848,
+   "end": 1.868
+  },
+  {
+   "c": "t",
+   "start": 1.868,
+   "end": 1.888
+  },
+  {
+   "c": "'",
+   "start": 1.888,
+   "end": 1.908
+  },
+  {
+   "c": "s",
+   "start": 1.908,
+   "end": 1.948
+  },
+  {
+   "c": ".",
+   "start": 1.948,
+   "end": 1.948
+  },
+  {
+   "c": ".",
+   "start": 1.948,
+   "end": 1.948
+  },
+  {
+   "c": ".",
+   "start": 1.948,
+   "end": 1.948
+  },
+  {
+   "c": " ",
+   "start": 1.948,
+   "end": 2.511
+  },
+  {
+   "c": "i",
+   "start": 2.511,
+   "end": 2.531
+  },
+  {
+   "c": "s",
+   "start": 2.531,
+   "end": 2.571
+  },
+  {
+   "c": " ",
+   "start": 2.571,
+   "end": 2.611
+  },
+  {
+   "c": "t",
+   "start": 2.611,
+   "end": 2.631
+  },
+  {
+   "c": "h",
+   "start": 2.631,
+   "end": 2.672
+  },
+  {
+   "c": "a",
+   "start": 2.672,
+   "end": 2.712
+  },
+  {
+   "c": "t",
+   "start": 2.712,
+   "end": 2.732
+  },
+  {
+   "c": " ",
+   "start": 2.732,
+   "end": 2.893
+  },
+  {
+   "c": "h",
+   "start": 2.893,
+   "end": 3.013
+  },
+  {
+   "c": "a",
+   "start": 3.013,
+   "end": 3.073
+  },
+  {
+   "c": "i",
+   "start": 3.073,
+   "end": 3.134
+  },
+  {
+   "c": "r",
+   "start": 3.134,
+   "end": 3.174
+  },
+  {
+   "c": "?",
+   "start": 3.174,
+   "end": 3.174
+  },
+  {
+   "c": " ",
+   "start": 3.174,
+   "end": 3.736
+  },
+  {
+   "c": "T",
+   "start": 3.736,
+   "end": 3.756
+  },
+  {
+   "c": "h",
+   "start": 3.756,
+   "end": 3.796
+  },
+  {
+   "c": "a",
+   "start": 3.796,
+   "end": 3.837
+  },
+  {
+   "c": "t",
+   "start": 3.837,
+   "end": 3.877
+  },
+  {
+   "c": "'",
+   "start": 3.877,
+   "end": 3.897
+  },
+  {
+   "c": "s",
+   "start": 3.897,
+   "end": 3.937
+  },
+  {
+   "c": " ",
+   "start": 3.937,
+   "end": 3.977
+  },
+  {
+   "c": "h",
+   "start": 3.977,
+   "end": 4.138
+  },
+  {
+   "c": "a",
+   "start": 4.138,
+   "end": 4.399
+  },
+  {
+   "c": "i",
+   "start": 4.399,
+   "end": 4.459
+  },
+  {
+   "c": "r",
+   "start": 4.459,
+   "end": 4.479
+  },
+  {
+   "c": "!",
+   "start": 4.479,
+   "end": 4.479
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "What",
+   "start": 0.743,
+   "end": 0.884
+  },
+  {
+   "w": "is",
+   "start": 0.964,
+   "end": 1.024
+  },
+  {
+   "w": "that?",
+   "start": 1.105,
+   "end": 1.306
+  },
+  {
+   "w": "What's...",
+   "start": 1.768,
+   "end": 1.948
+  },
+  {
+   "w": "is",
+   "start": 2.511,
+   "end": 2.571
+  },
+  {
+   "w": "that",
+   "start": 2.611,
+   "end": 2.732
+  },
+  {
+   "w": "hair?",
+   "start": 2.893,
+   "end": 3.174
+  },
+  {
+   "w": "That's",
+   "start": 3.736,
+   "end": 3.937
+  },
+  {
+   "w": "hair!",
+   "start": 3.977,
+   "end": 4.479
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "47a177d2f35b2f39",
+  "sound": {
+   "from": 0.03,
+   "to": 4.5
+  },
+  "firstWordAfterSound": 0.713,
+  "movedBy": {
+   "start": {
+    "w": "hair!",
+    "by": 0.363,
+    "timing": 4.34,
+    "tool": 3.977
+   },
+   "end": {
+    "w": "hair!",
+    "by": 0.261,
+    "timing": 4.74,
+    "tool": 4.479
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "hair!"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.013,
+   "end": 0.02
+  },
+  {
+   "c": " ",
+   "start": 0.7,
+   "end": 0.74
+  },
+  {
+   "c": "W",
+   "start": 0.74,
+   "end": 0.76
+  },
+  {
+   "c": "h",
+   "start": 0.76,
+   "end": 0.78
+  },
+  {
+   "c": "a",
+   "start": 0.78,
+   "end": 0.8
+  },
+  {
+   "c": "t",
+   "start": 0.8,
+   "end": 0.82
+  },
+  {
+   "c": " ",
+   "start": 0.82,
+   "end": 0.9
+  },
+  {
+   "c": "i",
+   "start": 0.9,
+   "end": 0.98
+  },
+  {
+   "c": "s",
+   "start": 0.98,
+   "end": 1.06
+  },
+  {
+   "c": " ",
+   "start": 1.06,
+   "end": 1.14
+  },
+  {
+   "c": "t",
+   "start": 1.14,
+   "end": 1.18
+  },
+  {
+   "c": "h",
+   "start": 1.18,
+   "end": 1.22
+  },
+  {
+   "c": "a",
+   "start": 1.22,
+   "end": 1.26
+  },
+  {
+   "c": "t",
+   "start": 1.26,
+   "end": 1.3
+  },
+  {
+   "c": "?",
+   "start": 1.3,
+   "end": 1.54
+  },
+  {
+   "c": " ",
+   "start": 1.54,
+   "end": 1.78
+  },
+  {
+   "c": "W",
+   "start": 1.78,
+   "end": 1.8
+  },
+  {
+   "c": "h",
+   "start": 1.8,
+   "end": 1.82
+  },
+  {
+   "c": "a",
+   "start": 1.82,
+   "end": 1.84
+  },
+  {
+   "c": "t",
+   "start": 1.84,
+   "end": 1.86
+  },
+  {
+   "c": "'",
+   "start": 1.86,
+   "end": 1.94
+  },
+  {
+   "c": "s",
+   "start": 1.94,
+   "end": 2.02
+  },
+  {
+   "c": ".",
+   "start": 2.02,
+   "end": 2.087
+  },
+  {
+   "c": ".",
+   "start": 2.087,
+   "end": 2.153
+  },
+  {
+   "c": ".",
+   "start": 2.153,
+   "end": 2.22
+  },
+  {
+   "c": " ",
+   "start": 2.22,
+   "end": 2.42
+  },
+  {
+   "c": "i",
+   "start": 2.42,
+   "end": 2.5
+  },
+  {
+   "c": "s",
+   "start": 2.5,
+   "end": 2.58
+  },
+  {
+   "c": " ",
+   "start": 2.58,
+   "end": 2.66
+  },
+  {
+   "c": "t",
+   "start": 2.66,
+   "end": 2.68
+  },
+  {
+   "c": "h",
+   "start": 2.68,
+   "end": 2.7
+  },
+  {
+   "c": "a",
+   "start": 2.7,
+   "end": 2.72
+  },
+  {
+   "c": "t",
+   "start": 2.72,
+   "end": 2.74
+  },
+  {
+   "c": " ",
+   "start": 2.74,
+   "end": 2.9
+  },
+  {
+   "c": "h",
+   "start": 2.9,
+   "end": 2.98
+  },
+  {
+   "c": "a",
+   "start": 2.98,
+   "end": 3.06
+  },
+  {
+   "c": "i",
+   "start": 3.06,
+   "end": 3.14
+  },
+  {
+   "c": "r",
+   "start": 3.14,
+   "end": 3.22
+  },
+  {
+   "c": "?",
+   "start": 3.22,
+   "end": 3.46
+  },
+  {
+   "c": " ",
+   "start": 3.46,
+   "end": 3.7
+  },
+  {
+   "c": "T",
+   "start": 3.7,
+   "end": 3.74
+  },
+  {
+   "c": "h",
+   "start": 3.74,
+   "end": 3.78
+  },
+  {
+   "c": "a",
+   "start": 3.78,
+   "end": 3.82
+  },
+  {
+   "c": "t",
+   "start": 3.82,
+   "end": 3.86
+  },
+  {
+   "c": "'",
+   "start": 3.86,
+   "end": 3.9
+  },
+  {
+   "c": "s",
+   "start": 3.9,
+   "end": 3.94
+  },
+  {
+   "c": " ",
+   "start": 3.94,
+   "end": 4.34
+  },
+  {
+   "c": "h",
+   "start": 4.34,
+   "end": 4.44
+  },
+  {
+   "c": "a",
+   "start": 4.44,
+   "end": 4.54
+  },
+  {
+   "c": "i",
+   "start": 4.54,
+   "end": 4.64
+  },
+  {
+   "c": "r",
+   "start": 4.64,
+   "end": 4.74
+  },
+  {
+   "c": "!",
+   "start": 4.74,
+   "end": 4.767
+  }
+ ]
+}

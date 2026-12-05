@@ -63091,6 +63091,262 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:03 PM MT",
    "file": "out/work/sound/rest-cuts/rest.G5.m11.take1/G5.r02.wav"
+  },
+  "ef61d8a547f5853f039465afc2ae9f52c2a737d0230f76db5b34561eb8735972:small.en": {
+   "text": "What is that? What's... Is that hair? That's hair! Hm. Uncle Sal, you're beautiful.",
+   "words": [
+    {
+     "w": "What",
+     "start": 0,
+     "end": 0.92,
+     "p": 0.561
+    },
+    {
+     "w": "is",
+     "start": 0.92,
+     "end": 1.08,
+     "p": 0.952
+    },
+    {
+     "w": "that?",
+     "start": 1.08,
+     "end": 1.4,
+     "p": 0.996
+    },
+    {
+     "w": "What's...",
+     "start": 1.84,
+     "end": 2.54,
+     "p": 0.525
+    },
+    {
+     "w": "Is",
+     "start": 2.54,
+     "end": 2.62,
+     "p": 0.584
+    },
+    {
+     "w": "that",
+     "start": 2.62,
+     "end": 2.78,
+     "p": 0.994
+    },
+    {
+     "w": "hair?",
+     "start": 2.78,
+     "end": 3.22,
+     "p": 0.915
+    },
+    {
+     "w": "That's",
+     "start": 3.74,
+     "end": 4.08,
+     "p": 0.904
+    },
+    {
+     "w": "hair!",
+     "start": 4.08,
+     "end": 4.38,
+     "p": 0.839
+    },
+    {
+     "w": "Hm.",
+     "start": 4.92,
+     "end": 5.18,
+     "p": 0.277
+    },
+    {
+     "w": "Uncle",
+     "start": 6.24,
+     "end": 6.24,
+     "p": 0.985
+    },
+    {
+     "w": "Sal,",
+     "start": 6.24,
+     "end": 6.66,
+     "p": 0.992
+    },
+    {
+     "w": "you're",
+     "start": 7.22,
+     "end": 7.8,
+     "p": 0.961
+    },
+    {
+     "w": "beautiful.",
+     "start": 7.8,
+     "end": 8.24,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:03 PM MT",
+   "file": "audio/voice/source/rest.G5.m11.take1.remake.wav"
+  },
+  "47a177d2f35b2f39e65320cf11987592c5cbe01b67d6d335a91283d6f7713669:small.en": {
+   "text": "What is that? Is that hair? That's hair!",
+   "words": [
+    {
+     "w": "What",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.517
+    },
+    {
+     "w": "is",
+     "start": 0.86,
+     "end": 1.02,
+     "p": 0.957
+    },
+    {
+     "w": "that?",
+     "start": 1.02,
+     "end": 1.34,
+     "p": 0.995
+    },
+    {
+     "w": "Is",
+     "start": 1.8,
+     "end": 1.96,
+     "p": 0.245
+    },
+    {
+     "w": "that",
+     "start": 1.96,
+     "end": 2.72,
+     "p": 0.991
+    },
+    {
+     "w": "hair?",
+     "start": 2.72,
+     "end": 3.16,
+     "p": 0.896
+    },
+    {
+     "w": "That's",
+     "start": 3.68,
+     "end": 4.02,
+     "p": 0.821
+    },
+    {
+     "w": "hair!",
+     "start": 4.02,
+     "end": 4.26,
+     "p": 0.799
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:03 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G5.m11.take1.remake/G5.13.wav"
+  },
+  "c59a6c94eb9bbd53d59e7b9f40fe09a779a3c44e8badbb241229c735d2adf7cf:small.en": {
+   "text": "Uncle Sal, you're beautiful.",
+   "words": [
+    {
+     "w": "Uncle",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.962
+    },
+    {
+     "w": "Sal,",
+     "start": 0.28,
+     "end": 0.7,
+     "p": 0.99
+    },
+    {
+     "w": "you're",
+     "start": 1.34,
+     "end": 1.84,
+     "p": 0.978
+    },
+    {
+     "w": "beautiful.",
+     "start": 1.84,
+     "end": 2.26,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:03 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G5.m11.take1.remake/G5.14.wav"
+  },
+  "87b1de40903db5081b40e08dde7a3a5aca6ed3b49939e8c3cfe544144047cb6f:small.en": {
+   "text": "Huh...",
+   "words": [
+    {
+     "w": "Huh...",
+     "start": 0,
+     "end": 0.72,
+     "p": 0.269
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:03 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G5.m11.take1.remake/G5.r02.wav"
+  },
+  "47a177d2f35b2f39e65320cf11987592c5cbe01b67d6d335a91283d6f7713669:medium.en": {
+   "text": "What is that? What's... is that hair? That's hair!",
+   "words": [
+    {
+     "w": "What",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.567
+    },
+    {
+     "w": "is",
+     "start": 0.86,
+     "end": 1.04,
+     "p": 0.975
+    },
+    {
+     "w": "that?",
+     "start": 1.04,
+     "end": 1.38,
+     "p": 0.997
+    },
+    {
+     "w": "What's...",
+     "start": 1.84,
+     "end": 2.46,
+     "p": 0.626
+    },
+    {
+     "w": "is",
+     "start": 2.46,
+     "end": 2.6,
+     "p": 0.385
+    },
+    {
+     "w": "that",
+     "start": 2.6,
+     "end": 2.76,
+     "p": 0.995
+    },
+    {
+     "w": "hair?",
+     "start": 2.76,
+     "end": 3.16,
+     "p": 0.903
+    },
+    {
+     "w": "That's",
+     "start": 3.72,
+     "end": 4.02,
+     "p": 0.829
+    },
+    {
+     "w": "hair!",
+     "start": 4.02,
+     "end": 4.32,
+     "p": 0.88
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:03 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G5.m11.take1.remake/G5.13.wav"
   }
  },
  "rows": {
@@ -88791,6 +89047,172 @@
    "listenFirst": true,
    "by": "both hearings",
    "when": "Dec 5, 2026, 2:01 PM MT"
+  },
+  "G5.13": {
+   "id": "G5.13",
+   "piece": "rest.G5.m11",
+   "take": "rest.G5.m11.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "What is that? What's... is that hair? That's hair!",
+   "cut": {
+    "file": "audio/voice/source/rest.G5.m11.take1.remake.wav",
+    "start": 0.06,
+    "end": 4.68
+   },
+   "sha256": "47a177d2f35b2f39",
+   "first": {
+    "model": "small.en",
+    "heard": "What is that? Is that hair? That's hair!",
+    "pass": false,
+    "want": [
+     "what",
+     "is",
+     "that",
+     "whats",
+     "is",
+     "that",
+     "hair",
+     "thats",
+     "hair"
+    ],
+    "got": [
+     "what",
+     "is",
+     "that",
+     "is",
+     "that",
+     "hair",
+     "thats",
+     "hair"
+    ],
+    "missing": [
+     "whats"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "What is that? What's... is that hair? That's hair!",
+    "pass": true,
+    "want": [
+     "what",
+     "is",
+     "that",
+     "whats",
+     "is",
+     "that",
+     "hair",
+     "thats",
+     "hair"
+    ],
+    "got": [
+     "what",
+     "is",
+     "that",
+     "whats",
+     "is",
+     "that",
+     "hair",
+     "thats",
+     "hair"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 2:03 PM MT"
+  },
+  "G5.14": {
+   "id": "G5.14",
+   "piece": "rest.G5.m11",
+   "take": "rest.G5.m11.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Uncle Sal... you're beautiful.",
+   "cut": {
+    "file": "audio/voice/source/rest.G5.m11.take1.remake.wav",
+    "start": 5.95,
+    "end": 8.72
+   },
+   "sha256": "c59a6c94eb9bbd53",
+   "first": {
+    "model": "small.en",
+    "heard": "Uncle Sal, you're beautiful.",
+    "pass": true,
+    "want": [
+     "uncle",
+     "sal",
+     "youre",
+     "beautiful"
+    ],
+    "got": [
+     "uncle",
+     "sal",
+     "youre",
+     "beautiful"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:03 PM MT"
+  },
+  "G5.r02": {
+   "id": "G5.r02",
+   "piece": "rest.G5.m11",
+   "take": "rest.G5.m11.take1.remake",
+   "kind": "cue",
+   "alone": false,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/rest.G5.m11.take1.remake.wav",
+    "start": 4.77,
+    "end": 5.53
+   },
+   "sha256": "87b1de40903db508",
+   "first": {
+    "model": "small.en",
+    "heard": "Huh...",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "huh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:03 PM MT"
   }
  }
 }
