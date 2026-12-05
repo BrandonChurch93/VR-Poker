@@ -1,0 +1,530 @@
+{
+ "card": {
+  "middle": [
+   0,
+   0.766,
+   0.24
+  ],
+  "size": [
+   0.1899999976158142,
+   0.0015999999595806003,
+   0.125
+  ],
+  "seenOnFrame1": true,
+  "times": 3,
+  "fovDegrees": 26.27556255681157,
+  "pictures": [
+   {
+    "file": "r_1c.jpg",
+    "frame": 1514,
+    "tick": 3028,
+    "shop": {
+     "tick": 2611,
+     "orders": [
+      {
+       "uid": "bought.9",
+       "item": "camera",
+       "tick": 2610
+      }
+     ],
+     "cardDollars": 60,
+     "bought": [
+      "bought.1:lighter",
+      "bought.2:glass",
+      "bought.3:whiskey_bottle",
+      "bought.4:peanuts",
+      "bought.5:hairspray",
+      "bought.6:beer",
+      "bought.7:ball",
+      "bought.8:quarters"
+     ],
+     "serve": null
+    }
+   },
+   {
+    "file": "r_4c.jpg",
+    "frame": 1887,
+    "tick": 3774,
+    "shop": {
+     "tick": 3273,
+     "orders": [],
+     "cardDollars": 60,
+     "bought": [
+      "bought.1:lighter",
+      "bought.2:glass",
+      "bought.3:whiskey_bottle",
+      "bought.4:peanuts",
+      "bought.5:hairspray",
+      "bought.6:beer",
+      "bought.7:ball",
+      "bought.8:quarters",
+      "bought.9:camera"
+     ],
+     "serve": null
+    }
+   }
+  ]
+ },
+ "commit": "e7dc2fee40388ea9640a420fa095996aaf068150",
+ "what": "the cap on bought things, from the seat",
+ "tier": "rough",
+ "preset": "shop.lighter",
+ "seed": 1987,
+ "takeSha256": "6237571184a2e6f6aaa84a7d92b7c12397861f0999f5f1d4731658fc9c6ce05b",
+ "bought": [
+  "lighter",
+  "glass",
+  "whiskey_bottle",
+  "peanuts",
+  "hairspray",
+  "beer",
+  "ball",
+  "quarters",
+  "camera"
+ ],
+ "ninthBoughtAtTick": 2610,
+ "headTurnsAtTick": 3029,
+ "headTurnsBackAtTick": 3451,
+ "headYawDegrees": -170,
+ "headPitchDegrees": -35,
+ "lastTick": 3773,
+ "firstTickAThingIsAway": 3046,
+ "went": [
+  {
+   "thing": "bought.4",
+   "item": "peanuts",
+   "order": "bought.4",
+   "where": "floor",
+   "p": [
+    0.34,
+    0.025,
+    0.72
+   ]
+  }
+ ],
+ "standingBefore": [
+  {
+   "thing": "bought.1",
+   "item": "lighter",
+   "order": "bought.1",
+   "where": "table",
+   "p": [
+    0.23,
+    0.775,
+    0.12
+   ]
+  },
+  {
+   "thing": "bought.2",
+   "item": "glass",
+   "order": "bought.2",
+   "where": "table",
+   "p": [
+    0.17,
+    0.783,
+    0.09
+   ]
+  },
+  {
+   "thing": "bought.3",
+   "item": "whiskey_bottle",
+   "order": "bought.3",
+   "where": "floor",
+   "p": [
+    0.352,
+    0.14,
+    0.86
+   ]
+  },
+  {
+   "thing": "bought.4",
+   "item": "peanuts",
+   "order": "bought.4",
+   "where": "floor",
+   "p": [
+    0.34,
+    0.025,
+    0.72
+   ]
+  },
+  {
+   "thing": "bought.5",
+   "item": "hairspray",
+   "order": "bought.5",
+   "where": "table",
+   "p": [
+    -0.18,
+    0.828,
+    0.07
+   ]
+  },
+  {
+   "thing": "bought.6",
+   "item": "beer",
+   "order": "bought.6",
+   "where": "table",
+   "p": [
+    -0.17,
+    0.855,
+    0
+   ]
+  },
+  {
+   "thing": "bought.7",
+   "item": "ball",
+   "order": "bought.7",
+   "where": "table",
+   "p": [
+    0.17,
+    0.77,
+    0.01
+   ]
+  },
+  {
+   "thing": "bought.8",
+   "item": "quarters",
+   "order": "bought.8",
+   "where": "floor",
+   "p": [
+    0.34,
+    0.012,
+    0.6
+   ]
+  }
+ ],
+ "standingAfter": [
+  {
+   "thing": "bought.1",
+   "item": "lighter",
+   "order": "bought.1",
+   "where": "table",
+   "p": [
+    0.23,
+    0.775,
+    0.12
+   ]
+  },
+  {
+   "thing": "bought.2",
+   "item": "glass",
+   "order": "bought.2",
+   "where": "table",
+   "p": [
+    0.17,
+    0.783,
+    0.09
+   ]
+  },
+  {
+   "thing": "bought.3",
+   "item": "whiskey_bottle",
+   "order": "bought.3",
+   "where": "floor",
+   "p": [
+    0.352,
+    0.14,
+    0.86
+   ]
+  },
+  {
+   "thing": "bought.5",
+   "item": "hairspray",
+   "order": "bought.5",
+   "where": "table",
+   "p": [
+    -0.18,
+    0.828,
+    0.07
+   ]
+  },
+  {
+   "thing": "bought.6",
+   "item": "beer",
+   "order": "bought.6",
+   "where": "table",
+   "p": [
+    -0.17,
+    0.855,
+    0
+   ]
+  },
+  {
+   "thing": "bought.7",
+   "item": "ball",
+   "order": "bought.7",
+   "where": "table",
+   "p": [
+    0.17,
+    0.77,
+    0.01
+   ]
+  },
+  {
+   "thing": "bought.8",
+   "item": "quarters",
+   "order": "bought.8",
+   "where": "floor",
+   "p": [
+    0.34,
+    0.012,
+    0.6
+   ]
+  }
+ ],
+ "standingAtTheEnd": [
+  {
+   "thing": "bought.1",
+   "item": "lighter",
+   "order": "bought.1",
+   "where": "table",
+   "p": [
+    0.23,
+    0.775,
+    0.12
+   ]
+  },
+  {
+   "thing": "bought.2",
+   "item": "glass",
+   "order": "bought.2",
+   "where": "table",
+   "p": [
+    0.17,
+    0.783,
+    0.09
+   ]
+  },
+  {
+   "thing": "bought.3",
+   "item": "whiskey_bottle",
+   "order": "bought.3",
+   "where": "floor",
+   "p": [
+    0.352,
+    0.14,
+    0.86
+   ]
+  },
+  {
+   "thing": "bought.5",
+   "item": "hairspray",
+   "order": "bought.5",
+   "where": "table",
+   "p": [
+    -0.18,
+    0.828,
+    0.07
+   ]
+  },
+  {
+   "thing": "bought.6",
+   "item": "beer",
+   "order": "bought.6",
+   "where": "table",
+   "p": [
+    -0.17,
+    0.855,
+    0
+   ]
+  },
+  {
+   "thing": "bought.7",
+   "item": "ball",
+   "order": "bought.7",
+   "where": "table",
+   "p": [
+    0.17,
+    0.77,
+    0.01
+   ]
+  },
+  {
+   "thing": "bought.8",
+   "item": "quarters",
+   "order": "bought.8",
+   "where": "floor",
+   "p": [
+    0.34,
+    0.012,
+    0.6
+   ]
+  },
+  {
+   "thing": "bought.9",
+   "item": "camera",
+   "order": "bought.9",
+   "where": "floor",
+   "p": [
+    0.52,
+    0.048,
+    0.48
+   ]
+  }
+ ],
+ "mostStandingOnAnyTick": 8,
+ "ticksPerFrame": 2,
+ "pictures": [
+  {
+   "file": "r_1.jpg",
+   "frame": 1514,
+   "tick": 3028,
+   "headYawDegrees": 0,
+   "thingFromStraightAheadDegrees": 48.4,
+   "view": "the player's eyes",
+   "camera": null
+  },
+  {
+   "file": "r_1p.jpg",
+   "frame": 1514,
+   "tick": 3028,
+   "headYawDegrees": 0,
+   "thingFromStraightAheadDegrees": 48.4,
+   "view": "free camera",
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     0.34,
+     0.025,
+     0.72
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "file": "r_2.jpg",
+   "frame": 1522,
+   "tick": 3044,
+   "headYawDegrees": -128,
+   "thingFromStraightAheadDegrees": 74.4,
+   "view": "the player's eyes",
+   "camera": null
+  },
+  {
+   "file": "r_2p.jpg",
+   "frame": 1522,
+   "tick": 3044,
+   "headYawDegrees": -128,
+   "thingFromStraightAheadDegrees": 74.4,
+   "view": "free camera",
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     0.34,
+     0.025,
+     0.72
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "file": "r_3.jpg",
+   "frame": 1523,
+   "tick": 3046,
+   "headYawDegrees": -144,
+   "thingFromStraightAheadDegrees": 82.4,
+   "view": "the player's eyes",
+   "camera": null
+  },
+  {
+   "file": "r_3p.jpg",
+   "frame": 1523,
+   "tick": 3046,
+   "headYawDegrees": -144,
+   "thingFromStraightAheadDegrees": 82.4,
+   "view": "free camera",
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     0.34,
+     0.025,
+     0.72
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "file": "r_4.jpg",
+   "frame": 1887,
+   "tick": 3774,
+   "headYawDegrees": 0,
+   "thingFromStraightAheadDegrees": 48.4,
+   "view": "the player's eyes",
+   "camera": null
+  },
+  {
+   "file": "r_4p.jpg",
+   "frame": 1887,
+   "tick": 3774,
+   "headYawDegrees": 0,
+   "thingFromStraightAheadDegrees": 48.4,
+   "view": "free camera",
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     0.34,
+     0.025,
+     0.72
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "file": "r_1c.jpg",
+   "frame": 1514,
+   "tick": 3028,
+   "headYawDegrees": 0,
+   "thingFromStraightAheadDegrees": 48.4,
+   "view": "free camera",
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     0,
+     0.766,
+     0.24
+    ],
+    "fov": 26.27556255681157
+   }
+  },
+  {
+   "file": "r_4c.jpg",
+   "frame": 1887,
+   "tick": 3774,
+   "headYawDegrees": 0,
+   "thingFromStraightAheadDegrees": 48.4,
+   "view": "free camera",
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     0,
+     0.766,
+     0.24
+    ],
+    "fov": 26.27556255681157
+   }
+  }
+ ]
+}

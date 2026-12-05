@@ -656,8 +656,15 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
       expect(r.drawCalls, `${item.id} rough drawCalls <= film`).toBeLessThanOrEqual(f.drawCalls);
       expect(r.triangles, `${item.id} rough triangles <= film`).toBeLessThanOrEqual(f.triangles);
       expect(r.vertices, `${item.id} rough vertices <= film`).toBeLessThanOrEqual(f.vertices);
-      // B605, B656: joined, not thinned. The triangles of a thing on the rough tier are the film tier's.
-      expect(r.triangles, `${item.id} rough triangles = film`).toBe(f.triangles);
+      // B605, B656: joined, not thinned. The triangles of a thing on the rough tier are the film tier's, but for the
+      // three kinds cut on the rough tier only (the lead's B851, 2), whose two counts are held by name.
+      const cut = ({ firecrackers: [704, 992], boombox: [716, 960], ball: [720, 816] } as Record<string, [number, number]>)[item.id];
+      if (cut) {
+        expect(r.triangles, `${item.id} rough triangles`).toBe(cut[0]);
+        expect(f.triangles, `${item.id} film triangles`).toBe(cut[1]);
+      } else {
+        expect(r.triangles, `${item.id} rough triangles = film`).toBe(f.triangles);
+      }
     }
     // B605, B656: the eighteen together are fewer shapes on the rough tier than on the film tier.
     expect(rough.totalProps.meshCount).toBeLessThan(film.totalProps.meshCount);
