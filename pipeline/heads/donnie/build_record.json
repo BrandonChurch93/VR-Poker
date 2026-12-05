@@ -290,9 +290,9 @@
     "mostMm": 4.0
    },
    "eyeBlinkLeft": {
-    "upperLidTurnedByUpToMm": 1.43,
+    "upperLidTurnedByUpToMm": 2.23,
     "lowerLidRisesUpToMm": 5.33,
-    "lowerLidBroughtOutByUpToMm": 5.07,
+    "lowerLidBroughtOutByUpToMm": 4.99,
     "upperEdgeStandsOffTheBallMm": 6.71
    },
    "cheekSquintLeft": {
@@ -322,9 +322,9 @@
     "mostMm": 3.91
    },
    "eyeBlinkRight": {
-    "upperLidTurnedByUpToMm": 1.46,
+    "upperLidTurnedByUpToMm": 2.19,
     "lowerLidRisesUpToMm": 5.25,
-    "lowerLidBroughtOutByUpToMm": 5.06,
+    "lowerLidBroughtOutByUpToMm": 4.98,
     "upperEdgeStandsOffTheBallMm": 7.47
    },
    "cheekSquintRight": {
@@ -780,7 +780,7 @@
  },
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 9212252,
+  "bytes": 9208724,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -811,12 +811,12 @@
  },
  "stretch": {
   "eyeBlinkLeft": {
-   "worstStretch": 53.846,
+   "worstStretch": 54.279,
    "worstSqueeze": 0.006,
-   "stretch99": 1.816,
-   "squeeze01": 0.592,
-   "stretchedShare": 0.0386,
-   "squeezedShare": 0.0245
+   "stretch99": 1.849,
+   "squeeze01": 0.61,
+   "stretchedShare": 0.0369,
+   "squeezedShare": 0.0205
   },
   "eyeLookDownLeft": {
    "worstStretch": 16.872,
@@ -867,12 +867,12 @@
    "squeezedShare": 0.0079
   },
   "eyeBlinkRight": {
-   "worstStretch": 57.293,
-   "worstSqueeze": 0.059,
-   "stretch99": 1.82,
-   "squeeze01": 0.594,
-   "stretchedShare": 0.0394,
-   "squeezedShare": 0.0248
+   "worstStretch": 57.747,
+   "worstSqueeze": 0.039,
+   "stretch99": 1.858,
+   "squeeze01": 0.578,
+   "stretchedShare": 0.0378,
+   "squeezedShare": 0.0215
   },
   "eyeLookDownRight": {
    "worstStretch": 17.518,
@@ -1957,7 +1957,7 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2662700,
+  "bytes": 2661916,
   "blenderPoints": {
    "head": 4507,
    "teeth_upper": 249,

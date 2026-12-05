@@ -2077,13 +2077,13 @@
   "note": "Shut, the lids meet meetShareUp of the way up the opening: the upper lid's travel is the template's times upperTravelTimes, then it is turned about the eye's centre so its edge ends tuckMm under that line (fading over upperFadeMm above its edge); the lower lid turns up to the line (fading over lowerFadeMm below its edge) and is brought out to the upper lid's surface plus lowerProudMm. restBlink: this share of a blink is his face at rest (F3: the upper lid lies on the top of the iris)",
   "meetShareUp": 0.38,
   "colHalfMm": 2.0,
-  "tuckMm": 1.5,
+  "tuckMm": 2.3,
   "lowerFadeMm": 11,
   "lowerProudMm": 0.3,
   "upperTravelTimes": 0.7,
   "upperFadeMm": 16,
   "corners": {
-   "note": "the eye's corners at rest (see WHICH POINTS ARE THE UPPER LID'S and THE CORNERS AT REST in build_head.py). The line that parts the upper lid's points from the lower lid's is the middle of the opening, column by column, level beyond each corner one sees (the end of the run of columns, from the eye's middle, whose opening is openMm or more); found in lineRounds rounds from a level line firstLineMm from the eye line. hollow: skin from fromMm to toMm toward the nose of the inner corner one sees, within halfHeightMm of that corner's height and more than frontOfMiddleMm in front of the ball's middle, is brought forward until no point lies behind the mean of its neighbours (rounds passes). broughtOutOverOpeningMm: in the blink the lower lid is brought out to the upper lid's surface in full only where the opening at rest is this tall, and not at all where there is none. outerOverCloseMm: in the blink each lid goes this much past the meeting line at the outer corner one sees and beyond it, from nothing overFromMm inside it.",
+   "note": "the eye's corners at rest (see WHICH POINTS ARE THE UPPER LID'S and THE CORNERS AT REST in build_head.py). The line that parts the upper lid's points from the lower lid's is the middle of the opening, column by column, level beyond each corner one sees (the end of the run of columns, from the eye's middle, whose opening is openMm or more); found in lineRounds rounds from a level line firstLineMm from the eye line. hollow: skin from fromMm to toMm toward the nose of the inner corner one sees, within halfHeightMm of that corner's height and more than frontOfMiddleMm in front of the ball's middle, is brought forward until no point lies behind the mean of its neighbours (rounds passes). broughtOutOverOpeningMm: in the blink the lower lid is brought out to the upper lid's surface in full only where the opening at rest is this tall, and not at all where there is none. outerOverCloseMm: in the blink each lid goes this much past the meeting line at the outer corner one sees and beyond it, from nothing overFromMm inside it. innerStill: the blink's move dies away from fromMm to stillMm toward the nose of the inner corner one sees.",
    "openMm": 1.2,
    "hollow": {
     "fromMm": -1.0,
@@ -2096,7 +2096,11 @@
    "firstLineMm": -3.0,
    "lineRounds": 4,
    "outerOverCloseMm": 1.5,
-   "overFromMm": 3.0
+   "overFromMm": 3.0,
+   "innerStill": {
+    "fromMm": 0.5,
+    "stillMm": 4.0
+   }
   }
  },
  "mouthLineMm": -91,

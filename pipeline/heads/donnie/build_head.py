@@ -1007,6 +1007,15 @@ def build_core(T):
         d[lo] = Ql - P[lo]
         Q = off_eyes(P + d, lo, rest=P)
         d[lo] = Q[lo] - P[lo]
+        if kc and kc.get("innerStill"):
+            # Toward the nose of the inner corner no lid closes anything: the two rims lie together there over the
+            # filled hollow. The template's blink still drew the upper rim down past the lower one, and the skin
+            # turned under it showed as a dark comma beside the shut eye. The blink's move dies away from fromMm
+            # to stillMm toward the nose of the corner one sees.
+            ks = kc["innerStill"]
+            xin_ = xs[ja] if sg_ > 0 else xs[jb]
+            keep = 1 - smooth01((-sg_ * (P[reg, 0] - xin_) - ks["fromMm"]) / (ks["stillMm"] - ks["fromMm"]))
+            d[reg] *= keep[:, None]
         lid_rec[nm] = dict(upperLidTurnedByUpToMm=round(up_by, 2), lowerLidRisesUpToMm=round(lo_by, 2), lowerLidBroughtOutByUpToMm=round(float((rn - r).max()), 2),
                            upperEdgeStandsOffTheBallMm=round(float(np.nanmax(rs_) - R_EYE), 2))
         # lids in the other shapes that narrow the eye: a laugh's raised cheek carries the lower lid up the ball until
