@@ -1,6 +1,6 @@
 # The join before a wordless sound (M81, the last point)
 
-Read Dec 5, 2026, 7:04 AM MT by `node pipeline/sound/joinrule.mjs --write`. No call, no credits. No take is cut here: the cuts are planned and compared. Every number below is MEASURED by that command unless it says STATED.
+Read Dec 5, 2026, 7:35 AM MT by `node pipeline/sound/joinrule.mjs --write`. No call, no credits. No take is cut here: the cuts are planned and compared. Every number below is MEASURED by that command unless it says STATED.
 
 ## The rule, in the buying code's own measure
 
