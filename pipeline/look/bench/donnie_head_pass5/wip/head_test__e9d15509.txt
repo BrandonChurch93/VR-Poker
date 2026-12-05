@@ -1,0 +1,47 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/VR-Poker[39m
+
+[90mstdout[2m | pipeline/heads/donnie/head.test.mjs[2m > [22m[2mDonnie's film head, as shipped (public/assets/men/donnie-head.film.glb)[2m > [22m[2mis there and is under 10 MB
+[22m[39mdonnie head: public/assets/men/donnie-head.film.glb is 9130112 bytes
+
+[90mstdout[2m | pipeline/heads/donnie/head.test.mjs[2m > [22m[2mDonnie's film head, as shipped (public/assets/men/donnie-head.film.glb)[2m > [22m[2mcarries every shape name of the config and no other
+[22m[39mdonnie head: the film head carries 67 shape names; of the config's 67 it lacks 0; it has 0 besides
+
+[90mstdout[2m | pipeline/heads/donnie/head.test.mjs[2m > [22m[2mDonnie's film head, as shipped (public/assets/men/donnie-head.film.glb)[2m > [22m[2mhas no more than 30000 points
+[22m[39mdonnie head: the film head has 29674 points (cap 30000)
+
+[90mstdout[2m | pipeline/heads/donnie/head.test.mjs[2m > [22m[2mDonnie's film head, as shipped (public/assets/men/donnie-head.film.glb)[2m > [22m[2mcarries its own step at its root and its own numbers on the head
+[22m[39mdonnie head: the film head's step at its root is [0,0,72] mm
+
+[90mstdout[2m | pipeline/heads/donnie/head.test.mjs[2m > [22m[2mDonnie's film head, as shipped (public/assets/men/donnie-head.film.glb)[2m > [22m[2mlids close fully: with both blinks at the file's shut value no point of an eyeball shows from the front
+[22m[39mdonnie head: film head, points of the eyeball that show from the front (of 361 front points an eye): eyes open, left 263, right 263; in a blink, left 0, right 0
+
+[90mstdout[2m | pipeline/heads/donnie/head.test.mjs[2m > [22m[2mDonnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb)[2m > [22m[2mis there and is under 10 MB
+[22m[39mdonnie head: public/assets/men/donnie-head.rough.glb is 2657052 bytes
+
+[90mstdout[2m | pipeline/heads/donnie/head.test.mjs[2m > [22m[2mDonnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb)[2m > [22m[2mcarries the parts the page looks for, by name
+[22m[39mdonnie head: the rough mesh head holds {"skin":4119,"mouth_interior":429,"hair":1154,"fringe":192,"brow_L":60,"brow_R":60,"mustache":160}
+donnie head: the rough mesh mouth holds {"gums":277,"tongue":200,"teeth_upper":249,"teeth_lower":249}
+
+[90mstdout[2m | pipeline/heads/donnie/head.test.mjs[2m > [22m[2mDonnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb)[2m > [22m[2mis no more than 4 draws and 14000 triangles, and one mesh says it casts the shadow
+[22m[39mdonnie head: the rough head is 4 draws and 13811 triangles (caps 4 and 14000); the shadow is cast by ["head"]
+
+[90mstdout[2m | pipeline/heads/donnie/head.test.mjs[2m > [22m[2mDonnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb)[2m > [22m[2mcarries every shape name of the config and no other
+[22m[39mdonnie head: the rough head carries 67 shape names; of the config's 67 it lacks 0; it has 0 besides
+
+[90mstdout[2m | pipeline/heads/donnie/head.test.mjs[2m > [22m[2mDonnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb)[2m > [22m[2mhas no more than 8000 points
+[22m[39mdonnie head: the rough head has 7369 points (cap 8000)
+
+[90mstdout[2m | pipeline/heads/donnie/head.test.mjs[2m > [22m[2mDonnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb)[2m > [22m[2mcarries its own step at its root and its own numbers on the head
+[22m[39mdonnie head: the rough head's step at its root is [0,0,72] mm
+
+[90mstdout[2m | pipeline/heads/donnie/head.test.mjs[2m > [22m[2mDonnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb)[2m > [22m[2mlids close fully: with both blinks at the file's shut value no point of an eyeball shows from the front
+[22m[39mdonnie head: rough head, points of the eyeball that show from the front (of 85 front points an eye): eyes open, left 58, right 58; in a blink, left 0, right 0
+
+ [32m✓[39m [30m[42m unit [49m[39m pipeline/heads/donnie/head.test.mjs [2m([22m[2m16 tests[22m[2m)[22m[32m 130[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 17:41:45
+[2m   Duration [22m 852ms[2m (transform 265ms, setup 0ms, import 446ms, tests 130ms, environment 0ms)[22m
+
