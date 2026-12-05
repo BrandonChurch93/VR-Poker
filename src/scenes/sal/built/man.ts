@@ -22,6 +22,7 @@ import cigarSteps from "./cigar.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, type CigarStepsRow, type Now } from "./played";
 import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
+import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
 
@@ -160,6 +161,8 @@ export interface BuiltSal {
   cigar: Readonly<Record<string, CigarStepsRow>>;
   /** The face in steps (true) or smooth (false); may be changed between frames. */
   stepped: boolean;
+  /** One-time load calibration time (ms) for head-relative clip adjustments (B641 / B666). */
+  headFitMs: number;
   drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawOptions): Shown;
   /** Step 1 alone: the performance's pose on every bone. */
   pose(name: string, step: number): void;
@@ -382,10 +385,25 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
 
   let disposed = false;
 
+  const poseBase = (name: string, step: number): void => {
+    poseRaw(name, step);
+    wristGuard.apply();
+  };
+  const headFit = makeHeadFit(root, body, head, clips, poseBase, c);
+  for (let i = 0; i < bones.length; i++) {
+    const o = bones[i]!;
+    const r = rest[i]!;
+    o.position.copy(r.p);
+    o.quaternion.copy(r.q);
+    o.scale.copy(r.s);
+  }
+  root.updateMatrixWorld(true);
+
   const pose = (name: string, step: number): void => {
     if (disposed) return;
     poseRaw(name, step);
     wristGuard.apply();
+    headFit.apply(name, step);
     liftBlendClearance();
   };
 
@@ -680,6 +698,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // 1. The action writes every bone (with smooth transition blending across clip boundaries / mid-clip cuts).
     if (blendBase && blendChain.length > 0) {
       poseRaw(blendBase.name, blendBase.step);
+      headFit.apply(blendBase.name, blendBase.step);
       for (let bi = blendChain.length - 1; bi >= 0; bi--) {
         const seg = blendChain[bi]!;
         for (let i = 0; i < bones.length; i++) {
@@ -689,6 +708,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           fromScale[i]!.copy(o.scale);
         }
         poseRaw(seg.pose.name, seg.pose.step);
+        headFit.apply(seg.pose.name, seg.pose.step);
         const w = seg.weight;
         for (let i = 0; i < bones.length; i++) {
           const o = bones[i]!;
@@ -882,7 +902,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     root.parent?.remove(root);
   };
 
-  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose, dispose };
+  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, headFitMs: headFit.loadMs, drawAt, pose, dispose };
   return man;
 };
 
