@@ -75,11 +75,15 @@ T0 = time.time()
 # turned the picture's normals by a median 0.64, 1 in 10 over 3.0 and 1 in 100 over 11.5 degrees. So the rough file keeps
 # each picture in its source's format, and the skin's colour picture is handed over as the JPEG at 88 it was before.
 ROUGH_NORMAL = {"file": "rough_skin_normal.png", "flatFile": "rough_flat_normal.png", "colourFile": "skin_colour_q88.jpg", "uvMap": "UVMap2", "size": 1024,
-                "centreM": [0.0, 0.09, 0.0], "linearToDeg": 130.0, "linearShare": 0.44, "rim": 0.49, "flatUv": [0.03, 0.03],
+                "centreM": [0.0, 0.09, 0.0], "linearToDeg": 130.0, "linearShare": 0.44, "rim": 0.47, "flatUv": [0.03, 0.03],
                 "reachMm": 4.0, "minAgree": 0.2, "longestEdgeUv": 0.2, "borderPx": 8,
                 # the jaw's lower edge in the file's axes, [z front, y up] in metres; see bake_normal.under_the_jaw
                 "smoothUnderTheJaw": {"sigmaMm": 6.0, "softMm": 16.0,
-                                      "line": [[-0.10, -0.105], [-0.08, -0.115], [-0.04, -0.135], [0.0, -0.150], [0.03, -0.172]]}}
+                                      "line": [[-0.10, -0.105], [-0.08, -0.115], [-0.04, -0.135], [0.0, -0.150], [0.03, -0.172]]},
+                # the hair's grooves: the film hair's tile laid out once, unrolled, along the picture's top rows (the
+                # skin's disc ends at row 30, its border at row 22); every hair point sits on the one row, at its own
+                # place across the strands, so the page's frame has one arm only, across the strands, as the film's has
+                "hairStrip": {"tile": "hair_normal.png", "rows": [0, 18], "row": 8, "x": [8.0, 1016.0], "u": [0.5, 17.5]}}
 ROUGH_NORMAL_NOW = {"file": ROUGH_NORMAL["file"]}
 
 
@@ -95,7 +99,39 @@ def far_uv(H):
     uv = np.c_[0.5 + rad * np.cos(ph), 0.5 + rad * np.sin(ph)]
     flat = ~np.isin(H["part"], ("skin", "mouth_interior"))
     uv[flat] = S["flatUv"]
+    G = S.get("hairStrip")
+    if G:
+        hairy = H["part"] == "hair"
+        u = H["uv"][hairy, 0]
+        if u.min() < G["u"][0] or u.max() > G["u"][1]:
+            raise SystemExit("the hair's places across the strands (%.3f to %.3f) leave the strip's %s" % (u.min(), u.max(), G["u"]))
+        x = G["x"][0] + (u - G["u"][0]) / (G["u"][1] - G["u"][0]) * (G["x"][1] - G["x"][0])
+        uv[hairy] = np.c_[x / S["size"], np.full(len(x), 1.0 - (G["row"] + 0.5) / S["size"])]
     return uv
+
+
+def hair_strip(pic):
+    """Writes the film hair's tile into the strip's rows of the rough head's normal picture (rows from the top, 0..1):
+    per texel the mean slope of the tile over the stretch of it the texel covers, so a groove narrower than a texel
+    keeps its mean lean. Returns what was counted."""
+    S = ROUGH_NORMAL; G = S["hairStrip"]
+    im = picture(G["tile"], False)
+    w, h = im.size
+    px = np.empty(w * h * 4, dtype=np.float32); im.pixels.foreach_get(px)
+    row = px.reshape(h, w, 4)[0, :, :3].astype(float) * 2.0 - 1.0
+    slope = row[:, 0] / np.maximum(row[:, 2], 1e-3)             # the tile leans across the strands only (its green is flat)
+    sub = 16
+    cols = (np.arange(S["size"] * sub) + 0.5) / sub             # the picture's x in texels
+    u = G["u"][0] + (cols - G["x"][0]) / (G["x"][1] - G["x"][0]) * (G["u"][1] - G["u"][0])
+    t = (u % 1.0) * w - 0.5
+    i0 = np.floor(t).astype(int); f = t - i0
+    s = (slope[i0 % w] * (1 - f) + slope[(i0 + 1) % w] * f).reshape(S["size"], sub).mean(1)
+    n = np.c_[s, np.zeros_like(s), np.ones_like(s)]; n /= np.linalg.norm(n, axis=1)[:, None]
+    pic[G["rows"][0]:G["rows"][1] + 1, :, :] = (n * 0.5 + 0.5)[None, :, :]
+    lean = np.degrees(np.arctan(np.abs(s)))
+    return {"tile": G["tile"], "tileTexels": w, "texelsOfTheStripATile": round((G["x"][1] - G["x"][0]) / (G["u"][1] - G["u"][0]), 2),
+            "steepestLeanDeg": {"tile": round(float(np.degrees(np.arctan(np.abs(slope).max()))), 1), "strip": round(float(lean.max()), 1)},
+            "meanLeanDeg": {"tile": round(float(np.degrees(np.arctan(np.abs(slope))).mean()), 2), "strip": round(float(lean.mean()), 2)}}
 
 
 CAPPED = {}
@@ -979,6 +1015,8 @@ def rough_normal_picture(R, film):
     px = np.empty(w * h * 4, dtype=np.float32); im.pixels.foreach_get(px)
     detail = px.reshape(h, w, 4)[::-1, :, :3].astype(float)
     pic, info = bake_normal.bake(film, first, detail, dict(S, centreFileM=yup(S["centreM"])))
+    if S.get("hairStrip"):
+        info["hairStrip"] = hair_strip(pic)
     flat_picture(S["file"], S["size"], pic)
     info["settings"] = dict(S)
     lap("rough normal picture baked: " + json.dumps(info))
