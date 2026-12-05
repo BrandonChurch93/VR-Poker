@@ -486,26 +486,6 @@ dy *= smooth(join_z, join_z + BR["fadeMm"] * 1e-3, bz)        # the tip's ball t
 V[nose_i, 1] += np.interp(V[nose_i, 2], bz, dy) * np.exp(-(V[nose_i, 0] / (BR["halfWideMm"] * 1e-3)) ** 2)
 
 
-def onto_ball(idx, c, half, m, n, pull, gate=None):
-    """idx: points; the ball |x/a|^m + |y/b|^n + |z/c|^n = 1 round c (half: a, b, c above c's height, c under it). A point
-    inside goes out on to it along the line from c; a point outside comes in by its share pull (0..1). Returns how many
-    went out, how many came in."""
-    D = V[idx] - c
-    hz = np.where(D[:, 2] > 0, half[2], half[3])
-    lo = np.full(len(idx), 1e-3); hi = np.full(len(idx), 60.0)
-    for _ in range(50):
-        t = 0.5 * (lo + hi)
-        inside = (np.abs(D[:, 0] * t) / half[0]) ** m + (np.abs(D[:, 1] * t) / half[1]) ** n + (np.abs(D[:, 2] * t) / hz) ** n < 1.0
-        lo = np.where(inside, t, lo); hi = np.where(inside, hi, t)
-    t = 0.5 * (lo + hi)
-    # gate (0..1 a point): how much of the way out a point inside goes. Without it the box's back edge cut the wing off
-    # square: a cheek point 17 mm behind the root went out, its neighbour at 19 mm stayed (MEASURED Dec 5: light
-    # triangles in the hollow behind the wing in profile)
-    w = np.where(t > 1.0, 1.0 if gate is None else gate, pull)
-    V[idx] = c + D * (1.0 + (t - 1.0) * w)[:, None]
-    return int((t > 1.0).sum()), int(((t < 1.0) & (pull > 0.5)).sum())
-
-
 def place(c, sgn=1):
     return np.array([sgn * c[0] * 1e-3, root_y - c[1] * 1e-3, root_z - c[2] * 1e-3])
 
@@ -530,6 +510,10 @@ for sgn in (1, -1):
     wc = place(WG["c"], sgn)
     unf[nose_i[(((V[nose_i] - wc) / (wh[:3] * UF["reach"])) ** 2).sum(1) < 1.0]] = True
 unf &= (np.abs(V[:, 0]) > UF["fromMidMm"] * 1e-3)
+# and the template's nostril rims under the tip's sides, which the tip's ball folds over in the same way (MEASURED Dec 5: a
+# small flap either side of the tip from the front, a cut in front of the wing in profile)
+Dt = (V[nose_i] - tc) / (th[:3] * UF["tipReach"])
+unf[nose_i[((Dt ** 2).sum(1) < 1.0) & (V[nose_i, 2] < tc[2] - UF["tipUnderMm"] * 1e-3) & (np.abs(V[nose_i, 0]) > UF["tipFromMidMm"] * 1e-3)]] = True
 u_i = np.where(unf)[0]
 u_slot = np.full(len(V), -1); u_slot[u_i] = np.arange(len(u_i))
 u_tr = stris[unf[stris].any(1)]
@@ -540,25 +524,62 @@ for _ in range(UF["rounds"]):
     acc = np.zeros((len(u_i), 3))
     np.add.at(acc, u_slot[u_e[:, 0]], V[u_e[:, 1]])
     V[u_i] += UF["share"] * (acc / np.maximum(u_n, 1)[:, None] - V[u_i])
-wing_out = wing_in = 0
-for sgn in (1, -1):                                             # the template's wing comes back on to the ball
-    wc = place(WG["c"], sgn)
-    Pn = V[nose_i]
-    side = sgn * (Pn[:, 0] - wc[0])                             # outward of the wing's middle is plus
-    # the template's side wall stands 2 to 4 mm outside the ball from the cheek forward: it comes in too, or it is left
-    # as a flange round the wing (MEASURED Dec 5: light slivers behind the wing in profile, the wing hidden from 6 mm
-    # behind the root where P2 shows it to 20 mm)
-    pull = (np.where(side > 0, smooth(WG["pullOutward"][1] * wh[0], WG["pullOutward"][0] * wh[0], side), smooth(1.15 * wh[0], 0.95 * wh[0], -side))
-            * smooth(wc[2] - 1.1 * wh[3], wc[2] - 0.8 * wh[3], Pn[:, 2]) * smooth(wc[2] + 1.1 * wh[2], wc[2] + 0.8 * wh[2], Pn[:, 2])
-            * smooth(wc[1] + WG["pullBehind"][1] * wh[1], wc[1] + WG["pullBehind"][0] * wh[1], Pn[:, 1]))
-    a, b = onto_ball(nose_i, wc, wh, 2.0, 2.0, pull, back_gate(nose_i))
-    wing_out += a; wing_in += b
+# 2b. the three balls are one body: where a wing meets the tip the two are joined by a rounded bed, not a V (MEASURED
+# Dec 5 with three separate balls: a dark slit either side of the tip from the front, and one in front of the wing in
+# profile). gauge of a ball: 1 on it, under 1 inside it; the body is where g0 - log(sum exp(-k (g - g0))) / k = 1 with g0
+# the smallest gauge (k: nose.joinSharp; the larger, the tighter the bed).
+BALLS = [(tc, th, TP["roundXY"], TP["roundYZ"], TP["halfBehindMm"] * 1e-3)] + [(place(WG["c"], sgn), wh, 2.0, 2.0, WG["halfBehindMm"] * 1e-3) for sgn in (1, -1)]
+KJ = NZ["joinSharp"]
+
+
+def gauges(P):
+    """balls x points. A ball's half depth behind its middle is its own (halfBehindMm): a wing round at the back as in
+    front leaves a pocket between itself and the cheek (MEASURED Dec 5: its back at x 33 mm, 15 mm behind the root, the
+    cheek at x 37 standing 12 mm behind it), and a tip round at the back has an under side that climbs to the lip."""
+    G = []
+    for c, half, m, n, behind in BALLS:
+        D = P - c
+        hz = np.where(D[:, 2] > 0, half[2], half[3]); hy = np.where(D[:, 1] > 0, behind, half[1])
+        G.append(((np.abs(D[:, 0]) / half[0]) ** m + (np.abs(D[:, 1]) / hy) ** n + (np.abs(D[:, 2]) / hz) ** n) ** (1.0 / n))
+    return np.array(G)
+
+
+def body(P):
+    G = gauges(P); g0 = G.min(0)
+    return g0 - np.log(np.exp(-KJ * (G - g0)).sum(0)) / KJ
+
+
+def onto_body(idx, pull):
+    """idx: points. A point inside the body goes out on to it (by its back_gate: the cheek takes over at the box's back
+    edge, which without it cut the wing off square); a point outside comes in by its share pull (0..1). Each moves along
+    the line from the balls' middles, the nearest ball's counting most. Returns how many went out, how many came in."""
+    P = V[idx]; G = gauges(P)
+    w = np.exp(-KJ * (G - G.min(0))); w /= w.sum(0)
+    C = sum(w[i][:, None] * BALLS[i][0][None, :] for i in range(len(BALLS)))
+    D = P - C
+    lo = np.full(len(idx), 1e-3); hi = np.full(len(idx), 60.0)
+    for _ in range(40):
+        t = 0.5 * (lo + hi)
+        inside = body(C + D * t[:, None]) < 1.0
+        lo = np.where(inside, t, lo); hi = np.where(inside, hi, t)
+    t = 0.5 * (lo + hi)
+    V[idx] = C + D * (1.0 + (t - 1.0) * np.where(t > 1.0, back_gate(idx), pull))[:, None]
+    return int((t > 1.0).sum()), int(((t < 1.0) & (pull > 0.5)).sum())
+
+
+# what is drawn in on to the body: the template's wing wall, which stands 2 to 4 mm outside the ball from the cheek
+# forward (left there it is a flange round the wing: MEASURED Dec 5, light slivers behind the wing in profile), and the
+# template's long tip in front of and under the ball
 Pn = V[nose_i]
 pull = (smooth(root_z - TP["pullAboveMm"][1] * 1e-3, root_z - TP["pullAboveMm"][0] * 1e-3, Pn[:, 2]) * smooth(tc[2] - th[3] - TP["pullBelowMm"] * 1e-3, tc[2] - th[3] - 0.4 * TP["pullBelowMm"] * 1e-3, Pn[:, 2])
         * smooth(1.15 * th[0], 0.9 * th[0], np.abs(Pn[:, 0])) * smooth(tc[1] + 0.003, tc[1], Pn[:, 1]))
-tip_out, tip_in = onto_ball(nose_i, tc, th, TP["roundXY"], TP["roundYZ"], pull)
-for sgn in (1, -1):                                             # and what the tip left inside a wing goes out again
-    wing_out += onto_ball(nose_i, place(WG["c"], sgn), wh, 2.0, 2.0, np.zeros(len(nose_i)), back_gate(nose_i))[0]
+for sgn in (1, -1):
+    wc = place(WG["c"], sgn)
+    side = sgn * (Pn[:, 0] - wc[0])                             # outward of the wing's middle is plus
+    pull = np.maximum(pull, np.where(side > 0, smooth(WG["pullOutward"][1] * wh[0], WG["pullOutward"][0] * wh[0], side), smooth(1.15 * wh[0], 0.95 * wh[0], -side))
+                      * smooth(wc[2] - 1.1 * wh[3], wc[2] - 0.8 * wh[3], Pn[:, 2]) * smooth(wc[2] + 1.1 * wh[2], wc[2] + 0.8 * wh[2], Pn[:, 2])
+                      * smooth(wc[1] + WG["pullBehind"][1] * wh[1], wc[1] + WG["pullBehind"][0] * wh[1], Pn[:, 1]))
+body_out, body_in = onto_body(nose_i, pull)
 RX = NZ["relax"]
 in_set = np.zeros(len(V), dtype=bool); in_set[nose_i[np.linalg.norm(V[nose_i] - before_balls, axis=1) > 2e-4]] = True
 is_nose = np.zeros(len(V), dtype=bool); is_nose[nose_i] = True
@@ -575,12 +596,31 @@ for _ in range(RX["rounds"]):
     acc = np.zeros((len(rel), 3))
     np.add.at(acc, slot[ea[:, 0]], V[ea[:, 1]])
     V[rel] += RX["share"] * (acc / np.maximum(cnt, 1)[:, None] - V[rel])
-    onto_ball(rel, tc, th, TP["roundXY"], TP["roundYZ"], np.zeros(len(rel)))
-    for sgn in (1, -1):
-        onto_ball(rel, place(WG["c"], sgn), wh, 2.0, 2.0, np.zeros(len(rel)), back_gate(rel))
+    onto_body(rel, np.zeros(len(rel)))
+# the nose's points have gone a long way sideways (a cheek point 45 mm out now lies on the wing at 36): each takes its
+# place on the pictures, and its share of a groove's dark bed, from where it lies NOW. Kept from before, the nasolabial
+# groove's bed came with the cheek on to the wing's wall, where the front view sees it edge-on (MEASURED Dec 5: light flat
+# triangles in the hollow behind the wing).
+UV_XZ[nose_i] = V[nose_i][:, [0, 2]]
+nbed = np.zeros(len(nose_i))
+for g in SC["grooves"]["lines"]:
+    for sgn in ((1, -1) if g["both"] else (1,)):
+        d = seg_dist(V[nose_i][:, [0, 2]], maps.rounded(g["pts"]) * 1e-3 * np.array([sgn, 1]))
+        nbed = np.maximum(nbed, np.exp(-(d / (0.8 * g["w"] * 1e-3)) ** 2) * min(1.0, g["depth"] / 3.0))
+# and no bed on a wing itself: the groove's line runs beside it, and its wall is seen edge-on from the front
+nbed *= smooth(WG["noBedWithin"][0], WG["noBedWithin"][1], gauges(V[nose_i])[1:].min(0))
+bed[nose_i] = nbed * guard[nose_i]
+# a fold shows as triangles of the body's surface that face into it
+on_b = np.zeros(len(V), dtype=bool); on_b[nose_i[np.abs(body(V[nose_i]) - 1.0) < 0.03]] = True
+tb = stris[on_b[stris].all(1)]
+cb = V[tb].mean(1); eps = 1e-4
+grad = np.c_[body(cb + [eps, 0, 0]) - body(cb - [eps, 0, 0]), body(cb + [0, eps, 0]) - body(cb - [0, eps, 0]), body(cb + [0, 0, eps]) - body(cb - [0, 0, eps])]
+nb = np.cross(V[tb[:, 1]] - V[tb[:, 0]], V[tb[:, 2]] - V[tb[:, 0]])
+facing = (nb * grad).sum(1) / (np.linalg.norm(nb, axis=1) * np.linalg.norm(grad, axis=1) + 1e-20)
+facing *= np.sign(np.median(facing))
 by2 = np.array([V[mid[np.abs(V[mid, 2] - z) < 0.0025], 1].min() if (np.abs(V[mid, 2] - z) < 0.0025).any() else np.nan for z in bz])
 REC["nose"] = {"rootM": [root_y, root_z], "tipOutBeforeM": root_y - tip_before, "tipOutAfterM": root_y - float(np.nanmin(by2)), "bridgeMostMoveM": float(np.abs(dy).max()),
-               "tipPointsOut": tip_out, "tipPointsIn": tip_in, "wingPointsUnfolded": int(len(u_i)), "wingPointsOut": wing_out, "wingPointsIn": wing_in, "pointsEvenedOut": int(len(rel)),
+               "wingPointsUnfolded": int(len(u_i)), "trianglesOnTheBody": int(len(tb)), "ofThemFacingIn": int((facing < 0).sum()), "pointsOutOnToTheBody": body_out, "pointsDrawnIn": body_in, "pointsEvenedOut": int(len(rel)),
                "lowestM": float(V[nose_i[(np.abs(V[nose_i, 0]) < 0.012) & (V[nose_i, 1] < tc[1] + 0.01)], 2].min()), "widestM": float(np.abs(V[nose_i[V[nose_i, 1] < root_y + 0.01], 0]).max())}
 lap("the nose " + json.dumps(REC["nose"]))
 # thumb marks: shallow dents pressed along the surface's own direction
