@@ -3947,16 +3947,19 @@ def apply_pass19_step3_rest_sculpt(H):
         w_dome_tall = _sm(0.028, 0.092, z) * (1.0 - _sm(0.100, 0.145, ax)) * (1.0 - _sm(0.125, 0.185, y))
         Q[:, 2] += 0.0135 * w_dome_tall
 
-        # --- Step 3(f): B537 (e) + B549 (3) + B592 (3)(b) + B618 (1) Ears, Egg-to-Jaw Outline / Ball Chin / Double Chin ---
-        # 1. Lift & flare ONLY the ear pinna (y in 0.090..0.155) upward (+14 mm Z) and outward (+8.5 mm X)
-        #    so the ear's widest rim sits at cheek_ear (dy=+42) matching F1 instead of drooping to nose_base.
-        w_ear_x = _sm(0.088, 0.104, ax)
-        w_ear_y = _sm(0.088, 0.106, y) * (1.0 - _sm(0.142, 0.160, y))
-        w_ear_base = w_ear_x * w_ear_y * _sm(-0.078, -0.055, z) * (1.0 - _sm(0.010, 0.028, z))
-        w_ear_mid  = w_ear_x * w_ear_y * _sm(-0.066, -0.048, z) * (1.0 - _sm(-0.022, -0.006, z))
-        Q[:, 0] += np.sign(x) * (0.0068 * w_ear_base + 0.0082 * w_ear_mid)
-        Q[:, 1] -= 0.0040 * w_ear_base + 0.0030 * w_ear_mid
-        Q[:, 2] += 0.0060 * w_ear_mid
+        # --- Step 3(f): B537 (e) + B549 (3) + B592 (3)(b) + B618 (1)(2) Ears, Egg-to-Jaw Outline / Ball Chin / Double Chin ---
+        # 1. B618 (2): Tall, upright F1/P1 skin ears (strictly ax > 98 mm, y in 100..152 mm so temple hair is untouched),
+        #    lifting upper helix toward eye level and slimming the low triangular nub.
+        w_ear_x = _sm(0.098, 0.110, ax)
+        w_ear_y = _sm(0.100, 0.116, y) * (1.0 - _sm(0.146, 0.162, y))
+        w_ear_all = w_ear_x * w_ear_y * _sm(-0.080, -0.058, z) * (1.0 - _sm(-0.004, 0.014, z))
+        w_ear_top = w_ear_x * w_ear_y * _sm(-0.044, -0.022, z) * (1.0 - _sm(-0.004, 0.014, z))
+        w_ear_low = w_ear_x * w_ear_y * _sm(-0.080, -0.060, z) * (1.0 - _sm(-0.044, -0.026, z))
+        # Lift skin ear +5 mm overall and upper helix +11 mm +Z (reaches eye level in side & front without grabbing hair)
+        Q[:, 2] += 0.0050 * w_ear_all + 0.0110 * w_ear_top
+        # Flare upper-mid skin helix (+5.5 mm X) and slim low nub (-2.0 mm X)
+        Q[:, 0] += np.sign(x) * (0.0030 * w_ear_all + 0.0055 * w_ear_top - 0.0020 * w_ear_low)
+        Q[:, 1] -= 0.0035 * w_ear_all + 0.0025 * w_ear_top
 
         # 2. B618 (1): Egg silhouette running cleanly from cheeks down to lower jaw (zero pear bulge at mouth line)
         #    while keeping width at 0.85 H >= 0.90 W (F1 0.94) and hanging jowl cushion in side view.
