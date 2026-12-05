@@ -4,7 +4,7 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
 import { gripFor, type Grip } from "./grips";
-import { add, cross, norm, qConj, qMul, rot, scale, sub } from "./math";
+import { add, cross, norm, qAxis, qConj, qMul, rot, scale, sub } from "./math";
 import type { ThingShape } from "./port";
 import { HAND, handPoints, qFacing } from "./skeleton";
 import { shoulderOf } from "./sleeve";
@@ -94,9 +94,11 @@ const fanUp = (side: HandSide, grip: Grip, plateAt: Vec3, faces: Vec3, leanDeg: 
 /** The fan's plate held up to look and turned to the men: out from the middle, above the felt, from the table's middle, metres. */
 const FAN_UP = {
   look: { out: 0.25, above: 0.24, z: 0.52 },
-  /** The faces tipped back from the line to the eyes, and the tops' lean, degrees: the forearm then comes in from the lower corner at about 30 degrees above the level. */
+  /** The faces tipped back from the line to the eyes, and the tops' lean, degrees: the forearm then comes in from the lower corner at about 20 to 25 degrees above the level. */
   lookBackDeg: { left: 30, right: 25 },
-  lookLeanDeg: { left: 28, right: 22 },
+  lookLeanDeg: { left: 25, right: 14 },
+  /** The faces turned this far from the line to the eyes, away from the table's middle, degrees: at 0 the man across on the other side has them at 0.21 to 0.23 (the table calls 0.2 shown), at 15 at 0.07. */
+  lookAwayDeg: 15,
   show: { out: 0.3, above: 0.41, z: 0.6 },
   showLeanDeg: { left: 0, right: -15 },
 } as const;
@@ -108,7 +110,9 @@ const FAN_UP = {
 export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Vec3): HandPose => {
   if (grip.up) {
     const at: Vec3 = [sideX(side) * FAN_UP.look.out, c.seat.tableHeightM + FAN_UP.look.above, FAN_UP.look.z];
-    const toEyes = norm(sub(eyes, at));
+    // from the line to his eyes the faces are turned a little away from the table's middle, about the upright, so that
+    // the man across on the other side has no sight of them (the table's fanShownTo: backs to the men)
+    const toEyes = rot(qAxis([0, 1, 0], (sideX(side) * FAN_UP.lookAwayDeg * Math.PI) / 180), norm(sub(eyes, at)));
     const across = norm(cross([0, 1, 0], toEyes));
     const back = (FAN_UP.lookBackDeg[side] * Math.PI) / 180;
     return fanUp(side, grip, at, add(scale(toEyes, Math.cos(back)), scale(cross(toEyes, across), Math.sin(back))), FAN_UP.lookLeanDeg[side]);

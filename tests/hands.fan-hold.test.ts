@@ -14,6 +14,7 @@ import { dot, norm, qMul, rot, sub } from "../src/hands/math";
 import { carryPose, graspPose, lookPose, showPose } from "../src/hands/poses";
 import type { ThingShape } from "../src/hands/port";
 import { elbowFor } from "../src/hands/sleeve";
+import { eyesOf } from "../src/scenes/table/layout";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { moreOf } from "../src/hands/system";
 
@@ -88,6 +89,24 @@ describe("the card fan held up: where the hand is (B417, 2c)", () => {
       expect(e.elbow[1]).toBeLessThan(pose.p[1]);
       expect(e.elbow[2]).toBeGreaterThan(pose.p[2] + 0.1);
     }
+  });
+
+  it("held up to look, no man at the table has the faces: every card's face is turned from each man's eyes (0.1 at most, where the table calls 0.2 shown), by the hands' bench table and by the game's table", () => {
+    const men: Record<string, Vec3>[] = [handsBench({ seed: 2 }).table.port.layout(handsBench({ seed: 2 }).world).menEyes, { Sal: eyesOf("Sal"), Vince: eyesOf("Vince"), Donnie: eyesOf("Donnie") }];
+    const said: string[] = [];
+    for (const side of SIDES) for (let n = 1; n <= 5; n++) {
+      const grip = gripFor(side, fan(n));
+      const pose = lookPose(side, config, grip, eyes);
+      const cards = cardsAt(grip.up!.thingInHand, n).map((c) => ({ p: [0, 1, 2].map((a) => pose.p[a]! + rot(pose.q, c.p)[a]!) as Vec3, face: rot(qMul(pose.q, c.q), [0, 1, 0]) }));
+      for (const set of men) for (const [name, at] of Object.entries(set)) {
+        const most = Math.max(...cards.map((c) => dot(c.face, norm(sub(at, c.p)))));
+        if (n === 5 && set === men[1]) said.push(`${side} ${name} ${most.toFixed(3)}`);
+        expect(most, `${side}, ${n} cards: how far the faces are turned to ${name}`).toBeLessThanOrEqual(0.1);
+      }
+      // and his own eyes have every face: within 40 degrees of square
+      for (const c of cards) expect(dot(c.face, norm(sub(eyes, c.p)))).toBeGreaterThan(Math.cos((40 * Math.PI) / 180));
+    }
+    console.log(`[fan-hold] the faces toward each man's eyes, five cards, the game's table (1 is square on): ${said.join("; ")}`);
   });
 
   it("turned to the men, the faces look straight down the table from the player and the wrist bends no more than 55 degrees", () => {
