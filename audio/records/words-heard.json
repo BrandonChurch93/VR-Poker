@@ -35176,6 +35176,138 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 5:49 AM MT",
    "file": "out/work/sound/rest-cuts/E2.01.take1/E2.01.wav"
+  },
+  "ea92017c2bef117b7b303c156a2e8619bd04baad43e0032b76dea63b84931990:small.en": {
+   "text": "Ah, ah, I love this game.",
+   "words": [
+    {
+     "w": "Ah,",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.139
+    },
+    {
+     "w": "ah,",
+     "start": 1.12,
+     "end": 1.5,
+     "p": 0.432
+    },
+    {
+     "w": "I",
+     "start": 1.82,
+     "end": 2.24,
+     "p": 0.975
+    },
+    {
+     "w": "love",
+     "start": 2.24,
+     "end": 2.6,
+     "p": 0.976
+    },
+    {
+     "w": "this",
+     "start": 2.6,
+     "end": 2.92,
+     "p": 0.999
+    },
+    {
+     "w": "game.",
+     "start": 2.92,
+     "end": 3.26,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:50 AM MT",
+   "file": "audio/voice/source/D5.01.take1.wav"
+  },
+  "945a4589bb6b0cca88d45f7471d0be79be1feaa66c402a4859741a6f34a537cf:small.en": {
+   "text": "Ah, ah, I love this game.",
+   "words": [
+    {
+     "w": "Ah,",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.143
+    },
+    {
+     "w": "ah,",
+     "start": 1.08,
+     "end": 1.46,
+     "p": 0.421
+    },
+    {
+     "w": "I",
+     "start": 1.78,
+     "end": 2.2,
+     "p": 0.976
+    },
+    {
+     "w": "love",
+     "start": 2.2,
+     "end": 2.56,
+     "p": 0.978
+    },
+    {
+     "w": "this",
+     "start": 2.56,
+     "end": 2.88,
+     "p": 0.999
+    },
+    {
+     "w": "game.",
+     "start": 2.88,
+     "end": 3.22,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:50 AM MT",
+   "file": "out/work/sound/rest-cuts/D5.01.take1/D5.01.wav"
+  },
+  "945a4589bb6b0cca88d45f7471d0be79be1feaa66c402a4859741a6f34a537cf:medium.en": {
+   "text": "Ah. Ah. I love this game.",
+   "words": [
+    {
+     "w": "Ah.",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.205
+    },
+    {
+     "w": "Ah.",
+     "start": 1.22,
+     "end": 1.54,
+     "p": 0.618
+    },
+    {
+     "w": "I",
+     "start": 1.98,
+     "end": 2.24,
+     "p": 0.986
+    },
+    {
+     "w": "love",
+     "start": 2.24,
+     "end": 2.62,
+     "p": 0.982
+    },
+    {
+     "w": "this",
+     "start": 2.62,
+     "end": 2.9,
+     "p": 0.999
+    },
+    {
+     "w": "game.",
+     "start": 2.9,
+     "end": 3.24,
+     "p": 0.998
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:50 AM MT",
+   "file": "out/work/sound/rest-cuts/D5.01.take1/D5.01.wav"
   }
  },
  "rows": {
@@ -47804,6 +47936,78 @@
    "listenFirst": false,
    "by": "the second hearing",
    "when": "Dec 5, 2026, 5:49 AM MT"
+  },
+  "D5.01": {
+   "id": "D5.01",
+   "piece": "rest9",
+   "take": "D5.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I love this game.",
+   "cut": {
+    "file": "audio/voice/source/D5.01.take1.wav",
+    "start": 0.04,
+    "end": 3.76
+   },
+   "sha256": "945a4589bb6b0cca",
+   "first": {
+    "model": "small.en",
+    "heard": "Ah, ah, I love this game.",
+    "pass": true,
+    "want": [
+     "i",
+     "love",
+     "this",
+     "game"
+    ],
+    "got": [
+     "i",
+     "love",
+     "this",
+     "game"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ah",
+     "ah"
+    ]
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Ah. Ah. I love this game.",
+    "pass": true,
+    "want": [
+     "i",
+     "love",
+     "this",
+     "game"
+    ],
+    "got": [
+     "i",
+     "love",
+     "this",
+     "game"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ah",
+     "ah"
+    ]
+   },
+   "verdict": "passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "tail": true,
+   "when": "Dec 5, 2026, 5:50 AM MT"
   }
  }
 }
