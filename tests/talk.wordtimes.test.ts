@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
+import { readTheList } from "../src/sound/testing/listread";
 import { captionParts, silentSeconds, useWordTimes, wordTimesOf } from "../src/talk/captions";
 import { LINE } from "../src/talk/data";
 
@@ -123,8 +124,9 @@ describe("captions by the checked word times", () => {
     useWordTimes(list);
   });
 
-  it("a take and a live night hang the caption on the same tick: the first word's", () => {
-    // A row whose first word is late and still inside its silent length (Node has no voice file to time the line by).
+  it("a take and a live night hang the caption on the same tick: the first word's", async () => {
+    await readTheList();
+    // A row whose first word is late (list read gives every voice line its file length, matching the page).
     const id = "D2.71";
     const first = list.items[id].timing!.words[0].start;
     expect(first).toBeGreaterThan(0.5);
