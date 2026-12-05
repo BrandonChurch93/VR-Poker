@@ -42,7 +42,7 @@ export const loadBuiltSal = async (o: LoadOptions): Promise<BuiltSal> => {
   man.root.traverse((x) => {
     const mesh = x as THREE.Mesh;
     if (!mesh.isMesh) return;
-    mesh.castShadow = true;
+    mesh.castShadow = mesh.userData.castShadow !== false;
     mesh.receiveShadow = true;
     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
   });

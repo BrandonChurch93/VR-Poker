@@ -1680,7 +1680,7 @@ def ride_ring(H):
     return cg["ride_ring"]
 
 
-def build_objects(H, names, one_material=False, extra=None):
+def build_objects(H, names, one_material=False, extra=None, single_prim_parts=False):
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     for m in list(bpy.data.meshes):            # so that the head's mesh keeps the plain name the game looks for
@@ -1732,13 +1732,17 @@ def build_objects(H, names, one_material=False, extra=None):
     else:
         iris_img = TRY2.make_f1_iris_texture(256) if MAN == "Sal" else None
         _eye_rough, _eye_coat, _eye_coat_rough = 0.03, 1.0, 0.018
-    em = [
-        clay("clay_eye", CLAY["eye"], vertex_colour=True, rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough),
-        clay("clay_iris", CLAY["iris"], vertex_colour=(iris_img is None), rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough, base_img=iris_img),
-        clay("clay_pupil", CLAY["pupil"], vertex_colour=True, rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough),
-    ]
+    use_iris_img = (iris_img is not None) and (not single_prim_parts)
+    if single_prim_parts:
+        em = [clay("clay_eye_rough", CLAY["eye"], vertex_colour=True, rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough)]
+    else:
+        em = [
+            clay("clay_eye", CLAY["eye"], vertex_colour=True, rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough),
+            clay("clay_iris", CLAY["iris"], vertex_colour=(not use_iris_img), rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough, base_img=iris_img),
+            clay("clay_pupil", CLAY["pupil"], vertex_colour=True, rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough),
+        ]
     ia = math.radians(19.5 if _sal_retarget_eye else MANCFG.get("irisHalfAngleDeg", 26))
-    pa = 0.0 if _sal_retarget_eye else math.radians(MANCFG.get("pupilHalfAngleDeg", 0))
+    pa = math.radians(9.0) if (single_prim_parts and _sal_retarget_eye) else (0.0 if _sal_retarget_eye else math.radians(MANCFG.get("pupilHalfAngleDeg", 0)))
     rings = ([pa * f for f in (0.25, 0.5, 0.75, 1.0)] if pa > 0 else []) + [pa + (ia - pa) * f for f in (0.25, 0.5, 0.72, 0.86, 1.0)]
     # M160 Target 6: tight sclera boundary ring immediately outside `ia` eliminates the fuzzy grey vertex-color halo!
     rings = [0.0] + rings + [ia + 0.008, ia + 0.025] + [ia + 0.025 + (math.pi - ia - 0.025) * (i + 1) / 10 for i in range(10)]
@@ -1764,7 +1768,7 @@ def build_objects(H, names, one_material=False, extra=None):
                 if pa > 0 and th <= pa + 1e-9:
                     C.append((0.0005, 0.0005, 0.0005) if MAN == "Sal" else CLAY["pupil"])
                 elif th <= ia + 1e-9:
-                    if iris_img is not None:
+                    if use_iris_img:
                         # glTF 2.0 multiplies baseColorTexture by COLOR_0: keep white so sal_try2_iris shows at true tone!
                         C.append((1.0, 1.0, 1.0))
                     else:
@@ -1801,8 +1805,8 @@ def build_objects(H, names, one_material=False, extra=None):
                     poly = (i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols)
                 P.append(poly)
                 UVs.append(tuple(V_uv[idx] for idx in poly))
-                M.append(2 if rings[i + 1] <= pa + 1e-9 else 1 if rings[i + 1] <= ia + 1e-9 else 0)
-        ob = new_object("eyeball_" + side, V, P, UVs if iris_img is not None else None, em, M)
+                M.append(0 if single_prim_parts else (2 if rings[i + 1] <= pa + 1e-9 else 1 if rings[i + 1] <= ia + 1e-9 else 0))
+        ob = new_object("eyeball_" + side, V, P, UVs if use_iris_img else None, em, M)
         ec = ob.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
         ec.data.foreach_set("color", np.c_[np.array(C, dtype=np.float32), np.ones(len(C), dtype=np.float32)].ravel())
         ob.location = e["c"]
@@ -1811,16 +1815,21 @@ def build_objects(H, names, one_material=False, extra=None):
     cg = H.get("cigar")
     if cg:
         c = MANCFG["cigar"]
-        ember_base, ember_emit = make_ember_textures(512)
-        ash_base = make_ash_texture(512, 256)
-        cm = [
-            clay("clay_cigar", CLAY["cigar"], vertex_colour=True, rough=0.92),
-            clay("clay_band", CLAY["band"], vertex_colour=True, rough=0.55),
-            clay("clay_ember", CLAY["ember"], rough=0.92, emit=2.4, base_img=ember_base, emit_img=ember_emit),
-            clay("clay_ash", (0.04, 0.04, 0.04), rough=0.92, base_img=ash_base),
-        ]
         V, P, M, C, UVs = cigar_mesh(c, cg["axis"])
-        ob = new_object("cigar", V, P, UVs, cm, M)
+        if single_prim_parts:
+            cm = [clay("clay_cigar_rough", CLAY["cigar"], vertex_colour=True, rough=0.92)]
+            M = [0] * len(P)
+            ob = new_object("cigar", V, P, None, cm, M)
+        else:
+            ember_base, ember_emit = make_ember_textures(512)
+            ash_base = make_ash_texture(512, 256)
+            cm = [
+                clay("clay_cigar", CLAY["cigar"], vertex_colour=True, rough=0.92),
+                clay("clay_band", CLAY["band"], vertex_colour=True, rough=0.55),
+                clay("clay_ember", CLAY["ember"], rough=0.92, emit=2.4, base_img=ember_base, emit_img=ember_emit),
+                clay("clay_ash", (0.04, 0.04, 0.04), rough=0.92, base_img=ash_base),
+            ]
+            ob = new_object("cigar", V, P, UVs, cm, M)
         cc = ob.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
         cc.data.foreach_set("color", np.c_[np.array(C, dtype=np.float32), np.ones(len(C), dtype=np.float32)].ravel())
         ob.location = cg["a0"]
@@ -2506,10 +2515,18 @@ def export(H, names, path, is_film=False):
                 scale = np.where(mag <= db, 0.0, (mag - db) / np.maximum(mag, 1e-12))
                 sh_exp[k] = d * scale
         H_exp["shapes"] = sh_exp
-    objs = build_objects(H_exp, names, one_material=True)
+    is_rough = path.endswith(".rough.glb")
+    objs = build_objects(H_exp, names, one_material=True, single_prim_parts=is_rough)
     pose(H_exp, objs, {})
     # what the face player reads from the file (src/faces/CONTRACT.md, sections 8 and 10), as extras on the nodes:
     head = objs["head"]
+    if is_rough:
+        # Ruling B389 pt 4: rough head is 4 main-pass draws and 1 shadow-pass draw (head only)
+        head["castShadow"] = True
+        objs["eyeball_L"]["castShadow"] = False
+        objs["eyeball_R"]["castShadow"] = False
+        if "cigar" in objs:
+            objs["cigar"]["castShadow"] = False
     head["eyeTurnDegrees"] = {k: float(v) for k, v in LOOK["eyeTurnDegrees"].items()}        # how far an eyeball turns at eyeLook* = 1
     lids = H["lids"]
     head["blinkShutAt"] = {k: (v["shut_at"] if v["shut_at"] is not None else -1.0) for k, v in lids.items()}   # the eyeBlink value at which the lids meet (-1: they do not)
