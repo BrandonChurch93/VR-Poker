@@ -1,0 +1,39 @@
+{
+  "made": "Dec 5, 2026, 5:34 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98",
+  "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "whole-game join: the draws of one frame from the seat, line by line",
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "view": "room.v1",
+  "preset": "shop.whiskey_bottle",
+  "frame": 560,
+  "helpPressedAtTick1": false,
+  "ui": {
+    "captionsUp": 1,
+    "captions": [
+      {
+        "speaker": "Sal",
+        "placed": true
+      }
+    ],
+    "helpOpen": false
+  },
+  "samples": 4,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

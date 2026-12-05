@@ -1,0 +1,125 @@
+{
+ "id": "C11.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "C11.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C11.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[gruff, a little uneasy] What?",
+ "scene": {
+  "file": "audio/voice/source/C11.01.take1.wav",
+  "start": 0.15,
+  "end": 1.1
+ },
+ "seconds": 0.95,
+ "words": {
+  "start": 0.686,
+  "end": 1.05
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.404,
+   "end": 0.404
+  },
+  {
+   "c": "W",
+   "start": 0.404,
+   "end": 0.424
+  },
+  {
+   "c": "h",
+   "start": 0.424,
+   "end": 0.586
+  },
+  {
+   "c": "a",
+   "start": 0.586,
+   "end": 0.687
+  },
+  {
+   "c": "t",
+   "start": 0.687,
+   "end": 0.728
+  },
+  {
+   "c": "?",
+   "start": 0.728,
+   "end": 0.728
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "What?",
+   "start": 0.404,
+   "end": 0.728
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c508ba4fbf294a5f",
+  "sound": {
+   "from": 0.03,
+   "to": 0.83
+  },
+  "firstWordAfterSound": 0.374,
+  "movedBy": {
+   "start": {
+    "w": "What?",
+    "by": 0.282,
+    "timing": 0.686,
+    "tool": 0.404
+   },
+   "end": {
+    "w": "What?",
+    "by": 0.002,
+    "timing": 0.73,
+    "tool": 0.728
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.641,
+   "end": 0.686
+  },
+  {
+   "c": "W",
+   "start": 0.686,
+   "end": 0.697
+  },
+  {
+   "c": "h",
+   "start": 0.697,
+   "end": 0.708
+  },
+  {
+   "c": "a",
+   "start": 0.708,
+   "end": 0.719
+  },
+  {
+   "c": "t",
+   "start": 0.719,
+   "end": 0.73
+  },
+  {
+   "c": "?",
+   "start": 0.73,
+   "end": 1.05
+  }
+ ]
+}

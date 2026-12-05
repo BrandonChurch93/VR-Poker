@@ -1,0 +1,330 @@
+{
+ "id": "B6.06",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "B6.06",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B6.06.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a little weary] [sighs] The cards won't change.",
+ "scene": {
+  "file": "audio/voice/source/B6.06.take1.wav",
+  "start": 0.14,
+  "end": 2.74
+ },
+ "seconds": 2.6,
+ "words": {
+  "start": 0.927,
+  "end": 2.66
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.867,
+   "end": 0.867
+  },
+  {
+   "c": " ",
+   "start": 0.867,
+   "end": 0.867
+  },
+  {
+   "c": "T",
+   "start": 0.867,
+   "end": 0.907
+  },
+  {
+   "c": "h",
+   "start": 0.907,
+   "end": 0.947
+  },
+  {
+   "c": "e",
+   "start": 0.947,
+   "end": 0.967
+  },
+  {
+   "c": " ",
+   "start": 0.967,
+   "end": 1.068
+  },
+  {
+   "c": "c",
+   "start": 1.068,
+   "end": 1.229
+  },
+  {
+   "c": "a",
+   "start": 1.229,
+   "end": 1.27
+  },
+  {
+   "c": "r",
+   "start": 1.27,
+   "end": 1.33
+  },
+  {
+   "c": "d",
+   "start": 1.33,
+   "end": 1.371
+  },
+  {
+   "c": "s",
+   "start": 1.371,
+   "end": 1.411
+  },
+  {
+   "c": " ",
+   "start": 1.411,
+   "end": 1.471
+  },
+  {
+   "c": "w",
+   "start": 1.471,
+   "end": 1.532
+  },
+  {
+   "c": "o",
+   "start": 1.532,
+   "end": 1.572
+  },
+  {
+   "c": "n",
+   "start": 1.572,
+   "end": 1.612
+  },
+  {
+   "c": "'",
+   "start": 1.612,
+   "end": 1.653
+  },
+  {
+   "c": "t",
+   "start": 1.653,
+   "end": 1.673
+  },
+  {
+   "c": " ",
+   "start": 1.673,
+   "end": 1.794
+  },
+  {
+   "c": "c",
+   "start": 1.794,
+   "end": 1.814
+  },
+  {
+   "c": "h",
+   "start": 1.814,
+   "end": 2.016
+  },
+  {
+   "c": "a",
+   "start": 2.016,
+   "end": 2.056
+  },
+  {
+   "c": "n",
+   "start": 2.056,
+   "end": 2.136
+  },
+  {
+   "c": "g",
+   "start": 2.136,
+   "end": 2.197
+  },
+  {
+   "c": "e",
+   "start": 2.197,
+   "end": 2.217
+  },
+  {
+   "c": ".",
+   "start": 2.217,
+   "end": 2.217
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.867,
+   "end": 0.967
+  },
+  {
+   "w": "cards",
+   "start": 1.068,
+   "end": 1.411
+  },
+  {
+   "w": "won't",
+   "start": 1.471,
+   "end": 1.673
+  },
+  {
+   "w": "change.",
+   "start": 1.794,
+   "end": 2.217
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "396b17cc28861560",
+  "sound": {
+   "from": 0.03,
+   "to": 2.48
+  },
+  "firstWordAfterSound": 0.837,
+  "movedBy": {
+   "start": {
+    "w": "The",
+    "by": 0.06,
+    "timing": 0.927,
+    "tool": 0.867
+   },
+   "end": {
+    "w": "change.",
+    "by": 0.123,
+    "timing": 2.34,
+    "tool": 2.217
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.01,
+   "end": 0.02
+  },
+  {
+   "c": " ",
+   "start": 0.873,
+   "end": 0.927
+  },
+  {
+   "c": "T",
+   "start": 0.927,
+   "end": 0.944
+  },
+  {
+   "c": "h",
+   "start": 0.944,
+   "end": 0.962
+  },
+  {
+   "c": "e",
+   "start": 0.962,
+   "end": 0.98
+  },
+  {
+   "c": " ",
+   "start": 0.98,
+   "end": 1.06
+  },
+  {
+   "c": "c",
+   "start": 1.06,
+   "end": 1.124
+  },
+  {
+   "c": "a",
+   "start": 1.124,
+   "end": 1.188
+  },
+  {
+   "c": "r",
+   "start": 1.188,
+   "end": 1.252
+  },
+  {
+   "c": "d",
+   "start": 1.252,
+   "end": 1.316
+  },
+  {
+   "c": "s",
+   "start": 1.316,
+   "end": 1.38
+  },
+  {
+   "c": " ",
+   "start": 1.38,
+   "end": 1.46
+  },
+  {
+   "c": "w",
+   "start": 1.46,
+   "end": 1.487
+  },
+  {
+   "c": "o",
+   "start": 1.487,
+   "end": 1.513
+  },
+  {
+   "c": "n",
+   "start": 1.513,
+   "end": 1.54
+  },
+  {
+   "c": "'",
+   "start": 1.54,
+   "end": 1.62
+  },
+  {
+   "c": "t",
+   "start": 1.62,
+   "end": 1.7
+  },
+  {
+   "c": " ",
+   "start": 1.7,
+   "end": 1.78
+  },
+  {
+   "c": "c",
+   "start": 1.78,
+   "end": 1.873
+  },
+  {
+   "c": "h",
+   "start": 1.873,
+   "end": 1.967
+  },
+  {
+   "c": "a",
+   "start": 1.967,
+   "end": 2.06
+  },
+  {
+   "c": "n",
+   "start": 2.06,
+   "end": 2.153
+  },
+  {
+   "c": "g",
+   "start": 2.153,
+   "end": 2.247
+  },
+  {
+   "c": "e",
+   "start": 2.247,
+   "end": 2.34
+  },
+  {
+   "c": ".",
+   "start": 2.34,
+   "end": 2.66
+  }
+ ]
+}

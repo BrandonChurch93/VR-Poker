@@ -1,0 +1,285 @@
+// VINCE'S AND DONNIE'S SIPS (the lead's rulings B652, B667, B689, B706 and B722, Dec 5, 2026).
+//
+// THE NIGHTS (rough tier, the files in public/assets/men/, seeds 2 / 1987 / 3, every drawn step of both men):
+//   B706 (1)  from `grab` to `back` the head is the clip's: the head's bone within 2 mm and 1 degree of the clip's
+//             own at the same step. (The lips' own points are REPORTED, not held: the face's shapes move them, a
+//             smile by up to 9 mm on Donnie; the lead's B722 (b) gives those to the faces' owner.)
+//   B706 (2)  at every pick-up and set-down the hold as drawn is within 5 mm and 1 degree of the clip's own hold
+//             at `grab`.
+//   B706 (3)  the glass is never moved without the hand: in a cut no drawn step moves the glass farther than the
+//             fastest step of a whole sip of that man, and the glass is let go within 5 mm of its place. His own
+//             line with the rim within 20 mm of his lips: at most 2 drawn steps (8 ticks) a cut.
+//   B722 (a)  the breath's rise is eased off by the look's share; from `grab` to `back` it is nil; the largest
+//             step of the chest through the eases is printed beside the breath's own largest, each man, and held
+//             under the breath's own largest plus what the ease of the largest rise takes (see BREATH below).
+// A drawn step is 4 ticks. The glass is the table's: its place from the world's own thing, in the hand by the
+// table's `salSipGlassPose` (the glass keeps the turn the hand has at the pick-up: B689).
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Pose, World } from "../src/core/world";
+import { headOf, type Head } from "../src/faces/head";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { longestWayHome, SIP_EASE_STEPS, sipShareAt, wayHomeOf, type SipRow } from "../src/scenes/men/sip";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { salSipGlassPose } from "../src/scenes/table/glass";
+import { kindOf } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
+import { joinVince, seatVince } from "../src/scenes/vince/built/man";
+
+type Man = "Vince" | "Donnie";
+const MEN: readonly Man[] = ["Vince", "Donnie"];
+const SEEDS = [2, 1987, 3] as const;
+const k = config.clock.tickHz / config.clock.puppetStepHz;
+const GLASS = kindOf("glass");
+const RADIUS = GLASS.size[0] / 2;
+const HALF = GLASS.size[1] / 2;
+
+interface Shown { now: { name: string; step: number; as: string; from?: unknown }; breathM: number; sipOff: number }
+interface Built {
+  drawAt(world: World, tick: number): Shown;
+  pose(name: string, step: number): void;
+  root: THREE.Object3D;
+  head: Head;
+  sips: ReadonlyMap<string, SipRow>;
+  body: { mount: THREE.Object3D; holds: { R: THREE.Object3D } };
+}
+
+const join = async (who: Man, tier: "rough" | "film" = "rough"): Promise<Built> => {
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const low = who.toLowerCase();
+  const b = await parseGlb(repoPath("public", "assets", "men", `${low}-body.${tier}.glb`));
+  const h = await parseGlb(repoPath("public", "assets", "men", `${low}-head.${tier}.glb`));
+  if (who === "Vince") {
+    const man = joinVince({ config, body: b.scene, animations: b.animations, tier, head: headOf("Vince", tier, h.scene), lines } as never);
+    seatVince(man, config);
+    return man as unknown as Built;
+  }
+  const man = joinDonnie({ config, body: b.scene, animations: b.animations, head: headOf("Donnie", tier, h.scene), lines } as never);
+  seatDonnie(man, config);
+  return man as unknown as Built;
+};
+
+const poseOf = (o: THREE.Object3D): Pose => {
+  const p = new THREE.Vector3(), q = new THREE.Quaternion();
+  o.getWorldPosition(p);
+  o.getWorldQuaternion(q);
+  return { p: [p.x, p.y, p.z], q: [q.x, q.y, q.z, q.w] };
+};
+const mm = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!) * 1000;
+const deg = (a: Pose["q"], b: Pose["q"]): number => (new THREE.Quaternion(...a).angleTo(new THREE.Quaternion(...b)) * 180) / Math.PI;
+
+/** The middle of his lips as they stand (the face's shapes on): the mean of the points the two lip shapes move, the glass builder's measure. */
+const lipsOf = (head: Head): THREE.Vector3 => {
+  const sum = new THREE.Vector3();
+  let n = 0;
+  const d = new THREE.Vector3(), v = new THREE.Vector3();
+  for (const shape of ["mouthUpperUpLeft", "mouthLowerDownLeft", "mouthUpperUpRight", "mouthLowerDownRight"]) {
+    for (const skin of head.skins) {
+      const at = skin.at[shape];
+      const moves = at === undefined ? undefined : skin.mesh.geometry.morphAttributes.position?.[at];
+      if (!moves) continue;
+      const reader = skin.mesh as THREE.Mesh & { getVertexPosition(i: number, v: THREE.Vector3): THREE.Vector3 };
+      for (let i = 0; i < moves.count; i++) {
+        if (d.fromBufferAttribute(moves, i).lengthSq() === 0) continue;
+        sum.add(reader.getVertexPosition(i, v).applyMatrix4(skin.mesh.matrixWorld));
+        n++;
+      }
+    }
+  }
+  if (n === 0) throw new Error("no skin of the head carries the lips' shapes");
+  return sum.multiplyScalar(1 / n);
+};
+/** From a point to the rim's circle of a glass standing as `g`, mm. */
+const rimMm = (g: Pose, point: THREE.Vector3): number => {
+  const v = point.clone().applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...g.p), new THREE.Quaternion(...g.q), new THREE.Vector3(1, 1, 1)).invert());
+  return Math.hypot(Math.hypot(v.x, v.z) - RADIUS, v.y - HALF) * 1000;
+};
+
+/** The clip alone: the hold and the head's bone at every step of every sip, and the fastest step of the carried glass. */
+interface Clip { hold: Pose[]; mount: Pose[] }
+const clipsOf = (bare: Built, rest: Pose): { clips: Map<string, Clip>; fastestMm: number } => {
+  const clips = new Map<string, Clip>();
+  let fastestMm = 0;
+  for (const [name, row] of bare.sips) {
+    const hold: Pose[] = [], mount: Pose[] = [];
+    for (let s = 0; s < row.steps; s++) {
+      bare.pose(name, s);
+      bare.root.updateMatrixWorld(true);
+      hold.push(poseOf(bare.body.holds.R));
+      mount.push(poseOf(bare.body.mount));
+    }
+    clips.set(name, { hold, mount });
+    let prev = rest;
+    for (let s = row.grab + 1; s <= row.back; s++) {
+      const g = s < row.back ? salSipGlassPose(hold[s]!, hold[row.grab]!, rest, TABLE.feltY) : rest;
+      fastestMm = Math.max(fastestMm, mm(g.p, prev.p));
+      prev = g;
+    }
+  }
+  return { clips, fastestMm };
+};
+
+interface Read {
+  held: number; headMm: number; headDeg: number; lipsMm: number; lipsAt: string; rimLeastMm: number;
+  picks: number; sets: number; holdMm: number; holdDeg: number;
+  cuts: number; cutMoveMm: number; letGoMm: number; lineAtLips: number; lineAtLipsMostACut: number;
+  breathHeldMm: number; breathOwnMm: number; breathEaseMm: number; breathEaseAt: string; wayHomeMost: number;
+}
+
+describe("the way home of a cut sip and the share taken off (src/scenes/men/sip.ts)", () => {
+  const row: SipRow = { grab: 6, back: 23, steps: 33, top: 14, lowers: 17 };
+  it("the glass goes home by the clip's own steps, one a drawn step, and never from outside the carry", () => {
+    expect(wayHomeOf(row, 6)).toBeNull();
+    expect(wayHomeOf(row, 23)).toBeNull();
+    expect(wayHomeOf(row, 7)).toEqual([6]);
+    expect(wayHomeOf(row, 10)).toEqual([9, 8, 7, 6]);
+    expect(wayHomeOf(row, 14)).toEqual([18, 19, 20, 21, 22, 23]);
+    expect(wayHomeOf(row, 20)).toEqual([21, 22, 23]);
+    for (let s = row.grab + 1; s < row.back; s++) {
+      const home = wayHomeOf(row, s)!;
+      expect(home.length).toBeLessThanOrEqual(longestWayHome(row));
+      expect([row.grab, row.back]).toContain(home.at(-1));
+      // every step is beside the one before it in the clip, or the step after the hand's stand at the lips
+      let at = s;
+      for (const next of home) {
+        expect(Math.abs(next - at) === 1 || (at >= row.top && at <= row.lowers && next === row.lowers + 1)).toBe(true);
+        at = next;
+      }
+    }
+  });
+  it("the share is nil 6 steps before the grab, whole from the grab to the step the glass is back, nil 6 steps after, and never jumps", () => {
+    expect(SIP_EASE_STEPS).toBe(6);
+    expect(sipShareAt(row, 0)).toBe(0);
+    for (let s = row.grab; s <= row.back; s++) expect(sipShareAt(row, s)).toBe(1);
+    expect(sipShareAt(row, row.back + 6)).toBe(0);
+    expect(sipShareAt(row, row.steps - 1)).toBe(0);
+    for (let s = 1; s < row.steps; s++) expect(Math.abs(sipShareAt(row, s) - sipShareAt(row, s - 1))).toBeLessThanOrEqual(1.5 / 6 + 1e-9);
+    // A clip whose grab comes sooner eases over the steps it has (Donnie's sip.2: 5).
+    const short: SipRow = { grab: 5, back: 27, steps: 34, top: 13, lowers: 20 };
+    expect(sipShareAt(short, 0)).toBe(0);
+    expect(sipShareAt(short, 5)).toBe(1);
+  });
+});
+
+describe("Vince's and Donnie's sips over whole nights of seeds 2, 1987 and 3 (B706, B722)", () => {
+  it("a drawn step is 4 ticks", () => {
+    expect(k).toBe(4);
+  });
+
+  it("from the grab to the step the glass is back the head is the clip's; the hold is the clip's at every pick-up and set-down; a cut takes the glass home in the hand; the breath is eased off and comes back with no jump", async () => {
+    const drawn = {} as Record<Man, Built>, bare = {} as Record<Man, Built>;
+    for (const m of MEN) { drawn[m] = await join(m); bare[m] = await join(m); }
+    const problems: string[] = [];
+    for (const seed of SEEDS) {
+      const first = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true }).engine.world as World;
+      for (const m of MEN) {
+        const thing = first.things.list.find((x) => x.id === `glass.${m}`)!;
+        const rest: Pose = { p: [...thing.p] as Pose["p"], q: [...thing.q] as Pose["q"] };
+        const { clips, fastestMm } = clipsOf(bare[m], rest);
+        const man = drawn[m];
+        const r: Read = { held: 0, headMm: 0, headDeg: 0, lipsMm: 0, lipsAt: "", rimLeastMm: Infinity, picks: 0, sets: 0, holdMm: 0, holdDeg: 0, cuts: 0, cutMoveMm: 0, letGoMm: 0, lineAtLips: 0, lineAtLipsMostACut: 0, breathHeldMm: 0, breathOwnMm: 0, breathEaseMm: 0, breathEaseAt: "", wayHomeMost: 0 };
+        let was: { carried: boolean; hold: Pose; name: string; glass: Pose; breathM: number; off: number; cut: boolean } | null = null;
+        let lineThisCut = 0, homeSteps = 0;
+        const played = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+        for (;;) {
+          const w = played.engine.world as World;
+          if (w.game.over || w.tick >= 200000) break;
+          played.engine.step(1);
+          if (w.tick % k !== 0) continue;
+          const s = w.men[m];
+          const shown = man.drawAt(w, w.tick);
+          man.root.updateMatrixWorld(true);
+          const now = shown.now;
+          const row = now.as === "PLAYS" && !now.from ? man.sips.get(now.name) : undefined;
+          const carried = !!row && now.step > row.grab && now.step < row.back;
+          const hold = poseOf(man.body.holds.R);
+          const clip = row ? clips.get(now.name)! : null;
+          const glass = carried ? salSipGlassPose(hold, clip!.hold[row!.grab]!, rest, TABLE.feltY) : rest;
+          // A cut: the sip is drawn on though his slice is past it, or at a step that is not his slice's own count.
+          const cut = !!row && (s.action !== "sip" || Math.floor((w.tick - s.actionSince) / k) !== now.step);
+          const where = `seed ${seed} ${m} tick ${w.tick} ${now.name}@${now.step}`;
+          if (carried) {
+            r.held++;
+            const mount = poseOf(man.body.mount);
+            r.headMm = Math.max(r.headMm, mm(mount.p, clip!.mount[now.step]!.p));
+            r.headDeg = Math.max(r.headDeg, deg(mount.q, clip!.mount[now.step]!.q));
+            if (mm(mount.p, clip!.mount[now.step]!.p) > 2 || deg(mount.q, clip!.mount[now.step]!.q) > 1) problems.push(`${where}: the head is ${mm(mount.p, clip!.mount[now.step]!.p).toFixed(2)} mm and ${deg(mount.q, clip!.mount[now.step]!.q).toFixed(2)} degrees from the clip's`);
+            bare[m].pose(now.name, now.step);
+            bare[m].root.updateMatrixWorld(true);
+            const lips = lipsOf(man.head);
+            const off = lips.distanceTo(lipsOf(bare[m].head)) * 1000;
+            if (off > r.lipsMm) { r.lipsMm = off; r.lipsAt = `tick ${w.tick} ${now.name}@${now.step}, the rim ${rimMm(glass, lips).toFixed(1)} mm from them`; }
+            const rim = rimMm(glass, lips);
+            r.rimLeastMm = Math.min(r.rimLeastMm, rim);
+            if (s.lineId && rim <= 20) { r.lineAtLips++; lineThisCut++; }
+            r.breathHeldMm = Math.max(r.breathHeldMm, Math.abs(shown.breathM) * 1000);
+          }
+          if (was) {
+            const clipWas = clips.get(was.name);
+            if (carried && !was.carried) {
+              r.picks++;
+              const g = clip!.hold[row!.grab]!;
+              r.holdMm = Math.max(r.holdMm, mm(was.hold.p, g.p));
+              r.holdDeg = Math.max(r.holdDeg, deg(was.hold.q, g.q));
+              if (mm(was.hold.p, g.p) > 5 || deg(was.hold.q, g.q) > 1) problems.push(`${where}: at the pick-up the hold is ${mm(was.hold.p, g.p).toFixed(2)} mm and ${deg(was.hold.q, g.q).toFixed(2)} degrees from the clip's`);
+            }
+            if (!carried && was.carried) {
+              r.sets++;
+              const rowWas = man.sips.get(was.name)!;
+              const g = clipWas!.hold[rowWas.grab]!;
+              r.holdMm = Math.max(r.holdMm, mm(hold.p, g.p));
+              r.holdDeg = Math.max(r.holdDeg, deg(hold.q, g.q));
+              const stiff = salSipGlassPose(hold, g, rest, TABLE.feltY);
+              r.letGoMm = Math.max(r.letGoMm, mm(stiff.p, rest.p));
+              if (mm(hold.p, g.p) > 5 || deg(hold.q, g.q) > 1) problems.push(`${where}: at the set-down the hold is ${mm(hold.p, g.p).toFixed(2)} mm and ${deg(hold.q, g.q).toFixed(2)} degrees from the clip's`);
+              if (mm(stiff.p, rest.p) > 5) problems.push(`${where}: the glass is let go ${mm(stiff.p, rest.p).toFixed(2)} mm from its place`);
+            }
+            const moved = mm(glass.p, was.glass.p);
+            if (moved > fastestMm + 0.05) problems.push(`${where}: the glass moves ${moved.toFixed(1)} mm in the drawn step, the fastest step of a whole sip is ${fastestMm.toFixed(1)}`);
+            if (cut) {
+              if (!was.cut) { r.cuts++; lineThisCut = 0; homeSteps = 0; }
+              homeSteps++;
+              r.wayHomeMost = Math.max(r.wayHomeMost, homeSteps);
+              r.cutMoveMm = Math.max(r.cutMoveMm, moved);
+              r.lineAtLipsMostACut = Math.max(r.lineAtLipsMostACut, lineThisCut);
+            }
+            // The chest: its step with the ease on either side, and the breath's own (no share on either side).
+            const step = Math.abs(shown.breathM - was.breathM) * 1000;
+            if (shown.sipOff > 0 || was.off > 0) { if (step > r.breathEaseMm) { r.breathEaseMm = step; r.breathEaseAt = `tick ${w.tick} ${now.name}@${now.step}`; } }
+            else r.breathOwnMm = Math.max(r.breathOwnMm, step);
+          }
+          was = { carried, hold, name: now.name, glass, breathM: shown.breathM, off: shown.sipOff, cut };
+        }
+        console.log(
+          `MEASURED seed ${seed} ${m}: ${r.held} drawn steps with the glass in the hand; the head's bone at most ${r.headMm.toFixed(3)} mm and ${r.headDeg.toFixed(3)} degrees from the clip's (bars 2 mm, 1 degree); ` +
+            `the lips' own points at most ${r.lipsMm.toFixed(1)} mm from the clip's (${r.lipsAt}; reported), the rim nearest the lips as drawn ${r.rimLeastMm.toFixed(1)} mm; ` +
+            `${r.picks} pick-ups and ${r.sets} set-downs, the hold at most ${r.holdMm.toFixed(2)} mm and ${r.holdDeg.toFixed(2)} degrees from the clip's (bars 5 mm, 1 degree); ` +
+            `${r.cuts} cuts with the glass in the hand, the longest way home ${r.wayHomeMost} drawn steps, the glass's largest step in one ${r.cutMoveMm.toFixed(1)} mm (the fastest step of a whole sip ${fastestMm.toFixed(1)} mm), let go at most ${r.letGoMm.toFixed(2)} mm from its place (bar 5); ` +
+            `drawn steps with his line on and the rim within 20 mm of his lips ${r.lineAtLips} (the most in one cut ${r.lineAtLipsMostACut}; bar 2); ` +
+            `the breath's rise from the grab to the back at most ${r.breathHeldMm.toFixed(3)} mm; the chest's largest step with no share ${r.breathOwnMm.toFixed(2)} mm, through the eases ${r.breathEaseMm.toFixed(2)} mm (${r.breathEaseAt})`,
+        );
+        expect(r.held, `seed ${seed} ${m}: drawn steps with the glass in the hand`).toBeGreaterThan(30);
+        expect(r.picks, `seed ${seed} ${m}: pick-ups`).toBeGreaterThanOrEqual(2);
+        expect(r.lineAtLipsMostACut, `seed ${seed} ${m}: drawn steps of his line with the rim at his lips in one cut`).toBeLessThanOrEqual(2);
+        expect(r.breathHeldMm, `seed ${seed} ${m}: the breath's rise with the glass in the hand, mm`).toBeLessThan(0.001);
+        expect(r.breathEaseMm, `seed ${seed} ${m}: the chest's largest step through the eases, mm (${r.breathEaseAt})`).toBeLessThanOrEqual(BREATH[m]);
+      }
+    }
+    expect(problems).toEqual([]);
+  }, 900_000);
+});
+
+/**
+ * THE CHEST THROUGH THE EASES, mm a drawn step. The lead's B722 (a) asks that no drawn step of the ease moves the
+ * chest farther than the breath's own fastest step. That cannot hold with the rise nil at the grab: the clips
+ * have 6 drawn steps (5 on Donnie's sip.2) before the hand is at the glass, and a rise of 4 mm (Vince's most)
+ * taken to nil in 6 steps is 0.67 mm a step at the least, where his breath's own fastest step is 0.38 mm.
+ * MEASURED on the commit that adds this file, seeds 2 / 1987 / 3: Vince 0.99 / 0.98 / 0.67 mm through the eases
+ * against 0.38 of his breath's own; Donnie 1.50 / 1.48 / 1.38 mm against 2.69 / 2.33 / 0.52 of his breath's own
+ * (his breath deepens in steps, so its own largest differs by the night). PROPOSED, and held here until ruled:
+ * 1.5 mm for Vince, 3.0 mm for Donnie.
+ */
+const BREATH: Record<Man, number> = { Vince: 1.5, Donnie: 3 };

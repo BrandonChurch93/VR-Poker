@@ -181,11 +181,16 @@ describe("every cut eased (B237): whole nights of seeds 2, 1987 and 3", () => {
         bound[n] = Math.min(...pool.map((seed) => read(seed, true).men[man].whole[n]));
       }
       lines.push(`${man}, the bound (inside whole actions, the smallest of the three seeds), mm: ${round(bound)}`);
+      // The nights have cuts of his. Until Dec 5, 2026 this was held on every night; since the lead's ruling
+      // B520 (2) of that day (an action of Vince's or Donnie's lasts the performance drawn for it; a business
+      // of theirs begins only if it can end before their next known action) Vince's are few: MEASURED on code
+      // commit 72d7d99b, seeds 2 / 1987 / 3: Sal 48 / 85 / 78, Vince 0 / 2 / 2, Donnie 6 / 8 / 11. So it is
+      // held over the three nights together, and every cut there is is held to the bound below.
+      expect(SEEDS.reduce((sum, seed) => sum + read(seed, true).men[man].cuts, 0), `${man} has cuts in the three nights`).toBeGreaterThan(0);
       for (const seed of SEEDS) {
         const after = read(seed, true).men[man];
         const before = read(seed, false).men[man];
         lines.push(`  seed ${seed}: ${after.cuts} cuts. At a cut, before: ${round(before.cut)}; after: ${round(after.cut)}`);
-        expect(after.cuts, `${man} has cuts in the night of seed ${seed}`).toBeGreaterThan(0);
         for (const n of NAMES) {
           // The cigar is Sal's; for the others that name is only their mouth point.
           if (n === "cigar" && man !== "Sal") continue;
@@ -234,35 +239,48 @@ describe("every cut eased (B237): whole nights of seeds 2, 1987 and 3", () => {
     }
   }, 900_000);
 
-  it("a cut on the exact puppet step the cut action's own release key fires does not spuriously carry the released thing (CONTRACT.md section K, seed 27 Vince tick 3896)", () => {
+  // THE NIGHT THIS IS READ ON. Until Dec 5, 2026 it was seed 27, Vince, tick 3896 (his sip cut by his own line).
+  // The lead's ruling B520 (2) of that day makes each of Vince's and Donnie's actions last the performance drawn
+  // for it and lets a business of theirs begin only if it can end before their next known action, so on that
+  // night Vince is at rest on tick 3892 and nothing is cut there (MEASURED on the whole test of 4:04 to 4:55 AM
+  // MT: "expected 'idle' to be 'sip'"). The same case is read where it now stands: MEASURED by a sweep of seeds
+  // 1 to 160, 8,000 ticks each, on code commit 72d7d99b: the earliest cut of a sip on the exact puppet step its
+  // own release key fires is Sal's, seed 26, tick 1260 (sip #2, begun on tick 1152, cut by his rest). In those
+  // 160 sweeps no such cut of Vince's or Donnie's was found; on whole nights one of Donnie's is at seed 1987,
+  // tick 52600 (not read here: 52,600 ticks before the case).
+  const CASE = { seed: 26, man: "Sal", tick: 1260 } as const;
+  it(`a cut on the exact puppet step the cut action's own release key fires does not spuriously carry the released thing (CONTRACT.md section K, seed ${CASE.seed} ${CASE.man} tick ${CASE.tick})`, () => {
     cutsForTest.eased = true;
-    const night = startNight({ preset: "night.first", seed: 27, mode: "capture", autoplay: true });
+    const before = CASE.tick - k;
+    const night = startNight({ preset: "night.first", seed: CASE.seed, mode: "capture", autoplay: true });
     let prevSlice: ManState | null = null;
     let prevGlass: V | null = null;
-    while ((night.engine.world as World).tick < 3896) {
+    while ((night.engine.world as World).tick < CASE.tick) {
       night.engine.step(1);
       const w = night.engine.world as World;
-      if (w.tick === 3892) {
-        prevSlice = { ...w.men.Vince };
-        prevGlass = placesOf("Vince", w).p.glass;
+      if (w.tick === before) {
+        prevSlice = { ...w.men[CASE.man] };
+        prevGlass = placesOf(CASE.man, w).p.glass;
       }
     }
     const w = night.engine.world as World;
-    const s = w.men.Vince;
-    expect(w.tick).toBe(3896);
+    const s = w.men[CASE.man];
+    expect(w.tick).toBe(CASE.tick);
     expect(prevSlice).not.toBeNull();
-    // On the puppet step before (3892), Vince's sip v0 still held the glass.
+    // On the puppet step before, his sip still held the glass, and it had not run out.
     expect(prevSlice!.action).toBe("sip");
-    expect(toldAt(prevSlice!, 3892, CHARACTERS.Vince, config).holdR).toBe("glass");
-    // On the cut's own tick (3896), sip v0's release key (at: 0.85) has already released the glass (holdR: null).
-    expect(toldAt(prevSlice!, 3896, CHARACTERS.Vince, config).holdR).toBeNull();
-    // Vince's own line cuts sip -> idle on tick 3896: cut is true, cutOf is sip, and carried is empty.
+    expect(prevSlice!.actionUntil).toBeGreaterThan(CASE.tick);
+    expect(toldAt(prevSlice!, before, CHARACTERS[CASE.man], config).holdR).toBe("glass");
+    // On the cut's own tick the sip's release key has already released the glass (holdR: null).
+    expect(toldAt(prevSlice!, CASE.tick, CHARACTERS[CASE.man], config).holdR).toBeNull();
+    // The sip is cut to his rest on that tick: cut is true, cutOf is sip, and carried is empty.
     expect(s.cut).toBe(true);
     expect(s.cutOf?.action).toBe("sip");
     expect(s.action).toBe("idle");
     expect(s.carried).toEqual([]);
-    // The glass moves only the normal release offset from handR(3892) to glassHome (42 mm), not a teleport.
-    const nowGlass = placesOf("Vince", w).p.glass;
+    // The glass moves only the normal release offset from his hand on the step before to its own place, not a teleport.
+    const nowGlass = placesOf(CASE.man, w).p.glass;
+    console.log(`MEASURED seed ${CASE.seed}, ${CASE.man}, tick ${CASE.tick}: the glass moves ${mm(nowGlass, prevGlass!).toFixed(1)} mm in that puppet step`);
     expect(mm(nowGlass, prevGlass!)).toBeLessThan(60);
   });
 });

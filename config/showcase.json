@@ -999,7 +999,7 @@
       },
       "laughByMan": {
         "Sal": { "hold": 1.0, "pulse": 1.0 },
-        "Vince": { "hold": 0.75, "pulse": 1.0 },
+        "Vince": { "hold": 0.75, "pulse": 2.8 },
         "Donnie": { "hold": 0.9, "pulse": 0.95 }
       },
       "note": "Starting numbers for what runs on top of a baked line and while a man is silent. Seeded, never random at run time. The keys from blinkCloseShare to browDownMix came from LIVE in src/faces/live.ts on Dec 2, 2026 (kit/REQUESTS.md, row 4; Decision B76), value for value: STATED starting numbers of the face player's builder, none of them measured against a picture and none judged by a reviewer. Each one's unit and reason is under notes.",

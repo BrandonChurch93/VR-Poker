@@ -491,7 +491,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // list on this tick, after the reader's own moves of the tick.
       for (; givenCursor < dispatched.length; givenCursor++) {
         const e = dispatched[givenCursor];
-        world.hands.moves.push({ do: "thing", name: e.event, man: e.man });
+        // The tick of the use travels with it (the lead's ruling B429, point 2 (a)): the game says it on
+        // `thing_done`, and the talk counts the wait before the answer's first line from it, not from this tick.
+        world.hands.moves.push({ do: "thing", name: e.event, man: e.man, happenedTick: e.dispatchedTick });
         e.givenTick = tick;
       }
     },

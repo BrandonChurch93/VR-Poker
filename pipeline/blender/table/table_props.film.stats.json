@@ -1,11 +1,11 @@
 {
   "file": "/home/user/workspace/VR-Poker/public/models/table/table_props.film.glb",
-  "sizeBytes": 5804976,
-  "sizeMb": 5.536,
+  "sizeBytes": 5867564,
+  "sizeMb": 5.596,
   "propMeshCount": 20,
-  "uniqueTriangles": 18028,
+  "uniqueTriangles": 17984,
   "liveInstancedDrawsF33": 19,
-  "liveInstancedTrisF33": 34864,
+  "liveInstancedTrisF33": 34756,
   "parts": [
     {
       "name": "table.thing.cards",
@@ -119,11 +119,11 @@
       "name": "table.thing.liquid",
       "kind": "liquid",
       "partId": "table.thing.liquid",
-      "triangles": 336,
-      "vertices": 170,
+      "triangles": 320,
+      "vertices": 162,
       "drawCalls": 1,
       "liveCountF33": 5,
-      "liveInstancedTris": 1680,
+      "liveInstancedTris": 1600,
       "boundsYUp": {
         "min": [
           -1.0,
@@ -227,11 +227,11 @@
       "name": "table.thing.ashtray",
       "kind": "ashtray",
       "partId": "table.thing.ashtray",
-      "triangles": 1424,
-      "vertices": 722,
+      "triangles": 1396,
+      "vertices": 721,
       "drawCalls": 2,
       "liveCountF33": 1,
-      "liveInstancedTris": 1424,
+      "liveInstancedTris": 1396,
       "boundsYUp": {
         "min": [
           -0.069,

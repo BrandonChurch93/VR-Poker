@@ -225,14 +225,14 @@
   "from": {
     "file": "out/work/donnie/donnie-body.rough.parts.glb",
     "bytes": 1926568,
-    "sha256": "161cfdc2450c17f4fab7b844433db2e65d00ec0d4961c3052d6078c0b6649003",
+    "sha256": "fa06c0b650fae617fc2a66fbb02a955905af7a73254f00ead4f139e71503acbf",
     "meshes": 13,
     "materials": 11
   },
   "to": {
     "file": "out/work/donnie/donnie-body.rough.glb",
     "bytes": 1669588,
-    "sha256": "7f30f077a8f17e6f69f3417eb153085c9f276c7af3fdbcb5ac54722417ff12d5",
+    "sha256": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c",
     "meshes": 3,
     "materials": 3,
     "nodes": 58,

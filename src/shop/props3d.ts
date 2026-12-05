@@ -259,7 +259,9 @@ export const disposeObject3D = (root: THREE.Object3D): void => {
       if (!m) continue;
       materials.add(m);
       for (const value of Object.values(m)) {
-        if (value && typeof value === "object" && (value as THREE.Texture).isTexture) {
+        // The rough tier's small picture of roughness and metalness is the shop's, one for all its things
+        // (src/shop/roughthing.ts): a thing put away leaves it; the shop's scene disposes of it.
+        if (value && typeof value === "object" && (value as THREE.Texture).isTexture && !(value as THREE.Texture).userData?.shopKeeps) {
           textures.add(value as THREE.Texture);
         }
       }
@@ -335,24 +337,52 @@ const buildBoombox = (): THREE.Group => {
   return mergeByMaterial(g);
 };
 
-/** Fire extinguisher (crimson cylinder, brass valve, black hose & horn, SAFE-CO label). Base at y = 0. */
-const buildExtinguisher = (): THREE.Group => {
+/**
+ * The extinguisher as a thing in the room, in the model's units (0.13793 high, drawn 380 mm: 2.755 mm to the
+ * thousandth). The tank is 87 mm across; the lever's end and the hose's side set the 125 mm of its width, the
+ * tank's back and the horn's front the 90 mm of its depth (src/shop/SIZES.md).
+ */
+const EXTINGUISHER_THING = { tank: 0.0158, lever: 0.026, leverAt: 0.0099, hoseX: -0.0155, hoseZ: 0.0095, hoseLean: 0.1, horn: 0.0075, hornX: -0.0145, hornZ: 0.0092 } as const;
+
+/**
+ * Fire extinguisher (crimson cylinder, brass valve, black hose & horn, SAFE-CO label). Base at y = 0.
+ *
+ * `asThing`: the thing in the room, built to a real one's sides (a 2.5 lb ABC: 375 mm high, 124 wide with its
+ * lever, its tank 86 across). Drawn 380 mm high it is 125 wide (the lever toward +x, the hose and horn toward
+ * -x) and 90 deep (the tank 87 across, the horn hanging before it), with the triangles it had. The card's
+ * picture (`asThing` false) is the model as it was made: a tank 48 units across, 133 mm at the room's scale,
+ * which no box of the table's holds together with a lever and a hose.
+ */
+const buildExtinguisher = (asThing = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.extinguisher";
   const red = mat(0x961c18, 0.72, 0.04);
   const brass = mat(0xbe9034, 0.42, 0.55);
   const rubber = mat(0x1f1c1a, 0.85, 0.02);
+  // The tank's half width, and how high its straight wall is: the slimmer tank is taller by what its dome is
+  // lower, so the neck sits where it sat and the whole is as high as it was (0.13793 units).
+  const r = asThing ? EXTINGUISHER_THING.tank : 0.024;
+  const wall = 0.095 + (0.024 - r);
 
   // Cylinder tank + dome
-  addMesh(g, new THREE.CylinderGeometry(0.024, 0.024, 0.095, 22), red, [0, 0.0475, 0]);
-  addMesh(g, new THREE.SphereGeometry(0.024, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), red, [0, 0.095, 0]);
+  addMesh(g, new THREE.CylinderGeometry(r, r, wall, 22), red, [0, wall / 2, 0]);
+  addMesh(g, new THREE.SphereGeometry(r, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), red, [0, wall, 0]);
   // Brass neck & squeeze lever
   addMesh(g, new THREE.CylinderGeometry(0.007, 0.009, 0.018, 14), brass, [0, 0.122, 0]);
-  addMesh(g, new THREE.BoxGeometry(0.032, 0.005, 0.008), rubber, [0.012, 0.132, 0], [0, 0, 0.22]);
-  addMesh(g, new THREE.BoxGeometry(0.028, 0.005, 0.008), brass, [0.010, 0.123, 0], [0, 0, -0.08]);
-  // Hose & horn on left side
-  addMesh(g, new THREE.CylinderGeometry(0.004, 0.004, 0.055, 10), rubber, [-0.028, 0.092, 0.004], [0, 0, 0.16]);
-  addMesh(g, new THREE.ConeGeometry(0.010, 0.024, 14), rubber, [-0.034, 0.058, 0.006], [Math.PI, 0, 0.08]);
+  if (asThing) {
+    const t = EXTINGUISHER_THING;
+    addMesh(g, new THREE.BoxGeometry(t.lever, 0.005, 0.008), rubber, [t.leverAt, 0.132, 0], [0, 0, 0.22]);
+    addMesh(g, new THREE.BoxGeometry(t.lever - 0.004, 0.005, 0.008), brass, [t.leverAt - 0.002, 0.123, 0], [0, 0, -0.08]);
+    // Hose & horn on the left, before the tank's side
+    addMesh(g, new THREE.CylinderGeometry(0.004, 0.004, 0.055, 10), rubber, [t.hoseX, 0.092, t.hoseZ], [0, 0, t.hoseLean]);
+    addMesh(g, new THREE.ConeGeometry(t.horn, 0.024, 14), rubber, [t.hornX, 0.058, t.hornZ], [Math.PI, 0, 0.08]);
+  } else {
+    addMesh(g, new THREE.BoxGeometry(0.032, 0.005, 0.008), rubber, [0.012, 0.132, 0], [0, 0, 0.22]);
+    addMesh(g, new THREE.BoxGeometry(0.028, 0.005, 0.008), brass, [0.010, 0.123, 0], [0, 0, -0.08]);
+    // Hose & horn on left side
+    addMesh(g, new THREE.CylinderGeometry(0.004, 0.004, 0.055, 10), rubber, [-0.028, 0.092, 0.004], [0, 0, 0.16]);
+    addMesh(g, new THREE.ConeGeometry(0.010, 0.024, 14), rubber, [-0.034, 0.058, 0.006], [Math.PI, 0, 0.08]);
+  }
   // Front label
   const extTex = labelTexture("#e8dcc2", "#1e1612", ["SAFE-CO", "B · C"], "#1e1612");
   const lbl = new THREE.MeshStandardMaterial({
@@ -361,7 +391,8 @@ const buildExtinguisher = (): THREE.Group => {
     roughness: 0.78,
     metalness: 0,
   });
-  addMesh(g, new THREE.PlaneGeometry(0.030, 0.038), lbl, [0, 0.054, 0.0245]);
+  // On the slimmer tank the label is as much narrower as the tank is, so it lies before the same share of it.
+  addMesh(g, new THREE.PlaneGeometry(0.030 * (r / 0.024), 0.038), lbl, [0, 0.054, r + 0.0005]);
   return mergeByMaterial(g);
 };
 
@@ -537,8 +568,14 @@ const buildBottleRocket = (): THREE.Group => {
   return mergeByMaterial(g);
 };
 
-/** Flip-top brass & crimson pub lighter (hinged open lid, steel chimney, flint wheel, unlit wick). Base at y = 0. */
-const buildLighter = (): THREE.Group => {
+/**
+ * Flip-top brass & crimson pub lighter (hinged open lid, steel chimney, flint wheel, unlit wick). Base at y = 0.
+ * `asThing`: the lighter that stands in the room has the sides of the table's kind `lighter`
+ * (src/scenes/table/kinds.ts: 68.4 x 69.4 x 13 mm, a lighter standing with its lid open; the lead's B693). Its
+ * case is 12 deep where the card's is 16, and its lid is swung open to 2.1345 where the card's is at 1.85,
+ * which is what makes it as wide as it is tall. The card's picture is the model as it was made.
+ */
+const buildLighter = (asThing = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.lighter";
   const brass = mat(0xc89a38, 0.36, 0.62);
@@ -546,21 +583,23 @@ const buildLighter = (): THREE.Group => {
   const steel = mat(0xa2a09a, 0.32, 0.72);
   const darkRecess = mat(0x201c1a, 0.82, 0.08);
   const wick = mat(0xc4b598, 0.90, 0.0);
+  const d = asThing ? 0.012 : 0.016;
+  const lidTurn = asThing ? 2.1345 : 1.85;
 
   // Lower brass case + crimson enamel center stripe
-  addMesh(g, new THREE.BoxGeometry(0.036, 0.038, 0.016), brass, [0, 0.019, 0]);
-  addMesh(g, new THREE.BoxGeometry(0.0368, 0.014, 0.0168), crimson, [0, 0.018, 0]);
+  addMesh(g, new THREE.BoxGeometry(0.036, 0.038, d), brass, [0, 0.019, 0]);
+  addMesh(g, new THREE.BoxGeometry(0.0368, 0.014, d + 0.0008), crimson, [0, 0.018, 0]);
 
   // Hinged flip-top lid swung open to the left
   const lidPivot = new THREE.Group();
   lidPivot.position.set(-0.018, 0.038, 0);
-  lidPivot.rotation.z = 1.85;
-  addMesh(lidPivot, new THREE.BoxGeometry(0.036, 0.014, 0.016), brass, [0.018, 0.007, 0]);
+  lidPivot.rotation.z = lidTurn;
+  addMesh(lidPivot, new THREE.BoxGeometry(0.036, 0.014, d), brass, [0.018, 0.007, 0]);
   g.add(lidPivot);
 
   // Chimney windguard, flint wheel, and unlit cotton wick (zero emissive)
-  addMesh(g, new THREE.BoxGeometry(0.016, 0.017, 0.011), steel, [0.003, 0.0465, 0]);
-  addMesh(g, new THREE.BoxGeometry(0.012, 0.003, 0.008), darkRecess, [0.003, 0.054, 0]);
+  addMesh(g, new THREE.BoxGeometry(0.016, 0.017, d - 0.0036), steel, [0.003, 0.0465, 0]);
+  addMesh(g, new THREE.BoxGeometry(0.012, 0.003, d - 0.006), darkRecess, [0.003, 0.054, 0]);
   addMesh(g, new THREE.CylinderGeometry(0.005, 0.005, 0.004, 12), steel, [-0.008, 0.047, 0], [Math.PI / 2, 0, 0]);
   addMesh(g, new THREE.CylinderGeometry(0.0018, 0.0018, 0.007, 8), wick, [0.004, 0.057, 0]);
   return mergeByMaterial(g);
@@ -660,32 +699,39 @@ const buildDice = (): THREE.Group => {
   return mergeByMaterial(g);
 };
 
-/** Warm pub snack bowl heaped with roasted tan peanut shells. Base at y = 0. */
-const buildPeanuts = (): THREE.Group => {
+/**
+ * Warm pub snack bowl heaped with roasted tan peanut shells. Base at y = 0.
+ * `asThing`: the bowl that stands in the room is as high as the table's kind `peanut_bowl`
+ * (src/scenes/table/kinds.ts: 128 across, 50 high; the lead's B693), where the card's heap stands 20 mm over
+ * that box. Its foot is 2 and its body 9 of the model's thousandths lower, and its shells lie in the mouth of
+ * the bowl (the second number of each shell's height). The card's picture is the model as it was made.
+ */
+const buildPeanuts = (asThing = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.peanuts";
   const bowlWood = mat(0x7d3f1e, 0.76, 0.02);
   const moundBase = mat(0x9c7240, 0.86, 0.0);
   const shellLight = mat(0xcfa362, 0.88, 0.0);
   const shellWarm = mat(0xbd8e4e, 0.88, 0.0);
+  const h = (card: number, thing: number): number => (asThing ? thing : card);
 
   // Bowl foot, flared body, rim lip, and roasted base mound
-  addMesh(g, new THREE.CylinderGeometry(0.022, 0.020, 0.006, 20), bowlWood, [0, 0.003, 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.038, 0.022, 0.026, 20), bowlWood, [0, 0.019, 0]);
-  addMesh(g, new THREE.TorusGeometry(0.037, 0.0028, 10, 22), bowlWood, [0, 0.032, 0], [Math.PI / 2, 0, 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.033, 0.024, 0.008, 16), moundBase, [0, 0.027, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.022, 0.020, h(0.006, 0.004), 20), bowlWood, [0, h(0.003, 0.002), 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.038, 0.022, h(0.026, 0.017), 20), bowlWood, [0, h(0.019, 0.0125), 0]);
+  addMesh(g, new THREE.TorusGeometry(0.037, 0.0028, 10, 22), bowlWood, [0, h(0.032, 0.0212), 0], [Math.PI / 2, 0, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.033, 0.024, 0.008, 16), moundBase, [0, h(0.027, 0.0165), 0]);
 
   // Heaped peanut shells across the top of the bowl
   const shells: readonly { pos: [number, number, number]; rot: [number, number, number]; warm: boolean }[] = [
-    { pos: [0.0, 0.038, 0.0], rot: [Math.PI / 2 - 0.15, 0.3, 0.4], warm: false },
-    { pos: [-0.016, 0.034, 0.008], rot: [Math.PI / 2 + 0.18, -0.4, 0.9], warm: true },
-    { pos: [0.016, 0.034, 0.006], rot: [Math.PI / 2 - 0.12, 0.5, -0.6], warm: false },
-    { pos: [-0.012, 0.035, -0.014], rot: [Math.PI / 2 + 0.10, 0.2, -0.8], warm: false },
-    { pos: [0.014, 0.035, -0.013], rot: [Math.PI / 2 - 0.20, -0.25, 0.7], warm: true },
-    { pos: [0.0, 0.033, 0.020], rot: [Math.PI / 2 + 0.25, 0.1, 1.2], warm: true },
-    { pos: [0.0, 0.033, -0.021], rot: [Math.PI / 2 - 0.22, -0.15, 0.2], warm: false },
-    { pos: [-0.023, 0.032, -0.004], rot: [Math.PI / 2 + 0.14, 0.35, 0.15], warm: true },
-    { pos: [0.023, 0.032, -0.002], rot: [Math.PI / 2 - 0.16, -0.30, -0.25], warm: false },
+    { pos: [0.0, h(0.038, 0.0252), 0.0], rot: [Math.PI / 2 - 0.15, 0.3, 0.4], warm: false },
+    { pos: [-0.016, h(0.034, 0.0232), 0.008], rot: [Math.PI / 2 + 0.18, -0.4, 0.9], warm: true },
+    { pos: [0.016, h(0.034, 0.0232), 0.006], rot: [Math.PI / 2 - 0.12, 0.5, -0.6], warm: false },
+    { pos: [-0.012, h(0.035, 0.0237), -0.014], rot: [Math.PI / 2 + 0.10, 0.2, -0.8], warm: false },
+    { pos: [0.014, h(0.035, 0.0237), -0.013], rot: [Math.PI / 2 - 0.20, -0.25, 0.7], warm: true },
+    { pos: [0.0, h(0.033, 0.0227), 0.020], rot: [Math.PI / 2 + 0.25, 0.1, 1.2], warm: true },
+    { pos: [0.0, h(0.033, 0.0227), -0.021], rot: [Math.PI / 2 - 0.22, -0.15, 0.2], warm: false },
+    { pos: [-0.023, h(0.032, 0.0222), -0.004], rot: [Math.PI / 2 + 0.14, 0.35, 0.15], warm: true },
+    { pos: [0.023, h(0.032, 0.0222), -0.002], rot: [Math.PI / 2 - 0.16, -0.30, -0.25], warm: false },
   ];
   for (const s of shells) {
     addMesh(g, new THREE.CapsuleGeometry(0.0056, 0.0095, 4, 10), s.warm ? shellWarm : shellLight, s.pos, s.rot);
@@ -774,10 +820,11 @@ export const THING_TURN: Readonly<Partial<Record<ShopItemId, number>>> = {
 
 /**
  * One of the shop's models as a thing in the room: the model of buildShopPropMesh turned as THING_TURN says,
- * and for the roll of quarters the roll alone, without the two loose coins of the card's picture.
+ * and for the roll of quarters the roll alone, without the two loose coins of the card's picture. Since the
+ * lead's B693 the lighter and the bowl of peanuts are built here to the sides of their kinds (`asThing`).
  */
 export const buildShopThingMesh = (id: ShopItemId): THREE.Group => {
-  const g = id === "quarters" ? buildQuarters(false) : buildShopPropMesh(id);
+  const g = id === "quarters" ? buildQuarters(false) : id === "lighter" ? buildLighter(true) : id === "peanuts" ? buildPeanuts(true) : id === "extinguisher" ? buildExtinguisher(true) : buildShopPropMesh(id);
   const turn = THING_TURN[id];
   if (turn) {
     const m = new THREE.Matrix4().makeRotationY(turn);
@@ -786,6 +833,55 @@ export const buildShopThingMesh = (id: ShopItemId): THREE.Group => {
   }
   return g;
 };
+
+/**
+ * The kinds whose model is made as wide as its kind's box (the lead's B693). src/shop/draw3d.ts draws a model at
+ * one scale, the one that makes its longest side the kind's; these models were modelled stouter or slimmer than
+ * the box the table holds, knocks and sets down (the whiskey bottle 117.6 mm across against 92). Each is round
+ * across its long side, or a bowl, so the two shorter sides are stretched to the box and the thing keeps its
+ * outline: a bottle stays round. The bowl of peanuts is built to its box by hand first (buildPeanuts) and is
+ * here for the last 0.3 mm. The model of the card's picture (buildShopPropMesh) is left as it was made.
+ */
+export const FITTED_ACROSS: readonly string[] = ["whiskey_bottle", "beer_bottle", "glass", "quarters", "bottle_rocket", "peanut_bowl"];
+
+/**
+ * Stretches a model's two shorter sides so that, drawn at the scale that makes its longest side the box's, all
+ * three are the box's: about the middle of its own box across and along, and about its foot. The stretch is put
+ * into the shapes' own corners (and their normals), so the model's scale stays one number.
+ */
+const fitAcross = (g: THREE.Group, size: readonly [number, number, number]): void => {
+  g.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(g);
+  if (box.isEmpty()) return;
+  const have = box.getSize(new THREE.Vector3()).toArray();
+  const axis = size[0] >= size[1] && size[0] >= size[2] ? 0 : size[1] >= size[2] ? 1 : 2;
+  if (!(have[axis] > 1e-9)) return;
+  const k = size[axis] / have[axis];
+  const by = [0, 1, 2].map((a) => (a === axis || !(have[a] > 1e-9) ? 1 : size[a] / (have[a] * k)));
+  const mid = box.getCenter(new THREE.Vector3());
+  const about = new THREE.Vector3(mid.x, box.min.y, mid.z);
+  const stretch = new THREE.Matrix4()
+    .makeTranslation(about.x, about.y, about.z)
+    .multiply(new THREE.Matrix4().makeScale(by[0], by[1], by[2]))
+    .multiply(new THREE.Matrix4().makeTranslation(-about.x, -about.y, -about.z));
+  const done = new Set<THREE.BufferGeometry>();
+  g.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    // two shapes on one set of corners: each is stretched once, on corners of its own
+    if (done.has(mesh.geometry)) mesh.geometry = mesh.geometry.clone();
+    done.add(mesh.geometry);
+    // out of the shape's own frame to where the box was measured, the stretch there, and back
+    const own = new THREE.Matrix4().copy(mesh.matrixWorld).invert().multiply(stretch).multiply(mesh.matrixWorld);
+    mesh.geometry.applyMatrix4(own);
+    mesh.geometry.computeBoundingBox();
+    mesh.geometry.computeBoundingSphere();
+  });
+  g.updateMatrixWorld(true);
+};
+
+/** One dart's flights across and up, in the model's units: 22 mm when the dart is drawn 140 long (0.097 units). */
+const DART_THING_FLIGHT = (0.022 * 0.097) / 0.14;
 
 /**
  * The shop's model of one thing of a kind, as it is in the room. An order of dice is two things and an order of
@@ -809,11 +905,14 @@ export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: 
     // roughness 0.36 and 0.30, metalness 0.65 and 0.80).
     const metal = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.34, metalness: 0.7 });
     const red = mat(0xb52420, 0.74, 0.0);
-    addMesh(g, withVertexColor(new THREE.CylinderGeometry(0.004, 0.003, 0.044, 12), 0xc59a3a), metal, [0, 0.007, 0], [Math.PI / 2, 0, 0]);
-    addMesh(g, withVertexColor(new THREE.ConeGeometry(0.0022, 0.022, 10), 0x9ea2a6), metal, [0, 0.007, 0.032], [Math.PI / 2, 0, 0]);
-    addMesh(g, new THREE.CylinderGeometry(0.002, 0.002, 0.028, 10), red, [0, 0.007, -0.034], [Math.PI / 2, 0, 0]);
-    addMesh(g, new THREE.BoxGeometry(0.016, 0.0014, 0.020), red, [0, 0.007, -0.044]);
-    addMesh(g, new THREE.BoxGeometry(0.0014, 0.014, 0.020), red, [0, 0.007, -0.044]);
+    // The flights are as wide as they are high, 22 mm drawn 140 long (src/shop/SIZES.md): the card's three have
+    // them 16 by 14 units (23.1 by 20.2 mm). The dart lies on its flights' lower edge, its shaft half of them up.
+    const f = DART_THING_FLIGHT;
+    addMesh(g, withVertexColor(new THREE.CylinderGeometry(0.004, 0.003, 0.044, 12), 0xc59a3a), metal, [0, f / 2, 0], [Math.PI / 2, 0, 0]);
+    addMesh(g, withVertexColor(new THREE.ConeGeometry(0.0022, 0.022, 10), 0x9ea2a6), metal, [0, f / 2, 0.032], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.002, 0.002, 0.028, 10), red, [0, f / 2, -0.034], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.BoxGeometry(f, 0.0014, 0.020), red, [0, f / 2, -0.044]);
+    addMesh(g, new THREE.BoxGeometry(0.0014, f, 0.020), red, [0, f / 2, -0.044]);
     return mergeByMaterial(g);
   }
   if (item) {
@@ -825,6 +924,7 @@ export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: 
       for (const child of g.children) child.applyMatrix4(m);
       g.updateMatrixWorld(true);
     }
+    if (FITTED_ACROSS.includes(kind)) fitAcross(g, plain.size);
     return g;
   }
   const g = new THREE.Group();

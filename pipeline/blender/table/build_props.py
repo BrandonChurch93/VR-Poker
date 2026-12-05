@@ -505,22 +505,31 @@ def build_roll(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
 # =============================================================================
 def build_whiskey_glass(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
     r_top = 0.039
-    r_bot = 0.034
+    # The foot is 0.81 of the rim (it was 0.87): from the seat, where the foot is farther from the eye than the
+    # rim, it then reads 0.76 of the rim as V1's tumbler does (the lead's B598, 2).
+    r_bot = 0.0316
     h = 0.085
     hh = h * 0.5
     seg = 18 if detail == "rough" else 32
 
-    # Heavy-bottomed rocks tumbler: outer wall + smooth rounded lip + inner wall down to 15.5 mm thick solid base.
+    # Heavy-bottomed rocks tumbler: outer wall + a thick rounded lip + inner wall down to 15.5 mm thick solid base
+    # (0.18 of the height; V1's reads 0.17).
     # Concentric flat rings on outer bottom & inner floor with flat_caps=True eliminate white triangle-fan streaks (M153 4a).
+    # The outer wall is one straight slope from the foot's corner (r_bot, 2.5 mm up) to the rim's (r_top, 2 mm
+    # under the top): the whiskey is drawn to that slope (src/scenes/table/draw.ts, WHISKEY_FIT; the lead's B598, 1).
+    def outer(y_up: float) -> float:
+        return r_bot + (r_top - r_bot) * (y_up - 0.0025) / (h - 0.0045)
+
+    # The lip is 4.6 mm across (it was 3.6): V1's rim is a band 0.053 of the rim's width.
     profile = [
         (r_bot * 0.72, -hh, 0.02),
         (r_bot * 0.90, -hh, 0.03),
-        (r_bot * 0.99, -hh + 0.0025, 0.05),
-        (r_bot * 1.01, -hh + 0.0155, 0.18),
-        (r_top * 0.97,  0.004, 0.55),
-        (r_top,         hh - 0.0025, 0.95),
-        (r_top - 0.0018, hh, 0.98),
-        (r_top - 0.0036, hh - 0.0025, 0.95),
+        (r_bot, -hh + 0.0025, 0.05),
+        (outer(0.0155), -hh + 0.0155, 0.18),
+        (outer(hh + 0.004), 0.004, 0.55),
+        (r_top,         hh - 0.0020, 0.95),
+        (r_top - 0.0023, hh, 0.98),
+        (r_top - 0.0046, hh - 0.0020, 0.95),
         (r_bot - 0.0035, -hh + 0.0165, 0.22),
         (r_bot - 0.0070, -hh + 0.0155, 0.19),
         (r_bot - 0.0130, -hh + 0.0155, 0.18),
@@ -532,20 +541,22 @@ def build_whiskey_glass(detail: str, mat: bpy.types.Material) -> bpy.types.Objec
 
 
 # =============================================================================
-# 5. table.thing.liquid (liquid — unit cylinder scaled by [size[0]*0.42, tall, size[0]*0.42])
+# 5. table.thing.liquid (liquid — the unit column; draw.ts fits it to its glass or the bottle, WHISKEY_FIT)
 # =============================================================================
 def build_liquid(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
-    seg = 14 if detail == "rough" else 24
-    # Full unit vertical bounds [-0.50, +0.50] so liquid rests flush on the glass inner floor at full 27.0 mm height (M153 4a).
-    # Softened top bevel prevents razor-sharp specular ring from the far neon.
+    # As many sides as the glass has, and begun on the same side, so that the whiskey's corners lie under the
+    # glass's (the lead's B598, 1: the whiskey reaches the walls).
+    seg = 18 if detail == "rough" else 32
+    # The unit column: y from -0.50 to +0.50, radius 1, straight sides. src/scenes/table/draw.ts (asWhiskey) fits it
+    # to its vessel in the vertex program: the lowest ring is the foot, the ring at -0.47 is set at the height
+    # where the vessel's wall becomes straight, and the radius follows the wall's slope (a glass) or its rounded
+    # square (the bottle). A soft top edge keeps the far neon from drawing a sharp ring on it.
     profile = [
-        (0.92, -0.50, 0.02),
-        (0.95, -0.15, 0.34),
-        (0.985, 0.22, 0.68),
-        (1.00,  0.44, 0.86),
-        (0.985, 0.49, 0.92),
-        (0.94,  0.50, 0.95),
-        (0.72,  0.485, 0.94),
+        (1.00, -0.50, 0.02),
+        (1.00, -0.47, 0.06),
+        (1.00,  0.47, 0.86),
+        (0.985, 0.495, 0.92),
+        (0.95,  0.50, 0.95),
     ]
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
@@ -768,7 +779,11 @@ def build_ashtray(detail: str, mat_glass: bpy.types.Material, mat_ash: bpy.types
     ]
     def ash_mound_fn(rad: float, y: float, ang: float) -> float:
         return rad * (1.0 + 0.05 * math.sin(ang * 3.0 + 0.6) + 0.03 * math.cos(ang * 5.0 - 0.4))
-    add_lathe(bm, uv_layer, ash_prof, ash_seg, cap_bottom=True, cap_top=True, cap_v_bot=0.10, cap_v_top=0.52, radial_fn=ash_mound_fn)
+    # No cap under the mound: it lies on the glass floor and is seen from no side. With the cap, the lowest
+    # ring's points were shared with it and their smooth normals turned down, so the mound's skirt drew near
+    # black (MEASURED Dec 5, 2026, film, lamp on: levels 24 to 58 at the near edge against 85 to 130 round it;
+    # the same with nothing of the ashtray casting; gone with the mound hidden). The joiner's B556 (3).
+    add_lathe(bm, uv_layer, ash_prof, ash_seg, cap_bottom=False, cap_top=True, cap_v_top=0.52, radial_fn=ash_mound_fn)
 
     # 3 realistic cylindrical cigarette butts resting in the ash mound (tan cork filters, white paper, dark charred tips)
     butt_seg = 10 if detail == "rough" else 14

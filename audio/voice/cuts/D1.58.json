@@ -1,0 +1,601 @@
+{
+ "id": "D1.58",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D1.m08",
+ "take": "rest.D1.m08.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[indignant, as if it's obvious] I'm eating peanuts, aren't I? That's a vegetable.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m08.take1.wav",
+  "start": 4.25,
+  "end": 7.2
+ },
+ "seconds": 2.95,
+ "words": {
+  "start": 0.071,
+  "end": 3.119
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "I",
+   "start": 0.08,
+   "end": 0.1
+  },
+  {
+   "c": "'",
+   "start": 0.1,
+   "end": 0.14
+  },
+  {
+   "c": "m",
+   "start": 0.14,
+   "end": 0.161
+  },
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.221
+  },
+  {
+   "c": "e",
+   "start": 0.221,
+   "end": 0.261
+  },
+  {
+   "c": "a",
+   "start": 0.261,
+   "end": 0.301
+  },
+  {
+   "c": "t",
+   "start": 0.301,
+   "end": 0.341
+  },
+  {
+   "c": "i",
+   "start": 0.341,
+   "end": 0.361
+  },
+  {
+   "c": "n",
+   "start": 0.361,
+   "end": 0.381
+  },
+  {
+   "c": "g",
+   "start": 0.381,
+   "end": 0.421
+  },
+  {
+   "c": " ",
+   "start": 0.421,
+   "end": 0.522
+  },
+  {
+   "c": "p",
+   "start": 0.522,
+   "end": 0.602
+  },
+  {
+   "c": "e",
+   "start": 0.602,
+   "end": 0.682
+  },
+  {
+   "c": "a",
+   "start": 0.682,
+   "end": 0.783
+  },
+  {
+   "c": "n",
+   "start": 0.783,
+   "end": 0.863
+  },
+  {
+   "c": "u",
+   "start": 0.863,
+   "end": 0.943
+  },
+  {
+   "c": "t",
+   "start": 0.943,
+   "end": 0.983
+  },
+  {
+   "c": "s",
+   "start": 0.983,
+   "end": 1.003
+  },
+  {
+   "c": ",",
+   "start": 1.003,
+   "end": 1.003
+  },
+  {
+   "c": " ",
+   "start": 1.003,
+   "end": 1.124
+  },
+  {
+   "c": "a",
+   "start": 1.124,
+   "end": 1.144
+  },
+  {
+   "c": "r",
+   "start": 1.144,
+   "end": 1.184
+  },
+  {
+   "c": "e",
+   "start": 1.184,
+   "end": 1.224
+  },
+  {
+   "c": "n",
+   "start": 1.224,
+   "end": 1.264
+  },
+  {
+   "c": "'",
+   "start": 1.264,
+   "end": 1.284
+  },
+  {
+   "c": "t",
+   "start": 1.284,
+   "end": 1.304
+  },
+  {
+   "c": " ",
+   "start": 1.304,
+   "end": 1.425
+  },
+  {
+   "c": "I",
+   "start": 1.425,
+   "end": 1.445
+  },
+  {
+   "c": "?",
+   "start": 1.445,
+   "end": 1.445
+  },
+  {
+   "c": " ",
+   "start": 1.445,
+   "end": 1.866
+  },
+  {
+   "c": "T",
+   "start": 1.866,
+   "end": 1.886
+  },
+  {
+   "c": "h",
+   "start": 1.886,
+   "end": 1.927
+  },
+  {
+   "c": "a",
+   "start": 1.927,
+   "end": 1.947
+  },
+  {
+   "c": "t",
+   "start": 1.947,
+   "end": 1.987
+  },
+  {
+   "c": "'",
+   "start": 1.987,
+   "end": 2.007
+  },
+  {
+   "c": "s",
+   "start": 2.007,
+   "end": 2.047
+  },
+  {
+   "c": " ",
+   "start": 2.047,
+   "end": 2.107
+  },
+  {
+   "c": "a",
+   "start": 2.107,
+   "end": 2.127
+  },
+  {
+   "c": " ",
+   "start": 2.127,
+   "end": 2.228
+  },
+  {
+   "c": "v",
+   "start": 2.228,
+   "end": 2.328
+  },
+  {
+   "c": "e",
+   "start": 2.328,
+   "end": 2.368
+  },
+  {
+   "c": "g",
+   "start": 2.368,
+   "end": 2.428
+  },
+  {
+   "c": "e",
+   "start": 2.428,
+   "end": 2.509
+  },
+  {
+   "c": "t",
+   "start": 2.509,
+   "end": 2.589
+  },
+  {
+   "c": "a",
+   "start": 2.589,
+   "end": 2.629
+  },
+  {
+   "c": "b",
+   "start": 2.629,
+   "end": 2.709
+  },
+  {
+   "c": "l",
+   "start": 2.709,
+   "end": 2.749
+  },
+  {
+   "c": "e",
+   "start": 2.749,
+   "end": 2.83
+  },
+  {
+   "c": ".",
+   "start": 2.83,
+   "end": 2.83
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'm",
+   "start": 0.08,
+   "end": 0.161
+  },
+  {
+   "w": "eating",
+   "start": 0.221,
+   "end": 0.421
+  },
+  {
+   "w": "peanuts,",
+   "start": 0.522,
+   "end": 1.003
+  },
+  {
+   "w": "aren't",
+   "start": 1.124,
+   "end": 1.304
+  },
+  {
+   "w": "I?",
+   "start": 1.425,
+   "end": 1.445
+  },
+  {
+   "w": "That's",
+   "start": 1.866,
+   "end": 2.047
+  },
+  {
+   "w": "a",
+   "start": 2.107,
+   "end": 2.127
+  },
+  {
+   "w": "vegetable.",
+   "start": 2.228,
+   "end": 2.83
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "3172fc7d4c9bab88",
+  "sound": {
+   "from": 0.02,
+   "to": 2.83
+  },
+  "firstWordAfterSound": 0.06,
+  "movedBy": {
+   "start": {
+    "w": "eating",
+    "by": 0.09,
+    "timing": 0.311,
+    "tool": 0.221
+   },
+   "end": {
+    "w": "vegetable.",
+    "by": 0.281,
+    "timing": 3.111,
+    "tool": 2.83
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "vegetable."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.066,
+   "end": 0.071
+  },
+  {
+   "c": "I",
+   "start": 0.071,
+   "end": 0.111
+  },
+  {
+   "c": "'",
+   "start": 0.111,
+   "end": 0.131
+  },
+  {
+   "c": "m",
+   "start": 0.131,
+   "end": 0.151
+  },
+  {
+   "c": " ",
+   "start": 0.151,
+   "end": 0.311
+  },
+  {
+   "c": "e",
+   "start": 0.311,
+   "end": 0.338
+  },
+  {
+   "c": "a",
+   "start": 0.338,
+   "end": 0.364
+  },
+  {
+   "c": "t",
+   "start": 0.364,
+   "end": 0.391
+  },
+  {
+   "c": "i",
+   "start": 0.391,
+   "end": 0.418
+  },
+  {
+   "c": "n",
+   "start": 0.418,
+   "end": 0.444
+  },
+  {
+   "c": "g",
+   "start": 0.444,
+   "end": 0.471
+  },
+  {
+   "c": " ",
+   "start": 0.471,
+   "end": 0.551
+  },
+  {
+   "c": "p",
+   "start": 0.551,
+   "end": 0.591
+  },
+  {
+   "c": "e",
+   "start": 0.591,
+   "end": 0.631
+  },
+  {
+   "c": "a",
+   "start": 0.631,
+   "end": 0.711
+  },
+  {
+   "c": "n",
+   "start": 0.711,
+   "end": 0.791
+  },
+  {
+   "c": "u",
+   "start": 0.791,
+   "end": 0.871
+  },
+  {
+   "c": "t",
+   "start": 0.871,
+   "end": 0.951
+  },
+  {
+   "c": "s",
+   "start": 0.951,
+   "end": 1.031
+  },
+  {
+   "c": ",",
+   "start": 1.031,
+   "end": 1.071
+  },
+  {
+   "c": " ",
+   "start": 1.071,
+   "end": 1.111
+  },
+  {
+   "c": "a",
+   "start": 1.111,
+   "end": 1.131
+  },
+  {
+   "c": "r",
+   "start": 1.131,
+   "end": 1.151
+  },
+  {
+   "c": "e",
+   "start": 1.151,
+   "end": 1.171
+  },
+  {
+   "c": "n",
+   "start": 1.171,
+   "end": 1.191
+  },
+  {
+   "c": "'",
+   "start": 1.191,
+   "end": 1.231
+  },
+  {
+   "c": "t",
+   "start": 1.231,
+   "end": 1.271
+  },
+  {
+   "c": " ",
+   "start": 1.271,
+   "end": 1.351
+  },
+  {
+   "c": "I",
+   "start": 1.351,
+   "end": 1.511
+  },
+  {
+   "c": "?",
+   "start": 1.511,
+   "end": 1.671
+  },
+  {
+   "c": " ",
+   "start": 1.671,
+   "end": 1.831
+  },
+  {
+   "c": "T",
+   "start": 1.831,
+   "end": 1.871
+  },
+  {
+   "c": "h",
+   "start": 1.871,
+   "end": 1.911
+  },
+  {
+   "c": "a",
+   "start": 1.911,
+   "end": 1.951
+  },
+  {
+   "c": "t",
+   "start": 1.951,
+   "end": 1.991
+  },
+  {
+   "c": "'",
+   "start": 1.991,
+   "end": 2.011
+  },
+  {
+   "c": "s",
+   "start": 2.011,
+   "end": 2.031
+  },
+  {
+   "c": " ",
+   "start": 2.031,
+   "end": 2.071
+  },
+  {
+   "c": "a",
+   "start": 2.071,
+   "end": 2.151
+  },
+  {
+   "c": " ",
+   "start": 2.151,
+   "end": 2.231
+  },
+  {
+   "c": "v",
+   "start": 2.231,
+   "end": 2.295
+  },
+  {
+   "c": "e",
+   "start": 2.295,
+   "end": 2.359
+  },
+  {
+   "c": "g",
+   "start": 2.359,
+   "end": 2.423
+  },
+  {
+   "c": "e",
+   "start": 2.423,
+   "end": 2.487
+  },
+  {
+   "c": "t",
+   "start": 2.487,
+   "end": 2.551
+  },
+  {
+   "c": "a",
+   "start": 2.551,
+   "end": 2.691
+  },
+  {
+   "c": "b",
+   "start": 2.691,
+   "end": 2.831
+  },
+  {
+   "c": "l",
+   "start": 2.831,
+   "end": 2.971
+  },
+  {
+   "c": "e",
+   "start": 2.971,
+   "end": 3.111
+  },
+  {
+   "c": ".",
+   "start": 3.111,
+   "end": 3.119
+  }
+ ]
+}

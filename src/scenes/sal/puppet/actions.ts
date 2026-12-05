@@ -81,6 +81,38 @@ export const PLAIN_MOVE = 0.2;
  */
 export const runMostSeconds = (seconds: readonly number[]): number => seconds[seconds.length - 1] ?? 0;
 
+/**
+ * A PUSH SQUEEZED INTO A RUN IS DRAWN AS A VARIANT THAT CAN BE DRAWN IN ITS TICKS (the lead's ruling B752,
+ * Dec 5, 2026). The pose is drawn on puppet steps; a release's mark stands on the tick its key is reached. In
+ * few ticks the toss's lift and drop fall between two drawn steps: on the tick of the release the drawn hand
+ * is still over his money (MEASURED: Donnie's raise, the toss, squeezed with a top up to 28 ticks: his hand
+ * 0.2908 m from the table's middle on the tick of the release, the line's ring 0.16 m).
+ * For each push and each variant (0 the straight push, 1 the toss, 2 the slide): the least ticks at which
+ * the hand is inside the line's ring on the tick of every release, and at every length above it up to the
+ * action's own. MEASURED over the three men by tests/men.squeeze.test.ts, which reads them again from the
+ * pose itself; the largest of the three men is written.
+ */
+export const PUSH_LEAST_TICKS: Readonly<Record<string, readonly number[]>> = {
+  ante: [24, 15, 8],
+  "push a bet": [24, 15, 8],
+  call: [24, 15, 8],
+  raise: [23, 47, 22],
+};
+
+/**
+ * The variant a push is drawn as when the run gives it `ticks`: the picked one where its releases can be
+ * drawn in them, else the next variant after it that can; the picked one where none can. No stream is read.
+ */
+export const pushVariantFor = (action: string, picked: number, ticks: number): number => {
+  const least = PUSH_LEAST_TICKS[action];
+  if (!least || least[picked] === undefined || ticks >= least[picked]) return picked;
+  for (let i = 1; i < least.length; i++) {
+    const v = (picked + i) % least.length;
+    if (ticks >= least[v]) return v;
+  }
+  return picked;
+};
+
 function low(v: number | readonly [number, number]): number {
   return typeof v === "number" ? v : v[0];
 }
@@ -346,12 +378,23 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
   // ---- every man ----
   ante: { kind: "game", seconds: fixed(P.beforeShuffle * 0.9), variants: 3, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture) },
   "push a bet": { kind: "game", seconds: fixed(low(P.manMove) * 0.9), variants: 3, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture) },
-  call: { kind: "game", seconds: fixed(low(P.manMove) * 0.9), variants: 3, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture) },
+  call: {
+    kind: "game",
+    // B720: sal.action.call.2 (variant 1) raps twice (steps 4..13) before chips_grab@20 (+80t);
+    // keep Sal's actionUntil at 22/15 s (+88t) so touch (+80t) never falls after cutAt (+52t)
+    // while still finishing before the tightest next game action in night 1987 (+88t).
+    seconds: (_a, drawn) => (drawn?.unit === "sal" && drawn.variant === 1 ? Math.max(low(P.manMove) * 0.9, 22 / 15) : low(P.manMove) * 0.9),
+    variants: 3,
+    look: "pot",
+    keys: (v, _a, ch) => push(v, ch.gesture),
+  },
   raise: { kind: "game", seconds: fixed(low(P.manMove) * 0.95), variants: 3, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture, true) },
   "match the keys": { kind: "game", seconds: fixed(P.manMatchesKeys * 0.6), variants: 1, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture) },
   "top up": {
     kind: "game",
-    seconds: fixed(low(P.manMove) * 0.9),
+    // B720: sal.action.top-up-his-money.1 reaches wallet_out@16 (+64t);
+    // keep Sal's actionUntil at wallet_out@16 (16/15 s) when unsqueezed so touch (+64t) never falls after cutAt (+52t).
+    seconds: (_a, drawn) => (drawn?.unit === "sal" && drawn.variant === 0 ? Math.max(low(P.manMove) * 0.9, 16 / 15) : low(P.manMove) * 0.9),
     variants: 1,
     look: "table",
     keys: () => [
@@ -573,8 +616,9 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
     kind: "react",
     seconds: fixed(1.5),
     variants: 3,
-    keys: (v, _a, ch) => {
+    keys: (v, a, ch) => {
       const g = ch.gesture;
+      if (a[0] === "pleased") return [{ at: 0.25, lean: -0.08 * g, nod: 0.08, smile: 0.7 }, { at: 0.85, lean: -0.05 * g, smile: 0.55 }];
       if (v === 1) return [{ at: 0.3, lean: -0.2 * g, R: R("chest", 0, -0.04), L: R("chest", -0.03, 0.04), nod: -0.05 }, { at: 0.85, lean: -0.16 * g }];
       if (v === 2) return [{ at: 0.3, lean: -0.18 * g, side: 0.1 * g, R: R("restR", 0.02, 0.18, -0.22), tilt: 0.08 }, { at: 0.85, side: 0.06 * g }];
       return [{ at: 0.3, lean: -0.22 * g, R: R("restR", 0, 0, -0.1), nod: -0.1 }, { at: 0.85, lean: -0.18 * g }];
@@ -713,6 +757,18 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
       { at: 0.68, open: 0.4 },
       { at: 0.8, open: 0.05 },
       { at: 0.9, open: 0.3 },
+    ],
+  },
+  serve: {
+    kind: "react",
+    seconds: fixed(4.0),
+    variants: 1,
+    look: "You",
+    keys: (_v, _a, ch) => [
+      { at: 0.1, L: R("line", 0.06), lean: 0.06 * ch.gesture },
+      { at: 0.4, L: R("restL", -0.18, -0.06, -0.04), lean: 0.08 * ch.gesture },
+      { at: 0.78, L: R("pot", 0.04), lean: 0.16 * ch.gesture },
+      { at: 1, L: R("restL"), lean: 0 },
     ],
   },
 };

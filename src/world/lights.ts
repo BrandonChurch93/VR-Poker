@@ -192,6 +192,21 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const eyeSeen = new WeakSet<THREE.Material>();
   let eyeTaggedCount = 0;
   let eyeScanCalls = 0;
+  const handSeen = new WeakSet<THREE.Material>();
+  let handTaggedCount = 0;
+  let handScanCalls = 0;
+  const uHandFillColor = { value: new THREE.Vector3(0, 0, 0) };
+  const HAND_SKIN_NAMES = new Set(["left_hand", "right_hand", "left_hand_clay", "right_hand_clay"]);
+  const HAND_FILL_STRENGTH = 0.38;
+  const headFeltSeen = new WeakSet<THREE.Material>();
+  let headFeltTaggedCount = 0;
+  let headFeltScanCalls = 0;
+  const uHeadFeltLamp = { value: new THREE.Vector3(0, 0, 0) };
+  const HEAD_FELT_SPECS: Record<string, { strength: number; feltLo: number; feltHi: number; shadowHi: number; shadowLo: number; downCap: number; pitchFade: number }> = {
+    "clay_head.004": { strength: 0.57, feltLo: -0.28, feltHi: 0.52, shadowHi: 0.34, shadowLo: 0.02, downCap: 0.22, pitchFade: 0.78 },
+    clay_head: { strength: 0.28, feltLo: -0.24, feltHi: 0.52, shadowHi: 0.30, shadowLo: 0.02, downCap: 0.42, pitchFade: 0.85 },
+    donnie_clay_face: { strength: 0.22, feltLo: 0.20, feltHi: 0.64, shadowHi: 0.16, shadowLo: 0.015, downCap: 0.55, pitchFade: 0.85 },
+  };
   const group = new THREE.Group();
   group.name = "world.lights";
   const cone = liveLampCone(g.lamp);
@@ -299,6 +314,14 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     lamp.target.position.copy(lamp.position).add(down);
     lamp.intensity = live.lamp;
     lamp.castShadow = live.lamp > 0;
+    const lampShadowPx = frame.tier === "rough" ? 1024 : g.lamp.shadowMapPx;
+    if (lamp.shadow.mapSize.width !== lampShadowPx || lamp.shadow.mapSize.height !== lampShadowPx) {
+      lamp.shadow.mapSize.set(lampShadowPx, lampShadowPx);
+      if (lamp.shadow.map) {
+        lamp.shadow.map.dispose();
+        lamp.shadow.map = null;
+      }
+    }
     wide.position.copy(lamp.position);
     wide.target.position.copy(lamp.target.position);
     wide.intensity = live.wide;
@@ -336,6 +359,129 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       eyePoint.uEyeBulbColor.value.set(lampColour.r * s, lampColour.g * s, lampColour.b * s);
     } else {
       eyePoint.uEyeBulbColor.value.set(0, 0, 0);
+    }
+    if (handTaggedCount < 2 && (handScanCalls < 4 || handScanCalls % 30 === 0)) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh || !HAND_SKIN_NAMES.has(o.name)) return;
+        const m = o as THREE.Mesh;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || handSeen.has(mat)) continue;
+          handSeen.add(mat);
+          handTaggedCount++;
+          const hasPartAttr = Boolean(m.geometry?.attributes?._part);
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|handFillV1${hasPartAttr ? "|sleeveV1" : ""}`;
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.uniforms.uHandFillColor = uHandFillColor;
+            if (hasPartAttr) {
+              shader.vertexShader = shader.vertexShader
+                .replace("#include <common>", "#include <common>\nattribute float _part;\nvarying float vHandPart;")
+                .replace("#include <begin_vertex>", "#include <begin_vertex>\nvHandPart = _part;");
+              shader.fragmentShader = shader.fragmentShader
+                .replace("#include <common>", "#include <common>\nuniform vec3 uHandFillColor;\nvarying float vHandPart;")
+                .replace(
+                  "#include <map_fragment>",
+                  `#include <map_fragment>
+if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.0001) {
+  float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), 0.18) * vec3(1.65, 2.20, 2.00);
+}`,
+                )
+                .replace(
+                  "#include <lights_fragment_end>",
+                  `#include <lights_fragment_end>
+{
+  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));
+  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);
+  float hfView = clamp(normal.z, 0.0, 1.0);
+  if (vHandPart > 0.5 && vHandPart < 1.5) {
+    float lampOn = step(0.0001, dot(uHandFillColor, vec3(1.0)));
+    vec3 cuffFill = vec3(0.19, 0.27, 0.38) * lampOn;
+    reflectedLight.indirectDiffuse += diffuseColor.rgb * cuffFill * (0.45 + 0.55 * hfShadow) * (0.55 + 0.45 * hfView);
+  } else {
+    reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));
+  }
+}`,
+                );
+            } else {
+              shader.fragmentShader = shader.fragmentShader
+                .replace(
+                  "#include <common>",
+                  "#include <common>\nuniform vec3 uHandFillColor;",
+                )
+                .replace(
+                  "#include <lights_fragment_end>",
+                  "#include <lights_fragment_end>\n{\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);\n  float hfView = clamp(normal.z, 0.0, 1.0);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));\n}",
+                );
+            }
+          };
+          mat.needsUpdate = true;
+        }
+      });
+    }
+    handScanCalls++;
+    if (now.lamp > 0) {
+      const hs = Math.min(1, now.lamp) * HAND_FILL_STRENGTH;
+      uHandFillColor.value.set(lampColour.r * hs, lampColour.g * hs, lampColour.b * hs);
+    } else {
+      uHandFillColor.value.set(0, 0, 0);
+    }
+    if (frame.tier === "rough" && headFeltTaggedCount < 3 && (headFeltScanCalls < 4 || headFeltScanCalls % 30 === 0)) {
+      const t0 = typeof performance !== "undefined" ? performance.now() : 0;
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh || o.name !== "head") return;
+        const m = o as THREE.Mesh;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          const spec = mat ? HEAD_FELT_SPECS[mat.name] : undefined;
+          if (!mat || headFeltSeen.has(mat) || !spec) continue;
+          headFeltSeen.add(mat);
+          headFeltTaggedCount++;
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|headFeltV2:${mat.name}`;
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
+            shader.vertexShader = shader.vertexShader
+              .replace(
+                "#include <common>",
+                "#include <common>\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;",
+              )
+              .replace(
+                "#include <worldpos_vertex>",
+                "#include <worldpos_vertex>\n{\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));\n}",
+              );
+            shader.fragmentShader = shader.fragmentShader
+              .replace(
+                "#include <common>",
+                "#include <common>\nuniform vec3 uHeadFeltLamp;\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;",
+              )
+              .replace(
+                "#include <lights_fragment_end>",
+                `#include <lights_fragment_end>\n{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${spec.feltLo.toFixed(3)}, ${spec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${spec.downCap.toFixed(3)} * smoothstep(-0.10, -0.70, hfN.y);\n  float hfPitchCap = 1.0 - ${spec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${spec.shadowHi.toFixed(3)}, ${spec.shadowLo.toFixed(3)}, hfDirectY);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${spec.strength.toFixed(3)}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap);\n}`,
+              );
+          };
+          mat.needsUpdate = true;
+        }
+      });
+      if (headFeltTaggedCount > 0 && group.userData.headFeltTagMs === undefined && typeof performance !== "undefined") {
+        group.userData.headFeltTagMs = Number((performance.now() - t0).toFixed(3));
+      }
+    }
+    headFeltScanCalls++;
+    if (frame.tier === "rough" && now.lamp > 0) {
+      const fs = Math.min(1, now.lamp);
+      uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs);
+    } else {
+      uHeadFeltLamp.value.set(0, 0, 0);
     }
   };
   return { group, lamp, wide, men, neon, eyePoint, set };

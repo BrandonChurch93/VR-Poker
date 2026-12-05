@@ -1,0 +1,145 @@
+{
+ "id": "D1.126",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D1.m12",
+ "take": "rest.D1.m12.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[soft, hooked] What happened?",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m12.take1.wav",
+  "start": 5.73,
+  "end": 6.58
+ },
+ "seconds": 0.85,
+ "words": {
+  "start": -0.93,
+  "end": 0.197
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "W",
+   "start": 0.04,
+   "end": 0.061
+  },
+  {
+   "c": "h",
+   "start": 0.061,
+   "end": 0.101
+  },
+  {
+   "c": "a",
+   "start": 0.101,
+   "end": 0.142
+  },
+  {
+   "c": "t",
+   "start": 0.142,
+   "end": 0.162
+  },
+  {
+   "c": " ",
+   "start": 0.162,
+   "end": 0.243
+  },
+  {
+   "c": "h",
+   "start": 0.243,
+   "end": 0.324
+  },
+  {
+   "c": "a",
+   "start": 0.324,
+   "end": 0.344
+  },
+  {
+   "c": "p",
+   "start": 0.344,
+   "end": 0.445
+  },
+  {
+   "c": "p",
+   "start": 0.445,
+   "end": 0.506
+  },
+  {
+   "c": "e",
+   "start": 0.506,
+   "end": 0.526
+  },
+  {
+   "c": "n",
+   "start": 0.526,
+   "end": 0.587
+  },
+  {
+   "c": "e",
+   "start": 0.587,
+   "end": 0.627
+  },
+  {
+   "c": "d",
+   "start": 0.627,
+   "end": 0.648
+  },
+  {
+   "c": "?",
+   "start": 0.648,
+   "end": 0.648
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "What",
+   "start": 0.04,
+   "end": 0.162
+  },
+  {
+   "w": "happened?",
+   "start": 0.243,
+   "end": 0.648
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c66bdf44c6cd1311",
+  "sound": {
+   "from": 0,
+   "to": 0.76
+  },
+  "firstWordAfterSound": 0.04,
+  "movedBy": {
+   "start": {
+    "w": "What",
+    "by": 0.97,
+    "timing": -0.93,
+    "tool": 0.04
+   },
+   "end": {
+    "w": "What",
+    "by": 0.932,
+    "timing": -0.77,
+    "tool": 0.162
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "What",
+   "happened?"
+  ]
+ }
+}

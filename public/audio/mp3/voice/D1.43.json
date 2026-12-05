@@ -1,0 +1,106 @@
+{
+ "id": "D1.43",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D1.m07",
+ "take": "rest.D1.m07.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[low, even] Handled.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m07.take1.wav",
+  "start": 2.49,
+  "end": 3.38
+ },
+ "seconds": 0.89,
+ "words": {
+  "start": 0.15,
+  "end": 0.31
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "H",
+   "start": 0.101,
+   "end": 0.223
+  },
+  {
+   "c": "a",
+   "start": 0.223,
+   "end": 0.263
+  },
+  {
+   "c": "n",
+   "start": 0.263,
+   "end": 0.344
+  },
+  {
+   "c": "d",
+   "start": 0.344,
+   "end": 0.465
+  },
+  {
+   "c": "l",
+   "start": 0.465,
+   "end": 0.526
+  },
+  {
+   "c": "e",
+   "start": 0.526,
+   "end": 0.546
+  },
+  {
+   "c": "d",
+   "start": 0.546,
+   "end": 0.647
+  },
+  {
+   "c": ".",
+   "start": 0.647,
+   "end": 0.647
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Handled.",
+   "start": 0.101,
+   "end": 0.647
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "933209be8621682e",
+  "sound": {
+   "from": 0.03,
+   "to": 0.77
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "Handled.",
+    "by": 0.049,
+    "timing": 0.15,
+    "tool": 0.101
+   },
+   "end": {
+    "w": "Handled.",
+    "by": 0.417,
+    "timing": 0.23,
+    "tool": 0.647
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

@@ -394,3 +394,189 @@ again at 2720x1530).
   (57,708 triangles before: the props file's glass changed by 152). Its share is 20 and 45,000 (B371, 5).
 - A second glass with an orange column stands at Vince's and Donnie's places in room.v1: the men's own
   (B510 takes it away); the pink sheet on it is not the table's whiskey.
+
+Pass 25 (Dec 5, 2026): two dark shapes at the ashtray, and the three short lists of places.
+- The ash mound's skirt (code 97b057a0). The lathe closed the mound underneath; its lowest ring shared its
+  points with that cap and their smooth normals turned down, so the skirt drew near black. No cap now.
+  MEASURED on 1280x720 stills, lamp on, `hand.before-draw` frame 33, eye [-0.15, 1.02, 0.47], aim
+  [-0.15, 0.74, 0.20], fov 22, box x 605 to 674, y 412 to 429 (levels 0 to 255, mean of R, G, B):
+  film, before least 22, mean 54.5, 751 of 1,260 points under 60; after least 77, mean 119.5, 0 under 60;
+  rough, before least 7, mean 49.6, 781 under 60; after least 68, mean 120.1, 0 under 60.
+  Files: `table_pass25/ashtray_close_film.jpg`, `ashtray_close_rough.jpg`, `pair_ash_edge_3x.jpg`.
+- The joiner's patch (B556, 3) is ANOTHER shape and is NOT mended by that. In the view of the hands' still
+  (`table_pass25/seat_film.jpg`, x 1003 to 1030, y 505 to 520) the box reads the same before and after:
+  least 23, mean 79.4, 213 of 448 points under 60. Its cause, MEASURED on trial stills (not proofs; a line
+  of draw.ts changed for each, then put back): from the seat's eye at fov 5, aim [-0.1356, 0.755, 0.2434],
+  box x 600 to 669, y 325 to 379: as built least 19, mean 49.9; with the ashtray's glass throwing no thin
+  shade the same (19, 49.9); with the ashtray's glass taking no shadow on itself least 49, mean 93.9. So it
+  is the shadow of what lies in the ashtray (the near butt's cork end and the mound) drawn on the ashtray's
+  own see-through faces. A ray from the eye through the patch meets the outer wall and then the underside
+  of the base and nothing else (the base is solid there).
+  tests/table.pbr-and-budget.test.ts asks every see-through thing to take shadow; that line is not changed
+  without the lead's word. B598 (4) puts the patch with the ashtray's rebuild.
+- The three short lists (code 7b250f30): family D of src/scenes/table/serve-list.ts, the search run on T's
+  table with every seat's five cards lying in its row. MEASURED over the 60 tables of `PLAYED_NIGHTS`, by
+  the floor before -> after: peanuts 7 -> 0, firecrackers 7 -> 0, clippers 8 -> 0, camera 17 -> 0,
+  extinguisher 17 -> 0, boombox 60 -> 60 (no place on the felt, as ruled). What stood in the way: a card of
+  Donnie's row lies under the last stretch to the first place of each list, and no thing is lifted over a
+  card (`arcOver`).
+
+## Pass 26 (Dec 5, 2026): the whiskey fitted to its vessel (B598, 1)
+
+- Code `43e504805cf51b0112d89848adee9cd245d6760c`; proofs in `pipeline/look/bench/table_pass26/`, drawn from it clean
+  (the seat's view `room.v1`, `hand.before-draw` frame 33, lamp on, 2720x1530, film and rough). Pairs at 3x, the
+  build left and the approved V1 right: the player's glass (build box [1659,1180,220,250], V1 [1870,1280,220,250]),
+  the glass at the left seat (build [850,873,220,250], the same V1 box), the bottle (build [1679,829,420,460],
+  V1 [1500,690,420,460]).
+- MEASURED on the pairs as drawn (film; rough within 3 of it unless said): the whiskey of the left seat's glass
+  spans 207 px of the glass's 225 at row 450 (0.92; the reader's 0.77); the bottle's whiskey starts 5 px inside the
+  body's left edge and ends 10 px inside its right at row 1200 of 420 x 3 (the reader's inset 0.11 of the body); under
+  the player's whiskey at column 420 the felt beside the glass starts 4 px below the whiskey (no clear band).
+  The player's whiskey: top (89,43,27) where V1's same region reads (140,73,33); side (116,53,23) film and
+  (138,64,28) rough where V1's reads (106,47,13). The bottle's whiskey low (123,54,27).
+- Not the table's: at the left seat Vince's own glass stands beside the table's with an orange block narrower than
+  its vessel; at Donnie's place his own glass (a pink puck with pale squares on film) stands inside the table's.
+
+## Pass 27 (Dec 5, 2026): the rough tier's draws, step 1 (the lead's B584 a, B644, B657 1)
+
+Code `09b41634da94c95a34cc9e04e7661f644dc05f1a`. Proofs in `pipeline/look/bench/table_pass27/` (`rough_a_*`).
+
+- What changed: on the rough tier the felt, the line, the tape on the rail, the cards and the ranking card are
+  not drawn into the lamp's shadow picture (`castsOnTier` in `src/scenes/table/draw.ts`). Film tier untouched;
+  no model file changed.
+- MEASURED by `whole_game_join1/drawlines.mjs`, rough, hand.before-draw frame 33, 1280x720: the table 53 draws
+  and 57,360 triangles before (`43e50480`), 48 draws and 51,180 triangles after. The tier's bar is 20 and 45,000.
+  The whole rough frame on this branch 141 -> 136 draws, 347,595 -> 341,415 triangles.
+- MEASURED on the pair from the seat (`room.v1`, rough, lamp on, 2720x1530, hand.before-draw frame 33), before
+  against after: of 4,161,600 pixels 95 differ at all and 1 by more than 8 levels (x 1803, y 1043). In the boxes
+  drawn at 3x: bottle 1 pixel, glass 0, ashtray 0, note stack 0, cards 0.
+- The fan held in the hand (B584 a): `hand.whole` frame 1750, seed 1987, the player's five cards held 0.31 m over
+  the felt in his right hand. Before against after: 94 pixels differ at all, the largest by 2 levels, none in the
+  fan's box. The lamp is at [0,1.61,0] and the fan at z 0.49: its shadow falls past the rail, outside the view.
+  No second shape for held cards was made.
+- Step 2 (the see-through things drawn once instead of twice, `forceSinglePass`) was tried and NOT taken: every
+  kind's pair changes. Trial stills on `09b41634` with the change uncommitted (not proofs), the same view,
+  pixels that differ by more than 8 levels / more than 24 / the largest difference: glass alone 2,964 / 1,838 /
+  140; whiskey alone 3,961 / 192 / 81; bottle alone 3,126 / 1,368 / 179; ashtray alone 2,300 / 1,764 / 122;
+  all four 12,382 / 5,170 / 179. All four stay drawn twice.
+
+## Pass 28 (Dec 5, 2026): the tumbler's taper, lip and base; the whiskey's top (B598, 2; B659, 2)
+
+Code `0ad028126f7465db72e886453b2dc2560ed5e0c3`. Proofs in `pipeline/look/bench/table_pass28/` (the build LEFT, V1 RIGHT,
+both at 3x; `seat_film.jpg`, `seat_rough.jpg` the whole view).
+
+- What changed: the glass's foot 0.034 -> 0.0316 m radius (0.81 of the rim in the file; 396 rough and 704 film
+  triangles a glass, unchanged); the lip 4.6 mm across; the solid base painted warm with two rows of bright points;
+  thick and painted glass lit as a level top (`GlassLook.through`); the whiskey's top and line lit more; a leaning
+  glass's plain column 0.39 of its width.
+- MEASURED on `pair_glass_film_3x.jpg` as drawn, the build beside V1: rim 423 px wide (V1 475); height 604 (V1 670);
+  height over width 1.43 (V1 1.41). The foot's left side is behind the player's hand in this view, so the foot's
+  width is not read on the pair; worked out from the file and the view it is 0.79 of the rim (V1 0.77; before 0.87).
+- MEASURED colours on the pairs, film / rough / V1: top of the whiskey (127,69,27) / (128,70,27) / (138,81,36),
+  before (83,31,18); the whiskey's side (101,45,21) / (120,55,26) / (107,49,15); the base strip mean (144,76,24) /
+  (163,93,33) / (164,110,75), its brightest tenth from (198,111,34) / (217,135,51) / (248,212,162), near-white
+  pixels 0 / 0 / 2.9 in 100; the glass over the whiskey where felt is behind (94,105,67) / (93,103,66) /
+  (110,116,81); the near rim (86,102,62) / (90,106,65) / (112,120,83).
+- Still differs from V1: the base has no white points (V1 2.9 in 100) and less blue; the rim is 26 levels darker;
+  the glass is 52 px narrower and 66 px shorter on the pair (the table's size, settled difference S1); where the
+  bottle stands behind the glass the wall reads brown (the bottle seen through it, not a film on the glass); the
+  rough tier's whiskey side is 19 levels redder than film's.
+
+## Pass 29 (Dec 5, 2026): the white points in the tumbler's base (B598, 2)
+
+Code `b66c5249c1d1eb3fcba954e6415af59d948ccb9b`. Proofs in `pipeline/look/bench/table_pass29/` (same views and boxes as pass 28).
+
+- What changed: the glass's own picture only. The bright points 16 round the heel and 10 under the inner floor,
+  each 2 to 6 mm across (they were 22 and 13, under 1.5 mm: under one texel of the rough tier's 256 px picture,
+  so they came out orange); the base's paint paler.
+- MEASURED on the pairs, the base strip beside the hand, pass 28 -> pass 29, then V1's whole base: film mean
+  (144,76,24) -> (149,86,41), brightest tenth from (195,110,40) -> (201,126,67), pixels with every channel over
+  200: 0 -> 0 in 100; rough mean (163,93,33) -> (167,103,51), brightest tenth (217,134,55) -> (221,148,84),
+  over 200: 0 -> 1.0 in 100; V1 mean (164,110,75), brightest tenth (251,210,166), over 200: 2.9 in 100.
+- A CORRECTION to pass 28: "the near rim (86,102,62) / (90,106,65) / (112,120,83)" was read on a box that does
+  not lie on my rim. Read as the brightest row across the rim at three places: my near rim film (147,105,73),
+  (139,97,65), (148,108,67); rough (156,109,72), (183,107,37), (157,114,69); V1's (142,126,86), (129,116,78),
+  (137,113,82). My far rim film (171,153,120), (191,159,133); V1's (146,122,103), (152,134,111), (170,154,121).
+  The rim is not darker than V1's; it is redder (green 10 to 20 under V1's) where the bottle stands behind it.
+  A trial with the lip's cover at 0.27 read (200,162,130) to (226,192,171): not taken, the lip stays 0.20.
+- A CORRECTION to pass 28: "the glass over the whiskey 16 levels darker" is the felt's own difference: felt
+  beside the glass reads (92,113,70) in mine and (109,127,88) in V1; through the glass (94,105,67) and
+  (110,116,81).
+- Still differs from V1: of my base only the right quarter shows beside the player's hand; the film tier's points
+  stay under 200 (the brightest tenth 50 levels under V1's in red, 84 in green, 99 in blue); V1's base has one
+  white patch about 20 px wide at the seat's size, mine separate points of 3 to 10 px.
+
+## Pass 30 (Dec 5, 2026): the bottle's glass over the whiskey, its heel and streaks (B598, 2); B617 (3) checked
+
+Code `6678d435de8f94d1b08429cb40594b8c9a45a782`. Proofs in `pipeline/look/bench/table_pass30/` (same views and boxes as pass 29).
+
+- What changed: the bottle's thin wall was a brown film (tint 0.85, 0.45, 0.26 at cover 0.4, never under 0.22);
+  it is the tumbler's kind of glass now (tint 1, 0.93, 0.86, cover 0.3, least 0.08), and its painted and thick
+  parts take 0.33 of a level top's light. The bottle's picture: a thick heel to 9 mm up (it was a grey band to
+  30 mm), 26 bent orange streaks and 9 white points round it, four soft upright streaks at the body's corners
+  and one on the neck. No shape, draw or triangle count changed.
+- A CORRECTION to the code commit's message: it says the heel band is "to 8 mm up (was a grey band to 21 mm)".
+  The picture's rows give 9 mm and 30 mm.
+- MEASURED at 2720x1530 from the seat, pass 29 -> pass 30, then V1: the label rough (123,87,48) ->
+  (216,174,127), film (123,87,48) -> (214,172,125); V1 (214,163,113). The glass over the whiskey with the hand
+  behind it: rough (141,87,54) -> (144,97,65), film (137,84,52) -> (140,92,63); the band under the cap film
+  (21,9,4) -> (66,50,36), rough (20,8,3) -> (68,51,38); V1's glass over the whiskey, with the suit
+  behind it, (134,81,82): not the same thing behind, so no number of the film's going is read from it. The
+  heel's strip: mean rough (101,63,33) -> (114,73,38), film (90,56,29) -> (104,65,35), V1 (140,66,28);
+  brightest tenth rough (134,119,83) -> (179,121,80), film (135,116,82) -> (175,121,83), V1 (216,157,107);
+  pixels with red over 200 and green over 120: rough 0.3 -> 1.2 in 100, film 0.0 -> 1.0, V1 5.7; pixels with
+  every channel over 200: 0 in mine on both tiers, V1 0.7 in 100.
+- Still differs from V1: the heel's streaks are a fifth of V1's count of bright pixels and none reaches white;
+  my label is 9 to 14 levels paler in green and blue; the band under the cap reads (66,50,36) film where the
+  lead's reader read V1's as (58,27,41); the bottle's shape, cap, fill and label's slant are B598 (3), not
+  touched here.
+- B617 (3), MEASURED on a scratch merge (never pushed) of the join's `c655b79c` with my `b66c5249`, film tier,
+  1280x720, hand.before-draw frame 33. A pink point is a pixel with red over 200, red over green by more than
+  100 and blue over green by more than 10 (my earlier 177 and 41 were by another reading; by this one the kept
+  stills from before read 162 and 42). Lamp lit: the ashtray's close view 0, the bottle's close view 0. Lamp
+  out: 214 and 64 (left, as told). The rail's patch (the seat's view, x 739 to 808, y 430 to 450): (81,47,34)
+  with the neon, (72,45,30) without; before the light's mend (104,49,45) and (72,45,30).
+
+## Pass 31 (Dec 5, 2026): the tumbler's foot as one pale band (B714, 2)
+
+Code `5f6729c78c7607cc2feb136c0af30db92ef36884`. Proofs in `pipeline/look/bench/table_pass31/`: the seat's stills and pairs as in
+pass 30, and one more view, the player's glass from nearer than the seat (eye 0.33,1.1,0.75, aim 0.33,0.80,0.3,
+fov 30, 1280x720), because from the seat the player's hand hides most of that glass's foot and a note stack most
+of the left glass's.
+
+- What changed: the glass's own picture only. The base's outer wall was orange paint in nine upright streaks
+  with white points. Now its lower part is solid pale gold with 9 white patches, its upper part thick clear glass
+  in grey-violet with 12 small gold points along the inner floor.
+- MEASURED from the seat at 2720x1530 on the pixels of the player's glass that the commit changed (784 film, 664
+  rough), pass 30 -> pass 31: film mean (145,87,45) -> (169,114,74), brightest tenth (207,160,124) ->
+  (236,199,170); rough mean (172,103,53) -> (195,136,94), brightest tenth (227,182,147) -> (247,215,194), every
+  channel over 200: 1.7 -> 3.9 in 100. V1's foot (x 1912 to 2062, y 1470 to 1503): mean (140,97,64), brightest
+  tenth (250,221,176), over 200: 2.2 in 100. The whiskey's wall over the foot: mine film (92,58,29), rough
+  (105,69,34); V1 (105,47,13).
+- Still differs from V1: my foot is two even stripes, V1's is broken into patches with one dark patch a quarter of
+  its width (mine has a dark patch in the picture; none shows from these views); my foot's mean is 29 (film) and
+  55 (rough) levels over V1's in red and 10 to 30 over in blue (pinker); the film tier has no pixel over 200.
+
+## Pass 32 (Dec 5, 2026): the whiskey's fall from pale to amber (B714, 2)
+
+Code `15944a3bb12b14ba4c6614e75cb4b4437bf033f2`. Proofs in `pipeline/look/bench/table_pass32/` (the same ten views and pairs as pass 31).
+
+- What changed: the whiskey's shader in `draw.ts` only. The level top runs from pale and more see-through at the
+  edge far from the eye (cover 0.6) to amber at the near edge (cover 0.92); the line round it is weaker; the
+  wall's core has less green and blue; the wall's lowest 7 mm over the inner floor glow.
+- MEASURED on the close view (1280x720), pass 31 -> pass 32, at the same six points of the player's glass, then
+  V1's glass at 2720x1530 (rows across x 1950 to 2010):
+  top's far edge film (134,89,52) -> (145,99,57), rough (149,100,58) -> (160,111,64); V1 (158,128,90).
+  top's middle film (118,65,23) -> (126,72,26), rough (120,66,24) -> (131,75,28); V1 (125,71,25).
+  top's near edge film (116,62,22) -> (113,57,21), rough (119,64,23) -> (116,59,23); V1 (117,54,11).
+  wall, upper film (93,46,27) -> (95,46,27), rough (117,64,40) -> (120,63,40); V1's wall (105,47,13).
+  wall, lowest film (93,47,27) -> (137,66,30), rough (114,62,38) -> (163,86,42); V1's wall's foot (192,98,13).
+- From the seat (2720x1530) the top's far edge film (130,67,23) -> (136,73,25), rough (132,67,23) -> (141,76,27);
+  the line round the top film (125,64,20) -> (117,55,19), rough (128,65,21) -> (121,57,20).
+- Still differs from V1: V1's far edge is 29 (film) and 17 (rough) levels greener and 33 and 26 bluer (the felt
+  comes through it); my wall's blue is 14 (film) and 27 (rough) over V1's and its upper part is one even brown
+  where V1's is see-through; V1 has bright points inside the whiskey, mine none; my wall's lowest part is 55
+  (film) and 29 (rough) under V1's in red.
+- The rim's flat sides (the lead's B726, 3). MEASURED in the two props files: the glass's top ring has 32 sides
+  on film and 18 on rough. WORKED OUT, not read off a picture: with the rim 141 px wide from the seat at 2720
+  the outline's largest step off a true round is 1.07 px on rough and 0.34 px on film (3.2 and 1.0 px at 3x).

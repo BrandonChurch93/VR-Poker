@@ -1,0 +1,103 @@
+{
+ "id": "C11.06",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "C11.06",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C11.06.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, unbothered] Help you?",
+ "scene": {
+  "file": "audio/voice/source/C11.06.take1.wav",
+  "start": 0.32,
+  "end": 1.16
+ },
+ "seconds": 0.84,
+ "words": {
+  "start": 0.16,
+  "end": 0.96
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.14,
+   "end": 0.16
+  },
+  {
+   "c": "H",
+   "start": 0.16,
+   "end": 0.22
+  },
+  {
+   "c": "e",
+   "start": 0.22,
+   "end": 0.28
+  },
+  {
+   "c": "l",
+   "start": 0.28,
+   "end": 0.34
+  },
+  {
+   "c": "p",
+   "start": 0.34,
+   "end": 0.4
+  },
+  {
+   "c": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": "y",
+   "start": 0.48,
+   "end": 0.533
+  },
+  {
+   "c": "o",
+   "start": 0.533,
+   "end": 0.587
+  },
+  {
+   "c": "u",
+   "start": 0.587,
+   "end": 0.64
+  },
+  {
+   "c": "?",
+   "start": 0.64,
+   "end": 0.96
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Help",
+   "start": 0.16,
+   "end": 0.4
+  },
+  {
+   "w": "you?",
+   "start": 0.48,
+   "end": 0.64
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"you?\" (score 0.091, at 0.471 to 0.697 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e574049189e8fbd8",
+  "sound": {
+   "from": 0.03,
+   "to": 0.72
+  },
+  "firstWordAfterSound": 0.13
+ }
+}

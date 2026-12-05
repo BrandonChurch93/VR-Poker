@@ -23,6 +23,7 @@ import {
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { KINDS } from "../scenes/table/kinds";
 import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
+import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, mergeThingForRough, oneShadowShapeAsked, type Casters, type OneShadowShape, type ShadowShape } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 
@@ -1196,6 +1197,8 @@ export interface ShopBenchOverride {
 export interface ShopSceneOptions {
   /** Optional canvas factory (for headless Node unit tests without a DOM). */
   createCanvas?: (width: number, height: number) => HTMLCanvasElement | null;
+  /** The one shadow-only shape for the resting bought things (src/shop/roughthing.ts, B719, B803): given here, it is used in place of the setting and the page's query. Rough tier only. */
+  oneShadowShape?: OneShadowShape;
 }
 
 /**
@@ -1526,6 +1529,10 @@ export const buildShopScene = (
    * along, and half the kind's height above the model's foot, so that the model's foot is the box's foot and a
    * thing that stands or lies on the felt neither sinks into it nor floats.
    */
+  // The rough tier's small picture of roughness and metalness, one for all the bought things (src/shop/roughthing.ts).
+  const roughTable = makeRoughTable();
+  // The one shadow-only shape (B719, point 2; B803; src/shop/roughthing.ts). Off: none of this runs.
+  const oneShadow: OneShadowShape = stage.tier === "rough" && ROUGH_THINGS_CAST_SHADOW ? (options.oneShadowShape ?? oneShadowShapeAsked()) : "off";
   const buildThingModel = (t: Thing): THREE.Group | null => {
     const item = (SHOP_MODEL_OF_KIND[t.kind] as ShopItemId | undefined) ?? null;
     const row = KINDS[t.kind];
@@ -1562,9 +1569,77 @@ export const buildShopScene = (
     model.userData.item = item;
     model.userData.scale = k;
     model.userData.middle = [centre.x * k, box.min.y * k + want[1] / 2, centre.z * k];
+    // The rough tier (B605, B656): the thing's solid shapes are one shape with one material, and whether it is
+    // drawn in the lamp's shadow pass is read from the one flag of src/shop/roughthing.ts. The film tier keeps
+    // the model as it was made, shape for shape.
+    if (stage.tier === "rough") {
+      const done = mergeThingForRough(model, roughTable, ROUGH_THINGS_CAST_SHADOW);
+      model.userData.roughJoined = done.joined;
+      model.userData.roughKept = done.kept;
+      if (oneShadow !== "off") {
+        const casters = castersOf(model);
+        model.userData.casters = casters && casters.index.length > 0 ? casters : null;
+        model.userData.inShadowShape = false;
+        model.userData.poseWas = null;
+      }
+    }
     return model;
   };
   const scratchMiddle = new THREE.Vector3();
+
+  // The one shadow-only shape: what puts a resting thing in it and takes it out.
+  let shadowShape: ShadowShape | null = null;
+  const scratchInv = new THREE.Matrix4();
+  /** A thing rests when the table says so (asleep, in no hand, on no path, on the table or the floor) and it is where it was at the last draw. */
+  const restsNow = (t: Thing, holder: THREE.Group): boolean => {
+    const was = holder.userData.poseWas as Float64Array | null;
+    let moved = false;
+    if (was) {
+      for (let i = 0; i < 3 && !moved; i++) moved = was[i] !== t.p[i];
+      for (let i = 0; i < 4 && !moved; i++) moved = was[3 + i] !== t.q[i];
+    }
+    const now = was ?? new Float64Array(7);
+    now[0] = t.p[0];
+    now[1] = t.p[1];
+    now[2] = t.p[2];
+    now[3] = t.q[0];
+    now[4] = t.q[1];
+    now[5] = t.q[2];
+    now[6] = t.q[3];
+    holder.userData.poseWas = now;
+    if (moved || holder.userData.casters === null) return false;
+    return t.asleep === true && t.heldBy === null && !(t.data && t.data.path) && (t.where === "table" || t.where === "floor");
+  };
+  const syncShadowShape = (list: readonly Thing[], leftOne: boolean): void => {
+    let dirty = leftOne;
+    for (const t of list) {
+      const holder = thingModels.get(t.id);
+      if (!holder) continue;
+      const rests = restsNow(t, holder);
+      if (rests === holder.userData.inShadowShape) continue;
+      holder.userData.inShadowShape = rests;
+      const casters = holder.userData.casters as Casters | null;
+      if (casters) for (const m of casters.meshes) m.castShadow = !rests;
+      dirty = true;
+    }
+    if (dirty) {
+      if (!shadowShape) {
+        shadowShape = makeShadowShape(oneShadow as Exclude<OneShadowShape, "off">);
+        group.add(shadowShape.mesh);
+      }
+      group.updateWorldMatrix(true, false);
+      scratchInv.copy(group.matrixWorld).invert();
+      const parts: { casters: Casters; matrix: THREE.Matrix4 }[] = [];
+      for (const t of list) {
+        const holder = thingModels.get(t.id);
+        if (!holder || holder.userData.inShadowShape !== true) continue;
+        holder.updateWorldMatrix(true, false);
+        parts.push({ casters: holder.userData.casters as Casters, matrix: new THREE.Matrix4().multiplyMatrices(scratchInv, holder.matrixWorld) });
+      }
+      shadowShape.set(parts);
+    }
+    if (shadowShape) shadowShape.mesh.visible = activePropsGroup.visible && shadowShape.count().triangles > 0;
+  };
 
   const syncThings = (world: Readonly<World>, hideForBench: boolean): void => {
     activePropsGroup.visible = !hideForBench;
@@ -1572,9 +1647,11 @@ export const buildShopScene = (
     lastServe = world.shop?.serve ?? null;
     const list = drawnThings(lastThings);
     let changed = false;
+    let leftShadowShape = false;
     for (const t of list) {
       let holder: THREE.Group | undefined = thingModels.get(t.id);
       if (holder && holder.userData.kind !== t.kind) {
+        if (holder.userData.inShadowShape === true) leftShadowShape = true;
         activePropsGroup.remove(holder);
         disposeObject3D(holder);
         thingModels.delete(t.id);
@@ -1596,12 +1673,14 @@ export const buildShopScene = (
     if (thingModels.size > list.length) {
       for (const [id, holder] of thingModels.entries()) {
         if (list.some((t) => t.id === id)) continue;
+        if (holder.userData.inShadowShape === true) leftShadowShape = true;
         activePropsGroup.remove(holder);
         disposeObject3D(holder);
         thingModels.delete(id);
       }
     }
     if (changed) activePropsGroup.updateMatrixWorld(true);
+    if (oneShadow !== "off") syncShadowShape(list, leftShadowShape);
   };
 
   // The struck flare's light, glare, sparks and smoke (world.shop.flare).
@@ -1776,10 +1855,13 @@ export const buildShopScene = (
         disposeObject3D(holder);
       }
       thingModels.clear();
+      if (shadowShape) shadowShape.dispose();
+      shadowShape = null;
       delete stage.root.userData.shopDrawsBought;
       lastThings = [];
       lastServe = null;
       flareFx.dispose();
+      roughTable.dispose();
       disposeObject3D(group);
       // tex is already disposed via cardFaceMat.map inside disposeObject3D(group);
       // only dispose directly if it was detached from cardFaceMat.

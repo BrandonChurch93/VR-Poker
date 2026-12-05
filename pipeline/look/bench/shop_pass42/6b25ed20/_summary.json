@@ -1,0 +1,593 @@
+{
+ "camera": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 1,
+   "of": 921600,
+   "largestStep": 1,
+   "box": [
+    603,
+    463,
+    603,
+    463
+   ],
+   "over4": 0
+  },
+  "before": {
+   "shapes": 7,
+   "casting": 7,
+   "triangles": 248,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 248,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "118 draws, 204964 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "darts": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "before": {
+   "shapes": 6,
+   "casting": 6,
+   "triangles": 396,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 3,
+   "casting": 3,
+   "triangles": 396,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "123 draws, 205270 triangles",
+  "shopLine": "7 of 10",
+  "shopOver": false
+ },
+ "lighter": {
+  "seat": {
+   "differ": 1,
+   "of": 921600,
+   "largestStep": 16,
+   "box": [
+    254,
+    677,
+    254,
+    677
+   ],
+   "over4": 1
+  },
+  "3x": {
+   "differ": 499154,
+   "of": 921600,
+   "largestStep": 202,
+   "box": [
+    0,
+    0,
+    1279,
+    719
+   ],
+   "over4": 50106
+  },
+  "before": {
+   "shapes": 5,
+   "casting": 5,
+   "triangles": 140,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 140,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "118 draws, 204748 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "glass": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "before": {
+   "shapes": 4,
+   "casting": 4,
+   "triangles": 664,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 2,
+   "casting": 2,
+   "triangles": 664,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "121 draws, 205836 triangles",
+  "shopLine": "6 of 10",
+  "shopOver": false
+ },
+ "whiskey_bottle": {
+  "seat": {
+   "differ": 2,
+   "of": 921600,
+   "largestStep": 1,
+   "box": [
+    764,
+    406,
+    788,
+    472
+   ],
+   "over4": 0
+  },
+  "3x": {
+   "differ": 22,
+   "of": 921600,
+   "largestStep": 1,
+   "box": [
+    547,
+    105,
+    662,
+    547
+   ],
+   "over4": 0
+  },
+  "before": {
+   "shapes": 4,
+   "casting": 4,
+   "triangles": 272,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 272,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "119 draws, 205022 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "peanuts": {
+  "seat": {
+   "differ": 1,
+   "of": 921600,
+   "largestStep": 16,
+   "box": [
+    254,
+    677,
+    254,
+    677
+   ],
+   "over4": 1
+  },
+  "3x": {
+   "differ": 1,
+   "of": 921600,
+   "largestStep": 1,
+   "box": [
+    544,
+    312,
+    544,
+    312
+   ],
+   "over4": 0
+  },
+  "before": {
+   "shapes": 4,
+   "casting": 4,
+   "triangles": 2284,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 2284,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "119 draws, 209046 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "hairspray": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "before": {
+   "shapes": 4,
+   "casting": 4,
+   "triangles": 632,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 632,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "118 draws, 205732 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "extinguisher": {
+  "seat": {
+   "differ": 2,
+   "of": 921600,
+   "largestStep": 16,
+   "box": [
+    254,
+    395,
+    812,
+    677
+   ],
+   "over4": 1
+  },
+  "3x": {
+   "differ": 19,
+   "of": 921600,
+   "largestStep": 1,
+   "box": [
+    523,
+    18,
+    750,
+    390
+   ],
+   "over4": 0
+  },
+  "before": {
+   "shapes": 4,
+   "casting": 4,
+   "triangles": 698,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 698,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "119 draws, 205874 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "tonic": {
+  "seat": {
+   "differ": 4,
+   "of": 921600,
+   "largestStep": 16,
+   "box": [
+    254,
+    492,
+    792,
+    677
+   ],
+   "over4": 1
+  },
+  "3x": {
+   "differ": 11,
+   "of": 921600,
+   "largestStep": 32,
+   "box": [
+    34,
+    230,
+    668,
+    434
+   ],
+   "over4": 3
+  },
+  "before": {
+   "shapes": 4,
+   "casting": 4,
+   "triangles": 232,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 232,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "118 draws, 204932 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "beer": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 3,
+   "of": 921600,
+   "largestStep": 1,
+   "box": [
+    592,
+    330,
+    627,
+    552
+   ],
+   "over4": 0
+  },
+  "before": {
+   "shapes": 3,
+   "casting": 3,
+   "triangles": 376,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 376,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "119 draws, 205230 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "flare": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 751869,
+   "of": 921600,
+   "largestStep": 244,
+   "box": [
+    0,
+    0,
+    1279,
+    719
+   ],
+   "over4": 207801
+  },
+  "before": {
+   "shapes": 3,
+   "casting": 3,
+   "triangles": 216,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 216,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "118 draws, 204900 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "firecrackers": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "before": {
+   "shapes": 3,
+   "casting": 3,
+   "triangles": 992,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 992,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "119 draws, 206462 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "bottle_rocket": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 867808,
+   "of": 921600,
+   "largestStep": 250,
+   "box": [
+    0,
+    0,
+    1279,
+    719
+   ],
+   "over4": 586079
+  },
+  "before": {
+   "shapes": 3,
+   "casting": 3,
+   "triangles": 192,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 192,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "119 draws, 204862 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "clippers": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 2,
+   "of": 921600,
+   "largestStep": 1,
+   "box": [
+    589,
+    319,
+    603,
+    328
+   ],
+   "over4": 0
+  },
+  "before": {
+   "shapes": 3,
+   "casting": 3,
+   "triangles": 36,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 36,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "119 draws, 204550 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "boombox": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "before": {
+   "shapes": 5,
+   "casting": 5,
+   "triangles": 960,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 960,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "118 draws, 205438 triangles",
+  "shopLine": "2 of 10",
+  "shopOver": false
+ },
+ "dice": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "before": {
+   "shapes": 2,
+   "casting": 2,
+   "triangles": 24,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 2,
+   "casting": 2,
+   "triangles": 24,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "120 draws, 204516 triangles",
+  "shopLine": "5 of 10",
+  "shopOver": false
+ },
+ "quarters": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "before": {
+   "shapes": 2,
+   "casting": 2,
+   "triangles": 224,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 224,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "119 draws, 204926 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ },
+ "ball": {
+  "seat": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "3x": {
+   "differ": 0,
+   "of": 921600,
+   "largestStep": 0
+  },
+  "before": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 816,
+   "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2"
+  },
+  "after": {
+   "shapes": 1,
+   "casting": 1,
+   "triangles": 816,
+   "commit": "6b25ed20b158204a9ebda77b887b4ceb8149ce98"
+  },
+  "wholeFrame": "119 draws, 206110 triangles",
+  "shopLine": "3 of 10",
+  "shopOver": false
+ }
+}

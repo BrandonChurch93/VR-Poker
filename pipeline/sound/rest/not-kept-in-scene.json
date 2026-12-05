@@ -1,0 +1,31 @@
+{
+ "note": "Rows with no word that came inside a scene of the lines without a voice and that the stop-start check named: the cut is not kept and the row is not bought again in this pass (the lead's mails B597 and B612 (2), Dec 5, 2026). Written by `scene --rest <unit> --measure`; read by restplan.mjs. MEASURED; UNKNOWN how any sounds.",
+ "rows": [
+  {
+   "id": "B2.r01",
+   "unit": "rest.B2.m03",
+   "take": "rest.B2.m03.take1",
+   "sentAs": "[a short laugh through the nose] ...",
+   "seconds": 1.35,
+   "lengths": [
+    0.21,
+    0.16,
+    0.07
+   ],
+   "gaps": [
+    0.44,
+    0.19
+   ],
+   "by": [
+    "c",
+    "d"
+   ],
+   "why": [
+    "(c) a silence of 0.44 s beside a burst of 0.16 s, shorter than 0.6 s",
+    "(d) bursts shorter than 0.25 s make 100 in 100 of the voiced time, over 15, and 3 of them stand in a row"
+   ],
+   "measured": "Dec 5, 2026, 5:33:09 AM MT",
+   "cutInWorkFolder": "out/work/sound/rest-cuts/rest.B2.m03.take1/B2.r01.wav"
+  }
+ ]
+}

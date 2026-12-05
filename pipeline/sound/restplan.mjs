@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { readLedger, measuredPrice, runningTotal } from "./lib/ledger.mjs";
 import { REST9, SHOP_PARTS, restUnits, restWalk, shareVoiced, rest9Charged, playsOf } from "./lib/rest.mjs";
 import { textSent } from "./lib/scene.mjs";
+import { NOWORD9, firstFaults, withFirst } from "./lib/noword.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
@@ -24,9 +25,26 @@ export const SHOP = "pipeline/sound/rest/shop-ids.json";
  *   ledgerFile: another ledger than the repo's (a dry run's own, where no call is made).
  *   unvoiced: ids read as having no voice though their files are there (a dry run plays a bought unit again).
  */
-export const restNow = ({ ledgerFile = null, unvoiced = [] } = {}) => {
+/**
+ * The rows the lead ordered bought first, with the words each is sent as (pipeline/sound/rest/first.json; B582 (1),
+ * B591). Read against the script; a fault in the list stops everything that reads it.
+ */
+export const firstRows = (lines, config = read("config/showcase.json")) => {
+  const first = read(NOWORD9.file).rows;
+  const faults = firstFaults(first, lines, config.elevenlabs.checks.sameWords?.wordless?.syllables ?? []);
+  if (faults.length) throw new Error(`${NOWORD9.file} cannot be read: ${faults.join("; ")}`);
+  return first;
+};
+
+/**
+ * `first`: the rows that go first. Read from pipeline/sound/rest/first.json, except in a dry run (`ledgerFile`
+ * given: its own ledger holds no take of them and it has no made-up answer for them), where none goes first unless given.
+ */
+export const restNow = ({ ledgerFile = null, unvoiced = [], first = null } = {}) => {
   const config = read("config/showcase.json");
-  const lines = read("script/lines.json");
+  const script = read("script/lines.json");
+  const firstList = first ?? (ledgerFile ? [] : firstRows(script, config));
+  const lines = withFirst(script, firstList);
   const moments = read("script/moments.json").moments;
   const table = read(PLAYS);
   const list = read(SHOP);
@@ -40,8 +58,11 @@ export const restNow = ({ ledgerFile = null, unvoiced = [] } = {}) => {
   }).map((l) => l.id));
   const shop = new Set([...list.linesOfPartsGAndH, ...list.cues, ...list.linesOutsideGAndH]);
   const price = measuredPrice(ledger, "voice") ?? config.elevenlabs.statedPrices.voiceCreditsPerCharacter;
-  const units = restUnits({ lines, moments, plays: table.rows, voiced, shop, price, maxCharacters: config.elevenlabs.dialogueMaxCharacters });
-  return { config, lines, moments, table, list, shop, voiced, ledger, price, units };
+  // Rows with no word named stop-start inside their scene's take (written by `scene --rest <unit> --measure`).
+  const namedFile = path.join(ledgerFile ? path.resolve(path.dirname(ledgerFile), "..") : root, "pipeline/sound/rest/not-kept-in-scene.json");
+  const namedInScene = fs.existsSync(namedFile) ? JSON.parse(fs.readFileSync(namedFile, "utf8")).rows.map((r) => r.id) : [];
+  const units = restUnits({ lines, moments, plays: table.rows, voiced, shop, price, maxCharacters: config.elevenlabs.dialogueMaxCharacters, first: firstList.map((r) => r.id), namedInScene });
+  return { config, lines, moments, table, list, shop, voiced, ledger, price, units, first: firstList };
 };
 
 /**
@@ -192,6 +213,16 @@ const run = () => {
   L.push(`| every unit bought | ${units.length} | ${units.reduce((t, u) => t + u.keep.length, 0)} | ${asUnits} | ${pc(shareAll.first.share)} | ${pc(shareAll.later.share)} | ${pc(shareAll.doing.share)} |`);
   L.push("");
   L.push(`A share is the plays of rows with a voice over all plays of a night, by the table, over its voice rows (kinds \`line\` and \`sound\`), as the joiner's own sums count it; cues are left out. It is a plan: a take that misses a check ships nothing and lowers it. Inside the ceiling: ${walk.buy.filter((u) => u.how === "scene").length} scenes and ${walk.buy.filter((u) => u.how === "line").length} lines alone; ${shopBought.length} units hold a row of the lead's shop list (${shopBought.reduce((t, u) => t + u.keep.filter((id) => shop.has(id)).length, 0)} of its ${shopAll.rows} rows). Already charged to this job: ${spent} credits. A unit that no night of the table speaks (${walk.unplayed.length} units, ${walk.unplayed.reduce((t, u) => t + u.credits, 0)} credits) is not bought inside a ceiling.`);
+  L.push("");
+  L.push("## The rows with no word that go first");
+  L.push("");
+  L.push(`The lead's mails B582 (1) and B591 (Dec 5, 2026): the rows with no word that a man's body laughs to are bought first, alone, on \`eleven_v4\`, Donnie's five, then Sal's five and Vince's one, each named listen-first, none called by a kind of sound in a report until Brandon has heard it. The joiner's table gives every one of them 0 plays (it counts spoken rows), so none of them moves a share below. The words each is sent as stand in \`${NOWORD9.file}\`; the script is not touched. A take that reads as separate bursts with pauses (a silence of ${NOWORD9.pauseSeconds} s or more between two bursts, as Vince's old cut has) misses a check and is not kept without its one second take.`);
+  L.push("");
+  L.push("| # | row | man | has its file | characters sent | credits planned | sent as |");
+  L.push("| --- | --- | --- | --- | --- | --- | --- |");
+  now.first.forEach((r, i) => L.push(`| ${i + 1} | ${r.id} | ${r.man} | ${voiced.has(r.id) ? "yes" : "no"} | ${r.sentAs.length} | ${Math.ceil(r.sentAs.length * price)} | \`${r.sentAs}\` |`));
+  L.push("");
+  L.push(`All ${now.first.length}: ${now.first.reduce((t, r) => t + r.sentAs.length, 0)} characters, **${now.first.reduce((t, r) => t + Math.ceil(r.sentAs.length * price), 0)} credits planned** (each call rounded up alone), inside the job's ceiling of ${REST9.ceiling}.`);
   L.push("");
   L.push("## The first 40 units of the order");
   L.push("");

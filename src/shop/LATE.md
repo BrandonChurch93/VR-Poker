@@ -244,6 +244,167 @@ all 98 is `pipeline/look/bench/shop_pass37/late.md`. Beside `f4a8ab12` (`shop_pa
   systems of its slot: `5c8bb3ab` had the same tick.
 - No answer's first line changed, and no answer starts earlier.
 
+## The order of what is said, as the engine keeps it (B394, points 2 and 3; B407, point 3)
+
+Kept by `src/talk/engine.ts` and `src/talk/triggers.ts`, with a test for each in `tests/talk.cutsin.test.ts` and
+`tests/talk.ahead.test.ts`. A line of level 1 goes first and is never cut; no line of level 1 or 2 that is being
+said is ever stopped; one voice at a time; `talk.betweenCausesSeconds` holds between two causes. Within level 2
+the next line to start is, in this order: (1) the first line of a moment whose first entry lands "cuts in" and
+has not started, so it starts as the line being said ends, before the next entry of the exchange being said and
+before every other waiting moment of level 2, whether that one goes ahead or not; two such keep the order they
+were set off in; (2) an answer that goes ahead (`use.*`, `hands.*`, `buy.short`, `temper.*`); (3) the rest. Within (2) and
+within (3) the order is the order set off, but an exchange whose first line cut in and has been said is finished
+before another of its place starts; of two such, the one that started a line last. When the first line of a moment that cut in starts, what is unsaid of the
+level 2 exchange whose line was said last is dropped for the night ("not finished and not started again that
+night", kit/11) in every case but two, in which it is said afterwards: a story, which pauses and resumes by
+rule 9; and the exchange on a use that a man's own answer to that same use cut into (Donnie's G4.m07 into
+G4.m04: G4.05, G4.10, G4.11, G4.06, G4.07). Sal's and Vince's own answers to the hairspray's fire (G4.m05,
+G4.m06) do not land "cuts in": they wait for G4.m04 to end, late by the writing. The words on a buy
+(`buy.<thing>`): once started, what is unsaid of them is dropped for the night by any answer to a `use.*` or
+`hands.*`; not yet started, they are dropped unsaid for the night only by an answer to a `use.*` of the same
+thing, and are said whole after any other answer. `buy.again`, `buy.short` and `buy.card` name no thing and are
+never dropped so. `buy.short` goes ahead, drops nothing and stops nothing. A `temper.*` goes ahead and is said
+after the answer to the event that raised it. Level 1 and level 3 are as they were: the cut-in place is level 2
+only. Lines of level 3 and 4 are stopped as before.
+
+One more case, kept by `usedFirst` in `tryStart`: where an answer to a use of the very thing bought is waiting,
+the unstarted words on that buy that land "cuts in" do not take the cut-in place in front of it; the answer to
+the use goes first and, by the rule above, those words are then dropped unsaid for the night (the boombox:
+`use.boombox.stop` before `buy.boombox`).
+
+What moved Sal's G3.13 (the words on the camera) from tick 650 to 772 in the night of `temper.vince.3`: MEASURED
+by a list of every line of that night on `7511cb53` and on this commit. `temper.vince.2` is raised at tick 561
+with the second slap. Before, its line H2.04 ("Last time.") waited behind G3.13, G3.15 and A1.10 and started at
+1148; now a `temper.*` goes ahead, so H2.04 is said at 682 to 754 and G3.13 starts at 772, after it. Nothing
+else in that night moved it.
+
+The wait before a moment's first line ("a beat" 0.75 s, "long pause" 2.0 s, "right away") counts from the tick
+the thing happened on, not from the tick the talk hears of it (B421, point 2; B429, point 2). The shop gives the
+game a use one tick after it happened; the tick of the use travels with it (`happenedTick` on what the shop hands
+the game, on the game's `thing_done`, on the talk's happening) and nothing takes one off anywhere. A happening
+that carries no tick counts from the tick it is told on; a tick still to come is not believed. `Said.setOffTick`
+names the tick the thing happened on. Held by `tests/talk.cutsin.test.ts` (its last four tests) and
+`tests/shop.usetick.test.ts`.
+
+## MEASURED after the second talk commit and after the mend, each alone (B429, point 2b)
+
+`late.ts` from each clean commit, seed 1987, the 98 events of the shop that name a moment, each in its gag's
+night. Seconds are from the tick the thing happened (what the player did) to the start of the first line of
+the answer.
+
+| | events through the game `7511cb53` | second talk commit `a4445e85` | the mend `4e648464` |
+|---|---|---|---|
+| answered | 98 of 98 | 98 of 98 | 98 of 98 |
+| within 2 s | 58 | 61 | 65 |
+| within 5 s | 91 | 92 | 92 |
+| over 10 s | 4 | 2 | 2 |
+| median | 2.00 s | 2.00 s | 2.00 s |
+| longest | 17.02 s | 15.20 s | 15.20 s |
+| `buy.*` within 2 s (of 20) | 1 | 2 | 2 |
+| `use.*` within 2 s (of 40) | 29 | 31 | 31 |
+| `hands.*` within 2 s (of 32) | 25 | 25 | 28 |
+| `temper.*` within 2 s (of 6) | 3 | 3 | 4 |
+
+The first column is read from `pipeline/look/bench/shop_pass37/late.json`, the other two from
+`pipeline/look/bench/shop_pass38/`.
+
+The four that came inside 2 s with the mend, by name: `hands.drink.sal` (H1.m10), `hands.drink.vince` (H1.m11)
+and `hands.peanut.vince` (C6.m03), each 3.50 s before and 2.00 s now; `temper.vince.2` (H2.m03), 2.02 s before
+and 2.00 s now. The three `hands.*` land "long pause" and were done at tick 350 while Sal's G1.01 was being
+said (it ends at tick 470). Counted from tick 351 the answer was ready at 471, one tick after G1.01 ended, so
+Sal's call A1.01 (level 1) took the floor from 470 to 542 and the answer started at 560. Counted from 350 it is
+ready at 470 and starts as G1.01 ends; A1.01 is said after it. Nine more answers start 0.02 s sooner and one
+0.01 s sooner, none across 2 s or 5 s; 85 did not move.
+
+Still over 5 s after the mend, each with what held the floor (every line with its ticks is in `late.md`):
+
+- `use.hairspray.fire.sal` (G4.m05) and `use.hairspray.fire.vince` (G4.m06), 15.20 s each: the two over 10 s.
+  Their first entries land "long pause", not "cuts in", so they wait for the exchange on the fire itself
+  (G4.m04) to end: Sal's G1.01 until 0.98 s, Donnie's G4.05 0.98 to 4.98 s, Sal's call A1.01 (level 1) 4.98 to
+  6.18 s, Sal's G4.06 6.48 to 10.75 s, Vince's G4.07 11.50 to 12.70 s, Sal's call A1.10 (level 1) 13.00 to
+  15.20 s. Late by the writing (`script/moments.json`), not by the engine.
+- `use.bottle_rocket.spent` (G4.m12), 8.02 s: lands "a beat"; behind the exchange on the rocket's flight
+  (G4.m11: G4.18 until 1.92 s, G4.19 3.42 to 8.02 s) and Sal's call A1.01 between them.
+- `temper.vince.3` (H2.m04), 7.68 s: said after the answer to the event that raised it (rule (2b)): G3.13 until
+  4.10 s, Sal's call A1.10 to 6.30 s, Vince's G3.15 to 7.68 s.
+- `use.hairspray.fire.donnie` (G4.m07), 6.48 s: cuts in; Donnie's own G4.05 until 4.98 s, then Sal's call A1.01
+  (level 1) to 6.18 s, then 0.3 s.
+- `use.tonic.grow.donnie` (G5.m09), 5.30 s: cuts in; Sal's G5.10 until 3.10 s, then Sal's call A1.10 (level 1)
+  to 5.30 s.
+
+## How often the words on a buy are dropped unsaid (B429, point 4): MEASURED
+
+Which nights "the ten played nights" are is UNKNOWN to the shop's builder (no ten nights are named so in the
+repo). Counted instead, on `4e648464`: (a) the 98 gag nights of `late.ts`, in which a thing is used as soon as
+the shop lets it be; (b) the twelve paper nights of the rules test (`playRulesNights`, seeds 1 to 12, twenty
+hands each), where buys and uses come at random.
+
+(b) Twelve paper nights: 48 `buy.<thing>` told; the engine's note "the thing was used before the words on buying
+it were said" 0 times.
+
+(a) 98 gag nights, the first buy of each thing in each night (69 in all): the words were said whole 30 times,
+not said at all 37 times (in each of those an answer to a use of the same thing was said), cut after their first
+line 2 times. By thing, not said / chances, with the lines:
+
+| thing | lines | not said | chances |
+|---|---|---|---|
+| hairspray | G4.01, G4.02 | 6 | 7 |
+| clippers | G5.01 | 6 | 9 |
+| clippers | G5.02 | 8 (6 unsaid with G5.01, 2 cut after it) | 9 |
+| darts | G3.01 | 4 | 5 |
+| ball | G3.07 | 3 | 4 |
+| extinguisher | G4.21 | 3 | 4 |
+| bottle rocket | G4.15 | 2 | 3 |
+| camera | G3.13 | 3 | 5 |
+| tonic | G5.10 | 5 | 9 |
+| firecrackers | G4.15 | 1 | 2 |
+| boombox | G3.17, G3.18 | 2 | 4 |
+| lighter | G2.01 | 2 | 4 |
+| whiskey bottle, glass, beer, dice, peanuts, quarters | | 0 | 2, 2, 2, 1, 4, 2 |
+
+Dropped in more than half of their chances in these nights: G4.01 and G4.02 (hairspray), G5.01 and G5.02
+(clippers), G3.01 (darts), G3.07 (ball), G4.21 (extinguisher), G3.13 (camera), G5.10 (tonic), and G4.15 (3 of
+its 5 chances over the bottle rocket and the firecrackers). The cause in every case is the gag: it uses the
+thing within the words' own wait or while a line is still being said. How this count was made: a buy's words
+count as not said when no line of its moment started after the buy; that a use was answered was read from the
+lines said, not from the engine's notes (the notes are not kept by a night played through the world).
+
+## The 13 moments outside the shop whose first line cuts in: which of the two each does (B407): MEASURED
+
+`pipeline/look/bench/shop_tools/cutsin.ts` from the clean commit `4e648464` (seed 1987, silent line lengths).
+The event is set off four ticks into a line being said: of a level 2 exchange (C2.m02's C2.03; for C2.m02
+itself C8.m01's C8.01) and of a story (D2.m02's D2.29). "Dropped": what was not yet said of the exchange is
+dropped for the night. "Said afterwards": it is said on after the moment that cut in.
+
+| moment | level | event | into an exchange | first line after the line being said ended | into a story | first line after the line being said ended |
+|---|---|---|---|---|---|---|
+| A4.m02 | 1 | `talk.turn_waits` | not the cut-in place (level 1) | | not the cut-in place | |
+| B5.m01 | 2 | `move` | said afterwards (C2.04, C2.05) | 2.47 s | said afterwards | 2.47 s |
+| B9.m01 | 2 | `money.take.pot` | dropped | 0 s | said afterwards | 0 s |
+| B10.m01 | 2 | `move.out_of_turn` | dropped | 0 s | said afterwards | 0 s |
+| B12.m03 | 2 | `keys.won` | dropped | 0 s | said afterwards | 0 s |
+| B13.m01 | 2 | `player.shows` | dropped | 0 s | said afterwards | 0 s |
+| C1.m03 | 2 | `drink.bottle` | dropped | 0 s | said afterwards | 0 s |
+| C2.m02 | 2 | `pour.overfill` | dropped (C8.m01) | 0 s | said afterwards | 0 s |
+| C5.m02 | 2 | `glass.over` | dropped | 0 s | said afterwards | 0 s |
+| C5.m04 | 2 | `glass.over` | dropped | 0 s | said afterwards | 0 s |
+| C6.m05 | 2 | `peanut.in_glass` | dropped | 0 s | said afterwards | 0 s |
+| C8.m01 | 2 | `lamp.out` | dropped | 0 s | said afterwards | 0 s |
+| E5.m02 | 3 | `lamp.reach` | not the cut-in place (level 3); its line was not said | | not the cut-in place; its line was not said | |
+
+Three rows are not one of the two:
+
+- B5.m01 into an exchange: the rest of the exchange is said afterwards, and this is neither a story nor case
+  (2c). The same `move` sets off Sal's call B1.06 (B1.m02, level 1), which is said first, as the line being said
+  ends; B5.01 starts as B1.06 ends, 2.47 s after the exchange's line. The engine drops "the exchange of its level
+  whose line was said last", and the line said last was then of level 1, so nothing is dropped. This DIFFERS from
+  B407's "else dropped" and is not changed: it waits for a ruling.
+- A4.m02 (level 1): as before the rulings. Set off into a level 3 line of Sal's (D1.56), it stopped that line
+  1.38 s after the event and D1.m08 was dropped for the night ("cut by a line of level 1 or 2").
+- E5.m02 (level 3): as before the rulings. In a quiet room its line E5.04 started 0.63 s after the event; set
+  off into the exchange and into the story it waited, went stale and was dropped (rule 1), and no line of it was
+  said.
+
 ## A first line that lands "cuts in", outside the shop's moments (B369, point 5): MEASURED, nothing changed
 
 The same is seen outside the shop. One example, with the talk's bench (`createBench`, seed 3, a second night,
@@ -260,3 +421,33 @@ silent line lengths), run on `f4a8ab12`:
   the line being said ended at 2.22 s).
 - Of the 279 moments, 43 have a first line that lands "cuts in": 30 are the shop's, 13 are not (A4.m02; B5.m01,
   B9.m01, B10.m01, B12.m03, B13.m01, C1.m03, C2.m02, C5.m02, C5.m04, C6.m05, C8.m01; E5.m02).
+
+## For the sound's owner: the shop's lines by id (B445, point 2)
+
+MEASURED on Dec 5 (sandbox UTC) from `script/shop_events.json`, `script/moments.json`, `script/lines.json` and `public/audio/manifest.json`. No file under `script/` differs between `origin/main` and this branch, and nothing in this proposal or in the commits of the lateness work changed one: no line is cut, shortened, reworded or given another `lands`. So every id below stays as written; none changes and none goes. The letter after an id is the speaker (S Sal, V Vince, D Donnie).
+
+The shop's 95 moments hold 126 entries: 124 lines and 2 cues. 4 lines have a voice file; 120 have none.
+
+| block | entries | ids | has a voice file |
+|---|---|---|---|
+| B8 | 3 | B8.01 V, B8.03 V, B8.06 D | none |
+| B9 | 3 | B9.07 V, B9.09 S, B9.11 D | none |
+| C6 | 6 | C6.03 S, C6.04 D, C6.07 V, C6.09 V, C6.10 V, C6.11 D | none |
+| C9 | 2 | C9.03 S, C9.04 V | none |
+| C10 | 5 | C10.01 S, C10.05 V, C10.06 D, C10.06a V, C10.07 S | none |
+| C14 | 5 | C14.01 S, C14.02 D, C14.03 V, C14.04 S, C14.07 V | C14.01, C14.02, C14.03, C14.04 |
+| G1 | 3 | G1.01 S, G1.02 S, G1.03 S | none |
+| G2 | 8 | G2.01 S, G2.02 S, G2.03 S, G2.04 D, G2.05 S, G2.06 S, G2.07 D, G2.08 S | none |
+| G3 | 23 | G3.01 S, G3.02 V, G3.03 D, G3.04 S, G3.05 V, G3.06 D, G3.07 D, G3.08 D, G3.09 S, G3.10 V, G3.11 S, G3.12 D, G3.13 S, G3.14 S, G3.15 V, G3.16 D, G3.17 D, G3.18 S, G3.19 D, G3.20 S, G3.21 V, G3.22 D, G3.23 V | none |
+| G4 | 24 | G4.01 D, G4.02 S, G4.03 D, G4.04 S, G4.05 D, G4.06 S, G4.07 V, G4.08 S, G4.09 V, G4.10 D, G4.11 V, G4.12 S, G4.13 D, G4.14 V, G4.15 S, G4.16 D, G4.17 V, G4.18 D, G4.19 S, G4.20 V, G4.21 S, G4.22 S, G4.23 V, G4.24 D | none |
+| G5 | 19 | G5.01 S, G5.02 D, G5.03 D, G5.04 S, G5.05 D, G5.06 V, G5.07 S, G5.08 S, G5.09 S, G5.10 S, G5.11 D, G5.12 V, G5.13 S, G5.14 D, G5.15 S, G5.16 D, G5.17 V, G5.r01 S (cue), G5.r02 V (cue) | none |
+| H1 | 17 | H1.01 S, H1.02 V, H1.03 D, H1.04 S, H1.05 V, H1.06 D, H1.07 S, H1.08 V, H1.09 D, H1.10 S, H1.11 V, H1.12 D, H1.13 D, H1.14 V, H1.15 S, H1.16 S, H1.17 D | none |
+| H2 | 8 | H2.01 S, H2.02 S, H2.03 S, H2.04 V, H2.05 V, H2.06 D, H2.07 D, H2.08 D | none |
+
+Parts G and H: 102 entries, 100 lines and 2 cues (G5.r01 Sal, G5.r02 Vince). All stay as written.
+
+Outside G and H: 24 lines, in six blocks (B8, B9, C6, C9, C10, C14). 4 have a voice file (C14.01 to C14.04), 20 have none. The four blocks B8, B9, C10 and C14 hold 16 of them, 12 without a voice file; C6 and C9 hold the other 8.
+
+By speaker, over the 126: Sal 51, Donnie 40, Vince 35.
+
+What the lateness work changed is how often some of them are said, not the lines: in the 98 gag nights the words on buying a thing are often not said because the gag uses the thing at once (the section above, "How often the words on a buy are dropped unsaid"). Each of those lines is still said in other nights and needs its voice once. The second line of a two-line buy (G2.05, G2.08, G3.18, G4.02, G5.02) is one line each, bought once.

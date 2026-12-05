@@ -215,8 +215,11 @@ describe("Shop Pass 20 — End-to-end 18-prop table clearance, active-effect wir
       expect(Math.abs(fp.rotation.y - rp.rotation.y), `${itemId} yaw parity`).toBeLessThan(1e-9);
 
       // Identical world bounds
-      const fb = new THREE.Box3().setFromObject(fp);
-      const rb = new THREE.Box3().setFromObject(rp);
+      // The box of the corners themselves (`precise`): a thing is one shape on the rough tier and several on the
+      // film tier (B605, B656), and the loose box around each shape's own box is not the same for one as for
+      // several once the thing is turned. The corners are where they were.
+      const fb = new THREE.Box3().setFromObject(fp, true);
+      const rb = new THREE.Box3().setFromObject(rp, true);
       expect(fb.min.distanceTo(rb.min), `${itemId} box.min parity`).toBeLessThan(1e-6);
       expect(fb.max.distanceTo(rb.max), `${itemId} box.max parity`).toBeLessThan(1e-6);
 
@@ -248,12 +251,18 @@ describe("Shop Pass 20 — End-to-end 18-prop table clearance, active-effect wir
 
       const fd = auditProp(fp, "film");
       const rd = auditProp(rp, "rough");
-      expect(fd, `${itemId} film vs rough draw count`).toBe(rd);
+      // By tier (the lead's B605 and B656, Dec 5; it was "the same on both"): on the rough tier the solid parts
+      // of a thing are one shape, so a thing there is never more shapes than on the film tier and never more than
+      // three (the joined solid parts, a label this test's stand-in canvas cannot be read from, a see-through
+      // part).
+      expect(rd, `${itemId} rough draw count is not above film's`).toBeLessThanOrEqual(fd);
+      expect(rd, `${itemId} rough draw count`).toBeLessThanOrEqual(3);
       filmTotalDraws += fd;
       roughTotalDraws += rd;
     }
 
-    expect(filmTotalDraws).toBe(roughTotalDraws);
+    expect(roughTotalDraws).toBeLessThan(filmTotalDraws);
+    expect(roughTotalDraws).toBeLessThanOrEqual(3 * DRAWN_MODELS);
     expect(filmTotalDraws).toBeLessThanOrEqual(90);
 
     film.drawer.dispose();

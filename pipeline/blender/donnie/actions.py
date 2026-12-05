@@ -168,12 +168,15 @@ class Solver:
         shares = [("spine_1", 0.30), ("spine_2", 0.35), ("chest", 0.35)]
         for bname, sh in shares:
             # In Blender armature space: Donnie faces -Y, +X is his left, +Z is up.
-            # Leaning forward pitches about -X; twisting to his left yaws about +Z; side-tilt about -Y.
+            # Leaning FORWARD (toward the table) is a positive turn about +X: it carries +Z (up) toward -Y.
+            # Until the lead's rulings B607 (2), B611 and B614 (Dec 5, 2026) this line turned by -lean, so a
+            # positive lean was drawn leaning back. A pose's `lean` is now the angle drawn, positive toward the
+            # table (actions.json, leanNote). Twisting to his left yaws about +Z; side-tilt about -Y.
             M_pre = W[self.parent[bname]] @ (self.rest[self.parent[bname]]["mat"].inverted() @ self.rest[bname]["mat"])
             R_pre = M_pre.to_3x3()
             q_w = (
                 Quaternion(Vector((0, 0, 1)), p["twist"] * sh)
-                @ Quaternion(Vector((1, 0, 0)), -p["lean"] * sh)
+                @ Quaternion(Vector((1, 0, 0)), p["lean"] * sh)
                 @ Quaternion(Vector((0, 1, 0)), -p["side"] * sh)
             )
             R_loc = R_pre.inverted() @ q_w.to_matrix() @ R_pre

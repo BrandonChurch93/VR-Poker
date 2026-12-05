@@ -337,10 +337,14 @@ describe("Room Pass 17: PBR material bounds, texture colorSpace, shadow-caster &
       for (const lampLevel of [1, 0.5, 0]) {
         world.room.lamp.level = lampLevel;
         drawing.draw(world, makeFrame(tier));
-        const casters = sceneLights.filter((l) => l.castShadow).map((l) => l.name);
-        expect(casters, `${tier} shadow casters at lampLevel=${lampLevel}`).toEqual(
-          lampLevel > 0 ? ["world.light.lamp"] : [],
-        );
+        const casters = sceneLights.filter((l) => l.castShadow).map((l) => l.name).sort();
+        const expected =
+          lampLevel <= 0
+            ? []
+            : tier === "film"
+              ? ["world.light.lamp", "world.light.man-top-donnie", "world.light.man-top-sal", "world.light.man-top-vince"]
+              : ["world.light.lamp"];
+        expect(casters, `${tier} shadow casters at lampLevel=${lampLevel}`).toEqual(expected);
       }
 
       // Verify mesh shadow flags: static baked room meshes receiveShadow without wasting shadow-map cast passes;
