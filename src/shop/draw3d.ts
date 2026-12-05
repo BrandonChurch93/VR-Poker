@@ -1394,8 +1394,11 @@ export const buildShopScene = (
   const cardFaceMat = new THREE.MeshStandardMaterial({
     color: tex ? 0xffffff : 0xc4b28d,
     map: tex,
-    roughness: 0.72,
+    // A TRIAL (the lead's B980, 2b; the words' builder's numbers): the card's face fully rough and with nothing
+    // of the room's picture in it, against roughness 0.72 and envMapIntensity not set (1) before.
+    roughness: 1.0,
     metalness: 0.0,
+    envMapIntensity: 0.0,
     vertexColors: true,
     polygonOffset: true,
     polygonOffsetFactor: -1,
