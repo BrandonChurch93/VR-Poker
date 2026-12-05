@@ -6,7 +6,13 @@
 import * as THREE from "three";
 import { look } from "../core/config";
 import type { FrameInfo } from "../core/world";
-import { bakeHeadVertexOcclusion, type HeadOccTiming } from "./head-occ";
+import {
+  bakeHeadVertexOcclusion,
+  headWorldPitchBackRad,
+  LAUGH_PEAK_RAD,
+  type HeadOccHandle,
+  type HeadOccTiming,
+} from "./head-occ";
 import {
   eyesPointConfig,
   liveLampCone,
@@ -194,11 +200,13 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   let eyeTaggedCount = 0;
   let eyeScanCalls = 0;
   const uHeadOccLamp = { value: 0 };
-  const headOccDone = new Set<SeatName>();
+  const headOccHandles = new Map<SeatName, HeadOccHandle>();
   const headOccMs: HeadOccTiming = {};
+  const headOccBlend: Partial<Record<SeatName, number>> = {};
   const group = new THREE.Group();
   group.name = "world.lights";
-  (group.userData as { headOccMs?: HeadOccTiming }).headOccMs = headOccMs;
+  (group.userData as { headOccMs?: HeadOccTiming; headOccBlend?: Partial<Record<SeatName, number>> }).headOccMs = headOccMs;
+  (group.userData as { headOccMs?: HeadOccTiming; headOccBlend?: Partial<Record<SeatName, number>> }).headOccBlend = headOccBlend;
   const cone = liveLampCone(g.lamp);
   const lamp = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, g.lamp.reachM, THREE.MathUtils.degToRad(cone.angleDegrees), cone.softness, 2);
   lamp.name = "world.light.lamp";
@@ -343,32 +351,43 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       eyePoint.uEyeBulbColor.value.set(0, 0, 0);
     }
     uHeadOccLamp.value = Math.min(1, Math.max(0, now.lamp));
-    if (frame.tier === "rough" && headOccDone.size < 3) {
-      let rootObj: THREE.Object3D = parent;
-      while (rootObj.parent) rootObj = rootObj.parent;
-      for (const seat of SEAT_NAMES) {
-        if (headOccDone.has(seat)) continue;
-        const built = rootObj.getObjectByName(`${seat}.built`);
-        if (!built) continue;
-        const receivers: THREE.Mesh[] = [];
-        const casters: THREE.Mesh[] = [];
-        built.traverse((o) => {
-          if (!(o as THREE.Mesh).isMesh) return;
-          const m = o as THREE.Mesh;
-          if (m.name === "head") {
-            receivers.push(m);
-            casters.push(m);
-          } else if (m.name.startsWith("eyeball_")) {
-            receivers.push(m);
-          } else if (seat === "sal" && m.name.startsWith("cigar")) {
-            casters.push(m);
+    if (frame.tier === "rough") {
+      if (headOccHandles.size < 3) {
+        let rootObj: THREE.Object3D = parent;
+        while (rootObj.parent) rootObj = rootObj.parent;
+        for (const seat of SEAT_NAMES) {
+          if (headOccHandles.has(seat)) continue;
+          const built = rootObj.getObjectByName(`${seat}.built`);
+          if (!built) continue;
+          let headMesh: THREE.Mesh | null = null;
+          const receivers: THREE.Mesh[] = [];
+          const casters: THREE.Mesh[] = [];
+          built.traverse((o) => {
+            if (!(o as THREE.Mesh).isMesh) return;
+            const m = o as THREE.Mesh;
+            if (m.name === "head") {
+              headMesh = m;
+              receivers.push(m);
+              casters.push(m);
+            } else if (m.name.startsWith("eyeball_")) {
+              receivers.push(m);
+            } else if (seat === "sal" && m.name.startsWith("cigar")) {
+              casters.push(m);
+            }
+          });
+          if (headMesh && receivers.length > 0 && casters.length > 0) {
+            const lightDir = new THREE.Vector3().subVectors(men[seat].top.position, men[seat].top.target.position).normalize();
+            const handle = bakeHeadVertexOcclusion(headMesh, receivers, casters, lightDir, uHeadOccLamp);
+            headOccHandles.set(seat, handle);
+            headOccMs[seat] = handle.ms;
           }
-        });
-        if (receivers.length > 0 && casters.length > 0) {
-          const lightDir = new THREE.Vector3().subVectors(men[seat].top.position, men[seat].top.target.position).normalize();
-          headOccMs[seat] = bakeHeadVertexOcclusion(receivers, casters, lightDir, uHeadOccLamp);
-          headOccDone.add(seat);
         }
+      }
+      for (const [seat, handle] of headOccHandles) {
+        const dPitch = headWorldPitchBackRad(handle.headMesh) - handle.restPitchRad;
+        const b = Math.max(0, Math.min(1, dPitch / LAUGH_PEAK_RAD));
+        handle.uBlend.value = b;
+        headOccBlend[seat] = b;
       }
     }
   };
