@@ -1007,11 +1007,11 @@ def build_core(T):
             xo = xs[jb] if sg_ > 0 else xs[ja]
             over = kc["outerOverCloseMm"] * np.clip(sg_ * (xs - xo) / kc["overFromMm"] + 1.0, 0.0, 1.0)
 
-        def turn(idx, target, edge_rest, fade, sign, d=d):
+        def turn(idx, target, edge_rest, fade, sign, d=d, ends=ends):
             """the lid's points turned about the eye's centre so its edge ends on `target`; less the further from its edge"""
             Q = P + d
             edge_now = by_column(idx, Q, sign > 0, R_EYE + 6.0)
-            dz = col((target - edge_now) * ends, P[idx, 0])
+            dz = col(np.nan_to_num(target - edge_now) * ends, P[idx, 0])
             w = 1 - smooth01(sign * (P[idx, 2] - col(edge_rest, P[idx, 0])) / fade)
             Qi = Q[idx]
             rho = np.hypot(Qi[:, 1] - c[1], Qi[:, 2] - c[2])
@@ -1153,6 +1153,12 @@ def build_core(T):
                 # the bag between edge and crease is pressed (or let out) evenly, and the cheek's rise is taken up
                 # between the crease and evenUnderTheLidToMm: the cheek comes up to the bag, the bag does not shrink.
                 Dc = lf["creaseAtMm"]; rc_ = re_ * lf.get("creaseRisesShare", 1.0)
+                # the skin between the crease and evenUnderTheLidToMm keeps at least keepsShareUnderTheCrease of its
+                # length at the shape's full weight: the cheek's rise there is 16 mm, the strip 14.5 mm long, and
+                # where the crease is held (beside the outer corner) the rows crossed and stood as a crumpled fold.
+                # What the cap takes off the cheek's rise is given back over evenFadeMm below.
+                if lf.get("keepsShareUnderTheCrease"):
+                    ra_ = np.minimum(ra_, rc_ + (1.0 - lf["keepsShareUnderTheCrease"]) * (Da - Dc))
                 z_lin = P[wide, 2] + np.where(dw <= Dc, re_ + (rc_ - re_) * np.clip(dw / Dc, 0.0, 1.0),
                                               rc_ + (ra_ - rc_) * np.clip((dw - Dc) / (Da - Dc), 0.0, 1.0))
             kx = col(ends, P[wide, 0])
@@ -1197,7 +1203,14 @@ def build_core(T):
                 rise = lower_rise(lf)
                 # (never under where it lies at rest: beside the corners, where the lids lie together, the 0.5 mm kept under the upper lid had drawn it down and opened a slit)
                 tgt_ = np.maximum(np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest) if kc else np.minimum(zl_rest + rise, zu_rest - 0.5)
-                got["lowerLidRisesUpToMm"] = round(turn(lo, tgt_, zl_rest, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd)[0], 2)
+                # The rise was scaled down over the last 4 mm before each corner. The opening's outer end is steep (the
+                # edge at rest lies 7.5 mm under the eye line 2 mm inside the corner and 3.1 at it), so the edge there
+                # rose 1.7 mm beside neighbours that rose 4.1 and 0.3 and stood as a dip with a step on either side
+                # (open laugh, edge after the rise: -3.7, -4.3, -5.8, -2.8 mm at 57, 59, 61, 63 mm). Where the rise
+                # is already held to the line between the corners that line takes it to nothing at each corner, and
+                # the scaling is kept to the last cornerTaperMm.
+                e_ = np.clip(np.minimum(xs - x0, x1 - xs) / lf["cornerTaperMm"], 0.0, 1.0) if lf.get("cornerTaperMm") and lf.get("notPastTheCornersLine") and kc else ends
+                got["lowerLidRisesUpToMm"] = round(turn(lo, tgt_, zl_rest, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd, ends=e_)[0], 2)
                 if lf.get("evenUnderTheLidToMm"):
                     got["skinUnderTheLidPressedEvenly"] = even_under(dd, tgt_ - zl_rest, lf)
                 if ld.get("insideGoesWithItsEdge"):
