@@ -10,6 +10,7 @@
 # Steps, each printing what it MEASURED:
 #   1 check_arrival.py   triangles and points, bounds and height, texture sizes and maps, one mesh or several, open
 #                        edges, whether the arms are clear of the trunk, legs apart, up and front axes. A STOP ends here.
+#                        Then one line names the axis taken (up, toes) and whether the file is turned into our frame.
 #   1b check_arrival.py --head   the head file, if one came: the same file, mesh, box and texture numbers, no stance
 #   2 build_body.sh      the mesh on OUR skeleton with OUR hands (film and rough), built twice and compared
 #   3 measure_body.py    all the man's performances: pass-through and cloth stretch (QUICK=N plays every Nth step)
@@ -39,6 +40,10 @@ fi
 row() { python3 -c "import json; print(json.load(open('$HERE/men.json'))['$MAN']['$1'])"; }
 echo "== 1 arrival check: $FILE"
 python3 "$HERE/check_arrival.py" "$MAN" "$FILE" --json "$OUT/arrival.json"
+python3 - "$OUT/arrival.json" <<'P'
+import json, sys; b = json.load(open(sys.argv[1]))["mesh_part"]["box"]; ours = b["up_axis"] == "+y" and b["toes_point_to"] == "+z"
+print(f"  axis taken: up {b['up_axis']}, toes to {b['toes_point_to']} in the file: " + ("our frame already, nothing is turned" if ours else "turned into our frame (+y up, +z front) before the fit, the thinning and the bind, by a whole-number turn: the values change column and sign, none is computed (test_axis.sh: the same bytes as the y-up file's build)"))
+P
 head_check
 echo "== 2 on our skeleton (colour: the file's own images on its own UV where it has them, else projected from the derived working inputs; the lines under each file say which. A rig or clips of the file's own are dropped, a file with another axis up is turned)"
 RAW="$FILE" OUT="$OUT/build" bash "$HERE/build_body.sh" "$MAN"

@@ -75,11 +75,21 @@ One command runs all of it: `bash pipeline/generated/test_carry.sh`. Its numbers
    and the record's `texture.fileOwn` says why), emissive and other maps (named in `notCarried`, not written).
 2. Another axis up (B363 3b). `turn.py` reads which way the man stands from the mesh alone (up = the box's longest
    axis; feet = the end with two-leg rows; front = the toes) and gives a whole-number rotation, never a mirror. The
-   arrival check, the fit and the reduction use it; `fit.json` records it under `turn`. MEASURED on the test file
-   written with x up and with z up: the fit's joints within 0.03 mm of the y-up fit's; the built points within
-   0.03 mm (x) and 0.7 mm (z) of the y-up build's surface at the 99th percentile, the z-up file's worst 18 mm (film)
-   and 28 mm (rough) at the hips and thigh tops, under 0.8 % of points over 1 mm. The files are not the same bytes:
-   the turn rounds the numbers differently and the reduction then takes some other edges. UNKNOWN: a file that
+   arrival check, the fit and the reduction use it; `fit.json` records it under `turn`; `arrive.sh` prints the axis
+   taken straight after step 1. The turn changes column and sign of the values and computes none. MEASURED
+   (`test_axis.sh`, Pass 5): the y-up test file written again with z up and with x up by `exact_turn.py` builds to
+   the same bytes as the y-up file, film and rough. The two test files of `make_uv_test.py` with x up and z up are
+   another matter: Blender turned them and wrote them again, so they are not the same man to the last digit (places
+   up to 4.5e-8 m apart, 449,736 and 449,742 points against 449,752). MEASURED on them: the fit's joints within
+   0.03 mm of the y-up fit's, the built surface within 0.03 mm (x) and 0.7 mm (z) at the 99th percentile, the z-up
+   file's worst 18 mm (film) and 28 mm (rough). The cause, MEASURED in Pass 5: the reduction takes other edges
+   (12,879 of 15,848 film places shared) and the first weights then differ at a few of the shared places (7 by
+   over 0.01, most 0.047). Unposed, those places are up to 16 mm apart (4 over 5 mm); after the easing up to 30 mm
+   (15 over 5 mm); after the fit to our shape up to 35 mm (48 over 5 mm). The worst point's weights mix spine_1
+   (0.47) and shin_L (0.30); 55 of the 15,848 film points carry both a spine and a shin weight over 0.1 (standing
+   height 0.19 to 0.54 m). So a difference in the last digit of a delivered file can move a few points by
+   centimetres; the axis is not what does it. Whether those mixed weights are themselves wrong is UNKNOWN. UNKNOWN
+   also: a file that
    stands at an angle that is not a quarter turn, a man who is not in the A-pose (arm span over height), a file
    whose feet end cannot be told (the record says so and takes the low end).
 3. A rig of the file's own (B363 3b). The arrival check records its bones (count, first names) and clips;
