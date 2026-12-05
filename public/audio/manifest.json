@@ -4489,6 +4489,49 @@
     ]
    }
   },
+  "A3.19": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A3.19",
+     "seconds": 1.38,
+     "loop": null,
+     "lufs": -20,
+     "peakDb": -2.7,
+     "index": 0,
+     "id": "A3.19",
+     "take": 1,
+     "source": "audio/voice/cuts/A3.19.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.26
+    },
+    "firstWordAfterSound": 0.14,
+    "words": [
+     {
+      "w": "Sixty",
+      "start": 0.17,
+      "end": 0.57
+     },
+     {
+      "w": "to",
+      "start": 0.65,
+      "end": 0.81
+     },
+     {
+      "w": "you.",
+      "start": 0.89,
+      "end": 1.13
+     }
+    ]
+   }
+  },
   "A4.03": {
    "kind": "line",
    "pieces": [
@@ -36421,6 +36464,15 @@
    ]
   },
   {
+   "row": "A3.19",
+   "id": "A3.19",
+   "piece": "A3.19",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Sixty\" starts at 0.17 s, the file sounds from 0.03 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
    "row": "A4.09",
    "id": "A4.09",
    "piece": "rest.A4.m03",
@@ -59974,6 +60026,87 @@
     "listenFirst": [
      "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"you.\" (score 0, at 1.489 to 1.549 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
      "the first word starts late after the file's first sound (Decision B48): \"Forty\" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A3.19",
+    "piece": "A3.19",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A3.19.wav",
+    "gainDb": 0,
+    "seconds": 1.38,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.26
+     },
+     "firstWordAfterSound": 0.14,
+     "words": [
+      {
+       "w": "Sixty",
+       "start": 0.17,
+       "end": 0.57
+      },
+      {
+       "w": "to",
+       "start": 0.65,
+       "end": 0.81
+      },
+      {
+       "w": "you.",
+       "start": 0.89,
+       "end": 1.13
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A3.19.ogg",
+      "bytes": 12389,
+      "sha256": "726ba6e41b9e14cf",
+      "seconds": 1.38,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 66240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.380 s on disk against 1.380 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20,
+      "timing": "public/audio/opus/voice/A3.19.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A3.19.mp3",
+      "bytes": 11540,
+      "sha256": "9b043898402f3d34",
+      "seconds": 1.38,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 66240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.380 s on disk against 1.380 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.8,
+      "timing": "public/audio/mp3/voice/A3.19.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Sixty\" starts at 0.17 s, the file sounds from 0.03 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

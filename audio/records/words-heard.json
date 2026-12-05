@@ -70899,6 +70899,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:34 PM MT",
    "file": "out/work/sound/rest-cuts/G3.06.take1/G3.06.wav"
+  },
+  "7e6ef7278ef2e3505e8f130839201df09f1902803c3f0831e7bc21fab773600a:small.en": {
+   "text": "60 to you",
+   "words": [
+    {
+     "w": "60",
+     "start": 0,
+     "end": 0.68,
+     "p": 0.709
+    },
+    {
+     "w": "to",
+     "start": 0.68,
+     "end": 0.94,
+     "p": 0.916
+    },
+    {
+     "w": "you",
+     "start": 0.94,
+     "end": 1.2,
+     "p": 0.961
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:40 PM MT",
+   "file": "audio/voice/source/A3.19.take1.wav"
+  },
+  "64db909380a55db78dd27970fef9107330d62dfdbb21f51302ee5db32b8f98b3:small.en": {
+   "text": "60 to you.",
+   "words": [
+    {
+     "w": "60",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.725
+    },
+    {
+     "w": "to",
+     "start": 0.54,
+     "end": 0.8,
+     "p": 0.916
+    },
+    {
+     "w": "you.",
+     "start": 0.8,
+     "end": 1.04,
+     "p": 0.955
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:40 PM MT",
+   "file": "out/work/sound/rest-cuts/A3.19.take1/A3.19.wav"
   }
  },
  "rows": {
@@ -99742,6 +99794,48 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:34 PM MT"
+  },
+  "A3.19": {
+   "id": "A3.19",
+   "piece": "rest9",
+   "take": "A3.19.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Sixty to you.",
+   "cut": {
+    "file": "audio/voice/source/A3.19.take1.wav",
+    "start": 0.15,
+    "end": 1.53
+   },
+   "sha256": "64db909380a55db7",
+   "first": {
+    "model": "small.en",
+    "heard": "60 to you.",
+    "pass": true,
+    "want": [
+     "sixty",
+     "to",
+     "you"
+    ],
+    "got": [
+     "sixty",
+     "to",
+     "you"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:40 PM MT"
   }
  }
 }
