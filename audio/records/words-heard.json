@@ -48396,6 +48396,66 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 8:17 AM MT",
    "file": "out/work/sound/rest-cuts/A6.53.take1.remake/A6.53.wav"
+  },
+  "8d116b9ffbaad530fb514bf5840212607cac4c829162308c1464cc994fe14acb:small.en": {
+   "text": "again again",
+   "words": [
+    {
+     "w": "again",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.522
+    },
+    {
+     "w": "again",
+     "start": 1,
+     "end": 1.7,
+     "p": 0.343
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:17 AM MT",
+   "file": "audio/voice/source/A6.60.take1.remake.wav"
+  },
+  "7ad7b40172bf649d4cc9dfdb9acc31a058dafe12980a05b1c0a83a3f86f8f91d:small.en": {
+   "text": "Again. Again.",
+   "words": [
+    {
+     "w": "Again.",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.59
+    },
+    {
+     "w": "Again.",
+     "start": 1.24,
+     "end": 1.58,
+     "p": 0.971
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:17 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.60.take1.remake/A6.60.wav"
+  },
+  "7ad7b40172bf649d4cc9dfdb9acc31a058dafe12980a05b1c0a83a3f86f8f91d:medium.en": {
+   "text": "Again. Again.",
+   "words": [
+    {
+     "w": "Again.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.774
+    },
+    {
+     "w": "Again.",
+     "start": 1.26,
+     "end": 1.58,
+     "p": 0.992
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:17 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.60.take1.remake/A6.60.wav"
   }
  },
  "rows": {
