@@ -5011,6 +5011,49 @@
     ]
    }
   },
+  "A6.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.07",
+     "seconds": 1.52,
+     "loop": null,
+     "lufs": -21.9,
+     "peakDb": -5.8,
+     "index": 0,
+     "id": "A6.07",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.4
+    },
+    "firstWordAfterSound": 0.315,
+    "words": [
+     {
+      "w": "Nothing",
+      "start": 0.345,
+      "end": 0.649
+     },
+     {
+      "w": "from",
+      "start": 0.75,
+      "end": 0.871
+     },
+     {
+      "w": "me.",
+      "start": 0.953,
+      "end": 1.074
+     }
+    ]
+   }
+  },
   "A6.08": {
    "kind": "line",
    "pieces": [
@@ -11933,6 +11976,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Bets\" starts at 0.242 s, the file sounds from 0.03 s, 0.212 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A6.07",
+   "id": "A6.07",
+   "piece": "A6.07",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Nothing\" starts at 0.345 s, the file sounds from 0.03 s, 0.315 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -35181,6 +35233,101 @@
     },
     "listenFirst": [
      "a voice row held by its peak (Decision B50): the file that ships measures -21.2 LUFS with its loudest sample at -1 dB. To reach mix.voiceLufs (-19) it would be turned up 2.2 dB; mix.truePeakMaxDb (-1) lets it be turned up 0 dB. It plays 2.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A6.07",
+    "piece": "A6.07",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.07.wav",
+    "gainDb": 0,
+    "seconds": 1.52,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.4
+     },
+     "firstWordAfterSound": 0.315,
+     "movedBy": {
+      "start": {
+       "w": "me.",
+       "by": 0.107,
+       "timing": 1.06,
+       "tool": 0.953
+      },
+      "end": {
+       "w": "me.",
+       "by": 0.146,
+       "timing": 1.22,
+       "tool": 1.074
+      }
+     },
+     "words": [
+      {
+       "w": "Nothing",
+       "start": 0.345,
+       "end": 0.649
+      },
+      {
+       "w": "from",
+       "start": 0.75,
+       "end": 0.871
+      },
+      {
+       "w": "me.",
+       "start": 0.953,
+       "end": 1.074
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.07.ogg",
+      "bytes": 12791,
+      "sha256": "edc9d43be33bfd73",
+      "seconds": 1.52,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 72960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.520 s on disk against 1.520 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -21.9,
+      "timing": "public/audio/opus/voice/A6.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.07.mp3",
+      "bytes": 12692,
+      "sha256": "e333b7db77e1fbe4",
+      "seconds": 1.52,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 72960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.520 s on disk against 1.520 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.0 dB against -5.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -22.3,
+      "timing": "public/audio/mp3/voice/A6.07.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Nothing\" starts at 0.345 s, the file sounds from 0.03 s, 0.315 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
