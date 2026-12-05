@@ -436,3 +436,26 @@ Pass 25 (Dec 5, 2026): two dark shapes at the ashtray, and the three short lists
   (138,64,28) rough where V1's reads (106,47,13). The bottle's whiskey low (123,54,27).
 - Not the table's: at the left seat Vince's own glass stands beside the table's with an orange block narrower than
   its vessel; at Donnie's place his own glass (a pink puck with pale squares on film) stands inside the table's.
+
+## Pass 27 (Dec 5, 2026): the rough tier's draws, step 1 (the lead's B584 a, B644, B657 1)
+
+Code `09b41634da94c95a34cc9e04e7661f644dc05f1a`. Proofs in `pipeline/look/bench/table_pass27/` (`rough_a_*`).
+
+- What changed: on the rough tier the felt, the line, the tape on the rail, the cards and the ranking card are
+  not drawn into the lamp's shadow picture (`castsOnTier` in `src/scenes/table/draw.ts`). Film tier untouched;
+  no model file changed.
+- MEASURED by `whole_game_join1/drawlines.mjs`, rough, hand.before-draw frame 33, 1280x720: the table 53 draws
+  and 57,360 triangles before (`43e50480`), 48 draws and 51,180 triangles after. The tier's bar is 20 and 45,000.
+  The whole rough frame on this branch 141 -> 136 draws, 347,595 -> 341,415 triangles.
+- MEASURED on the pair from the seat (`room.v1`, rough, lamp on, 2720x1530, hand.before-draw frame 33), before
+  against after: of 4,161,600 pixels 95 differ at all and 1 by more than 8 levels (x 1803, y 1043). In the boxes
+  drawn at 3x: bottle 1 pixel, glass 0, ashtray 0, note stack 0, cards 0.
+- The fan held in the hand (B584 a): `hand.whole` frame 1750, seed 1987, the player's five cards held 0.31 m over
+  the felt in his right hand. Before against after: 94 pixels differ at all, the largest by 2 levels, none in the
+  fan's box. The lamp is at [0,1.61,0] and the fan at z 0.49: its shadow falls past the rail, outside the view.
+  No second shape for held cards was made.
+- Step 2 (the see-through things drawn once instead of twice, `forceSinglePass`) was tried and NOT taken: every
+  kind's pair changes. Trial stills on `09b41634` with the change uncommitted (not proofs), the same view,
+  pixels that differ by more than 8 levels / more than 24 / the largest difference: glass alone 2,964 / 1,838 /
+  140; whiskey alone 3,961 / 192 / 81; bottle alone 3,126 / 1,368 / 179; ashtray alone 2,300 / 1,764 / 122;
+  all four 12,382 / 5,170 / 179. All four stay drawn twice.
