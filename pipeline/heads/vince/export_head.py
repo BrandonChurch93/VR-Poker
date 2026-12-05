@@ -63,6 +63,9 @@ def margin():
 T0 = time.time()
 
 
+CAPPED = {}
+
+
 def lap(s):
     print(f"[{time.time() - T0:6.1f}s] {s}", flush=True)
 
@@ -175,6 +178,44 @@ def pick_mesh():
     # the rough file: 601 of its rays met the stick's back first at rest), which a one-sided material draws as the far wall
     P = [p[::-1] for p in P]
     return V, P
+
+
+# The neck's lower end is an open ring (74 edges on the film head, 67 on the rough one). With the skin one-sided the
+# collar must cover it from every place, and it does not: MEASURED in the game's scene (whole-game e6807c57) with the head
+# and the neck's bones turned back 14 + 8 degrees at the laugh, from [-0.3, 1.05, 1.0] the ring's front edge stands clear
+# of the collar and 45 pixels (0.375 mm each) are the tube's inside with the room behind (lead's B758 (2)). The mend the
+# lead names: a cap inside the ring, one-sided like the rest, on its own points so the neck's normals at the ring stay
+# as they are. The cap's points carry the ring's own moves in every shape (all zero there today).
+CAP = {"withinM": 0.02}
+
+
+def cap_neck(H):
+    V, polys = H["verts"], H["polys"]
+    seen = {}
+    for p in polys:
+        for a, b in zip(p, p[1:] + p[:1]):
+            seen[(a, b)] = seen.get((a, b), 0) + 1
+    low = V[:, 2].min() + CAP["withinM"]
+    ring = [(a, b) for (a, b) in seen if (b, a) not in seen and V[a, 2] < low and V[b, 2] < low and H["part"][a] == "skin" and H["part"][b] == "skin"]
+    pts = sorted({i for e in ring for i in e})
+    if len(ring) < 8 or len(pts) != len(ring):
+        raise SystemExit(f"the neck's ring is not one closed run of edges: {len(ring)} edges on {len(pts)} points")
+    new = {i: len(V) + k for k, i in enumerate(pts)}
+    mid = len(V) + len(pts)
+    take = np.array(pts)
+    out = dict(H)
+    out["verts"] = np.vstack([V, V[take], V[take].mean(0)[None]])
+    out["polys"] = list(polys) + [(new[b], new[a], mid) for (a, b) in ring]      # against the skin's own way round the edge: the cap faces out of the tube
+    out["part"] = np.array(list(H["part"]) + ["skin"] * (len(pts) + 1), dtype=object)
+    for k in ("colour", "uv"):
+        out[k] = np.vstack([H[k], H[k][take], H[k][take].mean(0)[None]])
+    out["shapes"] = {k: np.vstack([d, d[take], d[take].mean(0)[None]]) for k, d in H["shapes"].items()}
+    n = np.zeros(3)
+    for (a, b) in ring:
+        n += np.cross(V[a] - V[b], out["verts"][mid] - V[b])
+    if n[2] > 0:
+        raise SystemExit("the neck's cap faces up into the tube")
+    return out, {"edges": len(ring), "pointsAdded": len(pts) + 1, "trianglesAdded": len(ring), "facesDownShare": round(float(-n[2] / np.linalg.norm(n)), 3)}
 
 
 def build_objects(H, names, ball_rings=10, one_draw=False):
@@ -301,6 +342,7 @@ def export(H, names, path, ball_rings, one_draw=False):
             bpy.data.meshes.remove(m)
     for m in list(bpy.data.materials):
         bpy.data.materials.remove(m)
+    H, CAPPED[one_draw] = cap_neck(H)
     objs = build_objects(H, names, ball_rings, one_draw)
     pose(H, objs, {})
     head = objs["head"]
@@ -778,6 +820,7 @@ def main():
         rec["rough"] = export(R, NAMES, rough, 5, one_draw=True)
         rec["roughHairOnTheSkinsMargin"] = dict(margin())
         rec["draws"] = {"film": glb_draws(film), "rough": glb_draws(rough)}
+        rec["neckCap"] = {"film": CAPPED.get(False), "rough": CAPPED.get(True)}
         d = rec["draws"]["rough"]
         if d["draws"] > 4 or d["triangles"] >= 14000 or d["casting"] != ["head"] or rec["draws"]["film"]["casting"] != ["head"]:
             raise SystemExit("the rough head is over its share (4 draws, under 14,000 triangles, the head alone casting): " + json.dumps(rec["draws"]))
@@ -793,9 +836,9 @@ def main():
         H = reduce(H, NAMES); tuck(H, NAMES); tuck_faces(H)
         for o in list(bpy.data.objects):
             bpy.data.objects.remove(o)
-        objs = build_objects(H, NAMES, 5, one_draw=True)
+        objs = build_objects(cap_neck(H)[0], NAMES, 5, one_draw=True)
     else:
-        objs = build_objects(H, NAMES)
+        objs = build_objects(cap_neck(H)[0], NAMES)
     # The wet dome over the iris mirrors the lit skin beside it as a brown patch on the iris (MEASURED by eye at 05876416).
     # The page's coat mirrors lamps and the room's map only, never the head. So in the stills the head is left out of
     # every mirror image (vince.json proofs.headMirrored false); it is lit and seen as before.
