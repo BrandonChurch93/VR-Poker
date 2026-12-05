@@ -146,7 +146,8 @@ export const insideASolid = (p: Vec3, half: number, radius = 0): string | null =
 // ---- flat things lie on flat things ----
 /** No flat thing is wider than this from its middle. */
 const FAR = 0.13;
-const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kindOf(g.kind)): boolean => {
+/** Does the flat thing `g`, where it lies, cover the point (x, z)? The pile rule's own question. */
+export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kindOf(g.kind)): boolean => {
   const dx = x - g.p[0];
   const dz = z - g.p[2];
   if (Math.abs(dx) > FAR || Math.abs(dz) > FAR) return false;

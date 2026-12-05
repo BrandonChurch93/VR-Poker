@@ -25,7 +25,7 @@ import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
 import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
-import { stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
+import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
 export * from "./kinds";
@@ -247,6 +247,8 @@ export const system: System = {
     world.things.happened = [];
     world.things.waitingDeal = null;
     setTable(world.things);
+    // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
+    forgetSteps();
     for (const side of HAND_SIDES) world.things.handWas[side] = { p: safeVec3(handPoint(world, side)), holds: null };
   },
 

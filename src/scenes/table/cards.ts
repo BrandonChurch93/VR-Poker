@@ -732,6 +732,11 @@ const rideOn = (t: Thing, tick: number) => {
   if (!(d.fanUp > 0) || !Number.isFinite(far) || !Number.isFinite(of)) return dropWay(t);
   d.fanUp = Math.max(1, Math.round((d.fanUp / FAN_WAY_TICKS) * of));
   d.fanOf = of;
+  // On a man's move: what it gives up of the way in a tick is kept with the stamp (`HandMove.ride`), so a
+  // card that goes alone goes that much slower (handsteps.ts, `firstStepOf`). MEASURED Dec 5, 2026 on the
+  // join with the men's 4f81dcf1 (Vince's giver, no steps for his folds and discards): 175 such cards of his
+  // on three nights stepped 60.2 to 62.1 mm, the go's 48 mm and the way's 19.6 mm in one tick.
+  if (typeof d.mvSeat === "string") d.mvRide = far / of;
 };
 /**
  * A man's card that is on its way down from his hand and is now put on a path: it lies in his row for the
