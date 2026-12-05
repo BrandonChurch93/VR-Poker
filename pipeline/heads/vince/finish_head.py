@@ -1398,7 +1398,35 @@ at_nape = smooth(Hh["napeBelowZM"][0], Hh["napeBelowZM"][1], Q[:, 2]) * smooth(H
 e = smooth(0.0, Hh["edgeM"] + (Hh["napeEdgeM"] - Hh["edgeM"]) * at_nape, sdq) ** (0.6 - 0.1 * at_nape)
 col_of = np.tile(np.arange(Mc), nrow)
 g = np.where(col_of % Hh["columnsAStrand"] == 0, depth_j[col_of] * e, 0.0)
-HPall = Ch + dv * (Rs + e * T - (1 - e) * Hh["tuckM"] - g)[:, None]
+off = e * T - (1 - e) * Hh["tuckM"] - g
+# the hair's under edge behind the ear: P2 draws it level from under the ear's back to the nape, where the strands, which
+# stand off the scalp along lines from the ears' axis, hung down in a wedge. No point of the hair lies under that edge.
+meH = (eyes["L"]["c"] + eyes["R"]["c"]) / 2
+NF = np.array(Hh["napeUnderEdge"], dtype=float) * 1e-3              # [y, z] from the eye middle
+# and under the ears no hair stands out beside the jaw from the front (F2 shows none there): the hair is no wider than
+# the jaw in front of it less besideJawInsideM, from underJawZM[1] down; above underJawZM[0] the ears cover it.
+zj = np.arange(-0.135, -0.0599, 0.006)
+jw = np.array([np.abs(V[skin & (V[:, 1] - meH[1] < Hh["jawInFrontYM"]) & (np.abs(V[:, 2] - meH[2] - z_) < 0.003), 0]).max() for z_ in zj])
+jw[1:-1] = (jw[:-2] + 2 * jw[1:-1] + jw[2:]) / 4
+REC["hairBesideJaw"] = {"jawHalfWideMm": [[round(float(z_) * 1000), round(float(w_) * 1000, 1)] for z_, w_ in zip(zj, jw)]}
+
+
+def hair_kept(Pm):
+    y_, z_ = Pm[:, 1] - meH[1], Pm[:, 2] - meH[2]
+    over = (y_ < NF[0, 0]) | (z_ >= np.interp(y_, NF[:, 0], NF[:, 1]))
+    cap = np.interp(z_, zj, jw) - Hh["besideJawInsideM"] + 0.03 * smooth(Hh["underJawZM"][1], Hh["underJawZM"][0], z_)
+    return over & ((np.abs(Pm[:, 0]) <= cap) | (z_ > Hh["underJawZM"][0]))
+
+
+lo_t, hi_t = np.zeros(len(off)), np.ones(len(off))
+for _ in range(14):
+    mid_t = (lo_t + hi_t) / 2
+    ok_t = hair_kept(Ch + dv * (Rs + mid_t * off)[:, None])
+    lo_t, hi_t = np.where(ok_t, mid_t, lo_t), np.where(ok_t, hi_t, mid_t)
+whole = hair_kept(Ch + dv * (Rs + off)[:, None])
+held = ~whole & (off > 0)
+off = np.where(held, lo_t * off, off)
+HPall = Ch + dv * (Rs + off)[:, None]
 new_i = -np.ones(nrow * Mc, dtype=np.int64); new_i[used.reshape(-1)] = np.arange(int(used.sum()))
 hv = HPall[used.reshape(-1)]
 hf = [(new_i[gid[i, j]], new_i[gid[i + 1, j]], new_i[gid[i + 1, j + 1]], new_i[gid[i, j + 1]]) for i, j in zip(*np.where(quad_on))]
@@ -1410,7 +1438,7 @@ if np.cross(hv[q[1]] - hv[q[0]], hv[q[2]] - hv[q[0]]) @ (hv[q[0]] - Ch) < 0:
 shade = np.where(col_of % Hh["columnsAStrand"] == 0, 1 - Hh["grooveDark"] * e * depth_j[col_of] / Hh["grooveDepthM"] / 1.5, 1 + Hh["crestLight"] * e)
 hair_uv = np.c_[gjj / (Hh["columnsAStrand"] * SC["maps"]["hair"]["tileStrands"]), gth / 40.0][used.reshape(-1)]      # across the strands, along them
 add_part(hv, hf, "hair", np.clip(np.asarray(COL["hair"])[None] * shade[used.reshape(-1), None], 0, 1), None, hair_uv)
-REC["hair"] = {"points": int(len(hv)), "faces": len(hf), "strands": int(okc.sum() // Hh["columnsAStrand"]), "rowsRoundTheTurn": nrow, "edgePointsSlidToTheHairline": slid, "pointsDrawnUpToTheLip": len(lipped),
+REC["hair"] = {"heldToTheNapeUnderEdge": int((held & used.reshape(-1)).sum()), "points": int(len(hv)), "faces": len(hf), "strands": int(okc.sum() // Hh["columnsAStrand"]), "rowsRoundTheTurn": nrow, "edgePointsSlidToTheHairline": slid, "pointsDrawnUpToTheLip": len(lipped),
                "widestM": float(np.abs(hv[:, 0]).max()), "topM": float(hv[:, 2].max()), "pointsHeldByThickMost": int(((table(Ro_tab, gth, gjj) - Rs) > tmax)[used.reshape(-1)].sum()), "backM": float(hv[:, 1].max()), "sheetTopM": crown_f, "sheetSideHalfWidthM": w_side}
 # the scalp wholly under the hair is taken out of the skin (it is never seen and costs points)
 under = np.zeros(len(V), dtype=bool); under[sk_i] = sd[sk_i] > 0.012
