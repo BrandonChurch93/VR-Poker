@@ -52839,6 +52839,182 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 11:15 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.157.wav"
+  },
+  "e28645acadb92d615aa81cf307205d7edf1984506d56359bb20524b1310cc5cb:small.en": {
+   "text": "Kid, your friend doesn't say much. He's shy. I like him already.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.874
+    },
+    {
+     "w": "your",
+     "start": 0.74,
+     "end": 0.98,
+     "p": 0.972
+    },
+    {
+     "w": "friend",
+     "start": 0.98,
+     "end": 1.26,
+     "p": 0.995
+    },
+    {
+     "w": "doesn't",
+     "start": 1.26,
+     "end": 1.62,
+     "p": 0.99
+    },
+    {
+     "w": "say",
+     "start": 1.62,
+     "end": 1.92,
+     "p": 0.998
+    },
+    {
+     "w": "much.",
+     "start": 1.92,
+     "end": 2.24,
+     "p": 0.999
+    },
+    {
+     "w": "He's",
+     "start": 2.62,
+     "end": 2.88,
+     "p": 0.978
+    },
+    {
+     "w": "shy.",
+     "start": 2.88,
+     "end": 3.18,
+     "p": 0.99
+    },
+    {
+     "w": "I",
+     "start": 3.68,
+     "end": 3.9,
+     "p": 0.984
+    },
+    {
+     "w": "like",
+     "start": 3.9,
+     "end": 4.16,
+     "p": 0.996
+    },
+    {
+     "w": "him",
+     "start": 4.16,
+     "end": 4.34,
+     "p": 0.931
+    },
+    {
+     "w": "already.",
+     "start": 4.34,
+     "end": 4.78,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:16 AM MT",
+   "file": "audio/voice/source/rest.D1.m03.take1.wav"
+  },
+  "0f02f6f3db474995d902430e903453902f15d5ff1959ab486bf0ecf630861d74:small.en": {
+   "text": "Kid, your friend doesn't say much.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.788
+    },
+    {
+     "w": "your",
+     "start": 0.72,
+     "end": 0.92,
+     "p": 0.974
+    },
+    {
+     "w": "friend",
+     "start": 0.92,
+     "end": 1.2,
+     "p": 0.995
+    },
+    {
+     "w": "doesn't",
+     "start": 1.2,
+     "end": 1.62,
+     "p": 0.992
+    },
+    {
+     "w": "say",
+     "start": 1.62,
+     "end": 1.86,
+     "p": 0.998
+    },
+    {
+     "w": "much.",
+     "start": 1.86,
+     "end": 2.16,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:16 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m03.take1/D1.08.wav"
+  },
+  "69d5f6d9077ca3a226b4ff5b75d1ccff047028e717b626bca9b5a9087f6cb560:small.en": {
+   "text": "He's shy.",
+   "words": [
+    {
+     "w": "He's",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.934
+    },
+    {
+     "w": "shy.",
+     "start": 0.34,
+     "end": 0.62,
+     "p": 0.914
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:16 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m03.take1/D1.09.wav"
+  },
+  "06bc04c5ee31a1f7a0f893de6182b038f5e6dcb4d39ac3b2031656f17b98eed9:small.en": {
+   "text": "I like him already.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.909
+    },
+    {
+     "w": "like",
+     "start": 0.26,
+     "end": 0.5,
+     "p": 0.99
+    },
+    {
+     "w": "him",
+     "start": 0.5,
+     "end": 0.7,
+     "p": 0.299
+    },
+    {
+     "w": "already.",
+     "start": 0.7,
+     "end": 1.12,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:16 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m03.take1/D1.10.wav"
   }
  },
  "rows": {
@@ -73372,6 +73548,138 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:15 AM MT"
+  },
+  "D1.08": {
+   "id": "D1.08",
+   "piece": "rest.D1.m03",
+   "take": "rest.D1.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Kid, your friend doesn't say much.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m03.take1.wav",
+    "start": 0.05,
+    "end": 2.485
+   },
+   "sha256": "0f02f6f3db474995",
+   "first": {
+    "model": "small.en",
+    "heard": "Kid, your friend doesn't say much.",
+    "pass": true,
+    "want": [
+     "kid",
+     "your",
+     "friend",
+     "doesnt",
+     "say",
+     "much"
+    ],
+    "got": [
+     "kid",
+     "your",
+     "friend",
+     "doesnt",
+     "say",
+     "much"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:16 AM MT"
+  },
+  "D1.09": {
+   "id": "D1.09",
+   "piece": "rest.D1.m03",
+   "take": "rest.D1.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "He's shy.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m03.take1.wav",
+    "start": 2.54,
+    "end": 3.54
+   },
+   "sha256": "69d5f6d9077ca3a2",
+   "first": {
+    "model": "small.en",
+    "heard": "He's shy.",
+    "pass": true,
+    "want": [
+     "hes",
+     "shy"
+    ],
+    "got": [
+     "hes",
+     "shy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:16 AM MT"
+  },
+  "D1.10": {
+   "id": "D1.10",
+   "piece": "rest.D1.m03",
+   "take": "rest.D1.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I like him already.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m03.take1.wav",
+    "start": 3.65,
+    "end": 5.15
+   },
+   "sha256": "06bc04c5ee31a1f7",
+   "first": {
+    "model": "small.en",
+    "heard": "I like him already.",
+    "pass": true,
+    "want": [
+     "i",
+     "like",
+     "him",
+     "already"
+    ],
+    "got": [
+     "i",
+     "like",
+     "him",
+     "already"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:16 AM MT"
   }
  }
 }
