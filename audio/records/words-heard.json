@@ -15000,6 +15000,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:18 AM MT",
    "file": "out/work/sound/rest-cuts/A5.05.take1/A5.05.wav"
+  },
+  "5c6c6d366eb5c1fb050544f5c205a15472b4fd654fc4d8dcd8acc6d8d5410291:small.en": {
+   "text": "New Guy Calls",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.747
+    },
+    {
+     "w": "Guy",
+     "start": 0.32,
+     "end": 0.58,
+     "p": 0.473
+    },
+    {
+     "w": "Calls",
+     "start": 0.58,
+     "end": 0.96,
+     "p": 0.911
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:18 AM MT",
+   "file": "audio/voice/source/B1.07.take1.wav"
+  },
+  "da5286a30b7a568862c841e24add3cc292e44ef28f6a660bee6530d65dc77ee5:small.en": {
+   "text": "New Guy Calls",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.727
+    },
+    {
+     "w": "Guy",
+     "start": 0.22,
+     "end": 0.48,
+     "p": 0.422
+    },
+    {
+     "w": "Calls",
+     "start": 0.48,
+     "end": 0.86,
+     "p": 0.909
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:18 AM MT",
+   "file": "out/work/sound/rest-cuts/B1.07.take1/B1.07.wav"
   }
  },
  "rows": {
@@ -19212,6 +19264,48 @@
      "guy",
      "how",
      "many"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:18 AM MT"
+  },
+  "B1.07": {
+   "id": "B1.07",
+   "piece": "rest9",
+   "take": "B1.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "New guy calls.",
+   "cut": {
+    "file": "audio/voice/source/B1.07.take1.wav",
+    "start": 0.1,
+    "end": 1.3
+   },
+   "sha256": "da5286a30b7a5688",
+   "first": {
+    "model": "small.en",
+    "heard": "New Guy Calls",
+    "pass": true,
+    "want": [
+     "new",
+     "guy",
+     "calls"
+    ],
+    "got": [
+     "new",
+     "guy",
+     "calls"
     ],
     "missing": [],
     "twice": [],
