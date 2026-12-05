@@ -684,6 +684,13 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
   },
 };
 
+/** B1151 (3): Per-man flag for whether the laugh's downward head-shake carries into pitchLid (false = laugh mix owns the upper lid). */
+export const LAUGH_SHAKE_PITCH_LID_BY_MAN: Record<ManName, boolean> = {
+  Sal: true,
+  Vince: false,
+  Donnie: true,
+};
+
 const DEFAULT_LAUGH_HOLD: Mix = LAUGH_MIX_BY_MAN.Sal.hold;
 const DEFAULT_LAUGH_PULSE: Mix = LAUGH_MIX_BY_MAN.Sal.pulse;
 
