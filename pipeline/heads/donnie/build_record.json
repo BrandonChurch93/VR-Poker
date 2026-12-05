@@ -174,11 +174,11 @@
   "formsLaidOnShapes": {
    "cheekSquintLeft": [
     "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
-    "the laugh's pouch under the eye: a bag between the lower lid's edge and a soft crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a point every 3 to 4 mm, so nothing here is narrower than that"
+    "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)"
    ],
    "cheekSquintRight": [
     "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
-    "the laugh's pouch under the eye: a bag between the lower lid's edge and a soft crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a point every 3 to 4 mm, so nothing here is narrower than that"
+    "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)"
    ],
    "browDownLeft": [
     "the scowl's brow: its inner end goes down and a little in (the template takes the outer end down and in instead; F3 scowl)",
@@ -258,18 +258,18 @@
    ],
    "cheekSquintLeft": [
     {
-     "what": "the laugh's pouch under the eye: a bag between the lower lid's edge and a soft crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a point every 3 to 4 mm, so nothing here is narrower than that",
-     "skinPointsWithinOneWidthOfTheLine": 66,
-     "deepestAtAPointMm": 1.52,
-     "cheekFurthestForwardAtAPointMm": 4.22
+     "what": "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)",
+     "skinPointsWithinOneWidthOfTheLine": 52,
+     "deepestAtAPointMm": 2.24,
+     "cheekFurthestForwardAtAPointMm": 3.49
     }
    ],
    "cheekSquintRight": [
     {
-     "what": "the laugh's pouch under the eye: a bag between the lower lid's edge and a soft crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a point every 3 to 4 mm, so nothing here is narrower than that",
-     "skinPointsWithinOneWidthOfTheLine": 64,
-     "deepestAtAPointMm": 1.52,
-     "cheekFurthestForwardAtAPointMm": 4.22
+     "what": "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)",
+     "skinPointsWithinOneWidthOfTheLine": 52,
+     "deepestAtAPointMm": 2.24,
+     "cheekFurthestForwardAtAPointMm": 3.49
     }
    ]
   },
@@ -296,11 +296,8 @@
     "upperEdgeStandsOffTheBallMm": 6.71
    },
    "cheekSquintLeft": {
-    "lowerLidRisesUpToMm": 3.43,
+    "lowerLidRisesUpToMm": 2.31,
     "upperLidComesDownUpToMm": 1.14
-   },
-   "mouthSmileLeft": {
-    "lowerLidRisesUpToMm": 0.82
    },
    "eyeSquintLeft": {
     "lowerLidRisesUpToMm": 2.69,
@@ -308,121 +305,6 @@
    },
    "browDownLeft": {
     "upperLidComesDownUpToMm": 1.6
-   },
-   "endsClose Left": {
-    "lidPointsMoved": 572,
-    "shares": {
-     "cheekSquint": 0.6,
-     "mouthSmile": 0.55
-    },
-    "halfLengthOfTheLaughingEyeMm": 15.5,
-    "ownOpeningInTheMiddleMm": 10.25,
-    "blinkShareByColumn": [
-     [
-      20.9,
-      1.0
-     ],
-     [
-      22.9,
-      1.0
-     ],
-     [
-      24.9,
-      1.0
-     ],
-     [
-      26.9,
-      1.0
-     ],
-     [
-      28.9,
-      1.0
-     ],
-     [
-      30.9,
-      0.55
-     ],
-     [
-      32.9,
-      0.23
-     ],
-     [
-      34.9,
-      0.1
-     ],
-     [
-      36.9,
-      0.02
-     ],
-     [
-      38.9,
-      0.0
-     ],
-     [
-      40.9,
-      0.0
-     ],
-     [
-      42.9,
-      0.0
-     ],
-     [
-      44.9,
-      0.0
-     ],
-     [
-      46.9,
-      0.01
-     ],
-     [
-      48.9,
-      0.03
-     ],
-     [
-      50.9,
-      0.04
-     ],
-     [
-      52.9,
-      0.04
-     ],
-     [
-      54.9,
-      0.06
-     ],
-     [
-      56.9,
-      0.12
-     ],
-     [
-      58.9,
-      0.26
-     ],
-     [
-      60.9,
-      0.47
-     ],
-     [
-      62.9,
-      1.0
-     ],
-     [
-      64.9,
-      1.0
-     ],
-     [
-      66.9,
-      1.0
-     ],
-     [
-      68.9,
-      1.0
-     ],
-     [
-      70.9,
-      1.0
-     ]
-    ]
    },
    "eyeBlinkRight opening at rest": {
     "fromXMm": -62.5,
@@ -446,11 +328,8 @@
     "upperEdgeStandsOffTheBallMm": 7.47
    },
    "cheekSquintRight": {
-    "lowerLidRisesUpToMm": 3.42,
+    "lowerLidRisesUpToMm": 2.3,
     "upperLidComesDownUpToMm": 1.12
-   },
-   "mouthSmileRight": {
-    "lowerLidRisesUpToMm": 0.8
    },
    "eyeSquintRight": {
     "lowerLidRisesUpToMm": 2.76,
@@ -458,133 +337,6 @@
    },
    "browDownRight": {
     "upperLidComesDownUpToMm": 1.61
-   },
-   "endsClose Right": {
-    "lidPointsMoved": 572,
-    "shares": {
-     "cheekSquint": 0.6,
-     "mouthSmile": 0.55
-    },
-    "halfLengthOfTheLaughingEyeMm": 15.5,
-    "ownOpeningInTheMiddleMm": 10.21,
-    "blinkShareByColumn": [
-     [
-      -71.5,
-      1.0
-     ],
-     [
-      -69.5,
-      1.0
-     ],
-     [
-      -67.5,
-      1.0
-     ],
-     [
-      -65.5,
-      1.0
-     ],
-     [
-      -63.5,
-      1.0
-     ],
-     [
-      -61.5,
-      1.0
-     ],
-     [
-      -59.5,
-      0.39
-     ],
-     [
-      -57.5,
-      0.25
-     ],
-     [
-      -55.5,
-      0.13
-     ],
-     [
-      -53.5,
-      0.07
-     ],
-     [
-      -51.5,
-      0.05
-     ],
-     [
-      -49.5,
-      0.04
-     ],
-     [
-      -47.5,
-      0.02
-     ],
-     [
-      -45.5,
-      0.0
-     ],
-     [
-      -43.5,
-      0.0
-     ],
-     [
-      -41.5,
-      0.0
-     ],
-     [
-      -39.5,
-      0.0
-     ],
-     [
-      -37.5,
-      0.0
-     ],
-     [
-      -35.5,
-      0.01
-     ],
-     [
-      -33.5,
-      0.07
-     ],
-     [
-      -31.5,
-      0.3
-     ],
-     [
-      -29.5,
-      1.0
-     ],
-     [
-      -27.5,
-      1.0
-     ],
-     [
-      -25.5,
-      1.0
-     ],
-     [
-      -23.5,
-      1.0
-     ],
-     [
-      -21.5,
-      1.0
-     ]
-    ]
-   },
-   "lowerLidKeptOnTheBall Left": {
-    "broughtBackByUpToMm": {
-     "cheekSquint": 6.37,
-     "mouthSmile": 0.54
-    }
-   },
-   "lowerLidKeptOnTheBall Right": {
-    "broughtBackByUpToMm": {
-     "cheekSquint": 6.2,
-     "mouthSmile": 0.54
-    }
    }
   },
   "lipsMeetAtRest": {
@@ -1028,7 +780,7 @@
  },
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 9215524,
+  "bytes": 9208724,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -1244,19 +996,19 @@
   },
   "mouthSmileLeft": {
    "worstStretch": 9.341,
-   "worstSqueeze": 0.078,
-   "stretch99": 1.784,
-   "squeeze01": 0.538,
-   "stretchedShare": 0.0719,
-   "squeezedShare": 0.0567
+   "worstSqueeze": 0.07,
+   "stretch99": 1.755,
+   "squeeze01": 0.587,
+   "stretchedShare": 0.0614,
+   "squeezedShare": 0.0466
   },
   "mouthSmileRight": {
    "worstStretch": 9.906,
-   "worstSqueeze": 0.063,
-   "stretch99": 1.783,
-   "squeeze01": 0.538,
-   "stretchedShare": 0.0718,
-   "squeezedShare": 0.057
+   "worstSqueeze": 0.07,
+   "stretch99": 1.753,
+   "squeeze01": 0.589,
+   "stretchedShare": 0.0618,
+   "squeezedShare": 0.0463
   },
   "mouthFrownLeft": {
    "worstStretch": 8.224,
@@ -1435,20 +1187,20 @@
    "squeezedShare": 0.0741
   },
   "cheekSquintLeft": {
-   "worstStretch": 26.636,
-   "worstSqueeze": 0.044,
-   "stretch99": 1.568,
-   "squeeze01": 0.472,
-   "stretchedShare": 0.034,
-   "squeezedShare": 0.0462
+   "worstStretch": 50.364,
+   "worstSqueeze": 0.045,
+   "stretch99": 1.507,
+   "squeeze01": 0.525,
+   "stretchedShare": 0.028,
+   "squeezedShare": 0.0464
   },
   "cheekSquintRight": {
-   "worstStretch": 22.661,
-   "worstSqueeze": 0.044,
-   "stretch99": 1.589,
-   "squeeze01": 0.475,
-   "stretchedShare": 0.0345,
-   "squeezedShare": 0.0464
+   "worstStretch": 43.929,
+   "worstSqueeze": 0.036,
+   "stretch99": 1.528,
+   "squeeze01": 0.526,
+   "stretchedShare": 0.0279,
+   "squeezedShare": 0.047
   },
   "noseSneerLeft": {
    "worstStretch": 16.894,
@@ -1532,11 +1284,11 @@
   },
   "viseme_SS": {
    "worstStretch": 7.78,
-   "worstSqueeze": 0.049,
-   "stretch99": 1.541,
-   "squeeze01": 0.719,
-   "stretchedShare": 0.0512,
-   "squeezedShare": 0.0386
+   "worstSqueeze": 0.499,
+   "stretch99": 1.526,
+   "squeeze01": 0.721,
+   "stretchedShare": 0.0505,
+   "squeezedShare": 0.0374
   },
   "viseme_nn": {
    "worstStretch": 6.999,
@@ -1564,19 +1316,19 @@
   },
   "viseme_E": {
    "worstStretch": 17.095,
-   "worstSqueeze": 0.049,
-   "stretch99": 1.806,
-   "squeeze01": 0.693,
-   "stretchedShare": 0.0695,
-   "squeezedShare": 0.0433
+   "worstSqueeze": 0.528,
+   "stretch99": 1.802,
+   "squeeze01": 0.694,
+   "stretchedShare": 0.0685,
+   "squeezedShare": 0.0422
   },
   "viseme_I": {
    "worstStretch": 10.491,
-   "worstSqueeze": 0.273,
-   "stretch99": 1.657,
-   "squeeze01": 0.67,
-   "stretchedShare": 0.0832,
-   "squeezedShare": 0.0483
+   "worstSqueeze": 0.456,
+   "stretch99": 1.637,
+   "squeeze01": 0.676,
+   "stretchedShare": 0.0812,
+   "squeezedShare": 0.0447
   },
   "viseme_O": {
    "worstStretch": 18.397,
@@ -2205,7 +1957,7 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2664180,
+  "bytes": 2662012,
   "blenderPoints": {
    "head": 4507,
    "teeth_upper": 249,
