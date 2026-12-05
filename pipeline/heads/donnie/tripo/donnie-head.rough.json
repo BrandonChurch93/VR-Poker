@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3107984,
- "sha256": "387b161d50c9db7fd6d8ce6ee36ebcf387dd198d187712a49646ec18244b341f",
+ "bytes": 3068752,
+ "sha256": "7b0f7b3b34ac70f829c44698f78a41d2b092a862d3da385ab8ac3f473736b7c6",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -9,12 +9,12 @@
    "points": 4119,
    "welded": 4078,
    "triangles": 8081,
-   "seenFromOutside": 3615,
-   "lining": 463,
-   "onHisFace": 2272,
+   "seenFromOutside": 3505,
+   "lining": 573,
+   "onHisFace": 2203,
    "underHisHair": 599,
    "ringPoints": 44,
-   "pointsWithTheNewSeams": 4976
+   "pointsWithTheNewSeams": 4828
   },
   "marks": {
    "used": 65,
@@ -25,58 +25,58 @@
    {
     "alpha": 30,
     "reachMm": 25,
-    "withATarget": 2859,
-    "leftMmMiddle": 2.39,
-    "leftMm9in10": 10.88
+    "withATarget": 2793,
+    "leftMmMiddle": 2.493,
+    "leftMm9in10": 11.028
    },
    {
     "alpha": 10,
     "reachMm": 20,
-    "withATarget": 2839,
-    "leftMmMiddle": 1.851,
-    "leftMm9in10": 6.783
+    "withATarget": 2771,
+    "leftMmMiddle": 1.912,
+    "leftMm9in10": 6.816
    },
    {
     "alpha": 4,
     "reachMm": 15,
-    "withATarget": 2813,
-    "leftMmMiddle": 1.338,
-    "leftMm9in10": 4.29
+    "withATarget": 2746,
+    "leftMmMiddle": 1.393,
+    "leftMm9in10": 4.306
    },
    {
     "alpha": 1.5,
     "reachMm": 12,
-    "withATarget": 2818,
-    "leftMmMiddle": 0.944,
-    "leftMm9in10": 2.785
+    "withATarget": 2749,
+    "leftMmMiddle": 0.965,
+    "leftMm9in10": 2.816
    },
    {
     "alpha": 0.6,
     "reachMm": 10,
-    "withATarget": 2831,
-    "leftMmMiddle": 0.571,
-    "leftMm9in10": 1.783
+    "withATarget": 2762,
+    "leftMmMiddle": 0.577,
+    "leftMm9in10": 1.81
    },
    {
     "alpha": 0.25,
     "reachMm": 8,
-    "withATarget": 2841,
-    "leftMmMiddle": 0.312,
-    "leftMm9in10": 0.967
+    "withATarget": 2778,
+    "leftMmMiddle": 0.311,
+    "leftMm9in10": 0.97
    },
    {
     "alpha": 0.1,
     "reachMm": 8,
-    "withATarget": 2862,
-    "leftMmMiddle": 0.123,
-    "leftMm9in10": 0.406
+    "withATarget": 2793,
+    "leftMmMiddle": 0.122,
+    "leftMm9in10": 0.405
    },
    {
     "alpha": 0.05,
     "reachMm": 8,
-    "withATarget": 2871,
+    "withATarget": 2805,
     "leftMmMiddle": 0.034,
-    "leftMm9in10": 0.132
+    "leftMm9in10": 0.126
    }
   ],
   "mouthParts": {
@@ -127,6 +127,10 @@
     -80
    ],
    "lidClearMm": 0.35,
+   "lidsOwnLayMm": [
+    32.0,
+    48.0
+   ],
    "lidEndWithinMm": [
     22.0,
     34.0
@@ -185,10 +189,10 @@
   "shapes": {
    "floorMm": 0.05,
    "pointsWhollyUnderHisHairWithNoMove": 214,
-   "movesKept": 91204
+   "movesKept": 91076
   },
   "lids": {
-   "rimPoints": 135,
+   "rimPoints": 57,
    "hisRimPoints": 454,
    "hisEyeTrianglesShareEveryRimPointWithHisSkin": true,
    "pushedOffTheBalls": [
@@ -209,8 +213,8 @@
       "middle": 1.047,
       "most": 3.102
      },
-     "pointsPushedOut": 55,
-     "mostMm": 3.481
+     "pointsPushedOut": 32,
+     "mostMm": 3.442
     },
     {
      "eye": "eyeball_R",
@@ -229,7 +233,7 @@
       "middle": 0.802,
       "most": 2.483
      },
-     "pointsPushedOut": 57,
+     "pointsPushedOut": 28,
      "mostMm": 2.515
     }
    ],
@@ -243,9 +247,9 @@
       -13.09
      ],
      "pointsWithAShare": 261,
-     "pointsWhollyAtTheOldEnd": 154,
-     "pointsPushedOffTheBallAtTheEnd": 16,
-     "mostMm": 4.027
+     "pointsWhollyAtTheOldEnd": 155,
+     "pointsPushedOffTheBallAtTheEnd": 5,
+     "mostMm": 1.897
     },
     {
      "shape": "eyeBlinkRight",
@@ -257,24 +261,30 @@
      ],
      "pointsWithAShare": 256,
      "pointsWhollyAtTheOldEnd": 168,
-     "pointsPushedOffTheBallAtTheEnd": 19,
-     "mostMm": 3.602
+     "pointsPushedOffTheBallAtTheEnd": 5,
+     "mostMm": 1.073
     }
    ],
-   "liningByItsBall": 0
+   "liningByItsBall": 110,
+   "laidTwice": {
+    "pointsWhollyByTheSecondReading": 717,
+    "pointsBetween": 239,
+    "pointsAsTheFirstReadingLaidThem": 3122,
+    "mostApartBetweenTheTwoLayingsMm": 10.36
+   }
   },
   "linings": {
-   "trianglesWithAPointNotSeenAtRest": 1339,
-   "theirPointsOutsideTheUnwrapping": 556,
-   "pointsMadeForThem": 918,
-   "ofThemDoubles": 302,
+   "trianglesWithAPointNotSeenAtRest": 1422,
+   "theirPointsOutsideTheUnwrapping": 621,
+   "pointsMadeForThem": 854,
+   "ofThemDoubles": 201,
    "sourcesInFromTheRimMm": 1.5,
    "pointsWithNoSourceAlongTheEdges": 0,
-   "trianglesWithACornerOffTheirPiece": 414,
+   "trianglesWithACornerOffTheirPiece": 299,
    "trianglesWhoseSeenCornersShareNoPiece": 0,
    "fillTexel": null,
-   "outerPointsWithTheSeams": 4058,
-   "trianglesThatOwnTexels": 6742
+   "outerPointsWithTheSeams": 3974,
+   "trianglesThatOwnTexels": 6659
   },
   "noseLinings": {
    "liningPointsOfTheNose": 123,
@@ -283,13 +293,13 @@
    "behindMm": 2.5
   },
   "unwrapping": {
-   "pieces": 143,
-   "filledShare": 0.675,
+   "pieces": 127,
+   "filledShare": 0.672,
    "mainPiece": {
-    "wideOverTallBefore": 2.069,
+    "wideOverTallBefore": 2.07,
     "tallStretchedBy": 1.242,
-    "points": 3375,
-    "triangles": 6273
+    "points": 3341,
+    "triangles": 6208
    },
    "longPiecesMadeSmaller": 1,
    "given": [
@@ -369,9 +379,9 @@
    ],
    "headKeeps": 57
   },
-  "fileBytesBeforeThePictures": 1828296,
+  "fileBytesBeforeThePictures": 1793228,
   "file": {
-   "points": 7442,
+   "points": 7294,
    "triangles": 12694,
    "draws": 4
   }
@@ -390,7 +400,7 @@
      2048,
      2048
     ],
-    "bytes": 2086059,
+    "bytes": 2082347,
     "format": "PNG",
     "wasBytes": 73,
     "onTheCardMB": 22.37,
@@ -398,40 +408,40 @@
    },
    "fileBytes": {
     "was": null,
-    "is": 4809076
+    "is": 4765344
    },
    "normalScaleOfTheMaterial": {
     "rough": 1.0,
     "film": 1.0
    },
    "unwrapping": "TEXCOORD_0",
-   "trianglesOfSkin": 6742,
+   "trianglesOfSkin": 6659,
    "trianglesLeftOutAsSweptAcrossTheSeam": 3,
-   "trianglesTheWrongWayRound": 98,
-   "texelsOfSkin": 2152617,
-   "texelsBaked": 1549773,
+   "trianglesTheWrongWayRound": 91,
+   "texelsOfSkin": 2150898,
+   "texelsBaked": 1549397,
    "texelsTwoSkinsOver3MmApartShare": {
-    "texels": 7459,
+    "texels": 7456,
     "baked": "for the outer skin"
    },
    "texelsLeftFlat": {
-    "noFilmSkinWithin6Mm": 602844,
+    "noFilmSkinWithin6Mm": 601501,
     "frameWithoutArea": 0,
-    "over84DegreesOffTheRoughNormal": 2133
+    "over84DegreesOffTheRoughNormal": 2062
    },
    "found": {
-    "rayOutward": 999082,
-    "rayInward": 437792,
-    "nearestPlace": 112899
+    "rayOutward": 999266,
+    "rayInward": 437304,
+    "nearestPlace": 112827
    },
    "turnFromRoughsOwnNormalDeg": {
-    "median": 5.55,
-    "p90": 33.57,
-    "p99": 64.24
+    "median": 5.56,
+    "p90": 33.59,
+    "p99": 64.43
    },
    "errorAfter8BitsDeg": {
     "median": 0.16,
-    "p99": 0.6
+    "p99": 0.602
    },
    "filmDetailPictureRead": true,
    "settings": {
@@ -458,81 +468,81 @@
     ],
     "colourFillFirst": true,
     "nearestAlong": 0.7,
-    "ownFirst": 6742
+    "ownFirst": 6659
    },
    "colourPicture": {
     "isPx": [
      2048,
      2048
     ],
-    "bytesAsPng": 894770,
-    "texelsDrawn": 1549773,
+    "bytesAsPng": 889819,
+    "texelsDrawn": 1549397,
     "meanOfTheDrawn": [
      0.7301,
      0.4715,
-     0.4536
+     0.4535
     ]
    }
   }
  },
  "skinBeside": {
   "tool": "skin_beside.py",
-  "firstTriangles": 6742,
-  "laterTriangles": 1339,
+  "firstTriangles": 6659,
+  "laterTriangles": 1422,
   "reachTexels": 8,
   "pictures": [
    {
     "picture": "colour",
     "px": 2048,
-    "texelsTheFirstCoverOneIn": 2148557,
-    "texelsTheLaterCover": 17429,
-    "texelsGivenTheSkinBeside": 27028,
-    "ofThemChanged": 15177,
+    "texelsTheFirstCoverOneIn": 2147112,
+    "texelsTheLaterCover": 16445,
+    "texelsGivenTheSkinBeside": 21736,
+    "ofThemChanged": 13670,
     "theirMeanWas255": [
-     201.3,
-     127.2,
-     124.0
+     203.4,
+     128.7,
+     125.0
     ],
     "theirMeanIs255": [
-     202.0,
-     127.3,
-     123.9
+     204.1,
+     128.4,
+     125.0
     ],
-    "furthestFromItsSourceTexels": 37.7,
-    "over8TexelsFromItsSource": 9562,
-    "pictureWasBytes": 894770,
-    "pictureBytes": 850115
+    "furthestFromItsSourceTexels": 28.3,
+    "over8TexelsFromItsSource": 7127,
+    "pictureWasBytes": 889819,
+    "pictureBytes": 846047
    },
    {
     "picture": "normal",
     "px": 2048,
-    "texelsTheFirstCoverOneIn": 2148557,
-    "texelsTheLaterCover": 17429,
-    "texelsGivenTheSkinBeside": 27028,
-    "ofThemChanged": 16800,
+    "texelsTheFirstCoverOneIn": 2147112,
+    "texelsTheLaterCover": 16445,
+    "texelsGivenTheSkinBeside": 21736,
+    "ofThemChanged": 15017,
     "theirMeanWas255": [
-     128.1,
-     130.0,
-     238.9
+     122.2,
+     126.6,
+     244.6
     ],
     "theirMeanIs255": [
-     123.5,
-     126.0,
-     226.6
+     121.5,
+     137.9,
+     226.7
     ],
-    "furthestFromItsSourceTexels": 37.7,
-    "over8TexelsFromItsSource": 9562,
-    "pictureWasBytes": 2086059,
-    "pictureBytes": 1881967
+    "furthestFromItsSourceTexels": 28.3,
+    "over8TexelsFromItsSource": 7127,
+    "pictureWasBytes": 2082347,
+    "pictureBytes": 1879272
    }
   ],
   "file": "donnie-head.rough.sb.glb",
-  "bytes": 4560328
+  "bytes": 4518496
  },
  "pictures": {
   "tool": "pictures.py",
   "file": "rough.final.glb",
-  "bytes": 2794928,
+  "bytes": 2754516,
   "pictures": [
    {
     "material": "donnie_clay_face",
@@ -546,8 +556,8 @@
      1024
     ],
     "format": "png",
-    "wasBytes": 850115,
-    "bytes": 351980
+    "wasBytes": 846047,
+    "bytes": 348908
    },
    {
     "material": "donnie_clay_face",
@@ -561,69 +571,69 @@
      1024
     ],
     "format": "png",
-    "wasBytes": 1881967,
-    "bytes": 614705
+    "wasBytes": 1879272,
+    "bytes": 612430
    }
   ]
  },
  "skinBesideAtTheSmallerSize": {
   "tool": "skin_beside.py",
-  "firstTriangles": 6742,
-  "laterTriangles": 1339,
+  "firstTriangles": 6659,
+  "laterTriangles": 1422,
   "reachTexels": 4,
   "pictures": [
    {
     "picture": "colour",
     "px": 1024,
-    "texelsTheFirstCoverOneIn": 535153,
-    "texelsTheLaterCover": 5091,
-    "texelsGivenTheSkinBeside": 7428,
-    "ofThemChanged": 4769,
+    "texelsTheFirstCoverOneIn": 534808,
+    "texelsTheLaterCover": 4721,
+    "texelsGivenTheSkinBeside": 6023,
+    "ofThemChanged": 4214,
     "theirMeanWas255": [
-     202.5,
-     127.5,
-     124.0
+     204.3,
+     128.2,
+     124.8
     ],
     "theirMeanIs255": [
-     203.6,
-     127.2,
-     122.9
+     205.8,
+     128.3,
+     124.3
     ],
-    "furthestFromItsSourceTexels": 74.5,
-    "over8TexelsFromItsSource": 2729,
-    "pictureWasBytes": 351980,
-    "pictureBytes": 349516
+    "furthestFromItsSourceTexels": 38.6,
+    "over8TexelsFromItsSource": 1575,
+    "pictureWasBytes": 348908,
+    "pictureBytes": 346493
    },
    {
     "picture": "normal",
     "px": 1024,
-    "texelsTheFirstCoverOneIn": 535153,
-    "texelsTheLaterCover": 5091,
-    "texelsGivenTheSkinBeside": 7428,
-    "ofThemChanged": 4851,
+    "texelsTheFirstCoverOneIn": 534808,
+    "texelsTheLaterCover": 4721,
+    "texelsGivenTheSkinBeside": 6023,
+    "ofThemChanged": 4408,
     "theirMeanWas255": [
-     124.0,
-     125.5,
-     230.3
+     122.4,
+     136.4,
+     230.1
     ],
     "theirMeanIs255": [
-     125.4,
-     125.1,
-     240.2
+     127.9,
+     126.9,
+     231.5
     ],
-    "furthestFromItsSourceTexels": 74.5,
-    "over8TexelsFromItsSource": 2729,
-    "pictureWasBytes": 614705,
-    "pictureBytes": 609763
+    "furthestFromItsSourceTexels": 38.6,
+    "over8TexelsFromItsSource": 1575,
+    "pictureWasBytes": 612430,
+    "pictureBytes": 608655
    }
   ],
   "file": "rough.final.glb",
-  "bytes": 2787520
+  "bytes": 2748328
  },
  "hairLaidIn": {
   "tool": "hair_in.py",
   "file": "rough.final.glb",
-  "bytes": 3096196,
+  "bytes": 3056888,
   "squareSide": 0.385224,
   "squareCorner": [
    0.001724,
@@ -641,7 +651,7 @@
     "squareHerePx": 394,
     "texelsLaidIn": 119429,
     "ofThemUnderHairTriangles": 114415,
-    "bytes": 424512
+    "bytes": 421701
    },
    {
     "picture": "normal",
@@ -654,14 +664,14 @@
     "squareHerePx": 394,
     "texelsLaidIn": 119429,
     "ofThemUnderHairTriangles": 114415,
-    "bytes": 843438
+    "bytes": 842007
    }
   ]
  },
  "hairNormalPastedIn": {
   "tool": "paste_in.py",
   "file": "rough.final.glb",
-  "bytes": 3107984,
+  "bytes": 3068752,
   "material": "donnie_clay_face",
   "picture": "normal",
   "px": [
@@ -678,7 +688,7 @@
    393,
    994
   ],
-  "pictureWasBytes": 843438,
-  "pictureBytes": 855227
+  "pictureWasBytes": 842007,
+  "pictureBytes": 853871
  }
 }

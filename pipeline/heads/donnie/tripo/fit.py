@@ -20,7 +20,7 @@ ap.add_argument('--report', default=''); ap.add_argument('--hair-triangles', typ
 a = ap.parse_args()
 S = dict(pxPerMm=2.0, eyeRow=440.0, midCol=420.0, marksFrom=33, sinkMm=5.0, sinkSlope=0.8, neckFreeUnderMm=-196.0,
          alphas=[30, 10, 4, 1.5, 0.6, 0.25, 0.1, 0.05], reachMm=[25, 20, 15, 12, 10, 8, 8, 8], hairDropUnderMm=-162.4,
-         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, lidEndWithinMm=[float(v) for v in os.environ.get('LID_WITHIN', '22,34').split(',')], lidEndFromMm=[float(v) for v in os.environ.get('LID_FROM', '0.5,2.0').split(',')], liningOnBallMm=1.5, liningFacesInUnder=-0.2, rimInMm=1.5, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), noseLiningBoxMm=[42, 30, 14], liningTexel=0.992, noseLiningBackMm=25.0, noseLiningBehindMm=2.5, atlasPx=dict(film=2048, rough=1024),
+         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, lidsOwnLayMm=[32.0, 48.0], lidEndWithinMm=[float(v) for v in os.environ.get('LID_WITHIN', '22,34').split(',')], lidEndFromMm=[float(v) for v in os.environ.get('LID_FROM', '0.5,2.0').split(',')], liningOnBallMm=1.5, liningFacesInUnder=-0.2, rimInMm=1.5, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), noseLiningBoxMm=[42, 30, 14], liningTexel=0.992, noseLiningBackMm=25.0, noseLiningBehindMm=2.5, atlasPx=dict(film=2048, rough=1024),
          pictureShare=dict(behindDeg=105.0, behind=0.12, lowUnderMm=-150.0, low=0.35, underHair=0.08, lining=0.25, hairRough=0.5, hairMost=0.4, mainTall=dict(film=0.95, rough=0.6)),
          fileFrame=dict(mmAUnit=529.262, origin=[-0.0012, 0.51888, 0.2155], rollDeg=-0.089, yawDeg=-0.041, irisFrontMm=6.0))
 if a.settings: S.update(json.load(open(a.settings)))
@@ -68,7 +68,8 @@ for d in dirs:
     iu, iv = pix(X0); seen |= ((X0 @ d) >= zb[iu, iv] - 2.5) & ((N0 @ d) > 0.25)
 # a point that lies on an old eyeball and faces into it is the socket's lining, however near the ball's face a ray finds it
 lining_by_ball = 0
-if os.environ.get('LINING_BY_BALL', '0') == '1':
+seen_by_rays = seen.copy()                                       # the warp below keeps this first reading, so nothing far from the eyes moves with the second
+if os.environ.get('LINING_BY_BALL', '1') == '1':
     for nm in ('eyeball_L', 'eyeball_R'):
         Pb = old[nm]['P'] * mm + np.array(node_of[nm].get('translation', [0, 0, 0])) * mm; cb = (Pb.max(0) + Pb.min(0)) / 2; rb = float(np.median(np.linalg.norm(Pb - cb, axis=1)))
         vb = X0 - cb; db = np.linalg.norm(vb, axis=1); lb = seen & (db < rb + S['liningOnBallMm']) & ((N0 * vb).sum(1) / np.maximum(db, 1e-9) < S['liningFacesInUnder'])
@@ -95,7 +96,7 @@ def marks(path):
     Lm = np.load(path)[S['marksFrom']:]
     return np.stack([(Lm[:, 0] - S['midCol']) / S['pxPerMm'], (S['eyeRow'] - Lm[:, 1]) / S['pxPerMm']], 1)
 mo, mn = marks(getattr(a, 'marks_old')), marks(getattr(a, 'marks_new'))
-skin_front = dense(X0[:, :], Tw[ext[Tw].all(1)], 12)
+skin_front = dense(X0[:, :], Tw[seen_by_rays[Tw].all(1)], 12)
 zo = front_z(mo, skin_front); zn = front_z(mn, P[(Nh[:, 2] > 0.1) & tgt_ok])
 good = ~np.isnan(zo) & ~np.isnan(zn) & (zo > -60) & (zn > -60)          # a mark over the eyeball finds no skin in front: left out
 Mo = np.c_[mo, zo][good]; Mn = np.c_[mn, zn][good]
@@ -116,7 +117,8 @@ his_rim = P[f5][is5 & not5]; eye_patch = P[f5][is5]
 col5 = np.load(a.src + '/src_col.npy')[f5][is5]
 ee = np.r_[Tw[:, [0, 1]], Tw[:, [1, 2]], Tw[:, [2, 0]]]
 by_lining = np.zeros(n, bool); by_lining[ee[~ext[ee[:, 1]], 0]] = True; by_lining[ee[~ext[ee[:, 0]], 1]] = True
-rim_i = []; rim_t = []; eye_c = {}
+by_lining_w = np.zeros(n, bool); by_lining_w[ee[~seen_by_rays[ee[:, 1]], 0]] = True; by_lining_w[ee[~seen_by_rays[ee[:, 0]], 1]] = True
+rim_i = []; rim_t = []; rim_iw = []; rim_tw = []; eye_c = {}
 def arcs(Q):
     """corners (least and most x), and for a point its share of the way between them and whether it is on the upper arc"""
     a_, b_ = Q[np.argmin(Q[:, 0])], Q[np.argmax(Q[:, 0])]
@@ -124,15 +126,18 @@ def arcs(Q):
     return t, up
 for nm, sgn in (('eyeball_L', 1.0), ('eyeball_R', -1.0)):
     c_old = np.array(node_of[nm].get('translation', [0, 0, 0])) * mm
-    ri = np.nonzero(ext & by_lining & (np.linalg.norm(X0[:, :2] - c_old[:2], axis=1) < 24) & (X0[:, 2] > -40))[0]
-    B_ = his_rim[his_rim[:, 0] * sgn > 0]; tB, upB = arcs(B_); tR, upR = arcs(X0[ri])
-    tgt = np.zeros((len(ri), 3))
-    for up in (True, False):
-        o_ = np.argsort(tB[upB == up]); tb = tB[upB == up][o_]; Bb = B_[upB == up][o_]
-        grid = np.linspace(0, 1, 41); sm = np.stack([np.interp(grid, tb, np.convolve(np.r_[[Bb[0, k]] * 4, Bb[:, k], [Bb[-1, k]] * 4], np.ones(9) / 9, 'valid')) for k in range(3)], 1)
-        m_ = upR == up
-        tgt[m_] = np.stack([np.interp(np.clip(tR[m_], 0, 1), grid, sm[:, k]) for k in range(3)], 1)
-    rim_i.append(ri); rim_t.append(tgt)
+    B_ = his_rim[his_rim[:, 0] * sgn > 0]; tB, upB = arcs(B_)
+    def rim_of(seen_, by_):
+        ri = np.nonzero(seen_ & by_ & (np.linalg.norm(X0[:, :2] - c_old[:2], axis=1) < 24) & (X0[:, 2] > -40))[0]; tR, upR = arcs(X0[ri])
+        tgt = np.zeros((len(ri), 3))
+        for up in (True, False):
+            o_ = np.argsort(tB[upB == up]); tb = tB[upB == up][o_]; Bb = B_[upB == up][o_]
+            grid = np.linspace(0, 1, 41); sm = np.stack([np.interp(grid, tb, np.convolve(np.r_[[Bb[0, k]] * 4, Bb[:, k], [Bb[-1, k]] * 4], np.ones(9) / 9, 'valid')) for k in range(3)], 1)
+            m_ = upR == up
+            tgt[m_] = np.stack([np.interp(np.clip(tR[m_], 0, 1), grid, sm[:, k]) for k in range(3)], 1)
+        return ri, tgt
+    ri, tgt = rim_of(ext, by_lining); rim_i.append(ri); rim_t.append(tgt)
+    ri, tgt = rim_of(seen_by_rays, by_lining_w); rim_iw.append(ri); rim_tw.append(tgt)
     # the ball's new middle: the ball (its own radius, its bulge left out) laid under his painted eye by least squares
     ep = eye_patch[eye_patch[:, 0] * sgn > 0]; r_ball = float(np.percentile(np.linalg.norm((old[nm]['P'] * mm)[:, :2], axis=1), 100))
     from scipy.optimize import least_squares
@@ -141,41 +146,58 @@ for nm, sgn in (('eyeball_L', 1.0), ('eyeball_R', -1.0)):
     solz = least_squares(lambda z: np.linalg.norm(ep - np.array([dk[0], dk[1], z[0]]), axis=1) - r_ball, [ep[:, 2].max() - r_ball])
     class sol: x = np.array([dk[0], dk[1], solz.x[0]]); fun = solz.fun
     eye_c[nm] = dict(c=sol.x, r=r_ball, was=c_old, offHisEyeMmMiddle=float(np.median(np.abs(sol.fun))), offHisEyeMmMost=float(np.abs(sol.fun).max()))
-rim_i = np.concatenate(rim_i); rim_t = np.concatenate(rim_t)
+rim_i = np.concatenate(rim_i); rim_t = np.concatenate(rim_t); rim_iw = np.concatenate(rim_iw); rim_tw = np.concatenate(rim_tw)
 # into the warp go only rim points a few mm apart (two marks nearly on one place with different goals throw the warp far)
 pick_ = []
-for i_ in range(len(rim_i)):
-    if all(np.linalg.norm(X0[rim_i[i_]] - X0[rim_i[q]]) > S['rimMarkApartMm'] for q in pick_): pick_.append(i_)
-Co = np.r_[Co, X0[rim_i[pick_]]]; Cn = np.r_[Cn, rim_t[pick_]]
+for i_ in range(len(rim_iw)):
+    if all(np.linalg.norm(X0[rim_iw[i_]] - X0[rim_iw[q]]) > S['rimMarkApartMm'] for q in pick_): pick_.append(i_)
+Co = np.r_[Co, X0[rim_iw[pick_]]]; Cn = np.r_[Cn, rim_tw[pick_]]
 warp = tps(Co, Cn)
 X = warp(X0)
 
 # ---- onto his surface, a few rounds, the move smoothed over the net less each round
-hist = []
-for alpha, reach in zip(S['alphas'], S['reachMm']):
-    Nx = normals(X, Tw)
-    dist, idx = tree.query(X, k=8)
-    agree = (Nt[idx] * Nx[:, None]).sum(2) > 0.3
-    okk = agree & (dist < reach)
-    pick = np.argmax(okk, axis=1); has = okk.any(1) & ext
-    j = idx[np.arange(n), pick]
-    tg = Pt[j] - Nt[j] * sinkt[j][:, None]
-    free = X0[:, 1] < S['neckFreeUnderMm']                       # the neck under his cut runs on down to the old ring
-    has &= ~free
-    Wd = np.where(has, 1.0, 0.0); D = np.where(has[:, None], tg - X, 0.0)
-    Wd[ring] = 10.0; D[ring] = X0[ring] - X[ring]
-    Wd[rim_i] = 10.0; D[rim_i] = rim_t - X[rim_i]
-    lu = splu((diags(Wd) + alpha * L).tocsc())
-    Ds = np.stack([lu.solve(Wd * D[:, k]) for k in range(3)], 1)
-    X = X + Ds
-    hist.append(dict(alpha=alpha, reachMm=reach, withATarget=int(has.sum()), leftMmMiddle=round(float(np.median(np.linalg.norm(tg[has] - X[has], axis=1))), 3),
-                     leftMm9in10=round(float(np.quantile(np.linalg.norm(tg[has] - X[has], axis=1), 0.9)), 3)))
+Xw = X.copy()
+def lay(seen_, rim_i_, rim_t_):
+    X = Xw.copy(); hist = []
+    for alpha, reach in zip(S['alphas'], S['reachMm']):
+        Nx = normals(X, Tw)
+        dist, idx = tree.query(X, k=8)
+        agree = (Nt[idx] * Nx[:, None]).sum(2) > 0.3
+        okk = agree & (dist < reach)
+        pick = np.argmax(okk, axis=1); has = okk.any(1) & seen_
+        j = idx[np.arange(n), pick]
+        tg = Pt[j] - Nt[j] * sinkt[j][:, None]
+        free = X0[:, 1] < S['neckFreeUnderMm']                       # the neck under his cut runs on down to the old ring
+        has &= ~free
+        Wd = np.where(has, 1.0, 0.0); D = np.where(has[:, None], tg - X, 0.0)
+        Wd[ring] = 10.0; D[ring] = X0[ring] - X[ring]
+        Wd[rim_i_] = 10.0; D[rim_i_] = rim_t_ - X[rim_i_]
+        lu = splu((diags(Wd) + alpha * L).tocsc())
+        Ds = np.stack([lu.solve(Wd * D[:, k]) for k in range(3)], 1)
+        X = X + Ds
+        hist.append(dict(alpha=alpha, reachMm=reach, withATarget=int(has.sum()), leftMmMiddle=round(float(np.median(np.linalg.norm(tg[has] - X[has], axis=1))), 3),
+                         leftMm9in10=round(float(np.quantile(np.linalg.norm(tg[has] - X[has], axis=1), 0.9)), 3)))
+    return X, hist, has, j
+# the second reading of the lining changes where the lids' edges are laid; so that nothing far from the eyes moves with it, the points are laid twice,
+# once by each reading, and the second is taken only round the eyes (all within lidsOwnLayMm[0] of a ball's middle, none beyond [1])
+X, hist, has, j = lay(ext, rim_i, rim_t)
+if lining_by_ball:
+    Xa, _, hasa, ja = lay(seen_by_rays, rim_iw, rim_tw)
+    wq = np.zeros(n)
+    for nm in ('eyeball_L', 'eyeball_R'):
+        wq = np.maximum(wq, np.clip((S['lidsOwnLayMm'][1] - np.linalg.norm(Xa - eye_c[nm]['c'], axis=1)) / (S['lidsOwnLayMm'][1] - S['lidsOwnLayMm'][0]), 0, 1))
+    wq = wq * wq * (3 - 2 * wq); X = wq[:, None] * X + (1 - wq[:, None]) * Xa; has = np.where(wq > 0, has, hasa); j = np.where(wq > 0, j, ja)
+    laid_twice = dict(pointsWhollyByTheSecondReading=int((wq >= 1).sum()), pointsBetween=int(((wq > 0) & (wq < 1)).sum()), pointsAsTheFirstReadingLaidThem=int((wq == 0).sum()), mostApartBetweenTheTwoLayingsMm=round(float(np.linalg.norm(X - Xa, axis=1).max()), 3))
+else: laid_twice = None
 # no skin inside an eyeball: a point nearer a ball's middle than the ball's own radius and a clearance goes out along the radius
 push = []
 for nm in ('eyeball_L', 'eyeball_R'):
     c_ = eye_c[nm]['c']; r_ball = eye_c[nm]['r'] + S['lidClearMm']
     v_ = X - c_; dd = np.linalg.norm(v_, axis=1); m_ = (dd < r_ball) & ext
     X[m_] = c_ + v_[m_] / np.maximum(dd[m_], 1e-9)[:, None] * r_ball
+    if lining_by_ball:                                           # and the first reading's laying likewise, for the turn and stretch read off it below
+        va_ = Xa - c_; da_ = np.linalg.norm(va_, axis=1); ma_ = (da_ < r_ball) & seen_by_rays
+        Xa[ma_] = c_ + va_[ma_] / np.maximum(da_[ma_], 1e-9)[:, None] * r_ball
     push.append(dict(eye=nm, ballRadiusMm=round(eye_c[nm]['r'], 3), middleWasMm=[round(float(v), 2) for v in eye_c[nm]['was']], middleIsMm=[round(float(v), 2) for v in c_],
                      ballOffHisPaintedEyeMm=dict(middle=round(eye_c[nm]['offHisEyeMmMiddle'], 3), most=round(eye_c[nm]['offHisEyeMmMost'], 3)),
                      pointsPushedOut=int(m_.sum()), mostMm=round(float((r_ball - dd[m_]).max()) if m_.any() else 0.0, 3)))
@@ -210,15 +232,21 @@ on_face = has & ~under_hair
 # ---- the shapes: each point's offsets go through the turn and stretch its neighbourhood took
 A2 = (A @ A + A).tocoo()
 i_, j_ = A2.row, A2.col; keep = i_ != j_; i_, j_ = i_[keep], j_[keep]
-eo = X0[j_] - X0[i_]; en = X[j_] - X[i_]
-Mm = np.zeros((n, 3, 3)); Cm = np.zeros((n, 3, 3))
-np.add.at(Mm, i_, en[:, :, None] * eo[:, None, :]); np.add.at(Cm, i_, eo[:, :, None] * eo[:, None, :])
-N1 = normals(X, Tw); sc = np.sqrt(np.einsum('nii->n', Mm @ np.transpose(Mm, (0, 2, 1))) / np.maximum(np.einsum('nii->n', Cm @ np.transpose(Cm, (0, 2, 1))), 1e-12)) ** 0.5
-lam = 0.3 * np.einsum('nii->n', Cm) / 3
-Mm += (lam * sc)[:, None, None] * (N1[:, :, None] * N0[:, None, :]); Cm += lam[:, None, None] * (N0[:, :, None] * N0[:, None, :])
-Af = Mm @ np.linalg.inv(Cm)
-for _ in range(2):                                              # a little smoothing over the net
-    Af = 0.5 * Af + 0.5 * (A @ Af.reshape(n, 9)).reshape(n, 3, 3) / deg[:, None, None]
+def turn_and_stretch(Xq):
+    eo = X0[j_] - X0[i_]; en = Xq[j_] - Xq[i_]
+    Mm = np.zeros((n, 3, 3)); Cm = np.zeros((n, 3, 3))
+    np.add.at(Mm, i_, en[:, :, None] * eo[:, None, :]); np.add.at(Cm, i_, eo[:, :, None] * eo[:, None, :])
+    N1 = normals(Xq, Tw); sc = np.sqrt(np.einsum('nii->n', Mm @ np.transpose(Mm, (0, 2, 1))) / np.maximum(np.einsum('nii->n', Cm @ np.transpose(Cm, (0, 2, 1))), 1e-12)) ** 0.5
+    lam = 0.3 * np.einsum('nii->n', Cm) / 3
+    Mm += (lam * sc)[:, None, None] * (N1[:, :, None] * N0[:, None, :]); Cm += lam[:, None, None] * (N0[:, :, None] * N0[:, None, :])
+    Af_ = Mm @ np.linalg.inv(Cm)
+    for _ in range(2):                                              # a little smoothing over the net
+        Af_ = 0.5 * Af_ + 0.5 * (A @ Af_.reshape(n, 9)).reshape(n, 3, 3) / deg[:, None, None]
+    return Af_
+Af = turn_and_stretch(X)
+N1 = normals(X, Tw)
+if lining_by_ball:                                              # the turn and stretch too is the first reading's wherever the laying is (the smoothing would else carry the second reading four rings out)
+    Xa = np.where((wq > 0)[:, None], Xa, X); Af = wq[:, None, None] * Af + (1 - wq)[:, None, None] * turn_and_stretch(Xa)
 Sn = np.einsum('nij,knj->kni', Af, Sw)
 # the blink: the lining squashed behind each lid spoils the turn and stretch read off the net there, and the points the old lid kept folded under the
 # brow have no place of their own on his surface, so a blink carried as a move leaves the ball seen and the lid crumpled. Round each eye the blink
@@ -255,7 +283,7 @@ info = dict(tool='fit.py', tier=tier, skin=dict(points=int(len(P0)), welded=int(
             onHisFace=int(on_face.sum()), underHisHair=int(under_hair.sum()), ringPoints=int(len(ring))),
             marks=dict(used=int(good.sum()), movedMmMiddle=round(float(np.median(np.linalg.norm(Mn - Mo, axis=1))), 2), movedMmMost=round(float(np.linalg.norm(Mn - Mo, axis=1).max()), 2)),
             rounds=hist, mouthParts=dict(size=round(float(k_m), 4), turnDeg=round(float(np.degrees(np.arccos(np.clip((np.trace(R_m) - 1) / 2, -1, 1)))), 2), moveMm=[round(float(v), 2) for v in (k_m * R_m @ mouth_c + t_m - mouth_c)]),
-            settings=S, shapes=info_shapes, lids=dict(rimPoints=int(len(rim_i)), hisRimPoints=int(len(his_rim)), hisEyeTrianglesShareEveryRimPointWithHisSkin=True if len(his_rim) else False, pushedOffTheBalls=push, theBlinksEnd=ends, liningByItsBall=lining_by_ball))
+            settings=S, shapes=info_shapes, lids=dict(rimPoints=int(len(rim_i)), hisRimPoints=int(len(his_rim)), hisEyeTrianglesShareEveryRimPointWithHisSkin=True if len(his_rim) else False, pushedOffTheBalls=push, theBlinksEnd=ends, liningByItsBall=lining_by_ball, laidTwice=laid_twice))
 np.savez(a.out + '.fit.npz', X0=X0, X=X, Tw=Tw, ext=ext, under_hair=under_hair, on_face=on_face, Mo=Mo, Mn=Mn)
 
 # ---- his hair as a still piece of its own
