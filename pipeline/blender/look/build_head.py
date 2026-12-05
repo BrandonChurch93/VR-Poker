@@ -1775,7 +1775,7 @@ def build_objects(H, names, one_material=False, extra=None, single_prim_parts=Fa
             clay("clay_iris", CLAY["iris"], vertex_colour=(not use_iris_img), rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough, base_img=iris_img),
             clay("clay_pupil", CLAY["pupil"], vertex_colour=True, rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough),
         ]
-    ia = math.radians(19.5 if _sal_retarget_eye else MANCFG.get("irisHalfAngleDeg", 26))
+    ia = math.radians(21.0 if _sal_retarget_eye else MANCFG.get("irisHalfAngleDeg", 26))
     pa = math.radians(9.0) if (single_prim_parts and _sal_retarget_eye) else (0.0 if _sal_retarget_eye else math.radians(MANCFG.get("pupilHalfAngleDeg", 0)))
     rings = ([pa * f for f in (0.25, 0.5, 0.75, 1.0)] if pa > 0 else []) + [pa + (ia - pa) * f for f in (0.25, 0.5, 0.72, 0.86, 1.0)]
     # M160 Target 6: tight sclera boundary ring immediately outside `ia` eliminates the fuzzy grey vertex-color halo!
@@ -1808,7 +1808,7 @@ def build_objects(H, names, one_material=False, extra=None, single_prim_parts=Fa
                     else:
                         u = (th - pa) / max(ia - pa, 1e-6)
                         limbal = 1.0 - 0.55 * max(0.0, min(1.0, (u - 0.78) / 0.22))
-                        iris_base = (0.044, 0.039, 0.032) if MAN == "Sal" else CLAY["iris"]
+                        iris_base = (0.095, 0.092, 0.098) if MAN == "Sal" else CLAY["iris"]
                         C.append((iris_base[0] * limbal, iris_base[1] * limbal, iris_base[2] * limbal))
                 else:
                     # Warm shaded clay sclera matching F1 (rich lid-shadow & corner falloff, never glaring uniform white)

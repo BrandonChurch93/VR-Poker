@@ -497,18 +497,18 @@ def make_sal_alt_iris_texture(size=256):
     r = np.sqrt(u * u + v * v)
     ang = np.arctan2(v, u)
 
-    # Rich warm dark-brown iris matching Approved F1
+    # Dark charcoal-slate iris matching Approved F1 (blind reader Target: 48-77, 45-66, 44-63)
     fibers = (
         0.5
         + 0.25 * np.sin(ang * 28.0 + r * 6.0)
         + 0.15 * np.sin(ang * 47.0 - r * 4.0)
         + 0.10 * np.cos(ang * 13.0)
     )
-    inner_rgb = np.array([58.0, 40.0, 28.0], dtype=np.float64)
-    mid_rgb = np.array([32.0, 22.0, 15.0], dtype=np.float64)
-    limbal_rgb = np.array([10.0, 7.0, 6.0], dtype=np.float64)
+    inner_rgb = np.array([84.0, 80.0, 80.0], dtype=np.float64)
+    mid_rgb = np.array([58.0, 56.0, 58.0], dtype=np.float64)
+    limbal_rgb = np.array([22.0, 22.0, 24.0], dtype=np.float64)
 
-    t_rad = np.clip((r - 0.42) / 0.42, 0.0, 1.0)
+    t_rad = np.clip((r - 0.38) / 0.46, 0.0, 1.0)
     iris = inner_rgb[None, None, :] * (1.0 - t_rad[:, :, None]) + mid_rgb[None, None, :] * t_rad[:, :, None]
     iris = iris * (0.86 + 0.24 * fibers[:, :, None])
     # Dark limbal ring near outer iris edge
@@ -519,8 +519,8 @@ def make_sal_alt_iris_texture(size=256):
     outer = _smooth(0.92, 1.00, r)
     rgb = iris * (1.0 - outer[:, :, None]) + sclera_rgb[None, None, :] * outer[:, :, None]
 
-    # Clean round centered deep-black pupil (r <= 0.43)
-    pupil = 1.0 - _smooth(0.41, 0.46, r)
+    # Clean round centered deep-black pupil (r <= 0.40)
+    pupil = 1.0 - _smooth(0.38, 0.43, r)
     pupil_rgb = np.array([7.0, 6.0, 6.0], dtype=np.float64)
     rgb = rgb * (1.0 - pupil[:, :, None]) + pupil_rgb[None, None, :] * pupil[:, :, None]
 
@@ -2442,12 +2442,28 @@ def assign_retargeted_uvs_and_bake_albedo(
         sc[:, 1] -= 0.017 * lip_tint
         sc[:, 2] -= 0.015 * lip_tint
 
-        # 6. Warm crease AO: deeper upper-lid hood/lashline, lower under-eye bag crease,
-        #    glabella "11" lines, subtle horizontal forehead creases, alar/under-nose, sub-mental roll
-        eye_r2 = ((np.abs(sx) - 0.035) / 0.019) ** 2 + ((sz - 0.004) / 0.010) ** 2
+        # 6. Warm crease AO: deeper upper-lid hood/lashline + crisp arched palpebral lid crease (B504 3b),
+        #    lower under-eye bag crease, glabella "11" lines, forehead creases, alar/under-nose, sub-mental roll
+        _eye_x_ao = abs(float(H["eyes"]["L"]["c"][0])) if ("eyes" in H and "L" in H["eyes"]) else 0.0432
+        _eye_z_ao = float(H["eyes"]["L"]["c"][2]) if ("eyes" in H and "L" in H["eyes"]) else 0.0005
+        eye_r2 = ((np.abs(sx) - _eye_x_ao) / 0.019) ** 2 + ((sz - (_eye_z_ao + 0.004)) / 0.010) ** 2
         lid_ao = np.exp(-0.5 * ((np.sqrt(eye_r2) - 0.96) / 0.28) ** 2) * _smooth(-0.002, 0.009, sz) * _smooth(0.005, -0.018, sy)
+        # Sharp arched palpebral lid crease directly under the hooded upper-lid fold + crisp upper lashline
+        _dx_cr = np.abs(sx) - _eye_x_ao
+        _z_cr = _eye_z_ao + 0.0070 - 0.0024 * ((_dx_cr / 0.017) ** 2)
+        crease_ao = (
+            np.exp(-0.5 * ((_dx_cr / 0.0155) ** 2))
+            * np.exp(-0.5 * (((sz - _z_cr) / 0.0014) ** 2))
+            * _smooth(0.006, -0.016, sy)
+        )
+        _z_lash = _eye_z_ao + 0.0046 - 0.0026 * ((_dx_cr / 0.016) ** 2)
+        lash_ao = (
+            np.exp(-0.5 * ((_dx_cr / 0.0145) ** 2))
+            * np.exp(-0.5 * (((sz - _z_lash) / 0.0011) ** 2))
+            * _smooth(0.004, -0.016, sy)
+        )
         bag_ao = (
-            np.exp(-0.5 * ((np.abs(sx) - 0.036) / 0.019) ** 2)
+            np.exp(-0.5 * ((np.abs(sx) - _eye_x_ao) / 0.019) ** 2)
             * np.exp(-0.5 * ((sz - (-0.0225)) / 0.0038) ** 2)
             * _smooth(0.005, -0.016, sy)
         )
@@ -2468,9 +2484,9 @@ def assign_retargeted_uvs_and_bake_albedo(
         subm_ao = np.exp(-0.5 * (sx / 0.052) ** 2) * np.exp(-0.5 * ((sz - (-0.114)) / 0.0065) ** 2) * _smooth(0.025, -0.010, sy)
 
         ao_k = np.clip(
-            0.06 * lid_ao + 0.08 * bag_ao + 0.11 * glab_ao + 0.07 * fh_ao + 0.05 * alar_ao + 0.07 * subm_ao,
+            0.08 * lid_ao + 0.42 * crease_ao + 0.34 * lash_ao + 0.10 * bag_ao + 0.11 * glab_ao + 0.07 * fh_ao + 0.05 * alar_ao + 0.07 * subm_ao,
             0.0,
-            0.22,
+            0.46,
         )
         # Warm-tinted AO (darken G/B slightly more than R so shadows read warm clay, never muddy grey)
         sc[:, 0] *= (1.0 - 0.78 * ao_k)
@@ -3090,26 +3106,28 @@ def apply_pass19_laugh_smile_shapes(H):
             # - Lower lid rises in an upward-bowed crescent peaking under the pupil (ax=36 mm),
             #   covering the lower sclera and closing off white either side of the iris
             # - Plump under-eye bag with crescent fold below it, and crow's feet fanning at outer corner
+            _ex_c = abs(float(eye_centers[side][0]))
+            _ex_off = _ex_c - 0.036
             w_ulid = (
                 is_skin.astype(np.float64)
-                * _sm(0.015, 0.022, ax) * (1.0 - _sm(0.051, 0.060, ax))
+                * _sm(0.015 + _ex_off, 0.022 + _ex_off, ax) * (1.0 - _sm(0.051 + _ex_off, 0.060 + _ex_off, ax))
                 * (1.0 - _sm(-0.004, 0.008, y))
                 * _sm(0.000, 0.003, z) * (1.0 - _sm(0.013, 0.022, z))
             )
             # Curved upper hood: gentle drop at center (-0.9 mm), slightly more at corners (-2.1 mm)
             # so dark iris and catchlight stay clearly visible in a warm crescent (F1) with no white bar
-            u_corner = np.clip((np.abs(ax - 0.036) - 0.004) / 0.012, 0.0, 1.0)
+            u_corner = np.clip((np.abs(ax - _ex_c) - 0.004) / 0.012, 0.0, 1.0)
             D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.90 * w_ulid), D[:, 2])
             D[:, 2] -= (0.0009 + 0.0012 * u_corner) * w_ulid
 
-            # Lower lid rim (z=-0.018..+0.0005): upward-bowed crescent peaking under pupil (ax=36 mm)
+            # Lower lid rim (z=-0.018..+0.0005): upward-bowed crescent peaking under pupil (ax=_ex_c)
             w_llid_rim = (
                 is_skin.astype(np.float64)
-                * _sm(0.016, 0.023, ax) * (1.0 - _sm(0.050, 0.059, ax))
+                * _sm(0.016 + _ex_off, 0.023 + _ex_off, ax) * (1.0 - _sm(0.050 + _ex_off, 0.059 + _ex_off, ax))
                 * (1.0 - _sm(-0.004, 0.008, y))
                 * _sm(-0.018, -0.011, z) * (1.0 - _sm(-0.002, 0.002, z))
             )
-            crescent_arch = np.exp(-(((ax - 0.036) / 0.013) ** 2))
+            crescent_arch = np.exp(-(((ax - _ex_c) / 0.013) ** 2))
             # Damp raw flat-block lift and replace with clean curved crescent lift (leaves upper 2/3 iris open)
             D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.72 * w_llid_rim), D[:, 2])
             D[:, 2] += (0.0016 + 0.0028 * crescent_arch) * w_llid_rim
@@ -3717,7 +3735,72 @@ def apply_pass19_step3_rest_sculpt(H):
         Q[:, 0] += np.sign(x) * 0.0068 * w_ear
         Q[:, 1] -= 0.0032 * w_ear
 
+        # --- B504 3(b) EYES: Widen IPD from 0.35 -> 0.42 of face width (+7.2 mm per side, rigid in eye socket)
+        #     + crisp palpebral lid crease + hooded F1 upper lid fold (strictly clear of eyeball for 0/288 blink) ---
+        _ex0 = 0.0360
+        _ey0 = float(_eye_y0)
+        _ez0 = float(_eye_z0)
+        _er0 = float(_eye_r0)
+        _dx_ipd = 0.0070  # +7.0 mm per side -> 0.0430 m (IPD 86.0 mm -> 0.420 of face width)
+        _d_eye0 = np.sqrt((ax - _ex0) ** 2 + (y - _ey0) ** 2 + (z - _ez0) ** 2)
+        # 100% rigid inside the 23.5 mm socket sphere around the eyeball so lid-to-eyeball gap & blink stay exact!
+        w_ipd = (
+            (1.0 - _sm(0.0235, 0.0480, _d_eye0))
+            * _sm(0.0090, 0.0165, ax)
+            * (1.0 - _sm(0.020, 0.044, y))
+            * _sm(-0.042, -0.024, z)
+            * (1.0 - _sm(0.036, 0.054, z))
+        )
+        # Also carry brow arch gently outward so brows stay centered over the wider-set eyes
+        w_brow_ipd = (
+            _sm(0.012, 0.022, ax) * (1.0 - _sm(0.062, 0.078, ax))
+            * _sm(0.014, 0.022, z) * (1.0 - _sm(0.034, 0.046, z))
+            * (1.0 - _sm(0.012, 0.032, y))
+        )
+        w_shift = np.maximum(w_ipd, 0.65 * w_brow_ipd)
+        Q[:, 0] += np.sign(x) * _dx_ipd * w_shift
+
+        # Palpebral lid crease & hooded upper lid fold in post-shift eye coordinates (centered at _ex1 = 0.0424 m)
+        _ex1 = _ex0 + _dx_ipd
+        _qx = np.abs(Q[:, 0])
+        _qy = Q[:, 1]
+        _qz = Q[:, 2]
+        _r_eb = np.sqrt((_qx - _ex1) ** 2 + (_qy - _ey0) ** 2 + (_qz - _ez0) ** 2)
+        # Strictly outside the eyeball + inner lid rim so blink closure stays 0/288
+        _w_out = _sm(_er0 + 0.0012, _er0 + 0.0028, _r_eb) * (1.0 - _sm(0.004, 0.020, _qy))
+        _dx_e = _qx - _ex1
+        _z_cr = _ez0 + 0.0070 - 0.0024 * ((_dx_e / 0.017) ** 2)
+        # Indented arched palpebral lid crease (+3.6 mm inward +Y)
+        w_crease = (
+            _w_out
+            * np.exp(-0.5 * ((_dx_e / 0.0160) ** 2))
+            * np.exp(-0.5 * (((_qz - _z_cr) / 0.0018) ** 2))
+        )
+        Q[:, 1] += 0.0036 * w_crease
+        # Full, heavy hooded upper-lid fold directly above the crease (-4.8 mm forward -Y, -3.0 mm downward -Z)
+        _z_hd = _z_cr + 0.0046
+        _outer_bias = 1.0 + 0.28 * _sm(-0.004, 0.012, _dx_e)
+        w_hood = (
+            _w_out
+            * np.exp(-0.5 * ((_dx_e / 0.0180) ** 2))
+            * np.exp(-0.5 * (((_qz - _z_hd) / 0.0044) ** 2))
+            * _outer_bias
+        )
+        Q[:, 1] -= 0.0048 * w_hood
+        Q[:, 2] -= 0.0030 * w_hood
+
         return Q
+
+    # Read eyeball rest coords before shifting H["eyes"] so _warp uses the pre-shift socket center
+    _eye_y0 = float(H["eyes"]["L"]["c"][1]) if ("eyes" in H and "L" in H["eyes"]) else 0.0130
+    _eye_z0 = float(H["eyes"]["L"]["c"][2]) if ("eyes" in H and "L" in H["eyes"]) else 0.0005
+    _eye_r0 = float(H["eyes"]["L"]["r"]) if ("eyes" in H and "L" in H["eyes"]) else 0.0217
+    if "eyes" in H:
+        for _side, _sgn in (("L", +1.0), ("R", -1.0)):
+            if _side in H["eyes"] and "c" in H["eyes"][_side]:
+                _c = np.asarray(H["eyes"][_side]["c"], dtype=np.float64).copy()
+                _c[0] += _sgn * 0.0070
+                H["eyes"][_side]["c"] = _c
 
     V = H["verts"].copy()
     V_new = _warp(V)
