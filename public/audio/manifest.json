@@ -24166,6 +24166,44 @@
     ]
    }
   },
+  "G5.12": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G5.12",
+     "seconds": 1.03,
+     "loop": null,
+     "lufs": -18.2,
+     "peakDb": -4.3,
+     "index": 0,
+     "id": "G5.12",
+     "take": 1,
+     "source": "audio/voice/cuts/G5.12.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 0.91
+    },
+    "firstWordAfterSound": 0.04,
+    "words": [
+     {
+      "w": "We're",
+      "start": 0.07,
+      "end": 0.25
+     },
+     {
+      "w": "even.",
+      "start": 0.33,
+      "end": 0.73
+     }
+    ]
+   }
+  },
   "radio.last_kiss_goodnight": {
    "kind": "music",
    "pieces": [
@@ -86668,6 +86706,79 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Brisk.\" starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "G5.12",
+    "piece": "G5.12",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/G5.12.wav",
+    "gainDb": 0,
+    "seconds": 1.03,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.91
+     },
+     "firstWordAfterSound": 0.04,
+     "words": [
+      {
+       "w": "We're",
+       "start": 0.07,
+       "end": 0.25
+      },
+      {
+       "w": "even.",
+       "start": 0.33,
+       "end": 0.73
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G5.12.ogg",
+      "bytes": 9688,
+      "sha256": "3145e2c8022609f7",
+      "seconds": 1.03,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 49440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.030 s on disk against 1.030 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.3 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.2,
+      "timing": "public/audio/opus/voice/G5.12.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G5.12.mp3",
+      "bytes": 8660,
+      "sha256": "9e4b6b8b543c14b2",
+      "seconds": 1.03,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 49440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.030 s on disk against 1.030 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.7,
+      "timing": "public/audio/mp3/voice/G5.12.json"
+     }
+    }
    }
   ],
   "music": [

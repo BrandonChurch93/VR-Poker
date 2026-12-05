@@ -50318,6 +50318,46 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 8:48 AM MT",
    "file": "out/work/sound/rest-cuts/C5.02.take1/C5.02.wav"
+  },
+  "c219a004488626afb3f90a04b07b903272339ad6eeb8279b7b2f972103b569c6:small.en": {
+   "text": "We're even.",
+   "words": [
+    {
+     "w": "We're",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.876
+    },
+    {
+     "w": "even.",
+     "start": 0.44,
+     "end": 0.72,
+     "p": 0.933
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:48 AM MT",
+   "file": "audio/voice/source/G5.12.take1.wav"
+  },
+  "7c7977d88fa343744847a954436610efd4c7212166f67872c1642a498254f78c:small.en": {
+   "text": "We're even.",
+   "words": [
+    {
+     "w": "We're",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.878
+    },
+    {
+     "w": "even.",
+     "start": 0.3,
+     "end": 0.56,
+     "p": 0.907
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:48 AM MT",
+   "file": "out/work/sound/rest-cuts/G5.12.take1/G5.12.wav"
   }
  },
  "rows": {
@@ -69955,6 +69995,46 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 8:46 AM MT"
+  },
+  "G5.12": {
+   "id": "G5.12",
+   "piece": "rest9",
+   "take": "G5.12.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "We're even.",
+   "cut": {
+    "file": "audio/voice/source/G5.12.take1.wav",
+    "start": 0.15,
+    "end": 1.18
+   },
+   "sha256": "7c7977d88fa34374",
+   "first": {
+    "model": "small.en",
+    "heard": "We're even.",
+    "pass": true,
+    "want": [
+     "were",
+     "even"
+    ],
+    "got": [
+     "were",
+     "even"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:48 AM MT"
   }
  }
 }

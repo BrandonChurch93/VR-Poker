@@ -1,0 +1,113 @@
+{
+ "id": "G5.12",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "G5.12",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G5.12.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, final] We're even.",
+ "scene": {
+  "file": "audio/voice/source/G5.12.take1.wav",
+  "start": 0.15,
+  "end": 1.18
+ },
+ "seconds": 1.03,
+ "words": {
+  "start": 0.07,
+  "end": 0.89
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.05,
+   "end": 0.07
+  },
+  {
+   "c": "W",
+   "start": 0.07,
+   "end": 0.08
+  },
+  {
+   "c": "e",
+   "start": 0.08,
+   "end": 0.09
+  },
+  {
+   "c": "'",
+   "start": 0.09,
+   "end": 0.143
+  },
+  {
+   "c": "r",
+   "start": 0.143,
+   "end": 0.197
+  },
+  {
+   "c": "e",
+   "start": 0.197,
+   "end": 0.25
+  },
+  {
+   "c": " ",
+   "start": 0.25,
+   "end": 0.33
+  },
+  {
+   "c": "e",
+   "start": 0.33,
+   "end": 0.43
+  },
+  {
+   "c": "v",
+   "start": 0.43,
+   "end": 0.53
+  },
+  {
+   "c": "e",
+   "start": 0.53,
+   "end": 0.63
+  },
+  {
+   "c": "n",
+   "start": 0.63,
+   "end": 0.73
+  },
+  {
+   "c": ".",
+   "start": 0.73,
+   "end": 0.89
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "We're",
+   "start": 0.07,
+   "end": 0.25
+  },
+  {
+   "w": "even.",
+   "start": 0.33,
+   "end": 0.73
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "7c7977d88fa34374",
+  "sound": {
+   "from": 0.03,
+   "to": 0.91
+  },
+  "firstWordAfterSound": 0.04
+ }
+}
