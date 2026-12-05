@@ -107,12 +107,82 @@ scene.add(amb);
 
 const camera = new THREE.PerspectiveCamera(26, 1, 0.02, 20);
 
-const findHeadBox = (man) => {
-  const headBox = new THREE.Box3();
-  const target = man.head?.root ?? man.head?.scene ?? man.root;
-  target.updateMatrixWorld(true);
-  headBox.setFromObject(target);
-  return headBox;
+const vertexBoxOf = (obj, skipSet = null) => {
+  const box = new THREE.Box3();
+  const v = new THREE.Vector3();
+  obj.updateMatrixWorld(true);
+  obj.traverse((o) => {
+    if (skipSet && skipSet.has(o)) return;
+    if (!o.isMesh || !o.geometry?.attributes?.position) return;
+    const pos = o.geometry.attributes.position;
+    const stride = pos.count > 12000 ? 2 : 1;
+    for (let i = 0; i < pos.count; i += stride) {
+      if (typeof o.getVertexPosition === "function" && o.isSkinnedMesh) {
+        o.getVertexPosition(i, v);
+      } else {
+        v.fromBufferAttribute(pos, i);
+      }
+      v.applyMatrix4(o.matrixWorld);
+      if (Number.isFinite(v.x) && Number.isFinite(v.y) && Number.isFinite(v.z)) {
+        box.expandByPoint(v);
+      }
+    }
+  });
+  return box;
+};
+
+// Reference studio backdrop pixels (512x512 RGBA) so we can measure the rendered head silhouette
+// width directly in pixels and guarantee >= 55% of frame width regardless of rig/morph box quirks.
+const bgPixels = g.getImageData(0, 0, 512, 512).data;
+const measureHeadSilhouette = () => {
+  const gl = renderer.getContext();
+  const px = new Uint8Array(512 * 512 * 4);
+  gl.readPixels(0, 0, 512, 512, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  let topY = 512;
+  let headMinX = 512;
+  let headMaxX = -1;
+  // Pass 1: find crown topY across the full frame (rows y=0..400, top-down).
+  const isFg = (x, y) => {
+    const gy = 511 - y; // WebGL readPixels is bottom-up
+    const gi = (gy * 512 + x) * 4;
+    const bi = (y * 512 + x) * 4;
+    const dr = Math.abs(px[gi] - bgPixels[bi]);
+    const dg = Math.abs(px[gi + 1] - bgPixels[bi + 1]);
+    const db = Math.abs(px[gi + 2] - bgPixels[bi + 2]);
+    return dr + dg + db > 28;
+  };
+  for (let y = 0; y < 400; y++) {
+    let rowCount = 0;
+    for (let x = 32; x < 480; x++) if (isFg(x, y)) rowCount++;
+    if (rowCount >= 16) {
+      topY = y;
+      break;
+    }
+  }
+  // Pass 2: measure head width across the upper-head / ear band (topY + 15%..45% of remaining height,
+  // safely above the shoulders so shoulders never inflate the head width measurement).
+  const bandY0 = Math.min(480, topY + 30);
+  const bandY1 = Math.min(480, topY + 190);
+  const widths = [];
+  for (let y = bandY0; y <= bandY1; y++) {
+    let lx = 512;
+    let rx = -1;
+    for (let x = 0; x < 512; x++) {
+      if (isFg(x, y)) {
+        if (x < lx) lx = x;
+        if (x > rx) rx = x;
+      }
+    }
+    if (rx > lx) {
+      widths.push(rx - lx + 1);
+      if (lx < headMinX) headMinX = lx;
+      if (rx > headMaxX) headMaxX = rx;
+    }
+  }
+  widths.sort((a, b) => a - b);
+  // 85th percentile across the head band captures full ear-to-ear width while ignoring single-row outliers.
+  const headWidthPx = widths.length ? widths[Math.min(widths.length - 1, Math.floor(widths.length * 0.85))] : 0;
+  return { topY, headWidthPx, headFrac: headWidthPx / 512 };
 };
 
 window.renderMan = async (name) => {
@@ -131,19 +201,22 @@ window.renderMan = async (name) => {
   scene.add(root);
   root.updateMatrixWorld(true);
 
-  const headBox = findHeadBox(man);
+  const headTarget = man.head?.root ?? man.head?.scene ?? root;
+  const ownSkip = new Set();
+  if (man.head?.own?.node) man.head.own.node.traverse((o) => ownSkip.add(o));
+
+  // True rendered vertex bounds (immune to SkinnedMesh/morph-target Box3.setFromObject inflation, B779 7).
+  const headBox = vertexBoxOf(headTarget, ownSkip);
   const hSize = new THREE.Vector3();
   const hCenter = new THREE.Vector3();
   headBox.getSize(hSize);
   headBox.getCenter(hCenter);
 
-  // Frame so the head spans ~60-64% of the ring's inner width (>= 55% bar) and the real clothed
-  // shoulders fill the lower quarter of the circular portrait cleanly, with hair/crown inside the ring.
-  // Subtract cigar/toothpick overhang by measuring only the main head/face mesh (largest vertex count
-  // mesh in man.head.root) for horizontal width, while keeping full headBox.max.y for top-of-hair clearance.
+  // Pick the largest-vertex non-prop head mesh for face width/center.
   let mainHeadMesh = null;
   let maxVerts = 0;
-  (man.head?.root ?? root).traverse((o) => {
+  headTarget.traverse((o) => {
+    if (ownSkip.has(o)) return;
     if (o.isMesh && o.geometry?.attributes?.position) {
       const n = o.geometry.attributes.position.count;
       if (n > maxVerts) {
@@ -152,26 +225,42 @@ window.renderMan = async (name) => {
       }
     }
   });
-  const faceBox = mainHeadMesh ? new THREE.Box3().setFromObject(mainHeadMesh) : headBox;
+  const faceBox = mainHeadMesh ? vertexBoxOf(mainHeadMesh) : headBox;
   const fSize = new THREE.Vector3();
   const fCenter = new THREE.Vector3();
   faceBox.getSize(fSize);
   faceBox.getCenter(fCenter);
 
-  // Target head width = ~60% of ring inner diameter (>= 55% bar) with crown/hair inside top of ring
-  // and real clothed shoulders filling the bottom ~28% of the circular portrait.
-  // Because SkinnedMesh AABBs include rest-pose slack, scale distance by 0.58 from faceBox.x.
-  const targetHeadFrac = 0.60;
+  // Frame so the head spans ~58-62% of the 512 px portrait (>= 55% bar) with crown/hair cleanly inside
+  // the circular ring (topY ~36-56 px) and clothed shoulders filling the lower quarter.
+  const targetHeadFrac = 0.59;
   const halfFovRad = (camera.fov * 0.5 * Math.PI) / 180;
-  const dist = ((fSize.x * 0.5) / (Math.tan(halfFovRad) * targetHeadFrac) + fSize.z * 0.12) * 0.68;
-  // Center vertically so top of hair sits ~8-11% below top of tile (safe inside ring, clean headroom at y=24)
-  // and real clothed shoulders fill bottom ~24%.
-  const lookY = headBox.max.y - fSize.y * 0.43;
-  camera.position.set(fCenter.x, lookY + fSize.y * 0.02, fCenter.z + dist);
-  camera.lookAt(fCenter.x, lookY, fCenter.z);
-  camera.updateProjectionMatrix();
+  let dist = (fSize.x * 0.5) / (Math.tan(halfFovRad) * targetHeadFrac) + fSize.z * 0.5;
+  let lookY = headBox.max.y - fSize.y * 0.52;
 
-  renderer.render(scene, camera);
+  const renderAt = () => {
+    camera.position.set(fCenter.x, lookY + fSize.y * 0.02, fCenter.z + dist);
+    camera.lookAt(fCenter.x, lookY, fCenter.z);
+    camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+  };
+
+  renderAt();
+  let sil = measureHeadSilhouette();
+  // One-step pixel-measured framing calibration if outside [0.56, 0.64] or headroom outside [34, 68] px.
+  if (sil.headFrac > 0.05 && (sil.headFrac < 0.56 || sil.headFrac > 0.64)) {
+    dist *= sil.headFrac / targetHeadFrac;
+    renderAt();
+    sil = measureHeadSilhouette();
+  }
+  if (sil.topY < 34 || sil.topY > 68) {
+    const viewH = 2 * dist * Math.tan(halfFovRad);
+    const wantTopY = 46;
+    lookY += ((wantTopY - sil.topY) / 512) * viewH;
+    renderAt();
+    sil = measureHeadSilhouette();
+  }
+
   const dataUrl = canvas.toDataURL("image/png");
 
   scene.remove(root);
@@ -187,6 +276,9 @@ window.renderMan = async (name) => {
     headSize: [hSize.x, hSize.y, hSize.z],
     headCenter: [hCenter.x, hCenter.y, hCenter.z],
     dist,
+    headWidthPx: sil.headWidthPx,
+    headFrac: sil.headFrac,
+    topY: sil.topY,
   };
 };
 window.__ready = true;
@@ -256,7 +348,7 @@ try {
       renderedAt: new Date().toISOString(),
     };
     console.log(
-      `Rendered ${m.name} -> ${outPath} (head=${headSha.slice(0, 12)}, body=${bodySha.slice(0, 12)}, headBox=${res.headSize.map((v) => v.toFixed(3)).join("x")}, dist=${res.dist.toFixed(3)})`,
+      `Rendered ${m.name} -> ${outPath} (head=${headSha.slice(0, 12)}, body=${bodySha.slice(0, 12)}, headBox=${res.headSize.map((v) => v.toFixed(3)).join("x")}, dist=${res.dist.toFixed(3)}, headPx=${res.headWidthPx} (${(res.headFrac * 100).toFixed(1)}%), topY=${res.topY})`,
     );
   }
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
