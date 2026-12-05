@@ -65951,6 +65951,246 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:27 PM MT",
    "file": "out/work/sound/rest-cuts/rest.C6.m02.take1/C6.03.wav"
+  },
+  "8dc77a11ee8a652fa5fe29c942ed66fe8196af9c1f4707c4fcd6673b4d03f27c:small.en": {
+   "text": "That's my tape! Pal, you bought my tape! He bought the box, the tape I couldn't give away.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.91
+    },
+    {
+     "w": "my",
+     "start": 0.4,
+     "end": 0.58,
+     "p": 0.994
+    },
+    {
+     "w": "tape!",
+     "start": 0.58,
+     "end": 1.06,
+     "p": 0.981
+    },
+    {
+     "w": "Pal,",
+     "start": 1.76,
+     "end": 1.76,
+     "p": 0.596
+    },
+    {
+     "w": "you",
+     "start": 1.96,
+     "end": 2.08,
+     "p": 0.991
+    },
+    {
+     "w": "bought",
+     "start": 2.08,
+     "end": 2.34,
+     "p": 0.973
+    },
+    {
+     "w": "my",
+     "start": 2.34,
+     "end": 2.6,
+     "p": 0.995
+    },
+    {
+     "w": "tape!",
+     "start": 2.6,
+     "end": 3.1,
+     "p": 0.992
+    },
+    {
+     "w": "He",
+     "start": 3.48,
+     "end": 3.58,
+     "p": 0.966
+    },
+    {
+     "w": "bought",
+     "start": 3.58,
+     "end": 3.78,
+     "p": 0.994
+    },
+    {
+     "w": "the",
+     "start": 3.78,
+     "end": 4,
+     "p": 0.995
+    },
+    {
+     "w": "box,",
+     "start": 4,
+     "end": 4.36,
+     "p": 0.995
+    },
+    {
+     "w": "the",
+     "start": 4.9,
+     "end": 5.02,
+     "p": 0.983
+    },
+    {
+     "w": "tape",
+     "start": 5.02,
+     "end": 5.28,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 5.28,
+     "end": 5.52,
+     "p": 0.962
+    },
+    {
+     "w": "couldn't",
+     "start": 5.52,
+     "end": 5.86,
+     "p": 0.997
+    },
+    {
+     "w": "give",
+     "start": 5.86,
+     "end": 6,
+     "p": 0.979
+    },
+    {
+     "w": "away.",
+     "start": 6,
+     "end": 6.32,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:28 PM MT",
+   "file": "audio/voice/source/rest.G3.m16.take1.wav"
+  },
+  "ad01bc132b4b6cb46199e79c1e2592b31315336bcb5852ed05fd77f5dfc6136d:small.en": {
+   "text": "That's my tape! Pal, you bought my tape!",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.905
+    },
+    {
+     "w": "my",
+     "start": 0.4,
+     "end": 0.56,
+     "p": 0.993
+    },
+    {
+     "w": "tape!",
+     "start": 0.56,
+     "end": 1.06,
+     "p": 0.98
+    },
+    {
+     "w": "Pal,",
+     "start": 1.76,
+     "end": 1.76,
+     "p": 0.61
+    },
+    {
+     "w": "you",
+     "start": 1.98,
+     "end": 2.08,
+     "p": 0.988
+    },
+    {
+     "w": "bought",
+     "start": 2.08,
+     "end": 2.34,
+     "p": 0.955
+    },
+    {
+     "w": "my",
+     "start": 2.34,
+     "end": 2.6,
+     "p": 0.996
+    },
+    {
+     "w": "tape!",
+     "start": 2.6,
+     "end": 3.02,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:28 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G3.m16.take1/G3.17.wav"
+  },
+  "9d3889aa6ef3df3fe86f3ce9ccc9ac1e3e19b49ed62647ce32889ed1a866ccc2:small.en": {
+   "text": "He bought the box, the tape I couldn't give away.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.14,
+     "p": 0.821
+    },
+    {
+     "w": "bought",
+     "start": 0.14,
+     "end": 0.32,
+     "p": 0.985
+    },
+    {
+     "w": "the",
+     "start": 0.32,
+     "end": 0.54,
+     "p": 0.994
+    },
+    {
+     "w": "box,",
+     "start": 0.54,
+     "end": 0.92,
+     "p": 0.991
+    },
+    {
+     "w": "the",
+     "start": 1.5,
+     "end": 1.56,
+     "p": 0.984
+    },
+    {
+     "w": "tape",
+     "start": 1.56,
+     "end": 1.84,
+     "p": 0.986
+    },
+    {
+     "w": "I",
+     "start": 1.84,
+     "end": 2.06,
+     "p": 0.891
+    },
+    {
+     "w": "couldn't",
+     "start": 2.06,
+     "end": 2.38,
+     "p": 0.998
+    },
+    {
+     "w": "give",
+     "start": 2.38,
+     "end": 2.52,
+     "p": 0.986
+    },
+    {
+     "w": "away.",
+     "start": 2.52,
+     "end": 2.86,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:28 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G3.m16.take1/G3.18.wav"
   }
  },
  "rows": {
@@ -93006,6 +93246,114 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:27 PM MT"
+  },
+  "G3.17": {
+   "id": "G3.17",
+   "piece": "rest.G3.m16",
+   "take": "rest.G3.m16.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "That's my tape! Pal, you bought my tape!",
+   "cut": {
+    "file": "audio/voice/source/rest.G3.m16.take1.wav",
+    "start": 0,
+    "end": 3.37
+   },
+   "sha256": "ad01bc132b4b6cb4",
+   "first": {
+    "model": "small.en",
+    "heard": "That's my tape! Pal, you bought my tape!",
+    "pass": true,
+    "want": [
+     "thats",
+     "my",
+     "tape",
+     "pal",
+     "you",
+     "bought",
+     "my",
+     "tape"
+    ],
+    "got": [
+     "thats",
+     "my",
+     "tape",
+     "pal",
+     "you",
+     "bought",
+     "my",
+     "tape"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:28 PM MT"
+  },
+  "G3.18": {
+   "id": "G3.18",
+   "piece": "rest.G3.m16",
+   "take": "rest.G3.m16.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "He bought the box. The tape I couldn't give away.",
+   "cut": {
+    "file": "audio/voice/source/rest.G3.m16.take1.wav",
+    "start": 3.46,
+    "end": 6.53
+   },
+   "sha256": "9d3889aa6ef3df3f",
+   "first": {
+    "model": "small.en",
+    "heard": "He bought the box, the tape I couldn't give away.",
+    "pass": true,
+    "want": [
+     "he",
+     "bought",
+     "the",
+     "box",
+     "the",
+     "tape",
+     "i",
+     "couldnt",
+     "give",
+     "away"
+    ],
+    "got": [
+     "he",
+     "bought",
+     "the",
+     "box",
+     "the",
+     "tape",
+     "i",
+     "couldnt",
+     "give",
+     "away"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:28 PM MT"
   }
  }
 }

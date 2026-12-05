@@ -30314,6 +30314,152 @@
     ]
    }
   },
+  "G3.17": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G3.17",
+     "seconds": 3.37,
+     "loop": null,
+     "lufs": -17.1,
+     "peakDb": -2,
+     "index": 0,
+     "id": "G3.17",
+     "take": 1,
+     "source": "audio/voice/cuts/G3.17.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.01,
+     "to": 3.25
+    },
+    "firstWordAfterSound": 0.11,
+    "words": [
+     {
+      "w": "That's",
+      "start": 0.12,
+      "end": 0.341
+     },
+     {
+      "w": "my",
+      "start": 0.421,
+      "end": 0.542
+     },
+     {
+      "w": "tape!",
+      "start": 0.702,
+      "end": 1.083
+     },
+     {
+      "w": "Pal,",
+      "start": 1.504,
+      "end": 1.825
+     },
+     {
+      "w": "you",
+      "start": 1.926,
+      "end": 2.006
+     },
+     {
+      "w": "bought",
+      "start": 2.186,
+      "end": 2.407
+     },
+     {
+      "w": "my",
+      "start": 2.487,
+      "end": 2.568
+     },
+     {
+      "w": "tape!",
+      "start": 2.728,
+      "end": 3.109
+     }
+    ]
+   }
+  },
+  "G3.18": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G3.18",
+     "seconds": 3.07,
+     "loop": null,
+     "lufs": -19.7,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "G3.18",
+     "take": 1,
+     "source": "audio/voice/cuts/G3.18.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.95
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "He",
+      "start": 0.04,
+      "end": 0.1
+     },
+     {
+      "w": "bought",
+      "start": 0.181,
+      "end": 0.381
+     },
+     {
+      "w": "the",
+      "start": 0.421,
+      "end": 0.502
+     },
+     {
+      "w": "box.",
+      "start": 0.602,
+      "end": 0.903
+     },
+     {
+      "w": "The",
+      "start": 1.425,
+      "end": 1.525
+     },
+     {
+      "w": "tape",
+      "start": 1.605,
+      "end": 1.906
+     },
+     {
+      "w": "I",
+      "start": 2.007,
+      "end": 2.027
+     },
+     {
+      "w": "couldn't",
+      "start": 2.087,
+      "end": 2.348
+     },
+     {
+      "w": "give",
+      "start": 2.388,
+      "end": 2.568
+     },
+     {
+      "w": "away.",
+      "start": 2.629,
+      "end": 2.95
+     }
+    ]
+   }
+  },
   "G3.19": {
    "kind": "line",
    "pieces": [
@@ -35840,6 +35986,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"I'll\" starts at 0.243 s, the file sounds from 0.03 s, 0.213 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G3.17",
+   "id": "G3.17",
+   "piece": "rest.G3.m16",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"That's\" starts at 0.12 s, the file sounds from 0.01 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -106799,6 +106954,253 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"I'll\" starts at 0.243 s, the file sounds from 0.03 s, 0.213 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "G3.17",
+    "piece": "rest.G3.m16",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/G3.17.wav",
+    "gainDb": 0,
+    "seconds": 3.37,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.01,
+      "to": 3.25
+     },
+     "firstWordAfterSound": 0.11,
+     "movedBy": {
+      "start": {
+       "w": "tape!",
+       "by": 0.178,
+       "timing": 0.88,
+       "tool": 0.702
+      },
+      "end": {
+       "w": "you",
+       "by": 0.154,
+       "timing": 2.16,
+       "tool": 2.006
+      }
+     },
+     "words": [
+      {
+       "w": "That's",
+       "start": 0.12,
+       "end": 0.341
+      },
+      {
+       "w": "my",
+       "start": 0.421,
+       "end": 0.542
+      },
+      {
+       "w": "tape!",
+       "start": 0.702,
+       "end": 1.083
+      },
+      {
+       "w": "Pal,",
+       "start": 1.504,
+       "end": 1.825
+      },
+      {
+       "w": "you",
+       "start": 1.926,
+       "end": 2.006
+      },
+      {
+       "w": "bought",
+       "start": 2.186,
+       "end": 2.407
+      },
+      {
+       "w": "my",
+       "start": 2.487,
+       "end": 2.568
+      },
+      {
+       "w": "tape!",
+       "start": 2.728,
+       "end": 3.109
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G3.17.ogg",
+      "bytes": 29149,
+      "sha256": "0e44f22a4abb5907",
+      "seconds": 3.37,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 161760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.370 s on disk against 3.370 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -17.1,
+      "timing": "public/audio/opus/voice/G3.17.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G3.17.mp3",
+      "bytes": 27476,
+      "sha256": "920d54fdacda176e",
+      "seconds": 3.37,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 161760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.370 s on disk against 3.370 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -17.3,
+      "timing": "public/audio/mp3/voice/G3.17.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"That's\" starts at 0.12 s, the file sounds from 0.01 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "G3.18",
+    "piece": "rest.G3.m16",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G3.18.wav",
+    "gainDb": 0,
+    "seconds": 3.07,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.95
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "I",
+       "by": 0.267,
+       "timing": 1.74,
+       "tool": 2.007
+      },
+      "end": {
+       "w": "give",
+       "by": 0.268,
+       "timing": 2.3,
+       "tool": 2.568
+      }
+     },
+     "words": [
+      {
+       "w": "He",
+       "start": 0.04,
+       "end": 0.1
+      },
+      {
+       "w": "bought",
+       "start": 0.181,
+       "end": 0.381
+      },
+      {
+       "w": "the",
+       "start": 0.421,
+       "end": 0.502
+      },
+      {
+       "w": "box.",
+       "start": 0.602,
+       "end": 0.903
+      },
+      {
+       "w": "The",
+       "start": 1.425,
+       "end": 1.525
+      },
+      {
+       "w": "tape",
+       "start": 1.605,
+       "end": 1.906
+      },
+      {
+       "w": "I",
+       "start": 2.007,
+       "end": 2.027
+      },
+      {
+       "w": "couldn't",
+       "start": 2.087,
+       "end": 2.348
+      },
+      {
+       "w": "give",
+       "start": 2.388,
+       "end": 2.568
+      },
+      {
+       "w": "away.",
+       "start": 2.629,
+       "end": 2.95
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G3.18.ogg",
+      "bytes": 30104,
+      "sha256": "c9d7445160450f17",
+      "seconds": 3.07,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 147360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.070 s on disk against 3.070 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19.7,
+      "timing": "public/audio/opus/voice/G3.18.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G3.18.mp3",
+      "bytes": 24980,
+      "sha256": "99df11c9a5dbdcea",
+      "seconds": 3.07,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 147360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.070 s on disk against 3.070 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.1,
+      "timing": "public/audio/mp3/voice/G3.18.json"
+     }
+    }
    },
    {
     "id": "G3.19",

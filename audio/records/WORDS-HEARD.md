@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 539 cut files heard; 509 pass (29 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
+Counts: 541 cut files heard; 511 pass (29 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -70,7 +70,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (509)
+## Passed (511)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -314,6 +314,8 @@ None.
 | `E9.05` | rest.E9.m02 | Next week, pal. | next week, pal. | not needed | passed |
 | `G3.02` | rest.G3.m02 | Not bad. | Not bad. | not needed | passed |
 | `G3.03` | rest.G3.m02 | From Vince, pal, that's a trophy. | From Vince, pal. That's a trophy. | not needed | passed |
+| `G3.17` | rest.G3.m16 | That's my tape! Pal, you bought my tape! | That's my tape! Pal, you bought my tape! | not needed | passed |
+| `G3.18` | rest.G3.m16 | He bought the box. The tape I couldn't give away. | He bought the box, the tape I couldn't give away. | not needed | passed |
 | `G3.19` | rest.G3.m17 | That's me! I made that! Turn it up, turn it up! | That's me! I made that! Turn it up! Turn it up! | not needed | passed |
 | `G3.20` | rest.G3.m17 | Turn it down. | Ugh, turn it down! | not needed | passed |
 | `G3.21` | rest.G3.m17 | Turn it off. | Turn it off. | not needed | passed |

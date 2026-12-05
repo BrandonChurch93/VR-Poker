@@ -1,0 +1,612 @@
+{
+ "id": "G3.18",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.G3.m16",
+ "take": "rest.G3.m16.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, honest] He bought the box. The tape I couldn't give away.",
+ "scene": {
+  "file": "audio/voice/source/rest.G3.m16.take1.wav",
+  "start": 3.46,
+  "end": 6.53
+ },
+ "seconds": 3.07,
+ "words": {
+  "start": -0.116,
+  "end": 2.94
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "H",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "c": "e",
+   "start": 0.08,
+   "end": 0.1
+  },
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.181
+  },
+  {
+   "c": "b",
+   "start": 0.181,
+   "end": 0.241
+  },
+  {
+   "c": "o",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": "u",
+   "start": 0.261,
+   "end": 0.281
+  },
+  {
+   "c": "g",
+   "start": 0.281,
+   "end": 0.321
+  },
+  {
+   "c": "h",
+   "start": 0.321,
+   "end": 0.341
+  },
+  {
+   "c": "t",
+   "start": 0.341,
+   "end": 0.381
+  },
+  {
+   "c": " ",
+   "start": 0.381,
+   "end": 0.421
+  },
+  {
+   "c": "t",
+   "start": 0.421,
+   "end": 0.441
+  },
+  {
+   "c": "h",
+   "start": 0.441,
+   "end": 0.482
+  },
+  {
+   "c": "e",
+   "start": 0.482,
+   "end": 0.502
+  },
+  {
+   "c": " ",
+   "start": 0.502,
+   "end": 0.602
+  },
+  {
+   "c": "b",
+   "start": 0.602,
+   "end": 0.803
+  },
+  {
+   "c": "o",
+   "start": 0.803,
+   "end": 0.883
+  },
+  {
+   "c": "x",
+   "start": 0.883,
+   "end": 0.903
+  },
+  {
+   "c": ".",
+   "start": 0.903,
+   "end": 0.903
+  },
+  {
+   "c": " ",
+   "start": 0.903,
+   "end": 1.425
+  },
+  {
+   "c": "T",
+   "start": 1.425,
+   "end": 1.445
+  },
+  {
+   "c": "h",
+   "start": 1.445,
+   "end": 1.505
+  },
+  {
+   "c": "e",
+   "start": 1.505,
+   "end": 1.525
+  },
+  {
+   "c": " ",
+   "start": 1.525,
+   "end": 1.605
+  },
+  {
+   "c": "t",
+   "start": 1.605,
+   "end": 1.726
+  },
+  {
+   "c": "a",
+   "start": 1.726,
+   "end": 1.826
+  },
+  {
+   "c": "p",
+   "start": 1.826,
+   "end": 1.866
+  },
+  {
+   "c": "e",
+   "start": 1.866,
+   "end": 1.906
+  },
+  {
+   "c": " ",
+   "start": 1.906,
+   "end": 2.007
+  },
+  {
+   "c": "I",
+   "start": 2.007,
+   "end": 2.027
+  },
+  {
+   "c": " ",
+   "start": 2.027,
+   "end": 2.087
+  },
+  {
+   "c": "c",
+   "start": 2.087,
+   "end": 2.107
+  },
+  {
+   "c": "o",
+   "start": 2.107,
+   "end": 2.147
+  },
+  {
+   "c": "u",
+   "start": 2.147,
+   "end": 2.167
+  },
+  {
+   "c": "l",
+   "start": 2.167,
+   "end": 2.207
+  },
+  {
+   "c": "d",
+   "start": 2.207,
+   "end": 2.247
+  },
+  {
+   "c": "n",
+   "start": 2.247,
+   "end": 2.287
+  },
+  {
+   "c": "'",
+   "start": 2.287,
+   "end": 2.308
+  },
+  {
+   "c": "t",
+   "start": 2.308,
+   "end": 2.348
+  },
+  {
+   "c": " ",
+   "start": 2.348,
+   "end": 2.388
+  },
+  {
+   "c": "g",
+   "start": 2.388,
+   "end": 2.468
+  },
+  {
+   "c": "i",
+   "start": 2.468,
+   "end": 2.508
+  },
+  {
+   "c": "v",
+   "start": 2.508,
+   "end": 2.528
+  },
+  {
+   "c": "e",
+   "start": 2.528,
+   "end": 2.568
+  },
+  {
+   "c": " ",
+   "start": 2.568,
+   "end": 2.629
+  },
+  {
+   "c": "a",
+   "start": 2.629,
+   "end": 2.709
+  },
+  {
+   "c": "w",
+   "start": 2.709,
+   "end": 2.829
+  },
+  {
+   "c": "a",
+   "start": 2.829,
+   "end": 2.849
+  },
+  {
+   "c": "y",
+   "start": 2.849,
+   "end": 2.95
+  },
+  {
+   "c": ".",
+   "start": 2.95,
+   "end": 2.95
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He",
+   "start": 0.04,
+   "end": 0.1
+  },
+  {
+   "w": "bought",
+   "start": 0.181,
+   "end": 0.381
+  },
+  {
+   "w": "the",
+   "start": 0.421,
+   "end": 0.502
+  },
+  {
+   "w": "box.",
+   "start": 0.602,
+   "end": 0.903
+  },
+  {
+   "w": "The",
+   "start": 1.425,
+   "end": 1.525
+  },
+  {
+   "w": "tape",
+   "start": 1.605,
+   "end": 1.906
+  },
+  {
+   "w": "I",
+   "start": 2.007,
+   "end": 2.027
+  },
+  {
+   "w": "couldn't",
+   "start": 2.087,
+   "end": 2.348
+  },
+  {
+   "w": "give",
+   "start": 2.388,
+   "end": 2.568
+  },
+  {
+   "w": "away.",
+   "start": 2.629,
+   "end": 2.95
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "9d3889aa6ef3df3f",
+  "sound": {
+   "from": 0.03,
+   "to": 2.95
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "I",
+    "by": 0.267,
+    "timing": 1.74,
+    "tool": 2.007
+   },
+   "end": {
+    "w": "give",
+    "by": 0.268,
+    "timing": 2.3,
+    "tool": 2.568
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "He",
+   "bought"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.132,
+   "end": -0.116
+  },
+  {
+   "c": "H",
+   "start": -0.116,
+   "end": -0.108
+  },
+  {
+   "c": "e",
+   "start": -0.108,
+   "end": -0.1
+  },
+  {
+   "c": " ",
+   "start": -0.1,
+   "end": -0.06
+  },
+  {
+   "c": "b",
+   "start": -0.06,
+   "end": -0.02
+  },
+  {
+   "c": "o",
+   "start": -0.02,
+   "end": 0.012
+  },
+  {
+   "c": "u",
+   "start": 0.012,
+   "end": 0.044
+  },
+  {
+   "c": "g",
+   "start": 0.044,
+   "end": 0.076
+  },
+  {
+   "c": "h",
+   "start": 0.076,
+   "end": 0.108
+  },
+  {
+   "c": "t",
+   "start": 0.108,
+   "end": 0.14
+  },
+  {
+   "c": " ",
+   "start": 0.14,
+   "end": 0.22
+  },
+  {
+   "c": "t",
+   "start": 0.22,
+   "end": 0.247
+  },
+  {
+   "c": "h",
+   "start": 0.247,
+   "end": 0.273
+  },
+  {
+   "c": "e",
+   "start": 0.273,
+   "end": 0.3
+  },
+  {
+   "c": " ",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": "b",
+   "start": 0.38,
+   "end": 0.54
+  },
+  {
+   "c": "o",
+   "start": 0.54,
+   "end": 0.7
+  },
+  {
+   "c": "x",
+   "start": 0.7,
+   "end": 0.86
+  },
+  {
+   "c": ".",
+   "start": 0.86,
+   "end": 1.02
+  },
+  {
+   "c": " ",
+   "start": 1.02,
+   "end": 1.18
+  },
+  {
+   "c": "T",
+   "start": 1.18,
+   "end": 1.233
+  },
+  {
+   "c": "h",
+   "start": 1.233,
+   "end": 1.287
+  },
+  {
+   "c": "e",
+   "start": 1.287,
+   "end": 1.34
+  },
+  {
+   "c": " ",
+   "start": 1.34,
+   "end": 1.5
+  },
+  {
+   "c": "t",
+   "start": 1.5,
+   "end": 1.54
+  },
+  {
+   "c": "a",
+   "start": 1.54,
+   "end": 1.58
+  },
+  {
+   "c": "p",
+   "start": 1.58,
+   "end": 1.62
+  },
+  {
+   "c": "e",
+   "start": 1.62,
+   "end": 1.66
+  },
+  {
+   "c": " ",
+   "start": 1.66,
+   "end": 1.74
+  },
+  {
+   "c": "I",
+   "start": 1.74,
+   "end": 1.82
+  },
+  {
+   "c": " ",
+   "start": 1.82,
+   "end": 1.9
+  },
+  {
+   "c": "c",
+   "start": 1.9,
+   "end": 1.913
+  },
+  {
+   "c": "o",
+   "start": 1.913,
+   "end": 1.927
+  },
+  {
+   "c": "u",
+   "start": 1.927,
+   "end": 1.94
+  },
+  {
+   "c": "l",
+   "start": 1.94,
+   "end": 1.953
+  },
+  {
+   "c": "d",
+   "start": 1.953,
+   "end": 1.967
+  },
+  {
+   "c": "n",
+   "start": 1.967,
+   "end": 1.98
+  },
+  {
+   "c": "'",
+   "start": 1.98,
+   "end": 2.06
+  },
+  {
+   "c": "t",
+   "start": 2.06,
+   "end": 2.14
+  },
+  {
+   "c": " ",
+   "start": 2.14,
+   "end": 2.22
+  },
+  {
+   "c": "g",
+   "start": 2.22,
+   "end": 2.24
+  },
+  {
+   "c": "i",
+   "start": 2.24,
+   "end": 2.26
+  },
+  {
+   "c": "v",
+   "start": 2.26,
+   "end": 2.28
+  },
+  {
+   "c": "e",
+   "start": 2.28,
+   "end": 2.3
+  },
+  {
+   "c": " ",
+   "start": 2.3,
+   "end": 2.38
+  },
+  {
+   "c": "a",
+   "start": 2.38,
+   "end": 2.46
+  },
+  {
+   "c": "w",
+   "start": 2.46,
+   "end": 2.54
+  },
+  {
+   "c": "a",
+   "start": 2.54,
+   "end": 2.62
+  },
+  {
+   "c": "y",
+   "start": 2.62,
+   "end": 2.7
+  },
+  {
+   "c": ".",
+   "start": 2.7,
+   "end": 2.94
+  }
+ ]
+}
