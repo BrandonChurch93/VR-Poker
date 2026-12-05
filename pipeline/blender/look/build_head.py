@@ -2374,6 +2374,15 @@ def fit_blink(H, tier):
                 d_scaled[:, 2] += 0.0020 * lower_m
                 # Pull outer/inner corner seam very slightly forward (-Y) so no recessed dark crease shows
                 d_scaled[:, 1] -= 0.0012 * (upper_m + lower_m)
+                # B410 (2): keep closed-blink lid rim seated on eyeball surface (0.18..0.22 mm, < 0.30 mm median)
+                d_rest = np.linalg.norm(base - c[None], axis=1)
+                rim_mask = (H["part"] == "skin") & (d_rest < r + 0.0008) & (dv[:, 1] < 0.001)
+                P_b = base[rim_mask] + d_scaled[rim_mask]
+                rel_b = P_b - c[None]
+                rad_b = np.maximum(np.linalg.norm(rel_b, axis=1), 1e-8)
+                target_r = r + 0.00018
+                P_proj = c[None] + (rel_b / rad_b[:, None]) * target_r
+                d_scaled[rim_mask] = P_proj - base[rim_mask]
             H["shapes"]["eyeBlink" + name] = d_scaled
         after = eye_showing(base + H["shapes"]["eyeBlink" + name], tris, c, r)[0]
         out[name.lower()] = dict(front_points=front, showing_open=open_n, showing_at_1_before=before, scale=gain, showing_at_1=after, shut_at=1.0 if after == 0 else None)

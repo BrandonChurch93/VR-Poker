@@ -2729,6 +2729,16 @@ def apply_pass19_laugh_smile_shapes(H):
             w_neck_fade = w_neck_fade * is_skin.astype(np.float64)
             D *= (1.0 - w_neck_fade[:, None])
 
+            # (e) B418 (1) laugh front: Smooth lateral marionette transition below both mouth corners
+            # so jawOpen never carves a sharp vertical slit/flap from the viewer-left corner down to the jaw.
+            w_jaw_mar = (
+                is_skin.astype(np.float64)
+                * _sm(0.022, 0.036, np.abs(x)) * (1.0 - _sm(0.078, 0.098, np.abs(x)))
+                * _sm(-0.145, -0.120, z) * (1.0 - _sm(-0.056, -0.042, z))
+                * (1.0 - _sm(0.008, 0.034, y))
+            )
+            D = _lap_smooth_delta(D, w_jaw_mar, iters=20, lam=0.55)
+
             shapes_dict["jawOpen"] = D
             if log:
                 mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
@@ -2769,14 +2779,15 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.38 * w_outer_ulip_c), D[:, 2])
             D[:, 2] += 0.0055 * w_inner_ulip * (0.5 + 0.5 * w_side)
             # Lift outer upper lip gently so wide upper teeth row shows across the wedge
+            # (tame +X outward point on cigar side so upper lip wraps cleanly without a sharp notch)
             w_ulip_lat = (
                 is_skin.astype(np.float64)
                 * _sm(0.014, 0.024, ax) * (1.0 - _sm(0.044, 0.056, ax))
                 * (1.0 - _sm(-0.018, -0.006, y))
                 * _sm(-0.072, -0.064, z) * (1.0 - _sm(-0.052, -0.044, z))
             )
-            D[:, 2] += 0.0024 * w_ulip_lat
-            D[:, 0] += sgn * 0.0045 * w_ulip_lat
+            D[:, 2] += 0.0020 * w_ulip_lat
+            D[:, 0] += sgn * (0.0014 if sgn > 0.0 else 0.0030) * w_ulip_lat
             # Remove backward +dY pull on outer upper lip & philtrum and push forward (-3.6 mm)
             D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.92 * w_outer_ulip_w), D[:, 1])
             D[:, 1] -= 0.0036 * w_outer_ulip_c * (0.5 + 0.5 * w_side)
@@ -2897,30 +2908,28 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 1] -= 0.0018 * w_roll
             D[:, 2] += 0.0018 * w_roll
 
-            # (f) Pass 20 (b) 2: Strict lateral silhouette guard — damp outward +X on lateral cheeks/jowls
-            # so cheeks NEVER bulge outside the head's outline at any step of the ramp (0..100%).
+            # (f) B418 (1) laugh front: Smooth lateral taper instead of a hard 60mm brick wall
+            # (the old m_lat_cap at ax>60mm crushed lateral smile displacement into 179-deg vertical
+            # accordion slits/flaps on both lower cheeks!). Taper outward +X smoothly from 34..84 mm
+            # and diffuse deltas across the entire mouth-corner, cigar-notch, and lower-cheek zone.
             w_lat_x = (
                 is_skin.astype(np.float64)
-                * _sm(0.044, 0.062, ax)
-                * _sm(-0.130, -0.098, z) * (1.0 - _sm(-0.004, 0.018, z))
+                * _sm(0.034, 0.082, ax)
+                * _sm(-0.140, -0.100, z) * (1.0 - _sm(-0.004, 0.018, z))
                 * (1.0 - _sm(0.026, 0.062, y))
             )
             outward_x = sgn * D[:, 0]
-            D[:, 0] = np.where(outward_x > 0.0, D[:, 0] * (1.0 - 0.92 * w_lat_x), D[:, 0])
-            # Hard outline cap: lateral cheek |x + dX| never exceeds rest |x| + 0.5 mm
-            m_lat_cap = is_skin & (ax > 0.060) & (z > -0.120) & (z < 0.010) & (y < 0.040)
-            over_x = np.maximum(0.0, (ax + sgn * D[:, 0]) - (ax + 0.0005))
-            D[:, 0] -= sgn * np.where(m_lat_cap, over_x, 0.0)
+            D[:, 0] = np.where(outward_x > 0.0, D[:, 0] * (1.0 - 0.88 * w_lat_x), D[:, 0])
 
-            # Local Laplacian delta smoothing across the corner & nasolabial skin zone to eliminate
-            # single-edge cliffs and self-folding pinches while preserving inner lip back-face & head outline
+            # Wide Laplacian delta smoothing across mouth corner, cigar-lip contact, & lower cheek/jaw
+            # to remove jagged corner flap, viewer-right lower cheek slits, and cigar lip notch.
             w_cor_smooth = (
                 is_skin.astype(np.float64)
-                * _sm(0.036, 0.046, ax) * (1.0 - _sm(0.078, 0.094, ax))
-                * _sm(-0.098, -0.084, z) * (1.0 - _sm(-0.034, -0.022, z))
-                * (1.0 - _sm(0.006, 0.028, y))
+                * _sm(0.020, 0.032, ax) * (1.0 - _sm(0.082, 0.102, ax))
+                * _sm(-0.138, -0.112, z) * (1.0 - _sm(-0.032, -0.018, z))
+                * (1.0 - _sm(0.008, 0.034, y))
             )
-            D = _lap_smooth_delta(D, w_cor_smooth, iters=10, lam=0.55)
+            D = _lap_smooth_delta(D, w_cor_smooth, iters=22, lam=0.55)
 
             shapes_dict[k] = D
             if log:
@@ -3070,18 +3079,22 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 2] += 0.0048 * w_apple
             D[:, 1] -= 0.0038 * w_apple
 
-            # Strict lateral silhouette guard: damp outward +X on lateral cheeks by 90% + hard outline cap
+            # Smooth lateral taper instead of a hard 60mm brick wall (prevents cheek/jaw vertical slits)
             w_cs_lat_x = (
                 is_skin.astype(np.float64)
-                * _sm(0.044, 0.062, ax)
-                * _sm(-0.120, -0.090, z) * (1.0 - _sm(-0.004, 0.018, z))
+                * _sm(0.036, 0.084, ax)
+                * _sm(-0.125, -0.090, z) * (1.0 - _sm(-0.004, 0.018, z))
                 * (1.0 - _sm(0.024, 0.056, y))
             )
             outward_x = sgn * D[:, 0]
-            D[:, 0] = np.where(outward_x > 0.0, D[:, 0] * (1.0 - 0.90 * w_cs_lat_x), D[:, 0])
-            m_lat_cap = is_skin & (ax > 0.060) & (z > -0.115) & (z < 0.010) & (y < 0.040)
-            over_x = np.maximum(0.0, (ax + sgn * D[:, 0]) - (ax + 0.0005))
-            D[:, 0] -= sgn * np.where(m_lat_cap, over_x, 0.0)
+            D[:, 0] = np.where(outward_x > 0.0, D[:, 0] * (1.0 - 0.88 * w_cs_lat_x), D[:, 0])
+            w_cs_smooth = (
+                is_skin.astype(np.float64)
+                * _sm(0.016, 0.024, ax) * (1.0 - _sm(0.072, 0.090, ax))
+                * _sm(-0.080, -0.064, z) * (1.0 - _sm(-0.002, 0.004, z))
+                * (1.0 - _sm(0.004, 0.024, y))
+            )
+            D = _lap_smooth_delta(D, w_cs_smooth, iters=12, lam=0.50)
 
             # (d) Eyeball clearance guard: use real eyeball radius + 0.16 mm (Pass 20 (b) 5)
             ec = eye_centers[side]
@@ -3290,16 +3303,164 @@ def apply_pass19_laugh_smile_shapes(H):
                         for ri, damp in ((0, 1.0), (1, 0.72), (2, 0.35)):
                             if ri < len(rings):
                                 D[rings[ri]] *= (1.0 - damp)
-                    # Project deformed lid rim onto R + 0.22 mm for EVERY shape
-                    r_target = er + 0.00022
+                    # Smooth wavy lower-lid deltas on squint keys along the lid rim & collar rings
+                    if k in ("cheekSquintLeft", "eyeSquintLeft") and side == "Left" or \
+                       k in ("cheekSquintRight", "eyeSquintRight") and side == "Right":
+                        lid_w = np.zeros(len(V_ref), dtype=np.float64)
+                        for ri, rw in ((0, 1.0), (1, 0.85), (2, 0.55), (3, 0.25)):
+                            if ri < len(rings):
+                                lid_w[rings[ri]] = rw
+                        D = _lap_smooth_delta(D, lid_w, iters=10, lam=0.45)
+                    # Project deformed lid rim onto R + 0.18 mm for EVERY shape
+                    r_target = er + 0.00018
                     c_shape = _propagate_radial_corr(V_ref + D, ec, r_target, rings)
                     D += c_shape
                 shapes_dict[k] = D
+
+            # (6c) B410 (2) multi-pose 5%-step lid-edge clearance solver:
+            # Linear blends of chord-moving morphs (laugh, smile, scowl at 5%..100%) can dip inside
+            # the eyeball sphere mid-way (sagitta) even when 0% and 100% are outside. Push active
+            # lid-key deltas radially outward along (p(t) - ec) wherever min gap < +0.06 mm, while
+            # keeping median gap < 0.28 mm across every 5% step of laugh/smile/scowl and blink ends.
+            _b410_poses = [
+                ("laugh", {"jawOpen": 0.72, "mouthSmileLeft": 0.90, "mouthSmileRight": 0.90,
+                           "cheekSquintLeft": 0.80, "cheekSquintRight": 0.80,
+                           "eyeSquintLeft": 0.65, "eyeSquintRight": 0.65,
+                           "browInnerUp": 0.30, "mouthUpperUpLeft": 0.30, "mouthUpperUpRight": 0.30},
+                 [i * 0.05 for i in range(1, 21)]),
+                ("smile", {"mouthSmileLeft": 0.70, "mouthSmileRight": 0.70,
+                           "cheekSquintLeft": 0.40, "cheekSquintRight": 0.40},
+                 [i * 0.05 for i in range(1, 21)]),
+                ("scowl", {"browDownLeft": 0.60, "browDownRight": 0.60,
+                           "eyeSquintLeft": 0.30, "eyeSquintRight": 0.30,
+                           "noseSneerLeft": 0.25, "noseSneerRight": 0.25,
+                           "mouthFrownLeft": 0.30, "mouthFrownRight": 0.30,
+                           "mouthPressLeft": 0.25, "mouthPressRight": 0.25},
+                 [i * 0.05 for i in range(1, 21)]),
+                ("blink", {"eyeBlinkLeft": 1.0, "eyeBlinkRight": 1.0}, [1.0]),
+            ]
+            for _it in range(10):
+                any_fix = False
+                for side, (ec, er, rim_idx, rings) in eye_rings.items():
+                    r_min_req = er + 0.00007
+                    allowed = lid_shapes_left if side == "Left" else lid_shapes_right
+                    check_verts = np.unique(np.concatenate([rings[ri] for ri in range(min(3, len(rings)))]))
+                    for pname, mix, ts in _b410_poses:
+                        act = [(k, w) for k, w in mix.items() if k in shapes_dict and k in allowed]
+                        if not act:
+                            continue
+                        wsum = sum(w for _, w in act)
+                        if wsum < 1e-6:
+                            continue
+                        S = np.zeros((len(check_verts), 3), dtype=np.float64)
+                        for k, w in mix.items():
+                            if k in shapes_dict:
+                                S += w * shapes_dict[k][check_verts]
+                        # Find worst penetration across all steps t for each vertex
+                        worst_def = np.zeros(len(check_verts), dtype=np.float64)
+                        worst_u = np.zeros((len(check_verts), 3), dtype=np.float64)
+                        worst_t = np.ones(len(check_verts), dtype=np.float64)
+                        for t in ts:
+                            P_t = V_ref[check_verts] + t * S
+                            rel = P_t - ec[None, :]
+                            d = np.maximum(np.linalg.norm(rel, axis=1), 1e-8)
+                            deficit = r_min_req - d
+                            better = deficit > worst_def
+                            if np.any(better):
+                                worst_def[better] = deficit[better]
+                                worst_u[better] = rel[better] / d[better, None]
+                                worst_t[better] = t
+                        need = worst_def > 1e-6
+                        if np.any(need):
+                            any_fix = True
+                            # Need t * delta_r >= deficit -> delta_r = deficit / max(t, 0.25)
+                            push_mag = (worst_def[need] / np.maximum(worst_t[need], 0.25)) * 1.15
+                            push_vec = worst_u[need] * push_mag[:, None]
+                            v_need = check_verts[need]
+                            for k, w in act:
+                                shapes_dict[k][v_need] += (w / wsum) * push_vec
+                if not any_fix:
+                    break
+
+            # (6d) B418 (1) laugh front: Iterative lower-face dihedral-fold eliminator.
+            # Relax mouthSmileLeft/Right & jawOpen deltas wherever the deformed laugh mesh has
+            # sharp folded edges (>50 deg) in the mouth-corner / cigar-notch / lower-cheek zone.
+            _laugh_mix = {"jawOpen": 0.72, "mouthSmileLeft": 0.90, "mouthSmileRight": 0.90,
+                          "cheekSquintLeft": 0.80, "cheekSquintRight": 0.80,
+                          "eyeSquintLeft": 0.65, "eyeSquintRight": 0.65,
+                          "browInnerUp": 0.30, "mouthUpperUpLeft": 0.30, "mouthUpperUpRight": 0.30}
+            # Build edge -> adjacent skin face pairs once
+            _edge_faces = {}
+            for fi, poly in enumerate(skin_polys):
+                n_p = len(poly)
+                for ii in range(n_p):
+                    a, b = int(poly[ii]), int(poly[(ii + 1) % n_p])
+                    ek = (a, b) if a < b else (b, a)
+                    _edge_faces.setdefault(ek, []).append(fi)
+            _lf_edges = []
+            for (a, b), flist in _edge_faces.items():
+                if len(flist) == 2:
+                    mid = 0.5 * (V_ref[a] + V_ref[b])
+                    if -0.145 < mid[2] < -0.028 and 0.018 < abs(mid[0]) < 0.095 and mid[1] < 0.025:
+                        _lf_edges.append((a, b, flist[0], flist[1]))
+            for _fit in range(6):
+                P_l = V_ref.copy()
+                for k, w in _laugh_mix.items():
+                    if k in shapes_dict:
+                        P_l += w * shapes_dict[k]
+                # Face normals of skin_polys
+                fn_map = {}
+                fold_v = set()
+                for a, b, f0, f1 in _lf_edges:
+                    for fi in (f0, f1):
+                        if fi not in fn_map:
+                            p = skin_polys[fi]
+                            n = np.cross(P_l[p[1]] - P_l[p[0]], P_l[p[2]] - P_l[p[0]])
+                            nl = float(np.linalg.norm(n))
+                            fn_map[fi] = n / max(nl, 1e-12)
+                    dot = float(np.dot(fn_map[f0], fn_map[f1]))
+                    if dot < 0.64:  # > 50 deg fold
+                        fold_v.add(a)
+                        fold_v.add(b)
+                if not fold_v:
+                    break
+                # Expand 2 rings for smooth transition
+                ring1 = set(fold_v)
+                for v in fold_v:
+                    ring1.update(skin_adj.get(v, ()))
+                ring2 = set(ring1)
+                for v in ring1:
+                    ring2.update(skin_adj.get(v, ()))
+                fw = np.zeros(len(V_ref), dtype=np.float64)
+                for v in ring2:
+                    fw[v] = 0.40
+                for v in ring1:
+                    fw[v] = 0.75
+                for v in fold_v:
+                    fw[v] = 1.00
+                # Preserve inner lip rim (y > -0.018 and |x| < 0.028)
+                fw *= np.where((np.abs(x) < 0.026) & (y > -0.020), 0.0, 1.0)
+                for k in ("mouthSmileLeft", "mouthSmileRight", "jawOpen"):
+                    if k in shapes_dict:
+                        shapes_dict[k] = _lap_smooth_delta(shapes_dict[k], fw, iters=6, lam=0.55)
+                if log and _fit == 5:
+                    print(f"[b418_step1] laugh lower-face fold verts after 6 passes: {len(fold_v)}")
 
             if log and eye_rings:
                 for side, (ec, er, rim_idx, rings) in eye_rings.items():
                     g0 = (np.linalg.norm(V_ref[rim_idx] - ec[None, :], axis=1) - er) * 1000.0
                     print(f"[pass20_b5] {side} lid rim ({len(rim_idx)} rim / {len(rings[0])} core) rest gap: [{g0.min():+.3f}, {g0.max():+.3f}] mm")
+                    for pname, mix, ts in _b410_poses:
+                        wmin, wmed = 999.0, 0.0
+                        for t in [0.0] + ts:
+                            P_t = V_ref[rim_idx].copy()
+                            for k, w in mix.items():
+                                if k in shapes_dict:
+                                    P_t += (w * t) * shapes_dict[k][rim_idx]
+                            g = (np.linalg.norm(P_t - ec[None, :], axis=1) - er) * 1000.0
+                            wmin = min(wmin, float(g.min()))
+                            wmed = max(wmed, float(np.median(g)))
+                        print(f"  [b410_2] {side:5s} {pname:5s}: min={wmin:+.3f}mm max_med={wmed:.3f}mm")
 
     _apply_to(H["verts"], H["shapes"], H["part"], faces_arr=H.get("polys", H.get("faces")), log=True)
     if "rest0" in H and "shapes0" in H:
