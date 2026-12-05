@@ -56123,6 +56123,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:17 PM MT",
    "file": "out/work/sound/rest-cuts/G3.05.take1/G3.05.wav"
+  },
+  "5da1866c7d1125d187a93bc9d14597fd7c4ecd839638ebc630658f589f626458:small.en": {
+   "text": "Dead even! Split it!",
+   "words": [
+    {
+     "w": "Dead",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.276
+    },
+    {
+     "w": "even!",
+     "start": 0.42,
+     "end": 0.76,
+     "p": 0.467
+    },
+    {
+     "w": "Split",
+     "start": 1.18,
+     "end": 1.5,
+     "p": 0.939
+    },
+    {
+     "w": "it!",
+     "start": 1.5,
+     "end": 1.7,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:18 PM MT",
+   "file": "audio/voice/source/A7.21.take1.wav"
+  },
+  "548268774fc5ee6273908ca5567a4f7d5f24d977a637e83309b1b998db28df60:small.en": {
+   "text": "Dead even! Split it!",
+   "words": [
+    {
+     "w": "Dead",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.293
+    },
+    {
+     "w": "even!",
+     "start": 0.4,
+     "end": 0.74,
+     "p": 0.408
+    },
+    {
+     "w": "Split",
+     "start": 1.2,
+     "end": 1.48,
+     "p": 0.918
+    },
+    {
+     "w": "it!",
+     "start": 1.48,
+     "end": 1.66,
+     "p": 0.988
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:18 PM MT",
+   "file": "out/work/sound/rest-cuts/A7.21.take1/A7.21.wav"
   }
  },
  "rows": {
@@ -78556,6 +78620,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:17 PM MT"
+  },
+  "A7.21": {
+   "id": "A7.21",
+   "piece": "rest9",
+   "take": "A7.21.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Dead even, split it.",
+   "cut": {
+    "file": "audio/voice/source/A7.21.take1.wav",
+    "start": 0.02,
+    "end": 1.88
+   },
+   "sha256": "548268774fc5ee62",
+   "first": {
+    "model": "small.en",
+    "heard": "Dead even! Split it!",
+    "pass": true,
+    "want": [
+     "dead",
+     "even",
+     "split",
+     "it"
+    ],
+    "got": [
+     "dead",
+     "even",
+     "split",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:18 PM MT"
   }
  }
 }
