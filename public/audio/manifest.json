@@ -13178,6 +13178,33 @@
     "words": []
    }
   },
+  "F1.34": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/F1.34",
+     "seconds": 2.18,
+     "loop": null,
+     "lufs": -20.4,
+     "peakDb": -1.5,
+     "index": 0,
+     "id": "F1.34",
+     "take": 1,
+     "source": "audio/voice/cuts/F1.34.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.02,
+     "to": 2.06
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
   "radio.last_kiss_goodnight": {
    "kind": "music",
    "pieces": [
@@ -54166,6 +54193,68 @@
       },
       "lufs": -16.7,
       "timing": "public/audio/mp3/voice/F1.33.json"
+     }
+    }
+   },
+   {
+    "id": "F1.34",
+    "piece": "F1.34",
+    "speaker": "Donnie",
+    "kind": "sound",
+    "source": "audio/voice/cuts/F1.34.wav",
+    "gainDb": 0,
+    "seconds": 2.18,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 2.06
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/F1.34.ogg",
+      "bytes": 19610,
+      "sha256": "fc98790f909b54ba",
+      "seconds": 2.18,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 104640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.180 s on disk against 2.180 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -20.4,
+      "timing": "public/audio/opus/voice/F1.34.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/F1.34.mp3",
+      "bytes": 17876,
+      "sha256": "b559e1b6d406cf52",
+      "seconds": 2.18,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 104640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.180 s on disk against 2.180 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.7,
+      "timing": "public/audio/mp3/voice/F1.34.json"
      }
     }
    }

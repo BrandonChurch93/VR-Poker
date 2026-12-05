@@ -27530,6 +27530,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:54 AM MT",
    "file": "out/work/sound/rest-cuts/F1.33.take1/F1.33.wav"
+  },
+  "23b034861e752428290dcd45e4e3f9c0cadae33e884a6c088af1a62e4ccc8747:small.en": {
+   "text": "Ha ha ha ha ha ha ha!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.009
+    },
+    {
+     "w": "ha",
+     "start": 0.42,
+     "end": 0.42,
+     "p": 0.715
+    },
+    {
+     "w": "ha",
+     "start": 0.42,
+     "end": 0.82,
+     "p": 0.897
+    },
+    {
+     "w": "ha",
+     "start": 0.82,
+     "end": 1.56,
+     "p": 0.7
+    },
+    {
+     "w": "ha",
+     "start": 1.56,
+     "end": 1.96,
+     "p": 0.659
+    },
+    {
+     "w": "ha",
+     "start": 1.96,
+     "end": 2.02,
+     "p": 0.497
+    },
+    {
+     "w": "ha!",
+     "start": 2.02,
+     "end": 2.04,
+     "p": 0.36
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:01 AM MT",
+   "file": "audio/voice/source/F1.34.take1.wav"
+  },
+  "182726d566eedae867ed8415cf025eeccaf2d4c94db943d09a10e9c9c4e1c975:small.en": {
+   "text": "Ha ha ha ha ha ha ha!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.009
+    },
+    {
+     "w": "ha",
+     "start": 0.44,
+     "end": 0.44,
+     "p": 0.694
+    },
+    {
+     "w": "ha",
+     "start": 0.44,
+     "end": 0.82,
+     "p": 0.885
+    },
+    {
+     "w": "ha",
+     "start": 0.82,
+     "end": 1.56,
+     "p": 0.729
+    },
+    {
+     "w": "ha",
+     "start": 1.56,
+     "end": 1.96,
+     "p": 0.636
+    },
+    {
+     "w": "ha",
+     "start": 1.96,
+     "end": 1.98,
+     "p": 0.505
+    },
+    {
+     "w": "ha!",
+     "start": 1.98,
+     "end": 2.04,
+     "p": 0.422
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:01 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.34.take1/F1.34.wav"
   }
  },
  "rows": {
@@ -36830,6 +36930,48 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:54 AM MT"
+  },
+  "F1.34": {
+   "id": "F1.34",
+   "piece": "rest9",
+   "take": "F1.34.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.34.take1.wav",
+    "start": 0,
+    "end": 2.18
+   },
+   "sha256": "182726d566eedae8",
+   "first": {
+    "model": "small.en",
+    "heard": "Ha ha ha ha ha ha ha!",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:01 AM MT"
   }
  }
 }

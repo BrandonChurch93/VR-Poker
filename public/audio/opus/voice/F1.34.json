@@ -1,0 +1,135 @@
+{
+ "id": "F1.34",
+ "speaker": "Donnie",
+ "kind": "sound",
+ "piece": "F1.34",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "F1.34.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[a nervous laugh, thin and too quick] Ahehehehe.",
+ "scene": {
+  "file": "audio/voice/source/F1.34.take1.wav",
+  "start": 0,
+  "end": 2.18
+ },
+ "seconds": 2.18,
+ "words": null,
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.1,
+   "end": 1.12
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "noWord": {
+  "rule": "the lead's mails B582 (1) and B591, Dec 5, 2026",
+  "bursts": {
+   "count": 1,
+   "lengths": [
+    2.04
+   ],
+   "gaps": [],
+   "widest": 0,
+   "apart": false
+  },
+  "listenFirst": "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1 burst of 2.04 s, no gap (MEASURED). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+ },
+ "pulses": [
+  {
+   "start": 0.02,
+   "peak": 0.07,
+   "end": 0.23,
+   "level": -16.2,
+   "underLoudest": 3.4
+  },
+  {
+   "start": 0.23,
+   "peak": 0.28,
+   "end": 0.32,
+   "level": -15.7,
+   "underLoudest": 2.9
+  },
+  {
+   "start": 0.39,
+   "peak": 0.43,
+   "end": 0.48,
+   "level": -14.3,
+   "underLoudest": 1.5
+  },
+  {
+   "start": 0.55,
+   "peak": 0.62,
+   "end": 0.77,
+   "level": -28.3,
+   "underLoudest": 15.5
+  },
+  {
+   "start": 0.82,
+   "peak": 1.16,
+   "end": 1.28,
+   "level": -12.8,
+   "underLoudest": 0
+  },
+  {
+   "start": 1.28,
+   "peak": 1.35,
+   "end": 1.42,
+   "level": -13.7,
+   "underLoudest": 0.9
+  },
+  {
+   "start": 1.44,
+   "peak": 1.5,
+   "end": 1.55,
+   "level": -15.8,
+   "underLoudest": 3
+  },
+  {
+   "start": 1.61,
+   "peak": 1.65,
+   "end": 1.71,
+   "level": -18.2,
+   "underLoudest": 5.4
+  },
+  {
+   "start": 1.78,
+   "peak": 1.85,
+   "end": 1.88,
+   "level": -19.7,
+   "underLoudest": 6.9
+  },
+  {
+   "start": 1.97,
+   "peak": 2.04,
+   "end": 2.06,
+   "level": -24.5,
+   "underLoudest": 11.7
+  }
+ ],
+ "pulsesBy": {
+  "how": "slices of 10 ms by RMS, evened over 3 slices; a slice sounds within 25 dB of the loudest; two tops are two pulses where the level between them falls 6 dB or more under the lower top (pipeline/sound/lib/laugh.mjs, laughPulses)",
+  "times": "seconds from the start of this file, to 10 ms: where the pulse starts, where it is loudest (peak), where it ends",
+  "level": "the pulse's loudest evened slice, RMS, in dB against full scale, read on the cut before the ship's level (the shipped file is lower by the ship's gain, the same for every pulse); underLoudest is how far that is under the loudest pulse of this file, and holds at any gain",
+  "note": "MEASURED from the cut. The row has no word, so this is what a face can wear (the lead's mail B511, Dec 5, 2026). Whether each pulse is heard as a beat of the laugh is UNKNOWN: nobody has heard it."
+ },
+ "wordTimes": [],
+ "timing": {
+  "passed": true,
+  "state": "no words",
+  "by": "nothing to time",
+  "why": "the row has no spoken word",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": null,
+  "cut": "182726d566eedae8",
+  "sound": {
+   "from": 0.02,
+   "to": 2.06
+  },
+  "firstWordAfterSound": null
+ }
+}
