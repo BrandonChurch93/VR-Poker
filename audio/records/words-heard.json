@@ -15052,6 +15052,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:18 AM MT",
    "file": "out/work/sound/rest-cuts/B1.07.take1/B1.07.wav"
+  },
+  "43c1ccd2148cc509f65886b4a919e49b1a27a6423bf762495d82c1d12e00c753:small.en": {
+   "text": "Fold.",
+   "words": [
+    {
+     "w": "Fold.",
+     "start": 0,
+     "end": 0.84,
+     "p": 0.657
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:19 AM MT",
+   "file": "audio/voice/source/A6.64.take1.wav"
+  },
+  "64b3babc9a4b0e363853709fb0f9f3ae50ce6a3cb069f046b1f976b31bded48c:small.en": {
+   "text": "Fold.",
+   "words": [
+    {
+     "w": "Fold.",
+     "start": 0,
+     "end": 0.7,
+     "p": 0.552
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:19 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.64.take1/A6.64.wav"
   }
  },
  "rows": {
@@ -19321,6 +19349,44 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:18 AM MT"
+  },
+  "A6.64": {
+   "id": "A6.64",
+   "piece": "rest9",
+   "take": "A6.64.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Fold.",
+   "cut": {
+    "file": "audio/voice/source/A6.64.take1.wav",
+    "start": 0.14,
+    "end": 1.35
+   },
+   "sha256": "64b3babc9a4b0e36",
+   "first": {
+    "model": "small.en",
+    "heard": "Fold.",
+    "pass": true,
+    "want": [
+     "fold"
+    ],
+    "got": [
+     "fold"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:19 AM MT"
   }
  }
 }

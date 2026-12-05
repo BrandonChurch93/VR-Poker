@@ -4786,6 +4786,39 @@
     ]
    }
   },
+  "A6.64": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.64",
+     "seconds": 1.21,
+     "loop": null,
+     "lufs": -24.2,
+     "peakDb": -8.9,
+     "index": 0,
+     "id": "A6.64",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.64.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.09
+    },
+    "firstWordAfterSound": 0.39,
+    "words": [
+     {
+      "w": "Fold.",
+      "start": 0.42,
+      "end": 0.9
+     }
+    ]
+   }
+  },
   "A6.66": {
    "kind": "line",
    "pieces": [
@@ -9787,6 +9820,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"I'll\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A6.64",
+   "id": "A6.64",
+   "piece": "A6.64",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Fold.\" starts at 0.42 s, the file sounds from 0.03 s, 0.39 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -32385,6 +32427,77 @@
       "timing": "public/audio/mp3/voice/A6.48.json"
      }
     }
+   },
+   {
+    "id": "A6.64",
+    "piece": "A6.64",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.64.wav",
+    "gainDb": 0,
+    "seconds": 1.21,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.09
+     },
+     "firstWordAfterSound": 0.39,
+     "words": [
+      {
+       "w": "Fold.",
+       "start": 0.42,
+       "end": 0.9
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.64.ogg",
+      "bytes": 11062,
+      "sha256": "8a4ba5d2aa0950d6",
+      "seconds": 1.21,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -8.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 58080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.210 s on disk against 1.210 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.9 dB against -8.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -24.2,
+      "timing": "public/audio/opus/voice/A6.64.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.64.mp3",
+      "bytes": 10196,
+      "sha256": "4c0b87e103006d5c",
+      "seconds": 1.21,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 58080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.210 s on disk against 1.210 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.0 dB against -8.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -24.5,
+      "timing": "public/audio/mp3/voice/A6.64.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Fold.\" starts at 0.42 s, the file sounds from 0.03 s, 0.39 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A6.66",
