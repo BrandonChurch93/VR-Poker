@@ -165,6 +165,19 @@ describe("a pair of the same words said, added on the lead's word (B778 (4))", (
     expect(same.some((s: { said: string; heard: string }) => /^(aw|a|race)$/.test(s.said) || /^(aw|of|raise)$/.test(s.heard))).toBe(false);
   });
 
+  it("'Pair.' heard as 'pear' is the row's word on the lead's word (B927 (1)), in every row; 'pair' heard as any other word is not", () => {
+    expect(same.some((s: { said: string; heard: string; added: string }) => s.said === "pair" && s.heard === "pear" && s.added.includes("B927 (1)") && s.added.includes("A9.07"))).toBe(true);
+    for (const heard of ["Pear", "Pear.", "PEAR", "Pair.", "PAIR"]) expect(hear("Pair.", heard).pass).toBe(true);
+    expect(hear("Pair of sevens.", "Pear of sevens.").pass).toBe(true);
+    expect(hearing({ spoken: "Pair.", heard: "Pear.", same: same.filter((s: { said: string }) => s.said !== "pair"), syllables: wordless.syllables }).pass).toBe(false);
+    for (const heard of ["Huh.", "Bear.", "Hair.", "Pare.", "Per.", "Peer.", "Prayer.", "Pears.", "Pairs.", "Paired.", "Pay.", "Air.", "Fair.", "Care.", "Spare.", ""]) expect(hear("Pair.", heard).pass).toBe(false);
+    // The word twice is still the word twice, in either spelling: the pair makes no second word pass.
+    expect(hear("Pair.", "Pear. Pear.").pass).toBe(false);
+    expect(hear("Pair.", "Pair. Pear.").pass).toBe(false);
+    // No other row's word turns into this one: the pair is read one way, the row's "pair" heard as "pear".
+    expect(same.filter((s: { said: string; heard: string }) => s.said === "pair" || s.heard === "pear").length).toBe(1);
+  });
+
   it("'in to fold' heard as 'into fold' is the row's words on the lead's word (B801 (1)); 'in the fold' is not", () => {
     expect(same.some((s: { said: string; heard: string; added: string }) => s.said === "in to" && s.heard === "into" && s.added.includes("B801 (1)") && s.added.includes("E2.03"))).toBe(true);
     const row = "There's a bet. One stack to call, two to raise. Or toss your cards in to fold.";
