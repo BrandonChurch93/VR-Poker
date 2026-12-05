@@ -814,3 +814,9 @@ Files: `kit/notes/voice-plays-by-line.md`, `kit/notes/voice-plays-by-line.json` 
 - The 60 rows without a voice that play most in `first`: 964 characters spoken, 2,349 with their tone tags; with them voiced the share in that run would be 75.6% (counted on the same plays). In `later`: 938 and 2,314; 79.7%. In `doing`: 861 and 2,205; 66.0%.
 - All 573 rows without a voice: 15,528 characters spoken, 27,986 with tone tags.
 - 59 rows played in no run: the 46 wordless sounds of block F1 (the script reaches them through its 12 cue rows, which are counted on their own rows; cues a night: first 2.4, later 2.7, doing 5.7) and 13 lines: `C1.03`, `D1.164`, `D1.165`, `D1.166`, `G5.15`, `H2.01` to `H2.08`. No run here has a siren, and none plays a trailer; whether that is why for each of the 13 is not looked into (UNKNOWN).
+
+## Dec 4, 10:45 PM MT: while the whole test runs (nothing heavy beside it)
+
+- B448 (4b), the readers of `src/core/standins/layout.ts` (MEASURED by a search of `src/`, `tests/`, `tools/`, `pipeline/` on `a028a3d9` for its three names `feltSpot`, `mouthOf`, `tableCentre` and for its path): NONE. No file imports it. `parts/PARTS.json` does not name it. Its last commit is `e0f27f8c`. So by the ruling it goes; the removal is one commit on the join with tsc, made when the whole test has ended.
+- Written, not yet run: `kit/notes/pace-against-drawn.probe.ts` (B448 3: the game's waits against what the men's bodies draw, played in the engine tick by tick) and `pipeline/look/bench/whole_game_join1/smoke3.mjs` (B449 3: the smoke three ways and the row with V1's copy).
+- The words' builder sent its list of the five `table.words.*` rows (10:40 PM MT). No row written: its commits `ca17f922` and `56589689` are not on the join.
