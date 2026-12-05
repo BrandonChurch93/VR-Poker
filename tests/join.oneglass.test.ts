@@ -362,6 +362,6 @@ describe("one glass is drawn at each of the four places, the table's (B510), and
       } finally {
         scene.dispose();
       }
-    }, 900000);
+    }, 600000);
   }
 });
