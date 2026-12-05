@@ -694,7 +694,7 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
             const row = sipGlassByVariant[b.variant % sipGlassByVariant.length];
             if (!row) continue;
             const cutAt = i === 0 ? actionSince : befores[i - 1]!.since;
-            const cutStep = Math.floor((cutAt - b.since) / k);
+            const cutStep = Math.floor((cutAt - k - b.since) / k);
             if (cutStep > row.grab && cutStep < row.back) {
               const carrySteps = Math.min(cutStep - row.grab, row.back - cutStep);
               endTick = Math.max(endTick, cutAt + (carrySteps + TRANSITION_BLEND_STEPS) * k);
@@ -895,9 +895,10 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
             glassSteps.performances["sal.action.sip.3"],
           ] as const;
           const sipRow = sipGlassByVariant[tc.sipVariant % sipGlassByVariant.length]!;
+          const lastSipStep = Math.max(0, tc.sipStep - 1);
           const carrySteps =
-            tc.sipStep > sipRow.grab && tc.sipStep < sipRow.back
-              ? Math.min(tc.sipStep - sipRow.grab, sipRow.back - tc.sipStep)
+            lastSipStep > sipRow.grab && lastSipStep < sipRow.back
+              ? Math.min(lastSipStep - sipRow.grab, sipRow.back - lastSipStep)
               : 0;
           const carryEndTick = sipTick + (carrySteps + TRANSITION_BLEND_STEPS) * k;
           const flatSteps = Math.max(TRANSITION_BLEND_STEPS, Math.ceil((carryEndTick - cutSince) / k));
