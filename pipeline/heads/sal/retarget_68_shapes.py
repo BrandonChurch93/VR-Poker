@@ -2494,15 +2494,33 @@ def assign_retargeted_uvs_and_bake_albedo(
         sc[:, 1] -= 0.007 * cheek_blush
         sc[:, 2] -= 0.010 * cheek_blush
 
-        # 5. Warm peach-pink lips (matching Unified Pass 17 fuller projecting lip roll)
-        lip_tint = (
-            np.exp(-0.5 * (sx / 0.030) ** 2)
-            * np.exp(-0.5 * ((sz - (-0.068)) / 0.011) ** 2)
-            * _smooth(0.000, -0.022, sy)
+        # 5. B592 (3)(c): Neutralize any projected pink/red smear on the philtrum / upper-lip skin above the mouth
+        #    and keep only subtle natural lip vermilion strictly on the sculpted lips.
+        _dz_lip = sz - (-0.0815 + 0.0030 * np.clip(sx / 0.028, -1.0, 1.0))
+        _ulip_pink_zone = (
+            (1.0 - _smooth(0.026, 0.042, np.abs(sx)))
+            * _smooth(0.003, 0.008, _dz_lip)
+            * (1.0 - _smooth(0.018, 0.025, _dz_lip))
+            * _smooth(-0.008, -0.032, sy)
         )
-        sc[:, 0] += 0.044 * lip_tint
-        sc[:, 1] -= 0.017 * lip_tint
-        sc[:, 2] -= 0.015 * lip_tint
+        _ulip_rg = sc[:, 0] - sc[:, 1]
+        _base_rg = float(cheek_clean_rgb[0] - cheek_clean_rgb[1])
+        _ulip_excess = np.clip((_ulip_rg - (_base_rg + 0.008)) / 0.08, 0.0, 1.0) * _ulip_pink_zone
+        _ulip_lum = (0.299 * sc[:, 0] + 0.587 * sc[:, 1] + 0.114 * sc[:, 2]) / max(
+            float(0.299 * cheek_clean_rgb[0] + 0.587 * cheek_clean_rgb[1] + 0.114 * cheek_clean_rgb[2]), 1e-6
+        )
+        _ulip_clean = np.clip(cheek_clean_rgb[None, :] * _ulip_lum[:, None], 0.0, 1.0)
+        sc = sc * (1.0 - 0.85 * _ulip_excess[:, None]) + _ulip_clean * (0.85 * _ulip_excess[:, None])
+
+        lip_tint = (
+            np.exp(-0.5 * (sx / 0.026) ** 2)
+            * _smooth(-0.015, -0.008, _dz_lip)
+            * (1.0 - _smooth(-0.001, 0.003, _dz_lip))
+            * _smooth(-0.012, -0.036, sy)
+        )
+        sc[:, 0] += 0.014 * lip_tint
+        sc[:, 1] -= 0.004 * lip_tint
+        sc[:, 2] -= 0.004 * lip_tint
 
         # 6. Warm crease AO: deeper upper-lid hood/lashline + crisp arched palpebral lid crease (B504 3b),
         #    lower under-eye bag crease, glabella "11" lines, forehead creases, alar/under-nose, sub-mental roll
@@ -3874,18 +3892,18 @@ def apply_pass19_step3_rest_sculpt(H):
         Q[:, 0] -= np.sign(x) * 0.0022 * w_chin_cor
         Q[:, 1] += 0.0014 * w_chin_cor
 
-        # --- Step 3(e): B592 (3)(b) Smooth, broad, taller rounded crown dome (W/H 0.82 -> ~0.74) ---
-        w_cr_z = _sm(0.042, 0.092, z)
-        w_cr_x = _sm(0.012, 0.052, ax)
-        # Broaden upper forehead/crown smoothly (+7.5 mm per side so dome is wide & round, never pinched at temples)
-        Q[:, 0] += np.sign(x) * 0.0075 * w_cr_z * w_cr_x * (1.0 - _sm(0.092, 0.125, ax))
+        # --- Step 3(e): B592 (3)(b) + B618 (1) Smooth, broad egg-shaped crown & temples (brow width -> ~0.98 W) ---
+        # Broaden temples smoothly across z=-20..+115 mm (+8.0 mm per side -> continuous round egg curve, zero temple horn)
+        w_cr_z = _sm(-0.020, 0.025, z) * (1.0 - _sm(0.068, 0.118, z))
+        w_cr_x = _sm(0.016, 0.056, ax)
+        Q[:, 0] += np.sign(x) * 0.0080 * w_cr_z * w_cr_x * (1.0 - _sm(0.095, 0.130, ax)) * (1.0 - _sm(0.090, 0.140, y))
         w_sh_x = _sm(0.020, 0.052, ax) * (1.0 - _sm(0.072, 0.096, ax))
         Q[:, 2] += 0.0010 * _sm(0.072, 0.094, z) * w_sh_x
         # Lift entire upper crown dome smoothly (+13.5 mm +Z) across full head width (no temple step)
         w_dome_tall = _sm(0.028, 0.092, z) * (1.0 - _sm(0.100, 0.145, ax)) * (1.0 - _sm(0.125, 0.185, y))
         Q[:, 2] += 0.0135 * w_dome_tall
 
-        # --- Step 3(f): B537 (e) + B549 (3) + B592 (3)(b) Ears, Pear-Shaped Lower Face / Jowls / Ball Chin / Double Chin ---
+        # --- Step 3(f): B537 (e) + B549 (3) + B592 (3)(b) + B618 (1) Ears, Egg-to-Jaw Outline / Ball Chin / Double Chin ---
         # 1. Lift & flare ONLY the ear pinna (y in 0.090..0.155) upward (+14 mm Z) and outward (+8.5 mm X)
         #    so the ear's widest rim sits at cheek_ear (dy=+42) matching F1 instead of drooping to nose_base.
         w_ear_x = _sm(0.088, 0.104, ax)
@@ -3896,31 +3914,78 @@ def apply_pass19_step3_rest_sculpt(H):
         Q[:, 1] -= 0.0040 * w_ear_base + 0.0030 * w_ear_mid
         Q[:, 2] += 0.0060 * w_ear_mid
 
-        # 2. Broaden & hang lower jowls smoothly from lower cheek down to jaw corner
-        #    so width at 0.85 H reaches ~0.92-0.95 W (F1 0.94) with a smooth U/pear outline (no mushroom flare).
-        w_jowl_out = (
-            _sm(0.050, 0.076, ax)
-            * _sm(-0.155, -0.120, z)
-            * (1.0 - _sm(-0.075, -0.052, z))
-            * (1.0 - _sm(0.105, 0.135, y))
-        )
-        Q[:, 0] += np.sign(x) * 0.0062 * w_jowl_out
-
-        # B592 (3)(b) Smooth heavy lower jowls (z = -168..-75 mm) filling the jaw taper cleanly + hanging jowl in side view
+        # 2. B618 (1): Egg silhouette running cleanly from cheeks down to lower jaw (zero pear bulge at mouth line)
+        #    while keeping width at 0.85 H >= 0.90 W (F1 0.94) and hanging jowl cushion in side view.
+        # Lower jaw / hanging jowl fullness concentrated at z = -175..-102 mm (below mouth line, zero mid-cheek bulge)
         w_jowl_low = (
-            _sm(0.038, 0.076, ax)
-            * _sm(-0.172, -0.136, z)
-            * (1.0 - _sm(-0.095, -0.062, z))
+            _sm(0.042, 0.076, ax)
+            * _sm(-0.175, -0.144, z)
+            * (1.0 - _sm(-0.122, -0.098, z))
             * (1.0 - _sm(0.065, 0.110, y))
         )
-        Q[:, 0] += np.sign(x) * 0.0125 * w_jowl_low
-        Q[:, 1] -= 0.0035 * w_jowl_low
-        Q[:, 2] -= 0.0090 * w_jowl_low
+        Q[:, 0] += np.sign(x) * 0.0085 * w_jowl_low
+        Q[:, 1] -= 0.0030 * w_jowl_low
+        Q[:, 2] -= 0.0095 * w_jowl_low
 
-        # B592 (3)(b) Labiomental fold directly under lower lip (z ~ -96 mm) separating lower lip from ball chin
+        # --- B592 (3)(c) THE MOUTH (inside _warp so all 68 shapes stay sparse -> film GLB <= 9.5 MB!) ---
+        # 1. Smooth vertical drop (-8.5 mm) of ENTIRE mouth as one rigid unit (ramp cleanly above upper lip at z=-66..-50 mm
+        #    so upper and lower lips drop together with zero lip-gap opening and zero shelf crease)
+        _w_mdrop = (
+            (1.0 - _sm(0.044, 0.076, ax))
+            * _sm(-0.126, -0.100, z)
+            * (1.0 - _sm(-0.066, -0.050, z))
+            * (1.0 - _sm(-0.002, 0.024, y))
+        )
+        Q[:, 2] -= 0.0085 * _w_mdrop
+        # 2. Level mouth rise from 12 deg -> ~7 deg
+        _z_m = Q[:, 2]
+        _w_mtilt = (
+            (1.0 - _sm(0.042, 0.066, ax))
+            * _sm(-0.114, -0.096, _z_m)
+            * (1.0 - _sm(-0.072, -0.062, _z_m))
+            * (1.0 - _sm(-0.006, 0.018, y))
+        )
+        Q[:, 2] -= 0.085 * np.clip(x, -0.036, 0.036) * _w_mtilt
+        # 3. Plump fleshy lower lip (~15 mm tall, projecting strongly forward -Y) & clean upper lip
+        _zm2 = Q[:, 2]
+        _z_seam = -0.0812 + 0.0026 * np.clip(x / 0.028, -1.0, 1.0) - 0.0035 * np.clip(x / 0.028, -1.2, 1.2) ** 2
+        _w_lo_vol = (
+            (1.0 - _sm(0.024, 0.044, ax))
+            * np.exp(-0.5 * ((_zm2 - (_z_seam - 0.0078)) / 0.0062) ** 2)
+            * (1.0 - _sm(-0.028, -0.008, y))
+        )
+        Q[:, 1] -= 0.0135 * _w_lo_vol
+        Q[:, 2] -= 0.0036 * _w_lo_vol * (1.0 - _sm(_z_seam - 0.004, _z_seam - 0.001, _zm2))
+        # Crisp curved under-lip border crease right beneath the lower lip pillow (z ~ z_seam - 15.5 mm)
+        _w_lo_border = (
+            (1.0 - _sm(0.022, 0.038, ax))
+            * np.exp(-0.5 * ((_zm2 - (_z_seam - 0.0155)) / 0.0038) ** 2)
+            * (1.0 - _sm(-0.028, -0.008, y))
+        )
+        Q[:, 1] += 0.0065 * _w_lo_border
+
+        _w_up_vol = (
+            (1.0 - _sm(0.026, 0.044, ax))
+            * np.exp(-0.5 * ((_zm2 - (_z_seam + 0.0052)) / 0.0042) ** 2)
+            * (1.0 - _sm(-0.028, -0.008, y))
+        )
+        Q[:, 1] -= 0.0072 * _w_up_vol
+
+        # 4. Cigar pocket wrap (x in +12..+38 mm): upper lip arches cleanly UP over cigar (no hanging lump),
+        #    lower lip cradles DOWN & FORWARD under cigar, cleft between them tucked back (+Y)
+        _w_cig_x = _sm(0.010, 0.022, x) * (1.0 - _sm(0.034, 0.046, x))
+        _w_cig_y = 1.0 - _sm(-0.024, -0.004, y)
+        _w_cig_up = _w_cig_x * _w_cig_y * np.exp(-0.5 * ((_zm2 - (_z_seam + 0.0095)) / 0.0055) ** 2)
+        _w_cig_lo = _w_cig_x * _w_cig_y * np.exp(-0.5 * ((_zm2 - (_z_seam - 0.0100)) / 0.0056) ** 2)
+        _w_cig_in = _w_cig_x * _w_cig_y * np.exp(-0.5 * ((_zm2 - _z_seam) / 0.0035) ** 2)
+        Q[:, 1] -= 0.0022 * _w_cig_up + 0.0082 * _w_cig_lo
+        Q[:, 1] += 0.0055 * _w_cig_in
+        Q[:, 2] += 0.0052 * _w_cig_up - 0.0048 * _w_cig_lo
+
+        # B592 (3)(b) Labiomental fold directly under fuller lower lip (z ~ -103 mm) separating lower lip from ball chin
         w_mento = (
             np.exp(-0.5 * (ax / 0.030) ** 2)
-            * np.exp(-0.5 * ((z - (-0.096)) / 0.0060) ** 2)
+            * np.exp(-0.5 * ((z - (-0.103)) / 0.0060) ** 2)
             * (1.0 - _sm(-0.022, -0.002, y))
         )
         Q[:, 1] += 0.0068 * w_mento
@@ -4145,21 +4210,42 @@ def apply_pass19_step3_rest_sculpt(H):
 
     V = H["verts"].copy()
     V_new = _warp(V)
-    # B583 (1): Seal the rest-pose lip gap (~2.8 mm open slit exposing dark cavity + grey teeth blocks beside cigar)
-    # so the upper and lower lips meet in one thin dark crease line like F1, while preserving cigar corner & jawOpen.
+    # B583 (1) + B592 (3)(c): Keep medial lip gap sealed + shift cigar anchor & ride ring to match lowered mouth
     if "part" in H:
-        _skin_m = (np.asarray(H["part"]) == "skin")
+        _part_arr = np.asarray(H["part"])
+        _skin_m = (_part_arr == "skin")
         _lx = V_new[:, 0]
         _ly = V_new[:, 1]
         _lz = V_new[:, 2]
-        # Seam centerline follows the mouth curve from x=-28 mm to x=+18 mm
-        _z_seam = -0.0726 - 0.0052 * np.clip(_lx / 0.026, -1.2, 1.2) ** 2
-        _w_lip_x = _sm(-0.028, -0.015, _lx) * (1.0 - _sm(0.010, 0.024, _lx))
-        _w_lip_y = 1.0 - _sm(-0.036, -0.022, _ly)  # front + inner lip rim only (y < -22 mm in Blender front)
-        _w_up_seal = _skin_m * _w_lip_x * _w_lip_y * _sm(_z_seam - 0.0005, _z_seam + 0.0012, _lz) * (1.0 - _sm(-0.066, -0.060, _lz))
-        _w_lo_seal = _skin_m * _w_lip_x * _w_lip_y * (1.0 - _sm(_z_seam - 0.0012, _z_seam + 0.0005, _lz)) * _sm(-0.088, -0.078, _lz)
-        V_new[:, 2] -= 0.0018 * _w_up_seal
-        V_new[:, 2] += 0.0018 * _w_lo_seal
+        _z_seam = -0.0818 + 0.0026 * np.clip(_lx / 0.028, -1.0, 1.0) - 0.0035 * np.clip(_lx / 0.028, -1.2, 1.2) ** 2
+        _w_lip_x = _sm(-0.030, -0.015, _lx) * (1.0 - _sm(0.010, 0.020, _lx))
+        _w_lip_y = 1.0 - _sm(-0.036, -0.022, _ly)
+        _w_up_seal = _skin_m * _w_lip_x * _w_lip_y * _sm(_z_seam - 0.0010, _z_seam + 0.0010, _lz) * (1.0 - _sm(_z_seam + 0.008, _z_seam + 0.015, _lz))
+        _w_lo_seal = _skin_m * _w_lip_x * _w_lip_y * (1.0 - _sm(_z_seam - 0.0010, _z_seam + 0.0010, _lz)) * _sm(_z_seam - 0.016, _z_seam - 0.006, _lz)
+        _seal_dz = -0.0034 * _w_up_seal + 0.0034 * _w_lo_seal
+        V_new[:, 2] += _seal_dz
+
+        # Shift cigar anchor to match lowered mouth (-10.0 mm Z) & tuck inner butt (+4.2 mm +Y) between parted lips,
+        # and re-anchor cigar ride ring to the exact 24 skin vertices nearest the cigar surface so jawOpen ride matches skin!
+        if H.get("cigar") is not None and "a0" in H["cigar"]:
+            _a0 = np.asarray(H["cigar"]["a0"], dtype=np.float64).copy()
+            _a0[0] -= 0.0015
+            _a0[1] += 0.0042
+            _a0[2] -= 0.0100
+            H["cigar"]["a0"] = _a0
+            H["cigar"].pop("ride_ring", None)
+            H["cigar"].pop("hold_ride", None)
+            _ax = np.asarray(H["cigar"]["axis"], dtype=np.float64)
+            _ax = _ax / max(float(np.linalg.norm(_ax)), 1e-8)
+            _skin_i = np.where(_skin_m)[0]
+            _S = V_new[_skin_i]
+            # Distance from each skin vertex to cigar cylinder segment [_a0 + 0*ax .. _a0 + 0.08*ax]
+            _rel = _S - _a0[None, :]
+            _t = np.clip(_rel @ _ax, 0.0, 0.08)
+            _closest = _a0[None, :] + _t[:, None] * _ax[None, :]
+            _d_rad = np.abs(np.linalg.norm(_S - _closest, axis=1) - 0.0085)
+            _order = np.argsort(_d_rad)[:24]
+            H["cigar"]["ring"] = _skin_i[_order]
     # B418 (1) Part B: smooth scalloped jaw/chin bottom ripples (z in -145..-98 mm, front/side)
     # using pure rest-pose Laplacian fairing on skin vertices so blendshape deltas stay exact.
     if "polys" in H and "part" in H:
@@ -4184,6 +4270,8 @@ def apply_pass19_step3_rest_sculpt(H):
         )
         V_sm = _laplacian_smooth(V_new, adj_c, np.maximum(w_jaw_sm, w_nostril_sm), iters=24, lam=0.45)
         jaw_delta = V_sm - V_new
+        if "_seal_dz" in locals():
+            jaw_delta[:, 2] += _seal_dz
         V_new = V_sm
         # B518 (6): Remove the dotted curved line across the front of the nose ball.
         # Cause: radial projection onto target_form snapped ICT's internal nostril-cavity pocket
