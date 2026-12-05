@@ -71,7 +71,11 @@ export const serveSideOf = (things: readonly Thing[] | undefined, serve: Readonl
   const t = servedThingOf(things, serve);
   if (t && things) {
     const way = serveWayOf(things, t);
-    if (way) return way.rest[0] < 0 ? "R" : "L";
+    if (way) {
+      if (way.side === -1) return "R";
+      if (way.side === 1) return "L";
+      return way.rest[0] < 0 ? "R" : "L";
+    }
     if (Number.isFinite(t.p[0]) && t.p[0] < 0) return "R";
   }
   return "L";
@@ -194,7 +198,12 @@ export const servePlanAt = (
     // Carry sub-phase: hand tracks `servePoseAt` exactly.
     if (tick <= way.downTick) {
       const pose = servePoseAt(things, thing, tick);
-      const target: Vec3 = [pose.p[0], pose.p[1], pose.p[2]];
+      const palm = way.palm ?? [0, 0, 0];
+      const target: Vec3 = [
+        pose.p[0] + palm[0],
+        pose.p[1] + palm[1],
+        pose.p[2] + palm[2],
+      ];
       // Compute smooth lean angle (0..MAX_SERVE_LEAN_RAD) from distance to rest shoulder.
       // `sal_hold` is ~0.076 m past the wrist, so effective straight-arm reach to `sal_hold` is
       // `palmReachM - 0.036`; start leaning smoothly well before full extension so the arm never locks.
@@ -229,15 +238,20 @@ export const servePlanAt = (
     const dirZ = len > 1e-5 ? dz / len : 1;
     // Follow-through push for the first 35%, then lift and ease back to rest over the remaining 65%.
     const pushMax = Math.min(0.05, len * 0.45);
-    const downY = Math.max(way.down[1], TABLE.feltY + 0.045);
-    const pushEnd: Vec3 = [way.down[0] + dirX * pushMax, downY, way.down[2] + dirZ * pushMax];
+    const palm = way.palm ?? [0, 0, 0];
+    const downPalm: Vec3 = [
+      way.down[0] + palm[0],
+      Math.max(way.down[1] + palm[1], TABLE.feltY + 0.045),
+      way.down[2] + palm[2],
+    ];
+    const pushEnd: Vec3 = [downPalm[0] + dirX * pushMax, downPalm[1], downPalm[2] + dirZ * pushMax];
     const sh = restShoulder[side];
-    const distDown = Math.hypot(way.down[0] - sh[0], way.down[1] - sh[1], way.down[2] - sh[2]);
-    const downLeanRad = Math.min(MAX_SERVE_LEAN_RAD, Math.max(0.25, clamp((distDown - (palmReachM - 0.06)) / 0.17, 0, 1)) * MAX_SERVE_LEAN_RAD);
+    const distDown = Math.hypot(downPalm[0] - sh[0], downPalm[1] - sh[1], downPalm[2] - sh[2]);
+    const downLeanRad = Math.min(MAX_SERVE_LEAN_RAD, Math.max(0.25, clamp((distDown - (palmReachM - 0.14)) / 0.16, 0, 1)) * MAX_SERVE_LEAN_RAD);
 
     if (v <= 0.35) {
       const pv = smoothstep01(v / 0.35);
-      const target = lerp3([way.down[0], downY, way.down[2]], pushEnd, pv);
+      const target = lerp3(downPalm, pushEnd, pv);
       return {
         phase,
         side,
@@ -531,17 +545,17 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
       }
     }
 
-    // Iterate up to 6 times so `sal_hold_{side}` converges onto `_tgt` to < 0.2 mm even after wristGuard.
-    for (let iter = 0; iter < 6; iter++) {
+    // Iterate up to 8 times so `middle_1_{side}` converges onto `_tgt` to < 1 mm even after wristGuard.
+    for (let iter = 0; iter < 8; iter++) {
       root.updateMatrixWorld(true);
       arm.hand.getWorldPosition(_wr);
       arm.hold.getWorldPosition(_ho);
       if (iter > 0 && _ho.distanceToSquared(_tgt) < 1e-8) break;
-      // Align hand->hold toward shoulder->target so the wrist extends naturally when reaching far.
+      // Align hand->hold along forearm->hand when carrying far so the wrist stays straight and never hits wristGuard.
       if (plan.carrying) {
-        arm.upper.getWorldPosition(_sh);
+        arm.fore.getWorldPosition(_el);
         _curVec.subVectors(_ho, _wr);
-        _wantVec.subVectors(_tgt, _sh);
+        _wantVec.subVectors(_tgt, _el);
         if (_curVec.lengthSq() > 1e-8 && _wantVec.lengthSq() > 1e-8) {
           _curVec.normalize();
           _wantVec.normalize();

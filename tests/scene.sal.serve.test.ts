@@ -14,6 +14,7 @@ import { SAL } from "../src/scenes/sal/character";
 import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
 import { MAX_SERVE_LEAN_RAD, servedThingOf, serveSideOf } from "../src/scenes/sal/built/serve";
+import salPlaces from "../src/scenes/sal/built/places.json";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
 import { makeManSystem } from "../src/scenes/sal/puppet/system";
 import { servePoseAt, serveWayOf, stepBought } from "../src/scenes/table/bought";
@@ -23,17 +24,19 @@ import { setTable } from "../src/scenes/table/setup";
 import { stepPaths } from "../src/scenes/table/cards";
 
 const EMPTY_INPUTS: Inputs = {
+  tick: 0,
   head: { p: [0, 1.25, 0.85], q: [0, 0, 0, 1] },
-  left: { wrist: { p: [-0.2, 0.9, 0.6], q: [0, 0, 0, 1] }, grip: 0, pinch: 0, button: false },
-  right: { wrist: { p: [0.2, 0.9, 0.6], q: [0, 0, 0, 1] }, grip: 0, pinch: 0, button: false },
-  ui: [],
+  hands: {
+    left: { tracked: false, wrist: { p: [-0.2, 0.9, 0.6], q: [0, 0, 0, 1] }, pinch: 0, curl: [0, 0, 0, 0, 0], joints: null },
+    right: { tracked: false, wrist: { p: [0.2, 0.9, 0.6], q: [0, 0, 0, 1] }, pinch: 0, curl: [0, 0, 0, 0, 0], joints: null },
+  },
+  presses: [],
 };
 
 const makeCtx = (seed = 7): Ctx => ({
   config,
   clock: clockNumbers(config),
   random: createRandom(seed),
-  tier: "film",
 });
 
 const stillFace = (world: World) => {
@@ -81,14 +84,16 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368)", () => {
       const man = await joinFromDisk(tier);
       seatSal(man, config);
 
-      for (const item of ["glass", "beer", "whiskey_bottle", "lighter", "peanuts"]) {
+      for (const item of ["glass", "beer", "whiskey_bottle", "lighter", "peanuts", "camera", "extinguisher", "dice"]) {
         const { world, ctx, salSys } = makeServeWorld(item, 11);
         const slideStart = 20;
         const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * ctx.clock.tickHz));
         const serve: ShopServe = { uid: `bought.${item}`, item, phase: "sliding", since: slideStart };
 
         let carryTicksChecked = 0;
+        let expectedCarryTicks = 0;
         let maxErrMm = 0;
+        let usedSide: "L" | "R" = "L";
         for (let tick = slideStart; tick <= slideStart + slideTicks; tick++) {
           stepServeTick(world, ctx, salSys, tick, serve);
           // Ensure Sal is in "serve" on the very first carry tick (system steps at 15 Hz, k=4).
@@ -101,20 +106,29 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368)", () => {
           if (!thing) continue;
           const way = serveWayOf(world.things.list, thing);
           if (!way || way.byFloor) continue;
+          expectedCarryTicks = way.downTick - way.fromTick + 1;
           if (tick >= way.fromTick && tick <= way.downTick) {
             man.drawAt(world, tick);
             const side = serveSideOf(world.things.list, serve);
+            usedSide = side;
             const gripBone = man.bones.find((b) => b.name === `middle_1_${side}`) ?? man.body.holds[side];
             const hold = worldPos(gripBone);
             const pose = servePoseAt(world.things.list, thing, tick);
-            const errM = Math.hypot(hold.x - pose.p[0], hold.y - pose.p[1], hold.z - pose.p[2]);
+            const palm = way.palm ?? [0, 0, 0];
+            const targetP: [number, number, number] = [
+              pose.p[0] + palm[0],
+              pose.p[1] + palm[1],
+              pose.p[2] + palm[2],
+            ];
+            const errM = Math.hypot(hold.x - targetP[0], hold.y - targetP[1], hold.z - targetP[2]);
             maxErrMm = Math.max(maxErrMm, errM * 1000);
-            expect(errM, `${tier} ${item} tick ${tick}: hold ${hold.toArray().map((n) => +n.toFixed(4))} vs thing ${pose.p.map((n) => +n.toFixed(4))}`).toBeLessThanOrEqual(0.01);
+            expect(errM, `${tier} ${item} (${side}) tick ${tick}: hold ${hold.toArray().map((n) => +n.toFixed(4))} vs palm ${targetP.map((n) => +n.toFixed(4))}`).toBeLessThanOrEqual(0.01);
             carryTicksChecked++;
           }
         }
+        expect(carryTicksChecked, `${tier} ${item} checked ALL carry ticks`).toBe(expectedCarryTicks);
         expect(carryTicksChecked, `${tier} ${item} carry ticks`).toBeGreaterThan(10);
-        console.log(`MEASURED serve carry grip (${tier}, ${item}): ${carryTicksChecked} ticks, maxErr=${maxErrMm.toFixed(3)} mm (limit 10 mm)`);
+        console.log(`MEASURED serve carry grip (${tier}, ${item}, hand=${usedSide}): ALL ${carryTicksChecked}/${expectedCarryTicks} ticks, maxErr=${maxErrMm.toFixed(3)} mm (limit 10 mm)`);
       }
       man.dispose();
     }
