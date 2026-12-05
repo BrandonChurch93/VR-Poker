@@ -1,0 +1,23 @@
+{
+  "commit": "b3f601b7be1d25c668c0a76e747c6f2f0e5d7984",
+  "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+  "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+  "left": {
+    "file": "eyes_turned_film_a.png",
+    "commit": "47487eb7556838a405e932d816c1c33972cf389b",
+    "frame": 1758
+  },
+  "right": {
+    "file": "eyes_turned_film_b.png",
+    "commit": "b3f601b7be1d25c668c0a76e747c6f2f0e5d7984",
+    "frame": 1758
+  },
+  "preset": "hand.whole",
+  "seed": 9,
+  "tier": "film",
+  "view": "eyes",
+  "takeSha256": "aad55a930faea7f8e4f71f87af955f3b5955a21ee99ef160718bc3e948c8a033",
+  "what": "two stills from the eyes side by side, each whole at 1785x765",
+  "made": "Dec 5, 2026, 9:41 AM MT",
+  "agent": "hands_unit_twentyfive"
+}
