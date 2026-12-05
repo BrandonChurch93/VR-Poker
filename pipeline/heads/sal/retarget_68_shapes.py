@@ -4093,6 +4093,21 @@ def apply_pass19_step3_rest_sculpt(H):
 
     V = H["verts"].copy()
     V_new = _warp(V)
+    # B583 (1): Seal the rest-pose lip gap (~2.8 mm open slit exposing dark cavity + grey teeth blocks beside cigar)
+    # so the upper and lower lips meet in one thin dark crease line like F1, while preserving cigar corner & jawOpen.
+    if "part" in H:
+        _skin_m = (np.asarray(H["part"]) == "skin")
+        _lx = V_new[:, 0]
+        _ly = V_new[:, 1]
+        _lz = V_new[:, 2]
+        # Seam centerline follows the mouth curve from x=-28 mm to x=+18 mm
+        _z_seam = -0.0726 - 0.0052 * np.clip(_lx / 0.026, -1.2, 1.2) ** 2
+        _w_lip_x = _sm(-0.028, -0.015, _lx) * (1.0 - _sm(0.010, 0.024, _lx))
+        _w_lip_y = 1.0 - _sm(-0.036, -0.022, _ly)  # front + inner lip rim only (y < -22 mm in Blender front)
+        _w_up_seal = _skin_m * _w_lip_x * _w_lip_y * _sm(_z_seam - 0.0005, _z_seam + 0.0012, _lz) * (1.0 - _sm(-0.066, -0.060, _lz))
+        _w_lo_seal = _skin_m * _w_lip_x * _w_lip_y * (1.0 - _sm(_z_seam - 0.0012, _z_seam + 0.0005, _lz)) * _sm(-0.088, -0.078, _lz)
+        V_new[:, 2] -= 0.0018 * _w_up_seal
+        V_new[:, 2] += 0.0018 * _w_lo_seal
     # B418 (1) Part B: smooth scalloped jaw/chin bottom ripples (z in -145..-98 mm, front/side)
     # using pure rest-pose Laplacian fairing on skin vertices so blendshape deltas stay exact.
     if "polys" in H and "part" in H:
