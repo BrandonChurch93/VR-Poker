@@ -1,5 +1,7 @@
 {
   "about": "Donnie's seated table actions and scripted acts, solved at 15 Hz (config.clock.puppetStepHz) as STEP-keyed animations with zero keys on neck or head (left free for the live look layer per src/faces/CONTRACT.md).",
+  "leanNote": "A pose's lean is the angle his spine is DRAWN at from upright, in radians, positive toward the table (the lead's rulings B607 (2), B611, B614, Dec 5, 2026). The rest (home) is -0.06: back, as it was drawn before. Before that ruling the builder turned the spine the other way than the number said and the numbers were written as moves from a rest of +0.06; they were rewritten once, each less 0.12, so that every pose travels from the rest as drawn by what it was written to travel from the rest as written. Twelve poses of the two men were kept as they were drawn (the number's sign turned): here the three money poses money_reach, bet_push, raise_push and the three set against his own head or body, chain_touch, pocket_reach, glass_sip. tests/men.lean.test.ts holds every pose to its number in the built file.",
+  "leanHeld": "Held short of the chair (the lead's ruling B614 (4), Dec 5, 2026): lean_back was -0.28, laugh_back -0.26 and fold_back -0.22 by the rule in leanNote; at -0.28 fourteen vertices of his back passed through his chair's back, the deepest by 13.5 mm (pipeline/look/bench/men_pace/clear.ts, rough tier), and his back met the chair at about -0.21. His rest itself stands 9.4 mm from the chair, so the ruling's 10 mm cannot be had at any lean back; the three are held at -0.16, 0.10 rad back from the rest, where nothing passes through.",
   "grips": {
     "rest":   {"thumb": 0.28, "index": 0.48, "middle": 0.56, "ring": 0.62, "pinky": 0.68},
     "cards":  {"thumb": 0.58, "index": 0.52, "middle": 0.58, "ring": 0.64, "pinky": 0.68},
@@ -13,107 +15,107 @@
   },
   "poses": {
     "home": {
-      "lean": 0.06, "side": 0.0, "twist": 0.0,
+      "lean": -0.06, "side": 0.0, "twist": 0.0,
       "L": {"at": [0.195, -0.345, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.215, -0.320, 0.785], "grip": "rest",  "roll": 0.15}
     },
     "chain_touch": {
-      "lean": 0.04, "side": -0.02, "twist": 0.04,
+      "lean": -0.04, "side": -0.02, "twist": 0.04,
       "L": {"at": [0.185, -0.335, 0.820], "grip": "cards", "roll": -0.30},
       "R": {"at": [-0.015, -0.175, 1.020], "grip": "pinch", "roll": -0.45}
     },
     "drum_up": {
-      "lean": 0.08, "side": 0.02, "twist": -0.03,
+      "lean": -0.04, "side": 0.02, "twist": -0.03,
       "L": {"at": [0.195, -0.345, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.205, -0.335, 0.820], "grip": "open",  "roll": 0.10}
     },
     "drum_down": {
-      "lean": 0.08, "side": 0.02, "twist": -0.03,
+      "lean": -0.04, "side": 0.02, "twist": -0.03,
       "L": {"at": [0.195, -0.345, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.205, -0.335, 0.778], "grip": "rest",  "roll": 0.15}
     },
     "cards_up": {
-      "lean": 0.12, "side": 0.03, "twist": 0.04,
+      "lean": 0.00, "side": 0.03, "twist": 0.04,
       "L": {"at": [0.135, -0.340, 0.940], "grip": "cards", "roll": -0.55},
       "R": {"at": [-0.065, -0.355, 0.910], "grip": "pinch", "roll": 0.45}
     },
     "cards_peek": {
-      "lean": 0.16, "side": -0.02, "twist": 0.06,
+      "lean": 0.04, "side": -0.02, "twist": 0.06,
       "L": {"at": [0.115, -0.315, 0.970], "grip": "cards", "roll": -0.60},
       "R": {"at": [-0.195, -0.330, 0.790], "grip": "rest",  "roll": 0.15}
     },
     "money_reach": {
-      "lean": 0.14, "side": -0.03, "twist": 0.06,
+      "lean": -0.14, "side": -0.03, "twist": 0.06,
       "L": {"at": [0.205, -0.330, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.025, -0.455, 0.778], "grip": "pinch", "roll": 0.10}
     },
     "bet_push": {
-      "lean": 0.22, "side": -0.02, "twist": 0.08,
+      "lean": -0.22, "side": -0.02, "twist": 0.08,
       "L": {"at": [0.200, -0.320, 0.830], "grip": "cards", "roll": -0.30},
       "R": {"at": [0.005, -0.545, 0.776], "grip": "push",  "roll": 0.05}
     },
     "raise_push": {
-      "lean": 0.28, "side": -0.04, "twist": 0.10,
+      "lean": -0.28, "side": -0.04, "twist": 0.10,
       "L": {"at": [0.195, -0.310, 0.825], "grip": "cards", "roll": -0.30},
       "R": {"at": [0.015, -0.585, 0.775], "grip": "push",  "roll": 0.05}
     },
     "knock_up": {
-      "lean": 0.10, "side": -0.02, "twist": 0.03,
+      "lean": -0.02, "side": -0.02, "twist": 0.03,
       "L": {"at": [0.195, -0.340, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.155, -0.395, 0.845], "grip": "knock", "roll": 0.05}
     },
     "knock_hit": {
-      "lean": 0.12, "side": -0.02, "twist": 0.04,
+      "lean": 0.00, "side": -0.02, "twist": 0.04,
       "L": {"at": [0.195, -0.340, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.155, -0.395, 0.774], "grip": "knock", "roll": 0.05}
     },
     "fold_toss": {
-      "lean": 0.16, "side": 0.04, "twist": -0.08,
+      "lean": 0.04, "side": 0.04, "twist": -0.08,
       "L": {"at": [0.045, -0.515, 0.785], "grip": "open",  "roll": -0.15},
       "R": {"at": [-0.220, -0.305, 0.785], "grip": "rest",  "roll": 0.15}
     },
     "fold_back": {
-      "lean": -0.10, "side": 0.02, "twist": -0.04,
+      "lean": -0.16, "side": 0.02, "twist": -0.04,
       "L": {"at": [0.225, -0.265, 0.790], "grip": "rest",  "roll": -0.10},
       "R": {"at": [-0.225, -0.265, 0.790], "grip": "rest",  "roll": 0.10}
     },
     "ask_gesture": {
-      "lean": 0.12, "side": -0.04, "twist": -0.12,
+      "lean": 0.00, "side": -0.04, "twist": -0.12,
       "L": {"at": [0.180, -0.355, 0.855], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.175, -0.405, 0.945], "grip": "two",   "roll": 0.20}
     },
     "swap_scoop": {
-      "lean": 0.20, "side": 0.02, "twist": -0.05,
+      "lean": 0.08, "side": 0.02, "twist": -0.05,
       "L": {"at": [0.145, -0.455, 0.785], "grip": "pinch", "roll": -0.20},
       "R": {"at": [-0.095, -0.495, 0.778], "grip": "pinch", "roll": 0.15}
     },
     "show_lay": {
-      "lean": 0.22, "side": 0.03, "twist": 0.05,
+      "lean": 0.10, "side": 0.03, "twist": 0.05,
       "L": {"at": [0.065, -0.510, 0.782], "grip": "open",  "roll": 0.35},
       "R": {"at": [-0.135, -0.460, 0.782], "grip": "open",  "roll": -0.25}
     },
     "pot_reach": {
-      "lean": 0.30, "side": 0.0, "twist": 0.0,
+      "lean": 0.18, "side": 0.0, "twist": 0.0,
       "L": {"at": [0.115, -0.575, 0.780], "grip": "sweep", "roll": -0.20},
       "R": {"at": [-0.115, -0.575, 0.780], "grip": "sweep", "roll": 0.20}
     },
     "pot_pull": {
-      "lean": 0.12, "side": 0.0, "twist": 0.0,
+      "lean": 0.00, "side": 0.0, "twist": 0.0,
       "L": {"at": [0.125, -0.425, 0.785], "grip": "sweep", "roll": -0.15},
       "R": {"at": [-0.105, -0.425, 0.785], "grip": "sweep", "roll": 0.15}
     },
     "pocket_reach": {
-      "lean": -0.05, "side": 0.06, "twist": 0.08,
+      "lean": 0.05, "side": 0.06, "twist": 0.08,
       "L": {"at": [0.195, -0.330, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.215, -0.145, 0.625], "grip": "pinch", "roll": 0.30}
     },
     "glass_grab": {
-      "lean": 0.10, "side": -0.05, "twist": -0.08,
+      "lean": -0.02, "side": -0.05, "twist": -0.08,
       "L": {"at": [0.195, -0.340, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.155, -0.455, 0.790], "grip": "glass", "roll": 0.25}
     },
     "glass_sip": {
-      "lean": -0.04, "side": -0.02, "twist": -0.04,
+      "lean": 0.04, "side": -0.02, "twist": -0.04,
       "L": {"at": [0.195, -0.330, 0.830], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.055, -0.245, 1.185], "grip": "glass", "roll": 0.45}
     },
@@ -123,27 +125,27 @@
       "R": {"at": [-0.235, -0.240, 0.795], "grip": "rest",  "roll": 0.10}
     },
     "laugh_back": {
-      "lean": -0.14, "side": -0.04, "twist": 0.06,
+      "lean": -0.16, "side": -0.04, "twist": 0.06,
       "L": {"at": [0.215, -0.280, 0.860], "grip": "cards", "roll": -0.30},
       "R": {"at": [-0.210, -0.320, 0.865], "grip": "open",  "roll": 0.15}
     },
     "laugh_slap": {
-      "lean": 0.14, "side": 0.03, "twist": -0.04,
+      "lean": 0.02, "side": 0.03, "twist": -0.04,
       "L": {"at": [0.195, -0.345, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.200, -0.355, 0.775], "grip": "open",  "roll": 0.10}
     },
     "lean_player": {
-      "lean": 0.18, "side": 0.08, "twist": 0.18,
+      "lean": 0.06, "side": 0.08, "twist": 0.18,
       "L": {"at": [0.215, -0.345, 0.840], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.145, -0.355, 0.790], "grip": "open",  "roll": 0.15}
     },
     "look_man": {
-      "lean": 0.08, "side": -0.05, "twist": -0.16,
+      "lean": -0.04, "side": -0.05, "twist": -0.16,
       "L": {"at": [0.195, -0.340, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.215, -0.320, 0.785], "grip": "rest",  "roll": 0.15}
     },
     "tell_eager": {
-      "lean": 0.20, "side": 0.02, "twist": 0.05,
+      "lean": 0.08, "side": 0.02, "twist": 0.05,
       "L": {"at": [0.155, -0.365, 0.910], "grip": "cards", "roll": -0.45},
       "R": {"at": [-0.180, -0.355, 0.815], "grip": "rest",  "roll": 0.12}
     }

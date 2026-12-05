@@ -200,14 +200,30 @@ describe("the answer to a use and the words on a buy (ruling B369)", () => {
     const order = all.filter((s) => s.moment === "G4.m04" || s.moment === "G4.m05").map((s) => s.lineId);
     expect(order).toEqual(["G4.05", "G4.06", "G4.07", "G4.08"]);
     expect(b.ids()).not.toContain("G4.02");
-    // Set off the other way round, they are said the other way round.
+    // Set off the other way round. Changed by the lead's ruling B394 (Dec 4, 2026), points 2 (c) and 3 (a): the
+    // exchange's first line lands "cuts in" and goes before a waiting answer, and Sal's own answer ("long pause")
+    // is written as the closer and waits for the exchange to end. Until then this was G4.08, G4.05, G4.06, G4.07.
     const other = duringTheFirstLine("buy.hairspray", "G4.01");
     tell(other.b, "use.hairspray.fire.sal");
     oneTick(other.b, 2);
     tell(other.b, "use.hairspray.fire");
     toTheEnd(other.b);
     const back = voices(other.b.said).filter((s) => s.moment === "G4.m04" || s.moment === "G4.m05").map((s) => s.lineId);
-    expect(back).toEqual(["G4.08", "G4.05", "G4.06", "G4.07"]);
+    expect(back).toEqual(["G4.05", "G4.06", "G4.07", "G4.08"]);
+    // The order set off, both ways round, with two answers of which neither's first line cuts in:
+    // G3.m17 (the boombox plays: G3.19, G3.20, G3.21) and G4.m05 (Sal's own answer to the fire: G4.08).
+    for (const [one, two, lines] of [
+      ["use.boombox.play", "use.hairspray.fire.sal", ["G3.19", "G3.20", "G3.21", "G4.08"]],
+      ["use.hairspray.fire.sal", "use.boombox.play", ["G4.08", "G3.19", "G3.20", "G3.21"]],
+    ] as const) {
+      for (const m of ["G3.m17", "G4.m05"]) expect(MOMENT.get(m)?.entries[0].lands, m).not.toBe("cuts in");
+      const d = duringTheFirstLine("buy.hairspray", "G4.01");
+      tell(d.b, one);
+      oneTick(d.b, 2);
+      tell(d.b, two);
+      toTheEnd(d.b);
+      expect(voices(d.b.said).filter((s) => s.moment === "G3.m17" || s.moment === "G4.m05").map((s) => s.lineId), `${one} then ${two}`).toEqual([...lines]);
+    }
   });
 
   test("a row that a happening of the table also sets off is played for that happening as before: a lean toward Vince's cards waits its turn, a hand on them goes ahead", () => {

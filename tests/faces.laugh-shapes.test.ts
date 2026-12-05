@@ -1,0 +1,354 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { faceAt } from "../src/faces/face";
+import type { LaughSound } from "../src/faces/laugh-sound";
+import type { ManName } from "../src/game/events";
+import { SEAT, worldWith } from "./faces.helpers";
+
+// B686 (3): Weights per man, held by a test that reads the eye opening, upper lid drop,
+// iris coverage, and mouth height directly from the built film heads (`public/assets/men/*-head.film.glb`).
+
+const IRIS_RAD = 0.38;
+
+interface GlbMesh {
+  name: string;
+  base: Float32Array;
+  indices: Uint32Array;
+  targets: Map<string, Float32Array>;
+}
+
+const readGlb = (filePath: string): Map<string, GlbMesh> => {
+  const buf = readFileSync(filePath);
+  const jsonLen = buf.readUInt32LE(12);
+  const gltf = JSON.parse(buf.subarray(20, 20 + jsonLen).toString("utf8"));
+  const binOff = 28 + jsonLen;
+
+  const readVec3 = (accIdx: number): Float32Array => {
+    const acc = gltf.accessors[accIdx];
+    const count = acc.count * 3;
+    const out = new Float32Array(count);
+    if (acc.bufferView !== undefined) {
+      const bv = gltf.bufferViews[acc.bufferView];
+      const start = binOff + (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+      const stride = bv.byteStride ?? 12;
+      if (stride === 12) {
+        for (let i = 0; i < count; i++) out[i] = buf.readFloatLE(start + i * 4);
+      } else {
+        for (let v = 0; v < acc.count; v++) {
+          const off = start + v * stride;
+          out[v * 3] = buf.readFloatLE(off);
+          out[v * 3 + 1] = buf.readFloatLE(off + 4);
+          out[v * 3 + 2] = buf.readFloatLE(off + 8);
+        }
+      }
+    }
+    if (acc.sparse) {
+      const sp = acc.sparse;
+      const idxBv = gltf.bufferViews[sp.indices.bufferView];
+      const idxStart = binOff + (idxBv.byteOffset ?? 0) + (sp.indices.byteOffset ?? 0);
+      const valBv = gltf.bufferViews[sp.values.bufferView];
+      const valStart = binOff + (valBv.byteOffset ?? 0) + (sp.values.byteOffset ?? 0);
+      const ctype = sp.indices.componentType;
+      for (let k = 0; k < sp.count; k++) {
+        const idx =
+          ctype === 5123
+            ? buf.readUInt16LE(idxStart + k * 2)
+            : ctype === 5125
+              ? buf.readUInt32LE(idxStart + k * 4)
+              : buf.readUInt8(idxStart + k);
+        const vo = valStart + k * 12;
+        out[idx * 3] = buf.readFloatLE(vo);
+        out[idx * 3 + 1] = buf.readFloatLE(vo + 4);
+        out[idx * 3 + 2] = buf.readFloatLE(vo + 8);
+      }
+    }
+    return out;
+  };
+
+  const readIndices = (accIdx: number): Uint32Array => {
+    const acc = gltf.accessors[accIdx];
+    const bv = gltf.bufferViews[acc.bufferView];
+    const start = binOff + (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+    const out = new Uint32Array(acc.count);
+    for (let i = 0; i < acc.count; i++) {
+      out[i] =
+        acc.componentType === 5123
+          ? buf.readUInt16LE(start + i * 2)
+          : acc.componentType === 5125
+            ? buf.readUInt32LE(start + i * 4)
+            : buf.readUInt8(start + i);
+    }
+    return out;
+  };
+
+  const nodes: Array<{ name?: string; mesh?: number; children?: number[]; translation?: number[] }> = gltf.nodes ?? [];
+  const parent = new Map<number, number>();
+  for (let i = 0; i < nodes.length; i++) {
+    for (const ch of nodes[i]!.children ?? []) parent.set(ch, i);
+  }
+  const worldT = (ni: number): [number, number, number] => {
+    let tx = 0, ty = 0, tz = 0;
+    let cur: number | undefined = ni;
+    while (cur !== undefined) {
+      const tr = nodes[cur]?.translation;
+      if (tr) { tx += tr[0]!; ty += tr[1]!; tz += tr[2]!; }
+      cur = parent.get(cur);
+    }
+    return [tx, ty, tz];
+  };
+
+  const byName = new Map<string, GlbMesh>();
+  for (let ni = 0; ni < nodes.length; ni++) {
+    const nd = nodes[ni]!;
+    if (nd.mesh === undefined) continue;
+    const m = gltf.meshes[nd.mesh];
+    const name: string = m.name ?? nd.name ?? "";
+    const prim = m.primitives[0];
+    const base = readVec3(prim.attributes.POSITION);
+    const [tx, ty, tz] = worldT(ni);
+    for (let i = 0; i < base.length; i += 3) {
+      base[i] = base[i]! + tx;
+      base[i + 1] = base[i + 1]! + ty;
+      base[i + 2] = base[i + 2]! + tz;
+    }
+    const indices = prim.indices !== undefined ? readIndices(prim.indices) : new Uint32Array(0);
+    const targetNames: string[] = m.extras?.targetNames ?? [];
+    const targets = new Map<string, Float32Array>();
+    for (let ti = 0; ti < (prim.targets?.length ?? 0); ti++) {
+      const tn = targetNames[ti];
+      const posAcc = prim.targets[ti]?.POSITION;
+      if (tn && posAcc !== undefined) targets.set(tn, readVec3(posAcc));
+    }
+    byName.set(name, { name, base, indices, targets });
+  }
+  return byName;
+};
+
+const deform = (mesh: GlbMesh, weights: Record<string, number>): Float32Array => {
+  const pts = new Float32Array(mesh.base);
+  for (const [name, w] of Object.entries(weights)) {
+    if (!w) continue;
+    const delta = mesh.targets.get(name);
+    if (!delta) continue;
+    for (let i = 0; i < pts.length; i++) pts[i] = pts[i]! + delta[i]! * w;
+  }
+  return pts;
+};
+
+const zBuffer = (
+  pos: Float32Array,
+  indices: Uint32Array,
+  x0: number,
+  x1: number,
+  y0: number,
+  y1: number,
+  step: number,
+) => {
+  const nx = Math.ceil((x1 - x0) / step);
+  const ny = Math.ceil((y1 - y0) / step);
+  const zbuf = new Float32Array(ny * nx).fill(-1e9);
+  for (let t = 0; t < indices.length; t += 3) {
+    const i0 = indices[t]! * 3, i1 = indices[t + 1]! * 3, i2 = indices[t + 2]! * 3;
+    const ax = pos[i0]!, ay = pos[i0 + 1]!, az = pos[i0 + 2]!;
+    const bx = pos[i1]!, by = pos[i1 + 1]!, bz = pos[i1 + 2]!;
+    const cx = pos[i2]!, cy = pos[i2 + 1]!, cz = pos[i2 + 2]!;
+    const minX = Math.min(ax, bx, cx), maxX = Math.max(ax, bx, cx);
+    const minY = Math.min(ay, by, cy), maxY = Math.max(ay, by, cy);
+    if (maxX < x0 || minX > x1 || maxY < y0 || minY > y1) continue;
+    const ix0 = Math.max(0, Math.floor((minX - x0) / step));
+    const ix1 = Math.min(nx - 1, Math.ceil((maxX - x0) / step));
+    const iy0 = Math.max(0, Math.floor((minY - y0) / step));
+    const iy1 = Math.min(ny - 1, Math.ceil((maxY - y0) / step));
+    const denom = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+    if (Math.abs(denom) < 1e-12) continue;
+    const inv = 1 / denom;
+    for (let iy = iy0; iy <= iy1; iy++) {
+      const py = y0 + (iy + 0.5) * step;
+      for (let ix = ix0; ix <= ix1; ix++) {
+        const px = x0 + (ix + 0.5) * step;
+        const w0 = ((by - cy) * (px - cx) + (cx - bx) * (py - cy)) * inv;
+        if (w0 < -1e-4) continue;
+        const w1 = ((cy - ay) * (px - cx) + (ax - cx) * (py - cy)) * inv;
+        if (w1 < -1e-4) continue;
+        const w2 = 1 - w0 - w1;
+        if (w2 < -1e-4) continue;
+        const z = w0 * az + w1 * bz + w2 * cz;
+        const k = iy * nx + ix;
+        if (z > zbuf[k]!) zbuf[k] = z;
+      }
+    }
+  }
+  return { zbuf, nx, ny };
+};
+
+const measureHead = (glbPath: string, weights: Record<string, number>) => {
+  const meshes = readGlb(glbPath);
+  let head: GlbMesh | undefined;
+  let eyeL: GlbMesh | undefined;
+  for (const m of meshes.values()) {
+    if (!head || m.base.length > head.base.length) head = m;
+    if (/eye.*l|l.*eye|left.*eye/i.test(m.name)) eyeL = m;
+  }
+  if (!head || !eyeL) throw new Error(`Missing head or left eye in ${glbPath}`);
+
+  // Head width W
+  let minX = Infinity, maxX = -Infinity;
+  for (let i = 0; i < head.base.length; i += 3) {
+    const x = head.base[i]!;
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+  }
+  const W = maxX - minX;
+
+  // Eye center & radius
+  let eMinX = Infinity, eMaxX = -Infinity, eMinY = Infinity, eMaxY = -Infinity;
+  for (let i = 0; i < eyeL.base.length; i += 3) {
+    const x = eyeL.base[i]!, y = eyeL.base[i + 1]!;
+    if (x < eMinX) eMinX = x;
+    if (x > eMaxX) eMaxX = x;
+    if (y < eMinY) eMinY = y;
+    if (y > eMaxY) eMaxY = y;
+  }
+  const ecx = (eMinX + eMaxX) / 2;
+  const ecy = (eMinY + eMaxY) / 2;
+  const eyeR = Math.max(eMaxX - eMinX, eMaxY - eMinY) / 2;
+  const irisR = eyeR * IRIS_RAD;
+  const irisD = 2 * irisR;
+
+  const step = 0.0005;
+  const x0 = ecx - eyeR * 1.4, x1 = ecx + eyeR * 1.4;
+  const y0 = ecy - eyeR * 1.1, y1 = ecy + eyeR * 1.1;
+
+  const zEye = zBuffer(eyeL.base, eyeL.indices, x0, x1, y0, y1, step);
+  const zRest = zBuffer(head.base, head.indices, x0, x1, y0, y1, step);
+  const peakPos = deform(head, weights);
+  const zPeak = zBuffer(peakPos, head.indices, x0, x1, y0, y1, step);
+
+  const eyeMetrics = (zHead: Float32Array) => {
+    const { nx, ny, zbuf: ze } = zEye;
+    let cxIdx = Math.round((ecx - x0) / step - 0.5);
+    cxIdx = Math.max(0, Math.min(nx - 1, cxIdx));
+    let topY = -Infinity, botY = Infinity;
+    for (let iy = 0; iy < ny; iy++) {
+      const k = iy * nx + cxIdx;
+      if (ze[k]! > -1e8 && ze[k]! >= zHead[k]! - 1e-4) {
+        const y = y0 + (iy + 0.5) * step;
+        if (y > topY) topY = y;
+        if (y < botY) botY = y;
+      }
+    }
+    let irisTot = 0, irisVis = 0;
+    for (let iy = 0; iy < ny; iy++) {
+      const py = y0 + (iy + 0.5) * step;
+      for (let ix = 0; ix < nx; ix++) {
+        const px = x0 + (ix + 0.5) * step;
+        const dx = px - ecx, dy = py - ecy;
+        if (dx * dx + dy * dy <= irisR * irisR) {
+          irisTot++;
+          const k = iy * nx + ix;
+          if (ze[k]! > -1e8 && ze[k]! >= zHead[k]! - 1e-4) irisVis++;
+        }
+      }
+    }
+    return {
+      topY,
+      botY,
+      openIris: topY > botY ? (topY - botY) / irisD : 0,
+      irisCovPct: irisTot > 0 ? (1 - irisVis / irisTot) * 100 : 100,
+    };
+  };
+
+  const restM = eyeMetrics(zRest.zbuf);
+  const peakM = eyeMetrics(zPeak.zbuf);
+  const upperDropIris = (restM.topY - peakM.topY) / irisD;
+
+  // Mouth opening height at center (upper lip inner bottom - lower lip inner top) / W
+  let minZ = Infinity, maxZ = -Infinity;
+  for (let i = 0; i < head.base.length; i += 3) {
+    const z = head.base[i + 2]!;
+    if (z < minZ) minZ = z;
+    if (z > maxZ) maxZ = z;
+  }
+  const zMid = (minZ + maxZ) / 2;
+  const jawD = head.targets.get("jawOpen");
+  const upperIdx: number[] = [];
+  const lowerIdx: number[] = [];
+  for (let i = 0; i < head.base.length; i += 3) {
+    const rx = head.base[i]!, ry = head.base[i + 1]!, rz = head.base[i + 2]!;
+    if (Math.abs(rx) >= 0.008 || ry >= ecy - 0.045 || ry <= ecy - 0.145 || rz <= zMid + 0.04) continue;
+    const jdy = jawD ? jawD[i + 1]! : 0;
+    if (jdy > -0.004) upperIdx.push(i);
+    if (jdy < -0.008) lowerIdx.push(i);
+  }
+  let mouthH = 0;
+  if (upperIdx.length > 0 && lowerIdx.length > 0) {
+    let uMaxZ = -Infinity, lMaxZ = -Infinity;
+    for (const i of upperIdx) if (peakPos[i + 2]! > uMaxZ) uMaxZ = peakPos[i + 2]!;
+    for (const i of lowerIdx) if (peakPos[i + 2]! > lMaxZ) lMaxZ = peakPos[i + 2]!;
+    let uLipY = Infinity, lLipY = -Infinity;
+    for (const i of upperIdx) if (peakPos[i + 2]! > uMaxZ - 0.012 && peakPos[i + 1]! < uLipY) uLipY = peakPos[i + 1]!;
+    for (const i of lowerIdx) if (peakPos[i + 2]! > lMaxZ - 0.012 && peakPos[i + 1]! > lLipY) lLipY = peakPos[i + 1]!;
+    mouthH = Math.max(0, uLipY - lLipY) / W;
+  }
+
+  return { W, irisD, openIris: peakM.openIris, upperDropIris, irisCovPct: peakM.irisCovPct, mouthH };
+};
+
+const peakLaughShapes = (man: ManName): Record<string, number> => {
+  const world = worldWith(1987, man, null, 100);
+  world.talk.speaking.push({
+    speaker: man,
+    lineId: "F1.03",
+    startTick: 100,
+    endTick: 220,
+    cutTick: null,
+    what: "sound",
+    momentId: null,
+  });
+  const peakSound: LaughSound = {
+    seconds: 4.0,
+    bursts: [[0.2, 1.5]],
+    level30: new Array(120).fill(-8),
+  };
+  const face = faceAt({
+    man,
+    tick: 124,
+    world,
+    config,
+    seat: SEAT,
+    stepped: false,
+    laughSound: peakSound,
+  });
+  return face.shapes;
+};
+
+describe("B686 (3): per-man laugh weights against built film heads", () => {
+  it("Vince hits F2 mouth height (0.18 ± 0.03 W), upper lid drop (+0.19 ± 0.05 iris), and iris covered (56 ± 8%)", () => {
+    const shapes = peakLaughShapes("Vince");
+    const m = measureHead(resolve("public/assets/men/vince-head.film.glb"), shapes);
+    expect(m.upperDropIris).toBeGreaterThanOrEqual(0.14);
+    expect(m.upperDropIris).toBeLessThanOrEqual(0.24);
+    expect(m.irisCovPct).toBeGreaterThanOrEqual(48);
+    expect(m.irisCovPct).toBeLessThanOrEqual(64);
+    expect(m.mouthH).toBeGreaterThanOrEqual(0.15);
+    expect(m.mouthH).toBeLessThanOrEqual(0.21);
+  });
+
+  it("Donnie hits F3 upper lid drop (+0.17 ± 0.05 iris) on the join's head", () => {
+    const shapes = peakLaughShapes("Donnie");
+    const m = measureHead(resolve("public/assets/men/donnie-head.film.glb"), shapes);
+    expect(m.upperDropIris).toBeGreaterThanOrEqual(0.12);
+    expect(m.upperDropIris).toBeLessThanOrEqual(0.22);
+  });
+
+  it("Sal hits F1 eye opening (0.58 ± 0.08 iris) and iris covered (42 ± 8%) on the join's head", () => {
+    const shapes = peakLaughShapes("Sal");
+    const m = measureHead(resolve("public/assets/men/sal-head.film.glb"), shapes);
+    expect(m.openIris).toBeGreaterThanOrEqual(0.50);
+    expect(m.openIris).toBeLessThanOrEqual(0.66);
+    expect(m.irisCovPct).toBeGreaterThanOrEqual(34);
+    expect(m.irisCovPct).toBeLessThanOrEqual(50);
+  });
+});

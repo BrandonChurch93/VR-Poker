@@ -41,6 +41,7 @@ const makeFakeMan = (): BuiltDonnie => {
     stepped: true,
     drawAt,
     pose: vi.fn(),
+    showNow: vi.fn(),
     dispose,
   };
 };

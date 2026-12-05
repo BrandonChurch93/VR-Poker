@@ -93,6 +93,13 @@ export type ShopKind = `${"buy" | "use" | "hands" | "temper"}.${string}`;
 
 export interface Happening {
   tick: number;
+  /**
+   * The tick the thing happened on, where the talk hears of it later than that: an event of the shop reaches the
+   * talk through the game, on the tick after the use, and the game's `thing_done` carries the use's tick. The
+   * wait before a moment's first line is counted from it (the lead's rulings B421, point 2, and B429, point 2),
+   * and `Said.setOffTick` names it. Left out, the thing happened on `tick`.
+   */
+  happenedTick?: number;
   kind: TableKind | ShopKind;
   who?: Seat;
   man?: Man;
@@ -208,7 +215,7 @@ export interface Said {
   reason: string;
   /** The happening or the engine's own start that caused it. Lines of one cause share the number. */
   cause: number;
-  /** The tick on which it was set off. It may have waited since, for its turn or for a calm table. */
+  /** The tick on which it was set off: the tick the thing happened on (Happening.happenedTick where told, else the tick the talk was told). It may have waited since, for its turn or for a calm table. */
   setOffTick: number;
   /** How it lands: "starts it", "cuts in", "under the line", or a wait. */
   lands: string;

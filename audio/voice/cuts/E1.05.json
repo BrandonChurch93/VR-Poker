@@ -1,0 +1,219 @@
+{
+ "id": "E1.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E1.m01",
+ "take": "rest.E1.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[offhand, no more to say] That's Vince.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m01.take1.wav",
+  "start": 14.46,
+  "end": 15.39
+ },
+ "seconds": 0.93,
+ "words": {
+  "start": -0.076,
+  "end": 0.747
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "T",
+   "start": 0.03,
+   "end": 0.04
+  },
+  {
+   "c": "h",
+   "start": 0.04,
+   "end": 0.121
+  },
+  {
+   "c": "a",
+   "start": 0.121,
+   "end": 0.162
+  },
+  {
+   "c": "t",
+   "start": 0.162,
+   "end": 0.202
+  },
+  {
+   "c": "'",
+   "start": 0.202,
+   "end": 0.222
+  },
+  {
+   "c": "s",
+   "start": 0.222,
+   "end": 0.263
+  },
+  {
+   "c": " ",
+   "start": 0.263,
+   "end": 0.364
+  },
+  {
+   "c": "V",
+   "start": 0.364,
+   "end": 0.445
+  },
+  {
+   "c": "i",
+   "start": 0.445,
+   "end": 0.485
+  },
+  {
+   "c": "n",
+   "start": 0.485,
+   "end": 0.566
+  },
+  {
+   "c": "c",
+   "start": 0.566,
+   "end": 0.586
+  },
+  {
+   "c": "e",
+   "start": 0.586,
+   "end": 0.607
+  },
+  {
+   "c": ".",
+   "start": 0.607,
+   "end": 0.607
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "That's",
+   "start": 0.03,
+   "end": 0.263
+  },
+  {
+   "w": "Vince.",
+   "start": 0.364,
+   "end": 0.607
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "79e13e445f952fa1",
+  "sound": {
+   "from": 0.03,
+   "to": 0.82
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "Vince.",
+    "by": 0.344,
+    "timing": 0.02,
+    "tool": 0.364
+   },
+   "end": {
+    "w": "That's",
+    "by": 0.283,
+    "timing": -0.02,
+    "tool": 0.263
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "That's"
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "That's",
+    "edge": "start",
+    "from": 0.02,
+    "to": 0.03
+   }
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.092,
+   "end": -0.076
+  },
+  {
+   "c": "T",
+   "start": -0.076,
+   "end": -0.072
+  },
+  {
+   "c": "h",
+   "start": -0.072,
+   "end": -0.068
+  },
+  {
+   "c": "a",
+   "start": -0.068,
+   "end": -0.064
+  },
+  {
+   "c": "t",
+   "start": -0.064,
+   "end": -0.06
+  },
+  {
+   "c": "'",
+   "start": -0.06,
+   "end": -0.04
+  },
+  {
+   "c": "s",
+   "start": -0.04,
+   "end": -0.02
+  },
+  {
+   "c": " ",
+   "start": -0.02,
+   "end": 0.02
+  },
+  {
+   "c": "V",
+   "start": 0.02,
+   "end": 0.1
+  },
+  {
+   "c": "i",
+   "start": 0.1,
+   "end": 0.26
+  },
+  {
+   "c": "n",
+   "start": 0.26,
+   "end": 0.42
+  },
+  {
+   "c": "c",
+   "start": 0.42,
+   "end": 0.58
+  },
+  {
+   "c": "e",
+   "start": 0.58,
+   "end": 0.74
+  },
+  {
+   "c": ".",
+   "start": 0.74,
+   "end": 0.747
+  }
+ ]
+}

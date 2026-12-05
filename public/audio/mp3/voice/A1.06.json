@@ -1,0 +1,318 @@
+{
+ "id": "A1.06",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A1.06",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A1.06.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a barker's pitch, enjoying it] Ten bucks buys you five cards and a dream.",
+ "scene": {
+  "file": "audio/voice/source/A1.06.take1.wav",
+  "start": 0.15,
+  "end": 3.38
+ },
+ "seconds": 3.23,
+ "words": {
+  "start": 0.01,
+  "end": 3.29
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "T",
+   "start": 0.04,
+   "end": 0.12
+  },
+  {
+   "c": "e",
+   "start": 0.12,
+   "end": 0.201
+  },
+  {
+   "c": "n",
+   "start": 0.201,
+   "end": 0.241
+  },
+  {
+   "c": " ",
+   "start": 0.241,
+   "end": 0.341
+  },
+  {
+   "c": "b",
+   "start": 0.341,
+   "end": 0.461
+  },
+  {
+   "c": "u",
+   "start": 0.461,
+   "end": 0.502
+  },
+  {
+   "c": "c",
+   "start": 0.502,
+   "end": 0.542
+  },
+  {
+   "c": "k",
+   "start": 0.542,
+   "end": 0.582
+  },
+  {
+   "c": "s",
+   "start": 0.582,
+   "end": 0.602
+  },
+  {
+   "c": " ",
+   "start": 0.602,
+   "end": 0.722
+  },
+  {
+   "c": "b",
+   "start": 0.722,
+   "end": 0.823
+  },
+  {
+   "c": "u",
+   "start": 0.823,
+   "end": 0.863
+  },
+  {
+   "c": "y",
+   "start": 0.863,
+   "end": 0.943
+  },
+  {
+   "c": "s",
+   "start": 0.943,
+   "end": 0.983
+  },
+  {
+   "c": " ",
+   "start": 0.983,
+   "end": 1.023
+  },
+  {
+   "c": "y",
+   "start": 1.023,
+   "end": 1.063
+  },
+  {
+   "c": "o",
+   "start": 1.063,
+   "end": 1.083
+  },
+  {
+   "c": "u",
+   "start": 1.083,
+   "end": 1.103
+  },
+  {
+   "c": " ",
+   "start": 1.103,
+   "end": 1.304
+  },
+  {
+   "c": "f",
+   "start": 1.304,
+   "end": 1.465
+  },
+  {
+   "c": "i",
+   "start": 1.465,
+   "end": 1.525
+  },
+  {
+   "c": "v",
+   "start": 1.525,
+   "end": 1.565
+  },
+  {
+   "c": "e",
+   "start": 1.565,
+   "end": 1.585
+  },
+  {
+   "c": " ",
+   "start": 1.585,
+   "end": 1.685
+  },
+  {
+   "c": "c",
+   "start": 1.685,
+   "end": 1.906
+  },
+  {
+   "c": "a",
+   "start": 1.906,
+   "end": 1.926
+  },
+  {
+   "c": "r",
+   "start": 1.926,
+   "end": 2.006
+  },
+  {
+   "c": "d",
+   "start": 2.006,
+   "end": 2.086
+  },
+  {
+   "c": "s",
+   "start": 2.086,
+   "end": 2.107
+  },
+  {
+   "c": " ",
+   "start": 2.107,
+   "end": 2.187
+  },
+  {
+   "c": "a",
+   "start": 2.187,
+   "end": 2.207
+  },
+  {
+   "c": "n",
+   "start": 2.207,
+   "end": 2.247
+  },
+  {
+   "c": "d",
+   "start": 2.247,
+   "end": 2.267
+  },
+  {
+   "c": " ",
+   "start": 2.267,
+   "end": 2.347
+  },
+  {
+   "c": "a",
+   "start": 2.347,
+   "end": 2.367
+  },
+  {
+   "c": " ",
+   "start": 2.367,
+   "end": 2.448
+  },
+  {
+   "c": "d",
+   "start": 2.448,
+   "end": 2.528
+  },
+  {
+   "c": "r",
+   "start": 2.528,
+   "end": 2.648
+  },
+  {
+   "c": "e",
+   "start": 2.648,
+   "end": 2.728
+  },
+  {
+   "c": "a",
+   "start": 2.728,
+   "end": 2.909
+  },
+  {
+   "c": "m",
+   "start": 2.909,
+   "end": 3.009
+  },
+  {
+   "c": ".",
+   "start": 3.009,
+   "end": 3.009
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Ten",
+   "start": 0.04,
+   "end": 0.241
+  },
+  {
+   "w": "bucks",
+   "start": 0.341,
+   "end": 0.602
+  },
+  {
+   "w": "buys",
+   "start": 0.722,
+   "end": 0.983
+  },
+  {
+   "w": "you",
+   "start": 1.023,
+   "end": 1.103
+  },
+  {
+   "w": "five",
+   "start": 1.304,
+   "end": 1.585
+  },
+  {
+   "w": "cards",
+   "start": 1.685,
+   "end": 2.107
+  },
+  {
+   "w": "and",
+   "start": 2.187,
+   "end": 2.267
+  },
+  {
+   "w": "a",
+   "start": 2.347,
+   "end": 2.367
+  },
+  {
+   "w": "dream.",
+   "start": 2.448,
+   "end": 3.009
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "94ebbf3642a89546",
+  "sound": {
+   "from": 0.03,
+   "to": 3.11
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "dream.",
+    "by": 0.042,
+    "timing": 2.49,
+    "tool": 2.448
+   },
+   "end": {
+    "w": "you",
+    "by": 0.107,
+    "timing": 1.21,
+    "tool": 1.103
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

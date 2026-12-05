@@ -13,6 +13,7 @@ import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
 import { performanceAt, type Now } from "./played";
+import { makePoser } from "../../men/mix";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -36,8 +37,12 @@ export interface JoinOptions {
   /** The body file's scene and its performances, as GLTFLoader gives them. */
   body: THREE.Object3D;
   animations: readonly THREE.AnimationClip[];
-  /** The tier drawn. Given as "rough", his glass is made without three.js `transmission` (puppet/props.ts). */
+  /** The tier drawn. Given as "rough", his own glass (only with `ownGlass`) is made without three.js `transmission` (puppet/props.ts). */
   tier?: Tier;
+  /** True: his own glass is built (a bench with no table). Left out, as in the game: no glass of his; the table's is the one (B510). */
+  ownGlass?: boolean;
+  /** True: his own fan of five is built (a bench with no table). Left out, as in the game: no fan of his; the table's cards are his hand (B505). */
+  ownFan?: boolean;
   /** His built head (src/faces/head.ts). Left out (a test of the body alone), the stand-in ovoid stays on the mount. */
   head?: Head;
   /** The baked faces of his lines, by line id. Left out: every line plays with a resting mouth. */
@@ -82,6 +87,8 @@ export interface BuiltVince {
   drawAt(world: Readonly<World>, tick: number, options?: DrawOptions): Shown;
   /** Apply one performance's STEP pose to every bone from rest. */
   pose(name: string, step: number): void;
+  /** Poses the bones for what `performanceAt` answers: a performance's step, or the going-over from the pose he was in (src/scenes/men/drawn.ts). The face and the breath are not laid on. */
+  showNow(now: Readonly<Now>): void;
   /** Disposes every geometry and material under root. */
   dispose(): void;
 }
@@ -149,7 +156,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   if (!chest) throw new Error(`built Vince: the body's file holds no bone named ${CHEST}`);
   const standinHead = options.body.getObjectByName(STANDIN_HEAD_NAME);
   if (!standinHead) throw new Error(`built Vince: the body's file holds no stand-in head named ${STANDIN_HEAD_NAME}`);
-  const props = attachVinceProps(root, body, c, options.tier);
+  const props = attachVinceProps(root, body, c, options.tier, options.ownGlass === true, options.ownFan === true);
   const head = options.head ?? null;
   if (head) {
     // The built head takes the stand-in's place on the mount: the ovoid leaves the scene (B480), it is not hidden.
@@ -209,13 +216,16 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     bone.position.addScaledVector(_v, m);
   };
 
+  const poseDrawn = makePoser(bones, pose);
+
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Vince;
     const order: string[] = [];
     const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
 
     // 1. Apply action pose cleanly from rest to every bone.
-    pose(now.name, now.step);
+    // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
+    poseDrawn(now);
     root.updateMatrixWorld(true);
     order.push("action");
 
@@ -327,7 +337,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     for (const m of mats) m.dispose();
   };
 
-  const man: BuiltVince = { root, body, head, standinHead, stepped: options.stepped !== false, props, names, clips, bones, drawAt, pose, dispose };
+  const man: BuiltVince = { root, body, head, standinHead, stepped: options.stepped !== false, props, names, clips, bones, drawAt, pose, showNow: poseDrawn, dispose };
   return man;
 };
 

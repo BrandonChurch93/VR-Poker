@@ -15,6 +15,7 @@ import { ACT_OF_LINE, countOf, HOME_PERFORMANCE, PART_OF, performanceAt, playedF
 import { BUILT_FILES, BUILT_FILES_ON_MAIN } from "../src/scenes/vince/built/shipped";
 import { KEPT, plainName, wearWorld, WORN, wornAs } from "../src/scenes/vince/built/wear";
 import { VINCE } from "../src/scenes/vince/character";
+import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { VINCE_FLAGGED, VINCE_FLAGS } from "../src/scenes/vince/parts";
 import { frameOf } from "../src/scenes/sal/puppet/pose";
 import { SEATS } from "../src/scenes/table/layout";
@@ -146,6 +147,37 @@ describe("vince built body: played.ts parity with src/scenes/vince/parts.ts", ()
 
     const actLaugh = { ...base, action: "laugh", actionSince: 40, actionUntil: 80, lineId: "C6.21", lineSince: 40 };
     expect(performanceAt(actLaugh, 44, 4, names)).toEqual({ name: "vince.act.C6.21.1", step: 1, as: "PLAYS" });
+  });
+});
+
+describe("vince built body: the puppet's number of an action against the file's clips (the lead's ruling B520 (1))", () => {
+  const SHIPPED = ["public/assets/men/vince-body.rough.glb", "public/assets/men/vince-body.film.glb"] as const;
+  /** The nine the joiner's measure found held at the home pose (kit/notes/whole_game_join.md on agent/whole-game, 11bd7dc8). */
+  const NINE = ["sip", "look at his cards", "lean back", "ask for cards", "show his cards", "fold", "knock", "laugh", "pull in the pot"] as const;
+
+  it.each(SHIPPED)("%s: the puppet's k of an action draws the file's clip ((k - 1) mod n) + 1, and none of his actions is left at the home pose", (file) => {
+    const names = new Set((glbJson(file).animations ?? []).map((a) => a.name));
+    const base = { variant: 0, actionSince: 40, actionUntil: 400, lineId: null, lineSince: 0, lastLineId: null };
+    const drawn: string[] = [];
+    for (const [action, part] of Object.entries(PART_OF)) {
+      if (action === "idle") continue;
+      const n = countOf(part, names);
+      expect(n, `${action}: the file's clips of ${part}`).toBeGreaterThan(0);
+      const variants = ACTIONS[action]?.variants ?? 1;
+      for (let k = 1; k <= variants; k++) {
+        const want = `${part}.${((k - 1) % n) + 1}`;
+        expect(names.has(want), want).toBe(true);
+        expect(playedFor(action, k - 1, names).name, `${action}, the puppet's ${k} of ${variants}, the file's ${n}`).toBe(want);
+        const s = { ...base, action, variant: k - 1 } as unknown as World["men"]["Vince"];
+        expect(performanceAt(s, 48, 4, names), `${action} ${k}`).toEqual({ name: want, step: 2, as: "PLAYS" });
+      }
+      if (variants > n) drawn.push(action);
+    }
+    // The nine are the ones the puppet has more of than the file, and each is drawn now.
+    for (const action of NINE) expect(drawn, action).toContain(action);
+    // The clips go round: the puppet's third sip is the file's first, its second the file's second.
+    expect(playedFor("sip", 2, names).name).toBe("vince.action.sip.1");
+    expect(playedFor("sip", 1, names).name).toBe("vince.action.sip.2");
   });
 });
 

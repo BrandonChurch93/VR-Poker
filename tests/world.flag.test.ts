@@ -30,7 +30,7 @@ const worldAt = (ticks: number): World => {
   return world;
 };
 /** The program a material of the look would be given: the hook is run on three.js's own physical or basic program. */
-const programOf = (material: THREE.Material, lib: "physical" | "basic"): { fragmentShader: string; uniforms: Uniforms } => {
+const programOf = (material: THREE.Material, lib: "physical" | "basic"): { vertexShader: string; fragmentShader: string; uniforms: Uniforms } => {
   const shader = { uniforms: {} as Uniforms, vertexShader: THREE.ShaderLib[lib].vertexShader, fragmentShader: THREE.ShaderLib[lib].fragmentShader };
   (material.onBeforeCompile as unknown as (s: typeof shader) => void)(shader);
   return shader;
@@ -114,6 +114,25 @@ describe("the shared look's materials in the `standins` view", () => {
       // Both the colour and how much of it is laid are mixed toward the flag: `mix(lit, uFlagColour, flagged)`.
       expect(program.fragmentShader, name).toContain("mix(lit, uFlagColour, flagged)");
       expect((program.uniforms.uFlagColour.value as THREE.Color).getHex(), name).toBe(STAND_IN_COLOUR);
+    }
+  });
+
+  it("reads the file normal for triplanar weights on skinned clothes so wNormal matches wAt's frame (B627)", () => {
+    for (const name of ["wool", "leather", "satin"] as const) {
+      const material = worldMaterial(name, "rough");
+      const program = programOf(material, "physical");
+      // Object-space branch (#else of W_ROOM): wAt is bind-pose `transformed` (before skinning_vertex),
+      // so wNormal must also be bind-pose `vec3(normal)`, not bone-turned `objectNormal`.
+      const elseIdx = program.vertexShader.indexOf("#else");
+      const endifIdx = program.vertexShader.indexOf("#endif", elseIdx);
+      expect(elseIdx, name).toBeGreaterThan(0);
+      const objBranch = program.vertexShader.slice(elseIdx, endifIdx);
+      expect(objBranch, name).toContain("wAt = transformed;");
+      expect(objBranch, name).toContain("wNormal = vec3(normal);");
+      expect(objBranch, name).not.toContain("wNormal = objectNormal;");
+      // wNormal is read solely for triplanar weights; shading/bump keeps the bone-turned view-space normal.
+      const wNormalUses = program.fragmentShader.match(/\bwNormal\b/g) ?? [];
+      expect(wNormalUses.length, name).toBe(2); // 1 declaration + 1 triplanar weight read
     }
   });
 });

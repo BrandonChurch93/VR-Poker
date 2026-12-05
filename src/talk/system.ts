@@ -9,6 +9,7 @@
 import type { ManName, NightHook } from "../game/events";
 import type { Ctx, SpokenLine, System, World } from "../core/world";
 import { talkForANight, type NightTalk } from "./adapter";
+import { LINE } from "./data";
 import type { SirenRecord, TalkOptions, TalkPicks } from "./engine";
 import { isLineId } from "./ids";
 
@@ -128,7 +129,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         world.talk.coming = [];
         world.talk.said = 0;
       },
-      step(world, _inputs, tick) {
+      step(world, _inputs, tick, ctx) {
         const t = world.talk;
         t.started = [];
         if (!talk) return;
@@ -141,7 +142,22 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
             continue;
           }
           if (said.what === "act" || said.lineId === null) continue;
-          const line: SpokenLine = { lineId: said.lineId, speaker: said.speaker as ManName, what: said.what, startTick: said.tick, endTick: said.endTick, cutTick: null, momentId: said.moment || null };
+          let playId = said.lineId;
+          let endTick = said.endTick;
+          if ((said.what === "cue" || said.what === "sound") && options.lineSeconds) {
+            if (options.lineSeconds(playId) === undefined) {
+              const named = LINE.get(playId)?.sound_id;
+              const namedSec = named ? options.lineSeconds(named) : undefined;
+              if (named && namedSec !== undefined) {
+                playId = named;
+                endTick = said.tick + Math.max(1, Math.round(namedSec * ctx.clock.tickHz));
+              } else {
+                // B679 (2): A wordless cue/sound row with no shipped voice file emits nothing so no mouth or laugh moves in silence.
+                continue;
+              }
+            }
+          }
+          const line: SpokenLine = { lineId: playId, speaker: said.speaker as ManName, what: said.what, startTick: said.tick, endTick, cutTick: null, momentId: said.moment || null };
           t.coming.push(line);
         }
         // Lines whose tick has come start; lines that are over or cut are no longer being said.

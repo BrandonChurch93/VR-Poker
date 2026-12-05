@@ -156,8 +156,10 @@ describe("the caption placer", () => {
     console.log(`caption placer: ${CASES} cases, ${forced} forced for want of a free place (${((100 * forced) / CASES).toFixed(2)} percent), ${atEdge} at the edge of view, smallest letters ${smallest.toFixed(4)} degrees (a capital in a far corner of the card), tallest ${tallest.toFixed(4)} degrees (in the middle)`);
     expect(faults).toEqual([]);
     expect(smallest).toBeGreaterThanOrEqual(config.captions.textHeightDegrees - 1e-6);
-    // The card is no bigger than the far corner needs: the middle letters are within a tenth of the set height.
-    expect(tallest).toBeLessThan(config.captions.textHeightDegrees * 1.1);
+    // B690 (2)(e): Image-plane-aligned cards keep circular face pictures 1:1 round everywhere in the frame;
+    // at the far edge of a 102°×70° view, foreshortening requires up to ~1.35× center size so the far corner
+    // still clears textHeightDegrees.
+    expect(tallest).toBeLessThan(config.captions.textHeightDegrees * 1.4);
     // No free place is rare.
     expect(forced / CASES).toBeLessThan(0.05);
     expect(atEdge).toBeGreaterThan(0);
@@ -213,9 +215,21 @@ describe("the caption placer", () => {
     expect(Math.abs(placed.p[0])).toBeLessThan(0.02);
     expect(placed.distanceM).toBeLessThan(new THREE.Vector3(...eye).distanceTo(new THREE.Vector3(0, 1.25, -0.9)));
     expect(placed.distanceM).toBeGreaterThanOrEqual(ui.caption.nearM);
-    // The card faces the eyes.
+    // The card sits parallel to the camera image plane (B690 (2)(e)) so circular portraits project 1:1 round.
     const facing = new THREE.Vector3(0, 0, 1).applyQuaternion(new THREE.Quaternion(...placed.q));
-    expect(facing.dot(new THREE.Vector3(...eye).sub(new THREE.Vector3(...placed.p)).normalize())).toBeGreaterThan(0.999);
+    expect(facing.dot(new THREE.Vector3(0, 0, 1))).toBeGreaterThan(0.999);
+    // Project a unit circle on the placed plate onto the 16:9 viewport and verify width === height (within 1%).
+    const cam = cameraOf(input);
+    const center = new THREE.Vector3(...placed.p);
+    const q = new THREE.Quaternion(...placed.q);
+    const rM = placed.heightM * 0.35;
+    const pRight = center.clone().add(new THREE.Vector3(rM, 0, 0).applyQuaternion(q)).project(cam);
+    const pLeft = center.clone().add(new THREE.Vector3(-rM, 0, 0).applyQuaternion(q)).project(cam);
+    const pTop = center.clone().add(new THREE.Vector3(0, rM, 0).applyQuaternion(q)).project(cam);
+    const pBot = center.clone().add(new THREE.Vector3(0, -rM, 0).applyQuaternion(q)).project(cam);
+    const screenW = Math.abs(pRight.x - pLeft.x) * (1280 / 2);
+    const screenH = Math.abs(pTop.y - pBot.y) * (720 / 2);
+    expect(Math.abs(screenW / screenH - 1), `portrait screen aspect ${(screenW / screenH).toFixed(4)}`).toBeLessThan(0.01);
   });
 
   it("puts the caption at the edge of view on the speaker's side when he is out of view", () => {
@@ -299,5 +313,32 @@ describe("the caption placer", () => {
     expect(same).toBeLessThan(1e-6);
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.2, 0.5, 0, "YXZ"));
     expect(eyesView({ p: [0, 1.2, 0.9], q: [q.x, q.y, q.z, q.w] }).q).toEqual([q.x, q.y, q.z, q.w]);
+  });
+
+  it("B690 (2)(e): a circular portrait on any placed caption projects 1:1 round in screen pixels", () => {
+    const W = config.formats.preview.width;
+    const H = config.formats.preview.height;
+    for (const seed of [1, 7, 19, 44, 108, 250, 999]) {
+      const input = makeCase(seed);
+      const placed = placeCaption(input);
+      const camera = cameraOf(input);
+      const q = new THREE.Quaternion(...placed.q);
+      const right = new THREE.Vector3(1, 0, 0).applyQuaternion(q);
+      const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
+      // Sample a portrait disc of radius rM near the left side of the plate (where the face picture sits).
+      const rM = placed.heightM * 0.35;
+      const center = new THREE.Vector3(...placed.p).addScaledVector(right, -placed.widthM * 0.35);
+      const projPx = (v: THREE.Vector3) => {
+        const ndc = v.clone().project(camera);
+        return { x: ((ndc.x + 1) * 0.5) * W, y: ((1 - ndc.y) * 0.5) * H };
+      };
+      const leftPx = projPx(center.clone().addScaledVector(right, -rM));
+      const rightPx = projPx(center.clone().addScaledVector(right, rM));
+      const topPx = projPx(center.clone().addScaledVector(up, rM));
+      const botPx = projPx(center.clone().addScaledVector(up, -rM));
+      const screenW = Math.hypot(rightPx.x - leftPx.x, rightPx.y - leftPx.y);
+      const screenH = Math.hypot(botPx.x - topPx.x, botPx.y - topPx.y);
+      expect(Math.abs(screenW / screenH - 1), `seed ${seed}: ${screenW.toFixed(2)}×${screenH.toFixed(2)} px`).toBeLessThan(0.005);
+    }
   });
 });

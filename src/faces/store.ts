@@ -1,6 +1,7 @@
 // FETCHING PERFORMANCE FILES (browser). public/faces/<row id>.json and public/faces/index.json are
 // the pipeline's (pipeline/faces/FORMAT.md). A row with no file, or with a file this player cannot
 // read, is kept as null: it then plays with a resting mouth (CONTRACT, section 5).
+import { readLaughSound } from "./laugh-sound";
 import { readPerformance } from "./performance";
 import type { Performance } from "./types";
 
@@ -31,12 +32,31 @@ export const loadFaceIndex = async (url: string): Promise<FaceIndex | null> => {
   }
 };
 
-/** One row's performance, or null. */
+/** One row's performance, or null. For wordless rows, attaches `bursts` + `level30` when shipped beside the voice file (B613, B622). */
 export const loadPerformance = async (url: string, id: string): Promise<Performance | null> => {
   try {
     const answer = await fetch(join(url, `${id}.json`));
     if (!answer.ok) return null;
-    return readPerformance(await answer.json());
+    const perf = readPerformance(await answer.json());
+    if (!perf) return null;
+    if (perf.words.length === 0 || id.startsWith("F1.") || id.includes(".r") || id === "C6.21") {
+      const base = url.replace(/\/?faces\/?$/, "");
+      for (const fmt of ["opus", "mp3"]) {
+        try {
+          const sa = await fetch(`${base}/audio/${fmt}/voice/${id}.json`);
+          if (sa.ok) {
+            const ls = readLaughSound(await sa.json());
+            if (ls) {
+              perf.sound = ls;
+              break;
+            }
+          }
+        } catch {
+          // optional sidecar
+        }
+      }
+    }
+    return perf;
   } catch {
     return null;
   }

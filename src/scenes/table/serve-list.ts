@@ -16,25 +16,35 @@
 //   A and B together in the order of the room each has on T's table alone, most first: so on T's table the
 //   first place is the search's own, and the first clear one is the roomiest of the list that is clear;
 //   C. then the places the search finds on the felt with nothing loose on it, each with the ones before it
-//      standing (up to `LIST.onBare`): for a table the things of T's key have been taken off.
+//      standing (up to `LIST.onBare`): for a table the things of T's key have been taken off;
+//   D. then the places the search finds on T's table with every seat's five cards lying in its row, each
+//      with the ones before it standing (up to `LIST.onRows`): for a table in play. The cards of a row lie
+//      under the way to more than one place of A, and a thing is not lifted over a card (`arcOver`,
+//      `LANDING.overTopMostM`): measured over the 60 tables of tests/table.helpers.ts (`PLAYED_NIGHTS`),
+//      without D the peanuts and the firecrackers went by the floor on 7 of them, the clippers on 8, the
+//      camera and the extinguisher on 17; with D, on none.
 // No more than `config.table.serve.placesTriedMost` in all. Every place is one the search found, so every
 // one lies inside the reach line, within Sal's reach (`serveCarry`), and `LANDING.clearLeastM` or more
 // clear of the felt's edge, the pot's disc, the card places and the resting hands.
 //
-// So the order of a list depends on the order's outline, the table's fixed layout AND T's key as set. It
-// does not depend on the world of any tick.
+// So the order of a list depends on the order's outline, the table's fixed layout AND T's key as set (for
+// D, with the fans laid down by `layFanDown`). It does not depend on the world of any tick.
 import { config } from "../../core/config";
 import { emptyWorld, type Thing } from "../../core/world";
 import { BOUGHT } from "./kinds";
 import type { Flat } from "./layout";
 import { landingFor, roomAt, shapeAt, type Landing } from "./landing";
 import { orderKind, serveCarry, serveSide, serveStart } from "./bought";
+import { layFanDown } from "./cards";
+import { SEAT_NAMES } from "./layout";
 import { setPictureT } from "./setup";
 
 export const LIST = {
   /** The most places of kind A and of kind C. */
   onT: 12,
   onBare: 8,
+  /** The most places of kind D. */
+  onRows: 4,
 } as const;
 
 /** One row of the file: x and z of the middle in metres, the turn in degrees, the room on the bare felt in millimetres (rounded down). */
@@ -87,6 +97,16 @@ export const makeServePlaces = (item: string): PlaceRow[] => {
   standing = [];
   for (let n = 0; n < LIST.onBare; n++) {
     const l = landingFor([], kind, carry, standing);
+    if (!add(l)) break;
+    standing.push(shapeAt(kind, l.at[0], l.at[1], l.yaw));
+  }
+  // D.
+  const play = emptyWorld(config, config.seed);
+  setPictureT(play.things);
+  for (const seat of SEAT_NAMES) layFanDown(play.things, seat, false);
+  standing = [];
+  for (let n = 0; n < LIST.onRows; n++) {
+    const l = landingFor(play.things.list, kind, carry, standing);
     if (!add(l)) break;
     standing.push(shapeAt(kind, l.at[0], l.at[1], l.yaw));
   }

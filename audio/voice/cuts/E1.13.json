@@ -1,0 +1,234 @@
+{
+ "id": "E1.13",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E1.m01",
+ "take": "rest.E1.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[brisk, settled, moving on] New guy it is.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m01.take1.wav",
+  "start": 28.35,
+  "end": 29.63
+ },
+ "seconds": 1.28,
+ "words": {
+  "start": -0.67,
+  "end": 0.53
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.102,
+   "end": 0.102
+  },
+  {
+   "c": "N",
+   "start": 0.102,
+   "end": 0.183
+  },
+  {
+   "c": "e",
+   "start": 0.183,
+   "end": 0.203
+  },
+  {
+   "c": "w",
+   "start": 0.203,
+   "end": 0.223
+  },
+  {
+   "c": " ",
+   "start": 0.223,
+   "end": 0.305
+  },
+  {
+   "c": "g",
+   "start": 0.305,
+   "end": 0.447
+  },
+  {
+   "c": "u",
+   "start": 0.447,
+   "end": 0.508
+  },
+  {
+   "c": "y",
+   "start": 0.508,
+   "end": 0.528
+  },
+  {
+   "c": " ",
+   "start": 0.528,
+   "end": 0.61
+  },
+  {
+   "c": "i",
+   "start": 0.61,
+   "end": 0.65
+  },
+  {
+   "c": "t",
+   "start": 0.65,
+   "end": 0.67
+  },
+  {
+   "c": " ",
+   "start": 0.67,
+   "end": 0.813
+  },
+  {
+   "c": "i",
+   "start": 0.813,
+   "end": 0.874
+  },
+  {
+   "c": "s",
+   "start": 0.874,
+   "end": 0.894
+  },
+  {
+   "c": ".",
+   "start": 0.894,
+   "end": 0.894
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.102,
+   "end": 0.223
+  },
+  {
+   "w": "guy",
+   "start": 0.305,
+   "end": 0.528
+  },
+  {
+   "w": "it",
+   "start": 0.61,
+   "end": 0.67
+  },
+  {
+   "w": "is.",
+   "start": 0.813,
+   "end": 0.894
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 4 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ebedc802342bcb16",
+  "sound": {
+   "from": 0.03,
+   "to": 1.16
+  },
+  "firstWordAfterSound": 0.072,
+  "movedBy": {
+   "start": {
+    "w": "is.",
+    "by": 0.843,
+    "timing": -0.03,
+    "tool": 0.813
+   },
+   "end": {
+    "w": "New",
+    "by": 0.813,
+    "timing": -0.59,
+    "tool": 0.223
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "New",
+   "guy",
+   "it",
+   "is."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.675,
+   "end": -0.67
+  },
+  {
+   "c": "N",
+   "start": -0.67,
+   "end": -0.643
+  },
+  {
+   "c": "e",
+   "start": -0.643,
+   "end": -0.617
+  },
+  {
+   "c": "w",
+   "start": -0.617,
+   "end": -0.59
+  },
+  {
+   "c": " ",
+   "start": -0.59,
+   "end": -0.43
+  },
+  {
+   "c": "g",
+   "start": -0.43,
+   "end": -0.35
+  },
+  {
+   "c": "u",
+   "start": -0.35,
+   "end": -0.31
+  },
+  {
+   "c": "y",
+   "start": -0.31,
+   "end": -0.27
+  },
+  {
+   "c": " ",
+   "start": -0.27,
+   "end": -0.19
+  },
+  {
+   "c": "i",
+   "start": -0.19,
+   "end": -0.15
+  },
+  {
+   "c": "t",
+   "start": -0.15,
+   "end": -0.11
+  },
+  {
+   "c": " ",
+   "start": -0.11,
+   "end": -0.03
+  },
+  {
+   "c": "i",
+   "start": -0.03,
+   "end": 0.13
+  },
+  {
+   "c": "s",
+   "start": 0.13,
+   "end": 0.29
+  },
+  {
+   "c": ".",
+   "start": 0.29,
+   "end": 0.53
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "id": "D1.57",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D1.m08",
+ "take": "rest.D1.m08.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[careful, already knows] How's that going?",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m08.take1.wav",
+  "start": 2.88,
+  "end": 4.17
+ },
+ "seconds": 1.29,
+ "words": {
+  "start": 0.226,
+  "end": 1.361
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.121
+  },
+  {
+   "c": "H",
+   "start": 0.121,
+   "end": 0.181
+  },
+  {
+   "c": "o",
+   "start": 0.181,
+   "end": 0.202
+  },
+  {
+   "c": "w",
+   "start": 0.202,
+   "end": 0.323
+  },
+  {
+   "c": "'",
+   "start": 0.323,
+   "end": 0.343
+  },
+  {
+   "c": "s",
+   "start": 0.343,
+   "end": 0.383
+  },
+  {
+   "c": " ",
+   "start": 0.383,
+   "end": 0.443
+  },
+  {
+   "c": "t",
+   "start": 0.443,
+   "end": 0.464
+  },
+  {
+   "c": "h",
+   "start": 0.464,
+   "end": 0.544
+  },
+  {
+   "c": "a",
+   "start": 0.544,
+   "end": 0.585
+  },
+  {
+   "c": "t",
+   "start": 0.585,
+   "end": 0.605
+  },
+  {
+   "c": " ",
+   "start": 0.605,
+   "end": 0.705
+  },
+  {
+   "c": "g",
+   "start": 0.705,
+   "end": 0.806
+  },
+  {
+   "c": "o",
+   "start": 0.806,
+   "end": 0.927
+  },
+  {
+   "c": "i",
+   "start": 0.927,
+   "end": 0.947
+  },
+  {
+   "c": "n",
+   "start": 0.947,
+   "end": 0.988
+  },
+  {
+   "c": "g",
+   "start": 0.988,
+   "end": 1.109
+  },
+  {
+   "c": "?",
+   "start": 1.109,
+   "end": 1.109
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "How's",
+   "start": 0.121,
+   "end": 0.383
+  },
+  {
+   "w": "that",
+   "start": 0.443,
+   "end": 0.605
+  },
+  {
+   "w": "going?",
+   "start": 0.705,
+   "end": 1.109
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "95e07c9aa74534c6",
+  "sound": {
+   "from": 0.03,
+   "to": 1.2
+  },
+  "firstWordAfterSound": 0.091,
+  "movedBy": {
+   "start": {
+    "w": "How's",
+    "by": 0.105,
+    "timing": 0.226,
+    "tool": 0.121
+   },
+   "end": {
+    "w": "going?",
+    "by": 0.068,
+    "timing": 1.041,
+    "tool": 1.109
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

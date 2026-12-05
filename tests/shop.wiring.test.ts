@@ -161,6 +161,7 @@ describe("Phase 6 live System + Talk wiring", () => {
     // Donnie), so the line is looked for by the moment its event names, whatever its part.
     const momentsOfTheShop = new Set(set.shop.dispatchedEvents().map((e) => e.moment).filter((m): m is string => !!m));
     const ofTheShop = startedLines.filter((l) => l.momentId && momentsOfTheShop.has(l.momentId));
+    // Changed with the lead's ruling B369 (accepted B394): the answers to the uses go ahead of the words on the buys, so the first lines are of parts C and H, not G.
     expect(ofTheShop.length).toBeGreaterThan(0);
     // The first line to start answers a use, not a buy: the answers went ahead.
     const firstEvent = set.shop.dispatchedEvents().find((e) => e.moment === ofTheShop[0].momentId);

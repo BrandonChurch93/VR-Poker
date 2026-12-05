@@ -1,7 +1,9 @@
 // VINCE'S SEAT-SIDE TABLE PROPS (Phase 4):
 // 1. Five-card poker fan attached to `vince_hold_L` during card actions (and idle when holding cards).
-// 2. Whiskey rocks glass resting on Vince's table spot (`@glass`) and lifted cleanly to `vince_hold_R` during `sip` actions,
-//    clear of the table rail and chin/head.
+// 2. NO GLASS IN THE GAME (the lead's rulings B510 and B621, Dec 5, 2026): one glass is drawn at each place and
+//    it is the table's (`glass.Vince`, src/scenes/table/draw.ts), carried in his right hold through a sip by
+//    the steps of src/scenes/vince/built/glass.json (src/scenes/men/holds.ts). His own whiskey rocks glass
+//    (wall and whiskey) is built on no tier unless `ownGlass` is asked for: a bench that draws no table.
 // Pure Three.js geometry (no external asset requests; zero effect on room files or shut config/look.json).
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -15,14 +17,14 @@ export interface VincePropState {
 }
 
 export interface VinceSeatProps {
-  /** 5-card fanned poker hand mounted under `body.holdL` (`vince_hold_L`). */
-  cardFan: THREE.Group;
-  /** Whiskey rocks glass mounted under `tableAnchor` (resting) or `body.holdR` (during sip). */
-  whiskeyGlass: THREE.Group;
-  /** Table-rest anchor under Vince's root at his `@glass` spot on the felt surface. */
-  tableAnchor: THREE.Group;
-  /** Hand-sip anchor under `body.holdR` (`vince_hold_R`) tuned for clean rim-to-mouth & rail clearance. */
-  handGlassAnchor: THREE.Group;
+  /** His own 5-card fan under `body.holdL` (`vince_hold_L`). Null in the game (B505: the table's cards are his hand): only with `ownFan`. */
+  cardFan: THREE.Group | null;
+  /** His own whiskey rocks glass under `tableAnchor` (resting) or `body.holdR` (during sip). Null in the game (B510): only with `ownGlass`. */
+  whiskeyGlass: THREE.Group | null;
+  /** Table-rest anchor under Vince's root at his `@glass` spot on the felt surface. Null with no own glass. */
+  tableAnchor: THREE.Group | null;
+  /** Hand-sip anchor under `body.holdR` (`vince_hold_R`). Null with no own glass. */
+  handGlassAnchor: THREE.Group | null;
   /** Current state applied on the most recent update. */
   readonly state: Readonly<VincePropState>;
   /** Update visibility and parent attachment deterministically for `(actionName, step, holdingCards)`. */
@@ -264,17 +266,57 @@ const buildWhiskeyGlass = (tier?: Tier): THREE.Group => {
 };
 
 /**
- * Attach Vince's seat-side table props (card fan + whiskey glass) to his built body sockets
- * (`vince_hold_L`, `vince_hold_R`) and table rest anchor.
+ * Attach Vince's seat-side table props to his built body sockets, each only where it is asked for (a bench with
+ * no table; never in the game, where the table's cards and the table's glass are his: B505, B510): with `ownFan`
+ * the card fan under `vince_hold_L`; with `ownGlass` his own whiskey glass at its table rest anchor and under
+ * `vince_hold_R` in a sip.
  */
 export const attachVinceProps = (
   root: THREE.Group,
   body: Body,
   _config: ShowcaseConfig,
   tier?: Tier,
+  ownGlass = false,
+  ownFan = false,
 ): VinceSeatProps => {
-  const cardFan = buildCardFan();
-  body.holds.L.add(cardFan);
+  const cardFan = ownFan ? buildCardFan() : null;
+  if (cardFan) body.holds.L.add(cardFan);
+
+  const state: VincePropState = { showCards: true, glassMode: "table" };
+  const disposeOf = (groups: (THREE.Group | null)[]) => (): void => {
+    const geos = new Set<THREE.BufferGeometry>();
+    const mats = new Set<THREE.Material>();
+    for (const grp of groups) {
+      grp?.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh) return;
+        if (m.geometry) geos.add(m.geometry);
+        if (Array.isArray(m.material)) m.material.forEach((mt) => mats.add(mt));
+        else if (m.material) mats.add(m.material);
+      });
+    }
+    geos.forEach((geo) => geo.dispose());
+    mats.forEach((mt) => {
+      // The fan's two atlases are this file's own; nothing else holds them.
+      const std = mt as THREE.MeshStandardMaterial;
+      std.map?.dispose();
+      std.roughnessMap?.dispose();
+      mt.dispose();
+    });
+  };
+
+  if (!ownGlass) {
+    // The game: no glass of his, and no fan of his (B505, B510): `showCards` and `glassMode` still say when the
+    // hand has the cards and the glass, which are the table's.
+    const update = (actionName: string, step: number, holdingCards = true): Readonly<VincePropState> => {
+      const next = propStateFor(actionName, step, holdingCards);
+      state.showCards = next.showCards;
+      state.glassMode = next.glassMode;
+      if (cardFan) cardFan.visible = next.showCards;
+      return state;
+    };
+    return { cardFan, whiskeyGlass: null, tableAnchor: null, handGlassAnchor: null, state, update, dispose: disposeOf([cardFan]) };
+  }
 
   // Local Vince space in glTF: +Z is forward toward table center, +X is Vince's left (-X is right), +Y is up.
   // Nudged ~6 cm clear of Vince's resting left hand in idle (home) while staying 14.7 cm inside the felt edge:
@@ -294,13 +336,11 @@ export const attachVinceProps = (
   const whiskeyGlass = buildWhiskeyGlass(tier);
   tableAnchor.add(whiskeyGlass);
 
-  const state: VincePropState = { showCards: true, glassMode: "table" };
-
   const update = (actionName: string, step: number, holdingCards = true): Readonly<VincePropState> => {
     const next = propStateFor(actionName, step, holdingCards);
     state.showCards = next.showCards;
     state.glassMode = next.glassMode;
-    cardFan.visible = next.showCards;
+    if (cardFan) cardFan.visible = next.showCards;
     const desiredParent = next.glassMode === "hand" ? handGlassAnchor : tableAnchor;
     if (whiskeyGlass.parent !== desiredParent) {
       desiredParent.add(whiskeyGlass);
@@ -310,27 +350,5 @@ export const attachVinceProps = (
     return state;
   };
 
-  const dispose = (): void => {
-    const geos = new Set<THREE.BufferGeometry>();
-    const mats = new Set<THREE.Material>();
-    for (const grp of [cardFan, whiskeyGlass]) {
-      grp.traverse((o) => {
-        const m = o as THREE.Mesh;
-        if (!m.isMesh) return;
-        if (m.geometry) geos.add(m.geometry);
-        if (Array.isArray(m.material)) m.material.forEach((mt) => mats.add(mt));
-        else if (m.material) mats.add(m.material);
-      });
-    }
-    geos.forEach((geo) => geo.dispose());
-    mats.forEach((mt) => {
-      // The fan's two atlases are this file's own; nothing else holds them.
-      const std = mt as THREE.MeshStandardMaterial;
-      std.map?.dispose();
-      std.roughnessMap?.dispose();
-      mt.dispose();
-    });
-  };
-
-  return { cardFan, whiskeyGlass, tableAnchor, handGlassAnchor, state, update, dispose };
+  return { cardFan, whiskeyGlass, tableAnchor, handGlassAnchor, state, update, dispose: disposeOf([cardFan, whiskeyGlass]) };
 };

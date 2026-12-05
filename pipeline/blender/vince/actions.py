@@ -201,11 +201,15 @@ def solve(vec):
         R_rest = rest[name]['mat3'].to_quaternion()
         return R_rest.inverted() @ p_q.inverted() @ world_delta_q @ R_rest
 
-    # Spine distribution across hips, spine_1, spine_2, chest
-    q_hips = Quaternion((1, 0, 0), math.radians(-lean * 0.15))
-    q_s1 = Quaternion((1, 0, 0), math.radians(-lean * 0.30)) @ Quaternion((0, 1, 0), math.radians(side * 0.35)) @ Quaternion((0, 0, 1), math.radians(twist * 0.30))
-    q_s2 = Quaternion((1, 0, 0), math.radians(-lean * 0.30)) @ Quaternion((0, 1, 0), math.radians(side * 0.35)) @ Quaternion((0, 0, 1), math.radians(twist * 0.35))
-    q_ch = Quaternion((1, 0, 0), math.radians(-lean * 0.25)) @ Quaternion((0, 1, 0), math.radians(side * 0.30)) @ Quaternion((0, 0, 1), math.radians(twist * 0.35))
+    # Spine distribution across hips, spine_1, spine_2, chest.
+    # Vince faces -Y and +Z is up, so a positive turn about +X carries his spine FORWARD, toward the table.
+    # Until the lead's rulings B607 (2), B611 and B614 (Dec 5, 2026) these four lines turned by -lean, so a
+    # positive lean was drawn leaning back. A pose's `lean` is now the angle drawn, in degrees, positive
+    # toward the table (actions.json, leanNote).
+    q_hips = Quaternion((1, 0, 0), math.radians(lean * 0.15))
+    q_s1 = Quaternion((1, 0, 0), math.radians(lean * 0.30)) @ Quaternion((0, 1, 0), math.radians(side * 0.35)) @ Quaternion((0, 0, 1), math.radians(twist * 0.30))
+    q_s2 = Quaternion((1, 0, 0), math.radians(lean * 0.30)) @ Quaternion((0, 1, 0), math.radians(side * 0.35)) @ Quaternion((0, 0, 1), math.radians(twist * 0.35))
+    q_ch = Quaternion((1, 0, 0), math.radians(lean * 0.25)) @ Quaternion((0, 1, 0), math.radians(side * 0.30)) @ Quaternion((0, 0, 1), math.radians(twist * 0.35))
 
     Q = {}
     cum = Quaternion()
