@@ -1356,3 +1356,26 @@ Browser files in the eighth against the seventh, MEASURED: `engine.headset` 921.
 - **`5a52e082` the shop's `6b25ed20`** (its builder at 6:21 AM MT: "Yes: the seventeen are in"; the glass two shapes by B680 1). Nothing outside `src/shop/` and `tests/shop.*`.
 - Refused as named (B446): the faces' `53bd30c5` (named again as `bd7f06a7` and taken); the words' `a8ace3a1` (`shop.economy-stress` 3 of 4 on its machine; B712); the table's `a60eb4d3` (no whole-night files). Not taken (B508): the depth head's `276a1b92`, `b8cd774b`.
 - **The four browser files at 4 samples**, MEASURED on `191904fc`, one `--project browser` run, nothing else on the machine but git (the files run one after another; load average 3.3 to 3.8 on 4 cores): `tests/engine.headset.test.ts` 6 of 6 in 974.6 s ("starts a session from Sit down..." 598.3 s against its limit of 600 s; "M45 in the emulator..." 352.3 s); `tests/page.settier.test.ts` 1 of 1 in 509.5 s; the other two still running at 6:41 AM MT.
+
+## Dec 5, 6:41 AM to 7:00 AM MT: the 4-sample arm in full; the probe's own error mended; the probe with Sal's giver; the sound's `d99176bf`
+
+- **The 4-sample arm**, MEASURED on `191904fc`, clean tree, one `--project browser` run of the four files, nothing else on the machine but git, exit 0, 2,183.8 s: `engine.headset` 974.6 s (the session test 598.3 s of its 600 s; M45 352.3 s); `page.settier` 509.5 s; `page.contextlost` 474.2 s; `page.seatpress` 222.3 s. The 1-sample arm (scratch edit of `tiers.rough.samples`, never committed) started 6:57:46 AM MT.
+- **An error of mine in the probe**: it never seated the men, so each hold point was read in the body file's frame (hips over 0, 0, facing +z) and every distance from the hold sent before 6:59 AM MT (among them "4 within 30 mm of the hold") is not a distance in the room. Counts of moves, steps over 60 mm and nights' lengths read no man and stand. Mended in `18eee7fb` (`seatSal`, `seatVince`, `seatDonnie`; Sal's giver registered as `src/scenes/sal/built/index.ts` does; `GIVERS=none` leaves it out). The JSON now says `seated: true` and `givers`.
+- **The probe on `18eee7fb`**, seeds 2, 5, 9, MEASURED (`f4cc7828`: `kit/notes/pace-against-drawn.seated.json`, `.seated-nogiver.json`; 176.7 s and 168.5 s):
+
+| | no giver | Sal's giver |
+|---|---|---|
+| thing-ticks drawn off the world's place, by night | 0, 0, 0 | 77,790, 117,904, 166,225 |
+| moves | 17,985 | 25,619 |
+| moves with a man acting | 16,836 | 23,580 |
+| within 30 mm of his hold when the thing leaves | 22 | 2,258 (all Sal's) |
+| with a step over 60 mm in a tick | 6,263 (cards 5,680, stacks 583) | 5,066 (cards 4,600, stacks 466) |
+| of those, done in one tick | 4,258 | 4,343 |
+| Sal's moves over 60 mm | 3,250 | 2,685 |
+| Vince's, Donnie's | 1,363, 1,650 | 1,057, 1,317 |
+| `noSteps`, Sal, by night | 859, 1,306, 1,876 | 363, 557, 774 |
+| `noSteps`, Vince; Donnie | 135, 225, 293; 189, 219, 369 | the same |
+
+  Sal's deal with his giver: 5,303 card moves, 0 over 60 mm (470), largest step 49.4 mm (258.5), 1,918 within 30 mm of the hold (21). Left without steps for Sal: gather 337, 519, 703; discard 22, 38, 60; raise 4 (seed 2); call 6, deal 3, raise 2 (seed 9). Unchanged by the giver: "deal the draw" 620 over 60 mm, "dealer draws" 105, his cards while idle 1,265, "look at his cards" 165, "show his cards" 115, "sip" 145, each with a largest step of 342 mm. Nights: 67,059 ticks and 13 hands; 93,247 and 18; 138,154 and 24.
+- **The sound's `d99176bf`** merged (named 6:47 AM MT: its own whole test 201 files passed, 0 failed, 2,022 s; tsc 0 and nine files on a merge with `5a52e082`, 1 failed: the pin, tick 70,593 and 1,925 rows on its branch against tick 70,864 and 1,933 rows on the merge; 65 more ids with files). tsc 0 on my merge. Outside its folders: `tests/talk.wordtimes.test.ts`. `src/sound/system.ts` not touched.
+- The men's builder (6:52 AM MT): his whole test on `fe9d3ed3` STATED exit 0, 3,362 s, 278 files passed, 4 skipped; he makes one merge commit with `men.lookstand` re-pinned and names it. The table's builder (6:47 AM MT): two glass commits follow, then one tip named with the numbers; nothing of the table's after `b19a41b8` before that.
