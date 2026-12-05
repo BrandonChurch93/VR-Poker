@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 462 cut files heard; 438 pass (21 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
+Counts: 463 cut files heard; 439 pass (21 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -63,7 +63,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (438)
+## Passed (439)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -494,6 +494,7 @@ None.
 | `G4.23` | rest9 | Brisk. | Brisk. | not needed | passed |
 | `G5.06` | rest9 | Even it up. | Even it up. | not needed | passed |
 | `G5.12` | rest9 | We're even. | We're even. | not needed | passed |
+| `H1.02` | rest9 | Feel better? | Feel better? | not needed | passed |
 | `H1.05` | rest9 | Slow. | Slow | not needed | passed |
 | `D2.01` | weather | Did I ever tell you guys I dated the weather girl? Channel nine. | Did I ever tell you guys I dated the Weather Girl? Channel 9! | not needed | passed |
 | `D2.03` | weather | True story, six weeks. And when she pointed at the map on TV? That was a signal — for me. | True story six weeks and when she pointed at the map on TV, that was a signal for me | not needed | passed |

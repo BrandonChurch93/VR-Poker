@@ -27799,6 +27799,44 @@
     ]
    }
   },
+  "H1.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/H1.02",
+     "seconds": 0.97,
+     "loop": null,
+     "lufs": -18.3,
+     "peakDb": -3.1,
+     "index": 0,
+     "id": "H1.02",
+     "take": 1,
+     "source": "audio/voice/cuts/H1.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.85
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+     {
+      "w": "Feel",
+      "start": 0.101,
+      "end": 0.303
+     },
+     {
+      "w": "better?",
+      "start": 0.364,
+      "end": 0.667
+     }
+    ]
+   }
+  },
   "H1.05": {
    "kind": "line",
    "pieces": [
@@ -97448,6 +97486,93 @@
       },
       "lufs": -18.7,
       "timing": "public/audio/mp3/voice/G5.12.json"
+     }
+    }
+   },
+   {
+    "id": "H1.02",
+    "piece": "H1.02",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/H1.02.wav",
+    "gainDb": 0,
+    "seconds": 0.97,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.85
+     },
+     "firstWordAfterSound": 0.071,
+     "movedBy": {
+      "start": {
+       "w": "Feel",
+       "by": 0.153,
+       "timing": 0.254,
+       "tool": 0.101
+      },
+      "end": {
+       "w": "Feel",
+       "by": 0.033,
+       "timing": 0.27,
+       "tool": 0.303
+      }
+     },
+     "words": [
+      {
+       "w": "Feel",
+       "start": 0.101,
+       "end": 0.303
+      },
+      {
+       "w": "better?",
+       "start": 0.364,
+       "end": 0.667
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/H1.02.ogg",
+      "bytes": 8871,
+      "sha256": "506f57a7d29c6cdb",
+      "seconds": 0.97,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 46560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.970 s on disk against 0.970 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.3,
+      "timing": "public/audio/opus/voice/H1.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/H1.02.mp3",
+      "bytes": 8276,
+      "sha256": "4e6ad10c69431a7b",
+      "seconds": 0.97,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 46560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.970 s on disk against 0.970 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.8,
+      "timing": "public/audio/mp3/voice/H1.02.json"
      }
     }
    },

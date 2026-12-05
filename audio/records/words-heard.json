@@ -57295,6 +57295,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:27 PM MT",
    "file": "out/work/sound/rest-cuts/B7.11.take1/B7.11.wav"
+  },
+  "3d9b857badefc4b202a83b37759e688018d45a9753d6623a0591c8e65c8d3863:small.en": {
+   "text": "Feel better?",
+   "words": [
+    {
+     "w": "Feel",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.631
+    },
+    {
+     "w": "better?",
+     "start": 0.4,
+     "end": 0.7,
+     "p": 0.964
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:28 PM MT",
+   "file": "audio/voice/source/H1.02.take1.wav"
+  },
+  "5852952f8af76c75860990165bf8a15b4ce33505c7ecba3749aa9ef511ce32b2:small.en": {
+   "text": "Feel better?",
+   "words": [
+    {
+     "w": "Feel",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.583
+    },
+    {
+     "w": "better?",
+     "start": 0.28,
+     "end": 0.56,
+     "p": 0.941
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:28 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.02.take1/H1.02.wav"
   }
  },
  "rows": {
@@ -80262,6 +80302,46 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:27 PM MT"
+  },
+  "H1.02": {
+   "id": "H1.02",
+   "piece": "rest9",
+   "take": "H1.02.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Feel better?",
+   "cut": {
+    "file": "audio/voice/source/H1.02.take1.wav",
+    "start": 0.13,
+    "end": 1.1
+   },
+   "sha256": "5852952f8af76c75",
+   "first": {
+    "model": "small.en",
+    "heard": "Feel better?",
+    "pass": true,
+    "want": [
+     "feel",
+     "better"
+    ],
+    "got": [
+     "feel",
+     "better"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:28 PM MT"
   }
  }
 }
