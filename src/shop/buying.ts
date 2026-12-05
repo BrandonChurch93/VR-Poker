@@ -30,7 +30,13 @@ export interface PaymentFailure {
 
 export type PaymentResult = PaymentSuccess | PaymentFailure;
 
-export type ServePhase = "queued" | "taking_payment" | "reaching_under" | "sliding" | "delivered";
+/**
+ * `waiting` (the lead's B851, 1): Sal has come to the order, and the cap (src/shop/cap.ts) says no order may go to
+ * make room for it. It is unpaid, nothing of it is in Sal's hands, and it is no serve: Sal rests and goes on with
+ * the hand. It is asked again on each tick Sal could serve; on the tick room is made it is paid and the reach
+ * begins, and runs its own length.
+ */
+export type ServePhase = "queued" | "waiting" | "taking_payment" | "reaching_under" | "sliding" | "delivered";
 
 export interface PendingServe {
   readonly orderId: string;
@@ -98,11 +104,11 @@ export interface ServeStepOutput {
   }[];
   /** Any additional out-of-view items evicted on this tick after moving out of view past the cap. */
   readonly evictedUids: string[];
-  /** Set, and true, on a tick the order under the table may not come yet (src/shop/cap.ts: nothing may go to make room). */
+  /** Set, and true, on a tick the next order may not begin yet (src/shop/cap.ts: nothing may go to make room): it is `waiting`. */
   readonly waits?: boolean;
 }
 
-/** Asked when an order is about to come out from under the table: what goes first, or that it waits (src/shop/cap.ts). */
+/** Asked before Sal's reach for an order begins: what goes first, or that the order waits (src/shop/cap.ts; B851, 1). */
 export type ServeCap = (itemId: ShopItemId) => { readonly go: readonly string[]; readonly waits: boolean };
 
 export const REACH_UNDER_SECONDS = config.shop.reachUnderSeconds;
@@ -306,7 +312,18 @@ export const placePurchaseOrder = (
 export interface SettlePaymentOutput {
   readonly sounds: ShopSoundHook[];
   readonly events: string[];
+  /** The orders the cap named to go as a paid-for order's reach began (src/shop/cap.ts). */
+  readonly evictedUids?: string[];
+  /** True if the order was paid for on this tick and the cap then let nothing go: it is `waiting`, paid. */
+  readonly waits?: boolean;
 }
+
+/** Names what the cap says goes before an order, on the tick its reach begins: the loose things of those orders leave the list. */
+const makeRoomFor = (buying: BuyingState, go: readonly string[], evictedUids: string[]): void => {
+  if (go.length === 0) return;
+  evictedUids.push(...go);
+  buying.looseItems = buying.looseItems.filter((item) => !go.includes(orderUidOfThing(item.uid) ?? item.uid));
+};
 
 /**
  * Settles any `taking_payment` order against `game`'s happenings for this tick (`money_spent` /
@@ -318,10 +335,13 @@ export const settleTakingPayment = (
   buying: BuyingState,
   tick: number,
   gate: ServeGate,
+  cap?: ServeCap,
 ): SettlePaymentOutput => {
   const safeTick = sanitizeTick(tick, 0);
   const sounds: ShopSoundHook[] = [];
   const events: string[] = [];
+  const evictedUids: string[] = [];
+  let waits = false;
 
   const takingIdx = buying.queue.findIndex((o) => o.phase === "taking_payment");
   if (takingIdx >= 0) {
@@ -333,10 +353,21 @@ export const settleTakingPayment = (
       // Game took the stacks (`kit/13-SHOP.md:37`): now Sal reaches under.
       // Check confirmation before `gate.nightOver` so a spend confirmed on the
       // exact tick the night ends is never forfeited after money was taken.
+      // What goes to make room is named now, as the reach begins, and not when the money was asked for: a spend
+      // `game` refuses sends nothing away. The cap was asked before the money was (stepServeQueue) and is asked
+      // again here; if on this tick it lets nothing go (the head turned back as the money was taken), the order
+      // is `waiting`, paid, Sal in his rest, and its reach begins when room is made.
       taking.paid = true;
-      taking.phase = "reaching_under";
+      const call = cap ? cap(taking.itemId) : { go: [], waits: false };
       taking.phaseSinceTick = safeTick;
-      sounds.push({ id: "shop.under", tick: safeTick, source: "Sal" });
+      if (call.waits) {
+        taking.phase = "waiting";
+        waits = true;
+      } else {
+        makeRoomFor(buying, call.go, evictedUids);
+        taking.phase = "reaching_under";
+        sounds.push({ id: "shop.under", tick: safeTick, source: "Sal" });
+      }
     } else if (gate.nightOver) {
       // Night ended before `game` could take the stacks (`src/game/system.ts:119`):
       // dropped below with all other unpaid orders without raising `buy.short`.
@@ -355,16 +386,16 @@ export const settleTakingPayment = (
     // Night ended before `game` could take the stacks (`src/game/system.ts:119`): drop all unpaid orders
     // (`taking_payment` and `queued`) without serving or delivering anything for free.
     buying.queue = buying.queue.filter((o) => o.paid);
-    return { sounds, events };
   }
 
-  return { sounds, events };
+  return evictedUids.length > 0 || waits ? { sounds, events, evictedUids, waits } : { sounds, events };
 };
 
 /**
  * Advances Sal's serve queue by one tick.
  * - Never starts serving while level-1 talk is active or while Sal is dealing.
- * - When Sal starts reaching (`queued -> reaching_under`), takes the price from the player's pile
+ * - Before the reach, asks the cap (`cap`): while no order may go to make room the order is `waiting`, unpaid.
+ * - When Sal starts reaching (`queued` or `waiting` -> `reaching_under`), takes the price from the player's pile
  *   and emits a `ShopSpend` for `game.ts:1112` (`kit/13-SHOP.md:37,39-40`).
  * - Emits `shop.under` when Sal reaches under the table, and `shop.slide` when he slides it across.
  * - On delivery, spawns loose item(s), enforces `shop.maxLooseOfAKind` (out-of-view only), and
@@ -385,12 +416,13 @@ export const stepServeQueue = (
     wallet.rolls = sanitizeWalletCount(wallet.rolls, 0);
     wallet.potDollars = sanitizeNonNegFinite(wallet.potDollars, 0);
   }
-  const settled = settleTakingPayment(buying, safeTick, gate);
+  const settled = settleTakingPayment(buying, safeTick, gate, cap);
   const sounds: ShopSoundHook[] = [...settled.sounds];
   const events: string[] = [...settled.events];
   const spends: ShopSpend[] = [];
   const delivered: ServeStepOutput["delivered"] = [];
-  const evictedUids: string[] = [];
+  const evictedUids: string[] = [...(settled.evictedUids ?? [])];
+  if (settled.waits) waits = true;
 
   const reachTicks = secondsToTicks(c.shop.reachUnderSeconds, c);
   const slideTicks = secondsToTicks(c.shop.slideAcrossSeconds, c);
@@ -400,12 +432,28 @@ export const stepServeQueue = (
     (o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding",
   );
 
-  // Start the next queued serve only at a level-1 talk gap, never while dealing, and never after night over.
-  if (!active && !gate.level1TalkActive && !gate.salDealing && !gate.nightOver) {
+  // Start the next queued serve only at a level-1 talk gap, never while dealing, and never after night over;
+  // but an order paid for and then held by the cap (settleTakingPayment) is still owed, night over or not.
+  const owed = buying.queue.some((o) => o.phase === "waiting" && o.paid);
+  if (!active && !gate.level1TalkActive && !gate.salDealing && (!gate.nightOver || owed)) {
     while (true) {
-      const nextIdx = buying.queue.findIndex((o) => o.phase === "queued");
+      const nextIdx = buying.queue.findIndex((o) => o.phase === "queued" || o.phase === "waiting");
       if (nextIdx < 0) break;
       const next = buying.queue[nextIdx];
+      // The cap (B813; B851, 1), asked before the money and before the reach: while no order may go to make
+      // room, this order waits: unpaid, no serve, Sal in his rest. No later order passes it. What goes is named
+      // on the tick the reach begins, not before: an order he cannot pay for when its wait ends is dropped as
+      // any such order is (`buy.short`), and sends nothing away (B870, 2).
+      const call = cap ? cap(next.itemId) : { go: [], waits: false };
+      if (call.waits) {
+        waits = true;
+        if (next.phase !== "waiting") {
+          next.phase = "waiting";
+          next.phaseSinceTick = safeTick;
+        }
+        break;
+      }
+      const makeRoom = (): void => makeRoomFor(buying, call.go, evictedUids);
       if (!next.paid) {
         if (gate.deferSpendToGame) {
           if (wallet && nonPotDollars(wallet, c) < next.paidDollars) {
@@ -432,6 +480,7 @@ export const stepServeQueue = (
         next.paid = true;
         spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
       }
+      makeRoom();
       next.phase = "reaching_under";
       next.phaseSinceTick = safeTick;
       sounds.push({ id: "shop.under", tick: safeTick, source: "Sal" });
@@ -442,19 +491,10 @@ export const stepServeQueue = (
 
   if (active) {
     if (active.phase === "reaching_under" && safeTick - active.phaseSinceTick >= reachTicks) {
-      // The cap (B813): what must go first is named on this tick and the order comes; if nothing may go, the
-      // order stays under the table, out of sight, and is asked again on the next tick.
-      const call = cap ? cap(active.itemId) : { go: [], waits: false };
-      if (call.waits) waits = true;
-      else {
-        if (call.go.length > 0) {
-          evictedUids.push(...call.go);
-          buying.looseItems = buying.looseItems.filter((item) => !call.go.includes(orderUidOfThing(item.uid) ?? item.uid));
-        }
-        active.phase = "sliding";
-        active.phaseSinceTick = safeTick;
-        sounds.push({ id: "shop.slide", tick: safeTick, source: "Sal" });
-      }
+      // The reach runs its own length: the cap was asked before it began (B851, 1).
+      active.phase = "sliding";
+      active.phaseSinceTick = safeTick;
+      sounds.push({ id: "shop.slide", tick: safeTick, source: "Sal" });
     } else if (active.phase === "sliding" && safeTick - active.phaseSinceTick >= slideTicks) {
       active.phase = "delivered";
       active.phaseSinceTick = safeTick;

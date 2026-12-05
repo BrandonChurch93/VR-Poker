@@ -148,7 +148,7 @@ export class ShopEngine {
   private roomThings: readonly Thing[] | null = null;
   private roomHead: { p: readonly number[]; q: readonly number[] } | null = null;
   /**
-   * The cap (src/shop/cap.ts, B813), asked as an order is about to come out from under the table: the orders to
+   * The cap (src/shop/cap.ts, B813), asked before Sal's reach for an order begins (B851, 1): the orders to
    * go first, or that it waits. With no room read yet nothing stands, so nothing goes and nothing waits.
    */
   private readonly capOf: ServeCap = (itemId) => {
@@ -295,9 +295,15 @@ export class ShopEngine {
   }
 
   /** Settles any `taking_payment` order against `game`'s happenings for this tick before presses run. */
-  settlePendingPayment(gate: ServeGate): void {
+  settlePendingPayment(gate: ServeGate, world?: Readonly<World>): void {
     const tick = this.ensureValidTick();
-    const settled = settleTakingPayment(this.buying, tick + 1, gate);
+    // The room as it stands on this tick, for the cap's question as a paid-for order's reach begins.
+    if (world) {
+      this.roomThings = Array.isArray(world.things?.list) ? world.things.list : null;
+      this.roomHead = world.hands?.head ?? null;
+    }
+    const settled = settleTakingPayment(this.buying, tick + 1, gate, this.capOf);
+    if (settled.evictedUids) this.gone.push(...settled.evictedUids);
     for (const s of settled.sounds) this.sounds.push(s);
     for (const eventName of settled.events) this.recordShopEvent(eventName);
   }
@@ -687,7 +693,7 @@ export class ShopEngine {
       item: h.itemId,
       tick: h.tick,
     }));
-    world.shop.orders = this.buying.queue.filter((o) => o.phase === "queued").map((o) => ({ uid: o.uid, item: o.itemId, tick: o.orderedAtTick }));
+    world.shop.orders = this.buying.queue.filter((o) => o.phase === "queued" || o.phase === "waiting").map((o) => ({ uid: o.uid, item: o.itemId, tick: o.orderedAtTick }));
     world.shop.gone = this.gone.splice(0, this.gone.length);
     world.shop.made = this.made.splice(0, this.made.length);
     world.shop.temper = {

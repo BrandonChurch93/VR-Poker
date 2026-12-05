@@ -108,9 +108,16 @@ export const capCall = (standing: readonly StandingOrder[], things: number, come
   };
   const count = (): number => left.reduce((n, o) => n + o.things, 0);
   const coming = Math.max(1, Math.floor(Number.isFinite(things) ? things : 1));
-  while (count() + coming > SHOP_CAP.things) if (!oldestGoes(() => true)) return { go: [], waits: true };
   // Where the new order would go is asked only when it matters: when one more by the floor would be too many.
   const floorFull = (): boolean => left.filter((o) => o.byFloor).length + 1 > SHOP_CAP.floorOrders;
+  // The fewest go (the lead's B870, 3). First the new order's own place: if it comes by the floor and the floor
+  // is full, the oldest unseen order by the floor goes, and it counts for the whole cap too.
+  if (floorFull() && comesByFloor(go)) {
+    while (floorFull()) if (!oldestGoes((o) => o.byFloor)) return { go: [], waits: true };
+  }
+  // Then the whole count: another goes only if it is still over.
+  while (count() + coming > SHOP_CAP.things) if (!oldestGoes(() => true)) return { go: [], waits: true };
+  // An order gone from the felt may have changed where the new one comes: by the floor, the floor must hold it.
   if (floorFull() && comesByFloor(go)) {
     while (floorFull()) if (!oldestGoes((o) => o.byFloor)) return { go: [], waits: true };
   }
