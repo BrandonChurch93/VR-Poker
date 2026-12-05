@@ -1576,3 +1576,27 @@ Merges only (git and `tsc`, 4 s each); no test of theirs is run until the tenth 
 - The tenth's browser files so far, MEASURED from its log: `engine.headset` 7 of 7 (708.9 s), `page.contextlost` 3 of 3 (450.4 s), `page.settier` 2 of 2 (256.1 s). Nothing of the joiner's runs beside it.
 - MEASURED by `git merge-base`: the holds' `341cab09` and `08a649a8` are in none of `ad6669fb`, the table's `6a54a970`, `wg-batch3`'s tip `31d855eb`. The holds' builder (12:57 PM MT, MEASURED by him): they are in `origin/agent/blender-table` at `6dff26ef`. So the table's `0d44899e` is read for them before it is merged: B620 (4) holds the holds' glass parts and the table's gate together, and B995 (3) says the gate is not for the join yet.
 - Named since the last list, all STATED by their senders: Sal's `aec69cdb` (over `b5a45067`; B446's form on `b93c2474`, 41 of 41; `scene.sal.b707-sip-look` 50.45 s for the file, seed 1987 17.85 s, the limit untouched; `sal.action.sip.3` longer by 0.800 s, 46 to 58 steps); the hands' `7aa6efb1` (13 commits over `d8774e92`; B446's form on `29ea7b09`; it brings ONE FAILURE in the words' `tests/ui.ranking.held.test.ts` line 52, the words' builder's by B985 (3)); the sound's correction (the shipped voice files are `.ogg` and `.mp3`).
+
+## Dec 5, 1:20 PM MT: THE TENTH WHOLE TEST, on `ad6669fb` (code tip `8330f588`)
+
+All MEASURED from its log (`/tmp/whole10.txt` on the joiner's machine) unless marked.
+
+- Began 12:09:24 PM MT, ended 1:20:44 PM MT. Exit 1. 4,279.45 s. Not a whole test's time alone: the joiner's work ran beside it from 12:10 to 12:32 PM MT.
+- **Files 383: 370 passed, 8 failed, 5 skipped. Tests 3,724: 3,669 passed, 11 failed, 44 skipped.**
+- The browser files: 18 of 18 passed (`engine.headset` 708.9 s, `page.contextlost` 450.4 s, `page.settier` 256.1 s, `page.seatpress` 203.9 s, `room.shaders` 90.0 s, `join.heads` 73.9 s, `join.glass` 72.6 s, `livesound.browser` 45.5 s, `join.drawlines` 36.9 s, `page.soundlist` 29.5 s, `page.test` 16.7 s, `ui.words3d` 11.9 s and six under 10 s).
+
+| file | failed | first line | on the list (B963 (2)) | mend named |
+|---|---|---|---|---|
+| `tests/faces.laugh-sound.test.ts` | 2 of 6 | lines 158, 283 | yes | the faces' `f10af3e2` |
+| `tests/faces.smile-scowl.test.ts` | 1 of 6 | line 164, 83.21 against 83 | yes | the faces' `f10af3e2` (eyeSquint 0.18 -> 0.20) |
+| `tests/table.loosesteps.test.ts` | 1 of 1 | line 226, 60 steps over 60 mm | yes | the table's `6a54a970` |
+| `tests/men.reach.test.ts` | 2 of 6 | lines 129, 139: Donnie's wrist 6.4 mm under, seed 1987 | yes | the men's `3d4e0993` |
+| `tests/men.rowswhole.test.ts` | 1 of 3 | line 136, seed 2's chain | yes | the men's `2d0589f9` |
+| `tests/talk.siren.test.ts` | 2 of 13 | lines 57, 157 | yes | the joiner's `2c96050b` |
+| `tests/livesound.listread.test.ts` | 1 of 5 | line 124, rows 1,869 against 1,866 | yes | the joiner's `52c961a8` |
+| `tests/scene.sal.b707-sip-look.test.ts` | 1 of 4 | line 65: `Error: Test timed out in 60000ms.` (63,142 ms) | NO | the joiner's work beside the test; the margin Sal's builder's (`aec69cdb` STATES 17.85 s for that night) |
+
+- `engine.test` 23 of 23.
+- **The rough frame at this whole test** (`join.drawlines`, 640x360, one sample): 106 draws of 100, 197,172 triangles of 200,000; the renderer's own count 107 and 197,174; the lines' sum holds.
+- **The probe on this code** (silent-lengths nights, seeds 2, 5, 9; from the unit run of 11:16 AM MT): 32,460 moves, 175 over 60 mm, all Vince's cards leaving his hand, largest 62.1 mm. B733 (2)'s bar NOT MET on this tip.
+- 6,636 MB free at its end.
