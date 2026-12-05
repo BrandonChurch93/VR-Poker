@@ -1417,7 +1417,7 @@
      ]
     ],
     "widthMm": 0.9,
-    "outMm": -2.6,
+    "outMm": -2.2,
     "fadeEndsMm": 5,
     "withinMm": 12
    },
@@ -1571,35 +1571,35 @@
     "line": [
      [
       -22,
-      1.2
+      0.9
      ],
      [
       -15,
-      9.0
+      8.7
      ],
      [
       -7.5,
-      12.6
+      12.3
      ],
      [
       0,
-      13.1
-     ],
-     [
-      7.5,
       12.8
      ],
      [
+      7.5,
+      12.5
+     ],
+     [
       14,
-      10.3
+      10.0
      ],
      [
       20,
-      5.4
+      5.1
      ],
      [
       24.5,
-      0.7
+      0.4
      ]
     ],
     "widthMm": 0.8,
@@ -1610,7 +1610,7 @@
      96,
      82
     ],
-    "note": "laid 1.5 mm over the fold's own line: the fold's dark in a picture is the wall over the groove, which faces down, and the lid's skin under it is as light as the rest of the lid (F3)"
+    "note": "laid 1.2 mm over the fold's own line: the fold's dark in a picture is the wall over the groove, which faces down, and the lid's skin under it is as light as the rest of the lid (F3)"
    },
    {
     "what": "the crease under the bag",
@@ -2340,7 +2340,7 @@
      ]
     ],
     "widthMm": 1.0,
-    "deepMm": 0.8
+    "deepMm": 0.5
    },
    {
     "what": "fold from the wing of the nose down past the corner of the mouth",
