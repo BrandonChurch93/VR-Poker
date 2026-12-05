@@ -64,6 +64,10 @@ export interface LiveNumbers {
   smileMix: Mix;
   browUpMix: Mix;
   browDownMix: Mix;
+  laughEaseSeconds?: number;
+  laughHoldMix?: Mix;
+  laughPulseMix?: Mix;
+  laughByMan?: Partial<Record<ManName, { hold: number; pulse: number }>>;
 }
 
 /**
@@ -550,8 +554,61 @@ const add = (out: Record<string, number>, mix: Readonly<Record<string, number>>,
   for (const name in mix) out[name] = (out[name] ?? 0) + mix[name]! * amount;
 };
 
+const smooth01 = (x: number): number => {
+  const t = clamp(x, 0, 1);
+  return t * t * (3 - 2 * t);
+};
+
+/** Smooth 0 -> 1 -> 0 envelope for a body laugh action, easing in and out over easeTicks (>= 0.2 s). */
+export const laughEnvelope = (tick: number, since: number, until: number, easeTicks: number): number => {
+  if (!Number.isFinite(since) || !Number.isFinite(until) || until <= since) return 0;
+  if (tick <= since || tick >= until) return 0;
+  const e = Math.max(1, easeTicks);
+  return Math.min(smooth01((tick - since) / e), smooth01((until - tick) / e));
+};
+
+const DEFAULT_LAUGH_HOLD: Mix = {
+  mouthSmileLeft: 0.85,
+  mouthSmileRight: 0.85,
+  cheekSquintLeft: 0.5,
+  cheekSquintRight: 0.5,
+  eyeSquintLeft: 0.4,
+  eyeSquintRight: 0.4,
+  browOuterUpLeft: 0.2,
+  browOuterUpRight: 0.2,
+  browInnerUp: 0.15,
+  noseSneerLeft: 0.15,
+  noseSneerRight: 0.15,
+};
+
+const DEFAULT_LAUGH_PULSE: Mix = {
+  jawOpen: 0.55,
+  mouthLowerDownLeft: 0.35,
+  mouthLowerDownRight: 0.35,
+  mouthUpperUpLeft: 0.2,
+  mouthUpperUpRight: 0.2,
+  eyeSquintLeft: 0.3,
+  eyeSquintRight: 0.3,
+  cheekSquintLeft: 0.25,
+  cheekSquintRight: 0.25,
+};
+
+export interface LaughLineContext {
+  file: Performance | null;
+  values: Record<string, number> | null;
+  ease: number;
+  at: number;
+}
+
 /** What the tell, the temper, the listening and the scene's body numbers add to the face. */
-export const addsAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, body: BodyFace | undefined): { adds: Record<string, number>; headYaw: number } => {
+export const addsAt = (
+  world: Readonly<FaceWorld>,
+  man: ManName,
+  tick: number,
+  c: ShowcaseConfig,
+  body: BodyFace | undefined,
+  line?: LaughLineContext,
+): { adds: Record<string, number>; headYaw: number } => {
   const adds: Record<string, number> = {};
   const L = liveOf(c);
   const m = world.men[man];
@@ -564,7 +621,37 @@ export const addsAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c
   add(adds, listen.mix, listen.amount);
   if (body) {
     add(adds, L.puffMix, clamp(body.puff ?? 0, 0, 1));
-    add(adds, L.smileMix, clamp(body.smile ?? 0, 0, 1));
+    if (body.laugh) {
+      const easeSec = Math.max(0.2, L.laughEaseSeconds ?? 0.25);
+      const env = laughEnvelope(tick, body.laugh.since, body.laugh.until, easeSec * c.clock.tickHz);
+      if (env > 0) {
+        const byMan = L.laughByMan?.[man] ?? { hold: 1, pulse: 1 };
+        const holdMix = L.laughHoldMix ?? DEFAULT_LAUGH_HOLD;
+        const pulseMix = L.laughPulseMix ?? DEFAULT_LAUGH_PULSE;
+        const lineActive = !!(line && line.file && line.values && line.ease < 1);
+        let pulse = 0;
+        if (lineActive) {
+          let beatPulse = 0;
+          let hasBeat = false;
+          for (const a of line!.file!.accents) {
+            if (a.kind === "beat") {
+              hasBeat = true;
+              beatPulse = Math.max(beatPulse, a.amount * Math.max(0, accentAt(a, line!.at, c)));
+            }
+          }
+          // Laugh sound playing: eyes/cheeks squeeze in step with its beat accents (mouth is owned by line.values).
+          // Spoken line playing (no beats): mouth is owned by line.values; laugh adds only hold (cheeks/lids/brows).
+          pulse = hasBeat ? clamp(beatPulse, 0, 1) : 0;
+        } else {
+          // No line playing: body clip's own open pulses drive jaw, lips, eyes and cheeks at each man's own size.
+          pulse = clamp(body.laugh.open * byMan.pulse, 0, 1);
+        }
+        add(adds, holdMix, env * byMan.hold);
+        add(adds, pulseMix, env * pulse);
+      }
+    } else {
+      add(adds, L.smileMix, clamp(body.smile ?? 0, 0, 1));
+    }
     const brow = clamp(body.brow ?? 0, -1, 1);
     add(adds, brow >= 0 ? L.browUpMix : L.browDownMix, Math.abs(brow));
   }

@@ -29,7 +29,7 @@ export const faceAt = (input: FaceInput): Face => {
 
   const line = lineAt(input, c);
   const look = lookAtTick(world, man, tick, c, input.seat, numbers);
-  const { adds, headYaw } = addsAt(world, man, tick, c, input.body);
+  const { adds, headYaw } = addsAt(world, man, tick, c, input.body, line);
   // A blink always goes through: stepped, the step shows the most shut the lids are inside it.
   let blink = 0;
   if (stepped) for (let t = tick; t < tick + per; t++) blink = Math.max(blink, blinkAt(world, man, t, c, input.seat));
