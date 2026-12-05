@@ -1,0 +1,14 @@
+{
+ "made": "Dec 5, 2026, 00:12 UTC",
+ "agent": "vince_head_builder",
+ "commit": "15354188db42ded044e806be7d5daaf4fe74deff",
+ "changes": "0",
+ "what": "left: the film head at rest on his body, from the front, a quick still. right: a copy of F2's top-left panel. Same metres a pixel, eye lines on one row",
+ "engine": "Cycles, CPU",
+ "samples": 16,
+ "weights": {},
+ "metresPerPixel": 0.0006086956521739131,
+ "eyeLineRow": 392.64285714285717,
+ "light": "one soft area light from his upper left front, a dim even fill from all round, plain mid-grey behind",
+ "sha256": "97989275478f8b9524d296dfb926e33aaf5c0c7e494dcd13aefbbb9316348df4"
+}
