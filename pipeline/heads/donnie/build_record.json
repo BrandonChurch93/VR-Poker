@@ -282,7 +282,7 @@
  "names": 67,
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 9027236,
+  "bytes": 9027208,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -339,12 +339,12 @@
    "squeezedShare": 0.0086
   },
   "eyeSquintLeft": {
-   "worstStretch": 3.903,
-   "worstSqueeze": 0.043,
-   "stretch99": 1.203,
-   "squeeze01": 0.695,
-   "stretchedShare": 0.0056,
-   "squeezedShare": 0.0203
+   "worstStretch": 4.303,
+   "worstSqueeze": 0.073,
+   "stretch99": 1.206,
+   "squeeze01": 0.686,
+   "stretchedShare": 0.0063,
+   "squeezedShare": 0.0205
   },
   "eyeWideLeft": {
    "worstStretch": 6.04,
@@ -396,10 +396,10 @@
   },
   "eyeSquintRight": {
    "worstStretch": 3.916,
-   "worstSqueeze": 0.06,
-   "stretch99": 1.207,
-   "squeeze01": 0.691,
-   "stretchedShare": 0.0058,
+   "worstSqueeze": 0.028,
+   "stretch99": 1.208,
+   "squeeze01": 0.693,
+   "stretchedShare": 0.006,
    "squeezedShare": 0.0206
   },
   "eyeWideRight": {

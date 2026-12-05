@@ -1909,16 +1909,16 @@
    "browDownRight": 1.0,
    "browOuterUpLeft": 1.0,
    "browInnerUp": 0.2,
-   "eyeSquintRight": 0.7,
+   "eyeSquintRight": 0.3,
    "eyeSquintLeft": 0.2,
-   "cheekSquintRight": 0.4,
+   "cheekSquintRight": 0.3,
    "mouthFrownRight": 0.5,
    "mouthSmileLeft": 0.35,
    "mouthLeft": 0.35,
    "mouthUpperUpLeft": 0.25,
    "mouthShrugLower": 0.4,
-   "eyeLookOutRight": 0.85,
-   "eyeLookInLeft": 0.85
+   "eyeLookOutLeft": 0.85,
+   "eyeLookInRight": 0.85
   }
  },
  "shapeTimes": {
