@@ -1,7 +1,7 @@
 // THE CAP ON BOUGHT THINGS OVER THE TEN PLAYED NIGHTS (the lead's B877, 2; src/shop/cap.ts).
 //
 //   npx tsx pipeline/look/bench/shop_tools/capnights.ts --out <folder outside the repo> [--to 3600 | --to end]
-//       [--menu nine | all] [--every 300] [--first 30] [--head still | sweep] [--allow-changes]
+//       [--menu nine | all] [--every 300] [--first 30] [--head still | sweep] [--takeoff none | standin] [--allow-changes]
 //
 // The nights: the ten played nights (tests/table.helpers.ts, PLAYED_NIGHTS: the engine's night.later, seeds 1 to
 // 10, the made-up player's hands playing; the lead's B500 and B507, 2). The list of lines is read first
@@ -25,6 +25,17 @@
 // events of that tick are written.
 // Counted for each order: the ticks it was `waiting` (0 for one that never waited), whether it was served, and
 // whether it lay by the floor. An order still waiting on the last tick is listed apart with its wait so far.
+//
+// THINGS THAT LEAVE OR COME WITH NO HAND ON THEM (the lead's B930, 5; the bar is 0 in the player's view):
+//   left: every thing of an order named to go for room (world.shop.gone) leaves with no hand on it. Counted: how
+//         many of them were within IN_PICTURE_DEGREES of straight ahead of the head on that tick (the headset's
+//         picture reaches about 61 degrees to its corners, src/shop/cap.ts), and within the cap's own angle.
+//   came: a bought thing that stands in the room for the first time, of an order that was not served and is not
+//         being served on that tick. Every other bought thing comes by Sal's serve.
+// THE TAKE-OFF (B930, 2; src/shop/takeoff.ts). --takeoff none: the engine as it is built (no mayTakeOff until the
+// table's builder pushes his: nothing is named). --takeoff standin: a STAND-IN for the table, in this tool alone:
+// mayTakeOff says yes for every thing, and the named thing's row says "away" 196 ticks after it was named. What
+// the take-off did is counted from the engine's own log (named, done, taken by the player, given up).
 // Nothing is drawn; no browser is opened. Written: capnights.json and capnights.md into --out.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -35,6 +46,7 @@ import { config } from "../../../../src/core/config";
 import { stillInputs } from "../../../../src/core/world";
 import { SHOP_CAP, SHOP_CAP_VIEW_DEGREES, SHOP_WAIT_LIMIT_SECONDS } from "../../../../src/shop/cap";
 import { SHOP_ITEMS } from "../../../../src/shop/catalog";
+import { TAKE_OFF } from "../../../../src/shop/takeoff";
 import { readTheList } from "../../../../src/sound/testing/listread";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
@@ -65,6 +77,10 @@ const first = Number(flag("first", "30"));
 const toFlag = flag("to", "3600");
 const TO = toFlag === "end" ? 400_000 : Number(toFlag);
 const headKind = flag("head", "still");
+const takeOffKind = flag("takeoff", "none");
+if (takeOffKind !== "none" && takeOffKind !== "standin") throw new Error(`--takeoff none | standin, not ${takeOffKind}`);
+/** The headset's picture reaches about this far from straight ahead, to its corners (src/shop/cap.ts). */
+const IN_PICTURE_DEGREES = 61;
 const hz = config.clock.tickHz;
 const secs = (ticks: number): number => +(ticks / hz).toFixed(2);
 
@@ -94,7 +110,7 @@ const sweepYaw = (tick: number): number => {
 };
 
 interface OrderRow { orderId: string; left: null | { tick: number; from: string; playerDollars: number; priceDollars: number; nightOver: boolean; events: string[] }; uid: string; item: string; pressedTick: number; waitTicks: number; servedTick: number | null; byFloor: boolean; stillWaiting: boolean; dropped: boolean; lastPhase: string; lastTick: number; heldTicks: number; paidWaitTicks: number; reachTick: number | null; byGuard: boolean }
-interface NightRow { seed: number; ticks: number; over: boolean; presses: number; orders: OrderRow[]; mostStanding: number; mostByFloor: number; headYawMoved: number; refusedSpends: number; named: number; namedThings: number; nearestNamedDegrees: number | null }
+interface NightRow { seed: number; ticks: number; over: boolean; presses: number; orders: OrderRow[]; mostStanding: number; mostByFloor: number; headYawMoved: number; refusedSpends: number; named: number; namedThings: number; nearestNamedDegrees: number | null; leftInPicture: string[]; leftInCapView: string[]; cameWithNoServe: string[]; takeOff: { named: number; done: number; takenByPlayer: number; gaveUp: number; orderLeft: number; each: string[] } }
 
 const read = await readTheList();
 const nights: NightRow[] = [];
@@ -102,6 +118,9 @@ for (const seed of NIGHTS.seeds) {
   const night = startNight({ preset: NIGHTS.preset, seed, autoplay: NIGHTS.autoplay });
   const world = night.engine.world;
   const shop = night.set.shop.engine();
+  if (takeOffKind === "standin") shop.mayTakeOff = () => true;
+  const leftInPicture: string[] = []; const leftInCapView: string[] = []; const cameWithNoServe: string[] = [];
+  const seenThings = new Set<string>();
   let presses = 0;
   night.setSource({
     name: "scripted",
@@ -148,7 +167,20 @@ for (const seed of NIGHTS.seeds) {
       if (row.lastPhase === "sliding") { row.servedTick = tick; servedByUid.set(row.uid, row); } else row.dropped = true;
     }
     for (const h of world.game.happenings) if (h.kind === "move_refused" && h.tried === "spend") refusedSpends += 1;
+    // The stand-in for the table's part of a take-off: the named thing is out of the room 196 ticks after its naming.
+    const off = world.shop.takeOff;
+    if (takeOffKind === "standin" && off && shop.tick >= off.since + TAKE_OFF.awayTicks) {
+      const t = world.things.list.find((x) => x && x.id === off.thing);
+      if (t && t.where !== "away") { t.where = "away"; t.heldBy = null; t.v = [0, 0, 0]; t.w = [0, 0, 0]; }
+    }
     const standing = world.things.list.filter((t) => t && t.where !== "away" && typeof t.data?.bought === "string");
+    // a bought thing in the room for the first time: its order was served, or is being served on this tick
+    for (const t of standing) {
+      if (seenThings.has(t.id)) continue;
+      seenThings.add(t.id);
+      const uid = t.data.bought as string;
+      if (!servedByUid.has(uid) && world.shop.serve?.uid !== uid) cameWithNoServe.push(`seed ${seed} ${t.kind} (${t.id}) on tick ${tick}`);
+    }
     for (const t of standing) if (t.data.on === "floor" || t.where === "floor") { const row = servedByUid.get(t.data.bought as string); if (row) row.byFloor = true; }
     mostStanding = Math.max(mostStanding, standing.length);
     // an order named to go on this tick (world.shop.gone): how far each of its things is from straight ahead of the head
@@ -158,6 +190,8 @@ for (const seed of NIGHTS.seeds) {
         namedThings += 1;
         const off = degreesOff(world.hands.head, t.p);
         nearestNamed = nearestNamed === null ? off : Math.min(nearestNamed, off);
+        if (off <= IN_PICTURE_DEGREES) leftInPicture.push(`seed ${seed} ${t.kind} (${t.id}) on tick ${tick}, ${off.toFixed(1)} degrees`);
+        if (off <= SHOP_CAP_VIEW_DEGREES) leftInCapView.push(`seed ${seed} ${t.kind} (${t.id}) on tick ${tick}, ${off.toFixed(1)} degrees`);
       }
     }
     mostByFloor = Math.max(mostByFloor, new Set(standing.filter((t) => t.where === "floor").map((t) => t.data.bought)).size);
@@ -168,7 +202,9 @@ for (const seed of NIGHTS.seeds) {
   for (const row of orders.values()) row.byGuard = byGuard.has(row.orderId);
   const inQueue = new Map(shop.buying.queue.map((o) => [o.orderId, o.phase]));
   for (const row of orders.values()) row.stillWaiting = inQueue.get(row.orderId) === "waiting";
-  nights.push({ seed, ticks: tick, over: world.game.over, presses, orders: [...orders.values()], mostStanding, mostByFloor, headYawMoved: +headYawMoved.toFixed(1), refusedSpends, named, namedThings, nearestNamedDegrees: nearestNamed === null ? null : +(nearestNamed as number).toFixed(1) });
+  const log = shop.takeOffLog;
+  const takeOff = { named: log.filter((l) => l.did === "named").length, done: log.filter((l) => l.did === "done").length, takenByPlayer: log.filter((l) => l.did === "taken_by_player").length, gaveUp: log.filter((l) => l.did === "gave_up").length, orderLeft: log.filter((l) => l.did === "order_left").length, each: log.map((l) => `seed ${seed} ${l.did} ${l.thing} on tick ${l.tick - night.startTick} for ${l.orderId}`) };
+  nights.push({ leftInPicture, leftInCapView, cameWithNoServe, takeOff, seed, ticks: tick, over: world.game.over, presses, orders: [...orders.values()], mostStanding, mostByFloor, headYawMoved: +headYawMoved.toFixed(1), refusedSpends, named, namedThings, nearestNamedDegrees: nearestNamed === null ? null : +(nearestNamed as number).toFixed(1) });
 }
 
 const pct = (sorted: number[], p: number): number => (sorted.length === 0 ? 0 : sorted[Math.min(sorted.length - 1, Math.ceil(p * sorted.length) - 1)]);
@@ -178,7 +214,18 @@ const waits = served.map((o) => o.waitTicks).sort((a, b) => a - b);
 const waitsOfWaited = served.filter((o) => o.waitTicks > 0).map((o) => o.waitTicks).sort((a, b) => a - b);
 const still = all.filter((o) => o.stillWaiting);
 const summary = {
-  commit, linesTimed: read.said, cap: SHOP_CAP, nights: NIGHTS, menu, items, every, first, to: toFlag, head: headKind,
+  commit, linesTimed: read.said, cap: SHOP_CAP, nights: NIGHTS, menu, items, every, first, to: toFlag, head: headKind, takeOff: takeOffKind,
+  noHand: {
+    inPictureDegrees: IN_PICTURE_DEGREES,
+    thingsNamedToGo: nights.reduce((a, n) => a + n.namedThings, 0),
+    leftInThePicture: nights.flatMap((n) => n.leftInPicture),
+    leftInTheCapsView: nights.flatMap((n) => n.leftInCapView),
+    cameWithNoServe: nights.flatMap((n) => n.cameWithNoServe),
+  },
+  takeOffs: {
+    named: nights.reduce((a, n) => a + n.takeOff.named, 0), done: nights.reduce((a, n) => a + n.takeOff.done, 0), takenByPlayer: nights.reduce((a, n) => a + n.takeOff.takenByPlayer, 0),
+    gaveUp: nights.reduce((a, n) => a + n.takeOff.gaveUp, 0), orderLeft: nights.reduce((a, n) => a + n.takeOff.orderLeft, 0), aNight: nights.map((n) => n.takeOff.named),
+  },
   orders: all.length, served: served.length, dropped: all.filter((o) => o.dropped).length, stillWaitingAtTheEnd: still.length,
   droppedLastSeen: nights.flatMap((n) => n.orders.filter((o) => o.dropped).map((o) => `seed ${n.seed} ${o.item} ${o.lastPhase} on tick ${o.lastTick} of ${n.ticks}, waited ${secs(o.waitTicks)} s, the player's dollars ${o.left?.playerDollars} against the price ${o.left?.priceDollars}${o.left?.nightOver ? ", the night over" : ""}`)).join("; "),
   droppedWithDollarsShort: all.filter((o) => o.dropped && o.left !== null && !o.left.nightOver && o.left.playerDollars < o.left.priceDollars).length,
@@ -211,6 +258,8 @@ const md = [
   `The guard (${SHOP_WAIT_LIMIT_SECONDS} s from the press; an order is in the queue from the tick after its press): orders it dropped ${summary.droppedByTheGuard} (${summary.droppedByTheGuardEach.join("; ") || "none"}). The longest any order was queued or waiting, served or not: ${summary.guard.longestQueuedOrWaitingTicks} ticks. Orders that waited paid for: ${summary.guard.paidAndWaited.join("; ") || "none"}.`,
   `Still waiting on the last tick, seconds so far: ${summary.stillWaitingSecondsSoFar.join(", ") || "none"}.`,
   `Most bought things standing at once ${summary.mostStanding}; most orders by the floor at once ${summary.mostByFloor}.`,
+  `Things that left with no hand on them (every thing of an order named to go): ${summary.noHand.thingsNamedToGo}. Of them within ${IN_PICTURE_DEGREES} degrees of straight ahead of the head on that tick (the headset's picture to its corners): ${summary.noHand.leftInThePicture.length} (${summary.noHand.leftInThePicture.join("; ") || "none"}); within the cap's ${SHOP_CAP_VIEW_DEGREES} degrees: ${summary.noHand.leftInTheCapsView.length} (${summary.noHand.leftInTheCapsView.join("; ") || "none"}). Bought things that came into the room of an order not served and not being served: ${summary.noHand.cameWithNoServe.length} (${summary.noHand.cameWithNoServe.join("; ") || "none"}).`,
+  `The take-off: ${takeOffKind === "standin" ? "a STAND-IN for the table in this tool alone (mayTakeOff yes for every thing; the named thing away 196 ticks after its naming)" : "the engine as built, with no mayTakeOff: nothing can be named"}. Things named ${summary.takeOffs.named} (a night: ${summary.takeOffs.aNight.join(", ")}), taken off ${summary.takeOffs.done}, taken by the player before the touch ${summary.takeOffs.takenByPlayer}, given up ${summary.takeOffs.gaveUp}, ended because the order left ${summary.takeOffs.orderLeft}.`,
   `Orders named to go for room: ${summary.ordersNamedToGo}; the nearest of their things to straight ahead of the head on the tick it was named: ${summary.nearestNamedDegrees ?? "none"} degrees (a thing within ${SHOP_CAP_VIEW_DEGREES} degrees is not named, but for an order paid for and past the guard's limit).`,
   "",
   "| seed | ticks played | night over | presses | orders | served | dropped | still waiting | by the floor | waited (s, each served order that waited) | most standing | most by the floor | the head turned at most (degrees) | spends refused | orders named to go | their things | the nearest of them to straight ahead (degrees) |",
