@@ -24,7 +24,7 @@ import type { Quat, Thing, Vec3 } from "../../core/world";
 import { hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
 import { config } from "../../core/config";
 import { PATH, pathAt } from "./cards";
-import { LINE, ROWS, SEAT_NAMES, SIDE_TABLE, TABLE, insideReach, rowPlace, type Flat } from "./layout";
+import { CRATE, LINE, ROWS, SEATS, SEAT_NAMES, SIDE_TABLE, TABLE, insideReach, rowPlace, type Flat } from "./layout";
 
 export const LANDING = {
   /**
@@ -544,7 +544,7 @@ export const landingFor = (list: readonly Thing[], kind: Kind, carrier: Vec3 | C
   const fine = search(LANDING.fineGridM, coarse ? coarse.room : 0);
   if (fine && (!coarse || liftOf(fine, carry) <= liftOf(coarse, carry) + 1e-9)) return fine;
   if (coarse) return coarse;
-  return floorLanding(kind);
+  return floorLanding(kind, list);
 };
 
 /** A thing as the search counts it: where it is, or, on a computed way, where and how it will stop. */
@@ -742,12 +742,183 @@ export const roomAt = (list: readonly Thing[], kind: Kind, at: Flat, yaw: number
   return room;
 };
 
-/** The floor place of a kind (`LANDING.floorAt`): where a thing with no place on the felt comes to rest. */
-export const floorLanding = (kind: Kind): Landing => {
+/**
+ * THE FLOOR'S PLACES (ruling B719, 4). Every thing that goes by the floor used to come to rest at the one
+ * point `LANDING.floorAt`, so the second stood inside the first. Now each has a place of its own: the
+ * first is `LANDING.floorAt` as before; the next is the nearest node to it of a grid over the boards on the
+ * player's side of the room where the thing's whole outline is `LANDING.clearM` clear of everything that
+ * stands or lies there.
+ *
+ * What stands there, MEASURED on the built room from above (rough tier, every shape lower than 0.5 m, a 1 cm
+ * grid, Dec 5, 2026): the player's chair x -0.22 to 0.22, z 0.68 to 1.11; the side table x 0.48 to 0.91,
+ * z 0.60 to 1.02 and the crate x -0.97 to -0.43, z 0.61 to 1.02 (both inside layout.ts's boxes to 6 mm);
+ * Donnie's legs and chair x 0.29 to 1.07 and Vince's x -1.07 to -0.26, both no nearer the player than
+ * z 0.26; the table's leg within 0.42 m of the middle; the left wall's foot at x -1.27 and the foot of the
+ * wall behind the player at z 1.90. The player's own legs are not drawn: the boards before his chair are
+ * kept free for them all the same.
+ */
+export const FLOOR = {
+  /** The boards a place may be on: right of the left wall, this side of the men's legs and chairs, before the wall behind the player. */
+  x0: -1.25,
+  x1: 1.5,
+  z0: 0.3,
+  z1: 1.88,
+  /** The player's chair with the boards before it where his legs are, as one box. */
+  chair: { x0: -LANDING.chairSideX, x1: LANDING.chairSideX, z0: 0.45, z1: 1.12 },
+  /** The chair as it is built (measured above): what a thing on its way over the floor may not cross. */
+  chairBuilt: { x0: -0.22, x1: 0.22, z0: 0.68, z1: 1.11 },
+  /** The grid of the places. */
+  gridM: 0.03,
+} as const;
+
+/** Where a thing that goes by the floor comes out from under the table: on the line from Sal to its place, clear of the table's edge. */
+export const comesOutAt = (kind: Kind, place: Flat): Flat => {
+  const from = SEATS.Sal.at;
+  const dx = place[0] - from[0];
+  const dz = place[1] - from[1];
+  const edge = TABLE.radius + sweepOf(kind);
+  // The first point of the line, going back from the place toward Sal, that is still outside the table.
+  let s = 1;
+  for (let n = 0; n <= 200; n++) {
+    const t = 1 - n / 200;
+    if (Math.hypot(from[0] + dx * t, from[1] + dz * t) < edge) break;
+    s = t;
+  }
+  return [from[0] + dx * s, from[1] + dz * s];
+};
+
+interface Rect { x0: number; x1: number; z0: number; z1: number }
+const rectPoly = (b: Rect): Poly => [[b.x0, b.z0], [b.x1, b.z0], [b.x1, b.z1], [b.x0, b.z1]];
+const rectOf = (poly: Poly): Rect => {
+  const r = { x0: Infinity, x1: -Infinity, z0: Infinity, z1: -Infinity };
+  for (const p of poly) {
+    if (p[0] < r.x0) r.x0 = p[0];
+    if (p[0] > r.x1) r.x1 = p[0];
+    if (p[1] < r.z0) r.z0 = p[1];
+    if (p[1] > r.z1) r.z1 = p[1];
+  }
+  return r;
+};
+/**
+ * What stands on the floor for good: the chair with the legs' room before it, the side table, the crate.
+ * Every one stands square to the room, and a thing on the floor stands in a quarter turn, so the floor is
+ * reckoned in boxes square to the room: a round thing or one that lies askew is given the box around it
+ * (never less than its outline). That keeps the choice to a few comparisons a place: it is run on the tick a
+ * serve begins to slide (config.table.serve.searchTickMsMost).
+ */
+const floorSolids: readonly Rect[] = [FLOOR.chair, SIDE_TABLE, CRATE];
+/** What a thing on its way over the floor may not cross: the same, with the chair as it stands (the legs' room is kept free only at rest). */
+const floorWaySolids: readonly Rect[] = [FLOOR.chairBuilt, SIDE_TABLE, CRATE];
+const floorNames = ["the chair", "the side table", "the crate"];
+/** The gap between two boxes square to the room (0 or less: they meet). */
+const rectGap = (a: Rect, b: Rect): number => {
+  const dx = Math.max(b.x0 - a.x1, a.x0 - b.x1);
+  const dz = Math.max(b.z0 - a.z1, a.z0 - b.z1);
+  return dx > 0 && dz > 0 ? Math.hypot(dx, dz) : Math.max(dx, dz);
+};
+/** Does a box of the half sizes `hx`, `hz`, slid with its middle from `a` to `b`, come nearer than `clear` to the box `r`? Exact: the middle's line against the box grown by the half sizes. */
+const wayMeets = (a: Flat, b: Flat, hx: number, hz: number, r: Rect, clear: number): boolean => {
+  let t0 = 0;
+  let t1 = 1;
+  const lo = [r.x0 - hx - clear, r.z0 - hz - clear];
+  const hi = [r.x1 + hx + clear, r.z1 + hz + clear];
+  for (let i = 0; i < 2; i++) {
+    const d = b[i] - a[i];
+    if (Math.abs(d) < 1e-12) {
+      if (a[i] <= lo[i] || a[i] >= hi[i]) return false;
+      continue;
+    }
+    const u = (lo[i] - a[i]) / d;
+    const v = (hi[i] - a[i]) / d;
+    t0 = Math.max(t0, Math.min(u, v));
+    t1 = Math.min(t1, Math.max(u, v));
+    if (t0 >= t1) return false;
+  }
+  return true;
+};
+
+let floorNodes: readonly Flat[] | null = null;
+/** The nodes of the floor's grid, nearest `LANDING.floorAt` first, with `LANDING.floorAt` itself before them. Made once. */
+const nodesOfFloor = (): readonly Flat[] => {
+  if (floorNodes) return floorNodes;
+  const nodes: Flat[] = [];
+  const nx = Math.floor((FLOOR.x1 - FLOOR.x0) / FLOOR.gridM + 1e-9);
+  const nz = Math.floor((FLOOR.z1 - FLOOR.z0) / FLOOR.gridM + 1e-9);
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) nodes.push([Math.round((FLOOR.x0 + i * FLOOR.gridM) * 1000) / 1000, Math.round((FLOOR.z0 + j * FLOOR.gridM) * 1000) / 1000]);
+  const far = (p: Flat) => Math.hypot(p[0] - LANDING.floorAt[0], p[1] - LANDING.floorAt[1]);
+  nodes.sort((a, b) => far(a) - far(b) || a[0] - b[0] || a[1] - b[1]);
+  floorNodes = [[LANDING.floorAt[0], LANDING.floorAt[1]], ...nodes];
+  return floorNodes;
+};
+
+/** The boxes around the things that lie on the floor, and around those on their way to it by the floor (where each will lie). */
+const onFloor = (list: readonly Thing[]): { what: string; rect: Rect }[] => {
+  const out: { what: string; rect: Rect }[] = [];
+  for (const t of list) {
+    if (!hasKind(t.kind) || t.heldBy !== null) continue;
+    if (t.where === "floor") out.push({ what: t.id, rect: rectOf(footprintOf(t)) });
+    else if (t.where === "away" && t.data?.path === true && typeof t.data.bought === "string" && typeof t.data.toX === "number" && typeof t.data.toZ === "number") out.push({ what: t.id, rect: rectOf(footprintOf({ ...t, p: [t.data.toX, t.p[1], t.data.toZ] })) });
+  }
+  return out;
+};
+
+/**
+ * The floor place of a kind as the world lies: where a thing with no place on the felt comes to rest.
+ *
+ * The places are looked at nearest `LANDING.floorAt` first. A place is CLEAR AT REST when the box around the
+ * thing there is on the floor's boards (`FLOOR`), not under the table's top, and `LANDING.clearM` from the
+ * chair (with the legs' room), the side table, the crate and every thing on the floor. Its WAY IS CLEAR when
+ * what the thing sweeps from where it comes out from under the table (`comesOutAt`) to the place stays on
+ * the boards and `LANDING.clearLeastM` from all of those (as the last stretch on the felt is). The first
+ * place with both is taken; with none, the first that is clear at rest (its way then crosses something);
+ * with none at all (a floor with no room left), `LANDING.floorAt` as before.
+ *
+ * A function of the things of this tick and of nothing else. With no list it is the first place.
+ */
+export const floorLanding = (kind: Kind, list: readonly Thing[] = []): Landing => {
+  const lying = onFloor(list);
   const long = kind.shape === "box" && kind.size[0] > kind.size[2];
-  const across = kind.shape === "disc" ? kind.size[0] : Math.min(kind.size[0], kind.size[2]);
-  const at: Flat = [LANDING.floorAt[0], LANDING.floorAt[1]];
-  return { on: "floor", at, yaw: long ? Math.PI / 2 : 0, gap: Math.min(SIDE_TABLE.x0 - at[0], at[0] - LANDING.chairSideX) - across / 2, nearest: "the side table and the chair", room: 0, down: at, arc: 0 };
+  const first = long ? Math.PI / 2 : 0;
+  // A box is tried with its length along the strip, then across it; a round thing or a square one has one turn.
+  const turns: { yaw: number; hx: number; hz: number }[] = [{ yaw: first, hx: (long ? kind.size[2] : kind.size[0]) / 2, hz: (long ? kind.size[0] : kind.size[2]) / 2 }];
+  if (kind.shape === "box" && kind.size[0] !== kind.size[2]) turns.push({ yaw: long ? 0 : Math.PI / 2, hx: turns[0].hz, hz: turns[0].hx });
+  if (kind.shape === "disc") turns[0].hx = turns[0].hz = (kind.size[0] / 2) / Math.cos(Math.PI / LANDING.roundSides);
+  const sal = SEATS.Sal.at;
+  const edge = TABLE.radius + sweepOf(kind);
+  let found: { at: Flat; yaw: number; rect: Rect } | null = null;
+  let rest: { at: Flat; yaw: number; rect: Rect } | null = null;
+  search: for (const at of nodesOfFloor()) {
+    for (const { yaw, hx, hz } of turns) {
+      const rect: Rect = { x0: at[0] - hx, x1: at[0] + hx, z0: at[1] - hz, z1: at[1] + hz };
+      if (rect.x0 < FLOOR.x0 || rect.x1 > FLOOR.x1 || rect.z0 < FLOOR.z0 || rect.z1 > FLOOR.z1) continue;
+      // Not under the table's top: the box's nearest point to the middle of the room is outside it.
+      if (Math.hypot(Math.max(rect.x0, 0, -rect.x1), Math.max(rect.z0, 0, -rect.z1)) < TABLE.radius + LANDING.clearM) continue;
+      if (floorSolids.some((b) => rectGap(rect, b) < LANDING.clearM) || lying.some((b) => rectGap(rect, b.rect) < LANDING.clearM)) continue;
+      if (!rest) rest = { at, yaw, rect };
+      // Where it comes out: the last point of the line from Sal to the place that is `edge` from the table's middle.
+      const dx = at[0] - sal[0];
+      const dz = at[1] - sal[1];
+      const qa = dx * dx + dz * dz;
+      const qb = 2 * (sal[0] * dx + sal[1] * dz);
+      const disc = qb * qb - 4 * qa * (sal[0] * sal[0] + sal[1] * sal[1] - edge * edge);
+      const s = disc > 0 ? Math.min(1, Math.max(0, (-qb + Math.sqrt(disc)) / (2 * qa))) : 0;
+      const from: Flat = [sal[0] + dx * s, sal[1] + dz * s];
+      if (Math.min(from[0], at[0]) - hx < FLOOR.x0 || Math.max(from[0], at[0]) + hx > FLOOR.x1 || Math.min(from[1], at[1]) - hz < FLOOR.z0 || Math.max(from[1], at[1]) + hz > FLOOR.z1) continue;
+      if (floorWaySolids.some((b) => wayMeets(from, at, hx, hz, b, LANDING.clearLeastM)) || lying.some((b) => wayMeets(from, at, hx, hz, b.rect, LANDING.clearLeastM))) continue;
+      found = { at, yaw, rect };
+      break search;
+    }
+  }
+  found = found ?? rest;
+  if (!found) {
+    const at: Flat = [LANDING.floorAt[0], LANDING.floorAt[1]];
+    return { on: "floor", at, yaw: first, gap: 0, nearest: "no clear place on the floor", room: 0, down: at, arc: 0 };
+  }
+  let gap = Infinity;
+  let nearest = "";
+  floorSolids.forEach((b, i) => { const g = rectGap(found!.rect, b); if (g < gap) { gap = g; nearest = floorNames[i]; } });
+  for (const b of lying) { const g = rectGap(found.rect, b.rect); if (g < gap) { gap = g; nearest = b.what; } }
+  return { on: "floor", at: [found.at[0], found.at[1]], yaw: found.yaw, gap, nearest, room: 0, down: [found.at[0], found.at[1]], arc: 0 };
 };
 
 /** The turn of a landing as a thing's turn: upright, turned about the upright axis. */
