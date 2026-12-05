@@ -56083,6 +56083,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:16 PM MT",
    "file": "out/work/sound/rest-cuts/G5.06.take1/G5.06.wav"
+  },
+  "31ef8674f3f71bfee67ee5ec13eaa6ed8d74032ed425037059f230b7b018b5e6:small.en": {
+   "text": "Like that.",
+   "words": [
+    {
+     "w": "Like",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.633
+    },
+    {
+     "w": "that.",
+     "start": 0.34,
+     "end": 0.72,
+     "p": 0.955
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:17 PM MT",
+   "file": "audio/voice/source/G3.05.take1.wav"
+  },
+  "5feb3b8e2f4ea055a5ce9b8af8bc4c008c50b7c946c7819271cd926553cfc5f0:small.en": {
+   "text": "Like that.",
+   "words": [
+    {
+     "w": "Like",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.601
+    },
+    {
+     "w": "that.",
+     "start": 0.26,
+     "end": 0.6,
+     "p": 0.952
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:17 PM MT",
+   "file": "out/work/sound/rest-cuts/G3.05.take1/G3.05.wav"
   }
  },
  "rows": {
@@ -78476,6 +78516,46 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:16 PM MT"
+  },
+  "G3.05": {
+   "id": "G3.05",
+   "piece": "rest9",
+   "take": "G3.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Like that.",
+   "cut": {
+    "file": "audio/voice/source/G3.05.take1.wav",
+    "start": 0.09,
+    "end": 1.12
+   },
+   "sha256": "5feb3b8e2f4ea055",
+   "first": {
+    "model": "small.en",
+    "heard": "Like that.",
+    "pass": true,
+    "want": [
+     "like",
+     "that"
+    ],
+    "got": [
+     "like",
+     "that"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:17 PM MT"
   }
  }
 }
