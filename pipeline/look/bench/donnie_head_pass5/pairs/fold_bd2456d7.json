@@ -344,8 +344,9 @@
  "notYetAsTheSheet": [
   "rest, front: no crease; a step of tone runs across at the chin's lower edge (about 133 mm under the eye line), light above and darker under with a hard edge, where F3's chin turns under softly and carries a small dimple (no dimple built)",
   "laugh: one curved line still shows under the chin where the dropped chin meets the skin under it; F3's laughing chin is round with a dimple and soft shade at the jowls; the lower lip still comes to a point",
-  "side: the under-chin is one curve from the chin back; against P3 the profile fit under the chin reads -2.4 mm at 140 under, -4.4 at 150, -6.1 at 158 (built behind P3; -2.0, -3.3, -5.4 before); the dip between lip and chin is deeper than P3's",
+  "side: the under-chin is one curve from the chin back; against P3's profile the built skin stands IN FRONT of P3 under the chin by 2.4 mm at 140 under the eye line, 4.4 at 150, 6.1 at 158 and 13.0 at 163 (2.0, 3.3, 5.4 and 12.2 before this commit: the curve is 0.4 to 1.1 mm further from P3 than the stepped outline was). The chin's own lower part is the template's and stands 2.4 to 4.4 mm in front of P3's at 140 to 150; underJaw only brings skin out, never in, so P3's earlier turn under the chin is a change to the chin's form (step 6). The dip between lip and chin is deeper than P3's",
   "from the seat: 12 to 14 mm of the body's own neck shows between the under-chin and the shirt's neck line, lighter than the head's skin beside it; the collar stands off the neck at his left",
   "the neck's lower edge is still sawn (its level cut is the next commit)"
- ]
+ ],
+ "correction": "the first writing of this record said the built skin was behind P3 under the chin; the sign was read wrong (build_head.py: built depth less P3's, minus is in front)"
 }
