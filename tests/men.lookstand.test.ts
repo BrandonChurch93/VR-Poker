@@ -99,8 +99,17 @@ const nightOf = (seed: number): Read => {
   return read;
 };
 
-/** MEASURED Dec 4, 2026 on Pass 24 seconds.json (wrong=0 and big===bigOld on all 3 seeds; seed 3 moved 34 -> 33). */
-const PINNED: Record<number, number> = { 2: 24, 3: 33, 1987: 25 };
+/**
+ * MEASURED Dec 4, 2026 on Pass 24 seconds.json (wrong=0 and big===bigOld on all 3 seeds; seed 3 moved 34 -> 33):
+ * 24 / 33 / 25 on seeds 2 / 3 / 1987.
+ * MEASURED Dec 5, 2026 on the whole test of 4:04 to 4:55 AM MT, after the lead's ruling B520 (2) made each of
+ * Vince's and Donnie's actions last the performance drawn for it (code commit 72d7d99b): the men's night moved
+ * (seed 2: 2,000 -> 2,004 new looks, 238 -> 242 begun under 0.6 s; seed 3: 2,906 -> 2,893 and 344 -> 387;
+ * seed 1987: 3,536 -> 3,454 and 463 -> 472), the game's and the talk's did not (tests/men.cuts.test.ts, the
+ * same chained hash), wrong=0 and big===bigOld on all 3 seeds, and the counts are 17 / 33 / 33: seed 2 fell by
+ * 7, seed 1987 ROSE by 8, seed 3 is the same.
+ */
+const PINNED: Record<number, number> = { 2: 17, 3: 33, 1987: 33 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {

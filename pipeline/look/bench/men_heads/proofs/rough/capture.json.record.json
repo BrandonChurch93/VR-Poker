@@ -1,0 +1,36 @@
+{
+  "made": "Dec 5, 2026, 12:42 AM MT",
+  "agent": "lead",
+  "commit": "83cba7ffcb85b1767ee060641041278f44e65aaa",
+  "configSha256": "7e6758e33ce3290ad416eeae858ab014f476a0fa0d673dd144906645698176dd",
+  "lookSha256": "b05e11984984d01eb8f7571b58652c89ecf7a291f8bc57b3c8572fe959e2fbf7",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "commitWhenWritten": "83cba7ffcb85b1767ee060641041278f44e65aaa",
+  "what": "men's heads on their bodies: rough tier, lamp on, the seat pictures (rough)",
+  "tier": "rough",
+  "samples": 1,
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "take": "hand.whole",
+  "takeSha256": "15272b095d0c5ef8275271801482777b7fb8eeb453a08014062adc5545b5ec6d",
+  "frame": 2638,
+  "loadSeconds": 9.287100296,
+  "men": {
+    "Sal": {
+      "drawn": "built",
+      "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+      "set": "rough"
+    }
+  }
+}
