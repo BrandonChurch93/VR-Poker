@@ -1,0 +1,283 @@
+{
+ "id": "A2.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A2.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A2.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[cheerful, needling] Fresh hand, fresh chance to lose to me.",
+ "scene": {
+  "file": "audio/voice/source/A2.07.take1.wav",
+  "start": 0.03,
+  "end": 2.94
+ },
+ "seconds": 2.91,
+ "words": {
+  "start": 0.13,
+  "end": 3.09
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.13
+  },
+  {
+   "c": "F",
+   "start": 0.13,
+   "end": 0.178
+  },
+  {
+   "c": "r",
+   "start": 0.178,
+   "end": 0.226
+  },
+  {
+   "c": "e",
+   "start": 0.226,
+   "end": 0.274
+  },
+  {
+   "c": "s",
+   "start": 0.274,
+   "end": 0.322
+  },
+  {
+   "c": "h",
+   "start": 0.322,
+   "end": 0.37
+  },
+  {
+   "c": " ",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "c": "h",
+   "start": 0.45,
+   "end": 0.55
+  },
+  {
+   "c": "a",
+   "start": 0.55,
+   "end": 0.65
+  },
+  {
+   "c": "n",
+   "start": 0.65,
+   "end": 0.75
+  },
+  {
+   "c": "d",
+   "start": 0.75,
+   "end": 0.85
+  },
+  {
+   "c": ",",
+   "start": 0.85,
+   "end": 0.97
+  },
+  {
+   "c": " ",
+   "start": 0.97,
+   "end": 1.09
+  },
+  {
+   "c": "f",
+   "start": 1.09,
+   "end": 1.154
+  },
+  {
+   "c": "r",
+   "start": 1.154,
+   "end": 1.218
+  },
+  {
+   "c": "e",
+   "start": 1.218,
+   "end": 1.282
+  },
+  {
+   "c": "s",
+   "start": 1.282,
+   "end": 1.346
+  },
+  {
+   "c": "h",
+   "start": 1.346,
+   "end": 1.41
+  },
+  {
+   "c": " ",
+   "start": 1.41,
+   "end": 1.49
+  },
+  {
+   "c": "c",
+   "start": 1.49,
+   "end": 1.53
+  },
+  {
+   "c": "h",
+   "start": 1.53,
+   "end": 1.57
+  },
+  {
+   "c": "a",
+   "start": 1.57,
+   "end": 1.61
+  },
+  {
+   "c": "n",
+   "start": 1.61,
+   "end": 1.65
+  },
+  {
+   "c": "c",
+   "start": 1.65,
+   "end": 1.69
+  },
+  {
+   "c": "e",
+   "start": 1.69,
+   "end": 1.73
+  },
+  {
+   "c": " ",
+   "start": 1.73,
+   "end": 1.81
+  },
+  {
+   "c": "t",
+   "start": 1.81,
+   "end": 1.85
+  },
+  {
+   "c": "o",
+   "start": 1.85,
+   "end": 1.89
+  },
+  {
+   "c": " ",
+   "start": 1.89,
+   "end": 1.97
+  },
+  {
+   "c": "l",
+   "start": 1.97,
+   "end": 2.03
+  },
+  {
+   "c": "o",
+   "start": 2.03,
+   "end": 2.09
+  },
+  {
+   "c": "s",
+   "start": 2.09,
+   "end": 2.15
+  },
+  {
+   "c": "e",
+   "start": 2.15,
+   "end": 2.21
+  },
+  {
+   "c": " ",
+   "start": 2.21,
+   "end": 2.29
+  },
+  {
+   "c": "t",
+   "start": 2.29,
+   "end": 2.33
+  },
+  {
+   "c": "o",
+   "start": 2.33,
+   "end": 2.37
+  },
+  {
+   "c": " ",
+   "start": 2.37,
+   "end": 2.53
+  },
+  {
+   "c": "m",
+   "start": 2.53,
+   "end": 2.61
+  },
+  {
+   "c": "e",
+   "start": 2.61,
+   "end": 2.69
+  },
+  {
+   "c": ".",
+   "start": 2.69,
+   "end": 3.09
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Fresh",
+   "start": 0.13,
+   "end": 0.37
+  },
+  {
+   "w": "hand,",
+   "start": 0.45,
+   "end": 0.85
+  },
+  {
+   "w": "fresh",
+   "start": 1.09,
+   "end": 1.41
+  },
+  {
+   "w": "chance",
+   "start": 1.49,
+   "end": 1.73
+  },
+  {
+   "w": "to",
+   "start": 1.81,
+   "end": 1.89
+  },
+  {
+   "w": "lose",
+   "start": 1.97,
+   "end": 2.21
+  },
+  {
+   "w": "to",
+   "start": 2.29,
+   "end": 2.37
+  },
+  {
+   "w": "me.",
+   "start": 2.53,
+   "end": 2.69
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"me.\" (score 0, at 2.729 to 2.77 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "740eafab4cef4c2b",
+  "sound": {
+   "from": 0.03,
+   "to": 2.79
+  },
+  "firstWordAfterSound": 0.1
+ }
+}

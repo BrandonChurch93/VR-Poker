@@ -20134,6 +20134,118 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:08 AM MT",
    "file": "out/work/sound/rest-cuts/A7.07.take1/A7.07.wav"
+  },
+  "5701bba385cf1d28623d775c5473d301f59c59c7851bfb4da31ce7e63e012290:small.en": {
+   "text": "Fresh hand, fresh chance to lose to me!",
+   "words": [
+    {
+     "w": "Fresh",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.871
+    },
+    {
+     "w": "hand,",
+     "start": 0.38,
+     "end": 0.82,
+     "p": 0.734
+    },
+    {
+     "w": "fresh",
+     "start": 1.2,
+     "end": 1.34,
+     "p": 0.983
+    },
+    {
+     "w": "chance",
+     "start": 1.34,
+     "end": 1.72,
+     "p": 0.994
+    },
+    {
+     "w": "to",
+     "start": 1.72,
+     "end": 1.98,
+     "p": 0.997
+    },
+    {
+     "w": "lose",
+     "start": 1.98,
+     "end": 2.16,
+     "p": 0.982
+    },
+    {
+     "w": "to",
+     "start": 2.16,
+     "end": 2.38,
+     "p": 0.995
+    },
+    {
+     "w": "me!",
+     "start": 2.38,
+     "end": 2.66,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:08 AM MT",
+   "file": "audio/voice/source/A2.07.take1.wav"
+  },
+  "740eafab4cef4c2bc73772902fb0d1324b371ffc7c888cbb036c6832a79c2af7:small.en": {
+   "text": "Fresh hand, fresh chance to lose to me!",
+   "words": [
+    {
+     "w": "Fresh",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.863
+    },
+    {
+     "w": "hand,",
+     "start": 0.36,
+     "end": 0.8,
+     "p": 0.75
+    },
+    {
+     "w": "fresh",
+     "start": 1.16,
+     "end": 1.32,
+     "p": 0.984
+    },
+    {
+     "w": "chance",
+     "start": 1.32,
+     "end": 1.68,
+     "p": 0.992
+    },
+    {
+     "w": "to",
+     "start": 1.68,
+     "end": 1.94,
+     "p": 0.997
+    },
+    {
+     "w": "lose",
+     "start": 1.94,
+     "end": 2.12,
+     "p": 0.984
+    },
+    {
+     "w": "to",
+     "start": 2.12,
+     "end": 2.36,
+     "p": 0.994
+    },
+    {
+     "w": "me!",
+     "start": 2.36,
+     "end": 2.64,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:08 AM MT",
+   "file": "out/work/sound/rest-cuts/A2.07.take1/A2.07.wav"
   }
  },
  "rows": {
@@ -27321,6 +27433,58 @@
      "the",
      "kid",
      "unbelievable"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:08 AM MT"
+  },
+  "A2.07": {
+   "id": "A2.07",
+   "piece": "rest9",
+   "take": "A2.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Fresh hand, fresh chance to lose to me.",
+   "cut": {
+    "file": "audio/voice/source/A2.07.take1.wav",
+    "start": 0.03,
+    "end": 2.94
+   },
+   "sha256": "740eafab4cef4c2b",
+   "first": {
+    "model": "small.en",
+    "heard": "Fresh hand, fresh chance to lose to me!",
+    "pass": true,
+    "want": [
+     "fresh",
+     "hand",
+     "fresh",
+     "chance",
+     "to",
+     "lose",
+     "to",
+     "me"
+    ],
+    "got": [
+     "fresh",
+     "hand",
+     "fresh",
+     "chance",
+     "to",
+     "lose",
+     "to",
+     "me"
     ],
     "missing": [],
     "twice": [],
