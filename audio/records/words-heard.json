@@ -16808,6 +16808,66 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:29 AM MT",
    "file": "out/work/sound/rest-cuts/A1.10.take1/A1.10.wav"
+  },
+  "9882d80a08fe9a9db433c1fd5f0ca76c29af5c6fc7533a1b67354c559e8dc465:small.en": {
+   "text": "Two. Two.",
+   "words": [
+    {
+     "w": "Two.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.171
+    },
+    {
+     "w": "Two.",
+     "start": 1.08,
+     "end": 1.38,
+     "p": 0.953
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:29 AM MT",
+   "file": "audio/voice/source/A5.08.take1.wav"
+  },
+  "99090cf68791d565aef30475567d88089cf13e2f9da500509657baad2284fc9d:small.en": {
+   "text": "2 2",
+   "words": [
+    {
+     "w": "2",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.332
+    },
+    {
+     "w": "2",
+     "start": 0.63,
+     "end": 1.26,
+     "p": 0.292
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:29 AM MT",
+   "file": "out/work/sound/rest-cuts/A5.08.take1/A5.08.wav"
+  },
+  "99090cf68791d565aef30475567d88089cf13e2f9da500509657baad2284fc9d:medium.en": {
+   "text": "Two. Two.",
+   "words": [
+    {
+     "w": "Two.",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.324
+    },
+    {
+     "w": "Two.",
+     "start": 0.96,
+     "end": 1.3,
+     "p": 0.973
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:29 AM MT",
+   "file": "out/work/sound/rest-cuts/A5.08.take1/A5.08.wav"
   }
  },
  "rows": {
