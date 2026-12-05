@@ -4,7 +4,7 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { ManState, SpokenLine, Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
-import type { LaughSound } from "./laugh-sound";
+import type { LaughSound, WordlessStart } from "./laugh-sound";
 
 /** A turn in radians. In the head's own space: yaw to his left is positive, pitch down is positive. */
 export interface Turn {
@@ -127,6 +127,8 @@ export interface FaceInput {
   rest?: Readonly<Record<string, number>>;
   /** Optional wordless sound-burst & 30 Hz level record (B613) overriding `performance.sound`. */
   laughSound?: LaughSound | null;
+  /** Optional manifest `timing.wordlessStart` override (B856 (6)); defaults to registered manifest timing. */
+  wordlessStart?: WordlessStart | null;
 }
 
 export type LineState = "none" | "playing" | "no-file" | "over" | "cut";
