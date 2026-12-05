@@ -145,8 +145,15 @@ describe("ui.words rough-tier draw and shadow budget (B373, B384)", () => {
     world.ui.helpOpen = true;
     world.ui.helpSince = 1;
     // Ranking card texture is handed to the table (does not add a mesh to stage.root).
+    // B761: rough ranking card face capped at <= 744x1030; film unchanged.
     const ranking = rankingCardTexture("rough", config);
     expect(ranking.texture.image.width).toBeGreaterThan(0);
+    expect(ranking.texture.image.width).toBeLessThanOrEqual(744);
+    expect(ranking.texture.image.height).toBeLessThanOrEqual(1030);
+    const rankingFilm = rankingCardTexture("film", config);
+    expect(rankingFilm.texture.image.width).toBeGreaterThan(1500);
+    ranking.texture.dispose();
+    rankingFilm.texture.dispose();
 
     words.draw(world, frame);
     const stats = measureDraws(stage.root);

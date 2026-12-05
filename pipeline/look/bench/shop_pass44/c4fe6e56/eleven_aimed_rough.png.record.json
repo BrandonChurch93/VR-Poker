@@ -1,0 +1,188 @@
+{
+  "made": "Dec 5, 2026, 7:53 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "c4fe6e56ba0e4a01cc2979b617a58b70c792c8de",
+  "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "several bought things in the room at once, by the free camera",
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "preset": "shop.boombox",
+  "script": [
+    {
+      "tick": 300,
+      "presses": [
+        "shop.buy:extinguisher"
+      ]
+    },
+    {
+      "tick": 360,
+      "presses": [
+        "shop.buy:camera"
+      ]
+    },
+    {
+      "tick": 420,
+      "presses": [
+        "shop.buy:whiskey_bottle"
+      ]
+    },
+    {
+      "tick": 480,
+      "presses": [
+        "shop.buy:peanuts"
+      ]
+    },
+    {
+      "tick": 540,
+      "presses": [
+        "shop.buy:hairspray"
+      ]
+    },
+    {
+      "tick": 600,
+      "presses": [
+        "shop.buy:beer"
+      ]
+    },
+    {
+      "tick": 660,
+      "presses": [
+        "shop.buy:ball"
+      ]
+    },
+    {
+      "tick": 720,
+      "presses": [
+        "shop.buy:quarters"
+      ]
+    },
+    {
+      "tick": 780,
+      "presses": [
+        "shop.buy:lighter"
+      ]
+    },
+    {
+      "tick": 840,
+      "presses": [
+        "shop.buy:glass"
+      ]
+    }
+  ],
+  "frame": 4440,
+  "takeSha256": "c8155d2fe8ab80fd1427e08f091943fe84518dcadb47815271085e1fff18de1e",
+  "asked": [
+    "boombox",
+    "extinguisher",
+    "camera",
+    "whiskey_bottle",
+    "peanuts",
+    "hairspray",
+    "beer",
+    "ball",
+    "quarters",
+    "lighter",
+    "glass"
+  ],
+  "camera": {
+    "place": [
+      0.2,
+      2.4,
+      1.3
+    ],
+    "aim": [
+      0.2,
+      0,
+      0.85
+    ],
+    "fov": 60
+  },
+  "things": [
+    {
+      "item": "boombox",
+      "thing": "bought.1",
+      "at": [
+        0.34,
+        0,
+        0.86
+      ]
+    },
+    {
+      "item": "extinguisher",
+      "thing": "bought.2",
+      "at": [
+        0.24,
+        0.74,
+        0.129
+      ]
+    },
+    {
+      "item": "camera",
+      "thing": "bought.3",
+      "at": [
+        0.52,
+        0,
+        0.458
+      ]
+    },
+    {
+      "item": "whiskey_bottle",
+      "thing": "bought.4",
+      "at": [
+        0.37,
+        0,
+        0.57
+      ]
+    },
+    {
+      "item": "peanuts",
+      "thing": "bought.5",
+      "at": [
+        -0.32,
+        0,
+        0.78
+      ]
+    },
+    {
+      "item": "hairspray",
+      "thing": "bought.6",
+      "at": [
+        -0.18,
+        0.74,
+        0.07
+      ]
+    },
+    {
+      "item": "beer",
+      "thing": "bought.7",
+      "at": [
+        -0.17,
+        0.74,
+        -0.001
+      ]
+    },
+    {
+      "item": "ball",
+      "thing": "bought.8",
+      "at": [
+        0.17,
+        0.74,
+        0.01
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # The bought things on the rough tier: what each costs now and what it would cost merged (a proposal, B605 2)
 
-Nothing here is built. Written Dec 5, 2026, 4:21 AM MT, by the shop's builder. Every number is MEASURED on this machine unless it says STATED or UNKNOWN.
+BUILT since `537bf160` and `6b25ed20` (Dec 5, 5:25 AM MT): see "Built (B656)" at the foot. The text from here to that heading is the proposal as it was written, when nothing was built. Written Dec 5, 2026, 4:21 AM MT, by the shop's builder. Every number is MEASURED on this machine unless it says STATED or UNKNOWN.
 
 ## The three nights
 
@@ -77,3 +77,147 @@ With the card's 1 draw, the shop then stands at 10 or fewer with up to nine boug
 3. The glass's rim and the dice and darts as the lead rules.
 
 Files it would touch: `src/shop/draw3d.ts`, `src/shop/props3d.ts`, `tests/shop.*`. None outside the shop's folders. No number in `config/look.json` or the light's files.
+
+## Built (B656)
+
+The lead took the proposal with five points (B656, Dec 5, 4:50 AM MT). What stands on `agent/shop-unit`:
+
+- `src/shop/roughthing.ts`: `mergeThingForRough` joins a thing's plain solid shapes into one shape with one material (corner colours; roughness and metalness read through `uv1` from the one small picture `shop.rough-table`; a label's picture kept on the one material). A see-through shape stays a shape of its own. `src/shop/draw3d.ts` calls it in `buildThingModel` when the tier is rough, and at no other time.
+- THE ONE FLAG: `ROUGH_THINGS_CAST_SHADOW` in `src/shop/roughthing.ts`. `537bf160f363cab2b93647793b8f8d0774e4a866` has it `false`, `6b25ed20b158204a9ebda77b887b4ceb8149ce98` has it `true` (the tip: the things still cast). The lead's ruling on the lost shadows is that one line; the tests read the flag and follow it.
+- Correction to the table above: the glass's see-through wall is drawn twice in the main pass (both sides), so the glass joined is 3 draws without shadow and 5 casting, not 2 and 3; the sums for the eighteen are 23 and 45, not 22 and 43.
+
+### The camera, both ways (MEASURED)
+
+Take `shop.camera`, frame 560, rough tier, 1280x720, each from a clean commit.
+
+| | `39c554f8` (as it was) | `6b25ed20` (joined, casting) | `537bf160` (joined, no shadow) |
+| --- | --- | --- | --- |
+| Shapes of the camera | 7 | 1 | 1 |
+| The joiner's count, the shop's line | 15 of 10 | 3 of 10 | 2 of 10 |
+| The joiner's count, the whole frame | 130 draws, 204,964 triangles | 118 draws, 204,964 triangles | 117 draws, 204,716 triangles |
+| Seat picture, pixels that differ from `39c554f8`, of 921,600 | | 0 | 818 (largest step 114 of 255) |
+| 3x picture, pixels that differ, of 921,600 | | 1 (by 1 step) | 5,177 (largest step 114; all darker in the picture with the shadow) |
+
+The 5,177 are the camera's shadow on the felt, on the print in front of it, on its own lower body and under the lens ring.
+
+### Tests restated by tier
+
+The nine tests that held "the rough tier's shapes are the film tier's, and every shape casts" are restated by tier, none removed: `shop.disposal` (pictures by name per tier), `shop.pbr-and-budget` (two: the bounds on every material, the count by tier; `castShadow` on rough equals the flag, triangles equal), `shop.props-integration` (rough draws at most film's and at most 3 a model; boxes by the corners), `shop.props3d.audit` (the same), `shop.tier-switch` (four: the pictures' names per tier, 9 and 10; the box by the corners; a tier's materials the same each time it comes round). New: `tests/shop.roughthing.test.ts`.
+
+### The other seventeen (MEASURED)
+
+The same code path as the camera (`mergeThingForRough`), nothing written for one thing alone. Rough tier, 1280x720, the take `shop.<thing>`, frame 560, each picture from a clean commit: before at `39c554f89d78648ec13e1d44cf01ede9d46c16b2`, after at `6b25ed20b158204a9ebda77b887b4ceb8149ce98` (the flag `true`: every bought thing still casts). "Shop's line" is the joiner's own count (`whole_game_join1/drawlines.mjs`), the card's 1 draw in it. "Before" in that column is the count of pass 41 at `98c28003` (the models were the same). Pixels are of 921,600; "step" is the largest difference in any colour channel, of 255.
+
+| Thing | Shapes before | Shapes after | Shop's line before | Shop's line after | Whole frame after | Seat: pixels that differ | 3x: pixels that differ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| darts (3 things) | 6 | 3 | 13 | 7 | 123 | 0 | 0 |
+| lighter | 5 | 1 | 11 | 3 | 118 | 1 (step 16, at 254, 677) | 0 |
+| glass | 4 | 2 | 10 | 6 | 121 | 0 | 0 |
+| whiskey_bottle | 4 | 1 | 9 | 3 | 119 | 2 (step 1) | 22 (step 1) |
+| peanuts | 4 | 1 | 9 | 3 | 119 | 1 (step 16, at 254, 677) | 1 (step 1) |
+| hairspray | 4 | 1 | 9 | 3 | 118 | 0 | 0 |
+| extinguisher | 4 | 1 | 9 | 3 | 119 | 2 (one step 1; one step 16 at 254, 677) | 19 (step 1) |
+| tonic | 4 | 1 | 9 | 3 | 118 | 4 (largest step 16, at 254, 677) | 11 (largest step 32; 3 over 4 steps) |
+| beer | 3 | 1 | 7 | 3 | 119 | 0 | 3 (step 1) |
+| flare | 3 | 1 | 7 | 3 | 118 | 0 | 0 |
+| firecrackers | 3 | 1 | 7 | 3 | 119 | 0 | 0 |
+| bottle_rocket | 3 | 1 | 7 | 3 | 119 | 0 | 0 |
+| clippers | 3 | 1 | 7 | 3 | 119 | 0 | 2 (step 1) |
+| boombox | 5 | 1 | 6 | 2 | 118 | 0 | 0 |
+| dice (2 things) | 2 | 2 | 5 | 5 | 120 | 0 | 0 |
+| quarters | 2 | 1 | 5 | 3 | 119 | 0 | 0 |
+| ball | 1 | 1 | 3 | 3 | 119 | 0 | 0 |
+
+- The triangles of every thing are the same before and after (the record of each picture lists the shapes).
+- The glass is 6 because its see-through wall stays a shape of its own, drawn twice in the main pass (both sides) and once in the lamp's pass: 3 + 2 for the glass, 1 for the card.
+- The boombox lands by the floor, out of the seat's view on this frame: its 1 draw is the lamp's pass. Its two pictures show no part of it.
+- The dice and the ball were one shape a thing already; nothing was joined.
+- The 3x pictures of the lighter, the flare and the bottle rocket were taken a second time at `e7d1ee2a787b5f21c645387bf11f1fe68bf3fbbb` (the same `src/` as `6b25ed20` but for this file) with the camera aimed at the place the before picture's record names (`--aim-at`). Aimed by the tool's own reading, the box around one joined shape is not to the last decimal the box around its parts' boxes, the aim moved about 0.1 mm and the whole picture moved with it (499,154, 751,869 and 867,808 pixels differ, none of it a change in what is drawn).
+- The one pixel at (254, 677) that differs by 16 in four seat pictures is not on a bought thing (they stand near 760, 430). UNKNOWN what it is: to be read from two pictures of one commit.
+
+### Four and nine things in the room (MEASURED)
+
+`pipeline/look/bench/shop_tools/manybought.mjs` at `e7d1ee2a787b5f21c645387bf11f1fe68bf3fbbb`, rough tier, 1280x720, the view `room.v1`: the take `shop.camera` with further buys pressed one after another, the frame taken when all are served and at rest. A thing's "alone" count is the frame with every other shape of the shop set aside (by layers, not by hiding).
+
+| | One (the camera) | Four (camera, lighter, glass, whiskey) | Nine (those and peanuts, hairspray, beer, ball, quarters) |
+| --- | --- | --- | --- |
+| Frame | 560 | 4,020 | 4,320 |
+| The whole frame | 118 draws | 123 draws, 206,180 triangles | 133 draws, 212,294 triangles |
+| The shop's line | 3 | 8 | 14 |
+| Of them in the lamp's pass | 1 | 5 | 10 |
+| Things on the felt, in the seat's view | 1 | 2 (camera, lighter) | 3 (camera, lighter, hairspray) |
+| Things by the floor | 0 | 2 (glass, whiskey) | 6 (glass, whiskey, peanuts, beer, ball, quarters) |
+
+- A thing on the felt costs 2 (1 and 1 in the lamp's pass); the glass 5 when it is seen. A thing by the floor is not in the seat's view and costs its lamp's-pass draws only: 1, the glass 2.
+- The shop's line passes 10 at the sixth buy of this order: 1 + 2 + 2 + 2 + 1 + 1 + 2 = 11 (reckoned from the rows of the nine-things frame, not drawn at six).
+- Nine in view at once and all casting would be 1 + 8 x 2 + 5 = 22 (reckoned). The frame did not come to it because the felt had a clear place for three of the nine.
+- The table lands a bought thing on the felt only where its footprint finds a clear place (`src/scenes/table/landing.ts`, `firstClear`), else by the floor at ONE place, `LANDING.floorAt` (0.352, 0.86). MEASURED in the nine-things frame: six things stand at (0.352, 0, 0.86), inside one another. That file is the table's; nothing was changed.
+
+### What two changes would save (reckoned, not built; B680, 3)
+
+(a) One shadow-only shape for all bought things that stand still, rebuilt when a thing is bought or moved, so that the lamp's pass costs 1 draw for all of them.
+
+| | Shop's line now (MEASURED) | With (a) (reckoned) |
+| --- | --- | --- |
+| One thing (the camera) | 3 | 3 |
+| Four things (the frame above) | 8 | 4 |
+| Nine things (the frame above) | 14 | 5 |
+| Nine things all in the seat's view, one of them the glass (reckoned) | 22 | 13 |
+
+- The reckoning: the card 1, each thing in view 1 in the main pass (the glass 3), the lamp's pass 1 for all.
+- What stands against it, read in three r185 (`node_modules/three/src/renderers/webgl/WebGLShadowMap.js`, the walk of the lamp's pass): a shape is drawn into the lamp's pass only if it is visible and on the main camera's layers. A shape that only casts can therefore not be kept out of the main pass by its layers; with a material that writes no colour and no depth it is still 1 draw in the main pass. If no other way is found (UNKNOWN), (a) saves one less than the table says: 5, 6 and 14.
+- A thing that is held or sliding moves every frame and would have to cast by itself until it rests: +1 for each such thing.
+- The main pass cannot be joined the same way without more: each rough thing's material differs by its label picture, so one draw for all would need the labels on one sheet. Not reckoned further.
+
+(b) The glass's see-through wall not casting on the rough tier: 1 draw less in the lamp's pass for each glass (the glass 5 to 4 in view, 2 to 1 out of view). The pixel count of that change at the seat is not measured yet.
+
+### The economy's line (B656, B680 4)
+
+- MEASURED, held by `tests/shop.economy-stress.test.ts` (it passed in the three nights' run on `6b25ed20`): one buy of each of the 18 items, $390 spent, leaves 21 things standing in the room at once (two dice, three darts).
+- STATED from the code and the config, not held by a test: the night has no upper count below the shop's own. `shop.maxLooseOfAKind` is 9 and takes away only the oldest thing of a kind that the head does not see; nine of every kind is 171 things (16 kinds x 9, 9 darts, 18 dice). The shop draws at most 48 models at once (`MAX_DRAWN_THINGS` in `src/shop/things.ts`). Money does not bound it: the men top up without limit, so what a player can win in a night has no cap, and a night ends only on the lost-keys hand or on leaving.
+- STATED, reckoned from the prices: from the $200 a player starts with and no winnings, 32 things (9 buys of dice are 18 dice, 3 buys of darts are 9 darts, and 5 more).
+- So the counts of four and nine above are well inside one night: the 21 of the stress test is reached by spending $390.
+
+### The film pairs (MEASURED)
+
+Film tier, 1280x720, the take `shop.<thing>`, frame 560, the 3x picture aimed at the bought things; before at `39c554f89d78648ec13e1d44cf01ede9d46c16b2`, after at `e7d1ee2a787b5f21c645387bf11f1fe68bf3fbbb` (camera, darts) and `b20c754e68393af5e1d809ded13b99bbdf438706` (the other sixteen), all three clean, the two later ones the same `src/` as `6b25ed20` but for this file. Both pictures of a pair are aimed at one place, the one the rough picture's record at `39c554f8` names (`seat3x.mjs --aim-from`), for the sixteen; the camera's and the darts' were aimed by the tool's own reading on each commit.
+
+All 18 pairs differ in 0 pixels of 921,600 (largest step 0): camera, darts, lighter, glass, whiskey_bottle, peanuts, hairspray, extinguisher, tonic, beer, flare, firecrackers, bottle_rocket, clippers, boombox, dice, quarters, ball. The camera's picture drawn in the loop is also, to the pixel, the one drawn on a fresh page at `6b25ed20`. The boombox's pair shows no part of the boombox (it lands by the floor).
+
+### The glass's see-through wall not casting on rough (MEASURED; B680, 3b)
+
+`seat3x.mjs --see-through-no-shadow` at `0a525d891901848102d6b6a098a7e53aa69400a2` (same `src/` as `6b25ed20` but for this file), the take `shop.glass`, frame 560, against the pictures of `6b25ed20`. The tool sets the one see-through shape of the bought glass (40 triangles) not to cast after the model is built; the record of each picture shows it held (`castShadow false`).
+
+| | Pixels that differ, of 921,600 | Largest step | Over 16 steps | Where | Draws of the whole frame |
+| --- | --- | --- | --- | --- | --- |
+| The seat | 285 | 86 | 237 | 757, 541 to 811, 571 | 123 to 122 |
+| 3x | 1,796 | 87 | 1,530 | 592, 394 to 737, 458 | 93 to 92 |
+
+The pixels are the glass's shadow on the felt: with the wall not casting, what is left is the shadow of its foot and rim. (The draws here are the page's own count on the still, `stats.calls`; the joiner's count of the same frame is 121.)
+
+### The one pixel at (254, 677) (MEASURED; what decides it UNKNOWN)
+
+- It has one of two values in every seat picture read: (120, 95, 78) or (133, 111, 93). Its neighbours left and right are the same in all of them.
+- Both values are in the pictures of `39c554f8` (lighter 133; camera, darts, tonic 120) and both are in the pictures of `6b25ed20` (tonic 133; lighter, camera, darts 120). So it is not a change one way.
+- Two runs of the same `src/` give the same value: the lighter's seat picture at `0a525d89` against the one at `6b25ed20`, 0 pixels differ. So it is not a flicker between runs either.
+- UNKNOWN what decides it. A guess, not tested: a tie in the order two shapes are drawn in, decided by the numbers three gives its objects, which move when a thing is made of fewer shapes. It is not on a bought thing (they stand near 760, 430).
+
+
+### One shadow shape for all resting bought things (MEASURED; B719, 2; set to "range" by the lead's B803)
+
+`ROUGH_THINGS_ONE_SHADOW_SHAPE` in `roughthing.ts` is "range". The settings are "off", "shape" and "range"; a page can ask for one with `?shopOneShadow=`, which is how the bench draws each from one commit. A bought thing rests when it sleeps, no hand holds it, it is not on its way, it lies on the felt or by the floor, and its pose is the last draw's. The casting corners of every resting thing go into one shape (`shop.things.shadow`), remade only when the set of resting things changes; the things themselves then do not cast. A thing that moves casts by itself again from that draw on. The numbers below were measured while the setting was "off" and the page asked for each; "layer" was a fourth setting then and is not one now.
+
+Measured at `63a4a2d06d36145a9c1bfb9bf2324281abf65a95`; the tables and pictures are in `pipeline/look/bench/shop_pass44/` (`MEASURES.md`, `63a4a2d0/`).
+
+| Things | The shop's draws now | with "range" | Whole frame now | with "range" | Pixels that differ at the seat and in the 3x |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 3 | 3 | 117 | 117 | 0 and 0 |
+| 4 | 8 | 4 | 123 | 119 | 0 and 0 |
+| 9 | 14 | 5 | 133 | 124 | 0 and 0 |
+| 21 (stood on the felt by the tool, all in view) | 46 | 25 | 160 | 139 | 1 and 2 (largest step 16 and 2) |
+
+- "shape" hands the shape to the main pass too (no colour, no depth written): one draw and the shape's triangles more than "range" in every frame.
+- "range" gives the shape nothing to draw outside the lamp's shadow pass. It is the one that keeps the shape out of the main pass.
+- "layer" (a layer the main camera does not draw) casts nothing: three's shadow pass tests a shape against the main camera's layers. 818 pixels differ at the seat at one thing, largest step 114.
+- The triangles do not fall (the shape has the corners the things cast with). With the lamp out no shadow pass is drawn and "range" costs nothing.
+- The one pixel at (254, 677) moves between two runs of one commit (MEASURED here: the 21's seat picture drawn twice at "off", 1 pixel, step 16). The line above that says two runs give the same value held for the lighter's picture only.

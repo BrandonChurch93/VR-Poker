@@ -66,7 +66,10 @@ export const textureOf = (card: WordCard): THREE.DataTexture => {
  */
 export const rankingCardTexture = (tier: Stage["tier"], c: ShowcaseConfig = config): { texture: THREE.DataTexture; card: WordCard; widthM: number; heightM: number } => {
   const [widthM, , heightM] = KINDS.ranking_card.size;
-  const card = rankingCard(capPxFor(tier, c), false, widthM / heightM);
+  const baseCap = capPxFor(tier, c);
+  // B761: rough ranking card face capped at <= 744x1030 (~3.87 MB vs 11.90 MB); film unchanged.
+  const capPx = tier === "rough" ? Math.max(24, Math.round(baseCap * (40 / 70))) : baseCap;
+  const card = rankingCard(capPx, false, widthM / heightM);
   const { data, width, height } = card.pixels;
   const turned = new Uint8ClampedArray(data.length);
   for (let y = 0; y < height; y++) turned.set(data.subarray(y * width * 4, (y + 1) * width * 4), (height - 1 - y) * width * 4);
