@@ -102,3 +102,12 @@ The paper beside the plate, lamp on (the brightest pixel of the same files' x 2 
 Film tier, the time of a take (MEASURED on this machine, 4 cores, software drawing): two takes of 4,452 ticks side by side
 (`--tier film`, 2720 by 1530) had not ended after 9 min 10 s on the first try (stopped by me) and had run over 17 min on
 the second try at 1:31 PM MT, Dec 5, not ended. On rough the same two takes side by side end in 55 to 59 s.
+The second try was stopped by me at 1:35:01 PM MT after 1,264 s (21 min 4 s), not ended (B1007, 4). No film still of
+the card exists from this pass so far; the next film takes are at 3x with the lamp on only, two of them.
+
+The take-off and an order of three things (MEASURED in tests/shop.takeoff.test.ts, Dec 5): at a night of eight single
+things, five stand on the felt and three orders lie by the floor (so in every list of eight single things tried: four
+lists). An order of three darts pressed there finds no place on the felt with one thing off it and would come by the
+floor, which is full; the take-off names nothing when the missing room is the floor's (B930, point i), so none of the
+three take-offs it needs begins and the guard drops it. At a night of eight things with one order by the floor (five
+single things and two dice on the felt, the quarters by the floor) the same order is served after three take-offs.
