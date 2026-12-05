@@ -1,0 +1,2763 @@
+{
+  "mmPerPx": 0.291,
+  "approved": {
+    "H3": {
+      "openHand": {
+        "tipToWristMm": 153.9,
+        "fingerWidthsMm_40mmBelowTip": [
+          16.9,
+          21.5,
+          22.7,
+          21.8
+        ],
+        "fingerWidthsMm_50mmBelowTip": [
+          19.2,
+          21.5,
+          22.4,
+          22.7
+        ],
+        "fingerWidthsMm_60mmBelowTip": [
+          20.1,
+          22.1,
+          22.4,
+          22.7
+        ],
+        "widthMm_110mmBelowTip": [
+          110.6
+        ],
+        "widthMm_140mmBelowTip": [
+          81.2
+        ],
+        "spanAcrossMm": 134.7
+      },
+      "palmPatch": {
+        "box": [
+          255,
+          770,
+          415,
+          900
+        ],
+        "meanRgb": [
+          218.3,
+          164.0,
+          140.6
+        ],
+        "meanLab": [
+          71.8,
+          17.0,
+          20.0
+        ],
+        "fineDetail_0.3to1.5mm": 0.81,
+        "creaseDetail_1.5to6mm": 1.38,
+        "skinShare": 1.0
+      },
+      "fingerPatch": {
+        "box": [
+          345,
+          520,
+          395,
+          640
+        ],
+        "meanRgb": [
+          209.3,
+          167.6,
+          151.0
+        ],
+        "meanLab": [
+          72.1,
+          13.4,
+          14.8
+        ],
+        "fineDetail_0.3to1.5mm": 3.56,
+        "creaseDetail_1.5to6mm": 3.94
+      },
+      "sleevePatch": {
+        "box": [
+          250,
+          1250,
+          430,
+          1450
+        ],
+        "meanRgb": [
+          83.9,
+          100.1,
+          121.6
+        ],
+        "meanLab": [
+          41.3,
+          -0.4,
+          -14.2
+        ],
+        "fineDetail_0.3to1.5mm": 5.79,
+        "creaseDetail_1.5to6mm": 2.77
+      },
+      "cuffs": [
+        {
+          "denimTopPy": 966,
+          "denimBottomPy": 1535,
+          "runsToTheFramesBottom": true,
+          "lengthBelowWristMm": 165.9,
+          "widthMm_20mmBelowTop": 72.8,
+          "widthMm_70mmBelowTop": 85.3,
+          "meanRgb": [
+            80.0,
+            94.8,
+            116.4
+          ],
+          "meanLab": [
+            39.2,
+            0.2,
+            -14.2
+          ],
+          "weaveDetail_0.3to1.5mm": 5.5,
+          "orangeThreadPixels": 652,
+          "backdropRgb": [
+            207.0,
+            203.0,
+            204.0
+          ]
+        },
+        {
+          "denimTopPy": 974,
+          "denimBottomPy": 1535,
+          "runsToTheFramesBottom": true,
+          "lengthBelowWristMm": 165.9,
+          "widthMm_20mmBelowTop": 72.8,
+          "widthMm_70mmBelowTop": 84.1,
+          "meanRgb": [
+            77.6,
+            92.3,
+            113.7
+          ],
+          "meanLab": [
+            38.2,
+            0.2,
+            -14.1
+          ],
+          "weaveDetail_0.3to1.5mm": 5.45,
+          "orangeThreadPixels": 532,
+          "backdropRgb": [
+            207.0,
+            203.0,
+            204.0
+          ]
+        },
+        {
+          "denimTopPy": 971,
+          "denimBottomPy": 1535,
+          "runsToTheFramesBottom": true,
+          "lengthBelowWristMm": 165.9,
+          "widthMm_20mmBelowTop": 75.7,
+          "widthMm_70mmBelowTop": 85.3,
+          "meanRgb": [
+            79.5,
+            94.4,
+            115.9
+          ],
+          "meanLab": [
+            39.1,
+            0.1,
+            -14.1
+          ],
+          "weaveDetail_0.3to1.5mm": 5.52,
+          "orangeThreadPixels": 720,
+          "backdropRgb": [
+            207.0,
+            203.0,
+            204.0
+          ]
+        },
+        {
+          "denimTopPy": 988,
+          "denimBottomPy": 1535,
+          "runsToTheFramesBottom": true,
+          "lengthBelowWristMm": 163.0,
+          "widthMm_20mmBelowTop": 71.6,
+          "widthMm_70mmBelowTop": 84.1,
+          "meanRgb": [
+            78.1,
+            92.7,
+            114.0
+          ],
+          "meanLab": [
+            38.4,
+            0.1,
+            -14.1
+          ],
+          "weaveDetail_0.3to1.5mm": 5.49,
+          "orangeThreadPixels": 571,
+          "backdropRgb": [
+            207.0,
+            203.0,
+            204.0
+          ]
+        },
+        {
+          "denimTopPy": 980,
+          "denimBottomPy": 1535,
+          "runsToTheFramesBottom": true,
+          "lengthBelowWristMm": 163.0,
+          "widthMm_20mmBelowTop": 74.8,
+          "widthMm_70mmBelowTop": 85.0,
+          "meanRgb": [
+            79.6,
+            94.7,
+            116.4
+          ],
+          "meanLab": [
+            39.2,
+            0.1,
+            -14.3
+          ],
+          "weaveDetail_0.3to1.5mm": 5.55,
+          "orangeThreadPixels": 504,
+          "backdropRgb": [
+            207.0,
+            203.0,
+            204.0
+          ]
+        }
+      ]
+    },
+    "thingTilt": {
+      "beer_bottle": {
+        "sheet": "H4",
+        "box": [
+          2260,
+          320,
+          2640,
+          960
+        ],
+        "tiltFromUprightDeg": 16.1,
+        "pixels": 56295,
+        "longToShort": 1.94
+      },
+      "roll": {
+        "sheet": "H4",
+        "box": [
+          760,
+          480,
+          1160,
+          820
+        ],
+        "tiltFromUprightDeg": 59.1,
+        "pixels": 37957,
+        "longToShort": 2.13
+      },
+      "cigar": {
+        "sheet": "H3",
+        "box": [
+          2200,
+          440,
+          2660,
+          740
+        ],
+        "tiltFromUprightDeg": -67.7,
+        "pixels": 26301,
+        "longToShort": 1.54
+      },
+      "glass": {
+        "sheet": "H3",
+        "picked": {
+          "sheet": "H3",
+          "rimMiddle": [
+            1975,
+            560
+          ],
+          "baseMiddle": [
+            1930,
+            800
+          ]
+        },
+        "tiltFromUprightDeg": 10.6
+      },
+      "lighter": {
+        "sheet": "H4",
+        "picked": {
+          "sheet": "H4",
+          "topLeft": [
+            1375,
+            573
+          ],
+          "bottomLeft": [
+            1357,
+            741
+          ]
+        },
+        "tiltFromUprightDeg": 6.1
+      }
+    }
+  },
+  "tiers": {
+    "film": {
+      "H3": {
+        "openHand": {
+          "tipToWristMm": 152.5,
+          "fingerWidthsMm_40mmBelowTip": [
+            16.9,
+            22.1,
+            23.9,
+            22.7
+          ],
+          "fingerWidthsMm_50mmBelowTip": [
+            19.5,
+            22.1,
+            23.9,
+            23.0
+          ],
+          "fingerWidthsMm_60mmBelowTip": [
+            19.5,
+            21.8,
+            23.3,
+            23.0
+          ],
+          "widthMm_110mmBelowTip": [
+            100.1
+          ],
+          "widthMm_140mmBelowTip": [
+            75.7
+          ],
+          "spanAcrossMm": 124.5
+        },
+        "palmPatch": {
+          "box": [
+            255,
+            770,
+            415,
+            900
+          ],
+          "meanRgb": [
+            103.0,
+            52.2,
+            32.2
+          ],
+          "meanLab": [
+            28.0,
+            20.8,
+            22.6
+          ],
+          "fineDetail_0.3to1.5mm": 0.27,
+          "creaseDetail_1.5to6mm": 0.77,
+          "skinShare": 1.0
+        },
+        "fingerPatch": {
+          "box": [
+            345,
+            520,
+            395,
+            640
+          ],
+          "meanRgb": [
+            106.0,
+            53.8,
+            33.6
+          ],
+          "meanLab": [
+            28.9,
+            21.3,
+            22.9
+          ],
+          "fineDetail_0.3to1.5mm": 0.39,
+          "creaseDetail_1.5to6mm": 0.6
+        },
+        "sleevePatch": {
+          "box": [
+            250,
+            1250,
+            430,
+            1450
+          ],
+          "meanRgb": [
+            13.2,
+            18.5,
+            25.8
+          ],
+          "meanLab": [
+            5.7,
+            -0.1,
+            -5.4
+          ],
+          "fineDetail_0.3to1.5mm": 0.72,
+          "creaseDetail_1.5to6mm": 0.21
+        },
+        "cuffs": [
+          {
+            "denimTopPy": 961,
+            "denimBottomPy": 1535,
+            "runsToTheFramesBottom": true,
+            "lengthBelowWristMm": 165.9,
+            "widthMm_20mmBelowTop": 87.6,
+            "widthMm_70mmBelowTop": 81.2,
+            "meanRgb": [
+              17.7,
+              20.9,
+              28.6
+            ],
+            "meanLab": [
+              7.0,
+              0.9,
+              -5.3
+            ],
+            "weaveDetail_0.3to1.5mm": 0.96,
+            "orangeThreadPixels": 12,
+            "backdropRgb": [
+              68.5,
+              51.5,
+              38.5
+            ]
+          },
+          {
+            "denimTopPy": 960,
+            "denimBottomPy": 1535,
+            "runsToTheFramesBottom": true,
+            "lengthBelowWristMm": 165.9,
+            "widthMm_20mmBelowTop": 62.9,
+            "widthMm_70mmBelowTop": 55.9,
+            "meanRgb": [
+              54.3,
+              59.1,
+              70.6
+            ],
+            "meanLab": [
+              24.6,
+              1.0,
+              -7.6
+            ],
+            "weaveDetail_0.3to1.5mm": 2.17,
+            "orangeThreadPixels": 199,
+            "backdropRgb": [
+              119.0,
+              95.0,
+              75.0
+            ]
+          },
+          {
+            "denimTopPy": 961,
+            "denimBottomPy": 1535,
+            "runsToTheFramesBottom": true,
+            "lengthBelowWristMm": 165.9,
+            "widthMm_20mmBelowTop": 88.2,
+            "widthMm_70mmBelowTop": 92.5,
+            "meanRgb": [
+              72.9,
+              80.6,
+              94.4
+            ],
+            "meanLab": [
+              34.0,
+              0.4,
+              -9.1
+            ],
+            "weaveDetail_0.3to1.5mm": 2.55,
+            "orangeThreadPixels": 1354,
+            "backdropRgb": [
+              156.0,
+              127.0,
+              104.0
+            ]
+          },
+          {
+            "denimTopPy": 971,
+            "denimBottomPy": 1535,
+            "runsToTheFramesBottom": true,
+            "lengthBelowWristMm": 163.0,
+            "widthMm_20mmBelowTop": 88.2,
+            "widthMm_70mmBelowTop": 92.8,
+            "meanRgb": [
+              60.2,
+              67.2,
+              79.8
+            ],
+            "meanLab": [
+              28.1,
+              0.4,
+              -8.5
+            ],
+            "weaveDetail_0.3to1.5mm": 2.39,
+            "orangeThreadPixels": 1264,
+            "backdropRgb": [
+              124.0,
+              98.5,
+              78.5
+            ]
+          },
+          {
+            "denimTopPy": 972,
+            "denimBottomPy": 1535,
+            "runsToTheFramesBottom": true,
+            "lengthBelowWristMm": 163.0,
+            "widthMm_20mmBelowTop": 89.3,
+            "widthMm_70mmBelowTop": 79.4,
+            "meanRgb": [
+              17.5,
+              21.8,
+              29.1
+            ],
+            "meanLab": [
+              7.3,
+              0.3,
+              -5.3
+            ],
+            "weaveDetail_0.3to1.5mm": 1.03,
+            "orangeThreadPixels": 0,
+            "backdropRgb": [
+              70.0,
+              53.5,
+              39.5
+            ]
+          }
+        ],
+        "against": {
+          "palmDeltaE": 44.0,
+          "sleeveDeltaE": 36.7,
+          "backdropDeltaRgb": [
+            -138.5,
+            -151.5,
+            -165.5
+          ]
+        }
+      },
+      "views": {
+        "h3": [
+          {
+            "side": "right",
+            "grip": null,
+            "generic": null,
+            "worstTipErrorMm": 0,
+            "inside": []
+          },
+          {
+            "side": "right",
+            "grip": null,
+            "generic": null,
+            "worstTipErrorMm": 0,
+            "inside": []
+          },
+          {
+            "side": "right",
+            "grip": "fan",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 7907
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 7257
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 5930
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 4606
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3501
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "glass",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "glass",
+                "deepestMm": 15.88,
+                "pointsOver1mm": 12779,
+                "pointsWithin20mm": 46388
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "cigar",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "cigar",
+                "deepestMm": 8.86,
+                "pointsOver1mm": 1462,
+                "pointsWithin20mm": 17450
+              }
+            ]
+          },
+          {
+            "thing": "glass",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "cigar",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          }
+        ],
+        "h4": [
+          {
+            "side": "left",
+            "grip": "banded stack (pushed)",
+            "generic": null,
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "stack",
+                "deepestMm": 1.31,
+                "pointsOver1mm": 34,
+                "pointsWithin20mm": 5431
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "roll",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "roll",
+                "deepestMm": 9.77,
+                "pointsOver1mm": 5362,
+                "pointsWithin20mm": 35879
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "lighter",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "lighter",
+                "deepestMm": 6.5,
+                "pointsOver1mm": 1054,
+                "pointsWithin20mm": 25163
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "peanut",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "peanut",
+                "deepestMm": 1.6,
+                "pointsOver1mm": 17,
+                "pointsWithin20mm": 9857
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "beer_bottle",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "beer_bottle",
+                "deepestMm": 29.65,
+                "pointsOver1mm": 12031,
+                "pointsWithin20mm": 45459
+              }
+            ]
+          },
+          {
+            "thing": "stack",
+            "axisToViewerDeg": 20.1,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "roll",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "lighter",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "peanut",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "beer_bottle",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          }
+        ],
+        "grips1_palm": [
+          {
+            "side": "right",
+            "grip": "card fan",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 7907
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 7257
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 5930
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 4606
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3501
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "single card",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0.15,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 15689
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "banded stack",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "stack",
+                "deepestMm": 3,
+                "pointsOver1mm": 734,
+                "pointsWithin20mm": 19100
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "roll",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "stack",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3453
+              },
+              {
+                "thing": "roll",
+                "deepestMm": 9.77,
+                "pointsOver1mm": 5362,
+                "pointsWithin20mm": 35879
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "whiskey glass",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "glass",
+                "deepestMm": 15.88,
+                "pointsOver1mm": 12779,
+                "pointsWithin20mm": 46388
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "whiskey bottle",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "whiskey_bottle",
+                "deepestMm": 45.65,
+                "pointsOver1mm": 31424,
+                "pointsWithin20mm": 54264
+              }
+            ]
+          },
+          {
+            "thing": "stack",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "roll",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "glass",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "whiskey_bottle",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          }
+        ],
+        "grips2_palm": [
+          {
+            "side": "right",
+            "grip": "beer bottle",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "beer_bottle",
+                "deepestMm": 29.65,
+                "pointsOver1mm": 12031,
+                "pointsWithin20mm": 45459
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "bottle opener",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "bottle_opener",
+                "deepestMm": 2,
+                "pointsOver1mm": 507,
+                "pointsWithin20mm": 26930
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "lighter",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "lighter",
+                "deepestMm": 6.5,
+                "pointsOver1mm": 1054,
+                "pointsWithin20mm": 25163
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "peanut",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "peanut",
+                "deepestMm": 1.6,
+                "pointsOver1mm": 17,
+                "pointsWithin20mm": 9857
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "dice",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "die",
+                "deepestMm": 3.33,
+                "pointsOver1mm": 158,
+                "pointsWithin20mm": 11330
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "car keys",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "keys",
+                "deepestMm": 3.95,
+                "pointsOver1mm": 301,
+                "pointsWithin20mm": 13715
+              }
+            ]
+          },
+          {
+            "thing": "beer_bottle",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "bottle_opener",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": -90.0
+          },
+          {
+            "thing": "lighter",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "peanut",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "die",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": -90.0
+          },
+          {
+            "thing": "keys",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          }
+        ],
+        "grips3_palm": [
+          {
+            "side": "right",
+            "grip": "lamp chain",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "lamp_chain",
+                "deepestMm": 3.89,
+                "pointsOver1mm": 449,
+                "pointsWithin20mm": 16132
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "ranking card",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "ranking_card",
+                "deepestMm": 0.25,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 16264
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "cigar",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "cigar",
+                "deepestMm": 8.86,
+                "pointsOver1mm": 1462,
+                "pointsWithin20mm": 17450
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "cigar cutter",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "cigar_cutter",
+                "deepestMm": 3,
+                "pointsOver1mm": 262,
+                "pointsWithin20mm": 15639
+              },
+              {
+                "thing": "house_card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 914
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "house card",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "house_card",
+                "deepestMm": 0.5,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 16274
+              }
+            ]
+          },
+          {
+            "thing": "lamp_chain",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "ranking_card",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "cigar",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "cigar_cutter",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": -90.0
+          },
+          {
+            "thing": "house_card",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          }
+        ],
+        "grips1_side": [
+          {
+            "side": "right",
+            "grip": "card fan",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 7907
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 7257
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 5930
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 4606
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3501
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "single card",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0.15,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 15689
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "banded stack",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "stack",
+                "deepestMm": 3,
+                "pointsOver1mm": 734,
+                "pointsWithin20mm": 19100
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "roll",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "roll",
+                "deepestMm": 9.77,
+                "pointsOver1mm": 5362,
+                "pointsWithin20mm": 35879
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "whiskey glass",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "glass",
+                "deepestMm": 15.88,
+                "pointsOver1mm": 12779,
+                "pointsWithin20mm": 46388
+              },
+              {
+                "thing": "whiskey_bottle",
+                "deepestMm": 45.61,
+                "pointsOver1mm": 29123,
+                "pointsWithin20mm": 44754
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "whiskey bottle",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "whiskey_bottle",
+                "deepestMm": 45.65,
+                "pointsOver1mm": 31424,
+                "pointsWithin20mm": 54264
+              }
+            ]
+          },
+          {
+            "thing": "stack",
+            "axisToViewerDeg": 76.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "roll",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "glass",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "whiskey_bottle",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          }
+        ],
+        "grips2_side": [
+          {
+            "side": "right",
+            "grip": "beer bottle",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "beer_bottle",
+                "deepestMm": 29.65,
+                "pointsOver1mm": 12031,
+                "pointsWithin20mm": 45459
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "bottle opener",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "beer_bottle",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 4197
+              },
+              {
+                "thing": "bottle_opener",
+                "deepestMm": 2,
+                "pointsOver1mm": 507,
+                "pointsWithin20mm": 26930
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "lighter",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "lighter",
+                "deepestMm": 6.5,
+                "pointsOver1mm": 1054,
+                "pointsWithin20mm": 25164
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "peanut",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "peanut",
+                "deepestMm": 1.6,
+                "pointsOver1mm": 17,
+                "pointsWithin20mm": 9857
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "dice",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "die",
+                "deepestMm": 3.33,
+                "pointsOver1mm": 158,
+                "pointsWithin20mm": 11330
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "car keys",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "keys",
+                "deepestMm": 3.95,
+                "pointsOver1mm": 301,
+                "pointsWithin20mm": 13715
+              }
+            ]
+          },
+          {
+            "thing": "beer_bottle",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "bottle_opener",
+            "axisToViewerDeg": 76.0,
+            "tiltFromUprightInPictureDeg": -90.0
+          },
+          {
+            "thing": "lighter",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "peanut",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "die",
+            "axisToViewerDeg": 76.0,
+            "tiltFromUprightInPictureDeg": -90.0
+          },
+          {
+            "thing": "keys",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          }
+        ],
+        "grips3_side": [
+          {
+            "side": "right",
+            "grip": "lamp chain",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "lamp_chain",
+                "deepestMm": 3.89,
+                "pointsOver1mm": 449,
+                "pointsWithin20mm": 16132
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "ranking card",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "lamp_chain",
+                "deepestMm": 0.61,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3594
+              },
+              {
+                "thing": "ranking_card",
+                "deepestMm": 0.25,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 16264
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "cigar",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "cigar",
+                "deepestMm": 8.86,
+                "pointsOver1mm": 1462,
+                "pointsWithin20mm": 17450
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "cigar cutter",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "cigar_cutter",
+                "deepestMm": 3,
+                "pointsOver1mm": 262,
+                "pointsWithin20mm": 15639
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "house card",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "house_card",
+                "deepestMm": 0.5,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 16274
+              }
+            ]
+          },
+          {
+            "thing": "lamp_chain",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "ranking_card",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "cigar",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "cigar_cutter",
+            "axisToViewerDeg": 76.0,
+            "tiltFromUprightInPictureDeg": -90.0
+          },
+          {
+            "thing": "house_card",
+            "axisToViewerDeg": 76.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          }
+        ],
+        "seat": [
+          {
+            "side": "left",
+            "grip": "fan",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 4300
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 5087
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 5978
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 6688
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 6740
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "banded stack (rested on)",
+            "generic": null,
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "stack",
+                "deepestMm": 3,
+                "pointsOver1mm": 930,
+                "pointsWithin20mm": 10532
+              }
+            ]
+          },
+          {
+            "thing": "stack",
+            "axisToViewerDeg": 26.4,
+            "tiltFromUprightInPictureDeg": 78.5
+          }
+        ],
+        "fan": [
+          {
+            "side": "left",
+            "grip": "fan",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 4300
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 5087
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 5978
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 6688
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 6740
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "rough": {
+      "H3": {
+        "openHand": {
+          "tipToWristMm": 151.9,
+          "fingerWidthsMm_40mmBelowTip": [
+            16.6,
+            21.5,
+            23.3,
+            22.4
+          ],
+          "fingerWidthsMm_50mmBelowTip": [
+            18.9,
+            21.5,
+            23.0,
+            22.7
+          ],
+          "fingerWidthsMm_60mmBelowTip": [
+            19.2,
+            21.5,
+            23.3,
+            22.4
+          ],
+          "widthMm_110mmBelowTip": [
+            99.8
+          ],
+          "widthMm_140mmBelowTip": [
+            74.5
+          ],
+          "spanAcrossMm": 124.0
+        },
+        "palmPatch": {
+          "box": [
+            255,
+            770,
+            415,
+            900
+          ],
+          "meanRgb": [
+            102.5,
+            51.7,
+            31.9
+          ],
+          "meanLab": [
+            27.8,
+            20.8,
+            22.5
+          ],
+          "fineDetail_0.3to1.5mm": 0.25,
+          "creaseDetail_1.5to6mm": 0.72,
+          "skinShare": 1.0
+        },
+        "fingerPatch": {
+          "box": [
+            345,
+            520,
+            395,
+            640
+          ],
+          "meanRgb": [
+            105.1,
+            53.0,
+            33.1
+          ],
+          "meanLab": [
+            28.5,
+            21.3,
+            22.7
+          ],
+          "fineDetail_0.3to1.5mm": 0.37,
+          "creaseDetail_1.5to6mm": 0.54
+        },
+        "sleevePatch": {
+          "box": [
+            250,
+            1250,
+            430,
+            1450
+          ],
+          "meanRgb": [
+            13.0,
+            18.1,
+            25.4
+          ],
+          "meanLab": [
+            5.7,
+            -0.1,
+            -5.1
+          ],
+          "fineDetail_0.3to1.5mm": 1.62,
+          "creaseDetail_1.5to6mm": 0.15
+        },
+        "cuffs": [
+          {
+            "denimTopPy": 962,
+            "denimBottomPy": 1535,
+            "runsToTheFramesBottom": true,
+            "lengthBelowWristMm": 165.9,
+            "widthMm_20mmBelowTop": 65.2,
+            "widthMm_70mmBelowTop": 68.4,
+            "meanRgb": [
+              20.3,
+              23.3,
+              31.9
+            ],
+            "meanLab": [
+              8.2,
+              1.2,
+              -5.9
+            ],
+            "weaveDetail_0.3to1.5mm": 1.58,
+            "orangeThreadPixels": 15,
+            "backdropRgb": [
+              68.5,
+              51.5,
+              38.5
+            ]
+          },
+          {
+            "denimTopPy": 961,
+            "denimBottomPy": 1535,
+            "runsToTheFramesBottom": true,
+            "lengthBelowWristMm": 165.9,
+            "widthMm_20mmBelowTop": 61.4,
+            "widthMm_70mmBelowTop": 56.5,
+            "meanRgb": [
+              54.6,
+              59.6,
+              71.4
+            ],
+            "meanLab": [
+              24.7,
+              1.0,
+              -7.9
+            ],
+            "weaveDetail_0.3to1.5mm": 3.72,
+            "orangeThreadPixels": 277,
+            "backdropRgb": [
+              119.0,
+              95.0,
+              75.0
+            ]
+          },
+          {
+            "denimTopPy": 962,
+            "denimBottomPy": 1535,
+            "runsToTheFramesBottom": true,
+            "lengthBelowWristMm": 165.9,
+            "widthMm_20mmBelowTop": 88.2,
+            "widthMm_70mmBelowTop": 91.4,
+            "meanRgb": [
+              72.0,
+              79.5,
+              93.3
+            ],
+            "meanLab": [
+              33.4,
+              0.5,
+              -9.1
+            ],
+            "weaveDetail_0.3to1.5mm": 4.75,
+            "orangeThreadPixels": 1599,
+            "backdropRgb": [
+              156.0,
+              127.0,
+              104.0
+            ]
+          },
+          {
+            "denimTopPy": 972,
+            "denimBottomPy": 1535,
+            "runsToTheFramesBottom": true,
+            "lengthBelowWristMm": 163.0,
+            "widthMm_20mmBelowTop": 87.9,
+            "widthMm_70mmBelowTop": 91.7,
+            "meanRgb": [
+              59.7,
+              66.8,
+              79.3
+            ],
+            "meanLab": [
+              27.7,
+              0.5,
+              -8.5
+            ],
+            "weaveDetail_0.3to1.5mm": 4.6,
+            "orangeThreadPixels": 1391,
+            "backdropRgb": [
+              123.5,
+              98.5,
+              78.5
+            ]
+          },
+          {
+            "denimTopPy": 972,
+            "denimBottomPy": 1535,
+            "runsToTheFramesBottom": true,
+            "lengthBelowWristMm": 163.0,
+            "widthMm_20mmBelowTop": 65.2,
+            "widthMm_70mmBelowTop": 68.7,
+            "meanRgb": [
+              21.2,
+              25.5,
+              33.6
+            ],
+            "meanLab": [
+              9.1,
+              0.5,
+              -5.8
+            ],
+            "weaveDetail_0.3to1.5mm": 1.87,
+            "orangeThreadPixels": 0,
+            "backdropRgb": [
+              70.0,
+              53.5,
+              39.5
+            ]
+          }
+        ],
+        "against": {
+          "palmDeltaE": 44.2,
+          "sleeveDeltaE": 36.7,
+          "backdropDeltaRgb": [
+            -138.5,
+            -151.5,
+            -165.5
+          ]
+        }
+      },
+      "views": {
+        "h3": [
+          {
+            "side": "right",
+            "grip": null,
+            "generic": null,
+            "worstTipErrorMm": 0,
+            "inside": []
+          },
+          {
+            "side": "right",
+            "grip": null,
+            "generic": null,
+            "worstTipErrorMm": 0,
+            "inside": []
+          },
+          {
+            "side": "right",
+            "grip": "fan",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3812
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3597
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2947
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2324
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 1775
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "glass",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "glass",
+                "deepestMm": 15.85,
+                "pointsOver1mm": 4275,
+                "pointsWithin20mm": 17544
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "cigar",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "cigar",
+                "deepestMm": 8.67,
+                "pointsOver1mm": 610,
+                "pointsWithin20mm": 6912
+              }
+            ]
+          },
+          {
+            "thing": "glass",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "cigar",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          }
+        ],
+        "h4": [
+          {
+            "side": "left",
+            "grip": "banded stack (pushed)",
+            "generic": null,
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "stack",
+                "deepestMm": 1.27,
+                "pointsOver1mm": 23,
+                "pointsWithin20mm": 2810
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "roll",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "roll",
+                "deepestMm": 9.69,
+                "pointsOver1mm": 1614,
+                "pointsWithin20mm": 14177
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "lighter",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "lighter",
+                "deepestMm": 6.43,
+                "pointsOver1mm": 346,
+                "pointsWithin20mm": 9420
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "peanut",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "peanut",
+                "deepestMm": 1.57,
+                "pointsOver1mm": 10,
+                "pointsWithin20mm": 3933
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "beer_bottle",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "beer_bottle",
+                "deepestMm": 29.14,
+                "pointsOver1mm": 4032,
+                "pointsWithin20mm": 17044
+              }
+            ]
+          },
+          {
+            "thing": "stack",
+            "axisToViewerDeg": 20.1,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "roll",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "lighter",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "peanut",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "beer_bottle",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          }
+        ],
+        "grips1_palm": [
+          {
+            "side": "right",
+            "grip": "card fan",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3812
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3597
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2947
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2324
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 1775
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "single card",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0.15,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 6103
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "banded stack",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "stack",
+                "deepestMm": 2.99,
+                "pointsOver1mm": 207,
+                "pointsWithin20mm": 7864
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "roll",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "stack",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 1707
+              },
+              {
+                "thing": "roll",
+                "deepestMm": 9.69,
+                "pointsOver1mm": 1614,
+                "pointsWithin20mm": 14177
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "whiskey glass",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "glass",
+                "deepestMm": 15.85,
+                "pointsOver1mm": 4275,
+                "pointsWithin20mm": 17544
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "whiskey bottle",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "whiskey_bottle",
+                "deepestMm": 45.14,
+                "pointsOver1mm": 10973,
+                "pointsWithin20mm": 19695
+              }
+            ]
+          },
+          {
+            "thing": "stack",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "roll",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "glass",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "whiskey_bottle",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          }
+        ],
+        "grips2_palm": [
+          {
+            "side": "right",
+            "grip": "beer bottle",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "beer_bottle",
+                "deepestMm": 29.14,
+                "pointsOver1mm": 4032,
+                "pointsWithin20mm": 17044
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "bottle opener",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "bottle_opener",
+                "deepestMm": 2,
+                "pointsOver1mm": 178,
+                "pointsWithin20mm": 10104
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "lighter",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "lighter",
+                "deepestMm": 6.43,
+                "pointsOver1mm": 346,
+                "pointsWithin20mm": 9420
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "peanut",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "peanut",
+                "deepestMm": 1.57,
+                "pointsOver1mm": 10,
+                "pointsWithin20mm": 3933
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "dice",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "die",
+                "deepestMm": 3.25,
+                "pointsOver1mm": 60,
+                "pointsWithin20mm": 4439
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "car keys",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "keys",
+                "deepestMm": 3.86,
+                "pointsOver1mm": 121,
+                "pointsWithin20mm": 6266
+              }
+            ]
+          },
+          {
+            "thing": "beer_bottle",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "bottle_opener",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": -90.0
+          },
+          {
+            "thing": "lighter",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "peanut",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "die",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": -90.0
+          },
+          {
+            "thing": "keys",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          }
+        ],
+        "grips3_palm": [
+          {
+            "side": "right",
+            "grip": "lamp chain",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "lamp_chain",
+                "deepestMm": 3.66,
+                "pointsOver1mm": 182,
+                "pointsWithin20mm": 6111
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "ranking card",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "ranking_card",
+                "deepestMm": 0.25,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 6718
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "cigar",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "cigar",
+                "deepestMm": 8.67,
+                "pointsOver1mm": 610,
+                "pointsWithin20mm": 6912
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "cigar cutter",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "cigar_cutter",
+                "deepestMm": 2.91,
+                "pointsOver1mm": 75,
+                "pointsWithin20mm": 6140
+              },
+              {
+                "thing": "house_card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 411
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "house card",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "house_card",
+                "deepestMm": 0.49,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 7314
+              }
+            ]
+          },
+          {
+            "thing": "lamp_chain",
+            "axisToViewerDeg": 90.0,
+            "tiltFromUprightInPictureDeg": null
+          },
+          {
+            "thing": "ranking_card",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "cigar",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "cigar_cutter",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": -90.0
+          },
+          {
+            "thing": "house_card",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          }
+        ],
+        "grips1_side": [
+          {
+            "side": "right",
+            "grip": "card fan",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3812
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3597
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2947
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2324
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 1775
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "single card",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0.15,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 6103
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "banded stack",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "stack",
+                "deepestMm": 2.99,
+                "pointsOver1mm": 207,
+                "pointsWithin20mm": 7864
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "roll",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "roll",
+                "deepestMm": 9.69,
+                "pointsOver1mm": 1614,
+                "pointsWithin20mm": 14177
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "whiskey glass",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "glass",
+                "deepestMm": 15.85,
+                "pointsOver1mm": 4275,
+                "pointsWithin20mm": 17544
+              },
+              {
+                "thing": "whiskey_bottle",
+                "deepestMm": 45.61,
+                "pointsOver1mm": 10702,
+                "pointsWithin20mm": 15760
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "whiskey bottle",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "whiskey_bottle",
+                "deepestMm": 45.14,
+                "pointsOver1mm": 10973,
+                "pointsWithin20mm": 19695
+              }
+            ]
+          },
+          {
+            "thing": "stack",
+            "axisToViewerDeg": 76.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "roll",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "glass",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "whiskey_bottle",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          }
+        ],
+        "grips2_side": [
+          {
+            "side": "right",
+            "grip": "beer bottle",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "beer_bottle",
+                "deepestMm": 29.14,
+                "pointsOver1mm": 4032,
+                "pointsWithin20mm": 17044
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "bottle opener",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "beer_bottle",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2023
+              },
+              {
+                "thing": "bottle_opener",
+                "deepestMm": 2,
+                "pointsOver1mm": 178,
+                "pointsWithin20mm": 10104
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "lighter",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "lighter",
+                "deepestMm": 6.43,
+                "pointsOver1mm": 346,
+                "pointsWithin20mm": 9420
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "peanut",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "peanut",
+                "deepestMm": 1.57,
+                "pointsOver1mm": 10,
+                "pointsWithin20mm": 3933
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "dice",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "die",
+                "deepestMm": 3.25,
+                "pointsOver1mm": 60,
+                "pointsWithin20mm": 4439
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "car keys",
+            "generic": "fist",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "keys",
+                "deepestMm": 3.86,
+                "pointsOver1mm": 121,
+                "pointsWithin20mm": 6266
+              }
+            ]
+          },
+          {
+            "thing": "beer_bottle",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "bottle_opener",
+            "axisToViewerDeg": 76.0,
+            "tiltFromUprightInPictureDeg": -90.0
+          },
+          {
+            "thing": "lighter",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "peanut",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "die",
+            "axisToViewerDeg": 76.0,
+            "tiltFromUprightInPictureDeg": -90.0
+          },
+          {
+            "thing": "keys",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          }
+        ],
+        "grips3_side": [
+          {
+            "side": "right",
+            "grip": "lamp chain",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "lamp_chain",
+                "deepestMm": 3.66,
+                "pointsOver1mm": 182,
+                "pointsWithin20mm": 6111
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "ranking card",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "lamp_chain",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 1169
+              },
+              {
+                "thing": "ranking_card",
+                "deepestMm": 0.25,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 6718
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "cigar",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "cigar",
+                "deepestMm": 8.67,
+                "pointsOver1mm": 610,
+                "pointsWithin20mm": 6912
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "cigar cutter",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "cigar_cutter",
+                "deepestMm": 2.91,
+                "pointsOver1mm": 75,
+                "pointsWithin20mm": 6140
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "house card",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "house_card",
+                "deepestMm": 0.49,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 7314
+              }
+            ]
+          },
+          {
+            "thing": "lamp_chain",
+            "axisToViewerDeg": 14.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          },
+          {
+            "thing": "ranking_card",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "cigar",
+            "axisToViewerDeg": 0.0,
+            "tiltFromUprightInPictureDeg": 180.0
+          },
+          {
+            "thing": "cigar_cutter",
+            "axisToViewerDeg": 76.0,
+            "tiltFromUprightInPictureDeg": -90.0
+          },
+          {
+            "thing": "house_card",
+            "axisToViewerDeg": 76.0,
+            "tiltFromUprightInPictureDeg": 90.0
+          }
+        ],
+        "seat": [
+          {
+            "side": "left",
+            "grip": "fan",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2048
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2486
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2929
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3346
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3338
+              }
+            ]
+          },
+          {
+            "side": "right",
+            "grip": "banded stack (rested on)",
+            "generic": null,
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "stack",
+                "deepestMm": 2.99,
+                "pointsOver1mm": 591,
+                "pointsWithin20mm": 4862
+              }
+            ]
+          },
+          {
+            "thing": "stack",
+            "axisToViewerDeg": 26.4,
+            "tiltFromUprightInPictureDeg": 78.5
+          }
+        ],
+        "fan": [
+          {
+            "side": "left",
+            "grip": "fan",
+            "generic": "pinch",
+            "worstTipErrorMm": 0,
+            "inside": [
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2048
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2486
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 2929
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3346
+              },
+              {
+                "thing": "card",
+                "deepestMm": 0,
+                "pointsOver1mm": 0,
+                "pointsWithin20mm": 3338
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

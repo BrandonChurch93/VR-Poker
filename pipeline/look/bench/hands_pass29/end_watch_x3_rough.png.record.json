@@ -1,0 +1,200 @@
+{
+  "made": "Dec 5, 2026, 2:04 AM MT",
+  "agent": "lead",
+  "commit": "c4219608bd6d9a05723392a2e10c426fdbe9fae9",
+  "configSha256": "fbe16485816ce1ec931c9284599ff491d37ae73d057409413242095ecf59f6c8",
+  "lookSha256": "b05e11984984d01eb8f7571b58652c89ecf7a291f8bc57b3c8572fe959e2fbf7",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the hands' fixed test view end_watch_x3",
+  "marks": null,
+  "tier": "rough",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "handsDir": "/home/user/workspace/VR-Poker/public/models/hands",
+  "smallShadows": false,
+  "sleeve": "as the shot says",
+  "view": "end_watch_x3",
+  "page": "seat",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.08,
+      1.035,
+      0.56
+    ],
+    "fov": 23.333333333333332
+  },
+  "mmPerPx": null,
+  "note": "3x, aimed at the left wrist",
+  "hands": [
+    {
+      "side": "left",
+      "wrist": {
+        "p": [
+          -0.08,
+          1.035,
+          0.56
+        ],
+        "q": [
+          0.27564468492984817,
+          -0.5563275481289338,
+          -0.3480297768850062,
+          0.7024207722328166
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.5,
+        0.7,
+        0.7,
+        0.7,
+        0.7
+      ],
+      "grip": "the watch raised to read (watchPose)",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [],
+      "joints": {
+        "wrist": [
+          -0.08,
+          1.035,
+          0.56
+        ],
+        "thumb-tip": [
+          -0.00985,
+          0.99736,
+          0.52521
+        ],
+        "index-finger-tip": [
+          -0.00562,
+          0.97989,
+          0.51809
+        ],
+        "middle-finger-tip": [
+          -0.01141,
+          0.99229,
+          0.49873
+        ],
+        "ring-finger-tip": [
+          -0.0145,
+          1.01419,
+          0.49463
+        ],
+        "pinky-finger-tip": [
+          -0.01579,
+          1.042,
+          0.496
+        ],
+        "middle-finger-phalanx-proximal": [
+          -0.00867,
+          1.02784,
+          0.54882
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          0.14,
+          0.825,
+          0.52
+        ],
+        "q": [
+          0.049930073617899154,
+          0.04425804496538987,
+          -0.0022147481794295223,
+          0.997769165736672
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.25,
+        0.3,
+        0.32,
+        0.34,
+        0.36
+      ],
+      "grip": "at rest (restPose)",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [],
+      "joints": {
+        "wrist": [
+          0.14,
+          0.825,
+          0.52
+        ],
+        "thumb-tip": [
+          0.08287,
+          0.80515,
+          0.44447
+        ],
+        "index-finger-tip": [
+          0.09513,
+          0.80287,
+          0.3992
+        ],
+        "middle-finger-tip": [
+          0.11938,
+          0.79512,
+          0.38967
+        ],
+        "ring-finger-tip": [
+          0.14527,
+          0.79879,
+          0.3986
+        ],
+        "pinky-finger-tip": [
+          0.16923,
+          0.80931,
+          0.41403
+        ],
+        "middle-finger-phalanx-proximal": [
+          0.12469,
+          0.83219,
+          0.44944
+        ]
+      }
+    }
+  ],
+  "things": [],
+  "stats": {
+    "calls": 99,
+    "triangles": 159634,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 82,
+    "textures": 136,
+    "programs": 72,
+    "perSample": {
+      "calls": 97,
+      "triangles": 159630
+    }
+  },
+  "seconds": 19.8
+}

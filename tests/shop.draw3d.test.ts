@@ -7,6 +7,7 @@ import { DRAWN } from "../src/hands/draw";
 import { restPose } from "../src/hands/poses";
 import { JOINT_NAMES, jointsOf } from "../src/hands/skeleton";
 import { PLACES, SEATS, TABLE } from "../src/scenes/table/layout";
+import { CARD_PALETTE } from "../src/shop/card";
 import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
 import {
   buildShopScene as buildShopSceneAlone,
@@ -15,6 +16,7 @@ import {
   CARD_WIDTH_M,
   computeHeldCardPose,
   GRID_PRICE_FONT_RATIO,
+  HOUSE_CARD_EDGE_COLOR,
   HOUSE_CARD_STOCK_PIXEL,
   HELD_CARD_PITCH_RAD,
   HELD_CARD_SCALE,
@@ -245,6 +247,23 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
       expect(uv.getY(i)).toBe(Math.fround(1 - (HOUSE_CARD_STOCK_PIXEL + 0.5) / Math.round(512 * (CARD_HEIGHT_M / CARD_WIDTH_M))));
     }
     expect([8, 9, 10, 11].map((i) => [uv.getX(i), uv.getY(i)]).flat().sort()).toEqual([0, 0, 0, 0, 1, 1, 1, 1]);
+    // The colour on each corner: 1 on the printed face, so the picture is seen as it is drawn; on the edges and
+    // the back, the stock texel times it is the colour those sides had as their own material (0xd8c8a8).
+    expect(HOUSE_CARD_EDGE_COLOR).toBe(0xd8c8a8);
+    expect((rough.cardMesh.material as THREE.MeshStandardMaterial).vertexColors).toBe(true);
+    const tint = rough.cardMesh.geometry.getAttribute("color");
+    expect(tint.count).toBe(uv.count);
+    const edge = new THREE.Color(HOUSE_CARD_EDGE_COLOR);
+    const stock = new THREE.Color(CARD_PALETTE.cardBg);
+    for (let i = 0; i < tint.count; i++) {
+      if (Math.floor(i / 4) === 2) {
+        expect([tint.getX(i), tint.getY(i), tint.getZ(i)]).toEqual([1, 1, 1]);
+        continue;
+      }
+      expect(tint.getX(i) * stock.r).toBeCloseTo(edge.r, 6);
+      expect(tint.getY(i) * stock.g).toBeCloseTo(edge.g, 6);
+      expect(tint.getZ(i) * stock.b).toBeCloseTo(edge.b, 6);
+    }
     rough.dispose();
     expect((drawer.cardMesh.geometry as THREE.BufferGeometry).groups).toHaveLength(0);
     const mats = [drawer.cardMesh.material as THREE.MeshStandardMaterial];

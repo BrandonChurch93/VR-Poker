@@ -9,8 +9,8 @@ import type { Card, SeatName } from "../../game/events";
 import { cardOf, indexOf } from "../../game/cards";
 import { valueAt } from "../../core/random";
 import { MAN_HOLD, ROWS, SEATS, TABLE, eyesOf, placeOf, rowPlace } from "./layout";
-import { cross, kindOf, qAxis, qFromAxes, qLying, qMul, qTurn, unit, yawOf } from "./kinds";
-import { groundAt, halfOf, keepOut, layAt, makeThing, pileUnder, thingById, wake } from "./things";
+import { cross, hasKind, kindOf, qAxis, qFromAxes, qLying, qMul, qTurn, qUnit, unit, yawOf } from "./kinds";
+import { clampInRoom, groundAt, halfOf, keepOut, layAt, makeThing, pileUnder, thingById, wake } from "./things";
 
 export const CARD_COUNT = 52;
 export const cardId = (index: number) => `card.${index}`;
@@ -102,17 +102,25 @@ export const startPath = (
   clock: ClockNumbers,
   options: { slideOnly?: boolean; turns?: number; delayTicks?: number; waitsWith?: Thing["where"]; then?: "away"; from?: Vec3 } = {},
 ) => {
+  const safeTick = Number.isFinite(tick) ? tick : 0;
+  const safeDelay = Number.isFinite(options.delayTicks ?? 0) ? (options.delayTicks ?? 0) : 0;
+  const safeTo: [number, number] = [Number.isFinite(to[0]) ? to[0] : 0, Number.isFinite(to[1]) ? to[1] : 0];
   // Where the way starts: where the thing is, or the point given (a dealt card that leaves the dealer's hand).
-  const at: Vec3 = options.from ?? t.p;
-  const far = Math.hypot(to[0] - at[0], to[1] - at[2]);
+  const rawAt: Vec3 = options.from ?? t.p;
+  const at: Vec3 = [
+    Number.isFinite(rawAt[0]) ? rawAt[0] : 0,
+    Number.isFinite(rawAt[1]) ? rawAt[1] : TABLE.feltY + halfOf(t),
+    Number.isFinite(rawAt[2]) ? rawAt[2] : 0,
+  ];
+  const far = Math.hypot(safeTo[0] - at[0], safeTo[1] - at[2]);
   const ticks = (seconds: number) => Math.max(1, Math.round(seconds * clock.tickHz));
   // A slide is for a thing that lies on the top itself; from the top of a pile or from a hand it is a short flight.
-  const slideOnly = options.slideOnly === true && options.from === undefined && Math.abs(t.p[1] - halfOf(t) - groundAt(t.p[0], t.p[2]).y) < 1e-6 && groundAt(to[0], to[1]).y === groundAt(t.p[0], t.p[2]).y;
+  const slideOnly = options.slideOnly === true && options.from === undefined && Math.abs(t.p[1] - halfOf(t) - groundAt(t.p[0], t.p[2]).y) < 1e-6 && groundAt(safeTo[0], safeTo[1]).y === groundAt(t.p[0], t.p[2]).y;
   const slideM = slideOnly ? far : Math.min(PATH.slideM, far * 0.4);
-  const ux = far > 1e-9 ? (to[0] - at[0]) / far : 0;
-  const uz = far > 1e-9 ? (to[1] - at[2]) / far : 0;
+  const ux = far > 1e-9 ? (safeTo[0] - at[0]) / far : 0;
+  const uz = far > 1e-9 ? (safeTo[1] - at[2]) / far : 0;
   t.data.path = true;
-  t.data.pathT0 = tick + (options.delayTicks ?? 0);
+  t.data.pathT0 = safeTick + safeDelay;
   t.data.pathFly = slideOnly ? 0 : ticks(Math.max(PATH.flyLeastSeconds, (far - slideM) * PATH.flySecondsPerMetre));
   t.data.pathSlide = slideOnly ? ticks(Math.max(PATH.dragLeastSeconds, far * PATH.dragSecondsPerMetre)) : ticks(PATH.slideSeconds);
   t.data.fromX = at[0];
@@ -129,77 +137,88 @@ export const startPath = (
     delete t.data.waitY;
     delete t.data.waitZ;
   }
-  t.data.landX = to[0] - ux * slideM;
-  t.data.landZ = to[1] - uz * slideM;
-  t.data.toX = to[0];
-  t.data.toZ = to[1];
+  t.data.landX = safeTo[0] - ux * slideM;
+  t.data.landZ = safeTo[1] - uz * slideM;
+  t.data.toX = safeTo[0];
+  t.data.toZ = safeTo[1];
   t.data.arc = slideOnly ? 0 : PATH.arcPerMetre * far + 0.02;
   t.data.fromYaw = yawOf(t.q);
   t.data.toYaw = yawOf(toQ);
-  t.data.toFaceUp = qTurn(toQ, [0, 1, 0])[1] >= 0;
+  t.data.toFaceUp = qTurn(qUnit(toQ), [0, 1, 0])[1] >= 0;
   t.data.turns = options.turns ?? 0;
   t.data.pathThen = options.then ?? "";
   t.heldBy = null;
   t.v = [0, 0, 0];
   t.w = [0, 0, 0];
   // Until it starts it is where it waits (in a man's hand, or lying where it was); then it is in the air.
-  t.where = options.waitsWith ?? ((options.delayTicks ?? 0) > 0 ? t.where : "air");
+  t.where = options.waitsWith ?? (safeDelay > 0 ? t.where : "air");
   if (t.where === "hand") t.where = "air";
+  if ("leftTable" in t.data) delete t.data.leftTable;
   wake(t);
 };
 export const pathEnd = (t: Thing): number => Number(t.data.pathT0) + Number(t.data.pathFly) + Number(t.data.pathSlide);
 
+const fin = (v: unknown, fallback = 0): number => {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : fallback;
+};
+
 /** Where a thing on a path is at a tick. Before its start it waits where it was. */
 export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec3; q: Quat; done: boolean } => {
-  const t0 = Number(t.data.pathT0);
-  const fly = Number(t.data.pathFly);
-  const slide = Number(t.data.pathSlide);
-  const from: Vec3 = [Number(t.data.fromX), Number(t.data.fromY), Number(t.data.fromZ)];
-  const land: [number, number] = [Number(t.data.landX), Number(t.data.landZ)];
-  const to: [number, number] = [Number(t.data.toX), Number(t.data.toZ)];
   const half = halfOf(t);
+  const t0 = fin(t.data.pathT0, 0);
+  const fly = Math.max(0, fin(t.data.pathFly, 0));
+  const slide = Math.max(0, fin(t.data.pathSlide, 0));
+  const from: Vec3 = [fin(t.data.fromX, 0), fin(t.data.fromY, TABLE.feltY + half), fin(t.data.fromZ, 0)];
+  const to: [number, number] = [fin(t.data.toX, from[0]), fin(t.data.toZ, from[2])];
+  const land: [number, number] = [fin(t.data.landX, to[0]), fin(t.data.landZ, to[1])];
   const faceUp = t.data.toFaceUp === true;
-  const fromYaw = Number(t.data.fromYaw);
-  const toYaw = Number(t.data.toYaw) + Number(t.data.turns) * Math.PI * 2;
-  const n = tick - t0;
-  if (n <= 0) return { p: "waitX" in t.data ? [Number(t.data.waitX), Number(t.data.waitY), Number(t.data.waitZ)] : from, q: t.q, done: false };
+  const fromYaw = fin(t.data.fromYaw, 0);
+  const rawToYaw = fin(t.data.toYaw, 0);
+  const toYaw = rawToYaw + fin(t.data.turns, 0) * Math.PI * 2;
+  const safeTick = Number.isFinite(tick) ? tick : t0 + fly + slide;
+  const n = safeTick - t0;
+  if (n <= 0) {
+    const waitP: Vec3 = "waitX" in t.data ? [fin(t.data.waitX, from[0]), fin(t.data.waitY, from[1]), fin(t.data.waitZ, from[2])] : from;
+    return { p: waitP, q: qUnit(t.q), done: false };
+  }
   const restY = (x: number, z: number) => groundAt(x, z).y + half;
-  if (n < fly) {
+  if (fly > 0 && n < fly) {
     const s = n / fly;
     const x = from[0] + (land[0] - from[0]) * s;
     const z = from[2] + (land[1] - from[2]) * s;
     const endY = restY(land[0], land[1]);
     // An arc that starts where the thing was and comes down onto the top at its landing place, never under
     // the top below it on the way: the height is lifted to the top under it if the straight sum is lower.
-    const y = Math.max(restY(x, z), from[1] + (endY - from[1]) * s + Number(t.data.arc) * 4 * s * (1 - s));
+    const y = Math.max(restY(x, z), from[1] + (endY - from[1]) * s + fin(t.data.arc, 0) * 4 * s * (1 - s));
     const yaw = fromYaw + (toYaw - fromYaw) * s;
     return { p: [x, y, z], q: t.kind === "card" ? qLying(yaw, faceUp) : qLying(yaw, true), done: false };
   }
-  if (n < fly + slide) {
+  if (slide > 0 && n < fly + slide) {
     const s = (n - fly) / slide;
     const e = 1 - (1 - s) * (1 - s); // fast at first, stopping like paper on felt
     const start: [number, number] = fly === 0 ? [from[0], from[2]] : land;
     const x = start[0] + (to[0] - start[0]) * e;
     const z = start[1] + (to[1] - start[1]) * e;
-    const yaw = fly === 0 ? fromYaw + (Number(t.data.toYaw) - fromYaw) * e : toYaw;
+    const yaw = fly === 0 ? fromYaw + (rawToYaw - fromYaw) * e : toYaw;
     return { p: [x, restY(x, z), z], q: t.kind === "card" ? qLying(yaw, faceUp) : qLying(yaw, true), done: false };
   }
   void list;
-  return { p: [to[0], restY(to[0], to[1]), to[1]], q: t.kind === "card" ? qLying(Number(t.data.toYaw), faceUp) : qLying(Number(t.data.toYaw), true), done: true };
+  return { p: [to[0], restY(to[0], to[1]), to[1]], q: t.kind === "card" ? qLying(rawToYaw, faceUp) : qLying(rawToYaw, true), done: true };
 };
 
 /** Moves every thing that is on a path to where it is at this tick, and lays it to rest when it arrives. */
 export const stepPaths = (things: ThingsSlice, tick: number) => {
   for (const t of things.list) {
-    if (!t.data.path) continue;
+    if (!t || !hasKind(t.kind) || !t.data?.path) continue;
     const at = pathAt(things.list, t, tick);
     if (at.done) {
       layAt(things, t, at.p[0], at.p[2], at.q);
       if (t.kind === "card") t.data.faceUp = t.data.toFaceUp === true;
       if (t.data.pathThen === "away") t.where = "away";
-      else things.happened.push({ what: "landed", id: t.id, at: [t.p[0], t.p[1], t.p[2]], speed: 0, on: String(t.data.on) });
+      else things.happened.push({ what: "landed", id: t.id, at: clampInRoom(t.p), speed: 0, on: String(t.data.on) });
     } else {
-      if (tick > Number(t.data.pathT0)) t.where = "air";
+      if (Number.isFinite(tick) && tick > fin(t.data.pathT0, 0)) t.where = "air";
       t.p = at.p;
       t.q = at.q;
     }
@@ -228,7 +247,7 @@ export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: 
   startPath(t, to, qLying(ROWS[seat].yaw, false), tick, clock, from ? { turns, delayTicks, from } : { turns, delayTicks });
   // M49 (ruling B165): the row a sound can be timed by, written now, before the card leaves.
   const ground = groundAt(to[0], to[1]);
-  things.happened.push({ what: "dealt", id: t.id, at: [to[0], ground.y + halfOf(t), to[1]], speed: 0, on: ground.name, seat, slot, leaveTick: Number(t.data.pathT0), restTick: pathEnd(t), draw });
+  things.happened.push({ what: "dealt", id: t.id, at: clampInRoom([to[0], ground.y + halfOf(t), to[1]]), speed: 0, on: ground.name, seat, slot, leaveTick: Number(t.data.pathT0), restTick: pathEnd(t), draw });
   return t;
 };
 
@@ -417,6 +436,102 @@ export const pinchOut = (things: ThingsSlice, id: string): Thing | undefined => 
   t.data.spot = "loose";
   return t;
 };
+
+/** Pose of one card lying flat in a seat's dealt row on the felt. */
+export const rowCardPose = (seat: SeatName, slot: number, faceUp = false): Pose => {
+  const at = rowPlace(seat, slot);
+  return {
+    p: [at[0], groundAt(at[0], at[1]).y + THICK / 2, at[1]],
+    q: qLying(ROWS[seat].yaw, faceUp),
+  };
+};
+
+/** Actions during which Sal lays his own card fan face-down on the felt (two-handed deck/pot work, folding, or lifting his left hand to sip). */
+export const SAL_FLAT_TABLE_ACTIONS: ReadonlySet<string> = new Set([
+  "deal",
+  "deal the draw",
+  "dealer draws",
+  "shuffle",
+  "sip",
+  "fold",
+  "push the pot",
+]);
+
+/** Puppet steps over which BuiltSal blends across action transitions / mid-clip interrupts (matches `TRANSITION_BLEND_STEPS`). */
+export const SAL_TRANSITION_BLEND_STEPS = 9;
+const DEFAULT_TICKS_PER_STEP = 4;
+
+/** True when a single action/variant requires Sal's cards to lie flat on the felt. */
+export const salActionLaysCardsDown = (action: string, variant: number): boolean =>
+  SAL_FLAT_TABLE_ACTIONS.has(action) ||
+  (action === "look at his cards" && variant === 1) ||
+  (action === "pull in the pot" && variant !== 1) ||
+  (action === "laugh" && variant === 2) ||
+  (action === "lean back" && variant === 1);
+
+export type SalCardActionState = Readonly<{
+  action: string;
+  variant: number;
+  actionSince: number;
+  actionUntil: number;
+  before?: Readonly<{ action: string; variant: number; since: number }> | null;
+  befores?: readonly Readonly<{ action: string; variant: number; since: number }>[];
+}>;
+
+/**
+ * True when Sal's current action — or an active transition blend out of a flat-cards action
+ * (including nested mid-clip interrupts such as `sip -> fold -> idle`) — requires his card fan
+ * to remain face-down on the felt until his left hand returns to card-rest height.
+ */
+export const salLaysCardsDown = (
+  sal: SalCardActionState | null | undefined,
+  tick?: number,
+  ticksPerStep = DEFAULT_TICKS_PER_STEP,
+): boolean => {
+  if (!sal) return false;
+  if (tick === undefined) return salActionLaysCardsDown(sal.action, sal.variant);
+  if (tick < sal.actionSince) return false;
+  if (tick < sal.actionUntil && salActionLaysCardsDown(sal.action, sal.variant)) return true;
+  const history = sal.befores && sal.befores.length > 0 ? sal.befores : sal.before ? [sal.before] : [];
+  let curStart = sal.actionSince;
+  let curTick = tick;
+  for (let hi = 0; hi < history.length; hi++) {
+    const elapsed = Math.floor((curTick - curStart) / ticksPerStep);
+    if (elapsed < 0 || elapsed >= SAL_TRANSITION_BLEND_STEPS) break;
+    const prev = history[hi]!;
+    if (salActionLaysCardsDown(prev.action, prev.variant)) return true;
+    curTick = curStart - ticksPerStep;
+    curStart = prev.since;
+  }
+  return false;
+};
+
+/** Pose of Sal's upright card fan held at his left-hand grip point `holdL` (room space). */
+export const salFanHoldAt = (holdL: Readonly<Vec3>): Pose => {
+  // Upright poker fan held in Sal's left hand: faces angled toward Sal's eyes (-z, tilted ~19° up and ~13° inward)
+  // so the full red backs fan out cleanly above his cupped fingers toward the player's seat (matching V1) and stay well below the cigar.
+  const n = unit([-0.22, 0.32, -0.92]);
+  const upRaw: Vec3 = [0, 1, 0];
+  const d = upRaw[0] * n[0] + upRaw[1] * n[1] + upRaw[2] * n[2];
+  const up = unit([upRaw[0] - d * n[0], upRaw[1] - d * n[1], upRaw[2] - d * n[2]]);
+  const x = cross(up, n);
+  const pivot: Vec3 = [
+    holdL[0] + up[0] * 0.005 + n[0] * 0.012,
+    holdL[1] + up[1] * 0.005 + n[1] * 0.012,
+    holdL[2] + up[2] * 0.005 + n[2] * 0.012,
+  ];
+  return { p: pivot, q: qFromAxes(x, up, n) };
+};
+
+/** Effective draw pose for one of Sal's cards in `"fan"` spot: flat on the felt when laid down, or fanned at `holdL`. */
+export const salCardPoseFor = (
+  sal: SalCardActionState | null | undefined,
+  tick: number,
+  holdL: Readonly<Vec3>,
+  slot: number,
+  index: number,
+  count: number,
+): Pose => (salLaysCardsDown(sal, tick) ? rowCardPose("Sal", slot, false) : fanCardPose(salFanHoldAt(holdL), index, count));
 
 /** The fan is laid down as a row again at the seat's own places, face down or face up, by rule. */
 export const layFanDown = (things: ThingsSlice, seat: SeatName, faceUp: boolean) => {

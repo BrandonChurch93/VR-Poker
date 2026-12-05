@@ -8,11 +8,11 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { TIMING, STATE, BY, timeRow, toolFault, fitToSound, charactersFromAligned, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
 // @ts-expect-error a plain module with no types
-import { readAligned, firstWordGap } from "../pipeline/sound/timing.mjs";
+import { readAligned, firstWordGap, heldForItsWords, isRestCut } from "../pipeline/sound/timing.mjs";
 // @ts-expect-error a plain module with no types
-import { shipVoice, setsOf, gameManifest, listenFirstOf, timingFlags, TIMING_NOT_PASSED, TIMING_LATE, VOICE_ORDER } from "../pipeline/sound/lib/ship.mjs";
+import { shipVoice, setsOf, gameManifest, listenFirstOf, timingFlags, TIMING_NOT_PASSED, TIMING_LATE, TIMING_SECOND_WAY, VOICE_ORDER } from "../pipeline/sound/lib/ship.mjs";
 
 type Ch = { c: string; start: number; end: number };
 type Word = { w: string; start: number; end: number };
@@ -251,7 +251,7 @@ describe("what the repo ships now", () => {
   const manifest = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8"));
   const lines = Object.entries(manifest.items as Record<string, { kind: string; timing?: { passed: boolean; state: string; by: string; sound: { from: number; to: number }; firstWordAfterSound: number | null; words: Word[] } }>).filter(([, i]) => i.kind === "line");
 
-  it("every voice row of the manifest says whether its timing passed, in one of the five states", () => {
+  it("every voice row of the manifest says whether its timing passed, in one of the states of lib/retime.mjs", () => {
     expect(lines.length).toBeGreaterThan(0);
     for (const [id, item] of lines) {
       expect(typeof item.timing?.passed, id).toBe("boolean");
@@ -294,5 +294,100 @@ describe("what the repo ships now", () => {
       if (!item.timing!.passed) expect(listed.get(id) ?? "", id).toContain(TIMING_NOT_PASSED);
       if ((item.timing!.firstWordAfterSound ?? 0) > TIMING.toleranceSeconds + 1e-9) expect(listed.get(id) ?? "", id).toContain(TIMING_LATE);
     }
+  });
+});
+
+// The lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT: a man's mouth and the captions move by the word times. A
+// line of the lines without a voice with more than three words that the forced aligner cannot place is held out
+// of the game's list until its words are placed by a second way that costs no credits: one of the two hearings'
+// word times, marked so in the row. Lines of one to three words may ship with the service's times.
+describe("the second way: a hearing's word times place the words the tool could not (the lead's ruling B544 (5))", () => {
+  const text = "Not past the new guy.";
+  const came = chars(text, 0.1, 0.08);
+  const badTool = () => tool(text, 0.1, 0.08, 0.02).map((w, i, all) => (i === all.length - 1 ? { ...w, score: 0 } : w));
+  const heardWords = [
+    { w: "Not", start: 0.1, end: 0.3 },
+    { w: "past", start: 0.36, end: 0.66 },
+    { w: "the", start: 0.7, end: 0.9 },
+    { w: "new", start: 0.96, end: 1.2 },
+    { w: "guy.", start: 1.26, end: 1.6 },
+  ];
+  const snd = sound(0.08, 1.75);
+
+  it("the number is the lead's: more than three words", () => {
+    expect(SECOND_WAY.moreWordsThan).toBe(3);
+  });
+
+  it("a hearing's words become the tool's words only when they are the row's words, one for one and in order", () => {
+    const as = heardAsToolWords(came, heardWords);
+    expect(as.map((w: ToolWord) => w.w)).toEqual(["Not", "past", "the", "new", "guy."]);
+    expect(as[4].letters.map((l: { c: string }) => l.c).join("")).toBe("guy");
+    expect(as[4].letters[0].start).toBeCloseTo(1.26, 6);
+    expect(as[4].letters[2].end).toBeCloseTo(1.6, 6);
+    expect(heardAsToolWords(came, heardWords.slice(0, 4))).toBeNull();
+    expect(heardAsToolWords(came, heardWords.map((w, i) => (i === 1 ? { ...w, w: "fast" } : w)))).toBeNull();
+    expect(heardAsToolWords(came, heardWords.map((w, i) => (i === 2 ? { ...w, end: w.start } : w)))).toBeNull();
+  });
+
+  it("with no second way given the row is not timed, as before", () => {
+    const v = timeRow(line(came), { words: badTool() }, snd);
+    expect(v.passed).toBe(false);
+    expect(v.state).toBe(STATE.untimed);
+  });
+
+  it("a line of five words the tool is not sure of is placed by the first hearing that holds, and the row says so", () => {
+    const v = timeRow(line(came), { words: badTool() }, snd, TIMING, { hearings: [{ model: "small.en", words: heardWords.slice(0, 3) }, { model: "medium.en", words: heardWords }] });
+    expect(v.passed).toBe(true);
+    expect(v.state).toBe(STATE.second);
+    expect(v.by).toContain(BY.heard);
+    expect(v.by).toContain("medium.en");
+    expect(v.secondWay).toEqual({ model: "medium.en", rule: SECOND_WAY.rule, tried: ["small.en", "medium.en"] });
+    expect(v.wordTimes).toEqual(heardWords);
+    expect(v.characters.map((c: Ch) => c.c).join("")).toBe(text);
+    expect(v.why).toContain("its own score for the word is under");
+    expect(v.why).toContain("at no cost");
+  });
+
+  it("a hearing whose words lie outside the file's sound, or across a silence, places nothing", () => {
+    const outside = heardWords.map((w) => ({ ...w, start: w.start + 1, end: w.end + 1 }));
+    expect(timeRow(line(came), { words: badTool() }, snd, TIMING, { hearings: [{ model: "small.en", words: outside }] }).state).toBe(STATE.untimed);
+    const across = sound(0.08, 1.75, [[0.08, 1.3], [1.5, 1.75]]);
+    const wide = heardWords.map((w, i) => (i === 4 ? { ...w, start: 1.26, end: 1.7 } : w));
+    expect(timeRow(line(came), { words: badTool() }, across, TIMING, { hearings: [{ model: "small.en", words: wide }] }).state).toBe(STATE.untimed);
+  });
+
+  it("a line of three words or fewer is never placed by a hearing: it ships the service's times, not passed", () => {
+    const three = chars("Look at you.", 0.1, 0.08);
+    const bad = tool("Look at you.", 0.1, 0.08, 0.02).map((w, i) => (i === 2 ? { ...w, score: 0 } : w));
+    const heard3 = [{ w: "Look", start: 0.1, end: 0.4 }, { w: "at", start: 0.45, end: 0.6 }, { w: "you.", start: 0.65, end: 0.95 }];
+    const v = timeRow(line(three), { words: bad }, sound(0.08, 1.1), TIMING, { hearings: [{ model: "small.en", words: heard3 }] });
+    expect(v.state).toBe(STATE.untimed);
+    expect(v.passed).toBe(false);
+  });
+
+  it("a row the tool places itself never reads the hearing", () => {
+    const v = timeRow(line(came), { words: tool(text, 0.1, 0.08, 0.02) }, snd, TIMING, { hearings: [{ model: "small.en", words: heardWords.map((w) => ({ ...w, start: w.start + 0.05 })) }] });
+    expect([STATE.asCame, STATE.again]).toContain(v.state);
+    expect(v.secondWay).toBeUndefined();
+    expect(v.by).not.toContain(BY.heard);
+  });
+
+  it("the hold: only a line of the lines without a voice, with more than three words, whose timing did not pass", () => {
+    const wt = (n: number) => Array.from({ length: n }, (_, i) => ({ w: `w${i}`, start: i, end: i + 0.5 }));
+    expect(isRestCut({ of: "rest9" })).toBe(true);
+    expect(isRestCut({ piece: "rest.A13.m02" })).toBe(true);
+    expect(isRestCut({ piece: "scene.A7" })).toBe(false);
+    expect(heldForItsWords({ of: "rest9", kind: "line", timing: { passed: false }, wordTimes: wt(4) })).toBe(true);
+    expect(heldForItsWords({ piece: "rest.A13.m02", kind: "line", timing: { passed: false }, wordTimes: wt(7) })).toBe(true);
+    expect(heldForItsWords({ of: "rest9", kind: "line", timing: { passed: false }, wordTimes: wt(3) })).toBe(false);
+    expect(heldForItsWords({ of: "rest9", kind: "line", timing: { passed: true }, wordTimes: wt(7) })).toBe(false);
+    expect(heldForItsWords({ piece: "scene.A7", kind: "line", timing: { passed: false }, wordTimes: wt(7) })).toBe(false);
+  });
+
+  it("a row placed by the second way is on the list to listen to first, with the rule's name", () => {
+    const flags = timingFlags({ timing: { passed: true, state: STATE.second, why: "x", secondWay: { model: "small.en", rule: SECOND_WAY.rule }, firstWordAfterSound: 0, toleranceSeconds: 0.1 } });
+    expect(flags.length).toBe(1);
+    expect(flags[0]).toContain(TIMING_SECOND_WAY);
+    expect(flags[0]).toContain("B544 (5)");
   });
 });

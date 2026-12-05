@@ -1,0 +1,7 @@
+{
+  "tool": "npx tsx pipeline/look/bench/hands_tools/knock_grid.ts --out scratch_open_hand_on_his_cards.json",
+  "commit": "4bcb979b1a2c4552ef77f48ab42e5eed488853dd",
+  "changes": 0,
+  "commitIs": "a scratch commit, not pushed and not for merging: the scratch merge a1c50a64a975126b6a6bd6a829d50350fa88bf09 with scratch_open_hand_on_his_cards.patch on it (two lines of src/hands/system.ts), to measure B390 point 3 ii only",
+  "seed": 14
+}

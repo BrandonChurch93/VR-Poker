@@ -1,0 +1,379 @@
+{
+ "man": "donnie",
+ "size": [
+  1280,
+  720
+ ],
+ "take": "hand.whole",
+ "rough": {
+  "label": "rough",
+  "samples": 1
+ },
+ "film": {
+  "label": "before",
+  "samples": 1
+ },
+ "feltReachM": 0.14,
+ "states": {
+  "rest": {
+   "frame": 1300,
+   "does": "idle",
+   "castsRough": [
+    "donnie_body",
+    "donnie_standin_head",
+    "donnie_cards"
+   ],
+   "castsFilm": [
+    "donnie_chain",
+    "donnie_jacket_body",
+    "donnie_jacket_rib",
+    "donnie_jeans",
+    "donnie_jeans_stitch",
+    "donnie_pockets",
+    "donnie_shoes",
+    "donnie_skin",
+    "donnie_sleeve_stripes",
+    "donnie_sleeves",
+    "donnie_tee",
+    "donnie_zipper",
+    "donnie_standin_head",
+    "donnie_cards",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "cameras": {
+    "seat": {
+     "sameCameraInBothTiers": true,
+     "fovDegrees": 70,
+     "depthOfTheManM": 0.923,
+     "bodyOutlineRoughAgainstFilm": {
+      "outlinePixels": [
+       1742,
+       1715
+      ],
+      "meanPx": 0.067,
+      "p99Px": 1.414,
+      "greatestPx": 4.243,
+      "greatestMm": 7.62,
+      "mmPerPx": 1.795,
+      "pixelsInOneOnly": 105,
+      "pixelsInEither": 157667
+     },
+     "feltBesideHand": {
+      "L": {
+       "pixels": 251,
+       "handAboveFeltM": 0.08,
+       "rough": 76.88,
+       "film": 79.52,
+       "roughNoCast": 104.89,
+       "filmNoCast": 104.89,
+       "roughAgainstFilm": 2.64,
+       "roughNoCastAgainstFilm": 25.37,
+       "shadowDepthRough": 28.01,
+       "shadowDepthFilm": 25.37,
+       "inFilmsShadow": {
+        "pixels": 177,
+        "rough": 66.58,
+        "film": 67.77,
+        "roughNoCast": 103.64,
+        "filmNoCast": 103.64,
+        "roughAgainstFilm": 1.19,
+        "roughNoCastAgainstFilm": 35.87
+       }
+      },
+      "R": {
+       "pixels": 0,
+       "handAboveFeltM": 0.02
+      }
+     },
+     "wholePictureMeanAbsRoughAgainstFilm": 1.21
+    },
+    "x3": {
+     "sameCameraInBothTiers": true,
+     "fovDegrees": 26.276,
+     "depthOfTheManM": 1.25,
+     "bodyOutlineRoughAgainstFilm": {
+      "outlinePixels": [
+       2706,
+       2702
+      ],
+      "meanPx": 0.014,
+      "p99Px": 1.0,
+      "greatestPx": 1.414,
+      "greatestMm": 1.15,
+      "mmPerPx": 0.81,
+      "pixelsInOneOnly": 37,
+      "pixelsInEither": 421587
+     },
+     "feltBesideHand": {
+      "L": {
+       "pixels": 1008,
+       "handAboveFeltM": 0.08,
+       "rough": 82.77,
+       "film": 86.25,
+       "roughNoCast": 103.94,
+       "filmNoCast": 103.94,
+       "roughAgainstFilm": 3.48,
+       "roughNoCastAgainstFilm": 17.69,
+       "shadowDepthRough": 21.17,
+       "shadowDepthFilm": 17.69,
+       "inFilmsShadow": {
+        "pixels": 531,
+        "rough": 66.41,
+        "film": 68.01,
+        "roughNoCast": 101.47,
+        "filmNoCast": 101.47,
+        "roughAgainstFilm": 1.6,
+        "roughNoCastAgainstFilm": 33.46
+       }
+      },
+      "R": {
+       "pixels": 0,
+       "handAboveFeltM": 0.02
+      }
+     },
+     "wholePictureMeanAbsRoughAgainstFilm": 2.29
+    }
+   }
+  },
+  "cards": {
+   "frame": 1212,
+   "does": "look at his cards",
+   "castsRough": [
+    "donnie_body",
+    "donnie_standin_head",
+    "donnie_cards"
+   ],
+   "castsFilm": [
+    "donnie_chain",
+    "donnie_jacket_body",
+    "donnie_jacket_rib",
+    "donnie_jeans",
+    "donnie_jeans_stitch",
+    "donnie_pockets",
+    "donnie_shoes",
+    "donnie_skin",
+    "donnie_sleeve_stripes",
+    "donnie_sleeves",
+    "donnie_tee",
+    "donnie_zipper",
+    "donnie_standin_head",
+    "donnie_cards",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "cameras": {
+    "seat": {
+     "sameCameraInBothTiers": true,
+     "fovDegrees": 70,
+     "depthOfTheManM": 0.923,
+     "bodyOutlineRoughAgainstFilm": {
+      "outlinePixels": [
+       1734,
+       1707
+      ],
+      "meanPx": 0.066,
+      "p99Px": 1.414,
+      "greatestPx": 4.243,
+      "greatestMm": 7.62,
+      "mmPerPx": 1.795,
+      "pixelsInOneOnly": 102,
+      "pixelsInEither": 153913
+     },
+     "feltBesideHand": {
+      "L": {
+       "pixels": 24,
+       "handAboveFeltM": 0.233,
+       "rough": 86.55,
+       "film": 86.55,
+       "roughNoCast": 86.55,
+       "filmNoCast": 86.55,
+       "roughAgainstFilm": 0.0,
+       "roughNoCastAgainstFilm": 0.0,
+       "shadowDepthRough": 0.0,
+       "shadowDepthFilm": 0.0,
+       "inFilmsShadow": {
+        "pixels": 0
+       }
+      },
+      "R": {
+       "pixels": 0,
+       "handAboveFeltM": 0.017
+      }
+     },
+     "wholePictureMeanAbsRoughAgainstFilm": 1.24
+    },
+    "x3": {
+     "sameCameraInBothTiers": true,
+     "fovDegrees": 26.276,
+     "depthOfTheManM": 1.249,
+     "bodyOutlineRoughAgainstFilm": {
+      "outlinePixels": [
+       2664,
+       2660
+      ],
+      "meanPx": 0.015,
+      "p99Px": 1.0,
+      "greatestPx": 2.0,
+      "greatestMm": 1.62,
+      "mmPerPx": 0.81,
+      "pixelsInOneOnly": 39,
+      "pixelsInEither": 398657
+     },
+     "feltBesideHand": {
+      "L": {
+       "pixels": 157,
+       "handAboveFeltM": 0.233,
+       "rough": 84.27,
+       "film": 84.27,
+       "roughNoCast": 84.27,
+       "filmNoCast": 84.27,
+       "roughAgainstFilm": 0.0,
+       "roughNoCastAgainstFilm": 0.0,
+       "shadowDepthRough": 0.0,
+       "shadowDepthFilm": 0.0,
+       "inFilmsShadow": {
+        "pixels": 0
+       }
+      },
+      "R": {
+       "pixels": 0,
+       "handAboveFeltM": 0.017
+      }
+     },
+     "wholePictureMeanAbsRoughAgainstFilm": 2.39
+    }
+   }
+  },
+  "action": {
+   "frame": 2940,
+   "does": "sip",
+   "castsRough": [
+    "donnie_body",
+    "donnie_standin_head",
+    "donnie_cards"
+   ],
+   "castsFilm": [
+    "donnie_chain",
+    "donnie_jacket_body",
+    "donnie_jacket_rib",
+    "donnie_jeans",
+    "donnie_jeans_stitch",
+    "donnie_pockets",
+    "donnie_shoes",
+    "donnie_skin",
+    "donnie_sleeve_stripes",
+    "donnie_sleeves",
+    "donnie_tee",
+    "donnie_zipper",
+    "donnie_standin_head",
+    "donnie_cards",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "cameras": {
+    "seat": {
+     "sameCameraInBothTiers": true,
+     "fovDegrees": 70,
+     "depthOfTheManM": 0.923,
+     "bodyOutlineRoughAgainstFilm": {
+      "outlinePixels": [
+       1938,
+       1914
+      ],
+      "meanPx": 0.06,
+      "p99Px": 1.414,
+      "greatestPx": 4.243,
+      "greatestMm": 7.62,
+      "mmPerPx": 1.795,
+      "pixelsInOneOnly": 103,
+      "pixelsInEither": 159752
+     },
+     "feltBesideHand": {
+      "L": {
+       "pixels": 242,
+       "handAboveFeltM": 0.077,
+       "rough": 68.41,
+       "film": 68.69,
+       "roughNoCast": 102.71,
+       "filmNoCast": 102.71,
+       "roughAgainstFilm": 0.28,
+       "roughNoCastAgainstFilm": 34.02,
+       "shadowDepthRough": 34.3,
+       "shadowDepthFilm": 34.02,
+       "inFilmsShadow": {
+        "pixels": 238,
+        "rough": 68.2,
+        "film": 68.29,
+        "roughNoCast": 102.87,
+        "filmNoCast": 102.87,
+        "roughAgainstFilm": 0.09,
+        "roughNoCastAgainstFilm": 34.58
+       }
+      },
+      "R": {
+       "pixels": 0,
+       "handAboveFeltM": 0.459
+      }
+     },
+     "wholePictureMeanAbsRoughAgainstFilm": 1.23
+    },
+    "x3": {
+     "sameCameraInBothTiers": true,
+     "fovDegrees": 26.276,
+     "depthOfTheManM": 1.255,
+     "bodyOutlineRoughAgainstFilm": {
+      "outlinePixels": [
+       2852,
+       2852
+      ],
+      "meanPx": 0.004,
+      "p99Px": 0.0,
+      "greatestPx": 1.0,
+      "greatestMm": 0.81,
+      "mmPerPx": 0.813,
+      "pixelsInOneOnly": 10,
+      "pixelsInEither": 413455
+     },
+     "feltBesideHand": {
+      "L": {
+       "pixels": 139,
+       "handAboveFeltM": 0.077,
+       "rough": 78.02,
+       "film": 80.76,
+       "roughNoCast": 98.83,
+       "filmNoCast": 98.83,
+       "roughAgainstFilm": 2.74,
+       "roughNoCastAgainstFilm": 18.07,
+       "shadowDepthRough": 20.81,
+       "shadowDepthFilm": 18.07,
+       "inFilmsShadow": {
+        "pixels": 85,
+        "rough": 72.24,
+        "film": 74.06,
+        "roughNoCast": 103.39,
+        "filmNoCast": 103.39,
+        "roughAgainstFilm": 1.82,
+        "roughNoCastAgainstFilm": 29.33
+       }
+      },
+      "R": {
+       "pixels": 0,
+       "handAboveFeltM": 0.459
+      }
+     },
+     "wholePictureMeanAbsRoughAgainstFilm": 2.11
+    }
+   }
+  }
+ }
+}

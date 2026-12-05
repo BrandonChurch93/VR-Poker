@@ -1,0 +1,20 @@
+{
+  "about": "Made by `npm run sal:built` from the body's built file and record (record.seated.film.json). Do not edit by hand. Step windows during which built Sal lifts and carries `glass.Sal` in his left hand (`sal_hold_L`), derived from `glass_grab` beats and the opening stationary hold of `sal_hold_L`.",
+  "performances": {
+    "sal.action.sip.1": {
+      "grab": 12,
+      "back": 42,
+      "steps": 60
+    },
+    "sal.action.sip.2": {
+      "grab": 11,
+      "back": 54,
+      "steps": 72
+    },
+    "sal.action.sip.3": {
+      "grab": 10,
+      "back": 25,
+      "steps": 42
+    }
+  }
+}

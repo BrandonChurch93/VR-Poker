@@ -64,6 +64,12 @@ export const isHouseCardPrintedFace = (face: { normal: { y: number } } | null | 
   !!face && face.normal.y > 0.5;
 /** The pixel of the card's picture, from its top left, that the edges and the back are coloured by: bare card stock outside the border. */
 export const HOUSE_CARD_STOCK_PIXEL = 3;
+/**
+ * The colour the card's four edges and its back are seen in: the colour their own material had while the card was
+ * six groups. The one material multiplies the stock texel by a colour held on each corner (`color`): 1 on the
+ * printed face, and on the edges and the back this colour over the stock's, so nothing seen changes.
+ */
+export const HOUSE_CARD_EDGE_COLOR = 0xd8c8a8;
 
 export interface HouseCardRaycastResult extends HouseCardHitResult {
   readonly hitMesh: boolean;
@@ -1330,13 +1336,15 @@ export const buildShopScene = (
     map: tex,
     roughness: 0.72,
     metalness: 0.0,
+    vertexColors: true,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
 
   // Card mesh: one shape, one material, one picture, so one draw. The top face (+Y) carries the printed menu;
-  // the four edges and the back are given one texel of the picture's bare card stock, outside its border.
+  // the four edges and the back are given one texel of the picture's bare card stock, outside its border,
+  // times a colour on their corners that brings it to HOUSE_CARD_EDGE_COLOR, the colour they had before.
   // On the rough tier it casts no shadow in the lamp's pass (it is 1.6 mm thick); on the film tier it does.
   const cardGeo = new THREE.BoxGeometry(CARD_WIDTH_M, CARD_THICKNESS_M, CARD_HEIGHT_M);
   {
@@ -1344,8 +1352,19 @@ export const buildShopScene = (
     const uv = cardGeo.getAttribute("uv") as THREE.BufferAttribute;
     const su = (HOUSE_CARD_STOCK_PIXEL + 0.5) / pxW;
     const sv = 1 - (HOUSE_CARD_STOCK_PIXEL + 0.5) / pxH;
-    for (let i = 0; i < uv.count; i++) if (Math.floor(i / 4) !== 2) uv.setXY(i, su, sv);
+    // The colour on each corner, in the renderer's working (linear) colours: the edge's colour over the stock's.
+    const edge = new THREE.Color(HOUSE_CARD_EDGE_COLOR);
+    const stock = new THREE.Color(PALETTE.cardBg);
+    const tint = new Float32Array(uv.count * 3);
+    for (let i = 0; i < uv.count; i++) {
+      const printed = Math.floor(i / 4) === 2;
+      if (!printed) uv.setXY(i, su, sv);
+      tint[i * 3] = printed ? 1 : edge.r / stock.r;
+      tint[i * 3 + 1] = printed ? 1 : edge.g / stock.g;
+      tint[i * 3 + 2] = printed ? 1 : edge.b / stock.b;
+    }
     uv.needsUpdate = true;
+    cardGeo.setAttribute("color", new THREE.BufferAttribute(tint, 3));
     cardGeo.clearGroups();
   }
   cardGeo.computeBoundingBox();
@@ -1515,9 +1534,23 @@ export const buildShopScene = (
     model.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(model);
     if (box.isEmpty()) return null;
+    const want = row.size;
+    // The lighter (B535, 1): the table's kind stands now (0.0684 x 0.0694 x 0.013 m, src/scenes/table/kinds.ts)
+    // and the model comes laid on its back with its lid toward -z. While the kind's box is taller than it is
+    // deep and the model lies, the model is turned up again, lid on top, to stand in its kind's box. Without
+    // this the lying model, 0.016 m high, was scaled until that height was the box's 0.0694 m: drawn
+    // 0.247 x 0.069 x 0.300 m (MEASURED by tests/shop.props3d.audit.test.ts and tests/shop.things3d.test.ts).
+    if (t.kind === "lighter" && want[1] > want[2]) {
+      const lying = box.getSize(new THREE.Vector3());
+      if (lying.y < lying.z) {
+        const up = new THREE.Matrix4().makeRotationX(Math.PI / 2);
+        for (const child of model.children) child.applyMatrix4(up);
+        model.updateMatrixWorld(true);
+        box.setFromObject(model);
+      }
+    }
     const size = box.getSize(new THREE.Vector3());
     const centre = box.getCenter(new THREE.Vector3());
-    const want = row.size;
     const axis = want[0] >= want[1] && want[0] >= want[2] ? 0 : want[1] >= want[2] ? 1 : 2;
     const have = size.getComponent(axis);
     const k = have > 1e-6 ? want[axis] / have : 1;

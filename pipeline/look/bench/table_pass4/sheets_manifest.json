@@ -1,0 +1,194 @@
+{
+  "sheet_1_overview_and_light.png": {
+    "file": "sheet_1_overview_and_light.png",
+    "size": [
+      2376,
+      1094
+    ],
+    "tiles": [
+      {
+        "row": 0,
+        "col": 0,
+        "label": "Approved Ref V1 (Full Frame)",
+        "source": "VR Poker - R4 V1 - 2720x1530.png box=(0,0,2720,1530) scale=0.2824 (sx==sy)"
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "label": "Pass 4 Film \u2014 From Seat (Carried Light)",
+        "source": "raw_table_from_seat_film.png box=(0,0,1280,720) scale=0.6000 (sx==sy)"
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "label": "Pass 4 Rough \u2014 From Seat (Carried Light)",
+        "source": "raw_table_from_seat_rough.png box=(0,0,1280,720) scale=0.6000 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "label": "Approved Ref T (Top-Down Layout)",
+        "source": "VR Poker - R4 T - 2720x1530.png box=(0,0,2720,1530) scale=0.2824 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "label": "Pass 4 Film \u2014 From Above",
+        "source": "raw_table_from_above_film.png box=(0,0,1280,720) scale=0.6000 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "label": "Pass 4 Film \u2014 Lamp Out (Whiskey Dark as Glass, Zero Emissive)",
+        "source": "raw_table_lamp_out_film.png box=(0,0,1280,720) scale=0.6000 (sx==sy)"
+      }
+    ]
+  },
+  "sheet_2_glass_whiskey_lighter.png": {
+    "file": "sheet_2_glass_whiskey_lighter.png",
+    "size": [
+      2376,
+      1094
+    ],
+    "tiles": [
+      {
+        "row": 0,
+        "col": 0,
+        "label": "Ref V1 \u2014 Near Glass, Bottle & Lighter",
+        "source": "VR Poker - R4 V1 - 2720x1530.png box=(1620,620,2660,1205) scale=0.7385 (sx==sy)"
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "label": "Pass 4 Film \u2014 Close Glasses, Bottle & Lighter",
+        "source": "raw_close_glasses_bottle_lighter.png box=(0,0,1280,720) scale=0.6000 (sx==sy)"
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "label": "Pass 4 Film \u2014 Clear Glass Over Dark Crate (Wall Traceable)",
+        "source": "raw_close_glass_over_dark.png box=(0,0,1280,720) scale=0.6000 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "label": "Ref V1 \u2014 Whiskey Bottle & Mop Label",
+        "source": "VR Poker - R4 V1 - 2720x1530.png box=(1620,680,1980,1080) scale=1.0800 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "label": "M146 pt 10 Proof \u2014 Lighter With Lamp Shadow ON (Patches Present)",
+        "source": "raw_close_glasses_bottle_lighter.png box=(920,320,1260,660) scale=1.2706 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "label": "M146 pt 10 Proof \u2014 lamp.castShadow=false (Patches GONE)",
+        "source": "raw_close_lighter_noshadow.png box=(920,320,1260,660) scale=1.2706 (sx==sy)"
+      }
+    ]
+  },
+  "sheet_3_cards_bills_props.png": {
+    "file": "sheet_3_cards_bills_props.png",
+    "size": [
+      2376,
+      1094
+    ],
+    "tiles": [
+      {
+        "row": 0,
+        "col": 0,
+        "label": "Ref V3 \u2014 Plum Diagonal Lattice Card Back",
+        "source": "VR Poker - R4 V3 - 2720x1530.png box=(1960,440,2480,735) scale=1.4644 (sx==sy)"
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "label": "Ref H5 \u2014 Playing Card Faces",
+        "source": "VR Poker - R5 H5 - 2720x1530.png box=(860,660,1820,1200) scale=0.8000 (sx==sy)"
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "label": "Pass 4 Film \u2014 Cards (Plum Lattice Backs & Faces)",
+        "source": "raw_close_cards_backs_and_faces.png box=(0,0,1280,720) scale=0.6000 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "label": "Ref V1 \u2014 Banded $20 Bills & Roll",
+        "source": "VR Poker - R4 V1 - 2720x1530.png box=(480,900,1280,1350) scale=0.9600 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "label": "Pass 4 Film \u2014 Banded $20 Bills & Roll Close-Up",
+        "source": "raw_close_bills_and_roll.png box=(0,0,1280,720) scale=0.6000 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "label": "Pass 4 Film \u2014 1980s Metal Keys, Dice & Ashtray",
+        "source": "raw_close_keys_dice_ashtray.png box=(0,0,1280,720) scale=0.6000 (sx==sy)"
+      }
+    ]
+  },
+  "sheet_4_side_furniture_and_props.png": {
+    "file": "sheet_4_side_furniture_and_props.png",
+    "size": [
+      2410,
+      910
+    ],
+    "tiles": [
+      {
+        "row": 0,
+        "col": 0,
+        "label": "Ref V2 \u2014 Side Table & Props",
+        "source": "VR Poker - R4 V2 - 2720x1530.png box=(1480,760,2660,1424) scale=0.4915 (sx==sy)"
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "label": "Pass 4 Film \u2014 Side Table (V2 Framing)",
+        "source": "raw_side_table_V2.png box=(0,0,1280,720) scale=0.4531 (sx==sy)"
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "label": "Ref V3 \u2014 Side Crate & 6-Pack",
+        "source": "VR Poker - R4 V3 - 2720x1530.png box=(60,140,1180,770) scale=0.5179 (sx==sy)"
+      },
+      {
+        "row": 0,
+        "col": 3,
+        "label": "Pass 4 Film \u2014 Side Crate (V3 Framing)",
+        "source": "raw_side_crate_V3.png box=(0,0,1280,720) scale=0.4531 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "label": "Prop Crop: Clear Glass Ashtray & Butts",
+        "source": "raw_close_keys_dice_ashtray.png box=(620,160,1180,560) scale=0.8500 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "label": "Prop Crop: Plain 1980s Metal Keys",
+        "source": "raw_close_keys_dice_ashtray.png box=(160,220,620,560) scale=1.0000 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "label": "Prop Crop: Cigar Box, Peanut Bowl & Cutter",
+        "source": "raw_side_table_V2.png box=(320,60,1020,520) scale=0.7391 (sx==sy)"
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "label": "Prop Crop: Kraft 6-Pack (Star-in-Ring) & Bottles",
+        "source": "raw_side_crate_V3.png box=(420,110,820,440) scale=1.0303 (sx==sy)"
+      }
+    ]
+  }
+}

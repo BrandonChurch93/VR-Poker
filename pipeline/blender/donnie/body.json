@@ -1,0 +1,193 @@
+{
+  "man": "Donnie",
+  "note": "Donnie from the neck down plus a clean clay stand-in head socket (Phase 4: finished head and face wait for stop 1). Frame: Blender, +X is his own left, he faces -Y, +Z is up, metres; origin on floor under the middle of his hips. Trunk z coordinates are STANDING heights above the floor; seated, the trunk shifts by DZ derived from seatHeightM + hipAboveSeatM - hipZ. Measured from references/approved/VR Poker - R4 P3 - 2400x1792.png (1614 px tall = 1.71 m = 0.95 * 1.80 m).",
+  "sources": {
+    "vinceStandingM": 1.8,
+    "donnieShare": 0.95,
+    "seatHeightM": 0.45,
+    "seatPlaceRoom": [0.857, 0.0],
+    "seatFacingRoom": [-1.0, 0.0],
+    "railRiseM": 0.012,
+    "feltRadiusM": 0.517,
+    "lineRadiusM": 0.16,
+    "places": {
+      "glass.Donnie": [0.398, -0.143],
+      "money.Donnie": [0.377, 0.02],
+      "cards.Donnie": [0.255, -0.095],
+      "pot": [0.0, 0.0],
+      "peanut_bowl": [0.816, 0.896]
+    }
+  },
+  "density": {
+    "film": 1.0,
+    "rough": 0.52
+  },
+  "hipAboveSeatM": 0.04,
+  "eyeForwardOfHipsM": 0.03,
+  "standing": {
+    "eyeZ": 1.52,
+    "crownZ": 1.71,
+    "chinZ": 1.405,
+    "neckBaseZ": 1.32,
+    "neckTopZ": 1.425,
+    "neckRadiusM": 0.072
+  },
+  "standinHead": {
+    "rx": 0.112,
+    "ry": 0.124,
+    "rz": 0.142,
+    "centerOffsetZ": 0.015,
+    "note": "Clean clay ovoid stand-in head mounted on donnie_head_mount (child of head bone). Replaced by finished head after Stop 1."
+  },
+  "headMount": {
+    "node": "donnie_head_mount",
+    "bone": "head",
+    "note": "Origin of Donnie's head file (midway between the eyes, head's own axes)."
+  },
+  "trunk": {
+    "note": "Outer bomber jacket profile: [z, halfWidthX, depthFront, depthBack, centerY, squareness]",
+    "profile": [
+      [0.72, 0.168, 0.112, 0.118, 0.0, 2.2],
+      [0.78, 0.175, 0.118, 0.124, 0.0, 2.2],
+      [0.81, 0.184, 0.128, 0.132, 0.0, 2.3],
+      [0.865, 0.194, 0.142, 0.142, -0.002, 2.4],
+      [0.95, 0.214, 0.166, 0.154, -0.004, 2.4],
+      [1.05, 0.218, 0.172, 0.158, -0.006, 2.4],
+      [1.15, 0.214, 0.162, 0.154, -0.01, 2.5],
+      [1.22, 0.208, 0.144, 0.146, -0.013, 2.4],
+      [1.28, 0.168, 0.122, 0.126, -0.015, 2.2],
+      [1.335, 0.106, 0.096, 0.100, -0.016, 2.0]
+    ],
+    "bones": {
+      "hipsBelow": 0.84,
+      "spine_1Below": 1.0,
+      "spine_2Below": 1.16,
+      "blendM": 0.06
+    }
+  },
+  "jacket": {
+    "ribHemBottomZ": 0.808,
+    "ribHemTopZ": 0.866,
+    "bodyTopZ": 1.328,
+    "openHalfBottomM": 0.058,
+    "openHalfMidM": 0.064,
+    "openHalfTopM": 0.072,
+    "thickM": 0.008,
+    "ribExpandM": 0.004,
+    "collar": {
+      "fromZ": 1.312,
+      "toZ": 1.362,
+      "radiusOutM": 0.092,
+      "thickM": 0.011,
+      "openHalfDeg": 42
+    },
+    "pockets": {
+      "x0": 0.115,
+      "x1": 0.162,
+      "z0": 0.905,
+      "z1": 1.005,
+      "widthM": 0.017,
+      "liftM": 0.005,
+      "thickM": 0.004
+    },
+    "zipper": {
+      "widthM": 0.0042,
+      "thickM": 0.0026,
+      "pullLengthM": 0.022,
+      "pullWidthM": 0.0085
+    }
+  },
+  "tee": {
+    "fromZ": 0.785,
+    "toZ": 1.335,
+    "insetM": 0.014,
+    "neckDropFrontM": 0.036,
+    "crewRibWidthM": 0.014
+  },
+  "chain": {
+    "topZ": 1.292,
+    "dipZ": 1.188,
+    "halfAngleDeg": 25,
+    "radiusM": 0.0074,
+    "links": 28
+  },
+  "jeans": {
+    "waistTopZ": 0.855,
+    "crotchZ": 0.715,
+    "thighR": 0.104,
+    "kneeR": 0.088,
+    "hemR": 0.076,
+    "hemZ": 0.165,
+    "beltBandH": 0.044
+  },
+  "legs": {
+    "hipHalfM": 0.095,
+    "hipZ": 0.72,
+    "kneeZ": 0.43,
+    "ankleZ": 0.095,
+    "standingKneeX": 0.102,
+    "standingAnkleX": 0.106,
+    "toeOutDeg": 14,
+    "seatedKneeX": 0.145,
+    "seatedThighForwardM": 0.31,
+    "seatedShinForwardM": 0.03
+  },
+  "shoes": {
+    "soleH": 0.028,
+    "upperTopZ": 0.185,
+    "heelBackM": 0.082,
+    "toeFrontM": 0.215,
+    "halfWidthM": 0.068,
+    "ankleR": 0.058
+  },
+  "arm": {
+    "collarBoneFromX": 0.065,
+    "shoulder": [0.205, -0.012, 1.255],
+    "upperM": 0.255,
+    "forearmM": 0.245,
+    "cuffLengthM": 0.052,
+    "sleeveRadii": [0.044, 0.066, 0.076, 0.077, 0.072, 0.064, 0.052],
+    "cuffRadiusM": 0.052,
+    "stripeHalfAngleDeg": 23,
+    "stripeLiftM": 0.0016,
+    "standingElbow": [0.278, 0.008, 1.025],
+    "standingWrist": [0.305, -0.035, 0.795],
+    "seatedRestElbow": [0.295, -0.095, 0.855],
+    "seatedRestWrist": [0.235, -0.305, 0.775]
+  },
+  "hand": {
+    "palmLengthM": 0.092,
+    "palmWidthM": 0.098,
+    "palmThickM": 0.046,
+    "fingerScale": 1.0,
+    "fingers": {
+      "thumb":  {"base": [-0.040, -0.022, -0.012], "dir": [-0.56, -0.76, -0.30], "lens": [0.034, 0.030, 0.025], "r": [0.0185, 0.0168, 0.0145]},
+      "index":  {"base": [-0.034, -0.088,  0.003], "dir": [-0.10, -0.98, -0.14], "lens": [0.035, 0.025, 0.021], "r": [0.0158, 0.0142, 0.0124]},
+      "middle": {"base": [-0.008, -0.092,  0.005], "dir": [ 0.00, -0.99, -0.12], "lens": [0.039, 0.027, 0.022], "r": [0.0162, 0.0146, 0.0128]},
+      "ring":   {"base": [ 0.018, -0.089,  0.003], "dir": [ 0.07, -0.98, -0.14], "lens": [0.036, 0.025, 0.021], "r": [0.0154, 0.0138, 0.0120]},
+      "pinky":  {"base": [ 0.041, -0.081, -0.002], "dir": [ 0.14, -0.96, -0.18], "lens": [0.029, 0.021, 0.018], "r": [0.0138, 0.0124, 0.0108]}
+    }
+  },
+  "materials": {
+    "donnie_cloth_satin_black":  {"colour": [0.006, 0.006, 0.008], "roughness": 0.36, "metallic": 0.0, "sheen": 0.28},
+    "donnie_cloth_satin_cream":  {"colour": [0.835, 0.705, 0.495], "roughness": 0.34, "metallic": 0.0, "sheen": 0.52},
+    "donnie_cloth_rib_black":    {"colour": [0.008, 0.008, 0.010], "roughness": 0.92, "metallic": 0.0, "sheen": 0.20},
+    "donnie_cloth_tee":          {"colour": [0.835, 0.810, 0.765], "roughness": 0.88, "metallic": 0.0, "sheen": 0.18},
+    "donnie_cloth_denim":        {"colour": [0.115, 0.225, 0.405], "roughness": 0.90, "metallic": 0.0, "sheen": 0.20},
+    "donnie_thread_denim":       {"colour": [0.560, 0.385, 0.145], "roughness": 0.82, "metallic": 0.0, "sheen": 0.10},
+    "donnie_leather_sneaker":    {"colour": [0.805, 0.785, 0.745], "roughness": 0.58, "metallic": 0.0, "sheen": 0.08},
+    "donnie_metal_chain":        {"colour": [0.860, 0.575, 0.105], "roughness": 0.24, "metallic": 0.95, "sheen": 0.0},
+    "donnie_metal_zipper":       {"colour": [0.240, 0.190, 0.110], "roughness": 0.34, "metallic": 0.88, "sheen": 0.0},
+    "donnie_clay_skin":          {"colour": [0.680, 0.395, 0.275], "roughness": 0.78, "metallic": 0.0, "sheen": 0.20},
+    "donnie_clay_standin_head":  {"colour": [0.665, 0.385, 0.270], "roughness": 0.80, "metallic": 0.0, "sheen": 0.20}
+  },
+  "stills": {
+    "samples": 24,
+    "sizePx": [960, 1200],
+    "orthoM": 1.92,
+    "world": 0.20,
+    "key": {"at": [-1.4, -2.6, 2.5], "watts": 145, "sizeM": 1.4},
+    "fill": {"at": [1.8, -1.8, 1.4], "watts": 45, "sizeM": 1.8},
+    "rim": {"at": [0.5, 2.2, 2.2], "watts": 70, "sizeM": 1.2}
+  }
+}

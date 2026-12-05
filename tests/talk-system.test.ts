@@ -10,10 +10,12 @@ import { runNight } from "../src/game/night";
 import { gameSystem } from "../src/game/system";
 import { ASKED_WHY, isLineId, LINE_IDS, sayLine, silentSeconds, talkJoin, type TalkJoinOptions } from "../src/talk";
 import { createBench } from "../src/talk/bench";
-import { LINE, MOMENT, MOMENT_OF_ENTRY } from "../src/talk/data";
-import type { Said } from "../src/talk/facts";
+import { brokenRules } from "../src/talk/check";
+import { LINE, LINES, MOMENT, MOMENT_OF_ENTRY } from "../src/talk/data";
+import type { Happening, Said } from "../src/talk/facts";
 import { nightHook } from "../src/talk/hook";
 import { playPaperNight } from "../src/talk/paper-night";
+import { TUNING } from "../src/talk/tuning";
 
 // Some tests here step whole nights through the engine's real table, men, room, sound and ui. They wait on
 // nothing, but that is many ticks of work, so the file has its own limit in place of vitest's 5 seconds.
@@ -258,6 +260,75 @@ describe("what the sound gives: lineReady (kit/02-SUBJECT.md, Progressive loadin
       expect(text(liveTrue.world.game)).toBe(text(live.world.game));
     }
     expect(askedLive).toBeGreaterThan(0);
+  });
+});
+
+describe("a waiting moment that has gone stale (kit/11-TALK.md, section 4, rule 1; the lead's ruling B462)", () => {
+  // The longest spoken line of the script, asked for by its id: it is said whole and holds the floor, so a
+  // moment raised under it has to wait for its end. The player spilt earlier, so his picking the bottle up
+  // again raises E5.m01, a moment of level 3.
+  const FLOOR = LINES.filter((r) => r.kind === "line").reduce((best, r) => (silentSeconds(r.id) > silentSeconds(best.id) ? r : best)).id;
+  const STALE = sec(TUNING.staleSeconds);
+  // The line asked for is said at once, whatever was said before it (it is no line of the night), so the
+  // rules are read over everything but it.
+  const rulesBroken = (b: ReturnType<typeof createBench>) => brokenRules(b.said.filter((x) => !x.asked), b.happenings);
+  /** What the player does `before` seconds before the end of the line that has the floor, and the 40 seconds after. */
+  const under = (kind: Happening["kind"], before: number) => {
+    const b = createBench({ seed: 7 });
+    b.dealHand(1);
+    b.run(1);
+    b.settle();
+    b.tell("glass.over");
+    b.run(30);
+    b.settle();
+    for (let i = 0; i < 4000 && b.talk.saying().length; i++) b.run(0.05);
+    expect(b.talk.saying()).toEqual([]);
+    const asked = b.talk.sayLine(FLOOR, b.tick());
+    b.said.push(...asked.said);
+    const end = asked.said[0].endTick;
+    b.run((end - b.tick()) / hz - before);
+    const at = b.tick();
+    b.talk.takeNotes();
+    b.tell(kind);
+    b.run(40);
+    return { b, at, end, notes: b.talk.takeNotes() };
+  };
+
+  test("the floor is held longer than a moment may wait: the script has a line longer than TUNING.staleSeconds", () => {
+    expect(MOMENT.get("E5.m01")?.level).toBe(3);
+    expect(MOMENT.get("C8.m01")?.level).toBe(2);
+    expect(silentSeconds(FLOOR)).toBeGreaterThan(TUNING.staleSeconds + 1);
+  });
+
+  test("a level 3 moment that has waited less than TUNING.staleSeconds is said as the floor comes free", () => {
+    const { b, at, end } = under("bottle.pickup", TUNING.staleSeconds - 1);
+    const said = voices(b.said).filter((s) => s.moment === "E5.m01");
+    expect(said.map((s) => s.lineId)).toEqual(["E5.01", "E5.02"]);
+    expect(said[0].tick).toBe(end);
+    expect(said[0].tick - at).toBeLessThanOrEqual(STALE);
+    expect(rulesBroken(b)).toEqual([]);
+  });
+
+  test("a level 3 moment that has waited longer is dropped on the tick after TUNING.staleSeconds, with a note, and is not said late", () => {
+    const { b, at, end, notes } = under("bottle.pickup", TUNING.staleSeconds + 1);
+    expect(at + STALE).toBeLessThan(end);
+    expect(voices(b.said).filter((s) => s.moment === "E5.m01")).toEqual([]);
+    const mine = notes.filter((n) => n.moment === "E5.m01");
+    expect(mine.map((n) => n.note)).toEqual(["waited too long, went stale and was dropped (rule 1)"]);
+    expect(mine[0].tick).toBe(at + STALE + 1);
+    // Nothing of any level 3 or 4 moment raised under the line is said in the 40 seconds after it.
+    expect(voices(b.said).filter((s) => s.setOffTick === at)).toEqual([]);
+    expect(rulesBroken(b)).toEqual([]);
+    console.log(`MEASURED ${FLOOR} (${silentSeconds(FLOOR).toFixed(2)} s) ends at tick ${end}; the bottle is picked up at ${at}; E5.m01 is dropped at ${mine[0].tick}, ${((mine[0].tick - at) / hz).toFixed(2)} s after it was raised`);
+  });
+
+  test("a level 2 moment is never stale: after the same wait it is said whole as the floor comes free", () => {
+    const { b, at, end, notes } = under("lamp.out", TUNING.staleSeconds + 1);
+    const said = voices(b.said).filter((s) => s.moment === "C8.m01");
+    expect(said.map((s) => s.lineId)).toEqual(["C8.01", "C8.02", "C8.03"]);
+    expect(said[0].tick).toBe(end);
+    expect(said[0].tick - at).toBeGreaterThan(STALE);
+    expect(notes.filter((n) => n.note.includes("stale"))).toEqual([]);
   });
 });
 

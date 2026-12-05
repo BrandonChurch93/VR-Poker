@@ -26,8 +26,14 @@ export const STATE = {
   again: "timed again",
   untimed: "not timed: the tool could not place the words",
   unchecked: "not checked: no alignment of this file is kept and the tool is not on this machine",
+  // The lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT: a line of more than three words that the forced aligner
+  // could not place has its words placed by a second way that costs no credits, and the row says so.
+  second: "placed by a second way: the word times of a hearing",
 };
-export const BY = { service: "the service's letter times as they came", tool: "the forced aligner", none: "nothing to time" };
+export const BY = { service: "the service's letter times as they came", tool: "the forced aligner", none: "nothing to time", heard: "the word times of a speech-to-text hearing of the file" };
+
+/** The second way of the lead's ruling B544 (5): for lines of more words than this, when the forced aligner cannot place them. */
+export const SECOND_WAY = { moreWordsThan: 3, rule: "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT" };
 
 const isLetter = (c) => /[\p{L}\p{N}]/u.test(c);
 const r3 = (x) => Math.round(x * 1000) / 1000;
@@ -225,6 +231,43 @@ export const charactersFromAligned = (asCame, toolWords) => {
 };
 
 /**
+ * The words a hearing heard on a file, as the tool's words are written (`n`: the word's number among the runs
+ * between spaces; its letters spread evenly from the word's start to its end, for a hearing times words, not
+ * letters). Null when the hearing's words are not the row's words, one for one and in order (`sameWord` says
+ * whether two words are the same word). Pure.
+ */
+export const heardAsToolWords = (asCame, heardWords, sameWord = (a, b) => a.toLowerCase() === b.toLowerCase()) => {
+  const runs = [];
+  let cur = null;
+  let n = -1;
+  for (const ch of asCame) {
+    if (/\s/.test(ch.c)) {
+      cur = null;
+      continue;
+    }
+    if (!cur) {
+      n++;
+      cur = { n, chars: [] };
+      runs.push(cur);
+    }
+    cur.chars.push(ch.c);
+  }
+  const lettered = runs.filter((r) => r.chars.some(isLetter));
+  const heard = (heardWords ?? []).filter((w) => [...String(w.w)].some(isLetter));
+  if (!lettered.length || lettered.length !== heard.length) return null;
+  const out = [];
+  for (let i = 0; i < lettered.length; i++) {
+    const r = lettered[i];
+    const h = heard[i];
+    if (!sameWord(r.chars.join(""), String(h.w)) || !(h.end > h.start)) return null;
+    const letters = r.chars.map((c, at) => ({ c, at })).filter((x) => isLetter(x.c));
+    const each = (h.end - h.start) / letters.length;
+    out.push({ n: r.n, w: r.chars.join(""), start: h.start, end: h.end, letters: letters.map((l, k) => ({ c: l.c, at: l.at, start: h.start + k * each, end: h.start + (k + 1) * each })) });
+  }
+  return out;
+};
+
+/**
  * The manager's call M33. A word that starts inside the file's sound and ends after its last sounding slice has
  * its end moved to that edge: the letters of the word that lie later are brought back to it, and so is what
  * follows the word. A word that starts after the sound is left as it came (there is no edge to put it on).
@@ -246,9 +289,11 @@ export const endAtSound = (characters, sound) => {
  *   row:     { kind, characters }: the timing as it came (the service's letters, moved to the cut's start)
  *   aligned: the tool's answer for this file ({ words, fault }), or null when none is kept and the tool is not there
  *   sound:   where the file sounds ({ from, to, runs })
+ *   second:  null, or { hearings: [{ model, words }], sameWord }: what the hearings heard on this same file. Read
+ *            only where the tool's answer cannot be used and the row has more than SECOND_WAY.moreWordsThan words.
  * Returns { passed, state, by, why, characters, wordTimes, came, moved, toolFault }.
  */
-export const timeRow = (row, aligned, sound, n = TIMING) => {
+export const timeRow = (row, aligned, sound, n = TIMING, second = null) => {
   const came = row.characters ?? [];
   const cameWords = row.kind === "line" ? wordsOfTiming(came) : [];
   const words3 = (ws) => ws.map((w) => ({ w: w.w, start: r3(w.start), end: r3(w.end) }));
@@ -262,6 +307,20 @@ export const timeRow = (row, aligned, sound, n = TIMING) => {
   const fault = toolFault(tool, cameWords.length, sound, n);
   if (fault) {
     const out = outsideSound(cameWords, sound, n);
+    // The lead's ruling B544 (5): the words placed by a hearing's word times, proven on the file's sound as the
+    // tool's are (every word inside the sound, none said across a silence). The first hearing that holds is used.
+    if (second && cameWords.length > SECOND_WAY.moreWordsThan) {
+      for (const h of second.hearings ?? []) {
+        const as = heardAsToolWords(came, h.words, second.sameWord);
+        if (!as) continue;
+        const fitted = fitToSound(as, sound, n);
+        if (toolFault({ words: fitted.words }, cameWords.length, sound, n)) continue;
+        const characters = charactersFromAligned(came, fitted.words);
+        const wordTimes = wordsOfTiming(characters);
+        const against = compareWords(cameWords, fitted.words, sound, n);
+        return { passed: true, state: STATE.second, by: `${BY.heard} (${h.model})`, why: `${fault}; its ${cameWords.length} words were placed by the word times of ${h.model}, at no cost (${SECOND_WAY.rule})`, characters, wordTimes: words3(wordTimes), came: { ...against, inside: out.length === 0, outside: out.map((w) => w.w) }, moved: { start: against.worstStart, end: against.worstEnd }, trimmed: fitted.trimmed, toolFault: fault, secondWay: { model: h.model, rule: SECOND_WAY.rule, tried: (second.hearings ?? []).map((x) => x.model) } };
+      }
+    }
     // The manager's call M33: the row ships the service's times, not passed, but no word of it may end after the
     // file has stopped sounding. Such an end is moved to the edge of the sounding stretch; nothing else moves.
     const held = endAtSound(came, sound);

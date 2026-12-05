@@ -1,0 +1,24 @@
+{
+ "what": "beside_<view>.png and beside_zoom_<view>.png: the same frame from two builds of the rough tier's one-mesh hand, the frame's own pixels, nothing written on them",
+ "left": {
+  "dir": "count_r0.04",
+  "clayRatio": 0.04,
+  "commit": [
+   "a1e937b86d30b7fb771b882d979fd4fdb6071faf"
+  ]
+ },
+ "right": {
+  "dir": "count_r0.06",
+  "clayRatio": 0.06,
+  "commit": [
+   "a1e937b86d30b7fb771b882d979fd4fdb6071faf"
+  ]
+ },
+ "outlineAgainst": {
+  "dir": "count_film",
+  "commit": [
+   "3d639befd08368e54d3ccccd5fe5fb9dc2ee4b62"
+  ],
+  "what": "the film tier's files drawn on the rough tier"
+ }
+}

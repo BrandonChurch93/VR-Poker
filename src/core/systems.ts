@@ -10,7 +10,7 @@ import { soundPlaces } from "../scenes/sal/puppet/rest";
 import { system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
 import { setPlaces, sound as pageSound, system as sound } from "../sound";
-import * as soundBook from "../sound/book";
+import { soundingSpanOf } from "../sound/book";
 import { shopSystem, type ShopSystem } from "../shop";
 import { system as ui } from "../ui/system";
 import { madeUpPlayerByName } from "./standins/moves";
@@ -27,15 +27,6 @@ export interface SystemSet {
   /** The names of the systems that are stand-ins today. */
   standIns: string[];
 }
-
-/**
- * How long a shipped sound sounds: the sound's `soundingSpanOf` (src/sound/book.ts; agreed with the sound
- * engine's owner Dec 2, 2026, 3:41 PM MT; on agent/sound-limiter at b06bdb84). The talk reads the siren's
- * span from it (kit/addenda/014, section 3.5). Read by name off the module, because the function reaches
- * main in a join of its own: until then it is not there, the talk is given nothing, and no siren starts.
- * Once it is on main this becomes the plain import `import { soundingSpanOf } from "../sound/book"`.
- */
-const soundingSpanOf = (soundBook as unknown as { soundingSpanOf?: NonNullable<TalkJoinOptions["soundingSpan"]> }).soundingSpanOf;
 
 /** Makes the systems of one night. A new set for each night: a system may keep things of its own between ticks. */
 export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: boolean; picks?: TalkPicks; config?: ShowcaseConfig; soundingSpan?: TalkJoinOptions["soundingSpan"] } = {}): SystemSet => {

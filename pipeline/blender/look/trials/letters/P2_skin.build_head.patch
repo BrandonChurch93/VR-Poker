@@ -1,0 +1,25 @@
+diff --git a/pipeline/blender/look/build_head.py b/pipeline/blender/look/build_head.py
+index 00e70067..ca208c54 100644
+--- a/pipeline/blender/look/build_head.py
++++ b/pipeline/blender/look/build_head.py
+@@ -493,6 +493,20 @@ def make(levels):
+     W = W + N * lift[:, None]
+     colour = np.array([CLAY.get(p, CLAY["skin"]) for p in part])
+     colour = colour * shade[:, None]
++    if MAN == "Sal":
++        # Call 202 P2 (richer ruddy strength: ~1.7x forehead chroma, ~11-12 deg redder in even ungraded light)
++        wx, wy, wz = np.abs(W[:, 0]), W[:, 1], W[:, 2]
++        def _lobe(cx, cy, cz, rx, ry, rz, w=1.0):
++            return w * np.exp(-(((wx - cx) / rx) ** 2 + ((wy - cy) / ry) ** 2 + ((wz - cz) / rz) ** 2))
++        ruddy = 1.0 - (
++            (1.0 - _lobe(0.000, -0.060, -0.042, 0.026, 0.032, 0.020, 0.98))
++            * (1.0 - _lobe(0.000, -0.044, -0.016, 0.014, 0.022, 0.022, 0.5))
++            * (1.0 - _lobe(0.054, -0.026, -0.038, 0.030, 0.038, 0.026, 0.98))
++            * (1.0 - _lobe(0.068, -0.010, -0.056, 0.024, 0.032, 0.024, 0.5))
++            * (1.0 - _lobe(0.095,  0.055, -0.022, 0.025, 0.055, 0.038, 0.72))
++        )
++        ruddy = ruddy * (1.0 - SC.smooth(0.018, 0.042, wz)) * SC.smooth(-0.095, -0.072, wz) * skin
++        colour = colour * (1.0 - ruddy[:, None]) + np.array((0.52, 0.105, 0.085))[None] * ruddy[:, None]
+     for m, rgb in tints:
+         colour = colour * (1 - m[:, None]) + rgb[None] * m[:, None]
+     colour = colour * (1 - hair[:, None]) + np.array(CLAY["hair"]) * hair[:, None]

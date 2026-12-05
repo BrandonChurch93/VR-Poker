@@ -1,0 +1,33 @@
+=== SIGNED-VOLUME OUTWARD WINDING CHECK (public/models/hands/*.glb) ===
+
+File: public/models/hands/left-hand.film.glb (7 meshes, negative_signed_volume=0)
+  left_cuff_button_mesh            tris=    612 signed_vol=+4.251696e-07 m^3  [OUTWARD (+)]
+  left_denim_cuff_mesh             tris=   5654 signed_vol=+1.488039e-03 m^3  [OUTWARD (+)]
+  left_hand_clay_mesh              tris= 137420 signed_vol=+3.776869e-04 m^3  [OUTWARD (+)]
+  left_hand_nails_mesh             tris=   1960 signed_vol=+5.514637e-07 m^3  [OUTWARD (+)]
+  left_watch_case_mesh             tris=    492 signed_vol=+6.753527e-06 m^3  [OUTWARD (+)]
+  left_watch_dial_mesh             tris=     32 signed_vol=+4.380063e-06 m^3  [OUTWARD (+)]
+  left_watch_strap_mesh            tris=    288 signed_vol=+9.353560e-06 m^3  [OUTWARD (+)]
+
+File: public/models/hands/left-hand.rough.glb (7 meshes, negative_signed_volume=0)
+  left_cuff_button_mesh            tris=    332 signed_vol=+4.115794e-07 m^3  [OUTWARD (+)]
+  left_denim_cuff_mesh             tris=   1594 signed_vol=+1.476364e-03 m^3  [OUTWARD (+)]
+  left_hand_clay_mesh              tris=  46440 signed_vol=+3.777531e-04 m^3  [OUTWARD (+)]
+  left_hand_nails_mesh             tris=    820 signed_vol=+5.416612e-07 m^3  [OUTWARD (+)]
+  left_watch_case_mesh             tris=    324 signed_vol=+6.673840e-06 m^3  [OUTWARD (+)]
+  left_watch_dial_mesh             tris=     18 signed_vol=+4.319355e-06 m^3  [OUTWARD (+)]
+  left_watch_strap_mesh            tris=    160 signed_vol=+9.247334e-06 m^3  [OUTWARD (+)]
+
+File: public/models/hands/right-hand.film.glb (4 meshes, negative_signed_volume=0)
+  right_cuff_button_mesh           tris=    612 signed_vol=+4.251696e-07 m^3  [OUTWARD (+)]
+  right_denim_cuff_mesh            tris=   5654 signed_vol=+1.484473e-03 m^3  [OUTWARD (+)]
+  right_hand_clay_mesh             tris= 137038 signed_vol=+3.772916e-04 m^3  [OUTWARD (+)]
+  right_hand_nails_mesh            tris=   1960 signed_vol=+5.514637e-07 m^3  [OUTWARD (+)]
+
+File: public/models/hands/right-hand.rough.glb (4 meshes, negative_signed_volume=0)
+  right_cuff_button_mesh           tris=    332 signed_vol=+4.115794e-07 m^3  [OUTWARD (+)]
+  right_denim_cuff_mesh            tris=   1594 signed_vol=+1.472972e-03 m^3  [OUTWARD (+)]
+  right_hand_clay_mesh             tris=  46492 signed_vol=+3.773888e-04 m^3  [OUTWARD (+)]
+  right_hand_nails_mesh            tris=    820 signed_vol=+5.416612e-07 m^3  [OUTWARD (+)]
+
+SUMMARY: 22 meshes checked across 4 GLBs; negative signed-volume count = 0 (PASS=True)

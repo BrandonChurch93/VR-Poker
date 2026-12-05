@@ -33,6 +33,8 @@ export interface PlacerInput {
   speaker: Box;
   /** Every face that must stay clear: the three men's (the speaker's among them). */
   faces: Box[];
+  /** Additional room boxes captions must not cover (men's hands, held fans, serve landings). */
+  obstacles?: Box[];
   /** The player's cards, or null when he has none. */
   cards: Box | null;
   /** Captions already hanging (boxOfPlacement), when two men speak at once: this one keeps off them too. */
@@ -123,13 +125,45 @@ const rectOfPoints = (view: SeatView, points: Vec3[]): Rect | null => {
   }
   return any ? r : null;
 };
-const corners = (b: Box): Vec3[] => {
-  const out: Vec3[] = [];
-  for (const x of [b.min[0], b.max[0]]) for (const y of [b.min[1], b.max[1]]) for (const z of [b.min[2], b.max[2]]) out.push([x, y, z]);
-  return out;
+/** The rectangle a box of the room covers on the view; null when it is behind the eyes (allocation-free). */
+export const rectOfBox = (view: SeatView, box: Box): Rect | null => {
+  const [qx, qy, qz, qw] = [-view.q[0], -view.q[1], -view.q[2], view.q[3]];
+  const [ex, ey, ez] = view.eye;
+  // Rotation matrix rows for back(view.q)
+  const xx = qx * qx, yy = qy * qy, zz = qz * qz;
+  const xy = qx * qy, xz = qx * qz, yz = qy * qz;
+  const wx = qw * qx, wy = qw * qy, wz = qw * qz;
+  const r00 = 1 - 2 * (yy + zz), r01 = 2 * (xy - wz), r02 = 2 * (xz + wy);
+  const r10 = 2 * (xy + wz), r11 = 1 - 2 * (xx + zz), r12 = 2 * (yz - wx);
+  const r20 = 2 * (xz - wy), r21 = 2 * (yz + wx), r22 = 1 - 2 * (xx + yy);
+
+  let any = false;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const xs0 = box.min[0] - ex, xs1 = box.max[0] - ex;
+  const ys0 = box.min[1] - ey, ys1 = box.max[1] - ey;
+  const zs0 = box.min[2] - ez, zs1 = box.max[2] - ez;
+  for (let ix = 0; ix < 2; ix++) {
+    const dx = ix === 0 ? xs0 : xs1;
+    for (let iy = 0; iy < 2; iy++) {
+      const dy = iy === 0 ? ys0 : ys1;
+      for (let iz = 0; iz < 2; iz++) {
+        const dz = iz === 0 ? zs0 : zs1;
+        const sx = r00 * dx + r01 * dy + r02 * dz;
+        const sy = r10 * dx + r11 * dy + r12 * dz;
+        const sz = -(r20 * dx + r21 * dy + r22 * dz);
+        if (sz > NEAR) any = true;
+        const z = sz > NEAR ? sz : NEAR;
+        const px = sx / z;
+        const py = sy / z;
+        if (px < x0) x0 = px;
+        if (px > x1) x1 = px;
+        if (py < y0) y0 = py;
+        if (py > y1) y1 = py;
+      }
+    }
+  }
+  return any ? { x0, y0, x1, y1 } : null;
 };
-/** The rectangle a box of the room covers on the view; null when it is behind the eyes. */
-export const rectOfBox = (view: SeatView, box: Box): Rect | null => rectOfPoints(view, corners(box));
 /** The edges of the view. */
 export const viewRect = (view: SeatView): Rect => {
   const tx = Math.tan(rad(view.fovXDegrees) / 2);
@@ -139,19 +173,127 @@ export const viewRect = (view: SeatView): Rect => {
 export const overlaps = (a: Rect, b: Rect, margin = 0): boolean => a.x0 < b.x1 + margin && a.x1 > b.x0 - margin && a.y0 < b.y1 + margin && a.y1 > b.y0 - margin;
 export const inside = (a: Rect, outer: Rect, margin = 0): boolean => a.x0 >= outer.x0 + margin && a.x1 <= outer.x1 - margin && a.y0 >= outer.y0 + margin && a.y1 <= outer.y1 - margin;
 
+/** Precomputed rotation basis of `view.q` (world->view rows r00..r22, i.e. transpose of view->world) for zero-allocation grid projection. */
+interface ViewBasis {
+  r00: number; r01: number; r02: number;
+  r10: number; r11: number; r12: number;
+  r20: number; r21: number; r22: number;
+}
+const makeViewBasis = (view: SeatView): ViewBasis => {
+  const qx = -view.q[0], qy = -view.q[1], qz = -view.q[2], qw = view.q[3];
+  const xx = qx * qx, yy = qy * qy, zz = qz * qz;
+  const xy = qx * qy, xz = qx * qz, yz = qy * qz;
+  const wx = qw * qx, wy = qw * qy, wz = qw * qz;
+  return {
+    r00: 1 - 2 * (yy + zz), r01: 2 * (xy - wz), r02: 2 * (xz + wy),
+    r10: 2 * (xy + wz), r11: 1 - 2 * (xx + zz), r12: 2 * (yz - wx),
+    r20: 2 * (xz - wy), r21: 2 * (yz + wx), r22: 1 - 2 * (xx + yy),
+  };
+};
+
+/** Zero-allocation 2D view rectangle of a card hung at (x, y) written into `out` (mathematically identical to `hang(...).rect`). */
+const hangRectInto = (b: ViewBasis, x: number, y: number, distanceM: number, halfW: number, halfH: number, out: Rect): Rect => {
+  // view->world is R^T where b is R (world->view): turn([x, y, -1], view.q) = R^T * [x, y, -1]
+  const vx = b.r00 * x + b.r10 * y - b.r20;
+  const vy = b.r01 * x + b.r11 * y - b.r21;
+  const vz = b.r02 * x + b.r12 * y - b.r22;
+  const invL = 1 / (Math.hypot(vx, vy, vz) || 1);
+  const ax = vx * invL, ay = vy * invL, az = vz * invL;
+  // facing = -ahead; rawRight = cross([0,1,0], facing) = [-az, 0, ax]
+  const rl = Math.hypot(az, ax);
+  let rx: number, ry: number, rz: number;
+  if (rl > 1e-6) {
+    rx = -az / rl; ry = 0; rz = ax / rl;
+  } else {
+    // fallback: unit(turn([1, 0, 0], view.q)) = first row of R^T = [r00, r01, r02]
+    const fl = Math.hypot(b.r00, b.r01, b.r02) || 1;
+    rx = b.r00 / fl; ry = b.r01 / fl; rz = b.r02 / fl;
+  }
+  // up = cross(facing, right) = cross([-ax, -ay, -az], [rx, ry, rz])
+  const ux = -ay * rz + az * ry;
+  const uy = -az * rx + ax * rz;
+  const uz = -ax * ry + ay * rx;
+  // Project center p-eye = ahead*distanceM into view space: R * (R^T * [x, y, -1] * invL * distanceM) = [x, y, -1] * (distanceM * invL)
+  const s = distanceM * invL;
+  const px = x * s, py = y * s, pz = -s;
+  // Project hw = right * halfW and hh = up * halfH into view space via R
+  const hwx = (b.r00 * rx + b.r01 * ry + b.r02 * rz) * halfW;
+  const hwy = (b.r10 * rx + b.r11 * ry + b.r12 * rz) * halfW;
+  const hwz = (b.r20 * rx + b.r21 * ry + b.r22 * rz) * halfW;
+  const hhx = (b.r00 * ux + b.r01 * uy + b.r02 * uz) * halfH;
+  const hhy = (b.r10 * ux + b.r11 * uy + b.r12 * uz) * halfH;
+  const hhz = (b.r20 * ux + b.r21 * uy + b.r22 * uz) * halfH;
+
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let i = 0; i < 4; i++) {
+    const sw = (i & 1) === 0 ? 1 : -1;
+    const sh = (i & 2) === 0 ? 1 : -1;
+    const cx = px + sw * hwx + sh * hhx;
+    const cy = py + sw * hwy + sh * hhy;
+    const cz = -(pz + sw * hwz + sh * hhz);
+    const z = cz > NEAR ? cz : NEAR;
+    const qx = cx / z;
+    const qy = cy / z;
+    if (qx < x0) x0 = qx;
+    if (qx > x1) x1 = qx;
+    if (qy < y0) y0 = qy;
+    if (qy > y1) y1 = qy;
+  }
+  out.x0 = x0; out.y0 = y0; out.x1 = x1; out.y1 = y1;
+  return out;
+};
+
 /** The card hung at a point of the view (x and y as tangents), a given distance from the eyes. */
 const hang = (view: SeatView, x: number, y: number, distanceM: number, widthM: number, heightM: number) => {
   const ahead = unit(turn([x, y, -1], view.q));
   const p = add(view.eye, mul(ahead, distanceM));
-  // The card faces the eyes and stands upright in the room, whatever the tilt of the head.
+  // Level with the room (B351): sideways axis is horizontal (right.y === 0), up is the room's up, and the plate faces the eye.
   const facing = mul(ahead, -1);
-  let right = cross([0, 1, 0], facing);
-  right = len(right) > 1e-6 ? unit(right) : unit(turn([1, 0, 0], view.q));
+  const rawRight = cross([0, 1, 0], facing);
+  const right = len(rawRight) > 1e-6 ? unit(rawRight) : unit(turn([1, 0, 0], view.q));
   const up = cross(facing, right);
   const hw = mul(right, widthM / 2);
   const hh = mul(up, heightM / 2);
   const rect = rectOfPoints(view, [add(add(p, hw), hh), add(sub(p, hw), hh), sub(add(p, hw), hh), sub(sub(p, hw), hh)]) as Rect;
   return { p, q: quatOfAxes(right, up, facing), rect };
+};
+
+interface ProjectedInput {
+  faces: Rect[];
+  obstacles: Rect[];
+  taken: Rect[];
+  speaker: Rect | null;
+  cards: Rect | null;
+}
+
+const projectInput = (input: PlacerInput): ProjectedInput => {
+  const { view } = input;
+  const faces: Rect[] = [];
+  for (const f of input.faces) {
+    const r = rectOfBox(view, f);
+    if (r) faces.push(r);
+  }
+  const obstacles: Rect[] = [];
+  if (input.obstacles) {
+    for (const o of input.obstacles) {
+      const r = rectOfBox(view, o);
+      if (r) obstacles.push(r);
+    }
+  }
+  const taken: Rect[] = [];
+  if (input.taken) {
+    for (const t of input.taken) {
+      const r = rectOfBox(view, t);
+      if (r) taken.push(r);
+    }
+  }
+  return {
+    faces,
+    obstacles,
+    taken,
+    speaker: rectOfBox(view, input.speaker),
+    cards: input.cards ? rectOfBox(view, input.cards) : null,
+  };
 };
 
 /** Is a caption already hanging at `placed` still good for this view: inside it, off the faces and the cards? */
@@ -170,12 +312,18 @@ export const boxOfPlacement = (placed: Pick<Placement, "p" | "q" | "widthM" | "h
   return { min: of(Math.min), max: of(Math.max) };
 };
 
-export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): boolean => {
-  const { view } = input;
+/** The rectangle a hanging caption covers on the view; null when behind the eyes. */
+export const rectOfPlacement = (view: SeatView, placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): Rect | null => {
   const pts = cornersOfPlacement(placed);
-  if (pts.some((p) => seen(view, p)[2] <= NEAR)) return false;
-  const rect = rectOfPoints(view, pts);
-  return rect !== null && clearOf(input, rect);
+  if (pts.some((p) => seen(view, p)[2] <= NEAR)) return null;
+  return rectOfPoints(view, pts);
+};
+
+export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): boolean => {
+  const rect = rectOfPlacement(input.view, placed);
+  if (rect === null) return false;
+  const edge = viewRect(input.view);
+  return clearOfProjected(edge, projectInput(input), rect, 0);
 };
 
 /** Is a caption hanging at `placed` wholly inside this view, whatever it lies over? */
@@ -188,30 +336,26 @@ export const stillInView = (view: SeatView, placed: Pick<Placement, "p" | "q" | 
 
 /**
  * `room` is more free space kept around the faces, in degrees: asked for when a caption is first hung, so a head that sways does not at once push it away.
- * `held` is more free space kept to the edge of view, in degrees, asked for when a caption is hung (config
- * captions.heldDegrees): a hung caption keeps its place (stillGood asks for the plain margin only) until the
- * eyes have turned that far past it, so a turning head does not hang it again on every tick.
+ * `edge` is the view rectangle (already inset by `held` degrees when placing a new caption).
  */
-const clearOf = (input: PlacerInput, rect: Rect, room = 0, held = 0): boolean => {
+const clearOfProjected = (edge: Rect, proj: ProjectedInput, rect: Rect, room = 0): boolean => {
   const margin = Math.tan(rad(ui.caption.marginDegrees));
-  const off = Math.tan(rad(ui.caption.marginDegrees + room));
-  // The held room is taken off the view's own half angles, so it is true degrees of turning at the edge
-  // (a tangent's worth of 6 degrees at the side edge of a view 102 degrees wide is under 3 degrees of turn).
-  const edge: Rect = held > 0 ? viewRect({ ...input.view, fovXDegrees: Math.max(1, input.view.fovXDegrees - 2 * held), fovYDegrees: Math.max(1, input.view.fovYDegrees - 2 * held) }) : viewRect(input.view);
   if (!inside(rect, edge, margin)) return false;
-  for (const face of input.faces) {
-    const r = rectOfBox(input.view, face);
-    if (r && overlaps(rect, r, off)) return false;
+  const off = Math.tan(rad(ui.caption.marginDegrees + room));
+  for (let i = 0; i < proj.faces.length; i++) {
+    if (overlaps(rect, proj.faces[i], off)) return false;
   }
-  for (const other of input.taken ?? []) {
-    const r = rectOfBox(input.view, other);
-    if (r && overlaps(rect, r, margin)) return false;
+  for (let i = 0; i < proj.obstacles.length; i++) {
+    if (overlaps(rect, proj.obstacles[i], off)) return false;
   }
-  const sp = rectOfBox(input.view, input.speaker);
-  if (sp && overlaps(rect, sp, off)) return false;
-  if (input.cards) {
-    const r = rectOfBox(input.view, input.cards);
-    if (r && overlaps(rect, r, margin)) return false;
+  for (let i = 0; i < proj.taken.length; i++) {
+    if (overlaps(rect, proj.taken[i], margin)) return false;
+  }
+  if (proj.speaker && overlaps(rect, proj.speaker, off)) return false;
+  if (proj.cards) {
+    // The join (f75ff834): one degree more room off the player's cards when the heads' room is asked for.
+    const cardOff = Math.tan(rad(ui.caption.marginDegrees + (room >= ui.caption.headRoomDegrees ? 1 : 0)));
+    if (overlaps(rect, proj.cards, cardOff)) return false;
   }
   return true;
 };
@@ -244,6 +388,14 @@ export const capMetresFor = (widthCaps: number, heightCaps: number, distanceM: n
 /** The height in degrees, as the eyes see it, of a capital in the middle of a card whose capitals are capM high. */
 export const capDegreesAtMiddle = (distanceM: number, capM: number): number => (2 * Math.atan(capM / 2 / distanceM) * 180) / Math.PI;
 
+let placeCaptionCallCount = 0;
+/** Number of times `placeCaption` has run since the last reset (diagnostic counter for B447). */
+export const placeCaptionCalls = (): number => placeCaptionCallCount;
+/** Resets the `placeCaption` call counter (diagnostic helper for B447). */
+export const resetPlaceCaptionCalls = (): void => {
+  placeCaptionCallCount = 0;
+};
+
 /**
  * Where the caption goes. The first choice is just under the speaker's face; from there the nearest
  * free place is taken, a place lower down before one higher up. A caption is always given a place: when
@@ -252,6 +404,7 @@ export const capDegreesAtMiddle = (distanceM: number, capM: number): number => (
  * the view as can be. A line that is spoken is never left unshown.
  */
 export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Placement => {
+  placeCaptionCallCount++;
   const { view } = input;
   const t = ui.caption;
   const bounds = viewRect(view);
@@ -263,8 +416,9 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   const heightM = input.heightCaps * capM;
   const halfH = heightM / 2 / distanceM;
 
-  // The first choice.
-  const head = rectOfBox(view, input.speaker);
+  // Project all obstacles to 2D view rectangles ONCE before the placement grid search.
+  const proj = projectInput(input);
+  const head = proj.speaker;
   const s = seen(view, mid);
   const inView = head !== null && s[2] > NEAR && overlaps(head, bounds);
   let wantX: number;
@@ -284,11 +438,24 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   // First with room for the heads to move and for the eyes to turn (the held place), then, if the view has
   // no such place, with less: without the heads' room, then without the eyes', then right up to the plain margin.
   const heldDegrees = c.captions.heldDegrees;
-  for (const [room, held] of [
-    [t.headRoomDegrees, heldDegrees],
-    [0, heldDegrees],
-    [t.headRoomDegrees, 0],
-    [0, 0],
+  const heldBounds =
+    heldDegrees > 0
+      ? viewRect({
+          ...view,
+          fovXDegrees: Math.max(1, view.fovXDegrees - 2 * heldDegrees),
+          fovYDegrees: Math.max(1, view.fovYDegrees - 2 * heldDegrees),
+        })
+      : bounds;
+  const basis = makeViewBasis(view);
+  const halfWM = widthM / 2;
+  const halfHM = heightM / 2;
+  const tmpRect: Rect = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  for (const [room, edge] of [
+    [t.headRoomDegrees, heldBounds] as const,
+    [t.headRoomDegrees / 2, heldBounds] as const,
+    [0, heldBounds] as const,
+    [t.headRoomDegrees, bounds] as const,
+    [0, bounds] as const,
   ]) {
     const tryAt = (x: number, y: number) => {
       const dx = Math.abs(x - wantX);
@@ -296,7 +463,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       // Lower is better than higher; sideways costs a little more than down.
       const cost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
       if (best && cost >= best.cost) return;
-      if (clearOf(input, hang(view, x, y, distanceM, widthM, heightM).rect, room, held)) best = { cost, x, y };
+      if (clearOfProjected(edge, proj, hangRectInto(basis, x, y, distanceM, halfWM, halfHM, tmpRect), room)) best = { cost, x, y };
     };
     tryAt(wantX, wantY - Math.tan(rad(room)));
     if (!best) {
@@ -311,20 +478,30 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   if (!best) {
     // No free place: the one that covers least. Every place of the same grid is weighed by what the card
     // would lie over, as a share of the card's own area on the view.
-    const rects = {
-      faces: [...input.faces, input.speaker].map((f) => rectOfBox(view, f)).filter((r): r is Rect => r !== null),
-      cards: input.cards ? [rectOfBox(view, input.cards)].filter((r): r is Rect => r !== null) : [],
-      taken: (input.taken ?? []).map((o) => rectOfBox(view, o)).filter((r): r is Rect => r !== null),
-    };
+    const allFaces = proj.speaker ? [...proj.faces, proj.speaker] : proj.faces;
+    const cardsList = proj.cards ? [proj.cards] : [];
     const shared = (a: Rect, b: Rect) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
     const weigh = (x: number, y: number) => {
-      const r = hang(view, x, y, distanceM, widthM, heightM).rect;
+      const r = hangRectInto(basis, x, y, distanceM, halfWM, halfHM, tmpRect);
       const area = Math.max(1e-12, (r.x1 - r.x0) * (r.y1 - r.y0));
-      const over = (list: Rect[]) => Math.max(0, ...list.map((o) => shared(r, o))) / area;
+      const over = (list: Rect[]) => {
+        let m = 0;
+        for (let i = 0; i < list.length; i++) {
+          const sArea = shared(r, list[i]);
+          if (sArea > m) m = sArea;
+        }
+        return m / area;
+      };
       const outside = 1 - shared(r, bounds) / area;
       const dx = Math.abs(x - wantX);
       const dy = y - wantY;
-      const cost = outside * t.forced.outside + over(rects.faces) * t.forced.face + over(rects.cards) * t.forced.cards + over(rects.taken) * t.forced.taken + (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy)) * t.forced.far;
+      const cost =
+        outside * t.forced.outside +
+        over(allFaces) * t.forced.face +
+        over(proj.obstacles) * 25 +
+        over(cardsList) * t.forced.cards +
+        over(proj.taken) * t.forced.taken +
+        (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy)) * t.forced.far;
       if (!best || cost < best.cost) best = { cost, x, y };
     };
     // The card's middle is kept far enough inside the view for the whole card to be in it, where the view is big enough.
@@ -377,10 +554,10 @@ export const eyesView = (head: { p: Vec3; q: Quat }, c: ShowcaseConfig = config)
   return seatView(head.p, quatOfAxes(right, cross(facing, right), facing), c);
 };
 
-/** The turn of a card at p that faces the eyes and stands upright in the room. */
-export const turnedTo = (eye: Vec3, p: Vec3): Quat => {
+/** The turn of a card at p that faces the eyes and stands level with upHint (camera up or room up). */
+export const turnedTo = (eye: Vec3, p: Vec3, upHint: Vec3 = [0, 1, 0]): Quat => {
   const facing = unit(sub(eye, p));
-  let right = cross([0, 1, 0], facing);
+  let right = cross(upHint, facing);
   right = len(right) > 1e-6 ? unit(right) : [1, 0, 0];
   return quatOfAxes(right, cross(facing, right), facing);
 };

@@ -1,0 +1,125 @@
+{
+ "id": "C6.21",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "peanut",
+ "take": "peanut.note.laugh3",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[bursts out laughing, loud, fast and breathless, cannot stop] Hahahahaha!",
+ "scene": {
+  "file": "audio/voice/source/peanut.note.laugh3.wav",
+  "start": 4.54,
+  "end": 6.62
+ },
+ "seconds": 2.08,
+ "words": null,
+ "characters": [],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. This cut is a laugh with no word in it: it has no spoken character.",
+ "laughWrittenOut": {
+  "letters": "Hahahahaha!",
+  "note": "The laugh was sent written out in letters. It is the row's sound, not a word of the row: no letter of it is timed here and none is a caption part."
+ },
+ "laughEndsInside": {
+  "cutEnds": 2.08,
+  "how": "in the measured silence of 0.20 s (1.98 to 2.18 s of the work cut) inside the laugh, at its middle, where the level is -47.6 dB against the cut's loudest sample; the 1.82 s of the take's laughing that follow that silence are left out, because the whole cut (4.130 s) is longer than the 4 s of mark 3",
+  "secondsLeftOut": 1.82,
+  "note": "The take's laughing goes on after this file ends. The file ends in a measured silence inside the laugh. Times are seconds from the start of this file."
+ },
+ "onBrandonsWord": "Brandon's word on Vince's laugh, read Dec 4, 2026 (kit/notes/brief-sound-ninth-owner.md, Job 1): call 3 of 4, road a; made in one call with C6.20, whose cut was not kept",
+ "wordTimes": [],
+ "timing": {
+  "passed": true,
+  "state": "no words",
+  "by": "nothing to time",
+  "why": "the row has no spoken word",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": null,
+  "cut": "8699c3f3b8a20a93",
+  "sound": {
+   "from": 0.03,
+   "to": 2.08
+  },
+  "firstWordAfterSound": null
+ },
+ "pulses": [
+  {
+   "start": 0.04,
+   "peak": 0.29,
+   "end": 0.33,
+   "level": -12,
+   "underLoudest": 1.9
+  },
+  {
+   "start": 0.33,
+   "peak": 0.43,
+   "end": 0.45,
+   "level": -20.7,
+   "underLoudest": 10.6
+  },
+  {
+   "start": 0.45,
+   "peak": 0.56,
+   "end": 0.59,
+   "level": -12.1,
+   "underLoudest": 2
+  },
+  {
+   "start": 0.59,
+   "peak": 0.83,
+   "end": 0.87,
+   "level": -13.4,
+   "underLoudest": 3.3
+  },
+  {
+   "start": 0.88,
+   "peak": 0.91,
+   "end": 0.93,
+   "level": -33.5,
+   "underLoudest": 23.4
+  },
+  {
+   "start": 1.02,
+   "peak": 1.17,
+   "end": 1.21,
+   "level": -19.1,
+   "underLoudest": 9
+  },
+  {
+   "start": 1.22,
+   "peak": 1.42,
+   "end": 1.5,
+   "level": -10.1,
+   "underLoudest": 0
+  },
+  {
+   "start": 1.5,
+   "peak": 1.69,
+   "end": 1.74,
+   "level": -12.2,
+   "underLoudest": 2.1
+  },
+  {
+   "start": 1.74,
+   "peak": 1.81,
+   "end": 1.85,
+   "level": -28.3,
+   "underLoudest": 18.2
+  },
+  {
+   "start": 1.85,
+   "peak": 1.95,
+   "end": 1.99,
+   "level": -14.1,
+   "underLoudest": 4
+  }
+ ],
+ "pulsesBy": {
+  "how": "slices of 10 ms by RMS, evened over 3 slices; a slice sounds within 25 dB of the loudest; two tops are two pulses where the level between them falls 6 dB or more under the lower top (pipeline/sound/lib/laugh.mjs, laughPulses)",
+  "times": "seconds from the start of this file, to 10 ms: where the pulse starts, where it is loudest (peak), where it ends",
+  "level": "the pulse's loudest evened slice, RMS, in dB against full scale, read on the cut before the ship's level (the shipped file is lower by the ship's gain, the same for every pulse); underLoudest is how far that is under the loudest pulse of this file, and holds at any gain",
+  "note": "MEASURED from the cut. The row has no word, so this is what a face can wear (the lead's mail B511, Dec 5, 2026). Whether each pulse is heard as a beat of the laugh is UNKNOWN: nobody has heard it."
+ }
+}

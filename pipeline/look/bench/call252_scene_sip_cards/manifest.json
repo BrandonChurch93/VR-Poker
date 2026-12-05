@@ -1,0 +1,138 @@
+{
+  "bench": "call252_scene_sip_cards",
+  "milestone": "M160 Call 251 standing order",
+  "baseCommit": "8d332fbe",
+  "camera": "room.v1",
+  "tier": "film",
+  "resolution": [
+    1280,
+    720
+  ],
+  "sheet": "pipeline/look/bench/call252_scene_sip_cards/call252_sip_cards_sheet.jpg",
+  "pixelDiffs": {
+    "idleRestBeforeVsAfter": {
+      "changedPixels": 0,
+      "totalPixels": 921600,
+      "changedPct": 0.0,
+      "maxChannelDiff": 0
+    },
+    "sip3S16BeforeVsAfter": {
+      "changedPixels": 1560,
+      "totalPixels": 921600,
+      "changedPct": 0.1693,
+      "maxChannelDiff": 194
+    },
+    "sip1S20BeforeVsAfter": {
+      "changedPixels": 1616,
+      "totalPixels": 921600,
+      "changedPct": 0.1753,
+      "maxChannelDiff": 185
+    }
+  },
+  "shots": [
+    {
+      "id": "before_sip3_s16",
+      "label": "BEFORE (8d332fbe): sip.3 @ s16",
+      "action": "sip",
+      "variant": 2,
+      "step": 16,
+      "totalSteps": 42,
+      "phase": "before",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call252_scene_sip_cards/raw/before_sip3_s16.png"
+    },
+    {
+      "id": "before_sip1_s20",
+      "label": "BEFORE (8d332fbe): sip.1 @ s20",
+      "action": "sip",
+      "variant": 0,
+      "step": 20,
+      "totalSteps": 60,
+      "phase": "before",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call252_scene_sip_cards/raw/before_sip1_s20.png"
+    },
+    {
+      "id": "before_idle_rest",
+      "label": "BEFORE (8d332fbe): idle rest @ s0",
+      "action": "idle",
+      "variant": 0,
+      "step": 0,
+      "totalSteps": 44,
+      "phase": "before",
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call252_scene_sip_cards/raw/before_idle_rest.png"
+    },
+    {
+      "id": "after_sip3_s16",
+      "label": "AFTER: sip.3 @ s16 (cards on table)",
+      "action": "sip",
+      "variant": 2,
+      "step": 16,
+      "totalSteps": 42,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call252_scene_sip_cards/raw/after_sip3_s16.png"
+    },
+    {
+      "id": "after_sip1_s20",
+      "label": "AFTER: sip.1 @ s20 (cards on table)",
+      "action": "sip",
+      "variant": 0,
+      "step": 20,
+      "totalSteps": 60,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call252_scene_sip_cards/raw/after_sip1_s20.png"
+    },
+    {
+      "id": "after_sip2_s32",
+      "label": "AFTER: sip.2 @ s32 (cards on table)",
+      "action": "sip",
+      "variant": 1,
+      "step": 32,
+      "totalSteps": 72,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call252_scene_sip_cards/raw/after_sip2_s32.png"
+    },
+    {
+      "id": "after_idle_rest",
+      "label": "AFTER: idle rest @ s0 (fan held)",
+      "action": "idle",
+      "variant": 0,
+      "step": 0,
+      "totalSteps": 44,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call252_scene_sip_cards/raw/after_idle_rest.png"
+    },
+    {
+      "id": "after_leanback3_s11",
+      "label": "AFTER: lean-back.3 @ s11 (fan held)",
+      "action": "lean back",
+      "variant": 2,
+      "step": 11,
+      "totalSteps": 44,
+      "phase": "after",
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call252_scene_sip_cards/raw/after_leanback3_s11.png"
+    }
+  ]
+}

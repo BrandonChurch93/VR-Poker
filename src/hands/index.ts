@@ -7,7 +7,7 @@
 //   mouseKeys           the keys of the mouse hands, for the page's How to play
 // `port` is the table as the hands meet it (./port.ts). Until src/scenes/table is fitted, the fake
 // table of ./fake-table.ts stands behind it.
-export { handsSystem, moreOf } from "./system";
+export { handsSystem, keepOut, moreOf, type HandsSystem, type TableRail } from "./system";
 export { movesSystem } from "./moves";
 export type { TablePort, ThingShape, TableLayout, PlayerCard, PastTheLine, Solid } from "./port";
 export { scriptedHands, type ScriptedHands, type ScriptStep, type ScriptedOptions } from "./sources/scripted";
@@ -19,5 +19,8 @@ export { fakeTable, type FakeTable } from "./fake-table";
 export { handsBench, clearances, skinDepth, thumbFromSeat, underFelt, type Bench } from "./bench";
 export { handsTuning } from "./tuning";
 export { HAND, JOINT, handPoints, jointsOf } from "./skeleton";
+export { captureClayHandRest, isRoughHand, poseClayHand, showClayWatch, disposeClayHandRig, CLAY_FINGERS, type ClayHandRig } from "./clay-pose";
+export { WATCH_SEAT, watchSeat, pageWatchDrawn } from "./watch-seat";
+export { SLEEVE, SLEEVE_STRAIGHT, elbowFor, elbowOf, shoulderOf, sidewaysBend, sleeveAim, sleeveEnd } from "./sleeve";
 export * from "./table-port";
 export * from "./watch";

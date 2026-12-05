@@ -1,0 +1,880 @@
+{
+  "probe": "b",
+  "siteDir": "/tmp/wt-call243-site/dist",
+  "tiers": {
+    "rough": {
+      "tier": "rough",
+      "side": {
+        "pSideTable": [
+          0.717,
+          0.765,
+          0.697
+        ],
+        "pCrate": [
+          -0.79,
+          0.5700000000000001,
+          0.786
+        ],
+        "cams": {
+          "side_table_V2": {
+            "place": [
+              0.137,
+              1.04,
+              1.2570000000000001
+            ],
+            "aim": [
+              0.757,
+              0.68,
+              0.737
+            ],
+            "fov": 38
+          },
+          "side_crate_V3": {
+            "place": [
+              -0.22999999999999998,
+              0.94,
+              1.266
+            ],
+            "aim": [
+              -0.7100000000000001,
+              0.5,
+              0.8260000000000001
+            ],
+            "fov": 46
+          }
+        },
+        "cases": {
+          "B0_baseline": {
+            "spec": {
+              "id": "B0_baseline",
+              "label": "Carried 5a49c07f baseline",
+              "lampScale": 1,
+              "bounceScale": 1,
+              "fillLive": 1.5,
+              "wide": null,
+              "sideSpots": null,
+              "film": true
+            },
+            "shots": {
+              "side_table_V2": {
+                "file": "B0_baseline_rough_side_table_V2.png",
+                "firstMs": 2660.2,
+                "warmMs": 1022.03,
+                "calls": 63,
+                "triangles": 80176,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_crate_V3": {
+                "file": "B0_baseline_rough_side_crate_V3.png",
+                "firstMs": 1146.1,
+                "warmMs": 1146.1,
+                "calls": 66,
+                "triangles": 82036,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_table_V2_swatch": {
+                "file": "B0_baseline_rough_side_table_V2_swatch.png",
+                "firstMs": 1221.8,
+                "warmMs": 1221.8,
+                "calls": 64,
+                "triangles": 80178,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_crate_V3_swatch": {
+                "file": "B0_baseline_rough_side_crate_V3_swatch.png",
+                "firstMs": 1096.2,
+                "warmMs": 1096.2,
+                "calls": 67,
+                "triangles": 82038,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_table_V2_lamp_out": {
+                "file": "B0_baseline_rough_side_table_V2_lamp_out.png",
+                "firstMs": 2335.1,
+                "warmMs": 2335.1,
+                "calls": 40,
+                "triangles": 58940,
+                "shadowMaps": 0,
+                "activeSpots": 0
+              }
+            }
+          },
+          "B1_fill_boost": {
+            "spec": {
+              "id": "B1_fill_boost",
+              "label": "fill.live 1.5 -> 6.0 (4x global fill)",
+              "lampScale": 1,
+              "bounceScale": 1,
+              "fillLive": 6,
+              "wide": null,
+              "sideSpots": null,
+              "film": false
+            },
+            "shots": {
+              "side_table_V2": {
+                "file": "B1_fill_boost_rough_side_table_V2.png",
+                "firstMs": 1851.5,
+                "warmMs": 1762.53,
+                "calls": 63,
+                "triangles": 80176,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_crate_V3": {
+                "file": "B1_fill_boost_rough_side_crate_V3.png",
+                "firstMs": 1874.9,
+                "warmMs": 1874.9,
+                "calls": 66,
+                "triangles": 82036,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_table_V2_swatch": {
+                "file": "B1_fill_boost_rough_side_table_V2_swatch.png",
+                "firstMs": 1859.4,
+                "warmMs": 1859.4,
+                "calls": 64,
+                "triangles": 80178,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_crate_V3_swatch": {
+                "file": "B1_fill_boost_rough_side_crate_V3_swatch.png",
+                "firstMs": 1832.9,
+                "warmMs": 1832.9,
+                "calls": 67,
+                "triangles": 82038,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_table_V2_lamp_out": {
+                "file": "B1_fill_boost_rough_side_table_V2_lamp_out.png",
+                "firstMs": 1495.4,
+                "warmMs": 1495.4,
+                "calls": 40,
+                "triangles": 58940,
+                "shadowMaps": 0,
+                "activeSpots": 0
+              }
+            }
+          },
+          "B2_bounce_rebal": {
+            "spec": {
+              "id": "B2_bounce_rebal",
+              "label": "lamp.bounce x3.27 (3.84) + lamp x0.60 rebalance",
+              "lampScale": 0.6,
+              "bounceScale": 3.27,
+              "fillLive": 1.5,
+              "wide": null,
+              "sideSpots": null,
+              "film": false
+            },
+            "shots": {
+              "side_table_V2": {
+                "file": "B2_bounce_rebal_rough_side_table_V2.png",
+                "firstMs": 1981.7,
+                "warmMs": 1766.5,
+                "calls": 63,
+                "triangles": 80176,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_crate_V3": {
+                "file": "B2_bounce_rebal_rough_side_crate_V3.png",
+                "firstMs": 1984.7,
+                "warmMs": 1984.7,
+                "calls": 66,
+                "triangles": 82036,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_table_V2_swatch": {
+                "file": "B2_bounce_rebal_rough_side_table_V2_swatch.png",
+                "firstMs": 2051.2,
+                "warmMs": 2051.2,
+                "calls": 64,
+                "triangles": 80178,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_crate_V3_swatch": {
+                "file": "B2_bounce_rebal_rough_side_crate_V3_swatch.png",
+                "firstMs": 1916.5,
+                "warmMs": 1916.5,
+                "calls": 67,
+                "triangles": 82038,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_table_V2_lamp_out": {
+                "file": "B2_bounce_rebal_rough_side_table_V2_lamp_out.png",
+                "firstMs": 1499.9,
+                "warmMs": 1499.9,
+                "calls": 40,
+                "triangles": 58940,
+                "shadowMaps": 0,
+                "activeSpots": 0
+              }
+            }
+          },
+          "B3_wide_rebal": {
+            "spec": {
+              "id": "B3_wide_rebal",
+              "label": "lamp.wide 72 deg (6.5 cd, decay=2) + lamp x0.56 rebalance",
+              "lampScale": 0.56,
+              "bounceScale": 1,
+              "fillLive": 1.5,
+              "wide": {
+                "angleDeg": 72,
+                "penumbra": 0.45,
+                "decay": 2,
+                "intensity": 6.5,
+                "distance": 7
+              },
+              "sideSpots": null,
+              "film": true
+            },
+            "shots": {
+              "side_table_V2": {
+                "file": "B3_wide_rebal_rough_side_table_V2.png",
+                "firstMs": 1930.6,
+                "warmMs": 1796.8,
+                "calls": 63,
+                "triangles": 80176,
+                "shadowMaps": 1,
+                "activeSpots": 8
+              },
+              "side_crate_V3": {
+                "file": "B3_wide_rebal_rough_side_crate_V3.png",
+                "firstMs": 1855.4,
+                "warmMs": 1855.4,
+                "calls": 66,
+                "triangles": 82036,
+                "shadowMaps": 1,
+                "activeSpots": 8
+              },
+              "side_table_V2_swatch": {
+                "file": "B3_wide_rebal_rough_side_table_V2_swatch.png",
+                "firstMs": 1745.5,
+                "warmMs": 1745.5,
+                "calls": 64,
+                "triangles": 80178,
+                "shadowMaps": 1,
+                "activeSpots": 8
+              },
+              "side_crate_V3_swatch": {
+                "file": "B3_wide_rebal_rough_side_crate_V3_swatch.png",
+                "firstMs": 1796.8,
+                "warmMs": 1796.8,
+                "calls": 67,
+                "triangles": 82038,
+                "shadowMaps": 1,
+                "activeSpots": 8
+              },
+              "side_table_V2_lamp_out": {
+                "file": "B3_wide_rebal_rough_side_table_V2_lamp_out.png",
+                "firstMs": 1494,
+                "warmMs": 1494,
+                "calls": 40,
+                "triangles": 58940,
+                "shadowMaps": 0,
+                "activeSpots": 0
+              }
+            }
+          },
+          "B4_side_spots": {
+            "spec": {
+              "id": "B4_side_spots",
+              "label": "lamp-group side spots (2 non-shadow, 20 deg, 9.0 cd, decay=2)",
+              "lampScale": 1,
+              "bounceScale": 1,
+              "fillLive": 1.5,
+              "wide": null,
+              "sideSpots": {
+                "angleDeg": 20,
+                "penumbra": 0.55,
+                "decay": 2,
+                "intensityR": 9,
+                "intensityL": 10.5,
+                "distance": 5
+              },
+              "film": true
+            },
+            "shots": {
+              "side_table_V2": {
+                "file": "B4_side_spots_rough_side_table_V2.png",
+                "firstMs": 1904.2,
+                "warmMs": 1881.93,
+                "calls": 63,
+                "triangles": 80176,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_crate_V3": {
+                "file": "B4_side_spots_rough_side_crate_V3.png",
+                "firstMs": 2125.1,
+                "warmMs": 2125.1,
+                "calls": 66,
+                "triangles": 82036,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_table_V2_swatch": {
+                "file": "B4_side_spots_rough_side_table_V2_swatch.png",
+                "firstMs": 1998.6,
+                "warmMs": 1998.6,
+                "calls": 64,
+                "triangles": 80178,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_crate_V3_swatch": {
+                "file": "B4_side_spots_rough_side_crate_V3_swatch.png",
+                "firstMs": 1780.2,
+                "warmMs": 1780.2,
+                "calls": 67,
+                "triangles": 82038,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_table_V2_lamp_out": {
+                "file": "B4_side_spots_rough_side_table_V2_lamp_out.png",
+                "firstMs": 1818.4,
+                "warmMs": 1818.4,
+                "calls": 40,
+                "triangles": 58940,
+                "shadowMaps": 0,
+                "activeSpots": 0
+              }
+            }
+          },
+          "B5_hybrid_wide_side": {
+            "spec": {
+              "id": "B5_hybrid_wide_side",
+              "label": "Hybrid: gentle lamp.wide (1.5 cd, 72 deg) + side spots (7.0/8.5 cd) + lamp x0.88",
+              "lampScale": 0.88,
+              "bounceScale": 1,
+              "fillLive": 1.5,
+              "wide": {
+                "angleDeg": 72,
+                "penumbra": 0.5,
+                "decay": 2,
+                "intensity": 1.5,
+                "distance": 7
+              },
+              "sideSpots": {
+                "angleDeg": 20,
+                "penumbra": 0.55,
+                "decay": 2,
+                "intensityR": 7,
+                "intensityL": 8.5,
+                "distance": 5
+              },
+              "film": true
+            },
+            "shots": {
+              "side_table_V2": {
+                "file": "B5_hybrid_wide_side_rough_side_table_V2.png",
+                "firstMs": 1900.8,
+                "warmMs": 1700.13,
+                "calls": 63,
+                "triangles": 80176,
+                "shadowMaps": 1,
+                "activeSpots": 10
+              },
+              "side_crate_V3": {
+                "file": "B5_hybrid_wide_side_rough_side_crate_V3.png",
+                "firstMs": 1853.3,
+                "warmMs": 1853.3,
+                "calls": 66,
+                "triangles": 82036,
+                "shadowMaps": 1,
+                "activeSpots": 10
+              },
+              "side_table_V2_swatch": {
+                "file": "B5_hybrid_wide_side_rough_side_table_V2_swatch.png",
+                "firstMs": 1987.4,
+                "warmMs": 1987.4,
+                "calls": 64,
+                "triangles": 80178,
+                "shadowMaps": 1,
+                "activeSpots": 10
+              },
+              "side_crate_V3_swatch": {
+                "file": "B5_hybrid_wide_side_rough_side_crate_V3_swatch.png",
+                "firstMs": 2123.4,
+                "warmMs": 2123.4,
+                "calls": 67,
+                "triangles": 82038,
+                "shadowMaps": 1,
+                "activeSpots": 10
+              },
+              "side_table_V2_lamp_out": {
+                "file": "B5_hybrid_wide_side_rough_side_table_V2_lamp_out.png",
+                "firstMs": 1484.9,
+                "warmMs": 1484.9,
+                "calls": 40,
+                "triangles": 58940,
+                "shadowMaps": 0,
+                "activeSpots": 0
+              }
+            }
+          },
+          "B4b_side_spots_tuned": {
+            "spec": {
+              "id": "B4b_side_spots_tuned",
+              "label": "lamp-group side spots tuned (2 non-shadow, 26 deg, 8.5/6.5 cd, centered on tops)",
+              "lampScale": 1,
+              "bounceScale": 1,
+              "fillLive": 1.5,
+              "wide": null,
+              "sideSpots": {
+                "angleDeg": 26,
+                "penumbra": 0.65,
+                "decay": 2,
+                "intensityR": 8.5,
+                "intensityL": 6.5,
+                "distance": 5,
+                "aimOffsetR": [
+                  0.08,
+                  -0.08,
+                  0.1
+                ],
+                "posOffsetR": [
+                  0.16,
+                  1.78,
+                  0.1
+                ],
+                "aimOffsetL": [
+                  0.02,
+                  -0.07,
+                  0.02
+                ],
+                "posOffsetL": [
+                  -0.1,
+                  1.78,
+                  0.04
+                ]
+              },
+              "film": true
+            },
+            "shots": {
+              "side_table_V2": {
+                "file": "B4b_side_spots_tuned_rough_side_table_V2.png",
+                "firstMs": 1180.4,
+                "warmMs": 1090.77,
+                "calls": 63,
+                "triangles": 80176,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_crate_V3": {
+                "file": "B4b_side_spots_tuned_rough_side_crate_V3.png",
+                "firstMs": 1167.5,
+                "warmMs": 1167.5,
+                "calls": 66,
+                "triangles": 82036,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_table_V2_swatch": {
+                "file": "B4b_side_spots_tuned_rough_side_table_V2_swatch.png",
+                "firstMs": 1071.5,
+                "warmMs": 1071.5,
+                "calls": 64,
+                "triangles": 80178,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_crate_V3_swatch": {
+                "file": "B4b_side_spots_tuned_rough_side_crate_V3_swatch.png",
+                "firstMs": 1100.6,
+                "warmMs": 1100.6,
+                "calls": 67,
+                "triangles": 82038,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_table_V2_lamp_out": {
+                "file": "B4b_side_spots_tuned_rough_side_table_V2_lamp_out.png",
+                "firstMs": 917.5,
+                "warmMs": 917.5,
+                "calls": 40,
+                "triangles": 58940,
+                "shadowMaps": 0,
+                "activeSpots": 0
+              }
+            }
+          },
+          "B4c_side_spots_v2v3": {
+            "spec": {
+              "id": "B4c_side_spots_v2v3",
+              "label": "lamp-group side spots V2/V3-calibrated (26 deg, 3.5/4.8 cd — matches V2 43.3 & V3 52.5 on mid-wood)",
+              "lampScale": 1,
+              "bounceScale": 1,
+              "fillLive": 1.5,
+              "wide": null,
+              "sideSpots": {
+                "angleDeg": 26,
+                "penumbra": 0.65,
+                "decay": 2,
+                "intensityR": 3.5,
+                "intensityL": 4.8,
+                "distance": 5,
+                "aimOffsetR": [
+                  0.08,
+                  -0.08,
+                  0.1
+                ],
+                "posOffsetR": [
+                  0.16,
+                  1.78,
+                  0.1
+                ],
+                "aimOffsetL": [
+                  0.02,
+                  -0.07,
+                  0.02
+                ],
+                "posOffsetL": [
+                  -0.1,
+                  1.78,
+                  0.04
+                ]
+              },
+              "film": true
+            },
+            "shots": {
+              "side_table_V2": {
+                "file": "B4c_side_spots_v2v3_rough_side_table_V2.png",
+                "firstMs": 2799.5,
+                "warmMs": 1111.53,
+                "calls": 63,
+                "triangles": 80176,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_crate_V3": {
+                "file": "B4c_side_spots_v2v3_rough_side_crate_V3.png",
+                "firstMs": 1230.1,
+                "warmMs": 1230.1,
+                "calls": 66,
+                "triangles": 82036,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_table_V2_swatch": {
+                "file": "B4c_side_spots_v2v3_rough_side_table_V2_swatch.png",
+                "firstMs": 1324.5,
+                "warmMs": 1324.5,
+                "calls": 64,
+                "triangles": 80178,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_crate_V3_swatch": {
+                "file": "B4c_side_spots_v2v3_rough_side_crate_V3_swatch.png",
+                "firstMs": 1085.8,
+                "warmMs": 1085.8,
+                "calls": 67,
+                "triangles": 82038,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_table_V2_lamp_out": {
+                "file": "B4c_side_spots_v2v3_rough_side_table_V2_lamp_out.png",
+                "firstMs": 2418.3,
+                "warmMs": 2418.3,
+                "calls": 40,
+                "triangles": 58940,
+                "shadowMaps": 0,
+                "activeSpots": 0
+              }
+            }
+          }
+        }
+      },
+      "seat": {
+        "cases": {
+          "B0_baseline": {
+            "seat_rest": {
+              "file": "B0_baseline_rough_seat_rest.png",
+              "ms": 8186.1,
+              "calls": 257,
+              "triangles": 155563
+            },
+            "seat_lamp_out": {
+              "file": "B0_baseline_rough_seat_lamp_out.png",
+              "ms": 7234.6,
+              "calls": 203,
+              "triangles": 105576
+            }
+          },
+          "B1_fill_boost": {
+            "seat_rest": {
+              "file": "B1_fill_boost_rough_seat_rest.png",
+              "ms": 9775.3,
+              "calls": 257,
+              "triangles": 155563
+            },
+            "seat_lamp_out": {
+              "file": "B1_fill_boost_rough_seat_lamp_out.png",
+              "ms": 8090.2,
+              "calls": 203,
+              "triangles": 105576
+            }
+          },
+          "B2_bounce_rebal": {
+            "seat_rest": {
+              "file": "B2_bounce_rebal_rough_seat_rest.png",
+              "ms": 8951.9,
+              "calls": 257,
+              "triangles": 155563
+            },
+            "seat_lamp_out": {
+              "file": "B2_bounce_rebal_rough_seat_lamp_out.png",
+              "ms": 7855.9,
+              "calls": 203,
+              "triangles": 105576
+            }
+          },
+          "B3_wide_rebal": {
+            "seat_rest": {
+              "file": "B3_wide_rebal_rough_seat_rest.png",
+              "ms": 8328.6,
+              "calls": 257,
+              "triangles": 155563
+            },
+            "seat_lamp_out": {
+              "file": "B3_wide_rebal_rough_seat_lamp_out.png",
+              "ms": 7762.8,
+              "calls": 203,
+              "triangles": 105576
+            }
+          },
+          "B4_side_spots": {
+            "seat_rest": {
+              "file": "B4_side_spots_rough_seat_rest.png",
+              "ms": 8756,
+              "calls": 257,
+              "triangles": 155563
+            },
+            "seat_lamp_out": {
+              "file": "B4_side_spots_rough_seat_lamp_out.png",
+              "ms": 7969.9,
+              "calls": 203,
+              "triangles": 105576
+            }
+          },
+          "B5_hybrid_wide_side": {
+            "seat_rest": {
+              "file": "B5_hybrid_wide_side_rough_seat_rest.png",
+              "ms": 8616.7,
+              "calls": 257,
+              "triangles": 155563
+            },
+            "seat_lamp_out": {
+              "file": "B5_hybrid_wide_side_rough_seat_lamp_out.png",
+              "ms": 7205.4,
+              "calls": 203,
+              "triangles": 105576
+            }
+          },
+          "B4b_side_spots_tuned": {
+            "seat_rest": {
+              "file": "B4b_side_spots_tuned_rough_seat_rest.png",
+              "ms": 5347.5,
+              "calls": 257,
+              "triangles": 155563
+            },
+            "seat_lamp_out": {
+              "file": "B4b_side_spots_tuned_rough_seat_lamp_out.png",
+              "ms": 4669.8,
+              "calls": 203,
+              "triangles": 105576
+            }
+          },
+          "B4c_side_spots_v2v3": {
+            "seat_rest": {
+              "file": "B4c_side_spots_v2v3_rough_seat_rest.png",
+              "ms": 7860.3,
+              "calls": 257,
+              "triangles": 155563
+            },
+            "seat_lamp_out": {
+              "file": "B4c_side_spots_v2v3_rough_seat_lamp_out.png",
+              "ms": 7228.5,
+              "calls": 203,
+              "triangles": 105576
+            }
+          }
+        }
+      }
+    },
+    "film": {
+      "tier": "film",
+      "side": {
+        "pSideTable": [
+          0.717,
+          0.765,
+          0.697
+        ],
+        "pCrate": [
+          -0.79,
+          0.5700000000000001,
+          0.786
+        ],
+        "cams": {
+          "side_table_V2": {
+            "place": [
+              0.137,
+              1.04,
+              1.2570000000000001
+            ],
+            "aim": [
+              0.757,
+              0.68,
+              0.737
+            ],
+            "fov": 38
+          },
+          "side_crate_V3": {
+            "place": [
+              -0.22999999999999998,
+              0.94,
+              1.266
+            ],
+            "aim": [
+              -0.7100000000000001,
+              0.5,
+              0.8260000000000001
+            ],
+            "fov": 46
+          }
+        },
+        "cases": {
+          "B0_baseline": {
+            "spec": {
+              "id": "B0_baseline",
+              "label": "Carried 5a49c07f baseline",
+              "lampScale": 1,
+              "bounceScale": 1,
+              "fillLive": 1.5,
+              "wide": null,
+              "sideSpots": null,
+              "film": true
+            },
+            "shots": {
+              "side_table_V2": {
+                "file": "B0_baseline_film_side_table_V2.png",
+                "firstMs": 19141.3,
+                "warmMs": 19141.3,
+                "calls": 993,
+                "triangles": 7227010,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_crate_V3": {
+                "file": "B0_baseline_film_side_crate_V3.png",
+                "firstMs": 18682.3,
+                "warmMs": 18682.3,
+                "calls": 1041,
+                "triangles": 7279490,
+                "shadowMaps": 1,
+                "activeSpots": 7
+              },
+              "side_table_V2_swatch": null,
+              "side_crate_V3_swatch": null,
+              "side_table_V2_lamp_out": {
+                "file": "B0_baseline_film_side_table_V2_lamp_out.png",
+                "firstMs": 16858.8,
+                "warmMs": 16858.8,
+                "calls": 625,
+                "triangles": 6531074,
+                "shadowMaps": 0,
+                "activeSpots": 0
+              }
+            }
+          },
+          "B4c_side_spots_v2v3": {
+            "spec": {
+              "id": "B4c_side_spots_v2v3",
+              "label": "lamp-group side spots V2/V3-calibrated (26 deg, 3.5/4.8 cd — matches V2 43.3 & V3 52.5 on mid-wood)",
+              "lampScale": 1,
+              "bounceScale": 1,
+              "fillLive": 1.5,
+              "wide": null,
+              "sideSpots": {
+                "angleDeg": 26,
+                "penumbra": 0.65,
+                "decay": 2,
+                "intensityR": 3.5,
+                "intensityL": 4.8,
+                "distance": 5,
+                "aimOffsetR": [
+                  0.08,
+                  -0.08,
+                  0.1
+                ],
+                "posOffsetR": [
+                  0.16,
+                  1.78,
+                  0.1
+                ],
+                "aimOffsetL": [
+                  0.02,
+                  -0.07,
+                  0.02
+                ],
+                "posOffsetL": [
+                  -0.1,
+                  1.78,
+                  0.04
+                ]
+              },
+              "film": true
+            },
+            "shots": {
+              "side_table_V2": {
+                "file": "B4c_side_spots_v2v3_film_side_table_V2.png",
+                "firstMs": 17401.8,
+                "warmMs": 17401.8,
+                "calls": 993,
+                "triangles": 7227010,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_crate_V3": {
+                "file": "B4c_side_spots_v2v3_film_side_crate_V3.png",
+                "firstMs": 19096,
+                "warmMs": 19096,
+                "calls": 1041,
+                "triangles": 7279490,
+                "shadowMaps": 1,
+                "activeSpots": 9
+              },
+              "side_table_V2_swatch": null,
+              "side_crate_V3_swatch": null,
+              "side_table_V2_lamp_out": {
+                "file": "B4c_side_spots_v2v3_film_side_table_V2_lamp_out.png",
+                "firstMs": 15088.6,
+                "warmMs": 15088.6,
+                "calls": 625,
+                "triangles": 6531074,
+                "shadowMaps": 0,
+                "activeSpots": 0
+              }
+            }
+          }
+        }
+      },
+      "seat": {
+        "cases": {}
+      }
+    }
+  }
+}

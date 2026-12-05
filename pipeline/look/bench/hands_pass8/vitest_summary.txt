@@ -1,0 +1,56 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ tests/hands.player.test.ts (8 tests) 15003ms
+     ✓ is played to its end: ante, bets, the draw, the showdown or a fold, each read from what the hands did  6044ms
+     ✓ the same seed gives the same hand: the same happenings on the same ticks and the same poses at every tick  2128ms
+     ✓ the same hand by emulated tracked hands (25 joints a hand, through the tracked-hand reader) ends the same way  2225ms
+     ✓ too few: the stacks stay past the line and it stays his turn; the rest then makes the call  1570ms
+     ✓ too many: stacks beyond what the round allows are slid back to him  1748ms
+     ✓ all in: with less than the bet costs he pushes all he has, and it is not too few  846ms
+ ✓ tests/hands.table.test.ts (12 tests) 16090ms
+     ✓ the fan's plate lies below the cards' middles by the table's own number  418ms
+     ✓ seed 2: ante, bet, three cards swapped (the new ones picked up off his row), check by a knock, show: to hand_ended  1993ms
+     ✓ seed 4: check, then a fold (the whole fan laid past the line): to hand_ended  1153ms
+     ✓ seed 5: calls and a raise: to hand_ended  2591ms
+     ✓ seed 7: four cards slid over are refused and stay where they lie; he takes one back and the three count: to hand_ended  2238ms
+     ✓ the same seed gives the same poses at every tick and the same hand  2157ms
+     ✓ the same hand by emulated tracked hands (25 joints a hand, through the tracked-hand reader) ends the same way  3112ms
+     ✓ with world.hands.autoplay on, autoplayHands plays the hand over any other source; off, the other source is passed through  2126ms
+ ✓ tests/hands.mouse-table.test.ts (6 tests) 16282ms
+     ✓ seed 2: ante, bet, three cards pinched out of the fan the other hand holds (the switch key), check by the knock key, show by the turn key: to hand_ended  2471ms
+     ✓ seed 4: check by the knock key, then a fold (the fan carried past the line and let go): to hand_ended  1325ms
+     ✓ seed 5: calls and a raise, the stacks gathered short of the line and slid over one after another: to hand_ended  3459ms
+     ✓ seed 7: four cards slid over are refused and stay where they lie; he takes one back by mouse and the three count: to hand_ended  2324ms
+     ✓ seeds 3 and 8 reach hand_ended too  3652ms
+     ✓ the same events at the same ticks give the same poses at every tick and the same hand  3046ms
+ ✓ tests/hands.mouse.test.ts (18 tests) 3785ms
+     ✓ bet, call, raise: stacks carried one after another are counted together; a roll counts as five  584ms
+     ✓ draw: the switch key leaves the fan in one hand; the other pinches single cards out and slides them past the line  337ms
+     ✓ the keys carried past the line are stake_keys  301ms
+     ✓ the watch: W raises it, H presses it (the help), R and L held for a second are the two items  748ms
+     ✓ the same events at the same ticks give the same poses at every tick  348ms
+ ✓ tests/hands.moves.test.ts (36 tests) 5345ms
+     ✓ takes too long: hands at rest make no move, however long  500ms
+     ✓ the watch: raising it shows it; a fingertip opens the help; the two items want a press held for a second  627ms
+     ✓ draw: single cards pinched out of the fan and slid face down past the line are cards_past_line with their places  322ms
+     ✓ takes too long: hands at rest make no move, however long  394ms
+ ✓ tests/hands.grips.test.ts (4 tests) 471ms
+ ✓ tests/hands.draw.test.ts (2 tests) 403ms
+     ✓ on every tick of a scripted reach, grab and put-down on the real table the balls are at the joints of the hands the world holds  391ms
+ ✓ tests/world.lights.test.ts (6 tests) 109ms
+stdout | tests/hands.seatview.test.ts > the desktop view from the seat > at rest on room.v1 the middle of each man's head box is inside the frame and Sal's box is whole
+head box corners inside the frame at rest, 16:9: Sal 8, Vince 5, Donnie 5 of 8; middles across -0.02, -0.79, 0.82
+
+ ✓ tests/hands.seatview.test.ts (5 tests) 61ms
+ ✓ tests/emulator.hands.test.ts (6 tests) 14ms
+ ✓ tests/hands.skip.test.ts (2 tests) 5684ms
+     ✓ hands at rest: after the first two ticks both hands are skipped on every tick, and world.hands is the same tick for tick  755ms
+     ✓ a whole hand by scripted hands on the real table: the same hands and the same things at every tick with the skip and without  4927ms
+ ✓ tests/hands.watch.test.ts (2 tests) 5ms
+
+ Test Files  12 passed (12)
+      Tests  107 passed (107)
+   Start at  03:31:08
+   Duration  23.63s (transform 1.72s, setup 0ms, import 4.03s, tests 63.25s, environment 1ms)
+

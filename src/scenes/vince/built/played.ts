@@ -1,0 +1,122 @@
+// WHICH PERFORMANCE OF VINCE'S BODY FILE PLAYS FOR WHAT THE PUPPET SAYS VINCE DOES.
+// No three.js here so Node tools and tests can read it directly. Mirrors src/scenes/sal/built/played.ts.
+import type { ManState } from "../../../core/world";
+import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
+
+/** The puppet's action -> the part id, matching src/scenes/vince/parts.ts (verified by tests/scene.vince.body.test.ts). */
+export const PART_OF: Readonly<Record<string, string>> = {
+  idle: "vince.action.idle-at-the-table",
+  ante: "vince.action.push-a-bet",
+  "push a bet": "vince.action.push-a-bet",
+  "match the keys": "vince.action.push-a-bet",
+  call: "vince.action.call",
+  raise: "vince.action.raise",
+  "top up": "vince.action.top-up-his-money",
+  "look at his cards": "vince.action.look-at-his-cards",
+  knock: "vince.action.check",
+  fold: "vince.action.fold",
+  "ask for cards": "vince.action.ask-for-cards",
+  "show his cards": "vince.action.show-his-cards",
+  "pull in the pot": "vince.action.pull-in-the-pot",
+  laugh: "vince.action.laugh",
+  "lean back": "vince.action.lean-back",
+  sip: "vince.action.sip",
+  "lean in": "vince.action.look-at-the-player",
+  "puff his cigar": "vince.action.idle-at-the-table",
+  "square the deck": "vince.action.idle-at-the-table",
+  "shoot his cuffs": "vince.action.idle-at-the-table",
+  "smooth his jacket": "vince.action.idle-at-the-table",
+  "fix his hair": "vince.action.idle-at-the-table",
+  "play with his chain": "vince.action.idle-at-the-table",
+  "drum the rail": "vince.action.idle-at-the-table",
+  "eat a peanut": "vince.action.idle-at-the-table",
+};
+
+/** Parts parts.ts flags beside an action's own, or for a look or a tell. */
+export const SIDE_PARTS: Readonly<Record<string, string>> = {
+  "vince.action.swap-cards": 'flagged with "ask for cards" (parts.ts): the puppet has one action for the ask and the swap',
+  "vince.action.look-at-the-player": 'flagged by a look at the player (parts.ts, look) and by "lean in"',
+  "vince.action.look-at-another-man": "flagged by a look at another man (parts.ts, look)",
+  "vince.action.his-tell": "flagged when a tell shows (parts.ts, tell)",
+};
+
+/** The line of his -> the puppet action that is its act (parts.ts, ACTS). */
+export const ACT_OF_LINE: Readonly<Record<string, string>> = {
+  "C6.21": "laugh",
+  "E1.06": "nod",
+};
+
+/** Home pose: first step of his table idle performance. */
+export const HOME_PERFORMANCE = "vince.action.idle-at-the-table.1";
+
+export type PlayedKind = "PLAYS" | "NONE" | "UNKNOWN";
+export interface Played {
+  kind: PlayedKind;
+  name: string | null;
+  why: string;
+}
+
+/** How many performances "<part>.<n>" the file holds, by its list of names. */
+export const countOf = (part: string, names: ReadonlySet<string>): number => {
+  let n = 0;
+  while (names.has(`${part}.${n + 1}`)) n += 1;
+  return n;
+};
+
+/** Maps one puppet action and variant to a performance in Vince's body GLB. */
+export const playedFor = (action: string, variant: number, names: ReadonlySet<string>): Played => {
+  const part = PART_OF[action];
+  if (!part) return { kind: "NONE", name: null, why: "parts.ts names no part for this action" };
+  const inFile = countOf(part, names);
+  if (inFile === 0) return { kind: "NONE", name: null, why: `the file holds no performance of ${part}` };
+  const variants = ACTIONS[action]?.variants ?? 1;
+  if (variants !== inFile) {
+    if (variants === 1) {
+      return {
+        kind: "UNKNOWN",
+        name: `${part}.1`,
+        why:
+          action === "idle"
+            ? `the puppet has 1 of it, the file has ${inFile} of ${part}; step 0 of number 1 is held as the home pose`
+            : `the puppet has 1 of it, the file has ${inFile} of ${part}; number 1 plays`,
+      };
+    }
+    return { kind: "UNKNOWN", name: null, why: `the puppet has ${variants} of it, the file has ${inFile} of ${part}; holds home pose` };
+  }
+  return {
+    kind: "PLAYS",
+    name: `${part}.${variant + 1}`,
+    why: variants === 1 ? "one in the puppet, one in the file" : `variant v plays ${part}.<v + 1> (${variants} and ${inFile})`,
+  };
+};
+
+/** The act's performance when this action began with the line whose act it is. */
+export const actFor = (
+  s: Readonly<Pick<ManState, "action" | "actionSince" | "lineId" | "lineSince" | "lastLineId">>,
+  k: number,
+  names: ReadonlySet<string>,
+): string | null => {
+  const line = s.lineId ?? s.lastLineId ?? null;
+  if (line === null || ACT_OF_LINE[line] !== s.action) return null;
+  const late = s.actionSince - s.lineSince;
+  if (late < 0 || late >= 2 * k) return null;
+  const name = `vince.act.${line}.1`;
+  return names.has(name) ? name : null;
+};
+
+export interface Now {
+  name: string;
+  step: number;
+  as: "PLAYS" | "HOLD";
+}
+
+/** Deterministic lookup of which body performance and puppet step Vince shows at `tick`. */
+export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => {
+  const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
+  if (s.action === "idle" || tick >= s.actionUntil || tick < s.actionSince) return hold;
+  const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names).name;
+  if (name === null) return hold;
+  return { name, step: Math.floor((tick - s.actionSince) / k), as: "PLAYS" };
+};
+
+export const LOOKS = { actions: LOOK_ACTIONS, variants: LOOK_VARIANTS } as const;

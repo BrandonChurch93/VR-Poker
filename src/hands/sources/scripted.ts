@@ -4,9 +4,9 @@
 // are alike (the seeded stream "hands.motion"); nothing moves in a straight line or at a constant
 // speed. The source is stepped once per tick, in order; its whole state is plain data (save, load).
 import type { ShowcaseConfig } from "../../core/config";
-import { standIn } from "../../core/parts";
 import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
+import { bareSpotNear } from "../bare";
 import { gripFor } from "../grips";
 import { add, clamp01, cross, dist, lerp, lerp3, norm, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
@@ -84,7 +84,6 @@ const easeBoth = (u: number) => u * u * u * (u * (u * 6 - 15) + 10);
 const easeOf = (kind: Phase["ease"], u: number) => (kind === "in" ? u * u : kind === "out" ? 1 - (1 - u) * (1 - u) : easeBoth(u));
 
 export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random, script: readonly ScriptStep[] = [], options: ScriptedOptions = {}): ScriptedHands => {
-  standIn("hands.scripted-hands");
   const stream = random.stream("hands.motion");
   const hz = c.clock.tickHz;
   const ticks = (seconds: number) => Math.max(1, Math.round(seconds * hz));
@@ -166,7 +165,10 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       case "drop":
         return [{ hand: step.hand, ticks: ticks(0.1), to: { ...s[step.hand], pinch: 0, curl: CURLS.open }, holds: null }];
       case "knock": {
-        const at: Vec3 = step.at ? [step.at[0], feltY, step.at[1]] : [step.hand === "left" ? -0.12 : 0.22, feltY, 0.36];
+        // A line that names no spot knocks on the bare felt nearest the hand's usual spot: a strike that lands on a thing is no knock.
+        const feltR = port.layout(world).feltRadius ?? c.seat.tableDiameterM / 2;
+        const usual: Vec3 = [step.hand === "left" ? -0.12 : 0.22, feltY, 0.36];
+        const at: Vec3 = step.at ? [step.at[0], feltY, step.at[1]] : bareSpotNear(port, world, step.hand, c, usual, (p) => p[2] >= 0.1 && Math.hypot(p[0], p[2]) <= feltR - 0.05);
         const over = knockPose(step.hand, c, at, stream.range(0.05, 0.07));
         const into = knockPose(step.hand, c, at, -0.006);
         return [
@@ -293,13 +295,16 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     skipped,
     at(tick: number, world: Readonly<World>): Inputs {
       // stepped once per tick, in order; asking again for the same tick gives the same answer
-      while (s.tick < tick) {
-        s.tick++;
-        stepOnce(world);
+      if (Number.isFinite(tick) && tick >= 0 && tick <= 1e9) {
+        const targetTick = Math.floor(tick);
+        while (s.tick < targetTick) {
+          s.tick++;
+          stepOnce(world);
+        }
       }
       // the head looks along its own -z with its -y down: the same frame as a hand's wrist
       const q = headTurn();
-      return { tick, head: { p: headAt, q: tidyQ(q) }, hands: { left: input("left"), right: input("right") }, presses: [] };
+      return { tick: Math.max(0, s.tick), head: { p: headAt, q: tidyQ(q) }, hands: { left: input("left"), right: input("right") }, presses: [] };
     },
     add(more) {
       steps.push(...more);

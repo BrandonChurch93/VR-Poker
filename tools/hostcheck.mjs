@@ -6,7 +6,14 @@
 //   1. dist/ is deleted and built again with tools/build.mjs (unless --skip-build).
 //   2. Sizes: the whole site, the largest file (budgets.site.largestFileMb, the same number as
 //      repo.hostedFileMaxMb), and the first load: the site is served from this machine as its own page,
-//      opened as a visitor would, and every file asked for until the game is ready is added up.
+//      opened as a visitor would, and every file asked for until the Sit down button is in the page with
+//      its still shown is added up and held to budgets.site.firstLoadMb. (kit/02-SUBJECT.md, Progressive
+//      loading: "the page and its still first (`budgets.site.firstLoadMb`); the room, the men and the first
+//      night's lines while the player reads the button". The lead's ruling B356, Dec 4, 2026: until then
+//      this sum ran on to vrPoker.ready, which counted the room and the men in.) A second sum, every file
+//      asked for until the game says it is ready, and the seconds to that, is printed in every run and kept
+//      in the record: a tracked number with no limit in the kit, so that growth is seen. A page that shows
+//      no button before the game is ready has the one sum for both, the larger.
 //   3. Nothing is asked of another address, and index.html asks only for relative paths.
 //   4. The sound that ships (kit/addenda/005, Decision B14): audio/manifest.json, two sets, and in each the
 //      short file the game decodes at the start; every shipped file the manifest names is in the site.
@@ -56,8 +63,41 @@ export const sizeLines = (files, cfg, firstLoad = null) => {
   out.push({ name: "the largest file", pass: !!largest && largest.bytes <= b.largestFileMb * 1e6, detail: largest ? `${largest.file}, ${mb(largest.bytes)} of budgets.site.largestFileMb ${b.largestFileMb} MB` : "no file" });
   out.push({ name: "the two limits on one file are the same number", pass: b.largestFileMb === cfg.repo.hostedFileMaxMb, detail: `budgets.site.largestFileMb ${b.largestFileMb}, repo.hostedFileMaxMb ${cfg.repo.hostedFileMaxMb}` });
   out.push({ name: "no shipped file over the hosted limit", pass: over.length === 0, detail: over.length ? `${over.length} over ${cfg.repo.hostedFileMaxMb} MB: ${over.slice(0, 5).map((f) => `${f.file} ${mb(f.bytes)}`).join(", ")}` : `none over repo.hostedFileMaxMb ${cfg.repo.hostedFileMaxMb} MB` });
-  if (firstLoad) out.push({ name: "the first load", pass: firstLoad.ready && firstLoad.bytes <= b.firstLoadMb * 1e6, detail: `${firstLoad.files} files, ${mb(firstLoad.bytes)} of budgets.site.firstLoadMb ${b.firstLoadMb} MB, asked for until ${firstLoad.ready ? "the game said it was ready" : `the page loaded; the game never said it was ready (${firstLoad.why})`}` });
+  if (firstLoad) {
+    const at = typeof firstLoad.seconds === "number" ? ` (${firstLoad.seconds.toFixed(1)} s)` : "";
+    const until = firstLoad.until === "button" ? `the Sit down button was in the page with its still shown${at}` : firstLoad.until === "no button" ? `the game said it was ready${at}; the page showed no Sit down button with its still before that` : "the game said it was ready";
+    out.push({ name: "the first load", pass: firstLoad.ready && firstLoad.bytes <= b.firstLoadMb * 1e6, detail: `${firstLoad.files} files, ${mb(firstLoad.bytes)} of budgets.site.firstLoadMb ${b.firstLoadMb} MB, asked for until ${firstLoad.ready ? until : `${firstLoad.until === "button" ? `${until}; ` : "the page loaded; "}the game never said it was ready (${firstLoad.why})`}` });
+  }
   return out;
+};
+
+/**
+ * The two sums of one visit. Pure. `asked` is every file with its bytes and the moment it was first asked for;
+ * `buttonAt` the moment the Sit down button was in the page with its still shown (null: never before the game
+ * was ready); `readyAt` the moment the game said it was ready (or the visit gave up); `startedAt` the moment
+ * the page was asked for. The first sum is what was asked for up to `buttonAt` and is the one held to
+ * budgets.site.firstLoadMb; the second is everything asked for until the game was ready, with no limit.
+ */
+export const loadSums = (asked, { startedAt, buttonAt, readyAt, ready, why }) => {
+  const sum = (list) => ({ files: list.length, bytes: list.reduce((n, f) => n + f.bytes, 0) });
+  const plain = (list) => list.map((f) => ({ file: f.file, bytes: f.bytes }));
+  const whole = { ...sum(asked), seconds: (readyAt - startedAt) / 1000, ready, list: plain(asked) };
+  if (buttonAt === null) return { first: { ...sum(asked), ready, why, until: "no button", seconds: whole.seconds, list: plain(asked) }, untilReady: whole };
+  const before = asked.filter((f) => f.at <= buttonAt);
+  return { first: { ...sum(before), ready, why, until: "button", seconds: (buttonAt - startedAt) / 1000, list: plain(before) }, untilReady: whole };
+};
+
+/** The line printed in every run for the second sum. Pure. */
+export const untilReadyLine = (u) => `NOTE  asked for until ${u.ready ? "the game said it was ready" : "the visit ended (the game never said it was ready)"}: ${u.files} files, ${u.bytes} bytes (${mb(u.bytes)}), ${u.seconds.toFixed(1)} s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.`;
+
+/** Runs in the page before any of its code: writes down the moment the Sit down button is there with its still. */
+const watchForButton = () => {
+  const shown = () => !!document.getElementById("sit") && !!document.body && document.body.dataset.picture === "still" && !!document.querySelector("#still > *");
+  const look = () => {
+    if (window.__hostcheckButtonAt === undefined && shown()) window.__hostcheckButtonAt = Date.now();
+  };
+  new MutationObserver(look).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-picture"] });
+  look();
 };
 
 /** The paths index.html asks for that are not relative. */
@@ -175,6 +215,7 @@ const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", "
 export const serve = (dir) =>
   new Promise((done, fail) => {
     const asked = new Map();
+    const askedAt = new Map();
     const missing = [];
     const server = createServer((req, res) => {
       let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
@@ -186,11 +227,13 @@ export const serve = (dir) =>
         return;
       }
       const body = readFileSync(file);
-      asked.set(relative(dir, file).split(sep).join("/"), body.length);
+      const name = relative(dir, file).split(sep).join("/");
+      asked.set(name, body.length);
+      if (!askedAt.has(name)) askedAt.set(name, Date.now());
       res.writeHead(200, { "content-type": types[extname(file).toLowerCase()] ?? "application/octet-stream", "content-length": body.length, "cache-control": "no-store" }).end(body);
     });
     server.once("error", fail);
-    server.listen(0, "127.0.0.1", () => done({ server, asked, missing, address: `http://127.0.0.1:${server.address().port}/`, close: () => new Promise((r) => server.close(r)) }));
+    server.listen(0, "127.0.0.1", () => done({ server, asked, askedAt, missing, address: `http://127.0.0.1:${server.address().port}/`, close: () => new Promise((r) => server.close(r)) }));
   });
 
 // Runs in the page: is the feature allowed where the game is, and is the game the top page.
@@ -218,6 +261,8 @@ export const visit = async (dir, feature) => {
       outside.push(url);
       return route.abort();
     });
+    await page.addInitScript(watchForButton);
+    const startedAt = Date.now();
     await page.goto(site.address, { waitUntil: "load", timeout: 600000 });
     // The game sets window.vrPoker once its start has asked which sound set this browser decodes (src/main.ts), which is
     // after the page's load: wait for it as tools/lib/frozen.mjs does, and say so when it never comes.
@@ -232,8 +277,10 @@ export const visit = async (dir, feature) => {
         return { ready: false, why: String(e && e.message ? e.message : e).slice(0, 200) };
       }
     });
+    const readyAt = Date.now();
+    const buttonAt = await page.evaluate(() => (typeof window.__hostcheckButtonAt === "number" ? window.__hostcheckButtonAt : null));
     const seen = await page.evaluate(pageProbe, feature);
-    return { address: site.address, asked: [...site.asked].map(([file, bytes]) => ({ file, bytes })), missing: site.missing, outside, ...state, probe: seen, console: consoleLines.filter((l) => /^(error|pageerror)/.test(l)).slice(0, 8) };
+    return { address: site.address, startedAt, buttonAt, readyAt, asked: [...site.asked].map(([file, bytes]) => ({ file, bytes, at: site.askedAt.get(file) })), missing: site.missing, outside, ...state, probe: seen, console: consoleLines.filter((l) => /^(error|pageerror)/.test(l)).slice(0, 8) };
   } finally {
     await browser.close();
     await site.close();
@@ -294,8 +341,10 @@ const run = async (argv) => {
   } catch (e) {
     visitError = oneLine(e);
   }
-  const first = seen ? { files: seen.asked.length, bytes: seen.asked.reduce((n, f) => n + f.bytes, 0), ready: seen.ready, why: seen.why } : null;
+  const sums = seen ? loadSums(seen.asked, seen) : null;
+  const first = sums ? sums.first : null;
   for (const s of sizeLines(files, cfg, first)) l.say(s.pass, s.name, s.detail);
+  if (sums) console.log(untilReadyLine(sums.untilReady));
   const absolute = absolutePaths(readFileSync(join(dist, "index.html"), "utf8"));
   l.say(absolute.length === 0, "index.html asks only for relative paths", absolute.length ? `not relative: ${absolute.join(", ")}` : "every src and href is relative");
   if (!seen) l.say(false, "the site opens as its own page", `the visit could not be made: ${visitError}`);
@@ -360,7 +409,8 @@ const run = async (argv) => {
     files: files.length,
     totalBytes: files.reduce((n, f) => n + f.bytes, 0),
     largest: [...files].sort((x, y) => y.bytes - x.bytes).slice(0, 6),
-    firstLoad: seen ? { ...first, list: seen.asked } : null,
+    firstLoad: first,
+    untilReady: sums ? sums.untilReady : null,
     sound: { strict: !!o.strict, manifest: manifestFile?.file ?? null, shipped: !!manifest, warn: sound.warn, sets: sound.sets, named: sound.named, missing: sound.missing },
     credits: { read: "the text of the built JavaScript: every .js, .mjs and .html file of the build", music: credits[0].music, lines: credits[0].lines, oldSentence: { words: OLD_SENTENCE, files: credits[1].files } },
     xrCheck: { feature, servedAsItsOwnPage: seen ? seen.probe : null, liveAddress: live },

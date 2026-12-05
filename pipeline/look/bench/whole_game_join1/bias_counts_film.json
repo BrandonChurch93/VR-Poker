@@ -1,0 +1,183 @@
+{
+ "about": "Made by pipeline/look/bench/whole_game_join1/biascount.py. Ratio = (luma after + 1) / (luma before + 1), 8-bit.",
+ "tier": "film",
+ "regions": {
+  "sal": {
+   "ellipse": [
+    0.47,
+    0.45,
+    0.15,
+    0.27
+   ],
+   "points": 529520,
+   "darkerThan0.95": 1,
+   "brighterThan1.05": 1,
+   "darkerWithNoDarkerNeighbour": 1,
+   "brighterWithNoBrighterNeighbour": 1,
+   "meanLumaBefore": 97.992,
+   "meanLumaAfter": 97.992,
+   "leastRatio": 0.9485,
+   "largestRatio": 1.0714,
+   "samePoints": 529516,
+   "wholeFrame": {
+    "points": 4161600,
+    "darkerThan0.95": 2,
+    "brighterThan1.05": 1,
+    "darkerWithNoDarkerNeighbour": 2,
+    "samePoints": 4161558
+   },
+   "before": {
+    "file": "bias_before_sal_3x_film.png",
+    "sha256": "0e3252b850a7bd78ec2008a809458906c1fb049a5a243f5b3c63b285dab3d919",
+    "commit": "5094c8785d7a06309ed2aca5b6ab539863a3ba93",
+    "lampShadowBias": -0.002,
+    "onTheHeadMount": [
+     "head",
+     "cigar_1",
+     "cigar_2",
+     "cigar_3",
+     "cigar_4",
+     "eyeball_L_1",
+     "eyeball_L_2",
+     "eyeball_R_1",
+     "eyeball_R_2"
+    ]
+   },
+   "after": {
+    "file": "bias_after_sal_3x_film.png",
+    "sha256": "cd836b9950b7d442a498433b7d9fe7bd716c95e947461a29c8a8b81ae7d9cee5",
+    "commit": "fe8a106d8839e4cc5e5c5d9cb070797ec3e30321",
+    "lampShadowBias": -0.0002,
+    "onTheHeadMount": [
+     "head",
+     "cigar_1",
+     "cigar_2",
+     "cigar_3",
+     "cigar_4",
+     "eyeball_L_1",
+     "eyeball_L_2",
+     "eyeball_R_1",
+     "eyeball_R_2"
+    ]
+   }
+  },
+  "vince": {
+   "ellipse": [
+    0.475,
+    0.34,
+    0.165,
+    0.345
+   ],
+   "points": 743527,
+   "darkerThan0.95": 0,
+   "brighterThan1.05": 0,
+   "darkerWithNoDarkerNeighbour": 0,
+   "brighterWithNoBrighterNeighbour": 0,
+   "meanLumaBefore": 68.217,
+   "meanLumaAfter": 68.217,
+   "leastRatio": 1.0,
+   "largestRatio": 1.0,
+   "samePoints": 743527,
+   "wholeFrame": {
+    "points": 4161600,
+    "darkerThan0.95": 0,
+    "brighterThan1.05": 0,
+    "darkerWithNoDarkerNeighbour": 0,
+    "samePoints": 4161600
+   },
+   "before": {
+    "file": "bias_before_vince_3x_film.png",
+    "sha256": "daaa83e5e287596218a82e3d0e7cbe33c8209c36b01e5ffb2383639279c0507e",
+    "commit": "5094c8785d7a06309ed2aca5b6ab539863a3ba93",
+    "lampShadowBias": -0.002,
+    "onTheHeadMount": [
+     "head_1",
+     "head_2",
+     "eyeball_L_1",
+     "eyeball_L_2",
+     "eyeball_R_1",
+     "eyeball_R_2",
+     "toothpick"
+    ]
+   },
+   "after": {
+    "file": "bias_after_vince_3x_film.png",
+    "sha256": "daaa83e5e287596218a82e3d0e7cbe33c8209c36b01e5ffb2383639279c0507e",
+    "commit": "fe8a106d8839e4cc5e5c5d9cb070797ec3e30321",
+    "lampShadowBias": -0.0002,
+    "onTheHeadMount": [
+     "head_1",
+     "head_2",
+     "eyeball_L_1",
+     "eyeball_L_2",
+     "eyeball_R_1",
+     "eyeball_R_2",
+     "toothpick"
+    ]
+   }
+  },
+  "donnie": {
+   "ellipse": [
+    0.52,
+    0.4,
+    0.2,
+    0.35
+   ],
+   "points": 915182,
+   "darkerThan0.95": 0,
+   "brighterThan1.05": 0,
+   "darkerWithNoDarkerNeighbour": 0,
+   "brighterWithNoBrighterNeighbour": 0,
+   "meanLumaBefore": 78.27,
+   "meanLumaAfter": 78.27,
+   "leastRatio": 1.0,
+   "largestRatio": 1.0,
+   "samePoints": 915182,
+   "wholeFrame": {
+    "points": 4161600,
+    "darkerThan0.95": 0,
+    "brighterThan1.05": 0,
+    "darkerWithNoDarkerNeighbour": 0,
+    "samePoints": 4161600
+   },
+   "before": {
+    "file": "bias_before_donnie_3x_film.png",
+    "sha256": "7cfdadc0231b3c9ba31ce4e4f9f47041c1117aa4fe95a39879db5c40dfbee666",
+    "commit": "5094c8785d7a06309ed2aca5b6ab539863a3ba93",
+    "lampShadowBias": -0.002,
+    "onTheHeadMount": [
+     "brow_L",
+     "brow_R",
+     "eyeball_L",
+     "eyeball_R",
+     "fringe",
+     "gums",
+     "hair",
+     "head",
+     "mustache",
+     "teeth_lower",
+     "teeth_upper"
+    ]
+   },
+   "after": {
+    "file": "bias_after_donnie_3x_film.png",
+    "sha256": "7cfdadc0231b3c9ba31ce4e4f9f47041c1117aa4fe95a39879db5c40dfbee666",
+    "commit": "fe8a106d8839e4cc5e5c5d9cb070797ec3e30321",
+    "lampShadowBias": -0.0002,
+    "onTheHeadMount": [
+     "brow_L",
+     "brow_R",
+     "eyeball_L",
+     "eyeball_R",
+     "fringe",
+     "gums",
+     "hair",
+     "head",
+     "mustache",
+     "teeth_lower",
+     "teeth_upper"
+    ]
+   }
+  }
+ }
+}

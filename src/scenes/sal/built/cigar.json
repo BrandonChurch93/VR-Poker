@@ -1,11 +1,29 @@
 {
-  "about": "Made by `npm run sal:played` from the body's record (out/work/sal/record.seated.film.json). Do not edit by hand. The step the cigar leaves his mouth for a hand (`out`) and the step it is back (`back`), for each performance whose record reaches the pose `puff_reach` twice; `steps` is the performance's length then: the player leaves the cigar in his mouth when the file's length is another.",
+  "about": "Made by `npm run sal:built` from the body's record (record.seated.film.json). Do not edit by hand. The step the cigar leaves his mouth for a hand (`out`) and the step it is back (`back`), for each performance whose record has the key `cigar` (`close.step` and `back.step`; an older record without the key: each performance that reaches the pose `puff_reach` twice); `steps` is the performance's length then: the player leaves the cigar in his mouth when the file's length is another.",
   "performances": {
     "sal.action.idle-at-the-table.2": {
       "hand": "R",
-      "out": 5,
-      "back": 49,
-      "steps": 68
+      "out": 6,
+      "back": 50,
+      "steps": 71
+    },
+    "sal.action.sip.1": {
+      "hand": "R",
+      "out": 10,
+      "back": 43,
+      "steps": 60
+    },
+    "sal.action.sip.2": {
+      "hand": "R",
+      "out": 10,
+      "back": 55,
+      "steps": 72
+    },
+    "sal.action.sip.3": {
+      "hand": "R",
+      "out": 10,
+      "back": 26,
+      "steps": 42
     }
   }
 }

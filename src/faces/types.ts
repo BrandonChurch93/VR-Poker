@@ -20,6 +20,16 @@ export interface Seat {
   eyeHalfM?: number;
 }
 
+/** From the man's scene: a body laugh action in progress (actions.ts:laugh). */
+export interface BodyLaugh {
+  /** Tick the body's laugh action started (`s.actionSince`). */
+  since: number;
+  /** Tick the body's laugh action ends (`s.actionUntil`). */
+  until: number;
+  /** 0 to 1: the body clip's mouth-opening pulse at this tick (`told.mouthOpen`). */
+  open: number;
+}
+
 /** From the man's scene: face numbers that belong to a body action, each 0 to 1. All optional. */
 export interface BodyFace {
   /** A draw on the cigar: the lips close on it and the cheeks pull in. */
@@ -28,6 +38,8 @@ export interface BodyFace {
   smile?: number;
   /** Brows up (above 0) or down (below 0), -1 to 1. */
   brow?: number;
+  /** Present while the man's body action is `laugh`: eases in/out and pulses jaw/lips/eyes/cheeks. */
+  laugh?: BodyLaugh;
 }
 
 /** Numbers of the head itself (CONTRACT, section 8). Until the head file carries them, the STATED ones. */

@@ -16,6 +16,26 @@ export const handsTuning = {
   /** A knock: the real hand meets the felt at least this fast, and not again inside the second number. */
   knockMetresPerSecond: 0.3,
   knockAgainSeconds: 0.3,
+  /**
+   * The knock that is the player's move (ruling B376). A strike on bare felt or rail is his knock when the tracked
+   * hand has come back up `tapLiftM` above the surface it struck within `tapLiftSeconds`, and between the strike and
+   * that tick has taken nothing, closed from open on nothing, touched none of his cards and slid none. The move goes
+   * out on the tick of the lift. A fingertip touches a card when its middle is over the card and it is no more than
+   * `tapTouchM` above the felt (above the hand's lowest point, when the tracked hand has sunk into the felt); a card
+   * has been slid when it lies `tapSlidM` from where it lay. A fist's folded fingers are not counted as on a card.
+   * A hand that strikes and stays down, open or a fist, sends none.
+   */
+  tapLiftM: 0.02,
+  tapLiftSeconds: 0.5,
+  tapTouchM: 0.004,
+  tapSlidM: 0.002,
+  /**
+   * A closed hand carried sideways over the table faster than this takes no whole-hand thing it was not told to take
+   * by name: a fist made before the reach and carried past the player's glass is on its way somewhere, not a hand on
+   * the glass. Measured over the same grid: a carried fist took the glass at 0.79, 0.86 and 1.03 m/s; every take on
+   * purpose (936 of them) was made at 0 m/s sideways. (Ruling B360, 2 ii.)
+   */
+  carryMetresPerSecond: 0.4,
   /** The watch shows when the back of the left wrist faces the eyes this squarely (cosine) and within this distance. */
   watchFacing: 0.85,
   watchWithinM: 0.6,
@@ -28,6 +48,8 @@ export const handsTuning = {
   fanApproachMetresPerSecond: 0.15,
   /** kit/02-SUBJECT.md, Help: "two things to press and hold for a second". */
   watchHoldSeconds: 1,
+  /** Minimum gap between consecutive watch.help button taps, seconds (prevents fingertip tremble floods). */
+  watchTapAgainSeconds: 0.25,
   /** The fan faces a man when its faces point at his eyes this squarely (cosine). */
   facesMen: 0.5,
   /** A thing counts as laid down, not thrown, below this speed of the real hand, metres a second. */

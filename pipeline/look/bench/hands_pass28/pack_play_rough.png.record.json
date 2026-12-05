@@ -1,0 +1,269 @@
+{
+  "made": "Dec 5, 2026, 12:30 AM MT",
+  "agent": "lead",
+  "commit": "929519e882465a193a7d9f10c25f4f88d9e2738c",
+  "configSha256": "750a2e1e2652662e1c975cb28768d3d79a6a9fdecdfd747fb312ec23ab7959b5",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the hands' fixed test view pack_play",
+  "marks": {
+    "left": [
+      648,
+      646
+    ],
+    "right": [
+      1929,
+      860
+    ]
+  },
+  "tier": "rough",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "handsDir": "/home/user/workspace/VR-Poker/public/models/hands",
+  "smallShadows": false,
+  "sleeve": "as the shot says",
+  "view": "pack_play",
+  "page": "seat",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      -0.07864095548005498,
+      0.8774916674797624,
+      0.4627307590920778
+    ],
+    "fov": 46.666666666666664
+  },
+  "mmPerPx": null,
+  "note": "the two cards held up; a fist down on the felt; from the seat, 1.5x",
+  "hands": [
+    {
+      "side": "left",
+      "wrist": {
+        "p": [
+          -0.3108934722708096,
+          0.961416205672612,
+          0.5803050142130941
+        ],
+        "q": [
+          0.3974703527639853,
+          0.08434525643601773,
+          -0.8005204067754643,
+          -0.44053456167077354
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.3,
+        0.27,
+        0.33,
+        0.75,
+        0.8
+      ],
+      "around": 0,
+      "grip": "the two cards (the card fan's grip)",
+      "gripName": "card fan",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "card",
+          "deepestMm": 0.14,
+          "pointsOver1mm": 0,
+          "pointsWithin20mm": 896
+        },
+        {
+          "thing": "card",
+          "deepestMm": 0.09,
+          "pointsOver1mm": 0,
+          "pointsWithin20mm": 921
+        }
+      ],
+      "joints": {
+        "wrist": [
+          -0.31089,
+          0.96142,
+          0.58031
+        ],
+        "thumb-tip": [
+          -0.25052,
+          0.99721,
+          0.51539
+        ],
+        "index-finger-tip": [
+          -0.21287,
+          0.98002,
+          0.49377
+        ],
+        "middle-finger-tip": [
+          -0.19528,
+          0.96728,
+          0.51149
+        ],
+        "ring-finger-tip": [
+          -0.22295,
+          0.96613,
+          0.56252
+        ],
+        "pinky-finger-tip": [
+          -0.23059,
+          0.9398,
+          0.56731
+        ],
+        "middle-finger-phalanx-proximal": [
+          -0.26239,
+          0.95288,
+          0.52702
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          0.12294558781116754,
+          0.805034864670917,
+          0.4688367634335026
+        ],
+        "q": [
+          0,
+          0.09853761796664219,
+          0,
+          0.9951333266680701
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.5,
+        0.85,
+        0.85,
+        0.85,
+        0.85
+      ],
+      "grip": "fist on the felt (knockPose)",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [],
+      "joints": {
+        "wrist": [
+          0.12295,
+          0.80503,
+          0.46884
+        ],
+        "thumb-tip": [
+          0.0892,
+          0.76807,
+          0.39782
+        ],
+        "index-finger-tip": [
+          0.07827,
+          0.75279,
+          0.39499
+        ],
+        "middle-finger-tip": [
+          0.104,
+          0.7495,
+          0.40837
+        ],
+        "ring-finger-tip": [
+          0.12191,
+          0.75846,
+          0.40413
+        ],
+        "pinky-finger-tip": [
+          0.14188,
+          0.77434,
+          0.39635
+        ],
+        "middle-finger-phalanx-proximal": [
+          0.1,
+          0.80503,
+          0.4
+        ]
+      }
+    }
+  ],
+  "things": [
+    {
+      "kind": "card",
+      "shape": "box",
+      "size": [
+        0.0635,
+        0.0003,
+        0.089
+      ],
+      "pose": {
+        "p": [
+          -0.22721283139827236,
+          1.0026504291425156,
+          0.48068997372960953
+        ],
+        "q": [
+          0.2609697657928907,
+          -0.15049984247795997,
+          -0.13527328093463215,
+          0.9438992097789324
+        ]
+      }
+    },
+    {
+      "kind": "card",
+      "shape": "box",
+      "size": [
+        0.0635,
+        0.0003,
+        0.089
+      ],
+      "pose": {
+        "p": [
+          -0.2139571166524929,
+          0.9974956005767861,
+          0.4854149744462463
+        ],
+        "q": [
+          0.24616119370798775,
+          -0.24398080531823402,
+          -0.16065103070583373,
+          0.9241586874999759
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "calls": 117,
+    "triangles": 62254,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 121,
+    "textures": 47,
+    "programs": 41,
+    "perSample": {
+      "calls": 115,
+      "triangles": 62250
+    }
+  },
+  "seconds": 17.8
+}

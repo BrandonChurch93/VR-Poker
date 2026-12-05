@@ -1,0 +1,564 @@
+{
+  "made": "Dec 4, 2026, 3:16 PM MT",
+  "agent": "lead",
+  "commit": "70d77c0695a35eab97565731bf41b22e1d2174b8",
+  "configSha256": "750a2e1e2652662e1c975cb28768d3d79a6a9fdecdfd747fb312ec23ab7959b5",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the hands' fixed test view grips3_side",
+  "tier": "film",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "view": "grips3_side",
+  "page": "studio",
+  "camera": {
+    "place": [
+      0,
+      1.12,
+      1.2999999999999998
+    ],
+    "aim": [
+      0,
+      1.12,
+      -0.6
+    ],
+    "fov": 13.417210106897317
+  },
+  "mmPerPx": 0.29100000000000004,
+  "note": null,
+  "hands": [
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          -0.33368000000000003,
+          1.0450000000000002,
+          -0.6
+        ],
+        "q": [
+          -0.4351621464935993,
+          -0.5573454101893038,
+          0.5573454101893037,
+          -0.4351621464935993
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.444,
+        0.6086,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "grip": "lamp chain",
+      "gripName": "pinch",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "lamp_chain",
+          "deepestMm": 3.89,
+          "pointsOver1mm": 449,
+          "pointsWithin20mm": 16132
+        }
+      ],
+      "joints": {
+        "wrist": [
+          -0.33368,
+          1.045,
+          -0.6
+        ],
+        "thumb-tip": [
+          -0.35497,
+          1.12415,
+          -0.55894
+        ],
+        "index-finger-tip": [
+          -0.37628,
+          1.13687,
+          -0.55736
+        ],
+        "middle-finger-tip": [
+          -0.38299,
+          1.10294,
+          -0.5808
+        ],
+        "ring-finger-tip": [
+          -0.3791,
+          1.10437,
+          -0.60058
+        ],
+        "pinky-finger-tip": [
+          -0.36979,
+          1.10958,
+          -0.62463
+        ],
+        "middle-finger-phalanx-proximal": [
+          -0.3315,
+          1.117,
+          -0.59127
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          -0.20020800000000002,
+          1.0450000000000002,
+          -0.6
+        ],
+        "q": [
+          -0.4351621464935993,
+          -0.5573454101893038,
+          0.5573454101893037,
+          -0.4351621464935993
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.47519999999999996,
+        0.28900000000000003,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "grip": "ranking card",
+      "gripName": "pinch",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "lamp_chain",
+          "deepestMm": 0.61,
+          "pointsOver1mm": 0,
+          "pointsWithin20mm": 3594
+        },
+        {
+          "thing": "ranking_card",
+          "deepestMm": 0.25,
+          "pointsOver1mm": 0,
+          "pointsWithin20mm": 16264
+        }
+      ],
+      "joints": {
+        "wrist": [
+          -0.20021,
+          1.045,
+          -0.6
+        ],
+        "thumb-tip": [
+          -0.22474,
+          1.12329,
+          -0.56096
+        ],
+        "index-finger-tip": [
+          -0.22441,
+          1.16727,
+          -0.5589
+        ],
+        "middle-finger-tip": [
+          -0.24952,
+          1.10294,
+          -0.5808
+        ],
+        "ring-finger-tip": [
+          -0.24563,
+          1.10437,
+          -0.60058
+        ],
+        "pinky-finger-tip": [
+          -0.23632,
+          1.10958,
+          -0.62463
+        ],
+        "middle-finger-phalanx-proximal": [
+          -0.19803,
+          1.117,
+          -0.59127
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          -0.066736,
+          1.0450000000000002,
+          -0.6
+        ],
+        "q": [
+          -0.4351621464935993,
+          -0.5573454101893038,
+          0.5573454101893037,
+          -0.4351621464935993
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.3504,
+        0.5474000000000001,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "grip": "cigar",
+      "gripName": "pinch",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "cigar",
+          "deepestMm": 8.86,
+          "pointsOver1mm": 1462,
+          "pointsWithin20mm": 17450
+        }
+      ],
+      "joints": {
+        "wrist": [
+          -0.06674,
+          1.045,
+          -0.6
+        ],
+        "thumb-tip": [
+          -0.08477,
+          1.12414,
+          -0.55196
+        ],
+        "index-finger-tip": [
+          -0.1075,
+          1.1435,
+          -0.55673
+        ],
+        "middle-finger-tip": [
+          -0.11605,
+          1.10294,
+          -0.5808
+        ],
+        "ring-finger-tip": [
+          -0.11216,
+          1.10437,
+          -0.60058
+        ],
+        "pinky-finger-tip": [
+          -0.10284,
+          1.10958,
+          -0.62463
+        ],
+        "middle-finger-phalanx-proximal": [
+          -0.06455,
+          1.117,
+          -0.59127
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          0.066736,
+          1.0450000000000002,
+          -0.6
+        ],
+        "q": [
+          -0.4351621464935993,
+          -0.5573454101893038,
+          0.5573454101893037,
+          -0.4351621464935993
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.2616,
+        0.4828,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "grip": "cigar cutter",
+      "gripName": "pinch",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "cigar_cutter",
+          "deepestMm": 3,
+          "pointsOver1mm": 262,
+          "pointsWithin20mm": 15639
+        }
+      ],
+      "joints": {
+        "wrist": [
+          0.06674,
+          1.045,
+          -0.6
+        ],
+        "thumb-tip": [
+          0.05161,
+          1.12312,
+          -0.54539
+        ],
+        "index-finger-tip": [
+          0.02891,
+          1.1503,
+          -0.55648
+        ],
+        "middle-finger-tip": [
+          0.01742,
+          1.10294,
+          -0.5808
+        ],
+        "ring-finger-tip": [
+          0.02132,
+          1.10437,
+          -0.60058
+        ],
+        "pinky-finger-tip": [
+          0.03063,
+          1.10958,
+          -0.62463
+        ],
+        "middle-finger-phalanx-proximal": [
+          0.06892,
+          1.117,
+          -0.59127
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          0.20020800000000002,
+          1.0450000000000002,
+          -0.6
+        ],
+        "q": [
+          -0.4351621464935993,
+          -0.5573454101893038,
+          0.5573454101893037,
+          -0.4351621464935993
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.47519999999999996,
+        0.2856,
+        0.234,
+        0.9,
+        0.9
+      ],
+      "grip": "house card",
+      "gripName": "pinch",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "house_card",
+          "deepestMm": 0.5,
+          "pointsOver1mm": 0,
+          "pointsWithin20mm": 16274
+        }
+      ],
+      "joints": {
+        "wrist": [
+          0.20021,
+          1.045,
+          -0.6
+        ],
+        "thumb-tip": [
+          0.17567,
+          1.12329,
+          -0.56096
+        ],
+        "index-finger-tip": [
+          0.17631,
+          1.16752,
+          -0.55898
+        ],
+        "middle-finger-tip": [
+          0.17041,
+          1.18064,
+          -0.58327
+        ],
+        "ring-finger-tip": [
+          0.15479,
+          1.10437,
+          -0.60058
+        ],
+        "pinky-finger-tip": [
+          0.1641,
+          1.10958,
+          -0.62463
+        ],
+        "middle-finger-phalanx-proximal": [
+          0.20239,
+          1.117,
+          -0.59127
+        ]
+      }
+    }
+  ],
+  "things": [
+    {
+      "kind": "lamp_chain",
+      "shape": "disc",
+      "size": [
+        0.008,
+        0.24,
+        0.008
+      ],
+      "pose": {
+        "p": [
+          -0.368302457825671,
+          1.1260285199435116,
+          -0.5599767750562815
+        ],
+        "q": [
+          -0.4351621464935993,
+          -0.5573454101893038,
+          0.5573454101893037,
+          -0.4351621464935993
+        ]
+      }
+    },
+    {
+      "kind": "ranking_card",
+      "shape": "box",
+      "size": [
+        0.065,
+        0.0005,
+        0.09
+      ],
+      "pose": {
+        "p": [
+          -0.23483045782567102,
+          1.1455285199435117,
+          -0.5599767750562815
+        ],
+        "q": [
+          -0.5573454101893038,
+          0.43516214649359924,
+          -0.43516214649359924,
+          -0.5573454101893037
+        ]
+      }
+    },
+    {
+      "kind": "cigar",
+      "shape": "box",
+      "size": [
+        0.018,
+        0.018,
+        0.13
+      ],
+      "pose": {
+        "p": [
+          -0.10135845782567098,
+          1.1260285199435116,
+          -0.5599767750562815
+        ],
+        "q": [
+          -0.4351621464935993,
+          -0.5573454101893038,
+          0.5573454101893037,
+          -0.4351621464935993
+        ]
+      }
+    },
+    {
+      "kind": "cigar_cutter",
+      "shape": "box",
+      "size": [
+        0.06,
+        0.006,
+        0.03
+      ],
+      "pose": {
+        "p": [
+          0.03211354217432903,
+          1.1260285199435116,
+          -0.5599767750562815
+        ],
+        "q": [
+          -0.4351621464935993,
+          -0.5573454101893038,
+          0.5573454101893037,
+          -0.4351621464935993
+        ]
+      }
+    },
+    {
+      "kind": "house_card",
+      "shape": "box",
+      "size": [
+        0.19,
+        0.001,
+        0.125
+      ],
+      "pose": {
+        "p": [
+          0.16558554217432903,
+          1.1635285199435117,
+          -0.5599767750562815
+        ],
+        "q": [
+          -0.5573454101893038,
+          0.43516214649359924,
+          -0.43516214649359924,
+          -0.5573454101893037
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "calls": 881,
+    "triangles": 26375618,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 60,
+    "textures": 75,
+    "programs": 35,
+    "perSample": {
+      "calls": 54,
+      "triangles": 1648474
+    }
+  },
+  "seconds": 137.3,
+  "keptAs": "JPEG quality 92 of the runner's PNG"
+}

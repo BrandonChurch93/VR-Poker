@@ -157,7 +157,7 @@ export interface ThingsSlice {
   /** What happened to the loose things THIS tick, in order. Emptied at the start of the things system's step. (Added by table_builder.) */
   happened: ThingHappening[];
   /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
-  handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean; knockTick?: number }>;
+  handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean; knockTick?: number; /** The hand's velocity in each of its last few ticks, newest last: what a throw is read from. (Added by table_builder_twenty, ruling B356.) */ moved?: Vec3[] }>;
   /**
    * A deal the game has named and the dealer's hands have not begun (rulings B112 and B133): the cards of
    * each seat dealt, the seats in the game's order, and the tick the table was told. Null when no deal
@@ -205,6 +205,13 @@ export interface HandsSlice {
   moves: PlayerInput[];
   /** Presses read this tick (see Inputs.presses). Emptied each tick. */
   presses: string[];
+  /**
+   * For ONE tick, the side of an open hand that tapped the player's own lying cards and came up again while a check
+   * would be legal (it is his turn with no bet to answer); null on every other tick. No move is sent for such a tap
+   * (the lead's ruling B399, point 3): the words in the world read this to tell him to knock on the felt. Set to
+   * null at the start of the hands' step, then filled.
+   */
+  cardsTapped: HandSide | null;
   /** True: a made-up player plays the player's moves (autopilot, and a take or preset that says so). Set by the engine before init. */
   autoplay: boolean;
   /** The hands' own working state (src/hands/state.ts): the real hands, their speed, where each held thing is, the watch, the reader's memory. Added by hands_builder, Dec 2, 2026. */
@@ -870,7 +877,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     preset,
     game: { started: false, view: null, pending: null, happenings: [], happeningsBefore: 0, waitingSince: 0, stepNumber: 0, over: false },
     things: { list: [], made: {}, happened: [], handWas: { left: { p: [-0.18, y + 0.03, 0.42], holds: null }, right: { p: [0.18, y + 0.03, 0.42], holds: null } }, waitingDeal: null },
-    hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [], autoplay: false, more: emptyHandsMore(stillHand("left", y).wrist, stillHand("right", y).wrist) },
+    hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [], cardsTapped: null, autoplay: false, more: emptyHandsMore(stillHand("left", y).wrist, stillHand("right", y).wrist) },
     men: { Donnie: stillMan(), Vince: stillMan(), Sal: stillMan() },
     room: {
       lamp: { on: true, swing: 0, swingSpeed: 0, pulls: 0, swingZ: 0, swingZSpeed: 0, level: 1, changedAt: -1, chainHeldBy: null, chainGrabY: 0, chainPull: 0, chainArmed: true, touched: false },
