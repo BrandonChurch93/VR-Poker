@@ -1,0 +1,126 @@
+{
+ "file": "donnie-head.rough.p1.glb",
+ "bytesBefore": 3068752,
+ "sha256Before": "de29246b73d9951f67af074e6bdb16fe79291c600b967d1e5e8eaac2ad2e4cfc",
+ "mesh": "head",
+ "points": 6206,
+ "triangles": 10634,
+ "shapes": 57,
+ "picture": 1024,
+ "rule": {
+  "box_mm": [
+   50.0,
+   -34.0,
+   38.0,
+   -98.0,
+   -44.0
+  ],
+  "hairClear_mm": 5.0,
+  "apart_mm": 1.0,
+  "facingApart_deg": 90.0,
+  "wholeFromShare": 0.25,
+  "thinUnderOneIn": 5.0,
+  "nearestSoundTexels": 6
+ },
+ "ears": {
+  "hisLeft": {
+   "trianglesInTheBox": 768,
+   "clearOfTheHair": 437,
+   "squeezedAndClear": 75,
+   "earTexels": 16453,
+   "soundTexels": 4733,
+   "texelsSharedByPlacesApartOrFacesTurned": 1312,
+   "ofThemByFacesTurnedOnly": 93,
+   "ofThemDarkInAClearTriangle": 7,
+   "texelsOfSqueezedTrianglesMore": 399,
+   "trianglesRepaintedWhole": 103,
+   "texelsThatAdds": 1120,
+   "gutterTexelsBesideThem": 149,
+   "leftBecauseATriangleOutsideTheBoxReadsThem": 0,
+   "texelsRepainted": 2980,
+   "reachToTheSoundTexels_mm_50_95_max": [
+    1.13,
+    3.67,
+    5.62
+   ],
+   "colourBefore_mean": [
+    215.3,
+    137.2,
+    130.5
+   ],
+   "colourAfter_mean": [
+    208.9,
+    134.3,
+    127.8
+   ],
+   "repaintedThatWereUnder100": 7
+  },
+  "hisRight": {
+   "trianglesInTheBox": 762,
+   "clearOfTheHair": 435,
+   "squeezedAndClear": 65,
+   "earTexels": 16527,
+   "soundTexels": 5018,
+   "texelsSharedByPlacesApartOrFacesTurned": 1321,
+   "ofThemByFacesTurnedOnly": 181,
+   "ofThemDarkInAClearTriangle": 0,
+   "texelsOfSqueezedTrianglesMore": 378,
+   "trianglesRepaintedWhole": 71,
+   "texelsThatAdds": 799,
+   "gutterTexelsBesideThem": 191,
+   "leftBecauseATriangleOutsideTheBoxReadsThem": 3,
+   "texelsRepainted": 2686,
+   "reachToTheSoundTexels_mm_50_95_max": [
+    1.2,
+    3.87,
+    5.73
+   ],
+   "colourBefore_mean": [
+    213.9,
+    135.0,
+    128.3
+   ],
+   "colourAfter_mean": [
+    205.6,
+    131.4,
+    125.0
+   ],
+   "repaintedThatWereUnder100": 0
+  }
+ },
+ "pictures": {
+  "colour": {
+   "name": "donnie_clay_face-colour.rough",
+   "format": "PNG",
+   "bytesBefore": 421701,
+   "bytesAfter": 422254,
+   "texelsRepainted": 5666,
+   "texelsNotRepaintedMovedByWritingAgain": {
+    "largest": 0,
+    "mean": 0.0,
+    "texelsMoved": 0,
+    "movedOver4": 0
+   }
+  },
+  "normal": {
+   "name": "donnie_clay_face-normal.rough",
+   "format": "PNG",
+   "bytesBefore": 853871,
+   "bytesAfter": 846176,
+   "texelsRepainted": 5666,
+   "texelsNotRepaintedMovedByWritingAgain": {
+    "largest": 0,
+    "mean": 0.0,
+    "texelsMoved": 0,
+    "movedOver4": 0
+   }
+  }
+ },
+ "bytesAfter": 3061608,
+ "growsBy": -7144,
+ "sha256After": "1e8c4241c47e580e592b33fb29f6aa8f87851657663aa408f3b67cc1511512fd",
+ "blocksByteForByteTheSame": 163,
+ "blocks": 165,
+ "blocksWrittenAgain": 2,
+ "pointRowsChanged": 0
+}

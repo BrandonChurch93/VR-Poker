@@ -2,7 +2,7 @@
 are repainted in the colour picture from the ear's own sound texels nearby in space, and set flat in the normal picture.
 
     python3 ear_repaint.py --in <head>.glb --out <head>.glb [--mesh head] [--hair hair] [--mmAUnit 529.262] [--box 50,-34,38,-98,-44] [--skinPartNot 6]
-                           [--hairClear 5] [--apart 1] [--facing 90] [--thin 5] [--near 6] [--report x.json] [--dry 1]
+                           [--hairClear 5] [--apart 1] [--facing 90] [--thin 5] [--whole 0.25] [--near 6] [--report x.json] [--dry 1]
 
 The rule, by place and not by row. The ear: triangles of --mesh, none of whose points is of _PART --skinPartNot, with their middle in the box (mm in the
 file's frame). Of those, a triangle is "clear of the hair" when its middle stands over --hairClear mm from the hair's surface (the mesh --hair where the file
@@ -10,7 +10,8 @@ has one, and the triangles of _PART --skinPartNot where the mesh carries _PART);
 A texel is repainted when a triangle clear of the hair reads it and either (1) two triangles read it at places over --apart mm from one another in space,
 or facing over --facing degrees apart (the two faces of a thin fold), or it is under 100 and only triangles clear of the hair read it, or
 (2) the triangle reading it has under a --thin'th of the ear's middle count of texels a mm in its thinnest direction (squeezed in the picture: its inside
-and a one-texel band round it). A texel that a triangle from outside the ear's box also reads is left as it is and counted. A texel that no triangle's inside reads and that stands next to
+and a one-texel band round it). A triangle clear of the hair with --whole or more of the texels it reads so marked is repainted whole, so that no island of drawn texels is left inside it.
+A texel that a triangle from outside the ear's box also reads is left as it is and counted. A texel that no triangle's inside reads and that stands next to
 a repainted one (the gutter the page's smoothing reads) is repainted with it.
 Its new colour: the mean of the --near nearest sound texels in space (read by one place only, by a triangle clear of the hair and not squeezed, and not
 under 100), taken at each clear place that reads it and averaged. Its new normal: flat (128, 128, 255), so the point's own normal lights it.
@@ -23,7 +24,7 @@ import numpy as np
 from PIL import Image, JpegImagePlugin
 from scipy.spatial import cKDTree
 a = sys.argv[1:]; arg = dict(zip(a[0::2], a[1::2])); U = float(arg.get("--mmAUnit", 529.262)); BX = [float(v) for v in arg.get("--box", "50,-34,38,-98,-44").split(",")]; NAME = arg.get("--mesh", "head"); HAIRMESH = arg.get("--hair", "hair")
-HAIR = float(arg.get("--skinPartNot", 6)); CLEAR = float(arg.get("--hairClear", 5)); APART = float(arg.get("--apart", 1)); THIN = float(arg.get("--thin", 5)); NEAR = int(arg.get("--near", 6)); FACING = float(np.cos(np.radians(float(arg.get("--facing", 90)))))
+HAIR = float(arg.get("--skinPartNot", 6)); CLEAR = float(arg.get("--hairClear", 5)); APART = float(arg.get("--apart", 1)); THIN = float(arg.get("--thin", 5)); NEAR = int(arg.get("--near", 6)); WHOLE = float(arg.get("--whole", 0.25)); FACING = float(np.cos(np.radians(float(arg.get("--facing", 90)))))
 CT = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}; NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 raw = open(arg["--in"], "rb").read(); jl = struct.unpack("<I", raw[12:16])[0]; J = json.loads(raw[20:20 + jl]); b0 = 20 + jl + 8; B = bytearray(raw[b0:b0 + struct.unpack("<I", raw[20 + jl:24 + jl])[0]])
 def acc(i):
@@ -74,7 +75,7 @@ def cover(rows, band=0.0):
         if not ins.any(): continue
         yield t, (q[ins, 1].astype(np.int64)) * S + q[ins, 0].astype(np.int64), w[ins] @ P[T[t]]
 rep = dict(file=arg["--in"].split("/")[-1], bytesBefore=len(raw), sha256Before=hashlib.sha256(raw).hexdigest(), mesh=NAME, points=int(len(P)), triangles=int(len(T)), shapes=len(pr.get("targets", [])), picture=int(S),
-           rule=dict(box_mm=BX, hairClear_mm=CLEAR, apart_mm=APART, facingApart_deg=float(arg.get("--facing", 90)), thinUnderOneIn=THIN, nearestSoundTexels=NEAR), ears={})
+           rule=dict(box_mm=BX, hairClear_mm=CLEAR, apart_mm=APART, facingApart_deg=float(arg.get("--facing", 90)), wholeFromShare=WHOLE, thinUnderOneIn=THIN, nearestSoundTexels=NEAR), ears={})
 new = {k: v.copy() for k, v in pic.items()}; painted = np.zeros(S * S, bool); col = pic["colour"].reshape(-1, 3).astype(np.float64)
 for nm, sg in (("hisLeft", 1.0), ("hisRight", -1.0)):
     e = skin & (sg * c[:, 0] > BX[0]) & (c[:, 1] > BX[1]) & (c[:, 1] < BX[2]) & (c[:, 2] > BX[3]) & (c[:, 2] < BX[4]); rows = np.nonzero(e)[0]
@@ -100,6 +101,17 @@ for nm, sg in (("hisLeft", 1.0), ("hisRight", -1.0)):
     for i, l in band.items():
         if i not in bad: squeezed += 1
         bad.setdefault(i, []).extend(l)
+    # a triangle clear of the hair with --whole or more of the texels it reads to be repainted is repainted whole: no island of drawn texels is left inside it
+    whole = 0; wholeTex = 0; tex_of = {}
+    for i, l in reads.items():
+        for t, p in l:
+            if clear[t]: tex_of.setdefault(t, []).append((i, p))
+    for t, l in tex_of.items():
+        nb = sum(1 for i, _ in l if i in bad)
+        if nb < len(l) and nb >= WHOLE * len(l):
+            whole += 1
+            for i, p in l:
+                if i not in bad: wholeTex += 1; bad[i] = [p]
     left = [i for i in bad if i in outside]; [bad.pop(i) for i in left]
     # the gutter: a texel no triangle's inside reads, next to a repainted one (the page's smoothing between texels reads it), takes the mean place of its repainted neighbours
     gut = {}
@@ -110,7 +122,7 @@ for nm, sg in (("hisLeft", 1.0), ("hisRight", -1.0)):
                 if (dy or dx) and 0 <= j < S * S and 0 <= i % S + dx < S and j not in reads and j not in outside and j not in bad: gut.setdefault(j, []).append(np.mean(l, axis=0))
     bad.update(gut)
     o = dict(trianglesInTheBox=int(e.sum()), clearOfTheHair=int((e & clear).sum()), squeezedAndClear=int((thin & clear).sum()), earTexels=int(len(reads)), soundTexels=int(len(sound)),
-             texelsSharedByPlacesApartOrFacesTurned=int(shared), ofThemByFacesTurnedOnly=int(turned), ofThemDarkInAClearTriangle=int(darkClear), texelsOfSqueezedTrianglesMore=int(squeezed), gutterTexelsBesideThem=int(len(gut)), leftBecauseATriangleOutsideTheBoxReadsThem=int(len(left)), texelsRepainted=int(len(bad)))
+             texelsSharedByPlacesApartOrFacesTurned=int(shared), ofThemByFacesTurnedOnly=int(turned), ofThemDarkInAClearTriangle=int(darkClear), texelsOfSqueezedTrianglesMore=int(squeezed), trianglesRepaintedWhole=int(whole), texelsThatAdds=int(wholeTex), gutterTexelsBesideThem=int(len(gut)), leftBecauseATriangleOutsideTheBoxReadsThem=int(len(left)), texelsRepainted=int(len(bad)))
     if bad and sound:
         si = np.array([i for i, _ in sound]); stree = cKDTree(np.array([p for _, p in sound])); ids = np.array(list(bad)); own = np.repeat(np.arange(len(ids)), [len(bad[i]) for i in ids]); pl = np.concatenate([np.array(bad[i]) for i in ids])
         d, j = stree.query(pl, k=min(NEAR, len(si))); j = j.reshape(len(pl), -1); cc = col[si[j]].mean(1); acc_c = np.zeros((len(ids), 3)); cnt = np.zeros(len(ids)); np.add.at(acc_c, own, cc); np.add.at(cnt, own, 1)

@@ -107,3 +107,15 @@ smooth pink form. What stays: the creased fold through the hollow of the ear wit
 on film a small dark stepped mark by the lobe of his left ear, there before as well; on rough, under the soft light, two small stepped blocks on the rim
 of his left ear that the streaks covered before (cause not yet read). The ear after is plainer than a drawn ear: where it was repainted it has no
 drawn detail, only the points' own normals.
+
+## Proposal 2, second reading (4:56 PM), and where the work stands (B1184, 4:58 PM)
+
+The two stepped blocks on rough were islands of drawn normal texels left inside the flat part (seen in the picture itself). `ear_repaint.py` now also
+repaints whole every triangle clear of the hair that has a quarter or more of its texels marked (`--whole 0.25`). MEASURED at d946d098
+(`d946d098/repaint.rev2.<tier>.json`): triangles repainted whole film 114 / 112, rough 103 / 71; texels repainted film 12,868 / 12,020, rough 2,980 / 2,686;
+film file 9,977,896 -> 9,969,584 B (8,312 fewer), rough 3,068,752 -> 3,061,608 B (7,144 fewer); blocks the same 240 of 242 and 163 of 165.
+`pairs/pair6.*.jpg` are drawn with this reading; `pairs/pair3.film.*.jpg` with the first reading (the 3x pairs of the second reading and of rough were
+not drawn: the work stopped here). By eye on `pair6.rough.seatR.soft.jpg` the two stepped blocks are gone; two small flat facets stay (the shape).
+
+B1184 (lead, 4:58 PM): the ears counted here are the game net's ears laid on Brandon's; Brandon's word is to go on with his own files. The re-wind and
+the repaint are NOT taken as the mend. They stay here as measured. The ears are to come from Brandon's own surface as a piece each (next folder).
