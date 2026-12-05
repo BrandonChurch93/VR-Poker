@@ -1,0 +1,8 @@
+/tmp/gen/pass4/test_z.glb: sha256 781b45aab660db1cf253c5fab515641d0fc47aac0ae02d5e6ed7304226a5e999 (18815832 bytes), not checked against a record
+man sal  standing 1.494 m  base /tmp/gen/base  mode pass2  out /tmp/gen/pass4/b_test_z
+film: 7561192 bytes  sha256 bda1e3f2c789bedb8a0606a4833aed8ca0a24e187758655807fa8790c88c45bc  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 2438808
+  film colour: the file's images baked onto a layout made for the thinned mesh, saved as JPEG; images in the file 3: base colour 2048x2048 718,845 bytes; normal 2048x2048 1,152,043 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+rough: 4806236 bytes  sha256 27f8cc857559449a4fd8f28a1e69466a3443374c5a7523f3df88e07c0892e896  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 5193764
+  rough colour: the file's images baked onto a layout made for the thinned mesh, saved as JPEG; images in the file 3: base colour 1024x1024 273,431 bytes; normal 1024x1024 390,640 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+film body: 54997 triangles against the budget of 55038: within
+exit 0

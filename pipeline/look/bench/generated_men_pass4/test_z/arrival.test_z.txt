@@ -1,0 +1,29 @@
+ARRIVAL CHECK  sal  body  /tmp/gen/pass4/test_z.glb   (every number MEASURED on the file)
+  bytes / sha256                                 18,815,832 / 781b45aab660db1cf253c5fab515641d0fc47aac0ae02d5e6ed7304226a5e999
+  generator named in the file                    Khronos glTF Blender I/O v5.3.43
+  extensions used                                none
+  meshes / primitives / triangles only           1 / 1 / True
+  own rig: skins, joints, clips                  0, [], 0
+  point data                                     NORMAL, POSITION, TEXCOORD_0
+  shape keys                                     0
+  image 0                                        [2048, 2048]  image/png  2,542,801 bytes  uvtest_place
+  image 1                                        [2048, 2048]  image/png  63,514 bytes  uvtest_normal
+  image 2                                        [1024, 1024]  image/png  15,960 bytes  uvtest_orm
+  material uvtest                                maps (image index) {'base colour': 0, 'metal and roughness': 2, 'normal': 1, 'occlusion': 2}; metallic 1.0, roughness 1.0, two-sided True
+  triangles / points in file / one per place     150,000 / 449,736 / 75,002   (2.7 x the film body's 55,038)
+  triangles with no area (two corners in one place) 0
+  pieces (largest, triangles)                    1  [150000]
+  open edges / edges with over 2 triangles       0 / 0   closed surface: True
+  box min / max                                  [-0.8288, -0.2647, -1.0004] / [0.8025, 0.2975, 0.9744]
+  size x, y, z / height                          [1.6313, 0.5621, 1.9747] / 1.9747
+  up axis / toes point to                        +z / -y
+  arm span : height / depth : height             0.826 / 0.285
+  scale to our standing height                   0.75656  (ours 1.494 m)
+  arms clear of the trunk                        True  (rows with arm, gap, trunk, gap, arm: 27.8 % of the height; armpit at 0.625)
+  gap arm to trunk, mid range (share of height)  [0.1125, 0.115]
+  legs apart / crotch at                         True / 0.325
+  head in the same piece as the body             True  (pieces wholly in the head zone: 0; open edges there: 0)
+  mouth box: cells with over 2 surface layers    0 of 1128  (0 = closed there; the picture decides whether the lips are shut)
+  NOTE  up axis is +z, not +y: the fit turns the file into our frame (turn.py)
+  NOTE  toes point to -y, not +z: the fit turns the file into our frame (turn.py)
+  written /tmp/gen/pass4/arrival.test_z.json

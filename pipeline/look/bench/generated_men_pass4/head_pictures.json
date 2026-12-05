@@ -1,0 +1,203 @@
+{
+ "standing": "working inputs made by the lead from generated pictures and derived crops (lead, B363 and its correction, Dec 4, about 6:00 PM MT; the laugh pair, lead, Dec 4, about 6:34 PM MT); derived working inputs, not approved; never files of references/approved/, never shipped; not committed here, only read",
+ "readOn": "copies under /tmp/gen/heads_in/",
+ "rule": "rows and columns where a pixel differs from the corner's ground colour by more than 30 (sum of 3 channels)",
+ "usedFor": "nothing: no head was made from them (the free Space refused all three tries, see spaceTries)",
+ "pictures": [
+  {
+   "name": "VR Poker - Tripo Head Donnie Back - 2048x2048.png",
+   "bytes": 3828876,
+   "sha256": "49b9f09c59c3d91ce3286086077077093161b5d04c4fefc04fef4c2f340c2974",
+   "px": [
+    2048,
+    2048
+   ],
+   "firstRowOffGround": 251,
+   "lastRowOffGround": 1690,
+   "firstColOffGround": 260,
+   "lastColOffGround": 1794
+  },
+  {
+   "name": "VR Poker - Tripo Head Donnie Front - 2048x2048.png",
+   "bytes": 4044959,
+   "sha256": "e38e22dd2b0f518dbe65311f16f09773b05cf9ab1f558881315aa8547f4af418",
+   "px": [
+    2048,
+    2048
+   ],
+   "firstRowOffGround": 253,
+   "lastRowOffGround": 1690,
+   "firstColOffGround": 177,
+   "lastColOffGround": 1876
+  },
+  {
+   "name": "VR Poker - Tripo Head Donnie Left Side - 2048x2048.png",
+   "bytes": 3051193,
+   "sha256": "714322604c682145f9049b4b3146d0e902ad50c8b7e9fd38007cd66ae743991a",
+   "px": [
+    2048,
+    2048
+   ],
+   "firstRowOffGround": 255,
+   "lastRowOffGround": 1690,
+   "firstColOffGround": 454,
+   "lastColOffGround": 1687
+  },
+  {
+   "name": "VR Poker - Tripo Head Sal Back - 2048x2048.png",
+   "bytes": 3064096,
+   "sha256": "7a669e393ccf9952fa43582d7d174c94bfe92fceab30f77a0810bf1318509006",
+   "px": [
+    2048,
+    2048
+   ],
+   "firstRowOffGround": 374,
+   "lastRowOffGround": 1617,
+   "firstColOffGround": 82,
+   "lastColOffGround": 1941
+  },
+  {
+   "name": "VR Poker - Tripo Head Sal Front - 2048x2048.png",
+   "bytes": 2780539,
+   "sha256": "e0ecf442b61e6d1b4a93673cd84a6a8878bfde724a6f59ff381f2f2a401657d8",
+   "px": [
+    2048,
+    2048
+   ],
+   "firstRowOffGround": 379,
+   "lastRowOffGround": 1617,
+   "firstColOffGround": 83,
+   "lastColOffGround": 1963
+  },
+  {
+   "name": "VR Poker - Tripo Head Sal Right Side - 2048x2048.png",
+   "bytes": 2088798,
+   "sha256": "7bc35c12d7767c83785dcdbe26682a76d09d1bcb3a9c6b38eb321352814009a0",
+   "px": [
+    2048,
+    2048
+   ],
+   "firstRowOffGround": 377,
+   "lastRowOffGround": 1617,
+   "firstColOffGround": 347,
+   "lastColOffGround": 1557
+  },
+  {
+   "name": "VR Poker - Tripo Head Vince Back - 2048x2048.png",
+   "bytes": 4395993,
+   "sha256": "89c8796a4948b745bbedbbbda58616057bcf0ec2b90c1fb49aee822864e62ec6",
+   "px": [
+    2048,
+    2048
+   ],
+   "firstRowOffGround": 253,
+   "lastRowOffGround": 1919,
+   "firstColOffGround": 220,
+   "lastColOffGround": 1835
+  },
+  {
+   "name": "VR Poker - Tripo Head Vince Front - 2048x2048.png",
+   "bytes": 4458166,
+   "sha256": "919030365257932edb33dd098d20f8faf1f97e58d415e154debf87a2213c2d3b",
+   "px": [
+    2048,
+    2048
+   ],
+   "firstRowOffGround": 254,
+   "lastRowOffGround": 1919,
+   "firstColOffGround": 243,
+   "lastColOffGround": 1805
+  },
+  {
+   "name": "VR Poker - Tripo Head Vince Right Side - 2048x2048.png",
+   "bytes": 4089422,
+   "sha256": "58c4a21e8d46a3cfc34b967652876fb574e2a9790fdf63022c974f67a33ffadb",
+   "px": [
+    2048,
+    2048
+   ],
+   "firstRowOffGround": 254,
+   "lastRowOffGround": 1919,
+   "firstColOffGround": 451,
+   "lastColOffGround": 1568
+  }
+ ],
+ "laughPair": {
+  "of": "Sal",
+  "pictures": [
+   {
+    "name": "VR Poker - Tripo Head Sal Laugh Front - 2048x2048.png",
+    "bytes": 3403692,
+    "sha256": "fa55e762c737f26e73ea086b258521a73baf448a11aa69da34954a8cde90d1bf",
+    "px": [
+     2048,
+     2048
+    ],
+    "firstRowOffGround": 379,
+    "lastRowOffGround": 1617,
+    "firstColOffGround": 83,
+    "lastColOffGround": 1963,
+    "widthOffGroundPx": 1881,
+    "statedByTheLead": {
+     "top": 382,
+     "cut": 1618,
+     "headWide": 813,
+     "label": "STATED (lead, Dec 4, about 6:34 PM MT); the rows and columns beside it are MEASURED here by the rule above"
+    }
+   },
+   {
+    "name": "VR Poker - Tripo Head Sal Laugh Right Side - 2048x2048.png",
+    "bytes": 2935877,
+    "sha256": "da0b1dbbdd3234bbb41a8d75558d764476537add817bb299a2bb2a30ef24b392",
+    "px": [
+     2048,
+     2048
+    ],
+    "firstRowOffGround": 378,
+    "lastRowOffGround": 1617,
+    "firstColOffGround": 348,
+    "lastColOffGround": 1561,
+    "widthOffGroundPx": 1214,
+    "statedByTheLead": {
+     "top": 379,
+     "cut": 1618,
+     "headWide": 884,
+     "label": "STATED (lead, Dec 4, about 6:34 PM MT); the rows and columns beside it are MEASURED here by the rule above"
+    }
+   }
+  ],
+  "use": "with Sal's rest BACK head picture, for the laughing stand-in head of the laugh trial (lead, B372 point 3): measurement only; stand-in output never under public/, never committed, never shown outside this build",
+  "backPictureServingBoth": "VR Poker - Tripo Head Sal Back - 2048x2048.png"
+ },
+ "spaceTries": {
+  "space": "tencent/Hunyuan3D-2mv (free Space; Tencent Hunyuan 3D 2.0 Community License, https://huggingface.co/tencent/Hunyuan3D-2mv/blob/main/LICENSE; stand-in, never shipped)",
+  "setting": {
+   "steps": 30,
+   "guidance": 5.0,
+   "seed": 1234,
+   "octree": 384,
+   "removeBackground": true,
+   "views": "front, back, right"
+  },
+  "command": "python3 pipeline/generated/spaces/run_hy_shape.py tencent/Hunyuan3D-2mv <out.glb> front=front.png back=back.png right=right.png",
+  "tries": [
+   {
+    "at": "Dec 4, 6:26 PM MT",
+    "head": "rest",
+    "result": "refused: \"You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token...\" (MEASURED: the Space's own answer)"
+   },
+   {
+    "at": "Dec 4, 6:33 PM MT",
+    "head": "rest",
+    "result": "refused, the same answer (MEASURED)"
+   },
+   {
+    "at": "Dec 4, 7:13 PM MT",
+    "head": "rest",
+    "result": "refused, the same answer after 1 second (MEASURED); the laugh run was to follow at once through the same setting and was not started"
+   }
+  ],
+  "left": "none: three tries used (rule 8; lead, Dec 4, 6:33 PM MT: one try when the laugh pictures arrive and one later). No token, no paid road, no CPU run (lead, 6:33 PM and 6:42 PM MT). The laugh trial waits for a Tripo file from Brandon or a word from the lead.",
+  "headsMade": 0
+ }
+}

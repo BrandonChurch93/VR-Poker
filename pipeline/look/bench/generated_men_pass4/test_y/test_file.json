@@ -1,0 +1,35 @@
+{
+ "file": "/tmp/gen/pass3/test_y.glb",
+ "madeFrom": "/tmp/gen/sal_body_apose_fb.hy2mv.shape.glb",
+ "standing": "made from the Hunyuan3D-2mv stand-in (Tencent Hunyuan 3D 2.0 Community License): stand-in, never shipped; a test file, kept under /tmp",
+ "triangles": 150000,
+ "px": 2048,
+ "h": [
+  0.26,
+  0.22,
+  0.18
+ ],
+ "boxMinGlb": [
+  -0.8287855982780457,
+  -1.000368595123291,
+  -0.2974570393562317
+ ],
+ "upAxis": "y",
+ "ownRig": false,
+ "code": "channel k = 255 * pingpong(place_k - boxMinGlb_k, h_k) / h_k, place in the y-up file's own frame and units",
+ "images": {
+  "baseColor": [
+   2048,
+   2048
+  ],
+  "normal": [
+   2048,
+   2048
+  ],
+  "metallicRoughnessAndOcclusion": [
+   1024,
+   1024
+  ]
+ },
+ "bytes": 18816344
+}

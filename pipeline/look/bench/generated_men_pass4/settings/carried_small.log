@@ -1,0 +1,8 @@
+/tmp/gen/pass3/test_y.glb: sha256 0007ad6b4ed32f49a995ae41803651bdca0df37060e9d5fb8cbfde4d81f7648c (18816344 bytes), not checked against a record
+man sal  standing 1.494 m  base /tmp/gen/base  mode pass2  out /tmp/gen/q/small
+film: 6622188 bytes  sha256 5cb9a0b54c27d6d111b32c101ade492853cc5b2117d6a3e2f059286507cb60b2  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 3377812
+  film colour: the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG; images in the file 3: base colour 2048x2048 756,017 bytes; normal 1024x1024 172,704 bytes; metallicRoughness+occlusion 1024x1024 29,301 bytes
+rough: 4599488 bytes  sha256 034b714a439fdcabc000004998631aa61354e1062bdab7a0a57248707f788a5c  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 5400512
+  rough colour: the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG; images in the file 3: base colour 1024x1024 290,039 bytes; normal 1024x1024 172,022 bytes; metallicRoughness+occlusion 1024x1024 29,301 bytes
+film body: 54997 triangles against the budget of 55038: within
+exit 0

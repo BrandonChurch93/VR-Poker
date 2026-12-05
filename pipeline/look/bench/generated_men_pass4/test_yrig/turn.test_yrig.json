@@ -1,0 +1,79 @@
+{
+ "a": {
+  "raw": "/tmp/gen/pass4/test_y.glb",
+  "turn": {
+   "upAxisInFile": "+y",
+   "frontInFile": "+z",
+   "hisLeftInFile": "+x",
+   "feetRead": "two-leg rows near the low end 6, near the high end 0",
+   "toesAheadOfTrunkShareOfHeight": 0.0335,
+   "matrix": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "isOurFrame": true
+  }
+ },
+ "b": {
+  "raw": "/tmp/gen/pass4/test_yrig.glb",
+  "turn": {
+   "upAxisInFile": "+y",
+   "frontInFile": "+z",
+   "hisLeftInFile": "+x",
+   "feetRead": "two-leg rows near the low end 6, near the high end 0",
+   "toesAheadOfTrunkShareOfHeight": 0.0335,
+   "matrix": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "isOurFrame": true
+  }
+ },
+ "jointsLargestDifferenceMm": 0.0,
+ "jointWithIt": "root",
+ "scaleDifference": 0.0,
+ "widenDifference": 0.0,
+ "collarCutDifferenceMm": 0.0,
+ "files": {
+  "film": {
+   "aSha256": "53608b2bc6527de5d26a69585df7dedb9da1eb8a8bdbab71a7ddf5df8af37d18",
+   "bSha256": "53608b2bc6527de5d26a69585df7dedb9da1eb8a8bdbab71a7ddf5df8af37d18",
+   "aBytes": 7548076,
+   "bBytes": 7548076,
+   "sameBytes": true
+  },
+  "rough": {
+   "aSha256": "a9dbaf62652f37137c521a5ebf3b038b3171b20b553c701679e1803fa0eb54ac",
+   "bSha256": "a9dbaf62652f37137c521a5ebf3b038b3171b20b553c701679e1803fa0eb54ac",
+   "aBytes": 4807960,
+   "bBytes": 4807960,
+   "sameBytes": true
+  }
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "a": {
+  "raw": "/tmp/gen/pass4/test_y.glb",
+  "turn": {
+   "upAxisInFile": "+y",
+   "frontInFile": "+z",
+   "hisLeftInFile": "+x",
+   "feetRead": "two-leg rows near the low end 6, near the high end 0",
+   "toesAheadOfTrunkShareOfHeight": 0.0335,
+   "matrix": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "isOurFrame": true
+  }
+ },
+ "b": {
+  "raw": "/tmp/gen/pass4/test_x.glb",
+  "turn": {
+   "upAxisInFile": "+x",
+   "frontInFile": "+z",
+   "hisLeftInFile": "-y",
+   "feetRead": "two-leg rows near the low end 7, near the high end 0",
+   "toesAheadOfTrunkShareOfHeight": 0.0335,
+   "matrix": [
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "isOurFrame": false
+  }
+ },
+ "jointsLargestDifferenceMm": 0.0199,
+ "jointWithIt": "forearm_L",
+ "scaleDifference": 0.0,
+ "widenDifference": 1.3878690197088872e-08,
+ "collarCutDifferenceMm": 0.0,
+ "files": {
+  "film": {
+   "aSha256": "53608b2bc6527de5d26a69585df7dedb9da1eb8a8bdbab71a7ddf5df8af37d18",
+   "bSha256": "871edcf2d9eff05f8f65617451375e210abb9c724597ca120dd174f889f77f54",
+   "aBytes": 7548076,
+   "bBytes": 7541332,
+   "sameBytes": false,
+   "pointsA": 35813,
+   "pointsB": 35813,
+   "toTheOtherSurfaceMm": {
+    "median": 0.0,
+    "p99": 0.026,
+    "worst": 1.818,
+    "shareOver1Mm": 4e-05,
+    "sampleStepMm": 1.5
+   }
+  },
+  "rough": {
+   "aSha256": "a9dbaf62652f37137c521a5ebf3b038b3171b20b553c701679e1803fa0eb54ac",
+   "bSha256": "6dc9a878c10634bae40b97f16b6964525cf0bcff864e88083427fdd308d95414",
+   "aBytes": 4807960,
+   "bBytes": 4813432,
+   "sameBytes": false,
+   "pointsA": 15944,
+   "pointsB": 15947,
+   "toTheOtherSurfaceMm": {
+    "median": 0.0,
+    "p99": 0.019,
+    "worst": 0.033,
+    "shareOver1Mm": 0.0,
+    "sampleStepMm": 1.5
+   }
+  }
+ }
+}

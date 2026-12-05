@@ -1,0 +1,108 @@
+{
+ "built": "sal-body.gen.rough.glb",
+ "bytes": 4806236,
+ "testFile": "/tmp/gen/pass3/test_z.glb",
+ "standing": "made from the Hunyuan3D-2mv stand-in (Tencent Hunyuan 3D 2.0 Community License): stand-in, never shipped; a test file, kept under /tmp",
+ "material": "sal_gen_baked",
+ "imagesInTheBuiltFile": 3,
+ "maps": {
+  "baseColor": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 273431,
+   "mime": "image/jpeg",
+   "image": 0
+  },
+  "normal": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 390640,
+   "mime": "image/jpeg",
+   "image": 1
+  },
+  "metallicRoughness": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 29302,
+   "mime": "image/jpeg",
+   "image": 2
+  },
+  "occlusion": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 29302,
+   "mime": "image/jpeg",
+   "image": 2
+  }
+ },
+ "generatedMesh": {
+  "points": 6159,
+  "triangles": 9299,
+  "capPoints": 104
+ },
+ "rule": "distance along the surface that the colour under a point's UV is off by, from the code of place (largest of 3 channels)",
+ "points": {
+  "count": 6159,
+  "medianMm": 0.95,
+  "p95Mm": 3.0,
+  "p99Mm": 5.2,
+  "worstMm": 16.2,
+  "shareOver10Mm": 0.0013,
+  "shareOver30Mm": 0.0
+ },
+ "trianglesMiddle": {
+  "count": 9299,
+  "medianMm": 0.73,
+  "p95Mm": 1.69,
+  "p99Mm": 2.89,
+  "worstMm": 8.3,
+  "shareOver10Mm": 0.0,
+  "shareOver30Mm": 0.0
+ },
+ "pointsOnSeams": {
+  "count": 2583,
+  "medianMm": 1.5,
+  "p95Mm": 4.12,
+  "p99Mm": 6.67,
+  "worstMm": 16.2,
+  "shareOver10Mm": 0.0031,
+  "shareOver30Mm": 0.0
+ },
+ "pointsOffSeams": {
+  "count": 3576,
+  "medianMm": 0.73,
+  "p95Mm": 1.57,
+  "p99Mm": 2.28,
+  "worstMm": 4.5,
+  "shareOver10Mm": 0.0,
+  "shareOver30Mm": 0.0
+ },
+ "ifTheLayoutWereLost": {
+  "count": 6159,
+  "medianMm": 89.18,
+  "p95Mm": 155.45,
+  "p99Mm": 177.98,
+  "worstMm": 195.2,
+  "shareOver10Mm": 0.999,
+  "shareOver30Mm": 0.9589
+ },
+ "seams": "a point is on a seam where the built file holds it more than once (the seams of the layout the built file uses: the made layout for a baked build, the file's own for a carried one)",
+ "aim": {
+  "rule": "lead, B372: under 1 % of all points over 10 mm, worst under 20 mm, on both tiers",
+  "shareOver10Mm": 0.0013,
+  "worstMm": 16.2,
+  "met": true
+ },
+ "madeAt": {
+  "codeCommit": "e484bdbee055bac6ab5eb1f55bc8a48db723f37a",
+  "uncommittedChanges": "none"
+ }
+}
