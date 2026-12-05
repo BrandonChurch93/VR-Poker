@@ -11,7 +11,7 @@ import { valueAt } from "../../core/random";
 import { MAN_HOLD, ROWS, SEATS, TABLE, eyesOf, placeOf, rowPlace } from "./layout";
 import { cross, hasKind, kindOf, qAxis, qFromAxes, qLying, qMul, qTurn, qUnit, unit, yawOf } from "./kinds";
 import glassSteps from "../sal/built/glass.json";
-import { clampInRoom, groundAt, halfOf, keepOut, layAt, makeThing, pileUnder, thingById, wake } from "./things";
+import { clampInRoom, groundAt, halfOf, keepOut, layAt, makeThing, pileAt, pileUnder, thingById, wake } from "./things";
 import { stampMove, unstampMove, type MoveBy } from "./handsteps";
 
 export const CARD_COUNT = 52;
@@ -109,6 +109,9 @@ export const startPath = (
   // that is nobody's hand's takes an older stamp off.
   if (options.by) stampMove(t, options.by, safeTick);
   else unstampMove(t);
+  // A card already on a path starts its new path from where it is: what was left of its way from a hand
+  // (`stepFanWays`) is in that place already and is dropped.
+  if (t.data.path && "fanDx" in t.data) dropWay(t);
   const safeDelay = Number.isFinite(options.delayTicks ?? 0) ? (options.delayTicks ?? 0) : 0;
   const safeTo: [number, number] = [Number.isFinite(to[0]) ? to[0] : 0, Number.isFinite(to[1]) ? to[1] : 0];
   // Where the way starts: where the thing is, or the point given (a dealt card that leaves the dealer's hand).
@@ -189,11 +192,17 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
     return { p: waitP, q: qUnit(t.q), done: false };
   }
   const restY = (x: number, z: number) => groundAt(x, z).y + half;
+  // What lies under its place now (the stacks of a pile, the cards of the deck): it lands on their top, as
+  // `layAt` lays it on the tick it arrives. Before, the way ran at the height of the felt to the end and the
+  // pile's height was added on that one tick: a stack rose 60 mm and more in a tick (MEASURED Dec 5, 2026, the
+  // joiner's probe on seeds 2, 5, 9: 466 such steps, to 234 mm). The pile is read from the world each tick.
+  const pile = Math.min(pileAt(list, t, to[0], to[1]), 1);
+  const topY = restY(to[0], to[1]) + pile;
   if (fly > 0 && n < fly) {
     const s = n / fly;
     const x = from[0] + (land[0] - from[0]) * s;
     const z = from[2] + (land[1] - from[2]) * s;
-    const endY = restY(land[0], land[1]);
+    const endY = pile > 0 ? Math.max(restY(land[0], land[1]), topY) : restY(land[0], land[1]);
     // An arc that starts where the thing was and comes down onto the top at its landing place, never under
     // the top below it on the way: the height is lifted to the top under it if the straight sum is lower.
     const y = Math.max(restY(x, z), from[1] + (endY - from[1]) * s + fin(t.data.arc, 0) * 4 * s * (1 - s));
@@ -207,10 +216,12 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
     const x = start[0] + (to[0] - start[0]) * e;
     const z = start[1] + (to[1] - start[1]) * e;
     const yaw = fly === 0 ? fromYaw + (rawToYaw - fromYaw) * e : toYaw;
-    return { p: [x, restY(x, z), z], q: t.kind === "card" ? qLying(yaw, faceUp) : qLying(yaw, true), done: false };
+    // After a flight it has landed on the pile's top and slides on at that height; a thing that only slides
+    // climbs onto the pile over the second half of its way.
+    const y = pile > 0 ? Math.max(restY(x, z), fly > 0 ? topY : restY(x, z) + pile * Math.max(0, (e - 0.5) / 0.5)) : restY(x, z);
+    return { p: [x, y, z], q: t.kind === "card" ? qLying(yaw, faceUp) : qLying(yaw, true), done: false };
   }
-  void list;
-  return { p: [to[0], restY(to[0], to[1]), to[1]], q: t.kind === "card" ? qLying(rawToYaw, faceUp) : qLying(rawToYaw, true), done: true };
+  return { p: [to[0], topY, to[1]], q: t.kind === "card" ? qLying(rawToYaw, faceUp) : qLying(rawToYaw, true), done: true };
 };
 
 /** Moves every thing that is on a path to where it is at this tick, and lays it to rest when it arrives. */
@@ -333,12 +344,14 @@ export const discard = (things: ThingsSlice, t: Thing, tick: number, clock: Cloc
   const n = cardsAt(things, "discards").length;
   const spots = discardsAt.parts;
   const spot = spots[n % spots.length];
+  lieForPath(things, t);
   t.data.spot = "discards";
   t.data.seat = "";
   t.data.slot = n;
   t.owner = null;
   const onTable = t.where === "table" && t.heldBy === null;
   startPath(t, spot.at, qLying(spot.yaw, false), tick, clock, { slideOnly: onTable, delayTicks, ...(by ? { by } : {}) });
+  rideOn(t, tick);
 };
 
 /** Every card back into one squared deck at T's item 11, by computed paths. The players' cards never stay over from the hand before. */
@@ -350,6 +363,10 @@ export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbe
   for (const t of deckCards(things)) t.data.slot = n++;
   for (const t of cards) {
     if (spotOf(t) === "deck") continue;
+    lieForPath(things, t);
+    const inFan = spotOf(t) === "fan" && t.data.seat !== "You" && t.heldBy === null ? cardsAt(things, "fan", t.data.seat as SeatName).sort((a, b) => Number(a.data.slot) - Number(b.data.slot)) : null;
+    const fanI = inFan ? inFan.indexOf(t) : -1;
+    const fanSeat = String(t.data.seat);
     t.data.spot = "deck";
     t.data.seat = "";
     t.data.slot = n++;
@@ -358,9 +375,22 @@ export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbe
     const onTable = t.where === "table" && t.heldBy === null;
     if (!onTable && !t.data.path) {
       const hold = holdPointOf("Sal");
+      const was: Vec3 = [t.p[0], t.p[1], t.p[2]];
       t.p = [hold[0], hold[1], hold[2]];
+      // From a man's fan: it does not go to the dealer's hand in one tick. What it was away from there rides on
+      // its path and goes to nothing over the ticks of a way (`stepFanWays`).
+      if (inFan && was.every(Number.isFinite)) {
+        t.data.fanUp = FAN_WAY_TICKS;
+        t.data.fanDx = was[0] - hold[0];
+        t.data.fanDy = was[1] - hold[1];
+        t.data.fanDz = was[2] - hold[2];
+        t.data.fanI = fanI;
+        t.data.fanN = inFan.length;
+        t.data.fanSeat = fanSeat;
+      }
     }
     startPath(t, deckAt, qLying(0, false), tick, clock, { slideOnly: onTable, ...(dealer ? { by: { seat: dealer, kind: "gather", nth: nth++, of } } : {}) });
+    rideOn(t, tick);
   }
 };
 
@@ -449,7 +479,14 @@ export const pickUpRow = (things: ThingsSlice, seat: SeatName, hold: Pose = hold
 export const takeRowUp = (things: ThingsSlice, seat: SeatName): Thing[] => {
   const taken = cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) === "row" && !t.data.path);
   const fan = pickUpRow(things, seat, holdPoseOf(seat));
-  if (seat !== "You") for (const t of taken) if (typeof t.data.fanUp !== "number") t.data.fanUp = 0;
+  if (seat !== "You")
+    for (const t of taken) {
+      if (typeof t.data.fanUp !== "number") t.data.fanUp = 0;
+      // It goes up from where it had got to; what was written for its way down is not its way now.
+      const up = t.data.fanUp;
+      dropWay(t);
+      t.data.fanUp = up;
+    }
   return fan;
 };
 
@@ -629,6 +666,86 @@ export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readon
   return { p, q: turn <= 0 ? row.q : qBetween(row.q, inHand.q, turn) };
 };
 
+const WAY_KEYS = ["fanUp", "fanOf", "fanDx", "fanDy", "fanDz", "fanI", "fanN", "fanSeat"] as const;
+/** A card that rides on a path gives up this much of its way from the hand in a tick, at the most, metres. */
+const RIDE_STEP_M = 0.02;
+/** Takes a card's way off it: it is at the end its spot names, or where its path has it. */
+const dropWay = (t: Thing) => {
+  for (const key of WAY_KEYS) if (key in t.data) delete t.data[key];
+};
+/**
+ * What is left of the way of a card that was put on a path while it was in a man's hand or on its way down
+ * from it, or null: `data.fanUp` of FAN_WAY_TICKS of the distance from the path's start to where the card
+ * stood in the hand (`fanDx`, `fanDy`, `fanDz`, written where the fan is laid: `layFanOnItsWay`, `gatherCards`).
+ * The world's own place of the card has it added (`stepFanWays`), and so has a place read off a hand's steps
+ * (`drawnOnMove`), so the card is nowhere drawn at the path's start on the tick it leaves the hand.
+ */
+export const wayLeftOf = (t: Readonly<Thing>): Vec3 | null => {
+  const d = t.data;
+  const s = wayShareOf(t);
+  if (s <= 0) return null;
+  const ride: Vec3 = [Number(d.fanDx) * s, Number(d.fanDy) * s, Number(d.fanDz) * s];
+  return ride.every(Number.isFinite) ? ride : null;
+};
+/** How much of that way is left, 1 (in the hand) to 0 (on its path alone); 0 for a card that rides on no path. */
+export const wayShareOf = (t: Readonly<Thing>): number => {
+  const d = t.data;
+  if (!d || !d.path || typeof d.fanUp !== "number" || typeof d.fanDx !== "number") return 0;
+  const of = typeof d.fanOf === "number" && d.fanOf > 0 ? d.fanOf : FAN_WAY_TICKS;
+  const s = d.fanUp / of;
+  return Number.isFinite(s) ? Math.min(1, Math.max(0, s)) : 0;
+};
+/**
+ * Whose fan such a card left, which card of how many it was there, and where the world had it in that hand
+ * (its path's start and the whole of its way): what the drawer needs to draw it from the built man's hand.
+ */
+export const wayFromOf = (t: Readonly<Thing>): { seat: SeatName; i: number; n: number; hand: Vec3 } | null => {
+  const d = t.data;
+  if (wayShareOf(t) <= 0 || typeof d.fanSeat !== "string" || !(d.fanSeat in SEATS) || typeof d.fanI !== "number" || typeof d.fanN !== "number" || !(d.fanN >= 1)) return null;
+  const hand: Vec3 = [Number(d.fromX) + Number(d.fanDx), Number(d.fromY) + Number(d.fanDy), Number(d.fromZ) + Number(d.fanDz)];
+  return hand.every(Number.isFinite) ? { seat: d.fanSeat as SeatName, i: d.fanI, n: d.fanN, hand } : null;
+};
+/**
+ * Where such a card is drawn: at `base` (its path's place with the world's ride on it: `drawnOnMove`, or `t.p`)
+ * moved by what the built man's hand is away from the world's hand, as much as is left of the way; turned as in
+ * the hand while it is near the hold (as `fanWayPose` turns a card of the row).
+ */
+export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>, share: number, holdL: Readonly<Vec3>): Pose => {
+  const s = Math.min(1, Math.max(0, share));
+  if (s <= 0) return base;
+  const p: Vec3 = [base.p[0] + (inHand.p[0] - worldHand[0]) * s, base.p[1] + (inHand.p[1] - worldHand[1]) * s, base.p[2] + (inHand.p[2] - worldHand[2]) * s];
+  const near = Math.hypot(p[0] - holdL[0], p[1] - holdL[1], p[2] - holdL[2]);
+  const end = Math.hypot(inHand.p[0] - holdL[0], inHand.p[1] - holdL[1], inHand.p[2] - holdL[2]);
+  const turn = near >= FAN_TURN_NEAR_M ? 0 : end >= FAN_TURN_NEAR_M ? s : Math.min(1, (FAN_TURN_NEAR_M - near) / (FAN_TURN_NEAR_M - end));
+  return { p, q: turn <= 0 ? base.q : qBetween(base.q, inHand.q, turn) };
+};
+/**
+ * A card with a way left has just been put on a path: the way is stretched so that it gives up RIDE_STEP_M a
+ * tick at the most, and is over before the path is.
+ */
+const rideOn = (t: Thing, tick: number) => {
+  const d = t.data;
+  if (!d.path || typeof d.fanUp !== "number" || typeof d.fanDx !== "number") return;
+  const far = Math.hypot(Number(d.fanDx), Number(d.fanDy), Number(d.fanDz));
+  const most = Math.max(1, pathEnd(t) - (Number.isFinite(tick) ? tick : 0) - 2);
+  const of = Math.min(most, Math.max(FAN_WAY_TICKS, Math.ceil(far / RIDE_STEP_M)));
+  if (!(d.fanUp > 0) || !Number.isFinite(far) || !Number.isFinite(of)) return dropWay(t);
+  d.fanUp = Math.max(1, Math.round((d.fanUp / FAN_WAY_TICKS) * of));
+  d.fanOf = of;
+};
+/**
+ * A man's card that is on its way down from his hand and is now put on a path: it lies in his row for the
+ * path's sake (the path starts where it lies, as it did before the way was moved in the world), and what is
+ * left of its way rides on the path.
+ */
+const lieForPath = (things: ThingsSlice, t: Thing) => {
+  if (typeof t.data.fanUp !== "number" || typeof t.data.fanDx !== "number" || spotOf(t) !== "row" || t.data.path || t.heldBy !== null) return;
+  const seat = t.data.seat as SeatName;
+  if (!(seat in ROWS)) return;
+  const at = rowPlace(seat, Number(t.data.slot));
+  layAt(things, t, at[0], at[1], t.q);
+};
+
 /** Sal's slice as it stood through the start before the one it names, or null with none before (as `sliceBefore` of src/scenes/men/holds.ts). */
 const salSliceBefore = (s: SalCardActionState): SalCardActionState | null => {
   const before = s.befores && s.befores.length > 0 ? s.befores[0] : s.before;
@@ -654,10 +771,23 @@ export const stepFanWays = (things: ThingsSlice): void => {
   for (const t of things.list) {
     if (!t || t.kind !== "card" || typeof t.data?.fanUp !== "number") continue;
     const spot = spotOf(t);
-    const on = (spot === "fan" || spot === "row") && !t.data.path && t.where !== "away" && t.heldBy === null && Number.isFinite(t.data.fanUp);
+    const free = t.where !== "away" && t.heldBy === null && Number.isFinite(t.data.fanUp);
+    if (t.data.path) {
+      // On a path (a discard, a fold, a gather from the hand): the path is the same as ever, and what is left
+      // of the card's way from the hand rides on the path's place of this tick (`stepPaths` wrote it).
+      const left = free && typeof t.data.fanDx === "number" ? t.data.fanUp - 1 : 0;
+      if (left <= 0) dropWay(t);
+      else {
+        t.data.fanUp = left;
+        const ride = wayLeftOf(t)!;
+        t.p = [t.p[0] + ride[0], t.p[1] + ride[1], t.p[2] + ride[2]];
+      }
+      continue;
+    }
+    const on = (spot === "fan" || spot === "row") && free;
     const next = !on ? -1 : spot === "fan" ? t.data.fanUp + 1 : t.data.fanUp - 1;
     if (!on || next >= FAN_WAY_TICKS || next <= 0) {
-      delete t.data.fanUp;
+      dropWay(t);
       if (on) landed.push(t);
     } else t.data.fanUp = next;
     if (on) seats.add(t.data.seat as SeatName);
@@ -671,7 +801,10 @@ export const stepFanWays = (things: ThingsSlice): void => {
     const fan = his.filter((t) => spotOf(t) === "fan");
     for (const t of his) {
       const inFan = spotOf(t) === "fan";
-      const inHand = inFan ? keepOut(fanCardPose(hold, fan.indexOf(t), fan.length).p, CARD_LONG / 2, CARD_LONG / 2) : fanCardPose(hold, his.indexOf(t), his.length).p;
+      // A card on its way down is the card of the fan it was when it was laid (`fanI` of `fanN`): the fan does
+      // not close up on the tick some of its cards go on a path.
+      const was = !inFan && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1;
+      const inHand = inFan ? keepOut(fanCardPose(hold, fan.indexOf(t), fan.length).p, CARD_LONG / 2, CARD_LONG / 2) : was ? fanCardPose(hold, Number(t.data.fanI), Number(t.data.fanN)).p : fanCardPose(hold, his.indexOf(t), his.length).p;
       if (typeof t.data.fanUp !== "number") {
         // At its end in the fan (a card that came up this tick, or one that stood): where `poseFan` has it.
         if (inFan && landed.includes(t)) t.p = inHand;
@@ -749,8 +882,24 @@ export const layFanDown = (things: ThingsSlice, seat: SeatName, faceUp: boolean)
  * (`stepFanWays`). `layFanDown` alone is a setting: the cards lie in the row at once.
  */
 export const layFanOnItsWay = (things: ThingsSlice, seat: SeatName, faceUp: boolean): Thing[] => {
+  const was = new Map<Thing, Vec3>();
+  if (seat !== "You") for (const t of cardsAt(things, "fan", seat)) was.set(t, [t.p[0], t.p[1], t.p[2]]);
   const cards = layFanDown(things, seat, faceUp);
-  if (seat !== "You") for (const t of cards) if (typeof t.data.fanUp !== "number") t.data.fanUp = FAN_WAY_TICKS;
+  if (seat !== "You")
+    cards.forEach((t, i) => {
+      if (typeof t.data.fanUp !== "number") t.data.fanUp = FAN_WAY_TICKS;
+      // The whole way, from where it lies now to where it stood in the hand (it may be laid from the middle of
+      // its way up), and which card of how many it was in the fan: kept for a path it may be put on.
+      const s = t.data.fanUp / FAN_WAY_TICKS;
+      const from = was.get(t);
+      const whole = (k: 0 | 1 | 2): number => (from && s > 0 && Number.isFinite(from[k]) ? (from[k] - t.p[k]) / s : 0);
+      t.data.fanDx = whole(0);
+      t.data.fanDy = whole(1);
+      t.data.fanDz = whole(2);
+      t.data.fanI = i;
+      t.data.fanN = cards.length;
+      t.data.fanSeat = seat;
+    });
   return cards;
 };
 

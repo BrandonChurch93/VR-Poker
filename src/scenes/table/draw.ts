@@ -8,7 +8,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
-import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rowCardPose, salFanHoldAt, salFanUp, spotOf } from "./cards";
+import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, spotOf, wayFromOf, wayShareOf } from "./cards";
 import { drawnOnMove } from "./onmove";
 import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
@@ -1174,7 +1174,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       emissiveIntensity: 0,
       roughness: 0.86,
       metalness: 0.0,
-      side: THREE.DoubleSide,
+      // One side only (the lead's B881, Dec 5, 2026): the card's box is under it, and under the lifted corner a
+      // low eye would read the face's back with its words mirrored.
+      side: THREE.FrontSide,
     }),
   );
   const rankingFaceGeometry = trackGeometry(
@@ -1395,6 +1397,20 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const fan = list
         .filter((t) => t && t.kind === "card" && t.data?.seat === name && (inFan(t) || (spotOf(t) === "row" && !t.data.path && t.where !== "away" && t.heldBy === null && fanUpOf(t) > 0)))
         .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+      // The cards that left his fan on a path with some of their way from his hand still on them (a fold, a
+      // discard, a gather: cards.ts, wayLeftOf): drawn from his built hand, not from the world's fixed hold.
+      const riders = list.filter((t) => t && t.kind === "card" && t.where !== "away" && wayFromOf(t)?.seat === name);
+      if (riders.length > 0) {
+        nowOf(man);
+        const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
+        const hold = fanAt(holdL);
+        for (const t of riders) {
+          const from = wayFromOf(t)!;
+          const onMove = drawnOnMove(world, t, frame.tick);
+          if (onMove?.hidden) continue;
+          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(hold, from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), holdL.p));
+        }
+      }
       if (fan.length === 0) return;
       const now = (): HeldNow => nowOf(man);
       const played = fan.some(inFan) ? byPlay(now) : 1;
@@ -1410,7 +1426,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
       const hold = fanAt(holdL);
       fan.forEach((t, i) => {
-        const inHand = fanCardPose(hold, i, fan.length);
+        // A card on its way down is the card of the fan it was when it was laid (cards.ts, layFanOnItsWay).
+        const was = !inFan(t) && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1;
+        const inHand = was ? fanCardPose(hold, Number(t.data.fanI), Number(t.data.fanN)) : fanCardPose(hold, i, fan.length);
         salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), inHand, shares[i]!, holdL.p));
       });
     };
