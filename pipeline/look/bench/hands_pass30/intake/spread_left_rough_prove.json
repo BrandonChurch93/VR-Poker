@@ -4,11 +4,11 @@
  "side": "left",
  "points": {
   "was": 70694,
-  "now": 7693
+  "now": 6743
  },
  "triangles": {
   "was": 133910,
-  "now": 10216
+  "now": 9824
  },
  "meshes": {
   "was": 7,
@@ -49,15 +49,15 @@
      "mostMm": 4.416
     },
     "now": {
-     "edges": 17822,
-     "longerByOver2Mm": 517,
-     "mostMm": 17.796
+     "edges": 16494,
+     "longerByOver2Mm": 423,
+     "mostMm": 8.592
     }
    },
    "newToNearestOld": {
     "meanMm": 0,
     "p95Mm": 0.0001,
-    "mostMm": 0.0006
+    "mostMm": 0.0011
    },
    "over1p5Mm": {
     "points": 0,
@@ -72,23 +72,23 @@
     },
     "thumb root": {
      "was": -1.998,
-     "now": -1.975,
-     "moved": 0.023
+     "now": -1.99,
+     "moved": 0.008
     },
     "index": {
      "was": -2,
-     "now": -1.998,
-     "moved": 0.002
+     "now": -1.901,
+     "moved": 0.099
     },
     "middle": {
      "was": -1.992,
-     "now": -1.962,
-     "moved": 0.03
+     "now": -1.845,
+     "moved": 0.147
     },
     "ring": {
      "was": -1.998,
-     "now": -1.998,
-     "moved": 0
+     "now": -1.957,
+     "moved": 0.041
     },
     "little": {
      "was": 0.123,
@@ -97,8 +97,8 @@
     },
     "palm": {
      "was": -1.999,
-     "now": -1.994,
-     "moved": 0.005
+     "now": -1.964,
+     "moved": 0.035
     }
    }
   },
@@ -120,15 +120,15 @@
      "mostMm": 8.572
     },
     "now": {
-     "edges": 17822,
-     "longerByOver2Mm": 900,
-     "mostMm": 25.611
+     "edges": 16494,
+     "longerByOver2Mm": 786,
+     "mostMm": 19.206
     }
    },
    "newToNearestOld": {
     "meanMm": 0,
-    "p95Mm": 0.0001,
-    "mostMm": 0.0008
+    "p95Mm": 0.0002,
+    "mostMm": 0.0039
    },
    "over1p5Mm": {
     "points": 0,
@@ -138,38 +138,38 @@
    "gapsMm": {
     "thumb pad": {
      "was": 0.146,
-     "now": 0.184,
-     "moved": 0.038
+     "now": 0.222,
+     "moved": 0.076
     },
     "thumb root": {
      "was": -1.807,
-     "now": -1.108,
-     "moved": 0.699
+     "now": -1.691,
+     "moved": 0.116
     },
     "index": {
      "was": 0.117,
-     "now": 0.142,
-     "moved": 0.025
+     "now": 0.209,
+     "moved": 0.092
     },
     "middle": {
      "was": -0.054,
-     "now": 0.05,
-     "moved": 0.104
+     "now": 0.327,
+     "moved": 0.381
     },
     "ring": {
      "was": 0.379,
-     "now": 0.527,
-     "moved": 0.148
+     "now": 0.403,
+     "moved": 0.024
     },
     "little": {
      "was": 1.22,
-     "now": 1.294,
-     "moved": 0.074
+     "now": 1.328,
+     "moved": 0.108
     },
     "palm": {
      "was": 2.113,
-     "now": 2.207,
-     "moved": 0.094
+     "now": 2.284,
+     "moved": 0.171
     }
    }
   },
@@ -191,15 +191,15 @@
      "mostMm": 8.064
     },
     "now": {
-     "edges": 17822,
-     "longerByOver2Mm": 811,
-     "mostMm": 20.823
+     "edges": 16494,
+     "longerByOver2Mm": 820,
+     "mostMm": 11.981
     }
    },
    "newToNearestOld": {
     "meanMm": 0,
-    "p95Mm": 0.0001,
-    "mostMm": 0.0006
+    "p95Mm": 0.0002,
+    "mostMm": 0.0014
    },
    "over1p5Mm": {
     "points": 0,
@@ -209,43 +209,43 @@
    "gapsMm": {
     "thumb pad": {
      "was": 2.518,
-     "now": 2.549,
-     "moved": 0.031
+     "now": 2.58,
+     "moved": 0.062
     },
     "thumb root": {
      "was": 16.332,
-     "now": 16.332,
-     "moved": 0
+     "now": 17.744,
+     "moved": 1.412
     },
     "index": {
      "was": -1.697,
-     "now": -1.29,
-     "moved": 0.407
+     "now": -1.253,
+     "moved": 0.444
     },
     "middle": {
      "was": -1.651,
-     "now": -1.327,
-     "moved": 0.324
+     "now": -0.832,
+     "moved": 0.819
     },
     "ring": {
      "was": 19.221,
-     "now": 20.222,
-     "moved": 1.001
+     "now": 19.236,
+     "moved": 0.015
     },
     "little": {
      "was": 45.216,
-     "now": 45.264,
-     "moved": 0.048
+     "now": 45.276,
+     "moved": 0.06
     },
     "palm": {
      "was": 23.796,
-     "now": 24.964,
-     "moved": 1.168
+     "now": 24.806,
+     "moved": 1.01
     }
    }
   }
  ],
  "mostPointByPointMm": null,
- "mostGapMoveMm": 0.699,
+ "mostGapMoveMm": 0.819,
  "pointsOver2MmOverThePoses": 0
 }

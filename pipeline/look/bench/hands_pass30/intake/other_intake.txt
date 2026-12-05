@@ -8,14 +8,14 @@
 [intake] the thumb's web: {'jumpEdges': 0, 'bandMm': 12.0, 'jump': 0.5, 'bandPoints': 0, 'movedOver0_05': 0}
 [intake] wrote out_other/left-hand.film.glb: 6231448 bytes, 7 meshes; 6.231 MB, 7 draws, 70830 triangles
 [intake] wrote out_other/right-hand.film.glb: 5825972 bytes, 4 meshes; 5.826 MB, 4 draws, 70018 triangles
-[simplify] 60000 -> 7212 triangles (asked 7212), error 0.00098 of the mesh's size
-[simplify] 60000 -> 3004 triangles (asked 3004), error 0.00212 of the mesh's size
-[intake] wrote out_other/left-hand.rough.glb: 2088836 bytes (built: 1949920), clay 7212 triangles, shadow clay 3004
-[intake]   left rough: 2.089 MB, 3 draws, 15170 triangles (built: 1.95 MB, 3 draws, 15170 triangles)
-[simplify] 60000 -> 7218 triangles (asked 7218), error 0.00097 of the mesh's size
-[simplify] 60000 -> 3006 triangles (asked 3006), error 0.00213 of the mesh's size
-[intake] wrote out_other/right-hand.rough.glb: 2041468 bytes (built: 1904444), clay 7218 triangles, shadow clay 3006
-[intake]   right rough: 2.041 MB, 2 draws, 14676 triangles (built: 1.904 MB, 2 draws, 14676 triangles)
+[simplify] 60000 -> 6834 triangles (asked 6834), error 0.00231 of the mesh's size
+[simplify] 60000 -> 3004 triangles (asked 3004), error 0.00632 of the mesh's size
+[intake] wrote out_other/left-hand.rough.glb: 2016164 bytes (built: 1963832), clay 6808 triangles, shadow clay 3000
+[intake]   left rough: 2.016 MB, 3 draws, 14762 triangles (built: 1.964 MB, 3 draws, 14792 triangles)
+[simplify] 60000 -> 6842 triangles (asked 6842), error 0.00229 of the mesh's size
+[simplify] 60000 -> 3006 triangles (asked 3006), error 0.00632 of the mesh's size
+[intake] wrote out_other/right-hand.rough.glb: 1970848 bytes (built: 1921112), clay 6828 triangles, shadow clay 2994
+[intake]   right rough: 1.971 MB, 2 draws, 14274 triangles (built: 1.921 MB, 2 draws, 14300 triangles)
 [intake] PASS the fit's mean under 1.0 mm: 0.422
 [intake] PASS the fit's 95th centile under 2.5 mm: 0.699
 [intake] PASS the four fingers' joints within 3.0 mm of the finger's middle line: 1.733 at pinky-finger-phalanx-distal (the built hand today: 1.718)
@@ -26,7 +26,7 @@
 [intake] PASS no more draws than today's (right film: 4 meshes): 4
 [intake] PASS the right film file 10000000 bytes or under: 5825972
 [intake] PASS no more draws than today's (left rough: 3 meshes): 3
-[intake] PASS the left rough hand's clay no more triangles than the built one's (7212): 7212
+[intake] PASS the left rough hand's clay no more triangles than the built one's (6834): 6808
 [intake] PASS no more draws than today's (right rough: 2 meshes): 2
-[intake] PASS the right rough hand's clay no more triangles than the built one's (7218): 7218
-[intake] PASS one set of sheets: each of the right rough file's 5 pictures is the left's bytes: 5
+[intake] PASS the right rough hand's clay no more triangles than the built one's (6842): 6828
+[intake] PASS one set of sheets: each of the 5 pictures both rough files carry is the same bytes: 5

@@ -4,11 +4,11 @@
  "side": "left",
  "points": {
   "was": 70694,
-  "now": 7648
+  "now": 6394
  },
  "triangles": {
   "was": 133910,
-  "now": 10216
+  "now": 9808
  },
  "meshes": {
   "was": 7,
@@ -21,9 +21,9 @@
    "pinch": null,
    "around": null,
    "newToNearestOld": {
-    "meanMm": 0.4161,
-    "p95Mm": 0.6523,
-    "mostMm": 0.9759
+    "meanMm": 0.4385,
+    "p95Mm": 0.739,
+    "mostMm": 0.9842
    },
    "over1p5Mm": {
     "points": 0,
@@ -49,14 +49,14 @@
      "mostMm": 4.416
     },
     "now": {
-     "edges": 17781,
-     "longerByOver2Mm": 591,
-     "mostMm": 18.145
+     "edges": 16132,
+     "longerByOver2Mm": 827,
+     "mostMm": 11.532
     }
    },
    "newToNearestOld": {
-    "meanMm": 0.4127,
-    "p95Mm": 0.673,
+    "meanMm": 0.4343,
+    "p95Mm": 0.7469,
     "mostMm": 1.2651
    },
    "over1p5Mm": {
@@ -67,38 +67,38 @@
    "gapsMm": {
     "thumb pad": {
      "was": 0.274,
-     "now": 0.014,
-     "moved": -0.26
+     "now": 0.18,
+     "moved": -0.094
     },
     "thumb root": {
      "was": -1.998,
-     "now": -1.992,
-     "moved": 0.006
+     "now": -1.969,
+     "moved": 0.029
     },
     "index": {
      "was": -2,
-     "now": -1.958,
-     "moved": 0.042
+     "now": -1.857,
+     "moved": 0.143
     },
     "middle": {
      "was": -1.992,
-     "now": -1.908,
-     "moved": 0.084
+     "now": -1.934,
+     "moved": 0.058
     },
     "ring": {
      "was": -1.998,
-     "now": -1.507,
-     "moved": 0.491
+     "now": -1.952,
+     "moved": 0.046
     },
     "little": {
      "was": 0.123,
-     "now": 0.479,
-     "moved": 0.356
+     "now": 0.562,
+     "moved": 0.439
     },
     "palm": {
      "was": -1.999,
-     "now": -1.931,
-     "moved": 0.068
+     "now": -1.715,
+     "moved": 0.284
     }
    }
   },
@@ -120,15 +120,15 @@
      "mostMm": 8.572
     },
     "now": {
-     "edges": 17781,
-     "longerByOver2Mm": 887,
-     "mostMm": 26.801
+     "edges": 16132,
+     "longerByOver2Mm": 863,
+     "mostMm": 17.467
     }
    },
    "newToNearestOld": {
-    "meanMm": 0.4168,
-    "p95Mm": 0.6795,
-    "mostMm": 1.2571
+    "meanMm": 0.4388,
+    "p95Mm": 0.7591,
+    "mostMm": 1.1653
    },
    "over1p5Mm": {
     "points": 0,
@@ -138,38 +138,38 @@
    "gapsMm": {
     "thumb pad": {
      "was": 0.146,
-     "now": -0.128,
-     "moved": -0.274
+     "now": 0.084,
+     "moved": -0.062
     },
     "thumb root": {
      "was": -1.807,
-     "now": -1.636,
-     "moved": 0.171
+     "now": -1.983,
+     "moved": -0.176
     },
     "index": {
      "was": 0.117,
-     "now": -0.154,
-     "moved": -0.271
+     "now": -0.135,
+     "moved": -0.252
     },
     "middle": {
      "was": -0.054,
-     "now": -0.376,
-     "moved": -0.322
+     "now": -0.151,
+     "moved": -0.097
     },
     "ring": {
      "was": 0.379,
-     "now": 0.319,
-     "moved": -0.06
+     "now": 0.062,
+     "moved": -0.317
     },
     "little": {
      "was": 1.22,
-     "now": 1.035,
-     "moved": -0.185
+     "now": 0.995,
+     "moved": -0.225
     },
     "palm": {
      "was": 2.113,
-     "now": 2.001,
-     "moved": -0.112
+     "now": 2.268,
+     "moved": 0.155
     }
    }
   },
@@ -191,15 +191,15 @@
      "mostMm": 8.064
     },
     "now": {
-     "edges": 17781,
-     "longerByOver2Mm": 997,
-     "mostMm": 26.121
+     "edges": 16132,
+     "longerByOver2Mm": 1467,
+     "mostMm": 15.101
     }
    },
    "newToNearestOld": {
-    "meanMm": 0.4087,
-    "p95Mm": 0.6762,
-    "mostMm": 1.3488
+    "meanMm": 0.4305,
+    "p95Mm": 0.7557,
+    "mostMm": 1.382
    },
    "over1p5Mm": {
     "points": 0,
@@ -209,43 +209,43 @@
    "gapsMm": {
     "thumb pad": {
      "was": 2.518,
-     "now": 2.686,
-     "moved": 0.168
+     "now": 2.856,
+     "moved": 0.338
     },
     "thumb root": {
      "was": 16.332,
-     "now": 16.477,
-     "moved": 0.145
+     "now": 17.085,
+     "moved": 0.753
     },
     "index": {
      "was": -1.697,
-     "now": -1.541,
-     "moved": 0.156
+     "now": -1.474,
+     "moved": 0.223
     },
     "middle": {
      "was": -1.651,
-     "now": -1.361,
-     "moved": 0.29
+     "now": -1.372,
+     "moved": 0.279
     },
     "ring": {
      "was": 19.221,
-     "now": 20.279,
-     "moved": 1.058
+     "now": 18.898,
+     "moved": -0.323
     },
     "little": {
      "was": 45.216,
-     "now": 44.833,
-     "moved": -0.383
+     "now": 44.904,
+     "moved": -0.312
     },
     "palm": {
      "was": 23.796,
-     "now": 25.393,
-     "moved": 1.597
+     "now": 24.909,
+     "moved": 1.113
     }
    }
   }
  ],
  "mostPointByPointMm": null,
- "mostGapMoveMm": 0.491,
+ "mostGapMoveMm": 0.439,
  "pointsOver2MmOverThePoses": 0
 }
