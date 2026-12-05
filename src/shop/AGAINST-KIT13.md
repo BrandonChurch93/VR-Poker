@@ -120,3 +120,8 @@ MEASURED: `script/shop_events.json` holds 125 events; every one is raised by a g
 ## Section 9, the look
 
 See items 8 and 10 above.
+
+## Rulings in hand (Dec 4, 2026, 9:20 PM MT)
+
+- B421 (2): the three answers 1.50 s later are traced (`src/shop/LATE.md`); B429 accepts the cause and rules the mend a commit of its own after the second talk commit, the use's tick carried and not a constant.
+- B421 (3): a bought thing is drawn once, by the shop, at the pose of its entry in `world.things`; the table's draw skips a thing by its own `data.bought`. In work.
