@@ -23108,6 +23108,66 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:36 AM MT",
    "file": "out/work/sound/rest-cuts/B1.06.take1/B1.06.wav"
+  },
+  "39b76d846e62a68dcef6903c09ec7fcd6548f2c5dbdec98dc7f45bd1f73a62d7:small.en": {
+   "text": "again, again",
+   "words": [
+    {
+     "w": "again,",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.465
+    },
+    {
+     "w": "again",
+     "start": 1.3,
+     "end": 1.72,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:37 AM MT",
+   "file": "audio/voice/source/A6.60.take1.wav"
+  },
+  "63e0a194ff6cee1d87baba73d01abc096f01ea70ec9c48fd543f6dfad7624f28:small.en": {
+   "text": "Again. Again.",
+   "words": [
+    {
+     "w": "Again.",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.542
+    },
+    {
+     "w": "Again.",
+     "start": 1.32,
+     "end": 1.58,
+     "p": 0.972
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:37 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.60.take1/A6.60.wav"
+  },
+  "63e0a194ff6cee1d87baba73d01abc096f01ea70ec9c48fd543f6dfad7624f28:medium.en": {
+   "text": "Again. Again.",
+   "words": [
+    {
+     "w": "Again.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.785
+    },
+    {
+     "w": "Again.",
+     "start": 1.28,
+     "end": 1.6,
+     "p": 0.991
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 3:37 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.60.take1/A6.60.wav"
   }
  },
  "rows": {
