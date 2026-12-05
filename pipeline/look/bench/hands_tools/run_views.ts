@@ -427,6 +427,8 @@ const HELPER = `
   const hb = (w.vrPokerHB = { rigs: { left: [], right: [] }, things: [], home, top, ctor: {} });
   hb.hideStandIns = () => top.traverse((o) => {
     if ((o.userData && (o.userData.standIn === 'hands.left-hand' || o.userData.standIn === 'hands.right-hand')) || o.name === 'hands.left-hand' || o.name === 'hands.right-hand') o.visible = false;
+    // the game's own two clay hands (src/hands/built.ts), which the page draws at rest: the bench's are named with a number after
+    if (o.name === 'hands.built.left' || o.name === 'hands.built.right') o.visible = false;
   });
   hb.load = async (side, bytes) => {
     const before = grp.children.length;
