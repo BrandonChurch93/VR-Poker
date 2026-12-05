@@ -293,6 +293,24 @@ def main():
                 deepest = max(deepest, float(dep[new & ~lining_f[fc]].max()))
         row["toothGumOrTonguePointsInSkin"] = tooth_skin; row["deepestMm"] = round(deepest, 2); row["pointsInTheMouthLining"] = tooth_lining
         row["skinPointsInsideAnEyeball"] = int(sum((np.linalg.norm(Q[near_eye] - c, axis=1) < R - TOL).sum() for c in eyes.values()))
+        # and inside the eye as it is in this face: the ball with its dome over the iris, turned by the eyeLook shares
+        # as the page turns it (render_proofs.py has the same rule)
+        co = D["eye"].get("cornea") or {}
+        turn = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.json")))["eyeTurnDegrees"]
+        n_dome = 0; deepest_dome = 0.0
+        for side, nm in (("Left", "eyeball_L"), ("Right", "eyeball_R")):
+            out_ = mix.get("eyeLookOut" + side, 0) * turn["out"] - mix.get("eyeLookIn" + side, 0) * turn["in"]
+            yaw = math.radians(out_ if side == "Left" else -out_)
+            pitch = math.radians(mix.get("eyeLookDown" + side, 0) * turn["down"] - mix.get("eyeLookUp" + side, 0) * turn["up"])
+            axis = np.array([math.sin(yaw) * math.cos(pitch), -math.cos(yaw) * math.cos(pitch), -math.sin(pitch)])    # where the iris looks
+            v = Q[near_eye] - eyes[nm]
+            r = np.linalg.norm(v, axis=1)
+            deg = np.degrees(np.arccos(np.clip(v @ axis / np.maximum(r, 1e-9), -1, 1)))
+            dome = co.get("domeMm", 0.0) * np.cos(0.5 * np.pi * np.clip(deg / co.get("overDeg", 1.0), 0, 1)) ** 2
+            deep = (R + dome) - r
+            n_dome += int((deep > TOL).sum()); deepest_dome = max(deepest_dome, float(deep.max()))
+        row["skinPointsInsideAnEyeWithItsDomeAsTurned"] = n_dome
+        row["deepestInTheEyeMm"] = round(max(deepest_dome, 0.0), 2)
         pres[pname] = row
     M["presets"] = pres
     rec = json.load(open(rec_path))

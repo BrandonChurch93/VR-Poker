@@ -190,6 +190,8 @@ def make_warp(T):
                 out += w[:, None] * (push * m)[None]
         return out
 
+    CORNER = {}
+
     def eyes(P):
         """F3's opening is wider than the template's and no taller. The space round each eye is taken off the
         template's ball onto Donnie's bigger one, whose cornea stands where the template's did: a point keeps its
@@ -213,7 +215,19 @@ def make_warp(T):
                 nxs = n[:, 0] * sgn
                 down = cd["outerMm"] * smooth01((nxs - cd["fromShare"]) / (cd["fullShare"] - cd["fromShare"])) + \
                     cd["innerMm"] * smooth01((-nxs - cd["fromShare"]) / (cd["fullShare"] - cd["fromShare"]))
-            nz = np.clip(n[:, 2] * e["openingHeightTimes"] * R_T / R_EYE + (e.get("openingUpMm", 0.0) - down) / R_EYE, -1, 1)
+            nzt = n[:, 2]
+            bl = e.get("cornersBlunt")
+            if bl and sgn in CORNER:
+                # the template's lids run into each corner as a long thin slit, dark inside; F3's part at once. Above
+                # the corner's own level the upper lid is carried up (F3's lower lid runs level into the corner), most at peakShare of the way from the
+                # eye's middle to the corner and not at all at the corner itself or past it.
+                nxs = n[:, 0] * sgn
+                for way, key in ((1.0, "outer"), (-1.0, "inner")):
+                    cx, cz = CORNER[sgn][key]
+                    us = way * nxs / abs(cx)
+                    g = smooth01((us - bl["fromShare"]) / (bl["peakShare"] - bl["fromShare"])) * (1 - smooth01((us - bl["peakShare"]) / (1.0 - bl["peakShare"])))
+                    nzt = nzt + (bl[key + "Mm"] / R_T) * g * np.tanh(np.maximum(nzt - cz, 0.0) * R_T / bl["softMm"])
+            nz = np.clip(nzt * e["openingHeightTimes"] * R_T / R_EYE + (e.get("openingUpMm", 0.0) - down) / R_EYE, -1, 1)
             f = np.sqrt(1 - nz ** 2) / np.maximum(np.hypot(n[:, 0], n[:, 1]), 1e-6)
             n2 = np.stack([n[:, 0] * f, n[:, 1] * f, nz], axis=1)
             tgt = c2 + n2 * (R_EYE + (r - R_T))[:, None]
@@ -222,8 +236,8 @@ def make_warp(T):
         return out
 
     def eye_forms(P):
-        """the forms round the eye that F3 has and the template has not, each a move of the space straight out from
-        (or in toward) the ball's middle, so the shapes go through them too and nothing is pushed into the ball:
+        """the forms round the eye that F3 has and the template has not, each a move of the rest face straight out from
+        (or in toward) the ball's middle (the shapes' moves are not taken through them: see warp.flat):
         `lidThick` stands the lids' outer skin further off the ball, so the lid has an edge with thickness;
         each of `forms` is a line on the front view [x, z] from the middle of the eye (x toward his left on his left
         eye, mirrored on the other), a ridge (outMm > 0) or a groove (outMm < 0) of that width."""
@@ -309,9 +323,23 @@ def make_warp(T):
     keep = np.sort(keep)
     rbf = Rbf(src[keep], dst[keep], ridge=D["rbfRidge"])
 
+    # where the template's own eye corners lie, as bearings from each ball's middle (for cornersBlunt)
+    for sgn, (ko, ki) in ((1.0, (45, 42)), (-1.0, (36, 39))):
+        pts = sculpt(rbf(P1[[TPL["landmarks68"][ko], TPL["landmarks68"][ki]]])) - np.array([sgn * 32 * S, 0.0, 0.0])
+        pts = pts / np.linalg.norm(pts, axis=1)[:, None]
+        CORNER[sgn] = {"outer": (float(pts[0, 0]), float(pts[0, 2])), "inner": (float(pts[1, 0]), float(pts[1, 2]))}
+
+    def flat(Pm):
+        return eyes(sculpt(rbf(p1(np.asarray(Pm) * 1000.0 * S))))
+
     def warp(Pm):
-        return eye_forms(eyes(sculpt(rbf(p1(np.asarray(Pm) * 1000.0 * S)))))
+        return eye_forms(flat(Pm))
+    # a shape's move is taken through `flat`, not through the forms round the eye: the fold, the bag and its crease are
+    # laid on the face at rest and ride with the skin. (Taken through them, the skin slid across a groove that stood
+    # still in space, and where it runs back toward the temple it folded over itself.)
+    warp.flat = flat
     fitted = {k: int(sum(1 for i in keep if kind[i] == k)) for k in sorted(set(kind))}
+    fitted["templateEyeCornerBearings"] = {("left" if k > 0 else "right"): {kk: [round(x, 3) for x in vv] for kk, vv in v.items()} for k, v in CORNER.items()}
     fitted["templateHalfWidths"] = {str(int(z)): round(float(h), 1) for z, h in zip(lv, have)}
     return warp, fitted
 
@@ -457,7 +485,7 @@ def build_core(T):
     keep = np.where((part != "eye_L") & (part != "eye_R"))[0]
     remap = -np.ones(len(V), int); remap[keep] = np.arange(len(keep))
     P = warp(V[keep])
-    PW = P.copy()                       # as the warp leaves it, before any working over
+    PW = warp.flat(V[keep])             # the rest face without the forms round the eye: what a shape's move is taken from
     part_k = part[keep]
     polys = [tuple(int(remap[i]) for i in p) for p in T["polys"] if all(remap[i] >= 0 for i in p)]
     # the tongue: the piece of "gums" in the template's tongue box
@@ -479,6 +507,12 @@ def build_core(T):
             if rest is not None:
                 v0 = rest[idx] - c
                 r0 = np.linalg.norm(v0, axis=1)
+                # a lid has an inner rim and an outer skin. Pressed to one radius over the dome the two lay in one
+                # another; each keeps the height off the ball (or off the dome) it has at rest (out to keepToMm, none past noneFromMm)
+                lk = D["eye"]["lidLayers"]
+                h0 = r0 - R_EYE
+                d0 = dome_mm(np.degrees(np.arccos(np.clip(-v0[:, 1] / np.maximum(r0, 1e-9), -1, 1))))      # the dome under it at rest
+                need = np.maximum(need, need - D["lidClearMm"] + (h0 - d0) * (1 - smooth01((h0 - lk["keepToMm"]) / (lk["noneFromMm"] - lk["keepToMm"]))))
                 near = (r < 1.6 * R_EYE) & (r0 < 1.6 * R_EYE)
                 cosh = np.sqrt(np.clip((1 + (v * v0).sum(1) / np.maximum(r * r0, 1e-9)) / 2, 0.25, 1.0))      # cos of half the angle swept
                 want = np.where(near, np.maximum(need, 2 * (need + 0.05) / cosh - r0), need)
@@ -526,7 +560,7 @@ def build_core(T):
         out = np.zeros_like(P)
         if len(mv):
             Q = P.copy()
-            Q[mv] = P[mv] + (warp(Vk[mv] + dk[mv]) - PW[mv])
+            Q[mv] = P[mv] + (warp.flat(Vk[mv] + dk[mv]) - PW[mv])
             if name in D["lids"]["closeHarder"]:
                 # the upper lid comes a little further down than the template's, so no slit is left
                 down = (Q[mv, 2] - P[mv, 2]) < -D["lids"]["upperMovesOverMm"]
@@ -891,6 +925,21 @@ def skin_colours(core):
             w = (1 - smooth01((h - ll["fullWithinMm"]) / (ll["withinMm"] - ll["fullWithinMm"]))) * smooth01((P[sk, 2] - ll["aboveMm"]) / ll["overMm"]) * (P[sk, 1] < c[1]) * ll["strength"] * \
                 (1 - smooth01((np.abs(P[sk, 0] - c[0]) - ll.get("fadeFromMm", 99.0)) / ll.get("fadeOverMm", 1.0)))
             C[sk] = C[sk] * (1 - w[:, None]) + np.array(srgb(ll["colour"]))[None] * w[:, None]
+    for pl in D["eye"].get("paintLines", []):       # a line on the front view from each eye's middle, as eye.forms
+        L = np.array(pl["line"], float)
+        for c, sgn in zip(core["eyeC"], (1.0, -1.0) if core["eyeC"][0][0] > 0 else (-1.0, 1.0)):
+            q = np.stack([(P[sk, 0] - c[0]) * sgn, P[sk, 2] - c[2]], axis=1)
+            best = np.full(len(sk), 1e9); along = np.zeros(len(sk)); run = 0.0
+            for a_, b_ in zip(L[:-1], L[1:]):
+                ab = b_ - a_; ln = float(np.linalg.norm(ab))
+                t = np.clip(((q - a_) @ ab) / (ln * ln), 0, 1)
+                d = np.linalg.norm(q - (a_ + t[:, None] * ab), axis=1)
+                nearer = d < best
+                best = np.where(nearer, d, best); along = np.where(nearer, run + t * ln, along)
+                run += ln
+            w = np.exp(-0.5 * (best / pl["widthMm"]) ** 2) * pl["strength"] * (P[sk, 1] < c[1]) * \
+                smooth01(along / pl.get("fadeEndsMm", 1e-6)) * smooth01((run - along) / pl.get("fadeEndsMm", 1e-6))
+            C[sk] = C[sk] * (1 - w[:, None]) + np.array(srgb(pl["colour"]))[None] * w[:, None]
     # the skin of the lips runs on round into the mouth; with the jaw open that inner skin is a wall of the mouth and
     # is as dark as the rest of it. A point of skin is inside if, looking straight out to the front from it, there is
     # skin in the way (the lip itself).
