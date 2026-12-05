@@ -63,6 +63,7 @@ const makeMockCanvas = (width = 256, height = 160): HTMLCanvasElement => {
     save: vi.fn(),
     restore: vi.fn(),
     translate: vi.fn(),
+    scale: vi.fn(),
     rotate: vi.fn(),
     beginPath: vi.fn(),
     closePath: vi.fn(),
@@ -825,6 +826,10 @@ describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrit
   it("preserves exact bankroll conservation, GPU hygiene, and nightOver input blocking across 3 nights & 24 hands in a persistent shopSystem", () => {
     const sys = shopSystem({ config });
     const world = makeWorldWithHouseCard(2026);
+    // The cap (B813, src/shop/cap.ts): with eight bought things in the head's view a ninth order waits under the
+    // table, unpaid. What is counted here is the money, so the head looks behind the player all three nights
+    // and no order waits: the oldest order goes as each new one comes.
+    world.hands.head.q = [0, 1, 0, 0];
     const stage = makeStage("film");
     const drawer = buildShopScene(stage, makeCtx());
     const tracker = trackDisposals();

@@ -1,0 +1,125 @@
+// THE CAP ON BOUGHT THINGS (the lead's ruling B813, Dec 5, 2026).
+//
+// At most SHOP_CAP.things bought things stand in the room at once, and at most SHOP_CAP.floorOrders orders lie by
+// the floor. Before a new order comes out from under the table, the oldest order the head does not see is named to
+// go, as many as make room. Never one the head sees, never one in a hand or on its way. If none may go, the new
+// order waits where it is, under the table and out of sight, until one may.
+//
+// The shop only NAMES what goes: each name is an order's `uid`, written to `world.shop.gone` for one tick, and the
+// table takes every thing of that order out of the room (src/scenes/table/bought.ts, `stepBought`; B357). So a
+// thing of an order of several (three darts, two dice) goes with its order, and only when the head sees none of them.
+//
+// Why 3 by the floor: with at most 3 orders by the floor no order has an unclear way to its place, whatever the
+// three are (every list counted, tests/shop.cap.test.ts). Why 8 in all: the shop's share of the rough frame is 10
+// draws; eight things out of the head's view are in one shadow draw, three in view are three more.
+
+/**
+ * A thing is in the head's view, for the cap, within this many degrees of straight ahead. The headset's picture
+ * reaches about 61 degrees to its corners (about 110 across, 96 high); the rest is for the one tick between the
+ * shop naming a thing and the table taking it off, in which a head may turn 8 degrees (480 degrees a second).
+ */
+export const SHOP_CAP_VIEW_DEGREES = 70;
+
+/** True when a point of the room is within SHOP_CAP_VIEW_DEGREES of straight ahead of the head. With no head read, everything counts as seen. */
+export const capSees = (head: { p: readonly number[]; q: readonly number[] } | null | undefined, at: readonly number[]): boolean => {
+  if (!head || !Array.isArray(head.p) || !Array.isArray(head.q) || !Array.isArray(at)) return true;
+  const [x, y, z, w] = head.q as number[];
+  // Straight ahead is -z turned by the head's turn.
+  const f = [-(2 * (x * z + w * y)), -(2 * (y * z - w * x)), -(1 - 2 * (x * x + y * y))];
+  const d = [at[0] - head.p[0], at[1] - head.p[1], at[2] - head.p[2]];
+  const far = Math.hypot(d[0], d[1], d[2]);
+  const len = Math.hypot(f[0], f[1], f[2]);
+  if (!Number.isFinite(far) || !Number.isFinite(len) || far < 1e-6 || len < 1e-6) return true;
+  return (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]) / (far * len) >= Math.cos((SHOP_CAP_VIEW_DEGREES * Math.PI) / 180);
+};
+
+export const SHOP_CAP = {
+  /** The most bought things in the room at once. */
+  things: 8,
+  /** The most orders that lie by the floor at once. */
+  floorOrders: 3,
+} as const;
+
+/** What the rule reads of a thing: the table's own row. */
+export interface CapThing {
+  readonly id: string;
+  readonly p: readonly number[];
+  readonly where: string;
+  readonly heldBy?: unknown;
+  readonly data?: Readonly<Record<string, unknown>> | null;
+}
+
+/** One order as it stands in the room. */
+export interface StandingOrder {
+  readonly uid: string;
+  /** The n of `bought.<n>`: the lower, the older. */
+  readonly n: number;
+  /** How many things of it are in the room. */
+  readonly things: number;
+  /** One of its things lies on the boards. */
+  readonly byFloor: boolean;
+  /** It may go: the head sees none of its things, none is in a hand or with a man, none is on its way. */
+  readonly mayGo: boolean;
+}
+
+const orderNumber = (uid: string): number => {
+  const m = /^bought\.(\d+)$/.exec(uid);
+  return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;
+};
+
+/** The orders that stand in the room, oldest first, read from the table's list and the head (nothing is written). */
+export const standingOrders = (list: readonly CapThing[] | null | undefined, head: { p: readonly number[]; q: readonly number[] } | null | undefined): StandingOrder[] => {
+  const by = new Map<string, { things: number; byFloor: boolean; mayGo: boolean }>();
+  if (!Array.isArray(list)) return [];
+  for (const t of list) {
+    if (!t || typeof t !== "object" || t.where === "away" || !t.data || typeof t.data !== "object") continue;
+    const uid = t.data.bought;
+    if (typeof uid !== "string" || uid.length === 0) continue;
+    const row = by.get(uid) ?? { things: 0, byFloor: false, mayGo: true };
+    row.things += 1;
+    if (t.where === "floor") row.byFloor = true;
+    const held = (t.heldBy !== null && t.heldBy !== undefined) || t.where === "hand" || t.where === "man";
+    if (held || t.data.path === true || capSees(head, t.p)) row.mayGo = false;
+    by.set(uid, row);
+  }
+  return [...by.entries()].map(([uid, row]) => ({ uid, n: orderNumber(uid), ...row })).sort((a, b) => a.n - b.n || (a.uid < b.uid ? -1 : 1));
+};
+
+export interface CapCall {
+  /** The orders to go before the new one comes, oldest first: for `world.shop.gone`. */
+  readonly go: string[];
+  /** The new order may not come yet: nothing goes, and it is asked again on the next tick. */
+  readonly waits: boolean;
+}
+
+/**
+ * What goes before an order of `things` things comes. `comesByFloor` says whether the new order would go by the
+ * floor once the named ones are gone (the table's own choice of a place, asked by the engine).
+ */
+export const capCall = (standing: readonly StandingOrder[], things: number, comesByFloor: (gone: readonly string[]) => boolean): CapCall => {
+  const left = [...standing];
+  const go: string[] = [];
+  const oldestGoes = (only: (o: StandingOrder) => boolean): boolean => {
+    const i = left.findIndex((o) => o.mayGo && only(o));
+    if (i < 0) return false;
+    go.push(left[i].uid);
+    left.splice(i, 1);
+    return true;
+  };
+  const count = (): number => left.reduce((n, o) => n + o.things, 0);
+  const coming = Math.max(1, Math.floor(Number.isFinite(things) ? things : 1));
+  // Where the new order would go is asked only when it matters: when one more by the floor would be too many.
+  const floorFull = (): boolean => left.filter((o) => o.byFloor).length + 1 > SHOP_CAP.floorOrders;
+  // The fewest go (the lead's B870, 3). First the new order's own place: if it comes by the floor and the floor
+  // is full, the oldest unseen order by the floor goes, and it counts for the whole cap too.
+  if (floorFull() && comesByFloor(go)) {
+    while (floorFull()) if (!oldestGoes((o) => o.byFloor)) return { go: [], waits: true };
+  }
+  // Then the whole count: another goes only if it is still over.
+  while (count() + coming > SHOP_CAP.things) if (!oldestGoes(() => true)) return { go: [], waits: true };
+  // An order gone from the felt may have changed where the new one comes: by the floor, the floor must hold it.
+  if (floorFull() && comesByFloor(go)) {
+    while (floorFull()) if (!oldestGoes((o) => o.byFloor)) return { go: [], waits: true };
+  }
+  return { go, waits: false };
+};

@@ -125,6 +125,64 @@ const addMesh = (
   return m;
 };
 
+/** What a label's picture is drawn from: kept on its texture (`userData.shopLabel`) so it can be drawn again. */
+interface LabelSpec {
+  readonly bg: string;
+  readonly border: string;
+  readonly lines: readonly string[];
+  readonly textColor: string;
+  readonly accent?: string;
+}
+
+/** The label's picture is this many texels across and high; its letters stay this far inside its edges. */
+const LABEL_PICTURE = { width: 256, height: 160, lettersInsideWidth: 216 } as const;
+
+/**
+ * Draws a label's picture. `lettersWide` draws the letters that many times as wide as they are made, about the
+ * label's middle, and as high as before: for a label on a face that was made narrower after it was modelled
+ * (fitAcross), so the letters on the thing are as wide for their height as on the model as it was made. The
+ * ground, the band and the border are not widened. Gives the width the letters were drawn at (1: as made).
+ */
+const drawLabel = (ctx: CanvasRenderingContext2D, spec: LabelSpec, lettersWide = 1): number => {
+  const { width, height, lettersInsideWidth } = LABEL_PICTURE;
+  ctx.fillStyle = spec.bg;
+  ctx.fillRect(0, 0, width, height);
+  if (spec.accent) {
+    ctx.fillStyle = spec.accent;
+    ctx.fillRect(10, 14, 236, 26);
+  }
+  ctx.strokeStyle = spec.border;
+  ctx.lineWidth = 8;
+  ctx.strokeRect(6, 6, 244, 148);
+  ctx.fillStyle = spec.textColor;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const fontOf = (i: number): string => (i === 0 ? "bold 32px 'Courier New', monospace" : "bold 24px 'Courier New', monospace");
+  // Never wider than the label holds: the widest line stays inside the border.
+  let wide = Number.isFinite(lettersWide) && lettersWide > 0 ? lettersWide : 1;
+  if (wide !== 1 && typeof ctx.measureText === "function") {
+    spec.lines.forEach((line, i) => {
+      ctx.font = fontOf(i);
+      const w = ctx.measureText(line)?.width;
+      if (typeof w === "number" && Number.isFinite(w) && w > 0 && w * wide > lettersInsideWidth) wide = lettersInsideWidth / w;
+    });
+  }
+  const startY = spec.accent ? 82 : 80 - ((spec.lines.length - 1) * 24) / 2;
+  spec.lines.forEach((line, i) => {
+    ctx.font = fontOf(i);
+    if (wide === 1) {
+      ctx.fillText(line, 128, startY + i * 32);
+      return;
+    }
+    ctx.save();
+    ctx.translate(128, startY + i * 32);
+    ctx.scale(wide, 1);
+    ctx.fillText(line, 0, 0);
+    ctx.restore();
+  });
+  return wide;
+};
+
 const labelTexture = (
   bg: string,
   border: string,
@@ -134,31 +192,45 @@ const labelTexture = (
 ): THREE.CanvasTexture | null => {
   if (typeof document === "undefined") return null;
   const canvas = document.createElement("canvas");
-  canvas.width = 256;
-  canvas.height = 160;
+  canvas.width = LABEL_PICTURE.width;
+  canvas.height = LABEL_PICTURE.height;
   const ctx = canvas.getContext?.("2d");
   if (!ctx) return null;
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 256, 160);
-  if (accent) {
-    ctx.fillStyle = accent;
-    ctx.fillRect(10, 14, 236, 26);
-  }
-  ctx.strokeStyle = border;
-  ctx.lineWidth = 8;
-  ctx.strokeRect(6, 6, 244, 148);
-  ctx.fillStyle = textColor;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  const startY = accent ? 82 : 80 - ((lines.length - 1) * 24) / 2;
-  lines.forEach((line, i) => {
-    ctx.font = i === 0 ? "bold 32px 'Courier New', monospace" : "bold 24px 'Courier New', monospace";
-    ctx.fillText(line, 128, startY + i * 32);
-  });
+  const spec: LabelSpec = { bg, border, lines: [...lines], textColor, accent };
+  drawLabel(ctx, spec);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
+  tex.userData.shopLabel = spec;
+  tex.userData.lettersWide = 1;
   return tex;
+};
+
+/**
+ * The labels of a model whose sides were made narrower by `by` (fitAcross): each label's letters are drawn again,
+ * wider by the share its face was narrowed along the side it is widest on, so they are as wide for their height
+ * as on the model as it was made (the lead's B831, 2). The face, the bottle and its box are not touched.
+ */
+const widenLabelLetters = (g: THREE.Group, by: readonly number[]): void => {
+  g.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      const map = (m as THREE.MeshStandardMaterial)?.map;
+      const spec = map?.userData?.shopLabel as LabelSpec | undefined;
+      if (!map || !spec) continue;
+      mesh.geometry.computeBoundingBox();
+      const size = mesh.geometry.boundingBox?.getSize(new THREE.Vector3()).applyMatrix4(new THREE.Matrix4().extractRotation(mesh.matrixWorld));
+      if (!size) continue;
+      // the side the label's face is widest along, of the two that lie flat
+      const share = Math.abs(size.x) >= Math.abs(size.z) ? by[0] : by[2];
+      if (!(share > 0) || Math.abs(share - 1) < 1e-6) continue;
+      const ctx = (map.image as HTMLCanvasElement | undefined)?.getContext?.("2d");
+      if (!ctx) continue;
+      map.userData.lettersWide = drawLabel(ctx, spec, 1 / share);
+      map.needsUpdate = true;
+    }
+  });
 };
 
 const dieAtlasTexture = (): THREE.CanvasTexture | null => {
@@ -716,10 +788,19 @@ const buildPeanuts = (asThing = false): THREE.Group => {
   const h = (card: number, thing: number): number => (asThing ? thing : card);
 
   // Bowl foot, flared body, rim lip, and roasted base mound
-  addMesh(g, new THREE.CylinderGeometry(0.022, 0.020, h(0.006, 0.004), 20), bowlWood, [0, h(0.003, 0.002), 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.038, 0.022, h(0.026, 0.017), 20), bowlWood, [0, h(0.019, 0.0125), 0]);
-  addMesh(g, new THREE.TorusGeometry(0.037, 0.0028, 10, 22), bowlWood, [0, h(0.032, 0.0212), 0], [Math.PI / 2, 0, 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.033, 0.024, 0.008, 16), moundBase, [0, h(0.027, 0.0165), 0]);
+  // The bowl that stands in the room is cut with fewer sides (the lead's B813: 2,284 triangles to 804), and its
+  // foot and body have no end faces: the foot stands on the cloth, the body's mouth is filled by the mound.
+  if (asThing) {
+    addMesh(g, new THREE.CylinderGeometry(0.022, 0.020, 0.004, 12, 1, true), bowlWood, [0, 0.002, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.038, 0.022, 0.017, 16, 1, true), bowlWood, [0, 0.0125, 0]);
+    addMesh(g, new THREE.TorusGeometry(0.037, 0.0028, 5, 16), bowlWood, [0, 0.0212, 0], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.033, 0.024, 0.008, 12), moundBase, [0, 0.0165, 0]);
+  } else {
+    addMesh(g, new THREE.CylinderGeometry(0.022, 0.020, 0.006, 20), bowlWood, [0, 0.003, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.038, 0.022, 0.026, 20), bowlWood, [0, 0.019, 0]);
+    addMesh(g, new THREE.TorusGeometry(0.037, 0.0028, 10, 22), bowlWood, [0, 0.032, 0], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.033, 0.024, 0.008, 16), moundBase, [0, 0.027, 0]);
+  }
 
   // Heaped peanut shells across the top of the bowl
   const shells: readonly { pos: [number, number, number]; rot: [number, number, number]; warm: boolean }[] = [
@@ -734,7 +815,7 @@ const buildPeanuts = (asThing = false): THREE.Group => {
     { pos: [0.023, h(0.032, 0.0222), -0.002], rot: [Math.PI / 2 - 0.16, -0.30, -0.25], warm: false },
   ];
   for (const s of shells) {
-    addMesh(g, new THREE.CapsuleGeometry(0.0056, 0.0095, 4, 10), s.warm ? shellWarm : shellLight, s.pos, s.rot);
+    addMesh(g, new THREE.CapsuleGeometry(0.0056, 0.0095, asThing ? 2 : 4, asThing ? 6 : 10), s.warm ? shellWarm : shellLight, s.pos, s.rot);
   }
   return mergeByMaterial(g);
 };
@@ -878,6 +959,7 @@ const fitAcross = (g: THREE.Group, size: readonly [number, number, number]): voi
     mesh.geometry.computeBoundingSphere();
   });
   g.updateMatrixWorld(true);
+  if (axis === 1) widenLabelLetters(g, by);
 };
 
 /** One dart's flights across and up, in the model's units: 22 mm when the dart is drawn 140 long (0.097 units). */
