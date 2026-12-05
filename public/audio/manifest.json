@@ -3767,6 +3767,44 @@
     }
    ]
   },
+  "A1.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A1.01",
+     "seconds": 0.98,
+     "loop": null,
+     "lufs": -16.9,
+     "peakDb": -2.7,
+     "index": 0,
+     "id": "A1.01",
+     "take": 1,
+     "source": "audio/voice/cuts/A1.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.67
+    },
+    "firstWordAfterSound": 0.113,
+    "words": [
+     {
+      "w": "Ante",
+      "start": 0.143,
+      "end": 0.367
+     },
+     {
+      "w": "up.",
+      "start": 0.51,
+      "end": 0.592
+     }
+    ]
+   }
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -8779,6 +8817,16 @@
    "order": "two of three blind descriptions name something in must_not",
    "why": [
     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Zipping a jacket\" (fails, a); 2: \"Rustling.\"; 3: \"A zipper and clothing rustling.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "A1.01",
+   "id": "A1.01",
+   "piece": "A1.01",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Ante up.\"; small.en heard \"Add the up!\"; medium.en heard \"Addy up!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+    "the first word starts late after the file's first sound (Decision B48): \"Ante\" starts at 0.143 s, the file sounds from 0.03 s, 0.113 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -30362,6 +30410,97 @@
    }
   ],
   "voice": [
+   {
+    "id": "A1.01",
+    "piece": "A1.01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A1.01.wav",
+    "gainDb": 0,
+    "seconds": 0.98,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.67
+     },
+     "firstWordAfterSound": 0.113,
+     "movedBy": {
+      "start": {
+       "w": "Ante",
+       "by": 0.123,
+       "timing": 0.02,
+       "tool": 0.143
+      },
+      "end": {
+       "w": "up.",
+       "by": 0.068,
+       "timing": 0.66,
+       "tool": 0.592
+      }
+     },
+     "words": [
+      {
+       "w": "Ante",
+       "start": 0.143,
+       "end": 0.367
+      },
+      {
+       "w": "up.",
+       "start": 0.51,
+       "end": 0.592
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A1.01.ogg",
+      "bytes": 9582,
+      "sha256": "f6381b7037b4cdf3",
+      "seconds": 0.98,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 47040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.980 s on disk against 0.980 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -16.9,
+      "timing": "public/audio/opus/voice/A1.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A1.01.mp3",
+      "bytes": 8276,
+      "sha256": "de242dc07a62f38a",
+      "seconds": 0.98,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 47040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.980 s on disk against 0.980 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -17.3,
+      "timing": "public/audio/mp3/voice/A1.01.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Ante up.\"; small.en heard \"Add the up!\"; medium.en heard \"Addy up!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+     "the first word starts late after the file's first sound (Decision B48): \"Ante\" starts at 0.143 s, the file sounds from 0.03 s, 0.113 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
    {
     "id": "A1.02",
     "piece": "A1.02",
