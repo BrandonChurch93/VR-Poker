@@ -16,10 +16,12 @@ and the things standing before and after are in `r/r.json`.
 - The first tick a thing is away: 3,046. One order went: the peanuts (bought.4), by the floor. The lighter
   (bought.1, the oldest of all, on the felt) stands before, after and at the end. Standing before 8, after 7, at the
   end 8 (the camera has come); most on any tick 8.
-- Why the peanuts and not the whiskey bottle, which is older and also by the floor: on the tick the order was named
-  the whiskey bottle was within 70 degrees of straight ahead and the peanuts were not. The angle of the whiskey
-  bottle on that tick is not in `r.json`; the place the peanuts stood on was 74.4 degrees from straight ahead on
-  frame 1,522 (tick 3,044) and 82.4 on frame 1,523 (tick 3,046).
+- Why the peanuts and not the whiskey bottle, which is older and also by the floor: computed from the take's head
+  (at the seat's eye place, 8 degrees a tick from tick 3,029, coming level as it turns) and the two places in
+  `r.json`, degrees from straight ahead, whiskey bottle / peanuts: tick 3,043: 65.1 / 70.6; tick 3,044: 68.5 /
+  74.4; tick 3,045: 72.1 / 78.4. On ticks 3,043 and 3,044 the whiskey bottle is inside the cone of 70 and the
+  peanuts are outside it. The tick on which the name was written is not in `r.json` (UNKNOWN from the file; the
+  peanuts are away on 3,046).
 - Against the strip of `shop_pass47/f6bdc5ae/r/` (the rule before B870, 3): there the lighter and the peanuts both
   went, and the first tick a thing was away was 3,045. Here it is 3,046: what goes is now named on the tick the
   game confirms the spend (the reach's first tick), one tick after the cap first allows the order.
