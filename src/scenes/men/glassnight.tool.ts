@@ -103,6 +103,10 @@ export const REACH_INSIDE_MM = 2;
 export const LIPS_UNDER_MM = 2;
 /** A man at rest: the performances whose name holds this (B892: at rest no pad over 2 mm inside a stack). */
 const REST_NAME = ".idle-at-the-table.";
+/** A hand is read as still in a tick when its hold is under this far from where it was at the tick read before it (at the most 8 ticks back). No bar: it only narrows where the resting pads are printed to be. */
+const STILL_MM = 0.5;
+/** A box [least x, most x, least z, most z, least height, most height] widened to hold another. */
+const widen = (b: number[] | null, w: number[]): number[] => (b ? [Math.min(b[0]!, w[0]!), Math.max(b[1]!, w[1]!), Math.min(b[2]!, w[2]!), Math.max(b[3]!, w[3]!), Math.min(b[4]!, w[4]!), Math.max(b[5]!, w[5]!)] : [...w]);
 /** The money the table draws, by its meshes' names (`kindShape`, src/scenes/table/draw.ts). */
 const MONEY = ["every stack", "every bill", "every roll"] as const;
 /** A hand is measured at the ticks one of the money's rows stands this near its hold, at the most. */
@@ -255,7 +259,7 @@ let nightMs = 0;
 let nightTicks = 0;
 const failures: string[] = [];
 interface ReachWorst { mm: number; oneMm: number; pileTopOverFeltMm: number; finger: string; tick: number; seed: number; step: number; thing: string; where: string; owner: string | null; asleep: boolean; moved: number; padOverFeltMm: number; thingMiddleOverFeltMm: number; thingAt: number[]; action: string }
-interface ReachRow { ticks: number; inside: number; over: number; overStack: number; worst: ReachWorst | null; box: number[] | null }
+interface ReachRow { ticks: number; inside: number; over: number; overStack: number; worst: ReachWorst | null; box: number[] | null; still: number; stillBox: number[] | null }
 const reachRowsOut = new Map<string, ReachRow>();
 const reachPerfOut = new Map<string, ReachRow>();
 const reachPadsCount: Partial<Record<Man, Record<"L" | "R", number>>> = {};
@@ -320,6 +324,8 @@ try {
   const reachPads = reach ? (Object.fromEntries(MEN.map((m) => [m, { L: padsOf(m, "L"), R: padsOf(m, "R") }])) as Record<Man, Record<Side, Pads[]>>) : null;
   if (reachPads) for (const m of MEN) reachPadsCount[m] = { L: reachPads[m].L.reduce((n, h) => n + Object.values(h.verts).reduce((a, v) => a + v.length, 0), 0), R: reachPads[m].R.reduce((n, h) => n + Object.values(h.verts).reduce((a, v) => a + v.length, 0), 0) };
   const moneyPrev = new Map<string, [number, number, number]>();
+  /** Where each hand's hold was at the tick read before, and that tick: [x, y, z, tick]. */
+  const holdPrev = new Map<string, [number, number, number, number]>();
   const RM = new THREE.Matrix4();
   const RI = new THREE.Matrix4();
   const rv = new THREE.Vector3();
@@ -367,6 +373,10 @@ try {
         if (!holdOf) continue;
         holdOf.updateWorldMatrix(true, false);
         rh.setFromMatrixPosition(holdOf.matrixWorld);
+        const holdKey = `${seed}:${m}:${side}`;
+        const holdWas = holdPrev.get(holdKey);
+        const still = holdWas !== undefined && world.tick - holdWas[3] <= 8 && Math.hypot(rh.x - holdWas[0], rh.y - holdWas[1], rh.z - holdWas[2]) * 1000 < STILL_MM;
+        holdPrev.set(holdKey, [rh.x, rh.y, rh.z, world.tick]);
         const near = boxes.filter((b) => b.at.distanceTo(rh) < REACH_NEAR_M);
         if (near.length === 0) continue;
         const now = scene.man[m].drawAt(world as never, world.tick).now;
@@ -449,10 +459,14 @@ try {
         for (const key of keys) {
           const table = key === keys[0] ? reachRowsOut : reachPerfOut;
           let row = table.get(key);
-          if (!row) table.set(key, (row = { ticks: 0, inside: 0, over: 0, overStack: 0, worst: null, box: null }));
+          if (!row) table.set(key, (row = { ticks: 0, inside: 0, over: 0, overStack: 0, worst: null, box: null, still: 0, stillBox: null }));
           row.ticks += 1;
           if (deepestStack * 1000 > REACH_INSIDE_MM) row.overStack += 1;
-          if (box[0]! <= box[1]!) row.box = row.box ? [Math.min(row.box[0]!, box[0]!), Math.max(row.box[1]!, box[1]!), Math.min(row.box[2]!, box[2]!), Math.max(row.box[3]!, box[3]!), Math.min(row.box[4]!, box[4]!), Math.max(row.box[5]!, box[5]!)] : [...box];
+          if (box[0]! <= box[1]!) row.box = widen(row.box, box);
+          if (still && box[0]! <= box[1]!) {
+            row.still += 1;
+            row.stillBox = widen(row.stillBox, box);
+          }
           if (deepest > 0) row.inside += 1;
           if (deepest * 1000 > REACH_INSIDE_MM) row.over += 1;
           if (found && (!row.worst || found.mm > row.worst.mm)) row.worst = found;
@@ -700,22 +714,24 @@ if (reach) {
     // At rest (the lead's ruling B892): the performances named `.idle-at-the-table.`; every other one beside them.
     for (const side of ["L", "R"] as const) {
       const rows = [...reachPerfOut.entries()].filter(([k]) => k.startsWith(`${m} ${side} `));
-      const sum = (list: ReachRow[]): { ticks: number; over: number; overStack: number; deepest: number; box: number[] | null } => ({
+      const sum = (list: ReachRow[]): { ticks: number; over: number; overStack: number; deepest: number; box: number[] | null; still: number; stillBox: number[] | null } => ({
         ticks: list.reduce((n, r) => n + r.ticks, 0),
         over: list.reduce((n, r) => n + r.over, 0),
         overStack: list.reduce((n, r) => n + r.overStack, 0),
         deepest: Math.max(0, ...list.map((r) => r.worst?.mm ?? 0)),
-        box: list.reduce<number[] | null>((b, r) => (!r.box ? b : !b ? [...r.box] : [Math.min(b[0]!, r.box[0]!), Math.max(b[1]!, r.box[1]!), Math.min(b[2]!, r.box[2]!), Math.max(b[3]!, r.box[3]!), Math.min(b[4]!, r.box[4]!), Math.max(b[5]!, r.box[5]!)]), null),
+        box: list.reduce<number[] | null>((b, r) => (r.box ? widen(b, r.box) : b), null),
+        still: list.reduce((n, r) => n + r.still, 0),
+        stillBox: list.reduce<number[] | null>((b, r) => (r.stillBox ? widen(b, r.stillBox) : b), null),
       });
       const rest = sum(rows.filter(([k]) => k.includes(REST_NAME)).map(([, r]) => r));
       const other = sum(rows.filter(([k]) => !k.includes(REST_NAME)).map(([, r]) => r));
       const boxOf = (b: number[] | null): string => (b ? `x ${b[0]!.toFixed(3)} to ${b[1]!.toFixed(3)}, z ${b[2]!.toFixed(3)} to ${b[3]!.toFixed(3)}, ${(b[4]! * 1000).toFixed(1)} to ${(b[5]! * 1000).toFixed(1)} mm over the felt` : "none under 250 mm over the felt");
-      console.log(`  ${m} ${side} AT REST: ${rest.ticks} ticks; a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${rest.overStack} (inside any money at ${rest.over}), deepest ${rest.deepest.toFixed(1)} mm; where his pads are at rest: ${boxOf(rest.box)}`);
+      console.log(`  ${m} ${side} AT REST: ${rest.ticks} ticks; a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${rest.overStack} (inside any money at ${rest.over}), deepest ${rest.deepest.toFixed(1)} mm; where his pads are at rest: ${boxOf(rest.box)}; in the ${rest.still} of those ticks with the hold under ${STILL_MM} mm from where it was the tick before: ${boxOf(rest.stillBox)}`);
       console.log(`  ${m} ${side} NOT AT REST: ${other.ticks} ticks; a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${other.overStack} (inside any money at ${other.over}), deepest ${other.deepest.toFixed(1)} mm`);
       if (rest.overStack > 0) failures.push(`${m} ${side}: at rest a pad stands more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${rest.overStack} of ${rest.ticks} ticks`);
     }
-    const worst = [...reachPerfOut.entries()].filter(([k, r]) => k.startsWith(`${m} `) && r.worst !== null).sort((a, b) => b[1].worst!.mm - a[1].worst!.mm || b[1].over - a[1].over);
-    console.log(`  ${m}, THE TEN WORST (a hand and a performance each):`);
+    const worst = [...reachPerfOut.entries()].filter(([k, r]) => k.startsWith(`${m} `) && r.worst !== null).sort((a, b) => Math.round(b[1].worst!.mm * 10) - Math.round(a[1].worst!.mm * 10) || b[1].over - a[1].over);
+    console.log(`  ${m}, THE TEN WORST (a hand and a performance each; by the deepest pad to a tenth of a mm, then by the ticks more than ${REACH_INSIDE_MM} mm inside):`);
     for (const [k, r] of worst.slice(0, 10)) console.log(`      ${line(k.slice(`${m} `.length), r)}`);
   }
 }
