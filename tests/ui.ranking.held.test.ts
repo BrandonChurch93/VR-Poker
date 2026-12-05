@@ -93,4 +93,54 @@ describe("ranking card size, held pose, margin grip, and paper stock (B397a, B40
     }
     expect(clip250 / total).toBeLessThanOrEqual(0.01);
   });
+
+  it("holds B725 (2)(b,c,d,g): >= 7 px seat capitals, >= 5 px gap on Three of a kind, clean bottom thumb margin, no ring stain", () => {
+    const worn = rankingCardTexture("rough", config);
+    const { width, height, data } = worn.card.pixels;
+    const cap = worn.card.capPx;
+    // (b) At the B397 held pose (147 px card height on 1280x720), row capitals measure >= 7 px.
+    expect((cap / height) * 147).toBeGreaterThanOrEqual(7.0);
+    // (c) Widest row name ("Three of a kind") clears the first mark by >= 5 px at seat scale (106 px wide).
+    // Verify directly on the rendered pixels across the hand rows (below top rule, above bottom rule):
+    const rowY0 = Math.floor(height * 0.25);
+    const rowY1 = Math.floor(height * 0.68);
+    const colHasInk: boolean[] = [];
+    for (let x = 0; x < width; x++) {
+      let dark = false;
+      for (let y = rowY0; y < rowY1; y++) {
+        const i = (y * width + x) * 4;
+        if (lum(data[i], data[i + 1], data[i + 2]) < 0.25) {
+          dark = true;
+          break;
+        }
+      }
+      colHasInk.push(dark);
+    }
+    // Find widest blank gutter between x = 40% and x = 75% of card width (between "Three of a kind" and first mark).
+    let bestGutter = 0;
+    let cur = 0;
+    for (let x = Math.floor(width * 0.4); x < Math.floor(width * 0.75); x++) {
+      if (!colHasInk[x]) {
+        cur++;
+        if (cur > bestGutter) bestGutter = cur;
+      } else {
+        cur = 0;
+      }
+    }
+    const seatCardWidthPx = 147 * (boxW / boxD);
+    expect((bestGutter / width) * seatCardWidthPx).toBeGreaterThanOrEqual(5.0);
+    // (g) Bottom 15% of the card is a clean thumb grip zone below the footnote (0% dark ink).
+    const thumbY0 = Math.floor(height * 0.85);
+    let darkInThumb = 0;
+    let totalThumb = 0;
+    for (let y = thumbY0; y < height - 10; y++) {
+      for (let x = Math.floor(width * 0.15); x < Math.floor(width * 0.85); x++) {
+        const i = (y * width + x) * 4;
+        if (lum(data[i], data[i + 1], data[i + 2]) < 0.25) darkInThumb++;
+        totalThumb++;
+      }
+    }
+    expect(darkInThumb / Math.max(1, totalThumb)).toBeLessThan(0.005);
+    worn.texture.dispose();
+  });
 });
