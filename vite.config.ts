@@ -30,6 +30,7 @@ const BROWSER_TESTS = [
   "tests/page.soundlist.test.ts",
   "tests/page.test.ts",
   "tests/room.shaders.test.ts",
+  "tests/table.far.browser.test.ts",
   "tests/tools.bed.test.ts",
   "tests/tools.browser.test.ts",
   "tests/tools.emulator.test.ts",

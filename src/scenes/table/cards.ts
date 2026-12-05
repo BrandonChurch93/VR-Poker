@@ -666,7 +666,7 @@ export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readon
   return { p, q: turn <= 0 ? row.q : qBetween(row.q, inHand.q, turn) };
 };
 
-const WAY_KEYS = ["fanUp", "fanOf", "fanDx", "fanDy", "fanDz", "fanI", "fanN", "fanSeat"] as const;
+const WAY_KEYS = ["fanUp", "fanOf", "fanDx", "fanDy", "fanDz", "fanI", "fanN", "fanSeat", "fanAt"] as const;
 /** A card that rides on a path gives up this much of its way from the hand in a tick, at the most, metres. */
 const RIDE_STEP_M = 0.02;
 /** Takes a card's way off it: it is at the end its spot names, or where its path has it. */
@@ -696,14 +696,15 @@ export const wayShareOf = (t: Readonly<Thing>): number => {
   return Number.isFinite(s) ? Math.min(1, Math.max(0, s)) : 0;
 };
 /**
- * Whose fan such a card left, which card of how many it was there, and where the world had it in that hand
- * (its path's start and the whole of its way): what the drawer needs to draw it from the built man's hand.
+ * Whose fan such a card left, which card of how many it was there, where the world had it in that hand
+ * (its path's start and the whole of its way) and the tick it left on (`at`): what the drawer needs to draw
+ * it from the built man's hand as that hand was on that tick.
  */
-export const wayFromOf = (t: Readonly<Thing>): { seat: SeatName; i: number; n: number; hand: Vec3 } | null => {
+export const wayFromOf = (t: Readonly<Thing>): { seat: SeatName; i: number; n: number; hand: Vec3; at: number | null } | null => {
   const d = t.data;
   if (wayShareOf(t) <= 0 || typeof d.fanSeat !== "string" || !(d.fanSeat in SEATS) || typeof d.fanI !== "number" || typeof d.fanN !== "number" || !(d.fanN >= 1)) return null;
   const hand: Vec3 = [Number(d.fromX) + Number(d.fanDx), Number(d.fromY) + Number(d.fanDy), Number(d.fromZ) + Number(d.fanDz)];
-  return hand.every(Number.isFinite) ? { seat: d.fanSeat as SeatName, i: d.fanI, n: d.fanN, hand } : null;
+  return hand.every(Number.isFinite) ? { seat: d.fanSeat as SeatName, i: d.fanI, n: d.fanN, hand, at: typeof d.fanAt === "number" && Number.isFinite(d.fanAt) ? d.fanAt : null } : null;
 };
 /**
  * Where such a card is drawn: at `base` (its path's place with the world's ride on it: `drawnOnMove`, or `t.p`)
@@ -732,6 +733,8 @@ const rideOn = (t: Thing, tick: number) => {
   if (!(d.fanUp > 0) || !Number.isFinite(far) || !Number.isFinite(of)) return dropWay(t);
   d.fanUp = Math.max(1, Math.round((d.fanUp / FAN_WAY_TICKS) * of));
   d.fanOf = of;
+  // The tick it left the hand on: the drawer draws it from the hand as it was then (draw.ts, `holdLThen`).
+  if (Number.isFinite(tick)) d.fanAt = tick;
   // On a man's move: what it gives up of the way in a tick is kept with the stamp (`HandMove.ride`), so a
   // card that goes alone goes that much slower (handsteps.ts, `firstStepOf`). MEASURED Dec 5, 2026 on the
   // join with the men's 4f81dcf1 (Vince's giver, no steps for his folds and discards): 175 such cards of his
