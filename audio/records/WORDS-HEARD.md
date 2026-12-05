@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 490 cut files heard; 463 pass (24 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 30 not failed and named to listen to first.
+Counts: 491 cut files heard; 464 pass (24 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 31 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -22,7 +22,7 @@ None.
 | `B7.17` | rest9 | Raise. No reason. | Race. No reason. | Race. No reason. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `E2.05` | rest9 | After the draw it's two stacks a bet. That's when it hurts. | After the draw, it's two stacks of bet, that's when it hurts. | After the draw, it's two stacks of bet. Heh, that's when it hurts. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
-## Not failed, to listen to first, with what was heard (30)
+## Not failed, to listen to first, with what was heard (31)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -51,6 +51,7 @@ None.
 | `A10.23` | rest9 | Bah. | BWAH! | Bleh! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `B5.04` | rest9 | Brave. | BOOF! | Ralph. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `B9.05` | rest9 | Lou used to do that. | Lowe used to do that. | Lo used to do that. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
+| `C9.04` | rest9 | I quit. | I quit. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `D3.07` | rest9 | Anyway. | ...anyway. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `E4.08` | rest9 | Here. | Here. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `D2.02` | weather | Oh, here we go. | Ah, here we go. | Ah, here we go. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
@@ -66,7 +67,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (463)
+## Passed (464)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -459,6 +460,7 @@ None.
 | `C7.09` | rest9 | I'll get it... I'm not getting it. | I'll get it, I'm not getting it. | not needed | passed |
 | `C8.07` | rest9 | It's a lamp, not a toy. | It's a lamp, not a toy. | not needed | passed |
 | `C9.01` | rest9 | Careful with that near my hair. There's a lot of hairspray in here. | Careful with that near my hair. There's a lot of hairspray in here | not needed | passed |
+| `C9.04` | rest9 | I quit. | I quit. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `C10.01` | rest9 | Finally, somebody paying me. | Finally, somebody paying me! | not needed | passed |
 | `C10.07` | rest9 | Was that a fold or an assault? | Was that a fold or an assault? | not needed | passed |
 | `C10.r01` | rest9 | (no words: a cue or a wordless sound) | HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA | not needed | passed |

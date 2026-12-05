@@ -60041,6 +60041,86 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:56 PM MT",
    "file": "out/work/sound/rest-cuts/B9.07.take1/B9.07.wav"
+  },
+  "318c03d08fcd55e38cc9f393877dc1eae82f69fc33ffab8dd4f81c291a2099ff:small.en": {
+   "text": "I quit.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.914
+    },
+    {
+     "w": "quit.",
+     "start": 0.32,
+     "end": 0.6,
+     "p": 0.96
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:59 PM MT",
+   "file": "out/work/halves/C9.04.take1.remake.first.wav"
+  },
+  "318c03d08fcd55e38cc9f393877dc1eae82f69fc33ffab8dd4f81c291a2099ff:medium.en": {
+   "text": "I quit.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.925
+    },
+    {
+     "w": "quit.",
+     "start": 0.32,
+     "end": 0.62,
+     "p": 0.989
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:59 PM MT",
+   "file": "out/work/halves/C9.04.take1.remake.first.wav"
+  },
+  "600461f95e71419a7c76a004f6475bd0b7c5a579ce762caccaacade345b6784b:small.en": {
+   "text": "I quit.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.843
+    },
+    {
+     "w": "quit.",
+     "start": 0.32,
+     "end": 0.64,
+     "p": 0.962
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:59 PM MT",
+   "file": "out/work/halves/C9.04.take1.remake.second.wav"
+  },
+  "600461f95e71419a7c76a004f6475bd0b7c5a579ce762caccaacade345b6784b:medium.en": {
+   "text": "I quit.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.876
+    },
+    {
+     "w": "quit.",
+     "start": 0.32,
+     "end": 0.64,
+     "p": 0.984
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:59 PM MT",
+   "file": "out/work/halves/C9.04.take1.remake.second.wav"
   }
  },
  "rows": {
@@ -84486,6 +84566,46 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:56 PM MT"
+  },
+  "C9.04": {
+   "id": "C9.04",
+   "piece": "rest9",
+   "take": "C9.04.take1.remake",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I quit.",
+   "cut": {
+    "file": "audio/voice/source/C9.04.take1.remake.wav",
+    "start": 1.33,
+    "end": 2.35
+   },
+   "sha256": "600461f95e71419a",
+   "first": {
+    "model": "small.en",
+    "heard": "I quit.",
+    "pass": true,
+    "want": [
+     "i",
+     "quit"
+    ],
+    "got": [
+     "i",
+     "quit"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:01 PM MT"
   }
  }
 }

@@ -16188,6 +16188,44 @@
     ]
    }
   },
+  "C9.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C9.04",
+     "seconds": 1.02,
+     "loop": null,
+     "lufs": -23.6,
+     "peakDb": -5.8,
+     "index": 0,
+     "id": "C9.04",
+     "take": 1,
+     "source": "audio/voice/cuts/C9.04.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.15,
+     "to": 0.87
+    },
+    "firstWordAfterSound": 0.04,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.19,
+      "end": 0.27
+     },
+     {
+      "w": "quit.",
+      "start": 0.43,
+      "end": 0.75
+     }
+    ]
+   }
+  },
   "C10.01": {
    "kind": "line",
    "pieces": [
@@ -30306,6 +30344,15 @@
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Lou used to do that.\"; small.en heard \"Lowe used to do that.\"; medium.en heard \"Lo used to do that.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+   ]
+  },
+  {
+   "row": "C9.04",
+   "id": "C9.04",
+   "piece": "C9.04",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"I quit.\"; small.en heard \"I quit.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
    ]
   },
   {
@@ -77060,6 +77107,82 @@
       "timing": "public/audio/mp3/voice/C9.01.json"
      }
     }
+   },
+   {
+    "id": "C9.04",
+    "piece": "C9.04",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/C9.04.wav",
+    "gainDb": 0,
+    "seconds": 1.02,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.15,
+      "to": 0.87
+     },
+     "firstWordAfterSound": 0.04,
+     "words": [
+      {
+       "w": "I",
+       "start": 0.19,
+       "end": 0.27
+      },
+      {
+       "w": "quit.",
+       "start": 0.43,
+       "end": 0.75
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C9.04.ogg",
+      "bytes": 8967,
+      "sha256": "5eb4f5ad5f704686",
+      "seconds": 1.02,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 48960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.020 s on disk against 1.020 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -5.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -23.6,
+      "timing": "public/audio/opus/voice/C9.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C9.04.mp3",
+      "bytes": 8660,
+      "sha256": "ea3863c97167c5f8",
+      "seconds": 1.02,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 48960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.020 s on disk against 1.020 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -5.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -24.1,
+      "timing": "public/audio/mp3/voice/C9.04.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"I quit.\"; small.en heard \"I quit.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
+    ]
    },
    {
     "id": "C10.01",
