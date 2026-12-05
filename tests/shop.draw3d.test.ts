@@ -1,3 +1,4 @@
+// Where a bought thing lands is no longer promised here (the lead's rulings B367 and B381, point 2): a landed thing clear of every other thing at rest, no landing place under a resting hand and the slide's path through no thing are held by the table's tests/table.serve.promises.test.ts and tests/table.landing.test.ts, and by the shop's landing test against the table's orderLandings, owed as soon as the two branches are one.
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
@@ -14,6 +15,7 @@ import {
   CARD_WIDTH_M,
   computeHeldCardPose,
   GRID_PRICE_FONT_RATIO,
+  HOUSE_CARD_STOCK_PIXEL,
   HELD_CARD_PITCH_RAD,
   HELD_CARD_SCALE,
   OPEN_CARD_FELT_POSE,
@@ -228,8 +230,25 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     expect(geo.parameters.height).toBeCloseTo(CARD_THICKNESS_M, 5);
     expect(geo.parameters.depth).toBeCloseTo(CARD_HEIGHT_M, 5);
 
-    const mats = drawer.cardMesh.material as THREE.MeshStandardMaterial[];
-    expect(mats).toHaveLength(6);
+    // One material: one draw in the main pass. On the rough tier it casts no shadow, so it is not drawn in the
+    // lamp's pass (the lead's ruling B373).
+    expect(Array.isArray(drawer.cardMesh.material)).toBe(false);
+    expect(drawer.cardMesh.castShadow).toBe(true);
+    const rough = buildShopScene(makeStage("rough"), makeCtx(), { createCanvas: (w, h) => makeMockCanvas(w, h).canvas });
+    expect(Array.isArray(rough.cardMesh.material)).toBe(false);
+    expect(rough.cardMesh.castShadow).toBe(false);
+    // The printed face keeps the whole picture; the four edges and the back take one texel of its card stock.
+    const uv = rough.cardMesh.geometry.getAttribute("uv");
+    for (let i = 0; i < uv.count; i++) {
+      if (Math.floor(i / 4) === 2) continue;
+      expect(uv.getX(i)).toBe(Math.fround((HOUSE_CARD_STOCK_PIXEL + 0.5) / 512));
+      expect(uv.getY(i)).toBe(Math.fround(1 - (HOUSE_CARD_STOCK_PIXEL + 0.5) / Math.round(512 * (CARD_HEIGHT_M / CARD_WIDTH_M))));
+    }
+    expect([8, 9, 10, 11].map((i) => [uv.getX(i), uv.getY(i)]).flat().sort()).toEqual([0, 0, 0, 0, 1, 1, 1, 1]);
+    rough.dispose();
+    expect((drawer.cardMesh.geometry as THREE.BufferGeometry).groups).toHaveLength(0);
+    const mats = [drawer.cardMesh.material as THREE.MeshStandardMaterial];
+    expect(mats).toHaveLength(1);
     for (const m of mats) {
       expect(m).toBeInstanceOf(THREE.MeshStandardMaterial);
       expect(m.emissive.getHex()).toBe(0x000000);
@@ -553,7 +572,7 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
 
     // Spy on geometry & material disposal before clearing/disposing
     const cardGeoDispose = vi.spyOn(drawer.cardMesh.geometry, "dispose");
-    const faceMat = (drawer.cardMesh.material as THREE.MeshStandardMaterial[])[2];
+    const faceMat = drawer.cardMesh.material as THREE.MeshStandardMaterial;
     const texDispose = vi.spyOn(faceMat.map!, "dispose");
 
     // Clearing bought list (new night) removes spawned props
