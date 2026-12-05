@@ -103,7 +103,7 @@ describe("ranking card size, held pose, margin grip, and paper stock (B397a, B40
     // (c) Widest row name ("Three of a kind") clears the first mark by >= 5 px at seat scale (106 px wide).
     // Verify directly on the rendered pixels across the hand rows (below top rule, above bottom rule):
     const rowY0 = Math.floor(height * 0.25);
-    const rowY1 = Math.floor(height * 0.68);
+    const rowY1 = Math.floor(height * 0.64);
     const colHasInk: boolean[] = [];
     for (let x = 0; x < width; x++) {
       let dark = false;

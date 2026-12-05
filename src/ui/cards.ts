@@ -584,7 +584,7 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
   const exCapPx = Math.max(8, Math.round(capPx * 0.58));
   const nameCol = Math.ceil(Math.max(...r.rows.map(([name]) => measureText(name, capPx))));
   const exCol = Math.ceil(foldedPokerGrid(exCapPx).totalW);
-  const footCapPx = Math.max(8, Math.round(capPx * 0.9));
+  const footCapPx = capPx;
   const footLines = r.foot.includes(". ") ? r.foot.split(". ").map((s, idx, arr) => (idx < arr.length - 1 ? `${s}.` : s)) : [r.foot];
   const footMaxW = Math.max(...footLines.map((ln) => measureText(ln, footCapPx)));
   const contentWidth = Math.ceil(
@@ -662,11 +662,12 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
     drawFoldedPokerExample(pixels, example, exStartX, by, exCapPx);
   });
 
-  // Footer: two short sentences on two lines at 0.90*capPx for >= 4.5:1 contrast, lifted cleanly above thumb grip zone (B725 2a,g).
+  // Footer: two short sentences at full capPx with bold stroke for >= 4.5:1 p1 contrast on both tiers, above thumb grip zone (B725 2a,g; B841 1).
   drawBar(pixels, edge, ruleBotY, contentWidth, rulePx, CARD_RULE, 0.78);
   footLines.forEach((ln, idx) => {
     const by = footY + idx * footLinePitch + Math.round((footLinePitch + footCapPx) / 2);
     drawHeavy(pixels, ln, edge, by, footCapPx, ink);
+    drawText(pixels, ln, edge + Math.max(1, Math.round(footCapPx * 0.06)), by + Math.max(1, Math.round(footCapPx * 0.05)), footCapPx, ink, 0.85);
   });
 
   return finish(pixels, capPx);
