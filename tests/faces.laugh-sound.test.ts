@@ -152,8 +152,9 @@ describe("B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence 
     // 1) When Donnie has 0 shipped laugh rows, he smiles instead and speaks no row.
     {
       // B964 (1): hide all Donnie laugh rows (F1.* and wordless laugh cues such as B6.r01/C10.r01/D1.r02 that ship their own files per kit/11-TALK.md:181).
-      const donnieRows = laughRowsFor(makeWorld().engine.world, "Donnie");
-      const donnieLaughIds = new Set([...donnieRows.shipped, ...donnieRows.plannedOnly]);
+      const donnieLaughIds = new Set(
+        SCRIPT_LINES.filter((r) => r.speaker === "Donnie" && (r.id.startsWith("F1.") || r.kind === "cue")).map((r) => r.id),
+      );
       const noDonnieLaughs = (id: string) => (donnieLaughIds.has(id) ? undefined : manifestSeconds(id));
       const { engine } = makeWorld({ lineSeconds: noDonnieLaughs });
       advanceToCalm(engine);
