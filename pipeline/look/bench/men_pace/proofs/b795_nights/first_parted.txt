@@ -1,0 +1,22 @@
+Rows 96 to 100 of each night of seed 2 (a row is written on every tick on which it changes; tick, then the row).
+
+THE TESTS' NIGHT (startNight, autoplay true, no list read: silent lengths)
+4768	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:puff his cigar/v1@4568 | step=12 before=43 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[{"kind":"cards_seen","by":["Vince"],"tick":4767,"hand":1}]
+4769	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:puff his cigar/v1@4568 | step=12 before=44 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[]
+4782	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:puff his cigar/v1@4568 | step=12 before=44 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[{"kind":"line_said","tick":4781,"hand":1,"line":{"speaker":"Sal","lineId":"E2.02","words":"On you. Knock on the table to check. Push a stack past the line to bet.","why":"E2.m02 (Help the first time you need it: Your first turn with no bet), set off by turn.start","momentId":"E2.m02","startTick":47
+4783	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:puff his cigar/v1@4568 | step=12 before=45 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[]
+4784	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:idle/v0@4784 | step=12 before=45 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[]
+
+THE PAGE'S NIGHT (window.vrPoker.reset(2, "night.first"), setAutoplay(true), step(1))
+4768	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:puff his cigar/v1@4568 | step=12 before=43 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[{"kind":"cards_seen","by":["Vince"],"tick":4767,"hand":1}]
+4769	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:puff his cigar/v1@4568 | step=12 before=44 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[]
+4781	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:puff his cigar/v1@4568 | step=12 before=44 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[{"kind":"line_said","tick":4780,"hand":1,"line":{"speaker":"Sal","lineId":"E2.02","words":"On you. Knock on the table to check. Push a stack past the line to bet.","why":"E2.m02 (Help the first time you need it: Your first turn with no bet), set off by turn.start","momentId":"E2.m02","startTick":47
+4782	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:puff his cigar/v1@4568 | step=12 before=45 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[]
+4784	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:idle/v0@4784 | step=12 before=45 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[]
+
+NODE WITH THE LIST READ (readTheList() before startNight)
+4768	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:puff his cigar/v1@4568 | step=12 before=43 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[{"kind":"cards_seen","by":["Vince"],"tick":4767,"hand":1}]
+4769	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:puff his cigar/v1@4568 | step=12 before=44 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[]
+4781	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:puff his cigar/v1@4568 | step=12 before=44 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[{"kind":"line_said","tick":4780,"hand":1,"line":{"speaker":"Sal","lineId":"E2.02","words":"On you. Knock on the table to check. Push a stack past the line to bet.","why":"E2.m02 (Help the first time you need it: Your first turn with no bet), set off by turn.start","momentId":"E2.m02","startTick":4780}}]
+4782	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:puff his cigar/v1@4568 | step=12 before=45 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[]
+4784	Donnie:idle/v0@4668 Vince:lean in/v0@4768 Sal:idle/v0@4784 | step=12 before=45 waiting=4766 over=false auto=true | pending={"actor":"Vince","what":"turn"} | happenings=[]

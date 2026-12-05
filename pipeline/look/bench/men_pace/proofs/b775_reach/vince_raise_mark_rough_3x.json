@@ -1,0 +1,54 @@
+{
+ "man": "Vince",
+ "seed": 2,
+ "tier": "rough",
+ "preset": "night.first",
+ "asked": {
+  "action": "raise",
+  "variant": -1,
+  "at": [
+   0.8,
+   0.86,
+   0.81
+  ],
+  "nth": 1
+ },
+ "actionBegan": 31516,
+ "cutBeforeTheirMark": [],
+ "markTick": 31607,
+ "tick": 31607,
+ "over": false,
+ "slice": {
+  "action": "raise",
+  "variant": 2,
+  "args": [],
+  "actionSince": 31516,
+  "actionUntil": 31628,
+  "busyUntil": 31572,
+  "lineId": null
+ },
+ "builtHoldR": [
+  -0.3851098187580416,
+  0.7792208150376427,
+  0.0973905469617275
+ ],
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aim": [
+   -0.267,
+   0.78,
+   0.099
+  ],
+  "fov": 26.27556255681157,
+  "times": 3,
+  "of": "room.v1, upright field of view 70 degrees"
+ },
+ "format": {
+  "width": 1280,
+  "height": 720
+ }
+}

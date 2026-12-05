@@ -1,6 +1,7 @@
 // THE BUILT DONNIE, JOINED: his body GLB (with skeleton, seated/table actions, and Phase 4 clean clay
 // stand-in head mounted on `donnie_head_mount`), posed deterministically for any tick.
 // Three.js with no browser-only drawing so both the app and Node tests run it directly.
+import { makeReach, type Reach, type ThingsOf } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
@@ -9,7 +10,7 @@ import { applyFace, type Head } from "../../../faces/head";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
-import { performanceAt, type Now } from "./played";
+import { performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
@@ -76,6 +77,8 @@ export interface BuiltDonnie {
   clips: ReadonlyMap<string, Clip>;
   bones: readonly THREE.Object3D[];
   stepped: boolean;
+  /** His right hand's reach to his stacks; null until `reachDonnie` has read his clips on his seat. */
+  reach: Reach | null;
   drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawDonnieOptions): ShownDonnie;
   pose(name: string, step: number): void;
   /** Poses the bones for what `performanceAt` answers: a performance's step, or the going-over from the pose he was in (src/scenes/men/drawn.ts). The face and the breath are not laid on. */
@@ -330,6 +333,11 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     riseOnTop(chest, breathM);
     order.push("breath");
 
+    // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
+    // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
+    const reached = man.reach && !o.play ? man.reach.apply(world as ThingsOf, s, now) : null;
+    if (reached) order.push("reach");
+
     // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
     const propState = props.apply(now, clips);
     order.push("props");
@@ -373,6 +381,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     clips,
     bones,
     stepped: options.stepped !== false,
+    reach: null,
     drawAt,
     pose,
     showNow: poseDrawn,
@@ -387,4 +396,14 @@ export const seatDonnie = (man: Pick<BuiltDonnie, "root">, c: ShowcaseConfig): v
   man.root.position.set(fr.seat[0], fr.seat[1], fr.seat[2]);
   man.root.rotation.set(0, Math.atan2(fr.f[0], fr.f[2]), 0);
   man.root.updateMatrixWorld(true);
+};
+
+/**
+ * Reads his push clips on his seat and makes the reach of his right hand to his stacks (src/scenes/men/reach.ts).
+ * Call it after `seatDonnie`. From then on `drawAt` solves his right arm through a push; register the reach's
+ * giver with the table (`registerReach`) so the stacks go with the hand.
+ */
+export const reachDonnie = (man: BuiltDonnie, c: ShowcaseConfig): Reach | null => {
+  man.reach = makeReach(man, "Donnie", c, (action, variant) => playedFor(action, variant, man.names).name, "");
+  return man.reach;
 };

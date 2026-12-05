@@ -1,0 +1,63 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.fold.test.ts > at a fold the fan leaves the hand (B792) > Vince, rough: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+MEASURED Vince rough fold variant 0 (vince.action.fold.1, 17 steps): said down from step 9; the fan's hold is 82.4 mm from his row's middle card there, 82.4 mm at its nearest (step 4)
+MEASURED Vince rough fold variant 1 (vince.action.fold.2, 29 steps): said down from step 15; the fan's hold is 82.4 mm from his row's middle card there, 82.4 mm at its nearest (step 10)
+MEASURED Vince rough fold variant 2 (vince.action.fold.1, 17 steps): said down from step 9; the fan's hold is 82.4 mm from his row's middle card there, 82.4 mm at its nearest (step 4)
+
+stdout | tests/men.fold.test.ts > at a fold the fan leaves the hand (B792) > Vince, film: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+MEASURED Vince film fold variant 0 (vince.action.fold.1, 17 steps): said down from step 9; the fan's hold is 82.4 mm from his row's middle card there, 82.4 mm at its nearest (step 4)
+MEASURED Vince film fold variant 1 (vince.action.fold.2, 29 steps): said down from step 15; the fan's hold is 82.4 mm from his row's middle card there, 82.4 mm at its nearest (step 10)
+MEASURED Vince film fold variant 2 (vince.action.fold.1, 17 steps): said down from step 9; the fan's hold is 82.4 mm from his row's middle card there, 82.4 mm at its nearest (step 4)
+
+stdout | tests/men.fold.test.ts > at a fold the fan leaves the hand (B792) > Donnie, rough: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+MEASURED Donnie rough fold variant 0 (donnie.action.fold.1, 21 steps): said down from step 6; the fan's hold is 140.9 mm from his row's middle card there, 140.9 mm at its nearest (step 6)
+MEASURED Donnie rough fold variant 1 (donnie.action.fold.2, 23 steps): said down from step 6; the fan's hold is 146.8 mm from his row's middle card there, 140.9 mm at its nearest (step 5)
+MEASURED Donnie rough fold variant 2 (donnie.action.fold.3, 23 steps): said down from step 6; the fan's hold is 146.3 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: holds.measured.json is what is measured on his files now
+MEASURED Vince rough vince.action.sip.1: grab 6, back 23 of 33; hold to the glass's axis at grab 0 mm; pads at grab {"thumb":34.5,"index":14.1,"middle":16.3,"ring":8.4,"little":3.2}; nearest pad over 16 held steps 3.2 to 3.2 mm, hand's deepest -19.6 mm, in the bar at 0; rim to lips 6.4 mm at step 12, tilt there 103.8 deg, most 103.8; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Vince rough vince.action.sip.2: grab 6, back 26 of 42; hold to the glass's axis at grab 0 mm; pads at grab {"thumb":34.5,"index":14.1,"middle":16.3,"ring":8.4,"little":3.2}; nearest pad over 19 held steps 3.2 to 3.2 mm, hand's deepest -19.6 mm, in the bar at 0; rim to lips 6.4 mm at step 12, tilt there 103.8 deg, most 103.8; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/men.fold.test.ts > at a fold the fan leaves the hand (B792) > Donnie, film: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+MEASURED Donnie film fold variant 0 (donnie.action.fold.1, 21 steps): said down from step 6; the fan's hold is 140.9 mm from his row's middle card there, 140.9 mm at its nearest (step 6)
+MEASURED Donnie film fold variant 1 (donnie.action.fold.2, 23 steps): said down from step 6; the fan's hold is 146.8 mm from his row's middle card there, 140.9 mm at its nearest (step 5)
+MEASURED Donnie film fold variant 2 (donnie.action.fold.3, 23 steps): said down from step 6; the fan's hold is 146.3 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+
+ ✓  unit  tests/men.fold.test.ts (4 tests) 562ms
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: holds.measured.json is what is measured on his files now
+MEASURED Vince film vince.action.sip.1: grab 6, back 23 of 33; hold to the glass's axis at grab 0 mm; pads at grab {"thumb":28.3,"index":12.6,"middle":15,"ring":7.9,"little":3.1}; nearest pad over 16 held steps 3.1 to 3.1 mm, hand's deepest -31.4 mm, in the bar at 0; rim to lips 6.2 mm at step 12, tilt there 103.8 deg, most 103.8; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Vince film vince.action.sip.2: grab 6, back 26 of 42; hold to the glass's axis at grab 0 mm; pads at grab {"thumb":28.3,"index":12.6,"middle":15,"ring":7.9,"little":3.1}; nearest pad over 19 held steps 3.1 to 3.1 mm, hand's deepest -31.4 mm, in the bar at 0; rim to lips 6.2 mm at step 12, tilt there 103.8 deg, most 103.8; carried from rest at grab 0 mm, at back 0 mm
+
+ ✓  unit  tests/scene.vince.actions.test.ts (4 tests) 414ms
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: holds.measured.json is what is measured on his files now
+MEASURED Donnie rough donnie.action.sip.1: grab 6, back 29 of 36; hold to the glass's axis at grab 42 mm; pads at grab {"thumb":36.1,"index":52.1,"middle":48.6,"ring":38.2,"little":29.3}; nearest pad over 22 held steps 29.3 to 29.3 mm, hand's deepest -14.8 mm, in the bar at 0; rim to lips 38 mm at step 14, tilt there 65.6 deg, most 65.6; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie rough donnie.action.sip.2: grab 5, back 27 of 34; hold to the glass's axis at grab 42 mm; pads at grab {"thumb":36.1,"index":52.1,"middle":48.6,"ring":38.2,"little":29.3}; nearest pad over 21 held steps 29.3 to 29.3 mm, hand's deepest -14.8 mm, in the bar at 0; rim to lips 38 mm at step 13, tilt there 65.6 deg, most 65.6; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie rough donnie.action.sip.3: grab 6, back 31 of 38; hold to the glass's axis at grab 42 mm; pads at grab {"thumb":36.1,"index":52.1,"middle":48.6,"ring":38.2,"little":29.3}; nearest pad over 24 held steps 29.3 to 29.3 mm, hand's deepest -14.8 mm, in the bar at 0; rim to lips 38 mm at step 15, tilt there 65.6 deg, most 65.6; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: holds.measured.json is what is measured on his files now
+MEASURED Donnie film donnie.action.sip.1: grab 6, back 29 of 36; hold to the glass's axis at grab 42 mm; pads at grab {"thumb":35.8,"index":52.1,"middle":47.7,"ring":38.2,"little":29.5}; nearest pad over 22 held steps 29.5 to 29.5 mm, hand's deepest -16.1 mm, in the bar at 0; rim to lips 38.4 mm at step 14, tilt there 65.6 deg, most 65.6; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie film donnie.action.sip.2: grab 5, back 27 of 34; hold to the glass's axis at grab 42 mm; pads at grab {"thumb":35.8,"index":52.1,"middle":47.7,"ring":38.2,"little":29.5}; nearest pad over 21 held steps 29.5 to 29.5 mm, hand's deepest -16.1 mm, in the bar at 0; rim to lips 38.4 mm at step 13, tilt there 65.6 deg, most 65.6; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie film donnie.action.sip.3: grab 6, back 31 of 38; hold to the glass's axis at grab 42 mm; pads at grab {"thumb":35.8,"index":52.1,"middle":47.7,"ring":38.2,"little":29.5}; nearest pad over 24 held steps 29.5 to 29.5 mm, hand's deepest -16.1 mm, in the bar at 0; rim to lips 38.4 mm at step 15, tilt there 65.6 deg, most 65.6; carried from rest at grab 0 mm, at back 0 mm
+
+ ✓  unit  tests/scene.men.holds.test.ts (6 tests) 2171ms
+     ✓ Vince: holds.measured.json is what is measured on his files now  839ms
+     ✓ Donnie: holds.measured.json is what is measured on his files now  1010ms
+stdout | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+MEASURED rough Vince: the table's fan drawn at his left hold at 240 steps read, laid in his row at 8 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.4 mm; no mesh of a fan of his own
+MEASURED rough Donnie: the table's fan drawn at his left hold at 227 steps read, laid in his row at 39 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+stdout | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+MEASURED film Vince: the table's fan drawn at his left hold at 240 steps read, laid in his row at 8 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.4 mm; no mesh of a fan of his own
+MEASURED film Donnie: the table's fan drawn at his left hold at 227 steps read, laid in his row at 39 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+ ✓  unit  tests/table.carryfan.test.ts (2 tests) 8080ms
+     ✓ rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own  3352ms
+     ✓ film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own  4725ms
+
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+   Start at  15:25:33
+   Duration  9.30s (transform 2.40s, setup 0ms, import 3.00s, tests 11.23s, environment 0ms)
+

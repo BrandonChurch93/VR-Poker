@@ -14,8 +14,8 @@
     "Vince": {
       "rough": {
         "performances": 33,
-        "heldSteps": 717,
-        "downSteps": 57,
+        "heldSteps": 706,
+        "downSteps": 68,
         "at": {
           "name": "vince.action.idle-at-the-table.1",
           "step": 0
@@ -46,8 +46,8 @@
       },
       "film": {
         "performances": 33,
-        "heldSteps": 717,
-        "downSteps": 57,
+        "heldSteps": 706,
+        "downSteps": 68,
         "at": {
           "name": "vince.action.idle-at-the-table.1",
           "step": 0

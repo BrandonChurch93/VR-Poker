@@ -1,0 +1,54 @@
+{
+ "man": "Donnie",
+ "seed": 2,
+ "tier": "rough",
+ "preset": "night.first",
+ "asked": {
+  "action": "call",
+  "variant": -1,
+  "at": [
+   0.68,
+   0.8,
+   0.7
+  ],
+  "nth": 1
+ },
+ "actionBegan": 10904,
+ "cutBeforeTheirMark": [],
+ "markTick": 10961,
+ "tick": 10961,
+ "over": false,
+ "slice": {
+  "action": "call",
+  "variant": 0,
+  "args": [],
+  "actionSince": 10904,
+  "actionUntil": 10988,
+  "busyUntil": 10956,
+  "lineId": null
+ },
+ "builtHoldR": [
+  0.38609342734374874,
+  0.7923866480164818,
+  -0.0030140167257528133
+ ],
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aim": [
+   0.253,
+   0.78,
+   -0.074
+  ],
+  "fov": 26.27556255681157,
+  "times": 3,
+  "of": "room.v1, upright field of view 70 degrees"
+ },
+ "format": {
+  "width": 1280,
+  "height": 720
+ }
+}
