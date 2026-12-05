@@ -367,6 +367,12 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
           } else {
             expect(obj.customDepthMaterial, `[${tier}] ${obj.name} has no shadow material of its own`).toBeUndefined();
           }
+          // Both sides of a thin caster are drawn into the lamp's shadow picture: three.js draws only the back faces
+          // of a one-sided thing there, and a clear thing's back faces under a lamp overhead are its far wall and
+          // its underside on the felt (MEASURED on 7fd62bb6: crescents beside the glasses, nothing under the
+          // ashtray). A thing that throws no thin shadow keeps three.js's own choice.
+          for (const one of [obj.material].flat())
+            expect(one.shadowSide, `[${tier}] ${obj.name} (${one.name}) the sides drawn into the lamp's shadow picture`).toBe(thin ? THREE.DoubleSide : null);
           expect(obj.receiveShadow, `[${tier}] transparent ${obj.name} must receive shadow`).toBe(true);
           expect(obj.renderOrder, `[${tier}] transparent ${obj.name} renderOrder`).toBe(2);
           auditedTransparentProps++;

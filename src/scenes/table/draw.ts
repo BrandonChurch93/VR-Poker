@@ -296,6 +296,19 @@ export const thinShadowMaterial = (cover: number): THREE.MeshDepthMaterial => {
   return m;
 };
 
+/**
+ * A thin shadow is thrown by both sides of the glass. three.js draws a one-sided thing's back faces into the
+ * lamp's shadow picture (WebGLShadowMap: front side in, back side drawn), which keeps a solid thing from
+ * shading itself. For clear glass under a lamp overhead the back faces are the far wall and the underside,
+ * and the underside lies on the felt: MEASURED on 7fd62bb6, the glasses' shades were crescents on the side
+ * away from the lamp and the ashtray's glass threw none that showed. With both sides drawn the whole outline
+ * throws the shade. The pattern is fixed to the shadow picture's points, so two layers of glass over a point
+ * take no more light than one.
+ */
+const castsFromBothSides = (m: THREE.Material): void => {
+  m.shadowSide = THREE.DoubleSide;
+};
+
 interface LoadedGlbProp {
   geometry?: THREE.BufferGeometry;
   material?: THREE.Material | THREE.Material[];
@@ -428,6 +441,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
             const cover = isTransparent ? thinShadowCover(kindName, tier) : undefined;
             if (cover !== undefined) {
               c.castShadow = true;
+              for (const one of [configured].flat()) castsFromBothSides(one);
               c.customDepthMaterial = thinShadowMaterial(cover);
               trackKeptMat(c.customDepthMaterial);
             }
@@ -722,7 +736,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           // in the lamp's shadow pass there. On the rough tier they cast none.
           const cover = thinShadowCover(kindName, stage.tier);
           m.mesh.castShadow = cover !== undefined;
-          if (cover !== undefined) m.mesh.customDepthMaterial = trackMaterial(thinShadowMaterial(cover));
+          if (cover !== undefined) {
+            m.mesh.customDepthMaterial = trackMaterial(thinShadowMaterial(cover));
+            for (const one of [mat].flat()) castsFromBothSides(one);
+          }
           m.mesh.receiveShadow = true;
         } else {
           m.mesh.castShadow = true;
