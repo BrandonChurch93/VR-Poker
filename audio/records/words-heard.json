@@ -31276,6 +31276,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 4:14 AM MT",
    "file": "out/work/sound/rest-cuts/A10.13.take1/A10.13.wav"
+  },
+  "f9cbc722319f9114d0f742d31441cc02a2644c0573dc42bfb34acfb74287b252:small.en": {
+   "text": "Flush they all match",
+   "words": [
+    {
+     "w": "Flush",
+     "start": 0,
+     "end": 0.72,
+     "p": 0.876
+    },
+    {
+     "w": "they",
+     "start": 0.72,
+     "end": 1.28,
+     "p": 0.213
+    },
+    {
+     "w": "all",
+     "start": 1.28,
+     "end": 1.54,
+     "p": 0.994
+    },
+    {
+     "w": "match",
+     "start": 1.54,
+     "end": 2.02,
+     "p": 0.988
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:14 AM MT",
+   "file": "audio/voice/source/A9.30.take1.wav"
+  },
+  "be3d05e2885e40481b132354db7831e64203ce67f1770472e8682ed039f9929d:small.en": {
+   "text": "Flush they all match",
+   "words": [
+    {
+     "w": "Flush",
+     "start": 0,
+     "end": 0.68,
+     "p": 0.893
+    },
+    {
+     "w": "they",
+     "start": 0.68,
+     "end": 1.28,
+     "p": 0.276
+    },
+    {
+     "w": "all",
+     "start": 1.28,
+     "end": 1.54,
+     "p": 0.994
+    },
+    {
+     "w": "match",
+     "start": 1.54,
+     "end": 2.02,
+     "p": 0.987
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:15 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.30.take1/A9.30.wav"
   }
  },
  "rows": {
@@ -41237,6 +41301,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 4:14 AM MT"
+  },
+  "A9.30": {
+   "id": "A9.30",
+   "piece": "rest9",
+   "take": "A9.30.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Flush! They all match!",
+   "cut": {
+    "file": "audio/voice/source/A9.30.take1.wav",
+    "start": 0.01,
+    "end": 2.47
+   },
+   "sha256": "be3d05e2885e4048",
+   "first": {
+    "model": "small.en",
+    "heard": "Flush they all match",
+    "pass": true,
+    "want": [
+     "flush",
+     "they",
+     "all",
+     "match"
+    ],
+    "got": [
+     "flush",
+     "they",
+     "all",
+     "match"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:15 AM MT"
   }
  }
 }
