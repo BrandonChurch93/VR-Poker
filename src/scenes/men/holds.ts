@@ -58,11 +58,23 @@ interface OwnFan {
   cardEuler: Vec3;
   /** True where the cards' backs are on the card's own +z (the table's frame wants the faces on +z). */
   backsOnPlusZ: boolean;
+  /**
+   * True where the table's fan stands the other way round from the man's own: half a turn about the cards'
+   * upright through the fan's middle, so the faces look where his own fan's backs looked.
+   */
+  turnedOver: boolean;
 }
-/** Vince's own fan (src/scenes/vince/puppet/props.ts, buildCardFan): faces on +z. */
-const VINCE_FAN: OwnFan = { at: [0, 0.05, 0.02], euler: [-0.14, 0.16, 0.04], cardAt: [0, 0.036, 0], cardEuler: [0.08, 0, 0], backsOnPlusZ: false };
+/**
+ * Vince's own fan (src/scenes/vince/puppet/props.ts, buildCardFan): faces on +z. Turned over for the table's
+ * cards (the lead's rule B723, Dec 5, 2026: before the showdown no card of a man may be readable from the seat):
+ * his own fan's faces, blank, looked to the side of the seat's eye place at every tick it was in his hand
+ * (MEASURED by `npm run men:glassnight`, rough, seeds 2, 5, 9: 89,408 of 89,408 ticks, at the most 17.7 degrees
+ * off edge-on; at 3x the colour of the pips of three cards could be told on both tiers), and the table's cards
+ * are the game's, with their faces. Turned over, the backs look there, as Donnie's and Sal's do.
+ */
+const VINCE_FAN: OwnFan = { at: [0, 0.05, 0.02], euler: [-0.14, 0.16, 0.04], cardAt: [0, 0.036, 0], cardEuler: [0.08, 0, 0], backsOnPlusZ: false, turnedOver: true };
 /** Donnie's own fan (src/scenes/donnie/built/props.ts): backs on +z; the middle card 0.44 of its 88 mm above the pivot. */
-const DONNIE_FAN: OwnFan = { at: [0.014, 0.026, 0.01], euler: [0.16, 0.42, -0.2], cardAt: [0, 0.088 * 0.44, -0.0028], cardEuler: [0, 0, 0], backsOnPlusZ: true };
+const DONNIE_FAN: OwnFan = { at: [0.014, 0.026, 0.01], euler: [0.16, 0.42, -0.2], cardAt: [0, 0.088 * 0.44, -0.0028], cardEuler: [0, 0, 0], backsOnPlusZ: true, turnedOver: false };
 
 /** The fixed step and turn from a left hold's frame to the table's fan frame (z the faces' way, y up the cards). */
 const fanInHold = (own: OwnFan): Pose => {
@@ -70,6 +82,8 @@ const fanInHold = (own: OwnFan): Pose => {
   let q = qMul(qGroup, qEuler(own.cardEuler[0], own.cardEuler[1], own.cardEuler[2]));
   // Half a turn about the cards' upright where the backs are on +z: y stays up the cards, z goes to the faces.
   if (own.backsOnPlusZ) q = qMul(q, [0, 1, 0, 0]);
+  // The other way round (B723): the same half turn once more or once less; the middle and the upright stay.
+  if (own.turnedOver) q = qMul(q, [0, 1, 0, 0]);
   const middle = add(own.at, qTurn(qGroup, own.cardAt));
   const up = qTurn(q, [0, 1, 0]);
   return { p: [middle[0] - up[0] * FAN_PIVOT_BELOW_MIDDLE_M, middle[1] - up[1] * FAN_PIVOT_BELOW_MIDDLE_M, middle[2] - up[2] * FAN_PIVOT_BELOW_MIDDLE_M], q: qUnit(q) };
@@ -153,3 +167,46 @@ export const heldBy = (name: HeldMan) => {
     holdsGlass: (now: Readonly<HeldNow>, clipSteps?: number) => holdsGlassAt(name, now, clipSteps),
   };
 };
+
+/**
+ * Where the seated player's eye may be (the lead's decision B737, Dec 5, 2026, 7:17 AM MT; neither the code nor
+ * the kit had a box): round the seat's eye place `eye`, in metres, `side` to either side (x), `up` and `down`
+ * (y), `forward` toward the table's middle (-z) and `back` (+z). The rule it serves (B723): before the showdown
+ * no card of a man may be readable from the seat, nor from any place the player's head can reach in this box.
+ * Outside the box is not chased now.
+ */
+export const SEAT_HEAD_BOX = { eye: [0, 1.2, 0.9] as Vec3, side: 0.3, up: 0.15, down: 0.15, forward: 0.35, back: 0.1 } as const;
+
+/** The places of SEAT_HEAD_BOX that are tested: its eye place, its eight corners and the middle of its forward face. */
+export const seatHeadPlaces = (box: typeof SEAT_HEAD_BOX = SEAT_HEAD_BOX): Vec3[] => {
+  const [x, y, z] = box.eye;
+  const places: Vec3[] = [[x, y, z]];
+  for (const dx of [-box.side, box.side]) for (const dy of [-box.down, box.up]) for (const dz of [-box.forward, box.back]) places.push([x + dx, y + dy, z + dz]);
+  places.push([x, y + (box.up - box.down) / 2, z - box.forward]);
+  return places;
+};
+
+/**
+ * The least angle, in degrees, between a card's face (its normal `face`, a unit vector, from the card's place
+ * `at`) and the line from the card to any of the tested places of the box, and that place's number in
+ * `seatHeadPlaces` (0 is the eye place).
+ */
+export const faceToSeat = (at: Vec3, face: Vec3, places: readonly Vec3[] = SEAT_HEAD_PLACES): { degrees: number; place: number } => {
+  let most = -2;
+  let place = 0;
+  for (let i = 0; i < places.length; i += 1) {
+    const d: Vec3 = [places[i][0] - at[0], places[i][1] - at[1], places[i][2] - at[2]];
+    const cos = (face[0] * d[0] + face[1] * d[1] + face[2] * d[2]) / (Math.hypot(d[0], d[1], d[2]) || 1);
+    if (cos > most) {
+      most = cos;
+      place = i;
+    }
+  }
+  return { degrees: (Math.acos(Math.max(-1, Math.min(1, most))) * 180) / Math.PI, place };
+};
+
+/** The tested places of SEAT_HEAD_BOX, made once. */
+export const SEAT_HEAD_PLACES: readonly Vec3[] = seatHeadPlaces();
+
+/** A man's card not turned face up by the game must not have its face's normal within this many degrees of the line to any tested place (B723). */
+export const FACE_AWAY_DEGREES = 60;
