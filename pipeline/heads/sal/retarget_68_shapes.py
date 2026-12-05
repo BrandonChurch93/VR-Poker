@@ -3868,6 +3868,19 @@ def apply_pass19_step3_rest_sculpt(H):
         )
         Q[:, 1] -= 0.0014 * w_rest_glab
 
+        # --- B649: Turn lower-eye pouch top shelf away from overhead lamp + ease brow overhang ---
+        # 1. Lower-eye pouch (ax in 18..56 mm, z in -28..-10 mm): bring upper rim forward (-2.6 mm -Y at z=-12.5 mm)
+        #    and tuck lower crease back (+3.2 mm +Y at z=-23.5 mm) so pouch face tilts DOWN/forward away from overhead lamp.
+        w_pouch_x = _sm(0.016, 0.024, ax) * (1.0 - _sm(0.050, 0.062, ax)) * (1.0 - _sm(-0.018, 0.004, y))
+        w_pouch_top = w_pouch_x * np.exp(-0.5 * ((z - (-0.0125)) / 0.0045) ** 2)
+        w_pouch_bot = w_pouch_x * np.exp(-0.5 * ((z - (-0.0235)) / 0.0055) ** 2)
+        Q[:, 1] += -0.0026 * w_pouch_top + 0.0032 * w_pouch_bot
+        # 2. Ease brow ridge overhang back (+3.2 mm +Y at z=+18..+34 mm) and open upper socket slightly (-2.0 mm -Y at z=+6..+14 mm)
+        w_brow_ease_x = _sm(0.012, 0.022, ax) * (1.0 - _sm(0.052, 0.066, ax)) * (1.0 - _sm(-0.016, 0.008, y))
+        w_brow_over = w_brow_ease_x * np.exp(-0.5 * ((z - 0.024) / 0.0080) ** 2)
+        w_usock_open = w_brow_ease_x * np.exp(-0.5 * ((z - 0.0095) / 0.0045) ** 2)
+        Q[:, 1] += 0.0032 * w_brow_over - 0.0020 * w_usock_open
+
         # --- Step 3(c): Widen short mouth & extend corners smoothly back along cheek ---
         w_mz = _sm(-0.092, -0.078, z) * (1.0 - _sm(-0.060, -0.048, z))
         w_my = 1.0 - _sm(-0.016, 0.004, y)
