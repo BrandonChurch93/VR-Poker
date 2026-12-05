@@ -18,6 +18,9 @@ import { poseOf } from "../src/scenes/sal/puppet/pose";
 import { SEAT, worldWith } from "./faces.helpers";
 
 const CHAR = { Sal: SAL, Vince: VINCE, Donnie: DONNIE } as const;
+const addSpeaking = (w: ReturnType<typeof worldWith>, man: ManName, lineId: string, startTick: number, endTick: number) => {
+  w.talk.speaking.push({ lineId, speaker: man, what: "cue", startTick, endTick, cutTick: null, momentId: null });
+};
 const loadFace = (id: string): Performance => {
   const p = readPerformance(JSON.parse(readFileSync(`public/faces/${id}.json`, "utf8")));
   if (!p) throw new Error(`missing performance ${id}`);
@@ -57,10 +60,11 @@ describe("body laugh on the face (B534 / B538)", () => {
     }
   });
 
-  it("pulses mouth opening and eye squeeze with the body clip when no sound plays (Sal, Vince, Donnie)", () => {
+  it("pulses mouth opening and eye squeeze with the body clip when a sound row plays (Sal, Vince, Donnie)", () => {
     const peakJaw: Record<ManName, number> = { Sal: 0, Vince: 0, Donnie: 0 };
     for (const man of ["Sal", "Vince", "Donnie"] as const) {
       const w = worldWith(1987, man, null);
+      addSpeaking(w, man, man === "Sal" ? "D1.r01" : man === "Vince" ? "D2.r04" : "F1.31", since, until);
       const s = w.men[man];
       s.action = "laugh";
       s.actionSince = since;
@@ -126,6 +130,7 @@ describe("body laugh on the face (B534 / B538)", () => {
       const perf = loadFace(id);
       const lineSince = since + 15;
       const w = worldWith(1987, man, perf, lineSince);
+      addSpeaking(w, man, id, lineSince, until + 30);
       w.men[man].action = "laugh";
       w.men[man].actionSince = since;
       w.men[man].actionUntil = until + 30;
@@ -170,6 +175,7 @@ describe("body laugh on the face (B534 / B538)", () => {
     const lineSince = since + 20;
     const tTalk = lineSince + 30;
     const w = worldWith(1987, "Vince", perf, lineSince);
+    addSpeaking(w, "Vince", "A9.16", lineSince, until + 60);
     w.men.Vince.action = "laugh";
     w.men.Vince.actionSince = since;
     w.men.Vince.actionUntil = until;
@@ -268,8 +274,9 @@ describe("body laugh on the face (B534 / B538)", () => {
     }
   });
 
-  it("opens Vince's mouth visibly (>= 0.25) on his body laugh pulse (B551)", () => {
+  it("opens Vince's mouth visibly (>= 0.25) on his body laugh pulse when his laugh sound plays (B551 / B582)", () => {
     const w = worldWith(1987, "Vince", null, 0);
+    addSpeaking(w, "Vince", "D2.r04", since, until);
     w.men.Vince.action = "laugh";
     w.men.Vince.actionSince = since;
     w.men.Vince.actionUntil = until;
@@ -284,5 +291,52 @@ describe("body laugh on the face (B534 / B538)", () => {
     });
     expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.25);
     expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.45);
+  });
+
+  it("B582 (2): without a spoken sound row, body laugh shows pleased smile with mouth shut and small shake; with a sound row, laugh face starts and ends with the sound row", () => {
+    for (const man of ["Sal", "Vince", "Donnie"] as const) {
+      const wSilent = worldWith(1987, man, null, 0);
+      wSilent.men[man].action = "laugh";
+      wSilent.men[man].actionSince = since;
+      wSilent.men[man].actionUntil = until;
+      const silentFace = faceAt({
+        man,
+        world: wSilent,
+        tick: since + 28,
+        config: c,
+        seat: SEAT,
+        stepped: false,
+        body: { laugh: { since, until, open: 0.9 } },
+      });
+      expect(silentFace.shapes.jawOpen ?? 0).toBe(0);
+      expect(silentFace.shapes.mouthSmileLeft ?? 0).toBeGreaterThan(0.3);
+      expect(Math.abs(silentFace.head.yaw)).toBeGreaterThan(0.005);
+
+      // Sound row shorter than body laugh: open-mouth laugh ends at soundEnd even while body laugh continues.
+      const wSound = worldWith(1987, man, null, 0);
+      const soundStart = since + 10;
+      const soundEnd = since + 50;
+      addSpeaking(wSound, man, man === "Sal" ? "D1.r01" : man === "Vince" ? "D2.r04" : "F1.31", soundStart, soundEnd);
+      const during = faceAt({
+        man,
+        world: wSound,
+        tick: soundStart + 20,
+        config: c,
+        seat: SEAT,
+        stepped: false,
+        body: { laugh: { since, until: since + 120, open: 0.5 } },
+      });
+      const afterSound = faceAt({
+        man,
+        world: wSound,
+        tick: soundEnd + 10,
+        config: c,
+        seat: SEAT,
+        stepped: false,
+        body: { laugh: { since, until: since + 120, open: 0.5 } },
+      });
+      expect(during.shapes.jawOpen ?? 0).toBeGreaterThan(0.15);
+      expect(afterSound.shapes.jawOpen ?? 0).toBe(0);
+    }
   });
 });

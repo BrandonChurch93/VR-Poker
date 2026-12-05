@@ -49,7 +49,12 @@ export interface TalkJoin {
   say(world: World, ctx: Ctx, lineId: string): boolean;
   /** A siren is due: see `sirenDue` below. */
   sirenDue(world: World): boolean;
+  /** True if `lineId` has a shipped voice file on this join (measured from `lineSeconds` when loaded). */
+  hasLineFile(lineId: string): boolean;
 }
+
+// Shipped laugh cue rows on the join when no manifest `lineSeconds` reader is wired (headless tests).
+const SHIPPED_LAUGH_FALLBACK = new Set(["D1.r01", "D1.r03", "D2.r04"]);
 
 // The join of each world's night, so `sayLine(world, lineId)` can be called with the world alone.
 const joins = new WeakMap<World, TalkJoin>();
@@ -59,6 +64,8 @@ const joins = new WeakMap<World, TalkJoin>();
  * False for an id that is no row of script/lines.json, or for a world no talk system has been started on.
  */
 export const sayLine = (world: World, lineId: string): boolean => joins.get(world)?.sayLine(world, lineId) ?? false;
+/** True if `lineId` has a shipped voice file on this world's join. */
+export const hasLineFile = (world: World, lineId: string): boolean => joins.get(world)?.hasLineFile(lineId) ?? false;
 
 // ---- THE DOOR BETWEEN THE ROOM AND THE TALK (kit/addenda/014, the manager's call M69) ----
 // The room's schedule says from when a siren is due; the talk says when it starts: on the first tick the
@@ -94,6 +101,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
     },
     say: (world, _ctx, lineId) => join.sayLine(world, lineId),
     sirenDue: () => talk?.sirenDue() ?? false,
+    hasLineFile: (lineId) => (options.lineSeconds ? options.lineSeconds(lineId) !== undefined : SHIPPED_LAUGH_FALLBACK.has(lineId)),
     hook: (world, ctx) => {
       // The game is made before the talk's own init runs (it steps earlier), so the talk is made here, once a night.
       joins.set(world, join);
