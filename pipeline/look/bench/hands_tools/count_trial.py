@@ -10,9 +10,16 @@ files>, and count_film: the film tier's files drawn the same way (the outline th
 For each near-the-eye view and each count it reads, from the flat-colour frames, how far the hands' outline stands
 from the film files' outline (pixels of the frame and millimetres at the hand), and it writes:
   pair_<view>_<triangles>.png   the count (left) beside the film files (right), the frame's own pixels, no words
+                                (<triangles>: the clay of both hands)
   zoom_<view>_<triangles>.png   the same pair, a part of the outline, each pixel drawn 3 x 3, no words
   blind_<view>.png              every count's zoom, shuffled, lettered; key.json says which letter is which
   counts.json                   the numbers
+  beside_<view>.png, beside_zoom_<view>.png   with --beside count_a,count_b: the first count (left) beside the
+                                second (right), the frame's own pixels and a part of the outline 3 x 3, no words
+
+A count's files may be the parts apart (the clay is the mesh <side>_hand_clay_mesh) or the one-mesh hand (the clay is
+the triangles of <side>_hand_mesh whose vertices say part 0 in _PART; that file's other mesh, <side>_hand_shadow_mesh,
+is what the lamp's shadow pass draws, so a file's whole count is both passes').
 """
 import argparse, json, os, random, struct, sys
 import numpy as np
@@ -26,6 +33,7 @@ ap.add_argument("--tier", default="rough")
 ap.add_argument("--views", default="near_glass,near_open,near_raised")
 ap.add_argument("--nearM", type=float, default=0.3)
 ap.add_argument("--seed", type=int, default=1987)
+ap.add_argument("--beside", default="")
 A = ap.parse_args()
 os.makedirs(A.out, exist_ok=True)
 VIEWS = A.views.split(",")
@@ -90,13 +98,14 @@ def inside_frame(m, pad=3):
     e[:pad, :] = False; e[-pad:, :] = False; e[:, :pad] = False; e[:, -pad:] = False
     return e
 
-def clay_edges(path, name):
-    """The clay's triangles: how long their edges are (mm): the mean and the 95th percentile."""
+def clay_edges(path, side):
+    """The clay's triangles: how many, and how long their edges are (mm): the mean and the 95th percentile."""
     with open(path, "rb") as f:
         f.read(12)
         n, _ = struct.unpack("<II", f.read(8)); j = json.loads(f.read(n))
         n2, _ = struct.unpack("<II", f.read(8)); b = f.read(n2)
-    m = [m for m in j["meshes"] if m["name"] == name][0]["primitives"][0]
+    apart = [m for m in j["meshes"] if m["name"] == f"{side}_hand_clay_mesh"]
+    m = (apart or [m for m in j["meshes"] if m["name"] == f"{side}_hand_mesh"])[0]["primitives"][0]
     def acc(i, dt, ncomp):
         a = j["accessors"][i]; bv = j["bufferViews"][a["bufferView"]]
         off = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
@@ -109,8 +118,11 @@ def clay_edges(path, name):
     P = acc(m["attributes"]["POSITION"], "<f4", 3).astype(np.float64)
     ia = j["accessors"][m["indices"]]
     I = acc(m["indices"], {5123: "<u2", 5125: "<u4", 5121: "u1"}[ia["componentType"]], 1).reshape(-1, 3).astype(np.int64)
+    if not apart:
+        part = np.rint(acc(m["attributes"]["_PART"], "<f4", 1).ravel()).astype(np.int64)
+        I = I[(part[I] == 0).all(axis=1)]
     L = np.concatenate([np.linalg.norm(P[I[:, a]] - P[I[:, c]], axis=1) for a, c in ((0, 1), (1, 2), (2, 0))]) * 1000.0
-    return {"meanMm": round(float(L.mean()), 2), "p95Mm": round(float(np.percentile(L, 95)), 2)}
+    return {"triangles": int(len(I)), "meanMm": round(float(L.mean()), 2), "p95Mm": round(float(np.percentile(L, 95)), 2)}
 
 dirs = sorted(d for d in os.listdir(A.raw) if d.startswith("count_") and os.path.exists(os.path.join(A.raw, d, f"summary_{A.tier}.json")))
 if "count_film" not in dirs: sys.exit("no count_film folder: the outline to read against")
@@ -122,10 +134,11 @@ for d in dirs:
     for side in ("left", "right"):
         tris[side] = glb_tris(os.path.join(hd, f"{side}-hand.{A.tier}.glb"))
     rows.append({"dir": d, "handsDir": hd, "commit": summ["commit"], "left": sum(tris["left"].values()), "right": sum(tris["right"].values()),
-                 "leftClay": tris["left"]["left_hand_clay_mesh"], "rightClay": tris["right"]["right_hand_clay_mesh"], "perMesh": tris, "views": {},
-                 "rightClayEdges": clay_edges(os.path.join(hd, f"right-hand.{A.tier}.glb"), "right_hand_clay_mesh"),
+                 "leftClay": clay_edges(os.path.join(hd, f"left-hand.{A.tier}.glb"), "left")["triangles"], "perMesh": tris, "views": {},
+                 "rightClayEdges": clay_edges(os.path.join(hd, f"right-hand.{A.tier}.glb"), "right"),
                  "frameDraws": {v: summ["shots"][v]["calls"] for v in VIEWS if v in summ["shots"]}, "frameTriangles": {v: summ["shots"][v]["triangles"] for v in VIEWS if v in summ["shots"]}})
-rows.sort(key=lambda r: -(r["left"] + r["right"]))
+for r in rows: r["rightClay"] = r["rightClayEdges"]["triangles"]
+rows.sort(key=lambda r: -(r["leftClay"] + r["rightClay"]))
 ref = [r for r in rows if r["dir"] == "count_film"][0]
 
 rec0 = json.load(open(os.path.join(A.raw, "count_film", f"{VIEWS[0]}_{A.tier}.png.record.json")))
@@ -182,7 +195,7 @@ for v in VIEWS:
             "outlineOffMm": {"p95": round(float(np.percentile(both, 95)) * mm_per_px, 2), "p99": round(float(np.percentile(both, 99)) * mm_per_px, 2), "max": round(float(both.max()) * mm_per_px, 2)},
         }
         f = Image.open(os.path.join(A.raw, r["dir"], f"{v}_{A.tier}.png")).convert("RGB")
-        name = f"{r['left'] + r['right']}"
+        name = f"{r['leftClay'] + r['rightClay']}"
         if r["dir"] != "count_film":
             a, b = f.crop(pb), fref.crop(pb)
             sheet = Image.new("RGB", (a.width * 2 + 12, a.height), (24, 24, 24)); sheet.paste(a, (0, 0)); sheet.paste(b, (a.width + 12, 0))
@@ -191,6 +204,15 @@ for v in VIEWS:
             zs = Image.new("RGB", (za.width * 2 + 12, za.height), (24, 24, 24)); zs.paste(za, (0, 0)); zs.paste(zr, (za.width + 12, 0))
             zs.save(os.path.join(A.out, f"zoom_{v}_{name}.png"))
         zooms.append((r["dir"], f.crop(zb).resize(((zb[2] - zb[0]) * 2, (zb[3] - zb[1]) * 2), Image.NEAREST)))
+    if A.beside:
+        da, db = A.beside.split(",")
+        fa, fb = (Image.open(os.path.join(A.raw, d, f"{v}_{A.tier}.png")).convert("RGB") for d in (da, db))
+        a, b = fa.crop(pb), fb.crop(pb)
+        sheet = Image.new("RGB", (a.width * 2 + 12, a.height), (24, 24, 24)); sheet.paste(a, (0, 0)); sheet.paste(b, (a.width + 12, 0))
+        sheet.save(os.path.join(A.out, f"beside_{v}.png"))
+        za, zr = (f.crop(zb).resize(((zb[2] - zb[0]) * 3, (zb[3] - zb[1]) * 3), Image.NEAREST) for f in (fa, fb))
+        zs = Image.new("RGB", (za.width * 2 + 12, za.height), (24, 24, 24)); zs.paste(za, (0, 0)); zs.paste(zr, (za.width + 12, 0))
+        zs.save(os.path.join(A.out, f"beside_zoom_{v}.png"))
     # the blind row: every count's zoom, shuffled, lettered
     order = list(range(len(zooms))); rng.shuffle(order)
     cols = 4; rws = (len(zooms) + cols - 1) // cols

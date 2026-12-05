@@ -436,8 +436,18 @@ const HELPER = `
   hb.inside = (rig) => {
     const res = [];
     let clay = null;
-    rig.root.traverse((o) => { if (o.isSkinnedMesh && /clay/.test(o.name + ' ' + (o.parent ? o.parent.name : ''))) clay = o; });
+    rig.root.traverse((o) => { if (o.isSkinnedMesh && (/clay/.test(o.name + ' ' + (o.parent ? o.parent.name : '')) || o.geometry.getAttribute('_part'))) clay = o; });
     if (!clay || hb.things.length === 0) return res;
+    // the one-mesh hand (the rough tier): only its clay's points are asked, never the cuff's, the nails' or the shadow hand's
+    const part = clay.geometry.getAttribute('_part');
+    const mainTop = (() => {
+      const r = clay.geometry.userData.shadowHand, ix = clay.geometry.getIndex();
+      if (!r || !ix) return Infinity;
+      let top = -1;
+      for (let i = 0; i < r.main; i++) top = Math.max(top, ix.getX(i));
+      return top;
+    })();
+    const isClay = (i) => i <= mainTop && (!part || Math.round(part.getX(i)) === 0);
     clay.skeleton.update();
     const V = rig.root.position.constructor, M = rig.root.matrixWorld.constructor;
     const v = new V(), l = new V(), inv = new M();
@@ -461,6 +471,7 @@ const HELPER = `
       let deepest = 0, over1 = 0, near = 0, deepestI = -1;
       const byBone = {};
       for (let i = 0; i < n; i++) {
+        if (!isClay(i)) continue;
         l.set(world[i * 3], world[i * 3 + 1], world[i * 3 + 2]).applyMatrix4(inv);
         let d; // signed distance: negative inside
         if (t.shape === 'disc') {

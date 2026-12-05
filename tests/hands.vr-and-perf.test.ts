@@ -29,6 +29,13 @@ import { tablePort } from "../src/hands/table-port";
 import { system as roomSystem } from "../src/scenes/room";
 import { system as tableSystem, TABLE, placeOf } from "../src/scenes/table";
 
+/**
+ * The meshes of the two hands together (so too their geometries and their materials). Film: 7 on the left (clay,
+ * nails, cuff, button, the watch's case, face and strap) and 4 on the right. Rough: each hand one mesh with one
+ * material, and the watch's face on the left.
+ */
+const HAND_MESHES: Record<"film" | "rough", number> = { film: 11, rough: 3 };
+
 type Tier = "film" | "rough";
 
 interface GpuAuditSnapshot {
@@ -230,8 +237,8 @@ describe("Pass 22: 360-degree VR frustum-culling safety (film, rough & stand-in)
         if ((o as THREE.Mesh).isMesh) allMeshes.push(o as THREE.Mesh);
         if ((o as THREE.SkinnedMesh).isSkinnedMesh) skinnedMeshes.push(o as THREE.SkinnedMesh);
       });
-      expect(allMeshes.length, `${tier} total hand/watch meshes`).toBe(11);
-      expect(skinnedMeshes.length, `${tier} total skinned meshes`).toBe(11);
+      expect(allMeshes.length, `${tier} total hand/watch meshes`).toBe(HAND_MESHES[tier]);
+      expect(skinnedMeshes.length, `${tier} total skinned meshes`).toBe(HAND_MESHES[tier]);
 
       for (const p of poses) {
         poseClayHand(left, "left", p.left, p.pinch, p.curl);
@@ -348,7 +355,7 @@ describe("Pass 22: 1,000-tick steady-state zero-GPU-allocation & mesh-count cons
       const right = await loadGlbHandRig("right", tier);
       scene.add(left.root, right.root);
       const baseline = snapshotGpu(scene);
-      expect(baseline.meshCount, `${tier} baseline meshCount`).toBe(11);
+      expect(baseline.meshCount, `${tier} baseline meshCount`).toBe(HAND_MESHES[tier]);
       expect(baseline.directChildCount, `${tier} baseline directChildCount`).toBe(2);
       tierRigs[tier] = { scene, left, right, baseline };
     }

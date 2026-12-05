@@ -1,13 +1,18 @@
 // Which parts of a clay hand cast a shadow. Asked nothing, every mesh casts one (the film tier's look). Told
-// `smallShadows: false` (the rough tier's caller), the nails, the cuff's button and the watch's three parts cast none,
-// so each costs one draw a frame and not two; the clay and the denim cuff still cast, and every mesh still receives.
+// `smallShadows: false`, the nails, the cuff's button and the watch's three parts cast none, so each costs one draw a
+// frame and not two; the clay and the denim cuff still cast, and every mesh still receives.
+//
+// The rough tier's hand is one mesh (the clay, the cuff, the nails, the button, the watch's strap and case) and the
+// watch's face. The lamp's shadow pass draws a coarser hand, with no nails, button or watch in it, out of the same
+// geometry. The ruled share (B373, B390): both hands with their cuffs, both passes counted, in 6 draws and 30,000
+// triangles.
 import fs from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { HandSide } from "../src/core/world";
-import { SMALL_PARTS, captureClayHandRest, disposeClayHandRig, type ClayHandRig } from "../src/hands/clay-pose";
+import { HAND_PART, SHADOW_HAND, SMALL_PARTS, captureClayHandRest, disposeClayHandRig, type ClayHandRig } from "../src/hands/clay-pose";
 
 const SIDES: HandSide[] = ["left", "right"];
 const TIERS = ["rough", "film"] as const;
@@ -61,8 +66,8 @@ describe("the clay hands' small parts and the lamp's shadow map", () => {
     for (const side of SIDES) for (const m of meshes(await load(side, "rough", { smallShadows: true }))) expect(m.castShadow, `${side}.${m.name}`).toBe(true);
   });
 
-  it("smallShadows: false: the nails, the button and the watch cast none; the clay and the cuff still do; all receive", async () => {
-    for (const tier of TIERS) for (const side of SIDES) {
+  it("smallShadows: false, the film tier: the nails, the button and the watch cast none; the clay and the cuff still do; all receive", async () => {
+    for (const tier of ["film"] as const) for (const side of SIDES) {
       const all = meshes(await load(side, tier, { smallShadows: false }));
       const casting = all.filter((m) => m.castShadow).map((m) => m.name).sort();
       const clay = all.filter((m) => /hand_clay/.test(m.name)).map((m) => m.name);
@@ -83,14 +88,90 @@ describe("the clay hands' small parts and the lamp's shadow map", () => {
     }
   });
 
-  it("the hands cast into the shadow map with 4 draws, not 11, when the small parts cast none", async () => {
+  it("the film hands cast into the shadow map with 4 draws, not 11, when the small parts cast none", async () => {
     let casters = 0, wholeHands = 0;
     for (const side of SIDES) {
-      const all = meshes(await load(side, "rough", { smallShadows: false }));
+      const all = meshes(await load(side, "film", { smallShadows: false }));
       wholeHands += all.length;
       casters += all.filter((m) => m.castShadow).length;
     }
     expect(casters).toBe(4);
-    expect(wholeHands).toBeGreaterThanOrEqual(casters);
+    expect(wholeHands).toBe(11);
+  });
+
+  /** The triangles a geometry's drawn range holds now. */
+  const drawn = (g: THREE.BufferGeometry): number => Math.min(g.drawRange.count, g.getIndex()!.count - g.drawRange.start) / 3;
+
+  it("the rough hand is one mesh and the watch's face; the shadow pass draws a coarser hand out of the same geometry", async () => {
+    for (const side of SIDES) {
+      const all = meshes(await load(side, "rough", { smallShadows: false }));
+      expect(all.map((m) => m.name).sort(), `${side} meshes`).toEqual(side === "left" ? ["left_hand", "left_watch_dial"] : ["right_hand"]);
+      // the file's shadow mesh is not drawn as a mesh: it was put into the hand's geometry and taken out of the root
+      expect(all.some((m) => SHADOW_HAND.test(m.name))).toBe(false);
+      const hand = all.find((m) => m.name === `${side}_hand`)!;
+      const g = hand.geometry;
+      const range = g.userData.shadowHand as { main: number; shadow: number };
+      const index = g.getIndex()!;
+      const part = g.getAttribute("_part");
+      expect(range.main + range.shadow).toBe(index.count);
+      expect(range.main % 3).toBe(0);
+      expect(range.shadow % 3).toBe(0);
+      // the main pass: the first range
+      expect([g.drawRange.start, g.drawRange.count]).toEqual([0, range.main]);
+      const mainTris = drawn(g);
+      // the shadow pass: the second range, and back
+      hand.onBeforeShadow(null as never, null as never, null as never, null as never, g, null as never, null as never);
+      expect([g.drawRange.start, g.drawRange.count]).toEqual([range.main, range.shadow]);
+      const shadowTris = drawn(g);
+      hand.onAfterShadow(null as never, null as never, null as never, null as never, g, null as never, null as never);
+      expect([g.drawRange.start, g.drawRange.count]).toEqual([0, range.main]);
+      expect(shadowTris).toBeGreaterThan(0);
+      expect(shadowTris, `${side} shadow hand is the coarser`).toBeLessThan(mainTris / 2);
+      // the two ranges share no vertex; the main one has every part, the shadow one the clay and the cuff alone
+      let mainTop = -1, shadowLow = Infinity;
+      const mainParts = new Set<number>(), shadowParts = new Set<number>();
+      for (let i = 0; i < range.main; i++) {
+        mainTop = Math.max(mainTop, index.getX(i));
+        mainParts.add(Math.round(part.getX(index.getX(i))));
+      }
+      for (let i = range.main; i < index.count; i++) {
+        shadowLow = Math.min(shadowLow, index.getX(i));
+        shadowParts.add(Math.round(part.getX(index.getX(i))));
+      }
+      expect(shadowLow).toBeGreaterThan(mainTop);
+      const want = [HAND_PART.clay, HAND_PART.cuff, HAND_PART.nails, HAND_PART.button, ...(side === "left" ? [HAND_PART.strap, HAND_PART.case] : [])];
+      expect([...mainParts].sort()).toEqual(want.sort());
+      expect([...shadowParts].sort()).toEqual([HAND_PART.clay, HAND_PART.cuff]);
+      // one material, and every mesh receives; the hand casts, the watch's face does not
+      expect(Array.isArray(hand.material)).toBe(false);
+      for (const m of all) expect(m.receiveShadow, `${side}.${m.name} receives`).toBe(true);
+      expect(hand.castShadow).toBe(true);
+      for (const m of all) if (SMALL_PARTS.test(m.name)) expect(m.castShadow, `${side}.${m.name} casts none`).toBe(false);
+    }
+  });
+
+  it("the rough hands keep the ruled share: both hands, both passes, in 6 draws and 30,000 triangles", async () => {
+    for (const smallShadows of [false, true]) {
+      let draws = 0, triangles = 0;
+      for (const side of SIDES) {
+        for (const m of meshes(await load(side, "rough", { smallShadows }))) {
+          const g = m.geometry;
+          // the main pass
+          draws += 1;
+          expect(drawn(g)).toBeGreaterThan(0);
+          triangles += drawn(g);
+          if (!m.castShadow) continue;
+          // the lamp's shadow pass
+          m.onBeforeShadow(null as never, null as never, null as never, null as never, g, null as never, null as never);
+          draws += 1;
+          expect(drawn(g)).toBeGreaterThan(0);
+          triangles += drawn(g);
+          m.onAfterShadow(null as never, null as never, null as never, null as never, g, null as never, null as never);
+        }
+      }
+      expect(draws, `draws, smallShadows ${smallShadows}`).toBe(smallShadows ? 6 : 5);
+      expect(draws).toBeLessThanOrEqual(6);
+      expect(triangles, `triangles, smallShadows ${smallShadows}`).toBeLessThanOrEqual(30000);
+    }
   });
 });

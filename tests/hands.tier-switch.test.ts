@@ -30,6 +30,13 @@ import { watchSpots } from "../src/hands/watch";
 import { system as roomSystem } from "../src/scenes/room";
 import { system as tableSystem, TABLE } from "../src/scenes/table";
 
+/**
+ * The meshes of the two hands together (so too their geometries and their materials). Film: 7 on the left (clay,
+ * nails, cuff, button, the watch's case, face and strap) and 4 on the right. Rough: each hand one mesh with one
+ * material, and the watch's face on the left.
+ */
+const HAND_MESHES: Record<"film" | "rough", number> = { film: 11, rough: 3 };
+
 type Tier = "film" | "rough";
 
 interface GpuSnapshot {
@@ -250,10 +257,10 @@ describe("Pass 23: 4-cycle film <-> rough tier-switch rebuild, GPU disposal & po
       const glbBaseline = snapshotGpu(glbScene);
       const standInBaseline = snapshotGpu(standInRoot);
 
-      expect(glbBaseline.meshCount, `cycle ${cycle} (${tier}) GLB meshCount`).toBe(11);
-      expect(glbBaseline.skinnedMeshCount, `cycle ${cycle} (${tier}) GLB skinnedMeshCount`).toBe(11);
-      expect(glbBaseline.geometries.size, `cycle ${cycle} (${tier}) GLB unique geometries`).toBe(11);
-      expect(glbBaseline.materials.size, `cycle ${cycle} (${tier}) GLB unique materials`).toBe(11);
+      expect(glbBaseline.meshCount, `cycle ${cycle} (${tier}) GLB meshCount`).toBe(HAND_MESHES[tier]);
+      expect(glbBaseline.skinnedMeshCount, `cycle ${cycle} (${tier}) GLB skinnedMeshCount`).toBe(HAND_MESHES[tier]);
+      expect(glbBaseline.geometries.size, `cycle ${cycle} (${tier}) GLB unique geometries`).toBe(HAND_MESHES[tier]);
+      expect(glbBaseline.materials.size, `cycle ${cycle} (${tier}) GLB unique materials`).toBe(HAND_MESHES[tier]);
       expect(glbBaseline.textures.size, `cycle ${cycle} (${tier}) GLB unique textures`).toBeGreaterThan(0);
       expect(glbBaseline.skeletons.size, `cycle ${cycle} (${tier}) GLB unique skeletons`).toBe(2);
       expect(glbBaseline.boneTextures.size, `cycle ${cycle} (${tier}) GLB boneTextures`).toBe(2);
