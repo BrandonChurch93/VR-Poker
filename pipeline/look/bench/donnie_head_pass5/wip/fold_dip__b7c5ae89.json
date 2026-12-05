@@ -1,0 +1,104 @@
+{
+ "pair": "pipeline/look/bench/donnie_head_pass5/wip/laugh__b7c5ae89.png",
+ "rule": "The fold from the nose's wing round the mouth's corner, read on a face pair (sheet half left, render half right,\n`--pxmm` px a mm, the eye line on row `--eye-row`, the face's middle on each half's middle column).\nRule: on each row named (mm under the eye line) and each side, the grey (mean of R, G, B over 5 x 5 px) is read from\n`--from-mm` to `--to-mm` from the middle. The fold is the lowest grey that has a higher grey on both sides of it;\nits depth is that grey as a share of the lower of the two highest greys beside it (1 = no fold; no such lowest\npoint = 1). Columns darker than `--hair`, and those within `--off-hair-mm` of one, are the moustache or the nostril and are left out.",
+ "sheet": {
+  "-46": {
+   "pictureLeft": {
+    "greyShare": 0.702,
+    "atMm": 36.5,
+    "grey": 127
+   },
+   "pictureRight": {
+    "greyShare": 0.943,
+    "atMm": 37.5,
+    "grey": 130
+   }
+  },
+  "-50": {
+   "pictureLeft": {
+    "greyShare": 0.735,
+    "atMm": 45.5,
+    "grey": 130
+   },
+   "pictureRight": {
+    "greyShare": 0.991,
+    "atMm": 26.5,
+    "grey": 119
+   }
+  },
+  "-54": {
+   "pictureLeft": {
+    "greyShare": 0.765,
+    "atMm": 53.5,
+    "grey": 132
+   },
+   "pictureRight": {
+    "greyShare": 0.995,
+    "atMm": 58.0,
+    "grey": 148
+   }
+  },
+  "-58": {
+   "pictureLeft": {
+    "greyShare": 0.739,
+    "atMm": 58.0,
+    "grey": 127
+   },
+   "pictureRight": {
+    "greyShare": 0.948,
+    "atMm": 53.0,
+    "grey": 130
+   }
+  }
+ },
+ "render": {
+  "-46": {
+   "pictureLeft": {
+    "greyShare": 0.704,
+    "atMm": 47.5,
+    "grey": 126
+   },
+   "pictureRight": {
+    "greyShare": 0.84,
+    "atMm": 41.5,
+    "grey": 122
+   }
+  },
+  "-50": {
+   "pictureLeft": {
+    "greyShare": 0.767,
+    "atMm": 49.0,
+    "grey": 132
+   },
+   "pictureRight": {
+    "greyShare": 0.869,
+    "atMm": 54.5,
+    "grey": 113
+   }
+  },
+  "-54": {
+   "pictureLeft": {
+    "greyShare": 0.8,
+    "atMm": 51.5,
+    "grey": 137
+   },
+   "pictureRight": {
+    "greyShare": 0.987,
+    "atMm": 61.5,
+    "grey": 124
+   }
+  },
+  "-58": {
+   "pictureLeft": {
+    "greyShare": 0.794,
+    "atMm": 65.0,
+    "grey": 136
+   },
+   "pictureRight": {
+    "greyShare": 0.976,
+    "atMm": 62.0,
+    "grey": 121
+   }
+  }
+ }
+}
