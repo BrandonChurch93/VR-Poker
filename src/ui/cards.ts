@@ -857,9 +857,9 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
   const cy = (s - 1) / 2;
   const r = s * 0.485;
 
-  // Game clock starting at 10:10:00 (B401 (5): no start hour in script/kit) + elapsed game time.
+  // Game clock starting at 10:10:35 (classic 10-and-2 hands wide apart, second hand clear of 12/3/6/9; B912 4) + elapsed time.
   const sec = Math.max(0, tick) / Math.max(1, tickHz);
-  const totalSec = 10 * 3600 + 10 * 60 + sec;
+  const totalSec = 10 * 3600 + 10 * 60 + 35 + sec;
   const secAngle = ((totalSec % 60) / 60) * Math.PI * 2 - Math.PI / 2;
   const minAngle = (((totalSec / 60) % 60) / 60) * Math.PI * 2 - Math.PI / 2;
   const hrAngle = (((totalSec / 3600) % 12) / 12) * Math.PI * 2 - Math.PI / 2;
@@ -931,39 +931,35 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
     }
   }
 
-  // 2. Heavy classic 1980s numerals 12, 3, 6, 9 clearly readable at seat distance and 30 cm wrist view.
-  const numCap = Math.max(12, Math.round(s * 0.19));
-  const numInk: Colour = [12, 8, 6];
+  // 2. Large, crisp 1980s numerals 12, 3, 6, 9 pushed cleanly toward the chapter ring (B912 4).
+  const numCap = Math.max(14, Math.round(s * 0.25));
+  const numInk: Colour = [6, 4, 3];
   const drawNum = (label: string, nx: number, ny: number) => {
     const w = measureText(label, numCap);
     const tx = cx + nx - w / 2;
-    const ty = cy + ny + numCap * 0.46;
-    // Slight double-strike emboldening so numerals stay thick and unmistakable even at seat distance.
+    const ty = cy + ny + numCap * 0.42;
     drawText(pixels, label, tx, ty, numCap, numInk);
-    drawText(pixels, label, tx + 0.8, ty, numCap, numInk, 0.72);
+    drawText(pixels, label, tx + 0.7, ty, numCap, numInk, 0.7);
   };
-  drawNum("12", 0, -r * 0.61);
-  drawNum("3", r * 0.62, 0);
-  drawNum("6", 0, r * 0.61);
-  drawNum("9", -r * 0.62, 0);
+  drawNum("12", 0, -r * 0.65);
+  drawNum("3", r * 0.66, 0);
+  drawNum("6", 0, r * 0.65);
+  drawNum("9", -r * 0.66, 0);
 
-  // 3. Heavy high-contrast hands (minute hand cleanly inside tick ring, short clean counterweights under brass cap).
-  const hx = cx + Math.cos(hrAngle) * r * 0.48;
-  const hy = cy + Math.sin(hrAngle) * r * 0.48;
-  const hbx = cx - Math.cos(hrAngle) * r * 0.04;
-  const hby = cy - Math.sin(hrAngle) * r * 0.04;
-  const mx = cx + Math.cos(minAngle) * r * 0.67;
-  const my = cy + Math.sin(minAngle) * r * 0.67;
-  const mbx = cx - Math.cos(minAngle) * r * 0.04;
-  const mby = cy - Math.sin(minAngle) * r * 0.04;
-  const sx = cx + Math.cos(secAngle) * r * 0.74;
-  const sy = cy + Math.sin(secAngle) * r * 0.74;
-  const sbx = cx - Math.cos(secAngle) * r * 0.08;
-  const sby = cy - Math.sin(secAngle) * r * 0.08;
+  // 3. Slim, crisp hands (no dark wedge over the centre; hour & minute stop inside numeral ring so no numeral
+  // is ever covered by more than the thin second hand; B912 4).
+  const hx = cx + Math.cos(hrAngle) * r * 0.34;
+  const hy = cy + Math.sin(hrAngle) * r * 0.34;
+  const mx = cx + Math.cos(minAngle) * r * 0.44;
+  const my = cy + Math.sin(minAngle) * r * 0.44;
+  const sx = cx + Math.cos(secAngle) * r * 0.68;
+  const sy = cy + Math.sin(secAngle) * r * 0.68;
+  const sbx = cx - Math.cos(secAngle) * r * 0.06;
+  const sby = cy - Math.sin(secAngle) * r * 0.06;
 
-  const hrW = s * 0.045;
-  const minW = s * 0.032;
-  const secW = s * 0.013;
+  const hrW = s * 0.032;
+  const minW = s * 0.020;
+  const secW = s * 0.008;
 
   for (let y = 0; y < s; y++) {
     for (let x = 0; x < s; x++) {
@@ -974,21 +970,21 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
       let pg = data[i + 1];
       let pb = data[i + 2];
 
-      const dHr = segDist(x, y, hbx, hby, hx, hy);
+      const dHr = segDist(x, y, cx, cy, hx, hy);
       if (dHr < hrW + 1) {
         const a = Math.min(1, Math.max(0, hrW + 0.5 - dHr));
-        const lume = dHr < hrW * 0.34 && dist > r * 0.14 && dist < r * 0.4 ? 1 : 0;
-        const hc = lume ? [216, 208, 176] : [24, 20, 16];
+        const lume = dHr < hrW * 0.36 && dist > r * 0.09 && dist < r * 0.30 ? 1 : 0;
+        const hc = lume ? [216, 208, 176] : [18, 14, 11];
         pr = pr + (hc[0] - pr) * a;
         pg = pg + (hc[1] - pg) * a;
         pb = pb + (hc[2] - pb) * a;
       }
 
-      const dMin = segDist(x, y, mbx, mby, mx, my);
+      const dMin = segDist(x, y, cx, cy, mx, my);
       if (dMin < minW + 1) {
         const a = Math.min(1, Math.max(0, minW + 0.5 - dMin));
-        const lume = dMin < minW * 0.32 && dist > r * 0.14 && dist < r * 0.57 ? 1 : 0;
-        const mc = lume ? [216, 208, 176] : [24, 20, 16];
+        const lume = dMin < minW * 0.34 && dist > r * 0.09 && dist < r * 0.39 ? 1 : 0;
+        const mc = lume ? [216, 208, 176] : [18, 14, 11];
         pr = pr + (mc[0] - pr) * a;
         pg = pg + (mc[1] - pg) * a;
         pb = pb + (mc[2] - pb) * a;
@@ -1002,8 +998,8 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
         pb = pb + (28 - pb) * a;
       }
 
-      if (dist < s * 0.056) {
-        const a = Math.min(1, Math.max(0, s * 0.056 - dist));
+      if (dist < s * 0.036) {
+        const a = Math.min(1, Math.max(0, s * 0.036 - dist));
         pr = pr + (178 - pr) * a;
         pg = pg + (148 - pg) * a;
         pb = pb + (88 - pb) * a;
@@ -1038,7 +1034,7 @@ export const watchFaceLume = (size: number, tick: number, tickHz = 60): Pixels =
   const cy = (s - 1) / 2;
   const r = s * 0.485;
 
-  const baseSec = 10 * 3600 + 9 * 60 + 20;
+  const baseSec = 10 * 3600 + 10 * 60 + 35;
   const elapsed = Math.max(0, tick) / Math.max(1, tickHz);
   const totalSec = baseSec + elapsed;
   const sec = Math.floor(totalSec) % 60;
@@ -1049,38 +1045,34 @@ export const watchFaceLume = (size: number, tick: number, tickHz = 60): Pixels =
   const minAngle = (min / 60) * Math.PI * 2 - Math.PI / 2;
   const secAngle = (sec / 60) * Math.PI * 2 - Math.PI / 2;
 
-  // 1980s greenish-yellow lume for numerals 12, 3, 6, 9
-  const numCap = Math.max(12, Math.round(s * 0.19));
+  // 1980s greenish-yellow lume for numerals 12, 3, 6, 9 matching watchFaceCard (B912 4).
+  const numCap = Math.max(14, Math.round(s * 0.25));
   const lumeNum: Colour = [190, 224, 132];
   const drawNum = (label: string, nx: number, ny: number) => {
     const w = measureText(label, numCap);
     const tx = cx + nx - w / 2;
-    const ty = cy + ny + numCap * 0.46;
+    const ty = cy + ny + numCap * 0.42;
     drawText(pixels, label, tx, ty, numCap, lumeNum);
-    drawText(pixels, label, tx + 0.8, ty, numCap, lumeNum, 0.72);
+    drawText(pixels, label, tx + 0.7, ty, numCap, lumeNum, 0.7);
   };
-  drawNum("12", 0, -r * 0.61);
-  drawNum("3", r * 0.62, 0);
-  drawNum("6", 0, r * 0.61);
-  drawNum("9", -r * 0.62, 0);
+  drawNum("12", 0, -r * 0.65);
+  drawNum("3", r * 0.66, 0);
+  drawNum("6", 0, r * 0.65);
+  drawNum("9", -r * 0.66, 0);
 
-  // Hour, minute, and faint second hand lume bars
-  const hx = cx + Math.cos(hrAngle) * r * 0.48;
-  const hy = cy + Math.sin(hrAngle) * r * 0.48;
-  const hbx = cx - Math.cos(hrAngle) * r * 0.04;
-  const hby = cy - Math.sin(hrAngle) * r * 0.04;
-  const mx = cx + Math.cos(minAngle) * r * 0.67;
-  const my = cy + Math.sin(minAngle) * r * 0.67;
-  const mbx = cx - Math.cos(minAngle) * r * 0.04;
-  const mby = cy - Math.sin(minAngle) * r * 0.04;
-  const sx = cx + Math.cos(secAngle) * r * 0.74;
-  const sy = cy + Math.sin(secAngle) * r * 0.74;
-  const sbx = cx - Math.cos(secAngle) * r * 0.08;
-  const sby = cy - Math.sin(secAngle) * r * 0.08;
+  // Slim hour, minute, and faint second hand lume bars matching watchFaceCard
+  const hx = cx + Math.cos(hrAngle) * r * 0.34;
+  const hy = cy + Math.sin(hrAngle) * r * 0.34;
+  const mx = cx + Math.cos(minAngle) * r * 0.44;
+  const my = cy + Math.sin(minAngle) * r * 0.44;
+  const sx = cx + Math.cos(secAngle) * r * 0.68;
+  const sy = cy + Math.sin(secAngle) * r * 0.68;
+  const sbx = cx - Math.cos(secAngle) * r * 0.06;
+  const sby = cy - Math.sin(secAngle) * r * 0.06;
 
-  const hrW = s * 0.036;
-  const minW = s * 0.026;
-  const secW = s * 0.011;
+  const hrW = s * 0.028;
+  const minW = s * 0.018;
+  const secW = s * 0.008;
   const clampB = (v: number) => (v < 0 ? 0 : v > 255 ? 255 : Math.round(v));
   const segDist = (px: number, py: number, ax: number, ay: number, bx: number, by: number): number => {
     const vx = bx - ax;
@@ -1099,7 +1091,7 @@ export const watchFaceLume = (size: number, tick: number, tickHz = 60): Pixels =
       let pg = data[i + 1];
       let pb = data[i + 2];
 
-      const dHr = segDist(x, y, hbx, hby, hx, hy);
+      const dHr = segDist(x, y, cx, cy, hx, hy);
       if (dHr < hrW + 1) {
         const a = Math.min(1, Math.max(0, hrW + 0.5 - dHr));
         pr = pr + (212 - pr) * a;
@@ -1107,7 +1099,7 @@ export const watchFaceLume = (size: number, tick: number, tickHz = 60): Pixels =
         pb = pb + (150 - pb) * a;
       }
 
-      const dMin = segDist(x, y, mbx, mby, mx, my);
+      const dMin = segDist(x, y, cx, cy, mx, my);
       if (dMin < minW + 1) {
         const a = Math.min(1, Math.max(0, minW + 0.5 - dMin));
         pr = pr + (212 - pr) * a;
