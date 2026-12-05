@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 5, 2026, 7:15 AM MT)
+# The Phase 5 gate, measured (Dec 5, 2026, 7:16 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -9,7 +9,7 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 | Sounds, every group but `shop` | 88 | 88 | 87 | 1 | 0 |
 | Review talking, rows of the 8 pieces | 76 | 76 | 76 | 0 | 0 |
 
-- Shipped files a set: 303 sound files, 305 voice files, 5 music files.
+- Shipped files a set: 303 sound files, 306 voice files, 5 music files.
 - Short: `beer.cap` ships 1 of 2 (one, takes 2, keep 1).
 - Named not shipped by the manifest: `hand` take 1: the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins
 - Named not shipped by the manifest: `beer.cap` take 2: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
@@ -21,8 +21,8 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 ## 2. Rows that wait, with their planned cost
 
 - The buy menu's sounds (group `shop`): 0 rows of 44, 0 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 0.0 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
-- At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 16549 + 0 = 16549 of 25000.
-- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 16549 + 0 = 16549 of 25000.
+- At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 16570 + 0 = 16570 of 25000.
+- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 16570 + 0 = 16570 of 25000.
 - Each row with its calls and its cost at the measured price:
 
 | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
@@ -37,7 +37,7 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 
 ## 3. The checks of kit/12, section 6, recorded for each kept file
 
-Kept takes that ship: 298 source files of 130 rows; shipped files read: 1216 (two sets).
+Kept takes that ship: 298 source files of 130 rows; shipped files read: 1218 (two sets).
 
 | Check | Recorded | Not recorded or not passed |
 | --- | --- | --- |
@@ -45,12 +45,12 @@ Kept takes that ship: 298 source files of 130 rows; shipped files read: 1216 (tw
 | The row has its record `audio/records/<id>.md` | 130 of 130 | none |
 | The record holds a line for length, no clipping, not silent and the row's own kind (one, perf or loop) | 130 of 130 | none |
 | The manifest says the shipped piece's machine checks are passed | 303 of 303 | none |
-| The file that ships is read back from disk (decodes, length, sounds where its source does) | 1216 of 1216 | none |
+| The file that ships is read back from disk (decodes, length, sounds where its source does) | 1218 of 1218 | none |
 | Loops: the join passes on the take | 13 of 13 | none |
 | Loops: the join is proven on the file that ships, in both sets | 13 of 13 | none |
 | Blind description by a tool on the record (`sounds-heard.json`) | 207 of 298 | fan.tick.take1.remake.wav, cigar.ash.piece1.note.wav, cigar.ash.piece2.note.remake.wav, cigar.ash.piece3.note.wav, peanut.ashtray.piece1.note.remake.wav, watch.button.piece1.note.wav, watch.button.piece1.note.remake.wav, menu.pick.piece1.wav, menu.pick.piece2.wav, menu.tap.piece1.wav, menu.tap.piece2.wav, menu.tap.piece3.wav, menu.tap.piece4.wav, shop.under.take1.wav, shop.under.take2.wav, shop.slide.piece1.wav, shop.slide.piece2.wav, shop.slide.piece3.wav, darts.board.piece1.wav, darts.board.piece2.wav, darts.board.piece3.wav, darts.board.piece4.wav, darts.wall.piece1.wav, darts.wall.piece2.wav, darts.wall.piece3.wav, darts.bounce.piece1.wav, darts.bounce.piece2.wav, ball.floor.piece1.wav, ball.floor.piece2.wav, ball.floor.piece3.wav, ball.floor.piece4.wav, ball.table.piece1.wav, ball.table.piece2.wav, ball.table.piece3.wav, ball.wall.piece1.wav, ball.wall.piece2.wav, ball.wall.piece3.wav, ball.head.piece1.wav, ball.head.piece2.wav, coins.break.take1.wav, coins.scatter.take1.wav, coins.scatter.take2.wav, coins.single.piece1.wav, coins.single.piece2.wav, coins.single.piece3.wav, camera.shot.take1.remake.wav, camera.shot.take2.wav, camera.charge.take1.wav, camera.print.piece1.wav, camera.print.piece2.wav, tape.buttons.piece1.wav, tape.buttons.piece2.wav, tape.buttons.piece3.wav, tape.buttons.piece4.wav, tape.hiss.take1.wav, spray.burst.piece1.wav, spray.burst.piece2.wav, spray.burst.piece3.wav, spray.stream.take1.wav, spray.shake.piece1.wav, spray.shake.piece2.wav, fire.ball.take1.wav, fire.ball.take2.wav, flare.strike.take1.wav, flare.burn.take1.wav, crackers.fuse.take1.wav, crackers.string.take1.wav, crackers.string.take2.wav, crackers.single.piece1.wav, crackers.single.piece2.wav, crackers.single.piece3.wav, rocket.skitter.take1.wav, ext.pin.piece1.wav, ext.pin.piece2.wav, ext.start.take1.wav, ext.blast.take1.wav, ext.end.take1.wav, ext.down.piece1.wav, ext.down.piece2.wav, clip.on.take1.wav, clip.buzz.take1.wav, clip.cut.take1.wav, clip.off.take1.wav, tonic.open.piece1.wav, tonic.open.piece2.wav, tonic.splash.take1.wav, tonic.splash.take2.wav, tonic.grow.take1.wav, tonic.grow.take2.wav, drop.can_floor.piece1.wav, drop.can_floor.piece2.wav |
-| Voice: the speech-to-text check on the record (`words-heard.json`) | 305 of 305 | none |
-| Voice: the timing check on the record | 305 of 305 recorded; 297 passed | not passed, shipped as they came (Decision B48): A3.16, A5.07, A9.11, A9.20, A13.06, B6.04, C11.06, D1.13 |
+| Voice: the speech-to-text check on the record (`words-heard.json`) | 306 of 306 | none |
+| Voice: the timing check on the record | 306 of 306 recorded; 298 passed | not passed, shipped as they came (Decision B48): A3.16, A5.07, A9.11, A9.20, A13.06, B6.04, C11.06, D1.13 |
 
 - Takes that ship though their own ledger note names a check not passed, each passed by a road at no cost that the note or the row's record names: 15.
   - `bed.neon.take1.remake.wav`: failed check, not silent; format pcm_48000; account before 99992; charged by the API's header; the account dropped 0; kept bed.neon.take1.remake.wav; checks passed
@@ -72,9 +72,9 @@ Kept takes that ship: 298 source files of 130 rows; shipped files read: 1216 (tw
 
 ## 4. The ledger
 
-- Rows (calls): 563. Credits charged, summed row by row: 16549. The last row's running total: 16549. They agree. Cap: 25000; at or under it.
-- Rows that name a kept file: 561. Kept takes that ship and have no ledger row: 0.
-- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 3182 of the 16549 spent, in 69 ledger rows.
+- Rows (calls): 564. Credits charged, summed row by row: 16570. The last row's running total: 16570. They agree. Cap: 25000; at or under it.
+- Rows that name a kept file: 562. Kept takes that ship and have no ledger row: 0.
+- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 3182 of the 16570 spent, in 69 ledger rows.
 
 ## 5. The music lines
 

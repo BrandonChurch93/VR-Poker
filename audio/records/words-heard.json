@@ -40898,6 +40898,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:15 AM MT",
    "file": "out/work/sound/rest-cuts/B8.06.take1/B8.06.wav"
+  },
+  "cd47d0d4a5955c2a7553ad6b583c307a85b985e7ec77f7e0cb3a8fbf90ebd86b:small.en": {
+   "text": "Openers on the crate",
+   "words": [
+    {
+     "w": "Openers",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.878
+    },
+    {
+     "w": "on",
+     "start": 0.58,
+     "end": 0.74,
+     "p": 0.968
+    },
+    {
+     "w": "the",
+     "start": 0.74,
+     "end": 0.88,
+     "p": 0.967
+    },
+    {
+     "w": "crate",
+     "start": 0.88,
+     "end": 1.12,
+     "p": 0.827
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:16 AM MT",
+   "file": "audio/voice/source/C4.04.take1.wav"
+  },
+  "71403f2d4eea48344588ed0a804305db91dc226208fd9f8959819b521600e815:small.en": {
+   "text": "Openers on the crate.",
+   "words": [
+    {
+     "w": "Openers",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.911
+    },
+    {
+     "w": "on",
+     "start": 0.48,
+     "end": 0.64,
+     "p": 0.969
+    },
+    {
+     "w": "the",
+     "start": 0.64,
+     "end": 0.78,
+     "p": 0.968
+    },
+    {
+     "w": "crate.",
+     "start": 0.78,
+     "end": 1.02,
+     "p": 0.813
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:16 AM MT",
+   "file": "out/work/sound/rest-cuts/C4.04.take1/C4.04.wav"
   }
  },
  "rows": {
@@ -56139,6 +56203,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:15 AM MT"
+  },
+  "C4.04": {
+   "id": "C4.04",
+   "piece": "rest9",
+   "take": "C4.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Opener's on the crate.",
+   "cut": {
+    "file": "audio/voice/source/C4.04.take1.wav",
+    "start": 0.1,
+    "end": 1.52
+   },
+   "sha256": "71403f2d4eea4834",
+   "first": {
+    "model": "small.en",
+    "heard": "Openers on the crate.",
+    "pass": true,
+    "want": [
+     "openers",
+     "on",
+     "the",
+     "crate"
+    ],
+    "got": [
+     "openers",
+     "on",
+     "the",
+     "crate"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:16 AM MT"
   }
  }
 }

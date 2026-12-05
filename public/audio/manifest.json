@@ -11504,6 +11504,54 @@
     ]
    }
   },
+  "C4.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C4.04",
+     "seconds": 1.42,
+     "loop": null,
+     "lufs": -17.9,
+     "peakDb": -2.2,
+     "index": 0,
+     "id": "C4.04",
+     "take": 1,
+     "source": "audio/voice/cuts/C4.04.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.3
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "Opener's",
+      "start": 0.06,
+      "end": 0.46
+     },
+     {
+      "w": "on",
+      "start": 0.54,
+      "end": 0.62
+     },
+     {
+      "w": "the",
+      "start": 0.66,
+      "end": 0.7
+     },
+     {
+      "w": "crate.",
+      "start": 0.78,
+      "end": 1.18
+     }
+    ]
+   }
+  },
   "C6.19": {
    "kind": "line",
    "pieces": [
@@ -57797,6 +57845,89 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"The\" starts at 0.143 s, the file sounds from 0.03 s, 0.113 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "C4.04",
+    "piece": "C4.04",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/C4.04.wav",
+    "gainDb": 0,
+    "seconds": 1.42,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.3
+     },
+     "firstWordAfterSound": 0.03,
+     "words": [
+      {
+       "w": "Opener's",
+       "start": 0.06,
+       "end": 0.46
+      },
+      {
+       "w": "on",
+       "start": 0.54,
+       "end": 0.62
+      },
+      {
+       "w": "the",
+       "start": 0.66,
+       "end": 0.7
+      },
+      {
+       "w": "crate.",
+       "start": 0.78,
+       "end": 1.18
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C4.04.ogg",
+      "bytes": 14131,
+      "sha256": "65d06755b48de95e",
+      "seconds": 1.42,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 68160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.420 s on disk against 1.420 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -17.9,
+      "timing": "public/audio/opus/voice/C4.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C4.04.mp3",
+      "bytes": 11924,
+      "sha256": "9f931a4a15a274c8",
+      "seconds": 1.42,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 68160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.420 s on disk against 1.420 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.3,
+      "timing": "public/audio/mp3/voice/C4.04.json"
+     }
+    }
    },
    {
     "id": "C6.19",
