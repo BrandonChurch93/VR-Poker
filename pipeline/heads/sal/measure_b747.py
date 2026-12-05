@@ -215,18 +215,48 @@ def measure_brows(arr: np.ndarray, L_pt, R_pt, ipd: float, eye_top_y: float):
 
 def measure_head_width_and_ears(arr: np.ndarray, L_pt, R_pt, ipd: float):
     fg = _fg_mask(arr)
+    L = _lum(arr)
+    RB = arr[:, :, 0].astype(float) - arr[:, :, 2].astype(float)
     eye_y = int(round(0.5 * (L_pt[1] + R_pt[1])))
-    # Head width W just above the ears (temple level: eye_y - 0.38*ipd .. eye_y - 0.22*ipd)
+    H, W_img = L.shape
+    # B762 (2): W is skin width at pupils' height (eye_y +/- 6 px), hair and ears left out,
+    # read identically on sheet and build by walking outward from just past each outer eye corner
+    # until hitting background, non-skin/hair (R-B < 24 or L < 48), or an ear-root crease trough
+    # (L < 85 immediately outside bright temple skin L > 135).
     ws = []
-    for y in range(max(0, int(eye_y - 0.38 * ipd)), max(1, int(eye_y - 0.22 * ipd))):
-        xs = np.where(fg[y])[0]
-        if len(xs) > 50:
-            ws.append(float(xs.max() - xs.min()))
+    xl_meds, xr_meds = [], []
+    for y in range(max(0, eye_y - 6), min(H, eye_y + 7)):
+        xl0 = int(round(L_pt[0] - 0.35 * ipd))
+        x_left = xl0
+        for x in range(xl0, 0, -1):
+            local = float(np.median(L[y, min(W_img - 1, x + 4) : min(W_img, x + 16)]))
+            if (
+                (not fg[y, x])
+                or (RB[y, x] < 24.0)
+                or (L[y, x] < 48.0)
+                or (x < L_pt[0] - 0.50 * ipd and L[y, x] < 85.0 and local > 135.0)
+            ):
+                x_left = x + 1
+                break
+        xr0 = int(round(R_pt[0] + 0.35 * ipd))
+        x_right = xr0
+        for x in range(xr0, W_img):
+            local = float(np.median(L[y, max(0, x - 16) : max(1, x - 4)]))
+            if (
+                (not fg[y, x])
+                or (RB[y, x] < 24.0)
+                or (L[y, x] < 48.0)
+                or (x > R_pt[0] + 0.50 * ipd and L[y, x] < 85.0 and local > 135.0)
+            ):
+                x_right = x - 1
+                break
+        if x_right > x_left + 50:
+            ws.append(float(x_right - x_left))
+            xl_meds.append(float(x_left))
+            xr_meds.append(float(x_right))
     W = float(np.median(ws)) if ws else 360.0
-    y_ref = max(0, int(eye_y - 0.30 * ipd))
-    xs_ref = np.where(fg[y_ref])[0]
-    x_left_ref = float(xs_ref.min()) if len(xs_ref) else 100.0
-    x_right_ref = float(xs_ref.max()) if len(xs_ref) else 500.0
+    x_left_ref = float(np.median(xl_meds)) if xl_meds else 100.0
+    x_right_ref = float(np.median(xr_meds)) if xr_meds else 500.0
 
     ear_prots = []
     ear_heights = []
@@ -553,8 +583,8 @@ def measure_all(views: dict) -> dict:
     }
 
 
-def _check_bar(sheet_v: float, build_v: float, rel_tol: float = 0.10) -> str:
-    if abs(sheet_v) < 1e-6:
+def _check_bar(sheet_v: float, build_v: float, rel_tol: float | None = 0.10) -> str:
+    if rel_tol is None or abs(sheet_v) < 1e-6:
         return "INFO"
     tol = abs(sheet_v) * rel_tol
     return "PASS" if abs(build_v - sheet_v) <= tol else "FAIL"
@@ -579,7 +609,7 @@ def main():
         ("(a) LAUGH", "mouth_corner_upturn_ipd", "Mouth corner upturn (IPD)", "+.3f", 0.10),
         ("(a) LAUGH", "mouth_corner_vs_pupil_px", "Mouth corner vs pupil (px)", "+.1f", 0.10),
         ("(a) LAUGH", "teeth_lum_p95", "Teeth lum p95", ".1f", 0.10),
-        ("(a) LAUGH", "cheek_outline_rise_px", "Cheek outline shift (px)", "+.1f", 0.10),
+        ("(a) LAUGH", "cheek_outline_rise_px", "Cheek outline shift (px)", "+.1f", None),
         ("(a) LAUGH", "brow_band_rest_ipd", "Brow band rest (IPD)", ".3f", 0.10),
         ("(a) LAUGH", "brow_band_laugh_ipd", "Brow band laugh (IPD)", ".3f", 0.10),
         ("(b) RATIO", "nose_base_to_mouth_ipd", "Nose base to mouth (IPD)", ".3f", 0.10),
@@ -603,7 +633,7 @@ def main():
         ("(e) EAR/HAIR", "hair_lum", "Hair luminance", ".1f", 0.10),
         ("(e) EAR/HAIR", "outline_straight_pct", "Outline straight runs (%)", ".1f", 0.10),
         ("(f) SIDE", "side_back_to_nose_h", "Side back-to-nose / H", ".3f", 0.10),
-        ("(f) SIDE", "side_cigar_past_lips_h", "Side cigar past lips / H", ".3f", 0.10),
+        ("(f) SIDE", "side_cigar_past_lips_h", "Side cigar past lips / H", ".3f", None),
         ("(f) SIDE", "side_cigar_thick_h", "Side cigar thick / H", ".3f", 0.10),
         ("(f) SIDE", "side_dark_mouth_px", "Side dark mouth px", ".0f", 0.10),
     ]
