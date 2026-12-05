@@ -128,3 +128,94 @@ on Dec 4, 2026:
   for Donnie: MEASURED) and `tests/shop.wiring.test.ts` (after eighteen uses two ticks apart no line of part G
   started in 600 ticks; the four lines that started were of C9, H1, A9, A7; the cause is being read). Neither test
   is changed in a pushed commit yet.
+
+## What a man's scene reads to answer a use with his body and face (B369, point 4; B381, point 3)
+
+In the commit `5c8bb3ab37926051700767ecdf2d5d216e82eaad`. MEASURED on it by `tests/shop.through-game.test.ts`
+(99 tests): each of the 98 events with a moment, played by its gag, is one `thing_done` in
+`world.game.happenings` on the tick after the shop's step took it up, is in the night's transcript, and is told
+to the talk exactly once; a line of its moment starts. Broken on purpose once (the shop's own telling left on
+beside the game's): 98 of 99 failed. The talk's and the shop's test files on it: 44 files, 564 tests, 0 failed.
+
+- The field: `world.game.happenings`, a happening `{ kind: "thing_done", name, man, tick, hand }`. `name` is the
+  event's name in `script/shop_events.json` (`use.lighter.flame.sal`, `hands.slap.vince`, `buy.flare`), `man` the
+  man it was done to, or null.
+- The tick: an event the shop raises on tick N (the tick of the press, or of the use read by the shop's step) is
+  in `world.game.happenings` on tick N + 1. The men's scenes step after the game (`SYSTEM_ORDER`: inputs, hands,
+  things, moves, game, men, room, shop, talk, sound, ui), so a man's scene reads it in its own step of tick N + 1,
+  16.7 ms after the use at 60 ticks a second. The talk hears it on the same tick through the night's hook.
+- The way: the shop's system `gives` (slot "game", listed before the game, so after the move reader and the made-up player) puts `{ do: "thing", name, man }` on
+  `world.hands.moves`; the game takes that list in its step and says `thing_done`. The shop calls no code of the
+  game and tells the talk nothing itself. Nothing new is in `world.shop`.
+- STATED by the code of `src/scenes/sal/puppet/respond.ts` (line 102, not run here for this): Sal's scene answers
+  a `thing_done` whose man is Sal or nobody with a look at the player. Whether Vince's and Donnie's scenes read
+  it is UNKNOWN to this builder.
+
+## MEASURED after the talk's change (B369), beside the estimate
+
+From the clean commit `f4a8ab126860b8490facfa8cf3b28b272de6686c` (0 changed files), by
+`pipeline/look/bench/shop_tools/late.ts`; the table of all 98 is `pipeline/look/bench/shop_pass36/late.md`.
+"To the answer" is from the use to the first line of the event's OWN moment.
+
+| | before (`25ece6b6`, MEASURED) | ESTIMATE | after (`f4a8ab12`, MEASURED) |
+|---|---|---|---|
+| median | 3.52 s | 2.0 s | 2.00 s |
+| longest | 18.4 s | 3.8 s | 17.02 s |
+| within 2 s | 29 of 98 | 70 | 62 |
+| within 5 s | 56 | 98 | 91 |
+| over 10 s | 13 | 0 | 4 |
+
+By the kind of event (MEASURED after): `hands.*` 32 events, median 0.70 s, longest 3.35 s, 28 within 2 s, 32 within
+5 s. `use.*` 40 events, median 2.00 s, longest 15.20 s, 29 within 2 s, 35 within 5 s. `buy.*` 20 events, median
+3.52 s, longest 17.02 s, 1 within 2 s, 19 within 5 s. `temper.*` 6 events, median 2.00 s, longest 7.27 s, 4 within
+2 s, 5 within 5 s. The 72 `use.*` and `hands.*` together: median 2.00 s, longest 15.20 s, 57 within 2 s, 67 within
+5 s, 3 over 10 s.
+
+Where the estimate was wrong: it took every one of the 98 to go ahead, and it took the answer to start when the
+line being said ends. The 26 events `buy.*` and `temper.*` do not go ahead (the ruling names `use.*` and
+`hands.*`), and two answers that both go ahead keep their order, so a man's own answer waits for the whole
+exchange of the use that was raised before it.
+
+What stays over 2 s: 36 of 98 (11 `use.*`, 4 `hands.*`, 19 `buy.*`, 2 `temper.*`), by cause. A row can have more
+than one cause; every line with its times is in `late.md`.
+
+- The line being said at the use had not ended (34 of the 36). Alone, it is the whole wait in 21: the 18 buys of a
+  thing and `buy.again` (G1.01 or G2.01, Sal's line on the card, ends 3.52 s and 3.75 s after the buy), and
+  `use.quarters.hit.donnie` (G3.11, the line on buying the roll, 2.58 s).
+- A line of level 1 started in front of the answer (14 of the 36): Sal's calls A1.01, A1.10, A1.11, 1.2 to 2.6 s
+  each. With the line being said it is the whole wait in 9: `use.tonic.grow.donnie` (5.30 s), `temper.sal.3`
+  (2.87 s), `hands.slap.sal`, `hands.slap.vince`, `hands.head.sal` (2.50 s each), `use.extinguisher.blast.sal`,
+  `.vince` and `use.clippers.hair.vince` (2.48 s each).
+- An older answer that also goes ahead was said first, whole (8 of the 36):
+  - `use.hairspray.fire.sal`, `.vince`, `.donnie` (15.20 s each): the same press raises `use.hairspray.fire`
+    first, and its three lines G4.05, G4.06, G4.07 are said from 0.98 s to 12.70 s after the use, with A1.01 and
+    A1.10 (level 1) between and after. The first word after the use is G4.05 at 0.98 s; the man's own line is
+    the one at 15.20 s.
+  - `use.bottle_rocket.spent` (8.02 s): G4.18 and G4.19, the two lines on the rocket's run, and A1.01.
+  - `temper.vince.3` (7.27 s): G3.15 (the camera's answer), A1.10, and H2.04 (the temper's step before it).
+  - `hands.hair.sal` (3.35 s) and `use.clippers.newhair.sal` (2.33 s): G5.14, the last line on the hair that grew.
+  - `use.boombox.stop` (2.07 s): G3.21, the last line on the tape starting, then the answer's own 0.3 s.
+- An older moment of level 2 that does not go ahead was said first (2 of the 36): `buy.short` (17.02 s; B12.04 to
+  B12.08, the keys, five lines, with A1.10 and A1.11), and `temper.vince.3` (H2.04, above).
+- No row over 2 s waits on the rest of an exchange on a buy: MEASURED, no line of a second entry of G2.m04,
+  G2.m06, G3.m16, G4.m01 or G5.m01 is on the floor in front of any answer in the table.
+
+Not ruled, and not changed by this builder: whether `buy.short` and the `temper.*` events go ahead, and whether a
+man's own answer may start before the rest of the general exchange of the same use.
+
+## A first line that lands "cuts in", outside the shop's moments (B369, point 5): MEASURED, nothing changed
+
+The same is seen outside the shop. One example, with the talk's bench (`createBench`, seed 3, a second night,
+silent line lengths), run on `f4a8ab12`:
+
+- 0.00 s: `pour.overfill` sets off C2.m02 (level 2, three lines). Sal's C2.03 is said from 0.00 s to 2.80 s.
+- 0.50 s: `drink.bottle` sets off C1.m03 (level 2); its first line, C1.07, lands "cuts in".
+- kit/11, section 4: it "starts as that line ends", which is 2.80 s.
+- MEASURED: C2.04 is said from 3.55 s to 4.75 s and C2.05 from 4.95 s to 7.28 s, and C1.07 starts at 7.28 s:
+  two whole lines and 4.48 s later than the end of the line that was being said.
+- Three more pairs gave the same order (the newer moment's first line after every line of the older one):
+  `lamp.out` then `drink.bottle` (C1.07 at 7.67 s; the line being said ended at 2.07 s), `pour.overfill` then
+  `move.out_of_turn` (B10.01 at 7.28 s; 2.80 s), `cards.floor` then `glass.over` on Donnie (C5.06 at 9.33 s;
+  the line being said ended at 2.22 s).
+- Of the 279 moments, 43 have a first line that lands "cuts in": 30 are the shop's, 13 are not (A4.m02; B5.m01,
+  B9.m01, B10.m01, B12.m03, B13.m01, C1.m03, C2.m02, C5.m02, C5.m04, C6.m05, C8.m01; E5.m02).
