@@ -103,3 +103,52 @@ The 5,177 are the camera's shadow on the felt, on the print in front of it, on i
 ### Tests restated by tier
 
 The nine tests that held "the rough tier's shapes are the film tier's, and every shape casts" are restated by tier, none removed: `shop.disposal` (pictures by name per tier), `shop.pbr-and-budget` (two: the bounds on every material, the count by tier; `castShadow` on rough equals the flag, triangles equal), `shop.props-integration` (rough draws at most film's and at most 3 a model; boxes by the corners), `shop.props3d.audit` (the same), `shop.tier-switch` (four: the pictures' names per tier, 9 and 10; the box by the corners; a tier's materials the same each time it comes round). New: `tests/shop.roughthing.test.ts`.
+
+### The other seventeen (MEASURED)
+
+The same code path as the camera (`mergeThingForRough`), nothing written for one thing alone. Rough tier, 1280x720, the take `shop.<thing>`, frame 560, each picture from a clean commit: before at `39c554f89d78648ec13e1d44cf01ede9d46c16b2`, after at `6b25ed20b158204a9ebda77b887b4ceb8149ce98` (the flag `true`: every bought thing still casts). "Shop's line" is the joiner's own count (`whole_game_join1/drawlines.mjs`), the card's 1 draw in it. "Before" in that column is the count of pass 41 at `98c28003` (the models were the same). Pixels are of 921,600; "step" is the largest difference in any colour channel, of 255.
+
+| Thing | Shapes before | Shapes after | Shop's line before | Shop's line after | Whole frame after | Seat: pixels that differ | 3x: pixels that differ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| darts (3 things) | 6 | 3 | 13 | 7 | 123 | 0 | 0 |
+| lighter | 5 | 1 | 11 | 3 | 118 | 1 (step 16, at 254, 677) | 0 |
+| glass | 4 | 2 | 10 | 6 | 121 | 0 | 0 |
+| whiskey_bottle | 4 | 1 | 9 | 3 | 119 | 2 (step 1) | 22 (step 1) |
+| peanuts | 4 | 1 | 9 | 3 | 119 | 1 (step 16, at 254, 677) | 1 (step 1) |
+| hairspray | 4 | 1 | 9 | 3 | 118 | 0 | 0 |
+| extinguisher | 4 | 1 | 9 | 3 | 119 | 2 (one step 1; one step 16 at 254, 677) | 19 (step 1) |
+| tonic | 4 | 1 | 9 | 3 | 118 | 4 (largest step 16, at 254, 677) | 11 (largest step 32; 3 over 4 steps) |
+| beer | 3 | 1 | 7 | 3 | 119 | 0 | 3 (step 1) |
+| flare | 3 | 1 | 7 | 3 | 118 | 0 | 0 |
+| firecrackers | 3 | 1 | 7 | 3 | 119 | 0 | 0 |
+| bottle_rocket | 3 | 1 | 7 | 3 | 119 | 0 | 0 |
+| clippers | 3 | 1 | 7 | 3 | 119 | 0 | 2 (step 1) |
+| boombox | 5 | 1 | 6 | 2 | 118 | 0 | 0 |
+| dice (2 things) | 2 | 2 | 5 | 5 | 120 | 0 | 0 |
+| quarters | 2 | 1 | 5 | 3 | 119 | 0 | 0 |
+| ball | 1 | 1 | 3 | 3 | 119 | 0 | 0 |
+
+- The triangles of every thing are the same before and after (the record of each picture lists the shapes).
+- The glass is 6 because its see-through wall stays a shape of its own, drawn twice in the main pass (both sides) and once in the lamp's pass: 3 + 2 for the glass, 1 for the card.
+- The boombox lands by the floor, out of the seat's view on this frame: its 1 draw is the lamp's pass. Its two pictures show no part of it.
+- The dice and the ball were one shape a thing already; nothing was joined.
+- The 3x pictures of the lighter, the flare and the bottle rocket were taken a second time at `e7d1ee2a787b5f21c645387bf11f1fe68bf3fbbb` (the same `src/` as `6b25ed20` but for this file) with the camera aimed at the place the before picture's record names (`--aim-at`). Aimed by the tool's own reading, the box around one joined shape is not to the last decimal the box around its parts' boxes, the aim moved about 0.1 mm and the whole picture moved with it (499,154, 751,869 and 867,808 pixels differ, none of it a change in what is drawn).
+- The one pixel at (254, 677) that differs by 16 in four seat pictures is not on a bought thing (they stand near 760, 430). UNKNOWN what it is: to be read from two pictures of one commit.
+
+### Four and nine things in the room (MEASURED)
+
+`pipeline/look/bench/shop_tools/manybought.mjs` at `e7d1ee2a787b5f21c645387bf11f1fe68bf3fbbb`, rough tier, 1280x720, the view `room.v1`: the take `shop.camera` with further buys pressed one after another, the frame taken when all are served and at rest. A thing's "alone" count is the frame with every other shape of the shop set aside (by layers, not by hiding).
+
+| | One (the camera) | Four (camera, lighter, glass, whiskey) | Nine (those and peanuts, hairspray, beer, ball, quarters) |
+| --- | --- | --- | --- |
+| Frame | 560 | 4,020 | 4,320 |
+| The whole frame | 118 draws | 123 draws, 206,180 triangles | 133 draws, 212,294 triangles |
+| The shop's line | 3 | 8 | 14 |
+| Of them in the lamp's pass | 1 | 5 | 10 |
+| Things on the felt, in the seat's view | 1 | 2 (camera, lighter) | 3 (camera, lighter, hairspray) |
+| Things by the floor | 0 | 2 (glass, whiskey) | 6 (glass, whiskey, peanuts, beer, ball, quarters) |
+
+- A thing on the felt costs 2 (1 and 1 in the lamp's pass); the glass 5 when it is seen. A thing by the floor is not in the seat's view and costs its lamp's-pass draws only: 1, the glass 2.
+- The shop's line passes 10 at the sixth buy of this order: 1 + 2 + 2 + 2 + 1 + 1 + 2 = 11 (reckoned from the rows of the nine-things frame, not drawn at six).
+- Nine in view at once and all casting would be 1 + 8 x 2 + 5 = 22 (reckoned). The frame did not come to it because the felt had a clear place for three of the nine.
+- The table lands a bought thing on the felt only where its footprint finds a clear place (`src/scenes/table/landing.ts`, `firstClear`), else by the floor at ONE place, `LANDING.floorAt` (0.352, 0.86). MEASURED in the nine-things frame: six things stand at (0.352, 0, 0.86), inside one another. That file is the table's; nothing was changed.
