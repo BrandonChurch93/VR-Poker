@@ -91,6 +91,8 @@ export interface ServeGate {
   readonly gameMoneySpent?: readonly { readonly to: string; readonly stacks: number; readonly what: string }[];
   /** True if `game` emitted `move_refused` with `tried === "spend"` on this tick. */
   readonly gameSpendRefused?: boolean;
+  /** True while Sal takes a thing off the table by hand (src/shop/takeoff.ts; B930, 2): no serve begins. */
+  readonly takeOffRuns?: boolean;
 }
 
 export interface ServeStepOutput {
@@ -113,7 +115,7 @@ export interface ServeStepOutput {
 
 /** Asked before Sal's reach for an order begins: what goes first, or that the order waits (src/shop/cap.ts; B851, 1). */
 /** `headHoldsNothing` true: asked for a paid order past the guard's limit; the head's view holds no order back. */
-export type ServeCap = (itemId: ShopItemId, headHoldsNothing?: boolean) => { readonly go: readonly string[]; readonly waits: boolean };
+export type ServeCap = (itemId: ShopItemId, headHoldsNothing?: boolean) => { readonly go: readonly string[]; readonly waits: boolean; readonly floor?: boolean };
 
 export const REACH_UNDER_SECONDS = config.shop.reachUnderSeconds;
 export const SLIDE_ACROSS_SECONDS = config.shop.slideAcrossSeconds;
@@ -442,7 +444,8 @@ export const stepServeQueue = (
   // Start the next queued serve only at a level-1 talk gap, never while dealing, and never after night over;
   // but an order paid for and then held by the cap (settleTakingPayment) is still owed, night over or not.
   const owed = buying.queue.some((o) => o.phase === "waiting" && o.paid);
-  if (!active && !gate.level1TalkActive && !gate.salDealing && (!gate.nightOver || owed)) {
+  // Nor while his hand takes a thing off the table (B930, 2): one thing at a time.
+  if (!active && !gate.takeOffRuns && !gate.level1TalkActive && !gate.salDealing && (!gate.nightOver || owed)) {
     while (true) {
       const nextIdx = buying.queue.findIndex((o) => o.phase === "queued" || o.phase === "waiting");
       if (nextIdx < 0) break;
