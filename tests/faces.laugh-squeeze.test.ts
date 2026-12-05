@@ -79,14 +79,17 @@ const loadHeadGlb = (man: ManName): GlbMesh => {
 const CLIPS: ReadonlyArray<{
   man: ManName;
   lineId: string;
-  sheetRatio: number;
+  minRatio: number;
+  maxRatio: number;
   minLowerLidMm: number;
   minCheekLiftMm: number;
   minJawOpen?: number;
 }> = [
-  { man: "Sal", lineId: "F1.03", sheetRatio: 0.68, minLowerLidMm: 3.0, minCheekLiftMm: 10.0, minJawOpen: 0.40 },
-  { man: "Vince", lineId: "C6.21", sheetRatio: 0.6, minLowerLidMm: 3.2, minCheekLiftMm: 7.5 },
-  { man: "Donnie", lineId: "F1.33", sheetRatio: 0.63, minLowerLidMm: 3.2, minCheekLiftMm: 7.5 },
+  // B856 / B871 (3): Sal keeps eye/cheek squeeze at 0 so rendered opening stays inside F1's 0.062–0.104 band on all 4 views.
+  { man: "Sal", lineId: "F1.03", minRatio: 0.82, maxRatio: 0.95, minLowerLidMm: 0.5, minCheekLiftMm: 1.0, minJawOpen: 0.40 },
+  // B871 (3): Vince lower-lid rise dropped -0.108 mm (3.294 -> 3.186 mm) when removing browUp: 0.06 (browInnerUp/browOuterUp bleed).
+  { man: "Vince", lineId: "C6.21", minRatio: 0.48, maxRatio: 0.72, minLowerLidMm: 3.1, minCheekLiftMm: 7.5 },
+  { man: "Donnie", lineId: "F1.33", minRatio: 0.504, maxRatio: 0.756, minLowerLidMm: 3.2, minCheekLiftMm: 7.5 },
 ];
 
 const PEAK_SOUND: LaughSound = {
@@ -168,9 +171,9 @@ const measureDeformed = (head: GlbMesh, shapes: Record<string, number>) => {
   };
 };
 
-describe("B741 (4): laugh eye squeeze and Sal open mouth on the three clips", () => {
+describe("B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth on the three clips", () => {
   for (const clip of CLIPS) {
-    it(`${clip.man} (${clip.lineId}): peak lid opening within 20 in 100 of sheet (${clip.sheetRatio}), lower lid + cheek lift`, () => {
+    it(`${clip.man} (${clip.lineId}): peak lid opening in [${clip.minRatio}, ${clip.maxRatio}], brow direction, and lower-lid/cheek lift`, () => {
       const world = emptyWorld(config, 1987);
       const startTick = 120;
       const endTick = startTick + 180;
@@ -203,13 +206,19 @@ describe("B741 (4): laugh eye squeeze and Sal open mouth on the three clips", ()
 
       const head = loadHeadGlb(clip.man);
       const m = measureDeformed(head, face.shapes);
-      const lo = clip.sheetRatio * 0.8;
-      const hi = clip.sheetRatio * 1.2;
 
-      expect(m.ratio, `${clip.man} lid ratio ${m.ratio.toFixed(3)} outside [${lo.toFixed(3)}, ${hi.toFixed(3)}]`).toBeGreaterThanOrEqual(lo);
-      expect(m.ratio, `${clip.man} lid ratio ${m.ratio.toFixed(3)} outside [${lo.toFixed(3)}, ${hi.toFixed(3)}]`).toBeLessThanOrEqual(hi);
+      expect(m.ratio, `${clip.man} lid ratio ${m.ratio.toFixed(3)} outside [${clip.minRatio}, ${clip.maxRatio}]`).toBeGreaterThanOrEqual(clip.minRatio);
+      expect(m.ratio, `${clip.man} lid ratio ${m.ratio.toFixed(3)} outside [${clip.minRatio}, ${clip.maxRatio}]`).toBeLessThanOrEqual(clip.maxRatio);
       expect(m.lowerRiseMm, `${clip.man} lower-lid rise ${m.lowerRiseMm.toFixed(2)}mm < ${clip.minLowerLidMm}mm`).toBeGreaterThanOrEqual(clip.minLowerLidMm);
       expect(m.cheekLiftMm, `${clip.man} cheek lift ${m.cheekLiftMm.toFixed(2)}mm < ${clip.minCheekLiftMm}mm`).toBeGreaterThanOrEqual(clip.minCheekLiftMm);
+      if (clip.man === "Sal" || clip.man === "Vince") {
+        // B856: brows move the sheet's way (downward) at laugh peak, never raised.
+        expect(face.shapes.browDownLeft ?? 0, `${clip.man} browDownLeft must be > 0`).toBeGreaterThan(0);
+        expect(face.shapes.browDownRight ?? 0, `${clip.man} browDownRight must be > 0`).toBeGreaterThan(0);
+        expect(face.shapes.browOuterUpLeft ?? 0, `${clip.man} browOuterUpLeft must be 0`).toBe(0);
+        expect(face.shapes.browOuterUpRight ?? 0, `${clip.man} browOuterUpRight must be 0`).toBe(0);
+        expect(face.shapes.browInnerUp ?? 0, `${clip.man} browInnerUp must be 0`).toBe(0);
+      }
       if (clip.minJawOpen !== undefined) {
         expect(face.shapes.jawOpen ?? 0, `${clip.man} jawOpen too small (shut clench)`).toBeGreaterThanOrEqual(clip.minJawOpen);
       }

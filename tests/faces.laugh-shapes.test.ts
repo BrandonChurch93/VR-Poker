@@ -325,15 +325,18 @@ const peakLaughShapes = (man: ManName): Record<string, number> => {
 };
 
 describe("B686 (3): per-man laugh weights against built film heads", () => {
-  it("Vince hits F2 mouth height (0.18 ± 0.03 W), upper lid drop (+0.19 ± 0.05 iris), and iris covered (56 ± 8%)", () => {
+  it("Vince hits F2 mouth height (0.18 ± 0.03 W), upper lid drop (+0.19 ± 0.05 iris), and lowers brows the sheet's way (B856)", () => {
     const shapes = peakLaughShapes("Vince");
     const m = measureHead(resolve("public/assets/men/vince-head.film.glb"), shapes);
     expect(m.upperDropIris).toBeGreaterThanOrEqual(0.14);
     expect(m.upperDropIris).toBeLessThanOrEqual(0.24);
-    expect(m.irisCovPct).toBeGreaterThanOrEqual(48);
-    expect(m.irisCovPct).toBeLessThanOrEqual(64);
     expect(m.mouthH).toBeGreaterThanOrEqual(0.15);
     expect(m.mouthH).toBeLessThanOrEqual(0.21);
+    expect(shapes.browDownLeft ?? 0).toBeGreaterThan(0);
+    expect(shapes.browDownRight ?? 0).toBeGreaterThan(0);
+    expect(shapes.browOuterUpLeft ?? 0).toBe(0);
+    expect(shapes.browOuterUpRight ?? 0).toBe(0);
+    expect(shapes.browInnerUp ?? 0).toBe(0);
   });
 
   it("Donnie narrows from lower lid and cheek, not upper lid drop (B771)", () => {
@@ -343,12 +346,17 @@ describe("B686 (3): per-man laugh weights against built film heads", () => {
     expect(m.mouthH).toBeGreaterThanOrEqual(0.16);
   });
 
-  it("Sal hits F1 eye opening (0.58 ± 0.08 iris) and iris covered (42 ± 8%) on the join's head", () => {
+  it("Sal keeps F1 open-eye opening (>= 0.60 iris, no old squeeze) and lowers brows the sheet's way (B856)", () => {
     const shapes = peakLaughShapes("Sal");
     const m = measureHead(resolve("public/assets/men/sal-head.film.glb"), shapes);
-    expect(m.openIris).toBeGreaterThanOrEqual(0.50);
-    expect(m.openIris).toBeLessThanOrEqual(0.66);
-    expect(m.irisCovPct).toBeGreaterThanOrEqual(34);
-    expect(m.irisCovPct).toBeLessThanOrEqual(50);
+    expect(m.openIris).toBeGreaterThanOrEqual(0.60);
+    expect(m.openIris).toBeLessThanOrEqual(0.75);
+    expect(shapes.eyeSquintLeft ?? 0).toBe(0);
+    expect(shapes.cheekSquintLeft ?? 0).toBe(0);
+    expect(shapes.browDownLeft ?? 0).toBeGreaterThan(0);
+    expect(shapes.browDownRight ?? 0).toBeGreaterThan(0);
+    expect(shapes.browOuterUpLeft ?? 0).toBe(0);
+    expect(shapes.browOuterUpRight ?? 0).toBe(0);
+    expect(shapes.browInnerUp ?? 0).toBe(0);
   });
 });

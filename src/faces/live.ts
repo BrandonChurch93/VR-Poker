@@ -766,6 +766,11 @@ const SCOWL_MIX_BY_MAN: Record<ManName, Mix> = {
   },
 };
 
+const mixScale = (mix: Mix, key: string, ref: number): number => {
+  const v = mix[key];
+  return typeof v === "number" && ref > 0 ? v / ref : 1;
+};
+
 /** What the tell, the temper, the listening and the scene's body numbers add to the face. */
 export const addsAt = (
   world: Readonly<FaceWorld>,
@@ -782,7 +787,8 @@ export const addsAt = (
   const m = world.men[man];
   if (m) {
     const steps = Math.max(1, c.shop.tempers.steps);
-    add(adds, SCOWL_MIX_BY_MAN[man] ?? L.temperMix, clamp((m.temper ?? 0) / steps, 0, 1));
+    const scowlScale = mixScale(L.temperMix, "browDownLeft", 0.6);
+    add(adds, SCOWL_MIX_BY_MAN[man] ?? L.temperMix, clamp((m.temper ?? 0) / steps, 0, 1) * scowlScale);
     for (const tell of m.tells ?? []) add(adds, L.tellMixes[tell] ?? {}, 1);
   }
   const listen = listenAt(world, man, tick, c);
@@ -873,14 +879,14 @@ export const addsAt = (
         // B582 (2): without a spoken sound row, show pleased smile with mouth shut and a small head shake.
         const env = laughEnvelope(tick, body.laugh.since, body.laugh.until, easeTicks);
         if (env > 0) {
-          add(adds, SMILE_MIX_BY_MAN[man] ?? L.smileMix, 0.75 * env);
+          add(adds, SMILE_MIX_BY_MAN[man] ?? L.smileMix, 0.75 * env * mixScale(L.smileMix, "mouthSmileLeft", 0.7));
           const span = Math.max(1, body.laugh.until - body.laugh.since);
           const phase = ((tick - body.laugh.since) / span) * Math.PI * 4;
           headYaw += Math.sin(phase) * 2.5 * RAD * env;
         }
       }
     } else if (!laughSoundActive) {
-      add(adds, SMILE_MIX_BY_MAN[man] ?? L.smileMix, clamp(body.smile ?? 0, 0, 1));
+      add(adds, SMILE_MIX_BY_MAN[man] ?? L.smileMix, clamp(body.smile ?? 0, 0, 1) * mixScale(L.smileMix, "mouthSmileLeft", 0.7));
     }
     const brow = clamp(body.brow ?? 0, -1, 1);
     add(adds, brow >= 0 ? L.browUpMix : L.browDownMix, Math.abs(brow));
