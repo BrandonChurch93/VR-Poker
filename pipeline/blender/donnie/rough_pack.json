@@ -1,6 +1,6 @@
 {
   "man": "Donnie",
-  "note": "The plan pipeline/blender/rough_pack.mjs packs Donnie's rough body by (the lead's rulings B373, B412 and B419, Dec 4, 2026). Mesh 1 is the cream sleeves and pockets of his bomber, every triangle of the build's, in the world's satin; it casts none. Mesh 2 is every other part the build wrote, with the part's colour painted on its corners and one material; it casts by a shadow set thinned from the hands and neck (donnie_skin), the sleeves and the jacket's body, so the arms, the hands and the trunk throw their shadow in one draw. The numbers under \"parts\" are triangles asked: a number at or above the part's own count leaves the part as the build wrote it. \"paint\" gives a part another linear colour than its file material's. The chain and the zipper are metal in the file and the painted material is not: their paint is darkened until the chain's mean in the seat's picture at three times stands within 4 of 255 of the unpacked file's (144, 96, 38); the zipper took the same kind of step and was looked at, not measured. A part may give { triangles, lockBorder, permissive, greatestError } where the tool's own rule stops it short: the zipper, the jeans' stitching and the shoes are thinned with their borders free and their folds joined. The painted material carries the sheen every cloth of his file has (KHR_materials_sheen).",
+  "note": "The plan pipeline/blender/rough_pack.mjs packs Donnie's rough body by (the lead's rulings B373, B412 and B419, Dec 4, 2026). Mesh 1 is the cream sleeves and pockets of his bomber, every triangle of the build's, in the world's satin; it casts none. Mesh 2 is every other part the build wrote, with the part's colour painted on its corners and one material; it casts by a shadow set thinned from the hands and neck (donnie_skin), the sleeves and the jacket's body, so the arms, the hands and the trunk throw their shadow in one draw. The numbers under \"parts\" are triangles asked: a number at or above the part's own count leaves the part as the build wrote it. \"paint\" gives a part another linear colour than its file material's. The chain and the zipper are metal in the file and the painted material is not: their paint is darkened until the chain's mean in the seat's picture at three times stands within 4 of 255 of the unpacked file's (144, 96, 38); the zipper took the same kind of step and was looked at, not measured. The jeans are the world's denim in the file (a weave with pale threads); their paint is set until their mean in the seat's picture stands by the unpacked file's (145, 138, 145). A part may give { triangles, lockBorder, permissive, greatestError } where the tool's own rule stops it short: the zipper, the jeans' stitching and the shoes are thinned with their borders free and their folds joined. The painted material carries the sheen every cloth of his file has (KHR_materials_sheen).",
   "limit": {
     "trianglesBothPasses": 10000
   },
@@ -63,9 +63,9 @@
       },
       "paint": {
         "donnie_jeans": [
-          0.0576,
-          0.1194,
-          0.2539
+          0.118,
+          0.164,
+          0.272
         ],
         "donnie_skin": [
           0.64,
