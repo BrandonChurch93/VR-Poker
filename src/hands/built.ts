@@ -6,7 +6,7 @@
 // Where a file is missing or does not load, nothing changes and the stand-ins draw exactly as before.
 // In a browser only (as src/scenes/table/draw.ts does it): a test with no browser keeps the stand-ins.
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { HAND_SIDES, type FiveFingers, type HandSide, type Stage, type World } from "../core/world";
+import { HAND_SIDES, type FiveFingers, type HandSide, type Pose, type Stage, type World } from "../core/world";
 import { captureClayHandRest, disposeClayHandRig, poseClayHand, type ClayHandRig } from "./clay-pose";
 import { clamp01 } from "./math";
 
@@ -19,6 +19,19 @@ export interface BuiltHands {
 const STAND_IN_GROUPS: readonly string[] = HAND_SIDES.map((side) => `hands.${side}-hand`);
 
 export const builtHandFile = (base: string, side: HandSide, tier: Stage["tier"]): string => `${base}models/hands/${side}-hand.${tier === "film" ? "film" : "rough"}.glb`;
+
+/**
+ * What the unit's poser is given for one built hand, read from the world: the wrist, the pinch, the five curls, and
+ * `around`, the thumb's way round a thing held across the palm (state.ts; not 0 only while a whole-hand grip holds its
+ * thing). `around` is passed on as the hands' own drawing of the bones does (draw.ts), so the clay thumb closes where
+ * the grip was worked out (the lead, 4:22 PM MT, Dec 4, 2026). No browser needed: tests/join.hands.test.ts reads it.
+ */
+export const builtHandPose = (world: Readonly<World>, side: HandSide): { wrist: Pose; pinch: number; curl: FiveFingers; around: number } => {
+  const hand = world.hands[side];
+  const curl: FiveFingers = [clamp01(hand?.curl?.[0] ?? 0), clamp01(hand?.curl?.[1] ?? 0), clamp01(hand?.curl?.[2] ?? 0), clamp01(hand?.curl?.[3] ?? 0), clamp01(hand?.curl?.[4] ?? 0)];
+  const around = world.hands.more?.[side]?.around;
+  return { wrist: hand?.wrist, pinch: clamp01(hand?.pinch ?? 0), curl, around: typeof around === "number" && Number.isFinite(around) ? clamp01(around) : 0 };
+};
 
 /** Loads both built hands under the stage's root, or gives null (no browser, or a file that did not load). */
 export const loadBuiltHands = async (stage: Stage): Promise<BuiltHands | null> => {
@@ -42,9 +55,8 @@ export const loadBuiltHands = async (stage: Stage): Promise<BuiltHands | null> =
     draw(world) {
       if (disposed) return;
       for (const side of HAND_SIDES) {
-        const hand = world.hands[side];
-        const curl: FiveFingers = [clamp01(hand?.curl?.[0] ?? 0), clamp01(hand?.curl?.[1] ?? 0), clamp01(hand?.curl?.[2] ?? 0), clamp01(hand?.curl?.[3] ?? 0), clamp01(hand?.curl?.[4] ?? 0)];
-        poseClayHand(rigs[side], side, hand?.wrist, clamp01(hand?.pinch ?? 0), curl);
+        const g = builtHandPose(world, side);
+        poseClayHand(rigs[side], side, g.wrist, g.pinch, g.curl, g.around);
       }
     },
     dispose() {
