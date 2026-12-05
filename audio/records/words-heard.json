@@ -41294,6 +41294,106 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 7:19 AM MT",
    "file": "out/work/sound/rest-cuts/C4.05.take1/C4.05.wav"
+  },
+  "fb22ff0e9a405d9b6a239eaf91063b239990d390d8a76ed0601083c40355e31a:small.en": {
+   "text": "You got somewhere to be, new guy?",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.771
+    },
+    {
+     "w": "got",
+     "start": 0.26,
+     "end": 0.42,
+     "p": 0.988
+    },
+    {
+     "w": "somewhere",
+     "start": 0.42,
+     "end": 0.8,
+     "p": 0.971
+    },
+    {
+     "w": "to",
+     "start": 0.8,
+     "end": 1.02,
+     "p": 0.989
+    },
+    {
+     "w": "be,",
+     "start": 1.02,
+     "end": 1.3,
+     "p": 0.935
+    },
+    {
+     "w": "new",
+     "start": 1.42,
+     "end": 1.5,
+     "p": 0.968
+    },
+    {
+     "w": "guy?",
+     "start": 1.5,
+     "end": 1.8,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:19 AM MT",
+   "file": "audio/voice/source/B11.05.take1.wav"
+  },
+  "c366b64f6c12c39946c22ec9fb40c0b0bc87012d32768d0aecba33b382be476f:small.en": {
+   "text": "You got somewhere to be, new guy?",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.823
+    },
+    {
+     "w": "got",
+     "start": 0.18,
+     "end": 0.36,
+     "p": 0.988
+    },
+    {
+     "w": "somewhere",
+     "start": 0.36,
+     "end": 0.72,
+     "p": 0.951
+    },
+    {
+     "w": "to",
+     "start": 0.72,
+     "end": 0.96,
+     "p": 0.982
+    },
+    {
+     "w": "be,",
+     "start": 0.96,
+     "end": 1.22,
+     "p": 0.942
+    },
+    {
+     "w": "new",
+     "start": 1.36,
+     "end": 1.42,
+     "p": 0.966
+    },
+    {
+     "w": "guy?",
+     "start": 1.42,
+     "end": 1.7,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:20 AM MT",
+   "file": "out/work/sound/rest-cuts/B11.05.take1/B11.05.wav"
   }
  },
  "rows": {
@@ -56751,6 +56851,56 @@
    "by": "the first hearing",
    "tail": true,
    "when": "Dec 5, 2026, 7:19 AM MT"
+  },
+  "B11.05": {
+   "id": "B11.05",
+   "piece": "rest9",
+   "take": "B11.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "You got somewhere to be, new guy?",
+   "cut": {
+    "file": "audio/voice/source/B11.05.take1.wav",
+    "start": 0.08,
+    "end": 2.12
+   },
+   "sha256": "c366b64f6c12c399",
+   "first": {
+    "model": "small.en",
+    "heard": "You got somewhere to be, new guy?",
+    "pass": true,
+    "want": [
+     "you",
+     "got",
+     "somewhere",
+     "to",
+     "be",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "you",
+     "got",
+     "somewhere",
+     "to",
+     "be",
+     "new",
+     "guy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:20 AM MT"
   }
  }
 }
