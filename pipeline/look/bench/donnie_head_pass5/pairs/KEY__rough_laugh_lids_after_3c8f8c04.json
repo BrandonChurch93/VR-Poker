@@ -1,0 +1,339 @@
+{
+ "layout": "left half: the sheet's tile (Target). right half: the render. Each half 600 x 680 pixels, 12 grey pixels between.",
+ "pictures": [
+  {
+   "file": "rest_front__rough_laugh_lids_after_3c8f8c04.png",
+   "target": "F3.png, tile F3_rest (pixels [345, 152, 850, 724] of the sheet)",
+   "view": "preset_neutral",
+   "preset": "neutral",
+   "commit": "3c8f8c048a932134a571e9ccfc179576f41bb622",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.04,
+    "nearestOtherTileDiffers": 16.13,
+    "same": true
+   }
+  },
+  {
+   "file": "rest_side__rough_laugh_lids_after_3c8f8c04.png",
+   "target": "P3.png, tile P3_profile (pixels [1018, 50, 1451, 541] of the sheet)",
+   "view": "side",
+   "preset": null,
+   "commit": "3c8f8c048a932134a571e9ccfc179576f41bb622",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.22,
+    "nearestOtherTileDiffers": 41.93,
+    "same": true
+   }
+  },
+  {
+   "file": "laugh__rough_laugh_lids_after_3c8f8c04.png",
+   "target": "F3.png, tile F3_laugh (pixels [1547, 147, 2049, 716] of the sheet)",
+   "view": "preset_open_laugh",
+   "preset": "open laugh",
+   "commit": "3c8f8c048a932134a571e9ccfc179576f41bb622",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.05,
+    "nearestOtherTileDiffers": 16.06,
+    "same": true
+   }
+  }
+ ],
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "whatTheProofLightDoes": "One wide round lamp at the viewer's left and an even sky light the clay; their numbers are those of the light commit aba87f47. A mirror-like surface (the wet eye's coat) does not see that lamp, the sky, the ground or the head itself: what it mirrors is one small round lamp (0.6 m across at 2.6 m, 7 W, 15 degrees to the viewer's left and 24 up), which gives the eye its gleam and adds no light to the clay's colour. Nothing is added to the head's file; the eye's material is the file's own (roughness 0.05, coat 1.0, coat roughness 0.075).",
+ "measuredOnThisCommit": {
+  "commit": "3c8f8c048a932134a571e9ccfc179576f41bb622",
+  "files": {
+   "film": {
+    "file": "public/assets/men/donnie-head.film.glb",
+    "sha256": "03fe75b36b10388cc34362d8e9c036f48b17e64aec0516ec2e1623a6d4724616"
+   },
+   "rough": {
+    "file": "public/assets/men/donnie-head.rough.glb",
+    "sha256": "8c494fb0eb6be4e3aa9580b6a8df92a53a2a07294c912dbfe40d1a1859feeaf6"
+   }
+  },
+  "order": "his right / his left; each number read from a run of the named tool on this commit's files",
+  "seam_map_openLaugh_linesFacingAwayFirst": {
+   "film": {
+    "38877c07": [
+     86,
+     48
+    ],
+    "44c41dca": [
+     88,
+     84
+    ],
+    "3c8f8c04": [
+     114,
+     96
+    ]
+   },
+   "rough": {
+    "38877c07": [
+     224,
+     354
+    ],
+    "44c41dca": [
+     4,
+     0
+    ],
+    "3c8f8c04": [
+     3,
+     0
+    ]
+   }
+  },
+  "seam_map_rest_linesFacingAwayFirst": {
+   "film": [
+    7,
+    6
+   ]
+  },
+  "seam_map_blink": {
+   "film": [
+    24,
+    24
+   ],
+   "note": "the same as before these two commits"
+  },
+  "eye_map_openLaugh_whiteLines": {
+   "order": "eyeball_L / eyeball_R",
+   "film": {
+    "38877c07": [
+     800,
+     770
+    ],
+    "44c41dca": [
+     1372,
+     1407
+    ],
+    "3c8f8c04": [
+     1021,
+     1008
+    ]
+   },
+   "rough": {
+    "38877c07": [
+     724,
+     670
+    ],
+    "44c41dca": [
+     1408,
+     1424
+    ],
+    "3c8f8c04": [
+     1054,
+     1025
+    ]
+   }
+  },
+  "eye_map_openLaugh_irisLines": {
+   "film": {
+    "38877c07": [
+     1996,
+     1978
+    ],
+    "44c41dca": [
+     1963,
+     1959
+    ],
+    "3c8f8c04": [
+     1759,
+     1742
+    ]
+   },
+   "filmAtRest": [
+    2563,
+    2561
+   ]
+  },
+  "lowerLidRimOffTheBallInTheLaughMm": {
+   "atRest": 0.4,
+   "film": {
+    "38877c07": 1.07,
+    "3c8f8c04": 0.8
+   },
+   "rough": {
+    "38877c07": 0.87,
+    "3c8f8c04": 0.72
+   }
+  },
+  "lid_lines_onTheFrontPair_px_at_2pxPerMm": {
+   "note": "rows read at the iris's middle column of each half; the render's head does not move between rest and laugh so its rows are compared as they are; the sheet's head does, so the sheet is read against its iris's row. lid_lines.py's own laughOverRest for the render is wrong in this run: it found the iris's widest row 5 and 2 px higher in the laugh (244, 248 against 249, 250) because the upper lid now covers the iris's top, and it took its lids from that row.",
+   "order": "picture left / picture right",
+   "upperLidDropPx": {
+    "sheet": [
+     -0.2,
+     0.7
+    ],
+    "render": [
+     4.1,
+     4.1
+    ],
+    "render5a317aaf": [
+     0.4,
+     0.6
+    ]
+   },
+   "lowerLidRisePx": {
+    "sheet": [
+     7.7,
+     9.2
+    ],
+    "render": [
+     7.0,
+     6.9
+    ],
+    "render5a317aaf": [
+     7.4,
+     7.2
+    ]
+   },
+   "openingAtIrisPx": {
+    "sheetRest": [
+     30.2,
+     30.3
+    ],
+    "sheetLaugh": [
+     22.7,
+     20.4
+    ],
+    "renderRest": [
+     30.6,
+     30.6
+    ],
+    "renderLaugh": [
+     19.4,
+     20.0
+    ],
+    "render5a317aafLaugh": [
+     22.8,
+     22.8
+    ]
+   },
+   "eyeWidthLaughPx": {
+    "sheet": [
+     79,
+     89
+    ],
+    "render": [
+     89,
+     89
+    ],
+    "render5a317aaf": [
+     65,
+     65
+    ],
+    "note": "89 is the tool's limit"
+   },
+   "irisToIrisPx": {
+    "sheet": 178,
+    "render": 184
+   }
+  },
+  "metrics": {
+   "film": "metrics__laugh_lids_film_3c8f8c04.json",
+   "rough": "metrics__laugh_lids_rough_3c8f8c04.json"
+  },
+  "tests": "16 head tests pass on this commit"
+ },
+ "otherPictures": [
+  "blind_rest_front__3c8f8c04.png",
+  "blind_rest_side__3c8f8c04.png",
+  "blind_laugh__3c8f8c04.png",
+  "blind_eyes_at_3x__3c8f8c04.png",
+  "blind_laughing_eyes_at_3x__3c8f8c04.png",
+  "eyes_laugh_at_3x__sheet_film_38877c07_film_3c8f8c04_rough_38877c07_rough_3c8f8c04.png",
+  "laugh__5a317aaf_then_3c8f8c04.png",
+  "lid_lines__laugh_lids_after_3c8f8c04.png"
+ ]
+}
