@@ -16530,6 +16530,203 @@
     ]
    }
   },
+  "D1.19": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D1.19",
+     "seconds": 3,
+     "loop": null,
+     "lufs": -21.7,
+     "peakDb": -5.6,
+     "index": 0,
+     "id": "D1.19",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.19.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.89
+    },
+    "firstWordAfterSound": 0.111,
+    "words": [
+     {
+      "w": "Whatever",
+      "start": 0.141,
+      "end": 0.463
+     },
+     {
+      "w": "happened",
+      "start": 0.523,
+      "end": 0.805
+     },
+     {
+      "w": "to",
+      "start": 0.846,
+      "end": 0.906
+     },
+     {
+      "w": "Lou?",
+      "start": 0.987,
+      "end": 1.188
+     },
+     {
+      "w": "He",
+      "start": 1.711,
+      "end": 1.772
+     },
+     {
+      "w": "used",
+      "start": 1.852,
+      "end": 1.973
+     },
+     {
+      "w": "to",
+      "start": 2.013,
+      "end": 2.074
+     },
+     {
+      "w": "sit",
+      "start": 2.134,
+      "end": 2.275
+     },
+     {
+      "w": "right",
+      "start": 2.336,
+      "end": 2.517
+     },
+     {
+      "w": "there.",
+      "start": 2.557,
+      "end": 2.879
+     }
+    ]
+   }
+  },
+  "D1.20": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D1.20",
+     "seconds": 1.5,
+     "loop": null,
+     "lufs": -17.8,
+     "peakDb": -3.1,
+     "index": 0,
+     "id": "D1.20",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.20.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.38
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+     {
+      "w": "Lou",
+      "start": 0.101,
+      "end": 0.264
+     },
+     {
+      "w": "moved",
+      "start": 0.365,
+      "end": 0.588
+     },
+     {
+      "w": "to",
+      "start": 0.628,
+      "end": 0.689
+     },
+     {
+      "w": "Florida.",
+      "start": 0.77,
+      "end": 1.338
+     }
+    ]
+   }
+  },
+  "D1.21": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D1.21",
+     "seconds": 1.02,
+     "loop": null,
+     "lufs": -22,
+     "peakDb": -7.4,
+     "index": 0,
+     "id": "D1.21",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.21.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 0.96
+    },
+    "firstWordAfterSound": 0.184,
+    "words": [
+     {
+      "w": "Suddenly.",
+      "start": 0.204,
+      "end": 0.816
+     }
+    ]
+   }
+  },
+  "D1.22": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D1.22",
+     "seconds": 1.34,
+     "loop": null,
+     "lufs": -20.2,
+     "peakDb": -1.9,
+     "index": 0,
+     "id": "D1.22",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.22.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.22
+    },
+    "firstWordAfterSound": 0.12,
+    "words": [
+     {
+      "w": "Very",
+      "start": 0.15,
+      "end": 0.47
+     },
+     {
+      "w": "suddenly.",
+      "start": 0.63,
+      "end": 1.19
+     }
+    ]
+   }
+  },
   "D1.42": {
    "kind": "line",
    "pieces": [
@@ -28938,6 +29135,33 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"who?\" (score 0.001, at 1.257 to 1.318 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+   ]
+  },
+  {
+   "row": "D1.19",
+   "id": "D1.19",
+   "piece": "rest.D1.m06",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Whatever\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.21",
+   "id": "D1.21",
+   "piece": "rest.D1.m06",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Suddenly.\" starts at 0.204 s, the file sounds from 0.02 s, 0.184 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.22",
+   "id": "D1.22",
+   "piece": "rest.D1.m06",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Very\" starts at 0.15 s, the file sounds from 0.03 s, 0.12 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -74522,6 +74746,394 @@
       "timing": "public/audio/mp3/voice/D1.18.json"
      }
     }
+   },
+   {
+    "id": "D1.19",
+    "piece": "rest.D1.m06",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D1.19.wav",
+    "gainDb": 0,
+    "seconds": 3,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.89
+     },
+     "firstWordAfterSound": 0.111,
+     "movedBy": {
+      "start": {
+       "w": "sit",
+       "by": 0.046,
+       "timing": 2.18,
+       "tool": 2.134
+      },
+      "end": {
+       "w": "there.",
+       "by": 0.261,
+       "timing": 3.14,
+       "tool": 2.879
+      }
+     },
+     "words": [
+      {
+       "w": "Whatever",
+       "start": 0.141,
+       "end": 0.463
+      },
+      {
+       "w": "happened",
+       "start": 0.523,
+       "end": 0.805
+      },
+      {
+       "w": "to",
+       "start": 0.846,
+       "end": 0.906
+      },
+      {
+       "w": "Lou?",
+       "start": 0.987,
+       "end": 1.188
+      },
+      {
+       "w": "He",
+       "start": 1.711,
+       "end": 1.772
+      },
+      {
+       "w": "used",
+       "start": 1.852,
+       "end": 1.973
+      },
+      {
+       "w": "to",
+       "start": 2.013,
+       "end": 2.074
+      },
+      {
+       "w": "sit",
+       "start": 2.134,
+       "end": 2.275
+      },
+      {
+       "w": "right",
+       "start": 2.336,
+       "end": 2.517
+      },
+      {
+       "w": "there.",
+       "start": 2.557,
+       "end": 2.879
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D1.19.ogg",
+      "bytes": 26720,
+      "sha256": "557d13bfa1562b85",
+      "seconds": 3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.6 dB against -5.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -21.7,
+      "timing": "public/audio/opus/voice/D1.19.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D1.19.mp3",
+      "bytes": 24404,
+      "sha256": "968a6dd60615a033",
+      "seconds": 3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.6 dB against -5.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.9,
+      "timing": "public/audio/mp3/voice/D1.19.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Whatever\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "D1.20",
+    "piece": "rest.D1.m06",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D1.20.wav",
+    "gainDb": 0,
+    "seconds": 1.5,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.38
+     },
+     "firstWordAfterSound": 0.071,
+     "movedBy": {
+      "start": {
+       "w": "Lou",
+       "by": 0.159,
+       "timing": 0.26,
+       "tool": 0.101
+      },
+      "end": {
+       "w": "Florida.",
+       "by": 0.382,
+       "timing": 1.72,
+       "tool": 1.338
+      }
+     },
+     "words": [
+      {
+       "w": "Lou",
+       "start": 0.101,
+       "end": 0.264
+      },
+      {
+       "w": "moved",
+       "start": 0.365,
+       "end": 0.588
+      },
+      {
+       "w": "to",
+       "start": 0.628,
+       "end": 0.689
+      },
+      {
+       "w": "Florida.",
+       "start": 0.77,
+       "end": 1.338
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D1.20.ogg",
+      "bytes": 13660,
+      "sha256": "f5574db131c11760",
+      "seconds": 1.5,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 72000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.500 s on disk against 1.500 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -3.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.8,
+      "timing": "public/audio/opus/voice/D1.20.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D1.20.mp3",
+      "bytes": 12500,
+      "sha256": "441d0d58e942603b",
+      "seconds": 1.5,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 72000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.500 s on disk against 1.500 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.2,
+      "timing": "public/audio/mp3/voice/D1.20.json"
+     }
+    }
+   },
+   {
+    "id": "D1.21",
+    "piece": "rest.D1.m06",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D1.21.wav",
+    "gainDb": 0,
+    "seconds": 1.02,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 0.96
+     },
+     "firstWordAfterSound": 0.184,
+     "movedBy": {
+      "start": {
+       "w": "Suddenly.",
+       "by": 0.034,
+       "timing": 0.17,
+       "tool": 0.204
+      },
+      "end": {
+       "w": "Suddenly.",
+       "by": 0.554,
+       "timing": 1.37,
+       "tool": 0.816
+      }
+     },
+     "words": [
+      {
+       "w": "Suddenly.",
+       "start": 0.204,
+       "end": 0.816
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D1.21.ogg",
+      "bytes": 9681,
+      "sha256": "b2981b2d5933d825",
+      "seconds": 1.02,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -7.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 48960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.020 s on disk against 1.020 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.4 dB against -7.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -22,
+      "timing": "public/audio/opus/voice/D1.21.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D1.21.mp3",
+      "bytes": 8660,
+      "sha256": "f55a5a10ba81fdb7",
+      "seconds": 1.02,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -7.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 48960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.020 s on disk against 1.020 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.7 dB against -7.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -22.3,
+      "timing": "public/audio/mp3/voice/D1.21.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Suddenly.\" starts at 0.204 s, the file sounds from 0.02 s, 0.184 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "D1.22",
+    "piece": "rest.D1.m06",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D1.22.wav",
+    "gainDb": 0,
+    "seconds": 1.34,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.22
+     },
+     "firstWordAfterSound": 0.12,
+     "words": [
+      {
+       "w": "Very",
+       "start": 0.15,
+       "end": 0.47
+      },
+      {
+       "w": "suddenly.",
+       "start": 0.63,
+       "end": 1.19
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D1.22.ogg",
+      "bytes": 12503,
+      "sha256": "66055279153bb297",
+      "seconds": 1.34,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 64320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.340 s on disk against 1.340 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -20.2,
+      "timing": "public/audio/opus/voice/D1.22.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D1.22.mp3",
+      "bytes": 11156,
+      "sha256": "4daeecdd1458b824",
+      "seconds": 1.34,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 64320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.340 s on disk against 1.340 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -20.1,
+      "timing": "public/audio/mp3/voice/D1.22.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Very\" starts at 0.15 s, the file sounds from 0.03 s, 0.12 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D1.42",
