@@ -470,6 +470,11 @@ describe("Pass 15: full-engine multi-hand card/pot conservation, clearance & det
     const handEndTicks: number[] = [];
     const handEndSnapshotsA: string[] = [];
     const violations: string[] = [];
+    let railAsked = 0;
+    let railLeftOut = 0;
+    let railLeftOutWide = 0;
+    let railLeftOutLeast = Infinity;
+    const railLeftOutBy = new Map<string, number>();
     const recordViolation = (msg: string) => {
       if (violations.length < 50) violations.push(msg);
     };
@@ -580,11 +585,25 @@ describe("Pass 15: full-engine multi-hand card/pot conservation, clearance & det
             if (under < TABLE.feltY - 1e-6) {
               recordViolation(`tick ${tick}: ${t.id} (${t.kind}) sank below felt (${under} < ${TABLE.feltY})`);
             }
-            // The rail stands `TABLE.railRise` over the felt: a thing clips it only where its underside is lower
-            // than the rail's top. (A man's card on its way between his hand and his row is the world's `table`
-            // thing from the tick it is laid, and on that tick it can still be at the hand's end of the way,
-            // 0.26 m over the felt: cards.ts, `stepFanWays`, the tick his body steps.)
-            if (g.name === "felt" && under < TABLE.feltY + TABLE.railRise) {
+            // "clips rail" is asked of every such thing over the felt, at any height (a pile's upper stacks and
+            // the deck's upper cards too), but ONE: a man's card on its way between his hand and his row
+            // (`data.fanUp` is a number: cards.ts, `stepFanWays`) whose underside is at or over the rail's top
+            // (`TABLE.railRise` over the felt). It is the world's `table` thing from the tick it is laid, and on
+            // a tick his body steps it stands that tick at the hand's end of the way, 0.26 m over the felt,
+            // where it cannot meet the rail. What is left out is counted and held to be that and nothing else
+            // (the lead's B1013 (2), Dec 5, 2026).
+            const onItsWayOverTheRail = t.kind === "card" && typeof t.data.fanUp === "number" && under >= TABLE.feltY + TABLE.railRise;
+            if (g.name === "felt") {
+              if (!onItsWayOverTheRail) railAsked += 1;
+              else {
+                railLeftOut += 1;
+                railLeftOutLeast = Math.min(railLeftOutLeast, under - TABLE.feltY);
+                const what = `${t.kind}, spot=${spotOf(t)}, seat=${String(t.data.seat)}`;
+                railLeftOutBy.set(what, (railLeftOutBy.get(what) ?? 0) + 1);
+                if (maxFootprintRadius(t) > TABLE.feltRadius + 1e-6) railLeftOutWide += 1;
+              }
+            }
+            if (g.name === "felt" && !onItsWayOverTheRail) {
               const r = maxFootprintRadius(t);
               if (r > TABLE.feltRadius + 1e-6) {
                 recordViolation(
@@ -607,6 +626,13 @@ describe("Pass 15: full-engine multi-hand card/pot conservation, clearance & det
     }
 
     expect(violations).toEqual([]);
+    console.log(
+      `MEASURED "clips rail": asked of ${railAsked} steps of a card, stack, bill or roll over the felt, at any height; left out ${railLeftOut} steps of a man's card on its way between hand and row with its underside at or over the rail's top (${(TABLE.railRise * 1000).toFixed(0)} mm over the felt), the lowest ${railLeftOut ? (railLeftOutLeast * 1000).toFixed(1) : "-"} mm over the felt, ${railLeftOutWide} of them wider than the felt; by kind: ${[...railLeftOutBy].map(([k, n]) => `${k}: ${n}`).join("; ") || "none"}. Before the way's mend (cba25d3f) all ${railAsked + railLeftOut} were asked.`,
+    );
+    // What is left out is a man's card on its way, nothing else; and the check is not asked of nothing.
+    for (const what of railLeftOutBy.keys()) expect(what, "a thing left out of the rail's check").toMatch(/^card, spot=(fan|row), seat=(Sal|Vince|Donnie)$/);
+    expect(railAsked, "steps asked of the rail").toBeGreaterThan(1_000_000);
+    expect(railLeftOut, "steps left out of the rail's check").toBeLessThan(1000);
 
     expect(handsCompleted).toBe(TARGET_HANDS);
     expect(seenEvents.has("deal_done")).toBe(true);
