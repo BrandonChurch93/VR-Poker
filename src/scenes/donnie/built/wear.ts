@@ -23,6 +23,14 @@ export const KEPT: readonly string[] = [
   "donnie_metal_chain",
   "donnie_metal_zipper",
   "donnie_clay_standin_head",
+  // His built head's own materials (public/assets/men/donnie-head.*.glb, its builder's): kept as the file has
+  // them, with their colour pictures and normal maps.
+  "donnie_clay_face",
+  "donnie_clay_hair",
+  "donnie_clay_mustache",
+  "donnie_clay_eye",
+  "donnie_clay_mouth",
+  "donnie_clay_teeth",
   // The rough tier's second mesh (pipeline/blender/rough_pack.mjs): hands and neck, the bomber's black body,
   // stripes and ribbing, tee, zipper, chain, jeans, stitching and shoes as one draw, each part's colour painted
   // on its corners (COLOR_0). Kept as the file has it.

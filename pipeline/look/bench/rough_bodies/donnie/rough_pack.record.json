@@ -1,0 +1,252 @@
+{
+  "meshes": [
+    {
+      "name": "donnie_sleeves",
+      "castShadow": false,
+      "painted": false,
+      "material": "donnie_cloth_satin_cream",
+      "triangles": 1444,
+      "shadowTriangles": null,
+      "corners": 1016,
+      "shadowParts": [],
+      "parts": [
+        {
+          "name": "donnie_sleeves",
+          "from": 1260,
+          "asked": 1260,
+          "triangles": 1260,
+          "corners": 796,
+          "error": 0
+        },
+        {
+          "name": "donnie_pockets",
+          "from": 184,
+          "asked": 184,
+          "triangles": 184,
+          "corners": 220,
+          "error": 0
+        }
+      ]
+    },
+    {
+      "name": "donnie_body",
+      "castShadow": true,
+      "painted": true,
+      "material": "donnie_painted",
+      "triangles": 7036,
+      "shadowTriangles": 1400,
+      "corners": 5575,
+      "shadowParts": [
+        {
+          "name": "donnie_skin",
+          "from": 1032,
+          "asked": 700,
+          "triangles": 700,
+          "corners": 376,
+          "error": 0.002
+        },
+        {
+          "name": "donnie_sleeves",
+          "from": 1260,
+          "asked": 350,
+          "triangles": 350,
+          "corners": 179,
+          "error": 0.00989
+        },
+        {
+          "name": "donnie_jacket_body",
+          "from": 1560,
+          "asked": 350,
+          "triangles": 350,
+          "corners": 177,
+          "error": 0.01459
+        }
+      ],
+      "parts": [
+        {
+          "name": "donnie_skin",
+          "from": 1032,
+          "asked": 1032,
+          "triangles": 1032,
+          "corners": 1051,
+          "error": 0,
+          "colour": [
+            0.64,
+            0.307,
+            0.211
+          ]
+        },
+        {
+          "name": "donnie_jacket_body",
+          "from": 1560,
+          "asked": 1560,
+          "triangles": 1560,
+          "corners": 1084,
+          "error": 0,
+          "colour": [
+            0.006000000052154064,
+            0.006000000052154064,
+            0.00800000037997961
+          ]
+        },
+        {
+          "name": "donnie_sleeve_stripes",
+          "from": 792,
+          "asked": 792,
+          "triangles": 792,
+          "corners": 764,
+          "error": 0,
+          "colour": [
+            0.006000000052154064,
+            0.006000000052154064,
+            0.00800000037997961
+          ]
+        },
+        {
+          "name": "donnie_jacket_rib",
+          "from": 1172,
+          "asked": 720,
+          "triangles": 720,
+          "corners": 368,
+          "error": 0.0172,
+          "colour": [
+            0.00800000037997961,
+            0.00800000037997961,
+            0.009999999776482582
+          ]
+        },
+        {
+          "name": "donnie_tee",
+          "from": 360,
+          "asked": 260,
+          "triangles": 260,
+          "corners": 132,
+          "error": 0.0103,
+          "colour": [
+            0.8349999785423279,
+            0.8100000023841858,
+            0.7649999856948853
+          ]
+        },
+        {
+          "name": "donnie_zipper",
+          "from": 1272,
+          "asked": 500,
+          "ownRule": {
+            "triangles": 500,
+            "lockBorder": false,
+            "permissive": true
+          },
+          "triangles": 500,
+          "corners": 260,
+          "error": 0.00568,
+          "colour": [
+            0.06,
+            0.035,
+            0.012
+          ]
+        },
+        {
+          "name": "donnie_chain",
+          "from": 360,
+          "asked": 240,
+          "triangles": 240,
+          "corners": 122,
+          "error": 0.01002,
+          "colour": [
+            0.138,
+            0.082,
+            0.008
+          ]
+        },
+        {
+          "name": "donnie_jeans",
+          "from": 1680,
+          "asked": 1300,
+          "triangles": 1300,
+          "corners": 662,
+          "error": 0.00461,
+          "colour": [
+            0.074,
+            0.118,
+            0.226
+          ]
+        },
+        {
+          "name": "donnie_jeans_stitch",
+          "from": 264,
+          "asked": 132,
+          "ownRule": {
+            "triangles": 132,
+            "lockBorder": false,
+            "permissive": true
+          },
+          "triangles": 132,
+          "corners": 88,
+          "error": 0.01155,
+          "colour": [
+            0.5600000023841858,
+            0.38499999046325684,
+            0.14499999582767487
+          ]
+        },
+        {
+          "name": "donnie_shoes",
+          "from": 1312,
+          "asked": 500,
+          "ownRule": {
+            "triangles": 500,
+            "lockBorder": false,
+            "greatestError": 0.1,
+            "permissive": true
+          },
+          "triangles": 500,
+          "corners": 312,
+          "error": 0.02913,
+          "colour": [
+            0.8050000071525574,
+            0.7850000262260437,
+            0.7450000047683716
+          ]
+        }
+      ]
+    }
+  ],
+  "kept": [
+    {
+      "name": "donnie_standin_head",
+      "triangles": 288
+    }
+  ],
+  "picturesLeftOut": 1,
+  "man": "Donnie",
+  "plan": "pipeline/blender/donnie/rough_pack.json",
+  "planSha256": "f9a417f8ed88630bc63899c7430e09742afe782497c98f5df6b895870afe32fa",
+  "from": {
+    "file": "out/work/donnie/donnie-body.rough.parts.glb",
+    "bytes": 1926568,
+    "sha256": "161cfdc2450c17f4fab7b844433db2e65d00ec0d4961c3052d6078c0b6649003",
+    "meshes": 13,
+    "materials": 11
+  },
+  "to": {
+    "file": "out/work/donnie/donnie-body.rough.glb",
+    "bytes": 1669588,
+    "sha256": "7f30f077a8f17e6f69f3417eb153085c9f276c7af3fdbcb5ac54722417ff12d5",
+    "meshes": 3,
+    "materials": 3,
+    "nodes": 58,
+    "joints": 51,
+    "animations": 47
+  },
+  "body": {
+    "meshes": 2,
+    "mainDraws": 2,
+    "shadowDraws": 1,
+    "trianglesInMainPass": 8480,
+    "trianglesInShadowPass": 1400,
+    "trianglesBothPasses": 9880,
+    "limit": 10000,
+    "under": true
+  }
+}

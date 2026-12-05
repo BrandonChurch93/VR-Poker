@@ -1,5 +1,6 @@
-// LOADS THE BUILT DONNIE: his body GLB (carrying skeleton, seated actions, and Phase 4 clean clay stand-in head).
-// Optional Phase 5 finished head is loaded only if `files.head` is supplied.
+// LOADS THE BUILT DONNIE: his body GLB (skeleton, seated actions) and his built head with the face shapes.
+// It throws, with the file's name, when the head's file is not named or does not load: his body is never drawn
+// with the plain ball of the body's file in its place (the lead's ruling B480). built/index.ts catches it.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { ShowcaseConfig, Tier } from "../../../core/config";
@@ -12,7 +13,7 @@ import { wearWorld } from "./wear";
 export interface BuiltDonnieFiles {
   /** Body address without ".film.glb" or ".rough.glb" (matches headFile convention). */
   body: string;
-  /** Optional Phase 5 head address without ".film.glb" or ".rough.glb". Omitted in Phase 4. */
+  /** Head address without ".film.glb" or ".rough.glb". Left out, the loader throws (no plain ball, B480). */
   head?: string;
 }
 
@@ -27,9 +28,13 @@ export interface LoadDonnieOptions {
 
 export const loadBuiltDonnie = async (o: LoadDonnieOptions): Promise<BuiltDonnie> => {
   const bodyUrl = headFile(o.files.body, o.tier);
+  const headUrl = o.files.head;
+  if (!headUrl) throw new Error("built Donnie: no head file was named (files.head): he is not drawn with a plain ball for a head");
   const [gltf, head] = await Promise.all([
     new GLTFLoader().loadAsync(bodyUrl),
-    o.files.head ? loadHead({ man: "Donnie", tier: o.tier, url: o.files.head }) : Promise.resolve(undefined),
+    loadHead({ man: "Donnie", tier: o.tier, url: headUrl }).catch((e: unknown) => {
+      throw new Error(`built Donnie: his head file ${headFile(headUrl, o.tier)} was not found or did not load (${e instanceof Error ? e.message : String(e)}): he is not drawn with a plain ball for a head`);
+    }),
   ]);
   let lines;
   if (o.facesUrl) {
@@ -46,8 +51,9 @@ export const loadBuiltDonnie = async (o: LoadDonnieOptions): Promise<BuiltDonnie
     stepped: o.stepped,
   });
   man.root.userData.set = headSetOf(o.tier);
-  // The rough tier's glass is one mesh with one material and no shadow (B373, B412): props.ts packs the five.
-  if (o.tier === "rough") packRoughGlass(man.props.glass);
+  // His own glass is not built in the game (B510: the table's is the one). Were it asked for on a bench, the
+  // rough tier's is one mesh with one material and no shadow (B373, B412): props.ts packs the five.
+  if (o.tier === "rough" && man.props.glass) packRoughGlass(man.props.glass);
   man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);
   man.root.traverse((x) => {
     const mesh = x as THREE.Mesh;

@@ -56,8 +56,32 @@ for a in argv:
 
 LEVEL = OPT.get("level", "film")  # "film" | "rough"
 SIDE_OPT = OPT.get("side", "both")  # "left" | "right" | "both"
-# The share of the film clay's triangles the rough clay keeps. A trial of another count: --roughRatio=0.09
-ROUGH_CLAY_RATIO = float(OPT.get("roughRatio", 0.38))
+# The share of the film clay's triangles the rough clay keeps (--roughRatio=...). 0.06 is 7,204 triangles a hand
+# (it was 0.38, 45,634, until the rough tier's share was ruled: both hands with their cuffs, the main pass and the
+# lamp's shadow pass counted, in 6 draws and 30,000 triangles; B373, B390).
+# The trial in pipeline/look/bench/hands_pass27/counts/ reads the counts at the player's own eye distance.
+ROUGH_CLAY_RATIO = float(OPT.get("roughRatio", 0.06))
+# THE ROUGH TIER'S ONE-DRAW HAND (--roughOne=0 builds the parts apart, as the film tier has them).
+# The clay, the cuff, the nails, the button and the watch's strap and case are one mesh with one material, its
+# pictures laid side by side on one sheet (ROUGH_SHEET); the watch's face stays a mesh of its own. A second, coarser
+# mesh (the clay at ROUGH_SHADOW_RATIO and the cuff) is what the lamp's shadow pass draws in place of the first
+# (src/hands/clay-pose.ts puts the two in one geometry). Each vertex says which part it is in `_PART`.
+ROUGH_ONE = LEVEL == "rough" and str(OPT.get("roughOne", "1")) != "0"
+ROUGH_SHADOW_RATIO = float(OPT.get("shadowRatio", 0.025))
+PART_NUMBER = {"clay": 0, "cuff": 1, "nails": 2, "button": 3, "strap": 4, "case": 5}
+# The sheet: its size, the room kept round every picture (filled with the picture going on, so a blurred read near
+# an edge never takes its neighbour), and where each picture lies: x, y, width, height in pixels, y up from the
+# bottom, the room included. Every number is a multiple of 16 (the small sheet of shine is one pixel to 16).
+ROUGH_SHEET = (1280, 768)
+ROUGH_SHEET_PAD = 16
+ROUGH_SHEET_AT = {
+    "clay": (0, 0, 720, 720),
+    "cuff": (720, 0, 544, 544),
+    "strap": (720, 544, 384, 192),
+    "nails": (1104, 544, 128, 128),
+    "button": (1104, 672, 64, 64),
+    "case": (1168, 672, 64, 64),
+}
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 OUT_DIR = os.path.abspath(os.path.join(ROOT, OPT.get("out", "public/models/hands")))
@@ -132,10 +156,19 @@ HAND = {
     "wristRadius": 0.026,
 }
 
-# Watch seated right at the left cuff's edge (kit/02 line 133 & kit/03 line 117):
-# In Blender coords: y_b = -0.002 (right at the wrist crease / cuff lip), z_b = +0.0185 dorsal.
-# Cuff ends at y_b = -0.001 around the palm/sides and drapes over the proximal watch edge on the dorsal side.
-WATCH_CENTER_B = np.array([0.0, -0.002, 0.0185], dtype=np.float64)
+# Watch seated at the left cuff's edge (kit/02 line 133 & kit/03 line 117):
+# In Blender coords: y_b = -0.0125 (12.5 mm up the arm from the wrist), z_b = +0.0185 dorsal.
+# The strap is 17.5 mm wide, so it runs from y_b = -0.02125 to -0.00375: behind the cuff's rim (y_b = -0.0005 to
+# +0.0014 round the palm and the two sides), where at y_b = -0.002 it stood 5.4 to 7.3 mm out past the rim as a dark
+# band between the hand and the cuff (ruling B417, 2b). On the back of the wrist the cuff's lip arches back over the
+# watch (WATCH_LIP_BACK_M) as far as it did, so the same share of the case shows there.
+WATCH_CENTER_B = np.array([0.0, -0.0125, 0.0185], dtype=np.float64)
+# How far the left cuff's lip arches back at the middle of the back of the wrist, metres (11 mm with the watch at
+# y_b = -0.002; 10.5 mm more with the watch 10.5 mm further up the arm).
+WATCH_LIP_BACK_M = 0.0215
+# The left cuff's lining, least half width and half depth, metres: it stands clear of the strap (37.5 by 24.5 mm on
+# the palm's side) and of its buckle (26.5 mm), which the narrower lining of the right cuff would cut through.
+LEFT_LINING_CLEAR_M = (0.0392, 0.0272)
 
 FINGER_NAMES = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"]
 
@@ -666,6 +699,287 @@ def make_materials(tex_paths):
 
 
 # ---------------------------------------------------------------------------
+# The rough tier's one sheet of pictures and its one material
+# ---------------------------------------------------------------------------
+def read_png(path):
+    """An 8-bit PNG written by save_png (no filter, no interlace), as HxWxC floats 0..1, row 0 at the BOTTOM."""
+    with open(path, "rb") as f:
+        data = f.read()
+    at = 8
+    idat = b""
+    w = h = c = 0
+    while at < len(data):
+        n, tag = struct.unpack(">I4s", data[at:at + 8])
+        body = data[at + 8:at + 8 + n]
+        if tag == b"IHDR":
+            w, h, depth, ctype, _, _, lace = struct.unpack(">IIBBBBB", body)
+            if depth != 8 or lace != 0 or ctype not in (0, 2, 6):
+                raise RuntimeError(f"{path}: not an 8-bit plain PNG")
+            c = {0: 1, 2: 3, 6: 4}[ctype]
+        elif tag == b"IDAT":
+            idat += body
+        at += 12 + n
+    raw = np.frombuffer(zlib.decompress(idat), dtype=np.uint8).reshape(h, w * c + 1)
+    if raw[:, 0].any():
+        raise RuntimeError(f"{path}: a filtered PNG row")
+    px = raw[:, 1:].reshape(h, w, c).astype(np.float64) / 255.0
+    return px[::-1]
+
+
+def _sheet_fill(sheet, src, where, uv_scale, change=None, sub=3):
+    """
+    Lays one tiling picture into its place on the sheet. The part's own UV square (0..1) goes on the place less its
+    room; the picture is read at uv * uv_scale, wrapping, as the part's own material read it, and goes on into the
+    room. Each pixel of the sheet is the mean of sub x sub reads. `change` is done to every read before the mean.
+    """
+    x0, y0, w, h = where
+    pad = ROUGH_SHEET_PAD
+    iw, ih = w - 2 * pad, h - 2 * pad
+    sh, sw = src.shape[0], src.shape[1]
+    acc = np.zeros((h, w, sheet.shape[2]), dtype=np.float64)
+    if sw * uv_scale[0] == iw and sh * uv_scale[1] == ih:
+        sub = 1  # one pixel of the picture to one of the sheet: copied as it is
+    for a in range(sub):
+        for b in range(sub):
+            u = (np.arange(w) + (a + 0.5) / sub - pad) / iw * uv_scale[0]
+            v = (np.arange(h) + (b + 0.5) / sub - pad) / ih * uv_scale[1]
+            fx = u * sw - 0.5
+            fy = v * sh - 0.5
+            ix = np.floor(fx).astype(np.int64)
+            iy = np.floor(fy).astype(np.int64)
+            tx = (fx - ix)[None, :, None]
+            ty = (fy - iy)[:, None, None]
+            ix0, ix1 = np.mod(ix, sw), np.mod(ix + 1, sw)
+            iy0, iy1 = np.mod(iy, sh), np.mod(iy + 1, sh)
+            got = (src[iy0][:, ix0] * (1 - tx) + src[iy0][:, ix1] * tx) * (1 - ty) + (src[iy1][:, ix0] * (1 - tx) + src[iy1][:, ix1] * tx) * ty
+            acc += change(got) if change else got
+    sheet[y0:y0 + h, x0:x0 + w, :] = acc / (sub * sub)
+
+
+def _sheet_flat(sheet, where, value):
+    x0, y0, w, h = where
+    sheet[y0:y0 + h, x0:x0 + w, :] = np.asarray(value, dtype=np.float64)
+
+
+def _hex_srgb(h):
+    h = h.lstrip("#")
+    return [int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+
+
+def _shine(ior, level):
+    """
+    A part's own IOR and Specular IOR Level, said for the one material (IOR 1.5): (colour, strength). The file's
+    reader makes the shine straight on  0.04 * colour * strength  and at a grazing angle  strength ; a part's own
+    material made them  ((ior - 1) / (ior + 1))^2 * 2 * level  and  2 * level . The colour is written sRGB.
+    """
+    strength = min(1.0, level * 2.0)
+    colour = min(1.0, ((ior - 1.0) / (ior + 1.0)) ** 2 / 0.04)
+    srgb = colour * 12.92 if colour <= 0.0031308 else 1.055 * colour ** (1.0 / 2.4) - 0.055
+    return srgb, strength
+
+
+def generate_rough_sheet(tex_paths):
+    """
+    The four pictures of the rough tier's one material, from the parts' own pictures and numbers (make_materials):
+    colour, roughness with metal (green and blue), the normal map (each part's strength already in it), and a small
+    picture of how much each part shines (alpha), one pixel to 16.
+    """
+    W, H = ROUGH_SHEET
+    A = ROUGH_SHEET_AT
+    rgb = lambda k: read_png(tex_paths[k])[..., :3]
+    one = lambda k: read_png(tex_paths[k])[..., :1]
+
+    colour = np.zeros((H, W, 3))
+    colour[...] = _hex_srgb("#808080")
+    _sheet_fill(colour, rgb("clay_color"), A["clay"], (1.4, 1.4))
+    _sheet_fill(colour, rgb("denim_color"), A["cuff"], (1.0, 1.0))
+    _sheet_fill(colour, rgb("leather_color"), A["strap"], (2.0, 1.0))
+    _sheet_fill(colour, rgb("nail_color"), A["nails"], (1.0, 1.0))
+    _sheet_flat(colour, A["button"], _hex_srgb("#a6803d"))
+    _sheet_flat(colour, A["case"], _hex_srgb("#b5a07a"))
+
+    # red: not used (1); green: roughness; blue: metal
+    orm = np.zeros((H, W, 3))
+    orm[...] = (1.0, 1.0, 0.0)
+    rough_of = lambda got: np.concatenate([np.ones_like(got), got, np.zeros_like(got)], axis=2)
+    _sheet_fill(orm, one("clay_rough"), A["clay"], (1.4, 1.4), rough_of)
+    _sheet_fill(orm, one("denim_rough"), A["cuff"], (1.0, 1.0), rough_of)
+    _sheet_flat(orm, A["strap"], (1.0, 0.62, 0.0))
+    _sheet_flat(orm, A["nails"], (1.0, 0.88, 0.0))
+    _sheet_flat(orm, A["button"], (1.0, 0.36, 0.84))
+    _sheet_flat(orm, A["case"], (1.0, 0.28, 0.88))
+
+    def bend(strength):
+        def f(got):
+            n = got * 2.0 - 1.0
+            n[..., 0] *= strength
+            n[..., 1] *= strength
+            return n / np.maximum(1e-9, np.linalg.norm(n, axis=2, keepdims=True))
+        return f
+
+    normal = np.zeros((H, W, 3))
+    normal[...] = (0.0, 0.0, 1.0)
+    _sheet_fill(normal, rgb("clay_normal"), A["clay"], (1.4, 1.4), bend(0.20))
+    _sheet_fill(normal, rgb("denim_normal"), A["cuff"], (1.0, 1.0), bend(0.95))
+    _sheet_fill(normal, rgb("leather_normal"), A["strap"], (2.0, 1.0), bend(0.65))
+    normal = normal / np.maximum(1e-9, np.linalg.norm(normal, axis=2, keepdims=True))
+    normal = normal * 0.5 + 0.5
+
+    # two small pictures, so the file's reader keeps one as colour (sRGB) and the other as plain numbers
+    shine = np.ones((H // 16, W // 16, 4))
+    shine_colour = np.ones((H // 16, W // 16, 3))
+    for part, (grey, strength) in (("clay", _shine(1.16, 0.08)), ("cuff", _shine(1.35, 0.22)), ("nails", _shine(1.22, 0.14))):
+        x0, y0, w, h = (n // 16 for n in A[part])
+        shine_colour[y0:y0 + h, x0:x0 + w, :] = grey
+        shine[y0:y0 + h, x0:x0 + w, 3] = strength
+
+    out = {}
+    for name, arr in (("colour", colour), ("orm", orm), ("normal", normal), ("shine", shine), ("shine_colour", shine_colour)):
+        out[name] = os.path.join(TEX_DIR, f"rough_sheet_{name}.png")
+        save_png(np.clip(np.round(arr[::-1] * 255.0), 0, 255).astype(np.uint8), out[name])
+    return out
+
+
+def make_rough_sheet_material(sheet_paths):
+    """One material for the whole rough hand: the sheet's colour, roughness and metal, and normal map. IOR 1.5."""
+    mat = bpy.data.materials.new(name="hand_rough")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    if "IOR" in bsdf.inputs:
+        bsdf.inputs["IOR"].default_value = 1.5
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.5
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    ctex = nt.nodes.new("ShaderNodeTexImage")
+    ctex.image = load_image(sheet_paths["colour"], "sRGB")
+    nt.links.new(tc.outputs["UV"], ctex.inputs["Vector"])
+    nt.links.new(ctex.outputs["Color"], bsdf.inputs["Base Color"])
+    otex = nt.nodes.new("ShaderNodeTexImage")
+    otex.image = load_image(sheet_paths["orm"], "Non-Color")
+    nt.links.new(tc.outputs["UV"], otex.inputs["Vector"])
+    sep = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(otex.outputs["Color"], sep.inputs["Color"])
+    nt.links.new(sep.outputs["Green"], bsdf.inputs["Roughness"])
+    nt.links.new(sep.outputs["Blue"], bsdf.inputs["Metallic"])
+    ntex = nt.nodes.new("ShaderNodeTexImage")
+    ntex.image = load_image(sheet_paths["normal"], "Non-Color")
+    nt.links.new(tc.outputs["UV"], ntex.inputs["Vector"])
+    nmap = nt.nodes.new("ShaderNodeNormalMap")
+    nmap.inputs["Strength"].default_value = 1.0
+    nt.links.new(ntex.outputs["Color"], nmap.inputs["Color"])
+    nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+    return mat
+
+
+def _to_sheet(obj, part):
+    """Moves a part's UVs onto its place of the sheet (a part with none: the middle of its flat place) and writes `_PART`."""
+    x0, y0, w, h = ROUGH_SHEET_AT[part]
+    pad = ROUGH_SHEET_PAD
+    W, H = ROUGH_SHEET
+    me = obj.data
+    had = len(me.uv_layers) > 0
+    layer = me.uv_layers[0] if had else me.uv_layers.new(name="UVMap")
+    layer.name = "UVMap"
+    n = len(me.loops)
+    uv = np.empty(n * 2, dtype=np.float64)
+    layer.data.foreach_get("uv", uv)
+    uv = uv.reshape(n, 2)
+    if had:
+        if uv.min() < -1e-6 or uv.max() > 1.0 + 1e-6:
+            raise RuntimeError(f"{obj.name}: a UV outside the square ({uv.min():.4f} .. {uv.max():.4f})")
+        uv[:, 0] = (x0 + pad + uv[:, 0] * (w - 2 * pad)) / W
+        uv[:, 1] = (y0 + pad + uv[:, 1] * (h - 2 * pad)) / H
+    else:
+        uv[:, 0] = (x0 + w / 2.0) / W
+        uv[:, 1] = (y0 + h / 2.0) / H
+    layer.data.foreach_set("uv", uv.ravel())
+    _write_part(obj, part)
+
+
+def _write_part(obj, part):
+    me = obj.data
+    attr = me.attributes.get("_PART") or me.attributes.new(name="_PART", type="FLOAT", domain="POINT")
+    attr.data.foreach_set("value", np.full(len(me.vertices), float(PART_NUMBER[part])))
+
+
+def _join(objs, name):
+    """Joins the objects into the first, which is renamed (the object and its mesh)."""
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    if len(objs) > 1:
+        bpy.ops.object.join()
+    whole = bpy.context.view_layer.objects.active
+    whole.name = name
+    whole.data.name = name + "_mesh"
+    whole.select_set(False)
+    return whole
+
+
+def add_shine_to_glb(path, shine_png, shine_colour_png, material_name="hand_rough"):
+    """
+    Gives the one material its two small pictures of shine (KHR_materials_specular: how strong, in the alpha of one;
+    what colour, in the other), in the file itself.
+    """
+    with open(path, "rb") as f:
+        data = f.read()
+    magic, version, _ = struct.unpack("<4sII", data[:12])
+    n_json, _ = struct.unpack("<I4s", data[12:20])
+    j = json.loads(data[20:20 + n_json])
+    at = 20 + n_json
+    n_bin, tag = struct.unpack("<I4s", data[at:at + 8])
+    if tag != b"BIN\x00":
+        raise RuntimeError(f"{path}: no binary chunk")
+    binary = bytearray(data[at + 8:at + 8 + n_bin])
+    # the small pictures are read between their pixels, never by smaller copies of themselves
+    j.setdefault("samplers", []).append({"magFilter": 9729, "minFilter": 9729, "wrapS": 33071, "wrapT": 33071})
+    made = []
+    for name, png_path in (("rough_sheet_shine", shine_png), ("rough_sheet_shine_colour", shine_colour_png)):
+        with open(png_path, "rb") as f:
+            png = f.read()
+        while len(binary) % 4:
+            binary.append(0)
+        j["bufferViews"].append({"buffer": 0, "byteOffset": len(binary), "byteLength": len(png)})
+        binary += png
+        while len(binary) % 4:
+            binary.append(0)
+        j["images"].append({"bufferView": len(j["bufferViews"]) - 1, "mimeType": "image/png", "name": name})
+        j["textures"].append({"sampler": len(j["samplers"]) - 1, "source": len(j["images"]) - 1})
+        made.append(len(j["textures"]) - 1)
+    j["buffers"][0]["byteLength"] = len(binary)
+    mats = [m for m in j["materials"] if m.get("name") == material_name]
+    if len(mats) != 1:
+        raise RuntimeError(f"{path}: {len(mats)} materials named {material_name}")
+    ext = mats[0].setdefault("extensions", {})
+    ext.pop("KHR_materials_ior", None)
+    ext["KHR_materials_specular"] = {
+        "specularFactor": 1.0,
+        "specularTexture": {"index": made[0]},
+        "specularColorFactor": [1.0, 1.0, 1.0],
+        "specularColorTexture": {"index": made[1]},
+    }
+    used = j.setdefault("extensionsUsed", [])
+    if "KHR_materials_specular" not in used:
+        used.append("KHR_materials_specular")
+    if not any("KHR_materials_ior" in m.get("extensions", {}) for m in j["materials"]) and "KHR_materials_ior" in used:
+        used.remove("KHR_materials_ior")
+    body = json.dumps(j, separators=(",", ":")).encode("utf-8")
+    body += b" " * (-len(body) % 4)
+    total = 12 + 8 + len(body) + 8 + len(binary)
+    with open(path, "wb") as f:
+        f.write(struct.pack("<4sII", magic, version, total))
+        f.write(struct.pack("<I4s", len(body), b"JSON"))
+        f.write(body)
+        f.write(struct.pack("<I4s", len(binary), b"BIN\x00"))
+        f.write(bytes(binary))
+
+
+# ---------------------------------------------------------------------------
 # Geometry Helpers
 # ---------------------------------------------------------------------------
 def add_capsule_bm(bm, p0, p1, r0, r1, segs=16, rings=6):
@@ -849,7 +1163,7 @@ def add_ellipsoid_bm(bm, center, radii, rot_euler=(0.0, 0.0, 0.0), u_segs=20, v_
 # ---------------------------------------------------------------------------
 # Build Sculpted Clay Hand Mesh
 # ---------------------------------------------------------------------------
-def build_clay_hand_mesh(side, joints, level):
+def build_clay_hand_mesh(side, joints, level, rough_ratio=None):
     t = 1.0 if side == "left" else -1.0
     bm = bmesh.new()
 
@@ -1111,7 +1425,7 @@ def build_clay_hand_mesh(side, joints, level):
     # zero dark pinhole/slanting specks on thumb root or palm.
     if level == "rough":
         dec = obj.modifiers.new("RoughDecimate", "DECIMATE")
-        dec.ratio = ROUGH_CLAY_RATIO
+        dec.ratio = ROUGH_CLAY_RATIO if rough_ratio is None else rough_ratio
         bpy.ops.object.modifier_apply(modifier=dec.name)
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.select_all(action="SELECT")
@@ -1269,6 +1583,19 @@ def build_fingernails(side, joints, level):
 # ---------------------------------------------------------------------------
 # Build Sculpted Denim Cuff, Overlapping Placket, Frayed Edge & Brass Button
 # ---------------------------------------------------------------------------
+# How far round from the sleeve's long seam (as a share of the whole turn) its one unclosed fold is faded out.
+SEAM_CLOSE_U = 0.08
+# How far up the arm from the wrist the sleeve goes, metres (src/hands/sleeve.ts keeps the same number and
+# tests/hands.sleeve-end.test.ts reads it off the built files), and the size its folds keep past its first part.
+SLEEVE_FAR_END_M = 0.52
+SLEEVE_FAR_FOLD = 1.0
+
+
+def _smooth01(x):
+    x = max(0.0, min(1.0, x))
+    return x * x * (3.0 - 2.0 * x)
+
+
 def build_denim_cuff(side, level):
     """
     Both cuffs extend right up to the base of the palm (y_start = +0.004 m) to hide
@@ -1329,6 +1656,23 @@ def build_denim_cuff(side, level):
         v_uv = 0.206 + u * 0.794
         profile.append((dy, rx, rz, v_uv, "sleeve"))
 
+    # 6. The sleeve goes on up the arm to SLEEVE_FAR_END_M from the wrist, so that its end stays outside the player's
+    # view when he reaches across the table (ruling B417, 2a). The part up to `sleeve_end` is as it was, ring for ring.
+    # The cloth's picture is run back down the same strip and up again (v never leaves 0.206 to 1), so neither tier
+    # needs a second picture and no seam shows where the turn is. The folds go on at `SLEEVE_FAR_FOLD` of their size
+    # in the film tier; the rough tier has one ring at the far end and no fold there (its triangles are ruled).
+    far_span = SLEEVE_FAR_END_M - abs(sleeve_end)
+    rings_far = 16 if level == "film" else 1
+    far_fold_of = {}
+    for k in range(1, rings_far + 1):
+        u = k / float(rings_far)
+        dy = -cuff_len - 0.0075 - sleeve_span - u * far_span
+        along = far_span * u / sleeve_span          # in lengths of the first part of the sleeve
+        turn = along % 2.0
+        v_uv = 1.0 - 0.794 * (turn if turn <= 1.0 else 2.0 - turn)
+        far_fold_of[len(profile)] = (1.0 + along, SLEEVE_FAR_FOLD if level == "film" else 0.0)
+        profile.append((dy, 0.0560, 0.0420, v_uv, "sleeve"))
+
     # Place u=0.50 placket & brass tack button on thumb-side front (angled 32 deg toward palm)
     # so the brass cuff button sits clearly in view on Open Palm (H3 Pose 1) AND Rest (H5)!
     th_placket = -math.radians(32.0) if t > 0 else (math.pi + math.radians(32.0))
@@ -1345,14 +1689,17 @@ def build_denim_cuff(side, level):
             y_local = y_start_base + dy
             rad_x = rx
             rad_z = rz
+            if side == "left" and region == "inner":
+                rad_x = max(rad_x, LEFT_LINING_CLEAR_M[0])
+                rad_z = max(rad_z, LEFT_LINING_CLEAR_M[1])
 
             # Left cuff: smoothly drape over the proximal watch strap/case on the dorsal side (cz > 0)
             # without clipping the watch dial or bezel!
             if side == "left" and cz > 0.0:
                 dorsal_w = cz ** 1.6  # peaks at top dorsal center (cz = +1)
-                # Arch dorsal lip slightly back (-11 mm at peak) so watch sits right at the cuff edge
+                # Arch dorsal lip back (WATCH_LIP_BACK_M at peak) so watch sits right at the cuff edge
                 cuff_fade_y = max(0.0, 1.0 - max(0.0, -dy) / 0.085)
-                y_local -= 0.0110 * dorsal_w * cuff_fade_y
+                y_local -= WATCH_LIP_BACK_M * dorsal_w * cuff_fade_y
                 # Lift cuff radially over the watch strap/back bezel (+4.2 mm at cuff lip)
                 if region in ("lip", "cuff", "seam"):
                     rad_z += 0.0044 * dorsal_w
@@ -1383,16 +1730,41 @@ def build_denim_cuff(side, level):
                         fold += (step * step * (3.0 - 2.0 * step)) * 0.0028
             elif region == "sleeve":
                 sl_t = max(0.0, (v_uv - 0.20) / 0.80)
+                far = far_fold_of.get(idx_r)
+                if far is not None:
+                    sl_t = far[0]
                 # Pronounced H3 cloth gathers tucked into the cuff seam + strong diagonal denim sleeve wrinkles!
                 gather = math.exp(-sl_t / 0.22) * (math.sin(th * 5.0 + 0.5) * 0.0026 + math.cos(th * 8.0 - 0.3) * 0.0015)
                 diag1 = math.sin(th * 2.0 + sl_t * 14.0 + 0.4) * 0.0046 * (0.35 + 0.65 * sl_t)
                 diag2 = math.sin(th * 3.0 - sl_t * 19.0 + 1.6) * 0.0032 * (0.30 + 0.70 * sl_t)
                 cross_f = math.cos(sl_t * 26.0 + th * 1.5) * 0.0026 * (0.35 + 0.65 * math.sin(sl_t * math.pi))
-                fold += gather + diag1 + diag2 + cross_f
+                # th * 1.5 does not come round to itself after a whole turn: at the sleeve's long seam (u = 0 and
+                # u = 1, the same place) this fold stood at +c on one side and -c on the other, so the seam gaped
+                # in a row of lens-shaped slits up to 5.9 mm wide and the sleeve's dark inside showed through them.
+                # The fold is brought to nothing on both sides of the seam, over SEAM_CLOSE_U of the way round.
+                cross_f *= _smooth01(u_frac / SEAM_CLOSE_U) * _smooth01((1.0 - u_frac) / SEAM_CLOSE_U)
+                if far is not None:
+                    # past the first part the folds keep their run and stand at one size (the sums above grow with sl_t)
+                    diag1 = math.sin(th * 2.0 + sl_t * 14.0 + 0.4) * 0.0046
+                    diag2 = math.sin(th * 3.0 - sl_t * 19.0 + 1.6) * 0.0032
+                    cross_f = math.cos(sl_t * 26.0 + th * 1.5) * 0.0026 * 0.35
+                    cross_f *= _smooth01(u_frac / SEAM_CLOSE_U) * _smooth01((1.0 - u_frac) / SEAM_CLOSE_U)
+                    fold += (diag1 + diag2 + cross_f) * far[1]
+                else:
+                    fold += gather + diag1 + diag2 + cross_f
 
             x = cx * (rad_x + fold)
             z = cz * (rad_z + fold) - 0.002
-            rv.append((bm.verts.new(Vector((x, y_local, z))), u_frac, v_uv))
+            if s == segs_u:
+                # The last point of a ring is its first point again (the texture's seam): one vertex, not two that
+                # happen to lie together, so the cloth is one closed skin there and its normals run smoothly across.
+                first = rv[0][0]
+                gap = (Vector((x, y_local, z)) - first.co).length
+                if gap > 1e-6:
+                    raise RuntimeError(f"cuff seam open by {gap * 1000:.3f} mm at ring {idx_r} ({region})")
+                rv.append((first, u_frac, v_uv))
+            else:
+                rv.append((bm.verts.new(Vector((x, y_local, z))), u_frac, v_uv))
         ring_verts.append(rv)
 
     for i in range(len(ring_verts) - 1):
@@ -1469,7 +1841,7 @@ def build_denim_cuff(side, level):
 def build_wristwatch(level):
     """
     Keep the approved watch design (round cream dial, brass case, dark leather strap),
-    now seated right at the left cuff's edge (WATCH_CENTER_B = [0, 0.001, 0.0175]):
+    now seated at the left cuff's edge (WATCH_CENTER_B, above):
     - Proximal lug/strap tucks cleanly under the lifted dorsal cuff lip (zero clipping);
     - Covered/partially covered in H3-H5 poses, clearly readable when wrist is turned to face!
     """
@@ -1566,7 +1938,8 @@ def build_wristwatch(level):
     bmesh.ops.create_cone(bm_c, cap_ends=True, cap_tris=False, segments=14, radius1=0.0024, radius2=0.0024, depth=0.0032, matrix=M_crown)
 
     # Small brass buckle on underside of wrist (-Z, tucked inside cuff)
-    M_buck = Matrix.Translation(Vector((wc[0], wc[1], z_off - rz_out - 0.0010))) @ Matrix.Diagonal((0.011, strap_w + 0.003, 0.0028, 1.0))
+    # (1 mm wider than the strap and 2 mm deep, so that it lies wholly behind the cuff's rim and inside its lining)
+    M_buck = Matrix.Translation(Vector((wc[0], wc[1], z_off - rz_out - 0.0010))) @ Matrix.Diagonal((0.011, strap_w + 0.001, 0.0020, 1.0))
     bmesh.ops.create_cube(bm_c, size=1.0, matrix=M_buck)
 
     bmesh.ops.recalc_face_normals(bm_c, faces=bm_c.faces)
@@ -1856,6 +2229,39 @@ def build_and_export_hand(side, level, tex_paths):
         dial_obj.data.materials.append(mats["watch_dial"])
         mesh_objs.extend([strap_obj, case_obj, dial_obj])
 
+    parts_tris = None
+    if ROUGH_ONE:
+        # One mesh, one material: every part's UVs go to its place on the sheet, then the parts are joined.
+        sheet_mat = make_rough_sheet_material(generate_rough_sheet(tex_paths))
+        parts = [(clay_obj, "clay"), (nails_obj, "nails"), (cuff_obj, "cuff"), (btn_obj, "button")]
+        if side == "left":
+            parts += [(strap_obj, "strap"), (case_obj, "case")]
+        parts_tris = {}
+        for obj, part in parts:
+            parts_tris[part] = sum(len(p.vertices) - 2 for p in obj.data.polygons)
+            _to_sheet(obj, part)
+            obj.data.materials.clear()
+            obj.data.materials.append(sheet_mat)
+        whole = _join([o for o, _ in parts], f"{side}_hand")
+
+        # What the lamp's shadow pass draws: a coarser clay hand and the cuff, the same bones.
+        shadow_clay = build_clay_hand_mesh(side, joints, level, ROUGH_SHADOW_RATIO)
+        assign_clay_weights(shadow_clay, side, joints)
+        shadow_cuff, shadow_btn = build_denim_cuff(side, level)
+        bpy.data.objects.remove(shadow_btn, do_unlink=True)
+        for obj, part in ((shadow_clay, "clay"), (shadow_cuff, "cuff")):
+            parts_tris["shadow " + part] = sum(len(p.vertices) - 2 for p in obj.data.polygons)
+            _to_sheet(obj, part)
+            obj.data.materials.clear()
+            obj.data.materials.append(sheet_mat)
+        shadow = _join([shadow_clay, shadow_cuff], f"{side}_hand_shadow")
+
+        mesh_objs = [whole, shadow] + ([dial_obj] if side == "left" else [])
+        for name in ("hand_clay", "hand_nail", "hand_denim", "hand_brass", "watch_case_metal", "watch_leather"):
+            old = bpy.data.materials.get(name)
+            if old is not None and old.users == 0:
+                bpy.data.materials.remove(old)
+
     skin_warnings = verify_skinning(mesh_objs, arm_obj)
     if skin_warnings:
         raise RuntimeError(f"Skinning warnings on {side}.{level}: {skin_warnings}")
@@ -1889,7 +2295,10 @@ def build_and_export_hand(side, level, tex_paths):
         export_texcoords=True,
         export_normals=True,
         export_animations=False,
+        export_attributes=ROUGH_ONE,
     )
+    if ROUGH_ONE:
+        add_shine_to_glb(out_glb, os.path.join(TEX_DIR, "rough_sheet_shine.png"), os.path.join(TEX_DIR, "rough_sheet_shine_colour.png"))
     size_bytes = os.path.getsize(out_glb)
     elapsed = time.time() - t0
     rec = {
@@ -1903,6 +2312,7 @@ def build_and_export_hand(side, level, tex_paths):
         "boneCount": len(arm_obj.data.bones),
         "skinningWarnings": len(skin_warnings),
         "perMesh": per_mesh,
+        "parts": parts_tris,
         "seconds": round(elapsed, 2),
         "blender": bpy.app.version_string,
     }

@@ -98,9 +98,30 @@ describe("Donnie 47-action 15 Hz STEP playback & seat-side props", () => {
     man.dispose();
   });
 
-  it("attaches Donnie's card fan and whiskey glass cleanly and clears the table rail and stand-in head", () => {
+  it("in the game he has no glass of his own on either tier (B510: the table's is the one at his place); his prop state still says when the hand has it", () => {
     for (const gltf of [filmGltf, roughGltf]) {
       const man = joinDonnie({ config, body: gltf.scene.clone(true), animations: gltf.animations });
+      seatDonnie(man, config);
+      expect(man.props.glass).toBeNull();
+      const named: string[] = [];
+      man.root.traverse((o) => {
+        if (/glass|whiskey/i.test(o.name)) named.push(o.name);
+      });
+      expect(named).toEqual([]);
+      const sipClip = man.clips.get("donnie.action.sip.1")!;
+      const sipMid = Math.floor(sipClip.steps / 2);
+      const shownSip = man.drawAt(emptyWorld(config, 0), sipMid * TICKS_PER_STEP, { play: { name: sipClip.name, step: sipMid } });
+      expect(shownSip.props.glass).toBe("hand");
+      const m = man.props.measure(man.standInHead);
+      expect([m.glassMinY, m.glassClearOfRailM, m.glassClearOfHeadM]).toEqual([null, null, null]);
+      man.dispose();
+    }
+  });
+
+  // His own glass is built only where it is asked for (`ownGlass`: a bench with no table; never in the game, B510).
+  it("attaches Donnie's card fan and whiskey glass cleanly and clears the table rail and stand-in head", () => {
+    for (const gltf of [filmGltf, roughGltf]) {
+      const man = joinDonnie({ config, body: gltf.scene.clone(true), animations: gltf.animations, ownGlass: true });
       seatDonnie(man, config);
 
       // 1. cards_up (look-at-his-cards mid-clip): card fan in left hand, whiskey glass resting on table felt
@@ -111,7 +132,7 @@ describe("Donnie 47-action 15 Hz STEP playback & seat-side props", () => {
       expect(shownCards.props.cards).toBe("hand");
       expect(shownCards.props.glass).toBe("table");
       expect(man.props.cards.parent?.name).toBe("donnie_hold_L");
-      expect(man.props.glass.parent).toBe(man.root);
+      expect(man.props.glass!.parent).toBe(man.root);
 
       const mCards = man.props.measure(man.standInHead);
       expect(mCards.cardsMinY).toBeGreaterThan(TABLE_RAIL_TOP_Y);
@@ -124,7 +145,7 @@ describe("Donnie 47-action 15 Hz STEP playback & seat-side props", () => {
       const wSip = emptyWorld(config, 0);
       const shownSip = man.drawAt(wSip, sipMid * TICKS_PER_STEP, { play: { name: sipClip.name, step: sipMid } });
       expect(shownSip.props.glass).toBe("hand");
-      expect(man.props.glass.parent?.name).toBe("donnie_hold_R");
+      expect(man.props.glass!.parent?.name).toBe("donnie_hold_R");
 
       const mSip = man.props.measure(man.standInHead);
       expect(mSip.glassMinY).toBeGreaterThan(TABLE_RAIL_TOP_Y + 0.05);

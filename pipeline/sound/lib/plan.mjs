@@ -368,5 +368,9 @@ export const keptTake = (stems, ledger) => {
   return stems.find((x) => says(x) === "passed") ?? stems[stems.length - 1];
 };
 
-/** The row a kept source file belongs to, from its name: "<id>.take2.remake.wav", "<id>.piece3.wav", "<id>.take1.json". */
-export const keptFileId = (name) => name.replace(/(\.(take|piece)\d+(\.note)?(\.remake)?)?\.[a-z0-9]+$/i, "");
+/**
+ * The row a kept source file belongs to, from its name: "<id>.take2.remake.wav", "<id>.piece3.wav", "<id>.take1.json";
+ * and the takes of the laugh's calls of two rows: "peanut.note.wordless.wav" (kit/addenda/013) and
+ * "peanut.note.laugh2.json" (the ninth owner's brief, Job 1), whose ledger row is "peanut.note".
+ */
+export const keptFileId = (name) => name.replace(/(\.(take|piece)\d+(\.note)?(\.remake)?|(?<=\.note)\.(wordless|laugh\d+))?\.[a-z0-9]+$/i, "");

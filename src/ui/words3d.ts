@@ -371,7 +371,6 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         const s = captionSheets[i];
         if (!s || !caption.place) return;
         const face = faces.get(caption.speaker) ?? null;
-        if (!face) standIn("table.words.caption-face-pictures");
         const rows = captionRows(caption);
         const minWidthCaps = caption.place.heightM > 0 ? (caption.place.widthM / caption.place.heightM) * captionSize(rows, c).heightCaps : 0;
         const faceTag = face ? "f" : "s";
@@ -490,14 +489,30 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       });
     }
 
-    // The name of the hand: directly under the fan as the eyes see it, fixed to it, turned square and level to the eyes,
-    // and a little nearer than the cards so the fan never hides it.
+    // The name of the hand (or the 3 s refusal line, B397 d): directly under the fan as the eyes see it,
+    // fixed to it, turned square and level to the eyes, and a little nearer than the cards so the fan never hides it.
+    // Never overlaps an active caption plate or the serve's landing zone (x in [-0.51, 0.51], z in [-0.101, 0.29]).
     handSheet.visible = false;
-    const fan = u.handName ? playerCardsBox(world) : null;
-    if (u.handName && fan) {
-      const handKey = `hand|${u.handName}`;
-      const { texture, card } = cardOf(handKey, () => handNameCard(u.handName as string, capPx));
-      mid.set((fan.min[0] + fan.max[0]) / 2, (fan.min[1] + fan.max[1]) / 2, (fan.min[2] + fan.max[2]) / 2);
+    const refusalText = (u as { refusalLine?: string | null }).refusalLine ?? null;
+    const plateText = refusalText ?? u.handName;
+    const fan = plateText ? playerCardsBox(world) : null;
+    // When a refusal fires with no cards in hand yet (e.g. during ante), use the default player-fan seat spot.
+    const anchorBox =
+      fan ??
+      (refusalText
+        ? {
+            min: [-0.08, c.seat.tableHeightM + 0.14, 0.44] as Vec3,
+            max: [0.08, c.seat.tableHeightM + 0.22, 0.50] as Vec3,
+          }
+        : null);
+    if (plateText && anchorBox) {
+      const handKey = `hand|${plateText}`;
+      const { texture, card } = cardOf(handKey, () => handNameCard(plateText, capPx));
+      mid.set(
+        (anchorBox.min[0] + anchorBox.max[0]) / 2,
+        (anchorBox.min[1] + anchorBox.max[1]) / 2,
+        (anchorBox.min[2] + anchorBox.max[2]) / 2,
+      );
       sight.set(mid.x - eye[0], mid.y - eye[1], mid.z - eye[2]);
       const away = Math.max(sight.length(), 1e-6);
       sight.divideScalar(away);
@@ -508,7 +523,11 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       if (down.lengthSq() < 1e-8) down.set(0, 0, 1);
       down.normalize();
       // How far the fan's box reaches down the view and toward the eyes, from its middle.
-      const half = [(fan.max[0] - fan.min[0]) / 2, (fan.max[1] - fan.min[1]) / 2, (fan.max[2] - fan.min[2]) / 2];
+      const half = [
+        (anchorBox.max[0] - anchorBox.min[0]) / 2,
+        (anchorBox.max[1] - anchorBox.min[1]) / 2,
+        (anchorBox.max[2] - anchorBox.min[2]) / 2,
+      ];
       const reachDown = Math.abs(down.x) * half[0] + Math.abs(down.y) * half[1] + Math.abs(down.z) * half[2];
       const reachNear = Math.abs(sight.x) * half[0] + Math.abs(sight.y) * half[1] + Math.abs(sight.z) * half[2];
       const near = Math.max(away - reachNear, away / 2);
@@ -524,12 +543,31 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       }
       capM = capMetresFor(card.widthCaps, card.heightCaps, Math.hypot(near, drop), c.captions.textHeightDegrees);
       heightM = card.heightCaps * capM;
+      const widthM = card.widthCaps * capM;
       mid.set(eye[0], eye[1], eye[2]).addScaledVector(sight, near).addScaledVector(down, drop);
+      if (refusalText) {
+        // Keep the refusal plate clear of the serve's landing zone (z <= 0.29) and every active caption plate.
+        const minZClear = 0.29 + heightM * 0.5 + 0.02;
+        if (mid.z < minZClear) mid.z = minZClear;
+        for (let stepTry = 0; stepTry < 6; stepTry++) {
+          const overlapsCap = u.captions.some((cap) => {
+            if (!cap.place) return false;
+            return (
+              Math.abs(mid.x - cap.place.p[0]) < (widthM + cap.place.widthM) * 0.5 + 0.015 &&
+              Math.abs(mid.y - cap.place.p[1]) < (heightM + cap.place.heightM) * 0.5 + 0.015 &&
+              Math.abs(mid.z - cap.place.p[2]) < 0.08
+            );
+          });
+          if (!overlapsCap) break;
+          mid.y -= heightM * 0.6;
+          mid.z = Math.max(mid.z, minZClear);
+        }
+      }
       const at: Vec3 = [mid.x, mid.y, mid.z];
       show(handSheet, texture, card);
       handSheet.position.copy(mid);
       handSheet.quaternion.fromArray(turnedTo(eye, at, camUp));
-      handSheet.scale.set(card.widthCaps * capM, heightM, 1);
+      handSheet.scale.set(widthM, heightM, 1);
       if (roughUnlit) {
         handSheet.updateMatrix();
         roughUnlit.addQuad(3, handKey, card.pixels, handSheet.matrix);

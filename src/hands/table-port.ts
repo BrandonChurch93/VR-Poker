@@ -96,7 +96,7 @@ export const realTablePort = (): TablePort => {
       const hand = side(held[0])!;
       const thing = world.hands[hand].holds === FAN_ID ? moreOf(world)[hand]?.thing : null;
       const pose = thing ?? fanThing(gripPoseOf(world.hands[hand].wrist));
-      return { id: FAN_ID, kind: "fan", p: pose.p, q: pose.q, ...FAN_SIZE, flat: true, where: "hand" };
+      return { id: FAN_ID, kind: "fan", p: pose.p, q: pose.q, ...FAN_SIZE, flat: true, where: "hand", count: held.length };
     }
     const row = lyingRow(world);
     // the row is taken up when every card dealt to him has landed
@@ -104,7 +104,7 @@ export const realTablePort = (): TablePort => {
     const q = row[Math.floor(row.length / 2)].q;
     const mid: Vec3 = [0, 0, 0];
     for (const t of row) for (let a = 0; a < 3; a++) mid[a] += t.p[a] / row.length;
-    return { id: FAN_ID, kind: "fan", p: add(mid, rot(q, [0, 0, FAN_OUT_M])), q, ...FAN_SIZE, flat: true, where: "table" };
+    return { id: FAN_ID, kind: "fan", p: add(mid, rot(q, [0, 0, FAN_OUT_M])), q, ...FAN_SIZE, flat: true, where: "table", count: row.length };
   };
   const cardOf = (t: Thing): PlayerCard => ({
     id: t.id,

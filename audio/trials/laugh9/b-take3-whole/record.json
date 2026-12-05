@@ -1,0 +1,391 @@
+{
+ "what": "Vince's laugh alone, cut b: call 3's take whole. For Brandon's ear (the lead's mail B503, Dec 5, 2026). NOT SHIPPED and not in the game. How it sounds is UNKNOWN until he has heard it.",
+ "written": "Dec 5, 2026, 12:35 AM MT",
+ "row": "C6.21",
+ "says": "call 3's take whole",
+ "key": "b",
+ "name": "b-take3-whole",
+ "call": 3,
+ "sent": "[bursts out laughing, loud, fast and breathless, cannot stop] Hahahahaha!",
+ "model": "eleven_v4",
+ "historyItem": "Vlgm4MmE0YFwA8v6Y3Cf",
+ "charged": 70,
+ "take": "audio/voice/source/peanut.note.laugh3.wav",
+ "takeSha256": "19ae11e6837757e3e362374a790832054acc3cd9a723aa4399e068f8a971e7cc",
+ "start": 4.54,
+ "end": 8.67,
+ "seconds": 4.13,
+ "startBy": "where the scene's cutter placed the join after the row before: after the first measured silence after its last word",
+ "endBy": "the end of the work cut (the take's laughing whole)",
+ "fadeAtEnd": {
+  "milliseconds": 5,
+  "shape": "linear (ffmpeg afade, its default curve)",
+  "levelOfTheLastFiveMsBeforeTheFadeDb": -73.5,
+  "levelOfTenMsAroundTheEndDb": -73.5,
+  "against": "the work cut's loudest sample",
+  "note": "the whole work cut: its end is the scene cutter's, with the same 5 ms fade"
+ },
+ "fadeAtStart": {
+  "milliseconds": 5
+ },
+ "runsOfTheWorkCut": [
+  [
+   0.05,
+   1.98
+  ],
+  [
+   2.18,
+   3.73
+  ],
+  [
+   3.89,
+   4
+  ]
+ ],
+ "runs": [
+  [
+   0.05,
+   1.98
+  ],
+  [
+   2.18,
+   3.73
+  ],
+  [
+   3.89,
+   4
+  ]
+ ],
+ "pulses": [
+  {
+   "start": 0.04,
+   "peak": 0.29,
+   "end": 0.33,
+   "level": -12,
+   "underLoudest": 1.9
+  },
+  {
+   "start": 0.33,
+   "peak": 0.43,
+   "end": 0.45,
+   "level": -20.7,
+   "underLoudest": 10.6
+  },
+  {
+   "start": 0.45,
+   "peak": 0.56,
+   "end": 0.59,
+   "level": -12.1,
+   "underLoudest": 2
+  },
+  {
+   "start": 0.59,
+   "peak": 0.83,
+   "end": 0.87,
+   "level": -13.4,
+   "underLoudest": 3.3
+  },
+  {
+   "start": 0.88,
+   "peak": 0.91,
+   "end": 0.93,
+   "level": -33.5,
+   "underLoudest": 23.4
+  },
+  {
+   "start": 1.02,
+   "peak": 1.17,
+   "end": 1.21,
+   "level": -19.1,
+   "underLoudest": 9
+  },
+  {
+   "start": 1.22,
+   "peak": 1.42,
+   "end": 1.5,
+   "level": -10.1,
+   "underLoudest": 0
+  },
+  {
+   "start": 1.5,
+   "peak": 1.69,
+   "end": 1.74,
+   "level": -12.2,
+   "underLoudest": 2.1
+  },
+  {
+   "start": 1.74,
+   "peak": 1.81,
+   "end": 1.85,
+   "level": -28.3,
+   "underLoudest": 18.2
+  },
+  {
+   "start": 1.85,
+   "peak": 1.95,
+   "end": 1.99,
+   "level": -14.1,
+   "underLoudest": 4
+  },
+  {
+   "start": 2.17,
+   "peak": 2.28,
+   "end": 2.31,
+   "level": -22.7,
+   "underLoudest": 12.6
+  },
+  {
+   "start": 2.33,
+   "peak": 2.6,
+   "end": 2.74,
+   "level": -11.4,
+   "underLoudest": 1.3
+  },
+  {
+   "start": 2.74,
+   "peak": 2.86,
+   "end": 3.01,
+   "level": -11,
+   "underLoudest": 0.9
+  },
+  {
+   "start": 3.02,
+   "peak": 3.13,
+   "end": 3.2,
+   "level": -12.4,
+   "underLoudest": 2.3
+  },
+  {
+   "start": 3.3,
+   "peak": 3.44,
+   "end": 3.48,
+   "level": -13.1,
+   "underLoudest": 3
+  },
+  {
+   "start": 3.6,
+   "peak": 3.69,
+   "end": 3.74,
+   "level": -13.9,
+   "underLoudest": 3.8
+  },
+  {
+   "start": 3.89,
+   "peak": 3.97,
+   "end": 4,
+   "level": -15.9,
+   "underLoudest": 5.8
+  }
+ ],
+ "pulsesBy": {
+  "how": "slices of 10 ms by RMS, evened over 3 slices; a slice sounds within 25 dB of the loudest; two tops are two pulses where the level between them falls 6 dB or more under the lower top (pipeline/sound/lib/laugh.mjs, laughPulses)",
+  "times": "seconds from the start of this file, to 10 ms: where the pulse starts, where it is loudest (peak), where it ends",
+  "level": "the pulse's loudest evened slice, RMS, in dB against full scale, read on the cut before the ship's level (the shipped file is lower by the ship's gain, the same for every pulse); underLoudest is how far that is under the loudest pulse of this file, and holds at any gain",
+  "note": "MEASURED from the cut. The row has no word, so this is what a face can wear (the lead's mail B511, Dec 5, 2026). Whether each pulse is heard as a beat of the laugh is UNKNOWN: nobody has heard it."
+ },
+ "secondsOfLaughingLeftOut": 0,
+ "marks": [
+  {
+   "name": "laugh: one unbroken run",
+   "pass": true,
+   "value": 1.93,
+   "detail": "the longest unbroken run is 1.93 s (at least 0.8 s asked); 3 runs: 0.05 to 1.98 s (1.93 s); 2.18 to 3.73 s (1.55 s); 3.89 to 4.00 s (0.11 s); counted in slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined"
+  },
+  {
+   "name": "laugh: no silence inside",
+   "pass": true,
+   "value": 0.20000000000000018,
+   "detail": "the widest silence between the first and the last sound is 0.20 s (under 0.3 s asked); the silences: 0.20, 0.16 s"
+  },
+  {
+   "name": "laugh: length",
+   "pass": false,
+   "value": 4.13,
+   "detail": "the cut is 4.130 s long (at least 1.2 s and no longer than 4 s asked)"
+  },
+  {
+   "name": "laugh: no word heard",
+   "pass": true,
+   "value": 1,
+   "detail": "small.en heard \"Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah Hahahahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah H\"; medium.en heard \"HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA\". No word of the direction, of the row before or of the words cut away is heard; one hearing alone hears another word (small.en: h), which fails nothing by itself and is named here. STATED by a tool, not a hearing"
+  },
+  {
+   "name": "laugh: peak and loudness",
+   "pass": true,
+   "value": 0,
+   "detail": "true peak 0.0 dB, turned down by 1 dB to ship at or under -1 dB (the rule of every voice cut: `ship` holds mix.truePeakMaxDb); loudness -16.2 LUFS, which the game brings to mix.voiceLufs by the list's number; loudest sample -0.0 dB; 0 runs at full scale. The shipped files are measured again by `ship` and read back"
+  }
+ ],
+ "marksPass": false,
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "each": [
+   {
+    "model": "small.en",
+    "heard": "Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah Hahahahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah H"
+   },
+   {
+    "model": "medium.en",
+    "heard": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA"
+   }
+  ],
+  "note": "STATED by a tool, not a hearing"
+ },
+ "cut": {
+  "file": "audio/trials/laugh9/b-take3-whole/cuts/C6.21.wav",
+  "bytes": 396558,
+  "sha256": "947fe483cb34ba86ec3eafc1e6ad0c046650ebf85ceb7d71311b5b891ec8cd83",
+  "seconds": 4.13,
+  "samplePeakDb": 0,
+  "truePeakDb": 0,
+  "lufs": -16.2
+ },
+ "level": {
+  "gainDb": -1.2,
+  "peakHold": {
+   "limitDb": -1,
+   "before": {
+    "opus": -1.3,
+    "mp3": -0.9
+   },
+   "turnedDownDb": 0.2,
+   "after": {
+    "opus": -1.1,
+    "mp3": -1.4
+   },
+   "steps": 1,
+   "held": true
+  },
+  "voiceLufs": -19,
+  "truePeakMaxDb": -1
+ },
+ "files": {
+  "opus": {
+   "file": "audio/trials/laugh9/b-take3-whole/opus/voice/C6.21.ogg",
+   "bytes": 35823,
+   "sha256": "dc293d4dfe4d5613",
+   "seconds": 4.13,
+   "channels": 1,
+   "rate": 48000,
+   "peakDb": -1.1,
+   "readBack": {
+    "pass": true,
+    "lines": [
+     "PASS: the shipped file decodes: 198240 samples at 48000 Hz",
+     "PASS: the shipped file's length: 4.130 s on disk against 4.130 s of its source (off by 0.000 s; allowed 0.03 s)",
+     "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+    ]
+   },
+   "lufs": -17.4,
+   "timing": "audio/trials/laugh9/b-take3-whole/opus/voice/C6.21.json",
+   "sha256Whole": "dc293d4dfe4d5613cfc5ee7ff5768e56c1c0558c4b7b61d4ff15a42678757048",
+   "gainInTheMix": {
+    "gainDb": -1.6,
+    "by": "loudness",
+    "heldDb": 0
+   }
+  },
+  "mp3": {
+   "file": "audio/trials/laugh9/b-take3-whole/mp3/voice/C6.21.mp3",
+   "bytes": 33620,
+   "sha256": "cc0f9215f8b2ce69",
+   "seconds": 4.13,
+   "channels": 1,
+   "rate": 48000,
+   "peakDb": -1.4,
+   "readBack": {
+    "pass": true,
+    "lines": [
+     "PASS: the shipped file decodes: 198240 samples at 48000 Hz",
+     "PASS: the shipped file's length: 4.130 s on disk against 4.130 s of its source (off by 0.000 s; allowed 0.03 s)",
+     "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+    ]
+   },
+   "lufs": -17.7,
+   "timing": "audio/trials/laugh9/b-take3-whole/mp3/voice/C6.21.json",
+   "sha256Whole": "cc0f9215f8b2ce69762a8bd47843d2f902ff78550b19b06b74217f74448692c4",
+   "gainInTheMix": {
+    "gainDb": -1.3,
+    "by": "loudness",
+    "heldDb": 0
+   }
+  }
+ },
+ "readBackPass": true,
+ "entry": {
+  "id": "C6.21",
+  "piece": "peanut",
+  "speaker": "Vince",
+  "kind": "line",
+  "source": "audio/trials/laugh9/b-take3-whole/cuts/levelled/C6.21.wav",
+  "gainDb": -1.2,
+  "peakHold": {
+   "limitDb": -1,
+   "before": {
+    "opus": -1.3,
+    "mp3": -0.9
+   },
+   "turnedDownDb": 0.2,
+   "after": {
+    "opus": -1.1,
+    "mp3": -1.4
+   },
+   "steps": 1,
+   "held": true
+  },
+  "seconds": 4.13,
+  "timing": {
+   "passed": true,
+   "state": "no words",
+   "by": "nothing to time",
+   "why": "the row has no spoken word",
+   "toleranceSeconds": 0.1,
+   "sound": {
+    "from": 0.03,
+    "to": 4.01
+   },
+   "firstWordAfterSound": null,
+   "words": []
+  },
+  "files": {
+   "opus": {
+    "file": "audio/trials/laugh9/b-take3-whole/opus/voice/C6.21.ogg",
+    "bytes": 35823,
+    "sha256": "dc293d4dfe4d5613",
+    "seconds": 4.13,
+    "channels": 1,
+    "rate": 48000,
+    "peakDb": -1.1,
+    "readBack": {
+     "pass": true,
+     "lines": [
+      "PASS: the shipped file decodes: 198240 samples at 48000 Hz",
+      "PASS: the shipped file's length: 4.130 s on disk against 4.130 s of its source (off by 0.000 s; allowed 0.03 s)",
+      "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+     ]
+    },
+    "lufs": -17.4,
+    "timing": "audio/trials/laugh9/b-take3-whole/opus/voice/C6.21.json"
+   },
+   "mp3": {
+    "file": "audio/trials/laugh9/b-take3-whole/mp3/voice/C6.21.mp3",
+    "bytes": 33620,
+    "sha256": "cc0f9215f8b2ce69",
+    "seconds": 4.13,
+    "channels": 1,
+    "rate": 48000,
+    "peakDb": -1.4,
+    "readBack": {
+     "pass": true,
+     "lines": [
+      "PASS: the shipped file decodes: 198240 samples at 48000 Hz",
+      "PASS: the shipped file's length: 4.130 s on disk against 4.130 s of its source (off by 0.000 s; allowed 0.03 s)",
+      "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+     ]
+    },
+    "lufs": -17.7,
+    "timing": "audio/trials/laugh9/b-take3-whole/mp3/voice/C6.21.json"
+   }
+  }
+ }
+}

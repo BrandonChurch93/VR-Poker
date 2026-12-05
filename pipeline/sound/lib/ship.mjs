@@ -929,6 +929,8 @@ export const shipSound = (row, ctx) => {
 
 /** The first words of the two flags the timing check gives a voice row (kit/addenda/009, section 4; Decision B48). */
 export const TIMING_NOT_PASSED = "the timing that ships did not pass the check";
+/** The first words of the flag of a line whose words a hearing placed (the lead's ruling B544 (5)). */
+export const TIMING_SECOND_WAY = "the words were placed by a second way, a hearing's word times";
 export const TIMING_LATE = "the first word starts late after the file's first sound";
 
 /**
@@ -978,7 +980,7 @@ export const shipVoice = (rowId, ctx) => {
   const t = timing.timing;
   return {
     id: rowId, piece: timing.piece, speaker: timing.speaker, kind: timing.kind, source: path.relative(ctx.root, own), gainDb: r1(g.gainDb + made.extraDb), ...(made.peakHold ? { peakHold: made.peakHold } : {}), seconds: timing.seconds,
-    timing: { passed: t.passed, state: t.state, by: t.by, why: t.why, toleranceSeconds: t.toleranceSeconds, sound: t.sound, firstWordAfterSound: t.firstWordAfterSound, ...(t.endMovedToTheSound ? { endMovedToTheSound: t.endMovedToTheSound.words } : {}), ...(t.movedBy ? { movedBy: { start: t.movedBy.start, end: t.movedBy.end } } : {}), words: timing.wordTimes },
+    timing: { passed: t.passed, state: t.state, by: t.by, why: t.why, toleranceSeconds: t.toleranceSeconds, sound: t.sound, firstWordAfterSound: t.firstWordAfterSound, ...(t.endMovedToTheSound ? { endMovedToTheSound: t.endMovedToTheSound.words } : {}), ...(t.secondWay ? { secondWay: { model: t.secondWay.model, rule: t.secondWay.rule } } : {}), ...(t.movedBy ? { movedBy: { start: t.movedBy.start, end: t.movedBy.end } } : {}), words: timing.wordTimes },
     files,
     ...(byLevel ? { joinByLevel: byLevel } : {}),
   };
@@ -990,6 +992,7 @@ export const timingFlags = (e) => {
   if (!t) return [];
   const out = [];
   if (t.passed !== true) out.push(`${TIMING_NOT_PASSED} (kit/addenda/009, section 4): ${t.state}; ${t.why}. The file ships with the service's times as they came, marked \`timing.passed: false\`; the take is not failed and not made again (Decision B48)`);
+  if (t.secondWay) out.push(`${TIMING_SECOND_WAY} (${t.secondWay.rule}): ${t.why}. The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words`);
   if (typeof t.firstWordAfterSound === "number" && t.firstWordAfterSound > t.toleranceSeconds + 1e-9) out.push(`${TIMING_LATE} (Decision B48): "${t.words[0].w}" starts at ${t.words[0].start} s, the file sounds from ${t.sound.from} s, ${t.firstWordAfterSound} s apart, more than ${t.toleranceSeconds} s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again`);
   return out;
 };
@@ -1152,7 +1155,7 @@ export const listenFirstOf = (m) => {
   // The voice rows named by the speech-to-text check (kit/addenda/009, section 5): faults by both hearings first,
   // then rows heard with another word, then (Decision B39) rows passed with a breath syllable, at the very tail.
   const voice = (m.voice ?? []).filter((e) => e.listenFirst?.length);
-  const timed = (w) => String(w).startsWith(TIMING_NOT_PASSED) || String(w).startsWith(TIMING_LATE) || String(w).startsWith(JOIN_BY_LEVEL);
+  const timed = (w) => String(w).startsWith(TIMING_NOT_PASSED) || String(w).startsWith(TIMING_LATE) || String(w).startsWith(TIMING_SECOND_WAY) || String(w).startsWith(JOIN_BY_LEVEL);
   const timedOnly = (e) => e.listenFirst.every(timed);
   const tailOf = (e) => !timedOnly(e) && e.listenFirst.every((w) => timed(w) || String(w).startsWith(VOICE_TAIL));
   const faultOf = (e) => e.listenFirst.some((w) => String(w).startsWith(VOICE_FAULT));

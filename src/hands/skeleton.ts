@@ -53,7 +53,7 @@ export const HAND = {
   /** Left-wrist dorsal watch colliders (stand-in band + sculpted watch case top), wrist frame. */
   watchColliders: [
     { at: [0, 0.018, 0.035] as Vec3, r: 0.006 },
-    { at: [0, 0.016, 0.002] as Vec3, r: 0.008 },
+    { at: [0, 0.016, 0.0125] as Vec3, r: 0.008 },
   ],
 } as const;
 export const FINGER_BEND_TOTAL = HAND.bend[0] + HAND.bend[1] + HAND.bend[2];

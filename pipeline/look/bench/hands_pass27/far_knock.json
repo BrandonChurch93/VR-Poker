@@ -1,0 +1,58 @@
+{
+ "what": "the knock key: ticks from the press to the strike, the bare spot at the pointer and the farthest spot tried (28.3 cm from it)",
+ "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+ "tickHz": 60,
+ "cornerSpot": [
+  -0.1,
+  0.74,
+  0.15999999999999998
+ ],
+ "atPointer": {
+  "covered": false,
+  "pointer": [
+   0.1,
+   0.74,
+   0.36
+  ],
+  "wristAtPress": [
+   0.1456879,
+   0.8507007,
+   0.4395988
+  ],
+  "pressTick": 66,
+  "strikeTick": 85,
+  "ticksFromPressToStrike": 19,
+  "secondsFromPressToStrike": 0.317,
+  "struckAt": [
+   0.1038805,
+   0.74,
+   0.3684263
+  ],
+  "struckFromPointerM": 0.0093,
+  "strikeSpeed": 1.4256
+ },
+ "farthest": {
+  "covered": true,
+  "pointer": [
+   0.1,
+   0.74,
+   0.36
+  ],
+  "wristAtPress": [
+   0.1456879,
+   0.8507007,
+   0.4395988
+  ],
+  "pressTick": 66,
+  "strikeTick": 89,
+  "ticksFromPressToStrike": 23,
+  "secondsFromPressToStrike": 0.383,
+  "struckAt": [
+   -0.0945076,
+   0.74,
+   0.1674762
+  ],
+  "struckFromPointerM": 0.2737,
+  "strikeSpeed": 1.4256
+ }
+}

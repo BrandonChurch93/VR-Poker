@@ -145,11 +145,21 @@ describe("(4) Vince's laugh, C6.21: one run, not four sounds", () => {
   });
   it("a run with small dips under 0.15 s is still one run; a cut of 3.2 s or 3.54 s passes the length and a cut over 4 s fails it (kit/addenda/013, M65)", () => {
     let run = silence(1.5);
-    for (const at of [0.1, 0.3, 0.5, 0.7]) run = add(run, burst(1.5, at, 120, 300)); // dips of 0.08 s
+    for (const at of [0.1, 0.3, 0.5, 0.7, 0.9]) run = add(run, burst(1.5, at, 120, 300)); // dips of 0.08 s: one run of 0.92 s
     expect(failed(marksLaugh(run, rate))).toEqual([]);
     expect(failed(marksLaugh(add(silence(3.2), burst(3.2, 0.1, 1200, 300)), rate))).toEqual([]);
     expect(failed(marksLaugh(add(silence(3.54), burst(3.54, 0.1, 1200, 300)), rate))).toEqual([]); // D2.10's length, in the piece he called perfect
     expect(failed(marksLaugh(add(silence(4.0), burst(4.0, 0.1, 1200, 300)), rate))).toEqual([]);
     expect(failed(marksLaugh(add(silence(4.05), burst(4.05, 0.1, 1200, 300)), rate))).toEqual(["laugh: length"]);
+  });
+  it("Brandon's word of Dec 4, 2026 (the ninth owner's brief, Job 1): the longest run at least 0.8 s, the cut at least 1.2 s", () => {
+    // The take of Dec 2 passed the old mark of 0.3 s with a longest run of 0.52 s, and he heard "heh (pause) heh (pause)".
+    expect(failed(marksLaugh(add(silence(1.6), burst(1.6, 0.1, 520, 300)), rate))).toEqual(["laugh: one unbroken run"]);
+    expect(failed(marksLaugh(add(silence(1.6), burst(1.6, 0.1, 790, 300)), rate))).toEqual(["laugh: one unbroken run"]);
+    expect(failed(marksLaugh(add(silence(1.6), burst(1.6, 0.1, 800, 300)), rate))).toEqual([]);
+    // A cut under 1.2 s misses the length, whatever its run.
+    expect(failed(marksLaugh(add(silence(1.19), burst(1.19, 0.1, 900, 300)), rate))).toEqual(["laugh: length"]);
+    expect(failed(marksLaugh(add(silence(1.2), burst(1.2, 0.1, 900, 300)), rate))).toEqual([]);
+    expect(marksLaugh(add(silence(1.2), burst(1.2, 0.1, 900, 300)), rate)[2].detail).toContain("at least 1.2 s and no longer than 4 s");
   });
 });

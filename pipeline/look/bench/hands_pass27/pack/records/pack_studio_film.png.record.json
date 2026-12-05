@@ -1,0 +1,245 @@
+{
+  "made": "Dec 4, 2026, 8:27 PM MT",
+  "agent": "lead",
+  "commit": "3d639befd08368e54d3ccccd5fe5fb9dc2ee4b62",
+  "configSha256": "750a2e1e2652662e1c975cb28768d3d79a6a9fdecdfd747fb312ec23ab7959b5",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the hands' fixed test view pack_studio",
+  "marks": null,
+  "tier": "film",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "handsDir": "/home/user/workspace/VR-Poker/public/models/hands",
+  "smallShadows": true,
+  "view": "pack_studio",
+  "page": "studio",
+  "camera": {
+    "place": [
+      0,
+      1.12,
+      1.2999999999999998
+    ],
+    "aim": [
+      0,
+      1.12,
+      -0.6
+    ],
+    "fov": 13.417210106897317
+  },
+  "mmPerPx": 0.29100000000000004,
+  "note": "the open hand; a pinch with a bottle cap in it",
+  "hands": [
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          -0.30438600000000005,
+          1.0626730000000002,
+          -0.6
+        ],
+        "q": [
+          0,
+          -0.7071067811865475,
+          0.7071067811865476,
+          0
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "grip": "open hand",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [],
+      "joints": {
+        "wrist": [
+          -0.30439,
+          1.06267,
+          -0.6
+        ],
+        "thumb-tip": [
+          -0.2358,
+          1.13203,
+          -0.57523
+        ],
+        "index-finger-tip": [
+          -0.27039,
+          1.19667,
+          -0.6
+        ],
+        "middle-finger-tip": [
+          -0.29539,
+          1.20767,
+          -0.6
+        ],
+        "ring-finger-tip": [
+          -0.32039,
+          1.19617,
+          -0.6
+        ],
+        "pinky-finger-tip": [
+          -0.34289,
+          1.17517,
+          -0.6
+        ],
+        "middle-finger-phalanx-proximal": [
+          -0.29539,
+          1.13467,
+          -0.6
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          -0.153066,
+          1.0626730000000002,
+          -0.6
+        ],
+        "q": [
+          -0.4351621464935993,
+          -0.5573454101893038,
+          0.5573454101893037,
+          -0.4351621464935993
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.45359999999999995,
+        0.42160000000000003,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "around": 0,
+      "grip": "pinch holding a bottle cap",
+      "gripName": "pinch",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "cap",
+          "deepestMm": 1.46,
+          "pointsOver1mm": 19,
+          "pointsWithin20mm": 9323,
+          "deepestInHandMm": [
+            -34.6,
+            -41.8,
+            -78.2
+          ],
+          "deepestAtRestMm": [
+            -65.1,
+            -34.7,
+            -66
+          ],
+          "deepestBone": "thumb-phalanx-distal",
+          "pointsOver1mmByBone": {
+            "thumb-phalanx-distal": 19
+          }
+        }
+      ],
+      "joints": {
+        "wrist": [
+          -0.15307,
+          1.06267,
+          -0.6
+        ],
+        "thumb-tip": [
+          -0.17464,
+          1.14177,
+          -0.55943
+        ],
+        "index-finger-tip": [
+          -0.18725,
+          1.17404,
+          -0.55672
+        ],
+        "middle-finger-tip": [
+          -0.20238,
+          1.12061,
+          -0.5808
+        ],
+        "ring-finger-tip": [
+          -0.19849,
+          1.12204,
+          -0.60058
+        ],
+        "pinky-finger-tip": [
+          -0.18917,
+          1.12725,
+          -0.62463
+        ],
+        "middle-finger-phalanx-proximal": [
+          -0.15088,
+          1.13467,
+          -0.59127
+        ]
+      }
+    }
+  ],
+  "things": [
+    {
+      "kind": "cap",
+      "shape": "disc",
+      "size": [
+        0.026,
+        0.006,
+        0.026
+      ],
+      "pose": {
+        "p": [
+          -0.18768845782567095,
+          1.1515015199435117,
+          -0.5599767750562815
+        ],
+        "q": [
+          -0.5573454101893038,
+          0.43516214649359924,
+          -0.43516214649359924,
+          -0.5573454101893037
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "calls": 433,
+    "triangles": 12788546,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 33,
+    "textures": 32,
+    "programs": 32,
+    "perSample": {
+      "calls": 26,
+      "triangles": 799282
+    }
+  },
+  "seconds": 212
+}

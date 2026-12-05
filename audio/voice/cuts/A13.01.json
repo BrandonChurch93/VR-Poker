@@ -1,0 +1,233 @@
+{
+ "id": "A13.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.A13.m02",
+ "take": "rest.A13.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[loud, outraged, to the ceiling] Who dealt this?",
+ "scene": {
+  "file": "audio/voice/source/rest.A13.m02.take1.wav",
+  "start": 0.06,
+  "end": 1.55
+ },
+ "seconds": 1.49,
+ "words": {
+  "start": 0.021,
+  "end": 1.408
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "W",
+   "start": 0.04,
+   "end": 0.081
+  },
+  {
+   "c": "h",
+   "start": 0.081,
+   "end": 0.161
+  },
+  {
+   "c": "o",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": " ",
+   "start": 0.181,
+   "end": 0.483
+  },
+  {
+   "c": "d",
+   "start": 0.483,
+   "end": 0.624
+  },
+  {
+   "c": "e",
+   "start": 0.624,
+   "end": 0.644
+  },
+  {
+   "c": "a",
+   "start": 0.644,
+   "end": 0.685
+  },
+  {
+   "c": "l",
+   "start": 0.685,
+   "end": 0.745
+  },
+  {
+   "c": "t",
+   "start": 0.745,
+   "end": 0.765
+  },
+  {
+   "c": " ",
+   "start": 0.765,
+   "end": 0.866
+  },
+  {
+   "c": "t",
+   "start": 0.866,
+   "end": 0.906
+  },
+  {
+   "c": "h",
+   "start": 0.906,
+   "end": 1.047
+  },
+  {
+   "c": "i",
+   "start": 1.047,
+   "end": 1.107
+  },
+  {
+   "c": "s",
+   "start": 1.107,
+   "end": 1.148
+  },
+  {
+   "c": "?",
+   "start": 1.148,
+   "end": 1.148
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Who",
+   "start": 0.04,
+   "end": 0.181
+  },
+  {
+   "w": "dealt",
+   "start": 0.483,
+   "end": 0.765
+  },
+  {
+   "w": "this?",
+   "start": 0.866,
+   "end": 1.148
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "cf10e1f7b058d6f2",
+  "sound": {
+   "from": 0.03,
+   "to": 1.37
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "this?",
+    "by": 0.035,
+    "timing": 0.901,
+    "tool": 0.866
+   },
+   "end": {
+    "w": "this?",
+    "by": 0.233,
+    "timing": 1.381,
+    "tool": 1.148
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.017,
+   "end": 0.021
+  },
+  {
+   "c": "W",
+   "start": 0.021,
+   "end": 0.101
+  },
+  {
+   "c": "h",
+   "start": 0.101,
+   "end": 0.181
+  },
+  {
+   "c": "o",
+   "start": 0.181,
+   "end": 0.261
+  },
+  {
+   "c": " ",
+   "start": 0.261,
+   "end": 0.501
+  },
+  {
+   "c": "d",
+   "start": 0.501,
+   "end": 0.541
+  },
+  {
+   "c": "e",
+   "start": 0.541,
+   "end": 0.581
+  },
+  {
+   "c": "a",
+   "start": 0.581,
+   "end": 0.661
+  },
+  {
+   "c": "l",
+   "start": 0.661,
+   "end": 0.741
+  },
+  {
+   "c": "t",
+   "start": 0.741,
+   "end": 0.821
+  },
+  {
+   "c": " ",
+   "start": 0.821,
+   "end": 0.901
+  },
+  {
+   "c": "t",
+   "start": 0.901,
+   "end": 1.021
+  },
+  {
+   "c": "h",
+   "start": 1.021,
+   "end": 1.141
+  },
+  {
+   "c": "i",
+   "start": 1.141,
+   "end": 1.261
+  },
+  {
+   "c": "s",
+   "start": 1.261,
+   "end": 1.381
+  },
+  {
+   "c": "?",
+   "start": 1.381,
+   "end": 1.408
+  }
+ ]
+}

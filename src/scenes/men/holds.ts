@@ -1,0 +1,141 @@
+// WHAT THE TABLE ASKS OF A BUILT MAN TO CARRY HIS CARDS AND HIS GLASS (the lead's rulings B505 and B510).
+// Sal's way, for Vince and for Donnie: the table reads the man's left hold as it reads Sal's (`readHoldLPose` of
+// `man.body.holds.L`, src/scenes/table/draw.ts), asks here for the fan's frame from that pose and gives it to
+// `fanCardPose` (src/scenes/table/cards.ts); in a sip it carries its own glass from its rest by the turn and the
+// move of the hold of the hand that lifts it, between the steps `grab` and `back` of the performance
+// (`salSipGlassPose`, src/scenes/table/glass.ts; each man's steps are in his built/glass.json, in the form of
+// src/scenes/sal/built/glass.json).
+// The fan's frame is the hold's pose with one fixed step and turn on it, so the cards ride the hand in every
+// pose of every action: the middle card of five stands where the middle card of the man's own fan mesh stood
+// (src/scenes/vince/puppet/props.ts, src/scenes/donnie/built/props.ts), to the millimetre.
+// No three.js is imported here.
+import type { Quat, Vec3 } from "../../core/world";
+import type { Pose } from "../../core/world";
+import { qMul, qTurn, qUnit } from "../table/kinds";
+import { builtDonnieState } from "../donnie/built";
+import donnieGlass from "../donnie/built/glass.json";
+import { builtState as builtVinceState } from "../vince/built";
+import vinceGlass from "../vince/built/glass.json";
+
+export type HeldMan = "Vince" | "Donnie";
+
+/** The performance and the step a built man shows, as his `drawAt` returns it. */
+export interface HeldNow {
+  name: string;
+  step: number;
+  as: string;
+}
+
+/** The steps of one sip between which the glass is in the hand (as Sal's rows: carried while grab < step < back). */
+export interface GlassRow {
+  /** The last step with the glass at rest on the felt; the hold's pose at this step is the one it is carried from. */
+  grab: number;
+  /** The first step with the glass at rest again. */
+  back: number;
+  /** The performance's count of steps; a clip of another length carries no glass. */
+  steps: number;
+}
+
+/** A turn from Euler angles in three.js' default order (XYZ), as the men's own fans are placed. */
+const qEuler = (x: number, y: number, z: number): Quat => {
+  const c1 = Math.cos(x / 2), c2 = Math.cos(y / 2), c3 = Math.cos(z / 2);
+  const s1 = Math.sin(x / 2), s2 = Math.sin(y / 2), s3 = Math.sin(z / 2);
+  return [s1 * c2 * c3 + c1 * s2 * s3, c1 * s2 * c3 - s1 * c2 * s3, c1 * c2 * s3 + s1 * s2 * c3, c1 * c2 * c3 - s1 * s2 * s3];
+};
+const add = (a: Readonly<Vec3>, b: Readonly<Vec3>): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+
+/** How far below a card's middle the table's fan turns (FAN.pivotM of src/scenes/table/cards.ts; a test holds the two equal). */
+export const FAN_PIVOT_BELOW_MIDDLE_M = 0.075;
+
+interface OwnFan {
+  /** The man's own fan group in his left hold: its place and its turn (Euler XYZ). */
+  at: Vec3;
+  euler: Vec3;
+  /** The middle card in the group: its middle and its turn (Euler XYZ). */
+  cardAt: Vec3;
+  cardEuler: Vec3;
+  /** True where the cards' backs are on the card's own +z (the table's frame wants the faces on +z). */
+  backsOnPlusZ: boolean;
+}
+/** Vince's own fan (src/scenes/vince/puppet/props.ts, buildCardFan): faces on +z. */
+const VINCE_FAN: OwnFan = { at: [0, 0.05, 0.02], euler: [-0.14, 0.16, 0.04], cardAt: [0, 0.036, 0], cardEuler: [0.08, 0, 0], backsOnPlusZ: false };
+/** Donnie's own fan (src/scenes/donnie/built/props.ts): backs on +z; the middle card 0.44 of its 88 mm above the pivot. */
+const DONNIE_FAN: OwnFan = { at: [0.014, 0.026, 0.01], euler: [0.16, 0.42, -0.2], cardAt: [0, 0.088 * 0.44, -0.0028], cardEuler: [0, 0, 0], backsOnPlusZ: true };
+
+/** The fixed step and turn from a left hold's frame to the table's fan frame (z the faces' way, y up the cards). */
+const fanInHold = (own: OwnFan): Pose => {
+  const qGroup = qEuler(own.euler[0], own.euler[1], own.euler[2]);
+  let q = qMul(qGroup, qEuler(own.cardEuler[0], own.cardEuler[1], own.cardEuler[2]));
+  // Half a turn about the cards' upright where the backs are on +z: y stays up the cards, z goes to the faces.
+  if (own.backsOnPlusZ) q = qMul(q, [0, 1, 0, 0]);
+  const middle = add(own.at, qTurn(qGroup, own.cardAt));
+  const up = qTurn(q, [0, 1, 0]);
+  return { p: [middle[0] - up[0] * FAN_PIVOT_BELOW_MIDDLE_M, middle[1] - up[1] * FAN_PIVOT_BELOW_MIDDLE_M, middle[2] - up[2] * FAN_PIVOT_BELOW_MIDDLE_M], q: qUnit(q) };
+};
+const FAN_IN_HOLD: Readonly<Record<HeldMan, Pose>> = { Vince: fanInHold(VINCE_FAN), Donnie: fanInHold(DONNIE_FAN) };
+
+/**
+ * The frame of a man's fan of cards for `fanCardPose`, from the pose of his left hold (`readHoldLPose` of
+ * `man.body.holds.L`), in the space that pose is in. Pure: the same step and turn on the hold in every pose.
+ */
+export const fanHoldOf = (man: HeldMan, holdL: Readonly<Pose>): Pose => {
+  const inHold = FAN_IN_HOLD[man];
+  return { p: add(holdL.p, qTurn(holdL.q, inHold.p)), q: qUnit(qMul(holdL.q, inHold.q)) };
+};
+
+const GLASS_ROWS: Readonly<Record<HeldMan, Readonly<Record<string, GlassRow>>>> = { Vince: vinceGlass.performances, Donnie: donnieGlass.performances };
+
+/** The row of a man's sip that `now` plays, or null: not a sip of his, held and not played, or a clip of another length. */
+export const glassRowOf = (man: HeldMan, now: Readonly<HeldNow>, clipSteps?: number): GlassRow | null => {
+  if (now.as !== "PLAYS") return null;
+  const row = GLASS_ROWS[man][now.name];
+  if (!row) return null;
+  if (clipSteps !== undefined && clipSteps !== row.steps) return null;
+  return row;
+};
+
+/** True while the man's hand carries the glass off the felt. */
+export const holdsGlassAt = (man: HeldMan, now: Readonly<HeldNow>, clipSteps?: number): boolean => {
+  const row = glassRowOf(man, now, clipSteps);
+  return row !== null && now.step > row.grab && now.step < row.back;
+};
+
+/** The built man as the table uses Sal: his root, his holds, his clips, his pose at a tick and at a step. */
+export interface HeldBody {
+  root: { updateMatrixWorld(force?: boolean): void };
+  body: { holds: { L: unknown; R: unknown } };
+  clips: ReadonlyMap<string, { steps: number }>;
+  drawAt(world: never, tick: number): { now: HeldNow };
+  pose(name: string, step: number): void;
+}
+
+export interface ManHolds<M extends HeldBody = HeldBody> {
+  name: HeldMan;
+  /** The built man (as `builtState().man` of Sal's): `drawAt(world, tick)` gives `{ now }`; `body.holds.L` and `.R`. */
+  man: M;
+  /** The fan's frame for `fanCardPose` from the pose of `man.body.holds.L`. */
+  fanHold(holdL: Readonly<Pose>): Pose;
+  /** The hand that lifts the glass: read `man.body.holds[glassHand]` for the carry. */
+  glassHand: "L" | "R";
+  /** The steps of the sip `now` plays (`grab`, `back`, `steps`), or null. */
+  glassRow(now: Readonly<HeldNow>, clipSteps?: number): GlassRow | null;
+  /** True while the hand carries the glass (grab < step < back). */
+  holdsGlass(now: Readonly<HeldNow>, clipSteps?: number): boolean;
+}
+
+/**
+ * What the table asks of one built man, or null while his stand-in is drawn (no built files, or one missing):
+ * the table then keeps the cards and the glass where its own rules put them.
+ */
+export const heldBy = (name: HeldMan) => {
+  const man = name === "Vince" ? builtVinceState().man : builtDonnieState().man;
+  if (!man) return null;
+  return {
+    name,
+    man,
+    fanHold: (holdL: Readonly<Pose>) => fanHoldOf(name, holdL),
+    glassHand: "R" as const,
+    glassRow: (now: Readonly<HeldNow>, clipSteps?: number) => glassRowOf(name, now, clipSteps),
+    holdsGlass: (now: Readonly<HeldNow>, clipSteps?: number) => holdsGlassAt(name, now, clipSteps),
+  };
+};
