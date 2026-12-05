@@ -3,10 +3,10 @@
 // the words issue <= 2 main draw calls and 0 draws in the lamp's shadow pass, while leaving the film tier untouched.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { clockNumbers, config } from "../src/core/config";
+import { clockNumbers, config, type Tier } from "../src/core/config";
 import { markStandIn } from "../src/core/parts";
 import { createRandom } from "../src/core/random";
-import { emptyWorld, stillInputs, type Ctx, type FrameInfo, type Stage, type Thing, type Tier, type World } from "../src/core/world";
+import { emptyWorld, stillInputs, type Ctx, type FrameInfo, type Stage, type Thing, type World } from "../src/core/world";
 import { LINES } from "../src/talk/data";
 import { system } from "../src/ui/system";
 import { buildWords, rankingCardTexture } from "../src/ui/words3d";

@@ -56,8 +56,10 @@ describe("caption 3D body and lit edges (B401 1c, Fault 2)", () => {
     w.ui.captions = [
       {
         speaker: "Vince",
+        lineId: "vince-1",
         text: "Check.",
-        until: 100,
+        fromTick: 1,
+        toTick: 100,
         place: { p: [-0.42, 0.84, 0.08], q: [0, 0.35, 0, 0.9367], widthM: 0.28, heightM: 0.08, atEdge: false, sinceTick: 1 },
       },
     ];
@@ -79,8 +81,10 @@ describe("caption 3D body and lit edges (B401 1c, Fault 2)", () => {
     w.ui.captions = [
       {
         speaker: "Vince",
+        lineId: "vince-1",
         text: "Check.",
-        until: 100,
+        fromTick: 1,
+        toTick: 100,
         place: { p: [-0.42, 0.84, 0.08], q: [0, 0.35, 0, 0.9367], widthM: 0.28, heightM: 0.08, atEdge: false, sinceTick: 1 },
       },
     ];

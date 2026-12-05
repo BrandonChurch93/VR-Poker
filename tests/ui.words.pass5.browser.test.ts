@@ -75,7 +75,6 @@ describe("pass 5 in-world words in the browser", () => {
           speaker: { min: [pos[0] - 0.1, pos[1] - 0.1, pos[2] - 0.1], max: [pos[0] + 0.1, pos[1] + 0.1, pos[2] + 0.1] },
           faces: [],
           cards: null,
-          others: [],
           widthCaps: 18,
           heightCaps: 3.4,
         },

@@ -224,7 +224,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
 };
 
 // The drawing, in a browser only: the file with three.js in it is loaded by build and by nothing else.
-let words: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
+let words: { draw(world: Readonly<World>, frame: FrameInfo): void; ready: Promise<void> } | null = null;
 const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const { buildWords } = await import("./words3d");
   words = buildWords(stage, ctx);
