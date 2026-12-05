@@ -494,13 +494,22 @@ const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: st
  */
 export const WHISKEY_LOOK = {
   /** Each is a multiple of the whiskey's own painted colour (the props file's picture), red, green, blue. */
-  core: [0.3, 0.22, 0.03],
+  core: [0.3, 0.25, 0.025],
   side: [0.9, 1.0, 0.5],
   /** How far the light on the column's side is taken as the light on a level top, 0 to 1. */
   through: 0.8,
   foot: [1.25, 1.5, 0.9],
-  /** The whiskey's wall glows in its lowest 7 mm over the vessel's inner floor (V1's reads (210,119,23) there, (105,47,13) over it). */
-  glow: [1.3, 1.5, 0.1],
+  /**
+   * The whiskey's wall is lit amber, brighter toward the foot (the lead's B736, 2b): it glows most at the vessel's
+   * inner floor and the glow falls off over `glowTall` metres up. V1's reads (155,96,36) just over the foot and
+   * (102,56,22) in the middle of the wall. A glass's painted foot covers the lowest 6.5 mm over its inner floor
+   * (pipeline/blender/table/prop_textures.py, FOOT_PAINT.topV), so the glow must reach higher than that to be seen.
+   */
+  glow: [1.4, 1.9, 0.12],
+  glowTall: 0.03,
+  /** Just under its top the wall is thin whiskey over the far wall's light, not a dark line: this much of the way to `side`, in the `underTall` metres under the top. */
+  under: 0.6,
+  underTall: 0.012,
   /**
    * The level top falls from pale to amber (the lead's B714, 2): pale and more see-through at its far edge
    * (`topFar`, `coverFar`), amber at the edge toward the eye (`top`); V1's reads (157,120,77) far and
@@ -650,8 +659,10 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
           float wFoot = vWhiskeyOver.y > 0.0 ? 1.0 - smoothstep( vWhiskeyOver.y - 0.003, vWhiskeyOver.y + 0.001, vWhiskeyOver.x ) : smoothstep( -0.2, -0.5, vWhiskeyAt.y );
           vec3 wWall = mix( ${vec3Of(w.side)}, ${vec3Of(w.core)}, wDeep );
           wWall = mix( wWall, ${vec3Of(w.foot)}, wFoot * 0.7 );
-          float wGlow = vWhiskeyOver.y > 0.0 ? ( 1.0 - smoothstep( vWhiskeyOver.y + 0.001, vWhiskeyOver.y + 0.008, vWhiskeyOver.x ) ) * ( 1.0 - wFoot ) : 0.0;
+          float wGlow = vWhiskeyOver.y > 0.0 ? ( 1.0 - smoothstep( vWhiskeyOver.y + 0.001, vWhiskeyOver.y + ${glsl(w.glowTall)}, vWhiskeyOver.x ) ) * ( 1.0 - wFoot ) : 0.0;
           wWall = mix( wWall, ${vec3Of(w.glow)}, wGlow * 0.8 );
+          float wUnder = 1.0 - smoothstep( 0.0, ${glsl(w.underTall)}, ( 0.5 - vWhiskeyAt.y ) * vWhiskeyOver.z );
+          wWall = mix( wWall, ${vec3Of(w.side)}, wUnder * ${glsl(w.under)} * ( 1.0 - wFoot ) );
           float wFar = smoothstep( -0.7, 0.9, vWhiskeyFar );
           vec3 wLevel = mix( mix( ${vec3Of(w.top)}, ${vec3Of(w.topFar)}, wFar ), ${vec3Of(w.line)}, smoothstep( 0.84, 0.98, length( vWhiskeyAt.xz ) ) * 0.6 );
           // Three bent streaks of light on the top, turned by the vessel's own turn.
@@ -669,7 +680,7 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
         #include <emissivemap_fragment>`,
       );
   };
-  mat.customProgramCacheKey = () => "table/whiskey-v6";
+  mat.customProgramCacheKey = () => "table/whiskey-v7";
   return mat;
 };
 
