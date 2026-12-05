@@ -1190,11 +1190,16 @@ def signed_inside(P2, poly):
 
 
 HLF = np.array(Hh["hairlineFront"], dtype=float) * 1e-3
+for _ in range(int(Hh.get("hairlineFrontRounds", 0))):          # the hairline's corners cut round; the loop's closing points stay
+    line, cut = HLF[1:-3], [HLF[1]]
+    for a_, b_ in zip(line[:-1], line[1:]):
+        cut += [0.75 * a_ + 0.25 * b_, 0.25 * a_ + 0.75 * b_]
+    HLF = np.vstack([HLF[:1], cut, line[-1:], HLF[-3:]])
 
 
 def hair_sd(Q):
     wb = smooth(Hh["frontUntilYM"][0], Hh["frontUntilYM"][1], Q[:, 1])
-    sdv = wb * signed_inside(Q[:, [1, 2]], HL) + (1 - wb) * signed_inside(np.c_[np.abs(Q[:, 0]), Q[:, 2]], HLF)
+    sdv = wb * signed_inside(Q[:, [1, 2]], HL) + (1 - wb) * signed_inside(np.c_[Q[:, 0], Q[:, 2]], HLF)
     on_ear = (np.abs(Q[:, 0]) > eb["xOver"]) & (Q[:, 1] > eb["y"][0]) & (Q[:, 1] < eb["y"][1]) & (Q[:, 2] > eb["z"][0]) & (Q[:, 2] < eb["z"][1])
     sdv[on_ear | np.isnan(sdv)] = -1.0
     return sdv
