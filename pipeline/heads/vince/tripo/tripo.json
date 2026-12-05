@@ -180,6 +180,20 @@
   ],
   "lensMm": 110,
   "sensorMm": 24,
+  "f2Panels": {
+   "note": "F2's four faces: the panel's column and row of the sheet's two by two, and the middle of its four eye corners in the panel's own pixels (read by a face-landmark net from a copy)",
+   "rest": {"at": [0, 0], "eyeMidPx": [599.67, 391.36]},
+   "laugh": {"at": [1, 0], "eyeMidPx": [599.5, 388.1]},
+   "scowl": {"at": [0, 1], "eyeMidPx": [598.6, 384.0]},
+   "sideEye": {"at": [1, 1], "eyeMidPx": [599.3, 389.1]}
+  },
+  "picks": {
+   "note": "which of F2's panels a pick of laugh_faces.ts is laid beside",
+   "laughPeak": "laugh",
+   "smile": "laugh",
+   "blink": "rest"
+  },
+  "tornOverM": 0.004,
   "hair": {
    "closePx": 2,
    "v1Box": [

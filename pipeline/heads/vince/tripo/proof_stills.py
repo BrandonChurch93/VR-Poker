@@ -1,16 +1,19 @@
 """Brandon's head of Vince, still: front and side through the old head's proof camera, under the old proof's lamp.
-  blender --background --factory-startup --python pipeline/heads/vince/tripo/proof_stills.py -- <head.glb> <out folder> <name> [samples]
+  blender --background --factory-startup --python pipeline/heads/vince/tripo/proof_stills.py -- <head.glb> <out folder> <name> [samples] [faces json] [pick]
+With a faces json (laugh_faces.ts's) and a pick's name the head wears that pick's shapes, as the faces' player gave them.
 The head alone (no body), in its own frame (the root's step is taken off, as the old proof stills had none).
 Nothing is written on a picture."""
 import bpy, json, os, sys
 from mathutils import Vector
 A = sys.argv[sys.argv.index("--") + 1:]
 GLB, OUT, NAME = A[0], A[1], A[2]; SAMPLES = int(A[3]) if len(A) > 3 else 48
+SHAPES = json.load(open(A[4]))["picks"][A[5]]["shapes"] if len(A) > 5 else {}
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = json.load(open(os.path.join(HERE, "tripo.json")))["proof"]
 PR = json.load(open(os.path.join(HERE, "..", "vince.json")))["proofs"]
 LAMP, GROUND = PR["lamp"], PR["groundRgb"]
 os.makedirs(OUT, exist_ok=True)
+WORN = {}
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o)
 bpy.ops.import_scene.gltf(filepath=GLB)
@@ -20,6 +23,10 @@ for o in bpy.data.objects:
     if o.type == "MESH":
         for p in o.data.polygons:
             p.use_smooth = True
+        if o.data.shape_keys:
+            for kb in o.data.shape_keys.key_blocks:
+                if kb.name in SHAPES:
+                    kb.value = SHAPES[kb.name]; WORN[kb.name] = SHAPES[kb.name]
 
 
 def lin8(c):
@@ -43,7 +50,7 @@ lo = bpy.data.objects.new("key", L); lo.location = tuple(LAMP["atM"]); sc.collec
 lo.rotation_euler = (Vector((0, 0, -0.03)) - lo.location).to_track_quat("-Z", "Y").to_euler()
 cam = bpy.data.cameras.new("cam"); cam.sensor_fit, cam.sensor_height, cam.lens = "VERTICAL", T["sensorMm"], T["lensMm"]
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
-rec = {"metresPerPixel": T["views"]["front"][1] / T["size"][1], "samples": SAMPLES, "views": {}}
+rec = {"metresPerPixel": T["views"]["front"][1] / T["size"][1], "samples": SAMPLES, "shapesWorn": WORN, "shapesAskedAndNotInTheFile": sorted(set(SHAPES) - set(WORN)), "views": {}}
 for view, (c, h, d) in T["views"].items():
     L.energy = LAMP["watts"] * (PR.get("lampSide", {}).get("wattsShare", 1.0) if view == "side" else 1.0)
     sc.render.resolution_x, sc.render.resolution_y = T["size"]; sc.render.resolution_percentage = 100
