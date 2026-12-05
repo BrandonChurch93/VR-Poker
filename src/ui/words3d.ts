@@ -25,7 +25,7 @@ import { helpOnWrist } from "./help";
 import { capMetresFor, turnedTo } from "./placer";
 import { captionRows, helpFoldStateOf, playerCardsBox } from "./system";
 import { ui } from "./tuning";
-import { captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
+import { CARD_DARK_FLOOR, CARD_DARK_TINT, captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
 import { watchSeat } from "../hands/watch-seat";
 import { buildWatch3D } from "./watch3d";
 
@@ -369,8 +369,10 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     if (roughUnlit) roughUnlit.begin();
 
     // Captions, where the ui system hung them. Switched off by the address in a capture (captions.captureSwitch).
-    let lampOn = true;
-    if (roughUnlit) {
+    const lampLevel = world.room.lamp.on ? Math.max(0, Math.min(1, world.room.lamp.level)) : 0;
+    const darkShare = 1 - lampLevel;
+    let lampOn = lampLevel > 0.05;
+    if (roughUnlit && lampOn) {
       let top: THREE.Object3D = stage.root;
       while (top.parent) top = top.parent;
       let sawLamp = false;
@@ -383,6 +385,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       });
       if (sawLamp) lampOn = anyLit;
     }
+    const effectiveDark = lampOn ? darkShare : 1;
+    // B912 (2): portrait on speech plate at half its lit level (~0.50x L) when lamp is out (1.0 lit).
+    const portraitDim = effectiveDark > 0.001 ? 1 - (roughBatch ? 0.20 : 0.16) * effectiveDark : 1;
     captionSheets.forEach((s) => (s.visible = false));
     captionBodies.forEach((b) => (b.visible = false));
     if (frame.captions && u.captionsOn) {
@@ -393,9 +398,10 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         const rows = captionRows(caption);
         const minWidthCaps = caption.place.heightM > 0 ? (caption.place.widthM / caption.place.heightM) * captionSize(rows, c).heightCaps : 0;
         const faceTag = face ? "f" : "s";
-        const capKey = `caption|${caption.speaker}|${faceTag}|${caption.text}|${Math.round(minWidthCaps * 10)}`;
+        const dimTag = Math.round(portraitDim * 100);
+        const capKey = `caption|${caption.speaker}|${faceTag}|${dimTag}|${caption.text}|${Math.round(minWidthCaps * 10)}`;
         const { texture, card } = cardOf(capKey, () =>
-          captionCard({ rows, face, speaker: caption.speaker, capPx, minWidthCaps }, c),
+          captionCard({ rows, face, speaker: caption.speaker, capPx, minWidthCaps, portraitDim }, c),
         );
         show(s, texture, card);
         const texAspect = card.pixels.width / Math.max(1, card.pixels.height);
@@ -451,6 +457,13 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       const wrist = world.hands.left.wrist;
       wristTurn.fromArray(wrist.q);
       show(helpSheet, texture, card);
+      // B912 (2): dark-only warm parchment floor on held help card (0 when lamp is on; L 80-110 paper, <= 25 ink).
+      if (!roughBatch && helpSheet instanceof THREE.Mesh && helpSheet.material instanceof THREE.MeshStandardMaterial) {
+        const hm = helpSheet.material;
+        hm.emissiveMap = hm.map;
+        hm.emissive.setHex(effectiveDark > 0.001 ? CARD_DARK_TINT : 0x000000);
+        hm.emissiveIntensity = CARD_DARK_FLOOR * effectiveDark;
+      }
       // Standing pose rotates smoothly -86 deg around local Z (along the forearm) and folds to 22% height when foldDown = 1.
       helpFoldRot.setFromAxisAngle(Z_AXIS, -foldDown * ((86 * Math.PI) / 180));
       helpSheet.quaternion.copy(wristTurn).multiply(onWrist).multiply(helpFoldRot);
@@ -507,7 +520,22 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         helpTabMatrixWorld: helpTabMatrix,
         helpKey: roughHelpKey,
         helpPixels: roughHelpPixels,
+        darkShare: effectiveDark,
       });
+    }
+
+    // B912 (2): dark-only warm parchment floor on held ranking_card face (0 when lamp is on or card lies on felt).
+    const rkThing = world.things.list.find((t) => t.kind === "ranking_card");
+    const rkFace = stage.root.getObjectByName("ranking_card face");
+    if (rkFace instanceof THREE.Mesh && rkFace.material instanceof THREE.MeshStandardMaterial) {
+      const rkDark = rkThing?.heldBy ? effectiveDark : 0;
+      const rm = rkFace.material;
+      if (rm.emissiveMap !== rm.map) {
+        rm.emissiveMap = rm.map;
+        rm.needsUpdate = true;
+      }
+      rm.emissive.setHex(rkDark > 0.001 ? CARD_DARK_TINT : 0x000000);
+      rm.emissiveIntensity = CARD_DARK_FLOOR * rkDark;
     }
 
     // B555 (4): Refusal plate uses the caption's own plate (ground, letters, brass rim, 6 mm body, room tint)

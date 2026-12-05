@@ -4,7 +4,7 @@
 // Both meshes have castShadow = false so the words contribute 0 draws to the lamp's shadow pass.
 // Pure deterministic Uint8ClampedArray blitting (no DOM, no clock, no Math.random).
 import * as THREE from "three";
-import { watchFaceCard } from "./cards";
+import { watchFaceCard, watchFaceLume } from "./cards";
 import { WATCH_GEOM } from "./watch3d";
 
 export interface RgbaPixels {
@@ -502,7 +502,14 @@ export interface RoughLitUpdate {
   helpTabMatrixWorld: THREE.Matrix4;
   helpKey: string | null;
   helpPixels: RgbaPixels | null;
+  /** B912 (2): 1 - lampLevel (0 when lit, 1 when lamp is out). */
+  darkShare?: number;
 }
+
+/** B912 (2): Dark-room floor constants (0.0 when lamp is on; warm parchment L 90-100, watch lume L 55-80). */
+export const CARD_DARK_FLOOR = 0.175;
+export const CARD_DARK_TINT = 0xe0cfa8;
+export const WATCH_LUME_FLOOR = 0.16;
 
 /**
  * Room-lit rough-tier watch (256x256 atlas: dial + solid white) plus a separate lazy help-card mesh
@@ -513,6 +520,7 @@ export class RoughLitWordsBatch {
   readonly mesh: THREE.Mesh;
   readonly helpMesh: THREE.Mesh;
   private readonly atlas = new RgbaAtlas(256, 256);
+  private readonly lumeAtlas = new RgbaAtlas(256, 256);
   private helpAtlas: RgbaAtlas | null = null;
   private helpWhiteUv: UvRect = { u0: 0, v0: 0, u1: 0, v1: 0 };
   private readonly watchPart: BakedPart;
@@ -552,6 +560,9 @@ export class RoughLitWordsBatch {
   constructor() {
     const whiteUv = this.atlas.fillSolid(WHITE_SLOT.x, WHITE_SLOT.y, WHITE_SLOT.w, WHITE_SLOT.h, 255, 255, 255, 255);
     const dialUv = this.atlas.blit(watchFaceCard(192, 0, 60), DIAL_SLOT.x, DIAL_SLOT.y, DIAL_SLOT.maxW, DIAL_SLOT.maxH);
+    this.lumeAtlas.fillSolid(0, 0, 256, 256, 0, 0, 0, 255);
+    this.lumeAtlas.blit(watchFaceLume(192, 0, 60), DIAL_SLOT.x, DIAL_SLOT.y, DIAL_SLOT.maxW, DIAL_SLOT.maxH);
+    this.lumeAtlas.flush();
     this.lastDialSecond = 0;
 
     // Watch hardware + dial in watch-local coordinates, matching src/ui/watch3d.ts (B569/B594: no strap, flush on WATCH_SEAT).
@@ -618,6 +629,7 @@ export class RoughLitWordsBatch {
 
     this.material = new THREE.MeshStandardMaterial({
       map: this.atlas.texture,
+      emissiveMap: this.lumeAtlas.texture,
       color: 0xffffff,
       vertexColors: true,
       emissive: 0x000000,
@@ -746,12 +758,14 @@ export class RoughLitWordsBatch {
       this.helpWhiteUv = atlas.fillSolid(4, src.height + 8, 16, 16, 255, 255, 255, 255);
       this.helpAtlas = atlas;
       this.helpMaterial.map = atlas.texture;
+      this.helpMaterial.emissiveMap = atlas.texture;
       this.helpMaterial.needsUpdate = true;
     }
     return this.helpAtlas;
   }
 
   update(u: RoughLitUpdate): void {
+    const darkShare = Math.max(0, Math.min(1, u.darkShare ?? 0));
     const watchDst = {
       positions: this.positions,
       normals: this.normals,
@@ -765,8 +779,12 @@ export class RoughLitWordsBatch {
     if (u.watchVisible) {
       if (u.dialSecond !== this.lastDialSecond) {
         this.atlas.blit(watchFaceCard(192, u.dialSecond, 1), DIAL_SLOT.x, DIAL_SLOT.y, DIAL_SLOT.maxW, DIAL_SLOT.maxH);
+        this.lumeAtlas.blit(watchFaceLume(192, u.dialSecond, 1), DIAL_SLOT.x, DIAL_SLOT.y, DIAL_SLOT.maxW, DIAL_SLOT.maxH);
+        this.lumeAtlas.flush();
         this.lastDialSecond = u.dialSecond;
       }
+      this.material.emissive.setHex(darkShare > 0.001 ? 0xffffff : 0x000000);
+      this.material.emissiveIntensity = WATCH_LUME_FLOOR * darkShare;
       const next = this.appendInto(watchDst, this.watchPart, u.watchMatrixWorld, vOff, iOff);
       vOff = next.vOff;
       iOff = next.iOff;
@@ -791,6 +809,8 @@ export class RoughLitWordsBatch {
         this.helpUv = hAtlas.blit(u.helpPixels, 4, 4, hAtlas.width - 8, hAtlas.height - 28);
         this.lastHelpKey = u.helpKey;
       }
+      this.helpMaterial.emissive.setHex(darkShare > 0.001 ? CARD_DARK_TINT : 0x000000);
+      this.helpMaterial.emissiveIntensity = CARD_DARK_FLOOR * darkShare;
       const helpDst = {
         positions: this.helpPositions,
         normals: this.helpNormals,
@@ -821,6 +841,7 @@ export class RoughLitWordsBatch {
     this.geometry.dispose();
     this.material.dispose();
     this.atlas.dispose();
+    this.lumeAtlas.dispose();
     this.helpGeometry.dispose();
     this.helpMaterial.dispose();
     this.helpAtlas?.dispose();

@@ -108,6 +108,8 @@ export const captionCard = (
     standIn?: boolean;
     /** Fixed width in capital-letter heights so multi-part lines keep one plate width and the face disc never hops. */
     minWidthCaps?: number;
+    /** B912 (2): scales portrait luminance when lamp is out (1.0 lit, ~0.5 dark). */
+    portraitDim?: number;
   },
   cfg?: ShowcaseConfig,
 ): WordCard => {
@@ -127,7 +129,18 @@ export const captionCard = (
   const pixels = makePixels(width, height);
   drawBacking(pixels, "soft", capPx, args.standIn);
   if (c.captions.facePicture) {
-    const portrait = args.face ?? speakerPortrait(args.speaker, Math.max(88, faceSize));
+    let portrait = args.face ?? speakerPortrait(args.speaker, Math.max(88, faceSize));
+    const dim = args.portraitDim ?? 1;
+    if (dim < 0.999) {
+      const scaled = new Uint8ClampedArray(portrait.data.length);
+      for (let i = 0; i < portrait.data.length; i += 4) {
+        scaled[i] = Math.round(portrait.data[i] * dim);
+        scaled[i + 1] = Math.round(portrait.data[i + 1] * dim);
+        scaled[i + 2] = Math.round(portrait.data[i + 2] * dim);
+        scaled[i + 3] = portrait.data[i + 3];
+      }
+      portrait = { width: portrait.width, height: portrait.height, data: scaled };
+    }
     drawRound(pixels, edgeX + faceSize / 2, height / 2, faceSize / 2, portrait, PORTRAIT_RIM);
   }
   const textX = edgeX + faceSize + gap;
@@ -994,6 +1007,120 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
         pr = pr + (178 - pr) * a;
         pg = pg + (148 - pg) * a;
         pb = pb + (88 - pb) * a;
+      }
+
+      data[i] = clampB(pr);
+      data[i + 1] = clampB(pg);
+      data[i + 2] = clampB(pb);
+    }
+  }
+
+  return pixels;
+};
+
+/**
+ * B912 (2): Dark-room lume emissive map for the 1980s analog watch dial.
+ * Pure black everywhere except the 12/3/6/9 numerals and the hour/minute/second hand lume bars
+ * in warm greenish-yellow 1980s tritium/radium lume, scaled by (1 - lampLevel) so lit rooms are untouched.
+ */
+export const watchFaceLume = (size: number, tick: number, tickHz = 60): Pixels => {
+  const s = Math.max(128, Math.round(size));
+  const pixels = makePixels(s, s);
+  const { data } = pixels;
+  // Clear to opaque black so non-lume dial area emits 0 in the dark
+  for (let i = 0; i < data.length; i += 4) {
+    data[i] = 0;
+    data[i + 1] = 0;
+    data[i + 2] = 0;
+    data[i + 3] = 255;
+  }
+  const cx = (s - 1) / 2;
+  const cy = (s - 1) / 2;
+  const r = s * 0.485;
+
+  const baseSec = 10 * 3600 + 9 * 60 + 20;
+  const elapsed = Math.max(0, tick) / Math.max(1, tickHz);
+  const totalSec = baseSec + elapsed;
+  const sec = Math.floor(totalSec) % 60;
+  const min = (totalSec / 60) % 60;
+  const hr = (totalSec / 3600) % 12;
+
+  const hrAngle = (hr / 12) * Math.PI * 2 - Math.PI / 2;
+  const minAngle = (min / 60) * Math.PI * 2 - Math.PI / 2;
+  const secAngle = (sec / 60) * Math.PI * 2 - Math.PI / 2;
+
+  // 1980s greenish-yellow lume for numerals 12, 3, 6, 9
+  const numCap = Math.max(12, Math.round(s * 0.19));
+  const lumeNum: Colour = [190, 224, 132];
+  const drawNum = (label: string, nx: number, ny: number) => {
+    const w = measureText(label, numCap);
+    const tx = cx + nx - w / 2;
+    const ty = cy + ny + numCap * 0.46;
+    drawText(pixels, label, tx, ty, numCap, lumeNum);
+    drawText(pixels, label, tx + 0.8, ty, numCap, lumeNum, 0.72);
+  };
+  drawNum("12", 0, -r * 0.61);
+  drawNum("3", r * 0.62, 0);
+  drawNum("6", 0, r * 0.61);
+  drawNum("9", -r * 0.62, 0);
+
+  // Hour, minute, and faint second hand lume bars
+  const hx = cx + Math.cos(hrAngle) * r * 0.48;
+  const hy = cy + Math.sin(hrAngle) * r * 0.48;
+  const hbx = cx - Math.cos(hrAngle) * r * 0.04;
+  const hby = cy - Math.sin(hrAngle) * r * 0.04;
+  const mx = cx + Math.cos(minAngle) * r * 0.67;
+  const my = cy + Math.sin(minAngle) * r * 0.67;
+  const mbx = cx - Math.cos(minAngle) * r * 0.04;
+  const mby = cy - Math.sin(minAngle) * r * 0.04;
+  const sx = cx + Math.cos(secAngle) * r * 0.74;
+  const sy = cy + Math.sin(secAngle) * r * 0.74;
+  const sbx = cx - Math.cos(secAngle) * r * 0.08;
+  const sby = cy - Math.sin(secAngle) * r * 0.08;
+
+  const hrW = s * 0.036;
+  const minW = s * 0.026;
+  const secW = s * 0.011;
+  const clampB = (v: number) => (v < 0 ? 0 : v > 255 ? 255 : Math.round(v));
+  const segDist = (px: number, py: number, ax: number, ay: number, bx: number, by: number): number => {
+    const vx = bx - ax;
+    const vy = by - ay;
+    const l2 = vx * vx + vy * vy;
+    const t = l2 > 1e-6 ? Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / l2)) : 0;
+    return Math.hypot(px - (ax + t * vx), py - (ay + t * vy));
+  };
+
+  for (let y = 0; y < s; y++) {
+    for (let x = 0; x < s; x++) {
+      const dist = Math.hypot(x - cx, y - cy);
+      if (dist > r * 0.92) continue;
+      const i = (y * s + x) * 4;
+      let pr = data[i];
+      let pg = data[i + 1];
+      let pb = data[i + 2];
+
+      const dHr = segDist(x, y, hbx, hby, hx, hy);
+      if (dHr < hrW + 1) {
+        const a = Math.min(1, Math.max(0, hrW + 0.5 - dHr));
+        pr = pr + (212 - pr) * a;
+        pg = pg + (240 - pg) * a;
+        pb = pb + (150 - pb) * a;
+      }
+
+      const dMin = segDist(x, y, mbx, mby, mx, my);
+      if (dMin < minW + 1) {
+        const a = Math.min(1, Math.max(0, minW + 0.5 - dMin));
+        pr = pr + (212 - pr) * a;
+        pg = pg + (240 - pg) * a;
+        pb = pb + (150 - pb) * a;
+      }
+
+      const dSec = segDist(x, y, sbx, sby, sx, sy);
+      if (dSec < secW + 1) {
+        const a = Math.min(1, Math.max(0, secW + 0.5 - dSec));
+        pr = pr + (156 - pr) * a;
+        pg = pg + (196 - pg) * a;
+        pb = pb + (108 - pb) * a;
       }
 
       data[i] = clampB(pr);
