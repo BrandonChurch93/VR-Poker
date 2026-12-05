@@ -21788,6 +21788,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:26 AM MT",
    "file": "out/work/sound/rest-cuts/A9.24.take1/A9.24.wav"
+  },
+  "2afd6b4cbab8ffa44f0a97d13d6c6b6e6d66ec3ab90baae1b23ad9dc1dbd1590:small.en": {
+   "text": "Folding, mark the calendar.",
+   "words": [
+    {
+     "w": "Folding,",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.932
+    },
+    {
+     "w": "mark",
+     "start": 1.18,
+     "end": 1.34,
+     "p": 0.965
+    },
+    {
+     "w": "the",
+     "start": 1.34,
+     "end": 1.56,
+     "p": 0.999
+    },
+    {
+     "w": "calendar.",
+     "start": 1.56,
+     "end": 2,
+     "p": 0.945
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:27 AM MT",
+   "file": "audio/voice/source/A6.82.take1.wav"
+  },
+  "d81c0544f017c8e04ed8764fb807ead875206215e4b209ed0484caf968505f9f:small.en": {
+   "text": "Folding, mark the calendar.",
+   "words": [
+    {
+     "w": "Folding,",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.924
+    },
+    {
+     "w": "mark",
+     "start": 0.94,
+     "end": 1.34,
+     "p": 0.963
+    },
+    {
+     "w": "the",
+     "start": 1.34,
+     "end": 1.56,
+     "p": 0.999
+    },
+    {
+     "w": "calendar.",
+     "start": 1.56,
+     "end": 1.98,
+     "p": 0.946
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:27 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.82.take1/A6.82.wav"
   }
  },
  "rows": {
@@ -29934,6 +29998,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:26 AM MT"
+  },
+  "A6.82": {
+   "id": "A6.82",
+   "piece": "rest9",
+   "take": "A6.82.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Folding, mark the calendar.",
+   "cut": {
+    "file": "audio/voice/source/A6.82.take1.wav",
+    "start": 0.01,
+    "end": 2.36
+   },
+   "sha256": "d81c0544f017c8e0",
+   "first": {
+    "model": "small.en",
+    "heard": "Folding, mark the calendar.",
+    "pass": true,
+    "want": [
+     "folding",
+     "mark",
+     "the",
+     "calendar"
+    ],
+    "got": [
+     "folding",
+     "mark",
+     "the",
+     "calendar"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:27 AM MT"
   }
  }
 }
