@@ -1,7 +1,7 @@
 {
  "note": "Made by pipeline/sound/partslist.mjs --write. No call.",
  "total": 783,
- "own": 488,
+ "own": 495,
  "groups": {
   "sound": {
    "rows": 132,
@@ -13,7 +13,7 @@
   },
   "voice": {
    "rows": 645,
-   "own": 353
+   "own": 360
   },
   "mix": {
    "rows": 1,
@@ -1355,10 +1355,24 @@
    ]
   },
   {
+   "part": "sound.voice.A2.03",
+   "files": [
+    "public/audio/opus/voice/A2.03.ogg",
+    "public/audio/mp3/voice/A2.03.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.A2.07",
    "files": [
     "public/audio/opus/voice/A2.07.ogg",
     "public/audio/mp3/voice/A2.07.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A3.01",
+   "files": [
+    "public/audio/opus/voice/A3.01.ogg",
+    "public/audio/mp3/voice/A3.01.mp3"
    ]
   },
   {
@@ -1506,6 +1520,13 @@
    "files": [
     "public/audio/opus/voice/A5.22.ogg",
     "public/audio/mp3/voice/A5.22.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A5.24",
+   "files": [
+    "public/audio/opus/voice/A5.24.ogg",
+    "public/audio/mp3/voice/A5.24.mp3"
    ]
   },
   {
@@ -1866,6 +1887,13 @@
    ]
   },
   {
+   "part": "sound.voice.A8.03",
+   "files": [
+    "public/audio/opus/voice/A8.03.ogg",
+    "public/audio/mp3/voice/A8.03.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.A8.05",
    "files": [
     "public/audio/opus/voice/A8.05.ogg",
@@ -1996,6 +2024,13 @@
    "files": [
     "public/audio/opus/voice/A9.28.ogg",
     "public/audio/mp3/voice/A9.28.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A9.29",
+   "files": [
+    "public/audio/opus/voice/A9.29.ogg",
+    "public/audio/mp3/voice/A9.29.mp3"
    ]
   },
   {
@@ -2227,6 +2262,13 @@
    "files": [
     "public/audio/opus/voice/B1.03.ogg",
     "public/audio/mp3/voice/B1.03.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.B1.04",
+   "files": [
+    "public/audio/opus/voice/B1.04.ogg",
+    "public/audio/mp3/voice/B1.04.mp3"
    ]
   },
   {
@@ -3641,6 +3683,13 @@
    "files": [
     "public/audio/opus/voice/E2.02.ogg",
     "public/audio/mp3/voice/E2.02.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.E2.03",
+   "files": [
+    "public/audio/opus/voice/E2.03.ogg",
+    "public/audio/mp3/voice/E2.03.mp3"
    ]
   },
   {

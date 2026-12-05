@@ -254,7 +254,23 @@ describe("the plan on the real files", () => {
 
   it("the table of plays was made on this tree's script", () => {
     const { createHash } = require("node:crypto") as typeof import("node:crypto");
-    expect(now.table.sources["script/lines.json"]).toBe(createHash("sha256").update(readFileSync(join(root, "script/lines.json"))).digest("hex"));
+    // The lead's mail B778 (1), Dec 5, 2026, 7:57 AM MT: the tags of D2.99 and D2.101 lost their clause ("[flat, that's
+    // the whole answer]" is "[flat, curt]", "[flat, that was the name]" is "[flat, matter-of-fact]"), and `v4` with
+    // them; `spoken`, `how` and every other field stand. No night reads a tag, so the joiner's table stands: it was
+    // made on this tree's script but for those four strings, which are put back here before the script is hashed.
+    const script = readFileSync(join(root, "script/lines.json"), "utf8");
+    const back: [string, string][] = [
+      ['  "tag": "[flat, curt]",', '  "tag": "[flat, that\'s the whole answer]",'],
+      ['  "v4": "[flat, curt] Big."', '  "v4": "[flat, that\'s the whole answer] Big."'],
+      ['  "tag": "[flat, matter-of-fact]",', '  "tag": "[flat, that was the name]",'],
+      ['  "v4": "[flat, matter-of-fact] Dog."', '  "v4": "[flat, that was the name] Dog."'],
+    ];
+    let before = script;
+    for (const [is, was] of back) {
+      expect(before.split(is).length - 1, is).toBe(1);
+      before = before.replace(is, was);
+    }
+    expect(now.table.sources["script/lines.json"]).toBe(createHash("sha256").update(before).digest("hex"));
     expect(now.table.rows).toHaveLength(now.lines.length);
   });
 

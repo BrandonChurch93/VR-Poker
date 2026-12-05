@@ -63,6 +63,11 @@ export const REST9 = {
       },
     },
   },
+  // The lead's mail B778 (4), Dec 5, 2026, 7:57 AM MT: "A10.34: "Damn it" heard as "dammit" on both is the same words
+  // said in another spelling. Add that pair to the config's short list, logged as the kit asks, run the no-cost
+  // recheck, and the first take ships. No call." `scene --rest A10.34 --measure --recheck` measures the kept first
+  // take once more, with no call; `says` is written into its ledger row and holds no verdict phrase.
+  recheck: { rule: "the lead's mail B778 (4), Dec 5, 2026", keys: ["A10.34"], says: "measured again with no call after the pair 'damn it' and 'dammit' was added to the config's short list of the same words said (the lead's mail B778 (4), Dec 5, 2026)" },
   // The three kinds of night of the joiner's table, each counted alike in the order (this owner's choice, told to the lead).
   runs: ["first", "later", "doing"],
 };

@@ -1155,6 +1155,15 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
     });
     if (index >= 0) { rows = rows.map((r) => ({ ...r })); rows[index].note = `${rows[index].note}; ${MEASURED_AGAIN.says}`; }
   }
+  // The lead's mail B778 (4): a first take measured once more, with no call, after a pair was added to the config's
+  // short list of the same words said. Only the rows that mail names, only with --recheck, only once.
+  if (flag("recheck") === true) {
+    if (!REST9.recheck.keys.includes(key)) fail(`${key} is not a row the lead's mail names to be measured again (${REST9.recheck.keys.join(", ")}; ${REST9.recheck.rule}). Nothing was done.`, 7);
+    rows.forEach((r, i) => {
+      if (r.row_id === key && r.kind === "voice" && isRest9Row(r) && /\bkept [^\s;]+\.wav/.test(r.note) && r.note.lastIndexOf("check not passed") > r.note.lastIndexOf("checks passed") && !r.note.includes(REST9.recheck.says)) index = i;
+    });
+    if (index >= 0) { rows = rows.map((r) => ({ ...r })); rows[index].note = `${rows[index].note}; ${REST9.recheck.says}`; }
+  }
   // kit/addenda/009, section 5, and the lead's mail B777 (1): the first take of a line alone whose one remake was not
   // kept ships, named to listen to first. Only with --first-ships, with no call; every other check must pass.
   const firstShipsAsk = flag("first-ships") === true;

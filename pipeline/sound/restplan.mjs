@@ -145,6 +145,14 @@ const run = () => {
   const boughtOnce = (key) => ledger.some((r) => isRest9Row(r) && r.row_id === key);
   const fresh = units.filter((u) => !boughtOnce(u.key));
   const once = units.filter((u) => boughtOnce(u.key));
+  // Of the units bought and not kept, only those with one take so far and a second take ruled (REST9.secondNow) get
+  // one more take in this pass. Until Dec 5, 2026, 8:21 AM MT the table called every one of them "one more take of
+  // each", also those whose two takes were both taken (A6.53, A6.60), the ruled-out ones and those held for their
+  // words: a fault of the ninth owner's, told to the lead in that mail.
+  const takesOf = (key) => ledger.filter((r) => isRest9Row(r) && r.row_id === key && !/failed call|refused|thrown away|cut off/.test(String(r.note ?? ""))).length;
+  const secondKeys = new Set([...REST9.secondNow.keys, ...REST9.secondNow.kit.keys]);
+  const oneMore = once.filter((u) => secondKeys.has(u.key) && takesOf(u.key) < 2);
+  const noMore = once.filter((u) => !oneMore.includes(u));
   const walk = restWalk(fresh, REST9.ceiling, spent);
   const toCome = walk.buy.reduce((t, u) => t + u.credits, 0);
   const rowsOf = (list) => list.reduce((t, u) => t + u.keep.length, 0);
@@ -153,8 +161,9 @@ const run = () => {
   const shareNow = share(voiced);
   const after = new Set([...voiced, ...walk.buy.flatMap((u) => u.keep)]);
   const shareAfter = share(after);
-  const shareOnce = share(new Set([...voiced, ...once.flatMap((u) => u.keep)]));
-  const shareBoth = share(new Set([...after, ...once.flatMap((u) => u.keep)]));
+  const shareOnce = share(new Set([...voiced, ...oneMore.flatMap((u) => u.keep)]));
+  const walk2 = restWalk(fresh, REST9.ceiling, spent + creditsOf(oneMore));
+  const shareBoth = share(new Set([...voiced, ...walk2.buy.flatMap((u) => u.keep), ...oneMore.flatMap((u) => u.keep)]));
   const everything = new Set([...voiced, ...units.flatMap((u) => u.keep)]);
   const shareAll = share(everything);
   const pc = (x) => `${f(x * 100, 1)} in 100`;
@@ -221,8 +230,9 @@ const run = () => {
   L.push(`| today | | ${voiced.size} | | ${pc(shareNow.first.share)} | ${pc(shareNow.later.share)} | ${pc(shareNow.doing.share)} |`);
   L.push(`| the first takes still to come under the ceiling of ${REST9.ceiling} (${spent} charged so far) | ${walk.buy.length} | ${rowsOf(walk.buy)} | ${toCome}, ending at ${walk.credits} | ${pc(shareAfter.first.share)} | ${pc(shareAfter.later.share)} | ${pc(shareAfter.doing.share)} |`);
   L.push(`| first takes a night speaks that do not fit under the ceiling | ${walk.over.length} | ${rowsOf(walk.over)} | ${creditsOf(walk.over)} | | | |`);
-  L.push(`| bought once and not kept: one more take of each, if every one passed (outside the ceiling unless the lead rules) | ${once.length} | ${rowsOf(once)} | ${creditsOf(once)} | ${pc(shareOnce.first.share)} | ${pc(shareOnce.later.share)} | ${pc(shareOnce.doing.share)} |`);
-  L.push(`| both of the two rows above that buy | ${walk.buy.length + once.length} | ${rowsOf(walk.buy) + rowsOf(once)} | ${toCome + creditsOf(once)} | ${pc(shareBoth.first.share)} | ${pc(shareBoth.later.share)} | ${pc(shareBoth.doing.share)} |`);
+  L.push(`| bought once and not kept, its one second take ruled and still to come (inside the ceiling; the lead's mails B766, B777, B778): if every one passed | ${oneMore.length} | ${rowsOf(oneMore)} | ${creditsOf(oneMore)} | ${pc(shareOnce.first.share)} | ${pc(shareOnce.later.share)} | ${pc(shareOnce.doing.share)} |`);
+  L.push(`| the first takes the ceiling buys once those second takes are bought first, as the buyer buys them (${spent} charged + ${creditsOf(oneMore)}): ${walk2.buy.map((u) => u.key).join(", ") || "none"} | ${walk2.buy.length} | ${rowsOf(walk2.buy)} | ${creditsOf(walk2.buy)}, ending at ${walk2.credits} | ${pc(shareBoth.first.share)} | ${pc(shareBoth.later.share)} | ${pc(shareBoth.doing.share)} |`);
+  L.push(`| bought and not kept, no further take in this pass (both takes taken, or ruled out by the lead, or passed and held for its words, or measured again at no call): ${noMore.map((u) => u.key).join(", ") || "none"} | ${noMore.length} | ${rowsOf(noMore)} | ${creditsOf(noMore)} if bought again, which nothing here plans | | | |`);
   L.push(`| every unit bought | ${units.length} | ${units.reduce((t, u) => t + u.keep.length, 0)} | ${asUnits} | ${pc(shareAll.first.share)} | ${pc(shareAll.later.share)} | ${pc(shareAll.doing.share)} |`);
   L.push("");
   L.push(`A share is the plays of rows with a voice over all plays of a night, by the table, over its voice rows (kinds \`line\` and \`sound\`), as the joiner's own sums count it; cues are left out. It is a plan: a take that misses a check ships nothing and lowers it. Still to come inside the ceiling: ${walk.buy.filter((u) => u.how === "scene").length} scenes and ${walk.buy.filter((u) => u.how === "line").length} lines alone; ${shopBought.length} units hold a row of the lead's shop list (${shopBought.reduce((t, u) => t + u.keep.filter((id) => shop.has(id)).length, 0)} of its ${shopAll.rows} rows). Already charged to this job: ${spent} credits. Bought once and not kept: ${once.map((u) => `${u.key} ${u.credits}`).join("; ") || "none"}. A unit that no night of the table speaks (${walk.unplayed.length} units, ${walk.unplayed.reduce((t, u) => t + u.credits, 0)} credits) is not bought inside a ceiling.`);
@@ -254,7 +264,8 @@ const run = () => {
     share: { today: shareNow, afterCeiling: shareAfter, boughtOnceIfPassed: shareOnce, everything: shareAll },
     insideTheCeiling: { charged: spent, units: walk.buy.length, rows: rowsOf(walk.buy), creditsToCome: toCome, endsAt: walk.credits },
     pastTheCeiling: { units: walk.over.length, rows: rowsOf(walk.over), credits: creditsOf(walk.over) },
-    boughtOnceNotKept: { units: once.map((u) => u.key), rows: rowsOf(once), credits: creditsOf(once) },
+    boughtOnceNotKept: { units: once.map((u) => u.key), rows: rowsOf(once), credits: creditsOf(once), oneMoreTake: { units: oneMore.map((u) => u.key), rows: rowsOf(oneMore), credits: creditsOf(oneMore) }, noMoreTake: { units: noMore.map((u) => u.key), rows: rowsOf(noMore), credits: creditsOf(noMore) } },
+    afterSecondTakes: { units: walk2.buy.map((u) => u.key), rows: rowsOf(walk2.buy), credits: creditsOf(walk2.buy), endsAt: walk2.credits, share: shareBoth },
     units: units.map((u, i) => ({ n: i + 1, ...u, plays: Math.round(u.plays * 1e4) / 1e4, place: Math.round(u.place * 1e6) / 1e6, perCredit: Math.round(u.perCredit * 1e6) / 1e6 })),
   };
   return { text, out, now };

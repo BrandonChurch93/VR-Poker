@@ -4,10 +4,13 @@
 // takes before the first pass is over, once; and the kit's rule of a line voiced alone whose one remake is not kept
 // (kit/addenda/009, section 5): its first take ships, named to listen to first, not failed and not silent.
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 // @ts-expect-error a plain module with no types
 import { REST9, FIRST_SHIPS9, firstShips, restSettings, secondWhySetting, secondWhyKit, secondNowOrder, rest9Guard, isRest9Row } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
+// @ts-expect-error a plain module with no types
+import { hearing, readSameWords } from "../pipeline/sound/lib/words.mjs";
 // @ts-expect-error a plain module with no types
 import { measuredReasons } from "../pipeline/sound/listenfirst.mjs";
 
@@ -133,5 +136,23 @@ describe("a line voiced alone whose one remake is not kept: the first take ships
     expect(firstTake[0]).toContain("not marked failed and not silent");
     expect(firstTake[0]).toContain("A3.01: heard 'knock a bet'");
     expect(measuredReasons({ id: "A1.01", of: REST9.of, made: "one line alone" }, "Ante up.", null)).toEqual([]);
+  });
+});
+
+describe("a pair of the same words said, added on the lead's word (B778 (4))", () => {
+  const { same, wordless } = readSameWords(JSON.parse(readFileSync("config/showcase.json", "utf8")));
+  const hear = (spoken: string, heard: string) => hearing({ spoken, heard, same, syllables: wordless.syllables });
+
+  it("'Damn it!' heard as 'dammit' is the row's words; without the pair it is not; another word still is another word", () => {
+    expect(same.some((s: { said: string; heard: string; added: string }) => s.said === "damn it" && s.heard === "dammit" && s.added.includes("B778 (4)") && s.added.includes("A10.34"))).toBe(true);
+    expect(hear("Damn it!", "DAMMIT!").pass).toBe(true);
+    expect(hear("Damn it!", "Damn it!").pass).toBe(true);
+    expect(hearing({ spoken: "Damn it!", heard: "DAMMIT!", same: [], syllables: wordless.syllables }).pass).toBe(false);
+    expect(hear("Damn it!", "Darn it!").pass).toBe(false);
+  });
+
+  it("the row measured again with no call is the one the lead names, and the phrase written into its row holds no verdict", () => {
+    expect(REST9.recheck.keys).toEqual(["A10.34"]);
+    expect(REST9.recheck.says).not.toMatch(/checks passed|check not passed|failed call|refused|thrown away|cut off|;/);
   });
 });
