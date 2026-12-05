@@ -7661,6 +7661,39 @@
     ]
    }
   },
+  "B5.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B5.04",
+     "seconds": 0.62,
+     "loop": null,
+     "lufs": -20.2,
+     "peakDb": -2.7,
+     "index": 0,
+     "id": "B5.04",
+     "take": 1,
+     "source": "audio/voice/cuts/B5.04.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.5
+    },
+    "firstWordAfterSound": 0.032,
+    "words": [
+     {
+      "w": "Brave.",
+      "start": 0.062,
+      "end": 0.413
+     }
+    ]
+   }
+  },
   "B6.01": {
    "kind": "line",
    "pieces": [
@@ -11595,6 +11628,15 @@
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Who dealt this?\"; small.en heard \"WHO DELT THIS?!\"; medium.en heard \"WHO DELT THIS?!\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended"
+   ]
+  },
+  {
+   "row": "B5.04",
+   "id": "B5.04",
+   "piece": "B5.04",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Brave.\"; small.en heard \"BOOF!\"; medium.en heard \"Ralph.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
    ]
   },
   {
@@ -41266,6 +41308,91 @@
       "timing": "public/audio/mp3/voice/B3.09.json"
      }
     }
+   },
+   {
+    "id": "B5.04",
+    "piece": "B5.04",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/B5.04.wav",
+    "gainDb": 0,
+    "seconds": 0.62,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.5
+     },
+     "firstWordAfterSound": 0.032,
+     "movedBy": {
+      "start": {
+       "w": "Brave.",
+       "by": 0.362,
+       "timing": 0.424,
+       "tool": 0.062
+      },
+      "end": {
+       "w": "Brave.",
+       "by": 0.427,
+       "timing": 0.84,
+       "tool": 0.413
+      }
+     },
+     "words": [
+      {
+       "w": "Brave.",
+       "start": 0.062,
+       "end": 0.413
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B5.04.ogg",
+      "bytes": 5849,
+      "sha256": "d17fb9e3403b0b33",
+      "seconds": 0.62,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 29760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.620 s on disk against 0.620 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.2,
+      "timing": "public/audio/opus/voice/B5.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B5.04.mp3",
+      "bytes": 5396,
+      "sha256": "b069d81e224a0310",
+      "seconds": 0.62,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 29760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.620 s on disk against 0.620 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.2 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -20.6,
+      "timing": "public/audio/mp3/voice/B5.04.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Brave.\"; small.en heard \"BOOF!\"; medium.en heard \"Ralph.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+    ]
    },
    {
     "id": "B6.01",

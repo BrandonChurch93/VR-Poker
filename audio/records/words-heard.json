@@ -19990,6 +19990,62 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:06 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D1.m10.take1/D1.99.wav"
+  },
+  "7f1bba36c8c7d92c2516fd4c821ac99e5bb14a4accdc905a496abfe3be88424e:small.en": {
+   "text": "WAFF",
+   "words": [
+    {
+     "w": "WAFF",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.146
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:06 AM MT",
+   "file": "audio/voice/source/B5.04.take1.wav"
+  },
+  "7f1bba36c8c7d92c2516fd4c821ac99e5bb14a4accdc905a496abfe3be88424e:medium.en": {
+   "text": "BLEEP",
+   "words": [
+    {
+     "w": "BLEEP",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.087
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:07 AM MT",
+   "file": "audio/voice/source/B5.04.take1.wav"
+  },
+  "2a9e9ccff261f0a13a0c0e67f1bbc75e2b2910f0c0b012d979acfbe89e3f7396:small.en": {
+   "text": "BOOF!",
+   "words": [
+    {
+     "w": "BOOF!",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.351
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:07 AM MT",
+   "file": "out/work/sound/rest-cuts/B5.04.take1/B5.04.wav"
+  },
+  "2a9e9ccff261f0a13a0c0e67f1bbc75e2b2910f0c0b012d979acfbe89e3f7396:medium.en": {
+   "text": "Ralph.",
+   "words": [
+    {
+     "w": "Ralph.",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.03
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:07 AM MT",
+   "file": "out/work/sound/rest-cuts/B5.04.take1/B5.04.wav"
   }
  },
  "rows": {
@@ -27083,6 +27139,67 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:06 AM MT"
+  },
+  "B5.04": {
+   "id": "B5.04",
+   "piece": "rest9",
+   "take": "B5.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Brave.",
+   "cut": {
+    "file": "audio/voice/source/B5.04.take1.wav",
+    "start": 0.04,
+    "end": 0.66
+   },
+   "sha256": "2a9e9ccff261f0a1",
+   "first": {
+    "model": "small.en",
+    "heard": "BOOF!",
+    "pass": false,
+    "want": [
+     "brave"
+    ],
+    "got": [
+     "boof"
+    ],
+    "missing": [
+     "brave"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "boof"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Ralph.",
+    "pass": false,
+    "want": [
+     "brave"
+    ],
+    "got": [
+     "ralph"
+    ],
+    "missing": [
+     "brave"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "ralph"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 2:07 AM MT"
   }
  }
 }
