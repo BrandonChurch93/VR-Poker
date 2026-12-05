@@ -98,6 +98,32 @@ const mergeByMaterial = (group: THREE.Group): THREE.Group => {
   return group;
 };
 
+/**
+ * The flat end of a round bar with the fewest triangles: the `sides` corners of a CylinderGeometry's end ring, at
+ * height `y`, facing up (`up` 1) or down (-1), in `sides - 2` triangles where the cylinder's own end has `sides`
+ * (it has a corner in the middle). The same corners, the same flat face, the same normal. For the rough tier's
+ * models of the heavy kinds (the lead's B851, 2).
+ */
+const flatEnd = (radius: number, sides: number, y: number, up: 1 | -1): THREE.BufferGeometry => {
+  const position = new Float32Array(sides * 3);
+  const normal = new Float32Array(sides * 3);
+  const uv = new Float32Array(sides * 2);
+  for (let i = 0; i < sides; i++) {
+    const theta = (i / sides) * Math.PI * 2;
+    position.set([radius * Math.sin(theta), y, radius * Math.cos(theta)], i * 3);
+    normal.set([0, up, 0], i * 3);
+    uv.set([Math.cos(theta) * 0.5 + 0.5, Math.sin(theta) * 0.5 * up + 0.5], i * 2);
+  }
+  const index: number[] = [];
+  for (let i = 1; i < sides - 1; i++) index.push(0, up === 1 ? i : i + 1, up === 1 ? i + 1 : i);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(position, 3));
+  geo.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
+  geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  geo.setIndex(index);
+  return geo;
+};
+
 const withVertexColor = (geo: THREE.BufferGeometry, hex: number): THREE.BufferGeometry => {
   const count = geo.attributes.position.count;
   const c = new THREE.Color(hex);
@@ -376,7 +402,13 @@ const buildTonic = (): THREE.Group => {
 };
 
 /** Boombox with Donnie's tape (charcoal body, dual speakers, yellow cassette deck, silver handle). Base at y = 0. */
-const buildBoombox = (): THREE.Group => {
+/**
+ * `rough`: the thing as the rough tier draws it (the lead's B851, 2), 716 triangles where the model has 960. Only
+ * faces inside the solid are left out, and no corner that can be seen is moved: each chrome dome is its front half
+ * (the back half is inside the speaker's cone), and each tape reel has no back end (it is inside the tape) and a
+ * front end of 10 triangles where it had 12.
+ */
+const buildBoombox = (rough = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.boombox";
   const bodyMat = mat(0x4b4642, 0.72, 0.08);
@@ -397,13 +429,17 @@ const buildBoombox = (): THREE.Group => {
   for (const sx of [-0.044, 0.044]) {
     addMesh(g, new THREE.CylinderGeometry(0.023, 0.023, 0.005, 22), darkTrim, [sx, 0.032, 0.023], [Math.PI / 2, 0, 0]);
     addMesh(g, new THREE.CylinderGeometry(0.018, 0.018, 0.006, 20), speakerCone, [sx, 0.032, 0.024], [Math.PI / 2, 0, 0]);
-    addMesh(g, new THREE.SphereGeometry(0.006, 12, 10), chrome, [sx, 0.032, 0.025]);
+    addMesh(g, rough ? new THREE.SphereGeometry(0.006, 6, 10, 0, Math.PI) : new THREE.SphereGeometry(0.006, 12, 10), chrome, [sx, 0.032, 0.025]);
   }
   // Center cassette deck with Donnie's yellow tape
   addMesh(g, new THREE.BoxGeometry(0.036, 0.028, 0.006), darkTrim, [0, 0.028, 0.022]);
   addMesh(g, new THREE.BoxGeometry(0.028, 0.018, 0.006), tapeYellow, [0, 0.028, 0.0235]);
-  addMesh(g, new THREE.CylinderGeometry(0.0032, 0.0032, 0.007, 12), darkTrim, [-0.007, 0.028, 0.0245], [Math.PI / 2, 0, 0]);
-  addMesh(g, new THREE.CylinderGeometry(0.0032, 0.0032, 0.007, 12), darkTrim, [0.007, 0.028, 0.0245], [Math.PI / 2, 0, 0]);
+  for (const rx of [-0.007, 0.007]) {
+    if (rough) {
+      addMesh(g, new THREE.CylinderGeometry(0.0032, 0.0032, 0.007, 12, 1, true), darkTrim, [rx, 0.028, 0.0245], [Math.PI / 2, 0, 0]);
+      addMesh(g, flatEnd(0.0032, 12, 0.0035, 1), darkTrim, [rx, 0.028, 0.0245], [Math.PI / 2, 0, 0]);
+    } else addMesh(g, new THREE.CylinderGeometry(0.0032, 0.0032, 0.007, 12), darkTrim, [rx, 0.028, 0.0245], [Math.PI / 2, 0, 0]);
+  }
   // Tuning dial strip above deck
   addMesh(g, new THREE.BoxGeometry(0.084, 0.010, 0.005), darkTrim, [0, 0.056, 0.022]);
   return mergeByMaterial(g);
@@ -486,12 +522,16 @@ const buildFlare = (): THREE.Group => {
   return mergeByMaterial(g);
 };
 
-/** Pink rubber ball (matte rubber sphere). Base at y = 0. */
-const buildBall = (): THREE.Group => {
+/**
+ * Pink rubber ball (matte rubber sphere). Base at y = 0.
+ * `rough`: the thing as the rough tier draws it (the lead's B851, 2), 720 triangles where the model has 816: 24
+ * sides round as before, 16 rings from pole to pole where the model has 18.
+ */
+const buildBall = (rough = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.ball";
   const pink = mat(0xb25a5e, 0.78, 0.0);
-  addMesh(g, new THREE.SphereGeometry(0.022, 24, 18), pink, [0, 0.022, 0]);
+  addMesh(g, new THREE.SphereGeometry(0.022, 24, rough ? 16 : 18), pink, [0, 0.022, 0]);
   return mergeByMaterial(g);
 };
 
@@ -602,8 +642,13 @@ const buildQuarters = (loose = true): THREE.Group => {
   return mergeByMaterial(g);
 };
 
-/** String of firecrackers (rows of red-and-gold firecrackers along a fuse). Base at y = 0. */
-const buildFirecrackers = (): THREE.Group => {
+/**
+ * String of firecrackers (rows of red-and-gold firecrackers along a fuse). Base at y = 0.
+ * `rough`: the thing as the rough tier draws it (the lead's B851, 2), 704 triangles where the model has 992. Each
+ * red tube keeps its 10 sides and both its ends, each end in 8 triangles where it had 10; each gold band keeps its
+ * 10 sides and has no ends (an end was a ring 0.0002 wide round the red tube, the rest of it inside the tube).
+ */
+const buildFirecrackers = (rough = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.firecrackers";
   const red = mat(0xbe241c, 0.78, 0.0);
@@ -614,8 +659,17 @@ const buildFirecrackers = (): THREE.Group => {
   for (let i = 0; i < 6; i++) {
     const z = -0.032 + i * 0.013;
     for (const side of [-1, 1]) {
-      addMesh(g, new THREE.CylinderGeometry(0.0042, 0.0042, 0.024, 10), red, [side * 0.014, 0.0045, z], [0, 0, Math.PI / 2]);
-      addMesh(g, new THREE.CylinderGeometry(0.0044, 0.0044, 0.006, 10), gold, [side * 0.014, 0.0045, z], [0, 0, Math.PI / 2]);
+      const at: [number, number, number] = [side * 0.014, 0.0045, z];
+      const turn: [number, number, number] = [0, 0, Math.PI / 2];
+      if (rough) {
+        addMesh(g, new THREE.CylinderGeometry(0.0042, 0.0042, 0.024, 10, 1, true), red, at, turn);
+        addMesh(g, flatEnd(0.0042, 10, 0.012, 1), red, at, turn);
+        addMesh(g, flatEnd(0.0042, 10, -0.012, -1), red, at, turn);
+        addMesh(g, new THREE.CylinderGeometry(0.0044, 0.0044, 0.006, 10, 1, true), gold, at, turn);
+      } else {
+        addMesh(g, new THREE.CylinderGeometry(0.0042, 0.0042, 0.024, 10), red, at, turn);
+        addMesh(g, new THREE.CylinderGeometry(0.0044, 0.0044, 0.006, 10), gold, at, turn);
+      }
     }
   }
   return mergeByMaterial(g);
@@ -904,8 +958,11 @@ export const THING_TURN: Readonly<Partial<Record<ShopItemId, number>>> = {
  * and for the roll of quarters the roll alone, without the two loose coins of the card's picture. Since the
  * lead's B693 the lighter and the bowl of peanuts are built here to the sides of their kinds (`asThing`).
  */
-export const buildShopThingMesh = (id: ShopItemId): THREE.Group => {
-  const g = id === "quarters" ? buildQuarters(false) : id === "lighter" ? buildLighter(true) : id === "peanuts" ? buildPeanuts(true) : id === "extinguisher" ? buildExtinguisher(true) : buildShopPropMesh(id);
+export const buildShopThingMesh = (id: ShopItemId, rough = false): THREE.Group => {
+  // The rough tier's own models of the three heaviest kinds (the lead's B851, 2): 720 triangles or fewer each. The
+  // film tier's thing and the card's picture are the models as they were.
+  const cut = !rough ? null : id === "ball" ? buildBall(true) : id === "boombox" ? buildBoombox(true) : id === "firecrackers" ? buildFirecrackers(true) : null;
+  const g = cut ?? (id === "quarters" ? buildQuarters(false) : id === "lighter" ? buildLighter(true) : id === "peanuts" ? buildPeanuts(true) : id === "extinguisher" ? buildExtinguisher(true) : buildShopPropMesh(id));
   const turn = THING_TURN[id];
   if (turn) {
     const m = new THREE.Matrix4().makeRotationY(turn);
@@ -971,7 +1028,7 @@ const DART_THING_FLIGHT = (0.022 * 0.097) / 0.14;
  * pair or the three of the card's picture. A kind with no model of the shop's yet (a loose quarter, one
  * firecracker, a print) is a plain piece of the kind's size and colour.
  */
-export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: { shape: "disc" | "box"; size: readonly [number, number, number]; colour: number }): THREE.Group => {
+export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: { shape: "disc" | "box"; size: readonly [number, number, number]; colour: number }, rough = false): THREE.Group => {
   if (kind === "die") {
     const g = new THREE.Group();
     g.name = "shop.thing.die";
@@ -998,7 +1055,7 @@ export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: 
     return mergeByMaterial(g);
   }
   if (item) {
-    const g = buildShopThingMesh(item);
+    const g = buildShopThingMesh(item, rough);
     // The table's lighter lies flat, 57 mm long along z and 13 mm high (src/scenes/table/kinds.ts); the model of
     // the card's picture stands. Laid on its back, its face up and its lid toward -z.
     if (kind === "lighter") {
