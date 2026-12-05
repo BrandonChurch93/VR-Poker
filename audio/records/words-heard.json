@@ -40822,6 +40822,82 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:14 AM MT",
    "file": "out/work/sound/rest-cuts/D4.02.take1/D4.02.wav"
+  },
+  "1948412464112c4d1ad2c2b764a2aa15a8bb47600c46a5115d12582843983513:small.en": {
+   "text": "No peeking! That's my move!",
+   "words": [
+    {
+     "w": "No",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.798
+    },
+    {
+     "w": "peeking!",
+     "start": 0.26,
+     "end": 0.9,
+     "p": 0.927
+    },
+    {
+     "w": "That's",
+     "start": 1.18,
+     "end": 1.48,
+     "p": 0.986
+    },
+    {
+     "w": "my",
+     "start": 1.48,
+     "end": 1.7,
+     "p": 0.846
+    },
+    {
+     "w": "move!",
+     "start": 1.7,
+     "end": 2.06,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:15 AM MT",
+   "file": "audio/voice/source/B8.06.take1.wav"
+  },
+  "ca9e6efa5f039999ee8d137e4a6d14beaf2b2f3824b06598af6a8e67a95b684b:small.en": {
+   "text": "No peeking! That's my move!",
+   "words": [
+    {
+     "w": "No",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.785
+    },
+    {
+     "w": "peeking!",
+     "start": 0.26,
+     "end": 0.9,
+     "p": 0.932
+    },
+    {
+     "w": "That's",
+     "start": 1.18,
+     "end": 1.48,
+     "p": 0.987
+    },
+    {
+     "w": "my",
+     "start": 1.48,
+     "end": 1.7,
+     "p": 0.867
+    },
+    {
+     "w": "move!",
+     "start": 1.7,
+     "end": 2.06,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:15 AM MT",
+   "file": "out/work/sound/rest-cuts/B8.06.take1/B8.06.wav"
   }
  },
  "rows": {
@@ -56017,6 +56093,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:14 AM MT"
+  },
+  "B8.06": {
+   "id": "B8.06",
+   "piece": "rest9",
+   "take": "B8.06.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "No peeking! That's my move.",
+   "cut": {
+    "file": "audio/voice/source/B8.06.take1.wav",
+    "start": 0,
+    "end": 2.42
+   },
+   "sha256": "ca9e6efa5f039999",
+   "first": {
+    "model": "small.en",
+    "heard": "No peeking! That's my move!",
+    "pass": true,
+    "want": [
+     "no",
+     "peeking",
+     "thats",
+     "my",
+     "move"
+    ],
+    "got": [
+     "no",
+     "peeking",
+     "thats",
+     "my",
+     "move"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:15 AM MT"
   }
  }
 }

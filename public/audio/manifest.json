@@ -10704,6 +10704,59 @@
     ]
    }
   },
+  "B8.06": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B8.06",
+     "seconds": 2.42,
+     "loop": null,
+     "lufs": -16.5,
+     "peakDb": -1.6,
+     "index": 0,
+     "id": "B8.06",
+     "take": 1,
+     "source": "audio/voice/cuts/B8.06.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 2.3
+    },
+    "firstWordAfterSound": 0.061,
+    "words": [
+     {
+      "w": "No",
+      "start": 0.081,
+      "end": 0.181
+     },
+     {
+      "w": "peeking!",
+      "start": 0.383,
+      "end": 0.887
+     },
+     {
+      "w": "That's",
+      "start": 1.23,
+      "end": 1.412
+     },
+     {
+      "w": "my",
+      "start": 1.553,
+      "end": 1.714
+     },
+     {
+      "w": "move.",
+      "start": 1.835,
+      "end": 2.158
+     }
+    ]
+   }
+  },
   "B10.01": {
    "kind": "line",
    "pieces": [
@@ -56227,6 +56280,108 @@
       },
       "lufs": -20.2,
       "timing": "public/audio/mp3/voice/B8.01.json"
+     }
+    }
+   },
+   {
+    "id": "B8.06",
+    "piece": "B8.06",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/B8.06.wav",
+    "gainDb": 0,
+    "seconds": 2.42,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 2.3
+     },
+     "firstWordAfterSound": 0.061,
+     "movedBy": {
+      "start": {
+       "w": "No",
+       "by": 0.205,
+       "timing": 0.286,
+       "tool": 0.081
+      },
+      "end": {
+       "w": "peeking!",
+       "by": 0.313,
+       "timing": 1.2,
+       "tool": 0.887
+      }
+     },
+     "words": [
+      {
+       "w": "No",
+       "start": 0.081,
+       "end": 0.181
+      },
+      {
+       "w": "peeking!",
+       "start": 0.383,
+       "end": 0.887
+      },
+      {
+       "w": "That's",
+       "start": 1.23,
+       "end": 1.412
+      },
+      {
+       "w": "my",
+       "start": 1.553,
+       "end": 1.714
+      },
+      {
+       "w": "move.",
+       "start": 1.835,
+       "end": 2.158
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B8.06.ogg",
+      "bytes": 22243,
+      "sha256": "d2d2fa2bdce31c68",
+      "seconds": 2.42,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 116160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.420 s on disk against 2.420 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -16.5,
+      "timing": "public/audio/opus/voice/B8.06.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B8.06.mp3",
+      "bytes": 19796,
+      "sha256": "7ea333378f8d851a",
+      "seconds": 2.42,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 116160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.420 s on disk against 2.420 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -1.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -16.8,
+      "timing": "public/audio/mp3/voice/B8.06.json"
      }
     }
    },
