@@ -2947,25 +2947,21 @@
    {
     "shape": "mouthSmile",
     "sides": true,
-    "what": "the laugh's upper lip, its red edge: it rises less than the template's (F3 laugh: the opening's upper edge 3.5 mm over the mouth's line at rest; the template's smile takes it 7.3)",
+    "what": "the laugh's upper lip, its red: the red's upper border rises less than the template's and the lip's edge keeps the template's rise, so the red thins over the teeth (F3 laugh, read by lip_band.py down the middle: the red 5.3 mm from 80.2 to 85.5 mm under the eye line and 9.2 mm of upper tooth under it; with the lobe that stood here, at the lip's edge and 6 mm tall, the red was 8.0 mm from 80.5 to 88.5 and 5.0 mm of tooth showed)",
     "at": [
      12,
      -42,
-     -88
+     -83
     ],
     "radius": [
      20,
      30,
-     6
+     4
     ],
     "push": [
      0,
      0,
-     -2.4
-    ],
-    "over": [
-     -93,
-     1.5
+     -2.1
     ]
    },
    {
