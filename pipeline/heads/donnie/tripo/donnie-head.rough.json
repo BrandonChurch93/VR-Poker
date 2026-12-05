@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3350652,
- "sha256": "3dfdb6f05cd76bfd51d441cac8f08a374341b667733dc8ef8a4340c1d76d45c3",
+ "bytes": 3359044,
+ "sha256": "5f8ff051ffccd10283f201d90d98aa5aa7de3bca03f615a19fc271df910b8889",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -440,8 +440,8 @@
  },
  "hairLaidIn": {
   "tool": "hair_in.py",
-  "file": "rough.final.glb",
-  "bytes": 3350652,
+  "file": "rough.f15.glb",
+  "bytes": 3359044,
   "squareSide": 0.385224,
   "squareCorner": [
    0.001724,
@@ -463,8 +463,8 @@
    },
    {
     "picture": "normal",
-    "from_": "donnie_hair.rough.normal.png",
-    "sha256": "4f36372c59306fbd448a9ed2a1304f929844490693038088fbf1ece50234201c",
+    "from_": "donnie_hair.rough.normal.foot1.5.png",
+    "sha256": "baafc8b75cdbae81eda339c8c4eb8a70deaf12b6f205df34cc5c8952cd3bc6dd",
     "hisPx": [
      512,
      512
@@ -472,8 +472,9 @@
     "squareHerePx": 394,
     "texelsLaidIn": 119530,
     "ofThemUnderHairTriangles": 114519,
-    "bytes": 839292
+    "bytes": 847683
    }
-  ]
+  ],
+  "note": "the hair builder's 1.5 x 1.5 normal picture (foot1.5) laid over the 2 x 2 one of c3138d54; the colour picture and every point are as they were"
  }
 }
