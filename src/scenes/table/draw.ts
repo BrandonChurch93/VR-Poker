@@ -8,7 +8,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
-import { fanCardPose, rowCardPose, salFanHoldAt, salLaysCardsDown, spotOf } from "./cards";
+import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, spotOf, wayFromOf, wayShareOf } from "./cards";
 import { drawnOnMove } from "./onmove";
 import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
@@ -60,6 +60,14 @@ const collectMaterialTextures = (mat: THREE.Material, out: Set<THREE.Texture>): 
  * its entry automatically. Made once, at module level (Sal's 557c995c; the lead's ruling B356).
  */
 const grabHoldCache = new WeakMap<object, Map<string, Pose>>();
+
+/**
+ * Per built man: his left hold as his slice and a tick give it (`holdLThen`). What is kept is the answer of a
+ * question with one answer, under the whole of the question as its key, so a still is the same whether the
+ * night was played to it or stepped to it from any tick before.
+ */
+const thenHoldCache = new WeakMap<object, Map<string, Pose>>();
+const THEN_HOLDS_MOST = 48;
 
 /** Teardown handle for the currently mounted table scene, if any. */
 let activeDispose: (() => void) | null = null;
@@ -495,13 +503,22 @@ const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: st
  */
 export const WHISKEY_LOOK = {
   /** Each is a multiple of the whiskey's own painted colour (the props file's picture), red, green, blue. */
-  core: [0.3, 0.22, 0.03],
+  core: [0.3, 0.25, 0.025],
   side: [0.9, 1.0, 0.5],
   /** How far the light on the column's side is taken as the light on a level top, 0 to 1. */
   through: 0.8,
   foot: [1.25, 1.5, 0.9],
-  /** The whiskey's wall glows in its lowest 7 mm over the vessel's inner floor (V1's reads (210,119,23) there, (105,47,13) over it). */
-  glow: [1.3, 1.5, 0.1],
+  /**
+   * The whiskey's wall is lit amber, brighter toward the foot (the lead's B736, 2b): it glows most at the vessel's
+   * inner floor and the glow falls off over `glowTall` metres up. V1's reads (155,96,36) just over the foot and
+   * (102,56,22) in the middle of the wall. A glass's painted foot covers the lowest 6.5 mm over its inner floor
+   * (pipeline/blender/table/prop_textures.py, FOOT_PAINT.topV), so the glow must reach higher than that to be seen.
+   */
+  glow: [1.4, 1.9, 0.12],
+  glowTall: 0.03,
+  /** Just under its top the wall is thin whiskey over the far wall's light, not a dark line: this much of the way to `side`, in the `underTall` metres under the top. */
+  under: 0.6,
+  underTall: 0.012,
   /**
    * The level top falls from pale to amber (the lead's B714, 2): pale and more see-through at its far edge
    * (`topFar`, `coverFar`), amber at the edge toward the eye (`top`); V1's reads (157,120,77) far and
@@ -651,8 +668,10 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
           float wFoot = vWhiskeyOver.y > 0.0 ? 1.0 - smoothstep( vWhiskeyOver.y - 0.003, vWhiskeyOver.y + 0.001, vWhiskeyOver.x ) : smoothstep( -0.2, -0.5, vWhiskeyAt.y );
           vec3 wWall = mix( ${vec3Of(w.side)}, ${vec3Of(w.core)}, wDeep );
           wWall = mix( wWall, ${vec3Of(w.foot)}, wFoot * 0.7 );
-          float wGlow = vWhiskeyOver.y > 0.0 ? ( 1.0 - smoothstep( vWhiskeyOver.y + 0.001, vWhiskeyOver.y + 0.008, vWhiskeyOver.x ) ) * ( 1.0 - wFoot ) : 0.0;
+          float wGlow = vWhiskeyOver.y > 0.0 ? ( 1.0 - smoothstep( vWhiskeyOver.y + 0.001, vWhiskeyOver.y + ${glsl(w.glowTall)}, vWhiskeyOver.x ) ) * ( 1.0 - wFoot ) : 0.0;
           wWall = mix( wWall, ${vec3Of(w.glow)}, wGlow * 0.8 );
+          float wUnder = 1.0 - smoothstep( 0.0, ${glsl(w.underTall)}, ( 0.5 - vWhiskeyAt.y ) * vWhiskeyOver.z );
+          wWall = mix( wWall, ${vec3Of(w.side)}, wUnder * ${glsl(w.under)} * ( 1.0 - wFoot ) );
           float wFar = smoothstep( -0.7, 0.9, vWhiskeyFar );
           vec3 wLevel = mix( mix( ${vec3Of(w.top)}, ${vec3Of(w.topFar)}, wFar ), ${vec3Of(w.line)}, smoothstep( 0.84, 0.98, length( vWhiskeyAt.xz ) ) * 0.6 );
           // Three bent streaks of light on the top, turned by the vessel's own turn.
@@ -670,7 +689,7 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
         #include <emissivemap_fragment>`,
       );
   };
-  mat.customProgramCacheKey = () => "table/whiskey-v6";
+  mat.customProgramCacheKey = () => "table/whiskey-v7";
   return mat;
 };
 
@@ -1164,7 +1183,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       emissiveIntensity: 0,
       roughness: 0.86,
       metalness: 0.0,
-      side: THREE.DoubleSide,
+      // One side only (the lead's B881, Dec 5, 2026): the card's box is under it, and under the lifted corner a
+      // low eye would read the face's back with its words mirrored.
+      side: THREE.FrontSide,
     }),
   );
   const rankingFaceGeometry = trackGeometry(
@@ -1387,23 +1408,96 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       if (!shown) shownOf.set(man, (shown = man.drawAt(world as never, frame.tick).now));
       return shown;
     };
-    const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, down: (now: () => HeldNow) => boolean, fanAt: (holdL: Pose) => Pose): void => {
+    // A card goes between the two places over FAN_WAY_TICKS ticks (rulings B528 and B785, 4), not in one step.
+    // How far it is from the row (0) to the hand (1) is the lesser of two: the card's own `fanUpOf` (cards.ts:
+    // kept in the world by the table's step from the tick the game takes it up or lays it down) and `byPlay`,
+    // what the man plays at this tick (he lays the fan down for a step of his own). `fanWayPose` is its place there.
+    // A CARD THAT HAS LEFT A HAND TAKES NONE OF THE HAND'S LATER STEPS (the lead's B960 (2)). His left hold as
+    // it was on a tick gone by: his slice is read back to the start he was in on that tick (`before`,
+    // `befores`), he is posed on it, the hold is read, and he is posed again as he is now. MEASURED Dec 5, 2026
+    // on the list-read night of seed 2 with the holds' 08a649a8 and Sal's c77db17f merged: card.37, six ticks
+    // out of Vince's fan, stepped 60.5 mm at tick 45264, 43.0 mm of it the world's and the rest 11/17 of his
+    // left hold's step of 31.6 mm with what the built hand is away from the world's coming off.
+    const holdLThen = (name: "Sal" | "Vince" | "Donnie", man: HeldBody, tick: number): Pose => {
+      type Start = { action: string; variant: number; since: number; line?: unknown; lineSince?: unknown };
+      type Slice = { action: string; variant: number; actionSince: number; actionUntil?: number; before?: Start | null; befores?: Start[] };
+      let slice = world.men[name] as unknown as Slice;
+      for (let n = 0; n < 12 && tick < slice.actionSince; n++) {
+        const before = slice.befores && slice.befores.length > 0 ? slice.befores[0] : slice.before;
+        if (!before) break;
+        const rest = (slice.befores ?? []).slice(1);
+        slice = { ...slice, action: before.action, variant: before.variant, actionSince: before.since, actionUntil: slice.actionSince, before: rest[0] ?? null, befores: rest };
+      }
+      const starts = (slice.befores && slice.befores.length > 0 ? slice.befores : slice.before ? [slice.before] : []).map((b) => `${b.action}.${b.variant}.${b.since}`).join(",");
+      const key = `${tick}|${slice.action}.${slice.variant}.${slice.actionSince}.${slice.actionUntil ?? ""}|${starts}`;
+      let kept = thenHoldCache.get(man);
+      if (!kept) thenHoldCache.set(man, (kept = new Map()));
+      const had = kept.get(key);
+      if (had) return had;
+      man.drawAt({ ...world, men: { ...world.men, [name]: slice } } as never, tick);
+      const pose = readHoldLPose(man.body.holds.L as THREE.Object3D);
+      shownOf.set(man, man.drawAt(world as never, frame.tick).now);
+      if (kept.size >= THEN_HOLDS_MOST) kept.clear();
+      kept.set(key, pose);
+      return pose;
+    };
+    const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, byPlay: (now: () => HeldNow) => number, fanAt: (holdL: Pose) => Pose): void => {
       if (!man || !world.men?.[name] || !frame || !Number.isFinite(frame.tick)) return;
-      const fan = list.filter((t) => t && t.kind === "card" && t.data?.seat === name && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+      const inFan = (t: Thing): boolean => spotOf(t) === "fan";
+      // His fan, and the cards of his row that are still on their way down from his hand.
+      const fan = list
+        .filter((t) => t && t.kind === "card" && t.data?.seat === name && (inFan(t) || (spotOf(t) === "row" && !t.data.path && t.where !== "away" && t.heldBy === null && fanUpOf(t) > 0)))
+        .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+      // The cards that left his fan on a path with some of their way from his hand still on them (a fold, a
+      // discard, a gather: cards.ts, wayLeftOf): drawn from his built hand as it was on the tick they left it,
+      // not from the world's fixed hold.
+      const riders = list.filter((t) => t && t.kind === "card" && t.where !== "away" && wayFromOf(t)?.seat === name);
+      if (riders.length > 0) {
+        nowOf(man);
+        const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
+        for (const t of riders) {
+          const from = wayFromOf(t)!;
+          const onMove = drawnOnMove(world, t, frame.tick);
+          if (onMove?.hidden) continue;
+          const then = from.at !== null && from.at < frame.tick ? holdLThen(name, man, from.at) : holdL;
+          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), then.p));
+        }
+      }
       if (fan.length === 0) return;
       const now = (): HeldNow => nowOf(man);
-      if (down(now)) {
-        fan.forEach((t) => salPropPoses.set(t.id, rowCardPose(name, Number(t.data.slot), false)));
+      const played = fan.some(inFan) ? byPlay(now) : 1;
+      const shares = fan.map((t) => (inFan(t) ? Math.min(played, fanUpOf(t)) : fanUpOf(t)));
+      // In the row: a card of the fan at its slot's place face down, a card of the row at its slot's place, turned
+      // as it lies (the world's own place of a card on its way is on the way too: `stepFanWays`).
+      const lying = (t: Thing): Pose => (inFan(t) ? rowCardPose(name, Number(t.data.slot), false) : { p: rowCardPose(name, Number(t.data.slot), t.data.faceUp === true).p, q: t.q });
+      if (shares.every((s) => s <= 0)) {
+        fan.forEach((t) => salPropPoses.set(t.id, lying(t)));
         return;
       }
       now();
-      const hold = fanAt(readHoldLPose(man.body.holds.L as THREE.Object3D));
-      fan.forEach((t, i) => salPropPoses.set(t.id, fanCardPose(hold, i, fan.length)));
+      const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
+      const hold = fanAt(holdL);
+      fan.forEach((t, i) => {
+        // A card on its way down is the card of the fan it was when it was laid (cards.ts, layFanOnItsWay).
+        const was = !inFan(t) && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1;
+        const inHand = was ? fanCardPose(hold, Number(t.data.fanI), Number(t.data.fanN)) : fanCardPose(hold, i, fan.length);
+        salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), inHand, shares[i]!, holdL.p));
+      });
     };
-    carryFan("Sal", builtSal as HeldBody | null, () => salLaysCardsDown(world.men.Sal, frame.tick), (holdL) => salFanHoldAt(holdL.p));
+    carryFan("Sal", builtSal as HeldBody | null, () => salFanUp(world.men.Sal, frame.tick), (holdL) => salFanHoldAt(holdL.p));
     for (const name of ["Vince", "Donnie"] as const) {
       const held = heldBy(name);
-      if (held) carryFan(name, held.man as unknown as HeldBody, (now) => held.fanDown(now()), held.fanHold);
+      // `fanFlipTicks` (src/scenes/men/holds.ts) is the ticks since he last laid his fan down or took it up in what he plays.
+      if (held)
+        carryFan(
+          name,
+          held.man as unknown as HeldBody,
+          (now) => {
+            const gone = fanWayShare(held.fanFlipTicks(world.men[name], frame.tick));
+            return held.fanDown(now()) ? 1 - gone : gone;
+          },
+          held.fanHold,
+        );
     }
     // The men's glasses (B510: one glass at each place, the table's). One reading for the three men: while a man
     // plays a sip between its steps `grab` and `back`, his glass is carried from its rest by the turn and the move,

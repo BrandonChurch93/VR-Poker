@@ -153,6 +153,12 @@ export interface Now {
   /** PLAYS: his action's own performance. HOLD: the home pose, because nothing is named (idle, NONE, UNKNOWN) or the action is over. */
   as: "PLAYS" | "HOLD";
 }
+/** Clips whose hand release step exceeds a 0.9 s game action window and are squeezed to fit `[actionSince, actionUntil]` in lockstep with `handsteps.ts`. */
+const SQUEEZE_LET_GO_STEP: Readonly<Record<string, number>> = {
+  "sal.action.call.2": 25,
+  "sal.action.top-up-his-money.1": 24,
+};
+
 /**
  * What the body shows at `tick`: a function of his state and the tick alone. `k` is ticks a puppet step
  * (clock.tickHz / clock.puppetStepHz). The step is counted from the action's first tick, so the pose changes
@@ -173,7 +179,12 @@ export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, na
     return hold;
   const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names).name;
   if (name === null) return hold;
-  const step = Math.floor((tick - s.actionSince) / k);
+  const squeezeStep = SQUEEZE_LET_GO_STEP[name];
+  const span = s.actionUntil - s.actionSince;
+  const kEff =
+    squeezeStep !== undefined && span > 2 && span < squeezeStep * k ? Math.min(k, (span - 2) / squeezeStep) : k;
+  const elapsed = Math.floor((tick - s.actionSince) / k) * k;
+  const step = Math.floor(elapsed / kEff);
   return Number.isFinite(step) && step >= 0 ? { name, step, as: "PLAYS" } : hold;
 };
 

@@ -5,13 +5,19 @@
 // Over hand.whole and the seeds 2, 5 and 9, for every move of chips or cards by a man's hand, as drawn:
 //   nothing leaves before the hand is at it; at the touch the thing is within 30 mm of the hold;
 //   no step is over 60 mm in a tick.
+// "Nothing leaves": before the touch the thing is never further from where the move starts than it was the
+// tick before. A stack, and a card that lay in a row, is at that place from the move's first tick, as this
+// test held from the start (0 further than 1e-9 m). A card that was in the man's own hand when the move was
+// said (a fold, a discard, a gather: it stood in his fan a tick before) comes down to that place over the
+// ticks before the touch (the lead's B850 (2): it is not drawn in the row at once), so it starts away from the
+// place and only nears it; at the touch it is there, by the line on the touch.
 import { afterEach, describe, expect, it } from "vitest";
 import { clockNumbers } from "../src/core/config";
 import type { Thing, Vec3 } from "../src/core/world";
 import type { ManName } from "../src/game/events";
 import { startNight } from "../src/capture/worldtake";
 import { gamePresets } from "../src/capture/presets";
-import { STEPS, forgetNoSteps, handStepsOf, landingTickOf, noSteps, placeOnMove, registerHandSteps, type HandMove, type HandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
+import { STEPS, aloneSteps, forgetNoSteps, handStepsOf, landingTickOf, moveOf, noSteps, placeOnMove, registerHandSteps, stampMen, stampMove, stampTop, type HandMove, type HandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 
 const clock = clockNumbers();
@@ -124,7 +130,7 @@ const readNight = (seed: number): Read => {
   const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
   const r: Read = { moves: 0, byKind: {}, leftEarly: 0, farAtTouch: 0, farthestAtTouchMm: 0, over60: 0, longestStepMm: 0, longestIs: "", overtaken: 0, overtakenOver60: 0, noSteps: {} };
   /** Per thing: the stamp it was last seen with, where it was drawn a tick ago, and whether that move had landed as drawn. */
-  const seen = new Map<string, { first: number; at: Vec3 | null; landed: boolean; early: boolean; far: boolean; over: boolean }>();
+  const seen = new Map<string, { first: number; at: Vec3 | null; landed: boolean; early: boolean; far: boolean; over: boolean; fromMost: number }>();
   for (let n = 0; n < ticks; n++) {
     night.engine.step(1);
     const tick = world.tick;
@@ -141,7 +147,8 @@ const readNight = (seed: number): Read => {
           r.overtaken++;
           if (s.at && at && far(s.at, at) > STEPS.stepMostM + 1e-9) r.overtakenOver60++;
         }
-        s = { first, at: null, landed: false, early: false, far: false, over: false };
+        // How far from the move's start it may be before the touch: nothing, but for a card that comes down from his hand.
+        s = { first, at: null, landed: false, early: false, far: false, over: false, fromMost: t.kind === "card" && typeof t.data.fanDx === "number" ? Infinity : 0 };
         seen.set(t.id, s);
         r.moves++;
         const kind = `${t.data.mvSeat} ${t.data.mvKind} ${t.kind}`;
@@ -150,9 +157,13 @@ const readNight = (seed: number): Read => {
       if (on && !s.landed) {
         const from = on.move.from;
         // Nothing leaves before the hand is at it.
-        if (tick < on.steps.touch && at && far(at, from) > 1e-9 && !s.early) {
-          s.early = true;
-          r.leftEarly++;
+        if (tick < on.steps.touch && at) {
+          const d = far(at, from);
+          if (d > s.fromMost + 1e-9 && !s.early) {
+            s.early = true;
+            r.leftEarly++;
+          }
+          s.fromMost = Math.min(s.fromMost, d);
         }
         // At the touch the thing is within 30 mm of the hold.
         if (tick === on.steps.touch && at) {
@@ -210,5 +221,196 @@ describe("hand.whole with a made-up giver for the three men: every move of chips
     expect(drawnElsewhere).toBe(0);
     console.log(`Hand steps, MEASURED (hand.whole, seed 2, no giver): drawn elsewhere than the world has it ${drawnElsewhere}; no steps ${JSON.stringify(Object.fromEntries(noSteps))}.`);
     expect([...noSteps.values()].reduce((a, b) => a + b, 0)).toBeGreaterThan(40);
+  });
+});
+
+// ---- the stamp of a gather and of a pot (the lead's B785, 4) ----
+describe("stampMen writes a gather as \"gather the cards\" and a pot as \"pull in the pot\", whatever the man does", () => {
+  const aThing = (id: string, kind: "card" | "stack"): Thing => ({ id, kind, p: [0.1, 0.75, 0.1], q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], where: "table", heldBy: null, owner: null, asleep: false, data: {} }) as unknown as Thing;
+  const man = (action: string, variant: number, actionSince: number) => ({ Sal: { action, variant, actionSince } }) as never;
+  const WAIT = 4;
+  it("he is doing something else: the stamp waits the puppet step, then names the move's own action with no hand at it; no giver is asked and the thing goes alone", () => {
+    let asks = 0;
+    takeAway.push(registerHandSteps("Sal", (m) => (asks++, { touch: m.first + 6, letGo: m.first + 12, holdAt: () => [0, 0.8, 0] })));
+    const card = aThing("card.7", "card");
+    stampMove(card, { seat: "Sal", kind: "gather", nth: 0, of: 5 }, 1000);
+    // He began to puff on the tick after: before, the gather was written as "puff his cigar".
+    for (let tick = 1000; tick < 1000 + WAIT; tick++) {
+      stampMen([card], man("puff his cigar", 2, 1001), tick, clock.tickHz, WAIT);
+      expect(card.data.mvSince, `tick ${tick}: it waits for him to begin the gather`).toBeUndefined();
+    }
+    stampMen([card], man("puff his cigar", 2, 1001), 1000 + WAIT, clock.tickHz, WAIT);
+    expect([card.data.mvAction, card.data.mvVariant, card.data.mvSince, card.data.mvKnown, card.data.mvAlone]).toEqual(["gather the cards", 0, 1000, 1000 + WAIT, true]);
+    // He begins another action later: a move with no hand at it is not cut by it.
+    stampMen([card], man("call the ante", 0, 1010), 1010, clock.tickHz, WAIT);
+    expect(card.data.mvCut).toBeNull();
+    const on = stepsOnMove([card], card);
+    expect(asks, "no giver was asked").toBe(0);
+    expect(on?.alone, "it goes alone").toBe(true);
+    expect(noSteps.get("Sal gather"), "and is counted as a move with no steps").toBe(1);
+    // Alone: from the tick the stamp was written, no step over 60 mm.
+    let was = placeOnMove(on!.move, on!.steps, 1000 + WAIT, clock.tickHz).p;
+    for (let tick = 1001 + WAIT; tick < 1100; tick++) {
+      const at = placeOnMove(on!.move, on!.steps, tick, clock.tickHz).p;
+      expect(far(was, at), `tick ${tick}`).toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
+      was = at;
+    }
+  });
+  it("he is doing the move's own action, begun before or after the move's first tick: its variant and start are written at once", () => {
+    const stack = aThing("stack.You.3", "stack");
+    stampMove(stack, { seat: "Sal", kind: "pot", nth: 0, of: 4 }, 2000);
+    // Begun 30 ticks before the stacks go (a line of his ran long): before, the stamp waited and took it only after the wait.
+    stampMen([stack], man("pull in the pot", 2, 1970), 2000, clock.tickHz, WAIT);
+    expect([stack.data.mvAction, stack.data.mvVariant, stack.data.mvSince, stack.data.mvKnown, stack.data.mvAlone]).toEqual(["pull in the pot", 2, 1970, 2000, undefined]);
+    // The dealer plays "gather the cards" as the pot goes (the same clip): it is the pot's action, written by the pot's name.
+    const other = aThing("stack.You.4", "stack");
+    stampMove(other, { seat: "Sal", kind: "pot", nth: 1, of: 4 }, 3000);
+    stampMen([other], man("idle", 0, 2900), 3000, clock.tickHz, WAIT);
+    expect(other.data.mvSince).toBeUndefined();
+    stampMen([other], man("gather the cards", 0, 3002), 3002, clock.tickHz, WAIT);
+    expect([other.data.mvAction, other.data.mvVariant, other.data.mvSince, other.data.mvKnown, other.data.mvAlone]).toEqual(["pull in the pot", 0, 3002, 3002, undefined]);
+    stampMen([other], man("idle", 0, 3110), 3110, clock.tickHz, WAIT);
+    expect(other.data.mvCut, "his next action cuts it as before").toBe(3110);
+  });
+  it("every other kind is written as before: the action he began on the move's first tick or after, or what he is doing when the wait is over", () => {
+    const stack = aThing("stack.Sal.3", "stack");
+    stampMove(stack, { seat: "Sal", kind: "raise", nth: 0, of: 1 }, 4000);
+    stampMen([stack], man("idle", 0, 3900), 4001, clock.tickHz, WAIT);
+    expect(stack.data.mvSince).toBeUndefined();
+    stampMen([stack], man("raise", 1, 4002), 4002, clock.tickHz, WAIT);
+    expect([stack.data.mvAction, stack.data.mvVariant, stack.data.mvSince, stack.data.mvKnown]).toEqual(["raise", 1, 4002, 4002]);
+  });
+});
+
+// ---- the highest thing of a move (asked for by the men's builder, Dec 5, 2026) ----
+describe("every thing of one move carries the place of the highest of them (HandMove.top)", () => {
+  const aStack = (id: string, p: Vec3): Thing => ({ id, kind: "stack", p, q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], where: "table", heldBy: null, owner: null, asleep: false, data: {} }) as unknown as Thing;
+  it("stampTop: the highest's place on each; of two as high the first to go; a thing stamped alone has its own place", () => {
+    const a = aStack("stack.Sal.1", [-0.28, 0.749, -0.32]);
+    const b = aStack("stack.Sal.2", [-0.23, 0.761, -0.26]);
+    const c = aStack("stack.Sal.3", [-0.2, 0.761, -0.2]);
+    [b, c, a].forEach((t, n) => stampMove(t, { seat: "Sal", kind: "call", nth: n, of: 3 }, 500 + n * 3));
+    stampTop([a, b, c]);
+    for (const t of [a, b, c]) {
+      t.data.mvAction = "call";
+      t.data.mvVariant = 0;
+      t.data.mvSince = 500;
+      expect(moveOf(t, [0, 0.743, 0])?.top, t.id).toEqual([-0.23, 0.761, -0.26]);
+    }
+    const alone = aStack("stack.Sal.4", [-0.28, 0.755, -0.32]);
+    stampMove(alone, { seat: "Sal", kind: "ante", nth: 0, of: 1 }, 600);
+    alone.data.mvAction = "ante";
+    alone.data.mvVariant = 0;
+    alone.data.mvSince = 600;
+    expect(moveOf(alone, [0, 0.743, 0])?.top).toEqual([-0.28, 0.755, -0.32]);
+    // Stamped again for another move: the old top is gone with the old stamp.
+    stampMove(a, { seat: "Sal", kind: "ante", nth: 0, of: 1 }, 700);
+    expect(a.data.mvTx).toBeUndefined();
+  });
+  it("hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own", () => {
+    for (const man of MEN) takeAway.push(registerHandSteps(man, madeUp));
+    const night = startNight({ preset: "hand.whole", seed: 2, mode: "capture" });
+    const world = night.engine.world;
+    const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
+    const seen = new Map<string, { top: Vec3; from: Vec3; group: string }>();
+    for (let n = 0; n < ticks; n++) {
+      night.engine.step(1);
+      for (const t of world.things.list as Thing[]) {
+        if (t.kind !== "stack" || typeof t.data.mvSeat !== "string") continue;
+        const on = stepsOnMove(world.things.list, t);
+        if (!on) continue;
+        expect(on.move.top, `${t.id} at tick ${world.tick}`).toBeDefined();
+        seen.set(`${t.id}|${t.data.mvFirst}`, { top: on.move.top!, from: on.move.from, group: `${on.move.seat} ${on.move.kind} ${on.move.of} ${on.move.top!.join(",")}` });
+      }
+    }
+    expect(seen.size, "stacks went by a hand in this hand").toBeGreaterThan(8);
+    let higher = 0;
+    for (const [key, m] of seen) {
+      expect(m.top[1], key).toBeGreaterThanOrEqual(m.from[1] - 1e-9);
+      if (m.top[1] > m.from[1] + 1e-9) higher++;
+      const owner = [...seen.values()].some((o) => o.group === m.group && far(o.from, m.top) < 1e-9);
+      expect(owner, `${key}: no stack of its move left from its top`).toBe(true);
+    }
+    console.log(`Top of a move, MEASURED (hand.whole, seed 2, made-up giver): ${seen.size} stamped moves of stacks, each with the place of the highest of its move; ${higher} of them are not the highest themselves.`);
+    expect(higher, "some move has stacks of unlike height").toBeGreaterThan(0);
+  });
+});
+
+// ---- a card that leaves a man's fan and goes alone (MEASURED Dec 5, 2026 on the join with the men's 4f81dcf1) ----
+// Vince's giver has no steps for his folds and discards, so such a card of his goes alone from his row's
+// place (the go: 48 mm on its first tick) while what is left of its way from his hand comes off it (19.6 mm a
+// tick): 175 cards on the nights of seeds 2, 5 and 9 stepped 60.2 to 62.1 mm as drawn. The go is now slower
+// by what the card gives up of that way in a tick (`HandMove.ride`, stamped by cards.ts `rideOn`).
+describe("a card that goes alone with a way from a man's hand still on it (HandMove.ride)", () => {
+  it("the reader: the go's first step is 50 mm less the way's step, 10 mm at the least, and the landing tick says so; a move with no such way goes as before", () => {
+    const plain = aMove({ first: 100, cutAt: null });
+    const alone = aloneSteps(plain, 101)!;
+    const firstStep = (move: HandMove): number => far(placeOnMove(move, alone.steps, 101, clock.tickHz).p, placeOnMove(move, alone.steps, 102, clock.tickHz).p);
+    const before = firstStep(alone.move);
+    expect(before).toBeGreaterThan(0.04);
+    expect(before).toBeLessThanOrEqual(STEPS.goFirstStepM + 1e-9);
+    for (const ride of [0.0196, 0.01, 0.045, 0.2]) {
+      const move = { ...alone.move, ride };
+      const most = Math.max(STEPS.goLeastFirstStepM, STEPS.goFirstStepM - ride);
+      const lands = landingTickOf(move, alone.steps, clock.tickHz);
+      let longest = 0;
+      let was = placeOnMove(move, alone.steps, 101, clock.tickHz).p;
+      for (let tick = 102; tick <= lands; tick++) {
+        const at = placeOnMove(move, alone.steps, tick, clock.tickHz);
+        longest = Math.max(longest, far(was, at.p));
+        was = at.p;
+        if (tick === lands) expect(at.part, `ride ${ride}`).toBe("landed");
+        else expect(at.part, `ride ${ride}`).toBe("goes");
+      }
+      expect(longest, `ride ${ride}`).toBeLessThanOrEqual(most + 1e-9);
+      expect(lands, `ride ${ride}`).toBeGreaterThan(landingTickOf(alone.move, alone.steps, clock.tickHz));
+    }
+    // A thing that goes on from a hand (it rode: the way was gone at the touch) keeps the go's own pace.
+    const held = aMove({ first: 100, cutAt: null });
+    const steps = madeUp(held)!;
+    expect(landingTickOf({ ...held, ride: 0.0196 }, steps, clock.tickHz)).toBe(landingTickOf(held, steps, clock.tickHz));
+  });
+
+  it("night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them", () => {
+    // A dealt card is left out: with no steps for the deal it is drawn where the world has it, and the world
+    // has it in the deck until the tick it leaves the dealer's hand (the deal is held by Sal's own giver's tests).
+    for (const man of MEN) takeAway.push(registerHandSteps(man, () => null));
+    const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    const world = night.engine.world;
+    const was = new Map<string, Vec3>();
+    let over = 0;
+    let longest = 0;
+    let longestAt = "";
+    const withWay = new Set<string>();
+    let longestWithWay = 0;
+    for (let n = 0; n < 14000 && !world.game.over; n++) {
+      night.engine.step(1);
+      for (const t of world.things.list as Thing[]) {
+        if (t.kind !== "card") continue;
+        if (t.heldBy !== null || t.data.mvKind === "deal") {
+          was.delete(t.id);
+          continue;
+        }
+        const drawn = drawnOnMove(world, t, world.tick);
+        const at: Vec3 = drawn ? drawn.p : [t.p[0], t.p[1], t.p[2]];
+        const b = was.get(t.id);
+        const step = b ? far(b, at) : 0;
+        const on = drawn ? stepsOnMove(world.things.list, t) : null;
+        const rides = !!on?.alone && typeof on.move.ride === "number" && (drawn?.way ?? 0) > 0 && drawn?.part === "goes";
+        if (rides) {
+          withWay.add(`${t.id}|${on!.move.first}`);
+          longestWithWay = Math.max(longestWithWay, step);
+        }
+        if (step > STEPS.stepMostM) over += 1;
+        if (step > longest) {
+          longest = step;
+          longestAt = `${t.id} at tick ${world.tick}, ${String(t.data.mvSeat)} ${String(t.data.mvKind)}`;
+        }
+        was.set(t.id, at);
+      }
+    }
+    console.log(`A card alone with a way from the hand, MEASURED (night.first, seed 2, 14,000 ticks, givers with no answer at the three seats, dealt cards left out): steps of a card as drawn over ${STEPS.stepMostM * 1000} mm ${over}; the longest ${(longest * 1000).toFixed(1)} mm, ${longestAt}; ${withWay.size} cards went alone with a way from a hand on them, their longest step ${(longestWithWay * 1000).toFixed(1)} mm`);
+    expect(withWay.size, "cards that went alone with a way from a hand").toBeGreaterThan(5);
+    expect(over, "steps over 60 mm").toBe(0);
   });
 });

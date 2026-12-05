@@ -146,7 +146,8 @@ export const insideASolid = (p: Vec3, half: number, radius = 0): string | null =
 // ---- flat things lie on flat things ----
 /** No flat thing is wider than this from its middle. */
 const FAR = 0.13;
-const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kindOf(g.kind)): boolean => {
+/** Does the flat thing `g`, where it lies, cover the point (x, z)? The pile rule's own question. */
+export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kindOf(g.kind)): boolean => {
   const dx = x - g.p[0];
   const dz = z - g.p[2];
   if (Math.abs(dx) > FAR || Math.abs(dz) > FAR) return false;
@@ -167,11 +168,14 @@ const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kindOf(g.ki
  * lies lower than it and covers its middle. (The highest top, not a sum: the answer does not change when a
  * thing is laid somewhere else in the pile.)
  */
-export const pileUnder = (list: readonly Thing[], self: Thing): number => {
+export const pileUnder = (list: readonly Thing[], self: Thing): number => pileUnderAt(list, self, self.p[0], self.p[1], self.p[2]);
+/**
+ * The same rule for a place the thing is not at yet: how high above the top under (x, z) it would rest if it
+ * were laid there now (a thing on its way lands on the pile, `pathAt`). `layAt` asks the same of where it lays.
+ */
+export const pileAt = (list: readonly Thing[], self: Thing, x: number, z: number): number => pileUnderAt(list, self, x, 1e9, z);
+const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
   let top = -Infinity;
-  const x = self.p[0];
-  const y = self.p[1];
-  const z = self.p[2];
   let selfAt = -1;
   for (let i = 0; i < list.length; i++) {
     const g = list[i];
