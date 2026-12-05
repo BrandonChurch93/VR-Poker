@@ -27,3 +27,18 @@ export const LOADER_GLOBALS: Readonly<Record<string, unknown>> = {
   self: globalThis,
   createImageBitmap: async () => ({ width: 1, height: 1, close() {} }),
 };
+
+/**
+ * The ten played nights of anything counted on the table (the lead's B507, 2): the engine's own night,
+ * `startNight({ preset: "night.later" })`, seeds 1 to 10, named here once. `autoplay` is on, so that the
+ * made-up player's hands play the hands: with the preset's own answer (off) and no script nothing moves after
+ * tick 600 and the ten tables are one (MEASURED: one list of things on every seed from tick 600 on).
+ * `looks` are the ticks after the preset's start at which a test that weighs the table as it lies reads it;
+ * a test that plays a night to another tick says so itself.
+ */
+export const PLAYED_NIGHTS = {
+  preset: "night.later",
+  seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  autoplay: true,
+  looks: [600, 1200, 1800, 2400, 3000, 3600],
+} as const;
