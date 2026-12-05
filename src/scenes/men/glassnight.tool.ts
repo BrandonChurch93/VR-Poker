@@ -47,7 +47,7 @@
 //   4. no such card with its face turned to the seat's eye place at all (under FACE_BACK_DEG to it), nor to any
 //      other tested place of the box (the lead's B772).
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as THREE from "three";
 import { startNight } from "../../capture/worldtake";
@@ -314,16 +314,75 @@ const beforeOf = (s: { before: { action: string; variant: number; since: number 
 };
 /** --hands-glass: a hand against a glass, over the nights. `ticks`: the hand's hold within HANDS_GLASS_NEAR_M of the glass's middle. */
 /**
- * One read of a hand against a glass at a tick. `mm`: the deepest point inside the rules' glass (the hollow counted
- * as glass), with its bone and where it is in the glass (from the middle line, under the rim's plane, over the
- * bottom) and whether that is in the drawn glass's HOLLOW. `hollowOver`, `glassOver`: the hand's points more than
- * HANDS_GLASS_MM inside that are in the hollow, and that are in the glass itself (its wall or its bottom);
- * `glassMm`: the deepest of the latter. `bones`: the points more than HANDS_GLASS_MM inside, by bone.
+ * One read of a hand against a glass at a tick. `mm`: the deepest point inside the rules' glass (a bar: the hollow
+ * counted as inside), with its bone and where it is in the glass (from the middle line, under the rim's plane, over
+ * the bottom) and whether that is in the HOLLOW of the glass as the page draws it, or OUTSIDE its drawn wall (the
+ * drawn glass narrows to its foot, the bar does not). `hollowOver`, `glassOver`, `outsideOver`: the hand's points
+ * more than HANDS_GLASS_MM inside the bar that are in the hollow, in the glass itself (its wall or its bottom) and
+ * outside the drawn wall; `glassMm`: of those in the glass itself, the farthest from the nearest side of the wall
+ * or bottom it is in. `bones`: the points more than HANDS_GLASS_MM inside the bar, by bone.
  */
-interface HandGlassRead { mm: number; bone: string; radMm: number; underRimMm: number; overBottomMm: number; hollow: boolean; hollowOver: number; glassOver: number; glassMm: number; glassBone: string; bones: Map<string, { points: number; mm: number }> }
+interface HandGlassRead { mm: number; bone: string; radMm: number; underRimMm: number; overBottomMm: number; hollow: boolean; outside: boolean; hollowOver: number; glassOver: number; outsideOver: number; glassMm: number; glassBone: string; bones: Map<string, { points: number; mm: number }> }
 interface HandGlassAt { read: HandGlassRead; seed: number; tick: number; name: string; step: number; action: string }
 /** `overHollow`, `overGlass`: the ticks with a point more than HANDS_GLASS_MM inside that is in the hollow, and in the glass itself. */
-interface HandGlassRow { ticks: number; inside: number; over: number; overHollow: number; overGlass: number; worst: HandGlassAt | null; worstGlass: HandGlassAt | null }
+interface HandGlassRow { ticks: number; inside: number; over: number; overHollow: number; overGlass: number; overOutsideOnly: number; worst: HandGlassAt | null; worstGlass: HandGlassAt | null }
+/**
+ * THE GLASS AS THE PAGE DRAWS IT: the mesh `table.thing.whiskey-glass` of public/models/table/table_props.<tier>.glb
+ * (the table's draw clones that mesh's own points for `every glass` in a browser; with no browser it makes a plain
+ * bar, which is what a night walked here draws, so the hollow is read from the file). Its rings by height: the
+ * outer wall the farthest point of a ring from the middle line, the hollow's floor the highest ring with a point
+ * on the middle line that is over 2 mm under the rim, the wall's inner side the nearest point of each ring over
+ * that floor. Between rings the wall runs straight.
+ */
+interface DrawnGlass { file: string; points: number; bounds: string; floor: number; outer: [number, number][]; inner: [number, number][] }
+const drawnGlassOf = async (): Promise<DrawnGlass> => {
+  const file = join(repo, "public", "models", "table", `table_props.${tier}.glb`);
+  const glb = await parseGlb(file);
+  let mesh: THREE.Mesh | null = null;
+  glb.scene.traverse((o) => {
+    if ((o as THREE.Mesh).isMesh && o.name.replace(/\./g, "") === "tablethingwhiskey-glass") mesh = o as THREE.Mesh;
+  });
+  if (!mesh) throw new Error(`${file} holds no mesh named table.thing.whiskey-glass`);
+  const at = (mesh as THREE.Mesh).geometry.attributes.position!;
+  const bb = new THREE.Box3().setFromBufferAttribute(at as THREE.BufferAttribute);
+  const rings = new Map<number, { y: number; least: number; most: number }>();
+  for (let i = 0; i < at.count; i++) {
+    const y = at.getY(i);
+    const rad = Math.hypot(at.getX(i), at.getZ(i));
+    const k = Math.round(y * 10000);
+    const r = rings.get(k);
+    if (!r) rings.set(k, { y, least: rad, most: rad });
+    else {
+      r.least = Math.min(r.least, rad);
+      r.most = Math.max(r.most, rad);
+    }
+  }
+  const all = [...rings.values()].sort((a, b) => a.y - b.y);
+  let floor = bb.min.y;
+  for (const r of all) if (r.least < 0.001 && r.y < bb.max.y - 0.002) floor = Math.max(floor, r.y);
+  const mm = (v: number): string => (v * 1000).toFixed(1);
+  return {
+    file: relative(repo, file),
+    points: at.count,
+    bounds: `x ${mm(bb.min.x)} to ${mm(bb.max.x)}, y ${mm(bb.min.y)} to ${mm(bb.max.y)}, z ${mm(bb.min.z)} to ${mm(bb.max.z)} mm`,
+    floor,
+    outer: all.map((r) => [r.y, r.most]),
+    inner: all.filter((r) => r.y > floor + 0.0005).map((r) => [r.y, r.least]),
+  };
+};
+/** A wall's distance from the middle line at a height, straight between its rings, the end rings' beyond them. */
+const wallAt = (wall: [number, number][], y: number): number => {
+  if (wall.length === 0) return 0;
+  if (y <= wall[0]![0]) return wall[0]![1];
+  for (let i = 1; i < wall.length; i++) {
+    const [y1, r1] = wall[i]!;
+    if (y <= y1) {
+      const [y0, r0] = wall[i - 1]!;
+      return y1 - y0 < 1e-9 ? r1 : r0 + ((r1 - r0) * (y - y0)) / (y1 - y0);
+    }
+  }
+  return wall[wall.length - 1]![1];
+};
 const hgRows = new Map<string, HandGlassRow>();
 const hgPoints = new Map<string, { points: number; bones: string[] }>();
 const hgDrawn = { said: "" };
@@ -441,6 +500,7 @@ const drawnTableOf = async (): Promise<DrawnTable> => {
   return { n, top, low, rail, file: `public/models/table/table.${tier}.glb`, cells, railCells, feltTop, railTop };
 };
 const drawnTable = reach ? await drawnTableOf() : null;
+const drawnGlass = handsGlass ? await drawnGlassOf() : null;
 interface ReachRow { ticks: number; inside: number; over: number; overStack: number; worst: ReachWorst | null; box: number[] | null; still: number; stillBox: number[] | null }
 const reachRowsOut = new Map<string, ReachRow>();
 const reachPerfOut = new Map<string, ReachRow>();
@@ -814,39 +874,30 @@ try {
   const hgKind = kindOf("glass");
   const hgR = hgKind.size[0] / 2;
   const hgH = hgKind.size[1] / 2;
-  const HG_BAND_M = 0.005;
-  const hgFloor = { y: -hgH };
-  const hgWall: number[] = Array.from({ length: Math.ceil((2 * hgH) / HG_BAND_M) }, () => Infinity);
-  if (handsGlass) {
+  if (drawnGlass) {
     if (!every.geometry.boundingBox) every.geometry.computeBoundingBox();
     const bb = every.geometry.boundingBox!;
-    // THE HOLLOW, from the drawn mesh's own points: its floor is the highest point within a quarter of the
-    // glass's width of its middle line that is over 2 mm under the rim; its wall at a height is the nearest point
-    // to the middle line in that height's band of HG_BAND_M (bands with no point take the band's under or over).
-    const gp = every.geometry.getAttribute("position");
-    for (let i = 0; i < gp.count; i++) {
-      const y = gp.getY(i);
-      const rad = Math.hypot(gp.getX(i), gp.getZ(i));
-      if (rad < hgR / 2 && y < hgH - 0.002 && y > hgFloor.y) hgFloor.y = y;
-    }
-    for (let i = 0; i < gp.count; i++) {
-      const y = gp.getY(i);
-      if (y <= hgFloor.y + 0.001) continue;
-      const b = Math.min(hgWall.length - 1, Math.max(0, Math.floor((y + hgH) / HG_BAND_M)));
-      hgWall[b] = Math.min(hgWall[b]!, Math.hypot(gp.getX(i), gp.getZ(i)));
-    }
-    for (let b = 1; b < hgWall.length; b++) if (!Number.isFinite(hgWall[b]!)) hgWall[b] = hgWall[b - 1]!;
-    for (let b = hgWall.length - 2; b >= 0; b--) if (!Number.isFinite(hgWall[b]!)) hgWall[b] = hgWall[b + 1]!;
-    const walls = hgWall.filter((v) => Number.isFinite(v));
+    const mm = (v: number): string => (v * 1000).toFixed(1);
     hgDrawn.said =
-      `the rules' glass ${(hgR * 2000).toFixed(1)} mm wide and ${(hgH * 2000).toFixed(1)} mm high about its middle; the drawn mesh's own bounds x ${(bb.min.x * 1000).toFixed(1)} to ${(bb.max.x * 1000).toFixed(1)}, y ${(bb.min.y * 1000).toFixed(1)} to ${(bb.max.y * 1000).toFixed(1)}, z ${(bb.min.z * 1000).toFixed(1)} to ${(bb.max.z * 1000).toFixed(1)} mm; ` +
-      `its hollow, from its ${gp.count} points: the floor ${((hgFloor.y + hgH) * 1000).toFixed(1)} mm over the glass's bottom, the wall's inner side ${walls.length > 0 ? `${(Math.min(...walls) * 1000).toFixed(1)} to ${(Math.max(...walls) * 1000).toFixed(1)}` : "not found"} mm from the middle line`;
+      `the rules' glass a bar ${mm(hgR * 2)} mm wide and ${mm(hgH * 2)} mm high about its middle (what a night walked here draws: ${every.geometry.getAttribute("position").count} points, x ${mm(bb.min.x)} to ${mm(bb.max.x)}, y ${mm(bb.min.y)} to ${mm(bb.max.y)} mm); ` +
+      `THE GLASS AS THE PAGE DRAWS IT, ${drawnGlass.file}, mesh table.thing.whiskey-glass, ${drawnGlass.points} points, ${drawnGlass.bounds}: ` +
+      `its outer wall ${drawnGlass.outer.map(([y, r]) => `${mm(r)} mm from the middle line at ${mm(y + hgH)} mm over the bottom`).join(", ")}; ` +
+      `its hollow's floor ${mm(drawnGlass.floor + hgH)} mm over the bottom; the wall's inner side ${drawnGlass.inner.map(([y, r]) => `${mm(r)} mm at ${mm(y + hgH)} mm`).join(", ")}`;
   }
-  /** Is a point of the glass's own space in its hollow (over the floor, under the rim, nearer the middle line than the wall's inner side)? */
-  const hgInHollow = (rad: number, y: number): boolean => {
-    if (y <= hgFloor.y || y >= hgH) return false;
-    const wall = hgWall[Math.min(hgWall.length - 1, Math.max(0, Math.floor((y + hgH) / HG_BAND_M)))]!;
-    return Number.isFinite(wall) && rad < wall;
+  /** Where a point of the glass's own space, inside the rules' bar, stands against the glass as the page draws it. */
+  const hgWhere = (rad: number, y: number): { where: "hollow" | "glass" | "outside"; inMm: number } => {
+    const g = drawnGlass!;
+    const out = wallAt(g.outer, y);
+    if (rad >= out) return { where: "outside", inMm: 0 };
+    if (y > g.floor) {
+      const inn = wallAt(g.inner, y);
+      if (rad < inn) return { where: "hollow", inMm: 0 };
+      // In the wall: the nearest of its outer side, its inner side and the rim's plane.
+      return { where: "glass", inMm: Math.min(out - rad, rad - inn, hgH - y) * 1000 };
+    }
+    // In the bottom: the nearest of the outer side, the underside and (under the hollow) the hollow's floor.
+    const underHollow = rad < wallAt(g.inner, g.floor);
+    return { where: "glass", inMm: Math.min(out - rad, y + hgH, underHollow ? g.floor - y : Infinity) * 1000 };
   };
   const hgM = new THREE.Matrix4();
   const hgI = new THREE.Matrix4();
@@ -899,21 +950,23 @@ try {
               hgI.copy(hgM).invert();
               inverted = true;
             }
-            const got: HandGlassRead = { mm: 0, bone: "", radMm: 0, underRimMm: 0, overBottomMm: 0, hollow: false, hollowOver: 0, glassOver: 0, glassMm: 0, glassBone: "", bones: new Map() };
+            const got: HandGlassRead = { mm: 0, bone: "", radMm: 0, underRimMm: 0, overBottomMm: 0, hollow: false, outside: false, hollowOver: 0, glassOver: 0, outsideOver: 0, glassMm: 0, glassBone: "", bones: new Map() };
             for (const h of hands) {
               for (let k = 0; k < h.verts.length; k++) {
                 h.mesh.getVertexPosition(h.verts[k]!, hgV).applyMatrix4(h.mesh.matrixWorld).applyMatrix4(hgI);
                 const rad = Math.hypot(hgV.x, hgV.z);
                 if (rad >= hgR || Math.abs(hgV.y) >= hgH) continue;
                 const deep = Math.min(hgR - rad, hgH - Math.abs(hgV.y)) * hgS.x * 1000;
-                const hollow = hgInHollow(rad, hgV.y);
+                const at = hgWhere(rad, hgV.y);
+                const hollow = at.where === "hollow";
                 const bone = h.bones[k]!;
                 if (deep > HANDS_GLASS_MM) {
                   if (hollow) got.hollowOver += 1;
+                  else if (at.where === "outside") got.outsideOver += 1;
                   else {
                     got.glassOver += 1;
-                    if (deep > got.glassMm) {
-                      got.glassMm = deep;
+                    if (at.inMm * hgS.x > got.glassMm) {
+                      got.glassMm = at.inMm * hgS.x;
                       got.glassBone = bone;
                     }
                   }
@@ -931,6 +984,7 @@ try {
                   got.underRimMm = (hgH - hgV.y) * hgS.x * 1000;
                   got.overBottomMm = (hgV.y + hgH) * hgS.x * 1000;
                   got.hollow = hollow;
+                  got.outside = at.where === "outside";
                 }
               }
             }
@@ -938,12 +992,13 @@ try {
           }
           for (const k of [key, `${key} | ${now.name}`]) {
             let row = hgRows.get(k);
-            if (!row) hgRows.set(k, (row = { ticks: 0, inside: 0, over: 0, overHollow: 0, overGlass: 0, worst: null, worstGlass: null }));
+            if (!row) hgRows.set(k, (row = { ticks: 0, inside: 0, over: 0, overHollow: 0, overGlass: 0, overOutsideOnly: 0, worst: null, worstGlass: null }));
             row.ticks += 1;
             if (read.mm > 0) row.inside += 1;
             if (read.mm > HANDS_GLASS_MM) row.over += 1;
             if (read.hollowOver > 0) row.overHollow += 1;
             if (read.glassOver > 0) row.overGlass += 1;
+            if (read.outsideOver > 0 && read.hollowOver === 0 && read.glassOver === 0) row.overOutsideOnly += 1;
             if (read.mm > 0 && (!row.worst || read.mm > row.worst.read.mm)) row.worst = { read, seed, tick: world.tick, name: now.name, step: now.step, action: world.men[m].action };
             if (read.glassMm > 0 && (!row.worstGlass || read.glassMm > row.worstGlass.read.glassMm)) row.worstGlass = { read, seed, tick: world.tick, name: now.name, step: now.step, action: world.men[m].action };
           }
@@ -1215,7 +1270,7 @@ for (const m of men) {
   }
 }
 if (handsGlass) {
-  console.log(`HANDS AGAINST GLASSES (a measure, no bar; the nights' lines: ${linesRead.timed}): every point of a hand against every glass as drawn, ${hgDrawn.said}; the hollow counted as glass; read where the hand's hold is within ${HANDS_GLASS_NEAR_M * 1000} mm of the glass's middle`);
+  console.log(`HANDS AGAINST GLASSES (a measure, no bar; the nights' lines: ${linesRead.timed}): every point of a hand against every glass as drawn, ${hgDrawn.said}; a point's depth is read against the rules' bar (the hollow counted as inside it), where it stands against the glass as the page draws it; read where the hand's hold is within ${HANDS_GLASS_NEAR_M * 1000} mm of the glass's middle`);
   for (const m of men) for (const side of ["L", "R"] as const) console.log(`  ${m} ${side}: ${hgPoints.get(`${m} ${side}`)?.points ?? 0} points, of the bones ${(hgPoints.get(`${m} ${side}`)?.bones ?? []).join(", ") || "none"}`);
   // What a bone's points are: a finger's last bone carries its pad and nail, its first and second its knuckles, the hand's bone the palm and the back of the hand.
   const part = (bone: string): string => (/_3_[LR]$/.test(bone) ? "pad or nail" : /_[12]_[LR]$/.test(bone) ? "knuckle" : /^(hand|palm)/i.test(bone) ? "palm or back of the hand" : "other");
@@ -1225,11 +1280,11 @@ if (handsGlass) {
       .map(([bone, v]) => `${bone} (${part(bone)}) ${v.points} points to ${v.mm.toFixed(1)} mm`)
       .join(", ");
   const said = (key: string, r: HandGlassRow): string =>
-    `${key}: ${r.ticks} ticks near; a point of the hand inside the glass at ${r.inside}, more than ${HANDS_GLASS_MM} mm inside at ${r.over} (such a point in the HOLLOW at ${r.overHollow} ticks, in the glass itself, wall or bottom, at ${r.overGlass})` +
+    `${key}: ${r.ticks} ticks near; a point of the hand inside the rules' bar at ${r.inside}, more than ${HANDS_GLASS_MM} mm inside it at ${r.over} (such a point in the drawn glass's HOLLOW at ${r.overHollow} ticks, in the drawn glass ITSELF, wall or bottom, at ${r.overGlass}, none but between the bar and the drawn wall's outer side at ${r.overOutsideOnly})` +
     (r.worst
-      ? `; deepest ${r.worst.read.mm.toFixed(1)} mm (${r.worst.read.bone}, ${part(r.worst.read.bone)}, seed ${r.worst.seed} tick ${r.worst.tick}, ${r.worst.name} step ${r.worst.step}, action "${r.worst.action}"; that point ${r.worst.read.radMm.toFixed(1)} mm from the glass's middle line, ${r.worst.read.underRimMm.toFixed(1)} mm under the rim's plane, ${r.worst.read.overBottomMm.toFixed(1)} mm over the bottom, ${r.worst.read.hollow ? "IN THE HOLLOW" : "IN THE GLASS ITSELF"}; at that tick ${r.worst.read.hollowOver} points in the hollow and ${r.worst.read.glassOver} in the glass itself more than ${HANDS_GLASS_MM} mm inside: ${bonesOf(r.worst.read)})`
+      ? `; deepest ${r.worst.read.mm.toFixed(1)} mm (${r.worst.read.bone}, ${part(r.worst.read.bone)}, seed ${r.worst.seed} tick ${r.worst.tick}, ${r.worst.name} step ${r.worst.step}, action "${r.worst.action}"; that point ${r.worst.read.radMm.toFixed(1)} mm from the glass's middle line, ${r.worst.read.underRimMm.toFixed(1)} mm under the rim's plane, ${r.worst.read.overBottomMm.toFixed(1)} mm over the bottom, ${r.worst.read.hollow ? "IN THE HOLLOW" : r.worst.read.outside ? "OUTSIDE THE DRAWN WALL" : "IN THE GLASS ITSELF"}; at that tick, of the points more than ${HANDS_GLASS_MM} mm inside the bar, ${r.worst.read.hollowOver} in the hollow, ${r.worst.read.glassOver} in the glass itself and ${r.worst.read.outsideOver} outside the drawn wall: ${bonesOf(r.worst.read)})`
       : "") +
-    (r.worstGlass ? `; deepest IN THE GLASS ITSELF ${r.worstGlass.read.glassMm.toFixed(1)} mm (${r.worstGlass.read.glassBone}, ${part(r.worstGlass.read.glassBone)}, seed ${r.worstGlass.seed} tick ${r.worstGlass.tick}, ${r.worstGlass.name} step ${r.worstGlass.step})` : "");
+    (r.worstGlass ? `; deepest IN THE GLASS ITSELF ${r.worstGlass.read.glassMm.toFixed(1)} mm from the nearest side of its wall or bottom (${r.worstGlass.read.glassBone}, ${part(r.worstGlass.read.glassBone)}, seed ${r.worstGlass.seed} tick ${r.worstGlass.tick}, ${r.worstGlass.name} step ${r.worstGlass.step})` : "");
   const tops = [...hgRows].filter(([k]) => !k.includes(" | ")).sort(([x], [y]) => x.localeCompare(y));
   if (tops.length === 0) console.log("  no hand's hold came within that of a glass");
   for (const [key, r] of tops) {
