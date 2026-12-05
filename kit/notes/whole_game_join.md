@@ -288,3 +288,77 @@ Every number here is MEASURED by the join on its own machine unless it says STAT
 - 5:23 PM MT, 18 minutes into the whole run: 253 files have given their line; 15 of them have a failed test so far (Sal's own 13 files, and `tests/hands.twohand.test.ts` and `tests/hands.fuzz.test.ts`, the two known lines of ruling B357). The run goes on.
 - 5:44 PM MT, 39 minutes in: 254 files have given their line. `tests/engine.headset.test.ts` passed, 6 tests of 6, in 701.6 s (on `25262a5e` it failed). 15 browser files are still to run.
 - 5:40 PM MT, the hands unit names `911e1ee30fc7de9e2bacf29d2e3f1c815df004e1` (the tip of `agent/blender-hands`, which holds `b78ccbd8`) as the commit with the mend of the two lines (ruling B357), and STATES on a scratch merge of it into this branch: 28 of 28 files, 228 of 228 tests in `tests/hands.*`, `tests/table.hands.test.ts` and `tests/table.hand-arrives.test.ts`. The join merges `911e1ee3`, not `b78ccbd8` alone, when the whole run has given its line.
+
+### The whole `npm test` on `693dee37e452dada55a1e8859fe86997490377f3` (one run, clean tree, nothing else drawing)
+
+- Exit 1, 3,238.47 s. Files: 252 passed, 16 failed, 5 skipped (273). Tests: 2,471 passed, 25 failed, 44 skipped (2,540). On `25262a5e` it was 21 failed files, 30 failed tests, 2,504.43 s.
+- Sal's own, 13 files and 22 tests, the same as when run alone: `men.cuts:179`, `men.lookstand:117`, `men.sipcut:70`, `scene.sal.actions-props:207`, `:305`, `:438`, `scene.sal.all-clips` (353 violations) and `:415`, `scene.sal.lifecycle:636`, `scene.sal.pbr-and-budget:305`, `:414` and the ember's emissiveMap, `scene.sal.sip-glass:147`, `:250`, `scene.sal.smoke-stress:605`, `scene.sal.smokecaption:62`, `:133`, `:253`, `scene.sal.transitions:348`, `:742`, `scene.sal.vr-and-resilience:223`, `scene.sal.wrist:262`.
+- The two known lines of ruling B357: `tests/hands.twohand.test.ts:336`, `tests/hands.fuzz.test.ts:375`.
+- `tests/page.contextlost.test.ts:235`, the third test: "Test timed out in 240000ms". Its first two tests passed in 210.2 s and 207.2 s of 240 s.
+- Passed in this run and failed or skipped on `25262a5e`: `engine.headset` 6 of 6 in 701.6 s; `page.seatpress` 2 of 2 in 158.1 s.
+
+The ten slowest files of this run, and the same file on `25262a5e` (the whole run grew from 2,504 s to 3,238 s):
+
+| File | `693dee37` | `25262a5e` |
+| --- | --- | --- |
+| `tests/page.contextlost.test.ts` (browser) | 718.8 s, 1 of 3 failed | 126.3 s, 3 skipped (the hook ran out at 120 s) |
+| `tests/engine.headset.test.ts` (browser) | 701.6 s, 6 passed | 663.6 s, 2 of 6 failed |
+| `tests/page.settier.test.ts` (browser) | 394.7 s | 434.5 s |
+| `tests/engine.test.ts` | 269.4 s | 266.4 s |
+| `tests/talk.siren.test.ts` | 263.3 s | 258.0 s |
+| `tests/men.test.ts` | 197.0 s | 196.3 s |
+| `tests/men.cuts.test.ts` | 175.1 s | 167.4 s |
+| `tests/men.rowswhole.test.ts` | 167.0 s | 169.6 s |
+| `tests/page.seatpress.test.ts` (browser) | 158.1 s, 2 passed | 122.9 s, 2 skipped (the hook ran out) |
+| `tests/room.shaders.test.ts` (browser) | 95.8 s | 99.8 s |
+
+So the run is 734 s longer because two browser files now get past their hook and run their tests (`page.contextlost` +592 s, `page.seatpress` +35 s) and `engine.headset` runs 38 s longer with all six passing; no file of the ten is slower at the same work.
+
+### The final tree of this round (the lead's ruling B366, 6:07 PM MT)
+
+- `e6a07a5b`: merge of `agent/blender-hands` `911e1ee30fc7de9e2bacf29d2e3f1c815df004e1` (named by the hands unit at 5:40 PM MT; it holds `b78ccbd8` and the knock-or-take rule with the two mended tests). One conflict, the comment in `tests/table.hands.test.ts` told above.
+- `1408a6a8`: the mend of `src/hands/built.ts` (`around`) with `tests/join.hands.test.ts`.
+- `8be94b0a`: `units.mjs --times`.
+- merge of `agent/blender-table` `4bd04e4a`. No conflict.
+- `6656f9c22327d68d76ba483fc4dd0c525cd59bfd`: merge of `agent/scene-sal-body` `d3022d36`. One conflict, `src/scenes/sal/built/places.json`: the unit's side taken and `npm run sal:places` run again; the tool writes the unit's bytes (sha256 `07da2285c569946c4f3430bdad76eea738dae007ad056aee9f60c1ecf2e1d477`). The head files are the same bytes on both sides (film `b994b024…`, rough `2d973be4…`). The merge reaches into one file of the table's, `src/scenes/table/cards.ts`, two lines (`laugh`, variant 2, lays the cards flat): accepted on the join by the lead (B366).
+- `src/sound/system.ts`, `src/scenes/room/room.ts` and `src/shop/` are not touched by any of the three (MEASURED, `git diff --stat f388361e 6656f9c2` on those paths prints nothing), so `PLAYED.md` is not written again.
+- `npx tsc --noEmit` on `6656f9c2`: exit 0.
+- The hands', the table's, Sal's and the men's files, the shop's, the join's own, `ui.system`, `tools.files` and `blender.table` on `6656f9c2`, one run of the unit project: 110 files passed of 110, 831 tests passed of 831, 559.01 s. The 13 files of Sal's and the two lines of B357 pass in it.
+- `11940994`: `drawlines.mjs` (below).
+
+### The draws of one rough frame from the seat, line by line (B366, item 3)
+
+The command, for any unit on its own tree: `node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough` (options `--preset`, `--frame`, `--top`, `--tier film`). It cuts nothing. Method: every seen shape is put on a line (a man's body, held cards, glass and head apart; each group of the table; each model of the room; each mesh of a clay hand); a line is drawn alone by layer mask, as it stands and with `castShadow` off on its shapes; the renderer's own count is read; "shadow" is the difference, what the lamp's shadow pass adds.
+
+MEASURED on the tree of `6656f9c2` (with the tool's own file not yet committed; drawn again from the clean commit for the record): take `hand.before-draw`, frame 33, `room.v1`, 1280x720, one sample. The whole frame is 290 draws and 396,100 triangles; the 72 lines sum to 290 draws and 396,100 triangles (nothing left over: no shape of the rough tier bends light).
+
+| Draws | In the main pass | In the lamp's shadow pass | Triangles | Shapes | Line (mesh or group) | Source file |
+| --- | --- | --- | --- | --- | --- | --- |
+| 60 | 30 | 30 | 120 | 5 | Vince: held cards (vince.prop.cardFan) | `src/scenes/vince/puppet/props.ts` |
+| 30 | 15 | 15 | 160 | 15 | Donnie: held cards (donnie_prop_cards) | `src/scenes/donnie/built/props.ts` |
+| 24 | 12 | 12 | 22,496 | 12 | Donnie: body (Scene/donnie_skeleton, skinned) | `src/scenes/donnie/built/man.ts` |
+| 20 | 10 | 10 | 38,308 | 10 | Sal: body (Scene/sal_skeleton, skinned) | `src/scenes/sal/built/man.ts` |
+| 16 | 8 | 8 | 16,856 | 8 | Vince: body (Scene/Armature, skinned) | `src/scenes/vince/built/man.ts` |
+| 12 | 6 | 6 | 24 | 1 | shop: shop.scene/shop.house-card.lit | `src/shop/draw3d.ts` |
+| 10 | 9 | 1 | 18,848 | 9 | Sal: head, eyes and cigar (under sal_head_mount) | `src/scenes/sal/built/man.ts` |
+| 10 | 5 | 5 | 368 | 5 | Donnie: glass (donnie_prop_glass) | `src/scenes/donnie/built/props.ts` |
+| 4 | 3 | 1 | 1,776 | 2 | table: ashtray | `src/scenes/table/draw.ts` |
+| 4 | 2 | 2 | 304 | 2 | Vince: glass (vince.prop.tableGlassAnchor) | `src/scenes/vince/puppet/props.ts` |
+| 3 | 2 | 1 | 26 | 2 | table: ranking_card | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 91,268 | 1 | hands: right_hand_clay | `src/hands/built.ts` |
+| 2 | 1 | 1 | 91,192 | 1 | hands: left_hand_clay | `src/hands/built.ts` |
+| 2 | 1 | 1 | 6,720 | 1 | table: every stack | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 5,376 | 1 | table: every peanut_bowl | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 5,040 | 1 | table: every cap | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 4,880 | 1 | table: Scene/tabletable | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 4,608 | 1 | table: Scene/tablethe-line | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 4,576 | 1 | table: every card | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 3,188 | 1 | hands: left_denim_cuff | `src/hands/built.ts` |
+
+By owner: Vince 82 draws (41 of them in the shadow pass), 18,176 triangles; Donnie 65 draws (32 of them in the shadow pass), 23,312 triangles; table 53 draws (24 of them in the shadow pass), 57,550 triangles; Sal 30 draws (11 of them in the shadow pass), 57,156 triangles; hands 22 draws (11 of them in the shadow pass), 194,448 triangles; room 22 draws (0 of them in the shadow pass), 44,410 triangles; shop 12 draws (6 of them in the shadow pass), 24 triangles; smoke 4 draws (0 of them in the shadow pass), 1,024 triangles.
+
+- Vince's five held cards are 60 of the frame's 290 draws: five meshes of six materials each (30 draws), and the shadow pass draws each again (30). Donnie's five held cards are 30: fifteen meshes of one material, each drawn again in the shadow pass.
+- Money is not a man's: the stacks and rolls before every seat are two instanced lines of the table (`table: every stack`, `table: every roll`), 2 draws each (1 main, 1 shadow), 6,720 and 2,240 triangles.
+- The clay hands are 22 draws and 194,448 triangles: 49 % of the frame's triangles on 8 % of its draws.
+- The room's 22 draws are all in the main pass: no shape of the room is drawn in the shadow pass.
+- Nothing was cut.
