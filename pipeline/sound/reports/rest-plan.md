@@ -1,6 +1,6 @@
 # The lines without a voice: the plan, with no call made
 
-Written Dec 5, 2026, 3:42:47 AM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
+Written Dec 5, 2026, 3:51:33 AM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
 
 ## What it is counted from
 
@@ -12,26 +12,26 @@ Written Dec 5, 2026, 3:42:47 AM MT by `node pipeline/sound/restplan.mjs --write`
 
 ## Does the service bill the tags' characters
 
-Yes: the tags' characters are billed like any other. MEASURED on the 146 kept voice calls of the ledger whose take's record holds the texts sent (11672 characters sent, 5422 of them outside square brackets, 5132 credits charged). The charge over the characters sent, tags and all, lies between 0.412 and 0.455 on every call, while the share of a call's characters that lie outside the brackets runs from 14 to 74 in 100; the charge over the characters outside the brackets alone runs from 0.596 to 3.250. On 146 of the 146 calls the charge is the characters sent times 0.44, rounded to the nearest credit. How the service counts is not STATED anywhere this owner read; this is what its charges show.
+Yes: the tags' characters are billed like any other. MEASURED on the 147 kept voice calls of the ledger whose take's record holds the texts sent (11726 characters sent, 5431 of them outside square brackets, 5156 credits charged). The charge over the characters sent, tags and all, lies between 0.412 and 0.455 on every call, while the share of a call's characters that lie outside the brackets runs from 14 to 74 in 100; the charge over the characters outside the brackets alone runs from 0.596 to 3.250. On 147 of the 147 calls the charge is the characters sent times 0.44, rounded to the nearest credit. How the service counts is not STATED anywhere this owner read; this is what its charges show.
 
 ## Every row without a voice, each counted alone
 
-469 rows: 414 lines, 47 wordless sounds and 8 cues. 13481 characters spoken, 25490 sent with the tone tags (a wordless row is sent as its text in brackets and ` ...`). **11208 credits** at the ledger's price. The ledger stands at 13591 of 25000: 11409 are left.
+469 rows: 414 lines, 47 wordless sounds and 8 cues. 13481 characters spoken, 25347 sent with the tone tags (a wordless row is sent as its text in brackets and ` ...`). **11146 credits** at the ledger's price. The ledger stands at 13615 of 25000: 11385 are left.
 
 | man | rows | lines | sounds | cues | characters spoken | characters sent | credits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sal | 203 | 183 | 17 | 3 | 7037 | 12562 | 5524 |
-| Vince | 126 | 110 | 14 | 2 | 1818 | 4548 | 2000 |
-| Donnie | 140 | 121 | 16 | 3 | 4626 | 8380 | 3685 |
+| Sal | 203 | 183 | 17 | 3 | 7037 | 12506 | 5499 |
+| Vince | 126 | 110 | 14 | 2 | 1818 | 4522 | 1989 |
+| Donnie | 140 | 121 | 16 | 3 | 4626 | 8319 | 3658 |
 
 | part | rows | lines | sounds | cues | characters spoken | characters sent | credits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | 52 | 52 | 0 | 0 | 1456 | 2665 | 1172 |
 | B | 59 | 57 | 0 | 2 | 1982 | 3384 | 1488 |
 | C | 68 | 66 | 0 | 2 | 1852 | 3428 | 1508 |
-| D | 98 | 95 | 1 | 2 | 2476 | 5049 | 2220 |
+| D | 98 | 95 | 1 | 2 | 2476 | 5049 | 2221 |
 | E | 44 | 44 | 0 | 0 | 1678 | 2759 | 1214 |
-| F | 46 | 0 | 46 | 0 | 0 | 1831 | 806 |
+| F | 46 | 0 | 46 | 0 | 0 | 1688 | 743 |
 | G | 77 | 75 | 0 | 2 | 3033 | 4794 | 2108 |
 | H | 25 | 25 | 0 | 0 | 1004 | 1580 | 695 |
 
@@ -42,7 +42,7 @@ Yes: the tags' characters are billed like any other. MEASURED on the 146 kept vo
 | Sal C | 28 | 28 | 0 | 0 | 907 | 1577 | 694 |
 | Sal D | 32 | 30 | 1 | 1 | 885 | 1798 | 791 |
 | Sal E | 23 | 23 | 0 | 0 | 1053 | 1616 | 711 |
-| Sal F | 16 | 0 | 16 | 0 | 0 | 726 | 320 |
+| Sal F | 16 | 0 | 16 | 0 | 0 | 670 | 295 |
 | Sal G | 35 | 34 | 0 | 1 | 1645 | 2517 | 1107 |
 | Sal H | 9 | 9 | 0 | 0 | 455 | 703 | 310 |
 | Vince A | 11 | 11 | 0 | 0 | 151 | 356 | 157 |
@@ -50,7 +50,7 @@ Yes: the tags' characters are billed like any other. MEASURED on the 146 kept vo
 | Vince C | 19 | 18 | 0 | 1 | 300 | 678 | 299 |
 | Vince D | 34 | 34 | 0 | 0 | 487 | 1321 | 581 |
 | Vince E | 8 | 8 | 0 | 0 | 117 | 296 | 131 |
-| Vince F | 14 | 0 | 14 | 0 | 0 | 420 | 185 |
+| Vince F | 14 | 0 | 14 | 0 | 0 | 394 | 174 |
 | Vince G | 17 | 16 | 0 | 1 | 235 | 537 | 237 |
 | Vince H | 7 | 7 | 0 | 0 | 110 | 219 | 97 |
 | Donnie A | 10 | 10 | 0 | 0 | 364 | 607 | 267 |
@@ -58,7 +58,7 @@ Yes: the tags' characters are billed like any other. MEASURED on the 146 kept vo
 | Donnie C | 21 | 20 | 0 | 1 | 645 | 1173 | 516 |
 | Donnie D | 32 | 31 | 0 | 1 | 1104 | 1930 | 849 |
 | Donnie E | 13 | 13 | 0 | 0 | 508 | 847 | 373 |
-| Donnie F | 16 | 0 | 16 | 0 | 0 | 685 | 302 |
+| Donnie F | 16 | 0 | 16 | 0 | 0 | 624 | 275 |
 | Donnie G | 25 | 25 | 0 | 0 | 1153 | 1740 | 766 |
 | Donnie H | 9 | 9 | 0 | 0 | 439 | 658 | 290 |
 
@@ -66,7 +66,7 @@ The credits of a table's rows do not add up to the line above it to the credit: 
 
 ## The shop's rows on the lead's list
 
-122 rows without a voice: 120 lines and 2 cues. The 120 lines: 4556 characters spoken, 7252 with tags, **3189 credits**. With the 2 cues: 7330 characters sent, **3223 credits**.
+122 rows without a voice: 120 lines and 2 cues. The 120 lines: 4556 characters spoken, 7252 with tags, **3189 credits**. With the 2 cues: 7330 characters sent, **3224 credits**.
 
 | where | rows | lines | sounds | cues | characters spoken | characters sent | credits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -81,11 +81,11 @@ The credits of a table's rows do not add up to the line above it to the credit: 
 
 ## Bought as the kit's method has it
 
-A row of a `sequence` moment is made in one scene with every row of its moment, the rows that have a voice too, so that the men answer each other in one performance (kit/11-TALK.md, section 7). A moment that answers a row is one scene: the row answered, then the moment's replies in the script's order. Every other row is made alone. That gives 318 units: 59 scenes and 259 lines alone, **11389 credits** for all of them. 1 rows that have a voice are sent again inside 1 of those scenes (19 credits of the sum); their shipped files are not changed.
+A row of a `sequence` moment is made in one scene with every row of its moment, the rows that have a voice too, so that the men answer each other in one performance (kit/11-TALK.md, section 7). A moment that answers a row is one scene: the row answered, then the moment's replies in the script's order. Every other row is made alone. That gives 318 units: 59 scenes and 259 lines alone, **11328 credits** for all of them. 1 rows that have a voice are sent again inside 1 of those scenes (19 credits of the sum); their shipped files are not changed.
 
 Held, and bought by no command: 0 units.
 
-Rows without a voice that no night of the table speaks (0 plays in all three kinds of night): 59 of 469, 1192 credits counted alone.
+Rows without a voice that no night of the table speaks (0 plays in all three kinds of night): 59 of 469, 1129 credits counted alone.
 
 ## The order, and what the ceiling buys
 
@@ -94,11 +94,11 @@ The order: a unit stands at the place of its most played row without a voice, by
 | | units | rows given a voice | credits planned | share of a night's spoken rows with a voice: first | later | doing |
 | --- | --- | --- | --- | --- | --- | --- |
 | today | | 188 | | 78.1 in 100 | 82.2 in 100 | 68.7 in 100 |
-| after the first 1500 credits | 45 | 70 | 1500 | 87.5 in 100 | 91.9 in 100 | 78.1 in 100 |
-| after the ceiling of 7500 | 194 | 320 | 7497 | 99.9 in 100 | 99.9 in 100 | 96.6 in 100 |
-| every unit bought | 318 | 469 | 11389 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
+| after the first 1500 credits | 47 | 72 | 1500 | 87.9 in 100 | 92.3 in 100 | 78.5 in 100 |
+| after the ceiling of 7500 | 196 | 322 | 7500 | 99.9 in 100 | 99.9 in 100 | 96.7 in 100 |
+| every unit bought | 318 | 469 | 11328 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
 
-A share is the plays of rows with a voice over all plays of a night, by the table, over its voice rows (kinds `line` and `sound`), as the joiner's own sums count it; cues are left out. It is a plan: a take that misses a check ships nothing and lowers it. Inside the ceiling: 41 scenes and 153 lines alone; 31 units hold a row of the lead's shop list (35 of its 122 rows). Already charged to this job: 2422 credits. A unit that no night of the table speaks (46 units, 867 credits) is not bought inside a ceiling.
+A share is the plays of rows with a voice over all plays of a night, by the table, over its voice rows (kinds `line` and `sound`), as the joiner's own sums count it; cues are left out. It is a plan: a take that misses a check ships nothing and lowers it. Inside the ceiling: 41 scenes and 155 lines alone; 34 units hold a row of the lead's shop list (38 of its 122 rows). Already charged to this job: 2446 credits. A unit that no night of the table speaks (49 units, 918 credits) is not bought inside a ceiling.
 
 ## The rows with no word that go first
 
@@ -106,62 +106,59 @@ The lead's mails B582 (1) and B591 (Dec 5, 2026): the rows with no word that a m
 
 | # | row | man | has its file | characters sent | credits planned | sent as |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | F1.31 | Donnie | no | 54 | 24 | `[a quick giggle, light, it slips out of him] Hehehehe!` |
+| 1 | F1.31 | Donnie | no | 44 | 20 | `[a quick giggle, light and sudden] Hehehehe!` |
 | 2 | F1.32 | Donnie | no | 56 | 25 | `[a big open laugh, loud, head thrown back] Hahahahahaha!` |
-| 3 | F1.33 | Donnie | no | 87 | 39 | `[laughing so hard he cannot get a word out, breathless, cannot stop] Ahahahahahahahaha!` |
-| 4 | F1.34 | Donnie | no | 72 | 32 | `[a nervous laugh, thin and too quick, he is hiding something] Ahehehehe.` |
-| 5 | F1.35 | Donnie | no | 105 | 47 | `[laughing, he snorts through his nose in the middle of it and keeps laughing] Hahahaha [snorts] hahahaha!` |
-| 6 | F1.01 | Sal | no | 56 | 25 | `[a short laugh through the nose, mouth shut, amused] Hm!` |
-| 7 | F1.02 | Sal | no | 59 | 26 | `[a real laugh, warm and gravelly, from the chest] Hahahaha!` |
-| 8 | F1.03 | Sal | no | 95 | 42 | `[a big wheezing laugh that turns into a smoker's cough] Hahahahahaha [wheezing] hahaha [coughs]` |
-| 9 | F1.04 | Sal | no | 74 | 33 | `[laughing while he tries to talk, he gets no word out] Hahaha ah hahahaha!` |
-| 10 | F1.05 | Sal | no | 69 | 31 | `[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe.` |
-| 11 | F1.17 | Vince | no | 63 | 28 | `[one short breath out through the nose, amused, mouth shut] ...` |
+| 3 | F1.33 | Donnie | no | 82 | 37 | `[laughing hard, breathless, cannot stop, cannot get a word out] Ahahahahahahahaha!` |
+| 4 | F1.34 | Donnie | no | 48 | 22 | `[a nervous laugh, thin and too quick] Ahehehehe.` |
+| 5 | F1.35 | Donnie | no | 83 | 37 | `[laughing, with a snort through the nose in the middle] Hahahaha [snorts] hahahaha!` |
+| 6 | F1.03 | Sal | no | 90 | 40 | `[a big wheezing laugh, ending in a smoker's cough] Hahahahahaha [wheezing] hahaha [coughs]` |
+| 7 | F1.04 | Sal | no | 63 | 28 | `[laughing while trying to talk, breathless] Hahaha ah hahahaha!` |
+| 8 | F1.05 | Sal | no | 69 | 31 | `[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe.` |
 
-All 11: 790 characters, **352 credits planned** (each call rounded up alone), inside the job's ceiling of 7500.
+All 8: 535 characters, **240 credits planned** (each call rounded up alone), inside the job's ceiling of 7500.
 
 ## The first 40 units of the order
 
 | # | unit | made as | rows kept | characters | credits | plays a night (mean) | plays for each credit at its place |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | F1.31 | line | F1.31 | 54 | 24 | 0.000 | 0.0000 |
+| 1 | F1.31 | line | F1.31 | 44 | 20 | 0.000 | 0.0000 |
 | 2 | F1.32 | line | F1.32 | 56 | 25 | 0.000 | 0.0000 |
-| 3 | F1.33 | line | F1.33 | 87 | 39 | 0.000 | 0.0000 |
-| 4 | F1.34 | line | F1.34 | 72 | 32 | 0.000 | 0.0000 |
-| 5 | F1.35 | line | F1.35 | 105 | 47 | 0.000 | 0.0000 |
-| 6 | F1.01 | line | F1.01 | 56 | 25 | 0.000 | 0.0000 |
-| 7 | F1.02 | line | F1.02 | 59 | 26 | 0.000 | 0.0000 |
-| 8 | F1.03 | line | F1.03 | 95 | 42 | 0.000 | 0.0000 |
-| 9 | F1.04 | line | F1.04 | 74 | 33 | 0.000 | 0.0000 |
-| 10 | F1.05 | line | F1.05 | 69 | 31 | 0.000 | 0.0000 |
-| 11 | F1.17 | line | F1.17 | 63 | 28 | 0.000 | 0.0000 |
-| 12 | A9.07 | line | A9.07 | 30 | 14 | 5.211 | 0.3722 |
-| 13 | B1.04 | line | B1.04 | 38 | 17 | 4.967 | 0.2922 |
-| 14 | A3.01 | line | A3.01 | 48 | 22 | 6.412 | 0.2914 |
-| 15 | A8.03 | line | A8.03 | 46 | 21 | 5.381 | 0.2562 |
-| 16 | A2.03 | line | A2.03 | 42 | 19 | 3.856 | 0.2029 |
-| 17 | A6.18 | line | A6.18 | 17 | 8 | 0.603 | 0.0754 |
-| 18 | A5.24 | line | A5.24 | 43 | 19 | 1.409 | 0.0742 |
-| 19 | A10.30 | line | A10.30 | 25 | 11 | 0.371 | 0.0337 |
-| 20 | A6.60 | line | A6.60 | 31 | 14 | 0.415 | 0.0296 |
-| 21 | A6.53 | line | A6.53 | 36 | 16 | 0.469 | 0.0293 |
-| 22 | rest.D2.m05 | scene of 12 | D2.97 D2.98 D2.99 D2.100 D2.101 D2.102 D2.103 D2.104 D2.105 D2.106 D2.107 D2.108 | 489 | 216 | 5.803 | 0.0271 |
-| 23 | rest.B3.m02 | scene of 2 | B3.05 | 123 | 55 | 1.000 | 0.0270 |
-| 24 | A5.32 | line | A5.32 | 62 | 28 | 0.743 | 0.0265 |
-| 25 | rest.D1.m12 | scene of 4 | D1.124 D1.125 D1.126 D1.127 | 156 | 69 | 1.915 | 0.0265 |
-| 26 | rest.D1.m13 | scene of 2 | D1.149 D1.150 | 81 | 36 | 1.117 | 0.0261 |
-| 27 | A9.29 | line | A9.29 | 29 | 13 | 0.337 | 0.0260 |
-| 28 | C11.06 | line | C11.06 | 28 | 13 | 0.331 | 0.0254 |
-| 29 | C2.10 | line | C2.10 | 26 | 12 | 0.303 | 0.0253 |
-| 30 | A11.07 | line | A11.07 | 46 | 21 | 0.529 | 0.0252 |
-| 31 | B7.01 | line | B7.01 | 40 | 18 | 0.447 | 0.0249 |
-| 32 | A10.13 | line | A10.13 | 73 | 33 | 0.811 | 0.0246 |
-| 33 | A9.30 | line | A9.30 | 39 | 18 | 0.437 | 0.0243 |
-| 34 | A9.01 | line | A9.01 | 60 | 27 | 0.652 | 0.0242 |
-| 35 | A9.32 | line | A9.32 | 36 | 16 | 0.385 | 0.0241 |
-| 36 | A9.05 | line | A9.05 | 64 | 29 | 0.698 | 0.0241 |
-| 37 | B6.06 | line | B6.06 | 54 | 24 | 0.573 | 0.0239 |
-| 38 | C11.01 | line | C11.01 | 30 | 14 | 0.333 | 0.0238 |
-| 39 | rest.D1.m11 | scene of 3 | D1.105 D1.106 D1.107 | 127 | 56 | 1.243 | 0.0236 |
-| 40 | A10.27 | line | A10.27 | 19 | 9 | 0.212 | 0.0235 |
+| 3 | F1.33 | line | F1.33 | 82 | 37 | 0.000 | 0.0000 |
+| 4 | F1.34 | line | F1.34 | 48 | 22 | 0.000 | 0.0000 |
+| 5 | F1.35 | line | F1.35 | 83 | 37 | 0.000 | 0.0000 |
+| 6 | F1.03 | line | F1.03 | 90 | 40 | 0.000 | 0.0000 |
+| 7 | F1.04 | line | F1.04 | 63 | 28 | 0.000 | 0.0000 |
+| 8 | F1.05 | line | F1.05 | 69 | 31 | 0.000 | 0.0000 |
+| 9 | A9.07 | line | A9.07 | 30 | 14 | 5.211 | 0.3722 |
+| 10 | B1.04 | line | B1.04 | 38 | 17 | 4.967 | 0.2922 |
+| 11 | A3.01 | line | A3.01 | 48 | 22 | 6.412 | 0.2914 |
+| 12 | A8.03 | line | A8.03 | 46 | 21 | 5.381 | 0.2562 |
+| 13 | A2.03 | line | A2.03 | 42 | 19 | 3.856 | 0.2029 |
+| 14 | A6.18 | line | A6.18 | 17 | 8 | 0.603 | 0.0754 |
+| 15 | A5.24 | line | A5.24 | 43 | 19 | 1.409 | 0.0742 |
+| 16 | A10.30 | line | A10.30 | 25 | 11 | 0.371 | 0.0337 |
+| 17 | A6.60 | line | A6.60 | 31 | 14 | 0.415 | 0.0296 |
+| 18 | A6.53 | line | A6.53 | 36 | 16 | 0.469 | 0.0293 |
+| 19 | rest.D2.m05 | scene of 12 | D2.97 D2.98 D2.99 D2.100 D2.101 D2.102 D2.103 D2.104 D2.105 D2.106 D2.107 D2.108 | 489 | 216 | 5.803 | 0.0271 |
+| 20 | rest.B3.m02 | scene of 2 | B3.05 | 123 | 55 | 1.000 | 0.0270 |
+| 21 | A5.32 | line | A5.32 | 62 | 28 | 0.743 | 0.0265 |
+| 22 | rest.D1.m12 | scene of 4 | D1.124 D1.125 D1.126 D1.127 | 156 | 69 | 1.915 | 0.0265 |
+| 23 | rest.D1.m13 | scene of 2 | D1.149 D1.150 | 81 | 36 | 1.117 | 0.0261 |
+| 24 | A9.29 | line | A9.29 | 29 | 13 | 0.337 | 0.0260 |
+| 25 | C11.06 | line | C11.06 | 28 | 13 | 0.331 | 0.0254 |
+| 26 | C2.10 | line | C2.10 | 26 | 12 | 0.303 | 0.0253 |
+| 27 | A11.07 | line | A11.07 | 46 | 21 | 0.529 | 0.0252 |
+| 28 | B7.01 | line | B7.01 | 40 | 18 | 0.447 | 0.0249 |
+| 29 | A10.13 | line | A10.13 | 73 | 33 | 0.811 | 0.0246 |
+| 30 | A9.30 | line | A9.30 | 39 | 18 | 0.437 | 0.0243 |
+| 31 | A9.01 | line | A9.01 | 60 | 27 | 0.652 | 0.0242 |
+| 32 | A9.32 | line | A9.32 | 36 | 16 | 0.385 | 0.0241 |
+| 33 | A9.05 | line | A9.05 | 64 | 29 | 0.698 | 0.0241 |
+| 34 | B6.06 | line | B6.06 | 54 | 24 | 0.573 | 0.0239 |
+| 35 | C11.01 | line | C11.01 | 30 | 14 | 0.333 | 0.0238 |
+| 36 | rest.D1.m11 | scene of 3 | D1.105 D1.106 D1.107 | 127 | 56 | 1.243 | 0.0236 |
+| 37 | A10.27 | line | A10.27 | 19 | 9 | 0.212 | 0.0235 |
+| 38 | C11.08 | line | C11.08 | 31 | 14 | 0.320 | 0.0229 |
+| 39 | rest.D3.m02 | scene of 2 | D3.08 D3.09 | 50 | 22 | 0.592 | 0.0228 |
+| 40 | rest.B12.m01 | scene of 5 | B12.04 B12.05 B12.06 B12.07 B12.08 | 298 | 132 | 2.829 | 0.0226 |
 

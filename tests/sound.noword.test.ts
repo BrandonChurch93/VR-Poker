@@ -96,18 +96,31 @@ describe("the rows with no word that go first (B582 (1), B591)", () => {
     for (const w of ["Stop", "it", "peanut", ""]) expect(isNoWord(w, ["ah"]), w).toBe(false);
   });
 
-  it("the list on this branch: Donnie's five, then Sal's five, then Vince's one, each a wordless sound of the script, read without a fault", () => {
+  it("the list on this branch: Donnie's five, then Sal's three that have no sound under another id, each a wordless sound of the script, read without a fault", () => {
     const script = JSON.parse(readFileSync(join(root, "script/lines.json"), "utf8")) as Line[];
     const list = firstRows(script) as { id: string; man: string; sentAs: string; script: string }[];
-    expect(list.map((r) => r.id)).toEqual(["F1.31", "F1.32", "F1.33", "F1.34", "F1.35", "F1.01", "F1.02", "F1.03", "F1.04", "F1.05", "F1.17"]);
-    expect(list.map((r) => r.man)).toEqual([...Array(5).fill("Donnie"), ...Array(5).fill("Sal"), "Vince"]);
+    expect(list.map((r) => r.id)).toEqual(["F1.31", "F1.32", "F1.33", "F1.34", "F1.35", "F1.03", "F1.04", "F1.05"]);
+    expect(list.map((r) => r.man)).toEqual([...Array(5).fill("Donnie"), ...Array(3).fill("Sal")]);
     for (const r of list) {
       const row = script.find((l) => l.id === r.id)!;
       expect(row.kind, r.id).toBe("sound");
       expect(r.script, r.id).toBe(row.text);
       // No count of beats and no dots between sounds: both were read as pauses or as a count in Job 1 (MEASURED there).
       expect(r.sentAs, r.id).not.toMatch(/\bbeats?\b|\bthree\b|\bfour\b/i);
-      if (r.id !== "F1.17") expect(r.sentAs, r.id).not.toMatch(/\.\.\.|…/);
+      expect(r.sentAs, r.id).not.toMatch(/\.\.\.|…/);
+      // No clause inside a bracket: F1.31's first take was sent with "it slips out of him" and both hearings heard it spoken.
+      for (const bracket of r.sentAs.match(/\[[^\]]*\]/g) ?? []) expect(bracket, r.id).not.toMatch(/\b(he|him|his|it|that)\b/i);
+    }
+    // The rows held back (B597 (3)): the script's cue row names each as its sound, and that cue row has its file on this branch.
+    const file = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { held: { id: string; man: string; sameSoundAs: string }[] };
+    const manifest = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8")) as { items: Record<string, unknown> };
+    expect(file.held.map((h) => `${h.id}=${h.sameSoundAs}`)).toEqual(["F1.01=D1.r01", "F1.02=D1.r03", "F1.17=D2.r04"]);
+    for (const h of file.held) {
+      const cue = script.find((l) => l.id === h.sameSoundAs) as Line & { sound_id?: string };
+      expect(cue.sound_id, h.id).toBe(h.id);
+      expect(cue.speaker, h.id).toBe(h.man);
+      expect(manifest.items[h.sameSoundAs], h.sameSoundAs).toBeTruthy();
+      expect(list.some((r) => r.id === h.id), h.id).toBe(false);
     }
     // A dry run (a ledger of its own) reads none of them as going first: it has no made-up answer for them.
     const ownLedger = join(root, "tests/sound.buypath.ledger.csv");
