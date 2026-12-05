@@ -4,11 +4,42 @@ import { config } from "../src/core/config";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "../src/core/world";
 import { TABLE } from "../src/scenes/table/layout";
 import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
-import { buildShopScene } from "../src/shop/draw3d";
+import { buildShopScene as buildShopSceneAlone } from "../src/shop/draw3d";
 import { createShopEngine } from "../src/shop/engine";
 import type { HouseCardState } from "../src/shop/menu";
 import { buildShopPropMesh, disposeObject3D } from "../src/shop/props3d";
 import { buildLights, SEAT_NAMES } from "../src/world";
+import { SHOP_DRAWN_ITEMS, withTable } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
+// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
+const DRAWN_COUNT = SHOP_ITEMS.filter((item) => SHOP_DRAWN_ITEMS.includes(item.id)).length;
+
+/**
+ * The eighteen models of the catalog in the menu's order, for an audit of every one: the model the scene draws
+ * for each of the eleven things that are the shop's to draw, and for the seven that are now the table's a model
+ * built on its own (it is in the catalog still, on no thing in the room). `loose` are those seven, for the
+ * caller to dispose.
+ */
+const modelsOfAll18 = (drawer: { activePropsGroup: THREE.Group }): { models: THREE.Object3D[]; loose: THREE.Object3D[] } => {
+  expect(DRAWN_COUNT).toBe(11);
+  expect(drawer.activePropsGroup.children).toHaveLength(DRAWN_COUNT);
+  const loose: THREE.Object3D[] = [];
+  const models = SHOP_ITEMS.map((item) => {
+    const drawn = drawer.activePropsGroup.children.find((c) => c.name === `shop.prop.${item.id}`);
+    if (SHOP_DRAWN_ITEMS.includes(item.id)) {
+      expect(drawn, `the scene's model of ${item.id}`).toBeDefined();
+      return drawn!;
+    }
+    expect(drawn, `${item.id} is the table's to draw`).toBeUndefined();
+    const alone = buildShopPropMesh(item.id);
+    loose.push(alone);
+    return alone;
+  });
+  return { models, loose };
+};
 
 const LINEAR_DATA_MAP_SLOTS = [
   "normalMap",
@@ -126,7 +157,7 @@ const makeWorldWithAll18Bought = (opts?: { lampOff?: boolean; heldBy?: "left" | 
     data: {},
   });
   SHOP_ITEMS.forEach((item, idx) => {
-    w.shop.bought.push({ item: item.id, tick: 10 + idx });
+    w.shop.bought.push({ uid: `bought.${idx + 1}`, item: item.id, tick: 10 + idx });
   });
   return w;
 };
@@ -282,10 +313,11 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
           assertPbrMaterialBounds(m, `${tier}:house_card:mat[${idx}]`);
         });
 
-        // Audit all 18 mounted bespoke props
-        expect(drawer.activePropsGroup.children).toHaveLength(18);
+        // Audit all 18 bespoke props: the eleven the scene draws, the seven built alone
+        const all18 = modelsOfAll18(drawer);
+        expect(all18.models).toHaveLength(18);
         let auditedMaterials = cardMats.length;
-        for (const prop of drawer.activePropsGroup.children) {
+        for (const prop of all18.models) {
           prop.traverse((child) => {
             const mesh = child as THREE.Mesh;
             if (!mesh.isMesh) return;
@@ -299,6 +331,7 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         // 6 card face slots + >= 40 distinct prop mesh material slots across the 18 props
         expect(auditedMaterials).toBeGreaterThanOrEqual(46);
 
+        for (const m of all18.loose) disposeObject3D(m);
         drawer.dispose();
       }
     });
@@ -348,9 +381,10 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
 
         // All 18 props: verify sRGB on every CanvasTexture label/atlas & NoColorSpace on any linear map
         const foundTexturedProps = new Set<ShopItemId>();
+        const all18 = modelsOfAll18(drawer);
         for (let i = 0; i < SHOP_ITEMS.length; i++) {
           const itemId = SHOP_ITEMS[i].id;
-          const prop = drawer.activePropsGroup.children[i];
+          const prop = all18.models[i];
           prop.traverse((child) => {
             const mesh = child as THREE.Mesh;
             if (!mesh.isMesh) return;
@@ -366,6 +400,7 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         }
         expect(foundTexturedProps).toEqual(expectedTexturedProps);
 
+        for (const m of all18.loose) disposeObject3D(m);
         drawer.dispose();
       }
     });
@@ -528,9 +563,10 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         let totalTriangles = 0;
         let totalVertices = 0;
 
+        const all18 = modelsOfAll18(drawer);
         for (let i = 0; i < SHOP_ITEMS.length; i++) {
           const itemId = SHOP_ITEMS[i].id;
-          const prop = drawer.activePropsGroup.children[i];
+          const prop = all18.models[i];
           expect(prop.name).toBe(`shop.prop.${itemId}`);
 
           prop.traverse((child) => {
@@ -575,6 +611,7 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
           cardAnisotropy,
         });
 
+        for (const m of all18.loose) disposeObject3D(m);
         drawer.dispose();
       }
     });

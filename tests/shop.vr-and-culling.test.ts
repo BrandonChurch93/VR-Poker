@@ -6,7 +6,7 @@ import { restPose } from "../src/hands/poses";
 import { SEATS, TABLE } from "../src/scenes/table/layout";
 import {
   applyHouseCardHoverHit,
-  buildShopScene,
+  buildShopScene as buildShopSceneAlone,
   getHouseCardLayout,
   hitTestHouseCardUv,
   houseCardUvToWorldPoint,
@@ -16,6 +16,13 @@ import {
 import { createShopEngine } from "../src/shop/engine";
 import { createHouseCardState, type HouseCardState } from "../src/shop/menu";
 import { SHOWCASE_PROP_IDS } from "../src/shop/props3d";
+import { drawnCountOf, withTable } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
+// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
+const DRAWN_OF_18 = drawnCountOf(SHOWCASE_PROP_IDS.map((item) => ({ item })));
 import { applyHouseCardHit } from "../src/shop/system";
 
 type ShopTier = Stage["tier"];
@@ -66,7 +73,7 @@ const makeWorld = (
     data: {},
   });
   if (mountAll18Props) {
-    w.shop.bought = SHOWCASE_PROP_IDS.map((item, idx) => ({ item, tick: 10 + idx }));
+    w.shop.bought = SHOWCASE_PROP_IDS.map((item, idx) => ({ uid: `bought.${idx + 1}`, item, tick: 10 + idx }));
   }
   return w;
 };
@@ -140,10 +147,11 @@ describe("Pass 23 — 360-degree VR frustum-culling bounding-sphere safety", () 
       drawer.draw(world, makeFrame(0), state, 200);
       stage.root.updateMatrixWorld(true);
 
-      expect(drawer.activePropsGroup.children.length).toBe(18);
+      expect(DRAWN_OF_18).toBe(11);
+      expect(drawer.activePropsGroup.children.length).toBe(DRAWN_OF_18);
       const meshes = collectMeshes(drawer.group);
-      // 1 house card + >= 18 prop meshes (each prop has >= 1 merged material mesh)
-      expect(meshes.length).toBeGreaterThanOrEqual(19);
+      // 1 house card + a mesh or more for each of the shop's models (each has >= 1 merged material mesh)
+      expect(meshes.length).toBeGreaterThanOrEqual(DRAWN_OF_18 + 1);
 
       const posVec = new THREE.Vector3();
       const worldSphere = new THREE.Sphere();
@@ -253,7 +261,7 @@ describe("Pass 23 — 360-degree VR frustum-culling bounding-sphere safety", () 
         stage.root.updateMatrixWorld(true);
 
         const meshes = collectMeshes(drawer.group).filter((m) => m.visible);
-        expect(meshes.length).toBeGreaterThanOrEqual(19);
+        expect(meshes.length).toBeGreaterThanOrEqual(DRAWN_OF_18 + 1);
 
         // Precompute exact world-space vertices for each mesh in this pose
         const worldVertsByMesh = new Map<THREE.Mesh, THREE.Vector3[]>();
@@ -318,8 +326,8 @@ describe("Pass 23 — 360-degree VR frustum-culling bounding-sphere safety", () 
 
       expect(falseCulls).toEqual([]);
 
-      // 4 poses * 72 headings * >= 19 meshes = >= 5,472 frustum checks per tier
-      expect(totalChecks).toBeGreaterThanOrEqual(4 * 72 * 19);
+      // 4 poses * 72 headings * (the card + the shop's models) frustum checks per tier
+      expect(totalChecks).toBeGreaterThanOrEqual(4 * 72 * (DRAWN_OF_18 + 1));
       expect(totalVisibleChecks).toBeGreaterThan(0);
       expect(totalCulledChecks).toBeGreaterThan(0);
 

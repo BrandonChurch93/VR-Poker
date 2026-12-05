@@ -1,0 +1,66 @@
+{
+  "made": "Dec 4, 2026, 3:58 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "one frame of a gag's take from the seat (view room.v1), in the middle of the first line said for the gag's event",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "gag": "use.firecrackers.string",
+  "preset": "gag.use.firecrackers.string",
+  "event": {
+    "event": "use.firecrackers.string",
+    "when": "The lit string of firecrackers goes off",
+    "man": null,
+    "moment": "G4.m10",
+    "temper": 0
+  },
+  "frame": 363,
+  "tickOfTheTake": 726,
+  "line": {
+    "id": "G4.16",
+    "speaker": "Donnie",
+    "startTick": 666,
+    "endTick": 834
+  },
+  "linesOfTheMomentInTheTake": [
+    {
+      "id": "G4.16",
+      "speaker": "Donnie",
+      "startTick": 666,
+      "endTick": 834
+    },
+    {
+      "id": "G4.17",
+      "speaker": "Vince",
+      "startTick": 954,
+      "endTick": 1026
+    }
+  ],
+  "bought": [
+    {
+      "item": "firecrackers",
+      "tick": 260
+    }
+  ],
+  "take": {
+    "ticks": 1200,
+    "sha256": "d33e59d728588ba878dea0ca0ab44b4411f03e2197931be638060f03132921b8"
+  },
+  "drawSeconds": 4.44
+}

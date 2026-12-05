@@ -1,0 +1,72 @@
+{
+  "made": "Dec 4, 2026, 3:58 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "one frame of a gag's take from the seat (view room.v1), in the middle of the first line said for the gag's event",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "gag": "use.tonic.grow.sal",
+  "preset": "gag.use.tonic.grow.sal",
+  "event": {
+    "event": "use.tonic.grow.sal",
+    "when": "The tonic lands on Sal's head and hair grows: his full head of hair the first time tonight, and after that whatever the clippers have cut from it",
+    "man": "Sal",
+    "moment": "G5.m11",
+    "temper": 0
+  },
+  "frame": 395,
+  "tickOfTheTake": 790,
+  "line": {
+    "id": "G5.13",
+    "speaker": "Sal",
+    "startTick": 730,
+    "endTick": 930
+  },
+  "linesOfTheMomentInTheTake": [
+    {
+      "id": "G5.13",
+      "speaker": "Sal",
+      "startTick": 730,
+      "endTick": 930
+    },
+    {
+      "id": "G5.r02",
+      "speaker": "Vince",
+      "startTick": 1020,
+      "endTick": 1068
+    },
+    {
+      "id": "G5.14",
+      "speaker": "Donnie",
+      "startTick": 1113,
+      "endTick": 1233
+    }
+  ],
+  "bought": [
+    {
+      "item": "tonic",
+      "tick": 260
+    }
+  ],
+  "take": {
+    "ticks": 1380,
+    "sha256": "5218ce7efd55e05ae044db685e1f1615dde7c39d0a1435ad10af4b896adab347"
+  },
+  "drawSeconds": 3.39
+}

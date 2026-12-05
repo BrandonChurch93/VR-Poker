@@ -12,12 +12,16 @@ import {
 } from "../src/shop";
 import { getHouseCardLayout, type UvBox } from "../src/shop/card";
 import {
-  ACTIVE_PROP_SLOTS,
-  buildShopScene,
+  buildShopScene as buildShopSceneAlone,
   CARD_PALETTE,
   HOUSE_CARD_FACE_MATERIAL_INDEX,
   houseCardUvToWorldPoint,
 } from "../src/shop/draw3d";
+import { testPlaceOf, withTable } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself).
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 import { applyHouseCardHit } from "../src/shop/system";
 
 interface RecordedCanvas {
@@ -220,7 +224,8 @@ describe("Shop Pass 12: end-to-end 3D Raycaster interaction, lazy canvas redraw 
     expect(cardTex).toBeInstanceOf(THREE.CanvasTexture);
 
     const world = makeWorldWithHouseCard("table");
-    // $30 non-pot bankroll + $500 pot: boombox ($50) is unaffordable, darts ($20) is affordable.
+    // $30 non-pot bankroll + $500 pot: boombox ($50) is unaffordable, the ball ($10) is affordable.
+    // (The walk bought the darts until the darts became the table's to draw; the ball is the shop's own model.)
     const engine = createShopEngine({
       config,
       startTick: 0,
@@ -351,18 +356,18 @@ describe("Shop Pass 12: end-to-end 3D Raycaster interaction, lazy canvas redraw 
     syncAndDraw();
     expect(drawer.canvasRedrawCount).toBe(6);
 
-    // 7. Click affordable item ("darts", $20 <= $30) via Raycaster
-    const dartsTile = getHouseCardLayout(engine.menu, config).tiles.find((t) => t.id === "darts")!;
-    const [dartsU, dartsV] = uvCenter(dartsTile.uv);
-    const dartsClick = drawer.hitTestRay(
-      makeFrontFaceRay(drawer.cardMesh, dartsU, dartsV),
+    // 7. Click affordable item ("ball", $10 <= $30) via Raycaster
+    const ballTile = getHouseCardLayout(engine.menu, config).tiles.find((t) => t.id === "ball")!;
+    const [ballU, ballV] = uvCenter(ballTile.uv);
+    const ballClick = drawer.hitTestRay(
+      makeFrontFaceRay(drawer.cardMesh, ballU, ballV),
       engine.menu,
     );
-    expect(dartsClick.kind).toBe("tile");
-    expect(dartsClick.id).toBe("darts");
-    expect(applyHouseCardHit(engine, dartsClick)).toBe(true);
+    expect(ballClick.kind).toBe("tile");
+    expect(ballClick.id).toBe("ball");
+    expect(applyHouseCardHit(engine, ballClick)).toBe(true);
     expect(engine.menu.view).toBe("detail");
-    expect(engine.menu.selectedItemId).toBe("darts");
+    expect(engine.menu.selectedItemId).toBe("ball");
 
     recorded.resetLogs();
     syncAndDraw();
@@ -387,10 +392,10 @@ describe("Shop Pass 12: end-to-end 3D Raycaster interaction, lazy canvas redraw 
       salDealing: false,
     });
     expect(delivered).toHaveLength(1);
-    expect(delivered[0].itemId).toBe("darts");
+    expect(delivered[0].itemId).toBe("ball");
 
-    // Debited player non-pot bankroll only ($30 - $20 = $10); pot ($500) completely untouched
-    expect(engine.availableDollars).toBe(10);
+    // Debited player non-pot bankroll only ($30 - $10 = $20); pot ($500) completely untouched
+    expect(engine.availableDollars).toBe(20);
     expect(engine.wallet.potDollars).toBe(500);
 
     // Sync sound hooks and draw updated card + mounted 3D prop
@@ -406,15 +411,21 @@ describe("Shop Pass 12: end-to-end 3D Raycaster interaction, lazy canvas redraw 
     // 3D prop mounted on valid felt slot and within per-prop draw-call budget (<= 8)
     expect(drawer.activePropsGroup.children).toHaveLength(1);
     const mountedProp = drawer.activePropsGroup.children[0];
-    expect(mountedProp.name).toBe("shop.prop.darts");
-    expect(mountedProp.position.x).toBeCloseTo(ACTIVE_PROP_SLOTS[0].x, 5);
-    expect(mountedProp.position.y).toBeCloseTo(TABLE.feltY, 5);
-    expect(mountedProp.position.z).toBeCloseTo(ACTIVE_PROP_SLOTS[0].z, 5);
+    expect(mountedProp.name).toBe("shop.prop.ball");
+    // ...where the table put the thing: its middle over the thing's, its foot on the felt.
+    const ballThing = world.things.list.find((t) => t.id === world.shop.bought[0].uid)!;
+    expect(ballThing.kind).toBe("ball");
+    expect(ballThing.p).toEqual(testPlaceOf(0, "ball").p);
+    mountedProp.updateMatrixWorld(true);
+    const ballBox = new THREE.Box3().setFromObject(mountedProp);
+    expect((ballBox.min.x + ballBox.max.x) / 2).toBeCloseTo(ballThing.p[0], 4);
+    expect(ballBox.min.y).toBeCloseTo(TABLE.feltY, 4);
+    expect((ballBox.min.z + ballBox.max.z) / 2).toBeCloseTo(ballThing.p[2], 4);
     expect(countDrawCalls(mountedProp)).toBeLessThanOrEqual(8);
 
     // OWNED badge rendered on the updated house card canvas
     expect(recorded.texts).toContain("OWNED");
-    expect(drawer.lastRenderKey()).toContain("darts:1");
+    expect(drawer.lastRenderKey()).toContain("ball:1");
 
     // Spy on 100% of prop geometries, materials, and textures before nightOver teardown
     const propRes = collectResources(mountedProp);
@@ -425,7 +436,7 @@ describe("Shop Pass 12: end-to-end 3D Raycaster interaction, lazy canvas redraw 
     const propTexSpies = [...propRes.textures].map((t) => vi.spyOn(t, "dispose"));
 
     // 9. nightOver: queued unpaid orders drop without free delivery; night teardown disposes 100% of prop resources
-    engine.buyDirect("ball"); // $10 remaining -> enqueues unpaid order
+    engine.buyDirect("quarters"); // $20 remaining -> enqueues unpaid order
     expect(engine.buying.queue.length).toBeGreaterThan(0);
     const overOut = engine.advanceTicks(serveTicks, {
       level1TalkActive: false,
@@ -525,7 +536,7 @@ describe("Shop Pass 12: end-to-end 3D Raycaster interaction, lazy canvas redraw 
     expect(cardTex.version).toBe(initialTexVersion + 3);
 
     // Owned counts change -> 1 redraw
-    world.shop.bought = [{ item: "lighter", tick: 183 }];
+    world.shop.bought = [{ uid: "bought.1", item: "lighter", tick: 183 }];
     drawer.draw(world, makeFrame(183), engine.menu, engine.availableDollars - 20);
     expect(drawer.canvasRedrawCount).toBe(4);
     expect(recorded.getDrawPassCount()).toBe(4);

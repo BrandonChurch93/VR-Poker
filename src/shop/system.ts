@@ -23,6 +23,7 @@ import {
 } from "./card";
 import { createShopEngine, type ShopEngine } from "./engine";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
+import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
 
 export interface DispatchedShopEvent {
@@ -61,6 +62,8 @@ export interface ShopSystem extends System {
   gag(): { readonly name: string; readonly done: number; readonly steps: number } | null;
   /** Presses of the shop that did nothing this night, with the reason. */
   refusedPresses(): readonly RefusedShopPress[];
+  /** What the card's touch reader read on its last step: where the card is, each free index fingertip against it, the presses it gave. */
+  cardTouch(): ReturnType<CardTouchReader["last"]>;
   /** Every shop event dispatched to Talk during this night, with its returned HookLines. */
   dispatchedEvents(): readonly DispatchedShopEvent[];
   /** Releases any live 3D shop drawer GPU resources (idempotent). */
@@ -142,9 +145,14 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
   };
 };
 
-/** True when the thing can be used now: it was in the room from the start, or one served tonight is loose and Vince has not taken it. */
+/**
+ * True when the thing can be used now: it was in the room from the start, or one served tonight is loose and
+ * Vince has not taken it, or (the quarters) a roll was cracked tonight: the roll is gone and its quarters are loose.
+ */
 const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
-  IN_THE_ROOM_FROM_THE_START.includes(item) || engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true);
+  IN_THE_ROOM_FROM_THE_START.includes(item) ||
+  engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true) ||
+  (item === "quarters" && engine.looseQuartersMade > 0);
 
 const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[]): void => {
   if (press.startsWith(USE_PRESS)) {
@@ -394,22 +402,7 @@ export const applyHouseCardNav = (
   };
 };
 
-/** The house card's state as `world.shop` holds it (the face the engine mirrored on its last step). */
-export const cardStateOfWorld = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ShopEngine["menu"] => {
-  const face = world.shop?.card;
-  const category = face && isShopCategory(face.category) ? face.category : (c.shop.categories[0] as ShopCategory);
-  const idOf = (id: unknown): ShopItemId | null => (typeof id === "string" && isShopItemId(id) ? id : null);
-  const selected = idOf(face?.selected);
-  return {
-    open: world.shop?.cardOpen === true,
-    pickedUpTonight: world.shop?.cardOpen === true,
-    category,
-    view: face?.view === "detail" && selected ? "detail" : "grid",
-    selectedItemId: selected,
-    hoveredItemId: idOf(face?.hovered),
-    detailFocus: face?.focus === "buy" || face?.focus === "back" ? face.focus : null,
-  };
-};
+export { cardStateOfWorld };
 
 export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   const baseConfig = options.config ?? defaultConfig;
@@ -420,6 +413,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let refused: RefusedShopPress[] = [];
   // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
   let gag: { name: string; steps: readonly GagStep[]; next: number; readyAt: number | null } | null = null;
+  let touch: CardTouchReader = createCardTouchReader(baseConfig);
   const gagPresses = (world: Readonly<World>, tick: number, hz: number): string[] => {
     const out: string[] = [];
     while (gag && gag.next < gag.steps.length) {
@@ -496,6 +490,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     },
     gag: () => (gag ? { name: gag.name, done: gag.next, steps: gag.steps.length } : null),
     refusedPresses: () => refused,
+    cardTouch: () => touch.last(),
     init(world: World, ctx: Ctx): void {
       engine = createShopEngine({
         config: ctx.config,
@@ -507,6 +502,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       dispatched = [];
       refused = [];
       gag = null;
+      touch = createCardTouchReader(ctx.config);
       soundCursor = engine.syncWorld(world, soundCursor);
     },
     step(world: World, inputs: Inputs, tick: number): void {
@@ -545,15 +541,21 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       const handPresses = Array.isArray(world.hands?.presses) ? world.hands.presses : [];
       // The presses of the gag being played (src/shop/gags.ts) come after the script's and the hands' own.
       const ownPresses = gate.nightOver ? [] : gagPresses(world, safeTick, engine.config.clock.tickHz);
-      if (!gate.nightOver && (inputPresses.length > 0 || handPresses.length > 0 || ownPresses.length > 0)) {
+      // What the player's fingers do to the card itself (src/shop/touch.ts): taking it up, laying it down, and a
+      // fingertip on a tag, a tile, Buy or Back. Read from world.hands and world.things as they stand this tick.
+      const touchPresses = gate.nightOver ? [] : touch.read(world, safeTick, engine.menu);
+      if (!gate.nightOver && (inputPresses.length > 0 || handPresses.length > 0 || ownPresses.length > 0 || touchPresses.length > 0)) {
         const seen = new Set<string>();
-        for (const p of [...inputPresses, ...handPresses, ...ownPresses]) {
+        for (const p of [...inputPresses, ...handPresses, ...touchPresses, ...ownPresses]) {
           if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
             seen.add(p);
             handlePress(engine, p, refused);
           }
         }
       }
+
+      // Where tonight's bought things are and whether the head sees them (the table's things, the hands' head).
+      engine.readWorld(world);
 
       // Step serve queue and recovery aligned with engine tick.
       engine.step(gate);

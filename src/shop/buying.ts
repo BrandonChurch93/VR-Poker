@@ -34,6 +34,9 @@ export type ServePhase = "queued" | "taking_payment" | "reaching_under" | "slidi
 
 export interface PendingServe {
   readonly orderId: string;
+  /** The name the order keeps from the Buy tap to the thing on the felt: world.shop.orders, .serve and .bought carry
+   *  it, and the table gives it to the thing it makes (the lead's ruling B357). `bought.<n>`, n from 1 tonight. */
+  readonly uid: string;
   readonly itemId: ShopItemId;
   readonly orderedAtTick: number;
   readonly paidDollars: number;
@@ -60,7 +63,7 @@ export interface BuyingState {
   queue: PendingServe[];
   looseItems: LooseShopItem[];
   boughtThisNight: Set<ShopItemId>;
-  purchaseHistory: { itemId: ShopItemId; tick: number; priceDollars: number }[];
+  purchaseHistory: { itemId: ShopItemId; tick: number; priceDollars: number; uid: string }[];
   nextOrderSeq: number;
   nextItemSeq: number;
 }
@@ -219,6 +222,27 @@ export const enforceMaxLooseOfAKind = (
   return evicted;
 };
 
+/** `bought.<n>` for the n-th order of the night. */
+export const orderUid = (n: number): string => `bought.${Math.max(1, Math.floor(Number.isFinite(n) ? n : 1))}`;
+
+/** The name of the next order: the first `bought.<n>` no order that waits and no thing bought tonight has. */
+export const nextOrderUid = (buying: Readonly<BuyingState>): string => {
+  const taken = new Set<string>([...buying.queue.map((o) => o.uid), ...buying.purchaseHistory.map((h) => h.uid)]);
+  let n = buying.purchaseHistory.length + buying.queue.length + 1;
+  while (taken.has(orderUid(n))) n++;
+  return orderUid(n);
+};
+
+/** The ids of the things one order is served as: the order's own name, then `<uid>.2`, `<uid>.3` (three darts). */
+export const thingIdsOfOrder = (uid: string, count: number): string[] =>
+  Array.from({ length: Math.max(1, Math.floor(count)) }, (_, i) => (i === 0 ? uid : `${uid}.${i + 1}`));
+
+/** The order a thing was served for, by the thing's id; null when the id is no bought thing's. */
+export const orderUidOfThing = (thingId: string): string | null => {
+  const m = /^(bought\.\d+)(?:\.\d+)?$/.exec(typeof thingId === "string" ? thingId : "");
+  return m ? m[1] : null;
+};
+
 /**
  * Enqueues a purchase order after checking that non-pot money covers this item plus any unpaid
  * orders already queued. Does NOT take payment at the Buy tap — Sal takes the price when he reaches
@@ -251,6 +275,7 @@ export const placePurchaseOrder = (
   }
   const order: PendingServe = {
     orderId: `order_${buying.nextOrderSeq++}`,
+    uid: nextOrderUid(buying),
     itemId: item.id,
     orderedAtTick: safeTick,
     paidDollars: actualDollars,
@@ -419,8 +444,10 @@ export const stepServeQueue = (
 
       const countToSpawn = active.itemId === "darts" ? c.shop.dartsPerBuy : 1;
       const spawnedUids: string[] = [];
+      const ids = thingIdsOfOrder(active.uid, countToSpawn);
       for (let i = 0; i < countToSpawn; i++) {
-        const uid = `${active.itemId}_${buying.nextItemSeq++}`;
+        const uid = ids[i];
+        buying.nextItemSeq++;
         buying.looseItems.push({
           uid,
           itemId: active.itemId,
@@ -446,6 +473,7 @@ export const stepServeQueue = (
         itemId: active.itemId,
         tick: safeTick,
         priceDollars: active.paidDollars,
+        uid: active.uid,
       });
 
       events.push(firstTime ? `buy.${active.itemId}` : "buy.again");
@@ -470,4 +498,48 @@ export const stepServeQueue = (
   buying.queue = buying.queue.filter((o) => o.phase !== "delivered");
 
   return { sounds, events, spends, delivered, evictedUids };
+};
+
+/**
+ * How far from the middle of the head's view a bought thing still counts as in view, in degrees. The rule of
+ * kit/13-SHOP.md, section 4 sends away only a thing the player is not looking at, so the angle is wide: wider
+ * than half the headset's view across. A starting number.
+ */
+export const IN_VIEW_WITHIN_DEGREES = 62;
+
+/** True when a point of the room is inside the head's view (IN_VIEW_WITHIN_DEGREES of straight ahead). */
+export const headSees = (head: { p: readonly number[]; q: readonly number[] } | null | undefined, at: readonly number[]): boolean => {
+  if (!head || !Array.isArray(head.p) || !Array.isArray(head.q) || !Array.isArray(at)) return true;
+  const [x, y, z, w] = head.q as number[];
+  // Straight ahead is -z turned by the head's turn.
+  const f = [-(2 * (x * z + w * y)), -(2 * (y * z - w * x)), -(1 - 2 * (x * x + y * y))];
+  const d = [at[0] - head.p[0], at[1] - head.p[1], at[2] - head.p[2]];
+  const far = Math.hypot(d[0], d[1], d[2]);
+  const len = Math.hypot(f[0], f[1], f[2]);
+  if (!Number.isFinite(far) || !Number.isFinite(len) || far < 1e-6 || len < 1e-6) return true;
+  return (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]) / (far * len) >= Math.cos((IN_VIEW_WITHIN_DEGREES * Math.PI) / 180);
+};
+
+/**
+ * Reads where tonight's bought things are from the world (the lead's ruling B357: the things are the table's, in
+ * world.things, each under the id its order gave it; the head is world.hands.head). A thing the table has put
+ * `away` has left the room and is no longer counted. A bought thing that is not in world.things keeps what it had.
+ */
+export const readLooseFromWorld = (
+  buying: BuyingState,
+  things: readonly { id: string; p: readonly number[]; where: string }[] | null | undefined,
+  head: { p: readonly number[]; q: readonly number[] } | null | undefined,
+): void => {
+  if (!Array.isArray(things) || things.length === 0 || buying.looseItems.length === 0) return;
+  const byId = new Map<string, { id: string; p: readonly number[]; where: string }>();
+  for (const t of things) if (t && typeof t.id === "string" && orderUidOfThing(t.id) !== null) byId.set(t.id, t);
+  if (byId.size === 0) return;
+  buying.looseItems = buying.looseItems.filter((item) => {
+    const t = byId.get(item.uid);
+    if (!t) return true;
+    if (t.where === "away") return false;
+    item.inView = headSees(head, t.p);
+    item.onTable = t.where === "table";
+    return true;
+  });
 };

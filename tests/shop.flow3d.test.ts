@@ -11,14 +11,29 @@ import {
   SLIDE_ACROSS_SECONDS,
 } from "../src/shop";
 import {
-  ACTIVE_PROP_SLOTS,
-  buildShopScene,
+  buildShopScene as buildShopSceneAlone,
   CARD_PALETTE,
   computeHeldCardPose,
   HELD_CARD_PITCH_RAD,
   HELD_CARD_SCALE,
   OPEN_CARD_FELT_POSE,
 } from "../src/shop/draw3d";
+import { BOUGHT } from "../src/scenes/table/kinds";
+import { drawnCountOf, middleOfModel, SHOP_DRAWN_ITEMS, testPlaceOf, withTable } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
+// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
+
+/** A model is on its thing: the middle of its box on the thing's `p`, turned as the thing is turned. */
+const expectModelOnThing = (model: THREE.Object3D, thing: { id: string; p: readonly number[]; q: readonly number[] }, label: string): void => {
+  expect(model.userData.thing, `${label} thing`).toBe(thing.id);
+  const middle = middleOfModel(model);
+  for (let k = 0; k < 3; k++) expect(middle[k], `${label} middle[${k}]`).toBeCloseTo(thing.p[k], 5);
+  const q = model.quaternion.toArray();
+  for (let k = 0; k < 4; k++) expect(q[k], `${label} q[${k}]`).toBeCloseTo(thing.q[k], 5);
+};
 
 interface RecordedCanvas {
   canvas: HTMLCanvasElement;
@@ -279,14 +294,16 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
     expect(world.shop.bought).toHaveLength(1);
     expect(world.shop.bought[0].item).toBe("tonic");
 
-    // Verify live 3D prop spawned on ACTIVE_PROP_SLOTS[0]
+    // Verify the bought thing is in the room and the shop's model is drawn on it
+    const tonicThing = world.things.list.find((t) => t.id === world.shop.bought[0].uid)!;
+    expect(tonicThing.kind).toBe("tonic");
+    expect(tonicThing.p).toEqual(testPlaceOf(0, "tonic").p);
     expect(drawer.activePropsGroup.children).toHaveLength(1);
     const spawned = drawer.activePropsGroup.children[0];
     expect(spawned.name).toBe("shop.prop.tonic");
-    expect(spawned.position.x).toBeCloseTo(ACTIVE_PROP_SLOTS[0].x, 5);
-    expect(spawned.position.y).toBeCloseTo(TABLE.feltY, 5);
-    expect(spawned.position.z).toBeCloseTo(ACTIVE_PROP_SLOTS[0].z, 5);
-    expect(spawned.rotation.y).toBeCloseTo(ACTIVE_PROP_SLOTS[0].yaw, 5);
+    expectModelOnThing(spawned, tonicThing, "tonic");
+    spawned.updateMatrixWorld(true);
+    expect(new THREE.Box3().setFromObject(spawned).min.y).toBeCloseTo(TABLE.feltY, 4);
 
     // Verify held-in-hand pose works while open with active prop on table
     world.things.list[0].heldBy = "right";
@@ -355,7 +372,7 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
     // 1. Open on "Buy it again" with hovered item ("whiskey_bottle", $20 affordable) and 1 owned ("beer")
     engine.pickUpCard();
     engine.hoverTile("whiskey_bottle");
-    world.shop.bought.push({ item: "beer", tick: 5 });
+    world.shop.bought.push({ uid: "bought.1", item: "beer", tick: 5 });
     resetLog();
     drawer.draw(world, makeFrame(1), engine.menu, engine.availableDollars);
 
@@ -375,7 +392,7 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
     engine.tapCategory("Fun and games");
     expect(engine.menu.hoveredItemId).toBeNull(); // tab switch clears prior hover
     engine.hoverTile("darts");
-    world.shop.bought.push({ item: "ball", tick: 10 }, { item: "ball", tick: 15 });
+    world.shop.bought.push({ uid: "bought.1", item: "ball", tick: 10 }, { uid: "bought.2", item: "ball", tick: 15 });
     resetLog();
     drawer.draw(world, makeFrame(2), engine.menu, engine.availableDollars);
 
@@ -389,7 +406,7 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
     // 3. Switch to "Bad ideas" with $20 non-pot -> 4 items > $20 are SHORT (bottle_rocket, extinguisher, clippers, tonic)
     engine.tapCategory("Bad ideas");
     engine.hoverTile("tonic"); // hovered + unaffordable
-    world.shop.bought.push({ item: "flare", tick: 20 });
+    world.shop.bought.push({ uid: "bought.1", item: "flare", tick: 20 });
     resetLog();
     drawer.draw(world, makeFrame(3), engine.menu, engine.availableDollars);
 
@@ -499,7 +516,7 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
       expect(eventNames, `${item.id} buy.card`).toContain("buy.card");
       expect(eventNames, `${item.id} buy.${item.id}`).toContain(`buy.${item.id}`);
 
-      // Sync to world and mount 3D prop on ACTIVE_PROP_SLOTS[0]
+      // Sync to world and draw the model where the table put the thing
       world.sound.events.length = 0;
       soundCursor = engine.syncWorld(world, soundCursor);
       expect(world.shop.bought).toHaveLength(1);
@@ -508,13 +525,26 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
       expect(world.sound.events.some((e) => e.id === "shop.slide")).toBe(true);
 
       drawer.draw(world, makeFrame(i * 3 + 1), engine.menu, engine.availableDollars);
+      // The thing itself (two dice, three darts) is in the room, of the kind its row in the table's list names.
+      const itsThings = world.things.list.filter((t) => t.data && t.data.bought === world.shop.bought[0].uid);
+      expect(itsThings, `${item.id} things`).toHaveLength(BOUGHT[item.id].count);
+      for (const t of itsThings) expect(t.kind, `${item.id} kind`).toBe(BOUGHT[item.id].kind);
+      if (!SHOP_DRAWN_ITEMS.includes(item.id)) {
+        // A second copy of one of the table's own things: the table's model is the one drawn, the shop draws none.
+        expect(drawer.activePropsGroup.children, `${item.id} is the table's to draw`).toHaveLength(0);
+        engine.onNewNight();
+        soundCursor = engine.syncWorld(world, soundCursor);
+        drawer.draw(world, makeFrame(i * 3 + 2), engine.menu, engine.availableDollars);
+        expect(world.shop.bought, `${item.id} world.shop.bought cleared`).toHaveLength(0);
+        expect(world.things.list.filter((t) => t.data && typeof t.data.bought === "string"), `${item.id} things cleared`).toHaveLength(0);
+        continue;
+      }
       expect(drawer.activePropsGroup.children, `${item.id} mounted prop`).toHaveLength(1);
       const mounted = drawer.activePropsGroup.children[0];
       expect(mounted.name).toBe(`shop.prop.${item.id}`);
-      expect(mounted.position.x).toBeCloseTo(ACTIVE_PROP_SLOTS[0].x, 5);
-      expect(mounted.position.y).toBeCloseTo(TABLE.feltY, 5);
-      expect(mounted.position.z).toBeCloseTo(ACTIVE_PROP_SLOTS[0].z, 5);
-      expect(mounted.rotation.y).toBeCloseTo(ACTIVE_PROP_SLOTS[0].yaw, 5);
+      expectModelOnThing(mounted, itsThings[0], item.id);
+      mounted.updateMatrixWorld(true);
+      expect(new THREE.Box3().setFromObject(mounted).min.y, `${item.id} foot on the felt`).toBeCloseTo(TABLE.feltY, 4);
 
       // Spy on EVERY Three.js geometry, material, and texture owned by this mounted 3D prop
       const res = collectResources(mounted);
@@ -547,38 +577,30 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
       for (const spy of texSpies) expect(spy, `${item.id} leaked texture`).toHaveBeenCalledTimes(1);
     }
 
-    // Part B: Mount all 18 items in collision-free batches of up to ACTIVE_PROP_SLOTS.length (8)
-    // and verify zero 3D AABB collisions between any simultaneously mounted props on the felt
-    for (let offset = 0; offset < SHOP_ITEMS.length; offset += ACTIVE_PROP_SLOTS.length) {
-      const batch = SHOP_ITEMS.slice(offset, offset + ACTIVE_PROP_SLOTS.length);
-      world.shop.bought = batch.map((item, idx) => ({ item: item.id, tick: 100 + offset + idx }));
-      drawer.draw(
-        world,
-        makeFrame(200 + offset),
-        {
-          open: true,
-          pickedUpTonight: true,
-          category: "Buy it again",
-          view: "grid",
-          selectedItemId: null,
-          hoveredItemId: null,
-        },
-        200,
-      );
-      expect(drawer.activePropsGroup.children).toHaveLength(batch.length);
-      drawer.activePropsGroup.updateMatrixWorld(true);
-      const boxes = drawer.activePropsGroup.children.map((child) => ({
-        name: child.name,
-        box: new THREE.Box3().setFromObject(child),
-      }));
-      for (let a = 0; a < boxes.length; a++) {
-        for (let b = a + 1; b < boxes.length; b++) {
-          expect(
-            boxes[a].box.intersectsBox(boxes[b].box),
-            `3D prop AABB collision between ${boxes[a].name} and ${boxes[b].name}`,
-          ).toBe(false);
-        }
-      }
+    // Part B: all 18 bought at once: a model for each of the eleven that are the shop's to draw, each on its thing.
+    // (This part also measured that no two models at the shop's fixed places touched. The places are gone: where a
+    // bought thing lands is the table's system's to choose and to test.)
+    world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ uid: `bought.${idx + 1}`, item: item.id, tick: 100 + idx }));
+    drawer.draw(
+      world,
+      makeFrame(200),
+      {
+        open: true,
+        pickedUpTonight: true,
+        category: "Buy it again",
+        view: "grid",
+        selectedItemId: null,
+        hoveredItemId: null,
+      },
+      200,
+    );
+    expect(drawnCountOf(world.shop.bought)).toBe(11);
+    expect(drawer.activePropsGroup.children).toHaveLength(11);
+    for (const model of drawer.activePropsGroup.children) {
+      const thing = world.things.list.find((t) => t.id === model.userData.thing)!;
+      expect(thing, model.name).toBeDefined();
+      expect(model.name).toBe(`shop.prop.${thing.data.item}`);
+      expectModelOnThing(model, thing, model.name);
     }
 
     // Final drawer.dispose() cleans up all remaining mounted props, card geometry/materials, and canvas texture

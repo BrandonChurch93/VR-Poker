@@ -23,10 +23,12 @@ import {
   type World,
 } from "../src/core/world";
 import {
-  ACTIVE_PROP_SLOTS,
-  buildShopScene,
+  buildShopScene as buildShopSceneAlone,
   type ShopSceneDrawer,
 } from "../src/shop/draw3d";
+import { makeThing } from "../src/scenes/table/things";
+import { MAX_DRAWN_THINGS } from "../src/shop/things";
+import { SHOP_DRAWN_ITEMS, withTable } from "./shop.things-helper";
 import {
   applyHouseCardHit,
   applyHouseCardNav,
@@ -58,6 +60,11 @@ import {
   type ShopCategory,
   type ShopItemId,
 } from "../src/shop";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
+// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 
 // ---- Deterministic PRNG (mulberry32) ----
 
@@ -426,10 +433,11 @@ describe("Pass 19 — Shop memory save/load corruption guards", () => {
     expect(reloaded).toEqual(snap);
   });
 
-  it("guards 3D drawer and house-card menu against corrupt world.shop.bought, unknown selectedItemId, and NaN/Infinity bankroll", () => {
+  it("guards 3D drawer and house-card menu against corrupt world.shop.bought, corrupt rows in world.things, unknown selectedItemId, and NaN/Infinity bankroll", () => {
     const tracker = trackDisposals();
     const stage = makeStage();
-    const drawer = buildShopScene(stage, makeCtx(), {
+    // No stand-in for the table here: the things are hand-made below, the broken ones among them.
+    const drawer = buildShopSceneAlone(stage, makeCtx(), {
       createCanvas: (w, h) => makeMockCanvas(w, h),
     });
 
@@ -437,14 +445,24 @@ describe("Pass 19 — Shop memory save/load corruption guards", () => {
       const world = makeWorldWithCard(19);
       // Inject corrupt bought entries directly into world.shop.bought (simulating tampered deserialized state).
       world.shop.bought = [
-        { item: "bogus_widget", tick: 5 },
-        { item: "tonic", tick: 10 },
-        { item: "tonic", tick: 10 }, // duplicate
-        { item: "beer", tick: Number.NaN },
-        { item: "flare", tick: -1 },
-        { item: "boombox", tick: 20 },
-        null as unknown as { item: string; tick: number },
+        { uid: "bought.1", item: "bogus_widget", tick: 5 },
+        { uid: "bought.2", item: "tonic", tick: 10 },
+        { uid: "bought.3", item: "tonic", tick: 10 }, // duplicate
+        { uid: "bought.4", item: "beer", tick: Number.NaN },
+        { uid: "bought.5", item: "flare", tick: -1 },
+        { uid: "bought.6", item: "boombox", tick: 20 },
+        null as unknown as { uid: string; item: string; tick: number },
       ];
+      // The models are drawn from world.things, not from the bought rows (the lead's ruling B357). The same kinds
+      // of damage in the things themselves: no row, a kind nobody has, a place that is no number, a thing put away.
+      const at = (x: number): [number, number, number] => [x, 0.9, -0.1];
+      world.things.list.push(null as unknown as World["things"]["list"][number]);
+      makeThing(world.things, "tonic", at(-0.2), { id: "bought.1", owner: "You", data: { bought: "bought.1" } }).kind = "bogus_widget";
+      makeThing(world.things, "tonic", at(-0.1), { id: "bought.2", owner: "You", data: { bought: "bought.2" } });
+      makeThing(world.things, "tonic", at(0), { id: "bought.3", owner: "You", data: { bought: "bought.3" } }).p = [Number.NaN, 0.9, 0];
+      makeThing(world.things, "flare", at(0.1), { id: "bought.5", owner: "You", data: { bought: "bought.5" }, where: "away" });
+      makeThing(world.things, "boombox", at(0.2), { id: "bought.6", owner: "You", data: { bought: "bought.6" } });
+      world.things.list.push({ ...world.things.list[world.things.list.length - 1], id: 7 as unknown as string });
 
       const corruptMenu: HouseCardState = {
         open: true,
@@ -468,7 +486,7 @@ describe("Pass 19 — Shop memory save/load corruption guards", () => {
       ).not.toThrow();
       expect(() => drawer.draw(world, makeFrame(3), corruptMenu, -999)).not.toThrow();
 
-      // Only the 2 valid, unique entries ("tonic"@10 and "boombox"@20) should be mounted as 3D props.
+      // Only the 2 whole things in the room (the tonic "bought.2" and the boombox "bought.6") are drawn.
       expect(drawer.activePropsGroup.children.map((c) => c.name)).toEqual([
         "shop.prop.tonic",
         "shop.prop.boombox",
@@ -812,7 +830,8 @@ const runDeterministicFuzz = (
       }
 
       // Invariant 3: Zero duplicate active 3D props; every mounted prop matches a unique (item, tick).
-      const expectedPropCount = Math.min(world.shop.bought.length, ACTIVE_PROP_SLOTS.length);
+      const drawnRows = world.shop.bought.filter((b) => SHOP_DRAWN_ITEMS.includes(b.item));
+      const expectedPropCount = Math.min(drawnRows.length, MAX_DRAWN_THINGS);
       expect(drawer.activePropsGroup.children.length).toBe(expectedPropCount);
       maxActivePropsSeen = Math.max(maxActivePropsSeen, expectedPropCount);
 
@@ -825,7 +844,8 @@ const runDeterministicFuzz = (
       }
       for (let i = 0; i < expectedPropCount; i++) {
         const child = drawer.activePropsGroup.children[i];
-        expect(child.name).toBe(`shop.prop.${world.shop.bought[i].item}`);
+        expect(child.name).toBe(`shop.prop.${drawnRows[i].item}`);
+        expect(child.userData.thing).toBe(drawnRows[i].uid);
         expect(Number.isFinite(child.position.x)).toBe(true);
         expect(Number.isFinite(child.position.y)).toBe(true);
         expect(Number.isFinite(child.position.z)).toBe(true);

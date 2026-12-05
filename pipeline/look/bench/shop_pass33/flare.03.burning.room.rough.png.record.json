@@ -1,0 +1,61 @@
+{
+  "made": "Dec 4, 2026, 4:21 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "5f6ebbd068b88adf2d9575371e352e2dc61322bb",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the same frame from the back of the room behind the seat, a wide lens",
+  "camera": {
+    "place": [
+      0.55,
+      1.55,
+      1.85
+    ],
+    "aim": [
+      0,
+      1.25,
+      -0.6
+    ],
+    "fov": 62
+  },
+  "preset": "gag.use.flare.strike",
+  "moment": "burning",
+  "secondsFrom": {
+    "since": 6
+  },
+  "frame": 355,
+  "tickOfTheTake": 710,
+  "flareInTheWorld": {
+    "since": 350,
+    "until": 1550,
+    "slot": 0
+  },
+  "flareAsDrawn": {
+    "light": 1.0645439487329185,
+    "smoke": 0.7407407407407407,
+    "puffs": 29,
+    "sparks": 12,
+    "tip": [
+      0.129,
+      0.7512,
+      0.215
+    ]
+  },
+  "drawSeconds": 3.76
+}

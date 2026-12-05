@@ -20,13 +20,19 @@ import {
   SLIDE_ACROSS_SECONDS,
 } from "../src/shop";
 import {
-  ACTIVE_PROP_SLOTS,
-  buildShopScene,
+  buildShopScene as buildShopSceneAlone,
   getHouseCardLayout,
   houseCardUvToWorldPoint,
 } from "../src/shop/draw3d";
 import { createHouseCardState, type HouseCardState } from "../src/shop/menu";
 import { SHOWCASE_PROP_IDS } from "../src/shop/props3d";
+import { drawnCountOf, tableStandIn, withTable } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
+// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
+const DRAWN_OF_18 = drawnCountOf(SHOP_ITEMS.map((item) => ({ item: item.id })));
 
 type ShopTier = Stage["tier"];
 const TIERS: readonly ShopTier[] = ["film", "rough"] as const;
@@ -119,7 +125,7 @@ const makeWorldWithHouseCard = (
     data: {},
   });
   if (mountAll18Props) {
-    w.shop.bought = SHOWCASE_PROP_IDS.map((item, idx) => ({ item, tick: 10 + idx }));
+    w.shop.bought = SHOWCASE_PROP_IDS.map((item, idx) => ({ uid: `bought.${idx + 1}`, item, tick: 10 + idx }));
   }
   return w;
 };
@@ -362,9 +368,10 @@ describe("Shop Pass 27: 360-degree VR Frustum-Culling Safety & 1,000-Tick Zero-G
           // Draw without external updateMatrixWorld to verify drawer keeps matrixWorld fresh immediately
           drawer.draw(world, makeFrame(poseIdx), state, 200);
 
-          expect(drawer.activePropsGroup.children.length).toBe(18);
+          expect(DRAWN_OF_18).toBe(11);
+          expect(drawer.activePropsGroup.children.length).toBe(DRAWN_OF_18);
           const meshes = collectMeshes(drawer.group).filter((m) => m.visible);
-          expect(meshes.length).toBeGreaterThanOrEqual(19);
+          expect(meshes.length).toBeGreaterThanOrEqual(DRAWN_OF_18 + 1);
 
           // 1. Validate local & world bounding boxes/spheres and frustumCulled flags on every mesh
           const worldVertsByMesh = new Map<THREE.Mesh, THREE.Vector3[]>();
@@ -500,19 +507,22 @@ describe("Shop Pass 27: 360-degree VR Frustum-Culling Safety & 1,000-Tick Zero-G
           for (let s = 0; s < serveTicks; s++) {
             sys.step(world, makeInputs([]), simTick++, ctx);
           }
+          tableStandIn(world);
           sys.draw!(world, makeFrame(simTick));
         }
 
-        // Open house card and mount all 18 active props
+        // Open house card; all 18 bought things are on the table, eleven of them the shop's models
         sys.step(world, makeInputs(["shop.card.pick"]), simTick++, ctx);
+        tableStandIn(world);
         sys.draw!(world, makeFrame(simTick));
 
-        expect(activePropsGroup.children.length).toBe(ACTIVE_PROP_SLOTS.length);
+        expect(world.shop.bought.length).toBe(SHOP_ITEMS.length);
+        expect(activePropsGroup.children.length).toBe(DRAWN_OF_18);
         const baselineGroupChildren = shopGroup.children.length;
         const baselinePropChildren = activePropsGroup.children.length;
         const baselineMeshes = collectMeshes(shopGroup).length;
         const baselineDrawCalls = countDrawCalls(shopGroup);
-        expect(baselineMeshes).toBeGreaterThanOrEqual(19);
+        expect(baselineMeshes).toBeGreaterThanOrEqual(DRAWN_OF_18 + 1);
         expect(baselineDrawCalls).toBeGreaterThan(0);
 
         // Capture exact GPU allocation & disposal baselines BEFORE the 1,000-tick steady-state loop
@@ -594,6 +604,7 @@ describe("Shop Pass 27: 360-degree VR Frustum-Culling Safety & 1,000-Tick Zero-G
           }
 
           sys.step(world, makeInputs(presses), tick, ctx);
+          tableStandIn(world);
           sys.draw!(world, makeFrame(tick));
 
           // Verify constant mesh/child counts & draw calls on every single tick

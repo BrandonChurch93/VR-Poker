@@ -5,7 +5,15 @@ import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "..
 import { TABLE } from "../src/scenes/table/layout";
 import { CARD_PALETTE } from "../src/shop/card";
 import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
-import { buildShopScene, renderHouseCardCanvas } from "../src/shop/draw3d";
+import { buildShopScene as buildShopSceneAlone, renderHouseCardCanvas } from "../src/shop/draw3d";
+import { BOUGHT, KINDS } from "../src/scenes/table/kinds";
+import { SHOP_DRAWN_ITEMS, withTable } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
+// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
+const DRAWN_ITEMS = SHOP_ITEMS.filter((item) => SHOP_DRAWN_ITEMS.includes(item.id));
 import type { HouseCardState } from "../src/shop/menu";
 import { buildShopPropMesh, disposeObject3D, SHOWCASE_PROP_IDS } from "../src/shop/props3d";
 
@@ -114,7 +122,7 @@ const makeWorldWithAll18Bought = (): World => {
     data: {},
   });
   SHOP_ITEMS.forEach((item, idx) => {
-    w.shop.bought.push({ item: item.id, tick: 10 + idx });
+    w.shop.bought.push({ uid: `bought.${idx + 1}`, item: item.id, tick: 10 + idx });
   });
   return w;
 };
@@ -249,7 +257,17 @@ const auditPropGroup = (
   expect(size.x, `${tierLabel}:${id} degenerate size.x`).toBeGreaterThan(0.004);
   expect(size.y, `${tierLabel}:${id} degenerate size.y`).toBeGreaterThan(0.008);
   expect(size.z, `${tierLabel}:${id} degenerate size.z`).toBeGreaterThan(0.004);
-  expect(Math.max(size.x, size.y, size.z), `${tierLabel}:${id} oversized prop`).toBeLessThan(0.25);
+  // A model in the room is drawn at the size of its thing (the kind's row in src/scenes/table/kinds.ts), no longer
+  // shrunk to fit a slot (the old bound here was 0.25 m for every model). Its box in the room, turned as the thing
+  // is turned, is no longer than the kind's longest side across a square's corners (x 1.42), and no shorter than it.
+  // A model built alone (the card's pictures, the tray) is still the miniature: the old bound holds for it.
+  if (expectedBaseY === 0) {
+    expect(Math.max(size.x, size.y, size.z), `${tierLabel}:${id} oversized prop`).toBeLessThan(0.25);
+  } else {
+    const kindLongest = Math.max(...KINDS[BOUGHT[id].kind].size);
+    expect(Math.max(size.x, size.y, size.z), `${tierLabel}:${id} oversized prop`).toBeLessThanOrEqual(kindLongest * 1.42 + 0.001);
+    expect(Math.max(size.x, size.y, size.z), `${tierLabel}:${id} undersized prop`).toBeGreaterThanOrEqual(kindLongest * 0.7);
+  }
   expect(
     Math.abs(worldBox.min.y - expectedBaseY),
     `${tierLabel}:${id} base min.y=${worldBox.min.y} vs expected ${expectedBaseY}`,
@@ -399,19 +417,20 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
       const cardWorldBox = new THREE.Box3().setFromObject(drawer.cardMesh);
       expect(cardWorldBox.isEmpty()).toBe(false);
 
-      // All 18 mounted props on felt
-      expect(drawer.activePropsGroup.children).toHaveLength(18);
+      // Every bought thing the shop draws, on the felt
+      expect(DRAWN_ITEMS).toHaveLength(11);
+      expect(drawer.activePropsGroup.children).toHaveLength(DRAWN_ITEMS.length);
       const propsMap = new Map<ShopItemId, PropAuditStats>();
       let tierDrawCalls = 0;
-      for (let i = 0; i < SHOP_ITEMS.length; i++) {
-        const id = SHOP_ITEMS[i].id;
+      for (let i = 0; i < DRAWN_ITEMS.length; i++) {
+        const id = DRAWN_ITEMS[i].id;
         const prop = drawer.activePropsGroup.children[i];
         expect(prop.name).toBe(`shop.prop.${id}`);
         const stats = auditPropGroup(prop, id, tier, TABLE.feltY);
         propsMap.set(id, stats);
         tierDrawCalls += stats.drawCalls;
       }
-      expect(tierDrawCalls / SHOP_ITEMS.length).toBeLessThanOrEqual(5);
+      expect(tierDrawCalls / DRAWN_ITEMS.length).toBeLessThanOrEqual(5);
 
       tierResults.set(tier, {
         props: propsMap,
@@ -436,8 +455,8 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
     expect(rough.cardWorldBox.min.distanceTo(film.cardWorldBox.min)).toBeLessThan(1e-6);
     expect(rough.cardWorldBox.max.distanceTo(film.cardWorldBox.max)).toBeLessThan(1e-6);
 
-    // Every one of the 18 props has matching draw calls, mesh/tri counts, and world placement bounds across rough and film
-    for (const item of SHOP_ITEMS) {
+    // Every model the shop draws has matching draw calls, mesh/tri counts, and world placement bounds across rough and film
+    for (const item of DRAWN_ITEMS) {
       const r = rough.props.get(item.id)!;
       const f = film.props.get(item.id)!;
       expect(r.meshCount, `${item.id} meshCount rough vs film`).toBe(f.meshCount);
