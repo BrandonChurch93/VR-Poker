@@ -8051,6 +8051,64 @@
     ]
    }
   },
+  "A9.35": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A9.35",
+     "seconds": 1.79,
+     "loop": null,
+     "lufs": -21.3,
+     "peakDb": -4.5,
+     "index": 0,
+     "id": "A9.35",
+     "take": 1,
+     "source": "audio/voice/cuts/A9.35.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.67
+    },
+    "firstWordAfterSound": -0.01,
+    "words": [
+     {
+      "w": "You're",
+      "start": 0.02,
+      "end": 0.18
+     },
+     {
+      "w": "not",
+      "start": 0.26,
+      "end": 0.42
+     },
+     {
+      "w": "going",
+      "start": 0.5,
+      "end": 0.66
+     },
+     {
+      "w": "to",
+      "start": 0.74,
+      "end": 0.82
+     },
+     {
+      "w": "like",
+      "start": 0.94,
+      "end": 1.06
+     },
+     {
+      "w": "this.",
+      "start": 1.14,
+      "end": 1.46
+     }
+    ]
+   }
+  },
   "A10.06": {
    "kind": "line",
    "pieces": [
@@ -49477,6 +49535,99 @@
       },
       "lufs": -17.8,
       "timing": "public/audio/mp3/voice/A9.32.json"
+     }
+    }
+   },
+   {
+    "id": "A9.35",
+    "piece": "A9.35",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A9.35.wav",
+    "gainDb": 0,
+    "seconds": 1.79,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.67
+     },
+     "firstWordAfterSound": -0.01,
+     "words": [
+      {
+       "w": "You're",
+       "start": 0.02,
+       "end": 0.18
+      },
+      {
+       "w": "not",
+       "start": 0.26,
+       "end": 0.42
+      },
+      {
+       "w": "going",
+       "start": 0.5,
+       "end": 0.66
+      },
+      {
+       "w": "to",
+       "start": 0.74,
+       "end": 0.82
+      },
+      {
+       "w": "like",
+       "start": 0.94,
+       "end": 1.06
+      },
+      {
+       "w": "this.",
+       "start": 1.14,
+       "end": 1.46
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A9.35.ogg",
+      "bytes": 15843,
+      "sha256": "8be7cb7fe7338cae",
+      "seconds": 1.79,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 85920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.790 s on disk against 1.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -21.3,
+      "timing": "public/audio/opus/voice/A9.35.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A9.35.mp3",
+      "bytes": 14804,
+      "sha256": "96b1ed52d09c4bdc",
+      "seconds": 1.79,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 85920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.790 s on disk against 1.790 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.8 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.5,
+      "timing": "public/audio/mp3/voice/A9.35.json"
      }
     }
    },
