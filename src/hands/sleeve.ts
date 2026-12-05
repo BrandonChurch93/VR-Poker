@@ -37,6 +37,12 @@ export const SLEEVE = {
    */
   handLead: 4,
   elbowHang: 0.1,
+  /**
+   * The sleeve ends at the elbow and the upper-arm piece runs on from there toward the shoulder (ruling B732, 3): the
+   * built sleeve past forearmM from the wrist is that piece. Over this far each side of the elbow, metres, the cloth
+   * passes from the forearm's line to the upper arm's, by way of a ring that stands at half the turn.
+   */
+  elbowBlendM: 0.05,
   /** The elbow is never nearer the height of the eyes than this (the ruling's 0.20 m and 5 mm), nor nearer the middle of the table than elbowOwnSideM, metres (ruling B650, 2). */
   elbowBelowEyesM: 0.205,
   elbowOwnSideM: 0.02,
@@ -227,6 +233,73 @@ export const sleeveAim = (side: HandSide, wrist: Pose, c: ShowcaseConfig = confi
   if (len(axis) < 1e-6) axis = [1, 0, 0]; // the elbow dead ahead of the fingers: any axis square to the arm
   const q: Quat = qAxis(norm(axis), bend);
   return { p: [0, 0, 0], q };
+};
+
+/** A turn and a move in the hand's own frame: a point `v` of the sleeve as built goes to `p + q v`. */
+export interface ArmAim {
+  /** The sleeve from the cuff to the elbow (sleeveAim). */
+  forearm: Pose;
+  /** The ring at the elbow: half the turn from the forearm's line to the upper arm's, about the elbow. */
+  elbow: Pose;
+  /** The upper-arm piece: from the elbow toward the shoulder. */
+  upper: Pose;
+}
+const ARM_STRAIGHT: ArmAim = { forearm: SLEEVE_STRAIGHT, elbow: SLEEVE_STRAIGHT, upper: SLEEVE_STRAIGHT };
+const qTimes = (a: Quat, b: Quat): Quat => [
+  a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+  a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+  a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+  a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2],
+];
+
+/**
+ * The whole arm for a wrist: the forearm aimed from the wrist at the solved elbow (sleeveAim), and the upper-arm piece
+ * turned at that elbow, by the shortest way, onto the line to the shoulder (ruling B732, 3). The elbow of the cloth is
+ * SLEEVE.forearmM up the forearm's line. A forearm `given` (a study's) is turned at its own elbow the same way.
+ */
+export const armAim = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config, given?: Pose): ArmAim => {
+  if (!wrist.p.every(Number.isFinite) || !wrist.q.every(Number.isFinite)) return ARM_STRAIGHT;
+  const forearm = given ?? sleeveAim(side, wrist, c);
+  const straight: ArmAim = { forearm, elbow: forearm, upper: forearm };
+  // past the arm's reach there is no elbow for the two bones (elbowFor: the sleeve is aimed at the seat's): the
+  // upper piece runs straight on from the forearm there, as the whole sleeve did, and comes round to the shoulder
+  // over the last of the reach as the elbow comes onto its circle
+  const lifted = elbowFor(side, wrist, c).lifted;
+  if (!(lifted > 0)) return straight;
+  const line = rot(forearm.q, [0, 0, 1]);
+  const elbow: Vec3 = [forearm.p[0] + line[0] * SLEEVE.forearmM, forearm.p[1] + line[1] * SLEEVE.forearmM, forearm.p[2] + line[2] * SLEEVE.forearmM];
+  const shoulder = rot(qConj(wrist.q), sub(shoulderOf(side, c), wrist.p));
+  const toShoulder = sub(shoulder, elbow);
+  if (!toShoulder.every(Number.isFinite) || len(toShoulder) < 1e-6) return straight;
+  const want = norm(toShoulder);
+  const turn = Math.acos(Math.max(-1, Math.min(1, dot(line, want)))) * Math.min(1, lifted);
+  if (!(turn > 1e-6)) return straight;
+  let axis = cross(line, want);
+  if (len(axis) < 1e-6) axis = cross(line, Math.abs(line[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]); // folded right back: any axis square to the arm
+  axis = norm(axis);
+  // about the elbow: a point v goes to elbow + turn (forearm v - elbow)
+  const about = (angle: number): Pose => {
+    const q = qAxis(axis, angle);
+    const from = rot(q, sub(elbow, forearm.p));
+    return { p: [elbow[0] - from[0], elbow[1] - from[1], elbow[2] - from[2]], q: qTimes(q, forearm.q) };
+  };
+  return { forearm, elbow: about(turn / 2), upper: about(turn) };
+};
+
+/** The upper-arm piece's end cap in the room (the sleeve's far end as built, turned at the elbow): its middle and `n` points round its rim. */
+export const armEnd = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config, n = 24): { middle: Vec3; rim: Vec3[]; elbow: Vec3 } => {
+  const aim = armAim(side, wrist, c);
+  const at = (pose: Pose, local: Vec3): Vec3 => {
+    const inHand = rot(pose.q, local);
+    const inRoom = rot(wrist.q, [inHand[0] + pose.p[0], inHand[1] + pose.p[1], inHand[2] + pose.p[2]]);
+    return [inRoom[0] + wrist.p[0], inRoom[1] + wrist.p[1], inRoom[2] + wrist.p[2]];
+  };
+  const rim: Vec3[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * 2 * Math.PI;
+    rim.push(at(aim.upper, [Math.cos(a) * SLEEVE.endHalfWideM, Math.sin(a) * SLEEVE.endHalfDeepM, SLEEVE.endM]));
+  }
+  return { middle: at(aim.upper, [0, 0, SLEEVE.endM]), rim, elbow: at(aim.forearm, [0, 0, SLEEVE.forearmM]) };
 };
 
 /** The sleeve's end cap in the room: its middle and `n` points round its rim, for a wrist and the forearm it is posed with. */

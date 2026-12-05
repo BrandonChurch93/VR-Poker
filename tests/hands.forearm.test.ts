@@ -167,6 +167,7 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
           const place = m.geometry.getAttribute("position");
           sample(m, 37).forEach((i, n) => {
             const now = drawnAt(m, i);
+            // this wrist is past the arm's reach from the shoulder: there the upper-arm piece runs straight on (sleeve.ts, armAim)
             expect(now.distanceTo(aimed[k]![n]!)).toBeLessThan(1e-6);
             if (sleevePart(m, i) === null && place.getZ(i) <= -0.004) {
               expect(now.distanceTo(straight[k]![n]!)).toBeLessThan(1e-6);
@@ -246,5 +247,12 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
     });
     expect(bones.filter((n) => n === "forearm").length).toBe(1);
     for (const m of skinned(again)) expect(m.skeleton.bones.filter((b) => b.name === "forearm").length).toBe(1);
+    // nor a second elbow or upper arm (ruling B732, 3)
+    for (const name of ["elbow", "upper-arm"]) {
+      expect(bones.filter((n) => n === name).length, name).toBe(1);
+      for (const m of skinned(again)) expect(m.skeleton.bones.filter((b) => b.name === name).length, name).toBe(1);
+    }
+    expect(again.elbow?.bone).toBe(rig.elbow!.bone);
+    expect(again.upperArm?.bone).toBe(rig.upperArm!.bone);
   });
 });

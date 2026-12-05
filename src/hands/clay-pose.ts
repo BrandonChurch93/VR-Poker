@@ -7,7 +7,7 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
-import { sleeveAim } from "./sleeve";
+import { SLEEVE as ARM, armAim } from "./sleeve";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
 
@@ -20,6 +20,12 @@ export interface ClayHandRig {
    * joints, so it is kept out of `bones`. Absent on a root with no wrist bone or no skinned mesh.
    */
   forearm?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
+  /**
+   * The sleeve's ring at the elbow and its upper-arm piece (sleeve.ts, armAim): made with the forearm, and kept out
+   * of `bones` like it.
+   */
+  elbow?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
+  upperArm?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
   /**
    * The hand's own watch case and face (the left hand's; absent on a hand with none): the meshes that are only that,
    * and the one-mesh hands whose case is the last triangles of what the main pass draws (showClayWatch).
@@ -186,7 +192,7 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   root.updateMatrixWorld(true);
   root.traverse((o) => {
     const bone = o as THREE.Bone;
-    if (bone.isBone && bone.name !== FOREARM) {
+    if (bone.isBone && bone.name !== FOREARM && bone.name !== ELBOW && bone.name !== UPPER_ARM) {
       bones[bone.name] = bone;
       restQ[bone.name] = bone.quaternion.clone();
     }
@@ -282,6 +288,9 @@ export function showClayWatch(rig: ClayHandRig, shown: boolean): void {
 
 /** The name of the bone the sleeve follows. */
 const FOREARM = "forearm";
+/** The names of the bones the sleeve's elbow and its upper-arm piece follow (ruling B732, 3). */
+const ELBOW = "elbow";
+const UPPER_ARM = "upper-arm";
 
 /** Where along the hand's z (wrist 0, fingers at minus, the arm at plus) the clay passes from the hand to the forearm, metres. */
 const FOREARM_BLEND = { from: -0.004, to: 0.03 } as const;
@@ -299,10 +308,19 @@ function splitForearm(rig: ClayHandRig): void {
   if (!wrist || !wrist.parent) return;
   const had = wrist.parent.children.find((o) => (o as THREE.Bone).isBone && o.name === FOREARM) as THREE.Bone | undefined;
   if (had) {
-    // this root's rest was taken before: the bone and the weights are already made
-    had.position.copy(wrist.position);
-    had.quaternion.copy(wrist.quaternion);
-    rig.forearm = { bone: had, restQ: had.quaternion.clone(), restP: had.position.clone() };
+    // this root's rest was taken before: the bones and the weights are already made
+    const again = (bone: THREE.Bone) => {
+      bone.position.copy(wrist.position);
+      bone.quaternion.copy(wrist.quaternion);
+      return { bone, restQ: bone.quaternion.clone(), restP: bone.position.clone() };
+    };
+    rig.forearm = again(had);
+    const hadElbow = wrist.parent.children.find((o) => (o as THREE.Bone).isBone && o.name === ELBOW) as THREE.Bone | undefined;
+    const hadUpper = wrist.parent.children.find((o) => (o as THREE.Bone).isBone && o.name === UPPER_ARM) as THREE.Bone | undefined;
+    if (hadElbow && hadUpper) {
+      rig.elbow = again(hadElbow);
+      rig.upperArm = again(hadUpper);
+    }
     return;
   }
   const meshes: THREE.SkinnedMesh[] = [];
@@ -318,6 +336,19 @@ function splitForearm(rig: ClayHandRig): void {
   forearm.scale.copy(wrist.scale);
   wrist.parent.add(forearm);
   forearm.updateMatrixWorld(true);
+  // the elbow's ring and the upper-arm piece: at rest where the wrist is too, so the sleeve is straight until they are turned
+  const like = (name: string): THREE.Bone => {
+    const bone = new (wrist.constructor as new () => THREE.Bone)();
+    bone.name = name;
+    bone.position.copy(wrist.position);
+    bone.quaternion.copy(wrist.quaternion);
+    bone.scale.copy(wrist.scale);
+    wrist.parent!.add(bone);
+    bone.updateMatrixWorld(true);
+    return bone;
+  };
+  const elbow = like(ELBOW);
+  const upperArm = like(UPPER_ARM);
   const made = new Map<THREE.Skeleton, THREE.Skeleton>();
   for (const mesh of meshes) {
     const old = mesh.skeleton;
@@ -326,7 +357,10 @@ function splitForearm(rig: ClayHandRig): void {
     let next = made.get(old);
     if (!next) {
       const Skeleton = old.constructor as new (bones: THREE.Bone[], inverses: THREE.Matrix4[]) => THREE.Skeleton;
-      next = new Skeleton([...old.bones, forearm], [...old.boneInverses.map((m) => m.clone()), old.boneInverses[at]!.clone()]);
+      next = new Skeleton(
+        [...old.bones, forearm, elbow, upperArm],
+        [...old.boneInverses.map((m) => m.clone()), old.boneInverses[at]!.clone(), old.boneInverses[at]!.clone(), old.boneInverses[at]!.clone()],
+      );
       made.set(old, next);
     }
     const geo = mesh.geometry;
@@ -363,6 +397,37 @@ function splitForearm(rig: ClayHandRig): void {
           weight.setComponent(i, free, w * share);
         }
       }
+      // past the elbow the forearm's share goes over to the elbow's ring and from it to the upper-arm piece
+      const smooth = (k: number): number => {
+        const c = Math.max(0, Math.min(1, k));
+        return c * c * (3 - 2 * c);
+      };
+      for (let i = 0; i < index.count; i++) {
+        const z = place.getZ(i);
+        if (z <= ARM.forearmM - ARM.elbowBlendM) continue;
+        // below the elbow: forearm to ring; above it: ring to upper arm
+        const below = z < ARM.forearmM;
+        const first = below ? to : to + 1;
+        const second = below ? to + 1 : to + 2;
+        const share = below ? smooth((z - (ARM.forearmM - ARM.elbowBlendM)) / ARM.elbowBlendM) : smooth((z - ARM.forearmM) / ARM.elbowBlendM);
+        for (let c = 0; c < 4; c++) {
+          if (index.getComponent(i, c) !== to) continue;
+          const w = weight.getComponent(i, c);
+          if (w <= 0) continue;
+          if (share >= 1) {
+            index.setComponent(i, c, second);
+            continue;
+          }
+          index.setComponent(i, c, first);
+          if (share <= 0) continue;
+          let free = -1;
+          for (let f = 0; f < 4; f++) if (f !== c && weight.getComponent(i, f) <= 1e-5) free = f;
+          if (free < 0) continue;
+          weight.setComponent(i, c, w * (1 - share));
+          index.setComponent(i, free, second);
+          weight.setComponent(i, free, w * share);
+        }
+      }
       index.needsUpdate = true;
       weight.needsUpdate = true;
       geo.userData.clayForearm = to;
@@ -371,6 +436,8 @@ function splitForearm(rig: ClayHandRig): void {
   }
   for (const old of made.keys()) old.dispose();
   rig.forearm = { bone: forearm, restQ: forearm.quaternion.clone(), restP: forearm.position.clone() };
+  rig.elbow = { bone: elbow, restQ: elbow.quaternion.clone(), restP: elbow.position.clone() };
+  rig.upperArm = { bone: upperArm, restQ: upperArm.quaternion.clone(), restP: upperArm.position.clone() };
 }
 
 /**
@@ -409,10 +476,19 @@ export function poseClayHand(
     // the forearm's rest is the wrist's: the hand's frame turned onto the bone's own axes
     // a forearm that is not all numbers counts as left out
     const whole = !!forearm && Array.isArray(forearm.p) && Array.isArray(forearm.q) && forearm.p.length === 3 && forearm.q.length === 4 && forearm.p.every(Number.isFinite) && forearm.q.every(Number.isFinite);
-    if (!whole) forearm = sleeveAim(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] });
-    const fq = forearm?.q ? qSafe(forearm.q) : ([0, 0, 0, 1] as const);
-    sleeve.bone.quaternion.set(fq[0], fq[1], fq[2], fq[3]).multiply(sleeve.restQ);
-    sleeve.bone.position.set(safeCoord(forearm?.p?.[0]), safeCoord(forearm?.p?.[1]), safeCoord(forearm?.p?.[2])).add(sleeve.restP);
+    // a forearm given is the whole sleeve's line, straight to its end, as a study asks for it; left out, the sleeve is
+    // aimed at the solved elbow and the upper-arm piece is turned there toward the shoulder (ruling B732, 3)
+    const arm = whole ? null : armAim(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] });
+    if (arm) forearm = arm.forearm;
+    const put = (part: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 } | undefined, pose: Pose | undefined) => {
+      if (!part) return;
+      const q = pose?.q ? qSafe(pose.q) : ([0, 0, 0, 1] as const);
+      part.bone.quaternion.set(q[0], q[1], q[2], q[3]).multiply(part.restQ);
+      part.bone.position.set(safeCoord(pose?.p?.[0]), safeCoord(pose?.p?.[1]), safeCoord(pose?.p?.[2])).add(part.restP);
+    };
+    put(sleeve, forearm);
+    put(rig.elbow, arm ? arm.elbow : forearm);
+    put(rig.upperArm, arm ? arm.upper : forearm);
   }
   root.updateMatrixWorld(true);
 
@@ -521,4 +597,6 @@ export function disposeClayHandRig(rig: ClayHandRig): void {
   for (const key of Object.keys(rig.bones)) delete rig.bones[key];
   for (const key of Object.keys(rig.restQ)) delete rig.restQ[key];
   delete rig.forearm;
+  delete rig.elbow;
+  delete rig.upperArm;
 }

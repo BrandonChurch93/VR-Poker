@@ -17,7 +17,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandSide, Pose, Quat, Vec3 } from "../src/core/world";
 import { dist, dot, norm, rot, sub } from "../src/hands/math";
-import { SLEEVE, elbowFor, shoulderOf, sleeveAim, sleeveEnd } from "../src/hands/sleeve";
+import { SLEEVE, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveEnd } from "../src/hands/sleeve";
 
 const SEEDS = [1987, 2, 5, 9];
 const TICKS = 9300;
@@ -40,6 +40,8 @@ const armOf = (side: HandSide, wrist: Pose): Arm => {
   // the sleeve's points: the rim of its end, and the same rim at the wrist (the cuff is narrower)
   let sleeveTopY = -Infinity;
   for (const p of end.rim) sleeveTopY = Math.max(sleeveTopY, p[1], p[1] - line[1] * SLEEVE.endM);
+  // and the upper-arm piece as it is drawn, turned at the elbow toward the shoulder (ruling B732, 3): the rim of its end
+  for (const p of armEnd(side, wrist).rim) sleeveTopY = Math.max(sleeveTopY, p[1]);
   const drawnElbow: Vec3 = [wrist.p[0] + line[0] * SLEEVE.forearmM, wrist.p[1] + line[1] * SLEEVE.forearmM, wrist.p[2] + line[2] * SLEEVE.forearmM];
   const offDeg = deg(Math.acos(Math.max(-1, Math.min(1, dot(line, norm(sub(e.elbow, wrist.p)))))));
   return { elbow: e.elbow, drawnElbow, line, sleeveTopY, offDeg, fromShoulderM: dist(wrist.p, shoulderOf(side)), lifted: e.lifted };

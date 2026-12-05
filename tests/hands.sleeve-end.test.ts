@@ -22,7 +22,7 @@ import { gripFor } from "../src/hands/grips";
 import { carryPose, knockPose, lookPose, restPose, showPose, watchPose, type HandPose } from "../src/hands/poses";
 import type { ThingShape } from "../src/hands/port";
 import { lerp3, qAxis, qMul, qSlerp, rot } from "../src/hands/math";
-import { SLEEVE, SLEEVE_STRAIGHT, elbowFor, elbowOf, shoulderOf, sleeveAim, sleeveEnd } from "../src/hands/sleeve";
+import { SLEEVE, SLEEVE_STRAIGHT, armEnd, elbowFor, elbowOf, shoulderOf, sleeveAim, sleeveEnd } from "../src/hands/sleeve";
 
 const SIDES: HandSide[] = ["left", "right"];
 const TIERS = ["rough", "film"] as const;
@@ -182,13 +182,17 @@ describe("the end of a sleeve from the seat", () => {
         // the cap's own middle is 2 mm to the palm's side of the sleeve's line (build_hands.py), and its folds are not even
         expect(mid.distanceTo(new THREE.Vector3(...reckoned)), `${name}, ${how}: the cap's middle, built against reckoned`).toBeLessThanOrEqual(0.006);
       }
-      // with nothing given, the library aims it
+      // with nothing given, the library aims it at the solved elbow and turns the upper-arm piece there toward the
+      // shoulder (ruling B732, 3): the cap is the upper arm's end, where the library reckons it
       poseClayHand(r.rig, side, wrist, pose.pinch, pose.curl);
       r.rig.root.updateMatrixWorld(true);
-      const got = r.cap.mesh.getVertexPosition(r.cap.index[0]!, v).applyMatrix4(r.cap.mesh.matrixWorld).clone();
-      poseClayHand(r.rig, side, wrist, pose.pinch, pose.curl, 0, sleeveAim(side, wrist));
-      r.rig.root.updateMatrixWorld(true);
-      expect(got.distanceTo(r.cap.mesh.getVertexPosition(r.cap.index[0]!, v).applyMatrix4(r.cap.mesh.matrixWorld)), `${name}: no forearm given is the aimed one`).toBeLessThanOrEqual(1e-6);
+      const got = new THREE.Vector3();
+      for (const i of r.cap.index) got.add(r.cap.mesh.getVertexPosition(i, v).applyMatrix4(r.cap.mesh.matrixWorld));
+      got.divideScalar(r.cap.index.length);
+      const end = armEnd(side, wrist);
+      expect(got.distanceTo(new THREE.Vector3(...end.middle)), `${name}: no forearm given, the cap's middle, built against reckoned`).toBeLessThanOrEqual(0.006);
+      // and it is not where the straight sleeve's would be: at rest the arm is bent at the elbow
+      expect(got.distanceTo(new THREE.Vector3(...sleeveEnd(wrist, sleeveAim(side, wrist)).middle)), `${name}: the upper arm is off the forearm's line`).toBeGreaterThan(0.05);
     }
   });
 
