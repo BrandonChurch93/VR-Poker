@@ -1438,10 +1438,15 @@ for side in ("left", "right"):
         for j in range(na - 1):
             a = i * na + j
             fs.append((a, a + na, a + na + 1, a + 1))
-    # wound to face the front
-    q = fs[len(fs) // 2 + na // 2]
-    if np.cross(Pb[q[1]] - Pb[q[0]], Pb[q[2]] - Pb[q[0]])[1] > 0:
+    # wound to face the front. One face at the roll's middle was asked before and answered wrongly: both brows went out
+    # inside out (MEASURED Dec 5 on the files of 6459e728: film 945 and 935 of each brow's 1,080 triangles faced the back of
+    # the head, rough 114 of 146 and 114 of 142), which a two-sided material hides and a one-sided one does not draw. Now
+    # every face is asked: the sum of their normals, each as long as its face is large, must point to the front.
+    _fa = np.array(fs)
+    if np.cross(Pb[_fa[:, 1]] - Pb[_fa[:, 0]], Pb[_fa[:, 2]] - Pb[_fa[:, 0]])[:, 1].sum() > 0:
         fs = [f_[::-1] for f_ in fs]
+    _fa = np.array(fs)
+    REC.setdefault("browsWinding", {})[side] = {"faces": len(fs), "facingTheFront": int((np.cross(Pb[_fa[:, 1]] - Pb[_fa[:, 0]], Pb[_fa[:, 2]] - Pb[_fa[:, 0]])[:, 1] < 0).sum())}
     add_part(Pb, fs, "brow", COL["brow"], (bsel[ti], bw), uv=np.array(buv))
     # how far the roll stands off the skin 1.0 mm in from its edge, station by station (both edges)
     g = hh.reshape(len(al), na) * 1e3; e1 = []

@@ -98,6 +98,11 @@ def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None, c
     """normal, colour: file names of maps.py's pictures in the work folder (the head's own UVs)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
+    # one-sided in the file (glTF doubleSided false). MEASURED Dec 5 in the game's scene from the seat at 3x on the rough
+    # file of 6459e728: with the materials two-sided, 1-pixel light dots ran along the jaw's, the neck's and the ear's
+    # outlines (a back face at the outline drawn lit); with them one-sided the dots were gone. Nothing of the head is meant
+    # to be seen from behind: backs.py casts rays at the file from all round at five faces and counts first hits on a back.
+    m.use_backface_culling = True
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (*rgb, 1)
@@ -166,6 +171,9 @@ def pick_mesh():
         for j in range(n):
             P.append((i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j))
     P.append(tuple(range(n))[::-1]); P.append(tuple(range((len(stations) - 1) * n, len(stations) * n)))
+    # every face the other way round: as written above they all faced the stick's own middle (MEASURED Dec 5 with backs.py on
+    # the rough file: 601 of its rays met the stick's back first at rest), which a one-sided material draws as the far wall
+    P = [p[::-1] for p in P]
     return V, P
 
 
