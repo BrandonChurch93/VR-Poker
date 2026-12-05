@@ -1,13 +1,13 @@
 {
   "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the files named in `files` (sha256): what the table's one glass does in each man's right hand by the rows of his glass.json, carried as the table carries Sal's (`salSipGlassPose`: rigidly from its rest by the hold's turn and move since `grab`). Distances in mm, with breath (tick = step x 4). A pad: the skin's points that the last bone of a finger carries most of; its distance is from the wall of the glass's solid (radius 39 mm, 85 mm tall), under 0 inside it. The bar (B621): the nearest pad 0 to 3 mm from the wall and the hand nowhere more than 1 mm inside.",
   "files": {
-    "vince-body.rough.glb": "2ca8f9b0abd3d4a4e9fa9a69608f779e61174327f4f53fb919d09f707d2942c3",
+    "vince-body.rough.glb": "385b2b243cd59fc8c51587bba960765e469503177d10de991c081853fbd0e59e",
     "vince-head.rough.glb": "dbeba425921aeac388700c88304013c18a667974a5d19a23796da244ef4473c9",
-    "vince-body.film.glb": "69ed4ca25c041d4bb9318f41eef431806e3a528f1d6f8caceec769a0eb8f1660",
+    "vince-body.film.glb": "f8e7f8022cf0e7c06a2228570046eca854056b50fbeb32405217b33eec53c050",
     "vince-head.film.glb": "fabb442c8a7ed04098baf5f20c82dade6a4500d0e829527eed6766adb2385b98",
-    "donnie-body.rough.glb": "4f7b54c3656411848f68abfa4cfbe9002b27fe3d077e806198318470a745fd8d",
+    "donnie-body.rough.glb": "5b243587357f0b13ff59fbbc491dafafeae8f05cef8ceb7c6b130c01f1624eec",
     "donnie-head.rough.glb": "69c4ddda0df23aca2839c1dedd5edbc79fcfeeee7eadd7e2960f8a61f101befa",
-    "donnie-body.film.glb": "4c99681ed11cb8179fe6a83a03988d9047c633792cf61b1a47e31532f99384bc",
+    "donnie-body.film.glb": "317c15ace6d14dc6f0a0113d6c26b075615ce48df3e88597765c413d2581f38b",
     "donnie-head.film.glb": "a5f1cf28088139501921ff382e02489a8493f1cec64170b403566af5aa2692c1"
   },
   "fans": {
@@ -104,8 +104,8 @@
           "handDeepestMm": -0.1
         },
         "farthest": {
-          "name": "donnie.action.show-his-cards.2",
-          "step": 6,
+          "name": "donnie.action.swap-cards.1",
+          "step": 7,
           "nearestPadMm": 63.5,
           "handDeepestMm": 1
         }
@@ -136,8 +136,8 @@
           "handDeepestMm": -0.1
         },
         "farthest": {
-          "name": "donnie.action.show-his-cards.2",
-          "step": 6,
+          "name": "donnie.action.swap-cards.1",
+          "step": 7,
           "nearestPadMm": 63,
           "handDeepestMm": 0.6
         }
