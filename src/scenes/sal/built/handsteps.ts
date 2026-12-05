@@ -50,6 +50,11 @@ const TRACKED_PREFIXES = [
   "sal.action.gather-the-cards.",
   "sal.action.pull-in-the-pot.",
   "sal.action.push-the-pot.",
+  "sal.action.push-a-bet.",
+  "sal.action.call.",
+  "sal.action.raise.",
+  "sal.action.fold.",
+  "sal.action.top-up-his-money.",
 ] as const;
 
 const isTrackedClip = (name: string): boolean => TRACKED_PREFIXES.some((p) => name.startsWith(p));
@@ -83,12 +88,18 @@ const sampleTrack = (pts: readonly Vec3[], actionSince: number, k: number, tick:
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 };
 
-/** Finds the first held step whose pose name matches `predicate`, or -1. */
-const heldStepOf = (keys: PerfKeys, predicate: (pose: string) => boolean, fromIdx = 0): number => {
+/** Finds the first held index whose pose name matches `predicate`, or -1. */
+const heldIndexOf = (keys: PerfKeys, predicate: (pose: string) => boolean, fromIdx = 0): number => {
   for (let i = fromIdx; i < keys.heldNames.length; i++) {
-    if (predicate(keys.heldNames[i]!)) return keys.held[i]!;
+    if (predicate(keys.heldNames[i]!)) return i;
   }
   return -1;
+};
+
+/** Finds the first held step whose pose name matches `predicate`, or -1. */
+const heldStepOf = (keys: PerfKeys, predicate: (pose: string) => boolean, fromIdx = 0): number => {
+  const idx = heldIndexOf(keys, predicate, fromIdx);
+  return idx >= 0 ? keys.held[idx]! : -1;
 };
 
 /** Pre-bakes world-space sal_hold_L and sal_hold_R positions for every step of the tracked Sal clips. */
@@ -212,6 +223,45 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
       const sides = meet.nodes.length > 0 ? meet.nodes.map(sideOfNode) : (["L", "R"] as const);
       const side = closerHand(track, touchStep, move.from, sides);
       return makeSteps(track, side, move, touchStep, letGoStep);
+    }
+
+    // 4. ANTE, BET, CALL, RAISE ("ante", "push a bet", "match the keys", "call", "raise")
+    if (move.kind === "ante" || move.kind === "bet" || move.kind === "call" || move.kind === "raise") {
+      if (
+        !clipName.startsWith("sal.action.push-a-bet.") &&
+        !clipName.startsWith("sal.action.call.") &&
+        !clipName.startsWith("sal.action.raise.")
+      ) {
+        return null;
+      }
+      const grabIdx = heldIndexOf(keys, (p) => p === "chips_grab");
+      if (grabIdx < 0) return null;
+      const touchStep = keys.held[grabIdx]!;
+      const letGoStep = heldStepOf(
+        keys,
+        (p) => p === "bet_push" || p === "bet_push_far" || p === "chips_toss" || p === "call_set",
+        grabIdx + 1,
+      );
+      if (letGoStep < touchStep) return null;
+      return makeSteps(track, "R", move, touchStep, letGoStep);
+    }
+
+    // 5. FOLD ("fold")
+    if (move.kind === "fold") {
+      if (!clipName.startsWith("sal.action.fold.")) return null;
+      const touchStep = heldStepOf(keys, (p) => p === "cards_low");
+      const letGoStep = heldStepOf(keys, (p) => p === "fold_toss" || p === "fold_shove" || p === "fold_lay");
+      if (touchStep < 0 || letGoStep < touchStep) return null;
+      return makeSteps(track, "L", move, touchStep, letGoStep);
+    }
+
+    // 6. TOP_UP ("top up") — stack stays hidden until wallet_out, then rides to chips_grab on Sal's money pile
+    if (move.kind === "top_up") {
+      if (!clipName.startsWith("sal.action.top-up-his-money.")) return null;
+      const touchStep = heldStepOf(keys, (p) => p === "wallet_out");
+      const letGoStep = heldStepOf(keys, (p) => p === "chips_grab");
+      if (touchStep < 0 || letGoStep < touchStep) return null;
+      return makeSteps(track, "R", move, touchStep, letGoStep);
     }
 
     return null;

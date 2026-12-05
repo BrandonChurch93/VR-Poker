@@ -92,6 +92,21 @@ describe("B572 (2): Sal HandSteps giver (deal, gather, pot)", () => {
         { label: "push the pot v0", move: { seat: "Sal", kind: "pot", thing: "stack.You.1", thingKind: "stack", first: 1000, nth: 0, of: 4, from: potPos, to: [0.0, fy + 0.015, 0.35], action: "push the pot", variant: 0, actionSince: 1000, cutAt: null }, gapS: paceSeconds.potPush },
         { label: "slide stacks back v0", move: { seat: "Sal", kind: "take_back", thing: "stack.You.2", thingKind: "stack", first: 1100, nth: 0, of: 1, from: potPos, to: [0.0, fy + 0.015, 0.35], action: "slide stacks back", variant: 0, actionSince: 1100, cutAt: null }, gapS: paceSeconds.potPush },
         { label: "take stacks back v0", move: { seat: "Sal", kind: "take_back", thing: "stack.Sal.4", thingKind: "stack", first: 1200, nth: 0, of: 1, from: potPos, to: [-0.28, fy + 0.015, -0.32], action: "take stacks back", variant: 0, actionSince: 1200, cutAt: null }, gapS: paceSeconds.potPush },
+        { label: "ante v0", move: { seat: "Sal", kind: "ante", thing: "stack.Sal.5", thingKind: "stack", first: 1300, nth: 0, of: 1, from: [-0.28, fy + 0.015, -0.32], to: potPos, action: "ante", variant: 0, actionSince: 1300, cutAt: null }, gapS: paceSeconds.manAnte },
+        { label: "ante v1", move: { seat: "Sal", kind: "ante", thing: "stack.Sal.6", thingKind: "stack", first: 1400, nth: 0, of: 1, from: [-0.28, fy + 0.015, -0.32], to: potPos, action: "ante", variant: 1, actionSince: 1400, cutAt: null }, gapS: paceSeconds.manAnte },
+        { label: "ante v2", move: { seat: "Sal", kind: "ante", thing: "stack.Sal.7", thingKind: "stack", first: 1500, nth: 0, of: 2, from: [-0.28, fy + 0.015, -0.32], to: potPos, action: "ante", variant: 2, actionSince: 1500, cutAt: null }, gapS: paceSeconds.manAnte },
+        { label: "bet v0", move: { seat: "Sal", kind: "bet", thing: "stack.Sal.8", thingKind: "stack", first: 1600, nth: 0, of: 1, from: [-0.28, fy + 0.015, -0.32], to: potPos, action: "push a bet", variant: 0, actionSince: 1600, cutAt: null }, gapS: paceSeconds.manMove[0] },
+        { label: "bet match-keys v0", move: { seat: "Sal", kind: "bet", thing: "stack.Sal.9", thingKind: "stack", first: 1700, nth: 0, of: 1, from: [-0.28, fy + 0.015, -0.32], to: potPos, action: "match the keys", variant: 0, actionSince: 1700, cutAt: null }, gapS: paceSeconds.manMatchesKeys },
+        { label: "call v0", move: { seat: "Sal", kind: "call", thing: "stack.Sal.10", thingKind: "stack", first: 1800, nth: 0, of: 1, from: [-0.28, fy + 0.015, -0.32], to: potPos, action: "call", variant: 0, actionSince: 1800, cutAt: null }, gapS: paceSeconds.manMove[0] },
+        { label: "call v1", move: { seat: "Sal", kind: "call", thing: "stack.Sal.11", thingKind: "stack", first: 1900, nth: 0, of: 1, from: [-0.28, fy + 0.015, -0.32], to: potPos, action: "call", variant: 1, actionSince: 1900, cutAt: null }, gapS: paceSeconds.manMove[0] },
+        { label: "call v2", move: { seat: "Sal", kind: "call", thing: "stack.Sal.12", thingKind: "stack", first: 2000, nth: 0, of: 1, from: [-0.28, fy + 0.015, -0.32], to: potPos, action: "call", variant: 2, actionSince: 2000, cutAt: null }, gapS: paceSeconds.manMove[0] },
+        { label: "raise v0", move: { seat: "Sal", kind: "raise", thing: "stack.Sal.13", thingKind: "stack", first: 2100, nth: 0, of: 1, from: [-0.28, fy + 0.015, -0.32], to: potPos, action: "raise", variant: 0, actionSince: 2100, cutAt: null }, gapS: paceSeconds.manMove[0] },
+        { label: "raise v1", move: { seat: "Sal", kind: "raise", thing: "stack.Sal.14", thingKind: "stack", first: 2200, nth: 0, of: 2, from: [-0.28, fy + 0.015, -0.32], to: potPos, action: "raise", variant: 1, actionSince: 2200, cutAt: null }, gapS: paceSeconds.manMove[0] },
+        { label: "raise v2", move: { seat: "Sal", kind: "raise", thing: "stack.Sal.15", thingKind: "stack", first: 2300, nth: 1, of: 2, from: [-0.28, fy + 0.015, -0.32], to: potPos, action: "raise", variant: 2, actionSince: 2300, cutAt: null }, gapS: paceSeconds.manMove[0] },
+        { label: "fold v0", move: { seat: "Sal", kind: "fold", thing: "card.31", thingKind: "card", first: 2400, nth: 0, of: 5, from: salRowPos, to: potPos, action: "fold", variant: 0, actionSince: 2400, cutAt: null }, gapS: paceSeconds.manMove[0] },
+        { label: "fold v1", move: { seat: "Sal", kind: "fold", thing: "card.32", thingKind: "card", first: 2500, nth: 0, of: 5, from: salRowPos, to: potPos, action: "fold", variant: 1, actionSince: 2500, cutAt: null }, gapS: paceSeconds.manMove[0] },
+        { label: "fold v2", move: { seat: "Sal", kind: "fold", thing: "card.33", thingKind: "card", first: 2600, nth: 0, of: 5, from: salRowPos, to: potPos, action: "fold", variant: 2, actionSince: 2600, cutAt: null }, gapS: paceSeconds.manMove[0] },
+        { label: "top_up v0", move: { seat: "Sal", kind: "top_up", thing: "stack.Sal.16", thingKind: "stack", first: 2700, nth: 0, of: 1, from: [-0.17, fy + 0.16, -0.45], to: [-0.28, fy + 0.015, -0.32], action: "top up", variant: 0, actionSince: 2700, cutAt: null }, gapS: paceSeconds.manMove[0] },
       ];
 
       for (const c of cases) {
@@ -165,5 +180,65 @@ describe("B572 (2): Sal HandSteps giver (deal, gather, pot)", () => {
         expect(over60).toBe(0);
       });
     }
+  }
+
+  for (const tier of ["film", "rough"] as const) {
+    it(`hand.whole ${tier} seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60`, () => {
+      unregister.push(registerSalHandSteps(tier === "film" ? filmMan : roughMan, config));
+      const kinds = new Set(["ante", "bet", "call", "raise", "fold", "top_up"]);
+      let totalMoves = 0;
+      let leftEarly = 0;
+      let over60 = 0;
+      let longestMm = 0;
+      const byKind = new Map<string, number>();
+
+      for (const seed of [2, 5, 9]) {
+        const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
+        const world = night.engine.world;
+        const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
+        const seen = new Map<string, { first: number; at: Vec3 | null; landed: boolean }>();
+
+        for (let n = 0; n < ticks; n++) {
+          night.engine.step(1);
+          const tick = world.tick;
+          for (const t of world.things.list as Thing[]) {
+            if (t.data.mvSeat !== "Sal" || !kinds.has(String(t.data.mvKind)) || t.where === "away") continue;
+            const kind = String(t.data.mvKind);
+            const on = stepsOnMove(world.things.list, t);
+            const drawn = drawnOnMove(world, t, tick);
+            const at: Vec3 | null = drawn ? (drawn.hidden ? null : drawn.p) : [t.p[0], t.p[1], t.p[2]];
+            const first = Number(t.data.mvFirst);
+            const key = `${t.id}:${kind}`;
+            let s = seen.get(key);
+            if (!s || s.first !== first) {
+              s = { first, at: null, landed: false };
+              seen.set(key, s);
+              totalMoves++;
+              byKind.set(kind, (byKind.get(kind) ?? 0) + 1);
+            }
+            if (on && !s.landed) {
+              const releaseTick = on.move.cutAt !== null ? Math.min(on.steps.touch, on.move.cutAt) : on.steps.touch;
+              if (tick < releaseTick && at && far(at, on.move.from) > 1e-9) leftEarly++;
+            }
+            if (s.at && at && !s.landed) {
+              const stepMm = far(s.at, at) * 1000;
+              if (stepMm > longestMm) longestMm = stepMm;
+              if (stepMm > STEPS.stepMostM * 1000 + 1e-6) over60++;
+            }
+            if (!drawn && !t.data.path) s.landed = true;
+            s.at = at;
+          }
+        }
+      }
+
+      const noStepsTotal = [...kinds].reduce((sum, k) => sum + (noSteps.get(`Sal ${k}`) ?? 0), 0);
+      console.log(
+        `MEASURED Sal play moves (hand.whole ${tier} seeds 2,5,9): moves=${totalMoves} (${[...byKind.entries()].map(([k, v]) => `${k}=${v}`).join(", ")}), noSteps=${noStepsTotal}, leftEarly=${leftEarly}, over60=${over60}, longest=${longestMm.toFixed(1)}mm`,
+      );
+      expect(totalMoves).toBeGreaterThan(0);
+      expect(noStepsTotal).toBe(0);
+      expect(leftEarly).toBe(0);
+      expect(over60).toBe(0);
+    });
   }
 });
