@@ -15,6 +15,8 @@ import { qMul, qTurn, qUnit } from "../table/kinds";
 import { builtDonnieState } from "../donnie/built";
 import { donniePropsStateAt } from "../donnie/built/props";
 import donnieGlass from "../donnie/built/glass.json";
+import salGlass from "../sal/built/glass.json";
+import { config } from "../../core/config";
 import { builtState as builtVinceState } from "../vince/built";
 import { propStateFor as vincePropStateFor } from "../vince/puppet/props";
 import vinceGlass from "../vince/built/glass.json";
@@ -210,3 +212,47 @@ export const SEAT_HEAD_PLACES: readonly Vec3[] = seatHeadPlaces();
 
 /** A man's card not turned face up by the game must not have its face's normal within this many degrees of the line to any tested place (B723). */
 export const FACE_AWAY_DEGREES = 60;
+
+/** What `mayCarryGlass` reads of a man's state (`world.men.<man>`): the action he is doing, its first tick, and the starts before it, newest first. */
+export interface CarryState {
+  action: string;
+  actionSince: number;
+  cut?: boolean;
+  cutOf?: { action: string } | null;
+  befores?: readonly { action: string; since: number }[];
+}
+
+/**
+ * The longest a man can carry his glass home after a sip of his was ended, in ticks: one drawn step for each
+ * step between `grab` and `back` of his longest row (built/glass.json), and one more for a cut that falls
+ * between two steps. Sal walks the sip's own steps on to `back`, one a drawn step (his scene's `5f4c65b4`);
+ * Vince and Donnie go back down the way they came, or down the clip's own lowering (the men's builder's
+ * mail of 7:14 AM MT, Dec 5, 2026: at the most `max(top - 1 - grab, back - lowers)` steps): neither is longer.
+ */
+export const sipHomeTicks = (name: "Sal" | HeldMan): number => SIP_HOME_TICKS[name];
+const homeTicksOf = (performances: Readonly<Record<string, GlassRow>>): number => {
+  const steps = Object.values(performances).reduce((most, row) => Math.max(most, row.back - row.grab), 0) + 1;
+  return Math.ceil((steps * config.clock.tickHz) / config.clock.puppetStepHz);
+};
+const SIP_HOME_TICKS: Readonly<Record<"Sal" | HeldMan, number>> = { Sal: homeTicksOf(salGlass.performances), Vince: homeTicksOf(vinceGlass.performances), Donnie: homeTicksOf(donnieGlass.performances) };
+
+/**
+ * True at the ticks a man may have his glass in the hand, so that the table asks him what he plays (B708, 3:
+ * a cut sip takes the glass home in the hand, and it is let go only at its place): while the game has him sip,
+ * and for `homeTicks` after the start that followed a sip of his, whatever that start was and whatever has
+ * started since (the action that cut the sip may itself be cut, or end, before the hand is home: `befores`
+ * names the starts back to the sip). A function of his state and the tick alone. What he plays still decides:
+ * this only says when he is asked.
+ */
+export const mayCarryGlass = (state: Readonly<CarryState>, tick: number, homeTicks: number): boolean => {
+  if (state.action === "sip") return true;
+  // The start that followed the one looked at: the action he is doing, then each start before it.
+  let followedAt = state.actionSince;
+  for (const before of state.befores ?? []) {
+    if (tick - followedAt > homeTicks) return false;
+    if (before.action === "sip") return true;
+    followedAt = before.since;
+  }
+  // A state with no `befores` (written before the key was): the cut alone says it.
+  return state.cut === true && state.cutOf?.action === "sip" && tick - state.actionSince <= homeTicks;
+};
