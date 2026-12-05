@@ -34168,6 +34168,530 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:43 AM MT",
    "file": "out/work/sound/rest-cuts/E9.01.take1/E9.01.wav"
+  },
+  "a3fb095019cc1c760e8cbfafd3cfaad2b79e8ba77caf3e0da7f4818a4a7644bd:small.en": {
+   "text": "Vince! Tell the new guy about the boat! No. Come on! It's a great story! There was a boat. Now there isn't. He tells it better when he's had a few. No he doesn't. That was the long version.",
+   "words": [
+    {
+     "w": "Vince!",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.733
+    },
+    {
+     "w": "Tell",
+     "start": 0.76,
+     "end": 0.96,
+     "p": 0.964
+    },
+    {
+     "w": "the",
+     "start": 0.96,
+     "end": 1.14,
+     "p": 0.992
+    },
+    {
+     "w": "new",
+     "start": 1.14,
+     "end": 1.28,
+     "p": 0.99
+    },
+    {
+     "w": "guy",
+     "start": 1.28,
+     "end": 1.46,
+     "p": 0.997
+    },
+    {
+     "w": "about",
+     "start": 1.46,
+     "end": 1.74,
+     "p": 0.994
+    },
+    {
+     "w": "the",
+     "start": 1.74,
+     "end": 1.92,
+     "p": 0.992
+    },
+    {
+     "w": "boat!",
+     "start": 1.92,
+     "end": 2.24,
+     "p": 0.995
+    },
+    {
+     "w": "No.",
+     "start": 2.66,
+     "end": 3.02,
+     "p": 0.936
+    },
+    {
+     "w": "Come",
+     "start": 3.56,
+     "end": 3.8,
+     "p": 0.732
+    },
+    {
+     "w": "on!",
+     "start": 3.8,
+     "end": 4.32,
+     "p": 0.978
+    },
+    {
+     "w": "It's",
+     "start": 4.46,
+     "end": 4.64,
+     "p": 0.988
+    },
+    {
+     "w": "a",
+     "start": 4.64,
+     "end": 4.8,
+     "p": 0.997
+    },
+    {
+     "w": "great",
+     "start": 4.8,
+     "end": 5.06,
+     "p": 0.997
+    },
+    {
+     "w": "story!",
+     "start": 5.06,
+     "end": 5.52,
+     "p": 0.998
+    },
+    {
+     "w": "There",
+     "start": 6.08,
+     "end": 6.24,
+     "p": 0.995
+    },
+    {
+     "w": "was",
+     "start": 6.24,
+     "end": 6.42,
+     "p": 0.993
+    },
+    {
+     "w": "a",
+     "start": 6.42,
+     "end": 6.62,
+     "p": 0.994
+    },
+    {
+     "w": "boat.",
+     "start": 6.62,
+     "end": 6.9,
+     "p": 0.997
+    },
+    {
+     "w": "Now",
+     "start": 7.5,
+     "end": 7.78,
+     "p": 0.992
+    },
+    {
+     "w": "there",
+     "start": 7.78,
+     "end": 7.96,
+     "p": 0.925
+    },
+    {
+     "w": "isn't.",
+     "start": 7.96,
+     "end": 8.56,
+     "p": 0.998
+    },
+    {
+     "w": "He",
+     "start": 9.18,
+     "end": 9.18,
+     "p": 0.815
+    },
+    {
+     "w": "tells",
+     "start": 9.18,
+     "end": 10.06,
+     "p": 0.846
+    },
+    {
+     "w": "it",
+     "start": 10.06,
+     "end": 10.26,
+     "p": 0.995
+    },
+    {
+     "w": "better",
+     "start": 10.26,
+     "end": 10.44,
+     "p": 0.998
+    },
+    {
+     "w": "when",
+     "start": 10.44,
+     "end": 10.64,
+     "p": 0.992
+    },
+    {
+     "w": "he's",
+     "start": 10.64,
+     "end": 10.82,
+     "p": 0.96
+    },
+    {
+     "w": "had",
+     "start": 10.82,
+     "end": 10.98,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 10.98,
+     "end": 11.14,
+     "p": 0.997
+    },
+    {
+     "w": "few.",
+     "start": 11.14,
+     "end": 11.32,
+     "p": 0.99
+    },
+    {
+     "w": "No",
+     "start": 11.64,
+     "end": 11.76,
+     "p": 0.989
+    },
+    {
+     "w": "he",
+     "start": 11.76,
+     "end": 11.92,
+     "p": 0.765
+    },
+    {
+     "w": "doesn't.",
+     "start": 11.92,
+     "end": 12.38,
+     "p": 0.995
+    },
+    {
+     "w": "That",
+     "start": 12.64,
+     "end": 12.82,
+     "p": 0.995
+    },
+    {
+     "w": "was",
+     "start": 12.82,
+     "end": 12.94,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 12.94,
+     "end": 13.12,
+     "p": 0.998
+    },
+    {
+     "w": "long",
+     "start": 13.12,
+     "end": 13.4,
+     "p": 0.974
+    },
+    {
+     "w": "version.",
+     "start": 13.4,
+     "end": 13.72,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:44 AM MT",
+   "file": "audio/voice/source/rest.D2.m06.take1.wav"
+  },
+  "12446fe226d874e181a679cb36cf45663af8379f6fc411e2b5936a0b29014df5:small.en": {
+   "text": "Vince, tell the new guy about the boat!",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.831
+    },
+    {
+     "w": "tell",
+     "start": 0.72,
+     "end": 0.96,
+     "p": 0.992
+    },
+    {
+     "w": "the",
+     "start": 0.96,
+     "end": 1.14,
+     "p": 0.993
+    },
+    {
+     "w": "new",
+     "start": 1.14,
+     "end": 1.26,
+     "p": 0.99
+    },
+    {
+     "w": "guy",
+     "start": 1.26,
+     "end": 1.46,
+     "p": 0.997
+    },
+    {
+     "w": "about",
+     "start": 1.46,
+     "end": 1.7,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 1.7,
+     "end": 1.9,
+     "p": 0.996
+    },
+    {
+     "w": "boat!",
+     "start": 1.9,
+     "end": 2.2,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:44 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m06.take1/D2.109.wav"
+  },
+  "85091a7158cacf0f6b800a441ebf7fca918d0cf46ad1c96f1afdae90281b3221:small.en": {
+   "text": "No.",
+   "words": [
+    {
+     "w": "No.",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.742
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:44 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m06.take1/D2.110.wav"
+  },
+  "4ffe1eb2076d3a41a46211d35a27c69c01732e7e0070fb3dd9d98ab25142e0da:small.en": {
+   "text": "Come on, it's a great story!",
+   "words": [
+    {
+     "w": "Come",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.81
+    },
+    {
+     "w": "on,",
+     "start": 0.3,
+     "end": 0.84,
+     "p": 0.983
+    },
+    {
+     "w": "it's",
+     "start": 0.96,
+     "end": 1.14,
+     "p": 0.986
+    },
+    {
+     "w": "a",
+     "start": 1.14,
+     "end": 1.28,
+     "p": 0.997
+    },
+    {
+     "w": "great",
+     "start": 1.28,
+     "end": 1.54,
+     "p": 0.997
+    },
+    {
+     "w": "story!",
+     "start": 1.54,
+     "end": 2.04,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:44 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m06.take1/D2.111.wav"
+  },
+  "566443e50ff1adcd2f3ddfdb1d12bca1b134660246aca4b3ffd33e90035b59df:small.en": {
+   "text": "There was a boat, now there isn't.",
+   "words": [
+    {
+     "w": "There",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.877
+    },
+    {
+     "w": "was",
+     "start": 0.24,
+     "end": 0.4,
+     "p": 0.988
+    },
+    {
+     "w": "a",
+     "start": 0.4,
+     "end": 0.58,
+     "p": 0.989
+    },
+    {
+     "w": "boat,",
+     "start": 0.58,
+     "end": 0.92,
+     "p": 0.985
+    },
+    {
+     "w": "now",
+     "start": 1.52,
+     "end": 1.76,
+     "p": 0.935
+    },
+    {
+     "w": "there",
+     "start": 1.76,
+     "end": 1.96,
+     "p": 0.983
+    },
+    {
+     "w": "isn't.",
+     "start": 1.96,
+     "end": 2.4,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:44 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m06.take1/D2.112.wav"
+  },
+  "4697e1d77b4ccd981efe625876706efade0e02fff17af148a8a55c12cd8b2f0f:small.en": {
+   "text": "He tells it better when he's had a few.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0.7,
+     "end": 1.1,
+     "p": 0.566
+    },
+    {
+     "w": "tells",
+     "start": 1.1,
+     "end": 1.36,
+     "p": 0.976
+    },
+    {
+     "w": "it",
+     "start": 1.36,
+     "end": 1.58,
+     "p": 0.993
+    },
+    {
+     "w": "better",
+     "start": 1.58,
+     "end": 1.76,
+     "p": 0.994
+    },
+    {
+     "w": "when",
+     "start": 1.76,
+     "end": 1.96,
+     "p": 0.992
+    },
+    {
+     "w": "he's",
+     "start": 1.96,
+     "end": 2.16,
+     "p": 0.97
+    },
+    {
+     "w": "had",
+     "start": 2.16,
+     "end": 2.32,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 2.32,
+     "end": 2.42,
+     "p": 0.997
+    },
+    {
+     "w": "few.",
+     "start": 2.42,
+     "end": 2.62,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:44 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m06.take1/D2.113.wav"
+  },
+  "569dd5f45f5b2f73eb84e37e5b144af68e1418bde665b3558725b37462934fe6:small.en": {
+   "text": "No, he doesn't. That was the long version.",
+   "words": [
+    {
+     "w": "No,",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.905
+    },
+    {
+     "w": "he",
+     "start": 0.32,
+     "end": 0.36,
+     "p": 0.974
+    },
+    {
+     "w": "doesn't.",
+     "start": 0.36,
+     "end": 0.86,
+     "p": 0.99
+    },
+    {
+     "w": "That",
+     "start": 1.12,
+     "end": 1.26,
+     "p": 0.991
+    },
+    {
+     "w": "was",
+     "start": 1.26,
+     "end": 1.38,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 1.38,
+     "end": 1.58,
+     "p": 0.995
+    },
+    {
+     "w": "long",
+     "start": 1.58,
+     "end": 1.84,
+     "p": 0.957
+    },
+    {
+     "w": "version.",
+     "start": 1.84,
+     "end": 2.18,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:44 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m06.take1/D2.114.wav"
   }
  },
  "rows": {
@@ -46225,6 +46749,300 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:43 AM MT"
+  },
+  "D2.109": {
+   "id": "D2.109",
+   "piece": "rest.D2.m06",
+   "take": "rest.D2.m06.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Vince, tell the new guy about the boat.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m06.take1.wav",
+    "start": 0.01,
+    "end": 2.545
+   },
+   "sha256": "12446fe226d874e1",
+   "first": {
+    "model": "small.en",
+    "heard": "Vince, tell the new guy about the boat!",
+    "pass": true,
+    "want": [
+     "vince",
+     "tell",
+     "the",
+     "new",
+     "guy",
+     "about",
+     "the",
+     "boat"
+    ],
+    "got": [
+     "vince",
+     "tell",
+     "the",
+     "new",
+     "guy",
+     "about",
+     "the",
+     "boat"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:44 AM MT"
+  },
+  "D2.110": {
+   "id": "D2.110",
+   "piece": "rest.D2.m06",
+   "take": "rest.D2.m06.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "No.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m06.take1.wav",
+    "start": 2.63,
+    "end": 3.32
+   },
+   "sha256": "85091a7158cacf0f",
+   "first": {
+    "model": "small.en",
+    "heard": "No.",
+    "pass": true,
+    "want": [
+     "no"
+    ],
+    "got": [
+     "no"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:44 AM MT"
+  },
+  "D2.111": {
+   "id": "D2.111",
+   "piece": "rest.D2.m06",
+   "take": "rest.D2.m06.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Come on, it's a great story.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m06.take1.wav",
+    "start": 3.51,
+    "end": 5.965
+   },
+   "sha256": "4ffe1eb2076d3a41",
+   "first": {
+    "model": "small.en",
+    "heard": "Come on, it's a great story!",
+    "pass": true,
+    "want": [
+     "come",
+     "on",
+     "its",
+     "a",
+     "great",
+     "story"
+    ],
+    "got": [
+     "come",
+     "on",
+     "its",
+     "a",
+     "great",
+     "story"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:44 AM MT"
+  },
+  "D2.112": {
+   "id": "D2.112",
+   "piece": "rest.D2.m06",
+   "take": "rest.D2.m06.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "There was a boat. Now there isn't.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m06.take1.wav",
+    "start": 6.02,
+    "end": 8.58
+   },
+   "sha256": "566443e50ff1adcd",
+   "first": {
+    "model": "small.en",
+    "heard": "There was a boat, now there isn't.",
+    "pass": true,
+    "want": [
+     "there",
+     "was",
+     "a",
+     "boat",
+     "now",
+     "there",
+     "isnt"
+    ],
+    "got": [
+     "there",
+     "was",
+     "a",
+     "boat",
+     "now",
+     "there",
+     "isnt"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:44 AM MT"
+  },
+  "D2.113": {
+   "id": "D2.113",
+   "piece": "rest.D2.m06",
+   "take": "rest.D2.m06.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "He tells it better when he's had a few.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m06.take1.wav",
+    "start": 8.68,
+    "end": 11.51
+   },
+   "sha256": "4697e1d77b4ccd98",
+   "first": {
+    "model": "small.en",
+    "heard": "He tells it better when he's had a few.",
+    "pass": true,
+    "want": [
+     "he",
+     "tells",
+     "it",
+     "better",
+     "when",
+     "hes",
+     "had",
+     "a",
+     "few"
+    ],
+    "got": [
+     "he",
+     "tells",
+     "it",
+     "better",
+     "when",
+     "hes",
+     "had",
+     "a",
+     "few"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:44 AM MT"
+  },
+  "D2.114": {
+   "id": "D2.114",
+   "piece": "rest.D2.m06",
+   "take": "rest.D2.m06.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "No he doesn't. That was the long version.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m06.take1.wav",
+    "start": 11.55,
+    "end": 14.08
+   },
+   "sha256": "569dd5f45f5b2f73",
+   "first": {
+    "model": "small.en",
+    "heard": "No, he doesn't. That was the long version.",
+    "pass": true,
+    "want": [
+     "no",
+     "he",
+     "doesnt",
+     "that",
+     "was",
+     "the",
+     "long",
+     "version"
+    ],
+    "got": [
+     "no",
+     "he",
+     "doesnt",
+     "that",
+     "was",
+     "the",
+     "long",
+     "version"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:44 AM MT"
   }
  }
 }

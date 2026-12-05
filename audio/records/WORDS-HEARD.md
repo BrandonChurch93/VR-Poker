@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 242 cut files heard; 229 pass (15 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
+Counts: 248 cut files heard; 235 pass (15 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -50,7 +50,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (229)
+## Passed (235)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -154,6 +154,12 @@ None.
 | `D1.127` | rest.D1.m12 | She testified. | She testified. | not needed | passed |
 | `D1.149` | rest.D1.m13 | I'm a great dancer, ask anybody. | I'm a great dancer. Ask anybody. | not needed | passed |
 | `D1.150` | rest.D1.m13 | I asked. | I asked. | not needed | passed |
+| `D2.109` | rest.D2.m06 | Vince, tell the new guy about the boat. | Vince, tell the new guy about the boat! | not needed | passed |
+| `D2.110` | rest.D2.m06 | No. | No. | not needed | passed |
+| `D2.111` | rest.D2.m06 | Come on, it's a great story. | Come on, it's a great story! | not needed | passed |
+| `D2.112` | rest.D2.m06 | There was a boat. Now there isn't. | There was a boat, now there isn't. | not needed | passed |
+| `D2.113` | rest.D2.m06 | He tells it better when he's had a few. | He tells it better when he's had a few. | not needed | passed |
+| `D2.114` | rest.D2.m06 | No he doesn't. That was the long version. | No, he doesn't. That was the long version. | not needed | passed |
 | `D3.08` | rest.D3.m02 | Where was I? | Where was I? | not needed | passed |
 | `D3.09` | rest.D3.m02 | Lying. | Lying | not needed | passed |
 | `D3.27` | rest.D3.m06 | You believe me, right, pal? | You believe me, right pal? | not needed | passed |
