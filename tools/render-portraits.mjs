@@ -3,30 +3,53 @@
 // in one studio setup: same framing (head + shoulders inside the ring, nothing cut by it),
 // same neutral warm-dark ground, same lighting, zero second grading (B401 item 2, Faults 9, 18, 19).
 // Re-run whenever any built head changes:
-//   node tools/render-portraits.mjs --sal <path> --vince <path> --donnie <path>
+//   node tools/render-portraits.mjs [--sal <path>] [--vince <path>] [--donnie <path>] [--only sal,vince,donnie]
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 import { chromium } from "playwright";
 
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
 const flag = (k, def) => {
   const i = argv.indexOf(`--${k}`);
   return i >= 0 && argv[i + 1] ? argv[i + 1] : def;
 };
+const hasFlag = (k) => argv.includes(`--${k}`);
 
-const HEADS = [
-  { name: "sal", path: resolve(flag("sal", "/tmp/pass6-heads/sal.glb")) },
-  { name: "vince", path: resolve(flag("vince", "/tmp/pass6-heads/vince.glb")) },
-  { name: "donnie", path: resolve(flag("donnie", "/tmp/pass6-heads/donnie.glb")) },
+const defaultHeadPath = (name) => {
+  const candidates = [
+    resolve(REPO_ROOT, `public/assets/men/${name}-head.film.glb`),
+    resolve(REPO_ROOT, `public/models/${name}/${name}-head.film.glb`),
+  ];
+  return candidates.find((p) => existsSync(p)) ?? candidates[0];
+};
+
+const onlyFlag = flag("only", "");
+const onlySet = onlyFlag ? new Set(onlyFlag.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)) : null;
+
+const ALL_HEADS = [
+  { name: "sal", path: resolve(flag("sal", defaultHeadPath("sal"))), explicit: hasFlag("sal"), commit: flag("sal-commit", "") },
+  { name: "vince", path: resolve(flag("vince", defaultHeadPath("vince"))), explicit: hasFlag("vince"), commit: flag("vince-commit", "") },
+  { name: "donnie", path: resolve(flag("donnie", defaultHeadPath("donnie"))), explicit: hasFlag("donnie"), commit: flag("donnie-commit", "") },
 ];
-const OUT_DIR = resolve(flag("out", "/home/user/workspace/repo/public/assets/ui"));
-mkdirSync(OUT_DIR, { recursive: true });
-
-for (const h of HEADS) {
-  if (!existsSync(h.path)) {
+const REQUESTED = onlySet ? ALL_HEADS.filter((h) => onlySet.has(h.name)) : ALL_HEADS;
+const HEADS = [];
+for (const h of REQUESTED) {
+  if (existsSync(h.path)) {
+    HEADS.push(h);
+  } else if (h.explicit || onlySet) {
     throw new Error(`Head GLB not found for ${h.name}: ${h.path}`);
+  } else {
+    console.warn(`Skipping ${h.name}: no film head GLB at ${h.path}`);
   }
+}
+const OUT_DIR = resolve(flag("out", resolve(REPO_ROOT, "public/assets/ui")));
+mkdirSync(OUT_DIR, { recursive: true });
+if (HEADS.length === 0) {
+  throw new Error("No film head GLBs found to render.");
 }
 
 const studioModule = `
@@ -149,7 +172,7 @@ window.__ready = true;
 `;
 
 const server = await createServer({
-  root: "/home/user/workspace/repo",
+  root: REPO_ROOT,
   server: { port: 0, host: "127.0.0.1" },
   logLevel: "error",
   plugins: [
@@ -187,13 +210,31 @@ try {
   await page.goto(`${baseUrl}/__portrait_studio.html`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 30000 });
 
+  const manifestPath = resolve(OUT_DIR, "portraits.json");
+  const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, "utf8")) : { heads: {} };
+  if (!manifest.heads) manifest.heads = {};
   for (const h of HEADS) {
-    const b64 = readFileSync(h.path).toString("base64");
+    const buf = readFileSync(h.path);
+    const sha256 = createHash("sha256").update(buf).digest("hex");
+    const b64 = buf.toString("base64");
     const res = await page.evaluate(({ b64, name }) => window.renderHead(b64, name), { b64, name: h.name });
     const outPath = resolve(OUT_DIR, `portrait-${h.name}.png`);
     writeFileSync(outPath, Buffer.from(res.dataUrl.replace(/^data:image\/png;base64,/, ""), "base64"));
-    console.log(`Rendered ${h.name} -> ${outPath} (bbox: ${res.size.map((v) => v.toFixed(3)).join(" x ")})`);
+    manifest.heads[h.name] = {
+      file: `portrait-${h.name}.png`,
+      sha256,
+      commit: h.commit || manifest.heads[h.name]?.commit || "unknown",
+      renderedAt: new Date().toISOString(),
+    };
+    console.log(`Rendered ${h.name} -> ${outPath} (sha256: ${sha256}, bbox: ${res.size.map((v) => v.toFixed(3)).join(" x ")})`);
   }
+  for (const h of ALL_HEADS) {
+    if (h.commit && !manifest.heads[h.name]) {
+      manifest.heads[h.name] = { file: `portrait-${h.name}.png`, commit: h.commit };
+    }
+  }
+  writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+  console.log(`Wrote head commits manifest -> ${manifestPath}`);
 } finally {
   await browser.close();
   await server.close();

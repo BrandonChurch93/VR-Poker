@@ -6,12 +6,24 @@ import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
 import { standIn } from "../core/parts";
 import type { Ctx, FrameInfo, Stage, Vec3, World } from "../core/world";
-import { capPxFor, captionCard, captionSize, handNameCard, helpCard, rankingCard, type WordCard } from "./cards";
+import {
+  capPxFor,
+  captionCard,
+  captionSize,
+  handNameCard,
+  helpCard,
+  rankingCard,
+  rankingCardInsideLeft,
+  rankingCardInsideRight,
+  rankingCardOutside,
+  type WordCard,
+} from "./cards";
+import { KINDS } from "../scenes/table/kinds";
 import type { Pixels } from "./lettering/lettering";
 import { handsTuning } from "../hands/tuning";
 import { helpOnWrist } from "./help";
 import { capMetresFor, turnedTo } from "./placer";
-import { captionRows, playerCardsBox } from "./system";
+import { captionRows, helpFoldStateOf, playerCardsBox } from "./system";
 import { ui } from "./tuning";
 import { captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
 import { buildWatch3D, WATCH_LOCAL_POS } from "./watch3d";
@@ -52,13 +64,56 @@ export const textureOf = (card: WordCard): THREE.DataTexture => {
  * on it stands at least captions.textHeightDegrees tall from the reading distance of the card.
  */
 export const rankingCardTexture = (tier: Stage["tier"], c: ShowcaseConfig = config): { texture: THREE.DataTexture; card: WordCard; widthM: number; heightM: number } => {
-  standIn("table.words.ranking-card");
-  const card = rankingCard(capPxFor(tier, c));
+  const [widthM, , heightM] = KINDS.ranking_card.size;
+  const card = rankingCard(capPxFor(tier, c), false, widthM / heightM);
   const { data, width, height } = card.pixels;
   const turned = new Uint8ClampedArray(data.length);
   for (let y = 0; y < height; y++) turned.set(data.subarray(y * width * 4, (y + 1) * width * 4), (height - 1 - y) * width * 4);
-  const capM = capMetresFor(card.widthCaps, card.heightCaps, ui.ranking.readingDistanceM, c.captions.textHeightDegrees);
-  return { texture: textureOf({ ...card, pixels: { ...card.pixels, data: turned } }), card, widthM: card.widthCaps * capM, heightM: card.heightCaps * capM };
+  return { texture: textureOf({ ...card, pixels: { ...card.pixels, data: turned } }), card, widthM, heightM };
+};
+
+const uprightTextureOf = (card: WordCard): THREE.DataTexture => {
+  const { data, width, height } = card.pixels;
+  const turned = new Uint8ClampedArray(data.length);
+  for (let y = 0; y < height; y++) turned.set(data.subarray(y * width * 4, (y + 1) * width * 4), (height - 1 - y) * width * 4);
+  return textureOf({ ...card, pixels: { ...card.pixels, data: turned } });
+};
+
+/**
+ * B485 (3, 4): Three upright textures for the folded bifold ranking card, sized directly from
+ * KINDS.ranking_card.size (0.105 x 0.1454 m closed, 0.210 x 0.1454 m open), zero self-light.
+ */
+export const rankingCardFaces = (
+  tier: Stage["tier"],
+  c: ShowcaseConfig = config,
+): {
+  insideLeft: THREE.DataTexture;
+  insideRight: THREE.DataTexture;
+  outside: THREE.DataTexture;
+  leftCard: WordCard;
+  rightCard: WordCard;
+  outsideCard: WordCard;
+  panelWidthM: number;
+  panelHeightM: number;
+  openWidthM: number;
+} => {
+  const [panelWidthM, , panelHeightM] = KINDS.ranking_card.size;
+  const aspect = panelWidthM / panelHeightM;
+  const capPx = capPxFor(tier, c);
+  const leftCard = rankingCardInsideLeft(capPx, aspect);
+  const rightCard = rankingCardInsideRight(capPx, aspect);
+  const outsideCard = rankingCardOutside(capPx, aspect);
+  return {
+    insideLeft: uprightTextureOf(leftCard),
+    insideRight: uprightTextureOf(rightCard),
+    outside: uprightTextureOf(outsideCard),
+    leftCard,
+    rightCard,
+    outsideCard,
+    panelWidthM,
+    panelHeightM,
+    openWidthM: panelWidthM * 2,
+  };
 };
 
 export const buildWords = (stage: Stage, ctx: Ctx) => {
@@ -173,13 +228,21 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         group.add(body);
         return body;
       });
-  const helpSheet = sheet("ui.help", false, true);
-  // Thin cream cardstock backing behind the folded-out help card, 100% lit by the room (no self-light).
+  // B461 (3)(ii): helpSheet has receiveShadow = false so the face never takes its own back's shadow,
+  // while helpBack keeps castShadow = true so the card still casts its shadow onto the wrist, sleeve, and table.
+  const helpSheet = sheet("ui.help", false, true, 0, false);
+  if (!roughBatch) {
+    const hm = (helpSheet as THREE.Mesh).material as THREE.MeshStandardMaterial;
+    hm.transparent = false;
+    hm.alphaTest = 0.5;
+    hm.roughness = 0.85;
+    hm.envMapIntensity = 0.25;
+  }
   const helpBack = roughBatch
     ? null
     : new THREE.Mesh(
         new THREE.BoxGeometry(1, 1, 0.0012),
-        new THREE.MeshStandardMaterial({ color: 0xdfd3b8, emissive: 0x000000, roughness: 0.9, metalness: 0.0 }),
+        new THREE.MeshStandardMaterial({ color: 0xe2d7c3, emissive: 0x000000, emissiveIntensity: 0, roughness: 0.9, metalness: 0.0 }),
       );
   if (helpBack) {
     helpBack.name = "ui.help.back";
@@ -189,10 +252,23 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     helpBack.receiveShadow = true;
     group.add(helpBack);
   }
+  // Fault 17 (B401 4c): visible cream cardstock fold tab joining the help card's bottom crease under the watch strap.
+  const helpTab = roughBatch
+    ? null
+    : new THREE.Mesh(
+        new THREE.BoxGeometry(0.026, 0.022, 0.0014),
+        new THREE.MeshStandardMaterial({ color: 0xe2d7c3, emissive: 0x000000, emissiveIntensity: 0, roughness: 0.9, metalness: 0.0 }),
+      );
+  if (helpTab) {
+    helpTab.name = "ui.help.tab";
+    helpTab.visible = false;
+    helpTab.frustumCulled = false;
+    helpTab.castShadow = true;
+    helpTab.receiveShadow = true;
+    group.add(helpTab);
+  }
   const handSheet = sheet("ui.handName", false);
-  for (const s of captionSheets) stage.standIn("table.words.captions", s);
-  stage.standIn("table.words.watch-help", helpSheet);
-  stage.standIn("table.words.watch-help", handSheet);
+  // Built parts (B441): no stand-in flags on captions, watch-help, or handName.
 
   const roughUnlit = roughBatch ? new RoughUnlitWordsBatch() : null;
   const roughLit = roughBatch ? new RoughLitWordsBatch() : null;
@@ -259,6 +335,11 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   const watchQuat = new THREE.Quaternion();
   const watchScale = new THREE.Vector3(1, 1, 1);
   const watchMatrix = new THREE.Matrix4();
+  const helpTabMatrix = new THREE.Matrix4();
+  const helpTabPos = new THREE.Vector3();
+  const helpTabQuat = new THREE.Quaternion();
+  const helpFoldRot = new THREE.Quaternion();
+  const Z_AXIS = new THREE.Vector3(0, 0, 1);
 
   const draw = (world: Readonly<World>, frame: FrameInfo): void => {
     const u = world.ui;
@@ -328,8 +409,15 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     const foldTicks = Math.max(1, Math.round(ui.watch.foldSeconds * ctx.clock.tickHz));
     const since = Math.min(1, Math.max(0, (frame.tick - u.helpSince) / foldTicks));
     const open = u.helpOpen ? since : 1 - since;
+    // Fault 6 (B401 4a): when dial > 40 deg off eye, fold flat along the forearm in 0.25 s; inside 30 deg stand again in 0.25 s.
+    const foldSt = helpFoldStateOf(world);
+    const downTicks = Math.max(1, Math.round(0.25 * ctx.clock.tickHz));
+    const downSince = Math.min(1, Math.max(0, (frame.tick - foldSt.foldSince) / downTicks));
+    const downRaw = foldSt.foldedDown ? downSince : foldSt.foldSince > 0 ? 1 - downSince : 0;
+    const foldDown = downRaw * downRaw * (3 - 2 * downRaw);
     helpSheet.visible = false;
     if (helpBack) helpBack.visible = false;
+    if (helpTab) helpTab.visible = false;
     let roughHelpKey: string | null = null;
     let roughHelpPixels: WordCard["pixels"] | null = null;
     if (open > 0 && (u.helpOpen || u.helpSince > 0)) {
@@ -342,21 +430,37 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       const wrist = world.hands.left.wrist;
       wristTurn.fromArray(wrist.q);
       show(helpSheet, texture, card);
-      helpSheet.quaternion.copy(wristTurn).multiply(onWrist);
-      // It unfolds from its lower edge, which stays at the watch's brass folding hinge.
-      offset.set(on.foot[0], on.foot[1], on.foot[2]).applyQuaternion(wristTurn);
+      // Standing pose rotates smoothly -86 deg around local Z (along the forearm) and folds to 22% height when foldDown = 1.
+      helpFoldRot.setFromAxisAngle(Z_AXIS, -foldDown * ((86 * Math.PI) / 180));
+      helpSheet.quaternion.copy(wristTurn).multiply(onWrist).multiply(helpFoldRot);
+      const effHeight = on.heightM * open * (1 - 0.78 * foldDown);
+      // It unfolds from its lower edge, which stays at the watch's fold tab.
+      // When folded along the forearm (foldDown -> 1), slide 36 mm toward the elbow so it sits clear of the watch bezel.
+      offset.set(on.foot[0] - 0.012 * foldDown, on.foot[1], on.foot[2] + 0.036 * foldDown).applyQuaternion(wristTurn);
       helpSheet.position.fromArray(wrist.p).add(offset);
-      offset.set(0, (on.heightM * open) / 2, 0).applyQuaternion(helpSheet.quaternion);
+      offset.set(0, effHeight / 2, 0).applyQuaternion(helpSheet.quaternion);
       helpSheet.position.add(offset);
-      helpSheet.scale.set(on.widthM, on.heightM * open, 1);
+      helpSheet.scale.set(on.widthM, effHeight, 1);
+
+      // Fault 17 (B401 4c): cardstock fold tab running from the card's bottom hinge under the watch strap.
+      helpTabQuat.copy(wristTurn).multiply(onWrist);
+      offset.set(on.foot[0] + 0.011, on.foot[1] - 0.0022, on.foot[2]).applyQuaternion(wristTurn);
+      helpTabPos.fromArray(wrist.p).add(offset);
+      helpTabMatrix.compose(helpTabPos, helpTabQuat, watchScale);
 
       if (helpBack) {
         helpBack.visible = true;
         helpBack.quaternion.copy(helpSheet.quaternion);
         offset.set(0, 0, -0.0009).applyQuaternion(helpSheet.quaternion);
         helpBack.position.copy(helpSheet.position).add(offset);
-        helpBack.scale.set(on.widthM, on.heightM * open, 1);
-      } else {
+        helpBack.scale.set(on.widthM, effHeight, 1);
+      }
+      if (helpTab) {
+        helpTab.visible = true;
+        helpTab.position.copy(helpTabPos);
+        helpTab.quaternion.copy(helpTabQuat);
+      }
+      if (!helpBack) {
         helpSheet.updateMatrix();
         roughHelpKey = helpKey;
         roughHelpPixels = card.pixels;
@@ -380,6 +484,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         dialSecond,
         helpVisible: helpSheet.visible,
         helpMatrixWorld: helpSheet.matrix,
+        helpTabMatrixWorld: helpTabMatrix,
         helpKey: roughHelpKey,
         helpPixels: roughHelpPixels,
       });

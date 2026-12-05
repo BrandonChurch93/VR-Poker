@@ -18,6 +18,7 @@ import { captionSize, capPxFor, handNameCard, helpCard, rankingCard } from "../s
 import { capMetresFor, seatView } from "../src/ui/placer";
 import { PRESS_HELP } from "../src/ui/system";
 import { handsTuning } from "../src/hands/tuning";
+import { KINDS } from "../src/scenes/table/kinds";
 import { ui } from "../src/ui/tuning";
 import type { BenchSpec, makeBench } from "../src/ui/words3d.harness";
 
@@ -123,8 +124,8 @@ describe("the words in the room, as drawn", () => {
       // The texture has enough pixels that a capital is not stretched: at least a screen pixel a texture pixel.
       const capOnScreenPx = capDegrees * got.pixelsPerDegree;
       expect(capPxFor("rough")).toBeGreaterThanOrEqual(capOnScreenPx * 0.9);
-      expect(drawn[0].standIn).toBe("table.words.captions");
-      expect(got.standIns).toContain("table.words.captions");
+      expect(drawn[0].standIn).toBeNull();
+      expect(got.standIns).not.toContain("table.words.captions");
       // All three men's caption face pictures are now rendered from their built heads (B401 item 2), not stand-ins.
       expect(got.standIns).not.toContain("table.words.caption-face-pictures");
     });
@@ -191,7 +192,7 @@ describe("the words in the room, as drawn", () => {
     expect(open.ui.handName).toBe("Two pair");
     expect(help.visible).toBe(true);
     expect(help.ahead).toBe(true);
-    expect(help.standIn).toBe("table.words.watch-help");
+    expect(help.standIn).toBeNull();
     expect(inside(open, "ui.help")).toBe(true);
     console.log(`help card: ${help.degreesTall.toFixed(1)} degrees tall at its reading distance (the seat's view is ${seatView([0, 0, 0], [0, 0, 0, 1]).fovYDegrees.toFixed(1)} degrees tall), smallest capital ${smallestCapital(help.corners, card.heightCaps).toFixed(3)} degrees`);
     expect(hand.visible).toBe(true);
@@ -237,7 +238,8 @@ describe("the words in the room, as drawn", () => {
     expect(seen.rect.y0).toBeGreaterThanOrEqual(0);
     expect(seen.rect.x1).toBeLessThanOrEqual(got.size.width);
     expect(seen.rect.y1).toBeLessThanOrEqual(got.size.height);
-    const card = rankingCard(capPxFor("rough"));
+    const [rw, , rh] = KINDS.ranking_card.size;
+    const card = rankingCard(capPxFor("rough"), false, rw / rh);
     expect(smallestCapital(seen.corners, card.heightCaps)).toBeGreaterThanOrEqual(config.captions.textHeightDegrees - 1e-4);
     // How bright each band of the card's own picture is, from its top down, against what the frame shows.
     const { data, width, height } = card.pixels;
@@ -265,7 +267,7 @@ describe("the words in the room, as drawn", () => {
     const upsideDown = likeness(seen.bands, [...own].reverse());
     expect(upright).toBeGreaterThan(0.9);
     expect(upright).toBeGreaterThan(upsideDown + 0.3);
-    expect(got.standIns).toContain("table.words.ranking-card");
+    expect(got.standIns).not.toContain("table.words.ranking-card");
   });
 
   it("the same world gives the same picture, byte for byte", async () => {

@@ -220,7 +220,7 @@ describe("the ui system", () => {
     }
     // Put end to end, the parts are the line as the script has it.
     expect(shown.join(" ").replace(/\n/g, " ")).toBe(longLine.spoken);
-    expect(standInsSeen()).toContain("table.words.captions");
+    expect(standInsSeen()).not.toContain("table.words.captions");
   });
 
   it("hangs a caption again when the player turns his head so far that it would leave his view", () => {

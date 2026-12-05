@@ -160,6 +160,58 @@ const buildCardFan = (): THREE.Group => {
   return g;
 };
 
+/** The glass's wall and its whiskey: colour, how see-through, and the shape each has on every tier. */
+const GLASS_WALL = { colour: 0xdde5e8, opacity: 0.42, roughness: 0.12, y: 0.043 } as const;
+const GLASS_WHISKEY = { colour: 0xa65214, roughness: 0.18, metalness: 0.05, y: 0.031 } as const;
+const wallShape = (): THREE.CylinderGeometry => new THREE.CylinderGeometry(0.036, 0.032, 0.086, 20, 1, false);
+const whiskeyShape = (): THREE.CylinderGeometry => new THREE.CylinderGeometry(0.031, 0.028, 0.036, 18);
+
+/**
+ * The rough tier's glass: ONE mesh, ONE material, no shadow (the lead's rulings B373 and B412, Dec 4, 2026: a
+ * man's glass has 1 draw in the main pass and none in the lamp's shadow pass). It was two meshes, the wall and
+ * the whiskey, each drawn again in the shadow pass (MEASURED on e5575f45, rough, room.v1: 2 and 2). The same two
+ * shapes in the same places are merged, the whiskey's triangles first and the wall's after them, and each corner
+ * carries its part's colour and its share of the material's opacity (the fourth number of `color`). The
+ * material keeps the wall's opacity 0.42, so the wall's corners carry 1 and the whiskey's carry 1 / 0.42, which
+ * makes the whiskey solid (0.42 x 2.38 = 1.00). No depth is written, as the rough wall never did (B356), so the
+ * wall's front is laid over the whiskey in the order the triangles come. One roughness for both (the wall's
+ * 0.12; the whiskey's was 0.18). The mesh keeps the wall's name, `vince.prop.glassWall`, which
+ * tests/join.glass.test.ts looks for. `userData.castShadow = false` is the mark built/load.ts reads too.
+ * 152 triangles, as before.
+ */
+const buildRoughGlass = (): THREE.Mesh => {
+  const paint = (shape: THREE.BufferGeometry, hex: number, alpha: number, y: number): THREE.BufferGeometry => {
+    const c = new THREE.Color(hex);
+    const n = shape.getAttribute("position").count;
+    const rgba = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) rgba.set([c.r, c.g, c.b, alpha], i * 4);
+    shape.setAttribute("color", new THREE.BufferAttribute(rgba, 4));
+    shape.clearGroups();
+    shape.translate(0, y, 0);
+    return shape;
+  };
+  const solid = Math.floor(1e5 / GLASS_WALL.opacity) / 1e5; // just under 1 / 0.42: never above 1 when multiplied back
+  const parts = [paint(whiskeyShape(), GLASS_WHISKEY.colour, solid, GLASS_WHISKEY.y), paint(wallShape(), GLASS_WALL.colour, 1, GLASS_WALL.y)];
+  const material = new THREE.MeshPhysicalMaterial({
+    name: "vince.prop.glassWall",
+    color: 0xffffff,
+    vertexColors: true,
+    roughness: GLASS_WALL.roughness,
+    metalness: 0.0,
+    transmission: 0,
+    ior: 1.5,
+    transparent: true,
+    opacity: GLASS_WALL.opacity,
+    depthWrite: false,
+  });
+  const mesh = new THREE.Mesh(mergeGeometries(parts, false), material);
+  for (const part of parts) part.dispose();
+  mesh.name = "vince.prop.glassWall";
+  mesh.castShadow = false;
+  mesh.userData.castShadow = false;
+  return mesh;
+};
+
 /**
  * Build a heavy-base whiskey rocks glass with amber whiskey inside (radius 3.5 cm, height 8.6 cm).
  *
@@ -173,8 +225,12 @@ const buildWhiskeyGlass = (tier?: Tier): THREE.Group => {
   const rough = tier === "rough";
   const g = new THREE.Group();
   g.name = "vince.prop.whiskeyGlass";
+  if (rough) {
+    g.add(buildRoughGlass());
+    return g;
+  }
 
-  const glassGeo = new THREE.CylinderGeometry(0.036, 0.032, 0.086, 20, 1, false);
+  const glassGeo = wallShape();
   const glassMat = new THREE.MeshPhysicalMaterial({
     name: "vince.prop.glassWall",
     color: 0xdde5e8,
@@ -192,7 +248,7 @@ const buildWhiskeyGlass = (tier?: Tier): THREE.Group => {
   glassMesh.castShadow = true;
   g.add(glassMesh);
 
-  const liquidGeo = new THREE.CylinderGeometry(0.031, 0.028, 0.036, 18);
+  const liquidGeo = whiskeyShape();
   const liquidMat = new THREE.MeshStandardMaterial({
     name: "vince.prop.whiskeyLiquid",
     color: 0xa65214,

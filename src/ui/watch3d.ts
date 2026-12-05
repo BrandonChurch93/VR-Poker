@@ -85,7 +85,6 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
   group.name = "ui.watch";
   group.visible = false;
   stage.root.add(group);
-  stage.standIn("table.words.watch", group);
 
   // Align watch local space to the reading orientation on the left wrist:
   // +x = right (along forearm toward fingers, wrist -z), +y = up (across wrist, wrist -x), +z = out of wrist (+y).
@@ -99,18 +98,22 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
   );
 
   // Room-lit brushed-steel, aged-brass, and stitched brown leather materials (zero emissive: lit only by the room).
+  // Low envMapIntensity + brushed satin roughness prevent the pink neon bead curtain from reading as a 1 px red rim
+  // or the most saturated patch on the case (B401 (5), Faults 23 & 24).
   const leatherTex = makeStitchedLeatherTexture();
   const steelMat = new THREE.MeshStandardMaterial({
     color: 0xb6aea2,
     emissive: 0x000000,
-    roughness: 0.3,
-    metalness: 0.82,
+    roughness: 0.46,
+    metalness: 0.72,
+    envMapIntensity: 0.24,
   });
   const bezelMat = new THREE.MeshStandardMaterial({
     color: 0xc9af78,
     emissive: 0x000000,
-    roughness: 0.28,
-    metalness: 0.84,
+    roughness: 0.42,
+    metalness: 0.74,
+    envMapIntensity: 0.26,
   });
   const strapMat = new THREE.MeshStandardMaterial({
     map: leatherTex,
@@ -118,20 +121,23 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     emissive: 0x000000,
     roughness: 0.82,
     metalness: 0.04,
+    envMapIntensity: 0.3,
   });
   const keeperMat = new THREE.MeshStandardMaterial({
     color: 0x5c3e27,
     emissive: 0x000000,
     roughness: 0.86,
     metalness: 0.04,
+    envMapIntensity: 0.3,
   });
   const crystalRimMat = new THREE.MeshStandardMaterial({
     color: 0xd8d2c6,
     emissive: 0x000000,
-    roughness: 0.16,
-    metalness: 0.35,
+    roughness: 0.36,
+    metalness: 0.14,
+    envMapIntensity: 0.16,
     transparent: true,
-    opacity: 0.5,
+    opacity: 0.34,
   });
 
   // 1. Curved stitched leather strap wrapping around the wrist (+y / -y), with leather keeper loop.
@@ -160,13 +166,27 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
   group.add(keeper);
   strapParts.push(keeper);
 
-  // 2. Four sculpted shaded brushed-metal strap lugs joining the round case to the strap.
-  const lugGeo = new THREE.BoxGeometry(0.0046, 0.011, 0.0062);
+  // 2. Four beveled, tapered brushed-metal strap lugs joining the round case to the strap (B401 (5), Fault 24).
+  const lugShape = new THREE.Shape();
+  lugShape.moveTo(-0.0021, -0.0048);
+  lugShape.lineTo(0.0021, -0.0048);
+  lugShape.lineTo(0.0015, 0.0048);
+  lugShape.lineTo(-0.0015, 0.0048);
+  lugShape.closePath();
+  const lugGeo = new THREE.ExtrudeGeometry(lugShape, {
+    depth: 0.0046,
+    bevelEnabled: true,
+    bevelThickness: 0.0007,
+    bevelSize: 0.0005,
+    bevelSegments: 2,
+  });
+  lugGeo.center();
   for (const sx of [-1, 1]) {
     for (const sy of [-1, 1]) {
       const lug = new THREE.Mesh(lugGeo, steelMat);
       lug.position.set(sx * 0.0128, sy * 0.0192, -0.0014);
       lug.rotation.x = sy * 0.2;
+      if (sy < 0) lug.rotation.z = Math.PI;
       lug.castShadow = true;
       lug.receiveShadow = true;
       group.add(lug);
@@ -214,6 +234,7 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     emissiveIntensity: 0,
     roughness: 0.45,
     metalness: 0.04,
+    envMapIntensity: 0.22,
     transparent: true,
     alphaTest: 0.08,
   });

@@ -688,3 +688,301 @@ Named by builders after this tree was made, not taken: the words' `3b49f911` and
 - MEASURED (luma of the 8-bit picture): left mean 9.46, top 143, 167,971 pixels over luma 2 (18.2% of the frame), 108,345 over luma 30, in the box x 161 to 1105, y 0 to 555, their mean 51.8; 1,028 triangles in 6 draws. Right: mean 1.93, top 77, 101,989 pixels over luma 2 (11.1%), 16,664 over luma 30, box x 283 to 974, y 0 to 467, their mean 17.2; 964 triangles in 6 draws.
 - What differs between the two trees for the smoke: `config/look.json` 24 lines in, 14 out (`fromY` 1.38 to 1.35, `acrossM` 1.3 to 1.35, sheet `density` 0.03 to 0.058, `wisp` 0.6 to 0.52, a thread's start, a new key `driftM`, `highM` 0.55 to 0.62, the width pair 0.006/0.05 to 0.008/0.085, `swayM` 0.035 to 0.055, `wavesPerM` 5.5 to 9.0, thread `density` 0.5 to 0.36, `segments` 40 to 48) and `src/world/smoke.ts` (139 lines). The new code reads `driftM`, so the old numbers cannot be put under the new code as they are. Neither picture is called nearer the approved one by me.
 - `tests/table.dealjoin.test.ts` alone on `f75ff834`, nothing heavy beside it but the probes: the B161 test 647.8 s, "Test timed out in 300000ms"; 1 failed, 4 passed; 675.7 s in all.
+
+
+## Dec 4, 10:06 to 10:45 PM MT: B448 (2) and (6), the words' placer joined, the fifth round's whole test begun
+
+Every number here is MEASURED by me unless marked STATED.
+
+### The join's tip
+
+- `ff092edc9bdcc4d357acd6160d60d6d82f6761b4`: merge of the words' `fc9ce64b` (the placer's mend, B447; with `3b49f911` and `6c47a435` before it) onto `da1307a7`, on the lead's ruling B455. The builder named it with tsc 0 on its own merge and its run of the three whole-night files (STATED by `page_perf_join50`, 10:28 PM MT), as B446 (3) asks.
+- `tsc --noEmit`: exit 0 on `fc9ce64b` alone, exit 0 on the merge.
+- Conflicts, two files. `src/ui/placer.ts`: the words' side, with the join's `cardOff` kept in `clearOfProjected` and the join's step `[headRoomDegrees / 2, heldBounds]` kept in the list (the builder's own note). `src/scenes/table/draw.ts`: the table's face built once in `buildTable` is kept, and the words' rough tier of 2 by 2 segments is written into its one `PlaneGeometry` line.
+- Files of `fc9ce64b` outside the words' folders (B459 4): `src/scenes/table/draw.ts` (the table's). One line sent to `table_builder_twenty`, 10:38 PM MT.
+- `a028a3d9a927a51557ad9930be201f5aec7d756d`: the same code, with four rows of the parts register written (below).
+
+### The probe on `ff092edc` (20,000 ticks, `night.first`, seed 2, capture, autoplay; us a tick)
+
+| | `950a12a1` | `f75ff834` | `ff092edc` |
+|---|---|---|---|
+| whole tick | 339.2 | 2,636.4 | 342.2 |
+| `ui` | 110.5 | 2,380.2 | 92.8 |
+| `ui`, one line speaking (11,696 ticks) | 187.9 | 4,068.3 | 158.0 |
+
+A render job (the film per-unit count) was running on the machine during the probe on `ff092edc`.
+
+### The three whole-night files on `ff092edc`, run together, no limit touched
+
+| file | passed | file's time | the long tests |
+|---|---|---|---|
+| `tests/table.dealjoin.test.ts` | 5 of 5 | 93.6 s | B161 test 83.3 s (limit 300 s) |
+| `tests/shop.economy-stress.test.ts` | 4 of 4 | 105.8 s | 37.7 s (limit 60 s), 67.6 s (limit 90 s) |
+| `tests/hands.playthrough.test.ts` | 4 of 5 | 53.0 s | line 513, `houseCardMovedPoker`: expected true to be false |
+
+### `houseCardMovedPoker` (B455 2)
+
+- Not the fourth round's one failure: that was `tests/hands.gestures.test.ts` (the watch test); `tests/hands.playthrough.test.ts` passed 5 of 5 on `cf6bd1b1` in that whole test (100.2 s).
+- The one test alone: passes on `cf6bd1b1` (15.3 s); fails on `38e5d628` (16.4 s), the merge of the shop's `7511cb53`. So it fails since the shop's merge.
+- Read in the code: the shop raises `buy.card` through the game as the player's thing, which puts an entry with `do: "thing"` on `world.hands.moves` when the house card is taken up; the test's line 301 counts any new entry there.
+- My targeted run on `f75ff834` showed 1 of 5 failed in this file and my 9:58 PM MT report did not name it: my miss. The lead (B459 2): ruled already in B450 (3); the mend is the hands' own, on their commit.
+
+### The whole test of the fifth round
+
+Started 10:33 PM MT on `ff092edc`, alone on the machine (the film per-unit count was stopped for it and is owed again on this tip). Log `/tmp/npmtest5.log`. Its numbers go in the next entry.
+
+### B448 (2): four code rows written `built`
+
+The road (B448 1): rows edited by hand (state, files, one history entry with `by`), then `node parts/make-parts.mjs` with no flag; `node parts/make-parts.mjs --check` exit 0. No `--rehash`. No stand-in hash touched. Commit `a028a3d9`.
+
+Rows: `code.how-sal-plays`, `code.how-vince-plays`, `code.how-donnie-plays` (file `src/game/men.ts`; numbers in config `game.men`) and `code.talk-engine` (22 files of `src/talk/`). `by`: "whole_game_joiner on the lead's ruling B448".
+
+`npm run parts -- --unit code` on the join (`a028a3d9`), its output:
+
+```
+PASS  the register: parts/PARTS.json, 1836 rows, every row in the shape of src/core/CONTRACT.md, section F
+FAIL  code: 4 of 6 parts pass; 2 in state stand-in
+      code.rules-of-the-game: its state is stand-in
+      code.engine-and-frame-interface: its state is stand-in
+PASS  flags in src: 213 stand-in calls, every id in the register
+NOT MEASURED  code, no flagged pixel in the standins view: give the unit's stills drawn with --diagnostic standins as --standins
+Parts, code: FAIL, 4 of 6 parts pass. Record: out/work/parts/parts.code.json
+```
+
+Counts now: 1,836 rows; 1,832 stand-in, 4 built.
+
+#### The tests that hold them, and each broken on purpose
+
+Tests run on `f75ff834` (`src/game/`, `src/talk/` and these test files are the same on `ff092edc`): `tests/game.rules.test.ts` 75 of 75; `tests/game.hands.test.ts` 25 of 25; `tests/game.night.test.ts` 23 of 23; `tests/game.sim.test.ts` 5 of 5; `tests/talk-moments.test.ts` 21; `tests/talk-parts.test.ts` 27; `tests/talk-rules.test.ts` 23; `tests/talk-table.test.ts` 10; `tests/talk.ahead.test.ts` 14; `tests/talk.wordtimes.test.ts` 5 (100 of 100).
+
+`tests/talk-system.test.ts` on `f75ff834`: 2 of 22 failed on their time (182 s and 224 s), file 606 s, with four other jobs on the machine; that was the words' `ui` step, not the talk. It passed 22 of 22 (63.9 s) and `tests/talk.siren.test.ts` 13 of 13 (306.9 s) in the fourth round's whole test on `cf6bd1b1`. Both run again in the fifth round's whole test.
+
+Each trial: one line changed in a scratch tree at `f75ff834`, the tests run, the line put back. Nothing committed.
+
+| trial | file | the change | tests run | failed |
+|---|---|---|---|---|
+| Sal's draw | `src/game/men.ts` | bluffing, he takes three in place of one | `game.rules` | 2 of 75 |
+| Vince's draw | `src/game/men.ts` | Vince draws as Donnie | `game.rules` | 1 |
+| Donnie's draw 1 | `src/game/men.ts` | no chase of any straight | `game.rules` | 1 |
+| Donnie's draw 2 | `src/game/men.ts` | no chase of three of a suit | `game.rules` | 1 |
+| the bluff | `src/game/men.ts` | the chance halved (all three men) | `game.rules` | 5 |
+| the loose call | `src/game/men.ts` | turned round | `game.rules` | 11 |
+| what Vince sees | `src/game/men.ts` | left unread | `game.rules` | 2 |
+| a condition | `src/talk/conditions.ts` | `phase=late` turned round | the six talk files | 4 of 100 |
+| the lockout | `src/talk/engine.ts` | taken out of the choice of a line | the six | 7 |
+| a talking man moves | `src/talk/engine.ts` | `mayMove` lets him | the six | 3 |
+| the silent length | `src/talk/captions.ts` | halved | the six | 5 |
+| a trigger | `src/talk/triggers.ts` | first night's condition turned round | the six | 4 |
+| the memory | `src/talk/facts.ts` | version 2 asked for | the six | 2 |
+| the sip window | `src/talk/tuning.ts` | 60 s made 6 s | the six | 1 |
+| stale, the number | `src/talk/tuning.ts` | `staleSeconds` 4 made 400 | the six | 0 |
+| stale, the drop | `src/talk/engine.ts` | a waiting moment of level 3 or 4 never dropped | the six | 0 |
+| under the line | `src/talk/tuning.ts` | `underLineAt` 0.5 made 0.95 | the six | 0 |
+| `isLineId` | `src/talk/ids.ts` | true for any string | the six | 0 |
+
+The six: `talk-moments`, `talk-rules`, `talk-parts`, `talk.ahead`, `talk.wordtimes`, `talk-table`. Not run in the trials: `talk-system` and `talk.siren` (minutes each; held back for the whole test). `tests/talk-system.test.ts:45` tests `isLineId` by name. No test file of the tree names the stale drop (a search for "stale" in `tests/talk*` finds nothing). So two behaviours of the talk engine have no test that fails when they are broken, by these trials: the stale drop (kit/11, section 4, rule 1) and where in the line a sound under it starts. UNKNOWN until those two trials are run against `talk-system` and `talk.siren`.
+
+### B455 (3): the rows' breaking after `138147c0`
+
+Counted over the 598 spoken lines of `script/lines.json`, by the code on `ff092edc` and by `src/talk/captions.ts` as it was before `138147c0`, both with no word times (config `captions.maxLines` 2, `charactersPerLine` 38):
+
+| | before `138147c0` | on `ff092edc` |
+|---|---|---|
+| rows in all | 794 | 977 |
+| lines shown in 1 part | 584 | 525 |
+| lines shown in 2 parts | 14 | 73 |
+| lines in 3 or more parts | 0 | 0 |
+| parts with more rows than `maxLines` | 0 | 0 |
+| rows wider than 14.5 capital heights | 220 | 0 |
+| the widest row | 21.10 (`C6.03`) | 14.48 (`G3.14`, 27 characters) |
+
+- 59 lines are shown in more parts than before, none in fewer; 185 lines break at other places than before, 413 at the same.
+- The longest line: `E2.04` (Sal), 92 characters: 2 parts of 2 rows each.
+- No line breaks into more rows than a plate holds: a longer line is shown in more plates, each for its share of the line's time.
+- What the talk's own tests hold, by trials in the scratch tree: a part with more rows than `maxLines` fails `tests/talk-parts.test.ts` (1 test); the parts' times out of step fail the same test (1 test); the row's width in characters is held there too. The rendered width (14.5) is held by NO talk test (the trial with the width taken out of `rowFits`: the six talk files 100 of 100 passed); it is held by the words' `tests/ui.lettering.test.ts` (1 failed in that trial).
+- So `src/talk/captions.ts` now reads `src/ui/lettering/lettering.ts` (`measureText`): the talk engine's row has a file that depends on a file of the words' unit, and its one new rule is held by a test of the words' unit.
+
+### B448 (6): how often each line is spoken
+
+Files: `kit/notes/voice-plays-by-line.md`, `kit/notes/voice-plays-by-line.json` (one row for each of the 657 rows of `script/lines.json`), made by `kit/notes/voice-plays-by-line.mjs` on the clean tree `147f60d2` in 477.9 s. No paid call. No code of the game changed.
+
+- Three runs of 400 nights each. `first`: the game's night on paper (`runNight`, real poker, the seeded made-up player) with the talk joined as its hook, seeds 1 to 400. `later`: the night after, seeds 10001 to 10400, night number 2, the talk's memory as the first night left it. `doing`: the talk's own scripted table (`playPaperNight`, no real poker), seeds 1 to 400, 20 hands, the player doing things in the room and at the buy menu 4 times a minute by the generator's choice.
+- The game's night on paper does speak the talk's lines once the hook is given. Its made-up player only plays cards: no buy, no thing in the room, no look, no siren. `doing` is the only run with those; how often they come there is the generator's choice, not a visitor's.
+- Lines and wordless sounds spoken a night: first 485.6 (16.0 hands, 23.9 minutes); later 481.2; doing 719.2 (20 hands, 34.8 minutes).
+- Share of a night's spoken lines with a voice today: first 19.9% (Sal 24.2%, Vince 18.3%, Donnie 9.6%); later 21.4% (25.8%, 19.6%, 10.5%); doing 18.9% (22.5%, 18.9%, 9.2%).
+- Rows with a voice today: 72 of 645 (Sal 30 of 289, Vince 19 of 170, Donnie 23 of 186); and 4 cue rows have a file (`D1.r01`, `D1.r03`, `D2.r01`, `D2.r04`).
+- The 60 rows without a voice that play most in `first`: 964 characters spoken, 2,349 with their tone tags; with them voiced the share in that run would be 75.6% (counted on the same plays). In `later`: 938 and 2,314; 79.7%. In `doing`: 861 and 2,205; 66.0%.
+- All 573 rows without a voice: 15,528 characters spoken, 27,986 with tone tags.
+- 59 rows played in no run: the 46 wordless sounds of block F1 (the script reaches them through its 12 cue rows, which are counted on their own rows; cues a night: first 2.4, later 2.7, doing 5.7) and 13 lines: `C1.03`, `D1.164`, `D1.165`, `D1.166`, `G5.15`, `H2.01` to `H2.08`. No run here has a siren, and none plays a trailer; whether that is why for each of the 13 is not looked into (UNKNOWN).
+
+## Dec 4, 10:45 PM MT: while the whole test runs (nothing heavy beside it)
+
+- B448 (4b), the readers of `src/core/standins/layout.ts` (MEASURED by a search of `src/`, `tests/`, `tools/`, `pipeline/` on `a028a3d9` for its three names `feltSpot`, `mouthOf`, `tableCentre` and for its path): NONE. No file imports it. `parts/PARTS.json` does not name it. Its last commit is `e0f27f8c`. So by the ruling it goes; the removal is one commit on the join with tsc, made when the whole test has ended.
+- Written, not yet run: `kit/notes/pace-against-drawn.probe.ts` (B448 3: the game's waits against what the men's bodies draw, played in the engine tick by tick) and `pipeline/look/bench/whole_game_join1/smoke3.mjs` (B449 3: the smoke three ways and the row with V1's copy).
+- The words' builder sent its list of the five `table.words.*` rows (10:40 PM MT). No row written: its commits `ca17f922` and `56589689` are not on the join.
+
+## Fifth round, while the whole test runs (10:51 PM MT, Dec 4)
+
+- The whole `npm test` on `ff092edc9bdcc4d357acd6160d60d6d82f6761b4` started 10:33 PM MT. MEASURED at 10:51 PM MT: 190 files reported, 4 with a failed test: `tests/hands.playthrough.test.ts` (1 of 5), `tests/tools.media.test.ts` (1 of 32), `tests/copy.seated.test.ts` (1 of 3), `tests/engine.captions.test.ts` (1 of 1). The causes are UNKNOWN until the log's end is read.
+- STATED by the table's builder (10:49 PM MT): the ranking card's new box and place sit on its local merge of `ff092edc`, not pushed; `tests/ui.ranking.held.test.ts` third test fails on `ff092edc` alone. Not taken: no commit is named yet.
+- MEASURED by search on `a028a3d9`: nothing in `src/`, `tests/`, `tools/` or `pipeline/` reads `src/core/standins/layout.ts`. It goes in the join's next code commit (B448 4b).
+- MEASURED by reading: `focusM` and `radiusM` live in `config/look.json` lines 171-172, are read at `src/core/sampler.ts:175-176`, and are handed over as `lens: look.lens` at `src/capture/api.ts:237` and `:311`. Nothing moves them (B462 4, first line).
+
+## Mails while the whole test runs (11:07 PM MT, Dec 4)
+
+- MEASURED at 11:06 PM MT: the whole test still runs (the browser project); 5 files with a failed test so far: `hands.playthrough`, `tools.media`, `copy.seated`, `engine.captions`, `ui.ranking.held`.
+- B471 (the lead, 11:01 PM MT): two glasses at each man's place. Mine to settle after the whole test: count the glasses at each place at rest and in the sip on both tiers, a still of Donnie's sip, say which unit's glass stays, a test in the join broken once, and what `join.glass` tests today.
+- STATED by the hands' builder (11:02 PM MT): 27 rows listed, 11 built and 16 not; flags commit `30b4b048`, with `edcecb80` on top; three conflicts on a merge, the hands' side each time; the browser project is not measured on the join. Not taken: no whole test on its merge with the join's tip is reported (B446).
+- STATED by Sal's builder (11:05 PM MT): flags commit `a6c1f9df` on `agent/sal-serve-scratch`, 398 rows named built. Not taken: named without the three whole-night files and their times on a merge with the join's tip (B446); the branch carries the serve, which the lead has not taken; 3 of its own tests in `tests/scene.sal.played.test.ts` are STATED failing.
+
+## Dec 4, 11:20 PM to Dec 5, 12:35 AM MT: the words, the rough bodies, the glasses, the depth head held
+
+Every number below is MEASURED by the joiner on the commit named, unless it says STATED.
+
+### The join's commits in this stretch (all on `agent/whole-game`, pushed)
+
+| Commit | What |
+|---|---|
+| `bb45dcf5` | tools `men.mjs` and `glasses.mjs` in the bench folder, the pace probe's json |
+| `85a1308a` | Merge the words `df78f21c`: no conflicts; `tsc` 0 alone and merged |
+| `d842a90d` | Merge the rough bodies `db189781`: no conflicts; `tsc` 0; 9 files (`scene.donnie.*`, `scene.vince.*`, `join.*`) 32 passed, 5 skipped, 184 s |
+| `157a4083` | proofs: four film stills of the men, drawn from `bb45dcf5` (Sal's head then: the file of `efec0f75`; Vince and Donnie plain balls). Not sent to Brandon (B502 4); drawn again when B480's heads and the depth head are on |
+| `d9b37b72` | `glasses.mjs` revised (a live night needs `setAutoplay(true)`; it goes on to a sip that is not cut) |
+| `c131c526` | Merge the words `15eaf229`: no conflicts; 18 files (15 `tests/ui.*`, `engine.captions`, `copy.seated`, `talk-parts`) 110 of 110, 67.7 s |
+| `ecf493cf` | the pace probe run again on `d842a90d`: each action that draws no performance carries its reason |
+| `d953734a` | proofs from `d9b37b72`: the glasses' counts on both tiers, Donnie's sip from the seat (rough) |
+| `00f28704` | `faces.budgets.film.headPoints` 30000 to 45000 (B508 3). `tsc` 0; 8 files (`config`, `faces.config`, `scene.sal.pbr-and-budget`, `sim`, `tools.gate`, `tools.words`, `tools.media`, `pipeline-faces`) 113 passed, 2 skipped, 35 s |
+| `0d24b095` | `faces.budgets.rough.shapes` reworded (B512). No test reads the old wording (searched: `tests/`, `src/`, `tools/`, `pipeline/`) |
+
+PLAYED.md was not written again: none of these merges moved a line in `src/sound/system.ts`, `src/scenes/room/room.ts` or `src/shop/`.
+
+Files a merged commit changed outside its own folders (B459 4): the words' `df78f21c`: `src/hands/poses.ts` (the watch pose, its `56589689`; told to the hands' builder), `tools/render-portraits.mjs`, `public/assets/ui/portrait-{vince,donnie}.png`, `public/assets/ui/portraits.json`. The rough bodies' `db189781`: `pipeline/blender/rough_pack.mjs` and 31 proofs under `pipeline/look/bench/rough_bodies/`.
+
+### Not taken, and why
+
+- The hands (`agent/blender-hands`, tip `a7523f39`, with `56a8e7ea` inside): its builder asks that its own merge onto the join's tip be taken, not `56a8e7ea` alone; the lead agreed (B502 2). Waits for that merge commit's name with `tsc` and tests.
+- The table's `4ccd654a` (with `7dae2eca`): named with `tsc` 0 and 477 of 477 `tests/table.*` on its own branch, not on the merge with the join's tip with the three whole-night files (B446). Told to its builder and the lead, 12:27 and 12:34 AM.
+- The shop's `5297bc02`, `10d0e034`, tip `4de8a7eb`: never named with B446's numbers; and by B500 the `draw.ts` hunk of `10d0e034` waits until the table's builder takes it as a commit of its own.
+- Sal's `a6c1f9df`, `2b853c41`, the serve `a960d637`; the table's proofs `e6b8c948`; the rough bodies' proofs `123a9986`; never `5c8bb3ab` alone.
+- The depth head for Sal (`b95be212`, then `38852bc8`, `b97a87d7` on `agent/blender-look`): held, below.
+
+### Of the fifth round's five failures, on the join after these merges (file by file)
+
+`copy.seated`, `engine.captions`, `ui.ranking.held`, `tools.media` pass. `hands.playthrough` test 1 (line 513, `houseCardMovedPoker`) still fails: the hands' own.
+
+### The glasses (B471), ruled in B510
+
+Night `night.first`, seed 2, played live, code `d9b37b72`; the counts are the same on both tiers. Files: `glasses_rough.json`, `glasses_film.json`, `glass_donnie_sip_v1_rough.png`, `glass_donnie_sip_v2_rough.png` in the bench folder.
+
+| Man | At rest (tick 1100) | In his sip | What moves |
+|---|---|---|---|
+| Sal | 1 | 1 (tick 23456) | the table's glass, in his hand |
+| Vince | 2, 72 mm apart | 2 (tick 1266) | neither: his sip draws no performance (home pose held) |
+| Donnie | 2, 2 mm apart | 2 (tick 6042) | his scene's own glass goes to his mouth; the table's stays on the felt |
+
+The table draws the four places' glasses as one instanced mesh (396 triangles each on rough, 704 on film; shadow on film only) and their drink as a second. Vince's own: rough 1 mesh of 152 triangles; film 2 meshes (wall 80 triangles with transmission 0.78, drink 72). Donnie's own: rough 1 mesh of 181 triangles; film 5 meshes of 184 triangles.
+Ruling B510: one glass at each place, the table's; the men's scenes hand the table their hold over the sip and stop drawing their own; the table's builder reads the two holds in `draw.ts`. The join's test that counts the glasses lands with that change, not before.
+
+### The depth head for Sal: tried, held (B506, B508)
+
+Tried on `c131c526` in a scratch tree, not committed: the two files of `b95be212` over `public/assets/men/sal-head.{film,rough}.glb` (sha256 equal to the builder's), `npm run sal:places` run. 38 files (`scene.sal.*`, `faces*`, `look.*`, `men.rest`, `engine.meninfo`, `ui.faceview`, `join.*`): 154 passed, 10 failed, 27 skipped of 191, 206 s. The 7 files that hold the 10, with the join's own head: 27 of 27.
+
+| Cause | Failing | Whose (B508) |
+|---|---|---|
+| 1. The rough file's parts and material names (4 primitives, `clay_cigar_rough.003`, `clay_eye_rough.003`; no ember material) | `scene.sal.engine-integration`, `scene.sal.smoke-stress`, `scene.sal.pbr-and-budget` (2), `scene.sal.vr-and-resilience`, `scene.sal.loading` | the head's builder; mended by its word in `b97a87d7` (not yet run here) |
+| 2. The film head's points, 42,672 against 30,000 | `scene.sal.pbr-and-budget` line 674 | the lead raised the budget to 45,000 (`00f28704`) |
+| 3. The cigar's new place (node about 18 mm forward; the tip in `places.json` 40.8 mm from the old) | `scene.sal.actions-props` (ash tap 37.6 mm off the ashtray's middle on both tiers, limit 25; cards least 79.9 mm from the cigar in `look-at-his-cards.1` steps 9 to 35 and 92.2 mm in `.3` steps 29 to 38, limit 100; head skin clearance 68.3 film and 68.6 rough in `.1`, 81.4 and 82.1 in `.3`, limit 90); `scene.sal.sip-glass` (glass against the skin, limit 15 mm clear: film `sip.1` steps 15 to 29 least -5.3 mm, `sip.2` steps 28 to 50 least 0.1, `sip.3` steps 13 and 14 least -5.3; rough -5.1, 2.8, -5.1) | Sal's scene's builder: the mend reads the tip and the skin from the head file so the same code passes with both heads; no limit moved |
+
+Method for cause 3's full list: the two test files copied with every `expect` made `expect.soft` (so no test stops at its first number), the film-only `look-at-his-cards` test run a second time on rough; the copies were not committed.
+
+The hand and the cigar (a private probe: the nearest point of the right hand's skin to the cigar taken as a rod on its long axis, 153 mm long, 21.3 mm radius at the man's 1.55 scale; negative = inside the rod), at the step the cigar leaves the mouth:
+
+| | Join's head, film / rough | Depth head, film / rough |
+|---|---|---|
+| `idle-at-the-table.2` step 6, palm | -15.7 / -11.9 mm | -20.2 / -18.9 mm |
+| middle finger | 17.3 / 28.2 mm | -13.8 / 1.2 mm |
+| index | 49.9 / 56.4 mm | 18.3 / 27.3 mm |
+| thumb | 67.8 / 71.3 mm | 44.6 / 48.3 mm |
+| hold node to the cigar's axis | 41.5 mm | 19.0 / 19.2 mm |
+| `sip.1` to `.3` step 10, palm | -19.1 / -12.4 mm | -16.1 / -14.4 mm |
+| middle finger | 28.9 / 39.6 mm | 5.3 / 14.3 mm |
+| hold node to the axis | 49.1 mm | 30.6 / 30.7 mm |
+
+In the puff (`idle-at-the-table.1`, `.4`, `.5`, `sal.act.E8.06.1`) the cigar stays in his mouth and the right hand's skin comes no nearer than 360 mm (join's head) and 351 mm (depth head).
+
+Film frame, seat V1, `hand.before-draw` frame 33, one sample, read from the page: with the join's head 1,993,406 triangles in 311 draws; with the depth head 2,081,035 triangles in 311 draws. The head group: 9 draws with either; 42,209 triangles and 29,310 points with the join's head, 71,440 triangles and 44,325 points with the depth head (skin alone 42,672). `config/showcase.json` holds no frame limit for the film tier ("no live budget; drawn frame by frame").
+
+`tests/join.portraits.test.ts` (B498 3) is written and kept beside the head, uncommitted: 4 of 4 with the depth head `b95be212`, broken once (the older head put back: "a portrait's sha256 is that of the film head file under public/assets/men/" fails). On today's join it would fail for Sal, since `15eaf229` brought the depth head's portrait (B508 5).
+
+## The pace against what is drawn (B448 3)
+
+MEASURED by `kit/notes/pace-against-drawn.probe.ts` on `d842a90d` (zero changes): three nights played to their end on paper and drawn by the joined scene's own players, `night.first`, seeds 2, 5 and 9 (13, 18 and 24 hands; 1,699 waits; 2,989 actions). Numbers in `kit/notes/pace-against-drawn.json`. Seconds are medians. "Drawn" is the farthest step of the clip the scene reached, over 15 steps a second: the scene plays a clip only for as long as the engine's action lasts (`actionUntil - actionSince`) and neither stretches nor quickens it, so a clip longer than its action is cut there. "The file's clip" is the clip's own length in the body's file.
+
+| Key of `paceSeconds` | `gaps.ts` | Wait as played (count) | Action drawn over the step: man, action, clip | Drawn | The file's clip | Drawn minus `gaps.ts` |
+|---|---|---|---|---|---|---|
+| `beforeAnteCall` | 2 | 2.02 (57; the night's first up to 31.08) | none; it ends in Sal's `call the ante` | | | |
+| `manAnte` | 0.5 | 0.52 (159) | the man's `ante`, begun as his step fires: `sal.action.push-a-bet.{1,2,3}`, `vince.action.push-a-bet.{1,2,3}`, `donnie.action.push-a-bet.{1,2,3}`. In the first man's wait also Sal's `call the ante`, `sal.action.call-the-ante.1` | ante 0.87; the call 0.40 | push-a-bet: Sal 2.40, Vince 1.73, Donnie 1.53; the call 2.20 | ante +0.37 (it runs on under the next man's ante); the call -0.10 |
+| `beforeShuffle` | 1 | 1.02 (54) | none; it ends in the shuffle | | | |
+| `shuffle` | 4 | 4.02 (54) | Sal, `shuffle`, `sal.action.shuffle.{1,2,3}` | 3.80 | 4.00 | -0.20 |
+| `deal` | 5 | one wait with `beforeBetting`: 6.50 (55) | Sal, `deal`, `sal.action.deal.{1,2,3}` (the puppet asks 4.80; the clip ends first). Under it each man's `look at his cards`: `sal.action.look-at-his-cards.{1,2,3}` and `donnie.action.look-at-his-cards.{1,2,3}`; Vince none (home pose held) | deal 4.20; the look 1.33 | deal 4.20; the look: Sal 3.53, Donnie 1.67 | deal -0.80 |
+| `beforeBetting` | 1.5 | after the draw: 1.52 (53) | Sal, `dealer draws` (50 of 53), `sal.action.deal-the-draw.1` | 1.33 | 4.13 | -0.17 |
+| `manMove` | 1 to 3.5 | 2.45 (401; 1.07 to 8.72) | none while he thinks. His move begins as the step fires and lies under the next step: `call` (`<man>.action.call.{1,2,3}`), `raise`, `push a bet`, `knock` (Donnie `donnie.action.check.{1,2,3}`; Vince and Sal none), `fold` (Sal, Donnie; Vince none), Sal's `take a fold` and `wave it back` none | call 0.87, raise 0.93, push a bet 0.87, knock 0.67, fold 0.80 | call: Sal 2.60, Vince 1.60, Donnie 1.40; raise: Sal 3.20, Donnie 1.53; knock: Donnie 1.00 to 1.33; fold: Sal 2.40, Donnie 1.53 | none over the step |
+| `beforeDraw` | 1.5 | 1.52 (54) | none of its own (the last man's call ends in it) | | | |
+| `manDraw` | 2 to 3.5 | 2.77 (144) | the man's `ask for cards`, begun as his step fires (Donnie `donnie.action.ask-for-cards.{1,2,3}`; Vince none), then Sal's `deal the draw`, `sal.action.deal-the-draw.1` | 0.87, then 1.33 | 1.53; 4.13 | the two together 2.20 against the wait's 2.77: -0.57 |
+| `beforeShowdown` | 1.5 | 1.52 (54) | none of its own; it ends in Sal's `call for the cards`, which draws no performance | | | |
+| `manShows` | 2 | 2.02 (116) | the man's `show his cards` (Donnie `donnie.action.show-his-cards.{1,2,3}`; Vince and Sal none) and Sal's `read a hand` (none) | 1.20 (Donnie) | 1.67 | -0.80 |
+| `readingTheHands` | 1.5 | 1.52 (54) | none (Sal's `read a hand` and `show his cards` hold the home pose) | | | |
+| `potPush` | 2.5 | 2.98 (54) | Sal, `push the pot`, `sal.action.push-the-pot.1`; under it Donnie's `lean back` or `laugh` (Vince none) | 2.27; Donnie 1.47 or 1.60 | 2.47; Donnie 1.93 or 1.67 | -0.23 |
+| `gatherCards` | 2 | 2.02 (54) | Sal's `gather the cards`: none. The winner's `pull in the pot`: Donnie `donnie.action.pull-in-the-pot.{1,2,3}` (the puppet asks 1.80; the clip ends first); Vince none | 1.53 (Donnie) | 1.53 | -0.47 |
+| `manMatchesKeys` | 1.5 | 1.97 (3) | `match the keys`, `<man>.action.push-a-bet.1` | Sal and Donnie 0.87; Vince 0.40 | 2.40, 1.53, 1.47 | -0.63 |
+| `goodNight` | 4 | 12.03 (3; one of 4.02) | Sal's `good night`: none | | | |
+
+The player's own steps, as the made-up player took them: ante 3.82 s, turn 5.28, draw 5.20, show 2.03, the keys 13.40 (2 times).
+
+Actions that draw no performance in these three nights (the man holds his home pose; the reason for each is in the json's `why`): Sal `read a hand` 122, `call for the cards` 54, `gather the cards` 54, `take a fold` 40, `show his cards` 35, `knock` 11, and `nudge`, `wave it back`, `break a roll`, `offer the keys hand`, `good night` (for all but `knock` and `show his cards`, `src/scenes/sal/parts.ts` names no part; for those two the puppet has 3 of the action and the file 1). Vince `sip` 61, `look at his cards` 54, `lean back` 51, `ask for cards` 40, `show his cards` 34, `fold` 20, `knock` 19, `laugh` 12, `pull in the pot` 12 (the puppet has 3 of each, the file 1 or 2). Donnie `take stacks back` 2. Sal's sips in seed 2: 7 of 8 are cut before their middle.
+
+### The made-up player's numbers: where each is read
+
+All of `madeUpPlayer` (`src/game/gaps.ts:49`) is read in `src/game/player.ts`, from the seeded stream "player":
+
+| Number | Read at |
+|---|---|
+| `leavesAfterHands` | `player.ts:81` |
+| `showsCardsChance`, `poursChance`, `showsAfterWinChance` | `player.ts:89-91` |
+| `move`, `slowMoveChance`, `slowMove` (plus `game.commitSeconds`) | `player.ts:93` |
+| `betsPairChance` | `player.ts:122` |
+| `bluffChance` | `player.ts:127`, `140` |
+| `callWeakChance` | `player.ts:145` |
+| `ante`, `slowAnteChance`, `slowAnte` | `player.ts:172` |
+| `stakesKeysChance`, `keys` | `player.ts:176-177` |
+| `show` | `player.ts:179`; also `src/scenes/sal/puppet/actions.ts:228` and `238` (the length of two of Sal's actions is `show[0] * 0.9`) |
+| `fumbleChance`, `afterFumble` | `player.ts:181-182` |
+| `fumbleTooFewShare` | `player.ts:193` |
+| `outOfTurnChance`, `outOfTurnPushShare` | `player.ts:221` |
+
+Who calls the made-up player: `src/game/night.ts:101` (a night on paper), `src/core/standins/moves.ts:40` (the page, when the hands are not the player), `src/hands/player-script.ts:127`.
+
+## Dec 5, 12:35 AM to 12:50 AM MT
+
+- The pace table (B448 3) is the section above, commit `11bd7dc8`.
+- The head's newest commit `8b0b5ac2` (film sha256 `c747646b...`, rough `26735a28...`, both MEASURED equal to its builder's) tried in the scratch tree on `e786454d` with `npm run sal:places`, not committed, tree put back. MEASURED: 37 files: 29 passed, 3 failed, 5 skipped; 187 tests: 156 passed, 4 failed, 27 skipped; 182.6 s. (The run of `b95be212` had 38 files: the 38th was the held `tests/join.portraits.test.ts`.)
+  - The 6 failures from the rough file's parts and materials: all pass. The points: pass with the limit of 45,000.
+  - Left, the three distances (Sal's scene's builder's, B508 4): `tests/scene.sal.actions-props.test.ts` "film idle.2 ashtray X alignment: expected 0.0376 to be less than 0.025"; the same file "`look-at-his-cards.1@9` card-cigar: expected 0.0900 to be greater than 0.1" (0.0799 with `b95be212`); `tests/scene.sal.sip-glass.test.ts` "film `sip.1@15` head skin clearance: expected -0.0053 to be greater than 0.015".
+  - One that `b95be212` did not have: `tests/scene.sal.audio-and-perf.test.ts:508` "film laughing mouth-held cigar aligned with live mouth: expected 0.18033 to be less than or equal to 0.18". With this head `places.json` has mouth `[-0.0096, 1.1555, -0.5761]` and cigarTip `[0.1583, 1.1476, -0.5788]` (the join's head: `[-0.0111, 1.1618, -0.6161]` and `[0.1536, 1.1572, -0.6073]`).
+  - Sent to the lead, to Sal's scene's builder and to the head's builder, 12:45 AM MT.
+- Seconds for one film still from the seat (V1, 2720x1530, 16 samples, one render at a time), MEASURED: the join's head 415.1 s; the depth head `b95be212` 415.2 s.
+- The sixth whole `npm test` started 12:45 AM MT on `11bd7dc894c2e8ad2ab9f5205cdb613f466807c5`, alone on the machine. Log `/tmp/npmtest6.log`. The hands on this tip are the join's own (no hands commit taken since the fifth round; the hands' tip `a7523f39` is not on it). Sal's head on it is the join's (`efec0f75`'s file); `tests/join.portraits.test.ts` is not in the tree (it lands with the head).
+
+### `probe` and `face` (B448 4a), read on `e786454d`; neither is built further here
+
+`probe`. The kit asks (`kit/05-ARCHITECTURE.md:112`; `kit/09-QA-GAUNTLET.md` rows 18 and 19): a mode that "measures frame time on the visitor's own graphics card or headset and ends in text Brandon can copy into the chat"; it is the only way a real headset is ever measured, since nobody in the build has one. What exists today: `src/ui/page/meter.ts` (89 lines: the summary of the frame stamps and the text) and the page's part in `src/ui/page/page.ts` (lines 126-137, 199, 215-263): after "Sit down" it leaves out `ui.probe.settle` = 30 drawn frames, measures `ui.probe.frames` = 240 (`src/ui/tuning.ts:80`), and writes a text box with the commit, the tier, the size, where it ran (page, headset or emulator), the graphics card's name, the browser, the frames, mean, median, 95th and worst frame time, with a "Copy" button reached by keyboard; a software renderer is named as one. `tests/page.test.ts:405` holds this in a browser (emulator, rough tier). What differs from the kit's text: `probe` is still in `stubModeNames` (`src/capture/api.ts:35`), so the address reader writes "mode=probe is a stub" to the console, the engine runs as `live` (`api.ts:109`), `info().stub` says "not built yet", and the seat's corner note shows `copy.seated.stub` ("mode=probe is not built yet ... Showing the game instead") above a probe that has in fact run; it measures the one tier of the address, where the comment in `tuning.ts` says "for each tier"; and in a headset the text box is on the page, not in the world, so it is read after the headset is taken off (UNKNOWN whether the page shows it then on a Quest browser). How large: small. Taking `probe` out of the stub list with its three wordings and one test is about 20 lines; a run over the three tiers in turn is a tier change on the page (the engine has `setTier`; UNKNOWN how long a change takes with every unit loaded) and perhaps 60 lines with its test. No file would be added to what the page loads.
+
+`face`. The kit asks (`kit/14-FACES.md:132`; `kit/05-ARCHITECTURE.md:113`; gauntlet row 19): "`?mode=face` plays any row on any man, stepped or smooth, with the shapes on sliders and the sound", and Brandon gets its address with Review stop 1. What exists today: the viewer itself, `src/faces/viewer.ts` (392 lines, the face player's), with its own bench page `src/faces/viewer.html` and `src/faces/viewer.page.ts`, which is served by the dev server alone and is in no build (`pipeline/faces/player_sheet.mjs` and `player_clip.mjs` open it); and the page's side, `src/ui/faceview.ts` (92 lines) and `src/main.ts:57-64, 290-316`: the page finds `src/faces/viewer.ts` when it is built (`import.meta.glob`), and with the file in the tree `?mode=face&man=Sal&line=D1.79&stepped=1` hides the game, starts no night, mounts the viewer full window, and sets `window.vrPoker = { mode: "face", ready, face, viewer }`. `tests/ui.faceview.test.ts` holds the address reading; no test opens the mode in a browser on the join (MEASURED by search: no other file under `tests/` or `tools/` names `mode=face`). So on the join's tree `face` is not a stub in the page: the file is there and the mode opens the viewer. What it adds to the page's build: a chunk of its own, fetched only in this mode; in the `dist/` of the fourth round's build it is `assets/viewer-*.js`, 27,242 bytes (MEASURED on that old build; measured again, with and without the file, at this round's build). What is UNKNOWN: whether the viewer in the built page draws each man's joined head and plays the row's sound from the hosted files (never opened here in a browser on the built page), and whether "any row" covers the 645 voice rows with the hosted sets. How large: the check is one browser test and one still for each man (an hour's work); what it finds is the face player's builder's to mend.
+
+## Dec 5, 12:50 AM to 1:01 AM MT (the sixth whole test running; nothing heavy beside it)
+
+- The lead's B520 (12:56 AM MT): the pace table is now an order to Sal's scene's builder and the men's builder ((a) clip ((k - 1) mod n) + 1 where the puppet has more of an action than the file; (b) an action lasts as long as its clip, a blend of 0.2 s or more, never a cut to the home pose; (c) the clips that do not exist). Mine: (2) the probe kept as it is and run with the same three seeds on each commit they send, before and after per action (count, asked seconds, clip's seconds, share reached, cuts), plus one new number: the largest turn of any joint between two steps at a change of action, in degrees; (3) when (a) and (b) of both are in the join the probe becomes a test of the join (no game action with a clip in the file holds the home pose; share reached 0.95 or more unless the man's own next action begins first), not before; (4) no change of `gaps.ts` by me; no preview of a whole hand for Review stop 3 until then.
+- For (2), written in the scratch tree and not yet run (it runs when the whole test has ended): the probe joins the three built men from `public/assets/men` (rough tier; Vince and Donnie the body alone) and draws each by his scene's own `drawAt(world, tick)` once every puppet step; where the action, its start or the performance drawn is another than a step before, it notes the largest angle between any bone's own turn then and now, with the bone's name. It also writes the table by man and action (`perAction`).
+- The head's builder (12:48 AM MT): a newer commit `c8c8c95d` on `agent/blender-look` (film sha256 `1c321562...`, 42,672 head points; rough `0e6e3d0d...`, 7,961 points; STATED). Not tried here. The head stays held (B508).
+- The words' builder sent its list of four `table.words.*` rows again (12:49 and 12:56 AM MT), saved in `/tmp/wgj/words_rows.json`: `table.words.captions`, `table.words.watch` and `table.words.watch-help` name files that all exist on the join and are written when the whole test has ended; `table.words.caption-face-pictures` waits for its commit `0761149a` (the flag call at `src/ui/words3d.ts:374` dropped), which is not named with B446's numbers yet; `table.words.ranking-card` waits (B494 5).
+- B483 (3), read on `e786454d` (MEASURED by reading, no run): the page as shipped (`live`) reads the player's moves from the hands by default: `src/capture/api.ts:114` sets `liveByHands = engineMode === "live"` and `:133` starts the night with `byHands: true`, so `makeSystems({ playerByHands: true })` leaves the made-up player out of the list (`src/core/systems.ts:65`). `autopilot` and `capture` take the preset's `byHands`: true for `hand.whole` and one more preset (`src/capture/presets.ts:93, 107`), else the made-up player plays by name. The made-up player's flag call (`src/core/standins/moves.ts:37`) carries the hands' id `hands.move-reading`; its own id and the wrist balls of `src/capture/gamescene.ts:68` go in the commit that joins the hands.

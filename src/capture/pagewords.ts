@@ -36,7 +36,8 @@ export const tableLine = (world: World, stackValue: number, marked: readonly num
   const stage: typeof view.stage = dealing ? "deal" : view.stage;
   const cards = dealing ? "" : you.cards.map((card, i) => `${marked.includes(i) ? "[" : ""}${card.rank > 10 ? words.faceCards[card.rank - 11] : card.rank}${card.suit}${marked.includes(i) ? "]" : ""}`).join(" ");
   const waits = world.game.pending ? `${world.game.pending.actor}: ${world.game.pending.what.replace(/_/g, " ")}` : "";
-  const said = world.ui.captions.map((cap) => `${cap.speaker}: ${cap.text}`).join("  ");
+  // A caption's text carries its row breaks (src/ui/system.ts); the page's line is one row, so they are read as spaces.
+  const said = world.ui.captions.map((cap) => `${cap.speaker}: ${cap.text.replace(/\n/g, " ")}`).join("  ");
   return [words.hand(view.handNumber, stage.replace(/_/g, " ")), words.pot(money(view.potStacks, stackValue)), words.you(money(you.stacks, stackValue)), cards, waits, said].filter(Boolean).join(" | ");
 };
 

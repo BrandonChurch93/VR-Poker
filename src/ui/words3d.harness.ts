@@ -129,7 +129,10 @@ export const makeBench = (canvas: HTMLCanvasElement) => {
     words.group.visible = !spec.hideWords;
     rankingMesh.visible = spec.ranking === true;
     if (rankingMesh.visible) {
-      rankingMesh.position.set(0, 0, -ui.ranking.readingDistanceM).applyMatrix4(camera.matrixWorld);
+      const capM = worn.heightM / worn.card.heightCaps;
+      const distForFloor = (capM / (2 * Math.tan(((config.captions.textHeightDegrees * Math.PI) / 180) / 2))) * 0.76;
+      const readDist = Math.min(ui.ranking.readingDistanceM, distForFloor);
+      rankingMesh.position.set(0, 0, -readDist).applyMatrix4(camera.matrixWorld);
       rankingMesh.quaternion.copy(camera.quaternion);
     }
     renderer.render(scene, camera);

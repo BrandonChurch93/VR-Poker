@@ -1015,13 +1015,13 @@
     },
     "budgets": {
       "film": {
-        "headPoints": 30000
+        "headPoints": 45000
       },
       "rough": {
         "headPoints": 8000,
-        "shapes": "the 15 speech shapes and the shapes the presets use"
+        "shapes": "every shape name its film file carries"
       },
-      "note": "STATED starting numbers, not measured; Phase 0 measures three morphing heads in the workspace browser."
+      "note": "STATED starting numbers, not measured; Phase 0 measures three morphing heads in the workspace browser. film.headPoints raised from 30000 to 45000 by the lead's ruling B508 (Dec 5, 2026): Sal's depth head (b95be212) has 42,672 points and is not thinned; rough.headPoints 8000 does not move. rough.shapes reworded by B512 (Dec 5, 2026) from 'the 15 speech shapes and the shapes the presets use': talk-line files under public/faces/ and src/scenes/sal/built/places.tool.ts name shapes beyond that set."
     },
     "earlyPieces": [
       "bottle",
