@@ -320,12 +320,20 @@ def _expand_perf(perf):
     steps = []
     held = []
     prev_vec = pose_vec('home')
-    for pose_name, move_n, hold_n in perf['beats']:
+    for beat in perf['beats']:
+        pose_name, move_n, hold_n = beat[0], beat[1], beat[2]
+        # A fourth number paces the move by equal steps (the sips and the top up, B1091 (2)): the share of its
+        # first and of its last step against each step between (1: every step the same; 0.5: half a step in and
+        # half a step out). With none the move is the smooth step curve, as before.
+        ends = float(beat[3]) if len(beat) > 3 else None
         tgt = pose_vec(pose_name)
         for k in range(1, move_n + 1):
             t = k / move_n
-            # Smooth ease-out step curve
-            u = t * t * (3 - 2 * t)
+            if ends is None or move_n < 3:
+                # Smooth ease-out step curve
+                u = t * t * (3 - 2 * t)
+            else:
+                u = min(1.0, (ends + min(k - 1, move_n - 2) + (ends if k == move_n else 0.0)) / (2 * ends + move_n - 2))
             steps.append((prev_vec * (1 - u) + tgt * u, pose_name))
         held.append(len(steps) - 1 if steps else 0)
         for _ in range(hold_n):

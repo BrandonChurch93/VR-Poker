@@ -2,18 +2,18 @@
   "about": "Made by `npm run men:holds` from Vince's built body files (public/assets/men/vince-body.{rough,film}.glb; their sha256 is in `body`). Do not edit by hand. The steps of each sip between which the table's one glass (`glass.Vince`, B510) is carried in his right hand (`vince_hold_R`): at rest up to and at `grab`, carried while grab < step < back, at rest again from `back`. The form of src/scenes/sal/built/glass.json, with the hand named.",
   "hand": "R",
   "body": {
-    "rough": "385b2b243cd59fc8c51587bba960765e469503177d10de991c081853fbd0e59e",
-    "film": "f8e7f8022cf0e7c06a2228570046eca854056b50fbeb32405217b33eec53c050"
+    "rough": "fc1b425543883fce73545f44918115dd9375d0b68e7e9d5ba07c81449727bc24",
+    "film": "4bdd31f5b9eba249c093542f6b80837a16607203be4a2568c5f34803c0244fb2"
   },
   "performances": {
     "vince.action.sip.1": {
       "grab": 6,
-      "back": 23,
+      "back": 26,
       "steps": 33
     },
     "vince.action.sip.2": {
       "grab": 6,
-      "back": 26,
+      "back": 29,
       "steps": 42
     }
   }
