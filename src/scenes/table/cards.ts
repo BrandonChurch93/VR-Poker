@@ -10,6 +10,7 @@ import { cardOf, indexOf } from "../../game/cards";
 import { valueAt } from "../../core/random";
 import { MAN_HOLD, ROWS, SEATS, TABLE, eyesOf, placeOf, rowPlace } from "./layout";
 import { cross, hasKind, kindOf, qAxis, qFromAxes, qLying, qMul, qTurn, qUnit, unit, yawOf } from "./kinds";
+import glassSteps from "../sal/built/glass.json";
 import { clampInRoom, groundAt, halfOf, keepOut, layAt, makeThing, pileUnder, thingById, wake } from "./things";
 import { stampMove, unstampMove, type MoveBy } from "./handsteps";
 
@@ -473,6 +474,12 @@ export const SAL_FLAT_TABLE_ACTIONS: ReadonlySet<string> = new Set([
   "serve",
 ]);
 
+/**
+ * Sal's three sips, by variant: the step his left hand takes the glass (`grab`) and the step it is back on the
+ * felt (`back`). A sip cut between the two is carried home in the hand (Sal's scene, the lead's B707).
+ */
+const SAL_SIP_GLASS_BY_VARIANT = [glassSteps.performances["sal.action.sip.1"], glassSteps.performances["sal.action.sip.2"], glassSteps.performances["sal.action.sip.3"]];
+
 /** Puppet steps over which BuiltSal blends across action transitions / mid-clip interrupts (matches `TRANSITION_BLEND_STEPS`). */
 export const SAL_TRANSITION_BLEND_STEPS = 9;
 const DEFAULT_TICKS_PER_STEP = 4;
@@ -509,6 +516,23 @@ export const salLaysCardsDown = (
   if (tick < sal.actionSince) return false;
   if (tick < sal.actionUntil && salActionLaysCardsDown(sal.action, sal.variant)) return true;
   const history = sal.befores && sal.befores.length > 0 ? sal.befores : sal.before ? [sal.before] : [];
+  // A sip cut while the glass is in his hand: he carries it home for as many steps as the shorter way (to the
+  // grab or to the set-down), then blends out; the fan stays flat until his left hand is free again.
+  for (let hi = 0; hi < history.length; hi++) {
+    const prev = history[hi]!;
+    if (prev.action !== "sip") continue;
+    const nextStart = hi === 0 ? sal.actionSince : history[hi - 1]!.since;
+    const win = SAL_SIP_GLASS_BY_VARIANT[Math.abs(Math.floor(prev.variant)) % SAL_SIP_GLASS_BY_VARIANT.length];
+    if (win) {
+      const cutStep = Math.floor((nextStart - ticksPerStep - prev.since) / ticksPerStep);
+      if (cutStep > win.grab && cutStep < win.back) {
+        const dist = Math.min(cutStep - win.grab, win.back - cutStep);
+        const elapsedSinceCut = Math.floor((tick - nextStart) / ticksPerStep);
+        if (elapsedSinceCut >= 0 && elapsedSinceCut < dist + SAL_TRANSITION_BLEND_STEPS) return true;
+      }
+    }
+    break;
+  }
   let curStart = sal.actionSince;
   let curTick = tick;
   for (let hi = 0; hi < history.length; hi++) {

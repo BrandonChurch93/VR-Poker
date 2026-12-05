@@ -1,0 +1,123 @@
+{
+ "commit": "e7d1ee2a787b5f21c645387bf11f1fe68bf3fbbb",
+ "what": "several bought things in the room at once, from the seat",
+ "tier": "rough",
+ "format": {
+  "width": 1280,
+  "height": 720
+ },
+ "seed": 1987,
+ "preset": "shop.camera",
+ "script": [
+  {
+   "tick": 300,
+   "presses": [
+    "shop.buy:lighter"
+   ]
+  },
+  {
+   "tick": 360,
+   "presses": [
+    "shop.buy:glass"
+   ]
+  },
+  {
+   "tick": 420,
+   "presses": [
+    "shop.buy:whiskey_bottle"
+   ]
+  }
+ ],
+ "frame": 4020,
+ "takeSha256": "e8249405d13d8b47085d4ec4ac94c4768b1ada10f95c8fe5f96c59578ecbc32f",
+ "asked": [
+  "camera",
+  "lighter",
+  "glass",
+  "whiskey_bottle"
+ ],
+ "refused": null,
+ "wholeFrame": {
+  "draws": 123,
+  "triangles": 206180
+ },
+ "shop": {
+  "draws": 8,
+  "triangles": 1724,
+  "inShadowPass": 5,
+  "withoutShadow": 3
+ },
+ "boughtThingsAlone": {
+  "draws": 7,
+  "triangles": 1712
+ },
+ "shapesOfTheShop": 6,
+ "shapesOfBoughtThings": 5,
+ "thingsSeen": 4,
+ "things": [
+  {
+   "thing": "bought.1",
+   "item": "camera",
+   "shapes": 1,
+   "casting": 1,
+   "seeThrough": 0,
+   "triangles": 248,
+   "draws": 2,
+   "mainPass": 1,
+   "inShadowPass": 1,
+   "at": [
+    0.21,
+    0.74,
+    0.108
+   ]
+  },
+  {
+   "thing": "bought.2",
+   "item": "lighter",
+   "shapes": 1,
+   "casting": 1,
+   "seeThrough": 0,
+   "triangles": 140,
+   "draws": 2,
+   "mainPass": 1,
+   "inShadowPass": 1,
+   "at": [
+    -0.17,
+    0.74,
+    0.029
+   ]
+  },
+  {
+   "thing": "bought.3",
+   "item": "glass",
+   "shapes": 2,
+   "casting": 2,
+   "seeThrough": 1,
+   "triangles": 664,
+   "draws": 2,
+   "mainPass": 0,
+   "inShadowPass": 2,
+   "at": [
+    0.352,
+    0,
+    0.86
+   ]
+  },
+  {
+   "thing": "bought.4",
+   "item": "whiskey_bottle",
+   "shapes": 1,
+   "casting": 1,
+   "seeThrough": 0,
+   "triangles": 272,
+   "draws": 1,
+   "mainPass": 0,
+   "inShadowPass": 1,
+   "at": [
+    0.352,
+    0,
+    0.86
+   ]
+  }
+ ]
+}

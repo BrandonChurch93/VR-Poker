@@ -65,8 +65,6 @@ type ClipFit = {
 export type HeadFit = {
   /** Apply cached head-driven arm adjustment for `(name, step)` in O(1) time. */
   apply: (name: string, step: number) => void;
-  /** One-time calibration wall-clock time in ms (for B666 (3) reporting). */
-  loadMs: number;
 };
 
 const cardCorners = (p: readonly [number, number, number], q: readonly [number, number, number, number], hx: number, hz: number): [number, number, number][] => {
@@ -93,7 +91,6 @@ export const makeHeadFit = (
   poseBase: (name: string, step: number) => void,
   c: ShowcaseConfig = defaultConfig,
 ): HeadFit => {
-  const t0 = performance.now();
   const savedPos = root.position.clone();
   const savedRot = root.rotation.clone();
   const savedScale = root.scale.clone();
@@ -359,10 +356,8 @@ export const makeHeadFit = (
   root.rotation.copy(savedRot);
   root.scale.copy(savedScale);
   root.updateMatrixWorld(true);
-  const loadMs = performance.now() - t0;
 
   return {
-    loadMs,
     apply: (name: string, step: number): void => {
       const fit = fits.get(name);
       if (!fit) return;

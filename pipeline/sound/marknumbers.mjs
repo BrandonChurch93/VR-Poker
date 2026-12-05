@@ -155,7 +155,10 @@ if (isMain) {
     if (nightNow.fault) { console.error(nightNow.fault); process.exit(3); }
     const a = pinsOf(listBefore, nightBefore);
     const b = pinsOf(listNow, nightNow);
-    const firstIds = read("pipeline/sound/rest/first.json").rows.map((r) => r.id);
+    // A row of first.json, or a row with no word kept from inside a scene of Job 3 (its record says `noWord.inScene`;
+    // the stop-start check read it and did not name it: lib/noword.mjs, `sceneKeep`).
+    const inSceneIds = b.passedWithNoWord.filter((id) => { const file = path.join(root, "audio/voice/cuts", `${id}.json`); return fs.existsSync(file) && JSON.parse(fs.readFileSync(file, "utf8")).noWord?.inScene === true; });
+    const firstIds = [...read("pipeline/sound/rest/first.json").rows.map((r) => r.id), ...inSceneIds];
     const strangers = noWordStrangers(b.passedWithNoWord, firstIds);
     if (strangers.length) { console.error(`The passed rows with no word are not the five the test names and rows of pipeline/sound/rest/first.json (${strangers.join(" ")}): that is not a number to write again. Nothing written.`); process.exit(4); }
     const kindOf = new Map(lines.map((l) => [l.id, l.kind]));

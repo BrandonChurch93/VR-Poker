@@ -1,0 +1,381 @@
+{
+ "id": "D2.111",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D2.m06",
+ "take": "rest.D2.m06.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[pleading, grinning] Come on, it's a great story.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m06.take1.wav",
+  "start": 3.51,
+  "end": 5.965
+ },
+ "seconds": 2.455,
+ "words": {
+  "start": 0.09,
+  "end": 2.581
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.121
+  },
+  {
+   "c": "C",
+   "start": 0.121,
+   "end": 0.221
+  },
+  {
+   "c": "o",
+   "start": 0.221,
+   "end": 0.262
+  },
+  {
+   "c": "m",
+   "start": 0.262,
+   "end": 0.302
+  },
+  {
+   "c": "e",
+   "start": 0.302,
+   "end": 0.322
+  },
+  {
+   "c": " ",
+   "start": 0.322,
+   "end": 0.765
+  },
+  {
+   "c": "o",
+   "start": 0.765,
+   "end": 0.865
+  },
+  {
+   "c": "n",
+   "start": 0.865,
+   "end": 0.885
+  },
+  {
+   "c": ",",
+   "start": 0.885,
+   "end": 0.885
+  },
+  {
+   "c": " ",
+   "start": 0.885,
+   "end": 1.006
+  },
+  {
+   "c": "i",
+   "start": 1.006,
+   "end": 1.026
+  },
+  {
+   "c": "t",
+   "start": 1.026,
+   "end": 1.067
+  },
+  {
+   "c": "'",
+   "start": 1.067,
+   "end": 1.107
+  },
+  {
+   "c": "s",
+   "start": 1.107,
+   "end": 1.127
+  },
+  {
+   "c": " ",
+   "start": 1.127,
+   "end": 1.187
+  },
+  {
+   "c": "a",
+   "start": 1.187,
+   "end": 1.228
+  },
+  {
+   "c": " ",
+   "start": 1.228,
+   "end": 1.328
+  },
+  {
+   "c": "g",
+   "start": 1.328,
+   "end": 1.388
+  },
+  {
+   "c": "r",
+   "start": 1.388,
+   "end": 1.469
+  },
+  {
+   "c": "e",
+   "start": 1.469,
+   "end": 1.509
+  },
+  {
+   "c": "a",
+   "start": 1.509,
+   "end": 1.57
+  },
+  {
+   "c": "t",
+   "start": 1.57,
+   "end": 1.59
+  },
+  {
+   "c": " ",
+   "start": 1.59,
+   "end": 1.69
+  },
+  {
+   "c": "s",
+   "start": 1.69,
+   "end": 1.791
+  },
+  {
+   "c": "t",
+   "start": 1.791,
+   "end": 1.952
+  },
+  {
+   "c": "o",
+   "start": 1.952,
+   "end": 2.032
+  },
+  {
+   "c": "r",
+   "start": 2.032,
+   "end": 2.214
+  },
+  {
+   "c": "y",
+   "start": 2.214,
+   "end": 2.354
+  },
+  {
+   "c": ".",
+   "start": 2.354,
+   "end": 2.354
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Come",
+   "start": 0.121,
+   "end": 0.322
+  },
+  {
+   "w": "on,",
+   "start": 0.765,
+   "end": 0.885
+  },
+  {
+   "w": "it's",
+   "start": 1.006,
+   "end": 1.127
+  },
+  {
+   "w": "a",
+   "start": 1.187,
+   "end": 1.228
+  },
+  {
+   "w": "great",
+   "start": 1.328,
+   "end": 1.59
+  },
+  {
+   "w": "story.",
+   "start": 1.69,
+   "end": 2.354
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "4ffe1eb2076d3a41",
+  "sound": {
+   "from": 0.03,
+   "to": 2.38
+  },
+  "firstWordAfterSound": 0.091,
+  "movedBy": {
+   "start": {
+    "w": "on,",
+    "by": 0.275,
+    "timing": 0.49,
+    "tool": 0.765
+   },
+   "end": {
+    "w": "story.",
+    "by": 0.216,
+    "timing": 2.57,
+    "tool": 2.354
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "story."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.084,
+   "end": 0.09
+  },
+  {
+   "c": "C",
+   "start": 0.09,
+   "end": 0.15
+  },
+  {
+   "c": "o",
+   "start": 0.15,
+   "end": 0.21
+  },
+  {
+   "c": "m",
+   "start": 0.21,
+   "end": 0.27
+  },
+  {
+   "c": "e",
+   "start": 0.27,
+   "end": 0.33
+  },
+  {
+   "c": " ",
+   "start": 0.33,
+   "end": 0.49
+  },
+  {
+   "c": "o",
+   "start": 0.49,
+   "end": 0.69
+  },
+  {
+   "c": "n",
+   "start": 0.69,
+   "end": 0.89
+  },
+  {
+   "c": ",",
+   "start": 0.89,
+   "end": 0.93
+  },
+  {
+   "c": " ",
+   "start": 0.93,
+   "end": 0.97
+  },
+  {
+   "c": "i",
+   "start": 0.97,
+   "end": 1.01
+  },
+  {
+   "c": "t",
+   "start": 1.01,
+   "end": 1.05
+  },
+  {
+   "c": "'",
+   "start": 1.05,
+   "end": 1.09
+  },
+  {
+   "c": "s",
+   "start": 1.09,
+   "end": 1.13
+  },
+  {
+   "c": " ",
+   "start": 1.13,
+   "end": 1.29
+  },
+  {
+   "c": "a",
+   "start": 1.29,
+   "end": 1.397
+  },
+  {
+   "c": " ",
+   "start": 1.397,
+   "end": 1.503
+  },
+  {
+   "c": "g",
+   "start": 1.503,
+   "end": 1.525
+  },
+  {
+   "c": "r",
+   "start": 1.525,
+   "end": 1.546
+  },
+  {
+   "c": "e",
+   "start": 1.546,
+   "end": 1.567
+  },
+  {
+   "c": "a",
+   "start": 1.567,
+   "end": 1.589
+  },
+  {
+   "c": "t",
+   "start": 1.589,
+   "end": 1.61
+  },
+  {
+   "c": " ",
+   "start": 1.61,
+   "end": 1.77
+  },
+  {
+   "c": "s",
+   "start": 1.77,
+   "end": 1.93
+  },
+  {
+   "c": "t",
+   "start": 1.93,
+   "end": 2.09
+  },
+  {
+   "c": "o",
+   "start": 2.09,
+   "end": 2.25
+  },
+  {
+   "c": "r",
+   "start": 2.25,
+   "end": 2.41
+  },
+  {
+   "c": "y",
+   "start": 2.41,
+   "end": 2.57
+  },
+  {
+   "c": ".",
+   "start": 2.57,
+   "end": 2.581
+  }
+ ]
+}

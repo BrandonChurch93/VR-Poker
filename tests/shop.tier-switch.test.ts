@@ -15,6 +15,7 @@ import {
   houseCardUvToWorldPoint,
 } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
+import { ROUGH_THINGS_ONE_SHADOW_SHAPE, SHADOW_SHAPE_NAME } from "../src/shop/roughthing";
 import { buildLights, liveStrengths, SEAT_NAMES } from "../src/world";
 import { drawnCountOf, modelNameOf, SHOP_DRAWN_ITEMS, tableStandIn, withTable, picturesOf, PICTURES_WITH_ALL_BOUGHT, picturesWithAllBought } from "./shop.things-helper";
 
@@ -317,12 +318,30 @@ interface MaterialResponseEntry {
   readonly mapColorSpace: string | null;
 }
 
+/** The shop's one shadow shape: on the film tier there is none; on the rough tier, where there is one, it puts nothing in the frame. */
+const shadowShapeWritesNothing = (root: THREE.Object3D, tier: string, label: string): void => {
+  const shape = root.getObjectByName(SHADOW_SHAPE_NAME) as THREE.Mesh | undefined;
+  if (tier !== "rough" || ROUGH_THINGS_ONE_SHADOW_SHAPE === "off") {
+    expect(shape, `${label}: no one shadow shape`).toBeUndefined();
+    return;
+  }
+  if (!shape) return; // none of the things rests in this draw (held in a hand)
+  const m = shape.material as THREE.Material;
+  expect(Array.isArray(shape.material), `${label}: one material`).toBe(false);
+  expect(m.colorWrite, `${label}: the shadow shape writes no colour`).toBe(false);
+  expect(m.depthWrite, `${label}: the shadow shape writes no depth`).toBe(false);
+  expect(shape.receiveShadow, `${label}: the shadow shape takes no shadow`).toBe(false);
+};
+
 const snapshotMaterials = (root: THREE.Object3D): MaterialResponseEntry[] => {
   const entries: MaterialResponseEntry[] = [];
   let meshIdx = 0;
   root.traverse((obj) => {
     const mesh = obj as THREE.Mesh;
     if (!mesh.isMesh) return;
+    // The shop's one shadow shape (the lead's B803) is no lit material: it writes no colour and no depth in the
+    // frame, which the test holds where it reads these (`shadowShapeWritesNothing`); it is not in this list.
+    if (mesh.name === SHADOW_SHAPE_NAME) return;
     const meshPath = `${mesh.parent?.name ?? "root"}/${mesh.name || `mesh#${meshIdx}`}`;
     meshIdx += 1;
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
@@ -832,6 +851,7 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
 
           const materials = snapshotMaterials(drawer.group);
           expect(materials.length).toBeGreaterThan(20);
+          shadowShapeWritesNothing(stage.scene, tier, `cycle ${cycle} (${tier}) lamp=${lampLevel}`);
 
           // Strict PBR + ?lamp=0 emissive discipline on every mesh material
           for (const entry of materials) {

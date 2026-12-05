@@ -16,7 +16,7 @@ const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => with
 const DRAWN_ITEMS = SHOP_ITEMS.filter((item) => SHOP_DRAWN_ITEMS.includes(item.id));
 import type { HouseCardState } from "../src/shop/menu";
 import { buildShopPropMesh, disposeObject3D, SHOWCASE_PROP_IDS } from "../src/shop/props3d";
-import { ROUGH_THINGS_CAST_SHADOW } from "../src/shop/roughthing";
+import { ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_SHADOW_SHAPE, SHADOW_SHAPE_NAME } from "../src/shop/roughthing";
 
 interface RecordedCanvas {
   canvas: HTMLCanvasElement;
@@ -233,8 +233,9 @@ const auditPropGroup = (
       assertZeroEmissive(mats[mi], `${tierLabel}:${id}:mesh[${meshes.length - 1}]:mat[${mi}]`);
     }
     // On the rough tier whether a bought thing is drawn in the lamp's shadow pass is the shop's one flag (B656,
-    // point 3: src/shop/roughthing.ts); on the film tier every shape casts, as before.
-    expect(mesh.castShadow, `${tierLabel}:${id} castShadow`).toBe(tierLabel === "rough" ? ROUGH_THINGS_CAST_SHADOW : true);
+    // point 3: src/shop/roughthing.ts), and a thing at rest is drawn there by the shop's one shape, not by its own
+    // (the lead's B803; the one shape is held where this is called); on the film tier every shape casts, as before.
+    expect(mesh.castShadow, `${tierLabel}:${id} castShadow`).toBe(tierLabel === "rough" ? ROUGH_THINGS_CAST_SHADOW && ROUGH_THINGS_ONE_SHADOW_SHAPE === "off" : true);
     expect(mesh.receiveShadow, `${tierLabel}:${id} receiveShadow`).toBe(true);
     triangles += assertGeometryIntegrity(mesh.geometry, `${tierLabel}:${id}:mesh[${meshes.length - 1}]`);
   });
@@ -432,6 +433,14 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
       expect(DRAWN_ITEMS).toHaveLength(18);
       expect(drawer.activePropsGroup.children).toHaveLength(drawnCountOf(DRAWN_ITEMS.map((item) => ({ item: item.id }))));
       expect(drawer.activePropsGroup.children).toHaveLength(21);
+      // The lead's B803: on the rough tier all 21, at rest here, cast by one shape of the shop's.
+      const oneShape = stage.scene.getObjectByName(SHADOW_SHAPE_NAME) as THREE.Mesh | undefined;
+      if (tier === "rough" && ROUGH_THINGS_CAST_SHADOW && ROUGH_THINGS_ONE_SHADOW_SHAPE !== "off") {
+        expect(oneShape?.castShadow, `${tier}: the one shape casts`).toBe(true);
+        expect(oneShape?.visible, `${tier}: the one shape is drawn`).toBe(true);
+        expect(oneShape?.userData.things, `${tier}: the one shape holds every thing`).toBe(21);
+        expect(oneShape?.userData.triangles, `${tier}: the one shape has triangles`).toBeGreaterThan(0);
+      } else expect(oneShape, `${tier}: no one shape`).toBeUndefined();
       const propsMap = new Map<string, PropAuditStats>();
       let tierDrawCalls = 0;
       for (const prop of drawer.activePropsGroup.children) {

@@ -1,0 +1,246 @@
+{
+ "id": "B12.07",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.B12.m01",
+ "take": "rest.B12.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, interested] What's he drive?",
+ "scene": {
+  "file": "audio/voice/source/rest.B12.m01.take1.wav",
+  "start": 11.19,
+  "end": 12.44
+ },
+ "seconds": 1.25,
+ "words": {
+  "start": 0.091,
+  "end": 1.382
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "W",
+   "start": 0.101,
+   "end": 0.121
+  },
+  {
+   "c": "h",
+   "start": 0.121,
+   "end": 0.181
+  },
+  {
+   "c": "a",
+   "start": 0.181,
+   "end": 0.202
+  },
+  {
+   "c": "t",
+   "start": 0.202,
+   "end": 0.242
+  },
+  {
+   "c": "'",
+   "start": 0.242,
+   "end": 0.282
+  },
+  {
+   "c": "s",
+   "start": 0.282,
+   "end": 0.302
+  },
+  {
+   "c": " ",
+   "start": 0.302,
+   "end": 0.363
+  },
+  {
+   "c": "h",
+   "start": 0.363,
+   "end": 0.403
+  },
+  {
+   "c": "e",
+   "start": 0.403,
+   "end": 0.423
+  },
+  {
+   "c": " ",
+   "start": 0.423,
+   "end": 0.524
+  },
+  {
+   "c": "d",
+   "start": 0.524,
+   "end": 0.585
+  },
+  {
+   "c": "r",
+   "start": 0.585,
+   "end": 0.827
+  },
+  {
+   "c": "i",
+   "start": 0.827,
+   "end": 0.907
+  },
+  {
+   "c": "v",
+   "start": 0.907,
+   "end": 0.927
+  },
+  {
+   "c": "e",
+   "start": 0.927,
+   "end": 1.048
+  },
+  {
+   "c": "?",
+   "start": 1.048,
+   "end": 1.048
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "What's",
+   "start": 0.101,
+   "end": 0.302
+  },
+  {
+   "w": "he",
+   "start": 0.363,
+   "end": 0.423
+  },
+  {
+   "w": "drive?",
+   "start": 0.524,
+   "end": 1.048
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "4eb7a5da730708ce",
+  "sound": {
+   "from": 0.03,
+   "to": 1.14
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "drive?",
+    "by": 0.407,
+    "timing": 0.931,
+    "tool": 0.524
+   },
+   "end": {
+    "w": "drive?",
+    "by": 0.323,
+    "timing": 1.371,
+    "tool": 1.048
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "drive?"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.091
+  },
+  {
+   "c": "W",
+   "start": 0.091,
+   "end": 0.131
+  },
+  {
+   "c": "h",
+   "start": 0.131,
+   "end": 0.171
+  },
+  {
+   "c": "a",
+   "start": 0.171,
+   "end": 0.211
+  },
+  {
+   "c": "t",
+   "start": 0.211,
+   "end": 0.251
+  },
+  {
+   "c": "'",
+   "start": 0.251,
+   "end": 0.271
+  },
+  {
+   "c": "s",
+   "start": 0.271,
+   "end": 0.291
+  },
+  {
+   "c": " ",
+   "start": 0.291,
+   "end": 0.331
+  },
+  {
+   "c": "h",
+   "start": 0.331,
+   "end": 0.411
+  },
+  {
+   "c": "e",
+   "start": 0.411,
+   "end": 0.491
+  },
+  {
+   "c": " ",
+   "start": 0.491,
+   "end": 0.931
+  },
+  {
+   "c": "d",
+   "start": 0.931,
+   "end": 1.019
+  },
+  {
+   "c": "r",
+   "start": 1.019,
+   "end": 1.107
+  },
+  {
+   "c": "i",
+   "start": 1.107,
+   "end": 1.195
+  },
+  {
+   "c": "v",
+   "start": 1.195,
+   "end": 1.283
+  },
+  {
+   "c": "e",
+   "start": 1.283,
+   "end": 1.371
+  },
+  {
+   "c": "?",
+   "start": 1.371,
+   "end": 1.382
+  }
+ ]
+}

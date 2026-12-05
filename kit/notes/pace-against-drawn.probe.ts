@@ -129,6 +129,7 @@ it("the pace against what is drawn", async () => {
   // world's place unless a seat's hand gave steps for the move. drawnOffWorld counts the thing-ticks drawn off the world's
   // place; noSteps is the table's own count of moves with no giver or no answer, by seat and kind, for the night.
   const nights: { seed: number; ticks: number; hands: number; over: boolean; drawnOffWorld: number; noSteps: Record<string, number> }[] = [];
+  const givers: string[] = [];
   for (const seed of seeds) {
     const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
     const world = n.engine.world;
@@ -140,6 +141,19 @@ it("the pace against what is drawn", async () => {
     const open: Partial<Record<Man, Act>> = {};
     // the built men, joined anew for each night, and what each drew a puppet step before
     const built = await joinMen();
+    // Each man on his seat, as his scene puts him (seatSal, seatVince, seatDonnie): till Dec 5, 6:55 AM MT this probe left
+    // each man where his body's file has him (hips over 0, 0, facing +z), so every holdMm before that is from a hold point
+    // in the file's frame, not the room's, and is not a distance a player sees. And Sal's giver of hand steps, as the page
+    // registers it (src/scenes/sal/built/index.ts), when the tree has one; none for Vince and Donnie on this tree.
+    const cfg = n.engine.ctx.config;
+    (await import("../src/scenes/sal/built/man")).seatSal(built.Sal as never, cfg);
+    (await import("../src/scenes/vince/built/man")).seatVince(built.Vince as never, cfg);
+    (await import("../src/scenes/donnie/built/man")).seatDonnie(built.Donnie as never, cfg);
+    const unregister: (() => void)[] = [];
+    if (process.env.GIVERS !== "none") {
+      const salSteps = await import("../src/scenes/sal/built/handsteps").catch(() => null);
+      if (salSteps) { unregister.push(salSteps.registerSalHandSteps(built.Sal as never, cfg)); if (!givers.includes("Sal")) givers.push("Sal"); }
+    }
     const before: Partial<Record<Man, { key: string; action: string; performance: string; q: Float64Array }>> = {};
     let wait: Wait | null = null;
     // the loose things: where each was a tick ago, the move each is in, and each man's two hold points as last drawn
@@ -259,6 +273,7 @@ it("the pace against what is drawn", async () => {
       }
     }
     nights.push({ seed, ticks: t, hands, over: world.game.over, drawnOffWorld, noSteps: Object.fromEntries([...noSteps.entries()].sort()) });
+    for (const u of unregister) u();
   }
   const k = tickHz / stepHz;
   for (const a of acts) {
@@ -342,7 +357,7 @@ it("the pace against what is drawn", async () => {
   const changes = execFileSync("git", ["status", "--porcelain", "--untracked-files=no"]).toString().trim().split("\n").filter(Boolean).length;
   writeFileSync(
     "kit/notes/pace-against-drawn.json",
-    JSON.stringify({ about: "Made by kit/notes/pace-against-drawn.probe.ts. Ticks are the night's; a puppet step is tickHz / stepHz ticks.", commit, changes, tickHz, stepHz, k, paceSeconds, seeds, nights, largestTurn, perAction, overSixty, perMove, turns, waits, acts, moves }) + "\n",
+    JSON.stringify({ about: "Made by kit/notes/pace-against-drawn.probe.ts. Ticks are the night's; a puppet step is tickHz / stepHz ticks.", commit, changes, seated: true, givers, tickHz, stepHz, k, paceSeconds, seeds, nights, largestTurn, perAction, overSixty, perMove, turns, waits, acts, moves }) + "\n",
   );
   console.log(`PACE nights ${JSON.stringify(nights)} waits ${waits.length} acts ${acts.length} turns ${turns.length} largest ${JSON.stringify(largestTurn)} moves ${moves.length} over 60 mm ${JSON.stringify(overSixty)} commit ${commit} +${changes}`);
 }, 600000);

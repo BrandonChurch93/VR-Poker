@@ -26,7 +26,7 @@ import { markStandIn } from "../src/core/parts";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { makeThing, setPictureT, system } from "../src/scenes/table";
 import { cardFaceAtlasTexture } from "../src/scenes/table/card-atlas";
-import { buildTable, disposeTable } from "../src/scenes/table/draw";
+import { buildTable, disposeTable, tableShapeCasts } from "../src/scenes/table/draw";
 
 const TIERS = ["film", "rough"] as const;
 type Tier = (typeof TIERS)[number];
@@ -431,6 +431,23 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
       sceneBudgets.rough.visibleMeshNames,
       "drawn film vs rough visible mesh parity",
     ).toEqual(sceneBudgets.film.visibleMeshNames);
+  });
+
+  it("a packed table's two shapes say themselves which casts (the lead's B657 3, B704 1); today's files go by the shape's name", () => {
+    // The packed file's word, on the rough tier: it decides, whatever the shape is called.
+    expect(tableShapeCasts("tablecast", { castShadow: true }, "rough")).toBe(true);
+    expect(tableShapeCasts("tableflat", { castShadow: false }, "rough")).toBe(false);
+    expect(tableShapeCasts("tablefelt", { castShadow: true }, "rough")).toBe(true);
+    // No word (today's files): the name decides, as before.
+    for (const name of FLAT_NO_SHADOW_ON_ROUGH) expect(tableShapeCasts(name, {}, "rough"), name).toBe(false);
+    for (const name of ["tablerail", "tablebase", "tablechair", "tableside-table", "tablecrate"]) expect(tableShapeCasts(name, {}, "rough"), name).toBe(true);
+    expect(tableShapeCasts("tableflat", undefined, "rough")).toBe(true);
+    // A word that is not yes or no is not read.
+    expect(tableShapeCasts("tablefelt", { castShadow: "no" }, "rough")).toBe(false);
+    expect(tableShapeCasts("tablerail", { castShadow: 0 }, "rough")).toBe(true);
+    // The film tier: every shape casts.
+    expect(tableShapeCasts("tableflat", { castShadow: false }, "film")).toBe(true);
+    for (const name of FLAT_NO_SHADOW_ON_ROUGH) expect(tableShapeCasts(name, {}, "film"), name).toBe(true);
   });
 
   it("procedural card face atlas & stand-in textures use SRGBColorSpace and rough <= film resolution", () => {

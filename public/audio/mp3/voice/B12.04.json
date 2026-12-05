@@ -1,0 +1,191 @@
+{
+ "id": "B12.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.B12.m01",
+ "take": "rest.B12.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[surprised, a little let down] That's it? You're tapped?",
+ "scene": {
+  "file": "audio/voice/source/rest.B12.m01.take1.wav",
+  "start": 0.12,
+  "end": 1.83
+ },
+ "seconds": 1.71,
+ "words": {
+  "start": 0.04,
+  "end": 2.04
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.034,
+   "end": 0.04
+  },
+  {
+   "c": "T",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "c": "h",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "c": "a",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "c": "t",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "c": "'",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "c": "s",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "c": " ",
+   "start": 0.28,
+   "end": 0.36
+  },
+  {
+   "c": "i",
+   "start": 0.36,
+   "end": 0.48
+  },
+  {
+   "c": "t",
+   "start": 0.48,
+   "end": 0.6
+  },
+  {
+   "c": "?",
+   "start": 0.6,
+   "end": 0.76
+  },
+  {
+   "c": " ",
+   "start": 0.76,
+   "end": 0.92
+  },
+  {
+   "c": "Y",
+   "start": 0.92,
+   "end": 0.947
+  },
+  {
+   "c": "o",
+   "start": 0.947,
+   "end": 0.973
+  },
+  {
+   "c": "u",
+   "start": 0.973,
+   "end": 1
+  },
+  {
+   "c": "'",
+   "start": 1,
+   "end": 1.027
+  },
+  {
+   "c": "r",
+   "start": 1.027,
+   "end": 1.053
+  },
+  {
+   "c": "e",
+   "start": 1.053,
+   "end": 1.08
+  },
+  {
+   "c": " ",
+   "start": 1.08,
+   "end": 1.16
+  },
+  {
+   "c": "t",
+   "start": 1.16,
+   "end": 1.24
+  },
+  {
+   "c": "a",
+   "start": 1.24,
+   "end": 1.304
+  },
+  {
+   "c": "p",
+   "start": 1.304,
+   "end": 1.368
+  },
+  {
+   "c": "p",
+   "start": 1.368,
+   "end": 1.432
+  },
+  {
+   "c": "e",
+   "start": 1.432,
+   "end": 1.496
+  },
+  {
+   "c": "d",
+   "start": 1.496,
+   "end": 1.56
+  },
+  {
+   "c": "?",
+   "start": 1.56,
+   "end": 2.04
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "That's",
+   "start": 0.04,
+   "end": 0.28
+  },
+  {
+   "w": "it?",
+   "start": 0.36,
+   "end": 0.6
+  },
+  {
+   "w": "You're",
+   "start": 0.92,
+   "end": 1.08
+  },
+  {
+   "w": "tapped?",
+   "start": 1.16,
+   "end": 1.56
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "213b277a8691766b",
+  "sound": {
+   "from": 0.03,
+   "to": 1.59
+  },
+  "firstWordAfterSound": 0.01
+ }
+}

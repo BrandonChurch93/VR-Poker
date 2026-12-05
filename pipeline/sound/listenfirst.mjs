@@ -31,7 +31,7 @@ export const measuredReasons = (cut, spoken, take) => {
   // its cut's record carries: its bursts, measured, and that nobody has heard it.
   // Written here from the bursts its record carries, so that every such row has its length and what the four lines
   // of B612 (2) say of it, and a row over 6.0 s is marked with its length (B612 (3), (5)).
-  if (cut.noWord?.bursts && typeof cut.seconds === "number") out.push(...noWordReasons(cut.noWord.bursts, cut.seconds));
+  if (cut.noWord?.bursts && typeof cut.seconds === "number") out.push(...noWordReasons(cut.noWord.bursts, cut.seconds, { inScene: cut.noWord.inScene === true }));
   else if (cut.noWord?.listenFirst) out.push(cut.noWord.listenFirst);
   // The lead's mails B612 (3) and B637 (2): "marked as first takes kept by the bursts, with a snort or a cough UNKNOWN to the tool".
   if (MEASURED_AGAIN.keys.includes(cut.id)) out.push(`a first take kept whole by its bursts (the lead's mails B612 (3) and B637 (2)): it missed the 0.3 s number of B591 and was measured again with no call by the four lines of B612 (2), which do not name it (MEASURED). Both hearings write only "ha" on it (STATED by a tool): no word of its bracket is heard. The tool writes no token for a snort or a cough: UNKNOWN whether it holds one`);

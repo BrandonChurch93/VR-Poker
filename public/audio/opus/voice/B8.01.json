@@ -1,0 +1,111 @@
+{
+ "id": "B8.01",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "B8.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B8.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, instant] Private.",
+ "scene": {
+  "file": "audio/voice/source/B8.01.take1.wav",
+  "start": 0.11,
+  "end": 0.81
+ },
+ "seconds": 0.7,
+ "words": {
+  "start": -0.03,
+  "end": 0.85
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.041,
+   "end": 0.041
+  },
+  {
+   "c": "P",
+   "start": 0.041,
+   "end": 0.082
+  },
+  {
+   "c": "r",
+   "start": 0.082,
+   "end": 0.206
+  },
+  {
+   "c": "i",
+   "start": 0.206,
+   "end": 0.247
+  },
+  {
+   "c": "v",
+   "start": 0.247,
+   "end": 0.329
+  },
+  {
+   "c": "a",
+   "start": 0.329,
+   "end": 0.371
+  },
+  {
+   "c": "t",
+   "start": 0.371,
+   "end": 0.412
+  },
+  {
+   "c": "e",
+   "start": 0.412,
+   "end": 0.453
+  },
+  {
+   "c": ".",
+   "start": 0.453,
+   "end": 0.453
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Private.",
+   "start": 0.041,
+   "end": 0.453
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0dd775cd3f7fe83e",
+  "sound": {
+   "from": 0.03,
+   "to": 0.58
+  },
+  "firstWordAfterSound": 0.011,
+  "movedBy": {
+   "start": {
+    "w": "Private.",
+    "by": 0.071,
+    "timing": -0.03,
+    "tool": 0.041
+   },
+   "end": {
+    "w": "Private.",
+    "by": 0.003,
+    "timing": 0.45,
+    "tool": 0.453
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Private."
+  ]
+ }
+}

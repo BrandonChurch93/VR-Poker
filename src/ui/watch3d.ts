@@ -49,11 +49,11 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     envMapIntensity: 0.24,
   });
   const bezelMat = new THREE.MeshStandardMaterial({
-    color: 0xc9af78,
+    color: 0xd4b26a,
     emissive: 0x000000,
-    roughness: 0.42,
-    metalness: 0.74,
-    envMapIntensity: 0.26,
+    roughness: 0.36,
+    metalness: 0.38,
+    envMapIntensity: 0.4,
   });
   const crystalRimMat = new THREE.MeshStandardMaterial({
     color: 0xd8d2c6,
@@ -140,7 +140,7 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
   group.add(crown);
 
   // 5. Recessed warm-aged analog dial face at WATCH_SEAT.dialAboveSeatMm (2.1 mm), zero emissive.
-  const dialSize = stage.tier === "film" ? 256 : 192;
+  const dialSize = stage.tier === "film" ? 384 : 256;
   const dialMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     emissive: 0x000000,
@@ -184,9 +184,9 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
   };
 
   const draw = (world: Readonly<World>, frame: FrameInfo): void => {
-    const show = world.ui.watchUp || world.ui.helpOpen;
-    group.visible = show;
-    if (!show) return;
+    // B690 (2)(a): One watch at every pose — always draw ui.watch on WATCH_SEAT so the wrist
+    // never swaps between the GLB's blank watch and the 1980s wristwatch.
+    group.visible = true;
     updateDial(frame.tick);
     const seat = watchSeat(world.hands.left.wrist, ctx.config);
     seatQ.fromArray(seat.q);

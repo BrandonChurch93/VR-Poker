@@ -301,8 +301,9 @@ export const helpCard = (args: {
   const gapY = Math.round(capPx * 0.36);
   const rulePx = Math.max(2, Math.round(capPx * 0.065));
 
-  const preColonGap = Math.round(capPx * 0.14);
-  const postColonGap = Math.round(capPx * 0.58);
+  // B690 (2)(b): clear space between the red action word and its black colon so colons never merge into 'Bet' or 'Fold'.
+  const preColonGap = Math.round(capPx * 0.28);
+  const postColonGap = Math.round(capPx * 0.52);
   const colonW = measureText(":", capPx);
   const measureHelpLine = (line: string): number => {
     const colon = line.indexOf(":");
@@ -350,16 +351,18 @@ export const helpCard = (args: {
   const height = foldCreaseY + Math.round(capPx * 0.46);
 
   const pixels = makePixels(width, height);
-  // B484 (3): lighter cream paper #e2d7c3 (zero self-light, lit only by room) to clear 4.5:1 on both tiers.
-  drawBacking(pixels, "card", capPx, args.standIn, [226, 215, 195]);
+  // B484 (3) + B690 (2)(b): crisp ivory cardstock #f2eada (zero self-light, lit only by room)
+  // paired with deep black #060504 bold ink to clear >= 4.5:1 on both rough and film tiers.
+  drawBacking(pixels, "card", capPx, args.standIn, [242, 234, 218]);
   applyPaperWear(pixels, capPx, { creaseY: foldCreaseY });
 
-  // B461 (3)(iii): ink #0e0b08 and ~1.3x horizontal stroke weight (letter height unchanged).
-  const ink: Colour = [14, 11, 8];
-  const dim: Colour = [22, 18, 14];
+  const ink: Colour = [6, 5, 4];
+  const dim: Colour = [16, 13, 10];
+  const helpRed: Colour = [128, 16, 16];
   const drawBold = (text: string, tx: number, baseline: number, sz: number, col: Colour) => {
     drawText(pixels, text, tx, baseline, sz, col);
-    drawText(pixels, text, tx + 1, baseline, sz, col, 0.85);
+    drawText(pixels, text, tx + 1, baseline, sz, col, 0.95);
+    if (sz >= 26) drawText(pixels, text, tx + 2, baseline, sz, col, 0.65);
   };
 
   // Title ("How to play") + matching inset sepia rule
@@ -413,9 +416,9 @@ export const helpCard = (args: {
     if (colon > 0) {
       const word = line.slice(0, colon);
       const rest = line.slice(colon + 1).trimStart();
-      drawBold(word, edge, by, capPx, SUIT_RED);
+      drawBold(word, edge, by, capPx, helpRed);
       const colonX = edge + measureText(word, capPx) + preColonGap;
-      drawBold(":", colonX, by, capPx, SUIT_RED);
+      drawBold(":", colonX, by, capPx, ink);
       drawBold(rest, colonX + colonW + postColonGap, by, capPx, ink);
     } else {
       drawBold(line, edge, by, capPx, ink);

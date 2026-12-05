@@ -1,0 +1,465 @@
+{
+ "id": "E1.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E1.m01",
+ "take": "rest.E1.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, mock sympathy] The kid you know. Sorry about that.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m01.take1.wav",
+  "start": 16.46,
+  "end": 18.94
+ },
+ "seconds": 2.48,
+ "words": {
+  "start": -0.152,
+  "end": 2.34
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "T",
+   "start": 0.04,
+   "end": 0.06
+  },
+  {
+   "c": "h",
+   "start": 0.06,
+   "end": 0.101
+  },
+  {
+   "c": "e",
+   "start": 0.101,
+   "end": 0.121
+  },
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.222
+  },
+  {
+   "c": "k",
+   "start": 0.222,
+   "end": 0.363
+  },
+  {
+   "c": "i",
+   "start": 0.363,
+   "end": 0.423
+  },
+  {
+   "c": "d",
+   "start": 0.423,
+   "end": 0.464
+  },
+  {
+   "c": " ",
+   "start": 0.464,
+   "end": 0.565
+  },
+  {
+   "c": "y",
+   "start": 0.565,
+   "end": 0.605
+  },
+  {
+   "c": "o",
+   "start": 0.605,
+   "end": 0.625
+  },
+  {
+   "c": "u",
+   "start": 0.625,
+   "end": 0.645
+  },
+  {
+   "c": " ",
+   "start": 0.645,
+   "end": 0.726
+  },
+  {
+   "c": "k",
+   "start": 0.726,
+   "end": 0.766
+  },
+  {
+   "c": "n",
+   "start": 0.766,
+   "end": 0.847
+  },
+  {
+   "c": "o",
+   "start": 0.847,
+   "end": 0.867
+  },
+  {
+   "c": "w",
+   "start": 0.867,
+   "end": 0.887
+  },
+  {
+   "c": ".",
+   "start": 0.887,
+   "end": 0.887
+  },
+  {
+   "c": " ",
+   "start": 0.887,
+   "end": 1.532
+  },
+  {
+   "c": "S",
+   "start": 1.532,
+   "end": 1.653
+  },
+  {
+   "c": "o",
+   "start": 1.653,
+   "end": 1.673
+  },
+  {
+   "c": "r",
+   "start": 1.673,
+   "end": 1.734
+  },
+  {
+   "c": "r",
+   "start": 1.734,
+   "end": 1.794
+  },
+  {
+   "c": "y",
+   "start": 1.794,
+   "end": 1.815
+  },
+  {
+   "c": " ",
+   "start": 1.815,
+   "end": 1.875
+  },
+  {
+   "c": "a",
+   "start": 1.875,
+   "end": 1.915
+  },
+  {
+   "c": "b",
+   "start": 1.915,
+   "end": 1.976
+  },
+  {
+   "c": "o",
+   "start": 1.976,
+   "end": 1.996
+  },
+  {
+   "c": "u",
+   "start": 1.996,
+   "end": 2.057
+  },
+  {
+   "c": "t",
+   "start": 2.057,
+   "end": 2.077
+  },
+  {
+   "c": " ",
+   "start": 2.077,
+   "end": 2.157
+  },
+  {
+   "c": "t",
+   "start": 2.157,
+   "end": 2.178
+  },
+  {
+   "c": "h",
+   "start": 2.178,
+   "end": 2.258
+  },
+  {
+   "c": "a",
+   "start": 2.258,
+   "end": 2.299
+  },
+  {
+   "c": "t",
+   "start": 2.299,
+   "end": 2.38
+  },
+  {
+   "c": ".",
+   "start": 2.38,
+   "end": 2.38
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.04,
+   "end": 0.121
+  },
+  {
+   "w": "kid",
+   "start": 0.222,
+   "end": 0.464
+  },
+  {
+   "w": "you",
+   "start": 0.565,
+   "end": 0.645
+  },
+  {
+   "w": "know.",
+   "start": 0.726,
+   "end": 0.887
+  },
+  {
+   "w": "Sorry",
+   "start": 1.532,
+   "end": 1.815
+  },
+  {
+   "w": "about",
+   "start": 1.875,
+   "end": 2.077
+  },
+  {
+   "w": "that.",
+   "start": 2.157,
+   "end": 2.38
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "00e9255fc5116579",
+  "sound": {
+   "from": 0.03,
+   "to": 2.38
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "about",
+    "by": 0.335,
+    "timing": 1.54,
+    "tool": 1.875
+   },
+   "end": {
+    "w": "Sorry",
+    "by": 0.355,
+    "timing": 1.46,
+    "tool": 1.815
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "The",
+   "kid"
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "that.",
+    "edge": "end",
+    "from": 2.399,
+    "to": 2.38
+   }
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.165,
+   "end": -0.152
+  },
+  {
+   "c": "T",
+   "start": -0.152,
+   "end": -0.148
+  },
+  {
+   "c": "h",
+   "start": -0.148,
+   "end": -0.144
+  },
+  {
+   "c": "e",
+   "start": -0.144,
+   "end": -0.14
+  },
+  {
+   "c": " ",
+   "start": -0.14,
+   "end": -0.06
+  },
+  {
+   "c": "k",
+   "start": -0.06,
+   "end": 0.02
+  },
+  {
+   "c": "i",
+   "start": 0.02,
+   "end": 0.1
+  },
+  {
+   "c": "d",
+   "start": 0.1,
+   "end": 0.18
+  },
+  {
+   "c": " ",
+   "start": 0.18,
+   "end": 0.26
+  },
+  {
+   "c": "y",
+   "start": 0.26,
+   "end": 0.287
+  },
+  {
+   "c": "o",
+   "start": 0.287,
+   "end": 0.313
+  },
+  {
+   "c": "u",
+   "start": 0.313,
+   "end": 0.34
+  },
+  {
+   "c": " ",
+   "start": 0.34,
+   "end": 0.42
+  },
+  {
+   "c": "k",
+   "start": 0.42,
+   "end": 0.48
+  },
+  {
+   "c": "n",
+   "start": 0.48,
+   "end": 0.54
+  },
+  {
+   "c": "o",
+   "start": 0.54,
+   "end": 0.6
+  },
+  {
+   "c": "w",
+   "start": 0.6,
+   "end": 0.66
+  },
+  {
+   "c": ".",
+   "start": 0.66,
+   "end": 0.94
+  },
+  {
+   "c": " ",
+   "start": 0.94,
+   "end": 1.22
+  },
+  {
+   "c": "S",
+   "start": 1.22,
+   "end": 1.268
+  },
+  {
+   "c": "o",
+   "start": 1.268,
+   "end": 1.316
+  },
+  {
+   "c": "r",
+   "start": 1.316,
+   "end": 1.364
+  },
+  {
+   "c": "r",
+   "start": 1.364,
+   "end": 1.412
+  },
+  {
+   "c": "y",
+   "start": 1.412,
+   "end": 1.46
+  },
+  {
+   "c": " ",
+   "start": 1.46,
+   "end": 1.54
+  },
+  {
+   "c": "a",
+   "start": 1.54,
+   "end": 1.588
+  },
+  {
+   "c": "b",
+   "start": 1.588,
+   "end": 1.636
+  },
+  {
+   "c": "o",
+   "start": 1.636,
+   "end": 1.684
+  },
+  {
+   "c": "u",
+   "start": 1.684,
+   "end": 1.732
+  },
+  {
+   "c": "t",
+   "start": 1.732,
+   "end": 1.78
+  },
+  {
+   "c": " ",
+   "start": 1.78,
+   "end": 1.86
+  },
+  {
+   "c": "t",
+   "start": 1.86,
+   "end": 1.96
+  },
+  {
+   "c": "h",
+   "start": 1.96,
+   "end": 2.06
+  },
+  {
+   "c": "a",
+   "start": 2.06,
+   "end": 2.16
+  },
+  {
+   "c": "t",
+   "start": 2.16,
+   "end": 2.26
+  },
+  {
+   "c": ".",
+   "start": 2.26,
+   "end": 2.34
+  }
+ ]
+}

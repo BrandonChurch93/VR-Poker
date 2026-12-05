@@ -66,7 +66,10 @@ export const textureOf = (card: WordCard): THREE.DataTexture => {
  */
 export const rankingCardTexture = (tier: Stage["tier"], c: ShowcaseConfig = config): { texture: THREE.DataTexture; card: WordCard; widthM: number; heightM: number } => {
   const [widthM, , heightM] = KINDS.ranking_card.size;
-  const card = rankingCard(capPxFor(tier, c), false, widthM / heightM);
+  const baseCap = capPxFor(tier, c);
+  // B761: rough ranking card face capped at <= 744x1030 (~3.87 MB vs 11.90 MB); film unchanged.
+  const capPx = tier === "rough" ? Math.max(24, Math.round(baseCap * (40 / 70))) : baseCap;
+  const card = rankingCard(capPx, false, widthM / heightM);
   const { data, width, height } = card.pixels;
   const turned = new Uint8ClampedArray(data.length);
   for (let y = 0; y < height; y++) turned.set(data.subarray(y * width * 4, (y + 1) * width * 4), (height - 1 - y) * width * 4);
@@ -253,11 +256,12 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     helpBack.receiveShadow = true;
     group.add(helpBack);
   }
-  // Fault 17 (B401 4c): visible cream cardstock fold tab joining the help card's bottom crease under the watch strap.
+  // Fault 17 (B401 4c) + B690 (2)(a): neat cardstock fold tab at the help card's bottom hinge,
+  // clear of the watch dial and bezel (100% of dial unobstructed).
   const helpTab = roughBatch
     ? null
     : new THREE.Mesh(
-        new THREE.BoxGeometry(0.026, 0.022, 0.0014),
+        new THREE.BoxGeometry(0.022, 0.008, 0.0012),
         new THREE.MeshStandardMaterial({ color: 0xe2d7c3, emissive: 0x000000, emissiveIntensity: 0, roughness: 0.9, metalness: 0.0 }),
       );
   if (helpTab) {
@@ -288,7 +292,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   const roughUnlit = roughBatch ? new RoughUnlitWordsBatch() : null;
   const roughLit = roughBatch ? new RoughLitWordsBatch() : null;
   if (roughUnlit && roughLit) {
-    group.add(roughUnlit.mesh, roughLit.mesh);
+    group.add(roughUnlit.mesh, roughLit.mesh, roughLit.helpMesh);
   }
 
   /** The speakers' round face pictures, once the heads are built; until then a caption wears a flagged disc. */
@@ -394,9 +398,12 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
           captionCard({ rows, face, speaker: caption.speaker, capPx, minWidthCaps }, c),
         );
         show(s, texture, card);
+        const texAspect = card.pixels.width / Math.max(1, card.pixels.height);
+        const drawHeightM = caption.place.heightM;
+        const drawWidthM = drawHeightM * texAspect;
         s.position.fromArray(caption.place.p);
         s.quaternion.fromArray(caption.place.q);
-        s.scale.set(caption.place.widthM, caption.place.heightM, 1);
+        s.scale.set(drawWidthM, drawHeightM, 1);
         const normal = turnByQ([0, 0, 1], caption.place.q);
         const body = captionBodies[i];
         if (body) {
@@ -407,7 +414,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
             caption.place.p[2] - normal[2] * backOff,
           );
           body.quaternion.fromArray(caption.place.q);
-          body.scale.set(caption.place.widthM, caption.place.heightM, CAPTION_THICKNESS_M);
+          body.scale.set(drawWidthM, drawHeightM, CAPTION_THICKNESS_M);
           body.visible = true;
         }
         if (roughUnlit) {
@@ -456,9 +463,10 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       helpSheet.position.add(offset);
       helpSheet.scale.set(on.widthM, effHeight, 1);
 
-      // Fault 17 (B401 4c): cardstock fold tab running from the card's bottom hinge under the watch strap.
+      // Fault 17 (B401 4c) + B690 (2)(a): tuck cardstock fold tab strictly above the watch bezel
+      // (x = -0.020 -> -0.018 m, 8 mm tall, y = 0.0195 m under the case back) so 100% of the dial is clear.
       helpTabQuat.copy(wristTurn).multiply(onWrist);
-      offset.set(on.foot[0] + 0.011, on.foot[1] - 0.0022, on.foot[2]).applyQuaternion(wristTurn);
+      offset.set(on.foot[0] + 0.0015, 0.0195, on.foot[2]).applyQuaternion(wristTurn);
       helpTabPos.fromArray(wrist.p).add(offset);
       helpTabMatrix.compose(helpTabPos, helpTabQuat, watchScale);
 
@@ -482,14 +490,13 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     }
 
     if (roughLit) {
-      const watchVisible = u.watchUp || u.helpOpen;
-      if (watchVisible) {
-        const seat = watchSeat(world.hands.left.wrist, ctx.config);
-        wristTurn.fromArray(seat.q);
-        watchQuat.copy(wristTurn).multiply(onWrist);
-        watchPos.fromArray(seat.p);
-        watchMatrix.compose(watchPos, watchQuat, watchScale);
-      }
+      // B690 (2)(a): One watch at every pose — always draw ui.watch on WATCH_SEAT.
+      const watchVisible = true;
+      const seat = watchSeat(world.hands.left.wrist, ctx.config);
+      wristTurn.fromArray(seat.q);
+      watchQuat.copy(wristTurn).multiply(onWrist);
+      watchPos.fromArray(seat.p);
+      watchMatrix.compose(watchPos, watchQuat, watchScale);
       const dialSecond = Math.floor(Math.max(0, frame.tick) / Math.max(1, ctx.clock.tickHz));
       roughLit.update({
         watchVisible,

@@ -482,10 +482,47 @@ def generate_whiskey_glass_textures(size: int) -> dict[str, np.ndarray]:
     # The glancing edge and the lamp's glint are added by the drawing (src/scenes/table/draw.ts, asClearGlass).
     streak = 0.5 + 0.5 * np.sin(uu * np.pi * 2.0 * 9.0 + ripple * 6.0)
     alpha = np.full((size, size), 0.06, dtype=np.float32)
-    alpha = np.where(vv < 0.20, 0.26 + 0.22 * streak ** 2, alpha)
+    alpha = np.where(vv < 0.20, 0.12 + 0.34 * streak ** 2, alpha)
     alpha = np.where((vv >= 0.20) & (vv < 0.24), 0.16, alpha)
-    alpha = np.where(vv > 0.93, 0.34, alpha)
-    rgba[:, :, 3] = np.clip(alpha + ripple * 0.006, 0.05, 0.50)
+    alpha = np.where(vv > 0.93, 0.20, alpha)
+    alpha = np.clip(alpha + ripple * 0.006, 0.05, 0.56)
+
+    # THE FOOT IS ONE PALE BAND (the lead's B714, 2). V1's base is a broad band of white and gold across the whole
+    # foot, lighter than the whiskey over it: its lower half, by the table, solid pale gold going to white; its
+    # upper half, under the inner floor, thick clear glass in a pale grey-violet; one dark patch where the room
+    # shows in it. The outer wall of the base is v 0.045 to 0.185. Solid paint is cover 0.96 and over (draw.ts
+    # reads 0.95 and over as paint, not glass); a bright point is cover 1.
+    base = (vv >= 0.045) & (vv < 0.185)
+    up = np.clip((vv - 0.045) / 0.14, 0.0, 1.0)
+    broad = np.clip(fbm(size, size, 3, 2, 2303), 0.0, 1.0)
+    lower = base & (up < 0.45 + (broad - 0.5) * 0.30)
+    upper = base & ~lower
+    dark = lower & (broad < 0.33)
+    for c, (gold, white, violet, shade) in enumerate(((0.82, 0.92, 0.62, 0.30), (0.56, 0.80, 0.56, 0.15), (0.24, 0.56, 0.62, 0.07))):
+        paint = gold + (white - gold) * np.clip((broad - 0.45) / 0.25, 0.0, 1.0)
+        rgba[:, :, c] = np.where(lower, paint, rgba[:, :, c])
+        rgba[:, :, c] = np.where(upper, violet, rgba[:, :, c])
+        rgba[:, :, c] = np.where(dark, shade, rgba[:, :, c])
+    alpha = np.where(lower, 0.97, alpha)
+    alpha = np.where(upper, 0.50 + 0.10 * streak, alpha)
+    alpha = np.where(dark, 0.55, alpha)
+    rng = np.random.default_rng(2302)
+    # Two rows of bright points: white patches 5 to 14 mm wide in the band by the table, small gold points along
+    # the inner floor. A point's solid heart is 0.375 of `wide` (of the way round) and of `tall` (of the profile).
+    for row_v, count, wide, tall, tone in ((0.080, 9, 0.045, 0.034, (1.0, 1.0, 0.97)), (0.165, 12, 0.014, 0.020, (1.0, 0.84, 0.46))):
+        points = np.zeros((size, size), dtype=np.float32)
+        for i in range(count):
+            pu = (i + rng.uniform(0.15, 0.85)) / count
+            pv = row_v + rng.uniform(-0.010, 0.010)
+            grow = rng.uniform(0.6, 1.9)
+            du = np.minimum(np.abs(uu - pu), 1.0 - np.abs(uu - pu)) / (wide * grow)
+            dv = (vv - pv) / (tall * grow)
+            points = np.maximum(points, np.clip(1.6 - 1.6 * np.sqrt(du * du + dv * dv), 0.0, 1.0))
+        points = np.where(base, points, 0.0)
+        for c, bright in enumerate(tone):
+            rgba[:, :, c] = rgba[:, :, c] * (1.0 - points) + bright * points
+        alpha = np.maximum(alpha, points)
+    rgba[:, :, 3] = alpha
 
     rough = np.clip(0.05 + np.abs(ripple) * 0.02, 0.04, 0.09).astype(np.float32)
     h = ripple * 0.04
