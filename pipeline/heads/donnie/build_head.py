@@ -982,6 +982,26 @@ def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
         on_lip = smooth01((f["steerHalfSpanMm"] + ro.get("pastCornersMm", 0.0) - np.abs(under[:, 0])) / ro["fadeAtCornersMm"]) * \
             smooth01((under[:, 2] - D["mouthLineMm"] - f["steerAboveMouthMm"]) / ro["fadeAtLipEdgeMm"])
         rooted = ro["share"] * (np.ones(len(V)) if ro.get("everywhere") else across * on_lip)
+    # hairs: every point of the piece is the far end of a hair. Its root is the point of the same column on the root
+    # row (the rows from `rootUp` to the upper edge are their own roots); the columns that hang past the corner of
+    # the mouth are rooted in the last column on the lip. The root goes with the skin under it point by point, and
+    # the hair from root to end is carried as the stiff lengths carry it (turned, never made longer or shorter).
+    hair_root = None; hair_cols = []
+    if "hairs" in f:
+        hs = f["hairs"]
+        hair_root = np.arange(len(V))
+        upv = np.linspace(-1, 1, nv)
+        for h in range(len(V) // per):
+            ups = upv * (1.0 if h == 0 else -1.0)
+            jr = min((j for j in range(nv) if ups[j] >= hs["rootUp"]), key=lambda j: ups[j])
+            rrow = np.where(ups >= hs["rootUp"], np.arange(nv), jr)
+            base = h * per
+            on = [c for c in range(nu) if abs(under[base + c * nv + jr, 0]) <= f["steerHalfSpanMm"] - hs.get("cornerInsetMm", 0.0)
+                  and under[base + c * nv + jr, 2] > D["mouthLineMm"] + f["steerAboveMouthMm"]]
+            c_last = max(on)
+            for c in range(nu):
+                hair_root[base + c * nv + np.arange(nv)] = base + c * nv + rrow if c <= c_last else base + c_last * nv + np.arange(nv)
+            hair_cols.append((base, c_last))
     out = {}
     for name, d in core["shapes"].items():
         g = (d[tri] * w[:, :, None]).sum(1)
@@ -999,6 +1019,25 @@ def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
             R = Vt.T @ np.diag([1, 1, sgn]) @ U.T
             X += Wk[:, k][:, None] * ((V - a) @ R.T + b)
         o = (1 - rooted[:, None]) * (X - V) + rooted[:, None] * g
+        if hair_root is not None:
+            # over the lip a hair turns with the skin about its root: one turn for each column, fitted to the skin
+            # under the columns beside it (`turnOverColumns` wide); the ends past the corner hang from the last
+            # column on the lip and keep the turn of the stiff lengths
+            so = X - V
+            o = np.zeros_like(V)
+            colno = (np.arange(len(V)) % per) // nv
+            for base, c_last in hair_cols:
+                sel = np.arange(base, base + per)
+                for c in range(c_last + 1):
+                    ww = steer[sel] * np.exp(-0.5 * ((colno[sel] - c) / f["hairs"]["turnOverColumns"]) ** 2)
+                    ww = ww / ww.sum()
+                    a, b = (V[sel] * ww[:, None]).sum(0), (T[sel] * ww[:, None]).sum(0)
+                    U, S, Vt = np.linalg.svd(((V[sel] - a) * ww[:, None]).T @ (T[sel] - b))
+                    R = Vt.T @ np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U.T))]) @ U.T
+                    k = base + c * nv + np.arange(nv)
+                    o[k] = g[hair_root[k]] + (V[k] - V[hair_root[k]]) @ R.T - (V[k] - V[hair_root[k]])
+                k = base + np.arange((c_last + 1) * nv, per)
+                o[k] = o[hair_root[k]] + so[k] - so[hair_root[k]]
         o[np.linalg.norm(o, axis=1) < floor] = 0
         if np.abs(o).max() > 0:
             out[name] = o

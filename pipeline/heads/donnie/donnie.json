@@ -640,14 +640,10 @@
     "steerAboveMouthMm": 2.0,
     "evenRounds": 0,
     "evenPower": 4.0,
-    "root": {
-     "share": 1.0,
-     "freeAt": 0.0,
-     "rootAt": 1.0,
-     "power": 1.0,
-     "pastCornersMm": 0,
-     "fadeAtCornersMm": 8,
-     "fadeAtLipEdgeMm": 3
+    "hairs": {
+     "rootUp": 0.45,
+     "cornerInsetMm": 2,
+     "turnOverColumns": 5
     }
    }
   }
