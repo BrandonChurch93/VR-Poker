@@ -59965,6 +59965,82 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 12:55 PM MT",
    "file": "out/work/sound/rest-cuts/rest.C10.m02.take1/C10.05.wav"
+  },
+  "22fdf99d76a76d590c78acd71ed150318b2323999cfc8209b6676e9ba863babe:small.en": {
+   "text": "That's mine. I counted it.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.925
+    },
+    {
+     "w": "mine.",
+     "start": 0.48,
+     "end": 0.78,
+     "p": 0.984
+    },
+    {
+     "w": "I",
+     "start": 1.36,
+     "end": 1.46,
+     "p": 0.997
+    },
+    {
+     "w": "counted",
+     "start": 1.46,
+     "end": 1.8,
+     "p": 0.988
+    },
+    {
+     "w": "it.",
+     "start": 1.8,
+     "end": 2.08,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:56 PM MT",
+   "file": "audio/voice/source/B9.07.take1.wav"
+  },
+  "0c6c018070a98a8dc3cfd20c89f4a1ab4e76ac05f61415e1f427b046af548095:small.en": {
+   "text": "That's mine. I counted it.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.929
+    },
+    {
+     "w": "mine.",
+     "start": 0.48,
+     "end": 0.78,
+     "p": 0.983
+    },
+    {
+     "w": "I",
+     "start": 1.36,
+     "end": 1.48,
+     "p": 0.997
+    },
+    {
+     "w": "counted",
+     "start": 1.48,
+     "end": 1.78,
+     "p": 0.989
+    },
+    {
+     "w": "it.",
+     "start": 1.78,
+     "end": 2.08,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:56 PM MT",
+   "file": "out/work/sound/rest-cuts/B9.07.take1/B9.07.wav"
   }
  },
  "rows": {
@@ -84364,6 +84440,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:55 PM MT"
+  },
+  "B9.07": {
+   "id": "B9.07",
+   "piece": "rest9",
+   "take": "B9.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "That's mine, I counted it.",
+   "cut": {
+    "file": "audio/voice/source/B9.07.take1.wav",
+    "start": 0,
+    "end": 2.3
+   },
+   "sha256": "0c6c018070a98a8d",
+   "first": {
+    "model": "small.en",
+    "heard": "That's mine. I counted it.",
+    "pass": true,
+    "want": [
+     "thats",
+     "mine",
+     "i",
+     "counted",
+     "it"
+    ],
+    "got": [
+     "thats",
+     "mine",
+     "i",
+     "counted",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:56 PM MT"
   }
  }
 }

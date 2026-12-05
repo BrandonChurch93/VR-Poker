@@ -13053,6 +13053,59 @@
     ]
    }
   },
+  "B9.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B9.07",
+     "seconds": 2.3,
+     "loop": null,
+     "lufs": -23.5,
+     "peakDb": -4.8,
+     "index": 0,
+     "id": "B9.07",
+     "take": 1,
+     "source": "audio/voice/cuts/B9.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 2.18
+    },
+    "firstWordAfterSound": 0.162,
+    "words": [
+     {
+      "w": "That's",
+      "start": 0.182,
+      "end": 0.404
+     },
+     {
+      "w": "mine,",
+      "start": 0.525,
+      "end": 0.827
+     },
+     {
+      "w": "I",
+      "start": 1.432,
+      "end": 1.453
+     },
+     {
+      "w": "counted",
+      "start": 1.554,
+      "end": 1.917
+     },
+     {
+      "w": "it.",
+      "start": 1.997,
+      "end": 2.098
+     }
+    ]
+   }
+  },
   "B10.01": {
    "kind": "line",
    "pieces": [
@@ -31955,6 +32008,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Once\" starts at 0.301 s, the file sounds from 0.03 s, 0.271 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "B9.07",
+   "id": "B9.07",
+   "piece": "B9.07",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"That's\" starts at 0.182 s, the file sounds from 0.02 s, 0.162 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -71259,6 +71321,111 @@
     },
     "listenFirst": [
      "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Lou used to do that.\"; small.en heard \"Lowe used to do that.\"; medium.en heard \"Lo used to do that.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+    ]
+   },
+   {
+    "id": "B9.07",
+    "piece": "B9.07",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/B9.07.wav",
+    "gainDb": 0,
+    "seconds": 2.3,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 2.18
+     },
+     "firstWordAfterSound": 0.162,
+     "movedBy": {
+      "start": {
+       "w": "mine,",
+       "by": 0.155,
+       "timing": 0.68,
+       "tool": 0.525
+      },
+      "end": {
+       "w": "That's",
+       "by": 0.076,
+       "timing": 0.48,
+       "tool": 0.404
+      }
+     },
+     "words": [
+      {
+       "w": "That's",
+       "start": 0.182,
+       "end": 0.404
+      },
+      {
+       "w": "mine,",
+       "start": 0.525,
+       "end": 0.827
+      },
+      {
+       "w": "I",
+       "start": 1.432,
+       "end": 1.453
+      },
+      {
+       "w": "counted",
+       "start": 1.554,
+       "end": 1.917
+      },
+      {
+       "w": "it.",
+       "start": 1.997,
+       "end": 2.098
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B9.07.ogg",
+      "bytes": 19767,
+      "sha256": "8cdb161d3dc82786",
+      "seconds": 2.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 110400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.300 s on disk against 2.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.8 dB against -4.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -23.5,
+      "timing": "public/audio/opus/voice/B9.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B9.07.mp3",
+      "bytes": 18836,
+      "sha256": "1607876ebc531d5e",
+      "seconds": 2.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 110400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.300 s on disk against 2.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.4 dB against -4.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -23.7,
+      "timing": "public/audio/mp3/voice/B9.07.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"That's\" starts at 0.182 s, the file sounds from 0.02 s, 0.162 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
