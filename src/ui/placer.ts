@@ -177,57 +177,50 @@ export const viewRect = (view: SeatView): Rect => {
 export const overlaps = (a: Rect, b: Rect, margin = 0): boolean => a.x0 < b.x1 + margin && a.x1 > b.x0 - margin && a.y0 < b.y1 + margin && a.y1 > b.y0 - margin;
 export const inside = (a: Rect, outer: Rect, margin = 0): boolean => a.x0 >= outer.x0 + margin && a.x1 <= outer.x1 - margin && a.y0 >= outer.y0 + margin && a.y1 <= outer.y1 - margin;
 
-/** Precomputed rotation basis of `view.q` (world->view rows r00..r22, i.e. transpose of view->world) for zero-allocation grid projection. */
+/** Precomputed image-plane right/up axes in view space for zero-allocation grid projection (B690 2e). */
 interface ViewBasis {
-  r00: number; r01: number; r02: number;
-  r10: number; r11: number; r12: number;
-  r20: number; r21: number; r22: number;
+  vrx: number; vry: number; vrz: number;
+  vux: number; vuy: number; vuz: number;
 }
 const makeViewBasis = (view: SeatView): ViewBasis => {
   const qx = -view.q[0], qy = -view.q[1], qz = -view.q[2], qw = view.q[3];
   const xx = qx * qx, yy = qy * qy, zz = qz * qz;
   const xy = qx * qy, xz = qx * qz, yz = qy * qz;
   const wx = qw * qx, wy = qw * qy, wz = qw * qz;
+  const r00 = 1 - 2 * (yy + zz), r01 = 2 * (xy - wz), r02 = 2 * (xz + wy);
+  const r10 = 2 * (xy + wz), r11 = 1 - 2 * (xx + zz), r12 = 2 * (yz - wx);
+  const r20 = 2 * (xz - wy), r21 = 2 * (yz + wx), r22 = 1 - 2 * (xx + yy);
+  // B690 (2)(e): facing = camera's own +z (opposite view forward, row 2 of R = [r20, r21, r22])
+  // so circular portraits project 1:1 round everywhere in the viewport without vertical squeeze.
+  const fx = r20, fy = r21, fz = r22;
+  const rl = Math.sqrt(fz * fz + fx * fx);
+  let rx: number, ry: number, rz: number;
+  if (rl > 1e-6) {
+    rx = fz / rl; ry = 0; rz = -fx / rl;
+  } else {
+    const fl = Math.sqrt(r00 * r00 + r01 * r01 + r02 * r02) || 1;
+    rx = r00 / fl; ry = r01 / fl; rz = r02 / fl;
+  }
+  const ux = fy * rz - fz * ry;
+  const uy = fz * rx - fx * rz;
+  const uz = fx * ry - fy * rx;
   return {
-    r00: 1 - 2 * (yy + zz), r01: 2 * (xy - wz), r02: 2 * (xz + wy),
-    r10: 2 * (xy + wz), r11: 1 - 2 * (xx + zz), r12: 2 * (yz - wx),
-    r20: 2 * (xz - wy), r21: 2 * (yz + wx), r22: 1 - 2 * (xx + yy),
+    vrx: r00 * rx + r01 * ry + r02 * rz,
+    vry: r10 * rx + r11 * ry + r12 * rz,
+    vrz: r20 * rx + r21 * ry + r22 * rz,
+    vux: r00 * ux + r01 * uy + r02 * uz,
+    vuy: r10 * ux + r11 * uy + r12 * uz,
+    vuz: r20 * ux + r21 * uy + r22 * uz,
   };
 };
 
 /** Zero-allocation 2D view rectangle of a card hung at (x, y) written into `out` (mathematically identical to `hang(...).rect`). */
 const hangRectInto = (b: ViewBasis, x: number, y: number, distanceM: number, halfW: number, halfH: number, out: Rect): Rect => {
-  // view->world is R^T where b is R (world->view): turn([x, y, -1], view.q) = R^T * [x, y, -1]
-  const vx = b.r00 * x + b.r10 * y - b.r20;
-  const vy = b.r01 * x + b.r11 * y - b.r21;
-  const vz = b.r02 * x + b.r12 * y - b.r22;
-  const invL = 1 / (Math.hypot(vx, vy, vz) || 1);
-  // B690 (2)(e): facing = camera's own +z (opposite view forward, row 2 of R = [r20, r21, r22])
-  // so circular portraits project 1:1 round everywhere in the viewport without vertical squeeze.
-  const fx = b.r20, fy = b.r21, fz = b.r22;
-  // rawRight = cross([0,1,0], facing) = [fz, 0, -fx]
-  const rl = Math.hypot(fz, fx);
-  let rx: number, ry: number, rz: number;
-  if (rl > 1e-6) {
-    rx = fz / rl; ry = 0; rz = -fx / rl;
-  } else {
-    const fl = Math.hypot(b.r00, b.r01, b.r02) || 1;
-    rx = b.r00 / fl; ry = b.r01 / fl; rz = b.r02 / fl;
-  }
-  // up = cross(facing, right)
-  const ux = fy * rz - fz * ry;
-  const uy = fz * rx - fx * rz;
-  const uz = fx * ry - fy * rx;
-  // Project center p-eye = ahead*distanceM into view space: R * (R^T * [x, y, -1] * invL * distanceM) = [x, y, -1] * (distanceM * invL)
-  const s = distanceM * invL;
+  // R^T is orthonormal, so |R^T * [x, y, -1]| = sqrt(x*x + y*y + 1).
+  const s = distanceM / Math.sqrt(x * x + y * y + 1);
   const px = x * s, py = y * s, pz = -s;
-  // Project hw = right * halfW and hh = up * halfH into view space via R
-  const hwx = (b.r00 * rx + b.r01 * ry + b.r02 * rz) * halfW;
-  const hwy = (b.r10 * rx + b.r11 * ry + b.r12 * rz) * halfW;
-  const hwz = (b.r20 * rx + b.r21 * ry + b.r22 * rz) * halfW;
-  const hhx = (b.r00 * ux + b.r01 * uy + b.r02 * uz) * halfH;
-  const hhy = (b.r10 * ux + b.r11 * uy + b.r12 * uz) * halfH;
-  const hhz = (b.r20 * ux + b.r21 * uy + b.r22 * uz) * halfH;
+  const hwx = b.vrx * halfW, hwy = b.vry * halfW, hwz = b.vrz * halfW;
+  const hhx = b.vux * halfH, hhy = b.vuy * halfH, hhz = b.vuz * halfH;
 
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (let i = 0; i < 4; i++) {
@@ -423,19 +416,21 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   // capM for each candidate (x, y) keeps center cards uninflated while guaranteeing >= textHeightDegrees
   // at every corner without growing post-search.
   const baseCapM = 2 * distanceM * Math.tan(rad(c.captions.textHeightDegrees) / 2);
+  const wantRad = rad(c.captions.textHeightDegrees) * 1.026;
+  const halfWCaps = input.widthCaps * 0.5;
+  const halfHCaps = input.heightCaps * 0.5;
   const capAt = (x: number, y: number): number => {
-    const inv = 1 / Math.hypot(x, y, 1);
-    const zc = distanceM * inv;
-    const px = Math.abs(x) * zc;
-    const py = Math.abs(y) * zc;
+    const zc = distanceM / Math.sqrt(x * x + y * y + 1);
+    const px = (x < 0 ? -x : x) * zc;
+    const py = (y < 0 ? -y : y) * zc;
+    const zc2 = zc * zc;
     // Two fixed-point steps give the exact worst-corner capM for this image-plane-aligned card.
     let cM = baseCapM;
     for (let k = 0; k < 2; k++) {
-      const cx = px + (input.widthCaps * cM) / 2;
-      const cy = py + (input.heightCaps * cM) / 2;
-      const r2 = cx * cx + cy * cy + zc * zc;
-      const sinOverR = Math.hypot(cx, zc) / r2;
-      cM = (rad(c.captions.textHeightDegrees) / sinOverR) * 1.026;
+      const cx = px + halfWCaps * cM;
+      const cy = py + halfHCaps * cM;
+      const r2 = cx * cx + cy * cy + zc2;
+      cM = (wantRad * r2) / Math.sqrt(cx * cx + zc2);
     }
     return cM;
   };
