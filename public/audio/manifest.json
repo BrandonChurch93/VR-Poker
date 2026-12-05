@@ -7502,6 +7502,79 @@
     ]
    }
   },
+  "A8.10": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A8.10",
+     "seconds": 3.87,
+     "loop": null,
+     "lufs": -19.9,
+     "peakDb": -1.1,
+     "index": 0,
+     "id": "A8.10",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/A8.10.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.75
+    },
+    "firstWordAfterSound": 0.13,
+    "words": [
+     {
+      "w": "Flush,",
+      "start": 0.16,
+      "end": 0.561
+     },
+     {
+      "w": "all",
+      "start": 1.123,
+      "end": 1.263
+     },
+     {
+      "w": "the",
+      "start": 1.343,
+      "end": 1.424
+     },
+     {
+      "w": "same",
+      "start": 1.544,
+      "end": 1.825
+     },
+     {
+      "w": "suit.",
+      "start": 2.025,
+      "end": 2.266
+     },
+     {
+      "w": "How",
+      "start": 2.807,
+      "end": 2.928
+     },
+     {
+      "w": "nice",
+      "start": 3.088,
+      "end": 3.309
+     },
+     {
+      "w": "for",
+      "start": 3.389,
+      "end": 3.489
+     },
+     {
+      "w": "you.",
+      "start": 3.589,
+      "end": 3.75
+     }
+    ]
+   }
+  },
   "A8.11": {
    "kind": "line",
    "pieces": [
@@ -21904,6 +21977,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Same\" starts at 0.18 s, the file sounds from 0.03 s, 0.15 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A8.10",
+   "id": "A8.10",
+   "piece": "A8.10",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Flush,\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -50452,6 +50534,131 @@
       "timing": "public/audio/mp3/voice/A8.09.json"
      }
     }
+   },
+   {
+    "id": "A8.10",
+    "piece": "A8.10",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/A8.10.wav",
+    "gainDb": -0.4,
+    "seconds": 3.87,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.75
+     },
+     "firstWordAfterSound": 0.13,
+     "movedBy": {
+      "start": {
+       "w": "Flush,",
+       "by": 0.454,
+       "timing": 0.614,
+       "tool": 0.16
+      },
+      "end": {
+       "w": "Flush,",
+       "by": 0.109,
+       "timing": 0.67,
+       "tool": 0.561
+      }
+     },
+     "words": [
+      {
+       "w": "Flush,",
+       "start": 0.16,
+       "end": 0.561
+      },
+      {
+       "w": "all",
+       "start": 1.123,
+       "end": 1.263
+      },
+      {
+       "w": "the",
+       "start": 1.343,
+       "end": 1.424
+      },
+      {
+       "w": "same",
+       "start": 1.544,
+       "end": 1.825
+      },
+      {
+       "w": "suit.",
+       "start": 2.025,
+       "end": 2.266
+      },
+      {
+       "w": "How",
+       "start": 2.807,
+       "end": 2.928
+      },
+      {
+       "w": "nice",
+       "start": 3.088,
+       "end": 3.309
+      },
+      {
+       "w": "for",
+       "start": 3.389,
+       "end": 3.489
+      },
+      {
+       "w": "you.",
+       "start": 3.589,
+       "end": 3.75
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A8.10.ogg",
+      "bytes": 32661,
+      "sha256": "4b2ef90171c83651",
+      "seconds": 3.87,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 185760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.870 s on disk against 3.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19.9,
+      "timing": "public/audio/opus/voice/A8.10.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A8.10.mp3",
+      "bytes": 31508,
+      "sha256": "7255937f13b72d76",
+      "seconds": 3.87,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 185760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.870 s on disk against 3.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.9,
+      "timing": "public/audio/mp3/voice/A8.10.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Flush,\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A8.11",
