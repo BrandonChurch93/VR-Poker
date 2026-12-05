@@ -553,10 +553,10 @@ def _tips(S, tier):
         Wd = tp_["widthMm"] * rng.uniform(0.8, 1.2) / 2; Dk = tp_["thickMm"] / 2
         base = len(Vt)
         for i in range(nu):
-            uu = i / (nu - 1)
+            uu = 1 - (1 - i / (nu - 1)) ** tp_["rowsToTip"]                     # more rows near the end, to round it (even rows left a long wedge on the rough head)
             cen2 = p0 + out * (-tp_["sunkMm"] * (1 - uu) + flare * uu * uu) + tg * sway * uu * uu
             z = tp_["rootZ"] - L * uu
-            taper = max(1 - uu ** tp_["pointed"], 0.0) ** tp_["roundPower"] + 0.04
+            taper = max(max(1 - uu ** tp_["pointed"], 0.0) ** tp_["roundPower"] + 0.04, tp_["endShare"][tier])   # the rough head's locks end blunt and closed: four-sided points read as wedges
             thin = tp_["rootThin"] + (1 - tp_["rootThin"]) * float(smooth01(uu / 0.4))   # thin at its root, so that it comes out of the lump gradually and not at one level line
             for j in range(nv):
                 an = 2 * math.pi * j / nv
@@ -567,8 +567,10 @@ def _tips(S, tier):
             for j in range(nv):
                 j1 = (j + 1) % nv
                 Ft.append((base + i * nv + j, base + i * nv + j1, base + (i + 1) * nv + j1, base + (i + 1) * nv + j))
+        if tp_["endShare"][tier] > 0.1:                                   # the blunt end closed
+            Ft.append(tuple(base + (nu - 1) * nv + j for j in range(nv)))
     Vt = np.array(Vt)
-    per = (nu - 1) * nv
+    per = (nu - 1) * nv + (1 if tp_["endShare"][tier] > 0.1 else 0)
     fixed = []
     for q in range(len(ths)):
         fq = Ft[q * per:(q + 1) * per]
@@ -582,7 +584,7 @@ def _tips(S, tier):
     for fc in fixed:
         us = [UVt[i_] for i_ in fc]
         j_of = [(i_ % nv) for i_ in fc]
-        if max(j_of) == nv - 1 and min(j_of) == 0:      # the picture must not wrap wrongly across a lock's own seam
+        if max(j_of) == nv - 1 and min(j_of) == 0 and len(set(i_ // nv for i_ in fc)) > 1:      # the picture must not wrap wrongly across a lock's own seam (the closed end keeps its ring's places)
             us = [((u_ + (2 * tp_["widthMm"] * 1.1) / sp["tileAcrossMm"]) if (i_ % nv) == 0 else u_, v_) for (u_, v_), i_ in zip(us, fc)]
         uvt.append(us)
     return Vt, fixed, uvt
