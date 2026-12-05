@@ -27995,6 +27995,44 @@
     ]
    }
   },
+  "G4.20": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G4.20",
+     "seconds": 1.33,
+     "loop": null,
+     "lufs": -18.6,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "G4.20",
+     "take": 1,
+     "source": "audio/voice/cuts/G4.20.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.21
+    },
+    "firstWordAfterSound": 0.27,
+    "words": [
+     {
+      "w": "Buy",
+      "start": 0.3,
+      "end": 0.46
+     },
+     {
+      "w": "another.",
+      "start": 0.54,
+      "end": 1.1
+     }
+    ]
+   }
+  },
   "G4.23": {
    "kind": "line",
    "pieces": [
@@ -31670,6 +31708,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Not\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G4.20",
+   "id": "G4.20",
+   "piece": "G4.20",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Buy\" starts at 0.3 s, the file sounds from 0.03 s, 0.27 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -98230,6 +98277,82 @@
       "timing": "public/audio/mp3/voice/G4.09.json"
      }
     }
+   },
+   {
+    "id": "G4.20",
+    "piece": "G4.20",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/G4.20.wav",
+    "gainDb": 0,
+    "seconds": 1.33,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.21
+     },
+     "firstWordAfterSound": 0.27,
+     "words": [
+      {
+       "w": "Buy",
+       "start": 0.3,
+       "end": 0.46
+      },
+      {
+       "w": "another.",
+       "start": 0.54,
+       "end": 1.1
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G4.20.ogg",
+      "bytes": 11917,
+      "sha256": "d7e295e34ddf0c24",
+      "seconds": 1.33,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 63840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.330 s on disk against 1.330 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/opus/voice/G4.20.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G4.20.mp3",
+      "bytes": 11156,
+      "sha256": "af3f281dcb95ad83",
+      "seconds": 1.33,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 63840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.330 s on disk against 1.330 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/mp3/voice/G4.20.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Buy\" starts at 0.3 s, the file sounds from 0.03 s, 0.27 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "G4.23",

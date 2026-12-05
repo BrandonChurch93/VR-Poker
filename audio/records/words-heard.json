@@ -58089,6 +58089,86 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:36 PM MT",
    "file": "out/work/sound/rest-cuts/C6.07.take1/C6.07.wav"
+  },
+  "c0aff6fc011ea4e2343150eb04bccb76153acae5f4b8a7ad81a80631c609c4c4:small.en": {
+   "text": "by another.",
+   "words": [
+    {
+     "w": "by",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.468
+    },
+    {
+     "w": "another.",
+     "start": 0.48,
+     "end": 0.9,
+     "p": 0.973
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:37 PM MT",
+   "file": "audio/voice/source/G4.20.take1.wav"
+  },
+  "c0aff6fc011ea4e2343150eb04bccb76153acae5f4b8a7ad81a80631c609c4c4:medium.en": {
+   "text": "Buy another.",
+   "words": [
+    {
+     "w": "Buy",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.537
+    },
+    {
+     "w": "another.",
+     "start": 0.5,
+     "end": 0.9,
+     "p": 0.969
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:37 PM MT",
+   "file": "audio/voice/source/G4.20.take1.wav"
+  },
+  "6e7501c9b006b92b45ff61c274e115c8da9fcf9c6dddf4183fb4a828fba23e33:small.en": {
+   "text": "by another.",
+   "words": [
+    {
+     "w": "by",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.465
+    },
+    {
+     "w": "another.",
+     "start": 0.46,
+     "end": 0.82,
+     "p": 0.975
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:37 PM MT",
+   "file": "out/work/sound/rest-cuts/G4.20.take1/G4.20.wav"
+  },
+  "6e7501c9b006b92b45ff61c274e115c8da9fcf9c6dddf4183fb4a828fba23e33:medium.en": {
+   "text": "Buy another.",
+   "words": [
+    {
+     "w": "Buy",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.515
+    },
+    {
+     "w": "another.",
+     "start": 0.48,
+     "end": 0.88,
+     "p": 0.969
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:37 PM MT",
+   "file": "out/work/sound/rest-cuts/G4.20.take1/G4.20.wav"
   }
  },
  "rows": {
@@ -81453,6 +81533,67 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:36 PM MT"
+  },
+  "G4.20": {
+   "id": "G4.20",
+   "piece": "rest9",
+   "take": "G4.20.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Buy another.",
+   "cut": {
+    "file": "audio/voice/source/G4.20.take1.wav",
+    "start": 0.02,
+    "end": 1.35
+   },
+   "sha256": "6e7501c9b006b92b",
+   "first": {
+    "model": "small.en",
+    "heard": "by another.",
+    "pass": false,
+    "want": [
+     "buy",
+     "another"
+    ],
+    "got": [
+     "by",
+     "another"
+    ],
+    "missing": [
+     "buy"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "by"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Buy another.",
+    "pass": true,
+    "want": [
+     "buy",
+     "another"
+    ],
+    "got": [
+     "buy",
+     "another"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 12:37 PM MT"
   }
  }
 }
