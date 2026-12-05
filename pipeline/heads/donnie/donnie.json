@@ -3082,39 +3082,15 @@
    },
    {
     "shape": "cheekSquint",
-    "what": "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)",
-    "line": [
-     [
-      26,
-      -4
-     ],
-     [
-      33,
-      -10
-     ],
-     [
-      42,
-      -14.5
-     ],
-     [
-      52,
-      -15
-     ],
-     [
-      62,
-      -11.5
-     ],
-     [
-      69,
-      -5
-     ]
-    ],
-    "deepMm": 3.0,
-    "widthMm": 2.4,
-    "cheekMm": 3.6,
-    "cheekAtMm": 6,
-    "cheekWideMm": 3.6,
-    "fadeEndsMm": 5,
+    "what": "the laugh's pouch under the eye: a bag between the lower lid's edge and a crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a row of points every 4 to 10 mm at rest and the cheek's rise presses 22 mm of it into 12: the crease is laid on the row that ends 12 mm under the lid's edge in the laugh, and the rows over it are let down toward it (sagMm) so the bag's fullest part lies low",
+    "line": [[25, -2.5], [30, -8.5], [37, -13], [46, -15], [55, -14.5], [62, -11.5], [67, -7], [70, -3]],
+    "deepMm": 3.4,
+    "widthMm": 2.0,
+    "cheekMm": 2.4,
+    "cheekAtMm": 4.0,
+    "cheekWideMm": 2.6,
+    "sagMm": 3.2,
+    "fadeEndsMm": 9,
     "swellSide": "up",
     "afterLids": true
    }
@@ -3180,10 +3156,15 @@
   "note": "lids in shapes other than the blink, as shares of the eye's opening at rest (middle of the eye; nothing at the corners): lowerUpShare turns the lower lid's edge up the ball by that share, upperDownShare the upper lid's down; the turn fades out over lowerFadeMm / upperFadeMm from the lid's edge; even: the rise is the same in every column, the share taken of the opening at its tallest",
   "shapes": {
    "cheekSquint": {
-    "lowerUpShare": 0.34,
+    "lowerUpShare": 0.26,
     "even": true,
     "lowerFadeMm": 18,
     "upperDownShare": 0.0
+   },
+   "mouthSmile": {
+    "lowerUpShare": 0.07,
+    "even": true,
+    "lowerFadeMm": 18
    },
    "eyeSquint": {
     "lowerUpShare": 0.2,
@@ -3191,6 +3172,25 @@
    },
    "browDown": {
     "upperDownShare": 0.14
+   }
+  },
+  "endsClose": {
+   "note": "the laugh's eye is a crescent: column by column the lids' own move in the shapes named gives way to a share of the blink's, the share that leaves open an arch's height: 1 - (distance from the eye's middle / half length) ^ archExponent of the laugh's own opening in the middle, the half length being that of the opening one sees at rest less shorterAtEachEndMm; all of the blink beyond the arch's ends. `shapes` gives each shape's share of the blink at its value 1 and `playedAt` the values the open laugh plays, so that 0.75 x 0.6 + 1 x 0.55 = 1.0 of the blink closes the ends there.",
+   "shorterAtEachEndMm": 1.0,
+   "archExponent": 3.0,
+   "playedAt": {
+    "cheekSquint": 0.75,
+    "mouthSmile": 1.0
+   },
+   "lowerHugMm": [
+    0.5,
+    8.0
+   ],
+   "lowerHugMoreAtTheEndsMm": 6.0,
+   "lowerHugNote": "in the shapes named the lower lid's edge keeps the distance from the eye's axis it has at rest (it lies on the ball): wholly down to lowerHugMm[0] under the edge at rest, not at all from lowerHugMm[1] down; where the ends close by the blink's move both depths are lowerHugMoreAtTheEndsMm greater",
+   "shapes": {
+    "cheekSquint": 0.6,
+    "mouthSmile": 0.55
    }
   }
  },
