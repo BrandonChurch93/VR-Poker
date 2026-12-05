@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 503 cut files heard; 476 pass (24 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 31 not failed and named to listen to first.
+Counts: 504 cut files heard; 477 pass (24 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 31 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -67,7 +67,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (476)
+## Passed (477)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -344,6 +344,7 @@ None.
 | `A6.08` | rest9 | Check. | Check! | not needed | passed |
 | `A6.12` | rest9 | Bet. | Bet. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A6.15` | rest9 | Ten says I got you all beat. | Ten says I got you all beat! | not needed | passed |
+| `A6.16` | rest9 | Twenty, let's lose the tourists. | 20. Let's lose the tourists. | not needed | passed |
 | `A6.18` | rest9 | Bet. | Bet. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A6.23` | rest9 | Bet! | That! | Bet! | passed |
 | `A6.29` | rest9 | Call. | Call. | not needed | passed |

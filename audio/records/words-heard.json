@@ -61145,6 +61145,82 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:46 PM MT",
    "file": "out/work/sound/rest-cuts/A8.13.take1/A8.13.wav"
+  },
+  "6e32b6f7b0b4d7bff7e4df76087c89824593d35c458f3aad4a2f464b257fa6d7:small.en": {
+   "text": "Twenty! Let's lose the tourists!",
+   "words": [
+    {
+     "w": "Twenty!",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.291
+    },
+    {
+     "w": "Let's",
+     "start": 0.9,
+     "end": 1.22,
+     "p": 0.974
+    },
+    {
+     "w": "lose",
+     "start": 1.22,
+     "end": 1.4,
+     "p": 0.941
+    },
+    {
+     "w": "the",
+     "start": 1.4,
+     "end": 1.7,
+     "p": 0.987
+    },
+    {
+     "w": "tourists!",
+     "start": 1.7,
+     "end": 2.14,
+     "p": 0.882
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:48 PM MT",
+   "file": "audio/voice/source/A6.16.take1.wav"
+  },
+  "1e72711569c442bf11ad12501fbb1204538fd35105638f7b64a99a5409f30459:small.en": {
+   "text": "20. Let's lose the tourists.",
+   "words": [
+    {
+     "w": "20.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.543
+    },
+    {
+     "w": "Let's",
+     "start": 0.9,
+     "end": 1.2,
+     "p": 0.948
+    },
+    {
+     "w": "lose",
+     "start": 1.2,
+     "end": 1.36,
+     "p": 0.853
+    },
+    {
+     "w": "the",
+     "start": 1.36,
+     "end": 1.66,
+     "p": 0.985
+    },
+    {
+     "w": "tourists.",
+     "start": 1.66,
+     "end": 2.12,
+     "p": 0.906
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:48 PM MT",
+   "file": "out/work/sound/rest-cuts/A6.16.take1/A6.16.wav"
   }
  },
  "rows": {
@@ -86204,6 +86280,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:46 PM MT"
+  },
+  "A6.16": {
+   "id": "A6.16",
+   "piece": "rest9",
+   "take": "A6.16.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Twenty, let's lose the tourists.",
+   "cut": {
+    "file": "audio/voice/source/A6.16.take1.wav",
+    "start": 0.03,
+    "end": 2.6
+   },
+   "sha256": "1e72711569c442bf",
+   "first": {
+    "model": "small.en",
+    "heard": "20. Let's lose the tourists.",
+    "pass": true,
+    "want": [
+     "twenty",
+     "lets",
+     "lose",
+     "the",
+     "tourists"
+    ],
+    "got": [
+     "twenty",
+     "lets",
+     "lose",
+     "the",
+     "tourists"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:48 PM MT"
   }
  }
 }

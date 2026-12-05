@@ -5935,6 +5935,59 @@
     ]
    }
   },
+  "A6.16": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.16",
+     "seconds": 2.57,
+     "loop": null,
+     "lufs": -17.9,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "A6.16",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.16.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.45
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "Twenty,",
+      "start": 0.04,
+      "end": 0.402
+     },
+     {
+      "w": "let's",
+      "start": 0.843,
+      "end": 1.084
+     },
+     {
+      "w": "lose",
+      "start": 1.185,
+      "end": 1.466
+     },
+     {
+      "w": "the",
+      "start": 1.546,
+      "end": 1.626
+     },
+     {
+      "w": "tourists.",
+      "start": 1.727,
+      "end": 2.289
+     }
+    ]
+   }
+  },
   "A6.18": {
    "kind": "line",
    "pieces": [
@@ -58420,6 +58473,108 @@
       },
       "lufs": -18.2,
       "timing": "public/audio/mp3/voice/A6.15.json"
+     }
+    }
+   },
+   {
+    "id": "A6.16",
+    "piece": "A6.16",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.16.wav",
+    "gainDb": 0,
+    "seconds": 2.57,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.45
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "Twenty,",
+       "by": 0.377,
+       "timing": 0.417,
+       "tool": 0.04
+      },
+      "end": {
+       "w": "let's",
+       "by": 0.086,
+       "timing": 1.17,
+       "tool": 1.084
+      }
+     },
+     "words": [
+      {
+       "w": "Twenty,",
+       "start": 0.04,
+       "end": 0.402
+      },
+      {
+       "w": "let's",
+       "start": 0.843,
+       "end": 1.084
+      },
+      {
+       "w": "lose",
+       "start": 1.185,
+       "end": 1.466
+      },
+      {
+       "w": "the",
+       "start": 1.546,
+       "end": 1.626
+      },
+      {
+       "w": "tourists.",
+       "start": 1.727,
+       "end": 2.289
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.16.ogg",
+      "bytes": 22442,
+      "sha256": "1e389f0944c54167",
+      "seconds": 2.57,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 123360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.570 s on disk against 2.570 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.9,
+      "timing": "public/audio/opus/voice/A6.16.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.16.mp3",
+      "bytes": 21140,
+      "sha256": "a9fdd5e8af40ef4b",
+      "seconds": 2.57,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 123360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.570 s on disk against 2.570 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/mp3/voice/A6.16.json"
      }
     }
    },
