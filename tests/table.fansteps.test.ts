@@ -18,16 +18,27 @@
 //     the hold, in the last three ticks of a way of 12: Sal's up to 178 degrees in a tick. With the turn held
 //     to 30 degrees a tick and the step to 60 mm the card begins to stand farther out. MEASURED on the six
 //     runs (seeds 2, 5, 9, rough and film, the same on both tiers): Sal 194.7, 194.8, 194.8 mm; Vince 130.0,
-//     132.4, 132.4; Donnie 77.8, 77.0, 77.0;
+//     132.4, 132.4 (100.4, 102.7, 100.9 since the show's commit, below); Donnie 77.8, 77.0, 77.0. A card on
+//     the show's turn (below) stands on the felt at its place in the row, by the rule's own words not in the
+//     hand: it is left out of this line and held by its own test;
 //   - THE TURN (the lead's B1037 (2) and B1066, Dec 5, 2026): no card on a way between a man's row and his
 //     hand turns more than 30 degrees in one tick (the angle of the card's whole turn between two neighbouring
-//     ticks; a step counts if the card was on a way on either). Held here for Sal and Donnie on this night.
+//     ticks; a step counts if the card was on a way on either). Held here for every man on this night.
 //     MEASURED on the code before `qWayTurn` (cards.ts), seed 2: Sal 938 of 6,385 steps over 30, Vince 117 of
-//     1,873, Donnie 385 of 2,590, the most 178.0. After: Sal 0, Donnie 0; Vince 28, all in "show his cards"
-//     on the tick his body steps (his hand turns over in one step of his clip with his five cards on their
-//     way down from it, the most 90.6 degrees), and on seed 5 Donnie's five cards turned face up where they
-//     lie in his row at tick 52212, 180.0. Both are the show's, which the lead has ruled its own commit after
-//     this one: Vince's count is read and printed here and held with that commit.
+//     1,873, Donnie 385 of 2,590, the most 178.0. After it: Sal 0, Donnie 0; Vince 28 (58 and 100 on seeds 5
+//     and 9), all in "show his cards" on the tick his body steps: his hand turns over in one step of his clip
+//     with his five cards on their way down from it, the most 90.6 degrees.
+//     A CHANGED CLAIM WITH THE SHOW'S COMMIT (the lead's B1084 (1), Dec 5, 2026): Vince is held too, 0. A card
+//     going down takes its turn from the hand as it stood on the tick it was laid (draw.ts, `carryFan`; its
+//     place is still the hand's of the tick), as B960 (2) rules for cards that leave on a path.
+//     AND THE CARDS THAT LEAVE A HAND ON A PATH with their way still on them (a discard, a fold, a gather out
+//     of the hand: `wayFromOf`) are read here as drawn and held at 0 over 30 degrees for every man. MEASURED
+//     before `rideWayPose` took the way's own turn, list read, rough: seed 2 Sal 161 of 873 steps over 30,
+//     Donnie 47 of 738, Vince 0 of 818; seed 9 Sal 316 of 1,717, Donnie 88 of 1,092, Vince 1 of 1,530; the
+//     most 130.4 degrees.
+//   - THE SHOW'S TURN (the lead's B1066 (1)): a card the game turns face up where it lies in a man's row
+//     turns over SHOW_TURN_TICKS ticks, not in one. Its own test below (seed 5: Donnie's five at tick 52212,
+//     180.0 degrees in one tick before).
 //     WHY THE TURN ABOUT THE NORMAL IS CUT WHERE IT IS (cards.ts, `faceTurnOf`): for a card not turned face up
 //     it is taken between -90 and 270 degrees (Sal's reads 140 to 200, Vince's and Donnie's -40 to 60: the
 //     shorter way would flip for Sal from one tick to the next as his hand moves); for a card the game has
@@ -73,7 +84,8 @@ import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
 import { FACE_AWAY_DEGREES, FACE_BACK_DEGREES, SEAT_HEAD_PLACES, faceToSeat } from "../src/scenes/men/holds";
 import { readTheList } from "../src/sound/testing/listread";
-import { FAN_WAY_TICKS, wayFromOf, wayShareOf } from "../src/scenes/table/cards";
+import { FAN_WAY_TICKS, SHOW_TURN_TICKS, rowCardPose, showTurnPose, wayFromOf, wayShareOf } from "../src/scenes/table/cards";
+import { kindOf, qTurn } from "../src/scenes/table/kinds";
 import { drawnOnMove } from "../src/scenes/table/onmove";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
 import { joinVince } from "../src/scenes/vince/built/man";
@@ -107,8 +119,10 @@ const TURN_MOST_DEGREES = 30;
 const IN_HAND_M = 0.15;
 /** The same for a card on its way between row and hand (the lead's B1066 (2): a changed claim, see the head of this file). */
 const ON_WAY_M = 0.25;
-/** The men whose turn on a way is held by this commit; Vince's comes with the show's (see the head of this file). */
-const TURN_HELD: readonly Man[] = ["Sal", "Donnie"];
+/** The men whose turn on a way is held: every man since the show's commit (see the head of this file). */
+const TURN_HELD: readonly Man[] = MEN;
+/** Steps of a card that left a hand on a path, read in the night at the least, by man (MEASURED seed 2: 873, 818, 738). */
+const RIDE_STEPS_LEAST = 300;
 
 /** The three built men and the table of the rough tier, built into one root as the page builds them. */
 const sceneOf = async () => {
@@ -204,6 +218,15 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       let turnWentMost = 0;
       let turnWentAt = "";
       let turnAt = "";
+      // The show's turn (a card turned face up where it lies in his row): its steps, and the steps it stood on.
+      const showSteps: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      const showStands: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      // The cards that left a hand on a path with the way still on them: their turn in a tick, as drawn.
+      let rides = new Map<string, THREE.Quaternion>();
+      const rideSteps: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      const rideOver: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      let rideMost = 0;
+      let rideAt = "";
       // NO FACE TO THE SEAT, BY MAN (the lead's B1008): of his cards not turned face up, the least angle of the
       // face's normal to the line to any of the ten tested places of the seat's box, in the night and on a way
       // between row and hand alone; the steps read on a way; the steps under FACE_BACK_DEGREES.
@@ -226,10 +249,16 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
         ticks += 1;
         const holdNow = holdAt();
         // His cards that no path moves: in his fan, and in his row (where a fan is laid and taken up from).
-        const his = new Map<string, { man: Man; hid: boolean; way: boolean }>();
+        const his = new Map<string, { man: Man; hid: boolean; way: boolean; show: boolean }>();
+        // The cards a path moves with some of their way from a man's hand still on them (a fold, a discard, a gather).
+        const riders = new Map<string, Man>();
         for (const t of world.things.list) {
+          if (t.kind === "card" && t.data.path && t.where !== "away") {
+            const from = wayFromOf(t);
+            if (from && (MEN as readonly string[]).includes(from.seat)) riders.set(t.id, from.seat as Man);
+          }
           if (t.kind !== "card" || (t.data.spot !== "fan" && t.data.spot !== "row") || t.data.path || t.where === "away" || !(MEN as readonly string[]).includes(String(t.data.seat))) continue;
-          his.set(t.id, { man: t.data.seat as Man, hid: t.data.faceUp !== true, way: typeof t.data.fanUp === "number" });
+          his.set(t.id, { man: t.data.seat as Man, hid: t.data.faceUp !== true, way: typeof t.data.fanUp === "number", show: typeof t.data.showUp === "number" });
         }
         const upNow = new Map<string, number>();
         for (const [id, card] of his) {
@@ -271,10 +300,32 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
         const now = new Map<string, [number, number, number]>();
         const turnsNow = new Map<string, THREE.Quaternion>();
         const waysNow = new Set<string>();
-        if (his.size > 0) {
+        const ridesNow = new Map<string, THREE.Quaternion>();
+        if (his.size > 0 || riders.size > 0) {
           cards.updateWorldMatrix(true, false);
           const rows = cards.userData.rows as string[];
           for (let r = 0; r < cards.count; r++) {
+            const rider = riders.get(rows[r] ?? "");
+            if (rider) {
+              // A card that left his hand on a path, as drawn: its turn in the tick while the way is on it.
+              cards.getMatrixAt(r, m);
+              m.premultiply(cards.matrixWorld);
+              if (Math.hypot(m.elements[4]!, m.elements[5]!, m.elements[6]!) > 0) {
+                const to = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(m));
+                const from = rides.get(rows[r]!) ?? turns.get(rows[r]!);
+                if (from) {
+                  const deg = (from.angleTo(to) * 180) / Math.PI;
+                  rideSteps[rider] += 1;
+                  if (deg > TURN_MOST_DEGREES) rideOver[rider] += 1;
+                  if (deg > rideMost) {
+                    rideMost = deg;
+                    rideAt = `tick ${world.tick}, ${rows[r]}, ${rider} doing "${world.men[rider].action}"`;
+                  }
+                }
+                ridesNow.set(rows[r]!, to);
+              }
+              continue;
+            }
             const card = his.get(rows[r] ?? "");
             if (!card) continue;
             const man = card.man;
@@ -288,12 +339,13 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
             // How far it turned in the tick, on its way.
             const turnedTo = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(m));
             const turnedFrom = turns.get(rows[r]!);
-            if ((card.way || waysWas.has(rows[r]!)) && turnedFrom) {
+            if ((card.way || card.show || waysWas.has(rows[r]!)) && turnedFrom) {
               const deg = (turnedFrom.angleTo(turnedTo) * 180) / Math.PI;
               turnSteps[man] += 1;
               if (deg > TURN_MOST_DEGREES) turnOver[man] += 1;
               const went = upNow.get(rows[r]!) !== upBefore.get(rows[r]!);
               if (went && deg > TURN_MOST_DEGREES) turnOverWent[man] += 1;
+              if (card.show) showSteps[man] += 1;
               if (went && deg > turnWentMost) {
                 turnWentMost = deg;
                 turnWentAt = `tick ${world.tick}, ${rows[r]}, ${man} doing "${world.men[man].action}"`;
@@ -304,15 +356,18 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
               }
             }
             turnsNow.set(rows[r]!, turnedTo);
-            if (card.way) waysNow.add(rows[r]!);
+            if (card.way || card.show) waysNow.add(rows[r]!);
             if (card.way) onWay += 1;
             // A card's own y is its face: a card that lies has it up or down.
-            if (Math.abs(e[5]! / size) <= 0.9) {
+            // A card on the show's turn stands where it lies in his row for the ticks of the turn (B1066, 1): it is
+            // not a card of the hand, and is left out of the line of the standing cards. Counted by man.
+            if (card.show && Math.abs(e[5]! / size) <= 0.9) showStands[man] += 1;
+            if (!card.show && Math.abs(e[5]! / size) <= 0.9) {
               const toHold = Math.hypot(at[0] - holdNow[man].x, at[1] - holdNow[man].y, at[2] - holdNow[man].z);
               if (!card.way) endsFar[man] = Math.max(endsFar[man], toHold);
               else if (toHold > standsFar[man].m) standsFar[man] = { m: toHold, at: `tick ${world.tick}, ${rows[r]}, "${world.men[man].action}", ${card.way ? "on its way" : "at an end"}` };
             }
-            if (Math.abs(e[5]! / size) <= 0.9 && Math.hypot(at[0] - holdNow[man].x, at[1] - holdNow[man].y, at[2] - holdNow[man].z) > (card.way ? ON_WAY_M : IN_HAND_M)) {
+            if (!card.show && Math.abs(e[5]! / size) <= 0.9 && Math.hypot(at[0] - holdNow[man].x, at[1] - holdNow[man].y, at[2] - holdNow[man].z) > (card.way ? ON_WAY_M : IN_HAND_M)) {
               far += 1;
               farAt ||= `tick ${world.tick}, ${rows[r]}, ${man} doing "${world.men[man].action}"`;
             }
@@ -355,6 +410,7 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
         }
         before = now;
         turns = turnsNow;
+        rides = ridesNow;
         waysWas = waysNow;
         holdWas = holdNow;
       }
@@ -381,8 +437,13 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
         `MEASURED the same night, a card not turned face up against the ten places of the seat's box, by man: ${MEN.map((m) => `${m}: under ${FACE_BACK_DEGREES} degrees at ${faces[m].under} steps, the least ${faces[m].least.toFixed(1)} (${faces[m].at}); on a way between row and hand ${faces[m].onWay} steps, the least there ${faces[m].wayLeast.toFixed(1)}`).join("; ")}`,
       );
       console.log(`MEASURED the same night, a card's turn in one tick on a way to or from a man's hand: over ${TURN_MOST_DEGREES} degrees ${MEN.map((m) => `${m} ${turnOver[m]} of ${turnSteps[m]} steps (${turnOverWent[m]} of them on a tick the way went on)`).join(", ")}; the most ${turnMost.toFixed(1)} degrees at ${turnAt}; the most on a tick the way went on ${turnWentMost.toFixed(1)} at ${turnWentAt}`);
-      // Every man, on the ticks the way itself goes on (the way's own turn; what is left of Vince's is on the tick his body steps).
+      // Every man, on the ticks the way itself goes on (the way's own turn).
       for (const m of MEN) expect(turnOverWent[m], `${m}: steps of a card turned over ${TURN_MOST_DEGREES} degrees on a tick its way went on; the most ${turnWentMost.toFixed(1)} at ${turnWentAt}`).toBe(0);
+      console.log(`MEASURED the same night, the show's turn (a card turned face up where it lies in a man's row): steps read ${MEN.map((m) => `${m} ${showSteps[m]}`).join(", ")}; of them with the card standing ${MEN.map((m) => `${m} ${showStands[m]}`).join(", ")}. A card that left a hand on a path with its way still on it, its turn in one tick as drawn: over ${TURN_MOST_DEGREES} degrees ${MEN.map((m) => `${m} ${rideOver[m]} of ${rideSteps[m]} steps`).join(", ")}; the most ${rideMost.toFixed(1)} degrees at ${rideAt}`);
+      for (const m of MEN) {
+        expect(rideSteps[m], `${m}: steps read of a card that left his hand on a path with its way still on it`).toBeGreaterThan(RIDE_STEPS_LEAST);
+        expect(rideOver[m], `${m}: steps of a card that left his hand on a path turned over ${TURN_MOST_DEGREES} degrees in one tick; the most of the night ${rideMost.toFixed(1)} at ${rideAt}`).toBe(0);
+      }
       for (const m of TURN_HELD) {
         expect(turnSteps[m], `${m}: steps of a card read on a way`).toBeGreaterThan(1000);
         expect(turnOver[m], `${m}: steps of a card on its way turned over ${TURN_MOST_DEGREES} degrees in one tick; the most of the night ${turnMost.toFixed(1)} at ${turnAt}`).toBe(0);
@@ -544,4 +605,132 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       scene.dispose();
     }
   }, 300000);
+
+  // THE SHOW'S TURN (the lead's B1066 (1), Dec 5, 2026). A man whose cards lie face down in his row when the
+  // game shows his hand has them turned face up where they lie. That was one tick: MEASURED on the list-read
+  // night of seed 5, both tiers, Donnie's five cards 180.0 degrees at tick 52212 (and Vince's five once in
+  // the same night). Now each turns about its own long side over SHOW_TURN_TICKS ticks (cards.ts,
+  // `showTurnPose`), its middle over its slot's place and its lower edge on the felt.
+  // The case is found from the world, not by its tick (the tick is the night's, and the night is the list's):
+  // the first tick of the nights of SHOW_SEEDS, in that order, on which a card that lay face down in a man's
+  // row, on no way and no path, is face up in the same row. Then the same night is stepped to two ticks
+  // before it with nothing drawn and drawn at every tick from there (the drawer keeps nothing: B818, 3).
+  it("the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt", async () => {
+    const SHOW_SEEDS = [5, 2, 9] as const;
+    await readTheList();
+    const scene = await sceneOf();
+    try {
+      const liesDown = (t: World["things"]["list"][number]): boolean =>
+        t.kind === "card" && (MEN as readonly string[]).includes(String(t.data.seat)) && t.data.spot === "row" && !t.data.path && t.where !== "away" && t.heldBy === null && t.data.faceUp !== true && typeof t.data.fanUp !== "number";
+      const turnedUp = (t: World["things"]["list"][number]): boolean =>
+        t.kind === "card" && t.data.spot === "row" && !t.data.path && t.where !== "away" && t.heldBy === null && t.data.faceUp === true && !(typeof t.data.fanUp === "number" && t.data.fanUp > 0);
+      let found: { seed: number; tick: number; ids: string[]; man: Man } | null = null;
+      for (const seed of SHOW_SEEDS) {
+        const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+        const w: World = night.engine.world;
+        let down = new Set<string>();
+        for (let i = 0; i < 400000 && !w.game.over && !found; i++) {
+          night.engine.step(1);
+          const ids = w.things.list.filter((t) => down.has(t.id) && turnedUp(t)).map((t) => t.id);
+          if (ids.length > 0) found = { seed, tick: w.tick, ids, man: w.things.list.find((t) => t.id === ids[0])!.data.seat as Man };
+          down = new Set(w.things.list.filter(liesDown).map((t) => t.id));
+        }
+        if (found) break;
+      }
+      expect(found, `a man's cards turned face up where they lay in his row, in the nights of seeds ${SHOW_SEEDS.join(", ")}`).not.toBeNull();
+      const { seed, tick, ids, man } = found!;
+      const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world: World = night.engine.world;
+      while (world.tick < tick - 2) night.engine.step(1);
+      const size = kindOf("card").size;
+      const m = new THREE.Matrix4();
+      const corner = new THREE.Vector3();
+      const was = new Map<string, THREE.Quaternion>();
+      const turnedOn = new Map<string, number>();
+      let most = 0;
+      let mostAt = "";
+      let offPlace = 0;
+      let lowest = Infinity;
+      let highest = 0;
+      const faceY = new Map<string, number[]>();
+      const READ_TICKS = SHOW_TURN_TICKS + 8;
+      for (let i = 0; i < READ_TICKS + 1; i++) {
+        night.engine.step(1);
+        scene.draw(world, seed);
+        scene.cards.updateWorldMatrix(true, false);
+        const rows = scene.cards.userData.rows as string[];
+        for (const id of ids) {
+          const r = rows.indexOf(id);
+          expect(r, `${id} is drawn at tick ${world.tick}`).toBeGreaterThanOrEqual(0);
+          scene.cards.getMatrixAt(r, m);
+          m.premultiply(scene.cards.matrixWorld);
+          const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(m));
+          const t = world.things.list.find((x) => x.id === id)!;
+          const place = rowCardPose(man, Number(t.data.slot), true).p;
+          const felt = place[1] - size[1] / 2;
+          offPlace = Math.max(offPlace, Math.hypot(m.elements[12]! - place[0], m.elements[14]! - place[2]));
+          for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) lowest = Math.min(lowest, corner.set((sx * size[0]) / 2, (sy * size[1]) / 2, (sz * size[2]) / 2).applyMatrix4(m).y - felt);
+          highest = Math.max(highest, m.elements[13]! - felt);
+          const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q).y;
+          faceY.set(id, [...(faceY.get(id) ?? []), up]);
+          const b = was.get(id);
+          if (b) {
+            const deg = (b.angleTo(q) * 180) / Math.PI;
+            if (deg > 1) turnedOn.set(id, (turnedOn.get(id) ?? 0) + 1);
+            if (deg > most) {
+              most = deg;
+              mostAt = `${id} at tick ${world.tick}`;
+            }
+          }
+          was.set(id, q);
+        }
+      }
+      const ticksTurned = [...turnedOn.values()];
+      console.log(
+        `MEASURED rough, seed ${seed}, the list read: at tick ${tick} ${ids.length} cards of ${man}'s (${ids.join(", ")}) are turned face up where they lay in his row; drawn at every tick from tick ${tick - 1} to ${world.tick}: the most a card turned in one tick ${most.toFixed(1)} degrees (${mostAt}); each turned on ${Math.min(...ticksTurned)} to ${Math.max(...ticksTurned)} ticks; its middle off its slot's place on the felt ${(offPlace * 1000).toFixed(2)} mm at the most; its lowest corner ${(lowest * 1000).toFixed(2)} mm from the felt at the lowest; its middle ${(highest * 1000).toFixed(1)} mm over the felt at the highest`,
+      );
+      expect(ids.length, "cards turned").toBeGreaterThanOrEqual(1);
+      expect(most, `the most a card turned in one tick: ${mostAt}`).toBeLessThanOrEqual(TURN_MOST_DEGREES);
+      expect(Math.min(...ticksTurned), "ticks the turn took").toBeGreaterThanOrEqual(6);
+      expect(ticksTurned.length, "every card of them turned").toBe(ids.length);
+      expect(offPlace, "the card's middle stays over its place on the felt").toBeLessThan(0.001);
+      expect(lowest, "no corner under the felt").toBeGreaterThan(-0.0005);
+      for (const id of ids) {
+        const ys = faceY.get(id)!;
+        expect(ys[0]!, `${id} lay face down on the tick before`).toBeLessThan(-0.99);
+        expect(ys[ys.length - 1]!, `${id} lies face up at the end`).toBeGreaterThan(0.99);
+      }
+    } finally {
+      scene.dispose();
+    }
+  }, 300000);
+
+  it("the show's turn in closed form: from face down to face up about the card's long side in equal steps, the lower edge on the felt", () => {
+    const size = kindOf("card").size;
+    for (const man of MEN) {
+      const down = rowCardPose(man, 2, false);
+      const up = rowCardPose(man, 2, true);
+      const first = showTurnPose(man, 2, 0);
+      const last = showTurnPose(man, 2, 1);
+      const angle = (a: readonly number[], b: readonly number[]): number => (new THREE.Quaternion(a[0], a[1], a[2], a[3]).angleTo(new THREE.Quaternion(b[0], b[1], b[2], b[3])) * 180) / Math.PI;
+      expect(angle(first.q, down.q), `${man}: at 0 it lies as the row has it face down`).toBeLessThan(0.01);
+      expect(angle(last.q, up.q), `${man}: at 1 it lies as the row has it face up`).toBeLessThan(0.01);
+      expect(Math.hypot(first.p[0] - down.p[0], first.p[1] - down.p[1], first.p[2] - down.p[2])).toBeLessThan(1e-9);
+      expect(Math.hypot(last.p[0] - up.p[0], last.p[1] - up.p[1], last.p[2] - up.p[2])).toBeLessThan(1e-9);
+      for (let k = 1; k <= SHOW_TURN_TICKS; k++) {
+        const a = showTurnPose(man, 2, (k - 1) / SHOW_TURN_TICKS);
+        const b = showTurnPose(man, 2, k / SHOW_TURN_TICKS);
+        expect(angle(a.q, b.q), `${man}: step ${k}`).toBeCloseTo(180 / SHOW_TURN_TICKS, 3);
+        expect(angle(a.q, b.q)).toBeLessThanOrEqual(TURN_MOST_DEGREES);
+        // The long side does not turn, and the lower long edge is at the felt.
+        const long = qTurn(b.q, [0, 0, 1]);
+        const longDown = qTurn(down.q, [0, 0, 1]);
+        expect(Math.abs(long[0] * longDown[0] + long[1] * longDown[1] + long[2] * longDown[2]), `${man}: step ${k}, the long side`).toBeGreaterThan(0.999999);
+        const wide = qTurn(b.q, [1, 0, 0]);
+        const edge = b.p[1] - Math.abs(wide[1]) * (size[0] / 2);
+        expect(Math.abs(edge - up.p[1]), `${man}: step ${k}, the lower edge's middle line over the felt`).toBeLessThan(size[1]);
+        expect(Math.hypot(b.p[0] - up.p[0], b.p[2] - up.p[2])).toBeLessThan(1e-9);
+      }
+    }
+  });
 });

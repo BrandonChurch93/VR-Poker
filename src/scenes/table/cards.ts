@@ -629,13 +629,6 @@ export const salCardPoseFor = (
  * other end on the very tick: one step of the whole way.
  */
 export const FAN_WAY_TICKS = 12;
-/**
- * On its way a card stays turned as it lies in the row until its middle is this near the man's left hold,
- * metres, and is turned to stand in the fan over the rest of the way: a card that stands is in his hand
- * (tests/join.oneglass.test.ts holds a standing card's middle within 0.15 m of his left hold).
- */
-export const FAN_TURN_NEAR_M = 0.13;
-
 /** How much of the way is gone, 0 to 1, `ticks` ticks after the fan was laid down or taken up (0 on that tick). */
 export const fanWayShare = (ticks: number): number => Math.min(1, (Math.max(0, ticks) + 1) / FAN_WAY_TICKS);
 
@@ -660,7 +653,7 @@ const TWIST_CUT = (270 * Math.PI) / 180;
  */
 const TWIST_CUT_OPEN = (60 * Math.PI) / 180;
 /** The two parts of the turn from `a` to `b`: the swing of the face's normal (about `about`, radians) and the turn about the normal (`twist`, radians); null where the normals are the same or opposite. */
-const faceTurnOf = (a: Quat, b: Quat, open = false): { na: Vec3; about: Vec3; swing: number; twist: number } | null => {
+const faceTurnOf = (a: Quat, b: Quat, open = false, near?: number): { na: Vec3; about: Vec3; swing: number; twist: number } | null => {
   const na = qTurn(a, [0, 1, 0]);
   const nb = qTurn(b, [0, 1, 0]);
   const axis = cross(na, nb);
@@ -680,7 +673,9 @@ const faceTurnOf = (a: Quat, b: Quat, open = false): { na: Vec3; about: Vec3; sw
   // go the other way round from one tick to the next as his hand moves: it is the way that is more than -90
   // and at the most 270 degrees (for a card turned face up, `open`: more than -300 and at the most 60).
   let twist = 2 * Math.atan2(rest[0] * nb[0] + rest[1] * nb[1] + rest[2] * nb[2], rest[3]);
-  const cut = open ? TWIST_CUT_OPEN : TWIST_CUT;
+  // `near`: the way round that is nearest to this turn (a card on a path, whose lying turn is the path's and
+  // not the row's: it goes round the way a card of the row would, `rideWayPose`).
+  const cut = near !== undefined && Number.isFinite(near) ? near + Math.PI : open ? TWIST_CUT_OPEN : TWIST_CUT;
   while (twist > cut) twist -= 2 * Math.PI;
   while (twist <= cut - 2 * Math.PI) twist += 2 * Math.PI;
   return { na, about, swing, twist };
@@ -713,10 +708,10 @@ export const WAY_TURN_DEGREES = 26;
  * WAY_TURN_DEGREES a tick allows; the turn about its own normal (which does not stand the card up) goes from
  * the way's start, as fast as that allows before the swing begins and with what is left of it beside the swing.
  */
-export const qWayTurn = (a: Quat, b: Quat, s: number, steps: number, open = false): Quat => {
-  const t = faceTurnOf(a, b, open);
+export const qWayTurn = (a: Quat, b: Quat, s: number, steps: number, open = false, mostDegrees = WAY_TURN_DEGREES, near?: number): Quat => {
+  const t = faceTurnOf(a, b, open, near);
   if (!t) return qBetween(a, b, s);
-  const most = (WAY_TURN_DEGREES * Math.PI) / 180;
+  const most = (mostDegrees * Math.PI) / 180;
   const n = Math.max(1, Math.round(steps));
   const twistAll = Math.abs(t.twist);
   let k = Math.min(n, Math.max(1, Math.ceil(t.swing / most)));
@@ -742,18 +737,58 @@ const WAY_TURN_STEPS = (FAN_WAY_TICKS * 3) / 4;
  * A fan card on its way: `share` of the straight line from its place in the row to its place in the hand (0 the
  * row, 1 the hand), turned by the way's own rule (`qWayTurn`: no more than WAY_TURN_DEGREES a tick; the lead's
  * B1037 (2) and B1066, Dec 5, 2026). `open`: the game has turned the card face up. Until this rule the card
- * kept the row's turn while its middle was farther than FAN_TURN_NEAR_M from the man's left hold (`holdL`) and
+ * kept the row's turn while its middle was farther than 0.13 m from the man's left hold (`holdL`) and
  * took the whole of it over the rest, the last three ticks of the way: MEASURED on the night of seed 2, Sal
  * 938 of 6,385 steps over 30 degrees in a tick, Vince 117 of 1,873, Donnie 385 of 2,590, the most 178.0.
- * A card that leaves the hand on a path keeps that nearness (`rideWayPose`).
+ * A card that leaves the hand on a path is turned by the same rule (`rideWayPose`).
  */
 export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readonly<Vec3>, open = false): Pose => {
   const s = Math.min(1, Math.max(0, share));
   if (s >= 1) return inHand;
   if (s <= 0) return row;
   const p: Vec3 = [row.p[0] + (inHand.p[0] - row.p[0]) * s, row.p[1] + (inHand.p[1] - row.p[1]) * s, row.p[2] + (inHand.p[2] - row.p[2]) * s];
-  void holdL; // kept in the call for `rideWayPose`'s form; the way's turn does not read it
+  void holdL; // kept in the call's form; the way's turn does not read it
   return { p, q: qWayTurn(row.q, inHand.q, s, WAY_TURN_STEPS, open) };
+};
+
+/**
+ * THE SHOW'S TURN (the lead's B1066 (1), Dec 5, 2026). A man's card that lies in his row and is turned face up
+ * by the game ("show his cards" with his cards down already) is turned over where it lies in SHOW_TURN_TICKS
+ * ticks, 180 / 7 = 25.7 degrees a tick, not in one. MEASURED before, list-read night of seed 5 on both tiers:
+ * Donnie's five cards 180.0 degrees in the one tick 52212. How far it has turned is in the world
+ * (`data.showUp`, ticks gone; moved by `stepFanWays`), so the drawer keeps nothing (B818, 3).
+ */
+export const SHOW_TURN_TICKS = 7;
+const CARD_WIDE = kindOf("card").size[0];
+/**
+ * Such a card `share` of its turn over (0 face down, 1 face up): at its slot's place in the row, turned about
+ * its own long axis, its middle lifted by what keeps its lower long edge on the felt. The cards of a row turn
+ * together, so they stay side by side like the slats of a blind and none goes through its neighbour.
+ */
+export const showTurnPose = (seat: SeatName, slot: number, share: number): Pose => {
+  const s = Math.min(1, Math.max(0, share));
+  const lying = rowCardPose(seat, slot, true);
+  if (s >= 1) return lying;
+  const angle = Math.PI * (1 - s);
+  return { p: [lying.p[0], lying.p[1] + (CARD_WIDE / 2) * Math.sin(angle), lying.p[2]], q: qUnit(qMul(qAxis([0, 1, 0], ROWS[seat].yaw), qAxis([0, 0, 1], angle))) };
+};
+/**
+ * Begins the show's turn of a card that lay face down in a man's row and has just been turned face up. The
+ * world's card lies where it lay, face up, at rest (a card stood on its edge in the world would be woken and
+ * dropped by the free things' step: MEASURED, 9.4 mm under the felt by the last tick of the turn); the turn
+ * is drawn from `data.showUp` (`showTurnOf`, draw.ts).
+ */
+export const beginShowTurn = (t: Thing): void => {
+  if (t.kind !== "card" || spotOf(t) !== "row" || t.data.path || t.heldBy !== null || t.where === "away") return;
+  if (!((t.data.seat as SeatName) in ROWS)) return;
+  t.data.showUp = 0;
+};
+/** Where a card on the show's turn is drawn (null for every other card): by the world's `data.showUp` alone. */
+export const showTurnOf = (t: Readonly<Thing>): Pose | null => {
+  if (!t || t.kind !== "card" || typeof t.data?.showUp !== "number" || !Number.isFinite(t.data.showUp)) return null;
+  const seat = t.data.seat as SeatName;
+  if (spotOf(t) !== "row" || t.data.path || t.heldBy !== null || t.where === "away" || t.data.faceUp !== true || !(seat in ROWS)) return null;
+  return showTurnPose(seat, Number(t.data.slot), t.data.showUp / SHOW_TURN_TICKS);
 };
 
 const WAY_KEYS = ["fanUp", "fanOf", "fanDx", "fanDy", "fanDz", "fanI", "fanN", "fanSeat", "fanAt"] as const;
@@ -798,17 +833,24 @@ export const wayFromOf = (t: Readonly<Thing>): { seat: SeatName; i: number; n: n
 };
 /**
  * Where such a card is drawn: at `base` (its path's place with the world's ride on it: `drawnOnMove`, or `t.p`)
- * moved by what the built man's hand is away from the world's hand, as much as is left of the way; turned as in
- * the hand while it is near the hold (as `fanWayPose` turns a card of the row).
+ * moved by what the built man's hand is away from the world's hand, as much as is left of the way; turned by
+ * the way's own rule (`qWayTurn`, as `fanWayPose` turns a card of the row at the same share of its way, so a
+ * card put on a path in the middle of its way up or down goes on from the turn it had), from the fan as his
+ * hand held it (`inHand`) to the path's turn, going round as a card of his row would (`lying`: the turn of a
+ * card lying in his row). Its way is 12 ticks or more and takes a step on every tick, where the row's way
+ * takes 9: so its turn in a tick is 3/4 of WAY_TURN_DEGREES at the most, with the path's own turn of the card
+ * beside it. Until this rule (the lead's B1037 (2), Dec 5, 2026) it kept the path's turn while its middle was
+ * farther than 0.13 m from his left hold and took the whole turn inside that: MEASURED on the list-read
+ * nights of seeds 2, 5 and 9, of the steps of such cards as drawn, over 30 degrees in a tick Sal 161 of 873,
+ * 164 of 887 and 316 of 1,717, Donnie 47 of 738, 54 of 753 and 88 of 1,092, Vince 0, 0 and 1 of 1,530; the
+ * most 95.5, 113.7 and 130.4.
  */
-export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>, share: number, holdL: Readonly<Vec3>): Pose => {
+export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>, share: number, lying: Quat, open = false): Pose => {
   const s = Math.min(1, Math.max(0, share));
   if (s <= 0) return base;
   const p: Vec3 = [base.p[0] + (inHand.p[0] - worldHand[0]) * s, base.p[1] + (inHand.p[1] - worldHand[1]) * s, base.p[2] + (inHand.p[2] - worldHand[2]) * s];
-  const near = Math.hypot(p[0] - holdL[0], p[1] - holdL[1], p[2] - holdL[2]);
-  const end = Math.hypot(inHand.p[0] - holdL[0], inHand.p[1] - holdL[1], inHand.p[2] - holdL[2]);
-  const turn = near >= FAN_TURN_NEAR_M ? 0 : end >= FAN_TURN_NEAR_M ? s : Math.min(1, (FAN_TURN_NEAR_M - near) / (FAN_TURN_NEAR_M - end));
-  return { p, q: turn <= 0 ? base.q : qFaceBetween(base.q, inHand.q, turn) };
+  const round = faceTurnOf(lying, inHand.q, open)?.twist;
+  return { p, q: qWayTurn(base.q, inHand.q, s, WAY_TURN_STEPS, open, WAY_TURN_DEGREES, round) };
 };
 /**
  * A card with a way left has just been put on a path: the way is stretched so that it gives up RIDE_STEP_M a
@@ -946,6 +988,14 @@ export const stepFanWays = (things: ThingsSlice, bodySteps?: (seat: SeatName) =>
     const at = rowPlace(seat, Number(t.data.slot));
     layAt(things, t, at[0], at[1], qLying(ROWS[seat].yaw, t.data.faceUp === true));
   }
+  // The show's turn (`beginShowTurn`) goes on a tick; it ends when it is whole or the card is no longer one
+  // that lies face up in a man's row. The world's card is not moved by it (`showTurnOf` draws it).
+  for (const t of things.list) {
+    if (!t || t.kind !== "card" || typeof t.data?.showUp !== "number") continue;
+    const next = t.data.showUp + 1;
+    if (next < SHOW_TURN_TICKS && showTurnOf(t) !== null) t.data.showUp = next;
+    else delete t.data.showUp;
+  }
 };
 
 /** How far a man's card is from its place in his row (0) to its place in his hand (1) by `data.fanUp`. */
@@ -1005,7 +1055,7 @@ export const layFanDown = (things: ThingsSlice, seat: SeatName, faceUp: boolean)
  * The game's step lays a man's fan down: `layFanDown`, and each card laid starts its way down from the hand
  * (`stepFanWays`). `layFanDown` alone is a setting: the cards lie in the row at once.
  */
-export const layFanOnItsWay = (things: ThingsSlice, seat: SeatName, faceUp: boolean): Thing[] => {
+export const layFanOnItsWay = (things: ThingsSlice, seat: SeatName, faceUp: boolean, tick?: number): Thing[] => {
   const was = new Map<Thing, Vec3>();
   if (seat !== "You") for (const t of cardsAt(things, "fan", seat)) was.set(t, [t.p[0], t.p[1], t.p[2]]);
   const cards = layFanDown(things, seat, faceUp);
@@ -1023,6 +1073,10 @@ export const layFanOnItsWay = (things: ThingsSlice, seat: SeatName, faceUp: bool
       t.data.fanI = i;
       t.data.fanN = cards.length;
       t.data.fanSeat = seat;
+      // The tick it was laid on: its turn on the way down is from the hand as it stood then (the lead's
+      // B1084 (1); draw.ts, `holdLThen`), as a card that leaves on a path is drawn (B960, 2).
+      if (typeof tick === "number" && Number.isFinite(tick)) t.data.fanAt = tick;
+      else delete t.data.fanAt;
     });
   return cards;
 };
