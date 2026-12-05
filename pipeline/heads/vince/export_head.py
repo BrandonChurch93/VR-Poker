@@ -137,7 +137,9 @@ def ball(r, rings, cols=24, out_sign=0.0):
                 P.append((j, cols + j, cols + (j + 1) % cols))
             else:
                 P.append((i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols))
-            M.append(1 if th_all[i + 1] <= ia + 1e-9 else 0)       # the iris is one dark disc, as on F2: no ring round a pupil
+            # 2 the pupil, 1 the iris's ring round it, 0 the white. MEASURED on F2's rest tile (lead's B557, irisring.py in
+            # the jaw step's records): the ring reads 47.9 / 31.2 / 28.4 and the disc inside it 36.5 / 22.0 / 19.3
+            M.append(2 if th_all[i + 1] <= pa + 1e-9 else 1 if th_all[i + 1] <= ia + 1e-9 else 0)
     # at rest he looks up a little under his lids (eyes.restUpDeg): the ball is a ball, so turning it moves nothing but
     # the iris. It is built turned, so the node's own turn at rest stays nought and the page's turns (src/faces) add to it.
     up = math.radians(GEO["eye"].get("restUpDeg", 0.0))
@@ -198,13 +200,14 @@ def build_objects(H, names, ball_rings=10, one_draw=False):
         em = [clay("clay_eye", (1.0, 1.0, 1.0), vertex_colour=True, rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"])]
     else:
         em = [clay("clay_eye", GEO["colours"]["eye"], rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"]),
-              clay("clay_iris", GEO["colours"]["iris"], rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"])]
+              clay("clay_iris", GEO["colours"]["iris"], rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"]),
+              clay("clay_pupil", GEO["colours"]["pupil"], rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"])]
     for side, e in GEO["eyes"].items():
         V, P, M = ball(e["r"], ball_rings, out_sign=1.0 if side == "L" else -1.0)
         ob = new_object("eyeball_" + side, V, P, em, None if one_draw else M)
-        if one_draw:                                        # the two colours on the faces' corners, so the iris keeps its edge
+        if one_draw:                                        # the three colours on the faces' corners, so the iris and the pupil keep their edges
             ca = ob.data.color_attributes.new("Col", "FLOAT_COLOR", "CORNER")
-            per = np.array([(*GEO["colours"]["iris" if M[pl.index] else "eye"], 1.0) for pl in ob.data.polygons for _ in pl.loop_indices], dtype=np.float32)
+            per = np.array([(*GEO["colours"][("eye", "iris", "pupil")[M[pl.index]]], 1.0) for pl in ob.data.polygons for _ in pl.loop_indices], dtype=np.float32)
             ca.data.foreach_set("color", per.ravel())
         ob.location = e["c"]; ob.parent = head
         ob.data["castShadow"] = False                       # the head alone casts (lead's B460 (2)): read off the glTF mesh's extras

@@ -115,7 +115,7 @@ def lin(rgb):
     return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 
 
-COL = {k: lin(v) for k, v in SC["colours"].items() if k != "note"}
+COL = {k: lin(v) for k, v in SC["colours"].items() if not isinstance(v, str)}       # the notes are words
 
 # ------------------------------------------------------------------ the warped template
 D = np.load(os.path.join(OUT, "warped.npz"))
