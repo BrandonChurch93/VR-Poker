@@ -53,9 +53,6 @@ export interface TalkJoin {
   hasLineFile(lineId: string): boolean;
 }
 
-// Shipped laugh cue rows on the join when no manifest `lineSeconds` reader is wired (headless tests).
-const SHIPPED_LAUGH_FALLBACK = new Set(["D1.r01", "D1.r03", "D2.r04"]);
-
 // The join of each world's night, so `sayLine(world, lineId)` can be called with the world alone.
 const joins = new WeakMap<World, TalkJoin>();
 
@@ -101,7 +98,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
     },
     say: (world, _ctx, lineId) => join.sayLine(world, lineId),
     sirenDue: () => talk?.sirenDue() ?? false,
-    hasLineFile: (lineId) => (options.lineSeconds ? options.lineSeconds(lineId) !== undefined : SHIPPED_LAUGH_FALLBACK.has(lineId)),
+    hasLineFile: (lineId) => (options.lineSeconds ? options.lineSeconds(lineId) !== undefined : false),
     hook: (world, ctx) => {
       // The game is made before the talk's own init runs (it steps earlier), so the talk is made here, once a night.
       joins.set(world, join);

@@ -21,11 +21,25 @@ import { seatedHead } from "./rest";
 import { respond, type Response } from "./respond";
 import { tidy3 } from "./vec";
 
-/** Planned F1 laugh rows per man (script/lines.json). A row without a file on the join is never chosen. */
-const PLANNED_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> = {
-  Sal: ["F1.01", "F1.02", "F1.03", "F1.04", "F1.05"],
-  Vince: ["F1.17"],
-  Donnie: ["F1.31", "F1.32", "F1.33", "F1.34", "F1.35"],
+/** Reactive laugh rows a man may speak (one line per row so removing a row is a one-line change; B595). A row without a file on the join is never chosen. */
+export const REACTIVE_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> = {
+  Sal: [
+    "F1.01", // shipped via D1.r01
+    "F1.02", // shipped via D1.r03
+    "F1.03",
+    "F1.04",
+    "F1.05",
+  ],
+  Vince: [
+    "F1.17", // shipped via D2.r04
+  ],
+  Donnie: [
+    "F1.31",
+    "F1.32",
+    "F1.33",
+    "F1.34",
+    "F1.35",
+  ],
 };
 
 const CUES_FOR_LAUGH_SOUND = (() => {
@@ -45,7 +59,7 @@ const CUES_FOR_LAUGH_SOUND = (() => {
 export const laughRowsFor = (world: World, man: ManName): { shipped: string[]; plannedOnly: string[] } => {
   const shipped: string[] = [];
   const plannedOnly: string[] = [];
-  for (const f1 of PLANNED_LAUGH_ROWS[man]) {
+  for (const f1 of REACTIVE_LAUGH_ROWS[man]) {
     if (hasLineFile(world, f1)) {
       shipped.push(f1);
       continue;
