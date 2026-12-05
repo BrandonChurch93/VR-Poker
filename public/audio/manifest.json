@@ -29643,6 +29643,79 @@
     "words": []
    }
   },
+  "G1.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G1.02",
+     "seconds": 2.74,
+     "loop": null,
+     "lufs": -21.4,
+     "peakDb": -1.8,
+     "index": 0,
+     "id": "G1.02",
+     "take": 1,
+     "source": "audio/voice/cuts/G1.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.62
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "With",
+      "start": 0.04,
+      "end": 0.181
+     },
+     {
+      "w": "what?",
+      "start": 0.262,
+      "end": 0.443
+     },
+     {
+      "w": "I",
+      "start": 0.886,
+      "end": 0.907
+     },
+     {
+      "w": "don't",
+      "start": 0.967,
+      "end": 1.108
+     },
+     {
+      "w": "do",
+      "start": 1.148,
+      "end": 1.249
+     },
+     {
+      "w": "credit.",
+      "start": 1.39,
+      "end": 1.672
+     },
+     {
+      "w": "Ask",
+      "start": 2.055,
+      "end": 2.136
+     },
+     {
+      "w": "the",
+      "start": 2.236,
+      "end": 2.317
+     },
+     {
+      "w": "kid.",
+      "start": 2.357,
+      "end": 2.579
+     }
+    ]
+   }
+  },
   "G3.02": {
    "kind": "line",
    "pieces": [
@@ -31883,6 +31956,15 @@
    "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
    "why": [
     "a voice row held by its peak (Decision B50): the file that ships measures -21.4 LUFS with its loudest sample at -2.3 dB. To reach mix.voiceLufs (-19) it would be turned up 2.4 dB; mix.truePeakMaxDb (-1) lets it be turned up 1.3 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G1.02",
+   "id": "G1.02",
+   "piece": "G1.02",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -21.4 LUFS with its loudest sample at -1.8 dB. To reach mix.voiceLufs (-19) it would be turned up 2.4 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.8 dB. It plays 1.6 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
    ]
   },
   {
@@ -104561,6 +104643,131 @@
       "timing": "public/audio/mp3/voice/F1.35.json"
      }
     }
+   },
+   {
+    "id": "G1.02",
+    "piece": "G1.02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G1.02.wav",
+    "gainDb": 0,
+    "seconds": 2.74,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.62
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "kid.",
+       "by": 0.083,
+       "timing": 2.44,
+       "tool": 2.357
+      },
+      "end": {
+       "w": "what?",
+       "by": 0.037,
+       "timing": 0.48,
+       "tool": 0.443
+      }
+     },
+     "words": [
+      {
+       "w": "With",
+       "start": 0.04,
+       "end": 0.181
+      },
+      {
+       "w": "what?",
+       "start": 0.262,
+       "end": 0.443
+      },
+      {
+       "w": "I",
+       "start": 0.886,
+       "end": 0.907
+      },
+      {
+       "w": "don't",
+       "start": 0.967,
+       "end": 1.108
+      },
+      {
+       "w": "do",
+       "start": 1.148,
+       "end": 1.249
+      },
+      {
+       "w": "credit.",
+       "start": 1.39,
+       "end": 1.672
+      },
+      {
+       "w": "Ask",
+       "start": 2.055,
+       "end": 2.136
+      },
+      {
+       "w": "the",
+       "start": 2.236,
+       "end": 2.317
+      },
+      {
+       "w": "kid.",
+       "start": 2.357,
+       "end": 2.579
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G1.02.ogg",
+      "bytes": 24924,
+      "sha256": "95a8aa8aa6294dab",
+      "seconds": 2.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 131520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.740 s on disk against 2.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -21.4,
+      "timing": "public/audio/opus/voice/G1.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G1.02.mp3",
+      "bytes": 22484,
+      "sha256": "4026eecd1897ff78",
+      "seconds": 2.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 131520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.740 s on disk against 2.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.8,
+      "timing": "public/audio/mp3/voice/G1.02.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -21.4 LUFS with its loudest sample at -1.8 dB. To reach mix.voiceLufs (-19) it would be turned up 2.4 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.8 dB. It plays 1.6 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
    },
    {
     "id": "G3.02",
