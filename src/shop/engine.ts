@@ -10,7 +10,9 @@ import { placeOf } from "../sound/places";
 import {
   createBuyingState,
   netAvailableDollars,
+  orderUid,
   placePurchaseOrder,
+  readLooseFromWorld,
   settleTakingPayment,
   stepServeQueue,
   type BuyingState,
@@ -120,6 +122,8 @@ export class ShopEngine {
   readonly pendingSpends: ShopSpend[] = [];
   private lastBuyShortTick: number | null = null;
   /** The flare as the world is told of it: kept past its burning until its smoke has cleared (src/shop/flare.ts). */
+  /** The ids of the things sent away since the world was last written (syncWorld empties it). */
+  private readonly gone: string[] = [];
   private flareShown: ShopFlare | null = null;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
@@ -267,6 +271,9 @@ export class ShopEngine {
     const serve = stepServeQueue(this.buying, this.tick, gate, this.config, this.wallet);
     for (const s of serve.sounds) this.sounds.push(s);
     for (const sp of serve.spends) this.pendingSpends.push(sp);
+    // What the rule of shop.maxLooseOfAKind sent away on this tick: told to the table in world.shop.gone.
+    for (const d of serve.delivered) this.gone.push(...d.evictedUids);
+    this.gone.push(...serve.evictedUids);
     for (const eventName of serve.events) {
       // buy.clippers triggers G5.m01 which requires sal=bald (addendum 001 §6).
       this.recordShopEvent(eventName);
@@ -438,6 +445,7 @@ export class ShopEngine {
     this.buying.boughtThisNight.clear();
     this.buying.purchaseHistory = [];
     this.pendingSpends.length = 0;
+    this.gone.length = 0;
     this.lastBuyShortTick = null;
     resetRecoveryForNewNight(this.recovery);
     resetTemperForNewNight(this.temper);
@@ -517,6 +525,7 @@ export class ShopEngine {
     this.buying.purchaseHistory = [];
     this.buying.nextOrderSeq = snap.nextOrderSeq;
     this.buying.nextItemSeq = snap.nextItemSeq;
+    this.gone.length = 0;
     for (const entry of snap.bought) {
       const item = getShopItem(entry.item, this.config);
       this.buying.boughtThisNight.add(entry.item);
@@ -524,6 +533,8 @@ export class ShopEngine {
         itemId: entry.item,
         tick: entry.tick,
         priceDollars: item.price,
+        // What is kept between visits holds no order names: a thing read back is named by its place in the list.
+        uid: orderUid(this.buying.purchaseHistory.length + 1),
       });
     }
 
@@ -544,6 +555,12 @@ export class ShopEngine {
     return snap;
   }
 
+  /** Reads where tonight's bought things are and whether the head sees them, from world.things and world.hands.head
+   *  (the table's and the hands' slices; nothing is written). The rule of shop.maxLooseOfAKind then counts from that. */
+  readWorld(world: Readonly<World>): void {
+    readLooseFromWorld(this.buying, world.things?.list, world.hands?.head);
+  }
+
   /** Mirrors current shop slice (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks onto World.
    *  Strictly writes only `world.shop` and `world.sound` (via `addSound`), never `world.men` (CONTRACT.md:18,23). */
   syncWorld(world: World, fromSoundIndex = 0): number {
@@ -557,9 +574,12 @@ export class ShopEngine {
       dollars: this.availableDollars,
     };
     world.shop.bought = this.buying.purchaseHistory.map((h) => ({
+      uid: h.uid,
       item: h.itemId,
       tick: h.tick,
     }));
+    world.shop.orders = this.buying.queue.filter((o) => o.phase === "queued").map((o) => ({ uid: o.uid, item: o.itemId, tick: o.orderedAtTick }));
+    world.shop.gone = this.gone.splice(0, this.gone.length);
     world.shop.temper = {
       Sal: this.temper.temper.Sal,
       Vince: this.temper.temper.Vince,
@@ -608,12 +628,7 @@ export class ShopEngine {
     world.shop.prints = this.recovery.room.prints.map((p) => ({ id: p.id, tick: p.tick, developedAt: p.developedAtTick, subject: p.subject }));
     const serving = this.buying.queue.find((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding");
     world.shop.serve = serving
-      ? {
-          item: serving.itemId,
-          phase: serving.phase === "taking_payment" ? "pay" : serving.phase === "reaching_under" ? "under" : "slide",
-          since: serving.phaseSinceTick,
-          slot: this.buying.purchaseHistory.length,
-        }
+      ? { uid: serving.uid, item: serving.itemId, phase: serving.phase as "taking_payment" | "reaching_under" | "sliding", since: serving.phaseSinceTick }
       : null;
     world.shop.spends = this.pendingSpends.splice(0, this.pendingSpends.length);
     for (let i = fromSoundIndex; i < this.sounds.length; i++) {

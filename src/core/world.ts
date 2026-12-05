@@ -572,15 +572,31 @@ export interface ShopSpend {
  * everything the card shows is here: the tab, the grid or one thing's big view, what is pointed at, and the
  * money that can be spent (what the prices are checked against).
  */
-/** The thing Sal is serving now (kit/13-SHOP.md, section 4): he takes the price, reaches under his side, slides it across. */
+/**
+ * The thing Sal is serving now (kit/13-SHOP.md, section 4): he takes the price, reaches under his side, slides it
+ * across. The one active serve (the lead's ruling B357). The table's system reads it: nothing is on the felt while
+ * he reaches under; at `sliding` the table makes the thing under the id `uid` and carries it to a clear place over
+ * shop.slideAcrossSeconds. Sal's scene keys his arm on the same row.
+ */
 export interface ShopServe {
+  /** The order's name, `bought.<n>`: the same in `orders` before and in `bought` after, and the id of the thing made. */
+  uid: string;
   item: string;
-  /** "pay": he takes the stacks. "under": he reaches under the table. "slide": the thing is on the felt and coming. */
-  phase: "pay" | "under" | "slide";
+  phase: "taking_payment" | "reaching_under" | "sliding";
   /** The tick the phase began. */
   since: number;
-  /** Which of tonight's bought things it will be, from 0: where it comes to rest follows from it. */
-  slot: number;
+}
+/** An order that waits for Sal: Buy was pressed at `tick` and he has not begun to serve it. */
+export interface ShopOrder {
+  uid: string;
+  item: string;
+  tick: number;
+}
+/** A thing bought tonight: its order's name, what it is and the tick its slide ended. */
+export interface ShopBought {
+  uid: string;
+  item: string;
+  tick: number;
 }
 /** The flare that burns, or whose smoke still hangs (kit/13-SHOP.md, section 5: "Red light and smoke fill the room"). */
 export interface ShopFlare {
@@ -636,8 +652,12 @@ export interface ShopCardFace {
 export interface ShopSlice {
   cardOpen: boolean;
   card: ShopCardFace;
-  /** Item ids bought this night, in order, each with the tick. */
-  bought: { item: string; tick: number }[];
+  /** The things bought this night, in order: each with its order's name and the tick its slide ended. */
+  bought: ShopBought[];
+  /** The orders that wait for Sal, oldest first. With `serve` and `bought` a take holds every order of the night. */
+  orders: ShopOrder[];
+  /** The ids of the things the shop's rule shop.maxLooseOfAKind sends away THIS tick; the table takes them away. Emptied every tick. */
+  gone: string[];
   /** Spends raised by the shop on this tick, consumed by src/game on the next tick. */
   spends: ShopSpend[];
   /** Current temper step for each man, read by each man's scene to update world.men.<man>.temper (CONTRACT.md:18). */
@@ -646,7 +666,7 @@ export interface ShopSlice {
   vinceDodging: boolean;
   /** True while Donnie's tape is playing on the boombox (kit/13-SHOP.md:69). */
   boomboxPlaying: boolean;
-  /** The serve under way, or null. A bought thing is in `bought` from the tick its slide ends. */
+  /** The one serve under way, or null. A bought thing is in `bought` from the tick its slide ends. */
   serve: ShopServe | null;
   /** The struck flare, kept until its smoke has cleared, or null. */
   flare: ShopFlare | null;
@@ -849,6 +869,8 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       cardOpen: false,
       card: { view: "grid", category: String(c.shop.categories[0] ?? ""), selected: null, hovered: null, focus: null, dollars: 0 },
       bought: [],
+      orders: [],
+      gone: [],
       spends: [],
       temper: { Sal: 0, Vince: 0, Donnie: 0 },
       vinceDodging: false,

@@ -525,7 +525,7 @@ describe("Shop Pass 12: end-to-end 3D Raycaster interaction, lazy canvas redraw 
     expect(cardTex.version).toBe(initialTexVersion + 3);
 
     // Owned counts change -> 1 redraw
-    world.shop.bought = [{ item: "lighter", tick: 183 }];
+    world.shop.bought = [{ uid: "bought.1", item: "lighter", tick: 183 }];
     drawer.draw(world, makeFrame(183), engine.menu, engine.availableDollars - 20);
     expect(drawer.canvasRedrawCount).toBe(4);
     expect(recorded.getDrawPassCount()).toBe(4);

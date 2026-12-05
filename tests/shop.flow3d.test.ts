@@ -355,7 +355,7 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
     // 1. Open on "Buy it again" with hovered item ("whiskey_bottle", $20 affordable) and 1 owned ("beer")
     engine.pickUpCard();
     engine.hoverTile("whiskey_bottle");
-    world.shop.bought.push({ item: "beer", tick: 5 });
+    world.shop.bought.push({ uid: "bought.1", item: "beer", tick: 5 });
     resetLog();
     drawer.draw(world, makeFrame(1), engine.menu, engine.availableDollars);
 
@@ -375,7 +375,7 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
     engine.tapCategory("Fun and games");
     expect(engine.menu.hoveredItemId).toBeNull(); // tab switch clears prior hover
     engine.hoverTile("darts");
-    world.shop.bought.push({ item: "ball", tick: 10 }, { item: "ball", tick: 15 });
+    world.shop.bought.push({ uid: "bought.1", item: "ball", tick: 10 }, { uid: "bought.2", item: "ball", tick: 15 });
     resetLog();
     drawer.draw(world, makeFrame(2), engine.menu, engine.availableDollars);
 
@@ -389,7 +389,7 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
     // 3. Switch to "Bad ideas" with $20 non-pot -> 4 items > $20 are SHORT (bottle_rocket, extinguisher, clippers, tonic)
     engine.tapCategory("Bad ideas");
     engine.hoverTile("tonic"); // hovered + unaffordable
-    world.shop.bought.push({ item: "flare", tick: 20 });
+    world.shop.bought.push({ uid: "bought.1", item: "flare", tick: 20 });
     resetLog();
     drawer.draw(world, makeFrame(3), engine.menu, engine.availableDollars);
 
@@ -551,7 +551,7 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
     // and verify zero 3D AABB collisions between any simultaneously mounted props on the felt
     for (let offset = 0; offset < SHOP_ITEMS.length; offset += ACTIVE_PROP_SLOTS.length) {
       const batch = SHOP_ITEMS.slice(offset, offset + ACTIVE_PROP_SLOTS.length);
-      world.shop.bought = batch.map((item, idx) => ({ item: item.id, tick: 100 + offset + idx }));
+      world.shop.bought = batch.map((item, idx) => ({ uid: `bought.${idx + 1}`, item: item.id, tick: 100 + offset + idx }));
       drawer.draw(
         world,
         makeFrame(200 + offset),

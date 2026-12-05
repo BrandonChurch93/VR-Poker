@@ -236,7 +236,7 @@ const makeWorldWithAll18Props = (opts?: {
     data: {},
   });
   SHOP_ITEMS.forEach((item, idx) => {
-    w.shop.bought.push({ item: item.id, tick: 10 + idx });
+    w.shop.bought.push({ uid: `bought.${idx + 1}`, item: item.id, tick: 10 + idx });
     const slot = ACTIVE_PROP_SLOTS[idx];
     w.things.list.push({
       id: `prop.${item.id}`,
@@ -490,7 +490,7 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
       sys.init(world, ctx);
       sys.step(world, emptyInputs(["shop.card.pick"]), 1, ctx);
       // Restore all 18 bought props on world.shop.bought so every build spawns all 18 props
-      world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ item: item.id, tick: 10 + idx }));
+      world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ uid: `bought.${idx + 1}`, item: item.id, tick: 10 + idx }));
 
       const stage = makeStage("film");
       let prevSnap: ResourceSnapshot | null = null;

@@ -40,15 +40,16 @@ export const servePath = (index: number) => {
 };
 
 /**
- * The sliding thing at `tickNow` (a tick, or a point inside one). Null when nothing slides. It is pushed once and
+ * The sliding thing at `tickNow` (a tick, or a point inside one), for the thing that will be the `slot`-th bought
+ * tonight (from 0: world.shop.bought.length while it slides). Null when nothing slides. It is pushed once and
  * slows evenly to a stop, as a thing does that rubs on felt: the way gone is 1 - (1 - t)^2.
  */
-export const servePoseAt = (serve: ShopServe | null | undefined, tickNow: number, c: ShowcaseConfig = config): ServePose | null => {
-  if (!serve || serve.phase !== "slide") return null;
+export const servePoseAt = (serve: ShopServe | null | undefined, slot: number, tickNow: number, c: ShowcaseConfig = config): ServePose | null => {
+  if (!serve || serve.phase !== "sliding") return null;
   const ticks = Math.max(1, Math.round(c.shop.slideAcrossSeconds * c.clock.tickHz));
   const t = Math.min(1, Math.max(0, (tickNow - serve.since) / ticks));
   const along = 1 - (1 - t) * (1 - t);
-  const path = servePath(serve.slot);
+  const path = servePath(slot);
   const far = Math.hypot(path.to[0] - path.from[0], path.to[1] - path.from[1]);
   return {
     x: path.from[0] + (path.to[0] - path.from[0]) * along,

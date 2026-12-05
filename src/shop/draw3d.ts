@@ -1533,7 +1533,7 @@ export const buildShopScene = (
   const syncServe = (world: Readonly<World>, frame: FrameInfo | undefined, hideForBench: boolean): void => {
     const serve = hideForBench ? null : world.shop?.serve;
     const shutter = Number.isFinite(frame?.shutter) ? (frame as FrameInfo).shutter : 0;
-    const pose = servePoseAt(serve, (Number.isFinite(world.tick) ? world.tick : 0) + shutter, cfg);
+    const pose = servePoseAt(serve, Array.isArray(world.shop?.bought) ? world.shop.bought.length : 0, (Number.isFinite(world.tick) ? world.tick : 0) + shutter, cfg);
     if (!pose || !serve) {
       if (serveMesh) serveMesh.visible = false;
       return;

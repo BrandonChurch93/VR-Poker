@@ -114,7 +114,7 @@ const makeWorldWithAll18Bought = (): World => {
     data: {},
   });
   SHOP_ITEMS.forEach((item, idx) => {
-    w.shop.bought.push({ item: item.id, tick: 10 + idx });
+    w.shop.bought.push({ uid: `bought.${idx + 1}`, item: item.id, tick: 10 + idx });
   });
   return w;
 };

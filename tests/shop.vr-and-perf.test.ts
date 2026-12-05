@@ -119,7 +119,7 @@ const makeWorldWithHouseCard = (
     data: {},
   });
   if (mountAll18Props) {
-    w.shop.bought = SHOWCASE_PROP_IDS.map((item, idx) => ({ item, tick: 10 + idx }));
+    w.shop.bought = SHOWCASE_PROP_IDS.map((item, idx) => ({ uid: `bought.${idx + 1}`, item, tick: 10 + idx }));
   }
   return w;
 };

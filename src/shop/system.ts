@@ -549,6 +549,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         }
       }
 
+      // Where tonight's bought things are and whether the head sees them (the table's things, the hands' head).
+      engine.readWorld(world);
+
       // Step serve queue and recovery aligned with engine tick.
       engine.step(gate);
 

@@ -86,11 +86,11 @@ try {
     for (let t = 0; t < made.ticks; t++) {
       const s = sliceAt("shop", t);
       const phase = s.serve ? s.serve.phase : null;
-      if (phase && (phases.length === 0 || phases[phases.length - 1].phase !== phase)) phases.push({ phase, firstTick: t, since: s.serve.since, slot: s.serve.slot, item: s.serve.item });
+      if (phase && (phases.length === 0 || phases[phases.length - 1].phase !== phase)) phases.push({ phase, firstTick: t, since: s.serve.since, slot: s.bought.length, uid: s.serve.uid, item: s.serve.item });
       if (boughtTick < 0 && s.bought.some((b) => b.item === thing)) boughtTick = t;
     }
-    const under = phases.find((p) => p.phase === "under");
-    const slide = phases.find((p) => p.phase === "slide");
+    const under = phases.find((p) => p.phase === "reaching_under");
+    const slide = phases.find((p) => p.phase === "sliding");
     if (!under || !slide || boughtTick < 0) {
       errors.push(`${thing}: the take has no whole serve (phases ${phases.map((p) => p.phase).join(",") || "none"}, bought at ${boughtTick})`);
       continue;
@@ -122,7 +122,7 @@ try {
         save(`${base}.near.${tier}.png`, near, { what: "the same frame from the place of the player's eyes through a narrower lens that stays on the felt between Sal and the thing's place", camera, ...common(), drawSeconds: +seconds(t0).toFixed(2) });
       }
       // What the world says and what was drawn agree: a thing is drawn sliding only in the slide.
-      if ((shop.serve?.phase === "slide") !== Boolean(sliding)) errors.push(`${thing} ${m}: the world's serve is ${shop.serve?.phase ?? "none"} and the sliding thing is ${sliding ? "drawn" : "not drawn"}`);
+      if ((shop.serve?.phase === "sliding") !== Boolean(sliding)) errors.push(`${thing} ${m}: the world's serve is ${shop.serve?.phase ?? "none"} and the sliding thing is ${sliding ? "drawn" : "not drawn"}`);
     }
     rows.push({ thing, preset, ticks: made.ticks, phases, boughtTick, slideTicks: boughtTick - slide.since, landsAt: landing });
   }

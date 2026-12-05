@@ -341,6 +341,7 @@ describe("Shop Pass 22: 1,000-Tick Zero-GPU-Allocation, Dirty-Key Caching & Rapi
       // Seed 6 active bought props + open Grid View with an active hover tile so steady-state covers
       // both the printed house card and live mounted 3D props.
       world.shop.bought = SHOP_ITEMS.slice(0, 6).map((item, idx) => ({
+        uid: `bought.${idx + 1}`,
         item: item.id,
         tick: 10 + idx,
       }));
@@ -484,12 +485,12 @@ describe("Shop Pass 22: 1,000-Tick Zero-GPU-Allocation, Dirty-Key Caching & Rapi
       expect(drawer.canvasRedrawCount).toBe(6);
 
       // Owned count change -> +1 redraw; cloned equivalent world.shop.bought -> 0 redraws.
-      world.shop.bought = [{ item: "boombox", tick: 83 }];
+      world.shop.bought = [{ uid: "bought.1", item: "boombox", tick: 83 }];
       drawer.draw(world, makeFrame(84), engine.menu, engine.availableDollars);
       expect(drawer.canvasRedrawCount).toBe(7);
 
       cardCanvas.resetDrawOpCount();
-      world.shop.bought = [{ item: "boombox", tick: 83 }];
+      world.shop.bought = [{ uid: "bought.1", item: "boombox", tick: 83 }];
       drawer.draw(world, makeFrame(85), engine.menu, engine.availableDollars);
       expect(drawer.canvasRedrawCount).toBe(7);
       expect(cardCanvas.getDrawOpCount()).toBe(0);
@@ -701,10 +702,10 @@ describe("Shop Pass 22: 1,000-Tick Zero-GPU-Allocation, Dirty-Key Caching & Rapi
 
     // 1) Mount 24 items (> 18 slots), then rapidly replace slots across 40 permutations.
     for (let round = 0; round < 40; round++) {
-      const shifted: { item: ShopItemId; tick: number }[] = [];
+      const shifted: { uid: string; item: ShopItemId; tick: number }[] = [];
       for (let i = 0; i < 24; i++) {
         const item = SHOP_ITEMS[(round + i) % SHOP_ITEMS.length];
-        shifted.push({ item: item.id, tick: 100 + round * 30 + i });
+        shifted.push({ uid: `bought.${i + 1}`, item: item.id, tick: 100 + round * 30 + i });
       }
       world.shop.bought = shifted;
       sys.step(world, makeInputs(round % 2 === 0 ? ["shop.nav:nextTab"] : ["shop.nav:right"]), round + 1, ctx);
