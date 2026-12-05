@@ -313,16 +313,33 @@ describe("every thing of one move carries the place of the highest of them (Hand
     const world = night.engine.world;
     const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
     const seen = new Map<string, { top: Vec3; from: Vec3; group: string }>();
-    for (let n = 0; n < ticks; n++) {
+    // THE WINDOW ENDS ON THE HAND'S OWN END, the pot's move read whole, not on the preset's last tick (the
+    // joiner's and the lead's B1106, Dec 5, 2026). The preset's seconds end 6 ticks after Sal's pot is stamped
+    // (MEASURED: stamped at tick 8698 of a window that ends at tick 8705); with the hands' d8774e92 the player's
+    // draw takes 10 ticks more, the pot is stamped at tick 8708, and the window read 5 stacks where it had read
+    // 12: no stamp lost, the same 12 with 3,000 ticks more. So after the preset's ticks the loop goes on until a
+    // pot has gone by a hand and no stack is on a move, POT_MORE_SECONDS at the most.
+    const POT_MORE_SECONDS = 5;
+    const more = Math.round(POT_MORE_SECONDS * clock.tickHz);
+    let potAt: number | null = null;
+    let readOn = 0;
+    for (let n = 0; n < ticks + more; n++) {
       night.engine.step(1);
+      let onAMove = 0;
       for (const t of world.things.list as Thing[]) {
         if (t.kind !== "stack" || typeof t.data.mvSeat !== "string") continue;
         const on = stepsOnMove(world.things.list, t);
         if (!on) continue;
+        onAMove += 1;
+        if (on.move.kind === "pot") potAt ??= world.tick;
         expect(on.move.top, `${t.id} at tick ${world.tick}`).toBeDefined();
         seen.set(`${t.id}|${t.data.mvFirst}`, { top: on.move.top!, from: on.move.from, group: `${on.move.seat} ${on.move.kind} ${on.move.of} ${on.move.top!.join(",")}` });
       }
+      if (n >= ticks) readOn += 1;
+      if (n >= ticks - 1 && potAt !== null && onAMove === 0) break;
     }
+    console.log(`The window, MEASURED (hand.whole, seed 2): the preset's ${ticks} ticks and ${readOn} more, to tick ${world.tick}; the pot first read on a hand's move at tick ${String(potAt)}.`);
+    expect(potAt, `a pot went by a hand within ${POT_MORE_SECONDS} s of the preset's end`).not.toBeNull();
     expect(seen.size, "stacks went by a hand in this hand").toBeGreaterThan(8);
     let higher = 0;
     for (const [key, m] of seen) {
