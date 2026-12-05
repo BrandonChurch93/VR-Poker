@@ -1504,3 +1504,21 @@ Browser files in the eighth against the seventh, MEASURED: `engine.headset` 921.
 - **Off this batch, to come back each with its mend**: the sound's `3a391ec4` + `6f2d4465`; Vince's head `c9f636da` + `f56bb9a6`; the table's `e53c2d31`; the men's `79c01aad`; the faces' `cb7d7f69`.
 - **The whole unit project on `55ef88f5`**: started 12:02:15 PM MT, the probe beside it. Expected to fail there: `engine.test` 1 (382 for 385).
 - **Named and waiting for the batch after the tenth**: the hands' `d8774e92` (B935), the shop's `8c8e7ce8`, `002573bf`, `4575f2b9`, `adfd8456`, `db7cb788`, `1854f04b`, `c565ea84`, `a07c8dc2`; the table's `92c5e65f` + `6a54a970`; Sal's `f4ddd9d4`; the light's `aeb730f9`; the words' `8f605318` (B934 (4)); Vince's `22324f87`, `8d815493`.
+
+## Dec 5, 12:07 PM MT: B963, the batch `8330f588` is pushed with the ten on the list; `55ef88f5` is set aside
+
+- The lead's B963 (read 12:08 PM MT): push `8330f588` with the ten tests on the list of expected failures, each with an owner and a time; do not build the batch again. The unit run on `55ef88f5` was stopped at 12:08 PM MT (5 files in, none failed, STATED from its log; no result is taken from it). Branch `wg-batch2` stays on this machine, unpushed.
+- **The list of expected failures of the tenth whole test** (B963 (2)), the numbers MEASURED on `8330f588` in the unit run above:
+
+| file | failed | owner | time (MT) |
+|---|---|---|---|
+| `tests/faces.laugh-sound.test.ts` | 2 of 6 | the faces' owner with the sound's owner | 12:45 PM |
+| `tests/faces.smile-scowl.test.ts` | 1 of 6 | Vince's head's builder with the faces' owner | 1:15 PM |
+| `tests/table.loosesteps.test.ts` | 1 of 1 | the table's builder, mend `6a54a970` named | named |
+| `tests/men.reach.test.ts` | 2 of 6 | the men's builder | 1:00 PM |
+| `tests/men.rowswhole.test.ts` | 1 of 3 | the men's builder (the STANDING pin) | 1:00 PM |
+| `tests/talk.siren.test.ts` | 2 of 13 | the joiner, after the rows that differ are read and the faces' owner's line | 12:45 PM |
+| `tests/livesound.listread.test.ts` | 1 of 5 | the joiner, the same | 12:45 PM |
+
+- B963 (3): a test of the ten with no mend named when the tenth ends: its mover comes off the next batch (B510) and the lead is told. A failure in the tenth outside the ten is read as new.
+- On `8330f588` before the push, MEASURED: `npm run sound:played` and `npm run men:holds` exit 0 and write nothing; the men's `79c01aad` and the faces' `cb7d7f69` move no file under `public/assets` or `public/models` (the portraits of `3deb543a` stand: Vince `f56bb9a6`, Donnie `b60e7983`, Sal `efec0f75`).
