@@ -8,10 +8,61 @@
 //     engine, which says it down the same road as any line (src/talk/engine.ts, "one line on request").
 import type { ManName, NightHook } from "../game/events";
 import type { Ctx, SpokenLine, System, World } from "../core/world";
+import { sound as pageSound } from "../sound";
+import { lineSecondsFrom, readManifest } from "../sound/manifest";
 import { talkForANight, type NightTalk } from "./adapter";
 import { LINE } from "./data";
 import type { SirenRecord, TalkOptions, TalkPicks } from "./engine";
 import { isLineId } from "./ids";
+
+let nodeManifestLookup: ((lineId: string) => number | undefined) | null | undefined;
+const nodeManifestLineSeconds = (): ((lineId: string) => number | undefined) | null => {
+  if (nodeManifestLookup !== undefined) return nodeManifestLookup;
+  if (typeof process === "undefined" || !process.versions?.node) {
+    nodeManifestLookup = null;
+    return null;
+  }
+  try {
+    const getBuiltin = (process as unknown as { getBuiltinModule?: (id: string) => unknown }).getBuiltinModule;
+    const fs = getBuiltin?.("node:fs") as { readFileSync: (p: string, enc: string) => string } | undefined;
+    const path = getBuiltin?.("node:path") as { resolve: (...p: string[]) => string } | undefined;
+    if (!fs || !path) {
+      nodeManifestLookup = null;
+      return null;
+    }
+    const raw = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "public/audio/manifest.json"), "utf8"));
+    nodeManifestLookup = lineSecondsFrom(readManifest(raw).manifest);
+  } catch {
+    nodeManifestLookup = null;
+  }
+  return nodeManifestLookup;
+};
+
+const pageSoundHasManifest = (): boolean => {
+  const loaderManifest = pageSound.parts().loader?.manifest();
+  if (loaderManifest && Object.keys(loaderManifest.items).length > 0) return true;
+  for (const id of LINE.keys()) {
+    if (pageSound.lineSeconds(id) !== undefined) return true;
+  }
+  return false;
+};
+
+/**
+ * Resolves the shipped-list lookup for the B679 (2) wordless-row gate (B922 (1)).
+ * On the page and in list-read Node runs, `options.lineSeconds` already reads `public/audio/manifest.json`.
+ * In silent-length Node runs where `pageSound` has not loaded the list, reads `public/audio/manifest.json`
+ * from disk through the same `readManifest` + `lineSecondsFrom` function so shipped cue rows are kept and
+ * only truly unshipped wordless rows are skipped.
+ */
+const wordlessGateLineSeconds = (
+  lineSeconds: ((lineId: string) => number | undefined) | undefined,
+): ((lineId: string) => number | undefined) | undefined => {
+  if (!lineSeconds) return undefined;
+  if (lineSeconds === pageSound.lineSeconds && !pageSoundHasManifest()) {
+    return nodeManifestLineSeconds() ?? lineSeconds;
+  }
+  return lineSeconds;
+};
 
 /** What the sound gives the talk. Both may be left out: every line then lasts its silent length and is ready. */
 export interface TalkJoinOptions {
@@ -145,9 +196,10 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
           let playId = said.lineId;
           let endTick = said.endTick;
           if ((said.what === "cue" || said.what === "sound") && options.lineSeconds) {
-            if (options.lineSeconds(playId) === undefined) {
+            const gateSeconds = wordlessGateLineSeconds(options.lineSeconds)!;
+            if (gateSeconds(playId) === undefined) {
               const named = LINE.get(playId)?.sound_id;
-              const namedSec = named ? options.lineSeconds(named) : undefined;
+              const namedSec = named ? gateSeconds(named) : undefined;
               if (named && namedSec !== undefined) {
                 playId = named;
                 endTick = said.tick + Math.max(1, Math.round(namedSec * ctx.clock.tickHz));
