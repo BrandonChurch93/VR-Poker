@@ -395,3 +395,19 @@ Read plainly: his skin under the hair already lies about 5 mm inside the unfitte
 - STATED by Donnie's builder: his dots tool was a /tmp script never committed; my `lone()` count stands as the one count (the lead: B1057 (2)). He does not redraw rough normals: his `hair_in.py` lays my colour and normal pictures into his rough atlas unturned, my square at side 0.385224 of his 1024, that is 394 px for my 512. What that smaller drawing does to dots and relief: UNKNOWN, not measured.
 - The lead's word (B1057 (1)): the bar is read on the crown as well as over all the rough hair; the 1.5 x 1.5 picture is the one (1.59 over all, 4.31 on the crown; relief 2.587 / 2.493 / 2.715 against the file's 3.609 / 3.095 / 3.631); the relief's cost stays open as a difference.
 - B1057 (3), the crown given about twice its texels inside the same 512 chart: not started (see Report 22).
+
+## B1057 (3): the crown given about twice its texels inside the same 512 chart (2:30 to 2:34 PM MT)
+
+One trial, as ruled. Donnie's rough piece (1,531 points, 2,861 triangles, one chart, 512 x 512) with points and triangles unmoved and only the uv changed: `tripo_hair_crown.py --warp` makes the stretch of the chart the crown lies in 1.414 times as long along u (0.521 to 0.890) and along v (0.465 to 0.798) and shortens the rest (to 0.758 along u, 0.794 along v). The crown is every point over y 0.74 in the file's frame (364 points, 723 triangles). Both rows below are drawn by `tripo_hair_redraw.py --frame mikk --foot 1.5` (16 rays a texel, Blender's tangent frame, as the piece's own pictures) so that they are one tool's rows; the first is the control with the uv as it stands. Dots by `tripo_hair_crown.py --dots`; relief by `tripo_hair_step.py` on the stills of `tripo_hair_views.py`.
+
+| uv | mean over | crown's texels | dots, all | dots, crown | dots, rest | relief front / side / back | texels a mm 5th / middle / 95th |
+|---|---|---|---|---|---|---|---|
+| as it stands (control) | 1.5 x 1.5 | 31,557 | 1.60 | 4.27 | 1.06 | 2.553 / 2.461 / 2.691 | 0.62 / 0.82 / 1.47 |
+| crown stretched | 1.5 x 1.5 | 60,586 | 1.64 | 3.14 | 1.00 | 2.734 / 2.505 / 2.844 | 0.65 / 0.92 / 1.28 |
+| crown stretched | 1 texel | 60,586 | 4.76 | 8.14 | 3.32 | 2.954 / 2.699 / 3.058 | the same |
+
+The file's hair: 3.609 / 3.095 / 3.631. The control stands within 0.04 of the 1.5 row drawn by the piece's own tool (1.59 / 4.31 / 1.04; 2.587 / 2.493 / 2.715), so the two tools read alike here.
+
+Read plainly: at 1.5 x 1.5 the stretched crown reads 3.14 in 100 against 4.27 and the relief rises by 0.18 / 0.04 / 0.15; the dots over all do not fall (1.64 against 1.60). The crown's texels are 1.92 times the control's; the chart's covered texels rise from 192,731 to 206,088 (the square is better filled). At 1 texel the stretched crown is still over the bar (8.14). The stills are front, side and back: none looks down on the crown, so the relief reading does not say what the crown itself gained; that is UNKNOWN.
+
+Not built: a rough piece file with this uv. It would be a new npz and glb (the same points and triangles; new uv, new tangents, both pictures drawn again), and Donnie's builder would lay the new pictures in. Sheet `donnie.hair.crown.views.jpg` (the file, the control, the stretched crown); pictures `donnie.hair.crown.pictures.jpg` (control left, stretched right).
