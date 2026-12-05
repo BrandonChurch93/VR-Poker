@@ -1,0 +1,31 @@
+{
+ "picture": "out/work/donnie_head/eyes_869d2e80/eyes_laugh.png",
+ "box": "",
+ "rule": "(the faces' owner's, B856 (4), written again here since his script is not in this repo): in each eye the iris is\nthe dark blob that lies against the eye's white; its middle column is the middle of the blob's tallest columns (those within 0.9 of the tallest, 5 columns evened). At that\ncolumn (the mean over 5 columns) the opening is the run of rows, through the blob's middle, that are iris or white\nor the gleam (not skin): lid to lid. The two openings are averaged and divided by the distance between the two\nblobs' middles. White: light and pale (least of R, G, B over `--white`, R - B under `--pale`). Iris: every channel\nunder `--dark`. A blob counts when a white pixel lies within `--near` px of it on its own rows.",
+ "eyes": [
+  {
+   "cx": 209.5,
+   "cy": 149.0,
+   "top": 120,
+   "bottom": 178,
+   "openingPx": 59,
+   "irisPixels": 5550,
+   "irisWidthPx": 128
+  },
+  {
+   "cx": 758.0,
+   "cy": 149.0,
+   "top": 119,
+   "bottom": 179,
+   "openingPx": 61,
+   "irisPixels": 6031,
+   "irisWidthPx": 175
+  }
+ ],
+ "eyesDistancePx": 548.5,
+ "openingPx": [
+  59,
+  61
+ ],
+ "openingOverEyesDistance": 0.109
+}
