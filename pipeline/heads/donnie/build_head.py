@@ -297,6 +297,16 @@ def make_warp(T):
                     wv = wv * smooth01(along / fe) * smooth01((run - along) / fe)
                 amt += fo["outMm"] * wv * smooth01((hs - 0.6) / 1.0) * (1 - smooth01((hs - fo.get("withinMm", 22.0)) / 8.0))
             out[sel] += n[sel] * (amt * smooth01((-u[sel, 1] + 6.0) / 8.0))[:, None]
+            for sp in e.get("sidePads", []):
+                # the skin beside the eye toward the temple stands forward: seen from the side (P3) the lids and the
+                # skin behind the eye hide the white, which a ball this wide otherwise shows as a wedge behind the
+                # iris, and the lids' outer halves hide the top and the bottom of the iris's dome
+                lat = (P[sel, 0] - c2[0]) * sgn
+                behind = out[sel, 1] - (c2[1] - R_EYE)
+                w = smooth01((lat - sp["fromMm"]) / sp["overMm"]) * (1 - smooth01((lat - sp["holdToMm"]) / sp["fadeMm"])) * \
+                    smooth01((P[sel, 2] - sp["lowMm"]) / sp["upDownFadeMm"] + 1) * (1 - smooth01((P[sel, 2] - sp["highMm"]) / sp["upDownFadeMm"])) * \
+                    smooth01((hs - sp["offBallFromMm"]) / sp["offBallOverMm"]) * smooth01((-u[sel, 1] + 6.0) / 8.0)
+                out[sel, 1] -= np.minimum(sp["share"] * np.maximum(behind - sp["keepBehindMm"], 0.0), sp["mostMm"]) * w
         return out
 
     P1 = p1(V)
