@@ -551,7 +551,7 @@ describe("Pass 16: Wrist watch ergonomics (watch.up, watch.help, watch.seat, wat
     const raised = watchPose(config, headAt);
     const rightJ = restJoints("right");
     // Tilt left wrist 45 deg away from eyes (cos(45 deg) = 0.707 < watchFacing = 0.85)
-    const tiltedQ = qMul(qAxis([0, 0, 1], Math.PI / 4), raised.q);
+    const tiltedQ = qMul(qAxis([1, 0, 0], Math.PI / 4), raised.q);
     // Push left wrist > watchWithinM (0.6 m) away from eyes while still facing eyes
     const toWrist = norm(sub(raised.p, headAt));
     const tooFarP = add(headAt, scale(toWrist, T.watchWithinM + 0.08));
