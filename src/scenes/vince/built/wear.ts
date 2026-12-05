@@ -29,9 +29,7 @@ export const KEPT: readonly string[] = [
   "vince_button",
   "vince_leather_shoe",
   // Seat-side procedural props (src/scenes/vince/puppet/props.ts)
-  "vince.prop.cardEdge",
-  "vince.prop.cardFace",
-  "vince.prop.cardBack",
+  "vince.prop.cards",
   "vince.prop.glassWall",
   "vince.prop.whiskeyLiquid",
 ];
