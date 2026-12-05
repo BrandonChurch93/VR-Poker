@@ -17,14 +17,18 @@ export const handsTuning = {
   knockMetresPerSecond: 0.3,
   knockAgainSeconds: 0.3,
   /**
-   * An open hand that strikes the felt is the player's knock only on bare felt: no thing it could take within the
-   * grab reach and this much more of its palm or fingertips (a hand reaching for his chips or his cards is not a
-   * check), metres. And only if it has not closed or taken a thing this long after the strike, seconds: the move
-   * goes out that much late. A fist's knock goes out on the strike. (Ruling B360; both measured over the grid of
-   * pipeline/look/bench/hands_tools/knock_grid.ts.)
+   * The knock that is the player's move (ruling B376). A strike on bare felt or rail is his knock when the tracked
+   * hand has come back up `tapLiftM` above the surface it struck within `tapLiftSeconds`, and between the strike and
+   * that tick has taken nothing, closed from open on nothing, touched none of his cards and slid none. The move goes
+   * out on the tick of the lift. A fingertip touches a card when its middle is over the card and it is no more than
+   * `tapTouchM` above the felt (above the hand's lowest point, when the tracked hand has sunk into the felt); a card
+   * has been slid when it lies `tapSlidM` from where it lay. A fist's folded fingers are not counted as on a card.
+   * A hand that strikes and stays down, open or a fist, sends none.
    */
-  tapClearM: 0.02,
-  tapWaitSeconds: 0.25,
+  tapLiftM: 0.02,
+  tapLiftSeconds: 0.5,
+  tapTouchM: 0.004,
+  tapSlidM: 0.002,
   /**
    * A closed hand carried sideways over the table faster than this takes no whole-hand thing it was not told to take
    * by name: a fist made before the reach and carried past the player's glass is on its way somewhere, not a hand on

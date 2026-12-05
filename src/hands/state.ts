@@ -44,16 +44,25 @@ export interface HandMore {
   /** The tick of this hand's last knock, -1 before any. */
   knockAt: number;
   /**
-   * The tick an open hand struck bare felt and its knock move is waiting (-1: none waits). The move goes out
-   * `tuning.tapWaitSeconds` later unless the hand has closed or taken a thing by then (a reach, not a knock).
+   * The tick of a strike on bare felt or rail whose knock move waits for the hand to come up again (-1: none waits).
+   * The move goes out on the tick the tracked hand is `tuning.tapLiftM` above the surface it struck, if that is
+   * within `tuning.tapLiftSeconds` and the hand has done nothing else in between (system.ts).
    */
   tapAt: number;
   /**
-   * The hand's last strike on the felt, for measures and tests: the tick, whether the hand was a fist, how far the
-   * nearest takeable thing was from the palm or the fingertips (metres beyond its surface; 9 when none was near) and
-   * which, and what became of the move ("sent", "waits", "beside a thing", "closed after").
+   * The hand's last strike on the felt, for measures and tests: its tick, whether the hand was a fist, the height of
+   * the surface it struck (felt or rail), the thing it landed on (null: bare), what became of the move, and the tick
+   * of the lift when it was sent. `cards` is where his lying cards were at the strike, kept only while the move waits.
    */
-  strike: { tick: number; fist: boolean; nearM: number; near: string | null; move: "sent" | "waits" | "beside a thing" | "closed after" } | null;
+  strike: {
+    tick: number;
+    fist: boolean;
+    surfaceY: number;
+    on: string | null;
+    move: "waits" | "sent" | "on a thing" | "took a thing" | "closed after" | "touched a card" | "slid a card" | "stayed down" | "hand lost";
+    liftTick: number;
+    cards: { id: string; x: number; z: number }[];
+  } | null;
   /** What the last whole step of this hand was given (the wrist is `real`): and whether that step left the hand exactly as it found it (`settled`). A tick that gives a settled, empty hand the same again changes nothing and is skipped. */
   seen?: { pinch: number; curl: FiveFingers; holds?: string | null; solids: number; settled: boolean };
 }
@@ -107,9 +116,8 @@ export interface HandsMore {
   /** Strikes on the felt that landed THIS tick, for the table's event and the sound. Emptied each tick. */
   knocks: { side: HandSide; at: Vec3; speed: number }[];
   /**
-   * The knocks that are the player's move (src/core/CONTRACT.md, the move reader), told THIS tick. A fist's strike is
-   * one on its own tick. An open hand's strike is one only on bare felt and when the hand did not then close: it is
-   * told `tuning.tapWaitSeconds` after the strike. `struckAt` is the tick of the strike. Emptied each tick.
+   * The knocks that are the player's move (src/core/CONTRACT.md, the move reader), told THIS tick: the tick the hand
+   * came up again from a strike on bare felt or rail. `struckAt` is the tick of the strike. Emptied each tick.
    */
   knockMoves: { side: HandSide; struckAt: number }[];
 }

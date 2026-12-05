@@ -7,6 +7,7 @@ import type { ShowcaseConfig } from "../../core/config";
 import { standIn } from "../../core/parts";
 import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
+import { bareSpotNear } from "../bare";
 import { gripFor } from "../grips";
 import { add, clamp01, cross, dist, lerp, lerp3, norm, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
@@ -166,7 +167,10 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       case "drop":
         return [{ hand: step.hand, ticks: ticks(0.1), to: { ...s[step.hand], pinch: 0, curl: CURLS.open }, holds: null }];
       case "knock": {
-        const at: Vec3 = step.at ? [step.at[0], feltY, step.at[1]] : [step.hand === "left" ? -0.12 : 0.22, feltY, 0.36];
+        // A line that names no spot knocks on the bare felt nearest the hand's usual spot: a strike that lands on a thing is no knock.
+        const feltR = port.layout(world).feltRadius ?? c.seat.tableDiameterM / 2;
+        const usual: Vec3 = [step.hand === "left" ? -0.12 : 0.22, feltY, 0.36];
+        const at: Vec3 = step.at ? [step.at[0], feltY, step.at[1]] : bareSpotNear(port, world, step.hand, c, usual, (p) => p[2] >= 0.1 && Math.hypot(p[0], p[2]) <= feltR - 0.05);
         const over = knockPose(step.hand, c, at, stream.range(0.05, 0.07));
         const into = knockPose(step.hand, c, at, -0.006);
         return [

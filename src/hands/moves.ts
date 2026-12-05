@@ -1,7 +1,7 @@
 // The move reader (slot "moves"): reads the player's poker moves from what the things and the hands
 // really did, by where things end up, and pushes each onto world.hands.moves on the tick it commits.
-// A move counts when the hand has let go and nothing has changed for game.commitSeconds; a fist's knock
-// commits on the strike, an open hand's on bare felt a quarter second after it. The reader never judges turn or legality: the game does (src/game/game.ts).
+// A move counts when the hand has let go and nothing has changed for game.commitSeconds; a knock
+// commits on the tick the hand comes up again from a strike on bare felt or rail. The reader never judges turn or legality: the game does (src/game/game.ts).
 // One exception, said in the report: a fan turned to the men is read as "show" only at the showdown
 // or after the pot is won, because in a betting round the same turn of the wrist is only "the men
 // saw his cards".
@@ -54,8 +54,8 @@ export const movesSystem = (port: TablePort): System => {
       }
     }
 
-    // A knock: a fist's commits on the strike; an open hand's on bare felt, once it is plain the hand was not
-    // reaching for a thing (system.ts tells which strikes are the player's knock).
+    // A knock commits on the tick the hand comes up again from a strike on bare felt or rail (system.ts tells
+    // which strikes are the player's knock): a hand that stays down, closes, takes a thing or touches a card sent none.
     if (more.knockMoves.length > 0) out.push({ do: "knock" });
 
     const past = port.pastTheLine(world);

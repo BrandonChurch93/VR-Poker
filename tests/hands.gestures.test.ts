@@ -58,7 +58,8 @@ describe("Pass 16: Felt knock (check) recognition & false-positive audit", () =>
 
       const source = trackedHands(
         (tick) => {
-          // Tap 1 at tick 5; rapid bounce at tick 10 (< knockAgainTicks=18 -> debounced); Tap 2 at tick 30 (>= knockAgainTicks -> triggers)
+          // Tap 1 at tick 5; rapid bounce at tick 10 (< knockAgainTicks=18 -> debounced); Tap 2 at tick 30 (>= knockAgainTicks -> triggers).
+          // Each tap is down for one tick and up again on the next.
           const down = tick === 5 || tick === 10 || tick === 30;
           return { head: headPose, left: leftJ, right: down ? strikeJ : aboveJ };
         },
@@ -71,7 +72,8 @@ describe("Pass 16: Felt knock (check) recognition & false-positive audit", () =>
         const w = bench.tick();
         if (w.hands.moves.some((m) => m.do === "knock")) knockTicks.push(t);
       }
-      expect(knockTicks).toEqual([5, 30]);
+      // the move comes on the lift (ruling B376): the hand is back up on the tick after each strike
+      expect(knockTicks).toEqual([6, 31]);
     }
 
     // 2. controllerHand: single + spaced double tap via grip pose
@@ -100,7 +102,8 @@ describe("Pass 16: Felt knock (check) recognition & false-positive audit", () =>
         const w = bench.tick();
         if (w.hands.moves.some((m) => m.do === "knock")) knockTicks.push(t);
       }
-      expect(knockTicks).toEqual([6, 6 + knockAgainTicks + 4]);
+      // struck on ticks 6 and 6 + knockAgainTicks + 4; each move on the lift, the tick after (ruling B376)
+      expect(knockTicks).toEqual([7, 7 + knockAgainTicks + 4]);
     }
 
     // 3. scriptedHands: double knock sequence

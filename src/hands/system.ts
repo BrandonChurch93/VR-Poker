@@ -13,6 +13,7 @@ import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
 import { emptyHandsMore, type HandMore, type HandsMore } from "./state";
 import { touchedSpot } from "./watch";
+import { lyingCards, overThing, struckThing } from "./bare";
 import { handsTuning as T } from "./tuning";
 
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
@@ -220,25 +221,6 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     m.twoStage = false;
   };
 
-  /**
-   * How far the nearest thing this hand could take lies from any of these points of it, metres beyond the thing's
-   * surface (measured as the grab measures its reach), and which thing. 9 and null when none is within 0.2 m.
-   */
-  const nearestTakeable = (world: World, side: HandSide, points: Vec3[]): { m: number; id: string | null } => {
-    const otherHolds = world.hands[side === "left" ? "right" : "left"].holds;
-    let best: { m: number; id: string | null } = { m: 9, id: null };
-    for (const from of points) {
-      for (const s of port.near(world, from, 0.2, side)) {
-        if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) continue;
-        if (otherHolds !== null && s.id === otherHolds) continue;
-        const off = rot(qConj(qSafe(s.q)), sub(from, s.p));
-        const reach = s.flat ? Math.max(Math.hypot(off[0], off[2]) - s.radius, Math.abs(off[1]) - s.halfHeight) : dist(from, s.p) - Math.max(s.radius, s.halfHeight);
-        if (reach < best.m) best = { m: reach, id: s.id };
-      }
-    }
-    return best;
-  };
-
   /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */
   const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx): boolean => {
     const st: HandState = world.hands[side];
@@ -255,7 +237,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       m.seen = undefined;
       m.closedAt = -1;
       m.wasClosed = true;
-      if (m.tapAt >= 0 && m.strike) m.strike = { ...m.strike, move: "closed after" };
+      if (m.tapAt >= 0 && m.strike) m.strike = { ...m.strike, move: "hand lost", cards: [] };
       m.tapAt = -1;
       if (st.holds !== null) releaseHold(st, m, tick);
       const layout = port.layout(world);
@@ -470,23 +452,42 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (!teleported && st.holds === null && !letGo && overTable && height <= 0 && heightBefore > 0 && speed >= T.knockMetresPerSecond && (m.knockAt < 0 || tick - m.knockAt >= ticksOf(T.knockAgainSeconds, ctx)) && (m.letGoAt < 0 || tick - m.letGoAt >= ticksOf(T.knockAgainSeconds, ctx))) {
       m.knockAt = tick;
       moreOf(world).knocks.push({ side, at: tidy3([lowestAt[0], layout.feltY, lowestAt[2]]), speed: tidy(speed) });
-      // Is the strike the player's knock (his check)? A fist's is, at once. An open hand's is only on bare felt:
-      // with a thing it could take within reach of its palm or fingertips it is a hand reaching for that thing.
+      // Is the strike the player's knock (his check)? Not when it landed on a thing. On bare felt or rail it is
+      // one if the hand comes up again and has done nothing else by then: what tells a tap from a reach is what
+      // the hand does next. The move waits for the lift, a fist's as an open hand's.
       const fist = closed && isFist({ curl: inCurl });
-      const near = fist ? { m: 9, id: null } : nearestTakeable(world, side, [toRoom(m.real, palmPointLocal(side)), toRoom(m.real, gp), ...realPoints.tips]);
-      const bare = near.m > T.grabReachM + T.tapClearM;
-      m.strike = { tick, fist, nearM: tidy(near.m), near: near.id, move: fist ? "sent" : bare ? "waits" : "beside a thing" };
-      m.tapAt = !fist && bare ? tick : -1;
-      if (fist) moreOf(world).knockMoves.push({ side, struckAt: tick });
-    } else if (m.tapAt >= 0) {
-      // An open hand struck bare felt: the move waits. A hand that then closes, or takes a thing, was reaching.
-      if (st.holds !== null || (closed && !was.closed)) {
-        if (m.strike) m.strike = { ...m.strike, move: "closed after" };
+      const cards = lyingCards(port, world);
+      const on = struckThing(port, world, cards, lowestAt);
+      const onRail = layout.feltRadius !== undefined && layout.railRise !== undefined && Math.hypot(lowestAt[0], lowestAt[2]) > layout.feltRadius;
+      const surfaceY = layout.feltY + (onRail ? (layout.railRise ?? 0) : 0);
+      m.strike = { tick, fist, surfaceY: tidy(surfaceY), on, move: on === null ? "waits" : "on a thing", liftTick: -1, cards: on === null ? cards.map((c) => ({ id: c.id, x: c.p[0], z: c.p[2] })) : [] };
+      m.tapAt = on === null ? tick : -1;
+    }
+    if (m.tapAt >= 0 && m.strike) {
+      // The strike waits for the lift. The tracked hand's own height is read, not the clay hand's stopped one: a
+      // hand that went through the felt has to come back above it.
+      const end = (move: NonNullable<HandMore["strike"]>["move"], liftTick = -1) => {
+        if (m.strike) m.strike = { ...m.strike, move, liftTick, cards: [] };
         m.tapAt = -1;
-      } else if (tick - m.tapAt >= ticksOf(T.tapWaitSeconds, ctx)) {
+      };
+      const cards = lyingCards(port, world);
+      // A fingertip is on a card when its middle is over the card and it is down with the hand: no more than
+      // tapTouchM above the felt, or above the hand's lowest point when the tracked hand has gone into the felt.
+      // A fist's fingers are folded on themselves: what a fist touches is what it struck.
+      const sunk = Math.min(0, height);
+      const touches = !isFist({ curl: inCurl }) && cards.some((c) => realPoints.tips.some((tip) => tip[1] - HAND.tipRadius - layout.feltY - sunk <= T.tapTouchM && overThing(c, tip, 0)));
+      const slid = m.strike.cards.some((was) => {
+        const c = cards.find((x) => x.id === was.id);
+        return !c || Math.hypot(c.p[0] - was.x, c.p[2] - was.z) > T.tapSlidM;
+      });
+      if (st.holds !== null) end("took a thing");
+      else if (tick > m.tapAt && closed && !was.closed) end("closed after");
+      else if (touches) end("touched a card");
+      else if (slid) end("slid a card");
+      else if (tick - m.tapAt > ticksOf(T.tapLiftSeconds, ctx)) end("stayed down");
+      else if (tick > m.tapAt && lowest - HAND.tipRadius - m.strike.surfaceY >= T.tapLiftM) {
         moreOf(world).knockMoves.push({ side, struckAt: m.tapAt });
-        if (m.strike) m.strike = { ...m.strike, move: "sent" };
-        m.tapAt = -1;
+        end("sent", tick);
       }
     }
     m.heightBefore = tidy(height);

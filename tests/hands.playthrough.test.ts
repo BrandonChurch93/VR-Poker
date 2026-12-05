@@ -570,10 +570,9 @@ describe("Pass 17: end-to-end multi-hand desktop (mouseHands) + WebXR (trackedHa
           engine.step(1);
           maxPen = Math.max(maxPen, maxTablePenetration(world));
           expect(handsFinite(world)).toBe(true);
-          if (world.hands.more.knocks.length > 0 && world.hands.moves.some((m) => m.do === "knock")) {
-            knocked = true;
-            knockAt = world.hands.more.knocks[0].at;
-          }
+          // the strike on its own tick; the knock move on the tick the fist has come up again (ruling B376), after it
+          if (world.hands.more.knocks.length > 0) knockAt = world.hands.more.knocks[0].at;
+          if (knockAt !== null && world.hands.moves.some((m) => m.do === "knock")) knocked = true;
         }
         expect(knocked, `knock failed for ${a.label} (${a.code})`).toBe(true);
         expect(knockAt, `knock position missing for ${a.label}`).not.toBeNull();
