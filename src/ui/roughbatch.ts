@@ -302,7 +302,10 @@ export class RoughUnlitWordsBatch {
   ): void {
     const z0 = -0.0004;
     const z1 = -thicknessM - 0.0004;
-    const baseEdge: readonly [number, number, number] = [0.23, 0.16, 0.11];
+    // B690 (2)(d): true linear-space match to film captionBodyMat (0x3b281c -> [0.044, 0.022, 0.011])
+    // so rough lamp-out never draws pale dotted lines around refusal or speaking plates.
+    const lampScale = lampOn ? 1.0 : 0.42;
+    const baseEdge: readonly [number, number, number] = [0.044 * lampScale, 0.022 * lampScale, 0.011 * lampScale];
     const [qx, qy, qz, qw] = worldQuat;
     const rot = (vx: number, vy: number, vz: number): [number, number, number] => {
       const tx = 2 * (qy * vz - qz * vy);
