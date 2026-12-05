@@ -88,8 +88,12 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
     return e.lostAtTheEnd.includes(me) ? [{ action: "lean back", look: e.winners[0] ?? "pot" }] : lookAt(e.winners[0] ?? "pot");
   },
   player_showed_after_win: () => lookAt("You"),
-  pot_pushed: (e, me, t, c) => (me === dealer(c) ? [{ action: "gather the cards", args: [...t.seatsIn], must: true }] : e.to.includes(me) ? [{ action: "pull in the pot", must: true }] : lookAt(e.to[0] ?? "pot")),
-  hand_ended: () => [{ cards: "none" }],
+  // B931 (2): hand_ended (pot + 120 ticks) is when table/index.ts gathers the cards (gatherCards). Starting
+  // "gather the cards" on pot_pushed either finished 10..12 ticks before hand_ended or blocked hand_ended via
+  // mayMove(Sal) until actionUntil + 1. Starting it on hand_ended aligns Sal's clip with the table's gather
+  // (actionSince = hand_ended + 0..3, step 6 touch at +24..27 ticks, letGo at +60..63, ends at +108..111 before ante_called at +120).
+  pot_pushed: (e, me, _t, c) => (me === dealer(c) ? lookAt(e.to[0] ?? "pot") : e.to.includes(me) ? [{ action: "pull in the pot", must: true }] : lookAt(e.to[0] ?? "pot")),
+  hand_ended: (_e, me, t, c) => (me === dealer(c) ? [{ action: "gather the cards", args: [...t.seatsIn], must: true, cards: "none" }] : [{ cards: "none" }]),
   // ---- the keys ----
   out_of_money: () => lookAt("You"),
   keys_offered: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "offer the keys hand", look: "You" }] : lookAt("You")),
