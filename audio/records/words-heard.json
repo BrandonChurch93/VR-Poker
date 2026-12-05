@@ -35928,6 +35928,1002 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:54 AM MT",
    "file": "out/work/sound/rest-cuts/rest.C3.m02.take1/C3.09.wav"
+  },
+  "6f38be3dc4d652da91d5c45acaa5404c68fd18f66fabc534e755cd4fe673d6b5:small.en": {
+   "text": "There he is! Guys, this is my buddy I was telling you about. The one with the money? The one who... yeah, that one. Sit! You're sitting. Good. I'm Sal. My bar, my table, my deck. That's Vince. Pal. The kid you know. Sorry about that. Uncle Sal? Kid? Your friend got a name? Sure he's got a name. What is it? I just call him Pal. New guy it is.",
+   "words": [
+    {
+     "w": "There",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.914
+    },
+    {
+     "w": "he",
+     "start": 0.38,
+     "end": 0.56,
+     "p": 0.97
+    },
+    {
+     "w": "is!",
+     "start": 0.56,
+     "end": 0.88,
+     "p": 0.997
+    },
+    {
+     "w": "Guys,",
+     "start": 1.18,
+     "end": 1.5,
+     "p": 0.976
+    },
+    {
+     "w": "this",
+     "start": 1.84,
+     "end": 2.06,
+     "p": 0.988
+    },
+    {
+     "w": "is",
+     "start": 2.06,
+     "end": 2.22,
+     "p": 0.994
+    },
+    {
+     "w": "my",
+     "start": 2.22,
+     "end": 2.4,
+     "p": 0.991
+    },
+    {
+     "w": "buddy",
+     "start": 2.4,
+     "end": 2.72,
+     "p": 0.99
+    },
+    {
+     "w": "I",
+     "start": 2.72,
+     "end": 2.94,
+     "p": 0.964
+    },
+    {
+     "w": "was",
+     "start": 2.94,
+     "end": 3.06,
+     "p": 0.998
+    },
+    {
+     "w": "telling",
+     "start": 3.06,
+     "end": 3.26,
+     "p": 0.992
+    },
+    {
+     "w": "you",
+     "start": 3.26,
+     "end": 3.5,
+     "p": 0.997
+    },
+    {
+     "w": "about.",
+     "start": 3.5,
+     "end": 3.82,
+     "p": 0.998
+    },
+    {
+     "w": "The",
+     "start": 4.18,
+     "end": 4.28,
+     "p": 0.953
+    },
+    {
+     "w": "one",
+     "start": 4.28,
+     "end": 4.44,
+     "p": 0.998
+    },
+    {
+     "w": "with",
+     "start": 4.44,
+     "end": 4.58,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 4.58,
+     "end": 4.72,
+     "p": 0.996
+    },
+    {
+     "w": "money?",
+     "start": 4.72,
+     "end": 4.94,
+     "p": 0.999
+    },
+    {
+     "w": "The",
+     "start": 5.36,
+     "end": 5.62,
+     "p": 0.98
+    },
+    {
+     "w": "one",
+     "start": 5.62,
+     "end": 5.9,
+     "p": 0.997
+    },
+    {
+     "w": "who...",
+     "start": 5.9,
+     "end": 6.78,
+     "p": 0.847
+    },
+    {
+     "w": "yeah,",
+     "start": 6.78,
+     "end": 7.24,
+     "p": 0.385
+    },
+    {
+     "w": "that",
+     "start": 7.52,
+     "end": 7.8,
+     "p": 0.992
+    },
+    {
+     "w": "one.",
+     "start": 7.8,
+     "end": 8.04,
+     "p": 0.999
+    },
+    {
+     "w": "Sit!",
+     "start": 8.52,
+     "end": 8.64,
+     "p": 0.983
+    },
+    {
+     "w": "You're",
+     "start": 9.12,
+     "end": 9.3,
+     "p": 0.982
+    },
+    {
+     "w": "sitting.",
+     "start": 9.3,
+     "end": 9.52,
+     "p": 0.997
+    },
+    {
+     "w": "Good.",
+     "start": 9.82,
+     "end": 9.96,
+     "p": 0.996
+    },
+    {
+     "w": "I'm",
+     "start": 10.5,
+     "end": 10.9,
+     "p": 0.995
+    },
+    {
+     "w": "Sal.",
+     "start": 10.9,
+     "end": 11.04,
+     "p": 0.991
+    },
+    {
+     "w": "My",
+     "start": 11.52,
+     "end": 11.76,
+     "p": 0.996
+    },
+    {
+     "w": "bar,",
+     "start": 11.76,
+     "end": 12.12,
+     "p": 0.982
+    },
+    {
+     "w": "my",
+     "start": 12.46,
+     "end": 12.64,
+     "p": 0.991
+    },
+    {
+     "w": "table,",
+     "start": 12.64,
+     "end": 13.08,
+     "p": 1
+    },
+    {
+     "w": "my",
+     "start": 13.36,
+     "end": 13.6,
+     "p": 0.99
+    },
+    {
+     "w": "deck.",
+     "start": 13.6,
+     "end": 13.94,
+     "p": 0.998
+    },
+    {
+     "w": "That's",
+     "start": 14.46,
+     "end": 14.82,
+     "p": 0.975
+    },
+    {
+     "w": "Vince.",
+     "start": 14.82,
+     "end": 15,
+     "p": 0.988
+    },
+    {
+     "w": "Pal.",
+     "start": 15.72,
+     "end": 15.84,
+     "p": 0.429
+    },
+    {
+     "w": "The",
+     "start": 16.4,
+     "end": 16.66,
+     "p": 0.979
+    },
+    {
+     "w": "kid",
+     "start": 16.66,
+     "end": 16.88,
+     "p": 0.916
+    },
+    {
+     "w": "you",
+     "start": 16.88,
+     "end": 17.12,
+     "p": 0.541
+    },
+    {
+     "w": "know.",
+     "start": 17.12,
+     "end": 17.42,
+     "p": 0.999
+    },
+    {
+     "w": "Sorry",
+     "start": 17.98,
+     "end": 18.18,
+     "p": 0.994
+    },
+    {
+     "w": "about",
+     "start": 18.18,
+     "end": 18.48,
+     "p": 0.989
+    },
+    {
+     "w": "that.",
+     "start": 18.48,
+     "end": 18.94,
+     "p": 1
+    },
+    {
+     "w": "Uncle",
+     "start": 19.96,
+     "end": 20.52,
+     "p": 0.397
+    },
+    {
+     "w": "Sal?",
+     "start": 20.52,
+     "end": 21.08,
+     "p": 0.998
+    },
+    {
+     "w": "Kid?",
+     "start": 21.44,
+     "end": 21.76,
+     "p": 0.979
+    },
+    {
+     "w": "Your",
+     "start": 22.18,
+     "end": 22.36,
+     "p": 0.966
+    },
+    {
+     "w": "friend",
+     "start": 22.36,
+     "end": 22.58,
+     "p": 0.998
+    },
+    {
+     "w": "got",
+     "start": 22.58,
+     "end": 22.78,
+     "p": 0.991
+    },
+    {
+     "w": "a",
+     "start": 22.78,
+     "end": 22.92,
+     "p": 0.997
+    },
+    {
+     "w": "name?",
+     "start": 22.92,
+     "end": 23.12,
+     "p": 1
+    },
+    {
+     "w": "Sure",
+     "start": 23.64,
+     "end": 24.2,
+     "p": 0.878
+    },
+    {
+     "w": "he's",
+     "start": 24.2,
+     "end": 24.44,
+     "p": 0.898
+    },
+    {
+     "w": "got",
+     "start": 24.44,
+     "end": 24.58,
+     "p": 0.999
+    },
+    {
+     "w": "a",
+     "start": 24.58,
+     "end": 24.74,
+     "p": 0.999
+    },
+    {
+     "w": "name.",
+     "start": 24.74,
+     "end": 24.96,
+     "p": 1
+    },
+    {
+     "w": "What",
+     "start": 25.28,
+     "end": 25.56,
+     "p": 0.993
+    },
+    {
+     "w": "is",
+     "start": 25.56,
+     "end": 25.8,
+     "p": 0.999
+    },
+    {
+     "w": "it?",
+     "start": 25.8,
+     "end": 26,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 26.36,
+     "end": 26.84,
+     "p": 0.971
+    },
+    {
+     "w": "just",
+     "start": 26.84,
+     "end": 27.08,
+     "p": 0.944
+    },
+    {
+     "w": "call",
+     "start": 27.08,
+     "end": 27.42,
+     "p": 0.982
+    },
+    {
+     "w": "him",
+     "start": 27.42,
+     "end": 27.64,
+     "p": 0.991
+    },
+    {
+     "w": "Pal.",
+     "start": 27.64,
+     "end": 27.96,
+     "p": 0.63
+    },
+    {
+     "w": "New",
+     "start": 28.36,
+     "end": 28.62,
+     "p": 0.99
+    },
+    {
+     "w": "guy",
+     "start": 28.62,
+     "end": 28.84,
+     "p": 0.943
+    },
+    {
+     "w": "it",
+     "start": 28.84,
+     "end": 29.04,
+     "p": 0.954
+    },
+    {
+     "w": "is.",
+     "start": 29.04,
+     "end": 29.3,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "audio/voice/source/rest.E1.m01.take1.wav"
+  },
+  "01d88a789944b677acceb237a006fc69f2b82337c5d5db3a830df3776cd29d8c:small.en": {
+   "text": "There he is! Guys, this is my buddy I was telling you about!",
+   "words": [
+    {
+     "w": "There",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.905
+    },
+    {
+     "w": "he",
+     "start": 0.34,
+     "end": 0.52,
+     "p": 0.981
+    },
+    {
+     "w": "is!",
+     "start": 0.52,
+     "end": 0.84,
+     "p": 0.997
+    },
+    {
+     "w": "Guys,",
+     "start": 1.24,
+     "end": 1.48,
+     "p": 0.979
+    },
+    {
+     "w": "this",
+     "start": 1.88,
+     "end": 2.04,
+     "p": 0.985
+    },
+    {
+     "w": "is",
+     "start": 2.04,
+     "end": 2.18,
+     "p": 0.993
+    },
+    {
+     "w": "my",
+     "start": 2.18,
+     "end": 2.38,
+     "p": 0.992
+    },
+    {
+     "w": "buddy",
+     "start": 2.38,
+     "end": 2.7,
+     "p": 0.983
+    },
+    {
+     "w": "I",
+     "start": 2.7,
+     "end": 2.9,
+     "p": 0.969
+    },
+    {
+     "w": "was",
+     "start": 2.9,
+     "end": 3.04,
+     "p": 0.997
+    },
+    {
+     "w": "telling",
+     "start": 3.04,
+     "end": 3.24,
+     "p": 0.994
+    },
+    {
+     "w": "you",
+     "start": 3.24,
+     "end": 3.46,
+     "p": 0.997
+    },
+    {
+     "w": "about!",
+     "start": 3.46,
+     "end": 3.72,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.01.wav"
+  },
+  "1db6c9a5b1061a71424883dac280052f20ae4b074c3be531501acf001ecc1429:small.en": {
+   "text": "The one with the money?",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.12,
+     "p": 0.768
+    },
+    {
+     "w": "one",
+     "start": 0.12,
+     "end": 0.26,
+     "p": 0.981
+    },
+    {
+     "w": "with",
+     "start": 0.26,
+     "end": 0.42,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 0.42,
+     "end": 0.54,
+     "p": 0.997
+    },
+    {
+     "w": "money?",
+     "start": 0.54,
+     "end": 0.76,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.02.wav"
+  },
+  "7b835479d8b9a7a9706887c2b72d592740e28553a61e99e9947378cb0941014c:small.en": {
+   "text": "The one who... yeah, that one.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.605
+    },
+    {
+     "w": "one",
+     "start": 0.26,
+     "end": 0.5,
+     "p": 0.985
+    },
+    {
+     "w": "who...",
+     "start": 0.5,
+     "end": 1.42,
+     "p": 0.724
+    },
+    {
+     "w": "yeah,",
+     "start": 1.42,
+     "end": 1.86,
+     "p": 0.5
+    },
+    {
+     "w": "that",
+     "start": 2.28,
+     "end": 2.42,
+     "p": 0.949
+    },
+    {
+     "w": "one.",
+     "start": 2.42,
+     "end": 2.64,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.03.wav"
+  },
+  "7350fe08b5fe1911e5b0a9bc77abe0cde4a9a6ef89351adbcb017fc3f2f8d407:small.en": {
+   "text": "Sit! You're sitting. Good. I'm Sal. My bar, my table, my deck.",
+   "words": [
+    {
+     "w": "Sit!",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.904
+    },
+    {
+     "w": "You're",
+     "start": 0.8,
+     "end": 0.96,
+     "p": 0.954
+    },
+    {
+     "w": "sitting.",
+     "start": 0.96,
+     "end": 1.16,
+     "p": 0.995
+    },
+    {
+     "w": "Good.",
+     "start": 1.5,
+     "end": 1.62,
+     "p": 0.987
+    },
+    {
+     "w": "I'm",
+     "start": 2.14,
+     "end": 2.4,
+     "p": 0.993
+    },
+    {
+     "w": "Sal.",
+     "start": 2.4,
+     "end": 2.74,
+     "p": 0.99
+    },
+    {
+     "w": "My",
+     "start": 3.32,
+     "end": 3.42,
+     "p": 0.996
+    },
+    {
+     "w": "bar,",
+     "start": 3.42,
+     "end": 3.8,
+     "p": 0.942
+    },
+    {
+     "w": "my",
+     "start": 4.16,
+     "end": 4.28,
+     "p": 0.981
+    },
+    {
+     "w": "table,",
+     "start": 4.28,
+     "end": 4.68,
+     "p": 0.999
+    },
+    {
+     "w": "my",
+     "start": 5.06,
+     "end": 5.26,
+     "p": 0.986
+    },
+    {
+     "w": "deck.",
+     "start": 5.26,
+     "end": 5.56,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.04.wav"
+  },
+  "79e13e445f952fa1e394376072bbf2d04f9ce5d0149261664ae47dd3c392f244:small.en": {
+   "text": "That's Vince.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.927
+    },
+    {
+     "w": "Vince.",
+     "start": 0.32,
+     "end": 0.52,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.05.wav"
+  },
+  "9d40d03453ea1331c5ff793a04480e36186070f0a08468d73bc78fa4a54e7f8b:small.en": {
+   "text": "P.A.L.",
+   "words": [
+    {
+     "w": "P",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.245
+    },
+    {
+     "w": ".A",
+     "start": 0.26,
+     "end": 0.38,
+     "p": 0.544
+    },
+    {
+     "w": ".L.",
+     "start": 0.38,
+     "end": 0.56,
+     "p": 0.979
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.06.wav"
+  },
+  "00e9255fc51165798ec06495f5994048d8eab20f78bfb85866fa3d2b90ec5fae:small.en": {
+   "text": "The kid you know. Sorry about that.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.16,
+     "p": 0.682
+    },
+    {
+     "w": "kid",
+     "start": 0.16,
+     "end": 0.42,
+     "p": 0.832
+    },
+    {
+     "w": "you",
+     "start": 0.42,
+     "end": 0.66,
+     "p": 0.755
+    },
+    {
+     "w": "know.",
+     "start": 0.66,
+     "end": 1,
+     "p": 0.999
+    },
+    {
+     "w": "Sorry",
+     "start": 1.58,
+     "end": 1.72,
+     "p": 0.985
+    },
+    {
+     "w": "about",
+     "start": 1.72,
+     "end": 2.02,
+     "p": 0.923
+    },
+    {
+     "w": "that.",
+     "start": 2.02,
+     "end": 2.3,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.07.wav"
+  },
+  "b5afc1b0f33c83b361bce8fcf1924ce1ab554f3f2a647b85af96b5efa369513b:small.en": {
+   "text": "Hahaha, Uncle Sal!",
+   "words": [
+    {
+     "w": "Hahaha,",
+     "start": 0,
+     "end": 0.92,
+     "p": 0.532
+    },
+    {
+     "w": "Uncle",
+     "start": 1.38,
+     "end": 1.6,
+     "p": 0.904
+    },
+    {
+     "w": "Sal!",
+     "start": 1.6,
+     "end": 2.04,
+     "p": 0.965
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.08.wav"
+  },
+  "312981a41b407834c79fc3dc66d05bf3ac1868d2eba29df6183527ad6ab2961b:small.en": {
+   "text": "Kid, your friend got a name?",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.677
+    },
+    {
+     "w": "your",
+     "start": 0.68,
+     "end": 0.82,
+     "p": 0.956
+    },
+    {
+     "w": "friend",
+     "start": 0.82,
+     "end": 1.06,
+     "p": 0.996
+    },
+    {
+     "w": "got",
+     "start": 1.06,
+     "end": 1.26,
+     "p": 0.983
+    },
+    {
+     "w": "a",
+     "start": 1.26,
+     "end": 1.42,
+     "p": 0.994
+    },
+    {
+     "w": "name?",
+     "start": 1.42,
+     "end": 1.6,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.09.wav"
+  },
+  "5de085012d2ac2dc30f96386db9cfffac09530c423d9614212612d236b065b54:small.en": {
+   "text": "Sure, he's got a name.",
+   "words": [
+    {
+     "w": "Sure,",
+     "start": 0.46,
+     "end": 0.78,
+     "p": 0.268
+    },
+    {
+     "w": "he's",
+     "start": 0.94,
+     "end": 1.02,
+     "p": 0.988
+    },
+    {
+     "w": "got",
+     "start": 1.02,
+     "end": 1.18,
+     "p": 0.996
+    },
+    {
+     "w": "a",
+     "start": 1.18,
+     "end": 1.32,
+     "p": 0.992
+    },
+    {
+     "w": "name.",
+     "start": 1.32,
+     "end": 1.54,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.10.wav"
+  },
+  "a817e59b860a633eba60b4cec3c3d3c355260020580df01c4eb115bac96459a0:small.en": {
+   "text": "What is it?",
+   "words": [
+    {
+     "w": "What",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.85
+    },
+    {
+     "w": "is",
+     "start": 0.32,
+     "end": 0.54,
+     "p": 0.987
+    },
+    {
+     "w": "it?",
+     "start": 0.54,
+     "end": 0.76,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.11.wav"
+  },
+  "45e77f61f0f55a3a47f5a6a6aee42505609d65438a5139aa3df2d7fc863d7d75:small.en": {
+   "text": "I just call him pal.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.779
+    },
+    {
+     "w": "just",
+     "start": 0.48,
+     "end": 0.72,
+     "p": 0.901
+    },
+    {
+     "w": "call",
+     "start": 0.72,
+     "end": 1.1,
+     "p": 0.973
+    },
+    {
+     "w": "him",
+     "start": 1.1,
+     "end": 1.24,
+     "p": 0.912
+    },
+    {
+     "w": "pal.",
+     "start": 1.24,
+     "end": 1.6,
+     "p": 0.263
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.12.wav"
+  },
+  "ebedc802342bcb16cbf940617dcbc1fa8d826a214629bbd79c1a41091b25c7c2:small.en": {
+   "text": "New guy it is!",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.66
+    },
+    {
+     "w": "guy",
+     "start": 0.24,
+     "end": 0.5,
+     "p": 0.737
+    },
+    {
+     "w": "it",
+     "start": 0.5,
+     "end": 0.7,
+     "p": 0.98
+    },
+    {
+     "w": "is!",
+     "start": 0.7,
+     "end": 0.98,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:55 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.13.wav"
+  },
+  "9d40d03453ea1331c5ff793a04480e36186070f0a08468d73bc78fa4a54e7f8b:medium.en": {
+   "text": "Pow.",
+   "words": [
+    {
+     "w": "Pow.",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.472
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.06.wav"
   }
  },
  "rows": {
@@ -49002,6 +49998,645 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:54 AM MT"
+  },
+  "E1.01": {
+   "id": "E1.01",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "There he is! Guys, this is my buddy I was telling you about.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 0.03,
+    "end": 4.02
+   },
+   "sha256": "01d88a789944b677",
+   "first": {
+    "model": "small.en",
+    "heard": "There he is! Guys, this is my buddy I was telling you about!",
+    "pass": true,
+    "want": [
+     "there",
+     "he",
+     "is",
+     "guys",
+     "this",
+     "is",
+     "my",
+     "buddy",
+     "i",
+     "was",
+     "telling",
+     "you",
+     "about"
+    ],
+    "got": [
+     "there",
+     "he",
+     "is",
+     "guys",
+     "this",
+     "is",
+     "my",
+     "buddy",
+     "i",
+     "was",
+     "telling",
+     "you",
+     "about"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "E1.02": {
+   "id": "E1.02",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "The one with the money?",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 4.16,
+    "end": 5.23
+   },
+   "sha256": "1db6c9a5b1061a71",
+   "first": {
+    "model": "small.en",
+    "heard": "The one with the money?",
+    "pass": true,
+    "want": [
+     "the",
+     "one",
+     "with",
+     "the",
+     "money"
+    ],
+    "got": [
+     "the",
+     "one",
+     "with",
+     "the",
+     "money"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "E1.03": {
+   "id": "E1.03",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "The one who... yeah, that one.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 5.38,
+    "end": 8.27
+   },
+   "sha256": "7b835479d8b9a7a9",
+   "first": {
+    "model": "small.en",
+    "heard": "The one who... yeah, that one.",
+    "pass": true,
+    "want": [
+     "the",
+     "one",
+     "who",
+     "yeah",
+     "that",
+     "one"
+    ],
+    "got": [
+     "the",
+     "one",
+     "who",
+     "yeah",
+     "that",
+     "one"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "E1.04": {
+   "id": "E1.04",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Sit! You're sitting, good. I'm Sal — my bar, my table, my deck.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 8.35,
+    "end": 14.18
+   },
+   "sha256": "7350fe08b5fe1911",
+   "first": {
+    "model": "small.en",
+    "heard": "Sit! You're sitting. Good. I'm Sal. My bar, my table, my deck.",
+    "pass": true,
+    "want": [
+     "sit",
+     "youre",
+     "sitting",
+     "good",
+     "im",
+     "sal",
+     "my",
+     "bar",
+     "my",
+     "table",
+     "my",
+     "deck"
+    ],
+    "got": [
+     "sit",
+     "youre",
+     "sitting",
+     "good",
+     "im",
+     "sal",
+     "my",
+     "bar",
+     "my",
+     "table",
+     "my",
+     "deck"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "E1.05": {
+   "id": "E1.05",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "That's Vince.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 14.46,
+    "end": 15.39
+   },
+   "sha256": "79e13e445f952fa1",
+   "first": {
+    "model": "small.en",
+    "heard": "That's Vince.",
+    "pass": true,
+    "want": [
+     "thats",
+     "vince"
+    ],
+    "got": [
+     "thats",
+     "vince"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "E1.06": {
+   "id": "E1.06",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Pal.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 15.49,
+    "end": 16.28
+   },
+   "sha256": "9d40d03453ea1331",
+   "first": {
+    "model": "small.en",
+    "heard": "P.A.L.",
+    "pass": false,
+    "want": [
+     "pal"
+    ],
+    "got": [
+     "p",
+     "a",
+     "l"
+    ],
+    "missing": [
+     "pal"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "p",
+     "a",
+     "l"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Pow.",
+    "pass": false,
+    "want": [
+     "pal"
+    ],
+    "got": [
+     "pow"
+    ],
+    "missing": [
+     "pal"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "pow"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "E1.07": {
+   "id": "E1.07",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "The kid you know. Sorry about that.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 16.46,
+    "end": 18.94
+   },
+   "sha256": "00e9255fc5116579",
+   "first": {
+    "model": "small.en",
+    "heard": "The kid you know. Sorry about that.",
+    "pass": true,
+    "want": [
+     "the",
+     "kid",
+     "you",
+     "know",
+     "sorry",
+     "about",
+     "that"
+    ],
+    "got": [
+     "the",
+     "kid",
+     "you",
+     "know",
+     "sorry",
+     "about",
+     "that"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "E1.08": {
+   "id": "E1.08",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Uncle Sal!",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 19.01,
+    "end": 21.455
+   },
+   "sha256": "b5afc1b0f33c83b3",
+   "first": {
+    "model": "small.en",
+    "heard": "Hahaha, Uncle Sal!",
+    "pass": true,
+    "want": [
+     "uncle",
+     "sal"
+    ],
+    "got": [
+     "uncle",
+     "sal"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hahaha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "E1.09": {
+   "id": "E1.09",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Kid, your friend got a name?",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 21.51,
+    "end": 23.35
+   },
+   "sha256": "312981a41b407834",
+   "first": {
+    "model": "small.en",
+    "heard": "Kid, your friend got a name?",
+    "pass": true,
+    "want": [
+     "kid",
+     "your",
+     "friend",
+     "got",
+     "a",
+     "name"
+    ],
+    "got": [
+     "kid",
+     "your",
+     "friend",
+     "got",
+     "a",
+     "name"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "E1.10": {
+   "id": "E1.10",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Sure he's got a name.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 23.41,
+    "end": 25.17
+   },
+   "sha256": "5de085012d2ac2dc",
+   "first": {
+    "model": "small.en",
+    "heard": "Sure, he's got a name.",
+    "pass": true,
+    "want": [
+     "sure",
+     "hes",
+     "got",
+     "a",
+     "name"
+    ],
+    "got": [
+     "sure",
+     "hes",
+     "got",
+     "a",
+     "name"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "E1.11": {
+   "id": "E1.11",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "What is it?",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 25.23,
+    "end": 26.22
+   },
+   "sha256": "a817e59b860a633e",
+   "first": {
+    "model": "small.en",
+    "heard": "What is it?",
+    "pass": true,
+    "want": [
+     "what",
+     "is",
+     "it"
+    ],
+    "got": [
+     "what",
+     "is",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "E1.12": {
+   "id": "E1.12",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I just call him pal.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 26.35,
+    "end": 28.285
+   },
+   "sha256": "45e77f61f0f55a3a",
+   "first": {
+    "model": "small.en",
+    "heard": "I just call him pal.",
+    "pass": true,
+    "want": [
+     "i",
+     "just",
+     "call",
+     "him",
+     "pal"
+    ],
+    "got": [
+     "i",
+     "just",
+     "call",
+     "him",
+     "pal"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "E1.13": {
+   "id": "E1.13",
+   "piece": "rest.E1.m01",
+   "take": "rest.E1.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "New guy it is.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m01.take1.wav",
+    "start": 28.35,
+    "end": 29.63
+   },
+   "sha256": "ebedc802342bcb16",
+   "first": {
+    "model": "small.en",
+    "heard": "New guy it is!",
+    "pass": true,
+    "want": [
+     "new",
+     "guy",
+     "it",
+     "is"
+    ],
+    "got": [
+     "new",
+     "guy",
+     "it",
+     "is"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:56 AM MT"
   }
  }
 }

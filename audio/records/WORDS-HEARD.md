@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 262 cut files heard; 248 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
+Counts: 275 cut files heard; 260 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -17,7 +17,7 @@ None.
 
 None.
 
-## Not failed, to listen to first, with what was heard (21)
+## Not failed, to listen to first, with what was heard (22)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ None.
 | `A13.01` | rest.A13.m02 | Who dealt this? | WHO DELT THIS?! | WHO DELT THIS?! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A4.07` | rest.A4.m03 | Sal, it's you. | So, it's you. | So, it's you. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `B3.05` | rest.B3.m02 | Ohh, that one stung. I felt it from here. | Oh, that one stung! I felt it from here! | Oh, that one stung! I felt it from here! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
+| `E1.06` | rest.E1.m01 | Pal. | P.A.L. | Pow. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A1.01` | rest9 | Ante up. | Add the up! | Addy up! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A5.08` | rest9 | Two. | 2 | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A5.09` | rest9 | Three. | 3 | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
@@ -51,7 +52,7 @@ None.
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (248)
+## Passed (260)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -170,6 +171,18 @@ None.
 | `D3.09` | rest.D3.m02 | Lying. | Lying | not needed | passed |
 | `D3.27` | rest.D3.m06 | You believe me, right, pal? | You believe me, right pal? | not needed | passed |
 | `D3.30` | rest.D3.m06 | He believes me, I can tell. He's got honest eyes. | He believes me, I can tell. He's got honest eyes. | not needed | passed |
+| `E1.01` | rest.E1.m01 | There he is! Guys, this is my buddy I was telling you about. | There he is! Guys, this is my buddy I was telling you about! | not needed | passed |
+| `E1.02` | rest.E1.m01 | The one with the money? | The one with the money? | not needed | passed |
+| `E1.03` | rest.E1.m01 | The one who... yeah, that one. | The one who... yeah, that one. | not needed | passed |
+| `E1.04` | rest.E1.m01 | Sit! You're sitting, good. I'm Sal — my bar, my table, my deck. | Sit! You're sitting. Good. I'm Sal. My bar, my table, my deck. | not needed | passed |
+| `E1.05` | rest.E1.m01 | That's Vince. | That's Vince. | not needed | passed |
+| `E1.07` | rest.E1.m01 | The kid you know. Sorry about that. | The kid you know. Sorry about that. | not needed | passed |
+| `E1.08` | rest.E1.m01 | Uncle Sal! | Hahaha, Uncle Sal! | not needed | passed |
+| `E1.09` | rest.E1.m01 | Kid, your friend got a name? | Kid, your friend got a name? | not needed | passed |
+| `E1.10` | rest.E1.m01 | Sure he's got a name. | Sure, he's got a name. | not needed | passed |
+| `E1.11` | rest.E1.m01 | What is it? | What is it? | not needed | passed |
+| `E1.12` | rest.E1.m01 | I just call him pal. | I just call him pal. | not needed | passed |
+| `E1.13` | rest.E1.m01 | New guy it is. | New guy it is! | not needed | passed |
 | `E4.04` | rest.E4.m01 | You know something, new guy? You're alright. | You know something, new guy? You're alright. | not needed | passed |
 | `E4.05` | rest.E4.m01 | He's alright. | He's alright. | not needed | passed |
 | `E4.06` | rest.E4.m01 | I told you he's alright! | I told you he's alright! | not needed | passed |
