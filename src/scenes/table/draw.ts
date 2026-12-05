@@ -382,7 +382,9 @@ const outerSideOnly = <M extends THREE.Material>(mat: M): M => {
  *  2. thin wall (little cover in the model's own picture) keeps `body` of its lit paint: a grey breath;
  *  3. thick glass (the base, the lip: more cover in the picture) is lit `thick` times its paint: the bright
  *     foot and the bright rim;
- *  4. the lamp's glint keeps its full strength and covers what is behind it;
+ *  4. just inside that dark edge runs a bright line (`streak`), lit by the light that falls there: with the lamp
+ *     out it is as dark as the rest;
+ *  4b. the lamp's glint keeps its full strength and covers what is behind it;
  *  5. painted parts (a label, a neck band: cover over 0.9) are left as they are.
  * The numbers are this unit's choices (pipeline/look/bench/table_tools/NOTES.md).
  */
@@ -401,11 +403,13 @@ interface GlassLook {
   edgePower: number;
   /** The edge's own light as a share of the light that falls on it (small: the edge is dark). */
   edgeLight: number;
+  /** The bright line that runs just inside the dark edge, where a round wall gathers the lamp: its cover, 0 to 1. */
+  streak: number;
 }
 export const GLASS_LOOK: Readonly<Record<string, GlassLook>> = {
-  glass: { body: 0.3, thick: 0.5, least: 0.06, tint: [1, 0.92, 0.84], edge: 0.85, edgePower: 3, edgeLight: 0.02 },
-  whiskey_bottle: { body: 0.4, thick: 0.7, least: 0.22, tint: [0.85, 0.45, 0.26], edge: 0.9, edgePower: 2, edgeLight: 0.015 },
-  ashtray: { body: 0.16, thick: 0.32, least: 0.18, tint: [0.85, 0.84, 0.8], edge: 0.8, edgePower: 2.5, edgeLight: 0.02 },
+  glass: { body: 0.3, thick: 0.5, least: 0.06, tint: [1, 0.92, 0.84], edge: 0.85, edgePower: 3, edgeLight: 0.02, streak: 0.4 },
+  whiskey_bottle: { body: 0.4, thick: 0.7, least: 0.22, tint: [0.85, 0.45, 0.26], edge: 0.9, edgePower: 2, edgeLight: 0.015, streak: 0.45 },
+  ashtray: { body: 0.16, thick: 0.32, least: 0.18, tint: [0.85, 0.84, 0.8], edge: 0.8, edgePower: 2.5, edgeLight: 0.02, streak: 0.5 },
 };
 const glsl = (n: number): string => (Number.isInteger(n) ? `${n}.0` : `${n}`);
 const vec3Of = (v: readonly number[]): string => `vec3( ${v.map(glsl).join(", ")} )`;
@@ -423,17 +427,19 @@ const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: st
         float gThick = smoothstep( 0.14, 0.30, diffuseColor.a ) * gClear;
         vec3 gShine = max( outgoingLight - totalDiffuse - totalEmissiveRadiance, vec3( 0.0 ) );
         float gGlintCover = clamp( max( gShine.r, max( gShine.g, gShine.b ) ), 0.0, 1.0 ) * gClear;
-        float gCover = max( gA + gEdge * ( 1.0 - gA ), gGlintCover );
+        float gStreak = smoothstep( 0.40, 0.48, gTurn ) * ( 1.0 - smoothstep( 0.50, 0.58, gTurn ) ) * ${glsl(look.streak)} * gClear;
+        float gUnder = ( 1.0 - gA ) * ( 1.0 - gEdge );
+        float gCover = max( 1.0 - gUnder * ( 1.0 - gStreak ), gGlintCover );
         vec3 gOwn = totalDiffuse * mix( vec3( 1.0 ), ${vec3Of(look.tint)}, gClear );
         vec3 gPaint = gOwn * mix( 1.0, mix( ${glsl(look.body)}, ${glsl(look.thick)}, gThick ), gClear );
-        vec3 gLight = gPaint * gA + gOwn * ${glsl(look.edgeLight)} * gEdge * ( 1.0 - gA ) + gShine + totalEmissiveRadiance;
+        vec3 gLight = gPaint * gA + gOwn * ${glsl(look.edgeLight)} * gEdge * ( 1.0 - gA ) + totalDiffuse * gStreak * gUnder + gShine + totalEmissiveRadiance;
         outgoingLight = gLight / max( gCover, 0.001 );
         diffuseColor.a = gCover;
       }
       #include <opaque_fragment>`,
     );
   };
-  mat.customProgramCacheKey = () => `table/clear-glass-v3/${kindName}`;
+  mat.customProgramCacheKey = () => `table/clear-glass-v5/${kindName}`;
   return mat;
 };
 
@@ -452,9 +458,9 @@ export const WHISKEY_LOOK = {
   /** How far the light on the column's side is taken as the light on a level top, 0 to 1. */
   through: 0.8,
   foot: [1.0, 1.2, 0.9],
-  top: [0.2, 0.2, 0.11],
-  line: [0.55, 0.62, 0.4],
-  /** How much of the room's mirrored picture the level top keeps (the props file gives 1: a pink sheet from the curtain). */
+  top: [0.32, 0.3, 0.17],
+  line: [1.0, 1.1, 0.7],
+  /** How much of the room's mirrored picture the whiskey keeps (the props file gives 1). */
   mirror: 0.2,
   /** How much of what is behind the whiskey it covers, through its middle and at its two sides. */
   coverCore: 0.95,
@@ -492,7 +498,7 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
         #include <emissivemap_fragment>`,
       );
   };
-  mat.customProgramCacheKey = () => "table/whiskey-v2";
+  mat.customProgramCacheKey = () => "table/whiskey-v3";
   return mat;
 };
 
