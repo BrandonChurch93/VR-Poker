@@ -180,5 +180,146 @@
   ],
   "lensMm": 110,
   "sensorMm": 24
+ },
+ "fit": {
+  "note": "fit_head.py's numbers (lead's B987 (1)): the old head's points carried onto his surface.",
+  "kinds": {
+   "file": "vince.kinds.tri.npz",
+   "from": "the hair builder's commit a9092a3e on agent/head-donnie-hair, pipeline/look/bench/donnie_hair/tripo/vince.kinds.tri.npz: one kind a triangle in the file's own order; 1 skin, 2 hair, 3 brow, 5 eye, 6 lip, 7 cloth, 9 not told"
+  },
+  "landmarks": {
+   "old": "landmarks.old.json",
+   "his": "landmarks.his.json",
+   "from": "landmarks.py at 5978d3eb on the old film head's and the still head's front stills",
+   "leftOut": [
+    10,
+    338,
+    297,
+    332,
+    284,
+    251,
+    389,
+    356,
+    454,
+    323,
+    361,
+    288,
+    397,
+    365,
+    379,
+    378,
+    400,
+    377,
+    152,
+    148,
+    176,
+    149,
+    150,
+    136,
+    172,
+    58,
+    132,
+    93,
+    234,
+    127,
+    162,
+    21,
+    54,
+    103,
+    67,
+    109
+   ],
+   "leftOutWhy": "the face's outline: found at the silhouette, where a pixel's place on the surface is not sure in depth"
+  },
+  "oldEyeballRadiusM": 0.028,
+  "eyeballRadiusM": 0.028,
+  "eyeballRadiiTriedM": [
+   0.028,
+   0.026,
+   0.024
+  ],
+  "eyeFrontWithinM": 0.006,
+  "lidClearM": 0.0004,
+  "socketReachM": 0.008,
+  "socketFacing": 0.2,
+  "mouthBoxM": [
+   0.045,
+   0.018,
+   0.05
+  ],
+  "lipRayReachM": 0.04,
+  "underHairReachM": 0.025,
+  "underHairCone": 0.82,
+  "underHairDipM": 0.003,
+  "underHairDipOverM": 0.012,
+  "hairLiftM": 0.0003,
+  "askedPoints": 2000,
+  "nearestEvery": 6,
+  "kernel": "linear",
+  "facingAgrees": 0.2,
+  "smoothing": {
+   "landmarks": 0.003,
+   "eyeballs": 0.0003,
+   "ring": 0.0001,
+   "nearest": [
+    30.0,
+    10.0,
+    3.0,
+    1.0,
+    0.3,
+    0.1,
+    0.03,
+    0.01
+   ]
+  },
+  "nearestReachM": [
+   0.03,
+   0.03,
+   0.025,
+   0.02,
+   0.015,
+   0.012,
+   0.01,
+   0.008
+  ],
+  "ringStaysUnderYM": -0.238,
+  "ringBlendM": 0.012,
+  "ringEvery": 2,
+  "pressReachM": 0.012,
+  "planeReachM": 0.003,
+  "carriedByNearest": 6,
+  "carriedFadeM": 0.05,
+  "mouthUnderM": 0.0012,
+  "lipBackUnderM": 0.0003,
+  "neckRows": 60,
+  "neckColourFromM": [
+   0.005,
+   0.01
+  ],
+  "neckColourNearest": 40,
+  "neckColourEvenPoints": 3.0,
+  "tiers": {
+   "film": {
+    "picture": 2048,
+    "normalPicture": 1024,
+    "padding": 4,
+    "patch": 24,
+    "jpegQuality": 90,
+    "unwrapSmoothings": 30,
+    "smallChart": 40,
+    "smallChartRounds": 6
+   },
+   "rough": {
+    "picture": 1024,
+    "normalPicture": 1024,
+    "padding": 3,
+    "patch": 16,
+    "jpegQuality": 88,
+    "unwrapSmoothings": 30,
+    "smallChart": 40,
+    "smallChartRounds": 6
+   }
+  },
+  "eyeFitKeepPercent": 90
  }
 }
