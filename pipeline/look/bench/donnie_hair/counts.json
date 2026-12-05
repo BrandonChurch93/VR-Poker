@@ -1,6 +1,6 @@
 {
  "note": "points and triangles as they are in the files (after the file's own splits), read by file_facts.py from the files try_build.py wrote",
- "builtFrom": "27b14f85 plus the working tree",
+ "builtFrom": "af0ab4d1 plus the working tree",
  "film": {
   "bytes": 9129988,
   "draws": 11,

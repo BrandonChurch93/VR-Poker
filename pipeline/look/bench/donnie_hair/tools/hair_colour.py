@@ -47,6 +47,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--renders", required=True); ap.add_argument("--game", default=""); ap.add_argument("--out", required=True)
     ap.add_argument("--sheets", default="/tmp/ref"); ap.add_argument("--debug", default="")
+    ap.add_argument("--tier", default="film")                               # which head the renders are of: names the row
     a = ap.parse_args()
     shots = json.load(open(os.path.join(a.renders, "shots3x.json")))
     px = shots["pxPerMm"]; v = shots["views"]["front"]
@@ -61,9 +62,9 @@ def main():
     window = (np.abs(cols - both.shape[1] / 2.0) < 92.0 * px) & (rows > rec["eyeRow"] - 112.0 * px)
     both &= ~window                                                           # the forehead's window, where fringe locks and skin lie between each other
     both = np.asarray(Image.fromarray((both * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(9))) > 0
-    out = dict(mask="hair on the sheet's copy AND on my film render (measure.py's rule), 40 mm or more over the eye line, without the forehead's window (within 92 mm of the middle, under 112 mm; the fringe is not in it), shrunk 4 px; %.0f px a mm" % px,
+    out = dict(mask="hair on the sheet's copy AND on my " + a.tier + " render (measure.py's rule), 40 mm or more over the eye line, without the forehead's window (within 92 mm of the middle, under 112 mm; the fringe is not in it), shrunk 4 px; %.0f px a mm" % px,
                samples=rec.get("samples"), sheetF3Rest=colour(np.asarray(sheet).astype(float), both),
-               filmProofLight=colour(np.asarray(mine).astype(float), both))
+               **{a.tier + "ProofLight": colour(np.asarray(mine).astype(float), both)})
     if a.debug:
         os.makedirs(a.debug, exist_ok=True)
         for nm, im in (("sheet", sheet), ("mine", mine)):

@@ -1,0 +1,30 @@
+{
+ "mask": "hair on the sheet's copy AND on my rough render (measure.py's rule), 40 mm or more over the eye line, without the forehead's window (within 92 mm of the middle, under 112 mm; the fringe is not in it), shrunk 4 px; 6 px a mm",
+ "samples": 24,
+ "sheetF3Rest": {
+  "pixels": 458439,
+  "meanSrgb": [
+   87.4,
+   67.5,
+   66.8
+  ],
+  "meanInLinearLightAsSrgb": [
+   91.5,
+   71.8,
+   70.8
+  ]
+ },
+ "roughProofLight": {
+  "pixels": 458439,
+  "meanSrgb": [
+   87.3,
+   67.3,
+   66.3
+  ],
+  "meanInLinearLightAsSrgb": [
+   93.5,
+   71.6,
+   70.5
+  ]
+ }
+}

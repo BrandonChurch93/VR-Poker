@@ -171,6 +171,12 @@ def strand_picture(path, px=512):
         m = m ** sc.get("roughPower", 1.0)     # the rough head's strands lean on the tint (its normal is flatter): grooves a little darker
     m = m / np.median(m)                       # the middle of the picture keeps the piece's own colour
     STRAND_GAIN["times"] = float(m.max())
+    # the hair's and the fringe's own share of the tint, red, green, blue (B923 (1)): the picture stays grey, since the
+    # brows are drawn with the same picture and keep theirs; hair_colour("hair") multiplies the points' colour by these
+    # roughHairTimes: the rough head's normal is flatter, so its grooves are shaded less and the same tint reads lighter
+    # there under the proof light (MEASURED); this one number brings the rough hair back to the film's lightness
+    rough_t = sc.get("roughHairTimes", 1.0) if px <= 256 else 1.0
+    STRAND_GAIN["hair"] = [float(STRAND_GAIN["times"] * t_ * rough_t) for t_ in sc.get("hairTimes", [1.0, 1.0, 1.0])]
     m = m / m.max()
     enc = np.where(m <= 0.0031308, m * 12.92, 1.055 * m ** (1 / 2.4) - 0.055)
     tint = bpy.data.images.new("donnie_hair_strand_colour", px, px, alpha=False)

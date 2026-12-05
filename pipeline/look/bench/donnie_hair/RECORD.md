@@ -496,7 +496,7 @@ What is seen in them (STATED by eye, not a score):
 
 ## c7: rough head: the roll's saw-tooth, the fringe's blades; the hair's mean colour; a skin of any mesh
 
-Code commit: the commit that adds this section (its hash is written under this heading by the commit after it). Proof pictures: 6 px/mm, 24 samples, the head's own camera and light.
+Code commit: af0ab4d1. Proof pictures: 6 px/mm, 24 samples, the head's own camera and light.
 
 | Picture | What |
 |---|---|
@@ -627,5 +627,127 @@ Read so (MEASURED): under the proof light mine is darker than the sheet's (18 of
 - (c) the sideburn lock's foot (width MEASURED above).
 - Strands' contrast under the sheet's (MEASURED); the rough strands' relief is fainter than c6's in the game's light.
 - Rough brows' inner end (MEASURED above).
+- UNKNOWN: how any of this reads to the blind reader.
+
+
+## c8: the hair's colour by the tint; the seat against V1 through room.v1; a record that says what the page gave
+
+Code commit: the commit that adds this section (its hash is written under this heading by the commit after it). Proof pictures: 6 px/mm, 24 samples, the head's own camera and light.
+
+| Picture | What |
+|---|---|
+| `c8.film.front.3x.jpg` | left F3 rest panel (copy), right my hair, fringe and brows on the film head, front |
+| `c8.film.side.3x.jpg` | left P3 profile panel (copy), right the same film head, side |
+| `c8.rough.front.3x.jpg` | the same, rough head, front |
+| `c8.rough.side.3x.jpg` | the same, rough head, side |
+
+Each picture has a `.record.json` beside it (camera, light, samples, box). The measurements are in `c8.film.measure.json` and `c8.rough.measure.json`.
+
+### The four faults (MEASURED, `tools/measure.py`)
+
+| Fault and number | Sheet's copy | Mine, film | Mine, rough | Start 4a1eada6 |
+|---|---|---|---|---|
+| 1 strands: grooves per 100 reader px across the crown | 16.5 | 18.3 | 19.1 | 22.6 |
+| 1 strands: contrast of the grooves in that strip (spread of brightness, of 255) | 18.8 | 17.3 | 16.1 | 7.3 |
+| 1 strands: spread of the grooves' spacing over its mean (0 = evenly spaced) | 0.49 | 0.49 | 0.43 | - |
+| 1 strands: spread of the grooves' depth over its mean | 0.46 | 0.49 | 0.53 | - |
+| 2 fringe: locks counted (tips of the lower outline) | 6 | 3 | 4 | 7 |
+| 2 fringe: tip width 3 mm above the tip, median, mm | 9.8 | 12.7 | 13.5 | 3.7 |
+| 2 fringe: tip width 6 mm above the tip, median, mm | 19 | 24.2 | 22.2 | 6 |
+| 3 brow, left of the picture: thickness, median, reader px | 18.7 | 19.7 | 15.7 | 28 |
+| 3 brow, left of the picture: thickness, thickest, reader px | 22.3 | 21.7 | 20 | 33 |
+| 3 brow, left of the picture: inner end reaches 80% of its thickness after, mm | 1.2 | 1.2 | 3 | 1.7 |
+| 3 brow, right of the picture: thickness, median, reader px | 22.3 | 20.3 | 18.7 | 28.3 |
+| 3 brow, right of the picture: thickness, thickest, reader px | 30.3 | 22 | 20.3 | 35.7 |
+| 3 brow, right of the picture: inner end reaches 80% of its thickness after, mm | 1.5 | 2.2 | 6 | 2.2 |
+| 4 crown: height over the eye line, mm | 170 | 175.7 | 175.7 | 180.5 |
+| 4 crown: mine less the sheet's, side reader px (0.765 mm) | - | 7.5 | 7.5 | 13.7 |
+| 4 fringe: its front, mm behind the forehead's front (minus = in front) | -9.8 | -11 | -11.3 | 2.5 |
+| 4 fringe: mine less the sheet's, side reader px (plus = further back) | - | -1.6 | -2 | 16.1 |
+| 4 roll: its front, mm behind the forehead's front | 5.5 | 4.2 | 6.3 | -0.3 |
+| 4 sideburn lock at 0 mm: front edge, mm behind the forehead's front | 109.9 | 107.1 | 108.8 | 113.1 |
+| 4 sideburn lock at 0 mm: width, mm | 33.8 | 31.5 | 27.2 | 20.5 |
+| 4 sideburn lock at -12 mm: front edge, mm behind the forehead's front | 110.4 | 108 | 109.6 | - |
+| 4 sideburn lock at -12 mm: width, mm | 29.3 | 26.2 | 24.3 | - |
+| 4 sideburn lock at -20 mm: front edge, mm behind the forehead's front | 111.9 | 108.3 | 110.1 | - |
+| 4 sideburn lock at -20 mm: width, mm | 24.3 | 23.7 | 22.3 | - |
+| 4 sideburn lock: lowest row that has it, mm over the eye line | -28 | -28 | -26 | -22 |
+
+### Counts against the budget (MEASURED, `counts.json`, checked by `hair.test.mjs`)
+
+| Count | Got | Most |
+|---|---|---|
+| Film: hair plus fringe, points | 10182 + 704 = 10886 | 10,895 |
+| Film: the two brows, points | 270 + 270 = 540 | 540 |
+| Film file: points | 29679 | 30,000 |
+| Film file: bytes | 9129988 | 9,500,000 |
+| Film file: draws | 11 | 11 |
+| Rough: hair + fringe + brows, points | 1154 + 200 + 60 + 60 = 1474 | 1,487 |
+| Rough: hair + fringe + brows, triangles | 1994 + 256 + 88 + 88 = 2426 | 2,465 |
+| Rough file: draws | 4 | 4 |
+| Rough file: triangles (the head's own cap is 14,000) | 13828 | 14,000 |
+
+Samples in c8: all four pairs and the seat-angle proof-light picture (`c8.rough.seat-angle.proof-light.3x.jpg`) at 24 samples. The shapes are c7's: the film file has c7's size to the byte (9,129,988) and c7's counts; only the hair's and the fringe's colour moved (MEASURED: the counts; STATED: no shape was edited).
+
+### What changed in c8 (B923 (1) and (2))
+
+- The hair's colour by the tint alone. `strand_picture` now also sets `STRAND_GAIN["hair"]`, three numbers (red, green, blue), which the head's `hair_colour("hair")` multiplies the points' colour by; it is used for the hair and the fringe. The brows ask under "brow" and get the old single number, so they are not changed. The tint picture itself stays grey (one picture serves hair, fringe and brows). The numbers are `strandPicture.colour.hairTimes` [1.57, 1.81, 2.25] in hair.json. None of the head's files is edited.
+- One more number, said plainly because B923 asks for "film and rough from one tint": `strandPicture.colour.roughHairTimes` 0.8 multiplies all three on the rough head only. With the film's three numbers alone the rough hair read 97.3, 74.6, 73.6 in its mask against F3's 87.4, 67.5, 66.8 (red 9.9 over, outside the 8), because the rough normal is flatter (c7) and shades the grooves less. It is one grey factor: the hue's three numbers are the film's. If the lead wants strictly one tint, taking this key out puts the rough head back to 97.3, 74.6, 73.6.
+- The record's writer (B923 (2)): `tools/game_still.mjs` draws the game's-light stills from now on. Its record holds `asked` and `given` apart; a fallback the page prints ("preset=X is not usable; using Y", "view X does not exist; drew Y") is parsed into `given.preset` / `given.view` and `given.fellBack`, and every line the page wrote that is not a 404 is kept in `pageSaid`. MEASURED by asking for `night.open` on purpose: `c8.record-writer.fallback-test.record.json` says asked night.open, given night.later, with the page's own line. The stills of c5, c6 and c7 stay as they are: what night.later gives (their records say night.open, which was only what was asked).
+- `tools/hair_colour.py` takes `--tier`; `tools/seat_colour.py` is new (below); `tools/build_on_mesh.py` writes its looking file so that the head's proof camera can draw it (for B923 (4); not yet drawn in this commit).
+
+### The hair's mean colour under the proof light (B923 (1); MEASURED, `tools/hair_colour.py`, `c8.hair-colour.json`, `c8.rough.hair-colour.json`)
+
+8-bit sRGB means, R, G, B, in the one mask of c7's section (hair on the sheet's copy AND on my render, 40 mm or more over the eye line, without the forehead's window, shrunk 4 px).
+
+| Where | Pixels | F3 in that mask | Mine | Mine less F3 | Bar: within 8 |
+|---|---|---|---|---|---|
+| Film head, c7 af0ab4d1 (24 samples) | 462,684 | 87.5, 67.6, 66.9 | 69.5, 50.6, 46.3 | -18.0, -17.0, -20.6 | NOT MET |
+| Film head, c8 | 459,475 | 87.5, 67.6, 66.8 | 87.3, 67.2, 66.3 | -0.2, -0.4, -0.5 | MET |
+| Rough head, c7 (`c7.rough.hair-colour.json`, measured now on c7's renders) | 458,488 | 87.4, 67.5, 66.8 | 77.3, 56.6, 51.5 | -10.1, -10.9, -15.3 | NOT MET |
+| Rough head, the film's three numbers alone (not committed; from that run's printout, its renders were drawn over by the next run) | not kept | 87.4, 67.5, 66.8 | 97.3, 74.6, 73.6 | +9.9, +7.1, +6.8 | NOT MET on red |
+| Rough head, c8 (with 0.8) | 458,439 | 87.4, 67.5, 66.8 | 87.3, 67.3, 66.3 | -0.1, -0.2, -0.5 | MET |
+
+The grooves' contrast did not fall (the fault table above): film 17.3, rough 16.1 against c7's 13.7 / 13.9; the sheet's is 18.8, so the aim is still NOT MET by 1.5 / 2.7.
+
+### The game's light: V1's own hair against the rough head from the seat through room.v1 (B923 (1), (2); MEASURED, `tools/seat_colour.py`, `c8.seat-colour.json`)
+
+The still: `node pipeline/look/bench/donnie_hair/tools/game_still.mjs --join /tmp/join --head <donnie-head.rough.glb> --view room.v1 --preset hand.whole --seed 42 --tier rough --format 1280x720 --frame 2000 --out <png>`, on a worktree of agent/whole-game at a9ddf406 with only Donnie's rough head file swapped (the tree's own file is put back afterwards; nothing committed there). This is the light's owner's call (`tools/seat-4bars.py`, `kit/notes/seat-4bars.md`, agent/wrap-and-salhand-trials 6cbf4b85, STATED by him at 10:57 AM MT). The page printed no fallback on these stills (their records' `given`).
+
+Two readings on each picture: mine, a hand-set shape wholly inside the hair of the roll's top (mean R, G, B and red over blue; V1 6,602 px, seat 1,789 px); and the light's owner's box (the brightest 1 in 100 of luma), so that my row sits beside his. V1 is a copy in `/tmp/`; the approved file is not opened for writing. The shapes are drawn on `c8.seat.room.v1.shapes.jpg` (V1, c7, the film's numbers alone, c8).
+
+| Picture | My shape: mean R, G, B | Red over blue | Off V1 in 100 (R, G, B) | His box: brightest 1 in 100 | Off V1's 131.1 |
+|---|---|---|---|---|---|
+| V1 (copy), Donnie's hair | 70.1, 44.3, 45.7 | 1.53 | - | 131.1 | - |
+| c7 af0ab4d1 (`c7.rough.seat.room.v1.jpg`) | 79.5, 41.1, 27.2 | 2.92 | +13.4, -7.2, -40.5 | 131.2 | +0.1 |
+| F3's tint, rough not dimmed (not committed) | 102.5, 58.2, 43.8 | 2.34 | +46.2, +31.4, -4.2 | 159.8 | +21.9 |
+| c8 (`c8.rough.seat.room.v1.jpg`) | 90.8, 50.9, 37.9 | 2.40 | +29.5, +14.9, -17.1 | 149.4 | +14.0 |
+
+Read so (MEASURED): the tint that meets F3 under the proof light leaves the seat's hair 29.5 in 100 over V1's on red and 17.1 under on blue; green is 14.9 over. That is more than 15 on two channels, so by B923 (1) both rows went to the light's owner and to the lead and the colour is changed no further. Before the tint (c7) the seat's blue was 40.5 under V1's with red 13.4 over: the page's light and grade turn the hair red (red over blue 2.9 at c7, 2.4 at c8, against V1's 1.5) whatever the tint. F3's hair under the proof light and V1's hair are not one colour either: F3 87.5, 67.6, 66.8 (red over blue 1.31) against V1's 70.1, 44.3, 45.7 (1.53), in different lights. UNKNOWN: which of the two the lead takes as the hair's aim in the game.
+
+### The bars in c8, each said (MEASURED numbers from the table above; film / rough)
+
+| Bar | Sheet | c8 | Said |
+|---|---|---|---|
+| Hair's colour under the proof light, each channel within 8 of F3's | 87.5, 67.6, 66.8 | 87.3, 67.2, 66.3 / 87.3, 67.3, 66.3 | MET (rough with its own 0.8, said above) |
+| Seat's hair within 15 in 100 of V1's on every channel | 70.1, 44.3, 45.7 | 90.8, 50.9, 37.9 | NOT MET (red +29.5, blue -17.1); rows sent, nothing more changed |
+| 1 strands: grooves per 100 reader px | 16.5 | 18.3 / 19.1 | NOT MET |
+| 1 strands: contrast of the grooves | 18.8 | 17.3 / 16.1 | NOT MET by 1.5 / 2.7 (c7 13.7 / 13.9) |
+| 1 strands: spread of the spacing | 0.49 | 0.49 / 0.43 | film equal, rough 0.06 under |
+| 1 strands: spread of the depth | 0.46 | 0.49 / 0.53 | film 0.03 over, rough 0.07 over |
+| 2 fringe: locks | 8 STATED by the reader; the tool counts 6 tips on the sheet | 8 locks built; the tool counts 3 / 4 tips | NOT MET by the tool's count |
+| 2 fringe: tip width 3 mm above the tip | 9.8 mm | 12.7 / 13.5 | wider than the sheet's by the tool |
+| 3 brows: thickness, median | 18.7 / 22.3 px | film 19.7 / 20.3, rough 15.7 / 18.7 | as c7 (not changed) |
+| 3 brows: inner end | 1.2 / 1.5 mm | film 1.2 / 2.2, rough 3.0 / 6.0 | film within 0.7 mm; rough NOT MET |
+| 4 crown from the side | 170.0 mm | 175.7 / 175.7 | inside the 176.0 that B825 (2) allows |
+| 4 fringe's place | -9.8 mm | -11.0 / -11.3 | 1.6 / 2.0 reader px further forward |
+| 4 sideburn lock | width 29.3 mm at -12 mm; foot -28 | width 26.2 / 24.3, foot -28 / -26 | width NOT MET by 3.1 / 5.0 mm ((c), not yet done) |
+
+### What stands open after c8
+
+- B923 (4): one picture of the stand-in skull's result from the front and the side.
+- (b) the film mullet's lower-lock patch and the hair's ends beside the neck in the front view; the rough tail's herringbone and pegs.
+- (c) the sideburn lock's foot.
+- The seat's hair against V1's (the rows above), with the light's owner and the lead.
 - UNKNOWN: how any of this reads to the blind reader.
 

@@ -84,23 +84,46 @@ def save_npz(path, parts):
     np.savez_compressed(path, **out)
 
 
+# for the looking file only, so that the head's own proof camera and light (render_proofs.py) can draw it unchanged:
+# the head file's root name and step forward (donnie.json mountOffsetMm) and its two clay colours (colours.skin,
+# colours.hair), written here as numbers so that this tool reads nothing of his
+LOOK = dict(rootName="donnie_head", rootStepMm=(0.0, -72.0, 0.0), skinSrgb=(218, 172, 149), hairSrgb=(80, 54, 47))
+
+
+def _lin(c):
+    c = np.asarray(c, float) / 255.0
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
 def save_glb(path, skin, parts, pictures):
+    """the mesh and the parts as a file shaped like the head's (a root named as his, the points' colour in "Col",
+    the hair's material with the strands' tint as its colour picture and their normal map), for looking only."""
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob)
-    clay = bpy.data.materials.new("skull"); clay.use_nodes = True
-    clay.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.80, 0.56, 0.44, 1)
-    hair = bpy.data.materials.new("donnie_clay_hair"); hair.use_nodes = True
-    nt = hair.node_tree; bsdf = nt.nodes["Principled BSDF"]
-    bsdf.inputs["Roughness"].default_value = 0.8
-    tint = nt.nodes.new("ShaderNodeTexImage"); tint.image = pictures[1]
-    mix = nt.nodes.new("ShaderNodeMixRGB"); mix.blend_type = "MULTIPLY"; mix.inputs[0].default_value = 1.0
-    mix.inputs[1].default_value = (0.13, 0.075, 0.06, 1)                    # a stand-in brown; the colour is the head's hair_colour
-    nt.links.new(tint.outputs["Color"], mix.inputs[2]); nt.links.new(mix.outputs["Color"], bsdf.inputs["Base Color"])
-    nimg = nt.nodes.new("ShaderNodeTexImage"); nimg.image = pictures[0]; nimg.image.colorspace_settings.name = "Non-Color"
-    nmap = nt.nodes.new("ShaderNodeNormalMap")
-    nt.links.new(nimg.outputs["Color"], nmap.inputs["Color"]); nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+    root = bpy.data.objects.new(LOOK["rootName"], None); bpy.context.scene.collection.objects.link(root)
+    root.location = tuple(np.array(LOOK["rootStepMm"]) / 1000.0)
 
-    def obj(name, V, F, UV, mat):
+    def material(name, rough, tint=None, relief=None):
+        m = bpy.data.materials.new(name); m.use_nodes = True
+        nt = m.node_tree; bsdf = nt.nodes["Principled BSDF"]
+        bsdf.inputs["Roughness"].default_value = rough
+        vc = nt.nodes.new("ShaderNodeVertexColor"); vc.layer_name = "Col"
+        if tint is None:
+            nt.links.new(vc.outputs["Color"], bsdf.inputs["Base Color"])
+        else:
+            tt = nt.nodes.new("ShaderNodeTexImage"); tt.image = tint
+            mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs["Factor"].default_value = 1.0
+            nt.links.new(vc.outputs["Color"], mx.inputs["A"]); nt.links.new(tt.outputs["Color"], mx.inputs["B"])
+            nt.links.new(mx.outputs["Result"], bsdf.inputs["Base Color"])
+        if relief is not None:
+            nimg = nt.nodes.new("ShaderNodeTexImage"); nimg.image = relief; nimg.image.colorspace_settings.name = "Non-Color"
+            nmap = nt.nodes.new("ShaderNodeNormalMap")
+            nt.links.new(nimg.outputs["Color"], nmap.inputs["Color"]); nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+        return m
+    clay = material("skull", 0.6)
+    hair = material("donnie_clay_hair", 0.8, tint=pictures[1], relief=pictures[0])
+
+    def obj(name, V, F, UV, mat, colour):
         me = bpy.data.meshes.new(name)
         me.from_pydata([tuple(float(c) / 1000.0 for c in v) for v in V], [], [tuple(int(i) for i in f) for f in F]); me.update()
         if UV is not None:
@@ -109,13 +132,19 @@ def save_glb(path, skin, parts, pictures):
             layer.data.foreach_set("uv", flat)
         for p in me.polygons:
             p.use_smooth = True
+        ca = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+        c4 = np.ones((len(V), 4)); c4[:, :3] = np.minimum(np.asarray(colour, float), 1.0)
+        ca.data.foreach_set("color", c4.ravel())
         me.materials.append(mat)
-        ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
+        ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob); ob.parent = root
         return ob
-    obj("skull", skin.P, [tuple(t) for t in skin.tris], None, clay)
+    obj("skull", skin.P, [tuple(t) for t in skin.tris], None, clay, _lin(LOOK["skinSrgb"]))
+    gain = hb.STRAND_GAIN
     for nm, (V, F, UV) in parts.items():
-        obj(nm, V, F, UV, hair)
-    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, export_apply=True)
+        times = gain.get("times", 1.0) if nm.startswith("brow") else gain.get("hair", gain.get("times", 1.0))
+        obj(nm, V, F, UV, hair, _lin(LOOK["hairSrgb"]) * np.asarray(times, float))
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, export_apply=False, export_vertex_color="ACTIVE",
+                              export_all_vertex_colors=False, export_texcoords=True, export_normals=True, export_image_format="AUTO")
 
 
 def main():
