@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // One glass at each place and one fan in each man's hand (the lead's B510, B505, B621, B651): the pictures and
 // the frame's cost at Vince's and Donnie's place, taken the same way on any commit so that two commits compare.
-//   node pipeline/look/bench/men_glass_holds/proofs.mjs --tier rough|film --tag before|after [--man donnie|vince] [--rest-only] [--rows <holds.measured.json>]
+//   node pipeline/look/bench/men_glass_holds/proofs.mjs --tier rough|film --tag before|after [--man donnie|vince] [--rest-only] [--rows <holds.measured.json>] [--from <another tree of the repo>]
+// With --from the page is built from another tree (a worktree at an earlier commit, for the picture before) and
+// the records name that tree's commit; "+changes" there counts tracked files only (such a worktree has its
+// node_modules as an untracked link).
 // The night night.first at seed 2 is started live with the made-up player playing the player's moves, as a take
 // of the whole night. For each man the night is stepped to the next sip of his that is still his at its last
 // step, and four frames are drawn at ticks of that sip: at rest (its first step), lifted (the step the glass is
@@ -9,7 +12,7 @@
 // after the set-down). The steps are read from --rows (the file `npm run men:holds` writes; by default this
 // commit's), so the same file gives the same ticks on two commits.
 // Each frame is drawn from the player's seat at 3 times the seat view's size: the free camera of capture at the
-// eye place of room.v1, aimed between the man's glass at its rest and his head mount, with the field of view
+// eye place of room.v1, aimed 0.36 of the way up from the man's glass at its rest to his head mount, with the field of view
 // that makes everything 3 times as large. No text is drawn in any picture. With --rest-only only the frame at
 // rest is drawn (the film tier's pair). The four frames are also joined side by side into one strip.
 // Written to out/work/men_glass_holds/ with a .record.json each and counts_<tag>_<tier>.json: the draws and the
@@ -29,22 +32,24 @@ const rowsFile = resolve(a.flag("rows", join(root, "src", "scenes", "men", "hold
 const format = tier === "film" ? { width: 2720, height: 1530, name: "2720x1530" } : { width: 1280, height: 720, name: "1280x720" };
 const outDir = resolve(a.flag("out", join(root, "out", "work", "men_glass_holds")));
 mkdirSync(outDir, { recursive: true });
-const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
-const fullCommit = () => git("rev-parse", "HEAD") + (git("status", "--porcelain").length > 0 ? "+changes" : "");
+const from = resolve(a.flag("from", root));
+const git = (...argv) => execFileSync("git", argv, { cwd: from, encoding: "utf8" }).trim();
+const fullCommit = () => git("rev-parse", "HEAD") + (git("status", "--porcelain", ...(from === resolve(root) ? [] : ["--untracked-files=no"])).length > 0 ? "+changes" : "");
 const SEED = 2;
 const PRESET = "night.first";
 // room.v1 as src/scenes/room/views.ts gives it: the eye place and the upright field of view.
 const EYE = [0, 1.2, 0.9];
 const FOV = 70;
 const TIMES = 3;
+const AIM_UP = 0.36;
 const fov3 = (2 * Math.atan(Math.tan((FOV * Math.PI) / 360) / TIMES) * 180) / Math.PI;
 const MEN = [["Donnie", "donnie"], ["Vince", "vince"]].filter(([, low]) => !only || only === low);
 const measured = JSON.parse(readFileSync(rowsFile, "utf8"));
 const LAST_TICK = 60000;
 
-const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed: SEED, query: { preset: PRESET } });
+const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed: SEED, query: { preset: PRESET }, from });
 let code = 0;
-const counts = { commit: fullCommit(), tier, tag, seed: SEED, preset: PRESET, format, rows: relative(root, rowsFile), men: {} };
+const counts = { commit: fullCommit(), script: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(), tier, tag, seed: SEED, preset: PRESET, format, rows: relative(root, rowsFile), men: {} };
 try {
   await page.evaluate(async ({ seed, preset }) => {
     window.vrPoker.reset(seed, preset);
@@ -102,8 +107,9 @@ try {
         return { tick: s.tick, action: s.men[seat].action, variant: s.men[seat].variant, since: s.men[seat].actionSince, own, head, glassRest: thing ? thing.p : null, fanCards: cards, name };
       }, { seat, low, since: found.since, step: stepRaw, name, grab: r.grab, back: r.back });
       if (read.late) { console.log(`${tier} ${seat} ${name}: the night is past tick ${read.want} (at ${read.tick})`); code = 1; continue; }
-      // The camera: aimed between his glass at its rest and his head mount, the same aim for every frame of his.
-      row.aim ??= [(read.glassRest[0] + read.head[0]) / 2, (read.glassRest[1] + read.head[1]) / 2, (read.glassRest[2] + read.head[2]) / 2];
+      // The camera: the same aim for every frame of his.
+      // 0.36 of the way up from the glass to the mount: the glass at its rest and his lips are both in the frame.
+      row.aim ??= read.glassRest.map((g, i) => g + AIM_UP * (read.head[i] - g));
       const camera = { place: EYE, aim: row.aim, fov: fov3 };
       await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), camera);
       const dataUrl = await page.evaluate(() => window.vrPoker.still("room.v1"));
