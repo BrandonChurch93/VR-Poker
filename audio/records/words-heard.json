@@ -33940,6 +33940,34 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 5:41 AM MT",
    "file": "out/work/sound/rest-cuts/A10.34.take1/A10.34.wav"
+  },
+  "aef9f090590a69af1eaf89cf8ba915c31718c9c0a998126d0e3e49c9e34a9e04:small.en": {
+   "text": "Straight.",
+   "words": [
+    {
+     "w": "Straight.",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.488
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:42 AM MT",
+   "file": "audio/voice/source/A9.26.take1.wav"
+  },
+  "dd7783b9aa8c7efa4bb936c1e2722431716668accb1c9f01d78ba2fda99b1a7c:small.en": {
+   "text": "Straight",
+   "words": [
+    {
+     "w": "Straight",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.511
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:42 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.26.take1/A9.26.wav"
   }
  },
  "rows": {
@@ -45859,6 +45887,44 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:40 AM MT"
+  },
+  "A9.26": {
+   "id": "A9.26",
+   "piece": "rest9",
+   "take": "A9.26.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Straight.",
+   "cut": {
+    "file": "audio/voice/source/A9.26.take1.wav",
+    "start": 0.08,
+    "end": 1.01
+   },
+   "sha256": "dd7783b9aa8c7efa",
+   "first": {
+    "model": "small.en",
+    "heard": "Straight",
+    "pass": true,
+    "want": [
+     "straight"
+    ],
+    "got": [
+     "straight"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:42 AM MT"
   }
  }
 }
