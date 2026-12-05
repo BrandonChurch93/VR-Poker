@@ -1299,7 +1299,9 @@ def build_core(T):
                     # from fullAtMmInside inside the corner one sees outward, by nothing fromMmInside inside it; the
                     # rule below stops it 0.3 mm over the laugh's lower lid.
                     pw_ = (xo_ - xs) * sg_ if oe else ((xs[jb] if sg_ > 0 else xs[ja]) - xs) * sg_
-                    drop_ = drop_ + oc_["downMm"] * smooth01((oc_["fromMmInside"] - pw_) / (oc_["fromMmInside"] - oc_["fullAtMmInside"])) * lf["upperDownShare"] / played_up
+                    # (a straight ramp: F3's upper lid runs straight down from over the iris's middle to the outer end; an
+                    # S-shaped ramp over the last 7 mm bent the lid's line and turned a sliver of the rough head's lid over)
+                    drop_ = drop_ + oc_["downMm"] * np.clip((oc_["fromMmInside"] - pw_) / (oc_["fromMmInside"] - oc_["fullAtMmInside"]), 0.0, 1.0) * lf["upperDownShare"] / played_up
                 if lf.get("upperEven") and kc and played_ > 0:
                     if lf.get("upperArchExponent"):
                         # ... and the lid's line is an arch over the line between the corners, as tall in the middle

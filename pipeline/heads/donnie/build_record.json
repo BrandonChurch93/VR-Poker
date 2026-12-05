@@ -444,7 +444,7 @@
      "mostMovedMm": 3.61,
      "edgeTurnsUpToDegrees": 14.2
     },
-    "upperLidComesDownUpToMm": 2.46
+    "upperLidComesDownUpToMm": 3.74
    },
    "mouthSmileLeft": {
     "lowerLidRisesUpToMm": 0.55,
@@ -463,7 +463,7 @@
      "mostMovedMm": 0.38,
      "edgeTurnsUpToDegrees": 3.2
     },
-    "upperLidComesDownUpToMm": 0.62
+    "upperLidComesDownUpToMm": 0.76
    },
    "eyeSquintLeft": {
     "lowerLidRisesUpToMm": 2.69,
@@ -754,7 +754,7 @@
      "mostMovedMm": 3.62,
      "edgeTurnsUpToDegrees": 15.7
     },
-    "upperLidComesDownUpToMm": 2.95
+    "upperLidComesDownUpToMm": 3.36
    },
    "mouthSmileRight": {
     "lowerLidRisesUpToMm": 0.44,
@@ -773,7 +773,7 @@
      "mostMovedMm": 0.38,
      "edgeTurnsUpToDegrees": 3.3
     },
-    "upperLidComesDownUpToMm": 0.73
+    "upperLidComesDownUpToMm": 0.74
    },
    "eyeSquintRight": {
     "lowerLidRisesUpToMm": 2.76,
@@ -1361,7 +1361,7 @@
  },
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 9208472,
+  "bytes": 9208476,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -1578,7 +1578,7 @@
   "mouthSmileLeft": {
    "worstStretch": 9.341,
    "worstSqueeze": 0.092,
-   "stretch99": 1.755,
+   "stretch99": 1.754,
    "squeeze01": 0.588,
    "stretchedShare": 0.061,
    "squeezedShare": 0.0455
@@ -1589,7 +1589,7 @@
    "stretch99": 1.759,
    "squeeze01": 0.59,
    "stretchedShare": 0.0614,
-   "squeezedShare": 0.0447
+   "squeezedShare": 0.0448
   },
   "mouthFrownLeft": {
    "worstStretch": 8.224,
@@ -1770,18 +1770,18 @@
   "cheekSquintLeft": {
    "worstStretch": 11.506,
    "worstSqueeze": 0.063,
-   "stretch99": 1.487,
-   "squeeze01": 0.604,
-   "stretchedShare": 0.0291,
-   "squeezedShare": 0.0396
+   "stretch99": 1.49,
+   "squeeze01": 0.605,
+   "stretchedShare": 0.03,
+   "squeezedShare": 0.0398
   },
   "cheekSquintRight": {
    "worstStretch": 9.74,
    "worstSqueeze": 0.021,
-   "stretch99": 1.473,
+   "stretch99": 1.476,
    "squeeze01": 0.601,
-   "stretchedShare": 0.0292,
-   "squeezedShare": 0.0398
+   "stretchedShare": 0.0299,
+   "squeezedShare": 0.0401
   },
   "noseSneerLeft": {
    "worstStretch": 16.894,

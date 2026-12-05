@@ -3327,6 +3327,13 @@
    "overMm": 0.3,
    "topIsLeftOverMm": 0.4
   },
+  "outerEndShuts": {
+   "note": "in the shapes named the upper lid's outer end comes down onto the lower lid (F3 laugh: the white beside the iris's outer side falls from 0.26 / 0.33 of the iris at rest to 0.17): by downMm from fullAtMmInside inside the outer corner one sees outward, by nothing fromMmInside inside it (over the iris's middle), along a straight ramp between; the shapes share it as they share upperDownShare, the whole of it at the open laugh's values; it stops 0.3 mm over the laugh's lower lid",
+   "fromMmInside": 16.0,
+   "fullAtMmInside": 4.5,
+   "downMm": 2.5,
+   "shapes": ["cheekSquint", "mouthSmile"]
+  },
   "endsClose": {
    "note": "the laugh's eye is a crescent: column by column the lids' own move in the shapes named gives way to a share of the blink's, the share that leaves open an arch's height: 1 - (distance from the eye's middle / half length) ^ archExponent of the laugh's own opening in the middle, the half length being that of the opening one sees at rest less shorterAtEachEndMm; all of the blink beyond the arch's ends. `shapes` gives each shape's share of the blink at its value 1 and `playedAt` the values the open laugh plays, so that 0.75 x 0.6 + 1 x 0.55 = 1.0 of the blink closes the ends there.",
    "shorterAtEachEndMm": -3.0,
