@@ -53,35 +53,82 @@ const readAccessor = (idx) => {
   return out;
 };
 
-// Target triangle counts per source mesh (kept <= 2,800 for sal_jacket and <= 3,900 for sal_body -> total ~6,600 tris,
-// and main+shadow = 2*2,800 + 3,900 = ~9,500 <= 10,000 tris!).
+// Target triangle counts per source mesh (kept <= 2,600 for sal_jacket and <= 4,700 for sal_body ->
+// main+shadow = 2*2,600 + 4,700 = ~9,900 <= 10,000 tris, with higher density on collar/lapel for B393 #3).
 const TARGET_TRIS = {
   sal_jacket: 2200,
-  sal_trousers: 200,
-  sal_body: 1400,
-  sal_shirt: 1350,
+  sal_trousers: 140,
+  sal_body: 1200,
+  sal_shirt: 1950,
   sal_tie: 360,
-  sal_waistcoat: 620,
-  sal_pocket_square: 120,
-  sal_buttons: 120,
+  sal_waistcoat: 500,
+  sal_pocket_square: 100,
+  sal_buttons: 60,
   sal_ring: 64,
-  sal_shoes: 80,
+  sal_shoes: 48,
 };
 
 const CLOTH_GROUP = new Set(["sal_jacket", "sal_trousers"]);
+
+// Pre-read `sal_jacket` positions & normals so we can tuck `sal_shirt` vertices that sit under/along
+// the lapel/collar seam inward by 4 mm, eliminating cream specks poking through the dark jacket (B393 #3b).
+const jacketMesh = gltf.meshes.find((m) => m.name === "sal_jacket");
+const jacketPos = jacketMesh ? readAccessor(jacketMesh.primitives[0].attributes.POSITION) : null;
+const jacketNorm = jacketMesh ? readAccessor(jacketMesh.primitives[0].attributes.NORMAL) : null;
+const jacketVCount = jacketPos ? jacketPos.length / 3 : 0;
+
+const tuckShirtUnderJacket = (pos, norm) => {
+  if (!jacketPos || !jacketNorm) return;
+  const vCount = pos.length / 3;
+  let tucked = 0;
+  for (let i = 0; i < vCount; i++) {
+    const sx = pos[i * 3], sy = pos[i * 3 + 1], sz = pos[i * 3 + 2];
+    const snx = norm[i * 3], sny = norm[i * 3 + 1], snz = norm[i * 3 + 2];
+    let nearestD2 = 0.022 * 0.022;
+    let bestJ = -1;
+    for (let j = 0; j < jacketVCount; j++) {
+      const dx = jacketPos[j * 3] - sx;
+      const dy = jacketPos[j * 3 + 1] - sy;
+      const dz = jacketPos[j * 3 + 2] - sz;
+      const d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 < nearestD2) {
+        nearestD2 = d2;
+        bestJ = j;
+      }
+    }
+    if (bestJ !== -1) {
+      // Only tuck vertices that are tucked near/under the jacket lapel/collar (not the exposed front bib center).
+      const jx = jacketPos[bestJ * 3], jy = jacketPos[bestJ * 3 + 1], jz = jacketPos[bestJ * 3 + 2];
+      const jnx = jacketNorm[bestJ * 3], jny = jacketNorm[bestJ * 3 + 1], jnz = jacketNorm[bestJ * 3 + 2];
+      const signedDist = (sx - jx) * jnx + (sy - jy) * jny + (sz - jz) * jnz;
+      if (signedDist < 0.004) {
+        const push = 0.0045;
+        pos[i * 3] -= snx * push;
+        pos[i * 3 + 1] -= sny * push;
+        pos[i * 3 + 2] -= snz * push;
+        tucked++;
+      }
+    }
+  }
+  console.log(`  sal_shirt tucked ${tucked}/${vCount} seam vertices 4.5 mm behind sal_jacket`);
+};
 
 const extractAndSimplify = (mesh) => {
   const prim = mesh.primitives[0];
   const mat = gltf.materials[prim.material];
   const bcf = mat?.pbrMetallicRoughness?.baseColorFactor ?? [1, 1, 1, 1];
 
-  const pos = readAccessor(prim.attributes.POSITION);
+  const pos = new Float32Array(readAccessor(prim.attributes.POSITION));
   const norm = readAccessor(prim.attributes.NORMAL);
   const uv = readAccessor(prim.attributes.TEXCOORD_0);
   const joints = readAccessor(prim.attributes.JOINTS_0);
   const weights = readAccessor(prim.attributes.WEIGHTS_0);
   const origColor = prim.attributes.COLOR_0 !== undefined ? readAccessor(prim.attributes.COLOR_0) : null;
   const vCount = pos.length / 3;
+
+  if (mesh.name === "sal_shirt") {
+    tuckShirtUnderJacket(pos, norm);
+  }
 
   const rawIdx = readAccessor(prim.indices);
   const idx32 = new Uint32Array(rawIdx.length);
@@ -92,8 +139,35 @@ const extractAndSimplify = (mesh) => {
   let simplifiedIdx = idx32;
   if (targetTris < srcTris) {
     const targetIndexCount = Math.max(12, Math.floor(targetTris) * 3);
-    const [resIdx] = MeshoptSimplifier.simplify(idx32, pos, 3, targetIndexCount, 0.05, ["LockBorder"]);
-    simplifiedIdx = resIdx;
+    if (mesh.name === "sal_shirt" || mesh.name === "sal_jacket") {
+      // Preserve curved collar/lapel normals and painted COLOR_0 shading on the hero chest/collar pair (B393 #3a).
+      const attrs = new Float32Array(vCount * 6);
+      for (let i = 0; i < vCount; i++) {
+        attrs[i * 6] = norm[i * 3];
+        attrs[i * 6 + 1] = norm[i * 3 + 1];
+        attrs[i * 6 + 2] = norm[i * 3 + 2];
+        attrs[i * 6 + 3] = origColor ? origColor[i * 3] : 1;
+        attrs[i * 6 + 4] = origColor ? origColor[i * 3 + 1] : 1;
+        attrs[i * 6 + 5] = origColor ? origColor[i * 3 + 2] : 1;
+      }
+      const attrWeights = [0.6, 0.6, 0.6, 1.0, 1.0, 1.0];
+      const [resIdx] = MeshoptSimplifier.simplifyWithAttributes(
+        idx32,
+        pos,
+        3,
+        attrs,
+        6,
+        attrWeights,
+        null,
+        targetIndexCount,
+        0.04,
+        ["LockBorder"],
+      );
+      simplifiedIdx = resIdx;
+    } else {
+      const [resIdx] = MeshoptSimplifier.simplify(idx32, pos, 3, targetIndexCount, 0.06, ["LockBorder"]);
+      simplifiedIdx = resIdx;
+    }
   }
 
   // Compact used vertices
@@ -122,9 +196,16 @@ const extractAndSimplify = (mesh) => {
     outNorm[nv * 3 + 2] = norm[oldV * 3 + 2];
     outUv[nv * 2] = uv[oldV * 2];
     outUv[nv * 2 + 1] = uv[oldV * 2 + 1];
-    const cr = origColor ? origColor[oldV * 3] : 1;
-    const cg = origColor ? origColor[oldV * 3 + 1] : 1;
-    const cb = origColor ? origColor[oldV * 3 + 2] : 1;
+    let cr = origColor ? origColor[oldV * 3] : 1;
+    let cg = origColor ? origColor[oldV * 3 + 1] : 1;
+    let cb = origColor ? origColor[oldV * 3 + 2] : 1;
+    // Compensate for rough-tier `sal_body.castShadow = false` on the shirt collar crease:
+    // deepen painted vertex-color shading (COLOR_0 < 1) slightly so the shading between the two collar points matches before.
+    if (mesh.name === "sal_shirt" && origColor) {
+      cr = Math.pow(cr, 1.45);
+      cg = Math.pow(cg, 1.45);
+      cb = Math.pow(cb, 1.45);
+    }
     outCol[nv * 3] = Math.min(1, cr * bcf[0]);
     outCol[nv * 3 + 1] = Math.min(1, cg * bcf[1]);
     outCol[nv * 3 + 2] = Math.min(1, cb * bcf[2]);
