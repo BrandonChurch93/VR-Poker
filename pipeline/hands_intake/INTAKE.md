@@ -102,3 +102,32 @@ The watch
 - Nails. The built nails are a mesh of their own and stay as they are: on a hand with its own nails they sit on
   top of them. Dropping them is a flag still to be written.
 - Size. A film hand over 133,910 triangles is taken down; a film file over 10 MB is said, not mended yet.
+
+## The sleeve's intake (`sleeve.py`, rulings B1033 3b and B1043 2)
+
+One unrigged GLB of a cuff goes in (a closed solid, as a file made from side views is); the four hand files come out
+in `--out-dir` with their sleeve replaced. No bone is moved, no Blender.
+
+    python3 pipeline/hands_intake/sleeve.py --in <cuff.glb> --way colour|denim --out-dir <folder>
+    python3 pipeline/hands_intake/stand_in_sleeve.py --out /tmp/x.glb      # a stand-in until a real file comes
+
+1. The file is laid onto the built left cuff (scale, axes, place, the turn round the arm); the right is its mirror.
+2. Both ends are cut open by planes, 3 mm in, and farther in by 1 mm steps until each cut is one outline round the arm.
+3. The cuff's turned-in lip is made by the tool: the band's surface set inward by the cloth's thickness (`--cloth-mm`,
+   2.5), `--lip-mm` deep (30), joined at the rim.
+4. The built tube goes on from the far rim to the built end; its first 60 mm pass from the file's rim to its own
+   outline. The whole 520 mm is not drawn.
+5. BOTH WAYS. `--way colour` keeps the file's UVs and its colour picture, laid under the built denim's pictures on
+   one sheet, so the sleeve stays one draw. `--way denim` lays the built denim over the file's shape by new UVs and
+   keeps every picture's bytes.
+6. The film file is held at 10,000,000 bytes: a dense sleeve is taken down, its place on the sheet held, never under
+   the built sleeve's count; if the pictures of way colour are what is over, the colour sheet is written as a JPEG at
+   quality 92 and the sleeve is tried again from the whole. The rough cuff and the shadow hand's cuff are taken down
+   to the built cuffs' counts (the pieces' rim points are made one first: before that the simplifier stopped at 2,177).
+7. It prints MB, draws and triangles for every file it makes, how many points of the hand and the watch stand
+   through the cloth at rest (beside the same reading on the built sleeve), and PASS or MISS for: the far rim 50 mm or
+   more up the arm; no more draws; no more rough triangles; the film file 10,000,000 bytes or under; the built tube's
+   cut one outline round the arm; and for way denim every picture's bytes as they were, for way colour one set of
+   sheets for both rough hands.
+
+Not yet read by any test. Tried on the stand-in only; no real file has come.
