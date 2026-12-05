@@ -514,6 +514,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (act && !may) may = { action: act.action };
     const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
     const lm = laughOf(world);
+    for (const started of world.talk.started) {
+      if (started.speaker === me && started.momentId !== null && laughRowsFor(world, me).shipped.includes(started.lineId)) {
+        lm.laughsThisNight++;
+        lm.lastLaughRow = started.lineId;
+        lm.lastLaughRowAt.set(started.lineId, T);
+      }
+    }
     if (musts.length > 0 && may?.action === "laugh") lm.pendingLaugh = true;
     if (musts.length === 0 && free && !may && lm.pendingLaugh) {
       lm.pendingLaugh = false;
@@ -558,7 +565,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         });
         const choices = offLockout.length >= 2 && lm.lastLaughRow ? offLockout.filter((id) => id !== lm.lastLaughRow) : offLockout;
         const rowId =
-          !lineBusy && choices.length > 0
+          lm.laughsThisNight < MAX_REACTIVE_LAUGHS_PER_NIGHT && !lineBusy && choices.length > 0
             ? choices[ctx.random.stream(`${ch.unit}.laugh`).int(choices.length)]
             : null;
         if (rowId && sayLine(world, rowId)) {
