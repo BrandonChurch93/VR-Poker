@@ -54363,6 +54363,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:24 AM MT",
    "file": "out/work/sound/rest-cuts/B11.02.take1/B11.02.wav"
+  },
+  "df43a58e5b86f1361a783673ad2a49ad9e776b0b5b6fc56b72e89401ffc8b944:small.en": {
+   "text": "Those are for paying customers. Go ahead.",
+   "words": [
+    {
+     "w": "Those",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.855
+    },
+    {
+     "w": "are",
+     "start": 0.36,
+     "end": 0.62,
+     "p": 0.99
+    },
+    {
+     "w": "for",
+     "start": 0.62,
+     "end": 0.82,
+     "p": 0.999
+    },
+    {
+     "w": "paying",
+     "start": 0.82,
+     "end": 1.2,
+     "p": 0.989
+    },
+    {
+     "w": "customers.",
+     "start": 1.2,
+     "end": 1.9,
+     "p": 0.995
+    },
+    {
+     "w": "Go",
+     "start": 3.18,
+     "end": 3.6,
+     "p": 0.854
+    },
+    {
+     "w": "ahead.",
+     "start": 3.6,
+     "end": 3.94,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:25 AM MT",
+   "file": "audio/voice/source/C4.03.take1.wav"
+  },
+  "a4ad7cdb737fe2a520828efd7cfac126e98cc1273debc39fffc96131ee3ee1f1:small.en": {
+   "text": "Those are for paying customers. Go ahead.",
+   "words": [
+    {
+     "w": "Those",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.781
+    },
+    {
+     "w": "are",
+     "start": 0.3,
+     "end": 0.56,
+     "p": 0.991
+    },
+    {
+     "w": "for",
+     "start": 0.56,
+     "end": 0.76,
+     "p": 0.999
+    },
+    {
+     "w": "paying",
+     "start": 0.76,
+     "end": 1.14,
+     "p": 0.99
+    },
+    {
+     "w": "customers.",
+     "start": 1.14,
+     "end": 1.84,
+     "p": 0.995
+    },
+    {
+     "w": "Go",
+     "start": 2.9,
+     "end": 3.54,
+     "p": 0.791
+    },
+    {
+     "w": "ahead.",
+     "start": 3.54,
+     "end": 3.86,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:25 AM MT",
+   "file": "out/work/sound/rest-cuts/C4.03.take1/C4.03.wav"
   }
  },
  "rows": {
@@ -75681,6 +75781,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:24 AM MT"
+  },
+  "C4.03": {
+   "id": "C4.03",
+   "piece": "rest9",
+   "take": "C4.03.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Those are for paying customers. Go ahead.",
+   "cut": {
+    "file": "audio/voice/source/C4.03.take1.wav",
+    "start": 0.07,
+    "end": 4.27
+   },
+   "sha256": "a4ad7cdb737fe2a5",
+   "first": {
+    "model": "small.en",
+    "heard": "Those are for paying customers. Go ahead.",
+    "pass": true,
+    "want": [
+     "those",
+     "are",
+     "for",
+     "paying",
+     "customers",
+     "go",
+     "ahead"
+    ],
+    "got": [
+     "those",
+     "are",
+     "for",
+     "paying",
+     "customers",
+     "go",
+     "ahead"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:26 AM MT"
   }
  }
 }
