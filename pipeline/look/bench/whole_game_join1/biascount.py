@@ -48,6 +48,9 @@ for name in ("sal", "vince", "donnie", "hands"):
     stem = f"{name}_3x" if name != "hands" else "hands"
     fb = os.path.join(args.dir, f"bias_before_{stem}_{args.tier}.png")
     fa = os.path.join(args.dir, f"bias_after_{stem}_{args.tier}.png")
+    if not (os.path.isfile(fb) and os.path.isfile(fa)):
+        print(name, "not drawn: left out")
+        continue
     b, a = luma(fb), luma(fa)
     h, w = b.shape
     yy, xx = np.mgrid[0:h, 0:w]
