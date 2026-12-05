@@ -827,3 +827,10 @@ Files: `kit/notes/voice-plays-by-line.md`, `kit/notes/voice-plays-by-line.json` 
 - STATED by the table's builder (10:49 PM MT): the ranking card's new box and place sit on its local merge of `ff092edc`, not pushed; `tests/ui.ranking.held.test.ts` third test fails on `ff092edc` alone. Not taken: no commit is named yet.
 - MEASURED by search on `a028a3d9`: nothing in `src/`, `tests/`, `tools/` or `pipeline/` reads `src/core/standins/layout.ts`. It goes in the join's next code commit (B448 4b).
 - MEASURED by reading: `focusM` and `radiusM` live in `config/look.json` lines 171-172, are read at `src/core/sampler.ts:175-176`, and are handed over as `lens: look.lens` at `src/capture/api.ts:237` and `:311`. Nothing moves them (B462 4, first line).
+
+## Mails while the whole test runs (11:07 PM MT, Dec 4)
+
+- MEASURED at 11:06 PM MT: the whole test still runs (the browser project); 5 files with a failed test so far: `hands.playthrough`, `tools.media`, `copy.seated`, `engine.captions`, `ui.ranking.held`.
+- B471 (the lead, 11:01 PM MT): two glasses at each man's place. Mine to settle after the whole test: count the glasses at each place at rest and in the sip on both tiers, a still of Donnie's sip, say which unit's glass stays, a test in the join broken once, and what `join.glass` tests today.
+- STATED by the hands' builder (11:02 PM MT): 27 rows listed, 11 built and 16 not; flags commit `30b4b048`, with `edcecb80` on top; three conflicts on a merge, the hands' side each time; the browser project is not measured on the join. Not taken: no whole test on its merge with the join's tip is reported (B446).
+- STATED by Sal's builder (11:05 PM MT): flags commit `a6c1f9df` on `agent/sal-serve-scratch`, 398 rows named built. Not taken: named without the three whole-night files and their times on a merge with the join's tip (B446); the branch carries the serve, which the lead has not taken; 3 of its own tests in `tests/scene.sal.played.test.ts` are STATED failing.
