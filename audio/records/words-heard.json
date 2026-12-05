@@ -17142,6 +17142,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:30 AM MT",
    "file": "out/work/sound/rest-cuts/A7.12.take1/A7.12.wav"
+  },
+  "e6ff9c084e56832094b386ad8643fa18b2fa03b474556ac58975365466e1e42a:small.en": {
+   "text": "Check.",
+   "words": [
+    {
+     "w": "Check.",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.846
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:30 AM MT",
+   "file": "audio/voice/source/A6.01.take1.wav"
+  },
+  "8637cd575c784baf05076c1b1990a36e9d07aa1737c13597a1c5887edff7cbd9:small.en": {
+   "text": "Check.",
+   "words": [
+    {
+     "w": "Check.",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.816
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:30 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.01.take1/A6.01.wav"
   }
  },
  "rows": {
@@ -22528,6 +22556,44 @@
     ],
     "got": [
      "mine"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:30 AM MT"
+  },
+  "A6.01": {
+   "id": "A6.01",
+   "piece": "rest9",
+   "take": "A6.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Check.",
+   "cut": {
+    "file": "audio/voice/source/A6.01.take1.wav",
+    "start": 0.06,
+    "end": 0.88
+   },
+   "sha256": "8637cd575c784baf",
+   "first": {
+    "model": "small.en",
+    "heard": "Check.",
+    "pass": true,
+    "want": [
+     "check"
+    ],
+    "got": [
+     "check"
     ],
     "missing": [],
     "twice": [],
