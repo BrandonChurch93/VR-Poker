@@ -55031,6 +55031,178 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 11:29 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D1.m06.take1/D1.20.wav"
+  },
+  "46794cf66e0815bb90f76143c70dbd08391d098f4acfaedab6f04b9a50d680c7:small.en": {
+   "text": "You're raising me? In my bar? Good. I respect it. I'll remember it.",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.844
+    },
+    {
+     "w": "raising",
+     "start": 0.52,
+     "end": 0.82,
+     "p": 0.905
+    },
+    {
+     "w": "me?",
+     "start": 0.82,
+     "end": 1.22,
+     "p": 0.998
+    },
+    {
+     "w": "In",
+     "start": 1.56,
+     "end": 1.76,
+     "p": 0.951
+    },
+    {
+     "w": "my",
+     "start": 1.76,
+     "end": 2.04,
+     "p": 0.971
+    },
+    {
+     "w": "bar?",
+     "start": 2.04,
+     "end": 2.48,
+     "p": 0.952
+    },
+    {
+     "w": "Good.",
+     "start": 2.96,
+     "end": 3.2,
+     "p": 0.963
+    },
+    {
+     "w": "I",
+     "start": 3.68,
+     "end": 3.76,
+     "p": 0.996
+    },
+    {
+     "w": "respect",
+     "start": 3.76,
+     "end": 4.18,
+     "p": 0.991
+    },
+    {
+     "w": "it.",
+     "start": 4.18,
+     "end": 4.5,
+     "p": 0.998
+    },
+    {
+     "w": "I'll",
+     "start": 4.86,
+     "end": 5.06,
+     "p": 0.99
+    },
+    {
+     "w": "remember",
+     "start": 5.06,
+     "end": 5.42,
+     "p": 0.994
+    },
+    {
+     "w": "it.",
+     "start": 5.42,
+     "end": 5.74,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:30 AM MT",
+   "file": "audio/voice/source/B5.09.take1.wav"
+  },
+  "6d1d50b3f18973840156563864d8bcd7f00610577b72be1a61d75ce1c56dfcad:small.en": {
+   "text": "You're raising me? In my bar? Good. I respect it. I'll remember it.",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.877
+    },
+    {
+     "w": "raising",
+     "start": 0.46,
+     "end": 0.76,
+     "p": 0.93
+    },
+    {
+     "w": "me?",
+     "start": 0.76,
+     "end": 1.16,
+     "p": 0.999
+    },
+    {
+     "w": "In",
+     "start": 1.5,
+     "end": 1.7,
+     "p": 0.947
+    },
+    {
+     "w": "my",
+     "start": 1.7,
+     "end": 1.98,
+     "p": 0.964
+    },
+    {
+     "w": "bar?",
+     "start": 1.98,
+     "end": 2.42,
+     "p": 0.96
+    },
+    {
+     "w": "Good.",
+     "start": 2.9,
+     "end": 3.16,
+     "p": 0.97
+    },
+    {
+     "w": "I",
+     "start": 3.62,
+     "end": 3.7,
+     "p": 0.995
+    },
+    {
+     "w": "respect",
+     "start": 3.7,
+     "end": 4.12,
+     "p": 0.993
+    },
+    {
+     "w": "it.",
+     "start": 4.12,
+     "end": 4.42,
+     "p": 0.998
+    },
+    {
+     "w": "I'll",
+     "start": 4.8,
+     "end": 5,
+     "p": 0.988
+    },
+    {
+     "w": "remember",
+     "start": 5,
+     "end": 5.36,
+     "p": 0.994
+    },
+    {
+     "w": "it.",
+     "start": 5.36,
+     "end": 5.68,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:30 AM MT",
+   "file": "out/work/sound/rest-cuts/B5.09.take1/B5.09.wav"
   }
  },
  "rows": {
@@ -76754,6 +76926,68 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:29 AM MT"
+  },
+  "B5.09": {
+   "id": "B5.09",
+   "piece": "rest9",
+   "take": "B5.09.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "You're raising me? In my bar? Good, I respect it. I'll remember it.",
+   "cut": {
+    "file": "audio/voice/source/B5.09.take1.wav",
+    "start": 0.06,
+    "end": 5.91
+   },
+   "sha256": "6d1d50b3f1897384",
+   "first": {
+    "model": "small.en",
+    "heard": "You're raising me? In my bar? Good. I respect it. I'll remember it.",
+    "pass": true,
+    "want": [
+     "youre",
+     "raising",
+     "me",
+     "in",
+     "my",
+     "bar",
+     "good",
+     "i",
+     "respect",
+     "it",
+     "ill",
+     "remember",
+     "it"
+    ],
+    "got": [
+     "youre",
+     "raising",
+     "me",
+     "in",
+     "my",
+     "bar",
+     "good",
+     "i",
+     "respect",
+     "it",
+     "ill",
+     "remember",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:30 AM MT"
   }
  }
 }

@@ -11650,6 +11650,99 @@
     ]
    }
   },
+  "B5.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B5.09",
+     "seconds": 5.85,
+     "loop": null,
+     "lufs": -18.5,
+     "peakDb": -1.8,
+     "index": 0,
+     "id": "B5.09",
+     "take": 1,
+     "source": "audio/voice/cuts/B5.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 5.73
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "You're",
+      "start": 0.08,
+      "end": 0.321
+     },
+     {
+      "w": "raising",
+      "start": 0.461,
+      "end": 0.902
+     },
+     {
+      "w": "me?",
+      "start": 0.962,
+      "end": 1.062
+     },
+     {
+      "w": "In",
+      "start": 1.623,
+      "end": 1.663
+     },
+     {
+      "w": "my",
+      "start": 1.783,
+      "end": 1.943
+     },
+     {
+      "w": "bar?",
+      "start": 2.104,
+      "end": 2.384
+     },
+     {
+      "w": "Good,",
+      "start": 2.925,
+      "end": 3.205
+     },
+     {
+      "w": "I",
+      "start": 3.646,
+      "end": 3.666
+     },
+     {
+      "w": "respect",
+      "start": 3.746,
+      "end": 4.207
+     },
+     {
+      "w": "it.",
+      "start": 4.327,
+      "end": 4.367
+     },
+     {
+      "w": "I'll",
+      "start": 4.848,
+      "end": 4.989
+     },
+     {
+      "w": "remember",
+      "start": 5.029,
+      "end": 5.509
+     },
+     {
+      "w": "it.",
+      "start": 5.61,
+      "end": 5.67
+     }
+    ]
+   }
+  },
   "B6.01": {
    "kind": "line",
    "pieces": [
@@ -65383,6 +65476,148 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Pal,\" starts at 0.561 s, the file sounds from 0.03 s, 0.531 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "B5.09",
+    "piece": "B5.09",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B5.09.wav",
+    "gainDb": 0,
+    "seconds": 5.85,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 5.73
+     },
+     "firstWordAfterSound": 0.05,
+     "movedBy": {
+      "start": {
+       "w": "respect",
+       "by": 0.327,
+       "timing": 4.073,
+       "tool": 3.746
+      },
+      "end": {
+       "w": "I",
+       "by": 0.221,
+       "timing": 3.887,
+       "tool": 3.666
+      }
+     },
+     "words": [
+      {
+       "w": "You're",
+       "start": 0.08,
+       "end": 0.321
+      },
+      {
+       "w": "raising",
+       "start": 0.461,
+       "end": 0.902
+      },
+      {
+       "w": "me?",
+       "start": 0.962,
+       "end": 1.062
+      },
+      {
+       "w": "In",
+       "start": 1.623,
+       "end": 1.663
+      },
+      {
+       "w": "my",
+       "start": 1.783,
+       "end": 1.943
+      },
+      {
+       "w": "bar?",
+       "start": 2.104,
+       "end": 2.384
+      },
+      {
+       "w": "Good,",
+       "start": 2.925,
+       "end": 3.205
+      },
+      {
+       "w": "I",
+       "start": 3.646,
+       "end": 3.666
+      },
+      {
+       "w": "respect",
+       "start": 3.746,
+       "end": 4.207
+      },
+      {
+       "w": "it.",
+       "start": 4.327,
+       "end": 4.367
+      },
+      {
+       "w": "I'll",
+       "start": 4.848,
+       "end": 4.989
+      },
+      {
+       "w": "remember",
+       "start": 5.029,
+       "end": 5.509
+      },
+      {
+       "w": "it.",
+       "start": 5.61,
+       "end": 5.67
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B5.09.ogg",
+      "bytes": 49883,
+      "sha256": "ebb3cd1ce5da7a56",
+      "seconds": 5.85,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 280800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 5.850 s on disk against 5.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18.5,
+      "timing": "public/audio/opus/voice/B5.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B5.09.mp3",
+      "bytes": 47252,
+      "sha256": "fb8efafa8728eec6",
+      "seconds": 5.85,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 280800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 5.850 s on disk against 5.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.8,
+      "timing": "public/audio/mp3/voice/B5.09.json"
+     }
+    }
    },
    {
     "id": "B6.01",
