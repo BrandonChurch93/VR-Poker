@@ -49,7 +49,9 @@ const frame = Number(a.flag("frame", "0"));
 // A trial of other hand files: a folder that holds <side>-hand.<tier>.glb (given from the repo's root or whole).
 const handsDir = resolve(root, a.flag("handsDir", "public/models/hands"));
 // --mask 1: beside each frame, the same frame with the hands drawn as one flat colour (to read their outline from).
-const wantMask = a.flag("mask", "0") === "1";
+const maskAsked = a.flag("mask", "0"); // 1: the hands' whole outline in one colour; 2: by parts (left skin, right skin, the rest)
+const wantMask = maskAsked === "1" || maskAsked === "2";
+const maskParts = maskAsked === "2";
 // Whether the nails, the button and the watch cast shadows: on the film tier yes, on the rough tier no (--smallShadows 1|0 says otherwise).
 // --poke "<js>": a trial only. The words are run in the page once the hands are loaded, with hb (this tool's helper) in reach.
 const poke = String(a.flag("poke", ""));
@@ -344,6 +346,8 @@ const packStudio = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
  * place, so a SEAT_CAM frame shows 11.7 degrees more of what lies under the player's view than the page does.
  */
 const GAME_CAM: Cam = { place: gameViews["room.v1"]!.from, aim: gameViews["room.v1"]!.aim, fov: cfg.formats.seatFovDegrees };
+/** A wider lens from the page's own place and aim: the page's frame is its middle part, and the rest shows what the page cuts off. */
+const WIDE_FOV = 110;
 const asDrawn = (side: HandSide, h: { p: Vec3; q: Quat; pinch: number; curl: FiveFingers }, grip: string): DrawnHand => ({ side, wrist: { p: h.p, q: h.q }, pinch: h.pinch, curl: h.curl, grip });
 const restOf = (side: HandSide): DrawnHand => asDrawn(side, restPose(side, cfg), "at rest (restPose)");
 /** The farthest spot the knock key strikes (pipeline/look/bench/hands_pass27/far_knock.json), the right fist down on it; the left at rest. */
@@ -392,6 +396,7 @@ const SHOTS: Shot[] = [
   { name: "close_sleeve_left", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.leftSleeve, fov: SEAT_CAM.fov / 3 }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the left sleeve" },
   { name: "close_sleeve_right", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.rightSleeve, fov: SEAT_CAM.fov / 3 }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the right sleeve" },
   { name: "end_rest", page: "seat", cam: GAME_CAM, hands: packR.hands, things: [], note: "both hands where the game rests them; the player's own view" },
+  { name: "end_rest_wide", page: "seat", cam: { ...GAME_CAM, fov: WIDE_FOV }, hands: packR.hands, things: [], note: `both hands where the game rests them; the player's own view opened to ${WIDE_FOV} degrees, so what lies under the page's frame shows (the page's frame is the middle ${(Math.tan((GAME_CAM.fov * Math.PI) / 360) / Math.tan((WIDE_FOV * Math.PI) / 360)).toFixed(4)} of this one, both ways)` },
   { name: "end_knock", page: "seat", cam: GAME_CAM, ...farK, note: "the right fist down at the farthest knock; the player's own view" },
   { name: "end_pot", page: "seat", cam: GAME_CAM, hands: armO.hands, things: [], note: "the right hand carrying a chip over the pot; the player's own view" },
   { name: "end_watch", page: "seat", cam: GAME_CAM, hands: watchU.hands, things: [], note: "the left wrist raised to read the watch; the player's own view" },
@@ -513,12 +518,18 @@ const HELPER = `
     return out;
   };
   /** The hands as one flat colour (on) or as they are (off): the frame then shows the hands' outline and nothing of their shading. */
-  hb.flat = (on) => {
+  hb.flat = (on, parts) => {
+    const mat = (hex) => new hb.ctor.Material({ color: 0x000000, emissive: hex, emissiveIntensity: 1, roughness: 1, metalness: 0 });
     for (const side of ['left', 'right']) for (const r of hb.rigs[side]) r.root.traverse((o) => {
       if (!o.isMesh) return;
       if (on) {
-        if (!hb.flatMat) hb.flatMat = new hb.ctor.Material({ color: 0x000000, emissive: 0xff00ff, emissiveIntensity: 1, roughness: 1, metalness: 0 });
+        if (!hb.flatMat) hb.flatMat = mat(0xff00ff);
         o.userData.hbWas = o.material; o.material = hb.flatMat;
+        // by parts (the film tier, whose skin is a mesh of its own): the left skin and nails magenta, the right yellow, all else of a hand's file cyan
+        if (parts) {
+          if (!hb.partMats) hb.partMats = { left: mat(0xff00ff), right: mat(0xffff00), other: mat(0x00ffff) };
+          o.material = /clay|nails/.test(o.name + ' ' + (o.parent ? o.parent.name : '')) ? hb.partMats[side] : hb.partMats.other;
+        }
       } else if (o.userData.hbWas) { o.material = o.userData.hbWas; delete o.userData.hbWas; }
     });
   };
@@ -632,7 +643,7 @@ const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
     if (poke.length > 0) await page.evaluate((js: string) => { new Function("hb", js)((window as any).vrPokerHB); }, poke);
     for (const shot of shots) {
       const t0 = now();
-      const res = await page.evaluate(async ({ shot, frame, wantMask }: { shot: Shot; frame: number; wantMask: boolean }) => {
+      const res = await page.evaluate(async ({ shot, frame, wantMask, maskParts }: { shot: Shot; frame: number; wantMask: boolean; maskParts: boolean }) => {
         const hb = (window as any).vrPokerHB;
         hb.hideStandIns();
         hb.setThings(shot.things);
@@ -641,9 +652,9 @@ const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
         const dataUrl = await (window as any).vrPoker.still("room.v1", frame);
         const stats = (window as any).vrPoker.stats();
         let maskUrl: string | null = null;
-        if (wantMask) { hb.flat(true); maskUrl = await (window as any).vrPoker.still("room.v1", frame); hb.flat(false); }
+        if (wantMask) { hb.flat(true, maskParts); maskUrl = await (window as any).vrPoker.still("room.v1", frame); hb.flat(false); }
         return { dataUrl, maskUrl, stats, hands };
-      }, { shot, frame, wantMask });
+      }, { shot, frame, wantMask, maskParts });
       const file = resolve(outDir, `${shot.name}_${tier}.png`);
       writeFileSync(file, pngOf(res.dataUrl));
       if (res.maskUrl) writeFileSync(resolve(outDir, `${shot.name}_${tier}.mask.png`), pngOf(res.maskUrl));
