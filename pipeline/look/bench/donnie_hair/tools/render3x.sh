@@ -5,12 +5,12 @@
 #   bash pipeline/look/bench/donnie_hair/tools/render3x.sh <head base or .glb> <out folder> [samples] [views]
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
-HEADF="$1"; OUT="$2"; SAMPLES="${3:-72}"; VIEWS="${4:-front,side}"
+HEADF="$1"; OUT="$2"; SAMPLES="${3:-72}"; VIEWS="${4:-front,side}"; export SCALE="${5:-3}"   # 5th: 1 for a quick look at the proofs' own 2 px/mm
 mkdir -p "$OUT"
 python3 - "$OUT" <<'PY'
 import json, sys
 s = json.load(open("pipeline/heads/donnie/shots.json"))
-s["pxPerMm"] = s["pxPerMm"] * 3
+import os; s["pxPerMm"] = s["pxPerMm"] * int(os.environ["SCALE"])
 json.dump(s, open(sys.argv[1] + "/shots3x.json", "w"))
 PY
 .tools/blender/blender --background --python pipeline/heads/donnie/render_proofs.py -- --shots "$OUT/shots3x.json" --head "$HEADF" --out "$OUT" --views "$VIEWS" --threads 4 --samples "$SAMPLES" > "$OUT/render.log" 2>&1

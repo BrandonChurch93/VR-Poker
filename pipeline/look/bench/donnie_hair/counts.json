@@ -1,0 +1,128 @@
+{
+ "note": "points and triangles as they are in the files (after the file's own splits), read by file_facts.py from the files try_build.py wrote",
+ "builtFrom": "bb6a5f94 plus the working tree",
+ "film": {
+  "bytes": 9233644,
+  "draws": 11,
+  "points": 29607,
+  "triangles": 57108,
+  "parts": {
+   "hair": {
+    "points": 10110,
+    "triangles": 19118
+   },
+   "fringe": {
+    "points": 704,
+    "triangles": 1280
+   },
+   "brow_L": {
+    "points": 270,
+    "triangles": 464
+   },
+   "brow_R": {
+    "points": 270,
+    "triangles": 464
+   }
+  },
+  "pictures": [
+   {
+    "name": "donnie-hair-strands.film",
+    "kind": "image/png",
+    "bytes": 193995,
+    "px": [
+     512,
+     512
+    ]
+   },
+   {
+    "name": "donnie-hair-strands.film-colour",
+    "kind": "image/jpeg",
+    "bytes": 33789,
+    "px": [
+     512,
+     512
+    ]
+   },
+   {
+    "name": "donnie-face-marks.film",
+    "kind": "image/jpeg",
+    "bytes": 266349,
+    "px": [
+     1024,
+     1024
+    ]
+   },
+   {
+    "name": "donnie-face-colour.film",
+    "kind": "image/jpeg",
+    "bytes": 18952,
+    "px": [
+     1024,
+     1024
+    ]
+   },
+   {
+    "name": "donnie-mustache-rods.film",
+    "kind": "image/png",
+    "bytes": 697,
+    "px": [
+     256,
+     8
+    ]
+   },
+   {
+    "name": "donnie-mustache-rods.film-colour",
+    "kind": "image/png",
+    "bytes": 930,
+    "px": [
+     256,
+     8
+    ]
+   }
+  ]
+ },
+ "rough": {
+  "bytes": 2658236,
+  "draws": 4,
+  "points": 7368,
+  "triangles": 13788,
+  "parts": {
+   "hair": {
+    "points": 1150,
+    "triangles": 1970
+   },
+   "fringe": {
+    "points": 192,
+    "triangles": 240
+   },
+   "brow_L": {
+    "points": 60,
+    "triangles": 88
+   },
+   "brow_R": {
+    "points": 60,
+    "triangles": 88
+   }
+  },
+  "pictures": [
+   {
+    "name": "donnie-head.rough-marks",
+    "kind": "image/jpeg",
+    "bytes": 41226,
+    "px": [
+     512,
+     592
+    ]
+   },
+   {
+    "name": "donnie-head.rough-colour",
+    "kind": "image/jpeg",
+    "bytes": 9288,
+    "px": [
+     512,
+     592
+    ]
+   }
+  ]
+ }
+}

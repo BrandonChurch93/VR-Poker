@@ -15,3 +15,82 @@ Branch `agent/head-donnie-hair`, started from `4a1eada6` of `agent/head-donnie`.
 | `start_4a1eada6.side.3x.jpg` | left P3 profile panel, right the shipped film head, side | 48 |
 
 MEASURED: a build of `build_head.py` at 4a1eada6 on this machine wrote a film file of 9,208,476 bytes, the same size as the shipped one.
+
+MEASURED on that start pair with `tools/measure.py` (the column "Start 4a1eada6" of every table below): the crown 13.7 side px higher than P3's (the reader gave 13), the brows' median thickness 28.0 and 28.3 reader px against the sheet's 18.7 and 22.3 (the reader gave 28 against 20), the fringe's tips 3.7 mm wide 3 mm above the tip against the sheet's 9.8.
+
+## How each number is measured (`tools/measure.py`; STATED: the method; every number it prints is MEASURED)
+
+Both pictures of a pair are measured the same way, at 6 px/mm, and the result is said in the reader's pixels: front 2 px a mm (the eyes' distance 92 mm = 182 to 184 px), side 0.765 mm a px (the sheet's ear 107 x 75 px). "Hair" is a pixel darker than 140 of 255 whose red stands less than 55 over its blue.
+
+1. Strands. A strip across the crown on the front pair: 100 mm wide (x -50..50 mm), z 135..150 mm over the eye line. On each row the brightness is smoothed over 0.3 mm, the slow part (smoothed over 2.5 mm) is taken off, and each dip that lies more than half the row's own spread under the crests on both its sides is one groove. Given: grooves per 100 reader px (mean over the rows) and the contrast (the spread of that brightness, of 255). STATED limit: a level row crosses fanned strands at a slant, the same on both pictures.
+2. Fringe. The lower outline of the hair over the forehead (in each column, going up from z 58 mm, the first hair pixel; |x| under 92 mm). A lock is counted at each low point of that outline that stands 2.5 mm or more under the outline on both its sides (two within 5 mm are one). The tip's shape is given as the lock's width 3 mm and 6 mm above its tip (a blade's point is narrow there). STATED limit: locks that overlap to their tips count as one, on both pictures; the reader's "about 8" and "about 12" are STATED counts by eye and are not this count.
+3. Brows. The biggest piece of pixels darker than 112 over each eye (z 13..48 mm, |x| 12..78 mm), closed over 1 mm. Thickness = the run of brow pixels down a column: the median and the thickest over the brow's columns, in reader px. Inner end: how many millimetres in from the inner end the brow reaches 80% of its thickness 8 mm in (0 = cut square). STATED limit: on the right of the picture the sheet's brow lies beside shaded skin, so its thickest is too large; the left one is the cleaner reading.
+4. From the side. Crown = the highest row with 5 mm or more of hair, in mm over the eye line. The two panels do not lie on one column, so every place front-to-back is given from the forehead's front (the first pixel that is not the ground, rows z 44..56 mm). Fringe = the hair's frontmost pixel in rows z 62..100 mm; roll = the same in z 108..130. Sideburn lock = in each row z 8..-34 mm the first run of hair that starts 70 to 150 mm behind the fringe's front and has skin in front of it: its front edge, its width (to the ear), and the lowest row that has one.
+
+Counts: `tools/try_build.py` builds the two head files with `hair_build.py` put in place of `build_head.py`'s hair, fringe and brows in memory (his file is not edited, his `build()` runs). `tools/counts.py` reads the files with his `file_facts.py` and writes `counts.json`; `pipeline/heads/donnie/hair.test.mjs` prints each count beside its limit and fails when one is over.
+
+## c2: two-level strand picture, leaf fringe, brows, crown, sideburn lock (first build of hair_build.py)
+
+Code commit: the commit that adds this section (its hash is written under this heading by the commit after it). Proof pictures: 6 px/mm, 24 samples, the head's own camera and light.
+
+| Picture | What |
+|---|---|
+| `c2.film.front.3x.jpg` | left F3 rest panel (copy), right my hair, fringe and brows on the film head, front |
+| `c2.film.side.3x.jpg` | left P3 profile panel (copy), right the same film head, side |
+| `c2.rough.front.3x.jpg` | the same, rough head, front |
+| `c2.rough.side.3x.jpg` | the same, rough head, side |
+
+Each picture has a `.record.json` beside it (camera, light, samples, box). The measurements are in `c2.film.measure.json` and `c2.rough.measure.json`.
+
+### The four faults (MEASURED, `tools/measure.py`)
+
+| Fault and number | Sheet's copy | Mine, film | Mine, rough | Start 4a1eada6 |
+|---|---|---|---|---|
+| 1 strands: grooves per 100 reader px across the crown | 16.5 | 19 | 13.4 | 22.6 |
+| 1 strands: contrast of the grooves in that strip (spread of brightness, of 255) | 18.8 | 7.5 | 6.5 | 7.3 |
+| 2 fringe: locks counted (tips of the lower outline) | 6 | 4 | 5 | 7 |
+| 2 fringe: tip width 3 mm above the tip, median, mm | 9.8 | 10.8 | 9.8 | 3.7 |
+| 2 fringe: tip width 6 mm above the tip, median, mm | 19 | 16.1 | 14.5 | 6 |
+| 3 brow, left of the picture: thickness, median, reader px | 18.7 | 20.3 | 17.7 | 28 |
+| 3 brow, left of the picture: thickness, thickest, reader px | 22.3 | 21.7 | 20 | 33 |
+| 3 brow, left of the picture: inner end reaches 80% of its thickness after, mm | 1.2 | 1.8 | 3.8 | 1.7 |
+| 3 brow, right of the picture: thickness, median, reader px | 22.3 | 20.3 | 19 | 28.3 |
+| 3 brow, right of the picture: thickness, thickest, reader px | 30.3 | 22 | 20.3 | 35.7 |
+| 3 brow, right of the picture: inner end reaches 80% of its thickness after, mm | 1.5 | 2.2 | 3.7 | 2.2 |
+| 4 crown: height over the eye line, mm | 170 | 169.3 | 168.8 | 180.5 |
+| 4 crown: mine less the sheet's, side reader px (0.765 mm) | - | -0.9 | -1.6 | 13.7 |
+| 4 fringe: its front, mm behind the forehead's front (minus = in front) | -9.8 | -10.6 | -10.3 | 2.5 |
+| 4 fringe: mine less the sheet's, side reader px (plus = further back) | - | -1 | -0.7 | 16.1 |
+| 4 roll: its front, mm behind the forehead's front | 5.5 | 8.6 | 9.8 | -0.3 |
+| 4 sideburn lock at 0 mm: front edge, mm behind the forehead's front | 109.9 | 108.2 | 109.8 | 113.1 |
+| 4 sideburn lock at 0 mm: width, mm | 33.8 | 30.5 | 26.5 | 20.5 |
+| 4 sideburn lock at -12 mm: front edge, mm behind the forehead's front | 110.4 | 109 | 110.8 | - |
+| 4 sideburn lock at -12 mm: width, mm | 29.3 | 25.2 | 23 | - |
+| 4 sideburn lock at -20 mm: front edge, mm behind the forehead's front | 111.9 | 111.6 | 111.3 | - |
+| 4 sideburn lock at -20 mm: width, mm | 24.3 | 20.5 | 21 | - |
+| 4 sideburn lock: lowest row that has it, mm over the eye line | -28 | -28 | -26 | -22 |
+
+### Counts against the budget (MEASURED, `counts.json`, checked by `hair.test.mjs`)
+
+| Count | Got | Most |
+|---|---|---|
+| Film: hair plus fringe, points | 10110 + 704 = 10814 | 10,895 |
+| Film: the two brows, points | 270 + 270 = 540 | 540 |
+| Film file: points | 29607 | 30,000 |
+| Film file: bytes | 9233644 | 9,500,000 |
+| Film file: draws | 11 | 11 |
+| Rough: hair + fringe + brows, points | 1150 + 192 + 60 + 60 = 1462 | 1,487 |
+| Rough: hair + fringe + brows, triangles | 1970 + 240 + 88 + 88 = 2386 | 2,465 |
+| Rough file: draws | 4 | 4 |
+| Rough file: triangles (the head's own cap is 14,000) | 13788 | 14,000 |
+
+### What stands open after c2 (STATED by eye on the four pictures unless marked)
+
+- Strands: MEASURED the contrast of the grooves is 7.5 of 255 against the sheet's 18.8; the fine strands are faint and the locks' grooves read as even, upright lines on the roll. The fan toward the fringe's root is weaker than F3's.
+- Beside the forehead, seen from the front, the strands read as near-level stripes; F3's run down the side of the head.
+- Fringe: the locks are slimmer than F3's, each with one or two grooves, and stand apart to near their roots; one lock on the right of the front picture is cut by the skin and shows as a loose leaf (also in the side picture). From the side the locks read as separate thin leaves where P3 has a mass. The tool counts 4 tips against the sheet's 6.
+- Sideburn lock: MEASURED 25.2 mm wide at 12 mm under the eye line against P3's 29.3; it runs to the ear as the ear stands in 4a1eada6 (the ear's front is MEASURED about 134 mm behind the forehead's front, P3's about 140). Its foot is narrower than P3's.
+- The mullet's lower locks show a seam where they meet the lump (side picture).
+- F3 and P3 do not agree on the crown: the first row with hair is 176 mm over the eye line on F3 and 170 on P3 (MEASURED). c2 follows P3 (the fault was measured from the side).
+- UNKNOWN: how any of this reads to the blind reader.
+
