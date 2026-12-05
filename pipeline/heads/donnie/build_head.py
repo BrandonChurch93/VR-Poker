@@ -3455,6 +3455,63 @@ def into_band(corners, mid_px, lay):
     return [[(u, (mid_px + lay["pxAUnitAlong"] * (v - vm)) / lay["heightPx"]) for u, v in c] for c in corners]
 
 
+class ThinnedSkin:
+    """The lips were carried off the teeth on the build's own skin (LipsOffTeeth). A tier whose skin is thinned
+    afterwards has fewer, larger triangles at the lips, and a flat triangle cuts the corner the fine skin went round:
+    a tooth's or the gum's point can then lie a fraction of a millimetre behind it in one shape. Here the THINNED
+    skin is read as the file will carry it, shape by shape, and such a point is brought out to the open side of the
+    triangle nearest it IN THAT SHAPE ONLY (the skin is not moved; the point's rest place is not moved). Only a
+    point that lies no deeper than `mostMm` behind the triangle and no further than `mostMm` from the surface is
+    moved: a point that reads deeper is not a cut corner, and is left for metrics.py to count."""
+
+    def __init__(self, ob):
+        me = ob.data
+        n = len(me.vertices)
+        part = np.empty(n, np.int32); me.attributes["_PART"].data.foreach_get("value", part)
+        me.calc_loop_triangles()
+        t = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get("vertices", t)
+        self.tris = [tuple(int(i) for i in r) for r in t.reshape(-1, 3)]
+        self.lining = (part[t.reshape(-1, 3)] == PART_NUMBERS["mouth_interior"]).all(1)
+        self.states = {}
+        for kb in me.shape_keys.key_blocks:
+            a = np.empty(n * 3); kb.data.foreach_get("co", a)
+            self.states[kb.name] = a.reshape(-1, 3) * 1000.0
+        self.rest = self.states.pop(me.shape_keys.key_blocks[0].name)
+
+    def depth(self, Q, pts):
+        bvh = BVHTree.FromPolygons([Vector(v) for v in Q], self.tris)
+        out = []
+        for q in pts:
+            hit, nrm, fi, dist = bvh.find_nearest(Vector(q))
+            out.append((-float((Vector(q) - hit).dot(nrm)), float(dist), bool(self.lining[fi]), np.array(nrm)))
+        return out
+
+    def bring_out(self, V, sh, spec):
+        tol, most, clear = spec["tolMm"], spec["mostMm"], spec["clearMm"]
+        at_rest = np.array([d[0] for d in self.depth(self.rest, V)])
+        said = {}
+        for name, Q in self.states.items():
+            d = sh.get(name)
+            d = np.zeros_like(V, dtype=float) if d is None else np.asarray(d, float).copy()
+            took = 0; deepest = 0.0; left = 0
+            for rnd in range(2):
+                again = False
+                for i, (dep, dist, lin, nrm) in enumerate(self.depth(Q, V + d)):
+                    if lin or dep <= tol or dep <= at_rest[i] + tol:
+                        continue
+                    if dep <= most and dist <= most:
+                        d[i] += nrm * (dep + clear); took += 1; deepest = max(deepest, dep); again = True
+                    elif rnd == 0:
+                        left += 1
+                if not again:
+                    break
+            if took:
+                sh[name] = d
+            if took or left:
+                said[name] = dict(pointsBroughtOut=took, deepestMm=round(deepest, 2), pointsLeftAsDeeperOrFurther=left)
+        return said
+
+
 def mark_part(ob, numbers):
     """each point's part, as a number the file keeps (`_PART`): after pieces are joined into one mesh the parts are
     still told apart."""
@@ -3547,9 +3604,12 @@ def build(tier, out_dir, core, record):
         if mg.get("mendFoldsOverMm2"):
             record.setdefault("foldsMended", {})[tier] = dict(overSquareMm=mg["mendFoldsOverMm2"], **mend_folds(head, mg["mendFoldsOverMm2"]))
         mark_nearest(head, idx)
+    thinned = ThinnedSkin(head) if mg and tp.get("offTheThinnedLip") else None
     for nm, parts, mat, ratio in (("teeth_upper", ["teeth_upper"], "teeth", tp["teethRatio"]), ("teeth_lower", ["teeth_lower"], "teeth", tp["teethRatio"]),
                                   ("gums", ["gums", "tongue"], "mouth", tp["gumsRatio"])):
         idx, f, sh = sub(parts)
+        if thinned:
+            record.setdefault("broughtOffTheThinnedLip", {}).setdefault(tier, {})[nm] = thinned.bring_out(P[idx], sh, tp["offTheThinnedLip"])
         sh = {n: d for n, d in sh.items() if np.abs(d).max() > 0.02}
         ob = make_object(nm, P[idx], f, C[idx], mats[mat], sh, root)
         comes_out = None

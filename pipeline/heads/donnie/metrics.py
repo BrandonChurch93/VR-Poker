@@ -373,6 +373,7 @@ def main():
                     case = dict(shape=name, part=k, into=label, points=int(sel.sum()), deepestMm=round(float(dep[sel].max()), 2))
                     if label.startswith("skin"):
                         case["secondReading"] = second.said(bvh, Q, Pk[sel])
+                        case["whereThePointsLieInTheFilesOwnAxes"] = dict(low=[round(float(v), 4) for v in Pk[sel].min(0)], high=[round(float(v), 4) for v in Pk[sel].max(0)])
                     row[k + (" in skin" if label.startswith("skin") else " in lining")] = dict(points=case["points"], deepestMm=case["deepestMm"])
                     (through if label.startswith("skin") else through_lining).append(case)
         for frac in (1.0, 0.5):
