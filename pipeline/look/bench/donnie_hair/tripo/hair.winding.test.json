@@ -8,8 +8,8 @@
    "trianglesOfTheRim": 334,
    "opposedInTheRim_notChanged": 167,
    "sha256": {
-    "glb": "5239e81ca58ef9037992cc3f9ffb663a9ed24bc4ca3755fa93f80c02b84fb0f8",
-    "npz": "f5ff074216e61c301e6bbb13bb9392367f19deddaf2005fc7cf86814aa805b51"
+    "glb": "f9df7bd5d3eea5bc37f544ac14f4170ba942ff21929aa173d78570d3f932ef32",
+    "npz": "33994a50f864d848827f67db5c5fab9a90563729128d3dfb6e9e084914d8c22b"
    }
   },
   "donnie.rough": {
@@ -18,8 +18,8 @@
    "trianglesOfTheRim": 90,
    "opposedInTheRim_notChanged": 45,
    "sha256": {
-    "glb": "abb21c82dafa77f17ad545d70ef992d58ea2f7dbc1dc7c1883a012d5c0f2dbbe",
-    "npz": "32c7e10f84560dfafc40f45c0bbb031a426add1917a112ae4681fb0626b17824"
+    "glb": "47f769a4ea9672dd62c89f19953383b39de6eccfabb0a3e5eb441b5b1711bef3",
+    "npz": "2551d4a704d0094c0bdfd8ccec65a156ac981196ec3f4c05b2a9df04be159857"
    }
   },
   "vince.film": {
@@ -28,8 +28,8 @@
    "trianglesOfTheRim": 176,
    "opposedInTheRim_notChanged": 89,
    "sha256": {
-    "glb": "eddd02bb0b78be3eb225ae001a94c36424dbb1c6a6eefdf7338d6d2819328aa3",
-    "npz": "2a8c3c1e8a09852c6955699d5b3f5c75bb2fca2c9d157627758bf238a04082ad"
+    "glb": "ad99aee90f8e41985ed2ff2facc6737fff712368a5e3d9f5286993a1cba58e3a",
+    "npz": "52e2367dd1bee19d165f0524f32601f287b260cc105957d1f3021de29109bb9b"
    }
   },
   "vince.rough": {
@@ -38,8 +38,8 @@
    "trianglesOfTheRim": 84,
    "opposedInTheRim_notChanged": 42,
    "sha256": {
-    "glb": "7602635f500d58f41f0b1eca1671468f4b528f7321634ece6c504fb7f5b24a67",
-    "npz": "27292921a5b3df4a566219efbf2bff808657b90e07781cd2b01505d3ab39ad14"
+    "glb": "5f01ff5d59fd965f46dcb1a9aa63191111d378b50bbeaa55ca49299da62265ab",
+    "npz": "ff33ef4b36c37060749abe9f362563dfeab55cd49c31ae736a19566fb0037698"
    }
   },
   "sal.film": {
@@ -48,8 +48,8 @@
    "trianglesOfTheRim": 172,
    "opposedInTheRim_notChanged": 86,
    "sha256": {
-    "glb": "185a0e818dca5a655d661035a48c884eff16768e746302fd19a484a75248055f",
-    "npz": "3b7a3646c488dfc82ad2210553a151a6947d9ede98b99efd1c47bd32a3f81361"
+    "glb": "6e9b76370594d3a769e8b2f24040a1971449beb0d1f055213631479b0d336571",
+    "npz": "1e2ecc53458010fb07f1aa8ebea9d7028a19dab79599a16aa0356b9389b90168"
    }
   },
   "sal.rough": {
@@ -58,8 +58,8 @@
    "trianglesOfTheRim": 84,
    "opposedInTheRim_notChanged": 42,
    "sha256": {
-    "glb": "72ed62bbf6862632652cbd12e8e82e260b2fe375638ccee82ca48da56e1ce44b",
-    "npz": "ff936c7ce57ede66602f497054d26617316b545174838ba84db6943273d9884f"
+    "glb": "013e66754bd8cee5c56e59555b586929d7e2b714d45dbafcca27c7c5a469c09d",
+    "npz": "848b572839fdd5344d16440e301354cab699ed5cf510c3359f72b985fc88767b"
    }
   }
  }

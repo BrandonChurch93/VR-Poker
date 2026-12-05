@@ -533,3 +533,39 @@ What is left of the rim facing the front camera, in front of z -0.02 (the front 
 The cost on the stills (pixels differing by more than 8 of 255, before the cut against after; `vince_sal.hair.rim.cut.jpg` the four front views side by side): Vince rough front 791, side 195, back 232; Vince film 802, 309, 235; Sal rough front 600, back 0; Sal film 470, back 82. Sal's side is not compared: the 1:45 PM side still was drawn with other side arguments (the file's own column differs between the two runs). STATED: on Vince's back and side stills, before and after side by side, I see no difference at this size. UNKNOWN for all three men: how the back's lower edge reads from behind and below at the seat with the head and neck inside; it is the head builders' to draw (B1093 (2)).
 
 Sal: B1042 (3) had his piece not kept and no more work on it; this cut is on B1093 (3)'s word. The pieces before this are at `/tmp/tripo/out/hair_b1093_before/` (re-wound, rim whole) and `/tmp/tripo/out/hair_b1081_before/` (as of 1:45 PM). The unsent fitted pieces of 2:21 PM are of neither.
+
+## B1096: the unused points taken out; the rim's ends on Vince and Sal; the fit made again (3:16 to 3:20 PM MT)
+
+(1) Asked at 3:16 PM: does your tool or the page's loader drop the points no triangle uses. Both builders answered at 3:18 PM, STATED by them: NO on both (Donnie's `fit.py` keeps every point of the npz in its order; Vince's reader takes accessors whole; three.js GLTFLoader takes each accessor whole; neither re-ran it today). The lead's condition for writing the pieces again (a yes, or no answer by 3:25) is therefore NOT met by its letter. Both builders asked for the points out all the same, because unused points count against their points bars (Donnie: 30,000 film, 8,000 rough, film tight; Vince: rough at 7,986 of 8,000 with his own shell), and Donnie's builder asked for them sent. They are written and sent on that asking; the pieces of 3:12 PM stand whole at `/tmp/tripo/out/hair_b1096_before/` and in the builders' hands.
+
+`tripo_hair_compact.py` takes out the points no triangle uses and keeps the others in their order. MEASURED, read back from the written files:
+
+| piece | points before | taken out | points now | triangles | first point whose number changes | points whose number changes |
+|---|---|---|---|---|---|---|
+| Donnie film | 10,882 | 340 | 10,542 | 20,576 | 10,374 | 168 |
+| Donnie rough | 1,531 | 153 | 1,378 | 2,553 | 1,332 | 46 |
+| Vince film | 5,578 | 92 | 5,486 | 10,787 | 5,397 | 89 |
+| Vince rough | 1,385 | 47 | 1,338 | 2,582 | 1,295 | 43 |
+| Sal film | 5,294 | 108 | 5,186 | 10,170 | 5,110 | 76 |
+| Sal rough | 934 | 45 | 889 | 1,680 | 855 | 34 |
+
+In all six: every triangle holds the same places, normals and uv as before (compared triangle by triangle); the body's triangles are the same numbers; no point is unused; glb and npz hold the same points and triangles; the glb's lengths agree; Blender's glTF importer now brings in every point (10,542; 1,378; 5,486; 1,338; 5,186; 889). Both tests run again on these files: `tripo_hair_winding_test.py` PASSED (0 opposed body triangles in six), `tripo_hair_rim_test.py` PASSED (0 pixels with a rim triangle behind z -0.02 facing the front camera nearest, in six). The old number of every point whose number changed: `<name>.hair.<tier>.compact.json`. sha256 in the pages and `<name>.hair.SHA256SUMS.txt`.
+
+(2) Where the kept rim ends (the edge point shared by a kept rim triangle and one left out), MEASURED, `vince_sal.hair.rim.ends.json`; crops 3x of the side stills before and after, `vince_sal.hair.rim.ends.jpg`. Vince has two ends (one a side, at the lock by the ear, 40 to 43 mm under the eye line); Sal has four (one a side by the ear, 3 to 9 mm over the eye line; one a side on the upper edge, 58 to 65 mm over it). The end point stands from 7.5 mm in front of the line (Sal rough, his right ear) to 6.3 mm behind it (Vince rough, his left), because a triangle is kept or left out by its middle. Pixels of the 40 x 40 mm crop that differ by more than 8 of 255, before to after:
+
+| end | film | rough |
+|---|---|---|
+| Vince, his left, at the ear | 78 | 44 |
+| Vince, his right, at the ear | 0 | 6 |
+| Sal, his left, at the ear | 2 | 0 |
+| Sal, his left, upper edge | 28 | 54 |
+| Sal, his right, at the ear | 32 | 25 |
+| Sal, his right, upper edge | 0 | 0 |
+
+What the crops show, read by eye and not measured: on Sal's left upper edge a thin dark line stands over the hair across the whole crop before the cut and stops in mid-air at the end point after it (both tiers). On Vince's left a thin lighter line along the lock's rear edge is there before and not after. At the other ends I see no line that stops. No head is in these stills: what the stopped line looks like against a scalp is UNKNOWN.
+
+(3) The fit of 2:21 PM made again on the pieces above (same arguments; `donnie.hair.fit.<tier>.json` are now these runs; files at `/tmp/tripo/hair/dfit4/`, UNSENT). MEASURED: rough 1,378 points, 72 of 199 edge points laid on the scalp, 0 points under the scalp after (25 before), 0 triangles turned over, 0 body triangles opposed to their normals; film 10,542 points, 247 of 508 edge points laid, 0 points under the scalp after (95 before), 7 triangles turned over by the move and 7 body triangles opposed to their normals after (1678, 1753, 2266, 3928, 8862, 9513, 16794; 12.43 mm2), standing as named in B1081 (3). Against the run of 2:21 PM the fit's numbers differ only here: scalp points outside the piece, rough 183 before and 197 after then, 178 and 196 now (over 1 mm: 173 and 174 then, 170 and 172 now), film unchanged (250 and 306); rough normals turned at the 95th point in a hundred 4.31 degrees then, 4.32 now. sha256: film glb a903dd28c3a52416ccc6911e1134cbd8b9c16939e687d4c6da1003d262a30881, npz 4c4d4e4de9f265beb570a7da23d224203d35a7b39e80b8f248abbc382e213feb; rough glb aadffdf8cc93329ed46a9f5ed9f1c6939e4dd8e77ef9196bafcf774c753d9ac7, npz 5aec0f6dbcfb8f1a3ab4fcbeccd837c6829303d7fc122f8ef21b1c9617a012a3.
+
+(4) The back's lower edge from behind and below on a head: no still has come yet (Donnie's builder: after his rebuild). UNKNOWN.
+
+`tripo_hair_views.py` has two new options, `--only side` (that view alone) and `--skip his` (that column not drawn); the stills it drew before are not changed by them.

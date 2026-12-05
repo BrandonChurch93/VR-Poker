@@ -1,7 +1,7 @@
 """Blender: front, side and back of the file's own hair and of the two reduced tiers, the same camera and lamp for all three.
 
     blender -b --python tripo_hair_views.py -- --work <folder> --name donnie --hair <folder of tripo_hair_pack.py> --out <folder>
-        --mm 529.262 --eye -0.0012,0.51888,0.2268 [--px 1.5 --frame 340,400 --sideCentre 130] [--sideFaces right] [--whole 1]
+        --mm 529.262 --eye -0.0012,0.51888,0.2268 [--px 1.5 --frame 340,400 --sideCentre 130] [--sideFaces right] [--whole 1] [--only side] [--skip his]
 
 --mm: millimetres to one unit of the file; --eye: the middle of the face on the eye line and the front of the eye, in the file's units
 (both STATED by the head's builder from his cut). Each picture is --frame millimetres wide and high at --px pixels a millimetre,
@@ -75,12 +75,15 @@ views = {"front": ((0, 0, -1), (1, 0, 0), (EYE[0], EYE[1], 0)), "back": ((0, 0, 
 FACES = arg.get("--sideFaces", "left")   # "right": his right side seen, the face toward the right (a sheet whose profile faces right)
 if FACES == "right": views["side"] = ((1, 0, 0), (0, 0, 1), (0, EYE[1], EYE[2] - SIDE / MM))
 rec = dict(mmToAUnit=MM, eye=EYE, pxPerMm=PX, frameMm=[FW, FH], sideCentreMm=SIDE, sideFaces=FACES, views={})
+ONLY = arg["--only"].split(",") if "--only" in arg else list(views); SKIP = arg.get("--skip", "").split(",")   # --only side: that view alone; --skip his: that column not drawn
 for vn, (look, right, centre) in views.items():
+    if vn not in ONLY: continue
     f, r, u = B(look), B(right), B((0, 1, 0)); M = Matrix((r, u, -f)).transposed().to_4x4(); M.translation = B(centre) - f * 5
     cam.matrix_world = M
     ld = (f * math.cos(math.radians(35)) * math.cos(math.radians(30)) - u * math.sin(math.radians(35)) + r * math.cos(math.radians(35)) * math.sin(math.radians(30))).normalized()   # the way the light travels
     sun.rotation_euler = (-ld).to_track_quat("Z", "Y").to_euler()
     for on in obs:
+        if on in SKIP: continue
         for k, o in obs.items(): o.hide_render = k != on
         sc.render.filepath = OUT + "%s.%s.png" % (on, vn); bpy.ops.render.render(write_still=True); print("DREW", on, vn, flush=True)
     rec["views"][vn] = dict(lookAlong=look, picturesRight=right, centre=centre)

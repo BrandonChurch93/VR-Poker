@@ -1,0 +1,66 @@
+{
+ "piece": "sal_hair.rough",
+ "pointsBefore": 934,
+ "pointsTakenOut": 45,
+ "points": 889,
+ "triangles": 1680,
+ "trianglesBeforeTheRim": 1596,
+ "firstPointWhoseNumberChanges": 855,
+ "pointsWhoseNumberChanges": 34,
+ "highestPointOfTheBody": 843,
+ "bodysPointsKeepTheirNumbers": true,
+ "oldNumberOfEachPointFromTheFirstThatChanges": [
+  856,
+  857,
+  858,
+  859,
+  860,
+  861,
+  864,
+  868,
+  869,
+  871,
+  905,
+  906,
+  908,
+  910,
+  911,
+  913,
+  914,
+  915,
+  916,
+  918,
+  919,
+  920,
+  921,
+  923,
+  924,
+  925,
+  926,
+  927,
+  928,
+  929,
+  930,
+  931,
+  932,
+  933
+ ],
+ "readBack": {
+  "glbTrianglesAreTheNpz": true,
+  "noPointUnused": true,
+  "trianglesHoldTheSamePlaces": true,
+  "glbPointsAreTheNpz": true,
+  "glbPointsAreTheKeptOnesOfBefore": true,
+  "fileLengthsAgree": true
+ },
+ "sha256": {
+  "before": {
+   "glb": "72ed62bbf6862632652cbd12e8e82e260b2fe375638ccee82ca48da56e1ce44b",
+   "npz": "ff936c7ce57ede66602f497054d26617316b545174838ba84db6943273d9884f"
+  },
+  "after": {
+   "glb": "013e66754bd8cee5c56e59555b586929d7e2b714d45dbafcca27c7c5a469c09d",
+   "npz": "848b572839fdd5344d16440e301354cab699ed5cf510c3359f72b985fc88767b"
+  }
+ }
+}

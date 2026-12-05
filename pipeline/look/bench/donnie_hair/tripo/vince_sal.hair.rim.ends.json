@@ -1,0 +1,221 @@
+{
+ "what": "B1096 (2): the ends of the kept rim on Vince and Sal, side stills before (rim whole, re-wound) and after (rim behind z -0.02 left out); MEASURED",
+ "ends": {
+  "vince.film.right.ear": {
+   "point": 671,
+   "place": [
+    -0.2264,
+    0.5191,
+    -0.0163
+   ],
+   "pointInFrontOfTheLine_mm": 1.75,
+   "aboveTheEye_mm": -42.6,
+   "pictureColRow": [
+    283,
+    364
+   ],
+   "rimTrianglesAtThePointKept": 2,
+   "leftOut": 1,
+   "pixelsOfTheCropDifferingOver8of255": 0,
+   "ofTheWholeSideStill": 128
+  },
+  "vince.film.left.ear": {
+   "point": 4885,
+   "place": [
+    0.228,
+    0.5204,
+    -0.028
+   ],
+   "pointInFrontOfTheLine_mm": -3.82,
+   "aboveTheEye_mm": -41.9,
+   "pictureColRow": [
+    235,
+    363
+   ],
+   "rimTrianglesAtThePointKept": 1,
+   "leftOut": 2,
+   "pixelsOfTheCropDifferingOver8of255": 78,
+   "ofTheWholeSideStill": 309
+  },
+  "vince.rough.right.ear": {
+   "point": 147,
+   "place": [
+    -0.2291,
+    0.518,
+    -0.0196
+   ],
+   "pointInFrontOfTheLine_mm": 0.17,
+   "aboveTheEye_mm": -43.1,
+   "pictureColRow": [
+    281,
+    365
+   ],
+   "rimTrianglesAtThePointKept": 2,
+   "leftOut": 1,
+   "pixelsOfTheCropDifferingOver8of255": 6,
+   "ofTheWholeSideStill": 43
+  },
+  "vince.rough.left.ear": {
+   "point": 1184,
+   "place": [
+    0.2327,
+    0.5244,
+    -0.0333
+   ],
+   "pointInFrontOfTheLine_mm": -6.33,
+   "aboveTheEye_mm": -40.0,
+   "pictureColRow": [
+    239,
+    360
+   ],
+   "rimTrianglesAtThePointKept": 1,
+   "leftOut": 2,
+   "pixelsOfTheCropDifferingOver8of255": 44,
+   "ofTheWholeSideStill": 192
+  },
+  "sal.film.right.ear": {
+   "point": 277,
+   "place": [
+    -0.1883,
+    0.5064,
+    -0.0214
+   ],
+   "pointInFrontOfTheLine_mm": -0.76,
+   "aboveTheEye_mm": 7.7,
+   "pictureColRow": [
+    233,
+    288
+   ],
+   "rimTrianglesAtThePointKept": 1,
+   "leftOut": 2,
+   "pixelsOfTheCropDifferingOver8of255": 32,
+   "ofTheWholeSideStill": 71
+  },
+  "sal.film.right.upper": {
+   "point": 1190,
+   "place": [
+    -0.148,
+    0.6132,
+    -0.0192
+   ],
+   "pointInFrontOfTheLine_mm": 0.41,
+   "aboveTheEye_mm": 64.9,
+   "pictureColRow": [
+    235,
+    203
+   ],
+   "rimTrianglesAtThePointKept": 2,
+   "leftOut": 1,
+   "pixelsOfTheCropDifferingOver8of255": 0,
+   "ofTheWholeSideStill": 71
+  },
+  "sal.film.left.upper": {
+   "point": 3672,
+   "place": [
+    0.1475,
+    0.6013,
+    -0.0225
+   ],
+   "pointInFrontOfTheLine_mm": -1.34,
+   "aboveTheEye_mm": 58.5,
+   "pictureColRow": [
+    278,
+    212
+   ],
+   "rimTrianglesAtThePointKept": 1,
+   "leftOut": 2,
+   "pixelsOfTheCropDifferingOver8of255": 28,
+   "ofTheWholeSideStill": 117
+  },
+  "sal.film.left.ear": {
+   "point": 4472,
+   "place": [
+    0.1776,
+    0.4981,
+    -0.021
+   ],
+   "pointInFrontOfTheLine_mm": -0.54,
+   "aboveTheEye_mm": 3.3,
+   "pictureColRow": [
+    277,
+    295
+   ],
+   "rimTrianglesAtThePointKept": 2,
+   "leftOut": 1,
+   "pixelsOfTheCropDifferingOver8of255": 2,
+   "ofTheWholeSideStill": 117
+  },
+  "sal.rough.right.ear": {
+   "point": 10,
+   "place": [
+    -0.1922,
+    0.5083,
+    -0.006
+   ],
+   "pointInFrontOfTheLine_mm": 7.49,
+   "aboveTheEye_mm": 8.7,
+   "pictureColRow": [
+    245,
+    287
+   ],
+   "rimTrianglesAtThePointKept": 2,
+   "leftOut": 1,
+   "pixelsOfTheCropDifferingOver8of255": 25,
+   "ofTheWholeSideStill": 43
+  },
+  "sal.rough.right.upper": {
+   "point": 208,
+   "place": [
+    -0.1484,
+    0.6129,
+    -0.0177
+   ],
+   "pointInFrontOfTheLine_mm": 1.22,
+   "aboveTheEye_mm": 64.7,
+   "pictureColRow": [
+    236,
+    203
+   ],
+   "rimTrianglesAtThePointKept": 2,
+   "leftOut": 1,
+   "pixelsOfTheCropDifferingOver8of255": 0,
+   "ofTheWholeSideStill": 43
+  },
+  "sal.rough.left.upper": {
+   "point": 624,
+   "place": [
+    0.1483,
+    0.6011,
+    -0.0121
+   ],
+   "pointInFrontOfTheLine_mm": 4.22,
+   "aboveTheEye_mm": 58.4,
+   "pictureColRow": [
+    270,
+    212
+   ],
+   "rimTrianglesAtThePointKept": 2,
+   "leftOut": 1,
+   "pixelsOfTheCropDifferingOver8of255": 54,
+   "ofTheWholeSideStill": 185
+  },
+  "sal.rough.left.ear": {
+   "point": 760,
+   "place": [
+    0.1773,
+    0.4995,
+    -0.0185
+   ],
+   "pointInFrontOfTheLine_mm": 0.81,
+   "aboveTheEye_mm": 4.0,
+   "pictureColRow": [
+    275,
+    294
+   ],
+   "rimTrianglesAtThePointKept": 2,
+   "leftOut": 1,
+   "pixelsOfTheCropDifferingOver8of255": 0,
+   "ofTheWholeSideStill": 185
+  }
+ }
+}

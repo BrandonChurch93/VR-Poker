@@ -4,16 +4,18 @@ Written 1:45 PM MT by the hair's builder. Every number below is MEASURED from th
 
 CHANGED 3:10 PM MT (B1081 (1), B1093 (1) and (3)), MEASURED: the body triangles whose winding opposed their points' normals are re-wound, and the rim's triangles whose middle lies behind z -0.02 of the file's frame are left out of the triangle list. No point is moved, added or taken away and no point's number changes; the points of the rim left out stay in the file unused. film: 3 body triangles re-wound, 186 of the rim's 362 triangles left out, 10787 triangles now, 92 points unused; rough: 4 body triangles re-wound, 96 of the rim's 180 triangles left out, 2582 triangles now, 47 points unused. The numbers and points of every triangle changed or left out are in `vince.hair.<tier>.rewind.json`. The tables below that count triangles are of 1:45 PM, before this; the sha256 and bytes of the four changed files are of now.
 
+CHANGED AGAIN 3:18 PM MT (B1096 (1)), MEASURED: the points no triangle uses (the left-out rim's) are taken out of the files. The points kept stay in their order, so every point of the body keeps its number and each kept point of the rim's second ring moves down by the unused points before it. film: 92 points taken out, 5486 points now, numbers unchanged below 5397; rough: 47 points taken out, 1338 points now, numbers unchanged below 1295. The old number of every point whose number changed is in `vince.hair.<tier>.compact.json`. These are the files to take in place of those of 3:12 PM.
+
 Made by: `sh tripo_hair_all.sh /tmp/tripo vince /tmp/tripo/out/hair 10600 2500 -1e9 0.46 477`
 
 ## The files and their sha256
 
 | file | bytes | sha256 |
 |---|---|---|
-| `vince_hair.film.glb` | 838,360 | eddd02bb0b78be3eb225ae001a94c36424dbb1c6a6eefdf7338d6d2819328aa3 |
-| `vince_hair.rough.glb` | 61,004 | 7602635f500d58f41f0b1eca1671468f4b528f7321634ece6c504fb7f5b24a67 |
-| `vince_hair.film.npz` | 401,088 | 2a8c3c1e8a09852c6955699d5b3f5c75bb2fca2c9d157627758bf238a04082ad |
-| `vince_hair.rough.npz` | 100,272 | 27292921a5b3df4a566219efbf2bff808657b90e07781cd2b01505d3ab39ad14 |
+| `vince_hair.film.glb` | 833,944 | ad99aee90f8e41985ed2ff2facc6737fff712368a5e3d9f5286993a1cba58e3a |
+| `vince_hair.rough.glb` | 59,500 | 5f01ff5d59fd965f46dcb1a9aa63191111d378b50bbeaa55ca49299da62265ab |
+| `vince_hair.film.npz` | 396,672 | 52e2367dd1bee19d165f0524f32601f287b260cc105957d1f3021de29109bb9b |
+| `vince_hair.rough.npz` | 98,016 | ff33ef4b36c37060749abe9f362563dfeab55cd49c31ae736a19566fb0037698 |
 | `vince_hair.film.edge.npy` | 2,300 | baacd1cc90f69812a665d3b993f9b941cc222b20465cd08c63bd0912c665cccc |
 | `vince_hair.rough.edge.npy` | 1,208 | 351fddc5fa138fb5850dea58a103bc16c6d507761fc1b116da17fcde6c1dfe88 |
 | `vince_hair.rough.colour.jpg` | 15,730 | 168506e541266080eee52778af1ed147a56dbd60fa7fe6c8021c07490eda359c |

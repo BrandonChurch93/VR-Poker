@@ -4,16 +4,18 @@ Written 1:45 PM MT by the hair's builder. Every number below is MEASURED from th
 
 CHANGED 3:10 PM MT (B1081 (1), B1093 (1) and (3)), MEASURED: the body triangles whose winding opposed their points' normals are re-wound, and the rim's triangles whose middle lies behind z -0.02 of the file's frame are left out of the triangle list. No point is moved, added or taken away and no point's number changes; the points of the rim left out stay in the file unused. film: 11 body triangles re-wound, 682 of the rim's 1016 triangles left out, 20576 triangles now, 340 points unused; rough: 10 body triangles re-wound, 308 of the rim's 398 triangles left out, 2553 triangles now, 153 points unused. The numbers and points of every triangle changed or left out are in `donnie.hair.<tier>.rewind.json`. The tables below that count triangles are of 1:45 PM, before this; the sha256 and bytes of the four changed files are of now.
 
+CHANGED AGAIN 3:18 PM MT (B1096 (1)), MEASURED: the points no triangle uses (the left-out rim's) are taken out of the files. The points kept stay in their order, so every point of the body keeps its number and each kept point of the rim's second ring moves down by the unused points before it. film: 340 points taken out, 10542 points now, numbers unchanged below 10374; rough: 153 points taken out, 1378 points now, numbers unchanged below 1332. The old number of every point whose number changed is in `donnie.hair.<tier>.compact.json`. These are the files to take in place of those of 3:12 PM.
+
 Made by: `sh tripo_hair_all.sh /tmp/tripo donnie /tmp/tripo/out/hair 20300 2500 0.212 0.275 529.262 0.02 2`
 
 ## The files and their sha256
 
 | file | bytes | sha256 |
 |---|---|---|
-| `donnie_hair.film.glb` | 1,189,448 | 5239e81ca58ef9037992cc3f9ffb663a9ed24bc4ca3755fa93f80c02b84fb0f8 |
-| `donnie_hair.rough.glb` | 65,504 | abb21c82dafa77f17ad545d70ef992d58ea2f7dbc1dc7c1883a012d5c0f2dbbe |
-| `donnie_hair.film.npz` | 777,556 | f5ff074216e61c301e6bbb13bb9392367f19deddaf2005fc7cf86814aa805b51 |
-| `donnie_hair.rough.npz` | 108,240 | 32c7e10f84560dfafc40f45c0bbb031a426add1917a112ae4681fb0626b17824 |
+| `donnie_hair.film.glb` | 1,173,128 | f9df7bd5d3eea5bc37f544ac14f4170ba942ff21929aa173d78570d3f932ef32 |
+| `donnie_hair.rough.glb` | 60,608 | 47f769a4ea9672dd62c89f19953383b39de6eccfabb0a3e5eb441b5b1711bef3 |
+| `donnie_hair.film.npz` | 761,236 | 33994a50f864d848827f67db5c5fab9a90563729128d3dfb6e9e084914d8c22b |
+| `donnie_hair.rough.npz` | 100,896 | 2551d4a704d0094c0bdfd8ccec65a156ac981196ec3f4c05b2a9df04be159857 |
 | `donnie_hair.film.edge.npy` | 6,116 | ba56196917e5a8af5c97868625e874f2b4ed94ba69bdeeaeeefb76df5960b159 |
 | `donnie_hair.rough.edge.npy` | 2,516 | 7d2bd17d0e9e71ee7b7ae7d3a4ff84117170c24186c36c8ac2d3d3e7bbd4c450 |
 | `donnie_hair.rough.colour.jpg` | 19,323 | e589897538f63ad81570c5a9a9c6da5f3c64ed48efc0073d78c22c4fcb08e81d |

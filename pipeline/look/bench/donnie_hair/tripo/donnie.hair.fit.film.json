@@ -12,7 +12,7 @@
  "reach_mm": 30.0,
  "pull_mm": 12.0,
  "freeBelow": 0.28,
- "points": 10882,
+ "points": 10542,
  "pointsOfTheHair": 10374,
  "pointsOnTheEdge": 508,
  "edgePointsLaidOnTheScalp": 247,
@@ -85,6 +85,8 @@
  ],
  "spreadingStepsARound": 20,
  "trianglesTurnedOverByTheMove": 7,
+ "turnedTrianglesByRoundOfTheMend": [],
+ "pointsTheMendTouched": 0,
  "edgesLengthAfterOverBefore_5_50_95": [
   0.99,
   1.0,
@@ -97,7 +99,7 @@
  ],
  "glb": {
   "file": "donnie_hair.film.fit.glb",
-  "bytes": 1193540,
+  "bytes": 1173128,
   "pointsOfTheGivenGlbPartFromTheNpz_most": 0.0
  }
 }
