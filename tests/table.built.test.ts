@@ -11,7 +11,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { STAND_IN_MARK, markStandIn } from "../src/core/parts";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { KINDS, START_FILL, TABLE, kindOf, makeThing, setPictureT, system } from "../src/scenes/table";
-import { BUILT_PARTS, FLAGGED_PARTS, WHISKEY_FIT, WHISKEY_FIT_ATTR, buildTable, disposeTable, SHOP_DRAWN_PARTS, whiskeyFitOf, whiskeyOutline } from "../src/scenes/table/draw";
+import { BUILT_PARTS, FLAGGED_PARTS, GLASS_LOOK, WHISKEY_FIT, WHISKEY_FIT_ATTR, buildTable, disposeTable, SHOP_DRAWN_PARTS, whiskeyFitOf, whiskeyOutline } from "../src/scenes/table/draw";
 
 const FRAME = { diagnostic: "none" } as FrameInfo;
 const TABLE_PARTS = ["table.table", "table.felt", "table.rail", "table.the-line", "table.chairs", "table.side-table", "table.side-crate"];
@@ -321,4 +321,17 @@ describe("the whiskey is fitted to its vessel", () => {
       expect(place(leaning)[0]).toBeLessThan(whiskeyFitOf("glass")!.rad);
     });
   }
+});
+
+describe("the glass over the whiskey is clear glass, not a brown film", () => {
+  it("the tumbler's and the bottle's thin wall take no more than 0.2 off any colour behind them, and cover it 0.3 or less", () => {
+    for (const kindName of ["glass", "whiskey_bottle"] as const) {
+      const look = GLASS_LOOK[kindName];
+      const [r, g, b] = look.tint;
+      console.log(`MEASURED ${kindName}: tint ${r}, ${g}, ${b}; widest gap ${(Math.max(r, g, b) - Math.min(r, g, b)).toFixed(2)}; thin wall's cover ${look.body}`);
+      expect(Math.max(r, g, b) - Math.min(r, g, b)).toBeLessThanOrEqual(0.2);
+      expect(Math.min(r, g, b)).toBeGreaterThanOrEqual(0.8);
+      expect(look.body).toBeLessThanOrEqual(0.3);
+    }
+  });
 });

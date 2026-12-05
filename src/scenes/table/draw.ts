@@ -441,7 +441,7 @@ interface GlassLook {
 }
 export const GLASS_LOOK: Readonly<Record<string, GlassLook>> = {
   glass: { body: 0.3, thick: 0.5, least: 0.06, tint: [1, 0.92, 0.84], edge: 0.85, edgePower: 3, edgeLight: 0.02, streak: 0.4, through: 0.75 },
-  whiskey_bottle: { body: 0.4, thick: 0.7, least: 0.22, tint: [0.85, 0.45, 0.26], edge: 0.9, edgePower: 2, edgeLight: 0.015, streak: 0.45 },
+  whiskey_bottle: { body: 0.3, thick: 0.7, least: 0.08, tint: [1, 0.93, 0.86], edge: 0.9, edgePower: 2, edgeLight: 0.015, streak: 0.45, through: 0.33 },
   ashtray: { body: 0.16, thick: 0.32, least: 0.18, tint: [0.85, 0.84, 0.8], edge: 0.8, edgePower: 2.5, edgeLight: 0.02, streak: 0.5 },
 };
 const glsl = (n: number): string => (Number.isInteger(n) ? `${n}.0` : `${n}`);
@@ -480,7 +480,7 @@ const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: st
       #include <opaque_fragment>`,
     );
   };
-  mat.customProgramCacheKey = () => `table/clear-glass-v6/${kindName}`;
+  mat.customProgramCacheKey = () => `table/clear-glass-v7/${kindName}`;
   return mat;
 };
 
