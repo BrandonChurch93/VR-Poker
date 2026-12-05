@@ -608,6 +608,47 @@ describe("the guard's clock (B993, 3): it counts the ticks in which an order is 
     expect(w.things.list.filter(isBought).map((t) => t.where)).toEqual(["table", "table", "floor", "floor", "table", "table", "table", "floor"]);
   }, 60_000);
 
+  it(`B1029, 3 (b), the count's case: the night with one order by the floor, the table saying yes for two things only. Three darts need three things gone; with the two gone the count would still be over. Nothing is named, nothing leaves the felt, and the darts are dropped ${LIMIT} ticks after they are first in line`, () => {
+    const night = nightOfEight((_l, t) => t.id === "bought.1" || t.id === "bought.2", ONE_BY_FLOOR, ONE_BY_FLOOR_STAND);
+    const { shop, w, step } = night;
+    const pressed = night.tick;
+    const darts = shop.buyDirect("darts").order!;
+    let left = 0;
+    for (let i = 0; i < LIMIT + 300 && left === 0; i++) {
+      step();
+      expect(w.shop.takeOff, `tick ${night.tick}`).toBeNull();
+      expect(w.shop.serve, `tick ${night.tick}`).toBeNull();
+      if (!shop.buying.queue.some((o) => o.orderId === darts.orderId)) left = night.tick;
+    }
+    expect(left - pressed, "first in line from its press").toBe(LIMIT);
+    expect(shop.fullOrders.map((f) => `${f.orderId}:${f.itemId}`)).toEqual([`${darts.orderId}:darts`]);
+    expect(shop.takeOffLog).toEqual([]);
+    expect(w.things.list.filter(isBought).map((t) => `${t.data.bought}:${t.where}`)).toEqual(ONE_BY_FLOOR_STAND);
+  }, 60_000);
+
+  it(`B1029, 3, the camera as the ninth order at the night of eight single things (B1041, 3): with one, two, three or four things off the felt it would still come by the floor, where three orders lie; with all five off it comes on the felt. Five things are named for it, the oldest first, each on the tick after the one before is done, the fifth done ${WAIT + 1 + 5 * REST + 4} ticks after the press; the camera is served on the felt and four things stand`, () => {
+    const night = nightOfEight(yes);
+    const { shop, w, step } = night;
+    const pressed = night.tick;
+    const camera = shop.buyDirect("camera").order!;
+    let reach = 0;
+    let ran = 0;
+    while ((w.shop.serve !== null || shop.buying.queue.length > 0) && ran < 4_000) {
+      step();
+      ran += 1;
+      if (reach === 0 && w.shop.serve?.phase === "reaching_under") reach = night.tick;
+    }
+    for (let i = 0; i < 400; i++) step();
+    expect(shop.fullOrders, "the guard dropped nothing").toEqual([]);
+    const at = (n: number): number => WAIT + 1 + n * (REST + 1);
+    expect(shop.takeOffLog.map((l) => `${l.did}@${l.tick - pressed}:${l.thing}:${l.orderId}`)).toEqual(
+      ["bought.1", "bought.2", "bought.5", "bought.6", "bought.7"].flatMap((t, n) => [`named@${at(n)}:${t}:${camera.orderId}`, `done@${at(n) + REST}:${t}:${camera.orderId}`]),
+    );
+    expect(reach - pressed, "the reach begins on the tick the fifth is done, under the guard's limit").toBe(at(4) + REST);
+    expect(reach - pressed).toBeLessThan(LIMIT);
+    expect(w.things.list.filter(isBought).map((t) => `${t.data.bought}:${t.where}`)).toEqual(["bought.3:floor", "bought.4:floor", "bought.8:floor", `${camera.uid}:table`]);
+  }, 60_000);
+
   it(`an order first in line for which no thing can be named still drops ${LIMIT} ticks after its press; the order pressed with it, behind it, drops ${LIMIT} ticks after that and not with it`, () => {
     const night = nightOfEight(() => false);
     const { shop, w, step } = night;
