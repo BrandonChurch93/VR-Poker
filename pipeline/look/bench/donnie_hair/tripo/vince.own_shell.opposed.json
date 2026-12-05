@@ -1,0 +1,912 @@
+{
+ "film": {
+  "shellTriangles": 11130,
+  "ofThemWithASkinPoint": 351,
+  "shellArea_mm2": 184225.8,
+  "opposed": 31,
+  "opposedArea_mm2": 44.26,
+  "opposedWithAllPointsOfTheShell": 28,
+  "thatArea_mm2": 32.52,
+  "largest_mm2": 7.756,
+  "byPlace": {
+   "forelock": {
+    "trianglesOfTheShell": 519,
+    "opposed": 1,
+    "area_mm2": 0.04,
+    "ofThemWithASkinPoint": 0,
+    "left": 0,
+    "right": 1
+   },
+   "temple": {
+    "trianglesOfTheShell": 1203,
+    "opposed": 14,
+    "area_mm2": 24.83,
+    "ofThemWithASkinPoint": 2,
+    "left": 8,
+    "right": 6
+   },
+   "crown": {
+    "trianglesOfTheShell": 1773,
+    "opposed": 2,
+    "area_mm2": 7.81,
+    "ofThemWithASkinPoint": 0,
+    "left": 0,
+    "right": 2
+   },
+   "back": {
+    "trianglesOfTheShell": 2715,
+    "opposed": 9,
+    "area_mm2": 10.13,
+    "ofThemWithASkinPoint": 1,
+    "left": 5,
+    "right": 4
+   },
+   "nape": {
+    "trianglesOfTheShell": 4920,
+    "opposed": 5,
+    "area_mm2": 1.46,
+    "ofThemWithASkinPoint": 0,
+    "left": 3,
+    "right": 2
+   }
+  },
+  "triangles": [
+   {
+    "place": "crown",
+    "middle_m": [
+     -0.1117,
+     0.1006,
+     -0.0702
+    ],
+    "area_mm2": 7.756,
+    "angleToItsNormalsDeg": 92.5,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 23426,
+    "points": [
+     21111,
+     21228,
+     21110
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     0.1063,
+     0.0664,
+     -0.05
+    ],
+    "area_mm2": 5.63,
+    "angleToItsNormalsDeg": 155.3,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 22559,
+    "points": [
+     20655,
+     20750,
+     20749
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     -0.1157,
+     0.0066,
+     -0.1649
+    ],
+    "area_mm2": 4.837,
+    "angleToItsNormalsDeg": 107.0,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 25804,
+    "points": [
+     22442,
+     22441,
+     22321
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     0.1196,
+     0.0078,
+     -0.1044
+    ],
+    "area_mm2": 4.394,
+    "angleToItsNormalsDeg": 167.8,
+    "hasASkinPoint": true,
+    "triangleInTheHeadMeshsIndexList": 16822,
+    "points": [
+     7279,
+     6803,
+     7280
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     0.1179,
+     -0.0044,
+     -0.0973
+    ],
+    "area_mm2": 4.321,
+    "angleToItsNormalsDeg": 133.4,
+    "hasASkinPoint": true,
+    "triangleInTheHeadMeshsIndexList": 17390,
+    "points": [
+     6783,
+     25982,
+     25983
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     0.1078,
+     0.0726,
+     -0.0525
+    ],
+    "area_mm2": 4.225,
+    "angleToItsNormalsDeg": 137.1,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 22740,
+    "points": [
+     20750,
+     20848,
+     20749
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     -0.1192,
+     -0.0063,
+     -0.0991
+    ],
+    "area_mm2": 3.023,
+    "angleToItsNormalsDeg": 105.8,
+    "hasASkinPoint": true,
+    "triangleInTheHeadMeshsIndexList": 18735,
+    "points": [
+     7510,
+     7993,
+     7834
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     0.0959,
+     0.075,
+     -0.0608
+    ],
+    "area_mm2": 2.98,
+    "angleToItsNormalsDeg": 108.6,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 22920,
+    "points": [
+     20949,
+     20948,
+     20843
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     -0.1027,
+     -0.0308,
+     -0.0764
+    ],
+    "area_mm2": 1.989,
+    "angleToItsNormalsDeg": 149.8,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 21722,
+    "points": [
+     20205,
+     20224,
+     20204
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     -0.1048,
+     -0.0267,
+     -0.0754
+    ],
+    "area_mm2": 1.474,
+    "angleToItsNormalsDeg": 160.3,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 21758,
+    "points": [
+     20225,
+     20244,
+     20224
+    ]
+   },
+   {
+    "place": "nape",
+    "middle_m": [
+     0.0924,
+     -0.0492,
+     -0.1482
+    ],
+    "area_mm2": 0.93,
+    "angleToItsNormalsDeg": 104.7,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 28544,
+    "points": [
+     23702,
+     23832,
+     23701
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     -0.1064,
+     -0.043,
+     -0.0912
+    ],
+    "area_mm2": 0.375,
+    "angleToItsNormalsDeg": 114.0,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 21682,
+    "points": [
+     20183,
+     20198,
+     20182
+    ]
+   },
+   {
+    "place": "nape",
+    "middle_m": [
+     -0.0922,
+     -0.0495,
+     -0.1507
+    ],
+    "area_mm2": 0.331,
+    "angleToItsNormalsDeg": 95.9,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 28286,
+    "points": [
+     23573,
+     23703,
+     23572
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     -0.105,
+     -0.0113,
+     -0.0756
+    ],
+    "area_mm2": 0.317,
+    "angleToItsNormalsDeg": 118.2,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 21875,
+    "points": [
+     20292,
+     20315,
+     20314
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     0.1082,
+     -0.0025,
+     -0.1528
+    ],
+    "area_mm2": 0.277,
+    "angleToItsNormalsDeg": 101.4,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 25794,
+    "points": [
+     22316,
+     22432,
+     22315
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     -0.097,
+     0.0479,
+     -0.0507
+    ],
+    "area_mm2": 0.158,
+    "angleToItsNormalsDeg": 168.5,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 22320,
+    "points": [
+     20530,
+     20613,
+     20529
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     -0.1169,
+     0.0139,
+     -0.1179
+    ],
+    "area_mm2": 0.148,
+    "angleToItsNormalsDeg": 107.7,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 24056,
+    "points": [
+     21436,
+     21546,
+     21435
+    ]
+   },
+   {
+    "place": "nape",
+    "middle_m": [
+     0.0903,
+     -0.0555,
+     -0.1434
+    ],
+    "area_mm2": 0.13,
+    "angleToItsNormalsDeg": 126.8,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 29592,
+    "points": [
+     24230,
+     24362,
+     24229
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     0.112,
+     -0.02,
+     -0.1011
+    ],
+    "area_mm2": 0.123,
+    "angleToItsNormalsDeg": 143.9,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 22429,
+    "points": [
+     20587,
+     20679,
+     20678
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     -0.1158,
+     -0.0035,
+     -0.1071
+    ],
+    "area_mm2": 0.122,
+    "angleToItsNormalsDeg": 124.0,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 23171,
+    "points": [
+     20979,
+     21087,
+     21086
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     -0.1164,
+     0.0002,
+     -0.1079
+    ],
+    "area_mm2": 0.115,
+    "angleToItsNormalsDeg": 118.5,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 23379,
+    "points": [
+     21088,
+     21206,
+     21205
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     0.1058,
+     -0.0051,
+     -0.071
+    ],
+    "area_mm2": 0.113,
+    "angleToItsNormalsDeg": 117.7,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 21920,
+    "points": [
+     20347,
+     20346,
+     20316
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     0.0938,
+     0.0891,
+     -0.0647
+    ],
+    "area_mm2": 0.112,
+    "angleToItsNormalsDeg": 174.3,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 23323,
+    "points": [
+     21057,
+     21177,
+     21056
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     0.1165,
+     -0.0015,
+     -0.1045
+    ],
+    "area_mm2": 0.088,
+    "angleToItsNormalsDeg": 155.6,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 23378,
+    "points": [
+     21204,
+     21203,
+     21083
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     0.1036,
+     -0.0417,
+     -0.0874
+    ],
+    "area_mm2": 0.065,
+    "angleToItsNormalsDeg": 96.1,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 21704,
+    "points": [
+     20195,
+     20212,
+     20194
+    ]
+   },
+   {
+    "place": "crown",
+    "middle_m": [
+     -0.0784,
+     0.1191,
+     -0.0418
+    ],
+    "area_mm2": 0.051,
+    "angleToItsNormalsDeg": 137.0,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 23029,
+    "points": [
+     20903,
+     21010,
+     20902
+    ]
+   },
+   {
+    "place": "nape",
+    "middle_m": [
+     -0.1085,
+     -0.0318,
+     -0.102
+    ],
+    "area_mm2": 0.045,
+    "angleToItsNormalsDeg": 101.8,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 21898,
+    "points": [
+     20305,
+     20329,
+     20304
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     0.0969,
+     0.0416,
+     -0.0467
+    ],
+    "area_mm2": 0.043,
+    "angleToItsNormalsDeg": 155.5,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 22219,
+    "points": [
+     20478,
+     20563,
+     20477
+    ]
+   },
+   {
+    "place": "forelock",
+    "middle_m": [
+     -0.0074,
+     0.1024,
+     0.0246
+    ],
+    "area_mm2": 0.038,
+    "angleToItsNormalsDeg": 96.6,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 21970,
+    "points": [
+     20345,
+     20389,
+     20344
+    ]
+   },
+   {
+    "place": "nape",
+    "middle_m": [
+     0.09,
+     -0.0548,
+     -0.1432
+    ],
+    "area_mm2": 0.028,
+    "angleToItsNormalsDeg": 98.6,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 29327,
+    "points": [
+     24097,
+     24230,
+     24229
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     0.1107,
+     0.0034,
+     -0.1511
+    ],
+    "area_mm2": 0.022,
+    "angleToItsNormalsDeg": 145.4,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 25566,
+    "points": [
+     22201,
+     22314,
+     22200
+    ]
+   }
+  ]
+ },
+ "rough": {
+  "shellTriangles": 2571,
+  "ofThemWithASkinPoint": 257,
+  "shellArea_mm2": 191761.8,
+  "opposed": 16,
+  "opposedArea_mm2": 460.6,
+  "opposedWithAllPointsOfTheShell": 13,
+  "thatArea_mm2": 451.08,
+  "largest_mm2": 85.299,
+  "byPlace": {
+   "forelock": {
+    "trianglesOfTheShell": 202,
+    "opposed": 2,
+    "area_mm2": 80.29,
+    "ofThemWithASkinPoint": 0,
+    "left": 2,
+    "right": 0
+   },
+   "temple": {
+    "trianglesOfTheShell": 272,
+    "opposed": 3,
+    "area_mm2": 20.78,
+    "ofThemWithASkinPoint": 2,
+    "left": 0,
+    "right": 3
+   },
+   "crown": {
+    "trianglesOfTheShell": 532,
+    "opposed": 3,
+    "area_mm2": 88.74,
+    "ofThemWithASkinPoint": 0,
+    "left": 2,
+    "right": 1
+   },
+   "back": {
+    "trianglesOfTheShell": 711,
+    "opposed": 6,
+    "area_mm2": 225.63,
+    "ofThemWithASkinPoint": 1,
+    "left": 2,
+    "right": 4
+   },
+   "nape": {
+    "trianglesOfTheShell": 854,
+    "opposed": 2,
+    "area_mm2": 45.17,
+    "ofThemWithASkinPoint": 0,
+    "left": 2,
+    "right": 0
+   }
+  },
+  "triangles": [
+   {
+    "place": "back",
+    "middle_m": [
+     -0.1191,
+     0.0731,
+     -0.1466
+    ],
+    "area_mm2": 85.299,
+    "angleToItsNormalsDeg": 97.9,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 6096,
+    "points": [
+     4957,
+     4890,
+     4851
+    ]
+   },
+   {
+    "place": "forelock",
+    "middle_m": [
+     0.0346,
+     0.1567,
+     -0.0031
+    ],
+    "area_mm2": 62.574,
+    "angleToItsNormalsDeg": 99.7,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 6857,
+    "points": [
+     4663,
+     4701,
+     4638
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     0.1026,
+     0.0353,
+     -0.1926
+    ],
+    "area_mm2": 56.895,
+    "angleToItsNormalsDeg": 96.7,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 7473,
+    "points": [
+     5133,
+     5184,
+     5052
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     0.1089,
+     0.0314,
+     -0.1805
+    ],
+    "area_mm2": 51.758,
+    "angleToItsNormalsDeg": 125.6,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 7475,
+    "points": [
+     5090,
+     5156,
+     4983
+    ]
+   },
+   {
+    "place": "crown",
+    "middle_m": [
+     0.1138,
+     0.1055,
+     -0.1293
+    ],
+    "area_mm2": 45.396,
+    "angleToItsNormalsDeg": 101.6,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 7124,
+    "points": [
+     4848,
+     4922,
+     4884
+    ]
+   },
+   {
+    "place": "nape",
+    "middle_m": [
+     0.0104,
+     -0.0896,
+     -0.1903
+    ],
+    "area_mm2": 36.017,
+    "angleToItsNormalsDeg": 92.3,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 6482,
+    "points": [
+     5519,
+     5557,
+     5388
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     -0.1017,
+     0.0196,
+     -0.1934
+    ],
+    "area_mm2": 27.476,
+    "angleToItsNormalsDeg": 100.0,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 7484,
+    "points": [
+     5063,
+     5164,
+     5062
+    ]
+   },
+   {
+    "place": "crown",
+    "middle_m": [
+     0.1101,
+     0.094,
+     -0.1637
+    ],
+    "area_mm2": 26.976,
+    "angleToItsNormalsDeg": 94.5,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 7316,
+    "points": [
+     4979,
+     5032,
+     4922
+    ]
+   },
+   {
+    "place": "forelock",
+    "middle_m": [
+     0.0338,
+     0.1412,
+     0.0116
+    ],
+    "area_mm2": 17.712,
+    "angleToItsNormalsDeg": 97.9,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 6779,
+    "points": [
+     4609,
+     4639,
+     4638
+    ]
+   },
+   {
+    "place": "crown",
+    "middle_m": [
+     -0.0708,
+     0.1513,
+     -0.0298
+    ],
+    "area_mm2": 16.363,
+    "angleToItsNormalsDeg": 174.0,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 6894,
+    "points": [
+     4719,
+     4735,
+     4780
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     -0.1218,
+     0.0304,
+     -0.0951
+    ],
+    "area_mm2": 13.919,
+    "angleToItsNormalsDeg": 137.9,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 5992,
+    "points": [
+     4793,
+     4714,
+     4619
+    ]
+   },
+   {
+    "place": "nape",
+    "middle_m": [
+     0.0931,
+     -0.0582,
+     -0.1579
+    ],
+    "area_mm2": 9.155,
+    "angleToItsNormalsDeg": 109.7,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 7918,
+    "points": [
+     7310,
+     7312,
+     7311
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     -0.1164,
+     -0.014,
+     -0.0967
+    ],
+    "area_mm2": 4.491,
+    "angleToItsNormalsDeg": 127.3,
+    "hasASkinPoint": true,
+    "triangleInTheHeadMeshsIndexList": 1877,
+    "points": [
+     2465,
+     2220,
+     2209
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     -0.1168,
+     -0.012,
+     -0.1024
+    ],
+    "area_mm2": 2.662,
+    "angleToItsNormalsDeg": 138.4,
+    "hasASkinPoint": true,
+    "triangleInTheHeadMeshsIndexList": 5204,
+    "points": [
+     7109,
+     7104,
+     7103
+    ]
+   },
+   {
+    "place": "temple",
+    "middle_m": [
+     -0.117,
+     -0.0127,
+     -0.0996
+    ],
+    "area_mm2": 2.369,
+    "angleToItsNormalsDeg": 146.8,
+    "hasASkinPoint": true,
+    "triangleInTheHeadMeshsIndexList": 5197,
+    "points": [
+     7102,
+     7103,
+     7104
+    ]
+   },
+   {
+    "place": "back",
+    "middle_m": [
+     -0.115,
+     0.0068,
+     -0.1668
+    ],
+    "area_mm2": 1.537,
+    "angleToItsNormalsDeg": 117.4,
+    "hasASkinPoint": false,
+    "triangleInTheHeadMeshsIndexList": 7465,
+    "points": [
+     7161,
+     5139,
+     7163
+    ]
+   }
+  ]
+ },
+ "rule": "a triangle is opposed when the normal of its winding (b-a) x (c-a) has a negative dot product with the sum of its three points' normals, as the file carries them (tripo_hair_rewind.opposed)",
+ "places": "by the triangle's middle in the head file's own frame (m; x his left, y up from the eye line, z forward), the first that holds: forelock z > -0.03 and |x| < 0.06; temple |x| >= 0.06 and z > -0.10 and y < 0.09; crown y >= 0.09; nape y < -0.03; back all else (the back of the head between the crown and the nape)",
+ "shell": "every triangle of the head mesh with a point of _PART 6"
+}

@@ -1,0 +1,146 @@
+{
+ "film.seat0.as_is": {
+  "skinBeforeHair_px": 492,
+  "farthestFromBareSkinOrRoom_px": 10.6,
+  "over2px": 29,
+  "over4px": 17,
+  "inPatchesWhollyRingedByHair_px": 4,
+  "hairNearest_px": 51756
+ },
+ "film.seat0.compact": {
+  "skinBeforeHair_px": 492,
+  "farthestFromBareSkinOrRoom_px": 10.6,
+  "over2px": 29,
+  "over4px": 17,
+  "inPatchesWhollyRingedByHair_px": 4,
+  "hairNearest_px": 51743
+ },
+ "film.seat0.fit": {
+  "skinBeforeHair_px": 476,
+  "farthestFromBareSkinOrRoom_px": 2.0,
+  "over2px": 0,
+  "over4px": 0,
+  "inPatchesWhollyRingedByHair_px": 0,
+  "hairNearest_px": 52225
+ },
+ "film.seatL.as_is": {
+  "skinBeforeHair_px": 215,
+  "farthestFromBareSkinOrRoom_px": 6.7,
+  "over2px": 36,
+  "over4px": 2,
+  "inPatchesWhollyRingedByHair_px": 1,
+  "hairNearest_px": 70020
+ },
+ "film.seatL.compact": {
+  "skinBeforeHair_px": 194,
+  "farthestFromBareSkinOrRoom_px": 6.7,
+  "over2px": 36,
+  "over4px": 2,
+  "inPatchesWhollyRingedByHair_px": 1,
+  "hairNearest_px": 70003
+ },
+ "film.seatL.fit": {
+  "skinBeforeHair_px": 84,
+  "farthestFromBareSkinOrRoom_px": 2.2,
+  "over2px": 1,
+  "over4px": 0,
+  "inPatchesWhollyRingedByHair_px": 0,
+  "hairNearest_px": 69931
+ },
+ "film.seatR.as_is": {
+  "skinBeforeHair_px": 154,
+  "farthestFromBareSkinOrRoom_px": 2.8,
+  "over2px": 10,
+  "over4px": 0,
+  "inPatchesWhollyRingedByHair_px": 0,
+  "hairNearest_px": 69483
+ },
+ "film.seatR.compact": {
+  "skinBeforeHair_px": 138,
+  "farthestFromBareSkinOrRoom_px": 2.8,
+  "over2px": 10,
+  "over4px": 0,
+  "inPatchesWhollyRingedByHair_px": 0,
+  "hairNearest_px": 69467
+ },
+ "film.seatR.fit": {
+  "skinBeforeHair_px": 50,
+  "farthestFromBareSkinOrRoom_px": 2.8,
+  "over2px": 1,
+  "over4px": 0,
+  "inPatchesWhollyRingedByHair_px": 3,
+  "hairNearest_px": 69775
+ },
+ "rough.seat0.as_is": {
+  "skinBeforeHair_px": 674,
+  "farthestFromBareSkinOrRoom_px": 7.1,
+  "over2px": 213,
+  "over4px": 56,
+  "inPatchesWhollyRingedByHair_px": 0,
+  "hairNearest_px": 50882
+ },
+ "rough.seat0.compact": {
+  "skinBeforeHair_px": 674,
+  "farthestFromBareSkinOrRoom_px": 7.1,
+  "over2px": 213,
+  "over4px": 56,
+  "inPatchesWhollyRingedByHair_px": 0,
+  "hairNearest_px": 50867
+ },
+ "rough.seat0.fit": {
+  "skinBeforeHair_px": 834,
+  "farthestFromBareSkinOrRoom_px": 8.1,
+  "over2px": 106,
+  "over4px": 14,
+  "inPatchesWhollyRingedByHair_px": 0,
+  "hairNearest_px": 50634
+ },
+ "rough.seatL.as_is": {
+  "skinBeforeHair_px": 547,
+  "farthestFromBareSkinOrRoom_px": 6.7,
+  "over2px": 208,
+  "over4px": 51,
+  "inPatchesWhollyRingedByHair_px": 0,
+  "hairNearest_px": 68797
+ },
+ "rough.seatL.compact": {
+  "skinBeforeHair_px": 543,
+  "farthestFromBareSkinOrRoom_px": 6.7,
+  "over2px": 208,
+  "over4px": 51,
+  "inPatchesWhollyRingedByHair_px": 0,
+  "hairNearest_px": 68785
+ },
+ "rough.seatL.fit": {
+  "skinBeforeHair_px": 425,
+  "farthestFromBareSkinOrRoom_px": 5.0,
+  "over2px": 63,
+  "over4px": 6,
+  "inPatchesWhollyRingedByHair_px": 1,
+  "hairNearest_px": 68367
+ },
+ "rough.seatR.as_is": {
+  "skinBeforeHair_px": 414,
+  "farthestFromBareSkinOrRoom_px": 8.1,
+  "over2px": 154,
+  "over4px": 54,
+  "inPatchesWhollyRingedByHair_px": 0,
+  "hairNearest_px": 68496
+ },
+ "rough.seatR.compact": {
+  "skinBeforeHair_px": 404,
+  "farthestFromBareSkinOrRoom_px": 8.1,
+  "over2px": 151,
+  "over4px": 54,
+  "inPatchesWhollyRingedByHair_px": 0,
+  "hairNearest_px": 68454
+ },
+ "rough.seatR.fit": {
+  "skinBeforeHair_px": 307,
+  "farthestFromBareSkinOrRoom_px": 5.0,
+  "over2px": 25,
+  "over4px": 3,
+  "inPatchesWhollyRingedByHair_px": 1,
+  "hairNearest_px": 68438
+ }
+}

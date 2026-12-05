@@ -647,3 +647,59 @@ Pixels where the nearest hair is the body seen from inside, of 306,000 a view (t
 Sheet `sal.hair.on_head.jpg`; from behind and below and the side at full size, `sal.hair.on_head.under_side.jpg`; numbers `sal.hair.on_head.{numbers,pixels,frames}.json`. By eye, not measured: on rough the piece lies as a smooth band round the back and sides, its lower edge standing proud of the skin with a shadow line under it, the ears clear of it. On film the piece is crumpled over the top of his left ear (a ragged dark patch where it folds) and at the two ends of the back's lower edge, where the inside shows; that is where the 373 turned triangles would be, which I have not placed one by one. Under the piece's lower edge at the back a paler band of his skin shows on both tiers; the dark slit and the grey shapes on the nape below it are his head's own and not my piece.
 
 `tripo_hair_on_head.py` now draws a head with neither `--his` nor `--hisHairNode` (nothing made unseen). `tripo_hair_fit.py` is as at 87406403: the two options stay, off unless asked (B1126 (3)).
+
+
+## B1131 and B1141 (4:01 PM MT): Vince's own shell read; the pair on Donnie; the fit is not taken
+
+Rulings: Vince keeps his builder's own shell and my compact piece does not go on his head; `--openScalp` and `--underReach` stay in `tripo_hair_fit.py`, off unless asked. Sal's piece is not laid on his head (B1141); his file is one-sided from b6079cdb (STATED by the lead), so my line on Sal's sides holds for 639f809d only. No more work of mine on Vince's or Sal's hair.
+
+### Vince's builder's own shell at 8a3f09d3 (MEASURED; sent to `/root/vince_head_builder` at 3:51 PM with `vince.own_shell.opposed.json`)
+
+The shell is taken as the triangles of his head mesh with a point of `_PART` 6: 11,130 on film, 2,571 on rough. A triangle is counted when its winding opposes the mean of its three points' normals in his file (`on_head/b1131_vince_shell.py`).
+
+| | film | rough |
+|---|---|---|
+| triangles whose winding opposes their normals | 31 | 16 |
+| their area, mm2 (largest one) | 44.26 (7.76) | 460.60 (85.30) |
+| forelock | 1 (0.04 mm2) | 2 (80.29) |
+| temple | 14 (24.83) | 3 (20.78) |
+| crown | 2 (7.81) | 3 (88.74) |
+| back (a fifth place of mine) | 9 (10.13) | 6 (225.63) |
+| nape | 5 (1.46) | 2 (45.17) |
+| over 120 / over 150 degrees from their normals | 15 / 7 | 6 / 1 |
+
+Places by the triangle's middle in his file's frame, the first that holds: forelock z > -0.03 and |x| < 0.06; temple |x| >= 0.06 and z > -0.10 and y < 0.09; crown y >= 0.09; nape y < -0.03; back all else. His material `clay_head` is one-sided (no `doubleSided` in his file), so the page does not draw such a triangle from outside. Limits: the test is against his file's own normals, not against the true outside; I drew none of them one-sided; whether each shows as a hole to the eye is UNKNOWN.
+
+### The pair on Donnie's head file at 3a9782c5 (`tripo_hair_pair.py`, `pair/`)
+
+Six pictures `pair/donnie.<film|rough>.<seat0|seatL|seatR>.pair.jpg`, nothing written on them: left the builder's file as it is, right the same file with his shell's points moved to my fit's places, his own materials and pictures on both halves. From my seat set-up at 3x (1,530 x 1,800 px a half before the crop), head at rest, 40 degrees to his left, 40 degrees to his right. My camera, lamp and room, not the game's. In the right half the triangles of his shell that my compact piece no longer has (the cut rim and unused points: 681 on film, 307 on rough) are not drawn; a third drawing, not in the pictures (`<view>.compact`, those triangles not drawn and no point moved), separates that from the move.
+
+MEASURED: film shell 21,258 triangles, 10,882 points, 10,542 matched to my piece, moved 0.12 / 0.49 / 2.29 / 7.29 mm (5th, middle, 95th, most); rough 2,861 triangles, 1,531 points, 1,378 matched, moved 0.18 / 0.62 / 2.50 / 7.52 mm. Points off the fit's place after the move: 0.00002 mm at most.
+
+Where the points under the scalp lie (MEASURED, `pair/donnie.under_the_scalp.places.json`, `on_head/b1131_where95.py`; his file's frame, x his left, y up from the eye line, z forward):
+
+| place | film points (deepest mm) | rough points (deepest mm) |
+|---|---|---|
+| behind the ear and the back of the head, his left | 22 (5.05) | 3 (3.52) |
+| behind the ear and the back of the head, his right | 23 (4.50) | 8 (2.07) |
+| hairline at the temple above the ear, his left | 16 (1.74) | 5 (3.21) |
+| hairline at the temple above the ear, his right | 30 (1.43) | 6 (2.86) |
+| nape and the hanging locks, his left / his right | 2 / 2 (2.47) | 2 / 1 (5.61) |
+| all (on the edge of the piece) | 95 (79) | 25 (23) |
+
+Rays, 510 x 600 a view (`pair/donnie.pair.inside.json`, `on_head/b1131_inside.py`), each cell as is / rim not drawn, no point moved / fit:
+
+| view | skin nearest with hair 0.05 to 10 mm behind it, px | farthest such px from bare skin or the room, px | of them over 2 px from it | in patches wholly ringed by hair, px | hair nearest, px |
+|---|---|---|---|---|---|
+| film, at rest | 492 / 492 / 476 | 10.6 / 10.6 / 2.0 | 29 / 29 / 0 | 4 / 4 / 0 | 51756 / 51743 / 52225 |
+| film, 40 degrees to his left | 215 / 194 / 84 | 6.7 / 6.7 / 2.2 | 36 / 36 / 1 | 1 / 1 / 0 | 70020 / 70003 / 69931 |
+| film, 40 degrees to his right | 154 / 138 / 50 | 2.8 / 2.8 / 2.8 | 10 / 10 / 1 | 0 / 0 / 3 | 69483 / 69467 / 69775 |
+| rough, at rest | 674 / 674 / 834 | 7.1 / 7.1 / 8.1 | 213 / 213 / 106 | 0 / 0 / 0 | 50882 / 50867 / 50634 |
+| rough, 40 degrees to his left | 547 / 543 / 425 | 6.7 / 6.7 / 5.0 | 208 / 208 / 63 | 0 / 0 / 1 | 68797 / 68785 / 68367 |
+| rough, 40 degrees to his right | 414 / 404 / 307 | 8.1 / 8.1 / 5.0 | 154 / 151 / 25 | 0 / 0 / 1 | 68496 / 68454 / 68438 |
+
+Limits of this count: it takes in the ears where they stand before the hair, and on the fit the strip where the hair's edge is laid at 0 mm on the skin; "far from bare skin" also counts a strip that lies between the hair's body and a lock of the forelock. It does not by itself say that skin is seen through the hair.
+
+By eye, not measured (the six pictures and crops of them at full size): in no view, on either tier, do I see a patch of skin inside the hair in the left half. Where the count finds skin before the hair, it lies as a strip 1 to 4 picture points wide (of 510) along the hairline at the temple and at the corner where the forelock leaves the hair's body: in the left half the hairline stands that much further back than in the right. On rough, head 40 degrees to his left, the left half's edge at his right temple stands off the skin with a dark line along it and a dark gap at the top of the ear; in the right half the edge lies on the skin with a thin pale line. The places behind the ears I do not see in any of the three views: the ear and the hanging hair stand before them.
+
+My answer by the lead's test (skin through the hair on the left and not on the right): NO. The fit is not taken; the pieces of 2aa19b98 stand as they are in his files; the fit's 7 turned film triangles were not brought to 0 and no commit is named to Donnie's builder. UNKNOWN: the look in the game's own light and camera.

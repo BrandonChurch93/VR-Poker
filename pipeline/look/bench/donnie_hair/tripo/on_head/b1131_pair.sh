@@ -1,0 +1,5 @@
+cd /home/user/workspace/VR-Poker
+.tools/blender/blender -b --python pipeline/look/bench/donnie_hair/tripo/tripo_hair_pair.py -- --head /tmp/tripo/hair/b1111/d_donnie-head.rough.glb --frame /tmp/tripo/hair/b1111/frames.json --key donnie.rough --his /tmp/tripo/hair/b1111/donnie.his.rough.npz --piece /tmp/tripo/out/hair/donnie_hair.rough.npz --fit /tmp/tripo/hair/b1111/f2/donnie_hair.rough.fit.npz --eye -0.0012,0.51888,0.2268 --camDrop 0.01 --out /tmp/tripo/hair/b1131/p_rough > /tmp/tripo/hair/b1131/p_rough.log 2>&1
+date > /tmp/tripo/hair/b1131/rough.done
+.tools/blender/blender -b --python pipeline/look/bench/donnie_hair/tripo/tripo_hair_pair.py -- --head /tmp/tripo/hair/b1111/d_donnie-head.film.glb --frame /tmp/tripo/hair/b1111/frames.json --key donnie.film --his /tmp/tripo/hair/b1111/donnie.his.film.npz --hisHairNode hair --piece /tmp/tripo/out/hair/donnie_hair.film.npz --fit /tmp/tripo/hair/b1111/f2/donnie_hair.film.fit.npz --eye -0.0012,0.51888,0.2268 --camDrop 0.01 --out /tmp/tripo/hair/b1131/p_film > /tmp/tripo/hair/b1131/p_film.log 2>&1
+date > /tmp/tripo/hair/b1131/film.done

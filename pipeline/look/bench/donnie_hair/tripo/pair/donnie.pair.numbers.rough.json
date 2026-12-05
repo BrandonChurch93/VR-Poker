@@ -1,0 +1,96 @@
+{
+ "rough": {
+  "shell": {
+   "triangles": 2861,
+   "points": 1531,
+   "pointsMatchedToThePiece": 1378,
+   "pointsOfThePiece": 1378,
+   "pointsOfThePieceMatched": 1376,
+   "trianglesNotDrawnInTheSecondHalf": 307,
+   "moved_mm_5_50_95_most": [
+    0.18,
+    0.62,
+    2.5,
+    7.52
+   ],
+   "pointsOffTheFitsPlaceAfterTheMove_mm_most": 1e-05
+  },
+  "views": {
+   "seat0": {
+    "asIs": {
+     "hairNearest": 50882,
+     "skinStandingThroughTheHair": 674
+    },
+    "fit": {
+     "hairNearest": 50634,
+     "skinStandingThroughTheHair": 834
+    },
+    "hairNearestInOneHalfOnly_px": 2682,
+    "skinThroughInAsIsOnly_px": 307,
+    "skinThroughInFitOnly_px": 467,
+    "picturePixelsThatDifferByOver24of255_at3x": 32258,
+    "byOver60": 11479,
+    "cropBoxAt3x": [
+     153,
+     0,
+     1380,
+     1536
+    ],
+    "pairSize": [
+     2472,
+     1536
+    ]
+   },
+   "seatL": {
+    "asIs": {
+     "hairNearest": 68797,
+     "skinStandingThroughTheHair": 547
+    },
+    "fit": {
+     "hairNearest": 68367,
+     "skinStandingThroughTheHair": 425
+    },
+    "hairNearestInOneHalfOnly_px": 2130,
+    "skinThroughInAsIsOnly_px": 466,
+    "skinThroughInFitOnly_px": 344,
+    "picturePixelsThatDifferByOver24of255_at3x": 33432,
+    "byOver60": 10383,
+    "cropBoxAt3x": [
+     0,
+     0,
+     1257,
+     1575
+    ],
+    "pairSize": [
+     2532,
+     1575
+    ]
+   },
+   "seatR": {
+    "asIs": {
+     "hairNearest": 68496,
+     "skinStandingThroughTheHair": 414
+    },
+    "fit": {
+     "hairNearest": 68438,
+     "skinStandingThroughTheHair": 307
+    },
+    "hairNearestInOneHalfOnly_px": 2039,
+    "skinThroughInAsIsOnly_px": 343,
+    "skinThroughInFitOnly_px": 236,
+    "picturePixelsThatDifferByOver24of255_at3x": 27267,
+    "byOver60": 6743,
+    "cropBoxAt3x": [
+     255,
+     0,
+     1530,
+     1581
+    ],
+    "pairSize": [
+     2568,
+     1581
+    ]
+   }
+  }
+ }
+}
