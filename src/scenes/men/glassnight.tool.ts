@@ -263,6 +263,32 @@ interface ReachWorst { mm: number; oneMm: number; pileTopOverFeltMm: number; fin
 interface RestPlace { ticks: number; overStack: number; box: number[] | null; hold: [number, number, number] }
 const PLACE_MM = 20;
 const restPlaces = new Map<string, RestPlace[]>();
+/** The same for the ticks at rest in which the hold moves (the lead's B954 (2)): where a pad passes. */
+const movePlaces = new Map<string, RestPlace[]>();
+/** A run of ticks at rest with the hold moving: from one move of STILL_MM or more to the last with no more than RUN_GAP ticks between two moves (rough bodies are posed anew every fourth tick). `ticks` is its whole length, `moves` the ticks that moved. */
+const RUN_GAP = 8;
+interface MoveRun { seed: number; first: number; last: number; ticks: number; moves: number; pathMm: number; sinceAction: number; names: Set<string>; actions: Set<string> }
+const moveRunOpen = new Map<string, MoveRun>();
+const moveRuns = new Map<string, { count: number; ticks: number; longest: MoveRun[]; doing: Map<string, number> }>();
+const closeRun = (holdKey: string, key: string): void => {
+  const run = moveRunOpen.get(holdKey);
+  if (!run) return;
+  moveRunOpen.delete(holdKey);
+  run.ticks = run.last - run.first + 1;
+  let all = moveRuns.get(key);
+  if (!all) moveRuns.set(key, (all = { count: 0, ticks: 0, longest: [], doing: new Map() }));
+  all.count += 1;
+  all.ticks += run.ticks;
+  all.longest.push(run);
+  all.longest.sort((a, b) => b.ticks - a.ticks);
+  all.longest.length = Math.min(3, all.longest.length);
+};
+/** A pad against the table's own solid (the lead's B954 (3)): the table is a drum about the world's middle line, TABLE.radius out, its top the felt to TABLE.feltRadius and the rail's top (TABLE.railRise higher) beyond. */
+interface WoodPad { mm: number; x: number; z: number; overFeltMm: number; fromCentreMm: number; finger: string; seed: number; tick: number; name: string; step: number }
+interface WoodRow { ticks: number; inWood: number; worst: WoodPad | null; lowest: WoodPad | null; lowOutside: number }
+const woodRows = new Map<string, WoodRow>();
+/** A pad counts as in the table's solid when it is more than this under the table's top there, inside the outer edge (mm). */
+const WOOD_INSIDE_MM = 2;
 interface ReachRow { ticks: number; inside: number; over: number; overStack: number; worst: ReachWorst | null; box: number[] | null; still: number; stillBox: number[] | null }
 const reachRowsOut = new Map<string, ReachRow>();
 const reachPerfOut = new Map<string, ReachRow>();
@@ -381,10 +407,35 @@ try {
         const holdWas = holdPrev.get(holdKey);
         const still = holdWas !== undefined && world.tick - holdWas[3] <= 8 && Math.hypot(rh.x - holdWas[0], rh.y - holdWas[1], rh.z - holdWas[2]) * 1000 < STILL_MM;
         holdPrev.set(holdKey, [rh.x, rh.y, rh.z, world.tick]);
+        const now = scene.man[m].drawAt(world as never, world.tick).now;
+        const atRest = now.name.includes(REST_NAME);
+        const movedMm = holdWas !== undefined && world.tick - holdWas[3] <= 8 ? Math.hypot(rh.x - holdWas[0], rh.y - holdWas[1], rh.z - holdWas[2]) * 1000 : null;
+        const moving = atRest && movedMm !== null && movedMm >= STILL_MM;
+        // The runs of ticks at rest with the hold moving: read at every tick, money near or not.
+        if (moving) {
+          let run = moveRunOpen.get(holdKey);
+          if (run && world.tick - run.last > RUN_GAP) {
+            closeRun(holdKey, `${m} ${side}`);
+            run = undefined;
+          }
+          if (!run) moveRunOpen.set(holdKey, (run = { seed, first: world.tick, last: world.tick, ticks: 0, moves: 0, pathMm: 0, sinceAction: world.tick - world.men[m].actionSince, names: new Set(), actions: new Set() }));
+          run.last = world.tick;
+          run.moves += 1;
+          run.pathMm += movedMm!;
+          run.names.add(now.name);
+          run.actions.add(world.men[m].action);
+          let all = moveRuns.get(`${m} ${side}`);
+          if (!all) moveRuns.set(`${m} ${side}`, (all = { count: 0, ticks: 0, longest: [], doing: new Map() }));
+          const doing = `the action "${world.men[m].action}", ${now.name}`;
+          all.doing.set(doing, (all.doing.get(doing) ?? 0) + 1);
+        } else if (!atRest || (moveRunOpen.get(holdKey) !== undefined && world.tick - moveRunOpen.get(holdKey)!.last > RUN_GAP)) closeRun(holdKey, `${m} ${side}`);
         const near = boxes.filter((b) => b.at.distanceTo(rh) < REACH_NEAR_M);
         if (near.length === 0) continue;
-        const now = scene.man[m].drawAt(world as never, world.tick).now;
         const keys = [`${m} ${side}`, `${m} ${side} ${now.name}`];
+        let woodDeep = 0;
+        let woodPad: WoodPad | null = null;
+        let lowPad: WoodPad | null = null;
+        let lowOut = false;
         let deepest = 0;
         let deepestStack = 0;
         let found: ReachWorst | null = null;
@@ -394,6 +445,18 @@ try {
           for (const f of FINGERS) {
             for (const i of h.verts[f]) {
               h.mesh.getVertexPosition(i, rv).applyMatrix4(h.mesh.matrixWorld);
+              if (atRest) {
+                const from = Math.hypot(rv.x, rv.z);
+                const pad = (mm: number): WoodPad => ({ mm, x: rv.x, z: rv.z, overFeltMm: (rv.y - TABLE.feltY) * 1000, fromCentreMm: from * 1000, finger: f, seed, tick: world.tick, name: now.name, step: now.step });
+                if (!lowPad || (rv.y - TABLE.feltY) * 1000 < lowPad.overFeltMm) lowPad = pad(0);
+                if (from <= TABLE.radius) {
+                  const under = (from <= TABLE.feltRadius ? TABLE.feltY : TABLE.feltY + TABLE.railRise) - rv.y;
+                  if (under > woodDeep) {
+                    woodDeep = under;
+                    woodPad = pad(under * 1000);
+                  }
+                } else if (rv.y < TABLE.feltY) lowOut = true;
+              }
               if (rv.y - TABLE.feltY < 0.25) {
                 box[0] = Math.min(box[0]!, rv.x);
                 box[1] = Math.max(box[1]!, rv.x);
@@ -459,6 +522,26 @@ try {
               }
             }
           }
+        }
+        if (atRest) {
+          let wood = woodRows.get(keys[0]!);
+          if (!wood) woodRows.set(keys[0]!, (wood = { ticks: 0, inWood: 0, worst: null, lowest: null, lowOutside: 0 }));
+          wood.ticks += 1;
+          if (woodDeep * 1000 > WOOD_INSIDE_MM) wood.inWood += 1;
+          if (lowOut) wood.lowOutside += 1;
+          const wp = woodPad as WoodPad | null;
+          const lp = lowPad as WoodPad | null;
+          if (wp && (!wood.worst || wp.mm > wood.worst.mm)) wood.worst = wp;
+          if (lp && (!wood.lowest || lp.overFeltMm < wood.lowest.overFeltMm)) wood.lowest = lp;
+        }
+        if (moving) {
+          let places = movePlaces.get(keys[0]!);
+          if (!places) movePlaces.set(keys[0]!, (places = []));
+          let place = places.find((pl) => Math.hypot(rh.x - pl.hold[0], rh.y - pl.hold[1], rh.z - pl.hold[2]) * 1000 < PLACE_MM);
+          if (!place) places.push((place = { ticks: 0, overStack: 0, box: null, hold: [rh.x, rh.y, rh.z] }));
+          place.ticks += 1;
+          if (deepestStack * 1000 > REACH_INSIDE_MM) place.overStack += 1;
+          if (box[0]! <= box[1]!) place.box = widen(place.box, box);
         }
         for (const key of keys) {
           const table = key === keys[0] ? reachRowsOut : reachPerfOut;
@@ -710,6 +793,7 @@ if (reach) {
     (r.worst
       ? `; deepest ${r.worst.mm.toFixed(1)} mm (${r.worst.finger}, seed ${r.worst.seed} tick ${r.worst.tick}, step ${r.worst.step}, action "${r.worst.action}", ${r.worst.oneMm.toFixed(1)} mm inside ${r.worst.thing} alone, the pile's top over the pad ${r.worst.pileTopOverFeltMm.toFixed(1)} mm over the felt: ${r.worst.where}, owner ${r.worst.owner ?? "none"}, ${r.worst.asleep ? "asleep" : "awake"}, moved ${r.worst.moved.toFixed(1)} mm in that tick, its middle ${r.worst.thingMiddleOverFeltMm.toFixed(1)} mm over the felt at [${r.worst.thingAt.map((v) => v.toFixed(3)).join(", ")}]; the pad ${r.worst.padOverFeltMm.toFixed(1)} mm over the felt)`
       : "");
+  for (const holdKey of [...moveRunOpen.keys()]) closeRun(holdKey, holdKey.split(":").slice(1).join(" "));
   console.log(`THE PADS AGAINST THE MONEY (${tier}, seeds ${seeds.join(", ")}; --reach):`);
   for (const m of men) {
     for (const side of ["L", "R"] as const) {
@@ -745,6 +829,25 @@ if (reach) {
       if (places.length > 0) {
         console.log(`      the places his ${side} hand rests in (the still hold within ${PLACE_MM} mm of where the place was first seen): ${places.length}; the ${Math.min(6, places.length)} with the most ticks:`);
         for (const pl of places.slice(0, 6)) console.log(`        ${pl.ticks} ticks (a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${pl.overStack}): the hold at [${pl.hold.map((v) => v.toFixed(3)).join(", ")}], the hold ${((pl.hold[1] - TABLE.feltY) * 1000).toFixed(1)} mm over the felt; his pads: ${boxOf(pl.box)}`);
+      }
+      const moved = [...(movePlaces.get(`${m} ${side}`) ?? [])].sort((a, b) => b.ticks - a.ticks);
+      if (moved.length > 0) {
+        const movedTicks = moved.reduce((n, pl) => n + pl.ticks, 0);
+        console.log(`      the places his ${side} hand passes at rest (the hold moving ${STILL_MM} mm or more a tick, within ${PLACE_MM} mm of where the place was first seen): ${moved.length}, ${movedTicks} ticks; the ${Math.min(6, moved.length)} with the most ticks:`);
+        for (const pl of moved.slice(0, 6)) console.log(`        ${pl.ticks} ticks (a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${pl.overStack}): the hold at [${pl.hold.map((v) => v.toFixed(3)).join(", ")}], the hold ${((pl.hold[1] - TABLE.feltY) * 1000).toFixed(1)} mm over the felt; his pads: ${boxOf(pl.box)}`);
+        console.log(`        his pads over all ${moved.length} of them: ${boxOf(moved.reduce<number[] | null>((b, pl) => (pl.box ? widen(b, pl.box) : b), null))}`);
+      }
+      const runs = moveRuns.get(`${m} ${side}`);
+      if (runs && runs.count > 0) {
+        console.log(`      runs of ticks at rest with his ${side} hold moving (every tick, money near or not; a run goes on while the hold moves again within ${RUN_GAP} ticks): ${runs.count}, ${runs.ticks} ticks in all; the ${runs.longest.length} longest:`);
+        for (const r of runs.longest) console.log(`        seed ${r.seed}, from tick ${r.first}, ${r.ticks} ticks (${r.moves} of them moved), the hold's path ${r.pathMm.toFixed(1)} mm; it began ${r.sinceAction} ticks after his action began; the world's action ${[...r.actions].map((a) => `"${a}"`).join(", ")}; drawn as ${[...r.names].join(", ")}`);
+        console.log(`        what he is doing in the ticks that moved: ${[...runs.doing.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => `${k} at ${n}`).join("; ")}`);
+      }
+      const wood = woodRows.get(`${m} ${side}`);
+      if (wood) {
+        const padOf = (w: WoodPad): string => `${w.finger}, x ${w.x.toFixed(3)}, z ${w.z.toFixed(3)}, ${w.overFeltMm.toFixed(1)} mm over the felt's top, ${w.fromCentreMm.toFixed(1)} mm from the table's middle line (the outer edge ${(TABLE.radius * 1000).toFixed(0)} mm, the felt's ${(TABLE.feltRadius * 1000).toFixed(0)} mm), seed ${w.seed} tick ${w.tick}, ${w.name} step ${w.step}`;
+        console.log(`      his ${side} pads against the table's solid at rest (${wood.ticks} ticks with money near): the lowest pad: ${wood.lowest ? `${padOf(wood.lowest)}: ${wood.lowest.fromCentreMm > TABLE.radius * 1000 ? `OUTSIDE the outer edge by ${(wood.lowest.fromCentreMm - TABLE.radius * 1000).toFixed(1)} mm` : `INSIDE the outer edge by ${(TABLE.radius * 1000 - wood.lowest.fromCentreMm).toFixed(1)} mm`}` : "none"}`);
+        console.log(`        a pad more than ${WOOD_INSIDE_MM} mm under the table's top inside the outer edge at ${wood.inWood} ticks${wood.worst && wood.worst.mm > WOOD_INSIDE_MM ? `; the deepest ${wood.worst.mm.toFixed(1)} mm under the top there (${padOf(wood.worst)})` : ""}; a pad lower than the felt's top outside the outer edge at ${wood.lowOutside} ticks`);
       }
       if (rest.overStack > 0) failures.push(`${m} ${side}: at rest a pad stands more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${rest.overStack} of ${rest.ticks} ticks`);
     }
