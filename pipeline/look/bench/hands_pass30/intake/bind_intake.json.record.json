@@ -1,7 +1,7 @@
 {
- "made": "Dec 5, 2026, 2:21 PM MT",
+ "made": "Dec 5, 2026, 2:50 PM MT",
  "agent": "hands_unit_twentyfive",
- "commit": "60bba3143b6a6aab103409f98c49776645d8b44c",
+ "commit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
  "what": "the intake's own numbers for the stand-in 'bind' (--pose bind)",
  "command": "intake.py --in stand_bind.glb"
 }

@@ -1,7 +1,7 @@
 {
- "made": "Dec 5, 2026, 2:21 PM MT",
+ "made": "Dec 5, 2026, 2:50 PM MT",
  "agent": "hands_unit_twentyfive",
- "commit": "60bba3143b6a6aab103409f98c49776645d8b44c",
+ "commit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
  "what": "the stand-in 'bind' through the tool, its left film file posed beside the built left film hand by the page's poser: bind pose and three grips",
  "command": "prove.mts --side left --was public/models/hands/left-hand.film.glb --now out_bind/left-hand.film.glb"
 }

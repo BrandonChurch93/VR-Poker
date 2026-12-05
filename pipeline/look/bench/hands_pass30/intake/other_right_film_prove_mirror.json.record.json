@@ -1,0 +1,7 @@
+{
+ "made": "Dec 5, 2026, 2:53 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
+ "what": "the stand-in 'other' through the tool, its right film file posed beside the left's mirror (the tool's right film file of the stand-in 'bind'): bind pose and three grips",
+ "command": "prove.mts --side right --was out_bind/right-hand.film.glb --now out_other/right-hand.film.glb"
+}

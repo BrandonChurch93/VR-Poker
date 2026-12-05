@@ -1,0 +1,7 @@
+{
+ "made": "Dec 5, 2026, 2:52 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
+ "what": "the 20 most stretched edges of each grip on the rough files, their pixels on the frames and which of 11 places along each the eye reaches",
+ "command": "npx tsx pipeline/look/bench/hands_tools/stretch_marks.mts --raw out/work/stretch --tier rough"
+}

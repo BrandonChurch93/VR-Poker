@@ -1,0 +1,5426 @@
+{
+ "stretch_fan_left": {
+  "frame": "stretch_fan_left_rough.png",
+  "frameCommit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
+  "file": "public/models/hands/left-hand.rough.glb",
+  "pose": {
+   "pinch": 0,
+   "curl": [
+    0.24,
+    0.258,
+    0.325,
+    0.75,
+    0.8
+   ],
+   "around": 0
+  },
+  "camera": {
+   "place": [
+    0,
+    1.2,
+    0.8999999999999999
+   ],
+   "aim": [
+    -0.2660024874871824,
+    0.9404362020408197,
+    0.5275392399683358
+   ],
+   "fov": 23.333333333333332
+  },
+  "edges": 16504,
+  "longerByOver2Mm": 626,
+  "mostMm": 18.36,
+  "clayBoxPx": [
+   430,
+   285,
+   1928,
+   1104
+  ],
+  "top": [
+   {
+    "bindMm": 25.78,
+    "posedMm": 44.14,
+    "longerMm": 18.36,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1412.1,
+      855.9
+     ],
+     [
+      1612.5,
+      832.1
+     ]
+    ],
+    "middlePx": [
+     1508.8,
+     844.4
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 23.24,
+    "posedMm": 41.56,
+    "longerMm": 18.32,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1444.6,
+      842.9
+     ],
+     [
+      1605.5,
+      808.5
+     ]
+    ],
+    "middlePx": [
+     1522.2,
+     826.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 17.14,
+    "posedMm": 35.08,
+    "longerMm": 17.94,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1482.6,
+      882.7
+     ],
+     [
+      1613.8,
+      850.6
+     ]
+    ],
+    "middlePx": [
+     1546.2,
+     867.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 17.79,
+    "posedMm": 35.52,
+    "longerMm": 17.73,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1482.6,
+      882.7
+     ],
+     [
+      1612.5,
+      832.1
+     ]
+    ],
+    "middlePx": [
+     1545.6,
+     858.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 19.38,
+    "posedMm": 36.99,
+    "longerMm": 17.61,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1480.1,
+      902.9
+     ],
+     [
+      1610,
+      866.2
+     ]
+    ],
+    "middlePx": [
+     1542.9,
+     885.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 27.26,
+    "posedMm": 44.65,
+    "longerMm": 17.39,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1412.1,
+      855.9
+     ],
+     [
+      1605.5,
+      808.5
+     ]
+    ],
+    "middlePx": [
+     1505.4,
+     833.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 19.08,
+    "posedMm": 36.37,
+    "longerMm": 17.29,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1480.1,
+      902.9
+     ],
+     [
+      1603.7,
+      881.6
+     ]
+    ],
+    "middlePx": [
+     1539.9,
+     892.6
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 24.19,
+    "posedMm": 41.35,
+    "longerMm": 17.16,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1444.6,
+      842.9
+     ],
+     [
+      1592.5,
+      788.4
+     ]
+    ],
+    "middlePx": [
+     1515.9,
+     816.6
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 19.11,
+    "posedMm": 36.25,
+    "longerMm": 17.14,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1477.5,
+      913.9
+     ],
+     [
+      1603.7,
+      881.6
+     ]
+    ],
+    "middlePx": [
+     1538.6,
+     898.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 16.98,
+    "posedMm": 34.01,
+    "longerMm": 17.02,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1485.7,
+      901.8
+     ],
+     [
+      1613.8,
+      850.6
+     ]
+    ],
+    "middlePx": [
+     1547.9,
+     876.9
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 19.3,
+    "posedMm": 36.12,
+    "longerMm": 16.83,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1485.7,
+      901.8
+     ],
+     [
+      1609.8,
+      866
+     ]
+    ],
+    "middlePx": [
+     1545.7,
+     884.5
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 13.45,
+    "posedMm": 29.69,
+    "longerMm": 16.24,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1478,
+      889.6
+     ],
+     [
+      1605,
+      865.3
+     ]
+    ],
+    "middlePx": [
+     1539.9,
+     877.8
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 20.12,
+    "posedMm": 36.35,
+    "longerMm": 16.23,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1485.7,
+      901.8
+     ],
+     [
+      1601,
+      884.2
+     ]
+    ],
+    "middlePx": [
+     1541.4,
+     893.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 17.61,
+    "posedMm": 33.4,
+    "longerMm": 15.79,
+    "bones": [
+     "pinky-finger-phalanx-intermediate",
+     "wrist"
+    ],
+    "groups": [
+     "little",
+     "palm"
+    ],
+    "px": [
+     [
+      1525.4,
+      1018
+     ],
+     [
+      1370.9,
+      1041.8
+     ]
+    ],
+    "middlePx": [
+     1446.2,
+     1030.2
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 17.32,
+    "posedMm": 33.08,
+    "longerMm": 15.77,
+    "bones": [
+     "wrist",
+     "pinky-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "little"
+    ],
+    "px": [
+     [
+      1373.1,
+      1059.6
+     ],
+     [
+      1525.4,
+      1018
+     ]
+    ],
+    "middlePx": [
+     1447.4,
+     1039.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 16.85,
+    "posedMm": 32.58,
+    "longerMm": 15.73,
+    "bones": [
+     "pinky-finger-phalanx-intermediate",
+     "wrist"
+    ],
+    "groups": [
+     "little",
+     "palm"
+    ],
+    "px": [
+     [
+      1525.4,
+      1018
+     ],
+     [
+      1380.2,
+      1024.4
+     ]
+    ],
+    "middlePx": [
+     1450.9,
+     1021.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 19.12,
+    "posedMm": 34.83,
+    "longerMm": 15.71,
+    "bones": [
+     "wrist",
+     "pinky-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "little"
+    ],
+    "px": [
+     [
+      1373.1,
+      1059.6
+     ],
+     [
+      1516.4,
+      1041
+     ]
+    ],
+    "middlePx": [
+     1442.7,
+     1050.6
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 18.92,
+    "posedMm": 34.54,
+    "longerMm": 15.62,
+    "bones": [
+     "wrist",
+     "pinky-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "little"
+    ],
+    "px": [
+     [
+      1380.2,
+      1024.4
+     ],
+     [
+      1519.9,
+      985.7
+     ]
+    ],
+    "middlePx": [
+     1448.1,
+     1005.6
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 13.33,
+    "posedMm": 28.92,
+    "longerMm": 15.59,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1480.1,
+      902.9
+     ],
+     [
+      1605,
+      865.3
+     ]
+    ],
+    "middlePx": [
+     1541.1,
+     884.5
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 19.44,
+    "posedMm": 34.41,
+    "longerMm": 14.97,
+    "bones": [
+     "ring-finger-phalanx-proximal",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "ring",
+     "ring"
+    ],
+    "px": [
+     [
+      1489.5,
+      915.7
+     ],
+     [
+      1601,
+      884.2
+     ]
+    ],
+    "middlePx": [
+     1543.5,
+     900.4
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   }
+  ],
+  "seenOfTop": 0,
+  "whollyBehindTheHand": 20,
+  "whollyHidden": 20,
+  "seenShareOfTop": 0
+ },
+ "stretch_fan_right": {
+  "frame": "stretch_fan_right_rough.png",
+  "frameCommit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
+  "file": "public/models/hands/right-hand.rough.glb",
+  "pose": {
+   "pinch": 0,
+   "curl": [
+    0.24,
+    0.253,
+    0.291,
+    0.75,
+    0.8
+   ],
+   "around": 0
+  },
+  "camera": {
+   "place": [
+    0,
+    1.2,
+    0.8999999999999999
+   ],
+   "aim": [
+    0.29192692189943753,
+    0.943701885145301,
+    0.5354771659785484
+   ],
+   "fov": 23.333333333333332
+  },
+  "edges": 16535,
+  "longerByOver2Mm": 630,
+  "mostMm": 19.69,
+  "clayBoxPx": [
+   789,
+   291,
+   2278,
+   1099
+  ],
+  "top": [
+   {
+    "bindMm": 19.69,
+    "posedMm": 39.37,
+    "longerMm": 19.69,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1262.2,
+      911.7
+     ],
+     [
+      1113.3,
+      860.3
+     ]
+    ],
+    "middlePx": [
+     1190.1,
+     886.8
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 21.7,
+    "posedMm": 40.7,
+    "longerMm": 19,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1262.2,
+      911.7
+     ],
+     [
+      1122.1,
+      878.5
+     ]
+    ],
+    "middlePx": [
+     1194.6,
+     895.7
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 21.57,
+    "posedMm": 40.09,
+    "longerMm": 18.52,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1262.2,
+      911.7
+     ],
+     [
+      1129.7,
+      889.4
+     ]
+    ],
+    "middlePx": [
+     1198.3,
+     900.9
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 17.47,
+    "posedMm": 35,
+    "longerMm": 17.53,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1237,
+      892.1
+     ],
+     [
+      1113.3,
+      860.3
+     ]
+    ],
+    "middlePx": [
+     1177,
+     876.7
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 21.85,
+    "posedMm": 39.27,
+    "longerMm": 17.42,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1266.4,
+      835.1
+     ],
+     [
+      1120.8,
+      802.5
+     ]
+    ],
+    "middlePx": [
+     1196,
+     819.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 17.99,
+    "posedMm": 34.56,
+    "longerMm": 16.57,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1264.5,
+      833.1
+     ],
+     [
+      1123.7,
+      806.6
+     ]
+    ],
+    "middlePx": [
+     1196.1,
+     820.2
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 17.49,
+    "posedMm": 33.95,
+    "longerMm": 16.46,
+    "bones": [
+     "ring-finger-phalanx-proximal",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "ring",
+     "ring"
+    ],
+    "px": [
+     [
+      1231.3,
+      897.5
+     ],
+     [
+      1114.6,
+      864.2
+     ]
+    ],
+    "middlePx": [
+     1174.7,
+     881.4
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 22.38,
+    "posedMm": 38.84,
+    "longerMm": 16.46,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1264.5,
+      833.1
+     ],
+     [
+      1128.9,
+      789.7
+     ]
+    ],
+    "middlePx": [
+     1199,
+     812.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 23.21,
+    "posedMm": 39.63,
+    "longerMm": 16.42,
+    "bones": [
+     "ring-finger-phalanx-intermediate",
+     "wrist"
+    ],
+    "groups": [
+     "ring",
+     "palm"
+    ],
+    "px": [
+     [
+      1131.9,
+      785.5
+     ],
+     [
+      1266.4,
+      835.1
+     ]
+    ],
+    "middlePx": [
+     1201.5,
+     811.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 18.47,
+    "posedMm": 34.81,
+    "longerMm": 16.33,
+    "bones": [
+     "wrist",
+     "pinky-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "little"
+    ],
+    "px": [
+     [
+      1347.6,
+      1047
+     ],
+     [
+      1199.1,
+      1014.1
+     ]
+    ],
+    "middlePx": [
+     1275.4,
+     1031
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 18.58,
+    "posedMm": 34.76,
+    "longerMm": 16.17,
+    "bones": [
+     "wrist",
+     "pinky-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "little"
+    ],
+    "px": [
+     [
+      1346,
+      1029.7
+     ],
+     [
+      1199.1,
+      1014.1
+     ]
+    ],
+    "middlePx": [
+     1274.6,
+     1022.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 18.6,
+    "posedMm": 34.56,
+    "longerMm": 15.96,
+    "bones": [
+     "wrist",
+     "pinky-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "little"
+    ],
+    "px": [
+     [
+      1346,
+      1029.7
+     ],
+     [
+      1200,
+      990
+     ]
+    ],
+    "middlePx": [
+     1275,
+     1010.4
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 19.16,
+    "posedMm": 35.04,
+    "longerMm": 15.87,
+    "bones": [
+     "wrist",
+     "pinky-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "little"
+    ],
+    "px": [
+     [
+      1347.6,
+      1047
+     ],
+     [
+      1206.3,
+      1034.9
+     ]
+    ],
+    "middlePx": [
+     1279,
+     1041.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 19.73,
+    "posedMm": 35.5,
+    "longerMm": 15.77,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1245.3,
+      924.1
+     ],
+     [
+      1129.7,
+      889.4
+     ]
+    ],
+    "middlePx": [
+     1189.3,
+     907.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 19.73,
+    "posedMm": 35.5,
+    "longerMm": 15.77,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1245.3,
+      924.1
+     ],
+     [
+      1129.7,
+      889.4
+     ]
+    ],
+    "middlePx": [
+     1189.3,
+     907.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 14.02,
+    "posedMm": 29.68,
+    "longerMm": 15.66,
+    "bones": [
+     "wrist",
+     "pinky-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "little"
+    ],
+    "px": [
+     [
+      1304.4,
+      1076.5
+     ],
+     [
+      1214.6,
+      1046.8
+     ]
+    ],
+    "middlePx": [
+     1260.7,
+     1062.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 12.12,
+    "posedMm": 27.15,
+    "longerMm": 15.02,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1241.9,
+      888.5
+     ],
+     [
+      1125.2,
+      867.1
+     ]
+    ],
+    "middlePx": [
+     1184.8,
+     878
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 18.6,
+    "posedMm": 33.49,
+    "longerMm": 14.9,
+    "bones": [
+     "wrist",
+     "pinky-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "little"
+    ],
+    "px": [
+     [
+      1342.2,
+      1009.8
+     ],
+     [
+      1200,
+      990
+     ]
+    ],
+    "middlePx": [
+     1273,
+     1000.2
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 20.25,
+    "posedMm": 35.06,
+    "longerMm": 14.81,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1245.3,
+      924.1
+     ],
+     [
+      1144.6,
+      902.3
+     ]
+    ],
+    "middlePx": [
+     1196.6,
+     913.5
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 12.18,
+    "posedMm": 26.97,
+    "longerMm": 14.79,
+    "bones": [
+     "wrist",
+     "pinky-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "little"
+    ],
+    "px": [
+     [
+      1284.8,
+      1058.2
+     ],
+     [
+      1204,
+      1030.9
+     ]
+    ],
+    "middlePx": [
+     1245.4,
+     1044.9
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   }
+  ],
+  "seenOfTop": 0,
+  "whollyBehindTheHand": 20,
+  "whollyHidden": 20,
+  "seenShareOfTop": 0
+ },
+ "stretch_glass_left": {
+  "frame": "stretch_glass_left_rough.png",
+  "frameCommit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
+  "file": "public/models/hands/left-hand.rough.glb",
+  "pose": {
+   "pinch": 0,
+   "curl": [
+    0.15675,
+    0.3135,
+    0.33725,
+    0.30875,
+    0.26599999999999996
+   ],
+   "around": 1
+  },
+  "camera": {
+   "place": [
+    0,
+    1.2,
+    0.8999999999999999
+   ],
+   "aim": [
+    -0.2269346567621144,
+    0.8895,
+    0.4164290443662892
+   ],
+   "fov": 23.333333333333332
+  },
+  "edges": 16504,
+  "longerByOver2Mm": 735,
+  "mostMm": 52.56,
+  "clayBoxPx": [
+   981,
+   459,
+   1839,
+   1350
+  ],
+  "top": [
+   {
+    "bindMm": 3.25,
+    "posedMm": 55.8,
+    "longerMm": 52.56,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1541.4,
+      916.2
+     ],
+     [
+      1343.2,
+      621.4
+     ]
+    ],
+    "middlePx": [
+     1441.4,
+     767.5
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.86,
+    "posedMm": 56.37,
+    "longerMm": 52.51,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1539.5,
+      915.4
+     ],
+     [
+      1345.9,
+      615.5
+     ]
+    ],
+    "middlePx": [
+     1441.7,
+     763.9
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 4.15,
+    "posedMm": 56.27,
+    "longerMm": 52.12,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1541.4,
+      916.2
+     ],
+     [
+      1369.6,
+      605.6
+     ]
+    ],
+    "middlePx": [
+     1454.6,
+     759.2
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 3.91,
+    "posedMm": 55.73,
+    "longerMm": 51.81,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1539.5,
+      915.4
+     ],
+     [
+      1341.4,
+      621.7
+     ]
+    ],
+    "middlePx": [
+     1439.5,
+     767.2
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.78,
+    "posedMm": 54.47,
+    "longerMm": 51.69,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1538.9,
+      946.8
+     ],
+     [
+      1393.8,
+      634.5
+     ]
+    ],
+    "middlePx": [
+     1465.5,
+     788.9
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.67,
+    "posedMm": 53.91,
+    "longerMm": 51.24,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1533,
+      893.9
+     ],
+     [
+      1328.9,
+      619
+     ]
+    ],
+    "middlePx": [
+     1430.1,
+     755.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 2.56,
+    "posedMm": 53.73,
+    "longerMm": 51.16,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1320.1,
+      624.9
+     ],
+     [
+      1533,
+      893.9
+     ]
+    ],
+    "middlePx": [
+     1425.8,
+     758.5
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 1.1,
+    "posedMm": 52.09,
+    "longerMm": 51,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1341.4,
+      621.7
+     ],
+     [
+      1533,
+      893.9
+     ]
+    ],
+    "middlePx": [
+     1436.6,
+     756.9
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 8.19,
+    "posedMm": 59.18,
+    "longerMm": 50.98,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1529,
+      959
+     ],
+     [
+      1428.2,
+      608.3
+     ]
+    ],
+    "middlePx": [
+     1477.8,
+     780.9
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 5,
+    "seenShare": 0.45,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.25,
+    "posedMm": 54.11,
+    "longerMm": 50.86,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1539.9,
+      929
+     ],
+     [
+      1369.8,
+      631.1
+     ]
+    ],
+    "middlePx": [
+     1453.9,
+     778.5
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.75,
+    "posedMm": 54.48,
+    "longerMm": 50.73,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1536.1,
+      907.4
+     ],
+     [
+      1341.4,
+      621.7
+     ]
+    ],
+    "middlePx": [
+     1437.8,
+     763.2
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 1.41,
+    "posedMm": 52.06,
+    "longerMm": 50.65,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1539.5,
+      915.4
+     ],
+     [
+      1369.8,
+      631.1
+     ]
+    ],
+    "middlePx": [
+     1453.9,
+     772
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.92,
+    "posedMm": 54.33,
+    "longerMm": 50.41,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1537,
+      906
+     ],
+     [
+      1343.2,
+      621.4
+     ]
+    ],
+    "middlePx": [
+     1439.1,
+     762.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 13.48,
+    "posedMm": 63.82,
+    "longerMm": 50.35,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1538.9,
+      946.8
+     ],
+     [
+      1429.7,
+      573.2
+     ]
+    ],
+    "middlePx": [
+     1483.3,
+     756.6
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 6,
+    "seenShare": 0.55,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 6.83,
+    "posedMm": 57.16,
+    "longerMm": 50.33,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1517.6,
+      968
+     ],
+     [
+      1430.3,
+      625.8
+     ]
+    ],
+    "middlePx": [
+     1473.3,
+     794.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.31,
+    "posedMm": 53.23,
+    "longerMm": 49.92,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1529,
+      959
+     ],
+     [
+      1410,
+      645.6
+     ]
+    ],
+    "middlePx": [
+     1468.8,
+     800.4
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 6.39,
+    "posedMm": 56.27,
+    "longerMm": 49.88,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1529,
+      959
+     ],
+     [
+      1430.3,
+      625.8
+     ]
+    ],
+    "middlePx": [
+     1478.9,
+     789.9
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 7.51,
+    "posedMm": 57.11,
+    "longerMm": 49.6,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1517.6,
+      968
+     ],
+     [
+      1437.6,
+      627.8
+     ]
+    ],
+    "middlePx": [
+     1477,
+     795.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 3.15,
+    "posedMm": 52.74,
+    "longerMm": 49.59,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1529.9,
+      885
+     ],
+     [
+      1313.6,
+      626.8
+     ]
+    ],
+    "middlePx": [
+     1421,
+     755
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.15,
+    "posedMm": 52.74,
+    "longerMm": 49.59,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1529.9,
+      885
+     ],
+     [
+      1313.6,
+      626.8
+     ]
+    ],
+    "middlePx": [
+     1421,
+     755
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   }
+  ],
+  "seenOfTop": 17,
+  "whollyBehindTheHand": 3,
+  "whollyHidden": 3,
+  "seenShareOfTop": 0.302
+ },
+ "stretch_glass_right": {
+  "frame": "stretch_glass_right_rough.png",
+  "frameCommit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
+  "file": "public/models/hands/right-hand.rough.glb",
+  "pose": {
+   "pinch": 0,
+   "curl": [
+    0.15675,
+    0.3135,
+    0.33725,
+    0.30875,
+    0.26599999999999996
+   ],
+   "around": 1
+  },
+  "camera": {
+   "place": [
+    0,
+    1.2,
+    0.8999999999999999
+   ],
+   "aim": [
+    0.2269346567621144,
+    0.8895,
+    0.4164290443662892
+   ],
+   "fov": 23.333333333333332
+  },
+  "edges": 16535,
+  "longerByOver2Mm": 727,
+  "mostMm": 52.47,
+  "clayBoxPx": [
+   881,
+   459,
+   1739,
+   1349
+  ],
+  "top": [
+   {
+    "bindMm": 3.89,
+    "posedMm": 56.35,
+    "longerMm": 52.47,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1352.9,
+      620.5
+     ],
+     [
+      1179.8,
+      932
+     ]
+    ],
+    "middlePx": [
+     1267.3,
+     774.5
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.91,
+    "posedMm": 56.37,
+    "longerMm": 52.45,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1180.8,
+      913.2
+     ],
+     [
+      1376.6,
+      614.7
+     ]
+    ],
+    "middlePx": [
+     1279.7,
+     762.4
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.43,
+    "posedMm": 55.78,
+    "longerMm": 52.35,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1356,
+      620.8
+     ],
+     [
+      1178.7,
+      926.2
+     ]
+    ],
+    "middlePx": [
+     1268.3,
+     771.8
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.43,
+    "posedMm": 55.78,
+    "longerMm": 52.35,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1356,
+      620.8
+     ],
+     [
+      1178.7,
+      926.2
+     ]
+    ],
+    "middlePx": [
+     1268.3,
+     771.8
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 6.4,
+    "posedMm": 58.22,
+    "longerMm": 51.82,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1187.9,
+      957.3
+     ],
+     [
+      1302.4,
+      613.8
+     ]
+    ],
+    "middlePx": [
+     1246,
+     783.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.93,
+    "posedMm": 54.47,
+    "longerMm": 51.54,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1183.7,
+      900.1
+     ],
+     [
+      1374.8,
+      612.2
+     ]
+    ],
+    "middlePx": [
+     1280.1,
+     754.9
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 2,
+    "seenShare": 0.18,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.28,
+    "posedMm": 53.71,
+    "longerMm": 51.44,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1356,
+      620.8
+     ],
+     [
+      1180.8,
+      913.2
+     ]
+    ],
+    "middlePx": [
+     1269.2,
+     765.6
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.68,
+    "posedMm": 55.11,
+    "longerMm": 51.43,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1380.2,
+      623.9
+     ],
+     [
+      1180.8,
+      913.2
+     ]
+    ],
+    "middlePx": [
+     1281.4,
+     767.3
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.68,
+    "posedMm": 55.11,
+    "longerMm": 51.43,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1380.2,
+      623.9
+     ],
+     [
+      1180.8,
+      913.2
+     ]
+    ],
+    "middlePx": [
+     1281.4,
+     767.3
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.87,
+    "posedMm": 55.28,
+    "longerMm": 51.4,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1183.7,
+      900.1
+     ],
+     [
+      1392.1,
+      618.6
+     ]
+    ],
+    "middlePx": [
+     1288.9,
+     758.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 2,
+    "seenShare": 0.18,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.17,
+    "posedMm": 53.64,
+    "longerMm": 50.47,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1184.6,
+      903.9
+     ],
+     [
+      1380.2,
+      623.9
+     ]
+    ],
+    "middlePx": [
+     1283.2,
+     762.6
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 13.2,
+    "posedMm": 63.32,
+    "longerMm": 50.13,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1279,
+      583.5
+     ],
+     [
+      1187.9,
+      957.3
+     ]
+    ],
+    "middlePx": [
+     1234.3,
+     766.9
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 5,
+    "seenShare": 0.45,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 13.2,
+    "posedMm": 63.32,
+    "longerMm": 50.13,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1279,
+      583.5
+     ],
+     [
+      1187.9,
+      957.3
+     ]
+    ],
+    "middlePx": [
+     1234.3,
+     766.9
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 5,
+    "seenShare": 0.45,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.15,
+    "posedMm": 51.83,
+    "longerMm": 49.68,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1186.4,
+      891.6
+     ],
+     [
+      1380.2,
+      623.9
+     ]
+    ],
+    "middlePx": [
+     1284,
+     756.7
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.36,
+    "posedMm": 51.65,
+    "longerMm": 49.29,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1194.7,
+      881.2
+     ],
+     [
+      1397.6,
+      622.4
+     ]
+    ],
+    "middlePx": [
+     1296.8,
+     751
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.36,
+    "posedMm": 51.65,
+    "longerMm": 49.29,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1194.7,
+      881.2
+     ],
+     [
+      1397.6,
+      622.4
+     ]
+    ],
+    "middlePx": [
+     1296.8,
+     751
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 4,
+    "seenShare": 0.36,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.35,
+    "posedMm": 51.57,
+    "longerMm": 49.22,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1311.5,
+      655.4
+     ],
+     [
+      1187.9,
+      957.3
+     ]
+    ],
+    "middlePx": [
+     1250.4,
+     804.7
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.35,
+    "posedMm": 51.57,
+    "longerMm": 49.22,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1311.5,
+      655.4
+     ],
+     [
+      1187.9,
+      957.3
+     ]
+    ],
+    "middlePx": [
+     1250.4,
+     804.7
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.82,
+    "posedMm": 52.02,
+    "longerMm": 49.2,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1412.9,
+      631
+     ],
+     [
+      1194.7,
+      881.2
+     ]
+    ],
+    "middlePx": [
+     1304.5,
+     755.4
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 2,
+    "seenShare": 0.18,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 4.28,
+    "posedMm": 53.43,
+    "longerMm": 49.15,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1315.7,
+      643.6
+     ],
+     [
+      1194,
+      957.9
+     ]
+    ],
+    "middlePx": [
+     1255.6,
+     798.9
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   }
+  ],
+  "seenOfTop": 20,
+  "whollyBehindTheHand": 0,
+  "whollyHidden": 0,
+  "seenShareOfTop": 0.329
+ },
+ "stretch_chip_left": {
+  "frame": "stretch_chip_left_rough.png",
+  "frameCommit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
+  "file": "public/models/hands/left-hand.rough.glb",
+  "pose": {
+   "pinch": 0,
+   "curl": [
+    0.46,
+    0.52,
+    0.9,
+    0.9,
+    0.9
+   ],
+   "around": 0
+  },
+  "camera": {
+   "place": [
+    0,
+    1.2,
+    0.8999999999999999
+   ],
+   "aim": [
+    -0.1564627342426462,
+    0.8729540444973531,
+    0.3767352640298474
+   ],
+   "fov": 23.333333333333332
+  },
+  "edges": 16504,
+  "longerByOver2Mm": 985,
+  "mostMm": 21.18,
+  "clayBoxPx": [
+   890,
+   703,
+   1675,
+   1357
+  ],
+  "top": [
+   {
+    "bindMm": 23.24,
+    "posedMm": 44.42,
+    "longerMm": 21.18,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1339.9,
+      719.2
+     ],
+     [
+      1370.1,
+      901.5
+     ]
+    ],
+    "middlePx": [
+     1355.3,
+     812.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 25.78,
+    "posedMm": 46.69,
+    "longerMm": 20.92,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1318.3,
+      721.4
+     ],
+     [
+      1359.8,
+      890.4
+     ]
+    ],
+    "middlePx": [
+     1339.6,
+     808.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 17.14,
+    "posedMm": 37.97,
+    "longerMm": 20.83,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1323.8,
+      724.5
+     ],
+     [
+      1349.4,
+      884.8
+     ]
+    ],
+    "middlePx": [
+     1336.8,
+     806
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 17.79,
+    "posedMm": 38.33,
+    "longerMm": 20.54,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1323.8,
+      724.5
+     ],
+     [
+      1359.8,
+      890.4
+     ]
+    ],
+    "middlePx": [
+     1342.1,
+     808.8
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 2.78,
+    "posedMm": 23.16,
+    "longerMm": 20.38,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1426.9,
+      969
+     ],
+     [
+      1532.4,
+      942.6
+     ]
+    ],
+    "middlePx": [
+     1479,
+     956
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 19.38,
+    "posedMm": 39.68,
+    "longerMm": 20.3,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1308.7,
+      722
+     ],
+     [
+      1333.7,
+      895.4
+     ]
+    ],
+    "middlePx": [
+     1321.4,
+     810.2
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 19.08,
+    "posedMm": 39,
+    "longerMm": 19.92,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1308.7,
+      722
+     ],
+     [
+      1322.5,
+      891.4
+     ]
+    ],
+    "middlePx": [
+     1315.7,
+     808.2
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 3.31,
+    "posedMm": 23.23,
+    "longerMm": 19.92,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1417.1,
+      977.9
+     ],
+     [
+      1528.5,
+      947.5
+     ]
+    ],
+    "middlePx": [
+     1472.2,
+     962.8
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 19.11,
+    "posedMm": 38.9,
+    "longerMm": 19.79,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1299.9,
+      721.6
+     ],
+     [
+      1322.5,
+      891.4
+     ]
+    ],
+    "middlePx": [
+     1311.4,
+     808
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 16.98,
+    "posedMm": 36.77,
+    "longerMm": 19.79,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1310.7,
+      726.7
+     ],
+     [
+      1349.4,
+      884.8
+     ]
+    ],
+    "middlePx": [
+     1330.3,
+     807
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 24.19,
+    "posedMm": 43.87,
+    "longerMm": 19.68,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1339.9,
+      719.2
+     ],
+     [
+      1377.5,
+      908.6
+     ]
+    ],
+    "middlePx": [
+     1359.1,
+     815.8
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 27.26,
+    "posedMm": 46.9,
+    "longerMm": 19.64,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1318.3,
+      721.4
+     ],
+     [
+      1370.1,
+      901.5
+     ]
+    ],
+    "middlePx": [
+     1344.8,
+     813.6
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 3.25,
+    "posedMm": 22.81,
+    "longerMm": 19.56,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1437.2,
+      953
+     ],
+     [
+      1525.3,
+      933.1
+     ]
+    ],
+    "middlePx": [
+     1480.6,
+     943.2
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.39,
+    "posedMm": 21.77,
+    "longerMm": 19.38,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1427.4,
+      971.8
+     ],
+     [
+      1526.3,
+      948.1
+     ]
+    ],
+    "middlePx": [
+     1476.3,
+     960.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.39,
+    "posedMm": 21.77,
+    "longerMm": 19.38,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1427.4,
+      971.8
+     ],
+     [
+      1526.3,
+      948.1
+     ]
+    ],
+    "middlePx": [
+     1476.3,
+     960.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 19.3,
+    "posedMm": 38.66,
+    "longerMm": 19.36,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1310.7,
+      726.7
+     ],
+     [
+      1333,
+      897.4
+     ]
+    ],
+    "middlePx": [
+     1322.1,
+     813.5
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 13.45,
+    "posedMm": 32.65,
+    "longerMm": 19.2,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1317.8,
+      720.3
+     ],
+     [
+      1349,
+      845.6
+     ]
+    ],
+    "middlePx": [
+     1333.7,
+     784
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 3.25,
+    "posedMm": 22.39,
+    "longerMm": 19.14,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1435.8,
+      966.7
+     ],
+     [
+      1528,
+      941.1
+     ]
+    ],
+    "middlePx": [
+     1481.3,
+     954.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 5,
+    "seenShare": 0.45,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 1.41,
+    "posedMm": 20.5,
+    "longerMm": 19.08,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1438.1,
+      957
+     ],
+     [
+      1528,
+      941.1
+     ]
+    ],
+    "middlePx": [
+     1482.6,
+     949.2
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen"
+    ],
+    "partsSeen": 6,
+    "seenShare": 0.55,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.86,
+    "posedMm": 22.88,
+    "longerMm": 19.02,
+    "bones": [
+     "thumb-phalanx-proximal",
+     "wrist"
+    ],
+    "groups": [
+     "thumb root",
+     "palm"
+    ],
+    "px": [
+     [
+      1438.1,
+      957
+     ],
+     [
+      1529.7,
+      928.2
+     ]
+    ],
+    "middlePx": [
+     1483.3,
+     942.8
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   }
+  ],
+  "seenOfTop": 6,
+  "whollyBehindTheHand": 14,
+  "whollyHidden": 14,
+  "seenShareOfTop": 0.104
+ },
+ "stretch_chip_right": {
+  "frame": "stretch_chip_right_rough.png",
+  "frameCommit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
+  "file": "public/models/hands/right-hand.rough.glb",
+  "pose": {
+   "pinch": 0,
+   "curl": [
+    0.46,
+    0.52,
+    0.9,
+    0.9,
+    0.9
+   ],
+   "around": 0
+  },
+  "camera": {
+   "place": [
+    0,
+    1.2,
+    0.8999999999999999
+   ],
+   "aim": [
+    0.1564627342426462,
+    0.8729540444973531,
+    0.3767352640298474
+   ],
+   "fov": 23.333333333333332
+  },
+  "edges": 16535,
+  "longerByOver2Mm": 1009,
+  "mostMm": 22.86,
+  "clayBoxPx": [
+   1044,
+   700,
+   1829,
+   1357
+  ],
+  "top": [
+   {
+    "bindMm": 19.69,
+    "posedMm": 42.55,
+    "longerMm": 22.86,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1424.6,
+      708.7
+     ],
+     [
+      1381.5,
+      887.1
+     ]
+    ],
+    "middlePx": [
+     1402.6,
+     799.6
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 21.7,
+    "posedMm": 43.55,
+    "longerMm": 21.85,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1424.6,
+      708.7
+     ],
+     [
+      1400.2,
+      896.1
+     ]
+    ],
+    "middlePx": [
+     1412.2,
+     804.2
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 21.57,
+    "posedMm": 42.83,
+    "longerMm": 21.26,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1424.6,
+      708.7
+     ],
+     [
+      1409.2,
+      893.3
+     ]
+    ],
+    "middlePx": [
+     1416.7,
+     802.8
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 17.47,
+    "posedMm": 37.76,
+    "longerMm": 20.3,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1403.8,
+      725.2
+     ],
+     [
+      1381.5,
+      887.1
+     ]
+    ],
+    "middlePx": [
+     1392.4,
+     807.6
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 21.85,
+    "posedMm": 42.13,
+    "longerMm": 20.28,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1372.4,
+      724.9
+     ],
+     [
+      1347.7,
+      899.6
+     ]
+    ],
+    "middlePx": [
+     1359.8,
+     814.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 30.19,
+    "posedMm": 50.14,
+    "longerMm": 19.94,
+    "bones": [
+     "wrist",
+     "middle-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "middle"
+    ],
+    "px": [
+     [
+      1323.1,
+      735
+     ],
+     [
+      1295.9,
+      933.5
+     ]
+    ],
+    "middlePx": [
+     1309.2,
+     836.8
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 30.19,
+    "posedMm": 50.14,
+    "longerMm": 19.94,
+    "bones": [
+     "wrist",
+     "middle-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "middle"
+    ],
+    "px": [
+     [
+      1323.1,
+      735
+     ],
+     [
+      1295.9,
+      933.5
+     ]
+    ],
+    "middlePx": [
+     1309.2,
+     836.8
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 2.35,
+    "posedMm": 22.25,
+    "longerMm": 19.9,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1196.9,
+      951.7
+     ],
+     [
+      1300.4,
+      975.9
+     ]
+    ],
+    "middlePx": [
+     1249.2,
+     963.9
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.35,
+    "posedMm": 22.25,
+    "longerMm": 19.9,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1196.9,
+      951.7
+     ],
+     [
+      1300.4,
+      975.9
+     ]
+    ],
+    "middlePx": [
+     1249.2,
+     963.9
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.89,
+    "posedMm": 23.68,
+    "longerMm": 19.8,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1186.5,
+      935.5
+     ],
+     [
+      1286,
+      965.7
+     ]
+    ],
+    "middlePx": [
+     1236.9,
+     950.8
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 5,
+    "seenShare": 0.45,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 4.28,
+    "posedMm": 23.97,
+    "longerMm": 19.69,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1190.6,
+      946.7
+     ],
+     [
+      1303.6,
+      979.9
+     ]
+    ],
+    "middlePx": [
+     1247.7,
+     963.5
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 17.99,
+    "posedMm": 37.62,
+    "longerMm": 19.64,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1370.7,
+      726.8
+     ],
+     [
+      1341.9,
+      873
+     ]
+    ],
+    "middlePx": [
+     1356,
+     801.3
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 3.43,
+    "posedMm": 22.97,
+    "longerMm": 19.54,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1187.6,
+      935.5
+     ],
+     [
+      1283.3,
+      963.3
+     ]
+    ],
+    "middlePx": [
+     1236.1,
+     949.6
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 6,
+    "seenShare": 0.55,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.43,
+    "posedMm": 22.97,
+    "longerMm": 19.54,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1187.6,
+      935.5
+     ],
+     [
+      1283.3,
+      963.3
+     ]
+    ],
+    "middlePx": [
+     1236.1,
+     949.6
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 6,
+    "seenShare": 0.55,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 2.39,
+    "posedMm": 21.68,
+    "longerMm": 19.29,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1218.5,
+      963.6
+     ],
+     [
+      1327.5,
+      992.4
+     ]
+    ],
+    "middlePx": [
+     1273.4,
+     978.1
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 2.17,
+    "posedMm": 21.3,
+    "longerMm": 19.13,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1195.1,
+      949.8
+     ],
+     [
+      1291.4,
+      972
+     ]
+    ],
+    "middlePx": [
+     1243.7,
+     961
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 3,
+    "seenShare": 0.27,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 22.38,
+    "posedMm": 41.47,
+    "longerMm": 19.08,
+    "bones": [
+     "wrist",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "palm",
+     "ring"
+    ],
+    "px": [
+     [
+      1370.7,
+      726.8
+     ],
+     [
+      1343.1,
+      905.1
+     ]
+    ],
+    "middlePx": [
+     1356.6,
+     817.7
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 17.49,
+    "posedMm": 36.51,
+    "longerMm": 19.02,
+    "bones": [
+     "ring-finger-phalanx-proximal",
+     "ring-finger-phalanx-intermediate"
+    ],
+    "groups": [
+     "ring",
+     "ring"
+    ],
+    "px": [
+     [
+      1406.6,
+      730.6
+     ],
+     [
+      1385.7,
+      889.9
+     ]
+    ],
+    "middlePx": [
+     1396,
+     811.5
+    ],
+    "parts": [
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 0,
+    "seenShare": 0,
+    "seenFromTheEye": false
+   },
+   {
+    "bindMm": 3.68,
+    "posedMm": 22.64,
+    "longerMm": 18.97,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1196.7,
+      935.7
+     ],
+     [
+      1281.5,
+      955.6
+     ]
+    ],
+    "middlePx": [
+     1239.7,
+     945.8
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 6,
+    "seenShare": 0.55,
+    "seenFromTheEye": true
+   },
+   {
+    "bindMm": 3.68,
+    "posedMm": 22.64,
+    "longerMm": 18.97,
+    "bones": [
+     "wrist",
+     "thumb-phalanx-proximal"
+    ],
+    "groups": [
+     "palm",
+     "thumb root"
+    ],
+    "px": [
+     [
+      1196.7,
+      935.7
+     ],
+     [
+      1281.5,
+      955.6
+     ]
+    ],
+    "middlePx": [
+     1239.7,
+     945.8
+    ],
+    "parts": [
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "seen",
+     "hand",
+     "hand",
+     "hand",
+     "hand",
+     "hand"
+    ],
+    "partsSeen": 6,
+    "seenShare": 0.55,
+    "seenFromTheEye": true
+   }
+  ],
+  "seenOfTop": 8,
+  "whollyBehindTheHand": 12,
+  "whollyHidden": 12,
+  "seenShareOfTop": 0.173
+ }
+}
