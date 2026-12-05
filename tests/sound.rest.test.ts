@@ -171,7 +171,8 @@ describe("the job's guard", () => {
     expect(g.why).toContain("7 of its 30 charged");
     const held = make({ shop: new Set<string>() }).find((x) => x.key === "G1.01")!;
     expect(rest9Guard([], held, u, held.credits).why).toContain("is held");
-    expect(REST9.ceiling).toBe(7500);
+    expect(REST9.ceiling).toBe(11800); // the lead's mail B827 (2), Dec 5, 2026, 9:08 AM MT: it was 7,500
+    expect(REST9.ledgerMax).toBe(23000);
   });
 
   it("a second take: only for a unit that missed a check, only once, only after the whole first pass", () => {

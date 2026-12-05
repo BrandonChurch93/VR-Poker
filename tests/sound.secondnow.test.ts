@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 // @ts-expect-error a plain module with no types
-import { REST9, FIRST_SHIPS9, firstShips, restWalk, restSettings, secondWhySetting, secondWhyKit, secondNowOrder, rest9Guard, isRest9Row } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, FIRST_SHIPS9, firstShips, restWalk, restSettings, secondWhySetting, secondWhyKit, secondNowOrder, rest9Guard, isRest9Row, kitRemakeOf, secondWhyKitNow, tagWordsHeard } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
@@ -170,6 +170,46 @@ describe("a pair of the same words said, added on the lead's word (B778 (4))", (
     const row = "There's a bet. One stack to call, two to raise. Or toss your cards in to fold.";
     expect(hear(row, "There's a bet. One stack to call, two to raise, or toss your cards into fold.").pass).toBe(true);
     expect(hear(row, "There's a bet. One stack to call, two to raise, or toss your cards in the fold.").pass).toBe(false);
+  });
+});
+
+describe("the kit's remake right after a miss (the lead's mail B827 (2)), and a tag's word heard (B869 (2))", () => {
+  const note = (says: string, more = "") => `${more}${REST9.reason}: take 1 of 1; kept X.take1.wav; ${says}`;
+  const row = (id: string, n: string, charged = 10) => ({ row_id: id, kind: "voice", planned_credits: String(charged), credits_charged: String(charged), note: n });
+  const old = Array.from({ length: REST9.kitRemake.afterRows }, (_, i) => row(`old.${i}`, note("checks passed")));
+
+  it("a unit bought after B827 that missed has its one remake at once; one bought before it has not, but the owed one has; the three cues alone have none", () => {
+    const missed = note("check not passed: a line voiced alone is not heard with the same other word by both hearings");
+    expect(kitRemakeOf([...old, row("B8.10", missed)], unit("B8.10")).ok).toBe(true);
+    expect(kitRemakeOf([row("B8.10", missed), ...old], unit("B8.10")).ok).toBe(false);
+    expect(kitRemakeOf([row("B7.17", missed), ...old], unit("B7.17")).ok).toBe(true);
+    expect(kitRemakeOf([...old, row("B8.10", note("checks passed"))], unit("B8.10")).ok).toBe(false);
+    expect(kitRemakeOf([...old, row("B8.10", missed), row("B8.10", `remake of take 1 of 1: x; ${missed}`)], unit("B8.10")).ok).toBe(false);
+    for (const cue of REST9.kitRemake.none) expect(kitRemakeOf([...old, row(cue, missed)], unit(cue)).why).toContain("no remake");
+    expect(REST9.kitRemake.none).toEqual(["B2.r01", "D2.r02", "C10.r01"]);
+    // The guard takes it as a second take while first takes are still to come.
+    const u = unit("B8.10");
+    const g = rest9Guard([...old, row("B8.10", missed)], u, [u, unit("B9.01")], 10, { second: "failed check" });
+    expect(g.ok).toBe(true);
+    expect(g.note).toContain("the kit's remake at once after the miss");
+    expect(rest9Guard([row("B8.10", missed), ...old], u, [u, unit("B9.01")], 10, { second: "failed check" }).ok).toBe(false);
+  });
+
+  it("the why-line holds no verdict phrase and no semicolon, and says what the remake is", () => {
+    for (const u of [unit("B8.10"), { ...unit("rest.D1.m14"), how: "scene" }, { ...unit("F1.18"), first: 8 }]) {
+      const why = secondWhyKitNow({ unit: u, missed: "the words heard; check not passed" });
+      expect(why).not.toMatch(/checks passed|check not passed|;/);
+      expect(why).toContain("no third take");
+    }
+    expect(secondWhyKitNow({ unit: { ...unit("rest.D1.m14"), how: "scene" }, missed: "x" })).toContain("the whole scene");
+    expect(secondWhyKitNow({ unit: unit("B8.10"), missed: "x" })).toContain("a line voiced alone");
+  });
+
+  it("a tag's word heard in a take is named; a word the row itself says, or a short joining word, is not", () => {
+    expect(tagWordsHeard({ tags: ["[flat, deadpan]", "[flat, feeding him the line]"], spoken: ["Big."], heard: ["Flat. Big."] })).toEqual(["flat"]);
+    expect(tagWordsHeard({ tags: ["[stern, then soft]"], spoken: ["Those are for paying customers. Go ahead."], heard: ["Those are for paying customers. Then go ahead."] })).toEqual([]);
+    expect(tagWordsHeard({ tags: ["[gentle, final, kind]"], spoken: ["What kind?"], heard: ["What kind?"] })).toEqual([]);
+    expect(tagWordsHeard({ tags: ["[hopeful, resigned]", "[hopeful, knows the answer]"], spoken: ["Any chance?"], heard: ["Any chance? Knows the answer."] })).toEqual(["knows", "answer"]);
   });
 });
 

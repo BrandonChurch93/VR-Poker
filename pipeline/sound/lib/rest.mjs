@@ -11,7 +11,26 @@ import { textSent } from "./scene.mjs";
 
 export const REST9 = {
   reason: "the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)",
-  ceiling: 7500,
+  // The lead's mail B827 (2), Dec 5, 2026, 9:08 AM MT: "Job 3's ceiling is now 11,800: that keeps the ledger at or under
+  // 23,000 and 2,000 back for Brandon's asks once he has heard the rows ... Order: the owed remakes first (B7.17; C5.02
+  // only if (4) does not pass it), then your list as it stands, plays a night for each credit, each unit with its kit
+  // remake inside the line, no third take of anything ... Stop when the next unit does not fit." It was 7,500.
+  ceiling: 11800,
+  ledgerMax: 23000,
+  // The kit's remake, bought right after the miss (B827 (2); kit/11-TALK.md, section 7: "at once, once, logged with
+  // the reason ... A line voiced alone is remade alone"; a scene is its whole call again). `owed`: the remake the lead
+  // names as owed. `afterRows`: the ledger held 607 rows when B827 came; a unit whose first take is a later row has
+  // its remake so. `none`: the three cues bought alone have no remake (B827 (6)). `notRemade`: units set aside by
+  // hand, each with its cause (B869 (2): "a row in which a tag's word is spoken aloud comes to me with its old tag
+  // before a second call").
+  kitRemake: {
+    rule: "the lead's mail B827 (2), Dec 5, 2026",
+    owed: ["B7.17"],
+    afterRows: 607,
+    none: ["B2.r01", "D2.r02", "C10.r01"],
+    notRemade: {},
+    tagRule: "the lead's mail B869 (2), Dec 5, 2026",
+  },
   firstReportAt: 1500,
   // What a line made alone says it is of, in its cut's record and its ledger row (a review piece's key stands there otherwise).
   of: "rest9",
@@ -165,7 +184,9 @@ export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxChara
     // such a row is not kept and not bought twice in this pass (the lead's mails B597 and B612 (2)).
     const clause = keep.filter((id) => REST9.tagHeld.ids.includes(id));
     if (clause.length && !REST9.tagHeld.freed) held.push(`${clause.join(" ")}: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (${REST9.tagHeld.rule})`);
-    if (keep.every((id) => namedInScene.includes(id))) held.push(`its only rows without a voice (${keep.join(" ")}) have no word and were named stop-start in their scene's take: not kept, not bought twice in this pass (the lead's mails B597 and B612 (2), Dec 5, 2026)`);
+    // Not so a cue the lead names to be bought alone (B827 (6): "these three, by name, are bought alone, once each ...
+    // an exception to B687 (2)"): it stands in the list of rows that go first.
+    if (keep.every((id) => namedInScene.includes(id)) && !(how === "line" && first.includes(key))) held.push(`its only rows without a voice (${keep.join(" ")}) have no word and were named stop-start in their scene's take: not kept, not bought twice in this pass (the lead's mails B597 and B612 (2), Dec 5, 2026)`);
     units.push({ key, how, moment: moment?.id ?? null, ids, keep, characters, credits, plays: playsKept, mostPlayed: most, place, perCredit: playsKept / credits, held, first: how === "line" && first.includes(key) ? first.indexOf(key) : null });
   };
   // The rows ordered first are made alone, before any scene could take them in.
@@ -269,9 +290,11 @@ export const firstShips = (rows, key) => {
   const mine = rows.filter((r) => isRest9Row(r) && r.row_id === key && r.kind === "voice" && /\bkept [^\s;]+\.wav/.test(r.note));
   const not = (r) => r.note.lastIndexOf("check not passed") > r.note.lastIndexOf("checks passed");
   const missed = (r) => (/check not passed: ([^;]*)/.exec(r.note.slice(Math.max(0, r.note.lastIndexOf("check not passed")))) ?? [])[1] ?? "";
-  if (!FIRST_SHIPS9.keys.includes(key)) return { ok: false, why: `${key} is not a row the lead's mail names (${FIRST_SHIPS9.rule}).` };
   const first = mine.find((r) => !/^remake of take 1\b/.test(r.note));
   const remake = mine.find((r) => /^remake of take 1\b/.test(r.note));
+  // B827 (2): a line whose remake the kit bought at once after its miss stands under the kit's rule as the named rows do.
+  const kitNow = Boolean(remake && remake.note.includes(REST9.kitRemake.rule));
+  if (!FIRST_SHIPS9.keys.includes(key) && !kitNow) return { ok: false, why: `${key} is not a row the lead's mail names (${FIRST_SHIPS9.rule}).` };
   if (!first || !not(first)) return { ok: false, why: `${key} has no first take that missed a check.` };
   if (first.note.includes(FIRST_SHIPS9.says)) return { ok: false, why: `${key}'s first take has been measured again to ship so.` };
   if (missed(first).trim() !== FIRST_SHIPS9.check) return { ok: false, why: `${key}'s first take missed "${missed(first).trim()}", not only the check of the same other word: the kit's rule is for that check alone.` };
@@ -304,6 +327,42 @@ export const secondWhySetting = ({ unit, missed, lines }) => {
 
 /** The why-line of a remake the kit buys (the lead's mail B778). Pure; no verdict phrase, no semicolon. */
 export const secondWhyKit = ({ unit, missed }) => `failed check, ${String(missed).replace(/checks? (not )?passed/g, "check").replace(/;/g, ",")}. The second take (${REST9.secondNow.kit.rule}): ${REST9.secondNow.kit.why[unit.key]}`;
+
+/**
+ * May `unit` have the kit's remake right after its miss (B827 (2))? `rows`: the ledger. Yes where its one take is
+ * kept, measured and missed a check, it has had no remake, it is the owed one or its first take is a row bought after
+ * B827 came, it is none of the three cues bought alone, and it is not set aside by hand. Pure. Returns { ok, why }.
+ */
+export const kitRemakeOf = (rows, unit) => {
+  const K = REST9.kitRemake;
+  const mine = rows.filter((r) => isRest9Row(r) && r.row_id === unit.key);
+  const good = mine.filter((r) => (num(r.credits_charged) ?? 0) > 0 && !/failed call|refused|thrown away|cut off/i.test(r.note));
+  if (K.none.includes(unit.key)) return { ok: false, why: `${unit.key} is a cue bought alone, once: no remake (the lead's mail B827 (6)).` };
+  if (K.notRemade[unit.key]) return { ok: false, why: `${unit.key} is set aside: ${K.notRemade[unit.key]}.` };
+  if (good.length !== 1 || mine.some((r) => /^remake of take 1\b/.test(r.note))) return { ok: false, why: `${unit.key} has no single take to make again.` };
+  if (!(good[0].note.lastIndexOf("check not passed") > good[0].note.lastIndexOf("checks passed"))) return { ok: false, why: `${unit.key} missed no check.` };
+  if (!K.owed.includes(unit.key) && !(rows.indexOf(good[0]) >= K.afterRows)) return { ok: false, why: `${unit.key}'s take was bought before the lead's mail B827: its remake is not the kit's at once.` };
+  return { ok: true };
+};
+
+/** The why-line of the kit's remake bought right after a miss (B827 (2)). Pure; no verdict phrase, no semicolon. */
+export const secondWhyKitNow = ({ unit, missed }) => {
+  const what = unit.how !== "line" ? "the kit's one remake of a scene with a fault, the whole scene as the kit has it (kit/11-TALK.md, section 7)" : (unit.first ?? null) !== null ? "the kit's one remake of a row with no word made alone, alone, as sent the first time, no setting (kit/11-TALK.md, section 7)" : "the kit's one remake of a line voiced alone, alone, as sent the first time, no setting (kit/11-TALK.md, section 7, kit/addenda/009, section 5)";
+  return `failed check, ${String(missed).replace(/checks? (not )?passed/g, "check").replace(/;/g, ",")}. The second take (${REST9.kitRemake.rule}): ${what} -- nothing is changed in what is sent: the kit buys this remake at once, as one more draw, and there is no third take of anything`;
+};
+
+/**
+ * The words of a tone tag that a take is heard to say (B869 (2)). `tags`: every tag the rows have or had, brackets
+ * and all; `spoken`: the spoken words of every row of the unit; `heard`: what the hearings wrote. A tag's word counts
+ * when it has three letters or more, is not "then", "and" or "the", stands in no row's spoken words, and is heard as
+ * a whole word. Pure. Returns the words, each once.
+ */
+export const tagWordsHeard = ({ tags, spoken, heard }) => {
+  const words = (t) => String(t ?? "").toLowerCase().split(/[^a-z']+/).filter(Boolean);
+  const said = new Set(spoken.flatMap(words));
+  const got = new Set(heard.flatMap(words));
+  return [...new Set(tags.flatMap(words))].filter((w) => w.length >= 3 && !["then", "and", "the"].includes(w) && !said.has(w) && got.has(w));
+};
 
 /** The units whose one second take is bought now, in the lead's order (B766 (1), B778 (6)): the ten with the setting, the most spoken first, then the kit's remakes as B778 numbers them. Pure. */
 export const secondNowOrder = (units) => [
@@ -346,6 +405,7 @@ export const rest9Guard = (rows, unit, units, planned, { second = null, retry = 
     if (REST9.secondOnTheLeadsWord.keys.includes(unit.key)) return { ok: true, charged, sum: charged + planned, note: `remake of take 1 of 1: ${second}; ${REST9.reason}: the one second take, before the first pass is over on the lead's word (${REST9.secondOnTheLeadsWord.rule})` };
     if (REST9.secondNow.kit.keys.includes(unit.key)) return { ok: true, charged, sum: charged + planned, note: `remake of take 1 of 1: ${second}; ${REST9.reason}: the one second take, the kit's remake, before the first pass is over on the lead's word (${REST9.secondNow.kit.rule})` };
     if (REST9.secondNow.keys.includes(unit.key)) return { ok: true, charged, sum: charged + planned, note: `remake of take 1 of 1: ${second}; ${REST9.reason}: the one second take, before the first pass is over on the lead's word (${REST9.secondNow.rule})` };
+    if (kitRemakeOf(rows, unit).ok) return { ok: true, charged, sum: charged + planned, note: `remake of take 1 of 1: ${second}; ${REST9.reason}: the one second take, the kit's remake at once after the miss, on the lead's word (${REST9.kitRemake.rule})` };
     if (walk.buy.length) return { ok: false, charged, why: `the first pass is not over: ${walk.buy.length} units that fit the ceiling have no take yet (next: ${walk.buy[0].key}). A second take comes only after the whole first pass.` };
     return { ok: true, charged, sum: charged + planned, note: `remake of take 1 of 1: ${second}; ${REST9.reason}: the one second take, after the whole first pass` };
   }
