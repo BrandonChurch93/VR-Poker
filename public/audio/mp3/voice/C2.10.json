@@ -1,0 +1,93 @@
+{
+ "id": "C2.10",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "C2.10",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C2.10.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, courteous] Obliged.",
+ "scene": {
+  "file": "audio/voice/source/C2.10.take1.wav",
+  "start": 0.16,
+  "end": 1.1
+ },
+ "seconds": 0.94,
+ "words": {
+  "start": 0.14,
+  "end": 0.96
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.12,
+   "end": 0.14
+  },
+  {
+   "c": "O",
+   "start": 0.14,
+   "end": 0.16
+  },
+  {
+   "c": "b",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "c": "l",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "c": "i",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "c": "g",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "c": "e",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "c": "d",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "c": ".",
+   "start": 0.72,
+   "end": 0.96
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Obliged.",
+   "start": 0.14,
+   "end": 0.72
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "70433eb1944d01c0",
+  "sound": {
+   "from": 0.03,
+   "to": 0.82
+  },
+  "firstWordAfterSound": 0.11
+ }
+}

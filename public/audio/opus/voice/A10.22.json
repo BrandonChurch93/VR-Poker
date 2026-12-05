@@ -1,0 +1,289 @@
+{
+ "id": "A10.22",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.A10.m03",
+ "take": "rest.A10.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[generous, then backs off] Vince, I can pay you back! Next week.",
+ "scene": {
+  "file": "audio/voice/source/rest.A10.m03.take1.wav",
+  "start": 0,
+  "end": 3.055
+ },
+ "seconds": 3.055,
+ "words": {
+  "start": 0.24,
+  "end": 3.16
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.261,
+   "end": 0.261
+  },
+  {
+   "c": "V",
+   "start": 0.261,
+   "end": 0.362
+  },
+  {
+   "c": "i",
+   "start": 0.362,
+   "end": 0.402
+  },
+  {
+   "c": "n",
+   "start": 0.402,
+   "end": 0.482
+  },
+  {
+   "c": "c",
+   "start": 0.482,
+   "end": 0.523
+  },
+  {
+   "c": "e",
+   "start": 0.523,
+   "end": 0.543
+  },
+  {
+   "c": ",",
+   "start": 0.543,
+   "end": 0.543
+  },
+  {
+   "c": " ",
+   "start": 0.543,
+   "end": 0.904
+  },
+  {
+   "c": "I",
+   "start": 0.904,
+   "end": 0.925
+  },
+  {
+   "c": " ",
+   "start": 0.925,
+   "end": 1.005
+  },
+  {
+   "c": "c",
+   "start": 1.005,
+   "end": 1.065
+  },
+  {
+   "c": "a",
+   "start": 1.065,
+   "end": 1.085
+  },
+  {
+   "c": "n",
+   "start": 1.085,
+   "end": 1.105
+  },
+  {
+   "c": " ",
+   "start": 1.105,
+   "end": 1.166
+  },
+  {
+   "c": "p",
+   "start": 1.166,
+   "end": 1.206
+  },
+  {
+   "c": "a",
+   "start": 1.206,
+   "end": 1.246
+  },
+  {
+   "c": "y",
+   "start": 1.246,
+   "end": 1.266
+  },
+  {
+   "c": " ",
+   "start": 1.266,
+   "end": 1.306
+  },
+  {
+   "c": "y",
+   "start": 1.306,
+   "end": 1.347
+  },
+  {
+   "c": "o",
+   "start": 1.347,
+   "end": 1.367
+  },
+  {
+   "c": "u",
+   "start": 1.367,
+   "end": 1.387
+  },
+  {
+   "c": " ",
+   "start": 1.387,
+   "end": 1.467
+  },
+  {
+   "c": "b",
+   "start": 1.467,
+   "end": 1.588
+  },
+  {
+   "c": "a",
+   "start": 1.588,
+   "end": 1.608
+  },
+  {
+   "c": "c",
+   "start": 1.608,
+   "end": 1.688
+  },
+  {
+   "c": "k",
+   "start": 1.688,
+   "end": 1.728
+  },
+  {
+   "c": "!",
+   "start": 1.728,
+   "end": 1.728
+  },
+  {
+   "c": " ",
+   "start": 1.728,
+   "end": 2.311
+  },
+  {
+   "c": "N",
+   "start": 2.311,
+   "end": 2.372
+  },
+  {
+   "c": "e",
+   "start": 2.372,
+   "end": 2.412
+  },
+  {
+   "c": "x",
+   "start": 2.412,
+   "end": 2.472
+  },
+  {
+   "c": "t",
+   "start": 2.472,
+   "end": 2.492
+  },
+  {
+   "c": " ",
+   "start": 2.492,
+   "end": 2.573
+  },
+  {
+   "c": "w",
+   "start": 2.573,
+   "end": 2.613
+  },
+  {
+   "c": "e",
+   "start": 2.613,
+   "end": 2.713
+  },
+  {
+   "c": "e",
+   "start": 2.713,
+   "end": 2.733
+  },
+  {
+   "c": "k",
+   "start": 2.733,
+   "end": 2.754
+  },
+  {
+   "c": ".",
+   "start": 2.754,
+   "end": 2.754
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Vince,",
+   "start": 0.261,
+   "end": 0.543
+  },
+  {
+   "w": "I",
+   "start": 0.904,
+   "end": 0.925
+  },
+  {
+   "w": "can",
+   "start": 1.005,
+   "end": 1.105
+  },
+  {
+   "w": "pay",
+   "start": 1.166,
+   "end": 1.266
+  },
+  {
+   "w": "you",
+   "start": 1.306,
+   "end": 1.387
+  },
+  {
+   "w": "back!",
+   "start": 1.467,
+   "end": 1.728
+  },
+  {
+   "w": "Next",
+   "start": 2.311,
+   "end": 2.492
+  },
+  {
+   "w": "week.",
+   "start": 2.573,
+   "end": 2.754
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "868b1c7595dde37b",
+  "sound": {
+   "from": 0.02,
+   "to": 2.94
+  },
+  "firstWordAfterSound": 0.241,
+  "movedBy": {
+   "start": {
+    "w": "Next",
+    "by": 0.071,
+    "timing": 2.24,
+    "tool": 2.311
+   },
+   "end": {
+    "w": "week.",
+    "by": 0.366,
+    "timing": 3.12,
+    "tool": 2.754
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "week."
+  ]
+ }
+}

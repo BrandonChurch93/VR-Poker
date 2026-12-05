@@ -18,9 +18,26 @@ export const REST9 = {
   // The lead's mail B514 (5), Dec 5, 2026, 12:43 AM MT: "One thing stops the buying: a charge more than 10 in 100
   // over the plan's number for that call."
   chargeOverPlanStops: 0.1,
+  // The lead's mail B612 (4), Dec 5, 2026, 4:09 AM MT: "Second takes are bought for F1.31 and F1.05 only (planned 20
+  // and 31), each with its bracket rewritten for one unbroken run ... One take each. If the take is named again, stop
+  // and report; no third take without my word." Read by the sound owner as an order for now, said to the lead at
+  // 4:16 AM MT: these two alone may have their one second take before the first pass is over.
+  // The lead's mail B637 (1), 4:29 AM MT: "then the two second takes (F1.31, F1.05) and A6.18's (8 credits planned)
+  // in one run; then the loop goes on with the rows left".
+  secondOnTheLeadsWord: { rule: "the lead's mails B612 (4) and B637 (1), Dec 5, 2026", keys: ["F1.31", "F1.05", "A6.18"] },
   // The three kinds of night of the joiner's table, each counted alike in the order (this owner's choice, told to the lead).
   runs: ["first", "later", "doing"],
 };
+
+/**
+ * The lead's ruling B626 (a), Dec 5, 2026, 4:22 AM MT: "say whether your gate lets a shipped row be taken out before
+ * its replacement is in. From now on it does not: the old file stays until the new one passes; a test holds it."
+ * (Until then it did: A6.18 left the list at 3:14 AM MT by B559 (3) and waits, silent with its caption, for its
+ * second take.) What `ship` does with a row: `inList` its entry and files stand in the list of what ships; `passes`
+ * its unit's take passed its checks; `held` it is held for its words (B544 (5)). Pure.
+ */
+export const B626 = { rule: "the lead's ruling B626 (a), Dec 5, 2026", stays: "stays", ships: "ships", out: "out" };
+export const shipOrStay = ({ inList, passes, held }) => (passes && !held ? B626.ships : inList ? B626.stays : B626.out);
 
 /** The parts of the script whose rows are the shop's: none of them is bought unless its id is on the lead's list. */
 export const SHOP_PARTS = ["G", "H"];
@@ -49,8 +66,12 @@ export const playsOf = (playRow, runs = REST9.runs) => (playRow ? runs.reduce((t
  * answer each other in one performance (kit/11-TALK.md, section 7); only the rows without a voice are cut and kept
  * from it. A moment that answers a row (`reply_to`) is one scene: the row answered, then the moment's replies.
  * Returns units sorted in the order of buying, each { key, how, ids, keep, characters, credits, plays, place, held }.
+ *
+ *   first: ids the lead ordered bought first, in his order (B582 (1), B591: the rows with no word that a man's body
+ *   laughs to). Each is a unit alone at the head of the order, whatever the table's plays say of it (`first`: its
+ *   place in that list; null on every other unit).
  */
-export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxCharacters }) => {
+export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxCharacters, first = [] }) => {
   const byId = new Map(lines.map((l) => [l.id, l]));
   const playById = new Map(plays.map((p) => [p.id, p]));
   const chars = (id) => textSent(byId.get(id)).length;
@@ -74,8 +95,10 @@ export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxChara
     const held = [];
     if (notOnList.length) held.push(`shop rows not on the lead's list: ${notOnList.join(" ")}`);
     if (characters > maxCharacters) held.push(`${characters} characters, over elevenlabs.dialogueMaxCharacters (${maxCharacters}): it is cut into scenes first`);
-    units.push({ key, how, moment: moment?.id ?? null, ids, keep, characters, credits, plays: playsKept, mostPlayed: most, place, perCredit: playsKept / credits, held });
+    units.push({ key, how, moment: moment?.id ?? null, ids, keep, characters, credits, plays: playsKept, mostPlayed: most, place, perCredit: playsKept / credits, held, first: how === "line" && first.includes(key) ? first.indexOf(key) : null });
   };
+  // The rows ordered first are made alone, before any scene could take them in.
+  for (const id of first) if (byId.has(id) && speaks(byId.get(id)) && !voiced.has(id)) add(id, "line", [id], inMoment.get(id) ?? null);
   for (const m of moments) {
     if (!conversation(m)) continue;
     const ids = (m.entries ?? []).map((e) => e.id).filter((id) => byId.has(id) && speaks(byId.get(id)));
@@ -88,7 +111,8 @@ export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxChara
   }
   // The most plays in a night for each credit first; among equals the cheaper, then the script's order.
   const order = new Map(lines.map((l, i) => [l.id, i]));
-  return units.sort((a, b) => b.place - a.place || a.credits - b.credits || order.get(a.keep[0]) - order.get(b.keep[0]));
+  const head = (u) => (u.first === null ? Infinity : u.first);
+  return units.sort((a, b) => (head(a) !== head(b) ? head(a) - head(b) : b.place - a.place || a.credits - b.credits || order.get(a.keep[0]) - order.get(b.keep[0])));
 };
 
 /**
@@ -105,7 +129,7 @@ export const restWalk = (units, ceiling, spent = 0) => {
   let credits = spent;
   for (const u of units) {
     if (u.held.length) held.push(u);
-    else if (!(u.plays > 0)) unplayed.push(u); // no night of the table speaks it: it puts a voice on nothing a player hears
+    else if (!(u.plays > 0) && (u.first ?? null) === null) unplayed.push(u); // no night of the table speaks it: it puts a voice on nothing a player hears (a row the lead ordered first is bought whatever the table says: the bodies laugh to it)
     else if (credits + u.credits <= ceiling) {
       buy.push(u);
       credits += u.credits;
@@ -159,6 +183,7 @@ export const rest9Guard = (rows, unit, units, planned, { second = null, retry = 
     if (!good.length) return { ok: false, charged, why: `${unit.key} has no take to make again.` };
     if (good.length > 1 || mine.some((r) => /^remake of take 1\b/.test(r.note))) return { ok: false, charged, why: `${unit.key} has had its one second take.` };
     if (!(good[0].note.lastIndexOf("check not passed") > good[0].note.lastIndexOf("checks passed"))) return { ok: false, charged, why: `${unit.key} missed no check: a second take is only for a line that misses a check.` };
+    if (REST9.secondOnTheLeadsWord.keys.includes(unit.key)) return { ok: true, charged, sum: charged + planned, note: `remake of take 1 of 1: ${second}; ${REST9.reason}: the one second take, before the first pass is over on the lead's word (${REST9.secondOnTheLeadsWord.rule})` };
     if (walk.buy.length) return { ok: false, charged, why: `the first pass is not over: ${walk.buy.length} units that fit the ceiling have no take yet (next: ${walk.buy[0].key}). A second take comes only after the whole first pass.` };
     return { ok: true, charged, sum: charged + planned, note: `remake of take 1 of 1: ${second}; ${REST9.reason}: the one second take, after the whole first pass` };
   }

@@ -18,6 +18,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { hearing, twoHearings, readSameWords } from "./lib/words.mjs";
 import { sendsNoWord } from "./lib/scene.mjs";
+import { isLaughToken } from "./lib/laugh.mjs";
 
 export const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 export const MODELS = ["small.en", "medium.en"];
@@ -88,7 +89,13 @@ export const hearCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), only =
     const noWord = sentNoWord(c);
     const spoken = !noWord ? row.spoken ?? row.text ?? "" : "";
     const asksWordless = noWord || Boolean(row.sound_lead || row.sound_mid || row.tag);
-    return hearing({ spoken, heard: h.text, wordless: asksWordless, before: i > 0 ? rowOf(list[i - 1].id).spoken ?? "" : "", after: [i + 1 < list.length ? rowOf(list[i + 1].id).spoken ?? "" : "", c.wordsCutAway?.words ?? ""].join(" ").trim(), direction: row.tag ?? "", same, syllables: wordless.syllables });
+    // A row that was sent with no word and made alone (B582 (1), B591): a laugh the tool writes in one piece
+    // ("Ahahaha", "Hehehehe") is the row's sound and no word, as lib/laugh.mjs set down for C6.21 before its call 2.
+    // Written with hyphens inside it ("A-ha-ha-ha") it is the same one piece.
+    const alone = noWord && c.made === "one line alone";
+    const pieces = alone ? String(h.text ?? "").split(/\s+/).map((w) => (isLaughToken(w.replace(/[^\p{L}]/gu, "")) ? w.replace(/[^\p{L}]/gu, "").toLowerCase() : w)) : [];
+    const written = pieces.filter((w) => isLaughToken(w) && /^[a-z]+$/.test(w));
+    return hearing({ spoken, heard: alone ? pieces.join(" ") : h.text, wordless: asksWordless, before: i > 0 ? rowOf(list[i - 1].id).spoken ?? "" : "", after: [i + 1 < list.length ? rowOf(list[i + 1].id).spoken ?? "" : "", c.wordsCutAway?.words ?? ""].join(" ").trim(), direction: row.tag ?? "", same, syllables: written.length ? [...wordless.syllables, ...written] : wordless.syllables });
   };
   const first = hearFiles(cuts.map(fileOf), MODELS[0], data);
   const firstOf = new Map(cuts.map((c) => [c.id, one(c, first.get(fileOf(c)))]));

@@ -1,0 +1,12 @@
+{
+ "what": "Rows that are not of Job 3 and that the lead put on the listen-first list by name. Read by pipeline/sound/listenfirst.mjs. Each reason is a measured number (MEASURED) or a tool's words (STATED), never a judgement of how the row sounds.",
+ "rows": [
+  {
+   "id": "D1.r03",
+   "by": "the lead's mail B602 (4a), Dec 5, 2026, 3:54 AM MT",
+   "reasons": [
+    "four short sounds after the row's one run (the lead's mail B602 (4a)): MEASURED on the cut (2.280 s), by the measure of pipeline/sound/lib/noword.mjs: 5 bursts of 1.11, 0.06, 0.05, 0.03, 0.01 s, gaps of 0.17, 0.19, 0.23, 0.25 s. The four short ones start at 1.33, 1.58, 1.86 and 2.14 s, 0.25 to 0.28 s from one start to the next, and fall from 12.9 to 20.8 dB under the cut's loudest 10 ms. Where they sit in frequency: their strongest part is at 562 to 645 Hz and 28 to 60 in 100 of their energy lies between 300 and 1,000 Hz; the run before them is strongest at 808 Hz with 32 in 100 there and 55 in 100 between 1,000 and 3,000 Hz; 1 in 100 or less of any of them lies over 8,000 Hz. So they sit in the voice's band, lower than the run, and are not hiss. What the two hearings write (STATED by a tool, faster-whisper, Dec 5, 2026): on the whole cut small.en \"Hahahaha\", medium.en \"Hahahahaha\"; on the cut from 1.25 s on, where only the four are, small.en \"Hahaha.\", medium.en \"Heh heh heh heh.\". No silence between them reaches 0.3 s, so the 0.3 s number of B591 did not name the row. The check that took its place (the lead's mail B612 (2), 4:09 AM MT) names it stop-start by (d): four bursts shorter than 0.25 s stand in a row (they make 12 in 100 of the voiced time). It is NOT cut and stands in the list (the lead's mail B612 (6)): the tail falls 13 to 21 dB with gaps near 0.2 s, which reads on paper as a sound dying away, and the file is joined. Played to Brandon in Test Talk 03, The Mustache (Review stop 2, Dec 2, 2026), with these same bytes; whether he played that file is UNKNOWN (the lead's mail B622 (6)). What they are to an ear is UNKNOWN."
+   ]
+  }
+ ]
+}

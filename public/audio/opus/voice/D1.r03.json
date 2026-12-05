@@ -38,5 +38,103 @@
    "to": 2.16
   },
   "firstWordAfterSound": null
+ },
+ "bursts": [
+  [
+   0.05,
+   1.16
+  ],
+  [
+   1.33,
+   1.39
+  ],
+  [
+   1.58,
+   1.63
+  ],
+  [
+   1.86,
+   1.89
+  ],
+  [
+   2.14,
+   2.15
+  ]
+ ],
+ "level30": [
+  -55.4,
+  -38.4,
+  -31.5,
+  -28.7,
+  -21.3,
+  -16,
+  -25.6,
+  -24.2,
+  -23.9,
+  -24.9,
+  -20.4,
+  -16.6,
+  -20,
+  -30.6,
+  -28.6,
+  -29.1,
+  -28.6,
+  -31.4,
+  -17.5,
+  -18.8,
+  -33.5,
+  -33.4,
+  -33.6,
+  -33.1,
+  -35.2,
+  -25.4,
+  -17.5,
+  -26.5,
+  -41.4,
+  -41,
+  -38.7,
+  -40.2,
+  -35.5,
+  -22.9,
+  -26.3,
+  -46.6,
+  -44.9,
+  -44.8,
+  -47.7,
+  -54.7,
+  -31,
+  -33.5,
+  -52.2,
+  -49.7,
+  -53,
+  -61.2,
+  -68.8,
+  -38.3,
+  -31.9,
+  -52.3,
+  -63,
+  -62.7,
+  -65.3,
+  -74.1,
+  -81.4,
+  -45.5,
+  -37.4,
+  -59.7,
+  -71,
+  -71.8,
+  -76.3,
+  -82.7,
+  -86.9,
+  -58.7,
+  -40.9,
+  -68.5,
+  -79.4,
+  -83.5
+ ],
+ "faceFieldsBy": {
+  "rule": "the lead's mails B612 (5) and B622 (5), Dec 5, 2026",
+  "bursts": "[start, end] in seconds from the file's start; slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined: the stop-start check's own count",
+  "level30": "number i is the mean level (RMS, dB against full scale) of the cut from i/30 s to (i+1)/30 s; pure silence reads -100",
+  "of": "the cut under audio/voice/cuts/, before the game's own gain for the row. MEASURED; UNKNOWN how it sounds"
  }
 }

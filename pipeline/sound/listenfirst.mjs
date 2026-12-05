@@ -5,7 +5,8 @@
 // a cut at the silence between two sayings, words placed by a hearing, a late first word, a level held by its
 // peak), and adds what is measured here on the take's sound and stands nowhere else:
 //   - a one-word take with a short sound after its word (less than B559.wordSoundSeconds: not a second saying);
-//   - a cut whose last sound was counted as the word's own stop and release (B559 (2)).
+//   - a cut whose last sound was counted as the word's own stop and release (B559 (2));
+//   - every row with no word that was bought alone and first on the lead's word (B582 (1), B591), with its bursts.
 // Nobody in the build can hear: every reason is a number or a tool's words, never that a line is good or bad.
 // Run: node pipeline/sound/listenfirst.mjs [--write]   (writes pipeline/sound/reports/listen-first-job3.md and .json)
 import fs from "node:fs";
@@ -14,6 +15,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { oneWordTwice, wordsSpoken, B559 } from "./halves.mjs";
 import { REST9 } from "./lib/rest.mjs";
+import { noWordReasons, MEASURED_AGAIN } from "./lib/noword.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const f3 = (x) => Number(x).toFixed(3);
@@ -25,6 +27,14 @@ export const measuredReasons = (cut, spoken, take) => {
     const r = oneWordTwice(take.samples, take.rate, spoken);
     if (r.applies && !r.twice && r.silence) out.push(`a one-word take with a short sound after its word (MEASURED): ${f3(r.soundBefore)} s of sound, a silence of ${f3(r.silence)} s, then ${f3(r.soundAfter)} s of sound; less than ${B559.wordSoundSeconds} s is not counted as a second saying of the word (${B559.rule}, point 3; the number is the sound owner's). UNKNOWN what the short sound is`);
   }
+  // A row with no word, bought alone and first (B582 (1): "each in the listen-first list"). Its reason is the one
+  // its cut's record carries: its bursts, measured, and that nobody has heard it.
+  // Written here from the bursts its record carries, so that every such row has its length and what the four lines
+  // of B612 (2) say of it, and a row over 6.0 s is marked with its length (B612 (3), (5)).
+  if (cut.noWord?.bursts && typeof cut.seconds === "number") out.push(...noWordReasons(cut.noWord.bursts, cut.seconds));
+  else if (cut.noWord?.listenFirst) out.push(cut.noWord.listenFirst);
+  // The lead's mails B612 (3) and B637 (2): "marked as first takes kept by the bursts, with a snort or a cough UNKNOWN to the tool".
+  if (MEASURED_AGAIN.keys.includes(cut.id)) out.push(`a first take kept whole by its bursts (the lead's mails B612 (3) and B637 (2)): it missed the 0.3 s number of B591 and was measured again with no call by the four lines of B612 (2), which do not name it (MEASURED). Both hearings write only "ha" on it (STATED by a tool): no word of its bracket is heard. The tool writes no token for a snort or a cough: UNKNOWN whether it holds one`);
   const kept = cut.halves?.b544?.measures?.[cut.halves?.kept];
   if (kept?.release) out.push(`the stretch kept ends in a short sound counted as the word's own stop and release (MEASURED; ${B559.rule}, point 2): ${f3(kept.release.seconds)} s of sound after a quiet of ${f3(kept.release.quietBefore)} s. UNKNOWN to the build whether it is the release or a breath`);
   return out;
@@ -39,6 +49,8 @@ const samplesOf = (wav) => {
   const raw = spawnSync("ffmpeg", ["-v", "error", "-i", wav, "-f", "s16le", "-ac", "1", "-"], { maxBuffer: 1 << 28 }).stdout;
   return { rate, samples: new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + (raw.length & ~1))) };
 };
+
+export const ALSO = "pipeline/sound/rest/listen-also.json";
 
 export function listenFirstJob3(base = root) {
   const m = JSON.parse(fs.readFileSync(path.join(base, "public/audio/manifest.json"), "utf8"));
@@ -60,11 +72,18 @@ export function listenFirstJob3(base = root) {
   }
   rows.sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
   const withFile = (m.record?.voice ?? []).filter((v) => { const f = path.join(cutsDir, `${v.id}.json`); return fs.existsSync(f) && ofJob3(JSON.parse(fs.readFileSync(f, "utf8"))); }).length;
-  return { rows, withFile };
+  // Rows that are not of Job 3 and that the lead put on this list by name, each with its line (pipeline/sound/rest/listen-also.json).
+  const alsoFile = path.join(base, ALSO);
+  const also = (fs.existsSync(alsoFile) ? JSON.parse(fs.readFileSync(alsoFile, "utf8")).rows : []).map((a) => {
+    const v = (m.record?.voice ?? []).find((x) => x.id === a.id);
+    const line = lines.get(a.id);
+    return { id: a.id, speaker: v?.speaker ?? line?.speaker ?? "", spoken: line?.spoken ?? "", files: Object.values(v?.files ?? {}).map((x) => x.file), reasons: [...(byId.get(a.id)?.why ?? []), ...a.reasons], by: a.by };
+  });
+  return { rows, withFile, also };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { rows, withFile } = listenFirstJob3();
+  const { rows, withFile, also } = listenFirstJob3();
   const head = (w) => String(w).split(/[:(]/)[0].trim();
   const kinds = new Map();
   for (const r of rows) for (const w of r.reasons) kinds.set(head(w), [...(kinds.get(head(w)) ?? []), r.id]);
@@ -83,11 +102,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     "",
     ...rows.flatMap((r) => [`- \`${r.id}\` ${r.speaker}, "${r.spoken}" (${r.files.map((f) => `\`${f}\``).join(", ")})`, ...r.reasons.map((w) => `    - ${w}`)]),
     "",
+    ...(also.length ? ["## Named by the lead, not of Job 3", "", `Rows made before Job 3 that the lead put on this list by name (\`${ALSO}\`).`, "", ...also.flatMap((r) => [`- \`${r.id}\` ${r.speaker}, "${r.spoken}" (${r.files.map((f) => `\`${f}\``).join(", ")}); ${r.by}`, ...r.reasons.map((w) => `    - ${w}`)]), ""] : []),
   ].join("\n");
   if (process.argv.includes("--write")) {
     const dir = path.join(root, "pipeline/sound/reports");
     fs.writeFileSync(path.join(dir, "listen-first-job3.md"), out);
-    fs.writeFileSync(path.join(dir, "listen-first-job3.json"), JSON.stringify({ rows: rows.length, withFile, list: rows }, null, 2) + "\n");
-    console.log(`Wrote pipeline/sound/reports/listen-first-job3.md and .json: ${rows.length} of ${withFile} rows.`);
+    fs.writeFileSync(path.join(dir, "listen-first-job3.json"), JSON.stringify({ rows: rows.length, withFile, list: rows, also }, null, 2) + "\n");
+    console.log(`Wrote pipeline/sound/reports/listen-first-job3.md and .json: ${rows.length} of ${withFile} rows${also.length ? `, and ${also.length} named by the lead that are not of Job 3` : ""}.`);
   } else console.log(out);
 }
