@@ -13,7 +13,7 @@ import { helpOnWrist } from "./help";
 import { capMetresFor, turnedTo } from "./placer";
 import { captionRows, playerCardsBox } from "./system";
 import { ui } from "./tuning";
-import { RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
+import { captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
 import { buildWatch3D, WATCH_LOCAL_POS } from "./watch3d";
 
 const turnByQ = (v: Vec3, q: readonly [number, number, number, number]): Vec3 => {
@@ -29,6 +29,9 @@ const turnByQ = (v: Vec3, q: readonly [number, number, number, number]): Vec3 =>
 };
 
 const KEEP = 24;
+
+/** Physical thickness of a caption card body (B401 1c: 6 mm, visible from side angles, casts no shadow). */
+export const CAPTION_THICKNESS_M = 0.006;
 
 /** A texture of a card of words: the bytes as they are, top row first, in sRGB. */
 export const textureOf = (card: WordCard): THREE.DataTexture => {
@@ -88,7 +91,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     return have;
   };
 
-  const sheet = (name: string, overAll: boolean, roomLit = false): THREE.Object3D => {
+  const sheet = (name: string, overAll: boolean, roomLit = false, emissiveFloor = 0, castShadow = true): THREE.Object3D => {
     if (roughBatch) {
       // Logical pose proxy on rough tier (0 draw calls; pixels are drawn by the two batched meshes).
       const proxy = new THREE.Object3D();
@@ -100,12 +103,12 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     const material = roomLit
       ? new THREE.MeshStandardMaterial({
           color: 0xffffff,
-          emissive: 0x000000,
-          emissiveIntensity: 0,
+          emissive: emissiveFloor > 0 ? 0xffffff : 0x000000,
+          emissiveIntensity: emissiveFloor,
           roughness: 0.88,
           metalness: 0.0,
           transparent: true,
-          depthWrite: true,
+          depthWrite: !overAll,
           depthTest: !overAll,
           side: THREE.DoubleSide,
         })
@@ -114,9 +117,12 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     mesh.name = name;
     mesh.visible = false;
     mesh.frustumCulled = false;
-    if (roomLit) {
+    if (roomLit && castShadow) {
       mesh.castShadow = true;
       mesh.receiveShadow = true;
+    } else {
+      mesh.castShadow = false;
+      mesh.receiveShadow = false;
     }
     mesh.renderOrder = overAll ? 1000 : 900;
     group.add(mesh);
@@ -127,6 +133,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       const m = (obj as THREE.Mesh).material as THREE.MeshBasicMaterial | THREE.MeshStandardMaterial;
       if (m.map !== texture) {
         m.map = texture;
+        if (m instanceof THREE.MeshStandardMaterial && m.emissiveIntensity > 0) {
+          m.emissiveMap = texture;
+        }
         m.needsUpdate = true;
       }
     } else {
@@ -135,8 +144,35 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     obj.visible = true;
   };
 
-  // A caption is never hidden by a glass or a sleeve; the cards on the wrist and under the fan are things of the room.
-  const captionSheets = Object.keys(c.elevenlabs.voices).map((man) => sheet(`ui.caption.${man}`, true));
+  // B401 1(b), 1(c): Captions are printed cards shaded by the room's lamp with a self-lit floor keeping >= 7:1 lamp-out,
+  // backed by a 6 mm 3D body with lit edge faces; neither front nor body casts any shadow on hands or cards.
+  const captionSheets = Object.keys(c.elevenlabs.voices).map((man) => sheet(`ui.caption.${man}`, true, true, 0.42, false));
+  const captionBodyGeom = roughBatch ? null : new THREE.BoxGeometry(1, 1, 1);
+  const captionBodyMat = roughBatch
+    ? null
+    : new THREE.MeshStandardMaterial({
+        color: 0x3b281c,
+        emissive: 0x1a1009,
+        emissiveIntensity: 0.18,
+        roughness: 0.72,
+        metalness: 0.04,
+        depthTest: false,
+        depthWrite: false,
+        side: THREE.FrontSide,
+      });
+  const captionBodies = roughBatch
+    ? []
+    : Object.keys(c.elevenlabs.voices).map((man) => {
+        const body = new THREE.Mesh(captionBodyGeom!, captionBodyMat!);
+        body.name = `ui.caption.${man}.body`;
+        body.visible = false;
+        body.frustumCulled = false;
+        body.castShadow = false;
+        body.receiveShadow = false;
+        body.renderOrder = 999;
+        group.add(body);
+        return body;
+      });
   const helpSheet = sheet("ui.help", false, true);
   // Thin cream cardstock backing behind the folded-out help card, 100% lit by the room (no self-light).
   const helpBack = roughBatch
@@ -178,7 +214,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     faces.set(man, picture);
     evictSpeaker(man);
   };
-  // Load built-head portrait renders when running in a browser (Sal's head is built on main; Vince and Donnie stay stand-ins until joined).
+  // Load built-head portrait renders for all three men (Sal, Vince, Donnie) when running in a browser.
+  // All three are rendered by one studio script (tools/render-portraits.mjs) with identical framing,
+  // ground, and lighting and zero second grading (B401 item 2).
   const portraitLoads: Promise<void>[] = [];
   if (typeof window !== "undefined" && typeof Image !== "undefined" && typeof document !== "undefined") {
     const loadPortrait = (man: string, url: string) =>
@@ -202,10 +240,10 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         img.src = url;
       });
     portraitLoads.push(loadPortrait("Sal", "/assets/ui/portrait-sal.png"));
+    portraitLoads.push(loadPortrait("Vince", "/assets/ui/portrait-vince.png"));
+    portraitLoads.push(loadPortrait("Donnie", "/assets/ui/portrait-donnie.png"));
   }
   const ready = Promise.all(portraitLoads).then(() => undefined);
-  // Vince and Donnie remain stand-ins in the register until their built heads are joined.
-  if (c.captions.facePicture) standIn("table.words.caption-face-pictures");
 
   const watch3d = roughBatch ? null : buildWatch3D(stage, ctx);
 
@@ -231,7 +269,22 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     if (roughUnlit) roughUnlit.begin();
 
     // Captions, where the ui system hung them. Switched off by the address in a capture (captions.captureSwitch).
+    let lampOn = true;
+    if (roughUnlit) {
+      let top: THREE.Object3D = stage.root;
+      while (top.parent) top = top.parent;
+      let sawLamp = false;
+      let anyLit = false;
+      top.traverse((o) => {
+        if ((o as THREE.SpotLight).isSpotLight || (o as THREE.PointLight).isPointLight) {
+          sawLamp = true;
+          if ((o as THREE.Light).intensity > 0.01 && o.visible) anyLit = true;
+        }
+      });
+      if (sawLamp) lampOn = anyLit;
+    }
     captionSheets.forEach((s) => (s.visible = false));
+    captionBodies.forEach((b) => (b.visible = false));
     if (frame.captions && u.captionsOn) {
       u.captions.forEach((caption, i) => {
         const s = captionSheets[i];
@@ -249,9 +302,24 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         s.position.fromArray(caption.place.p);
         s.quaternion.fromArray(caption.place.q);
         s.scale.set(caption.place.widthM, caption.place.heightM, 1);
+        const normal = turnByQ([0, 0, 1], caption.place.q);
+        const body = captionBodies[i];
+        if (body) {
+          const backOff = CAPTION_THICKNESS_M * 0.5 + 0.0004;
+          body.position.set(
+            caption.place.p[0] - normal[0] * backOff,
+            caption.place.p[1] - normal[1] * backOff,
+            caption.place.p[2] - normal[2] * backOff,
+          );
+          body.quaternion.fromArray(caption.place.q);
+          body.scale.set(caption.place.widthM, caption.place.heightM, CAPTION_THICKNESS_M);
+          body.visible = true;
+        }
         if (roughUnlit) {
           s.updateMatrix();
-          roughUnlit.addQuad(i, capKey, card.pixels, s.matrix);
+          roughUnlit.addCaptionSides(s.matrix, CAPTION_THICKNESS_M, caption.place.p, caption.place.q, lampOn);
+          const tint = captionRoomTint(caption.place.p, normal, lampOn);
+          roughUnlit.addQuad(i, capKey, card.pixels, s.matrix, tint);
         }
       });
     }

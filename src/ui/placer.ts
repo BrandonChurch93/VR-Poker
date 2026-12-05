@@ -33,6 +33,8 @@ export interface PlacerInput {
   speaker: Box;
   /** Every face that must stay clear: the three men's (the speaker's among them). */
   faces: Box[];
+  /** Additional room boxes captions must not cover (men's hands, held fans, serve landings). */
+  obstacles?: Box[];
   /** The player's cards, or null when he has none. */
   cards: Box | null;
   /** Captions already hanging (boxOfPlacement), when two men speak at once: this one keeps off them too. */
@@ -170,11 +172,15 @@ export const boxOfPlacement = (placed: Pick<Placement, "p" | "q" | "widthM" | "h
   return { min: of(Math.min), max: of(Math.max) };
 };
 
-export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): boolean => {
-  const { view } = input;
+/** The rectangle a hanging caption covers on the view; null when behind the eyes. */
+export const rectOfPlacement = (view: SeatView, placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): Rect | null => {
   const pts = cornersOfPlacement(placed);
-  if (pts.some((p) => seen(view, p)[2] <= NEAR)) return false;
-  const rect = rectOfPoints(view, pts);
+  if (pts.some((p) => seen(view, p)[2] <= NEAR)) return null;
+  return rectOfPoints(view, pts);
+};
+
+export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): boolean => {
+  const rect = rectOfPlacement(input.view, placed);
   return rect !== null && clearOf(input, rect);
 };
 
@@ -202,6 +208,11 @@ const clearOf = (input: PlacerInput, rect: Rect, room = 0, held = 0): boolean =>
   for (const face of input.faces) {
     const r = rectOfBox(input.view, face);
     if (r && overlaps(rect, r, off)) return false;
+  }
+  const obsOff = Math.tan(rad(ui.caption.marginDegrees + Math.max(room, 4.5)));
+  for (const obs of input.obstacles ?? []) {
+    const r = rectOfBox(input.view, obs);
+    if (r && overlaps(rect, r, obsOff)) return false;
   }
   for (const other of input.taken ?? []) {
     const r = rectOfBox(input.view, other);
@@ -315,6 +326,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     // would lie over, as a share of the card's own area on the view.
     const rects = {
       faces: [...input.faces, input.speaker].map((f) => rectOfBox(view, f)).filter((r): r is Rect => r !== null),
+      obstacles: (input.obstacles ?? []).map((o) => rectOfBox(view, o)).filter((r): r is Rect => r !== null),
       cards: input.cards ? [rectOfBox(view, input.cards)].filter((r): r is Rect => r !== null) : [],
       taken: (input.taken ?? []).map((o) => rectOfBox(view, o)).filter((r): r is Rect => r !== null),
     };
@@ -326,7 +338,13 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       const outside = 1 - shared(r, bounds) / area;
       const dx = Math.abs(x - wantX);
       const dy = y - wantY;
-      const cost = outside * t.forced.outside + over(rects.faces) * t.forced.face + over(rects.cards) * t.forced.cards + over(rects.taken) * t.forced.taken + (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy)) * t.forced.far;
+      const cost =
+        outside * t.forced.outside +
+        over(rects.faces) * t.forced.face +
+        over(rects.obstacles) * 25 +
+        over(rects.cards) * t.forced.cards +
+        over(rects.taken) * t.forced.taken +
+        (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy)) * t.forced.far;
       if (!best || cost < best.cost) best = { cost, x, y };
     };
     // The card's middle is kept far enough inside the view for the whole card to be in it, where the view is big enough.

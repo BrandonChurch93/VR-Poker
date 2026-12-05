@@ -141,32 +141,80 @@ const QUAD_LOCAL_CORNERS = [
 ] as const;
 
 /**
- * Single unlit draw call for all captions (with portraits) and the hand-name plate on the rough tier.
+ * Room-lamp shading tint (linear RGB) for a caption card at world position p with outward normal n
+ * (B401 1b, Faults 3 & 8). With lampOn=false, returns the self-lit floor keeping letters >= 7:1.
+ * With lampOn=true, adds the overhead table lamp's diffuse + spot cone contribution so each
+ * speaker's plate varies with place and facing.
+ */
+export const captionRoomTint = (
+  p: readonly [number, number, number],
+  n: readonly [number, number, number],
+  lampOn: boolean,
+): [number, number, number] => {
+  // Floor in linear space: keeps ivory ink on dark matte card >= 7.5:1 even with lamp off.
+  const floorR = 0.46;
+  const floorG = 0.43;
+  const floorB = 0.38;
+  if (!lampOn) return [floorR, floorG, floorB];
+  // Overhead table lamp bulb at [0, 1.61, 0], pointing [0, -1, 0], 38 deg spot half-angle.
+  const lx = 0 - p[0];
+  const ly = 1.61 - p[1];
+  const lz = 0 - p[2];
+  const d2 = lx * lx + ly * ly + lz * lz;
+  const d = Math.sqrt(Math.max(1e-6, d2));
+  const ux = lx / d;
+  const uy = ly / d;
+  const uz = lz / d;
+  const ndotl = Math.max(0, n[0] * ux + n[1] * uy + n[2] * uz);
+  // Spot cone around -Y: cos(38 deg) = 0.788, soft penumbra out to cos(52 deg) = 0.616.
+  const cosSpot = Math.max(0, uy);
+  const spot = Math.min(1, Math.max(0, (cosSpot - 0.50) / (0.92 - 0.50)));
+  const atten = 1.0 / (0.35 + d2);
+  const diff = Math.min(1, (0.15 + 0.85 * ndotl) * (0.2 + 0.8 * spot) * atten);
+  return [
+    Math.min(1, floorR + 0.54 * diff),
+    Math.min(1, floorG + 0.49 * diff),
+    Math.min(1, floorB + 0.40 * diff),
+  ];
+};
+
+const MAX_UNLIT_QUADS = 24;
+
+/**
+ * Single unlit draw call for all captions (with portraits and 3D edge faces) and the hand-name plate on the rough tier.
+ * Uses per-vertex linear RGB tinting so each caption responds to the room's overhead lamp (B401 1b, 1c).
  */
 export class RoughUnlitWordsBatch {
   readonly mesh: THREE.Mesh;
   private readonly atlas = new RgbaAtlas(2048, 2048);
+  private readonly solidUv: UvRect;
   private readonly geometry: THREE.BufferGeometry;
   private readonly material: THREE.MeshBasicMaterial;
-  private readonly positions = new Float32Array(UNLIT_SLOTS.length * 4 * 3);
-  private readonly uvs = new Float32Array(UNLIT_SLOTS.length * 4 * 2);
+  private readonly positions = new Float32Array(MAX_UNLIT_QUADS * 4 * 3);
+  private readonly uvs = new Float32Array(MAX_UNLIT_QUADS * 4 * 2);
+  private readonly colors = new Float32Array(MAX_UNLIT_QUADS * 4 * 3);
   private readonly posAttr: THREE.BufferAttribute;
   private readonly uvAttr: THREE.BufferAttribute;
+  private readonly colorAttr: THREE.BufferAttribute;
   private readonly slotKeys: (string | null)[] = UNLIT_SLOTS.map(() => null);
   private readonly slotUvs: UvRect[] = UNLIT_SLOTS.map(() => ({ u0: 0, v0: 0, u1: 0, v1: 0 }));
   private readonly tmp = new THREE.Vector3();
   private activeQuads = 0;
 
   constructor() {
+    this.solidUv = this.atlas.fillSolid(2044, 2044, 4, 4, 255, 255, 255, 255);
     const geom = new THREE.BufferGeometry();
     this.posAttr = new THREE.BufferAttribute(this.positions, 3);
     this.posAttr.setUsage(THREE.DynamicDrawUsage);
     this.uvAttr = new THREE.BufferAttribute(this.uvs, 2);
     this.uvAttr.setUsage(THREE.DynamicDrawUsage);
+    this.colorAttr = new THREE.BufferAttribute(this.colors, 3);
+    this.colorAttr.setUsage(THREE.DynamicDrawUsage);
     geom.setAttribute("position", this.posAttr);
     geom.setAttribute("uv", this.uvAttr);
-    const indices = new Uint16Array(UNLIT_SLOTS.length * 6);
-    for (let q = 0; q < UNLIT_SLOTS.length; q++) {
+    geom.setAttribute("color", this.colorAttr);
+    const indices = new Uint16Array(MAX_UNLIT_QUADS * 6);
+    for (let q = 0; q < MAX_UNLIT_QUADS; q++) {
       const v = q * 4;
       const i = q * 6;
       indices[i] = v;
@@ -182,6 +230,7 @@ export class RoughUnlitWordsBatch {
 
     this.material = new THREE.MeshBasicMaterial({
       map: this.atlas.texture,
+      vertexColors: true,
       transparent: true,
       depthWrite: false,
       depthTest: false,
@@ -203,7 +252,13 @@ export class RoughUnlitWordsBatch {
     this.activeQuads = 0;
   }
 
-  addQuad(slotIndex: number, key: string, pixels: RgbaPixels, matrixWorld: THREE.Matrix4): void {
+  addQuad(
+    slotIndex: number,
+    key: string,
+    pixels: RgbaPixels,
+    matrixWorld: THREE.Matrix4,
+    tint: readonly [number, number, number] = [1, 1, 1],
+  ): void {
     if (this.slotKeys[slotIndex] !== key) {
       const slot = UNLIT_SLOTS[slotIndex];
       this.slotUvs[slotIndex] = this.atlas.blit(pixels, slot.x, slot.y, slot.maxW, slot.maxH);
@@ -218,6 +273,9 @@ export class RoughUnlitWordsBatch {
       this.positions[pOff] = this.tmp.x;
       this.positions[pOff + 1] = this.tmp.y;
       this.positions[pOff + 2] = this.tmp.z;
+      this.colors[pOff] = tint[0];
+      this.colors[pOff + 1] = tint[1];
+      this.colors[pOff + 2] = tint[2];
     }
     const uOff = vBase * 2;
     this.uvs[uOff] = uv.u0;
@@ -230,12 +288,72 @@ export class RoughUnlitWordsBatch {
     this.uvs[uOff + 7] = uv.v0;
   }
 
+  /**
+   * Add the four lit edge faces of a caption card body (B401 1c) into the same single unlit draw call.
+   * `matrixWorld` has scale (widthM, heightM, 1), so local z = -thicknessM is exact metres behind the front face.
+   */
+  addCaptionSides(
+    matrixWorld: THREE.Matrix4,
+    thicknessM: number,
+    worldPos: readonly [number, number, number],
+    worldQuat: readonly [number, number, number, number],
+    lampOn: boolean,
+  ): void {
+    const z0 = -0.0004;
+    const z1 = -thicknessM - 0.0004;
+    const baseEdge: readonly [number, number, number] = [0.23, 0.16, 0.11];
+    const [qx, qy, qz, qw] = worldQuat;
+    const rot = (vx: number, vy: number, vz: number): [number, number, number] => {
+      const tx = 2 * (qy * vz - qz * vy);
+      const ty = 2 * (qz * vx - qx * vz);
+      const tz = 2 * (qx * vy - qy * vx);
+      return [
+        vx + qw * tx + (qy * tz - qz * ty),
+        vy + qw * ty + (qz * tx - qx * tz),
+        vz + qw * tz + (qx * ty - qy * tx),
+      ];
+    };
+    // Four side strips in local plate coordinates ([-0.5, 0.5] x [-0.5, 0.5] x [z1, z0]).
+    const sides: Array<{ corners: [number, number, number][]; normal: [number, number, number] }> = [
+      { corners: [[-0.5, 0.5, z1], [-0.5, 0.5, z0], [-0.5, -0.5, z1], [-0.5, -0.5, z0]], normal: rot(-1, 0, 0) },
+      { corners: [[0.5, 0.5, z0], [0.5, 0.5, z1], [0.5, -0.5, z0], [0.5, -0.5, z1]], normal: rot(1, 0, 0) },
+      { corners: [[-0.5, 0.5, z1], [0.5, 0.5, z1], [-0.5, 0.5, z0], [0.5, 0.5, z0]], normal: rot(0, 1, 0) },
+      { corners: [[-0.5, -0.5, z0], [0.5, -0.5, z0], [-0.5, -0.5, z1], [0.5, -0.5, z1]], normal: rot(0, -1, 0) },
+    ];
+    const uv = this.solidUv;
+    const midU = (uv.u0 + uv.u1) * 0.5;
+    const midV = (uv.v0 + uv.v1) * 0.5;
+    for (const side of sides) {
+      if (this.activeQuads >= MAX_UNLIT_QUADS) break;
+      const room = captionRoomTint(worldPos, side.normal, lampOn);
+      const r = baseEdge[0] * room[0];
+      const g = baseEdge[1] * room[1];
+      const b = baseEdge[2] * room[2];
+      const q = this.activeQuads++;
+      const vBase = q * 4;
+      for (let c = 0; c < 4; c++) {
+        this.tmp.set(side.corners[c][0], side.corners[c][1], side.corners[c][2]).applyMatrix4(matrixWorld);
+        const pOff = (vBase + c) * 3;
+        this.positions[pOff] = this.tmp.x;
+        this.positions[pOff + 1] = this.tmp.y;
+        this.positions[pOff + 2] = this.tmp.z;
+        this.colors[pOff] = r;
+        this.colors[pOff + 1] = g;
+        this.colors[pOff + 2] = b;
+        const uOff = (vBase + c) * 2;
+        this.uvs[uOff] = midU;
+        this.uvs[uOff + 1] = midV;
+      }
+    }
+  }
+
   end(): void {
     this.geometry.setDrawRange(0, this.activeQuads * 6);
     this.mesh.visible = this.activeQuads > 0;
     if (this.activeQuads > 0) {
       this.posAttr.needsUpdate = true;
       this.uvAttr.needsUpdate = true;
+      this.colorAttr.needsUpdate = true;
     }
     this.atlas.flush();
   }

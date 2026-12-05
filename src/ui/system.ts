@@ -6,11 +6,11 @@ import type { ManName } from "../game/events";
 import { standIn } from "../core/parts";
 import type { ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
-import { headBox } from "../scenes/sal/puppet/api";
+import { handPoints, headBox, manSolids } from "../scenes/sal/puppet/api";
 import { captionParts } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize } from "./cards";
-import { boxOfPlacement, eyesView, placeCaption, stillGood, stillInView, turn, type Box, type PlacerInput } from "./placer";
+import { boxOfPlacement, eyesView, placeCaption, stillGood, stillInView, turn, turnedTo, type Box, type PlacerInput } from "./placer";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -25,6 +25,36 @@ const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
  * asks it of the tick that is drawn, one on from the tick being stepped.
  */
 export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => headBox(world, man, c);
+
+/** Boxes around every man's two hands and every man's held card/fan (B401 1d, Fault 5). */
+export const menHandsAndFansBoxes = (world: Readonly<World>, c: ShowcaseConfig): Box[] => {
+  const boxes: Box[] = [];
+  for (const man of MEN) {
+    const hp = handPoints(world, man, c);
+    for (const s of manSolids(world, man, c)) {
+      if (s.part !== "handL" && s.part !== "handR") continue;
+      const holds = s.part === "handL" ? hp.holdsLeft : hp.holdsRight;
+      const holdingCards = holds === "cards" || holds === "card";
+      const r = Math.max(s.radius, holdingCards ? 0.075 : 0.055);
+      const topExtra = holdingCards ? 0.07 : 0;
+      boxes.push({
+        min: [s.a[0] - r, s.a[1] - r, s.a[2] - r],
+        max: [s.a[0] + r, s.a[1] + r + topExtra, s.a[2] + r],
+      });
+    }
+  }
+  for (const thing of world.things.list) {
+    if (thing.kind !== "card" || thing.owner === "You" || thing.where === "away") continue;
+    const spot = thing.data.spot;
+    if (spot !== "fan" && thing.where !== "hand" && thing.where !== "man") continue;
+    const pad = 0.055;
+    boxes.push({
+      min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
+      max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+    });
+  }
+  return boxes;
+};
 
 /** The box around the player's cards, wherever they are; null when he has none on the table or in his hands. */
 export const playerCardsBox = (world: Readonly<World>): Box | null => {
@@ -64,6 +94,39 @@ const init = (world: World, ctx: Ctx): void => {
   world.ui = { captionsOn: on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
 };
 
+const MAX_SLIDE_DEG_PER_TICK = 0.75; // <= 45 deg/s; never jumps (> 1 deg in one tick), B405 item 4
+
+const slidePlacement = (
+  eye: Vec3,
+  from: NonNullable<Caption["place"]>,
+  to: { p: Vec3; q: [number, number, number, number]; widthM: number; heightM: number; atEdge: boolean },
+  tick: number,
+  maxDeg = MAX_SLIDE_DEG_PER_TICK,
+): NonNullable<Caption["place"]> => {
+  const ax = from.p[0] - eye[0];
+  const ay = from.p[1] - eye[1];
+  const az = from.p[2] - eye[2];
+  const bx = to.p[0] - eye[0];
+  const by = to.p[1] - eye[1];
+  const bz = to.p[2] - eye[2];
+  const la = Math.hypot(ax, ay, az);
+  const lb = Math.hypot(bx, by, bz);
+  if (la < 1e-6 || lb < 1e-6) return { ...to, sinceTick: tick };
+  const dot = Math.max(-1, Math.min(1, (ax * bx + ay * by + az * bz) / (la * lb)));
+  const deg = (Math.acos(dot) * 180) / Math.PI;
+  if (deg <= maxDeg) return { ...to, sinceTick: tick };
+  const t = maxDeg / deg;
+  const p: Vec3 = [
+    from.p[0] + (to.p[0] - from.p[0]) * t,
+    from.p[1] + (to.p[1] - from.p[1]) * t,
+    from.p[2] + (to.p[2] - from.p[2]) * t,
+  ];
+  const q = turnedTo(p, eye);
+  const widthM = from.widthM + (to.widthM - from.widthM) * t;
+  const heightM = from.heightM + (to.heightM - from.heightM) * t;
+  return { p, q, widthM, heightM, atEdge: to.atEdge, sinceTick: tick };
+};
+
 const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   const c = ctx.config;
   const u = world.ui;
@@ -97,18 +160,10 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
     const drawn = { ...world, tick: tick + 1 };
     const faces = MEN.map((man) => faceBox(drawn, man, c));
+    const obstacles = menHandsAndFansBoxes(drawn, c);
     const cards = playerCardsBox(world);
     // Two men may speak at once: a caption that already hangs keeps its place first, then each new
-    // one is hung clear of the faces, the men's held cards, the player's cards and every caption hung before it.
-    const heldCardBoxes: Box[] = [];
-    for (const thing of world.things.list) {
-      if (thing.kind !== "card" || thing.owner === "You" || thing.where !== "hand") continue;
-      const pad = 0.06;
-      heldCardBoxes.push({
-        min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
-        max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
-      });
-    }
+    // one is hung clear of the faces, the men's hands and held fans, the player's cards and every caption hung before it.
     const due: { caption: Caption; input: PlacerInput }[] = [];
     for (const line of world.talk.speaking) {
       if (line.what !== "line" || (line.cutTick !== null && tick >= line.cutTick)) continue;
@@ -129,7 +184,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       const input: PlacerInput = {
         view: eyes,
         speaker: faces[MEN.indexOf(line.speaker)],
-        faces: [...faces, ...heldCardBoxes],
+        faces,
+        obstacles,
         cards,
         widthCaps: maxW,
         heightCaps: maxH,
@@ -157,6 +213,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         const found = placeCaption({ ...d.input, taken }, c);
         const old = kept.get(d.caption);
         if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
+        else if (old) d.caption.place = slidePlacement(d.input.view.eye, old, found, tick);
         else d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
         taken.push(boxOfPlacement(d.caption.place));
       }
@@ -167,7 +224,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
 };
 
 // The drawing, in a browser only: the file with three.js in it is loaded by build and by nothing else.
-let words: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
+let words: { draw(world: Readonly<World>, frame: FrameInfo): void; ready: Promise<void> } | null = null;
 const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const { buildWords } = await import("./words3d");
   words = buildWords(stage, ctx);
