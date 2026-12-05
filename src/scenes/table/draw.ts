@@ -1312,23 +1312,32 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       for (const m of many.values()) m.mesh.visible = false;
       return;
     }
-    // Whole-game join: the table's draw loop (blender-table) and Sal's prop poses (scene-sal-body) meet here; both kept.
-    // Built Sal places his own fan of cards; the table draws it, and everything else, its own way.
+    // Whole-game join: the table's draw loop (blender-table) and the men's prop poses meet here; both kept.
     const salPropPoses = new Map<string, Pose>();
     const builtSal = builtState().man;
-    if (builtSal && world.men?.Sal && frame && Number.isFinite(frame.tick)) {
-      const salFan = list
-        .filter((t) => t && t.kind === "card" && t.data?.seat === "Sal" && spotOf(t) === "fan")
-        .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
-      const salLaysDown = salLaysCardsDown(world.men.Sal, frame.tick);
-      if (salFan.length > 0 && salLaysDown) {
-        salFan.forEach((t) => salPropPoses.set(t.id, rowCardPose("Sal", Number(t.data.slot), false)));
+    // The men's cards (B505: the table's instances are the game's cards, so they are what a man holds). One reading
+    // for the three men: the cards of a built man's fan stand in his left hold, fanned in the frame `fanAt` makes of
+    // that hold's pose at this tick; at the steps where his cards are not in his hand (`down`) they lie face down
+    // in his row. Each man's frame and steps are his scene's (Sal: cards.ts; Vince, Donnie: src/scenes/men/holds.ts).
+    const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, down: (now: () => HeldNow) => boolean, fanAt: (holdL: Pose) => Pose): void => {
+      if (!man || !world.men?.[name] || !frame || !Number.isFinite(frame.tick)) return;
+      const fan = list.filter((t) => t && t.kind === "card" && t.data?.seat === name && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+      if (fan.length === 0) return;
+      // The man's bones are put in this frame's pose once, when his step or his hold is first asked for.
+      let shown: HeldNow | null = null;
+      const now = (): HeldNow => (shown ??= man.drawAt(world as never, frame.tick).now);
+      if (down(now)) {
+        fan.forEach((t) => salPropPoses.set(t.id, rowCardPose(name, Number(t.data.slot), false)));
+        return;
       }
-      if (salFan.length > 0 && !salLaysDown) {
-        builtSal.drawAt(world, frame.tick);
-        const hold = salFanHoldAt(readHoldLPose(builtSal.body.holds.L).p);
-        salFan.forEach((t, i) => salPropPoses.set(t.id, fanCardPose(hold, i, salFan.length)));
-      }
+      now();
+      const hold = fanAt(readHoldLPose(man.body.holds.L as THREE.Object3D));
+      fan.forEach((t, i) => salPropPoses.set(t.id, fanCardPose(hold, i, fan.length)));
+    };
+    carryFan("Sal", builtSal as HeldBody | null, () => salLaysCardsDown(world.men.Sal, frame.tick), (holdL) => salFanHoldAt(holdL.p));
+    for (const name of ["Vince", "Donnie"] as const) {
+      const held = heldBy(name);
+      if (held) carryFan(name, held.man as unknown as HeldBody, (now) => held.fanDown(now()), held.fanHold);
     }
     // The men's glasses (B510: one glass at each place, the table's). One reading for the three men: while a man
     // sips, his glass is carried from its rest by the turn and the move, since the step `grab`, of the hold of the

@@ -13,8 +13,10 @@ import type { Quat, Vec3 } from "../../core/world";
 import type { Pose } from "../../core/world";
 import { qMul, qTurn, qUnit } from "../table/kinds";
 import { builtDonnieState } from "../donnie/built";
+import { donniePropsStateAt } from "../donnie/built/props";
 import donnieGlass from "../donnie/built/glass.json";
 import { builtState as builtVinceState } from "../vince/built";
+import { propStateFor as vincePropStateFor } from "../vince/puppet/props";
 import vinceGlass from "../vince/built/glass.json";
 
 export type HeldMan = "Vince" | "Donnie";
@@ -83,6 +85,15 @@ export const fanHoldOf = (man: HeldMan, holdL: Readonly<Pose>): Pose => {
   return { p: add(holdL.p, qTurn(holdL.q, inHold.p)), q: qUnit(qMul(holdL.q, inHold.q)) };
 };
 
+/**
+ * True at the steps of a performance where the man's cards are not in his left hand, by his own scene's rule
+ * (Vince: `propStateFor`, after the push of his fold, standing up, topping up; Donnie: `donniePropsStateAt`,
+ * from step 6 of a fold, step 7 of showing his cards, and while he pulls in the pot): the table then lays the
+ * cards of his fan face down in his row, as it does Sal's (`salLaysCardsDown`).
+ */
+export const fanDownAt = (man: HeldMan, now: Readonly<HeldNow>, clips: ReadonlyMap<string, { steps: number }>): boolean =>
+  man === "Vince" ? !vincePropStateFor(now.name, now.step, true).showCards : donniePropsStateAt(now as never, clips as never).cards === "table";
+
 const GLASS_ROWS: Readonly<Record<HeldMan, Readonly<Record<string, GlassRow>>>> = { Vince: vinceGlass.performances, Donnie: donnieGlass.performances };
 
 /** The row of a man's sip that `now` plays, or null: not a sip of his, held and not played, or a clip of another length. */
@@ -115,6 +126,8 @@ export interface ManHolds<M extends HeldBody = HeldBody> {
   man: M;
   /** The fan's frame for `fanCardPose` from the pose of `man.body.holds.L`. */
   fanHold(holdL: Readonly<Pose>): Pose;
+  /** True at the steps where his cards are not in his hand: the table lays his fan down in his row. */
+  fanDown(now: Readonly<HeldNow>): boolean;
   /** The hand that lifts the glass: read `man.body.holds[glassHand]` for the carry. */
   glassHand: "L" | "R";
   /** The steps of the sip `now` plays (`grab`, `back`, `steps`), or null. */
@@ -134,6 +147,7 @@ export const heldBy = (name: HeldMan) => {
     name,
     man,
     fanHold: (holdL: Readonly<Pose>) => fanHoldOf(name, holdL),
+    fanDown: (now: Readonly<HeldNow>) => fanDownAt(name, now, man.clips),
     glassHand: "R" as const,
     glassRow: (now: Readonly<HeldNow>, clipSteps?: number) => glassRowOf(name, now, clipSteps),
     holdsGlass: (now: Readonly<HeldNow>, clipSteps?: number) => holdsGlassAt(name, now, clipSteps),

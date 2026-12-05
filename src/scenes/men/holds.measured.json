@@ -10,6 +10,140 @@
     "donnie-body.film.glb": "7a9e6454875b651b054279b00bf09f75be2b19e23773c237fabf71139f5b7065",
     "donnie-head.film.glb": "11897f753b7c98e502f236d29fc51b31645d7d565d2ddc931fea35b58b25a362"
   },
+  "fans": {
+    "Vince": {
+      "rough": {
+        "performances": 33,
+        "heldSteps": 717,
+        "downSteps": 57,
+        "at": {
+          "name": "vince.action.idle-at-the-table.1",
+          "step": 0
+        },
+        "padsMm": {
+          "thumb": 64.6,
+          "index": 103.2,
+          "middle": 83.5,
+          "ring": 89.3,
+          "little": 105.5
+        },
+        "nearestPadLeastMm": 55.3,
+        "nearestPadMostMm": 96.1,
+        "handDeepestMm": 1.9,
+        "heldStepsInBar": 0,
+        "deepest": {
+          "name": "vince.act.C6.21.1",
+          "step": 17,
+          "nearestPadMm": 64.6,
+          "handDeepestMm": 1.9
+        },
+        "farthest": {
+          "name": "vince.action.pull-in-the-pot.1",
+          "step": 18,
+          "nearestPadMm": 96.1,
+          "handDeepestMm": 2.6
+        }
+      },
+      "film": {
+        "performances": 33,
+        "heldSteps": 717,
+        "downSteps": 57,
+        "at": {
+          "name": "vince.action.idle-at-the-table.1",
+          "step": 0
+        },
+        "padsMm": {
+          "thumb": 61.4,
+          "index": 101.8,
+          "middle": 83,
+          "ring": 89.6,
+          "little": 105.7
+        },
+        "nearestPadLeastMm": 53.6,
+        "nearestPadMostMm": 89.4,
+        "handDeepestMm": 1.9,
+        "heldStepsInBar": 0,
+        "deepest": {
+          "name": "vince.act.C6.21.1",
+          "step": 17,
+          "nearestPadMm": 61.4,
+          "handDeepestMm": 1.9
+        },
+        "farthest": {
+          "name": "vince.action.pull-in-the-pot.1",
+          "step": 18,
+          "nearestPadMm": 89.4,
+          "handDeepestMm": 2.6
+        }
+      }
+    },
+    "Donnie": {
+      "rough": {
+        "performances": 47,
+        "heldSteps": 975,
+        "downSteps": 147,
+        "at": {
+          "name": "donnie.action.idle-at-the-table.1",
+          "step": 0
+        },
+        "padsMm": {
+          "thumb": 61.8,
+          "index": 61.7,
+          "middle": 56.4,
+          "ring": 51,
+          "little": 53.7
+        },
+        "nearestPadLeastMm": 51,
+        "nearestPadMostMm": 63.5,
+        "handDeepestMm": -0.1,
+        "heldStepsInBar": 0,
+        "deepest": {
+          "name": "donnie.action.pull-in-the-pot.3",
+          "step": 22,
+          "nearestPadMm": 52.4,
+          "handDeepestMm": -0.1
+        },
+        "farthest": {
+          "name": "donnie.action.show-his-cards.2",
+          "step": 6,
+          "nearestPadMm": 63.5,
+          "handDeepestMm": 1
+        }
+      },
+      "film": {
+        "performances": 47,
+        "heldSteps": 975,
+        "downSteps": 147,
+        "at": {
+          "name": "donnie.action.idle-at-the-table.1",
+          "step": 0
+        },
+        "padsMm": {
+          "thumb": 61.6,
+          "index": 61.4,
+          "middle": 56.2,
+          "ring": 51,
+          "little": 53.7
+        },
+        "nearestPadLeastMm": 51,
+        "nearestPadMostMm": 63,
+        "handDeepestMm": -0.1,
+        "heldStepsInBar": 0,
+        "deepest": {
+          "name": "donnie.action.pull-in-the-pot.3",
+          "step": 22,
+          "nearestPadMm": 52.4,
+          "handDeepestMm": -0.1
+        },
+        "farthest": {
+          "name": "donnie.action.show-his-cards.2",
+          "step": 6,
+          "nearestPadMm": 63,
+          "handDeepestMm": 0.6
+        }
+      }
+    }
+  },
   "Vince": {
     "rough": {
       "vince.action.sip.1": {
@@ -38,6 +172,7 @@
         "rimToLipsStep": 19,
         "tiltAtLipsDeg": 97.7,
         "tiltMostDeg": 103.8,
+        "tiltMostStep": 12,
         "liftMostMm": 535.3
       },
       "vince.action.sip.2": {
@@ -66,6 +201,7 @@
         "rimToLipsStep": 22,
         "tiltAtLipsDeg": 97.7,
         "tiltMostDeg": 103.8,
+        "tiltMostStep": 12,
         "liftMostMm": 535.3
       }
     },
@@ -96,6 +232,7 @@
         "rimToLipsStep": 19,
         "tiltAtLipsDeg": 97.7,
         "tiltMostDeg": 103.8,
+        "tiltMostStep": 12,
         "liftMostMm": 535.3
       },
       "vince.action.sip.2": {
@@ -124,6 +261,7 @@
         "rimToLipsStep": 22,
         "tiltAtLipsDeg": 97.7,
         "tiltMostDeg": 103.8,
+        "tiltMostStep": 12,
         "liftMostMm": 535.3
       }
     }
@@ -156,6 +294,7 @@
         "rimToLipsStep": 23,
         "tiltAtLipsDeg": 62.7,
         "tiltMostDeg": 65.3,
+        "tiltMostStep": 14,
         "liftMostMm": 413.9
       },
       "donnie.action.sip.2": {
@@ -184,6 +323,7 @@
         "rimToLipsStep": 21,
         "tiltAtLipsDeg": 62.7,
         "tiltMostDeg": 65.3,
+        "tiltMostStep": 13,
         "liftMostMm": 413.8
       },
       "donnie.action.sip.3": {
@@ -212,6 +352,7 @@
         "rimToLipsStep": 25,
         "tiltAtLipsDeg": 62.7,
         "tiltMostDeg": 65.3,
+        "tiltMostStep": 15,
         "liftMostMm": 413.9
       }
     },
@@ -242,6 +383,7 @@
         "rimToLipsStep": 23,
         "tiltAtLipsDeg": 62.7,
         "tiltMostDeg": 65.3,
+        "tiltMostStep": 14,
         "liftMostMm": 413.9
       },
       "donnie.action.sip.2": {
@@ -270,6 +412,7 @@
         "rimToLipsStep": 21,
         "tiltAtLipsDeg": 62.7,
         "tiltMostDeg": 65.3,
+        "tiltMostStep": 13,
         "liftMostMm": 413.8
       },
       "donnie.action.sip.3": {
@@ -298,6 +441,7 @@
         "rimToLipsStep": 25,
         "tiltAtLipsDeg": 62.7,
         "tiltMostDeg": 65.3,
+        "tiltMostStep": 15,
         "liftMostMm": 413.9
       }
     }

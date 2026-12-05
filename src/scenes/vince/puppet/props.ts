@@ -17,8 +17,8 @@ export interface VincePropState {
 }
 
 export interface VinceSeatProps {
-  /** 5-card fanned poker hand mounted under `body.holdL` (`vince_hold_L`). */
-  cardFan: THREE.Group;
+  /** His own 5-card fan under `body.holdL` (`vince_hold_L`). Null in the game (B505: the table's cards are his hand): only with `ownFan`. */
+  cardFan: THREE.Group | null;
   /** His own whiskey rocks glass under `tableAnchor` (resting) or `body.holdR` (during sip). Null in the game (B510): only with `ownGlass`. */
   whiskeyGlass: THREE.Group | null;
   /** Table-rest anchor under Vince's root at his `@glass` spot on the felt surface. Null with no own glass. */
@@ -266,9 +266,10 @@ const buildWhiskeyGlass = (tier?: Tier): THREE.Group => {
 };
 
 /**
- * Attach Vince's seat-side table props to his built body sockets: the card fan under `vince_hold_L`; and, only
- * with `ownGlass` (a bench with no table; never in the game, B510), his own whiskey glass at its table rest
- * anchor and under `vince_hold_R` in a sip.
+ * Attach Vince's seat-side table props to his built body sockets, each only where it is asked for (a bench with
+ * no table; never in the game, where the table's cards and the table's glass are his: B505, B510): with `ownFan`
+ * the card fan under `vince_hold_L`; with `ownGlass` his own whiskey glass at its table rest anchor and under
+ * `vince_hold_R` in a sip.
  */
 export const attachVinceProps = (
   root: THREE.Group,
@@ -276,16 +277,17 @@ export const attachVinceProps = (
   _config: ShowcaseConfig,
   tier?: Tier,
   ownGlass = false,
+  ownFan = false,
 ): VinceSeatProps => {
-  const cardFan = buildCardFan();
-  body.holds.L.add(cardFan);
+  const cardFan = ownFan ? buildCardFan() : null;
+  if (cardFan) body.holds.L.add(cardFan);
 
   const state: VincePropState = { showCards: true, glassMode: "table" };
-  const disposeOf = (groups: THREE.Group[]) => (): void => {
+  const disposeOf = (groups: (THREE.Group | null)[]) => (): void => {
     const geos = new Set<THREE.BufferGeometry>();
     const mats = new Set<THREE.Material>();
     for (const grp of groups) {
-      grp.traverse((o) => {
+      grp?.traverse((o) => {
         const m = o as THREE.Mesh;
         if (!m.isMesh) return;
         if (m.geometry) geos.add(m.geometry);
@@ -304,12 +306,13 @@ export const attachVinceProps = (
   };
 
   if (!ownGlass) {
-    // The game: the fan only. `glassMode` still says when the hand has the (table's) glass.
+    // The game: no glass of his, and no fan of his (B505, B510): `showCards` and `glassMode` still say when the
+    // hand has the cards and the glass, which are the table's.
     const update = (actionName: string, step: number, holdingCards = true): Readonly<VincePropState> => {
       const next = propStateFor(actionName, step, holdingCards);
       state.showCards = next.showCards;
       state.glassMode = next.glassMode;
-      cardFan.visible = next.showCards;
+      if (cardFan) cardFan.visible = next.showCards;
       return state;
     };
     return { cardFan, whiskeyGlass: null, tableAnchor: null, handGlassAnchor: null, state, update, dispose: disposeOf([cardFan]) };
@@ -337,7 +340,7 @@ export const attachVinceProps = (
     const next = propStateFor(actionName, step, holdingCards);
     state.showCards = next.showCards;
     state.glassMode = next.glassMode;
-    cardFan.visible = next.showCards;
+    if (cardFan) cardFan.visible = next.showCards;
     const desiredParent = next.glassMode === "hand" ? handGlassAnchor : tableAnchor;
     if (whiskeyGlass.parent !== desiredParent) {
       desiredParent.add(whiskeyGlass);

@@ -9,6 +9,15 @@
 //     glass for a named group, however many meshes make it.
 // Exactly one at each place at every tick. Before B510's change two were drawn at Vince's place and at
 // Donnie's (MEASURED on the join 74500a2d by this test: it fails there).
+// ONE FAN IN EACH MAN'S HAND, THE TABLE'S (rulings B505 and B651, 4), counted in the same walk: the table's
+// instances are the game's cards, so they are what a man holds. At every tick, for Sal, Vince and Donnie:
+//   - a man's own fan: every shown mesh under `<man>.built` that is named, or hangs under a node named, with
+//     "card" in the name (Vince's `vince.prop.cards`, Donnie's `donnie_cards`): none is drawn;
+//   - the table's fan: the rows of `every card` whose thing is a card of his in the spot "fan". While they
+//     stand up (not laid on the felt) the middle of each is in his left hand: no farther from his left hold
+//     than FAN_IN_HAND_M.
+// Before B505's change (MEASURED on 74500a2d by this test: it fails there) each of the two men drew his own
+// fan of five all night, beside the table's cards, which stood over the rail away from his hand.
 // No browser and nothing rendered: the scene's own objects are read. Each man is built by his scene's own
 // builder (`builtSal`, `builtVince`, `builtDonnie`: his props are attached and switched as in the game) from
 // his body file in public/assets/men/ of this tier, read from this machine's disk through the builder's
@@ -39,6 +48,9 @@ const PLACES = ["Sal", "Vince", "Donnie", "You"] as const;
 type Place = (typeof PLACES)[number];
 const MEN = ["Sal", "Vince", "Donnie"] as const;
 const OWN_GLASS = /glass|whiskey/i;
+const OWN_FAN = /card/i;
+/** A card of a fan that stands up has its middle this near the man's left hold, at the most (the fan turns 75 mm under a card's middle). */
+const FAN_IN_HAND_M = 0.15;
 export const SEEDS = [2, 5, 9] as const;
 const TIERS = ["rough", "film"] as const;
 type Tier = (typeof TIERS)[number];
@@ -47,6 +59,8 @@ interface Scene {
   tier: Tier;
   root: THREE.Group;
   draw(world: Readonly<World>, tick: number, seed: number): void;
+  /** Each man's left hold (`body.holds.L`), where his cards are held. */
+  holdL: Record<(typeof MEN)[number], THREE.Object3D>;
   dispose(): void;
 }
 
@@ -80,6 +94,7 @@ const sceneOf = async (tier: Tier): Promise<Scene> => {
   return {
     tier,
     root,
+    holdL: { Sal: builtSalState().man!.body.holds.L, Vince: builtVinceState().man!.body.holds.L as THREE.Object3D, Donnie: builtDonnieState().man!.body.holds.L as THREE.Object3D },
     draw(world, tick, seed) {
       const f = frame(tick, seed);
       sal.draw(world, f);
@@ -125,7 +140,76 @@ const glassesDrawn = (root: THREE.Object3D): Record<Place, Count> => {
   return out;
 };
 
+interface FanNow {
+  /** The names of the man's own fan groups that are shown. */
+  ownNames: string[];
+  /** His cards in the spot "fan" that the table draws: those that stand up, those laid on the felt. */
+  up: number;
+  down: number;
+  /** The farthest of his standing cards' middles from his left hold, metres (0 with none). */
+  farM: number;
+}
+
+const _at = new THREE.Vector3();
+const _hold = new THREE.Vector3();
+const _m = new THREE.Matrix4();
+
+/** The fans drawn at each man's place now: his own by mesh name, and the table's cards of his fan by their rows. */
+const fansDrawn = (scene: Scene, world: Readonly<World>): Record<(typeof MEN)[number], FanNow> => {
+  const out = { Sal: { ownNames: [], up: 0, down: 0, farM: 0 }, Vince: { ownNames: [], up: 0, down: 0, farM: 0 }, Donnie: { ownNames: [], up: 0, down: 0, farM: 0 } } as Record<(typeof MEN)[number], FanNow>;
+  const fanOf = new Map<string, (typeof MEN)[number]>();
+  for (const t of world.things.list) if (t.kind === "card" && t.data.spot === "fan" && (MEN as readonly string[]).includes(String(t.data.seat))) fanOf.set(t.id, t.data.seat as (typeof MEN)[number]);
+  const walk = (o: THREE.Object3D, man: (typeof MEN)[number] | null, named: string | null): void => {
+    if (!o.visible) return;
+    if (man === null) {
+      for (const m of MEN) if (o.name === `${m.toLowerCase()}.built`) man = m;
+    } else if (named === null && OWN_FAN.test(o.name)) named = o.name;
+    if ((o as THREE.Mesh).isMesh) {
+      const every = o as THREE.InstancedMesh;
+      if (every.isInstancedMesh && every.name === "every card" && fanOf.size > 0) {
+        every.updateWorldMatrix(true, false);
+        const rows = every.userData.rows as string[];
+        for (let i = 0; i < every.count; i++) {
+          const man = fanOf.get(rows[i] ?? "");
+          if (!man) continue;
+          every.getMatrixAt(i, _m);
+          _m.premultiply(every.matrixWorld);
+          // A card's own y is its face: a card laid on the felt has it up or down.
+          const lying = Math.abs(_m.elements[5]!) > 0.9;
+          if (lying) out[man].down += 1;
+          else {
+            out[man].up += 1;
+            _at.setFromMatrixPosition(_m);
+            out[man].farM = Math.max(out[man].farM, _at.distanceTo(scene.holdL[man].getWorldPosition(_hold)));
+          }
+        }
+      } else if (man !== null && named !== null && !out[man].ownNames.includes(named)) out[man].ownNames.push(named);
+    }
+    for (const c of o.children) walk(c, man, named);
+  };
+  walk(scene.root, null, null);
+  return out;
+};
+
+interface FanCount {
+  /** Ticks at which his own fan was drawn; of them, those with the table's fan of his standing up too (two fans), with cards of his drawn by the table anywhere, and with no card of his in the game. */
+  own: number;
+  ownFirst: number | null;
+  ownNames: string[];
+  twoFans: number;
+  ownBesideTableCards: number;
+  ownWithNoCards: number;
+  /** Ticks at which the table drew cards of his fan standing up; laid down. */
+  up: number;
+  down: number;
+  /** The farthest a standing card's middle was from his left hold, metres, and the ticks it was past FAN_IN_HAND_M. */
+  farM: number;
+  farTicks: number;
+  farFirst: number | null;
+}
+
 interface NightCount {
+  fans: Record<(typeof MEN)[number], FanCount>;
   ticks: number;
   /** For each place: the ticks at which the glasses drawn were not exactly one, the first of them, and the most and the fewest drawn. */
   places: Record<Place, { wrong: number; first: number | null; most: number; fewest: number; ownNames: string[] }>;
@@ -140,6 +224,7 @@ const countNight = (scene: Scene, seed: number): NightCount => {
     ticks: 0,
     places: Object.fromEntries(PLACES.map((p) => [p, { wrong: 0, first: null, most: 0, fewest: Infinity, ownNames: [] }])) as unknown as NightCount["places"],
     sips: { Sal: 0, Vince: 0, Donnie: 0 },
+    fans: Object.fromEntries(MEN.map((m) => [m, { own: 0, ownFirst: null, ownNames: [], twoFans: 0, ownBesideTableCards: 0, ownWithNoCards: 0, up: 0, down: 0, farM: 0, farTicks: 0, farFirst: null }])) as unknown as NightCount["fans"],
   };
   for (let i = 0; i < 400000 && !world.game.over; i++) {
     n.engine.step(1);
@@ -147,6 +232,27 @@ const countNight = (scene: Scene, seed: number): NightCount => {
     const now = glassesDrawn(scene.root);
     out.ticks += 1;
     for (const m of MEN) if (world.men[m].action === "sip") out.sips[m] += 1;
+    const fans = fansDrawn(scene, world);
+    for (const m of MEN) {
+      const f = fans[m];
+      const row = out.fans[m];
+      if (f.ownNames.length > 0) {
+        row.own += 1;
+        row.ownFirst ??= world.tick;
+        for (const name of f.ownNames) if (!row.ownNames.includes(name)) row.ownNames.push(name);
+        if (f.up > 0) row.twoFans += 1;
+        const his = world.things.list.some((t) => t.kind === "card" && t.data.seat === m && t.data.spot !== "deck" && t.data.spot !== "discards" && t.where !== "away");
+        if (his) row.ownBesideTableCards += 1;
+        else row.ownWithNoCards += 1;
+      }
+      if (f.up > 0) row.up += 1;
+      if (f.down > 0) row.down += 1;
+      row.farM = Math.max(row.farM, f.farM);
+      if (f.farM > FAN_IN_HAND_M) {
+        row.farTicks += 1;
+        row.farFirst ??= world.tick;
+      }
+    }
     for (const p of PLACES) {
       const drawn = now[p].table + now[p].own;
       const row = out.places[p];
@@ -163,12 +269,13 @@ const countNight = (scene: Scene, seed: number): NightCount => {
   return out;
 };
 
-describe("one glass is drawn at each of the four places, the table's (B510)", () => {
+describe("one glass is drawn at each of the four places, the table's (B510), and one fan in each man's hand, the table's (B505)", () => {
   for (const tier of TIERS) {
     it(`${tier}: at every tick of the whole nights of seeds ${SEEDS.join(", ")}, exactly one glass at Sal's, Vince's, Donnie's and the player's place`, async () => {
       const scene = await sceneOf(tier);
       try {
         const wrong: string[] = [];
+        const wrongFans: string[] = [];
         for (const seed of SEEDS) {
           const night = countNight(scene, seed);
           console.log(
@@ -176,12 +283,26 @@ describe("one glass is drawn at each of the four places, the table's (B510)", ()
               PLACES.map((p) => `${p} ${night.places[p].fewest} to ${night.places[p].most} drawn, not one at ${night.places[p].wrong} ticks${night.places[p].first === null ? "" : ` (first ${night.places[p].first})`}${night.places[p].ownNames.length ? `, own ${night.places[p].ownNames.join(" ")}` : ""}`).join("; "),
           );
           for (const m of MEN) expect(night.sips[m], `${tier} seed ${seed}: ${m} sips in the night`).toBeGreaterThan(0);
+          console.log(
+            `MEASURED ${tier}, night.first seed ${seed}, fans: ` +
+              MEN.map((m) => {
+                const f = night.fans[m];
+                return `${m}: his own fan drawn at ${f.own} ticks${f.ownNames.length ? ` (${f.ownNames.join(", ")}; with the table's fan standing too ${f.twoFans}, beside cards of his the table draws ${f.ownBesideTableCards}, with no card of his in the game ${f.ownWithNoCards})` : ""}; the table's fan up at ${f.up} ticks, laid down at ${f.down}; its farthest card from his left hold ${(f.farM * 1000).toFixed(1)} mm, past ${FAN_IN_HAND_M * 1000} mm at ${f.farTicks} ticks`;
+              }).join("; "),
+          );
+          for (const m of MEN) {
+            const f = night.fans[m];
+            expect(f.up, `${tier} seed ${seed}: ${m} holds a fan in the night`).toBeGreaterThan(0);
+            if (f.own > 0) wrongFans.push(`${tier} seed ${seed}, ${m}: his own fan (${f.ownNames.join(", ")}) drawn at ${f.own} of ${night.ticks} ticks, first at tick ${f.ownFirst}; two fans at ${f.twoFans}`);
+            if (f.farTicks > 0) wrongFans.push(`${tier} seed ${seed}, ${m}: the table's fan not in his hand at ${f.farTicks} of ${f.up} ticks, first at tick ${f.farFirst}; farthest ${(f.farM * 1000).toFixed(1)} mm from his left hold`);
+          }
           for (const p of PLACES) {
             const row = night.places[p];
             if (row.wrong > 0) wrong.push(`${tier} seed ${seed}, ${p}: ${row.fewest} to ${row.most} glasses drawn; not one at ${row.wrong} of ${night.ticks} ticks, first at tick ${row.first}${row.ownNames.length ? `; his own: ${row.ownNames.join(", ")}` : ""}`);
           }
         }
         expect(wrong, "places where the glasses drawn were not exactly one").toEqual([]);
+        expect(wrongFans, "men whose own fan was drawn, or whose fan of the table's cards was not in his hand").toEqual([]);
       } finally {
         scene.dispose();
       }
