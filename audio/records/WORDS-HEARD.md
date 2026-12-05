@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 336 cut files heard; 320 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
+Counts: 349 cut files heard; 331 pass (17 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 24 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -17,7 +17,7 @@ None.
 
 None.
 
-## Not failed, to listen to first, with what was heard (22)
+## Not failed, to listen to first, with what was heard (24)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,8 @@ None.
 | `A13.01` | rest.A13.m02 | Who dealt this? | WHO DELT THIS?! | WHO DELT THIS?! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A4.07` | rest.A4.m03 | Sal, it's you. | So, it's you. | So, it's you. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `B3.05` | rest.B3.m02 | Ohh, that one stung. I felt it from here. | Oh, that one stung! I felt it from here! | Oh, that one stung! I felt it from here! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
+| `D2.64` | rest.D2.m03 | I won it in spirit! | I WANT IT IN SPIRIT! | I WANT IT IN SPIRIT! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
+| `D2.67` | rest.D2.m03 | Deal the cards! | DEAL THE CODDS! | Steal the cards! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `E1.06` | rest.E1.m01 | Pal. | P.A.L. | Pow. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A1.01` | rest9 | Ante up. | Add the up! | Addy up! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A5.08` | rest9 | Two. | 2 | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
@@ -53,7 +55,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (320)
+## Passed (331)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -178,6 +180,17 @@ None.
 | `D1.127` | rest.D1.m12 | She testified. | She testified. | not needed | passed |
 | `D1.149` | rest.D1.m13 | I'm a great dancer, ask anybody. | I'm a great dancer. Ask anybody. | not needed | passed |
 | `D1.150` | rest.D1.m13 | I asked. | I asked. | not needed | passed |
+| `D2.57` | rest.D2.m03 | You know how I got this bar, new guy? Poker game, one hand. | Ahem. You know how I got this bar new guy? Poker game. One hand. | not needed | passed |
+| `D2.58` | rest.D2.m03 | Here it comes. | Phew, here it comes. | not needed | passed |
+| `D2.59` | rest.D2.m03 | Guy puts up the deed. I'm holding a pair of threes. Threes! And I don't blink. | Guy puts up the deed, I'm holding a pair of threes, threes, and I don't blink. | not needed | passed |
+| `D2.60` | rest.D2.m03 | I love this story. | I love this story! | not needed | passed |
+| `D2.61` | rest.D2.m03 | He folds, just like that. I walk out owning a bar. | He folds, just like that. I walk out owning a bar. | not needed | passed |
+| `D2.62` | rest.D2.m03 | He bought it. | He bought it. | not needed | passed |
+| `D2.63` | rest.D2.m03 | Bank loan. I drove him there. | bank loan. I drove him there. | not needed | passed |
+| `D2.65` | rest.D2.m03 | His mother co-signed. | is mother cosine. | His mother co-signed. | passed |
+| `D2.66` | rest.D2.m03 | Wait, Grandma owns the bar? | Wait, Grandma owns the bar? | not needed | passed |
+| `D2.68` | rest.D2.m03 | You're the dealer. | You're the dealer. | not needed | passed |
+| `D2.69` | rest.D2.m03 | Then I'm dealing the cards! | Then I'm dealing the cards! | not needed | passed |
 | `D2.109` | rest.D2.m06 | Vince, tell the new guy about the boat. | Vince, tell the new guy about the boat! | not needed | passed |
 | `D2.110` | rest.D2.m06 | No. | No. | not needed | passed |
 | `D2.111` | rest.D2.m06 | Come on, it's a great story. | Come on, it's a great story! | not needed | passed |

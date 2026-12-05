@@ -1,0 +1,154 @@
+{
+ "id": "D2.58",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D2.m03",
+ "take": "rest.D2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[dry, under his breath] [exhales through his nose] Here it comes.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m03.take1.wav",
+  "start": 5.87,
+  "end": 8.24
+ },
+ "seconds": 2.37,
+ "words": {
+  "start": 1.4,
+  "end": 2.615
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.185,
+   "end": 1.185
+  },
+  {
+   "c": " ",
+   "start": 1.185,
+   "end": 1.185
+  },
+  {
+   "c": "H",
+   "start": 1.185,
+   "end": 1.285
+  },
+  {
+   "c": "e",
+   "start": 1.285,
+   "end": 1.346
+  },
+  {
+   "c": "r",
+   "start": 1.346,
+   "end": 1.366
+  },
+  {
+   "c": "e",
+   "start": 1.366,
+   "end": 1.426
+  },
+  {
+   "c": " ",
+   "start": 1.426,
+   "end": 1.526
+  },
+  {
+   "c": "i",
+   "start": 1.526,
+   "end": 1.547
+  },
+  {
+   "c": "t",
+   "start": 1.547,
+   "end": 1.567
+  },
+  {
+   "c": " ",
+   "start": 1.567,
+   "end": 1.687
+  },
+  {
+   "c": "c",
+   "start": 1.687,
+   "end": 1.848
+  },
+  {
+   "c": "o",
+   "start": 1.848,
+   "end": 1.888
+  },
+  {
+   "c": "m",
+   "start": 1.888,
+   "end": 1.928
+  },
+  {
+   "c": "e",
+   "start": 1.928,
+   "end": 2.029
+  },
+  {
+   "c": "s",
+   "start": 2.029,
+   "end": 2.129
+  },
+  {
+   "c": ".",
+   "start": 2.129,
+   "end": 2.129
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Here",
+   "start": 1.185,
+   "end": 1.426
+  },
+  {
+   "w": "it",
+   "start": 1.526,
+   "end": 1.567
+  },
+  {
+   "w": "comes.",
+   "start": 1.687,
+   "end": 2.129
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2daa8a47e0fc3afb",
+  "sound": {
+   "from": 0.02,
+   "to": 2.27
+  },
+  "firstWordAfterSound": 1.165,
+  "movedBy": {
+   "start": {
+    "w": "comes.",
+    "by": 0.443,
+    "timing": 2.13,
+    "tool": 1.687
+   },
+   "end": {
+    "w": "comes.",
+    "by": 0.481,
+    "timing": 2.61,
+    "tool": 2.129
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "comes."
+  ]
+ }
+}

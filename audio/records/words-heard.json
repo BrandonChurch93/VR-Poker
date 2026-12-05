@@ -43764,6 +43764,1704 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:41 AM MT",
    "file": "out/work/sound/rest-cuts/A9.33.take1/A9.33.wav"
+  },
+  "a36e607ecf6684c4a017a34ac87c3b349c2cd919ee59894faefb3d9b74a7be56:small.en": {
+   "text": "You know how I got this bar new guy? Poker game. One hand. Here it comes. Guy puts up the deed. I'm holding a pair of threes. Threes! And I don't blink. I love this story. He folds. Just like that. I walk out owning a bar. He bought it. Bank loan. I drove him there. I want it in spirit! His mother cosigned. Oh wait grandma owns the bar deal the cards. You're the dealer then I'm dealing the cards",
+   "words": [
+    {
+     "w": "You",
+     "start": 0.66,
+     "end": 1.26,
+     "p": 0.268
+    },
+    {
+     "w": "know",
+     "start": 1.26,
+     "end": 1.4,
+     "p": 0.987
+    },
+    {
+     "w": "how",
+     "start": 1.4,
+     "end": 1.56,
+     "p": 0.972
+    },
+    {
+     "w": "I",
+     "start": 1.56,
+     "end": 1.74,
+     "p": 0.966
+    },
+    {
+     "w": "got",
+     "start": 1.74,
+     "end": 1.92,
+     "p": 0.992
+    },
+    {
+     "w": "this",
+     "start": 1.92,
+     "end": 2.22,
+     "p": 0.993
+    },
+    {
+     "w": "bar",
+     "start": 2.22,
+     "end": 2.52,
+     "p": 0.757
+    },
+    {
+     "w": "new",
+     "start": 2.52,
+     "end": 2.74,
+     "p": 0.831
+    },
+    {
+     "w": "guy?",
+     "start": 2.74,
+     "end": 3.08,
+     "p": 0.995
+    },
+    {
+     "w": "Poker",
+     "start": 3.84,
+     "end": 3.94,
+     "p": 0.566
+    },
+    {
+     "w": "game.",
+     "start": 3.94,
+     "end": 4.36,
+     "p": 0.947
+    },
+    {
+     "w": "One",
+     "start": 4.78,
+     "end": 5,
+     "p": 0.981
+    },
+    {
+     "w": "hand.",
+     "start": 5,
+     "end": 5.42,
+     "p": 0.938
+    },
+    {
+     "w": "Here",
+     "start": 6.64,
+     "end": 7.24,
+     "p": 0.776
+    },
+    {
+     "w": "it",
+     "start": 7.24,
+     "end": 7.46,
+     "p": 0.975
+    },
+    {
+     "w": "comes.",
+     "start": 7.46,
+     "end": 7.98,
+     "p": 0.994
+    },
+    {
+     "w": "Guy",
+     "start": 8.56,
+     "end": 8.72,
+     "p": 0.986
+    },
+    {
+     "w": "puts",
+     "start": 8.72,
+     "end": 8.96,
+     "p": 0.975
+    },
+    {
+     "w": "up",
+     "start": 8.96,
+     "end": 9.18,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 9.18,
+     "end": 9.36,
+     "p": 0.991
+    },
+    {
+     "w": "deed.",
+     "start": 9.36,
+     "end": 9.62,
+     "p": 0.983
+    },
+    {
+     "w": "I'm",
+     "start": 10.12,
+     "end": 10.3,
+     "p": 0.979
+    },
+    {
+     "w": "holding",
+     "start": 10.3,
+     "end": 10.5,
+     "p": 0.94
+    },
+    {
+     "w": "a",
+     "start": 10.5,
+     "end": 10.7,
+     "p": 0.938
+    },
+    {
+     "w": "pair",
+     "start": 10.7,
+     "end": 10.88,
+     "p": 0.997
+    },
+    {
+     "w": "of",
+     "start": 10.88,
+     "end": 11.08,
+     "p": 0.991
+    },
+    {
+     "w": "threes.",
+     "start": 11.08,
+     "end": 11.54,
+     "p": 0.877
+    },
+    {
+     "w": "Threes!",
+     "start": 12.02,
+     "end": 12.4,
+     "p": 0.859
+    },
+    {
+     "w": "And",
+     "start": 12.94,
+     "end": 13.14,
+     "p": 0.932
+    },
+    {
+     "w": "I",
+     "start": 13.14,
+     "end": 13.38,
+     "p": 0.987
+    },
+    {
+     "w": "don't",
+     "start": 13.38,
+     "end": 13.74,
+     "p": 0.997
+    },
+    {
+     "w": "blink.",
+     "start": 13.74,
+     "end": 14,
+     "p": 0.996
+    },
+    {
+     "w": "I",
+     "start": 14.4,
+     "end": 14.66,
+     "p": 0.931
+    },
+    {
+     "w": "love",
+     "start": 14.66,
+     "end": 15,
+     "p": 0.984
+    },
+    {
+     "w": "this",
+     "start": 15,
+     "end": 15.32,
+     "p": 0.993
+    },
+    {
+     "w": "story.",
+     "start": 15.32,
+     "end": 15.76,
+     "p": 0.997
+    },
+    {
+     "w": "He",
+     "start": 16.24,
+     "end": 16.46,
+     "p": 0.984
+    },
+    {
+     "w": "folds.",
+     "start": 16.46,
+     "end": 16.96,
+     "p": 0.996
+    },
+    {
+     "w": "Just",
+     "start": 17.52,
+     "end": 17.82,
+     "p": 0.991
+    },
+    {
+     "w": "like",
+     "start": 17.82,
+     "end": 18.18,
+     "p": 0.998
+    },
+    {
+     "w": "that.",
+     "start": 18.18,
+     "end": 18.54,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 19.02,
+     "end": 19.26,
+     "p": 0.996
+    },
+    {
+     "w": "walk",
+     "start": 19.26,
+     "end": 19.52,
+     "p": 0.996
+    },
+    {
+     "w": "out",
+     "start": 19.52,
+     "end": 19.86,
+     "p": 0.998
+    },
+    {
+     "w": "owning",
+     "start": 19.86,
+     "end": 20.26,
+     "p": 0.791
+    },
+    {
+     "w": "a",
+     "start": 20.26,
+     "end": 20.56,
+     "p": 0.997
+    },
+    {
+     "w": "bar.",
+     "start": 20.56,
+     "end": 20.92,
+     "p": 0.998
+    },
+    {
+     "w": "He",
+     "start": 21.4,
+     "end": 21.54,
+     "p": 0.986
+    },
+    {
+     "w": "bought",
+     "start": 21.54,
+     "end": 21.82,
+     "p": 0.997
+    },
+    {
+     "w": "it.",
+     "start": 21.82,
+     "end": 22.08,
+     "p": 0.998
+    },
+    {
+     "w": "Bank",
+     "start": 22.58,
+     "end": 22.74,
+     "p": 0.977
+    },
+    {
+     "w": "loan.",
+     "start": 22.74,
+     "end": 23,
+     "p": 0.931
+    },
+    {
+     "w": "I",
+     "start": 23.42,
+     "end": 23.58,
+     "p": 0.996
+    },
+    {
+     "w": "drove",
+     "start": 23.58,
+     "end": 23.78,
+     "p": 0.995
+    },
+    {
+     "w": "him",
+     "start": 23.78,
+     "end": 23.98,
+     "p": 0.94
+    },
+    {
+     "w": "there.",
+     "start": 23.98,
+     "end": 24.22,
+     "p": 0.997
+    },
+    {
+     "w": "I",
+     "start": 24.54,
+     "end": 24.74,
+     "p": 0.986
+    },
+    {
+     "w": "want",
+     "start": 24.74,
+     "end": 25.08,
+     "p": 0.689
+    },
+    {
+     "w": "it",
+     "start": 25.08,
+     "end": 25.22,
+     "p": 0.993
+    },
+    {
+     "w": "in",
+     "start": 25.22,
+     "end": 25.46,
+     "p": 0.968
+    },
+    {
+     "w": "spirit!",
+     "start": 25.46,
+     "end": 25.96,
+     "p": 0.976
+    },
+    {
+     "w": "His",
+     "start": 26.48,
+     "end": 26.7,
+     "p": 0.982
+    },
+    {
+     "w": "mother",
+     "start": 26.7,
+     "end": 27.04,
+     "p": 0.997
+    },
+    {
+     "w": "cosigned.",
+     "start": 27.04,
+     "end": 27.78,
+     "p": 0.784
+    },
+    {
+     "w": "Oh",
+     "start": 27.78,
+     "end": 28.28,
+     "p": 0.197
+    },
+    {
+     "w": "wait",
+     "start": 28.28,
+     "end": 28.78,
+     "p": 0.574
+    },
+    {
+     "w": "grandma",
+     "start": 28.78,
+     "end": 29.46,
+     "p": 0.253
+    },
+    {
+     "w": "owns",
+     "start": 29.46,
+     "end": 30,
+     "p": 0.996
+    },
+    {
+     "w": "the",
+     "start": 30,
+     "end": 30.24,
+     "p": 0.994
+    },
+    {
+     "w": "bar",
+     "start": 30.24,
+     "end": 30.64,
+     "p": 0.983
+    },
+    {
+     "w": "deal",
+     "start": 30.64,
+     "end": 31.16,
+     "p": 0.74
+    },
+    {
+     "w": "the",
+     "start": 31.16,
+     "end": 31.34,
+     "p": 0.977
+    },
+    {
+     "w": "cards.",
+     "start": 31.34,
+     "end": 31.86,
+     "p": 0.968
+    },
+    {
+     "w": "You're",
+     "start": 31.86,
+     "end": 32.56,
+     "p": 0.984
+    },
+    {
+     "w": "the",
+     "start": 32.56,
+     "end": 32.7,
+     "p": 0.999
+    },
+    {
+     "w": "dealer",
+     "start": 32.7,
+     "end": 33.16,
+     "p": 0.988
+    },
+    {
+     "w": "then",
+     "start": 33.16,
+     "end": 33.58,
+     "p": 0.607
+    },
+    {
+     "w": "I'm",
+     "start": 33.58,
+     "end": 33.94,
+     "p": 0.867
+    },
+    {
+     "w": "dealing",
+     "start": 33.94,
+     "end": 34.18,
+     "p": 0.937
+    },
+    {
+     "w": "the",
+     "start": 34.18,
+     "end": 34.4,
+     "p": 0.996
+    },
+    {
+     "w": "cards",
+     "start": 34.4,
+     "end": 34.9,
+     "p": 0.974
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:55 AM MT",
+   "file": "audio/voice/source/rest.D2.m03.take1.wav"
+  },
+  "a36e607ecf6684c4a017a34ac87c3b349c2cd919ee59894faefb3d9b74a7be56:medium.en": {
+   "text": "Ahem. You know how I got this bar, new guy? Poker game. One hand. Phew. Here it comes. Guy puts up the deed. I'm holding a pair of threes. Threes! And I don't blink. I love this story. He folds. Just like that. I walk out owning a bar. He bought it. Bank loan. I drove him there. I won it in spirit! His mother co-signed. Oh wait grandma owns the bar deal the cards. You're the dealer then I'm dealing the cards",
+   "words": [
+    {
+     "w": "Ahem.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.495
+    },
+    {
+     "w": "You",
+     "start": 1.2,
+     "end": 1.28,
+     "p": 0.504
+    },
+    {
+     "w": "know",
+     "start": 1.28,
+     "end": 1.42,
+     "p": 0.997
+    },
+    {
+     "w": "how",
+     "start": 1.42,
+     "end": 1.6,
+     "p": 0.993
+    },
+    {
+     "w": "I",
+     "start": 1.6,
+     "end": 1.78,
+     "p": 0.965
+    },
+    {
+     "w": "got",
+     "start": 1.78,
+     "end": 1.96,
+     "p": 0.994
+    },
+    {
+     "w": "this",
+     "start": 1.96,
+     "end": 2.24,
+     "p": 0.996
+    },
+    {
+     "w": "bar,",
+     "start": 2.24,
+     "end": 2.52,
+     "p": 0.964
+    },
+    {
+     "w": "new",
+     "start": 2.68,
+     "end": 2.76,
+     "p": 0.925
+    },
+    {
+     "w": "guy?",
+     "start": 2.76,
+     "end": 3.04,
+     "p": 0.997
+    },
+    {
+     "w": "Poker",
+     "start": 3.72,
+     "end": 3.98,
+     "p": 0.911
+    },
+    {
+     "w": "game.",
+     "start": 3.98,
+     "end": 4.36,
+     "p": 0.969
+    },
+    {
+     "w": "One",
+     "start": 4.86,
+     "end": 5.02,
+     "p": 0.985
+    },
+    {
+     "w": "hand.",
+     "start": 5.02,
+     "end": 5.52,
+     "p": 0.979
+    },
+    {
+     "w": "Phew.",
+     "start": 6.06,
+     "end": 6.62,
+     "p": 0.619
+    },
+    {
+     "w": "Here",
+     "start": 7.04,
+     "end": 7.28,
+     "p": 0.984
+    },
+    {
+     "w": "it",
+     "start": 7.28,
+     "end": 7.56,
+     "p": 0.988
+    },
+    {
+     "w": "comes.",
+     "start": 7.56,
+     "end": 8,
+     "p": 0.998
+    },
+    {
+     "w": "Guy",
+     "start": 8.58,
+     "end": 8.74,
+     "p": 0.966
+    },
+    {
+     "w": "puts",
+     "start": 8.74,
+     "end": 9.02,
+     "p": 0.995
+    },
+    {
+     "w": "up",
+     "start": 9.02,
+     "end": 9.22,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 9.22,
+     "end": 9.42,
+     "p": 0.997
+    },
+    {
+     "w": "deed.",
+     "start": 9.42,
+     "end": 9.66,
+     "p": 0.997
+    },
+    {
+     "w": "I'm",
+     "start": 10.1,
+     "end": 10.38,
+     "p": 0.993
+    },
+    {
+     "w": "holding",
+     "start": 10.38,
+     "end": 10.54,
+     "p": 0.913
+    },
+    {
+     "w": "a",
+     "start": 10.54,
+     "end": 10.76,
+     "p": 0.985
+    },
+    {
+     "w": "pair",
+     "start": 10.76,
+     "end": 10.92,
+     "p": 0.999
+    },
+    {
+     "w": "of",
+     "start": 10.92,
+     "end": 11.14,
+     "p": 0.994
+    },
+    {
+     "w": "threes.",
+     "start": 11.14,
+     "end": 11.58,
+     "p": 0.87
+    },
+    {
+     "w": "Threes!",
+     "start": 12.06,
+     "end": 12.48,
+     "p": 0.832
+    },
+    {
+     "w": "And",
+     "start": 12.92,
+     "end": 13.12,
+     "p": 0.964
+    },
+    {
+     "w": "I",
+     "start": 13.12,
+     "end": 13.44,
+     "p": 0.989
+    },
+    {
+     "w": "don't",
+     "start": 13.44,
+     "end": 13.7,
+     "p": 0.999
+    },
+    {
+     "w": "blink.",
+     "start": 13.7,
+     "end": 14.08,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 14.46,
+     "end": 14.7,
+     "p": 0.717
+    },
+    {
+     "w": "love",
+     "start": 14.7,
+     "end": 15.04,
+     "p": 0.985
+    },
+    {
+     "w": "this",
+     "start": 15.04,
+     "end": 15.36,
+     "p": 0.996
+    },
+    {
+     "w": "story.",
+     "start": 15.36,
+     "end": 15.86,
+     "p": 0.998
+    },
+    {
+     "w": "He",
+     "start": 16.24,
+     "end": 16.46,
+     "p": 0.994
+    },
+    {
+     "w": "folds.",
+     "start": 16.46,
+     "end": 17.16,
+     "p": 0.998
+    },
+    {
+     "w": "Just",
+     "start": 17.72,
+     "end": 17.88,
+     "p": 0.997
+    },
+    {
+     "w": "like",
+     "start": 17.88,
+     "end": 18.2,
+     "p": 0.999
+    },
+    {
+     "w": "that.",
+     "start": 18.2,
+     "end": 18.56,
+     "p": 0.998
+    },
+    {
+     "w": "I",
+     "start": 19.06,
+     "end": 19.28,
+     "p": 0.994
+    },
+    {
+     "w": "walk",
+     "start": 19.28,
+     "end": 19.54,
+     "p": 0.998
+    },
+    {
+     "w": "out",
+     "start": 19.54,
+     "end": 19.92,
+     "p": 0.999
+    },
+    {
+     "w": "owning",
+     "start": 19.92,
+     "end": 20.32,
+     "p": 0.567
+    },
+    {
+     "w": "a",
+     "start": 20.32,
+     "end": 20.66,
+     "p": 0.999
+    },
+    {
+     "w": "bar.",
+     "start": 20.66,
+     "end": 20.96,
+     "p": 0.999
+    },
+    {
+     "w": "He",
+     "start": 21.4,
+     "end": 21.56,
+     "p": 0.989
+    },
+    {
+     "w": "bought",
+     "start": 21.56,
+     "end": 21.84,
+     "p": 0.999
+    },
+    {
+     "w": "it.",
+     "start": 21.84,
+     "end": 22.12,
+     "p": 0.999
+    },
+    {
+     "w": "Bank",
+     "start": 22.6,
+     "end": 22.78,
+     "p": 0.946
+    },
+    {
+     "w": "loan.",
+     "start": 22.78,
+     "end": 23.04,
+     "p": 0.976
+    },
+    {
+     "w": "I",
+     "start": 23.44,
+     "end": 23.62,
+     "p": 0.994
+    },
+    {
+     "w": "drove",
+     "start": 23.62,
+     "end": 23.84,
+     "p": 0.996
+    },
+    {
+     "w": "him",
+     "start": 23.84,
+     "end": 24,
+     "p": 0.904
+    },
+    {
+     "w": "there.",
+     "start": 24,
+     "end": 24.26,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 24.54,
+     "end": 24.76,
+     "p": 0.978
+    },
+    {
+     "w": "won",
+     "start": 24.76,
+     "end": 25.06,
+     "p": 0.501
+    },
+    {
+     "w": "it",
+     "start": 25.06,
+     "end": 25.3,
+     "p": 0.995
+    },
+    {
+     "w": "in",
+     "start": 25.3,
+     "end": 25.58,
+     "p": 0.919
+    },
+    {
+     "w": "spirit!",
+     "start": 25.58,
+     "end": 26.06,
+     "p": 0.95
+    },
+    {
+     "w": "His",
+     "start": 26.48,
+     "end": 26.72,
+     "p": 0.992
+    },
+    {
+     "w": "mother",
+     "start": 26.72,
+     "end": 27.08,
+     "p": 0.996
+    },
+    {
+     "w": "co",
+     "start": 27.08,
+     "end": 27.4,
+     "p": 0.74
+    },
+    {
+     "w": "-signed.",
+     "start": 27.4,
+     "end": 27.82,
+     "p": 0.996
+    },
+    {
+     "w": "Oh",
+     "start": 27.82,
+     "end": 28.34,
+     "p": 0.11
+    },
+    {
+     "w": "wait",
+     "start": 28.34,
+     "end": 28.8,
+     "p": 0.459
+    },
+    {
+     "w": "grandma",
+     "start": 28.8,
+     "end": 29.58,
+     "p": 0.308
+    },
+    {
+     "w": "owns",
+     "start": 29.58,
+     "end": 30.04,
+     "p": 0.994
+    },
+    {
+     "w": "the",
+     "start": 30.04,
+     "end": 30.26,
+     "p": 0.995
+    },
+    {
+     "w": "bar",
+     "start": 30.26,
+     "end": 30.72,
+     "p": 0.994
+    },
+    {
+     "w": "deal",
+     "start": 30.72,
+     "end": 31.18,
+     "p": 0.506
+    },
+    {
+     "w": "the",
+     "start": 31.18,
+     "end": 31.36,
+     "p": 0.976
+    },
+    {
+     "w": "cards.",
+     "start": 31.36,
+     "end": 31.96,
+     "p": 0.977
+    },
+    {
+     "w": "You're",
+     "start": 32.44,
+     "end": 32.6,
+     "p": 0.994
+    },
+    {
+     "w": "the",
+     "start": 32.6,
+     "end": 32.74,
+     "p": 1
+    },
+    {
+     "w": "dealer",
+     "start": 32.74,
+     "end": 33.24,
+     "p": 0.996
+    },
+    {
+     "w": "then",
+     "start": 33.24,
+     "end": 33.6,
+     "p": 0.881
+    },
+    {
+     "w": "I'm",
+     "start": 33.6,
+     "end": 34,
+     "p": 0.87
+    },
+    {
+     "w": "dealing",
+     "start": 34,
+     "end": 34.22,
+     "p": 0.96
+    },
+    {
+     "w": "the",
+     "start": 34.22,
+     "end": 34.44,
+     "p": 0.999
+    },
+    {
+     "w": "cards",
+     "start": 34.44,
+     "end": 34.94,
+     "p": 0.992
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "audio/voice/source/rest.D2.m03.take1.wav"
+  },
+  "cb5d483c45a18d4cb838d0dd8404193810a449f0d21cd4b1e0a9fea166662714:small.en": {
+   "text": "Ahem. You know how I got this bar new guy? Poker game. One hand.",
+   "words": [
+    {
+     "w": "Ahem.",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.506
+    },
+    {
+     "w": "You",
+     "start": 1.04,
+     "end": 1.22,
+     "p": 0.882
+    },
+    {
+     "w": "know",
+     "start": 1.22,
+     "end": 1.36,
+     "p": 0.993
+    },
+    {
+     "w": "how",
+     "start": 1.36,
+     "end": 1.52,
+     "p": 0.987
+    },
+    {
+     "w": "I",
+     "start": 1.52,
+     "end": 1.68,
+     "p": 0.986
+    },
+    {
+     "w": "got",
+     "start": 1.68,
+     "end": 1.88,
+     "p": 0.995
+    },
+    {
+     "w": "this",
+     "start": 1.88,
+     "end": 2.16,
+     "p": 0.995
+    },
+    {
+     "w": "bar",
+     "start": 2.16,
+     "end": 2.46,
+     "p": 0.557
+    },
+    {
+     "w": "new",
+     "start": 2.46,
+     "end": 2.68,
+     "p": 0.625
+    },
+    {
+     "w": "guy?",
+     "start": 2.68,
+     "end": 3,
+     "p": 0.995
+    },
+    {
+     "w": "Poker",
+     "start": 3.76,
+     "end": 3.86,
+     "p": 0.668
+    },
+    {
+     "w": "game.",
+     "start": 3.86,
+     "end": 4.3,
+     "p": 0.897
+    },
+    {
+     "w": "One",
+     "start": 4.7,
+     "end": 4.96,
+     "p": 0.98
+    },
+    {
+     "w": "hand.",
+     "start": 4.96,
+     "end": 5.3,
+     "p": 0.851
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.57.wav"
+  },
+  "2daa8a47e0fc3afb57fdbf6d2c88a8f1fcc24a8853b646c0c74bd9925fe1af97:small.en": {
+   "text": "Phew, here it comes.",
+   "words": [
+    {
+     "w": "Phew,",
+     "start": 0,
+     "end": 0.72,
+     "p": 0.425
+    },
+    {
+     "w": "here",
+     "start": 1.02,
+     "end": 1.42,
+     "p": 0.972
+    },
+    {
+     "w": "it",
+     "start": 1.42,
+     "end": 1.6,
+     "p": 0.993
+    },
+    {
+     "w": "comes.",
+     "start": 1.6,
+     "end": 2.04,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.58.wav"
+  },
+  "3bab370d430270c5a1fd985582580c3d9e88d361b0fc756d90c748bfdcb5bd2e:small.en": {
+   "text": "Guy puts up the deed, I'm holding a pair of threes, threes, and I don't blink.",
+   "words": [
+    {
+     "w": "Guy",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.902
+    },
+    {
+     "w": "puts",
+     "start": 0.22,
+     "end": 0.46,
+     "p": 0.947
+    },
+    {
+     "w": "up",
+     "start": 0.46,
+     "end": 0.66,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 0.66,
+     "end": 0.82,
+     "p": 0.981
+    },
+    {
+     "w": "deed,",
+     "start": 0.82,
+     "end": 1.12,
+     "p": 0.973
+    },
+    {
+     "w": "I'm",
+     "start": 1.54,
+     "end": 1.8,
+     "p": 0.887
+    },
+    {
+     "w": "holding",
+     "start": 1.8,
+     "end": 1.98,
+     "p": 0.948
+    },
+    {
+     "w": "a",
+     "start": 1.98,
+     "end": 2.18,
+     "p": 0.937
+    },
+    {
+     "w": "pair",
+     "start": 2.18,
+     "end": 2.38,
+     "p": 0.998
+    },
+    {
+     "w": "of",
+     "start": 2.38,
+     "end": 2.56,
+     "p": 0.985
+    },
+    {
+     "w": "threes,",
+     "start": 2.56,
+     "end": 3.12,
+     "p": 0.902
+    },
+    {
+     "w": "threes,",
+     "start": 3.46,
+     "end": 3.94,
+     "p": 0.963
+    },
+    {
+     "w": "and",
+     "start": 4.44,
+     "end": 4.62,
+     "p": 0.985
+    },
+    {
+     "w": "I",
+     "start": 4.62,
+     "end": 4.88,
+     "p": 0.994
+    },
+    {
+     "w": "don't",
+     "start": 4.88,
+     "end": 5.24,
+     "p": 0.999
+    },
+    {
+     "w": "blink.",
+     "start": 5.24,
+     "end": 5.48,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.59.wav"
+  },
+  "6a292b871330a0749b919f4df5734c2950105d7438ad10c2b1dbc596a8d4eb6b:small.en": {
+   "text": "I love this story!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.958
+    },
+    {
+     "w": "love",
+     "start": 0.26,
+     "end": 0.58,
+     "p": 0.931
+    },
+    {
+     "w": "this",
+     "start": 0.58,
+     "end": 0.9,
+     "p": 0.99
+    },
+    {
+     "w": "story!",
+     "start": 0.9,
+     "end": 1.32,
+     "p": 0.983
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.60.wav"
+  },
+  "d04ab7ff19ddbbfebf98b312b90d6a479f13ece8f8de1cfc7ffa3c4a93ac93c5:small.en": {
+   "text": "He folds, just like that. I walk out owning a bar.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.823
+    },
+    {
+     "w": "folds,",
+     "start": 0.26,
+     "end": 0.86,
+     "p": 0.991
+    },
+    {
+     "w": "just",
+     "start": 1.26,
+     "end": 1.6,
+     "p": 0.992
+    },
+    {
+     "w": "like",
+     "start": 1.6,
+     "end": 1.96,
+     "p": 0.999
+    },
+    {
+     "w": "that.",
+     "start": 1.96,
+     "end": 2.34,
+     "p": 0.998
+    },
+    {
+     "w": "I",
+     "start": 2.84,
+     "end": 3.04,
+     "p": 0.985
+    },
+    {
+     "w": "walk",
+     "start": 3.04,
+     "end": 3.3,
+     "p": 0.993
+    },
+    {
+     "w": "out",
+     "start": 3.3,
+     "end": 3.66,
+     "p": 0.997
+    },
+    {
+     "w": "owning",
+     "start": 3.66,
+     "end": 4.06,
+     "p": 0.797
+    },
+    {
+     "w": "a",
+     "start": 4.06,
+     "end": 4.32,
+     "p": 0.998
+    },
+    {
+     "w": "bar.",
+     "start": 4.32,
+     "end": 4.7,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.61.wav"
+  },
+  "565f07bbfe429407854fffb6f3424357a90293745a601ebe18a578ab1ef8fc49:small.en": {
+   "text": "He bought it.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.14,
+     "p": 0.735
+    },
+    {
+     "w": "bought",
+     "start": 0.14,
+     "end": 0.44,
+     "p": 0.981
+    },
+    {
+     "w": "it.",
+     "start": 0.44,
+     "end": 0.6,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.62.wav"
+  },
+  "7af4a584c997b537f588c210bd0773acab179e0377a2994718fc47b9eb052e2a:small.en": {
+   "text": "bank loan. I drove him there.",
+   "words": [
+    {
+     "w": "bank",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.423
+    },
+    {
+     "w": "loan.",
+     "start": 0.2,
+     "end": 0.54,
+     "p": 0.977
+    },
+    {
+     "w": "I",
+     "start": 1.06,
+     "end": 1.06,
+     "p": 0.874
+    },
+    {
+     "w": "drove",
+     "start": 1.06,
+     "end": 1.26,
+     "p": 0.993
+    },
+    {
+     "w": "him",
+     "start": 1.26,
+     "end": 1.48,
+     "p": 0.439
+    },
+    {
+     "w": "there.",
+     "start": 1.48,
+     "end": 1.7,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.63.wav"
+  },
+  "cb4d7863d8cc4c5ff2eae0332a3c8a382046f77b7d3e709d7b3895710765c4a6:small.en": {
+   "text": "I WANT IT IN SPIRIT!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.928
+    },
+    {
+     "w": "WANT",
+     "start": 0.22,
+     "end": 0.56,
+     "p": 0.37
+    },
+    {
+     "w": "IT",
+     "start": 0.56,
+     "end": 0.72,
+     "p": 0.975
+    },
+    {
+     "w": "IN",
+     "start": 0.72,
+     "end": 0.94,
+     "p": 0.98
+    },
+    {
+     "w": "SPIRIT!",
+     "start": 0.94,
+     "end": 1.64,
+     "p": 0.982
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.64.wav"
+  },
+  "d738719265cba0d45a9c7879177aba99382f11ccc1d9f7452089ce2a1b1ccbf4:small.en": {
+   "text": "is mother cosine.",
+   "words": [
+    {
+     "w": "is",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.598
+    },
+    {
+     "w": "mother",
+     "start": 0.22,
+     "end": 0.58,
+     "p": 0.503
+    },
+    {
+     "w": "cosine.",
+     "start": 0.58,
+     "end": 1.3,
+     "p": 0.949
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.65.wav"
+  },
+  "9ca6456a73e35f14eb07bcd491404aad720b88fc3d52945d7851389f8aee105a:small.en": {
+   "text": "Wait, Grandma owns the bar?",
+   "words": [
+    {
+     "w": "Wait,",
+     "start": 0,
+     "end": 0.72,
+     "p": 0.387
+    },
+    {
+     "w": "Grandma",
+     "start": 1.4,
+     "end": 1.7,
+     "p": 0.752
+    },
+    {
+     "w": "owns",
+     "start": 1.7,
+     "end": 1.96,
+     "p": 0.994
+    },
+    {
+     "w": "the",
+     "start": 1.96,
+     "end": 2.26,
+     "p": 0.992
+    },
+    {
+     "w": "bar?",
+     "start": 2.26,
+     "end": 2.58,
+     "p": 0.969
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.66.wav"
+  },
+  "0a29d02cbadcf1b69ef771522ed334dd1e6632c259b10e7e6e1f67688768a73b:small.en": {
+   "text": "DEAL THE CODDS!",
+   "words": [
+    {
+     "w": "DEAL",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.642
+    },
+    {
+     "w": "THE",
+     "start": 0.26,
+     "end": 0.44,
+     "p": 0.94
+    },
+    {
+     "w": "CODDS!",
+     "start": 0.44,
+     "end": 1.04,
+     "p": 0.648
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.67.wav"
+  },
+  "99ba4affccfe31dda2f12d554b49dd05f7a6b3bd6dee599079adbd769d2f385f:small.en": {
+   "text": "You're the dealer.",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.833
+    },
+    {
+     "w": "the",
+     "start": 0.34,
+     "end": 0.48,
+     "p": 0.965
+    },
+    {
+     "w": "dealer.",
+     "start": 0.48,
+     "end": 0.84,
+     "p": 0.759
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.68.wav"
+  },
+  "3853c697c627a22ad8ae7a0fead187f28449279fb4b184e8d74bb6d6441e0bc1:small.en": {
+   "text": "Then I'm dealing the cards!",
+   "words": [
+    {
+     "w": "Then",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.566
+    },
+    {
+     "w": "I'm",
+     "start": 0.18,
+     "end": 0.52,
+     "p": 0.957
+    },
+    {
+     "w": "dealing",
+     "start": 0.52,
+     "end": 0.74,
+     "p": 0.656
+    },
+    {
+     "w": "the",
+     "start": 0.74,
+     "end": 1,
+     "p": 0.986
+    },
+    {
+     "w": "cards!",
+     "start": 1,
+     "end": 1.4,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.69.wav"
+  },
+  "cb4d7863d8cc4c5ff2eae0332a3c8a382046f77b7d3e709d7b3895710765c4a6:medium.en": {
+   "text": "I WANT IT IN SPIRIT!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.965
+    },
+    {
+     "w": "WANT",
+     "start": 0.24,
+     "end": 0.58,
+     "p": 0.249
+    },
+    {
+     "w": "IT",
+     "start": 0.58,
+     "end": 0.76,
+     "p": 0.997
+    },
+    {
+     "w": "IN",
+     "start": 0.76,
+     "end": 1.02,
+     "p": 0.989
+    },
+    {
+     "w": "SPIRIT!",
+     "start": 1.02,
+     "end": 1.64,
+     "p": 0.989
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.64.wav"
+  },
+  "d738719265cba0d45a9c7879177aba99382f11ccc1d9f7452089ce2a1b1ccbf4:medium.en": {
+   "text": "His mother co-signed.",
+   "words": [
+    {
+     "w": "His",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.285
+    },
+    {
+     "w": "mother",
+     "start": 0.22,
+     "end": 0.6,
+     "p": 0.922
+    },
+    {
+     "w": "co",
+     "start": 0.6,
+     "end": 0.88,
+     "p": 0.484
+    },
+    {
+     "w": "-signed.",
+     "start": 0.88,
+     "end": 1.24,
+     "p": 0.994
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.65.wav"
+  },
+  "0a29d02cbadcf1b69ef771522ed334dd1e6632c259b10e7e6e1f67688768a73b:medium.en": {
+   "text": "Steal the cards!",
+   "words": [
+    {
+     "w": "Steal",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.386
+    },
+    {
+     "w": "the",
+     "start": 0.22,
+     "end": 0.46,
+     "p": 0.979
+    },
+    {
+     "w": "cards!",
+     "start": 0.46,
+     "end": 0.94,
+     "p": 0.983
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 7:56 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m03.take1/D2.67.wav"
   }
  },
  "rows": {
@@ -60501,6 +62199,725 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:41 AM MT"
+  },
+  "D2.57": {
+   "id": "D2.57",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "You know how I got this bar, new guy? Poker game, one hand.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 0.05,
+    "end": 5.7
+   },
+   "sha256": "cb5d483c45a18d4c",
+   "first": {
+    "model": "small.en",
+    "heard": "Ahem. You know how I got this bar new guy? Poker game. One hand.",
+    "pass": true,
+    "want": [
+     "you",
+     "know",
+     "how",
+     "i",
+     "got",
+     "this",
+     "bar",
+     "new",
+     "guy",
+     "poker",
+     "game",
+     "one",
+     "hand"
+    ],
+    "got": [
+     "you",
+     "know",
+     "how",
+     "i",
+     "got",
+     "this",
+     "bar",
+     "new",
+     "guy",
+     "poker",
+     "game",
+     "one",
+     "hand"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ahem"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.58": {
+   "id": "D2.58",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Here it comes.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 5.87,
+    "end": 8.24
+   },
+   "sha256": "2daa8a47e0fc3afb",
+   "first": {
+    "model": "small.en",
+    "heard": "Phew, here it comes.",
+    "pass": true,
+    "want": [
+     "here",
+     "it",
+     "comes"
+    ],
+    "got": [
+     "here",
+     "it",
+     "comes"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "phew"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.59": {
+   "id": "D2.59",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Guy puts up the deed. I'm holding a pair of threes. Threes! And I don't blink.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 8.52,
+    "end": 14.32
+   },
+   "sha256": "3bab370d430270c5",
+   "first": {
+    "model": "small.en",
+    "heard": "Guy puts up the deed, I'm holding a pair of threes, threes, and I don't blink.",
+    "pass": true,
+    "want": [
+     "guy",
+     "puts",
+     "up",
+     "the",
+     "deed",
+     "im",
+     "holding",
+     "a",
+     "pair",
+     "of",
+     "threes",
+     "threes",
+     "and",
+     "i",
+     "dont",
+     "blink"
+    ],
+    "got": [
+     "guy",
+     "puts",
+     "up",
+     "the",
+     "deed",
+     "im",
+     "holding",
+     "a",
+     "pair",
+     "of",
+     "threes",
+     "threes",
+     "and",
+     "i",
+     "dont",
+     "blink"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.60": {
+   "id": "D2.60",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I love this story.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 14.4,
+    "end": 16.11
+   },
+   "sha256": "6a292b871330a074",
+   "first": {
+    "model": "small.en",
+    "heard": "I love this story!",
+    "pass": true,
+    "want": [
+     "i",
+     "love",
+     "this",
+     "story"
+    ],
+    "got": [
+     "i",
+     "love",
+     "this",
+     "story"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.61": {
+   "id": "D2.61",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "He folds, just like that. I walk out owning a bar.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 16.22,
+    "end": 21.2
+   },
+   "sha256": "d04ab7ff19ddbbfe",
+   "first": {
+    "model": "small.en",
+    "heard": "He folds, just like that. I walk out owning a bar.",
+    "pass": true,
+    "want": [
+     "he",
+     "folds",
+     "just",
+     "like",
+     "that",
+     "i",
+     "walk",
+     "out",
+     "owning",
+     "a",
+     "bar"
+    ],
+    "got": [
+     "he",
+     "folds",
+     "just",
+     "like",
+     "that",
+     "i",
+     "walk",
+     "out",
+     "owning",
+     "a",
+     "bar"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.62": {
+   "id": "D2.62",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "He bought it.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 21.39,
+    "end": 22.22
+   },
+   "sha256": "565f07bbfe429407",
+   "first": {
+    "model": "small.en",
+    "heard": "He bought it.",
+    "pass": true,
+    "want": [
+     "he",
+     "bought",
+     "it"
+    ],
+    "got": [
+     "he",
+     "bought",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.63": {
+   "id": "D2.63",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Bank loan. I drove him there.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 22.51,
+    "end": 24.38
+   },
+   "sha256": "7af4a584c997b537",
+   "first": {
+    "model": "small.en",
+    "heard": "bank loan. I drove him there.",
+    "pass": true,
+    "want": [
+     "bank",
+     "loan",
+     "i",
+     "drove",
+     "him",
+     "there"
+    ],
+    "got": [
+     "bank",
+     "loan",
+     "i",
+     "drove",
+     "him",
+     "there"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.64": {
+   "id": "D2.64",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I won it in spirit!",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 24.51,
+    "end": 26.36
+   },
+   "sha256": "cb4d7863d8cc4c5f",
+   "first": {
+    "model": "small.en",
+    "heard": "I WANT IT IN SPIRIT!",
+    "pass": false,
+    "want": [
+     "i",
+     "won",
+     "it",
+     "in",
+     "spirit"
+    ],
+    "got": [
+     "i",
+     "want",
+     "it",
+     "in",
+     "spirit"
+    ],
+    "missing": [
+     "won"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "want"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "I WANT IT IN SPIRIT!",
+    "pass": false,
+    "want": [
+     "i",
+     "won",
+     "it",
+     "in",
+     "spirit"
+    ],
+    "got": [
+     "i",
+     "want",
+     "it",
+     "in",
+     "spirit"
+    ],
+    "missing": [
+     "won"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "want"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.65": {
+   "id": "D2.65",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "His mother co-signed.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 26.49,
+    "end": 27.975
+   },
+   "sha256": "d738719265cba0d4",
+   "first": {
+    "model": "small.en",
+    "heard": "is mother cosine.",
+    "pass": false,
+    "want": [
+     "his",
+     "mother",
+     "co",
+     "signed"
+    ],
+    "got": [
+     "is",
+     "mother",
+     "cosine"
+    ],
+    "missing": [
+     "his",
+     "co",
+     "signed"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "is",
+     "cosine"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "His mother co-signed.",
+    "pass": true,
+    "want": [
+     "his",
+     "mother",
+     "co",
+     "signed"
+    ],
+    "got": [
+     "his",
+     "mother",
+     "co",
+     "signed"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.66": {
+   "id": "D2.66",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Wait, Grandma owns the bar?",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 28,
+    "end": 30.855
+   },
+   "sha256": "9ca6456a73e35f14",
+   "first": {
+    "model": "small.en",
+    "heard": "Wait, Grandma owns the bar?",
+    "pass": true,
+    "want": [
+     "wait",
+     "grandma",
+     "owns",
+     "the",
+     "bar"
+    ],
+    "got": [
+     "wait",
+     "grandma",
+     "owns",
+     "the",
+     "bar"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.67": {
+   "id": "D2.67",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Deal the cards!",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 30.92,
+    "end": 32.15
+   },
+   "sha256": "0a29d02cbadcf1b6",
+   "first": {
+    "model": "small.en",
+    "heard": "DEAL THE CODDS!",
+    "pass": false,
+    "want": [
+     "deal",
+     "the",
+     "cards"
+    ],
+    "got": [
+     "deal",
+     "the",
+     "codds"
+    ],
+    "missing": [
+     "cards"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "codds"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Steal the cards!",
+    "pass": false,
+    "want": [
+     "deal",
+     "the",
+     "cards"
+    ],
+    "got": [
+     "steal",
+     "the",
+     "cards"
+    ],
+    "missing": [
+     "deal"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "steal"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.68": {
+   "id": "D2.68",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "You're the dealer.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 32.23,
+    "end": 33.355
+   },
+   "sha256": "99ba4affccfe31dd",
+   "first": {
+    "model": "small.en",
+    "heard": "You're the dealer.",
+    "pass": true,
+    "want": [
+     "youre",
+     "the",
+     "dealer"
+    ],
+    "got": [
+     "youre",
+     "the",
+     "dealer"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:56 AM MT"
+  },
+  "D2.69": {
+   "id": "D2.69",
+   "piece": "rest.D2.m03",
+   "take": "rest.D2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Then I'm dealing the cards!",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m03.take1.wav",
+    "start": 33.42,
+    "end": 35.28
+   },
+   "sha256": "3853c697c627a22a",
+   "first": {
+    "model": "small.en",
+    "heard": "Then I'm dealing the cards!",
+    "pass": true,
+    "want": [
+     "then",
+     "im",
+     "dealing",
+     "the",
+     "cards"
+    ],
+    "got": [
+     "then",
+     "im",
+     "dealing",
+     "the",
+     "cards"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:56 AM MT"
   }
  }
 }

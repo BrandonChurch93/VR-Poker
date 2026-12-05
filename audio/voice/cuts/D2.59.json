@@ -1,0 +1,936 @@
+{
+ "id": "D2.59",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D2.m03",
+ "take": "rest.D2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[hushed, then loud on \"Threes!\"] Guy puts up the deed. I'm holding a pair of threes. Threes! And I don't blink.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m03.take1.wav",
+  "start": 8.52,
+  "end": 14.32
+ },
+ "seconds": 5.8,
+ "words": {
+  "start": 0.04,
+  "end": 5.96
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "G",
+   "start": 0.03,
+   "end": 0.14
+  },
+  {
+   "c": "u",
+   "start": 0.14,
+   "end": 0.161
+  },
+  {
+   "c": "y",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": " ",
+   "start": 0.181,
+   "end": 0.301
+  },
+  {
+   "c": "p",
+   "start": 0.301,
+   "end": 0.381
+  },
+  {
+   "c": "u",
+   "start": 0.381,
+   "end": 0.442
+  },
+  {
+   "c": "t",
+   "start": 0.442,
+   "end": 0.482
+  },
+  {
+   "c": "s",
+   "start": 0.482,
+   "end": 0.502
+  },
+  {
+   "c": " ",
+   "start": 0.502,
+   "end": 0.582
+  },
+  {
+   "c": "u",
+   "start": 0.582,
+   "end": 0.622
+  },
+  {
+   "c": "p",
+   "start": 0.622,
+   "end": 0.642
+  },
+  {
+   "c": " ",
+   "start": 0.642,
+   "end": 0.722
+  },
+  {
+   "c": "t",
+   "start": 0.722,
+   "end": 0.743
+  },
+  {
+   "c": "h",
+   "start": 0.743,
+   "end": 0.783
+  },
+  {
+   "c": "e",
+   "start": 0.783,
+   "end": 0.803
+  },
+  {
+   "c": " ",
+   "start": 0.803,
+   "end": 0.863
+  },
+  {
+   "c": "d",
+   "start": 0.863,
+   "end": 0.943
+  },
+  {
+   "c": "e",
+   "start": 0.943,
+   "end": 1.044
+  },
+  {
+   "c": "e",
+   "start": 1.044,
+   "end": 1.104
+  },
+  {
+   "c": "d",
+   "start": 1.104,
+   "end": 1.124
+  },
+  {
+   "c": ".",
+   "start": 1.124,
+   "end": 1.124
+  },
+  {
+   "c": " ",
+   "start": 1.124,
+   "end": 1.646
+  },
+  {
+   "c": "I",
+   "start": 1.646,
+   "end": 1.706
+  },
+  {
+   "c": "'",
+   "start": 1.706,
+   "end": 1.726
+  },
+  {
+   "c": "m",
+   "start": 1.726,
+   "end": 1.746
+  },
+  {
+   "c": " ",
+   "start": 1.746,
+   "end": 1.826
+  },
+  {
+   "c": "h",
+   "start": 1.826,
+   "end": 1.866
+  },
+  {
+   "c": "o",
+   "start": 1.866,
+   "end": 1.907
+  },
+  {
+   "c": "l",
+   "start": 1.907,
+   "end": 1.947
+  },
+  {
+   "c": "d",
+   "start": 1.947,
+   "end": 1.987
+  },
+  {
+   "c": "i",
+   "start": 1.987,
+   "end": 2.007
+  },
+  {
+   "c": "n",
+   "start": 2.007,
+   "end": 2.047
+  },
+  {
+   "c": "g",
+   "start": 2.047,
+   "end": 2.067
+  },
+  {
+   "c": " ",
+   "start": 2.067,
+   "end": 2.127
+  },
+  {
+   "c": "a",
+   "start": 2.127,
+   "end": 2.147
+  },
+  {
+   "c": " ",
+   "start": 2.147,
+   "end": 2.208
+  },
+  {
+   "c": "p",
+   "start": 2.208,
+   "end": 2.288
+  },
+  {
+   "c": "a",
+   "start": 2.288,
+   "end": 2.308
+  },
+  {
+   "c": "i",
+   "start": 2.308,
+   "end": 2.348
+  },
+  {
+   "c": "r",
+   "start": 2.348,
+   "end": 2.388
+  },
+  {
+   "c": " ",
+   "start": 2.388,
+   "end": 2.469
+  },
+  {
+   "c": "o",
+   "start": 2.469,
+   "end": 2.489
+  },
+  {
+   "c": "f",
+   "start": 2.489,
+   "end": 2.509
+  },
+  {
+   "c": " ",
+   "start": 2.509,
+   "end": 2.629
+  },
+  {
+   "c": "t",
+   "start": 2.629,
+   "end": 2.649
+  },
+  {
+   "c": "h",
+   "start": 2.649,
+   "end": 2.729
+  },
+  {
+   "c": "r",
+   "start": 2.729,
+   "end": 2.81
+  },
+  {
+   "c": "e",
+   "start": 2.81,
+   "end": 2.91
+  },
+  {
+   "c": "e",
+   "start": 2.91,
+   "end": 3.03
+  },
+  {
+   "c": "s",
+   "start": 3.03,
+   "end": 3.071
+  },
+  {
+   "c": ".",
+   "start": 3.071,
+   "end": 3.071
+  },
+  {
+   "c": " ",
+   "start": 3.071,
+   "end": 3.512
+  },
+  {
+   "c": "T",
+   "start": 3.512,
+   "end": 3.552
+  },
+  {
+   "c": "h",
+   "start": 3.552,
+   "end": 3.612
+  },
+  {
+   "c": "r",
+   "start": 3.612,
+   "end": 3.733
+  },
+  {
+   "c": "e",
+   "start": 3.733,
+   "end": 3.833
+  },
+  {
+   "c": "e",
+   "start": 3.833,
+   "end": 3.994
+  },
+  {
+   "c": "s",
+   "start": 3.994,
+   "end": 4.014
+  },
+  {
+   "c": "!",
+   "start": 4.014,
+   "end": 4.014
+  },
+  {
+   "c": " ",
+   "start": 4.014,
+   "end": 4.516
+  },
+  {
+   "c": "A",
+   "start": 4.516,
+   "end": 4.536
+  },
+  {
+   "c": "n",
+   "start": 4.536,
+   "end": 4.576
+  },
+  {
+   "c": "d",
+   "start": 4.576,
+   "end": 4.596
+  },
+  {
+   "c": " ",
+   "start": 4.596,
+   "end": 4.837
+  },
+  {
+   "c": "I",
+   "start": 4.837,
+   "end": 4.857
+  },
+  {
+   "c": " ",
+   "start": 4.857,
+   "end": 4.917
+  },
+  {
+   "c": "d",
+   "start": 4.917,
+   "end": 4.957
+  },
+  {
+   "c": "o",
+   "start": 4.957,
+   "end": 4.997
+  },
+  {
+   "c": "n",
+   "start": 4.997,
+   "end": 5.057
+  },
+  {
+   "c": "'",
+   "start": 5.057,
+   "end": 5.078
+  },
+  {
+   "c": "t",
+   "start": 5.078,
+   "end": 5.118
+  },
+  {
+   "c": " ",
+   "start": 5.118,
+   "end": 5.258
+  },
+  {
+   "c": "b",
+   "start": 5.258,
+   "end": 5.338
+  },
+  {
+   "c": "l",
+   "start": 5.338,
+   "end": 5.439
+  },
+  {
+   "c": "i",
+   "start": 5.439,
+   "end": 5.479
+  },
+  {
+   "c": "n",
+   "start": 5.479,
+   "end": 5.519
+  },
+  {
+   "c": "k",
+   "start": 5.519,
+   "end": 5.539
+  },
+  {
+   "c": ".",
+   "start": 5.539,
+   "end": 5.539
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Guy",
+   "start": 0.03,
+   "end": 0.181
+  },
+  {
+   "w": "puts",
+   "start": 0.301,
+   "end": 0.502
+  },
+  {
+   "w": "up",
+   "start": 0.582,
+   "end": 0.642
+  },
+  {
+   "w": "the",
+   "start": 0.722,
+   "end": 0.803
+  },
+  {
+   "w": "deed.",
+   "start": 0.863,
+   "end": 1.124
+  },
+  {
+   "w": "I'm",
+   "start": 1.646,
+   "end": 1.746
+  },
+  {
+   "w": "holding",
+   "start": 1.826,
+   "end": 2.067
+  },
+  {
+   "w": "a",
+   "start": 2.127,
+   "end": 2.147
+  },
+  {
+   "w": "pair",
+   "start": 2.208,
+   "end": 2.388
+  },
+  {
+   "w": "of",
+   "start": 2.469,
+   "end": 2.509
+  },
+  {
+   "w": "threes.",
+   "start": 2.629,
+   "end": 3.071
+  },
+  {
+   "w": "Threes!",
+   "start": 3.512,
+   "end": 4.014
+  },
+  {
+   "w": "And",
+   "start": 4.516,
+   "end": 4.596
+  },
+  {
+   "w": "I",
+   "start": 4.837,
+   "end": 4.857
+  },
+  {
+   "w": "don't",
+   "start": 4.917,
+   "end": 5.118
+  },
+  {
+   "w": "blink.",
+   "start": 5.258,
+   "end": 5.539
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "3bab370d430270c5",
+  "sound": {
+   "from": 0.03,
+   "to": 5.69
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "blink.",
+    "by": 0.182,
+    "timing": 5.44,
+    "tool": 5.258
+   },
+   "end": {
+    "w": "don't",
+    "by": 0.122,
+    "timing": 5.24,
+    "tool": 5.118
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "Guy",
+    "edge": "start",
+    "from": 0.02,
+    "to": 0.03
+   }
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.035,
+   "end": 0.04
+  },
+  {
+   "c": "G",
+   "start": 0.04,
+   "end": 0.093
+  },
+  {
+   "c": "u",
+   "start": 0.093,
+   "end": 0.147
+  },
+  {
+   "c": "y",
+   "start": 0.147,
+   "end": 0.2
+  },
+  {
+   "c": " ",
+   "start": 0.2,
+   "end": 0.28
+  },
+  {
+   "c": "p",
+   "start": 0.28,
+   "end": 0.34
+  },
+  {
+   "c": "u",
+   "start": 0.34,
+   "end": 0.4
+  },
+  {
+   "c": "t",
+   "start": 0.4,
+   "end": 0.46
+  },
+  {
+   "c": "s",
+   "start": 0.46,
+   "end": 0.52
+  },
+  {
+   "c": " ",
+   "start": 0.52,
+   "end": 0.6
+  },
+  {
+   "c": "u",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "c": "p",
+   "start": 0.64,
+   "end": 0.68
+  },
+  {
+   "c": " ",
+   "start": 0.68,
+   "end": 0.76
+  },
+  {
+   "c": "t",
+   "start": 0.76,
+   "end": 0.787
+  },
+  {
+   "c": "h",
+   "start": 0.787,
+   "end": 0.813
+  },
+  {
+   "c": "e",
+   "start": 0.813,
+   "end": 0.84
+  },
+  {
+   "c": " ",
+   "start": 0.84,
+   "end": 0.92
+  },
+  {
+   "c": "d",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "c": "e",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "c": "e",
+   "start": 1,
+   "end": 1.08
+  },
+  {
+   "c": "d",
+   "start": 1.08,
+   "end": 1.16
+  },
+  {
+   "c": ".",
+   "start": 1.16,
+   "end": 1.56
+  },
+  {
+   "c": " ",
+   "start": 1.56,
+   "end": 1.64
+  },
+  {
+   "c": "I",
+   "start": 1.64,
+   "end": 1.72
+  },
+  {
+   "c": "'",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "c": "m",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "c": " ",
+   "start": 1.8,
+   "end": 1.92
+  },
+  {
+   "c": "h",
+   "start": 1.92,
+   "end": 1.937
+  },
+  {
+   "c": "o",
+   "start": 1.937,
+   "end": 1.954
+  },
+  {
+   "c": "l",
+   "start": 1.954,
+   "end": 1.971
+  },
+  {
+   "c": "d",
+   "start": 1.971,
+   "end": 1.989
+  },
+  {
+   "c": "i",
+   "start": 1.989,
+   "end": 2.006
+  },
+  {
+   "c": "n",
+   "start": 2.006,
+   "end": 2.023
+  },
+  {
+   "c": "g",
+   "start": 2.023,
+   "end": 2.04
+  },
+  {
+   "c": " ",
+   "start": 2.04,
+   "end": 2.12
+  },
+  {
+   "c": "a",
+   "start": 2.12,
+   "end": 2.2
+  },
+  {
+   "c": " ",
+   "start": 2.2,
+   "end": 2.28
+  },
+  {
+   "c": "p",
+   "start": 2.28,
+   "end": 2.3
+  },
+  {
+   "c": "a",
+   "start": 2.3,
+   "end": 2.32
+  },
+  {
+   "c": "i",
+   "start": 2.32,
+   "end": 2.34
+  },
+  {
+   "c": "r",
+   "start": 2.34,
+   "end": 2.36
+  },
+  {
+   "c": " ",
+   "start": 2.36,
+   "end": 2.44
+  },
+  {
+   "c": "o",
+   "start": 2.44,
+   "end": 2.52
+  },
+  {
+   "c": "f",
+   "start": 2.52,
+   "end": 2.6
+  },
+  {
+   "c": " ",
+   "start": 2.6,
+   "end": 2.68
+  },
+  {
+   "c": "t",
+   "start": 2.68,
+   "end": 2.72
+  },
+  {
+   "c": "h",
+   "start": 2.72,
+   "end": 2.76
+  },
+  {
+   "c": "r",
+   "start": 2.76,
+   "end": 2.86
+  },
+  {
+   "c": "e",
+   "start": 2.86,
+   "end": 2.96
+  },
+  {
+   "c": "e",
+   "start": 2.96,
+   "end": 3.06
+  },
+  {
+   "c": "s",
+   "start": 3.06,
+   "end": 3.16
+  },
+  {
+   "c": ".",
+   "start": 3.16,
+   "end": 3.48
+  },
+  {
+   "c": " ",
+   "start": 3.48,
+   "end": 3.56
+  },
+  {
+   "c": "T",
+   "start": 3.56,
+   "end": 3.6
+  },
+  {
+   "c": "h",
+   "start": 3.6,
+   "end": 3.64
+  },
+  {
+   "c": "r",
+   "start": 3.64,
+   "end": 3.76
+  },
+  {
+   "c": "e",
+   "start": 3.76,
+   "end": 3.88
+  },
+  {
+   "c": "e",
+   "start": 3.88,
+   "end": 4
+  },
+  {
+   "c": "s",
+   "start": 4,
+   "end": 4.12
+  },
+  {
+   "c": "!",
+   "start": 4.12,
+   "end": 4.44
+  },
+  {
+   "c": " ",
+   "start": 4.44,
+   "end": 4.56
+  },
+  {
+   "c": "A",
+   "start": 4.56,
+   "end": 4.6
+  },
+  {
+   "c": "n",
+   "start": 4.6,
+   "end": 4.64
+  },
+  {
+   "c": "d",
+   "start": 4.64,
+   "end": 4.68
+  },
+  {
+   "c": " ",
+   "start": 4.68,
+   "end": 4.84
+  },
+  {
+   "c": "I",
+   "start": 4.84,
+   "end": 4.88
+  },
+  {
+   "c": " ",
+   "start": 4.88,
+   "end": 4.92
+  },
+  {
+   "c": "d",
+   "start": 4.92,
+   "end": 4.947
+  },
+  {
+   "c": "o",
+   "start": 4.947,
+   "end": 4.973
+  },
+  {
+   "c": "n",
+   "start": 4.973,
+   "end": 5
+  },
+  {
+   "c": "'",
+   "start": 5,
+   "end": 5.12
+  },
+  {
+   "c": "t",
+   "start": 5.12,
+   "end": 5.24
+  },
+  {
+   "c": " ",
+   "start": 5.24,
+   "end": 5.44
+  },
+  {
+   "c": "b",
+   "start": 5.44,
+   "end": 5.48
+  },
+  {
+   "c": "l",
+   "start": 5.48,
+   "end": 5.52
+  },
+  {
+   "c": "i",
+   "start": 5.52,
+   "end": 5.56
+  },
+  {
+   "c": "n",
+   "start": 5.56,
+   "end": 5.6
+  },
+  {
+   "c": "k",
+   "start": 5.6,
+   "end": 5.64
+  },
+  {
+   "c": ".",
+   "start": 5.64,
+   "end": 5.96
+  }
+ ]
+}
