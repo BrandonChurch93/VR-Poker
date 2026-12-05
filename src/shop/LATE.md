@@ -128,3 +128,21 @@ on Dec 4, 2026:
   for Donnie: MEASURED) and `tests/shop.wiring.test.ts` (after eighteen uses two ticks apart no line of part G
   started in 600 ticks; the four lines that started were of C9, H1, A9, A7; the cause is being read). Neither test
   is changed in a pushed commit yet.
+
+## What a man's scene reads to answer a use with his body and face (B369, point 4; B381, point 3)
+
+Written and not yet run on this branch (Dec 5, 02:31 sandbox UTC); it is the commit after the talk's.
+
+- The field: `world.game.happenings`, a happening `{ kind: "thing_done", name, man, tick, hand }`. `name` is the
+  event's name in `script/shop_events.json` (`use.lighter.flame.sal`, `hands.slap.vince`, `buy.flare`), `man` the
+  man it was done to, or null.
+- The tick: an event the shop raises on tick N (the tick of the press, or of the use read by the shop's step) is
+  in `world.game.happenings` on tick N + 1. The men's scenes step after the game (`SYSTEM_ORDER`: inputs, hands,
+  things, moves, game, men, room, shop, talk, sound, ui), so a man's scene reads it in its own step of tick N + 1,
+  16.7 ms after the use at 60 ticks a second. The talk hears it on the same tick through the night's hook.
+- The way: the shop's system `gives` (slot "moves", after the move reader) puts `{ do: "thing", name, man }` on
+  `world.hands.moves`; the game takes that list in its step and says `thing_done`. The shop calls no code of the
+  game and tells the talk nothing itself. Nothing new is in `world.shop`.
+- STATED by the code of `src/scenes/sal/puppet/respond.ts` (line 102, not run here for this): Sal's scene answers
+  a `thing_done` whose man is Sal or nobody with a look at the player. Whether Vince's and Donnie's scenes read
+  it is UNKNOWN to this builder.
