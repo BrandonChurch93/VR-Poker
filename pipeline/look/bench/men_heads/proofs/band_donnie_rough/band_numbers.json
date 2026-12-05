@@ -1,0 +1,119 @@
+{
+ "folder": "out/work/men_heads/band_donnie_rough",
+ "tier": "rough",
+ "man": "donnie",
+ "frame": 2638,
+ "zone": {
+  "zoneM": 0.125,
+  "downM": 0.06,
+  "upM": 0.14,
+  "outFromM": 0.084,
+  "facing": 0.3
+ },
+ "bodyTriangles": {
+  "triangles": 10141,
+  "inner": 245,
+  "outside": 126
+ },
+ "views": {
+  "front": {
+   "mmPerPx": 0.821,
+   "outside": {
+    "px": 3839,
+    "greatestRunMm": 30.4,
+    "lightLeastTenth": 10.8,
+    "lightMiddle": 55.7,
+    "lightGreatestTenth": 129.5,
+    "meanSrgb": [
+     100.0,
+     68.0,
+     49.9
+    ]
+   },
+   "inner": {
+    "px": 225,
+    "greatestRunMm": 11.5,
+    "darkerThanTheOutsidesMiddlePx": 137,
+    "darkerGreatestRunMm": 11.5,
+    "lightMiddle": 0.0
+   },
+   "underTheJaw": {
+    "px": 97,
+    "greatestRunMm": 13.1,
+    "ofItInnerPx": 0,
+    "lightMiddle": 69.7,
+    "meanSrgb": [
+     150.3,
+     130.5,
+     111.9
+    ]
+   }
+  },
+  "left": {
+   "mmPerPx": 0.825,
+   "outside": {
+    "px": 11208,
+    "greatestRunMm": 61.0,
+    "lightLeastTenth": 2.4,
+    "lightMiddle": 24.0,
+    "lightGreatestTenth": 185.9,
+    "meanSrgb": [
+     68.5,
+     50.1,
+     46.2
+    ]
+   },
+   "inner": {
+    "px": 52,
+    "greatestRunMm": 7.4,
+    "darkerThanTheOutsidesMiddlePx": 3,
+    "darkerGreatestRunMm": 1.6,
+    "lightMiddle": 149.4
+   },
+   "underTheJaw": {
+    "px": 273,
+    "greatestRunMm": 31.3,
+    "ofItInnerPx": 0,
+    "lightMiddle": 0.0,
+    "meanSrgb": [
+     21.8,
+     17.8,
+     16.1
+    ]
+   }
+  },
+  "right": {
+   "mmPerPx": 0.825,
+   "outside": {
+    "px": 11266,
+    "greatestRunMm": 66.8,
+    "lightLeastTenth": 17.3,
+    "lightMiddle": 63.5,
+    "lightGreatestTenth": 230.4,
+    "meanSrgb": [
+     135.2,
+     91.2,
+     90.9
+    ]
+   },
+   "inner": {
+    "px": 54,
+    "greatestRunMm": 7.4,
+    "darkerThanTheOutsidesMiddlePx": 0,
+    "darkerGreatestRunMm": 0.0,
+    "lightMiddle": 176.0
+   },
+   "underTheJaw": {
+    "px": 2300,
+    "greatestRunMm": 33.0,
+    "ofItInnerPx": 54,
+    "lightMiddle": 45.1,
+    "meanSrgb": [
+     110.6,
+     57.9,
+     66.4
+    ]
+   }
+  }
+ }
+}

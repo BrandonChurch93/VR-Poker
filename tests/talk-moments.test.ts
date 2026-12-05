@@ -171,6 +171,7 @@ for (const make of Object.values(directed))
 describe("every moment can be set off", () => {
   const missing = MOMENTS.filter((m) => !seen.has(m.id)).map((m) => m.id);
   test(`the engine set off ${seen.size} of the ${MOMENTS.length} moments (${byChance} in twenty-four paper nights, the rest by a case made for them)`, () => {
+    // Changed with the lead's ruling B369 (accepted B394): D3.m05 is set off by the case made for it above, since the shop's answers go ahead in the paper nights and it no longer comes up there by chance.
     expect(missing.sort()).toEqual(Object.keys(CANNOT_YET).sort());
     expect(seen.size + Object.keys(CANNOT_YET).length).toBe(MOMENTS.length);
   });

@@ -1,0 +1,65 @@
+diff --git a/src/shop/props3d.ts b/src/shop/props3d.ts
+index 1e8cb6c8..60ea555b 100644
+--- a/src/shop/props3d.ts
++++ b/src/shop/props3d.ts
+@@ -343,16 +343,21 @@ const buildExtinguisher = (): THREE.Group => {
+   const brass = mat(0xbe9034, 0.42, 0.55);
+   const rubber = mat(0x1f1c1a, 0.85, 0.02);
+ 
++  // The whole model stands inside its kind's row (src/scenes/table/kinds.ts: 0.13 m across, 0.38 m tall; the
++  // lead's ruling B381, point 4). The model is 0.138 tall here and is drawn 0.38 m tall, so 0.0236 from the
++  // middle is the row's side: the tank is 0.023 in radius, the handle sits over the tank, and the hose is
++  // clipped down the tank's side in the corner the row's square leaves free beside the round tank.
+   // Cylinder tank + dome
+-  addMesh(g, new THREE.CylinderGeometry(0.024, 0.024, 0.095, 22), red, [0, 0.0475, 0]);
+-  addMesh(g, new THREE.SphereGeometry(0.024, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), red, [0, 0.095, 0]);
+-  // Brass neck & squeeze lever
++  addMesh(g, new THREE.CylinderGeometry(0.023, 0.023, 0.095, 22), red, [0, 0.0475, 0]);
++  addMesh(g, new THREE.SphereGeometry(0.023, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), red, [0, 0.095, 0]);
++  // Brass neck & squeeze lever, over the tank
+   addMesh(g, new THREE.CylinderGeometry(0.007, 0.009, 0.018, 14), brass, [0, 0.122, 0]);
+-  addMesh(g, new THREE.BoxGeometry(0.032, 0.005, 0.008), rubber, [0.012, 0.132, 0], [0, 0, 0.22]);
+-  addMesh(g, new THREE.BoxGeometry(0.028, 0.005, 0.008), brass, [0.010, 0.123, 0], [0, 0, -0.08]);
+-  // Hose & horn on left side
+-  addMesh(g, new THREE.CylinderGeometry(0.004, 0.004, 0.055, 10), rubber, [-0.028, 0.092, 0.004], [0, 0, 0.16]);
+-  addMesh(g, new THREE.ConeGeometry(0.010, 0.024, 14), rubber, [-0.034, 0.058, 0.006], [Math.PI, 0, 0.08]);
++  addMesh(g, new THREE.BoxGeometry(0.032, 0.005, 0.008), rubber, [0.004, 0.132, 0], [0, 0, 0.22]);
++  addMesh(g, new THREE.BoxGeometry(0.028, 0.005, 0.008), brass, [0.003, 0.123, 0], [0, 0, -0.08]);
++  // Hose & horn, clipped along the tank at its front left
++  addMesh(g, new THREE.CylinderGeometry(0.003, 0.003, 0.058, 10), rubber, [-0.0195, 0.089, 0.018]);
++  addMesh(g, new THREE.BoxGeometry(0.008, 0.004, 0.003), brass, [-0.0185, 0.094, 0.0185], [0, Math.PI / 4, 0]);
++  addMesh(g, new THREE.ConeGeometry(0.004, 0.024, 14), rubber, [-0.0195, 0.054, 0.018], [Math.PI, 0, 0]);
+   // Front label
+   const extTex = labelTexture("#e8dcc2", "#1e1612", ["SAFE-CO", "B · C"], "#1e1612");
+   const lbl = new THREE.MeshStandardMaterial({
+@@ -361,7 +366,7 @@ const buildExtinguisher = (): THREE.Group => {
+     roughness: 0.78,
+     metalness: 0,
+   });
+-  addMesh(g, new THREE.PlaneGeometry(0.030, 0.038), lbl, [0, 0.054, 0.0245]);
++  addMesh(g, new THREE.PlaneGeometry(0.028, 0.038), lbl, [0, 0.054, 0.0234]);
+   return mergeByMaterial(g);
+ };
+ 
+@@ -487,14 +492,16 @@ const buildQuarters = (loose = true): THREE.Group => {
+   const kraft = mat(0xc28a46, 0.84, 0.0);
+   const silver = mat(0xa8a49c, 0.34, 0.72);
+ 
+-  addMesh(g, new THREE.CylinderGeometry(0.0125, 0.0125, 0.058, 20), kraft, [0, 0.0125, 0], [0, 0, Math.PI / 2]);
+-  addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.003, 18), silver, [-0.029, 0.0125, 0], [0, 0, Math.PI / 2]);
+-  addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.003, 18), silver, [0.029, 0.0125, 0], [0, 0, Math.PI / 2]);
++  // The roll is as thick as its kind's row (0.07 m long, 0.0243 m thick; the lead's ruling B381, point 4): 0.061
++  // long here and drawn 0.07 m long, so 0.0105 in radius is 24.1 mm across.
++  addMesh(g, new THREE.CylinderGeometry(0.0105, 0.0105, 0.058, 20), kraft, [0, 0.0105, 0], [0, 0, Math.PI / 2]);
++  addMesh(g, new THREE.CylinderGeometry(0.0101, 0.0101, 0.003, 18), silver, [-0.029, 0.0105, 0], [0, 0, Math.PI / 2]);
++  addMesh(g, new THREE.CylinderGeometry(0.0101, 0.0101, 0.003, 18), silver, [0.029, 0.0105, 0], [0, 0, Math.PI / 2]);
+   // Two loose quarters lying beside the roll: on the card's picture and the tray only. A roll that is a thing
+   // in the room is the roll alone; a loose quarter in the room is a thing of its own (kind `quarter`).
+   if (loose) {
+-    addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.0022, 18), silver, [-0.016, 0.0012, 0.022]);
+-    addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.0022, 18), silver, [0.014, 0.0012, 0.024]);
++    addMesh(g, new THREE.CylinderGeometry(0.0105, 0.0105, 0.0022, 18), silver, [-0.016, 0.0012, 0.022]);
++    addMesh(g, new THREE.CylinderGeometry(0.0105, 0.0105, 0.0022, 18), silver, [0.014, 0.0012, 0.024]);
+   }
+   return mergeByMaterial(g);
+ };

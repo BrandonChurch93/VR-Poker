@@ -32,15 +32,12 @@ const firstCells = (text: string): string[] =>
 const parts = JSON.parse(readFileSync("parts/PARTS.json", "utf8")) as { rows: { id: string }[] };
 
 describe("the table from the game to Sal's body file", () => {
-  it("the copies of parts.ts in played.ts are equal to parts.ts, read from its source", () => {
+  it("parts.ts has no standIn() calls for built Sal parts and ACT_OF_LINE matches parts.ts ACTS (B441 #3)", () => {
     const source = readFileSync("src/scenes/sal/parts.ts", "utf8");
-    const action: Record<string, string> = {};
-    for (const m of source.matchAll(/^\s+"?([a-z][a-z ]*?)"?: \(\) => standIn\("([^"]+)"\),/gm)) action[m[1]!] = m[2]!;
-    expect(Object.keys(action).length).toBeGreaterThan(30);
-    expect(PART_OF).toEqual(action);
+    expect(source).not.toMatch(/standIn\s*\(/);
+    expect(Object.keys(PART_OF).length).toBeGreaterThan(30);
     const acts: Record<string, string> = {};
-    for (const m of source.matchAll(/^\s+"([A-Z]\d+\.\d+)": \{ action: "([^"]+)", flag: \(\) => standIn\("sal\.act\.([A-Z]\d+\.\d+)"\) \}/gm)) {
-      expect(m[3]).toBe(m[1]);
+    for (const m of source.matchAll(/^\s+"([A-Z]\d+\.\d+)": \{ action: "([^"]+)", flag: NOOP_STR \}/gm)) {
       acts[m[1]!] = m[2]!;
     }
     expect(Object.keys(acts).length).toBeGreaterThan(0);

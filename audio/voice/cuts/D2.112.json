@@ -1,0 +1,446 @@
+{
+ "id": "D2.112",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D2.m06",
+ "take": "rest.D2.m06.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, to you, finished] There was a boat. Now there isn't.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m06.take1.wav",
+  "start": 6.02,
+  "end": 8.58
+ },
+ "seconds": 2.56,
+ "words": {
+  "start": 0.209,
+  "end": 2.727
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "T",
+   "start": 0.101,
+   "end": 0.121
+  },
+  {
+   "c": "h",
+   "start": 0.121,
+   "end": 0.181
+  },
+  {
+   "c": "e",
+   "start": 0.181,
+   "end": 0.202
+  },
+  {
+   "c": "r",
+   "start": 0.202,
+   "end": 0.222
+  },
+  {
+   "c": "e",
+   "start": 0.222,
+   "end": 0.262
+  },
+  {
+   "c": " ",
+   "start": 0.262,
+   "end": 0.323
+  },
+  {
+   "c": "w",
+   "start": 0.323,
+   "end": 0.363
+  },
+  {
+   "c": "a",
+   "start": 0.363,
+   "end": 0.383
+  },
+  {
+   "c": "s",
+   "start": 0.383,
+   "end": 0.423
+  },
+  {
+   "c": " ",
+   "start": 0.423,
+   "end": 0.524
+  },
+  {
+   "c": "a",
+   "start": 0.524,
+   "end": 0.544
+  },
+  {
+   "c": " ",
+   "start": 0.544,
+   "end": 0.645
+  },
+  {
+   "c": "b",
+   "start": 0.645,
+   "end": 0.786
+  },
+  {
+   "c": "o",
+   "start": 0.786,
+   "end": 0.806
+  },
+  {
+   "c": "a",
+   "start": 0.806,
+   "end": 0.887
+  },
+  {
+   "c": "t",
+   "start": 0.887,
+   "end": 0.927
+  },
+  {
+   "c": ".",
+   "start": 0.927,
+   "end": 0.927
+  },
+  {
+   "c": " ",
+   "start": 0.927,
+   "end": 1.592
+  },
+  {
+   "c": "N",
+   "start": 1.592,
+   "end": 1.693
+  },
+  {
+   "c": "o",
+   "start": 1.693,
+   "end": 1.713
+  },
+  {
+   "c": "w",
+   "start": 1.713,
+   "end": 1.734
+  },
+  {
+   "c": " ",
+   "start": 1.734,
+   "end": 1.814
+  },
+  {
+   "c": "t",
+   "start": 1.814,
+   "end": 1.834
+  },
+  {
+   "c": "h",
+   "start": 1.834,
+   "end": 1.895
+  },
+  {
+   "c": "e",
+   "start": 1.895,
+   "end": 1.915
+  },
+  {
+   "c": "r",
+   "start": 1.915,
+   "end": 1.955
+  },
+  {
+   "c": "e",
+   "start": 1.955,
+   "end": 1.996
+  },
+  {
+   "c": " ",
+   "start": 1.996,
+   "end": 2.096
+  },
+  {
+   "c": "i",
+   "start": 2.096,
+   "end": 2.137
+  },
+  {
+   "c": "s",
+   "start": 2.137,
+   "end": 2.217
+  },
+  {
+   "c": "n",
+   "start": 2.217,
+   "end": 2.278
+  },
+  {
+   "c": "'",
+   "start": 2.278,
+   "end": 2.298
+  },
+  {
+   "c": "t",
+   "start": 2.298,
+   "end": 2.379
+  },
+  {
+   "c": ".",
+   "start": 2.379,
+   "end": 2.379
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "There",
+   "start": 0.101,
+   "end": 0.262
+  },
+  {
+   "w": "was",
+   "start": 0.323,
+   "end": 0.423
+  },
+  {
+   "w": "a",
+   "start": 0.524,
+   "end": 0.544
+  },
+  {
+   "w": "boat.",
+   "start": 0.645,
+   "end": 0.927
+  },
+  {
+   "w": "Now",
+   "start": 1.592,
+   "end": 1.734
+  },
+  {
+   "w": "there",
+   "start": 1.814,
+   "end": 1.996
+  },
+  {
+   "w": "isn't.",
+   "start": 2.096,
+   "end": 2.379
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "566443e50ff1adcd",
+  "sound": {
+   "from": 0.03,
+   "to": 2.44
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "boat.",
+    "by": 0.242,
+    "timing": 0.887,
+    "tool": 0.645
+   },
+   "end": {
+    "w": "isn't.",
+    "by": 0.321,
+    "timing": 2.7,
+    "tool": 2.379
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "isn't."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.197,
+   "end": 0.209
+  },
+  {
+   "c": "T",
+   "start": 0.209,
+   "end": 0.211
+  },
+  {
+   "c": "h",
+   "start": 0.211,
+   "end": 0.213
+  },
+  {
+   "c": "e",
+   "start": 0.213,
+   "end": 0.215
+  },
+  {
+   "c": "r",
+   "start": 0.215,
+   "end": 0.218
+  },
+  {
+   "c": "e",
+   "start": 0.218,
+   "end": 0.22
+  },
+  {
+   "c": " ",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": "w",
+   "start": 0.3,
+   "end": 0.327
+  },
+  {
+   "c": "a",
+   "start": 0.327,
+   "end": 0.353
+  },
+  {
+   "c": "s",
+   "start": 0.353,
+   "end": 0.38
+  },
+  {
+   "c": " ",
+   "start": 0.38,
+   "end": 0.62
+  },
+  {
+   "c": "a",
+   "start": 0.62,
+   "end": 0.753
+  },
+  {
+   "c": " ",
+   "start": 0.753,
+   "end": 0.887
+  },
+  {
+   "c": "b",
+   "start": 0.887,
+   "end": 0.92
+  },
+  {
+   "c": "o",
+   "start": 0.92,
+   "end": 0.953
+  },
+  {
+   "c": "a",
+   "start": 0.953,
+   "end": 0.987
+  },
+  {
+   "c": "t",
+   "start": 0.987,
+   "end": 1.02
+  },
+  {
+   "c": ".",
+   "start": 1.02,
+   "end": 1.5
+  },
+  {
+   "c": " ",
+   "start": 1.5,
+   "end": 1.58
+  },
+  {
+   "c": "N",
+   "start": 1.58,
+   "end": 1.633
+  },
+  {
+   "c": "o",
+   "start": 1.633,
+   "end": 1.687
+  },
+  {
+   "c": "w",
+   "start": 1.687,
+   "end": 1.74
+  },
+  {
+   "c": " ",
+   "start": 1.74,
+   "end": 1.82
+  },
+  {
+   "c": "t",
+   "start": 1.82,
+   "end": 1.852
+  },
+  {
+   "c": "h",
+   "start": 1.852,
+   "end": 1.884
+  },
+  {
+   "c": "e",
+   "start": 1.884,
+   "end": 1.916
+  },
+  {
+   "c": "r",
+   "start": 1.916,
+   "end": 1.948
+  },
+  {
+   "c": "e",
+   "start": 1.948,
+   "end": 1.98
+  },
+  {
+   "c": " ",
+   "start": 1.98,
+   "end": 2.06
+  },
+  {
+   "c": "i",
+   "start": 2.06,
+   "end": 2.1
+  },
+  {
+   "c": "s",
+   "start": 2.1,
+   "end": 2.14
+  },
+  {
+   "c": "n",
+   "start": 2.14,
+   "end": 2.22
+  },
+  {
+   "c": "'",
+   "start": 2.22,
+   "end": 2.46
+  },
+  {
+   "c": "t",
+   "start": 2.46,
+   "end": 2.7
+  },
+  {
+   "c": ".",
+   "start": 2.7,
+   "end": 2.727
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+ ✓  unit  tests/hands.playthrough.test.ts (5 tests) 49612ms
+     ✓ drives createEngine/makeSystems through 3 consecutive hands via mouseHands with all poker actions, house card, watch tap, fast chip toss, zero stuck grabs, and zero felt/rail clipping  15324ms
+     ✓ registers 100% of desktop Space and KeyK knocks regardless of pointer aim (across table, corners, rails) with zero clipping  552ms
+     ✓ drives createEngine/makeSystems through 2 consecutive hands via WebXR trackedHand (25-joint arrays), including house_card tap, wrist watch tap, zero stuck grabs, and zero clipping  11190ms
+     ✓ produces bit-exact identical poses, game events, moves, presses, and final table state across two independent 3-hand mouseHands playthroughs  22252ms
+ ✓  unit  tests/table.dealjoin.test.ts (5 tests) 87182ms
+     ✓ night.first, seed 2: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal  1890ms
+     ✓ review.hand: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal  5662ms
+     ✓ no man's look at his cards ends after the round opens, in every hand of the three kept nights (B161)  76806ms
+     ✓ the same night twice gives the same deal, tick for tick  1920ms
+     ✓ with no puppet at the dealer's seat (a stand-in man with no body) the cards are dealt on the tick the table is told, from the deck, as before  902ms
+ ✓  unit  tests/shop.economy-stress.test.ts (4 tests) 105418ms
+     ✓ simulates 21+ live hands across 3 nights with mid-hand deferred buys, roll breaks, nightOver teardown, 3D prop checks, and save/reload cycles  36838ms
+     ✓ preserves exact bankroll conservation, GPU hygiene, and nightOver input blocking across 3 nights & 24 hands in a persistent shopSystem  302ms
+     ✓ achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream  68197ms
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+   Start at  10:52:46
+   Duration  107.19s (transform 3.21s, setup 0ms, import 4.56s, tests 242.21s, environment 0ms)

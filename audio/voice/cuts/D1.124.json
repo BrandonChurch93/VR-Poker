@@ -1,0 +1,398 @@
+{
+ "id": "D1.124",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D1.m12",
+ "take": "rest.D1.m12.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[dreamy, careful] [sighs] Vince, you ever been in love?",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m12.take1.wav",
+  "start": 0.15,
+  "end": 4.2
+ },
+ "seconds": 4.05,
+ "words": {
+  "start": 0.73,
+  "end": 2.93
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.722,
+   "end": 0.722
+  },
+  {
+   "c": " ",
+   "start": 0.722,
+   "end": 0.722
+  },
+  {
+   "c": "V",
+   "start": 0.722,
+   "end": 0.822
+  },
+  {
+   "c": "i",
+   "start": 0.822,
+   "end": 0.862
+  },
+  {
+   "c": "n",
+   "start": 0.862,
+   "end": 0.962
+  },
+  {
+   "c": "c",
+   "start": 0.962,
+   "end": 1.002
+  },
+  {
+   "c": "e",
+   "start": 1.002,
+   "end": 1.023
+  },
+  {
+   "c": ",",
+   "start": 1.023,
+   "end": 1.023
+  },
+  {
+   "c": " ",
+   "start": 1.023,
+   "end": 1.804
+  },
+  {
+   "c": "y",
+   "start": 1.804,
+   "end": 1.845
+  },
+  {
+   "c": "o",
+   "start": 1.845,
+   "end": 1.865
+  },
+  {
+   "c": "u",
+   "start": 1.865,
+   "end": 1.885
+  },
+  {
+   "c": " ",
+   "start": 1.885,
+   "end": 1.985
+  },
+  {
+   "c": "e",
+   "start": 1.985,
+   "end": 2.025
+  },
+  {
+   "c": "v",
+   "start": 2.025,
+   "end": 2.065
+  },
+  {
+   "c": "e",
+   "start": 2.065,
+   "end": 2.085
+  },
+  {
+   "c": "r",
+   "start": 2.085,
+   "end": 2.125
+  },
+  {
+   "c": " ",
+   "start": 2.125,
+   "end": 2.165
+  },
+  {
+   "c": "b",
+   "start": 2.165,
+   "end": 2.205
+  },
+  {
+   "c": "e",
+   "start": 2.205,
+   "end": 2.266
+  },
+  {
+   "c": "e",
+   "start": 2.266,
+   "end": 2.286
+  },
+  {
+   "c": "n",
+   "start": 2.286,
+   "end": 2.326
+  },
+  {
+   "c": " ",
+   "start": 2.326,
+   "end": 2.366
+  },
+  {
+   "c": "i",
+   "start": 2.366,
+   "end": 2.386
+  },
+  {
+   "c": "n",
+   "start": 2.386,
+   "end": 2.426
+  },
+  {
+   "c": " ",
+   "start": 2.426,
+   "end": 2.506
+  },
+  {
+   "c": "l",
+   "start": 2.506,
+   "end": 2.647
+  },
+  {
+   "c": "o",
+   "start": 2.647,
+   "end": 2.687
+  },
+  {
+   "c": "v",
+   "start": 2.687,
+   "end": 2.727
+  },
+  {
+   "c": "e",
+   "start": 2.727,
+   "end": 2.767
+  },
+  {
+   "c": "?",
+   "start": 2.767,
+   "end": 2.767
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Vince,",
+   "start": 0.722,
+   "end": 1.023
+  },
+  {
+   "w": "you",
+   "start": 1.804,
+   "end": 1.885
+  },
+  {
+   "w": "ever",
+   "start": 1.985,
+   "end": 2.125
+  },
+  {
+   "w": "been",
+   "start": 2.165,
+   "end": 2.326
+  },
+  {
+   "w": "in",
+   "start": 2.366,
+   "end": 2.426
+  },
+  {
+   "w": "love?",
+   "start": 2.506,
+   "end": 2.767
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ecbb723fcd6498a2",
+  "sound": {
+   "from": 0.03,
+   "to": 3.98
+  },
+  "firstWordAfterSound": 0.692,
+  "movedBy": {
+   "start": {
+    "w": "ever",
+    "by": 0.055,
+    "timing": 1.93,
+    "tool": 1.985
+   },
+   "end": {
+    "w": "Vince,",
+    "by": 0.187,
+    "timing": 1.21,
+    "tool": 1.023
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0,
+   "end": 0.01
+  },
+  {
+   "c": " ",
+   "start": 0.69,
+   "end": 0.73
+  },
+  {
+   "c": "V",
+   "start": 0.73,
+   "end": 0.81
+  },
+  {
+   "c": "i",
+   "start": 0.81,
+   "end": 0.91
+  },
+  {
+   "c": "n",
+   "start": 0.91,
+   "end": 1.01
+  },
+  {
+   "c": "c",
+   "start": 1.01,
+   "end": 1.11
+  },
+  {
+   "c": "e",
+   "start": 1.11,
+   "end": 1.21
+  },
+  {
+   "c": ",",
+   "start": 1.21,
+   "end": 1.49
+  },
+  {
+   "c": " ",
+   "start": 1.49,
+   "end": 1.77
+  },
+  {
+   "c": "y",
+   "start": 1.77,
+   "end": 1.797
+  },
+  {
+   "c": "o",
+   "start": 1.797,
+   "end": 1.823
+  },
+  {
+   "c": "u",
+   "start": 1.823,
+   "end": 1.85
+  },
+  {
+   "c": " ",
+   "start": 1.85,
+   "end": 1.93
+  },
+  {
+   "c": "e",
+   "start": 1.93,
+   "end": 1.97
+  },
+  {
+   "c": "v",
+   "start": 1.97,
+   "end": 2.01
+  },
+  {
+   "c": "e",
+   "start": 2.01,
+   "end": 2.05
+  },
+  {
+   "c": "r",
+   "start": 2.05,
+   "end": 2.09
+  },
+  {
+   "c": " ",
+   "start": 2.09,
+   "end": 2.17
+  },
+  {
+   "c": "b",
+   "start": 2.17,
+   "end": 2.19
+  },
+  {
+   "c": "e",
+   "start": 2.19,
+   "end": 2.21
+  },
+  {
+   "c": "e",
+   "start": 2.21,
+   "end": 2.23
+  },
+  {
+   "c": "n",
+   "start": 2.23,
+   "end": 2.25
+  },
+  {
+   "c": " ",
+   "start": 2.25,
+   "end": 2.33
+  },
+  {
+   "c": "i",
+   "start": 2.33,
+   "end": 2.37
+  },
+  {
+   "c": "n",
+   "start": 2.37,
+   "end": 2.41
+  },
+  {
+   "c": " ",
+   "start": 2.41,
+   "end": 2.49
+  },
+  {
+   "c": "l",
+   "start": 2.49,
+   "end": 2.59
+  },
+  {
+   "c": "o",
+   "start": 2.59,
+   "end": 2.69
+  },
+  {
+   "c": "v",
+   "start": 2.69,
+   "end": 2.79
+  },
+  {
+   "c": "e",
+   "start": 2.79,
+   "end": 2.89
+  },
+  {
+   "c": "?",
+   "start": 2.89,
+   "end": 2.93
+  }
+ ]
+}

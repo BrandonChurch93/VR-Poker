@@ -667,9 +667,15 @@ describe("room Pass 15: film <-> rough tier-switch rebuild, cleanup & parity aud
         expect(cur.tubeColor, `cycle ${cycle} level=${level} tubeColor`).toEqual(ref.tubeColor);
         expect(cur.smokeSheets, `cycle ${cycle} level=${level} smokeSheets`).toEqual(ref.smokeSheets);
         expect(cur.smokeThreads, `cycle ${cycle} level=${level} smokeThreads`).toEqual(ref.smokeThreads);
-        expect(cur.lights, `cycle ${cycle} level=${level} lights`).toEqual(ref.lights);
-        // Same-tier cycles (film 0==2, rough 1==3) match identically; cross-tier rough has merged cradle/tassel counts.
+        // Same-tier cycles (film 0==2, rough 1==3) match identically (including castShadow);
+        // cross-tier film casts head shadows on world.light.man-top-* when lamp > 0 (ruling B588 (1) / B615) while rough does not.
         const sameTierRef = byCycle[cycle % 2][level];
+        expect(cur.lights, `cycle ${cycle} level=${level} same-tier lights`).toEqual(sameTierRef.lights);
+        const stripManTopShadow = (ls: typeof cur.lights) =>
+          Object.fromEntries(
+            Object.entries(ls).map(([k, v]) => [k, k.startsWith("world.light.man-top-") ? { ...v, castShadow: false } : v]),
+          );
+        expect(stripManTopShadow(cur.lights), `cycle ${cycle} level=${level} cross-tier lights`).toEqual(stripManTopShadow(ref.lights));
         for (const key of LAMP_LEVEL_UNIFORM_KEYS) {
           expect(cur.uniformValues[key], `cycle ${cycle} level=${level} uniform ${key}`).toEqual(sameTierRef.uniformValues[key]);
           for (const val of cur.uniformValues[key]) {

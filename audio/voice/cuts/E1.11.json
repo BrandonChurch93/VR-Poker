@@ -1,0 +1,197 @@
+{
+ "id": "E1.11",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.E1.m01",
+ "take": "rest.E1.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, patient] What is it?",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m01.take1.wav",
+  "start": 25.23,
+  "end": 26.22
+ },
+ "seconds": 0.99,
+ "words": {
+  "start": -0.43,
+  "end": 0.623
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.121
+  },
+  {
+   "c": "W",
+   "start": 0.121,
+   "end": 0.162
+  },
+  {
+   "c": "h",
+   "start": 0.162,
+   "end": 0.283
+  },
+  {
+   "c": "a",
+   "start": 0.283,
+   "end": 0.323
+  },
+  {
+   "c": "t",
+   "start": 0.323,
+   "end": 0.343
+  },
+  {
+   "c": " ",
+   "start": 0.343,
+   "end": 0.485
+  },
+  {
+   "c": "i",
+   "start": 0.485,
+   "end": 0.525
+  },
+  {
+   "c": "s",
+   "start": 0.525,
+   "end": 0.566
+  },
+  {
+   "c": " ",
+   "start": 0.566,
+   "end": 0.707
+  },
+  {
+   "c": "i",
+   "start": 0.707,
+   "end": 0.727
+  },
+  {
+   "c": "t",
+   "start": 0.727,
+   "end": 0.748
+  },
+  {
+   "c": "?",
+   "start": 0.748,
+   "end": 0.748
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "What",
+   "start": 0.121,
+   "end": 0.343
+  },
+  {
+   "w": "is",
+   "start": 0.485,
+   "end": 0.566
+  },
+  {
+   "w": "it?",
+   "start": 0.707,
+   "end": 0.748
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a817e59b860a633e",
+  "sound": {
+   "from": 0.03,
+   "to": 0.87
+  },
+  "firstWordAfterSound": 0.091,
+  "movedBy": {
+   "start": {
+    "w": "it?",
+    "by": 0.577,
+    "timing": 0.13,
+    "tool": 0.707
+   },
+   "end": {
+    "w": "What",
+    "by": 0.533,
+    "timing": -0.19,
+    "tool": 0.343
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "What",
+   "is"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.44,
+   "end": -0.43
+  },
+  {
+   "c": "W",
+   "start": -0.43,
+   "end": -0.37
+  },
+  {
+   "c": "h",
+   "start": -0.37,
+   "end": -0.31
+  },
+  {
+   "c": "a",
+   "start": -0.31,
+   "end": -0.25
+  },
+  {
+   "c": "t",
+   "start": -0.25,
+   "end": -0.19
+  },
+  {
+   "c": " ",
+   "start": -0.19,
+   "end": -0.07
+  },
+  {
+   "c": "i",
+   "start": -0.07,
+   "end": -0.01
+  },
+  {
+   "c": "s",
+   "start": -0.01,
+   "end": 0.05
+  },
+  {
+   "c": " ",
+   "start": 0.05,
+   "end": 0.13
+  },
+  {
+   "c": "i",
+   "start": 0.13,
+   "end": 0.37
+  },
+  {
+   "c": "t",
+   "start": 0.37,
+   "end": 0.61
+  },
+  {
+   "c": "?",
+   "start": 0.61,
+   "end": 0.623
+  }
+ ]
+}

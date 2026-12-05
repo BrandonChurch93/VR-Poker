@@ -1,0 +1,300 @@
+// SAL'S HAND STEPS (B572 (2), Dec 5, 2026): registers Sal's StepsGiver with src/scenes/table/handsteps.ts
+// from the clips' own keys (record.seated.film.json) and the seated built body's sal_hold_L / sal_hold_R tracks.
+//
+// First slice (B578 order): Sal's deal ("deal", "deal the draw", "dealer draws"), his gathering of the cards
+// ("gather the cards"), and his pot moves ("pull in the pot", "push the pot", "take stacks back", "slide stacks back").
+// Pure and deterministic: tracks are sampled once when Sal is seated, so answering a HandMove never mutates
+// the live rig and always returns the same HandSteps for the same move (even on a still).
+import * as THREE from "three";
+import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
+import type { Vec3 } from "../../../core/world";
+import { registerHandSteps, type HandMove, type HandSteps, type StepsGiver } from "../../table/handsteps";
+import type { BuiltSal } from "./man";
+import { HOME_PERFORMANCE, playedFor } from "./played";
+import recordData from "./record.seated.film.json";
+
+type HandSide = "L" | "R";
+
+interface CardLeaveKey {
+  card: number;
+  step: number;
+  node: string;
+  to: string;
+  pose: string;
+}
+
+interface PileMeetKey {
+  step: number;
+  nodes: readonly string[];
+  pose: string;
+}
+
+interface PerfKeys {
+  name: string;
+  steps: number;
+  held: readonly number[];
+  heldNames: readonly string[];
+  cardLeaves?: readonly CardLeaveKey[];
+  handsMeetThePile?: readonly PileMeetKey[];
+}
+
+interface BakedTrack {
+  steps: number;
+  L: readonly Vec3[];
+  R: readonly Vec3[];
+}
+
+const TRACKED_PREFIXES = [
+  "sal.action.deal.",
+  "sal.action.deal-the-draw.",
+  "sal.action.gather-the-cards.",
+  "sal.action.pull-in-the-pot.",
+  "sal.action.push-the-pot.",
+  "sal.action.push-a-bet.",
+  "sal.action.call.",
+  "sal.action.raise.",
+  "sal.action.fold.",
+  "sal.action.top-up-his-money.",
+  "sal.action.ask-for-cards.",
+  "sal.action.swap-cards.",
+] as const;
+
+const isTrackedClip = (name: string): boolean => TRACKED_PREFIXES.some((p) => name.startsWith(p));
+
+const perfMap = (): ReadonlyMap<string, PerfKeys> => {
+  const perfs = (recordData as { actions?: { performances?: PerfKeys[] } }).actions?.performances ?? [];
+  const map = new Map<string, PerfKeys>();
+  for (const p of perfs) {
+    if (p && typeof p.name === "string" && isTrackedClip(p.name)) map.set(p.name, p);
+  }
+  return map;
+};
+
+const PERF_KEYS = perfMap();
+
+const sideOfNode = (node: string): HandSide => (node.endsWith("_R") ? "R" : "L");
+
+const dist3 = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+/** Linearly samples a baked per-step track at a 60 Hz world tick (4 ticks per 15 Hz puppet step). */
+const sampleTrack = (pts: readonly Vec3[], actionSince: number, k: number, tick: number): Vec3 => {
+  const last = pts.length - 1;
+  if (last <= 0) return pts[0] ? [pts[0][0], pts[0][1], pts[0][2]] : [0, 0, 0];
+  const f = (tick - actionSince) / k;
+  if (f <= 0) return [pts[0][0], pts[0][1], pts[0][2]];
+  if (f >= last) return [pts[last][0], pts[last][1], pts[last][2]];
+  const i = Math.floor(f);
+  const t = f - i;
+  const a = pts[i]!;
+  const b = pts[i + 1]!;
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+};
+
+/** Finds the first held index whose pose name matches `predicate`, or -1. */
+const heldIndexOf = (keys: PerfKeys, predicate: (pose: string) => boolean, fromIdx = 0): number => {
+  for (let i = fromIdx; i < keys.heldNames.length; i++) {
+    if (predicate(keys.heldNames[i]!)) return i;
+  }
+  return -1;
+};
+
+/** Finds the first held step whose pose name matches `predicate`, or -1. */
+const heldStepOf = (keys: PerfKeys, predicate: (pose: string) => boolean, fromIdx = 0): number => {
+  const idx = heldIndexOf(keys, predicate, fromIdx);
+  return idx >= 0 ? keys.held[idx]! : -1;
+};
+
+/** Pre-bakes world-space sal_hold_L and sal_hold_R positions for every step of the tracked Sal clips. */
+export const bakeSalHoldTracks = (man: BuiltSal): ReadonlyMap<string, BakedTrack> => {
+  const tracks = new Map<string, BakedTrack>();
+  const vL = new THREE.Vector3();
+  const vR = new THREE.Vector3();
+  for (const name of man.clips.keys()) {
+    if (!isTrackedClip(name)) continue;
+    const clip = man.clips.get(name);
+    if (!clip) continue;
+    const L: Vec3[] = [];
+    const R: Vec3[] = [];
+    const steps = Math.max(1, clip.steps - 1);
+    for (let s = 0; s <= steps; s++) {
+      man.pose(name, s);
+      man.root.updateMatrixWorld(true);
+      man.body.holds.L.getWorldPosition(vL);
+      man.body.holds.R.getWorldPosition(vR);
+      L.push([vL.x, vL.y, vL.z]);
+      R.push([vR.x, vR.y, vR.z]);
+    }
+    tracks.set(name, { steps, L, R });
+  }
+  // Restore the home pose cleanly so baking leaves no side effects on the seated rig.
+  if (man.clips.has(HOME_PERFORMANCE)) {
+    man.pose(HOME_PERFORMANCE, 0);
+    man.root.updateMatrixWorld(true);
+  }
+  return tracks;
+};
+
+/** Picks the hand side whose hold at `step` is closer to `target`. */
+const closerHand = (track: BakedTrack, step: number, target: Vec3, sides: readonly HandSide[]): HandSide => {
+  const s = Math.max(0, Math.min(track.steps, step));
+  let best = sides[0] ?? "L";
+  let bestD = Infinity;
+  for (const side of sides) {
+    const p = (side === "L" ? track.L : track.R)[s]!;
+    const d = dist3(p, target);
+    if (d < bestD) {
+      bestD = d;
+      best = side;
+    }
+  }
+  return best;
+};
+
+/** Builds Sal's StepsGiver from pre-baked world-space hold tracks and clip keys. */
+export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, cfg: ShowcaseConfig): StepsGiver => {
+  const clk = clockNumbers(cfg);
+  const k = Math.max(1, Math.round(clk.tickHz / clk.puppetStepHz));
+  const clipNames = new Set(tracks.keys());
+
+  const makeSteps = (track: BakedTrack, side: HandSide, move: Readonly<HandMove>, touchStep: number, letGoStep: number): HandSteps => {
+    const pts = side === "L" ? track.L : track.R;
+    const touch = Math.max(move.first, move.actionSince + touchStep * k);
+    const letGo = Math.max(touch, move.actionSince + letGoStep * k);
+    return {
+      touch,
+      letGo,
+      holdAt: (tick: number) => sampleTrack(pts, move.actionSince, k, tick),
+    };
+  };
+
+  return (move: Readonly<HandMove>): HandSteps | null => {
+    if (move.seat !== "Sal") return null;
+
+    // Resolve the clip that Sal's body actually plays for `move.action` / `move.variant`.
+    const played = playedFor(move.action, move.variant, clipNames);
+    if (!played.name) return null;
+    const clipName = played.name;
+    const track = tracks.get(clipName);
+    const keys = PERF_KEYS.get(clipName);
+    if (!track || !keys) return null;
+
+    // 1. DEAL ("deal", "deal the draw", "dealer draws")
+    if (move.kind === "deal") {
+      if (!clipName.startsWith("sal.action.deal.") && !clipName.startsWith("sal.action.deal-the-draw.")) return null;
+      const pickStep = heldStepOf(keys, (p) => p === "deck_pick");
+      const leaves = keys.cardLeaves;
+      if (pickStep < 0 || !leaves || leaves.length === 0) return null;
+      const total = Math.max(1, move.of);
+      const nth = Math.max(0, Math.min(total - 1, move.nth));
+      let letGoStep: number;
+      if (total <= leaves.length) {
+        letGoStep = leaves[nth]!.step;
+      } else {
+        // Multi-round deal (e.g. 20 cards across 4 throw keys): distribute release steps across the clip's
+        // cardLeaves window in deal order while Sal holds the deck in sal_hold_L.
+        const firstLeaf = leaves[0]!.step;
+        const lastLeaf = leaves[leaves.length - 1]!.step;
+        const u = total > 1 ? nth / (total - 1) : 0;
+        letGoStep = Math.round(firstLeaf + u * (lastLeaf - firstLeaf));
+      }
+      return makeSteps(track, "L", move, pickStep, Math.max(pickStep, letGoStep));
+    }
+
+    // 2. GATHER ("gather the cards")
+    if (move.kind === "gather") {
+      if (!clipName.startsWith("sal.action.pull-in-the-pot.") && !clipName.startsWith("sal.action.gather-the-cards.")) return null;
+      const meet = keys.handsMeetThePile?.[0];
+      const reachStep = meet ? meet.step : heldStepOf(keys, (p) => p === "gather_reach" || p.startsWith("pot_reach"));
+      const pullStep = heldStepOf(keys, (p) => p === "gather_pull" || p.startsWith("pot_pull"));
+      if (reachStep < 0 || pullStep < reachStep) return null;
+      const sides = meet && meet.nodes.length > 0 ? meet.nodes.map(sideOfNode) : (["L", "R"] as const);
+      const side = closerHand(track, reachStep, move.from, sides);
+      return makeSteps(track, side, move, reachStep, pullStep);
+    }
+
+    // 3. POT & TAKE_BACK ("pull in the pot", "push the pot", "take stacks back", "slide stacks back")
+    if (move.kind === "pot" || move.kind === "take_back") {
+      if (!clipName.startsWith("sal.action.pull-in-the-pot.") && !clipName.startsWith("sal.action.push-the-pot.")) return null;
+      const meet = keys.handsMeetThePile?.[0];
+      if (!meet) return null;
+      const touchStep = meet.step;
+      const letGoStep = clipName.startsWith("sal.action.pull-in-the-pot.")
+        ? heldStepOf(keys, (p) => p.startsWith("pot_pull"))
+        : heldStepOf(keys, (p) => p.endsWith("_go"));
+      if (letGoStep < touchStep) return null;
+      const sides = meet.nodes.length > 0 ? meet.nodes.map(sideOfNode) : (["L", "R"] as const);
+      const side = closerHand(track, touchStep, move.from, sides);
+      return makeSteps(track, side, move, touchStep, letGoStep);
+    }
+
+    // 4. ANTE, BET, CALL, RAISE ("ante", "push a bet", "match the keys", "call", "raise")
+    if (move.kind === "ante" || move.kind === "bet" || move.kind === "call" || move.kind === "raise") {
+      if (
+        !clipName.startsWith("sal.action.push-a-bet.") &&
+        !clipName.startsWith("sal.action.call.") &&
+        !clipName.startsWith("sal.action.raise.")
+      ) {
+        return null;
+      }
+      const grabIdx = heldIndexOf(keys, (p) => p === "chips_grab");
+      if (grabIdx < 0) return null;
+      const touchStep = keys.held[grabIdx]!;
+      const letGoStep = heldStepOf(
+        keys,
+        (p) => p === "bet_push" || p === "bet_push_far" || p === "chips_toss" || p === "call_set",
+        grabIdx + 1,
+      );
+      if (letGoStep < touchStep) return null;
+      return makeSteps(track, "R", move, touchStep, letGoStep);
+    }
+
+    // 5. FOLD ("fold")
+    if (move.kind === "fold") {
+      if (!clipName.startsWith("sal.action.fold.")) return null;
+      const touchStep = heldStepOf(keys, (p) => p === "cards_low");
+      const letGoStep = heldStepOf(keys, (p) => p === "fold_toss" || p === "fold_shove" || p === "fold_lay");
+      if (touchStep < 0 || letGoStep < touchStep) return null;
+      return makeSteps(track, "L", move, touchStep, letGoStep);
+    }
+
+    // 6. TOP_UP ("top up") — stack stays hidden until wallet_out, then rides to chips_grab on Sal's money pile
+    if (move.kind === "top_up") {
+      if (!clipName.startsWith("sal.action.top-up-his-money.")) return null;
+      const touchStep = heldStepOf(keys, (p) => p === "wallet_out");
+      const letGoStep = heldStepOf(keys, (p) => p === "chips_grab");
+      if (touchStep < 0 || letGoStep < touchStep) return null;
+      return makeSteps(track, "R", move, touchStep, letGoStep);
+    }
+
+    // 7. DISCARD ("dealer draws", "ask for cards", "swap cards") — B720 / B735 (2)
+    if (move.kind === "discard") {
+      if (clipName.startsWith("sal.action.deal-the-draw.")) {
+        const touchStep = heldStepOf(keys, (p) => p === "deck_pick");
+        const letGoStep = heldStepOf(keys, (p) => p === "deck_hold");
+        if (touchStep < 0 || letGoStep < touchStep) return null;
+        return makeSteps(track, "L", move, touchStep, letGoStep);
+      }
+      if (clipName.startsWith("sal.action.ask-for-cards.")) {
+        const touchStep = heldStepOf(keys, (p) => p === "cards_low");
+        const letGoStep = heldStepOf(keys, (p) => p.startsWith("ask_"));
+        if (touchStep < 0 || letGoStep < touchStep) return null;
+        return makeSteps(track, "L", move, touchStep, letGoStep);
+      }
+      if (clipName.startsWith("sal.action.swap-cards.")) {
+        const touchStep = heldStepOf(keys, (p) => p === "swap_pick");
+        const letGoStep = heldStepOf(keys, (p) => p === "swap_lay");
+        if (touchStep < 0 || letGoStep < touchStep) return null;
+        return makeSteps(track, "R", move, touchStep, letGoStep);
+      }
+      return null;
+    }
+
+    return null;
+  };
+};
+
+/** Bakes Sal's hold tracks from the seated built body and registers Sal's StepsGiver. Returns the unregister function. */
+export const registerSalHandSteps = (man: BuiltSal, cfg: ShowcaseConfig): (() => void) => {
+  const tracks = bakeSalHoldTracks(man);
+  return registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg));
+};

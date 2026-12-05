@@ -181,7 +181,9 @@ describe("the page's headset session in the WebXR emulator (Quest 3 profile; the
     browser = opened.browser;
     page = opened.page;
     consoleLines = opened.consoleLines;
-    await page.goto(`http://127.0.0.1:${port}/?xr=emulator&preset=hand.ante&seed=${config.seed}&tier=rough`, { waitUntil: "load" });
+    // B754: the canvas runs at 640x360 inside the 1280x720 window (under 820 px wide the page is the phone layout);
+    // tiers.rough.samples stays 4 and nothing in the page changes. No assertion in this describe depends on 1280x720.
+    await page.goto(`http://127.0.0.1:${port}/?xr=emulator&preset=hand.ante&seed=${config.seed}&tier=rough&w=640&h=360`, { waitUntil: "load" });
     await page.waitForFunction(() => "vrPoker" in window && "vrPokerEmulator" in window, null, { timeout: 120000 });
     // Frames happen only when the test steps them: the page's start is stepped until it is ready.
     for (let i = 0; i < 400; i++) {
@@ -502,6 +504,78 @@ describe("the page's headset session in the WebXR emulator (Quest 3 profile; the
     expect(ended.state.presenting).toBe(false);
     expect(ended.seated).toBe(false);
     expect(ended.page).toBe("first");
+  }, 600000);
+});
+
+describe("headset at full 1280x720 and 4 samples (B754)", () => {
+  let server: ViteDevServer | null = null;
+  let browser: Browser | null = null;
+  let page!: BrowserPage;
+  let consoleLines: string[] = [];
+  const head: Pose = { p: [0.2, 1.55, -0.3], q: yaw(30) };
+
+  beforeAll(async () => {
+    const port = await freePort();
+    server = await createServer({ server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null }, logLevel: "silent", clearScreen: false, optimizeDeps: { include: ["iwer"] } });
+    await server.listen();
+    const opened = await launch({ width: 1280, height: 720 });
+    browser = opened.browser;
+    page = opened.page;
+    consoleLines = opened.consoleLines;
+    await page.goto(`http://127.0.0.1:${port}/?xr=emulator&preset=hand.ante&seed=${config.seed}&tier=rough`, { waitUntil: "load" });
+    await page.waitForFunction(() => "vrPoker" in window && "vrPokerEmulator" in window, null, { timeout: 120000 });
+    for (let i = 0; i < 400; i++) {
+      const ready = await page.evaluate(async () => {
+        (window as unknown as EmulatedPage).vrPokerEmulator.pump(1);
+        return await Promise.race([(window as unknown as EmulatedPage).vrPoker.ready.then(() => true), new Promise<boolean>((r) => queueMicrotask(() => queueMicrotask(() => r(false))))]);
+      });
+      if (ready) break;
+    }
+  }, 240000);
+  afterAll(async () => {
+    await browser?.close();
+    await server?.close();
+  });
+
+  it("seats the player at 1280x720 and 4 samples and draws 20 frames of two eyes with 0 page errors and context not lost", async () => {
+    const fmt = await page.evaluate(() => (window as unknown as EmulatedPage).vrPoker.info().format);
+    expect(fmt).toEqual({ width: 1280, height: 720 });
+    await page.evaluate((h: Pose) => {
+      const e = (window as unknown as EmulatedPage).vrPokerEmulator;
+      e.input("hand");
+      e.setHead(h);
+      e.pump(2);
+    }, head);
+    await page.click("#sit");
+    let state = await page.evaluate(() => (window as unknown as EmulatedPage).vrPoker.headset.state());
+    for (let i = 0; i < 400 && !(state.seat && state.head && (await page.evaluate(() => (window as unknown as EmulatedPage).vrPoker.seated()))); i++) {
+      state = await page.evaluate(async () => {
+        await new Promise<void>((r) => queueMicrotask(r));
+        (window as unknown as EmulatedPage).vrPokerEmulator.pump(1);
+        return (window as unknown as EmulatedPage).vrPoker.headset.state();
+      });
+    }
+    expect(state.on).toBe(true);
+    expect(state.presenting).toBe(true);
+    expect(state.seated).toBe(1);
+    const played = await page.evaluate(() => (window as unknown as EmulatedPage).vrPokerEmulator.play(20));
+    expect(played.frames).toBe(20);
+    expect(played.lostTicks).toBe(0);
+    const lost = await page.evaluate(() => {
+      const canvas = document.getElementById("view") as HTMLCanvasElement;
+      const gl = canvas.getContext("webgl2");
+      return gl ? gl.isContextLost() : true;
+    });
+    expect(lost).toBe(false);
+    expect(consoleLines.filter((line) => /^(error|pageerror)/.test(line))).toEqual([]);
+    await page.evaluate(async () => {
+      const p = (window as unknown as EmulatedPage).vrPoker.headset.end();
+      for (let i = 0; i < 50; i++) {
+        (window as unknown as EmulatedPage).vrPokerEmulator.pump(1);
+        await new Promise<void>((r) => queueMicrotask(r));
+      }
+      await p;
+    });
   }, 600000);
 });
 void w;

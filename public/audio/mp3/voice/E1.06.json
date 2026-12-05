@@ -1,0 +1,89 @@
+{
+ "id": "E1.06",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.E1.m01",
+ "take": "rest.E1.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, measuring you] Pal.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m01.take1.wav",
+  "start": 15.49,
+  "end": 16.28
+ },
+ "seconds": 0.79,
+ "words": {
+  "start": -0.21,
+  "end": 0.682
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "P",
+   "start": 0.081,
+   "end": 0.344
+  },
+  {
+   "c": "a",
+   "start": 0.344,
+   "end": 0.365
+  },
+  {
+   "c": "l",
+   "start": 0.365,
+   "end": 0.385
+  },
+  {
+   "c": ".",
+   "start": 0.385,
+   "end": 0.385
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pal.",
+   "start": 0.081,
+   "end": 0.385
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "9d40d03453ea1331",
+  "sound": {
+   "from": 0.03,
+   "to": 0.67
+  },
+  "firstWordAfterSound": 0.051,
+  "movedBy": {
+   "start": {
+    "w": "Pal.",
+    "by": 0.291,
+    "timing": -0.21,
+    "tool": 0.081
+   },
+   "end": {
+    "w": "Pal.",
+    "by": 0.285,
+    "timing": 0.67,
+    "tool": 0.385
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Pal."
+  ]
+ }
+}

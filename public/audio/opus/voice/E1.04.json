@@ -1,0 +1,439 @@
+{
+ "id": "E1.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E1.m01",
+ "take": "rest.E1.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[booming host, leaves no gaps] Sit! You're sitting, good. I'm Sal — my bar, my table, my deck.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m01.take1.wav",
+  "start": 8.35,
+  "end": 14.18
+ },
+ "seconds": 5.83,
+ "words": {
+  "start": -0.19,
+  "end": 5.57
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "S",
+   "start": 0.1,
+   "end": 0.22
+  },
+  {
+   "c": "i",
+   "start": 0.22,
+   "end": 0.301
+  },
+  {
+   "c": "t",
+   "start": 0.301,
+   "end": 0.321
+  },
+  {
+   "c": "!",
+   "start": 0.321,
+   "end": 0.321
+  },
+  {
+   "c": " ",
+   "start": 0.321,
+   "end": 0.761
+  },
+  {
+   "c": "Y",
+   "start": 0.761,
+   "end": 0.781
+  },
+  {
+   "c": "o",
+   "start": 0.781,
+   "end": 0.801
+  },
+  {
+   "c": "u",
+   "start": 0.801,
+   "end": 0.861
+  },
+  {
+   "c": "'",
+   "start": 0.861,
+   "end": 0.882
+  },
+  {
+   "c": "r",
+   "start": 0.882,
+   "end": 0.902
+  },
+  {
+   "c": "e",
+   "start": 0.902,
+   "end": 0.942
+  },
+  {
+   "c": " ",
+   "start": 0.942,
+   "end": 0.962
+  },
+  {
+   "c": "s",
+   "start": 0.962,
+   "end": 1.062
+  },
+  {
+   "c": "i",
+   "start": 1.062,
+   "end": 1.082
+  },
+  {
+   "c": "t",
+   "start": 1.082,
+   "end": 1.142
+  },
+  {
+   "c": "t",
+   "start": 1.142,
+   "end": 1.202
+  },
+  {
+   "c": "i",
+   "start": 1.202,
+   "end": 1.222
+  },
+  {
+   "c": "n",
+   "start": 1.222,
+   "end": 1.242
+  },
+  {
+   "c": "g",
+   "start": 1.242,
+   "end": 1.262
+  },
+  {
+   "c": ",",
+   "start": 1.262,
+   "end": 1.262
+  },
+  {
+   "c": " ",
+   "start": 1.262,
+   "end": 1.442
+  },
+  {
+   "c": "g",
+   "start": 1.442,
+   "end": 1.483
+  },
+  {
+   "c": "o",
+   "start": 1.483,
+   "end": 1.603
+  },
+  {
+   "c": "o",
+   "start": 1.603,
+   "end": 1.623
+  },
+  {
+   "c": "d",
+   "start": 1.623,
+   "end": 1.663
+  },
+  {
+   "c": ".",
+   "start": 1.663,
+   "end": 1.663
+  },
+  {
+   "c": " ",
+   "start": 1.663,
+   "end": 2.224
+  },
+  {
+   "c": "I",
+   "start": 2.224,
+   "end": 2.264
+  },
+  {
+   "c": "'",
+   "start": 2.264,
+   "end": 2.284
+  },
+  {
+   "c": "m",
+   "start": 2.284,
+   "end": 2.324
+  },
+  {
+   "c": " ",
+   "start": 2.324,
+   "end": 2.464
+  },
+  {
+   "c": "S",
+   "start": 2.464,
+   "end": 2.685
+  },
+  {
+   "c": "a",
+   "start": 2.685,
+   "end": 2.765
+  },
+  {
+   "c": "l",
+   "start": 2.765,
+   "end": 2.785
+  },
+  {
+   "c": " ",
+   "start": 2.785,
+   "end": 3.246
+  },
+  {
+   "c": "—",
+   "start": 2.785,
+   "end": 3.246
+  },
+  {
+   "c": " ",
+   "start": 2.785,
+   "end": 3.246
+  },
+  {
+   "c": "m",
+   "start": 3.246,
+   "end": 3.366
+  },
+  {
+   "c": "y",
+   "start": 3.366,
+   "end": 3.386
+  },
+  {
+   "c": " ",
+   "start": 3.386,
+   "end": 3.506
+  },
+  {
+   "c": "b",
+   "start": 3.506,
+   "end": 3.706
+  },
+  {
+   "c": "a",
+   "start": 3.706,
+   "end": 3.746
+  },
+  {
+   "c": "r",
+   "start": 3.746,
+   "end": 3.786
+  },
+  {
+   "c": ",",
+   "start": 3.786,
+   "end": 3.786
+  },
+  {
+   "c": " ",
+   "start": 3.786,
+   "end": 4.087
+  },
+  {
+   "c": "m",
+   "start": 4.087,
+   "end": 4.227
+  },
+  {
+   "c": "y",
+   "start": 4.227,
+   "end": 4.247
+  },
+  {
+   "c": " ",
+   "start": 4.247,
+   "end": 4.367
+  },
+  {
+   "c": "t",
+   "start": 4.367,
+   "end": 4.508
+  },
+  {
+   "c": "a",
+   "start": 4.508,
+   "end": 4.608
+  },
+  {
+   "c": "b",
+   "start": 4.608,
+   "end": 4.668
+  },
+  {
+   "c": "l",
+   "start": 4.668,
+   "end": 4.708
+  },
+  {
+   "c": "e",
+   "start": 4.708,
+   "end": 4.748
+  },
+  {
+   "c": ",",
+   "start": 4.748,
+   "end": 4.748
+  },
+  {
+   "c": " ",
+   "start": 4.748,
+   "end": 5.089
+  },
+  {
+   "c": "m",
+   "start": 5.089,
+   "end": 5.209
+  },
+  {
+   "c": "y",
+   "start": 5.209,
+   "end": 5.249
+  },
+  {
+   "c": " ",
+   "start": 5.249,
+   "end": 5.369
+  },
+  {
+   "c": "d",
+   "start": 5.369,
+   "end": 5.489
+  },
+  {
+   "c": "e",
+   "start": 5.489,
+   "end": 5.509
+  },
+  {
+   "c": "c",
+   "start": 5.509,
+   "end": 5.57
+  },
+  {
+   "c": "k",
+   "start": 5.57,
+   "end": 5.59
+  },
+  {
+   "c": ".",
+   "start": 5.59,
+   "end": 5.59
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Sit!",
+   "start": 0.1,
+   "end": 0.321
+  },
+  {
+   "w": "You're",
+   "start": 0.761,
+   "end": 0.942
+  },
+  {
+   "w": "sitting,",
+   "start": 0.962,
+   "end": 1.262
+  },
+  {
+   "w": "good.",
+   "start": 1.442,
+   "end": 1.663
+  },
+  {
+   "w": "I'm",
+   "start": 2.224,
+   "end": 2.324
+  },
+  {
+   "w": "Sal",
+   "start": 2.464,
+   "end": 2.785
+  },
+  {
+   "w": "my",
+   "start": 3.246,
+   "end": 3.386
+  },
+  {
+   "w": "bar,",
+   "start": 3.506,
+   "end": 3.786
+  },
+  {
+   "w": "my",
+   "start": 4.087,
+   "end": 4.247
+  },
+  {
+   "w": "table,",
+   "start": 4.367,
+   "end": 4.748
+  },
+  {
+   "w": "my",
+   "start": 5.089,
+   "end": 5.249
+  },
+  {
+   "w": "deck.",
+   "start": 5.369,
+   "end": 5.59
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "7350fe08b5fe1911",
+  "sound": {
+   "from": 0.03,
+   "to": 5.71
+  },
+  "firstWordAfterSound": 0.07,
+  "movedBy": {
+   "start": {
+    "w": "bar,",
+    "by": 0.336,
+    "timing": 3.17,
+    "tool": 3.506
+   },
+   "end": {
+    "w": "You're",
+    "by": 0.332,
+    "timing": 0.61,
+    "tool": 0.942
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Sit!"
+  ]
+ }
+}

@@ -85,13 +85,19 @@ export const placesOf = (man: BuiltSal, from: { body: string; head: string }): P
     const most = Math.max(...far);
     return room.filter((_v, i) => far[i]! > most / 2);
   };
-  const upper = lip("mouthRollUpper");
-  const lower = lip("mouthRollLower");
-  const mean = (vs: THREE.Vector3[]): THREE.Vector3 => vs.reduce((sum, v) => sum.add(v), new THREE.Vector3()).multiplyScalar(1 / vs.length);
-  // Between the lips: midway from the upper lip's middle to the lower's. At the front: moved along his forward to the lips' foremost point.
-  const mouth = mean(upper).add(mean(lower)).multiplyScalar(0.5);
-  const front = Math.max(...[...upper, ...lower].map((v) => v.dot(forward)));
-  mouth.addScaledVector(forward, front - mouth.dot(forward));
+  const namedMouth = man.head.root.getObjectByName("mouth") ?? man.head.root.getObjectByName("lips");
+  let mouth: THREE.Vector3;
+  if (namedMouth) {
+    mouth = at(namedMouth);
+  } else {
+    const upper = lip("mouthRollUpper");
+    const lower = lip("mouthRollLower");
+    const mean = (vs: THREE.Vector3[]): THREE.Vector3 => vs.reduce((sum, v) => sum.add(v), new THREE.Vector3()).multiplyScalar(1 / vs.length);
+    // Between the lips: midway from the upper lip's middle to the lower's. At the front: moved along his forward to the lips' foremost point.
+    mouth = mean(upper).add(mean(lower)).multiplyScalar(0.5);
+    const front = Math.max(...[...upper, ...lower].map((v) => v.dot(forward)));
+    mouth.addScaledVector(forward, front - mouth.dot(forward));
+  }
   const tip = cigarTipOf(man.head);
   // Seated reach at REACH_LEAN_DEG forward lean about spine_1 (matching sal.action.push-a-bet.3; B368).
   const boneAt = (name: string): THREE.Vector3 => {

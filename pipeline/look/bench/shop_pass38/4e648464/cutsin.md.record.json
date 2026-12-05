@@ -1,0 +1,10 @@
+{
+  "made": "Dec 4, 2026, 9:52 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "4e6484648424cb7be5f2d0a1b3c2475b4e566ce8",
+  "changes": 0,
+  "tool": "pipeline/look/bench/shop_tools/cutsin.ts",
+  "seed": 1987,
+  "what": "how long after its event the first line of each moment outside the shop that lands \"cuts in\" starts, and what becomes of the exchange or story that was being said (the talk's bench; no browser, nothing drawn)",
+  "file": "cutsin.md"
+}

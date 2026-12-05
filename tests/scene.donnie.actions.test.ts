@@ -98,9 +98,33 @@ describe("Donnie 47-action 15 Hz STEP playback & seat-side props", () => {
     man.dispose();
   });
 
-  it("attaches Donnie's card fan and whiskey glass cleanly and clears the table rail and stand-in head", () => {
+  it("in the game he has no glass and no fan of his own on either tier (B510, B505: the table's glass and the table's cards are his); his prop state still says when the hand has them", () => {
     for (const gltf of [filmGltf, roughGltf]) {
       const man = joinDonnie({ config, body: gltf.scene.clone(true), animations: gltf.animations });
+      seatDonnie(man, config);
+      expect(man.props.glass).toBeNull();
+      expect(man.props.cards).toBeNull();
+      const named: string[] = [];
+      man.root.traverse((o) => {
+        if (/glass|whiskey|card/i.test(o.name)) named.push(o.name);
+      });
+      expect(named).toEqual([]);
+      expect(man.drawAt(emptyWorld(config, 0), 0, { play: { name: "donnie.action.look-at-his-cards.1", step: 2 } }).props.cards).toBe("hand");
+      const sipClip = man.clips.get("donnie.action.sip.1")!;
+      const sipMid = Math.floor(sipClip.steps / 2);
+      const shownSip = man.drawAt(emptyWorld(config, 0), sipMid * TICKS_PER_STEP, { play: { name: sipClip.name, step: sipMid } });
+      expect(shownSip.props.glass).toBe("hand");
+      const m = man.props.measure(man.standInHead);
+      expect([m.glassMinY, m.glassClearOfRailM, m.glassClearOfHeadM]).toEqual([null, null, null]);
+      man.dispose();
+    }
+  });
+
+  // His own glass and his own fan are built only where they are asked for (`ownGlass`, `ownFan`: a bench with no
+  // table; never in the game: B510, B505).
+  it("attaches Donnie's card fan and whiskey glass cleanly and clears the table rail and stand-in head", () => {
+    for (const gltf of [filmGltf, roughGltf]) {
+      const man = joinDonnie({ config, body: gltf.scene.clone(true), animations: gltf.animations, ownGlass: true, ownFan: true });
       seatDonnie(man, config);
 
       // 1. cards_up (look-at-his-cards mid-clip): card fan in left hand, whiskey glass resting on table felt
@@ -110,8 +134,8 @@ describe("Donnie 47-action 15 Hz STEP playback & seat-side props", () => {
       const shownCards = man.drawAt(wCards, cardsMid * TICKS_PER_STEP, { play: { name: cardsClip.name, step: cardsMid } });
       expect(shownCards.props.cards).toBe("hand");
       expect(shownCards.props.glass).toBe("table");
-      expect(man.props.cards.parent?.name).toBe("donnie_hold_L");
-      expect(man.props.glass.parent).toBe(man.root);
+      expect(man.props.cards!.parent?.name).toBe("donnie_hold_L");
+      expect(man.props.glass!.parent).toBe(man.root);
 
       const mCards = man.props.measure(man.standInHead);
       expect(mCards.cardsMinY).toBeGreaterThan(TABLE_RAIL_TOP_Y);
@@ -124,7 +148,7 @@ describe("Donnie 47-action 15 Hz STEP playback & seat-side props", () => {
       const wSip = emptyWorld(config, 0);
       const shownSip = man.drawAt(wSip, sipMid * TICKS_PER_STEP, { play: { name: sipClip.name, step: sipMid } });
       expect(shownSip.props.glass).toBe("hand");
-      expect(man.props.glass.parent?.name).toBe("donnie_hold_R");
+      expect(man.props.glass!.parent?.name).toBe("donnie_hold_R");
 
       const mSip = man.props.measure(man.standInHead);
       expect(mSip.glassMinY).toBeGreaterThan(TABLE_RAIL_TOP_Y + 0.05);

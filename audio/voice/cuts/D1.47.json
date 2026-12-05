@@ -1,0 +1,303 @@
+{
+ "id": "D1.47",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D1.m07",
+ "take": "rest.D1.m07.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[flat, not unkind] Play your cards, kid.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m07.take1.wav",
+  "start": 7.35,
+  "end": 8.85
+ },
+ "seconds": 1.5,
+ "words": {
+  "start": -0.57,
+  "end": 0.89
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.041,
+   "end": 0.041
+  },
+  {
+   "c": "P",
+   "start": 0.041,
+   "end": 0.061
+  },
+  {
+   "c": "l",
+   "start": 0.061,
+   "end": 0.162
+  },
+  {
+   "c": "a",
+   "start": 0.162,
+   "end": 0.182
+  },
+  {
+   "c": "y",
+   "start": 0.182,
+   "end": 0.223
+  },
+  {
+   "c": " ",
+   "start": 0.223,
+   "end": 0.304
+  },
+  {
+   "c": "y",
+   "start": 0.304,
+   "end": 0.345
+  },
+  {
+   "c": "o",
+   "start": 0.345,
+   "end": 0.365
+  },
+  {
+   "c": "u",
+   "start": 0.365,
+   "end": 0.405
+  },
+  {
+   "c": "r",
+   "start": 0.405,
+   "end": 0.426
+  },
+  {
+   "c": " ",
+   "start": 0.426,
+   "end": 0.547
+  },
+  {
+   "c": "c",
+   "start": 0.547,
+   "end": 0.77
+  },
+  {
+   "c": "a",
+   "start": 0.77,
+   "end": 0.791
+  },
+  {
+   "c": "r",
+   "start": 0.791,
+   "end": 0.851
+  },
+  {
+   "c": "d",
+   "start": 0.851,
+   "end": 0.912
+  },
+  {
+   "c": "s",
+   "start": 0.912,
+   "end": 0.953
+  },
+  {
+   "c": ",",
+   "start": 0.953,
+   "end": 0.953
+  },
+  {
+   "c": " ",
+   "start": 0.953,
+   "end": 1.074
+  },
+  {
+   "c": "k",
+   "start": 1.074,
+   "end": 1.196
+  },
+  {
+   "c": "i",
+   "start": 1.196,
+   "end": 1.318
+  },
+  {
+   "c": "d",
+   "start": 1.318,
+   "end": 1.378
+  },
+  {
+   "c": ".",
+   "start": 1.378,
+   "end": 1.378
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Play",
+   "start": 0.041,
+   "end": 0.223
+  },
+  {
+   "w": "your",
+   "start": 0.304,
+   "end": 0.426
+  },
+  {
+   "w": "cards,",
+   "start": 0.547,
+   "end": 0.953
+  },
+  {
+   "w": "kid.",
+   "start": 1.074,
+   "end": 1.378
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 3 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2098aa86ef395f46",
+  "sound": {
+   "from": 0.03,
+   "to": 1.38
+  },
+  "firstWordAfterSound": 0.011,
+  "movedBy": {
+   "start": {
+    "w": "kid.",
+    "by": 0.824,
+    "timing": 0.25,
+    "tool": 1.074
+   },
+   "end": {
+    "w": "kid.",
+    "by": 0.808,
+    "timing": 0.57,
+    "tool": 1.378
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Play",
+   "your",
+   "cards,"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.59,
+   "end": -0.57
+  },
+  {
+   "c": "P",
+   "start": -0.57,
+   "end": -0.565
+  },
+  {
+   "c": "l",
+   "start": -0.565,
+   "end": -0.56
+  },
+  {
+   "c": "a",
+   "start": -0.56,
+   "end": -0.555
+  },
+  {
+   "c": "y",
+   "start": -0.555,
+   "end": -0.55
+  },
+  {
+   "c": " ",
+   "start": -0.55,
+   "end": -0.43
+  },
+  {
+   "c": "y",
+   "start": -0.43,
+   "end": -0.4
+  },
+  {
+   "c": "o",
+   "start": -0.4,
+   "end": -0.37
+  },
+  {
+   "c": "u",
+   "start": -0.37,
+   "end": -0.34
+  },
+  {
+   "c": "r",
+   "start": -0.34,
+   "end": -0.31
+  },
+  {
+   "c": " ",
+   "start": -0.31,
+   "end": -0.23
+  },
+  {
+   "c": "c",
+   "start": -0.23,
+   "end": -0.15
+  },
+  {
+   "c": "a",
+   "start": -0.15,
+   "end": -0.07
+  },
+  {
+   "c": "r",
+   "start": -0.07,
+   "end": 0.01
+  },
+  {
+   "c": "d",
+   "start": 0.01,
+   "end": 0.09
+  },
+  {
+   "c": "s",
+   "start": 0.09,
+   "end": 0.17
+  },
+  {
+   "c": ",",
+   "start": 0.17,
+   "end": 0.21
+  },
+  {
+   "c": " ",
+   "start": 0.21,
+   "end": 0.25
+  },
+  {
+   "c": "k",
+   "start": 0.25,
+   "end": 0.357
+  },
+  {
+   "c": "i",
+   "start": 0.357,
+   "end": 0.463
+  },
+  {
+   "c": "d",
+   "start": 0.463,
+   "end": 0.57
+  },
+  {
+   "c": ".",
+   "start": 0.57,
+   "end": 0.89
+  }
+ ]
+}

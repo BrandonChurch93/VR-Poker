@@ -23,6 +23,7 @@ import {
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { KINDS } from "../scenes/table/kinds";
 import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
+import { ROUGH_THINGS_CAST_SHADOW, makeRoughTable, mergeThingForRough } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 
@@ -1526,6 +1527,8 @@ export const buildShopScene = (
    * along, and half the kind's height above the model's foot, so that the model's foot is the box's foot and a
    * thing that stands or lies on the felt neither sinks into it nor floats.
    */
+  // The rough tier's small picture of roughness and metalness, one for all the bought things (src/shop/roughthing.ts).
+  const roughTable = makeRoughTable();
   const buildThingModel = (t: Thing): THREE.Group | null => {
     const item = (SHOP_MODEL_OF_KIND[t.kind] as ShopItemId | undefined) ?? null;
     const row = KINDS[t.kind];
@@ -1562,6 +1565,14 @@ export const buildShopScene = (
     model.userData.item = item;
     model.userData.scale = k;
     model.userData.middle = [centre.x * k, box.min.y * k + want[1] / 2, centre.z * k];
+    // The rough tier (B605, B656): the thing's solid shapes are one shape with one material, and whether it is
+    // drawn in the lamp's shadow pass is read from the one flag of src/shop/roughthing.ts. The film tier keeps
+    // the model as it was made, shape for shape.
+    if (stage.tier === "rough") {
+      const done = mergeThingForRough(model, roughTable, ROUGH_THINGS_CAST_SHADOW);
+      model.userData.roughJoined = done.joined;
+      model.userData.roughKept = done.kept;
+    }
     return model;
   };
   const scratchMiddle = new THREE.Vector3();
@@ -1780,6 +1791,7 @@ export const buildShopScene = (
       lastThings = [];
       lastServe = null;
       flareFx.dispose();
+      roughTable.dispose();
       disposeObject3D(group);
       // tex is already disposed via cardFaceMat.map inside disposeObject3D(group);
       // only dispose directly if it was detached from cardFaceMat.

@@ -14,8 +14,12 @@ export const wordlessFiller = " ...";
 /** Punctuation marks that make no sound of their own; in the timing data they hold the silence around a word. */
 export const silentMark = /[.,;:!?…—–\-'"’‘“”()]/u;
 
-/** The text sent for a row: a line's `v4` exactly; a cue or a wordless sound as its `text` in square brackets, then the filler. */
-export const textSent = (row) => (row.kind === "line" ? row.v4 : `[${row.text}]${wordlessFiller}`);
+/**
+ * The text sent for a row: a line's `v4` exactly; a cue or a wordless sound as its `text` in square brackets, then
+ * the filler. A wordless sound that the lead ordered bought alone (B582 (1), B591; lib/noword.mjs) is sent as the
+ * words pipeline/sound/rest/first.json gives it (`sentAs`): a bracket, then the sound written out in letters.
+ */
+export const textSent = (row) => (row.kind !== "line" && typeof row.sentAs === "string" ? row.sentAs : row.kind === "line" ? row.v4 : `[${row.text}]${wordlessFiller}`);
 
 /**
  * A row that is sent with no word in it: a cue, a wordless sound, or a line whose text is only a bracket and the

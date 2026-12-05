@@ -163,10 +163,11 @@ window.renderMan = async (name) => {
   // Because SkinnedMesh AABBs include rest-pose slack, scale distance by 0.58 from faceBox.x.
   const targetHeadFrac = 0.60;
   const halfFovRad = (camera.fov * 0.5 * Math.PI) / 180;
-  const dist = ((fSize.x * 0.5) / (Math.tan(halfFovRad) * targetHeadFrac) + fSize.z * 0.12) * 0.64;
-  // Center vertically so top of hair sits ~9% below top of tile (safe inside ring) and shoulders fill bottom ~26%.
-  const lookY = headBox.max.y - fSize.y * 0.52;
-  camera.position.set(fCenter.x, lookY + fSize.y * 0.03, fCenter.z + dist);
+  const dist = ((fSize.x * 0.5) / (Math.tan(halfFovRad) * targetHeadFrac) + fSize.z * 0.12) * 0.68;
+  // Center vertically so top of hair sits ~8-11% below top of tile (safe inside ring, clean headroom at y=24)
+  // and real clothed shoulders fill bottom ~24%.
+  const lookY = headBox.max.y - fSize.y * 0.43;
+  camera.position.set(fCenter.x, lookY + fSize.y * 0.02, fCenter.z + dist);
   camera.lookAt(fCenter.x, lookY, fCenter.z);
   camera.updateProjectionMatrix();
 

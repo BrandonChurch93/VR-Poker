@@ -1,6 +1,8 @@
 {
   "man": "Vince",
   "note": "Vince's seated and table actions: cool, lean, measured movements matching kit/02-SUBJECT.md and src/scenes/vince/parts.ts.",
+  "leanNote": "A pose's lean is the angle his spine is DRAWN at from upright, in degrees, positive toward the table (the lead's rulings B607 (2), B611, B614, Dec 5, 2026). The rest (home) is -5.0: five degrees back, as it was drawn before and as it was fitted to V1. Before that ruling the builder turned the spine the other way than the number said and the numbers were written as moves from a rest of +5; they were rewritten once, each less 10.0, so that every pose travels from the rest as drawn by what it was written to travel from the rest as written. Twelve poses of the two men were kept as they were drawn (the number's sign turned): here the three money poses bet_grab, bet_push, bet_toss_high and the three set against his own head or body, smooth_jacket, top_up_pocket, sip_mouth. tests/men.lean.test.ts holds every pose to its number in the built file.",
+  "leanHeld": "Held short of the chair (the lead's ruling B614 (4), Dec 5, 2026): lean_back was -19.0 and laugh_peak -17.0 by the rule in leanNote; at -19.0 sixty vertices of his back passed through his chair's back, the deepest by 25.6 mm (pipeline/look/bench/men_pace/clear.ts, rough tier), and his back met the chair at about -13 degrees. Both are held at -9.6, 4.6 degrees back from the rest, where the least way from his back to the chair is 10 mm or more on both tiers (at -9.8 it was 10.4 mm on the rough tier and 9.6 mm on the film tier).",
   "grips": {
     "rest": {
       "all": [18, 22, 16],
@@ -38,7 +40,7 @@
   },
   "poses": {
     "home": {
-      "lean": 5.0,
+      "lean": -5.0,
       "side": 0.0,
       "twist": -3.0,
       "shrug": [0.0, 0.0],
@@ -60,7 +62,7 @@
     },
     "shoot_cuffs": {
       "base": "home",
-      "lean": 2.0,
+      "lean": -8.0,
       "shrug": [2.0, 2.0],
       "L": {
         "at": [0.11, -0.31, 0.87],
@@ -76,7 +78,7 @@
     },
     "smooth_jacket": {
       "base": "home",
-      "lean": 1.0,
+      "lean": -1.0,
       "R": {
         "at": [-0.11, -0.22, 0.90],
         "dir": [0.45, -0.55, -0.65],
@@ -86,7 +88,7 @@
     },
     "look_cards": {
       "base": "home",
-      "lean": 8.0,
+      "lean": -2.0,
       "twist": -2.0,
       "L": {
         "at": [0.10, -0.32, 0.92],
@@ -103,7 +105,7 @@
     },
     "bet_grab": {
       "base": "home",
-      "lean": 10.0,
+      "lean": -10.0,
       "R": {
         "at": "@money",
         "off": [0.0, 0.08, 0.045],
@@ -114,7 +116,7 @@
     },
     "bet_push": {
       "base": "home",
-      "lean": 14.0,
+      "lean": -14.0,
       "twist": 5.0,
       "R": {
         "at": "@betline",
@@ -126,7 +128,7 @@
     },
     "bet_toss_high": {
       "base": "home",
-      "lean": 11.0,
+      "lean": -11.0,
       "R": {
         "at": "@money",
         "off": [0.0, 0.05, 0.13],
@@ -137,7 +139,7 @@
     },
     "knock_up": {
       "base": "home",
-      "lean": 7.0,
+      "lean": -3.0,
       "R": {
         "at": [-0.16, -0.36, 0.86],
         "dir": [0.15, -0.95, -0.22],
@@ -147,7 +149,7 @@
     },
     "knock_down": {
       "base": "home",
-      "lean": 8.0,
+      "lean": -2.0,
       "R": {
         "at": [-0.16, -0.38, 0.785],
         "dir": [0.15, -0.94, -0.28],
@@ -157,7 +159,7 @@
     },
     "fold_push": {
       "base": "home",
-      "lean": 12.0,
+      "lean": 2.0,
       "twist": -4.0,
       "L": {
         "at": "@cards",
@@ -173,7 +175,7 @@
     },
     "ask_two": {
       "base": "home",
-      "lean": 9.0,
+      "lean": -1.0,
       "R": {
         "at": [-0.14, -0.40, 0.92],
         "dir": [0.15, -0.78, 0.58],
@@ -183,7 +185,7 @@
     },
     "show_cards": {
       "base": "home",
-      "lean": 11.0,
+      "lean": 1.0,
       "L": {
         "at": "@cards",
         "off": [0.02, 0.10, 0.06],
@@ -194,7 +196,7 @@
     },
     "pull_pot_reach": {
       "base": "home",
-      "lean": 18.0,
+      "lean": 8.0,
       "L": {
         "at": [0.14, -0.54, 0.80],
         "dir": [-0.25, -0.94, -0.18],
@@ -210,7 +212,7 @@
     },
     "pull_pot_back": {
       "base": "home",
-      "lean": 6.0,
+      "lean": -4.0,
       "L": {
         "at": [0.16, -0.34, 0.80],
         "dir": [-0.25, -0.94, -0.15],
@@ -226,7 +228,7 @@
     },
     "top_up_pocket": {
       "base": "home",
-      "lean": 2.0,
+      "lean": -2.0,
       "twist": -8.0,
       "R": {
         "at": "@pocket",
@@ -237,15 +239,15 @@
     },
     "sip_grab": {
       "base": "home",
-      "lean": 9.0,
-      "twist": -6.0,
+      "lean": -1.0,
+      "twist": 20.0,
       "L": {
         "at": [0.16, -0.32, 0.84],
         "grip": "cards"
       },
       "R": {
         "at": "@glass",
-        "off": [-0.04, 0.06, 0.05],
+        "off": [-0.0508, 0.0541, 0.0307],
         "dir": [0.35, -0.90, 0.10],
         "palm": [0.85, 0.35, -0.25],
         "grip": "glass"
@@ -253,7 +255,7 @@
     },
     "sip_mouth": {
       "base": "home",
-      "lean": 2.0,
+      "lean": -2.0,
       "twist": -3.0,
       "R": {
         "at": "@mouth",
@@ -265,7 +267,7 @@
     },
     "laugh_peak": {
       "base": "home",
-      "lean": -7.0,
+      "lean": -9.6,
       "side": -2.0,
       "twist": 4.0,
       "shrug": [4.0, 4.0],
@@ -281,7 +283,7 @@
     },
     "lean_back": {
       "base": "home",
-      "lean": -9.0,
+      "lean": -9.6,
       "twist": -4.0,
       "shrug": [-1.0, -1.0],
       "L": {
@@ -295,7 +297,7 @@
     },
     "lean_in": {
       "base": "home",
-      "lean": 14.0,
+      "lean": 4.0,
       "twist": 6.0,
       "L": {
         "at": [0.14, -0.38, 0.84],
@@ -308,12 +310,12 @@
     },
     "look_other": {
       "base": "home",
-      "lean": 4.0,
+      "lean": -6.0,
       "twist": -14.0
     },
     "his_tell": {
       "base": "home",
-      "lean": 3.0,
+      "lean": -7.0,
       "twist": 0.0,
       "shrug": [0.0, 0.0],
       "L": {
@@ -327,7 +329,7 @@
     },
     "stand_up": {
       "base": "home",
-      "lean": 8.0,
+      "lean": -2.0,
       "hipLift": 0.55,
       "L": {
         "at": [0.21, -0.28, 0.86],
@@ -344,7 +346,7 @@
     },
     "nod_small": {
       "base": "home",
-      "lean": 8.0,
+      "lean": -2.0,
       "shrug": [1.0, 1.0]
     }
   },
