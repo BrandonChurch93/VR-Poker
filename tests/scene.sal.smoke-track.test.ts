@@ -13,7 +13,7 @@ import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
 import salPlaces from "../src/scenes/sal/built/places.json";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
-import { cardsAt, dealCard, makeDeck, salCardPoseFor, salLaysCardsDown, pickUpRow, holdPoseOf } from "../src/scenes/table/cards";
+import { FAN_WAY_TICKS, cardsAt, dealCard, makeDeck, salCardPoseFor, salLaysCardsDown, pickUpRow, holdPoseOf } from "../src/scenes/table/cards";
 import { system as tableSystem } from "../src/scenes/table";
 import { TABLE } from "../src/scenes/table/layout";
 import { cardOf } from "../src/game/cards";
@@ -364,10 +364,25 @@ describe("Call 252 (M160): Sal cigar-smoke continuity across sip.3 (0..41) and l
         simWorld.men.Sal.variant = variant;
         simWorld.men.Sal.actionSince = 100;
         simWorld.men.Sal.actionUntil = 300;
+        const inHand = new Map(cardsAt(simWorld.things, "fan", "Sal").map((t) => [t.id, [t.p[0], t.p[1], t.p[2]] as [number, number, number]]));
         tableSystem.step(simWorld, {} as never, 164, ctx);
         expect(cardsAt(simWorld.things, "fan", "Sal").length, `sip.${variant + 1} fan empty`).toBe(0);
         const row = cardsAt(simWorld.things, "row", "Sal");
         expect(row.length, `sip.${variant + 1} laid in row`).toBe(5);
+        // The lead's ruling B850 (1), written by the table's builder as B832's patch was: the world's own place
+        // of a laid card goes down its way over FAN_WAY_TICKS ticks (cards.ts, stepFanWays), never up and never
+        // more than 60 mm in a tick, and then it lies on the felt. Before, the one step at tick 164 put it there.
+        // (Up by 2 mm at most: at the way's end a card is laid on the edge of the card of the row it overlaps.)
+        for (let n = 0; n <= FAN_WAY_TICKS; n++) {
+          if (n > 0) tableSystem.step(simWorld, {} as never, 164 + n, ctx);
+          for (const t of row) {
+            const was = inHand.get(t.id)!;
+            expect(t.data.faceUp).toBe(false);
+            expect(dist3(t.p, was), `sip.${variant + 1} ${t.id} tick ${164 + n}: its step`).toBeLessThanOrEqual(0.06);
+            expect(t.p[1], `sip.${variant + 1} ${t.id} tick ${164 + n}: never up`).toBeLessThanOrEqual(was[1] + 0.002);
+            inHand.set(t.id, [t.p[0], t.p[1], t.p[2]]);
+          }
+        }
         for (const t of row) {
           expect(t.data.faceUp).toBe(false);
           expect(t.p[1]).toBeLessThan(TABLE.feltY + 0.01);
