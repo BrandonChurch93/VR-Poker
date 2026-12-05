@@ -1,6 +1,6 @@
 {
  "note": "points and triangles as they are in the files (after the file's own splits), read by file_facts.py from the files try_build.py wrote",
- "builtFrom": "7361c829 plus the working tree",
+ "builtFrom": "27b14f85 plus the working tree",
  "film": {
   "bytes": 9129988,
   "draws": 11,
@@ -82,18 +82,18 @@
   ]
  },
  "rough": {
-  "bytes": 2659592,
+  "bytes": 2659312,
   "draws": 4,
-  "points": 7372,
-  "triangles": 13812,
+  "points": 7380,
+  "triangles": 13828,
   "parts": {
    "hair": {
     "points": 1154,
     "triangles": 1994
    },
    "fringe": {
-    "points": 192,
-    "triangles": 240
+    "points": 200,
+    "triangles": 256
    },
    "brow_L": {
     "points": 60,
@@ -108,7 +108,7 @@
    {
     "name": "donnie-head.rough-marks",
     "kind": "image/jpeg",
-    "bytes": 41675,
+    "bytes": 40894,
     "px": [
      512,
      592
@@ -117,7 +117,7 @@
    {
     "name": "donnie-head.rough-colour",
     "kind": "image/jpeg",
-    "bytes": 9873,
+    "bytes": 9928,
     "px": [
      512,
      592

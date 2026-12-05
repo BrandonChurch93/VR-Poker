@@ -1,0 +1,87 @@
+{
+ "mask": "hair on the sheet's copy AND on my film render (measure.py's rule), 40 mm or more over the eye line, without the forehead's window (within 92 mm of the middle, under 112 mm; the fringe is not in it), shrunk 4 px; 6 px a mm",
+ "samples": 24,
+ "sheetF3Rest": {
+  "pixels": 462684,
+  "meanSrgb": [
+   87.5,
+   67.6,
+   66.9
+  ],
+  "meanInLinearLightAsSrgb": [
+   91.6,
+   71.9,
+   70.9
+  ]
+ },
+ "filmProofLight": {
+  "pixels": 462684,
+  "meanSrgb": [
+   69.5,
+   50.6,
+   46.3
+  ],
+  "meanInLinearLightAsSrgb": [
+   75.2,
+   54.4,
+   49.6
+  ]
+ },
+ "gameLight": {
+  "still": "game.3x.upper.png",
+  "shapesPx": {
+   "roll": [
+    [
+     660,
+     16
+    ],
+    [
+     1500,
+     16
+    ],
+    [
+     1500,
+     80
+    ],
+    [
+     660,
+     80
+    ]
+   ],
+   "side": [
+    [
+     1625,
+     290
+    ],
+    [
+     1765,
+     400
+    ],
+    [
+     1780,
+     600
+    ],
+    [
+     1705,
+     600
+    ],
+    [
+     1690,
+     420
+    ]
+   ]
+  },
+  "note": "another camera: not the same pixels; two hand-set shapes wholly inside the hair on this still",
+  "pixels": 74896,
+  "meanSrgb": [
+   47.7,
+   21.2,
+   12.8
+  ],
+  "meanInLinearLightAsSrgb": [
+   59.5,
+   27.5,
+   16.3
+  ]
+ }
+}

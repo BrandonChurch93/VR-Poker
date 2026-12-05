@@ -151,6 +151,10 @@ def strand_picture(path, px=512):
     h, k, light = strand_height(U, Vv)
     mm_px = sp["tileAcrossMm"] / px, sp["tileAlongMm"] / px
     du = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * mm_px[0])
+    if px <= 256:
+        # on the rough head each facet draws the strands with its own lean, so a steep normal lights every facet
+        # by itself (seen from the seat in the game's light); there the strands are carried more by the tint
+        du = du * sp.get("roughNormalTimes", 1.0)
     dv = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / (2 * mm_px[1])
     n = np.stack([-du, -dv, np.ones_like(h)], -1)
     n /= np.linalg.norm(n, axis=-1, keepdims=True)
@@ -163,6 +167,8 @@ def strand_picture(path, px=512):
     m = light
     dice = np.random.default_rng(sc["seed"])
     m = m * (1 + sc["strandSwing"] * dice.uniform(-1, 1, sp["strands"]))[k]
+    if px <= 256:
+        m = m ** sc.get("roughPower", 1.0)     # the rough head's strands lean on the tint (its normal is flatter): grooves a little darker
     m = m / np.median(m)                       # the middle of the picture keeps the piece's own colour
     STRAND_GAIN["times"] = float(m.max())
     m = m / m.max()
@@ -651,6 +657,10 @@ def build_fringe(skin, nu, nv, hair=None):
         # the lock's middle line: its place on the front view is the bowed line from root to tip; its distance in
         # front of the skin goes from the root's to the tip's, so the lock follows the forehead and never cuts it
         us = [1 - (1 - i / (gu - 1)) ** 1.5 for i in range(gu)]                # more rows near the tip, to round it
+        rows = fr.get("rows", {}).get(tier)                                    # few rows: each row's place and width is set by hand
+        if rows:
+            us = list(rows["along"])
+        arch = fr.get("archDeg", {}).get(tier, 100.0)
         cs = []
         for uu in us:
             c = (1 - uu) ** 2 * r3 + 2 * uu * (1 - uu) * ctrl + uu * uu * t3
@@ -666,11 +676,13 @@ def build_fringe(skin, nu, nv, hair=None):
                 nrm = -nrm
             tipq = max(0.0, (uu - fr["tipFromShare"]) / (1 - fr["tipFromShare"]))
             tip_shape = max(1 - tipq ** 2, 0.0) ** fr["tipPower"] if i < gu - 1 else 0.12
+            if rows:
+                tip_shape = rows["width"][i]
             root_shape = fr["rootShare"] + (1 - fr["rootShare"]) * float(smooth01(uu / 0.3))
             w = W * root_shape * max(tip_shape, 0.12)
             th = fr["thickMm"] * root_shape * max(tip_shape, 0.12) ** 0.7
             for j in range(gv):
-                phi = math.radians(-100 + 200 * j / (gv - 1))
+                phi = math.radians(-arch + 2 * arch * j / (gv - 1))
                 p = c + across * (w * math.sin(phi)) + nrm * (th * math.cos(phi))
                 V.append(p)
                 UV.append((q * 0.37 + (W * root_shape * math.sin(phi)) * fr["strandScale"] / sp["tileAcrossMm"], uu * L / sp["tileAlongMm"]))

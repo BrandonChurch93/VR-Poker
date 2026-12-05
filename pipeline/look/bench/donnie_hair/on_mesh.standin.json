@@ -1,0 +1,130 @@
+{
+ "tool": "build_on_mesh.py",
+ "tiers": {
+  "film": {
+   "counts": {
+    "hair": {
+     "points": 9765,
+     "triangles": 18898
+    },
+    "fringe": {
+     "points": 704,
+     "triangles": 1280
+    },
+    "brow_L": {
+     "points": 270,
+     "triangles": 464
+    },
+    "brow_R": {
+     "points": 270,
+     "triangles": 464
+    },
+    "hairPlusFringePoints": 10469,
+    "browPoints": 540,
+    "within": true,
+    "note": "points as built, before a file's own splits at UV seams (the head's files hold more; counts.json has those)",
+    "most": {
+     "hairFringePoints": 10895,
+     "browPoints": 540
+    }
+   },
+   "seconds": 3.9,
+   "hairTopMm": 175.5,
+   "hairFrontYMm": -20.6,
+   "browOffTheSkinMm": [
+    2.18,
+    2.18
+   ]
+  },
+  "rough": {
+   "counts": {
+    "hair": {
+     "points": 1113,
+     "triangles": 1992
+    },
+    "fringe": {
+     "points": 200,
+     "triangles": 256
+    },
+    "brow_L": {
+     "points": 60,
+     "triangles": 88
+    },
+    "brow_R": {
+     "points": 60,
+     "triangles": 88
+    },
+    "allPoints": 1433,
+    "allTriangles": 2424,
+    "within": true,
+    "note": "points as built, before a file's own splits at UV seams (the head's files hold more; counts.json has those)",
+    "most": {
+     "points": 1487,
+     "triangles": 2465
+    }
+   },
+   "seconds": 2.0,
+   "hairTopMm": 175.8,
+   "hairFrontYMm": -20.0,
+   "browOffTheSkinMm": [
+    1.82,
+    1.82
+   ]
+  }
+ },
+ "mesh": "out/work/hair/on_mesh_standin/standin.glb",
+ "frame": {
+  "scaleToMm": 1000.0,
+  "axes": [
+   "x",
+   "y",
+   "z"
+  ],
+  "eyeLine": [
+   300.0,
+   -12.4,
+   1200.0
+  ]
+ },
+ "skull": {
+  "points": 19083,
+  "triangles": 7459,
+  "boxMm": {
+   "x": [
+    -134.1,
+    134.2
+   ],
+   "y": [
+    -74.6,
+    235.7
+   ],
+   "z": [
+    -226.9,
+    163.0
+   ]
+  },
+  "skullTopMm": 163.0,
+  "skullTopOverTheMiddleMm": 163.0,
+  "foreheadFrontYAtHeightMm": {
+   "20": -40.9,
+   "40": -34.6,
+   "60": -27.6,
+   "80": -18.2,
+   "100": -3.7,
+   "120": 12.4
+  },
+  "halfWidthAtHeightMm": {
+   "-40": 129.9,
+   "0": 132.0,
+   "40": 111.3,
+   "80": 97.9,
+   "120": 87.4
+  }
+ },
+ "hairJson": {
+  "crownTopMm": 173.0,
+  "depthToY": -12.4
+ },
+ "seconds": 6.2,
+ "standIn": "the head's rest skin made 4% larger about the eye line's middle, smoothed (8 rounds, 0.5) and thinned to a third, written as a GLB in metres standing 0.3 m to one side and 1.2 m up; read back through frame.json"
+}

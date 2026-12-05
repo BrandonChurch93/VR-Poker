@@ -509,7 +509,8 @@
    "seed": 11,
    "fineGrooveTimes": 0.6,
    "crestTimes": 1.0,
-   "clumpGrooveTimes": 0.38
+   "clumpGrooveTimes": 0.38,
+   "roughPower": 1.3
   },
   "lockStrands": [
    1,
@@ -525,7 +526,8 @@
    2,
    4
   ],
-  "clumpDeepMm": 2.0
+  "clumpDeepMm": 2.0,
+  "roughNormalTimes": 0.35
  },
  "fringe": {
   "note": "fat locks that come out from under the roll and hang over the forehead, read off F3 on a millimetre grid: root and tip are [x, z] on the front view; widthMm at the belly; bend bows the lock sideways (mm); layer: which lies in front. Each is a rounded arch of clay thickMm high at its belly with a round tip (tipFromShare: where along the lock the narrowing to the tip starts). The root is sunk rootSunkMm into the roll; the tip stands tipStandMm in front of the forehead (P3: the fringe's front is 12 to 20 mm in front of the skin at 66 to 78 mm over the eye line), less toward the temples (tipStandSideMm at |x| = 90). strandScale: how many millimetres of the strand picture one millimetre across a lock shows (under 1 = wider strands than the hair's).",
@@ -649,12 +651,34 @@
     8
    ],
    "rough": [
-    6,
-    4
+    5,
+    5
    ]
   },
   "strandScale": 1.0,
-  "tipPower": 0.6
+  "tipPower": 0.6,
+  "rows": {
+   "rough": {
+    "along": [
+     0,
+     0.3,
+     0.62,
+     0.88,
+     1.0
+    ],
+    "width": [
+     0.92,
+     1,
+     0.92,
+     0.66,
+     0.32
+    ]
+   }
+  },
+  "archDeg": {
+   "film": 100,
+   "rough": 90
+  }
  },
  "brows": {
   "note": "one brow on the front view, for his left (x > 0); the right is its mirror. line: [x, z] from the inner end to the tail; half: half the thickness at each point of the line (mm); the inner end is rounded over innerRoundMm, the tail runs to a point over tailRoundMm; thickMm: how far the clay stands off the skin; slantMm: how far the hairs lean outward from the lower edge to the upper; tileMm: one repeat of the strand picture along the brow",

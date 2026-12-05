@@ -1,0 +1,170 @@
+{
+ "tool": "build_on_mesh.py",
+ "tiers": {
+  "film": {
+   "counts": {
+    "hair": {
+     "points": 9942,
+     "triangles": 19262
+    },
+    "fringe": {
+     "points": 704,
+     "triangles": 1280
+    },
+    "brow_L": {
+     "points": 270,
+     "triangles": 464
+    },
+    "brow_R": {
+     "points": 270,
+     "triangles": 464
+    },
+    "hairPlusFringePoints": 10646,
+    "browPoints": 540,
+    "within": true,
+    "note": "points as built, before a file's own splits at UV seams (the head's files hold more; counts.json has those)",
+    "most": {
+     "hairFringePoints": 10895,
+     "browPoints": 540
+    }
+   },
+   "seconds": 2.3,
+   "hairTopMm": 175.5,
+   "hairFrontYMm": -20.6,
+   "browOffTheSkinMm": [
+    2.17,
+    2.17
+   ]
+  },
+  "rough": {
+   "counts": {
+    "hair": {
+     "points": 1106,
+     "triangles": 1994
+    },
+    "fringe": {
+     "points": 200,
+     "triangles": 256
+    },
+    "brow_L": {
+     "points": 60,
+     "triangles": 88
+    },
+    "brow_R": {
+     "points": 60,
+     "triangles": 88
+    },
+    "allPoints": 1426,
+    "allTriangles": 2426,
+    "within": true,
+    "note": "points as built, before a file's own splits at UV seams (the head's files hold more; counts.json has those)",
+    "most": {
+     "points": 1487,
+     "triangles": 2465
+    }
+   },
+   "seconds": 1.2,
+   "hairTopMm": 175.8,
+   "hairFrontYMm": -20.0,
+   "browOffTheSkinMm": [
+    1.81,
+    1.81
+   ]
+  }
+ },
+ "check": {
+  "film": {
+   "hair": {
+    "pointsHis": 9942,
+    "pointsAny": 9942,
+    "sameFaces": true,
+    "furthestApartMm": 0.0
+   },
+   "fringe": {
+    "pointsHis": 704,
+    "pointsAny": 704,
+    "sameFaces": true,
+    "furthestApartMm": 0.0
+   },
+   "brow_L": {
+    "pointsHis": 270,
+    "pointsAny": 270,
+    "sameFaces": true,
+    "furthestApartMm": 0.0
+   },
+   "brow_R": {
+    "pointsHis": 270,
+    "pointsAny": 270,
+    "sameFaces": true,
+    "furthestApartMm": 0.0
+   }
+  },
+  "rough": {
+   "hair": {
+    "pointsHis": 1106,
+    "pointsAny": 1106,
+    "sameFaces": true,
+    "furthestApartMm": 0.0
+   },
+   "fringe": {
+    "pointsHis": 200,
+    "pointsAny": 200,
+    "sameFaces": true,
+    "furthestApartMm": 0.0
+   },
+   "brow_L": {
+    "pointsHis": 60,
+    "pointsAny": 60,
+    "sameFaces": true,
+    "furthestApartMm": 0.0
+   },
+   "brow_R": {
+    "pointsHis": 60,
+    "pointsAny": 60,
+    "sameFaces": true,
+    "furthestApartMm": 0.0
+   }
+  }
+ },
+ "mesh": "out/work/donnie_head/core.npz (the head's own rest skin), as build_head.Skin and as AnySkin",
+ "skull": {
+  "points": 11378,
+  "triangles": 22608,
+  "boxMm": {
+   "x": [
+    -130.4,
+    130.5
+   ],
+   "y": [
+    -73.1,
+    227.4
+   ],
+   "z": [
+    -220.0,
+    157.2
+   ]
+  },
+  "skullTopMm": 157.2,
+  "skullTopOverTheMiddleMm": 157.2,
+  "foreheadFrontYAtHeightMm": {
+   "20": -40.6,
+   "40": -32.8,
+   "60": -26.8,
+   "80": -16.4,
+   "100": -1.3,
+   "120": 15.2
+  },
+  "halfWidthAtHeightMm": {
+   "-40": 125.3,
+   "0": 128.5,
+   "40": 107.5,
+   "80": 94.8,
+   "120": 84.1
+  }
+ },
+ "hairJson": {
+  "crownTopMm": 173.0,
+  "depthToY": -12.4
+ },
+ "seconds": 13.0
+}
