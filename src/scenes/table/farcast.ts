@@ -1,13 +1,15 @@
-// A TRIAL (the lead's ruling B886, Dec 5, 2026; the table's packer, not the table's builder), off unless asked:
+// ONE CASTER AND KINDS THAT CAST NOTHING AT REST (the lead's rulings B886 and B967, Dec 5, 2026; written by the
+// table's packer into the table's builder's unit under B967 (5)). Rough tier only; on unless asked off:
 //
-//   ?tableOneCaster=1 (or VITE_TABLE_ONE_CASTER=1 when the page is built), rough tier only: the shapes of the table
-//   that never move (the table's own file, and the beer case and the ashtray's body while they stand at rest) are
-//   drawn into the lamp's shadow map as ONE shape, `table.caster`, in one draw, and cast none of their own. The
-//   shape holds only places (no normals, no UVs, no picture) and is not drawn in the main pass.
+//   The shapes of the table that never move (the table's own file, and the beer case and the ashtray's body while
+//   they stand at rest) are drawn into the lamp's shadow map as ONE shape, `table.caster`, in one draw, and cast
+//   none of their own. The shape holds only places (no normals, no UVs, no picture) and is not drawn in the main
+//   pass. Off with ?tableOneCaster=0 (or VITE_TABLE_ONE_CASTER=0 when the page is built).
 //
-//   ?tableRestNoShadow=cap,matchbook (or VITE_TABLE_REST_NO_SHADOW), rough tier only: a kind named here casts no
-//   shadow while every thing of the kind lies at rest; while one of them is in a hand, in the air, with a man or
-//   on a man's move, the kind's one shape casts as today (the switch is the shape's, so all of the kind cast then).
+//   A cap, the matchbook, the bottle opener and the cigar cutter cast no shadow while every thing of the kind
+//   lies at rest; while one of a kind is in a hand, in the air, with a man or on a man's move, the kind's one
+//   shape casts as before (the switch is the shape's, so all of the kind cast then). Another list with
+//   ?tableRestNoShadow=cap,matchbook (or VITE_TABLE_REST_NO_SHADOW); none with ?tableRestNoShadow=none.
 //
 // How the one caster is kept out of the main pass: three.js (0.185) asks a shape's material, not the shape, whether
 // to draw it, and tests layers with the main camera in both passes, so a shape cannot be told "shadow pass only"
@@ -23,18 +25,23 @@ import * as THREE from "three";
 
 const asked = (query: string, env: string): string | null => {
   if (typeof window === "undefined") return null;
-  return new URLSearchParams(window.location.search).get(query) ?? (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.[env] ?? null;
+  return new URLSearchParams(window.location?.search ?? "").get(query) ?? (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.[env] ?? null;
 };
-const list = (s: string | null): ReadonlySet<string> => new Set((s ?? "").split(",").map((x) => x.trim()).filter(Boolean));
+const list = (s: string): ReadonlySet<string> => new Set(s.split(",").map((x) => x.trim()).filter((x) => x.length > 0 && x !== "none"));
+/** The kinds that cast nothing at rest unless another list is asked (B967, 2b: each read 0 pixels at 3x from the seat). */
+export const REST_NO_SHADOW_KINDS = "cap,matchbook,bottle_opener,cigar_cutter";
 
 export const FAR = {
   /** One caster for what never moves. */
-  oneCaster: asked("tableOneCaster", "VITE_TABLE_ONE_CASTER") === "1",
+  oneCaster: asked("tableOneCaster", "VITE_TABLE_ONE_CASTER") !== "0",
   /** Kinds that cast no shadow while all of the kind are at rest. */
-  restNoShadow: list(asked("tableRestNoShadow", "VITE_TABLE_REST_NO_SHADOW")),
+  restNoShadow: list(asked("tableRestNoShadow", "VITE_TABLE_REST_NO_SHADOW") ?? REST_NO_SHADOW_KINDS),
   /** The kinds drawn alone (a group) whose casting shapes join the caster while the thing is at rest. */
   stillKinds: new Set(["beer_case", "ashtray"]) as ReadonlySet<string>,
 } as const;
+
+/** The caster's name, and what a member says in `userData.castsThrough` while its shadow is the caster's. */
+export const CASTER_NAME = "table.caster";
 
 export interface OneCaster {
   mesh: THREE.Mesh;
@@ -59,10 +66,11 @@ const meshesOf = (o: THREE.Object3D, out: THREE.Mesh[]): void => {
 
 /**
  * Makes the caster under `parent`, with room for every shape in `candidates` (so no buffer is made after this).
+ * `owner`, where given, is the group the shapes belong to: the caster casts only while it is shown.
  * A shape is a member only while it is handed to set(); a member's own castShadow is false, and is put back to
  * what it was when the shape is no longer handed over.
  */
-export const makeOneCaster = (parent: THREE.Object3D, candidates: readonly THREE.Object3D[]): OneCaster => {
+export const makeOneCaster = (parent: THREE.Object3D, candidates: readonly THREE.Object3D[], owner?: THREE.Object3D): OneCaster => {
   const all: THREE.Mesh[] = [];
   for (const c of candidates) meshesOf(c, all);
   let corners = 0;
@@ -85,13 +93,19 @@ export const makeOneCaster = (parent: THREE.Object3D, candidates: readonly THREE
   material.shadowSide = THREE.DoubleSide;
   material.name = "table.caster.mat";
   const mesh = new THREE.Mesh(geometry, material);
-  mesh.name = "table.caster";
+  mesh.name = CASTER_NAME;
   mesh.castShadow = true;
   mesh.receiveShadow = false;
   mesh.frustumCulled = false;
   mesh.visible = false;
   let used = 0;
-  mesh.onBeforeShadow = () => geometry.setDrawRange(0, used);
+  // With an owner (the group whose shapes these are, where the caster hangs beside it): nothing is cast while the
+  // owner or one above it is not shown, as when the caster hung inside it.
+  const ownerShown = (): boolean => {
+    for (let o: THREE.Object3D | null = owner ?? null; o; o = o.parent) if (!o.visible) return false;
+    return true;
+  };
+  mesh.onBeforeShadow = () => (ownerShown() ? geometry.setDrawRange(0, used) : geometry.setDrawRange(HIDDEN, 0));
   mesh.onAfterShadow = () => geometry.setDrawRange(HIDDEN, 0);
   parent.add(mesh);
 
@@ -128,12 +142,15 @@ export const makeOneCaster = (parent: THREE.Object3D, candidates: readonly THREE
     for (const [m, was] of cast) {
       if (!now.includes(m)) {
         m.castShadow = was;
+        delete m.userData.castsThrough;
         cast.delete(m);
       }
     }
     for (const m of now) {
       if (!cast.has(m)) cast.set(m, m.castShadow);
       m.castShadow = false;
+      // Said on the member, for whoever asks whether a shape has a shadow: it has, through the caster.
+      m.userData.castsThrough = CASTER_NAME;
     }
     // The key: which shapes, and where each stands under the caster's parent.
     parent.updateWorldMatrix(true, false);
@@ -176,6 +193,9 @@ export const makeOneCaster = (parent: THREE.Object3D, candidates: readonly THREE
     used = i0;
     position.needsUpdate = true;
     index.needsUpdate = true;
+    // The caster is never culled (frustumCulled false); its bounds are kept true all the same, for whoever reads them.
+    geometry.computeBoundingBox();
+    geometry.computeBoundingSphere();
     writes++;
   };
   return { mesh, set, written: () => writes };

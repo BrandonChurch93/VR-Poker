@@ -1299,19 +1299,21 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   root.add(carriedLiquid);
   if (!glb?.props.has("liquid")) flagOrFail(carriedLiquid, "table.thing.liquid", "the whiskey of a carried glass");
   let carriedCorners = 0;
-  // B886, a trial (farcast.ts), off unless asked and on the rough tier only: one caster for what never moves, and
-  // kinds that cast no shadow while they lie at rest.
+  // B886 and B967 (farcast.ts), on the rough tier only and on unless asked off: one caster for what never moves,
+  // and kinds that cast no shadow while they lie at rest.
+  // The caster hangs beside the table's group, not in it: it is no shape of the table (no draw of the main pass,
+  // no picture, on no film tier), and it casts only while the table's group is shown.
   const farOn = stage.tier === "rough" && Boolean(glb);
   const oneCaster =
     farOn && FAR.oneCaster && glb
-      ? makeOneCaster(root, [glb.tableScene, ...[...FAR.stillKinds].map((k) => glb.props.get(k)?.group).filter((g): g is THREE.Group => Boolean(g))])
+      ? makeOneCaster(stage.root, [glb.tableScene, ...[...FAR.stillKinds].map((k) => glb.props.get(k)?.group).filter((g): g is THREE.Group => Boolean(g))], root)
       : null;
   if (oneCaster) {
     trackGeometry(oneCaster.mesh.geometry);
     trackMaterial(oneCaster.mesh.material);
   }
   const casterMembers: THREE.Object3D[] = [];
-  const kindsUp = new Set<string>();
+  const shapesUp = new Set<string>();
 
   const MAX_DRAW_COORD = 1e4;
   const drawPos: [number, number, number] = [0, 0, 0];
@@ -1542,7 +1544,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     // and dice carry none and are drawn. The same words as boughtUidOf in src/shop/things.ts.
     const shopDrawsBought = stage.root.userData.shopDrawsBought === true;
     casterMembers.length = 0;
-    kindsUp.clear();
+    shapesUp.clear();
     if (oneCaster && glb) casterMembers.push(glb.tableScene);
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
@@ -1553,8 +1555,12 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const override = salPropPoses.get(t.id) ?? onMove;
       const pos = sanitizeDrawPos(override ? override.p : t.p);
       const quat = sanitizeDrawQuat(override ? override.q : t.q);
-      const atRest = !override && t.where !== "hand" && t.where !== "air" && t.where !== "man";
-      if (farOn && !atRest && FAR.restNoShadow.has(t.kind)) kindsUp.add(t.kind);
+      // At rest: in no hand, on no man's move, not in the air, and not moved by the world itself either (on a path,
+      // or awake: a slide, a push by a hand, a tip, a roll). The table's builder's condition 2 on B967.
+      const atRest = !override && t.where !== "hand" && t.where !== "air" && t.where !== "man" && !t.data?.path && t.asleep !== false;
+      // A shape casts if ANY thing drawn from it does: one of a kind that keeps its shadow, or one not at rest
+      // (two kinds may draw from one shape; the builder's condition 3).
+      if (farOn && !isAlone(t.kind) && (!atRest || !FAR.restNoShadow.has(t.kind))) shapesUp.add(kindShape(t.kind));
       if (isAlone(t.kind)) {
         const obj = shapeOf(t);
         obj.visible = true;
@@ -1643,8 +1649,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     if (oneCaster) oneCaster.set(casterMembers);
     if (farOn) {
       for (const kind of FAR.restNoShadow) {
-        const m = many.get(kindShape(kind));
-        if (m && kind !== "liquid" && !CLEAR_GLASS_KINDS.has(kind) && castsOnTier(kindShape(kind), stage.tier)) m.mesh.castShadow = kindsUp.has(kind);
+        const shape = kindShape(kind);
+        const m = many.get(shape);
+        if (m && kind !== "liquid" && !CLEAR_GLASS_KINDS.has(kind) && castsOnTier(shape, stage.tier)) m.mesh.castShadow = shapesUp.has(shape);
       }
     }
     if (carriedCorners > 0) {
@@ -1663,6 +1670,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       setDrawer(null);
     }
     root.removeFromParent();
+    oneCaster?.mesh.removeFromParent();
     for (const im of ownedInstancedMeshes) im.dispose();
     for (const g of ownedGeometries) g.dispose();
     for (const m of ownedMaterials) m.dispose();
