@@ -42,6 +42,10 @@ export interface PlacerInput {
   /** The caption card's size in capital-letter heights (WordCard.widthCaps, heightCaps). */
   widthCaps: number;
   heightCaps: number;
+  /** Optional explicit distance from the eyes in metres (e.g. `look.lens.focusM` for the refusal plate, B555 4d). */
+  distanceM?: number;
+  /** Optional minimum clearance from the bottom edge of the view in degrees (B555 4b: >= 24 px above 720). */
+  bottomMarginDegrees?: number;
 }
 export interface Placement {
   /** The middle of the card, in room space, and its turn: it faces the player's eyes, upright. */
@@ -410,11 +414,15 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   const bounds = viewRect(view);
   const mid: Vec3 = mul(add(input.speaker.min, input.speaker.max), 0.5);
   const away = len(sub(mid, view.eye));
-  const distanceM = Math.min(t.farM, Math.max(t.nearM, away * t.depthShare));
+  const distanceM = input.distanceM ?? Math.min(t.farM, Math.max(t.nearM, away * t.depthShare));
   const capM = capMetresFor(input.widthCaps, input.heightCaps, distanceM, c.captions.textHeightDegrees);
   const widthM = input.widthCaps * capM;
   const heightM = input.heightCaps * capM;
   const halfH = heightM / 2 / distanceM;
+  if (input.bottomMarginDegrees && input.bottomMarginDegrees > 0) {
+    const minY0 = -Math.tan(rad(Math.max(1, view.fovYDegrees / 2 - input.bottomMarginDegrees)));
+    if (bounds.y0 < minY0) bounds.y0 = minY0;
+  }
 
   // Project all obstacles to 2D view rectangles ONCE before the placement grid search.
   const proj = projectInput(input);
@@ -446,6 +454,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
           fovYDegrees: Math.max(1, view.fovYDegrees - 2 * heldDegrees),
         })
       : bounds;
+  if (heldBounds.y0 < bounds.y0) heldBounds.y0 = bounds.y0;
   const basis = makeViewBasis(view);
   const halfWM = widthM / 2;
   const halfHM = heightM / 2;

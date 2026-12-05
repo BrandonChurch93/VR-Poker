@@ -139,15 +139,50 @@ export const captionCard = (
   return finish(pixels, capPx);
 };
 
-/** The hand's name under the player's fan ("Two pair"): understated matte dark strip with generous side margins. */
-export const handNameCard = (name: string, capPx: number, standIn = false): WordCard => {
+/** Splits a longer hand-name or refusal line into up to two balanced rows at a word boundary. */
+const handNameRows = (name: string): string[] => {
+  const s = name.trim();
+  if (s.length <= 18) return [s];
+  const mid = Math.floor(s.length / 2);
+  let best = -1;
+  let bestDist = Infinity;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] !== " ") continue;
+    const d = Math.abs(i - mid);
+    if (d < bestDist) {
+      bestDist = d;
+      best = i;
+    }
+  }
+  if (best <= 0) return [s];
+  return [s.slice(0, best), s.slice(best + 1)];
+};
+
+/** The size of a hand-name or refusal plate in capital-letter heights, matching `handNameCard`. */
+export const handNameSize = (name: string): { widthCaps: number; heightCaps: number } => {
+  const capPx = 100;
+  const rows = handNameRows(name);
   const edgeY = edgePx("soft", capPx);
   const edgeX = edgeY + Math.round(capPx * 0.75);
-  const width = edgeX * 2 + Math.ceil(measureText(name, capPx));
-  const height = edgeY * 2 + linePitchPx(capPx);
+  const wordsWidth = Math.ceil(rows.reduce((best, r) => Math.max(best, measureText(r, capPx)), 0));
+  const width = edgeX * 2 + wordsWidth;
+  const height = edgeY * 2 + Math.max(1, rows.length) * linePitchPx(capPx);
+  return { widthCaps: width / capPx, heightCaps: height / capPx };
+};
+
+/** The hand's name under the player's fan ("Two pair") or refusal plate: understated matte dark strip with generous side margins. */
+export const handNameCard = (name: string, capPx: number, standIn = false): WordCard => {
+  const rows = handNameRows(name);
+  const edgeY = edgePx("soft", capPx);
+  const edgeX = edgeY + Math.round(capPx * 0.75);
+  const wordsWidth = Math.ceil(rows.reduce((best, r) => Math.max(best, measureText(r, capPx)), 0));
+  const width = edgeX * 2 + wordsWidth;
+  const height = edgeY * 2 + Math.max(1, rows.length) * linePitchPx(capPx);
   const pixels = makePixels(width, height);
   drawBacking(pixels, "soft", capPx, standIn);
-  drawTextShadowed(pixels, name, edgeX, baselineOf(edgeY, 0, capPx), capPx, ui.backing.soft.ink);
+  for (let i = 0; i < rows.length; i++) {
+    drawTextShadowed(pixels, rows[i], edgeX, baselineOf(edgeY, i, capPx), capPx, ui.backing.soft.ink);
+  }
   return finish(pixels, capPx);
 };
 

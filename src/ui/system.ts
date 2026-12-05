@@ -5,13 +5,13 @@
 import { copy } from "../copy";
 import { readingFocusTarget, stepReadingFocus, type FocusRamp } from "../capture/focus";
 import type { ManName } from "../game/events";
-import type { ShowcaseConfig } from "../core/config";
+import { look, type ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
 import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
-import { captionSize } from "./cards";
+import { captionSize, handNameSize } from "./cards";
 import { boxOfPlacement, eyesView, placeCaption, stillGood, stillInView, turn, turnedTo, type Box, type Placement, type PlacerInput } from "./placer";
 import { ui } from "./tuning";
 
@@ -96,6 +96,34 @@ const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { face
 
 /** Boxes around every man's two hands and every man's held card/fan (B401 1d, Fault 5). */
 export const menHandsAndFansBoxes = (world: Readonly<World>, c: ShowcaseConfig): Box[] => menFacesAndObstacles(world, c).obstacles;
+
+/** Boxes around the player's own left & right hands (wrist + palm/fingers) and any player-held card (B555 4c). */
+const playerHandObstacles = (world: Readonly<World>): Box[] => {
+  const out: Box[] = [];
+  const r = 0.065;
+  for (const side of ["left", "right"] as const) {
+    const h = world.hands[side];
+    if (!h?.wrist) continue;
+    const wp = h.wrist.p;
+    const fwd = turn([0, 0, -0.09], h.wrist.q);
+    const palm: Vec3 = [wp[0] + fwd[0], wp[1] + fwd[1], wp[2] + fwd[2]];
+    for (const pt of [wp, palm]) {
+      out.push({
+        min: [pt[0] - r, pt[1] - r, pt[2] - r],
+        max: [pt[0] + r, pt[1] + r, pt[2] + r],
+      });
+    }
+  }
+  for (const thing of world.things.list) {
+    if (thing.where !== "hand") continue;
+    const pad = 0.065;
+    out.push({
+      min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
+      max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+    });
+  }
+  return out;
+};
 
 /** The box around the player's cards, wherever they are; null when he has none on the table or in his hands. */
 export const playerCardsBox = (world: Readonly<World>): Box | null => {
@@ -505,6 +533,57 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     }
   }
   u.captions = now;
+
+  // B555 (4): Refusal plate uses the caption's own placer at look.lens.focusM, >= 24 px above 720 bottom,
+  // and clear of every face, man's hand, player hand, held card, and active caption.
+  const activeRefusal = (u as { refusalLine?: string | null }).refusalLine ?? null;
+  if (activeRefusal) {
+    const eyes = eyesView(inputs.head, c);
+    const drawn = { ...world, tick: tick + 1 };
+    const { faces, obstacles } = menFacesAndObstacles(drawn, c);
+    const pHands = playerHandObstacles(world);
+    const cards = playerCardsBox(world);
+    const taken = now.filter((cap) => cap.place).map((cap) => boxOfPlacement(cap.place!));
+    const size = handNameSize(activeRefusal);
+    const anchor: Box = {
+      min: [-0.001, c.seat.tableHeightM + 0.28, -0.45],
+      max: [0.001, c.seat.tableHeightM + 0.282, -0.448],
+    };
+    const baseInput: PlacerInput = {
+      view: eyes,
+      speaker: anchor,
+      faces,
+      obstacles: [...obstacles, ...pHands],
+      cards,
+      taken,
+      widthCaps: size.widthCaps,
+      heightCaps: size.heightCaps,
+      distanceM: look.lens.focusM,
+      bottomMarginDegrees: 3.0,
+    };
+    let placed = placeCaption(baseInput, c);
+    if (placed.forced) {
+      // If table props (pot/served orders) leave no free slot, guarantee zero overlap with faces, hands, and held cards.
+      const handsOnly: Box[] = [...pHands];
+      for (const man of MEN) {
+        const p = manPose(drawn, man, c);
+        const limb = 0.027 * (p.headRadius / CHARACTERS[man].build.headTop);
+        for (const [hp, holds] of [[p.handL, p.holdsL], [p.handR, p.holdsR]] as [Vec3, string | null][]) {
+          const holdingCards = holds === "cards" || holds === "card";
+          const r = Math.max(limb * 1.2, holdingCards ? 0.075 : 0.055);
+          const topExtra = holdingCards ? 0.07 : 0;
+          handsOnly.push({
+            min: [hp[0] - r, hp[1] - r, hp[2] - r],
+            max: [hp[0] + r, hp[1] + r + topExtra, hp[2] + r],
+          });
+        }
+      }
+      placed = placeCaption({ ...baseInput, obstacles: handsOnly }, c);
+    }
+    (u as { refusalPlace?: Placement | null }).refusalPlace = placed;
+  } else {
+    (u as { refusalPlace?: Placement | null }).refusalPlace = null;
+  }
 };
 
 // The drawing, in a browser only: the file with three.js in it is loaded by build and by nothing else.
