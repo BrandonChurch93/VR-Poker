@@ -35,7 +35,7 @@ if (dirty && !trial) {
   process.exit(2);
 }
 // the record is taken before anything is written, so that a proof written into the repo names its commit clean
-const made = record({});
+const made = { ...record({}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
 mkdirSync(out, { recursive: true });
 
 const text = readFileSync(join(root, "src/ui/watch3d.ts"), "utf8");
