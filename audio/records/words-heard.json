@@ -43144,6 +43144,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:32 AM MT",
    "file": "out/work/sound/rest-cuts/rest.C6.m01.take1/C6.02.wav"
+  },
+  "1432517b02b67d6301c3a26a0224cd3b18583b898bd857c7bb64585290c70e16:small.en": {
+   "text": "I'll get it. I'm not getting it.",
+   "words": [
+    {
+     "w": "I'll",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.951
+    },
+    {
+     "w": "get",
+     "start": 0.3,
+     "end": 0.46,
+     "p": 0.999
+    },
+    {
+     "w": "it.",
+     "start": 0.46,
+     "end": 0.74,
+     "p": 0.999
+    },
+    {
+     "w": "I'm",
+     "start": 1.42,
+     "end": 1.7,
+     "p": 0.985
+    },
+    {
+     "w": "not",
+     "start": 1.7,
+     "end": 1.86,
+     "p": 0.997
+    },
+    {
+     "w": "getting",
+     "start": 1.86,
+     "end": 2.14,
+     "p": 0.996
+    },
+    {
+     "w": "it.",
+     "start": 2.14,
+     "end": 2.4,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:33 AM MT",
+   "file": "audio/voice/source/C7.09.take1.wav"
+  },
+  "ad590c15fdb325759e348f2e50b5ead4b4d64e699fb8adb01825f967456b53c8:small.en": {
+   "text": "I'll get it, I'm not getting it.",
+   "words": [
+    {
+     "w": "I'll",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.941
+    },
+    {
+     "w": "get",
+     "start": 0.28,
+     "end": 0.44,
+     "p": 0.998
+    },
+    {
+     "w": "it,",
+     "start": 0.44,
+     "end": 0.7,
+     "p": 0.998
+    },
+    {
+     "w": "I'm",
+     "start": 1.24,
+     "end": 1.68,
+     "p": 0.969
+    },
+    {
+     "w": "not",
+     "start": 1.68,
+     "end": 1.82,
+     "p": 0.998
+    },
+    {
+     "w": "getting",
+     "start": 1.82,
+     "end": 2.12,
+     "p": 0.995
+    },
+    {
+     "w": "it.",
+     "start": 2.12,
+     "end": 2.36,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:33 AM MT",
+   "file": "out/work/sound/rest-cuts/C7.09.take1/C7.09.wav"
   }
  },
  "rows": {
@@ -59583,6 +59683,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:32 AM MT"
+  },
+  "C7.09": {
+   "id": "C7.09",
+   "piece": "rest9",
+   "take": "C7.09.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I'll get it... I'm not getting it.",
+   "cut": {
+    "file": "audio/voice/source/C7.09.take1.wav",
+    "start": 0.03,
+    "end": 2.62
+   },
+   "sha256": "ad590c15fdb32575",
+   "first": {
+    "model": "small.en",
+    "heard": "I'll get it, I'm not getting it.",
+    "pass": true,
+    "want": [
+     "ill",
+     "get",
+     "it",
+     "im",
+     "not",
+     "getting",
+     "it"
+    ],
+    "got": [
+     "ill",
+     "get",
+     "it",
+     "im",
+     "not",
+     "getting",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:33 AM MT"
   }
  }
 }
