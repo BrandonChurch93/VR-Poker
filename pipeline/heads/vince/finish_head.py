@@ -462,6 +462,93 @@ for lb in SC["lobes"]["spots"]:
         V[cand[move], 1] = y_ball[move]
         lobed += int(move.sum())
 REC["lobes"] = {"pointsBroughtForward": lobed}
+# the nose: the template's is long, humped, narrow at the tip and points down; his is a straight bridge to a wide blunt
+# ball with a round wing either side (sculpt.json nose). 1 the bridge's middle line is drawn straight from the root to the
+# join. 2 the tip: every skin point of the nose inside the ball goes out on to it along the line from the ball's middle,
+# and the old tip in front of it comes in on to it. 3 the wings the same way, outward only.
+NZ = SC["nose"]
+nbx = NZ["box"]
+nose_i = sk_i[(np.abs(V[sk_i, 0]) < nbx["xHalf"] * 1e-3) & (V[sk_i, 2] > nbx["z"][0] * 1e-3) & (V[sk_i, 2] < nbx["z"][1] * 1e-3) & (V[sk_i, 1] < nbx["frontOfY"])]
+bz = np.arange(nbx["z"][0], nbx["z"][1] + 0.1, 3.0) * 1e-3
+mid = nose_i[np.abs(V[nose_i, 0]) < 0.0035]
+by = np.array([V[mid[np.abs(V[mid, 2] - z) < 0.0025], 1].min() if (np.abs(V[mid, 2] - z) < 0.0025).any() else np.nan for z in bz])
+okb = ~np.isnan(by)
+by = np.interp(bz, bz[okb], by[okb])
+BR = NZ["bridge"]
+in_root = (bz > BR["rootZ"][0] * 1e-3) & (bz < BR["rootZ"][1] * 1e-3)
+root_z = float(bz[in_root][by[in_root].argmax()]); root_y = float(by[in_root].max())
+tip_before = float(by.min())
+ln = np.array(BR["line"]) * 1e-3
+join_z = root_z - float(ln[-1, 0])
+line = root_y - np.interp(root_z - bz, ln[:, 0], ln[:, 1])
+dy = np.where((bz < root_z) & (bz > join_z), line - by, 0.0)
+dy *= smooth(join_z, join_z + BR["fadeMm"] * 1e-3, bz)        # the tip's ball takes over under the join
+V[nose_i, 1] += np.interp(V[nose_i, 2], bz, dy) * np.exp(-(V[nose_i, 0] / (BR["halfWideMm"] * 1e-3)) ** 2)
+
+
+def onto_ball(idx, c, half, m, n, pull):
+    """idx: points; the ball |x/a|^m + |y/b|^n + |z/c|^n = 1 round c (half: a, b, c above c's height, c under it). A point
+    inside goes out on to it along the line from c; a point outside comes in by its share pull (0..1). Returns how many
+    went out, how many came in."""
+    D = V[idx] - c
+    hz = np.where(D[:, 2] > 0, half[2], half[3])
+    lo = np.full(len(idx), 1e-3); hi = np.full(len(idx), 60.0)
+    for _ in range(50):
+        t = 0.5 * (lo + hi)
+        inside = (np.abs(D[:, 0] * t) / half[0]) ** m + (np.abs(D[:, 1] * t) / half[1]) ** n + (np.abs(D[:, 2] * t) / hz) ** n < 1.0
+        lo = np.where(inside, t, lo); hi = np.where(inside, hi, t)
+    t = 0.5 * (lo + hi)
+    w = np.where(t > 1.0, 1.0, pull)
+    V[idx] = c + D * (1.0 + (t - 1.0) * w)[:, None]
+    return int((t > 1.0).sum()), int(((t < 1.0) & (pull > 0.5)).sum())
+
+
+def place(c, sgn=1):
+    return np.array([sgn * c[0] * 1e-3, root_y - c[1] * 1e-3, root_z - c[2] * 1e-3])
+
+
+TP = NZ["tip"]; WG = NZ["wing"]
+before_balls = V[nose_i].copy()
+tc = place(TP["c"]); th = np.array(TP["half"]) * 1e-3
+wh = np.array(WG["half"]) * 1e-3
+wing_out = wing_in = 0
+for sgn in (1, -1):                                             # the template's wing comes back on to the ball
+    wc = place(WG["c"], sgn)
+    Pn = V[nose_i]
+    pull = (smooth(1.15 * wh[0], 0.95 * wh[0], np.abs(Pn[:, 0] - wc[0])) * smooth(wc[2] - 1.1 * wh[3], wc[2] - 0.8 * wh[3], Pn[:, 2]) * smooth(wc[2] + 1.1 * wh[2], wc[2] + 0.8 * wh[2], Pn[:, 2])
+            * smooth(wc[1] + 0.004, wc[1], Pn[:, 1]))
+    a, b = onto_ball(nose_i, wc, wh, 2.0, 2.0, pull)
+    wing_out += a; wing_in += b
+Pn = V[nose_i]
+pull = (smooth(root_z - TP["pullAboveMm"][1] * 1e-3, root_z - TP["pullAboveMm"][0] * 1e-3, Pn[:, 2]) * smooth(tc[2] - th[3] - TP["pullBelowMm"] * 1e-3, tc[2] - th[3] - 0.4 * TP["pullBelowMm"] * 1e-3, Pn[:, 2])
+        * smooth(1.15 * th[0], 0.9 * th[0], np.abs(Pn[:, 0])) * smooth(tc[1] + 0.003, tc[1], Pn[:, 1]))
+tip_out, tip_in = onto_ball(nose_i, tc, th, TP["roundXY"], TP["roundYZ"], pull)
+for sgn in (1, -1):                                             # and what the tip left inside a wing goes out again
+    wing_out += onto_ball(nose_i, place(WG["c"], sgn), wh, 2.0, 2.0, np.zeros(len(nose_i)))[0]
+RX = NZ["relax"]
+in_set = np.zeros(len(V), dtype=bool); in_set[nose_i[np.linalg.norm(V[nose_i] - before_balls, axis=1) > 2e-4]] = True
+is_nose = np.zeros(len(V), dtype=bool); is_nose[nose_i] = True
+ntr2 = stris[is_nose[stris].all(1)]
+for _ in range(RX["rings"]):
+    in_set[ntr2[in_set[ntr2].any(1)].ravel()] = True
+rel = np.where(in_set)[0]
+slot = np.full(len(V), -1); slot[rel] = np.arange(len(rel))
+tr_r = stris[in_set[stris].any(1)]
+ea = np.concatenate([tr_r[:, [0, 1]], tr_r[:, [1, 2]], tr_r[:, [2, 0]], tr_r[:, [1, 0]], tr_r[:, [2, 1]], tr_r[:, [0, 2]]])
+ea = np.unique(ea[in_set[ea[:, 0]]], axis=0)
+cnt = np.bincount(slot[ea[:, 0]], minlength=len(rel)).astype(float)
+for _ in range(RX["rounds"]):
+    acc = np.zeros((len(rel), 3))
+    np.add.at(acc, slot[ea[:, 0]], V[ea[:, 1]])
+    V[rel] += RX["share"] * (acc / np.maximum(cnt, 1)[:, None] - V[rel])
+    onto_ball(rel, tc, th, TP["roundXY"], TP["roundYZ"], np.zeros(len(rel)))
+    for sgn in (1, -1):
+        onto_ball(rel, place(WG["c"], sgn), wh, 2.0, 2.0, np.zeros(len(rel)))
+by2 = np.array([V[mid[np.abs(V[mid, 2] - z) < 0.0025], 1].min() if (np.abs(V[mid, 2] - z) < 0.0025).any() else np.nan for z in bz])
+REC["nose"] = {"rootM": [root_y, root_z], "tipOutBeforeM": root_y - tip_before, "tipOutAfterM": root_y - float(np.nanmin(by2)), "bridgeMostMoveM": float(np.abs(dy).max()),
+               "tipPointsOut": tip_out, "tipPointsIn": tip_in, "wingPointsOut": wing_out, "wingPointsIn": wing_in, "pointsEvenedOut": int(len(rel)),
+               "lowestM": float(V[nose_i[(np.abs(V[nose_i, 0]) < 0.012) & (V[nose_i, 1] < tc[1] + 0.01)], 2].min()), "widestM": float(np.abs(V[nose_i[V[nose_i, 1] < root_y + 0.01], 0]).max())}
+lap("the nose " + json.dumps(REC["nose"]))
 # thumb marks: shallow dents pressed along the surface's own direction
 stris = tris_of([p for p in polys if skin[p[0]]])
 N = vnormals(V, stris)
