@@ -1,0 +1,15 @@
+{
+ "agent": "shop_builder_thirtyone",
+ "commit": "6050785c8e7a33b6f88ec1d976aefe6b53013c51",
+ "mergeOf": {
+  "shop": "493b9124279f2dcda14a8d05766c85e37a9da118",
+  "join": "49c2772dea443dce9be005cf2bc04a01104582d7"
+ },
+ "what": "the cap, the guard, the take-off and what a line costs the player, counted over the ten played nights of the merged game; nothing drawn, no browser; no take-off (mayTakeOff not given)",
+ "command": "npx tsx pipeline/look/bench/shop_tools/capnights.ts --out <folder outside the repo>/all-end-none --menu all --to end --takeoff none",
+ "tree": "clean: a scratch merge of the two commits named, committed in a scratch tree and never pushed; git status --short printed nothing before and after the runs; the tool stops on a changed tree unless --allow-changes is given, and it was not given",
+ "tsc": 0,
+ "seconds": 60,
+ "linesTimed": "THE LIST READ (525 items, from public/audio/manifest.json on disk): 390 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 390 lines handed to the captions, 366 kept.",
+ "note": "this record was written after the run from the commit the tool wrote into capnights.json"
+}

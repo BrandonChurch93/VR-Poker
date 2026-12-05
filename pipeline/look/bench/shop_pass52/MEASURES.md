@@ -201,3 +201,50 @@ Beside the rough tier's numbers above (`e43bdec6` and `eef6d38b`): ORDERED 87.9,
 and 56.3, 26.8, 17.0; the paper 243, 207, 171 and 241, 204, 164. No number of the film tier is more than 0.2 from the rough tier's.
 What still differs from the drawn colour on film with the new face: ORDERED +12.0, +2.9, -3.0; TABLE'S FULL +14.2, +2.7, -3.0.
 Lamp off and 1x were not drawn on film (the lead's B1029, 4: 3x, lamp on only).
+
+## The ten nights three ways on the merged game (B1094, 1)
+
+MEASURED Dec 5 by `capnights.ts`, without `--allow-changes`, on a scratch merge of this branch's commit with the join's tip, committed in a scratch tree (never pushed) so the tree is clean before and after the eight runs; `tsc` 0 on each merge. A count on this branch alone is a reading, not a proof: its nights are not the merged game's nights.
+
+### `ddab8c53` merged with the join's `4cbb5116`
+
+Merge `a981e328b2661c5928195b6eaf554cb182e5a727` = this branch's `ddab8c53c0331d5f75da2cf1a162790cc4e81aec` + the join's `4cbb511696a2bbddc16dcab6fe5566094e5f137a`. The eight runs took 16, 17, 46, 49, 54, 61, 103, 104 s.
+
+The nine things once each: `nine-3600`, take-off none: 68 orders, 68 served, 0 dropped; `nine-3600`, take-off stand-in: 68 orders, 68 served, 0 dropped; `nine-end`, take-off none: 68 orders, 68 served, 0 dropped; `nine-end`, take-off stand-in: 68 orders, 68 served, 0 dropped.
+
+The whole menu round and round, each night to its end:
+
+| head | take-off | orders | served | dropped | by the guard | things taken off (named, done) | most in line, a night | longest press-to-end, ticks, a night | orders over 5,400 ticks | things taken off for an order then unserved | left with no hand within 61 deg, 70 deg; came with no serve |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| the night's own | none | 128 | 102 | 26 | 26 | 0, 0 | 7, 2, 1, 3, 2, 2, 1, 2, 1, 2 | 12599, 442, 300, 749, 638, 462, 328, 338, 463, 342 | 23 | 0 | 0, 0; 0 |
+| the night's own | stand-in | 114 | 114 | 0 | 0 | 8, 8 | 5, 2, 1, 3, 2, 2, 1, 2, 1, 2 | 4204, 442, 300, 749, 638, 462, 328, 338, 463, 342 | 0 | 0 | 0, 0; 0 |
+| looking round | none | 112 | 108 | 4 | 1 | 0, 0 | 5, 6, 3, 4, 2, 2, 1, 2, 2, 2 | 2389, 4096, 1922, 2249, 1519, 462, 411, 1115, 2215, 758 | 0 | 0 | 0, 0; 0 |
+| looking round | stand-in | 116 | 113 | 3 | 0 | 7, 7 | 5, 6, 3, 4, 2, 2, 1, 2, 2, 2 | 3094, 4095, 1922, 2626, 1519, 462, 411, 1115, 1325, 758 | 0 | 0 | 0, 0; 0 |
+
+Records: `ddab8c53/nights_merge/<run>/capnights.{json,md}.record.json`, each naming the merge and its two parents.
+
+### `493b9124` merged with the join's `49c2772d`
+
+Merge `6050785c8e7a33b6f88ec1d976aefe6b53013c51` = this branch's `493b9124279f2dcda14a8d05766c85e37a9da118` + the join's `49c2772dea443dce9be005cf2bc04a01104582d7`. The eight runs took 17, 17, 43, 46, 53, 60, 99, 99 s.
+
+The nine things once each: `nine-3600`, take-off none: 68 orders, 68 served, 0 dropped; `nine-3600`, take-off stand-in: 68 orders, 68 served, 0 dropped; `nine-end`, take-off none: 68 orders, 68 served, 0 dropped; `nine-end`, take-off stand-in: 68 orders, 68 served, 0 dropped.
+
+The whole menu round and round, each night to its end:
+
+| head | take-off | orders | served | dropped | by the guard | things taken off (named, done) | most in line, a night | longest press-to-end, ticks, a night | orders over 5,400 ticks | things taken off for an order then unserved | left with no hand within 61 deg, 70 deg; came with no serve |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| the night's own | none | 128 | 102 | 26 | 26 | 0, 0 | 7, 2, 1, 3, 2, 2, 1, 2, 1, 2 | 12599, 442, 300, 749, 638, 462, 328, 338, 463, 342 | 23 | 0 | 0, 0; 0 |
+| the night's own | stand-in | 114 | 114 | 0 | 0 | 8, 8 | 5, 2, 1, 3, 2, 2, 1, 2, 1, 2 | 4204, 442, 300, 749, 638, 462, 328, 338, 463, 342 | 0 | 0 | 0, 0; 0 |
+| looking round | none | 112 | 108 | 4 | 1 | 0, 0 | 5, 6, 3, 4, 2, 2, 1, 2, 2, 2 | 2389, 4096, 1922, 2249, 1519, 462, 411, 1115, 2215, 758 | 0 | 0 | 0, 0; 0 |
+| looking round | stand-in | 116 | 113 | 3 | 0 | 7, 7 | 5, 6, 3, 4, 2, 2, 1, 2, 2, 2 | 3094, 4095, 1922, 2626, 1519, 462, 411, 1115, 1325, 758 | 0 | 0 | 0, 0; 0 |
+
+Records: `493b9124/nights_merge/<run>/capnights.{json,md}.record.json`, each naming the merge and its two parents.
+
+
+### The order that left with no event, and the take-off that takes fewer (B1094, 2 and 3)
+
+MEASURED by `tests/shop.takeoff-night.test.ts` of `9552afea` on the scratch merge with the join's `49c2772d` (the ten nights, the head looking round, a stand-in table; the file with `tests/shop.takeoff.test.ts` and `tests/shop.edge-cases.test.ts`: 43 of 43, 50.84 s): 116 orders; 3 left unserved, each with `buy.short` raised on its tick (seed 1 a lighter in line from 15,931, left on 16,326 from queued; seed 2 a lighter from 15,631, left on 17,501 from waiting; seed 9 darts from 15,331, left on 16,094 from waiting); by the guard 0; as the night ended 0; with no event 0. Things taken off by hand 7, for 6 orders. At the first naming of each order: the rule's sets 7 things, oldest first 7, the fewest by trying every set 7 (seed 2's dice on tick 12,912: 2, 2, 2, with 3 asks of the cap; the other five 1, 1, 1, with 1 ask).
+
+On this branch alone (a reading; its nights are not the merged game's): 116 orders, 3 with `buy.short`, 0, 0, 0; things taken off by hand 6; the rule's sets 7, oldest first 8, the fewest 7 (seed 2's peanuts on tick 13,614: the rule 2, `bought.7` and `bought.13`; oldest first 3; the fewest 2; 5 asks).
+
+Before the mend (`ddab8c53`): seed 2's lighter left on tick 17,501 of the merge (17,502 on this branch alone) with no event. The serve in `src/shop/buying.ts` dropped it for $0 against $10 when the cap stopped saying "waits" as the head turned away, and pushed `buy.short`; `recordShopEvent` in `src/shop/engine.ts` did not raise it, because a tap on a struck Buy had raised `buy.short` 72 ticks before and the gap between two was 90 ticks (`talk.betweenCausesSeconds`). What the talk says for two `buy.short` inside 90 ticks: UNKNOWN here.
