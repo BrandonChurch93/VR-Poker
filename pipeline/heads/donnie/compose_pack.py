@@ -1,0 +1,75 @@
+"""A pack of pairs for a reviewer who has not seen the work: the sheet's tile on the left, the render on the right.
+
+    python3 pipeline/heads/donnie/compose_pack.py --renders out/work/donnie_head/pair_<commit> --sheets /tmp/ref --out <folder>
+
+Every picture is the same size; each half shows the same millimetres with the eye line on the same row. No
+picture carries a word, a commit or a mark. `KEY.json` beside them says which tile each left half is cut
+from, which view each right half is, and the commit the renders came from. The sheets are read from copies
+(never from references/approved). After writing, each left half is cut again straight from the sheet's
+copy by the tile's own numbers and compared with what was written (`targetHalfIsTheTileItClaims`).
+"""
+import argparse
+import json
+import os
+
+import numpy as np
+from PIL import Image
+
+from compose_proofs import PAN, panel
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HALF = (600, 680)
+GAP = 12
+GAP_GREY = (120, 120, 120)
+PAIRS = [("rest_front", "preset_neutral", "F3_rest"), ("rest_side", "side", "P3_profile"), ("laugh", "preset_open_laugh", "F3_laugh"),
+         ("scowl", "preset_scowl", "F3_scowl"), ("side_eye", "preset_side_eye", "F3_side_eye"), ("three_quarter", "threequarter", None)]
+
+
+def fit(im):
+    k = HALF[1] / im.height
+    im = im.resize((int(round(im.width * k)), HALF[1]), Image.LANCZOS)
+    x = (im.width - HALF[0]) // 2
+    return im.crop((x, 0, x + HALF[0], HALF[1]))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--renders", required=True); ap.add_argument("--sheets", default="/tmp/ref"); ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    shots = json.load(open(os.path.join(HERE, "shots.json")))
+    key = dict(layout="left half: the sheet's tile (Target). right half: the render. Each half %d x %d pixels, %d grey pixels between." % (HALF + (GAP,)), pictures=[])
+    for name, view, pn in PAIRS:
+        v = shots["views"][view]
+        rec = json.load(open(os.path.join(a.renders, view + ".json")))
+        right = fit(Image.open(os.path.join(a.renders, view + ".png")).convert("RGB"))
+        if pn is None:
+            right.save(os.path.join(a.out, name + ".png"))
+            key["pictures"].append(dict(file=name + ".png", target=None, view=view, commit=rec["commitLabel"], changes=rec["changes"], light=rec.get("light")))
+            continue
+        left = fit(panel(a.sheets, pn, shots["pxPerMm"], v["frameMm"], v["centreMm"][1]))
+        out = Image.new("RGB", (HALF[0] * 2 + GAP, HALF[1]), GAP_GREY)
+        out.paste(left, (0, 0)); out.paste(right, (HALF[0] + GAP, 0))
+        out.save(os.path.join(a.out, name + ".png"))
+        # the check: the tile cut straight from the sheet by its own numbers, with no helper of the composer
+        p = PAN["panels"][pn]
+        sheet = Image.open(os.path.join(a.sheets, p["sheet"])).convert("RGB")
+        mm = p["mmPerPx"]
+        w_mm = v["frameMm"][1] * HALF[0] / HALF[1]
+        cx = p["midX"] + p.get("centreMm", 0) / mm
+        top = p["eyeY"] - (v["frameMm"][1] / 2 + v["centreMm"][1]) / mm
+        box = (cx - w_mm / 2 / mm, top, cx + w_mm / 2 / mm, top + v["frameMm"][1] / mm)
+        inside = box[0] >= p["clip"][0] and box[1] >= p["clip"][1] and box[2] <= p["clip"][2] and box[3] <= p["clip"][3]
+        again = sheet.resize(HALF, Image.LANCZOS, box=box)
+        wrote = Image.open(os.path.join(a.out, name + ".png")).convert("RGB").crop((0, 0) + HALF)
+        diff = float(np.abs(np.asarray(again, float) - np.asarray(wrote, float)).mean())
+        key["pictures"].append(dict(file=name + ".png", target="%s, tile %s (pixels %s of the sheet)" % (p["sheet"], pn, [int(round(b)) for b in box]),
+                                    view=view, preset=v.get("preset"), commit=rec["commitLabel"], changes=rec["changes"], light=rec.get("light"),
+                                    targetHalfIsTheTileItClaims=dict(wholeFrameInsideTheTile=bool(inside), meanDifferenceOf255=round(diff, 2), same=bool(inside and diff < 3.0))))
+        print(name, pn, "inside", inside, "diff", round(diff, 2))
+    assert len({p["commit"] for p in key["pictures"]}) == 1, "renders from different commits"
+    json.dump(key, open(os.path.join(a.out, "KEY.json"), "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()

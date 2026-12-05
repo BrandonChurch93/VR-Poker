@@ -1,4 +1,4 @@
-"""Render Donnie's head on his body for the proof sheets. Cycles on the processor, one soft light, mid-grey ground.
+"""Render Donnie's head on his body for the proof sheets. Cycles on the processor, one soft light; behind him the sheets' light grey.
 
     .tools/blender/blender --background --python pipeline/heads/donnie/render_proofs.py -- \
         --head public/assets/men/donnie-head.film --out out/work/donnie_head/renders --views front,side
@@ -61,6 +61,9 @@ def main():
     for o in bpy.data.objects:
         if o.name.startswith("donnie_standin_head"):
             o.hide_render = True
+    if not SHOTS.get("bodyShown", True):                    # the head alone: the stand-in body is kept out of the picture
+        for o in bpy.data.objects:
+            o.hide_render = True
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=head_base + ".glb" if not head_base.endswith(".glb") else head_base)
     new = [o for o in bpy.data.objects if o not in before]
@@ -95,6 +98,20 @@ def main():
     g = SHOTS["backdropGrey"]
     bg.inputs["Color"].default_value = (g, g, g, 1)
     bg.inputs["Strength"].default_value = SHOTS["skyStrength"]
+    # what the lens sees behind him is the sheets' own light grey; the sky that lights him keeps its numbers
+    seen = SHOTS.get("groundSeenGrey")
+    if seen is not None:
+        nt = world.node_tree
+        out_n = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD")
+        bg2 = nt.nodes.new("ShaderNodeBackground")
+        bg2.inputs["Color"].default_value = (seen, seen, seen, 1)
+        bg2.inputs["Strength"].default_value = 1.0
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+        nt.links.new(bg.outputs["Background"], mix.inputs[1])
+        nt.links.new(bg2.outputs["Background"], mix.inputs[2])
+        nt.links.new(mix.outputs["Shader"], out_n.inputs["Surface"])
     # mid-grey ground
     bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
     ground = bpy.context.object
@@ -103,6 +120,8 @@ def main():
     gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.18, 0.18, 0.18, 1)
     gm.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.9
     ground.data.materials.append(gm)
+    if SHOTS.get("groundSeenGrey") is not None:
+        ground.visible_camera = False                      # it still bounces its light; the lens sees the light grey
 
     # the head's own frame: it looks down -Y of the mount (the file's +Z), its left is +X, up is +Z
     eye = M.translation.copy()
@@ -177,7 +196,7 @@ def main():
                    head=os.path.relpath(head_base, ROOT), body=SHOTS["body"], engine="CYCLES", samples=scn.cycles.samples, pxPerMm=px,
                    eyeRow=eye_row, midColumn=scn.render.resolution_x / 2.0 - v["centreMm"][0] * px, cameraM=dist, turnDeg=v["turnDeg"], shapes=mix, preset=v.get("preset"),
                    blender=bpy.app.version_string,
-                   light=dict(SHOTS["light"], kind="one soft round lamp", skyStrength=SHOTS["skyStrength"], backdropGrey=SHOTS["backdropGrey"]),
+                   light=dict(SHOTS["light"], kind="one soft round lamp", skyStrength=SHOTS["skyStrength"], backdropGrey=SHOTS["backdropGrey"], groundSeenGrey=SHOTS.get("groundSeenGrey"), bodyShown=SHOTS.get("bodyShown", True)),
                    addedAtRender="nothing: every material number and the normal maps are the file's own; only the colour of the points is wired to the base colour, as the page reads it")
         json.dump(rec, open(os.path.join(out, name + ".json"), "w"), indent=1)
         print("RENDERED", name, rec["commitLabel"])

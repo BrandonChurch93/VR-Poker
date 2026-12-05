@@ -1,5 +1,5 @@
 {
- "note": "The proof pictures: what is in them and how they are lit. Lengths in the names. frameMm is [width, height] of the picture at the eyes; centreMm [to the picture's right, up] is where the middle of the picture sits from the point between the eyes; turnDeg is where the camera stands, 0 in front of him, 90 at his left side. A view with `preset` takes its shapes from donnie.json presets; the eyeballs are turned by its eyeLook shares as the page turns them. The render adds nothing to the head that its file does not hold: no bump, no change of roughness. One lamp (`light`) and an even sky (`skyStrength`) light every view; the lamp turns with the camera (followsCamera 1) so each view is lit from the same side of the lens.",
+ "note": "The proof pictures: what is in them and how they are lit. Lengths in the names. frameMm is [width, height] of the picture at the eyes; centreMm [to the picture's right, up] is where the middle of the picture sits from the point between the eyes; turnDeg is where the camera stands, 0 in front of him, 90 at his left side. A view with `preset` takes its shapes from donnie.json presets; the eyeballs are turned by its eyeLook shares as the page turns them. The render adds nothing to the head that its file does not hold: no bump, no change of roughness. One lamp (`light`) and an even sky (`skyStrength`) light every view; the lamp turns with the camera (followsCamera 1) so each view is lit from the same side of the lens. What the lens sees behind him is `groundSeenGrey` (0.578 is the sheets' own ground, about 200 of 255 on screen); the sky that lights him is still `backdropGrey` times `skyStrength`. `bodyShown` false keeps the stand-in body out of the picture.",
  "body": "public/assets/men/donnie-body.film.glb",
  "samples": 72,
  "pxPerMm": 2.0,
@@ -7,6 +7,8 @@
  "lensMm": 85,
  "backdropGrey": 0.18,
  "skyStrength": 1.1,
+ "groundSeenGrey": 0.578,
+ "bodyShown": false,
  "light": {
   "sizeM": 3.6,
   "watts": 100,
