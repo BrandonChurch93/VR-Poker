@@ -1,0 +1,216 @@
+{
+ "piece": "F1.31",
+ "take": "F1.31.take1.remake",
+ "when": "Dec 5, 2026, 5:14:30 AM MT",
+ "model_sent": "eleven_v4",
+ "model_named": [
+  {
+   "where": "the service's history item of the call (Z80ioBeSDb6S1TbWxsrq, found by the request id)",
+   "model": "eleven_v4"
+  }
+ ],
+ "output_format": "pcm_48000",
+ "inputs": [
+  {
+   "text": "[giggles] Hehehehe!",
+   "voice_id": "WnFy9dfFzwMz87nythQR"
+  }
+ ],
+ "headers": {
+  "date": "Sat, 05 Dec 2026 12:14:27 GMT",
+  "request-id": "wTshV06CcVOqyaetD4DP",
+  "history-item-id": "Z80ioBeSDb6S1TbWxsrq",
+  "character-cost": "8",
+  "content-type": "application/json",
+  "content-length": "287794"
+ },
+ "history": {
+  "found": true,
+  "by": "the request id",
+  "history_item_id": "Z80ioBeSDb6S1TbWxsrq",
+  "request_id": "wTshV06CcVOqyaetD4DP",
+  "model_id": "eleven_v4",
+  "source": "TTS",
+  "charged": 8
+ },
+ "failedRows": [],
+ "joinRule": "M81",
+ "rest": {
+  "unit": "F1.31",
+  "how": "line",
+  "moment": null,
+  "ids": [
+   "F1.31"
+  ],
+  "keep": [
+   "F1.31"
+  ],
+  "mostPlayed": "F1.31",
+  "place": 0,
+  "planned": 9,
+  "charged": 8,
+  "chargedBy": "the API's character-cost header",
+  "accountBefore": 80600,
+  "accountAfter": 80600,
+  "drop": 0,
+  "shape": "raw 16-bit PCM at 48000 Hz, read as 1 channel: 2.240 s that way, and the timing data's last moment is at 2.080 s (as two channels it would be 1.120 s); channel ratio 1.00 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1), which by itself says: UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it); the channel count of a scene is told from its timing data, not from the ratio",
+  "modelLine": "sent as `model_id` `eleven_v4`; named `eleven_v4` by the service's history item of the call (Z80ioBeSDb6S1TbWxsrq, found by the request id) (MEASURED)",
+  "measured": "Dec 5, 2026, 5:14:37 AM MT",
+  "passed": true,
+  "keptCuts": [
+   "F1.31"
+  ],
+  "cutsNotKept": []
+ },
+ "answer": {
+  "alignment": {
+   "characters": [
+    "[",
+    "g",
+    "i",
+    "g",
+    "g",
+    "l",
+    "e",
+    "s",
+    "]",
+    " ",
+    "H",
+    "e",
+    "h",
+    "e",
+    "h",
+    "e",
+    "h",
+    "e",
+    "!"
+   ],
+   "character_start_times_seconds": [
+    0,
+    0.06,
+    0.08,
+    0.133,
+    0.187,
+    0.24,
+    0.293,
+    0.347,
+    0.4,
+    0.64,
+    1.04,
+    1.08,
+    1.12,
+    1.24,
+    1.36,
+    1.52,
+    1.68,
+    1.8,
+    1.92
+   ],
+   "character_end_times_seconds": [
+    0.06,
+    0.08,
+    0.133,
+    0.187,
+    0.24,
+    0.293,
+    0.347,
+    0.4,
+    0.64,
+    1.04,
+    1.08,
+    1.12,
+    1.24,
+    1.36,
+    1.52,
+    1.68,
+    1.8,
+    1.92,
+    2.08
+   ]
+  },
+  "normalized_alignment": {
+   "characters": [
+    "[",
+    "g",
+    "i",
+    "g",
+    "g",
+    "l",
+    "e",
+    "s",
+    "]",
+    " ",
+    "H",
+    "e",
+    "h",
+    "e",
+    "h",
+    "e",
+    "h",
+    "e",
+    "!"
+   ],
+   "character_start_times_seconds": [
+    0,
+    0.06,
+    0.08,
+    0.133,
+    0.187,
+    0.24,
+    0.293,
+    0.347,
+    0.4,
+    0.64,
+    1.04,
+    1.08,
+    1.12,
+    1.24,
+    1.36,
+    1.52,
+    1.68,
+    1.8,
+    1.92
+   ],
+   "character_end_times_seconds": [
+    0.06,
+    0.08,
+    0.133,
+    0.187,
+    0.24,
+    0.293,
+    0.347,
+    0.4,
+    0.64,
+    1.04,
+    1.08,
+    1.12,
+    1.24,
+    1.36,
+    1.52,
+    1.68,
+    1.8,
+    1.92,
+    2.08
+   ]
+  },
+  "voice_segments": [
+   {
+    "voice_id": "WnFy9dfFzwMz87nythQR",
+    "start_time_seconds": 0,
+    "end_time_seconds": 2.08,
+    "character_start_index": 0,
+    "character_end_index": 19,
+    "dialogue_input_index": 0
+   }
+  ]
+ },
+ "cutBy": "the sound, and the words heard (kit/addenda/009, section 3)",
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "model": "small.en",
+  "scene": "Hahahaha",
+  "faults": [],
+  "listenFirst": [],
+  "remakeOfALineAlone": []
+ }
+}
