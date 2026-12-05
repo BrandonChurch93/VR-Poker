@@ -1,0 +1,708 @@
+import * as THREE from "three";
+import { describe, expect, it, vi } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "../src/core/world";
+import { TABLE } from "../src/scenes/table/layout";
+import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
+import { buildShopScene as buildShopSceneAlone } from "../src/shop/draw3d";
+import { createShopEngine } from "../src/shop/engine";
+import type { HouseCardState } from "../src/shop/menu";
+import { buildShopPropMesh, disposeObject3D } from "../src/shop/props3d";
+import { buildLights, SEAT_NAMES } from "../src/world";
+import { BOUGHT } from "../src/scenes/table/kinds";
+import { drawnCountOf, modelNameOf, withTable } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
+// things on the menu the shop draws a model for each thing of every one (B421, point 3; it was eleven of them).
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
+const DRAWN_COUNT = drawnCountOf(SHOP_ITEMS.map((item) => ({ item: item.id })));
+
+/**
+ * The models of the catalog in the menu's order, for an audit of every one: for each of the eighteen items the
+ * models the scene draws for it, one for each thing of the order (two dice, three darts, one for every other).
+ * B421, point 3: before it the scene drew eleven of the eighteen and the other seven were built alone here;
+ * now all are the scene's, 21 models, and what was measured of an item is measured of all its models together.
+ * `loose` is kept for the callers and is empty.
+ */
+const modelsOfAll18 = (drawer: { activePropsGroup: THREE.Group }): { models: THREE.Object3D[][]; loose: THREE.Object3D[] } => {
+  expect(DRAWN_COUNT).toBe(21);
+  expect(drawer.activePropsGroup.children).toHaveLength(DRAWN_COUNT);
+  const models = SHOP_ITEMS.map((item) => {
+    const drawn = drawer.activePropsGroup.children.filter((c) => c.userData.item === item.id);
+    expect(drawn, `the scene's models of ${item.id}`).toHaveLength(BOUGHT[item.id].count);
+    for (const one of drawn) expect(one.name).toBe(modelNameOf(item.id));
+    return drawn;
+  });
+  return { models, loose: [] };
+};
+
+const LINEAR_DATA_MAP_SLOTS = [
+  "normalMap",
+  "roughnessMap",
+  "metalnessMap",
+  "aoMap",
+  "bumpMap",
+  "displacementMap",
+  "alphaMap",
+] as const;
+
+const makeMockCanvas = (width: number, height: number): HTMLCanvasElement => {
+  const ctx2d = {
+    fillStyle: "",
+    strokeStyle: "",
+    lineWidth: 1,
+    lineJoin: "round",
+    lineCap: "round",
+    font: "",
+    textAlign: "left",
+    textBaseline: "middle",
+    globalAlpha: 1,
+    save: vi.fn(),
+    restore: vi.fn(),
+    translate: vi.fn(),
+    rotate: vi.fn(),
+    beginPath: vi.fn(),
+    closePath: vi.fn(),
+    moveTo: vi.fn(),
+    lineTo: vi.fn(),
+    quadraticCurveTo: vi.fn(),
+    arc: vi.fn(),
+    ellipse: vi.fn(),
+    fill: vi.fn(),
+    stroke: vi.fn(),
+    fillRect: vi.fn(),
+    strokeRect: vi.fn(),
+    fillText: vi.fn(),
+    strokeText: vi.fn(),
+    measureText: vi.fn((text: string) => ({ width: text.length * 14 })),
+  };
+  return {
+    width,
+    height,
+    getContext: (kind: string) => (kind === "2d" ? ctx2d : null),
+  } as unknown as HTMLCanvasElement;
+};
+
+const withMockDocumentCanvas = <T>(fn: () => T): T => {
+  const origDocument = globalThis.document;
+  Object.defineProperty(globalThis, "document", {
+    configurable: true,
+    writable: true,
+    value: {
+      createElement: (tag: string) => (tag === "canvas" ? makeMockCanvas(256, 160) : null),
+    },
+  });
+  try {
+    return fn();
+  } finally {
+    if (origDocument === undefined) {
+      Reflect.deleteProperty(globalThis, "document");
+    } else {
+      Object.defineProperty(globalThis, "document", {
+        configurable: true,
+        writable: true,
+        value: origDocument,
+      });
+    }
+  }
+};
+
+const makeStage = (tier: Stage["tier"]): Stage => {
+  const scene = new THREE.Scene();
+  const root = new THREE.Group();
+  scene.add(root);
+  return {
+    scene,
+    root,
+    tier,
+    standIn: vi.fn(),
+  } as unknown as Stage;
+};
+
+const makeCtx = (): Ctx => ({ config }) as unknown as Ctx;
+
+const makeFrame = (tier: Stage["tier"]): FrameInfo => ({
+  tick: 0,
+  shutter: 0,
+  next: null,
+  frame: 0,
+  seed: config.seed,
+  tier,
+  diagnostic: "none",
+  captions: false,
+});
+
+const makeWorldWithAll18Bought = (opts?: { lampOff?: boolean; heldBy?: "left" | "right" | null }): World => {
+  const w = emptyWorld(config, config.seed, "capture", "hand.before-draw");
+  if (opts?.lampOff) {
+    w.room.lamp.on = false;
+    w.room.lamp.level = 0;
+  }
+  w.things.list.push({
+    id: "house_card.0",
+    kind: "house_card",
+    p: [0.055, TABLE.feltY, 0.29],
+    q: [0, 0, 0, 1],
+    v: [0, 0, 0],
+    w: [0, 0, 0],
+    asleep: true,
+    heldBy: opts?.heldBy ?? null,
+    where: opts?.heldBy ? "hand" : "table",
+    owner: "You",
+    data: {},
+  });
+  SHOP_ITEMS.forEach((item, idx) => {
+    w.shop.bought.push({ uid: `bought.${idx + 1}`, item: item.id, tick: 10 + idx });
+  });
+  return w;
+};
+
+interface GeometryBudget {
+  readonly meshCount: number;
+  readonly drawCalls: number;
+  readonly triangles: number;
+  readonly vertices: number;
+}
+
+const countMeshGeometry = (mesh: THREE.Mesh): { drawCalls: number; triangles: number; vertices: number } => {
+  const geo = mesh.geometry;
+  const pos = geo.attributes.position;
+  expect(pos, `${mesh.name || "mesh"} missing position attribute`).toBeDefined();
+  const vertices = pos.count;
+  const triangles = geo.index ? geo.index.count / 3 : vertices / 3;
+  const drawCalls = Array.isArray(mesh.material)
+    ? Math.max(1, geo.groups.length || mesh.material.length)
+    : 1;
+  expect(Number.isFinite(vertices) && Number.isInteger(vertices) && vertices > 0).toBe(true);
+  expect(Number.isFinite(triangles) && Number.isInteger(triangles) && triangles > 0).toBe(true);
+  expect(Number.isFinite(drawCalls) && Number.isInteger(drawCalls) && drawCalls >= 1).toBe(true);
+  return { drawCalls, triangles, vertices };
+};
+
+const measureObjectBudget = (obj: THREE.Object3D): GeometryBudget => {
+  let meshCount = 0;
+  let drawCalls = 0;
+  let triangles = 0;
+  let vertices = 0;
+  obj.traverse((child) => {
+    const mesh = child as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    meshCount += 1;
+    const stats = countMeshGeometry(mesh);
+    drawCalls += stats.drawCalls;
+    triangles += stats.triangles;
+    vertices += stats.vertices;
+  });
+  return { meshCount, drawCalls, triangles, vertices };
+};
+
+const assertPbrMaterialBounds = (mat: THREE.Material, label: string): void => {
+  expect(mat, `${label} must be MeshStandardMaterial`).toBeInstanceOf(THREE.MeshStandardMaterial);
+  const std = mat as THREE.MeshStandardMaterial;
+
+  // Finite roughness in [0.04, 1.0] (avoids GGX mirror singularity at 0)
+  expect(
+    Number.isFinite(std.roughness) && std.roughness >= 0.04 && std.roughness <= 1.0,
+    `${label} roughness=${std.roughness} out of [0.04, 1.0]`,
+  ).toBe(true);
+
+  // Finite metalness in [0, 1]
+  expect(
+    Number.isFinite(std.metalness) && std.metalness >= 0 && std.metalness <= 1,
+    `${label} metalness=${std.metalness} out of [0, 1]`,
+  ).toBe(true);
+
+  // Finite opacity in [0, 1] consistent with transparent flag
+  expect(
+    Number.isFinite(std.opacity) && std.opacity >= 0 && std.opacity <= 1,
+    `${label} opacity=${std.opacity} out of [0, 1]`,
+  ).toBe(true);
+  if (std.transparent) {
+    expect(std.opacity, `${label} transparent material must have opacity in (0, 1)`).toBeGreaterThan(0);
+    expect(std.opacity, `${label} transparent material must have opacity in (0, 1)`).toBeLessThan(1);
+  } else {
+    expect(std.opacity, `${label} opaque material must have opacity === 1`).toBe(1);
+  }
+
+  // Non-negative finite envMapIntensity
+  expect(
+    Number.isFinite(std.envMapIntensity) && std.envMapIntensity >= 0,
+    `${label} envMapIntensity=${std.envMapIntensity} must be finite >= 0`,
+  ).toBe(true);
+
+  // Finite base albedo color channels in [0, 1]
+  for (const [ch, val] of [
+    ["r", std.color.r],
+    ["g", std.color.g],
+    ["b", std.color.b],
+  ] as const) {
+    expect(
+      Number.isFinite(val) && val >= 0 && val <= 1,
+      `${label} color.${ch}=${val} out of [0, 1]`,
+    ).toBe(true);
+  }
+
+  // Must participate in ACES + G3 tone mapping
+  expect(std.toneMapped, `${label} must have toneMapped=true`).toBe(true);
+};
+
+const assertTextureColorSpaces = (mat: THREE.MeshStandardMaterial, label: string): void => {
+  // Albedo / canvas / label maps must use sRGB colorSpace
+  if (mat.map) {
+    expect(mat.map.colorSpace, `${label}.map must use SRGBColorSpace`).toBe(THREE.SRGBColorSpace);
+    expect(Number.isFinite(mat.map.anisotropy) && mat.map.anisotropy >= 1, `${label}.map anisotropy`).toBe(true);
+    expect(mat.map.generateMipmaps, `${label}.map generateMipmaps`).toBe(true);
+    expect(mat.map.flipY, `${label}.map flipY`).toBe(true);
+  }
+
+  // Linear data maps must use NoColorSpace whenever present
+  for (const slot of LINEAR_DATA_MAP_SLOTS) {
+    const tex = mat[slot];
+    if (tex) {
+      expect(tex.colorSpace, `${label}.${slot} linear data map must use NoColorSpace`).toBe(THREE.NoColorSpace);
+    }
+  }
+};
+
+const assertLampZeroEmissiveDiscipline = (mat: THREE.Material, label: string): void => {
+  expect(mat, `${label} must be MeshStandardMaterial (no unlit MeshBasicMaterial at ?lamp=0)`).toBeInstanceOf(
+    THREE.MeshStandardMaterial,
+  );
+  const std = mat as THREE.MeshStandardMaterial;
+  const zeroEmissive = std.emissive.getHex() === 0x000000 || std.emissiveIntensity === 0;
+  expect(
+    zeroEmissive,
+    `${label} has unintended emissive at ?lamp=0 (hex=0x${std.emissive.getHexString()}, intensity=${std.emissiveIntensity})`,
+  ).toBe(true);
+  expect(std.emissiveMap, `${label} must not carry an emissiveMap at ?lamp=0`).toBeNull();
+  expect(std.lightMap, `${label} must not carry a baked lightMap that stays lit at ?lamp=0`).toBeNull();
+  expect(std.toneMapped, `${label} must be toneMapped at ?lamp=0`).toBe(true);
+};
+
+describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissive discipline & film/rough budget audit", () => {
+  it("enforces strict PBR bounds (roughness [0.04, 1.0], metalness [0, 1], opacity [0, 1], finite envMapIntensity >= 0) across all 18 props and House Card in both film and rough tiers", () => {
+    const tiers: readonly Stage["tier"][] = ["film", "rough"];
+    const openGridState: HouseCardState = {
+      open: true,
+      pickedUpTonight: true,
+      category: "Buy it again",
+      view: "grid",
+      selectedItemId: null,
+    };
+
+    withMockDocumentCanvas(() => {
+      for (const tier of tiers) {
+        const stage = makeStage(tier);
+        const drawer = buildShopScene(stage, makeCtx(), {
+          createCanvas: (w, h) => makeMockCanvas(w, h),
+        });
+        const world = makeWorldWithAll18Bought();
+        drawer.draw(world, makeFrame(tier), openGridState, 200);
+
+        // Audit House Card (all 6 box faces)
+        const cardMats = Array.isArray(drawer.cardMesh.material)
+          ? drawer.cardMesh.material
+          : [drawer.cardMesh.material];
+        expect(cardMats).toHaveLength(6);
+        cardMats.forEach((m, idx) => {
+          assertPbrMaterialBounds(m, `${tier}:house_card:mat[${idx}]`);
+        });
+
+        // Audit all 18 bespoke props, every model the scene draws for each (B421, point 3)
+        const all18 = modelsOfAll18(drawer);
+        expect(all18.models).toHaveLength(18);
+        let auditedMaterials = cardMats.length;
+        for (const prop of all18.models.flat()) {
+          prop.traverse((child) => {
+            const mesh = child as THREE.Mesh;
+            if (!mesh.isMesh) return;
+            const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+            mats.forEach((m, mi) => {
+              assertPbrMaterialBounds(m, `${tier}:${prop.name}:mat[${mi}]`);
+              auditedMaterials += 1;
+            });
+          });
+        }
+        // 6 card face slots + >= 40 distinct prop mesh material slots across the 18 props
+        expect(auditedMaterials).toBeGreaterThanOrEqual(46);
+
+        for (const m of all18.loose) disposeObject3D(m);
+        drawer.dispose();
+      }
+    });
+  });
+
+  it("verifies SRGBColorSpace on all albedo/canvas/label textures and NoColorSpace on any linear data maps across film and rough tiers", () => {
+    const tiers: readonly Stage["tier"][] = ["film", "rough"];
+    const expectedTexturedProps = new Set<ShopItemId>([
+      "tonic",
+      "extinguisher",
+      "whiskey_bottle",
+      "beer",
+      "dice",
+    ]);
+
+    withMockDocumentCanvas(() => {
+      for (const tier of tiers) {
+        const stage = makeStage(tier);
+        const drawer = buildShopScene(stage, makeCtx(), {
+          createCanvas: (w, h) => makeMockCanvas(w, h),
+        });
+        const world = makeWorldWithAll18Bought();
+        const state: HouseCardState = {
+          open: true,
+          pickedUpTonight: true,
+          category: "Bad ideas",
+          view: "detail",
+          selectedItemId: "tonic",
+          detailFocus: "buy",
+        };
+        drawer.draw(world, makeFrame(tier), state, 200);
+
+        // House Card +Y face carries sRGB CanvasTexture; other 5 faces have no map
+        const cardMats = drawer.cardMesh.material as THREE.MeshStandardMaterial[];
+        cardMats.forEach((m, idx) => {
+          assertTextureColorSpaces(m, `${tier}:house_card:mat[${idx}]`);
+          if (idx === 2) {
+            expect(m.map).toBeInstanceOf(THREE.CanvasTexture);
+            expect(m.map!.colorSpace).toBe(THREE.SRGBColorSpace);
+          } else {
+            expect(m.map).toBeNull();
+          }
+          for (const slot of LINEAR_DATA_MAP_SLOTS) {
+            expect(m[slot], `${tier}:house_card:mat[${idx}].${slot}`).toBeNull();
+          }
+        });
+
+        // All 18 props: verify sRGB on every CanvasTexture label/atlas & NoColorSpace on any linear map
+        const foundTexturedProps = new Set<ShopItemId>();
+        const all18 = modelsOfAll18(drawer);
+        for (let i = 0; i < SHOP_ITEMS.length; i++) {
+          const itemId = SHOP_ITEMS[i].id;
+          for (const prop of all18.models[i]) prop.traverse((child) => {
+            const mesh = child as THREE.Mesh;
+            if (!mesh.isMesh) return;
+            const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+            mats.forEach((m, mi) => {
+              const std = m as THREE.MeshStandardMaterial;
+              assertTextureColorSpaces(std, `${tier}:${itemId}:mat[${mi}]`);
+              if (std.map) {
+                foundTexturedProps.add(itemId);
+              }
+            });
+          });
+        }
+        expect(foundTexturedProps).toEqual(expectedTexturedProps);
+
+        for (const m of all18.loose) disposeObject3D(m);
+        drawer.dispose();
+      }
+    });
+  });
+
+  it("enforces ?lamp=0 emissive discipline across all 18 props, all House Card poses, and active pyrotechnic/boombox shop states", () => {
+    const tiers: readonly Stage["tier"][] = ["film", "rough"];
+    const cardPoses: readonly {
+      label: string;
+      state: HouseCardState;
+      heldBy: "left" | "right" | null;
+    }[] = [
+      {
+        label: "closed-on-felt",
+        state: { open: false, pickedUpTonight: false, category: "Buy it again", view: "grid", selectedItemId: null },
+        heldBy: null,
+      },
+      {
+        label: "open-grid-on-felt",
+        state: { open: true, pickedUpTonight: true, category: "Fun and games", view: "grid", selectedItemId: null },
+        heldBy: null,
+      },
+      {
+        label: "open-detail-on-felt",
+        state: {
+          open: true,
+          pickedUpTonight: true,
+          category: "Bad ideas",
+          view: "detail",
+          selectedItemId: "flare",
+          detailFocus: "buy",
+        },
+        heldBy: null,
+      },
+      {
+        label: "held-left",
+        state: { open: true, pickedUpTonight: true, category: "Buy it again", view: "grid", selectedItemId: null },
+        heldBy: "left",
+      },
+      {
+        label: "held-right",
+        state: { open: true, pickedUpTonight: true, category: "Bad ideas", view: "grid", selectedItemId: null },
+        heldBy: "right",
+      },
+    ];
+
+    withMockDocumentCanvas(() => {
+      for (const tier of tiers) {
+        const stage = makeStage(tier);
+        const lights = buildLights(stage.root, [1.2, 2.0, -1.9]);
+        const frame = makeFrame(tier);
+
+        // Put the world into ?lamp=0 (lamp off)
+        lights.set({ lamp: 0, neon: 1, bulb: [0, 1.61, 0], pivot: [0, 2.4, 0] }, frame);
+        expect(lights.lamp.intensity).toBe(0);
+        expect(lights.lamp.castShadow).toBe(false);
+        expect(lights.wide.intensity).toBe(0);
+        for (const seat of SEAT_NAMES) {
+          expect(lights.men[seat].top.intensity).toBe(0);
+          expect(lights.men[seat].fill.intensity).toBe(0);
+        }
+        const bounce = lights.group.getObjectByName("world.light.lamp-bounce") as THREE.Light;
+        expect(bounce.intensity).toBe(0);
+
+        const drawer = buildShopScene(stage, makeCtx(), {
+          createCanvas: (w, h) => makeMockCanvas(w, h),
+        });
+
+        // Drive active shop effects (lighter, flare, firecrackers, bottle_rocket, boombox) via ShopEngine
+        const engine = createShopEngine({ config, startTick: 0 });
+        for (const id of ["lighter", "flare", "firecrackers", "bottle_rocket", "boombox"] as const) {
+          engine.buyDirect(id);
+          engine.step({ level1TalkActive: false, salDealing: false, nightOver: false });
+          engine.step({ level1TalkActive: false, salDealing: false, nightOver: false });
+        }
+
+        for (const pose of cardPoses) {
+          const world = makeWorldWithAll18Bought({ lampOff: true, heldBy: pose.heldBy });
+          engine.syncWorld(world, 0);
+          drawer.draw(world, frame, pose.state, 200);
+
+          // Zero rogue THREE.Light objects inside drawer.group
+          const rogueLights: string[] = [];
+          drawer.group.traverse((obj) => {
+            if ((obj as THREE.Light).isLight) rogueLights.push(obj.name || obj.type);
+          });
+          expect(rogueLights, `${tier}:${pose.label} rogue lights in shop scene`).toEqual([]);
+
+          // Every mesh material in drawer.group (House Card + all 18 props) has zero unintended emissive
+          drawer.group.traverse((obj) => {
+            const mesh = obj as THREE.Mesh;
+            if (!mesh.isMesh) return;
+            const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+            mats.forEach((m, mi) => {
+              assertLampZeroEmissiveDiscipline(m, `${tier}:${pose.label}:${mesh.name || mesh.parent?.name}:mat[${mi}]`);
+            });
+          });
+        }
+
+        // World lights remain untouched at lamp=0 after drawing shop
+        expect(lights.lamp.intensity).toBe(0);
+        expect(lights.lamp.castShadow).toBe(false);
+
+        drawer.dispose();
+      }
+    });
+  });
+
+  it("verifies film/rough tier budget (rough <= film for triangles, vertices, draw calls, canvas texels & anisotropy) and shadow/culling flags across all 18 props + House Card", () => {
+    const tiers: readonly Stage["tier"][] = ["film", "rough"];
+    const results = new Map<
+      Stage["tier"],
+      {
+        perProp: Map<ShopItemId, GeometryBudget>;
+        totalProps: GeometryBudget;
+        card: GeometryBudget;
+        cardCanvasPx: readonly [number, number];
+        cardAnisotropy: number;
+      }
+    >();
+
+    const openState: HouseCardState = {
+      open: true,
+      pickedUpTonight: true,
+      category: "Buy it again",
+      view: "grid",
+      selectedItemId: null,
+    };
+
+    withMockDocumentCanvas(() => {
+      for (const tier of tiers) {
+        const stage = makeStage(tier);
+        let canvasPx: [number, number] = [0, 0];
+        const drawer = buildShopScene(stage, makeCtx(), {
+          createCanvas: (w, h) => {
+            canvasPx = [w, h];
+            return makeMockCanvas(w, h);
+          },
+        });
+        const world = makeWorldWithAll18Bought();
+        drawer.draw(world, makeFrame(tier), openState, 200);
+
+        // House Card shadow, culling & geometry budget
+        expect(drawer.cardMesh.castShadow, `${tier}:house_card castShadow`).toBe(true);
+        expect(drawer.cardMesh.receiveShadow, `${tier}:house_card receiveShadow`).toBe(true);
+        expect(drawer.cardMesh.frustumCulled, `${tier}:house_card frustumCulled`).toBe(true);
+        const cardBudget = measureObjectBudget(drawer.cardMesh);
+        expect(cardBudget.meshCount).toBe(1);
+        expect(cardBudget.triangles).toBe(12);
+        expect(cardBudget.vertices).toBe(24);
+        expect(cardBudget.drawCalls).toBe(6);
+
+        const cardFaceMat = (drawer.cardMesh.material as THREE.MeshStandardMaterial[])[2];
+        const cardAnisotropy = cardFaceMat.map!.anisotropy;
+
+        // Per-prop shadow, culling & geometry budget across all 18 props
+        const perProp = new Map<ShopItemId, GeometryBudget>();
+        let totalMeshes = 0;
+        let totalDrawCalls = 0;
+        let totalTriangles = 0;
+        let totalVertices = 0;
+
+        const all18 = modelsOfAll18(drawer);
+        for (let i = 0; i < SHOP_ITEMS.length; i++) {
+          const itemId = SHOP_ITEMS[i].id;
+          // The models of the item together (B421, point 3: two dice, three darts): the same bounds an item had.
+          const props = all18.models[i];
+          for (const prop of props) {
+            expect(prop.name).toBe(modelNameOf(itemId));
+            prop.traverse((child) => {
+              const mesh = child as THREE.Mesh;
+              if (!mesh.isMesh) return;
+              expect(mesh.castShadow, `${tier}:${itemId} castShadow`).toBe(true);
+              expect(mesh.receiveShadow, `${tier}:${itemId} receiveShadow`).toBe(true);
+              expect(mesh.frustumCulled, `${tier}:${itemId} frustumCulled`).toBe(true);
+            });
+          }
+
+          const each = props.map((prop) => measureObjectBudget(prop));
+          const budget: GeometryBudget = {
+            meshCount: each.reduce((n, b) => n + b.meshCount, 0),
+            drawCalls: each.reduce((n, b) => n + b.drawCalls, 0),
+            triangles: each.reduce((n, b) => n + b.triangles, 0),
+            vertices: each.reduce((n, b) => n + b.vertices, 0),
+          };
+          expect(budget.meshCount, `${tier}:${itemId} meshCount`).toBeGreaterThanOrEqual(1);
+          expect(budget.meshCount, `${tier}:${itemId} meshCount`).toBeLessThanOrEqual(8);
+          expect(budget.drawCalls, `${tier}:${itemId} drawCalls`).toBeGreaterThanOrEqual(1);
+          expect(budget.drawCalls, `${tier}:${itemId} drawCalls`).toBeLessThanOrEqual(8);
+          expect(budget.triangles, `${tier}:${itemId} triangles`).toBeGreaterThanOrEqual(12);
+          expect(budget.triangles, `${tier}:${itemId} triangles`).toBeLessThanOrEqual(3500);
+          expect(budget.vertices, `${tier}:${itemId} vertices`).toBeGreaterThanOrEqual(8);
+
+          perProp.set(itemId, budget);
+          totalMeshes += budget.meshCount;
+          totalDrawCalls += budget.drawCalls;
+          totalTriangles += budget.triangles;
+          totalVertices += budget.vertices;
+        }
+
+        // Aggregate 18-prop budgets stay well within mobile/VR tabletop headroom
+        expect(totalDrawCalls, `${tier} total 18-prop drawCalls`).toBeLessThanOrEqual(90);
+        expect(totalTriangles, `${tier} total 18-prop triangles`).toBeLessThanOrEqual(25000);
+        expect(totalVertices, `${tier} total 18-prop vertices`).toBeLessThanOrEqual(25000);
+
+        results.set(tier, {
+          perProp,
+          totalProps: {
+            meshCount: totalMeshes,
+            drawCalls: totalDrawCalls,
+            triangles: totalTriangles,
+            vertices: totalVertices,
+          },
+          card: cardBudget,
+          cardCanvasPx: canvasPx,
+          cardAnisotropy,
+        });
+
+        for (const m of all18.loose) disposeObject3D(m);
+        drawer.dispose();
+      }
+    });
+
+    const film = results.get("film")!;
+    const rough = results.get("rough")!;
+
+    // Rough <= film across every single prop
+    for (const item of SHOP_ITEMS) {
+      const r = rough.perProp.get(item.id)!;
+      const f = film.perProp.get(item.id)!;
+      expect(r.meshCount, `${item.id} rough meshCount <= film`).toBeLessThanOrEqual(f.meshCount);
+      expect(r.drawCalls, `${item.id} rough drawCalls <= film`).toBeLessThanOrEqual(f.drawCalls);
+      expect(r.triangles, `${item.id} rough triangles <= film`).toBeLessThanOrEqual(f.triangles);
+      expect(r.vertices, `${item.id} rough vertices <= film`).toBeLessThanOrEqual(f.vertices);
+    }
+
+    // Aggregate 18-prop rough <= film
+    expect(rough.totalProps.meshCount).toBeLessThanOrEqual(film.totalProps.meshCount);
+    expect(rough.totalProps.drawCalls).toBeLessThanOrEqual(film.totalProps.drawCalls);
+    expect(rough.totalProps.triangles).toBeLessThanOrEqual(film.totalProps.triangles);
+    expect(rough.totalProps.vertices).toBeLessThanOrEqual(film.totalProps.vertices);
+
+    // House Card rough <= film (and strictly lower canvas texel count & anisotropy)
+    expect(rough.card.triangles).toBeLessThanOrEqual(film.card.triangles);
+    expect(rough.card.vertices).toBeLessThanOrEqual(film.card.vertices);
+    expect(rough.card.drawCalls).toBeLessThanOrEqual(film.card.drawCalls);
+    expect(rough.cardCanvasPx[0] * rough.cardCanvasPx[1]).toBeLessThan(film.cardCanvasPx[0] * film.cardCanvasPx[1]);
+    expect(rough.cardAnisotropy).toBeLessThanOrEqual(film.cardAnisotropy);
+  });
+
+  it("audits standalone buildShopPropMesh() outputs and ?shopbench=1 tray materials for PBR bounds, zero emissive, and shadow flags", () => {
+    withMockDocumentCanvas(() => {
+      // Standalone buildShopPropMesh for all 18 catalog items
+      for (const item of SHOP_ITEMS) {
+        const prop = buildShopPropMesh(item.id);
+        prop.traverse((child) => {
+          const mesh = child as THREE.Mesh;
+          if (!mesh.isMesh) return;
+          expect(mesh.castShadow, `standalone:${item.id} castShadow`).toBe(true);
+          expect(mesh.receiveShadow, `standalone:${item.id} receiveShadow`).toBe(true);
+          const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+          mats.forEach((m, mi) => {
+            assertPbrMaterialBounds(m, `standalone:${item.id}:mat[${mi}]`);
+            assertTextureColorSpaces(m as THREE.MeshStandardMaterial, `standalone:${item.id}:mat[${mi}]`);
+            assertLampZeroEmissiveDiscipline(m, `standalone:${item.id}:mat[${mi}]`);
+          });
+        });
+        disposeObject3D(prop);
+      }
+
+      // ?shopbench=1 tray & showcase groups
+      const origWindow = globalThis.window;
+      Object.defineProperty(globalThis, "window", {
+        configurable: true,
+        writable: true,
+        value: { location: { search: "?shopbench=1" } },
+      });
+      try {
+        const stage = makeStage("film");
+        const drawer = buildShopScene(stage, makeCtx(), {
+          createCanvas: (w, h) => makeMockCanvas(w, h),
+        });
+        const benchProps = drawer.group.getObjectByName("shop.bench.props");
+        expect(benchProps).toBeDefined();
+        benchProps!.traverse((child) => {
+          const mesh = child as THREE.Mesh;
+          if (!mesh.isMesh) return;
+          expect(mesh.receiveShadow, `bench:${mesh.name || mesh.parent?.name} receiveShadow`).toBe(true);
+          const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+          mats.forEach((m, mi) => {
+            assertPbrMaterialBounds(m, `bench:${mesh.name || mesh.parent?.name}:mat[${mi}]`);
+            assertTextureColorSpaces(m as THREE.MeshStandardMaterial, `bench:${mesh.name || mesh.parent?.name}:mat[${mi}]`);
+            assertLampZeroEmissiveDiscipline(m, `bench:${mesh.name || mesh.parent?.name}:mat[${mi}]`);
+          });
+        });
+        drawer.dispose();
+      } finally {
+        if (origWindow === undefined) {
+          Reflect.deleteProperty(globalThis, "window");
+        } else {
+          Object.defineProperty(globalThis, "window", {
+            configurable: true,
+            writable: true,
+            value: origWindow,
+          });
+        }
+      }
+    });
+  });
+});

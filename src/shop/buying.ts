@@ -1,0 +1,545 @@
+// Buying flow, roll-breaking/change, Sal serve queue, and maxLooseOfAKind tracking (kit/13-SHOP.md, section 4).
+import { config, type ShowcaseConfig } from "../core/config";
+import type { ShopSpend } from "../core/world";
+import { findShopItem, priceInStacks, secondsToTicks, type ShopItemId, type ShopSoundHook } from "./catalog";
+import { sanitizeNonNegFinite, sanitizeTick, sanitizeWalletCount } from "./memory";
+
+export interface PlayerWallet {
+  /** Loose stacks in front of the player (each worth game.stackValue, $10). */
+  looseStacks: number;
+  /** Bound rolls in front of the player (each worth game.rollValue, $50). */
+  rolls: number;
+  /** Money currently in the pot — NEVER spendable in the shop. */
+  potDollars: number;
+}
+
+export interface PaymentSuccess {
+  readonly ok: true;
+  readonly paidDollars: number;
+  readonly paidStacks: number;
+  readonly rollsBroken: number;
+  readonly changeStacks: number;
+  readonly remainingNonPotDollars: number;
+}
+
+export interface PaymentFailure {
+  readonly ok: false;
+  readonly reason: "insufficient_funds" | "invalid_amount";
+  readonly remainingNonPotDollars: number;
+}
+
+export type PaymentResult = PaymentSuccess | PaymentFailure;
+
+export type ServePhase = "queued" | "taking_payment" | "reaching_under" | "sliding" | "delivered";
+
+export interface PendingServe {
+  readonly orderId: string;
+  /** The name the order keeps from the Buy tap to the thing on the felt: world.shop.orders, .serve and .bought carry
+   *  it, and the table gives it to the thing it makes (the lead's ruling B357). `bought.<n>`, n from 1 tonight. */
+  readonly uid: string;
+  readonly itemId: ShopItemId;
+  readonly orderedAtTick: number;
+  readonly paidDollars: number;
+  readonly paidStacks: number;
+  /** False while queued; becomes true when Sal reaches for the money (kit/13-SHOP.md:37). */
+  paid: boolean;
+  phase: ServePhase;
+  phaseSinceTick: number;
+}
+
+export interface LooseShopItem {
+  readonly uid: string;
+  readonly itemId: ShopItemId;
+  readonly spawnedAtTick: number;
+  inView: boolean;
+  onTable: boolean;
+  confiscatedByVince: boolean;
+  broken: boolean;
+  /** Item-specific flags (e.g. fuseLit, pinPulled, switchedOn, capOpen, rollCracked). */
+  flags: Record<string, boolean | number>;
+}
+
+export interface BuyingState {
+  queue: PendingServe[];
+  looseItems: LooseShopItem[];
+  boughtThisNight: Set<ShopItemId>;
+  purchaseHistory: { itemId: ShopItemId; tick: number; priceDollars: number; uid: string }[];
+  nextOrderSeq: number;
+  nextItemSeq: number;
+}
+
+export interface ServeGate {
+  /** True while level-1 game talk is actively speaking. Sal waits for a gap. */
+  readonly level1TalkActive: boolean;
+  /** True while Sal is actively dealing cards. Sal never serves while dealing. */
+  readonly salDealing: boolean;
+  /** True when the night is over (`src/game/system.ts:119` skips spends). */
+  readonly nightOver?: boolean;
+  /**
+   * When true (live engine with GameSystem), Sal emits the `ShopSpend` to `game` and waits
+   * for `game`'s `money_spent` happening before reaching under (`kit/13-SHOP.md:37`).
+   */
+  readonly deferSpendToGame?: boolean;
+  /** `money_spent` events emitted by `game` on this tick. */
+  readonly gameMoneySpent?: readonly { readonly to: string; readonly stacks: number; readonly what: string }[];
+  /** True if `game` emitted `move_refused` with `tried === "spend"` on this tick. */
+  readonly gameSpendRefused?: boolean;
+}
+
+export interface ServeStepOutput {
+  readonly sounds: ShopSoundHook[];
+  readonly events: string[];
+  readonly spends: ShopSpend[];
+  readonly delivered: {
+    readonly orderId: string;
+    readonly itemId: ShopItemId;
+    readonly spawnedUids: string[];
+    readonly evictedUids: string[];
+  }[];
+  /** Any additional out-of-view items evicted on this tick after moving out of view past the cap. */
+  readonly evictedUids: string[];
+}
+
+export const REACH_UNDER_SECONDS = config.shop.reachUnderSeconds;
+export const SLIDE_ACROSS_SECONDS = config.shop.slideAcrossSeconds;
+
+export const createBuyingState = (): BuyingState => ({
+  queue: [],
+  looseItems: [],
+  boughtThisNight: new Set(),
+  purchaseHistory: [],
+  nextOrderSeq: 1,
+  nextItemSeq: 1,
+});
+
+export const rollStacksValue = (c: ShowcaseConfig = config): number =>
+  Math.max(1, Math.round(c.game.rollValue / c.game.stackValue));
+
+export const nonPotDollars = (wallet: Readonly<PlayerWallet>, c: ShowcaseConfig = config): number =>
+  sanitizeWalletCount(wallet.looseStacks) * c.game.stackValue +
+  sanitizeWalletCount(wallet.rolls) * c.game.rollValue;
+
+export const nonPotStacks = (wallet: Readonly<PlayerWallet>, c: ShowcaseConfig = config): number =>
+  sanitizeWalletCount(wallet.looseStacks) +
+  sanitizeWalletCount(wallet.rolls) * rollStacksValue(c);
+
+/**
+ * Net non-pot money available for the shop: off-pot wallet dollars minus any unpaid queued orders.
+ * Shared by both the Buy button display/tap check and `placePurchaseOrder` so the two never disagree.
+ */
+export const netAvailableDollars = (
+  buying: Readonly<BuyingState>,
+  wallet: Readonly<PlayerWallet>,
+  c: ShowcaseConfig = config,
+): number => {
+  const queuedUnpaidDollars = buying.queue
+    .filter((o) => !o.paid)
+    .reduce((sum, o) => sum + sanitizeNonNegFinite(o.paidDollars), 0);
+  return Math.max(0, nonPotDollars(wallet, c) - queuedUnpaidDollars);
+};
+
+/**
+ * Takes `priceDollars` from the player's non-pot money stacks, breaking rolls and returning
+ * change in loose stacks when needed. Never touches `wallet.potDollars`.
+ */
+export const takePayment = (
+  wallet: PlayerWallet,
+  priceDollars: number,
+  c: ShowcaseConfig = config,
+): PaymentResult => {
+  // Sanitize corrupt/negative/non-finite wallet counters in place so bankroll can never go negative or NaN.
+  wallet.looseStacks = sanitizeWalletCount(wallet.looseStacks, 0);
+  wallet.rolls = sanitizeWalletCount(wallet.rolls, 0);
+  wallet.potDollars = sanitizeNonNegFinite(wallet.potDollars, 0);
+
+  const available = nonPotDollars(wallet, c);
+  if (!Number.isFinite(priceDollars) || priceDollars <= 0) {
+    return { ok: false, reason: "invalid_amount", remainingNonPotDollars: available };
+  }
+  const stackVal = c.game.stackValue;
+  const stacksNeeded = Math.ceil(priceDollars / stackVal);
+  const actualDollars = stacksNeeded * stackVal;
+
+  if (!(available >= actualDollars)) {
+    return { ok: false, reason: "insufficient_funds", remainingNonPotDollars: available };
+  }
+
+  const perRoll = rollStacksValue(c);
+  const initialLoose = wallet.looseStacks;
+  let rollsBroken = 0;
+
+  while (wallet.looseStacks < stacksNeeded && wallet.rolls > 0) {
+    wallet.rolls -= 1;
+    wallet.looseStacks += perRoll;
+    rollsBroken += 1;
+  }
+
+  const shortfall = Math.max(0, stacksNeeded - initialLoose);
+  const changeStacks = rollsBroken > 0 ? Math.max(0, rollsBroken * perRoll - shortfall) : 0;
+
+  wallet.looseStacks -= stacksNeeded;
+  const remaining = nonPotDollars(wallet, c);
+
+  return {
+    ok: true,
+    paidDollars: actualDollars,
+    paidStacks: stacksNeeded,
+    rollsBroken,
+    changeStacks,
+    remainingNonPotDollars: remaining,
+  };
+};
+
+/**
+ * Enforces `shop.maxLooseOfAKind`: while more than `maxLoose` items of `itemId` are loose in the
+ * room, removes ONLY the oldest one that is out of view (`!inView`). Never evicts an item that is
+ * currently in view (kit/13-SHOP.md:41).
+ */
+export const enforceMaxLooseOfAKind = (
+  looseItems: LooseShopItem[],
+  itemId: ShopItemId,
+  maxLoose: number = config.shop.maxLooseOfAKind,
+): string[] => {
+  const evicted: string[] = [];
+  const cap = Math.max(1, maxLoose);
+  while (true) {
+    const ofKind = looseItems.filter((item) => item.itemId === itemId);
+    if (ofKind.length <= cap) break;
+    // Past the cap, only the oldest out-of-view item is gone (kit/13-SHOP.md:41).
+    const outOfView = ofKind.filter((item) => !item.inView);
+    if (outOfView.length === 0) break;
+    const victim = outOfView.reduce((oldest, cur) =>
+      cur.spawnedAtTick < oldest.spawnedAtTick ? cur : oldest,
+    );
+    const idx = looseItems.indexOf(victim);
+    if (idx >= 0) {
+      looseItems.splice(idx, 1);
+      evicted.push(victim.uid);
+    } else {
+      break;
+    }
+  }
+  return evicted;
+};
+
+/** `bought.<n>` for the n-th order of the night. */
+export const orderUid = (n: number): string => `bought.${Math.max(1, Math.floor(Number.isFinite(n) ? n : 1))}`;
+
+/** The name of the next order: the first `bought.<n>` no order that waits and no thing bought tonight has. */
+export const nextOrderUid = (buying: Readonly<BuyingState>): string => {
+  const taken = new Set<string>([...buying.queue.map((o) => o.uid), ...buying.purchaseHistory.map((h) => h.uid)]);
+  let n = buying.purchaseHistory.length + buying.queue.length + 1;
+  while (taken.has(orderUid(n))) n++;
+  return orderUid(n);
+};
+
+/** The ids of the things one order is served as: the order's own name, then `<uid>.2`, `<uid>.3` (three darts). */
+export const thingIdsOfOrder = (uid: string, count: number): string[] =>
+  Array.from({ length: Math.max(1, Math.floor(count)) }, (_, i) => (i === 0 ? uid : `${uid}.${i + 1}`));
+
+/** The order a thing was served for, by the thing's id; null when the id is no bought thing's. */
+export const orderUidOfThing = (thingId: string): string | null => {
+  const m = /^(bought\.\d+)(?:\.\d+)?$/.exec(typeof thingId === "string" ? thingId : "");
+  return m ? m[1] : null;
+};
+
+/**
+ * Enqueues a purchase order after checking that non-pot money covers this item plus any unpaid
+ * orders already queued. Does NOT take payment at the Buy tap — Sal takes the price when he reaches
+ * under his seat and reaches for the player's pile (kit/13-SHOP.md:37).
+ */
+export const placePurchaseOrder = (
+  buying: BuyingState,
+  wallet: PlayerWallet,
+  itemId: ShopItemId,
+  tick: number,
+  c: ShowcaseConfig = config,
+): { readonly payment: PaymentResult; readonly order: PendingServe | null } => {
+  const safeTick = sanitizeTick(tick, 0);
+  const available = netAvailableDollars(buying, wallet, c);
+  const item = findShopItem(itemId, c);
+  if (!item) {
+    return {
+      payment: { ok: false, reason: "invalid_amount", remainingNonPotDollars: available },
+      order: null,
+    };
+  }
+  const stackVal = c.game.stackValue;
+  const stacksNeeded = priceInStacks(item.id, c);
+  const actualDollars = stacksNeeded * stackVal;
+  if (!(available >= actualDollars)) {
+    return {
+      payment: { ok: false, reason: "insufficient_funds", remainingNonPotDollars: available },
+      order: null,
+    };
+  }
+  const order: PendingServe = {
+    orderId: `order_${buying.nextOrderSeq++}`,
+    uid: nextOrderUid(buying),
+    itemId: item.id,
+    orderedAtTick: safeTick,
+    paidDollars: actualDollars,
+    paidStacks: stacksNeeded,
+    paid: false,
+    phase: "queued",
+    phaseSinceTick: safeTick,
+  };
+  buying.queue.push(order);
+  return {
+    payment: {
+      ok: true,
+      paidDollars: actualDollars,
+      paidStacks: stacksNeeded,
+      rollsBroken: 0,
+      changeStacks: 0,
+      remainingNonPotDollars: available - actualDollars,
+    },
+    order,
+  };
+};
+
+export interface SettlePaymentOutput {
+  readonly sounds: ShopSoundHook[];
+  readonly events: string[];
+}
+
+/**
+ * Settles any `taking_payment` order against `game`'s happenings for this tick (`money_spent` /
+ * `move_refused` / `nightOver`). Safe to call before `handlePress` on the same tick so that
+ * `netAvailableDollars` never double-deducts an order that `game` just took money for, and
+ * idempotent if called again inside `stepServeQueue`.
+ */
+export const settleTakingPayment = (
+  buying: BuyingState,
+  tick: number,
+  gate: ServeGate,
+): SettlePaymentOutput => {
+  const safeTick = sanitizeTick(tick, 0);
+  const sounds: ShopSoundHook[] = [];
+  const events: string[] = [];
+
+  const takingIdx = buying.queue.findIndex((o) => o.phase === "taking_payment");
+  if (takingIdx >= 0) {
+    const taking = buying.queue[takingIdx];
+    const confirmed = (gate.gameMoneySpent ?? []).some(
+      (h) => h.to === "house" && h.what === taking.itemId && h.stacks === taking.paidStacks,
+    );
+    if (confirmed) {
+      // Game took the stacks (`kit/13-SHOP.md:37`): now Sal reaches under.
+      // Check confirmation before `gate.nightOver` so a spend confirmed on the
+      // exact tick the night ends is never forfeited after money was taken.
+      taking.paid = true;
+      taking.phase = "reaching_under";
+      taking.phaseSinceTick = safeTick;
+      sounds.push({ id: "shop.under", tick: safeTick, source: "Sal" });
+    } else if (gate.nightOver) {
+      // Night ended before `game` could take the stacks (`src/game/system.ts:119`):
+      // dropped below with all other unpaid orders without raising `buy.short`.
+    } else if (gate.gameSpendRefused) {
+      // Game refused the spend (`src/game/game.ts:1114`): drop order and answer with `buy.short` (`kit/13-SHOP.md:38`).
+      buying.queue.splice(takingIdx, 1);
+      events.push("buy.short");
+    } else if (safeTick > taking.phaseSinceTick) {
+      // Spend was neither confirmed nor explicitly refused on the tick `game` stepped: never serve unpaid.
+      buying.queue.splice(takingIdx, 1);
+      events.push("buy.short");
+    }
+  }
+
+  if (gate.nightOver) {
+    // Night ended before `game` could take the stacks (`src/game/system.ts:119`): drop all unpaid orders
+    // (`taking_payment` and `queued`) without serving or delivering anything for free.
+    buying.queue = buying.queue.filter((o) => o.paid);
+    return { sounds, events };
+  }
+
+  return { sounds, events };
+};
+
+/**
+ * Advances Sal's serve queue by one tick.
+ * - Never starts serving while level-1 talk is active or while Sal is dealing.
+ * - When Sal starts reaching (`queued -> reaching_under`), takes the price from the player's pile
+ *   and emits a `ShopSpend` for `game.ts:1112` (`kit/13-SHOP.md:37,39-40`).
+ * - Emits `shop.under` when Sal reaches under the table, and `shop.slide` when he slides it across.
+ * - On delivery, spawns loose item(s), enforces `shop.maxLooseOfAKind` (out-of-view only), and
+ *   raises `buy.<id>` (first time tonight) or `buy.again` (repeat purchase tonight).
+ */
+export const stepServeQueue = (
+  buying: BuyingState,
+  tick: number,
+  gate: ServeGate,
+  c: ShowcaseConfig = config,
+  wallet?: PlayerWallet,
+): ServeStepOutput => {
+  const safeTick = sanitizeTick(tick, 0);
+  if (wallet) {
+    wallet.looseStacks = sanitizeWalletCount(wallet.looseStacks, 0);
+    wallet.rolls = sanitizeWalletCount(wallet.rolls, 0);
+    wallet.potDollars = sanitizeNonNegFinite(wallet.potDollars, 0);
+  }
+  const settled = settleTakingPayment(buying, safeTick, gate);
+  const sounds: ShopSoundHook[] = [...settled.sounds];
+  const events: string[] = [...settled.events];
+  const spends: ShopSpend[] = [];
+  const delivered: ServeStepOutput["delivered"] = [];
+  const evictedUids: string[] = [];
+
+  const reachTicks = secondsToTicks(c.shop.reachUnderSeconds, c);
+  const slideTicks = secondsToTicks(c.shop.slideAcrossSeconds, c);
+
+  // Find active serve in progress, if any.
+  let active = buying.queue.find(
+    (o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding",
+  );
+
+  // Start the next queued serve only at a level-1 talk gap, never while dealing, and never after night over.
+  if (!active && !gate.level1TalkActive && !gate.salDealing && !gate.nightOver) {
+    while (true) {
+      const nextIdx = buying.queue.findIndex((o) => o.phase === "queued");
+      if (nextIdx < 0) break;
+      const next = buying.queue[nextIdx];
+      if (!next.paid) {
+        if (gate.deferSpendToGame) {
+          if (wallet && nonPotDollars(wallet, c) < next.paidDollars) {
+            // Too little non-pot money when Sal comes to serve: drop and answer with `buy.short` (`kit/13-SHOP.md:38`).
+            buying.queue.splice(nextIdx, 1);
+            events.push("buy.short");
+            continue;
+          }
+          spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
+          next.phase = "taking_payment";
+          next.phaseSinceTick = safeTick;
+          active = next;
+          break;
+        }
+        if (wallet) {
+          const paid = takePayment(wallet, next.paidDollars, c);
+          if (!paid.ok) {
+            // Too little non-pot money when Sal comes to serve: drop and answer with `buy.short` (`kit/13-SHOP.md:38`).
+            buying.queue.splice(nextIdx, 1);
+            events.push("buy.short");
+            continue;
+          }
+        }
+        next.paid = true;
+        spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
+      }
+      next.phase = "reaching_under";
+      next.phaseSinceTick = safeTick;
+      sounds.push({ id: "shop.under", tick: safeTick, source: "Sal" });
+      active = next;
+      break;
+    }
+  }
+
+  if (active) {
+    if (active.phase === "reaching_under" && safeTick - active.phaseSinceTick >= reachTicks) {
+      active.phase = "sliding";
+      active.phaseSinceTick = safeTick;
+      sounds.push({ id: "shop.slide", tick: safeTick, source: "Sal" });
+    } else if (active.phase === "sliding" && safeTick - active.phaseSinceTick >= slideTicks) {
+      active.phase = "delivered";
+      active.phaseSinceTick = safeTick;
+
+      const countToSpawn = active.itemId === "darts" ? c.shop.dartsPerBuy : 1;
+      const spawnedUids: string[] = [];
+      const ids = thingIdsOfOrder(active.uid, countToSpawn);
+      for (let i = 0; i < countToSpawn; i++) {
+        const uid = ids[i];
+        buying.nextItemSeq++;
+        buying.looseItems.push({
+          uid,
+          itemId: active.itemId,
+          spawnedAtTick: safeTick,
+          inView: true,
+          onTable: true,
+          confiscatedByVince: false,
+          broken: false,
+          flags: {},
+        });
+        spawnedUids.push(uid);
+      }
+
+      const deliveredEvicted = enforceMaxLooseOfAKind(
+        buying.looseItems,
+        active.itemId,
+        c.shop.maxLooseOfAKind,
+      );
+
+      const firstTime = !buying.boughtThisNight.has(active.itemId);
+      buying.boughtThisNight.add(active.itemId);
+      buying.purchaseHistory.push({
+        itemId: active.itemId,
+        tick: safeTick,
+        priceDollars: active.paidDollars,
+        uid: active.uid,
+      });
+
+      events.push(firstTime ? `buy.${active.itemId}` : "buy.again");
+      delivered.push({
+        orderId: active.orderId,
+        itemId: active.itemId,
+        spawnedUids,
+        evictedUids: deliveredEvicted,
+      });
+    }
+  }
+
+  // Also evict any out-of-view items whose kind is currently above shop.maxLooseOfAKind (kit/13-SHOP.md:41).
+  const seenKinds = new Set<ShopItemId>();
+  for (const item of buying.looseItems) seenKinds.add(item.itemId);
+  for (const kind of seenKinds) {
+    const more = enforceMaxLooseOfAKind(buying.looseItems, kind, c.shop.maxLooseOfAKind);
+    if (more.length > 0) evictedUids.push(...more);
+  }
+
+  // Prune delivered orders from the active queue.
+  buying.queue = buying.queue.filter((o) => o.phase !== "delivered");
+
+  return { sounds, events, spends, delivered, evictedUids };
+};
+
+/**
+ * How far from the middle of the head's view a bought thing still counts as in view, in degrees. The rule of
+ * kit/13-SHOP.md, section 4 sends away only a thing the player is not looking at, so the angle is wide: wider
+ * than half the headset's view across. A starting number.
+ */
+export const IN_VIEW_WITHIN_DEGREES = 62;
+
+/** True when a point of the room is inside the head's view (IN_VIEW_WITHIN_DEGREES of straight ahead). */
+export const headSees = (head: { p: readonly number[]; q: readonly number[] } | null | undefined, at: readonly number[]): boolean => {
+  if (!head || !Array.isArray(head.p) || !Array.isArray(head.q) || !Array.isArray(at)) return true;
+  const [x, y, z, w] = head.q as number[];
+  // Straight ahead is -z turned by the head's turn.
+  const f = [-(2 * (x * z + w * y)), -(2 * (y * z - w * x)), -(1 - 2 * (x * x + y * y))];
+  const d = [at[0] - head.p[0], at[1] - head.p[1], at[2] - head.p[2]];
+  const far = Math.hypot(d[0], d[1], d[2]);
+  const len = Math.hypot(f[0], f[1], f[2]);
+  if (!Number.isFinite(far) || !Number.isFinite(len) || far < 1e-6 || len < 1e-6) return true;
+  return (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]) / (far * len) >= Math.cos((IN_VIEW_WITHIN_DEGREES * Math.PI) / 180);
+};
+
+/**
+ * Reads where tonight's bought things are from the world (the lead's ruling B357: the things are the table's, in
+ * world.things, each under the id its order gave it; the head is world.hands.head). A thing the table has put
+ * `away` has left the room and is no longer counted. A bought thing that is not in world.things keeps what it had.
+ */
+export const readLooseFromWorld = (
+  buying: BuyingState,
+  things: readonly { id: string; p: readonly number[]; where: string }[] | null | undefined,
+  head: { p: readonly number[]; q: readonly number[] } | null | undefined,
+): void => {
+  if (!Array.isArray(things) || things.length === 0 || buying.looseItems.length === 0) return;
+  const byId = new Map<string, { id: string; p: readonly number[]; where: string }>();
+  for (const t of things) if (t && typeof t.id === "string" && orderUidOfThing(t.id) !== null) byId.set(t.id, t);
+  if (byId.size === 0) return;
+  buying.looseItems = buying.looseItems.filter((item) => {
+    const t = byId.get(item.uid);
+    if (!t) return true;
+    if (t.where === "away") return false;
+    item.inView = headSees(head, t.p);
+    item.onTable = t.where === "table";
+    return true;
+  });
+};

@@ -1,0 +1,57 @@
+{
+  "made": "Dec 4, 2026, 6:04 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "25ece6b6196600eaa4fdb6de693b41d04c7b08f7",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the same frame from the back of the room behind the seat, a wide lens",
+  "camera": {
+    "place": [
+      0.55,
+      1.55,
+      1.85
+    ],
+    "aim": [
+      0,
+      1.25,
+      -0.6
+    ],
+    "fov": 62
+  },
+  "preset": "gag.use.flare.strike",
+  "moment": "before",
+  "secondsFrom": {
+    "since": -1
+  },
+  "frame": 145,
+  "tickOfTheTake": 290,
+  "flareInTheWorld": null,
+  "flareAsDrawn": {
+    "light": 0,
+    "smoke": 0,
+    "puffs": 0,
+    "sparks": 0,
+    "tip": null
+  },
+  "roomLight": {
+    "theFlareLightsTheRoom": false,
+    "said": "The flare's red lights nothing in the room yet: no light is drawn for it. flareAsDrawn.light is the level published for the world's light, which does not read it yet. The red in this picture is a glare, a glow, sparks and tinted smoke that face the lens."
+  },
+  "drawSeconds": 1.91
+}

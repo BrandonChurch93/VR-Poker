@@ -1,0 +1,225 @@
+{
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 33,
+  "width": 1280,
+  "height": 720,
+  "tiers": {
+    "rough": {
+      "tier": "rough",
+      "samples": 1,
+      "loadSeconds": 4.31,
+      "shots": [
+        {
+          "name": "seat_front_grid",
+          "label": "Player Seat View — House Card on Table (Grid)",
+          "file": "raw/seat_front_grid_rough.png",
+          "drawSeconds": 2.58,
+          "stats": {
+            "calls": 241,
+            "triangles": 52166,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 102,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 239,
+              "triangles": 52162
+            }
+          }
+        },
+        {
+          "name": "card_front_grid",
+          "label": "House Card Front Grid (Buy it again — 6 Tiles)",
+          "file": "raw/card_front_grid_rough.png",
+          "drawSeconds": 0.39,
+          "stats": {
+            "calls": 174,
+            "triangles": 46756,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 102,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 172,
+              "triangles": 46752
+            }
+          }
+        },
+        {
+          "name": "card_detail_affordable",
+          "label": "Expanded Detail — Affordable BUY (Hair tonic, $30 <= $200)",
+          "file": "raw/card_detail_affordable_rough.png",
+          "drawSeconds": 0.53,
+          "stats": {
+            "calls": 174,
+            "triangles": 46756,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 102,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 172,
+              "triangles": 46752
+            }
+          }
+        },
+        {
+          "name": "card_detail_short",
+          "label": "Expanded Detail — Short-Funds Struck BUY (Boombox, $50 > $20)",
+          "file": "raw/card_detail_short_rough.png",
+          "drawSeconds": 0.45,
+          "stats": {
+            "calls": 174,
+            "triangles": 46756,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 102,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 172,
+              "triangles": 46752
+            }
+          }
+        },
+        {
+          "name": "props_closeup",
+          "label": "Close-Up — 3D Miniature Shop Props on Table Felt",
+          "file": "raw/props_closeup_rough.png",
+          "drawSeconds": 0.78,
+          "stats": {
+            "calls": 376,
+            "triangles": 56654,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 205,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 374,
+              "triangles": 56650
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    },
+    "film": {
+      "tier": "film",
+      "samples": 16,
+      "loadSeconds": 9.1,
+      "shots": [
+        {
+          "name": "seat_front_grid",
+          "label": "Player Seat View — House Card on Table (Grid)",
+          "file": "raw/seat_front_grid_film.png",
+          "drawSeconds": 13.66,
+          "stats": {
+            "calls": 3841,
+            "triangles": 6126882,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 102,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 239,
+              "triangles": 382928
+            }
+          }
+        },
+        {
+          "name": "card_front_grid",
+          "label": "House Card Front Grid (Buy it again — 6 Tiles)",
+          "file": "raw/card_front_grid_film.png",
+          "drawSeconds": 6.01,
+          "stats": {
+            "calls": 2773,
+            "triangles": 5950642,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 102,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 172.25,
+              "triangles": 371913
+            }
+          }
+        },
+        {
+          "name": "card_detail_affordable",
+          "label": "Expanded Detail — Affordable BUY (Hair tonic, $30 <= $200)",
+          "file": "raw/card_detail_affordable_film.png",
+          "drawSeconds": 5.99,
+          "stats": {
+            "calls": 2773,
+            "triangles": 5950642,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 102,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 172.25,
+              "triangles": 371913
+            }
+          }
+        },
+        {
+          "name": "card_detail_short",
+          "label": "Expanded Detail — Short-Funds Struck BUY (Boombox, $50 > $20)",
+          "file": "raw/card_detail_short_film.png",
+          "drawSeconds": 5.96,
+          "stats": {
+            "calls": 2773,
+            "triangles": 5950642,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 102,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 172.25,
+              "triangles": 371913
+            }
+          }
+        },
+        {
+          "name": "props_closeup",
+          "label": "Close-Up — 3D Miniature Shop Props on Table Felt",
+          "file": "raw/props_closeup_film.png",
+          "drawSeconds": 10.9,
+          "stats": {
+            "calls": 6001,
+            "triangles": 6108450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 205,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 374,
+              "triangles": 381776
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    }
+  }
+}

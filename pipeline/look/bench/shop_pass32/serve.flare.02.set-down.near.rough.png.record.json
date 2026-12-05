@@ -1,0 +1,106 @@
+{
+ "made": "Dec 4, 2026, 4:22 PM MT",
+ "agent": "shop_builder_thirtyone",
+ "commit": "5f6ebbd068b88adf2d9575371e352e2dc61322bb",
+ "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+ "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "changes": 0,
+ "tier": "rough",
+ "format": {
+  "width": 1280,
+  "height": 720
+ },
+ "seed": 1987,
+ "what": "the same frame from the place of the player's eyes through a narrower lens that stays on the felt between Sal and the thing's place",
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "aim": [
+   0.1323,
+   0.7512,
+   0.0075
+  ],
+  "fov": 42
+ },
+ "thing": "flare",
+ "preset": "shop.flare",
+ "moment": "set-down",
+ "frame": 92,
+ "tickOfTheTake": 184,
+ "serveInTheWorld": {
+  "item": "flare",
+  "phase": "slide",
+  "since": 181,
+  "slot": 0
+ },
+ "boughtInTheWorld": [],
+ "slidingAsDrawn": {
+  "item": "flare",
+  "p": [
+   0.08227030924531324,
+   0.74,
+   -0.3837937830475886
+  ],
+  "yaw": 0.5552956257010094
+ },
+ "landsAt": {
+  "slot": {
+   "x": 0.185,
+   "z": 0.215,
+   "yaw": 0
+  },
+  "centre": [
+   0.18899999879300594,
+   0.7511999997970997,
+   0.215
+  ],
+  "size": [
+   0.11600000038743019,
+   0.022059693539631553,
+   0.02239999920129776
+  ],
+  "radius": 0.060092408283335605
+ },
+ "phases": [
+  {
+   "phase": "pay",
+   "firstTick": 31,
+   "since": 31,
+   "slot": 0,
+   "item": "flare"
+  },
+  {
+   "phase": "under",
+   "firstTick": 32,
+   "since": 32,
+   "slot": 0,
+   "item": "flare"
+  },
+  {
+   "phase": "slide",
+   "firstTick": 181,
+   "since": 181,
+   "slot": 0,
+   "item": "flare"
+  }
+ ],
+ "boughtTick": 260,
+ "take": {
+  "ticks": 1140,
+  "sha256": "39258e0084bec0ebcfcdaedd462a4996fd8206ee912d3f2bbc73133f25950994"
+ },
+ "loadSeconds": 5.18,
+ "drawSeconds": 3.31
+}

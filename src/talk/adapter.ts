@@ -20,6 +20,10 @@ export interface NightTalkOptions {
   picks?: TalkPicks;
   /** Where a shipped sound sounds (the sound's `soundingSpanOf`): how long the siren sounds. See TalkOptions. */
   soundingSpan?: TalkOptions["soundingSpan"];
+  /** Talk condition `sal=bald` from the live ShopEngine (defaults to true when no shop is wired). */
+  salBald?: () => boolean;
+  /** Talk condition `donnie_mustache=whole` from the live ShopEngine (defaults to true when no shop is wired). */
+  donnieMustacheWhole?: () => boolean;
 }
 
 /** The hook a night takes, with the talk behind it for whoever wants more than the printed lines. */
@@ -159,15 +163,17 @@ export const toHappenings = (e: GameEvent, view: GameView | null, cfg: { stackVa
   }
 };
 
-/** The talk's read-only facts, read from the game's view of the table. */
-const factsFrom = (latest: () => GameView | null): TableView => ({
+/** The talk's read-only facts, read from the game's view of the table and live shop hair state. */
+const factsFrom = (
+  latest: () => GameView | null,
+  hair?: { salBald?: () => boolean; donnieMustacheWhole?: () => boolean },
+): TableView => ({
   strength: (seat) => latest()?.seats[seat]?.strength ?? null,
   bluffing: (seat) => latest()?.seats[seat]?.bluffing ?? false,
   handKind: (seat) => kindOf(latest()?.seats[seat]?.handKind) ?? null,
   stillIn: (seat) => latest()?.stillIn.includes(seat) ?? true,
-  // Hair that can be cut and grown is built in Phase 6. Until then both are true (addendum 001, section 3, item 5).
-  salBald: () => true,
-  donnieMustacheWhole: () => true,
+  salBald: () => (hair?.salBald ? hair.salBald() : true),
+  donnieMustacheWhole: () => (hair?.donnieMustacheWhole ? hair.donnieMustacheWhole() : true),
 });
 
 /**
@@ -176,7 +182,19 @@ const factsFrom = (latest: () => GameView | null): TableView => ({
  */
 export const talkForANight = (options: NightTalkOptions): NightTalk => {
   let view: GameView | null = null;
-  const talk = createTalk({ seed: options.seed, memory: options.memory, config: options.config, lineSeconds: options.lineSeconds, lineReady: options.lineReady, picks: options.picks, soundingSpan: options.soundingSpan, view: factsFrom(() => view) });
+  const talk = createTalk({
+    seed: options.seed,
+    memory: options.memory,
+    config: options.config,
+    lineSeconds: options.lineSeconds,
+    lineReady: options.lineReady,
+    picks: options.picks,
+    soundingSpan: options.soundingSpan,
+    view: factsFrom(() => view, {
+      salBald: options.salBald,
+      donnieMustacheWhole: options.donnieMustacheWhole,
+    }),
+  });
   const stackValue = (options.config?.game.stackValue ?? 0) || 10;
   let log: Said[] = [];
   let waiting: Said[] = [];

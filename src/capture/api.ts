@@ -57,6 +57,8 @@ export interface StageOptions {
   cards?: Card[] | null;
   /** A row of the script to say at the preset's start (the address's `line`). */
   line?: string | null;
+  /** A gag of the shop to play from the preset's start (the address's `gag`). */
+  gag?: string | null;
   /** Called after each frame drawn in live play, with the game's world (null on the Phase 0 test scene) and the frame's own time stamp. */
   onDrawn?: (world: World | null, stampMs: number) => void;
   /** Called when a headset session has ended, by the night's end, by the player leaving, or by the headset's own button. */
@@ -129,7 +131,7 @@ export const createStage = (o: StageOptions) => {
   const startGame = (name: string, useSeed: number | null) => {
     // In live play with no preset named, what is remembered comes from the browser's storage; never in capture.
     const memory = engineMode === "capture" || o.presetNamed ? undefined : loadMemory(engineMode, browserStore());
-    night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, captions, memory, byHands: liveByHands ? true : undefined });
+    night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, gag: o.gag ?? null, captions, memory, byHands: liveByHands ? true : undefined });
     for (const line of night.notes) console.warn(line);
     // The mouse hands see the picture the eyes' camera draws: the same angle, the same shape of frame.
     // Their eyes start on room.v1, the view straight ahead from the seat, so the seated picture at a desktop
@@ -677,7 +679,7 @@ export const createStage = (o: StageOptions) => {
       const asked = inputs?.preset ?? preset;
       if (isGamePreset(asked) || (!presets[asked] && night)) {
         const gameName = isGamePreset(asked) ? asked : preset;
-        const made = makeWorldTake({ ...inputs, preset: gameName, seed: inputs?.seed ?? (gameName === preset ? seed : null), cards: inputs?.cards ?? o.cards ?? null, line: inputs?.line ?? o.line ?? null, captions: inputs?.captions ?? captions });
+        const made = makeWorldTake({ ...inputs, preset: gameName, seed: inputs?.seed ?? (gameName === preset ? seed : null), cards: inputs?.cards ?? o.cards ?? null, line: inputs?.line ?? o.line ?? null, gag: inputs?.gag ?? o.gag ?? null, captions: inputs?.captions ?? captions });
         const text = worldTakeText(made);
         return { text, sha256: await sha256Hex(text), ticks: made.ticks, bytes: text.length };
       }

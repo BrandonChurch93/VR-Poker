@@ -1,0 +1,1302 @@
+{
+  "madeSeconds": 315.7,
+  "poserSource": "/src/hands/clay-pose.ts",
+  "fistCurls": [
+    0.6,
+    0.9,
+    0.9,
+    0.9,
+    0.9
+  ],
+  "poseOpenMmPerPx": 0.487989,
+  "pinchMmPerPx": 0.475635,
+  "pinchSkeleton": {
+    "thumbCurl": 0.48,
+    "indexCurl": 0.64,
+    "tipCenterGapMm": 19.191,
+    "twoTipRadiusMm": 19,
+    "clearanceMm": 0.191,
+    "openGapMm": 77.385,
+    "loopAreaYzMm2": 1259.3,
+    "loopAspect": 1
+  },
+  "heldGrips": {
+    "fan": {
+      "curl": [
+        0.46,
+        0.26,
+        0.22,
+        0.28,
+        0.9
+      ],
+      "thingInHand": {
+        "p": [
+          0.034,
+          -0.042,
+          -0.092
+        ],
+        "q": [
+          0,
+          0,
+          1,
+          6.123233995736766e-17
+        ]
+      },
+      "seatMmPerPx": 0.9375,
+      "closeMmPerPx": 0.3026,
+      "closeVsSeat": 3.1,
+      "contactMmPerPx": 0.1693,
+      "contactVsSeat": 5.54
+    },
+    "card": {
+      "curl": [
+        0.24,
+        0.64,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "thingInHand": {
+        "p": [
+          -0.036,
+          -0.0415,
+          -0.103
+        ],
+        "q": [
+          0,
+          0,
+          1,
+          6.123233995736766e-17
+        ]
+      },
+      "seatMmPerPx": 1.0837,
+      "closeMmPerPx": 0.1473,
+      "closeVsSeat": 7.36,
+      "palmMmPerPx": 0.1729,
+      "palmVsSeat": 6.27
+    },
+    "chip": {
+      "curl": [
+        0.46,
+        0.52,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "thingInHand": {
+        "p": [
+          -0.03421290222656143,
+          -0.048253248232803636,
+          -0.08168919488042635
+        ],
+        "q": [
+          -0.029276622130854545,
+          -0.39918299359625575,
+          0.9163149846849559,
+          -0.01275405276559894
+        ]
+      },
+      "seatMmPerPx": 1.0768,
+      "closeMmPerPx": 0.1386,
+      "closeVsSeat": 7.77,
+      "palmMmPerPx": 0.1383,
+      "palmVsSeat": 7.78
+    }
+  },
+  "film": {
+    "_loaded": {
+      "left": {
+        "meshes": [
+          "left_cuff_button",
+          "left_denim_cuff",
+          "left_hand_clay",
+          "left_hand_nails",
+          "left_watch_case",
+          "left_watch_dial",
+          "left_watch_strap"
+        ],
+        "triangles": 142684,
+        "boneCount": 25
+      },
+      "right": {
+        "meshes": [
+          "right_cuff_button",
+          "right_denim_cuff",
+          "right_hand_clay",
+          "right_hand_nails"
+        ],
+        "triangles": 141524,
+        "boneCount": 25
+      }
+    },
+    "_seatWithoutHands": {
+      "calls": 2113,
+      "triangles": 5992802,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 108,
+      "textures": 18,
+      "programs": 18,
+      "perSample": {
+        "calls": 131,
+        "triangles": 374548
+      }
+    },
+    "seat_rest": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/seat_rest_film.png",
+      "stats": {
+        "calls": 2465,
+        "triangles": 15087458,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 153,
+          "triangles": 942964
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        },
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_open": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_open_film.png",
+      "stats": {
+        "calls": 1553,
+        "triangles": 10384514,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 96,
+          "triangles": 649030
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.487989
+      }
+    },
+    "pose_back": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_back_film.png",
+      "stats": {
+        "calls": 1601,
+        "triangles": 10385730,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 99,
+          "triangles": 649106
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.487989
+      }
+    },
+    "pose_pinch_front": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_pinch_front_film.png",
+      "stats": {
+        "calls": 1601,
+        "triangles": 10385730,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 99,
+          "triangles": 649106
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.475635
+      }
+    },
+    "pose_pinch_side": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_pinch_side_film.png",
+      "stats": {
+        "calls": 1697,
+        "triangles": 10422850,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 105,
+          "triangles": 651426
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.475635
+      }
+    },
+    "pose_fist_front": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_fist_front_film.png",
+      "stats": {
+        "calls": 1569,
+        "triangles": 10385026,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 97,
+          "triangles": 649062
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_fist_seat": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_fist_seat_film.png",
+      "stats": {
+        "calls": 2465,
+        "triangles": 15087458,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 153,
+          "triangles": 942964
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        },
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_rest": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_rest_film.png",
+      "stats": {
+        "calls": 1425,
+        "triangles": 10375682,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 88,
+          "triangles": 648478
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "watch_face": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/watch_face_film.png",
+      "stats": {
+        "calls": 1585,
+        "triangles": 10416706,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 98,
+          "triangles": 651042
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "held_fan_seat": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_fan_seat_film.png",
+      "stats": {
+        "calls": 2927,
+        "triangles": 15089306,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 181.875,
+          "triangles": 943079.5
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        },
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.9375,
+        "vsSeatScale": 1
+      }
+    },
+    "held_fan_close": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_fan_close_film.png",
+      "stats": {
+        "calls": 2223,
+        "triangles": 10426938,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 137.875,
+          "triangles": 651681.5
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.3026,
+        "vsSeatScale": 3.1
+      }
+    },
+    "held_fan_contact": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_fan_contact_film.png",
+      "stats": {
+        "calls": 1967,
+        "triangles": 10395546,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 121.875,
+          "triangles": 649719.5
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.1693,
+        "vsSeatScale": 5.54
+      }
+    },
+    "held_card_seat": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_card_seat_film.png",
+      "stats": {
+        "calls": 2561,
+        "triangles": 15087842,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 159,
+          "triangles": 942988
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        },
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 1.0837,
+        "vsSeatScale": 1
+      }
+    },
+    "held_card_close": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_card_close_film.png",
+      "stats": {
+        "calls": 1473,
+        "triangles": 10362690,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 91,
+          "triangles": 647666
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.1473,
+        "vsSeatScale": 7.36
+      }
+    },
+    "held_card_palm": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_card_palm_film.png",
+      "stats": {
+        "calls": 1265,
+        "triangles": 10352258,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 78,
+          "triangles": 647014
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.1729,
+        "vsSeatScale": 6.27
+      }
+    },
+    "held_chip_seat": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_chip_seat_film.png",
+      "stats": {
+        "calls": 2497,
+        "triangles": 15090018,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 155,
+          "triangles": 943124
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        },
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 1.0768,
+        "vsSeatScale": 1
+      }
+    },
+    "held_chip_close": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_chip_close_film.png",
+      "stats": {
+        "calls": 1377,
+        "triangles": 10361666,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 85,
+          "triangles": 647602
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.1386,
+        "vsSeatScale": 7.77
+      }
+    },
+    "held_chip_palm": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_chip_palm_film.png",
+      "stats": {
+        "calls": 1185,
+        "triangles": 10353922,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 73,
+          "triangles": 647118
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.1383,
+        "vsSeatScale": 7.78
+      }
+    },
+    "_handsOwnDrawShare": {
+      "seatWithHandsCalls": 153,
+      "seatWithoutHandsCalls": 131,
+      "handsOwnCalls": 22,
+      "sharePct": 14.4
+    }
+  },
+  "rough": {
+    "_loaded": {
+      "left": {
+        "meshes": [
+          "left_cuff_button",
+          "left_denim_cuff",
+          "left_hand_clay",
+          "left_hand_nails",
+          "left_watch_case",
+          "left_watch_dial",
+          "left_watch_strap"
+        ],
+        "triangles": 48846,
+        "boneCount": 25
+      },
+      "right": {
+        "meshes": [
+          "right_cuff_button",
+          "right_denim_cuff",
+          "right_hand_clay",
+          "right_hand_nails"
+        ],
+        "triangles": 48378,
+        "boneCount": 25
+      }
+    },
+    "_seatWithoutHands": {
+      "calls": 133,
+      "triangles": 43786,
+      "points": 0,
+      "lines": 0,
+      "samples": 1,
+      "geometries": 108,
+      "textures": 18,
+      "programs": 18,
+      "perSample": {
+        "calls": 131,
+        "triangles": 43782
+      }
+    },
+    "seat_rest": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/seat_rest_rough.png",
+      "stats": {
+        "calls": 155,
+        "triangles": 238234,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 25,
+        "perSample": {
+          "calls": 153,
+          "triangles": 238230
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        },
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_open": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_open_rough.png",
+      "stats": {
+        "calls": 98,
+        "triangles": 137616,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 96,
+          "triangles": 137612
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.487989
+      }
+    },
+    "pose_back": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_back_rough.png",
+      "stats": {
+        "calls": 101,
+        "triangles": 137692,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 99,
+          "triangles": 137688
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.487989
+      }
+    },
+    "pose_pinch_front": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_pinch_front_rough.png",
+      "stats": {
+        "calls": 101,
+        "triangles": 137692,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 99,
+          "triangles": 137688
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.475635
+      }
+    },
+    "pose_pinch_side": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_pinch_side_rough.png",
+      "stats": {
+        "calls": 107,
+        "triangles": 138628,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 105,
+          "triangles": 138624
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.475635
+      }
+    },
+    "pose_fist_front": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_fist_front_rough.png",
+      "stats": {
+        "calls": 99,
+        "triangles": 137648,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 97,
+          "triangles": 137644
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_fist_seat": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_fist_seat_rough.png",
+      "stats": {
+        "calls": 155,
+        "triangles": 238234,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 153,
+          "triangles": 238230
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        },
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_rest": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/pose_rest_rough.png",
+      "stats": {
+        "calls": 90,
+        "triangles": 137064,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 88,
+          "triangles": 137060
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "watch_face": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/watch_face_rough.png",
+      "stats": {
+        "calls": 100,
+        "triangles": 138244,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 98,
+          "triangles": 138240
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "held_fan_seat": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_fan_seat_rough.png",
+      "stats": {
+        "calls": 185,
+        "triangles": 238354,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 183,
+          "triangles": 238350
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        },
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.9375,
+        "vsSeatScale": 1
+      }
+    },
+    "held_fan_close": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_fan_close_rough.png",
+      "stats": {
+        "calls": 141,
+        "triangles": 138888,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 139,
+          "triangles": 138884
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.3026,
+        "vsSeatScale": 3.1
+      }
+    },
+    "held_fan_contact": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_fan_contact_rough.png",
+      "stats": {
+        "calls": 125,
+        "triangles": 137388,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 123,
+          "triangles": 137384
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.1693,
+        "vsSeatScale": 5.54
+      }
+    },
+    "held_card_seat": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_card_seat_rough.png",
+      "stats": {
+        "calls": 161,
+        "triangles": 238258,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 159,
+          "triangles": 238254
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        },
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 1.0837,
+        "vsSeatScale": 1
+      }
+    },
+    "held_card_close": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_card_close_rough.png",
+      "stats": {
+        "calls": 93,
+        "triangles": 136532,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 91,
+          "triangles": 136528
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.1473,
+        "vsSeatScale": 7.36
+      }
+    },
+    "held_card_palm": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_card_palm_rough.png",
+      "stats": {
+        "calls": 80,
+        "triangles": 135880,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 78,
+          "triangles": 135876
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.1729,
+        "vsSeatScale": 6.27
+      }
+    },
+    "held_chip_seat": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_chip_seat_rough.png",
+      "stats": {
+        "calls": 157,
+        "triangles": 238394,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 155,
+          "triangles": 238390
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        },
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 1.0768,
+        "vsSeatScale": 1
+      }
+    },
+    "held_chip_close": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_chip_close_rough.png",
+      "stats": {
+        "calls": 87,
+        "triangles": 136468,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 85,
+          "triangles": 136464
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.1386,
+        "vsSeatScale": 7.77
+      }
+    },
+    "held_chip_palm": {
+      "file": "/home/user/workspace/vr-poker/pipeline/look/bench/hands_pass9/raw/held_chip_palm_rough.png",
+      "stats": {
+        "calls": 75,
+        "triangles": 135984,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 119,
+        "textures": 37,
+        "programs": 26,
+        "perSample": {
+          "calls": 73,
+          "triangles": 135980
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      },
+      "opticalMeta": {
+        "mmPerPx": 0.1383,
+        "vsSeatScale": 7.78
+      }
+    },
+    "_handsOwnDrawShare": {
+      "seatWithHandsCalls": 153,
+      "seatWithoutHandsCalls": 131,
+      "handsOwnCalls": 22,
+      "sharePct": 14.4
+    }
+  }
+}

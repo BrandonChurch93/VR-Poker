@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld, type Thing, type ThingsSlice } from "../src/core/world";
 import {
-  LINE, PLACES, REACH_LINE, SEATS, SEAT_NAMES, TABLE, cardsAt, edgeOf, insideReach, isPastTheLine, kindOf, lineFromPlayersEdgeM, potOf,
-  reachPastPlayersEdgeM, setPictureT, setTable, moneyOf, undersideOf, supportOf, type Flat, type Place,
+  LINE, PLACES, REACH_LINE, REST_CLEAR_M, SEATS, SEAT_NAMES, TABLE, cardsAt, edgeOf, footprintOf, gapBetween, insideReach, isPastTheLine, kindOf,
+  lineFromPlayersEdgeM, potOf, reachPastPlayersEdgeM, setPictureT, setTable, shapeAt, moneyOf, undersideOf, supportOf, type Flat, type Place,
 } from "../src/scenes/table";
 
 const seat = config.seat;
@@ -119,25 +119,73 @@ describe("picture T: the framing checks", () => {
       }
     }
   });
+  // A laid card against the table, seen from above, each thing as it lies and turned as it is turned: the
+  // outlines are the ones the serve's own search lays things by (landing.ts, footprintOf and gapBetween), and
+  // the gap asked for is the one number the search for the ranking card's place keeps (layout.ts, REST_CLEAR_M).
+  // What is wrong with an outline at a place, as words; nothing when it lies clear and whole on the felt.
+  type Outline = Flat[];
+  const wrongWith = (outline: Outline, things: ThingsSlice, self: Thing | null): string[] => {
+    const wrong: string[] = [];
+    if (outline.some((corner) => Math.hypot(corner[0], corner[1]) > TABLE.feltRadius)) wrong.push("a corner off the felt");
+    for (const other of things.list) {
+      if (other === self || other.where !== "table") continue;
+      const gap = gapBetween(outline, footprintOf(other));
+      if (gap < REST_CLEAR_M) wrong.push(`${gap === 0 ? "covers" : "too near"} ${other.id}`);
+    }
+    return wrong;
+  };
+  const leastGap = (outline: Outline, things: ThingsSlice, self: Thing | null): number =>
+    Math.min(...things.list.filter((o) => o !== self && o.where === "table").map((o) => gapBetween(outline, footprintOf(o))));
   it("gives the ranking card and the house card a spot on the player's side that covers nothing in T's key", () => {
+    // Changed Dec 4, 2026 (the lead's B476). Before, this read every card as unturned (its box's x side along
+    // the room's x whatever its yaw) and took the other thing's longer side on both axes: wrong about a turned
+    // card both ways (the cases below). Now each thing is measured as it lies, the gap is REST_CLEAR_M or more,
+    // and every corner is on the felt.
     const things = pictureT();
+    expect(REST_CLEAR_M).toBe(0.003);
     for (const id of ["ranking_card", "house_card"]) {
       const card = things.list.find((t) => t.id === id)!;
       expect(card, id).toBeDefined();
-      const size = kindOf(card.kind).size;
       expect(card.p[2], `${id} on the player's side`).toBeGreaterThan(LINE.radius);
       expect(insideReach(flat(card)), `${id} inside the reach`).toBe(true);
-      expect(Math.hypot(Math.abs(card.p[0]) + size[0] / 2, Math.abs(card.p[2]) + size[2] / 2), `${id} on the felt`).toBeLessThanOrEqual(TABLE.feltRadius);
-      for (const other of things.list) {
-        if (other === card || other.where !== "table") continue;
-        const o = kindOf(other.kind).size;
-        // Seen from above, as boxes: the two do not overlap.
-        const apartX = Math.abs(other.p[0] - card.p[0]) - (size[0] + Math.max(o[0], o[2])) / 2;
-        const apartZ = Math.abs(other.p[2] - card.p[2]) - (size[2] + Math.max(o[0], o[2])) / 2;
-        const roundApart = far(flat(other), flat(card)) - Math.hypot(size[0], size[2]) / 2 - Math.min(o[0], o[2]) / 2;
-        expect(apartX >= 0 || apartZ >= 0 || roundApart >= 0, `${id} covers ${other.id}`).toBe(true);
-      }
+      // Its outline is its box as it lies: four corners, the box's half diagonal from its middle.
+      const size = kindOf(card.kind).size;
+      const outline = footprintOf(card);
+      for (const corner of outline) expect(far(corner, flat(card)), `${id}'s outline`).toBeCloseTo(Math.hypot(size[0], size[2]) / 2, 9);
+      expect(wrongWith(outline, things, card), id).toEqual([]);
     }
+  });
+  it("measures a laid card as it lies: cases that must fail, and the one the old arithmetic passed wrongly", () => {
+    const things = pictureT();
+    const ranking = things.list.find((t) => t.id === "ranking_card")!;
+    // The ranking card's box of the lead's B464 (0.105 by 0.1454 m), laid by hand here so the cases stand
+    // whatever box and place the layout holds; the layout's own ranking card is left out of the table.
+    const box = { ...kindOf("ranking_card"), size: [0.105, 0.0008, 0.1454] as [number, number, number] };
+    const laid = (x: number, z: number, yawDeg: number): Outline => shapeAt(box, x, z, (yawDeg * Math.PI) / 180);
+    const turned = 90;
+    // At [0, 0.17], lying sideways: clear of everything, 5.0 mm from the house card.
+    expect(wrongWith(laid(0, 0.17, turned), things, ranking)).toEqual([]);
+    expect(leastGap(laid(0, 0.17, turned), things, ranking)).toBeCloseTo(0.005, 4);
+    // 1. The card 6 mm nearer the house card: it lies on it. Must fail.
+    expect(wrongWith(laid(0, 0.176, turned), things, ranking)).toEqual(["covers house_card"]);
+    // 2. The card at the same place, not turned: its long side runs into the house card. Must fail.
+    expect(wrongWith(laid(0, 0.17, 0), things, ranking)).toContain("covers house_card");
+    // The gap is REST_CLEAR_M, not "more than nothing": 2.5 mm from the house card fails, 3.5 mm passes.
+    expect(wrongWith(laid(0, 0.1725, turned), things, ranking)).toEqual(["too near house_card"]);
+    expect(wrongWith(laid(0, 0.1715, turned), things, ranking)).toEqual([]);
+    // A corner past the felt's edge fails.
+    expect(wrongWith(laid(0, TABLE.feltRadius - 0.04, turned), things, ranking)).toContain("a corner off the felt");
+    // 3. A card turned 90 degrees beside the ashtray. The old arithmetic, kept here to show what it got wrong,
+    // read the card's box unturned: by it the card and the ashtray are apart. As the card lies, it is on the ashtray.
+    const ashtray = things.list.find((t) => t.kind === "ashtray" && t.where === "table")!;
+    const at: Flat = [ashtray.p[0] + 0.125, ashtray.p[2]];
+    const o = kindOf("ashtray").size;
+    const unturnedApartX = Math.abs(ashtray.p[0] - at[0]) - (box.size[0] + Math.max(o[0], o[2])) / 2;
+    expect(unturnedApartX).toBeGreaterThanOrEqual(0);
+    expect(gapBetween(laid(at[0], at[1], turned), footprintOf(ashtray))).toBe(0);
+    expect(wrongWith(laid(at[0], at[1], turned), things, ranking)).toContain(`covers ${ashtray.id}`);
+    // And the same card there unturned is clear of the ashtray, as the old arithmetic said of it.
+    expect(gapBetween(laid(at[0], at[1], 0), footprintOf(ashtray))).toBeGreaterThan(0);
   });
   it("stands every thing on something at the start of a night: nothing in the air, nothing in the table", () => {
     const world = emptyWorld(config, config.seed);

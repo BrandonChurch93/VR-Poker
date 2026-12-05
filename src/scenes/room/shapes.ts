@@ -48,14 +48,12 @@ import {
   pullCordMaterial,
   radioMaterial,
   reshapeCratesGeometry,
-  reshapeDoorGeometry,
-  reshapeKegsGeometry,
-  reshapeRadioGeometry,
   reshapeShelfGeometry,
   shelfMaterial,
   wallsMaterial,
 } from "./surfaces";
 import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, showLights, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
+import { builtCigarTip } from "../sal/built";
 
 export type ShapeSet = "rough" | "film";
 /** The smaller set runs live and in tests; preview and film draw the film set (config.tiers). */
@@ -394,53 +392,21 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const parts = {} as Record<RoomPart, THREE.Group>;
   for (const part of new Set<RoomPart>([...Object.values(SHAPE_PARTS), "room.smoke-in-the-room", "room.light-bake"])) parts[part] = group(part);
 
-  const scaleDartboardGeometry = (src: THREE.BufferGeometry): THREE.BufferGeometry => {
-    const row = places.find((p) => p.id === "dartboard");
-    if (!row) return src;
-    const g = src.clone();
-    g.computeBoundingBox();
-    const bb = g.boundingBox;
-    if (!bb) return g;
-    const curW = bb.max.x - bb.min.x;
-    const targetW = row.size[0];
-    if (curW <= 0 || Math.abs(targetW - curW) < 1e-4) return g;
-    const s = targetW / curW;
-    const cx = row.at[0];
-    const cy = row.at[1];
-    const pos = g.getAttribute("position");
-    for (let i = 0; i < pos.count; i++) {
-      pos.setX(i, cx + (pos.getX(i) - cx) * s);
-      pos.setY(i, cy + (pos.getY(i) - cy) * s);
-    }
-    pos.needsUpdate = true;
-    g.computeBoundingBox();
-    g.computeBoundingSphere();
-    return g;
-  };
-
   /** A copy of one object of the file, where the file put it, in the plain material (or a glow). */
   const take = (name: string, material?: THREE.Material): THREE.Mesh => {
     const from = shapes.meshes.get(name) as THREE.Mesh;
     // What stands still wears the light map when there is one and the file gave the object the map's UVs.
     const mapped = baked && LIGHT_MAPPED.includes(name) && from.geometry.getAttribute("uv") !== undefined;
     const geom =
-      name === "room.dartboard"
-        ? scaleDartboardGeometry(from.geometry)
-        : name === "room.door"
-          ? reshapeDoorGeometry(from.geometry)
-          : name === "room.crates"
-            ? reshapeCratesGeometry(from.geometry)
-            : name === "room.kegs"
-              ? reshapeKegsGeometry(from.geometry)
-              : name === "room.radio"
-                ? reshapeRadioGeometry(from.geometry)
-                : name === "room.shelf"
-                  ? reshapeShelfGeometry(from.geometry)
-                  : name === "room.phone"
-                    ? buildPhoneGeometry(stage.tier, from.geometry)
-                    : name === "room.neon-sign.tube"
-                      ? buildNeonTubeGeometry(stage.tier)
-                      : from.geometry;
+      name === "room.crates"
+        ? reshapeCratesGeometry(from.geometry)
+        : name === "room.shelf"
+          ? reshapeShelfGeometry(from.geometry)
+          : name === "room.phone"
+            ? buildPhoneGeometry(stage.tier, from.geometry)
+            : name === "room.neon-sign.tube"
+              ? buildNeonTubeGeometry(stage.tier)
+              : from.geometry;
     const mesh = new THREE.Mesh(geom, material ?? (mapped ? bakedFor(name) : plain));
     // What stands still takes the shadow of what moves; its own shadows are in the bake.
     mesh.receiveShadow = mapped;
@@ -580,8 +546,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   hung.rotation.order = "XZY";
 
   // The smoke: the shared look's (src/world/smoke.ts), a function of the tick and the seed. Still flagged as a stand-in:
-  // nothing disturbs it yet and it does not thicken over the night.
-  const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]]);
+  // nothing disturbs it yet and it does not thicken over the night. Thread 0 starts at Sal's built cigar tip when built Sal is active.
+  const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]], builtCigarTip());
 
   // Every part is still a stand-in, and says so (the ids of parts/PARTS.json, written out).
   stage.standIn("room.walls", parts["room.walls"]);
@@ -729,7 +695,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.neon.tubeWhenOff, 1, neonLevel));
     tubeGlow.uniforms.uNeonLevel.value = neonLevel;
     tubeGlow.uniforms.uFlagged.value = flagged ? 1 : 0;
-    roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame, hz);
+    roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame, hz, builtCigarTip());
   };
 
   let disposed = false;

@@ -178,6 +178,14 @@ export interface Place {
 const deg = (d: number) => (d * Math.PI) / 180;
 const CARD_STEP = 0.074;
 
+/**
+ * The least gap, seen from above and each thing as it lies, between a card laid at rest on the player's side
+ * (the ranking card, the house card) and any other thing on the table. One number, read in two places: the
+ * search that finds the ranking card's box and rest place keeps it, and tests/table.layout.test.ts holds the
+ * laid cards to it, so the two cannot disagree (the lead's B457, 4, and B476, 2).
+ */
+export const REST_CLEAR_M = 0.003;
+
 export const PLACES: Place[] = [
   {
     key: 1, id: "cards.You", name: "Player's five cards, face down", colour: "amber", at: [0, 0.418], on: "felt", seat: "You", madeBy: "table", inT: true,
@@ -196,11 +204,11 @@ export const PLACES: Place[] = [
   },
   {
     key: 4, id: "money.You", name: "Player's money (banded stacks, one roll)", colour: "amber", at: [-0.29, 0.335], on: "felt", seat: "You", madeBy: "table", inT: true,
-    read: "two banded stacks, middles at pixels (608, 977.5) and (633, 1012.5), the second turned 15 degrees; one roll at pixel (675, 968); each stack 0.134 by 0.063 m as drawn",
+    read: "two banded stacks, middles at pixels (608, 977.5) and (633, 1012.5), the second turned 15 degrees; one roll at pixel (675, 968); each stack 0.134 by 0.063 m as drawn (Pass 10: nudged inward within layoutToleranceM so neither stack pile clips the padded leather rail and the roll stays clear of ashtray and stacks)",
     parts: [
-      { kind: "stack", at: [-0.325, 0.315], yaw: 0 },
-      { kind: "stack", at: [-0.28, 0.377], yaw: deg(15) },
-      { kind: "roll", at: [-0.206, 0.298], yaw: 0 },
+      { kind: "stack", at: [-0.32, 0.298], yaw: 0 },
+      { kind: "stack", at: [-0.27, 0.344], yaw: deg(15) },
+      { kind: "roll", at: [-0.172, 0.292], yaw: 0 },
     ],
   },
   {
@@ -215,8 +223,8 @@ export const PLACES: Place[] = [
   },
   {
     key: 7, id: "lighter", name: "Lighter, open", colour: "amber", at: [0.428, 0.277], on: "felt", seat: "You", madeBy: "table", inT: true,
-    read: "yellow shape at the felt's edge, middle at pixel (1031, 956), turned 17 degrees",
-    parts: [{ kind: "lighter", at: [0.428, 0.277], yaw: deg(17) }],
+    read: "yellow shape at the felt's edge, middle at pixel (1031, 956), turned 17 degrees (Pass 10: nudged 24mm inward within layoutToleranceM so the open Zippo lid clears the padded leather rail)",
+    parts: [{ kind: "lighter", at: [0.408, 0.264], yaw: deg(17) }],
   },
   {
     key: 8, id: "dice", name: "Dice (two)", colour: "amber", at: [0.11, 0.152], on: "felt", seat: "You", madeBy: "table", inT: true,
@@ -342,9 +350,9 @@ export const PLACES: Place[] = [
     parts: [{ kind: "house_card", at: [0.055, 0.29], yaw: 0 }],
   },
   {
-    key: null, id: "ranking_card", name: "The ranking card", colour: null, at: [0.21, 0.19], on: "felt", seat: "You", madeBy: "table", inT: false,
-    read: "not in T. Placed on the player's side clear of glasses, house card, and every item in T's key, inside reach and feltRadius: 0.12 by 0.1127 m",
-    parts: [{ kind: "ranking_card", at: [0.21, 0.19], yaw: 0 }],
+    key: null, id: "ranking_card", name: "The ranking card", colour: null, at: [0, 0.17], on: "felt", seat: "You", madeBy: "table", inT: false,
+    read: "not in T. Box and place found by search (the lead's B457, Dec 4, 2026): the largest box of the two shapes tried (0.12 by 0.1259 m and 0.065 by 0.09 m, each in steps of 5 mm of width down to 0.065 m) that has a place on the player's side 3 mm clear of every thing of T, off the pot's disc, with none of it hidden by the rail from the seat, and with every serve's landing as it was. 0.105 by 0.1454 m, turned a quarter so its long side lies across him: between the pot's disc and the house card, right of the ashtray, left of the dice. One size at rest and in the hand",
+    parts: [{ kind: "ranking_card", at: [0, 0.17], yaw: deg(90) }],
   },
 ];
 

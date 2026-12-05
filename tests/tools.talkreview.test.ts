@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run, AGAIN, againFault, followsOf, givenGainOf, noSentenceFault, LAUGH, LAUGH_SAYS, LAUGH_TITLE, laughSwapOf, withLaughOf, laughLines, laughWords, withLaughCard } from "../tools/talkreview.mjs";
+import { numbersWritten, numberFault, laughGivenOf, OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run, AGAIN, againFault, followsOf, givenGainOf, noSentenceFault, LAUGH, LAUGH_SAYS, LAUGH_TITLE, laughSwapOf, withLaughOf, laughLines, laughWords, withLaughCard } from "../tools/talkreview.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { exportName } from "../tools/keep.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -567,5 +567,74 @@ describe("the laugh's two cuts for Brandon's ear (M75): Test Talk 11 and Test Ta
     await expect(run(["--take", take, "--piece", "peanut", "--laugh", "short"])).rejects.toThrow(/--laugh goes with --again --piece peanut only/);
     await expect(run(["--again", "--one-gain", "-1.78", "--take", take, "--piece", "peanut", "--laugh", "long"])).rejects.toThrow(/--laugh is one of short, whole, not long/);
     await expect(run(["--again", "--one-gain", "-1.78", "--take", take, "--piece", "peanut"])).rejects.toThrow(/Test Talk 11: NOT MADE.*M75.*--laugh short \(Test Talk 11\) or --laugh whole \(Test Talk 12\)/);
+  });
+});
+
+describe("a dry piece made again under a number given on the command line (--number, the lead's mail of Dec 5, 2026)", () => {
+  const pieces = piecesOf(reviewSet, lines, manifest, momentOf);
+  const sha = (c: string) => c.repeat(64);
+  const rec = (over: any = {}) => ({
+    row: "C6.21", says: "call 3's take whole", take: "audio/voice/source/x.wav", takeSha256: sha("a"), start: 4.54, end: 8.67, seconds: 4.13,
+    marks: [
+      { name: "laugh: one unbroken run", pass: true, value: 1.93, detail: "the longest unbroken run is 1.93 s (at least 0.8 s asked); 3 runs" },
+      { name: "laugh: length", pass: false, value: 4.13, detail: "the cut is 4.130 s long (at least 1.2 s and no longer than 4 s asked)" },
+    ],
+    marksPass: false,
+    files: { opus: { file: "audio/trials/laugh9/b-take3-whole/opus/voice/C6.21.ogg", seconds: 4.13, lufs: -17.4, peakDb: -1.1, sha256Whole: sha("c") } },
+    ...over,
+  });
+
+  it("the numbers written in the tool are 1 to 12 today, and a number given is a whole number above them", () => {
+    expect([...new Set<number>(numbersWritten(pieces))].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    expect(numberFault("13", pieces)).toBe("");
+    expect(numberFault("14", pieces)).toBe("");
+    for (const bad of ["12", "11", "7", "0", "-13", "13.5", "thirteen", "", "100"]) expect(numberFault(bad, pieces), bad).toMatch(/--number is a whole number from 13 to 99, not .*no name is used twice/s);
+    // A number written later moves the floor with it.
+    expect(numberFault("13", pieces, { ...AGAIN, dry: { peanut: 11, mustache: 13 } })).toMatch(/from 14 to 99/);
+  });
+
+  it("with the number alone the piece keeps the rows that ship, and its name carries the number", () => {
+    const peanut = pieces.find((p: any) => p.key === "peanut");
+    const made = { ...peanut, nn: 13 };
+    expect(nameOf(cfg, made)).toBe("VR Poker - Test Talk 13 - The Peanut In Sal's Glass - 1280x720");
+    expect(made.rows).toEqual(peanut.rows);
+    expect(made.rows.find((r: any) => r.id === "C6.21").file).toBe(shippedPath(manifest, manifest.items["C6.21"].pieces[0]));
+  });
+
+  it("a cut's record given by its path: under audio/trials/ only, with a few words on what the cut is", () => {
+    const file = "audio/trials/laugh9/b-take3-whole/record.json";
+    const laugh = laughGivenOf(file, 14, rec());
+    expect(laugh.cuts).toEqual({ given: { nn: 14, dir: "audio/trials/laugh9/b-take3-whole", says: "call 3's take whole" } });
+    expect(laugh.id).toBe("C6.21");
+    const swap = laughSwapOf("given", rec(), laugh);
+    expect(swap).toMatchObject({ key: "given", nn: 14, says: "call 3's take whole", id: "C6.21", record: file, file: "audio/trials/laugh9/b-take3-whole/opus/voice/C6.21.ogg", sha256: sha("c"), seconds: 4.13, cutSeconds: 4.13, marksPass: false });
+    expect(laughLines(swap)).toEqual([
+      "Row C6.21: call 3's take whole, 4.130 s.",
+      "It misses one of the manager's two marks: the cut is 4.130 s long (at least 1.2 s and no longer than 4 s asked).",
+      "Not in the game: here for Brandon's ear.",
+      "How it sounds is UNKNOWN until he has heard it.",
+    ]);
+    const made = withLaughOf(pieces.find((p: any) => p.key === "peanut"), swap);
+    expect(nameOf(cfg, made)).toBe("VR Poker - Test Talk 14 - The Peanut In Sal's Glass - 1280x720");
+    for (const bad of ["public/audio/opus/voice/record.json", "audio/voice/cuts/record.json", "audio/trials/../voice/record.json", "audio/trials/laugh9/b-take3-whole/C6.21.json", "/tmp/x/record.json"]) expect(() => laughGivenOf(bad, 14, rec()), bad).toThrow(/--laugh-record is a record.json under audio\/trials\//);
+    expect(() => laughGivenOf(file, 14, rec({ says: undefined }))).toThrow(/`says` is not a few words/);
+    expect(() => laughGivenOf(file, 14, rec({ says: "  " }))).toThrow(/`says` is not a few words/);
+    // The file the record names must lie in the record's own folder, and never under public/audio.
+    expect(() => laughSwapOf("given", rec({ files: { opus: { ...rec().files.opus, file: "audio/trials/laugh/whole/opus/voice/C6.21.ogg" } } }), laugh)).toThrow(/is not a file of audio\/trials\/laugh9\/b-take3-whole\//);
+    // The two cuts of M75 keep their words: a swap with no `says` reads LAUGH_SAYS as before.
+    expect(laughSwapOf("short", { ...rec(), files: { opus: { ...rec().files.opus, file: "audio/trials/laugh/short/opus/voice/C6.21.ogg" } } }).says).toBeUndefined();
+  });
+
+  it("the command: --number goes with --again --piece only, never with --laugh short or whole, and --laugh-record needs it", async () => {
+    const take = join(repo, "package.json"); // any file on disk: these stops come before the take is read
+    const again = ["--again", "--one-gain", "-1.78", "--take", take];
+    await expect(run(["--take", take, "--piece", "peanut", "--number", "13"])).rejects.toThrow(/--number goes with --again --piece KEY only/);
+    await expect(run([...again, "--number", "13"])).rejects.toThrow(/--number goes with --again --piece KEY only/);
+    await expect(run([...again, "--piece", "peanut", "--number", "13", "--laugh", "short"])).rejects.toThrow(/Give one of the two/);
+    await expect(run([...again, "--piece", "peanut", "--laugh-record", "audio/trials/laugh9/b-take3-whole/record.json"])).rejects.toThrow(/--laugh-record goes with --again --piece peanut --number NN only/);
+    await expect(run([...again, "--piece", "peanut", "--number", "12"])).rejects.toThrow(/--number is a whole number from 13 to 99, not 12/);
+    await expect(run([...again, "--piece", "peanut", "--number", "13", "--laugh-record", "public/audio/record.json"])).rejects.toThrow(/There is no public\/audio\/record.json|--laugh-record is a record.json under audio\/trials\//);
+    // Without a number the peanut is still not made again without --laugh (M75): Test Talk 11 is not used twice.
+    await expect(run([...again, "--piece", "peanut"])).rejects.toThrow(/Test Talk 11: NOT MADE/);
   });
 });

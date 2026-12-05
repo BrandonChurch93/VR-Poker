@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- In-scene proof bench for Donnie (src/scenes/donnie/built): mounts the real poker room + table at film/rough tier
+     and seats Donnie's built body GLB with his card fan and whiskey glass props. Not part of the shipping game. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <title>Donnie, seated in room: bench</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #141210; overflow: hidden; }
+      #bench { position: fixed; inset: 0; }
+      #bench canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="bench"></div>
+    <script type="module" src="./bench.page.ts"></script>
+  </body>
+</html>

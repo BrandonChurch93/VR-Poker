@@ -470,6 +470,30 @@ The guard counts its own work (M37): `player.stats()` gives `guardHolds`, `guard
 `guardDeepestDb`, `guardUnseenSeconds` and `guardWatched`. The count is read off the graph before the
 guard, in every tick. A test holds it equal to a count made by hand on the samples.
 
+WHAT "NOT SEEN" COVERS (`guardUnseenSeconds`; written Dec 5, 2026). The frames between two readings
+that neither reached: more than `TUNING.guardWatchFrames` (4096 frames, 85 ms) came between them. A
+reading is taken at every drawn frame while the player runs and, since Dec 5, once more when
+`player.stats()` is asked, so the stats speak for every frame up to the moment they are asked for.
+While the player does not run (before "Sit down", after `standUp()`) nothing is read and nothing is
+added. Before Dec 5 the stats took no reading of their own: sound after the last drawn frame was in
+neither number.
+
+THE LAST SECOND OF A RENDER OF THE TOOLS (found and mended Dec 5, 2026, MEASURED). `renderTake` of
+`testing/offline.ts` renders `tailSeconds` (1 s) on after the take's last tick, and no tick comes
+there. The count read no frame of that second and said "0.000 s not seen". The case that showed it:
+the held line D1.r01 (1.26 s, a take of 136 ticks = 108,800 frames, a render of 156,800), `glass.tip`,
+`ball.wall` and `beer.crate` piece 1 started in tick 20: three frames over `mix.truePeakMaxDb` at
+frames 153,710 to 153,712 (the highest sample -0.7295 dB), in that second. The player's count: 1
+hold, 0.02 ms, deepest -0.006 dB. By hand over the whole render: 2 holds, 0.08 ms, deepest -0.122 dB.
+The samples before the guard were the same in the two renders to one step of a 32-bit float
+(5.96e-8 at the most), with the same four frames over the line in both. With the stats' own reading
+alone the player said 2 holds and 0.915 s not seen. Now `renderTake` asks for the stats at every
+tick's time of the tail and once when the render is whole: 2 holds, 0.08 ms, -0.122 dB, 0 s not
+seen, the hand's numbers. Nothing that sounds is changed by it. NOT RUN AGAIN: `nightguard.mjs`,
+`takepeak.mjs` and `peakplaces.mjs` print this count; every count of theirs in this file and in
+HAND-OVER.md was made before, without the take's last second. Whether a number of theirs moves is
+UNKNOWN.
+
 THE GUARD'S TABLE OVER A NIGHT (decision B83). `npm run sound:nightguard -- --seeds 2,3,1987` runs a
 night in node with the made-up player, sends its sound rows through the live player on the browser's
 graph with the guard OFF, and counts every frame with a sample over `mix.truePeakMaxDb`. A whole

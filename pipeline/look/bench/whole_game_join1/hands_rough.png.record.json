@@ -1,0 +1,127 @@
+{
+  "made": "Dec 4, 2026, 4:31 PM MT",
+  "agent": "whole_game_joiner",
+  "commit": "693dee37e452dada55a1e8859fe86997490377f3",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "b05e11984984d01eb8f7571b58652c89ecf7a291f8bc57b3c8572fe959e2fbf7",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "whole-game join: hands",
+  "tier": "rough",
+  "samples": 1,
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "name": "1280x720"
+  },
+  "seed": 1987,
+  "view": "free camera",
+  "camera": {
+    "place": [
+      0,
+      1.12,
+      0.92
+    ],
+    "aim": [
+      0,
+      0.76,
+      0.4
+    ],
+    "fov": 42
+  },
+  "preset": "hand.before-draw",
+  "frame": 33,
+  "takeSha256": "98c3adc25c0dd7cabc90c09c1de02ccf07aa08f0370ab17a72a534cbfe726744",
+  "loadSeconds": 7.192393109,
+  "drawSeconds": 2.627372041,
+  "stats": {
+    "calls": 268,
+    "triangles": 373018,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 117,
+    "textures": 130,
+    "programs": 70,
+    "perSample": {
+      "calls": 266,
+      "triangles": 373014
+    }
+  },
+  "drawn": {
+    "built": [
+      "sal"
+    ],
+    "standIns": 54
+  },
+  "men": {
+    "Sal": {
+      "drawn": "built",
+      "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+      "set": "rough"
+    }
+  },
+  "standIns": [
+    "donnie.action.idle-at-the-table",
+    "donnie.action.lean-back",
+    "donnie.action.look-at-another-man",
+    "donnie.action.look-at-his-cards",
+    "donnie.action.look-at-the-player",
+    "donnie.action.push-a-bet",
+    "hands.left-hand",
+    "hands.move-reading",
+    "hands.right-hand",
+    "hands.scripted-hands",
+    "room.beads",
+    "room.calendar",
+    "room.crates",
+    "room.dartboard",
+    "room.door",
+    "room.fan",
+    "room.floor",
+    "room.kegs",
+    "room.lamp",
+    "room.lamp-chain",
+    "room.light-bake",
+    "room.neon-sign",
+    "room.phone",
+    "room.radio",
+    "room.shelf",
+    "room.smoke-in-the-room",
+    "room.walls",
+    "sal.action.call-the-ante",
+    "sal.action.deal",
+    "sal.action.idle-at-the-table",
+    "sal.action.lean-back",
+    "sal.action.look-at-another-man",
+    "sal.action.look-at-his-cards",
+    "sal.action.look-at-the-player",
+    "sal.action.push-a-bet",
+    "sal.action.shuffle",
+    "sal.action.sip",
+    "shop.house-card",
+    "shop.item.darts",
+    "table.thing.banded-stack",
+    "table.words.caption-face-pictures",
+    "table.words.captions",
+    "table.words.ranking-card",
+    "table.words.watch",
+    "table.words.watch-help",
+    "vince.act.E1.06",
+    "vince.action.idle-at-the-table",
+    "vince.action.lean-back",
+    "vince.action.look-at-another-man",
+    "vince.action.look-at-his-cards",
+    "vince.action.look-at-the-player",
+    "vince.action.push-a-bet",
+    "vince.action.sip"
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

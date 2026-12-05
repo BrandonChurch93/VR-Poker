@@ -13,7 +13,7 @@ import { makeMoney, moneyOf, potPlace } from "./money";
 const game = config.game;
 
 /** How full the glasses and the bottle start: stand-in numbers until the script says who has drunk what. */
-export const START_FILL = { glass: 0.5, whiskey_bottle: 0.8 } as const;
+export const START_FILL = { glass: 0.5, whiskey_bottle: 0.4 } as const;
 
 /** Places whose things are made by their own rule (the deck, the money) or that hold nothing at the start. */
 const BY_RULE = new Set(["cards.You", "deck", "discards", "pot", ...SEAT_NAMES.map((s) => `money.${s}`)]);

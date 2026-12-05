@@ -1,0 +1,5 @@
+ ❯  unit  tests/hands.sleeve-end.test.ts (5 tests | 1 failed) 240ms
+ FAIL   unit  tests/hands.sleeve-end.test.ts > the end of a sleeve from the seat > the elbow is by the seat for rest, a hold, the knock and the reach; with the watch raised it is on the arm's circle, the wrist bent sideways no more than 20 degrees
+AssertionError: lean 0: the wrist's sideways bend, degrees: expected 40.46356091669113 to be less than or equal to 20.01
+ ❯ tests/hands.sleeve-end.test.ts:219:79
+      Tests  1 failed | 4 passed (5)

@@ -1,0 +1,195 @@
+{
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "loadSeconds": 6.11,
+  "shots": [
+    {
+      "gag": "use.hairspray.fire.vince",
+      "preset": "gag.use.hairspray.fire.vince",
+      "frame": 776,
+      "line": {
+        "id": "G4.09",
+        "speaker": "Vince",
+        "startTick": 1515,
+        "endTick": 1587
+      },
+      "bought": [
+        "hairspray"
+      ]
+    },
+    {
+      "gag": "use.firecrackers.string",
+      "preset": "gag.use.firecrackers.string",
+      "frame": 363,
+      "line": {
+        "id": "G4.16",
+        "speaker": "Donnie",
+        "startTick": 666,
+        "endTick": 834
+      },
+      "bought": [
+        "firecrackers"
+      ]
+    },
+    {
+      "gag": "use.bottle_rocket.launch",
+      "preset": "gag.use.bottle_rocket.launch",
+      "frame": 363,
+      "line": {
+        "id": "G4.18",
+        "speaker": "Donnie",
+        "startTick": 666,
+        "endTick": 842
+      },
+      "bought": [
+        "bottle_rocket"
+      ]
+    },
+    {
+      "gag": "use.flare.strike",
+      "preset": "gag.use.flare.strike",
+      "frame": 265,
+      "line": {
+        "id": "G4.12",
+        "speaker": "Sal",
+        "startTick": 470,
+        "endTick": 650
+      },
+      "bought": [
+        "flare"
+      ]
+    },
+    {
+      "gag": "use.extinguisher.blast.sal",
+      "preset": "gag.use.extinguisher.blast.sal",
+      "frame": 359,
+      "line": {
+        "id": "G4.22",
+        "speaker": "Sal",
+        "startTick": 682,
+        "endTick": 754
+      },
+      "bought": [
+        "extinguisher"
+      ]
+    },
+    {
+      "gag": "use.clippers.mullet.donnie",
+      "preset": "gag.use.clippers.mullet.donnie",
+      "frame": 548,
+      "line": {
+        "id": "G5.03",
+        "speaker": "Donnie",
+        "startTick": 1036,
+        "endTick": 1220
+      },
+      "bought": [
+        "clippers"
+      ]
+    },
+    {
+      "gag": "use.tonic.grow.sal",
+      "preset": "gag.use.tonic.grow.sal",
+      "frame": 395,
+      "line": {
+        "id": "G5.13",
+        "speaker": "Sal",
+        "startTick": 730,
+        "endTick": 930
+      },
+      "bought": [
+        "tonic"
+      ]
+    },
+    {
+      "gag": "use.camera.shot.sal",
+      "preset": "gag.use.camera.shot.sal",
+      "frame": 403,
+      "line": {
+        "id": "G3.14",
+        "speaker": "Sal",
+        "startTick": 746,
+        "endTick": 1038
+      },
+      "bought": [
+        "camera"
+      ]
+    },
+    {
+      "gag": "use.boombox.play",
+      "preset": "gag.use.boombox.play",
+      "frame": 488,
+      "line": {
+        "id": "G3.19",
+        "speaker": "Donnie",
+        "startTick": 916,
+        "endTick": 1104
+      },
+      "bought": [
+        "boombox"
+      ]
+    },
+    {
+      "gag": "hands.slap.donnie",
+      "preset": "gag.hands.slap.donnie",
+      "frame": 81,
+      "line": {
+        "id": "H1.03",
+        "speaker": "Donnie",
+        "startTick": 102,
+        "endTick": 282
+      },
+      "bought": []
+    },
+    {
+      "gag": "temper.sal.3",
+      "preset": "gag.temper.sal.3",
+      "frame": 387,
+      "line": {
+        "id": "H2.02",
+        "speaker": "Sal",
+        "startTick": 714,
+        "endTick": 1014
+      },
+      "bought": []
+    },
+    {
+      "gag": "buy.short",
+      "preset": "gag.buy.short",
+      "frame": 1137,
+      "line": {
+        "id": "G1.02",
+        "speaker": "Sal",
+        "startTick": 2214,
+        "endTick": 2382
+      },
+      "bought": [
+        "boombox",
+        "boombox",
+        "boombox",
+        "boombox"
+      ]
+    }
+  ],
+  "errors": [],
+  "files": [
+    "gag.use.hairspray.fire.vince.rough.jpg",
+    "gag.use.firecrackers.string.rough.jpg",
+    "gag.use.bottle_rocket.launch.rough.jpg",
+    "gag.use.flare.strike.rough.jpg",
+    "gag.use.extinguisher.blast.sal.rough.jpg",
+    "gag.use.clippers.mullet.donnie.rough.jpg",
+    "gag.use.tonic.grow.sal.rough.jpg",
+    "gag.use.camera.shot.sal.rough.jpg",
+    "gag.use.boombox.play.rough.jpg",
+    "gag.hands.slap.donnie.rough.jpg",
+    "gag.temper.sal.3.rough.jpg",
+    "gag.buy.short.rough.jpg"
+  ]
+}

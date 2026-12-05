@@ -1,0 +1,55 @@
+{
+  "made": "Dec 4, 2026, 3:59 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "one frame of a gag's take from the seat (view room.v1), in the middle of the first line said for the gag's event",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "gag": "hands.slap.donnie",
+  "preset": "gag.hands.slap.donnie",
+  "event": {
+    "event": "hands.slap.donnie",
+    "when": "The player's open hand slaps Donnie's cheek",
+    "man": "Donnie",
+    "moment": "H1.m03",
+    "temper": 1
+  },
+  "frame": 81,
+  "tickOfTheTake": 162,
+  "line": {
+    "id": "H1.03",
+    "speaker": "Donnie",
+    "startTick": 102,
+    "endTick": 282
+  },
+  "linesOfTheMomentInTheTake": [
+    {
+      "id": "H1.03",
+      "speaker": "Donnie",
+      "startTick": 102,
+      "endTick": 282
+    }
+  ],
+  "bought": [],
+  "take": {
+    "ticks": 840,
+    "sha256": "b3802a6e458adedbac99a8b531fb2fc13a9c189bb46b4bed81752f884986f201"
+  },
+  "drawSeconds": 4.13
+}

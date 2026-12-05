@@ -1,0 +1,230 @@
+{
+ "id": "A6.12",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A6.12",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.12.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[plain, sure of himself] Bet.",
+ "scene": {
+  "file": "audio/voice/source/A6.12.take1.wav",
+  "start": 0.87,
+  "end": 1.62
+ },
+ "seconds": 0.75,
+ "words": {
+  "start": 0.15,
+  "end": 0.6
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.264,
+   "end": 0.264
+  },
+  {
+   "c": "B",
+   "start": 0.264,
+   "end": 0.385
+  },
+  {
+   "c": "e",
+   "start": 0.385,
+   "end": 0.486
+  },
+  {
+   "c": "t",
+   "start": 0.486,
+   "end": 0.507
+  },
+  {
+   "c": ".",
+   "start": 0.507,
+   "end": 0.507
+  }
+ ],
+ "matched": "timed again by the file's own sound, at no cost (kit/addenda/009, section 4, M23)",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "halves": {
+  "decision": "M27",
+  "rule": "kit/addenda/009, section 6: the take holds the row's words twice with a measured silence between; it was cut at that silence at no cost",
+  "when": "Dec 5, 2026, 3:06:13 AM MT",
+  "takeBefore": "A6.12.take1",
+  "silence": {
+   "from": 0.57,
+   "to": 1.02
+  },
+  "kept": "second",
+  "lettersLieIn": "second",
+  "lettersInTake": {
+   "start": 1.12,
+   "end": 1.44
+  },
+  "timedAgain": true,
+  "other": {
+   "file": "audio/voice/cuts/other/A6.12.wav",
+   "start": 0,
+   "end": 0.72
+  },
+  "heard": {
+   "first": {
+    "small.en": "Bet.",
+    "medium.en": "Bet."
+   },
+   "second": {
+    "small.en": "Bet.",
+    "medium.en": "Bet."
+   }
+  },
+  "tried": [
+   "A6.12.take1"
+  ],
+  "b544": {
+   "rule": "the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT",
+   "firstTake": true,
+   "measures": {
+    "first": {
+     "sounds": 1,
+     "runs": 2,
+     "release": {
+      "quietBefore": 0.06,
+      "seconds": 0.11
+     },
+     "oneSound": true,
+     "quietBefore": 0.1,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 40.1,
+     "pitch": {
+      "ends": "up",
+      "semitones": 1.4374732313855196,
+      "frames": 18,
+      "from": 0.12,
+      "to": 0.415,
+      "hzFrom": 124.43285524891164,
+      "hzTo": 135.2057868639411
+     },
+     "endsDownOrHeld": false,
+     "levelDb": -21.2
+    },
+    "second": {
+     "sounds": 1,
+     "runs": 2,
+     "release": {
+      "quietBefore": 0.06,
+      "seconds": 0.07
+     },
+     "oneSound": true,
+     "quietBefore": 0.15,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 42.8,
+     "pitch": {
+      "ends": "down",
+      "semitones": -3.596905708371961,
+      "frames": 27,
+      "from": 1.04,
+      "to": 1.345,
+      "hzFrom": 185.75324218857924,
+      "hzTo": 150.9054855227568
+     },
+     "endsDownOrHeld": true,
+     "levelDb": -21.1
+    }
+   },
+   "rangeOfTheMan": {
+    "man": "Sal",
+    "lines": 77,
+    "min": -26.5,
+    "max": -16.6,
+    "lowest": "D1.81",
+    "highest": "A13.01"
+   },
+   "pitchNumbers": {
+    "frameSeconds": 0.04,
+    "hopSeconds": 0.005,
+    "minHz": 55,
+    "maxHz": 400,
+    "clarity": 0.5,
+    "silenceDbUnderPeak": 40,
+    "aroundMedian": 1.5,
+    "lastSeconds": 0.15,
+    "leastFrames": 6,
+    "holdsWithinSemitones": 1
+   },
+   "bothStretchesKept": [
+    "out/work/halves/A6.12.take1.first.wav",
+    "out/work/halves/A6.12.take1.second.wav"
+   ]
+  }
+ },
+ "wordTimes": [
+  {
+   "w": "Bet.",
+   "start": 0.264,
+   "end": 0.507
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6053f7665e5c15f9",
+  "sound": {
+   "from": 0.15,
+   "to": 0.6
+  },
+  "firstWordAfterSound": 0.114,
+  "movedBy": {
+   "start": {
+    "w": "Bet.",
+    "by": 0.114,
+    "timing": 0.15,
+    "tool": 0.264
+   },
+   "end": {
+    "w": "Bet.",
+    "by": 0.093,
+    "timing": 0.6,
+    "tool": 0.507
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0,
+   "end": 0.15
+  },
+  {
+   "c": "B",
+   "start": 0.15,
+   "end": 0.3
+  },
+  {
+   "c": "e",
+   "start": 0.3,
+   "end": 0.45
+  },
+  {
+   "c": "t",
+   "start": 0.45,
+   "end": 0.6
+  },
+  {
+   "c": ".",
+   "start": 0.6,
+   "end": 0.75
+  }
+ ]
+}

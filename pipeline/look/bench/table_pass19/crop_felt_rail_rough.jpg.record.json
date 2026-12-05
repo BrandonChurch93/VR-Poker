@@ -1,0 +1,32 @@
+{
+  "made": "Dec 4, 2026, 3:43 PM MT",
+  "commit": "d1d66b70e37cd8f661bf5be0a90eabffbf5e03c6",
+  "changes": 0,
+  "what": "table proof",
+  "file": "crop_felt_rail_rough.jpg",
+  "sha256": "bbfd5f437e58b7eaf660c18df0a4693d652402138b8a087219f3df77ddfa96b8",
+  "left": "the build, 3x",
+  "right": "approved picture V1, 3x (a /tmp copy; sha256 417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26)",
+  "zoom": 3,
+  "resample": "bicubic",
+  "tier": "rough",
+  "view": "room.v1",
+  "boxes": [
+    {
+      "what": "felt and rail, near left",
+      "buildBoxAt2720": [
+        470,
+        1170,
+        640,
+        360
+      ],
+      "approvedBoxAt2720": [
+        180,
+        1170,
+        640,
+        360
+      ]
+    }
+  ],
+  "stillCommit": "d1d66b70"
+}

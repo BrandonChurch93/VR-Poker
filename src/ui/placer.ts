@@ -352,7 +352,11 @@ const clearOfProjected = (edge: Rect, proj: ProjectedInput, rect: Rect, room = 0
     if (overlaps(rect, proj.taken[i], margin)) return false;
   }
   if (proj.speaker && overlaps(rect, proj.speaker, off)) return false;
-  if (proj.cards && overlaps(rect, proj.cards, margin)) return false;
+  if (proj.cards) {
+    // The join (f75ff834): one degree more room off the player's cards when the heads' room is asked for.
+    const cardOff = Math.tan(rad(ui.caption.marginDegrees + (room >= ui.caption.headRoomDegrees ? 1 : 0)));
+    if (overlaps(rect, proj.cards, cardOff)) return false;
+  }
   return true;
 };
 
@@ -448,6 +452,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   const tmpRect: Rect = { x0: 0, y0: 0, x1: 0, y1: 0 };
   for (const [room, edge] of [
     [t.headRoomDegrees, heldBounds] as const,
+    [t.headRoomDegrees / 2, heldBounds] as const,
     [0, heldBounds] as const,
     [t.headRoomDegrees, bounds] as const,
     [0, bounds] as const,

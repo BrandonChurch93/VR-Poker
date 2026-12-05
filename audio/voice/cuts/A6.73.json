@@ -1,0 +1,215 @@
+{
+ "id": "A6.73",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A6.73",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.73.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, no regret] Not this one.",
+ "scene": {
+  "file": "audio/voice/source/A6.73.take1.wav",
+  "start": 0.08,
+  "end": 1.32
+ },
+ "seconds": 1.24,
+ "words": {
+  "start": 0.373,
+  "end": 1.36
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.122,
+   "end": 0.122
+  },
+  {
+   "c": "N",
+   "start": 0.122,
+   "end": 0.203
+  },
+  {
+   "c": "o",
+   "start": 0.203,
+   "end": 0.285
+  },
+  {
+   "c": "t",
+   "start": 0.285,
+   "end": 0.305
+  },
+  {
+   "c": " ",
+   "start": 0.305,
+   "end": 0.386
+  },
+  {
+   "c": "t",
+   "start": 0.386,
+   "end": 0.407
+  },
+  {
+   "c": "h",
+   "start": 0.407,
+   "end": 0.488
+  },
+  {
+   "c": "i",
+   "start": 0.488,
+   "end": 0.529
+  },
+  {
+   "c": "s",
+   "start": 0.529,
+   "end": 0.549
+  },
+  {
+   "c": " ",
+   "start": 0.549,
+   "end": 0.752
+  },
+  {
+   "c": "o",
+   "start": 0.752,
+   "end": 0.772
+  },
+  {
+   "c": "n",
+   "start": 0.772,
+   "end": 0.813
+  },
+  {
+   "c": "e",
+   "start": 0.813,
+   "end": 0.833
+  },
+  {
+   "c": ".",
+   "start": 0.833,
+   "end": 0.833
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Not",
+   "start": 0.122,
+   "end": 0.305
+  },
+  {
+   "w": "this",
+   "start": 0.386,
+   "end": 0.549
+  },
+  {
+   "w": "one.",
+   "start": 0.752,
+   "end": 0.833
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d6c1d920fb1bcba8",
+  "sound": {
+   "from": 0.03,
+   "to": 1.12
+  },
+  "firstWordAfterSound": 0.092,
+  "movedBy": {
+   "start": {
+    "w": "Not",
+    "by": 0.251,
+    "timing": 0.373,
+    "tool": 0.122
+   },
+   "end": {
+    "w": "Not",
+    "by": 0.082,
+    "timing": 0.387,
+    "tool": 0.305
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.36,
+   "end": 0.373
+  },
+  {
+   "c": "N",
+   "start": 0.373,
+   "end": 0.378
+  },
+  {
+   "c": "o",
+   "start": 0.378,
+   "end": 0.382
+  },
+  {
+   "c": "t",
+   "start": 0.382,
+   "end": 0.387
+  },
+  {
+   "c": " ",
+   "start": 0.387,
+   "end": 0.4
+  },
+  {
+   "c": "t",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "c": "h",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "c": "i",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "c": "s",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "c": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "c": "o",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "c": "n",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "c": "e",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": ".",
+   "start": 0.88,
+   "end": 1.36
+  }
+ ]
+}

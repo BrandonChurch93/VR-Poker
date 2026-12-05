@@ -37,6 +37,8 @@ export interface NightOptions {
   captions?: boolean;
   /** A row of script/lines.json said at the preset's start (the address's `line`). Said through the talk (src/talk, say). */
   line?: string | null;
+  /** A gag of the shop played from the preset's start (the address's `gag`; src/shop/gags.ts). Left out: the preset's own, if it has one. */
+  gag?: string | null;
   /** True: the night is played by hands whatever the preset says (the page's live night: mouse hands, or the headset's). */
   byHands?: boolean;
   /** For a test alone: where a shipped sound sounds, in place of the sound's own `soundingSpanOf` (src/core/systems.ts). */
@@ -145,9 +147,25 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
   engine.world.hands.autoplay = autoplay;
   const startTick = engine.world.tick;
   if (o.line && !set.talk.say(engine.world, engine.ctx, o.line)) notes.push(`VR Poker: line=${o.line} is no row of script/lines.json that a man says; no line is played.`);
+  // The gag of the address, or the preset's own: the shop gives itself the gag's presses from the next tick on.
+  const gag = o.gag ?? preset.gag ?? null;
+  if (gag && !set.shop.playGag(gag)) notes.push(`VR Poker: gag=${gag} is no gag of the shop (src/shop/gags.ts); no gag is played.`);
   const script = cleanScript(o.script ?? []);
   // The script counts its ticks from the preset's start.
-  setSource(scriptedSource(script.map((row) => ({ ...row, tick: row.tick + startTick })), config));
+  const scripted = scriptedSource(script.map((row) => ({ ...row, tick: row.tick + startTick })), config);
+  // A preset that has hands of its own is played by them (the house card by hand): the hands and the head are
+  // the preset's; of a script given with it only the presses are taken.
+  if (preset.hands) {
+    const own = preset.hands(config, startTick);
+    setSource({
+      name: "scripted",
+      at: (tick, world) => {
+        const inputs = own.at(tick, world);
+        if (script.length > 0) inputs.presses.push(...scripted.at(tick, world).presses);
+        return inputs;
+      },
+    });
+  } else setSource(scripted);
   return { engine, set, preset: name, seed, startTick, autoplay, notes, setSource };
 };
 
@@ -171,6 +189,8 @@ export interface WorldTake {
   cards: Card[] | null;
   /** The row said at the take's start by the review menu's `line`, or null. */
   line: string | null;
+  /** The gag of the shop played from the take's start, when one was named (the preset's own gag is not written: the preset says it). */
+  gag?: string;
   captions: boolean;
   /** Only in the take of a review piece (the preset review.hand): what the take says about itself. Its `head` is for the file's card. */
   review?: unknown;
@@ -236,6 +256,7 @@ export const makeWorldTake = (o: TakeOptions = {}): WorldTake => {
     autoplay: night.autoplay,
     cards: o.cards && o.cards.length ? o.cards.map((c) => ({ rank: c.rank, suit: c.suit })) : null,
     line: o.line ?? null,
+    ...(o.gag ? { gag: o.gag } : {}),
     captions: engine.world.ui.captionsOn,
     ...(gamePresets[night.preset].record ? { review: gamePresets[night.preset].record!() } : {}),
     script: cleanScript(o.script ?? []),

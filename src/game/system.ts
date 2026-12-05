@@ -116,7 +116,16 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
     },
     step(world) {
       if (!night) return;
-      if (!night.over) night.step(world.hands.moves);
+      if (!night.over) {
+        const spends = world.shop.spends.map((s) => ({
+          do: "spend" as const,
+          stacks: s.stacks,
+          to: s.to,
+          what: s.what,
+        }));
+        const inputs = spends.length > 0 ? [...world.hands.moves, ...spends] : world.hands.moves;
+        night.step(inputs);
+      }
       show(world);
       world.game.over = night.over;
     },

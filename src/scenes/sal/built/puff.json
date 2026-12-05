@@ -1,0 +1,109 @@
+{
+  "about": "Made by `npm run sal:built` from the body's record (record.seated.film.json). Do not edit by hand. Piecewise-linear puff draw envelopes `[step, strength]` for mouth-held cigar performances with `puff_*` beats.",
+  "performances": {
+    "sal.action.idle-at-the-table.1": {
+      "steps": 44,
+      "knots": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          32,
+          0
+        ]
+      ]
+    },
+    "sal.action.idle-at-the-table.4": {
+      "steps": 54,
+      "knots": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          33,
+          0
+        ],
+        [
+          44,
+          0
+        ]
+      ]
+    },
+    "sal.action.idle-at-the-table.5": {
+      "steps": 46,
+      "knots": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          20,
+          0.35
+        ],
+        [
+          25,
+          1
+        ],
+        [
+          36,
+          0
+        ]
+      ]
+    },
+    "sal.act.E8.06.1": {
+      "steps": 32,
+      "knots": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          24,
+          0
+        ]
+      ]
+    }
+  }
+}

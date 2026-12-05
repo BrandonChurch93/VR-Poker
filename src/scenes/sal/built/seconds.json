@@ -1,14 +1,17 @@
 {
- "about": "Made by `npm run sal:played` from the body's file. Do not edit by hand. The puppet steps of every performance of Sal's body file, for code that must know a performance's length on a machine that does not hold the file (the engine). Seconds = steps / stepHz. tests/scene.sal.played.test.ts holds it equal to the file where the file is.",
+ "about": "Made by `npm run sal:built` from the body's file. Do not edit by hand. The puppet steps of every performance of Sal's body file, for code that must know a performance's length on a machine that does not hold the file (the engine). Seconds = steps / stepHz. tests/scene.sal.played.test.ts holds it equal to the file where the file is.",
  "stepHz": 15,
  "steps": {
   "sal.action.idle-at-the-table.1": 44,
-  "sal.action.idle-at-the-table.2": 68,
+  "sal.action.idle-at-the-table.2": 71,
   "sal.action.idle-at-the-table.3": 53,
+  "sal.action.idle-at-the-table.4": 54,
+  "sal.action.idle-at-the-table.5": 46,
+  "sal.action.idle-at-the-table.6": 58,
   "sal.action.look-at-his-cards.1": 53,
   "sal.action.look-at-his-cards.2": 40,
   "sal.action.look-at-his-cards.3": 53,
-  "sal.action.push-a-bet.1": 39,
+  "sal.action.push-a-bet.1": 36,
   "sal.action.push-a-bet.2": 35,
   "sal.action.push-a-bet.3": 52,
   "sal.action.call.1": 36,
@@ -26,9 +29,9 @@
   "sal.action.pull-in-the-pot.1": 34,
   "sal.action.pull-in-the-pot.2": 43,
   "sal.action.pull-in-the-pot.3": 44,
-  "sal.action.sip.1": 55,
+  "sal.action.sip.1": 60,
   "sal.action.sip.2": 72,
-  "sal.action.sip.3": 41,
+  "sal.action.sip.3": 42,
   "sal.action.lean-back.1": 42,
   "sal.action.lean-back.2": 49,
   "sal.action.lean-back.3": 44,
@@ -45,14 +48,28 @@
   "sal.action.deal.2": 73,
   "sal.action.deal.3": 57,
   "sal.action.shuffle.1": 60,
-  "sal.action.shuffle.2": 59,
+  "sal.action.shuffle.2": 74,
   "sal.action.shuffle.3": 53,
   "sal.action.deal-the-draw.1": 62,
   "sal.action.deal-the-draw.2": 66,
   "sal.action.deal-the-draw.3": 63,
-  "sal.action.call-the-ante.1": 26,
+  "sal.trial.draw.take-the-deck-up.1": 12,
+  "sal.trial.draw.one-card-to-you.1": 7,
+  "sal.trial.draw.one-card-to-donnie.1": 7,
+  "sal.trial.draw.one-card-to-vince.1": 7,
+  "sal.trial.draw.one-card-to-sal.1": 7,
+  "sal.trial.draw.put-the-deck-down.1": 12,
+  "sal.trial.draw.sweep-donnie.1": 15,
+  "sal.trial.draw.sweep-you.1": 15,
+  "sal.trial.draw.sweep-vince.1": 15,
+  "sal.trial.draw.sweep-sal.1": 15,
+  "sal.action.call-the-ante.1": 33,
   "sal.action.call-the-ante.2": 40,
   "sal.action.call-the-ante.3": 34,
+  "sal.action.ante.1": 33,
+  "sal.action.ante.2": 33,
+  "sal.action.ante.3": 31,
+  "sal.action.match-the-keys.1": 42,
   "sal.action.top-up-his-money.1": 40,
   "sal.action.show-his-cards.1": 45,
   "sal.action.swap-cards.1": 47,
@@ -102,9 +119,9 @@
   "sal.answer.use.quarters.hit.sal.1": 31,
   "sal.answer.use.camera.shot.sal.1": 34,
   "sal.answer.use.hairspray.spray.sal.1": 30,
-  "sal.answer.use.hairspray.fire.sal.1": 23,
+  "sal.answer.use.hairspray.fire.sal.1": 34,
   "sal.answer.use.firecrackers.single.sal.1": 26,
-  "sal.answer.use.extinguisher.blast.sal.1": 26,
+  "sal.answer.use.extinguisher.blast.sal.1": 34,
   "sal.answer.use.clippers.sides.sal.1": 26,
   "sal.answer.use.clippers.bald.sal.1": 32,
   "sal.answer.use.clippers.newhair.sal.1": 36,
@@ -119,7 +136,7 @@
   "sal.answer.hands.head.sal.1": 30,
   "sal.answer.hands.peanut.sal.1": 37,
   "sal.answer.hands.cards.sal.1": 29,
-  "sal.answer.hands.cash.sal.1": 26,
+  "sal.answer.hands.cash.sal.1": 40,
   "sal.answer.hands.throw.sal.1": 29,
   "sal.answer.hands.cutter.sal.1": 27,
   "sal.answer.hands.grab.cigar.sal.1": 24,
@@ -136,11 +153,11 @@
     2.933333
    ],
    "call the ante": [
-    1.733333
+    2.2
    ],
    "shuffle": [
     4,
-    3.933333,
+    4.933333,
     3.533333
    ],
    "deal": [
@@ -191,12 +208,12 @@
     null
    ],
    "ante": [
-    2.6,
+    2.4,
     2.333333,
     3.466667
    ],
    "push a bet": [
-    2.6,
+    2.4,
     2.333333,
     3.466667
    ],
@@ -211,7 +228,7 @@
     3.2
    ],
    "match the keys": [
-    2.6
+    2.4
    ],
    "top up": [
     2.666667
@@ -269,14 +286,14 @@
     null
    ],
    "sip": [
-    3.666667,
+    4,
     4.8,
-    2.733333
+    2.8
    ],
    "puff his cigar": [
     2.933333,
-    4.533333,
-    3.533333
+    3.6,
+    3.066667
    ],
    "square the deck": [
     2.933333
@@ -288,9 +305,9 @@
     2.933333
    ],
    "fix his hair": [
-    2.933333,
-    4.533333,
-    3.533333
+    null,
+    null,
+    null
    ],
    "play with his chain": [
     2.933333

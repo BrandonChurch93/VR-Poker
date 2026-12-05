@@ -1,4 +1,6 @@
-// The stand-in drawing of the table, built with no browser: three.js makes shapes without one. What is
+// The plain drawing of the table, built with no browser: three.js makes shapes without one. Since the lead's B441 (3),
+// Dec 4, 2026, the shapes of the table's built parts carry no stand-in flag (tests/table.built.test.ts holds what a
+// browser does); the parts that are not built yet (a loose bill, the shop's things) are still flagged here. What is
 // checked is what the picture stands on: every thing has one flagged shape at its place, and the line is drawn where the rule puts it.
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
@@ -7,7 +9,7 @@ import { markStandIn, standInsSeen, STAND_IN_MARK } from "../src/core/parts";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { KINDS, LINE, SEAT_NAMES, SEATS, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT, isPastTheLine, system } from "../src/scenes/table";
-import { FLAGGED_PARTS, VIEWS, applyView } from "../src/scenes/table/draw";
+import { BUILT_PARTS, FLAGGED_PARTS, VIEWS, applyView } from "../src/scenes/table/draw";
 
 const build = async () => {
   const world = emptyWorld(config, config.seed);
@@ -27,12 +29,15 @@ const meshesOf = (root: THREE.Object3D): THREE.Mesh[] => {
   return out;
 };
 
-describe("the table drawn as stand-ins", () => {
-  it("has a flag written out for the part of every kind of loose thing", () => {
-    for (const [name, kind] of Object.entries(KINDS)) expect(FLAGGED_PARTS, `${name}: ${kind.part}`).toContain(kind.part);
+/** The flag a shape of this part carries: none for a built part, the part's own id for one that is not built yet. */
+const flagOf = (part: string): string | undefined => (BUILT_PARTS.has(part) ? undefined : part);
+
+describe("the table drawn as plain shapes, with no browser", () => {
+  it("has a flag written out for the part of every kind of loose thing that is not built, and none for a built one", () => {
+    for (const [name, kind] of Object.entries(KINDS)) expect(FLAGGED_PARTS.includes(kind.part), `${name}: ${kind.part}`).toBe(!BUILT_PARTS.has(kind.part));
   });
 
-  it("draws every thing of the world as one plain unlit shape at its place, flagged as a stand-in", async () => {
+  it("draws every thing of the world as one plain unlit shape at its place, flagged as a stand-in only where its part is not built", async () => {
     const { world, root } = await build();
     const meshes = meshesOf(root);
     let alone = 0;
@@ -45,7 +50,8 @@ describe("the table drawn as stand-ins", () => {
         expect(mesh.visible).toBe(true);
         expect(mesh.position.toArray()).toEqual(t.p);
         expect(mesh.quaternion.toArray()).toEqual(t.q);
-        expect(mesh.userData[STAND_IN_MARK]).toBe(KINDS[t.kind].part);
+        // A built part carries no stand-in flag (the lead's B441, 3; the ranking card since B464, 3).
+        expect(mesh.userData[STAND_IN_MARK]).toBe(flagOf(KINDS[t.kind].part));
         continue;
       }
       // One of the many of its kind, drawn together (src/core/instances.ts): it has one row of that shape,
@@ -64,17 +70,26 @@ describe("the table drawn as stand-ins", () => {
       expect(place).toEqual(new THREE.Matrix4().compose(new THREE.Vector3(...t.p), new THREE.Quaternion(...t.q), new THREE.Vector3(1, 1, 1)).elements);
       // three.js's own row (what a diagnostic view's material draws by) is the same place, rounded to 32 bits.
       expect(Array.from(many.instanceMatrix.array.slice(row * 16, row * 16 + 16))).toEqual(place.map(Math.fround));
-      expect(many.userData[STAND_IN_MARK]).toBe(KINDS[t.kind].part);
+      expect(many.userData[STAND_IN_MARK]).toBe(flagOf(KINDS[t.kind].part));
     }
     expect(alone + together).toBe(world.things.list.length);
     // No shape draws more rows than there are things of its kind.
     for (const m of meshes) if ((m as THREE.InstancedMesh).isInstancedMesh && m.name !== "every liquid") expect((m as THREE.InstancedMesh).count, m.name).toBe(world.things.list.filter((t) => `every ${t.kind}` === m.name).length);
-    // Every drawn shape but T's reach guide is flagged; all stand-ins are unlit except the ranking card face (lit by room, zero self-light per B351 A3 / B356).
+    // Every shape here but the ranking card is plain and unlit (there is no browser: nothing is drawn). The shape of
+    // a part that is not built yet is flagged as that part's stand-in; the shape of a built part, T's reach guide
+    // and the ranking card carry no flag (B441, 3). The ranking card's box and its face are lit paper with zero
+    // self-light (B351 A3 / B356), so no plain shape is made for it anywhere.
+    let builtShapes = 0;
     for (const m of meshes) {
       const guide = m.parent?.name.startsWith("reach line") ?? false;
-      expect(typeof m.userData[STAND_IN_MARK] === "string" || guide, m.name).toBe(true);
+      const ranking = m.name === "ranking_card" || m.name === "ranking_card face";
+      // Flagged, by its own part, is the shape of a part that is not built yet; no other shape is (B441, 3).
+      const kindName = m.name.startsWith("every ") ? m.name.slice("every ".length) : world.things.list.find((t) => t.id === m.name)?.kind;
+      const part = kindName === "liquid" ? "table.thing.liquid" : kindName ? KINDS[kindName].part : undefined;
+      expect(m.userData[STAND_IN_MARK], m.name).toBe(guide || ranking || !part ? undefined : flagOf(part));
       for (const material of [m.material].flat()) {
-        if (m.name === "ranking_card face") {
+        if (ranking) {
+          builtShapes++;
           expect((material as THREE.MeshStandardMaterial).isMeshStandardMaterial).toBe(true);
           expect((material as THREE.MeshStandardMaterial).emissiveIntensity).toBe(0);
         } else {
@@ -82,7 +97,11 @@ describe("the table drawn as stand-ins", () => {
         }
       }
     }
-    for (const id of ["table.table", "table.felt", "table.rail", "table.the-line", "table.chairs", "table.side-table", "table.side-crate", "table.thing.liquid", "table.thing.cards"]) expect(standInsSeen()).toContain(id);
+    expect(builtShapes).toBe(2);
+    // Seen as stand-ins: the banded stacks (a loose bill has no model yet) and nothing that is built.
+    expect(standInsSeen()).toContain("table.thing.banded-stack");
+    // (The ranking card's picture is the words': src/ui/words3d.ts names that part itself, in its own file.)
+    for (const id of BUILT_PARTS) if (id !== "table.words.ranking-card") expect(standInsSeen(), id).not.toContain(id);
   });
 
   it("keeps a thing's row at the thing's place in the very draw after it moves (in a hand, in flight), and draws a thing that goes away or comes back once or not at all, never twice", async () => {
@@ -163,7 +182,8 @@ describe("the table drawn as stand-ins", () => {
     const face = meshesOf(root).find((m) => m.name === "ranking_card face")!;
     expect(face).toBeTruthy();
     expect(face.parent!.name).toBe("ranking_card");
-    expect(face.userData[STAND_IN_MARK]).toBe("table.words.ranking-card");
+    expect(face.userData[STAND_IN_MARK]).toBeUndefined();
+    expect(face.parent!.userData[STAND_IN_MARK]).toBeUndefined();
     const material = face.material as THREE.MeshStandardMaterial;
     expect(material.isMeshStandardMaterial).toBe(true);
     expect(material.emissiveIntensity).toBe(0);
@@ -174,16 +194,17 @@ describe("the table drawn as stand-ins", () => {
     expect(plane.width).toBeLessThanOrEqual(box[0] + 1e-9);
     expect(plane.height).toBeLessThanOrEqual(box[2] + 1e-9);
     expect(plane.width / plane.height).toBeCloseTo(widthM / heightM, 9);
-    // Its upper side, facing up, just over the card. And the open end, written down where it is seen: the
-    // card on the felt is smaller than the size its words are read at.
+    // Its upper side, facing up, just over the card. The picture is not shrunk: since the words' B485 the
+    // page's picture takes its size from the card's own box (KINDS.ranking_card.size), so the card on the felt
+    // is the size its words are read at. (Before the join carried B485 this line held the open end, `< 1`.)
     face.updateWorldMatrix(true, false);
     expect(new THREE.Vector3(0, 0, 1).transformDirection(face.matrixWorld).y).toBeGreaterThan(0.999);
-    expect(shrink).toBeLessThan(1);
+    expect(shrink).toBeCloseTo(1, 9);
   });
 
   it("draws the line on the ring of LINE.radius, an arc before every seat, just over the felt", async () => {
     const { root } = await build();
-    const stitches = meshesOf(root).filter((m) => m.userData[STAND_IN_MARK] === "table.the-line");
+    const stitches = meshesOf(root).filter((m) => m.name.startsWith("the line before "));
     expect(stitches.length).toBeGreaterThanOrEqual(SEAT_NAMES.length);
     const seen = new Set<string>();
     for (const m of stitches) {
@@ -222,5 +243,27 @@ describe("the table drawn as stand-ins", () => {
     camera.updateMatrixWorld(true);
     expect(new THREE.Vector3(0, TABLE.feltY, TABLE.radius).project(camera).y).toBeLessThan(0);
     expect(new THREE.Vector3(0.3, TABLE.feltY, 0).project(camera).x).toBeGreaterThan(0);
+  });
+
+  it("maps all 52 distinct card faces through one 13x4 atlas and per-instance cardUvOffset in a single instanced draw call", async () => {
+    const { world, root } = await build();
+    const cards = meshesOf(root).find((m) => m.name === "every card") as THREE.InstancedMesh;
+    expect(cards).toBeTruthy();
+    expect(cards.count).toBe(52);
+    const mats = cards.material as THREE.MeshBasicMaterial[];
+    expect(mats).toHaveLength(3);
+    const faceMap = mats[1].map as THREE.DataTexture;
+    expect(faceMap).toBeTruthy();
+    expect(faceMap.image.width % 13).toBe(0);
+    expect(faceMap.image.height % 4).toBe(0);
+    const uvAttr = cards.geometry.getAttribute("cardUvOffset") as THREE.InstancedBufferAttribute;
+    expect(uvAttr).toBeTruthy();
+    expect(uvAttr.itemSize).toBe(2);
+    const seen = new Set<string>();
+    for (let i = 0; i < cards.count; i++) {
+      seen.add(`${Math.round(uvAttr.getX(i) * 13)},${Math.round(uvAttr.getY(i) * 4)}`);
+    }
+    expect(seen.size).toBe(52);
+    expect(world.things.list.filter((t) => t.kind === "card")).toHaveLength(52);
   });
 });

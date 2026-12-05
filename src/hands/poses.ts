@@ -4,9 +4,10 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
 import { gripFor, type Grip } from "./grips";
-import { add, cross, norm, rot, sub } from "./math";
+import { add, cross, norm, qAxis, qConj, qMul, rot, scale, sub } from "./math";
 import type { ThingShape } from "./port";
 import { HAND, handPoints, qFacing } from "./skeleton";
+import { shoulderOf } from "./sleeve";
 import { watchSpots, type WatchItem } from "./watch";
 import { handsTuning as T } from "./tuning";
 
@@ -26,7 +27,7 @@ export const CURLS = {
   loose: [0.5, 0.7, 0.7, 0.7, 0.7] as FiveFingers,
 };
 const sideX = (side: HandSide) => (side === "left" ? -1 : 1);
-const shoulder = (side: HandSide, c: ShowcaseConfig): Vec3 => [sideX(side) * 0.2, c.seat.tableHeightM + 0.3, c.seat.tableDiameterM / 2 + 0.3];
+const shoulder = (side: HandSide, c: ShowcaseConfig): Vec3 => shoulderOf(side, c);
 
 /** Palm down (or up), fingers from the shoulder toward a point on the table, tipped up by `pitch` radians. */
 export const reachTurn = (side: HandSide, c: ShowcaseConfig, target: Vec3, palm: "down" | "up" = "down", pitch = 0.15): Quat => {
@@ -34,6 +35,20 @@ export const reachTurn = (side: HandSide, c: ShowcaseConfig, target: Vec3, palm:
   const h = norm([target[0] - s[0], 0, target[2] - s[2]]);
   return qFacing([h[0] * Math.cos(pitch), Math.sin(pitch), h[2] * Math.cos(pitch)], [0, palm === "down" ? -1 : 1, 0]);
 };
+/**
+ * The palm to a thing's side and the thumb up (grip.reach "side"): fingers level, from the shoulder toward a point on
+ * the table, so a thing that stands lies across the palm and keeps standing in the hand.
+ */
+export const sideTurn = (side: HandSide, c: ShowcaseConfig, target: Vec3): Quat => {
+  const s = shoulder(side, c);
+  const h = norm([target[0] - s[0], 0, target[2] - s[2]]);
+  // the palm faces across the body: up x fingers for the right hand, fingers x up for the left
+  const palm: Vec3 = side === "right" ? [h[2], 0, -h[0]] : [-h[2], 0, h[0]];
+  return qFacing(h, palm);
+};
+/** The turn a grip reaches and carries with. */
+const turnFor = (grip: Grip, side: HandSide, c: ShowcaseConfig, target: Vec3, palm: "down" | "up" = "down"): Quat =>
+  grip.reach === "side" ? sideTurn(side, c, target) : reachTurn(side, c, target, palm);
 /** The wrist place that puts a point of the hand's frame on a point of the room. */
 export const wristFor = (q: Quat, local: Vec3, room: Vec3): Vec3 => sub(room, rot(q, local));
 
@@ -50,16 +65,48 @@ export const closedFor = (grip: Grip): { pinch: number; curl: FiveFingers } => (
 /** The wrist that takes a thing where it is. */
 export const graspPose = (side: HandSide, c: ShowcaseConfig, shape: ThingShape, q?: Quat): HandPose => {
   const grip = gripFor(side, shape);
-  const turn = q ?? reachTurn(side, c, shape.p);
+  const turn = q ?? turnFor(grip, side, c, shape.p);
   return { p: wristFor(turn, grip.thingInHand.p, shape.p), q: turn, pinch: 0, curl: CURLS.open };
 };
 /** The wrist that has a held thing's centre at `at`, the palm down or up. */
 export const carryPose = (side: HandSide, c: ShowcaseConfig, shape: ThingShape, at: Vec3, palm: "down" | "up" = "down"): HandPose => {
   const grip = gripFor(side, shape);
-  const q = reachTurn(side, c, at, palm);
+  const q = turnFor(grip, side, c, at, palm);
   return { p: wristFor(q, grip.thingInHand.p, at), q, ...closedFor(grip) };
 };
-/** The fan (or ranking card) held up to look: fingers up, the palm (and the faces) to the player's eyes. */
+/**
+ * THE FAN HELD UP (ruling B417, 2c). The hand is placed by the fan it holds: where the plate of a fan of five is in the
+ * hand (grips.ts, FAN_HOLD) is put at a place in the room with the faces one way and the cards' tops another, and the
+ * wrist follows from it. A fan of fewer cards is held by the same hand in the same place: its top card stays where it
+ * is. `leanDeg`: the tops lean that far toward the body's middle from upright, in the faces' own plane.
+ */
+const fanUp = (side: HandSide, grip: Grip, plateAt: Vec3, faces: Vec3, leanDeg: number): HandPose => {
+  const five = gripFor(side, { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0, halfHeight: 0, flat: true, where: "hand", count: 5 }).up!;
+  const F = norm(faces);
+  const across = norm(cross([0, 1, 0], F)); // to the right of one who looks at the faces
+  const upright = cross(F, across);
+  const lean = (-sideX(side) * leanDeg * Math.PI) / 180;
+  const tops = norm(add(scale(upright, Math.cos(lean)), scale(across, Math.sin(lean))));
+  // the fan's own frame in the room (its y the faces' way, its -z up the cards), and the wrist that has it there
+  const q = qMul(qFacing(tops, [-F[0], -F[1], -F[2]]), qConj(five.thingInHand.q));
+  return { p: wristFor(q, five.thingInHand.p, plateAt), q, ...closedFor(grip) };
+};
+/** The fan's plate held up to look and turned to the men: out from the middle, above the felt, from the table's middle, metres. */
+const FAN_UP = {
+  look: { out: 0.25, above: 0.24, z: 0.52 },
+  /** The faces tipped back from the line to the eyes, and the tops' lean, degrees: the forearm then comes in from the lower corner at about 20 to 25 degrees above the level. */
+  lookBackDeg: { left: 30, right: 25 },
+  lookLeanDeg: { left: 25, right: 14 },
+  /** The faces turned this far from the line to the eyes, away from the table's middle, degrees: at 0 the man across on the other side has them at 0.21 to 0.23 (the table calls 0.2 shown), at 15 at 0.07. */
+  lookAwayDeg: 15,
+  show: { out: 0.3, above: 0.41, z: 0.6 },
+  showLeanDeg: { left: 0, right: -15 },
+} as const;
+/**
+ * A thing held up to look. The card fan: seen from its thumb side, the thumb's pad on the top card's face, the fingers
+ * behind, the faces to the player's eyes and tipped back a little, the forearm coming in from the lower corner. Any
+ * other thing: fingers up, the palm (and the thing's face) to his eyes.
+ */
 export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Vec3, kind?: string): HandPose => {
   if (kind === "ranking_card") {
     // B397 (a): Held lower under the overhead lamp cone and tilted 47 deg upward so the card face
@@ -71,11 +118,21 @@ export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Ve
     const fingers: Vec3 = norm([-toEyeHoriz[0] * Math.sin(tilt), Math.cos(tilt), -toEyeHoriz[2] * Math.sin(tilt)]);
     return { p, q: qFacing(fingers, palm), ...closedFor(grip) };
   }
+  if (grip.up) {
+    const at: Vec3 = [sideX(side) * FAN_UP.look.out, c.seat.tableHeightM + FAN_UP.look.above, FAN_UP.look.z];
+    // from the line to his eyes the faces are turned a little away from the table's middle, about the upright, so that
+    // the man across on the other side has no sight of them (the table's fanShownTo: backs to the men)
+    const toEyes = rot(qAxis([0, 1, 0], (sideX(side) * FAN_UP.lookAwayDeg * Math.PI) / 180), norm(sub(eyes, at)));
+    const across = norm(cross([0, 1, 0], toEyes));
+    const back = (FAN_UP.lookBackDeg[side] * Math.PI) / 180;
+    return fanUp(side, grip, at, add(scale(toEyes, Math.cos(back)), scale(cross(toEyes, across), Math.sin(back))), FAN_UP.lookLeanDeg[side]);
+  }
   const p: Vec3 = [sideX(side) * 0.1, c.seat.tableHeightM + 0.17, 0.44];
   return { p, q: qFacing([0, 1, 0], norm([eyes[0] - p[0], 0.25 * (eyes[1] - p[1]), eyes[2] - p[2]])), ...closedFor(grip) };
 };
-/** The fan turned to face the men. */
+/** A thing turned to face the men: the card fan's faces straight down the table from the player, the hand raised nearer his shoulder so the wrist bends no more than a living one. */
 export const showPose = (side: HandSide, c: ShowcaseConfig, grip: Grip): HandPose => {
+  if (grip.up) return fanUp(side, grip, [sideX(side) * FAN_UP.show.out, c.seat.tableHeightM + FAN_UP.show.above, FAN_UP.show.z], [0, 0, -1], FAN_UP.showLeanDeg[side]);
   const p: Vec3 = [sideX(side) * 0.1, c.seat.tableHeightM + 0.19, 0.4];
   return { p, q: qFacing([0, 1, 0], [0, 0, -1]), ...closedFor(grip) };
 };
