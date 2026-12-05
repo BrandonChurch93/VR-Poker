@@ -87,13 +87,17 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
     expect((standInBox.max[1] - standInBox.min[1]) / 2).toBeCloseTo(standInR, 6);
     expect((standInBox.min[2] + standInBox.max[2]) / 2).toBeCloseTo(pose.head[2], 6);
 
-    // Default with BUILT_FILES_ON_MAIN === true uses places.json head centre (+ pose offset) & radiusM
+    // Default with BUILT_FILES_ON_MAIN === true uses places.json head centre (+ pose offset) & tight halfSize
     expect(BUILT_FILES_ON_MAIN).toBe(true);
     const builtBox = headBox(world, "Sal");
-    const builtR = (builtBox.max[1] - builtBox.min[1]) / 2;
+    const builtHalfX = (builtBox.max[0] - builtBox.min[0]) / 2;
+    const builtHalfY = (builtBox.max[1] - builtBox.min[1]) / 2;
+    const builtHalfZ = (builtBox.max[2] - builtBox.min[2]) / 2;
     const restHead = trunkAtRest(SAL, config).head;
-    expect(builtR).toBeCloseTo(salPlaces.head.radiusM, 4);
-    expect(builtR).toBeGreaterThan(standInR);
+    expect(builtHalfX).toBeCloseTo(salPlaces.head.halfSize[0]!, 4);
+    expect(builtHalfY).toBeCloseTo(salPlaces.head.halfSize[1]!, 4);
+    expect(builtHalfZ).toBeCloseTo(salPlaces.head.halfSize[2]!, 4);
+    expect(builtHalfY).toBeGreaterThan(standInR);
     expect((builtBox.min[0] + builtBox.max[0]) / 2).toBeCloseTo(salPlaces.head.centre[0]! + (pose.head[0] - restHead[0]), 4);
     expect((builtBox.min[1] + builtBox.max[1]) / 2).toBeCloseTo(salPlaces.head.centre[1]! + (pose.head[1] - restHead[1]), 4);
     expect((builtBox.min[2] + builtBox.max[2]) / 2).toBeCloseTo(salPlaces.head.centre[2]! + (pose.head[2] - restHead[2]), 4);
@@ -153,18 +157,22 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
       expect(dist3(readStart(smoke, 0), tip155)).toBeLessThan(1e-5);
       expect(scaled.head.radiusM).toBeGreaterThan(salPlaces.head.radiusM * 1.2);
 
-      // Build headBox for the 1.55x head and verify every skin vertex is inside it
+      // Build headBox for the 1.55x head and verify every skin vertex (shifted to the same pose offset as headBox) is inside it
       const box155 = headBox(world, "Sal", config, { Sal: scaled.head });
+      const poseOff = manPose(world, "Sal").head.map((n, i) => n - trunkAtRest(SAL, config).head[i]!);
       const skin = man.head.skins[0]!.mesh;
       man.root.updateWorldMatrix(true, true);
       const v = new THREE.Vector3();
       let outside = 0;
       for (let i = 0; i < skin.geometry.attributes.position!.count; i++) {
         skin.getVertexPosition(i, v).applyMatrix4(skin.matrixWorld);
+        const vx = v.x + poseOff[0]!;
+        const vy = v.y + poseOff[1]!;
+        const vz = v.z + poseOff[2]!;
         if (
-          v.x < box155.min[0] - 1e-3 || v.x > box155.max[0] + 1e-3 ||
-          v.y < box155.min[1] - 1e-3 || v.y > box155.max[1] + 1e-3 ||
-          v.z < box155.min[2] - 1e-3 || v.z > box155.max[2] + 1e-3
+          vx < box155.min[0] - 1e-3 || vx > box155.max[0] + 1e-3 ||
+          vy < box155.min[1] - 1e-3 || vy > box155.max[1] + 1e-3 ||
+          vz < box155.min[2] - 1e-3 || vz > box155.max[2] + 1e-3
         ) outside++;
       }
       expect(outside).toBe(0);

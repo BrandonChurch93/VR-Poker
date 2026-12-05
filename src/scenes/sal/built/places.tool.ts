@@ -30,7 +30,7 @@ export interface Places {
   /** Metres, the room's own axes (x, y up, z). */
   eyes: P3;
   mouth: P3;
-  head: { centre: P3; radiusM: number };
+  head: { centre: P3; radiusM: number; halfSize: P3 };
   grip: { L: P3; R: P3 };
   cigarTip: P3 | null;
   mount: P3;
@@ -64,6 +64,7 @@ export const placesOf = (man: BuiltSal, from: { body: string; head: string }): P
   for (let i = 0; i < count; i++) room.push(skin.getVertexPosition(i, new THREE.Vector3()).applyMatrix4(skin.matrixWorld));
   const box = new THREE.Box3().setFromPoints(room);
   const centre = box.getCenter(new THREE.Vector3());
+  const halfSize = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
   const radius = Math.max(...room.map((v) => v.distanceTo(centre)));
   // A lip: the skin's points that the shape moves more than half as far as the point it moves the most.
   const lip = (shape: string): THREE.Vector3[] => {
@@ -91,7 +92,7 @@ export const placesOf = (man: BuiltSal, from: { body: string; head: string }): P
     from,
     eyes: p3(eyes),
     mouth: p3(mouth),
-    head: { centre: p3(centre), radiusM: round(radius) },
+    head: { centre: p3(centre), radiusM: round(radius), halfSize: p3(halfSize) },
     grip: { L: p3(at(man.body.holds.L)), R: p3(at(man.body.holds.R)) },
     cigarTip: tip ? (cigarTipNow(man.head, tip).map(round) as P3) : null,
     mount: p3(at(man.body.mount)),
