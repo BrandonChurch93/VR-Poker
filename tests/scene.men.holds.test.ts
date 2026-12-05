@@ -9,8 +9,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import { glassRowOf, holdsGlassAt, mayCarryGlass, sipHomeTicks } from "../src/scenes/men/holds";
-import { glassFileOf, HELD_MEN, holdFileOf, MEASURED_FILE, measureMan, type FileSet } from "../src/scenes/men/holds.tool";
+import { emptyWorld, type ManState } from "../src/core/world";
+import { performanceAt as donniePerformanceAt } from "../src/scenes/donnie/built/played";
+import { FAN_FLIP_TICKS_MOST, fanDownAt, fanFlipTicksAt, glassRowOf, holdsGlassAt, mayCarryGlass, sipHomeTicks } from "../src/scenes/men/holds";
+import { performanceAt as vincePerformanceAt } from "../src/scenes/vince/built/played";
+import { glassFileOf, HELD_MEN, holdFileOf, joinHeld, MEASURED_FILE, measureMan, type FileSet } from "../src/scenes/men/holds.tool";
 
 const SETS: readonly FileSet[] = ["rough", "film"];
 
@@ -113,4 +116,69 @@ describe("when a man is asked whether he carries his glass: in his sip, and on h
     expect(mayCarryGlass({ action: "call", actionSince: 500, cut: true, cutOf: { action: "sip" } }, 500 + home, home)).toBe(true);
     expect(mayCarryGlass({ action: "call", actionSince: 500, cut: true, cutOf: { action: "sip" } }, 500 + home + 1, home)).toBe(false);
   });
+});
+
+describe("how long ago a man's fan was laid down or taken up (B787): the ticks since `fanDown` changed", () => {
+  const k = config.clock.tickHz / config.clock.puppetStepHz;
+  const MOST = FAN_FLIP_TICKS_MOST;
+  const PLAYED = { Vince: vincePerformanceAt, Donnie: donniePerformanceAt } as const;
+
+  for (const who of HELD_MEN) {
+    it(`${who}: 0 on the tick an action of the game lays his fan down, one more each tick, ${MOST} at the most; and the same over a start that takes it up again`, async () => {
+      const man = await joinHeld(who, "rough");
+      try {
+        const names: ReadonlySet<string> = new Set(man.clips.keys());
+        const began = 4000;
+        const base = emptyWorld(config, 2).men[who];
+        const doing = (action: string, variant: number): ManState => ({ ...base, action, variant, actionSince: began, actionUntil: began + 400 * k, busyUntil: began + 400 * k, before: null, befores: [], cut: false, cutOf: null });
+        const downOn = (s: ManState, tick: number): boolean => fanDownAt(who, PLAYED[who](s, tick, k, names), man.clips);
+        // The first action of the game, by the state alone, in which his scene's rule lays the fan down, and the tick of it.
+        let found: { s: ManState; name: string; steps: number; lays: number } | null = null;
+        const never: string[] = [];
+        for (const [action, variants] of [["fold", 3], ["top up", 1], ["show his cards", 3], ["pull in the pot", 3]] as const) {
+          for (let v = 0; v < variants && !found; v += 1) {
+            const s = doing(action, v);
+            const now = PLAYED[who](s, began, k, names);
+            const steps = now.as === "PLAYS" ? (man.clips.get(now.name)?.steps ?? 0) : 0;
+            s.actionUntil = s.busyUntil = began + steps * k;
+            let lays = -1;
+            for (let step = 0; step < steps && lays < 0; step += 1) if (downOn(s, began + step * k)) lays = step;
+            if (lays < 0) never.push(`${action}.${v} (${now.as === "PLAYS" ? `${now.name}, ${steps} steps` : "holds the home pose"})`);
+            else found = { s, name: now.name, steps, lays };
+          }
+        }
+        expect(found, `${who}: an action of the game lays his fan down`).not.toBeNull();
+        const { s: lays, name, steps } = found!;
+        const flip = began + found!.lays * k;
+        expect(downOn(lays, flip - 1), `${who}: in his hand on the tick before`).toBe(false);
+        expect(steps - found!.lays, `${name}: steps with the fan down`).toBeGreaterThan(Math.ceil((MOST + 4) / k));
+        // In his hand from before the action began (the home pose) to the tick before: never changed in the ticks looked at.
+        expect(fanFlipTicksAt(who, lays, flip - 1, man.clips, names), `${who}: the tick before the fan is laid down`).toBe(MOST);
+        const counted: number[] = [];
+        for (let on = 0; on <= MOST + 4; on += 1) {
+          counted.push(fanFlipTicksAt(who, lays, flip + on, man.clips, names));
+          expect(counted[on], `${who}: ${on} ticks after ${name} laid the fan down`).toBe(Math.min(on, MOST));
+        }
+        // An action that starts over it two steps on (a cut): the fan is in his hand again from its first tick.
+        const cutAt = flip + 2 * k;
+        const before = { action: lays.action, variant: lays.variant, since: began, line: null, lineSince: 0 };
+        const calls: ManState = { ...lays, action: "call", variant: 0, actionSince: cutAt, actionUntil: cutAt + 40 * k, busyUntil: cutAt + 40 * k, before, befores: [before], cut: true, cutOf: before };
+        expect(downOn(calls, cutAt), `${who}: in his hand in the action that cut it`).toBe(false);
+        expect(fanFlipTicksAt(who, lays, cutAt - 1, man.clips, names), `${who}: the tick before the cut`).toBe(Math.min(2 * k - 1, MOST));
+        const after: number[] = [];
+        for (let on = 0; on <= MOST + 4; on += 1) {
+          after.push(fanFlipTicksAt(who, calls, cutAt + on, man.clips, names));
+          expect(after[on], `${who}: ${on} ticks after the start that took the fan up`).toBe(Math.min(on, MOST));
+        }
+        // The same start with nothing said of what was before it: nothing to count from.
+        expect(fanFlipTicksAt(who, { ...calls, before: null, befores: [], cut: false, cutOf: null }, cutAt, man.clips, names), `${who}: no start before`).toBe(MOST);
+        console.log(
+          `MEASURED ${who}: "${lays.action}" variant ${lays.variant} (${name}, ${steps} steps) lays the fan down at its step ${found!.lays}${never.length > 0 ? `; never laid down in ${never.join(", ")}` : ""}; ` +
+            `the ticks since, read on the ${MOST + 5} ticks from it: ${counted.join(" ")}; after a start ${2 * k} ticks on that takes it up: ${after.join(" ")}`,
+        );
+      } finally {
+        man.dispose();
+      }
+    }, 120000);
+  }
 });

@@ -9,15 +9,17 @@
 // pose of every action: the middle card of five stands where the middle card of the man's own fan mesh stood
 // (src/scenes/vince/puppet/props.ts, src/scenes/donnie/built/props.ts), to the millimetre.
 // No three.js is imported here.
-import type { Quat, Vec3 } from "../../core/world";
+import type { ManState, Quat, Vec3 } from "../../core/world";
 import type { Pose } from "../../core/world";
 import { qMul, qTurn, qUnit } from "../table/kinds";
 import { builtDonnieState } from "../donnie/built";
+import { performanceAt as donniePerformanceAt } from "../donnie/built/played";
 import { donniePropsStateAt } from "../donnie/built/props";
 import donnieGlass from "../donnie/built/glass.json";
 import salGlass from "../sal/built/glass.json";
 import { config } from "../../core/config";
 import { builtState as builtVinceState } from "../vince/built";
+import { performanceAt as vincePerformanceAt } from "../vince/built/played";
 import { propStateFor as vincePropStateFor } from "../vince/puppet/props";
 import vinceGlass from "../vince/built/glass.json";
 
@@ -110,6 +112,61 @@ export const fanHoldOf = (man: HeldMan, holdL: Readonly<Pose>): Pose => {
 export const fanDownAt = (man: HeldMan, now: Readonly<HeldNow>, clips: ReadonlyMap<string, { steps: number }>): boolean =>
   man === "Vince" ? !vincePropStateFor(now.name, now.step, true).showCards : donniePropsStateAt(now as never, clips as never).cards === "table";
 
+/** `fanFlipTicksAt` looks no farther back than this many ticks: at it the fan has stood as it stands for that long or longer. */
+export const FAN_FLIP_TICKS_MOST = 16;
+
+/** His slice as it stood through the start before the one it names (`before`, `befores`: world.ts), or null with none before. */
+const sliceBefore = (s: Readonly<ManState>): ManState | null => {
+  const before = s.befores && s.befores.length > 0 ? s.befores[0] : s.before;
+  if (!before) return null;
+  const rest = (s.befores ?? []).slice(1);
+  return {
+    ...s,
+    action: before.action,
+    variant: before.variant,
+    actionSince: before.since,
+    actionUntil: s.actionSince,
+    lineId: before.line,
+    lastLineId: before.line,
+    lineSince: before.lineSince,
+    lineAtStart: before.line,
+    lineSinceAtStart: before.lineSince,
+    cut: false,
+    cutOf: null,
+    before: rest[0] ?? null,
+    befores: rest,
+  };
+};
+
+/**
+ * The ticks since the man's fan was last laid down or taken up (`fanDownAt` changed): 0 on the tick it changes,
+ * 1 on the next, and FAN_FLIP_TICKS_MOST where it has stood as it stands for that long or longer (the lead's
+ * B787, Dec 5, 2026: `fanDown` hangs on the step he plays and cannot say how long ago it changed; the table
+ * moves each card between his row and his hand over some ticks with this). A function of his state and the
+ * tick alone, nothing kept between frames: what he played on each tick before this one is asked of his own
+ * scene's `performanceAt`, with his slice as it is back to the action's start and, before that, as `before`
+ * and `befores` say it was (before his first start: the home pose). Where the scene's reading of a start
+ * before differs from what was drawn then (a line begun in the middle of an action that names an act), the
+ * count is from the reading.
+ */
+export const fanFlipTicksAt = (man: HeldMan, state: Readonly<ManState>, tick: number, clips: ReadonlyMap<string, { steps: number }>, names: ReadonlySet<string>): number => {
+  const k = config.clock.tickHz / config.clock.puppetStepHz;
+  const played = man === "Vince" ? vincePerformanceAt : donniePerformanceAt;
+  const downAt = (s: Readonly<ManState>, t: number): boolean => fanDownAt(man, played(s, t, k, names), clips);
+  const down = downAt(state, tick);
+  let slice: Readonly<ManState> = state;
+  for (let ago = 1; ago <= FAN_FLIP_TICKS_MOST; ago += 1) {
+    const t = tick - ago;
+    while (t < slice.actionSince) {
+      const before = sliceBefore(slice);
+      if (!before) break;
+      slice = before;
+    }
+    if (downAt(slice, t) !== down) return ago - 1;
+  }
+  return FAN_FLIP_TICKS_MOST;
+};
+
 const GLASS_ROWS: Readonly<Record<HeldMan, Readonly<Record<string, GlassRow>>>> = { Vince: vinceGlass.performances, Donnie: donnieGlass.performances };
 
 /** The row of a man's sip that `now` plays, or null: not a sip of his, held and not played, or a clip of another length. */
@@ -144,6 +201,8 @@ export interface ManHolds<M extends HeldBody = HeldBody> {
   fanHold(holdL: Readonly<Pose>): Pose;
   /** True at the steps where his cards are not in his hand: the table lays his fan down in his row. */
   fanDown(now: Readonly<HeldNow>): boolean;
+  /** The ticks since `fanDown` last changed, from his state (`world.men.<man>`) and the tick: 0 on that tick, FAN_FLIP_TICKS_MOST at the most. */
+  fanFlipTicks(state: Readonly<ManState>, tick: number): number;
   /** The hand that lifts the glass: read `man.body.holds[glassHand]` for the carry. */
   glassHand: "L" | "R";
   /** The steps of the sip `now` plays (`grab`, `back`, `steps`), or null. */
@@ -164,6 +223,7 @@ export const heldBy = (name: HeldMan) => {
     man,
     fanHold: (holdL: Readonly<Pose>) => fanHoldOf(name, holdL),
     fanDown: (now: Readonly<HeldNow>) => fanDownAt(name, now, man.clips),
+    fanFlipTicks: (state: Readonly<ManState>, tick: number) => fanFlipTicksAt(name, state, tick, man.clips, man.names),
     glassHand: "R" as const,
     glassRow: (now: Readonly<HeldNow>, clipSteps?: number) => glassRowOf(name, now, clipSteps),
     holdsGlass: (now: Readonly<HeldNow>, clipSteps?: number) => holdsGlassAt(name, now, clipSteps),
