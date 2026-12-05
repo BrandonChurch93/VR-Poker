@@ -437,6 +437,7 @@ def through_table(H, names):
 
 # ---------------------------------------------------------------- pictures
 GROUND = json.load(open(os.path.join(HERE, "vince.json")))["proofs"]["groundRgb"]
+LAMP = json.load(open(os.path.join(HERE, "vince.json")))["proofs"]["lamp"]
 
 
 def lin8(c):
@@ -456,7 +457,7 @@ def studio(samples):
     w.use_nodes = True
     nt = w.node_tree
     bg = nt.nodes["Background"]
-    bg.inputs[0].default_value = (0.8, 0.8, 0.8, 1); bg.inputs[1].default_value = 0.5
+    bg.inputs[0].default_value = (0.8, 0.8, 0.8, 1); bg.inputs[1].default_value = LAMP["skyStrength"]
     seen = nt.nodes.new("ShaderNodeBackground")
     seen.inputs[0].default_value = tuple(lin8(c) for c in GROUND) + (1,)       # the sheets' own light grey ground (vince.json proofs.groundRgb)
     mix, lp = nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeLightPath")
@@ -465,9 +466,9 @@ def studio(samples):
     nt.links.new(mix.outputs[0], nt.nodes["World Output"].inputs["Surface"])
     sc.world = w
     L = bpy.data.lights.new("key", "AREA")
-    L.energy, L.size = 85, 2.2
+    L.energy, L.size = LAMP["watts"], LAMP["sizeM"]
     lo = bpy.data.objects.new("key", L)
-    lo.location = (1.3, -1.8, 1.3)
+    lo.location = tuple(LAMP["atM"])
     sc.collection.objects.link(lo)
     lo.rotation_euler = (Vector((0, 0, -0.03)) - lo.location).to_track_quat("-Z", "Y").to_euler()
     cam = bpy.data.cameras.new("cam")
