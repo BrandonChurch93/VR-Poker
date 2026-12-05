@@ -1,0 +1,54 @@
+{
+ "renderedFrom": {
+  "commit": "555317b804293251a47a83b4367ba934de1fa1fe",
+  "changes": 0,
+  "how": "the two head files of this commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed); the game's page draws each mesh with a material that paints the shaded normal in view space as colour (rgb = normal/2 + 0.5), using the head material's own normal picture and its scale"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2424284,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "none: the picture is normals as colour, not a lit picture",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half"
+ },
+ "face": "laughPeakHeadBack",
+ "layout": "top: rough head; bottom: film head; same camera, same face",
+ "measured": {
+  "what": "angle in degrees between rough's shaded normal and film's at the same pixel, over the pixels that are head skin in both",
+  "pixels": 470629,
+  "roughSkin": 564276,
+  "filmSkin": 470953,
+  "median": 2.04,
+  "mean": 3.97,
+  "p90": 8.29,
+  "p99": 34.47
+ },
+ "barSaidBeforeTheBake": {
+  "rest": {
+   "medianAtMost": 1.0,
+   "p90AtMost": 3.6,
+   "p99": "no larger than before (24.22)"
+  },
+  "laughsPeak": {
+   "medianAtMost": 1.2,
+   "p90AtMost": 4.5,
+   "p99": "no larger than before (34.47)"
+  },
+  "neckUnderTheJaw": "no dark smear at 3x beside the picture of 555317b8",
+  "unchanged": "points 7,522, triangles 13,952, draws 4, outline overlap said before and after"
+ },
+ "picture": "555317b8_shaded_normals_from_the_seat_x3_laughs_peak_head_back_top_rough_bottom_film.png",
+ "sha256": "226059d967edde8a25f0f1834da4b60d641cc91da2aeddf2c5e8fc8be3f68f97"
+}
