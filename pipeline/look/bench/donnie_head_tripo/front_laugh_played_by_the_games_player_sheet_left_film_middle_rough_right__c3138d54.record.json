@@ -1,0 +1,1165 @@
+{
+ "file": "front_laugh_played_by_the_games_player_sheet_left_film_middle_rough_right__c3138d54.png",
+ "layout": "strips left to right, 16 grey pixels between",
+ "view": "front",
+ "frameMm": [
+  420,
+  520
+ ],
+ "centreMm": [
+  0,
+  -40
+ ],
+ "pxPerMm": 2.0,
+ "strips": [
+  {
+   "strip": 1,
+   "sheetPanel": "F3_laugh",
+   "note": "cut from a copy of the sheet and enlarged to the view's pixels a millimetre"
+  },
+  {
+   "strip": 2,
+   "view": "front",
+   "file": "front.png",
+   "commit": "c3138d543f00fdc8996b8cdad4564d5c416bc4a3",
+   "changes": 0,
+   "head": "pipeline/heads/donnie/tripo/donnie-head.film.glb",
+   "headSha256": "2e557e6bd535b6804c16bdaa5588bc4f59d5010b4043e8b74b5bf567e5b44799",
+   "engine": "the game's page, WebGL2 in software; the game's own finished picture",
+   "pxPerMm": 2.0,
+   "eyeRow": 440.0,
+   "midColumn": 420.0,
+   "madeFrom": "960 px over 520 mm from 1.2 m, enlarged 1040/960 and cut to 840 x 1040; a near camera, so the sides of the head fall away more than on the sheet",
+   "drivenBy": "the game's own player (src/scenes/donnie/built/man.ts calls src/faces/face.ts faceAt); no shape was set by hand",
+   "row": "D2.78",
+   "rowAccents": [
+    [
+     "beat",
+     5,
+     0.42,
+     3,
+     7
+    ],
+    [
+     "beat",
+     21,
+     1,
+     3,
+     7
+    ],
+    [
+     "beat",
+     37,
+     0.94,
+     3,
+     7
+    ],
+    [
+     "brow",
+     67,
+     0.5,
+     5,
+     12
+    ],
+    [
+     "nod",
+     67,
+     3.5,
+     5,
+     9
+    ]
+   ],
+   "takePreset": "hand.before-draw",
+   "takeSeed": 1987,
+   "takeSha256": "308b2a3fb53704a82333decaaf7d1f79ea8f49f5ad693f689fe33ab746fcfee0",
+   "tick": 10,
+   "frameOfTheRow": 6,
+   "tickChosenBy": "of every 2nd tick of the row, the one where jawOpen + half the mean smile, as the player wrote them on the head, is greatest; read once, on the rough tier (the player writes the same shapes on both), and this still drawn at that tick",
+   "actionsOfDonnie": [
+    "laugh from 4508 to 4620",
+    "idle from 4620 to 4636"
+   ],
+   "shapes": {
+    "eyeBlinkLeft": 0.229,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookInLeft": 0.9,
+    "eyeSquintLeft": 0.241,
+    "eyeBlinkRight": 0.229,
+    "eyeLookDownRight": 0.9,
+    "eyeLookOutRight": 0.623,
+    "eyeSquintRight": 0.241,
+    "jawOpen": 0.678,
+    "mouthSmileLeft": 0.678,
+    "mouthSmileRight": 0.678,
+    "browInnerUp": 0.544,
+    "browOuterUpLeft": 0.67,
+    "browOuterUpRight": 0.67,
+    "cheekSquintLeft": 0.999,
+    "cheekSquintRight": 0.999,
+    "noseSneerLeft": 0.12,
+    "noseSneerRight": 0.12
+   },
+   "playedAtEachTickRead": [
+    {
+     "tick": 4,
+     "jawOpen": 0.09,
+     "smile": 0.494,
+     "lowerDown": 0,
+     "cheekSquint": 0.527,
+     "blink": 0.104
+    },
+    {
+     "tick": 6,
+     "jawOpen": 0.031,
+     "smile": 0.478,
+     "lowerDown": 0,
+     "cheekSquint": 0.523,
+     "blink": 0.152
+    },
+    {
+     "tick": 8,
+     "jawOpen": 0.027,
+     "smile": 0.478,
+     "lowerDown": 0,
+     "cheekSquint": 0.536,
+     "blink": 0.17
+    },
+    {
+     "tick": 10,
+     "jawOpen": 0.678,
+     "smile": 0.678,
+     "lowerDown": 0,
+     "cheekSquint": 0.999,
+     "blink": 0.229
+    },
+    {
+     "tick": 12,
+     "jawOpen": 0.078,
+     "smile": 0.518,
+     "lowerDown": 0,
+     "cheekSquint": 0.662,
+     "blink": 0.214
+    },
+    {
+     "tick": 14,
+     "jawOpen": 0.035,
+     "smile": 0.478,
+     "lowerDown": 0,
+     "cheekSquint": 0.536,
+     "blink": 0.17
+    },
+    {
+     "tick": 16,
+     "jawOpen": 0.173,
+     "smile": 0.478,
+     "lowerDown": 0,
+     "cheekSquint": 0.536,
+     "blink": 0.17
+    },
+    {
+     "tick": 18,
+     "jawOpen": 0.608,
+     "smile": 0.663,
+     "lowerDown": 0,
+     "cheekSquint": 0.968,
+     "blink": 0.226
+    },
+    {
+     "tick": 20,
+     "jawOpen": 0.071,
+     "smile": 0.455,
+     "lowerDown": 0,
+     "cheekSquint": 0.6,
+     "blink": 0.211
+    },
+    {
+     "tick": 22,
+     "jawOpen": 0.047,
+     "smile": 0.353,
+     "lowerDown": 0,
+     "cheekSquint": 0.43,
+     "blink": 0.17
+    },
+    {
+     "tick": 24,
+     "jawOpen": 0.176,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 26,
+     "jawOpen": 0.086,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 28,
+     "jawOpen": 0.039,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 30,
+     "jawOpen": 0.043,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 32,
+     "jawOpen": 0.055,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 34,
+     "jawOpen": 0.09,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 36,
+     "jawOpen": 0.314,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.333
+    },
+    {
+     "tick": 38,
+     "jawOpen": 0.137,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 1
+    },
+    {
+     "tick": 40,
+     "jawOpen": 0.012,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.8
+    },
+    {
+     "tick": 42,
+     "jawOpen": 0.078,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 44,
+     "jawOpen": 0.055,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 46,
+     "jawOpen": 0.165,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 48,
+     "jawOpen": 0.141,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 50,
+     "jawOpen": 0.004,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 52,
+     "jawOpen": 0.133,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.389,
+     "blink": 0.162
+    },
+    {
+     "tick": 54,
+     "jawOpen": 0.004,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.352,
+     "blink": 0.11
+    },
+    {
+     "tick": 56,
+     "jawOpen": 0,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.306,
+     "blink": 0.044
+    },
+    {
+     "tick": 58,
+     "jawOpen": 0,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.275,
+     "blink": 0
+    },
+    {
+     "tick": 60,
+     "jawOpen": 0,
+     "smile": 0.235,
+     "lowerDown": 0,
+     "cheekSquint": 0.206,
+     "blink": 0
+    },
+    {
+     "tick": 62,
+     "jawOpen": 0,
+     "smile": 0.131,
+     "lowerDown": 0,
+     "cheekSquint": 0.114,
+     "blink": 0
+    },
+    {
+     "tick": 64,
+     "jawOpen": 0,
+     "smile": 0.026,
+     "lowerDown": 0,
+     "cheekSquint": 0.023,
+     "blink": 0
+    },
+    {
+     "tick": 66,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 68,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 70,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 72,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 74,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 76,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 78,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 80,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 82,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 84,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 86,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 88,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 90,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 92,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 94,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 96,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 98,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 100,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 102,
+     "jawOpen": 0.063,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 104,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 106,
+     "jawOpen": 0.067,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 108,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 110,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 112,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 114,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 116,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 118,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    }
+   ],
+   "camera": {
+    "placeM": [
+     -0.3031485376482146,
+     0.956484620161672,
+     0.3883201206357707
+    ],
+    "aimM": [
+     0.8125028678065078,
+     1.2256337694265065,
+     0.03777672434156985
+    ],
+    "fovDeg": 24.450245351471505,
+    "px": [
+     960,
+     960
+    ],
+    "metresFromTheAim": 1.2,
+    "mmOverThePicturesHeight": 520,
+    "aimIs": "the middle of his two eyeballs, 40 mm down his head's own up axis"
+   },
+   "light": "the game's own, lamp on (config/look.json as the join's code has it); not the proof light of this folder's front and side pictures; the page lights the film and the rough tier each in its own way",
+   "whatWasDrawn": "the page of the join's code (agent/whole-game at 4a1e7ed3) with this commit's two head files copied into its public/assets/men/ in the place of donnie-head.film.glb and donnie-head.rough.glb, byte for byte. One line of that worktree is not the join's: in src/capture/api.ts it hands the scene to the measuring script. The game's own finished picture (still 33) of Donnie on his body in the room.",
+   "tool": "dlaugh.mjs, kept outside the branch; a copy is beside these proofs"
+  },
+  {
+   "strip": 3,
+   "view": "front",
+   "file": "front.png",
+   "commit": "c3138d543f00fdc8996b8cdad4564d5c416bc4a3",
+   "changes": 0,
+   "head": "pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+   "headSha256": "3dfdb6f05cd76bfd51d441cac8f08a374341b667733dc8ef8a4340c1d76d45c3",
+   "engine": "the game's page, WebGL2 in software; the game's own finished picture",
+   "pxPerMm": 2.0,
+   "eyeRow": 440.0,
+   "midColumn": 420.0,
+   "madeFrom": "960 px over 520 mm from 1.2 m, enlarged 1040/960 and cut to 840 x 1040; a near camera, so the sides of the head fall away more than on the sheet",
+   "drivenBy": "the game's own player (src/scenes/donnie/built/man.ts calls src/faces/face.ts faceAt); no shape was set by hand",
+   "row": "D2.78",
+   "rowAccents": [
+    [
+     "beat",
+     5,
+     0.42,
+     3,
+     7
+    ],
+    [
+     "beat",
+     21,
+     1,
+     3,
+     7
+    ],
+    [
+     "beat",
+     37,
+     0.94,
+     3,
+     7
+    ],
+    [
+     "brow",
+     67,
+     0.5,
+     5,
+     12
+    ],
+    [
+     "nod",
+     67,
+     3.5,
+     5,
+     9
+    ]
+   ],
+   "takePreset": "hand.before-draw",
+   "takeSeed": 1987,
+   "takeSha256": "308b2a3fb53704a82333decaaf7d1f79ea8f49f5ad693f689fe33ab746fcfee0",
+   "tick": 10,
+   "frameOfTheRow": 6,
+   "tickChosenBy": "of every 2nd tick of the row, the one where jawOpen + half the mean smile, as the player wrote them on the head, is greatest; read once, on the rough tier (the player writes the same shapes on both), and this still drawn at that tick",
+   "actionsOfDonnie": [
+    "laugh from 4508 to 4620",
+    "idle from 4620 to 4636"
+   ],
+   "shapes": {
+    "eyeBlinkLeft": 0.229,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookInLeft": 0.9,
+    "eyeSquintLeft": 0.241,
+    "eyeBlinkRight": 0.229,
+    "eyeLookDownRight": 0.9,
+    "eyeLookOutRight": 0.622,
+    "eyeSquintRight": 0.241,
+    "jawOpen": 0.678,
+    "mouthSmileLeft": 0.678,
+    "mouthSmileRight": 0.678,
+    "browInnerUp": 0.544,
+    "browOuterUpLeft": 0.67,
+    "browOuterUpRight": 0.67,
+    "cheekSquintLeft": 0.999,
+    "cheekSquintRight": 0.999,
+    "noseSneerLeft": 0.12,
+    "noseSneerRight": 0.12
+   },
+   "playedAtEachTickRead": [
+    {
+     "tick": 4,
+     "jawOpen": 0.09,
+     "smile": 0.494,
+     "lowerDown": 0,
+     "cheekSquint": 0.527,
+     "blink": 0.104
+    },
+    {
+     "tick": 6,
+     "jawOpen": 0.031,
+     "smile": 0.478,
+     "lowerDown": 0,
+     "cheekSquint": 0.523,
+     "blink": 0.152
+    },
+    {
+     "tick": 8,
+     "jawOpen": 0.027,
+     "smile": 0.478,
+     "lowerDown": 0,
+     "cheekSquint": 0.536,
+     "blink": 0.17
+    },
+    {
+     "tick": 10,
+     "jawOpen": 0.678,
+     "smile": 0.678,
+     "lowerDown": 0,
+     "cheekSquint": 0.999,
+     "blink": 0.229
+    },
+    {
+     "tick": 12,
+     "jawOpen": 0.078,
+     "smile": 0.518,
+     "lowerDown": 0,
+     "cheekSquint": 0.662,
+     "blink": 0.214
+    },
+    {
+     "tick": 14,
+     "jawOpen": 0.035,
+     "smile": 0.478,
+     "lowerDown": 0,
+     "cheekSquint": 0.536,
+     "blink": 0.17
+    },
+    {
+     "tick": 16,
+     "jawOpen": 0.173,
+     "smile": 0.478,
+     "lowerDown": 0,
+     "cheekSquint": 0.536,
+     "blink": 0.17
+    },
+    {
+     "tick": 18,
+     "jawOpen": 0.608,
+     "smile": 0.663,
+     "lowerDown": 0,
+     "cheekSquint": 0.968,
+     "blink": 0.226
+    },
+    {
+     "tick": 20,
+     "jawOpen": 0.071,
+     "smile": 0.455,
+     "lowerDown": 0,
+     "cheekSquint": 0.6,
+     "blink": 0.211
+    },
+    {
+     "tick": 22,
+     "jawOpen": 0.047,
+     "smile": 0.353,
+     "lowerDown": 0,
+     "cheekSquint": 0.43,
+     "blink": 0.17
+    },
+    {
+     "tick": 24,
+     "jawOpen": 0.176,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 26,
+     "jawOpen": 0.086,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 28,
+     "jawOpen": 0.039,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 30,
+     "jawOpen": 0.043,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 32,
+     "jawOpen": 0.055,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 34,
+     "jawOpen": 0.09,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 36,
+     "jawOpen": 0.314,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.333
+    },
+    {
+     "tick": 38,
+     "jawOpen": 0.137,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 1
+    },
+    {
+     "tick": 40,
+     "jawOpen": 0.012,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.8
+    },
+    {
+     "tick": 42,
+     "jawOpen": 0.078,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 44,
+     "jawOpen": 0.055,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 46,
+     "jawOpen": 0.165,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 48,
+     "jawOpen": 0.141,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 50,
+     "jawOpen": 0.004,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.395,
+     "blink": 0.17
+    },
+    {
+     "tick": 52,
+     "jawOpen": 0.133,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.389,
+     "blink": 0.162
+    },
+    {
+     "tick": 54,
+     "jawOpen": 0.004,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.352,
+     "blink": 0.11
+    },
+    {
+     "tick": 56,
+     "jawOpen": 0,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.306,
+     "blink": 0.044
+    },
+    {
+     "tick": 58,
+     "jawOpen": 0,
+     "smile": 0.314,
+     "lowerDown": 0,
+     "cheekSquint": 0.275,
+     "blink": 0
+    },
+    {
+     "tick": 60,
+     "jawOpen": 0,
+     "smile": 0.235,
+     "lowerDown": 0,
+     "cheekSquint": 0.206,
+     "blink": 0
+    },
+    {
+     "tick": 62,
+     "jawOpen": 0,
+     "smile": 0.131,
+     "lowerDown": 0,
+     "cheekSquint": 0.114,
+     "blink": 0
+    },
+    {
+     "tick": 64,
+     "jawOpen": 0,
+     "smile": 0.026,
+     "lowerDown": 0,
+     "cheekSquint": 0.023,
+     "blink": 0
+    },
+    {
+     "tick": 66,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 68,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 70,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 72,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 74,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 76,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 78,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 80,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 82,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 84,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 86,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 88,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 90,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 92,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 94,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 96,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 98,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 100,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 102,
+     "jawOpen": 0.063,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 104,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 106,
+     "jawOpen": 0.067,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 108,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 110,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 112,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 114,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 116,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    },
+    {
+     "tick": 118,
+     "jawOpen": 0,
+     "smile": 0,
+     "lowerDown": 0,
+     "cheekSquint": 0,
+     "blink": 0
+    }
+   ],
+   "camera": {
+    "placeM": [
+     -0.3028141230047373,
+     0.956686963177338,
+     0.3881820554690247
+    ],
+    "aimM": [
+     0.8128700215738526,
+     1.2257283125657321,
+     0.03766010524796679
+    ],
+    "fovDeg": 24.450245351471505,
+    "px": [
+     960,
+     960
+    ],
+    "metresFromTheAim": 1.2,
+    "mmOverThePicturesHeight": 520,
+    "aimIs": "the middle of his two eyeballs, 40 mm down his head's own up axis"
+   },
+   "light": "the game's own, lamp on (config/look.json as the join's code has it); not the proof light of this folder's front and side pictures; the page lights the film and the rough tier each in its own way",
+   "whatWasDrawn": "the page of the join's code (agent/whole-game at 4a1e7ed3) with this commit's two head files copied into its public/assets/men/ in the place of donnie-head.film.glb and donnie-head.rough.glb, byte for byte. One line of that worktree is not the join's: in src/capture/api.ts it hands the scene to the measuring script. The game's own finished picture (still 33) of Donnie on his body in the room.",
+   "tool": "dlaugh.mjs, kept outside the branch; a copy is beside these proofs"
+  }
+ ]
+}

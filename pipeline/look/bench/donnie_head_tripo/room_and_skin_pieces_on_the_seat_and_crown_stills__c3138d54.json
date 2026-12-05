@@ -1,0 +1,87 @@
+{
+ "film.rest": {
+  "headPx": 619989,
+  "roomThroughTheHeadPx": 2,
+  "skinPx": 313027,
+  "skinPiecesApartFromTheFace": 0,
+  "ofThemThickerThan2Px": [],
+  "thinnerOnesPx": 0
+ },
+ "rough.rest": {
+  "headPx": 618812,
+  "roomThroughTheHeadPx": 24,
+  "skinPx": 315587,
+  "skinPiecesApartFromTheFace": 19,
+  "ofThemThickerThan2Px": [
+   {
+    "px": 428,
+    "box": [
+     621,
+     918,
+     679,
+     939
+    ],
+    "thickPx": 12.6
+   },
+   {
+    "px": 15,
+    "box": [
+     782,
+     854,
+     784,
+     861
+    ],
+    "thickPx": 4.0
+   },
+   {
+    "px": 9,
+    "box": [
+     279,
+     903,
+     283,
+     905
+    ],
+    "thickPx": 2.8
+   }
+  ],
+  "thinnerOnesPx": 47
+ },
+ "film.crown": {
+  "headPx": 718860,
+  "roomThroughTheHeadPx": 0,
+  "skinPx": 1315,
+  "skinPiecesApartFromTheFace": 19,
+  "ofThemThickerThan2Px": [
+   {
+    "px": 640,
+    "box": [
+     813,
+     718,
+     873,
+     759
+    ],
+    "thickPx": 15.6
+   }
+  ],
+  "thinnerOnesPx": 32
+ },
+ "rough.crown": {
+  "headPx": 717554,
+  "roomThroughTheHeadPx": 0,
+  "skinPx": 2040,
+  "skinPiecesApartFromTheFace": 10,
+  "ofThemThickerThan2Px": [
+   {
+    "px": 928,
+    "box": [
+     810,
+     703,
+     876,
+     760
+    ],
+    "thickPx": 17.0
+   }
+  ],
+  "thinnerOnesPx": 31
+ }
+}
