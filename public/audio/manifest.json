@@ -5171,6 +5171,49 @@
     ]
    }
   },
+  "A6.73": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.73",
+     "seconds": 1.24,
+     "loop": null,
+     "lufs": -19.7,
+     "peakDb": -3.5,
+     "index": 0,
+     "id": "A6.73",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.73.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.12
+    },
+    "firstWordAfterSound": 0.092,
+    "words": [
+     {
+      "w": "Not",
+      "start": 0.122,
+      "end": 0.305
+     },
+     {
+      "w": "this",
+      "start": 0.386,
+      "end": 0.549
+     },
+     {
+      "w": "one.",
+      "start": 0.752,
+      "end": 0.833
+     }
+    ]
+   }
+  },
   "A6.79": {
    "kind": "line",
    "pieces": [
@@ -33924,6 +33967,98 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Fold.\" starts at 0.162 s, the file sounds from 0.03 s, 0.132 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "A6.73",
+    "piece": "A6.73",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.73.wav",
+    "gainDb": 0,
+    "seconds": 1.24,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.12
+     },
+     "firstWordAfterSound": 0.092,
+     "movedBy": {
+      "start": {
+       "w": "Not",
+       "by": 0.251,
+       "timing": 0.373,
+       "tool": 0.122
+      },
+      "end": {
+       "w": "Not",
+       "by": 0.082,
+       "timing": 0.387,
+       "tool": 0.305
+      }
+     },
+     "words": [
+      {
+       "w": "Not",
+       "start": 0.122,
+       "end": 0.305
+      },
+      {
+       "w": "this",
+       "start": 0.386,
+       "end": 0.549
+      },
+      {
+       "w": "one.",
+       "start": 0.752,
+       "end": 0.833
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.73.ogg",
+      "bytes": 10865,
+      "sha256": "2c04027cf659c19f",
+      "seconds": 1.24,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 59520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.240 s on disk against 1.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19.7,
+      "timing": "public/audio/opus/voice/A6.73.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.73.mp3",
+      "bytes": 10388,
+      "sha256": "0bf5e11f7eba715e",
+      "seconds": 1.24,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 59520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.240 s on disk against 1.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.9,
+      "timing": "public/audio/mp3/voice/A6.73.json"
+     }
+    }
    },
    {
     "id": "A6.79",
