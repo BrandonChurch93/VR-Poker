@@ -487,8 +487,8 @@
      17
     ],
     [
-     -85,
-     12
+     -83.5,
+     13.5
     ]
    ],
    "half": [
@@ -542,8 +542,8 @@
      17
     ],
     [
-     85,
-     12
+     83.5,
+     13.5
     ]
    ],
    "half": [
@@ -1843,6 +1843,7 @@
   "restBlink": 0.0,
   "note": "Shut, the lids meet meetShareUp of the way up the opening: the upper lid's travel is the template's times upperTravelTimes, then it is turned about the eye's centre so its edge ends tuckMm under that line (fading over upperFadeMm above its edge); the lower lid turns up to the line (fading over lowerFadeMm below its edge) and is brought out to the upper lid's surface plus lowerProudMm. restBlink: this share of a blink is his face at rest (F3: the upper lid lies on the top of the iris)",
   "meetShareUp": 0.38,
+  "colHalfMm": 2.0,
   "tuckMm": 1.5,
   "lowerFadeMm": 11,
   "lowerProudMm": 0.3,

@@ -711,9 +711,13 @@ def build_core(T):
         xs = np.arange(x0 - 3.0, x1 + 3.01, 1.0)
 
         def by_column(idx, Q, low, near=None):
+            # A column is the points whose place AT REST lies within colHalfMm of it, wherever a shape has carried
+            # them: the lid's rim has a point every 3.5 mm or so, and a narrower column, or one taken where the
+            # points have moved to, can miss the rim and read a row further from the eye as the lid's edge. That
+            # sent single rim points several millimetres too far (a wedge of lid in the iris in the scowl).
             out = np.full(len(xs), np.nan)
             for j, x in enumerate(xs):
-                u = idx[np.abs(Q[idx, 0] - x) < 1.2]
+                u = idx[np.abs(P[idx, 0] - x) < ld["colHalfMm"]]
                 if near is not None and len(u):
                     u = u[np.linalg.norm(P[u] - c, axis=1) < near]
                 if len(u):

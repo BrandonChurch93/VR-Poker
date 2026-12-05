@@ -141,6 +141,11 @@ def main():
         light.visible_glossy = False
         world.cycles_visibility.glossy = False
         ground.visible_glossy = False
+        # nor the head itself: turned aside, a wet eye showed the lit skin of the nose and lid as a brown wedge lying in
+        # the pupil. (The page's coat mirrors lamps and surroundings, not the model's own skin.)
+        for o in new:
+            if o.type == "MESH":
+                o.visible_glossy = False
     # the wide lamp, about 70 degrees across from the head, lies in a wet eye as a grey patch over the whole iris. What
     # the surfaces mirror is a small lamp instead (mirrorLamp): it gives no light to the clay's colour, only the gleam.
     ML = SHOTS.get("mirrorLamp")
