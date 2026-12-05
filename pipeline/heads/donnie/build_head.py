@@ -3731,6 +3731,15 @@ def main():
                                 names=np.array(core["names"]), shapes=np.stack([core["shapes"][n] for n in core["names"]]).astype(np.float32),
                                 only=core["only"].astype(str), eyeC=core["eyeC"], mustV=m["V"], mustTri=np.array([b[0] for b in m["binds"]]), mustW=np.array([b[1] for b in m["binds"]]), mustShapes=np.stack([full[n] for n in core["names"]]).astype(np.float32),
                                 polys=np.array([p + (-1,) * (4 - len(p)) for p in core["polys"]]))
+    nf = D["tiers"]["rough"].get("normalFromFilm")
+    if nf and nf.get("on", True) and "--no-normal-from-film" not in argv:
+        # the rough skin's normal picture is film's shading, read where each texel lies (lead's B918); the tool stands alone
+        import bake_normal
+        S = dict(bake_normal.DEFAULT)
+        S.update({k: v for k, v in nf.items() if k in S})
+        rough = os.path.join(out_dir, "donnie-head.rough.glb")
+        record["rough"]["normalFromFilm"] = bake_normal.bake(os.path.join(out_dir, "donnie-head.film.glb"), rough, rough, S)
+        record["rough"]["bytes"] = os.path.getsize(rough)
     record["hairBuiltBy"] = "hair_build.py and hair.json (the hair builder's)" if hb else "build_head.py (--own-hair)"
     if hb:
         record["hairRecord"] = hb.RECORD
