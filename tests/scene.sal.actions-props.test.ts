@@ -22,6 +22,7 @@ import { SAL } from "../src/scenes/sal/character";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { system as tableSystem } from "../src/scenes/table";
 import {
+  FAN_WAY_TICKS,
   dealCard,
   fanCardPose,
   holdPoseOf,
@@ -570,8 +571,22 @@ describe("Call 254: Sal prop-interaction audit (puff, tap-ash, look-at-his-cards
         expect(y).toBeLessThan(TABLE.feltY + 0.002);
       }
 
-      // Post-action rest (tick >= actionUntil): cleanly back in Sal's left hand fan
-      tableSystem.draw!(world, frame(40 * 4, "film"));
+      // Between tick actionUntil and FAN_WAY_TICKS after it the cards are on their way up from the row (the lead's
+      // B832 (1)): over the felt at every tick, and each drawn height no lower than the one before.
+      let wayYs = readSalCardYs();
+      for (let tick = 40 * 4; tick <= 40 * 4 + FAN_WAY_TICKS; tick++) {
+        tableSystem.draw!(world, frame(tick, "film"));
+        const ys = readSalCardYs();
+        ys.forEach((y, i) => {
+          expect(y, `card.${i} over the felt on its way up at tick ${tick}`).toBeGreaterThan(TABLE.feltY + 0.002);
+          expect(y, `card.${i} no lower than a tick before at tick ${tick}`).toBeGreaterThanOrEqual(wayYs[i]!);
+        });
+        wayYs = ys;
+      }
+
+      // Post-action rest: back in Sal's left hand fan once the cards' way up from the row is gone
+      // (FAN_WAY_TICKS ticks from tick actionUntil, the lead's B785 (4): no card goes the whole way in one tick).
+      tableSystem.draw!(world, frame(40 * 4 + FAN_WAY_TICKS, "film"));
       for (const y of readSalCardYs()) expect(y).toBeGreaterThan(TABLE.feltY + 0.12);
     });
   });

@@ -21,27 +21,27 @@
           "step": 0
         },
         "padsMm": {
-          "thumb": 64.6,
-          "index": 103.2,
+          "thumb": 66.7,
+          "index": 103.7,
           "middle": 83.5,
-          "ring": 89.3,
-          "little": 105.5
+          "ring": 88.4,
+          "little": 104.1
         },
-        "nearestPadLeastMm": 55.3,
-        "nearestPadMostMm": 96.1,
-        "handDeepestMm": 2.4,
+        "nearestPadLeastMm": 57.4,
+        "nearestPadMostMm": 98.2,
+        "handDeepestMm": 2.8,
         "heldStepsInBar": 0,
         "deepest": {
-          "name": "vince.act.C6.21.1",
-          "step": 17,
-          "nearestPadMm": 64.6,
-          "handDeepestMm": 2.4
+          "name": "vince.action.show-his-cards.1",
+          "step": 1,
+          "nearestPadMm": 78,
+          "handDeepestMm": 2.8
         },
         "farthest": {
           "name": "vince.action.pull-in-the-pot.1",
           "step": 18,
-          "nearestPadMm": 96.1,
-          "handDeepestMm": 2.5
+          "nearestPadMm": 98.2,
+          "handDeepestMm": 3.4
         }
       },
       "film": {
@@ -53,27 +53,27 @@
           "step": 0
         },
         "padsMm": {
-          "thumb": 61.4,
-          "index": 101.8,
-          "middle": 83,
-          "ring": 89.6,
-          "little": 105.7
+          "thumb": 63.6,
+          "index": 102.5,
+          "middle": 82.8,
+          "ring": 88.7,
+          "little": 104.2
         },
-        "nearestPadLeastMm": 53.6,
-        "nearestPadMostMm": 89.4,
-        "handDeepestMm": 2.4,
+        "nearestPadLeastMm": 55.7,
+        "nearestPadMostMm": 91.6,
+        "handDeepestMm": 2.8,
         "heldStepsInBar": 0,
         "deepest": {
-          "name": "vince.act.C6.21.1",
-          "step": 17,
-          "nearestPadMm": 61.4,
-          "handDeepestMm": 2.4
+          "name": "vince.action.show-his-cards.1",
+          "step": 1,
+          "nearestPadMm": 73.5,
+          "handDeepestMm": 2.8
         },
         "farthest": {
-          "name": "vince.action.pull-in-the-pot.1",
-          "step": 18,
-          "nearestPadMm": 89.4,
-          "handDeepestMm": 2.5
+          "name": "vince.action.fold.1",
+          "step": 4,
+          "nearestPadMm": 91.6,
+          "handDeepestMm": 3.9
         }
       }
     },

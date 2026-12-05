@@ -580,3 +580,22 @@ Code `15944a3bb12b14ba4c6614e75cb4b4437bf033f2`. Proofs in `pipeline/look/bench/
 - The rim's flat sides (the lead's B726, 3). MEASURED in the two props files: the glass's top ring has 32 sides
   on film and 18 on rough. WORKED OUT, not read off a picture: with the rim 141 px wide from the seat at 2720
   the outline's largest step off a true round is 1.07 px on rough and 0.34 px on film (3.2 and 1.0 px at 3x).
+
+## Pass 33 (Dec 5, 2026): the tumbler's foot, its lip, the whiskey's wall (B736 2a, 2b, 2c)
+
+Code `25560e3db273b475051708dd9f6d423880d07dae`. Proofs in `pipeline/look/bench/table_pass33/` (the ten views and
+pairs of pass 32, and four before/after pairs from the seat against pass 32's stills, film and rough).
+
+- What changed: the glass's picture (the foot's paint from 2.5 to 22 mm up, 0.259 of its height; the lip painted
+  warm) and the whiskey's shader (glow to 30 mm over the inner floor, the wall lighter in the 12 mm under its top).
+- MEASURED on the close view (1280x720, x 425 to 465, rows of 8 px), film then rough, then V1 (x 1960 to 2010):
+  wall's middle (109,59,20), (113,62,22); V1 (110,49,11) to (115,50,10).
+  wall just over the foot (157,83,34), (179,101,49); V1 (186,91,10) to (220,134,33).
+  the foot's band (178..188, 115..139, 74..106), 23 to 43 in 100 over 200; rough (196..203, 133..153, 93..120),
+  36 to 45; V1 (170..214, 116..179, 58..145), 24 to 70 in 100 in the same column.
+- From the seat (2720x1530), the left glass, column x 945 to 975: the foot is 22 px of the glass's about 96
+  (0.23); V1's 44 of 215 (0.20).
+- Still differs from V1: V1's foot has one dark patch and an amber edge of (190,119,63) under its patches, mine
+  ends in a thin edge of (107,83,44); V1's wall just over the foot has 28 to 69 in 100 over 200 (points of
+  light), mine 8; my wall's blue is 9 to 24 over V1's; my wall is straight where V1's narrows; on rough a dark
+  wedge lies on the left glass's whiskey (in pass 32's still too; cause UNKNOWN).
