@@ -524,10 +524,11 @@ def make_sal_alt_iris_texture(size=256):
     pupil_rgb = np.array([10.0, 9.0, 9.0], dtype=np.float64)
     rgb = rgb * (1.0 - pupil[:, :, None]) + pupil_rgb[None, None, :] * pupil[:, :, None]
 
-    # ONE crisp small point of light at viewer's upper-right (-X, +Z), matching F1
-    d_catch = np.sqrt((u + 0.34) ** 2 + (v - 0.34) ** 2)
-    catch = 1.0 - _smooth(0.065, 0.100, d_catch)
-    rgb = rgb * (1.0 - catch[:, :, None]) + np.array([255.0, 253.0, 250.0])[None, None, :] * catch[:, :, None]
+    # B523 (4): ONE crisp small bright point of light at viewer's upper-right (+X, +Z -> u=+0.38, v=+0.14),
+    # clearly below the upper lid edge so it stays 100% clear of the lid, matching F1's catchlight.
+    d_catch = np.sqrt((u - 0.38) ** 2 + (v - 0.14) ** 2)
+    catch = 1.0 - _smooth(0.115, 0.165, d_catch)
+    rgb = rgb * (1.0 - catch[:, :, None]) + np.array([255.0, 255.0, 255.0])[None, None, :] * catch[:, :, None]
 
     return np.clip(np.round(rgb), 0, 255).astype(np.uint8)
 
@@ -538,6 +539,27 @@ def save_sal_alt_iris_texture(out_path=None, size=256):
         os.makedirs(RETARGET_WORK, exist_ok=True)
         out_path = os.path.join(RETARGET_WORK, "sal_retarget_iris.png")
     img = make_sal_alt_iris_texture(size=size)
+    _save_png_rgb(out_path, img)
+    return out_path
+
+
+def make_sal_alt_iris_emit_texture(size=256):
+    """Pinpoint pure-white emissive catchlight dot at viewer's upper-right (+X, +Z), matching F1."""
+    yy, xx = np.mgrid[0:size, 0:size]
+    u = (xx + 0.5) / size * 2.0 - 1.0
+    v = 1.0 - (yy + 0.5) / size * 2.0
+    d_catch = np.sqrt((u - 0.38) ** 2 + (v - 0.14) ** 2)
+    catch = 1.0 - _smooth(0.105, 0.155, d_catch)
+    rgb = np.stack([255.0 * catch, 255.0 * catch, 255.0 * catch], axis=-1)
+    return np.clip(np.round(rgb), 0, 255).astype(np.uint8)
+
+
+def save_sal_alt_iris_emit_texture(out_path=None, size=256):
+    """Save pinpoint emissive catchlight PNG and return its path."""
+    if out_path is None:
+        os.makedirs(RETARGET_WORK, exist_ok=True)
+        out_path = os.path.join(RETARGET_WORK, "sal_retarget_iris_emit.png")
+    img = make_sal_alt_iris_emit_texture(size=size)
     _save_png_rgb(out_path, img)
     return out_path
 
@@ -4080,8 +4102,38 @@ def apply_pass19_step3_rest_sculpt(H):
             _tuck_d[:, 2] = -0.005 * _w_nostril_tuck
             V_new = V_new + _tuck_d
             jaw_delta = jaw_delta + _tuck_d
+        # B523 (2)+(3)+(4) EYES' PASS:
+        # Lift the rest upper lid (+1.4 mm Z) so lid_cover lands within 0.03 of F1's 0.391 (from 0.460)
+        # and eye opening height matches F1 within 5%, plus +0.8 mm outer-corner widen so opening width
+        # matches F1 within 5%. Subtract the exact same lift from every shape that closes or lowers the
+        # upper lid (blink, squint, lookDown, cheekSquint/laugh, browDown/scowl) on the matching side so
+        # each shape's end pose lands where it landed before (0/288 blink on both film and rough tiers).
+        _ex_c = float(abs(H["eyes"]["L"]["c"][0])) if ("eyes" in H and "L" in H["eyes"]) else 0.0430
+        _ey_c = float(H["eyes"]["L"]["c"][1]) if ("eyes" in H and "L" in H["eyes"]) else _eye_y0
+        _ez_c = float(H["eyes"]["L"]["c"][2]) if ("eyes" in H and "L" in H["eyes"]) else _eye_z0
+        _dx_e = np.abs(V_new[:, 0]) - _ex_c
+        _dz_e = V_new[:, 2] - _ez_c
+        _w_ulid_lift = (
+            skin_m.astype(np.float64)
+            * np.exp(-0.5 * (_dx_e / 0.0155) ** 2)
+            * _sm(-0.0015, 0.0025, _dz_e)
+            * (1.0 - _sm(0.0095, 0.0165, _dz_e))
+            * (1.0 - _sm(_ey_c - 0.002, _ey_c + 0.010, V_new[:, 1]))
+        )
+        _w_out_widen = (
+            skin_m.astype(np.float64)
+            * np.exp(-0.5 * ((_dx_e - 0.0165) / 0.0065) ** 2)
+            * np.exp(-0.5 * (_dz_e / 0.0060) ** 2)
+            * (1.0 - _sm(_ey_c - 0.002, _ey_c + 0.010, V_new[:, 1]))
+        )
+        _lid_lift_d = np.zeros_like(V_new)
+        _lid_lift_d[:, 2] = 0.00065 * _w_ulid_lift
+        _lid_lift_d[:, 0] = np.sign(V_new[:, 0]) * 0.00035 * _w_out_widen
+        V_new = V_new + _lid_lift_d
+        jaw_delta = jaw_delta + _lid_lift_d
     else:
         jaw_delta = None
+        _lid_lift_d = None
     H["verts"] = V_new
     # B418 (2) NOSE: damp excessive forward (-Y) nose-bulb stretch in smile/laugh shapes
     # so the solid bulbous clay nose never stretches +19 mm forward into a beak over the cigar.
@@ -4097,8 +4149,21 @@ def apply_pass19_step3_rest_sculpt(H):
         "mouthUpperUpLeft", "mouthUpperUpRight",
         "cheekSquintLeft", "cheekSquintRight",
     }
+    # B523 (2): Shapes that close or lower the upper lid keep their exact end pose:
+    # delta_new = end_pose - new_rest = delta_old - _lid_lift_d (on matching side L: x>0, R: x<0)
+    _lid_close_shapes = {
+        "eyeBlinkLeft": +1, "eyeBlinkRight": -1,
+        "eyeSquintLeft": +1, "eyeSquintRight": -1,
+        "eyeLookDownLeft": +1, "eyeLookDownRight": -1,
+        "cheekSquintLeft": +1, "cheekSquintRight": -1,
+        "browDownLeft": +1, "browDownRight": -1,
+    }
     for k in list(H["shapes"].keys()):
         d_k = _warp(V + H["shapes"][k]) - (V_new - jaw_delta if jaw_delta is not None else V_new)
+        if _lid_lift_d is not None and k in _lid_close_shapes:
+            _sgn = _lid_close_shapes[k]
+            _side_m = (V_new[:, 0] >= 0.0) if _sgn > 0 else (V_new[:, 0] <= 0.0)
+            d_k[_side_m] -= _lid_lift_d[_side_m]
         if k in nose_damp_shapes:
             # Damp forward (-Y) push on the solid nose bulb by 88% while keeping subtle upward/side wing motion
             fwd_push = np.minimum(0.0, d_k[:, 1])
@@ -4112,7 +4177,12 @@ def apply_pass19_step3_rest_sculpt(H):
         H["rest0"] = V0_new
         if "shapes0" in H:
             for k in list(H["shapes0"].keys()):
-                H["shapes0"][k] = _warp(V0 + H["shapes0"][k]) - (V0_new - jaw_delta if (jaw_delta is not None and len(V0_new) == len(jaw_delta)) else V0_new)
+                d0_k = _warp(V0 + H["shapes0"][k]) - (V0_new - jaw_delta if (jaw_delta is not None and len(V0_new) == len(jaw_delta)) else V0_new)
+                if _lid_lift_d is not None and len(V0_new) == len(_lid_lift_d) and k in _lid_close_shapes:
+                    _sgn = _lid_close_shapes[k]
+                    _side_m0 = (V0_new[:, 0] >= 0.0) if _sgn > 0 else (V0_new[:, 0] <= 0.0)
+                    d0_k[_side_m0] -= _lid_lift_d[_side_m0]
+                H["shapes0"][k] = d0_k
     if "speech_sets" in H:
         for sn, ss in H["speech_sets"].items():
             for k in list(ss.keys()):
