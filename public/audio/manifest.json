@@ -15516,6 +15516,89 @@
     ]
    }
   },
+  "C5.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C5.04",
+     "seconds": 3.85,
+     "loop": null,
+     "lufs": -17.7,
+     "peakDb": -1.5,
+     "index": 0,
+     "id": "C5.04",
+     "take": 1,
+     "source": "audio/voice/cuts/C5.04.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.73
+    },
+    "firstWordAfterSound": 0.07,
+    "words": [
+     {
+      "w": "My",
+      "start": 0.1,
+      "end": 0.201
+     },
+     {
+      "w": "drink!",
+      "start": 0.401,
+      "end": 0.782
+     },
+     {
+      "w": "That",
+      "start": 1.303,
+      "end": 1.424
+     },
+     {
+      "w": "was",
+      "start": 1.484,
+      "end": 1.564
+     },
+     {
+      "w": "a",
+      "start": 1.644,
+      "end": 1.664
+     },
+     {
+      "w": "full...",
+      "start": 1.805,
+      "end": 2.045
+     },
+     {
+      "w": "that",
+      "start": 2.426,
+      "end": 2.567
+     },
+     {
+      "w": "was",
+      "start": 2.627,
+      "end": 2.707
+     },
+     {
+      "w": "half",
+      "start": 2.827,
+      "end": 3.068
+     },
+     {
+      "w": "a",
+      "start": 3.188,
+      "end": 3.208
+     },
+     {
+      "w": "drink!",
+      "start": 3.289,
+      "end": 3.569
+     }
+    ]
+   }
+  },
   "C5.05": {
    "kind": "line",
    "pieces": [
@@ -77389,6 +77472,138 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Ohh!\" starts at 0.262 s, the file sounds from 0.03 s, 0.232 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "C5.04",
+    "piece": "C5.04",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C5.04.wav",
+    "gainDb": 0,
+    "seconds": 3.85,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.73
+     },
+     "firstWordAfterSound": 0.07,
+     "movedBy": {
+      "start": {
+       "w": "full...",
+       "by": 0.085,
+       "timing": 1.89,
+       "tool": 1.805
+      },
+      "end": {
+       "w": "My",
+       "by": 0.129,
+       "timing": 0.33,
+       "tool": 0.201
+      }
+     },
+     "words": [
+      {
+       "w": "My",
+       "start": 0.1,
+       "end": 0.201
+      },
+      {
+       "w": "drink!",
+       "start": 0.401,
+       "end": 0.782
+      },
+      {
+       "w": "That",
+       "start": 1.303,
+       "end": 1.424
+      },
+      {
+       "w": "was",
+       "start": 1.484,
+       "end": 1.564
+      },
+      {
+       "w": "a",
+       "start": 1.644,
+       "end": 1.664
+      },
+      {
+       "w": "full...",
+       "start": 1.805,
+       "end": 2.045
+      },
+      {
+       "w": "that",
+       "start": 2.426,
+       "end": 2.567
+      },
+      {
+       "w": "was",
+       "start": 2.627,
+       "end": 2.707
+      },
+      {
+       "w": "half",
+       "start": 2.827,
+       "end": 3.068
+      },
+      {
+       "w": "a",
+       "start": 3.188,
+       "end": 3.208
+      },
+      {
+       "w": "drink!",
+       "start": 3.289,
+       "end": 3.569
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C5.04.ogg",
+      "bytes": 33574,
+      "sha256": "8dc99e2d47125e35",
+      "seconds": 3.85,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 184800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.850 s on disk against 3.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -17.7,
+      "timing": "public/audio/opus/voice/C5.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C5.04.mp3",
+      "bytes": 31316,
+      "sha256": "14ebc8db93cb1112",
+      "seconds": 3.85,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 184800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.850 s on disk against 3.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18,
+      "timing": "public/audio/mp3/voice/C5.04.json"
+     }
+    }
    },
    {
     "id": "C5.05",

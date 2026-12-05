@@ -63347,6 +63347,154 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:03 PM MT",
    "file": "out/work/sound/rest-cuts/rest.G5.m11.take1.remake/G5.13.wav"
+  },
+  "a4902244a66a1b43afa2948435ddbdda157f6baddce8dd3c6987c9974e22ce60:small.en": {
+   "text": "my drink that was a full that was half a drink",
+   "words": [
+    {
+     "w": "my",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.138
+    },
+    {
+     "w": "drink",
+     "start": 0.32,
+     "end": 0.82,
+     "p": 0.904
+    },
+    {
+     "w": "that",
+     "start": 0.82,
+     "end": 1.48,
+     "p": 0.411
+    },
+    {
+     "w": "was",
+     "start": 1.48,
+     "end": 1.64,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 1.64,
+     "end": 1.78,
+     "p": 0.929
+    },
+    {
+     "w": "full",
+     "start": 1.78,
+     "end": 2.08,
+     "p": 0.832
+    },
+    {
+     "w": "that",
+     "start": 2.08,
+     "end": 2.62,
+     "p": 0.788
+    },
+    {
+     "w": "was",
+     "start": 2.62,
+     "end": 2.78,
+     "p": 0.998
+    },
+    {
+     "w": "half",
+     "start": 2.78,
+     "end": 3.1,
+     "p": 0.994
+    },
+    {
+     "w": "a",
+     "start": 3.1,
+     "end": 3.3,
+     "p": 0.996
+    },
+    {
+     "w": "drink",
+     "start": 3.3,
+     "end": 3.62,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:04 PM MT",
+   "file": "audio/voice/source/C5.04.take1.wav"
+  },
+  "cc61d23591592d4417a43f484ae94cbad766b38c2b302fa153e69af986a2ad8a:small.en": {
+   "text": "My drink! That was a full, that was half a drink!",
+   "words": [
+    {
+     "w": "My",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.489
+    },
+    {
+     "w": "drink!",
+     "start": 0.26,
+     "end": 0.76,
+     "p": 0.957
+    },
+    {
+     "w": "That",
+     "start": 1.28,
+     "end": 1.42,
+     "p": 0.964
+    },
+    {
+     "w": "was",
+     "start": 1.42,
+     "end": 1.56,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 1.56,
+     "end": 1.74,
+     "p": 0.743
+    },
+    {
+     "w": "full,",
+     "start": 1.74,
+     "end": 2,
+     "p": 0.933
+    },
+    {
+     "w": "that",
+     "start": 2.32,
+     "end": 2.56,
+     "p": 0.962
+    },
+    {
+     "w": "was",
+     "start": 2.56,
+     "end": 2.72,
+     "p": 0.999
+    },
+    {
+     "w": "half",
+     "start": 2.72,
+     "end": 3.02,
+     "p": 0.977
+    },
+    {
+     "w": "a",
+     "start": 3.02,
+     "end": 3.24,
+     "p": 0.986
+    },
+    {
+     "w": "drink!",
+     "start": 3.24,
+     "end": 3.54,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:05 PM MT",
+   "file": "out/work/sound/rest-cuts/C5.04.take1/C5.04.wav"
   }
  },
  "rows": {
@@ -89213,6 +89361,64 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:03 PM MT"
+  },
+  "C5.04": {
+   "id": "C5.04",
+   "piece": "rest9",
+   "take": "C5.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "My drink! That was a full... that was half a drink!",
+   "cut": {
+    "file": "audio/voice/source/C5.04.take1.wav",
+    "start": 0.07,
+    "end": 3.92
+   },
+   "sha256": "cc61d23591592d44",
+   "first": {
+    "model": "small.en",
+    "heard": "My drink! That was a full, that was half a drink!",
+    "pass": true,
+    "want": [
+     "my",
+     "drink",
+     "that",
+     "was",
+     "a",
+     "full",
+     "that",
+     "was",
+     "half",
+     "a",
+     "drink"
+    ],
+    "got": [
+     "my",
+     "drink",
+     "that",
+     "was",
+     "a",
+     "full",
+     "that",
+     "was",
+     "half",
+     "a",
+     "drink"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:05 PM MT"
   }
  }
 }
