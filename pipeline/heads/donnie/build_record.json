@@ -493,8 +493,8 @@
   }
  },
  "film": {
-  "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 9063568,
+  "file": "/tmp/w/inv2/donnie-head.film.glb",
+  "bytes": 9062176,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -503,7 +503,7 @@
    "brow_R": 270,
    "brow_L": 270,
    "mustache": 1152,
-   "hair": 9811,
+   "hair": 9781,
    "fringe": 750,
    "eyeball_L": 434,
    "eyeball_R": 434
@@ -1586,8 +1586,8 @@
   }
  },
  "rough": {
-  "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2854808,
+  "file": "/tmp/w/inv2/donnie-head.rough.glb",
+  "bytes": 2854580,
   "blenderPoints": {
    "head": 4789,
    "teeth_upper": 293,
@@ -1596,7 +1596,7 @@
    "brow_R": 60,
    "brow_L": 60,
    "mustache": 160,
-   "hair": 1150,
+   "hair": 1144,
    "fringe": 225,
    "eyeball_L": 110,
    "eyeball_R": 110

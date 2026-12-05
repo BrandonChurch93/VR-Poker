@@ -1082,7 +1082,14 @@ class Skin:
         return (np.array(hit), np.array(n), fi) if hit is not None else (None, None, None)
 
     def nearest(self, p):
+        """The nearest place on the skin. Where that place lies on an edge or a corner that several triangles share,
+        all of them are equally near and which one the search names depends on the order the search tree was built in,
+        which changes when any point of the skin moves, however far away. The triangle first in the skin's own list
+        is taken, so a piece laid here does not move when the lips do."""
         hit, n, fi, dist = self.bvh.find_nearest(Vector(p))
+        for h2, n2, f2, d2 in self.bvh.find_nearest_range(Vector(p), dist + 1e-4):
+            if f2 < fi and d2 <= dist + 1e-5:
+                hit, n, fi = h2, n2, f2
         return np.array(hit), np.array(n), fi, dist
 
     def bind(self, hit, fi):
