@@ -36,7 +36,14 @@ import {
   type PlayerWallet,
   type ShopItemId,
 } from "../src/shop";
-import { ACTIVE_PROP_SLOTS, buildShopScene } from "../src/shop/draw3d";
+import { buildShopScene as buildShopSceneAlone } from "../src/shop/draw3d";
+import { MAX_DRAWN_THINGS } from "../src/shop/things";
+import { drawnCountOf, withTable } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
+// things on the menu the shop draws a model for eleven; the other seven are the table's own things.
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 
 // ---------------------------------------------------------------------------
 // Shared test helpers (3D stage, mock canvas, GPU disposal tracker, Store)
@@ -203,10 +210,11 @@ const assertAllDisposedOnce = (
 
 const assertZeroDuplicateOrOrphanedProps = (
   activePropsGroup: THREE.Group,
-  boughtCount: number,
+  bought: readonly { item: string }[],
   label: string,
 ): void => {
-  const expectedCount = Math.min(boughtCount, ACTIVE_PROP_SLOTS.length);
+  // One model for each bought thing that is the shop's to draw, up to the most the shop draws at once.
+  const expectedCount = Math.min(drawnCountOf(bought), MAX_DRAWN_THINGS);
   expect(activePropsGroup.children.length, `${label}: activePropsGroup child count`).toBe(
     expectedCount,
   );
@@ -216,7 +224,7 @@ const assertZeroDuplicateOrOrphanedProps = (
     expect(seenObjects.has(child), `${label}: duplicate Object3D instance`).toBe(false);
     seenObjects.add(child);
     const posKey = `${child.position.x.toFixed(4)},${child.position.y.toFixed(4)},${child.position.z.toFixed(4)}`;
-    expect(seenPosKeys.has(posKey), `${label}: two props occupying same slot ${posKey}`).toBe(
+    expect(seenPosKeys.has(posKey), `${label}: two props at the same place ${posKey}`).toBe(
       false,
     );
     seenPosKeys.add(posKey);
@@ -523,7 +531,7 @@ const runThreeNightLiveSession = (opts: {
         drawer.draw(engine.world, makeFrame(frameIdx++), shopEng.menu, shopEng.availableDollars);
         assertZeroDuplicateOrOrphanedProps(
           drawer.activePropsGroup,
-          boughtCount,
+          engine.world.shop.bought,
           `night ${n + 1} tick ${engine.world.tick}`,
         );
       }
@@ -741,7 +749,7 @@ describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrit
       drawer.draw(world, makeFrame(frameIdx++), engine.menu, engine.availableDollars);
       assertZeroDuplicateOrOrphanedProps(
         drawer.activePropsGroup,
-        idx + 1,
+        world.shop.bought,
         `after buying #${idx + 1} (${item.id})`,
       );
     }
@@ -753,7 +761,9 @@ describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrit
     expect(nonPotDollars(engine.wallet, config)).toBe(0);
     expect(engine.availableDollars).toBe(0);
     expect(engine.wallet.potDollars).toBe(100);
-    expect(drawer.activePropsGroup.children).toHaveLength(18);
+    expect(world.shop.bought).toHaveLength(18);
+    expect(drawer.activePropsGroup.children).toHaveLength(drawnCountOf(world.shop.bought));
+    expect(drawnCountOf(world.shop.bought)).toBe(11);
 
     // 2. $0 bankroll boundary: every item is unbuyable, potDollars cannot be spent, never negative
     const shortBefore = engine.raisedEvents.filter((e) => e.event === "buy.short").length;
@@ -804,7 +814,7 @@ describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrit
     engine.onNewNight();
     engine.syncWorld(world, engine.sounds.length);
     drawer.draw(world, makeFrame(frameIdx++), engine.menu, engine.availableDollars);
-    assertZeroDuplicateOrOrphanedProps(drawer.activePropsGroup, 0, "after onNewNight");
+    assertZeroDuplicateOrOrphanedProps(drawer.activePropsGroup, [], "after onNewNight");
     assertAllDisposedOnce(mountedPropsSnap, tracker, "18-prop onNewNight teardown");
 
     drawer.dispose();
@@ -890,7 +900,7 @@ describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrit
         drawer.draw(world, makeFrame(frameIdx++), sys.engine().menu, sys.engine().availableDollars);
         assertZeroDuplicateOrOrphanedProps(
           drawer.activePropsGroup,
-          0,
+          [],
           `night ${night} reset`,
         );
         assertAllDisposedOnce(prevPropsSnap, tracker, `night ${night - 1} -> ${night} prop disposal`);
@@ -1013,7 +1023,7 @@ describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrit
         drawer.draw(world, makeFrame(frameIdx++), sys.engine().menu, sys.engine().availableDollars);
         assertZeroDuplicateOrOrphanedProps(
           drawer.activePropsGroup,
-          world.shop.bought.length,
+          world.shop.bought,
           `night ${night} hand ${hand}`,
         );
       }

@@ -86,7 +86,7 @@ try {
     for (let t = 0; t < made.ticks; t++) {
       const s = sliceAt("shop", t);
       const phase = s.serve ? s.serve.phase : null;
-      if (phase && (phases.length === 0 || phases[phases.length - 1].phase !== phase)) phases.push({ phase, firstTick: t, since: s.serve.since, slot: s.bought.length, uid: s.serve.uid, item: s.serve.item });
+      if (phase && (phases.length === 0 || phases[phases.length - 1].phase !== phase)) phases.push({ phase, firstTick: t, since: s.serve.since, uid: s.serve.uid, item: s.serve.item });
       if (boughtTick < 0 && s.bought.some((b) => b.item === thing)) boughtTick = t;
     }
     const under = phases.find((p) => p.phase === "reaching_under");
@@ -95,7 +95,14 @@ try {
       errors.push(`${thing}: the take has no whole serve (phases ${phases.map((p) => p.phase).join(",") || "none"}, bought at ${boughtTick})`);
       continue;
     }
-    const landing = await page.evaluate(({ thing, slot }) => window.vrPokerShop.landing(thing, slot), { thing, slot: slide.slot });
+    // Where it comes to rest: the thing's own row in the take's world.things (the table makes it under the order's
+    // uid and carries it to a place of its choosing; the shop places nothing, the lead's ruling B357).
+    const atRest = sliceAt("things", boughtTick + Math.round(0.5 * HZ)).list.find((t) => t.id === slide.uid && t.where !== "away");
+    if (!atRest) {
+      errors.push(`${thing}: the take's world.things has no thing ${slide.uid} after the serve: the table's reader of world.shop.serve makes it, and it is not in this tree`);
+      continue;
+    }
+    const landing = { id: atRest.id, kind: atRest.kind, centre: atRest.p, q: atRest.q, where: atRest.where };
     const tickOf = (m) => (m === "under" ? Math.round((under.since + slide.since) / 2) : m === "rest" ? boughtTick + Math.round(0.5 * HZ) : slide.since + Math.round(SLIDE * (1 - Math.sqrt(1 - MOMENTS[m]))));
     for (const m of moments) {
       const frame = Math.max(0, Math.min(Math.floor((made.ticks - 1) / TICKS_PER_FRAME), Math.round(tickOf(m) / TICKS_PER_FRAME)));
@@ -103,7 +110,7 @@ try {
       const shop = sliceAt("shop", tick);
       const base = `serve.${thing}.${String(moments.indexOf(m) + 1).padStart(2, "0")}.${m}`;
       let sliding = null;
-      const common = () => ({ thing, preset, moment: m, frame, tickOfTheTake: tick, serveInTheWorld: shop.serve ?? null, boughtInTheWorld: shop.bought.map((b) => b.item), slidingAsDrawn: sliding, landsAt: landing, phases, boughtTick, take: { ticks: made.ticks, sha256: made.sha256 }, loadSeconds });
+      const common = () => ({ thing, preset, moment: m, frame, tickOfTheTake: tick, serveInTheWorld: shop.serve ?? null, boughtInTheWorld: shop.bought.map((b) => b.item), slidingThing: sliding, landsAt: landing, phases, boughtTick, take: { ticks: made.ticks, sha256: made.sha256 }, loadSeconds });
       if (lens !== "near") {
         await page.evaluate(() => window.vrPoker.setCamera(null));
         const t0 = now();
@@ -121,8 +128,8 @@ try {
         sliding = await page.evaluate(() => window.vrPokerShop.sliding());
         save(`${base}.near.${tier}.png`, near, { what: "the same frame from the place of the player's eyes through a narrower lens that stays on the felt between Sal and the thing's place", camera, ...common(), drawSeconds: +seconds(t0).toFixed(2) });
       }
-      // What the world says and what was drawn agree: a thing is drawn sliding only in the slide.
-      if ((shop.serve?.phase === "sliding") !== Boolean(sliding)) errors.push(`${thing} ${m}: the world's serve is ${shop.serve?.phase ?? "none"} and the sliding thing is ${sliding ? "drawn" : "not drawn"}`);
+      // What the world says and what is in world.things agree: the serve's thing is in the room from the slide's first tick.
+      if ((shop.serve?.phase === "sliding") !== Boolean(sliding)) errors.push(`${thing} ${m}: the world's serve is ${shop.serve?.phase ?? "none"} and the serve's thing is ${sliding ? "in world.things" : "not in world.things"}`);
     }
     rows.push({ thing, preset, ticks: made.ticks, phases, boughtTick, slideTicks: boughtTick - slide.since, landsAt: landing });
   }

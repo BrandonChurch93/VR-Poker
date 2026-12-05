@@ -1,0 +1,348 @@
+// The shop's models drawn where the things are (the lead's ruling B357, Dec 4, 2026): the table's system makes,
+// slides and takes away every bought thing in world.things; the shop draws its model at the thing's pose, held
+// or loose, places none itself, and draws nothing for the seven second copies of the table's own things.
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld, type Ctx, type FrameInfo, type Quat, type Stage, type Thing, type Vec3, type World } from "../src/core/world";
+import { BOUGHT, KINDS } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
+import { makeThing } from "../src/scenes/table/things";
+import { SHOP_ITEMS } from "../src/shop/catalog";
+import { buildShopScene } from "../src/shop/draw3d";
+import { FLARE_TIP } from "../src/shop/flare";
+import { flareTipOf } from "../src/shop/flare3d";
+import { buildShopPropMesh, buildShopThingMesh, pointInThingMesh, THING_TURN } from "../src/shop/props3d";
+import type { HouseCardState } from "../src/shop/menu";
+import {
+  drawnThings,
+  heldThing,
+  itemOfThing,
+  MAX_DRAWN_THINGS,
+  newestThingOf,
+  orderOf,
+  pointOfThing,
+  SHOP_DRAWN_KINDS,
+  SHOP_MODEL_OF_KIND,
+  thingsOfOrder,
+} from "../src/shop/things";
+import { SHOP_DRAWN_ITEMS, tableStandIn, testPlaceOf } from "./shop.things-helper";
+
+const makeStage = (): Stage => {
+  const scene = new THREE.Scene();
+  const root = new THREE.Group();
+  scene.add(root);
+  return { scene, root, tier: "rough", standIn: () => {} } as unknown as Stage;
+};
+const ctx = { config } as unknown as Ctx;
+const frame = (n = 0): FrameInfo => ({ frame: n, dt: 1 / 60, t: n / 60, diagnostic: "none" }) as unknown as FrameInfo;
+const closed: HouseCardState = { open: false, pickedUpTonight: false, category: "Buy it again", view: "grid", selectedItemId: null, hoveredItemId: null };
+const newWorld = (): World => emptyWorld(config, config.seed, "capture", "hand.before-draw");
+const SECOND_COPIES = ["lighter", "whiskey_bottle", "glass", "beer", "dice", "peanuts", "darts"];
+
+/** A turn that is no turn about one axis alone. */
+const TURNED: Quat = (() => {
+  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.7, -1.9, 0.4));
+  return [q.x, q.y, q.z, q.w];
+})();
+
+/** The model's box in the thing's own frame (the thing's `p` at the origin, its turn undone), from the model as drawn. */
+const boxInThingFrame = (model: THREE.Object3D, t: Thing): THREE.Box3 => {
+  model.updateMatrixWorld(true);
+  const undo = new THREE.Matrix4().compose(new THREE.Vector3(...t.p), new THREE.Quaternion(...t.q), new THREE.Vector3(1, 1, 1)).invert();
+  const box = new THREE.Box3();
+  const v = new THREE.Vector3();
+  model.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const at = mesh.geometry.getAttribute("position");
+    for (let i = 0; i < at.count; i++) box.expandByPoint(v.fromBufferAttribute(at, i).applyMatrix4(mesh.matrixWorld).applyMatrix4(undo));
+  });
+  return box;
+};
+
+describe("the shop's models at the pose of their things", () => {
+  it("the shop draws a model for eleven of the eighteen things and none for the seven second copies", () => {
+    expect(SHOP_DRAWN_KINDS).toHaveLength(11);
+    expect(SHOP_DRAWN_ITEMS).toHaveLength(11);
+    expect(SHOP_ITEMS.map((i) => i.id).filter((id) => !SHOP_DRAWN_ITEMS.includes(id)).sort()).toEqual([...SECOND_COPIES].sort());
+    for (const kind of SHOP_DRAWN_KINDS) expect(KINDS[kind], kind).toBeDefined();
+    // each of the eleven is the kind its order is served as
+    for (const item of SHOP_DRAWN_ITEMS) expect(SHOP_MODEL_OF_KIND[BOUGHT[item].kind]).toBe(item);
+  });
+
+  it("with all eighteen bought and made by the table, eleven models are drawn, each at its thing's place", () => {
+    const stage = makeStage();
+    const drawer = buildShopScene(stage, ctx);
+    const world = newWorld();
+    world.shop.bought = SHOP_ITEMS.map((item, i) => ({ uid: `bought.${i + 1}`, item: item.id, tick: 10 + i }));
+    // nothing of the shop's own before the table has made the things
+    drawer.draw(world, frame(0), closed, 500);
+    expect(drawer.activePropsGroup.children).toHaveLength(0);
+    tableStandIn(world);
+    drawer.draw(world, frame(1), closed, 500);
+    expect(drawer.activePropsGroup.children).toHaveLength(11);
+    for (const model of drawer.activePropsGroup.children) {
+      const t = world.things.list.find((x) => x.id === model.userData.thing) as Thing;
+      expect(t, model.name).toBeDefined();
+      expect(model.name).toBe(`shop.prop.${SHOP_MODEL_OF_KIND[t.kind]}`);
+      expect(SECOND_COPIES).not.toContain(model.userData.item);
+      const box = boxInThingFrame(model, t);
+      const mid = box.getCenter(new THREE.Vector3());
+      expect(Math.abs(mid.x), `${t.kind} middle across`).toBeLessThan(1e-6);
+      expect(Math.abs(mid.z), `${t.kind} middle along`).toBeLessThan(1e-6);
+    }
+    drawer.dispose();
+    expect(drawer.activePropsGroup.children).toHaveLength(0);
+  });
+
+  it("a model is as long as its kind's longest side, stands with its foot on the box's foot, and how far it reaches past the box is measured", () => {
+    const stage = makeStage();
+    const drawer = buildShopScene(stage, ctx);
+    const world = newWorld();
+    const rows: string[] = [];
+    let worstOver = 0;
+    SHOP_DRAWN_ITEMS.forEach((item, i) => {
+      const kind = BOUGHT[item].kind;
+      const place = testPlaceOf(i, kind);
+      makeThing(world.things, kind, place.p, { id: `bought.${i + 1}`, owner: "You", data: { bought: `bought.${i + 1}` } });
+    });
+    drawer.draw(world, frame(1), closed, 500);
+    expect(drawer.activePropsGroup.children).toHaveLength(11);
+    for (const model of drawer.activePropsGroup.children) {
+      const t = world.things.list.find((x) => x.id === model.userData.thing) as Thing;
+      const want = KINDS[t.kind].size;
+      const box = boxInThingFrame(model, t);
+      const size = box.getSize(new THREE.Vector3()).toArray();
+      const axis = want[0] >= want[1] && want[0] >= want[2] ? 0 : want[1] >= want[2] ? 1 : 2;
+      expect(size[axis], `${t.kind} longest side`).toBeCloseTo(want[axis], 5);
+      // the foot: the lowest point of the model is the bottom of the kind's box, so it stands on the felt
+      expect(box.min.y, `${t.kind} foot`).toBeCloseTo(-want[1] / 2, 5);
+      const footInRoom = t.p[1] + box.min.y;
+      expect(Math.abs(footInRoom - TABLE.feltY), `${t.kind} foot on the felt`).toBeLessThan(1e-5);
+      const over = [0, 1, 2].map((a) => Math.max(0, size[a] - want[a]));
+      worstOver = Math.max(worstOver, ...over);
+      rows.push(`${t.kind}: model ${size.map((n) => n.toFixed(3)).join(" x ")} m, kind ${want.map((n) => n.toFixed(3)).join(" x ")} m, past the box by ${over.map((n) => (n * 1000).toFixed(1)).join(", ")} mm`);
+    }
+    console.log(`The shop's models against the boxes of their kinds, MEASURED:\n${rows.join("\n")}`);
+    // No model is wider, taller or longer than its kind's box by more than this. The table's box is what a hand
+    // closes on and what lies on the felt: a model that is far past it would be drawn through its neighbours.
+    expect(worstOver).toBeLessThan(0.07);
+    drawer.dispose();
+  });
+
+  it("a model lies as its kind's row says: the rocket's head and the flare's burning end toward +x, the lens, the speakers and the blade toward +z, and the roll is the roll alone", () => {
+    // Every point of a model as it is drawn on a thing, in the model's own frame.
+    const pointsOf = (item: string): THREE.Vector3[] => {
+      const model = buildShopThingMesh(item as never);
+      model.updateMatrixWorld(true);
+      const out: THREE.Vector3[] = [];
+      model.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const at = mesh.geometry.getAttribute("position");
+        for (let i = 0; i < at.count; i++) out.push(new THREE.Vector3().fromBufferAttribute(at, i).applyMatrix4(mesh.matrixWorld));
+      });
+      return out;
+    };
+    const span = (pts: THREE.Vector3[], axis: "x" | "y" | "z"): [number, number] => [Math.min(...pts.map((p) => p[axis])), Math.max(...pts.map((p) => p[axis]))];
+    // "A bottle rocket lying on its stick, its head toward +x": the thick end (the charge and the cone) is the +x
+    // end, and the -x end is the thin stick alone.
+    const rocket = pointsOf("bottle_rocket");
+    const [r0, r1] = span(rocket, "x");
+    const thick = (from: number, to: number) => Math.max(...rocket.filter((p) => p.x >= from && p.x <= to).map((p) => Math.abs(p.z)));
+    expect(thick(r1 - 0.03, r1)).toBeGreaterThan(0.007);
+    expect(thick(r0, r0 + 0.03)).toBeLessThan(0.003);
+    // "A road flare lying, its striking end toward +x": the burning end is on the +x side of the model's middle.
+    const flare = pointsOf("flare");
+    const [f0, f1] = span(flare, "x");
+    expect(pointInThingMesh("flare", FLARE_TIP)[0]).toBeGreaterThan((f0 + f1) / 2 + 0.05);
+    expect(THING_TURN.flare).toBe(Math.PI);
+    expect(THING_TURN.bottle_rocket).toBe(Math.PI);
+    // "An instant camera, lens toward +z", "a boombox ... speakers toward +z", "clippers lying, the blade toward +z":
+    // each reaches further toward +z of its foot's middle than toward -z, and none of the three is turned.
+    for (const item of ["camera", "boombox", "clippers"]) {
+      const [z0, z1] = span(pointsOf(item), "z");
+      expect(z1, item).toBeGreaterThan(-z0);
+      expect(THING_TURN[item as keyof typeof THING_TURN], item).toBeUndefined();
+    }
+    // The roll of quarters as a thing is the roll alone, as thick one way as the other; on the card's picture two
+    // loose coins lie beside it. A loose quarter in the room is a thing of its own.
+    const roll = pointsOf("quarters");
+    const [y0, y1] = span(roll, "y");
+    const [z0, z1] = span(roll, "z");
+    expect(z1 - z0).toBeCloseTo(y1 - y0, 3);
+    const card = new THREE.Box3().setFromObject(buildShopPropMesh("quarters")).getSize(new THREE.Vector3());
+    expect(card.z).toBeGreaterThan((z1 - z0) * 1.5);
+  });
+
+  it("a thing that is turned, in the air or in a hand is drawn turned with it, the same point of the model at the thing's place", () => {
+    const stage = makeStage();
+    const drawer = buildShopScene(stage, ctx);
+    const world = newWorld();
+    const lying = makeThing(world.things, "flare", [0.1, TABLE.feltY + 0.019, 0.2], { id: "bought.1", owner: "You", data: { bought: "bought.1" } });
+    drawer.draw(world, frame(1), closed, 500);
+    const model = drawer.activePropsGroup.children[0];
+    const before = boxInThingFrame(model, lying);
+    // taken in the right hand and carried: the table writes the thing's place and turn, the shop follows
+    lying.heldBy = "right";
+    lying.where = "hand";
+    lying.p = [0.31, 1.02, 0.12] as Vec3;
+    lying.q = TURNED;
+    drawer.draw(world, frame(2), closed, 500);
+    expect(drawer.activePropsGroup.children).toHaveLength(1);
+    expect(drawer.activePropsGroup.children[0]).toBe(model);
+    const after = boxInThingFrame(model, lying);
+    for (const a of ["x", "y", "z"] as const) {
+      expect(after.min[a]).toBeCloseTo(before.min[a], 5);
+      expect(after.max[a]).toBeCloseTo(before.max[a], 5);
+    }
+    const q = model.getWorldQuaternion(new THREE.Quaternion());
+    expect(Math.abs(q.dot(new THREE.Quaternion(...TURNED)))).toBeCloseTo(1, 6);
+    drawer.dispose();
+  });
+
+  it("a thing the table puts away loses its model, which is let go of once; a thing of another kind under the same id gets a new one", () => {
+    const stage = makeStage();
+    const drawer = buildShopScene(stage, ctx);
+    const world = newWorld();
+    const t = makeThing(world.things, "camera", [0, TABLE.feltY + 0.05, 0.2], { id: "bought.1", owner: "You", data: { bought: "bought.1" } });
+    makeThing(world.things, "tonic", [0.2, TABLE.feltY + 0.08, 0.2], { id: "bought.2", owner: "You", data: { bought: "bought.2" } });
+    drawer.draw(world, frame(1), closed, 500);
+    expect(drawer.activePropsGroup.children.map((c) => c.name)).toEqual(["shop.prop.camera", "shop.prop.tonic"]);
+    const camera = drawer.activePropsGroup.children[0];
+    const tonic = drawer.activePropsGroup.children[1];
+    const let_go: number[] = [];
+    camera.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const i = let_go.push(0) - 1;
+      mesh.geometry.addEventListener("dispose", () => void let_go[i]++);
+    });
+    expect(let_go.length).toBeGreaterThan(0);
+    t.where = "away";
+    drawer.draw(world, frame(2), closed, 500);
+    expect(drawer.activePropsGroup.children).toEqual([tonic]);
+    expect(let_go.every((n) => n === 1)).toBe(true);
+    drawer.draw(world, frame(3), closed, 500);
+    expect(let_go.every((n) => n === 1)).toBe(true);
+    // the same id, another kind (a new night's first order)
+    world.things.list.splice(world.things.list.indexOf(t), 1);
+    const tonicThing = world.things.list.find((x) => x.id === "bought.2") as Thing;
+    tonicThing.kind = "hairspray";
+    drawer.draw(world, frame(4), closed, 500);
+    expect(drawer.activePropsGroup.children.map((c) => c.name)).toEqual(["shop.prop.hairspray"]);
+    expect(drawer.activePropsGroup.children[0]).not.toBe(tonic);
+    drawer.dispose();
+  });
+
+  it("hides the table's plain shape of a kind it draws, leaves the shapes of the second copies alone, and shows them again when it is taken down", () => {
+    const stage = makeStage();
+    const shapes = ["every camera", "every flare", "every lighter", "every dart", "every glass"].map((name) => {
+      const m = new THREE.Group();
+      m.name = name;
+      stage.root.add(m);
+      return m;
+    });
+    const drawer = buildShopScene(stage, ctx);
+    const world = newWorld();
+    world.shop.bought = ["camera", "lighter", "darts", "glass"].map((item, i) => ({ uid: `bought.${i + 1}`, item, tick: i }));
+    tableStandIn(world);
+    drawer.draw(world, frame(1), closed, 500);
+    expect(shapes.map((s) => s.visible)).toEqual([false, true, true, true, true]);
+    expect(drawer.activePropsGroup.children.map((c) => c.name)).toEqual(["shop.prop.camera"]);
+    drawer.dispose();
+    expect(shapes.map((s) => s.visible)).toEqual([true, true, true, true, true]);
+  });
+
+  it("draws nothing of its own for a serve: while Sal takes the money and reaches under there is no thing, and in the slide the model is where the table's thing is", () => {
+    const stage = makeStage();
+    const drawer = buildShopScene(stage, ctx);
+    const world = newWorld();
+    for (const phase of ["taking_payment", "reaching_under", "sliding"] as const) {
+      world.shop.serve = { uid: "bought.1", item: "boombox", phase, since: 5 };
+      drawer.draw(world, frame(1), closed, 500);
+      expect(drawer.activePropsGroup.children, phase).toHaveLength(0);
+      expect(stage.root.getObjectByName("shop.serve.sliding"), phase).toBeUndefined();
+    }
+    // the table makes it at Sal's edge on the slide's first tick and carries it
+    const t = makeThing(world.things, "boombox", [0, TABLE.feltY + 0.149, -0.4], { id: "bought.1", owner: "You", data: { bought: "bought.1" } });
+    drawer.draw(world, frame(2), closed, 500);
+    expect(drawer.activePropsGroup.children).toHaveLength(1);
+    const first = boxInThingFrame(drawer.activePropsGroup.children[0], t);
+    t.p = [0.3, TABLE.feltY + 0.149, 0.1];
+    drawer.draw(world, frame(3), closed, 500);
+    const second = boxInThingFrame(drawer.activePropsGroup.children[0], t);
+    expect(second.min.x).toBeCloseTo(first.min.x, 6);
+    expect(drawer.activePropsGroup.children[0].getWorldPosition(new THREE.Vector3()).x).toBeGreaterThan(0.2);
+    drawer.dispose();
+  });
+
+  it("the flare's burning end is the same point of the flare whether it is read from the thing's box or from the model, lying or held", () => {
+    const stage = makeStage();
+    const drawer = buildShopScene(stage, ctx);
+    const world = newWorld();
+    const t = makeThing(world.things, "flare", [0.1, TABLE.feltY + 0.019, 0.2], { id: "bought.3", owner: "You", data: { bought: "bought.3" } });
+    expect(flareTipOf(world)).toBeNull();
+    world.shop.flare = { since: 0, until: 600, thing: "bought.3" };
+    for (const pose of [{ p: t.p, q: t.q }, { p: [0.25, 1.1, 0.05] as Vec3, q: TURNED }]) {
+      t.p = pose.p;
+      t.q = pose.q;
+      drawer.draw(world, frame(1), closed, 500);
+      const model = drawer.activePropsGroup.children[0];
+      model.updateMatrixWorld(true);
+      const onModel = new THREE.Vector3(...pointInThingMesh("flare", FLARE_TIP)).applyMatrix4(model.matrixWorld);
+      const tip = flareTipOf(world) as [number, number, number];
+      expect(tip).not.toBeNull();
+      expect(onModel.distanceTo(new THREE.Vector3(...tip))).toBeLessThan(0.002);
+    }
+    // not in the room: no burning end
+    t.where = "away";
+    expect(flareTipOf(world)).toBeNull();
+    world.shop.flare = { since: 0, until: 600, thing: null };
+    expect(flareTipOf(world)).toBeNull();
+    drawer.dispose();
+  });
+
+  it("finds the things of an order, the thing in a hand and the newest of a kind, and reads nothing but what the table wrote", () => {
+    const world = newWorld();
+    world.shop.bought = [
+      { uid: "bought.1", item: "darts", tick: 1 },
+      { uid: "bought.2", item: "ball", tick: 2 },
+      { uid: "bought.3", item: "ball", tick: 3 },
+    ];
+    tableStandIn(world);
+    const own = makeThing(world.things, "ball", [0.3, TABLE.feltY + 0.03, 0.1]);
+    expect(thingsOfOrder(world.things.list, "bought.1").map((t) => t.id)).toEqual(["bought.1", "bought.1.2", "bought.1.3"]);
+    expect(thingsOfOrder(world.things.list, "bought.2").map((t) => t.kind)).toEqual(["ball"]);
+    expect(thingsOfOrder(world.things.list, "bought.9")).toEqual([]);
+    expect(orderOf(world.things.list.find((t) => t.id === "bought.1.3"))).toBe("bought.1");
+    expect(orderOf(own)).toBeNull();
+    expect(itemOfThing(own)).toBe("ball");
+    expect(itemOfThing(world.things.list.find((t) => t.id === "bought.1.2"))).toBe("darts");
+    expect(newestThingOf(world.things.list, "ball")?.id).toBe("bought.3");
+    expect(newestThingOf(world.things.list, "flare")).toBeNull();
+    // in a hand: only when the hand and the table both say so
+    const ball = world.things.list.find((t) => t.id === "bought.3") as Thing;
+    expect(heldThing(world, "right")).toBeNull();
+    world.hands.right.holds = "bought.3";
+    expect(heldThing(world, "right")).toBeNull();
+    ball.heldBy = "right";
+    expect(heldThing(world, "right")).toBe(ball);
+    expect(heldThing(world, "left")).toBeNull();
+    ball.where = "away";
+    expect(heldThing(world, "right")).toBeNull();
+    expect(newestThingOf(world.things.list, "ball")?.id).toBe("bought.2");
+    // a point of a thing's own box: the middle of the top of an upright thing is half its height above its middle
+    const t = makeThing(world.things, "tonic", [0.1, 1, 0.2]);
+    expect(pointOfThing(t, [0, 0, 0])).toEqual([0.1, 1, 0.2]);
+    expect(pointOfThing(t, [0, 1, 0])[1]).toBeCloseTo(1 + KINDS.tonic.size[1] / 2, 9);
+    t.q = [0, 0, Math.SQRT1_2, Math.SQRT1_2];
+    expect(pointOfThing(t, [0, 1, 0])[0]).toBeCloseTo(0.1 - KINDS.tonic.size[1] / 2, 9);
+    // no more than a fixed number of models, however many things there are
+    const many = newWorld();
+    for (let i = 0; i < MAX_DRAWN_THINGS + 20; i++) makeThing(many.things, "ball", [0, 1, 0]);
+    expect(drawnThings(many.things.list)).toHaveLength(MAX_DRAWN_THINGS);
+    expect(drawnThings(null)).toEqual([]);
+  });
+});

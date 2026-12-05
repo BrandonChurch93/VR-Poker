@@ -481,7 +481,7 @@ const buildClippers = (): THREE.Group => {
 };
 
 /** Roll of quarters (kraft-paper roll + two loose silver coins). Base at y = 0. */
-const buildQuarters = (): THREE.Group => {
+const buildQuarters = (loose = true): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.quarters";
   const kraft = mat(0xc28a46, 0.84, 0.0);
@@ -490,9 +490,12 @@ const buildQuarters = (): THREE.Group => {
   addMesh(g, new THREE.CylinderGeometry(0.0125, 0.0125, 0.058, 20), kraft, [0, 0.0125, 0], [0, 0, Math.PI / 2]);
   addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.003, 18), silver, [-0.029, 0.0125, 0], [0, 0, Math.PI / 2]);
   addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.003, 18), silver, [0.029, 0.0125, 0], [0, 0, Math.PI / 2]);
-  // Two loose quarters lying beside the roll
-  addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.0022, 18), silver, [-0.016, 0.0012, 0.022]);
-  addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.0022, 18), silver, [0.014, 0.0012, 0.024]);
+  // Two loose quarters lying beside the roll: on the card's picture and the tray only. A roll that is a thing
+  // in the room is the roll alone; a loose quarter in the room is a thing of its own (kind `quarter`).
+  if (loose) {
+    addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.0022, 18), silver, [-0.016, 0.0012, 0.022]);
+    addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.0022, 18), silver, [0.014, 0.0012, 0.024]);
+  }
   return mergeByMaterial(g);
 };
 
@@ -690,42 +693,6 @@ const buildPeanuts = (): THREE.Group => {
   return mergeByMaterial(g);
 };
 
-export interface ActivePropSlot {
-  readonly x: number;
-  readonly z: number;
-  readonly yaw: number;
-}
-
-/**
- * 18 collision-free tabletop felt slots for live bought props spawned from `world.shop.bought`.
- * Every slot sits inside `TABLE.feltRadius` (0.517 m) at `y = TABLE.feltY`, with >= 0.05 m slot-center
- * margin from the padded rail (and every 3D prop AABB corner strictly inside `TABLE.feltRadius`),
- * >= 0.14 m pairwise center separation (zero 3D AABB intersections across all 18 simultaneously
- * mounted props), and full clearance from every felt hazard in `src/scenes/table/layout.ts`
- * (pot, player & men's cards, glasses, whiskey bottle, money stacks/rolls, ashtray, dice, lighter,
- * keys, deck, discards, house card, ranking card), resting player hands, and open/held house-card zones.
- */
-export const ACTIVE_PROP_SLOTS: readonly ActivePropSlot[] = [
-  { x: 0.185, z: 0.215, yaw: 0.0 },
-  { x: -0.295, z: 0.185, yaw: 0.0 },
-  { x: -0.195, z: 0.045, yaw: 0.0 },
-  { x: 0.235, z: 0.020, yaw: -0.30 },
-  { x: -0.435, z: 0.125, yaw: 1.57 },
-  { x: -0.450, z: -0.045, yaw: 1.57 },
-  { x: -0.310, z: -0.075, yaw: 0.40 },
-  { x: 0.330, z: -0.085, yaw: -0.45 },
-  { x: -0.170, z: -0.095, yaw: 0.25 },
-  { x: 0.015, z: -0.195, yaw: -0.08 },
-  { x: 0.245, z: -0.200, yaw: -0.45 },
-  { x: -0.405, z: -0.200, yaw: 1.57 },
-  { x: 0.390, z: -0.230, yaw: -1.57 },
-  { x: -0.110, z: -0.265, yaw: 0.20 },
-  { x: 0.295, z: -0.335, yaw: 0.0 },
-  { x: -0.225, z: -0.395, yaw: 0.0 },
-  { x: 0.050, z: -0.420, yaw: -0.10 },
-  { x: -0.090, z: -0.440, yaw: 0.10 },
-];
-
 export const SHOWCASE_PROP_IDS: readonly ShopItemId[] = [
   "lighter",
   "whiskey_bottle",
@@ -791,4 +758,39 @@ export const buildShopPropMesh = (id: ShopItemId): THREE.Group => {
       return empty;
     }
   }
+};
+
+/**
+ * How far a model is turned about the upright to lie as its kind's row says (src/scenes/table/kinds.ts): "a
+ * road flare lying, its striking end toward +x", "a bottle rocket lying on its stick, its head toward +x". Both
+ * were modelled with that end toward -x. The other nine already agree with their rows (the camera's lens, the
+ * boombox's speakers and the clippers' blade toward +z; the roll, the string and the standing things have no end
+ * the row names).
+ */
+export const THING_TURN: Readonly<Partial<Record<ShopItemId, number>>> = {
+  flare: Math.PI,
+  bottle_rocket: Math.PI,
+};
+
+/**
+ * One of the shop's models as a thing in the room: the model of buildShopPropMesh turned as THING_TURN says,
+ * and for the roll of quarters the roll alone, without the two loose coins of the card's picture.
+ */
+export const buildShopThingMesh = (id: ShopItemId): THREE.Group => {
+  const g = id === "quarters" ? buildQuarters(false) : buildShopPropMesh(id);
+  const turn = THING_TURN[id];
+  if (turn) {
+    const m = new THREE.Matrix4().makeRotationY(turn);
+    for (const child of g.children) child.applyMatrix4(m);
+    g.updateMatrixWorld(true);
+  }
+  return g;
+};
+
+/** A point of a model of buildShopPropMesh, in the model as buildShopThingMesh turns it. */
+export const pointInThingMesh = (id: ShopItemId, p: readonly [number, number, number]): [number, number, number] => {
+  const turn = THING_TURN[id];
+  if (!turn) return [p[0], p[1], p[2]];
+  const v = new THREE.Vector3(p[0], p[1], p[2]).applyMatrix4(new THREE.Matrix4().makeRotationY(turn));
+  return [v.x, v.y, v.z];
 };

@@ -11,8 +11,16 @@ import {
   shopSystem,
   SLIDE_ACROSS_SECONDS,
 } from "../src/shop";
-import { ACTIVE_PROP_SLOTS, buildShopScene } from "../src/shop/draw3d";
+import { buildShopScene as buildShopSceneAlone } from "../src/shop/draw3d";
 import { buildShopPropMesh, disposeObject3D } from "../src/shop/props3d";
+import { drawnCountOf, picturesOf, PICTURES_WITH_ALL_BOUGHT, tableStandIn, withTable } from "./shop.things-helper";
+
+// Every scene of this file is given the things of world.shop.bought before each draw, as the table's system
+// gives them in the game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself).
+// Of the eighteen things bought, the shop draws a model for eleven; the other seven are second copies of the
+// table's own things and are the table's to draw.
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
+const DRAWN_OF_18 = drawnCountOf(SHOP_ITEMS.map((item) => ({ item: item.id })));
 
 const makeMockCanvas = (width = 256, height = 160): HTMLCanvasElement => {
   const ctx2d = {
@@ -258,15 +266,18 @@ describe("Shop Pass 15: GPU resource disposal audit", () => {
     world.shop.bought = SHOP_ITEMS.map((item, i) => ({ uid: `bought.${i + 1}`, item: item.id, tick: 10 + i }));
 
     drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
-    expect(drawer.activePropsGroup.children.length).toBe(18);
+    expect(drawer.activePropsGroup.children.length).toBe(DRAWN_OF_18);
     expect(standIn.visible).toBe(false);
 
     const snap = collectResources(drawer.group);
     // House card has 1 BoxGeometry, 2 Materials (edge + face), 1 CanvasTexture;
-    // plus all 18 props' geometries, materials, and 5 CanvasTextures.
+    // plus the geometries and materials of every model the shop draws, and its pictures by name: the card's face,
+    // the flare's two, and the labels of the tonic and the extinguisher. (It was "at least 6" while the shop also
+    // drew the whiskey bottle, the beer and the dice with their labels; those are the table's models now.)
     expect(snap.geometries.size).toBeGreaterThanOrEqual(19);
     expect(snap.materials.size).toBeGreaterThanOrEqual(20);
-    expect(snap.textures.size).toBeGreaterThanOrEqual(6);
+    expect(picturesOf(drawer.group)).toEqual(PICTURES_WITH_ALL_BOUGHT);
+    expect(snap.textures.size).toBe(PICTURES_WITH_ALL_BOUGHT.length);
 
     drawer.dispose();
     assertAllDisposedOnce(snap, tracker, "teardown");
@@ -294,17 +305,20 @@ describe("Shop Pass 15: GPU resource disposal audit", () => {
     const allBought = SHOP_ITEMS.map((item, i) => ({ uid: `bought.${i + 1}`, item: item.id, tick: 100 + i }));
     world.shop.bought = [...allBought];
     drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
-    expect(drawer.activePropsGroup.children.length).toBe(18);
+    expect(drawer.activePropsGroup.children.length).toBe(DRAWN_OF_18);
 
-    const keptMeshes = drawer.activePropsGroup.children.slice(0, 9);
-    const removedMeshes = drawer.activePropsGroup.children.slice(9);
+    const keptCount = drawnCountOf(allBought.slice(0, 9));
+    expect(keptCount).toBeGreaterThan(0);
+    expect(keptCount).toBeLessThan(DRAWN_OF_18);
+    const keptMeshes = drawer.activePropsGroup.children.slice(0, keptCount);
+    const removedMeshes = drawer.activePropsGroup.children.slice(keptCount);
     const keptSnaps = keptMeshes.map((m) => collectResources(m));
     const removedSnaps = removedMeshes.map((m) => collectResources(m));
 
     // Remove the last 9 props.
     world.shop.bought = allBought.slice(0, 9);
     drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
-    expect(drawer.activePropsGroup.children.length).toBe(9);
+    expect(drawer.activePropsGroup.children.length).toBe(keptCount);
 
     // Every removed prop's resources must be disposed exactly once; kept props untouched.
     removedSnaps.forEach((s, i) => assertAllDisposedOnce(s, tracker, `removed[${i}]`));
@@ -324,7 +338,7 @@ describe("Shop Pass 15: GPU resource disposal audit", () => {
     // Re-mount all 18 props cleanly and then dispose the entire drawer.
     world.shop.bought = [...allBought];
     drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
-    expect(drawer.activePropsGroup.children.length).toBe(18);
+    expect(drawer.activePropsGroup.children.length).toBe(DRAWN_OF_18);
     const remountSnap = collectResources(drawer.group);
 
     drawer.dispose();
@@ -355,13 +369,15 @@ describe("Shop Pass 15: GPU resource disposal audit", () => {
       const shopGroups = stage.root.children.filter((c) => c.name === "shop.scene");
       expect(shopGroups.length).toBe(1);
 
+      tableStandIn(world);
       sys.draw!(world, makeFrame());
       const curGroup = shopGroups[0];
       const activeProps = curGroup.getObjectByName("shop.active.props") as THREE.Group;
-      expect(activeProps.children.length).toBe(18);
+      expect(activeProps.children.length).toBe(DRAWN_OF_18);
 
       prevSnap = collectResources(curGroup);
-      expect(prevSnap.textures.size).toBeGreaterThanOrEqual(6);
+      expect(picturesOf(curGroup)).toEqual(PICTURES_WITH_ALL_BOUGHT);
+      expect(prevSnap.textures.size).toBe(PICTURES_WITH_ALL_BOUGHT.length);
     }
 
     // Final teardown via shopSystem.dispose() (idempotent).
@@ -431,7 +447,7 @@ describe("Shop Pass 15: 18-item purchase-to-felt-to-persist round-trip", () => {
     sys.dispose();
   });
 
-  it("buys all 18 items, decrements bankroll accurately, mounts exact 3D props on ACTIVE_PROP_SLOTS, and survives serialize/deserialize without duplicating meshes or shifting slots", () => {
+  it("buys all 18 items, decrements bankroll accurately, draws a model for each thing that is the shop's to draw where the table put it, and survives serialize/deserialize without duplicating meshes or moving them", () => {
     const totalPrice = SHOP_ITEMS.reduce((sum, item) => sum + item.price, 0);
     expect(totalPrice).toBe(390);
 
@@ -479,22 +495,27 @@ describe("Shop Pass 15: 18-item purchase-to-felt-to-persist round-trip", () => {
       expect(world.shop.bought[idx].item).toBe(item.id);
 
       drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
-      expect(drawer.activePropsGroup.children.length).toBe(idx + 1);
+      const drawnSoFar = drawnCountOf(world.shop.bought);
+      expect(drawer.activePropsGroup.children.length).toBe(drawnSoFar);
+      const thing = world.things.list.find((t) => t.id === world.shop.bought[idx].uid);
+      expect(thing, `the thing of ${item.id}`).toBeDefined();
+      if (drawnCountOf([{ item: item.id }]) === 0) return;
 
-      const mounted = drawer.activePropsGroup.children[idx];
-      const slot = ACTIVE_PROP_SLOTS[idx];
+      // The newest model is this thing's: named for it, its foot on the felt where the thing stands, turned as the thing is.
+      const mounted = drawer.activePropsGroup.children[drawnSoFar - 1];
       expect(mounted.name).toBe(`shop.prop.${item.id}`);
-      expect(mounted.position.x).toBeCloseTo(slot.x, 6);
-      expect(mounted.position.y).toBeCloseTo(TABLE.feltY, 6);
-      expect(mounted.position.z).toBeCloseTo(slot.z, 6);
-      expect(mounted.rotation.y).toBeCloseTo(slot.yaw, 6);
+      expect(mounted.userData.thing).toBe(thing!.id);
+      mounted.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(mounted);
+      expect(box.min.y).toBeCloseTo(TABLE.feltY, 5);
+      expect(mounted.quaternion.toArray().map((n) => +n.toFixed(6))).toEqual(thing!.q.map((n) => +n.toFixed(6)));
     });
 
     expect(expectedBankroll).toBe(initialNonPot - totalPrice); // $10 remaining
     expect(engine.availableDollars).toBe(10);
     expect(world.shop.bought.length).toBe(18);
 
-    // Snapshot all 18 mounted meshes and their exact slot transforms prior to serialize/deserialize.
+    // Snapshot every mounted model and where it is prior to serialize/deserialize.
     const preRefs = [...drawer.activePropsGroup.children];
     const prePoseSnapshot = preRefs.map((m) => ({
       name: m.name,
@@ -509,15 +530,15 @@ describe("Shop Pass 15: 18-item purchase-to-felt-to-persist round-trip", () => {
     const restoredWorld = JSON.parse(serialized) as World;
     expect(restoredWorld.shop.bought).toEqual(world.shop.bought);
 
-    // 1) Drawing restored state on the live drawer must NOT duplicate meshes, rebuild, or shift slots.
+    // 1) Drawing restored state on the live drawer must NOT duplicate meshes, rebuild, or move them.
     const preDisposeCount = tracker.geoCounts.size + tracker.matCounts.size + tracker.texCounts.size;
     drawer.draw(restoredWorld, makeFrame(), engine.menu, engine.availableDollars);
-    expect(drawer.activePropsGroup.children.length).toBe(18);
+    expect(drawer.activePropsGroup.children.length).toBe(DRAWN_OF_18);
     expect(drawer.activePropsGroup.children).toEqual(preRefs);
     expect(tracker.geoCounts.size + tracker.matCounts.size + tracker.texCounts.size).toBe(preDisposeCount);
 
-    // 2) Rebuilding a fresh drawer from the deserialized World must mount the exact same 18 props
-    //    on the exact same ACTIVE_PROP_SLOTS with zero duplicates and zero slot drift.
+    // 2) Rebuilding a fresh drawer from the deserialized World must draw the same models
+    //    at the same places with zero duplicates and none moved.
     const firstDrawerSnap = collectResources(drawer.group);
     drawer.dispose();
     assertAllDisposedOnce(firstDrawerSnap, tracker, "pre-reload drawer");
@@ -526,7 +547,7 @@ describe("Shop Pass 15: 18-item purchase-to-felt-to-persist round-trip", () => {
       createCanvas: (w, h) => makeMockCanvas(w, h),
     });
     reloadedDrawer.draw(restoredWorld, makeFrame(), engine.menu, engine.availableDollars);
-    expect(reloadedDrawer.activePropsGroup.children.length).toBe(18);
+    expect(reloadedDrawer.activePropsGroup.children.length).toBe(DRAWN_OF_18);
 
     const postPoseSnapshot = reloadedDrawer.activePropsGroup.children.map((m) => ({
       name: m.name,

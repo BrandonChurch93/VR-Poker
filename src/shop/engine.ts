@@ -2,7 +2,7 @@
 // Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
-import type { ShopBlast, ShopFlare, ShopSpend, Vec3, World } from "../core/world";
+import type { ShopBlast, ShopFlare, ShopMade, ShopSpend, Vec3, World } from "../core/world";
 import { addSound } from "../core/world";
 import type { ManName } from "../game/events";
 import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
@@ -108,6 +108,9 @@ export interface ShopActionOutcome {
   readonly resolutions: readonly TemperResolution[];
 }
 
+/** How many quarters a paper roll holds (the table's row of kinds: "a paper roll of forty quarters"). Of them, at most config shop.maxLooseOfAKind are made loose things. */
+export const QUARTERS_OUT_OF_A_ROLL = 40;
+
 export class ShopEngine {
   readonly config: ShowcaseConfig;
   tick: number;
@@ -124,7 +127,16 @@ export class ShopEngine {
   /** The flare as the world is told of it: kept past its burning until its smoke has cleared (src/shop/flare.ts). */
   /** The ids of the things sent away since the world was last written (syncWorld empties it). */
   private readonly gone: string[] = [];
+  /** What uses made since the world was last written (syncWorld empties it), and the number the next one is named by. */
+  private readonly made: ShopMade[] = [];
+  private nextMadeSeq = 1;
+  /** How many loose quarters cracked rolls have made tonight: with one or more, a quarter can be thrown though no roll is left. */
+  private quartersMade = 0;
+  /** The `made` name of each kept print's thing, by the print's id: a print no longer kept is named in `gone`. */
+  private readonly printThings = new Map<string, string>();
   private flareShown: ShopFlare | null = null;
+  /** The flare a hand struck since world.shop.flare was last written: its id in world.things. */
+  private flareStruckThing: string | null = null;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
   private lastValidTick: number;
@@ -377,11 +389,53 @@ export class ShopEngine {
       }
     }
     const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config);
+    if (effect.blocked !== true) this.noteWhatTheUseMakes(action, heldItem);
     const resolutions = this.resolveEffectEvents(effect);
     for (const s of effect.sounds) {
       this.sounds.push(s);
     }
     return { effect, resolutions };
+  }
+
+  /** How many loose quarters cracked rolls have made tonight. */
+  get looseQuartersMade(): number {
+    return this.quartersMade;
+  }
+
+  /**
+   * What a use makes, told to the table in world.shop.made (the lead's ruling B367, point 5): the loose quarters
+   * of a cracked roll, a print out of the camera, one cracker pulled off the string. Only a use of a bought
+   * thing that is loose in the room makes anything: `from` is that thing's id in world.things, which for these
+   * three is its order's `uid`. The cracked roll itself is sent away (`gone`) on the same tick.
+   */
+  private noteWhatTheUseMakes(action: ItemUseAction, held: HeldItemContext | null): void {
+    if (!held || typeof held.uid !== "string" || held.kind !== action.item) return;
+    const from = held.uid;
+    const at = this.buying.looseItems.findIndex((l) => l.uid === from && l.itemId === action.item);
+    if (at < 0) return;
+    if (action.item === "quarters" && action.kind === "crack_roll") {
+      const cap = Math.floor(Number(this.config.shop.maxLooseOfAKind));
+      const count = Math.max(1, Math.min(QUARTERS_OUT_OF_A_ROLL, Number.isFinite(cap) ? cap : QUARTERS_OUT_OF_A_ROLL));
+      this.buying.looseItems.splice(at, 1);
+      this.made.push({ id: `made.${this.nextMadeSeq++}`, kind: "quarter", count, from });
+      this.gone.push(from);
+      this.quartersMade += count;
+    } else if (action.item === "camera" && action.kind === "snap") {
+      const prints = this.recovery.room.prints;
+      const newest = prints[prints.length - 1];
+      if (!newest || this.printThings.has(newest.id)) return;
+      const id = `made.${this.nextMadeSeq++}`;
+      this.made.push({ id, kind: "print", count: 1, from });
+      this.printThings.set(newest.id, id);
+      // At most shop.printsKept prints are kept: the thing of one that is dropped is sent away.
+      for (const [printId, madeId] of [...this.printThings.entries()]) {
+        if (prints.some((p) => p.id === printId)) continue;
+        this.gone.push(madeId);
+        this.printThings.delete(printId);
+      }
+    } else if (action.item === "firecrackers" && action.kind === "throw_single") {
+      this.made.push({ id: `made.${this.nextMadeSeq++}`, kind: "firecracker", count: 1, from });
+    }
   }
 
   // ---- Poker hand / night lifecycle hooks ----
@@ -446,6 +500,10 @@ export class ShopEngine {
     this.buying.purchaseHistory = [];
     this.pendingSpends.length = 0;
     this.gone.length = 0;
+    this.made.length = 0;
+    this.nextMadeSeq = 1;
+    this.quartersMade = 0;
+    this.printThings.clear();
     this.lastBuyShortTick = null;
     resetRecoveryForNewNight(this.recovery);
     resetTemperForNewNight(this.temper);
@@ -526,6 +584,10 @@ export class ShopEngine {
     this.buying.nextOrderSeq = snap.nextOrderSeq;
     this.buying.nextItemSeq = snap.nextItemSeq;
     this.gone.length = 0;
+    this.made.length = 0;
+    this.nextMadeSeq = 1;
+    this.quartersMade = 0;
+    this.printThings.clear();
     for (const entry of snap.bought) {
       const item = getShopItem(entry.item, this.config);
       this.buying.boughtThisNight.add(entry.item);
@@ -559,6 +621,19 @@ export class ShopEngine {
    *  (the table's and the hands' slices; nothing is written). The rule of shop.maxLooseOfAKind then counts from that. */
   readWorld(world: Readonly<World>): void {
     readLooseFromWorld(this.buying, world.things?.list, world.hands?.head);
+    // A burning flare that has left the room is gone (kit/13-SHOP.md, section 5: "A bought thing that leaves the
+    // room's reach is gone"): it lights nothing from then on. Its smoke clears as after any flare.
+    const lit = this.recovery.room.flareLitUntilTick;
+    const burning = this.flareShown;
+    if (lit !== null && burning && burning.thing !== null && Array.isArray(world.things?.list)) {
+      const t = world.things.list.find((x) => x && x.id === burning.thing);
+      if (t && t.where === "away") this.recovery.room.flareLitUntilTick = null;
+    }
+  }
+
+  /** Says which flare the next strike is of: the id in world.things of the one in the hand. */
+  flareInHand(thingId: string | null): void {
+    this.flareStruckThing = typeof thingId === "string" && thingId ? thingId : null;
   }
 
   /** Mirrors current shop slice (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks onto World.
@@ -580,6 +655,7 @@ export class ShopEngine {
     }));
     world.shop.orders = this.buying.queue.filter((o) => o.phase === "queued").map((o) => ({ uid: o.uid, item: o.itemId, tick: o.orderedAtTick }));
     world.shop.gone = this.gone.splice(0, this.gone.length);
+    world.shop.made = this.made.splice(0, this.made.length);
     world.shop.temper = {
       Sal: this.temper.temper.Sal,
       Vince: this.temper.temper.Vince,
@@ -591,11 +667,12 @@ export class ShopEngine {
     if (litUntil !== null && litUntil > this.tick) {
       // Struck again while it burns, it only burns longer.
       const burning = this.flareShown !== null && this.tick < this.flareShown.until;
-      let slot = 0;
-      this.buying.purchaseHistory.forEach((h, i) => {
-        if (h.itemId === "flare") slot = i;
-      });
-      this.flareShown = { since: burning ? (this.flareShown as ShopFlare).since : litUntil - secondsToTicks(this.config.shop.flareBurnSeconds, this.config), until: litUntil, slot };
+      // Which flare: the one a hand struck, or (a strike that names none) the newest one bought tonight.
+      let thing: string | null = burning ? (this.flareShown as ShopFlare).thing : null;
+      if (this.flareStruckThing !== null) thing = this.flareStruckThing;
+      else if (thing === null) for (const h of this.buying.purchaseHistory) if (h.itemId === "flare") thing = h.uid;
+      this.flareStruckThing = null;
+      this.flareShown = { since: burning ? (this.flareShown as ShopFlare).since : litUntil - secondsToTicks(this.config.shop.flareBurnSeconds, this.config), until: litUntil, thing };
     } else if (this.flareShown && this.tick < this.flareShown.until) {
       // Put out before its time (the extinguisher, a new night).
       this.flareShown = { ...this.flareShown, until: this.tick };

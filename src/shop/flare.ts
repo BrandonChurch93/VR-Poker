@@ -1,5 +1,5 @@
 // The struck flare (kit/13-SHOP.md, section 5: "Red light and smoke fill the room"; "It burns out after
-// shop.flareBurnSeconds. Nothing catches fire"). The engine writes world.shop.flare (since, until, slot). From
+// shop.flareBurnSeconds. Nothing catches fire"). The engine writes world.shop.flare (since, until, thing). From
 // that and the tick alone this file gives the flare's light, how much smoke hangs in the room, and where each
 // puff of the plume is. Nothing is kept from one frame to the next and nothing is random at run time, so a frame
 // of a take is drawn the same whatever was drawn before it (src/core/CONTRACT.md, section C).
@@ -19,7 +19,8 @@ export const FLARE_CATCH_SECONDS = 0.35;
 export const FLARE_DIE_SECONDS = 1.4;
 /** How much the light wavers about its steady level. */
 export const FLARE_FLICKER = 0.14;
-/** The burning end, from the foot of the flare's model as it lies (src/shop/props3d.ts, buildFlare), before its turn. */
+/** The burning end, from the foot of the flare's model as it lies (src/shop/props3d.ts, buildFlare), before its turn.
+ *  In the room it is taken from the flare's own thing: WORKING_END.flare of src/shop/things.ts says the same end. */
 export const FLARE_TIP: readonly [number, number, number] = [-0.056, 0.0112, 0];
 
 /** The plume: how many puffs, how long one lives, how fast it leaves the tip, and how high the room lets it go. */

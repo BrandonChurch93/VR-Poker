@@ -111,7 +111,13 @@ try {
     lastTick = t;
   }
   if (!flare) throw new Error(`the take of ${PRESET} never has a flare in world.shop`);
-  const tip = await page.evaluate(({ slot }) => window.vrPokerShop.landing("flare", slot), { slot: flare.slot });
+  // The flare is a thing of the table's (world.things), named by world.shop.flare.thing; the shop draws its model
+  // and its flame at that thing's pose. A take with no such thing has no flare to look at: the table's reader of
+  // world.shop is not in this build.
+  const thingAt = (t) => (sliceAt("things", t).list ?? []).find((x) => x && x.id === flare.thing && x.where !== "away") ?? null;
+  const lying = flare.thing ? (thingAt(Math.min(made.ticks - 1, firstTick + HZ)) ?? thingAt(firstTick)) : null;
+  if (!lying) throw new Error(`the take of ${PRESET} has no thing "${flare.thing}" in world.things while the flare burns: the table's system that makes the bought things is not in this build, so there is no flare to draw`);
+  const tip = { centre: lying.p };
   const cameras = {
     eyes: null,
     // From the back of the room behind the player's seat, wide: how much of the room the light and smoke fill.

@@ -208,7 +208,20 @@ const run = async () => {
             continue;
           }
           const frame = Math.min(Math.floor(made.ticks / TICKS_PER_FRAME), Math.ceil((servedAt + 1.5 * HZ) / TICKS_PER_FRAME));
-          const where = await page.evaluate((id) => window.vrPokerShop.landing(id, 0), id);
+          // The bought thing is the table's, in world.things under its order's name; the shop draws its model there.
+          const uid = (made.take.slices.shop.find(([, s]) => s.bought.some((b) => b.item === id))?.[1].bought.find((b) => b.item === id) ?? {}).uid;
+          let lying = null;
+          for (const [at, slice] of made.take.slices.things) {
+            if (at > frame * TICKS_PER_FRAME) break;
+            lying = (slice.list ?? []).find((t) => t && t.id === uid && t.where !== "away") ?? lying;
+          }
+          if (!lying) {
+            summary.errors.push(`${id}: served, but no thing "${uid}" is in world.things: the table's system that makes the bought things is not in this build`);
+            console.error(`[${tier}] ${id}: NO THING in world.things for ${uid}`);
+            continue;
+          }
+          const sizeOf = await page.evaluate((thing) => window.vrPokerShop.thing(thing), uid);
+          const where = { id: lying.id, kind: lying.kind, centre: lying.p, q: lying.q, where: lying.where, size: sizeOf?.size ?? null, radius: sizeOf?.radius ?? 0.05, shopsModel: sizeOf?.model ?? null };
           const centre = where.centre;
           const r = Math.max(0.012, where.radius);
           const common = { item: id, price: cfg.shop.items.find((it) => it.id === id).price, frame, servedAtTick: servedAt, take: { ticks: made.ticks, sha256: made.sha256, script }, lands: where, loadSeconds: o.loadSeconds };

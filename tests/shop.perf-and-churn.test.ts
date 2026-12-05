@@ -22,14 +22,21 @@ import {
   type ShopItemId,
 } from "../src/shop";
 import {
-  ACTIVE_PROP_SLOTS,
   buildHouseCardRenderKey,
-  buildShopScene,
+  buildShopScene as buildShopSceneAlone,
   CARD_HEIGHT_M,
   CARD_WIDTH_M,
   HOUSE_CARD_FACE_MATERIAL_INDEX,
   navigateHouseCard,
 } from "../src/shop/draw3d";
+import { MAX_DRAWN_THINGS } from "../src/shop/things";
+import { drawnCountOf, SHOP_DRAWN_ITEMS, tableStandIn, withTable } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
+// things on the menu the shop draws a model for eleven; the other seven are the table's own things. The most
+// models at once was the eighteen fixed places; it is now MAX_DRAWN_THINGS, however many things the table keeps.
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 
 interface MockCanvasHandle {
   readonly canvas: HTMLCanvasElement;
@@ -340,7 +347,7 @@ describe("Shop Pass 22: 1,000-Tick Zero-GPU-Allocation, Dirty-Key Caching & Rapi
 
       // Seed 6 active bought props + open Grid View with an active hover tile so steady-state covers
       // both the printed house card and live mounted 3D props.
-      world.shop.bought = SHOP_ITEMS.slice(0, 6).map((item, idx) => ({
+      world.shop.bought = SHOP_ITEMS.filter((item) => SHOP_DRAWN_ITEMS.includes(item.id)).slice(0, 6).map((item, idx) => ({
         uid: `bought.${idx + 1}`,
         item: item.id,
         tick: 10 + idx,
@@ -527,8 +534,8 @@ describe("Shop Pass 22: 1,000-Tick Zero-GPU-Allocation, Dirty-Key Caching & Rapi
       const men = ["Sal", "Vince", "Donnie"] as const;
       const navCycle = HOUSE_CARD_NAV_DIRECTIONS;
 
-      // Upper bound: house card (6 BoxGeometry face groups) + 18 slots * max 8 draw calls/prop = 150.
-      const MAX_DRAW_CALLS = 6 + ACTIVE_PROP_SLOTS.length * 8;
+      // Upper bound: house card (6 BoxGeometry face groups) + max 8 draw calls for each model drawn on this tick.
+      const maxDrawCallsFor = (models: number): number => 6 + models * 8;
       let peakDrawCalls = 0;
       let peakActiveProps = 0;
       let totalPurchasesAttempted = 0;
@@ -634,10 +641,10 @@ describe("Shop Pass 22: 1,000-Tick Zero-GPU-Allocation, Dirty-Key Caching & Rapi
         peakActiveProps = Math.max(peakActiveProps, activeProps);
         peakDrawCalls = Math.max(peakDrawCalls, drawCalls);
 
-        expect(activeProps, `tick ${tick} active props cap`).toBeLessThanOrEqual(
-          ACTIVE_PROP_SLOTS.length,
+        expect(activeProps, `tick ${tick} one model for each bought thing that is the shop's to draw`).toBe(
+          Math.min(drawnCountOf(world.shop.bought), MAX_DRAWN_THINGS),
         );
-        expect(drawCalls, `tick ${tick} draw calls bound`).toBeLessThanOrEqual(MAX_DRAW_CALLS);
+        expect(drawCalls, `tick ${tick} draw calls bound`).toBeLessThanOrEqual(maxDrawCallsFor(activeProps));
         expect(engine.recovery.room.prints.length, `tick ${tick} prints cap`).toBeLessThanOrEqual(
           config.shop.printsKept,
         );
@@ -664,7 +671,7 @@ describe("Shop Pass 22: 1,000-Tick Zero-GPU-Allocation, Dirty-Key Caching & Rapi
       expect(totalBoomboxToggles).toBeGreaterThanOrEqual(30);
       expect(totalNightRollovers).toBe(4);
       expect(peakActiveProps).toBeGreaterThan(0);
-      expect(peakDrawCalls).toBeLessThanOrEqual(MAX_DRAW_CALLS);
+      expect(peakDrawCalls).toBeLessThanOrEqual(maxDrawCallsFor(peakActiveProps));
       expect(serveWaitTicks).toBeGreaterThan(0);
 
       // Final teardown + idempotent second dispose must release 100% of every GPU resource ever
@@ -691,7 +698,7 @@ describe("Shop Pass 22: 1,000-Tick Zero-GPU-Allocation, Dirty-Key Caching & Rapi
     });
   }
 
-  it("handles rapid prop replacement, slot overflow (>18 items), and rough <-> film live shopSystem rebuilds with zero GPU leaks", async () => {
+  it("handles rapid prop replacement, more things than the menu has (24), and rough <-> film live shopSystem rebuilds with zero GPU leaks", async () => {
     const sys = shopSystem({ config });
     const ctx = makeCtx();
     const world = makeWorldWithHouseCard();
@@ -700,38 +707,47 @@ describe("Shop Pass 22: 1,000-Tick Zero-GPU-Allocation, Dirty-Key Caching & Rapi
     const stage = makeStage("film");
     await sys.build!(stage, ctx);
 
-    // 1) Mount 24 items (> 18 slots), then rapidly replace slots across 40 permutations.
+    // 1) 24 bought things at once, then all 24 replaced by 24 others, 40 times over. An order's name is one
+    //    thing for good, so each round's orders have names of their own.
     for (let round = 0; round < 40; round++) {
       const shifted: { uid: string; item: ShopItemId; tick: number }[] = [];
       for (let i = 0; i < 24; i++) {
         const item = SHOP_ITEMS[(round + i) % SHOP_ITEMS.length];
-        shifted.push({ uid: `bought.${i + 1}`, item: item.id, tick: 100 + round * 30 + i });
+        shifted.push({ uid: `bought.${round * 24 + i + 1}`, item: item.id, tick: 100 + round * 30 + i });
       }
       world.shop.bought = shifted;
       sys.step(world, makeInputs(round % 2 === 0 ? ["shop.nav:nextTab"] : ["shop.nav:right"]), round + 1, ctx);
       // Restore bought list because syncWorld overwrites world.shop.bought from engine.purchaseHistory.
       world.shop.bought = shifted;
+      tableStandIn(world);
       sys.draw!(world, makeFrame(round));
 
       const shopGroup = stage.root.getObjectByName("shop.scene") as THREE.Group;
       expect(shopGroup).toBeDefined();
       const activeProps = shopGroup.getObjectByName("shop.active.props") as THREE.Group;
-      expect(activeProps.children.length).toBe(ACTIVE_PROP_SLOTS.length);
-      expect(countDrawCalls(shopGroup)).toBeLessThanOrEqual(6 + ACTIVE_PROP_SLOTS.length * 8);
+      expect(drawnCountOf(shifted)).toBeGreaterThanOrEqual(11);
+      expect(activeProps.children.length).toBe(drawnCountOf(shifted));
+      expect(activeProps.children.map((c) => c.userData.thing)).toEqual(shifted.filter((b) => drawnCountOf([b]) === 1).map((b) => b.uid));
+      expect(countDrawCalls(shopGroup)).toBeLessThanOrEqual(6 + activeProps.children.length * 8);
     }
 
     // 2) Rebuild across rough <-> film tiers while 18 props are mounted.
     for (const nextTier of ["rough", "film", "rough", "film"] as const) {
       (stage as { tier: Stage["tier"] }).tier = nextTier;
       await sys.build!(stage, ctx);
+      tableStandIn(world);
       sys.draw!(world, makeFrame(100));
       const shopGroups = stage.root.children.filter((c) => c.name === "shop.scene");
       expect(shopGroups.length).toBe(1);
+      const props = shopGroups[0].getObjectByName("shop.active.props") as THREE.Group;
+      expect(props.children.length).toBe(drawnCountOf(world.shop.bought));
     }
 
     // 3) Clear props and dispose live shopSystem cleanly (idempotent).
     world.shop.bought = [];
+    tableStandIn(world);
     sys.draw!(world, makeFrame(101));
+    expect((stage.root.getObjectByName("shop.active.props") as THREE.Group).children.length).toBe(0);
     sys.dispose();
     sys.dispose();
 
