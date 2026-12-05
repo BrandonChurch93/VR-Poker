@@ -64691,6 +64691,82 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:16 PM MT",
    "file": "out/work/sound/rest-cuts/C6.11.take1/C6.11.wav"
+  },
+  "8d4be74c08e5977fdc2c18ecbf8f8fd53f06e1e7f34d0846d6885b6133048099:small.en": {
+   "text": "I already had a light.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 1.44,
+     "p": 0.627
+    },
+    {
+     "w": "already",
+     "start": 1.44,
+     "end": 1.78,
+     "p": 0.985
+    },
+    {
+     "w": "had",
+     "start": 1.78,
+     "end": 2.2,
+     "p": 0.982
+    },
+    {
+     "w": "a",
+     "start": 2.2,
+     "end": 2.36,
+     "p": 0.995
+    },
+    {
+     "w": "light.",
+     "start": 2.36,
+     "end": 2.64,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:17 PM MT",
+   "file": "audio/voice/source/G4.08.take1.wav"
+  },
+  "03193b274d85406849b1e9a4263f0b9b65f499a77004162a745a72183c8608d4:small.en": {
+   "text": "I already had a light.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0.68,
+     "end": 1.34,
+     "p": 0.664
+    },
+    {
+     "w": "already",
+     "start": 1.34,
+     "end": 1.68,
+     "p": 0.983
+    },
+    {
+     "w": "had",
+     "start": 1.68,
+     "end": 2.1,
+     "p": 0.983
+    },
+    {
+     "w": "a",
+     "start": 2.1,
+     "end": 2.26,
+     "p": 0.994
+    },
+    {
+     "w": "light.",
+     "start": 2.26,
+     "end": 2.52,
+     "p": 0.988
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:17 PM MT",
+   "file": "out/work/sound/rest-cuts/G4.08.take1/G4.08.wav"
   }
  },
  "rows": {
@@ -91255,6 +91331,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:16 PM MT"
+  },
+  "G4.08": {
+   "id": "G4.08",
+   "piece": "rest9",
+   "take": "G4.08.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I already had a light.",
+   "cut": {
+    "file": "audio/voice/source/G4.08.take1.wav",
+    "start": 0.11,
+    "end": 2.98
+   },
+   "sha256": "03193b274d854068",
+   "first": {
+    "model": "small.en",
+    "heard": "I already had a light.",
+    "pass": true,
+    "want": [
+     "i",
+     "already",
+     "had",
+     "a",
+     "light"
+    ],
+    "got": [
+     "i",
+     "already",
+     "had",
+     "a",
+     "light"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:17 PM MT"
   }
  }
 }

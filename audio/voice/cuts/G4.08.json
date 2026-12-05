@@ -1,0 +1,188 @@
+{
+ "id": "G4.08",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G4.08",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G4.08.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[very quiet, very slow] [exhales] I already had a light.",
+ "scene": {
+  "file": "audio/voice/source/G4.08.take1.wav",
+  "start": 0.11,
+  "end": 2.98
+ },
+ "seconds": 2.87,
+ "words": {
+  "start": 1.25,
+  "end": 2.93
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.037,
+   "end": -0.03
+  },
+  {
+   "c": " ",
+   "start": 1.13,
+   "end": 1.25
+  },
+  {
+   "c": "I",
+   "start": 1.25,
+   "end": 1.33
+  },
+  {
+   "c": " ",
+   "start": 1.33,
+   "end": 1.41
+  },
+  {
+   "c": "a",
+   "start": 1.41,
+   "end": 1.467
+  },
+  {
+   "c": "l",
+   "start": 1.467,
+   "end": 1.524
+  },
+  {
+   "c": "r",
+   "start": 1.524,
+   "end": 1.581
+  },
+  {
+   "c": "e",
+   "start": 1.581,
+   "end": 1.639
+  },
+  {
+   "c": "a",
+   "start": 1.639,
+   "end": 1.696
+  },
+  {
+   "c": "d",
+   "start": 1.696,
+   "end": 1.753
+  },
+  {
+   "c": "y",
+   "start": 1.753,
+   "end": 1.81
+  },
+  {
+   "c": " ",
+   "start": 1.81,
+   "end": 1.97
+  },
+  {
+   "c": "h",
+   "start": 1.97,
+   "end": 1.997
+  },
+  {
+   "c": "a",
+   "start": 1.997,
+   "end": 2.023
+  },
+  {
+   "c": "d",
+   "start": 2.023,
+   "end": 2.05
+  },
+  {
+   "c": " ",
+   "start": 2.05,
+   "end": 2.13
+  },
+  {
+   "c": "a",
+   "start": 2.13,
+   "end": 2.21
+  },
+  {
+   "c": " ",
+   "start": 2.21,
+   "end": 2.29
+  },
+  {
+   "c": "l",
+   "start": 2.29,
+   "end": 2.354
+  },
+  {
+   "c": "i",
+   "start": 2.354,
+   "end": 2.418
+  },
+  {
+   "c": "g",
+   "start": 2.418,
+   "end": 2.482
+  },
+  {
+   "c": "h",
+   "start": 2.482,
+   "end": 2.546
+  },
+  {
+   "c": "t",
+   "start": 2.546,
+   "end": 2.61
+  },
+  {
+   "c": ".",
+   "start": 2.61,
+   "end": 2.93
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 1.25,
+   "end": 1.33
+  },
+  {
+   "w": "already",
+   "start": 1.41,
+   "end": 1.81
+  },
+  {
+   "w": "had",
+   "start": 1.97,
+   "end": 2.05
+  },
+  {
+   "w": "a",
+   "start": 2.13,
+   "end": 2.21
+  },
+  {
+   "w": "light.",
+   "start": 2.29,
+   "end": 2.61
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "03193b274d854068",
+  "sound": {
+   "from": 0.03,
+   "to": 2.75
+  },
+  "firstWordAfterSound": 1.22
+ }
+}
