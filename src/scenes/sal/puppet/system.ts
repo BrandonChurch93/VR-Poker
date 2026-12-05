@@ -330,9 +330,19 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.handR = tidy3(pose.handR);
   };
 
-  let lastLaughRow: string | null = null;
+  const MAX_REACTIVE_LAUGHS_PER_NIGHT = 4;
+  type LaughMemory = { lastLaughRow: string | null; pendingLaugh: boolean; laughsThisNight: number; lastLaughRowAt: Map<string, number> };
+  const laughMem = new WeakMap<World, LaughMemory>();
+  const laughOf = (world: World): LaughMemory => {
+    let m = laughMem.get(world);
+    if (!m) {
+      m = { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map() };
+      laughMem.set(world, m);
+    }
+    return m;
+  };
   const init = (world: World, ctx: Ctx): void => {
-    lastLaughRow = null;
+    laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map() });
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
@@ -377,7 +387,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (world.game.happenings.length > 0) {
       const inHand = view ? view.order.filter((seat) => view.seats[seat].inHand) : [];
       const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
-      for (const e of world.game.happenings) for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
+      for (const e of world.game.happenings) {
+        if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
+        for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
+      }
     }
     // A thing hit him this tick (the things step before the men; kit/13: "The man flinches at once").
     // The face player blinks on this tick. His pose does not read it, so it is written on the tick itself.
@@ -450,6 +463,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const act = s.lineId !== null && s.lineId !== wasSaying ? ch.flags.acts[s.lineId] : undefined;
     if (act && !may) may = { action: act.action };
     const free = s.queue.length === 0 && (s.action === "idle" || T >= s.actionUntil || safeActionOf(s.action).kind !== "game");
+    const lm = laughOf(world);
+    if (musts.length > 0 && may?.action === "laugh") lm.pendingLaugh = true;
+    if (musts.length === 0 && free && !may && lm.pendingLaugh) {
+      lm.pendingLaugh = false;
+      if (lm.laughsThisNight < MAX_REACTIVE_LAUGHS_PER_NIGHT) may = { action: "laugh" };
+    }
     if (musts.length > 0) {
       // An action of the game cuts what he is doing. Two of them on one step (he tops up, then he calls) are done one after the other.
       const seconds = musts.map((r) => safeActionOf(r.action as string).seconds(r.args ?? []));
@@ -483,10 +502,19 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           world.talk.speaking.some((l) => l.cutTick === null && l.endTick > T) ||
           world.talk.coming.some((l) => l.speaker === me && l.cutTick === null && l.startTick <= T + lockout);
         const pool = laughRowsFor(world, me).shipped;
-        const choices = pool.length >= 2 && lastLaughRow ? pool.filter((id) => id !== lastLaughRow) : pool;
-        const rowId = !lineBusy && choices.length > 0 ? choices[ctx.random.stream(`${ch.unit}.laugh`).int(choices.length)] : null;
+        const offLockout = pool.filter((id) => {
+          const prev = lm.lastLaughRowAt.get(id);
+          return prev === undefined || T - prev >= lockout;
+        });
+        const choices = offLockout.length >= 2 && lm.lastLaughRow ? offLockout.filter((id) => id !== lm.lastLaughRow) : offLockout;
+        const rowId =
+          !lineBusy && choices.length > 0
+            ? choices[ctx.random.stream(`${ch.unit}.laugh`).int(choices.length)]
+            : null;
         if (rowId && sayLine(world, rowId)) {
-          lastLaughRow = rowId;
+          lm.lastLaughRow = rowId;
+          lm.lastLaughRowAt.set(rowId, T);
+          lm.laughsThisNight++;
           start(s, "laugh", may.args ?? [], T, world, ctx, k);
         } else {
           start(s, "lean back", ["pleased"], T, world, ctx, k);

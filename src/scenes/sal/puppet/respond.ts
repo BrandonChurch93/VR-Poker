@@ -80,7 +80,10 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   showdown_started: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "call for the cards", must: true }] : lookAt(dealer(c))),
   hand_shown: (e, me, _t, c) => (e.seat === me ? [{ action: "show his cards", must: true, cards: "shown" }] : me === dealer(c) ? [{ action: "read a hand", args: [e.seat], must: true }] : lookAt(e.seat)),
   pot_ended: (e, me, _t, c) => {
-    if (me === dealer(c)) return [{ action: "push the pot", args: [...e.winners], must: true }];
+    if (me === dealer(c)) {
+      const push: Response = { action: "push the pot", args: [...e.winners], must: true };
+      return e.winners.includes(me) ? [push, { action: "laugh" }] : [push];
+    }
     if (e.winners.includes(me)) return [{ action: "laugh" }];
     return e.lostAtTheEnd.includes(me) ? [{ action: "lean back", look: e.winners[0] ?? "pot" }] : lookAt(e.winners[0] ?? "pot");
   },

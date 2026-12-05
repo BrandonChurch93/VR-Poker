@@ -84,7 +84,7 @@ const CLIPS: ReadonlyArray<{
   minCheekLiftMm: number;
   minJawOpen?: number;
 }> = [
-  { man: "Sal", lineId: "F1.03", sheetRatio: 0.68, minLowerLidMm: 3.0, minCheekLiftMm: 10.0, minJawOpen: 0.7 },
+  { man: "Sal", lineId: "F1.03", sheetRatio: 0.68, minLowerLidMm: 3.0, minCheekLiftMm: 10.0, minJawOpen: 0.40 },
   { man: "Vince", lineId: "C6.21", sheetRatio: 0.6, minLowerLidMm: 3.2, minCheekLiftMm: 7.5 },
   { man: "Donnie", lineId: "F1.33", sheetRatio: 0.63, minLowerLidMm: 3.2, minCheekLiftMm: 7.5 },
 ];
@@ -213,12 +213,21 @@ describe("B741 (4): laugh eye squeeze and Sal open mouth on the three clips", ()
       if (clip.minJawOpen !== undefined) {
         expect(face.shapes.jawOpen ?? 0, `${clip.man} jawOpen too small (shut clench)`).toBeGreaterThanOrEqual(clip.minJawOpen);
       }
+      if (clip.man === "Sal") {
+        // B797 (2): Sal peak laugh mouth gap 0.21-0.27 IOD on both film and rough tiers with cigar clenched
+        // (measured 0.248 IOD film, 0.247 IOD rough at jawOpen=0.45, mouthLowerDown=0.16 vs F1 0.258).
+        expect(face.shapes.jawOpen ?? 0, "Sal jawOpen must stay inside B797 (2) narrow gap band").toBeLessThanOrEqual(0.50);
+        expect(face.shapes.mouthLowerDownLeft ?? 0, "Sal lower lip must stay up at the cigar").toBeLessThanOrEqual(0.20);
+      }
       if (clip.man === "Donnie") {
-        // B771 (1): Donnie peak laugh — mouth gap 0.33-0.43 IOD, lower teeth showing,
-        // upper lid cover 15-23% (narrowing from lower lid + cheek, not upper lid), brows not above rest.
-        expect(face.shapes.jawOpen ?? 0, "Donnie jawOpen must open wide for F3 laugh").toBeGreaterThanOrEqual(0.58);
-        expect(face.shapes.jawOpen ?? 0, "Donnie jawOpen within F3 laugh band").toBeLessThanOrEqual(0.68);
-        expect(face.shapes.mouthLowerDownLeft ?? 0, "Donnie lower lip down to expose lower teeth").toBeGreaterThanOrEqual(0.32);
+        // B819 (2): Donnie peak laugh = Preset A (jawOpen 0.5, mouthSmile 1.0, cheekSquint 0.75, mouthLowerDown 1.0,
+        // and nothing else from the laugh mix), with upper lid drop near rest and brows not above rest.
+        expect(face.shapes.jawOpen ?? 0, "Donnie jawOpen must match Preset A (0.5)").toBeCloseTo(0.5, 2);
+        expect(face.shapes.mouthSmileLeft ?? 0, "Donnie mouthSmile must match Preset A (1.0)").toBeCloseTo(1.0, 2);
+        expect(face.shapes.cheekSquintLeft ?? 0, "Donnie cheekSquint must match Preset A (0.75)").toBeCloseTo(0.75, 2);
+        expect(face.shapes.mouthLowerDownLeft ?? 0, "Donnie mouthLowerDown must match Preset A (1.0)").toBeCloseTo(1.0, 2);
+        expect(face.shapes.mouthUpperUpLeft ?? 0, "Donnie mouthUpperUp must be 0 in Preset A").toBe(0);
+        expect(face.shapes.noseSneerLeft ?? 0, "Donnie noseSneer must be 0 in Preset A").toBe(0);
         expect(face.shapes.eyeBlinkLeft ?? 0, "Donnie upper lid must not drop (keep 15-23% iris cover)").toBeLessThanOrEqual(0.05);
         expect(m.upperDropMm, "Donnie upper lid drop stays near rest (narrowing from lower lid + cheek)").toBeLessThanOrEqual(1.2);
         expect(m.lowerRiseMm, "Donnie narrowing comes from lower lid + cheek, not upper lid").toBeGreaterThan(m.upperDropMm * 3);
