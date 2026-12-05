@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 287 cut files heard; 272 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
+Counts: 289 cut files heard; 274 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -52,7 +52,7 @@ None.
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (272)
+## Passed (274)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -140,6 +140,8 @@ None.
 | `B2.13` | rest.B2.m03 | I taught him everything he knows. | I taught him everything he knows. | not needed | passed |
 | `B2.14` | rest.B2.m03 | Then how's he winning? | Then how's he winning? | not needed | passed |
 | `B3.07` | rest.B3.m02 | Should have folded. | Tsk, tsk, should've folded. | Should have folded. | passed |
+| `B6.08` | rest.B6.m03 | I've had shorter marriages. | I've had shorter marriages. | not needed | passed |
+| `B6.r01` | rest.B6.m03 | (no words: a cue or a wordless sound) | Hahahaha | not needed | passed |
 | `C3.07` | rest.C3.m02 | To the game. | to the game. | not needed | passed |
 | `C3.08` | rest.C3.m02 | To the game! | To the game! | not needed | passed |
 | `C3.09` | rest.C3.m02 | The game. | The Game. | not needed | passed |

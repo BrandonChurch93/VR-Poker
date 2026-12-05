@@ -1,0 +1,361 @@
+{
+ "id": "B6.08",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.B6.m03",
+ "take": "rest.B6.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, big, to the room] I've had shorter marriages.",
+ "scene": {
+  "file": "audio/voice/source/rest.B6.m03.take1.wav",
+  "start": 0.18,
+  "end": 2.03
+ },
+ "seconds": 1.85,
+ "words": {
+  "start": 0.06,
+  "end": 1.98
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "I",
+   "start": 0.141,
+   "end": 0.221
+  },
+  {
+   "c": "'",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": "v",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": "e",
+   "start": 0.261,
+   "end": 0.302
+  },
+  {
+   "c": " ",
+   "start": 0.302,
+   "end": 0.362
+  },
+  {
+   "c": "h",
+   "start": 0.362,
+   "end": 0.422
+  },
+  {
+   "c": "a",
+   "start": 0.422,
+   "end": 0.483
+  },
+  {
+   "c": "d",
+   "start": 0.483,
+   "end": 0.503
+  },
+  {
+   "c": " ",
+   "start": 0.503,
+   "end": 0.664
+  },
+  {
+   "c": "s",
+   "start": 0.664,
+   "end": 0.684
+  },
+  {
+   "c": "h",
+   "start": 0.684,
+   "end": 0.804
+  },
+  {
+   "c": "o",
+   "start": 0.804,
+   "end": 0.845
+  },
+  {
+   "c": "r",
+   "start": 0.845,
+   "end": 0.885
+  },
+  {
+   "c": "t",
+   "start": 0.885,
+   "end": 0.965
+  },
+  {
+   "c": "e",
+   "start": 0.965,
+   "end": 0.985
+  },
+  {
+   "c": "r",
+   "start": 0.985,
+   "end": 1.005
+  },
+  {
+   "c": " ",
+   "start": 1.005,
+   "end": 1.066
+  },
+  {
+   "c": "m",
+   "start": 1.066,
+   "end": 1.146
+  },
+  {
+   "c": "a",
+   "start": 1.146,
+   "end": 1.166
+  },
+  {
+   "c": "r",
+   "start": 1.166,
+   "end": 1.267
+  },
+  {
+   "c": "r",
+   "start": 1.267,
+   "end": 1.287
+  },
+  {
+   "c": "i",
+   "start": 1.287,
+   "end": 1.327
+  },
+  {
+   "c": "a",
+   "start": 1.327,
+   "end": 1.388
+  },
+  {
+   "c": "g",
+   "start": 1.388,
+   "end": 1.448
+  },
+  {
+   "c": "e",
+   "start": 1.448,
+   "end": 1.528
+  },
+  {
+   "c": "s",
+   "start": 1.528,
+   "end": 1.649
+  },
+  {
+   "c": ".",
+   "start": 1.649,
+   "end": 1.649
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I've",
+   "start": 0.141,
+   "end": 0.302
+  },
+  {
+   "w": "had",
+   "start": 0.362,
+   "end": 0.503
+  },
+  {
+   "w": "shorter",
+   "start": 0.664,
+   "end": 1.005
+  },
+  {
+   "w": "marriages.",
+   "start": 1.066,
+   "end": 1.649
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "faf9b15dea7ab898",
+  "sound": {
+   "from": 0.03,
+   "to": 1.79
+  },
+  "firstWordAfterSound": 0.111,
+  "movedBy": {
+   "start": {
+    "w": "I've",
+    "by": 0.081,
+    "timing": 0.06,
+    "tool": 0.141
+   },
+   "end": {
+    "w": "marriages.",
+    "by": 0.251,
+    "timing": 1.9,
+    "tool": 1.649
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "marriages."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.048,
+   "end": 0.06
+  },
+  {
+   "c": "I",
+   "start": 0.06,
+   "end": 0.14
+  },
+  {
+   "c": "'",
+   "start": 0.14,
+   "end": 0.193
+  },
+  {
+   "c": "v",
+   "start": 0.193,
+   "end": 0.247
+  },
+  {
+   "c": "e",
+   "start": 0.247,
+   "end": 0.3
+  },
+  {
+   "c": " ",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": "h",
+   "start": 0.38,
+   "end": 0.46
+  },
+  {
+   "c": "a",
+   "start": 0.46,
+   "end": 0.54
+  },
+  {
+   "c": "d",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": " ",
+   "start": 0.62,
+   "end": 0.74
+  },
+  {
+   "c": "s",
+   "start": 0.74,
+   "end": 0.764
+  },
+  {
+   "c": "h",
+   "start": 0.764,
+   "end": 0.788
+  },
+  {
+   "c": "o",
+   "start": 0.788,
+   "end": 0.812
+  },
+  {
+   "c": "r",
+   "start": 0.812,
+   "end": 0.836
+  },
+  {
+   "c": "t",
+   "start": 0.836,
+   "end": 0.86
+  },
+  {
+   "c": "e",
+   "start": 0.86,
+   "end": 0.94
+  },
+  {
+   "c": "r",
+   "start": 0.94,
+   "end": 1.02
+  },
+  {
+   "c": " ",
+   "start": 1.02,
+   "end": 1.1
+  },
+  {
+   "c": "m",
+   "start": 1.1,
+   "end": 1.127
+  },
+  {
+   "c": "a",
+   "start": 1.127,
+   "end": 1.153
+  },
+  {
+   "c": "r",
+   "start": 1.153,
+   "end": 1.18
+  },
+  {
+   "c": "r",
+   "start": 1.18,
+   "end": 1.3
+  },
+  {
+   "c": "i",
+   "start": 1.3,
+   "end": 1.42
+  },
+  {
+   "c": "a",
+   "start": 1.42,
+   "end": 1.54
+  },
+  {
+   "c": "g",
+   "start": 1.54,
+   "end": 1.66
+  },
+  {
+   "c": "e",
+   "start": 1.66,
+   "end": 1.78
+  },
+  {
+   "c": "s",
+   "start": 1.78,
+   "end": 1.9
+  },
+  {
+   "c": ".",
+   "start": 1.9,
+   "end": 1.98
+  }
+ ]
+}

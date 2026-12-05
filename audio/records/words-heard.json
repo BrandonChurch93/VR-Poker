@@ -38592,6 +38592,84 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 6:57 AM MT",
    "file": "out/work/sound/rest-cuts/rest.B13.m02.take1/B13.06.wav"
+  },
+  "0376ea57e714387b8a7966895357021afc7b953224a4f11bd935b403ad98567d:small.en": {
+   "text": "I've had shorter marriages.",
+   "words": [
+    {
+     "w": "I've",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.933
+    },
+    {
+     "w": "had",
+     "start": 0.5,
+     "end": 0.7,
+     "p": 0.997
+    },
+    {
+     "w": "shorter",
+     "start": 0.7,
+     "end": 1.1,
+     "p": 0.996
+    },
+    {
+     "w": "marriages.",
+     "start": 1.1,
+     "end": 1.7,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:58 AM MT",
+   "file": "audio/voice/source/rest.B6.m03.take1.wav"
+  },
+  "faf9b15dea7ab89824d014c0ff548f180fbe9049f2c418348ee6d1d73ffcc779:small.en": {
+   "text": "I've had shorter marriages.",
+   "words": [
+    {
+     "w": "I've",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.964
+    },
+    {
+     "w": "had",
+     "start": 0.34,
+     "end": 0.52,
+     "p": 0.998
+    },
+    {
+     "w": "shorter",
+     "start": 0.52,
+     "end": 0.92,
+     "p": 0.997
+    },
+    {
+     "w": "marriages.",
+     "start": 0.92,
+     "end": 1.44,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B6.m03.take1/B6.08.wav"
+  },
+  "a20ecacdee882f83982910778f4f2b884d312c113bd7647db230785e0afdb840:small.en": {
+   "text": "Hahahaha",
+   "words": [
+    {
+     "w": "Hahahaha",
+     "start": 0,
+     "end": 1.14,
+     "p": 0.432
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:58 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B6.m03.take1/B6.r01.wav"
   }
  },
  "rows": {
@@ -52877,6 +52955,86 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 6:57 AM MT"
+  },
+  "B6.08": {
+   "id": "B6.08",
+   "piece": "rest.B6.m03",
+   "take": "rest.B6.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I've had shorter marriages.",
+   "cut": {
+    "file": "audio/voice/source/rest.B6.m03.take1.wav",
+    "start": 0.18,
+    "end": 2.03
+   },
+   "sha256": "faf9b15dea7ab898",
+   "first": {
+    "model": "small.en",
+    "heard": "I've had shorter marriages.",
+    "pass": true,
+    "want": [
+     "ive",
+     "had",
+     "shorter",
+     "marriages"
+    ],
+    "got": [
+     "ive",
+     "had",
+     "shorter",
+     "marriages"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 6:58 AM MT"
+  },
+  "B6.r01": {
+   "id": "B6.r01",
+   "piece": "rest.B6.m03",
+   "take": "rest.B6.m03.take1",
+   "kind": "cue",
+   "alone": false,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/rest.B6.m03.take1.wav",
+    "start": 2.06,
+    "end": 3.68
+   },
+   "sha256": "a20ecacdee882f83",
+   "first": {
+    "model": "small.en",
+    "heard": "Hahahaha",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hahahaha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 6:58 AM MT"
   }
  }
 }
