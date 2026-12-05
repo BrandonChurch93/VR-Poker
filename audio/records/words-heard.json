@@ -60149,6 +60149,202 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:11 PM MT",
    "file": "out/work/sound/rest-cuts/F1.26.take1.third/F1.26.wav"
+  },
+  "f5f67bb55f46301a29ae2728a425ce9364c7d4290302dc0cb7f9307d89c11cf9:small.en": {
+   "text": "You can knock for free, new guy. Free. I don't say that word a lot.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.795
+    },
+    {
+     "w": "can",
+     "start": 0.24,
+     "end": 0.4,
+     "p": 0.959
+    },
+    {
+     "w": "knock",
+     "start": 0.4,
+     "end": 0.6,
+     "p": 0.992
+    },
+    {
+     "w": "for",
+     "start": 0.6,
+     "end": 0.84,
+     "p": 0.993
+    },
+    {
+     "w": "free,",
+     "start": 0.84,
+     "end": 1.22,
+     "p": 0.98
+    },
+    {
+     "w": "new",
+     "start": 1.44,
+     "end": 1.48,
+     "p": 0.962
+    },
+    {
+     "w": "guy.",
+     "start": 1.48,
+     "end": 1.84,
+     "p": 0.996
+    },
+    {
+     "w": "Free.",
+     "start": 2.48,
+     "end": 2.58,
+     "p": 0.73
+    },
+    {
+     "w": "I",
+     "start": 3.34,
+     "end": 3.5,
+     "p": 0.991
+    },
+    {
+     "w": "don't",
+     "start": 3.5,
+     "end": 3.7,
+     "p": 0.998
+    },
+    {
+     "w": "say",
+     "start": 3.7,
+     "end": 3.9,
+     "p": 0.998
+    },
+    {
+     "w": "that",
+     "start": 3.9,
+     "end": 4.12,
+     "p": 0.998
+    },
+    {
+     "w": "word",
+     "start": 4.12,
+     "end": 4.3,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 4.3,
+     "end": 4.46,
+     "p": 0.989
+    },
+    {
+     "w": "lot.",
+     "start": 4.46,
+     "end": 4.7,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:38 PM MT",
+   "file": "audio/voice/source/B4.07.take1.wav"
+  },
+  "10d3569f47ab6a1c2dd9bb9340ccd8b4cf67cf5bce051f63453584760778ea28:small.en": {
+   "text": "You can knock for free, new guy. Free. I don't say that word a lot.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.14,
+     "p": 0.85
+    },
+    {
+     "w": "can",
+     "start": 0.14,
+     "end": 0.32,
+     "p": 0.953
+    },
+    {
+     "w": "knock",
+     "start": 0.32,
+     "end": 0.54,
+     "p": 0.991
+    },
+    {
+     "w": "for",
+     "start": 0.54,
+     "end": 0.76,
+     "p": 0.993
+    },
+    {
+     "w": "free,",
+     "start": 0.76,
+     "end": 1.16,
+     "p": 0.974
+    },
+    {
+     "w": "new",
+     "start": 1.36,
+     "end": 1.4,
+     "p": 0.961
+    },
+    {
+     "w": "guy.",
+     "start": 1.4,
+     "end": 1.76,
+     "p": 0.997
+    },
+    {
+     "w": "Free.",
+     "start": 2.38,
+     "end": 2.52,
+     "p": 0.721
+    },
+    {
+     "w": "I",
+     "start": 3.24,
+     "end": 3.42,
+     "p": 0.991
+    },
+    {
+     "w": "don't",
+     "start": 3.42,
+     "end": 3.66,
+     "p": 0.998
+    },
+    {
+     "w": "say",
+     "start": 3.66,
+     "end": 3.82,
+     "p": 0.996
+    },
+    {
+     "w": "that",
+     "start": 3.82,
+     "end": 4.02,
+     "p": 0.998
+    },
+    {
+     "w": "word",
+     "start": 4.02,
+     "end": 4.24,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 4.24,
+     "end": 4.4,
+     "p": 0.989
+    },
+    {
+     "w": "lot.",
+     "start": 4.4,
+     "end": 4.62,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:38 PM MT",
+   "file": "out/work/sound/rest-cuts/B4.07.take1/B4.07.wav"
   }
  },
  "rows": {
@@ -84670,6 +84866,72 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:11 PM MT"
+  },
+  "B4.07": {
+   "id": "B4.07",
+   "piece": "rest9",
+   "take": "B4.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "You can knock for free, new guy — free. I don't say that word a lot.",
+   "cut": {
+    "file": "audio/voice/source/B4.07.take1.wav",
+    "start": 0.07,
+    "end": 4.91
+   },
+   "sha256": "10d3569f47ab6a1c",
+   "first": {
+    "model": "small.en",
+    "heard": "You can knock for free, new guy. Free. I don't say that word a lot.",
+    "pass": true,
+    "want": [
+     "you",
+     "can",
+     "knock",
+     "for",
+     "free",
+     "new",
+     "guy",
+     "free",
+     "i",
+     "dont",
+     "say",
+     "that",
+     "word",
+     "a",
+     "lot"
+    ],
+    "got": [
+     "you",
+     "can",
+     "knock",
+     "for",
+     "free",
+     "new",
+     "guy",
+     "free",
+     "i",
+     "dont",
+     "say",
+     "that",
+     "word",
+     "a",
+     "lot"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:38 PM MT"
   }
  }
 }

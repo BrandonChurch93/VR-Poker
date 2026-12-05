@@ -11944,6 +11944,109 @@
     ]
    }
   },
+  "B4.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B4.07",
+     "seconds": 4.84,
+     "loop": null,
+     "lufs": -19.2,
+     "peakDb": -1.9,
+     "index": 0,
+     "id": "B4.07",
+     "take": 1,
+     "source": "audio/voice/cuts/B4.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 4.72
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "You",
+      "start": 0.06,
+      "end": 0.141
+     },
+     {
+      "w": "can",
+      "start": 0.201,
+      "end": 0.321
+     },
+     {
+      "w": "knock",
+      "start": 0.382,
+      "end": 0.542
+     },
+     {
+      "w": "for",
+      "start": 0.623,
+      "end": 0.723
+     },
+     {
+      "w": "free,",
+      "start": 0.864,
+      "end": 1.145
+     },
+     {
+      "w": "new",
+      "start": 1.305,
+      "end": 1.426
+     },
+     {
+      "w": "guy",
+      "start": 1.506,
+      "end": 1.707
+     },
+     {
+      "w": "free.",
+      "start": 2.269,
+      "end": 2.571
+     },
+     {
+      "w": "I",
+      "start": 3.374,
+      "end": 3.394
+     },
+     {
+      "w": "don't",
+      "start": 3.454,
+      "end": 3.615
+     },
+     {
+      "w": "say",
+      "start": 3.695,
+      "end": 3.856
+     },
+     {
+      "w": "that",
+      "start": 3.916,
+      "end": 4.037
+     },
+     {
+      "w": "word",
+      "start": 4.097,
+      "end": 4.278
+     },
+     {
+      "w": "a",
+      "start": 4.358,
+      "end": 4.378
+     },
+     {
+      "w": "lot.",
+      "start": 4.458,
+      "end": 4.659
+     }
+    ]
+   }
+  },
   "B5.04": {
    "kind": "line",
    "pieces": [
@@ -69329,6 +69432,158 @@
       },
       "lufs": -20.7,
       "timing": "public/audio/mp3/voice/B3.09.json"
+     }
+    }
+   },
+   {
+    "id": "B4.07",
+    "piece": "B4.07",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B4.07.wav",
+    "gainDb": 0,
+    "seconds": 4.84,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 4.72
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "lot.",
+       "by": 0.165,
+       "timing": 4.623,
+       "tool": 4.458
+      },
+      "end": {
+       "w": "free.",
+       "by": 0.639,
+       "timing": 3.21,
+       "tool": 2.571
+      }
+     },
+     "words": [
+      {
+       "w": "You",
+       "start": 0.06,
+       "end": 0.141
+      },
+      {
+       "w": "can",
+       "start": 0.201,
+       "end": 0.321
+      },
+      {
+       "w": "knock",
+       "start": 0.382,
+       "end": 0.542
+      },
+      {
+       "w": "for",
+       "start": 0.623,
+       "end": 0.723
+      },
+      {
+       "w": "free,",
+       "start": 0.864,
+       "end": 1.145
+      },
+      {
+       "w": "new",
+       "start": 1.305,
+       "end": 1.426
+      },
+      {
+       "w": "guy",
+       "start": 1.506,
+       "end": 1.707
+      },
+      {
+       "w": "free.",
+       "start": 2.269,
+       "end": 2.571
+      },
+      {
+       "w": "I",
+       "start": 3.374,
+       "end": 3.394
+      },
+      {
+       "w": "don't",
+       "start": 3.454,
+       "end": 3.615
+      },
+      {
+       "w": "say",
+       "start": 3.695,
+       "end": 3.856
+      },
+      {
+       "w": "that",
+       "start": 3.916,
+       "end": 4.037
+      },
+      {
+       "w": "word",
+       "start": 4.097,
+       "end": 4.278
+      },
+      {
+       "w": "a",
+       "start": 4.358,
+       "end": 4.378
+      },
+      {
+       "w": "lot.",
+       "start": 4.458,
+       "end": 4.659
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B4.07.ogg",
+      "bytes": 42694,
+      "sha256": "e1a078f947acdf36",
+      "seconds": 4.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 232320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.840 s on disk against 4.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19.2,
+      "timing": "public/audio/opus/voice/B4.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B4.07.mp3",
+      "bytes": 39188,
+      "sha256": "1101ed54bf3708d4",
+      "seconds": 4.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 232320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.840 s on disk against 4.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.5,
+      "timing": "public/audio/mp3/voice/B4.07.json"
      }
     }
    },
