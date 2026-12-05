@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { look } from "../core/config";
 import type { FrameInfo } from "../core/world";
+import { bakeHeadVertexOcclusion, type HeadOccTiming } from "./head-occ";
 import {
   eyesPointConfig,
   liveLampCone,
@@ -192,8 +193,12 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const eyeSeen = new WeakSet<THREE.Material>();
   let eyeTaggedCount = 0;
   let eyeScanCalls = 0;
+  const uHeadOccLamp = { value: 0 };
+  const headOccDone = new Set<SeatName>();
+  const headOccMs: HeadOccTiming = {};
   const group = new THREE.Group();
   group.name = "world.lights";
+  (group.userData as { headOccMs?: HeadOccTiming }).headOccMs = headOccMs;
   const cone = liveLampCone(g.lamp);
   const lamp = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, g.lamp.reachM, THREE.MathUtils.degToRad(cone.angleDegrees), cone.softness, 2);
   lamp.name = "world.light.lamp";
@@ -336,6 +341,35 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       eyePoint.uEyeBulbColor.value.set(lampColour.r * s, lampColour.g * s, lampColour.b * s);
     } else {
       eyePoint.uEyeBulbColor.value.set(0, 0, 0);
+    }
+    uHeadOccLamp.value = Math.min(1, Math.max(0, now.lamp));
+    if (frame.tier === "rough" && headOccDone.size < 3) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      for (const seat of SEAT_NAMES) {
+        if (headOccDone.has(seat)) continue;
+        const built = rootObj.getObjectByName(`${seat}.built`);
+        if (!built) continue;
+        const receivers: THREE.Mesh[] = [];
+        const casters: THREE.Mesh[] = [];
+        built.traverse((o) => {
+          if (!(o as THREE.Mesh).isMesh) return;
+          const m = o as THREE.Mesh;
+          if (m.name === "head") {
+            receivers.push(m);
+            casters.push(m);
+          } else if (m.name.startsWith("eyeball_")) {
+            receivers.push(m);
+          } else if (seat === "sal" && m.name.startsWith("cigar")) {
+            casters.push(m);
+          }
+        });
+        if (receivers.length > 0 && casters.length > 0) {
+          const lightDir = new THREE.Vector3().subVectors(men[seat].top.position, men[seat].top.target.position).normalize();
+          headOccMs[seat] = bakeHeadVertexOcclusion(receivers, casters, lightDir, uHeadOccLamp);
+          headOccDone.add(seat);
+        }
+      }
     }
   };
   return { group, lamp, wide, men, neon, eyePoint, set };
