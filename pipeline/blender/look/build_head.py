@@ -1832,10 +1832,18 @@ def build_objects(H, names, one_material=False, extra=None, single_prim_parts=Fa
     skin_rough = 0.56 if (MAN == "Sal" and try2_albedo is not None) else 0.8
     skin_coat = 0.06 if (MAN == "Sal" and try2_albedo is not None) else 0.0
     skin_coat_rough = 0.42 if (MAN == "Sal" and try2_albedo is not None) else 0.05
+    teeth_emit_img = None
+    if try2_albedo is not None and H.get("try2_albedo_path"):
+        _ep = str(H["try2_albedo_path"]).replace(".png", "_teeth_emit.png")
+        if os.path.isfile(_ep):
+            teeth_emit_img = bpy.data.images.load(_ep, check_existing=True)
+            teeth_emit_img.colorspace_settings.name = "sRGB"
+            teeth_emit_img.pack()
     if one_material:      # for export: one material makes the head one mesh in three.js, found by its name; parts keep their colour per point
         order = ["head"]
         mats = [clay("clay_head", CLAY["skin"], vertex_colour=(try2_albedo is None), rough=skin_rough, coat=skin_coat, coat_rough=skin_coat_rough,
-                     normal_img=stipple_img, normal_strength=0.50, normal_scale=6.5, base_img=try2_albedo)]
+                     normal_img=stipple_img, normal_strength=0.50, normal_scale=6.5, base_img=try2_albedo,
+                     emit_img=teeth_emit_img, emit=(1.0 if teeth_emit_img is not None else 0.0))]
     else:
         mats = [clay("clay_" + p, CLAY[p], vertex_colour=(p == "skin" and try2_albedo is None),
                      rough=(skin_rough if p == "skin" else 0.8),
@@ -2702,11 +2710,37 @@ def export(H, names, path, is_film=False):
                  "mouthUpperUpLeft": 0.20, "mouthUpperUpRight": 0.20, "browInnerUp": 0.15, "browOuterUpLeft": 0.20, "browOuterUpRight": 0.20,
                  "noseSneerLeft": 0.15, "noseSneerRight": 0.15, "sal_cigarClench": 1.0},
             ]
+            _part_e = np.asarray(H_exp["part"])
+            _adj_e = [set() for _ in range(len(_V_e))]
+            for _p in H_exp["polys"]:
+                if len(_p) >= 3 and _part_e[_p[0]] == "skin":
+                    for _i in range(len(_p)):
+                        _a, _b = int(_p[_i]), int(_p[(_i + 1) % len(_p)])
+                        _adj_e[_a].add(_b); _adj_e[_b].add(_a)
+            _adj_e = [list(s) for s in _adj_e]
+            _cig_guard = np.linalg.norm(_V_e - np.array([[0.0211, -0.0809, -0.0810]]), axis=1) < 0.0095
+            def _relax_e(dk, vs, lam=0.38, damp=0.86, skip_mask=None):
+                ring = set(int(v) for v in vs)
+                for v in list(ring):
+                    for nb in _adj_e[v]:
+                        ring.add(nb)
+                old = dk.copy()
+                for v in ring:
+                    if skip_mask is not None and skip_mask[v]:
+                        continue
+                    nbs = _adj_e[v]
+                    if nbs:
+                        w_l = lam if v in vs else (0.40 * lam)
+                        dk[v] = (1.0 - w_l) * old[v] + w_l * old[nbs].mean(axis=0)
+                for v in vs:
+                    if skip_mask is not None and skip_mask[v]:
+                        continue
+                    dk[v] *= damp
             for _outer in range(3):
                 _any_fixed = False
                 for _st in _b683_states:
                     _act = [(k, w) for k, w in _st.items() if k in _sh_e and w > 0.0]
-                    for _ in range(60):
+                    for _it in range(80):
                         _Pe = _V_e.copy()
                         for k, w in _act:
                             _Pe += w * _sh_e[k]
@@ -2718,7 +2752,12 @@ def export(H, names, path, is_film=False):
                         _any_fixed = True
                         _vs = np.unique(_Fc[_bad].ravel())
                         for k, w in _act:
-                            _sh_e[k][_vs] *= 0.80
+                            if k == "jawOpen" and _it < 55:
+                                continue
+                            if _it < 16:
+                                _relax_e(_sh_e[k], _vs, lam=0.35, damp=0.86)
+                            else:
+                                _sh_e[k][_vs] *= 0.78
                 if not _any_fixed:
                     break
             H_exp = dict(H_exp)

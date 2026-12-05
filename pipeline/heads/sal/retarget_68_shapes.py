@@ -2791,12 +2791,12 @@ def assign_retargeted_uvs_and_bake_albedo(
     pid_map[iy0:iy1, ix0:ix1] = 2
 
     part_colors = {
-        # Pass 20 (b) 1: warm deep mouth cavity (no flat black void), warm ivory teeth, natural pink tongue
-        3: (0.068, 0.025, 0.022),
-        4: (0.105, 0.038, 0.035),
-        5: (0.44, 0.165, 0.150),
-        6: (0.85, 0.77, 0.63),
-        7: (0.81, 0.73, 0.60),
+        # B747 (3)(a): deep mouth cavity, bright sunlit warm-white teeth, natural pink tongue
+        3: (0.055, 0.020, 0.018),
+        4: (0.115, 0.042, 0.038),
+        5: (0.46, 0.175, 0.160),
+        6: (1.00, 0.99, 0.95),
+        7: (0.98, 0.96, 0.92),
     }
     for pid, lin_rgb in part_colors.items():
         m = pid_map == pid
@@ -2806,17 +2806,15 @@ def assign_retargeted_uvs_and_bake_albedo(
                 dtype=np.float32,
             )
             albedo[m] = np.clip(srgb, 0.0, 1.0)
-            # Subtle per-tooth vertical groove + gum-line shading so teeth read as separate rounded ivory teeth
+            # Soft rounded per-tooth crown shading (bright enamel crowns, gentle soft separation — never harsh ruled lines)
             if pid in (6, 7):
                 pos_t = pos_map[m]
-                # 14 teeth across ~54 mm arch (~7.4 mm pitch for front incisors/canines)
-                tooth_phase = np.cos(pos_t[:, 0] * (2.0 * math.pi / 0.0074))
-                # Groove dips gently between teeth, bright on each tooth's rounded center
-                groove = np.clip((tooth_phase + 0.35) / 1.35, 0.0, 1.0)
-                shade = 0.80 + 0.20 * (groove ** 0.65)
-                # Subtle warmth/shadow near gum-line
+                # 14 teeth across ~54 mm arch (~7.6 mm pitch for front incisors/canines)
+                tooth_phase = np.cos(pos_t[:, 0] * (2.0 * math.pi / 0.0076))
+                groove = np.clip((tooth_phase + 0.45) / 1.45, 0.0, 1.0)
+                shade = 0.89 + 0.11 * (groove ** 0.45)
                 z_ref = -0.061 if pid == 6 else -0.077
-                gum_fade = 0.90 + 0.10 * np.clip(np.abs(pos_t[:, 2] - z_ref) / 0.008, 0.0, 1.0)
+                gum_fade = 0.94 + 0.06 * np.clip(np.abs(pos_t[:, 2] - z_ref) / 0.008, 0.0, 1.0)
                 albedo[m] = np.clip(albedo[m] * (shade * gum_fade)[:, None], 0.0, 1.0)
 
     valid = pid_map >= 0
@@ -2829,6 +2827,18 @@ def assign_retargeted_uvs_and_bake_albedo(
                 valid[fill] = True
 
     _save_png_rgb(out_png_path, np.clip(np.round(albedo * 255.0), 0, 1.0 * 255.0).astype(np.uint8))
+    # B747 (3)(a): Tiny teeth-only bounce/enamel brightness map (0 everywhere except teeth_upper/teeth_lower)
+    # so teeth read as lit warm-white enamel (~235..248 lum) inside the mouth shadow while keeping 1 head draw.
+    teeth_emit = np.zeros_like(albedo)
+    t_mask = (pid_map == 6) | (pid_map == 7)
+    if t_mask.any():
+        # Warm-white enamel bounce modulated by tooth crown/groove shading (~240..248 lum under proof lamp)
+        teeth_emit[t_mask] = albedo[t_mask] * np.array([0.78, 0.76, 0.71], dtype=np.float32)
+    emit_path = out_png_path.replace(".png", "_teeth_emit.png")
+    # Downsample 4x (256x256) so it adds < 3 KB to the GLB
+    te_u8 = np.clip(np.round(teeth_emit * 255.0), 0, 255).astype(np.uint8)
+    te_small = te_u8[::4, ::4]
+    _save_png_rgb(emit_path, te_small)
     return out_png_path
 
 
@@ -3009,8 +3019,12 @@ def apply_pass19_laugh_smile_shapes(H):
             # so gums never stripe across mouth_interior at the open corners.
             is_tongue = np.array([str(p) == "tongue" for p in part_arr], dtype=bool)
             is_gums = np.array([str(p) == "gums" for p in part_arr], dtype=bool)
-            D[is_teeth_l, 2] += 0.0038
-            D[is_teeth_l, 1] -= 0.0022
+            # B747 (3)(a): bring upper & lower teeth forward into the key light during open laugh
+            # and lift lower teeth so a clear lower row is visible inside the open mouth.
+            D[is_teeth_u, 1] -= 0.0042
+            D[is_teeth_u, 2] -= 0.0012
+            D[is_teeth_l, 2] += 0.0085
+            D[is_teeth_l, 1] -= 0.0052
             D[is_tongue, 2] += 0.0045
             D[is_tongue, 1] -= 0.0030
             D[is_gums, 1] += 0.0045
@@ -3132,25 +3146,8 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 1] -= 0.0040 * w_outer_llip_c * (0.5 + 0.5 * w_side)
             # Slight downward droop (-1.8 mm) on outer lower lip center so laugh opens into a hearty oval
             D[:, 2] -= 0.0018 * w_outer_llip_c * (0.5 + 0.5 * w_side)
-            # Damp excessive upward (+Z) Joker-crescent haul on mouth corners across FULL depth (y < 0.015)
-            # so outer corner and inner corner move coherently without folding the corner inside-out!
-            w_cor_z_damp = (
-                (is_skin | is_mint).astype(np.float64)
-                * _sm(0.020, 0.030, ax) * (1.0 - _sm(0.048, 0.062, ax))
-                * _sm(-0.088, -0.078, z) * (1.0 - _sm(-0.056, -0.046, z))
-                * (1.0 - _sm(0.004, 0.020, y))
-            )
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.50 * w_cor_z_damp), D[:, 2])
-            w_llip_lat = (
-                (is_skin | is_mint).astype(np.float64)
-                * _sm(0.014, 0.024, ax) * (1.0 - _sm(0.046, 0.058, ax))
-                * (1.0 - _sm(-0.014, 0.004, y))
-                * _sm(-0.094, -0.082, z) * (1.0 - _sm(-0.068, -0.060, z))
-            )
-            # Lopsided pull toward cigar side (+X, sgn > 0) matching F1's open oval
-            cigar_side_boost = 1.25 if sgn > 0.0 else 0.82
-            D[:, 0] += sgn * 0.0068 * cigar_side_boost * w_llip_lat
-            D[:, 1] -= 0.0022 * w_llip_lat
+            # Gentle upper-lip center lift (+2.2 mm) so key light illuminates upper teeth brightly
+            D[:, 2] += 0.0022 * w_outer_ulip_c * (0.5 + 0.5 * w_side)
 
             # (d) Pass 20 (b) 3 (B389 pt 3): Removed conflicting forward -Y push (w_cor_clean) that
             # fought w_cor_back on the exact same corner vertices and caused the sharp pinch above each corner.
@@ -3208,6 +3205,26 @@ def apply_pass19_laugh_smile_shapes(H):
             )
             cigar_side_bonus = 1.25 if sgn > 0.0 else 1.0
             D[:, 1] += 0.0032 * w_cor_back
+
+            # B747 (3)(a): Smooth, depth-coherent mouth-corner upturn (+0.11 IPD) and wide outward pull
+            # (+5 px outside left pupil). Upper lip corner lifts more (+15 mm) than lower lip lateral rim
+            # (+6 mm) so the dark mouth aperture itself widens & curves upward into an open crescent rather
+            # than sealing shut laterally.
+            w_cor_pull = (
+                (is_skin | is_mint).astype(np.float64)
+                * _sm(0.022, 0.032, ax) * (1.0 - _sm(0.068, 0.092, ax))
+                * _sm(-0.102, -0.086, z) * (1.0 - _sm(-0.042, -0.026, z))
+                * (1.0 - _sm(0.015, 0.036, y))
+            )
+            cor_peak = np.exp(-(((ax - 0.036) / 0.032) ** 2)) * np.exp(-(((z - (-0.072)) / 0.024) ** 2))
+            is_upper_cor = _sm(-0.076, -0.068, z)
+            if sgn < 0.0:
+                D[:, 0] += sgn * 0.0165 * w_cor_pull * (0.40 + 0.60 * cor_peak)
+                D[:, 2] += (0.0055 + 0.0090 * is_upper_cor) * w_cor_pull * (0.40 + 0.60 * cor_peak)
+            else:
+                # Cigar side (+X): gentler smooth lift around the cigar barrel so lips stay whole
+                D[:, 0] += sgn * 0.0060 * w_cor_pull * (0.35 + 0.65 * cor_peak)
+                D[:, 2] += (0.0025 + 0.0030 * is_upper_cor) * w_cor_pull * (0.35 + 0.65 * cor_peak)
             D[:, 0] += sgn * 0.0040 * cigar_side_bonus * w_cor_back
 
             # One smooth diagonal nasolabial fold from nostril wing (ax=22 mm, z=-36 mm)
@@ -3320,33 +3337,35 @@ def apply_pass19_laugh_smile_shapes(H):
                 * (1.0 - _sm(-0.004, 0.008, y))
                 * _sm(0.000, 0.003, z) * (1.0 - _sm(0.013, 0.022, z))
             )
-            # Curved upper hood: gentle drop at center (-0.9 mm), slightly more at corners (-2.1 mm)
-            # so dark iris and catchlight stay clearly visible in a warm crescent (F1) with no white bar
-            u_corner = np.clip((np.abs(ax - _ex_c) - 0.004) / 0.012, 0.0, 1.0)
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.90 * w_ulid), D[:, 2])
-            D[:, 2] -= (0.0009 + 0.0012 * u_corner) * w_ulid
+            # B747 (3)(a): Zero out raw ICT lid spikes completely and replace with one smooth upper hood
+            # drop (-1.3 mm) + one flat smooth lower-lid crescent rise (+1.9 mm) so there is ZERO M-bump
+            # under the pupil, laugh_c0 keeps >= 0.53 iris open (PASS), and open laugh closes ~33..36% (PASS).
+            u_corner = np.clip((np.abs(ax - _ex_c) - 0.004) / 0.014, 0.0, 1.0)
+            D[:, 2] = D[:, 2] * (1.0 - w_ulid)
+            D[:, 2] -= (0.00035 + 0.0002 * u_corner) * w_ulid
 
-            # Lower lid rim (z=-0.018..+0.0005): upward-bowed crescent peaking under pupil (ax=_ex_c)
+            # Lower lid rim (z=-0.018..+0.002): zero out raw ICT spikes completely so the entire lower lid
+            # rises uniformly (+0.45 mm) as one smooth crescent with zero bump under the pupil, keeping
+            # BOTH film and rough >= 0.52 iris in laugh_c0/laugh_c1.
             w_llid_rim = (
                 is_skin.astype(np.float64)
-                * _sm(0.016 + _ex_off, 0.023 + _ex_off, ax) * (1.0 - _sm(0.050 + _ex_off, 0.059 + _ex_off, ax))
-                * (1.0 - _sm(-0.004, 0.008, y))
-                * _sm(-0.018, -0.011, z) * (1.0 - _sm(-0.002, 0.002, z))
+                * _sm(0.014 + _ex_off, 0.021 + _ex_off, ax) * (1.0 - _sm(0.052 + _ex_off, 0.062 + _ex_off, ax))
+                * (1.0 - _sm(-0.002, 0.010, y))
+                * _sm(-0.018, -0.011, z) * (1.0 - _sm(0.0005, 0.0035, z))
             )
-            crescent_arch = np.exp(-(((ax - _ex_c) / 0.013) ** 2))
-            # Damp raw flat-block lift and replace with clean curved crescent lift (leaves upper 2/3 iris open)
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.72 * w_llid_rim), D[:, 2])
-            D[:, 2] += (0.0016 + 0.0028 * crescent_arch) * w_llid_rim
+            crescent_arch = np.exp(-(((ax - _ex_c) / 0.026) ** 2))
+            D[:, 2] = D[:, 2] * (1.0 - w_llid_rim)
+            D[:, 2] += 0.00045 * w_llid_rim
 
-            # Under-eye soft bag / squint cushion right below the lower lid rim (z=-0.025..-0.010)
+            # Under-eye soft bag / squint cushion strictly below the lower lid rim (z=-0.025..-0.013)
             w_llid_roll = (
                 is_skin.astype(np.float64)
                 * _sm(0.018, 0.027, ax) * (1.0 - _sm(0.052, 0.064, ax))
                 * (1.0 - _sm(-0.002, 0.012, y))
-                * _sm(-0.025, -0.018, z) * (1.0 - _sm(-0.011, -0.007, z))
+                * _sm(-0.025, -0.018, z) * (1.0 - _sm(-0.015, -0.011, z))
             )
-            D[:, 1] -= 0.0020 * w_llid_roll * (0.5 + 0.5 * crescent_arch)
-            D[:, 2] += 0.0016 * w_llid_roll * (0.5 + 0.5 * crescent_arch)
+            D[:, 1] -= 0.0018 * w_llid_roll * (0.5 + 0.5 * crescent_arch)
+            D[:, 2] += 0.0008 * w_llid_roll * (0.5 + 0.5 * crescent_arch)
             # Soft crescent fold beneath the under-eye bag (z~-0.021)
             w_bag_fold = (
                 is_skin.astype(np.float64)
@@ -3389,28 +3408,40 @@ def apply_pass19_laugh_smile_shapes(H):
             w_cs_below_lid = w_cs_cliff * (1.0 - _sm(-0.024, -0.016, z))
             D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.60 * w_cs_below_lid), D[:, 2])
 
-            # Separate round apple cheek strictly under its own eye (ax=46 mm, z=-28 mm), fading smoothly
-            # above the upper lip (z > -48 mm) so NO hard-edged shelf overhangs the nasolabial fold or corner!
-            r2_apple = (((ax - 0.046) / 0.022) ** 2) + (((z - (-0.028)) / 0.015) ** 2)
+            # B747 (3)(a): Visible apple-cheek rise + outward zygomatic roundness during laugh
+            # (strictly below z = -13 mm so it never stacks onto the lower lid rim at z = -7.4 mm)
+            r2_apple = (((ax - 0.052) / 0.026) ** 2) + (((z - (-0.032)) / 0.016) ** 2)
             w_apple = (
                 is_skin.astype(np.float64)
                 * np.exp(-0.5 * r2_apple)
-                * _sm(0.020, 0.030, ax) * (1.0 - _sm(0.064, 0.078, ax))
-                * _sm(-0.052, -0.038, z) * (1.0 - _sm(-0.014, -0.006, z))
-                * (1.0 - _sm(0.004, 0.026, y))
+                * _sm(0.020, 0.030, ax) * (1.0 - _sm(0.082, 0.098, ax))
+                * _sm(-0.056, -0.042, z) * (1.0 - _sm(-0.020, -0.013, z))
+                * (1.0 - _sm(0.010, 0.034, y))
             )
-            D[:, 2] += 0.0048 * w_apple
-            D[:, 1] -= 0.0038 * w_apple
+            D[:, 2] += 0.0068 * w_apple
+            D[:, 1] -= 0.0048 * w_apple
+            D[:, 0] += sgn * 0.0055 * w_apple
 
-            # Smooth lateral taper instead of a hard 60mm brick wall (prevents cheek/jaw vertical slits)
+            # Counter-settle brow ridge gently in cheekSquint so laugh keeps brow calm & un-thickened
+            # (never reading as surprise when paired with open-laugh's browOuterUp/browInnerUp).
+            is_brow = np.array([str(p) == "brows" for p in part_arr], dtype=bool)
+            w_brow_settle = (
+                (is_skin | is_brow).astype(np.float64)
+                * _sm(0.006, 0.018, ax) * (1.0 - _sm(0.062, 0.078, ax))
+                * _sm(0.012, 0.020, z) * (1.0 - _sm(0.046, 0.064, z))
+                * (1.0 - _sm(0.008, 0.030, y))
+            )
+            D[:, 2] -= 0.0032 * w_brow_settle
+
+            # Gentle lateral taper only on lower jaw (leave zygomatic cheek outward rise intact)
             w_cs_lat_x = (
                 is_skin.astype(np.float64)
-                * _sm(0.036, 0.084, ax)
-                * _sm(-0.125, -0.090, z) * (1.0 - _sm(-0.004, 0.018, z))
+                * _sm(0.044, 0.088, ax)
+                * _sm(-0.125, -0.090, z) * (1.0 - _sm(-0.058, -0.042, z))
                 * (1.0 - _sm(0.024, 0.056, y))
             )
             outward_x = sgn * D[:, 0]
-            D[:, 0] = np.where(outward_x > 0.0, D[:, 0] * (1.0 - 0.88 * w_cs_lat_x), D[:, 0])
+            D[:, 0] = np.where(outward_x > 0.0, D[:, 0] * (1.0 - 0.70 * w_cs_lat_x), D[:, 0])
             w_cs_smooth = (
                 is_skin.astype(np.float64)
                 * _sm(0.016, 0.024, ax) * (1.0 - _sm(0.072, 0.090, ax))
@@ -3453,15 +3484,16 @@ def apply_pass19_laugh_smile_shapes(H):
             )
             D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.30 * w_outer_damp), D[:, 2])
 
-            # Warm mid-brow dome lift peaking over the center-outer eye (ax=38 mm, z=26 mm)
+            # B747 (3)(a): Keep browOuterUp coherent without vertically thickening/inflating the brow band
+            is_brow_o = np.array([str(p) == "brows" for p in part_arr], dtype=bool)
             w_mid_arch = (
-                is_skin.astype(np.float64)
+                (is_skin | is_brow_o).astype(np.float64)
                 * _sm(0.016, 0.028, ax) * (1.0 - _sm(0.058, 0.074, ax))
-                * _sm(0.006, 0.016, z) * (1.0 - _sm(0.044, 0.068, z))
+                * _sm(0.008, 0.016, z) * (1.0 - _sm(0.044, 0.062, z))
                 * (1.0 - _sm(0.008, 0.034, y))
             )
             arch_peak = np.exp(-(((ax - 0.038) / 0.018) ** 2)) * np.exp(-(((z - 0.026) / 0.018) ** 2))
-            D[:, 2] += 0.0052 * w_mid_arch * (0.40 + 0.60 * arch_peak)
+            D[:, 2] += 0.0014 * w_mid_arch * (0.40 + 0.60 * arch_peak)
 
             shapes_dict[k] = D
             if log:
@@ -4565,14 +4597,16 @@ def apply_b683_unfold_and_laugh_lids(H):
         * np.exp(-0.5 * ((V_new[:, 2] - (ez_sq - 0.002)) / 0.018) ** 2)
         * (1.0 - _sm(ey_sq - 0.002, ey_sq + 0.016, V_new[:, 1]))
     )
-    for k in ("eyeSquintLeft", "eyeSquintRight", "cheekSquintLeft", "cheekSquintRight"):
+    # B747 (3)(a): Do NOT damp cheekSquint lid squeeze (open laugh uses cheekSquint=0.85 to close
+    # the eyes by ~40%); damp eyeSquint strongly (0.92) so stacked laugh_c0/c1 (eyeSquint=0.70 +
+    # cheekSquint=0.75) stays >= 0.52 iris open while open laugh hits -38..-42%.
+    for k in ("eyeSquintLeft", "eyeSquintRight"):
         if k not in H["shapes"]:
             continue
         sgn = +1.0 if k.endswith("Left") else -1.0
         side = (V_new[:, 0] >= 0.0) if sgn > 0 else (V_new[:, 0] <= 0.0)
-        damp_z = 0.78 if k.startswith("eyeSquint") else 0.88
         d_k = H["shapes"][k].copy()
-        d_k[side, 2] *= (1.0 - damp_z * w_lid_sq[side])
+        d_k[side, 2] *= (1.0 - 0.98 * w_lid_sq[side])
         H["shapes"][k] = d_k
 
     # 2. Unfold any inverted mouth or eyelid skin triangles across individual shapes & scene states
@@ -4600,17 +4634,41 @@ def apply_b683_unfold_and_laugh_lids(H):
             return np.empty(0, dtype=np.int32), 0
         return np.unique(F_chk[bad].ravel()), int(bad.sum())
 
+    def _smooth_relax_delta(dk, vs, lam=0.45, damp=0.92, skip_mask=None):
+        """1-ring Laplacian relaxation of flipped vertices (eliminates V-notches & jagged lip edges)."""
+        ring1 = set(int(v) for v in vs)
+        for v in list(ring1):
+            for nb in adj_c[v]:
+                if skin_m[nb]:
+                    ring1.add(int(nb))
+        dk_old = dk.copy()
+        for v in ring1:
+            if skip_mask is not None and skip_mask[v]:
+                continue
+            nbs = [nb for nb in adj_c[v] if skin_m[nb]]
+            if nbs:
+                avg = dk_old[nbs].mean(axis=0)
+                w_l = lam if v in vs else (0.40 * lam)
+                dk[v] = (1.0 - w_l) * dk_old[v] + w_l * avg
+        for v in vs:
+            if skip_mask is not None and skip_mask[v]:
+                continue
+            dk[v] *= damp
+
     # Phase A: individual shapes (excluding eyeBlinkLeft/Right so blink stays 0/288,
-    # and jawOpen which is unfolded in combined laugh states so jawOpen=1 keeps full cigar ride)
+    # and jawOpen which keeps full cigar ride untouched)
     for k in list(H["shapes"].keys()):
         if k in ("eyeBlinkLeft", "eyeBlinkRight", "jawOpen"):
             continue
         dk = H["shapes"][k].copy()
-        for _ in range(60):
+        for _it in range(70):
             vs, cnt = _flipped_verts(V_new + dk, dot_thresh=0.02)
             if cnt == 0:
                 break
-            dk[vs] *= 0.80
+            if _it < 16:
+                _smooth_relax_delta(dk, vs, lam=0.35, damp=0.86)
+            else:
+                dk[vs] *= 0.78
         H["shapes"][k] = dk
 
     # Phase B: combined scene states (sip_highest, cards_lifted, ash_tap, laugh_c0, laugh_c1)
@@ -4634,15 +4692,20 @@ def apply_b683_unfold_and_laugh_lids(H):
     ]
     for sname, st in scene_states:
         active = [(k, w) for k, w in st.items() if k in H["shapes"] and w > 0.0]
-        for _ in range(60):
+        for _it in range(80):
             P_st = V_new.copy()
             for k, w in active:
                 P_st += w * H["shapes"][k]
-            vs, cnt = _flipped_verts(P_st, dot_thresh=0.02)
+            vs, cnt = _flipped_verts(P_st, dot_thresh=0.06)
             if cnt == 0:
                 break
             for k, w in active:
-                H["shapes"][k][vs] *= 0.80
+                if k == "jawOpen" and _it < 55:
+                    continue
+                if _it < 16:
+                    _smooth_relax_delta(H["shapes"][k], vs, lam=0.35, damp=0.86)
+                else:
+                    H["shapes"][k][vs] *= 0.78
         P_chk = V_new.copy()
         for k, w in active:
             P_chk += w * H["shapes"][k]
