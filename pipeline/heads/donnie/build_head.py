@@ -459,6 +459,8 @@ def build_core(T):
                 k = sgn * mirror
                 c = np.array(fm["at"], float) * np.array([k, 1, 1])
                 w = np.exp(-0.5 * (((P[skin_i] - c) / np.array(fm["radius"], float)) ** 2).sum(1))
+                if "over" in fm:                                                    # only skin over this height (a cheek's lobe must not carry the mouth's corner onto the teeth)
+                    w = w * smooth01((P[skin_i, 2] - fm["over"][0]) / fm["over"][1])
                 if "under" in fm:                                                   # only skin under this height (a lobe that must not lift a lid's edge)
                     w = w * smooth01((fm["under"][0] - P[skin_i, 2]) / fm["under"][1])
                 shapes[fm["shape"] + side][skin_i] += w[:, None] * (np.array(fm["push"], float) * np.array([k, 1, 1]))[None]

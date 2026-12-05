@@ -1871,8 +1871,8 @@
    "jawOpen": 0.62,
    "mouthSmileLeft": 0.9,
    "mouthSmileRight": 0.9,
-   "cheekSquintLeft": 1.0,
-   "cheekSquintRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
    "eyeSquintLeft": 0.0,
    "eyeSquintRight": 0.0,
    "browInnerUp": 0.5,
@@ -2176,7 +2176,7 @@
   "reachMm": 19.0
  },
  "shapeForms": {
-  "note": "forms of our own laid on a shape, in millimetres at the shape's value 1: a lobe of skin about `at` (his left side; `sides` does shapeLeft there and shapeRight mirrored) of size `radius` is pushed by `push`. `under` [height, fade] keeps the push to skin below that height.",
+  "note": "forms of our own laid on a shape, in millimetres at the shape's value 1: a lobe of skin about `at` (his left side; `sides` does shapeLeft there and shapeRight mirrored) of size `radius` is pushed by `push`. `under` [height, fade] keeps the push to skin below that height. `over` [height, rise] keeps it to skin above that height (full `rise` mm higher).",
   "lobes": [
    {
     "shape": "cheekSquint",
@@ -2193,9 +2193,13 @@
      22
     ],
     "push": [
-     2.0,
-     -4.5,
-     8.0
+     2.7,
+     -6.0,
+     10.7
+    ],
+    "over": [
+     -74,
+     14
     ]
    }
   ]
@@ -2204,7 +2208,7 @@
   "note": "lids in shapes other than the blink, as shares of the eye's opening at rest (middle of the eye; nothing at the corners): lowerUpShare turns the lower lid's edge up the ball by that share, upperDownShare the upper lid's down; the turn fades out over lowerFadeMm / upperFadeMm from the lid's edge",
   "shapes": {
    "cheekSquint": {
-    "lowerUpShare": 0.62,
+    "lowerUpShare": 0.83,
     "lowerFadeMm": 18,
     "upperDownShare": 0.0
    },

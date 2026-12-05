@@ -102,8 +102,8 @@
     "upperEdgeStandsOffTheBallMm": 6.94
    },
    "cheekSquintLeft": {
-    "lowerLidRisesUpToMm": 3.31,
-    "upperLidComesDownUpToMm": 1.97
+    "lowerLidRisesUpToMm": 5.09,
+    "upperLidComesDownUpToMm": 2.38
    },
    "eyeSquintLeft": {
     "lowerLidRisesUpToMm": 1.89,
@@ -116,8 +116,8 @@
     "upperEdgeStandsOffTheBallMm": 6.95
    },
    "cheekSquintRight": {
-    "lowerLidRisesUpToMm": 3.32,
-    "upperLidComesDownUpToMm": 1.89
+    "lowerLidRisesUpToMm": 5.07,
+    "upperLidComesDownUpToMm": 2.39
    },
    "eyeSquintRight": {
     "lowerLidRisesUpToMm": 1.99,
@@ -212,7 +212,7 @@
  "names": 67,
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 8986736,
+  "bytes": 8977784,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -327,8 +327,8 @@
   "eyeSquintRight": {
    "worstStretch": 3.916,
    "worstSqueeze": 0.06,
-   "stretch99": 1.207,
-   "squeeze01": 0.686,
+   "stretch99": 1.208,
+   "squeeze01": 0.683,
    "stretchedShare": 0.006,
    "squeezedShare": 0.021
   },
@@ -605,20 +605,20 @@
    "squeezedShare": 0.0737
   },
   "cheekSquintLeft": {
-   "worstStretch": 6.02,
-   "worstSqueeze": 0.048,
-   "stretch99": 1.405,
-   "squeeze01": 0.585,
-   "stretchedShare": 0.0206,
-   "squeezedShare": 0.0383
+   "worstStretch": 6.016,
+   "worstSqueeze": 0.043,
+   "stretch99": 1.476,
+   "squeeze01": 0.563,
+   "stretchedShare": 0.0285,
+   "squeezedShare": 0.0408
   },
   "cheekSquintRight": {
-   "worstStretch": 6.022,
-   "worstSqueeze": 0.044,
-   "stretch99": 1.397,
-   "squeeze01": 0.592,
-   "stretchedShare": 0.0209,
-   "squeezedShare": 0.0385
+   "worstStretch": 6.018,
+   "worstSqueeze": 0.041,
+   "stretch99": 1.472,
+   "squeeze01": 0.566,
+   "stretchedShare": 0.0286,
+   "squeezedShare": 0.0413
   },
   "noseSneerLeft": {
    "worstStretch": 16.248,
@@ -1143,18 +1143,18 @@
    "squeezedShare": 0.0
   },
   "cheekSquintLeft": {
-   "worstStretch": 1.077,
-   "worstSqueeze": 0.988,
-   "stretch99": 1.024,
-   "squeeze01": 0.994,
+   "worstStretch": 1.063,
+   "worstSqueeze": 0.992,
+   "stretch99": 1.021,
+   "squeeze01": 0.996,
    "stretchedShare": 0.0,
    "squeezedShare": 0.0
   },
   "cheekSquintRight": {
-   "worstStretch": 1.063,
-   "worstSqueeze": 0.985,
-   "stretch99": 1.024,
-   "squeeze01": 0.994,
+   "worstStretch": 1.053,
+   "worstSqueeze": 0.99,
+   "stretch99": 1.021,
+   "squeeze01": 0.996,
    "stretchedShare": 0.0,
    "squeezedShare": 0.0
   },
@@ -1305,7 +1305,7 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2835100,
+  "bytes": 2833588,
   "blenderPoints": {
    "head": 4789,
    "teeth_upper": 293,
