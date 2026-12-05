@@ -78,3 +78,44 @@ be over. How much sooner: UNKNOWN until a thing can be taken in the hand.
 
 `src/talk/triggers.ts` (the `ahead` mark on the rows of `use.*` and `hands.*`), and for (b) `src/talk/engine.ts`
 (drop the rest of a passed `buy.*` exchange), with a test in the talk's files. Not done; the lead rules first.
+
+## Ruled: B369 (the lead, Dec 4, 2026, about 6:14 PM MT)
+
+- Step 1 is accepted: the rows of `use.*` and `hands.*` fire with `ahead: true`.
+- Of the two ways, (b): the unsaid rest of a `buy.*` exchange that an answer went ahead of is dropped for that
+  night. A remark overtaken by what the player did is not said afterwards.
+- Kept: a line of level 1 is never cut and goes first; a line of level 2 that is being said is never stopped; one
+  voice at a time; `talk.lockoutSeconds` 150; `talk.betweenCausesSeconds` 1.5; every `lands`.
+- No spoken line is stopped for an answer. What answers a use at once is the man's body and face, not words.
+- The change is in a commit of its own on `agent/shop-unit`, with its tests in `tests/talk.ahead.test.ts`. The
+  measured numbers after it replace the estimate above once `late.ts` has been run from that commit; until then
+  the estimate stands as an ESTIMATE.
+
+## What a man's scene reads to start his body's answer to a use
+
+Owed by the men's scenes, not by the shop (the lead, B369, point 4). What is there to read, MEASURED in the code
+on Dec 4, 2026:
+
+- The systems step in the order inputs, hands, things, moves, game, men, room, shop, talk, sound, ui
+  (`SYSTEM_ORDER`, `src/core/world.ts`). The men step before the shop. So what the shop writes on tick N a man's
+  scene reads on tick N + 1, one tick (1/60 s) after the use.
+- No field of the world names the event of a use on the tick it happens. The shop tells each event of
+  `script/shop_events.json` to the night's talk directly (`src/shop/system.ts`, `dispatchNewEvents`), and not
+  through the game, so it is not among `world.game.happenings` (kind `thing_done`, `name`, `man`), which is where
+  a man's scene reads what the player did (`src/scenes/sal/puppet/system.ts:288`; `respond.ts:102` answers a
+  `thing_done` with a look at the player). The words reach the man only as the line in `world.talk`, with its
+  `act`, on the tick the line starts: that is the late one.
+- What `world.shop` does say on the tick of a use, each readable by a man's scene on the tick after: `blast.since`
+  (the extinguisher's handle squeezed), `flashTick` (the camera), `bangTick` (a cracker or the rocket),
+  `flare.since` (the flare struck), `lighterLit`, `marks.<man>.frostUntil`, `.sootUntil`, `.wetUntil` (the tick it
+  lasts until; set on the tick the man is hit), `hair.*` (the clippers and the tonic), `temper.<man>`,
+  `vinceDodging`, `boomboxPlaying`. These cover the uses that leave a mark, a light or a sound. They do not say
+  that a ball, a dart, a peanut, a coin, a card or a hand reached a man: for those nothing is in the world.
+- What is missing, for the lead to rule (nothing is changed for it): one list, for one tick, of the events the
+  shop raised, each with its name of `script/shop_events.json` and its man. Two ways. (1) The shop gives each
+  event to the game as the player's `thing` (`src/game/game.ts`, `playerDoes`), so it is in
+  `world.game.happenings` as `thing_done` on tick N + 1, the men's scenes read it there as they read every other
+  happening, and the talk hears it through its own adapter on that tick, one tick later than today. (2) A field
+  `world.shop.did: { event, man }[]`, emptied every tick in the pattern of `gone` and `made`, read by a man's
+  scene on tick N + 1. Either is an edit outside the shop's folders (`src/game` or `src/core/world.ts` and
+  `src/core/CONTRACT.md`).
