@@ -6,7 +6,18 @@ import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
 import { standIn } from "../core/parts";
 import type { Ctx, FrameInfo, Stage, Vec3, World } from "../core/world";
-import { capPxFor, captionCard, captionSize, handNameCard, helpCard, rankingCard, type WordCard } from "./cards";
+import {
+  capPxFor,
+  captionCard,
+  captionSize,
+  handNameCard,
+  helpCard,
+  rankingCard,
+  rankingCardInsideLeft,
+  rankingCardInsideRight,
+  rankingCardOutside,
+  type WordCard,
+} from "./cards";
 import { KINDS } from "../scenes/table/kinds";
 import type { Pixels } from "./lettering/lettering";
 import { handsTuning } from "../hands/tuning";
@@ -59,6 +70,50 @@ export const rankingCardTexture = (tier: Stage["tier"], c: ShowcaseConfig = conf
   const turned = new Uint8ClampedArray(data.length);
   for (let y = 0; y < height; y++) turned.set(data.subarray(y * width * 4, (y + 1) * width * 4), (height - 1 - y) * width * 4);
   return { texture: textureOf({ ...card, pixels: { ...card.pixels, data: turned } }), card, widthM, heightM };
+};
+
+const uprightTextureOf = (card: WordCard): THREE.DataTexture => {
+  const { data, width, height } = card.pixels;
+  const turned = new Uint8ClampedArray(data.length);
+  for (let y = 0; y < height; y++) turned.set(data.subarray(y * width * 4, (y + 1) * width * 4), (height - 1 - y) * width * 4);
+  return textureOf({ ...card, pixels: { ...card.pixels, data: turned } });
+};
+
+/**
+ * B485 (3, 4): Three upright textures for the folded bifold ranking card, sized directly from
+ * KINDS.ranking_card.size (0.105 x 0.1454 m closed, 0.210 x 0.1454 m open), zero self-light.
+ */
+export const rankingCardFaces = (
+  tier: Stage["tier"],
+  c: ShowcaseConfig = config,
+): {
+  insideLeft: THREE.DataTexture;
+  insideRight: THREE.DataTexture;
+  outside: THREE.DataTexture;
+  leftCard: WordCard;
+  rightCard: WordCard;
+  outsideCard: WordCard;
+  panelWidthM: number;
+  panelHeightM: number;
+  openWidthM: number;
+} => {
+  const [panelWidthM, , panelHeightM] = KINDS.ranking_card.size;
+  const aspect = panelWidthM / panelHeightM;
+  const capPx = capPxFor(tier, c);
+  const leftCard = rankingCardInsideLeft(capPx, aspect);
+  const rightCard = rankingCardInsideRight(capPx, aspect);
+  const outsideCard = rankingCardOutside(capPx, aspect);
+  return {
+    insideLeft: uprightTextureOf(leftCard),
+    insideRight: uprightTextureOf(rightCard),
+    outside: uprightTextureOf(outsideCard),
+    leftCard,
+    rightCard,
+    outsideCard,
+    panelWidthM,
+    panelHeightM,
+    openWidthM: panelWidthM * 2,
+  };
 };
 
 export const buildWords = (stage: Stage, ctx: Ctx) => {

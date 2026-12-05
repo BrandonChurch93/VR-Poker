@@ -181,12 +181,13 @@ interface WorldUiCache {
   actionsKey: string;
   linesKey: string;
   cardsSig: string;
+  rankingOpenLinear: number;
 }
 const uiCacheMap = new WeakMap<object, WorldUiCache>();
 const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
   let c = uiCacheMap.get(world);
   if (!c) {
-    c = { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "" };
+    c = { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "", rankingOpenLinear: 0 };
     uiCacheMap.set(world, c);
   }
   return c;
@@ -196,7 +197,8 @@ const init = (world: World, ctx: Ctx): void => {
   // The capture switch (config captions.captureSwitch) may already have been set on the slice; it is kept.
   const on = world.ui ? world.ui.captionsOn : ctx.config.captions.on;
   world.ui = { captionsOn: on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
-  uiCacheMap.set(world, { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "" });
+  (world.ui as { rankingOpen?: number }).rankingOpen = 0;
+  uiCacheMap.set(world, { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "", rankingOpenLinear: 0 });
   helpFoldMap.set(world, { foldedDown: false, foldSince: 0 });
 };
 
@@ -274,6 +276,16 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
 
   // The name of his hand shows under the fan while the help is open (kit/02-SUBJECT.md, Help). The game names it.
   u.handName = u.helpOpen && view ? view.seats.You.handName : null;
+
+  // B485 (2, 3): Folded ranking card hinge (0 closed on table, 1 open in hand), eased 0.25 s each way.
+  // Written to world.ui.rankingOpen (our own slice per src/core/CONTRACT.md); table/draw.ts reads it.
+  const rkThing = world.things.list.find((t) => t.kind === "ranking_card");
+  const rkHeld = rkThing ? rkThing.where === "hand" : false;
+  const rkRate = 1 / Math.max(1, Math.round(0.25 * c.clock.tickHz));
+  const cache = uiCacheOf(world);
+  cache.rankingOpenLinear = Math.max(0, Math.min(1, cache.rankingOpenLinear + (rkHeld ? rkRate : -rkRate)));
+  const s = cache.rankingOpenLinear;
+  (u as { rankingOpen?: number }).rankingOpen = s * s * (3 - 2 * s);
 
   // Captions: every spoken line being said shows the part of its words that is due now.
   const before = u.captions;
