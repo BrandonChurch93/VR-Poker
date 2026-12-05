@@ -12,6 +12,8 @@ import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
 import { hasLineFile, sayLine } from "../../../talk/system";
 import { cardsOf, handOf } from "../../table/cards";
+import { serveWayOf } from "../../table/bought";
+import { servedThingOf } from "../built/serve";
 import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds, safeActionOf } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import type { Character } from "./character";
@@ -135,6 +137,12 @@ export const lookPointOf = (target: string | null, ch: Character, s: ManState, w
       : tidy3([p[0], p[1], p[2]]);
   }
   if (isMan(target)) return tidy3(seatedHead(target, c));
+  if (target === "serve_thing") {
+    const thing = servedThingOf(world.things.list, world.shop?.serve ?? null);
+    const way = thing ? serveWayOf(world.things.list, thing) : null;
+    if (way && !way.byFloor) return tidy3(way.down);
+    return aheadOf(ch, c);
+  }
   if (target === "cards") return tidy3(pointOf(s.cards === "held" ? "fan" : "cards", ch, fr, sz, tr));
   return tidy3(pointOf(target, ch, fr, sz, tr));
 };
@@ -501,6 +509,38 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // His cards came or went with no action of his own: his hands find their new rest.
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
       s.cards = cards;
+    }
+    // Sal's shop serve (B368): keyed on `world.shop.serve`. Game actions (`musts`) always take precedence
+    // and can cut `"serve"` at any tick; when Sal is free and a serve is active, he runs `"serve"` until
+    // `world.shop.serve` clears.
+    if (me === "Sal") {
+      const shopServe = world.shop?.serve ?? null;
+      if (shopServe) {
+        if (s.action === "serve") {
+          if (s.actionUntil <= T) s.actionUntil = T + k;
+          if (s.args[0] !== shopServe.uid || s.args[1] !== shopServe.phase) {
+            s.args = [shopServe.uid, shopServe.phase];
+          }
+          // B385 2(d) & B388 #5: during the last third of the slide up to set-down (`downTick`),
+          // Sal's eyes go to the served thing's place on the felt, then return to the player as his hand lets go.
+          if (shopServe.phase === "sliding") {
+            const thing = servedThingOf(world.things.list, shopServe);
+            const way = thing ? serveWayOf(world.things.list, thing) : null;
+            if (way && !way.byFloor) {
+              const lastThirdStart = way.fromTick + Math.floor((way.downTick - way.fromTick) * (2 / 3));
+              if (T >= lastThirdStart && T <= way.downTick) {
+                look(s, "serve_thing", T, k * 4, world, ctx, k);
+              } else if (T > way.downTick && s.lookAt === "serve_thing") {
+                look(s, "You", T, ticksOf(1.2, ctx), world, ctx, k);
+              }
+            }
+          }
+        } else if (musts.length === 0 && free) {
+          start(s, "serve", [shopServe.uid, shopServe.phase], T, world, ctx, k);
+        }
+      } else if (s.action === "serve") {
+        start(s, "idle", [], T, world, ctx, k);
+      }
     }
     // A man does not speak with the glass or his hand at his mouth (the lead's ruling B231, a trial, and his
     // word of Dec 2, 2026, 2:27 PM MT). On the puppet step a line of his own starts while a sip, a puff with
