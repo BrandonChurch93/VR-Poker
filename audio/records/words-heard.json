@@ -64603,6 +64603,94 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:15 PM MT",
    "file": "out/work/sound/rest-cuts/rest.G3.m18.take1/G3.23.wav"
+  },
+  "89a55d30b730abc03d96360662023f306cb4c8cc5626384834379918aa5ae45d:small.en": {
+   "text": "Hey! Okay, you asked for it!",
+   "words": [
+    {
+     "w": "Hey!",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.62
+    },
+    {
+     "w": "Okay,",
+     "start": 1,
+     "end": 1.58,
+     "p": 0.615
+    },
+    {
+     "w": "you",
+     "start": 1.9,
+     "end": 2.16,
+     "p": 0.978
+    },
+    {
+     "w": "asked",
+     "start": 2.16,
+     "end": 2.46,
+     "p": 0.988
+    },
+    {
+     "w": "for",
+     "start": 2.46,
+     "end": 2.78,
+     "p": 0.998
+    },
+    {
+     "w": "it!",
+     "start": 2.78,
+     "end": 2.98,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:16 PM MT",
+   "file": "audio/voice/source/C6.11.take1.wav"
+  },
+  "eccf1c34986d77eaa949ef832c0001db2af1c0fa7d565cccbfde10a3c88d641f:small.en": {
+   "text": "Hey! Okay, you asked for it!",
+   "words": [
+    {
+     "w": "Hey!",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.598
+    },
+    {
+     "w": "Okay,",
+     "start": 0.96,
+     "end": 1.54,
+     "p": 0.637
+    },
+    {
+     "w": "you",
+     "start": 1.86,
+     "end": 2.12,
+     "p": 0.979
+    },
+    {
+     "w": "asked",
+     "start": 2.12,
+     "end": 2.42,
+     "p": 0.99
+    },
+    {
+     "w": "for",
+     "start": 2.42,
+     "end": 2.72,
+     "p": 0.998
+    },
+    {
+     "w": "it!",
+     "start": 2.72,
+     "end": 2.94,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:16 PM MT",
+   "file": "out/work/sound/rest-cuts/C6.11.take1/C6.11.wav"
   }
  },
  "rows": {
@@ -91119,6 +91207,54 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:15 PM MT"
+  },
+  "C6.11": {
+   "id": "C6.11",
+   "piece": "rest9",
+   "take": "C6.11.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Hey! Okay, you asked for it.",
+   "cut": {
+    "file": "audio/voice/source/C6.11.take1.wav",
+    "start": 0.04,
+    "end": 3.28
+   },
+   "sha256": "eccf1c34986d77ea",
+   "first": {
+    "model": "small.en",
+    "heard": "Hey! Okay, you asked for it!",
+    "pass": true,
+    "want": [
+     "hey",
+     "okay",
+     "you",
+     "asked",
+     "for",
+     "it"
+    ],
+    "got": [
+     "hey",
+     "okay",
+     "you",
+     "asked",
+     "for",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:16 PM MT"
   }
  }
 }

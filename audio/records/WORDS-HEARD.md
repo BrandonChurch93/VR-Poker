@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 529 cut files heard; 499 pass (28 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
+Counts: 530 cut files heard; 500 pass (28 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -70,7 +70,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (499)
+## Passed (500)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -484,6 +484,7 @@ None.
 | `C5.04` | rest9 | My drink! That was a full... that was half a drink! | My drink! That was a full, that was half a drink! | not needed | passed |
 | `C5.05` | rest9 | You'll pour me another. | You'll pour me another. | not needed | passed |
 | `C6.07` | rest9 | Don't. | Don't. | not needed | passed |
+| `C6.11` | rest9 | Hey! Okay, you asked for it. | Hey! Okay, you asked for it! | not needed | passed |
 | `C7.02` | rest9 | Wrong game, new guy. | Wrong game new guy | not needed | passed |
 | `C7.05` | rest9 | Seven, lucky seven! Bet big, pal! | Seven! Lucky seven! Bet big, pal! | not needed | passed |
 | `C7.09` | rest9 | I'll get it... I'm not getting it. | I'll get it, I'm not getting it. | not needed | passed |
