@@ -1,0 +1,7 @@
+{
+ "made": "Dec 5, 2026, 3:35 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
+ "what": "the film tier: for each of the six frames the 20 edges of the clay the grip makes longest, with their ends on the frame, their bones, and which of 11 places along each a ray from the eye reaches (stretch_marks.mts). The film file holds no shadow hand, so every edge counted is the drawn hand's.",
+ "command": "run_views.ts --out out/work/stretch --tier film --only stretch; stretch_marks.mts --raw out/work/stretch --tier film; stretch_sheet.py --raw out/work/stretch --tier film"
+}
