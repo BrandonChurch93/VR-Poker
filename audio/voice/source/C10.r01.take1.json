@@ -1,0 +1,225 @@
+{
+ "piece": "C10.r01",
+ "take": "C10.r01.take1",
+ "when": "Dec 5, 2026, 11:00:42 AM MT",
+ "model_sent": "eleven_v4",
+ "model_named": [
+  {
+   "where": "the service's history item of the call (WiXn0oBQwA20fhKDsTah, found by the request id)",
+   "model": "eleven_v4"
+  }
+ ],
+ "output_format": "pcm_48000",
+ "inputs": [
+  {
+   "text": "[laughs] Hahahahaha!",
+   "voice_id": "WnFy9dfFzwMz87nythQR"
+  }
+ ],
+ "headers": {
+  "date": "Sat, 05 Dec 2026 18:00:39 GMT",
+  "request-id": "SWWbNd2tYq62Iq2a4R5G",
+  "history-item-id": "WiXn0oBQwA20fhKDsTah",
+  "character-cost": "9",
+  "content-type": "application/json",
+  "content-length": "318576"
+ },
+ "history": {
+  "found": true,
+  "by": "the request id",
+  "history_item_id": "WiXn0oBQwA20fhKDsTah",
+  "request_id": "SWWbNd2tYq62Iq2a4R5G",
+  "model_id": "eleven_v4",
+  "source": "TTS",
+  "settings": {
+   "stability": 0.5
+  },
+  "charged": 9
+ },
+ "failedRows": [],
+ "joinRule": "M81",
+ "rest": {
+  "unit": "C10.r01",
+  "how": "line",
+  "moment": "C10.m04",
+  "ids": [
+   "C10.r01"
+  ],
+  "keep": [
+   "C10.r01"
+  ],
+  "mostPlayed": "C10.r01",
+  "place": 0.031203703703703702,
+  "planned": 9,
+  "charged": 9,
+  "chargedBy": "the API's character-cost header",
+  "accountBefore": 76003,
+  "accountAfter": 76003,
+  "drop": 0,
+  "shape": "raw 16-bit PCM at 48000 Hz, read as 1 channel: 2.480 s that way, and the timing data's last moment is at 2.480 s (as two channels it would be 1.240 s); channel ratio 1.00 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1), which by itself says: UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it); the channel count of a scene is told from its timing data, not from the ratio",
+  "modelLine": "sent as `model_id` `eleven_v4`; named `eleven_v4` by the service's history item of the call (WiXn0oBQwA20fhKDsTah, found by the request id) (MEASURED)",
+  "measured": "Dec 5, 2026, 11:00:50 AM MT",
+  "passed": true,
+  "keptCuts": [
+   "C10.r01"
+  ],
+  "cutsNotKept": []
+ },
+ "answer": {
+  "alignment": {
+   "characters": [
+    "[",
+    "l",
+    "a",
+    "u",
+    "g",
+    "h",
+    "s",
+    "]",
+    " ",
+    "H",
+    "a",
+    "h",
+    "a",
+    "h",
+    "a",
+    "h",
+    "a",
+    "h",
+    "a",
+    "!"
+   ],
+   "character_start_times_seconds": [
+    0,
+    0.107,
+    0.116,
+    0.124,
+    0.133,
+    0.142,
+    0.151,
+    0.16,
+    0.32,
+    0.72,
+    0.88,
+    1,
+    1.12,
+    1.32,
+    1.52,
+    1.632,
+    1.744,
+    1.856,
+    1.968,
+    2.08
+   ],
+   "character_end_times_seconds": [
+    0.107,
+    0.116,
+    0.124,
+    0.133,
+    0.142,
+    0.151,
+    0.16,
+    0.32,
+    0.72,
+    0.88,
+    1,
+    1.12,
+    1.32,
+    1.52,
+    1.632,
+    1.744,
+    1.856,
+    1.968,
+    2.08,
+    2.48
+   ]
+  },
+  "normalized_alignment": {
+   "characters": [
+    "[",
+    "l",
+    "a",
+    "u",
+    "g",
+    "h",
+    "s",
+    "]",
+    " ",
+    "H",
+    "a",
+    "h",
+    "a",
+    "h",
+    "a",
+    "h",
+    "a",
+    "h",
+    "a",
+    "!"
+   ],
+   "character_start_times_seconds": [
+    0,
+    0.107,
+    0.116,
+    0.124,
+    0.133,
+    0.142,
+    0.151,
+    0.16,
+    0.32,
+    0.72,
+    0.88,
+    1,
+    1.12,
+    1.32,
+    1.52,
+    1.632,
+    1.744,
+    1.856,
+    1.968,
+    2.08
+   ],
+   "character_end_times_seconds": [
+    0.107,
+    0.116,
+    0.124,
+    0.133,
+    0.142,
+    0.151,
+    0.16,
+    0.32,
+    0.72,
+    0.88,
+    1,
+    1.12,
+    1.32,
+    1.52,
+    1.632,
+    1.744,
+    1.856,
+    1.968,
+    2.08,
+    2.48
+   ]
+  },
+  "voice_segments": [
+   {
+    "voice_id": "WnFy9dfFzwMz87nythQR",
+    "start_time_seconds": 0,
+    "end_time_seconds": 2.48,
+    "character_start_index": 0,
+    "character_end_index": 20,
+    "dialogue_input_index": 0
+   }
+  ]
+ },
+ "cutBy": "the sound, and the words heard (kit/addenda/009, section 3)",
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "model": "small.en",
+  "scene": "Ha ha ha ha ha ha ha!",
+  "faults": [],
+  "listenFirst": [],
+  "remakeOfALineAlone": []
+ }
+}

@@ -5,63 +5,59 @@
  "piece": "A9.07",
  "of": "rest9",
  "made": "one line alone",
- "take": "A9.07.take1",
+ "take": "A9.07.take1.remake",
  "model": "eleven_v4",
  "voice_id": "KYrdQDcRTyzpYpK3dMOX",
  "text_sent": "[plain, hoping it holds] Pair.",
  "scene": {
-  "file": "audio/voice/source/A9.07.take1.wav",
-  "start": 0.15,
-  "end": 0.63
+  "file": "audio/voice/source/A9.07.take1.remake.wav",
+  "start": 1.14,
+  "end": 1.93
  },
- "seconds": 0.48,
+ "seconds": 0.79,
  "words": {
-  "start": 0.25,
-  "end": 0.97
+  "start": 0.14,
+  "end": 0.62
  },
  "characters": [
   {
    "c": " ",
-   "start": 0.063,
-   "end": 0.063
+   "start": 0.162,
+   "end": 0.162
   },
   {
    "c": "P",
-   "start": 0.063,
-   "end": 0.167
+   "start": 0.162,
+   "end": 0.324
   },
   {
    "c": "a",
-   "start": 0.167,
-   "end": 0.25
+   "start": 0.324,
+   "end": 0.344
   },
   {
    "c": "i",
-   "start": 0.25,
-   "end": 0.271
+   "start": 0.344,
+   "end": 0.405
   },
   {
    "c": "r",
-   "start": 0.271,
-   "end": 0.292
+   "start": 0.405,
+   "end": 0.466
   },
   {
    "c": ".",
-   "start": 0.292,
-   "end": 0.292
+   "start": 0.466,
+   "end": 0.466
   }
  ],
  "matched": "letter for letter",
  "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
- "firstTakeShips": {
-  "rule": "kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026",
-  "heard": "A9.07: the row \"Pair.\"; small.en heard \"Huh.\"; medium.en heard \"Huh.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake)"
- },
  "wordTimes": [
   {
    "w": "Pair.",
-   "start": 0.063,
-   "end": 0.292
+   "start": 0.162,
+   "end": 0.466
   }
  ],
  "timing": {
@@ -72,30 +68,143 @@
   "rule": "kit/addenda/009, section 4 (M23)",
   "toleranceSeconds": 0.1,
   "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
-  "cut": "fce8eb0937a769bc",
+  "cut": "0b77655180b887bb",
   "sound": {
-   "from": 0.03,
-   "to": 0.36
+   "from": 0.15,
+   "to": 0.65
   },
-  "firstWordAfterSound": 0.033,
+  "firstWordAfterSound": 0.012,
   "movedBy": {
    "start": {
     "w": "Pair.",
-    "by": 0.187,
+    "by": 0.088,
     "timing": 0.25,
-    "tool": 0.063
+    "tool": 0.162
    },
    "end": {
     "w": "Pair.",
-    "by": 0.438,
+    "by": 0.264,
     "timing": 0.73,
-    "tool": 0.292
+    "tool": 0.466
    },
    "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
   },
   "outsideTheSoundAsItCame": [
    "Pair."
   ]
+ },
+ "secondTakeCut": {
+  "rule": "the lead's mails B827 (9) and B927 (1), Dec 5, 2026",
+  "firstTake": "A9.07: the row \"Pair.\"; small.en heard \"Huh.\"; medium.en heard \"Huh.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake)",
+  "heard": "small.en heard \"Pear\"; medium.en heard \"PAIR\""
+ },
+ "halves": {
+  "decision": "M27",
+  "rule": "kit/addenda/009, section 6: the take holds the row's words twice with a measured silence between; it was cut at that silence at no cost",
+  "when": "Dec 5, 2026, 11:05:23 AM MT",
+  "takeBefore": "A9.07.take1",
+  "silence": {
+   "from": 0.76,
+   "to": 1.29
+  },
+  "kept": "second",
+  "lettersLieIn": "second",
+  "lettersInTake": {
+   "start": 1.28,
+   "end": 1.76
+  },
+  "timedAgain": false,
+  "other": {
+   "file": "audio/voice/cuts/other/A9.07.wav",
+   "start": 0,
+   "end": 0.91
+  },
+  "heard": {
+   "first": {
+    "small.en": "Pear",
+    "medium.en": "Pear."
+   },
+   "second": {
+    "small.en": "Pear",
+    "medium.en": "PAIR"
+   }
+  },
+  "tried": [
+   "A9.07.take1",
+   "A9.07.take1.remake"
+  ],
+  "b544": {
+   "rule": "the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT",
+   "firstTake": false,
+   "measures": {
+    "first": {
+     "sounds": 1,
+     "runs": 1,
+     "oneSound": true,
+     "quietBefore": 0.14,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 40.1,
+     "pitch": {
+      "ends": "down",
+      "semitones": -8.428871515635684,
+      "frames": 30,
+      "from": 0.25,
+      "to": 0.41,
+      "hzFrom": 167.21707562327194,
+      "hzTo": 102.76266558759599
+     },
+     "endsDownOrHeld": true,
+     "levelDb": -21.7
+    },
+    "second": {
+     "sounds": 1,
+     "runs": 1,
+     "oneSound": true,
+     "quietBefore": 0.15,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 40.3,
+     "pitch": {
+      "ends": "down",
+      "semitones": -17.852303739284324,
+      "frames": 30,
+      "from": 1.39,
+      "to": 1.64,
+      "hzFrom": 141.131351239498,
+      "hzTo": 50.324977555232586
+     },
+     "endsDownOrHeld": true,
+     "levelDb": -22.2
+    }
+   },
+   "rangeOfTheMan": {
+    "man": "Sal",
+    "lines": 170,
+    "min": -27.8,
+    "max": -16.5,
+    "lowest": "C11.05",
+    "highest": "E1.02"
+   },
+   "pitchNumbers": {
+    "frameSeconds": 0.04,
+    "hopSeconds": 0.005,
+    "minHz": 55,
+    "maxHz": 400,
+    "clarity": 0.5,
+    "silenceDbUnderPeak": 40,
+    "aroundMedian": 1.5,
+    "lastSeconds": 0.15,
+    "leastFrames": 6,
+    "holdsWithinSemitones": 1
+   },
+   "bothStretchesKept": [
+    "out/work/halves/A9.07.take1.remake.first.wav",
+    "out/work/halves/A9.07.take1.remake.second.wav"
+   ]
+  }
  },
  "charactersAsCame": [
   {

@@ -112,3 +112,53 @@
   - A9.07: the row "Pair."; small.en heard "Huh."; medium.en heard "Huh." (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake)
 - The timing that ships: checked against each file's own sound when the row is shipped (`kit/addenda/009`, section 4; `audio/records/TIMING.md`)
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Cut at the silence between its two halves (Dec 5, 2026, 11:03:31 AM MT)
+
+- Rule: `kit/addenda/009`, section 6 (M27). No call was made and no credits were spent: `node pipeline/sound/halves.mjs --line A9.07`
+- The row's words: "Pair.". Sent: "[plain, hoping it holds] Pair."
+- Take A9.07.take1: no measured silence of 0.2 s or longer between two sounds (1 sounding runs)
+- Take `audio/voice/source/A9.07.take1.remake.wav` (sha256 4c27efc61b6c9baa): sounding runs 0.140 to 0.760, 1.290 to 1.780 s; the silence between the halves 0.760 to 1.290 s (0.530 s; silence is 40 dB under the take's own peak, in slices of 10 ms, MEASURED); the service's letters lie at 1.280 to 1.760 s, in the second stretch
+  - A9.07.take1.remake, first stretch, 0.000 to 0.910 s: small.en heard "Pear"; medium.en heard "Pear." (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+  - A9.07.take1.remake, second stretch, 1.140 to 1.930 s: small.en heard "Pear"; medium.en heard "PAIR" (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+- Measured on each stretch (the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT; the pitch by autocorrelation, frames of 0.04 s every 0.005 s, the sound owner's numbers):
+  - A9.07.take1.remake, first stretch: 1 sound in it (PASS: one only); quiet kept 0.140 s before and 0.150 s after its sound (PASS: 0.04 s or more each side); both ends of the cut in a slice under the silence line (PASS); the loudest sample outside its sound 40.1 dB under the take's peak; the pitch over its last voiced 150 ms falls: -8.43 semitones, 167 to 103 Hz by the line through 30 frames (PASS: falls, or holds within 1 semitone); level of its sound -21.7 dB against -27.8 to -16.5 dB over Sal's 170 other kept lines (PASS); both hearings hear the row's words once (PASS)
+  - A9.07.take1.remake, second stretch: 1 sound in it (PASS: one only); quiet kept 0.150 s before and 0.150 s after its sound (PASS: 0.04 s or more each side); both ends of the cut in a slice under the silence line (PASS); the loudest sample outside its sound 40.3 dB under the take's peak; the pitch over its last voiced 150 ms falls: -17.85 semitones, 141 to 50 Hz by the line through 30 frames (PASS: falls, or holds within 1 semitone); level of its sound -22.2 dB against -27.8 to -16.5 dB over Sal's 170 other kept lines (PASS); both hearings hear the row's words once (PASS)
+- Both stretches are kept in the work folder (not in git): `out/work/halves/A9.07.take1.remake.first.wav`, `out/work/halves/A9.07.take1.remake.second.wav`
+- Kept: the second stretch of `A9.07.take1.remake`, 1.140 to 1.930 s (0.790 s), the one in which the service's letters lie: `audio/voice/cuts/A9.07.wav` (sha256 0b77655180b887bb)
+- The other stretch, kept for Brandon and not shipped: `audio/voice/cuts/other/A9.07.wav` (0.000 to 0.910 s). The whole takes stay in `audio/voice/source/`
+- Timing data of the file: the service's times, moved to the file's start; letters 0.140 to 0.620 s
+- Checks that need no ears, on the file written:
+  - PASS: no clipping: 0 samples at full scale
+  - PASS: not silent: the file's loudest sample is -3.4 dB
+  - PASS: the file holds its cut: 0.790 s on disk against 0.790 s cut
+  - PASS: the file holds the row's words once: no second silence between two sounds: 1 sounding run, no silence of 0.2 s or longer between two
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: the file's first sound is at 0.150 s and its first letter at 0.140 s
+  - PASS: the timing data starts with the sound (kit/addenda/009, section 4, M23: 0.1 s): 0.010 s apart
+- The row ships named among those to listen to first (M27).
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Cut at the silence between its two halves (Dec 5, 2026, 11:05:23 AM MT)
+
+- Rule: `kit/addenda/009`, section 6 (M27). No call was made and no credits were spent: `node pipeline/sound/halves.mjs --line A9.07`
+- The row's words: "Pair.". Sent: "[plain, hoping it holds] Pair."
+- Take A9.07.take1: no measured silence of 0.2 s or longer between two sounds (1 sounding runs)
+- Take `audio/voice/source/A9.07.take1.remake.wav` (sha256 4c27efc61b6c9baa): sounding runs 0.140 to 0.760, 1.290 to 1.780 s; the silence between the halves 0.760 to 1.290 s (0.530 s; silence is 40 dB under the take's own peak, in slices of 10 ms, MEASURED); the service's letters lie at 1.280 to 1.760 s, in the second stretch
+  - A9.07.take1.remake, first stretch, 0.000 to 0.910 s: small.en heard "Pear"; medium.en heard "Pear." (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+  - A9.07.take1.remake, second stretch, 1.140 to 1.930 s: small.en heard "Pear"; medium.en heard "PAIR" (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+- Measured on each stretch (the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT; the pitch by autocorrelation, frames of 0.04 s every 0.005 s, the sound owner's numbers):
+  - A9.07.take1.remake, first stretch: 1 sound in it (PASS: one only); quiet kept 0.140 s before and 0.150 s after its sound (PASS: 0.04 s or more each side); both ends of the cut in a slice under the silence line (PASS); the loudest sample outside its sound 40.1 dB under the take's peak; the pitch over its last voiced 150 ms falls: -8.43 semitones, 167 to 103 Hz by the line through 30 frames (PASS: falls, or holds within 1 semitone); level of its sound -21.7 dB against -27.8 to -16.5 dB over Sal's 170 other kept lines (PASS); both hearings hear the row's words once (PASS)
+  - A9.07.take1.remake, second stretch: 1 sound in it (PASS: one only); quiet kept 0.150 s before and 0.150 s after its sound (PASS: 0.04 s or more each side); both ends of the cut in a slice under the silence line (PASS); the loudest sample outside its sound 40.3 dB under the take's peak; the pitch over its last voiced 150 ms falls: -17.85 semitones, 141 to 50 Hz by the line through 30 frames (PASS: falls, or holds within 1 semitone); level of its sound -22.2 dB against -27.8 to -16.5 dB over Sal's 170 other kept lines (PASS); both hearings hear the row's words once (PASS)
+- Both stretches are kept in the work folder (not in git): `out/work/halves/A9.07.take1.remake.first.wav`, `out/work/halves/A9.07.take1.remake.second.wav`
+- Kept: the second stretch of `A9.07.take1.remake`, 1.140 to 1.930 s (0.790 s), the one in which the service's letters lie: `audio/voice/cuts/A9.07.wav` (sha256 0b77655180b887bb)
+- The other stretch, kept for Brandon and not shipped: `audio/voice/cuts/other/A9.07.wav` (0.000 to 0.910 s). The whole takes stay in `audio/voice/source/`
+- Timing data of the file: the service's times, moved to the file's start; letters 0.140 to 0.620 s
+- Checks that need no ears, on the file written:
+  - PASS: no clipping: 0 samples at full scale
+  - PASS: not silent: the file's loudest sample is -3.4 dB
+  - PASS: the file holds its cut: 0.790 s on disk against 0.790 s cut
+  - PASS: the file holds the row's words once: no second silence between two sounds: 1 sounding run, no silence of 0.2 s or longer between two
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: the file's first sound is at 0.150 s and its first letter at 0.140 s
+  - PASS: the timing data starts with the sound (kit/addenda/009, section 4, M23: 0.1 s): 0.010 s apart
+- The row ships named among those to listen to first (M27).
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)

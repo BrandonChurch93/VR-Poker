@@ -1,0 +1,176 @@
+{
+ "id": "D1.158",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D1.m14",
+ "take": "rest.D1.m14.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[startled, a little spooked] How do you know that?",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m14.take1.wav",
+  "start": 11.77,
+  "end": 13.63
+ },
+ "seconds": 1.86,
+ "words": {
+  "start": 0.071,
+  "end": 1.131
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.065,
+   "end": 0.071
+  },
+  {
+   "c": "H",
+   "start": 0.071,
+   "end": 0.098
+  },
+  {
+   "c": "o",
+   "start": 0.098,
+   "end": 0.124
+  },
+  {
+   "c": "w",
+   "start": 0.124,
+   "end": 0.151
+  },
+  {
+   "c": " ",
+   "start": 0.151,
+   "end": 0.231
+  },
+  {
+   "c": "d",
+   "start": 0.231,
+   "end": 0.271
+  },
+  {
+   "c": "o",
+   "start": 0.271,
+   "end": 0.311
+  },
+  {
+   "c": " ",
+   "start": 0.311,
+   "end": 0.391
+  },
+  {
+   "c": "y",
+   "start": 0.391,
+   "end": 0.418
+  },
+  {
+   "c": "o",
+   "start": 0.418,
+   "end": 0.444
+  },
+  {
+   "c": "u",
+   "start": 0.444,
+   "end": 0.471
+  },
+  {
+   "c": " ",
+   "start": 0.471,
+   "end": 0.551
+  },
+  {
+   "c": "k",
+   "start": 0.551,
+   "end": 0.591
+  },
+  {
+   "c": "n",
+   "start": 0.591,
+   "end": 0.631
+  },
+  {
+   "c": "o",
+   "start": 0.631,
+   "end": 0.671
+  },
+  {
+   "c": "w",
+   "start": 0.671,
+   "end": 0.711
+  },
+  {
+   "c": " ",
+   "start": 0.711,
+   "end": 0.791
+  },
+  {
+   "c": "t",
+   "start": 0.791,
+   "end": 0.871
+  },
+  {
+   "c": "h",
+   "start": 0.871,
+   "end": 0.951
+  },
+  {
+   "c": "a",
+   "start": 0.951,
+   "end": 1.031
+  },
+  {
+   "c": "t",
+   "start": 1.031,
+   "end": 1.111
+  },
+  {
+   "c": "?",
+   "start": 1.111,
+   "end": 1.131
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "How",
+   "start": 0.071,
+   "end": 0.151
+  },
+  {
+   "w": "do",
+   "start": 0.231,
+   "end": 0.311
+  },
+  {
+   "w": "you",
+   "start": 0.391,
+   "end": 0.471
+  },
+  {
+   "w": "know",
+   "start": 0.551,
+   "end": 0.711
+  },
+  {
+   "w": "that?",
+   "start": 0.791,
+   "end": 1.111
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "3d1acd18434f110b",
+  "sound": {
+   "from": 0.03,
+   "to": 1.74
+  },
+  "firstWordAfterSound": 0.041
+ }
+}

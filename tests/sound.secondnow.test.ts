@@ -165,6 +165,35 @@ describe("a pair of the same words said, added on the lead's word (B778 (4))", (
     expect(same.some((s: { said: string; heard: string }) => /^(aw|a|race)$/.test(s.said) || /^(aw|of|raise)$/.test(s.heard))).toBe(false);
   });
 
+  it("'Pair.' heard as 'pear' is the row's word on the lead's word (B927 (1)), in every row; 'pair' heard as any other word is not", () => {
+    expect(same.some((s: { said: string; heard: string; added: string }) => s.said === "pair" && s.heard === "pear" && s.added.includes("B927 (1)") && s.added.includes("A9.07"))).toBe(true);
+    for (const heard of ["Pear", "Pear.", "PEAR", "Pair.", "PAIR"]) expect(hear("Pair.", heard).pass).toBe(true);
+    expect(hear("Pair of sevens.", "Pear of sevens.").pass).toBe(true);
+    expect(hearing({ spoken: "Pair.", heard: "Pear.", same: same.filter((s: { said: string }) => s.said !== "pair"), syllables: wordless.syllables }).pass).toBe(false);
+    for (const heard of ["Huh.", "Bear.", "Hair.", "Pare.", "Per.", "Peer.", "Prayer.", "Pears.", "Pairs.", "Paired.", "Pay.", "Air.", "Fair.", "Care.", "Spare.", ""]) expect(hear("Pair.", heard).pass).toBe(false);
+    // The word twice is still the word twice, in either spelling: the pair makes no second word pass.
+    expect(hear("Pair.", "Pear. Pear.").pass).toBe(false);
+    expect(hear("Pair.", "Pair. Pear.").pass).toBe(false);
+    // No other row's word turns into this one: the pair is read one way, the row's "pair" heard as "pear".
+    expect(same.filter((s: { said: string; heard: string }) => s.said === "pair" || s.heard === "pear").length).toBe(1);
+  });
+
+  it("a second take cut at its silence in a shipped first take's place is named so, and no longer as a first take that ships (B827 (9), B927 (1))", () => {
+    const cut = JSON.parse(readFileSync("audio/voice/cuts/A9.07.json", "utf8"));
+    expect(cut.take).toBe("A9.07.take1.remake");
+    expect(cut.firstTakeShips).toBeUndefined();
+    expect(cut.halves).toMatchObject({ kept: "second", lettersLieIn: "second", takeBefore: "A9.07.take1" });
+    expect(cut.secondTakeCut.rule).toContain("B927 (1)");
+    expect(cut.secondTakeCut.firstTake).toContain('heard "Huh."');
+    for (const h of Object.values(cut.halves.heard.second as Record<string, string>)) expect(hear("Pair.", h).pass).toBe(true);
+    const reasons = measuredReasons(cut, "Pair.", null) as string[];
+    expect(reasons.filter((r) => r.startsWith("its one second take, cut at its measured silence at no call")).length).toBe(1);
+    expect(reasons.some((r) => r.startsWith("its first take, shipped"))).toBe(false);
+    expect(reasons.join(" ")).toContain("UNKNOWN to the build which word is said");
+    // A first take that still ships keeps its own reason.
+    expect((measuredReasons({ id: "A8.03", of: REST9.of, made: "one line alone", firstTakeShips: { rule: FIRST_SHIPS9.rule, heard: "x" } }, "Three.", null) as string[]).some((r) => r.startsWith("its first take, shipped"))).toBe(true);
+  });
+
   it("'in to fold' heard as 'into fold' is the row's words on the lead's word (B801 (1)); 'in the fold' is not", () => {
     expect(same.some((s: { said: string; heard: string; added: string }) => s.said === "in to" && s.heard === "into" && s.added.includes("B801 (1)") && s.added.includes("E2.03"))).toBe(true);
     const row = "There's a bet. One stack to call, two to raise. Or toss your cards in to fold.";
@@ -186,7 +215,19 @@ describe("the kit's remake right after a miss (the lead's mail B827 (2)), and a 
     expect(kitRemakeOf([...old, row("B8.10", note("checks passed"))], unit("B8.10")).ok).toBe(false);
     expect(kitRemakeOf([...old, row("B8.10", missed), row("B8.10", `remake of take 1 of 1: x; ${missed}`)], unit("B8.10")).ok).toBe(false);
     for (const cue of REST9.kitRemake.none) expect(kitRemakeOf([...old, row(cue, missed)], unit(cue)).why).toContain("no remake");
-    expect(REST9.kitRemake.none).toEqual(["B2.r01", "D2.r02", "C10.r01"]);
+    expect(REST9.kitRemake.none).toEqual(["C10.r01"]);
+    // The lead's mail B937 (3): the two cues bought alone that missed have one second take each, and no third.
+    expect(REST9.kitRemake.cuesOnWord.ids).toEqual(["B2.r01", "D2.r02"]);
+    for (const cue of REST9.kitRemake.cuesOnWord.ids) {
+      expect(kitRemakeOf([...old, row(cue, missed)], unit(cue)).ok).toBe(true);
+      expect(kitRemakeOf([...old, row(cue, note("checks passed"))], unit(cue)).ok).toBe(false);
+      expect(kitRemakeOf([...old, row(cue, missed), row(cue, `remake of take 1 of 1: x; ${missed}`)], unit(cue)).ok).toBe(false);
+      const why = secondWhyKitNow({ unit: { ...unit(cue), first: 0 }, missed: "check not passed: stop-start" }) as string;
+      expect(why).toContain("B937 (3)");
+      expect(why).toContain("nothing is changed in what is sent");
+      expect(why).not.toMatch(/;|checks? (not )?passed/);
+    }
+    expect(secondWhyKitNow({ unit: { ...unit("F1.18"), first: 0 }, missed: "x" })).not.toContain("B937 (3)");
     // The guard takes it as a second take while first takes are still to come.
     const u = unit("B8.10");
     const g = rest9Guard([...old, row("B8.10", missed)], u, [u, unit("B9.01")], 10, { second: "failed check" });

@@ -1,0 +1,323 @@
+{
+ "id": "B11.02",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "B11.02",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B11.02.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, almost helpful] Flush beats a straight. Saved you some time.",
+ "scene": {
+  "file": "audio/voice/source/B11.02.take1.wav",
+  "start": 0.04,
+  "end": 2.79
+ },
+ "seconds": 2.75,
+ "words": {
+  "start": 0.04,
+  "end": 2.84
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "F",
+   "start": 0.08,
+   "end": 0.141
+  },
+  {
+   "c": "l",
+   "start": 0.141,
+   "end": 0.221
+  },
+  {
+   "c": "u",
+   "start": 0.221,
+   "end": 0.281
+  },
+  {
+   "c": "s",
+   "start": 0.281,
+   "end": 0.301
+  },
+  {
+   "c": "h",
+   "start": 0.301,
+   "end": 0.341
+  },
+  {
+   "c": " ",
+   "start": 0.341,
+   "end": 0.442
+  },
+  {
+   "c": "b",
+   "start": 0.442,
+   "end": 0.482
+  },
+  {
+   "c": "e",
+   "start": 0.482,
+   "end": 0.542
+  },
+  {
+   "c": "a",
+   "start": 0.542,
+   "end": 0.562
+  },
+  {
+   "c": "t",
+   "start": 0.562,
+   "end": 0.602
+  },
+  {
+   "c": "s",
+   "start": 0.602,
+   "end": 0.642
+  },
+  {
+   "c": " ",
+   "start": 0.642,
+   "end": 0.723
+  },
+  {
+   "c": "a",
+   "start": 0.723,
+   "end": 0.743
+  },
+  {
+   "c": " ",
+   "start": 0.743,
+   "end": 0.783
+  },
+  {
+   "c": "s",
+   "start": 0.783,
+   "end": 0.863
+  },
+  {
+   "c": "t",
+   "start": 0.863,
+   "end": 0.903
+  },
+  {
+   "c": "r",
+   "start": 0.903,
+   "end": 0.984
+  },
+  {
+   "c": "a",
+   "start": 0.984,
+   "end": 1.004
+  },
+  {
+   "c": "i",
+   "start": 1.004,
+   "end": 1.044
+  },
+  {
+   "c": "g",
+   "start": 1.044,
+   "end": 1.064
+  },
+  {
+   "c": "h",
+   "start": 1.064,
+   "end": 1.104
+  },
+  {
+   "c": "t",
+   "start": 1.104,
+   "end": 1.124
+  },
+  {
+   "c": ".",
+   "start": 1.124,
+   "end": 1.124
+  },
+  {
+   "c": " ",
+   "start": 1.124,
+   "end": 1.686
+  },
+  {
+   "c": "S",
+   "start": 1.686,
+   "end": 1.766
+  },
+  {
+   "c": "a",
+   "start": 1.766,
+   "end": 1.827
+  },
+  {
+   "c": "v",
+   "start": 1.827,
+   "end": 1.867
+  },
+  {
+   "c": "e",
+   "start": 1.867,
+   "end": 1.887
+  },
+  {
+   "c": "d",
+   "start": 1.887,
+   "end": 1.907
+  },
+  {
+   "c": " ",
+   "start": 1.907,
+   "end": 1.927
+  },
+  {
+   "c": "y",
+   "start": 1.927,
+   "end": 1.967
+  },
+  {
+   "c": "o",
+   "start": 1.967,
+   "end": 1.987
+  },
+  {
+   "c": "u",
+   "start": 1.987,
+   "end": 2.007
+  },
+  {
+   "c": " ",
+   "start": 2.007,
+   "end": 2.047
+  },
+  {
+   "c": "s",
+   "start": 2.047,
+   "end": 2.108
+  },
+  {
+   "c": "o",
+   "start": 2.108,
+   "end": 2.128
+  },
+  {
+   "c": "m",
+   "start": 2.128,
+   "end": 2.168
+  },
+  {
+   "c": "e",
+   "start": 2.168,
+   "end": 2.188
+  },
+  {
+   "c": " ",
+   "start": 2.188,
+   "end": 2.248
+  },
+  {
+   "c": "t",
+   "start": 2.248,
+   "end": 2.409
+  },
+  {
+   "c": "i",
+   "start": 2.409,
+   "end": 2.429
+  },
+  {
+   "c": "m",
+   "start": 2.429,
+   "end": 2.469
+  },
+  {
+   "c": "e",
+   "start": 2.469,
+   "end": 2.549
+  },
+  {
+   "c": ".",
+   "start": 2.549,
+   "end": 2.549
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Flush",
+   "start": 0.08,
+   "end": 0.341
+  },
+  {
+   "w": "beats",
+   "start": 0.442,
+   "end": 0.642
+  },
+  {
+   "w": "a",
+   "start": 0.723,
+   "end": 0.743
+  },
+  {
+   "w": "straight.",
+   "start": 0.783,
+   "end": 1.124
+  },
+  {
+   "w": "Saved",
+   "start": 1.686,
+   "end": 1.907
+  },
+  {
+   "w": "you",
+   "start": 1.927,
+   "end": 2.007
+  },
+  {
+   "w": "some",
+   "start": 2.047,
+   "end": 2.188
+  },
+  {
+   "w": "time.",
+   "start": 2.248,
+   "end": 2.549
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "597c4fb89702daf8",
+  "sound": {
+   "from": 0.03,
+   "to": 2.63
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "time.",
+    "by": 0.112,
+    "timing": 2.36,
+    "tool": 2.248
+   },
+   "end": {
+    "w": "you",
+    "by": 0.047,
+    "timing": 1.96,
+    "tool": 2.007
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

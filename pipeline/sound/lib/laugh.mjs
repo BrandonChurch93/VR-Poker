@@ -7,6 +7,7 @@
 import { num } from "./ledger.mjs";
 import { hearing } from "./words.mjs";
 import { soundRuns, RUNS_BY, NOTE_MARKS, rms } from "../../../tools/lib/audiochecks.mjs";
+import { voicedFrames } from "./pitch.mjs";
 
 export const LAUGH9 = {
   reason: "Brandon's word on Vince's laugh, read Dec 4, 2026 (kit/notes/brief-sound-ninth-owner.md, Job 1)",
@@ -336,6 +337,66 @@ export const laughSyllables = (mono, rate, bar = LAUGH_SYLLABLES) => {
   }
   const quietShare = span ? Math.round((100 * quiet) / span) : null;
   return { pulses: P.length, syllables: S.length, topsInEach: S.map((s) => s.tops.length), byFirstTop: read("first"), byHighestTop: read("high"), quietShare, by: bar.rule, note: "MEASURED from the file; a description, not a gate: nothing here calls a sound a laugh or keeps a file in or out of the game." };
+};
+
+/**
+ * THREE MORE ROWS OF THE DESCRIPTION (the lead's mail B884 (4), Dec 5, 2026): "three rows that might part A from
+ * F1.03 ...: the pitch's fall from the first syllable's top to the last's, in semitones; the share of the time
+ * between syllables that is voiced or breathed and not silent (the floor yours, and said); the steps' spread (most
+ * over least). Numbers only; Brandon's ear rules." No verdict comes out of this and nothing is gated on it.
+ *   pitch: a syllable's pitch is the median of the voiced frames (lib/pitch.mjs, its own numbers) within
+ *          `pitchNearSeconds` of the syllable's highest top; the fall is from the first syllable that has a pitch to
+ *          the last that has one, minus is down.
+ *   between: the 10 ms slices between two neighbouring highest tops that lie `quietDb` or more under the lower top
+ *          (the same slices as `quietShare`). A slice is SILENT at `silentDbUnderLoudest` dB or more under the file's
+ *          loudest slice (THIS OWNER'S FLOOR, no ear has ruled it); VOICED when a voiced frame's middle falls in it
+ *          or in a slice beside it; BREATHED when it sounds and is not voiced. Shares in 100 of those slices.
+ *   spread: the longest step over the shortest, by first top and by highest top.
+ */
+export const LAUGH_SHAPE = { rule: "the lead's mail B884 (4), Dec 5, 2026", pitchNearSeconds: 0.05, silentDbUnderLoudest: 40 };
+export const laughShape = (mono, rate, bar = LAUGH_SYLLABLES, shape = LAUGH_SHAPE) => {
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const med = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  const P = laughPulses(mono, rate);
+  const size = Math.max(1, Math.round(NOTE_MARKS.runSliceSeconds * rate));
+  const n = Math.floor(mono.length / size);
+  const dB = (x) => 20 * Math.log10(Math.max(x, 1e-12));
+  const E = Array.from({ length: n }, (_, i) => dB(rms(mono, i * size, (i + 1) * size)));
+  const at = (t) => Math.min(Math.max(0, Math.round((t * rate) / size)), Math.max(0, n - 1));
+  const S = [];
+  for (const p of P) { const last = S[S.length - 1]; if (last && p.peak - last.tops[last.tops.length - 1] < bar.joinSeconds) last.tops.push(p.peak); else S.push({ tops: [p.peak] }); }
+  for (const s of S) { s.first = s.tops[0]; s.high = s.tops.reduce((a, t) => (E[at(t)] > E[at(a)] ? t : a), s.tops[0]); }
+  const V = voicedFrames(mono, rate);
+  const hz = S.map((s) => { const f = V.filter((v) => Math.abs(v.t - s.high) <= shape.pitchNearSeconds).map((v) => v.hz); return f.length ? med(f) : null; });
+  const firstHz = hz.find((x) => x !== null) ?? null;
+  const lastHz = [...hz].reverse().find((x) => x !== null) ?? null;
+  const floor = (n ? Math.max(...E) : 0) - shape.silentDbUnderLoudest;
+  const voicedSlice = new Set(V.map((v) => Math.round((v.t * rate) / size)));
+  let slices = 0, voiced = 0, breathed = 0;
+  for (let i = 1; i < S.length; i++) {
+    const a = at(S[i - 1].high);
+    const b = at(S[i].high);
+    const line = Math.min(E[a], E[b]) - bar.quietDb;
+    for (let k = a + 1; k < b; k++) if (E[k] <= line) {
+      slices++;
+      if (E[k] > floor) { if (voicedSlice.has(k) || voicedSlice.has(k - 1) || voicedSlice.has(k + 1)) voiced++; else breathed++; }
+    }
+  }
+  const share = (x) => (slices ? Math.round((100 * x) / slices) : null);
+  const spread = (key) => { const t = S.map((s) => s[key]); const st = t.slice(1).map((x, i) => x - t[i]); return st.length ? r2(Math.max(...st) / Math.min(...st)) : null; };
+  return {
+    syllables: S.length,
+    pitched: hz.filter((x) => x !== null).length,
+    hz: hz.map((x) => (x === null ? null : Math.round(x))),
+    firstHz: firstHz === null ? null : Math.round(firstHz),
+    lastHz: lastHz === null ? null : Math.round(lastHz),
+    fallSemitones: firstHz && lastHz ? r1(12 * Math.log2(lastHz / firstHz)) : null,
+    between: { seconds: r2((slices * size) / rate), voiced: share(voiced), breathed: share(breathed), silent: share(slices - voiced - breathed) },
+    spread: { byFirstTop: spread("first"), byHighestTop: spread("high") },
+    by: shape.rule,
+    note: "MEASURED from the file; numbers only. The silence floor and the 12 dB line are this owner's; Brandon's ear rules.",
+  };
 };
 
 /** The two fields a timing record of a laugh with no word carries: `pulses` and how they were measured. */

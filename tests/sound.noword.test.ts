@@ -3,7 +3,7 @@
 // head whatever the table's plays say; the bursts of a cut, counted as the kit's laugh marks count runs; and the
 // same numbers of Vince's old cut and of versions A, B and C, the last three measured again from their files.
 import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
@@ -421,5 +421,43 @@ describe("a row with no word inside a scene (the lead's mails B597 and B612 (2))
       const unit = now.units.find((u) => u.keep.includes(r.id));
       if (unit && unit.keep.every((id) => list.rows.some((x) => x.id === id))) expect(unit.held.join(" "), unit.key).toContain("not bought twice in this pass");
     }
+  });
+});
+
+describe("the record beside each shipped voice file (the lead's mail B915 (2), Dec 5, 2026)", () => {
+  // The faces' store asks for public/audio/<set>/voice/<id>.json. What the sound owes it: every voice file that
+  // ships has that record beside it in both sets, and a row with no word carries `bursts` and `level30` in it. A
+  // row with NO voice file has no record: there is no sound to describe, and nothing is owed for it. (On the join of
+  // Dec 5, 10:37 AM MT the page asked for 48 such records and got 404 for each in both sets: 45 rows with no file,
+  // and B6.r01, C8.r01, D2.106 whose files were not merged yet.)
+  const sets: [string, string][] = [["opus", "ogg"], ["mp3", "mp3"]];
+  const m = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8")) as { items: Record<string, { kind: string; pieces: { file: string }[] }> };
+  const voiceIds = Object.entries(m.items).filter(([, x]) => x.pieces.some((p) => p.file.startsWith("voice/"))).map(([id]) => id);
+
+  it("every voice row of the list has its sound file and its record in both sets", () => {
+    expect(voiceIds.length).toBeGreaterThan(380);
+    for (const id of voiceIds) for (const [set, ext] of sets) {
+      expect(existsSync(join(root, `public/audio/${set}/voice/${id}.${ext}`)), `${set} ${id}`).toBe(true);
+      expect(existsSync(join(root, `public/audio/${set}/voice/${id}.json`)), `${set} ${id}.json`).toBe(true);
+    }
+  });
+
+  it("every row with no word that has a cut carries bursts and level30 in the record of each set", () => {
+    const ids = wordlessIds() as string[];
+    expect(ids.length).toBeGreaterThanOrEqual(15);
+    for (const id of ids) for (const [set] of sets) {
+      const r = JSON.parse(readFileSync(join(root, `public/audio/${set}/voice/${id}.json`), "utf8")) as { bursts: number[][]; level30: number[]; seconds: number };
+      expect(Array.isArray(r.bursts) && r.bursts.length > 0, `${set} ${id} bursts`).toBe(true);
+      expect(r.level30.length, `${set} ${id} level30`).toBe(Math.floor(r.seconds * FACE_FIELDS.perSecond + 0.5));
+    }
+  });
+
+  it("no record lies in a set without its sound file, and the three ids of the 48 that have a file now have their record", () => {
+    for (const [set, ext] of sets) {
+      const dir = join(root, `public/audio/${set}/voice`);
+      const names = readdirSync(dir);
+      for (const n of names.filter((x) => x.endsWith(".json"))) expect(names.includes(`${n.slice(0, -5)}.${ext}`), `${set} ${n}`).toBe(true);
+    }
+    for (const id of ["B6.r01", "C8.r01", "D2.106"]) expect(voiceIds, id).toContain(id);
   });
 });
