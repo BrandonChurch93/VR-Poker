@@ -1,0 +1,68 @@
+{
+ "what": "the rough tier from the eyes, seed 1987, preset hand.whole, 2720x1530: the same frame drawn before and after the one set of sheets, read pixel by pixel from the PNGs (kept in out/work, not committed; their pixels' sha256 here)",
+ "tool": "node pipeline/look/bench/hands_tools/still_long.mjs --view eyes --tier rough --preset hand.whole --seed 1987 --frame N",
+ "before": "3a63c64635441d0ebd2c3032c499270bd6cb7404",
+ "after": "0d434522895c4340c340cb149bd5b42ed023dfe3",
+ "bar": "0 pixels differ",
+ "frames": {
+  "f33": {
+   "what": "at rest (tick 66)",
+   "beforePixelsSha256": "408ddba27b5f9bd8acef0f4f0796a08793c584905333e60137cafc38ece158e6",
+   "afterRuns": [
+    {
+     "run": "after",
+     "pixelsSha256": "408ddba27b5f9bd8acef0f4f0796a08793c584905333e60137cafc38ece158e6",
+     "pixelsThatDiffer": 0,
+     "mostDifference": 0,
+     "where": []
+    }
+   ]
+  },
+  "f2014": {
+   "what": "the fan held up",
+   "beforePixelsSha256": "033ee3af591e28d66b1c35908c2ae9e9d38d1ab9bd5c0187b2ab00d9220e7b25",
+   "afterRuns": [
+    {
+     "run": "after",
+     "pixelsSha256": "033ee3af591e28d66b1c35908c2ae9e9d38d1ab9bd5c0187b2ab00d9220e7b25",
+     "pixelsThatDiffer": 0,
+     "mostDifference": 0,
+     "where": []
+    }
+   ]
+  },
+  "f2644": {
+   "what": "the reach: tick 5289, the right wrist farthest from its shoulder",
+   "beforePixelsSha256": "12503811534372293bf9507fddbf0d4d1e80d1e30bbb5850f58219a229caa808",
+   "afterRuns": [
+    {
+     "run": "after",
+     "pixelsSha256": "da85869a218ced83d384fcd85c042369f531c66c93dc0dd09afe32560531153a",
+     "pixelsThatDiffer": 1,
+     "mostDifference": 130,
+     "where": [
+      [
+       1380,
+       668
+      ]
+     ]
+    },
+    {
+     "run": "after2",
+     "pixelsSha256": "12503811534372293bf9507fddbf0d4d1e80d1e30bbb5850f58219a229caa808",
+     "pixelsThatDiffer": 0,
+     "mostDifference": 0,
+     "where": []
+    },
+    {
+     "run": "after3",
+     "pixelsSha256": "12503811534372293bf9507fddbf0d4d1e80d1e30bbb5850f58219a229caa808",
+     "pixelsThatDiffer": 0,
+     "mostDifference": 0,
+     "where": []
+    }
+   ]
+  }
+ },
+ "note": "f2644: the first drawing of the after commit differs from the before in 1 pixel (on the right hand's outline); the second and third drawings of the same commit are the before's pixels exactly. The one pixel is this tool's own difference from run to run, not the commit's."
+}
