@@ -30,19 +30,19 @@ describe("captions by the checked word times", () => {
     useWordTimes(null);
   });
 
-  it("reads the timing of the 207 voice rows and keeps the 191 spoken lines that passed; 8 did not pass (A5.07 and D1.13 among them), and C6.21 has no word to keep", () => {
-    // 199 rows passed. 8 of them have no word to time: four wordless cues (no caption), the wordless sounds of block
+  it("reads the timing of the 208 voice rows and keeps the 192 spoken lines that passed; 8 did not pass (A5.07 and D1.13 among them), and C6.21 has no word to keep", () => {
+    // 200 rows passed. 8 of them have no word to time: four wordless cues (no caption), the wordless sounds of block
     // F1 made alone that are kept (no caption; the lead's mails B582 and B591, Dec 5, 2026; none before F1.33), and the
-    // line C6.21, whose cut of Dec 5, 2026 carries no word (its caption is shared out by characters). 191 are kept.
+    // line C6.21, whose cut of Dec 5, 2026 carries no word (its caption is shared out by characters). 192 are kept.
     // The numbers pinned here are the list's as it stands on this commit. Before the ninth owner's Job 3 (Dec 5,
     // 2026) they were 76 rows, 74 passed, 69 kept, A5.07 and D1.13 not passed, 30 late first words. The lead's
     // rulings B544 (2) and B565 (4): only the pinned numbers change, and they are written again in the same commit
     // as every change of the list, by `node pipeline/sound/marknumbers.mjs --before <commit> --write`, which
     // prints each number's before, after and cause for the commit's message. No tip is pushed with this test failed.
     const passed = timed.filter(([, item]) => item.timing!.passed);
-    expect(passed.length).toBe(199);
+    expect(passed.length).toBe(200);
     expect(passed.filter(([, item]) => item.timing!.words.length === 0).map(([id]) => `${id} ${LINE.get(id)!.kind}`).sort()).toEqual(["C6.21 line", "D1.r01 cue", "D1.r03 cue", "D2.r01 cue", "D2.r04 cue", "F1.04 sound", "F1.33 sound", "F1.34 sound"]);
-    expect(read).toEqual({ rows: 207, kept: 191 });
+    expect(read).toEqual({ rows: 208, kept: 192 });
     expect(timed.filter(([, item]) => !item.timing!.passed).map(([id]) => id).sort()).toEqual(["A13.06", "A3.16", "A5.07", "A9.11", "A9.20", "B6.04", "C11.06", "D1.13"]);
     for (const id of ["A13.06", "A3.16", "A5.07", "A9.11", "A9.20", "B6.04", "C11.06", "C6.21", "D1.13"]) expect(wordTimesOf(id)).toBeNull();
     // Every kept row's words are found, in order, in the row's spoken words: none falls back to characters.
@@ -55,11 +55,11 @@ describe("captions by the checked word times", () => {
         at = i + word.w.length;
       }
     }
-    // The first word comes more than 0.1 s after the first sound on 86 of the 207 rows, 82 of them among the 199 that passed.
+    // The first word comes more than 0.1 s after the first sound on 87 of the 208 rows, 83 of them among the 200 that passed.
     // Before the ninth owner's Job 3: 30 of the 76 rows, all 30 among the 74.
     // (It was 31 while C6.21 shipped as a word 2.14 s after its first sound; it has no word now.)
-    expect(timed.filter(([, item]) => lateBy(item.timing!) > 0.1).length).toBe(86);
-    expect(timed.filter(([, item]) => item.timing!.passed && lateBy(item.timing!) > 0.1).length).toBe(82);
+    expect(timed.filter(([, item]) => lateBy(item.timing!) > 0.1).length).toBe(87);
+    expect(timed.filter(([, item]) => item.timing!.passed && lateBy(item.timing!) > 0.1).length).toBe(83);
   });
 
   it("three rows with a late first word: the caption starts on the first word's own tick, not with the file", () => {
