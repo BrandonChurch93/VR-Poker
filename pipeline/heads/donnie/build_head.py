@@ -860,7 +860,8 @@ def build_core(T):
                 best[take] = d_[take]; along[take] = run + t_[take] * L_
                 # the swell lies to one side of the line: outward from the middle of the face, or above the line
                 # (`swellSide` "up": a crease that runs across, like the one under the lower lid's bag)
-                sd[take] = d_[take] * (np.sign(Q[take, 1] - near[take, 1]) if fo.get("swellSide") == "up" else np.sign((Q[take, 0] - near[take, 0]) * sgn))
+                # (`swellSide` "down": the swell lies under the line, like the cheek that rises to the fold beside the eye)
+                sd[take] = d_[take] * (np.sign(Q[take, 1] - near[take, 1]) * (1.0 if fo.get("swellSide") == "up" else -1.0) if fo.get("swellSide") in ("up", "down") else np.sign((Q[take, 0] - near[take, 0]) * sgn))
                 run += L_
             ends = smooth01(along / fo["fadeEndsMm"]) * smooth01((run - along) / fo["fadeEndsMm"])
             groove = fo["deepMm"] * np.exp(-0.5 * (best / fo["widthMm"]) ** 2)

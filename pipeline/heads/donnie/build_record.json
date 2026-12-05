@@ -174,11 +174,13 @@
   "formsLaidOnShapes": {
    "cheekSquintLeft": [
     "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
-    "the laugh's pouch under the eye: a bag between the lower lid's edge and a crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a row of points every 4 to 10 mm at rest and the cheek's rise presses 22 mm of it into 12: the crease is laid on the row that ends 12 mm under the lid's edge in the laugh, and the rows over it are let down toward it (sagMm) so the bag's fullest part lies low"
+    "the laugh's pouch under the eye: a bag between the lower lid's edge and a crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a row of points every 4 to 10 mm at rest and the cheek's rise presses 22 mm of it into 12: the crease is laid on the row that ends 12 mm under the lid's edge in the laugh, and the rows over it are let down toward it (sagMm) so the bag's fullest part lies low",
+    "the laugh's fold beside the eye: a crease that runs from the eye's outer corner out and a little down, with the risen cheek standing under it (F3 laugh: about 10 mm past the corner). It starts 2 mm outside the corner and comes in over fadeEndsMm, so no point of either lid is moved by it"
    ],
    "cheekSquintRight": [
     "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
-    "the laugh's pouch under the eye: a bag between the lower lid's edge and a crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a row of points every 4 to 10 mm at rest and the cheek's rise presses 22 mm of it into 12: the crease is laid on the row that ends 12 mm under the lid's edge in the laugh, and the rows over it are let down toward it (sagMm) so the bag's fullest part lies low"
+    "the laugh's pouch under the eye: a bag between the lower lid's edge and a crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a row of points every 4 to 10 mm at rest and the cheek's rise presses 22 mm of it into 12: the crease is laid on the row that ends 12 mm under the lid's edge in the laugh, and the rows over it are let down toward it (sagMm) so the bag's fullest part lies low",
+    "the laugh's fold beside the eye: a crease that runs from the eye's outer corner out and a little down, with the risen cheek standing under it (F3 laugh: about 10 mm past the corner). It starts 2 mm outside the corner and comes in over fadeEndsMm, so no point of either lid is moved by it"
    ],
    "browDownLeft": [
     "the scowl's brow: its inner end goes down and a little in (the template takes the outer end down and in instead; F3 scowl)",
@@ -259,17 +261,29 @@
    "cheekSquintLeft": [
     {
      "what": "the laugh's pouch under the eye: a bag between the lower lid's edge and a crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a row of points every 4 to 10 mm at rest and the cheek's rise presses 22 mm of it into 12: the crease is laid on the row that ends 12 mm under the lid's edge in the laugh, and the rows over it are let down toward it (sagMm) so the bag's fullest part lies low",
-     "skinPointsWithinOneWidthOfTheLine": 56,
-     "deepestAtAPointMm": 2.76,
-     "cheekFurthestForwardAtAPointMm": 2.1
+     "skinPointsWithinOneWidthOfTheLine": 43,
+     "deepestAtAPointMm": 3.62,
+     "cheekFurthestForwardAtAPointMm": 4.43
+    },
+    {
+     "what": "the laugh's fold beside the eye: a crease that runs from the eye's outer corner out and a little down, with the risen cheek standing under it (F3 laugh: about 10 mm past the corner). It starts 2 mm outside the corner and comes in over fadeEndsMm, so no point of either lid is moved by it",
+     "skinPointsWithinOneWidthOfTheLine": 27,
+     "deepestAtAPointMm": 1.18,
+     "cheekFurthestForwardAtAPointMm": 0.92
     }
    ],
    "cheekSquintRight": [
     {
      "what": "the laugh's pouch under the eye: a bag between the lower lid's edge and a crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a row of points every 4 to 10 mm at rest and the cheek's rise presses 22 mm of it into 12: the crease is laid on the row that ends 12 mm under the lid's edge in the laugh, and the rows over it are let down toward it (sagMm) so the bag's fullest part lies low",
-     "skinPointsWithinOneWidthOfTheLine": 56,
-     "deepestAtAPointMm": 2.76,
-     "cheekFurthestForwardAtAPointMm": 2.1
+     "skinPointsWithinOneWidthOfTheLine": 44,
+     "deepestAtAPointMm": 3.62,
+     "cheekFurthestForwardAtAPointMm": 4.43
+    },
+    {
+     "what": "the laugh's fold beside the eye: a crease that runs from the eye's outer corner out and a little down, with the risen cheek standing under it (F3 laugh: about 10 mm past the corner). It starts 2 mm outside the corner and comes in over fadeEndsMm, so no point of either lid is moved by it",
+     "skinPointsWithinOneWidthOfTheLine": 26,
+     "deepestAtAPointMm": 1.18,
+     "cheekFurthestForwardAtAPointMm": 0.92
     }
    ]
   },
@@ -1509,20 +1523,20 @@
    "squeezedShare": 0.0741
   },
   "cheekSquintLeft": {
-   "worstStretch": 20.967,
-   "worstSqueeze": 0.069,
-   "stretch99": 1.446,
-   "squeeze01": 0.547,
-   "stretchedShare": 0.0275,
-   "squeezedShare": 0.0413
+   "worstStretch": 11.87,
+   "worstSqueeze": 0.091,
+   "stretch99": 1.547,
+   "squeeze01": 0.577,
+   "stretchedShare": 0.0297,
+   "squeezedShare": 0.0416
   },
   "cheekSquintRight": {
-   "worstStretch": 23.384,
+   "worstStretch": 10.792,
    "worstSqueeze": 0.061,
-   "stretch99": 1.473,
-   "squeeze01": 0.548,
-   "stretchedShare": 0.0276,
-   "squeezedShare": 0.0423
+   "stretch99": 1.549,
+   "squeeze01": 0.578,
+   "stretchedShare": 0.0302,
+   "squeezedShare": 0.0428
   },
   "noseSneerLeft": {
    "worstStretch": 16.894,
