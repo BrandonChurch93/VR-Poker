@@ -65111,6 +65111,182 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:19 PM MT",
    "file": "out/work/sound/rest-cuts/rest.G4.m04.take1/G4.07.wav"
+  },
+  "fe8756794ce52458374ab5a1fffdac7404feac2465a307b59ea64350cc979aec:small.en": {
+   "text": "New rule. Nobody touches the air.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.649
+    },
+    {
+     "w": "rule.",
+     "start": 0.5,
+     "end": 0.96,
+     "p": 0.698
+    },
+    {
+     "w": "Nobody",
+     "start": 1.82,
+     "end": 2.16,
+     "p": 0.989
+    },
+    {
+     "w": "touches",
+     "start": 2.16,
+     "end": 2.8,
+     "p": 0.976
+    },
+    {
+     "w": "the",
+     "start": 2.8,
+     "end": 3.18,
+     "p": 0.996
+    },
+    {
+     "w": "air.",
+     "start": 3.18,
+     "end": 3.5,
+     "p": 0.986
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:21 PM MT",
+   "file": "audio/voice/source/H1.15.take1.wav"
+  },
+  "fe8756794ce52458374ab5a1fffdac7404feac2465a307b59ea64350cc979aec:medium.en": {
+   "text": "New rule, nobody touches the air.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.609
+    },
+    {
+     "w": "rule,",
+     "start": 0.5,
+     "end": 1,
+     "p": 0.769
+    },
+    {
+     "w": "nobody",
+     "start": 1.82,
+     "end": 2.18,
+     "p": 0.957
+    },
+    {
+     "w": "touches",
+     "start": 2.18,
+     "end": 2.88,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 2.88,
+     "end": 3.22,
+     "p": 0.998
+    },
+    {
+     "w": "air.",
+     "start": 3.22,
+     "end": 3.52,
+     "p": 0.989
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:21 PM MT",
+   "file": "audio/voice/source/H1.15.take1.wav"
+  },
+  "2d386afc0d102bc4d7de70b124e3d55e329656b3fb3b728b5787c899047ea449:small.en": {
+   "text": "New rule. Nobody touches the air.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.735
+    },
+    {
+     "w": "rule.",
+     "start": 0.32,
+     "end": 0.74,
+     "p": 0.786
+    },
+    {
+     "w": "Nobody",
+     "start": 1.62,
+     "end": 1.98,
+     "p": 0.991
+    },
+    {
+     "w": "touches",
+     "start": 1.98,
+     "end": 2.62,
+     "p": 0.968
+    },
+    {
+     "w": "the",
+     "start": 2.62,
+     "end": 3,
+     "p": 0.994
+    },
+    {
+     "w": "air.",
+     "start": 3,
+     "end": 3.3,
+     "p": 0.974
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:21 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.15.take1/H1.15.wav"
+  },
+  "2d386afc0d102bc4d7de70b124e3d55e329656b3fb3b728b5787c899047ea449:medium.en": {
+   "text": "New rule, nobody touches the air.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.777
+    },
+    {
+     "w": "rule,",
+     "start": 0.3,
+     "end": 0.82,
+     "p": 0.82
+    },
+    {
+     "w": "nobody",
+     "start": 1.64,
+     "end": 2.02,
+     "p": 0.97
+    },
+    {
+     "w": "touches",
+     "start": 2.02,
+     "end": 2.7,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 2.7,
+     "end": 3.04,
+     "p": 0.997
+    },
+    {
+     "w": "air.",
+     "start": 3.04,
+     "end": 3.34,
+     "p": 0.989
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:22 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.15.take1/H1.15.wav"
   }
  },
  "rows": {
