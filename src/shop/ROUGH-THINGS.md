@@ -1,6 +1,6 @@
 # The bought things on the rough tier: what each costs now and what it would cost merged (a proposal, B605 2)
 
-Nothing here is built. Written Dec 5, 2026, 4:21 AM MT, by the shop's builder. Every number is MEASURED on this machine unless it says STATED or UNKNOWN.
+BUILT since `537bf160` and `6b25ed20` (Dec 5, 5:25 AM MT): see "Built (B656)" at the foot. The text from here to that heading is the proposal as it was written, when nothing was built. Written Dec 5, 2026, 4:21 AM MT, by the shop's builder. Every number is MEASURED on this machine unless it says STATED or UNKNOWN.
 
 ## The three nights
 
@@ -77,3 +77,29 @@ With the card's 1 draw, the shop then stands at 10 or fewer with up to nine boug
 3. The glass's rim and the dice and darts as the lead rules.
 
 Files it would touch: `src/shop/draw3d.ts`, `src/shop/props3d.ts`, `tests/shop.*`. None outside the shop's folders. No number in `config/look.json` or the light's files.
+
+## Built (B656)
+
+The lead took the proposal with five points (B656, Dec 5, 4:50 AM MT). What stands on `agent/shop-unit`:
+
+- `src/shop/roughthing.ts`: `mergeThingForRough` joins a thing's plain solid shapes into one shape with one material (corner colours; roughness and metalness read through `uv1` from the one small picture `shop.rough-table`; a label's picture kept on the one material). A see-through shape stays a shape of its own. `src/shop/draw3d.ts` calls it in `buildThingModel` when the tier is rough, and at no other time.
+- THE ONE FLAG: `ROUGH_THINGS_CAST_SHADOW` in `src/shop/roughthing.ts`. `537bf160f363cab2b93647793b8f8d0774e4a866` has it `false`, `6b25ed20b158204a9ebda77b887b4ceb8149ce98` has it `true` (the tip: the things still cast). The lead's ruling on the lost shadows is that one line; the tests read the flag and follow it.
+- Correction to the table above: the glass's see-through wall is drawn twice in the main pass (both sides), so the glass joined is 3 draws without shadow and 5 casting, not 2 and 3; the sums for the eighteen are 23 and 45, not 22 and 43.
+
+### The camera, both ways (MEASURED)
+
+Take `shop.camera`, frame 560, rough tier, 1280x720, each from a clean commit.
+
+| | `39c554f8` (as it was) | `6b25ed20` (joined, casting) | `537bf160` (joined, no shadow) |
+| --- | --- | --- | --- |
+| Shapes of the camera | 7 | 1 | 1 |
+| The joiner's count, the shop's line | 15 of 10 | 3 of 10 | 2 of 10 |
+| The joiner's count, the whole frame | 130 draws, 204,964 triangles | 118 draws, 204,964 triangles | 117 draws, 204,716 triangles |
+| Seat picture, pixels that differ from `39c554f8`, of 921,600 | | 0 | 818 (largest step 114 of 255) |
+| 3x picture, pixels that differ, of 921,600 | | 1 (by 1 step) | 5,177 (largest step 114; all darker in the picture with the shadow) |
+
+The 5,177 are the camera's shadow on the felt, on the print in front of it, on its own lower body and under the lens ring.
+
+### Tests restated by tier
+
+The nine tests that held "the rough tier's shapes are the film tier's, and every shape casts" are restated by tier, none removed: `shop.disposal` (pictures by name per tier), `shop.pbr-and-budget` (two: the bounds on every material, the count by tier; `castShadow` on rough equals the flag, triangles equal), `shop.props-integration` (rough draws at most film's and at most 3 a model; boxes by the corners), `shop.props3d.audit` (the same), `shop.tier-switch` (four: the pictures' names per tier, 9 and 10; the box by the corners; a tier's materials the same each time it comes round). New: `tests/shop.roughthing.test.ts`.
