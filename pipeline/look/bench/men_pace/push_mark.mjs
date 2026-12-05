@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // One picture from the player's seat at 3 times the seat view's size, on one tick of a whole night: a man's
 // push on the tick of its release's mark (the lead's ruling B775 (2)(b), Dec 5, 2026).
-//   node pipeline/look/bench/men_pace/push_mark.mjs --man Vince --seed 2 --action raise --variant 1 --at 0.86 [--nth 1] --aim=x,y,z --name vince_raise [--tier rough] [--out out/work/men_pace]
+//   node pipeline/look/bench/men_pace/push_mark.mjs --man Vince --seed 2 --action raise --variant 1 --at 0.86 [--nth 1] --aim x,y,z --name vince_raise [--tier rough] [--out out/work/men_pace]
 //   (or --tick <n> for a tick of the page's own night)
 // The page of the whole game is opened in capture on the named tier; the night `night.first` is played by the
 // made-up player, undrawn, to the tick; one still is drawn with the free camera at the seat's own eye place
@@ -22,8 +22,9 @@ const tick = Number(a.flag("tick", "0"));
 const name = a.flag("name", `${man.toLowerCase()}_push`);
 const tier = a.flag("tier", "rough");
 const action = a.flag("action", "");
-const variant = Number(a.flag("variant", "0"));
-const markAt = Number(a.flag("at", "0"));
+// --variant any takes his first of any variant; --at is then one share of the action for each variant, e.g. 0.8,0.86,0.81.
+const variant = a.flag("variant", "0") === "any" ? -1 : Number(a.flag("variant", "0"));
+const markAt = a.flag("at", "0").split(",").map(Number);
 const nth = Number(a.flag("nth", "1"));
 const limit = Number(a.flag("limit", "200000"));
 const aim = a.flag("aim", "0,0.76,0").split(",").map(Number);
@@ -63,10 +64,10 @@ try {
       w = v.step(1);
       at = w.tick;
       const s = w.men[man];
-      if (action && want === null && s.action === action && s.variant === variant && s.actionSince !== skipped) {
+      if (action && want === null && s.action === action && (variant < 0 || s.variant === variant) && s.actionSince !== skipped) {
         if (nth > 1) { nth -= 1; skipped = s.actionSince; continue; }
         begun = s.actionSince;
-        want = s.actionSince + Math.round(markAt * (s.actionUntil - s.actionSince));
+        want = s.actionSince + Math.round((markAt[variant < 0 ? s.variant : 0] ?? markAt[0]) * (s.actionUntil - s.actionSince));
       }
       // Cut before its mark (he began another action): that one is passed over and the next is looked for.
       if (action && want !== null && s.actionSince !== begun) { cuts.push(begun); skipped = begun; begun = null; want = null; continue; }
