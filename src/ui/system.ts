@@ -6,7 +6,7 @@ import type { ManName } from "../game/events";
 import { standIn } from "../core/parts";
 import type { ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
-import { headBox } from "../scenes/sal/puppet/api";
+import { handPoints, headBox, manSolids } from "../scenes/sal/puppet/api";
 import { captionParts } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize } from "./cards";
@@ -25,6 +25,36 @@ const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
  * asks it of the tick that is drawn, one on from the tick being stepped.
  */
 export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => headBox(world, man, c);
+
+/** Boxes around every man's two hands and every man's held card/fan (B401 1d, Fault 5). */
+export const menHandsAndFansBoxes = (world: Readonly<World>, c: ShowcaseConfig): Box[] => {
+  const boxes: Box[] = [];
+  for (const man of MEN) {
+    const hp = handPoints(world, man, c);
+    for (const s of manSolids(world, man, c)) {
+      if (s.part !== "handL" && s.part !== "handR") continue;
+      const holds = s.part === "handL" ? hp.holdsLeft : hp.holdsRight;
+      const holdingCards = holds === "cards" || holds === "card";
+      const r = Math.max(s.radius, holdingCards ? 0.075 : 0.055);
+      const topExtra = holdingCards ? 0.07 : 0;
+      boxes.push({
+        min: [s.a[0] - r, s.a[1] - r, s.a[2] - r],
+        max: [s.a[0] + r, s.a[1] + r + topExtra, s.a[2] + r],
+      });
+    }
+  }
+  for (const thing of world.things.list) {
+    if (thing.kind !== "card" || thing.owner === "You" || thing.where === "away") continue;
+    const spot = thing.data.spot;
+    if (spot !== "fan" && thing.where !== "hand" && thing.where !== "man") continue;
+    const pad = 0.055;
+    boxes.push({
+      min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
+      max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+    });
+  }
+  return boxes;
+};
 
 /** The box around the player's cards, wherever they are; null when he has none on the table or in his hands. */
 export const playerCardsBox = (world: Readonly<World>): Box | null => {
@@ -97,18 +127,10 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
     const drawn = { ...world, tick: tick + 1 };
     const faces = MEN.map((man) => faceBox(drawn, man, c));
+    const obstacles = menHandsAndFansBoxes(drawn, c);
     const cards = playerCardsBox(world);
     // Two men may speak at once: a caption that already hangs keeps its place first, then each new
-    // one is hung clear of the faces, the men's held cards, the player's cards and every caption hung before it.
-    const heldCardBoxes: Box[] = [];
-    for (const thing of world.things.list) {
-      if (thing.kind !== "card" || thing.owner === "You" || thing.where !== "hand") continue;
-      const pad = 0.06;
-      heldCardBoxes.push({
-        min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
-        max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
-      });
-    }
+    // one is hung clear of the faces, the men's hands and held fans, the player's cards and every caption hung before it.
     const due: { caption: Caption; input: PlacerInput }[] = [];
     for (const line of world.talk.speaking) {
       if (line.what !== "line" || (line.cutTick !== null && tick >= line.cutTick)) continue;
@@ -129,7 +151,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       const input: PlacerInput = {
         view: eyes,
         speaker: faces[MEN.indexOf(line.speaker)],
-        faces: [...faces, ...heldCardBoxes],
+        faces,
+        obstacles,
         cards,
         widthCaps: maxW,
         heightCaps: maxH,
