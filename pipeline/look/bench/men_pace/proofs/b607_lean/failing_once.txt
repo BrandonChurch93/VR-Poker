@@ -1,0 +1,89 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > every pose of both men is drawn at its number: its travel from the rest is its number less home's within 0.01 degree (B614 (2))
+Lean, MEASURED (vince, rough): 24 of 24 poses are held by a performance; the rest is drawn at -5 deg (number 5); drawn travel from the rest unlike the number's by more than 0.01 deg: 23; drawn the other way: 23 of 23 that travel (before the mend NaN of NaN).
+
+stdout | tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > the rest is drawn as it was before the mend: no joint of either body file, on either tier, stands elsewhere (B611)
+Rest, MEASURED (vince, rough): 53 joints against the file of eee9d538; furthest apart 0.0000 mm (none) and 0.0000 deg (none); joints in one and not the other: 0.
+
+stdout | tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > the rest is drawn as it was before the mend: no joint of either body file, on either tier, stands elsewhere (B611)
+Rest, MEASURED (vince, film): 53 joints against the file of eee9d538; furthest apart 0.0000 mm (none) and 0.0000 deg (none); joints in one and not the other: 0.
+
+stdout | tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > the rest is drawn as it was before the mend: no joint of either body file, on either tier, stands elsewhere (B611)
+Rest, MEASURED (donnie, rough): 54 joints against the file of eee9d538; furthest apart 0.0000 mm (none) and 0.0000 deg (none); joints in one and not the other: 0.
+
+stdout | tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > the rest is drawn as it was before the mend: no joint of either body file, on either tier, stands elsewhere (B611)
+Rest, MEASURED (donnie, film): 54 joints against the file of eee9d538; furthest apart 0.0000 mm (none) and 0.0000 deg (none); joints in one and not the other: 0.
+
+ ❯  unit  tests/men.lean.test.ts (5 tests | 2 failed) 1172ms
+     ✓ toward the table is the man's own +z: his hand in a bet is further that way than at home 3ms
+     × every pose of both men is drawn at its number: its travel from the rest is its number less home's within 0.01 degree (B614 (2)) 17ms
+     × lean in goes forward and lean back goes back, on both men; before the mend both went the other way 1ms
+     ✓ the film body file is posed the same: every pose's lean within 0.01 degree and every performance's farthest travel within 1 mm of the rough file's 223ms
+     ✓ the rest is drawn as it was before the mend: no joint of either body file, on either tier, stands elsewhere (B611) 149ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > every pose of both men is drawn at its number: its travel from the rest is its number less home's within 0.01 degree (B614 (2))
+AssertionError: expected [ …(23) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "shoot_cuffs (vince.action.idle-at-the-table.2 step 4): number -3.000 deg from home's, drawn 3.000 deg from the rest",
++   "smooth_jacket (vince.action.idle-at-the-table.3 step 4): number -4.000 deg from home's, drawn 4.000 deg from the rest",
++   "look_cards (vince.action.look-at-his-cards.1 step 4): number 3.000 deg from home's, drawn -3.000 deg from the rest",
++   "bet_grab (vince.action.push-a-bet.1 step 3): number 5.000 deg from home's, drawn -5.000 deg from the rest",
++   "bet_push (vince.action.push-a-bet.1 step 10): number 9.000 deg from home's, drawn -9.000 deg from the rest",
++   "bet_toss_high (vince.action.push-a-bet.2 step 9): number 6.000 deg from home's, drawn -6.000 deg from the rest",
++   "knock_up (vince.action.check.1 step 2): number 2.000 deg from home's, drawn -2.000 deg from the rest",
++   "knock_down (vince.action.check.1 step 5): number 3.000 deg from home's, drawn -3.000 deg from the rest",
++   "fold_push (vince.action.fold.1 step 4): number 7.000 deg from home's, drawn -7.000 deg from the rest",
++   "ask_two (vince.action.ask-for-cards.1 step 3): number 4.000 deg from home's, drawn -4.000 deg from the rest",
++   "show_cards (vince.action.show-his-cards.1 step 4): number 6.000 deg from home's, drawn -6.000 deg from the rest",
++   "pull_pot_reach (vince.action.pull-in-the-pot.1 step 5): number 13.000 deg from home's, drawn -13.000 deg from the rest",
++   "pull_pot_back (vince.action.pull-in-the-pot.1 step 14): number 1.000 deg from home's, drawn -1.000 deg from the rest",
++   "top_up_pocket (vince.action.top-up-his-money.1 step 5): number -3.000 deg from home's, drawn 3.000 deg from the rest",
++   "sip_grab (vince.action.sip.1 step 4): number 4.000 deg from home's, drawn -4.000 deg from the rest",
++   "sip_mouth (vince.action.sip.1 step 12): number -3.000 deg from home's, drawn 3.000 deg from the rest",
++   "laugh_peak (vince.action.laugh.1 step 3): number -12.000 deg from home's, drawn 12.000 deg from the rest",
++   "lean_back (vince.action.fold.2 step 19): number -14.000 deg from home's, drawn 14.000 deg from the rest",
++   "lean_in (vince.action.raise.3 step 3): number 9.000 deg from home's, drawn -9.000 deg from the rest",
++   "look_other (vince.action.look-at-another-man.1 step 4): number -1.000 deg from home's, drawn 1.000 deg from the rest",
++   "his_tell (vince.action.his-tell.1 step 2): number -2.000 deg from home's, drawn 2.000 deg from the rest",
++   "stand_up (vince.action.stand-up.1 step 5): number 3.000 deg from home's, drawn -3.000 deg from the rest",
++   "nod_small (vince.act.E1.06.1 step 3): number 3.000 deg from home's, drawn -3.000 deg from the rest",
++ ]
+
+ ❯ tests/men.lean.test.ts:96:19
+     94|       );
+     95|       expect(held).toBeGreaterThan(20);
+     96|       expect(off).toEqual([]);
+       |                   ^
+     97|       // The numbers are the angles drawn (the pose file's leanNote), …
+     98|       for (const l of list) if (l.drawnDeg !== null) expect(Math.abs(l…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/men.lean.test.ts > a lean is drawn as it is named (B607 (2), B611, B614) > lean in goes forward and lean back goes back, on both men; before the mend both went the other way
+AssertionError: vince.action.look-at-the-player.1: expected -103.2 to be greater than or equal to 20
+ ❯ tests/men.lean.test.ts:110:83
+    108|       expect(ins.length).toBeGreaterThan(0);
+    109|       expect(backs.length).toBeGreaterThan(0);
+    110|       for (const name of ins) expect(read[man].clips[name]!.extremeMm,…
+       |                                                                                   ^
+    111|       for (const name of backs) expect(read[man].clips[name]!.extremeM…
+    112|       const was = BEFORE_THE_MEND[man];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  12:04:48
+   Duration  1.56s (transform 534ms, setup 0ms, import 200ms, tests 1.17s, environment 0ms)
+
+exit 1
