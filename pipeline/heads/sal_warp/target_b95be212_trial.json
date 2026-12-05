@@ -1,0 +1,154 @@
+{
+  "stepCommit": "c8c3d8fb",
+  "command": ".tools/blender/blender --background --factory-startup --python pipeline/heads/sal_warp/build_head.py -- --out out/work/sal_warp_target_b95be212 --target-mesh public/models/sal/sal-head.film.glb --target-smooth 10",
+  "proofLampCommit": "5b538ea6",
+  "targetSurface": {
+    "source": "sal-head.film.glb",
+    "targetVerts": 31932,
+    "targetTris": 62156,
+    "smoothIters": 10,
+    "landmarksUsed": [
+      "eye_L",
+      "eye_R",
+      "nose_tip",
+      "ear_L",
+      "ear_R",
+      "chin"
+    ],
+    "alignScale": 1.02792,
+    "landmarkRmsMm": 7.09,
+    "meanMoveMm": 4.26,
+    "p95MoveMm": 21.07,
+    "maxMoveMm": 33.0
+  },
+  "measures": {
+    "sheet": {
+      "ballW_over_W": 0.273,
+      "eyeOpen_over_H": 0.072,
+      "browDeg": -1.3,
+      "H_over_W": 1.263,
+      "jowl_over_H": 0.767,
+      "patches": {
+        "forehead": [
+          226.0,
+          196.0,
+          183.0
+        ],
+        "cheekL": [
+          130.0,
+          84.0,
+          71.0
+        ],
+        "cheekR": [
+          193.0,
+          137.0,
+          115.0
+        ],
+        "chinPad": [
+          190.0,
+          130.0,
+          109.0
+        ]
+      },
+      "tipR_over_H": 0.058,
+      "tip_to_glabella_over_D": 0.157,
+      "tip_to_subnasale_over_D": 0.021
+    },
+    "depth_b95be212": {
+      "ballW_over_W": 0.329,
+      "eyeOpen_over_H": 0.059,
+      "browDeg": 1.0,
+      "H_over_W": 1.063,
+      "jowl_over_H": 0.875,
+      "patches": {
+        "forehead": [
+          213.0,
+          177.0,
+          158.0
+        ],
+        "cheekL": [
+          203.0,
+          155.0,
+          137.0
+        ],
+        "cheekR": [
+          229.0,
+          172.0,
+          147.0
+        ],
+        "chinPad": [
+          204.0,
+          176.0,
+          150.0
+        ]
+      },
+      "tipR_over_H": 0.051,
+      "tip_to_glabella_over_D": 0.175,
+      "tip_to_subnasale_over_D": 0.04
+    },
+    "warp_e4ac56a4": {
+      "ballW_over_W": 0.247,
+      "eyeOpen_over_H": 0.066,
+      "browDeg": 10.9,
+      "H_over_W": 1.129,
+      "jowl_over_H": 0.847,
+      "patches": {
+        "forehead": [
+          215.0,
+          179.0,
+          157.0
+        ],
+        "cheekL": [
+          176.0,
+          126.0,
+          109.0
+        ],
+        "cheekR": [
+          221.0,
+          159.0,
+          138.0
+        ],
+        "chinPad": [
+          187.0,
+          154.0,
+          136.0
+        ]
+      },
+      "tipR_over_H": 0.064,
+      "tip_to_glabella_over_D": 0.169,
+      "tip_to_subnasale_over_D": 0.009
+    },
+    "target_fit": {
+      "ballW_over_W": 0.221,
+      "eyeOpen_over_H": 0.048,
+      "browDeg": 7.5,
+      "H_over_W": 0.998,
+      "jowl_over_H": 0.906,
+      "patches": {
+        "forehead": [
+          220.0,
+          183.0,
+          161.0
+        ],
+        "cheekL": [
+          189.0,
+          134.0,
+          116.0
+        ],
+        "cheekR": [
+          221.0,
+          157.5,
+          136.0
+        ],
+        "chinPad": [
+          199.0,
+          164.0,
+          144.0
+        ]
+      },
+      "tipR_over_H": 0.056,
+      "tip_to_glabella_over_D": 0.2,
+      "tip_to_subnasale_over_D": 0.049
+    }
+  }
+}
