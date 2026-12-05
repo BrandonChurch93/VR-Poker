@@ -1,0 +1,146 @@
+// THE CARD FAN'S HOLD, MEASURED ON THE CLAY (ruling B417, 2c: "the thumb's pad on the top card's face, the fingers
+// behind ... thumb and fingers 0 to 0.5 mm into the cards, both tiers"). No browser and no picture: each hand's file of
+// each tier is read off the disk, posed by the unit's own poser with the curls the grip gives, and every point of its
+// clay is asked which side of each card it is on and by how much, the cards placed as the table places them in a fan
+// (pipeline/look/bench/hands_tools/hold_fit.ts). For a fan of one to five cards, both hands, both tiers.
+import { beforeAll, describe, expect, it } from "vitest";
+import { cardsAt, loadClay, measure, type Clay } from "../pipeline/look/bench/hands_tools/hold_fit";
+import { config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import type { HandSide, Pose, Vec3 } from "../src/core/world";
+import { handsBench } from "../src/hands/bench";
+import { FAN_HOLD, gripFor, heldAs, turnedUp } from "../src/hands/grips";
+import { dot, norm, qMul, rot, sub } from "../src/hands/math";
+import { carryPose, graspPose, lookPose, showPose } from "../src/hands/poses";
+import type { ThingShape } from "../src/hands/port";
+import { elbowFor } from "../src/hands/sleeve";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { moreOf } from "../src/hands/system";
+
+const SIDES: HandSide[] = ["left", "right"];
+const TIERS = ["rough", "film"] as const;
+const fan = (count: number): ThingShape => ({ id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", count });
+/** Metres into the cards the skin may be: resting on them, not in the air before them and not through them. */
+const MOST_IN = 0.0005;
+const eyes: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+const deg = (r: number) => (r * 180) / Math.PI;
+
+describe("the card fan held up: the clay rests on the cards (B417, 2c)", () => {
+  const clays = new Map<string, Clay>();
+  beforeAll(async () => {
+    for (const side of SIDES) for (const tier of TIERS) clays.set(`${side} ${tier}`, await loadClay(side, tier));
+  });
+
+  it("the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in the backs, for one to five cards, both hands, both tiers; no finger is deeper, and no card passes through the palm or the thumb's root", () => {
+    const wrong: string[] = [];
+    let measured = 0;
+    for (const side of SIDES) for (const tier of TIERS) for (let n = 1; n <= 5; n++) {
+      const up = gripFor(side, fan(n)).up!;
+      const m = measure(clays.get(`${side} ${tier}`)!, up.curl, 0, 0, cardsAt(up.thingInHand, n));
+      const at = `${side} ${tier}, ${n} cards`;
+      const mm = (x: number) => (x * 1000).toFixed(2);
+      measured++;
+      if (!(m.overTop["thumb pad"] > 0)) wrong.push(`${at}: the thumb's pad is over no part of the top card`);
+      if (!(m.top["thumb pad"] >= 0 && m.top["thumb pad"] <= MOST_IN)) wrong.push(`${at}: the thumb's pad is ${mm(m.top["thumb pad"])} mm in the top card's face`);
+      if (m.front["thumb pad"] > MOST_IN) wrong.push(`${at}: the thumb's pad is ${mm(m.front["thumb pad"])} mm in a card under the top one`);
+      if (!(m.back.index >= 0 && m.back.index <= MOST_IN)) wrong.push(`${at}: the index is ${mm(m.back.index)} mm in the backs`);
+      for (const f of ["middle", "ring", "little"] as const) if (m.back[f] > MOST_IN) wrong.push(`${at}: the ${f} finger is ${mm(m.back[f])} mm in the backs`);
+      // the left hand's middle finger lies on the backs too, whatever the count; the right's does with five cards
+      if ((side === "left" || n === 5) && !(m.back.middle >= 0)) wrong.push(`${at}: the middle finger is ${mm(m.back.middle)} mm in the backs`);
+      for (const g of ["thumb root", "palm"] as const) if (m.cut[g] > 0) wrong.push(`${at}: a card is ${mm(m.cut[g])} mm through the ${g}`);
+    }
+    expect(measured).toBe(20);
+    expect(wrong).toEqual([]);
+  }, 60_000);
+
+  it("the top card stays where it is in the hand as cards leave the fan: the same card pose for one to five cards", () => {
+    for (const side of SIDES) {
+      const five = cardsAt(FAN_HOLD[side][4]!, 5)[4]!;
+      for (let n = 1; n <= 4; n++) {
+        const top = cardsAt(FAN_HOLD[side][n - 1]!, n)[n - 1]!;
+        for (let a = 0; a < 3; a++) expect(Math.abs(top.p[a]! - five.p[a]!)).toBeLessThan(0.00005);
+        expect(Math.abs(dot(rot(top.q, [0, 0, 1]), rot(five.q, [0, 0, 1])))).toBeGreaterThan(0.99999);
+        expect(dot(rot(top.q, [0, 1, 0]), rot(five.q, [0, 1, 0]))).toBeGreaterThan(0.99999);
+      }
+    }
+  });
+});
+
+describe("the card fan held up: where the hand is (B417, 2c)", () => {
+  it("held up to look, the faces are to the player's eyes, the wrist is turned up off the level and bends no more than a living one, and the forearm comes up from his own lower corner", () => {
+    for (const side of SIDES) {
+      const grip = gripFor(side, fan(5));
+      const pose = lookPose(side, config, grip, eyes);
+      expect(turnedUp(pose.q)).toBe(1);
+      const as = heldAs(grip, pose.q);
+      expect(as.thingInHand).toEqual(grip.up!.thingInHand);
+      const plate: Pose = { p: [0, 0, 0], q: qMul(pose.q, as.thingInHand.q) };
+      const faces = rot(plate.q, [0, 1, 0]);
+      const at: Vec3 = [pose.p[0] + rot(pose.q, as.thingInHand.p)[0], pose.p[1] + rot(pose.q, as.thingInHand.p)[1], pose.p[2] + rot(pose.q, as.thingInHand.p)[2]];
+      // within 35 degrees of the line to his eyes (they are tipped back 25 to 30)
+      expect(dot(faces, norm(sub(eyes, at)))).toBeGreaterThan(Math.cos((35 * Math.PI) / 180));
+      const e = elbowFor(side, pose);
+      const arm = rot([-pose.q[0], -pose.q[1], -pose.q[2], pose.q[3]], norm(sub(e.elbow, pose.p)));
+      expect(Math.abs(deg(Math.asin(arm[0])))).toBeLessThanOrEqual(30.001);
+      expect(deg(Math.acos(arm[2]))).toBeLessThanOrEqual(45);
+      // the elbow is out from the body's middle beyond the wrist, below it and nearer the player
+      expect(Math.abs(e.elbow[0])).toBeGreaterThan(Math.abs(pose.p[0]) + 0.08);
+      expect(e.elbow[1]).toBeLessThan(pose.p[1]);
+      expect(e.elbow[2]).toBeGreaterThan(pose.p[2] + 0.1);
+    }
+  });
+
+  it("turned to the men, the faces look straight down the table from the player and the wrist bends no more than 55 degrees", () => {
+    for (const side of SIDES) {
+      const grip = gripFor(side, fan(5));
+      const pose = showPose(side, config, grip);
+      expect(turnedUp(pose.q)).toBe(1);
+      const faces = rot(qMul(pose.q, grip.up!.thingInHand.q), [0, 1, 0]);
+      expect(faces[2]).toBeLessThan(-0.9999);
+      const e = elbowFor(side, pose);
+      const arm = rot([-pose.q[0], -pose.q[1], -pose.q[2], pose.q[3]], norm(sub(e.elbow, pose.p)));
+      expect(deg(Math.acos(arm[2]))).toBeLessThanOrEqual(55);
+    }
+  });
+
+  it("taken from the felt, carried over it and laid down, the fan lies flat under a level palm as it did: the wrist is not turned up and the grip is its flat one", () => {
+    const bench = handsBench({ seed: 2 });
+    bench.table.dealRow(bench.world);
+    const shape = bench.table.port.shape(bench.world, "fan.You")!;
+    for (const side of SIDES) {
+      const grip = gripFor(side, shape);
+      for (const pose of [graspPose(side, config, shape), carryPose(side, config, shape, [0, config.seat.tableHeightM + 0.1, 0.3]), carryPose(side, config, shape, [0, config.seat.tableHeightM + 0.1, 0.3], "up")]) {
+        expect(turnedUp(pose.q)).toBe(0);
+        expect(heldAs(grip, pose.q).thingInHand).toEqual(grip.thingInHand);
+        expect(heldAs(grip, pose.q).curl).toEqual(grip.curl);
+      }
+    }
+  });
+
+  it("in the game's own step: the hand takes the fan flat from the felt, and held up to look the fan is where the measured hold has it, the curls the measured ones", () => {
+    for (const side of SIDES) {
+      const bench = handsBench({ seed: 2 });
+      bench.table.dealRow(bench.world);
+      const script = scriptedHands(config, bench.table.port, createRandom(2), [
+        { do: "take", hand: side, thing: "fan.You" },
+        { do: "look", hand: side },
+        { do: "wait", seconds: 1 },
+      ]);
+      bench.engine.setSource(script);
+      let w = bench.world;
+      for (let t = 0; t < 1500 && !script.idle(); t++) w = bench.tick();
+      expect(script.idle()).toBe(true);
+      expect(w.hands[side].holds).toBe("fan.You");
+      expect(w.hands[side].gripBlend).toBe(1);
+      const grip = gripFor(side, bench.table.port.shape(w, "fan.You")!);
+      const m = moreOf(w)[side];
+      expect(turnedUp(w.hands[side].wrist.q)).toBe(1);
+      for (let a = 0; a < 3; a++) expect(Math.abs(m.thingInHand!.p[a]! - grip.up!.thingInHand.p[a]!)).toBeLessThan(0.00002);
+      const qa = m.thingInHand!.q, qb = grip.up!.thingInHand.q;
+      expect(Math.abs(qa[0] * qb[0] + qa[1] * qb[1] + qa[2] * qb[2] + qa[3] * qb[3])).toBeGreaterThan(0.9999999);
+      for (let f = 0; f < 5; f++) expect(Math.abs(w.hands[side].curl[f]! - grip.up!.curl[f]!)).toBeLessThan(0.0005);
+      expect(w.hands[side].pinch).toBe(0);
+    }
+  });
+});
+

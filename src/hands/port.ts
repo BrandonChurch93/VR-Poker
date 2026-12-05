@@ -19,6 +19,8 @@ export interface ThingShape {
   halfLength?: number;
   /** Flat on the table (a card, the row of five, the ranking card): picked up in two stages. */
   flat: boolean;
+  /** The fan: how many cards are in it (a port that does not say: five). */
+  count?: number;
   /** Where it is now, as world.things says. */
   where: string;
 }

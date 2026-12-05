@@ -6,7 +6,7 @@
 // table can carry it and throw it.
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, isWrapped, wrapAxis, type Grip } from "./grips";
+import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrapped, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
@@ -198,7 +198,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
   const grips = new Map<string, Grip>();
   /** `wrapped` false: the generic grip, for a thing a whole-hand core grip cannot take the way the hand has come to it. */
   const gripOf = (side: HandSide, shape: ThingShape, wrapped = true): Grip => {
-    const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}|${wrapped}`;
+    const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}|${wrapped}|${shape.count ?? ""}`;
     let g = grips.get(key);
     if (!g) grips.set(key, (g = wrapped ? gripFor(side, shape) : genericGripFor(side, shape)));
     return g;
@@ -419,14 +419,16 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const k = smooth(st.gripBlend);
       // the thing moves from where it was taken into the grip's own place, turning with it
       const from = m.thingFrom ?? m.thingInHand;
+      // the card fan's place in the hand and its curls go with the wrist's turn (grips.ts, heldAs); every other grip's are its own
+      const as = heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
-      const turn = heldShape.flat ? qSlerp(from.q, grip.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : from.q;
-      m.thingInHand = { p: tidy3(lerp3(from.p, grip.thingInHand.p, k)), q: tidyQ(turn) };
+      const turn = heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : from.q;
+      m.thingInHand = { p: tidy3(lerp3(from.p, as.thingInHand.p, k)), q: tidyQ(turn) };
       // the thumb goes on round the thing from wherever it had got ready
       m.around = wrap ? tidy(Math.max(m.around ?? 0, k)) : 0;
       // the fingers go from where the real ones are into the grip, and never further than the thing's skin
-      const limit = st.gripBlend < 1 ? (wrap ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : grip.curl;
-      st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, grip.curl[i]), grip.curl[i], k), Math.max(limit[i], 0)))) as FiveFingers;
+      const limit = st.gripBlend < 1 ? (wrap ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : as.curl;
+      st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, as.curl[i]), as.curl[i], k), Math.max(limit[i], 0)))) as FiveFingers;
       st.pinch = tidy(lerp(Math.min(inPinch, grip.pinch), grip.pinch, k));
     } else {
       st.curl = shown.map(tidy) as FiveFingers;

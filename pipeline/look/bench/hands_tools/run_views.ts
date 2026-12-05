@@ -25,10 +25,10 @@ import { args, openPage, pngOf, now, seconds, record } from "../../../../tools/l
 import { root, config } from "../../../../tools/lib/paths.mjs";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../../../../src/core/world";
 import { HAND, fingerChain, qFacing, thumbChain } from "../../../../src/hands/skeleton";
-import { CURLS, carryPose, knockPose, restPose, watchPose } from "../../../../src/hands/poses";
+import { CURLS, carryPose, knockPose, lookPose, restPose, watchPose } from "../../../../src/hands/poses";
 import { elbowFor } from "../../../../src/hands/sleeve";
 import { gameViews } from "../../../../src/capture/views";
-import { gripFor, gripNameFor } from "../../../../src/hands/grips";
+import { gripFor, gripNameFor, heldAs } from "../../../../src/hands/grips";
 import type { ThingShape } from "../../../../src/hands/port";
 import { add, cross, norm, qAxis, qConj, qMul, rot, scale, sub } from "../../../../src/hands/math";
 import { FAN, fanCardPose } from "../../../../src/scenes/table/cards";
@@ -80,8 +80,8 @@ interface Cam { place: Vec3; aim: Vec3; fov: number }
 interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHand[]; things: DrawnThing[]; mmPerPx?: number; note?: string; marks?: Record<string, Vec3> }
 
 /** The shape the hands' port would hand to gripFor for a thing of a kind (src/hands/table-port.ts, shapeOf). */
-const shapeOfKind = (kind: string): ThingShape => {
-  if (kind === "fan") return { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand" };
+const shapeOfKind = (kind: string, count?: number): ThingShape => {
+  if (kind === "fan") return { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", ...(count ? { count } : {}) };
   if (kind === "lamp_chain") return { id: "lamp_chain", kind: "lamp_chain", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.004, halfHeight: 0.06, flat: false, where: "room" };
   const k = KINDS[kind];
   if (!k) throw new Error(`no kind ${kind}`);
@@ -109,7 +109,7 @@ const BEND = Number(a.flag("bend", "1")), BEND_ASIDE = Number(a.flag("bendAside"
 const ROUND = Number(a.flag("round", "25"));
 /** A hand that holds a thing of a kind by the game's own grip, and the thing where that grip has it. */
 const holding = (side: HandSide, wristIn: Pose, kind: string, cards = 5): { hand: DrawnHand; things: DrawnThing[] } => {
-  const shape = shapeOfKind(kind);
+  const shape = shapeOfKind(kind, kind === "fan" ? cards : undefined);
   const grip = gripFor(side, shape);
   // A whole-hand grip has its thing across the palm. Shown palm to the viewer, the hand is bent at the wrist in the
   // picture's plane until the thing leans as it does in the approved picture, and the sleeve stays where it stood.
@@ -125,8 +125,10 @@ const holding = (side: HandSide, wristIn: Pose, kind: string, cards = 5): { hand
   const wrist: Pose = bent && ROUND !== 0 ? { p: bentOnly.p, q: qMul(qAxis(about, (s * ROUND * Math.PI) / 180), bentOnly.q) } : bentOnly;
   // the sleeve's place in the bent hand's own frame
   const forearm: Pose | undefined = bent ? { p: rot(qConj(wrist.q), sub(wristIn.p, wrist.p)), q: qMul(qConj(wrist.q), wristIn.q) } : undefined;
-  const hand: DrawnHand = { side, wrist, pinch: grip.pinch, curl: grip.curl, around: grip.around ?? 0, ...(forearm ? { forearm } : {}), grip: kind, gripName: grip.core ?? gripNameFor(shape) };
-  const held = composePose(wrist, grip.thingInHand);
+  // the fan has two places in the hand, by the wrist's turn off the level, as in the game's own step (heldAs)
+  const as = heldAs(grip, wrist.q);
+  const hand: DrawnHand = { side, wrist, pinch: grip.pinch, curl: as.curl, around: grip.around ?? 0, ...(forearm ? { forearm } : {}), grip: kind, gripName: grip.core ?? gripNameFor(shape) };
+  const held = composePose(wrist, as.thingInHand);
   const card = KINDS.card!;
   if (kind === "fan") {
     const hold = holdOf(held, FAN.pivotM - FAN_PLATE_BELOW_MIDDLES_M);
@@ -236,9 +238,9 @@ const SEAT_CAM: Cam = { place: [0, cfg.seat.eyeHeightM ?? 1.2, 0.9], aim: [0, 0.
 const seatHands = (): { hands: DrawnHand[]; things: DrawnThing[]; rightKnuckles: Vec3 } => {
   // The left hand holds the fan up, faces to the holder; the right rests its fingers on a banded stack on the felt.
   const eye = SEAT_CAM.place;
-  const lp: Vec3 = [-0.2, TABLE.feltY + 0.16, 0.5];
-  const lq = qFacing(norm([0.3, 0.92, -0.2]), norm([eye[0] - lp[0], 0.35 * (eye[1] - lp[1]), eye[2] - lp[2]]));
-  const fan = holding("left", { p: lp, q: lq }, "fan");
+  // the game's own pose for a fan held up to look (src/hands/poses.ts)
+  const look = lookPose("left", cfg, gripFor("left", shapeOfKind("fan", 5)), eye);
+  const fan = holding("left", { p: look.p, q: look.q }, "fan");
   const stack = KINDS.stack!;
   const stackAt: Vec3 = [0.1, TABLE.feltY + stack.size[1] / 2, 0.4];
   const curl: FiveFingers = [0.2, 0.2, 0.22, 0.25, 0.3];
@@ -255,8 +257,7 @@ const seatHands = (): { hands: DrawnHand[]; things: DrawnThing[]; rightKnuckles:
 const fanUp = (): { hands: DrawnHand[]; things: DrawnThing[]; centre: Vec3 } => {
   // hands.fan: the fan held up, close, faces to the holder (the game's lookPose: src/hands/poses.ts).
   const eye = SEAT_CAM.place;
-  const p: Vec3 = [-0.1, TABLE.feltY + 0.17, 0.44];
-  const q = qFacing(UP, norm([eye[0] - p[0], 0.25 * (eye[1] - p[1]), eye[2] - p[2]]));
+  const { p, q } = lookPose("left", cfg, gripFor("left", shapeOfKind("fan", 5)), eye);
   const fan = holding("left", { p, q }, "fan");
   return { hands: [fan.hand], things: fan.things, centre: fan.things[2]!.pose.p };
 };
@@ -321,9 +322,8 @@ const packRest = (): { hands: DrawnHand[]; things: DrawnThing[] } => ({
 /** The left hand holds the player's two cards where H5's left hand holds its fan; the right is a fist with its knuckles down on the felt (knockPose). */
 const packPlay = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
   const eye = SEAT_CAM.place;
-  const lp: Vec3 = [-0.2, TABLE.feltY + 0.16, 0.5];
-  const lq = qFacing(norm([0.3, 0.92, -0.2]), norm([eye[0] - lp[0], 0.35 * (eye[1] - lp[1]), eye[2] - lp[2]]));
-  const two = holding("left", { p: lp, q: lq }, "fan", 2);
+  const look = lookPose("left", cfg, gripFor("left", shapeOfKind("fan", 2)), eye);
+  const two = holding("left", { p: look.p, q: look.q }, "fan", 2);
   two.hand.grip = "the two cards (the card fan's grip)";
   const k = knockPose("right", cfg, [0.1, 0, 0.4], 0);
   return { hands: [two.hand, { side: "right", wrist: { p: k.p, q: k.q }, pinch: k.pinch, curl: k.curl, grip: "fist on the felt (knockPose)" }], things: two.things };

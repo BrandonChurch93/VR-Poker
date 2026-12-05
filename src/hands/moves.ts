@@ -134,8 +134,14 @@ export const movesSystem = (port: TablePort): System => {
           seenNow.push(man);
         }
       }
-      const told = seenNow.filter((man) => !r.seenByGiven[man] && tick - r.seenBySince[man] >= ticksOf(ctx.config.game.cardsSeenSeconds, ctx));
-      if (told.length > 0) {
+      const need = ticksOf(ctx.config.game.cardsSeenSeconds, ctx);
+      const told = seenNow.filter((man) => !r.seenByGiven[man] && tick - r.seenBySince[man] >= need);
+      // One turn of the fan is told once: while another man has the faces in view but not yet for the time, the telling
+      // waits for him, so the men who came to see them in the same turn are named together. It never waits longer
+      // than that time again.
+      const soon = seenNow.some((man) => !r.seenByGiven[man] && tick - r.seenBySince[man] < need);
+      const overdue = told.some((man) => tick - r.seenBySince[man] >= 2 * need);
+      if (told.length > 0 && (!soon || overdue)) {
         out.push({ do: "show_cards_to", men: told });
         for (const man of told) r.seenByGiven[man] = true;
       }
