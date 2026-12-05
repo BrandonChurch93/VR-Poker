@@ -1,0 +1,11 @@
+MEASURED rough, both asked off: the lamp's pass of the table 19 draws
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/table.far.test.ts > the table's lamp's pass on the rough tier (B886, B967) > as it stands: 8 draws or fewer, one of them the caster, and the four small kinds cast nothing at rest
+TypeError: Cannot read properties of undefined (reading 'onBeforeShadow')
+ FAIL   unit  tests/table.far.test.ts > the table's lamp's pass on the rough tier (B886, B967) > a kind casts again while one of it is in a hand, and a lifted ashtray leaves the caster and casts by itself
+TypeError: Cannot read properties of undefined (reading 'onBeforeShadow')
+ FAIL   unit  tests/table.far.test.ts > the table's lamp's pass on the rough tier (B886, B967) > a thing the world itself moves is not at rest: a pushed ashtray is out of the caster from the first moving tick to the tick it sleeps, a pushed cap casts for as long
+TypeError: Cannot read properties of undefined (reading 'onBeforeShadow')
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Duration  9.11s (transform 999ms, setup 0ms, import 150ms, tests 8.77s, environment 0ms)

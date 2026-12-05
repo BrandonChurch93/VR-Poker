@@ -1,0 +1,9 @@
+MEASURED rough, hand.before-draw frame 33, room.v1, 320 by 180: the frame 95 draws; the table 29 in the main pass and 8 in the lamp's pass
+MEASURED rough, both asked off: the frame 106 draws; the table 29 in the main pass and 19 in the lamp's pass
+ ✓  unit  tests/table.far.browser.test.ts (2 tests) 46514ms
+     ✓ as it stands: the table's lamp's pass is 8 draws or fewer and the frame 100 or fewer  23235ms
+     ✓ with both asked off the lamp's pass is over 8 and the frame over 100: what the change takes away  23276ms
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Duration  47.22s (transform 79ms, setup 0ms, import 520ms, tests 46.51s, environment 0ms)
+exit 0

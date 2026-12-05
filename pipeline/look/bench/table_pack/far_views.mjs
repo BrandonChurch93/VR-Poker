@@ -3,7 +3,7 @@
 // same views with the shadow of one shape off at a time. Run in a tree of the game:
 //   node <this> --out <folder> [--size 3840x2160] [--views room.v1,room.v2,room.v3]
 //        [--lean "felt=0,0.76,0.45;ashtray=-0.15,0.755,0.188"] [--lean-by 0.40] [--off "every die;every cap"] [--off-views room.v1]
-//        [--query "a=1;b=x,y"] [--where 1] [--draws 2] [--hide "hands.built.left;hands.built.right"]
+//        [--query "a=1;b=x,y"] [--where 1] [--draws 2] [--hide "hands.built.left;hands.built.right"] [--tier rough] [--preset hand.before-draw] [--frame 33]
 // --hide: the named groups under "the game" (each with every shape under it) are not drawn in any picture of the run:
 // for a thing the player's own arm lies over on this frame. What is hidden casts no shadow either.
 // --draws: how often a view is drawn before its picture is kept (2 unless said; a shape whose shadow is switched is always drawn twice).
@@ -28,13 +28,14 @@ const leanBy = Number(a.flag("lean-by", "0.40"));
 const off = a.flag("off", "").split(";").filter(Boolean);
 const offViews = a.flag("off-views", "room.v1,room.v2,room.v3").split(",").filter(Boolean);
 const preset = a.flag("preset", "hand.before-draw");
-const frame = Number(a.flag("frame", "33"));
+const frame = a.flag("frame", "33"); // a number, a number under 0 (from the take's end), or "50%" of the take
 const draws = Math.max(1, Number(a.flag("draws", "2")));
 const hide = a.flag("hide", "").split(";").filter(Boolean);
 const query = { preset };
 for (const kv of a.flag("query", "").split(";").filter(Boolean)) { const i = kv.indexOf("="); query[i < 0 ? kv : kv.slice(0, i)] = i < 0 ? "1" : kv.slice(i + 1); }
 mkdirSync(out, { recursive: true });
-const { page, close } = await openPage({ width, height, tier: "rough", seed: cfg.seed, query });
+const tier = a.flag("tier", "rough");
+const { page, close } = await openPage({ width, height, tier, seed: cfg.seed, query });
 const save = (name, url) => writeFileSync(join(out, `${name}.png`), pngOf(url));
 try {
   const first = await page.evaluate(async ({ seed, PRESET, FRAME }) => {
@@ -46,12 +47,13 @@ try {
     let cam = null;
     const was = scene.onBeforeRender;
     scene.onBeforeRender = (r, s, c) => { cam = { place: c.getWorldPosition(c.position.clone()).toArray(), fov: c.fov, aspect: c.aspect }; };
+    FRAME = String(FRAME).endsWith("%") ? Math.round((v.info().take.frames - 1) * parseFloat(FRAME) / 100) : Number(FRAME) < 0 ? Math.max(0, v.info().take.frames + Number(FRAME)) : Math.min(Number(FRAME), v.info().take.frames - 1);
     v.still("room.v1", FRAME);
     scene.onBeforeRender = was;
     window.__far = { scene, FRAME };
-    return { eye: cam, things: v.state().things.list.filter((t) => t && t.where !== "away").map((t) => ({ id: t.id, kind: t.kind, where: t.where, p: t.p.map((n) => Math.round(n * 1000) / 1000) })) };
+    return { eye: cam, frame: FRAME, frames: v.info().take.frames, things: v.state().things.list.filter((t) => t && t.where !== "away").map((t) => ({ id: t.id, kind: t.kind, where: t.where, p: t.p.map((n) => Math.round(n * 1000) / 1000) })) };
   }, { seed: cfg.seed, PRESET: preset, FRAME: frame });
-  const record = { size: [width, height], preset, frame, draws, query, hide, eye: first.eye, leanBy, views: {}, off: {} };
+  const record = { size: [width, height], tier, preset, frame, frameDrawn: first.frame, framesOfTheTake: first.frames, draws, query, hide, eye: first.eye, leanBy, views: {}, off: {} };
   if (a.flag("where", "")) { console.log(JSON.stringify(first, null, 0)); }
   const E = first.eye.place;
   const cams = {};

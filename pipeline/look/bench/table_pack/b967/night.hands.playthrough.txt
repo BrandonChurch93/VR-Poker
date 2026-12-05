@@ -1,0 +1,9 @@
+ ✓  unit  tests/hands.playthrough.test.ts (5 tests) 51286ms
+     ✓ drives createEngine/makeSystems through 3 consecutive hands via mouseHands with all poker actions, house card, watch tap, fast chip toss, zero stuck grabs, and zero felt/rail clipping  15045ms
+     ✓ registers 100% of desktop Space and KeyK knocks regardless of pointer aim (across table, corners, rails) with zero clipping  991ms
+     ✓ drives createEngine/makeSystems through 2 consecutive hands via WebXR trackedHand (25-joint arrays), including house_card tap, wrist watch tap, zero stuck grabs, and zero clipping  10235ms
+     ✓ produces bit-exact identical poses, game events, moves, presses, and final table state across two independent 3-hand mouseHands playthroughs  24741ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  53.12s (transform 1.30s, setup 0ms, import 1.66s, tests 51.29s, environment 0ms)
+exit 0 wall 54 s

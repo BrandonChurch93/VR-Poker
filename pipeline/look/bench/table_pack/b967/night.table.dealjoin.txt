@@ -1,0 +1,10 @@
+ ✓  unit  tests/table.dealjoin.test.ts (5 tests) 102953ms
+     ✓ night.first, seed 2: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal  1662ms
+     ✓ review.hand: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal  5063ms
+     ✓ no man's look at his cards ends after the round opens, in every hand of the three kept nights (B161)  93027ms
+     ✓ the same night twice gives the same deal, tick for tick  2122ms
+     ✓ with no puppet at the dealer's seat (a stand-in man with no body) the cards are dealt on the tick the table is told, from the deck, as before  1077ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  104.72s (transform 1.22s, setup 0ms, import 1.60s, tests 102.95s, environment 0ms)
+exit 0 wall 105 s

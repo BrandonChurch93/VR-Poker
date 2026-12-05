@@ -1,0 +1,3 @@
+{"picture": "room.v1", "width": 3840, "height": 2160, "differ": 99857, "largestStep": 51, "over1": 52938, "over8": 132, "over32": 1, "box": [0, 1464, 3840, 2160]}
+{"picture": "room.v2", "width": 3840, "height": 2160, "differ": 50405, "largestStep": 67, "over1": 23816, "over8": 50, "over32": 2, "box": [212, 911, 1857, 1840]}
+{"picture": "room.v3", "width": 3840, "height": 2160, "differ": 291454, "largestStep": 39, "over1": 101581, "over8": 148, "over32": 1, "box": [1290, 699, 3840, 2160]}

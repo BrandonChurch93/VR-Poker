@@ -1,0 +1,44 @@
+{
+ "size": [
+  3840,
+  2160
+ ],
+ "tier": "rough",
+ "preset": "hand.before-draw",
+ "frame": "33",
+ "frameDrawn": 33,
+ "framesOfTheTake": 361,
+ "draws": 1,
+ "query": {
+  "preset": "hand.before-draw"
+ },
+ "hide": [],
+ "eye": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "fov": 70,
+  "aspect": 1.7777777777777777
+ },
+ "leanBy": 0.4,
+ "views": {
+  "room.v1": {
+   "draws": 107,
+   "triangles": 197086,
+   "camera": "the page's view"
+  },
+  "room.v2": {
+   "draws": 82,
+   "triangles": 166732,
+   "camera": "the page's view"
+  },
+  "room.v3": {
+   "draws": 86,
+   "triangles": 169937,
+   "camera": "the page's view"
+  }
+ },
+ "off": {}
+}

@@ -1,0 +1,58 @@
+{
+ "commit": "246319b2d276959425545ee20facd395dd5682a2+changes",
+ "trialAsked": false,
+ "asIs": true,
+ "size": [
+  3840,
+  2160
+ ],
+ "view": "room.v1",
+ "asked": "ashtray",
+ "at": [
+  0.12,
+  0.84,
+  0.3
+ ],
+ "ticksAFrame": 1.994459833795014,
+ "thing": "ashtray",
+ "from": [
+  -0.15,
+  0.755,
+  0.188
+ ],
+ "shape": null,
+ "rowsOfTheShape": null,
+ "atRestAsThePageStands": {
+  "frame": 0,
+  "draws": 101,
+  "triangles": 193190,
+  "shapeCasts": null,
+  "world": {
+   "p": [
+    -0.15,
+    0.755,
+    0.188
+   ],
+   "heldBy": null,
+   "where": "table",
+   "asleep": true
+  }
+ },
+ "heldAsThePageStands": {
+  "frame": 57,
+  "draws": 102,
+  "triangles": 193200,
+  "shapeCasts": null,
+  "world": {
+   "p": [
+    0.123,
+    0.79,
+    0.232
+   ],
+   "heldBy": "right",
+   "where": "hand",
+   "asleep": false
+  }
+ },
+ "heldWithTheShapeSetNotToCast": null
+}

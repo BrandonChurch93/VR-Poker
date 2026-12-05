@@ -2,7 +2,7 @@
 // One thing held over the felt under the lamp, drawn with and without its shadow (the lead's ruling B863, item 1:
 // the caps and the matchbook cast no shadow while they lie at rest; what a held one shows). Run from the
 // repository's root:
-//   node pipeline/look/bench/table_pack/held_shadow.mjs [--thing cap] [--at 0.12,0.84,0.30] [--size 3840x2160] [--view room.v1] [--as-is 1] [--out out/work/table_pack/held]
+//   node pipeline/look/bench/table_pack/held_shadow.mjs [--thing cap] [--at 0.12,0.84,0.30] [--size 3840x2160] [--view room.v1] [--as-is 1] [--query "a=1;b=x,y"] [--out out/work/table_pack/held]
 // Method. The rough tier's page loads the take of the preset hand.before-draw. The take is then made a second time
 // with a script for the player's right hand, as oneshape_places.mjs --carry makes it: the hand is said to hold
 // the first thing of the kind asked that lies on the table (or the thing of the id given as `kind:id`), at the
@@ -37,7 +37,9 @@ const thing = a.flag("thing", "cap");
 const at = a.flag("at", "0.12,0.84,0.30").split(",").map(Number);
 const asIs = a.flag("as-is", "") === "1";
 const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
-const { page, close } = await openPage({ width, height, tier: "rough", seed: cfg.seed, query: { preset: "hand.before-draw" } });
+const query = { preset: "hand.before-draw" };
+for (const kv of a.flag("query", "").split(";").filter(Boolean)) { const i = kv.indexOf("="); query[i < 0 ? kv : kv.slice(0, i)] = i < 0 ? "1" : kv.slice(i + 1); }
+const { page, close } = await openPage({ width, height, tier: "rough", seed: cfg.seed, query });
 try {
   const r = await page.evaluate(async ({ seed, thing, at, view, asIs }) => {
     const v = window.vrPoker;
@@ -45,7 +47,7 @@ try {
     await v.loadTake(t.text);
     v.still(view, 0);
     const [kind, id] = thing.split(":");
-    const x = v.state().things.list.filter((th) => th && typeof th === "object" && th.where === "table" && !th.heldBy && th.kind === kind && (!id || th.id === id)).sort((p, q) => (p.id < q.id ? -1 : 1))[0];
+    const x = v.state().things.list.filter((th) => th && typeof th === "object" && !["hand", "air", "man", "away"].includes(th.where) && !th.heldBy && th.kind === kind && (!id || th.id === id)).sort((p, q) => (p.id < q.id ? -1 : 1))[0];
     if (!x) return { error: `no ${thing} lies on the table` };
     const perFrame = t.ticks / v.info().take.frames;
     const hand = (p, holds) => ({ tracked: true, wrist: { p, q: [0, 0, 0, 1] }, pinch: holds ? 1 : 0, curl: holds ? [1, 1, 1, 1, 1] : [0, 0, 0, 0, 0], holds });
@@ -69,15 +71,15 @@ try {
     const cast = count(frame);
     if (cast.world.heldBy === null) return { error: `the ${thing} is in no hand on frame ${frame}: nothing is said of a held one`, world: cast.world };
     const shape = shapeNow();
-    if (!shape) return { error: `no shape "every ${kind}" under the table (the trial on? then the kind is rows of a one shape)`, shapes: table.children.filter((c) => c.isMesh).map((c) => c.name) };
-    const rows = shape.userData.rows ? [...shape.userData.rows] : null;
+    if (!shape && !asIs) return { error: `no shape "every ${kind}" under the table (the trial on? then the kind is rows of a one shape)`, shapes: table.children.filter((c) => c.isMesh).map((c) => c.name) };
+    const rows = shape?.userData.rows ? [...shape.userData.rows] : null; // a kind drawn alone (the ashtray, the beer case) has no such shape: --as-is only
     let flat = null;
     if (!asIs) {
       shape.castShadow = false;
       count(frame);
       flat = count(frame);
     }
-    return { rest, cast, flat, frame, ticksAFrame: perFrame, id: x.id, from: [...x.p], shape: shape.name, rows };
+    return { rest, cast, flat, frame, ticksAFrame: perFrame, id: x.id, from: [...x.p], shape: shape ? shape.name : null, rows };
   }, { seed: cfg.seed, thing, at, view, asIs });
   if (r.error) { console.error(JSON.stringify(r)); process.exitCode = 1; }
   else {

@@ -1,0 +1,7 @@
+ ✓  unit  tests/shop.economy-stress.test.ts (4 tests) 119124ms
+     ✓ simulates 21+ live hands across 3 nights with mid-hand deferred buys, roll breaks, nightOver teardown, 3D prop checks, and save/reload cycles  40720ms
+     ✓ achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream  78039ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Duration  121.04s (transform 1.28s, setup 0ms, import 1.72s, tests 119.12s, environment 0ms)
+exit 0 wall 122 s

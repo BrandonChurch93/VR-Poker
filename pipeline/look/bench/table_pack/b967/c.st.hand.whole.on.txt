@@ -1,0 +1,10 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /home/user/workspace/VR-Poker/pipeline/look/bench/table_pack/far_count.mjs:22:26 {
+  log: []
+}
+
+Node.js v20.20.2
