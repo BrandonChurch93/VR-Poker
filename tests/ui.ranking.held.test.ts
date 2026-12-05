@@ -6,7 +6,7 @@ import { config } from "../src/core/config";
 import { gripFor } from "../src/hands/grips";
 import { lookPose } from "../src/hands/poses";
 import { pinchPointLocal } from "../src/hands/skeleton";
-import { rot } from "../src/hands/math";
+import { add, dist, rot } from "../src/hands/math";
 import { KINDS } from "../src/scenes/table/kinds";
 import { rankingCard } from "../src/ui/cards";
 import { rankingCardTexture } from "../src/ui/words3d";
@@ -43,13 +43,15 @@ describe("ranking card size, held pose, margin grip, and paper stock (B397a, B40
     worn.texture.dispose();
   });
 
-  it("holds the ranking card lower and tilted upward toward the overhead lamp", () => {
+  it("holds the ranking card at reading distance (0.27 to 0.30 m) and tilted upward toward the overhead lamp", () => {
     const grip = gripFor("right", rkShape);
-    const eye: [number, number, number] = [0, 1.15, 0.82];
-    const fanPose = lookPose("right", config, grip, eye, "fan");
+    const eye: [number, number, number] = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
     const rkPose = lookPose("right", config, grip, eye, "ranking_card");
-    // Held lower than the fan
-    expect(rkPose.p[1]).toBeLessThan(fanPose.p[1] - 0.04);
+    // B1011 (1) / B935 (2): at RANK_READ the card's middle is 0.27 to 0.30 m from the seat's eyes
+    const cardMid = add(rkPose.p, rot(rkPose.q, grip.thingInHand.p));
+    const d = dist(cardMid, eye);
+    expect(d).toBeGreaterThanOrEqual(0.27);
+    expect(d).toBeLessThanOrEqual(0.30);
     // Card face normal tilts strongly upward toward overhead lamp
     const faceNormal = rot(rkPose.q, [0, -1, 0]);
     expect(faceNormal[1]).toBeGreaterThan(0.65);
