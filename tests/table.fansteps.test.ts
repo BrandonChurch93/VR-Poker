@@ -12,8 +12,27 @@
 //     60.2 mm at tick 46164, card.51) is gone: a card on its way down is drawn as the card of the fan it was
 //     when it was laid (`fanI` of `fanN`, cards.ts layFanOnItsWay), so the fan does not close up on that tick;
 //   - a card that stands (its face more than 26 degrees off lying) is in the hand: its middle within 0.15 m of
-//     the man's left hold, as tests/join.oneglass.test.ts holds for the cards of a fan (here for a card on its
-//     way down in the row too);
+//     the man's left hold at an end, as tests/join.oneglass.test.ts holds for the cards of a fan. A CHANGED
+//     CLAIM (the lead's B1066 (2), Dec 5, 2026): for a card ON ITS WAY the line is "within 0.25 m of the hold",
+//     in both files. Until then it was 0.15 m on a way too, and the card took its whole turn inside 0.13 m of
+//     the hold, in the last three ticks of a way of 12: Sal's up to 178 degrees in a tick. With the turn held
+//     to 30 degrees a tick and the step to 60 mm the card begins to stand farther out. MEASURED on the six
+//     runs (seeds 2, 5, 9, rough and film, the same on both tiers): Sal 194.7, 194.8, 194.8 mm; Vince 130.0,
+//     132.4, 132.4; Donnie 77.8, 77.0, 77.0;
+//   - THE TURN (the lead's B1037 (2) and B1066, Dec 5, 2026): no card on a way between a man's row and his
+//     hand turns more than 30 degrees in one tick (the angle of the card's whole turn between two neighbouring
+//     ticks; a step counts if the card was on a way on either). Held here for Sal and Donnie on this night.
+//     MEASURED on the code before `qWayTurn` (cards.ts), seed 2: Sal 938 of 6,385 steps over 30, Vince 117 of
+//     1,873, Donnie 385 of 2,590, the most 178.0. After: Sal 0, Donnie 0; Vince 28, all in "show his cards"
+//     on the tick his body steps (his hand turns over in one step of his clip with his five cards on their
+//     way down from it, the most 90.6 degrees), and on seed 5 Donnie's five cards turned face up where they
+//     lie in his row at tick 52212, 180.0. Both are the show's, which the lead has ruled its own commit after
+//     this one: Vince's count is read and printed here and held with that commit.
+//     WHY THE TURN ABOUT THE NORMAL IS CUT WHERE IT IS (cards.ts, `faceTurnOf`): for a card not turned face up
+//     it is taken between -90 and 270 degrees (Sal's reads 140 to 200, Vince's and Donnie's -40 to 60: the
+//     shorter way would flip for Sal from one tick to the next as his hand moves); for a card the game has
+//     turned face up between -300 and 60 (those read -180 to -60, which the first cut splits: 152 steps of
+//     Vince's over 30 on seed 2 with one cut for all).
 //   - a card not turned face up never shows its face to the seat on its way (B723: FACE_AWAY_DEGREES of
 //     src/scenes/men/holds.ts, to every tested place of the seat's box).
 //   - and by man (the lead's B1008, Dec 5, 2026; the bar is the holds' builder's, FACE_BACK_DEGREES): no card
@@ -82,8 +101,14 @@ const TABLE_LARGEST_UNDER_M = 0.08;
  * the fan they were laid from; MEASURED after that: 0, the largest 57.6 mm.
  */
 const TABLE_OVER_MOST = 0;
+/** The lead's B1037 (2), Dec 5, 2026: no card on a way to or from a man's hand turns more than this in one tick, degrees. */
+const TURN_MOST_DEGREES = 30;
 /** A card that stands has its middle this near the man's left hold, at the most (tests/join.oneglass.test.ts). */
 const IN_HAND_M = 0.15;
+/** The same for a card on its way between row and hand (the lead's B1066 (2): a changed claim, see the head of this file). */
+const ON_WAY_M = 0.25;
+/** The men whose turn on a way is held by this commit; Vince's comes with the show's (see the head of this file). */
+const TURN_HELD: readonly Man[] = ["Sal", "Donnie"];
 
 /** The three built men and the table of the rough tier, built into one root as the page builds them. */
 const sceneOf = async () => {
@@ -135,7 +160,7 @@ const sceneOf = async () => {
 };
 
 describe("a card of a man goes between his row and his hand over ticks (B528, B785 4)", () => {
-  it(`rough, the whole night of seed ${SEED}: by the table no card of a man steps ${TABLE_LARGEST_UNDER_M * 1000} mm or more in a tick, its steps over ${STEP_MOST_M * 1000} mm are ${TABLE_OVER_MOST}, a standing card is in the hand, and no face is shown`, async () => {
+  it(`rough, the whole night of seed ${SEED}: by the table no card of a man steps ${TABLE_LARGEST_UNDER_M * 1000} mm or more in a tick, its steps over ${STEP_MOST_M * 1000} mm are ${TABLE_OVER_MOST}, a standing card is in the hand, no face is shown, and no card of ${TURN_HELD.join("'s or ")}'s turns over ${TURN_MOST_DEGREES} degrees in a tick on its way`, async () => {
     expect(FAN_WAY_TICKS).toBeGreaterThanOrEqual(6);
     const read = await readTheList();
     const scene = await sceneOf();
@@ -165,10 +190,19 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       let onWay = 0;
       let far = 0;
       let farAt = "";
+      const standsFar: Record<Man, { m: number; at: string }> = { Sal: { m: 0, at: "" }, Vince: { m: 0, at: "" }, Donnie: { m: 0, at: "" } };
+      const endsFar: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
       let faceLeast = 180;
       let faceAt = "";
       let turns = new Map<string, THREE.Quaternion>();
       let turnMost = 0;
+      let waysWas = new Set<string>();
+      const turnSteps: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      const turnOver: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      /** Of them, those on a tick the way itself went on (the others are on the tick his body steps, when the way stands). */
+      const turnOverWent: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      let turnWentMost = 0;
+      let turnWentAt = "";
       let turnAt = "";
       // NO FACE TO THE SEAT, BY MAN (the lead's B1008): of his cards not turned face up, the least angle of the
       // face's normal to the line to any of the ten tested places of the seat's box, in the night and on a way
@@ -216,6 +250,7 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
             wentWithHoldAt = `tick ${world.tick}, ${id}, ${card.man} doing "${world.men[card.man].action}"`;
           }
         }
+        const upBefore = upWas;
         upWas = upNow;
         // The world's own place of the same cards (`t.p`), which the joiner's probe reads: held as the drawn place is.
         const worldNow = new Map<string, [number, number, number]>();
@@ -235,6 +270,7 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
         worldBefore = worldNow;
         const now = new Map<string, [number, number, number]>();
         const turnsNow = new Map<string, THREE.Quaternion>();
+        const waysNow = new Set<string>();
         if (his.size > 0) {
           cards.updateWorldMatrix(true, false);
           const rows = cards.userData.rows as string[];
@@ -249,20 +285,34 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
             if (size <= 0) continue;
             const at: [number, number, number] = [e[12]!, e[13]!, e[14]!];
             now.set(rows[r]!, at);
-            // How far it turned in the tick, on its way (read, not held: no bar is ruled for it).
+            // How far it turned in the tick, on its way.
             const turnedTo = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(m));
             const turnedFrom = turns.get(rows[r]!);
-            if (card.way && turnedFrom) {
+            if ((card.way || waysWas.has(rows[r]!)) && turnedFrom) {
               const deg = (turnedFrom.angleTo(turnedTo) * 180) / Math.PI;
+              turnSteps[man] += 1;
+              if (deg > TURN_MOST_DEGREES) turnOver[man] += 1;
+              const went = upNow.get(rows[r]!) !== upBefore.get(rows[r]!);
+              if (went && deg > TURN_MOST_DEGREES) turnOverWent[man] += 1;
+              if (went && deg > turnWentMost) {
+                turnWentMost = deg;
+                turnWentAt = `tick ${world.tick}, ${rows[r]}, ${man} doing "${world.men[man].action}"`;
+              }
               if (deg > turnMost) {
                 turnMost = deg;
                 turnAt = `tick ${world.tick}, ${rows[r]}, ${man} doing "${world.men[man].action}"`;
               }
             }
             turnsNow.set(rows[r]!, turnedTo);
+            if (card.way) waysNow.add(rows[r]!);
             if (card.way) onWay += 1;
             // A card's own y is its face: a card that lies has it up or down.
-            if (Math.abs(e[5]! / size) <= 0.9 && Math.hypot(at[0] - holdNow[man].x, at[1] - holdNow[man].y, at[2] - holdNow[man].z) > IN_HAND_M) {
+            if (Math.abs(e[5]! / size) <= 0.9) {
+              const toHold = Math.hypot(at[0] - holdNow[man].x, at[1] - holdNow[man].y, at[2] - holdNow[man].z);
+              if (!card.way) endsFar[man] = Math.max(endsFar[man], toHold);
+              else if (toHold > standsFar[man].m) standsFar[man] = { m: toHold, at: `tick ${world.tick}, ${rows[r]}, "${world.men[man].action}", ${card.way ? "on its way" : "at an end"}` };
+            }
+            if (Math.abs(e[5]! / size) <= 0.9 && Math.hypot(at[0] - holdNow[man].x, at[1] - holdNow[man].y, at[2] - holdNow[man].z) > (card.way ? ON_WAY_M : IN_HAND_M)) {
               far += 1;
               farAt ||= `tick ${world.tick}, ${rows[r]}, ${man} doing "${world.men[man].action}"`;
             }
@@ -305,6 +355,7 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
         }
         before = now;
         turns = turnsNow;
+        waysWas = waysNow;
         holdWas = holdNow;
       }
       expect(world.game.over, "the night was played to its end").toBe(true);
@@ -316,6 +367,7 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       expect(onWay, "cards were drawn on a way in this night").toBeGreaterThan(1000);
       expect(tableLargest, `the table's largest step, at ${tableLargestAt}`).toBeLessThan(TABLE_LARGEST_UNDER_M);
       expect(table, "the table's steps over 60 mm").toBeLessThanOrEqual(TABLE_OVER_MOST);
+      console.log(`MEASURED the same night, a standing card's middle from the man's left hold, the farthest ON ITS WAY (the bar ${ON_WAY_M * 1000} mm): ${MEN.map((m) => `${m} ${(standsFar[m].m * 1000).toFixed(1)} mm (${standsFar[m].at})`).join("; ")}; AT AN END (the bar ${IN_HAND_M * 1000} mm): ${MEN.map((m) => `${m} ${(endsFar[m] * 1000).toFixed(1)} mm`).join(", ")}; past its bar at ${far} steps`);
       expect(far, `standing cards out of the hand, the first at ${farAt}`).toBe(0);
       console.log(
         `MEASURED the same night, the ways between row and hand: ${wayTicks} ticks of a card on such a way, the way stood on ${wayStood} of them (his body's step); it went on while his hold went over ${HOLD_STILL_M * 1000} mm on ${wentWithHold}; the largest step of his hold on a tick a way went on ${(wentWithHoldMost * 1000).toFixed(1)} mm at ${wentWithHoldAt}`,
@@ -328,7 +380,13 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       console.log(
         `MEASURED the same night, a card not turned face up against the ten places of the seat's box, by man: ${MEN.map((m) => `${m}: under ${FACE_BACK_DEGREES} degrees at ${faces[m].under} steps, the least ${faces[m].least.toFixed(1)} (${faces[m].at}); on a way between row and hand ${faces[m].onWay} steps, the least there ${faces[m].wayLeast.toFixed(1)}`).join("; ")}`,
       );
-      console.log(`MEASURED the same night, the most a card on its way turned in one tick: ${turnMost.toFixed(1)} degrees at ${turnAt}`);
+      console.log(`MEASURED the same night, a card's turn in one tick on a way to or from a man's hand: over ${TURN_MOST_DEGREES} degrees ${MEN.map((m) => `${m} ${turnOver[m]} of ${turnSteps[m]} steps (${turnOverWent[m]} of them on a tick the way went on)`).join(", ")}; the most ${turnMost.toFixed(1)} degrees at ${turnAt}; the most on a tick the way went on ${turnWentMost.toFixed(1)} at ${turnWentAt}`);
+      // Every man, on the ticks the way itself goes on (the way's own turn; what is left of Vince's is on the tick his body steps).
+      for (const m of MEN) expect(turnOverWent[m], `${m}: steps of a card turned over ${TURN_MOST_DEGREES} degrees on a tick its way went on; the most ${turnWentMost.toFixed(1)} at ${turnWentAt}`).toBe(0);
+      for (const m of TURN_HELD) {
+        expect(turnSteps[m], `${m}: steps of a card read on a way`).toBeGreaterThan(1000);
+        expect(turnOver[m], `${m}: steps of a card on its way turned over ${TURN_MOST_DEGREES} degrees in one tick; the most of the night ${turnMost.toFixed(1)} at ${turnAt}`).toBe(0);
+      }
       for (const m of MEN) {
         expect(faces[m].onWay, `${m}: steps of a card not turned face up read on a way`).toBeGreaterThan(100);
         expect(faces[m].under, `${m}: a card not turned face up with its face turned to a tested place of the seat's box: the least ${faces[m].least.toFixed(1)} degrees, ${faces[m].at}`).toBe(0);
