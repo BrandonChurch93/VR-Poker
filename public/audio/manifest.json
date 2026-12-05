@@ -24111,6 +24111,33 @@
     "words": []
    }
   },
+  "F1.19": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/F1.19",
+     "seconds": 0.72,
+     "loop": null,
+     "lufs": -21.4,
+     "peakDb": -8.7,
+     "index": 0,
+     "id": "F1.19",
+     "take": 1,
+     "source": "audio/voice/cuts/F1.19.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.03,
+     "to": 0.6
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
   "F1.31": {
    "kind": "line",
    "pieces": [
@@ -86664,6 +86691,68 @@
       },
       "lufs": -24.8,
       "timing": "public/audio/mp3/voice/F1.18.json"
+     }
+    }
+   },
+   {
+    "id": "F1.19",
+    "piece": "F1.19",
+    "speaker": "Vince",
+    "kind": "sound",
+    "source": "audio/voice/cuts/F1.19.wav",
+    "gainDb": 0,
+    "seconds": 0.72,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.6
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/F1.19.ogg",
+      "bytes": 6088,
+      "sha256": "a720be4d1ee745f6",
+      "seconds": 0.72,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -8.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 34560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.720 s on disk against 0.720 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.7 dB against -9.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -21.4,
+      "timing": "public/audio/opus/voice/F1.19.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/F1.19.mp3",
+      "bytes": 6164,
+      "sha256": "71c6af33f7d624ba",
+      "seconds": 0.72,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -9.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 34560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.720 s on disk against 0.720 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.3 dB against -9.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.7 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.7 dB)"
+       ]
+      },
+      "lufs": -21.8,
+      "timing": "public/audio/mp3/voice/F1.19.json"
      }
     }
    },
