@@ -950,6 +950,40 @@ def make(levels):
         if use_glb_hair:
             hv = _RETARGET_OBJ["hair_verts"].copy()
             hp = [tuple(int(x) for x in t) for t in _RETARGET_OBJ["hair_tris"]]
+            # B418 (1) Part B: smooth stair-stepped hair front lock, sideburn & nape rims and tuck open ledge gently into scalp
+            from collections import Counter as _HCounter
+            nh = len(hv)
+            h_adj = [set() for _ in range(nh)]
+            h_bnd = [set() for _ in range(nh)]
+            hec = _HCounter()
+            for a, b, c in hp:
+                for u, w in ((a, b), (b, c), (c, a)):
+                    h_adj[u].add(w); h_adj[w].add(u)
+                    hec[(min(u, w), max(u, w))] += 1
+            for (u, w), cnt in hec.items():
+                if cnt == 1:
+                    h_bnd[u].add(w); h_bnd[w].add(u)
+            for _ in range(12):
+                hv_n = hv.copy()
+                for vi in range(nh):
+                    if len(h_bnd[vi]) >= 2:
+                        hv_n[vi] = 0.42 * hv[vi] + 0.58 * hv[list(h_bnd[vi])].mean(axis=0)
+                hv = hv_n
+            h_near_bnd = {w for vi in range(nh) if h_bnd[vi] for w in h_adj[vi] if not h_bnd[w]}
+            for _ in range(3):
+                hv_n = hv.copy()
+                for vi in h_near_bnd:
+                    if h_adj[vi]:
+                        hv_n[vi] = 0.62 * hv[vi] + 0.38 * hv[list(h_adj[vi])].mean(axis=0)
+                hv = hv_n
+            # Gently feather open hair rim inward (~1.5 mm toward skull center) so zero raised temple/nape ledge shows
+            h_center = np.array([0.0, 0.072, 0.012], dtype=np.float64)
+            for vi in range(nh):
+                if h_bnd[vi]:
+                    d = hv[vi] - h_center
+                    dn = float(np.linalg.norm(d))
+                    if dn > 1e-6:
+                        hv[vi] -= (d / dn) * 0.0015
             hdeltas = {k: np.zeros((len(hv), 3), dtype=np.float64) for k in H["shapes"]}
         else:
             hv, hp, hc, hdeltas = SVL.build_volumes_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False, polys=H["polys"], ribbed=False)
@@ -964,21 +998,21 @@ def make(levels):
                 e_adj[b].add(a); e_adj[b].add(c)
                 e_adj[c].add(a); e_adj[c].add(b)
             e_adj = [list(s) for s in e_adj]
-            for _ in range(3):
+            for _ in range(5):
                 ev_n = ev.copy()
                 for vi in range(len(ev)):
                     if e_adj[vi]:
-                        ev_n[vi] = 0.72 * ev[vi] + 0.28 * ev[e_adj[vi]].mean(axis=0)
+                        ev_n[vi] = 0.68 * ev[vi] + 0.32 * ev[e_adj[vi]].mean(axis=0)
                 ev = ev_n
             max_ex = float(np.abs(ev[:, 0]).max())
-            rim_w = np.clip((np.abs(ev[:, 0]) - (max_ex - 0.016)) / 0.010, 0.0, 1.0)
+            rim_w = np.clip((np.abs(ev[:, 0]) - (max_ex - 0.020)) / 0.012, 0.0, 1.0)
             rim_w = rim_w * rim_w * (3.0 - 2.0 * rim_w)
             rim_idx = np.where(rim_w > 1e-4)[0]
-            for _ in range(8):
+            for _ in range(14):
                 ev_n = ev.copy()
                 for vi in rim_idx:
                     if e_adj[vi]:
-                        w = float(rim_w[vi]) * 0.48
+                        w = float(rim_w[vi]) * 0.50
                         ev_n[vi] = ev[vi] * (1.0 - w) + ev[e_adj[vi]].mean(axis=0) * w
                 ev = ev_n
             # Tuck ears cleanly inward against the skull (~4.5 mm)
@@ -1364,9 +1398,9 @@ def builder_shapes(H):
         ax = np.array(cg["direction"], dtype=float) * (side, 1, 1)
         ax /= np.linalg.norm(ax)
         if MAN == "Sal":
-            # Pass 20 (b) 3: tuck cigar 8.5 mm into the mouth corner along its nearly-level axis
-            # so the lips grip it firmly and ride with it cleanly while the band stays outside the lips.
-            a0 = a0 - ax * 0.0085
+            # B418 (1) Part B: tuck cigar's inner end cleanly inside the closed lips (+8.5 mm into mouth in +Y,
+            # keeping entry near the natural mouth corner rather than pulling across the midline lip slit).
+            a0 = a0 + np.array([-side * 0.0015, 0.0085, 0.0005], dtype=float)
         hz = np.cross(ax, (0, 0, 1.0)); hz /= np.linalg.norm(hz)      # along the line of the lips
         up = np.cross(hz, ax); up /= np.linalg.norm(up)
         r = cg["radiusM"]
