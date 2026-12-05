@@ -109,8 +109,10 @@ radii at its two outer rings and its tip 14.0, 12.8, 11.4 to 13.2, 11.0, 9.6 mm 
 - `tests/hands.size.test.ts` (3 tests) is new; on the hand as it was, 2 of 3 fail: `broken/size_1_the_hand_before.txt`.
 
 Files: `h5_measured.png` (the crop of H5 with the fitted card edges, the thumb's line, its tip and the crease lines the
-script found), `h5.json`, `build_<side>_<tier>.json`, `fan_close_rough.png` and `h3_rough.png` (the hand now), and
-`pair_thumb_on_card.png` (H5's thumb on its card beside the build's, the card's long side the same length in both).
+script found), `h5.json`, `build_<side>_<tier>.json`, `fan_close_rough.png`, `seat_rough.png`, `seat_x3_right_rough.png` and `h3_rough.png` (the
+hand now; code `2d22b91d4e2990eb87bd203ad0f574196b6a5adf`, clean), and `pair_thumb_on_card.png` (H5's thumb on its card
+beside the build's; the card's long side 560 px in both: H5's fitted by the script, the build's picked by hand on its
+blank card, so the build's scale is STATED, good to a few in 100).
 
 Still differs from H5, measured or seen: the build's picture cannot yet be read by `size_measure.py` (its cards are
 blank sheets in the bench's fan, so no edge between them is found): the build's half is from the files. SEEN, not
