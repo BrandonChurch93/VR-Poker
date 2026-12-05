@@ -67735,6 +67735,234 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:37 PM MT",
    "file": "out/work/sound/rest-cuts/H1.03.take1/H1.03.wav"
+  },
+  "70d264e9280f37a1fa1b630b4e1205694da72e9e6bec48d3e19665c8faee0ae7:small.en": {
+   "text": "The hair! Is it on fire? Somebody look at the hair! It didn't move. It never moves.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.724
+    },
+    {
+     "w": "hair!",
+     "start": 0.24,
+     "end": 0.48,
+     "p": 0.894
+    },
+    {
+     "w": "Is",
+     "start": 0.8,
+     "end": 1.02,
+     "p": 0.943
+    },
+    {
+     "w": "it",
+     "start": 1.02,
+     "end": 1.14,
+     "p": 0.995
+    },
+    {
+     "w": "on",
+     "start": 1.14,
+     "end": 1.28,
+     "p": 0.997
+    },
+    {
+     "w": "fire?",
+     "start": 1.28,
+     "end": 1.58,
+     "p": 0.995
+    },
+    {
+     "w": "Somebody",
+     "start": 2.02,
+     "end": 2.32,
+     "p": 0.965
+    },
+    {
+     "w": "look",
+     "start": 2.32,
+     "end": 2.54,
+     "p": 0.979
+    },
+    {
+     "w": "at",
+     "start": 2.54,
+     "end": 2.68,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 2.68,
+     "end": 2.78,
+     "p": 0.997
+    },
+    {
+     "w": "hair!",
+     "start": 2.78,
+     "end": 3.12,
+     "p": 0.988
+    },
+    {
+     "w": "It",
+     "start": 3.54,
+     "end": 3.68,
+     "p": 0.97
+    },
+    {
+     "w": "didn't",
+     "start": 3.68,
+     "end": 4.02,
+     "p": 0.996
+    },
+    {
+     "w": "move.",
+     "start": 4.02,
+     "end": 4.32,
+     "p": 0.999
+    },
+    {
+     "w": "It",
+     "start": 4.92,
+     "end": 5.08,
+     "p": 0.991
+    },
+    {
+     "w": "never",
+     "start": 5.08,
+     "end": 5.3,
+     "p": 0.993
+    },
+    {
+     "w": "moves.",
+     "start": 5.3,
+     "end": 5.72,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:38 PM MT",
+   "file": "audio/voice/source/rest.G4.m07.take1.wav"
+  },
+  "8b76a10670cc0263070bb6760dab2e201b899ec6299bedeea19976d8751712ab:small.en": {
+   "text": "The hair! Is it on fire? Somebody look at the hair!",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.774
+    },
+    {
+     "w": "hair!",
+     "start": 0.2,
+     "end": 0.46,
+     "p": 0.851
+    },
+    {
+     "w": "Is",
+     "start": 0.8,
+     "end": 1,
+     "p": 0.933
+    },
+    {
+     "w": "it",
+     "start": 1,
+     "end": 1.12,
+     "p": 0.996
+    },
+    {
+     "w": "on",
+     "start": 1.12,
+     "end": 1.26,
+     "p": 0.998
+    },
+    {
+     "w": "fire?",
+     "start": 1.26,
+     "end": 1.56,
+     "p": 0.994
+    },
+    {
+     "w": "Somebody",
+     "start": 2.04,
+     "end": 2.3,
+     "p": 0.956
+    },
+    {
+     "w": "look",
+     "start": 2.3,
+     "end": 2.52,
+     "p": 0.971
+    },
+    {
+     "w": "at",
+     "start": 2.52,
+     "end": 2.66,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 2.66,
+     "end": 2.76,
+     "p": 0.998
+    },
+    {
+     "w": "hair!",
+     "start": 2.76,
+     "end": 3.08,
+     "p": 0.981
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:38 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m07.take1/G4.10.wav"
+  },
+  "a2b387baf8c090924f37e3015d25a4d73399f04cb7caea774cfe7e30be7fb879:small.en": {
+   "text": "It didn't move. It never moves.",
+   "words": [
+    {
+     "w": "It",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.816
+    },
+    {
+     "w": "didn't",
+     "start": 0.18,
+     "end": 0.52,
+     "p": 0.984
+    },
+    {
+     "w": "move.",
+     "start": 0.52,
+     "end": 0.78,
+     "p": 0.997
+    },
+    {
+     "w": "It",
+     "start": 1.42,
+     "end": 1.58,
+     "p": 0.988
+    },
+    {
+     "w": "never",
+     "start": 1.58,
+     "end": 1.8,
+     "p": 0.988
+    },
+    {
+     "w": "moves.",
+     "start": 1.8,
+     "end": 2.22,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:38 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m07.take1/G4.11.wav"
   }
  },
  "rows": {
@@ -95387,6 +95615,112 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:37 PM MT"
+  },
+  "G4.10": {
+   "id": "G4.10",
+   "piece": "rest.G4.m07",
+   "take": "rest.G4.m07.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "The hair! Is it on fire? Somebody look at the hair!",
+   "cut": {
+    "file": "audio/voice/source/rest.G4.m07.take1.wav",
+    "start": 0.02,
+    "end": 3.42
+   },
+   "sha256": "8b76a10670cc0263",
+   "first": {
+    "model": "small.en",
+    "heard": "The hair! Is it on fire? Somebody look at the hair!",
+    "pass": true,
+    "want": [
+     "the",
+     "hair",
+     "is",
+     "it",
+     "on",
+     "fire",
+     "somebody",
+     "look",
+     "at",
+     "the",
+     "hair"
+    ],
+    "got": [
+     "the",
+     "hair",
+     "is",
+     "it",
+     "on",
+     "fire",
+     "somebody",
+     "look",
+     "at",
+     "the",
+     "hair"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:38 PM MT"
+  },
+  "G4.11": {
+   "id": "G4.11",
+   "piece": "rest.G4.m07",
+   "take": "rest.G4.m07.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "It didn't move. It never moves.",
+   "cut": {
+    "file": "audio/voice/source/rest.G4.m07.take1.wav",
+    "start": 3.51,
+    "end": 6.08
+   },
+   "sha256": "a2b387baf8c09092",
+   "first": {
+    "model": "small.en",
+    "heard": "It didn't move. It never moves.",
+    "pass": true,
+    "want": [
+     "it",
+     "didnt",
+     "move",
+     "it",
+     "never",
+     "moves"
+    ],
+    "got": [
+     "it",
+     "didnt",
+     "move",
+     "it",
+     "never",
+     "moves"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:38 PM MT"
   }
  }
 }

@@ -1,0 +1,412 @@
+{
+ "id": "G4.11",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.G4.m07",
+ "take": "rest.G4.m07.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a plain report] It didn't move. It never moves.",
+ "scene": {
+  "file": "audio/voice/source/rest.G4.m07.take1.wav",
+  "start": 3.51,
+  "end": 6.08
+ },
+ "seconds": 2.57,
+ "words": {
+  "start": -0.23,
+  "end": 2.33
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "I",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "c": "t",
+   "start": 0.12,
+   "end": 0.161
+  },
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.221
+  },
+  {
+   "c": "d",
+   "start": 0.221,
+   "end": 0.281
+  },
+  {
+   "c": "i",
+   "start": 0.281,
+   "end": 0.321
+  },
+  {
+   "c": "d",
+   "start": 0.321,
+   "end": 0.381
+  },
+  {
+   "c": "n",
+   "start": 0.381,
+   "end": 0.402
+  },
+  {
+   "c": "'",
+   "start": 0.402,
+   "end": 0.442
+  },
+  {
+   "c": "t",
+   "start": 0.442,
+   "end": 0.462
+  },
+  {
+   "c": " ",
+   "start": 0.462,
+   "end": 0.502
+  },
+  {
+   "c": "m",
+   "start": 0.502,
+   "end": 0.663
+  },
+  {
+   "c": "o",
+   "start": 0.663,
+   "end": 0.743
+  },
+  {
+   "c": "v",
+   "start": 0.743,
+   "end": 0.803
+  },
+  {
+   "c": "e",
+   "start": 0.803,
+   "end": 0.823
+  },
+  {
+   "c": ".",
+   "start": 0.823,
+   "end": 0.823
+  },
+  {
+   "c": " ",
+   "start": 0.823,
+   "end": 1.526
+  },
+  {
+   "c": "I",
+   "start": 1.526,
+   "end": 1.546
+  },
+  {
+   "c": "t",
+   "start": 1.546,
+   "end": 1.566
+  },
+  {
+   "c": " ",
+   "start": 1.566,
+   "end": 1.646
+  },
+  {
+   "c": "n",
+   "start": 1.646,
+   "end": 1.727
+  },
+  {
+   "c": "e",
+   "start": 1.727,
+   "end": 1.787
+  },
+  {
+   "c": "v",
+   "start": 1.787,
+   "end": 1.827
+  },
+  {
+   "c": "e",
+   "start": 1.827,
+   "end": 1.847
+  },
+  {
+   "c": "r",
+   "start": 1.847,
+   "end": 1.887
+  },
+  {
+   "c": " ",
+   "start": 1.887,
+   "end": 1.968
+  },
+  {
+   "c": "m",
+   "start": 1.968,
+   "end": 2.088
+  },
+  {
+   "c": "o",
+   "start": 2.088,
+   "end": 2.168
+  },
+  {
+   "c": "v",
+   "start": 2.168,
+   "end": 2.209
+  },
+  {
+   "c": "e",
+   "start": 2.209,
+   "end": 2.269
+  },
+  {
+   "c": "s",
+   "start": 2.269,
+   "end": 2.289
+  },
+  {
+   "c": ".",
+   "start": 2.289,
+   "end": 2.289
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "It",
+   "start": 0.1,
+   "end": 0.161
+  },
+  {
+   "w": "didn't",
+   "start": 0.221,
+   "end": 0.462
+  },
+  {
+   "w": "move.",
+   "start": 0.502,
+   "end": 0.823
+  },
+  {
+   "w": "It",
+   "start": 1.526,
+   "end": 1.566
+  },
+  {
+   "w": "never",
+   "start": 1.646,
+   "end": 1.887
+  },
+  {
+   "w": "moves.",
+   "start": 1.968,
+   "end": 2.289
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a2b387baf8c09092",
+  "sound": {
+   "from": 0.03,
+   "to": 2.46
+  },
+  "firstWordAfterSound": 0.07,
+  "movedBy": {
+   "start": {
+    "w": "It",
+    "by": 0.396,
+    "timing": 1.13,
+    "tool": 1.526
+   },
+   "end": {
+    "w": "It",
+    "by": 0.311,
+    "timing": -0.15,
+    "tool": 0.161
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "It",
+   "didn't"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.237,
+   "end": -0.23
+  },
+  {
+   "c": "I",
+   "start": -0.23,
+   "end": -0.19
+  },
+  {
+   "c": "t",
+   "start": -0.19,
+   "end": -0.15
+  },
+  {
+   "c": " ",
+   "start": -0.15,
+   "end": -0.07
+  },
+  {
+   "c": "d",
+   "start": -0.07,
+   "end": -0.05
+  },
+  {
+   "c": "i",
+   "start": -0.05,
+   "end": -0.03
+  },
+  {
+   "c": "d",
+   "start": -0.03,
+   "end": -0.01
+  },
+  {
+   "c": "n",
+   "start": -0.01,
+   "end": 0.01
+  },
+  {
+   "c": "'",
+   "start": 0.01,
+   "end": 0.09
+  },
+  {
+   "c": "t",
+   "start": 0.09,
+   "end": 0.17
+  },
+  {
+   "c": " ",
+   "start": 0.17,
+   "end": 0.41
+  },
+  {
+   "c": "m",
+   "start": 0.41,
+   "end": 0.47
+  },
+  {
+   "c": "o",
+   "start": 0.47,
+   "end": 0.53
+  },
+  {
+   "c": "v",
+   "start": 0.53,
+   "end": 0.59
+  },
+  {
+   "c": "e",
+   "start": 0.59,
+   "end": 0.65
+  },
+  {
+   "c": ".",
+   "start": 0.65,
+   "end": 0.89
+  },
+  {
+   "c": " ",
+   "start": 0.89,
+   "end": 1.13
+  },
+  {
+   "c": "I",
+   "start": 1.13,
+   "end": 1.21
+  },
+  {
+   "c": "t",
+   "start": 1.21,
+   "end": 1.29
+  },
+  {
+   "c": " ",
+   "start": 1.29,
+   "end": 1.45
+  },
+  {
+   "c": "n",
+   "start": 1.45,
+   "end": 1.482
+  },
+  {
+   "c": "e",
+   "start": 1.482,
+   "end": 1.514
+  },
+  {
+   "c": "v",
+   "start": 1.514,
+   "end": 1.546
+  },
+  {
+   "c": "e",
+   "start": 1.546,
+   "end": 1.578
+  },
+  {
+   "c": "r",
+   "start": 1.578,
+   "end": 1.61
+  },
+  {
+   "c": " ",
+   "start": 1.61,
+   "end": 1.85
+  },
+  {
+   "c": "m",
+   "start": 1.85,
+   "end": 1.898
+  },
+  {
+   "c": "o",
+   "start": 1.898,
+   "end": 1.946
+  },
+  {
+   "c": "v",
+   "start": 1.946,
+   "end": 1.994
+  },
+  {
+   "c": "e",
+   "start": 1.994,
+   "end": 2.042
+  },
+  {
+   "c": "s",
+   "start": 2.042,
+   "end": 2.09
+  },
+  {
+   "c": ".",
+   "start": 2.09,
+   "end": 2.33
+  }
+ ]
+}
