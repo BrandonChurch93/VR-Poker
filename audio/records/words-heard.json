@@ -41554,6 +41554,130 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:21 AM MT",
    "file": "out/work/sound/rest-cuts/A12.02.take1/A12.02.wav"
+  },
+  "341f0e35ff2e9640231da625b0a1404448fc788a087d61388e69f80cbd14d86a:small.en": {
+   "text": "Full House! This is why I own the building!",
+   "words": [
+    {
+     "w": "Full",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.787
+    },
+    {
+     "w": "House!",
+     "start": 0.42,
+     "end": 0.8,
+     "p": 0.825
+    },
+    {
+     "w": "This",
+     "start": 1.38,
+     "end": 1.68,
+     "p": 0.886
+    },
+    {
+     "w": "is",
+     "start": 1.68,
+     "end": 2,
+     "p": 0.967
+    },
+    {
+     "w": "why",
+     "start": 2,
+     "end": 2.3,
+     "p": 0.99
+    },
+    {
+     "w": "I",
+     "start": 2.3,
+     "end": 2.48,
+     "p": 0.987
+    },
+    {
+     "w": "own",
+     "start": 2.48,
+     "end": 2.7,
+     "p": 0.95
+    },
+    {
+     "w": "the",
+     "start": 2.7,
+     "end": 2.9,
+     "p": 0.99
+    },
+    {
+     "w": "building!",
+     "start": 2.9,
+     "end": 3.28,
+     "p": 0.968
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:22 AM MT",
+   "file": "audio/voice/source/A9.31.take1.wav"
+  },
+  "a6e2a4ba0e23a45a1935f967fc5aec3d34ad74afa7b7fefbf589108143d4a1a0:small.en": {
+   "text": "Full House! This is why I own the building!",
+   "words": [
+    {
+     "w": "Full",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.813
+    },
+    {
+     "w": "House!",
+     "start": 0.4,
+     "end": 0.76,
+     "p": 0.814
+    },
+    {
+     "w": "This",
+     "start": 1.38,
+     "end": 1.66,
+     "p": 0.871
+    },
+    {
+     "w": "is",
+     "start": 1.66,
+     "end": 2,
+     "p": 0.974
+    },
+    {
+     "w": "why",
+     "start": 2,
+     "end": 2.3,
+     "p": 0.991
+    },
+    {
+     "w": "I",
+     "start": 2.3,
+     "end": 2.48,
+     "p": 0.984
+    },
+    {
+     "w": "own",
+     "start": 2.48,
+     "end": 2.7,
+     "p": 0.935
+    },
+    {
+     "w": "the",
+     "start": 2.7,
+     "end": 2.92,
+     "p": 0.99
+    },
+    {
+     "w": "building!",
+     "start": 2.92,
+     "end": 3.26,
+     "p": 0.969
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:22 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.31.take1/A9.31.wav"
   }
  },
  "rows": {
@@ -57121,6 +57245,60 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:21 AM MT"
+  },
+  "A9.31": {
+   "id": "A9.31",
+   "piece": "rest9",
+   "take": "A9.31.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Full house, this is why I own the building.",
+   "cut": {
+    "file": "audio/voice/source/A9.31.take1.wav",
+    "start": 0.01,
+    "end": 3.68
+   },
+   "sha256": "a6e2a4ba0e23a45a",
+   "first": {
+    "model": "small.en",
+    "heard": "Full House! This is why I own the building!",
+    "pass": true,
+    "want": [
+     "full",
+     "house",
+     "this",
+     "is",
+     "why",
+     "i",
+     "own",
+     "the",
+     "building"
+    ],
+    "got": [
+     "full",
+     "house",
+     "this",
+     "is",
+     "why",
+     "i",
+     "own",
+     "the",
+     "building"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:22 AM MT"
   }
  }
 }

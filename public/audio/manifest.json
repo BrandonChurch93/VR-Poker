@@ -8192,6 +8192,79 @@
     ]
    }
   },
+  "A9.31": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A9.31",
+     "seconds": 3.67,
+     "loop": null,
+     "lufs": -17.9,
+     "peakDb": -2.2,
+     "index": 0,
+     "id": "A9.31",
+     "take": 1,
+     "source": "audio/voice/cuts/A9.31.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.55
+    },
+    "firstWordAfterSound": 0.13,
+    "words": [
+     {
+      "w": "Full",
+      "start": 0.16,
+      "end": 0.421
+     },
+     {
+      "w": "house,",
+      "start": 0.501,
+      "end": 0.822
+     },
+     {
+      "w": "this",
+      "start": 1.424,
+      "end": 1.685
+     },
+     {
+      "w": "is",
+      "start": 1.945,
+      "end": 2.005
+     },
+     {
+      "w": "why",
+      "start": 2.106,
+      "end": 2.286
+     },
+     {
+      "w": "I",
+      "start": 2.447,
+      "end": 2.467
+     },
+     {
+      "w": "own",
+      "start": 2.607,
+      "end": 2.707
+     },
+     {
+      "w": "the",
+      "start": 2.808,
+      "end": 2.888
+     },
+     {
+      "w": "building.",
+      "start": 2.968,
+      "end": 3.49
+     }
+    ]
+   }
+  },
   "A9.32": {
    "kind": "line",
    "pieces": [
@@ -21841,6 +21914,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Flush!\" starts at 0.202 s, the file sounds from 0.03 s, 0.172 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A9.31",
+   "id": "A9.31",
+   "piece": "A9.31",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Full\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -51711,6 +51793,131 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Flush!\" starts at 0.202 s, the file sounds from 0.03 s, 0.172 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A9.31",
+    "piece": "A9.31",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A9.31.wav",
+    "gainDb": 0,
+    "seconds": 3.67,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.55
+     },
+     "firstWordAfterSound": 0.13,
+     "movedBy": {
+      "start": {
+       "w": "building.",
+       "by": 0.222,
+       "timing": 3.19,
+       "tool": 2.968
+      },
+      "end": {
+       "w": "this",
+       "by": 0.145,
+       "timing": 1.83,
+       "tool": 1.685
+      }
+     },
+     "words": [
+      {
+       "w": "Full",
+       "start": 0.16,
+       "end": 0.421
+      },
+      {
+       "w": "house,",
+       "start": 0.501,
+       "end": 0.822
+      },
+      {
+       "w": "this",
+       "start": 1.424,
+       "end": 1.685
+      },
+      {
+       "w": "is",
+       "start": 1.945,
+       "end": 2.005
+      },
+      {
+       "w": "why",
+       "start": 2.106,
+       "end": 2.286
+      },
+      {
+       "w": "I",
+       "start": 2.447,
+       "end": 2.467
+      },
+      {
+       "w": "own",
+       "start": 2.607,
+       "end": 2.707
+      },
+      {
+       "w": "the",
+       "start": 2.808,
+       "end": 2.888
+      },
+      {
+       "w": "building.",
+       "start": 2.968,
+       "end": 3.49
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A9.31.ogg",
+      "bytes": 33527,
+      "sha256": "14777e568ba541a5",
+      "seconds": 3.67,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 176160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.670 s on disk against 3.670 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -17.9,
+      "timing": "public/audio/opus/voice/A9.31.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A9.31.mp3",
+      "bytes": 29780,
+      "sha256": "13422e965b3790c7",
+      "seconds": 3.67,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 176160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.670 s on disk against 3.670 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.2,
+      "timing": "public/audio/mp3/voice/A9.31.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Full\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

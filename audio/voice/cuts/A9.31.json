@@ -1,0 +1,545 @@
+{
+ "id": "A9.31",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A9.31",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.31.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[grand, gloating] Full house, this is why I own the building.",
+ "scene": {
+  "file": "audio/voice/source/A9.31.take1.wav",
+  "start": 0.01,
+  "end": 3.68
+ },
+ "seconds": 3.67,
+ "words": {
+  "start": 0.15,
+  "end": 3.75
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.16,
+   "end": 0.16
+  },
+  {
+   "c": "F",
+   "start": 0.16,
+   "end": 0.301
+  },
+  {
+   "c": "u",
+   "start": 0.301,
+   "end": 0.321
+  },
+  {
+   "c": "l",
+   "start": 0.321,
+   "end": 0.401
+  },
+  {
+   "c": "l",
+   "start": 0.401,
+   "end": 0.421
+  },
+  {
+   "c": " ",
+   "start": 0.421,
+   "end": 0.501
+  },
+  {
+   "c": "h",
+   "start": 0.501,
+   "end": 0.662
+  },
+  {
+   "c": "o",
+   "start": 0.662,
+   "end": 0.682
+  },
+  {
+   "c": "u",
+   "start": 0.682,
+   "end": 0.762
+  },
+  {
+   "c": "s",
+   "start": 0.762,
+   "end": 0.802
+  },
+  {
+   "c": "e",
+   "start": 0.802,
+   "end": 0.822
+  },
+  {
+   "c": ",",
+   "start": 0.822,
+   "end": 0.822
+  },
+  {
+   "c": " ",
+   "start": 0.822,
+   "end": 1.424
+  },
+  {
+   "c": "t",
+   "start": 1.424,
+   "end": 1.444
+  },
+  {
+   "c": "h",
+   "start": 1.444,
+   "end": 1.604
+  },
+  {
+   "c": "i",
+   "start": 1.604,
+   "end": 1.644
+  },
+  {
+   "c": "s",
+   "start": 1.644,
+   "end": 1.685
+  },
+  {
+   "c": " ",
+   "start": 1.685,
+   "end": 1.945
+  },
+  {
+   "c": "i",
+   "start": 1.945,
+   "end": 1.965
+  },
+  {
+   "c": "s",
+   "start": 1.965,
+   "end": 2.005
+  },
+  {
+   "c": " ",
+   "start": 2.005,
+   "end": 2.106
+  },
+  {
+   "c": "w",
+   "start": 2.106,
+   "end": 2.126
+  },
+  {
+   "c": "h",
+   "start": 2.126,
+   "end": 2.266
+  },
+  {
+   "c": "y",
+   "start": 2.266,
+   "end": 2.286
+  },
+  {
+   "c": " ",
+   "start": 2.286,
+   "end": 2.447
+  },
+  {
+   "c": "I",
+   "start": 2.447,
+   "end": 2.467
+  },
+  {
+   "c": " ",
+   "start": 2.467,
+   "end": 2.607
+  },
+  {
+   "c": "o",
+   "start": 2.607,
+   "end": 2.627
+  },
+  {
+   "c": "w",
+   "start": 2.627,
+   "end": 2.687
+  },
+  {
+   "c": "n",
+   "start": 2.687,
+   "end": 2.707
+  },
+  {
+   "c": " ",
+   "start": 2.707,
+   "end": 2.808
+  },
+  {
+   "c": "t",
+   "start": 2.808,
+   "end": 2.828
+  },
+  {
+   "c": "h",
+   "start": 2.828,
+   "end": 2.848
+  },
+  {
+   "c": "e",
+   "start": 2.848,
+   "end": 2.888
+  },
+  {
+   "c": " ",
+   "start": 2.888,
+   "end": 2.968
+  },
+  {
+   "c": "b",
+   "start": 2.968,
+   "end": 3.028
+  },
+  {
+   "c": "u",
+   "start": 3.028,
+   "end": 3.068
+  },
+  {
+   "c": "i",
+   "start": 3.068,
+   "end": 3.129
+  },
+  {
+   "c": "l",
+   "start": 3.129,
+   "end": 3.209
+  },
+  {
+   "c": "d",
+   "start": 3.209,
+   "end": 3.309
+  },
+  {
+   "c": "i",
+   "start": 3.309,
+   "end": 3.329
+  },
+  {
+   "c": "n",
+   "start": 3.329,
+   "end": 3.369
+  },
+  {
+   "c": "g",
+   "start": 3.369,
+   "end": 3.49
+  },
+  {
+   "c": ".",
+   "start": 3.49,
+   "end": 3.49
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Full",
+   "start": 0.16,
+   "end": 0.421
+  },
+  {
+   "w": "house,",
+   "start": 0.501,
+   "end": 0.822
+  },
+  {
+   "w": "this",
+   "start": 1.424,
+   "end": 1.685
+  },
+  {
+   "w": "is",
+   "start": 1.945,
+   "end": 2.005
+  },
+  {
+   "w": "why",
+   "start": 2.106,
+   "end": 2.286
+  },
+  {
+   "w": "I",
+   "start": 2.447,
+   "end": 2.467
+  },
+  {
+   "w": "own",
+   "start": 2.607,
+   "end": 2.707
+  },
+  {
+   "w": "the",
+   "start": 2.808,
+   "end": 2.888
+  },
+  {
+   "w": "building.",
+   "start": 2.968,
+   "end": 3.49
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a6e2a4ba0e23a45a",
+  "sound": {
+   "from": 0.03,
+   "to": 3.55
+  },
+  "firstWordAfterSound": 0.13,
+  "movedBy": {
+   "start": {
+    "w": "building.",
+    "by": 0.222,
+    "timing": 3.19,
+    "tool": 2.968
+   },
+   "end": {
+    "w": "this",
+    "by": 0.145,
+    "timing": 1.83,
+    "tool": 1.685
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.139,
+   "end": 0.15
+  },
+  {
+   "c": "F",
+   "start": 0.15,
+   "end": 0.21
+  },
+  {
+   "c": "u",
+   "start": 0.21,
+   "end": 0.27
+  },
+  {
+   "c": "l",
+   "start": 0.27,
+   "end": 0.33
+  },
+  {
+   "c": "l",
+   "start": 0.33,
+   "end": 0.39
+  },
+  {
+   "c": " ",
+   "start": 0.39,
+   "end": 0.47
+  },
+  {
+   "c": "h",
+   "start": 0.47,
+   "end": 0.566
+  },
+  {
+   "c": "o",
+   "start": 0.566,
+   "end": 0.662
+  },
+  {
+   "c": "u",
+   "start": 0.662,
+   "end": 0.758
+  },
+  {
+   "c": "s",
+   "start": 0.758,
+   "end": 0.854
+  },
+  {
+   "c": "e",
+   "start": 0.854,
+   "end": 0.95
+  },
+  {
+   "c": ",",
+   "start": 0.95,
+   "end": 1.19
+  },
+  {
+   "c": " ",
+   "start": 1.19,
+   "end": 1.43
+  },
+  {
+   "c": "t",
+   "start": 1.43,
+   "end": 1.53
+  },
+  {
+   "c": "h",
+   "start": 1.53,
+   "end": 1.63
+  },
+  {
+   "c": "i",
+   "start": 1.63,
+   "end": 1.73
+  },
+  {
+   "c": "s",
+   "start": 1.73,
+   "end": 1.83
+  },
+  {
+   "c": " ",
+   "start": 1.83,
+   "end": 1.91
+  },
+  {
+   "c": "i",
+   "start": 1.91,
+   "end": 1.99
+  },
+  {
+   "c": "s",
+   "start": 1.99,
+   "end": 2.07
+  },
+  {
+   "c": " ",
+   "start": 2.07,
+   "end": 2.19
+  },
+  {
+   "c": "w",
+   "start": 2.19,
+   "end": 2.23
+  },
+  {
+   "c": "h",
+   "start": 2.23,
+   "end": 2.27
+  },
+  {
+   "c": "y",
+   "start": 2.27,
+   "end": 2.31
+  },
+  {
+   "c": " ",
+   "start": 2.31,
+   "end": 2.47
+  },
+  {
+   "c": "I",
+   "start": 2.47,
+   "end": 2.51
+  },
+  {
+   "c": " ",
+   "start": 2.51,
+   "end": 2.55
+  },
+  {
+   "c": "o",
+   "start": 2.55,
+   "end": 2.603
+  },
+  {
+   "c": "w",
+   "start": 2.603,
+   "end": 2.657
+  },
+  {
+   "c": "n",
+   "start": 2.657,
+   "end": 2.71
+  },
+  {
+   "c": " ",
+   "start": 2.71,
+   "end": 2.79
+  },
+  {
+   "c": "t",
+   "start": 2.79,
+   "end": 2.843
+  },
+  {
+   "c": "h",
+   "start": 2.843,
+   "end": 2.897
+  },
+  {
+   "c": "e",
+   "start": 2.897,
+   "end": 2.95
+  },
+  {
+   "c": " ",
+   "start": 2.95,
+   "end": 3.19
+  },
+  {
+   "c": "b",
+   "start": 3.19,
+   "end": 3.22
+  },
+  {
+   "c": "u",
+   "start": 3.22,
+   "end": 3.25
+  },
+  {
+   "c": "i",
+   "start": 3.25,
+   "end": 3.28
+  },
+  {
+   "c": "l",
+   "start": 3.28,
+   "end": 3.31
+  },
+  {
+   "c": "d",
+   "start": 3.31,
+   "end": 3.34
+  },
+  {
+   "c": "i",
+   "start": 3.34,
+   "end": 3.37
+  },
+  {
+   "c": "n",
+   "start": 3.37,
+   "end": 3.4
+  },
+  {
+   "c": "g",
+   "start": 3.4,
+   "end": 3.43
+  },
+  {
+   "c": ".",
+   "start": 3.43,
+   "end": 3.75
+  }
+ ]
+}
