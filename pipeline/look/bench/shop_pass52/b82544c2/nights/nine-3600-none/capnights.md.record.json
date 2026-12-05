@@ -1,0 +1,9 @@
+{
+ "agent": "shop_builder_thirtyone",
+ "commit": "b82544c259c9b21df507b2293f7705302c7e1738+1 changes",
+ "what": "the cap, the guard, the take-off and what a line costs the player (B1029, 2), counted over the ten played nights; nothing drawn, no browser; the engine as built, with no mayTakeOff: nothing can be named",
+ "command": "npx tsx pipeline/look/bench/shop_tools/capnights.ts --out <folder outside the repo>/nine-3600-none --menu nine --to 3600 --takeoff none --allow-changes",
+ "tree": "the commit named, with ONE file changed: pipeline/look/bench/shop_tools/capnights.ts of db4a4681a9831454ee280cc2204bd468f1792c53 copied over it in a scratch tree, so the same tool counts the earlier code (the \"before\" half, the lead's B1007, 2). No file of the game changed.",
+ "linesTimed": "THE LIST READ (411 items, from public/audio/manifest.json on disk): 276 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 276 lines handed to the captions, 256 kept.",
+ "note": "this record was written after the run from the commit the tool wrote into capnights.json"
+}
