@@ -158,3 +158,19 @@ The one thing taken off for an order that was then not served (`db4a4681`, the h
 
 Things that left with no hand on them within 61 or 70 degrees on the naming's tick, and things that came with no serve, in the twelve runs of the table above: 0, 0, 0.
 
+
+## One film take alone (the lead's B1029, 4)
+
+MEASURED on this machine (4 cores, software drawing), Dec 5, 2:22 PM MT, from `9b6be548`, nothing changed, no other render and no test beside it:
+`capstrip.mjs --tier film --plates 418,1830 --times 3 --ground`, lamp on, 2720 by 1530. The tool's own stage times, in seconds from its start:
+
+| stage | at |
+|---|---|
+| the page is open | 12.6 |
+| the take is made and loaded (4,452 ticks; the world stepped, nothing asked to be drawn by the tool) | 16.5 |
+| the first still is drawn (the one asked for to find the card) | 226.1 |
+| the still at 418 ticks after the ninth's press is drawn and read | 401.7 |
+| the still at 1,830 ticks is drawn and read | 578.1 |
+
+The whole take: 580 s, exit 0. The take itself costs 4 s; each still drawn at this tier costs 176 to 210 s. Three stills are drawn, two are kept.
+The two takes side by side that had not ended after 21 min 4 s drew nine stills each (lamp on and off, 1x and 3x).
