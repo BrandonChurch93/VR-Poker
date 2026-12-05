@@ -15888,6 +15888,110 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:25 AM MT",
    "file": "out/work/sound/rest-cuts/A6.70.take1/A6.70.wav"
+  },
+  "85562cf9cf63a96ec2dec59f77bf3a1dc5f9d178703d942e6b0bf6a5799c1273:small.en": {
+   "text": "New Guide Bets!",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.724
+    },
+    {
+     "w": "Guide",
+     "start": 0.34,
+     "end": 0.6,
+     "p": 0.412
+    },
+    {
+     "w": "Bets!",
+     "start": 0.6,
+     "end": 1,
+     "p": 0.885
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:25 AM MT",
+   "file": "audio/voice/source/B1.04.take1.wav"
+  },
+  "85562cf9cf63a96ec2dec59f77bf3a1dc5f9d178703d942e6b0bf6a5799c1273:medium.en": {
+   "text": "New Guide Bets!",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.67
+    },
+    {
+     "w": "Guide",
+     "start": 0.36,
+     "end": 0.6,
+     "p": 0.435
+    },
+    {
+     "w": "Bets!",
+     "start": 0.6,
+     "end": 1.02,
+     "p": 0.948
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:25 AM MT",
+   "file": "audio/voice/source/B1.04.take1.wav"
+  },
+  "af690211dc1c846580228625d40fb3f0f06a021237c6c1bf5372f2b1a9d74bb5:small.en": {
+   "text": "New Guide Bets!",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.659
+    },
+    {
+     "w": "Guide",
+     "start": 0.24,
+     "end": 0.5,
+     "p": 0.403
+    },
+    {
+     "w": "Bets!",
+     "start": 0.5,
+     "end": 0.88,
+     "p": 0.866
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:25 AM MT",
+   "file": "out/work/sound/rest-cuts/B1.04.take1/B1.04.wav"
+  },
+  "af690211dc1c846580228625d40fb3f0f06a021237c6c1bf5372f2b1a9d74bb5:medium.en": {
+   "text": "New Guide Bets!",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.738
+    },
+    {
+     "w": "Guide",
+     "start": 0.26,
+     "end": 0.52,
+     "p": 0.534
+    },
+    {
+     "w": "Bets!",
+     "start": 0.52,
+     "end": 0.92,
+     "p": 0.949
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:25 AM MT",
+   "file": "out/work/sound/rest-cuts/B1.04.take1/B1.04.wav"
   }
  },
  "rows": {
