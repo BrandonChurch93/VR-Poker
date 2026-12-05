@@ -19778,6 +19778,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:04 AM MT",
    "file": "out/work/sound/rest-cuts/D3.01.take1/D3.01.wav"
+  },
+  "3484dd406fd0d5d08421dcced2e533673e5944d670cf3a2fb75a4078eee15085:small.en": {
+   "text": "Where was I?",
+   "words": [
+    {
+     "w": "Where",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.882
+    },
+    {
+     "w": "was",
+     "start": 0.3,
+     "end": 0.54,
+     "p": 0.99
+    },
+    {
+     "w": "I?",
+     "start": 0.54,
+     "end": 0.82,
+     "p": 0.976
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:04 AM MT",
+   "file": "audio/voice/source/D3.04.take1.wav"
+  },
+  "8209a052bdd61d1d6ff7971348c15ba953bbd4e5e33e87943258aa07a7011896:small.en": {
+   "text": "Where was I?",
+   "words": [
+    {
+     "w": "Where",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.885
+    },
+    {
+     "w": "was",
+     "start": 0.2,
+     "end": 0.42,
+     "p": 0.989
+    },
+    {
+     "w": "I?",
+     "start": 0.42,
+     "end": 0.72,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:04 AM MT",
+   "file": "out/work/sound/rest-cuts/D3.04.take1/D3.04.wav"
   }
  },
  "rows": {
@@ -26686,6 +26738,48 @@
     ],
     "got": [
      "anyway"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:04 AM MT"
+  },
+  "D3.04": {
+   "id": "D3.04",
+   "piece": "rest9",
+   "take": "D3.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Where was I?",
+   "cut": {
+    "file": "audio/voice/source/D3.04.take1.wav",
+    "start": 0.1,
+    "end": 1.11
+   },
+   "sha256": "8209a052bdd61d1d",
+   "first": {
+    "model": "small.en",
+    "heard": "Where was I?",
+    "pass": true,
+    "want": [
+     "where",
+     "was",
+     "i"
+    ],
+    "got": [
+     "where",
+     "was",
+     "i"
     ],
     "missing": [],
     "twice": [],

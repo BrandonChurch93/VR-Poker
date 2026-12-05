@@ -10901,6 +10901,49 @@
     ]
    }
   },
+  "D3.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D3.04",
+     "seconds": 1.01,
+     "loop": null,
+     "lufs": -18.1,
+     "peakDb": -1.5,
+     "index": 0,
+     "id": "D3.04",
+     "take": 1,
+     "source": "audio/voice/cuts/D3.04.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.89
+    },
+    "firstWordAfterSound": 0.031,
+    "words": [
+     {
+      "w": "Where",
+      "start": 0.061,
+      "end": 0.222
+     },
+     {
+      "w": "was",
+      "start": 0.283,
+      "end": 0.444
+     },
+     {
+      "w": "I?",
+      "start": 0.667,
+      "end": 0.687
+     }
+    ]
+   }
+  },
   "radio.last_kiss_goodnight": {
    "kind": "music",
    "pieces": [
@@ -47023,6 +47066,98 @@
       },
       "lufs": -19.2,
       "timing": "public/audio/mp3/voice/D3.01.json"
+     }
+    }
+   },
+   {
+    "id": "D3.04",
+    "piece": "D3.04",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D3.04.wav",
+    "gainDb": 0,
+    "seconds": 1.01,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.89
+     },
+     "firstWordAfterSound": 0.031,
+     "movedBy": {
+      "start": {
+       "w": "I?",
+       "by": 0.125,
+       "timing": 0.542,
+       "tool": 0.667
+      },
+      "end": {
+       "w": "I?",
+       "by": 0.095,
+       "timing": 0.782,
+       "tool": 0.687
+      }
+     },
+     "words": [
+      {
+       "w": "Where",
+       "start": 0.061,
+       "end": 0.222
+      },
+      {
+       "w": "was",
+       "start": 0.283,
+       "end": 0.444
+      },
+      {
+       "w": "I?",
+       "start": 0.667,
+       "end": 0.687
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D3.04.ogg",
+      "bytes": 8367,
+      "sha256": "fa2b7248f20d35d2",
+      "seconds": 1.01,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 48480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.010 s on disk against 1.010 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/opus/voice/D3.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D3.04.mp3",
+      "bytes": 8660,
+      "sha256": "174d95258e41004e",
+      "seconds": 1.01,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 48480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.010 s on disk against 1.010 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/mp3/voice/D3.04.json"
      }
     }
    }
