@@ -25,7 +25,7 @@
   "plain": 0.718,
   "mirrored": 2.481
  },
- "scale": 0.13698630136068993,
+ "scale": 0.13698630135745693,
  "turn": [
   [
    0.993079,
@@ -66,8 +66,15 @@
   "nearestMm95": 0.0,
   "nearestMmMax": 0.0,
   "pointsWithNoSameFacingNeighbour": 0,
-  "pointsAtAJumpOfTheBuiltWeights": 333,
+  "pointsAtAJumpOfTheBuiltWeights": 5,
   "apart": 0.3
+ },
+ "web": {
+  "jumpEdges": 0,
+  "bandMm": 12.0,
+  "jump": 0.5,
+  "bandPoints": 0,
+  "movedOver0_05": 0
  },
  "backToBind": {
   "roundTripMmMax": 0.0
@@ -149,13 +156,13 @@
     "clayTriangles": 7218,
     "builtClayTriangles": 7218,
     "triangles": 10020,
-    "points": 7220
+    "points": 7216
    },
    "right_hand_shadow_mesh": {
     "clayTriangles": 3006,
     "builtClayTriangles": 3006,
     "triangles": 4656,
-    "points": 3260
+    "points": 3263
    },
    "sheet": {
     "colour": {
@@ -193,10 +200,10 @@
      ]
     ]
    },
-   "bytes": 2048624,
+   "bytes": 2048568,
    "meshes": 2,
    "file": "out_rightin/right-hand.rough.glb",
-   "builtBytes": 1904452,
+   "builtBytes": 1904444,
    "cost": {
     "MB": 2.049,
     "draws": 2,
@@ -216,59 +223,41 @@
     "clayTriangles": 7212,
     "builtClayTriangles": 7212,
     "triangles": 10498,
-    "points": 7505
+    "points": 7513
    },
    "left_hand_shadow_mesh": {
     "clayTriangles": 3004,
     "builtClayTriangles": 3004,
     "triangles": 4654,
-    "points": 3264
+    "points": 3246
    },
    "sheet": {
-    "colour": {
-     "bytes": 362486,
-     "fromThePicture": true,
-     "meanRgb": [
-      198.9,
-      152.0,
-      135.3
-     ],
-     "boxPx": [
-      16,
-      64,
-      667,
-      752
-     ]
-    },
-    "normal": {
-     "bytes": 929115,
-     "fromThePicture": true
-    },
-    "roughness": {
-     "bytes": 75610,
-     "fromThePicture": true,
-     "meanRoughness": 0.943
-    },
+    "sharedWith": "right",
+    "pictures": [
+     "rough_sheet_colour",
+     "rough_sheet_normal",
+     "rough_sheet_orm"
+    ],
     "clayPlaceUv": [
      [
-      0.015,
-      0.0875
+      0.0152,
+      0.1003
      ],
      [
-      0.5184,
-      0.975
+      0.5473,
+      0.9747
      ]
     ]
    },
-   "bytes": 2099592,
+   "bytes": 2095380,
    "meshes": 3,
    "file": "out_rightin/left-hand.rough.glb",
-   "builtBytes": 1949932,
+   "builtBytes": 1949920,
    "cost": {
-    "MB": 2.1,
+    "MB": 2.095,
     "draws": 3,
     "triangles": 15170,
-    "picturesInTheFileMB": 1.393
+    "picturesInTheFileMB": 1.39
    },
    "builtCost": {
     "MB": 1.95,
@@ -276,6 +265,24 @@
     "triangles": 15170,
     "picturesInTheFileMB": 1.327
    }
+  }
+ },
+ "oneSetOfSheets": {
+  "picturesOfTheOtherSide": 6,
+  "theSameBytesAsTheFirstSide": [
+   "rough_sheet_colour",
+   "rough_sheet_normal",
+   "rough_sheet_orm",
+   "rough_sheet_shine",
+   "rough_sheet_shine_colour"
+  ],
+  "sha256": {
+   "rough_sheet_colour": "c830cf57c5180d8f",
+   "rough_sheet_normal": "400003a9e4f9557b",
+   "rough_sheet_orm": "1c0d5052c9fceaad",
+   "rough_sheet_shine": "2e44e5d7001d2990",
+   "rough_sheet_shine_colour": "e531eef4c5cf17d1",
+   "watch_dial": "8a34f423fb9d4b16"
   }
  },
  "bars": [
@@ -347,6 +354,11 @@
    "bar": "the left rough hand's clay no more triangles than the built one's (7212)",
    "pass": true,
    "value": 7212
+  },
+  {
+   "bar": "one set of sheets: each of the left rough file's 6 pictures is the right's bytes",
+   "pass": false,
+   "value": 5
   }
  ],
  "notMeasuredHere": "the three grips' gaps within 2 mm of today's: prove.mts, by the page's own poser"

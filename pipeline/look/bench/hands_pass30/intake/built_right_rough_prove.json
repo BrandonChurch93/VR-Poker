@@ -45,23 +45,26 @@
    "edgesStretched": {
     "was": {
      "edges": 204357,
-     "longerByOver2Mm": 428,
-     "mostMm": 10.588
+     "longerByOver2Mm": 183,
+     "mostMm": 4.438
     },
     "now": {
      "edges": 16535,
-     "longerByOver2Mm": 729,
+     "longerByOver2Mm": 649,
      "mostMm": 19.687
     }
    },
    "newToNearestOld": {
-    "meanMm": 0.3143,
-    "p95Mm": 0.5195,
-    "mostMm": 1.3238
+    "meanMm": 0.3341,
+    "p95Mm": 0.5754,
+    "mostMm": 1.9319
    },
    "over1p5Mm": {
-    "points": 0,
-    "byGroup": {}
+    "points": 11,
+    "byGroup": {
+     "palm": 3,
+     "thumb root": 8
+    }
    },
    "over2Mm": 0,
    "gapsMm": {
@@ -71,9 +74,9 @@
      "moved": 0.047
     },
     "thumb root": {
-     "was": -1.755,
-     "now": -1.761,
-     "moved": -0.006
+     "was": -0.056,
+     "now": -0.131,
+     "moved": -0.075
     },
     "index": {
      "was": -1.997,
@@ -96,9 +99,9 @@
      "moved": 0.291
     },
     "palm": {
-     "was": -1.992,
+     "was": -1.995,
      "now": -1.998,
-     "moved": -0.006
+     "moved": -0.003
     }
    }
   },
@@ -116,25 +119,28 @@
    "edgesStretched": {
     "was": {
      "edges": 204357,
-     "longerByOver2Mm": 379,
-     "mostMm": 52.109
+     "longerByOver2Mm": 191,
+     "mostMm": 8.841
     },
     "now": {
      "edges": 16535,
-     "longerByOver2Mm": 715,
-     "mostMm": 52.152
+     "longerByOver2Mm": 1057,
+     "mostMm": 14.522
     }
    },
    "newToNearestOld": {
-    "meanMm": 0.3162,
-    "p95Mm": 0.5205,
-    "mostMm": 0.9494
+    "meanMm": 0.4043,
+    "p95Mm": 0.881,
+    "mostMm": 5.4075
    },
    "over1p5Mm": {
-    "points": 0,
-    "byGroup": {}
+    "points": 159,
+    "byGroup": {
+     "palm": 117,
+     "thumb root": 42
+    }
    },
-   "over2Mm": 0,
+   "over2Mm": 104,
    "gapsMm": {
     "thumb pad": {
      "was": 0.213,
@@ -187,25 +193,28 @@
    "edgesStretched": {
     "was": {
      "edges": 204357,
-     "longerByOver2Mm": 790,
-     "mostMm": 20.147
+     "longerByOver2Mm": 478,
+     "mostMm": 6.222
     },
     "now": {
      "edges": 16535,
-     "longerByOver2Mm": 1129,
+     "longerByOver2Mm": 1019,
      "mostMm": 22.858
     }
    },
    "newToNearestOld": {
-    "meanMm": 0.3147,
-    "p95Mm": 0.5285,
-    "mostMm": 1.4322
+    "meanMm": 0.3583,
+    "p95Mm": 0.6717,
+    "mostMm": 3.128
    },
    "over1p5Mm": {
-    "points": 0,
-    "byGroup": {}
+    "points": 62,
+    "byGroup": {
+     "thumb root": 23,
+     "palm": 39
+    }
    },
-   "over2Mm": 0,
+   "over2Mm": 25,
    "gapsMm": {
     "thumb pad": {
      "was": 2.621,
@@ -247,5 +256,5 @@
  ],
  "mostPointByPointMm": null,
  "mostGapMoveMm": 0.706,
- "pointsOver2MmOverThePoses": 0
+ "pointsOver2MmOverThePoses": 129
 }

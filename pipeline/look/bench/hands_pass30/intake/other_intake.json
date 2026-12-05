@@ -22,66 +22,73 @@
   "taken": 0
  },
  "fitWhole": {
-  "plain": 1.288,
-  "mirrored": 3.044
+  "plain": 1.326,
+  "mirrored": 3.052
  },
- "scale": 0.13524974623669306,
+ "scale": 0.13546651820716607,
  "turn": [
   [
-   0.992895,
-   0.100482,
-   -0.063746
+   0.992893,
+   0.100531,
+   -0.063688
   ],
   [
-   0.067002,
-   -0.029366,
-   0.997321
+   0.066935,
+   -0.029253,
+   0.997328
   ],
   [
-   0.098341,
-   -0.994505,
-   -0.035889
+   0.0984,
+   -0.994504,
+   -0.035774
   ]
  ],
  "placeM": [
-  -0.020192,
-  -0.278169,
-  -0.157312
+  -0.020209,
+  -0.278597,
+  -0.157661
  ],
  "mirrored": false,
  "fingersTowardTheThumbDeg": {
-  "index-finger": 30.25,
-  "middle-finger": 10.24,
+  "index-finger": 30.3,
+  "middle-finger": 10.26,
   "ring-finger": -9.7,
-  "pinky-finger": -29.61
+  "pinky-finger": -29.63
  },
  "fit": {
-  "meanMm": 0.433,
-  "p95Mm": 0.766,
-  "maxMm": 1.188,
+  "meanMm": 0.422,
+  "p95Mm": 0.699,
+  "maxMm": 1.017,
   "note": "every point of the file to the nearest POINT of the built hand in the fitted pose"
  },
  "weights": {
-  "nearestMmMean": 0.433,
-  "nearestMm95": 0.766,
-  "nearestMmMax": 1.188,
+  "nearestMmMean": 0.422,
+  "nearestMm95": 0.699,
+  "nearestMmMax": 1.017,
   "pointsWithNoSameFacingNeighbour": 0,
-  "pointsAtAJumpOfTheBuiltWeights": 164,
+  "pointsAtAJumpOfTheBuiltWeights": 4,
   "apart": 0.3
+ },
+ "web": {
+  "jumpEdges": 0,
+  "bandMm": 12.0,
+  "jump": 0.5,
+  "bandPoints": 0,
+  "movedOver0_05": 0
  },
  "backToBind": {
   "roundTripMmMax": 0.0
  },
  "gapsMm": {
   "asDelivered": [
-   4.926,
-   5.78,
-   6.026
+   4.933,
+   5.789,
+   6.036
   ],
   "atTheBindPose": [
-   2.128,
-   2.438,
-   2.567
+   2.051,
+   2.259,
+   2.53
   ],
   "builtHandAtBind": [
    2.911,
@@ -90,15 +97,15 @@
   ]
  },
  "jointsOffTheMiddleLineMm": {
-  "index-finger-phalanx-intermediate": 0.924,
-  "index-finger-phalanx-distal": 1.505,
-  "middle-finger-phalanx-intermediate": 0.346,
-  "middle-finger-phalanx-distal": 0.479,
-  "ring-finger-phalanx-intermediate": 0.25,
-  "ring-finger-phalanx-distal": 0.559,
-  "pinky-finger-phalanx-intermediate": 1.161,
-  "pinky-finger-phalanx-distal": 1.802,
-  "thumb-phalanx-distal": 3.044
+  "index-finger-phalanx-intermediate": 0.858,
+  "index-finger-phalanx-distal": 1.453,
+  "middle-finger-phalanx-intermediate": 0.35,
+  "middle-finger-phalanx-distal": 0.472,
+  "ring-finger-phalanx-intermediate": 0.171,
+  "ring-finger-phalanx-distal": 0.526,
+  "pinky-finger-phalanx-intermediate": 1.033,
+  "pinky-finger-phalanx-distal": 1.733,
+  "thumb-phalanx-distal": 3.051
  },
  "jointsOffTheMiddleLineBuiltMm": {
   "index-finger-phalanx-intermediate": 0.897,
@@ -113,17 +120,17 @@
  },
  "film": {
   "triangles": 60000,
-  "points": 33244,
+  "points": 33239,
   "budgetTriangles": 133910
  },
  "out": {
   "left": {
    "file": "out_other/left-hand.film.glb",
-   "bytes": 6231712,
+   "bytes": 6231448,
    "meshes": 7,
    "pictures": 10,
    "cost": {
-    "MB": 6.232,
+    "MB": 6.231,
     "draws": 7,
     "triangles": 70830,
     "picturesInTheFileMB": 3.75
@@ -131,7 +138,7 @@
   },
   "right": {
    "file": "out_other/right-hand.film.glb",
-   "bytes": 5826236,
+   "bytes": 5825972,
    "meshes": 4,
    "pictures": 7,
    "cost": {
@@ -149,13 +156,13 @@
     "clayTriangles": 7212,
     "builtClayTriangles": 7212,
     "triangles": 10498,
-    "points": 7360
+    "points": 7364
    },
    "left_hand_shadow_mesh": {
     "clayTriangles": 3004,
     "builtClayTriangles": 3004,
     "triangles": 4654,
-    "points": 3197
+    "points": 3213
    },
    "sheet": {
     "colour": {
@@ -193,12 +200,12 @@
      ]
     ]
    },
-   "bytes": 2087716,
+   "bytes": 2088836,
    "meshes": 3,
    "file": "out_other/left-hand.rough.glb",
-   "builtBytes": 1949932,
+   "builtBytes": 1949920,
    "cost": {
-    "MB": 2.088,
+    "MB": 2.089,
     "draws": 3,
     "triangles": 15170,
     "picturesInTheFileMB": 1.393
@@ -216,7 +223,7 @@
     "clayTriangles": 7218,
     "builtClayTriangles": 7218,
     "triangles": 10020,
-    "points": 7099
+    "points": 7081
    },
    "right_hand_shadow_mesh": {
     "clayTriangles": 3006,
@@ -225,50 +232,32 @@
     "points": 3206
    },
    "sheet": {
-    "colour": {
-     "bytes": 362077,
-     "fromThePicture": true,
-     "meanRgb": [
-      198.9,
-      152.0,
-      135.3
-     ],
-     "boxPx": [
-      16,
-      74,
-      704,
-      752
-     ]
-    },
-    "normal": {
-     "bytes": 926347,
-     "fromThePicture": true
-    },
-    "roughness": {
-     "bytes": 75135,
-     "fromThePicture": true,
-     "meanRoughness": 0.943
-    },
+    "sharedWith": "left",
+    "pictures": [
+     "rough_sheet_colour",
+     "rough_sheet_normal",
+     "rough_sheet_orm"
+    ],
     "clayPlaceUv": [
      [
-      0.0152,
-      0.1003
+      0.015,
+      0.0875
      ],
      [
-      0.5473,
-      0.9747
+      0.5184,
+      0.975
      ]
     ]
    },
-   "bytes": 2038824,
+   "bytes": 2041468,
    "meshes": 2,
    "file": "out_other/right-hand.rough.glb",
-   "builtBytes": 1904452,
+   "builtBytes": 1904444,
    "cost": {
-    "MB": 2.039,
+    "MB": 2.041,
     "draws": 2,
     "triangles": 14676,
-    "picturesInTheFileMB": 1.364
+    "picturesInTheFileMB": 1.368
    },
    "builtCost": {
     "MB": 1.904,
@@ -278,34 +267,51 @@
    }
   }
  },
+ "oneSetOfSheets": {
+  "picturesOfTheOtherSide": 5,
+  "theSameBytesAsTheFirstSide": [
+   "rough_sheet_colour",
+   "rough_sheet_normal",
+   "rough_sheet_orm",
+   "rough_sheet_shine",
+   "rough_sheet_shine_colour"
+  ],
+  "sha256": {
+   "rough_sheet_colour": "7bab0d6fb38bfd65",
+   "rough_sheet_normal": "89900ab8e1ceac31",
+   "rough_sheet_orm": "6d768c8ed614cb35",
+   "rough_sheet_shine": "2e44e5d7001d2990",
+   "rough_sheet_shine_colour": "e531eef4c5cf17d1"
+  }
+ },
  "bars": [
   {
    "bar": "the fit's mean under 1.0 mm",
    "pass": true,
-   "value": 0.433
+   "value": 0.422
   },
   {
    "bar": "the fit's 95th centile under 2.5 mm",
    "pass": true,
-   "value": 0.766
+   "value": 0.699
   },
   {
    "bar": "the four fingers' joints within 3.0 mm of the finger's middle line",
    "pass": true,
-   "value": "1.802 at pinky-finger-phalanx-distal (the built hand today: 1.718)"
+   "value": "1.733 at pinky-finger-phalanx-distal (the built hand today: 1.718)"
   },
   {
    "bar": "the thumb's joints within 3.5 mm of the finger's middle line",
    "pass": true,
-   "value": "3.044 at thumb-phalanx-distal (the built hand today: 3.168)"
+   "value": "3.051 at thumb-phalanx-distal (the built hand today: 3.168)"
   },
   {
    "bar": "the gaps 2 mm or more (at the bind pose, from the web's end)",
    "pass": true,
    "value": [
-    2.128,
-    2.438,
-    2.567
+    2.051,
+    2.259,
+    2.53
    ]
   },
   {
@@ -316,7 +322,7 @@
   {
    "bar": "the left film file 10000000 bytes or under",
    "pass": true,
-   "value": 6231712
+   "value": 6231448
   },
   {
    "bar": "no more draws than today's (right film: 4 meshes)",
@@ -326,7 +332,7 @@
   {
    "bar": "the right film file 10000000 bytes or under",
    "pass": true,
-   "value": 5826236
+   "value": 5825972
   },
   {
    "bar": "no more draws than today's (left rough: 3 meshes)",
@@ -347,6 +353,11 @@
    "bar": "the right rough hand's clay no more triangles than the built one's (7218)",
    "pass": true,
    "value": 7218
+  },
+  {
+   "bar": "one set of sheets: each of the right rough file's 5 pictures is the left's bytes",
+   "pass": true,
+   "value": 5
   }
  ],
  "notMeasuredHere": "the three grips' gaps within 2 mm of today's: prove.mts, by the page's own poser"

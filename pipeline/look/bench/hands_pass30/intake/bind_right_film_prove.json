@@ -47,18 +47,18 @@
    "edgesStretched": {
     "was": {
      "edges": 204357,
-     "longerByOver2Mm": 428,
-     "mostMm": 10.588
+     "longerByOver2Mm": 183,
+     "mostMm": 4.438
     },
     "now": {
      "edges": 204554,
-     "longerByOver2Mm": 388,
-     "mostMm": 10.603
+     "longerByOver2Mm": 162,
+     "mostMm": 4.416
     }
    },
    "newToNearestOld": {
-    "meanMm": 0.082,
-    "p95Mm": 0.2382,
+    "meanMm": 0.0974,
+    "p95Mm": 0.3586,
     "mostMm": 1.5932
    },
    "over1p5Mm": {
@@ -75,9 +75,9 @@
      "moved": -0.06
     },
     "thumb root": {
-     "was": -1.755,
-     "now": -1.749,
-     "moved": 0.006
+     "was": -0.056,
+     "now": -0.774,
+     "moved": -0.718
     },
     "index": {
      "was": -1.997,
@@ -100,9 +100,9 @@
      "moved": -0.034
     },
     "palm": {
-     "was": -1.992,
-     "now": -1.997,
-     "moved": -0.005
+     "was": -1.995,
+     "now": -1.983,
+     "moved": 0.012
     }
    }
   },
@@ -120,27 +120,29 @@
    "edgesStretched": {
     "was": {
      "edges": 204357,
-     "longerByOver2Mm": 379,
-     "mostMm": 52.109
+     "longerByOver2Mm": 191,
+     "mostMm": 8.841
     },
     "now": {
      "edges": 204554,
-     "longerByOver2Mm": 354,
-     "mostMm": 51.858
+     "longerByOver2Mm": 106,
+     "mostMm": 8.568
     }
    },
    "newToNearestOld": {
-    "meanMm": 0.0819,
-    "p95Mm": 0.2368,
-    "mostMm": 1.5932
+    "meanMm": 0.1334,
+    "p95Mm": 0.5642,
+    "mostMm": 3.4439
    },
    "over1p5Mm": {
-    "points": 1,
+    "points": 690,
     "byGroup": {
-     "middle": 1
+     "middle": 1,
+     "palm": 627,
+     "thumb root": 62
     }
    },
-   "over2Mm": 0,
+   "over2Mm": 331,
    "gapsMm": {
     "thumb pad": {
      "was": 0.213,
@@ -193,18 +195,18 @@
    "edgesStretched": {
     "was": {
      "edges": 204357,
-     "longerByOver2Mm": 790,
-     "mostMm": 20.147
+     "longerByOver2Mm": 478,
+     "mostMm": 6.222
     },
     "now": {
      "edges": 204554,
-     "longerByOver2Mm": 713,
-     "mostMm": 20.156
+     "longerByOver2Mm": 429,
+     "mostMm": 8.064
     }
    },
    "newToNearestOld": {
-    "meanMm": 0.0827,
-    "p95Mm": 0.2414,
+    "meanMm": 0.1088,
+    "p95Mm": 0.4468,
     "mostMm": 1.598
    },
    "over1p5Mm": {
@@ -254,6 +256,6 @@
   }
  ],
  "mostPointByPointMm": null,
- "mostGapMoveMm": 0.103,
- "pointsOver2MmOverThePoses": 0
+ "mostGapMoveMm": 0.718,
+ "pointsOver2MmOverThePoses": 331
 }
