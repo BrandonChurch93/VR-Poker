@@ -35,12 +35,17 @@ def fit(im):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--renders", required=True); ap.add_argument("--sheets", default="/tmp/ref"); ap.add_argument("--out", required=True)
+    ap.add_argument("--only", default="")         # some of the pictures only, e.g. rest_front,rest_side for a before-and-after pair
+    ap.add_argument("--tag", default="")          # added to each file name (and to KEY's), e.g. __before_<commit>
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     shots = json.load(open(os.path.join(HERE, "shots.json")))
     key = dict(layout="left half: the sheet's tile (Target). right half: the render. Each half %d x %d pixels, %d grey pixels between." % (HALF + (GAP,)), pictures=[])
     for name, view, pn in PAIRS:
+        if a.only and name not in a.only.split(","):
+            continue
         v = shots["views"][view]
+        name = name + a.tag
         rec = json.load(open(os.path.join(a.renders, view + ".json")))
         right = fit(Image.open(os.path.join(a.renders, view + ".png")).convert("RGB"))
         if pn is None:
@@ -81,7 +86,7 @@ def main():
         print(name, pn, "inside", inside, "diff", diff, "nearest other tile", others)
         assert key["pictures"][-1]["targetHalfIsTheTileItClaims"]["same"], name
     assert len({p["commit"] for p in key["pictures"]}) == 1, "renders from different commits"
-    json.dump(key, open(os.path.join(a.out, "KEY.json"), "w"), indent=1)
+    json.dump(key, open(os.path.join(a.out, "KEY%s.json" % a.tag), "w"), indent=1)
 
 
 if __name__ == "__main__":
