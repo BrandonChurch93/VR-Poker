@@ -19830,6 +19830,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:04 AM MT",
    "file": "out/work/sound/rest-cuts/D3.04.take1/D3.04.wav"
+  },
+  "d61ffffb7558d8ffbc3eccdb094a624fda522b4beebf16c46c42626931a19cce:small.en": {
+   "text": "I'll check, for now.",
+   "words": [
+    {
+     "w": "I'll",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.971
+    },
+    {
+     "w": "check,",
+     "start": 0.5,
+     "end": 0.86,
+     "p": 0.988
+    },
+    {
+     "w": "for",
+     "start": 1.64,
+     "end": 1.76,
+     "p": 0.995
+    },
+    {
+     "w": "now.",
+     "start": 1.76,
+     "end": 2.14,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:05 AM MT",
+   "file": "audio/voice/source/A6.04.take1.wav"
+  },
+  "2f353aed1eeb40195ab113590369d64977fe412dc3b6885e1f861ad6e195bfbb:small.en": {
+   "text": "I'll check, for now.",
+   "words": [
+    {
+     "w": "I'll",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.976
+    },
+    {
+     "w": "check,",
+     "start": 0.34,
+     "end": 0.68,
+     "p": 0.987
+    },
+    {
+     "w": "for",
+     "start": 1.42,
+     "end": 1.6,
+     "p": 0.995
+    },
+    {
+     "w": "now.",
+     "start": 1.6,
+     "end": 1.98,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:05 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.04.take1/A6.04.wav"
   }
  },
  "rows": {
@@ -26795,6 +26859,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:04 AM MT"
+  },
+  "A6.04": {
+   "id": "A6.04",
+   "piece": "rest9",
+   "take": "A6.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I'll check — for now.",
+   "cut": {
+    "file": "audio/voice/source/A6.04.take1.wav",
+    "start": 0.16,
+    "end": 2.56
+   },
+   "sha256": "2f353aed1eeb4019",
+   "first": {
+    "model": "small.en",
+    "heard": "I'll check, for now.",
+    "pass": true,
+    "want": [
+     "ill",
+     "check",
+     "for",
+     "now"
+    ],
+    "got": [
+     "ill",
+     "check",
+     "for",
+     "now"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:05 AM MT"
   }
  }
 }
