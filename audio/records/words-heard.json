@@ -33654,6 +33654,142 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:38 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D1.m08.take1/D1.60.wav"
+  },
+  "ec39a70101c7e8992809c018cb0d7a83da8dcb415e1b354f05808dca5fe84f48:small.en": {
+   "text": "New guy, same time next week. That wasn't a question.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.83
+    },
+    {
+     "w": "guy,",
+     "start": 0.28,
+     "end": 0.62,
+     "p": 0.905
+    },
+    {
+     "w": "same",
+     "start": 1.24,
+     "end": 1.28,
+     "p": 0.994
+    },
+    {
+     "w": "time",
+     "start": 1.28,
+     "end": 1.6,
+     "p": 0.999
+    },
+    {
+     "w": "next",
+     "start": 1.6,
+     "end": 1.88,
+     "p": 0.995
+    },
+    {
+     "w": "week.",
+     "start": 1.88,
+     "end": 2.26,
+     "p": 0.999
+    },
+    {
+     "w": "That",
+     "start": 2.76,
+     "end": 2.9,
+     "p": 0.991
+    },
+    {
+     "w": "wasn't",
+     "start": 2.9,
+     "end": 3.28,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 3.28,
+     "end": 3.44,
+     "p": 0.998
+    },
+    {
+     "w": "question.",
+     "start": 3.44,
+     "end": 3.7,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:39 AM MT",
+   "file": "audio/voice/source/E4.07.take1.wav"
+  },
+  "e17dac1fdd7d311df11f174ee4c66b77ca443e5eecce77a87a3e7a11cc8c61bf:small.en": {
+   "text": "New guy, same time next week, that wasn't a question.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.832
+    },
+    {
+     "w": "guy,",
+     "start": 0.22,
+     "end": 0.56,
+     "p": 0.907
+    },
+    {
+     "w": "same",
+     "start": 1.06,
+     "end": 1.22,
+     "p": 0.995
+    },
+    {
+     "w": "time",
+     "start": 1.22,
+     "end": 1.56,
+     "p": 0.999
+    },
+    {
+     "w": "next",
+     "start": 1.56,
+     "end": 1.82,
+     "p": 0.993
+    },
+    {
+     "w": "week,",
+     "start": 1.82,
+     "end": 2.22,
+     "p": 0.999
+    },
+    {
+     "w": "that",
+     "start": 2.68,
+     "end": 2.84,
+     "p": 0.974
+    },
+    {
+     "w": "wasn't",
+     "start": 2.84,
+     "end": 3.24,
+     "p": 0.995
+    },
+    {
+     "w": "a",
+     "start": 3.24,
+     "end": 3.4,
+     "p": 0.996
+    },
+    {
+     "w": "question.",
+     "start": 3.4,
+     "end": 3.64,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:39 AM MT",
+   "file": "out/work/sound/rest-cuts/E4.07.take1/E4.07.wav"
   }
  },
  "rows": {
@@ -45469,6 +45605,62 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:38 AM MT"
+  },
+  "E4.07": {
+   "id": "E4.07",
+   "piece": "rest9",
+   "take": "E4.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "New guy, same time next week. That wasn't a question.",
+   "cut": {
+    "file": "audio/voice/source/E4.07.take1.wav",
+    "start": 0.05,
+    "end": 4.15
+   },
+   "sha256": "e17dac1fdd7d311d",
+   "first": {
+    "model": "small.en",
+    "heard": "New guy, same time next week, that wasn't a question.",
+    "pass": true,
+    "want": [
+     "new",
+     "guy",
+     "same",
+     "time",
+     "next",
+     "week",
+     "that",
+     "wasnt",
+     "a",
+     "question"
+    ],
+    "got": [
+     "new",
+     "guy",
+     "same",
+     "time",
+     "next",
+     "week",
+     "that",
+     "wasnt",
+     "a",
+     "question"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:39 AM MT"
   }
  }
 }

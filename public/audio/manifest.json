@@ -15216,6 +15216,84 @@
     ]
    }
   },
+  "E4.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E4.07",
+     "seconds": 4.1,
+     "loop": null,
+     "lufs": -17.6,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "E4.07",
+     "take": 1,
+     "source": "audio/voice/cuts/E4.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 3.98
+    },
+    "firstWordAfterSound": 0.08,
+    "words": [
+     {
+      "w": "New",
+      "start": 0.11,
+      "end": 0.19
+     },
+     {
+      "w": "guy,",
+      "start": 0.27,
+      "end": 0.59
+     },
+     {
+      "w": "same",
+      "start": 0.99,
+      "end": 1.23
+     },
+     {
+      "w": "time",
+      "start": 1.31,
+      "end": 1.55
+     },
+     {
+      "w": "next",
+      "start": 1.63,
+      "end": 1.87
+     },
+     {
+      "w": "week.",
+      "start": 1.95,
+      "end": 2.27
+     },
+     {
+      "w": "That",
+      "start": 2.67,
+      "end": 2.91
+     },
+     {
+      "w": "wasn't",
+      "start": 3.03,
+      "end": 3.23
+     },
+     {
+      "w": "a",
+      "start": 3.27,
+      "end": 3.31
+     },
+     {
+      "w": "question.",
+      "start": 3.39,
+      "end": 3.95
+     }
+    ]
+   }
+  },
   "E4.08": {
    "kind": "line",
    "pieces": [
@@ -60549,6 +60627,119 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "E4.07",
+    "piece": "E4.07",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/E4.07.wav",
+    "gainDb": 0,
+    "seconds": 4.1,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.98
+     },
+     "firstWordAfterSound": 0.08,
+     "words": [
+      {
+       "w": "New",
+       "start": 0.11,
+       "end": 0.19
+      },
+      {
+       "w": "guy,",
+       "start": 0.27,
+       "end": 0.59
+      },
+      {
+       "w": "same",
+       "start": 0.99,
+       "end": 1.23
+      },
+      {
+       "w": "time",
+       "start": 1.31,
+       "end": 1.55
+      },
+      {
+       "w": "next",
+       "start": 1.63,
+       "end": 1.87
+      },
+      {
+       "w": "week.",
+       "start": 1.95,
+       "end": 2.27
+      },
+      {
+       "w": "That",
+       "start": 2.67,
+       "end": 2.91
+      },
+      {
+       "w": "wasn't",
+       "start": 3.03,
+       "end": 3.23
+      },
+      {
+       "w": "a",
+       "start": 3.27,
+       "end": 3.31
+      },
+      {
+       "w": "question.",
+       "start": 3.39,
+       "end": 3.95
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E4.07.ogg",
+      "bytes": 36194,
+      "sha256": "0e0c35bb821f21a7",
+      "seconds": 4.1,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 196800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.100 s on disk against 4.100 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.6,
+      "timing": "public/audio/opus/voice/E4.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E4.07.mp3",
+      "bytes": 33236,
+      "sha256": "0f78a66e8e4e49a9",
+      "seconds": 4.1,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 196800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.100 s on disk against 4.100 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.9,
+      "timing": "public/audio/mp3/voice/E4.07.json"
+     }
+    }
    },
    {
     "id": "E4.08",
