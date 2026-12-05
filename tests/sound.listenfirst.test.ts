@@ -52,11 +52,21 @@ describe("the listen-first rows of Job 3, one list with reasons (B559 (6))", () 
     const list = JSON.parse(readFileSync(file, "utf8")) as { rows: number; withFile: number; list: { id: string; reasons: string[] }[] };
     expect(list.list.length).toBe(list.rows);
     expect(list.rows).toBeLessThanOrEqual(list.withFile);
+    // The rows the lead put on the list by name that are not of Job 3 (B602 (4a)): each with its line, and none judged.
+    const also = (JSON.parse(readFileSync(file, "utf8")) as { also: { id: string; reasons: string[]; by: string }[] }).also;
+    expect(also.map((r) => r.id)).toContain("D1.r03");
+    for (const r of also) {
+      expect(r.by, r.id).toMatch(/the lead's mail B\d+/);
+      expect(r.reasons.some((w) => /MEASURED/.test(w) && /UNKNOWN/.test(w)), r.id).toBe(true);
+      expect(list.list.some((x) => x.id === r.id), r.id).toBe(false);
+      for (const w of r.reasons) expect(w.replace(/"[^"]*"/g, '""'), r.id).not.toMatch(/\b(sounds good|sounds right|sounds fine|is good|well voiced|natural)\b/i);
+    }
     const short = list.list.filter((r) => r.reasons.some((w) => w.startsWith("a one-word take with a short sound after its word"))).map((r) => r.id);
     expect(short).toEqual(expect.arrayContaining(["A6.01", "A6.39"]));
     for (const r of list.list) {
       expect(r.reasons.length, r.id).toBeGreaterThan(0);
-      for (const w of r.reasons) expect(w, r.id).not.toMatch(/\b(sounds good|sounds right|sounds fine|is good|well voiced|natural)\b/i);
+      // What stands between quotation marks is the row's own words or a tool's hearing of them ("Now is good."), not this list's judgement.
+      for (const w of r.reasons) expect(w.replace(/"[^"]*"/g, '""'), r.id).not.toMatch(/\b(sounds good|sounds right|sounds fine|is good|well voiced|natural)\b/i);
     }
   });
 });

@@ -44,6 +44,8 @@ const samplesOf = (wav) => {
   return { rate, samples: new Int16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + (raw.length & ~1))) };
 };
 
+export const ALSO = "pipeline/sound/rest/listen-also.json";
+
 export function listenFirstJob3(base = root) {
   const m = JSON.parse(fs.readFileSync(path.join(base, "public/audio/manifest.json"), "utf8"));
   const lines = new Map(JSON.parse(fs.readFileSync(path.join(base, "script/lines.json"), "utf8")).map((l) => [l.id, l]));
@@ -64,11 +66,18 @@ export function listenFirstJob3(base = root) {
   }
   rows.sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
   const withFile = (m.record?.voice ?? []).filter((v) => { const f = path.join(cutsDir, `${v.id}.json`); return fs.existsSync(f) && ofJob3(JSON.parse(fs.readFileSync(f, "utf8"))); }).length;
-  return { rows, withFile };
+  // Rows that are not of Job 3 and that the lead put on this list by name, each with its line (pipeline/sound/rest/listen-also.json).
+  const alsoFile = path.join(base, ALSO);
+  const also = (fs.existsSync(alsoFile) ? JSON.parse(fs.readFileSync(alsoFile, "utf8")).rows : []).map((a) => {
+    const v = (m.record?.voice ?? []).find((x) => x.id === a.id);
+    const line = lines.get(a.id);
+    return { id: a.id, speaker: v?.speaker ?? line?.speaker ?? "", spoken: line?.spoken ?? "", files: Object.values(v?.files ?? {}).map((x) => x.file), reasons: [...(byId.get(a.id)?.why ?? []), ...a.reasons], by: a.by };
+  });
+  return { rows, withFile, also };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { rows, withFile } = listenFirstJob3();
+  const { rows, withFile, also } = listenFirstJob3();
   const head = (w) => String(w).split(/[:(]/)[0].trim();
   const kinds = new Map();
   for (const r of rows) for (const w of r.reasons) kinds.set(head(w), [...(kinds.get(head(w)) ?? []), r.id]);
@@ -87,11 +96,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     "",
     ...rows.flatMap((r) => [`- \`${r.id}\` ${r.speaker}, "${r.spoken}" (${r.files.map((f) => `\`${f}\``).join(", ")})`, ...r.reasons.map((w) => `    - ${w}`)]),
     "",
+    ...(also.length ? ["## Named by the lead, not of Job 3", "", `Rows made before Job 3 that the lead put on this list by name (\`${ALSO}\`).`, "", ...also.flatMap((r) => [`- \`${r.id}\` ${r.speaker}, "${r.spoken}" (${r.files.map((f) => `\`${f}\``).join(", ")}); ${r.by}`, ...r.reasons.map((w) => `    - ${w}`)]), ""] : []),
   ].join("\n");
   if (process.argv.includes("--write")) {
     const dir = path.join(root, "pipeline/sound/reports");
     fs.writeFileSync(path.join(dir, "listen-first-job3.md"), out);
-    fs.writeFileSync(path.join(dir, "listen-first-job3.json"), JSON.stringify({ rows: rows.length, withFile, list: rows }, null, 2) + "\n");
-    console.log(`Wrote pipeline/sound/reports/listen-first-job3.md and .json: ${rows.length} of ${withFile} rows.`);
+    fs.writeFileSync(path.join(dir, "listen-first-job3.json"), JSON.stringify({ rows: rows.length, withFile, list: rows, also }, null, 2) + "\n");
+    console.log(`Wrote pipeline/sound/reports/listen-first-job3.md and .json: ${rows.length} of ${withFile} rows${also.length ? `, and ${also.length} named by the lead that are not of Job 3` : ""}.`);
   } else console.log(out);
 }
