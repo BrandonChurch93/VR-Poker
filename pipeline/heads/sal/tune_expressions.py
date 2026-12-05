@@ -474,6 +474,149 @@ def _tune_glb(glb_path: str, mode: str, apply_mends: bool = False):
 
         print("Tuned joyful laugh expression shapes + B1015 mends")
 
+    elif mode == "smile_laugh":
+        # B1039 (2): Unified mend for (a) mouth corners up/back into deep fleshy cheek folds
+        # (center upper lip anchored cleanly at cigar so smile curves upward rather than lifting
+        # as a flat shelf), (b) plump cheeks bunching under the eyes, (c) warm eye squint,
+        # and (d) clean warm-ivory upper teeth on both film & rough with zero dark root triangles.
+
+        # (d) Shift gums (PART=5) cleanly behind upper teeth in Basis + all 68 shapes (never poke teeth in Basis!)
+        if is_gums.any():
+            basis[is_gums, 1] += 0.0180
+            basis[is_gums, 2] += 0.0080
+        kb["Basis"].data.foreach_set("co", basis.astype(np.float32).ravel())
+        me.vertices.foreach_set("co", basis.astype(np.float32).ravel())
+
+        # Keep jawOpen crisp: upper teeth cleanly forward & slightly down (-2 mm) so smooth ivory crowns show
+        # while dark root margin stays hidden under upper lip; inner upper-lip wall tucked up/back.
+        if "jawOpen" in deltas:
+            d = deltas["jawOpen"].copy()
+            m_int_hi = is_m_int & (w_jaw_topo <= 0.25)
+            d[m_int_hi, 1] = +0.0220
+            d[m_int_hi, 2] = +0.0100
+            inner_ulip = (
+                is_upper_face_skin
+                & (y > -0.042)
+                & (y < -0.014)
+                & (z > -0.086)
+                & (z < -0.068)
+                & (np.abs(x) < 0.036)
+            )
+            d[inner_ulip, 2] += 0.0090
+            d[inner_ulip, 1] += 0.0080
+            d[is_teeth_u, 1] = -0.0340
+            d[is_teeth_u, 2] = -0.0015
+            d[is_gums, 1] = +0.0240
+            d[is_gums, 2] = +0.0120
+            deltas["jawOpen"] = d
+
+        # (a) Curved upward mouthSmileLeft/Right: center lip stays anchored at the cigar (|x| > 14 mm mask!)
+        # while outer corners sweep UP (+23 mm), OUT (+15 mm), BACK (+13 mm) into soft fleshy cheek folds!
+        for side, sign, x_mc in (("Left", +1.0, x_mc_L), ("Right", -1.0, x_mc_R)):
+            if f"mouthSmile{side}" in deltas:
+                d = np.zeros((n, 3), dtype=np.float64)
+                # Keep midline upper & lower lips anchored so the mouth curves UP at the corners (no flat shelf!)
+                lateral_arc = _sm(0.010, 0.028, sign * x)
+                corner_keep = 1.0 - 0.55 * w_jaw_topo * np.exp(-0.5 * (x / 0.022) ** 2)
+                w_c = (
+                    is_skin.astype(np.float64)
+                    * lateral_arc
+                    * corner_keep
+                    * np.exp(-0.5 * (((x - x_mc) / 0.026) ** 2 + ((z - z_lip) / 0.022) ** 2))
+                    * below_nose
+                    * front_mask
+                )
+                # Soft fleshy nasolabial laugh fold right outside the mouth corner / nostril wing
+                w_fold = (
+                    is_skin.astype(np.float64)
+                    * _sm(0.020, 0.036, sign * x)
+                    * np.exp(-0.5 * (((x - sign * 0.050) / 0.026) ** 2 + ((z + 0.052) / 0.025) ** 2))
+                    * below_eyes
+                    * front_mask
+                )
+                # Broad outer cheek mass lifting up & forward into the laugh fold
+                w_chk = (
+                    is_skin.astype(np.float64)
+                    * _sm(0.024, 0.040, sign * x)
+                    * np.exp(-0.5 * (((x - sign * 0.060) / 0.034) ** 2 + ((z + 0.038) / 0.024) ** 2))
+                    * (1.0 - _sm(-0.014, -0.005, z))
+                    * front_mask
+                )
+                d[:, 0] += sign * 0.0155 * w_c + sign * 0.0045 * w_fold + sign * 0.0040 * w_chk
+                d[:, 2] += 0.0235 * w_c + 0.0085 * w_fold + 0.0075 * w_chk
+                d[:, 1] += 0.0130 * w_c - 0.0055 * w_fold - 0.0050 * w_chk
+                d = _laplacian_smooth(d, adj, is_skin.astype(np.float64) * below_eyes * front_mask, iters=12, lam=0.42)
+                deltas[f"mouthSmile{side}"] = d
+
+            if f"mouthDimple{side}" in deltas:
+                d = np.zeros((n, 3), dtype=np.float64)
+                w = (
+                    is_skin.astype(np.float64)
+                    * _sm(0.014, 0.028, sign * x)
+                    * np.exp(-0.5 * (((x - x_mc) / 0.024) ** 2 + ((z - z_lip) / 0.020) ** 2))
+                    * below_nose
+                    * front_mask
+                )
+                d[:, 0] += sign * 0.0085 * w
+                d[:, 1] += 0.0080 * w
+                d[:, 2] += 0.0075 * w
+                d = _laplacian_smooth(d, adj, is_skin.astype(np.float64) * below_nose * front_mask, iters=10, lam=0.40)
+                deltas[f"mouthDimple{side}"] = d
+
+            # (b) Plump cheekSquintLeft/Right: malar cheeks bunch UP (+10.0 mm) & FORWARD (-8.5 mm)
+            # strictly below the lower-lid rim (z < -0.007) so cheeks bunch warmly without shutting the eyes!
+            if f"cheekSquint{side}" in deltas:
+                d = np.zeros((n, 3), dtype=np.float64)
+                w_malar = (
+                    is_skin.astype(np.float64)
+                    * np.exp(-0.5 * (((x - sign * 0.044) / 0.030) ** 2 + ((z + 0.032) / 0.020) ** 2))
+                    * (1.0 - _sm(-0.012, -0.004, z))
+                    * front_mask
+                )
+                d[:, 2] += 0.0100 * w_malar
+                d[:, 1] -= 0.0085 * w_malar
+                d[:, 0] += sign * 0.0040 * w_malar
+                d = _laplacian_smooth(d, adj, is_skin.astype(np.float64) * below_eyes * front_mask, iters=10, lam=0.40)
+                deltas[f"cheekSquint{side}"] = d
+
+            # (c) Warm eyeSquintLeft/Right: lower lid lifts cleanly (+5.0 mm) for happy crescent eyes
+            if f"eyeSquint{side}" in deltas:
+                d = np.zeros((n, 3), dtype=np.float64)
+                w_low = (
+                    is_skin.astype(np.float64)
+                    * np.exp(-0.5 * (((x - sign * 0.041) / 0.022) ** 2 + ((z + 0.011) / 0.009) ** 2))
+                    * (1.0 - _sm(-0.004, 0.001, z))
+                    * front_mask
+                )
+                d[:, 2] += 0.0050 * w_low
+                d[:, 1] -= 0.0020 * w_low
+                d = _laplacian_smooth(d, adj, is_skin.astype(np.float64) * front_mask, iters=8, lam=0.40)
+                deltas[f"eyeSquint{side}"] = d
+
+            if f"browOuterUp{side}" in deltas:
+                d = np.zeros((n, 3), dtype=np.float64)
+                w = (
+                    is_skin.astype(np.float64)
+                    * np.exp(-0.5 * (((x - sign * 0.054) / 0.024) ** 2 + ((z - 0.028) / 0.016) ** 2))
+                    * _sm(0.014, 0.022, z)
+                    * front_mask
+                )
+                d[:, 2] += 0.0075 * w
+                deltas[f"browOuterUp{side}"] = d
+
+        if "browInnerUp" in deltas:
+            d = np.zeros((n, 3), dtype=np.float64)
+            w = (
+                is_skin.astype(np.float64)
+                * np.exp(-0.5 * ((x / 0.030) ** 2 + ((z - 0.028) / 0.016) ** 2))
+                * _sm(0.014, 0.022, z)
+                * front_mask
+            )
+            d[:, 2] += 0.0070 * w
+            deltas["browInnerUp"] = d
+
+        print("Tuned B1039 (2) smile+laugh shapes (curved corners, bunched cheeks, warm eye squint, clean upper teeth)")
+
     elif mode == "smile":
         # Tuck upper gums & upper mouth interior slightly back in jawOpen so upper teeth show cleanly on both tiers
         if "jawOpen" in deltas:
@@ -590,7 +733,7 @@ def _tune_glb(glb_path: str, mode: str, apply_mends: bool = False):
 def main():
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", required=True, choices=["laugh", "smile", "blink"])
+    ap.add_argument("--mode", required=True, choices=["laugh", "smile", "smile_laugh", "blink"])
     ap.add_argument("--apply-mends", action="store_true")
     ap.add_argument("--film", default="/home/user/workspace/VR-Poker/public/models/sal/sal-head.film.glb")
     ap.add_argument("--rough", default="/home/user/workspace/VR-Poker/public/models/sal/sal-head.rough.glb")
