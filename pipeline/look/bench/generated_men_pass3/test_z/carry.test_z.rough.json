@@ -1,0 +1,101 @@
+{
+ "built": "sal-body.gen.rough.glb",
+ "bytes": 4659928,
+ "testFile": "/tmp/gen/pass3/test_z.glb",
+ "standing": "made from the Hunyuan3D-2mv stand-in (Tencent Hunyuan 3D 2.0 Community License): stand-in, never shipped; a test file, kept under /tmp",
+ "material": "sal_gen_own",
+ "imagesInTheBuiltFile": 3,
+ "maps": {
+  "baseColor": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 290039,
+   "mime": "image/jpeg",
+   "image": 0
+  },
+  "normal": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 232409,
+   "mime": "image/jpeg",
+   "image": 1
+  },
+  "metallicRoughness": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 29302,
+   "mime": "image/jpeg",
+   "image": 2
+  },
+  "occlusion": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 29302,
+   "mime": "image/jpeg",
+   "image": 2
+  }
+ },
+ "generatedMesh": {
+  "points": 6069,
+  "triangles": 9299,
+  "capPoints": 104
+ },
+ "rule": "distance along the surface that the colour under a point's UV is off by, from the code of place (largest of 3 channels)",
+ "points": {
+  "count": 6069,
+  "medianMm": 1.64,
+  "p95Mm": 10.06,
+  "p99Mm": 19.48,
+  "worstMm": 173.0,
+  "shareOver10Mm": 0.0511,
+  "shareOver30Mm": 0.0046
+ },
+ "trianglesMiddle": {
+  "count": 9299,
+  "medianMm": 1.22,
+  "p95Mm": 5.11,
+  "p99Mm": 9.85,
+  "worstMm": 52.9,
+  "shareOver10Mm": 0.0096,
+  "shareOver30Mm": 0.0002
+ },
+ "pointsOnSeams": {
+  "count": 2473,
+  "medianMm": 3.96,
+  "p95Mm": 15.36,
+  "p99Mm": 31.38,
+  "worstMm": 173.0,
+  "shareOver10Mm": 0.1217,
+  "shareOver30Mm": 0.0113
+ },
+ "pointsOffSeams": {
+  "count": 3596,
+  "medianMm": 1.11,
+  "p95Mm": 3.77,
+  "p99Mm": 7.08,
+  "worstMm": 16.0,
+  "shareOver10Mm": 0.0025,
+  "shareOver30Mm": 0.0
+ },
+ "ifTheLayoutWereLost": {
+  "count": 6069,
+  "medianMm": 88.79,
+  "p95Mm": 155.82,
+  "p99Mm": 175.91,
+  "worstMm": 195.4,
+  "shareOver10Mm": 0.9992,
+  "shareOver30Mm": 0.9614
+ },
+ "madeAt": {
+  "codeCommit": "0b70f9acf17222aba16b03f351223e1fca211898",
+  "uncommittedChanges": "none"
+ }
+}

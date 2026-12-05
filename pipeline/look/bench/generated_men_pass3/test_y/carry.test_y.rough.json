@@ -1,0 +1,101 @@
+{
+ "built": "sal-body.gen.rough.glb",
+ "bytes": 4659876,
+ "testFile": "/tmp/gen/pass3/test_y.glb",
+ "standing": "made from the Hunyuan3D-2mv stand-in (Tencent Hunyuan 3D 2.0 Community License): stand-in, never shipped; a test file, kept under /tmp",
+ "material": "sal_gen_own",
+ "imagesInTheBuiltFile": 3,
+ "maps": {
+  "baseColor": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 290039,
+   "mime": "image/jpeg",
+   "image": 0
+  },
+  "normal": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 232409,
+   "mime": "image/jpeg",
+   "image": 1
+  },
+  "metallicRoughness": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 29302,
+   "mime": "image/jpeg",
+   "image": 2
+  },
+  "occlusion": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 29302,
+   "mime": "image/jpeg",
+   "image": 2
+  }
+ },
+ "generatedMesh": {
+  "points": 6068,
+  "triangles": 9299,
+  "capPoints": 104
+ },
+ "rule": "distance along the surface that the colour under a point's UV is off by, from the code of place (largest of 3 channels)",
+ "points": {
+  "count": 6068,
+  "medianMm": 1.64,
+  "p95Mm": 10.05,
+  "p99Mm": 19.78,
+  "worstMm": 173.0,
+  "shareOver10Mm": 0.0509,
+  "shareOver30Mm": 0.0048
+ },
+ "trianglesMiddle": {
+  "count": 9299,
+  "medianMm": 1.22,
+  "p95Mm": 5.11,
+  "p99Mm": 9.95,
+  "worstMm": 52.9,
+  "shareOver10Mm": 0.0099,
+  "shareOver30Mm": 0.0003
+ },
+ "pointsOnSeams": {
+  "count": 2472,
+  "medianMm": 3.95,
+  "p95Mm": 15.47,
+  "p99Mm": 31.38,
+  "worstMm": 173.0,
+  "shareOver10Mm": 0.1214,
+  "shareOver30Mm": 0.0117
+ },
+ "pointsOffSeams": {
+  "count": 3596,
+  "medianMm": 1.11,
+  "p95Mm": 3.77,
+  "p99Mm": 7.13,
+  "worstMm": 16.0,
+  "shareOver10Mm": 0.0025,
+  "shareOver30Mm": 0.0
+ },
+ "ifTheLayoutWereLost": {
+  "count": 6068,
+  "medianMm": 89.49,
+  "p95Mm": 156.8,
+  "p99Mm": 176.88,
+  "worstMm": 195.4,
+  "shareOver10Mm": 0.9985,
+  "shareOver30Mm": 0.9606
+ },
+ "madeAt": {
+  "codeCommit": "0b70f9acf17222aba16b03f351223e1fca211898",
+  "uncommittedChanges": "none"
+ }
+}

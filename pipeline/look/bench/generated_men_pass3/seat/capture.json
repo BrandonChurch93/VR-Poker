@@ -1,0 +1,147 @@
+{
+  "code": {
+    "commit": "0b70f9acf17222aba16b03f351223e1fca211898",
+    "uncommittedChanges": "none"
+  },
+  "siteTree": {
+    "commit": "2a7d9c65b465445389e3dcc20eec63fee8ee119b",
+    "changedTrackedFiles": "none"
+  },
+  "site": "/tmp/wt-sal",
+  "men": "/tmp/gen/pass3_seat/men",
+  "tier": "film",
+  "size": [
+    2720,
+    1530
+  ],
+  "seed": 1987,
+  "preset": "hand.before-draw",
+  "eye": [
+    0,
+    1.2,
+    0.9
+  ],
+  "restFace": {
+    "sal_cigarClench": 1,
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6
+  },
+  "files": {
+    "body": {
+      "path": "assets/men/sal-body.film.glb",
+      "sha256": "f616b799a4f75d633f54339b2e406e71716a754bd569e78816870cdd89eb825a"
+    },
+    "head": {
+      "path": "assets/men/sal-head.film.glb",
+      "sha256": "2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07"
+    }
+  },
+  "stills": {
+    "rest": {
+      "file": "rest.film.png",
+      "clip": null,
+      "action": null,
+      "variant": null,
+      "step": null,
+      "camera": "room.v1 (the player's eye)",
+      "draws": 233,
+      "triangles": 570000,
+      "stats": {
+        "calls": 233,
+        "triangles": 570000
+      },
+      "sceneInfo": {
+        "headTris": 33780,
+        "bodyTris": 56785,
+        "meshes": {
+          "sal_body": {
+            "tris": 3272,
+            "material": "sal_clay_skin"
+          },
+          "sal_ring": {
+            "tris": 256,
+            "material": "sal_metal_ring"
+          },
+          "sal_shirt": {
+            "tris": 15184,
+            "material": "sal_cloth_shirt"
+          },
+          "sal_tie": {
+            "tris": 4587,
+            "material": "sal_cloth_tie"
+          },
+          "cigar_1": {
+            "tris": 258,
+            "material": "clay_cigar.001"
+          },
+          "cigar_2": {
+            "tris": 40,
+            "material": "clay_band.001"
+          },
+          "cigar_3": {
+            "tris": 98,
+            "material": "clay_ember.001"
+          },
+          "eyeball_L_1": {
+            "tris": 528,
+            "material": "clay_eye.001"
+          },
+          "eyeball_L_2": {
+            "tris": 96,
+            "material": "clay_iris.001"
+          },
+          "eyeball_L_3": {
+            "tris": 72,
+            "material": "clay_pupil.001"
+          },
+          "eyeball_R_1": {
+            "tris": 528,
+            "material": "clay_eye.001"
+          },
+          "eyeball_R_2": {
+            "tris": 96,
+            "material": "clay_iris.001"
+          },
+          "eyeball_R_3": {
+            "tris": 72,
+            "material": "clay_pupil.001"
+          },
+          "sal_gen_suit": {
+            "tris": 31698,
+            "material": "sal_gen_own"
+          }
+        },
+        "holdLWorld": [
+          0.2739,
+          0.8249,
+          -0.5196
+        ],
+        "holdRWorld": [
+          -0.2172,
+          0.7867,
+          -0.4869
+        ],
+        "chestWorld": [
+          -0.0017,
+          0.8669,
+          -0.8327
+        ],
+        "headMountWorld": [
+          -0.0015,
+          1.2823,
+          -0.668
+        ],
+        "salWorld": [
+          -0.001780415430267062,
+          0,
+          -0.8590504451038574
+        ]
+      },
+      "hiddenForThisStill": {},
+      "seconds": 135.2
+    }
+  },
+  "pageErrors": [],
+  "totalSeconds": 142.4
+}

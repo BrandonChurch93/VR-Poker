@@ -1,0 +1,362 @@
+{
+ "file": "sal-body.gen.rough.glb",
+ "sha256": "6dc225765ead7d9a9b7d94880c9bc80d035ad510f8170e87d376b2f611740065",
+ "bytes": 4659876,
+ "triangles": {
+  "sal_body": 1656,
+  "sal_ring": 64,
+  "sal_shirt": 8976,
+  "sal_tie": 2210,
+  "sal_gen_suit": 9400
+ },
+ "trianglesTotal": 22306,
+ "points": 6172,
+ "texture": {
+  "px": [
+   1024,
+   1024
+  ],
+  "bytes": 290039,
+  "kind": "the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG",
+  "images": 3,
+  "otherMaps": {
+   "normal": {
+    "px": [
+     1024,
+     1024
+    ],
+    "bytes": 232409,
+    "sharedPage": "image 1 of the file"
+   },
+   "metallicRoughness": {
+    "px": [
+     1024,
+     1024
+    ],
+    "bytes": 29302,
+    "sharedPage": "image 2 of the file"
+   },
+   "occlusion": {
+    "px": [
+     1024,
+     1024
+    ],
+    "bytes": 29302,
+    "sharedPage": "image 2 of the file"
+   }
+  },
+  "fileOwn": {
+   "materials": 1,
+   "images": 3,
+   "baseColor": {
+    "px": [
+     2048,
+     2048
+    ],
+    "mime": "image/png",
+    "bytes": 2542801,
+    "mode": "RGB",
+    "imageIndex": 0
+   },
+   "normal": {
+    "px": [
+     2048,
+     2048
+    ],
+    "mime": "image/png",
+    "bytes": 63514,
+    "mode": "RGB",
+    "imageIndex": 1,
+    "scale": 1.0
+   },
+   "metallicRoughness": {
+    "px": [
+     1024,
+     1024
+    ],
+    "mime": "image/png",
+    "bytes": 15960,
+    "mode": "RGB",
+    "imageIndex": 2
+   },
+   "occlusion": {
+    "px": [
+     1024,
+     1024
+    ],
+    "mime": "image/png",
+    "bytes": 15960,
+    "mode": "RGB",
+    "imageIndex": 2,
+    "strength": 1.0
+   },
+   "factors": {
+    "metallic": [
+     1.0
+    ],
+    "roughness": [
+     1.0
+    ],
+    "baseColor": []
+   },
+   "trianglesWithUvOutside0to1": 0,
+   "pagePx": [
+    1024,
+    1024
+   ],
+   "imageRowsOnPage": 1008,
+   "pointsAfterSeamSplit": 6068,
+   "pointsBefore": 4699
+  },
+  "notCarried": []
+ },
+ "skeletonDigest": "af47bc5a02b5279f944d1791827b1142ff543caf90be62dc8309d63463b46965",
+ "performancesDigest": "f65b8c508873355092f8cf2ea54a5373b81c7a733897e10bc15218720ed3fe1a",
+ "performances": 143,
+ "sameAsBase": true,
+ "base": {
+  "file": "/tmp/gen/base/sal-body.rough.glb",
+  "sha256": "5ca6e35d2f49b8f43331fffa34ae9480737625b463a0056f7ef8ff5006bad8a6"
+ },
+ "caps": [
+  {
+   "rim": "arm_R",
+   "points": 26
+  },
+  {
+   "rim": "collar",
+   "points": 47
+  },
+  {
+   "rim": "arm_L",
+   "points": 28
+  }
+ ],
+ "kept": [
+  "sal_body",
+  "sal_ring",
+  "sal_shirt",
+  "sal_tie"
+ ],
+ "removed": [
+  "sal_jacket",
+  "sal_waistcoat",
+  "sal_trousers",
+  "sal_buttons",
+  "sal_pocket_square",
+  "sal_shoes"
+ ],
+ "stretchAlongBone": {
+  "spine_1": 1.0149,
+  "upper_arm_L": 1.0773,
+  "forearm_L": 1.1151,
+  "upper_arm_R": 1.0778,
+  "forearm_R": 1.1268,
+  "thigh_L": 1.1314,
+  "shin_L": 1.1462,
+  "thigh_R": 1.1295,
+  "shin_R": 1.1462
+ },
+ "shoulderMoveM": {
+  "_L": [
+   0.0562,
+   -0.0032,
+   0.1196
+  ],
+  "_R": [
+   -0.055,
+   0.0032,
+   0.1121
+  ]
+ },
+ "widen": 1.1801404471133987,
+ "mode": "pass2",
+ "envelope": {
+  "trunk": {
+   "handBuiltCellsWithPoints": 207,
+   "cells": 768,
+   "generatedCellsWithPoints": 60,
+   "ratioMean": 1.103,
+   "ratioLeast": 0.623,
+   "ratioMost": 1.507,
+   "generatedRadiusMeanM": 0.2508,
+   "handBuiltRadiusThereM": 0.2762
+  },
+  "upper_arm_L": {
+   "handBuiltCellsWithPoints": 1,
+   "cells": 176
+  },
+  "forearm_L": {
+   "handBuiltCellsWithPoints": 25,
+   "cells": 192,
+   "cuffRows": 3
+  },
+  "upper_arm_R": {
+   "handBuiltCellsWithPoints": 1,
+   "cells": 176
+  },
+  "forearm_R": {
+   "handBuiltCellsWithPoints": 25,
+   "cells": 192,
+   "cuffRows": 3
+  },
+  "shoulderCaps": {
+   "shoulder_L": {
+    "cellsWithBoth": 29,
+    "cells": 160,
+    "points": 588,
+    "ratioMeanWithin11cm": 0.994,
+    "ratioLeast": 0.6,
+    "ratioMost": 1.4,
+    "movedMostM": 0.0226
+   },
+   "shoulder_R": {
+    "cellsWithBoth": 27,
+    "cells": 160,
+    "points": 582,
+    "ratioMeanWithin11cm": 1.012,
+    "ratioLeast": 0.6,
+    "ratioMost": 1.4,
+    "movedMostM": 0.0203
+   }
+  },
+  "eased": {
+   "lo": 0.9,
+   "hi": 99.0,
+   "rounds": 60,
+   "edges": 13999,
+   "edgesOutsideBefore": 479,
+   "edgesOutsideAfterBy5pct": 112,
+   "movedM": {
+    "mean": 0.0006,
+    "most": 0.0369,
+    "pointsOver5mm": 134
+   }
+  },
+  "settings": {
+   "EASE": 60,
+   "LO": 0.9,
+   "HI": 99.0,
+   "REST_W": 24,
+   "MU": 0.3,
+   "FINER": 2,
+   "FOREARM": 0.97,
+   "CUFF": 0.003,
+   "WINDOW": 1,
+   "DEPTH": 0.004,
+   "BALL": 1
+  },
+  "movedM": {
+   "mean": 0.0138,
+   "most": 0.117
+  },
+  "underOurs": {
+   "cells": [
+    137,
+    180
+   ],
+   "cellsUnderOurs": 1649,
+   "pointsPressedUnder": 65,
+   "deepestM": 0.0579,
+   "depthUnderOursM": 0.004,
+   "piecesOfOurs": [
+    {
+     "triangles": 2636,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 0.332,
+     "takenOut": 0
+    },
+    {
+     "triangles": 2504,
+     "hiddenShare": 0.051,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 2504,
+     "hiddenShare": 0.05,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 1056,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 460,
+     "hiddenShare": 0.076,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 35
+    },
+    {
+     "triangles": 460,
+     "hiddenShare": 0.076,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 35
+    },
+    {
+     "triangles": 396,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 0.333,
+     "takenOut": 0
+    },
+    {
+     "triangles": 332,
+     "hiddenShare": 0.238,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 316,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 0.171,
+     "takenOut": 0
+    },
+    {
+     "triangles": 304,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 144,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 0.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 144,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 0.0,
+     "takenOut": 0
+    }
+   ],
+   "piecesOfOursCount": 12,
+   "trianglesOfOursTakenOut": 70,
+   "trianglesOfOursKept": 11186
+  }
+ },
+ "budget": {
+  "triangles": 55038,
+  "within": null
+ },
+ "weights": {
+  "forUnposing": "nearest 6 posed base cloth points, place + 0.05 x facing, 12 smoothing rounds",
+  "inTheFile": "nearest 6 points of the hand-built cloth (made finer) in our rest pose, place + 0.05 x facing + MU x part, REST_W smoothing rounds",
+  "bonesPerPoint": 4
+ },
+ "restBounds": [
+  [
+   -0.5332000255584717,
+   0.164000004529953,
+   -0.24250000715255737
+  ],
+  [
+   0.5346999764442444,
+   1.2792999744415283,
+   0.5307000279426575
+  ]
+ ]
+}

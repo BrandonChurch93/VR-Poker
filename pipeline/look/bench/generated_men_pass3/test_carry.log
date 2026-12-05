@@ -1,0 +1,76 @@
+code commit 0b70f9acf17222aba16b03f351223e1fca211898; uncommitted changes: 0 lines; Dec 4, 6:16 PM MT
+== 1 the stand-in, built again
+film: 6133680 bytes  sha256 541a8d2977945d9fafcebaacbfa66c3f972be28b528abf5101215468afc939c8  second build SAME  against repo.hostedFileMaxM
+rough: 4242724 bytes  sha256 d16fffc85316f11b8fc3c0e8cf4e76b84f1dd602124221db79f647f14297ff60  second build SAME  against repo.hostedFileMax
+film body: 54967 triangles against the budget of 55038: within
+exit 0
+  film against Pass 2's record: SAME
+  rough against Pass 2's record: SAME
+== 2-5 test file test_y (up y)
+  bytes / sha256                                 18,816,344 / 0007ad6b4ed32f49a995ae41803651bdca0df37060e9d5fb8cbfde4d81f7648c
+  own rig: skins, joints, clips                  0, [], 0
+  up axis / toes point to                        +y / +z
+film: 7146080 bytes  sha256 f616b799a4f75d633f54339b2e406e71716a754bd569e78816870cdd89eb825a  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 2853920
+  film colour: the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG; images in the file 3: base colour 2048x2048 756,017 bytes; normal 2048x2048 696,595 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+rough: 4659876 bytes  sha256 ab052fe34a53770a5b5d33a3804ec28ff86846ff122d19e3de9667a9974c8bbd  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 5340124
+  rough colour: the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG; images in the file 3: base colour 1024x1024 290,039 bytes; normal 1024x1024 232,409 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+film body: 54997 triangles against the budget of 55038: within
+exit 0
+  film colour off along the surface: points median 0.73 mm, p95 3.76, p99 9.57, 0.92 % over 10 mm (on seams 3.3 %, off seams 0.06 %); triangle middles median 0.66, p95 1.83; if the layout were lost: median 88.82 mm, 99.8 % over 10 mm
+  rough colour off along the surface: points median 1.64 mm, p95 10.05, p99 19.78, 5.09 % over 10 mm (on seams 12.1 %, off seams 0.25 %); triangle middles median 1.22, p95 5.11; if the layout were lost: median 89.49 mm, 99.9 % over 10 mm
+== 2-5 test file test_x (up x)
+  bytes / sha256                                 18,816,024 / 450a5b3a0897b5e7cc3dd59dd41b63ea2ea1339165e7aa0f957944ac1616a950
+  own rig: skins, joints, clips                  0, [], 0
+  up axis / toes point to                        +x / +z
+  NOTE  up axis is +x, not +y: the fit turns the file into our frame (turn.py)
+film: 7146028 bytes  sha256 7bcef623ac4185ab4ee8812e4ebabac2e4f1699ee3b940242f911f9c1352d461  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 2853972
+  film colour: the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG; images in the file 3: base colour 2048x2048 756,017 bytes; normal 2048x2048 696,595 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+rough: 4659876 bytes  sha256 6dc225765ead7d9a9b7d94880c9bc80d035ad510f8170e87d376b2f611740065  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 5340124
+  rough colour: the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG; images in the file 3: base colour 1024x1024 290,039 bytes; normal 1024x1024 232,409 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+film body: 54997 triangles against the budget of 55038: within
+exit 0
+PREP turned into our frame: +x up in the file
+  film colour off along the surface: points median 0.73 mm, p95 3.77, p99 9.57, 0.93 % over 10 mm (on seams 3.3 %, off seams 0.06 %); triangle middles median 0.66, p95 1.83; if the layout were lost: median 88.39 mm, 99.8 % over 10 mm
+  rough colour off along the surface: points median 1.64 mm, p95 10.05, p99 19.78, 5.09 % over 10 mm (on seams 12.1 %, off seams 0.25 %); triangle middles median 1.22, p95 5.11; if the layout were lost: median 89.49 mm, 99.9 % over 10 mm
+  turn a: +y up, front +z   turn b: +x up, front +z
+  fits: joints differ by at most 0.0199 mm (forearm_L); collar cut by 0.0 mm; widen by 0.000000
+  film: different bytes (7146080 / 7146028); points to the other file's surface: median 0.0 mm, p99 0.032 mm, worst 1.818 mm, 0.007 % over 1 mm
+  rough: different bytes (4659876 / 4659876); points to the other file's surface: median 0.0 mm, p99 0.019 mm, worst 0.033 mm, 0.000 % over 1 mm
+== 2-5 test file test_z (up z)
+  bytes / sha256                                 18,815,832 / 781b45aab660db1cf253c5fab515641d0fc47aac0ae02d5e6ed7304226a5e999
+  own rig: skins, joints, clips                  0, [], 0
+  up axis / toes point to                        +z / -y
+  NOTE  up axis is +z, not +y: the fit turns the file into our frame (turn.py)
+  NOTE  toes point to -y, not +z: the fit turns the file into our frame (turn.py)
+film: 7146080 bytes  sha256 1f72d2bf96128805ee9f4b90e24a0663d45ee7fa255760bfa6393b870c698fc7  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 2853920
+  film colour: the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG; images in the file 3: base colour 2048x2048 756,017 bytes; normal 2048x2048 696,595 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+rough: 4659928 bytes  sha256 91b30b8a5aeaa86b2aa582b0ff787a3957a839844c4f7def11b1f97dcd303506  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 5340072
+  rough colour: the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG; images in the file 3: base colour 1024x1024 290,039 bytes; normal 1024x1024 232,409 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+film body: 54997 triangles against the budget of 55038: within
+exit 0
+PREP turned into our frame: +z up in the file
+  film colour off along the surface: points median 0.73 mm, p95 3.76, p99 9.56, 0.92 % over 10 mm (on seams 3.3 %, off seams 0.06 %); triangle middles median 0.66, p95 1.83; if the layout were lost: median 89.03 mm, 99.8 % over 10 mm
+  rough colour off along the surface: points median 1.64 mm, p95 10.06, p99 19.48, 5.11 % over 10 mm (on seams 12.2 %, off seams 0.25 %); triangle middles median 1.22, p95 5.11; if the layout were lost: median 88.79 mm, 99.9 % over 10 mm
+  turn a: +y up, front +z   turn b: +z up, front -y
+  fits: joints differ by at most 0.025 mm (toe_L); collar cut by 0.0 mm; widen by 0.000000
+  film: different bytes (7146080 / 7146080); points to the other file's surface: median 0.0 mm, p99 0.681 mm, worst 18.2 mm, 0.761 % over 1 mm
+  rough: different bytes (4659876 / 4659928); points to the other file's surface: median 0.0 mm, p99 0.467 mm, worst 27.651 mm, 0.569 % over 1 mm
+== 2-5 test file test_yrig (up y, with a rig of its own)
+  bytes / sha256                                 27,814,844 / ae37f6137a68d82b6941e7482aeb1541828820ba70d77ffecd8869a653afc113
+  own rig: skins, joints, clips                  1, [3], 1
+  up axis / toes point to                        +y / +z
+  NOTE  the file carries its own rig (3 bones, first: Hips, Spine, Head) and 1 clips: recorded here and dropped by the build; the man keeps the game's skeleton and its performances
+film: 7146080 bytes  sha256 f616b799a4f75d633f54339b2e406e71716a754bd569e78816870cdd89eb825a  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 2853920
+  film colour: the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG; images in the file 3: base colour 2048x2048 756,017 bytes; normal 2048x2048 696,595 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+rough: 4659876 bytes  sha256 ab052fe34a53770a5b5d33a3804ec28ff86846ff122d19e3de9667a9974c8bbd  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 5340124
+  rough colour: the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG; images in the file 3: base colour 1024x1024 290,039 bytes; normal 1024x1024 232,409 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+film body: 54997 triangles against the budget of 55038: within
+exit 0
+PREP dropped the file's own rig: {"armatures": ["deliveredRig"], "boneGroups": 3, "shapeKeys": 0, "clips": 1}
+  film colour off along the surface: points median 0.73 mm, p95 3.76, p99 9.57, 0.92 % over 10 mm (on seams 3.3 %, off seams 0.06 %); triangle middles median 0.66, p95 1.83; if the layout were lost: median 88.82 mm, 99.8 % over 10 mm
+  rough colour off along the surface: points median 1.64 mm, p95 10.05, p99 19.78, 5.09 % over 10 mm (on seams 12.1 %, off seams 0.25 %); triangle middles median 1.22, p95 5.11; if the layout were lost: median 89.49 mm, 99.9 % over 10 mm
+  turn a: +y up, front +z   turn b: +y up, front +z
+  fits: joints differ by at most 0.0 mm (root); collar cut by 0.0 mm; widen by 0.000000
+  film: the same bytes
+  rough: the same bytes
+done 6:22 PM MT; records in /tmp/gen/pass3

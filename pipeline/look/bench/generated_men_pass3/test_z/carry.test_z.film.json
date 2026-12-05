@@ -1,0 +1,101 @@
+{
+ "built": "sal-body.gen.film.glb",
+ "bytes": 7146080,
+ "testFile": "/tmp/gen/pass3/test_z.glb",
+ "standing": "made from the Hunyuan3D-2mv stand-in (Tencent Hunyuan 3D 2.0 Community License): stand-in, never shipped; a test file, kept under /tmp",
+ "material": "sal_gen_own",
+ "imagesInTheBuiltFile": 3,
+ "maps": {
+  "baseColor": {
+   "px": [
+    2048,
+    2048
+   ],
+   "bytes": 756017,
+   "mime": "image/jpeg",
+   "image": 0
+  },
+  "normal": {
+   "px": [
+    2048,
+    2048
+   ],
+   "bytes": 696595,
+   "mime": "image/jpeg",
+   "image": 1
+  },
+  "metallicRoughness": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 29302,
+   "mime": "image/jpeg",
+   "image": 2
+  },
+  "occlusion": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 29302,
+   "mime": "image/jpeg",
+   "image": 2
+  }
+ },
+ "generatedMesh": {
+  "points": 18487,
+  "triangles": 31500,
+  "capPoints": 201
+ },
+ "rule": "distance along the surface that the colour under a point's UV is off by, from the code of place (largest of 3 channels)",
+ "points": {
+  "count": 18487,
+  "medianMm": 0.73,
+  "p95Mm": 3.76,
+  "p99Mm": 9.56,
+  "worstMm": 90.3,
+  "shareOver10Mm": 0.0092,
+  "shareOver30Mm": 0.0008
+ },
+ "trianglesMiddle": {
+  "count": 31500,
+  "medianMm": 0.66,
+  "p95Mm": 1.83,
+  "p99Mm": 4.47,
+  "worstMm": 49.0,
+  "shareOver10Mm": 0.0016,
+  "shareOver30Mm": 0.0
+ },
+ "pointsOnSeams": {
+  "count": 4892,
+  "medianMm": 1.47,
+  "p95Mm": 7.97,
+  "p99Mm": 19.1,
+  "worstMm": 90.3,
+  "shareOver10Mm": 0.0331,
+  "shareOver30Mm": 0.0029
+ },
+ "pointsOffSeams": {
+  "count": 13595,
+  "medianMm": 0.64,
+  "p95Mm": 1.73,
+  "p99Mm": 3.44,
+  "worstMm": 16.9,
+  "shareOver10Mm": 0.0006,
+  "shareOver30Mm": 0.0
+ },
+ "ifTheLayoutWereLost": {
+  "count": 18487,
+  "medianMm": 89.03,
+  "p95Mm": 155.14,
+  "p99Mm": 177.22,
+  "worstMm": 194.6,
+  "shareOver10Mm": 0.9982,
+  "shareOver30Mm": 0.9611
+ },
+ "madeAt": {
+  "codeCommit": "0b70f9acf17222aba16b03f351223e1fca211898",
+  "uncommittedChanges": "none"
+ }
+}
