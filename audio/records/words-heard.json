@@ -65463,6 +65463,130 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:24 PM MT",
    "file": "out/work/sound/rest-cuts/G5.05.take1/G5.05.wav"
+  },
+  "9ea81f7233b893e7d654e8a87e9000ccc42d82f6a9b9027d1985db42432f525a:small.en": {
+   "text": "Whoa, whoa! It's 10! Take the rest back, hero!",
+   "words": [
+    {
+     "w": "Whoa,",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.641
+    },
+    {
+     "w": "whoa!",
+     "start": 0.58,
+     "end": 1.08,
+     "p": 0.913
+    },
+    {
+     "w": "It's",
+     "start": 1.16,
+     "end": 1.36,
+     "p": 0.991
+    },
+    {
+     "w": "10!",
+     "start": 1.36,
+     "end": 1.72,
+     "p": 0.511
+    },
+    {
+     "w": "Take",
+     "start": 2.26,
+     "end": 2.46,
+     "p": 0.973
+    },
+    {
+     "w": "the",
+     "start": 2.46,
+     "end": 2.62,
+     "p": 0.998
+    },
+    {
+     "w": "rest",
+     "start": 2.62,
+     "end": 2.78,
+     "p": 0.995
+    },
+    {
+     "w": "back,",
+     "start": 2.78,
+     "end": 3.2,
+     "p": 0.998
+    },
+    {
+     "w": "hero!",
+     "start": 3.38,
+     "end": 3.46,
+     "p": 0.842
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:25 PM MT",
+   "file": "audio/voice/source/B5.01.take1.wav"
+  },
+  "7bdda0f38eb6c50a013e9c677499fc9d855883846c029812317c101ad771c0cf:small.en": {
+   "text": "Whoa, whoa! It's 10! Take the rest back, hero!",
+   "words": [
+    {
+     "w": "Whoa,",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.644
+    },
+    {
+     "w": "whoa!",
+     "start": 0.58,
+     "end": 1.08,
+     "p": 0.908
+    },
+    {
+     "w": "It's",
+     "start": 1.16,
+     "end": 1.36,
+     "p": 0.992
+    },
+    {
+     "w": "10!",
+     "start": 1.36,
+     "end": 1.72,
+     "p": 0.489
+    },
+    {
+     "w": "Take",
+     "start": 2.26,
+     "end": 2.46,
+     "p": 0.97
+    },
+    {
+     "w": "the",
+     "start": 2.46,
+     "end": 2.62,
+     "p": 0.998
+    },
+    {
+     "w": "rest",
+     "start": 2.62,
+     "end": 2.78,
+     "p": 0.995
+    },
+    {
+     "w": "back,",
+     "start": 2.78,
+     "end": 3.2,
+     "p": 0.998
+    },
+    {
+     "w": "hero!",
+     "start": 3.36,
+     "end": 3.46,
+     "p": 0.851
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:25 PM MT",
+   "file": "out/work/sound/rest-cuts/B5.01.take1/B5.01.wav"
   }
  },
  "rows": {
@@ -92329,6 +92453,60 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:24 PM MT"
+  },
+  "B5.01": {
+   "id": "B5.01",
+   "piece": "rest9",
+   "take": "B5.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Whoa, whoa, it's ten. Take the rest back, hero.",
+   "cut": {
+    "file": "audio/voice/source/B5.01.take1.wav",
+    "start": 0,
+    "end": 3.81
+   },
+   "sha256": "7bdda0f38eb6c50a",
+   "first": {
+    "model": "small.en",
+    "heard": "Whoa, whoa! It's 10! Take the rest back, hero!",
+    "pass": true,
+    "want": [
+     "whoa",
+     "whoa",
+     "its",
+     "ten",
+     "take",
+     "the",
+     "rest",
+     "back",
+     "hero"
+    ],
+    "got": [
+     "whoa",
+     "whoa",
+     "its",
+     "ten",
+     "take",
+     "the",
+     "rest",
+     "back",
+     "hero"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:25 PM MT"
   }
  }
 }

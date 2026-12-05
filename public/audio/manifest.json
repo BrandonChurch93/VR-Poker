@@ -12216,6 +12216,79 @@
     ]
    }
   },
+  "B5.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B5.01",
+     "seconds": 3.81,
+     "loop": null,
+     "lufs": -18.1,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "B5.01",
+     "take": 1,
+     "source": "audio/voice/cuts/B5.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.07,
+     "to": 3.69
+    },
+    "firstWordAfterSound": 0.09,
+    "words": [
+     {
+      "w": "Whoa,",
+      "start": 0.16,
+      "end": 0.441
+     },
+     {
+      "w": "whoa,",
+      "start": 0.622,
+      "end": 0.922
+     },
+     {
+      "w": "it's",
+      "start": 1.163,
+      "end": 1.283
+     },
+     {
+      "w": "ten.",
+      "start": 1.424,
+      "end": 1.745
+     },
+     {
+      "w": "Take",
+      "start": 2.306,
+      "end": 2.487
+     },
+     {
+      "w": "the",
+      "start": 2.527,
+      "end": 2.607
+     },
+     {
+      "w": "rest",
+      "start": 2.667,
+      "end": 2.847
+     },
+     {
+      "w": "back,",
+      "start": 2.948,
+      "end": 3.168
+     },
+     {
+      "w": "hero.",
+      "start": 3.289,
+      "end": 3.69
+     }
+    ]
+   }
+  },
   "B5.02": {
    "kind": "line",
    "pieces": [
@@ -72601,6 +72674,128 @@
       },
       "lufs": -19.5,
       "timing": "public/audio/mp3/voice/B4.07.json"
+     }
+    }
+   },
+   {
+    "id": "B5.01",
+    "piece": "B5.01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B5.01.wav",
+    "gainDb": 0,
+    "seconds": 3.81,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.07,
+      "to": 3.69
+     },
+     "firstWordAfterSound": 0.09,
+     "movedBy": {
+      "start": {
+       "w": "it's",
+       "by": 0.043,
+       "timing": 1.12,
+       "tool": 1.163
+      },
+      "end": {
+       "w": "whoa,",
+       "by": 0.118,
+       "timing": 1.04,
+       "tool": 0.922
+      }
+     },
+     "words": [
+      {
+       "w": "Whoa,",
+       "start": 0.16,
+       "end": 0.441
+      },
+      {
+       "w": "whoa,",
+       "start": 0.622,
+       "end": 0.922
+      },
+      {
+       "w": "it's",
+       "start": 1.163,
+       "end": 1.283
+      },
+      {
+       "w": "ten.",
+       "start": 1.424,
+       "end": 1.745
+      },
+      {
+       "w": "Take",
+       "start": 2.306,
+       "end": 2.487
+      },
+      {
+       "w": "the",
+       "start": 2.527,
+       "end": 2.607
+      },
+      {
+       "w": "rest",
+       "start": 2.667,
+       "end": 2.847
+      },
+      {
+       "w": "back,",
+       "start": 2.948,
+       "end": 3.168
+      },
+      {
+       "w": "hero.",
+       "start": 3.289,
+       "end": 3.69
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B5.01.ogg",
+      "bytes": 35690,
+      "sha256": "f331807849a4ca6e",
+      "seconds": 3.81,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 182880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.810 s on disk against 3.810 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/opus/voice/B5.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B5.01.mp3",
+      "bytes": 30932,
+      "sha256": "60a7887d614a41ba",
+      "seconds": 3.81,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 182880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.810 s on disk against 3.810 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.5,
+      "timing": "public/audio/mp3/voice/B5.01.json"
      }
     }
    },
