@@ -1,0 +1,3 @@
+  body alone: 10 draws = 5 in the main pass + 5 in the lamp's shadow pass; 54967 triangles in 5 meshes
+  rest.film.png: body 56755 tris, head 33780 tris, draws 233 (265.0s)
+Done in 271.9s -> /tmp/gen/pass5/seat/film

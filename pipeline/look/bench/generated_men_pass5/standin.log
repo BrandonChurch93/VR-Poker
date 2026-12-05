@@ -1,0 +1,9 @@
+/tmp/gen/sal_body_apose_fb.hy2mv.shape.glb: OK
+man sal  standing 1.494 m  base /tmp/gen/base  mode pass2  out /tmp/gen/pass5/standin
+film: 6133680 bytes  sha256 541a8d2977945d9fafcebaacbfa66c3f972be28b528abf5101215468afc939c8  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 3866320
+  film colour: projected, not generated; images in the file 1: base colour 2048x2048 572,557 bytes
+rough: 3671912 bytes  sha256 de75b1f75355cd71f202f3fcea7f5124c6eb929cccfb31487573c7a67d22cbc8  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 6328088
+  rough colour: projected, not generated; images in the file 2: base colour 1024x1024 185,799 bytes; roughness page for the joined parts, made here: 378 bytes
+rough body, joined: 2 meshes with 2 materials (sal_body 1656, sal_gen_cloth 8232); draws 2 in the main pass, 1 in the lamp's shadow pass once the loader reads extras.castShadow; 9888 triangles against 10000: within
+film body: 54967 triangles against the budget of 55038: within
+exit 0

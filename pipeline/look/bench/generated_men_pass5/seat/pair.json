@@ -1,0 +1,164 @@
+{
+ "codeCommit": "4cbe48232586137483358e4add252449bde51695",
+ "crop": [
+  880,
+  300,
+  1840,
+  1260
+ ],
+ "roughJoinedAgainstFilmCrop": {
+  "shareOver30": 0.1645,
+  "median": 3
+ },
+ "roughJoinedAgainstFiveMeshCrop": {
+  "shareOver30": 0.0734,
+  "median": 0
+ },
+ "skinShadowOffAgainstOnWholeStill": {
+  "shareOver30": 7e-05,
+  "largest": 168
+ },
+ "lines": {
+  "rough_joined": {
+   "method": "as drawlines.mjs on agent/whole-game: the body's skinned meshes drawn alone by layers (every other shape's mask 0), once as they stand and once with castShadow off; one sample",
+   "meshes": [
+    {
+     "name": "sal_body",
+     "triangles": 1656,
+     "castsShadow": false
+    },
+    {
+     "name": "sal_gen_cloth",
+     "triangles": 8232,
+     "castsShadow": true
+    }
+   ],
+   "wholeFrame": {
+    "draws": 226,
+    "triangles": 103853
+   },
+   "draws": 3,
+   "inMainPass": 2,
+   "inShadowPass": 1,
+   "trianglesDrawnAlone": 18120,
+   "trianglesInMainPass": 9888,
+   "trianglesInItsMeshes": 9888
+  },
+  "rough_joined_as_loaded": {
+   "method": "as drawlines.mjs on agent/whole-game: the body's skinned meshes drawn alone by layers (every other shape's mask 0), once as they stand and once with castShadow off; one sample",
+   "meshes": [
+    {
+     "name": "sal_body",
+     "triangles": 1656,
+     "castsShadow": true
+    },
+    {
+     "name": "sal_gen_cloth",
+     "triangles": 8232,
+     "castsShadow": true
+    }
+   ],
+   "wholeFrame": {
+    "draws": 227,
+    "triangles": 105509
+   },
+   "draws": 4,
+   "inMainPass": 2,
+   "inShadowPass": 2,
+   "trianglesDrawnAlone": 19776,
+   "trianglesInMainPass": 9888,
+   "trianglesInItsMeshes": 9888
+  },
+  "film": {
+   "method": "as drawlines.mjs on agent/whole-game: the body's skinned meshes drawn alone by layers (every other shape's mask 0), once as they stand and once with castShadow off; one sample",
+   "meshes": [
+    {
+     "name": "sal_body",
+     "triangles": 3272,
+     "castsShadow": true
+    },
+    {
+     "name": "sal_ring",
+     "triangles": 256,
+     "castsShadow": true
+    },
+    {
+     "name": "sal_shirt",
+     "triangles": 15184,
+     "castsShadow": true
+    },
+    {
+     "name": "sal_tie",
+     "triangles": 4587,
+     "castsShadow": true
+    },
+    {
+     "name": "sal_gen_suit",
+     "triangles": 31668,
+     "castsShadow": true
+    }
+   ],
+   "wholeFrame": {
+    "draws": 233,
+    "triangles": 569940
+   },
+   "draws": 10,
+   "inMainPass": 5,
+   "inShadowPass": 5,
+   "trianglesDrawnAlone": 109934,
+   "trianglesInMainPass": 54967,
+   "trianglesInItsMeshes": 54967
+  },
+  "rough_five": {
+   "method": "as drawlines.mjs on agent/whole-game: the body's skinned meshes drawn alone by layers (every other shape's mask 0), once as they stand and once with castShadow off; one sample",
+   "meshes": [
+    {
+     "name": "sal_body",
+     "triangles": 1656,
+     "castsShadow": true
+    },
+    {
+     "name": "sal_ring",
+     "triangles": 64,
+     "castsShadow": true
+    },
+    {
+     "name": "sal_shirt",
+     "triangles": 8976,
+     "castsShadow": true
+    },
+    {
+     "name": "sal_tie",
+     "triangles": 2210,
+     "castsShadow": true
+    },
+    {
+     "name": "sal_gen_suit",
+     "triangles": 9394,
+     "castsShadow": true
+    }
+   ],
+   "wholeFrame": {
+    "draws": 233,
+    "triangles": 130333
+   },
+   "draws": 10,
+   "inMainPass": 5,
+   "inShadowPass": 5,
+   "trianglesDrawnAlone": 44600,
+   "trianglesInMainPass": 22300,
+   "trianglesInItsMeshes": 22300
+  }
+ },
+ "wholeFrameDraws": {
+  "rough_joined": 226,
+  "rough_joined_as_loaded": 227,
+  "film": 233,
+  "rough_five": 233
+ },
+ "bodyFiles": {
+  "rough_joined": "de75b1f75355cd71f202f3fcea7f5124c6eb929cccfb31487573c7a67d22cbc8",
+  "film": "541a8d2977945d9fafcebaacbfa66c3f972be28b528abf5101215468afc939c8",
+  "rough_five": "d16fffc85316f11b8fc3c0e8cf4e76b84f1dd602124221db79f647f14297ff60"
+ }
+}

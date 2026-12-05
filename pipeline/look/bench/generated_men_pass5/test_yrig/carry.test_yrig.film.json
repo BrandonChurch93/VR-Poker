@@ -1,0 +1,110 @@
+{
+ "built": "sal-body.gen.film.glb",
+ "bytes": 7548076,
+ "testFile": "/tmp/gen/pass3/test_yrig.glb",
+ "standing": "made from the Hunyuan3D-2mv stand-in (Tencent Hunyuan 3D 2.0 Community License): stand-in, never shipped; a test file, kept under /tmp",
+ "material": "sal_gen_baked",
+ "imagesInTheBuiltFile": 3,
+ "maps": {
+  "baseColor": {
+   "px": [
+    2048,
+    2048
+   ],
+   "bytes": 708895,
+   "mime": "image/jpeg",
+   "image": 0
+  },
+  "normal": {
+   "px": [
+    2048,
+    2048
+   ],
+   "bytes": 1142530,
+   "mime": "image/jpeg",
+   "image": 1
+  },
+  "metallicRoughness": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 29302,
+   "mime": "image/jpeg",
+   "image": 2
+  },
+  "occlusion": {
+   "px": [
+    1024,
+    1024
+   ],
+   "bytes": 29302,
+   "mime": "image/jpeg",
+   "image": 2
+  }
+ },
+ "generatedMesh": {
+  "points": 18548,
+  "triangles": 31500,
+  "meshName": "sal_gen_suit",
+  "otherPoints": 201,
+  "otherPointsAre": "shoulder and collar caps; in a joined mesh also the hand-built shirt, tie and ring, which sit on flat patches and are not measured here"
+ },
+ "rule": "distance along the surface that the colour under a point's UV is off by, from the code of place (largest of 3 channels)",
+ "points": {
+  "count": 18548,
+  "medianMm": 0.61,
+  "p95Mm": 1.51,
+  "p99Mm": 2.49,
+  "worstMm": 11.2,
+  "shareOver10Mm": 0.0001,
+  "shareOver30Mm": 0.0
+ },
+ "trianglesMiddle": {
+  "count": 31500,
+  "medianMm": 0.54,
+  "p95Mm": 1.15,
+  "p99Mm": 1.62,
+  "worstMm": 6.4,
+  "shareOver10Mm": 0.0,
+  "shareOver30Mm": 0.0
+ },
+ "pointsOnSeams": {
+  "count": 4961,
+  "medianMm": 0.89,
+  "p95Mm": 2.21,
+  "p99Mm": 3.62,
+  "worstMm": 11.2,
+  "shareOver10Mm": 0.0002,
+  "shareOver30Mm": 0.0
+ },
+ "pointsOffSeams": {
+  "count": 13587,
+  "medianMm": 0.54,
+  "p95Mm": 1.11,
+  "p99Mm": 1.43,
+  "worstMm": 4.1,
+  "shareOver10Mm": 0.0,
+  "shareOver30Mm": 0.0
+ },
+ "ifTheLayoutWereLost": {
+  "count": 18548,
+  "medianMm": 88.92,
+  "p95Mm": 155.47,
+  "p99Mm": 178.27,
+  "worstMm": 195.3,
+  "shareOver10Mm": 0.9981,
+  "shareOver30Mm": 0.957
+ },
+ "seams": "a point is on a seam where the built file holds it more than once (the seams of the layout the built file uses: the made layout for a baked build, the file's own for a carried one)",
+ "aim": {
+  "rule": "lead, B372: under 1 % of all points over 10 mm, worst under 20 mm, on both tiers",
+  "shareOver10Mm": 0.0001,
+  "worstMm": 11.2,
+  "met": true
+ },
+ "madeAt": {
+  "codeCommit": "4cbe48232586137483358e4add252449bde51695",
+  "uncommittedChanges": "none"
+ }
+}

@@ -1,0 +1,436 @@
+{
+  "code": {
+    "commit": "4cbe48232586137483358e4add252449bde51695",
+    "uncommittedChanges": "none"
+  },
+  "siteTree": {
+    "commit": "2a7d9c65b465445389e3dcc20eec63fee8ee119b",
+    "changedTrackedFiles": "none"
+  },
+  "site": "/tmp/wt-sal",
+  "men": "/tmp/gen/pass5/men",
+  "tier": "rough",
+  "castAsFile": true,
+  "size": [
+    2720,
+    1530
+  ],
+  "seed": 1987,
+  "preset": "hand.before-draw",
+  "eye": [
+    0,
+    1.2,
+    0.9
+  ],
+  "restFace": {
+    "sal_cigarClench": 1,
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6
+  },
+  "files": {
+    "body": {
+      "path": "assets/men/sal-body.rough.glb",
+      "sha256": "de75b1f75355cd71f202f3fcea7f5124c6eb929cccfb31487573c7a67d22cbc8"
+    },
+    "head": {
+      "path": "assets/men/sal-head.rough.glb",
+      "sha256": "a4c2103eea3e7c26a0e40e9623dd2c9f1b94d651ae3e0d00b68527d0553193ad"
+    }
+  },
+  "stills": {
+    "rest": {
+      "file": "rest.rough.png",
+      "clip": null,
+      "action": null,
+      "variant": null,
+      "step": null,
+      "camera": "room.v1 (the player's eye)",
+      "draws": 226,
+      "triangles": 103853,
+      "stats": {
+        "calls": 226,
+        "triangles": 103853
+      },
+      "sceneInfo": {
+        "headTris": 14801,
+        "bodyTris": 11676,
+        "meshes": {
+          "sal_body": {
+            "tris": 1656,
+            "material": "sal_clay_skin",
+            "materialType": "MeshStandardMaterial",
+            "bound": {
+              "map": null,
+              "normalMap": null,
+              "roughnessMap": null,
+              "metalnessMap": null,
+              "aoMap": null,
+              "emissiveMap": null
+            },
+            "roughness": 0.800000011920929,
+            "metalness": 0,
+            "color": "#d9a08e",
+            "normalScale": [
+              1,
+              -1
+            ],
+            "aoMapIntensity": 1,
+            "envMapIntensity": 1,
+            "side": 2,
+            "castShadow": false,
+            "receiveShadow": true,
+            "visible": true
+          },
+          "cigar_1": {
+            "tris": 258,
+            "material": "clay_cigar.003",
+            "materialType": "MeshStandardMaterial",
+            "bound": {
+              "map": null,
+              "normalMap": null,
+              "roughnessMap": null,
+              "metalnessMap": null,
+              "aoMap": null,
+              "emissiveMap": null
+            },
+            "roughness": 0.800000011920929,
+            "metalness": 0,
+            "color": "#a27e5d",
+            "normalScale": [
+              1,
+              -1
+            ],
+            "aoMapIntensity": 1,
+            "envMapIntensity": 1,
+            "side": 2,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true
+          },
+          "cigar_2": {
+            "tris": 40,
+            "material": "clay_band.003",
+            "materialType": "MeshStandardMaterial",
+            "bound": {
+              "map": null,
+              "normalMap": null,
+              "roughnessMap": null,
+              "metalnessMap": null,
+              "aoMap": null,
+              "emissiveMap": null
+            },
+            "roughness": 0.800000011920929,
+            "metalness": 0,
+            "color": "#e5ce81",
+            "normalScale": [
+              1,
+              -1
+            ],
+            "aoMapIntensity": 1,
+            "envMapIntensity": 1,
+            "side": 2,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true
+          },
+          "cigar_3": {
+            "tris": 98,
+            "material": "clay_ember.003",
+            "materialType": "MeshStandardMaterial",
+            "bound": {
+              "map": null,
+              "normalMap": null,
+              "roughnessMap": null,
+              "metalnessMap": null,
+              "aoMap": null,
+              "emissiveMap": null
+            },
+            "roughness": 0.800000011920929,
+            "metalness": 0,
+            "color": "#c46138",
+            "normalScale": [
+              1,
+              -1
+            ],
+            "aoMapIntensity": 1,
+            "envMapIntensity": 1,
+            "side": 2,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true
+          },
+          "eyeball_L_1": {
+            "tris": 528,
+            "material": "clay_eye.003",
+            "materialType": "MeshStandardMaterial",
+            "bound": {
+              "map": null,
+              "normalMap": null,
+              "roughnessMap": null,
+              "metalnessMap": null,
+              "aoMap": null,
+              "emissiveMap": null
+            },
+            "roughness": 0.029999999329447746,
+            "metalness": 0,
+            "color": "#f6f3ec",
+            "normalScale": [
+              1,
+              -1
+            ],
+            "aoMapIntensity": 1,
+            "envMapIntensity": 1,
+            "side": 2,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true
+          },
+          "eyeball_L_2": {
+            "tris": 96,
+            "material": "clay_iris.003",
+            "materialType": "MeshStandardMaterial",
+            "bound": {
+              "map": null,
+              "normalMap": null,
+              "roughnessMap": null,
+              "metalnessMap": null,
+              "aoMap": null,
+              "emissiveMap": null
+            },
+            "roughness": 0.029999999329447746,
+            "metalness": 0,
+            "color": "#6f523c",
+            "normalScale": [
+              1,
+              -1
+            ],
+            "aoMapIntensity": 1,
+            "envMapIntensity": 1,
+            "side": 2,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true
+          },
+          "eyeball_L_3": {
+            "tris": 72,
+            "material": "clay_pupil.003",
+            "materialType": "MeshStandardMaterial",
+            "bound": {
+              "map": null,
+              "normalMap": null,
+              "roughnessMap": null,
+              "metalnessMap": null,
+              "aoMap": null,
+              "emissiveMap": null
+            },
+            "roughness": 0.029999999329447746,
+            "metalness": 0,
+            "color": "#161616",
+            "normalScale": [
+              1,
+              -1
+            ],
+            "aoMapIntensity": 1,
+            "envMapIntensity": 1,
+            "side": 2,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true
+          },
+          "eyeball_R_1": {
+            "tris": 528,
+            "material": "clay_eye.003",
+            "materialType": "MeshStandardMaterial",
+            "bound": {
+              "map": null,
+              "normalMap": null,
+              "roughnessMap": null,
+              "metalnessMap": null,
+              "aoMap": null,
+              "emissiveMap": null
+            },
+            "roughness": 0.029999999329447746,
+            "metalness": 0,
+            "color": "#f6f3ec",
+            "normalScale": [
+              1,
+              -1
+            ],
+            "aoMapIntensity": 1,
+            "envMapIntensity": 1,
+            "side": 2,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true
+          },
+          "eyeball_R_2": {
+            "tris": 96,
+            "material": "clay_iris.003",
+            "materialType": "MeshStandardMaterial",
+            "bound": {
+              "map": null,
+              "normalMap": null,
+              "roughnessMap": null,
+              "metalnessMap": null,
+              "aoMap": null,
+              "emissiveMap": null
+            },
+            "roughness": 0.029999999329447746,
+            "metalness": 0,
+            "color": "#6f523c",
+            "normalScale": [
+              1,
+              -1
+            ],
+            "aoMapIntensity": 1,
+            "envMapIntensity": 1,
+            "side": 2,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true
+          },
+          "eyeball_R_3": {
+            "tris": 72,
+            "material": "clay_pupil.003",
+            "materialType": "MeshStandardMaterial",
+            "bound": {
+              "map": null,
+              "normalMap": null,
+              "roughnessMap": null,
+              "metalnessMap": null,
+              "aoMap": null,
+              "emissiveMap": null
+            },
+            "roughness": 0.029999999329447746,
+            "metalness": 0,
+            "color": "#161616",
+            "normalScale": [
+              1,
+              -1
+            ],
+            "aoMapIntensity": 1,
+            "envMapIntensity": 1,
+            "side": 2,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true
+          },
+          "sal_gen_cloth": {
+            "tris": 8232,
+            "material": "sal_gen_projected",
+            "materialType": "MeshStandardMaterial",
+            "bound": {
+              "map": {
+                "name": "sal_gen_projected",
+                "px": [
+                  1024,
+                  1024
+                ],
+                "colorSpace": "srgb",
+                "flipY": false,
+                "uvSet": 0
+              },
+              "normalMap": null,
+              "roughnessMap": {
+                "name": "sal_gen_projected_joinedRoughness",
+                "px": [
+                  128,
+                  128
+                ],
+                "colorSpace": "",
+                "flipY": false,
+                "uvSet": 0
+              },
+              "metalnessMap": {
+                "name": "sal_gen_projected_joinedRoughness",
+                "px": [
+                  128,
+                  128
+                ],
+                "colorSpace": "",
+                "flipY": false,
+                "uvSet": 0
+              },
+              "aoMap": null,
+              "emissiveMap": null
+            },
+            "roughness": 1,
+            "metalness": 1,
+            "color": "#ffffff",
+            "normalScale": [
+              1,
+              -1
+            ],
+            "aoMapIntensity": 1,
+            "envMapIntensity": 1,
+            "side": 2,
+            "castShadow": true,
+            "receiveShadow": true,
+            "visible": true
+          }
+        },
+        "fileAsksNoShadowOf": [
+          "sal_body"
+        ],
+        "castOffAsTheFileAsks": [
+          "sal_body"
+        ],
+        "holdLWorld": [
+          0.2739,
+          0.8249,
+          -0.5196
+        ],
+        "holdRWorld": [
+          -0.2172,
+          0.7867,
+          -0.4869
+        ],
+        "chestWorld": [
+          -0.0017,
+          0.8669,
+          -0.8327
+        ],
+        "headMountWorld": [
+          -0.0015,
+          1.2823,
+          -0.668
+        ],
+        "salWorld": [
+          -0.001780415430267062,
+          0,
+          -0.8590504451038574
+        ]
+      },
+      "bodyLine": {
+        "method": "as drawlines.mjs on agent/whole-game: the body's skinned meshes drawn alone by layers (every other shape's mask 0), once as they stand and once with castShadow off; one sample",
+        "meshes": [
+          {
+            "name": "sal_body",
+            "triangles": 1656,
+            "castsShadow": false
+          },
+          {
+            "name": "sal_gen_cloth",
+            "triangles": 8232,
+            "castsShadow": true
+          }
+        ],
+        "wholeFrame": {
+          "draws": 226,
+          "triangles": 103853
+        },
+        "draws": 3,
+        "inMainPass": 2,
+        "inShadowPass": 1,
+        "trianglesDrawnAlone": 18120,
+        "trianglesInMainPass": 9888,
+        "trianglesInItsMeshes": 9888
+      },
+      "hiddenForThisStill": {},
+      "seconds": 17.7
+    }
+  },
+  "pageErrors": [],
+  "totalSeconds": 22.4
+}

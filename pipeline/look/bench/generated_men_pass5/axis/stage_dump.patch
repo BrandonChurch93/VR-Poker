@@ -1,0 +1,38 @@
+--- pipeline/generated/bind_body.py	2026-12-05 02:41:06.236869428 +0000
++++ /tmp/gen/p5/gc/bind_body.py	2026-12-05 03:03:51.288869428 +0000
+@@ -715,7 +715,7 @@
+             cap_f.append(tri)
+         cap_n += len(lp) + 1; cap_rec.append(dict(rim=nm, points=len(lp)))
+     # --- unpose, normals on the welded mesh, then split the points along the picture seam
+-    rest = unpose(v, top, tw, B); env_rec = None; Rj = {k: np.array(x) for k, x in fit["rest"].items()}
++    rest = unpose(v, top, tw, B); env_rec = None; STG = dict(v=v.copy(), rest0=rest.copy(), top0=top.copy(), tw0=tw.copy()); Rj = {k: np.array(x) for k, x in fit["rest"].items()}
+     if cap_n: cv = np.array(cap_v); cj = np.array(cap_j); cw = np.array(cap_w); cr = unpose(cv, cj, cw, B)
+     if mode != "pass1":
+         if SET["EASE"]:
+@@ -723,15 +723,16 @@
+             if cap_n:
+                 o = 0
+                 for lp in cap_loops: cr[o:o + len(lp)] = eased[lp]; cr[o + len(lp)] += (eased[lp] - rest[lp]).mean(0); o += len(lp) + 1
+-            rest = eased
++            rest = eased; STG["eased"]=rest.copy()
+         else: eased_rec = None
+         move, env_rec = envelope(P0, dense, names, Rj, O0 if O0.any() else None); before = rest.copy(); sh_rec = None
+         if SET["BALL"]: rest, sh_rec = shoulders(rest, P0[~O0], Rj)
+-        rest = move(rest, Wg); env_rec["shoulderCaps"] = sh_rec; env_rec["eased"] = eased_rec; env_rec["settings"] = SET
++        STG["ball"]=rest.copy(); rest = move(rest, Wg); STG["moved"]=rest.copy(); env_rec["shoulderCaps"] = sh_rec; env_rec["eased"] = eased_rec; env_rec["settings"] = SET
+         env_rec["movedM"] = dict(mean=round(float(np.linalg.norm(rest - before, axis=1).mean()), 4), most=round(float(np.linalg.norm(rest - before, axis=1).max()), 4))
+         if cap_n:
+             cd = np.zeros((len(cv), nb)); np.add.at(cd, (np.repeat(np.arange(len(cv)), 4), cj.ravel()), cw.ravel()); cr = move(cr, cd, tell=move.told)
+         if SET["REST_W"]: Wg = rest_weights(rest, f, P0, N0, dense, Wg, names, rounds=SET["REST_W"], mu=SET["MU"], base_F=F0, times=SET["FINER"]); top, tw = top4(Wg)
++        STG["top1"]=top.copy(); STG["tw1"]=tw.copy()
+         if O0.any() and SET["WINDOW"]:
+             pressed, ours_keep, env_rec["underOurs"] = under_ours(rest, Wg, P0, F0, dense, O0, names, Rj, C0, fine=JOIN == "cloth")
+             if cap_n:
+@@ -743,6 +744,7 @@
+             for lp in cap_loops:
+                 cj += list(top[lp]); cw += list(tw[lp]); m = Wg[lp].mean(0); t4 = np.argsort(-m)[:4]; cj.append(t4); cw.append(m[t4] / m[t4].sum())
+             cj = np.array(cj); cw = np.array(cw)
++    if os.environ.get("GEN_STG"): np.savez(os.environ["GEN_STG"], final=rest, **STG)
+     if os.environ.get("GEN_DUMP"): np.savez(os.environ["GEN_DUMP"], v=v, rest=rest, f=f, top=top, tw=tw, names=np.array(names))
+     rn = vertex_normals(rest, f)
+     chunks = []; came_from = []

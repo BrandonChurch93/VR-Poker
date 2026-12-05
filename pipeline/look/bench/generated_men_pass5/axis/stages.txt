@@ -1,0 +1,9 @@
+film points in the thinned mesh: y-up 15848, z-up 15848; at the very same place in both: 12879
+  unposed with the first weights   apart: median 0.0000 mm, p99 0.006, worst 16.33; over 1 mm 17, over 5 mm 4
+  after the easing                 apart: median 0.0000 mm, p99 0.229, worst 29.60; over 1 mm 61, over 5 mm 15
+  after the shoulder caps          apart: median 0.0000 mm, p99 0.229, worst 29.60; over 1 mm 61, over 5 mm 15
+  after the fit to our shape       apart: median 0.0000 mm, p99 1.600, worst 35.18; over 1 mm 177, over 5 mm 48
+  as written                       apart: median 0.0000 mm, p99 1.600, worst 35.18; over 1 mm 177, over 5 mm 48
+  first weights                    differ (half the sum): median 0.00000, p99 0.0001, worst 0.047; over 0.01: 7
+  weights as written               differ (half the sum): median 0.00000, p99 0.0073, worst 0.183; over 0.01: 100
+y-up build, first weights: 55 of 15848 points carry over 0.1 on the spine, chest or neck AND over 0.1 on a shin or foot; they stand at height 0.193 to 0.544 m, up to 0.269 m from the middle

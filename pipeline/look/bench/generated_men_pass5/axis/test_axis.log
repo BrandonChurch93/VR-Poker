@@ -1,0 +1,31 @@
+code commit 88a59c9d2dce6cb54793b680e81ecb8d6adca0b6; uncommitted changes: 0 lines; Dec 4, 8:13 PM MT
+y-up file /tmp/gen/pass5/test_y.glb: 18816344 bytes, sha256 0007ad6b4ed32f49a995ae41803651bdca0df37060e9d5fb8cbfde4d81f7648c
+  y-up build, film: 7548076 bytes, sha256 53608b2bc6527de5d26a69585df7dedb9da1eb8a8bdbab71a7ddf5df8af37d18
+  y-up build, rough: 4232868 bytes, sha256 a88999b94c4ccafa1e40cb83dfc2f6c43533fc41a8eec5c19d78cee16e027dac
+== the same file with z up, turned exactly
+  EXACT TURN /tmp/gen/pass5/test_z_exact.glb up along z 18816344 bytes; 2 accessors turned
+  18816344 bytes, sha256 a22404dad0a640d6beda60c7818d7d11021512c09082ad0a300b5080252a1a6a
+  up axis / toes point to                        +z / -y
+  NOTE  up axis is +z, not +y: the fit turns the file into our frame (turn.py)
+  NOTE  toes point to -y, not +z: the fit turns the file into our frame (turn.py)
+film: 7548076 bytes  sha256 53608b2bc6527de5d26a69585df7dedb9da1eb8a8bdbab71a7ddf5df8af37d18  second build SAME  against repo.hostedFileMaxMb 10 (10,0
+rough: 4232868 bytes  sha256 a88999b94c4ccafa1e40cb83dfc2f6c43533fc41a8eec5c19d78cee16e027dac  second build SAME  against repo.hostedFileMaxMb 10 (10,
+film body: 54997 triangles against the budget of 55038: within
+exit 0
+  PREP turned into our frame: +z up in the file
+  film, z up against y up: SAME bytes
+  rough, z up against y up: SAME bytes
+== the same file with x up, turned exactly
+  EXACT TURN /tmp/gen/pass5/test_x_exact.glb up along x 18816344 bytes; 2 accessors turned
+  18816344 bytes, sha256 dd20ae26e4e01f705d6e37131b876c3b29c20a8b4da579fd845fc1eca48f81c1
+  up axis / toes point to                        +x / +y
+  NOTE  up axis is +x, not +y: the fit turns the file into our frame (turn.py)
+  NOTE  toes point to +y, not +z: the fit turns the file into our frame (turn.py)
+film: 7548076 bytes  sha256 53608b2bc6527de5d26a69585df7dedb9da1eb8a8bdbab71a7ddf5df8af37d18  second build SAME  against repo.hostedFileMaxMb 10 (10,0
+rough: 4232868 bytes  sha256 a88999b94c4ccafa1e40cb83dfc2f6c43533fc41a8eec5c19d78cee16e027dac  second build SAME  against repo.hostedFileMaxMb 10 (10,
+film body: 54997 triangles against the budget of 55038: within
+exit 0
+  PREP turned into our frame: +x up in the file
+  film, x up against y up: SAME bytes
+  rough, x up against y up: SAME bytes
+done 8:22 PM MT; axis test: all four files the SAME bytes as the y-up build's

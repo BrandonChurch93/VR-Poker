@@ -1,0 +1,9 @@
+/tmp/gen/sal_body_apose_fb.hy2mv.shape.glb: OK
+man sal  standing 1.494 m  base /tmp/gen/base  mode pass2  out /tmp/gen/pass5/standin_unjoined
+film: 6133680 bytes  sha256 541a8d2977945d9fafcebaacbfa66c3f972be28b528abf5101215468afc939c8  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 3866320
+  film colour: projected, not generated; images in the file 1: base colour 2048x2048 572,557 bytes
+rough: 4242724 bytes  sha256 d16fffc85316f11b8fc3c0e8cf4e76b84f1dd602124221db79f647f14297ff60  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 5757276
+  rough colour: projected, not generated; images in the file 1: base colour 1024x1024 185,821 bytes
+rough body, not joined: 5 meshes with 5 materials, 22300 triangles
+film body: 54967 triangles against the budget of 55038: within
+exit 0

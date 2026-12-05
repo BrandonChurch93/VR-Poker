@@ -1,0 +1,732 @@
+{
+ "file": "sal-body.gen.rough.glb",
+ "sha256": "98441c5af05093a5f8907d097073e8f789ec4771b7125d0bbf5b1c6285c81dba",
+ "bytes": 4232364,
+ "triangles": {
+  "sal_body": 1656,
+  "sal_gen_cloth": 8234
+ },
+ "trianglesTotal": 9890,
+ "points": 6018,
+ "texture": {
+  "px": [
+   1024,
+   1024
+  ],
+  "bytes": 266372,
+  "kind": "the file's images baked onto a layout made for the thinned mesh, saved as JPEG",
+  "bake": {
+   "points": 449742,
+   "triangles": 150000,
+   "frame": "mesh data with its node's place",
+   "framesTried": {
+    "mesh data with its node's place": 2.714
+   },
+   "frameRule": "median distance in mm from 4,000 points of the thinned mesh to the nearest delivered point",
+   "normals": "the file's own",
+   "pointsWithUvOutside0to1": 0,
+   "searchPoints": 1437422,
+   "settings": {
+    "nearest": 8,
+    "opposedCostM": 0.004,
+    "longEdgeM": 0.008
+   },
+   "pagePx": [
+    1024,
+    1024
+   ],
+   "layoutRows": 1008,
+   "texelsCovered": 585127,
+   "shareOfThePageCovered": 0.5669,
+   "fromTheThinnedMeshToTheDeliveredSurfaceMm": {
+    "median": 0.341,
+    "p99": 5.146,
+    "worst": 10.84
+   },
+   "texelsReadFromAFaceTurnedTheOtherWay": 261,
+   "layout": {
+    "angleDeg": 66.0,
+    "islandMargin": 0.004,
+    "marginMethod": "FRACTION",
+    "checkPx": 1024,
+    "nearPx": 1.5,
+    "apartM": 0.01,
+    "rounds": [
+     {
+      "texelsWithTwoPlaces": 205,
+      "trianglesProjectedAgain": 19
+     },
+     {
+      "texelsWithTwoPlaces": 0,
+      "trianglesProjectedAgain": 0
+     }
+    ],
+    "by": "Blender 5.3.0 uv.smart_project, then uv.average_islands_scale and uv.pack_islands where a part lay over another",
+    "shareOfThePage": 0.5509
+   },
+   "normal": {
+    "readBackOffDeg": {
+     "median": 0.167,
+     "p99": 0.3,
+     "worst": 66.97
+    },
+    "tiltFromTheThinnedMeshDeg": {
+     "median": 9.64,
+     "p99": 57.83
+    },
+    "texelsWithNoFrame": 0,
+    "fileScaleBakedIn": 1.0,
+    "frames": "three.js's frame for a file with no tangents on both surfaces (UV slopes over the surface, green up the image); read back = the page's 8-bit value turned into space again, before JPEG"
+   }
+  },
+  "images": 3,
+  "otherMaps": {
+   "normal": {
+    "px": [
+     1024,
+     1024
+    ],
+    "bytes": 398370,
+    "sharedPage": "image 1 of the file"
+   },
+   "metallicRoughness": {
+    "px": [
+     1024,
+     1024
+    ],
+    "bytes": 29340,
+    "sharedPage": "image 2 of the file"
+   },
+   "occlusion": {
+    "px": [
+     1024,
+     1024
+    ],
+    "bytes": 29340,
+    "sharedPage": "image 2 of the file"
+   }
+  },
+  "imageSettings": {
+   "Q_COLOUR": 88,
+   "Q_MAPS": 90,
+   "MAP_PX": 0
+  },
+  "fileOwn": {
+   "materials": 1,
+   "images": 3,
+   "baseColor": {
+    "px": [
+     2048,
+     2048
+    ],
+    "mime": "image/png",
+    "bytes": 2542801,
+    "mode": "RGB",
+    "imageIndex": 0
+   },
+   "normal": {
+    "px": [
+     2048,
+     2048
+    ],
+    "mime": "image/png",
+    "bytes": 63514,
+    "mode": "RGB",
+    "imageIndex": 1,
+    "scale": 1.0
+   },
+   "metallicRoughness": {
+    "px": [
+     1024,
+     1024
+    ],
+    "mime": "image/png",
+    "bytes": 15960,
+    "mode": "RGB",
+    "imageIndex": 2
+   },
+   "occlusion": {
+    "px": [
+     1024,
+     1024
+    ],
+    "mime": "image/png",
+    "bytes": 15960,
+    "mode": "RGB",
+    "imageIndex": 2,
+    "strength": 1.0
+   },
+   "factors": {
+    "metallic": [
+     1.0
+    ],
+    "roughness": [
+     1.0
+    ],
+    "baseColor": []
+   },
+   "trianglesWithUvOutside0to1": 0,
+   "pagePx": [
+    1024,
+    1024
+   ],
+   "imageRowsOnPage": 1008,
+   "pointsAfterSeamSplit": 4266,
+   "pointsBefore": 3115,
+   "seamsOf": "the made layout"
+  },
+  "notCarried": []
+ },
+ "skeletonDigest": "af47bc5a02b5279f944d1791827b1142ff543caf90be62dc8309d63463b46965",
+ "performancesDigest": "f65b8c508873355092f8cf2ea54a5373b81c7a733897e10bc15218720ed3fe1a",
+ "performances": 143,
+ "sameAsBase": true,
+ "base": {
+  "file": "/tmp/gen/base/sal-body.rough.glb",
+  "sha256": "5ca6e35d2f49b8f43331fffa34ae9480737625b463a0056f7ef8ff5006bad8a6"
+ },
+ "caps": [
+  {
+   "rim": "arm_R",
+   "points": 22
+  },
+  {
+   "rim": "collar",
+   "points": 37
+  },
+  {
+   "rim": "arm_L",
+   "points": 23
+  }
+ ],
+ "kept": [
+  "sal_body",
+  "sal_ring",
+  "sal_shirt",
+  "sal_tie"
+ ],
+ "removed": [
+  "sal_jacket",
+  "sal_waistcoat",
+  "sal_trousers",
+  "sal_buttons",
+  "sal_pocket_square",
+  "sal_shoes"
+ ],
+ "stretchAlongBone": {
+  "spine_1": 1.0149,
+  "upper_arm_L": 1.0773,
+  "forearm_L": 1.1151,
+  "upper_arm_R": 1.0778,
+  "forearm_R": 1.1268,
+  "thigh_L": 1.1314,
+  "shin_L": 1.1462,
+  "thigh_R": 1.1295,
+  "shin_R": 1.1462
+ },
+ "shoulderMoveM": {
+  "_L": [
+   0.0562,
+   -0.0032,
+   0.1196
+  ],
+  "_R": [
+   -0.055,
+   0.0032,
+   0.1121
+  ]
+ },
+ "widen": 1.1801404471133987,
+ "mode": "pass2",
+ "envelope": {
+  "trunk": {
+   "handBuiltCellsWithPoints": 207,
+   "cells": 768,
+   "generatedCellsWithPoints": 14,
+   "ratioMean": 1.098,
+   "ratioLeast": 0.6,
+   "ratioMost": 1.408,
+   "generatedRadiusMeanM": 0.2498,
+   "handBuiltRadiusThereM": 0.2752
+  },
+  "upper_arm_L": {
+   "handBuiltCellsWithPoints": 1,
+   "cells": 176
+  },
+  "forearm_L": {
+   "handBuiltCellsWithPoints": 25,
+   "cells": 192,
+   "cuffRows": 3
+  },
+  "upper_arm_R": {
+   "handBuiltCellsWithPoints": 1,
+   "cells": 176
+  },
+  "forearm_R": {
+   "handBuiltCellsWithPoints": 25,
+   "cells": 192,
+   "cuffRows": 3
+  },
+  "shoulderCaps": {
+   "shoulder_L": {
+    "cellsWithBoth": 20,
+    "cells": 160,
+    "points": 381,
+    "ratioMeanWithin11cm": 0.994,
+    "ratioLeast": 0.6,
+    "ratioMost": 1.4,
+    "movedMostM": 0.0122
+   },
+   "shoulder_R": {
+    "cellsWithBoth": 18,
+    "cells": 160,
+    "points": 379,
+    "ratioMeanWithin11cm": 0.991,
+    "ratioLeast": 0.6,
+    "ratioMost": 1.041,
+    "movedMostM": 0.012
+   }
+  },
+  "eased": {
+   "lo": 0.9,
+   "hi": 99.0,
+   "rounds": 60,
+   "edges": 9266,
+   "edgesOutsideBefore": 360,
+   "edgesOutsideAfterBy5pct": 63,
+   "movedM": {
+    "mean": 0.0008,
+    "most": 0.0368,
+    "pointsOver5mm": 112
+   }
+  },
+  "settings": {
+   "EASE": 60,
+   "LO": 0.9,
+   "HI": 99.0,
+   "REST_W": 24,
+   "MU": 0.3,
+   "FINER": 2,
+   "FOREARM": 0.97,
+   "CUFF": 0.003,
+   "WINDOW": 1,
+   "DEPTH": 0.004,
+   "BALL": 1
+  },
+  "movedM": {
+   "mean": 0.0168,
+   "most": 0.1166
+  },
+  "underOurs": {
+   "readAt": "points no more than 3 mm apart; a piece's hidden share by points",
+   "cells": [
+    137,
+    180
+   ],
+   "cellsUnderOurs": 649,
+   "pointsPressedUnder": 30,
+   "deepestM": 0.0579,
+   "depthUnderOursM": 0.004,
+   "piecesOfOurs": [
+    {
+     "triangles": 2636,
+     "hiddenShare": 0.252,
+     "onTrunkFrontShare": 0.332,
+     "takenOut": 0
+    },
+    {
+     "triangles": 2504,
+     "hiddenShare": 0.379,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 2504,
+     "hiddenShare": 0.377,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 1056,
+     "hiddenShare": 0.222,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 118
+    },
+    {
+     "triangles": 460,
+     "hiddenShare": 0.229,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 113
+    },
+    {
+     "triangles": 460,
+     "hiddenShare": 0.225,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 113
+    },
+    {
+     "triangles": 396,
+     "hiddenShare": 0.285,
+     "onTrunkFrontShare": 0.333,
+     "takenOut": 0
+    },
+    {
+     "triangles": 332,
+     "hiddenShare": 0.775,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": "whole"
+    },
+    {
+     "triangles": 316,
+     "hiddenShare": 0.237,
+     "onTrunkFrontShare": 0.171,
+     "takenOut": 0
+    },
+    {
+     "triangles": 304,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 144,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 0.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 144,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 0.0,
+     "takenOut": 0
+    }
+   ],
+   "piecesOfOursCount": 12,
+   "trianglesOfOursTakenOut": 676,
+   "trianglesOfOursKept": 10580
+  }
+ },
+ "budget": {
+  "triangles": 55038,
+  "within": null
+ },
+ "weights": {
+  "forUnposing": "nearest 6 posed base cloth points, place + 0.05 x facing, 12 smoothing rounds",
+  "inTheFile": "nearest 6 points of the hand-built cloth (made finer) in our rest pose, place + 0.05 x facing + MU x part, REST_W smoothing rounds",
+  "bonesPerPoint": 4
+ },
+ "restBounds": [
+  [
+   -0.5537999868392944,
+   0.1639000028371811,
+   -0.23960000276565552
+  ],
+  [
+   0.5333999991416931,
+   1.2792999744415283,
+   0.5313000082969666
+  ]
+ ],
+ "meshes": 2,
+ "materials": 2,
+ "imagesInTheFile": 3,
+ "join": {
+  "mode": "cloth",
+  "parts": [
+   {
+    "mesh": "sal_ring",
+    "material": "sal_metal_ring",
+    "flatColourLinear": [
+     0.655931,
+     0.342392,
+     0.039682
+    ],
+    "roughness": 0.35,
+    "metal": 1.0,
+    "hadVertexColours": false,
+    "trianglesBefore": 64,
+    "pointsBefore": 63,
+    "thinned": false,
+    "triangles": 64,
+    "points": 63
+   },
+   {
+    "mesh": "sal_shirt",
+    "material": "sal_cloth_shirt",
+    "flatColourLinear": [
+     0.848088,
+     0.729347,
+     0.570482
+    ],
+    "roughness": 0.85,
+    "metal": 0.0,
+    "hadVertexColours": true,
+    "trianglesBefore": 8644,
+    "pointsBefore": 6270,
+    "trianglesPerSquareMetreAsked": 4293,
+    "thinned": true,
+    "triangles": 1442,
+    "points": 1226,
+    "pieces": [
+     {
+      "trianglesBefore": 2636,
+      "asked": 456,
+      "askDoubledTimes": 0,
+      "triangles": 456,
+      "handBuiltPointsToItWorstMm": 2.703,
+      "itsPointsToTheHandBuiltWorstMm": 1.472
+     },
+     {
+      "trianglesBefore": 2504,
+      "asked": 145,
+      "askDoubledTimes": 0,
+      "triangles": 144,
+      "handBuiltPointsToItWorstMm": 2.896,
+      "itsPointsToTheHandBuiltWorstMm": 1.814
+     },
+     {
+      "trianglesBefore": 2504,
+      "asked": 145,
+      "askDoubledTimes": 0,
+      "triangles": 144,
+      "handBuiltPointsToItWorstMm": 3.459,
+      "itsPointsToTheHandBuiltWorstMm": 1.174
+     },
+     {
+      "trianglesBefore": 396,
+      "asked": 94,
+      "askDoubledTimes": 1,
+      "triangles": 94,
+      "handBuiltPointsToItWorstMm": 3.507,
+      "itsPointsToTheHandBuiltWorstMm": 2.904
+     },
+     {
+      "trianglesBefore": 316,
+      "asked": 316,
+      "askDoubledTimes": 0,
+      "triangles": 316,
+      "handBuiltPointsToItWorstMm": 0.0,
+      "itsPointsToTheHandBuiltWorstMm": 0.0
+     },
+     {
+      "trianglesBefore": 144,
+      "asked": 144,
+      "askDoubledTimes": 0,
+      "triangles": 144,
+      "handBuiltPointsToItWorstMm": 0.0,
+      "itsPointsToTheHandBuiltWorstMm": 0.0
+     },
+     {
+      "trianglesBefore": 144,
+      "asked": 144,
+      "askDoubledTimes": 0,
+      "triangles": 144,
+      "handBuiltPointsToItWorstMm": 0.0,
+      "itsPointsToTheHandBuiltWorstMm": 0.0
+     }
+    ],
+    "sharpEdgeDeg": 60.0,
+    "askedAgainOverMm": 5.0,
+    "thinnedPointsToTheHandBuiltSurfaceMm": {
+     "median": 0.041,
+     "p99": 1.814,
+     "worst": 2.904
+    },
+    "handBuiltPointsToTheThinnedSurfaceMm": {
+     "median": 0.131,
+     "p99": 2.424,
+     "worst": 3.507
+    },
+    "weightsAndColours": "read off the hand-built surface at the nearest place of the same piece, 4 bones a point"
+   },
+   {
+    "mesh": "sal_tie",
+    "material": "sal_cloth_tie",
+    "flatColourLinear": [
+     0.178868,
+     0.043234,
+     0.125967
+    ],
+    "roughness": 0.46,
+    "metal": 0.0,
+    "hadVertexColours": true,
+    "trianglesBefore": 1936,
+    "pointsBefore": 1432,
+    "trianglesPerSquareMetreAsked": 7320,
+    "thinned": true,
+    "triangles": 496,
+    "points": 378,
+    "pieces": [
+     {
+      "trianglesBefore": 938,
+      "asked": 346,
+      "askDoubledTimes": 0,
+      "triangles": 345,
+      "handBuiltPointsToItWorstMm": 4.095,
+      "itsPointsToTheHandBuiltWorstMm": 0.692
+     },
+     {
+      "trianglesBefore": 347,
+      "asked": 62,
+      "askDoubledTimes": 0,
+      "triangles": 62,
+      "handBuiltPointsToItWorstMm": 1.19,
+      "itsPointsToTheHandBuiltWorstMm": 0.879
+     },
+     {
+      "trianglesBefore": 347,
+      "asked": 62,
+      "askDoubledTimes": 0,
+      "triangles": 61,
+      "handBuiltPointsToItWorstMm": 1.618,
+      "itsPointsToTheHandBuiltWorstMm": 0.878
+     },
+     {
+      "trianglesBefore": 304,
+      "asked": 28,
+      "askDoubledTimes": 0,
+      "triangles": 28,
+      "handBuiltPointsToItWorstMm": 3.087,
+      "itsPointsToTheHandBuiltWorstMm": 1.682
+     }
+    ],
+    "sharpEdgeDeg": 60.0,
+    "askedAgainOverMm": 5.0,
+    "thinnedPointsToTheHandBuiltSurfaceMm": {
+     "median": 0.2,
+     "p99": 1.183,
+     "worst": 1.682
+    },
+    "handBuiltPointsToTheThinnedSurfaceMm": {
+     "median": 0.233,
+     "p99": 2.683,
+     "worst": 4.095
+    },
+    "weightsAndColours": "read off the hand-built surface at the nearest place of the same piece, 4 bones a point"
+   }
+  ],
+  "factorsOfTheMaterial": {
+   "roughness": 1.0,
+   "metallic": 1.0
+  },
+  "roughnessPage": "the file's own, a part's values on its patch",
+  "colour": "a part's flat colour times its vertex colours, as vertex colours of the one mesh (the generated cloth's are 1, 1, 1); its patch on the page is white",
+  "patches": [
+   {
+    "part": "sal_ring",
+    "uv": [
+     0.0546875,
+     0.9921875
+    ],
+    "wanted": {
+     "baseColor": [
+      255,
+      255,
+      255
+     ],
+     "roughness": 0.34901960784313724,
+     "metal": 1.0
+    },
+    "asked": {
+     "roughness": 0.3499999940395355,
+     "metal": 1.0
+    },
+    "read": {
+     "baseColor": [
+      255.0,
+      255.0,
+      255.0
+     ],
+     "roughness": 0.349,
+     "metal": 1.0,
+     "normal": [
+      128.0,
+      127.0,
+      254.0
+     ]
+    }
+   },
+   {
+    "part": "sal_shirt",
+    "uv": [
+     0.0703125,
+     0.9921875
+    ],
+    "wanted": {
+     "baseColor": [
+      255,
+      255,
+      255
+     ],
+     "roughness": 0.8509803921568627,
+     "metal": 0.0
+    },
+    "asked": {
+     "roughness": 0.8500000238418579,
+     "metal": 0.0
+    },
+    "read": {
+     "baseColor": [
+      255.0,
+      255.0,
+      255.0
+     ],
+     "roughness": 0.851,
+     "metal": 0.0,
+     "normal": [
+      128.0,
+      127.0,
+      254.0
+     ]
+    }
+   },
+   {
+    "part": "sal_tie",
+    "uv": [
+     0.0859375,
+     0.9921875
+    ],
+    "wanted": {
+     "baseColor": [
+      255,
+      255,
+      255
+     ],
+     "roughness": 0.4588235294117647,
+     "metal": 0.0
+    },
+    "asked": {
+     "roughness": 0.46000000834465027,
+     "metal": 0.0
+    },
+    "read": {
+     "baseColor": [
+      255.0,
+      255.0,
+      255.0
+     ],
+     "roughness": 0.4588,
+     "metal": 0.0,
+     "normal": [
+      128.0,
+      127.0,
+      254.0
+     ]
+    }
+   }
+  ],
+  "mesh": "sal_gen_cloth",
+  "noShadowAskedOf": [
+   "sal_body"
+  ],
+  "draws": {
+   "mainPass": 2,
+   "lampShadowPass": 1,
+   "rule": "one draw a mesh primitive; the shadow count holds once the loader reads the node's extras.castShadow (false on the skin mesh); the loader as it stands lets every mesh cast"
+  },
+  "budget": {
+   "triangles": 10000,
+   "within": true
+  }
+ }
+}

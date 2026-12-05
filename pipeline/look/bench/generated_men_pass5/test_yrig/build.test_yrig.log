@@ -1,0 +1,9 @@
+/tmp/gen/pass5/test_yrig.glb: sha256 ae37f6137a68d82b6941e7482aeb1541828820ba70d77ffecd8869a653afc113 (27814844 bytes), not checked against a record
+man sal  standing 1.494 m  base /tmp/gen/base  mode pass2  out /tmp/gen/pass5/b_test_yrig
+film: 7548076 bytes  sha256 53608b2bc6527de5d26a69585df7dedb9da1eb8a8bdbab71a7ddf5df8af37d18  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 2451924
+  film colour: the file's images baked onto a layout made for the thinned mesh, saved as JPEG; images in the file 3: base colour 2048x2048 708,895 bytes; normal 2048x2048 1,142,530 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+rough: 4232868 bytes  sha256 a88999b94c4ccafa1e40cb83dfc2f6c43533fc41a8eec5c19d78cee16e027dac  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 5767132
+  rough colour: the file's images baked onto a layout made for the thinned mesh, saved as JPEG; images in the file 3: base colour 1024x1024 268,251 bytes; normal 1024x1024 396,994 bytes; metallicRoughness+occlusion 1024x1024 29,340 bytes
+rough body, joined: 2 meshes with 2 materials (sal_body 1656, sal_gen_cloth 8234); draws 2 in the main pass, 1 in the lamp's shadow pass once the loader reads extras.castShadow; 9890 triangles against 10000: within
+film body: 54997 triangles against the budget of 55038: within
+exit 0
