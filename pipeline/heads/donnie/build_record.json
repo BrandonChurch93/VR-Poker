@@ -117,6 +117,14 @@
     "the bag of the lower lid: a roll of skin under the lid's edge stands forward (F3 laugh)",
     "the crease under that roll, between it and the cheek"
    ],
+   "browDownLeft": [
+    "the scowl's brow: its inner end goes down and a little in (the template takes the outer end down and in instead; F3 scowl)",
+    "the scowl's brow: its outer end keeps its height and its place"
+   ],
+   "browDownRight": [
+    "the scowl's brow: its inner end goes down and a little in (the template takes the outer end down and in instead; F3 scowl)",
+    "the scowl's brow: its outer end keeps its height and its place"
+   ],
    "mouthSmileLeft": [
     "the laugh's one fold: from the wing of the nose out and down past the corner of the mouth, the cheek standing over it (F3 laugh)"
    ],
@@ -254,7 +262,7 @@
  "names": 67,
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 9016948,
+  "bytes": 9029556,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -599,20 +607,20 @@
    "squeezedShare": 0.0277
   },
   "browDownLeft": {
-   "worstStretch": 3.456,
-   "worstSqueeze": 0.317,
-   "stretch99": 1.261,
-   "squeeze01": 0.695,
-   "stretchedShare": 0.011,
-   "squeezedShare": 0.0263
+   "worstStretch": 3.455,
+   "worstSqueeze": 0.226,
+   "stretch99": 1.4,
+   "squeeze01": 0.678,
+   "stretchedShare": 0.0219,
+   "squeezedShare": 0.0291
   },
   "browDownRight": {
-   "worstStretch": 3.425,
-   "worstSqueeze": 0.28,
-   "stretch99": 1.261,
-   "squeeze01": 0.697,
-   "stretchedShare": 0.0111,
-   "squeezedShare": 0.026
+   "worstStretch": 3.423,
+   "worstSqueeze": 0.21,
+   "stretch99": 1.403,
+   "squeeze01": 0.678,
+   "stretchedShare": 0.0219,
+   "squeezedShare": 0.0289
   },
   "browInnerUp": {
    "worstStretch": 1.73,
@@ -1347,7 +1355,7 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2845352,
+  "bytes": 2851008,
   "blenderPoints": {
    "head": 4789,
    "teeth_upper": 293,

@@ -17,7 +17,7 @@ Built by script from text. Nothing here is drawn by hand and no file is edited a
 
 ```
 bash pipeline/blender/install.sh
-git clone https://github.com/ICT-VGL/ICT-FaceKit .tools/templates/ICT-FaceKit      # MIT licence; commit da5f95a6 was used
+git clone https://github.com/USC-ICT/ICT-FaceKit .tools/templates/ICT-FaceKit      # MIT licence; commit da5f95a6 was used
 .tools/blender/blender --background --python pipeline/heads/donnie/build_head.py -- --out out/work/donnie_head
 cp out/work/donnie_head/donnie-head.*.glb public/assets/men/
 cp out/work/donnie_head/build_record.json pipeline/heads/donnie/

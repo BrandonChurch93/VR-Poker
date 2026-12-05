@@ -2239,6 +2239,54 @@
      2.6,
      0
     ]
+   },
+   {
+    "shape": "browDown",
+    "sides": true,
+    "what": "the scowl's brow: its inner end goes down and a little in (the template takes the outer end down and in instead; F3 scowl)",
+    "at": [
+     16,
+     -30,
+     22
+    ],
+    "radius": [
+     11,
+     40,
+     13
+    ],
+    "push": [
+     -2.0,
+     -1.0,
+     -9.0
+    ],
+    "over": [
+     -3,
+     17
+    ]
+   },
+   {
+    "shape": "browDown",
+    "sides": true,
+    "what": "the scowl's brow: its outer end keeps its height and its place",
+    "at": [
+     60,
+     -10,
+     24
+    ],
+    "radius": [
+     15,
+     45,
+     15
+    ],
+    "push": [
+     8.5,
+     5.0,
+     8.0
+    ],
+    "over": [
+     5,
+     13
+    ]
    }
   ],
   "folds": [
