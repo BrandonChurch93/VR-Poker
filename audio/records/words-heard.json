@@ -17882,6 +17882,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:34 AM MT",
    "file": "out/work/sound/rest-cuts/A7.10.take1/A7.10.wav"
+  },
+  "cabe30e00a594f188e8493dda11bae330084ed9d5facaf502ce9e91b26c43966:small.en": {
+   "text": "I'm good.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.929
+    },
+    {
+     "w": "good.",
+     "start": 0.42,
+     "end": 0.6,
+     "p": 0.975
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:34 AM MT",
+   "file": "audio/voice/source/A5.11.take1.wav"
+  },
+  "86303d173683945467dfb0229b95e66bef12a666861b99ec202dc93d79ec35cf:small.en": {
+   "text": "I'm good.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.939
+    },
+    {
+     "w": "good.",
+     "start": 0.26,
+     "end": 0.46,
+     "p": 0.977
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:34 AM MT",
+   "file": "out/work/sound/rest-cuts/A5.11.take1/A5.11.wav"
   }
  },
  "rows": {
@@ -23804,6 +23844,46 @@
      "guy",
      "takes",
      "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:34 AM MT"
+  },
+  "A5.11": {
+   "id": "A5.11",
+   "piece": "rest9",
+   "take": "A5.11.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I'm good.",
+   "cut": {
+    "file": "audio/voice/source/A5.11.take1.wav",
+    "start": 0.15,
+    "end": 1.06
+   },
+   "sha256": "86303d1736839454",
+   "first": {
+    "model": "small.en",
+    "heard": "I'm good.",
+    "pass": true,
+    "want": [
+     "im",
+     "good"
+    ],
+    "got": [
+     "im",
+     "good"
     ],
     "missing": [],
     "twice": [],

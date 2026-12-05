@@ -4356,6 +4356,44 @@
     ]
    }
   },
+  "A5.11": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A5.11",
+     "seconds": 0.91,
+     "loop": null,
+     "lufs": -19.9,
+     "peakDb": -4.7,
+     "index": 0,
+     "id": "A5.11",
+     "take": 1,
+     "source": "audio/voice/cuts/A5.11.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 0.79
+    },
+    "firstWordAfterSound": 0.06,
+    "words": [
+     {
+      "w": "I'm",
+      "start": 0.09,
+      "end": 0.17
+     },
+     {
+      "w": "good.",
+      "start": 0.25,
+      "end": 0.57
+     }
+    ]
+   }
+  },
   "A5.13": {
    "kind": "line",
    "pieces": [
@@ -33272,6 +33310,79 @@
      "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
      "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
     ]
+   },
+   {
+    "id": "A5.11",
+    "piece": "A5.11",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A5.11.wav",
+    "gainDb": 0,
+    "seconds": 0.91,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.79
+     },
+     "firstWordAfterSound": 0.06,
+     "words": [
+      {
+       "w": "I'm",
+       "start": 0.09,
+       "end": 0.17
+      },
+      {
+       "w": "good.",
+       "start": 0.25,
+       "end": 0.57
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A5.11.ogg",
+      "bytes": 8309,
+      "sha256": "7cb91c1e3b3922c3",
+      "seconds": 0.91,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 43680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.910 s on disk against 0.910 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.7 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -19.9,
+      "timing": "public/audio/opus/voice/A5.11.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A5.11.mp3",
+      "bytes": 7700,
+      "sha256": "66793b227ea3b761",
+      "seconds": 0.91,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 43680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.910 s on disk against 0.910 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.6 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.3,
+      "timing": "public/audio/mp3/voice/A5.11.json"
+     }
+    }
    },
    {
     "id": "A5.13",
