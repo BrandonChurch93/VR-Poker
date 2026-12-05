@@ -11,7 +11,7 @@ The sheet is read from a COPY, never from references/approved. Each picture gets
 The numbers. The lids' gap at the ball's middle: rays from the front (along -z of the head) through the eyeball's middle
 x, every 0.05 mm of height; the gap is the longest run of rays that meet the eyeball (radius fit.eyeballRadiusM about its
 node's place) before any skin (_PART 0) of the head; its top and bottom are heights from the ball's middle. Read on the
-film file at rest and with the tick's shapes summed as the page sums them (the eyeballs not turned). The lower lid's
+film file at rest and with the tick's shapes summed as the page sums them (a ball's own turn does not enter this reading). The lower lid's
 share: the rise of the gap's bottom over the gap's closing. Skin inside the ball: skin points nearer the ball's middle
 than its radius.
 """
@@ -21,6 +21,8 @@ from PIL import Image
 
 WORK, SHEETS, OUT, PICK, BEFORE = sys.argv[1:6]
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import eye_turn  # noqa: E402
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 T = json.load(open(os.path.join(HERE, "tripo.json"))); PRF = T["proof"]; R = T["fit"]["eyeballRadiusM"]
 GREY = (128, 128, 128)
@@ -111,7 +113,7 @@ LIDS = {k: lids(os.path.join(d, "vince-head.film.glb")) for k, d in DIRS.items()
 _m = re.search(r"eyeTurnDegrees:\s*\{([^}]*)\}", open(os.path.join(ROOT, "src", "faces", "live.ts")).read())
 TURN = {k.strip(): float(v) for k, v in (x.split(":") for x in _m.group(1).split(","))} if _m else None
 sh_ = PK["shapes"]
-EYES = {"note": "where the irises point at the tick with the eyes' own turn: the tick's eyeLook weights times the degrees an eyeball turns at 1 (STATED by the weights and the table named; the eyeballs are NOT turned in these pictures)",
+EYES = {"note": "where the irises point at the tick with the eyes' own turn: the tick's eyeLook weights times the degrees an eyeball turns at 1 (by the weights and the table named; each eyeball IS turned by its two angles in these pictures, by eye_turn.py, as the game's applyFace turns it)",
         "eyeLookWeights": {k: v for k, v in sh_.items() if k.startswith("eyeLook")}, "degreesAtOne": TURN, "degreesAtOneFrom": "src/faces/live.ts eyeTurnDegrees",
         "degrees": {k: round(v * TURN[next(d for d in ("in", "out", "up", "down") if k[7:].lower().startswith(d))], 2) for k, v in sh_.items() if k.startswith("eyeLook")} if TURN else None}
 
@@ -163,7 +165,7 @@ panel = f2.crop((FP["at"][0] * w2, FP["at"][1] * h2, FP["at"][0] * w2 + w2, FP["
 ref = sheet_at(panel, PRF["frontMetresAPixel"], FP["eyeMidPx"], mpp, (eye_col, eye_row), tuple(S))
 fronts = [Image.open(os.path.join(DIRS["before"], f"stills_{PICK}", "film_front.png")).convert("RGB"), Image.open(os.path.join(WORK, f"stills_{PICK}", "film_front.png")).convert("RGB"), ref]
 STILL = {"engine": "Cycles, CPU", "light": LIGHT, "metresPerPixel": mpp, "sheetEyeLineRow": eye_row, "samples": SH["now"]["samples"], "views": SH["now"]["views"], "shapesWorn": SH["now"]["shapesWorn"], "shapesAskedAndNotInTheFile": SH["now"]["shapesAskedAndNotInTheFile"]}
-WHAT = f"the film tier of the fitted head wearing the shapes of the pick '{PICK}' of the faces' player, alone, from the front through the old head's proof camera (the head not pitched, the eyeballs not turned), "
+WHAT = f"the film tier of the fitted head wearing the shapes of the pick '{PICK}' of the faces' player, alone, from the front through the old head's proof camera (the head not pitched; each eyeball turned by the two angles its eyeLook weights stand for), "
 n = f"{P8}_{NM}_proof_camera_film_front_left_{B8}_middle_{P8}_right_F2_{PANEL}_panel.jpg"
 row_of(fronts).save(os.path.join(OUT, n), quality=90)
 record(n, WHAT + f"left: the build of the commit {BEFORE}. middle: the build of this commit. right: a copy of F2's {PANEL} panel at the same scale with its eye line on the same row.", STILL)
@@ -174,7 +176,7 @@ n = f"{P8}_{NM}_proof_camera_film_front_the_eyes_x2_rows_{B8}_{P8}_F2_{PANEL}_pa
 col_of([x.crop(box).resize(((box[2] - box[0]) * 2, (box[3] - box[1]) * 2), Image.LANCZOS) for x in fronts]).save(os.path.join(OUT, n), quality=90)
 record(n, WHAT + f"a band of 190 by 70 mm about the eye line at twice the size. rows from the top: the build of the commit {BEFORE}; the build of this commit; a copy of F2's {PANEL} panel at the same scale.", STILL | {"bandPx": list(box)})
 SEAT = {"engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree", "light": "the game's own light at the scratch worktree's commit; skin, eye white and hair colour from the seat are the light's", "game": G,
-        "headBoneBackDeg": -PK["headPitchDeg"], "notApplied": "the tick's turn of the head (yaw), the body's action of the tick, the eyeballs' own turn"}
+        "headBoneBackDeg": -PK["headPitchDeg"], "eyeballsTurnedDeg": eye_turn.turns(PK["shapes"]), "notApplied": "the tick's turn of the head (yaw), the body's action of the tick"}
 num = {}
 for k, d in DIRS.items():
     num[k] = {}

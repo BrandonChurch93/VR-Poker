@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # A face the faces' player gives (lead's B1023 (4): the laugh, the smile, the blink; not posed by hand) on the fitted
 # head, beside F2 and from the seat; and, with a folder of an earlier build, jawOpen at 1 from the seat on both builds.
-#   bash pipeline/heads/vince/tripo/laugh_proof.sh <his file, outside the tree> <scratch worktree of the game with src/world/bench/holes.mjs> <pick: laughPeak | smile | blink> [samples] [folder of an earlier build: vince-head.film.glb, vince-head.rough.glb, fit_head.json] [that build's full commit]
+#   bash pipeline/heads/vince/tripo/laugh_proof.sh <his file, outside the tree> <scratch worktree of the game; holes.mjs is copied into its src/world/bench> <pick: laughPeak | smile | blink> [samples] [folder of an earlier build: vince-head.film.glb, vince-head.rough.glb, fit_head.json] [that build's full commit]
 # Commit the code first: the records name the commit and its count of changes. At most two render processes at a time.
 # The sheets are copied to /tmp first; nothing reads references/approved after that. His file never enters the tree.
 set -euo pipefail
@@ -23,9 +23,11 @@ JAW='{"jawOpen": {"shapes": {"jawOpen": 1}}}'
 FACES="$(python3 -c "
 import json, sys
 p = json.load(open(sys.argv[1]))['picks'][sys.argv[2]]
-f = {sys.argv[2]: {'shapes': p['shapes']}}
+sys.path.insert(0, 'pipeline/heads/vince/tripo'); import eye_turn
+f = {sys.argv[2]: {'shapes': p['shapes'], 'eyes': eye_turn.turns(p['shapes'])}}
 if sys.argv[3]: f['jawOpen'] = {'shapes': {'jawOpen': 1}}
 print(json.dumps(f))" "$WORK/laugh.json" "$PICK" "$BEFORE")"
+cp pipeline/heads/vince/tripo/holes.mjs "$GAME/src/world/bench/holes.mjs"
 seat() { # <folder with the two files> <out folder> <faces>
   cp "$ROOT/$1/vince-head.rough.glb" public/assets/men/vince-head.rough.glb; cp "$ROOT/$1/vince-head.film.glb" public/assets/men/vince-head.film.glb
   for t in film rough; do
@@ -46,7 +48,7 @@ import json, subprocess, sys
 g, out = sys.argv[1:3]
 def git(*a): return subprocess.run(["git", *a], cwd=g, capture_output=True, text=True).stdout.strip()
 json.dump({"scratchWorktreeCommit": git("rev-parse", "HEAD"), "scratchWorktreeChanged": git("status", "--porcelain", "--untracked-files=no").splitlines(),
-           "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, untracked there) and the head's two files replaced by this build's; the shapes are set on the head as given, the head bone is not turned or pitched",
+           "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, copied there from pipeline/heads/vince/tripo/holes.mjs of this commit) and the head's two files replaced by this build's; the shapes are set on the head as given and each eyeball is turned by the two angles its eyeLook weights stand for (eye_turn.py); the head bone is not turned or pitched",
            "placeM": [0, 1.2, 0.9], "aimM": [-0.83, 1.285, 0.0], "fovDeg": 16.67}, open(out, "w"), indent=1)
 P
 python3 pipeline/heads/vince/tripo/pair_laugh.py "$WORK" "$SHEETS" "$OUT" "$PICK" ${BEFORE:+"$BEFORE_COMMIT"}

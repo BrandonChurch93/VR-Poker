@@ -1,0 +1,179 @@
+#!/usr/bin/env node
+// holes.mjs (vince_head_builder, a measuring tool; the proof scripts copy it into the scratch worktree of the game at
+// src/world/bench/holes.mjs, from where its imports resolve): Vince's head on his body in the game's
+// scene from nine places, at three faces: pixels of the head file where a triangle's back is the first hit, and of those
+// the pixels where no front of the head lies behind (the room or the body shows through).
+import { writeFileSync, mkdirSync } from "node:fs";
+import { args, openPage, pngOf } from "../../../tools/lib/page.mjs";
+import { config } from "../../../tools/lib/paths.mjs";
+const a = args(); const cfg = config();
+const tier = a.flag("tier", "rough"); const out = a.flag("out", "/tmp/vh/holes"); const W = 960, H = 960, TW = 1536, TH = 1536, HALF = 0.288;
+mkdirSync(out, { recursive: true });
+const faces = JSON.parse(a.flag("faces"));
+const seat = [0, 1.2, 0.9];
+const places = [["seat", seat]];
+for (const dx of [-0.30, 0.30]) for (const dy of [-0.15, 0.15]) for (const dz of [-0.35, 0.10])
+  places.push([`corner_x${dx > 0 ? "plus" : "minus"}30_y${dy > 0 ? "plus" : "minus"}15_z${dz < 0 ? "forward35" : "back10"}`, [seat[0] + dx, seat[1] + dy, seat[2] + dz]]);
+const three = (t) => (t ? t.split(",").map(Number) : null);
+const one = a.flag("place") ? { place: three(a.flag("place")), aim: three(a.flag("aim")), fov: Number(a.flag("fov")), name: a.flag("name", "one") } : null;
+if (one && !a.flag("add")) places.length = 0;
+if (a.flag("only")) { const keep = a.flag("only").split(","); for (let i = places.length - 1; i >= 0; i--) if (!keep.some((k) => places[i][0].includes(k))) places.splice(i, 1); }
+if (one) places.push([one.name, one.place, one]);
+const { page, close } = await openPage({ width: W, height: H, tier, seed: cfg.seed, query: { preset: "hand.before-draw", lamp: "1" } });
+const rows = [];
+try {
+  await page.evaluate(async ({ seed }) => { const t = await window.vrPoker.makeTake({ preset: "hand.before-draw", seed }); await window.vrPoker.loadTake(t.text); }, { seed: cfg.seed });
+  await page.evaluate(() => window.vrPoker.still("room.v1", 33));
+  const centre = await page.evaluate(() => { const d = window.__dbg; const h = d.g.scene.getObjectByName("vince_head"); d.g.scene.updateMatrixWorld(true); const b = new d.THREE.Box3().setFromObject(h); const v = b.getCenter(new d.THREE.Vector3()); return [v.x, v.y, v.z, b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z]; });
+  if (a.flag("noshadow")) await page.evaluate(() => { const d = window.__dbg; d.g.scene.traverse((o) => { if (o.isLight) o.castShadow = false; }); });
+  if (a.flag("nonormalmap")) await page.evaluate(() => { const d = window.__dbg; const h = d.g.scene.getObjectByName("vince_head"); h.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) { if (m.normalMap) { m.normalMap = null; m.needsUpdate = true; } } }); });
+  console.log("head box centre, min, max", centre.map((x) => x.toFixed(3)).join(","));
+  for (const [pn, place, o] of places) {
+    for (const [fname, face] of Object.entries(faces)) {
+      const aim = o ? o.aim : [centre[0], centre[1], centre[2]];
+      const dist = Math.hypot(place[0] - aim[0], place[1] - aim[1], place[2] - aim[2]);
+      const fov = o ? o.fov : 2 * Math.atan(HALF / dist) * 180 / Math.PI;
+      await page.evaluate(({ place, aim, fov }) => { const c = window.__dbg.g.camera; c.position.set(...place); c.up.set(0, 1, 0); c.lookAt(...aim); c.fov = fov; c.aspect = 1; c.updateProjectionMatrix(); c.updateMatrixWorld(true); }, { place, aim, fov });
+      const r = await page.evaluate(({ face, W, H, probeAt, PUSH, wantNormals, twoAt }) => {
+        const d = window.__dbg, T = d.THREE, g = d.g, R = d.renderer;
+        const head = g.scene.getObjectByName("vince_head");
+        const meshes = []; head.traverse((o) => { if (o.isMesh) meshes.push(o); });
+        // the face
+        const keptInfl = meshes.map((m) => (m.morphTargetInfluences ? m.morphTargetInfluences.slice() : null));
+        for (const m of meshes) if (m.morphTargetDictionary) for (const [k, i] of Object.entries(m.morphTargetDictionary)) m.morphTargetInfluences[i] = face.shapes[k] ?? 0;
+        // the head thrown back: the bones head and neck turned about his left-right axis, in the room
+        const mount = head.parent; let hb = mount; while (hb && hb.name !== "head") hb = hb.parent; const nb = hb ? hb.parent : null;
+        const kept = [hb, nb].map((b) => (b ? b.quaternion.clone() : null));
+        const turn = (b, deg) => {
+          if (!b || !deg) return;
+          head.updateWorldMatrix(true, false);
+          const axis = new T.Vector3(1, 0, 0).applyQuaternion(head.getWorldQuaternion(new T.Quaternion())).normalize();
+          const q = new T.Quaternion().setFromAxisAngle(axis, -deg * Math.PI / 180);
+          const w = b.getWorldQuaternion(new T.Quaternion()); const pw = b.parent.getWorldQuaternion(new T.Quaternion());
+          b.quaternion.copy(pw.invert().multiply(q.multiply(w)));
+          b.updateWorldMatrix(false, true);
+        };
+        turn(nb, face.neckBackDeg || 0); turn(hb, face.headBackDeg || 0);
+        // the eyeballs turned by the face's own angles (face.eyes.left / .right: yawToHisLeftDeg, pitchDownDeg), as the game
+        // turns them (src/faces/head.ts applyFace: the ball's rest turn times Euler(pitch, yaw, 0, "YXZ"))
+        const balls = ["eyeball_L", "eyeball_R"].map((n) => head.getObjectByName(n)); const keptBalls = balls.map((b) => (b ? b.quaternion.clone() : null));
+        balls.forEach((b, i) => { const e = face.eyes && face.eyes[i ? "right" : "left"]; if (b && e) b.quaternion.multiply(new T.Quaternion().setFromEuler(new T.Euler((e.pitchDownDeg || 0) * Math.PI / 180, (e.yawToHisLeftDeg || 0) * Math.PI / 180, 0, "YXZ"))); });
+        // the head turned about the room's upright toward a place: "player" (the seat) or "sal" (his head), by the head bone alone
+        let turnedDeg = 0;
+        if (face.turnTo && hb) {
+          let target = null;
+          if (face.turnTo === "player") target = new T.Vector3(0, 1.2, 0.9);
+          else { let o = null; g.scene.traverse((x) => { if (!o && /^sal.*head/i.test(x.name)) o = x; }); if (o) target = new T.Box3().setFromObject(o).getCenter(new T.Vector3()); }
+          if (target) {
+            head.updateWorldMatrix(true, false);
+            const fwd = new T.Vector3(0, 0, 1).applyQuaternion(head.getWorldQuaternion(new T.Quaternion())); const to = target.clone().sub(head.getWorldPosition(new T.Vector3()));
+            let da = Math.atan2(to.x, to.z) - Math.atan2(fwd.x, fwd.z); while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+            const lim = (face.turnMostDeg ?? 70) * Math.PI / 180; da = Math.max(-lim, Math.min(lim, da));
+            const q = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), da);
+            const w = hb.getWorldQuaternion(new T.Quaternion()); const pw = hb.parent.getWorldQuaternion(new T.Quaternion());
+            hb.quaternion.copy(pw.invert().multiply(q.multiply(w))); hb.updateWorldMatrix(false, true);
+            turnedDeg = da * 180 / Math.PI;
+          }
+        }
+        g.scene.updateMatrixWorld(true);
+        const was = meshes.map((m) => m.material); const sides = meshes.map((m) => [].concat(m.material).map((x) => x.side));
+        const rt = new T.WebGLRenderTarget(W, H); const px = () => { const b = new Uint8Array(W * H * 4); R.readRenderTargetPixels(rt, 0, 0, W, H, b); return b; };
+        const draw = () => { R.setRenderTarget(rt); R.clear(); R.render(g.scene, g.camera); R.setRenderTarget(null); return px(); };
+        const facings = meshes.map((m, i) => { const f = new T.MeshBasicMaterial({ side: T.DoubleSide, toneMapped: false, fog: false }); const bl = ((i + 1) * 20 / 255).toFixed(4);
+          f.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace(/}\s*$/, "gl_FragColor = gl_FrontFacing ? vec4(0.0,1.0,0.0,1.0) : vec4(1.0,0.0," + bl + ",1.0); }"); }; f.customProgramCacheKey = () => "facing" + i; return f; });
+        // the same, with every back set 1e-6 of the depth's range farther: a back that only ties with a front at an outline loses
+        const facings2 = meshes.map((m, i) => { const f = new T.MeshBasicMaterial({ side: T.DoubleSide, toneMapped: false, fog: false }); const bl = ((i + 1) * 20 / 255).toFixed(4);
+          f.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace(/}\s*$/, "gl_FragColor = gl_FrontFacing ? vec4(0.0,1.0,0.0,1.0) : vec4(1.0,0.0," + bl + ",1.0); gl_FragDepth = gl_FrontFacing ? gl_FragCoord.z : gl_FragCoord.z + " + PUSH + "; }"); }; f.customProgramCacheKey = () => "facingpushed" + PUSH + i; return f; });
+        meshes.forEach((m, i) => { m.material = facings2[i]; }); const A2 = draw();
+        let back2 = 0, through2 = 0;
+        const fronts = new T.MeshBasicMaterial({ side: T.FrontSide, toneMapped: false, fog: false, color: 0x0000ff });
+        meshes.forEach((m, i) => { m.material = facings[i]; }); const A = draw();
+        for (const m of meshes) m.material = fronts; const B = draw();
+        // the head alone, fronts only as the game draws it: everything else of the scene that draws is hidden for this one pass
+        const inHead = new Set(); head.traverse((o) => inHead.add(o));
+        const hidden = []; g.scene.traverse((o) => { if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && !inHead.has(o) && o.visible) { o.visible = false; hidden.push(o); } });
+        const bg = g.scene.background; g.scene.background = new T.Color(0x000000);
+        const C = draw(); g.scene.background = bg; for (const o of hidden) o.visible = true;
+        const solo = new Uint8ClampedArray(W * H * 4);
+        for (let i = 0; i < W * H; i++) { const o = i * 4; const y = H - 1 - Math.floor(i / W), x = i % W, t = (y * W + x) * 4; const on = C[o] === 0 && C[o + 1] === 0 && C[o + 2] === 255; solo[t] = solo[t + 1] = solo[t + 2] = on ? 255 : 0; solo[t + 3] = 255; }
+        const c2 = document.createElement("canvas"); c2.width = W; c2.height = H; c2.getContext("2d").putImageData(new ImageData(solo, W, H), 0, 0); const soloUrl = c2.toDataURL("image/png");
+        meshes.forEach((m, i) => { m.material = was[i]; });
+        // the shaded normals (the normal picture and the points' normals as the game's own skin material would use them), in the camera's frame
+        const toUrl = (buf) => { const im = new Uint8ClampedArray(W * H * 4); for (let y = 0; y < H; y++) im.set(buf.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4); const cc = document.createElement("canvas"); cc.width = W; cc.height = H; cc.getContext("2d").putImageData(new ImageData(im, W, H), 0, 0); return cc.toDataURL("image/png"); };
+        let normalsUrl = null, skinUrl = null, normalInfo = null, twoSided = null, partsUrl = null;
+        if (wantNormals) {
+          const nm = meshes.map((m, i) => { const o = [].concat(was[i])[0]; const f = new T.MeshNormalMaterial({ side: T.FrontSide }); if (o.normalMap) { f.normalMap = o.normalMap; f.normalScale.copy(o.normalScale); } return f; });
+          meshes.forEach((m, i) => { m.material = nm[i]; }); const NB = draw(); for (let i = 0; i < W * H; i++) NB[i * 4 + 3] = 255; normalsUrl = toUrl(NB);
+          const wh = new T.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, fog: false }), bk = new T.MeshBasicMaterial({ color: 0x000000, toneMapped: false, fog: false });
+          meshes.forEach((m, i) => { m.material = [].concat(was[i])[0].name === "clay_head" ? wh : bk; }); const SB = draw(); for (let i = 0; i < W * H; i++) { const on = SB[i * 4] === 255 && SB[i * 4 + 1] === 255 && SB[i * 4 + 2] === 255; SB[i * 4] = SB[i * 4 + 1] = SB[i * 4 + 2] = on ? 255 : 0; SB[i * 4 + 3] = 255; } skinUrl = toUrl(SB);
+          normalInfo = meshes.map((m, i) => { const o = [].concat(was[i])[0]; return { mesh: m.name, material: o.name, normalMap: o.normalMap ? [o.normalMap.image.width, o.normalMap.image.height, o.normalMap.generateMipmaps, o.normalMap.flipY, o.normalMap.channel] : null, normalScale: o.normalScale ? o.normalScale.toArray() : null, map: o.map ? [o.map.image.width, o.map.image.height] : null, tangents: !!m.geometry.attributes.tangent }; });
+          { const pm = new T.MeshBasicMaterial({ toneMapped: false, fog: false, side: T.FrontSide }); pm.onBeforeCompile = (s) => { s.vertexShader = "attribute float _part;\nvarying float vPart;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvPart = _part;"); s.fragmentShader = "varying float vPart;\n" + s.fragmentShader.replace(/}\s*$/, "gl_FragColor = vec4(vec3((floor(vPart + 0.5) + 1.0) * 20.0 / 255.0), 1.0); }"); }; pm.customProgramCacheKey = () => "parts";
+            const k0 = new T.MeshBasicMaterial({ color: 0x000000, toneMapped: false, fog: false });
+            meshes.forEach((m, i) => { m.material = m.geometry.attributes._part ? pm : k0; }); const PB = draw(); for (let i = 0; i < W * H; i++) PB[i * 4 + 3] = 255; partsUrl = toUrl(PB); pm.dispose(); k0.dispose(); }
+          meshes.forEach((m, i) => { m.material = was[i]; }); nm.forEach((f) => f.dispose()); wh.dispose(); bk.dispose();
+        }
+        let wireUrl = null;
+        if (wantNormals) {
+          // which lines are whose: the head's triangles white, the body's (the skinned meshes on the head's bones) orange, the rest dim blue; hidden lines removed
+          const others = []; g.scene.traverse((o) => { if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && !inHead.has(o) && o.visible) others.push(o); });
+          const keepM = others.map((o) => o.material); const gone = [];
+          const mk = (c, w) => new T.MeshBasicMaterial({ color: c, wireframe: w, toneMapped: false, fog: false, polygonOffset: !w, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+          const fH = mk(0x303030, false), fB = mk(0x3a1c00, false), fO = mk(0x000818, false), wH = mk(0xffffff, true), wB = mk(0xff8000, true), wO = mk(0x2040a0, true);
+          const isBody = (o) => o.isSkinnedMesh && o.skeleton && hb && o.skeleton.bones.includes(hb);
+          meshes.forEach((m) => { m.material = fH; }); others.forEach((o) => { if (o.isMesh) o.material = isBody(o) ? fB : fO; else { o.visible = false; gone.push(o); } });
+          const bg2 = g.scene.background; g.scene.background = new T.Color(0x000000);
+          R.setRenderTarget(rt); R.clear(); R.render(g.scene, g.camera);
+          const ac = R.autoClear; R.autoClear = false; g.scene.background = null;
+          meshes.forEach((m) => { m.material = wH; }); others.forEach((o) => { if (o.isMesh) o.material = isBody(o) ? wB : wO; });
+          R.render(g.scene, g.camera); R.autoClear = ac; R.setRenderTarget(null); g.scene.background = bg2;
+          const WB = px(); for (let i = 0; i < W * H; i++) WB[i * 4 + 3] = 255; wireUrl = toUrl(WB);
+          meshes.forEach((m, i) => { m.material = was[i]; }); others.forEach((o, i) => { o.material = keepM[i]; }); for (const o of gone) o.visible = true;
+          for (const f of [fH, fB, fO, wH, wB, wO]) f.dispose();
+        }
+        if (twoAt) {
+          // the lit picture at one pixel and its 8 neighbours, the materials as the file has them and then two-sided
+          const at = () => { const b = draw(); const o = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const q = ((H - 1 - (twoAt[1] + dy)) * W + twoAt[0] + dx) * 4; o.push([b[q], b[q + 1], b[q + 2]]); } return { o, b }; };
+          const one = at(); const keepSide = meshes.map((m) => [].concat(m.material).map((x) => x.side));
+          meshes.forEach((m) => [].concat(m.material).forEach((x) => { x.side = T.DoubleSide; x.needsUpdate = true; })); const two = at();
+          meshes.forEach((m, i) => [].concat(m.material).forEach((x, k) => { x.side = keepSide[i][k]; x.needsUpdate = true; }));
+          let differ = 0; const where = []; for (let i = 0; i < W * H; i++) { const q = i * 4; if (one.b[q] !== two.b[q] || one.b[q + 1] !== two.b[q + 1] || one.b[q + 2] !== two.b[q + 2]) { differ++; if (where.length < 40) where.push([i % W, H - 1 - Math.floor(i / W), [one.b[q], one.b[q + 1], one.b[q + 2]], [two.b[q], two.b[q + 1], two.b[q + 2]]]); } }
+          twoSided = { at: twoAt, oneSided9: one.o, twoSided9: two.o, pixelsOfTheFrameThatDiffer: differ, where };
+        }
+        // the lit picture as the game's materials draw it at this face (straight to the canvas)
+        R.render(g.scene, g.camera); const lit = R.domElement.toDataURL("image/png");
+        const ties = []; let headPx = 0, back = 0, through = 0; const by = {}; const names = meshes.map((m) => m.name + "/" + [].concat(was[meshes.indexOf(m)]).map((x) => x.name).join("+")); const box = [W, H, -1, -1]; const mask = new Uint8ClampedArray(W * H * 4);
+        for (let i = 0; i < W * H; i++) {
+          const o = i * 4; const isHead = (A[o] === 0 && A[o + 1] === 255 && A[o + 2] === 0) || (A[o] === 255 && A[o + 1] === 0 && A[o + 2] > 0 && A[o + 2] % 20 === 0 && A[o + 2] <= 20 * meshes.length);
+          const y = H - 1 - Math.floor(i / W), x = i % W, t = (y * W + x) * 4;
+          mask[t + 3] = 255;
+          if (!isHead) { mask[t] = mask[t + 1] = mask[t + 2] = 40; continue; }
+          headPx++;
+          const isBack = A[o] === 255;
+          const frontBehind = B[o] === 0 && B[o + 1] === 0 && B[o + 2] === 255;
+          if (isBack) { back++; if (!frontBehind) through++; const n = names[Math.round(A[o + 2] / 20) - 1] ?? "?"; by[n] = by[n] || [0, 0]; by[n][0]++; if (!frontBehind) by[n][1]++; if (x < box[0]) box[0] = x; if (y < box[1]) box[1] = y; if (x > box[2]) box[2] = x; if (y > box[3]) box[3] = y; }
+          if (A2[o] === 255) { back2++; if (!frontBehind) through2++; const nb9 = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const q = ((H - 1 - (y + dy)) * W + x + dx) * 4; nb9.push([A2[q], A2[q + 1], A2[q + 2], C[q + 2]]); } ties.push({ x, y, mesh: names[Math.round(A2[o + 2] / 20) - 1], frontBehind, headAlone: [C[o], C[o + 1], C[o + 2]], nb9 }); }
+          mask[t] = isBack ? 255 : 0; mask[t + 1] = isBack ? (frontBehind ? 255 : 0) : 150; mask[t + 2] = 0;
+        }
+        // which triangle: a ray through each such pixel's middle, both sides counted, the three nearest hits
+        const rc = new T.Raycaster();
+        for (const t of ties) { rc.setFromCamera(new T.Vector2((t.x + 0.5) / W * 2 - 1, 1 - (t.y + 0.5) / H * 2), g.camera); const hits = [];
+          meshes.forEach((m, i) => { const keep = m.material; m.material = facings[i]; for (const h of rc.intersectObject(m, false)) hits.push({ mesh: names[i], d: +h.distance.toFixed(6), tri: h.faceIndex, abc: [h.face.a, h.face.b, h.face.c], facesCamera: h.face.normal.clone().transformDirection(m.matrixWorld).dot(rc.ray.direction) < 0, at: h.point.toArray().map((v) => +v.toFixed(5)), local: m.worldToLocal(h.point.clone()).toArray().map((v) => +v.toFixed(5)) }); m.material = keep; });
+          hits.sort((p, q) => p.d - q.d); t.hits = hits.slice(0, 4); }
+        const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").putImageData(new ImageData(mask, W, H), 0, 0);
+        const maskUrl = c.toDataURL("image/png");
+        // put back
+        meshes.forEach((m, i) => { if (keptInfl[i]) for (let k = 0; k < keptInfl[i].length; k++) m.morphTargetInfluences[k] = keptInfl[i][k]; });
+        [hb, nb].forEach((b, i) => { if (b && kept[i]) b.quaternion.copy(kept[i]); }); balls.forEach((b, i) => { if (b && keptBalls[i]) b.quaternion.copy(keptBalls[i]); }); g.scene.updateMatrixWorld(true); rt.dispose(); facings.forEach((f) => f.dispose()); facings2.forEach((f) => f.dispose()); fronts.dispose();
+        const probe = (probeAt || []).map(([x, y]) => { const o = ((H - 1 - y) * W + x) * 4; return { x, y, facing: [A[o], A[o + 1], A[o + 2]], facingBackPushed: [A2[o], A2[o + 1], A2[o + 2]], frontsOnlyInScene: [B[o], B[o + 1], B[o + 2]], frontsOnlyHeadAlone: [C[o], C[o + 1], C[o + 2]] }; });
+        return { turnedDeg, wireUrl, partsUrl, normalsUrl, skinUrl, normalInfo, twoSided, ties, probe, headPx, back, through, back2, through2, near: g.camera.near, far: g.camera.far, by, box: back ? box : null, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null], lit, maskUrl, soloUrl };
+      }, { face, wantNormals: !!a.flag("normals"), twoAt: a.flag("twosided") ? a.flag("twosided").split(",").map(Number) : null, PUSH: a.flag("push", "1e-6"), W: o ? W : TW, H: o ? H : TH, probeAt: a.flag("probe") ? a.flag("probe").split(";").map((t) => t.split(",").map(Number)) : [] });
+      const stem = `${tier}.${fname}.${pn}`;
+      writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); writeFileSync(`${out}/${stem}.mask.png`, pngOf(r.maskUrl)); writeFileSync(`${out}/${stem}.solo.png`, pngOf(r.soloUrl));
+      if (r.normalsUrl) { writeFileSync(`${out}/${stem}.normals.png`, pngOf(r.normalsUrl)); writeFileSync(`${out}/${stem}.skin.png`, pngOf(r.skinUrl)); if (r.partsUrl) writeFileSync(`${out}/${stem}.parts.png`, pngOf(r.partsUrl)); } if (r.wireUrl) writeFileSync(`${out}/${stem}.wire.png`, pngOf(r.wireUrl));
+      const row = { normalInfo: r.normalInfo, twoSided: r.twoSided, ties: r.ties, probe: r.probe, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), headPixels: r.headPx, mmPerPixel: +(2 * HALF * 1000 / TW).toFixed(3), backFirst: r.back, nothingOfTheHeadBehind: r.through, backFirstWhenATieGoesToTheFront: r.back2, ofThoseNothingBehind: r.through2, cameraNearFar: [r.near, r.far], byMesh: r.by, boxOfBacks: r.box, meshes: r.meshes, sides: r.sides, bones: r.bones };
+      row.turnedDeg = r.turnedDeg;
+      rows.push(row); console.log(JSON.stringify(row));
+    }
+  }
+} finally { await close(); }
+writeFileSync(`${out}/${tier}${one ? "." + one.name : ""}${a.flag("only") ? ".part" : ""}.rows.json`, JSON.stringify(rows, null, 1));

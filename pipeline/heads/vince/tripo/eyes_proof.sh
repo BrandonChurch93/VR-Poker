@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One face of the faces' player on two builds of the fitted head (an earlier commit's and this one's): beside F2 through
 # the proof camera, and from the seat at 3x on both tiers with the head's pitch of that tick on the head bone.
-#   bash pipeline/heads/vince/tripo/eyes_proof.sh <his file, outside the tree> <scratch worktree of the game with src/world/bench/holes.mjs> <pick: laughPeak | smile | blink> <samples> <folder of the earlier build: vince-head.film.glb, vince-head.rough.glb, fit_head.json> <its full commit>
+#   bash pipeline/heads/vince/tripo/eyes_proof.sh <his file, outside the tree> <scratch worktree of the game; holes.mjs is copied into its src/world/bench> <pick: laughPeak | smile | blink> <samples> <folder of the earlier build: vince-head.film.glb, vince-head.rough.glb, fit_head.json> <its full commit>
 # Commit the code first: the records name the commit and its count of changes. At most two render processes at a time
 # (one Blender and one page). The sheet is copied to /tmp first. His file never enters the tree.
 set -euo pipefail
@@ -19,11 +19,14 @@ fi
 if [ ! -f "$WORK/laugh.json" ]; then
   ( cd "$GAME" && npx tsx "$ROOT/pipeline/heads/vince/tripo/laugh_faces.ts" "$ROOT/$WORK/laugh.json" > "$ROOT/$WORK/laugh.log" 2>&1 )
 fi
-# the face: the tick's shapes and the tick's pitch of the head (the player's pitch is down when over 0; headBackDeg is back when over 0)
+# the face: the tick's shapes, the tick's pitch of the head (the player's pitch is down when over 0; headBackDeg is back
+# when over 0) and each eyeball's two angles from the tick's eyeLook weights
 FACES="$(python3 -c "
 import json, sys
 p = json.load(open(sys.argv[1]))['picks'][sys.argv[2]]
-print(json.dumps({sys.argv[2]: {'shapes': p['shapes'], 'headBackDeg': -p['headPitchDeg']}}))" "$WORK/laugh.json" "$PICK")"
+sys.path.insert(0, 'pipeline/heads/vince/tripo'); import eye_turn
+print(json.dumps({sys.argv[2]: {'shapes': p['shapes'], 'headBackDeg': -p['headPitchDeg'], 'eyes': eye_turn.turns(p['shapes'])}}))" "$WORK/laugh.json" "$PICK")"
+cp pipeline/heads/vince/tripo/holes.mjs "$GAME/src/world/bench/holes.mjs"
 seat() { # <folder with the two files> <out folder>
   ( cd "$GAME"
     cp "$ROOT/$1/vince-head.rough.glb" public/assets/men/vince-head.rough.glb; cp "$ROOT/$1/vince-head.film.glb" public/assets/men/vince-head.film.glb
@@ -43,7 +46,7 @@ import json, subprocess, sys
 g, out = sys.argv[1:3]
 def git(*a): return subprocess.run(["git", *a], cwd=g, capture_output=True, text=True).stdout.strip()
 json.dump({"scratchWorktreeCommit": git("rev-parse", "HEAD"), "scratchWorktreeChanged": git("status", "--porcelain", "--untracked-files=no").splitlines(),
-           "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, untracked there) and the head's two files replaced by each build's in turn; the shapes are set on the head as given and the head bone is pitched by the tick's pitch; the tick's turn of the head, the body's action of the tick and the eyeballs' own turn are NOT applied",
+           "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, copied there from pipeline/heads/vince/tripo/holes.mjs of this commit) and the head's two files replaced by each build's in turn; the shapes are set on the head as given and the head bone is pitched by the tick's pitch; each eyeball is turned by the two angles its eyeLook weights stand for (eye_turn.py); the tick's turn of the head and the body's action of the tick are NOT applied",
            "placeM": [0, 1.2, 0.9], "aimM": [-0.83, 1.285, 0.0], "fovDeg": 16.67}, open(out, "w"), indent=1)
 P
 python3 pipeline/heads/vince/tripo/pair_eyes.py "$WORK" "$SHEETS" "$OUT" "$PICK" "$BEFORE_COMMIT"
