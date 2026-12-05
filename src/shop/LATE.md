@@ -119,3 +119,12 @@ on Dec 4, 2026:
   `world.shop.did: { event, man }[]`, emptied every tick in the pattern of `gone` and `made`, read by a man's
   scene on tick N + 1. Either is an edit outside the shop's folders (`src/game` or `src/core/world.ts` and
   `src/core/CONTRACT.md`).
+- RULED (the lead, B381, point 3): way (1), no new field. Not done yet; it is the commit after the talk's.
+- The talk's change (B369), not yet committed (Dec 4, 2026, 02:02 sandbox UTC): written with its test file
+  (14 tests, 8 breaks on purpose, each failing its tests: MEASURED). A run of the talk's and the shop's test
+  files with it had 2 failed of 465 (MEASURED): `tests/talk-moments.test.ts` (the moment `D3.m05` came up only by
+  chance in one of the twenty-four paper nights, seed 19, once; those nights hold events of the shop and are now
+  said in another order; set off on purpose in a night with no event of the shop it is still said, for Sal and
+  for Donnie: MEASURED) and `tests/shop.wiring.test.ts` (after eighteen uses two ticks apart no line of part G
+  started in 600 ticks; the four lines that started were of C9, H1, A9, A7; the cause is being read). Neither test
+  is changed in a pushed commit yet.
