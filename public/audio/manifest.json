@@ -3911,6 +3911,74 @@
     ]
    }
   },
+  "A1.11": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A1.11",
+     "seconds": 2.3,
+     "loop": null,
+     "lufs": -16.7,
+     "peakDb": -2,
+     "index": 0,
+     "id": "A1.11",
+     "take": 1,
+     "source": "audio/voice/cuts/A1.11.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.18
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "We're",
+      "start": 0.04,
+      "end": 0.202
+     },
+     {
+      "w": "all",
+      "start": 0.262,
+      "end": 0.383
+     },
+     {
+      "w": "waiting",
+      "start": 0.444,
+      "end": 0.746
+     },
+     {
+      "w": "on",
+      "start": 0.827,
+      "end": 0.868
+     },
+     {
+      "w": "your",
+      "start": 0.928,
+      "end": 1.049
+     },
+     {
+      "w": "ten,",
+      "start": 1.15,
+      "end": 1.412
+     },
+     {
+      "w": "new",
+      "start": 1.554,
+      "end": 1.675
+     },
+     {
+      "w": "guy.",
+      "start": 1.775,
+      "end": 2.139
+     }
+    ]
+   }
+  },
   "A2.01": {
    "kind": "line",
    "pieces": [
@@ -33174,6 +33242,123 @@
     "listenFirst": [
      "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"guy.\" (score 0, at 2.109 to 2.169 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
     ]
+   },
+   {
+    "id": "A1.11",
+    "piece": "A1.11",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A1.11.wav",
+    "gainDb": 0,
+    "seconds": 2.3,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.18
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "ten,",
+       "by": 0.13,
+       "timing": 1.28,
+       "tool": 1.15
+      },
+      "end": {
+       "w": "your",
+       "by": 0.071,
+       "timing": 1.12,
+       "tool": 1.049
+      }
+     },
+     "words": [
+      {
+       "w": "We're",
+       "start": 0.04,
+       "end": 0.202
+      },
+      {
+       "w": "all",
+       "start": 0.262,
+       "end": 0.383
+      },
+      {
+       "w": "waiting",
+       "start": 0.444,
+       "end": 0.746
+      },
+      {
+       "w": "on",
+       "start": 0.827,
+       "end": 0.868
+      },
+      {
+       "w": "your",
+       "start": 0.928,
+       "end": 1.049
+      },
+      {
+       "w": "ten,",
+       "start": 1.15,
+       "end": 1.412
+      },
+      {
+       "w": "new",
+       "start": 1.554,
+       "end": 1.675
+      },
+      {
+       "w": "guy.",
+       "start": 1.775,
+       "end": 2.139
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A1.11.ogg",
+      "bytes": 21738,
+      "sha256": "78a8972fcc18672a",
+      "seconds": 2.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 110400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.300 s on disk against 2.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -16.7,
+      "timing": "public/audio/opus/voice/A1.11.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A1.11.mp3",
+      "bytes": 18836,
+      "sha256": "c744b940912cc928",
+      "seconds": 2.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 110400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.300 s on disk against 2.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17,
+      "timing": "public/audio/mp3/voice/A1.11.json"
+     }
+    }
    },
    {
     "id": "A2.01",

@@ -19310,6 +19310,118 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:59 AM MT",
    "file": "out/work/sound/rest-cuts/A10.08.take1/A10.08.wav"
+  },
+  "9c2bdf982f7546ab4fe653cc5703f324648be99c94c26a83ad3b299e0308e375:small.en": {
+   "text": "We're all waiting on your ten, new guy.",
+   "words": [
+    {
+     "w": "We're",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.935
+    },
+    {
+     "w": "all",
+     "start": 0.3,
+     "end": 0.46,
+     "p": 0.994
+    },
+    {
+     "w": "waiting",
+     "start": 0.46,
+     "end": 0.72,
+     "p": 0.997
+    },
+    {
+     "w": "on",
+     "start": 0.72,
+     "end": 0.98,
+     "p": 0.996
+    },
+    {
+     "w": "your",
+     "start": 0.98,
+     "end": 1.12,
+     "p": 0.925
+    },
+    {
+     "w": "ten,",
+     "start": 1.12,
+     "end": 1.48,
+     "p": 0.51
+    },
+    {
+     "w": "new",
+     "start": 1.7,
+     "end": 1.74,
+     "p": 0.943
+    },
+    {
+     "w": "guy.",
+     "start": 1.74,
+     "end": 2.04,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:59 AM MT",
+   "file": "audio/voice/source/A1.11.take1.wav"
+  },
+  "10cd1e51c8d4160fc8496a2bef62e0ebf1e33b6e3fdf074e326e6bbe7725269e:small.en": {
+   "text": "We're all waiting on your 10, new guy.",
+   "words": [
+    {
+     "w": "We're",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.933
+    },
+    {
+     "w": "all",
+     "start": 0.24,
+     "end": 0.38,
+     "p": 0.993
+    },
+    {
+     "w": "waiting",
+     "start": 0.38,
+     "end": 0.64,
+     "p": 0.996
+    },
+    {
+     "w": "on",
+     "start": 0.64,
+     "end": 0.9,
+     "p": 0.996
+    },
+    {
+     "w": "your",
+     "start": 0.9,
+     "end": 1.02,
+     "p": 0.941
+    },
+    {
+     "w": "10,",
+     "start": 1.02,
+     "end": 1.38,
+     "p": 0.424
+    },
+    {
+     "w": "new",
+     "start": 1.62,
+     "end": 1.66,
+     "p": 0.949
+    },
+    {
+     "w": "guy.",
+     "start": 1.66,
+     "end": 1.96,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:00 AM MT",
+   "file": "out/work/sound/rest-cuts/A1.11.take1/A1.11.wav"
   }
  },
  "rows": {
@@ -25955,6 +26067,58 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:59 AM MT"
+  },
+  "A1.11": {
+   "id": "A1.11",
+   "piece": "rest9",
+   "take": "A1.11.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "We're all waiting on your ten, new guy.",
+   "cut": {
+    "file": "audio/voice/source/A1.11.take1.wav",
+    "start": 0.08,
+    "end": 2.38
+   },
+   "sha256": "10cd1e51c8d4160f",
+   "first": {
+    "model": "small.en",
+    "heard": "We're all waiting on your 10, new guy.",
+    "pass": true,
+    "want": [
+     "were",
+     "all",
+     "waiting",
+     "on",
+     "your",
+     "ten",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "were",
+     "all",
+     "waiting",
+     "on",
+     "your",
+     "ten",
+     "new",
+     "guy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:00 AM MT"
   }
  }
 }
