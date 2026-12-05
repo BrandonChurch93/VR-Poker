@@ -46,7 +46,7 @@ def save(name, still, ref, what, v, mpp, eye_row):
     can.save(p)
     json.dump({"made": NOW.strftime("%b %-d, %Y, %H:%M UTC"), "agent": "vince_head_builder", "commit": COMMIT, "changes": f"+{CHANGES} changes" if CHANGES else "0",
                "what": what, "engine": "Cycles, CPU", "samples": v["samples"], "weights": v["weights"], "metresPerPixel": mpp, "eyeLineRow": eye_row,
-               "light": "one soft area light from his upper left front, a dim even fill from all round, plain mid-grey behind",
+               "light": VJ["proofs"]["lightSaid"], "lamp": VJ["proofs"]["lamp"], "ground": VJ["proofs"]["groundRgb"],
                "sha256": hashlib.sha256(open(p, "rb").read()).hexdigest()}, open(p + ".record.json", "w"), indent=1)
     print(p)
 

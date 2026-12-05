@@ -57,7 +57,7 @@ for folder in SHOTS:
         rec = {"made": NOW.strftime("%b %-d, %Y, %H:%M UTC"), "agent": "vince_head_builder", "commit": COMMIT, "changes": f"+{CHANGES} changes" if CHANGES else "0",
                "face": face, "weights": v["weights"], "samples": v["samples"], "engine": "Cycles, CPU", "metresPerPixel": mpp, "eyeLineRow": eye_row,
                "panel": PANELS[face], "panelNote": PRE.get("morePanelNotes", {}).get(face),
-               "light": "one soft area light from his upper left front, a dim even fill from all round, plain mid-grey behind"}
+               "light": VJ["proofs"]["lightSaid"], "lamp": VJ["proofs"]["lamp"], "ground": VJ["proofs"]["groundRgb"]}
         if BEFORE != "none":
             bp = os.path.join(WORK, "pair", BEFORE, name + ".png")
             bj = json.load(open(os.path.join(WORK, "pair", BEFORE, name + ".json")))

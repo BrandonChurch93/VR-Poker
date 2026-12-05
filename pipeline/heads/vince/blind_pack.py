@@ -93,7 +93,7 @@ COMMIT = git("rev-parse", "HEAD")
 CHANGES = len([l for l in git("status", "--porcelain", "--untracked-files=no").splitlines() if l.strip()])
 NOW = datetime.datetime.now(datetime.timezone.utc)
 key = {"made": NOW.strftime("%b %-d, %Y, %H:%M UTC"), "agent": "vince_head_builder", "commit": COMMIT, "changes": f"+{CHANGES} changes" if CHANGES else "0",
-       "engine": "Cycles, CPU", "ground": VJ["proofs"]["groundRgb"], "light": "one soft area light from his upper left front, a dim even fill from all round",
+       "engine": "Cycles, CPU", "ground": VJ["proofs"]["groundRgb"], "light": VJ["proofs"]["lightSaid"], "lamp": VJ["proofs"]["lamp"],
        "layout": "each pair: Target on the left (a copy of the sheet's tile), the render on the right, both %d x %d, nothing between them, nothing written on them" % (W, Hh),
        "filmSha256": sha(os.path.join(ROOT, "public", "assets", "men", "vince-head.film.glb")), "pictures": {}}
 for code, face, view in SHOTS:
