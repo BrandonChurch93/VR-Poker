@@ -1,0 +1,42 @@
+{
+ "note": "One picture for looking at the neck: the head on Donnie's body as the player's seat sees it. The seat's numbers are worked from config/showcase.json (seat.eyeHeightM 1.2; the men's seated eyes 0.10 to 0.16 m above it, 0.13 taken; table 1.2 m across with 0.6 m reach, the men taken on a circle 0.95 m from its middle; Donnie 43.7 degrees off the line to Sal, facing the middle): 1.37 m from his eyes, 5.4 degrees under his eye line, 43.7 degrees round to his left. The light is the proofs' own. 6 px a mm: three times the proofs' 2.",
+ "body": "public/assets/men/donnie-body.film.glb",
+ "samples": 32,
+ "pxPerMm": 6.0,
+ "cameraM": 1.37,
+ "lensMm": 85,
+ "backdropGrey": 0.18,
+ "skyStrength": 3.6,
+ "groundSeenGrey": 0.578,
+ "bodyShown": true,
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0
+ },
+ "views": {
+  "seat_neck": {
+   "turnDeg": 43.7,
+   "riseDeg": -5.4,
+   "frameMm": [
+    300,
+    250
+   ],
+   "centreMm": [
+    0,
+    -165
+   ]
+  }
+ },
+ "mirrorLamp": {
+  "sizeM": 0.6,
+  "watts": 7,
+  "distM": 2.6,
+  "turnDeg": -15,
+  "riseDeg": 24
+ }
+}

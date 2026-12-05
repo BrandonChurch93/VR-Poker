@@ -598,7 +598,11 @@ def under_jaw(P, polys, part, skin_i, uj):
         P = out(P, on)
     d = np.linalg.norm(P - P0, axis=1)[fill]
     rec = dict(pointsBroughtOutOrSpread=int(len(fill)), meanMm=round(float(d.mean()), 1) if len(fill) else 0.0, mostMm=round(float(d.max()), 1) if len(fill) else 0.0)
+    UNDER_JAW_SPREAD.update(fill=fill, E=E, deg=deg)
     return P, rec
+
+
+UNDER_JAW_SPREAD = {}          # the points under_jaw() spread over its outline, for spreading their moves in the shapes the same way
 
 
 def build_core(T):
@@ -1056,6 +1060,25 @@ def build_core(T):
     fitted["presetLidsSettledInto"] = dict(carriers=D["presetLidCarriers"], lastRound=settled)
     names = templates.shape_names(CFG, "Donnie")
     shapes = {n: shapes[n] for n in names}
+    # the skin under the jaw was spread evenly over its outline, so rows that lay folded under the template's chin now
+    # lie side by side; each still carried the move of the place it came from, and with the jaw open the neighbours
+    # went different ways (a line under the chin in the laugh). Their moves are spread over the same points.
+    sr = D.get("underJaw", {}).get("shapesSpreadRounds", 0)
+    if sr and "fill" in UNDER_JAW_SPREAD:
+        fill, E_, deg_ = (UNDER_JAW_SPREAD[k] for k in ("fill", "E", "deg"))
+        spread = {}
+        for n in names:
+            d0 = shapes[n]
+            if np.abs(d0[fill]).max() < 0.05:
+                continue
+            d = d0.astype(float).copy()
+            for _ in range(sr):
+                L_ = np.zeros_like(d)
+                np.add.at(L_, E_[:, 0], d[E_[:, 1]]); np.add.at(L_, E_[:, 1], d[E_[:, 0]])
+                d[fill] += 0.5 * (L_[fill] / deg_[fill, None] - d[fill])
+            spread[n] = round(float(np.linalg.norm(d - d0, axis=1).max()), 2)
+            shapes[n] = d.astype(d0.dtype)
+        fitted["underJawMovesSpread"] = dict(rounds=sr, points=int(len(fill)), shapes=len(spread), mostChangedMm=max(spread.items(), key=lambda e: e[1]) if spread else None)
     fitted["lipsCarriedOffTeeth"] = lips.report
     # the body's neck (not this file's) stands up inside the head as a column whose front is nb["neckFrontAtYMm"]
     # behind the eye line's origin at the height of the mouth; anything of the mouth behind that would show the

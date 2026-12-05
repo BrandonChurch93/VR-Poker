@@ -100,6 +100,39 @@ def depth_inside(bvh, Q):
     return out, face
 
 
+def stretch_of(P, tris, shapes, over, under):
+    """worst and share of triangles stretched or squeezed, per shape at value 1."""
+    a, b, c = P[tris[:, 0]], P[tris[:, 1]], P[tris[:, 2]]
+
+    def frames(a, b, c):
+        e1, e2 = b - a, c - a
+        l1 = np.linalg.norm(e1, axis=1)
+        x2 = (e1 * e2).sum(1) / np.maximum(l1, 1e-9)
+        y2 = np.sqrt(np.maximum((e2 * e2).sum(1) - x2 * x2, 1e-12))
+        return l1, x2, y2
+    l1, x2, y2 = frames(a, b, c)
+    ok = (l1 * y2 > 0.02)          # slivers under a hundredth of a square millimetre say nothing
+    out = {}
+    for name, d in shapes.items():
+        if np.abs(d).max() == 0:
+            out[name] = dict(worstStretch=1.0, worstSqueeze=1.0, stretch99=1.0, squeeze01=1.0, stretchedShare=0.0, squeezedShare=0.0)
+            continue
+        m1, mx2, my2 = frames(a + d[tris[:, 0]], b + d[tris[:, 1]], c + d[tris[:, 2]])
+        # deformation gradient of each triangle in its own plane
+        f11 = m1 / np.maximum(l1, 1e-9)
+        f12 = (mx2 - f11 * x2) / np.maximum(y2, 1e-9)
+        f22 = my2 / np.maximum(y2, 1e-9)
+        tr = f11 * f11 + f12 * f12 + f22 * f22
+        det = f11 * f22
+        disc = np.sqrt(np.maximum(tr * tr / 4 - det * det, 0))
+        s1 = np.sqrt(tr / 2 + disc); s2 = np.sqrt(np.maximum(tr / 2 - disc, 0))
+        s1, s2 = s1[ok], s2[ok]
+        out[name] = dict(worstStretch=round(float(s1.max()), 3), worstSqueeze=round(float(s2.min()), 3),
+                         stretch99=round(float(np.percentile(s1, 99)), 3), squeeze01=round(float(np.percentile(s2, 1)), 3),
+                         stretchedShare=round(float((s1 > over).mean()), 4), squeezedShare=round(float((s2 < under).mean()), 4))
+    return out
+
+
 def main():
     base = arg("--head", os.path.join(ROOT, "public/assets/men/donnie-head"))
     rec_path = arg("--record", os.path.join(ROOT, "out/work/donnie_head/build_record.json"))
@@ -233,6 +266,37 @@ def main():
                          edgeOverTheLipLiftsClearMm=round(worst_lift[1], 2), edgeLiftShape=worst_lift[0],
                          hangingEndsWorstPartingFromSkinBeneathMm=round(worst_hang[1], 2), hangingEndsWorstShape=worst_hang[0],
                          hangingNote="the ends hang past the corners of the mouth; they are stuck to the upper lip and cheek, not to the skin under them, which drops with the jaw")
+    # shapes that are meant to be played together: the same measures on the sum (ARKit's mouthClose shuts the lips over an open jaw)
+    together = {}
+    for mix in D.get("playedTogether", [["jawOpen", "mouthClose"]]):
+        if any(n not in head["shapes"] for n in mix):
+            continue
+        d = sum(head["shapes"][n] for n in mix)
+        dm = sum((mu["shapes"][n] for n in mix if n in mu["shapes"]), np.zeros_like(mu["P"]))
+        bvh = bvh_of(HP + d, HT)
+        ds = (d[HT[ufi]] * uw[:, :, None]).sum(1)
+        sl = np.linalg.norm(dm - ds, axis=1)
+        mdep = depth_inside(bvh, mu["P"] + dm)[0]
+        und = mu_out & (mdep > TOL)
+        lift = mu_edge & on_lip
+        st_ = D["stretch"]
+        row = dict(mustacheSlideOnLipMm=round(float(sl[on_lip].max()), 2), mustacheSlideOnLipMeanMm=round(float(sl[on_lip].mean()), 2),
+                   mustacheEndsPartingMm=round(float(sl[~on_lip].max()), 2),
+                   mustachePointsUnderSkin=int(und.sum()), mustacheEdgeLiftMm=round(max(float((-mdep[lift]).max()), 0.0), 2),
+                   skinStretch=stretch_of(HP, HT, {"+": d}, st_["stretchedOver"], st_["squeezedUnder"])["+"],
+                   mustacheStretch=stretch_of(mu["P"], mu["tris"], {"+": dm}, st_["stretchedOver"], st_["squeezedUnder"])["+"],
+                   eachAlone={n: dict(mustacheSlideOnLipMm=per[n].get("mustacheSlideOnLipMm"),
+                                      skinStretch=stretch_of(HP, HT, {"+": head["shapes"][n]}, st_["stretchedOver"], st_["squeezedUnder"])["+"],
+                                      mustacheStretch=stretch_of(mu["P"], mu["tris"], {"+": mu["shapes"].get(n, np.zeros_like(mu["P"]))}, st_["stretchedOver"], st_["squeezedUnder"])["+"]) for n in mix})
+        inn = {}
+        for k in inner:
+            Pk = G[k]["P"] + sum((G[k]["shapes"][n] for n in mix if n in G[k]["shapes"]), np.zeros_like(G[k]["P"]))
+            dep, fc = depth_inside(bvh, Pk)
+            new = (dep > TOL) & (dep > rest_depth[k] + TOL) & ~lining_f[fc]
+            inn[k] = dict(points=int(new.sum()), deepestMm=round(float(dep[new].max()), 2) if new.any() else 0.0)
+        row["toothGumOrTongueInSkin"] = inn
+        together[" + ".join(mix)] = row
+    M["playedTogether"] = dict(note="each mix at value 1 of every shape in it, measured as one shape; skinStretch here is on every triangle of the file's head mesh (the mouth's lining with it), where the per-shape table is on the build's skin", mixes=together)
     # lids closed fully?
     Q = HP + head["shapes"]["eyeBlinkLeft"] + head["shapes"]["eyeBlinkRight"]
     bvh = bvh_of(Q, HT)
