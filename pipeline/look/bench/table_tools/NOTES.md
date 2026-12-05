@@ -394,3 +394,29 @@ again at 2720x1530).
   (57,708 triangles before: the props file's glass changed by 152). Its share is 20 and 45,000 (B371, 5).
 - A second glass with an orange column stands at Vince's and Donnie's places in room.v1: the men's own
   (B510 takes it away); the pink sheet on it is not the table's whiskey.
+
+Pass 25 (Dec 5, 2026): two dark shapes at the ashtray, and the three short lists of places.
+- The ash mound's skirt (code 97b057a0). The lathe closed the mound underneath; its lowest ring shared its
+  points with that cap and their smooth normals turned down, so the skirt drew near black. No cap now.
+  MEASURED on 1280x720 stills, lamp on, `hand.before-draw` frame 33, eye [-0.15, 1.02, 0.47], aim
+  [-0.15, 0.74, 0.20], fov 22, box x 605 to 674, y 412 to 429 (levels 0 to 255, mean of R, G, B):
+  film, before least 22, mean 54.5, 751 of 1,260 points under 60; after least 77, mean 119.5, 0 under 60;
+  rough, before least 7, mean 49.6, 781 under 60; after least 68, mean 120.1, 0 under 60.
+  Files: `table_pass25/ashtray_close_film.jpg`, `ashtray_close_rough.jpg`, `pair_ash_edge_3x.jpg`.
+- The joiner's patch (B556, 3) is ANOTHER shape and is NOT mended by that. In the view of the hands' still
+  (`table_pass25/seat_film.jpg`, x 1003 to 1030, y 505 to 520) the box reads the same before and after:
+  least 23, mean 79.4, 213 of 448 points under 60. Its cause, MEASURED on trial stills (not proofs; a line
+  of draw.ts changed for each, then put back): from the seat's eye at fov 5, aim [-0.1356, 0.755, 0.2434],
+  box x 600 to 669, y 325 to 379: as built least 19, mean 49.9; with the ashtray's glass throwing no thin
+  shade the same (19, 49.9); with the ashtray's glass taking no shadow on itself least 49, mean 93.9. So it
+  is the shadow of what lies in the ashtray (the near butt's cork end and the mound) drawn on the ashtray's
+  own see-through faces. A ray from the eye through the patch meets the outer wall and then the underside
+  of the base and nothing else (the base is solid there).
+  tests/table.pbr-and-budget.test.ts asks every see-through thing to take shadow; that line is not changed
+  without the lead's word. B598 (4) puts the patch with the ashtray's rebuild.
+- The three short lists (code 7b250f30): family D of src/scenes/table/serve-list.ts, the search run on T's
+  table with every seat's five cards lying in its row. MEASURED over the 60 tables of `PLAYED_NIGHTS`, by
+  the floor before -> after: peanuts 7 -> 0, firecrackers 7 -> 0, clippers 8 -> 0, camera 17 -> 0,
+  extinguisher 17 -> 0, boombox 60 -> 60 (no place on the felt, as ruled). What stood in the way: a card of
+  Donnie's row lies under the last stretch to the first place of each list, and no thing is lifted over a
+  card (`arcOver`).
