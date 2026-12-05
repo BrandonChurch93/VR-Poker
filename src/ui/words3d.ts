@@ -395,9 +395,12 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
           captionCard({ rows, face, speaker: caption.speaker, capPx, minWidthCaps }, c),
         );
         show(s, texture, card);
+        const texAspect = card.pixels.width / Math.max(1, card.pixels.height);
+        const drawHeightM = caption.place.heightM;
+        const drawWidthM = drawHeightM * texAspect;
         s.position.fromArray(caption.place.p);
         s.quaternion.fromArray(caption.place.q);
-        s.scale.set(caption.place.widthM, caption.place.heightM, 1);
+        s.scale.set(drawWidthM, drawHeightM, 1);
         const normal = turnByQ([0, 0, 1], caption.place.q);
         const body = captionBodies[i];
         if (body) {
@@ -408,7 +411,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
             caption.place.p[2] - normal[2] * backOff,
           );
           body.quaternion.fromArray(caption.place.q);
-          body.scale.set(caption.place.widthM, caption.place.heightM, CAPTION_THICKNESS_M);
+          body.scale.set(drawWidthM, drawHeightM, CAPTION_THICKNESS_M);
           body.visible = true;
         }
         if (roughUnlit) {

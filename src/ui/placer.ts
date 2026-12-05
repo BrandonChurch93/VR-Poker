@@ -202,21 +202,22 @@ const hangRectInto = (b: ViewBasis, x: number, y: number, distanceM: number, hal
   const vy = b.r01 * x + b.r11 * y - b.r21;
   const vz = b.r02 * x + b.r12 * y - b.r22;
   const invL = 1 / (Math.hypot(vx, vy, vz) || 1);
-  const ax = vx * invL, ay = vy * invL, az = vz * invL;
-  // facing = -ahead; rawRight = cross([0,1,0], facing) = [-az, 0, ax]
-  const rl = Math.hypot(az, ax);
+  // B690 (2)(e): facing = camera's own +z (opposite view forward, row 2 of R = [r20, r21, r22])
+  // so circular portraits project 1:1 round everywhere in the viewport without vertical squeeze.
+  const fx = b.r20, fy = b.r21, fz = b.r22;
+  // rawRight = cross([0,1,0], facing) = [fz, 0, -fx]
+  const rl = Math.hypot(fz, fx);
   let rx: number, ry: number, rz: number;
   if (rl > 1e-6) {
-    rx = -az / rl; ry = 0; rz = ax / rl;
+    rx = fz / rl; ry = 0; rz = -fx / rl;
   } else {
-    // fallback: unit(turn([1, 0, 0], view.q)) = first row of R^T = [r00, r01, r02]
     const fl = Math.hypot(b.r00, b.r01, b.r02) || 1;
     rx = b.r00 / fl; ry = b.r01 / fl; rz = b.r02 / fl;
   }
-  // up = cross(facing, right) = cross([-ax, -ay, -az], [rx, ry, rz])
-  const ux = -ay * rz + az * ry;
-  const uy = -az * rx + ax * rz;
-  const uz = -ax * ry + ay * rx;
+  // up = cross(facing, right)
+  const ux = fy * rz - fz * ry;
+  const uy = fz * rx - fx * rz;
+  const uz = fx * ry - fy * rx;
   // Project center p-eye = ahead*distanceM into view space: R * (R^T * [x, y, -1] * invL * distanceM) = [x, y, -1] * (distanceM * invL)
   const s = distanceM * invL;
   const px = x * s, py = y * s, pz = -s;
@@ -251,8 +252,10 @@ const hangRectInto = (b: ViewBasis, x: number, y: number, distanceM: number, hal
 const hang = (view: SeatView, x: number, y: number, distanceM: number, widthM: number, heightM: number) => {
   const ahead = unit(turn([x, y, -1], view.q));
   const p = add(view.eye, mul(ahead, distanceM));
-  // Level with the room (B351): sideways axis is horizontal (right.y === 0), up is the room's up, and the plate faces the eye.
-  const facing = mul(ahead, -1);
+  // Level with the room (B351) and parallel to the camera image plane (B690 (2)(e)):
+  // facing = camera's own +z (opposite view forward), so circular portrait rings project 1:1 round
+  // at every viewport elevation/azimuth without vertical perspective squeeze (64x71 -> round) or keystoning.
+  const facing = unit(turn([0, 0, 1], view.q));
   const rawRight = cross([0, 1, 0], facing);
   const right = len(rawRight) > 1e-6 ? unit(rawRight) : unit(turn([1, 0, 0], view.q));
   const up = cross(facing, right);
@@ -415,10 +418,31 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   const mid: Vec3 = mul(add(input.speaker.min, input.speaker.max), 0.5);
   const away = len(sub(mid, view.eye));
   const distanceM = input.distanceM ?? Math.min(t.farM, Math.max(t.nearM, away * t.depthShare));
-  const capM = capMetresFor(input.widthCaps, input.heightCaps, distanceM, c.captions.textHeightDegrees);
-  const widthM = input.widthCaps * capM;
-  const heightM = input.heightCaps * capM;
-  const halfH = heightM / 2 / distanceM;
+  // B690 (2)(e): Image-plane-aligned cards keep circular portraits 1:1 round everywhere in the frame.
+  // Vertical foreshortening at (x, y) on an image-plane card is hypot(x, 1) / hypot(x, y, 1), so sizing
+  // capM for each candidate (x, y) keeps center cards uninflated while guaranteeing >= textHeightDegrees
+  // at every corner without growing post-search.
+  const baseCapM = 2 * distanceM * Math.tan(rad(c.captions.textHeightDegrees) / 2);
+  const capAt = (x: number, y: number): number => {
+    const inv = 1 / Math.hypot(x, y, 1);
+    const zc = distanceM * inv;
+    const px = Math.abs(x) * zc;
+    const py = Math.abs(y) * zc;
+    // Two fixed-point steps give the exact worst-corner capM for this image-plane-aligned card.
+    let cM = baseCapM;
+    for (let k = 0; k < 2; k++) {
+      const cx = px + (input.widthCaps * cM) / 2;
+      const cy = py + (input.heightCaps * cM) / 2;
+      const r2 = cx * cx + cy * cy + zc * zc;
+      const sinOverR = Math.hypot(cx, zc) / r2;
+      cM = (rad(c.captions.textHeightDegrees) / sinOverR) * 1.026;
+    }
+    return cM;
+  };
+  const capM0 = capAt(0, 0);
+  const widthM0 = input.widthCaps * capM0;
+  const heightM0 = input.heightCaps * capM0;
+  const halfH = heightM0 / 2 / distanceM;
   if (input.bottomMarginDegrees && input.bottomMarginDegrees > 0) {
     const minY0 = -Math.tan(rad(Math.max(1, view.fovYDegrees / 2 - input.bottomMarginDegrees)));
     if (bounds.y0 < minY0) bounds.y0 = minY0;
@@ -456,8 +480,6 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       : bounds;
   if (heldBounds.y0 < bounds.y0) heldBounds.y0 = bounds.y0;
   const basis = makeViewBasis(view);
-  const halfWM = widthM / 2;
-  const halfHM = heightM / 2;
   const tmpRect: Rect = { x0: 0, y0: 0, x1: 0, y1: 0 };
   for (const [room, edge] of [
     [t.headRoomDegrees, heldBounds] as const,
@@ -472,7 +494,8 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       // Lower is better than higher; sideways costs a little more than down.
       const cost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
       if (best && cost >= best.cost) return;
-      if (clearOfProjected(edge, proj, hangRectInto(basis, x, y, distanceM, halfWM, halfHM, tmpRect), room)) best = { cost, x, y };
+      const cM = capAt(x, y);
+      if (clearOfProjected(edge, proj, hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect), room)) best = { cost, x, y };
     };
     tryAt(wantX, wantY - Math.tan(rad(room)));
     if (!best) {
@@ -491,7 +514,8 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     const cardsList = proj.cards ? [proj.cards] : [];
     const shared = (a: Rect, b: Rect) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
     const weigh = (x: number, y: number) => {
-      const r = hangRectInto(basis, x, y, distanceM, halfWM, halfHM, tmpRect);
+      const cM = capAt(x, y);
+      const r = hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect);
       const area = Math.max(1e-12, (r.x1 - r.x0) * (r.y1 - r.y0));
       const over = (list: Rect[]) => {
         let m = 0;
@@ -514,7 +538,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       if (!best || cost < best.cost) best = { cost, x, y };
     };
     // The card's middle is kept far enough inside the view for the whole card to be in it, where the view is big enough.
-    const halfW = widthM / 2 / distanceM;
+    const halfW = widthM0 / 2 / distanceM;
     const margin = Math.tan(rad(t.marginDegrees));
     const x0 = Math.min(0, bounds.x0 + halfW + margin);
     const x1 = Math.max(0, bounds.x1 - halfW - margin);
@@ -524,14 +548,31 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     weigh(Math.min(x1, Math.max(x0, wantX)), Math.min(y1, Math.max(y0, wantY)));
   }
   const found = best as unknown as { cost: number; x: number; y: number };
+  const capM = capAt(found.x, found.y);
+  const widthM = input.widthCaps * capM;
+  const heightM = input.heightCaps * capM;
   const hung = hang(view, found.x, found.y, distanceM, widthM, heightM);
+  const rAxis = turn([1, 0, 0], hung.q);
+  const uAxis = turn([0, 1, 0], hung.q);
+  let minDeg = Infinity;
+  for (const sx of [-1, 1]) {
+    for (const sy of [-1, 1]) {
+      const corner = add(add(hung.p, mul(rAxis, (sx * widthM) / 2)), mul(uAxis, (sy * heightM) / 2));
+      const inward = add(corner, mul(uAxis, -sy * capM));
+      const v1 = sub(corner, view.eye);
+      const v2 = sub(inward, view.eye);
+      const dp = v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2];
+      const d = (Math.acos(Math.min(1, Math.max(-1, dp / (len(v1) * len(v2))))) * 180) / Math.PI;
+      if (d < minDeg) minDeg = d;
+    }
+  }
   return {
     p: hung.p,
     q: hung.q,
     widthM,
     heightM,
     capM,
-    capDegrees: c.captions.textHeightDegrees,
+    capDegrees: minDeg,
     distanceM,
     atEdge: !inView,
     forced,
