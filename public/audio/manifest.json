@@ -4131,6 +4131,107 @@
     ]
    }
   },
+  "A4.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A4.07",
+     "seconds": 1.86,
+     "loop": null,
+     "lufs": -20.4,
+     "peakDb": -4.9,
+     "index": 0,
+     "id": "A4.07",
+     "take": 1,
+     "source": "audio/voice/cuts/A4.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 1.75
+    },
+    "firstWordAfterSound": 0.122,
+    "words": [
+     {
+      "w": "Sal,",
+      "start": 0.142,
+      "end": 0.404
+     },
+     {
+      "w": "it's",
+      "start": 0.991,
+      "end": 1.132
+     },
+     {
+      "w": "you.",
+      "start": 1.233,
+      "end": 1.597
+     }
+    ]
+   }
+  },
+  "A4.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A4.09",
+     "seconds": 2.33,
+     "loop": null,
+     "lufs": -17.9,
+     "peakDb": -2.6,
+     "index": 0,
+     "id": "A4.09",
+     "take": 1,
+     "source": "audio/voice/cuts/A4.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.21
+    },
+    "firstWordAfterSound": 0.111,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.141,
+      "end": 0.181
+     },
+     {
+      "w": "know",
+      "start": 0.301,
+      "end": 0.522
+     },
+     {
+      "w": "it's",
+      "start": 0.643,
+      "end": 0.783
+     },
+     {
+      "w": "me,",
+      "start": 0.904,
+      "end": 1.024
+     },
+     {
+      "w": "I'm",
+      "start": 1.426,
+      "end": 1.506
+     },
+     {
+      "w": "thinking.",
+      "start": 1.647,
+      "end": 2.089
+     }
+    ]
+   }
+  },
   "A5.01": {
    "kind": "line",
    "pieces": [
@@ -10190,6 +10291,16 @@
    ]
   },
   {
+   "row": "A4.07",
+   "id": "A4.07",
+   "piece": "rest.A4.m03",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Sal, it's you.\"; small.en heard \"So, it's you.\"; medium.en heard \"So, it's you.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+    "the first word starts late after the file's first sound (Decision B48): \"Sal,\" starts at 0.142 s, the file sounds from 0.02 s, 0.122 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
    "row": "A5.07",
    "id": "A5.07",
    "piece": "A5.07",
@@ -11182,6 +11293,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"guy.\" (score 0, at 1.128 to 1.188 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+   ]
+  },
+  {
+   "row": "A4.09",
+   "id": "A4.09",
+   "piece": "rest.A4.m03",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -32634,6 +32754,212 @@
       "timing": "public/audio/mp3/voice/A4.03.json"
      }
     }
+   },
+   {
+    "id": "A4.07",
+    "piece": "rest.A4.m03",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A4.07.wav",
+    "gainDb": 0,
+    "seconds": 1.86,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 1.75
+     },
+     "firstWordAfterSound": 0.122,
+     "movedBy": {
+      "start": {
+       "w": "it's",
+       "by": 0.091,
+       "timing": 0.9,
+       "tool": 0.991
+      },
+      "end": {
+       "w": "Sal,",
+       "by": 0.176,
+       "timing": 0.58,
+       "tool": 0.404
+      }
+     },
+     "words": [
+      {
+       "w": "Sal,",
+       "start": 0.142,
+       "end": 0.404
+      },
+      {
+       "w": "it's",
+       "start": 0.991,
+       "end": 1.132
+      },
+      {
+       "w": "you.",
+       "start": 1.233,
+       "end": 1.597
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A4.07.ogg",
+      "bytes": 15500,
+      "sha256": "6022392f423d1f6c",
+      "seconds": 1.86,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 89280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.860 s on disk against 1.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.9 dB against -5.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.4,
+      "timing": "public/audio/opus/voice/A4.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A4.07.mp3",
+      "bytes": 15380,
+      "sha256": "58c7db36ca037b74",
+      "seconds": 1.86,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 89280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.860 s on disk against 1.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.4 dB against -5.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.6,
+      "timing": "public/audio/mp3/voice/A4.07.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Sal, it's you.\"; small.en heard \"So, it's you.\"; medium.en heard \"So, it's you.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+     "the first word starts late after the file's first sound (Decision B48): \"Sal,\" starts at 0.142 s, the file sounds from 0.02 s, 0.122 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A4.09",
+    "piece": "rest.A4.m03",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A4.09.wav",
+    "gainDb": 0,
+    "seconds": 2.33,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.21
+     },
+     "firstWordAfterSound": 0.111,
+     "movedBy": {
+      "start": {
+       "w": "thinking.",
+       "by": 0.253,
+       "timing": 1.9,
+       "tool": 1.647
+      },
+      "end": {
+       "w": "me,",
+       "by": 0.116,
+       "timing": 1.14,
+       "tool": 1.024
+      }
+     },
+     "words": [
+      {
+       "w": "I",
+       "start": 0.141,
+       "end": 0.181
+      },
+      {
+       "w": "know",
+       "start": 0.301,
+       "end": 0.522
+      },
+      {
+       "w": "it's",
+       "start": 0.643,
+       "end": 0.783
+      },
+      {
+       "w": "me,",
+       "start": 0.904,
+       "end": 1.024
+      },
+      {
+       "w": "I'm",
+       "start": 1.426,
+       "end": 1.506
+      },
+      {
+       "w": "thinking.",
+       "start": 1.647,
+       "end": 2.089
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A4.09.ogg",
+      "bytes": 21164,
+      "sha256": "85289e1b8cfc2e4a",
+      "seconds": 2.33,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 111840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.330 s on disk against 2.330 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.9,
+      "timing": "public/audio/opus/voice/A4.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A4.09.mp3",
+      "bytes": 19220,
+      "sha256": "3ad65cf8224a173f",
+      "seconds": 2.33,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 111840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.330 s on disk against 2.330 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.7 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.7 dB)"
+       ]
+      },
+      "lufs": -18.3,
+      "timing": "public/audio/mp3/voice/A4.09.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A5.01",
