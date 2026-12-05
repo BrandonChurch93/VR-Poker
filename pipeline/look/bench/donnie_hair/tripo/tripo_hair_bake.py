@@ -4,7 +4,7 @@ normals drawn onto it by rays from the file's own hair, a turned-in rim added, a
     blender -b --python tripo_hair_bake.py -- --work <folder> --name donnie --tier film --size 1024 --over 4 [--charts 4] [--nobake 1]
 
 Blender's frame is (X, Y, Z) = (x, -z, y) of the file; every array written is in the file's own frame and units.
-Writes <work>/<name>/hair_<tier>.npz (co, no, uv, tri after the seams; `edge*` the cut's loops as ordered points; `said` json) and
+Writes <work>/<name>/hair_<tier>.npz (co, no, ta, uv, tri after the seams; `edge*` the cut's loops as ordered points; `said` json) and
 <work>/<name>/hair_<tier>.colour.raw.png, .normal.raw.png (size * over, alpha 1 where a ray found his hair; reduced by tripo_hair_pack.py).
 """
 import sys, json, time, math
@@ -82,6 +82,10 @@ co = np.zeros(nv * 3, np.float32); me.vertices.foreach_get("co", co); co = co.re
 vn = np.zeros(nv * 3, np.float32); me.vertex_normals.foreach_get("vector", vn); vn = vn.reshape(-1, 3)
 tri = np.zeros(nf * 3, np.int32); me.loops.foreach_get("vertex_index", tri); tri = tri.reshape(-1, 3)
 uv = np.zeros(nf * 6, np.float32); me.uv_layers[0].data.foreach_get("uv", uv); uv = uv.reshape(-1, 3, 2)
+# the tangents the normals are drawn in: Blender's own (MikkTSpace) for this unwrapping and these normals, at each corner
+me.calc_tangents()
+tg = np.zeros(nf * 9, np.float32); me.loops.foreach_get("tangent", tg); tg = tg.reshape(-1, 3, 3)
+sg = np.zeros(nf * 3, np.float32); me.loops.foreach_get("bitangent_sign", sg); sg = sg.reshape(-1, 3)
 
 # ---- the rays
 if not NOBAKE:
@@ -125,14 +129,18 @@ co2 = np.r_[co, co[bv] - RIM * vn[bv]]; vn2 = np.r_[vn, vn[bv]]
 ua, ub = uv[bf, bc], uv[bf, (bc + 1) % 3]; A, B = be[:, 0], be[:, 1]
 rim_tri = np.r_[np.c_[B, A, new[A]], np.c_[B, new[A], new[B]]]; rim_uv = np.r_[np.stack([ub, ua, ua], 1), np.stack([ub, ua, ub], 1)]
 tri2 = np.r_[tri, rim_tri]; uv2 = np.r_[uv, rim_uv]
+ta_, tb_ = tg[bf, bc], tg[bf, (bc + 1) % 3]; sa_, sb_ = sg[bf, bc], sg[bf, (bc + 1) % 3]   # the rim takes its edge's tangents
+tg2 = np.r_[tg, np.stack([tb_, ta_, ta_], 1), np.stack([tb_, ta_, tb_], 1)]; sg2 = np.r_[sg, np.stack([sb_, sa_, sa_], 1), np.stack([sb_, sa_, sb_], 1)]
 # the cut's loops as ordered points (the outer edge, before the rim)
 nxt = {}
 for x, y in be.tolist(): nxt.setdefault(x, []).append(y)
-loops = []
+loops = []; opened = 0
 while nxt:
     s = next(iter(nxt)); lp = [s]; x = s
     while True:
-        ys = nxt[x]; y = ys.pop();
+        ys = nxt.get(x)
+        if not ys: opened += 1; break          # an edge with no way on (a winding that is not one): said, not hidden
+        y = ys.pop()
         if not ys: del nxt[x]
         if y == s: break
         lp.append(y); x = y
@@ -143,6 +151,11 @@ q = np.c_[tri2.ravel(), np.round(uv2.reshape(-1, 2) * 65536).astype(np.int64)]
 u, first, idx = np.unique(q, axis=0, return_index=True, return_inverse=True)
 P = co2[u[:, 0]]; N = vn2[u[:, 0]]; UV = uv2.reshape(-1, 2)[first]; I = idx.reshape(-1, 3).astype(np.int32)
 f2 = lambda v: np.c_[v[:, 0], v[:, 2], -v[:, 1]].astype(np.float32)   # Blender's frame back to the file's
+# one tangent a point: the mean of its corners', set square to the normal; the sign is the corners' (how far they part is said)
+TG = np.zeros((len(P), 3), np.float64); np.add.at(TG, idx, tg2.reshape(-1, 3)); SG = np.zeros(len(P)); np.add.at(SG, idx, sg2.ravel()); CN = np.bincount(idx, minlength=len(P))
+TG -= N * (TG * N).sum(1, keepdims=True); TG /= np.maximum(np.linalg.norm(TG, axis=1, keepdims=True), 1e-12)
+part = np.degrees(np.arccos(np.clip((TG[idx] * tg2.reshape(-1, 3)).sum(1), -1, 1))); mixed = int((np.abs(SG) != CN).sum())
+TA = np.c_[f2(TG), np.where(SG >= 0, 1.0, -1.0)].astype(np.float32)
 # charts = joined groups in the unwrapping (without the rim)
 par = np.arange(len(P))
 def find(x):
@@ -152,8 +165,10 @@ for t in I[:nf]:
     r = [find(int(v)) for v in t]; par[r[1]] = r[0]; par[find(r[2])] = r[0]
 charts = len({find(int(v)) for v in np.unique(I[:nf])})
 said = dict(tier=TIER, unwrapping=how, chartsAskedFor=CHARTS, charts=charts, seamEdges=int(nseam), pointsBeforeSeamsAndRim=int(nv), pointsOfTheRim=int(len(bv)),
-            points=int(len(P)), triangles=int(len(I)), trianglesOfTheRim=int(len(rim_tri)), rimInward=RIM, loopsOfTheCut=[len(l) for l in loops],
-            cage=CAGE, raysReach=CAGE * 2.5, pictureDrawnAt=SIZE * OVER, pictureKeptAt=SIZE, box=[f2(co).min(0).round(5).tolist(), f2(co).max(0).round(5).tolist()])
+            points=int(len(P)), triangles=int(len(I)), trianglesOfTheRim=int(len(rim_tri)), rimInward=RIM, loopsOfTheCut=[len(l) for l in loops], loopsOfTheCutThatDoNotClose=opened,
+            cage=CAGE, raysReach=CAGE * 2.5, tangents="Blender's (MikkTSpace) at the corners, one a point; xyz in the file's frame, w the bitangent's sign as glTF's TANGENT",
+            cornersTangentsPartFromThePoints_deg_mean_p99=[round(float(part.mean()), 2), round(float(np.percentile(part, 99)), 2)], pointsWithCornersOfBothSigns=mixed,
+            pictureDrawnAt=SIZE * OVER, pictureKeptAt=SIZE, box=[f2(co).min(0).round(5).tolist(), f2(co).max(0).round(5).tolist()])
 kw = {"edge%d" % i: f2(co[np.array(l)]) for i, l in enumerate(loops)}
-np.savez(D + "hair_%s.npz" % TIER, co=f2(P), no=f2(N), uv=np.c_[UV[:, 0], 1.0 - UV[:, 1]].astype(np.float32), tri=I, nfHair=nf, said=json.dumps(said), **kw)
+np.savez(D + "hair_%s.npz" % TIER, ta=TA, co=f2(P), no=f2(N), uv=np.c_[UV[:, 0], 1.0 - UV[:, 1]].astype(np.float32), tri=I, nfHair=nf, said=json.dumps(said), **kw)
 print("SAID", json.dumps(said), round(time.time() - t0), "s", flush=True)

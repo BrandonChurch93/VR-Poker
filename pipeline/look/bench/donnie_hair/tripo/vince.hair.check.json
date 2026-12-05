@@ -1,0 +1,125 @@
+{
+ "mmToAUnit": 477.0,
+ "film": {
+  "points": 5578,
+  "triangles": 10973,
+  "trianglesBeforeTheRim": 10611,
+  "unwrapping": {
+   "sumOfTheTrianglesAreasInTheSquare": 0.7846,
+   "drawnShareOfTheSquare": 0.785,
+   "stretchByArea_5_50_95": [
+    0.74,
+    0.96,
+    1.43
+   ],
+   "box": [
+    [
+     0.0010000000474974513,
+     0.0010000000474974513
+    ],
+    [
+     0.9940000176429749,
+     0.9990000128746033
+    ]
+   ],
+   "hairAreaInUnits2": 0.79029
+  },
+  "toHisNearestPoint_mean_p99_most": {
+   "points": {
+    "units": [
+     0.0004,
+     0.00093,
+     0.00126
+    ],
+    "mm": [
+     0.19,
+     0.44,
+     0.6
+    ]
+   },
+   "trianglesMiddles": {
+    "units": [
+     0.00051,
+     0.00112,
+     0.00197
+    ],
+    "mm": [
+     0.24,
+     0.53,
+     0.94
+    ]
+   }
+  },
+  "loopsOfTheCut": [
+   {
+    "points": 181,
+    "middle": [
+     0.003000000026077032,
+     0.6290000081062317,
+     -0.032999999821186066
+    ]
+   }
+  ]
+ },
+ "rough": {
+  "points": 1867,
+  "triangles": 3638,
+  "trianglesBeforeTheRim": 3450,
+  "unwrapping": {
+   "sumOfTheTrianglesAreasInTheSquare": 0.7919,
+   "drawnShareOfTheSquare": 0.7923,
+   "stretchByArea_5_50_95": [
+    0.65,
+    0.9,
+    1.67
+   ],
+   "box": [
+    [
+     0.0010000000474974513,
+     0.0010000000474974513
+    ],
+    [
+     0.9919999837875366,
+     0.9990000128746033
+    ]
+   ],
+   "hairAreaInUnits2": 0.78019
+  },
+  "toHisNearestPoint_mean_p99_most": {
+   "points": {
+    "units": [
+     0.00069,
+     0.00201,
+     0.00357
+    ],
+    "mm": [
+     0.33,
+     0.96,
+     1.71
+    ]
+   },
+   "trianglesMiddles": {
+    "units": [
+     0.00088,
+     0.00244,
+     0.0036
+    ],
+    "mm": [
+     0.42,
+     1.16,
+     1.72
+    ]
+   }
+  },
+  "loopsOfTheCut": [
+   {
+    "points": 94,
+    "middle": [
+     -0.010999999940395355,
+     0.6330000162124634,
+     -0.03099999949336052
+    ]
+   }
+  ]
+ }
+}

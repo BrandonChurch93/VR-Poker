@@ -156,3 +156,41 @@ The second loop (30 points on film) is a hole at the hair's lower edge on his le
 `donnie.hair.pictures.jpg`: the film tier's colour and normal pictures and the rough tier's, each drawn at 512. STATED from it: outside the chart the fill shows light streaks in places: the cut's outermost texels carry his skin's or his shirt's colour there (the kinds' border runs a little past the hair), so light specks can show at the hair's edge.
 
 UNKNOWN: how either tier draws in the game (no game build was made); how three.js' own tangents (none are in the file) agree with the tangents the normals were drawn in; whether the one-sided material shows a gap from below the fringe.
+
+## What B1002 changed in the hair tools (1:06 to 1:26 PM MT)
+
+`tripo_hair_all.sh <work> <name> <out> [film triangles] [rough triangles] [below y] [underTo y] [mm to a unit]` runs one man from the arrays to the two files. Built into the tools for every man:
+
+1. `tripo_hair_prep.py`, the edge pulled in off the skin's and shirt's colour: a triangle of the hair on the cut whose colour is lighter than a line set by the hair's own colour (the hair's middle luminance plus 2.5 times the step from the middle to the 99th hundredth) is taken off, round after round, until none is left on the cut. Then, if asked, a plane (`--below`), the under-turn of the strand tips (`--underTo`: triangles at the cut, below that height, whose normal points toward the upright axis), and the largest joined piece. `<name>.hair.kept.npz` says which of the file's triangles are in the piece; `<name>.hair.prep.json` has the counts.
+2. `tripo_hair_reduce.py`, triangles the reducer folded over: a triangle whose own normal stands against the normal of the 240,000-triangle hair nearest its middle is mended by turning one of its edges, else taken out and its hole filled; holes of at most 8 edges are filled; an edge of more than two triangles loses its smallest; groups hanging by one point are dropped; the winding is made one. Counts in `<name>.hair.reduce.json`.
+3. `tripo_hair_bake.py` and `tripo_hair_pack.py`: the tangents the normals were drawn in (Blender's MikkTSpace, one a point) are written as TANGENT into the film file and as `ta` into both npz files.
+4. `tripo_hair_views.py --sideFaces right` and `tripo_hair_sheet.py --panels <file>` for a man whose head builder has no panels.json.
+
+## Vince's hair as a piece of its own, run 1:23 to 1:26 PM MT
+
+`sh tripo_hair_all.sh /tmp/tripo vince /tmp/tripo/out/hair 10600 3450 -1e9 0.46 477`. No plane (his hair's lowest point is y 0.364, his head builder's collar cut y 0.216 to 0.340, STATED by him).
+
+MEASURED (`vince.hair.prep.json`, `vince.hair.reduce.json`, `vince.hair.film.json`, `vince.hair.rough.json`, `vince.hair.check.json`):
+
+| | film | rough |
+|---|---|---|
+| points in the file (after unwrapping and rim) | 5,578 | 1,867 |
+| triangles (of them the rim) | 10,973 (362) | 3,638 (188) |
+| charts; seam edges; loops of the cut | 1; 0; 1 (181 points) | 1; 0; 1 (94 points) |
+| share of the square the chart fills (drawn against summed) | 78.5% (0.7850 against 0.7846) | 79.2% (0.7923 against 0.7919) |
+| stretch by area at the 5th, 50th, 95th hundredth | 0.74, 0.96, 1.43 | 0.65, 0.90, 1.67 |
+| points to his nearest point: mean, 99th hundredth, most (mm at 477 to a unit) | 0.19, 0.44, 0.60 | 0.33, 0.96, 1.71 |
+| folded over by the reducer, before and after the mend | 18, 3 | 19, 3 |
+| GLB bytes (points and triangles alone) | 839,392 with TANGENT and the two 1024 pictures (333,588) | 82,764 (81,572) |
+| texels more than 30 degrees off the middle of their eight neighbours: mean of 16 rays against one ray | 0.04% against 0.12% | 0.48% against 1.69% |
+| sha256 | fd7663e3cc1d0ed243103c8200549284d1f301dfea83c10a876dce1a97298e86 | 650d80d4581c8b203c798877d18f7e8d52c67bc63e132ea368efb230005518da |
+
+Prep: 2,066,717 triangles of kind 2; light line 49.7 (hair's luminance 31.2 at the middle, 38.6 at the 99th hundredth); 5,140 triangles pulled off the edge in 10 rounds; 316 of the under-turn; 3 in scraps; the piece 2,061,258 triangles, one loop.
+
+Material `vince_clay_hair`, roughness 0.4183 (the mean of his file's roughness picture over the hair), metal 0, one-sided. His head builder's own names are `clay_head` and, for the old hair, `clay_hair`: the name is a word in `tripo_hair_pack.py` and his to change.
+
+Budget: the film tier was built at 10,600 triangles so that it stands at his old shell's count (5,615 points, STATED by him), because a piece at 13,000 points does not fit his film bar of 30,000 points. Whether the piece takes the shell's place is the lead's to rule.
+
+`vince.hair.views.jpg`: rows front, side, back; columns the sheet (copies of F2 and P2), his file's hair cut out, film, rough. The sheet's panel numbers are in `vince.hair.panels.json` and were MEASURED by the hair's builder from the eye marks, not by his head builder. STATED from the picture: the three hair columns show the same outline and the same strands; his file's hair is violet-black where the sheet's is black; in the front view of both tiers a thin line runs round the opening down to the nape (the turned-in rim and the lower edge seen from in front, with no head inside); the rough tier's front view shows one small dark speck inside the opening on the picture's left; light specks stand at the tips of the sideburns in all three.
+
+UNKNOWN: how either tier draws in the game; how it sits on his reduced head.

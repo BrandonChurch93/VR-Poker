@@ -8,8 +8,8 @@ arrows and made one long again); a texel none of whose rays found hair takes its
 is the first thing that keeps single dots out of the normals: his normal picture and his hair's small folds change faster than a kept
 texel. The second: a ray that met a side of his hair turned away from the reduced surface (inside a fold, at a hole) is not meaned in,
 and no kept normal leans more than TILT degrees from the reduced surface's own. Both are counted in the json.
-Writes <out>/<name>_hair.<tier>.glb (one mesh, one primitive, one material <name>_clay_hair; POSITION, NORMAL, TEXCOORD_0; the two
-pictures inside when --pictures 1), <name>_hair.<tier>.npz (the same as arrays, with the cut's loops as ordered points edge0, edge1, ...), <name>_hair.<tier>.edge.npy (the longest loop),
+Writes <out>/<name>_hair.<tier>.glb (one mesh, one primitive, one material <name>_clay_hair; POSITION, NORMAL, TEXCOORD_0; with
+--pictures 1 the two pictures inside and TANGENT, the tangents the normals were drawn in), <name>_hair.<tier>.npz (the same as arrays, with the cut's loops as ordered points edge0, edge1, ...), <name>_hair.<tier>.edge.npy (the longest loop),
 <name>_hair.<tier>.colour.jpg / .normal.jpg / .normal.png and <name>_hair.<tier>.json (what was measured).
 """
 import argparse, json, os, struct, io
@@ -63,7 +63,7 @@ def lone(nimg, got):
     return round(float((ang[inner] > 30).mean()), 5), round(float(np.median(ang[inner])), 2)
 
 
-def glb(path, P, N, UV, I, mat_name, rough, metal, colour_factor, pics):
+def glb(path, P, N, UV, I, mat_name, rough, metal, colour_factor, pics, TA=None):
     chunks = []; views = []; acc = []
     def add(b, target=None):
         off = sum(len(c) for c in chunks); chunks.append(b + b"\0" * (-len(b) % 4)); v = dict(buffer=0, byteOffset=off, byteLength=len(b))
@@ -74,9 +74,12 @@ def glb(path, P, N, UV, I, mat_name, rough, metal, colour_factor, pics):
     acc.append(dict(bufferView=add(P.astype("<f4").tobytes(), 34962), componentType=5126, count=len(P), type="VEC3", min=P.min(0).astype(float).tolist(), max=P.max(0).astype(float).tolist()))
     acc.append(dict(bufferView=add(N.astype("<f4").tobytes(), 34962), componentType=5126, count=len(P), type="VEC3"))
     acc.append(dict(bufferView=add(UV.astype("<f4").tobytes(), 34962), componentType=5126, count=len(P), type="VEC2"))
+    att = dict(POSITION=1, NORMAL=2, TEXCOORD_0=3)
+    if TA is not None:
+        acc.append(dict(bufferView=add(TA.astype("<f4").tobytes(), 34962), componentType=5126, count=len(P), type="VEC4")); att["TANGENT"] = 4
     mat = dict(name=mat_name, pbrMetallicRoughness=dict(roughnessFactor=rough, metallicFactor=metal), doubleSided=False)
     g = dict(asset=dict(version="2.0", generator="tripo_hair_pack.py"), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0, name=mat_name.replace("_clay_hair", "_hair"))],
-             meshes=[dict(name=mat_name.replace("_clay_hair", "_hair"), primitives=[dict(attributes=dict(POSITION=1, NORMAL=2, TEXCOORD_0=3), indices=0, material=0)])],
+             meshes=[dict(name=mat_name.replace("_clay_hair", "_hair"), primitives=[dict(attributes=att, indices=0, material=0)])],
              materials=[mat], accessors=acc)
     if pics:
         g["images"] = [dict(bufferView=add(open(p, "rb").read()), mimeType="image/jpeg" if p.endswith(".jpg") else "image/png") for p in pics]
@@ -94,7 +97,7 @@ def glb(path, P, N, UV, I, mat_name, rough, metal, colour_factor, pics):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--work", required=True); ap.add_argument("--name", required=True); ap.add_argument("--tier", required=True)
-    ap.add_argument("--out", required=True); ap.add_argument("--pictures", type=int, default=1); ap.add_argument("--cq", type=int, default=88); ap.add_argument("--nq", type=int, default=90)
+    ap.add_argument("--out", required=True); ap.add_argument("--pictures", type=int, default=1); ap.add_argument("--cq", type=int, default=88); ap.add_argument("--nq", type=int, default=90); ap.add_argument("--tangents", type=int, default=1)
     a = ap.parse_args(); D = os.path.join(a.work, a.name) + "/"; os.makedirs(a.out, exist_ok=True); base = os.path.join(a.out, "%s_hair.%s" % (a.name, a.tier))
     z = np.load(D + "hair_%s.npz" % a.tier); said = json.loads(str(z["said"])); hi = json.loads(str(np.load(D + "hair_hi.npz")["said"]))
     P, N, UV, I, nf = z["co"], z["no"], z["uv"], z["tri"], int(z["nfHair"]); over = said["pictureDrawnAt"] // said["pictureKeptAt"]
@@ -116,13 +119,14 @@ def main():
     m["normalJpegAgainstPng_degrees_mean_p99"] = [round(float(ang[gotn].mean()), 2), round(float(np.percentile(ang[gotn], 99)), 2)]
     lin = s2l(np.array(hi["hisMeanColour8bit"]) / 255.0)
     size, geo = glb(base + ".glb", P, N, UV, I, a.name + "_clay_hair", hi["hisMeanRoughness"], 0.0, [round(float(c), 4) for c in lin] + [1.0],
-                    [base + ".colour.jpg", base + ".normal.jpg"] if a.pictures else [])
+                    [base + ".colour.jpg", base + ".normal.jpg"] if a.pictures else [], z["ta"] if (a.tangents and a.pictures) else None)
     kw = {k: z[k] for k in z.files if k.startswith("edge")}
-    np.savez(base + ".npz", co=P, no=N, uv=UV, tri=I, trianglesBeforeTheRim=nf, **kw)
+    np.savez(base + ".npz", co=P, no=N, ta=z["ta"], uv=UV, tri=I, trianglesBeforeTheRim=nf, **kw)
     np.save(base + ".edge.npy", z["edge0"])   # the longest loop of the cut, in order round, before the rim
     m["file"] = dict(glb=os.path.basename(base + ".glb"), bytes=size, bytesOfPointsAndTriangles=geo, picturesInside=bool(a.pictures),
                      colourJpgBytes=os.path.getsize(base + ".colour.jpg"), normalJpgBytes=os.path.getsize(base + ".normal.jpg"), normalPngBytes=os.path.getsize(base + ".normal.png"),
-                     material=a.name + "_clay_hair", roughnessFactor=hi["hisMeanRoughness"], metallicFactor=0.0, doubleSided=False, tangents="none in the file")
+                     material=a.name + "_clay_hair", roughnessFactor=hi["hisMeanRoughness"], metallicFactor=0.0, doubleSided=False,
+                     tangents=("TANGENT in the file: the ones the normals were drawn in" if (a.tangents and a.pictures) else "not in the file; `ta` in the npz"))
     lens = [float(np.linalg.norm(np.diff(np.r_[z[k], z[k][:1]], axis=0), axis=1).sum()) for k in sorted(kw, key=lambda s: int(s[4:]))]
     m["loopsOfTheCut_points_and_length"] = [[int(len(z[k])), round(l, 4)] for k, l in zip(sorted(kw, key=lambda s: int(s[4:])), lens)]
     json.dump(m, open(base + ".json", "w"), indent=1); print(json.dumps({k: m[k] for k in m if k not in ("hisFile",)}, indent=1))

@@ -1,7 +1,7 @@
 """Blender: front, side and back of the file's own hair and of the two reduced tiers, the same camera and lamp for all three.
 
     blender -b --python tripo_hair_views.py -- --work <folder> --name donnie --hair <folder of tripo_hair_pack.py> --out <folder>
-        --mm 529.262 --eye -0.0012,0.51888,0.2268 [--px 1.5 --frame 340,400 --sideCentre 130] [--whole 1]
+        --mm 529.262 --eye -0.0012,0.51888,0.2268 [--px 1.5 --frame 340,400 --sideCentre 130] [--sideFaces right] [--whole 1]
 
 --mm: millimetres to one unit of the file; --eye: the middle of the face on the eye line and the front of the eye, in the file's units
 (both STATED by the head's builder from his cut). Each picture is --frame millimetres wide and high at --px pixels a millimetre,
@@ -70,7 +70,9 @@ sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); sc.collect
 # view: the direction the camera looks along (file's frame), the picture's right (file's frame), the centre
 views = {"front": ((0, 0, -1), (1, 0, 0), (EYE[0], EYE[1], 0)), "back": ((0, 0, 1), (-1, 0, 0), (EYE[0], EYE[1], 0)),
          "side": ((-1, 0, 0), (0, 0, -1), (0, EYE[1], EYE[2] - SIDE / MM))}
-rec = dict(mmToAUnit=MM, eye=EYE, pxPerMm=PX, frameMm=[FW, FH], sideCentreMm=SIDE, views={})
+FACES = arg.get("--sideFaces", "left")   # "right": his right side seen, the face toward the right (a sheet whose profile faces right)
+if FACES == "right": views["side"] = ((1, 0, 0), (0, 0, 1), (0, EYE[1], EYE[2] - SIDE / MM))
+rec = dict(mmToAUnit=MM, eye=EYE, pxPerMm=PX, frameMm=[FW, FH], sideCentreMm=SIDE, sideFaces=FACES, views={})
 for vn, (look, right, centre) in views.items():
     f, r, u = B(look), B(right), B((0, 1, 0)); M = Matrix((r, u, -f)).transposed().to_4x4(); M.translation = B(centre) - f * 5
     cam.matrix_world = M

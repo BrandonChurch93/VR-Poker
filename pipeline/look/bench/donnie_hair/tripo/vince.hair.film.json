@@ -1,0 +1,128 @@
+{
+ "tier": "film",
+ "unwrapping": "MINIMUM_STRETCH",
+ "chartsAskedFor": 1,
+ "charts": 1,
+ "seamEdges": 0,
+ "pointsBeforeSeamsAndRim": 5397,
+ "pointsOfTheRim": 181,
+ "points": 5578,
+ "triangles": 10973,
+ "trianglesOfTheRim": 362,
+ "rimInward": 0.003,
+ "loopsOfTheCut": [
+  181
+ ],
+ "loopsOfTheCutThatDoNotClose": 0,
+ "cage": 0.012,
+ "raysReach": 0.03,
+ "tangents": "Blender's (MikkTSpace) at the corners, one a point; xyz in the file's frame, w the bitangent's sign as glTF's TANGENT",
+ "cornersTangentsPartFromThePoints_deg_mean_p99": [
+  0.01,
+  0.02
+ ],
+ "pointsWithCornersOfBothSigns": 0,
+ "pictureDrawnAt": 4096,
+ "pictureKeptAt": 1024,
+ "box": [
+  [
+   -0.26212000846862793,
+   0.36434000730514526,
+   -0.3546600043773651
+  ],
+  [
+   0.2610900104045868,
+   1.0001599788665771,
+   0.2213200032711029
+  ]
+ ],
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "hair": {
+   "trianglesOfKind2": 2066717,
+   "lightLine": 49.7,
+   "hairsLuminance_50_99": [
+    31.2,
+    38.6
+   ],
+   "trianglesPulledOffTheEdgeForTheirColour": 5140,
+   "roundsOfPulling": 10,
+   "below": null,
+   "trianglesBelowThePlane": 0,
+   "underTo": 0.46,
+   "trianglesOfTheUnderTurn": 316,
+   "trianglesInScrapsDropped": 3,
+   "loopsOfTheCut": 1,
+   "pointsInTheLongestLoops": [
+    3271
+   ],
+   "eulerNumber": -13,
+   "mostHisNormalsPartAtAWeldedPlaceDeg": 0.03,
+   "trianglesInThePiece": 2061258,
+   "points": 1032264,
+   "edgesOnTheCut": 3296,
+   "edgesSharedByMoreThanTwo": 0,
+   "box": [
+    [
+     -0.2620899975299835,
+     0.36449000239372253,
+     -0.35451000928878784
+    ],
+    [
+     0.26107001304626465,
+     1.0,
+     0.22126999497413635
+    ]
+   ],
+   "hisMeanRoughness": 0.4183,
+   "hisMeanMetal": 0.0115,
+   "hisMeanColour8bit": [
+    38.1,
+    26.3,
+    37.9
+   ],
+   "area": 0.78858
+  }
+ },
+ "raysInsideTheChartsThatFoundNoHair": 0.0014,
+ "raysOutsideTheChartsThatFoundHair": 0.00021,
+ "keptTexelsWithHair": 0.7859,
+ "mostTiltKeptDeg": 70.0,
+ "raysThatMetASideTurnedAway": 0.00054,
+ "keptTexelsHeldToTheMostTilt": 0.00041,
+ "dotsInTheNormals": {
+  "what": "share of kept texels inside the charts whose normal stands more than 30 degrees off the middle one of its eight neighbours; and the middle such angle",
+  "meanOfTheRays": [
+   0.00036,
+   1.85
+  ],
+  "oneRayATexel": [
+   0.00124,
+   1.91
+  ]
+ },
+ "normalJpegAgainstPng_degrees_mean_p99": [
+  1.54,
+  5.51
+ ],
+ "file": {
+  "glb": "vince_hair.film.glb",
+  "bytes": 839392,
+  "bytesOfPointsAndTriangles": 333588,
+  "picturesInside": true,
+  "colourJpgBytes": 52719,
+  "normalJpgBytes": 451393,
+  "normalPngBytes": 1313880,
+  "material": "vince_clay_hair",
+  "roughnessFactor": 0.4183,
+  "metallicFactor": 0.0,
+  "doubleSided": false,
+  "tangents": "TANGENT in the file: the ones the normals were drawn in"
+ },
+ "loopsOfTheCut_points_and_length": [
+  [
+   181,
+   2.5974
+  ]
+ ]
+}
