@@ -4,6 +4,11 @@
 // every line of any other moment that was being said, or started, between the two (who, which moment, from
 // when to when), with the events of the shop raised before it in that night.
 //
+// Every number of seconds is measured from the tick the thing happened: what the player did (the press, the
+// use, the hand on a man), which is the tick the shop's step took the event up on (`dispatchedTick`). It is not
+// measured from the tick the game said `thing_done`, which is one tick later, nor from the tick the talk was
+// told (the lead's ruling B429, point 3).
+//
 //   npx tsx pipeline/look/bench/shop_tools/late.ts --out /tmp/shop_passNN [--allow-changes]
 //
 // Three things are written apart (the lead's ruling B394, point 2):
@@ -217,6 +222,8 @@ const md = [
   "# How late the answer to each event of the shop starts",
   "",
   `Commit ${commit}, ${changes.length} changed file(s) in the tree. Seed ${config.seed}. Made by \`${record.tool}\`.`,
+  "",
+  "Every number of seconds is measured from the tick the thing happened (what the player did: the tick the shop took the event up on), not from the tick the game said `thing_done` one tick later.",
   "",
   "All the events that have a moment, the six `temper.*` among them:",
   "",

@@ -390,3 +390,50 @@ describe("`buy.short` and `temper.*` go ahead, in order, and drop nothing (rulin
   });
 });
 
+
+describe("the wait before a first line counts from the tick the thing happened on (rulings B421, point 2, and B429, point 2)", () => {
+  // The shop gives its event to the game on the tick after the use, and the game says `thing_done` then
+  // (src/shop/system.ts, `gives`): the talk hears of a use one tick after it. Counted from the tick it heard,
+  // a first line that lands "long pause" was due one tick after the line being said ended, the table started
+  // the next hand on that free tick, and the answer came 1.5 s later behind the ante call (three answers).
+  // The tick of the use is carried on the game's `thing_done` (`happenedTick`) and passed on by the adapter:
+  // nothing here, and nothing in the adapter, takes a tick off.
+  const seat = () => ({ stack: 20, bet: 0, folded: false, allIn: false, cards: 5 });
+  const gameView = () => ({ turn: null, stillIn: ["Donnie", "You", "Vince", "Sal"], seats: { Sal: seat(), Vince: seat(), Donnie: seat(), You: seat() } }) as unknown as GameView;
+  const ev = (tick: number, kind: string, fields: Record<string, unknown> = {}) => ({ tick, hand: 1, kind, ...fields }) as unknown as GameEvent;
+  const firstOf = (name: string, moment: string, carried: Record<string, unknown>) => {
+    const night = talkForANight({ seed: 7, memory: secondNightMemory() });
+    night.tell(ev(0, "night_started", { nightNumber: 2, lastNightBust: false }), gameView());
+    for (let tick = 1; tick < 600; tick++) night.step(tick, gameView());
+    const lines = [...(night.tell(ev(600, "thing_done", { name, man: null, ...carried }), gameView()) ?? [])];
+    for (let tick = 601; tick <= 1500; tick++) lines.push(...(night.step(tick, gameView()) ?? []));
+    return lines.find((l) => l.momentId === moment);
+  };
+  const long = () => sec(T.gapSeconds["long pause"]);
+  test("a `thing_done` said on tick 600 that carries the tick of the use: a first line that lands \"long pause\" starts 2.0 s after the carried tick, whatever it is", () => {
+    expect(MOMENT.get("H1.m10")?.entries[0].lands).toBe("long pause");
+    expect(firstOf("hands.drink.sal", "H1.m10", { happenedTick: 599 })?.startTick).toBe(599 + long());
+    expect(firstOf("hands.drink.sal", "H1.m10", { happenedTick: 570 })?.startTick).toBe(570 + long());
+  });
+  test("a `thing_done` that carries no tick is counted from the tick it is said on: the adapter takes nothing off", () => {
+    expect(firstOf("hands.drink.sal", "H1.m10", {})?.startTick).toBe(600 + long());
+  });
+  test("a carried tick that is still to come is not believed: the wait counts from the tick the talk is told", () => {
+    expect(firstOf("hands.drink.sal", "H1.m10", { happenedTick: 900 })?.startTick).toBe(600 + long());
+  });
+  test("in the engine: told with no earlier tick the wait counts from the tick told, as before; told with one, from it, and `setOffTick` names it", () => {
+    const b = atTheTable();
+    const told = b.tick();
+    tell(b, "hands.drink.sal");
+    toTheEnd(b);
+    expect(lineOf(b, "H1.10")?.tick).toBe(told + long());
+    expect(lineOf(b, "H1.10")?.setOffTick).toBe(told);
+    const c = atTheTable();
+    const heard = c.tick();
+    tell(c, "hands.drink.sal", { happenedTick: heard - 1 });
+    toTheEnd(c);
+    expect(lineOf(c, "H1.10")?.tick).toBe(heard - 1 + long());
+    expect(lineOf(c, "H1.10")?.setOffTick).toBe(heard - 1);
+    expect(brokenRules(c.said, c.happenings)).toEqual([]);
+  });
+});

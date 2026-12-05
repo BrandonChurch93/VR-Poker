@@ -575,7 +575,9 @@ export const createTalk = (options: TalkOptions): Talk => {
       moment: m,
       level,
       cause,
-      raised: now,
+      // The wait before its first line counts from the tick the thing happened on, where that is told
+      // (Happening.happenedTick); never from a tick that is still to come.
+      raised: Math.min(now, Math.max(0, current.happenedTick ?? now)),
       items,
       idx: 0,
       started: false,
