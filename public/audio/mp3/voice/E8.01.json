@@ -1,0 +1,239 @@
+{
+ "id": "E8.01",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "E8.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "E8.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[whispered, sneaky] Psst, pal — watch the cigar.",
+ "scene": {
+  "file": "audio/voice/source/E8.01.take1.wav",
+  "start": 0.08,
+  "end": 2.44
+ },
+ "seconds": 2.36,
+ "words": {
+  "start": 0,
+  "end": 2.48
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "P",
+   "start": 0.03,
+   "end": 0.04
+  },
+  {
+   "c": "s",
+   "start": 0.04,
+   "end": 0.141
+  },
+  {
+   "c": "s",
+   "start": 0.141,
+   "end": 0.262
+  },
+  {
+   "c": "t",
+   "start": 0.262,
+   "end": 0.282
+  },
+  {
+   "c": ",",
+   "start": 0.282,
+   "end": 0.282
+  },
+  {
+   "c": " ",
+   "start": 0.282,
+   "end": 0.504
+  },
+  {
+   "c": "p",
+   "start": 0.504,
+   "end": 0.645
+  },
+  {
+   "c": "a",
+   "start": 0.645,
+   "end": 0.686
+  },
+  {
+   "c": "l",
+   "start": 0.686,
+   "end": 0.706
+  },
+  {
+   "c": " ",
+   "start": 0.706,
+   "end": 1.23
+  },
+  {
+   "c": "—",
+   "start": 0.706,
+   "end": 1.23
+  },
+  {
+   "c": " ",
+   "start": 0.706,
+   "end": 1.23
+  },
+  {
+   "c": "w",
+   "start": 1.23,
+   "end": 1.291
+  },
+  {
+   "c": "a",
+   "start": 1.291,
+   "end": 1.311
+  },
+  {
+   "c": "t",
+   "start": 1.311,
+   "end": 1.392
+  },
+  {
+   "c": "c",
+   "start": 1.392,
+   "end": 1.412
+  },
+  {
+   "c": "h",
+   "start": 1.412,
+   "end": 1.432
+  },
+  {
+   "c": " ",
+   "start": 1.432,
+   "end": 1.533
+  },
+  {
+   "c": "t",
+   "start": 1.533,
+   "end": 1.553
+  },
+  {
+   "c": "h",
+   "start": 1.553,
+   "end": 1.594
+  },
+  {
+   "c": "e",
+   "start": 1.594,
+   "end": 1.614
+  },
+  {
+   "c": " ",
+   "start": 1.614,
+   "end": 1.674
+  },
+  {
+   "c": "c",
+   "start": 1.674,
+   "end": 1.755
+  },
+  {
+   "c": "i",
+   "start": 1.755,
+   "end": 1.815
+  },
+  {
+   "c": "g",
+   "start": 1.815,
+   "end": 2.017
+  },
+  {
+   "c": "a",
+   "start": 2.017,
+   "end": 2.057
+  },
+  {
+   "c": "r",
+   "start": 2.057,
+   "end": 2.098
+  },
+  {
+   "c": ".",
+   "start": 2.098,
+   "end": 2.098
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Psst,",
+   "start": 0.03,
+   "end": 0.282
+  },
+  {
+   "w": "pal",
+   "start": 0.504,
+   "end": 0.706
+  },
+  {
+   "w": "watch",
+   "start": 1.23,
+   "end": 1.432
+  },
+  {
+   "w": "the",
+   "start": 1.533,
+   "end": 1.614
+  },
+  {
+   "w": "cigar.",
+   "start": 1.674,
+   "end": 2.098
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0b9109007d7a60af",
+  "sound": {
+   "from": 0.03,
+   "to": 2.24
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "watch",
+    "by": 0.13,
+    "timing": 1.36,
+    "tool": 1.23
+   },
+   "end": {
+    "w": "pal",
+    "by": 0.094,
+    "timing": 0.8,
+    "tool": 0.706
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Psst,"
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "Psst,",
+    "edge": "start",
+    "from": 0.02,
+    "to": 0.03
+   }
+  ]
+ }
+}

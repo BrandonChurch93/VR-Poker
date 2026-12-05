@@ -27542,6 +27542,59 @@
     ]
    }
   },
+  "E8.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E8.01",
+     "seconds": 2.36,
+     "loop": null,
+     "lufs": -22.2,
+     "peakDb": -7,
+     "index": 0,
+     "id": "E8.01",
+     "take": 1,
+     "source": "audio/voice/cuts/E8.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.24
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "Psst,",
+      "start": 0.03,
+      "end": 0.282
+     },
+     {
+      "w": "pal",
+      "start": 0.504,
+      "end": 0.706
+     },
+     {
+      "w": "watch",
+      "start": 1.23,
+      "end": 1.432
+     },
+     {
+      "w": "the",
+      "start": 1.533,
+      "end": 1.614
+     },
+     {
+      "w": "cigar.",
+      "start": 1.674,
+      "end": 2.098
+     }
+    ]
+   }
+  },
   "E8.02": {
    "kind": "line",
    "pieces": [
@@ -97941,6 +97994,108 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.194 s, the file sounds from 0.03 s, 0.164 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "E8.01",
+    "piece": "E8.01",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/E8.01.wav",
+    "gainDb": 0,
+    "seconds": 2.36,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.24
+     },
+     "firstWordAfterSound": 0,
+     "movedBy": {
+      "start": {
+       "w": "watch",
+       "by": 0.13,
+       "timing": 1.36,
+       "tool": 1.23
+      },
+      "end": {
+       "w": "pal",
+       "by": 0.094,
+       "timing": 0.8,
+       "tool": 0.706
+      }
+     },
+     "words": [
+      {
+       "w": "Psst,",
+       "start": 0.03,
+       "end": 0.282
+      },
+      {
+       "w": "pal",
+       "start": 0.504,
+       "end": 0.706
+      },
+      {
+       "w": "watch",
+       "start": 1.23,
+       "end": 1.432
+      },
+      {
+       "w": "the",
+       "start": 1.533,
+       "end": 1.614
+      },
+      {
+       "w": "cigar.",
+       "start": 1.674,
+       "end": 2.098
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E8.01.ogg",
+      "bytes": 19918,
+      "sha256": "a78e4e23e8f5a97b",
+      "seconds": 2.36,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 113280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.360 s on disk against 2.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.0 dB against -7.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -22.2,
+      "timing": "public/audio/opus/voice/E8.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E8.01.mp3",
+      "bytes": 19412,
+      "sha256": "682a0254a82680a5",
+      "seconds": 2.36,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 113280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.360 s on disk against 2.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.9 dB against -7.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.9,
+      "timing": "public/audio/mp3/voice/E8.01.json"
+     }
+    }
    },
    {
     "id": "E8.02",
