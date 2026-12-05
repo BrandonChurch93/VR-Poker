@@ -15406,6 +15406,82 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:21 AM MT",
    "file": "out/work/sound/rest-cuts/A5.22.take1/A5.22.wav"
+  },
+  "9cfdbafccc90cfc1a020f0545b7711ea4ee98be8797f96cdda1c3c0eb9227370:small.en": {
+   "text": "Three for the new guy.",
+   "words": [
+    {
+     "w": "Three",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.549
+    },
+    {
+     "w": "for",
+     "start": 0.38,
+     "end": 0.6,
+     "p": 0.98
+    },
+    {
+     "w": "the",
+     "start": 0.6,
+     "end": 0.74,
+     "p": 0.967
+    },
+    {
+     "w": "new",
+     "start": 0.74,
+     "end": 0.9,
+     "p": 0.961
+    },
+    {
+     "w": "guy.",
+     "start": 0.9,
+     "end": 1.18,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:21 AM MT",
+   "file": "audio/voice/source/A5.28.take1.wav"
+  },
+  "0a70d64d3db7e54072eec86530f0bdbde3ba6ffec50da4b6abcdd6a439a1dd24:small.en": {
+   "text": "Three for the new guy.",
+   "words": [
+    {
+     "w": "Three",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.567
+    },
+    {
+     "w": "for",
+     "start": 0.28,
+     "end": 0.52,
+     "p": 0.971
+    },
+    {
+     "w": "the",
+     "start": 0.52,
+     "end": 0.64,
+     "p": 0.974
+    },
+    {
+     "w": "new",
+     "start": 0.64,
+     "end": 0.8,
+     "p": 0.964
+    },
+    {
+     "w": "guy.",
+     "start": 0.8,
+     "end": 1.06,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:21 AM MT",
+   "file": "out/work/sound/rest-cuts/A5.28.take1/A5.28.wav"
   }
  },
  "rows": {
@@ -19935,6 +20011,52 @@
      "dealer",
      "takes",
      "three"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:21 AM MT"
+  },
+  "A5.28": {
+   "id": "A5.28",
+   "piece": "rest9",
+   "take": "A5.28.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Three for the new guy.",
+   "cut": {
+    "file": "audio/voice/source/A5.28.take1.wav",
+    "start": 0.09,
+    "end": 1.46
+   },
+   "sha256": "0a70d64d3db7e540",
+   "first": {
+    "model": "small.en",
+    "heard": "Three for the new guy.",
+    "pass": true,
+    "want": [
+     "three",
+     "for",
+     "the",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "three",
+     "for",
+     "the",
+     "new",
+     "guy"
     ],
     "missing": [],
     "twice": [],

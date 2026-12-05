@@ -4331,6 +4331,59 @@
     ]
    }
   },
+  "A5.28": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A5.28",
+     "seconds": 1.37,
+     "loop": null,
+     "lufs": -16.9,
+     "peakDb": -2,
+     "index": 0,
+     "id": "A5.28",
+     "take": 1,
+     "source": "audio/voice/cuts/A5.28.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.25
+    },
+    "firstWordAfterSound": 0.051,
+    "words": [
+     {
+      "w": "Three",
+      "start": 0.081,
+      "end": 0.302
+     },
+     {
+      "w": "for",
+      "start": 0.403,
+      "end": 0.504
+     },
+     {
+      "w": "the",
+      "start": 0.564,
+      "end": 0.625
+     },
+     {
+      "w": "new",
+      "start": 0.685,
+      "end": 0.806
+     },
+     {
+      "w": "guy.",
+      "start": 0.886,
+      "end": 1.209
+     }
+    ]
+   }
+  },
   "A5.33": {
    "kind": "line",
    "pieces": [
@@ -31778,6 +31831,108 @@
       },
       "lufs": -18.6,
       "timing": "public/audio/mp3/voice/A5.27.json"
+     }
+    }
+   },
+   {
+    "id": "A5.28",
+    "piece": "A5.28",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A5.28.wav",
+    "gainDb": 0,
+    "seconds": 1.37,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.25
+     },
+     "firstWordAfterSound": 0.051,
+     "movedBy": {
+      "start": {
+       "w": "Three",
+       "by": 0.205,
+       "timing": 0.286,
+       "tool": 0.081
+      },
+      "end": {
+       "w": "the",
+       "by": 0.035,
+       "timing": 0.59,
+       "tool": 0.625
+      }
+     },
+     "words": [
+      {
+       "w": "Three",
+       "start": 0.081,
+       "end": 0.302
+      },
+      {
+       "w": "for",
+       "start": 0.403,
+       "end": 0.504
+      },
+      {
+       "w": "the",
+       "start": 0.564,
+       "end": 0.625
+      },
+      {
+       "w": "new",
+       "start": 0.685,
+       "end": 0.806
+      },
+      {
+       "w": "guy.",
+       "start": 0.886,
+       "end": 1.209
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A5.28.ogg",
+      "bytes": 11435,
+      "sha256": "3760a37d7f6a1eef",
+      "seconds": 1.37,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 65760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.370 s on disk against 1.370 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -16.9,
+      "timing": "public/audio/opus/voice/A5.28.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A5.28.mp3",
+      "bytes": 11540,
+      "sha256": "52508244e56c6379",
+      "seconds": 1.37,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 65760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.370 s on disk against 1.370 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.3,
+      "timing": "public/audio/mp3/voice/A5.28.json"
      }
     }
    },
