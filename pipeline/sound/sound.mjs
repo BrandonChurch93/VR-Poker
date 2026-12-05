@@ -56,6 +56,7 @@ import { oneWordTwice, ONE_WORD_ONCE, B559, HALVES, restCutOf } from "./halves.m
 import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, roadRow, laughEnd, laughWords, laughLevel, laughRuns, pulsesFields } from "./lib/laugh.mjs";
 import { hearing } from "./lib/words.mjs";
 import { REST9, isRest9Row, rest9Charged, rest9Guard } from "./lib/rest.mjs";
+import { NOWORD9, burstsOf, burstsLine } from "./lib/noword.mjs";
 import { restNow } from "./restplan.mjs";
 import { NOTE, NOTE_VOICE, NOTE_LAUGH, notePiece, noteGuard, noteMayBuy, noteCharged, marksOfPiece, notePlan, laughPlan, unitOf, VOICE_UNIT, isNoteRow, noteWhy } from "./lib/note.mjs";
 import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
@@ -1165,7 +1166,17 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
   // The lead's ruling B559 (3): a one-word take that holds its word more than once counts as missed, whatever the
   // two hearings say. Measured on the take's own sound. `halves.mjs --line <row>` may then cut it with no call, if
   // a stretch of it holds every measure (B544 (3)); if none does, the row waits for its one second take.
-  if (unit.how === "line" && !(sceneRows[0].sound_lead || sceneRows[0].sound_mid?.length)) {
+  // The lead's mail B591: a row with no word, made alone. Its bursts are counted on its cut, printed beside the
+  // same numbers of Vince's old cut and of versions A, B and C; a take that reads as separate bursts with pauses
+  // like the old one is said so and is not kept without a second take.
+  const noWord = unit.how === "line" && sceneRows[0].kind !== "line";
+  let bursts = null;
+  if (noWord) {
+    const cut = decode(path.join(work, `${sceneRows[0].id}.wav`));
+    bursts = burstsOf(cut.mono, cut.rate);
+    lines.push(burstsLine(bursts, cut.seconds));
+  }
+  if (unit.how === "line" && !noWord && !(sceneRows[0].sound_lead || sceneRows[0].sound_mid?.length)) {
     const said = oneWordTwice(d.mono, d.rate, sceneRows[0].spoken ?? sceneRows[0].text ?? "");
     if (said.applies) lines.push({ name: ONE_WORD_ONCE, pass: !said.twice, detail: said.twice ? `MEASURED: the take holds ${said.soundBefore} s and ${said.soundAfter} s of sound with a silence of ${said.silence} s between: its one word more than once, or another sound beside it. Missed, whatever the two hearings say (${B559.rule}, point 3)` : `MEASURED: ${said.silence ? `the longest silence between two sounds is ${said.silence} s, with ${said.soundBefore} s of sound before it and ${said.soundAfter} s after: less than ${B559.wordSoundSeconds} s on one side is no second saying of the word` : `no silence of ${HALVES.minBetweenSeconds} s or longer between two sounds`} (${B559.rule}, point 3)` });
   }
@@ -1180,6 +1191,12 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
     for (const id of keep) {
       fs.copyFileSync(path.join(work, `${id}.wav`), path.join(P.voiceCuts, `${id}.wav`));
       fs.copyFileSync(path.join(work, `${id}.json`), path.join(P.voiceCuts, `${id}.json`));
+      // A row with no word made alone carries its bursts, and its pulses for the face (B511's field, B582 (2)).
+      if (noWord) {
+        const cut = decode(path.join(P.voiceCuts, `${id}.wav`));
+        const record = JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8"));
+        fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, noWord: { rule: NOWORD9.rule, bursts, listenFirst: `a row with no word, bought alone and first on the lead's word (${NOWORD9.rule}): ${bursts.count} burst${bursts.count === 1 ? "" : "s"} of ${bursts.lengths.join(", ")} s${bursts.gaps.length ? `, gaps of ${bursts.gaps.join(", ")} s` : ", no gap"} (MEASURED). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it` }, ...pulsesFields(cut.mono, cut.rate) }, null, 1) + "\n");
+      }
       keptCuts.push({ id, sha256: sha(path.join(P.voiceCuts, `${id}.wav`)).slice(0, 16) });
     }
   }
@@ -1237,7 +1254,7 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
 const cmdScene = () => {
   if (!flag("recut") && !((flag("note") || flag("rest")) && (flag("measure") || flag("plan")))) needWrapper();
   let key = flag("piece");
-  const all = JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8"));
+  let all = JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8"));
   // The ninth owner's brief, Job 3: `--rest <unit>` buys one unit of the lines without a voice (lib/rest.mjs): a
   // line alone by its row's id, or one exchange as a scene by `rest.<moment>`. The unit is not a piece of the review
   // set; its rows and its place in the order come from pipeline/sound/restplan.mjs, read again at every call.
@@ -1249,7 +1266,11 @@ const cmdScene = () => {
     if (restAsk === true || key || flag("line") || flag("note") || flag("recut") || flag("remake")) fail("--rest <unit> stands alone: the unit's key, and one of --plan, --measure, --second \"<the check missed>\" or --retry \"<what failed>\". Nothing was bought.", 7);
     // Beside --dry only (no call is made there): the dry folder's own ledger, and the ids a test reads as having no
     // voice, so that a unit already bought is played again from its kept answer.
-    restUnits_ = restNow(dry ? { ledgerFile: P.ledger, unvoiced: typeof flag("dry-unvoiced") === "string" ? flag("dry-unvoiced").split(",").filter(Boolean) : [] } : {}).units;
+    const restNow_ = restNow(dry ? { ledgerFile: P.ledger, unvoiced: typeof flag("dry-unvoiced") === "string" ? flag("dry-unvoiced").split(",").filter(Boolean) : [] } : {});
+    restUnits_ = restNow_.units;
+    // The rows with no word that the lead ordered first (B582 (1), B591) are read with the words they are sent as
+    // (pipeline/sound/rest/first.json); the script's file is not touched.
+    all = restNow_.lines;
     restUnit = restUnits_.find((u) => u.key === restAsk);
     if (!restUnit) fail(`No unit "${restAsk}" among the lines without a voice as they stand now (pipeline/sound/restplan.mjs). Nothing was bought.`, 7);
     key = restUnit.key;

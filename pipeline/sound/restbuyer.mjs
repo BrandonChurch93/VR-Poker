@@ -83,6 +83,8 @@ for (;;) {
   if (dryDir && !dryPlan.answers?.[unit.key]) stop(`the dry run holds no made-up answer for the order's next unit ${unit.key}`, 19);
   if (!dryDir && git("status", "--short").stdout.trim()) stop("the work tree is not clean before a paid call: the last call's files are committed and pushed first", 11);
 
+  // A row with no word that the lead ordered first (B582 (1), B591) is named by its id and as what it is, never as a kind of sound.
+  const what = (unit.first ?? null) !== null ? "row with no word" : "line";
   const a = ["scene", "--rest", unit.key, ...(second ? ["--second", second] : []), ...dryArgs(unit.key)];
   const started = Date.now();
   // 1. The plan on paper, with no call.
@@ -127,7 +129,7 @@ for (;;) {
     // tests pin the list's numbers; where the list changed, the numbers are written again in this same commit, the
     // two tests are run, and one line of the commit's message says why each number moved (before, after).
     if (git("diff", "--quiet", "HEAD", "--", "public/audio/manifest.json").status !== 0) {
-      const w = sh("node", ["pipeline/sound/marknumbers.mjs", "--before", "HEAD", "--write", "--cause", `${unit.how === "line" ? `the line ${unit.key}` : `the scene ${unit.key} (${unit.keep.join(" ")})`} got ${unit.how === "line" ? "its file" : "its files"}`]);
+      const w = sh("node", ["pipeline/sound/marknumbers.mjs", "--before", "HEAD", "--write", "--cause", `${unit.how === "line" ? `the ${what} ${unit.key}` : `the scene ${unit.key} (${unit.keep.join(" ")})`} got ${unit.how === "line" ? "its file" : "its files"}`]);
       log(`---- ${mt()} the pinned numbers (exit ${w.status})\n${w.stdout || ""}${w.stderr || ""}`);
       pins = (w.stdout || "").split("\n").find((l) => l.startsWith("PINS: "))?.slice(6) ?? "";
       if (w.status !== 0 || !pins) stop(`the pinned numbers could not be written (exit ${w.status}): ${(w.stderr || w.stdout || "").trim().split("\n").pop().slice(0, 300)}. Nothing is committed or pushed`, 22);
@@ -139,7 +141,7 @@ for (;;) {
     // 5. Commit, main merged, push: before the next call.
     git("add", "-A", "audio", "public/audio");
     if (git("status", "--short", "references/approved").stdout.trim()) stop("references/approved shows a change: nothing is committed", 13);
-    const msg = `Sound: the lines without a voice, ${unit.how === "line" ? `the line ${unit.key}` : `the scene ${unit.key} (${unit.keep.join(" ")})`}${second ? ", the one second take" : ""}: ${row.credits_charged} credits, the job ${job} of ${REST9.ceiling}, ledger ${total} of ${cap}\n\n${verdict}\n${row.note.slice(0, 700)}${pins ? `\n\n${pins}` : ""}\n\n${TRAILER}`;
+    const msg = `Sound: the lines without a voice, ${unit.how === "line" ? `the ${what} ${unit.key}` : `the scene ${unit.key} (${unit.keep.join(" ")})`}${second ? ", the one second take" : ""}: ${row.credits_charged} credits, the job ${job} of ${REST9.ceiling}, ledger ${total} of ${cap}\n\n${verdict}\n${row.note.slice(0, 700)}${pins ? `\n\n${pins}` : ""}\n\n${TRAILER}`;
     const c = git("commit", "-q", "-m", msg);
     if (c.status !== 0) stop(`the commit failed: ${(c.stderr || c.stdout).slice(0, 300)}`, 14);
     const fetched = git("fetch", "-q", "origin", "main");

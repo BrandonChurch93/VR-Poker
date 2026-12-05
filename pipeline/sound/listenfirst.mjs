@@ -5,7 +5,8 @@
 // a cut at the silence between two sayings, words placed by a hearing, a late first word, a level held by its
 // peak), and adds what is measured here on the take's sound and stands nowhere else:
 //   - a one-word take with a short sound after its word (less than B559.wordSoundSeconds: not a second saying);
-//   - a cut whose last sound was counted as the word's own stop and release (B559 (2)).
+//   - a cut whose last sound was counted as the word's own stop and release (B559 (2));
+//   - every row with no word that was bought alone and first on the lead's word (B582 (1), B591), with its bursts.
 // Nobody in the build can hear: every reason is a number or a tool's words, never that a line is good or bad.
 // Run: node pipeline/sound/listenfirst.mjs [--write]   (writes pipeline/sound/reports/listen-first-job3.md and .json)
 import fs from "node:fs";
@@ -25,6 +26,9 @@ export const measuredReasons = (cut, spoken, take) => {
     const r = oneWordTwice(take.samples, take.rate, spoken);
     if (r.applies && !r.twice && r.silence) out.push(`a one-word take with a short sound after its word (MEASURED): ${f3(r.soundBefore)} s of sound, a silence of ${f3(r.silence)} s, then ${f3(r.soundAfter)} s of sound; less than ${B559.wordSoundSeconds} s is not counted as a second saying of the word (${B559.rule}, point 3; the number is the sound owner's). UNKNOWN what the short sound is`);
   }
+  // A row with no word, bought alone and first (B582 (1): "each in the listen-first list"). Its reason is the one
+  // its cut's record carries: its bursts, measured, and that nobody has heard it.
+  if (cut.noWord?.listenFirst) out.push(cut.noWord.listenFirst);
   const kept = cut.halves?.b544?.measures?.[cut.halves?.kept];
   if (kept?.release) out.push(`the stretch kept ends in a short sound counted as the word's own stop and release (MEASURED; ${B559.rule}, point 2): ${f3(kept.release.seconds)} s of sound after a quiet of ${f3(kept.release.quietBefore)} s. UNKNOWN to the build whether it is the release or a breath`);
   return out;

@@ -49,8 +49,12 @@ export const playsOf = (playRow, runs = REST9.runs) => (playRow ? runs.reduce((t
  * answer each other in one performance (kit/11-TALK.md, section 7); only the rows without a voice are cut and kept
  * from it. A moment that answers a row (`reply_to`) is one scene: the row answered, then the moment's replies.
  * Returns units sorted in the order of buying, each { key, how, ids, keep, characters, credits, plays, place, held }.
+ *
+ *   first: ids the lead ordered bought first, in his order (B582 (1), B591: the rows with no word that a man's body
+ *   laughs to). Each is a unit alone at the head of the order, whatever the table's plays say of it (`first`: its
+ *   place in that list; null on every other unit).
  */
-export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxCharacters }) => {
+export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxCharacters, first = [] }) => {
   const byId = new Map(lines.map((l) => [l.id, l]));
   const playById = new Map(plays.map((p) => [p.id, p]));
   const chars = (id) => textSent(byId.get(id)).length;
@@ -74,8 +78,10 @@ export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxChara
     const held = [];
     if (notOnList.length) held.push(`shop rows not on the lead's list: ${notOnList.join(" ")}`);
     if (characters > maxCharacters) held.push(`${characters} characters, over elevenlabs.dialogueMaxCharacters (${maxCharacters}): it is cut into scenes first`);
-    units.push({ key, how, moment: moment?.id ?? null, ids, keep, characters, credits, plays: playsKept, mostPlayed: most, place, perCredit: playsKept / credits, held });
+    units.push({ key, how, moment: moment?.id ?? null, ids, keep, characters, credits, plays: playsKept, mostPlayed: most, place, perCredit: playsKept / credits, held, first: how === "line" && first.includes(key) ? first.indexOf(key) : null });
   };
+  // The rows ordered first are made alone, before any scene could take them in.
+  for (const id of first) if (byId.has(id) && speaks(byId.get(id)) && !voiced.has(id)) add(id, "line", [id], inMoment.get(id) ?? null);
   for (const m of moments) {
     if (!conversation(m)) continue;
     const ids = (m.entries ?? []).map((e) => e.id).filter((id) => byId.has(id) && speaks(byId.get(id)));
@@ -88,7 +94,8 @@ export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxChara
   }
   // The most plays in a night for each credit first; among equals the cheaper, then the script's order.
   const order = new Map(lines.map((l, i) => [l.id, i]));
-  return units.sort((a, b) => b.place - a.place || a.credits - b.credits || order.get(a.keep[0]) - order.get(b.keep[0]));
+  const head = (u) => (u.first === null ? Infinity : u.first);
+  return units.sort((a, b) => (head(a) !== head(b) ? head(a) - head(b) : b.place - a.place || a.credits - b.credits || order.get(a.keep[0]) - order.get(b.keep[0])));
 };
 
 /**
@@ -105,7 +112,7 @@ export const restWalk = (units, ceiling, spent = 0) => {
   let credits = spent;
   for (const u of units) {
     if (u.held.length) held.push(u);
-    else if (!(u.plays > 0)) unplayed.push(u); // no night of the table speaks it: it puts a voice on nothing a player hears
+    else if (!(u.plays > 0) && (u.first ?? null) === null) unplayed.push(u); // no night of the table speaks it: it puts a voice on nothing a player hears (a row the lead ordered first is bought whatever the table says: the bodies laugh to it)
     else if (credits + u.credits <= ceiling) {
       buy.push(u);
       credits += u.credits;

@@ -236,10 +236,15 @@ describe("the plan on the real files", () => {
   });
 
   it("the order goes down by plays for each credit, and what the ceiling buys stays inside it", () => {
-    for (let i = 1; i < units.length; i++) expect(units[i].place).toBeLessThanOrEqual(units[i - 1].place + 1e-12);
+    // The rows with no word that the lead ordered first (B582 (1), B591; tests/sound.noword.test.ts) stand at the
+    // head in his order; after them the order goes down by plays for each credit, as before.
+    const head = units.filter((u) => (u as Unit & { first: number | null }).first !== null).length;
+    expect(units.slice(head).every((u) => (u as Unit & { first: number | null }).first === null)).toBe(true);
+    for (let i = head + 1; i < units.length; i++) expect(units[i].place).toBeLessThanOrEqual(units[i - 1].place + 1e-12);
     const w = restWalk(units, REST9.ceiling, 0);
     expect(w.credits).toBeLessThanOrEqual(REST9.ceiling);
-    expect(w.buy.every((x: Unit) => x.plays > 0)).toBe(true);
+    // Nothing that no night speaks is bought, but the rows the lead ordered first (the bodies laugh to them).
+    expect(w.buy.every((x: Unit) => x.plays > 0 || (x as Unit & { first: number | null }).first !== null)).toBe(true);
   });
 
   it("the tags' characters are billed: every kept voice call was charged its characters sent times 0.44, to the nearest credit", () => {
