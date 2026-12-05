@@ -2642,6 +2642,1301 @@
    ]
   }
  },
+ "foldsMended": {
+  "rough": {
+   "overSquareMm": 0.5,
+   "fourSidedFacesCutInTwoFirst": 2068,
+   "edgesTurned": [
+    {
+     "atMm": [
+      -4.0,
+      -49.6,
+      -58.3
+     ],
+     "turnedOverBy": [
+      "mouthRight"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -67.6,
+      -12.7,
+      -4.3
+     ],
+     "turnedOverBy": [
+      "cheekSquintRight"
+     ],
+     "facingAgainstBefore": 4,
+     "after": 2
+    },
+    {
+     "atMm": [
+      -26.9,
+      -9.4,
+      -1.6
+     ],
+     "turnedOverBy": [
+      "eyeBlinkRight"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -78.5,
+      -7.0,
+      -8.1
+     ],
+     "turnedOverBy": [
+      "cheekSquintRight"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 1
+    },
+    {
+     "atMm": [
+      -25.2,
+      -40.8,
+      -62.0
+     ],
+     "turnedOverBy": [
+      "cheekPuff"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -65.7,
+      -9.9,
+      -5.0
+     ],
+     "turnedOverBy": [
+      "eyeBlinkRight",
+      "eyeLookDownRight",
+      "eyeLookOutRight"
+     ],
+     "facingAgainstBefore": 4,
+     "after": 3
+    },
+    {
+     "atMm": [
+      45.3,
+      -29.8,
+      -93.0
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 3,
+     "after": 2
+    },
+    {
+     "atMm": [
+      48.0,
+      -28.3,
+      -96.8
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 1
+    },
+    {
+     "atMm": [
+      53.3,
+      -19.0,
+      6.6
+     ],
+     "turnedOverBy": [
+      "eyeLookInLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      64.0,
+      -15.3,
+      -18.4
+     ],
+     "turnedOverBy": [
+      "cheekSquintLeft",
+      "noseSneerLeft"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 1
+    },
+    {
+     "atMm": [
+      42.8,
+      -19.7,
+      10.7
+     ],
+     "turnedOverBy": [
+      "eyeLookUpLeft",
+      "eyeWideLeft"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 0
+    },
+    {
+     "atMm": [
+      70.5,
+      -13.4,
+      -17.4
+     ],
+     "turnedOverBy": [
+      "cheekSquintLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -36.8,
+      -28.7,
+      -94.6
+     ],
+     "turnedOverBy": [
+      "jawRight",
+      "mouthPucker"
+     ],
+     "facingAgainstBefore": 3,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -32.0,
+      -29.0,
+      -92.9
+     ],
+     "turnedOverBy": [
+      "jawRight"
+     ],
+     "facingAgainstBefore": 8,
+     "after": 1
+    },
+    {
+     "atMm": [
+      -36.0,
+      -25.5,
+      -93.0
+     ],
+     "turnedOverBy": [
+      "mouthFunnel"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 0
+    },
+    {
+     "atMm": [
+      29.8,
+      -33.0,
+      -92.6
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      31.9,
+      -29.0,
+      -92.9
+     ],
+     "turnedOverBy": [
+      "jawForward",
+      "jawLeft"
+     ],
+     "facingAgainstBefore": 14,
+     "after": 13
+    },
+    {
+     "atMm": [
+      36.3,
+      -29.8,
+      -95.5
+     ],
+     "turnedOverBy": [
+      "jawLeft",
+      "jawOpen",
+      "noseSneerLeft",
+      "viseme_TH",
+      "viseme_aa",
+      "viseme_E",
+      "viseme_O",
+      "viseme_U"
+     ],
+     "facingAgainstBefore": 6,
+     "after": 0
+    },
+    {
+     "atMm": [
+      64.9,
+      -8.4,
+      -2.3
+     ],
+     "turnedOverBy": [
+      "eyeBlinkLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -104.5,
+      129.3,
+      -21.6
+     ],
+     "turnedOverBy": [
+      "cheekSquintRight"
+     ],
+     "facingAgainstBefore": 51,
+     "after": 1
+    },
+    {
+     "atMm": [
+      -1.0,
+      10.1,
+      -124.8
+     ],
+     "turnedOverBy": [
+      "jawOpen"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      39.2,
+      17.6,
+      -118.9
+     ],
+     "turnedOverBy": [
+      "tongueOut",
+      "viseme_kk",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O"
+     ],
+     "facingAgainstBefore": 9,
+     "after": 0
+    },
+    {
+     "atMm": [
+      19.6,
+      18.4,
+      -123.3
+     ],
+     "turnedOverBy": [
+      "tongueOut",
+      "viseme_TH",
+      "viseme_E",
+      "viseme_O"
+     ],
+     "facingAgainstBefore": 4,
+     "after": 3
+    },
+    {
+     "atMm": [
+      27.6,
+      -8.4,
+      4.2
+     ],
+     "turnedOverBy": [
+      "eyeBlinkLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -30.1,
+      12.6,
+      -17.4
+     ],
+     "turnedOverBy": [
+      "cheekSquintRight"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -47.6,
+      -29.5,
+      -91.3
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -33.5,
+      -16.6,
+      8.2
+     ],
+     "turnedOverBy": [
+      "eyeLookInRight"
+     ],
+     "facingAgainstBefore": 6,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -50.1,
+      -21.7,
+      -19.9
+     ],
+     "turnedOverBy": [
+      "cheekSquintRight",
+      "noseSneerRight"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 1
+    },
+    {
+     "atMm": [
+      -26.4,
+      -37.2,
+      -56.7
+     ],
+     "turnedOverBy": [
+      "mouthSmileRight",
+      "cheekPuff",
+      "noseSneerRight"
+     ],
+     "facingAgainstBefore": 3,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -45.0,
+      -19.5,
+      11.0
+     ],
+     "turnedOverBy": [
+      "eyeLookUpRight",
+      "eyeWideRight"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -66.9,
+      -11.7,
+      -6.0
+     ],
+     "turnedOverBy": [
+      "eyeBlinkRight"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 0
+    },
+    {
+     "atMm": [
+      43.3,
+      -31.2,
+      -90.2
+     ],
+     "turnedOverBy": [
+      "mouthClose",
+      "mouthSmileLeft"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 0
+    },
+    {
+     "atMm": [
+      50.4,
+      -21.7,
+      -19.9
+     ],
+     "turnedOverBy": [
+      "cheekSquintLeft",
+      "noseSneerLeft"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 1
+    },
+    {
+     "atMm": [
+      64.7,
+      -15.6,
+      -19.7
+     ],
+     "turnedOverBy": [
+      "cheekSquintLeft",
+      "noseSneerLeft"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 0
+    },
+    {
+     "atMm": [
+      63.0,
+      -15.8,
+      -16.9
+     ],
+     "turnedOverBy": [
+      "cheekSquintLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      40.2,
+      -30.7,
+      24.3
+     ],
+     "turnedOverBy": [
+      "browDownLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      66.3,
+      -10.5,
+      -5.2
+     ],
+     "turnedOverBy": [
+      "eyeBlinkLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -28.1,
+      -33.8,
+      -92.2
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -25.6,
+      -33.7,
+      -92.2
+     ],
+     "turnedOverBy": [
+      "mouthLeft",
+      "mouthDimpleRight"
+     ],
+     "facingAgainstBefore": 7,
+     "after": 4
+    },
+    {
+     "atMm": [
+      -35.3,
+      -29.1,
+      -94.0
+     ],
+     "turnedOverBy": [
+      "mouthClose",
+      "mouthShrugLower"
+     ],
+     "facingAgainstBefore": 52,
+     "after": 16
+    },
+    {
+     "atMm": [
+      -30.6,
+      -29.4,
+      -91.8
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -41.1,
+      -29.1,
+      -94.9
+     ],
+     "turnedOverBy": [
+      "mouthFrownRight",
+      "mouthDimpleRight",
+      "mouthShrugLower"
+     ],
+     "facingAgainstBefore": 8,
+     "after": 1
+    },
+    {
+     "atMm": [
+      -39.3,
+      -28.9,
+      -95.3
+     ],
+     "turnedOverBy": [
+      "mouthFrownRight",
+      "mouthDimpleRight",
+      "mouthShrugLower",
+      "mouthPressRight",
+      "viseme_PP"
+     ],
+     "facingAgainstBefore": 4,
+     "after": 3
+    },
+    {
+     "atMm": [
+      -35.6,
+      -26.4,
+      -93.0
+     ],
+     "turnedOverBy": [
+      "mouthFrownRight",
+      "mouthDimpleRight",
+      "viseme_U"
+     ],
+     "facingAgainstBefore": 12,
+     "after": 11
+    },
+    {
+     "atMm": [
+      -27.5,
+      -32.3,
+      -92.5
+     ],
+     "turnedOverBy": [
+      "mouthLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      23.6,
+      -36.1,
+      -91.2
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      23.4,
+      -35.0,
+      -91.8
+     ],
+     "turnedOverBy": [
+      "mouthUpperUpLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      35.2,
+      -26.1,
+      -93.3
+     ],
+     "turnedOverBy": [
+      "mouthStretchLeft"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 1
+    },
+    {
+     "atMm": [
+      28.9,
+      -30.4,
+      -92.7
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 9,
+     "after": 6
+    },
+    {
+     "atMm": [
+      29.6,
+      -29.0,
+      -93.4
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 1
+    },
+    {
+     "atMm": [
+      27.4,
+      -32.3,
+      -92.5
+     ],
+     "turnedOverBy": [
+      "jawOpen",
+      "mouthClose",
+      "mouthRight",
+      "mouthShrugLower",
+      "viseme_aa"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 1
+    },
+    {
+     "atMm": [
+      -28.7,
+      -27.2,
+      -96.2
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -35.2,
+      -25.8,
+      -90.6
+     ],
+     "turnedOverBy": [
+      "jawForward",
+      "jawLeft",
+      "jawOpen",
+      "mouthClose",
+      "mouthSmileRight",
+      "mouthRollUpper",
+      "mouthUpperUpRight",
+      "cheekSquintRight",
+      "noseSneerRight",
+      "tongueOut",
+      "viseme_TH",
+      "viseme_DD",
+      "viseme_kk",
+      "viseme_CH",
+      "viseme_SS",
+      "viseme_nn",
+      "viseme_aa",
+      "viseme_E",
+      "viseme_I",
+      "viseme_U"
+     ],
+     "facingAgainstBefore": 26,
+     "after": 0
+    },
+    {
+     "atMm": [
+      108.6,
+      105.9,
+      -10.9
+     ],
+     "turnedOverBy": [
+      "jawOpen"
+     ],
+     "facingAgainstBefore": 3,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -98.9,
+      103.9,
+      -42.7
+     ],
+     "turnedOverBy": [
+      "jawForward",
+      "jawLeft",
+      "jawOpen",
+      "tongueOut",
+      "viseme_TH",
+      "viseme_DD",
+      "viseme_kk",
+      "viseme_RR",
+      "viseme_aa",
+      "viseme_E",
+      "viseme_O",
+      "viseme_U"
+     ],
+     "facingAgainstBefore": 17,
+     "after": 1
+    },
+    {
+     "atMm": [
+      106.1,
+      116.5,
+      -44.4
+     ],
+     "turnedOverBy": [
+      "jawForward",
+      "jawOpen",
+      "viseme_aa"
+     ],
+     "facingAgainstBefore": 3,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -40.4,
+      -14.9,
+      -93.9
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -28.4,
+      13.9,
+      -122.4
+     ],
+     "turnedOverBy": [
+      "jawLeft",
+      "mouthFunnel",
+      "mouthSmileRight",
+      "mouthDimpleRight",
+      "mouthStretchRight",
+      "viseme_RR",
+      "viseme_O",
+      "viseme_U"
+     ],
+     "facingAgainstBefore": 10,
+     "after": 0
+    },
+    {
+     "atMm": [
+      41.2,
+      -13.0,
+      -93.7
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      10.9,
+      18.3,
+      -123.6
+     ],
+     "turnedOverBy": [
+      "viseme_U"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      54.2,
+      -12.1,
+      -16.8
+     ],
+     "turnedOverBy": [
+      "browDownLeft"
+     ],
+     "facingAgainstBefore": 63,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -27.0,
+      12.3,
+      -16.9
+     ],
+     "turnedOverBy": [
+      "eyeLookInRight"
+     ],
+     "facingAgainstBefore": 64,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -50.7,
+      15.2,
+      21.4
+     ],
+     "turnedOverBy": [
+      "eyeLookDownRight",
+      "eyeLookInRight",
+      "browInnerUp"
+     ],
+     "facingAgainstBefore": 68,
+     "after": 0
+    },
+    {
+     "atMm": [
+      62.6,
+      -16.4,
+      -17.7
+     ],
+     "turnedOverBy": [
+      "cheekSquintLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -42.4,
+      -22.1,
+      -18.7
+     ],
+     "turnedOverBy": [
+      "noseSneerRight"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 0
+    },
+    {
+     "atMm": [
+      68.2,
+      -13.6,
+      -2.8
+     ],
+     "turnedOverBy": [
+      "cheekSquintLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      20.7,
+      -16.7,
+      -8.4
+     ],
+     "turnedOverBy": [
+      "eyeSquintLeft",
+      "cheekSquintLeft"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -31.0,
+      -32.2,
+      -94.1
+     ],
+     "turnedOverBy": [
+      "mouthDimpleRight"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -106.0,
+      125.7,
+      -32.2
+     ],
+     "turnedOverBy": [
+      "jawOpen"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      38.9,
+      -20.7,
+      -91.7
+     ],
+     "turnedOverBy": [
+      "jawOpen",
+      "mouthClose",
+      "mouthFunnel",
+      "tongueOut",
+      "viseme_TH",
+      "viseme_kk",
+      "viseme_aa",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O",
+      "viseme_U"
+     ],
+     "facingAgainstBefore": 14,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -53.4,
+      -12.6,
+      -16.9
+     ],
+     "turnedOverBy": [
+      "eyeLookDownRight"
+     ],
+     "facingAgainstBefore": 66,
+     "after": 1
+    },
+    {
+     "atMm": [
+      -30.8,
+      -29.6,
+      -92.9
+     ],
+     "turnedOverBy": [
+      "jawForward",
+      "jawRight",
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 0
+    },
+    {
+     "atMm": [
+      32.9,
+      -30.1,
+      -93.6
+     ],
+     "turnedOverBy": [
+      "jawOpen",
+      "mouthClose",
+      "viseme_E"
+     ],
+     "facingAgainstBefore": 6,
+     "after": 0
+    },
+    {
+     "atMm": [
+      19.9,
+      18.1,
+      -122.5
+     ],
+     "turnedOverBy": [
+      "tongueOut",
+      "viseme_TH",
+      "viseme_E",
+      "viseme_O"
+     ],
+     "facingAgainstBefore": 4,
+     "after": 3
+    },
+    {
+     "atMm": [
+      -66.0,
+      -11.0,
+      -4.7
+     ],
+     "turnedOverBy": [
+      "eyeBlinkRight",
+      "eyeLookOutRight"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 0
+    },
+    {
+     "atMm": [
+      41.9,
+      -31.6,
+      -89.7
+     ],
+     "turnedOverBy": [
+      "mouthSmileLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -45.3,
+      -22.7,
+      -18.9
+     ],
+     "turnedOverBy": [
+      "noseSneerRight"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -66.6,
+      -12.6,
+      -3.3
+     ],
+     "turnedOverBy": [
+      "eyeBlinkRight"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      39.3,
+      -19.2,
+      10.3
+     ],
+     "turnedOverBy": [
+      "eyeLookUpLeft"
+     ],
+     "facingAgainstBefore": 4,
+     "after": 3
+    },
+    {
+     "atMm": [
+      64.9,
+      -9.1,
+      -5.5
+     ],
+     "turnedOverBy": [
+      "eyeBlinkLeft"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -36.7,
+      -28.8,
+      -94.2
+     ],
+     "turnedOverBy": [
+      "mouthStretchRight"
+     ],
+     "facingAgainstBefore": 42,
+     "after": 22
+    },
+    {
+     "atMm": [
+      -35.2,
+      -26.1,
+      -93.5
+     ],
+     "turnedOverBy": [
+      "jawRight",
+      "mouthFunnel",
+      "mouthPucker",
+      "viseme_U"
+     ],
+     "facingAgainstBefore": 5,
+     "after": 4
+    },
+    {
+     "atMm": [
+      -34.7,
+      -28.0,
+      -93.5
+     ],
+     "turnedOverBy": [
+      "jawLeft",
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      29.8,
+      -28.5,
+      -93.7
+     ],
+     "turnedOverBy": [
+      "mouthClose"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      31.4,
+      -29.0,
+      -92.8
+     ],
+     "turnedOverBy": [
+      "jawForward",
+      "jawLeft",
+      "mouthClose",
+      "mouthStretchLeft",
+      "viseme_CH",
+      "viseme_U"
+     ],
+     "facingAgainstBefore": 19,
+     "after": 16
+    },
+    {
+     "atMm": [
+      -100.5,
+      102.4,
+      -41.3
+     ],
+     "turnedOverBy": [
+      "jawForward",
+      "jawOpen",
+      "viseme_aa",
+      "viseme_O"
+     ],
+     "facingAgainstBefore": 6,
+     "after": 1
+    },
+    {
+     "atMm": [
+      62.5,
+      -16.6,
+      -17.3
+     ],
+     "turnedOverBy": [
+      "cheekSquintLeft",
+      "noseSneerLeft"
+     ],
+     "facingAgainstBefore": 3,
+     "after": 2
+    },
+    {
+     "atMm": [
+      108.4,
+      121.2,
+      -45.3
+     ],
+     "turnedOverBy": [
+      "jawOpen"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      105.4,
+      117.8,
+      -42.3
+     ],
+     "turnedOverBy": [
+      "jawForward",
+      "jawOpen"
+     ],
+     "facingAgainstBefore": 4,
+     "after": 2
+    },
+    {
+     "atMm": [
+      -65.6,
+      -11.8,
+      -3.0
+     ],
+     "turnedOverBy": [
+      "eyeLookOutRight"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -65.0,
+      -9.3,
+      -4.4
+     ],
+     "turnedOverBy": [
+      "eyeBlinkRight"
+     ],
+     "facingAgainstBefore": 1,
+     "after": 0
+    },
+    {
+     "atMm": [
+      64.9,
+      -9.7,
+      -3.2
+     ],
+     "turnedOverBy": [
+      "eyeLookDownLeft"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 1
+    },
+    {
+     "atMm": [
+      30.3,
+      -30.1,
+      -92.8
+     ],
+     "turnedOverBy": [
+      "jawForward",
+      "jawLeft",
+      "jawOpen",
+      "mouthClose",
+      "mouthLeft",
+      "mouthSmileLeft",
+      "mouthUpperUpLeft",
+      "noseSneerLeft",
+      "tongueOut",
+      "viseme_TH",
+      "viseme_kk",
+      "viseme_CH",
+      "viseme_SS",
+      "viseme_RR",
+      "viseme_aa",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O",
+      "viseme_U"
+     ],
+     "facingAgainstBefore": 12,
+     "after": 0
+    },
+    {
+     "atMm": [
+      37.6,
+      -18.9,
+      9.9
+     ],
+     "turnedOverBy": [
+      "eyeLookUpLeft",
+      "eyeWideLeft"
+     ],
+     "facingAgainstBefore": 2,
+     "after": 0
+    },
+    {
+     "atMm": [
+      -36.2,
+      -28.3,
+      -93.9
+     ],
+     "turnedOverBy": [
+      "mouthFunnel",
+      "mouthPucker"
+     ],
+     "facingAgainstBefore": 10,
+     "after": 1
+    },
+    {
+     "atMm": [
+      31.1,
+      -30.8,
+      -93.4
+     ],
+     "turnedOverBy": [
+      "jawOpen"
+     ],
+     "facingAgainstBefore": 44,
+     "after": 5
+    }
+   ]
+  }
+ },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
   "bytes": 2657052,

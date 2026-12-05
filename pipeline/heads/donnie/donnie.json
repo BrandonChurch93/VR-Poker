@@ -1958,7 +1958,8 @@
     "guardRowsPx": 16,
     "bandPxAUnitAlong": 2.0,
     "colourJpegQuality": 90,
-    "mendSliversUnderMm2": 4.0
+    "mendSliversUnderMm2": 4.0,
+    "mendFoldsOverMm2": 0.5
    }
   }
  },

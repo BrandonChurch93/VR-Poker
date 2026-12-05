@@ -3202,6 +3202,102 @@ def mend_slivers(ob, under_mm2):
     return turned
 
 
+def mend_folds(ob, over_mm2, never_under=0.3):
+    """thinning also leaves triangles that lie whole at rest and are turned over by a shape: a thin triangle whose
+    third point a shape carries across its own long edge, so that in that shape it faces into the head (the smile
+    did this to one at the fold's groove on the rough head). As for a splinter, the long edge is turned to run the other
+    way across the two triangles it parts: the same points, no point moved, no shape changed. An edge is turned only
+    if, counted over the rest and every shape, fewer of the two triangles then face against the skin round them, and
+    none does at rest. Thinning leaves four-sided faces where it merged nothing, and the file's writer cuts each in
+    two by its first and third corner whatever the shapes do to it (the smile carries the point under the mouth's
+    corner across that cut on the rough head, and the half beyond it lay turned over at the fold's groove): they are
+    cut here first, the same way, so that their cuts can be turned like any other edge.
+    Returns the places (mm), and with each the shapes that turned the triangle over."""
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.mode_set(mode="EDIT")
+    bm = bmesh.from_edit_mesh(ob.data)
+    quads = [f for f in bm.faces if len(f.verts) > 3]
+    cut = len(quads)
+    if quads:
+        bmesh.ops.triangulate(bm, faces=quads, quad_method="FIXED", ngon_method="BEAUTY")
+    uvl = bm.loops.layers.uv.active
+    lays = [bm.verts.layers.shape[k] for k in bm.verts.layers.shape.keys()]
+    names = list(bm.verts.layers.shape.keys())
+    bm.verts.ensure_lookup_table()
+    C = np.array([[v[l][:] for v in bm.verts] for l in lays]) * 1000.0          # (shapes, points, 3) mm; the first is the rest
+
+    def nrm(i, j, k):
+        n = np.cross(C[:, j] - C[:, i], C[:, k] - C[:, i])
+        return n                                                                      # length = twice the area, per shape
+
+    def round_about(f, g):
+        """the skin round the pair: the sum of the normals (each as long as its area) of the faces beside them."""
+        tot = np.zeros((len(lays), 3))
+        for h in {x for q in (f, g) for e_ in q.edges for x in e_.link_faces} - {f, g}:
+            vs = [v.index for v in h.verts]
+            for t in range(1, len(vs) - 1):
+                tot += nrm(vs[0], vs[t], vs[t + 1])
+        return tot
+
+    def same_uv(e, f, g):
+        if uvl is None:
+            return True
+        for v in e.verts:
+            a = next(l[uvl].uv for l in f.loops if l.vert is v); b = next(l[uvl].uv for l in g.loops if l.vert is v)
+            if (a - b).length > 1e-5:
+                return False
+        return True
+    turned = []
+    for _ in range(3):
+        bm.faces.ensure_lookup_table(); bm.normal_update()
+        todo = []
+        for f in bm.faces:
+            if len(f.verts) != 3:
+                continue
+            i, j, k = (v.index for v in f.verts)
+            n = nrm(i, j, k)
+            beside = np.zeros((len(lays), 3))
+            for h in {x for e_ in f.edges for x in e_.link_faces} - {f}:
+                vs = [v.index for v in h.verts]
+                for t in range(1, len(vs) - 1):
+                    beside += nrm(vs[0], vs[t], vs[t + 1])
+            dots = (n * beside).sum(1)
+            flip = np.where((dots < 0) & (np.linalg.norm(n, axis=1) > 2 * over_mm2))[0]
+            if not len(flip) or dots[0] <= 0:                      # whole at rest, against the skin beside it in a shape
+                continue
+            best = None
+            for e in f.edges:
+                if len(e.link_faces) != 2 or e.seam:
+                    continue
+                g = next(x for x in e.link_faces if x is not f)
+                if len(g.verts) != 3 or not same_uv(e, f, g):
+                    continue
+                a = next(l for l in f.loops if l.edge is e)
+                p, q, r = a.vert.index, a.link_loop_next.vert.index, a.link_loop_next.link_loop_next.vert.index      # f = p q r, e = p q
+                t = next(v.index for v in g.verts if v.index not in (p, q))                                         # g = q p t
+                about = round_about(f, g)
+                ok = np.linalg.norm(about, axis=1) > 1e-9
+                was = sum(int((((nrm(*tr) * about).sum(1) < 0) & ok).sum()) for tr in ((p, q, r), (q, p, t)))
+                after = [((nrm(*tr) * about).sum(1) < 0) & ok for tr in ((p, t, r), (t, q, r))]
+                now = sum(int(x.sum()) for x in after)
+                small = min(float(np.linalg.norm(nrm(p, t, r)[0])), float(np.linalg.norm(nrm(t, q, r)[0]))) / 2
+                if now < was and not after[0][0] and not after[1][0] and small > never_under and (best is None or was - now > best[0]):
+                    best = (was - now, e, dict(atMm=[round(float(c), 1) for c in C[0, [p, q, r]].mean(0)], turnedOverBy=[names[x] for x in flip], facingAgainstBefore=was, after=now))
+            if best:
+                todo.append(best[1:])
+        if not todo:
+            break
+        done = set()
+        for e, at in todo:
+            if e.is_valid and e.index not in done:
+                done.add(e.index)
+                if bmesh.ops.rotate_edges(bm, edges=[e], use_ccw=False)["edges"]:
+                    turned.append(at)
+    bmesh.update_edit_mesh(ob.data)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return dict(fourSidedFacesCutInTwoFirst=cut, edgesTurned=turned)
+
+
 def stretch_of(P, tris, shapes, over, under):
     """worst and share of triangles stretched or squeezed, per shape at value 1."""
     a, b, c = P[tris[:, 0]], P[tris[:, 1]], P[tris[:, 2]]
@@ -3394,6 +3490,8 @@ def build(tier, out_dir, core, record):
     if mg:
         if mg.get("mendSliversUnderMm2"):
             record.setdefault("sliversMended", {})[tier] = dict(underSquareMm=mg["mendSliversUnderMm2"], atMmInBlendersAxes=mend_slivers(head, mg["mendSliversUnderMm2"]))
+        if mg.get("mendFoldsOverMm2"):
+            record.setdefault("foldsMended", {})[tier] = dict(overSquareMm=mg["mendFoldsOverMm2"], **mend_folds(head, mg["mendFoldsOverMm2"]))
         mark_nearest(head, idx)
     for nm, parts, mat, ratio in (("teeth_upper", ["teeth_upper"], "teeth", tp["teethRatio"]), ("teeth_lower", ["teeth_lower"], "teeth", tp["teethRatio"]),
                                   ("gums", ["gums", "tongue"], "mouth", tp["gumsRatio"])):
