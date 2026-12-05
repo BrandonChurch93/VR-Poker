@@ -851,19 +851,6 @@ export const PLATE_LOOK = {
   typeOfWidth: 0.040,
 } as const;
 
-/**
- * How the OWNED badge looks (the lead's B980, 2a): of the plates' family. The numbers are the words' builder's
- * (Dec 5, 2026): the ORDERED plate's ground and border, a quieter ink, the border 2 px on the card's 1024 px
- * canvas and 1 px on its 512 px one. The badge keeps its own box and its own type (the plate's 0.040 type does
- * not go into its 43 px box: STATED by the words' builder). It looks the same hovered, in focus or neither.
- */
-export const OWNED_LOOK = {
-  fill: PLATE_LOOK.orderedFill,
-  border: PLATE_LOOK.border,
-  ink: "#d0c0a2",
-  borderPxAt1024: PLATE_LOOK.borderPxAt1024,
-} as const;
-
 const drawCornerBadge = (
   ctx: CanvasRenderingContext2D,
   label: string,
@@ -875,7 +862,6 @@ const drawCornerBadge = (
   badgeH: number,
   radius: number,
   maxWidth?: number,
-  look?: { readonly border: string; readonly borderPx: number; readonly ink: string },
 ): void => {
   ctx.save();
   ctx.font = `bold ${fontPx}px 'Courier New', monospace`;
@@ -888,12 +874,7 @@ const drawCornerBadge = (
   ctx.fillStyle = bgColor;
   roundRect(ctx, bx, y, badgeW, badgeH, radius);
   ctx.fill();
-  if (look) {
-    ctx.strokeStyle = look.border;
-    ctx.lineWidth = look.borderPx;
-    ctx.stroke();
-  }
-  ctx.fillStyle = look ? look.ink : PALETTE.creamText;
+  ctx.fillStyle = PALETTE.creamText;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   if (rawTextW > innerTextMaxW) {
@@ -916,7 +897,6 @@ export const renderHouseCardCanvas = (
   const h = canvas.height;
   const ctx = canvas.getContext("2d")!;
   const ownedCounts = renderCtx?.ownedCounts;
-  const ownedLook = { border: OWNED_LOOK.border, borderPx: Math.max(1, Math.round((w * OWNED_LOOK.borderPxAt1024) / 1024)), ink: OWNED_LOOK.ink };
 
   // Card stock background
   ctx.fillStyle = PALETTE.cardBg;
@@ -996,12 +976,11 @@ export const renderHouseCardCanvas = (
           rx + rw,
           h * 0.335,
           "right",
-          OWNED_LOOK.fill,
+          PALETTE.ownedBadgeBg,
           Math.round(w * 0.020),
           h * 0.064,
           w * 0.008,
           badgeMaxW,
-          ownedLook,
         );
       }
 
@@ -1212,12 +1191,11 @@ export const renderHouseCardCanvas = (
         x + cellW - badgeInsetX,
         y + badgeInsetY,
         "right",
-        OWNED_LOOK.fill,
+        PALETTE.ownedBadgeBg,
         badgeFontPx,
         badgeH,
         w * 0.006,
         ownedMaxW,
-        ownedLook,
       );
     }
 

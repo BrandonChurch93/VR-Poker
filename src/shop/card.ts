@@ -106,8 +106,7 @@ export const CARD_PALETTE = {
   unaffordableBg: "#a18c6b",
   unaffordableHoverBg: "#ad9876",
   shortBadgeBg: "#5f110f",
-  /** The OWNED badge's ground: the ORDERED plate's (the lead's B980, 2a). Its border and ink are OWNED_LOOK's in draw3d.ts. */
-  ownedBadgeBg: "#1e1712",
+  ownedBadgeBg: "#1b4b2c",
   ink: "#0d0805",
   inkMuted: "#3e2e20",
   penBlue: "#041038",
