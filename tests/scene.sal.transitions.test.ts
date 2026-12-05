@@ -970,9 +970,9 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
           const carryEndTick = sipTick + (carrySteps + TRANSITION_BLEND_STEPS) * k;
           const flatSteps = Math.max(TRANSITION_BLEND_STEPS, Math.ceil((carryEndTick - cutSince) / k));
 
-          let prevFoldReleaseClearM = -Infinity;
           for (let st = 0; st <= flatSteps + 3; st++) {
             const tick = cutSince + st * k;
+            const drawn = man.drawAt(world, tick);
             tableSystem.draw!(world, frame(tick, tier));
             const gm = readDrawnPose("every glass", "glass.Sal");
             const pos = gm.p;
@@ -1024,16 +1024,37 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
             man.head.eyes.right!.getWorldPosition(eyeR);
             const eyes = eyeL.add(eyeR).multiplyScalar(0.5);
 
+            // B1038 (1)(b): at no step of any way into fold is a point of the hand more than 2 mm inside
+            // the glass's wall, unless the hand holds the glass at that step.
+            const holdingGlassNow =
+              carriedIdx >= 0 ||
+              (drawn.now.as === "PLAYS" &&
+                drawn.now.name in glassSteps.performances &&
+                drawn.now.step >
+                  glassSteps.performances[drawn.now.name as keyof typeof glassSteps.performances].grab &&
+                drawn.now.step <
+                  glassSteps.performances[drawn.now.name as keyof typeof glassSteps.performances].back);
+            if (tc.nextAction === "fold" && !holdingGlassNow) {
+              const handClearAnyM = minLeftHandMeshToGlassWallM(
+                man,
+                gAt[0],
+                gAt[1],
+                TABLE.feltY,
+                TABLE.feltY + glassKind.size[1],
+              );
+              expect(
+                handClearAnyM,
+                `${tier} ${tc.label} s${st} fold left-hand mesh <= 2 mm inside glass wall when not holding glass`,
+              ).toBeGreaterThanOrEqual(-0.002);
+            }
+
             if (!salLaysCardsDown(s, tick) && st >= Math.max(flatSteps, TRANSITION_BLEND_STEPS + 15)) {
               expect(
                 dist3(pos, [vL.x, vL.y, vL.z]),
                 `${tier} ${tc.label} s${st} glass clears left hand`,
               ).toBeGreaterThan(0.15);
             } else if (tc.nextAction === "fold" && tick >= sipTick + carrySteps * k) {
-              // B992 (2) + B793 (2): the 8 steps after set-down (`carrySteps + 0..7`, i.e. TRANSITION_BLEND_STEPS + 2)
-              // are Sal's left hand letting go of the glass and easing into `fold`. Over those 8 release steps the
-              // hand's least distance to the 36 mm glass wall never falls from one step to the next, and from the
-              // 9th step on (`carrySteps + TRANSITION_BLEND_STEPS + 2`) it is >= 10 mm.
+              // B793 (2): during fold with glass on coaster, left hand's drawn mesh clears the 36 mm glass wall by >= 10 mm.
               const handClearM = minLeftHandMeshToGlassWallM(
                 man,
                 gAt[0],
@@ -1041,23 +1062,10 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
                 TABLE.feltY,
                 TABLE.feltY + glassKind.size[1],
               );
-              const releaseEndTick = sipTick + (carrySteps + TRANSITION_BLEND_STEPS + 2) * k;
-              if (tick < releaseEndTick) {
-                // Once the opening fingers clear the glass wall (>= 0 mm), they never dip back
-                // inside the wall during the remaining release blend.
-                if (Number.isFinite(prevFoldReleaseClearM) && prevFoldReleaseClearM >= 0) {
-                  expect(
-                    handClearM,
-                    `${tier} ${tc.label} s${st} fold release hand-to-glass clearance never re-enters wall`,
-                  ).toBeGreaterThanOrEqual(prevFoldReleaseClearM - 1e-6);
-                }
-                prevFoldReleaseClearM = handClearM;
-              } else {
-                expect(
-                  handClearM,
-                  `${tier} ${tc.label} s${st} fold left-hand mesh clears 36 mm glass wall by >= 10 mm`,
-                ).toBeGreaterThanOrEqual(FOLD_HAND_GLASS_MIN_CLEARANCE_M);
-              }
+              expect(
+                handClearM,
+                `${tier} ${tc.label} s${st} fold left-hand mesh clears 36 mm glass wall by >= 10 mm`,
+              ).toBeGreaterThanOrEqual(FOLD_HAND_GLASS_MIN_CLEARANCE_M);
             }
             expect(
               dist3(pos, [vR.x, vR.y, vR.z]),

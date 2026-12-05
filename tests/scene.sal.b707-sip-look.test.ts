@@ -1,11 +1,12 @@
-// B707 + B703 (2): Sal's sip look-ease (head/neck/shoulders eased out over grab-6..grab, nil grab..back,
-// eased in over back..back+6; eyes keep their share), cut-sip carry-home in hand, and <= 0.30 rad/step
-// head-turn cap across three whole nights (seeds 1987, 2, 3) with Sal and the table drawn.
+// B707 + B703 (2) + B1030 (2): Sal's sip look-ease (head/neck/shoulders eased out over grab-6..grab, nil
+// grab..back, eased in over back..back+6; eyes keep their share), cut-sip carry-home in hand, and <= 0.30
+// rad/step head-turn cap across three WHOLE nights (seeds 1987, 2, 3) with Sal and the table drawn.
+// Each seed runs in sequential 45,000-tick parts continuing the same live night so every part finishes well
+// inside the 60,000 ms limit with zero wasted world re-stepping and identical hold/cut counts to a straight run.
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
-import { config } from "../src/core/config";
-import { clockNumbers } from "../src/core/config";
+import { config, clockNumbers } from "../src/core/config";
 import glassSteps from "../src/scenes/sal/built/glass.json";
 import { seatSal, SIP_LOOK_EASE_STEPS, sipLookWeight, type BuiltSal } from "../src/scenes/sal/built/man";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
@@ -23,15 +24,75 @@ const GLASS_ROWS = glassSteps.performances as Readonly<
   Record<string, { grab: number; back: number; steps: number }>
 >;
 
-const frameAt = (tick: number): FrameInfo => ({
-  tick,
-  dt: 1 / config.clock.tickHz,
-  tier: "rough",
-  view: "seat",
-  camera: { position: [0, 1.35, 1.05], target: [0, 1.0, -0.45] },
-  vr: false,
-  sizes: { width: 640, height: 360 },
-} as unknown as FrameInfo);
+const frameAt = (tick: number): FrameInfo =>
+  ({
+    tick,
+    dt: 1 / config.clock.tickHz,
+    tier: "rough",
+    view: "seat",
+    camera: { position: [0, 1.35, 1.05], target: [0, 1.0, -0.45] },
+    vr: false,
+    sizes: { width: 640, height: 360 },
+  }) as unknown as FrameInfo;
+
+interface SeedPart {
+  readonly label: string;
+  readonly endTick: number | null;
+}
+
+const SEED_PARTS: ReadonlyArray<{ readonly seed: number; readonly parts: ReadonlyArray<SeedPart> }> = [
+  {
+    seed: 1987,
+    parts: [
+      { label: "ticks 0..45000", endTick: 45_000 },
+      { label: "ticks 45000..90000", endTick: 90_000 },
+      { label: "ticks 90000..end", endTick: null },
+    ],
+  },
+  {
+    seed: 2,
+    parts: [
+      { label: "ticks 0..45000", endTick: 45_000 },
+      { label: "ticks 45000..end", endTick: null },
+    ],
+  },
+  {
+    seed: 3,
+    parts: [
+      { label: "ticks 0..45000", endTick: 45_000 },
+      { label: "ticks 45000..90000", endTick: 90_000 },
+      { label: "ticks 90000..end", endTick: null },
+    ],
+  },
+];
+
+interface SeedRunState {
+  night: ReturnType<typeof startNight>;
+  stillFace: ReturnType<typeof faceAt>;
+  coasterRest: THREE.Vector3;
+  prevHeadQ: THREE.Quaternion;
+  curHeadQ: THREE.Quaternion;
+  drawnHoldP: THREE.Vector3;
+  drawnHoldQ: THREE.Quaternion;
+  clipHoldP: THREE.Vector3;
+  clipHoldQ: THREE.Quaternion;
+  drawnMouth: THREE.Vector3;
+  clipMouth: THREE.Vector3;
+  prevGlassP: THREE.Vector3;
+  curGlassP: THREE.Vector3;
+  hasPrevHead: boolean;
+  hasPrevGlass: boolean;
+  lastAction: string;
+  lastSince: number;
+  stepCount: number;
+  postSipTail: number;
+  tableDraws: number;
+  totalHold: number;
+  totalBoundary: number;
+  totalCut: number;
+  maxWholeSipStepMm: number;
+  maxCutStepMm: number;
+}
 
 describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn", () => {
   built("eases look out over grab-6..grab, holds nil on grab..back, eases in over back..back+6, and keeps eyes on target", async () => {
@@ -64,6 +125,7 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
   let sharedMan: BuiltSal | null = null;
   let sharedClipMan: BuiltSal | null = null;
   let tableReady = false;
+  const seedRuns = new Map<number, SeedRunState>();
 
   beforeAll(async () => {
     if (!there) return;
@@ -90,166 +152,196 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
   afterAll(() => {
     sharedMan?.dispose();
     sharedClipMan?.dispose();
+    seedRuns.clear();
   });
 
-  // B999 (2): Each seed runs the first 45,000 ticks (12.5 min of play, leaving out later hands from
-  // tick 45,000 to nightOver so each seed finishes in ~15–18 s inside the 60,000 ms limit). These
-  // per-seed sample floors guarantee the cap cannot thin held-sip or cut-sip coverage unseen.
-  const SEED_FLOORS: Readonly<Record<number, { minHold: number; minCut: number }>> = {
-    1987: { minHold: 201, minCut: 26 },
-    2: { minHold: 62, minCut: 7 },
-    3: { minHold: 27, minCut: 13 },
+  const getOrCreateRun = (seed: number): SeedRunState => {
+    let run = seedRuns.get(seed);
+    if (run) return run;
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = night.engine.world;
+    const stillFace = structuredClone(faceAt({ man: "Sal", world, tick: 0, config }));
+    stillFace.head = { yaw: 0, pitch: 0, roll: 0 };
+    stillFace.shoulders = { yaw: 0 };
+    stillFace.breath = { ...stillFace.breath, chest: 0 };
+    const gAt = placeOf("glass.Sal").at;
+    const gKind = kindOf("glass");
+    run = {
+      night,
+      stillFace,
+      coasterRest: new THREE.Vector3(gAt[0], TABLE.feltY + gKind.size[1] / 2, gAt[1]),
+      prevHeadQ: new THREE.Quaternion(),
+      curHeadQ: new THREE.Quaternion(),
+      drawnHoldP: new THREE.Vector3(),
+      drawnHoldQ: new THREE.Quaternion(),
+      clipHoldP: new THREE.Vector3(),
+      clipHoldQ: new THREE.Quaternion(),
+      drawnMouth: new THREE.Vector3(),
+      clipMouth: new THREE.Vector3(),
+      prevGlassP: new THREE.Vector3(),
+      curGlassP: new THREE.Vector3(),
+      hasPrevHead: false,
+      hasPrevGlass: false,
+      lastAction: "",
+      lastSince: -1,
+      stepCount: 0,
+      postSipTail: 0,
+      tableDraws: 0,
+      totalHold: 0,
+      totalBoundary: 0,
+      totalCut: 0,
+      maxWholeSipStepMm: 0,
+      maxCutStepMm: 0,
+    };
+    seedRuns.set(seed, run);
+    return run;
   };
 
-  for (const seed of [1987, 2, 3]) {
-    built(
-      `whole night seed ${seed} (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad`,
-      async () => {
-        const man = sharedMan!;
-        const clipMan = sharedClipMan!;
-        expect(tableReady).toBe(true);
+  for (const { seed, parts } of SEED_PARTS) {
+    for (let partIndex = 0; partIndex < parts.length; partIndex++) {
+      const part = parts[partIndex]!;
+      const isLastPart = partIndex === parts.length - 1;
+      built(
+        `seed ${seed} ${part.label} (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad`,
+        async () => {
+          const man = sharedMan!;
+          const clipMan = sharedClipMan!;
+          expect(tableReady).toBe(true);
 
-        const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
-        const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
-        const world = night.engine.world;
-        const stillFace = structuredClone(faceAt({ man: "Sal", world, tick: 0, config }));
-        stillFace.head = { yaw: 0, pitch: 0, roll: 0 };
-        stillFace.shoulders = { yaw: 0 };
-        stillFace.breath = { ...stillFace.breath, chest: 0 };
+          const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+          const run = getOrCreateRun(seed);
+          const world = run.night.engine.world;
 
-        const gAt = placeOf("glass.Sal").at;
-        const gKind = kindOf("glass");
-        const coasterRest = new THREE.Vector3(gAt[0], TABLE.feltY + gKind.size[1] / 2, gAt[1]);
+          let maxHeadRad = 0;
+          let maxHoldMm = 0;
+          let maxHoldDeg = 0;
+          let maxMouthMm = 0;
+          let partHold = 0;
+          let partBoundary = 0;
+          let partCut = 0;
 
-        const prevHeadQ = new THREE.Quaternion();
-        const curHeadQ = new THREE.Quaternion();
-        const drawnHoldP = new THREE.Vector3();
-        const drawnHoldQ = new THREE.Quaternion();
-        const clipHoldP = new THREE.Vector3();
-        const clipHoldQ = new THREE.Quaternion();
-        const drawnMouth = new THREE.Vector3();
-        const clipMouth = new THREE.Vector3();
-        const prevGlassP = new THREE.Vector3();
-        const curGlassP = new THREE.Vector3();
-
-        let hasPrevHead = false;
-        let hasPrevGlass = false;
-        let maxHeadRad = 0;
-        let maxHoldMm = 0;
-        let maxHoldDeg = 0;
-        let maxMouthMm = 0;
-        let maxWholeSipStepMm = 0;
-        let maxCutStepMm = 0;
-        let holdSamples = 0;
-        let boundarySamples = 0;
-        let cutHoldSamples = 0;
-        let tableDraws = 0;
-        let postSipTail = 0;
-
-        // Draw every step around sips (including look-ease windows & cut-sip carry-home) and every transition
-        // step over 45,000 ticks (12.5 min of play per seed: multiple full sips + cut sips, ~15 s wall time).
-        let lastAction = "";
-        let lastSince = -1;
-        let stepCount = 0;
-        while (!world.game.over && world.tick < 45_000) {
-          night.engine.step(k);
-          stepCount++;
-          const sal = world.men.Sal;
-          const isSipAction = sal.action === "sip";
-          if (isSipAction) postSipTail = 90;
-          else if (postSipTail > 0) postSipTail--;
-          const actionChanged = sal.action !== lastAction || sal.actionSince !== lastSince;
-          if (actionChanged) {
-            lastAction = sal.action;
-            lastSince = sal.actionSince;
-          }
-          const nearSip = isSipAction || postSipTail > 0;
-          if (!nearSip && !actionChanged && stepCount % 16 !== 0) {
-            hasPrevHead = false;
-            continue;
-          }
-
-          const shown = man.drawAt(world, world.tick);
-          man.head.root.getWorldQuaternion(curHeadQ);
-
-          if (hasPrevHead) {
-            const ang = prevHeadQ.angleTo(curHeadQ);
-            if (ang > maxHeadRad) maxHeadRad = ang;
-          }
-          prevHeadQ.copy(curHeadQ);
-          hasPrevHead = true;
-
-          const row = shown.now.as === "PLAYS" ? GLASS_ROWS[shown.now.name] : undefined;
-          const isHeld = Boolean(row && shown.now.step > row.grab && shown.now.step < row.back);
-          const isBoundary = Boolean(row && (shown.now.step === row.grab || shown.now.step === row.back));
-          const isCut = isHeld && sal.action !== "sip";
-
-          if (isHeld || isBoundary) {
-            man.body.holds.L.getWorldPosition(drawnHoldP);
-            man.body.holds.L.getWorldQuaternion(drawnHoldQ);
-            clipMan.drawAt(world, world.tick, { play: shown.now, face: stillFace });
-            clipMan.body.holds.L.getWorldPosition(clipHoldP);
-            clipMan.body.holds.L.getWorldQuaternion(clipHoldQ);
-
-            const holdMm = drawnHoldP.distanceTo(clipHoldP) * 1000;
-            const holdDeg = (drawnHoldQ.angleTo(clipHoldQ) * 180) / Math.PI;
-            if (isBoundary) {
-              boundarySamples++;
-              if (holdMm > maxHoldMm) maxHoldMm = holdMm;
-              if (holdDeg > maxHoldDeg) maxHoldDeg = holdDeg;
+          while (!world.game.over && (part.endTick === null || world.tick < part.endTick)) {
+            run.night.engine.step(k);
+            run.stepCount++;
+            const sal = world.men.Sal;
+            const isSipAction = sal.action === "sip";
+            if (isSipAction) run.postSipTail = 90;
+            else if (run.postSipTail > 0) run.postSipTail--;
+            const actionChanged = sal.action !== run.lastAction || sal.actionSince !== run.lastSince;
+            if (actionChanged) {
+              run.lastAction = sal.action;
+              run.lastSince = sal.actionSince;
             }
+            const nearSip = isSipAction || run.postSipTail > 0;
+            if (!nearSip && !actionChanged && run.stepCount % 16 !== 0) {
+              run.hasPrevHead = false;
+              continue;
+            }
+
+            const shown = man.drawAt(world, world.tick);
+            man.head.root.getWorldQuaternion(run.curHeadQ);
+
+            if (run.hasPrevHead) {
+              const ang = run.prevHeadQ.angleTo(run.curHeadQ);
+              if (ang > maxHeadRad) maxHeadRad = ang;
+            }
+            run.prevHeadQ.copy(run.curHeadQ);
+            run.hasPrevHead = true;
+
+            const row = shown.now.as === "PLAYS" ? GLASS_ROWS[shown.now.name] : undefined;
+            const isHeld = Boolean(row && shown.now.step > row.grab && shown.now.step < row.back);
+            const isBoundary = Boolean(row && (shown.now.step === row.grab || shown.now.step === row.back));
+            const isCut = isHeld && sal.action !== "sip";
+
+            if (isHeld || isBoundary) {
+              man.body.holds.L.getWorldPosition(run.drawnHoldP);
+              man.body.holds.L.getWorldQuaternion(run.drawnHoldQ);
+              clipMan.drawAt(world, world.tick, { play: shown.now, face: run.stillFace });
+              clipMan.body.holds.L.getWorldPosition(run.clipHoldP);
+              clipMan.body.holds.L.getWorldQuaternion(run.clipHoldQ);
+
+              const holdMm = run.drawnHoldP.distanceTo(run.clipHoldP) * 1000;
+              const holdDeg = (run.drawnHoldQ.angleTo(run.clipHoldQ) * 180) / Math.PI;
+              if (isBoundary) {
+                partBoundary++;
+                run.totalBoundary++;
+                if (holdMm > maxHoldMm) maxHoldMm = holdMm;
+                if (holdDeg > maxHoldDeg) maxHoldDeg = holdDeg;
+              }
+              if (isHeld) {
+                partHold++;
+                run.totalHold++;
+                if (isCut) {
+                  partCut++;
+                  run.totalCut++;
+                }
+                run.drawnMouth.set(0, -0.055, 0.085).applyMatrix4(man.head.root.matrixWorld);
+                run.clipMouth.set(0, -0.055, 0.085).applyMatrix4(clipMan.head.root.matrixWorld);
+                const mouthMm = run.drawnMouth.distanceTo(run.clipMouth) * 1000;
+                if (mouthMm > maxMouthMm) maxMouthMm = mouthMm;
+              }
+              if (run.tableDraws < 10) {
+                tableSystem.draw!(world, frameAt(world.tick));
+                run.tableDraws++;
+              }
+            }
+
             if (isHeld) {
-              holdSamples++;
-              if (isCut) cutHoldSamples++;
-              // Compare mouth position (head.root + local mouth offset) against zero-gaze sip pose
-              drawnMouth.set(0, -0.055, 0.085).applyMatrix4(man.head.root.matrixWorld);
-              clipMouth.set(0, -0.055, 0.085).applyMatrix4(clipMan.head.root.matrixWorld);
-              const mouthMm = drawnMouth.distanceTo(clipMouth) * 1000;
-              if (mouthMm > maxMouthMm) maxMouthMm = mouthMm;
+              man.body.holds.L.getWorldPosition(run.curGlassP);
+            } else {
+              run.curGlassP.copy(run.coasterRest);
             }
-            // Exercise tableSystem.draw on first 10 sip boundary/cut ticks to verify table integration
-            if (tableDraws < 10) {
-              tableSystem.draw!(world, frameAt(world.tick));
-              tableDraws++;
+            if (run.hasPrevGlass) {
+              const stepMm = run.prevGlassP.distanceTo(run.curGlassP) * 1000;
+              if (isCut) {
+                if (stepMm > run.maxCutStepMm) run.maxCutStepMm = stepMm;
+              } else if (isHeld) {
+                if (stepMm > run.maxWholeSipStepMm) run.maxWholeSipStepMm = stepMm;
+              }
             }
+            run.prevGlassP.copy(run.curGlassP);
+            run.hasPrevGlass = true;
           }
 
-          // Glass world position driven by shown.now (matches carryGlass contract)
-          if (isHeld) {
-            man.body.holds.L.getWorldPosition(curGlassP);
-          } else {
-            curGlassP.copy(coasterRest);
-          }
-          if (hasPrevGlass) {
-            const stepMm = prevGlassP.distanceTo(curGlassP) * 1000;
-            if (isCut) {
-              if (stepMm > maxCutStepMm) maxCutStepMm = stepMm;
-            } else if (isHeld) {
-              if (stepMm > maxWholeSipStepMm) maxWholeSipStepMm = stepMm;
-            }
-          }
-          prevGlassP.copy(curGlassP);
-          hasPrevGlass = true;
-        }
-
-        console.log(
-          `MEASURED seed=${seed}: maxHeadRad=${maxHeadRad.toFixed(4)} maxHoldMm=${maxHoldMm.toFixed(3)} maxHoldDeg=${maxHoldDeg.toFixed(3)} maxMouthMm=${maxMouthMm.toFixed(3)} maxCutStepMm=${maxCutStepMm.toFixed(2)} maxWholeSipStepMm=${maxWholeSipStepMm.toFixed(2)} (hold=${holdSamples} boundary=${boundarySamples} cut=${cutHoldSamples})`,
-        );
-
-        const floor = SEED_FLOORS[seed]!;
-        expect(holdSamples, `seed ${seed} held-sip samples >= ${floor.minHold}`).toBeGreaterThanOrEqual(floor.minHold);
-        expect(cutHoldSamples, `seed ${seed} cut-sip samples >= ${floor.minCut}`).toBeGreaterThanOrEqual(floor.minCut);
-        expect(maxHeadRad, `seed ${seed} max head turn per step (rad)`).toBeLessThanOrEqual(0.3);
-        expect(maxHoldMm, `seed ${seed} max pick-up/set-down hold pos error (mm)`).toBeLessThanOrEqual(5);
-        expect(maxHoldDeg, `seed ${seed} max pick-up/set-down hold angle error (deg)`).toBeLessThanOrEqual(1);
-        expect(maxMouthMm, `seed ${seed} max held-step mouth pos error (mm)`).toBeLessThanOrEqual(2);
-        if (cutHoldSamples > 0 && maxWholeSipStepMm > 0) {
-          expect(maxCutStepMm, `seed ${seed} cut glass step <= fastest whole-sip tick`).toBeLessThanOrEqual(
-            maxWholeSipStepMm + 1e-6,
+          console.log(
+            `MEASURED seed=${seed} ${part.label} (endTick=${world.tick}, over=${world.game.over}): maxHeadRad=${maxHeadRad.toFixed(4)} maxHoldMm=${maxHoldMm.toFixed(3)} maxHoldDeg=${maxHoldDeg.toFixed(3)} maxMouthMm=${maxMouthMm.toFixed(3)} part(hold=${partHold} boundary=${partBoundary} cut=${partCut}) cum(hold=${run.totalHold} boundary=${run.totalBoundary} cut=${run.totalCut})`,
           );
-        }
-      },
-      60_000,
-    );
+
+          expect(maxHeadRad, `seed ${seed} ${part.label} max head turn per step (rad)`).toBeLessThanOrEqual(0.3);
+          expect(maxHoldMm, `seed ${seed} ${part.label} max pick-up/set-down hold pos error (mm)`).toBeLessThanOrEqual(5);
+          expect(maxHoldDeg, `seed ${seed} ${part.label} max pick-up/set-down hold angle error (deg)`).toBeLessThanOrEqual(1);
+          expect(maxMouthMm, `seed ${seed} ${part.label} max held-step mouth pos error (mm)`).toBeLessThanOrEqual(2);
+          if (isLastPart) {
+            expect(world.game.over, `seed ${seed} reached night end`).toBe(true);
+            // B1071 (2): per-night floors at half of today's whole-night counts rounded down
+            // (today: seed 2 = 81/6/16, seed 3 = 231/15/54, seed 1987 = 353/22/79).
+            const floorBySeed: Record<number, { hold: number; boundary: number; cut: number }> = {
+              2: { hold: 40, boundary: 3, cut: 8 },
+              3: { hold: 115, boundary: 7, cut: 27 },
+              1987: { hold: 176, boundary: 11, cut: 39 },
+            };
+            const floor = floorBySeed[seed]!;
+            expect(run.totalHold, `seed ${seed} whole-night held-sip samples >= ${floor.hold}`).toBeGreaterThanOrEqual(
+              floor.hold,
+            );
+            expect(
+              run.totalBoundary,
+              `seed ${seed} whole-night boundary samples >= ${floor.boundary}`,
+            ).toBeGreaterThanOrEqual(floor.boundary);
+            expect(run.totalCut, `seed ${seed} whole-night cut-sip samples >= ${floor.cut}`).toBeGreaterThanOrEqual(
+              floor.cut,
+            );
+            if (run.totalCut > 0 && run.maxWholeSipStepMm > 0) {
+              expect(
+                run.maxCutStepMm,
+                `seed ${seed} whole-night cut glass step <= fastest whole-sip tick`,
+              ).toBeLessThanOrEqual(run.maxWholeSipStepMm + 1e-6);
+            }
+            seedRuns.delete(seed);
+          }
+        },
+        60_000,
+      );
+    }
   }
 });

@@ -102,6 +102,64 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
 
           let maxTiltRad = 0;
           let maxLiftY = 0;
+          let minRimToLipsMm = Infinity;
+          // B1071 / B1038 (2): measure rim-to-lips using the same lip-morph reader as holds.tool.ts.
+          const lipPairs: ReadonlyArray<{ upper: readonly string[]; lower: readonly string[] }> = [
+            { upper: ["mouthRollUpper"], lower: ["mouthRollLower"] },
+            { upper: ["mouthUpperUpLeft", "mouthUpperUpRight"], lower: ["mouthLowerDownLeft", "mouthLowerDownRight"] },
+          ];
+          const collectLipPts = (shapes: readonly string[]) => {
+            const all: { mesh: THREE.Mesh; i: number; far: number }[] = [];
+            const d = new THREE.Vector3();
+            for (const sk of man.head.skins) {
+              const mPos = sk.mesh.geometry.morphAttributes.position as THREE.BufferAttribute[] | undefined;
+              if (!mPos) continue;
+              const moves = shapes
+                .map((sh) => (sk.at[sh] === undefined ? undefined : mPos[sk.at[sh]!]))
+                .filter((m): m is THREE.BufferAttribute => m !== undefined);
+              if (moves.length === 0) continue;
+              for (let i = 0; i < moves[0]!.count; i++) {
+                let far = 0;
+                for (const m of moves) far = Math.max(far, d.fromBufferAttribute(m, i).length());
+                if (far > 0) all.push({ mesh: sk.mesh, i, far });
+              }
+            }
+            if (all.length === 0) return [];
+            const most = Math.max(...all.map((x) => x.far));
+            return all.filter((x) => x.far > most / 2);
+          };
+          let lipUpper: { mesh: THREE.Mesh; i: number }[] = [];
+          let lipLower: { mesh: THREE.Mesh; i: number }[] = [];
+          for (const pair of lipPairs) {
+            const u = collectLipPts(pair.upper);
+            const l = collectLipPts(pair.lower);
+            if (u.length > 0 && l.length > 0) {
+              lipUpper = u;
+              lipLower = l;
+              break;
+            }
+          }
+          const readLipsMouth = (): THREE.Vector3 => {
+            const fwd = new THREE.Vector3(0, 0, 1).transformDirection(man.head.root.matrixWorld).normalize();
+            const mean = (list: { mesh: THREE.Mesh; i: number }[]) => {
+              const sum = new THREE.Vector3();
+              const tmp = new THREE.Vector3();
+              for (const x of list) sum.add(x.mesh.getVertexPosition(x.i, tmp).applyMatrix4(x.mesh.matrixWorld));
+              return sum.multiplyScalar(1 / list.length);
+            };
+            const mouth = mean(lipUpper).add(mean(lipLower)).multiplyScalar(0.5);
+            let front = -Infinity;
+            const tmp = new THREE.Vector3();
+            for (const x of lipUpper) {
+              const f = x.mesh.getVertexPosition(x.i, tmp).applyMatrix4(x.mesh.matrixWorld).dot(fwd);
+              if (f > front) front = f;
+            }
+            for (const x of lipLower) {
+              const f = x.mesh.getVertexPosition(x.i, tmp).applyMatrix4(x.mesh.matrixWorld).dot(fwd);
+              if (f > front) front = f;
+            }
+            return mouth.addScaledVector(fwd, front - mouth.dot(fwd));
+          };
 
           for (let s = 0; s < clip.steps; s++) {
             const shown = man.drawAt(world, s * 4, { play: { name, step: s }, face: still });
@@ -172,7 +230,29 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
             }
             // B893: rim reaches lips with zero penetration into head/face/nose/chin skin (minHeadSDF > +5 mm)
             expect(minHeadSDF, `${tier} ${name}@${s} head skin clearance`).toBeGreaterThan(0.005);
+
+            // B1071 / B1038 (2): track nearest rim-to-lips distance at every carried step
+            if (lipUpper.length > 0 && lipLower.length > 0) {
+              const mouth = readLipsMouth();
+              const gq = new THREE.Quaternion(pose.q[0], pose.q[1], pose.q[2], pose.q[3]);
+              const gp = new THREE.Vector3(pose.p[0], pose.p[1], pose.p[2]);
+              for (let ri = 0; ri < 32; ri++) {
+                const ang = (ri / 32) * Math.PI * 2;
+                const rp = new THREE.Vector3(Math.cos(ang) * gRad, gHalfH, Math.sin(ang) * gRad)
+                  .applyQuaternion(gq)
+                  .add(gp);
+                const dMm = rp.distanceTo(mouth) * 1000;
+                if (dMm < minRimToLipsMm) minRimToLipsMm = dMm;
+              }
+            }
           }
+
+          // B1071 / B1038 (2): at the nearest tick of every whole sip, the rim is no farther from the
+          // point between Sal's lips than aec69cdb's 10.4 mm (fail-once on 71f1d5ba's 80.7-108.3 mm).
+          expect(
+            minRimToLipsMm,
+            `${tier} ${name} nearest rim-to-lips <= 10.4 mm (B1038 (2))`,
+          ).toBeLessThanOrEqual(10.4);
 
           // Confirms the glass genuinely lifts to Sal's mouth and tilts naturally to sip
           // Pass 24 body + Pass 19 head (mouth 4 cm lower): sip lifts the glass +0.243..0.255 m.

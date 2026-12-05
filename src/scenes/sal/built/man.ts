@@ -23,7 +23,8 @@ import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, type CigarStepsRow, type Now } from "./played";
 import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
-import { makeSipRig } from "./sip";
+import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
+import { makeSipRig, SIP_LIPS_WINDOWS } from "./sip";
 import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
@@ -322,6 +323,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const headRest = new THREE.Quaternion();
   const wristGuard = makeWristGuard(options.body);
   const serveRig = makeServeRig(root, body);
+  const takeOffTracker = makeTakeOffTracker();
+  const restHoldV = new THREE.Vector3();
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
   root.getWorldQuaternion(_man);
@@ -548,27 +551,45 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
    * of the step the record names, the cigar at its rest place in his mouth). A word of the two files alone, so it
    * is worked out once for each performance.
    */
-  const inHand = new Map<string, THREE.Matrix4>();
+  const inHand = new Map<string, { out: THREE.Matrix4; back: THREE.Matrix4 }>();
   /** The mount's scale the kept places were worked out at: a new scale on the node (the mount's test) makes them again. */
   let inHandAt = "";
-  const cigarInHand = (name: string): THREE.Matrix4 => {
+  const _ihP0 = new THREE.Vector3();
+  const _ihQ0 = new THREE.Quaternion();
+  const _ihS0 = new THREE.Vector3();
+  const _ihP1 = new THREE.Vector3();
+  const _ihQ1 = new THREE.Quaternion();
+  const _ihS1 = new THREE.Vector3();
+  const _ihMat = new THREE.Matrix4();
+  const cigarInHand = (name: string, step?: number): THREE.Matrix4 => {
     const scaleNow = `${body.mount.scale.x} ${body.mount.scale.y} ${body.mount.scale.z}`;
     if (scaleNow !== inHandAt) {
       inHand.clear();
       inHandAt = scaleNow;
     }
-    let m = inHand.get(name);
-    if (!m) {
+    let pair = inHand.get(name);
+    const row = cigar[name]!;
+    if (!pair) {
       const own = head.own!;
-      const row = cigar[name]!;
-      pose(name, row.out);
-      root.updateMatrixWorld(true);
-      // the cigar at its rest place under its own parent in the head, wherever its node hangs now
-      _n.compose(_p0.set(own.rest[0], own.rest[1], own.rest[2]), own.restTurn, own.restSize);
-      m = new THREE.Matrix4().copy(body.holds[row.hand].matrixWorld).invert().multiply(own.home.matrixWorld).multiply(_n);
-      inHand.set(name, m);
+      const atStep = (st: number): THREE.Matrix4 => {
+        pose(name, st);
+        root.updateMatrixWorld(true);
+        _n.compose(_p0.set(own.rest[0], own.rest[1], own.rest[2]), own.restTurn, own.restSize);
+        return new THREE.Matrix4().copy(body.holds[row.hand].matrixWorld).invert().multiply(own.home.matrixWorld).multiply(_n);
+      };
+      pair = { out: atStep(row.out), back: atStep(row.back) };
+      inHand.set(name, pair);
     }
-    return m;
+    if (step === undefined || row.back <= row.out) return pair.out;
+    const t = smoothstep01((step - row.out) / (row.back - row.out));
+    if (t <= 0) return pair.out;
+    if (t >= 1) return pair.back;
+    pair.out.decompose(_ihP0, _ihQ0, _ihS0);
+    pair.back.decompose(_ihP1, _ihQ1, _ihS1);
+    _ihP0.lerp(_ihP1, t);
+    _ihQ0.slerp(_ihQ1, t);
+    _ihS0.lerp(_ihS1, t);
+    return _ihMat.compose(_ihP0, _ihQ0, _ihS0);
   };
 
   const maxShape = c.faces.checks.maxShapeValue;
@@ -703,6 +724,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // sets it down at 0.00 mm / 0.00 deg of `grab`), then ease into `rawNow` over TRANSITION_BLEND_STEPS.
     let now: Now = rawNow;
     let carryingCutSip = false;
+    let cutSipCigarReturn = 0;
     let cutSipEase: { backPose: Now; weight: number } | null = null;
     if (!play) {
       const rawSipRow = rawNow.as === "PLAYS" ? SIP_GLASS_WINDOWS[rawNow.name] : undefined;
@@ -714,19 +736,48 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           if (!Number.isFinite(nextStart) || !Number.isFinite(safeTick)) break;
           const prev = beforeNowAt(entry, nextStart - k);
           const gRow = prev.as === "PLAYS" ? SIP_GLASS_WINDOWS[prev.name] : undefined;
-          if (gRow && clips.get(prev.name)?.steps === gRow.steps && prev.step > gRow.grab && prev.step < gRow.back) {
+          const gValid = !!gRow && clips.get(prev.name)?.steps === gRow.steps;
+          const cRow = prev.as === "PLAYS" ? cigar[prev.name] : undefined;
+          const cValid = !!cRow && clips.get(prev.name)?.steps === cRow.steps;
+          const glassOff = gValid && prev.step > gRow!.grab && prev.step < gRow!.back;
+          const cigarOff = cValid && prev.step >= cRow!.out && prev.step < cRow!.back;
+          if (glassOff || cigarOff) {
             const elapsedSinceCut = Math.floor((safeTick - nextStart) / k);
             if (Number.isFinite(elapsedSinceCut) && elapsedSinceCut >= 0) {
-              const toGrab = prev.step - gRow.grab;
-              const toBack = gRow.back - prev.step;
-              const goBack = toGrab <= toBack;
-              const dist = goBack ? toGrab : toBack;
-              const endStep = goBack ? gRow.grab : gRow.back;
+              // B707 (2) + B1000 (2) + B1038 (3): walk home past BOTH glass set-down (`grab`/`back`) AND cigar
+              // return (`out - 1`/`back`). If cut during the stationary lips hold, start lowering immediately
+              // from `holdEnd` so a subsequent cut (e.g. seed 5 tick 16272) cannot evict the sip from `befores`
+              // before the glass and cigar finish returning.
+              const safeStart =
+                gValid && cValid
+                  ? Math.min(gRow!.grab, cRow!.out - 1)
+                  : gValid
+                    ? gRow!.grab
+                    : Math.max(0, cRow!.out - 1);
+              const lipsWin = glassOff ? SIP_LIPS_WINDOWS[prev.name] : undefined;
+              const startFrom =
+                lipsWin && prev.step >= lipsWin.holdStart && prev.step < lipsWin.holdEnd
+                  ? lipsWin.holdEnd
+                  : prev.step;
+              const safeEnd =
+                glassOff && (!cValid || gRow!.back - startFrom >= 4)
+                  ? gRow!.back
+                  : cValid
+                    ? cRow!.back
+                    : gRow!.back;
+              const toStart = prev.step - safeStart;
+              const toEnd = safeEnd - startFrom;
+              const goBack = toStart <= toEnd;
+              const dist = goBack ? toStart : toEnd;
+              const endStep = goBack ? safeStart : safeEnd;
               const progress = elapsedSinceCut + 1;
               if (progress <= dist) {
-                const carriedStep = goBack ? prev.step - progress : prev.step + progress;
+                const carriedStep = goBack ? prev.step - progress : startFrom + progress;
                 now = { name: prev.name, step: carriedStep, as: "PLAYS" };
                 carryingCutSip = true;
+                if (!goBack && cValid && safeEnd < cRow!.back && carriedStep >= safeEnd - 3) {
+                  cutSipCigarReturn = (carriedStep - (safeEnd - 4)) / 4; // 0.25, 0.5, 0.75, 1.0 at safeEnd
+                }
               } else {
                 const afterEnd = progress - dist;
                 if (afterEnd <= TRANSITION_BLEND_STEPS) {
@@ -747,7 +798,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // performance leaves it and the cigar at its rest place: so where it sits in the hand does not hang on
     // which frames were drawn before.
     const own = head.own;
-    const want = own ? cigarWanted(now) : "head";
+    const rawWant = own ? cigarWanted(now) : "head";
+    const want = cutSipCigarReturn >= 1 ? "head" : rawWant;
     if (own && want !== (own.heldBy ?? "head")) {
       if (want === "head") moveOwnThing(body, head, "head");
       else {
@@ -765,23 +817,20 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // place for it: both from the performance's step alone.
     const riding = own && want !== "head" && now.as === "PLAYS" ? rideWeight(now.step, cigar[now.name]) : 0;
     // (worked out here, before the action's pose is written: the first call for a performance poses the bones)
-    const inHandNow = own && want !== "head" && now.as === "PLAYS" && cigar[now.name] ? cigarInHand(now.name) : null;
+    const inHandNow = own && want !== "head" && now.as === "PLAYS" && cigar[now.name] ? cigarInHand(now.name, now.step) : null;
     const handHome = riding > 0 && inHandNow ? _h.copy(inHandNow).multiply(_n.compose(_p0.set(own!.rest[0], own!.rest[1], own!.rest[2]), own!.restTurn, own!.restSize).invert()) : null;
     // Build stateless transition chain from `s.befores` / `s.before` when transitioning between clips or mid-clip cuts.
     // Pure function of `(world.men.Sal, tick)`: changes only on puppet steps, zero cross-frame state.
     const blendChain: { pose: Now; weight: number }[] = [];
     let blendBase: Now | null = null;
     let cigarGlide: { hand: "L" | "R"; mat: THREE.Matrix4; weight: number } | null = null;
+    if (carryingCutSip && cutSipCigarReturn > 0 && cutSipCigarReturn < 1 && own && want !== "head" && inHandNow) {
+      cigarGlide = { hand: want, mat: inHandNow, weight: cutSipCigarReturn };
+    }
     if (!play && !carryingCutSip) {
       if (cutSipEase) {
         blendBase = cutSipEase.backPose;
         blendChain.push({ pose: now, weight: cutSipEase.weight });
-        if (own && want === "head") {
-          const prevHand = cigarWanted(cutSipEase.backPose);
-          if (prevHand !== "head" && cigar[cutSipEase.backPose.name]) {
-            cigarGlide = { hand: prevHand, mat: cigarInHand(cutSipEase.backPose.name), weight: cutSipEase.weight };
-          }
-        }
       } else {
         const history = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
         if (history.length > 0) {
@@ -875,16 +924,36 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     root.updateMatrixWorld(true);
     order.push("action");
-    // 1b. Sal's shop serve (B368): compute pure target & lean from `(world.shop.serve, world.things, tick)`
-    // and apply the forward spine lean before `faceAt` so his head/eyes track from the leaned torso.
+    // 1b. Sal's shop serve (B368) & take-off (B931 (1)): compute target & lean from
+    // `(world.shop.serve | world.shop.takeOff, world.things, tick)` and apply the forward spine lean
+    // before `faceAt` so his head/eyes track from the leaned torso.
     let servePlan: ServePlan | null = null;
-    if (!play && s.action === "serve") {
-      const shopServe = (safeWorld as { shop?: { serve?: ShopServe | null } }).shop?.serve ?? null;
+    let isTakeOffPlan = false;
+    if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
+      const shopServe = s.action === "serve" ? ((safeWorld as { shop?: { serve?: ShopServe | null } }).shop?.serve ?? null) : null;
       if (shopServe) {
+        takeOffTracker.reset();
         servePlan = servePlanAt(shopServe, worldThings, safeTick, c, serveRig.measureRestShoulders(), serveRig.palmReachM);
-        if (servePlan) serveRig.applyLean(servePlan.leanRad);
+      } else {
+        const shopTakeOff = (safeWorld as { shop?: { takeOff?: ShopTakeOff | null } }).shop?.takeOff ?? null;
+        if (shopTakeOff) {
+          body.holds.L.getWorldPosition(restHoldV);
+          const holdL: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
+          body.holds.R.getWorldPosition(restHoldV);
+          const holdR: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
+          servePlan = takeOffTracker.planAt(
+            shopTakeOff,
+            worldThings,
+            safeTick,
+            serveRig.measureRestShoulders(),
+            { L: holdL, R: holdR },
+            serveRig.palmReachM,
+          );
+          isTakeOffPlan = servePlan !== null;
+        }
       }
+      if (servePlan) serveRig.applyLean(servePlan.leanRad);
     }
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
     // the bone `head` faces and its up as the action left them.
@@ -1018,7 +1087,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";
       liftBlendClearance(offSide);
-      if (!servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
+      if (!isTakeOffPlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
         liftBlendClearance(servePlan.side);
       }
       order.push("serve");
@@ -1026,6 +1095,19 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     root.updateMatrixWorld(true);
     if (!servePlan && !(blendBase && blendChain.length > 0) && sipRig.apply(safeWorld, now)) {
       order.push("sip");
+    }
+    if (!servePlan && !play) {
+      if (cutSipEase) {
+        sipRig.clearGlassOnRelease(safeWorld, cutSipEase.weight);
+      } else if (
+        carryingCutSip &&
+        s.action === "fold" &&
+        now.as === "PLAYS" &&
+        SIP_GLASS_WINDOWS[now.name] &&
+        (now.step <= SIP_GLASS_WINDOWS[now.name]!.grab || now.step >= SIP_GLASS_WINDOWS[now.name]!.back)
+      ) {
+        sipRig.clearGlassOnRelease(safeWorld, 0);
+      }
     }
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     if (cigarGlide && own && own.heldBy === null) {
@@ -1040,7 +1122,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _m2.decompose(own.node.position, own.node.quaternion, own.node.scale);
       own.node.updateMatrixWorld(true);
     }
-    return { now, face, cigar: want, look, order };
+    // B1000 (2): while the cigar is still gliding from a hand toward the lips, it is NOT back in his mouth yet.
+    return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order };
   };
 
   const collectMaterialTextures = (m: THREE.Material, out: Set<THREE.Texture>): void => {
