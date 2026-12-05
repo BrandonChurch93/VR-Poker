@@ -1,7 +1,7 @@
 {
  "note": "Made by pipeline/sound/partslist.mjs --write. No call.",
  "total": 783,
- "own": 514,
+ "own": 518,
  "groups": {
   "sound": {
    "rows": 132,
@@ -13,7 +13,7 @@
   },
   "voice": {
    "rows": 645,
-   "own": 379
+   "own": 383
   },
   "mix": {
    "rows": 1,
@@ -2552,6 +2552,27 @@
    ]
   },
   {
+   "part": "sound.voice.C2.03",
+   "files": [
+    "public/audio/opus/voice/C2.03.ogg",
+    "public/audio/mp3/voice/C2.03.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C2.04",
+   "files": [
+    "public/audio/opus/voice/C2.04.ogg",
+    "public/audio/mp3/voice/C2.04.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C2.05",
+   "files": [
+    "public/audio/opus/voice/C2.05.ogg",
+    "public/audio/mp3/voice/C2.05.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.C2.10",
    "files": [
     "public/audio/opus/voice/C2.10.ogg",
@@ -3963,6 +3984,13 @@
    "files": [
     "public/audio/opus/voice/G4.23.ogg",
     "public/audio/mp3/voice/G4.23.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G5.12",
+   "files": [
+    "public/audio/opus/voice/G5.12.ogg",
+    "public/audio/mp3/voice/G5.12.mp3"
    ]
   }
  ]
