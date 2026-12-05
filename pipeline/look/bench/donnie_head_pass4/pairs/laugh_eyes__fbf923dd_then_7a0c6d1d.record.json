@@ -1,5 +1,5 @@
 {
- "file": "laugh_eyes__fbf923dd_then_c3785389.png",
+ "file": "laugh_eyes__fbf923dd_then_7a0c6d1d.png",
  "layout": "left: the commit before; middle: the commit after; right: the sheet's panel F3_laugh",
  "view": "preset_open_laugh",
  "cropMm": "-110,-45,110,55",
@@ -55,9 +55,9 @@
  "after": {
   "view": "preset_open_laugh",
   "file": "preset_open_laugh.png",
-  "commit": "c37853891802a289abe60922a4c4303ce4393555",
+  "commit": "7a0c6d1df9b8d12a210017e9b5d4f59935516de6",
   "changes": 0,
-  "commitLabel": "c37853891802a289abe60922a4c4303ce4393555",
+  "commitLabel": "7a0c6d1df9b8d12a210017e9b5d4f59935516de6",
   "head": "public/assets/men/donnie-head.film",
   "body": "public/assets/men/donnie-body.film.glb",
   "engine": "CYCLES",
@@ -83,9 +83,7 @@
    "mouthLowerDownLeft": 0.3,
    "mouthLowerDownRight": 0.3,
    "mouthStretchLeft": 0.2,
-   "mouthStretchRight": 0.2,
-   "eyeWideLeft": 0.3,
-   "eyeWideRight": 0.3
+   "mouthStretchRight": 0.2
   },
   "preset": "open laugh",
   "blender": "5.3.0",
