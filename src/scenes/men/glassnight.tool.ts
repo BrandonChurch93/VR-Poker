@@ -15,7 +15,12 @@
 //     from the tick before (mm, and degrees of turn). 0 = the glass leaves and comes home with the hand.
 //   - A CUT: a set-down that is not the sip's own (the game's action is no longer that sip, or the man's step is
 //     before the row's `back`). The glass's own move in that tick, against the largest move of the glass in one
-//     tick while carried through a whole sip of that man in this run (the fastest tick of a whole sip).
+//     tick of a whole sip of that man in this run (the fastest tick of a whole sip): its pick-up's tick, the
+//     ticks it is carried, and its set-down's tick. Until the lead's B772 (Dec 5, 2026) the pick-up's and the
+//     set-down's ticks were left out, and the bar asked of a cut what no whole sip does: on a local merge with
+//     Sal's 5f4c65b4 a whole sip of his moved the glass 216.2 mm in its pick-up's tick (the hold itself 206.5 mm
+//     in that one drawn step of his clip) and 215.5 mm at the most in the ticks between, and a cut at that same
+//     step, going home by it, moved it the same 216.2 mm and was counted faster than a whole sip.
 //   - For every sip that lifts the glass: the tilt of the glass (its axis from upright) at the step the tool
 //     found the rim nearest the lips (`rimToLipsStep` of holds.measured.json; Sal has none) and at the most; the
 //     ticks at which the whiskey's level top would stand over the rim's lowest point (`crossesRim`, level.ts;
@@ -23,7 +28,11 @@
 //   - THE FAN'S FACES AGAINST THE SEAT (B505: the table's cards are the game's cards, with their faces): at every
 //     tick a card of the man's fan stands in his left hand (its middle within FAN_IN_HAND_M of `body.holds.L`),
 //     whether its face is turned to the side of the seat's eye place (SEAT_EYE, the place the proofs are drawn
-//     from), and how far from edge-on at the most (0 = seen on its edge, 90 = seen square on). Measured, no bar.
+//     from), and how far from edge-on at the most (0 = seen on its edge, 90 = seen square on). And for every card
+//     of a man that the game has not turned face up (`data.faceUp`; in his fan, in his row, on its way), drawn by
+//     the table: the angle between its face's normal and the line from the card to each tested place of the
+//     box the player's eye may be in (SEAT_HEAD_BOX, holds.ts; the lead's B737: the eye place, the eight
+//     corners, the middle of the forward face).
 //   - The time of the four draws (the three men and the table) at the first 300 ticks of the first seed at
 //     which the game has a card in Vince's fan and in Donnie's, and the mean over every tick of that night (node,
 //     no renderer: the scenes' own work only).
@@ -31,7 +40,12 @@
 // THE BARS OF --check (B708 4)
 //   1. no pick-up and no set-down (a cut's too) with a jump of JUMP_MM or more, or of JUMP_DEG or more;
 //   2. no cut whose tick moves the glass farther than the fastest tick of a whole sip of that man (with no whole
-//      sip of his in the run there is nothing to measure against, and a cut does not pass).
+//      sip of his in the run there is nothing to measure against, and a cut does not pass);
+//   3. no card of a man that the game has not turned face up with its face's normal within FACE_DEG of the line
+//      to any tested place of SEAT_HEAD_BOX (the lead's rule B723: before the showdown no card of a man may be
+//      readable from the seat, nor from any place the player's head can reach in the seat's box);
+//   4. no such card with its face turned to the seat's eye place at all (under FACE_BACK_DEG to it), nor to any
+//      other tested place of the box (the lead's B772).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -50,17 +64,24 @@ import salGlass from "../sal/built/glass.json";
 import { joinFromDisk as joinSalFromDisk, parseGlb } from "../sal/built/testing";
 import { SAL } from "../sal/character";
 import { system as tableSystem } from "../table";
+import { kindOf } from "../table/kinds";
+import { TABLE } from "../table/layout";
 import { builtState as builtVinceState, builtVince } from "../vince/built";
 import vinceGlass from "../vince/built/glass.json";
 import { joinVince } from "../vince/built/man";
 import { VINCE } from "../vince/character";
+import type { Head } from "../../faces/head";
+import { FACE_AWAY_DEGREES, FACE_BACK_DEGREES, faceToSeat, SEAT_HEAD_BOX, SEAT_HEAD_PLACES } from "./holds";
+import { LIPS_BY_ROLL, type Lips, type LipShapes, lipsReaderOf, throughLipsMm } from "./holds.tool";
 
 export const JUMP_MM = 5;
 export const JUMP_DEG = 1;
+export const FACE_DEG = FACE_AWAY_DEGREES;
+export const FACE_BACK_DEG = FACE_BACK_DEGREES;
 /** A card of a fan that stands in the hand has its middle this near the man's left hold, at the most (as tests/join.oneglass.test.ts). */
 const FAN_IN_HAND_M = 0.15;
 /** The seat's eye place, as the proofs are drawn from it (pipeline/look/bench/men_glass_holds/). */
-const SEAT_EYE = new THREE.Vector3(0, 1.2, 0.9);
+const SEAT_EYE = new THREE.Vector3(...SEAT_HEAD_BOX.eye);
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "..", "..", "..");
@@ -77,6 +98,22 @@ const tier = flag("tier", "rough") as Tier;
 const seeds = flag("seeds", "2,5,9").split(",").map(Number);
 const only = flag("man", "");
 const listMost = Number(flag("list", "12"));
+/** --reach: also measure the pads of each man's hands against the money the table draws (the lead's B840, 2). */
+const reach = process.argv.includes("--reach");
+/** The bar the lead proposes (B840, 2): no pad more than this far inside a stack, a bill or a roll. */
+export const REACH_INSIDE_MM = 2;
+/** The lead's ruling B892: at a sip's lips' step the level top stands within this of the rim's lowest point, never over it (mm). */
+export const LIPS_UNDER_MM = 2;
+/** A man at rest: the performances whose name holds this (B892: at rest no pad over 2 mm inside a stack). */
+const REST_NAME = ".idle-at-the-table.";
+/** A hand is read as still in a tick when its hold is under this far from where it was at the tick read before it (at the most 8 ticks back). No bar: it only narrows where the resting pads are printed to be. */
+const STILL_MM = 0.5;
+/** A box [least x, most x, least z, most z, least height, most height] widened to hold another. */
+const widen = (b: number[] | null, w: number[]): number[] => (b ? [Math.min(b[0]!, w[0]!), Math.max(b[1]!, w[1]!), Math.min(b[2]!, w[2]!), Math.max(b[3]!, w[3]!), Math.min(b[4]!, w[4]!), Math.max(b[5]!, w[5]!)] : [...w]);
+/** The money the table draws, by its meshes' names (`kindShape`, src/scenes/table/draw.ts). */
+const MONEY = ["every stack", "every bill", "every roll"] as const;
+/** A hand is measured at the ticks one of the money's rows stands this near its hold, at the most. */
+const REACH_NEAR_M = 0.25;
 if (tier !== "rough" && tier !== "film") throw new Error(`--tier is rough or film, not ${tier}`);
 if (seeds.some((s) => !Number.isFinite(s))) throw new Error("--seeds is a list of numbers, as 2,5,9");
 if (only && !MEN.includes(only as Man)) throw new Error(`--man is one of ${MEN.join(", ")}`);
@@ -157,7 +194,16 @@ const sceneOf = async (): Promise<{ root: THREE.Group; draw(world: Readonly<Worl
   };
 };
 
+/**
+ * The tick of a sip at which the glass's rim stood nearest the point between the man's lips, read in the night at
+ * every tick the glass is carried (the lead's B1006 (1)): for a man whose file names no lips' step (Sal). `mm`: the
+ * rim's circle to that point, as `rimToLipsLeastMm` of holds.tool.ts; `throughMm`: the rim's farthest point through
+ * the lips (over 0: through; under 0: in front; null: no rim point within the lips' width and height).
+ */
+interface SipNear { mm: number; throughMm: number | null; tick: number; step: number; tilt: number; gapMm: number | null; none: boolean; fill: number }
 interface Sip {
+  /** Where the rim stood nearest the lips in this sip; null where no reader of his lips was made or the glass was not carried. */
+  near: SipNear | null;
   name: string;
   since: number;
   lifted: boolean;
@@ -169,6 +215,14 @@ interface Sip {
   /** The largest move of the glass in one tick while it was carried in that tick and the one before (mm). */
   fastest: number;
   end: "" | "whole" | "cut" | "ended";
+  /** At the lips' step: how far the level top with all of the fill stands under the rim's lowest point (mm; under 0 it stands over it); null where no level was read. */
+  gapAtLips: number | null;
+  /** At the lips' step nothing of the whiskey is drawn (the glass is past a quarter turn). */
+  noneAtLips: boolean;
+  /** The glass's `data.fill` when the sip began, at the lips' step, and when the glass was set down. */
+  fillBegun: number;
+  fillAtLips: number | null;
+  fillDown: number | null;
 }
 interface Leave {
   seed: number;
@@ -191,6 +245,16 @@ interface PerMan {
   faceTicks: number;
   faceMost: number;
   faceMostAt: string;
+  /** Ticks with a card of his, not turned face up by the game, whose face's normal is within FACE_DEG of the line to a tested place of the seat's box; the least angle and where. */
+  nearTicks: number;
+  /** Ticks with such a card's face under FACE_BACK_DEG to the seat's eye place itself; to any tested place. */
+  eyeTicks: number;
+  backTicks: number;
+  nearLeast: number;
+  nearLeastAt: string;
+  /** The least way, in metres, from the seat's eye place to the plane of such a card (the eye is behind the plane; past it the face is in front of the eye), and where. */
+  planeLeast: number;
+  planeLeastAt: string;
   begun: number;
   sips: Sip[];
   leave: Leave[];
@@ -201,15 +265,168 @@ const range = (a: readonly number[], d = 2): string => (a.length ? `${Math.min(.
 const median = (a: readonly number[]): number => (a.length ? [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)] : NaN);
 
 const scene = await sceneOf();
-const all = Object.fromEntries(MEN.map((m) => [m, { fanTicks: 0, faceTicks: 0, faceMost: 0, faceMostAt: "", begun: 0, sips: [], leave: [], back: [] } as PerMan])) as Record<Man, PerMan>;
+const all = Object.fromEntries(MEN.map((m) => [m, { fanTicks: 0, faceTicks: 0, faceMost: 0, faceMostAt: "", nearTicks: 0, eyeTicks: 0, backTicks: 0, nearLeast: 180, nearLeastAt: "", planeLeast: Infinity, planeLeastAt: "", begun: 0, sips: [], leave: [], back: [] } as PerMan])) as Record<Man, PerMan>;
 const times: number[] = [];
 let nightMs = 0;
 let nightTicks = 0;
 const failures: string[] = [];
+interface ReachWorst { mm: number; oneMm: number; pileTopOverFeltMm: number; finger: string; tick: number; seed: number; step: number; thing: string; where: string; owner: string | null; asleep: boolean; moved: number; padOverFeltMm: number; thingMiddleOverFeltMm: number; thingAt: number[]; action: string }
+/** One place a hand rests in: the still hold within PLACE_MM of where that place was first seen; its ticks, those with a pad more than REACH_INSIDE_MM inside a pile of stacks, the pads' box, the hold where first seen. */
+interface RestPlace { ticks: number; overStack: number; box: number[] | null; hold: [number, number, number] }
+const PLACE_MM = 20;
+const restPlaces = new Map<string, RestPlace[]>();
+/** The same for the ticks at rest in which the hold moves (the lead's B954 (2)): where a pad passes. */
+const movePlaces = new Map<string, RestPlace[]>();
+/** A run of ticks at rest with the hold moving: from one move of STILL_MM or more to the last with no more than RUN_GAP ticks between two moves (rough bodies are posed anew every fourth tick). `ticks` is its whole length, `moves` the ticks that moved. */
+const RUN_GAP = 8;
+interface MoveRun { seed: number; first: number; last: number; ticks: number; moves: number; pathMm: number; sinceAction: number; names: Set<string>; actions: Set<string> }
+const moveRunOpen = new Map<string, MoveRun>();
+const moveRuns = new Map<string, { count: number; ticks: number; longest: MoveRun[]; doing: Map<string, number> }>();
+const closeRun = (holdKey: string, key: string): void => {
+  const run = moveRunOpen.get(holdKey);
+  if (!run) return;
+  moveRunOpen.delete(holdKey);
+  run.ticks = run.last - run.first + 1;
+  let all = moveRuns.get(key);
+  if (!all) moveRuns.set(key, (all = { count: 0, ticks: 0, longest: [], doing: new Map() }));
+  all.count += 1;
+  all.ticks += run.ticks;
+  all.longest.push(run);
+  all.longest.sort((a, b) => b.ticks - a.ticks);
+  all.longest.length = Math.min(3, all.longest.length);
+};
+/** A pad against the table's own solid (the lead's B954 (3)): the table is a drum about the world's middle line, TABLE.radius out, its top the felt to TABLE.feltRadius and the rail's top (TABLE.railRise higher) beyond. */
+interface WoodPad { mm: number; x: number; z: number; overFeltMm: number; fromCentreMm: number; finger: string; seed: number; tick: number; name: string; step: number }
+interface WoodRow { ticks: number; inWood: number; worst: WoodPad | null; lowest: WoodPad | null; lowOutside: number; drawnIn: number; drawnWorst: DrawnPad | null; drawnUnder: number; drawnOff: number }
+const woodRows = new Map<string, WoodRow>();
+/** The readers of the lips of the men whose sips name no lips' step (filled where the night is walked). */
+const nightLips: Partial<Record<Man, { read: () => Lips; by: string; points: number }>> = {};
+/** A pad counts as in the table's solid when it is more than this under the table's top there, inside the outer edge (mm). */
+const WOOD_INSIDE_MM = 2;
+/**
+ * THE TABLE AS DRAWN (the lead's B1006 (2)): public/models/table/table.<tier>.glb, which the table's draw loads with
+ * no turn and no shift of its own (STATED by the table's builder: the file's metres are the world's). Its top at a
+ * place x, z: the highest point of the meshes `table.felt` and `table.rail` over that place; its underside: the
+ * lowest point of those two and of `table.table` there. Read once into a grid of DRAWN_CELL_M cells by laying
+ * every triangle of those meshes down on it (a cell takes a triangle whose flat shape holds the cell's middle).
+ */
+const DRAWN_CELL_M = 0.002;
+const DRAWN_HALF_M = 0.8;
+interface DrawnTable { n: number; top: Float32Array; low: Float32Array; rail: Uint8Array; file: string; cells: number; railCells: number; feltTop: [number, number]; railTop: [number, number] }
+interface DrawnPad extends WoodPad { topOverFeltMm: number; thickMm: number; on: "felt" | "rail" }
+const drawnCell = (d: DrawnTable, x: number, z: number): number => {
+  const i = Math.floor((x + DRAWN_HALF_M) / DRAWN_CELL_M);
+  const k = Math.floor((z + DRAWN_HALF_M) / DRAWN_CELL_M);
+  return i < 0 || k < 0 || i >= d.n || k >= d.n ? -1 : k * d.n + i;
+};
+const drawnTableOf = async (): Promise<DrawnTable> => {
+  const file = join(repo, "public", "models", "table", `table.${tier}.glb`);
+  const glb = await parseGlb(file);
+  glb.scene.updateMatrixWorld(true);
+  const n = Math.round((2 * DRAWN_HALF_M) / DRAWN_CELL_M);
+  const top = new Float32Array(n * n).fill(-Infinity);
+  const low = new Float32Array(n * n).fill(Infinity);
+  const rail = new Uint8Array(n * n);
+  const partOf = (o: THREE.Object3D | null): "felt" | "rail" | "body" | null => {
+    for (let at = o; at; at = at.parent) {
+      // The loader strips the dots of a node's name (`table.felt` arrives as `tablefelt`). The exact three names:
+      // `table.rail.tape`, `table.side-table`, `table.side-crate`, `table.chairs` and `table.the-line` are not read.
+      const name = at.name.replace(/\./g, "");
+      if (name === "tablefelt") return "felt";
+      if (name === "tablerail") return "rail";
+      if (name === "tabletable") return "body";
+    }
+    return null;
+  };
+  const found = new Set<string>();
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  const c = new THREE.Vector3();
+  glb.scene.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const part = partOf(mesh);
+    if (!part) return;
+    found.add(part);
+    const at = mesh.geometry.attributes.position!;
+    const index = mesh.geometry.index;
+    const count = index ? index.count : at.count;
+    for (let t = 0; t + 2 < count; t += 3) {
+      a.fromBufferAttribute(at, index ? index.getX(t) : t).applyMatrix4(mesh.matrixWorld);
+      b.fromBufferAttribute(at, index ? index.getX(t + 1) : t + 1).applyMatrix4(mesh.matrixWorld);
+      c.fromBufferAttribute(at, index ? index.getX(t + 2) : t + 2).applyMatrix4(mesh.matrixWorld);
+      const det = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z);
+      if (Math.abs(det) < 1e-12) continue;
+      const i0 = Math.max(0, Math.floor((Math.min(a.x, b.x, c.x) + DRAWN_HALF_M) / DRAWN_CELL_M));
+      const i1 = Math.min(n - 1, Math.floor((Math.max(a.x, b.x, c.x) + DRAWN_HALF_M) / DRAWN_CELL_M));
+      const k0 = Math.max(0, Math.floor((Math.min(a.z, b.z, c.z) + DRAWN_HALF_M) / DRAWN_CELL_M));
+      const k1 = Math.min(n - 1, Math.floor((Math.max(a.z, b.z, c.z) + DRAWN_HALF_M) / DRAWN_CELL_M));
+      for (let k = k0; k <= k1; k++) {
+        const z = (k + 0.5) * DRAWN_CELL_M - DRAWN_HALF_M;
+        for (let i = i0; i <= i1; i++) {
+          const x = (i + 0.5) * DRAWN_CELL_M - DRAWN_HALF_M;
+          const wa = ((b.z - c.z) * (x - c.x) + (c.x - b.x) * (z - c.z)) / det;
+          const wb = ((c.z - a.z) * (x - c.x) + (a.x - c.x) * (z - c.z)) / det;
+          const wc = 1 - wa - wb;
+          if (wa < -1e-9 || wb < -1e-9 || wc < -1e-9) continue;
+          const y = wa * a.y + wb * b.y + wc * c.y;
+          const cell = k * n + i;
+          if (y < low[cell]!) low[cell] = y;
+          if (part !== "body" && y > top[cell]!) {
+            top[cell] = y;
+            rail[cell] = part === "rail" ? 1 : 0;
+          }
+        }
+      }
+    }
+  });
+  for (const part of ["felt", "rail", "body"]) if (!found.has(part)) throw new Error(`${file} holds no mesh named table.${part === "body" ? "table" : part}`);
+  let cells = 0;
+  let railCells = 0;
+  const feltTop: [number, number] = [Infinity, -Infinity];
+  const railTop: [number, number] = [Infinity, -Infinity];
+  for (let cell = 0; cell < n * n; cell++) {
+    if (top[cell]! === -Infinity) continue;
+    cells += 1;
+    const span = rail[cell] ? railTop : feltTop;
+    if (rail[cell]) railCells += 1;
+    span[0] = Math.min(span[0], top[cell]!);
+    span[1] = Math.max(span[1], top[cell]!);
+  }
+  return { n, top, low, rail, file: `public/models/table/table.${tier}.glb`, cells, railCells, feltTop, railTop };
+};
+const drawnTable = reach ? await drawnTableOf() : null;
+interface ReachRow { ticks: number; inside: number; over: number; overStack: number; worst: ReachWorst | null; box: number[] | null; still: number; stillBox: number[] | null }
+const reachRowsOut = new Map<string, ReachRow>();
+const reachPerfOut = new Map<string, ReachRow>();
+const reachPadsCount: Partial<Record<Man, Record<"L" | "R", number>>> = {};
 try {
   const every = scene.root.getObjectByName("every glass") as THREE.InstancedMesh | undefined;
   if (!every) throw new Error("the table drew no mesh named `every glass`");
   const hold = Object.fromEntries(MEN.map((m) => [m, scene.man[m].body.holds[GLASS[m].hand]])) as Record<Man, THREE.Object3D>;
+  // THE RIM AGAINST THE LIPS IN THE NIGHT (the lead's B1006 (1)), for a man whose sips name no lips' step in
+  // holds.measured.json (Sal: `npm run men:holds` measures Vince and Donnie alone). At every tick his glass is
+  // carried in a sip the rim is read against the point between his lips as they are drawn at that tick; the
+  // tick it is nearest stands for the lips' step. His lips: by the roll shapes where his head carries them, as
+  // for Vince and Donnie; else by the shapes that lift the upper lip and lower the lower one (Sal's rough head).
+  const glassKind = kindOf("glass");
+  const rimR = glassKind.size[0] / 2;
+  const rimH = glassKind.size[1] / 2;
+  const rimPts = Array.from({ length: 360 }, (_, k) => new THREE.Vector3(rimR * Math.cos((k * Math.PI) / 180), rimH, rimR * Math.sin((k * Math.PI) / 180)));
+  const LIPS_BY_UPDOWN: LipShapes = { upper: ["mouthUpperUpLeft", "mouthUpperUpRight"], lower: ["mouthLowerDownLeft", "mouthLowerDownRight"] };
+  for (const m of men) {
+    if (Object.keys(GLASS[m].performances).some((name) => rowFor(m, name)?.lips !== null)) continue;
+    const head = (scene.man[m] as unknown as { head?: Head | null }).head;
+    if (!head) continue;
+    const hasRoll = head.skins.some((sk) => sk.at.mouthRollUpper !== undefined && sk.at.mouthRollLower !== undefined);
+    const read = lipsReaderOf(head, hasRoll ? LIPS_BY_ROLL : LIPS_BY_UPDOWN);
+    scene.root.updateMatrixWorld(true);
+    nightLips[m] = { read, by: hasRoll ? "the roll shapes (mouthRollUpper, mouthRollLower)" : "the shapes mouthUpperUpLeft/Right and mouthLowerDownLeft/Right (his head carries no roll shapes)", points: read().points.length };
+  }
+  const GM = new THREE.Matrix4();
+  const GI = new THREE.Matrix4();
+  const ONE = new THREE.Vector3(1, 1, 1);
+  const mouthV = new THREE.Vector3();
   const everyCard = scene.root.getObjectByName("every card") as THREE.InstancedMesh | undefined;
   if (!everyCard) throw new Error("the table drew no mesh named `every card`");
   const C = new THREE.Matrix4();
@@ -231,6 +448,279 @@ try {
   const up = new THREE.Vector3();
   const h1 = new THREE.Vector3();
   const h0 = new THREE.Vector3();
+  // THE PADS AGAINST THE MONEY (--reach; B840, 2). A pad: the skin's points that the last bone of a finger carries
+  // most of (as `handPointsOf`, holds.tool.ts). The money: every row of the table's meshes of MONEY, as drawn at
+  // this tick, a box by its geometry's own bounds (a roll: a round bar along its longest side). How deep: of a
+  // point inside, the least way out through a face.
+  const FINGERS = ["thumb", "index", "middle", "ring", "little"] as const;
+  type Side = "L" | "R";
+  interface Pads { mesh: THREE.SkinnedMesh; verts: Record<(typeof FINGERS)[number], number[]> }
+  const padsOf = (m: Man, side: Side): Pads[] => {
+    const root = (scene.man[m] as unknown as { root?: THREE.Object3D }).root ?? scene.root.getObjectByName(`${m.toLowerCase()}.built`);
+    const out: Pads[] = [];
+    root?.traverse((o) => {
+      const mesh = o as THREE.SkinnedMesh;
+      if (!mesh.isSkinnedMesh) return;
+      const index = mesh.geometry.getAttribute("skinIndex");
+      const weight = mesh.geometry.getAttribute("skinWeight");
+      if (!index || !weight) return;
+      const names = mesh.skeleton.bones.map((b) => b.name);
+      const verts = { thumb: [], index: [], middle: [], ring: [], little: [] } as Pads["verts"];
+      let n = 0;
+      for (let i = 0; i < index.count; i++) {
+        let most = 0;
+        for (let k = 1; k < 4; k++) if (weight.getComponent(i, k) > weight.getComponent(i, most)) most = k;
+        const bone = names[index.getComponent(i, most)] ?? "";
+        for (const f of FINGERS)
+          if ((f === "little" ? new RegExp(`^(little|pinky)_3_${side}$`) : new RegExp(`^${f}_3_${side}$`)).test(bone)) {
+            verts[f].push(i);
+            n += 1;
+          }
+      }
+      if (n > 0) out.push({ mesh, verts });
+    });
+    return out;
+  };
+  const reachPads = reach ? (Object.fromEntries(MEN.map((m) => [m, { L: padsOf(m, "L"), R: padsOf(m, "R") }])) as Record<Man, Record<Side, Pads[]>>) : null;
+  if (reachPads) for (const m of MEN) reachPadsCount[m] = { L: reachPads[m].L.reduce((n, h) => n + Object.values(h.verts).reduce((a, v) => a + v.length, 0), 0), R: reachPads[m].R.reduce((n, h) => n + Object.values(h.verts).reduce((a, v) => a + v.length, 0), 0) };
+  const moneyPrev = new Map<string, [number, number, number]>();
+  /** Where each hand's hold was at the tick read before, and that tick: [x, y, z, tick]. */
+  const holdPrev = new Map<string, [number, number, number, number]>();
+  const RM = new THREE.Matrix4();
+  const RI = new THREE.Matrix4();
+  const rv = new THREE.Vector3();
+  const rl = new THREE.Vector3();
+  const rh = new THREE.Vector3();
+  const rc = new THREE.Vector3();
+  const thinOf = (b: { min: THREE.Vector3; max: THREE.Vector3 }): number => {
+    const sx = b.max.x - b.min.x;
+    const sy = b.max.y - b.min.y;
+    const sz = b.max.z - b.min.z;
+    return sx <= sy && sx <= sz ? 0 : sy <= sz ? 1 : 2;
+  };
+  const measureReach = (world: Readonly<World>, seed: number): void => {
+    if (!reachPads) return;
+    const boxes: { id: string; inv: THREE.Matrix4; min: THREE.Vector3; max: THREE.Vector3; round: boolean; stack: boolean; at: THREE.Vector3; moved: number; flat: boolean; lo: number; hi: number }[] = [];
+    for (const name of MONEY) {
+      const mesh = scene.root.getObjectByName(name) as THREE.InstancedMesh | undefined;
+      if (!mesh || !mesh.visible || mesh.count === 0) continue;
+      if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+      const bb = mesh.geometry.boundingBox!;
+      mesh.updateWorldMatrix(true, false);
+      const rows = mesh.userData.rows as string[];
+      for (let i = 0; i < mesh.count; i++) {
+        mesh.getMatrixAt(i, RM);
+        RM.premultiply(mesh.matrixWorld);
+        const at = new THREE.Vector3().addVectors(bb.min, bb.max).multiplyScalar(0.5).applyMatrix4(RM);
+        const id = `${seed}:${rows[i] ?? `${name} ${i}`}`;
+        const was = moneyPrev.get(id);
+        // Its thin side's line in the world: when that is the world's up it lies flat and its top
+        // and bottom are two heights.
+        const thin = thinOf({ min: bb.min, max: bb.max });
+        const e = RM.elements;
+        const ax = [e[thin * 4]!, e[thin * 4 + 1]!, e[thin * 4 + 2]!];
+        const len = Math.hypot(ax[0]!, ax[1]!, ax[2]!);
+        const halfThin = ((bb.max.getComponent(thin) - bb.min.getComponent(thin)) / 2) * len;
+        boxes.push({ id: rows[i] ?? `${name} ${i}`, inv: new THREE.Matrix4().copy(RM).invert(), min: bb.min, max: bb.max, round: name === "every roll", stack: name === "every stack", at, moved: was ? Math.hypot(at.x - was[0], at.y - was[1], at.z - was[2]) : 0, flat: Math.abs(ax[1]!) / len > 0.9999, lo: at.y - halfThin, hi: at.y + halfThin });
+        moneyPrev.set(id, [at.x, at.y, at.z]);
+      }
+    }
+    for (const m of men) {
+      for (const side of ["L", "R"] as const) {
+        const pads = reachPads[m][side];
+        if (pads.length === 0) continue;
+        const holdOf = scene.man[m].body.holds[side];
+        if (!holdOf) continue;
+        holdOf.updateWorldMatrix(true, false);
+        rh.setFromMatrixPosition(holdOf.matrixWorld);
+        const holdKey = `${seed}:${m}:${side}`;
+        const holdWas = holdPrev.get(holdKey);
+        const still = holdWas !== undefined && world.tick - holdWas[3] <= 8 && Math.hypot(rh.x - holdWas[0], rh.y - holdWas[1], rh.z - holdWas[2]) * 1000 < STILL_MM;
+        holdPrev.set(holdKey, [rh.x, rh.y, rh.z, world.tick]);
+        const now = scene.man[m].drawAt(world as never, world.tick).now;
+        const atRest = now.name.includes(REST_NAME);
+        const movedMm = holdWas !== undefined && world.tick - holdWas[3] <= 8 ? Math.hypot(rh.x - holdWas[0], rh.y - holdWas[1], rh.z - holdWas[2]) * 1000 : null;
+        const moving = atRest && movedMm !== null && movedMm >= STILL_MM;
+        // The runs of ticks at rest with the hold moving: read at every tick, money near or not.
+        if (moving) {
+          let run = moveRunOpen.get(holdKey);
+          if (run && world.tick - run.last > RUN_GAP) {
+            closeRun(holdKey, `${m} ${side}`);
+            run = undefined;
+          }
+          if (!run) moveRunOpen.set(holdKey, (run = { seed, first: world.tick, last: world.tick, ticks: 0, moves: 0, pathMm: 0, sinceAction: world.tick - world.men[m].actionSince, names: new Set(), actions: new Set() }));
+          run.last = world.tick;
+          run.moves += 1;
+          run.pathMm += movedMm!;
+          run.names.add(now.name);
+          run.actions.add(world.men[m].action);
+          let all = moveRuns.get(`${m} ${side}`);
+          if (!all) moveRuns.set(`${m} ${side}`, (all = { count: 0, ticks: 0, longest: [], doing: new Map() }));
+          const doing = `the action "${world.men[m].action}", ${now.name}`;
+          all.doing.set(doing, (all.doing.get(doing) ?? 0) + 1);
+        } else if (!atRest || (moveRunOpen.get(holdKey) !== undefined && world.tick - moveRunOpen.get(holdKey)!.last > RUN_GAP)) closeRun(holdKey, `${m} ${side}`);
+        const near = boxes.filter((b) => b.at.distanceTo(rh) < REACH_NEAR_M);
+        if (near.length === 0) continue;
+        const keys = [`${m} ${side}`, `${m} ${side} ${now.name}`];
+        let woodDeep = 0;
+        let woodPad: WoodPad | null = null;
+        let lowPad: WoodPad | null = null;
+        let lowOut = false;
+        // Against the table as drawn: the deepest pad under its top and over its underside; a pad under its underside; a pad over no part of its top and lower than the rules' felt.
+        let drawnDeep = 0;
+        let drawnPad: DrawnPad | null = null;
+        let drawnUnder = false;
+        let drawnOff = false;
+        let deepest = 0;
+        let deepestStack = 0;
+        let found: ReachWorst | null = null;
+        // Where his pads are in this tick (those under 250 mm over the felt): x, z and the height over the felt.
+        const box = [Infinity, -Infinity, Infinity, -Infinity, Infinity, -Infinity];
+        for (const h of pads) {
+          for (const f of FINGERS) {
+            for (const i of h.verts[f]) {
+              h.mesh.getVertexPosition(i, rv).applyMatrix4(h.mesh.matrixWorld);
+              if (atRest) {
+                const from = Math.hypot(rv.x, rv.z);
+                const pad = (mm: number): WoodPad => ({ mm, x: rv.x, z: rv.z, overFeltMm: (rv.y - TABLE.feltY) * 1000, fromCentreMm: from * 1000, finger: f, seed, tick: world.tick, name: now.name, step: now.step });
+                if (!lowPad || (rv.y - TABLE.feltY) * 1000 < lowPad.overFeltMm) lowPad = pad(0);
+                if (from <= TABLE.radius) {
+                  const under = (from <= TABLE.feltRadius ? TABLE.feltY : TABLE.feltY + TABLE.railRise) - rv.y;
+                  if (under > woodDeep) {
+                    woodDeep = under;
+                    woodPad = pad(under * 1000);
+                  }
+                } else if (rv.y < TABLE.feltY) lowOut = true;
+                if (drawnTable) {
+                  const cell = drawnCell(drawnTable, rv.x, rv.z);
+                  const top = cell < 0 ? -Infinity : drawnTable.top[cell]!;
+                  if (top === -Infinity) {
+                    if (rv.y < TABLE.feltY) drawnOff = true;
+                  } else if (rv.y < drawnTable.low[cell]!) drawnUnder = true;
+                  else if (top - rv.y > drawnDeep) {
+                    drawnDeep = top - rv.y;
+                    drawnPad = { ...pad(drawnDeep * 1000), topOverFeltMm: (top - TABLE.feltY) * 1000, thickMm: (top - drawnTable.low[cell]!) * 1000, on: drawnTable.rail[cell] ? "rail" : "felt" };
+                  }
+                }
+              }
+              if (rv.y - TABLE.feltY < 0.25) {
+                box[0] = Math.min(box[0]!, rv.x);
+                box[1] = Math.max(box[1]!, rv.x);
+                box[2] = Math.min(box[2]!, rv.z);
+                box[3] = Math.max(box[3]!, rv.z);
+                box[4] = Math.min(box[4]!, rv.y - TABLE.feltY);
+                box[5] = Math.max(box[5]!, rv.y - TABLE.feltY);
+              }
+              for (const b of near) {
+                if (b.at.distanceToSquared(rv) > 0.0064) continue;
+                rl.copy(rv).applyMatrix4(b.inv);
+                let depth: number;
+                if (b.round) {
+                  // A roll is a round bar about the one side of its bounds that is unlike the other two
+                  // (the table's plain shape stands on its end: 66 mm across, 54 mm tall).
+                  const size = rc.subVectors(b.max, b.min);
+                  const near2 = (p: number, q: number): boolean => Math.abs(p - q) < 1e-6;
+                  const long = near2(size.x, size.z) ? 1 : near2(size.y, size.z) ? 0 : 2;
+                  const mid = [(b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, (b.min.z + b.max.z) / 2];
+                  const d = [rl.x - mid[0]!, rl.y - mid[1]!, rl.z - mid[2]!];
+                  const half = size.getComponent(long) / 2;
+                  const radius = Math.max(...[0, 1, 2].filter((k) => k !== long).map((k) => size.getComponent(k))) / 2;
+                  const r = Math.hypot(...[0, 1, 2].filter((k) => k !== long).map((k) => d[k]!));
+                  depth = Math.min(half - Math.abs(d[long]!), radius - r);
+                } else depth = Math.min(rl.x - b.min.x, b.max.x - rl.x, rl.y - b.min.y, b.max.y - rl.y, rl.z - b.min.z, b.max.z - rl.z);
+                if (depth <= 0) continue;
+                // A stack is 6 mm thick, so no point is over 3 mm inside one; the stacks lie on one
+                // another, so the way out is read through the pile: up through every stack over the
+                // pad, down through every one under it (not counted when it ends on the felt), or out
+                // of this one's side, whichever is least.
+                const one = depth;
+                let top = rv.y;
+                if (!b.round) {
+                  const col = near.filter((o) => !o.round && Math.hypot(o.at.x - rv.x, o.at.z - rv.z) < 0.08);
+                  const walk = (dir: 1 | -1): number => {
+                    let y = rv.y;
+                    for (let n = 0; n < 2000; n++) {
+                      let moved = false;
+                      for (const o of col) {
+                        rl.set(rv.x, y + dir * 0.0003, rv.z).applyMatrix4(o.inv);
+                        if (rl.x <= o.min.x || rl.x >= o.max.x || rl.y <= o.min.y || rl.y >= o.max.y || rl.z <= o.min.z || rl.z >= o.max.z) continue;
+                        // One lying flat is left at its own face; one lying turned, a small step at a time.
+                        y = o.flat ? (dir > 0 ? Math.max(y, o.hi) : Math.min(y, o.lo)) : y + dir * 0.0005;
+                        moved = true;
+                        break;
+                      }
+                      if (!moved) break;
+                    }
+                    return y;
+                  };
+                  top = walk(1);
+                  const bottom = walk(-1);
+                  rl.copy(rv).applyMatrix4(b.inv);
+                  const side = Math.min(...[0, 1, 2].filter((k) => k !== thinOf(b)).map((k) => Math.min(rl.getComponent(k) - b.min.getComponent(k), b.max.getComponent(k) - rl.getComponent(k))));
+                  depth = Math.min(side, top - rv.y, bottom <= TABLE.feltY + 0.001 ? Infinity : rv.y - bottom);
+                }
+                if (b.stack && depth > deepestStack) deepestStack = depth;
+                if (depth > deepest) {
+                  deepest = depth;
+                  const t = world.things.list.find((x) => x.id === b.id);
+                  found = { mm: depth * 1000, oneMm: one * 1000, pileTopOverFeltMm: (top - TABLE.feltY) * 1000, finger: f, tick: world.tick, seed, step: now.step, thing: b.id, where: t ? `${t.where}${t.data.on ? ` on ${String(t.data.on)}` : ""}${t.data.spot ? ` spot ${String(t.data.spot)}` : ""}` : "?", owner: t ? ((t.owner ?? (t.data.seat as string | undefined) ?? null) as string | null) : null, asleep: t ? t.asleep : false, moved: b.moved * 1000, padOverFeltMm: (rv.y - TABLE.feltY) * 1000, thingMiddleOverFeltMm: (b.at.y - TABLE.feltY) * 1000, thingAt: [b.at.x, b.at.y, b.at.z], action: world.men[m].action };
+                }
+              }
+            }
+          }
+        }
+        if (atRest) {
+          let wood = woodRows.get(keys[0]!);
+          if (!wood) woodRows.set(keys[0]!, (wood = { ticks: 0, inWood: 0, worst: null, lowest: null, lowOutside: 0, drawnIn: 0, drawnWorst: null, drawnUnder: 0, drawnOff: 0 }));
+          wood.ticks += 1;
+          if (woodDeep * 1000 > WOOD_INSIDE_MM) wood.inWood += 1;
+          if (lowOut) wood.lowOutside += 1;
+          if (drawnDeep * 1000 > WOOD_INSIDE_MM) wood.drawnIn += 1;
+          if (drawnUnder) wood.drawnUnder += 1;
+          if (drawnOff) wood.drawnOff += 1;
+          const dp = drawnPad as DrawnPad | null;
+          if (dp && (!wood.drawnWorst || dp.mm > wood.drawnWorst.mm)) wood.drawnWorst = dp;
+          const wp = woodPad as WoodPad | null;
+          const lp = lowPad as WoodPad | null;
+          if (wp && (!wood.worst || wp.mm > wood.worst.mm)) wood.worst = wp;
+          if (lp && (!wood.lowest || lp.overFeltMm < wood.lowest.overFeltMm)) wood.lowest = lp;
+        }
+        if (moving) {
+          let places = movePlaces.get(keys[0]!);
+          if (!places) movePlaces.set(keys[0]!, (places = []));
+          let place = places.find((pl) => Math.hypot(rh.x - pl.hold[0], rh.y - pl.hold[1], rh.z - pl.hold[2]) * 1000 < PLACE_MM);
+          if (!place) places.push((place = { ticks: 0, overStack: 0, box: null, hold: [rh.x, rh.y, rh.z] }));
+          place.ticks += 1;
+          if (deepestStack * 1000 > REACH_INSIDE_MM) place.overStack += 1;
+          if (box[0]! <= box[1]!) place.box = widen(place.box, box);
+        }
+        for (const key of keys) {
+          const table = key === keys[0] ? reachRowsOut : reachPerfOut;
+          let row = table.get(key);
+          if (!row) table.set(key, (row = { ticks: 0, inside: 0, over: 0, overStack: 0, worst: null, box: null, still: 0, stillBox: null }));
+          row.ticks += 1;
+          if (deepestStack * 1000 > REACH_INSIDE_MM) row.overStack += 1;
+          if (box[0]! <= box[1]!) row.box = widen(row.box, box);
+          if (still && box[0]! <= box[1]!) {
+            row.still += 1;
+            row.stillBox = widen(row.stillBox, box);
+          }
+          if (key === keys[0] && still && now.name.includes(REST_NAME)) {
+            let places = restPlaces.get(key);
+            if (!places) restPlaces.set(key, (places = []));
+            let place = places.find((pl) => Math.hypot(rh.x - pl.hold[0], rh.y - pl.hold[1], rh.z - pl.hold[2]) * 1000 < PLACE_MM);
+            if (!place) places.push((place = { ticks: 0, overStack: 0, box: null, hold: [rh.x, rh.y, rh.z] }));
+            place.ticks += 1;
+            if (deepestStack * 1000 > REACH_INSIDE_MM) place.overStack += 1;
+            if (box[0]! <= box[1]!) place.box = widen(place.box, box);
+          }
+          if (deepest > 0) row.inside += 1;
+          if (deepest * 1000 > REACH_INSIDE_MM) row.over += 1;
+          if (found && (!row.worst || found.mm > row.worst.mm)) row.worst = found;
+        }
+      }
+    }
+  };
   for (const seed of seeds) {
     const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
     const world = night.engine.world;
@@ -245,6 +735,7 @@ try {
       scene.draw(world, world.tick, seed);
       const dt = performance.now() - t0;
       if (seed === seeds[0] && fanBoth && times.length < 300) times.push(dt);
+      if (reach) measureReach(world, seed);
       if (seed === seeds[0]) {
         nightMs += dt;
         nightTicks += 1;
@@ -257,18 +748,41 @@ try {
         const holdL = scene.man[m].body.holds.L;
         let inHand = false;
         let most = -1;
+        let near = false;
+        let toEyeNow = false;
+        let toPlaceNow = false;
         for (const t of world.things.list) {
-          if (t.kind !== "card" || t.data.seat !== m || t.data.spot !== "fan") continue;
+          if (t.kind !== "card" || t.data.seat !== m || t.data.faceUp === true || t.data.spot === "deck" || t.data.spot === "discards" || t.where === "away") continue;
           const row = cardRows.indexOf(t.id);
           if (row < 0) continue;
           everyCard.getMatrixAt(row, C);
           C.decompose(cp, cq, sc);
+          if (sc.x === 0 && sc.y === 0 && sc.z === 0) continue;
+          // A card's face looks along its own +y (`faceOf`, cards.ts).
+          const cos = face.set(0, 1, 0).applyQuaternion(cq).dot(toEye.copy(SEAT_EYE).sub(cp).normalize());
+          const toSeat = faceToSeat([cp.x, cp.y, cp.z], [face.x, face.y, face.z]);
+          if (toSeat.degrees < FACE_DEG) near = true;
+          if (toSeat.degrees < FACE_BACK_DEG) toPlaceNow = true;
+          if ((Math.acos(Math.max(-1, Math.min(1, cos))) * 180) / Math.PI < FACE_BACK_DEG) toEyeNow = true;
+          if (toSeat.degrees < all[m].nearLeast) {
+            all[m].nearLeast = toSeat.degrees;
+            all[m].nearLeastAt = `seed ${seed} tick ${world.tick}, ${t.id} in the spot "${String(t.data.spot)}", ${world.men[m].action}, to the place ${toSeat.place} [${SEAT_HEAD_PLACES[toSeat.place].map((v) => v.toFixed(2)).join(", ")}]`;
+          }
+          // How far the eye is behind the card's plane: the head would have to move at least this far to see the face at all.
+          const behind = -face.dot(toEye.copy(SEAT_EYE).sub(cp));
+          if (behind < all[m].planeLeast) {
+            all[m].planeLeast = behind;
+            all[m].planeLeastAt = `seed ${seed} tick ${world.tick}, ${t.id} in the spot "${String(t.data.spot)}", ${world.men[m].action}`;
+          }
+          if (t.data.spot !== "fan") continue;
           holdL.updateWorldMatrix(true, false);
           if (cp.distanceTo(hl.setFromMatrixPosition(holdL.matrixWorld)) > FAN_IN_HAND_M) continue;
           inHand = true;
-          // A card's face looks along its own +y (`faceOf`, cards.ts).
-          most = Math.max(most, face.set(0, 1, 0).applyQuaternion(cq).dot(toEye.copy(SEAT_EYE).sub(cp).normalize()));
+          most = Math.max(most, cos);
         }
+        if (near) all[m].nearTicks += 1;
+        if (toEyeNow) all[m].eyeTicks += 1;
+        if (toPlaceNow) all[m].backTicks += 1;
         if (!inHand) continue;
         all[m].fanTicks += 1;
         if (most > 0) {
@@ -300,7 +814,7 @@ try {
         if (sipping || heldNow || s.held) now = scene.man[m].drawAt(world as never, world.tick).now;
         if (sipping && (!s.cur || s.cur.since !== a.actionSince)) {
           if (s.cur && s.cur.end === "") s.cur.end = "ended";
-          s.cur = { name: now!.name, since: a.actionSince, lifted: false, tiltMost: 0, tiltAtLips: null, cross: 0, overMm: 0, fastest: 0, end: "" };
+          s.cur = { name: now!.name, since: a.actionSince, lifted: false, tiltMost: 0, tiltAtLips: null, cross: 0, overMm: 0, fastest: 0, end: "", near: null, gapAtLips: null, noneAtLips: false, fillBegun: Number(thing.data.fill), fillAtLips: null, fillDown: null };
           s.sips.push(s.cur);
           s.begun += 1;
         }
@@ -319,12 +833,17 @@ try {
             s.leave.push(at);
             if (s.cur) s.cur.lifted = true;
           }
-          if (heldNow && s.held && s.cur) s.cur.fastest = Math.max(s.cur.fastest, glassMm);
+          // The pick-up's tick and the carried ticks; a whole sip's own set-down's tick below.
+          if (heldNow && s.cur) s.cur.fastest = Math.max(s.cur.fastest, glassMm);
           if (!heldNow && s.held) {
             const cut = !sipping || !row || now!.step < row.back || (s.cur !== null && s.cur.since !== a.actionSince);
             s.back.push({ ...at, back: row ? row.back : null, cut });
             const last = s.sips.filter((x) => x.lifted).at(-1);
-            if (last && last.end === "") last.end = cut ? "cut" : "whole";
+            if (last && last.end === "") {
+              last.fillDown = Number(thing.data.fill);
+              last.end = cut ? "cut" : "whole";
+              if (!cut) last.fastest = Math.max(last.fastest, glassMm);
+            }
           }
         }
         if (heldNow && s.cur && now) {
@@ -334,6 +853,22 @@ try {
           const crosses = lv === null ? true : lv ? lv.crossesRim : false;
           if (crosses) s.cur.cross += 1;
           if (lv) s.cur.overMm = Math.max(s.cur.overMm, (lv.nominalTopY - lv.rimLowY) * 1000);
+          const nl = nightLips[m];
+          if (nl) {
+            GM.compose(p, q, ONE);
+            GI.copy(GM).invert();
+            const lips = nl.read();
+            mouthV.copy(lips.mouth).applyMatrix4(GI);
+            const rim = Math.hypot(Math.hypot(mouthV.x, mouthV.z) - rimR, mouthV.y - rimH) * 1000;
+            if (!s.cur.near || rim < s.cur.near.mm) {
+              s.cur.near = { mm: rim, throughMm: throughLipsMm(lips, rimPts.map((v) => v.clone().applyMatrix4(GM))), tick: world.tick, step: now.step, tilt, gapMm: lv ? (lv.rimLowY - lv.nominalTopY) * 1000 : null, none: lv === null, fill: Number(thing.data.fill) };
+            }
+          }
+          if (row && row.lips !== null && now.step === row.lips) {
+            s.cur.fillAtLips = Number(thing.data.fill);
+            if (lv) s.cur.gapAtLips = (lv.rimLowY - lv.nominalTopY) * 1000;
+            else if (lv === null) s.cur.noneAtLips = true;
+          }
         }
         s.held = heldNow;
         s.G.copy(G);
@@ -361,6 +896,22 @@ try {
           `  ${name}: lifted ${list.length} (whole ${wholeOf.length}); at the lips' step ${row?.lips ?? "not measured"} in ${reached.length}: tilt ${range(reached.map((x) => x.tiltAtLips!), 1)} deg; tilt at the most ${range(list.map((x) => x.tiltMost), 1)} deg; ` +
             `ticks of a whole sip with the level top over the rim's lowest point ${range(wholeOf.map((x) => x.cross), 0)}, by at the most ${Math.max(0, ...list.map((x) => x.overMm)).toFixed(1)} mm; the fastest tick of a whole sip ${range(wholeOf.map((x) => x.fastest), 1)} mm`,
         );
+        console.log(
+          `      at the lips' step the level top stands ${range(reached.filter((x) => x.gapAtLips !== null).map((x) => x.gapAtLips!), 1)} mm under the rim's lowest point (under 0: over it) in ${reached.filter((x) => x.gapAtLips !== null).length}, nothing of the whiskey drawn in ${reached.filter((x) => x.noneAtLips).length}, no level read in ${reached.filter((x) => x.gapAtLips === null && !x.noneAtLips).length}; ` +
+            `the fill when the sip began ${range(list.map((x) => x.fillBegun), 3)}, at the lips ${range(reached.filter((x) => x.fillAtLips !== null).map((x) => x.fillAtLips!), 3)}, when set down ${range(list.filter((x) => x.fillDown !== null).map((x) => x.fillDown!), 3)}`,
+        );
+        if (nightLips[m]) {
+          for (const [what, some] of [["whole", wholeOf], ["cut or unended", list.filter((x) => x.end !== "whole")]] as const) {
+            const near = some.filter((x) => x.near).map((x) => x.near!);
+            if (near.length === 0) continue;
+            const through = near.filter((x) => x.throughMm !== null).map((x) => x.throughMm!);
+            console.log(
+              `      the rim nearest the point between his lips, read in the night, ${what} sips (${near.length}): ${range(near.map((x) => x.mm), 1)} mm at step ${range(near.map((x) => x.step), 0)}; tilt there ${range(near.map((x) => x.tilt), 1)} deg; ` +
+                `the rim's farthest point through the lips ${range(through, 1)} mm (under 0: in front of them) in ${through.length}, no rim point within the lips' width and height in ${near.length - through.length}; ` +
+                `the level top there ${range(near.filter((x) => x.gapMm !== null).map((x) => x.gapMm!), 1)} mm under the rim's lowest point (under 0: over it) in ${near.filter((x) => x.gapMm !== null).length}, nothing of the whiskey drawn in ${near.filter((x) => x.none).length}, no level read in ${near.filter((x) => x.gapMm === null && !x.none).length}; the fill there ${range(near.map((x) => x.fill), 3)}`,
+            );
+          }
+        }
       }
       all[m].begun += s.begun;
       all[m].sips.push(...s.sips);
@@ -382,19 +933,133 @@ for (const m of men) {
   const wholeSips = a.sips.filter((x) => x.lifted && x.end === "whole");
   const fastest = wholeSips.length ? Math.max(...wholeSips.map((x) => x.fastest)) : null;
   const cuts = a.back.filter((b) => b.cut);
-  const fast = cuts.filter((b) => fastest === null || b.glassMm > fastest).map((b) => `cut moves the glass ${b.glassMm.toFixed(1)} mm in one tick (${where(b)})`);
+  const fast = cuts.filter((b) => fastest === null || b.glassMm > fastest).map((b) => `cut moves the glass ${b.glassMm.toFixed(3)} mm in one tick (${where(b)})`);
   console.log(
     `${m} (${tier}, seeds ${seeds.join(", ")}): pick-ups ${a.leave.length}, set-downs ${a.back.length} (cuts ${cuts.length}); a jump of ${JUMP_MM} mm or ${JUMP_DEG} degree or more at ${jumps.length}; ` +
-      `the fastest tick of a whole sip ${fastest === null ? "none: no whole sip in the run" : fastest.toFixed(1) + " mm"}; cuts that move the glass farther in their tick: ${fast.length} of ${cuts.length}`,
+      `the fastest tick of a whole sip ${fastest === null ? "none: no whole sip in the run" : fastest.toFixed(3) + " mm"}; cuts that move the glass farther in their tick: ${fast.length} of ${cuts.length}`,
   );
   console.log(`    the fan: a card in his left hand at ${a.fanTicks} ticks; a face turned to the seat's side at ${a.faceTicks} of them${a.faceTicks > 0 ? `, at the most ${a.faceMost.toFixed(1)} degrees off edge-on (${a.faceMostAt})` : ""}`);
+  console.log(`    his cards not turned face up by the game: a face's normal within ${FACE_DEG} degrees of the line to one of the ${SEAT_HEAD_PLACES.length} tested places of the seat's box at ${a.nearTicks} ticks; the least angle ${a.nearLeast.toFixed(1)} degrees (${a.nearLeastAt || "no card drawn"})`);
+  console.log(`    the seat's eye place is at the least ${(a.planeLeast * 1000).toFixed(0)} mm behind the plane of such a card (${a.planeLeastAt || "no card drawn"})`);
+  console.log(`    such a card's face under ${FACE_BACK_DEG} degrees to the seat's eye place itself at ${a.eyeTicks} ticks; to any of the ${SEAT_HEAD_PLACES.length} tested places at ${a.backTicks} ticks`);
+  if (a.backTicks > 0) failures.push(`${m}: a card not turned face up has its face turned to a tested place of the seat's box (under ${FACE_BACK_DEG} degrees to it; the least ${a.nearLeast.toFixed(1)}) at ${a.backTicks} ticks, to the eye place itself at ${a.eyeTicks}`);
+  if (a.nearTicks > 0) failures.push(`${m}: a card not turned face up shows its face within ${FACE_DEG} degrees of the line to a tested place of the seat's box at ${a.nearTicks} ticks`);
   for (const line of [...jumps.slice(0, listMost), ...(jumps.length > listMost ? [`... and ${jumps.length - listMost} more jumps`] : []), ...fast.slice(0, listMost), ...(fast.length > listMost ? [`... and ${fast.length - listMost} more cuts`] : [])]) console.log(`    ${line}`);
   if (jumps.length > 0) failures.push(`${m}: ${jumps.length} pick-ups or set-downs with a jump of ${JUMP_MM} mm or ${JUMP_DEG} degree or more`);
   if (fast.length > 0) failures.push(`${m}: ${fast.length} cuts move the glass farther in their tick than the fastest tick of a whole sip`);
+  // The lead's ruling B892: at the lips the liquid's top within 2 mm of the rim's lowest point, never over it.
+  const atLips = a.sips.filter((x) => x.lifted && x.tiltAtLips !== null);
+  const gaps = atLips.filter((x) => x.gapAtLips !== null).map((x) => x.gapAtLips!);
+  const none = atLips.filter((x) => x.noneAtLips).length;
+  const unread = atLips.filter((x) => x.gapAtLips === null && !x.noneAtLips).length;
+  const off = atLips.filter((x) => x.gapAtLips === null || x.gapAtLips < -1e-6 || x.gapAtLips > LIPS_UNDER_MM + 1e-6);
+  const fills = a.sips.filter((x) => x.lifted).flatMap((x) => [x.fillBegun, ...(x.fillAtLips === null ? [] : [x.fillAtLips]), ...(x.fillDown === null ? [] : [x.fillDown])]);
+  const drops = a.sips.filter((x) => x.lifted && x.end === "whole" && x.fillDown !== null).map((x) => x.fillBegun - x.fillDown!);
+  console.log(
+    `    at the lips' step (${atLips.length} sips that reach it of ${a.sips.filter((x) => x.lifted).length} lifted): the level top ${range(gaps, 1)} mm under the rim's lowest point (under 0: over it), nothing of the whiskey drawn in ${none}, no level read in ${unread}; ` +
+      `outside 0 to ${LIPS_UNDER_MM} mm under it: ${off.length}; the glass's fill in his sips ${range(fills, 3)}; the fill a whole sip takes ${range(drops, 3)}${atLips.length === 0 ? "; NOT MEASURED: no sip of his names a lips' step that the glass reaches" : ""}`,
+  );
+  if (off.length > 0) failures.push(`${m}: at the lips' step the level top is not within 0 to ${LIPS_UNDER_MM} mm under the rim's lowest point in ${off.length} of ${atLips.length} sips (${range(gaps, 1)} mm under it; nothing drawn in ${none})`);
+  const nl = nightLips[m];
+  if (nl) {
+    // A man with no lips' step in the file: the bar is read at the tick of each whole sip with the rim nearest his lips.
+    const whole = a.sips.filter((x) => x.lifted && x.end === "whole" && x.near).map((x) => x.near!);
+    const offNear = whole.filter((x) => x.gapMm === null || x.gapMm < -1e-6 || x.gapMm > LIPS_UNDER_MM + 1e-6);
+    const through = whole.filter((x) => x.throughMm !== null).map((x) => x.throughMm!);
+    const worst = [...whole].sort((x, y) => y.mm - x.mm)[0];
+    console.log(
+      `    at the tick of each whole sip with the rim nearest the point between his lips (${whole.length} whole sips of ${a.sips.filter((x) => x.lifted).length} lifted; no step of his file; his lips: ${nl.points} points by ${nl.by}): the rim ${range(whole.map((x) => x.mm), 1)} mm from that point` +
+        `${worst ? ` (the farthest at tick ${worst.tick} of its night, step ${worst.step})` : ""}; the rim's farthest point through the lips ${range(through, 1)} mm (under 0: in front) in ${through.length}; tilt ${range(whole.map((x) => x.tilt), 1)} deg; ` +
+        `the level top ${range(whole.filter((x) => x.gapMm !== null).map((x) => x.gapMm!), 1)} mm under the rim's lowest point (under 0: over it) in ${whole.filter((x) => x.gapMm !== null).length}, nothing of the whiskey drawn in ${whole.filter((x) => x.none).length}, no level read in ${whole.filter((x) => x.gapMm === null && !x.none).length}; outside 0 to ${LIPS_UNDER_MM} mm under it: ${offNear.length}`,
+    );
+    if (offNear.length > 0) failures.push(`${m}: at the tick the rim is nearest his lips the level top is not within 0 to ${LIPS_UNDER_MM} mm under the rim's lowest point in ${offNear.length} of ${whole.length} whole sips`);
+  }
+}
+if (reach) {
+  const line = (key: string, r: ReachRow): string =>
+    `${key}: ${r.ticks} ticks with money within ${REACH_NEAR_M * 1000} mm of the hold; a pad inside a stack, bill or roll at ${r.inside}, more than ${REACH_INSIDE_MM} mm inside the pile at ${r.over} (in a pile of stacks at ${r.overStack})` +
+    (r.worst
+      ? `; deepest ${r.worst.mm.toFixed(1)} mm (${r.worst.finger}, seed ${r.worst.seed} tick ${r.worst.tick}, step ${r.worst.step}, action "${r.worst.action}", ${r.worst.oneMm.toFixed(1)} mm inside ${r.worst.thing} alone, the pile's top over the pad ${r.worst.pileTopOverFeltMm.toFixed(1)} mm over the felt: ${r.worst.where}, owner ${r.worst.owner ?? "none"}, ${r.worst.asleep ? "asleep" : "awake"}, moved ${r.worst.moved.toFixed(1)} mm in that tick, its middle ${r.worst.thingMiddleOverFeltMm.toFixed(1)} mm over the felt at [${r.worst.thingAt.map((v) => v.toFixed(3)).join(", ")}]; the pad ${r.worst.padOverFeltMm.toFixed(1)} mm over the felt)`
+      : "");
+  for (const holdKey of [...moveRunOpen.keys()]) closeRun(holdKey, holdKey.split(":").slice(1).join(" "));
+  console.log(`THE PADS AGAINST THE MONEY (${tier}, seeds ${seeds.join(", ")}; --reach):`);
+  if (drawnTable) {
+    const mm = (y: number): string => ((y - TABLE.feltY) * 1000).toFixed(1);
+    console.log(`  the table as drawn (${drawnTable.file}): ${drawnTable.cells} cells of ${(DRAWN_CELL_M * 1000).toFixed(0)} mm under its top, ${drawnTable.railCells} of them under \`table.rail\`; the top of \`table.felt\` ${mm(drawnTable.feltTop[0])} to ${mm(drawnTable.feltTop[1])} mm over the rules' felt, of \`table.rail\` ${mm(drawnTable.railTop[0])} to ${mm(drawnTable.railTop[1])} mm over it (the rules' rail: ${(TABLE.railRise * 1000).toFixed(0)} mm)`);
+  }
+  for (const m of men) {
+    for (const side of ["L", "R"] as const) {
+      const pads = (reachPadsCount[m]?.[side] ?? 0);
+      const all = reachRowsOut.get(`${m} ${side}`);
+      if (pads === 0) console.log(`  ${m} ${side}: not measured: no skin point is carried by a bone named <finger>_3_${side}`);
+      else if (!all) console.log(`  ${m} ${side} (${pads} pad points): no tick with money within ${REACH_NEAR_M * 1000} mm of the hold`);
+      else {
+        console.log(`  ${line(`${m} ${side} (${pads} pad points)`, all)}`);
+        const perf = [...reachPerfOut.entries()].filter(([k, r]) => k.startsWith(`${m} ${side} `) && r.inside > 0).sort((a, b) => (b[1].worst?.mm ?? 0) - (a[1].worst?.mm ?? 0));
+        for (const [k, r] of perf.slice(0, listMost)) console.log(`      ${line(k.slice(`${m} ${side} `.length), r)}`);
+        if (perf.length > listMost) console.log(`      ... and ${perf.length - listMost} more performances with a pad inside`);
+      }
+    }
+    // At rest (the lead's ruling B892): the performances named `.idle-at-the-table.`; every other one beside them.
+    for (const side of ["L", "R"] as const) {
+      const rows = [...reachPerfOut.entries()].filter(([k]) => k.startsWith(`${m} ${side} `));
+      const sum = (list: ReachRow[]): { ticks: number; over: number; overStack: number; deepest: number; box: number[] | null; still: number; stillBox: number[] | null } => ({
+        ticks: list.reduce((n, r) => n + r.ticks, 0),
+        over: list.reduce((n, r) => n + r.over, 0),
+        overStack: list.reduce((n, r) => n + r.overStack, 0),
+        deepest: Math.max(0, ...list.map((r) => r.worst?.mm ?? 0)),
+        box: list.reduce<number[] | null>((b, r) => (r.box ? widen(b, r.box) : b), null),
+        still: list.reduce((n, r) => n + r.still, 0),
+        stillBox: list.reduce<number[] | null>((b, r) => (r.stillBox ? widen(b, r.stillBox) : b), null),
+      });
+      const rest = sum(rows.filter(([k]) => k.includes(REST_NAME)).map(([, r]) => r));
+      const other = sum(rows.filter(([k]) => !k.includes(REST_NAME)).map(([, r]) => r));
+      const boxOf = (b: number[] | null): string => (b ? `x ${b[0]!.toFixed(3)} to ${b[1]!.toFixed(3)}, z ${b[2]!.toFixed(3)} to ${b[3]!.toFixed(3)}, ${(b[4]! * 1000).toFixed(1)} to ${(b[5]! * 1000).toFixed(1)} mm over the felt` : "none under 250 mm over the felt");
+      console.log(`  ${m} ${side} AT REST: ${rest.ticks} ticks; a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${rest.overStack} (inside any money at ${rest.over}), deepest ${rest.deepest.toFixed(1)} mm; where his pads are at rest: ${boxOf(rest.box)}; in the ${rest.still} of those ticks with the hold under ${STILL_MM} mm from where it was the tick before: ${boxOf(rest.stillBox)}`);
+      console.log(`  ${m} ${side} NOT AT REST: ${other.ticks} ticks; a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${other.overStack} (inside any money at ${other.over}), deepest ${other.deepest.toFixed(1)} mm`);
+      const places = [...(restPlaces.get(`${m} ${side}`) ?? [])].sort((a, b) => b.ticks - a.ticks);
+      if (places.length > 0) {
+        console.log(`      the places his ${side} hand rests in (the still hold within ${PLACE_MM} mm of where the place was first seen): ${places.length}; the ${Math.min(6, places.length)} with the most ticks:`);
+        for (const pl of places.slice(0, 6)) console.log(`        ${pl.ticks} ticks (a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${pl.overStack}): the hold at [${pl.hold.map((v) => v.toFixed(3)).join(", ")}], the hold ${((pl.hold[1] - TABLE.feltY) * 1000).toFixed(1)} mm over the felt; his pads: ${boxOf(pl.box)}`);
+      }
+      const moved = [...(movePlaces.get(`${m} ${side}`) ?? [])].sort((a, b) => b.ticks - a.ticks);
+      if (moved.length > 0) {
+        const movedTicks = moved.reduce((n, pl) => n + pl.ticks, 0);
+        console.log(`      the places his ${side} hand passes at rest (the hold moving ${STILL_MM} mm or more a tick, within ${PLACE_MM} mm of where the place was first seen): ${moved.length}, ${movedTicks} ticks; the ${Math.min(6, moved.length)} with the most ticks:`);
+        for (const pl of moved.slice(0, 6)) console.log(`        ${pl.ticks} ticks (a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${pl.overStack}): the hold at [${pl.hold.map((v) => v.toFixed(3)).join(", ")}], the hold ${((pl.hold[1] - TABLE.feltY) * 1000).toFixed(1)} mm over the felt; his pads: ${boxOf(pl.box)}`);
+        console.log(`        his pads over all ${moved.length} of them: ${boxOf(moved.reduce<number[] | null>((b, pl) => (pl.box ? widen(b, pl.box) : b), null))}`);
+      }
+      const runs = moveRuns.get(`${m} ${side}`);
+      if (runs && runs.count > 0) {
+        console.log(`      runs of ticks at rest with his ${side} hold moving (every tick, money near or not; a run goes on while the hold moves again within ${RUN_GAP} ticks): ${runs.count}, ${runs.ticks} ticks in all; the ${runs.longest.length} longest:`);
+        for (const r of runs.longest) console.log(`        seed ${r.seed}, from tick ${r.first}, ${r.ticks} ticks (${r.moves} of them moved), the hold's path ${r.pathMm.toFixed(1)} mm; it began ${r.sinceAction} ticks after his action began; the world's action ${[...r.actions].map((a) => `"${a}"`).join(", ")}; drawn as ${[...r.names].join(", ")}`);
+        console.log(`        what he is doing in the ticks that moved: ${[...runs.doing.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => `${k} at ${n}`).join("; ")}`);
+      }
+      const wood = woodRows.get(`${m} ${side}`);
+      if (wood) {
+        const padOf = (w: WoodPad): string => `${w.finger}, x ${w.x.toFixed(3)}, z ${w.z.toFixed(3)}, ${w.overFeltMm.toFixed(1)} mm over the felt's top, ${w.fromCentreMm.toFixed(1)} mm from the table's middle line (the outer edge ${(TABLE.radius * 1000).toFixed(0)} mm, the felt's ${(TABLE.feltRadius * 1000).toFixed(0)} mm), seed ${w.seed} tick ${w.tick}, ${w.name} step ${w.step}`;
+        console.log(`      his ${side} pads against the table's solid at rest (${wood.ticks} ticks with money near): the lowest pad: ${wood.lowest ? `${padOf(wood.lowest)}: ${wood.lowest.fromCentreMm > TABLE.radius * 1000 ? `OUTSIDE the outer edge by ${(wood.lowest.fromCentreMm - TABLE.radius * 1000).toFixed(1)} mm` : `INSIDE the outer edge by ${(TABLE.radius * 1000 - wood.lowest.fromCentreMm).toFixed(1)} mm`}` : "none"}`);
+        console.log(`        a pad more than ${WOOD_INSIDE_MM} mm under the table's top inside the outer edge at ${wood.inWood} ticks${wood.worst && wood.worst.mm > WOOD_INSIDE_MM ? `; the deepest ${wood.worst.mm.toFixed(1)} mm under the top there (${padOf(wood.worst)})` : ""}; a pad lower than the felt's top outside the outer edge at ${wood.lowOutside} ticks`);
+        if (drawnTable) {
+          const w = wood.drawnWorst;
+          console.log(
+            `      his ${side} pads against the table AS DRAWN at rest (${drawnTable.file}: the top of \`table.felt\` and \`table.rail\` under each pad's x and z, on a grid of ${(DRAWN_CELL_M * 1000).toFixed(0)} mm cells; the underside the lowest of those two and \`table.table\` there): ` +
+              `a pad more than ${WOOD_INSIDE_MM} mm under the drawn top and over the underside at ${wood.drawnIn} of ${wood.ticks} ticks` +
+              (w && w.mm > WOOD_INSIDE_MM ? `; the deepest ${w.mm.toFixed(1)} mm under the drawn top (${w.finger}, x ${w.x.toFixed(3)}, z ${w.z.toFixed(3)}, ${w.fromCentreMm.toFixed(1)} mm from the table's middle line, under \`table.${w.on}\`, the drawn top there ${w.topOverFeltMm.toFixed(1)} mm over the rules' felt and ${w.thickMm.toFixed(1)} mm over the drawn underside, the pad ${w.overFeltMm.toFixed(1)} mm over the rules' felt, seed ${w.seed} tick ${w.tick}, ${w.name} step ${w.step})` : "") +
+              `; a pad under the drawn underside at ${wood.drawnUnder} ticks; a pad over no part of the drawn top and lower than the rules' felt at ${wood.drawnOff} ticks`,
+          );
+        }
+      }
+      if (rest.overStack > 0) failures.push(`${m} ${side}: at rest a pad stands more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${rest.overStack} of ${rest.ticks} ticks`);
+    }
+    const worst = [...reachPerfOut.entries()].filter(([k, r]) => k.startsWith(`${m} `) && r.worst !== null).sort((a, b) => Math.round(b[1].worst!.mm * 10) - Math.round(a[1].worst!.mm * 10) || b[1].over - a[1].over);
+    console.log(`  ${m}, THE TEN WORST (a hand and a performance each; by the deepest pad to a tenth of a mm, then by the ticks more than ${REACH_INSIDE_MM} mm inside):`);
+    for (const [k, r] of worst.slice(0, 10)) console.log(`      ${line(k.slice(`${m} `.length), r)}`);
+  }
 }
 if (times.length > 0)
   console.log(`the four draws (the three men and the table), seed ${seeds[0]}, the first ${times.length} ticks with a card in Vince's fan and in Donnie's: median ${median(times).toFixed(3)} ms, worst ${Math.max(...times).toFixed(3)} ms, mean ${(times.reduce((x, y) => x + y, 0) / times.length).toFixed(3)} ms; every tick of that night (${nightTicks}): mean ${(nightMs / Math.max(1, nightTicks)).toFixed(3)} ms (node, nothing rendered)`);
-if (failures.length === 0) console.log(`men:glassnight: every pick-up and set-down under ${JUMP_MM} mm and ${JUMP_DEG} degree, and no cut faster than a whole sip's fastest tick`);
+if (failures.length === 0) console.log(`men:glassnight: every pick-up and set-down under ${JUMP_MM} mm and ${JUMP_DEG} degree, no cut faster than a whole sip's fastest tick, and no face of a man's card within ${FACE_DEG} degrees of the line to a tested place of the seat's box nor turned to one at all (under ${FACE_BACK_DEG}), and at every lips' step read the level top 0 to ${LIPS_UNDER_MM} mm under the rim's lowest point${reach ? `, and at rest no pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks` : ""}`);
 else {
   console.log(`men:glassnight: ${failures.length} bars not met`);
   for (const f of failures) console.log(`  ${f}`);
