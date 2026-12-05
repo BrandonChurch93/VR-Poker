@@ -82,6 +82,26 @@ def eye_showing(P, tris, e, n=41):
     return float(show.mean()), float(grid.sum(0).max() * (g[1] - g[0]))
 
 
+def opening_box(P, tris, e, step=0.0004, columns=False):
+    """the eye's opening seen from straight ahead: how far it runs from the ball's middle outward, inward, up and down, and its tallest column (metres)."""
+    gx = np.arange(-0.98 * e["r"], 0.98 * e["r"], step); gz = np.arange(-0.6 * e["r"], 0.6 * e["r"], step)
+    X, Z = np.meshgrid(gx, gz)
+    m = X ** 2 + Z ** 2 < (0.98 * e["r"]) ** 2
+    yb = e["c"][1] - np.sqrt(e["r"] ** 2 - X[m] ** 2 - Z[m] ** 2)
+    sel = (np.abs(P[tris][:, :, 0] - e["c"][0]).min(1) < e["r"]) & (np.abs(P[tris][:, :, 2] - e["c"][2]).min(1) < e["r"])
+    y, _, _ = first_hit_y(np.c_[e["c"][0] + X[m], e["c"][2] + Z[m]], P, tris[sel])
+    grid = np.zeros(m.shape, dtype=bool); grid[m] = np.isnan(y) | (y > yb)
+    xs, zs = X[grid], Z[grid]
+    out_sign = 1.0 if e["c"][0] > 0 else -1.0
+    box = {"outerM": float((xs * out_sign).max()), "innerM": float(-(xs * out_sign).min()), "upM": float(zs.max()), "downM": float(-zs.min()),
+           "wideM": float(xs.max() - xs.min() + step), "tallestColumnM": float(grid.sum(0).max() * step)}
+    if not columns:
+        return box
+    has = grid.any(0)
+    top = np.where(grid, Z, -np.inf).max(0)[has] + 0.5 * step; low = np.where(grid, Z, np.inf).min(0)[has] - 0.5 * step
+    return box, gx[has], low, top                      # per open column: x from the ball's middle, the opening's lower and upper edge (z from it)
+
+
 def vnormals(V, tris):
     n = np.zeros_like(V)
     fn = np.cross(V[tris[:, 1]] - V[tris[:, 0]], V[tris[:, 2]] - V[tris[:, 0]])
@@ -159,6 +179,8 @@ for g in SC["grooves"]["lines"]:
     for sgn in ((1, -1) if g["both"] else (1,)):
         near = np.minimum(near, _seg_dist(xz_all, np.array(g["pts"], dtype=float) * 1e-3 * np.array([sgn, 1])))
 for dm in SC["domes"]["spots"] + SC["lobes"]["spots"]:
+    if not dm.get("finer", True):                    # a soft rim needs no finer skin
+        continue
     for sgn in (1, -1):
         c = np.array(dm["c"]) * 1e-3 * np.array([sgn, 1])
         rho = np.sqrt(((xz_all[:, 0] - c[0]) / (dm["halfWide"] * 1e-3)) ** 2 + ((xz_all[:, 1] - c[1]) / (dm["halfHigh"] * 1e-3)) ** 2)
@@ -283,7 +305,7 @@ def clear_balls(P, k=None):
 blink0 = {k: shapes[k].copy() for k in ("eyeBlinkLeft", "eyeBlinkRight")}
 aim_h = FIT["front"]["eyeOpeningHighM"] * SC["restMix"]["openShareOfSheet"]
 tried = []
-for w in np.arange(0.0, 0.62, 0.03):
+for w in np.arange(0.0, 0.62, 0.01):
     P, _ = clear_balls(V + w * (shapes["eyeBlinkLeft"] + shapes["eyeBlinkRight"]))
     tried.append((float(w), eye_showing(P, stris, eyes["L"], 61)[1]))
 w_rest = min(tried, key=lambda t: abs(t[1] - aim_h))[0]
@@ -291,6 +313,7 @@ REC["restMix"] = {"aimOpenHeightM": aim_h, "sheetOpenHeightM": FIT["front"]["eye
 for k in ("eyeBlinkLeft", "eyeBlinkRight"):
     V = V + w_rest * shapes[k]
     shapes[k] = shapes[k] * (1.0 - w_rest)
+blink_left = {k: np.full((len(V), 1), 1.0 - w_rest) for k in ("eyeBlinkLeft", "eyeBlinkRight")}      # what is left of the blink at each point
 
 for k, w in SC["restMix"].get("shapes", {}).items():
     V = V + w * shapes[k]
@@ -463,20 +486,96 @@ REC["ears"] = {"before": ear_before, "after": {"yM": [float(V[we > 0.6, 1].min()
                "sheet": EA["sheet"]}
 lap("sculpt")
 
-# ------------------------------------------------------------------ lids clear of the eyeballs, at rest and in every shape
-V0 = V.copy()
+# ------------------------------------------------------------------ the corners of the eye
+# F2's opening is shorter from corner to corner than the template's on his large ball. Three steps, both eyes alike:
+# 0. Each corner and the skin about it are drawn along the eye line.
+# 1. The template's lid skin by the outer corner lies inside his ball, and clearing it straight out from the ball's middle
+#    lands it on the ball's flank, so the corner stood at the ball's side. Skin inside the ball is first brought straight
+#    forward on to the ball's front, where it covers the ball as a lid does; toward the ball's rim seen from the front
+#    (wrapShare of its radius, from and to) that gives way to the clearing straight out from the middle, and so it does
+#    toward the opening's middle (wrapFromM outward of the ball's middle, from and to), where the lids stay as they were set.
+# 2. From a little before each new corner to the old one the two lid edges are brought together on the line midway
+#    between them, as a seam of clay pressed shut: each edge goes half the way, and the skin over and under it follows
+#    less the farther it lies from the edge. Where the lids are shut at rest the blink has nothing left to do, so it is
+#    taken off there by the same share.
 # a lid has a front and a lining. Pressed on to one ball they would lie in each other; the front (a point whose own
 # direction faces away from the ball's middle) is held lidThickM farther off than the lining, so the lid keeps its thickness.
-N0 = vnormals(V0, stris)
+# Read before the corners are worked, while front and lining still lie apart.
+N0 = vnormals(V, stris)
 for e in eyes.values():
-    dh = V0[sk_i] - e["c"]
+    dh = V[sk_i] - e["c"]
     rr = np.linalg.norm(dh, axis=1)
     facing = (N0[sk_i] * dh).sum(1) / np.maximum(rr, 1e-9)
     LID_T = np.maximum(LID_T, np.where(rr < e["r"] + 0.02, E["lidThickM"] * smooth(0.0, 0.7, facing), 0.0))
+CN = E["corners"]
+SHUT = np.zeros(len(sk_i))                           # how far each skin point is part of a seam pressed shut
+REC["eyes"]["corners"] = {}
+Pc, _ = clear_balls(V)
+for side, k in (("L", "eyeBlinkLeft"), ("R", "eyeBlinkRight")):
+    e = eyes[side]; sg = 1.0 if e["c"][0] > 0 else -1.0
+    box, cx_, low, top = opening_box(Pc, stris, e, columns=True)
+    rec = {"before": {a: round(b, 5) for a, b in box.items()}}
+    u = (V[sk_i, 0] - e["c"][0]) * sg                          # outward from the ball's middle
+    zr = V[sk_i, 2] - e["c"][2]
+    front = V[sk_i, 1] < e["c"][1]                             # the front of the head only
+    ends = {"outer": (1.0, box["outerM"]), "inner": (-1.0, box["innerM"])}
+    zc = float(0.5 * (low + top)[np.argmax(cx_ * sg)])         # the outer corner's height
+    zi = float(0.5 * (low + top)[np.argmin(cx_ * sg)])         # the inner corner's height
+    # 0: each corner and the skin about it are drawn along the eye line toward the nose, the lids stretching after it
+    I, O = CN["inner"], CN["outer"]
+    wn = smooth(-box["innerM"] - I["noseSideM"], -box["innerM"], u) * (1.0 - smooth(-box["innerM"], -box["innerM"] + I["eyeSideM"], u)) \
+        * (1.0 - smooth(I["highM"][0], I["highM"][1], np.abs(zr - zi))) * front
+    wo = smooth(box["outerM"] - O["eyeSideM"], box["outerM"], u) * (1.0 - smooth(box["outerM"], box["outerM"] + O["templeSideM"], u)) \
+        * (1.0 - smooth(O["highM"][0], O["highM"][1], np.abs(zr - zc))) * front
+    V[sk_i, 0] -= sg * (I["towardNoseM"] * wn + O["towardNoseM"] * wo)
+    u = (V[sk_i, 0] - e["c"][0]) * sg
+    rec["drawnAlong"] = {"pointsMovedInner": int((wn > 1e-3).sum()), "pointsMovedOuter": int((wo > 1e-3).sum())}
+    # 1
+    rho2 = u ** 2 + zr ** 2
+    wrap = (1.0 - smooth(CN["wrapShare"][0], CN["wrapShare"][1], np.sqrt(rho2) / e["r"])) * smooth(CN["wrapFromM"][0], CN["wrapFromM"][1], u) * front
+    on_ball = e["c"][1] - np.sqrt(np.maximum((e["r"] + E["lidGapM"] + LID_T) ** 2 - rho2, 0.0))
+    inside = (V[sk_i, 1] > on_ball) & (rho2 < e["r"] ** 2)
+    fwd = np.where(inside, wrap * (on_ball - V[sk_i, 1]), 0.0)
+    V[sk_i, 1] += fwd
+    rec["wrap"] = {"pointsMoved": int((np.abs(fwd) > 1e-5).sum()), "farthestMoveM": round(float(np.abs(fwd).max()), 5)}
+    # 2
+    Pc, _ = clear_balls(V)
+    box2, cx_, low, top = opening_box(Pc, stris, e, columns=True)
+    rec["wrapped"] = {a: round(b, 5) for a, b in box2.items()}
+    cu = cx_ * sg; o = np.argsort(cu)
+    ker = np.ones(CN["evenColumns"]) / CN["evenColumns"]       # the two edges read evenly, so the seam is a line and not a row of steps
+    even = lambda a: np.convolve(np.pad(a, len(ker) // 2, mode="edge"), ker, mode="valid")[:len(a)]
+    lo_at, up_at = np.interp(u, cu[o], even(low[o])), np.interp(u, cu[o], even(top[o]))
+    mid = 0.5 * (lo_at + up_at)
+    shut = np.zeros(len(sk_i))
+    for name, (sgn_c, old) in ends.items():
+        if CN[name]["inM"] <= 0:
+            continue
+        new = old - CN[name]["inM"]
+        shut = np.maximum(shut, smooth(new - CN["easeM"], new, sgn_c * u) * (1.0 - smooth(old, old + CN["pastM"], sgn_c * u)))
+    shut *= front
+    over = zr >= mid
+    edge = np.where(over, up_at, lo_at)
+    far = np.maximum(np.where(over, zr - up_at, lo_at - zr), 0.0)
+    move = shut * (mid - edge + np.where(over, -1.0, 1.0) * CN["overlapM"]) * np.exp(-(far / CN["followM"]) ** 2)
+    V[sk_i, 2] += move
+    shapes[k][sk_i] *= (1.0 - shut)[:, None]
+    blink_left[k][sk_i] *= (1.0 - shut)[:, None]
+    SHUT = np.maximum(SHUT, shut)
+    rec["press"] = {"pointsMoved": int((np.abs(move) > 1e-5).sum()), "farthestMoveM": round(float(np.abs(move).max()), 5)}
+    REC["eyes"]["corners"][side] = rec
+
+# ------------------------------------------------------------------ lids clear of the eyeballs, at rest and in every shape
+V0 = V.copy()
+# a seam pressed shut is one layer of clay: every point of it is held the lid's whole thickness off the ball, front and
+# lining alike, so the seam is a smooth strip and not a crumple of the two
+LID_T = np.maximum(LID_T, SHUT * E["lidThickM"])
 V, n_rest = clear_balls(V)
 moved_rest = np.linalg.norm(V - V0, axis=1)
 REC["eyes"]["lidPointsMovedOutAtRest"] = n_rest
 REC["eyes"]["farthestLidMoveAtRestM"] = float(moved_rest.max())
+REC["eyes"]["openingAtRest"] = {s_: {k: round(v, 5) for k, v in opening_box(V, stris, e).items()} for s_, e in eyes.items()}
+lap(f"the opening at rest {REC['eyes']['openingAtRest']}")
 # ------------------------------------------------------------------ the faces, as forms in the points
 # faces.json: what each shape does to the clay beyond the template's own move, given on F2's front view ([x, z] in mm from
 # the middle of the eye line; x is his left). A weight stays 0..1, so the size of a face is built into its shape here.
@@ -547,7 +646,7 @@ for k in list(shapes):
 # the blink is lengthened until no eyeball shows at 1 (his lids hang over a larger ball than the template's)
 REC["blink"] = {}
 for side, k in (("L", "eyeBlinkLeft"), ("R", "eyeBlinkRight")):
-    d0 = blink0[k] * (1.0 - w_rest)
+    d0 = blink0[k] * blink_left[k]
     for f in np.arange(1.0, 1.61, 0.05):
         P, _ = clear_balls(V0 + f * d0)
         share, hgt = eye_showing(P, stris, eyes[side])
@@ -1190,7 +1289,7 @@ np.savez_compressed(os.path.join(OUT, "head.npz"), verts=allV, part=allpart.asty
                     polys=np.array([tuple(p) + (-1,) * (4 - len(p)) for p in allpolys]),
                     **{"shape_" + k: v.astype(np.float32) for k, v in allshapes.items()})
 GEO = {"names": NAMES, "eyes": {s: {"c": [float(x) for x in e["c"]], "r": e["r"]} for s, e in eyes.items()},
-       "eye": {k: E[k] for k in ("irisHalfAngleDeg", "pupilHalfAngleDeg", "corneaBulgeM", "corneaPastIrisDeg")},
+       "eye": {k: E[k] for k in ("irisHalfAngleDeg", "pupilHalfAngleDeg", "corneaBulgeM", "corneaPastIrisDeg", "wet")},
        "colours": {k: [float(x) for x in v] for k, v in COL.items()},
        "toothpick": {"a0": [float(x) for x in a0], "axis": [float(x) for x in axis], "lengthM": TP["lengthM"], "insideM": TP["insideM"], "radiusM": TP["radiusM"], "sides": TP["sides"],
                      "ride": {k: [float(x) for x in v] for k, v in ride.items() if np.linalg.norm(v) > 1e-5}},

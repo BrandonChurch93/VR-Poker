@@ -59,7 +59,7 @@ def picture(name, colour_data):
     return im
 
 
-def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None):
+def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None, coat=0.0, coat_rough=0.05):
     """normal, colour: file names of maps.py's pictures in the work folder (the head's own UVs)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -67,6 +67,9 @@ def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None):
     b = nt.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (*rgb, 1)
     b.inputs["Roughness"].default_value = rough
+    if coat > 0:
+        b.inputs["Coat Weight"].default_value = coat
+        b.inputs["Coat Roughness"].default_value = coat_rough
     if vertex_colour:
         a = nt.nodes.new("ShaderNodeVertexColor")
         a.layer_name = "Col"
@@ -100,7 +103,7 @@ def ball(r, rings, cols=24):
                 P.append((j, cols + j, cols + (j + 1) % cols))
             else:
                 P.append((i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols))
-            M.append(2 if th_all[i + 1] <= pa + 1e-9 else 1 if th_all[i + 1] <= ia + 1e-9 else 0)
+            M.append(1 if th_all[i + 1] <= ia + 1e-9 else 0)       # the iris is one dark disc, as on F2: no ring round a pupil
     return V, P, M
 
 
@@ -139,7 +142,11 @@ def build_objects(H, names, ball_rings=10):
         kb = head.shape_key_add(name=k, from_mix=False)
         kb.data.foreach_set("co", (H["verts"] + H["shapes"][k]).ravel())
     objs = {"head": head}
-    em = [clay("clay_eye", GEO["colours"]["eye"], rough=0.3), clay("clay_iris", GEO["colours"]["iris"], rough=0.3), clay("clay_pupil", GEO["colours"]["pupil"], rough=0.3)]
+    # the eyeball is wet, as Sal's is (pipeline/blender/look/build_head.py on agent/scene-sal-body): a smooth ball under a
+    # clear coat. Nothing is painted on it; its highlight is the lamp's own mirror image.
+    wet = GEO["eye"]["wet"]
+    em = [clay("clay_eye", GEO["colours"]["eye"], rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"]),
+          clay("clay_iris", GEO["colours"]["iris"], rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"])]
     for side, e in GEO["eyes"].items():
         V, P, M = ball(e["r"], ball_rings)
         ob = new_object("eyeball_" + side, V, P, em, M)
@@ -471,6 +478,29 @@ def studio(samples):
     lo.location = tuple(LAMP["atM"])
     sc.collection.objects.link(lo)
     lo.rotation_euler = (Vector((0, 0, -0.03)) - lo.location).to_track_quat("-Z", "Y").to_euler()
+    # A wet ball mirrors the wide lamp as a grey patch as wide as the iris. The game's lamp is small in the eye, so for the
+    # eyeballs alone the wide lamp is split in two that stand where it stands: one as wide that lights them and is not
+    # mirrored, and a small one (mirrorSizeM, as bright a surface) that is only mirrored. Nothing else is lit by either.
+    balls = [o for o in bpy.data.objects if o.name.startswith("eyeball_")]
+    if balls:
+        def only(name, state):
+            c = bpy.data.collections.new(name)
+            for o in balls:
+                c.objects.link(o)
+            for co_ in c.collection_objects:
+                co_.light_linking.link_state = state
+            return c
+        lo.light_linking.receiver_collection = only("all_but_the_eyeballs", "EXCLUDE")
+        eyes_only = only("the_eyeballs", "INCLUDE")
+        for name, size, watts, diffuse, glossy in (("key_eyes_lit", LAMP["sizeM"], LAMP["watts"], True, False),
+                                                   ("key_eyes_mirrored", LAMP["mirrorSizeM"], LAMP["watts"] * (LAMP["mirrorSizeM"] / LAMP["sizeM"]) ** 2, False, True)):
+            L2 = bpy.data.lights.new(name, "AREA")
+            L2.energy, L2.size = watts, size
+            o2 = bpy.data.objects.new(name, L2)
+            o2.location, o2.rotation_euler = lo.location, lo.rotation_euler
+            o2.visible_diffuse, o2.visible_glossy = diffuse, glossy
+            sc.collection.objects.link(o2)
+            o2.light_linking.receiver_collection = eyes_only
     cam = bpy.data.cameras.new("cam")
     cam.sensor_fit, cam.sensor_height, cam.lens = "VERTICAL", 24, 110
     co = bpy.data.objects.new("cam", cam)
