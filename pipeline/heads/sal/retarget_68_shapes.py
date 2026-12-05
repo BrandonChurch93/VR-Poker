@@ -2494,33 +2494,58 @@ def assign_retargeted_uvs_and_bake_albedo(
         sc[:, 1] -= 0.007 * cheek_blush
         sc[:, 2] -= 0.010 * cheek_blush
 
-        # 5. B592 (3)(c): Neutralize any projected pink/red smear on the philtrum / upper-lip skin above the mouth
-        #    and keep only subtle natural lip vermilion strictly on the sculpted lips.
-        _dz_lip = sz - (-0.0815 + 0.0030 * np.clip(sx / 0.028, -1.0, 1.0))
-        _ulip_pink_zone = (
-            (1.0 - _smooth(0.026, 0.042, np.abs(sx)))
-            * _smooth(0.003, 0.008, _dz_lip)
-            * (1.0 - _smooth(0.018, 0.025, _dz_lip))
-            * _smooth(-0.008, -0.032, sy)
+        # 5. B592 (3)(c) + B675 (1)(a)(d): Clean philtrum / upper-lip smears, ragged lower-lip pink edge,
+        #    and thin pale line from right eye's inner corner down beside the nose.
+        _dz_lip = sz - (-0.0815 + 0.0026 * np.clip(sx / 0.028, -1.0, 1.0) - 0.0035 * np.clip(sx / 0.028, -1.2, 1.2) ** 2)
+        _ulip_clean_zone = (
+            (1.0 - _smooth(0.032, 0.048, np.abs(sx)))
+            * _smooth(0.001, 0.006, _dz_lip)
+            * (1.0 - _smooth(0.026, 0.036, _dz_lip))
+            * _smooth(-0.004, -0.028, sy)
         )
-        _ulip_rg = sc[:, 0] - sc[:, 1]
-        _base_rg = float(cheek_clean_rgb[0] - cheek_clean_rgb[1])
-        _ulip_excess = np.clip((_ulip_rg - (_base_rg + 0.008)) / 0.08, 0.0, 1.0) * _ulip_pink_zone
+        # Neutralize both reddish/pinkish smears AND greyish/brownish streaks above the lip & under the nose
         _ulip_lum = (0.299 * sc[:, 0] + 0.587 * sc[:, 1] + 0.114 * sc[:, 2]) / max(
             float(0.299 * cheek_clean_rgb[0] + 0.587 * cheek_clean_rgb[1] + 0.114 * cheek_clean_rgb[2]), 1e-6
         )
-        _ulip_clean = np.clip(cheek_clean_rgb[None, :] * _ulip_lum[:, None], 0.0, 1.0)
-        sc = sc * (1.0 - 0.85 * _ulip_excess[:, None]) + _ulip_clean * (0.85 * _ulip_excess[:, None])
+        _ulip_lum_smooth = np.clip(0.55 * _ulip_lum + 0.45 * 1.0, 0.72, 1.12)
+        _ulip_clean = np.clip(cheek_clean_rgb[None, :] * _ulip_lum_smooth[:, None], 0.0, 1.0)
+        sc = sc * (1.0 - 0.78 * _ulip_clean_zone[:, None]) + _ulip_clean * (0.78 * _ulip_clean_zone[:, None])
 
+        # Clean ragged pink edge below lower lip (z < z_seam - 15.5 mm) back to clean warm chin skin
+        _sublip_clean_zone = (
+            (1.0 - _smooth(0.028, 0.046, np.abs(sx)))
+            * _smooth(-0.030, -0.022, _dz_lip)
+            * (1.0 - _smooth(-0.016, -0.011, _dz_lip))
+            * _smooth(-0.006, -0.030, sy)
+        )
+        _sublip_clean = np.clip(cheek_clean_rgb[None, :] * np.clip(0.65 * _ulip_lum + 0.35, 0.75, 1.08)[:, None], 0.0, 1.0)
+        sc = sc * (1.0 - 0.78 * _sublip_clean_zone[:, None]) + _sublip_clean * (0.78 * _sublip_clean_zone[:, None])
+
+        # Smooth, clean lower-lip vermilion strictly on the sculpted lower lip form
         lip_tint = (
-            np.exp(-0.5 * (sx / 0.026) ** 2)
-            * _smooth(-0.015, -0.008, _dz_lip)
-            * (1.0 - _smooth(-0.001, 0.003, _dz_lip))
+            np.exp(-0.5 * (sx / 0.025) ** 2)
+            * _smooth(-0.0145, -0.0095, _dz_lip)
+            * (1.0 - _smooth(-0.0015, 0.0015, _dz_lip))
             * _smooth(-0.012, -0.036, sy)
         )
-        sc[:, 0] += 0.014 * lip_tint
-        sc[:, 1] -= 0.004 * lip_tint
-        sc[:, 2] -= 0.004 * lip_tint
+        _lip_base = np.clip(cheek_clean_rgb[None, :] * np.clip(_ulip_lum, 0.78, 1.05)[:, None], 0.0, 1.0)
+        sc = sc * (1.0 - 0.55 * lip_tint[:, None]) + _lip_base * (0.55 * lip_tint[:, None])
+        sc[:, 0] += 0.020 * lip_tint
+        sc[:, 1] -= 0.006 * lip_tint
+        sc[:, 2] -= 0.006 * lip_tint
+
+        # B675 (1)(d): Remove thin pale line running down from right eye's inner corner beside the nose
+        _pale_line_zone = (
+            _smooth(-0.030, -0.023, sx)
+            * (1.0 - _smooth(-0.010, -0.004, sx))
+            * _smooth(-0.040, -0.030, sz)
+            * (1.0 - _smooth(-0.002, 0.006, sz))
+            * _smooth(-0.015, -0.034, sy)
+        )
+        _px_lum = 0.299 * sc[:, 0] + 0.587 * sc[:, 1] + 0.114 * sc[:, 2]
+        _ref_lum = float(0.299 * cheek_clean_rgb[0] + 0.587 * cheek_clean_rgb[1] + 0.114 * cheek_clean_rgb[2])
+        _pale_excess = np.clip((_px_lum - _ref_lum * 0.96) / 0.10, 0.0, 1.0) * _pale_line_zone
+        sc = sc * (1.0 - 0.85 * _pale_excess[:, None]) + (cheek_clean_rgb[None, :] * 0.95) * (0.85 * _pale_excess[:, None])
 
         # 6. Warm crease AO: deeper upper-lid hood/lashline + crisp arched palpebral lid crease (B504 3b),
         #    lower under-eye bag crease, glabella "11" lines, forehead creases, alar/under-nose, sub-mental roll
@@ -3912,6 +3937,22 @@ def apply_pass19_step3_rest_sculpt(H):
         w_usock_open = w_brow_ease_x * np.exp(-0.5 * ((z - 0.0095) / 0.0045) ** 2)
         Q[:, 1] += 0.0032 * w_brow_over - 0.0020 * w_usock_open
 
+        # --- B675 (1)(c): Eye from the side — pull outer corner back & tuck forward lower-lid shelf ---
+        w_lat_canth = (
+            _sm(0.048, 0.056, ax)
+            * (1.0 - _sm(0.064, 0.076, ax))
+            * np.exp(-0.5 * ((z - 0.0005) / 0.0095) ** 2)
+            * (1.0 - _sm(-0.008, 0.014, y))
+        )
+        Q[:, 1] += 0.0042 * w_lat_canth
+        w_llid_shelf = (
+            _sm(0.022, 0.030, ax)
+            * (1.0 - _sm(0.056, 0.066, ax))
+            * np.exp(-0.5 * ((z - (-0.0095)) / 0.0050) ** 2)
+            * (1.0 - _sm(-0.022, -0.002, y))
+        )
+        Q[:, 1] += 0.0034 * w_llid_shelf
+
         # --- Step 3(c): Widen short mouth & extend corners smoothly back along cheek ---
         w_mz = _sm(-0.092, -0.078, z) * (1.0 - _sm(-0.060, -0.048, z))
         w_my = 1.0 - _sm(-0.016, 0.004, y)
@@ -3948,18 +3989,33 @@ def apply_pass19_step3_rest_sculpt(H):
         Q[:, 2] += 0.0135 * w_dome_tall
 
         # --- Step 3(f): B537 (e) + B549 (3) + B592 (3)(b) + B618 (1)(2) Ears, Egg-to-Jaw Outline / Ball Chin / Double Chin ---
-        # 1. B618 (2): Tall, upright F1/P1 skin ears (strictly ax > 98 mm, y in 100..152 mm so temple hair is untouched),
-        #    lifting upper helix toward eye level and slimming the low triangular nub.
-        w_ear_x = _sm(0.098, 0.110, ax)
-        w_ear_y = _sm(0.100, 0.116, y) * (1.0 - _sm(0.146, 0.162, y))
-        w_ear_all = w_ear_x * w_ear_y * _sm(-0.080, -0.058, z) * (1.0 - _sm(-0.004, 0.014, z))
-        w_ear_top = w_ear_x * w_ear_y * _sm(-0.044, -0.022, z) * (1.0 - _sm(-0.004, 0.014, z))
+        # 1. B618 (2) + B675 (1)(b): Tall, upright F1/P1 skin ears standing clear of the head (0.26 H tall, 20-23 px clear)
+        #    with flat temple hair above them, shortened sideburn ending ~40% down behind ear's front rim, and rounded forelock.
+        w_ear_x = _sm(0.096, 0.108, ax)
+        w_ear_y = _sm(0.098, 0.114, y) * (1.0 - _sm(0.148, 0.165, y))
+        w_ear_all = w_ear_x * w_ear_y * _sm(-0.080, -0.058, z) * (1.0 - _sm(-0.002, 0.016, z))
+        w_ear_top = w_ear_x * w_ear_y * _sm(-0.044, -0.022, z) * (1.0 - _sm(-0.002, 0.016, z))
         w_ear_low = w_ear_x * w_ear_y * _sm(-0.080, -0.060, z) * (1.0 - _sm(-0.044, -0.026, z))
-        # Lift skin ear +5 mm overall and upper helix +11 mm +Z (reaches eye level in side & front without grabbing hair)
-        Q[:, 2] += 0.0050 * w_ear_all + 0.0110 * w_ear_top
-        # Flare upper-mid skin helix (+5.5 mm X) and slim low nub (-2.0 mm X)
-        Q[:, 0] += np.sign(x) * (0.0030 * w_ear_all + 0.0055 * w_ear_top - 0.0020 * w_ear_low)
-        Q[:, 1] -= 0.0035 * w_ear_all + 0.0025 * w_ear_top
+        # Lift skin ear +8 mm overall and upper helix +14 mm +Z (0.26 H tall in front & side)
+        Q[:, 2] += 0.0080 * w_ear_all + 0.0140 * w_ear_top
+        # Flare skin ear outward (+10.5 mm X upper/mid) so full ears stand 20-23 px clear of head
+        Q[:, 0] += np.sign(x) * (0.0065 * w_ear_all + 0.0075 * w_ear_top - 0.0015 * w_ear_low)
+        Q[:, 1] -= 0.0040 * w_ear_all + 0.0025 * w_ear_top
+
+        # Pull sideways temple hair flaps flat against the skull above the ears
+        w_thair_flap = _sm(0.088, 0.100, ax) * _sm(0.068, 0.082, y) * (1.0 - _sm(0.138, 0.158, y)) * _sm(-0.006, 0.008, z) * (1.0 - _sm(0.056, 0.072, z))
+        Q[:, 0] -= np.sign(x) * 0.0095 * w_thair_flap
+
+        # Shorten hanging saw-tooth sideburn (y < 110 mm, z < 16 mm) up & back behind ear's front rim
+        w_sideburn = _sm(0.086, 0.098, ax) * _sm(0.065, 0.076, y) * (1.0 - _sm(0.098, 0.112, y)) * _sm(-0.045, -0.032, z) * (1.0 - _sm(0.006, 0.018, z))
+        Q[:, 2] += 0.0155 * w_sideburn
+        Q[:, 1] += 0.0135 * w_sideburn
+        Q[:, 0] -= np.sign(x) * 0.0055 * w_sideburn
+
+        # Round pointed forelock peak smoothly back along temple
+        w_forelock = _sm(0.074, 0.088, ax) * _sm(0.065, 0.076, y) * (1.0 - _sm(0.096, 0.112, y)) * _sm(0.014, 0.026, z) * (1.0 - _sm(0.058, 0.070, z))
+        Q[:, 1] += 0.0095 * w_forelock
+        Q[:, 0] -= np.sign(x) * 0.0050 * w_forelock
 
         # 2. B618 (1): Egg silhouette running cleanly from cheeks down to lower jaw (zero pear bulge at mouth line)
         #    while keeping width at 0.85 H >= 0.90 W (F1 0.94) and hanging jowl cushion in side view.
@@ -3993,16 +4049,21 @@ def apply_pass19_step3_rest_sculpt(H):
             * (1.0 - _sm(-0.006, 0.018, y))
         )
         Q[:, 2] -= 0.085 * np.clip(x, -0.036, 0.036) * _w_mtilt
-        # 3. Plump fleshy lower lip (~15 mm tall, projecting strongly forward -Y) & clean upper lip
+        # 3. B675 (1)(a): Full-width continuous firm down-turned mouth parting line (no two-slit split!),
+        #    plump pushed-forward lower lip (~2x upper lip's depth), and clean upper lip.
         _zm2 = Q[:, 2]
-        _z_seam = -0.0812 + 0.0026 * np.clip(x / 0.028, -1.0, 1.0) - 0.0035 * np.clip(x / 0.028, -1.2, 1.2) ** 2
+        _z_seam = -0.0816 + 0.0020 * np.clip(x / 0.028, -1.0, 1.0) - 0.0048 * np.clip(x / 0.028, -1.3, 1.3) ** 2
+        _w_mouth_full = _sm(-0.042, -0.032, x) * (1.0 - _sm(0.016, 0.026, x)) * (1.0 - _sm(-0.028, -0.008, y))
+        # Continuous crisp inward V-tuck right along the mouth parting line (+4.8 mm +Y) — one firm line across full mouth
+        _w_seam_band = _w_mouth_full * np.exp(-0.5 * ((_zm2 - _z_seam) / 0.0024) ** 2)
+        Q[:, 1] += 0.0048 * _w_seam_band
         _w_lo_vol = (
             (1.0 - _sm(0.024, 0.044, ax))
-            * np.exp(-0.5 * ((_zm2 - (_z_seam - 0.0078)) / 0.0062) ** 2)
+            * np.exp(-0.5 * ((_zm2 - (_z_seam - 0.0082)) / 0.0062) ** 2)
             * (1.0 - _sm(-0.028, -0.008, y))
         )
-        Q[:, 1] -= 0.0135 * _w_lo_vol
-        Q[:, 2] -= 0.0036 * _w_lo_vol * (1.0 - _sm(_z_seam - 0.004, _z_seam - 0.001, _zm2))
+        Q[:, 1] -= 0.0175 * _w_lo_vol
+        Q[:, 2] -= 0.0052 * _w_lo_vol * (1.0 - _sm(_z_seam - 0.004, _z_seam - 0.001, _zm2))
         # Crisp curved under-lip border crease right beneath the lower lip pillow (z ~ z_seam - 15.5 mm)
         _w_lo_border = (
             (1.0 - _sm(0.022, 0.038, ax))
@@ -4257,23 +4318,14 @@ def apply_pass19_step3_rest_sculpt(H):
 
     V = H["verts"].copy()
     V_new = _warp(V)
-    # B583 (1) + B592 (3)(c): Keep medial lip gap sealed + shift cigar anchor & ride ring to match lowered mouth
+    # B583 (1) + B592 (3)(c) + B675 (1)(a): Keep cigar anchor matched to lowered mouth and wrap lip skin
+    # cleanly around the cigar barrel so ZERO skin flares/fuses across the cigar root (all mouth shaping is inside _warp!).
     if "part" in H:
         _part_arr = np.asarray(H["part"])
         _skin_m = (_part_arr == "skin")
-        _lx = V_new[:, 0]
-        _ly = V_new[:, 1]
-        _lz = V_new[:, 2]
-        _z_seam = -0.0818 + 0.0026 * np.clip(_lx / 0.028, -1.0, 1.0) - 0.0035 * np.clip(_lx / 0.028, -1.2, 1.2) ** 2
-        _w_lip_x = _sm(-0.030, -0.015, _lx) * (1.0 - _sm(0.010, 0.020, _lx))
-        _w_lip_y = 1.0 - _sm(-0.036, -0.022, _ly)
-        _w_up_seal = _skin_m * _w_lip_x * _w_lip_y * _sm(_z_seam - 0.0010, _z_seam + 0.0010, _lz) * (1.0 - _sm(_z_seam + 0.008, _z_seam + 0.015, _lz))
-        _w_lo_seal = _skin_m * _w_lip_x * _w_lip_y * (1.0 - _sm(_z_seam - 0.0010, _z_seam + 0.0010, _lz)) * _sm(_z_seam - 0.016, _z_seam - 0.006, _lz)
-        _seal_dz = -0.0034 * _w_up_seal + 0.0034 * _w_lo_seal
-        V_new[:, 2] += _seal_dz
 
         # Shift cigar anchor to match lowered mouth (-10.0 mm Z) & tuck inner butt (+4.2 mm +Y) between parted lips,
-        # and re-anchor cigar ride ring to the exact 24 skin vertices nearest the cigar surface so jawOpen ride matches skin!
+        # and wrap lip skin cleanly around the cigar barrel so ZERO skin flares/fuses across the cigar root!
         if H.get("cigar") is not None and "a0" in H["cigar"]:
             _a0 = np.asarray(H["cigar"]["a0"], dtype=np.float64).copy()
             _a0[0] -= 0.0015
@@ -4286,8 +4338,25 @@ def apply_pass19_step3_rest_sculpt(H):
             _ax = _ax / max(float(np.linalg.norm(_ax)), 1e-8)
             _skin_i = np.where(_skin_m)[0]
             _S = V_new[_skin_i]
-            # Distance from each skin vertex to cigar cylinder segment [_a0 + 0*ax .. _a0 + 0.08*ax]
+            # Radial clearance around cigar barrel [t in -0.006..+0.060]: push any penetrating lip vertex cleanly outside r=10.6 mm
             _rel = _S - _a0[None, :]
+            _t_raw = _rel @ _ax
+            _in_bar = (_t_raw >= -0.006) & (_t_raw <= 0.060)
+            if _in_bar.any():
+                _proj = _a0[None, :] + _t_raw[_in_bar, None] * _ax[None, :]
+                _rad_v = _S[_in_bar] - _proj
+                _rad_d = np.linalg.norm(_rad_v, axis=1)
+                _r_min = 0.0106
+                _pen = _rad_d < _r_min
+                if _pen.any():
+                    _idx_pen = _skin_i[np.where(_in_bar)[0][_pen]]
+                    _dir = _rad_v[_pen] / np.maximum(_rad_d[_pen, None], 1e-6)
+                    # Bias push vertically (+Z above, -Z below) & slightly back (+Y) for a clean dark pocket around cigar root
+                    _push = (_r_min - _rad_d[_pen, None]) * _dir
+                    _push[:, 1] += 0.0018
+                    V_new[_idx_pen] += _push
+                    _S = V_new[_skin_i]
+                    _rel = _S - _a0[None, :]
             _t = np.clip(_rel @ _ax, 0.0, 0.08)
             _closest = _a0[None, :] + _t[:, None] * _ax[None, :]
             _d_rad = np.abs(np.linalg.norm(_S - _closest, axis=1) - 0.0085)
