@@ -17,3 +17,28 @@ After the frame the scene is read as it stands. All numbers MEASURED, in the lef
 - The two stand 24.2 mm apart (dial's middle to the words' own place). The words' watch does not follow the hands' file: its place is a number of its own.
 - A trial with the left hand's file of `d1ef1630` (never a proof): the hands' dial at 1.3, 21.9, 5.1; two watches then too, 13.8 mm apart.
 - `watch_raised_eyes_rough.png`: the player's own view, 1360 x 765. `watch_raised_x3_rough.png`: the same eye, a field of 20 degrees aimed at the wrist.
+
+## one_watch_after/: the same count after the hands' own case and face are held back (B561 3, B569)
+
+Made by `node pipeline/look/bench/hands_tools/watch_count.mjs --out pipeline/look/bench/hands_pass30/one_watch_after`
+at commit `38c28c95dd9a1099e857dedc6434d79ab7c482ba`, rough tier, the same play and key. All numbers MEASURED.
+
+- Watches drawn: 1, by the words (`ui.words.rough.lit`, middle -2.0, 22.2, -10.5 mm in the wrist's frame). The hands'
+  face (`left_watch_dial`) is in the scene and not shown; the hands' case draws 0 triangles (`left_hand`, case: none).
+- Straps drawn: 2. The hands' strap (105 vertices of `left_hand`, wrapped round the arm, its outer face's middle at the
+  seat: 4.8, 18.5, 14.6 mm in the wrist's frame with the watch raised) and the words' own flat strap under its case.
+- The one watch is not yet in the one place: the words' own place (-2, 25, -8 mm) stands 24.2 mm from the hands' face at the seat
+  (4.8, 20.4, 14.8 mm) until the words' builder reads `watchSeat()` from `src/hands`.
+- The film tier's count: UNKNOWN (no film frame of the raised watch was made).
+- The record's `agent` field of `one_watch/` reads "lead" because `VRPOKER_AGENT` was not set in that shell; it was made
+  by the hands' builder.
+
+## broken/: the new test shown failing (never proofs; made from changed files, which were then put back)
+
+`tests/hands.one-watch.test.ts`, 12 tests, 12 of 12 passing at `38c28c95`.
+
+| File | What was broken | Failing | The number it read |
+|---|---|---|---|
+| `one_watch_1_case_always_drawn.txt` | `built.ts` always shows the hand's own watch | 2 of 12 | 324 and 492 case triangles drawn while the page's watch is |
+| `one_watch_2_seat_off_the_file.txt` | `WATCH_SEAT.atM` moved 10.5 mm down the arm (the place before Pass 29) | 2 of 12 | 10.5 mm off the built file |
+| `one_watch_3_seat_without_the_bend.txt` | `watchSeat()` in the wrist's own frame, without the sleeve's bend | 6 of 12 | 8.6 to 24.8 mm off the posed file's face |
