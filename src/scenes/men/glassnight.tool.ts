@@ -259,6 +259,10 @@ let nightMs = 0;
 let nightTicks = 0;
 const failures: string[] = [];
 interface ReachWorst { mm: number; oneMm: number; pileTopOverFeltMm: number; finger: string; tick: number; seed: number; step: number; thing: string; where: string; owner: string | null; asleep: boolean; moved: number; padOverFeltMm: number; thingMiddleOverFeltMm: number; thingAt: number[]; action: string }
+/** One place a hand rests in: the still hold within PLACE_MM of where that place was first seen; its ticks, those with a pad more than REACH_INSIDE_MM inside a pile of stacks, the pads' box, the hold where first seen. */
+interface RestPlace { ticks: number; overStack: number; box: number[] | null; hold: [number, number, number] }
+const PLACE_MM = 20;
+const restPlaces = new Map<string, RestPlace[]>();
 interface ReachRow { ticks: number; inside: number; over: number; overStack: number; worst: ReachWorst | null; box: number[] | null; still: number; stillBox: number[] | null }
 const reachRowsOut = new Map<string, ReachRow>();
 const reachPerfOut = new Map<string, ReachRow>();
@@ -466,6 +470,15 @@ try {
           if (still && box[0]! <= box[1]!) {
             row.still += 1;
             row.stillBox = widen(row.stillBox, box);
+          }
+          if (key === keys[0] && still && now.name.includes(REST_NAME)) {
+            let places = restPlaces.get(key);
+            if (!places) restPlaces.set(key, (places = []));
+            let place = places.find((pl) => Math.hypot(rh.x - pl.hold[0], rh.y - pl.hold[1], rh.z - pl.hold[2]) * 1000 < PLACE_MM);
+            if (!place) places.push((place = { ticks: 0, overStack: 0, box: null, hold: [rh.x, rh.y, rh.z] }));
+            place.ticks += 1;
+            if (deepestStack * 1000 > REACH_INSIDE_MM) place.overStack += 1;
+            if (box[0]! <= box[1]!) place.box = widen(place.box, box);
           }
           if (deepest > 0) row.inside += 1;
           if (deepest * 1000 > REACH_INSIDE_MM) row.over += 1;
@@ -728,6 +741,11 @@ if (reach) {
       const boxOf = (b: number[] | null): string => (b ? `x ${b[0]!.toFixed(3)} to ${b[1]!.toFixed(3)}, z ${b[2]!.toFixed(3)} to ${b[3]!.toFixed(3)}, ${(b[4]! * 1000).toFixed(1)} to ${(b[5]! * 1000).toFixed(1)} mm over the felt` : "none under 250 mm over the felt");
       console.log(`  ${m} ${side} AT REST: ${rest.ticks} ticks; a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${rest.overStack} (inside any money at ${rest.over}), deepest ${rest.deepest.toFixed(1)} mm; where his pads are at rest: ${boxOf(rest.box)}; in the ${rest.still} of those ticks with the hold under ${STILL_MM} mm from where it was the tick before: ${boxOf(rest.stillBox)}`);
       console.log(`  ${m} ${side} NOT AT REST: ${other.ticks} ticks; a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${other.overStack} (inside any money at ${other.over}), deepest ${other.deepest.toFixed(1)} mm`);
+      const places = [...(restPlaces.get(`${m} ${side}`) ?? [])].sort((a, b) => b.ticks - a.ticks);
+      if (places.length > 0) {
+        console.log(`      the places his ${side} hand rests in (the still hold within ${PLACE_MM} mm of where the place was first seen): ${places.length}; the ${Math.min(6, places.length)} with the most ticks:`);
+        for (const pl of places.slice(0, 6)) console.log(`        ${pl.ticks} ticks (a pad more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${pl.overStack}): the hold at [${pl.hold.map((v) => v.toFixed(3)).join(", ")}], the hold ${((pl.hold[1] - TABLE.feltY) * 1000).toFixed(1)} mm over the felt; his pads: ${boxOf(pl.box)}`);
+      }
       if (rest.overStack > 0) failures.push(`${m} ${side}: at rest a pad stands more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${rest.overStack} of ${rest.ticks} ticks`);
     }
     const worst = [...reachPerfOut.entries()].filter(([k, r]) => k.startsWith(`${m} `) && r.worst !== null).sort((a, b) => Math.round(b[1].worst!.mm * 10) - Math.round(a[1].worst!.mm * 10) || b[1].over - a[1].over);
