@@ -109,6 +109,14 @@ export const REACH = {
    * ways in: the drawn way was at most 32.0 mm (Vince), 19.7 mm (Donnie) longer than the counted one.
    */
   startM: 0.035,
+  /**
+   * The way over the table's edge (the lead's B926 (2)), for a hand that comes into a push from under the
+   * table's top (Donnie's, out of his pocket after a top up): how far over the rail's top the wrist's joint
+   * goes before it comes in over the table, and how far out from the table's middle it is when it does.
+   * MEASURED on his rough body: the pads of that hand hang to 71 mm under the wrist and 120 mm ahead of it.
+   */
+  edgeOverM: 0.088,
+  edgeOutM: 0.7,
 } as const;
 
 /** The stamp's keys of the place the highest thing of a move lay at (the table writes them: src/scenes/table/handsteps.ts). */
@@ -577,13 +585,64 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
   const keepQ = man.bones.map(() => new THREE.Quaternion());
   const keepS = man.bones.map(() => new THREE.Vector3());
 
+  /** Reads `cameWrist` and `cameTurn`: the hand in the pose of the step before the action's first. The bones are put back as they were. */
+  const cameAt = (came: CameIn, poseBefore: (d: CameIn["before"]) => void): void => {
+    for (let i = 0; i < man.bones.length; i++) {
+      const o = man.bones[i]!;
+      keepP[i]!.copy(o.position);
+      keepQ[i]!.copy(o.quaternion);
+      keepS[i]!.copy(o.scale);
+    }
+    poseBefore(came.before);
+    man.root.updateMatrixWorld(true);
+    hand.getWorldPosition(cameWrist);
+    hand.getWorldQuaternion(cameTurn);
+    for (let i = 0; i < man.bones.length; i++) {
+      const o = man.bones[i]!;
+      o.position.copy(keepP[i]!);
+      o.quaternion.copy(keepQ[i]!);
+      o.scale.copy(keepS[i]!);
+    }
+    man.root.updateMatrixWorld(true);
+  };
+
+  /**
+   * The way over the table's edge (the lead's B926 (2), B965 (1)): a push clip with no stack on its own move
+   * (his stacks went with the top up before it: B843 (3)), come into from a pose whose wrist is under the
+   * rail's top. The clip's way in is laid over the pose he was in and takes the wrist through the table. Here
+   * the wrist goes up outside the edge to `edgeOverM` over the rail's top, then in to the clip's own wrist on
+   * its first touch's step: the same length on every step to that step. Nothing rides it. Null: not such a way.
+   */
+  const edgeAt = new THREE.Vector3();
+  const overEdge = (track: Track, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
+    const first = track.pairs[0]![0];
+    if (!entered || !poseBefore || now.step > first) return null;
+    const came = entered();
+    if (!came || now.step < came.step || first <= came.step) return null;
+    cameAt(came, poseBefore);
+    const railTop = TABLE.feltY + TABLE.railRise;
+    if (cameWrist.y >= railTop) return null;
+    m.copy(track.hand[first]!).decompose(wF, tF, _scale);
+    const r = Math.hypot(cameWrist.x, cameWrist.z);
+    const out = r > 1e-6 ? Math.max(r, REACH.edgeOutM) / r : 1;
+    edgeAt.set(cameWrist.x * out, railTop + REACH.edgeOverM, cameWrist.z * out);
+    const up = cameWrist.distanceTo(edgeAt);
+    const all = up + edgeAt.distanceTo(wF);
+    const along = (now.step - came.step + 1) / (first - came.step + 1);
+    const gone = along * all;
+    if (gone <= up) wrist.lerpVectors(cameWrist, edgeAt, up > 1e-9 ? gone / up : 1);
+    else wrist.lerpVectors(edgeAt, wF, all - up > 1e-9 ? (gone - up) / (all - up) : 1);
+    t0.copy(qNow.copy(cameTurn).slerp(tF, along));
+    return { share: along, shortM: solveArm(upper, fore, hand, wrist, t0), late: 0 };
+  };
+
   const apply = (world: ThingsOf, s: Readonly<ManState>, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     if (now.as !== "PLAYS") return null;
     const track = tracks.get(now.name);
     if (!track) return null;
     // His stacks on this action's move, and the top one of each grab.
     const on = onMove(world, s, track);
-    if (!on) return null;
+    if (!on) return overEdge(track, now, entered, poseBefore);
     const { tops, wheres } = on;
     // The first touch, later by the steps the way needs (rule (a)); the clip's step that is drawn.
     const late = lateOn(track, on.top).late;
@@ -598,23 +657,7 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
       // Where the wrist was: the pose of the step before the action's first, with what this drawing laid on
       // its own pose (the shoulders' turn and the breath move the hand and are not in a pose). The bones are
       // put back as they were.
-      for (let i = 0; i < man.bones.length; i++) {
-        const o = man.bones[i]!;
-        keepP[i]!.copy(o.position);
-        keepQ[i]!.copy(o.quaternion);
-        keepS[i]!.copy(o.scale);
-      }
-      poseBefore!(came.before);
-      man.root.updateMatrixWorld(true);
-      hand.getWorldPosition(cameWrist);
-      hand.getWorldQuaternion(cameTurn);
-      for (let i = 0; i < man.bones.length; i++) {
-        const o = man.bones[i]!;
-        o.position.copy(keepP[i]!);
-        o.quaternion.copy(keepQ[i]!);
-        o.scale.copy(keepS[i]!);
-      }
-      man.root.updateMatrixWorld(true);
+      cameAt(came, poseBefore!);
       // The wrist at the first touch, the reach whole; then as far along the straight way to it from where it
       // was as the steps drawn are of the steps there are: the same length on every step.
       wristAtFirst(track, tops, wheres, wrist, t0);

@@ -302,6 +302,15 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
           out.wristStepMostM[who] = far(wristAt, wristWas[who]!);
           out.wristStepMostAt[who] = `seed ${seed} tick ${w.tick} ${now.name} step ${now.step}${held ? ", a stack in the hand" : ""}`;
         }
+      } else if (now.as === "PLAYS" && PUSH_STEPS[now.name]) {
+        // A push clip drawn with none of his stacks on the move (they landed, or went before it with a top up):
+        // read too (the lead's B853 (2): "with a stack or without"; B965 (1): a wrist under the felt was read
+        // or not by whether the stacks were still on their way).
+        out.drawings++;
+        for (const [name, b] of [["elbow", joint[who].elbow], ["wrist", joint[who].wrist]] as const) {
+          b.getWorldPosition(v);
+          if (Math.hypot(v.x, v.z) < railR && v.y < feltY) out.piercesElse.push(`seed ${seed} ${who} ${name} tick ${w.tick} ${now.name} step ${now.step}, ${((feltY - v.y) * 1000).toFixed(1)} mm under, no stack on the move`);
+        }
       }
       wristWas[who] = wristAt;
       for (const t of live) {
