@@ -1,0 +1,244 @@
+{
+ "id": "E1.03",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.E1.m01",
+ "take": "rest.E1.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[starts to object, gives up] The one who... yeah, that one.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m01.take1.wav",
+  "start": 5.38,
+  "end": 8.27
+ },
+ "seconds": 2.89,
+ "words": {
+  "start": -0.18,
+  "end": 2.705
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.161
+  },
+  {
+   "c": "T",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": "h",
+   "start": 0.181,
+   "end": 0.221
+  },
+  {
+   "c": "e",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": " ",
+   "start": 0.241,
+   "end": 0.421
+  },
+  {
+   "c": "o",
+   "start": 0.421,
+   "end": 0.442
+  },
+  {
+   "c": "n",
+   "start": 0.442,
+   "end": 0.482
+  },
+  {
+   "c": "e",
+   "start": 0.482,
+   "end": 0.502
+  },
+  {
+   "c": " ",
+   "start": 0.502,
+   "end": 0.642
+  },
+  {
+   "c": "w",
+   "start": 0.642,
+   "end": 0.662
+  },
+  {
+   "c": "h",
+   "start": 0.662,
+   "end": 0.763
+  },
+  {
+   "c": "o",
+   "start": 0.763,
+   "end": 0.783
+  },
+  {
+   "c": ".",
+   "start": 0.783,
+   "end": 0.783
+  },
+  {
+   "c": ".",
+   "start": 0.783,
+   "end": 0.783
+  },
+  {
+   "c": ".",
+   "start": 0.783,
+   "end": 0.783
+  },
+  {
+   "c": " ",
+   "start": 0.783,
+   "end": 1.626
+  },
+  {
+   "c": "y",
+   "start": 1.626,
+   "end": 1.806
+  },
+  {
+   "c": "e",
+   "start": 1.806,
+   "end": 1.826
+  },
+  {
+   "c": "a",
+   "start": 1.826,
+   "end": 1.866
+  },
+  {
+   "c": "h",
+   "start": 1.866,
+   "end": 1.887
+  },
+  {
+   "c": ",",
+   "start": 1.887,
+   "end": 1.887
+  },
+  {
+   "c": " ",
+   "start": 1.887,
+   "end": 2.288
+  },
+  {
+   "c": "t",
+   "start": 2.288,
+   "end": 2.308
+  },
+  {
+   "c": "h",
+   "start": 2.308,
+   "end": 2.368
+  },
+  {
+   "c": "a",
+   "start": 2.368,
+   "end": 2.408
+  },
+  {
+   "c": "t",
+   "start": 2.408,
+   "end": 2.448
+  },
+  {
+   "c": " ",
+   "start": 2.448,
+   "end": 2.569
+  },
+  {
+   "c": "o",
+   "start": 2.569,
+   "end": 2.589
+  },
+  {
+   "c": "n",
+   "start": 2.589,
+   "end": 2.629
+  },
+  {
+   "c": "e",
+   "start": 2.629,
+   "end": 2.729
+  },
+  {
+   "c": ".",
+   "start": 2.729,
+   "end": 2.729
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.161,
+   "end": 0.241
+  },
+  {
+   "w": "one",
+   "start": 0.421,
+   "end": 0.502
+  },
+  {
+   "w": "who...",
+   "start": 0.642,
+   "end": 0.783
+  },
+  {
+   "w": "yeah,",
+   "start": 1.626,
+   "end": 1.887
+  },
+  {
+   "w": "that",
+   "start": 2.288,
+   "end": 2.448
+  },
+  {
+   "w": "one.",
+   "start": 2.569,
+   "end": 2.729
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "7b835479d8b9a7a9",
+  "sound": {
+   "from": 0.03,
+   "to": 2.79
+  },
+  "firstWordAfterSound": 0.131,
+  "movedBy": {
+   "start": {
+    "w": "one",
+    "by": 0.361,
+    "timing": 0.06,
+    "tool": 0.421
+   },
+   "end": {
+    "w": "The",
+    "by": 0.341,
+    "timing": -0.1,
+    "tool": 0.241
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "The"
+  ]
+ }
+}

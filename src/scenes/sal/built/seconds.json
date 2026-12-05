@@ -184,10 +184,10 @@
     2.466667
    ],
    "gather the cards": [
-    null
+    2.266667
    ],
    "slide stacks back": [
-    null
+    2.466667
    ],
    "break a roll": [
     null
@@ -234,7 +234,7 @@
     2.666667
    ],
    "take stacks back": [
-    null
+    2.266667
    ],
    "look at his cards": [
     3.533333,
@@ -317,6 +317,9 @@
    ],
    "eat a peanut": [
     2.933333
+   ],
+   "serve": [
+    null
    ]
   }
  }

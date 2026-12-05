@@ -74,7 +74,10 @@ const composePose = (parent: Pose, local: Pose): Pose => ({ p: add(parent.p, rot
 const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
 const holdOf = (thing: Pose, up: number): Pose => ({ p: add(thing.p, rot(thing.q, [0, 0, up])), q: qMul(thing.q, TO_HOLD) });
 
-interface DrawnThing { shape: "box" | "disc"; size: Vec3; colour: number; pose: Pose; kind: string }
+/** `face`: a card drawn as the table's own card with this face printed on it (the deck's index, src/game/cards.ts); none: a plain box. */
+interface DrawnThing { shape: "box" | "disc"; size: Vec3; colour: number; pose: Pose; kind: string; face?: number }
+/** The faces of a held fan, back card first: A of spades, K of hearts, K of clubs, 7 of diamonds, A of clubs (index = (rank - 2) * 4 + suit, suits c d h s). --faces 0: plain boxes. */
+const FAN_FACES = a.flag("faces", "1") === "0" ? [] : [51, 46, 44, 21, 48];
 interface DrawnHand { side: HandSide; wrist: Pose; pinch: number; curl: FiveFingers; around?: number; forearm?: Pose; grip?: string; gripName?: string }
 interface Cam { place: Vec3; aim: Vec3; fov: number }
 interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHand[]; things: DrawnThing[]; mmPerPx?: number; note?: string; marks?: Record<string, Vec3> }
@@ -132,7 +135,7 @@ const holding = (side: HandSide, wristIn: Pose, kind: string, cards = 5): { hand
   const card = KINDS.card!;
   if (kind === "fan") {
     const hold = holdOf(held, FAN.pivotM - FAN_PLATE_BELOW_MIDDLES_M);
-    return { hand, things: Array.from({ length: cards }, (_, i) => ({ shape: "box" as const, size: card.size, colour: card.colour, pose: fanCardPose(hold, i, cards), kind: "card" })) };
+    return { hand, things: Array.from({ length: cards }, (_, i) => ({ shape: "box" as const, size: card.size, colour: card.colour, pose: fanCardPose(hold, i, cards), kind: "card", ...(FAN_FACES[i] === undefined ? {} : { face: FAN_FACES[i] }) })) };
   }
   if (kind === "card") {
     const hold = holdOf(held, FAN.pivotM);
@@ -487,12 +490,35 @@ const HELPER = `
     }
     return geo(pos, nor, idx);
   };
+  /**
+   * A card of the table's own: the model and the printed sheet of the table's 'every card' (src/scenes/table/draw.ts),
+   * one card of it with one face. The table moves each card's face along its sheet of 13 by 4 by a number of the
+   * card's own (forGlbCardAtlas: above v 0.33, u + col / 13, v - row / 4 * 0.66); here the same move is written into
+   * this card's own map places. Null where the page has no such card (the plain box is drawn).
+   */
+  const printed = (index) => {
+    let src = null;
+    top.traverse((o) => { if (o.name === 'every card' && o.geometry && o.geometry.getAttribute('uv')) src = o; });
+    const mat = src && (Array.isArray(src.material) ? null : src.material);
+    if (!src || !mat || !mat.map) return null;
+    const g = new hb.ctor.Geometry();
+    for (const n of ['position', 'normal', 'uv', 'tangent']) { const at = src.geometry.getAttribute(n); if (at) g.setAttribute(n, at.clone()); }
+    if (src.geometry.index) g.setIndex(src.geometry.index.clone());
+    const uv = g.getAttribute('uv'), col = index >> 2, row = index & 3;
+    for (let i = 0; i < uv.count; i++) if (uv.getY(i) > 0.33) uv.setXY(i, uv.getX(i) + col / 13, uv.getY(i) - (row / 4) * 0.66);
+    uv.needsUpdate = true;
+    const m = mat.clone();
+    m.onBeforeCompile = () => {};
+    m.customProgramCacheKey = () => 'hands-bench/printed-card';
+    return { g, m };
+  };
   hb.setThings = (list) => {
     for (const m of hb.things) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); }
     hb.things = [];
     for (const t of list) {
-      const g = t.shape === 'disc' ? disc(t.size[0] / 2, t.size[1]) : box(t.size[0], t.size[1], t.size[2]);
-      const m = new hb.ctor.Mesh(g, new hb.ctor.Material({ color: t.colour, roughness: 0.85, metalness: 0 }));
+      const own = t.face === undefined ? null : printed(t.face);
+      const g = own ? own.g : t.shape === 'disc' ? disc(t.size[0] / 2, t.size[1]) : box(t.size[0], t.size[1], t.size[2]);
+      const m = new hb.ctor.Mesh(g, own ? own.m : new hb.ctor.Material({ color: t.colour, roughness: 0.85, metalness: 0 }));
       m.name = 'hands.bench.thing.' + t.kind;
       m.position.set(t.pose.p[0], t.pose.p[1], t.pose.p[2]);
       m.quaternion.set(t.pose.q[0], t.pose.q[1], t.pose.q[2], t.pose.q[3]);

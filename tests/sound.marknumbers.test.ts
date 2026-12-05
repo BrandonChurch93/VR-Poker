@@ -8,14 +8,14 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { writePins, pinsLine, pinnedNight, lateOfList, wordTimesOfList } from "../pipeline/sound/marknumbers.mjs";
+import { writePins, pinsLine, pinnedNight, lateOfList, wordTimesOfList, noWordStrangers, NO_WORD } from "../pipeline/sound/marknumbers.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const wordText = readFileSync(join(root, "tests/talk.wordtimes.test.ts"), "utf8");
 const listText = readFileSync(join(root, "tests/livesound.listread.test.ts"), "utf8");
-const pins = { rows: 901, passed: 892, kept: 887, notPassed: ["A5.07", "D1.13", "Z9.99"], late: 333, latePassed: 331, tick: 71234, soundRows: 2001 };
+const pins = { rows: 901, passed: 892, kept: 887, notPassed: ["A5.07", "D1.13", "Z9.99"], passedWithNoWord: ["C6.21", "D1.r01", "D1.r03", "D2.r01", "D2.r04", "F1.33", "F1.35"], noWordKinds: ["C6.21 line", "D1.r01 cue", "D1.r03 cue", "D2.r01 cue", "D2.r04 cue", "F1.33 sound", "F1.35 sound"], late: 333, latePassed: 331, tick: 71234, soundRows: 2001 };
 // Every run of digits (with its commas) and every list of quoted ids becomes one mark: what is left is the text.
-const shape = (t: string) => t.replace(/\[(?:"[A-Z]\d+\.[\w.]+"(?:, )?)+\]/g, "[IDS]").replace(/\d[\d,]*/g, "N");
+const shape = (t: string) => t.replace(/\[(?:"[A-Z]\d+\.[\w.]+(?: (?:line|cue|sound))?"(?:, )?)+\]/g, "[IDS]").replace(/\d[\d,]*/g, "N");
 
 describe("the pinned numbers of the list are written by a tool that changes numbers only (B544 (2a), B565 (4))", () => {
   it("writes every pinned number into the two tests as they stand, and nothing but numbers and ids changes", () => {
@@ -26,6 +26,9 @@ describe("the pinned numbers of the list are written by a tool that changes numb
     expect(out.wordText).toContain("expect(read).toEqual({ rows: 901, kept: 887 });");
     expect(out.wordText).toContain('.sort()).toEqual(["A5.07", "D1.13", "Z9.99"]);');
     expect(out.wordText).toContain('for (const id of ["A5.07", "C6.21", "D1.13", "Z9.99"]) expect(wordTimesOf(id)).toBeNull();');
+    // The passed rows with no word: the five of before, and the rows of block F1 made alone that are kept (B582, B591).
+    expect(out.wordText).toContain('.kind}`).sort()).toEqual(["C6.21 line", "D1.r01 cue", "D1.r03 cue", "D2.r01 cue", "D2.r04 cue", "F1.33 sound", "F1.35 sound"]);');
+    expect(out.wordText).toContain("// 892 rows passed. 7 of them have no word to time:");
     expect(out.wordText).toContain("lateBy(item.timing!) > 0.1).length).toBe(333);");
     expect(out.wordText).toContain("item.timing!.passed && lateBy(item.timing!) > 0.1).length).toBe(331);");
     expect(out.listText).toContain('expect(first(list)).toContain("ends in tick 71234");');
@@ -51,6 +54,16 @@ describe("the pinned numbers of the list are written by a tool that changes numb
   it("refuses a text where a pinned line is not found exactly once, and writes nothing", () => {
     expect(() => writePins(wordText.replace("expect(passed.length).toBe(", "expect(passed.length).toBeGreaterThan("), listText, pins)).toThrow(/not found exactly once \(0\): passed/);
     expect(() => writePins(wordText, listText.replace(/expect\(first\(list\)\)\.toContain\("ends in tick \d+"\);/, ""), pins)).toThrow(/the first line's tick/);
+  });
+
+  it("a passed row with no word is written only if it is one of the five or a row of the list that goes first", () => {
+    expect(noWordStrangers(NO_WORD, [])).toEqual([]);
+    expect(noWordStrangers([...NO_WORD, "F1.33"], ["F1.31", "F1.33"])).toEqual([]);
+    expect(noWordStrangers([...NO_WORD, "F1.33"], [])).toEqual(["F1.33"]);
+    expect(noWordStrangers([...NO_WORD, "A6.18"], ["F1.33"])).toEqual(["A6.18"]);
+    expect(noWordStrangers(NO_WORD.filter((id: string) => id !== "C6.21"), [])).toEqual(["C6.21 (gone)"]);
+    const a = { ...pins, passedWithNoWord: NO_WORD };
+    expect(pinsLine(a, pins, { moved: [], sum: 0 }, "x")).toContain("passed with no word [C6.21 D1.r01 D1.r03 D2.r01 D2.r04] -> [C6.21 D1.r01 D1.r03 D2.r01 D2.r04 F1.33 F1.35]");
   });
 
   it("the commit's line names each number that moved, before and after, with its cause, and none that did not", () => {

@@ -192,6 +192,12 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const eyeSeen = new WeakSet<THREE.Material>();
   let eyeTaggedCount = 0;
   let eyeScanCalls = 0;
+  const handSeen = new WeakSet<THREE.Material>();
+  let handTaggedCount = 0;
+  let handScanCalls = 0;
+  const uHandFillColor = { value: new THREE.Vector3(0, 0, 0) };
+  const HAND_SKIN_NAMES = new Set(["left_hand", "right_hand", "left_hand_clay", "right_hand_clay"]);
+  const HAND_FILL_STRENGTH = 0.38;
   const group = new THREE.Group();
   group.name = "world.lights";
   const cone = liveLampCone(g.lamp);
@@ -208,7 +214,12 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const wide = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, 0, THREE.MathUtils.degToRad(g.lamp.wide.angleDegrees), g.lamp.wide.softness, g.lamp.wide.decay);
   wide.name = "world.light.lamp-wide";
   wide.castShadow = false;
-  const makeMenSpot = (name: string, spec: MenSpotSpec): THREE.SpotLight => {
+  const topShadowCfg = (
+    look.lightGroups.lamp.men.top as {
+      shadow?: { mapPx: number; bias: number; normalBias: number; radius: number; nearM: number; farM: number; intensity: number };
+    }
+  ).shadow;
+  const makeMenSpot = (name: string, spec: MenSpotSpec, withShadow = false): THREE.SpotLight => {
     const s = new THREE.SpotLight(
       new THREE.Color(g.lamp.colour),
       0,
@@ -219,21 +230,30 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     );
     s.name = name;
     s.castShadow = false;
+    if (withShadow && topShadowCfg) {
+      s.shadow.mapSize.set(topShadowCfg.mapPx, topShadowCfg.mapPx);
+      s.shadow.bias = topShadowCfg.bias;
+      s.shadow.normalBias = topShadowCfg.normalBias;
+      s.shadow.radius = topShadowCfg.radius;
+      s.shadow.intensity = topShadowCfg.intensity;
+      s.shadow.camera.near = topShadowCfg.nearM;
+      s.shadow.camera.far = topShadowCfg.farM;
+    }
     group.add(s, s.target);
     return s;
   };
   const initMen = menRigConfig();
   const men = {
     sal: {
-      top: makeMenSpot("world.light.man-top-sal", initMen.top),
+      top: makeMenSpot("world.light.man-top-sal", initMen.top, true),
       fill: makeMenSpot("world.light.man-fill-sal", initMen.fill),
     },
     vince: {
-      top: makeMenSpot("world.light.man-top-vince", initMen.top),
+      top: makeMenSpot("world.light.man-top-vince", initMen.top, true),
       fill: makeMenSpot("world.light.man-fill-vince", initMen.fill),
     },
     donnie: {
-      top: makeMenSpot("world.light.man-top-donnie", initMen.top),
+      top: makeMenSpot("world.light.man-top-donnie", initMen.top, true),
       fill: makeMenSpot("world.light.man-fill-donnie", initMen.fill),
     },
   } satisfies Record<SeatName, SeatLights>;
@@ -292,27 +312,74 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     const restY = now.pivot[1] - pendulumLen;
     const restZ = now.pivot[2];
     const menCfg = menRigConfig();
+    const menCast = Boolean(topShadowCfg) && frame.tier === "film" && live.lamp > 0;
     for (const seat of SEAT_NAMES) {
       const [ux, uz] = SEAT_DIRECTIONS[seat];
       const swingGain = menSwingGain(now.bulb, now.pivot, seat, menCfg.swing);
       const seatScale = now.lamp * menCfg.seats[seat] * swingGain;
       placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, seatScale);
+      men[seat].top.castShadow = menCast;
       placeMenSpot(men[seat].fill, menCfg.fill, restX, restY, restZ, ux, uz, seatScale);
     }
+    const neonReachLit = typeof (g.neon as { reachWhenLitM?: number }).reachWhenLitM === "number"
+      ? (g.neon as { reachWhenLitM: number }).reachWhenLitM
+      : g.neon.reachM;
+    neon.distance = THREE.MathUtils.lerp(g.neon.reachM, neonReachLit, Math.min(1, Math.max(0, now.lamp)));
     neon.intensity = live.neon;
     fill.intensity = live.fill;
     bounce.intensity = live.bounce;
     const eyeCfg = eyesPointConfig();
     eyePoint.uEyeBulbPos.value.set(now.bulb[0], now.bulb[1], now.bulb[2]);
-    if (eyeCfg && now.lamp > 0) {
-      const s = now.lamp * eyeCfg.strength;
-      eyePoint.uEyeBulbColor.value.set(lampColour.r * s, lampColour.g * s, lampColour.b * s);
+    if (eyeCfg) {
+      // Tag built eyeballs even at lamp=0 so neon never leaves a hard specular point on the inner eye (B588 (3)).
       if (eyeTaggedCount < 6 && (eyeScanCalls < 4 || eyeScanCalls % 30 === 0)) {
         eyeTaggedCount += tagBuiltEyes(parent, eyePoint, eyeCfg, eyeSeen);
       }
       eyeScanCalls++;
+    }
+    if (eyeCfg && now.lamp > 0) {
+      const s = now.lamp * eyeCfg.strength;
+      eyePoint.uEyeBulbColor.value.set(lampColour.r * s, lampColour.g * s, lampColour.b * s);
     } else {
       eyePoint.uEyeBulbColor.value.set(0, 0, 0);
+    }
+    if (handTaggedCount < 2 && (handScanCalls < 4 || handScanCalls % 30 === 0)) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh || !HAND_SKIN_NAMES.has(o.name)) return;
+        const m = o as THREE.Mesh;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || handSeen.has(mat)) continue;
+          handSeen.add(mat);
+          handTaggedCount++;
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|handFillV1`;
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.uniforms.uHandFillColor = uHandFillColor;
+            shader.fragmentShader = shader.fragmentShader
+              .replace(
+                "#include <common>",
+                "#include <common>\nuniform vec3 uHandFillColor;",
+              )
+              .replace(
+                "#include <lights_fragment_end>",
+                "#include <lights_fragment_end>\n{\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);\n  float hfView = clamp(normal.z, 0.0, 1.0);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));\n}",
+              );
+          };
+          mat.needsUpdate = true;
+        }
+      });
+    }
+    handScanCalls++;
+    if (now.lamp > 0) {
+      const hs = Math.min(1, now.lamp) * HAND_FILL_STRENGTH;
+      uHandFillColor.value.set(lampColour.r * hs, lampColour.g * hs, lampColour.b * hs);
+    } else {
+      uHandFillColor.value.set(0, 0, 0);
     }
   };
   return { group, lamp, wide, men, neon, eyePoint, set };

@@ -23,6 +23,7 @@ import {
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { KINDS } from "../scenes/table/kinds";
 import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
+import { ROUGH_THINGS_CAST_SHADOW, makeRoughTable, mergeThingForRough } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 
@@ -55,8 +56,21 @@ export {
 export const CARD_WIDTH_M = 0.19;
 export const CARD_HEIGHT_M = 0.125;
 export const CARD_THICKNESS_M = 0.0016;
-/** Material index of the +Y printed menu face on the house card's THREE.BoxGeometry. */
-export const HOUSE_CARD_FACE_MATERIAL_INDEX = 2;
+/**
+ * The house card is one shape with one material and one picture (the lead's ruling B373: one draw, and on the rough
+ * tier no shadow in the lamp's pass). Its printed face is the box's +y side; the four edges and the back take one texel of the
+ * picture's card stock (`HOUSE_CARD_STOCK_PIXEL`). The printed face is told from the others by its normal.
+ */
+export const isHouseCardPrintedFace = (face: { normal: { y: number } } | null | undefined): boolean =>
+  !!face && face.normal.y > 0.5;
+/** The pixel of the card's picture, from its top left, that the edges and the back are coloured by: bare card stock outside the border. */
+export const HOUSE_CARD_STOCK_PIXEL = 3;
+/**
+ * The colour the card's four edges and its back are seen in: the colour their own material had while the card was
+ * six groups. The one material multiplies the stock texel by a colour held on each corner (`color`): 1 on the
+ * printed face, and on the edges and the back this colour over the stock's, so nothing seen changes.
+ */
+export const HOUSE_CARD_EDGE_COLOR = 0xd8c8a8;
 
 export interface HouseCardRaycastResult extends HouseCardHitResult {
   readonly hitMesh: boolean;
@@ -130,7 +144,7 @@ export const raycastHouseCard = (
     return { kind: "none", hitMesh: false };
   }
   if (
-    first.face?.materialIndex !== HOUSE_CARD_FACE_MATERIAL_INDEX ||
+    !isHouseCardPrintedFace(first.face) ||
     !first.uv ||
     !Number.isFinite(first.uv.x) ||
     !Number.isFinite(first.uv.y)
@@ -1323,30 +1337,42 @@ export const buildShopScene = (
     map: tex,
     roughness: 0.72,
     metalness: 0.0,
+    vertexColors: true,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
-  const cardEdgeMat = new THREE.MeshStandardMaterial({
-    color: 0xd8c8a8,
-    roughness: 0.72,
-    metalness: 0.0,
-  });
 
-  // Card mesh: top face (+Y) carries the printed menu texture; sides & bottom are card stock.
+  // Card mesh: one shape, one material, one picture, so one draw. The top face (+Y) carries the printed menu;
+  // the four edges and the back are given one texel of the picture's bare card stock, outside its border,
+  // times a colour on their corners that brings it to HOUSE_CARD_EDGE_COLOR, the colour they had before.
+  // On the rough tier it casts no shadow in the lamp's pass (it is 1.6 mm thick); on the film tier it does.
   const cardGeo = new THREE.BoxGeometry(CARD_WIDTH_M, CARD_THICKNESS_M, CARD_HEIGHT_M);
+  {
+    // BoxGeometry: six sides of four corners each, in the order +x, -x, +y, -y, +z, -z. The +y side keeps its 0..1.
+    const uv = cardGeo.getAttribute("uv") as THREE.BufferAttribute;
+    const su = (HOUSE_CARD_STOCK_PIXEL + 0.5) / pxW;
+    const sv = 1 - (HOUSE_CARD_STOCK_PIXEL + 0.5) / pxH;
+    // The colour on each corner, in the renderer's working (linear) colours: the edge's colour over the stock's.
+    const edge = new THREE.Color(HOUSE_CARD_EDGE_COLOR);
+    const stock = new THREE.Color(PALETTE.cardBg);
+    const tint = new Float32Array(uv.count * 3);
+    for (let i = 0; i < uv.count; i++) {
+      const printed = Math.floor(i / 4) === 2;
+      if (!printed) uv.setXY(i, su, sv);
+      tint[i * 3] = printed ? 1 : edge.r / stock.r;
+      tint[i * 3 + 1] = printed ? 1 : edge.g / stock.g;
+      tint[i * 3 + 2] = printed ? 1 : edge.b / stock.b;
+    }
+    uv.needsUpdate = true;
+    cardGeo.setAttribute("color", new THREE.BufferAttribute(tint, 3));
+    cardGeo.clearGroups();
+  }
   cardGeo.computeBoundingBox();
   cardGeo.computeBoundingSphere();
-  const cardMesh = new THREE.Mesh(cardGeo, [
-    cardEdgeMat,
-    cardEdgeMat,
-    cardFaceMat,
-    cardEdgeMat,
-    cardEdgeMat,
-    cardEdgeMat,
-  ]);
+  const cardMesh = new THREE.Mesh(cardGeo, cardFaceMat);
   cardMesh.name = "shop.house-card.lit";
-  cardMesh.castShadow = true;
+  cardMesh.castShadow = stage.tier !== "rough";
   cardMesh.receiveShadow = true;
   cardMesh.visible = false;
   group.add(cardMesh);
@@ -1501,6 +1527,8 @@ export const buildShopScene = (
    * along, and half the kind's height above the model's foot, so that the model's foot is the box's foot and a
    * thing that stands or lies on the felt neither sinks into it nor floats.
    */
+  // The rough tier's small picture of roughness and metalness, one for all the bought things (src/shop/roughthing.ts).
+  const roughTable = makeRoughTable();
   const buildThingModel = (t: Thing): THREE.Group | null => {
     const item = (SHOP_MODEL_OF_KIND[t.kind] as ShopItemId | undefined) ?? null;
     const row = KINDS[t.kind];
@@ -1537,6 +1565,14 @@ export const buildShopScene = (
     model.userData.item = item;
     model.userData.scale = k;
     model.userData.middle = [centre.x * k, box.min.y * k + want[1] / 2, centre.z * k];
+    // The rough tier (B605, B656): the thing's solid shapes are one shape with one material, and whether it is
+    // drawn in the lamp's shadow pass is read from the one flag of src/shop/roughthing.ts. The film tier keeps
+    // the model as it was made, shape for shape.
+    if (stage.tier === "rough") {
+      const done = mergeThingForRough(model, roughTable, ROUGH_THINGS_CAST_SHADOW);
+      model.userData.roughJoined = done.joined;
+      model.userData.roughKept = done.kept;
+    }
     return model;
   };
   const scratchMiddle = new THREE.Vector3();
@@ -1755,6 +1791,7 @@ export const buildShopScene = (
       lastThings = [];
       lastServe = null;
       flareFx.dispose();
+      roughTable.dispose();
       disposeObject3D(group);
       // tex is already disposed via cardFaceMat.map inside disposeObject3D(group);
       // only dispose directly if it was detached from cardFaceMat.

@@ -88,7 +88,8 @@ export interface LampGeometries {
 }
 
 export const buildLampGeometries = (tier: Tier, glbLamp: THREE.BufferGeometry, rimYOverride?: number): LampGeometries => {
-  const segs = tier === "rough" ? 48 : 72;
+  const segs = tier === "rough" ? 40 : 72;
+  const insideSegs = tier === "rough" ? 32 : 72;
   const rimY = rimYOverride ?? lamp.drawn.rimY;
   const rimLocalY = rimY - lamp.pivot[1];
   const R = lamp.drawn.shadeRadius;
@@ -96,7 +97,8 @@ export const buildLampGeometries = (tier: Tier, glbLamp: THREE.BufferGeometry, r
   const rBase = R - 0.0085; // dome wall tucks inward above the proud rolled lip
   const rNeck = 0.044;
   const yWallStart = 0.014;
-  const domeSteps = 22;
+  const domeSteps = tier === "rough" ? 14 : 22;
+  const insideSteps = tier === "rough" ? 10 : 22;
 
   // 1. Outer glossy hunter-green enamel dome: proud rolled lip extending past the dome wall at both tips,
   //    rounded shoulders narrowing toward the top, and neck collar meeting the chain (bottom-to-top for outward normals).
@@ -139,8 +141,8 @@ export const buildLampGeometries = (tier: Tier, glbLamp: THREE.BufferGeometry, r
     new THREE.Vector2(0.001, H - 0.007),
     new THREE.Vector2(rNeck - inset * 0.5, H - 0.005),
   ];
-  for (let i = domeSteps - 1; i >= 0; i--) {
-    const u = i / domeSteps;
+  for (let i = insideSteps - 1; i >= 0; i--) {
+    const u = i / insideSteps;
     const y = yWallStart + (H - yWallStart) * u - inset * 0.35;
     innerProfile.push(new THREE.Vector2(Math.max(0.002, domeRadiusAt(u, rBase, rNeck) - inset), y));
   }
@@ -148,7 +150,7 @@ export const buildLampGeometries = (tier: Tier, glbLamp: THREE.BufferGeometry, r
     new THREE.Vector2(R - 0.006, 0.0075),
     new THREE.Vector2(R - 0.004, 0.0015),
   );
-  const inside = new THREE.LatheGeometry(innerProfile, segs);
+  const inside = new THREE.LatheGeometry(innerProfile, insideSegs);
   inside.translate(0, rimLocalY, 0);
   inside.computeVertexNormals();
 
@@ -158,7 +160,7 @@ export const buildLampGeometries = (tier: Tier, glbLamp: THREE.BufferGeometry, r
   const brX = lamp.drawn.bulbRadius * 1.12;
   const brY = lamp.drawn.bulbRadius * 0.86;
   const bulbProfile: THREE.Vector2[] = [];
-  const globeSteps = 32;
+  const globeSteps = tier === "rough" ? 12 : 32;
   const phiStart = -Math.PI / 2;
   const phiEnd = 0.78;
   const maxBulbY = H - 0.008;
@@ -174,7 +176,7 @@ export const buildLampGeometries = (tier: Tier, glbLamp: THREE.BufferGeometry, r
     new THREE.Vector2(brX * 0.32, Math.min(maxBulbY, by + brY * 1.05)),
     new THREE.Vector2(0.0008, Math.min(maxBulbY, by + brY * 1.08)),
   );
-  const bulbSegs = tier === "rough" ? 48 : 80;
+  const bulbSegs = tier === "rough" ? 28 : 80;
   const bulb = new THREE.LatheGeometry(bulbProfile, bulbSegs, Math.PI);
   bulb.translate(0, rimLocalY, 0);
   bulb.computeVertexNormals();

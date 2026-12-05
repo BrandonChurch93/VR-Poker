@@ -9,6 +9,7 @@
 import type { ManName, NightHook } from "../game/events";
 import type { Ctx, SpokenLine, System, World } from "../core/world";
 import { talkForANight, type NightTalk } from "./adapter";
+import { LINE } from "./data";
 import type { SirenRecord, TalkOptions, TalkPicks } from "./engine";
 import { isLineId } from "./ids";
 
@@ -49,6 +50,8 @@ export interface TalkJoin {
   say(world: World, ctx: Ctx, lineId: string): boolean;
   /** A siren is due: see `sirenDue` below. */
   sirenDue(world: World): boolean;
+  /** True if `lineId` has a shipped voice file on this join (measured from `lineSeconds` when loaded). */
+  hasLineFile(lineId: string): boolean;
 }
 
 // The join of each world's night, so `sayLine(world, lineId)` can be called with the world alone.
@@ -59,6 +62,8 @@ const joins = new WeakMap<World, TalkJoin>();
  * False for an id that is no row of script/lines.json, or for a world no talk system has been started on.
  */
 export const sayLine = (world: World, lineId: string): boolean => joins.get(world)?.sayLine(world, lineId) ?? false;
+/** True if `lineId` has a shipped voice file on this world's join. */
+export const hasLineFile = (world: World, lineId: string): boolean => joins.get(world)?.hasLineFile(lineId) ?? false;
 
 // ---- THE DOOR BETWEEN THE ROOM AND THE TALK (kit/addenda/014, the manager's call M69) ----
 // The room's schedule says from when a siren is due; the talk says when it starts: on the first tick the
@@ -94,6 +99,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
     },
     say: (world, _ctx, lineId) => join.sayLine(world, lineId),
     sirenDue: () => talk?.sirenDue() ?? false,
+    hasLineFile: (lineId) => (options.lineSeconds ? options.lineSeconds(lineId) !== undefined : false),
     hook: (world, ctx) => {
       // The game is made before the talk's own init runs (it steps earlier), so the talk is made here, once a night.
       joins.set(world, join);
@@ -123,7 +129,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         world.talk.coming = [];
         world.talk.said = 0;
       },
-      step(world, _inputs, tick) {
+      step(world, _inputs, tick, ctx) {
         const t = world.talk;
         t.started = [];
         if (!talk) return;
@@ -136,7 +142,22 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
             continue;
           }
           if (said.what === "act" || said.lineId === null) continue;
-          const line: SpokenLine = { lineId: said.lineId, speaker: said.speaker as ManName, what: said.what, startTick: said.tick, endTick: said.endTick, cutTick: null, momentId: said.moment || null };
+          let playId = said.lineId;
+          let endTick = said.endTick;
+          if ((said.what === "cue" || said.what === "sound") && options.lineSeconds) {
+            if (options.lineSeconds(playId) === undefined) {
+              const named = LINE.get(playId)?.sound_id;
+              const namedSec = named ? options.lineSeconds(named) : undefined;
+              if (named && namedSec !== undefined) {
+                playId = named;
+                endTick = said.tick + Math.max(1, Math.round(namedSec * ctx.clock.tickHz));
+              } else {
+                // B679 (2): A wordless cue/sound row with no shipped voice file emits nothing so no mouth or laugh moves in silence.
+                continue;
+              }
+            }
+          }
+          const line: SpokenLine = { lineId: playId, speaker: said.speaker as ManName, what: said.what, startTick: said.tick, endTick, cutTick: null, momentId: said.moment || null };
           t.coming.push(line);
         }
         // Lines whose tick has come start; lines that are over or cut are no longer being said.

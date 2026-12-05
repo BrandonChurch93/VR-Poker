@@ -17,6 +17,7 @@ import { headsetSource, type HeadsetSource } from "../core/headset";
 import { useHeadsetGrade } from "../core/headsetgrade";
 import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hands";
 import { startHeadsetSession, type HeadsetSession } from "./headset";
+import { lensForEyes } from "./focus";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
 import { assetsOf, builtUnits, manInfoOf, type ManInfo } from "./meninfo";
@@ -72,7 +73,8 @@ const note = (text: string) => console.warn(`VR Poker: ${text}`);
 
 export const createStage = (o: StageOptions) => {
   const clock = clockNumbers();
-  const gl = o.canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+  const roughSamples = Math.max(1, Math.floor(config.tiers.rough.samples));
+  const gl = o.canvas.getContext("webgl2", { antialias: roughSamples > 1, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
   if (!gl) throw new Error("no-webgl2");
   const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, context: gl });
   renderer.setPixelRatio(1);
@@ -222,7 +224,8 @@ export const createStage = (o: StageOptions) => {
     const world = game.world;
     const named: ViewNumbers | null = free ? { from: free.place, aim: free.aim, up: [0, 1, 0], fovDegrees: free.fieldOfView } : viewName && g.views[viewName] ? g.views[viewName] : null;
     g.aim(named, world, width / height);
-    const samples = config.tiers[tier].samples;
+    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+    const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
     const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
     g.draw(world, info);
     let unpaint = g.paint(diagnostic);
@@ -233,8 +236,9 @@ export const createStage = (o: StageOptions) => {
       scene: g.scene,
       camera: g.camera,
       samples,
+      msaaSamples,
       grade: grade(),
-      lens: look.lens,
+      lens: named ? look.lens : lensForEyes(world, look.lens),
       rotate: [valueAt(world.seed, 31, turn), valueAt(world.seed, 32, turn), valueAt(world.seed, 33, turn)],
       beforeSample:
         samples > 1
@@ -298,7 +302,8 @@ export const createStage = (o: StageOptions) => {
       camera.position.copy(v.from);
       camera.lookAt(v.to);
     }
-    const samples = config.tiers[tier].samples;
+    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+    const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
     const open = look.shutterFraction * ticksPerFrame(clock);
     const frame = Math.floor(whole / ticksPerFrame(clock));
     sampler.setSize(width, height);
@@ -307,6 +312,7 @@ export const createStage = (o: StageOptions) => {
       scene: s.scene,
       camera,
       samples,
+      msaaSamples,
       grade: grade(),
       lens: look.lens,
       rotate: [valueAt(useSeed, 31, frame), valueAt(useSeed, 32, frame), valueAt(useSeed, 33, frame)],

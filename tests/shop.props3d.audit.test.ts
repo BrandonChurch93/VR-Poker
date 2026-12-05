@@ -16,6 +16,7 @@ const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => with
 const DRAWN_ITEMS = SHOP_ITEMS.filter((item) => SHOP_DRAWN_ITEMS.includes(item.id));
 import type { HouseCardState } from "../src/shop/menu";
 import { buildShopPropMesh, disposeObject3D, SHOWCASE_PROP_IDS } from "../src/shop/props3d";
+import { ROUGH_THINGS_CAST_SHADOW } from "../src/shop/roughthing";
 
 interface RecordedCanvas {
   canvas: HTMLCanvasElement;
@@ -133,6 +134,8 @@ interface PropAuditStats {
   readonly drawCalls: number;
   readonly triangles: number;
   readonly worldBox: THREE.Box3;
+  /** The box of the corners themselves (`precise`), for the comparison across the tiers. */
+  readonly trueBox: THREE.Box3;
   readonly position: THREE.Vector3;
   readonly rotationY: number;
 }
@@ -229,7 +232,9 @@ const auditPropGroup = (
     for (let mi = 0; mi < mats.length; mi++) {
       assertZeroEmissive(mats[mi], `${tierLabel}:${id}:mesh[${meshes.length - 1}]:mat[${mi}]`);
     }
-    expect(mesh.castShadow, `${tierLabel}:${id} castShadow`).toBe(true);
+    // On the rough tier whether a bought thing is drawn in the lamp's shadow pass is the shop's one flag (B656,
+    // point 3: src/shop/roughthing.ts); on the film tier every shape casts, as before.
+    expect(mesh.castShadow, `${tierLabel}:${id} castShadow`).toBe(tierLabel === "rough" ? ROUGH_THINGS_CAST_SHADOW : true);
     expect(mesh.receiveShadow, `${tierLabel}:${id} receiveShadow`).toBe(true);
     triangles += assertGeometryIntegrity(mesh.geometry, `${tierLabel}:${id}:mesh[${meshes.length - 1}]`);
   });
@@ -279,6 +284,7 @@ const auditPropGroup = (
     drawCalls,
     triangles,
     worldBox,
+    trueBox: new THREE.Box3().setFromObject(prop, true),
     position: prop.position.clone(),
     rotationY: prop.rotation.y,
   };
@@ -405,13 +411,15 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
       const world = makeWorldWithAll18Bought();
       drawer.draw(world, makeFrame(), openGridState, 200);
 
-      // House card materials: zero self-lit emissive on all 6 faces
-      const cardMats = drawer.cardMesh.material as THREE.MeshStandardMaterial[];
-      expect(cardMats).toHaveLength(6);
+      // House card material: zero self-lit emissive. One material for all six sides since the lead's ruling
+      // B373 (one draw); it was six, with the picture on the third.
+      expect(Array.isArray(drawer.cardMesh.material)).toBe(false);
+      const cardMats = [drawer.cardMesh.material as THREE.MeshStandardMaterial];
+      expect(cardMats).toHaveLength(1);
       for (let i = 0; i < cardMats.length; i++) {
         assertZeroEmissive(cardMats[i], `${tier}:house_card:face[${i}]`);
       }
-      const faceTex = cardMats[2].map!;
+      const faceTex = cardMats[0].map!;
       expect(faceTex).toBeInstanceOf(THREE.CanvasTexture);
       drawer.cardMesh.updateMatrixWorld(true);
       const cardWorldBox = new THREE.Box3().setFromObject(drawer.cardMesh);
@@ -467,13 +475,20 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
       const item = { id: thingId };
       const r = rough.props.get(thingId)!;
       const f = film.props.get(thingId)!;
-      expect(r.meshCount, `${item.id} meshCount rough vs film`).toBe(f.meshCount);
-      expect(r.drawCalls, `${item.id} drawCalls rough vs film`).toBe(f.drawCalls);
+      // By tier (the lead's B605 and B656, Dec 5; the shapes and draws were "the same on both"): on the rough
+      // tier the solid parts of a thing are one shape, so a thing there is never more shapes or draws than on the
+      // film tier and never more than three (the joined solid parts, a label this test's stand-in canvas cannot
+      // be read from, a see-through part). Its triangles are the film tier's, every one.
+      expect(r.meshCount, `${item.id} meshCount rough vs film`).toBeLessThanOrEqual(f.meshCount);
+      expect(r.meshCount, `${item.id} meshCount rough`).toBeLessThanOrEqual(3);
+      expect(r.drawCalls, `${item.id} drawCalls rough vs film`).toBeLessThanOrEqual(f.drawCalls);
       expect(r.triangles, `${item.id} triangles rough vs film`).toBe(f.triangles);
       expect(r.position.distanceTo(f.position), `${item.id} position rough vs film`).toBeLessThan(1e-6);
       expect(Math.abs(r.rotationY - f.rotationY), `${item.id} yaw rough vs film`).toBeLessThan(1e-6);
-      expect(r.worldBox.min.distanceTo(f.worldBox.min), `${item.id} worldBox.min rough vs film`).toBeLessThan(1e-6);
-      expect(r.worldBox.max.distanceTo(f.worldBox.max), `${item.id} worldBox.max rough vs film`).toBeLessThan(1e-6);
+      // The box of the corners themselves: the loose box around each shape's own box is not the same for one
+      // shape as for several once the thing is turned; the corners are where they were.
+      expect(r.trueBox.min.distanceTo(f.trueBox.min), `${item.id} worldBox.min rough vs film`).toBeLessThan(1e-6);
+      expect(r.trueBox.max.distanceTo(f.trueBox.max), `${item.id} worldBox.max rough vs film`).toBeLessThan(1e-6);
     }
   });
 });

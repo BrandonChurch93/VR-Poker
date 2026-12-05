@@ -16,7 +16,7 @@ import {
 } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
 import { buildLights, liveStrengths, SEAT_NAMES } from "../src/world";
-import { drawnCountOf, modelNameOf, SHOP_DRAWN_ITEMS, tableStandIn, withTable, picturesOf, PICTURES_WITH_ALL_BOUGHT } from "./shop.things-helper";
+import { drawnCountOf, modelNameOf, SHOP_DRAWN_ITEMS, tableStandIn, withTable, picturesOf, PICTURES_WITH_ALL_BOUGHT, picturesWithAllBought } from "./shop.things-helper";
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
 // game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
@@ -264,7 +264,11 @@ interface TransformSnapshot {
 
 const snapshotObjectTransform = (obj: THREE.Object3D): TransformSnapshot => {
   obj.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(obj);
+  // The box of the corners themselves (`precise`). Since B605 and B656 a bought thing is one shape on the rough
+  // tier and several on the film tier, and the loose box (a box around each shape's own box, turned with it) is
+  // not the same for one shape as for several when the thing is turned: a dart's differed by 5.3 mm. The corners
+  // are where they were, and their box is held to the same 1e-10 across the tiers.
+  const box = new THREE.Box3().setFromObject(obj, true);
   return {
     position: [obj.position.x, obj.position.y, obj.position.z],
     quaternion: [obj.quaternion.x, obj.quaternion.y, obj.quaternion.z, obj.quaternion.w],
@@ -389,8 +393,8 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
         const drawer = buildShopScene(stage, makeCtx());
 
         // Verify tier-specific House Card canvas texture dimensions & anisotropy
-        const cardMats = drawer.cardMesh.material as THREE.MeshStandardMaterial[];
-        const faceTex = cardMats[2].map as THREE.CanvasTexture;
+        const cardMat = drawer.cardMesh.material as THREE.MeshStandardMaterial;
+        const faceTex = cardMat.map as THREE.CanvasTexture;
         expect(faceTex, `cycle ${cycle} (${tier}) card face texture`).toBeInstanceOf(THREE.CanvasTexture);
         expect(faceTex.anisotropy).toBe(tier === "rough" ? 2 : 8);
         const faceCanvas = faceTex.image as HTMLCanvasElement;
@@ -420,9 +424,13 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
         // the beer's labels are back and the dice's picture too, once for each of the two dice (each die is a
         // model of its own now, at its own thing's place): thing.beer, thing.dice, thing.dice,
         // thing.whiskey_bottle. 5 + 4 = 9, the names in tests/shop.things-helper.ts.
-        expect(picturesOf(drawer.group)).toEqual(PICTURES_WITH_ALL_BOUGHT);
-        expect(snap.textures.size).toBe(PICTURES_WITH_ALL_BOUGHT.length);
+        // B605, B656 (Dec 5): on the rough tier one picture more, by name: `shop.rough-table`, the shop's one small
+        // picture of the roughness and metalness of the parts of its things, which are one shape each there. 9 on
+        // the film tier, 10 on the rough.
+        expect(picturesOf(drawer.group)).toEqual(picturesWithAllBought(tier));
+        expect(snap.textures.size).toBe(picturesWithAllBought(tier).length);
         expect(PICTURES_WITH_ALL_BOUGHT.length).toBe(9);
+        expect(picturesWithAllBought("rough")).toEqual([...PICTURES_WITH_ALL_BOUGHT.slice(0, 3), "shop.rough-table", ...PICTURES_WITH_ALL_BOUGHT.slice(3)]);
         expect([...snap.textures].map((t) => t.name).filter((n) => n.startsWith("shop.flare.")).sort()).toEqual(["shop.flare.smoke", "shop.flare.spot"]);
 
         // Teardown this cycle
@@ -525,8 +533,8 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
         expect(activeProps.children.length).toBe(DRAWN_MODELS);
 
         prevSnap = collectResources(shopGroup);
-        expect(picturesOf(shopGroup)).toEqual(PICTURES_WITH_ALL_BOUGHT);
-        expect(prevSnap.textures.size).toBe(PICTURES_WITH_ALL_BOUGHT.length);
+        expect(picturesOf(shopGroup)).toEqual(picturesWithAllBought(tier));
+        expect(prevSnap.textures.size).toBe(picturesWithAllBought(tier).length);
       }
 
       // Overlapping concurrent tier-switch builds (film superseded by rough) leak 0 resources
@@ -548,8 +556,8 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
 
       sys.draw!(world, makeFrame("rough", 99));
       const finalSnap = collectResources(overlapStageB.root);
-      expect(picturesOf(overlapStageB.root)).toEqual(PICTURES_WITH_ALL_BOUGHT);
-      expect(finalSnap.textures.size).toBe(PICTURES_WITH_ALL_BOUGHT.length);
+      expect(picturesOf(overlapStageB.root)).toEqual(picturesWithAllBought("rough"));
+      expect(finalSnap.textures.size).toBe(picturesWithAllBought("rough").length);
 
       // Teardown + double-dispose + post-dispose draw()
       sys.dispose();
@@ -793,6 +801,14 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
       }
 
       const baselineByLamp = new Map<number, LampLevelSnapshot>();
+      // The materials are held by tier (B605, B656, Dec 5): on the rough tier a bought thing is one shape with one
+      // material, so its list of materials is not the film tier's. Held here: a tier's materials are the same
+      // every time that tier comes round, and the materials of everything that is not a bought thing are the same
+      // on both tiers. That the one shape carries the film shapes' colour, roughness and metalness triangle for
+      // triangle is held by tests/shop.roughthing.test.ts.
+      const materialsByTierAndLamp = new Map<string, MaterialResponseEntry[]>();
+      const notOfThings = (list: readonly MaterialResponseEntry[]): MaterialResponseEntry[] =>
+        list.filter((e) => !/^shop\.(prop|thing)\./.test(e.meshPath)).map((e) => ({ ...e, meshPath: e.meshPath.replace(/mesh#\d+/, "mesh") }));
       const stage = makeStage("film");
       const lights = buildLights(stage.root, [1.2, 2.0, -1.9]);
 
@@ -874,8 +890,14 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
             expect(current.neonIntensity).toBeCloseTo(base.neonIntensity, 12);
             expect(current.fillIntensity).toBeCloseTo(base.fillIntensity, 12);
             expect(current.menIntensities).toEqual(base.menIntensities);
-            expect(current.materials).toEqual(base.materials);
+            expect(notOfThings(current.materials)).toEqual(notOfThings(base.materials));
+            expect(notOfThings(current.materials).length).toBeGreaterThanOrEqual(1);
           }
+          const sameTier = materialsByTierAndLamp.get(`${tier}|${lampLevel}`);
+          if (!sameTier) materialsByTierAndLamp.set(`${tier}|${lampLevel}`, materials);
+          else expect(materials, `cycle ${cycle} (${tier}) lamp=${lampLevel}: the tier's materials as on its first time round`).toEqual(sameTier);
+          // each tier comes round twice in the four cycles
+          if (cycle === TIER_CYCLE.length - 1) expect(materialsByTierAndLamp.size).toBe(2 * lampLevels.length);
         }
 
         drawer.dispose();

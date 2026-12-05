@@ -8,6 +8,7 @@ import { buildShopScene as buildShopSceneAlone } from "../src/shop/draw3d";
 import { createShopEngine } from "../src/shop/engine";
 import type { HouseCardState } from "../src/shop/menu";
 import { buildShopPropMesh, disposeObject3D } from "../src/shop/props3d";
+import { ROUGH_THINGS_CAST_SHADOW } from "../src/shop/roughthing";
 import { buildLights, SEAT_NAMES } from "../src/world";
 import { BOUGHT } from "../src/scenes/table/kinds";
 import { drawnCountOf, modelNameOf, withTable } from "./shop.things-helper";
@@ -300,11 +301,12 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         const world = makeWorldWithAll18Bought();
         drawer.draw(world, makeFrame(tier), openGridState, 200);
 
-        // Audit House Card (all 6 box faces)
+        // Audit House Card: one material for all six sides (the lead's ruling B373: one draw)
         const cardMats = Array.isArray(drawer.cardMesh.material)
           ? drawer.cardMesh.material
           : [drawer.cardMesh.material];
-        expect(cardMats).toHaveLength(6);
+        expect(Array.isArray(drawer.cardMesh.material)).toBe(false);
+        expect(cardMats).toHaveLength(1);
         cardMats.forEach((m, idx) => {
           assertPbrMaterialBounds(m, `${tier}:house_card:mat[${idx}]`);
         });
@@ -325,7 +327,18 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
           });
         }
         // 6 card face slots + >= 40 distinct prop mesh material slots across the 18 props
-        expect(auditedMaterials).toBeGreaterThanOrEqual(46);
+        // By tier (the lead's B605 and B656, Dec 5): on the rough tier the solid parts of a bought thing are one
+        // shape with one material, so the count there is at least one for each of the 21 models and the card's,
+        // and at most three a model (the joined solid parts, a label this test's stand-in canvas cannot be read
+        // from, a see-through part). Every one of them is held to the same bounds above; the film tier's count is
+        // as it was.
+        if (tier === "rough") {
+          expect(auditedMaterials).toBeGreaterThanOrEqual(cardMats.length + all18.models.flat().length);
+          expect(auditedMaterials).toBeLessThanOrEqual(cardMats.length + 3 * all18.models.flat().length);
+          expect(all18.models.flat().length).toBe(21);
+        } else {
+          expect(auditedMaterials).toBeGreaterThanOrEqual(46);
+        }
 
         for (const m of all18.loose) disposeObject3D(m);
         drawer.dispose();
@@ -360,16 +373,13 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         };
         drawer.draw(world, makeFrame(tier), state, 200);
 
-        // House Card +Y face carries sRGB CanvasTexture; other 5 faces have no map
-        const cardMats = drawer.cardMesh.material as THREE.MeshStandardMaterial[];
+        // House Card: its one material carries the sRGB CanvasTexture (the lead's ruling B373: one material,
+        // one picture for its faces; the edges and the back take one texel of the picture's card stock)
+        const cardMats = [drawer.cardMesh.material as THREE.MeshStandardMaterial];
         cardMats.forEach((m, idx) => {
           assertTextureColorSpaces(m, `${tier}:house_card:mat[${idx}]`);
-          if (idx === 2) {
-            expect(m.map).toBeInstanceOf(THREE.CanvasTexture);
-            expect(m.map!.colorSpace).toBe(THREE.SRGBColorSpace);
-          } else {
-            expect(m.map).toBeNull();
-          }
+          expect(m.map).toBeInstanceOf(THREE.CanvasTexture);
+          expect(m.map!.colorSpace).toBe(THREE.SRGBColorSpace);
           for (const slot of LINEAR_DATA_MAP_SLOTS) {
             expect(m[slot], `${tier}:house_card:mat[${idx}].${slot}`).toBeNull();
           }
@@ -539,16 +549,18 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         drawer.draw(world, makeFrame(tier), openState, 200);
 
         // House Card shadow, culling & geometry budget
-        expect(drawer.cardMesh.castShadow, `${tier}:house_card castShadow`).toBe(true);
+        // On the rough tier the house card casts no shadow in the lamp's pass (the lead's ruling B373); it was
+        // `true` on both tiers before.
+        expect(drawer.cardMesh.castShadow, `${tier}:house_card castShadow`).toBe(tier !== "rough");
         expect(drawer.cardMesh.receiveShadow, `${tier}:house_card receiveShadow`).toBe(true);
         expect(drawer.cardMesh.frustumCulled, `${tier}:house_card frustumCulled`).toBe(true);
         const cardBudget = measureObjectBudget(drawer.cardMesh);
         expect(cardBudget.meshCount).toBe(1);
         expect(cardBudget.triangles).toBe(12);
         expect(cardBudget.vertices).toBe(24);
-        expect(cardBudget.drawCalls).toBe(6);
+        expect(cardBudget.drawCalls).toBe(1);
 
-        const cardFaceMat = (drawer.cardMesh.material as THREE.MeshStandardMaterial[])[2];
+        const cardFaceMat = drawer.cardMesh.material as THREE.MeshStandardMaterial;
         const cardAnisotropy = cardFaceMat.map!.anisotropy;
 
         // Per-prop shadow, culling & geometry budget across all 18 props
@@ -568,7 +580,9 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
             prop.traverse((child) => {
               const mesh = child as THREE.Mesh;
               if (!mesh.isMesh) return;
-              expect(mesh.castShadow, `${tier}:${itemId} castShadow`).toBe(true);
+              // On the rough tier whether a bought thing is drawn in the lamp's shadow pass is the shop's one flag
+              // (B656, point 3: src/shop/roughthing.ts); on the film tier every shape casts, as before.
+              expect(mesh.castShadow, `${tier}:${itemId} castShadow`).toBe(tier === "rough" ? ROUGH_THINGS_CAST_SHADOW : true);
               expect(mesh.receiveShadow, `${tier}:${itemId} receiveShadow`).toBe(true);
               expect(mesh.frustumCulled, `${tier}:${itemId} frustumCulled`).toBe(true);
             });
@@ -630,7 +644,11 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
       expect(r.drawCalls, `${item.id} rough drawCalls <= film`).toBeLessThanOrEqual(f.drawCalls);
       expect(r.triangles, `${item.id} rough triangles <= film`).toBeLessThanOrEqual(f.triangles);
       expect(r.vertices, `${item.id} rough vertices <= film`).toBeLessThanOrEqual(f.vertices);
+      // B605, B656: joined, not thinned. The triangles of a thing on the rough tier are the film tier's.
+      expect(r.triangles, `${item.id} rough triangles = film`).toBe(f.triangles);
     }
+    // B605, B656: the eighteen together are fewer shapes on the rough tier than on the film tier.
+    expect(rough.totalProps.meshCount).toBeLessThan(film.totalProps.meshCount);
 
     // Aggregate 18-prop rough <= film
     expect(rough.totalProps.meshCount).toBeLessThanOrEqual(film.totalProps.meshCount);

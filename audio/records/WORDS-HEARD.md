@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 163 cut files heard; 151 pass (10 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 19 not failed and named to listen to first.
+Counts: 277 cut files heard; 262 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -17,21 +17,24 @@ None.
 
 None.
 
-## Not failed, to listen to first, with what was heard (19)
+## Not failed, to listen to first, with what was heard (22)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
 | `D1.82` | bottle | New guy didn't hear that. | Nuke, I didn't hear that. | No guy didn't hear that. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A1.02` | hand | Ante up, gentlemen. | Handy up, gentlemen! | Annie up, gentlemen! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A5.07` | hand | One. | 1 | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
+| `A10.22a` | rest.A10.m03 | Now is good. | That was good. | That was good. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A13.01` | rest.A13.m02 | Who dealt this? | WHO DELT THIS?! | WHO DELT THIS?! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `A4.07` | rest.A4.m03 | Sal, it's you. | So, it's you. | So, it's you. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
+| `B3.05` | rest.B3.m02 | Ohh, that one stung. I felt it from here. | Oh, that one stung! I felt it from here! | Oh, that one stung! I felt it from here! | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
+| `E1.06` | rest.E1.m01 | Pal. | P.A.L. | Pow. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A1.01` | rest9 | Ante up. | Add the up! | Addy up! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `A5.08` | rest9 | Two. | 2 | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A5.09` | rest9 | Three. | 3 | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A6.05` | rest9 | Check. | Check. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A6.12` | rest9 | Bet. | Bet. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
-| `A6.18` | rest9 | Bet. | That. That. | Bet. Bet. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
+| `A6.18` | rest9 | Bet. | Bet. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A9.03` | rest9 | Nothing. | Nothing. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A9.22` | rest9 | Trips. | Trips. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `B5.04` | rest9 | Brave. | BOOF! | Ralph. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
@@ -41,14 +44,15 @@ None.
 | `D2.04` | weather | A signal for what? | The signal for what? | The signal for what? | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D2.10` | weather | Allergies! | Oooooooh, heh, allergies! | Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 
-## Passed, and named at the tail of those to listen to first (Decision B39) (2)
+## Passed, and named at the tail of those to listen to first (Decision B39) (3)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
+| `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (151)
+## Passed (262)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -111,15 +115,78 @@ None.
 | `D2.83` | pride | Did he finish the race? | Did he finish the race? | not needed | passed |
 | `D2.84` | pride | Eventually. Everybody had gone home. | Eventually, everybody had gone home. | not needed | passed |
 | `D2.r04` | pride | (no words: a cue or a wordless sound) | Whew. | not needed | passed |
+| `A10.22` | rest.A10.m03 | Vince, I can pay you back! Next week. | Vince, I can pay you back, next week. | not needed | passed |
 | `A13.04` | rest.A13.m02 | You did. | You did. | not needed | passed |
 | `A13.06` | rest.A13.m02 | Still you. | Still you. | not needed | passed |
 | `A13.08` | rest.A13.m02 | It's you, uncle Sal. It's always been you. | It's you, Uncle Sal. It's always been you. | not needed | passed |
+| `A13.08a` | rest.A13.m03 | I want to talk to the dealer. | I want to talk to the dealer. | not needed | passed |
+| `A13.08b` | rest.A13.m03 | Go ahead. He never listens. | Go ahead, he never listens. | not needed | passed |
 | `A4.09` | rest.A4.m03 | I know it's me, I'm thinking. | I know it's me! I'm thinking! | not needed | passed |
+| `B12.04` | rest.B12.m01 | That's it? You're tapped? | That's it? You're tagged? | That's it? You're tapped? | passed |
+| `B12.05` | rest.B12.m01 | Tell you what, those keys — put 'em in the middle, I deal you one more. | Tell you what, those keys? Put them in the middle. I'd deal you one more. | Tell you what, those keys? Put them in the middle. I deal you one more. | passed |
+| `B12.06` | rest.B12.m01 | Pal, don't... do it. No, don't. | Pal, don't do it. No, don't. | not needed | passed |
+| `B12.07` | rest.B12.m01 | What's he drive? | What's he drive? | not needed | passed |
+| `B12.08` | rest.B12.m01 | It's nice! It's... it runs. | It's nice. It's... it runs. | not needed | passed |
+| `B12.09` | rest.B12.m02 | Now it's a card game. | Now it's a card game! | not needed | passed |
+| `B12.10` | rest.B12.m02 | I could use a second car. | I could use a second car. | not needed | passed |
 | `B2.01` | rest.B2.m01 | Look at that, the new guy can play. | Look at that! The new guy can play! | not needed | passed |
 | `B2.02` | rest.B2.m01 | That's my buddy! I brought him! | That's my buddy! I brought him! | not needed | passed |
 | `B2.03` | rest.B2.m01 | Beginner's luck. | Heh, begin his luck. | Heh. Beginner's luck. | passed |
+| `B2.12` | rest.B2.m03 | Kid, who is this guy? You bring a shark to my table? | Kid, who is this guy? You bring a shark to my table? | not needed | passed |
+| `B2.13` | rest.B2.m03 | I taught him everything he knows. | I taught him everything he knows. | not needed | passed |
+| `B2.14` | rest.B2.m03 | Then how's he winning? | Then how's he winning? | not needed | passed |
+| `B3.07` | rest.B3.m02 | Should have folded. | Tsk, tsk, should've folded. | Should have folded. | passed |
+| `C3.07` | rest.C3.m02 | To the game. | to the game. | not needed | passed |
+| `C3.08` | rest.C3.m02 | To the game! | To the game! | not needed | passed |
+| `C3.09` | rest.C3.m02 | The game. | The Game. | not needed | passed |
+| `D1.42` | rest.D1.m07 | Vince, that thing Thursday. | Vince that thing Thursday | not needed | passed |
+| `D1.43` | rest.D1.m07 | Handled. | handled | not needed | passed |
+| `D1.44` | rest.D1.m07 | And the other thing? | Any other thing? | And the other thing? | passed |
+| `D1.45` | rest.D1.m07 | Also handled. | Also handled. | not needed | passed |
+| `D1.46` | rest.D1.m07 | What thing? | WHAT THING?! | not needed | passed |
+| `D1.47` | rest.D1.m07 | Play your cards, kid. | Play your cards, kid. | not needed | passed |
+| `D1.56` | rest.D1.m08 | Kid, your mother's got me on a diet. | Kid, your mother's got me on a diet. | not needed | passed |
+| `D1.57` | rest.D1.m08 | How's that going? | How's that going? | not needed | passed |
+| `D1.58` | rest.D1.m08 | I'm eating peanuts, aren't I? That's a vegetable. | I'm eating peanuts, aren't I? That's a vegetable! | not needed | passed |
+| `D1.59` | rest.D1.m08 | It's a legume. | It's a legume. | not needed | passed |
+| `D1.60` | rest.D1.m08 | Watch your mouth. This is a family bar. | Watch your mouth! This is a family bar! | not needed | passed |
 | `D1.99` | rest.D1.m10 | Are these cards sticky? | Are these cards sticky? | not needed | passed |
 | `D1.100` | rest.D1.m10 | They're seasoned. | They're seasoned! | not needed | passed |
+| `D1.105` | rest.D1.m11 | I owned a piece of a racehorse once. | I owned a piece of a racehorse once. | not needed | passed |
+| `D1.106` | rest.D1.m11 | Which piece? | Which piece? | not needed | passed |
+| `D1.107` | rest.D1.m11 | The slow piece. | The slow piece. | not needed | passed |
+| `D1.124` | rest.D1.m12 | Vince, you ever been in love? | Vince, you ever been in love? | not needed | passed |
+| `D1.125` | rest.D1.m12 | Once. | once. | not needed | passed |
+| `D1.126` | rest.D1.m12 | What happened? | What happened? | not needed | passed |
+| `D1.127` | rest.D1.m12 | She testified. | She testified. | not needed | passed |
+| `D1.149` | rest.D1.m13 | I'm a great dancer, ask anybody. | I'm a great dancer. Ask anybody. | not needed | passed |
+| `D1.150` | rest.D1.m13 | I asked. | I asked. | not needed | passed |
+| `D2.109` | rest.D2.m06 | Vince, tell the new guy about the boat. | Vince, tell the new guy about the boat! | not needed | passed |
+| `D2.110` | rest.D2.m06 | No. | No. | not needed | passed |
+| `D2.111` | rest.D2.m06 | Come on, it's a great story. | Come on, it's a great story! | not needed | passed |
+| `D2.112` | rest.D2.m06 | There was a boat. Now there isn't. | There was a boat, now there isn't. | not needed | passed |
+| `D2.113` | rest.D2.m06 | He tells it better when he's had a few. | He tells it better when he's had a few. | not needed | passed |
+| `D2.114` | rest.D2.m06 | No he doesn't. That was the long version. | No, he doesn't. That was the long version. | not needed | passed |
+| `D3.08` | rest.D3.m02 | Where was I? | Where was I? | not needed | passed |
+| `D3.09` | rest.D3.m02 | Lying. | Lying | not needed | passed |
+| `D3.27` | rest.D3.m06 | You believe me, right, pal? | You believe me, right pal? | not needed | passed |
+| `D3.30` | rest.D3.m06 | He believes me, I can tell. He's got honest eyes. | He believes me, I can tell. He's got honest eyes. | not needed | passed |
+| `E1.01` | rest.E1.m01 | There he is! Guys, this is my buddy I was telling you about. | There he is! Guys, this is my buddy I was telling you about! | not needed | passed |
+| `E1.02` | rest.E1.m01 | The one with the money? | The one with the money? | not needed | passed |
+| `E1.03` | rest.E1.m01 | The one who... yeah, that one. | The one who... yeah, that one. | not needed | passed |
+| `E1.04` | rest.E1.m01 | Sit! You're sitting, good. I'm Sal — my bar, my table, my deck. | Sit! You're sitting. Good. I'm Sal. My bar, my table, my deck. | not needed | passed |
+| `E1.05` | rest.E1.m01 | That's Vince. | That's Vince. | not needed | passed |
+| `E1.07` | rest.E1.m01 | The kid you know. Sorry about that. | The kid you know. Sorry about that. | not needed | passed |
+| `E1.08` | rest.E1.m01 | Uncle Sal! | Hahaha, Uncle Sal! | not needed | passed |
+| `E1.09` | rest.E1.m01 | Kid, your friend got a name? | Kid, your friend got a name? | not needed | passed |
+| `E1.10` | rest.E1.m01 | Sure he's got a name. | Sure, he's got a name. | not needed | passed |
+| `E1.11` | rest.E1.m01 | What is it? | What is it? | not needed | passed |
+| `E1.12` | rest.E1.m01 | I just call him pal. | I just call him pal. | not needed | passed |
+| `E1.13` | rest.E1.m01 | New guy it is. | New guy it is! | not needed | passed |
+| `E4.04` | rest.E4.m01 | You know something, new guy? You're alright. | You know something, new guy? You're alright. | not needed | passed |
+| `E4.05` | rest.E4.m01 | He's alright. | He's alright. | not needed | passed |
+| `E4.06` | rest.E4.m01 | I told you he's alright! | I told you he's alright! | not needed | passed |
+| `A1.06` | rest9 | Ten bucks buys you five cards and a dream. | Ten bucks buys you five cards and a dream. | not needed | passed |
 | `A1.10` | rest9 | One stack past the line, new guy. | One stack past the line, new guy. | not needed | passed |
 | `A1.11` | rest9 | We're all waiting on your ten, new guy. | We're all waiting on your 10, new guy. | not needed | passed |
 | `A2.07` | rest9 | Fresh hand, fresh chance to lose to me. | Fresh hand, fresh chance to lose to me! | not needed | passed |
@@ -140,23 +207,28 @@ None.
 | `A5.26` | rest9 | One for the new guy. | One for the new guy. | not needed | passed |
 | `A5.28` | rest9 | Three for the new guy. | Three for the new guy. | not needed | passed |
 | `A5.31` | rest9 | New guy stands pat. Somebody likes his cards. | New guy stands pat. Somebody likes his cards. | not needed | passed |
+| `A5.32` | rest9 | Three's the limit, new guy. Take some back. | 3's the limit, new guy. Take some back. | Three's the limit, new guy. Take some back. | passed |
 | `A6.01` | rest9 | Check. | Check. | not needed | passed |
 | `A6.04` | rest9 | I'll check — for now. | I'll check, for now. | not needed | passed |
 | `A6.05` | rest9 | Check. | Check. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A6.07` | rest9 | Nothing from me. | Nothing from me. | not needed | passed |
 | `A6.08` | rest9 | Check. | Check! | not needed | passed |
 | `A6.12` | rest9 | Bet. | Bet. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
+| `A6.18` | rest9 | Bet. | Bet. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A6.23` | rest9 | Bet! | That! | Bet! | passed |
 | `A6.29` | rest9 | Call. | Call. | not needed | passed |
+| `A6.33` | rest9 | I'm in, it's all my money anyway. You're just holding it. | I'm in. It's all my money anyway. You're just holding it. | not needed | passed |
 | `A6.39` | rest9 | Call. | Call. | not needed | passed |
 | `A6.45` | rest9 | Raise. | RAISE | not needed | passed |
 | `A6.50` | rest9 | Raise. | Raise. | not needed | passed |
 | `A6.54` | rest9 | Raise! | RAISE! | not needed | passed |
 | `A6.58` | rest9 | Again, and that's the cap. | Again, and that's the cap! | not needed | passed |
+| `A6.63` | rest9 | Raise it again, I'm not scared. I'm a little scared. | Raise it again! I'm not scared. I'm a little scared. | not needed | passed |
 | `A6.64` | rest9 | Fold. | Fold. | not needed | passed |
 | `A6.70` | rest9 | Fold. | Fold. | not needed | passed |
 | `A6.73` | rest9 | Not this one. | Not this one. | not needed | passed |
 | `A6.76` | rest9 | Fold. | Ugh... Ugh... Fold. | not needed | passed |
+| `A6.82` | rest9 | Folding, mark the calendar. | Folding, mark the calendar. | not needed | passed |
 | `A7.05` | rest9 | Moment of truth. | Moment of truth. | not needed | passed |
 | `A7.06` | rest9 | Kid takes it. | Kid takes it. | not needed | passed |
 | `A7.07` | rest9 | Pot goes to the kid. Unbelievable. | Pot goes to the kid. Unbelievable. | not needed | passed |
@@ -164,35 +236,78 @@ None.
 | `A7.10` | rest9 | New guy takes it. | New guy takes it. | not needed | passed |
 | `A7.11` | rest9 | Pot's yours, new guy. Rake it in. | Pot's yours, new guy! Rake it in! | not needed | passed |
 | `A7.12` | rest9 | Mine. | Mine. | not needed | passed |
+| `A7.13` | rest9 | Dealer wins, funny how that works. | Dealer wins. Funny how that works. | not needed | passed |
 | `A7.19` | rest9 | Same hand, high card settles it. | Same hand, high card settles it. | not needed | passed |
 | `A8.01` | rest9 | New guy's got nothing. | New guy's got nothing. | not needed | passed |
 | `A8.05` | rest9 | Two pair over here. | Two pair over here. | not needed | passed |
 | `A8.07` | rest9 | Three of a kind. New guy's got trips. | Three of a kind. New guy's got trips. | not needed | passed |
+| `A9.01` | rest9 | Nothing! I had nothing and I'd do it again. | Nothing! I had nothing and I'd do it again! | not needed | passed |
 | `A9.03` | rest9 | Nothing. | Nothing. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
+| `A9.05` | rest9 | I got nothing, but I looked good doing it. | I got nothing, but I looked good doing it. | not needed | passed |
 | `A9.09` | rest9 | Pair. | Pear. | PAIR | passed |
 | `A9.11` | rest9 | Pair! | PAIR! | not needed | passed |
 | `A9.13` | rest9 | Two pair. | Two pair! | not needed | passed |
 | `A9.17` | rest9 | Two pair, baby. | Two pair, baby! | not needed | passed |
 | `A9.20` | rest9 | Trips — count 'em. | Trips! Count'em! | not needed | passed |
 | `A9.22` | rest9 | Trips. | Trips. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
+| `A9.24` | rest9 | Trips! I got trips, look, trips! | Trips! I got trips! Look! Trips! | not needed | passed |
+| `A9.26` | rest9 | Straight. | Straight | not needed | passed |
+| `A9.30` | rest9 | Flush! They all match! | Flush they all match | not needed | passed |
+| `A9.32` | rest9 | Full house. Sorry. | Full House, sorry. | not needed | passed |
+| `A10.06` | rest9 | I'll take that. | I'll take that. | not needed | passed |
 | `A10.08` | rest9 | Yes! | Yes! | not needed | passed |
+| `A10.13` | rest9 | Look at that pile. That's a boat payment. | Look at that pile! That's a boat payment! | not needed | passed |
 | `A10.20` | rest9 | I'm rich — temporarily. | I'm rich, temporarily. | not needed | passed |
+| `A10.27` | rest9 | Hm. | Hmm | not needed | passed |
 | `A10.38` | rest9 | Damn. | Damn. | not needed | passed |
 | `A10.39` | rest9 | Well played. | Well played. | not needed | passed |
+| `A11.07` | rest9 | I was testing you. | I was testing you. | not needed | passed |
+| `A11.11` | rest9 | Okay, so — I was lying. | Okay, so... I was lying. | not needed | passed |
+| `A12.04` | rest9 | Don't ask. | Don't ask. | not needed | passed |
 | `B1.01` | rest9 | New guy checks. | New guide checks. | New Guy Checks! | passed |
 | `B1.03` | rest9 | Check from the quiet one. | Check from the quiet one! | not needed | passed |
+| `B1.06` | rest9 | Bet from the new guy. Look at him go. | Bet from the new guy! Look at him go! | not needed | passed |
 | `B1.07` | rest9 | New guy calls. | New Guy Calls | not needed | passed |
 | `B1.09` | rest9 | New guy pays to see it. | New guy pays to see it! | not needed | passed |
 | `B1.10` | rest9 | New guy raises. | New guy raises. | not needed | passed |
 | `B1.11` | rest9 | Raise from the new guy! | RAISE FROM THE NEW GUY! | not needed | passed |
 | `B1.13` | rest9 | New guy's out. | New guys out. | not needed | passed |
+| `B1.15` | rest9 | Folded. Smart or scared, can't tell yet. | Folded smart or scared can't tell yet | not needed | passed |
+| `B2.04` | rest9 | Nice one, pal. | Nice one, pal. | not needed | passed |
+| `B3.01` | rest9 | Tough break, pal. | Tough break, pal. | not needed | passed |
 | `B3.09` | rest9 | You're due, pal. You're so due. | You're due, pal. You're so due. | not needed | passed |
+| `B5.07` | rest9 | Pal, no, pal... okay, pal, yes! | Pal, no, Pal! Okay, Pal, yes! | not needed | passed |
 | `B6.01` | rest9 | On you, new guy. | On you, new guy. | not needed | passed |
+| `B6.04` | rest9 | Today, new guy. | Today, new guy. | not needed | passed |
+| `B6.06` | rest9 | The cards won't change. | The cards won't change. | not needed | passed |
+| `B7.01` | rest9 | I can see your cards. | I can see your cards. | not needed | passed |
+| `B8.01` | rest9 | Private. | Private. | not needed | passed |
 | `B10.01` | rest9 | Not your turn, new guy. | Not your turn, new guy. | not needed | passed |
+| `C2.10` | rest9 | Obliged. | obliged. | not needed | passed |
+| `C7.02` | rest9 | Wrong game, new guy. | Wrong game new guy | not needed | passed |
+| `C11.01` | rest9 | What? | What? | not needed | passed |
+| `C11.06` | rest9 | Help you? | Help you? | not needed | passed |
+| `C11.08` | rest9 | Still looking. | Still looking. | not needed | passed |
+| `C11.15` | rest9 | Kid! Don't tell him! | KID! Don't tell him! | not needed | passed |
+| `C12.01` | rest9 | Going somewhere? | Going somewhere? | not needed | passed |
 | `D3.01` | rest9 | Anyway. | Anyway... | not needed | passed |
 | `D3.04` | rest9 | Where was I? | Where was I? | not needed | passed |
 | `D3.07` | rest9 | Anyway. | ...anyway. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
+| `D3.10` | rest9 | Kid, finish the story. | Kid, finish the story. | not needed | passed |
+| `D5.08` | rest9 | Kid, you're humming. | Ahem, kid, you're humming. | not needed | passed |
+| `E2.01` | rest9 | See the line on the felt? Push one stack past it. That's your ante. | See the line on the felt push one stack past it. That's your auntie | See the line on the felt? Push one stack past it. That's your ante. | passed |
+| `E2.02` | rest9 | On you. Knock on the table to check. Push a stack past the line to bet. | on you. Knock on the table to check. Push a stack past the line to bet. | not needed | passed |
+| `E4.07` | rest9 | New guy, same time next week. That wasn't a question. | New guy, same time next week, that wasn't a question. | not needed | passed |
 | `E4.08` | rest9 | Here. | Here. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
+| `E4.09` | rest9 | See that, pal? Vince gave you the peanuts. He never gives anybody the peanuts. | See that, pal? Vince gave you the peanuts. He never gives anybody the peanuts. | not needed | passed |
+| `E9.01` | rest9 | Leaving? With my money? | leaving with my money? | not needed | passed |
+| `F1.03` | rest9 | (no words: a cue or a wordless sound) | HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA | not needed | passed |
+| `F1.04` | rest9 | (no words: a cue or a wordless sound) | HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA | not needed | passed |
+| `F1.31` | rest9 | (no words: a cue or a wordless sound) | Hahahaha | not needed | passed |
+| `F1.32` | rest9 | (no words: a cue or a wordless sound) | HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA | not needed | passed |
+| `F1.33` | rest9 | (no words: a cue or a wordless sound) | hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah Hahahahah Hahahahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah | not needed | passed |
+| `F1.34` | rest9 | (no words: a cue or a wordless sound) | Ha ha ha ha ha ha ha! | not needed | passed |
+| `F1.35` | rest9 | (no words: a cue or a wordless sound) | Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah Hahahahah Hahahahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah | not needed | passed |
 | `D2.01` | weather | Did I ever tell you guys I dated the weather girl? Channel nine. | Did I ever tell you guys I dated the Weather Girl? Channel 9! | not needed | passed |
 | `D2.03` | weather | True story, six weeks. And when she pointed at the map on TV? That was a signal — for me. | True story six weeks and when she pointed at the map on TV, that was a signal for me | not needed | passed |
 | `D2.05` | weather | Like if she pointed at the coast, that meant she was thinking about me. | Like if she pointed at the coast, that meant she was thinking about me. | not needed | passed |

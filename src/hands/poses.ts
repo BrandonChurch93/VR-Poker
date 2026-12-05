@@ -4,11 +4,12 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
 import { gripFor, type Grip } from "./grips";
-import { add, cross, norm, qAxis, qConj, qMul, rot, scale, sub } from "./math";
+import { add, cross, dot, len, norm, qAxis, qConj, qMul, rot, scale, sub } from "./math";
 import type { ThingShape } from "./port";
 import { HAND, handPoints, qFacing } from "./skeleton";
 import { shoulderOf } from "./sleeve";
 import { watchSpots, type WatchItem } from "./watch";
+import { watchButton } from "./watch-seat";
 import { handsTuning as T } from "./tuning";
 
 export interface HandPose {
@@ -130,6 +131,67 @@ export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Ve
   const p: Vec3 = [sideX(side) * 0.1, c.seat.tableHeightM + 0.17, 0.44];
   return { p, q: qFacing([0, 1, 0], norm([eyes[0] - p[0], 0.25 * (eyes[1] - p[1]), eyes[2] - p[2]])), ...closedFor(grip) };
 };
+/**
+ * THE PINCH THAT DRAWS ONE CARD OUT OF A FAN THE OTHER HAND HOLDS UP (ruling B650, 3). The hand comes to the card's top
+ * edge from the player's own side of it and from below his eyes: its fingers point level across to the card and
+ * partly away from him, so the hand reaches in from his side of the fan as his forearm does; the index goes over the
+ * card's top edge onto its face and the thumb behind it (the same faces the card's own grip has). The point of the
+ * pinch is a little inside the top edge on the card's own middle line. The index is already curled as the grip has
+ * it when the hand comes in and the last three fingers hang loose (straight, they would stand through the fan); the
+ * card is drawn out up its own length before anything else.
+ * The numbers were chosen by measure over every card of a held fan of five: the gap to the hand that holds the fan,
+ * the gap of every part of the hand but the two that pinch to the other four cards, the bend the wrist is asked
+ * for, and the wrist's height over the card's top edge.
+ */
+export const PULL = {
+  /** The pinch: this far inside the card's top edge, on the card's own middle line, metres. */
+  inFromTopM: 0.01,
+  /** The fingers: this far up from the level in the faces' plane, and this far out of that plane away from the player, degrees. */
+  riseDeg: 5,
+  awayDeg: 30,
+  /** The palm: turned this far about the fingers from square to the card's face (the little finger's side toward the player), degrees. */
+  rollDeg: 45,
+  /** The last three fingers as the hand comes in: loose, not yet closed (a hand that comes in closed takes nothing). */
+  looseCurl: 0.3,
+  /** The card is drawn out this far up its own length and this far back to the hand's own side, metres. */
+  outM: 0.08,
+  asideM: 0.035,
+  /** The wrist is never higher than the card's top edge plus this, metres (the ruling's number). */
+  wristOverTopMaxM: 0.06,
+} as const;
+export const pullPose = (side: HandSide, card: ThingShape): { pose: HandPose; closed: { pinch: number; curl: FiveFingers }; away: Vec3; at: Vec3; topY: number } => {
+  const grip = gripFor(side, card);
+  const face = rot(card.q, [0, 1, 0]);
+  const top = rot(card.q, [0, 0, -1]); // up the card
+  const wide = rot(card.q, [1, 0, 0]);
+  const long = card.halfLength ?? card.radius; // half its length
+  const half = card.radius; // half its width
+  // level across the faces, to the right of one who looks at them; a card lying flat has no such line: the room's own
+  let across = cross([0, 1, 0], face);
+  across = len(across) < 1e-6 ? [1, 0, 0] : norm(across);
+  const rise = (PULL.riseDeg * Math.PI) / 180;
+  const out = (PULL.awayDeg * Math.PI) / 180;
+  // from the hand's own side toward the card, in the faces' plane; then turned out of it, away from the player
+  const inPlane = norm(add(scale(across, -sideX(side) * Math.cos(rise)), scale(cross(face, across), Math.sin(rise))));
+  const fingers = norm(add(scale(inPlane, Math.cos(out)), scale(face, -Math.sin(out))));
+  const square = norm(sub(face, scale(fingers, dot(face, fingers))));
+  const roll = (PULL.rollDeg * Math.PI) / 180;
+  const q = qFacing(fingers, add(scale(square, Math.cos(roll)), scale(cross(fingers, square), Math.sin(roll))));
+  // on the card's own middle line: a tracked hand's pinch takes the card whose middle is nearest, and at a corner
+  // that is the next card's
+  const at = add(card.p, scale(top, long - PULL.inFromTopM));
+  // the index's tip, curled as the grip has it, lies on the card's face there
+  const indexTip = handPoints(side, { p: [0, 0, 0], q: [0, 0, 0, 1] }, grip.pinch, grip.curl).tips[1];
+  const corners = [1, -1].map((k) => add(card.p, add(scale(top, long), scale(wide, k * half)))[1]);
+  return {
+    pose: { p: sub(add(at, scale(face, HAND.tipRadius + card.halfHeight)), rot(q, indexTip)), q, pinch: 0, curl: [CURLS.open[0], grip.curl[1], PULL.looseCurl, PULL.looseCurl, PULL.looseCurl] },
+    // the reader of tracked hands knows a pinch by the thumb's and the index's tips coming together
+    closed: { pinch: 1, curl: [CURLS.pinchRest[0], CURLS.pinchRest[1], grip.curl[2], grip.curl[3], grip.curl[4]] },
+    away: add(scale(top, PULL.outM), scale(inPlane, -PULL.asideM)),
+    at,
+    topY: Math.max(...corners),
+  };
+};
 /** A thing turned to face the men: the card fan's faces straight down the table from the player, the hand raised nearer his shoulder so the wrist bends no more than a living one. */
 export const showPose = (side: HandSide, c: ShowcaseConfig, grip: Grip): HandPose => {
   if (grip.up) return fanUp(side, grip, [sideX(side) * FAN_UP.show.out, c.seat.tableHeightM + FAN_UP.show.above, FAN_UP.show.z], [0, 0, -1], FAN_UP.showLeanDeg[side]);
@@ -168,8 +230,12 @@ export const watchPose = (_c: ShowcaseConfig, eyes: Vec3): HandPose => {
 };
 /** The right hand pointing, its index tip `off` metres above a spot of the watch (in the left wrist's frame). `ready`: drawn back to the player's side first. */
 export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, off: number, ready = false): HandPose => {
-  const spot = watchSpots(c)[item].at;
-  const target = add(leftWrist.p, rot(leftWrist.q, [spot[0], spot[1] + 0.01 + off, spot[2]]));
+  const spot = watchSpots(c, leftWrist)[item].at;
+  // off the spot along the way out of what is pressed: the watch's own face (it rides the sleeve's bone, which bends
+  // against the hand), the back of the wrist for the help's two items
+  const out: Vec3 = item === "watch" ? watchButton(leftWrist, c).out : [0, 1, 0];
+  const lift = 0.01 + off;
+  const target = add(leftWrist.p, rot(leftWrist.q, [spot[0] + out[0] * lift, spot[1] + out[1] * lift, spot[2] + out[2] * lift]));
   const back = rot(leftWrist.q, [0, 1, 0]);
   const along = rot(leftWrist.q, [0, 0, -1]);
   // The finger comes onto the back of the wrist from the side of the eyes; the curled fingers hang on the
