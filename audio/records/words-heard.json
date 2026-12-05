@@ -15172,6 +15172,58 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 1:19 AM MT",
    "file": "out/work/sound/rest-cuts/A1.01.take1/A1.01.wav"
+  },
+  "f4e4c15872d5a40f124e032ddfafba47e28e16a02a9c5b1f0cc648f7732afe08:small.en": {
+   "text": "Moment of truth.",
+   "words": [
+    {
+     "w": "Moment",
+     "start": 0,
+     "end": 0.7,
+     "p": 0.879
+    },
+    {
+     "w": "of",
+     "start": 0.7,
+     "end": 1.14,
+     "p": 0.955
+    },
+    {
+     "w": "truth.",
+     "start": 1.14,
+     "end": 1.58,
+     "p": 0.695
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:19 AM MT",
+   "file": "audio/voice/source/A7.05.take1.wav"
+  },
+  "06df0a8eb7334f626abf4d94adfe2f50e718df93a3b263f382a215fa5044fd14:small.en": {
+   "text": "Moment of truth.",
+   "words": [
+    {
+     "w": "Moment",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.819
+    },
+    {
+     "w": "of",
+     "start": 0.56,
+     "end": 0.96,
+     "p": 0.956
+    },
+    {
+     "w": "truth.",
+     "start": 0.96,
+     "end": 1.4,
+     "p": 0.648
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:19 AM MT",
+   "file": "out/work/sound/rest-cuts/A7.05.take1/A7.05.wav"
   }
  },
  "rows": {
@@ -19545,6 +19597,48 @@
    "remake": false,
    "listenFirst": true,
    "by": "both hearings",
+   "when": "Dec 5, 2026, 1:19 AM MT"
+  },
+  "A7.05": {
+   "id": "A7.05",
+   "piece": "rest9",
+   "take": "A7.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Moment of truth.",
+   "cut": {
+    "file": "audio/voice/source/A7.05.take1.wav",
+    "start": 0.18,
+    "end": 2.32
+   },
+   "sha256": "06df0a8eb7334f62",
+   "first": {
+    "model": "small.en",
+    "heard": "Moment of truth.",
+    "pass": true,
+    "want": [
+     "moment",
+     "of",
+     "truth"
+    ],
+    "got": [
+     "moment",
+     "of",
+     "truth"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
    "when": "Dec 5, 2026, 1:19 AM MT"
   }
  }
