@@ -27,6 +27,9 @@ Clock readings are Mountain Time.
 4. Hair-like triangles are split into pieces joined across shared points. The largest is the hair of the head. A piece in the brows' box is a brow, in the moustache's box the moustache, in an eye's box the eye. A small one elsewhere on the face goes to what lies round it. Any other piece takes the kind most triangles round it have.
 5. What is still not told takes the kind most of its neighbours have, in rounds.
 6. A joined piece of skin or cloth that is not the largest of its kind and is not on the face takes the kind round it.
+(Added with Vince and Sal, 12:46 PM; Donnie's kinds were run again with the changed tool and came out the same triangle for triangle, MEASURED.)
+A cloth of skin-like colour is told by his roughness picture where a number is given for it (`clothRoughLeast`: Vince's roll-neck, Sal's shirt). A dark piece of some size below the cloth's top is cloth whatever lies round it (Sal's tie). A hair-like piece with nothing told round it is asked again after step 5 (the hollows of Vince's ears went to skin this way).
+
 7. Lip: skin in a box under the moustache that is redder or less rough than `lipRoughMost`; only the largest joined piece stays.
 8. Light triangles in the upper half that are not on the front lie inside the head: left as not told.
 
@@ -60,6 +63,57 @@ Weak, said plainly:
 
 - The lip is the weakest kind: told by redness and roughness in a box, its lower edge is ragged and its sides reach as far as the moustache's ends (STATED from `donnie.kinds.face.jpg`).
 - The eye is the white and the dark of the eye inside the whites' box; the lids are skin. The eye's edge was not checked closer than the face drawing.
-- The chain's piece holds a band of metal triangles that runs straight across under the shirt's surface from one corner of the chain to the other (STATED from the chest drawing at close range; it does not show in his own colours). Where a zip's tooth touches the chain it stays chain.
+- CORRECTED at 12:46 PM: the band of metal triangles in the chain's piece that runs straight across from one corner of the chain to the other is NOT under the shirt. MEASURED (for its middle part, |x| < 0.06, y > 0.08, 6,819 triangles): none of it has cloth in front of it; its colour in his colour picture is (225, 200, 196), the shirt's ((227, 201, 197) just above it); its metal in his metal picture is 201, the chain's (203), where the shirt's is 2. So it lies at the surface, wearing the shirt's colour and the chain's metal, and it cannot be told by a place under the cloth. It is left as chain. It could be told by colour (not yellow) if that is wanted. `donnie.chain_behind_cloth.png`: the chain's triangles from the front, yellow = no cloth in front, blue = cloth in front by less than 0.005 units, pink = by more (14,468 triangles, at the two corners where the chain goes behind the jacket's edge, and a few at the bottom).
+- Where a zip's tooth touches the chain it stays chain.
 - The stubble's dots on the cheeks and neck are skin.
-- The numbers are Donnie's. Vince's and Sal's files need their own (a first run of Vince with these numbers called his jacket hair).
+- The numbers are Donnie's. Vince's and Sal's files have their own, below.
+
+## Vince (`vince_head_tripo_e754451b.glb`), run at 12:43 PM
+
+Numbers that differ from Donnie's (`vince.set.json`): roughSplit 113, clothRoughLeast 170, and for the lip lipY [-1.0, -0.83], lipXMost 0.44, lipRedOverGreenLeast 81, lipRoughMost 0.
+
+MEASURED: sha256 `7c04bca4...5af6`, as in his list. 2,531,473 points (2,499,863 welded), 4,999,726 triangles. Box x -0.4725 to 0.4725, y 0 to 1.0, z -0.3545 to 0.3545.
+
+| kind | grey | triangles | share of triangles | share of area |
+|---|---|---|---|---|
+| skin | 28 | 886,818 | 17.74% | 27.26% |
+| hair of the head | 56 | 2,066,717 | 41.34% | 30.54% |
+| brow | 84 | 75,187 (two pieces 32,562 and 42,232) | 1.50% | 0.69% |
+| moustache | 112 | 0 | | |
+| eye | 140 | 12,833 | 0.26% | 0.24% |
+| lip | 168 | 11,125 | 0.22% | 0.21% |
+| cloth | 196 | 1,946,203 | 38.93% | 41.06% |
+| chain | 224 | 0 | | |
+| not told | 255 | 843 | 0.02% | 0.01% |
+
+- MEASURED: eyes at (0.1137, 0.6041, 0.2126) his left and (-0.1318, 0.5995, 0.2042) his right, 0.2455 apart.
+- MEASURED: his hair and his jacket are the same colour (hair about (39, 27, 38), jacket about (41, 28, 39)); they are told apart by his roughness picture alone: the hair's roughness lies 102 to 110, the jacket's 118 to 126, with a dip at 112 to 114 (19,773 dark triangles in that step against 671,109 and 395,467 at the two peaks). The split is 113. This gap is narrow.
+- MEASURED: the hair of the head is one joined piece of 96.89% of the hair-like area; between it and the jacket lies the neck's skin all round (STATED from the back and side drawings).
+- MEASURED: the roll-neck has a skin-like colour (about (177, 125, 110)) and is told by roughness: 242 to 251 against the skin's 80 to 103; the split is 170.
+- MEASURED: 2,695 hair-like triangles (the hollows of the ears) went to skin, 11,518 to cloth.
+- Weak: the lip. His lips are hardly redder than his skin (red over green 82 to 87 at the mouth against 72 to 82 round it); the lip kind is a thin band at the mouth's line. The eye as for Donnie.
+
+## Sal (`sal_head_tripo_d1bfb1bd.glb`), run at 12:43 PM
+
+Numbers that differ from Donnie's (`sal.set.json`): darkMax 145, roughSplit 210, clothRoughLeast 190, moustacheXMost 0 (no moustache), and for the lip lipY [-1.14, -0.92], lipRedOverGreenLeast 71, lipRoughMost 0.
+
+MEASURED: sha256 `cafbfc00...89cc`, as in his list. 2,533,952 points (2,499,942 welded), 4,999,882 triangles. Box x -0.5 to 0.5, y 0 to 0.7091, z -0.3426 to 0.3426.
+
+| kind | grey | triangles | share of triangles | share of area |
+|---|---|---|---|---|
+| skin | 28 | 1,487,397 | 29.75% | 28.60% |
+| hair of the head | 56 | 930,558 | 18.61% | 7.22% |
+| brow | 84 | 86,704 (two pieces 48,255 and 38,274) | 1.73% | 0.48% |
+| moustache | 112 | 0 | | |
+| eye | 140 | 13,818 | 0.28% | 0.14% |
+| lip | 168 | 20,811 | 0.42% | 0.23% |
+| cloth | 196 | 2,457,786 | 49.16% | 63.30% |
+| chain | 224 | 0 | | |
+| not told | 255 | 2,808 | 0.06% | 0.03% |
+
+- MEASURED: eyes at (0.0793, 0.4929, 0.2486) his left and (-0.0839, 0.4910, 0.2489) his right, 0.1632 apart.
+- MEASURED: his hair is brown (about (110, 66, 72), roughness 150 to 190); his suit is darker (about (86, 50, 69), roughness 240 to 256). The split is 210. The hair is lighter than Donnie's, so the dark line is 145.
+- MEASURED: the hair of the head is one joined piece (the ring round the back from temple to temple; the crown is skin), 72.49% of the hair-like area. The rest of the hair-like area is the tie (dark red, roughness 122 to 146, like hair by the numbers): 154,461 triangles went to cloth by the rule of a dark piece below the cloth's top.
+- MEASURED: the shirt is cream (about (208, 159, 136) to (230, 188, 163)), close to his skin in colour, and is told by roughness: 190 and over against the skin's 120 to 150.
+- STATED from `sal.kinds.chest.jpg`: a few skin-coloured specks stay on the collar's edges and on the tie's knot; the nostrils' shadow under the nose shows as a dot of not told.
+- Weak: the lip (a band at the mouth's line, the lower lip mostly). The eye as for Donnie. Light streaks in the brows were given to the brow by their neighbours.

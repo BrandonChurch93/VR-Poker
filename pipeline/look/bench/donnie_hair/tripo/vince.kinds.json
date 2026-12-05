@@ -1,0 +1,207 @@
+{
+ "file": "vince_head_tripo_e754451b.glb",
+ "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+ "sha256AsInHisList": true,
+ "perTriangle": {
+  "file": "vince.kinds.tri.npz",
+  "array": "kind",
+  "numbers": {
+   "none": 0,
+   "skin": 1,
+   "hair": 2,
+   "brow": 3,
+   "moustache": 4,
+   "eye": 5,
+   "lip": 6,
+   "cloth": 7,
+   "chain": 8,
+   "notTold": 9
+  }
+ },
+ "points": 2531473,
+ "pointsWelded": 2499863,
+ "triangles": 4999726,
+ "box": [
+  [
+   -0.4724833369255066,
+   0.0,
+   -0.3545103669166565
+  ],
+  [
+   0.4724833369255066,
+   1.0,
+   0.3545103669166565
+  ]
+ ],
+ "frame": "the file's own: y up, the face toward +z, his left at +x; lengths in the file's units",
+ "kinds": {
+  "skin": {
+   "grey": 28,
+   "triangles": 886818,
+   "shareOfTriangles": 0.17737,
+   "shareOfArea": 0.27259
+  },
+  "hair": {
+   "grey": 56,
+   "triangles": 2066717,
+   "shareOfTriangles": 0.41337,
+   "shareOfArea": 0.30536
+  },
+  "brow": {
+   "grey": 84,
+   "triangles": 75187,
+   "shareOfTriangles": 0.01504,
+   "shareOfArea": 0.00688
+  },
+  "moustache": {
+   "grey": 112,
+   "triangles": 0,
+   "shareOfTriangles": 0.0,
+   "shareOfArea": 0.0
+  },
+  "eye": {
+   "grey": 140,
+   "triangles": 12833,
+   "shareOfTriangles": 0.00257,
+   "shareOfArea": 0.00236
+  },
+  "lip": {
+   "grey": 168,
+   "triangles": 11125,
+   "shareOfTriangles": 0.00223,
+   "shareOfArea": 0.00206
+  },
+  "cloth": {
+   "grey": 196,
+   "triangles": 1946203,
+   "shareOfTriangles": 0.38926,
+   "shareOfArea": 0.41064
+  },
+  "chain": {
+   "grey": 224,
+   "triangles": 0,
+   "shareOfTriangles": 0.0,
+   "shareOfArea": 0.0
+  },
+  "notTold": {
+   "grey": 255,
+   "triangles": 843,
+   "shareOfTriangles": 0.00017,
+   "shareOfArea": 0.0001
+  }
+ },
+ "picture": {
+  "file": "vince.kinds.2048.png",
+  "size": 2048,
+  "lies": "row 0 is v = 0 and column 0 is u = 0, as his own three pictures lie; grey 0 = no triangle there",
+  "texelsWithATriangle": 0.669,
+  "bledOutwardPx": 2
+ },
+ "numbers": {
+  "darkMax": 125,
+  "roughSplit": 113,
+  "lightMin": 150,
+  "lightRedOverBlueMost": 80,
+  "pinkRedOverGreenLeast": 38,
+  "goldRedOverBlueLeast": 95,
+  "goldRedOverGreenMost": 62,
+  "metalLeast": 110,
+  "zipRedOverBlueMost": 45,
+  "clothRoughLeast": 170,
+  "eyeUpperShare": 0.5,
+  "browY": [
+   0.08,
+   0.75
+  ],
+  "browX": [
+   0.1,
+   1.35
+  ],
+  "moustacheY": [
+   -1.45,
+   -0.5
+  ],
+  "moustacheXMost": 0.35,
+  "lipY": [
+   -1.0,
+   -0.83
+  ],
+  "lipXMost": 0.44,
+  "lipRedOverGreenLeast": 81,
+  "lipRoughMost": 0,
+  "faceZShare": 0.45,
+  "pieceLeastArea": 2e-05,
+  "rounds": 6
+ },
+ "found": {
+  "eyes": {
+   "hisLeft": [
+    0.1137,
+    0.6041,
+    0.2126
+   ],
+   "hisRight": [
+    -0.1318,
+    0.5995,
+    0.2042
+   ],
+   "distance": 0.2455,
+   "whiteTriangles": 7014
+  },
+  "hairLikePieces": {
+   "pieces": 624,
+   "largestShareOfHairLikeArea": 0.9689,
+   "brows": [
+    {
+     "middle": [
+      -0.1403,
+      0.7015,
+      0.2165
+     ],
+     "triangles": 32562
+    },
+    {
+     "middle": [
+      0.1271,
+      0.7108,
+      0.2258
+     ],
+     "triangles": 42232
+    }
+   ],
+   "moustache": [],
+   "inAnEye": 2,
+   "smallOnTheFaceGivenBack": 3,
+   "otherPiecesCalledHair": {
+    "pieces": 616,
+    "triangles": 14213
+   },
+   "otherPiecesBecame": {
+    "trianglesByKind": {
+     "cloth": 11518,
+     "skin": 2695
+    },
+    "clothTopY": 0.3354
+   }
+  },
+  "strays": {
+   "skin": {
+    "pieces": 96,
+    "triangles": 16044,
+    "stayed": 0
+   },
+   "cloth": {
+    "pieces": 132,
+    "triangles": 5530,
+    "stayed": 0
+   }
+  },
+  "lipBox": {
+   "triangles": 11125
+  },
+  "whiteInsideTheHead": {
+   "triangles": 0,
+   "note": "light triangles in the upper half that are not on the front: they lie inside the head and are left as not told"
+  }
+ }
+}

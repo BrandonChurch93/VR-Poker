@@ -107,6 +107,7 @@
   "goldRedOverGreenMost": 62,
   "metalLeast": 110,
   "zipRedOverBlueMost": 45,
+  "clothRoughLeast": 256,
   "eyeUpperShare": 0.5,
   "browY": [
    0.08,
@@ -205,7 +206,7 @@
   "strays": {
    "skin": {
     "pieces": 156,
-    "triangles": 4716,
+    "triangles": 4728,
     "stayed": 0
    },
    "cloth": {

@@ -32,7 +32,7 @@ KINDS = ["none", "skin", "hair", "brow", "moustache", "eye", "lip", "cloth", "ch
 GREY = {"none": 0, "skin": 28, "hair": 56, "brow": 84, "moustache": 112, "eye": 140, "lip": 168, "cloth": 196, "chain": 224, "notTold": 255}
 K = {k: i for i, k in enumerate(KINDS)}
 DEFAULT = dict(darkMax=125, roughSplit=190, lightMin=150, lightRedOverBlueMost=80, pinkRedOverGreenLeast=38, goldRedOverBlueLeast=95, goldRedOverGreenMost=62,
-               metalLeast=110, zipRedOverBlueMost=45, eyeUpperShare=0.5, browY=[0.08, 0.75], browX=[0.1, 1.35], moustacheY=[-1.45, -0.5], moustacheXMost=0.35,
+               metalLeast=110, zipRedOverBlueMost=45, clothRoughLeast=256, eyeUpperShare=0.5, browY=[0.08, 0.75], browX=[0.1, 1.35], moustacheY=[-1.45, -0.5], moustacheXMost=0.35,
                lipY=[-1.32, -0.86], lipXMost=0.5, lipRedOverGreenLeast=84, lipRoughMost=158, faceZShare=0.45, pieceLeastArea=2e-5, rounds=6)
 
 
@@ -77,6 +77,7 @@ def kinds_of(F, cfg):
     kind[pink] = K["skin"]
     kind[light & ~upper] = K["cloth"]
     kind[gold & ~upper] = K["chain"]
+    kind[~dark & ~upper & (rough >= cfg["clothRoughLeast"])] = K["cloth"]   # a cloth of skin-like colour (a roll-neck) is told by its roughness; 256 = not used
     # the zip's teeth are metal too but not yellow: a joined metal piece whose middle colour is not yellow goes to the cloth
     ch = kind == K["chain"]
     if ch.any():
@@ -128,6 +129,7 @@ def kinds_of(F, cfg):
     # hair-like pieces that are not joined to the hair of the head and are not brow, moustache or eye: each takes the kind that most
     # triangles round it have; one that touches nothing is hair above the cloth's top and cloth below it
     other = (pk == K["hair"]); other[big] = False
+    waiting = np.zeros(len(kind), bool); waits = []; took = {}; clothTop = None
     if other.any():
         tri_other = np.zeros(len(kind), bool); tri_other[hairlike] = other[inv]
         nk = len(KINDS); cnt = np.zeros(nv * nk, np.int32); told = (kind != K["notTold"]) & ~tri_other
@@ -143,25 +145,45 @@ def kinds_of(F, cfg):
         touches_inside = np.zeros(len(ids), bool)
         for j in range(3):
             np.logical_or.at(touches_inside, inv, pin[W[hl, j]])
-        took = {}
+        took = {}; waits = []
         for i in np.nonzero(other)[0]:
-            if per[i].sum() > 0:
+            if cen[i, 1] < clothTop and a_[i] > cfg["pieceLeastArea"] and not touches_inside[i]:
+                pk[i] = K["cloth"]                                           # a dark piece of some size below the cloth's top (a tie) is cloth, whatever lies round it
+            elif per[i].sum() > 0:
                 pk[i] = int(per[i].argmax())
             elif touches_inside[i]:
                 pk[i] = K["notTold"]                                         # a dark piece joined to the white bits inside the head
             else:
-                pk[i] = K["hair"] if cen[i, 1] > clothTop else K["cloth"]
+                pk[i] = K["notTold"]; waits.append(int(i))                   # nothing told round it yet: asked again after the rounds below
+                continue
             took[KINDS[pk[i]]] = took.get(KINDS[pk[i]], 0) + int(n_[i])
-        kind[hairlike] = pk[inv]; inside = inside | (tri_other & (kind == K["notTold"]))
-        said["hairLikePieces"]["otherPiecesBecame"] = dict(trianglesByKind=took, clothTopY=round(clothTop, 4))
+        kind[hairlike] = pk[inv]
+        waiting = np.zeros(len(kind), bool); wsel = np.zeros(len(ids), bool); wsel[waits] = True; waiting[hairlike] = wsel[inv]
+        inside = inside | (tri_other & (kind == K["notTold"]) & ~waiting)
     # the dark of the eye that is not hair-like by roughness, and the lids' line inside the whites' box
     kind[in_eye(mid, 0.0) & dark] = K["eye"]
     # not told -> what most neighbours are, in rounds
     for _ in range(cfg["rounds"]):
-        nt = (kind == K["notTold"]) & ~inside
+        nt = (kind == K["notTold"]) & ~inside & ~waiting
         if not nt.any():
             break
         kind = vote(W, kind, nv, nt)
+    if waits:
+        nk = len(KINDS); cnt = np.zeros(nv * nk, np.int32); told = (kind != K["notTold"]) & ~waiting
+        for j in range(3):
+            cnt += np.bincount(W[told, j] * nk + kind[told], minlength=nv * nk).astype(np.int32)
+        cnt = cnt.reshape(nv, nk); hl = np.nonzero(hairlike)[0]; per = np.zeros((len(ids), nk), np.int64)
+        for j in range(3):
+            np.add.at(per, inv, cnt[W[hl, j]])
+        per[:, K["none"]] = 0
+        for i in waits:
+            pk[i] = int(per[i].argmax()) if per[i].sum() > 0 else (K["hair"] if cen[i, 1] > clothTop else K["cloth"])
+            took[KINDS[pk[i]]] = took.get(KINDS[pk[i]], 0) + int(n_[i])
+            if per[i].sum() == 0:
+                took["touchedNothing"] = took.get("touchedNothing", 0) + int(n_[i])
+        kind[waiting] = pk[inv][waiting[hairlike]]
+    if other.any():
+        said["hairLikePieces"]["otherPiecesBecame"] = dict(trianglesByKind=took, clothTopY=round(clothTop, 4))
     # strays: a joined piece of skin or of cloth that is not the largest of its kind and does not lie on the face takes the kind most
     # triangles round it have (cream cloth that reads pink, dark rough bits in the hair)
     uu = (mid[:, 0] - mx) / d; vv = (mid[:, 1] - ey) / d
@@ -265,15 +287,20 @@ def main():
     rows = {k: dict(grey=GREY[k], triangles=int((kind == i).sum()), shareOfTriangles=round(float((kind == i).mean()), 5), shareOfArea=round(float(F["area"][kind == i].sum() / tot), 5))
             for i, k in enumerate(KINDS) if k != "none"}
     import hashlib
-    h = hashlib.sha256()
-    with open(a.file, "rb") as f:
-        for blk in iter(lambda: f.read(1 << 24), b""):
-            h.update(blk)
+    kept = D + "sha256.txt"                                                 # the file's sha256 is kept beside its arrays, so the file itself may be deleted for room
+    if os.path.exists(a.file):
+        h = hashlib.sha256()
+        with open(a.file, "rb") as f:
+            for blk in iter(lambda: f.read(1 << 24), b""):
+                h.update(blk)
+        digest = h.hexdigest(); open(kept, "w").write(digest)
+    else:
+        digest = open(kept).read().strip()
     sums = os.path.join(os.path.dirname(a.file), "SHA256SUMS.txt"); listed = None
     if os.path.exists(sums):
-        listed = any(ln.split()[:1] == [h.hexdigest()] and os.path.basename(a.file) in ln for ln in open(sums).read().splitlines())
+        listed = any(ln.split()[:1] == [digest] and os.path.basename(a.file) in ln for ln in open(sums).read().splitlines())
     np.savez_compressed(os.path.join(a.out, a.name + ".kinds.tri.npz"), kind=kind)       # one number a triangle, in the file's own order of triangles
-    rec = dict(file=os.path.basename(a.file), sha256=h.hexdigest(), sha256AsInHisList=listed, perTriangle=dict(file=a.name + ".kinds.tri.npz", array="kind", numbers={k: i for i, k in enumerate(KINDS)}),
+    rec = dict(file=os.path.basename(a.file), sha256=digest, sha256AsInHisList=listed, perTriangle=dict(file=a.name + ".kinds.tri.npz", array="kind", numbers={k: i for i, k in enumerate(KINDS)}),
                points=info["points"], pointsWelded=int(F["nweld"]), triangles=n, box=info["box"],
                frame="the file's own: y up, the face toward +z, his left at +x; lengths in the file's units", kinds=rows,
                picture=dict(file=a.name + ".kinds.2048.png", size=2048, lies="row 0 is v = 0 and column 0 is u = 0, as his own three pictures lie; grey 0 = no triangle there",
