@@ -66,3 +66,17 @@ Both need a number in `src/scenes/table/kinds.ts`, which is the table's file. Th
 
 - dart: box `[0.012, 0.012, 0.14]`. Proposed: `[0.022, 0.022, 0.14]`, the model's flights then brought to 22 by the same stretch (1.1 mm and 1.8 mm). The other way, the model to a 12 mm box, makes flights of 12 mm, less than a third of a real one. What the box change would move (reckoned from how the files above read the box, not run): three darts served in a row would stand further apart by the 10 mm, and a dart lying on the felt would lie 5 mm higher, on its flights.
 - extinguisher: box `[0.13, 0.38, 0.13]`, a disc. Proposed: the model's tank made 86/375 of its height across (about 87 mm), and the box `[0.125, 0.38, 0.09]` as a box, lever and hose along x. The other way, the model squeezed into a 130 round, bends the lever and hose into the tank's outline. What the box change would move (reckoned the same way, not run): the hold and the knock would be on 125 by 90 instead of a 130 round, and tipped over it would lie 20 mm lower.
+
+## The dart and the extinguisher: the models are built, the boxes wait for the table's commit (Dec 5, 2026)
+
+The two models are now built to the sides proposed above, in `src/shop/props3d.ts`, and held as numbers by `tests/shop.things3d.test.ts` whichever box the kind has (MEASURED by that test, both tiers):
+
+| Kind | Drawn now (mm) | Was | Against the old box | Against the proposed box |
+| --- | --- | --- | --- | --- |
+| dart | 22.0, 22.0, 140.0 | 23.1, 20.2, 140.0 | +10.0, +10.0, 0 (old `[0.012, 0.012, 0.14]`) | 0, 0, 0 (`[0.022, 0.022, 0.14]`) |
+| extinguisher | 125.0, 380.0, 90.0 | 195.4, 380.0, 133.6 | -5.0, 0, -40.0 (old `[0.13, 0.38, 0.13]`, a round) | 0, 0, 0 (`[0.125, 0.38, 0.09]`, a box) |
+
+- The dart: its two flights are 22 across and 22 up (they were 23.1 and 20.2); it lies on its flights' lower edge, its shaft 11 mm up. 132 triangles, as before.
+- The extinguisher: the tank is 87.5 mm across (it was 132.9); it is taller by what its dome is lower, so the neck is where it was; the lever reaches +x, the hose and the horn hang at -x before the tank; the label is narrower by the tank's share. 698 triangles, as before. Between the old round box and the model, until the table's commit: the model stands inside the round by 2.5 mm each side across and 20 mm before and behind.
+- The card's picture of the extinguisher is the model as it was made (`buildExtinguisher(false)`), held by the same test at 0.07092 x 0.13793 x 0.0485 units.
+- Until `kinds.ts` holds the two boxes the earlier section's "proposed, not done" stands for the boxes; the table's builder lands them with his file of places in a commit of his own.

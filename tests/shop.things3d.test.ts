@@ -147,12 +147,15 @@ describe("the shop's models at the pose of their things", () => {
   // and what knocks against its neighbours; a model stouter than it is drawn through them, and one that lies
   // over sinks into the felt by half of what it is wider. Seven kinds were brought to their boxes in
   // src/shop/props3d.ts (the whiskey bottle, the beer bottle, the glass, the roll of quarters, the bottle rocket,
-  // the lighter, the bowl of peanuts). TWO ARE NOT, and stand here at what was measured so that neither moves
-  // unseen: the dart (its flights are wider than the 12 mm of its box) and the extinguisher (its lever and hose
-  // reach past a 130 mm round). For both the box is the side that is off the real thing or cannot hold it, and
-  // the box is the table's file: proposed to the lead, not changed here.
-  it("each kind's model is its kind's box within 1.0 mm on every side, on both tiers; the dart and the extinguisher stand as measured until their boxes are ruled", () => {
-    const WAITING: Readonly<Record<string, readonly [number, number, number]>> = { dart: [11.1, 8.2, 0], extinguisher: [65.4, 0, 3.6] };
+  // the lighter, the bowl of peanuts). THE DART AND THE EXTINGUISHER are built to the sides proposed for their
+  // boxes (src/shop/SIZES.md: dart 22 x 22 x 140 mm, extinguisher 125 x 380 x 90 mm), and those boxes are the
+  // table's file (src/scenes/table/kinds.ts), which its builder changes in a commit of his own. So this test
+  // holds the two models at their own measures as numbers, whichever box the kind has at the time: with the old
+  // boxes (dart 12 x 12 x 140, extinguisher a 130 round) the dart is 10 mm past its box across and up and the
+  // extinguisher is inside its round; with the new ones both are their boxes within 1.0 mm like the rest.
+  it("each kind's model is its kind's box within 1.0 mm on every side, on both tiers; the dart and the extinguisher are their own measures, and never further past their kind's box than the old box was short", () => {
+    const OWN_MM: Readonly<Record<string, readonly [number, number, number]>> = { dart: [22, 22, 140], extinguisher: [125, 380, 90] };
+    const OLD_BOX_MM: Readonly<Record<string, readonly [number, number, number]>> = { dart: [12, 12, 140], extinguisher: [130, 380, 130] };
     const rows: string[] = [];
     for (const tier of ["rough", "film"] as const) {
       const stage = makeStage(tier);
@@ -172,10 +175,14 @@ describe("the shop's models at the pose of their things", () => {
         const offMm = [0, 1, 2].map((a) => (size[a] - want[a]) * 1000);
         seen.push(t.kind);
         rows.push(`${tier} ${t.kind}: drawn ${size.map((n) => (n * 1000).toFixed(1)).join(" x ")} mm, box ${want.map((n) => (n * 1000).toFixed(1)).join(" x ")} mm, off by ${offMm.map((n) => n.toFixed(1)).join(", ")} mm`);
-        const waits = WAITING[t.kind];
+        const own = OWN_MM[t.kind];
         for (let a = 0; a < 3; a++) {
-          if (waits) expect(offMm[a], `${tier} ${t.kind} side ${"xyz"[a]}: as measured, mm`).toBeCloseTo(waits[a], 1);
-          else expect(Math.abs(offMm[a]), `${tier} ${t.kind} side ${"xyz"[a]}: off its box, mm`).toBeLessThanOrEqual(1.0);
+          if (own) {
+            expect(Math.abs(size[a] * 1000 - own[a]), `${tier} ${t.kind} side ${"xyz"[a]}: its own measure, mm`).toBeLessThanOrEqual(1.0);
+            expect(offMm[a], `${tier} ${t.kind} side ${"xyz"[a]}: past its kind's box, mm`).toBeLessThanOrEqual(Math.max(0, own[a] - OLD_BOX_MM[t.kind][a]) + 1.0);
+            // once the kind's box is the proposed one, the model is that box like every other
+            if (want.every((n, k) => Math.abs(n * 1000 - own[k]) < 1e-6)) expect(Math.abs(offMm[a]), `${tier} ${t.kind} side ${"xyz"[a]}: off its box, mm`).toBeLessThanOrEqual(1.0);
+          } else expect(Math.abs(offMm[a]), `${tier} ${t.kind} side ${"xyz"[a]}: off its box, mm`).toBeLessThanOrEqual(1.0);
         }
       }
       // every one of the eighteen kinds was measured, the two that wait among them
@@ -183,7 +190,8 @@ describe("the shop's models at the pose of their things", () => {
       drawer.dispose();
     }
     console.log(`The shop's models against the boxes of their kinds on every side, MEASURED:\n${rows.join("\n")}`);
-    // the card's picture is not the thing in the room: the two models rebuilt by hand for B693 are, on the
+    // the card's picture is not the thing in the room: the three models rebuilt by hand (the lighter and the
+    // bowl for B693, the extinguisher for its proposed box) are, on the
     // card, the sizes they were made at (model units), with as many triangles on the card as in the room
     const sizeOf = (g: THREE.Object3D): number[] => new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3()).toArray();
     const trianglesOf = (g: THREE.Object3D): number => {
@@ -194,7 +202,7 @@ describe("the shop's models at the pose of their things", () => {
       });
       return n;
     };
-    const cards: Readonly<Record<string, readonly [number, number, number]>> = { lighter: [0.05978, 0.07261, 0.0168], peanuts: [0.0796, 0.04371, 0.07879] };
+    const cards: Readonly<Record<string, readonly [number, number, number]>> = { lighter: [0.05978, 0.07261, 0.0168], peanuts: [0.0796, 0.04371, 0.07879], extinguisher: [0.07092, 0.13793, 0.0485] };
     for (const [item, was] of Object.entries(cards)) {
       const card = buildShopPropMesh(item as never);
       const thing = buildShopThingMesh(item as never);

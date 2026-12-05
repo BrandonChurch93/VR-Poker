@@ -337,24 +337,52 @@ const buildBoombox = (): THREE.Group => {
   return mergeByMaterial(g);
 };
 
-/** Fire extinguisher (crimson cylinder, brass valve, black hose & horn, SAFE-CO label). Base at y = 0. */
-const buildExtinguisher = (): THREE.Group => {
+/**
+ * The extinguisher as a thing in the room, in the model's units (0.13793 high, drawn 380 mm: 2.755 mm to the
+ * thousandth). The tank is 87 mm across; the lever's end and the hose's side set the 125 mm of its width, the
+ * tank's back and the horn's front the 90 mm of its depth (src/shop/SIZES.md).
+ */
+const EXTINGUISHER_THING = { tank: 0.0158, lever: 0.026, leverAt: 0.0099, hoseX: -0.0155, hoseZ: 0.0095, hoseLean: 0.1, horn: 0.0075, hornX: -0.0145, hornZ: 0.0092 } as const;
+
+/**
+ * Fire extinguisher (crimson cylinder, brass valve, black hose & horn, SAFE-CO label). Base at y = 0.
+ *
+ * `asThing`: the thing in the room, built to a real one's sides (a 2.5 lb ABC: 375 mm high, 124 wide with its
+ * lever, its tank 86 across). Drawn 380 mm high it is 125 wide (the lever toward +x, the hose and horn toward
+ * -x) and 90 deep (the tank 87 across, the horn hanging before it), with the triangles it had. The card's
+ * picture (`asThing` false) is the model as it was made: a tank 48 units across, 133 mm at the room's scale,
+ * which no box of the table's holds together with a lever and a hose.
+ */
+const buildExtinguisher = (asThing = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.extinguisher";
   const red = mat(0x961c18, 0.72, 0.04);
   const brass = mat(0xbe9034, 0.42, 0.55);
   const rubber = mat(0x1f1c1a, 0.85, 0.02);
+  // The tank's half width, and how high its straight wall is: the slimmer tank is taller by what its dome is
+  // lower, so the neck sits where it sat and the whole is as high as it was (0.13793 units).
+  const r = asThing ? EXTINGUISHER_THING.tank : 0.024;
+  const wall = 0.095 + (0.024 - r);
 
   // Cylinder tank + dome
-  addMesh(g, new THREE.CylinderGeometry(0.024, 0.024, 0.095, 22), red, [0, 0.0475, 0]);
-  addMesh(g, new THREE.SphereGeometry(0.024, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), red, [0, 0.095, 0]);
+  addMesh(g, new THREE.CylinderGeometry(r, r, wall, 22), red, [0, wall / 2, 0]);
+  addMesh(g, new THREE.SphereGeometry(r, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), red, [0, wall, 0]);
   // Brass neck & squeeze lever
   addMesh(g, new THREE.CylinderGeometry(0.007, 0.009, 0.018, 14), brass, [0, 0.122, 0]);
-  addMesh(g, new THREE.BoxGeometry(0.032, 0.005, 0.008), rubber, [0.012, 0.132, 0], [0, 0, 0.22]);
-  addMesh(g, new THREE.BoxGeometry(0.028, 0.005, 0.008), brass, [0.010, 0.123, 0], [0, 0, -0.08]);
-  // Hose & horn on left side
-  addMesh(g, new THREE.CylinderGeometry(0.004, 0.004, 0.055, 10), rubber, [-0.028, 0.092, 0.004], [0, 0, 0.16]);
-  addMesh(g, new THREE.ConeGeometry(0.010, 0.024, 14), rubber, [-0.034, 0.058, 0.006], [Math.PI, 0, 0.08]);
+  if (asThing) {
+    const t = EXTINGUISHER_THING;
+    addMesh(g, new THREE.BoxGeometry(t.lever, 0.005, 0.008), rubber, [t.leverAt, 0.132, 0], [0, 0, 0.22]);
+    addMesh(g, new THREE.BoxGeometry(t.lever - 0.004, 0.005, 0.008), brass, [t.leverAt - 0.002, 0.123, 0], [0, 0, -0.08]);
+    // Hose & horn on the left, before the tank's side
+    addMesh(g, new THREE.CylinderGeometry(0.004, 0.004, 0.055, 10), rubber, [t.hoseX, 0.092, t.hoseZ], [0, 0, t.hoseLean]);
+    addMesh(g, new THREE.ConeGeometry(t.horn, 0.024, 14), rubber, [t.hornX, 0.058, t.hornZ], [Math.PI, 0, 0.08]);
+  } else {
+    addMesh(g, new THREE.BoxGeometry(0.032, 0.005, 0.008), rubber, [0.012, 0.132, 0], [0, 0, 0.22]);
+    addMesh(g, new THREE.BoxGeometry(0.028, 0.005, 0.008), brass, [0.010, 0.123, 0], [0, 0, -0.08]);
+    // Hose & horn on left side
+    addMesh(g, new THREE.CylinderGeometry(0.004, 0.004, 0.055, 10), rubber, [-0.028, 0.092, 0.004], [0, 0, 0.16]);
+    addMesh(g, new THREE.ConeGeometry(0.010, 0.024, 14), rubber, [-0.034, 0.058, 0.006], [Math.PI, 0, 0.08]);
+  }
   // Front label
   const extTex = labelTexture("#e8dcc2", "#1e1612", ["SAFE-CO", "B · C"], "#1e1612");
   const lbl = new THREE.MeshStandardMaterial({
@@ -363,7 +391,8 @@ const buildExtinguisher = (): THREE.Group => {
     roughness: 0.78,
     metalness: 0,
   });
-  addMesh(g, new THREE.PlaneGeometry(0.030, 0.038), lbl, [0, 0.054, 0.0245]);
+  // On the slimmer tank the label is as much narrower as the tank is, so it lies before the same share of it.
+  addMesh(g, new THREE.PlaneGeometry(0.030 * (r / 0.024), 0.038), lbl, [0, 0.054, r + 0.0005]);
   return mergeByMaterial(g);
 };
 
@@ -795,7 +824,7 @@ export const THING_TURN: Readonly<Partial<Record<ShopItemId, number>>> = {
  * lead's B693 the lighter and the bowl of peanuts are built here to the sides of their kinds (`asThing`).
  */
 export const buildShopThingMesh = (id: ShopItemId): THREE.Group => {
-  const g = id === "quarters" ? buildQuarters(false) : id === "lighter" ? buildLighter(true) : id === "peanuts" ? buildPeanuts(true) : buildShopPropMesh(id);
+  const g = id === "quarters" ? buildQuarters(false) : id === "lighter" ? buildLighter(true) : id === "peanuts" ? buildPeanuts(true) : id === "extinguisher" ? buildExtinguisher(true) : buildShopPropMesh(id);
   const turn = THING_TURN[id];
   if (turn) {
     const m = new THREE.Matrix4().makeRotationY(turn);
@@ -851,6 +880,9 @@ const fitAcross = (g: THREE.Group, size: readonly [number, number, number]): voi
   g.updateMatrixWorld(true);
 };
 
+/** One dart's flights across and up, in the model's units: 22 mm when the dart is drawn 140 long (0.097 units). */
+const DART_THING_FLIGHT = (0.022 * 0.097) / 0.14;
+
 /**
  * The shop's model of one thing of a kind, as it is in the room. An order of dice is two things and an order of
  * darts three, each with its own place: one die, one dart, lying along +z as the kind's row says, and not the
@@ -873,11 +905,14 @@ export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: 
     // roughness 0.36 and 0.30, metalness 0.65 and 0.80).
     const metal = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.34, metalness: 0.7 });
     const red = mat(0xb52420, 0.74, 0.0);
-    addMesh(g, withVertexColor(new THREE.CylinderGeometry(0.004, 0.003, 0.044, 12), 0xc59a3a), metal, [0, 0.007, 0], [Math.PI / 2, 0, 0]);
-    addMesh(g, withVertexColor(new THREE.ConeGeometry(0.0022, 0.022, 10), 0x9ea2a6), metal, [0, 0.007, 0.032], [Math.PI / 2, 0, 0]);
-    addMesh(g, new THREE.CylinderGeometry(0.002, 0.002, 0.028, 10), red, [0, 0.007, -0.034], [Math.PI / 2, 0, 0]);
-    addMesh(g, new THREE.BoxGeometry(0.016, 0.0014, 0.020), red, [0, 0.007, -0.044]);
-    addMesh(g, new THREE.BoxGeometry(0.0014, 0.014, 0.020), red, [0, 0.007, -0.044]);
+    // The flights are as wide as they are high, 22 mm drawn 140 long (src/shop/SIZES.md): the card's three have
+    // them 16 by 14 units (23.1 by 20.2 mm). The dart lies on its flights' lower edge, its shaft half of them up.
+    const f = DART_THING_FLIGHT;
+    addMesh(g, withVertexColor(new THREE.CylinderGeometry(0.004, 0.003, 0.044, 12), 0xc59a3a), metal, [0, f / 2, 0], [Math.PI / 2, 0, 0]);
+    addMesh(g, withVertexColor(new THREE.ConeGeometry(0.0022, 0.022, 10), 0x9ea2a6), metal, [0, f / 2, 0.032], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.002, 0.002, 0.028, 10), red, [0, f / 2, -0.034], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.BoxGeometry(f, 0.0014, 0.020), red, [0, f / 2, -0.044]);
+    addMesh(g, new THREE.BoxGeometry(0.0014, f, 0.020), red, [0, f / 2, -0.044]);
     return mergeByMaterial(g);
   }
   if (item) {
