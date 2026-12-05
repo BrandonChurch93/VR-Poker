@@ -70627,6 +70627,130 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 3:32 PM MT",
    "file": "out/work/sound/rest-cuts/H1.12.take1.remake/H1.12.wav"
+  },
+  "c85ae90e975b5bab386bec0d775db9aca40a5609aa91a04a65a5deec422e4606:small.en": {
+   "text": "I'm not looking. I'm not looking. Okay, I looked.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.931
+    },
+    {
+     "w": "not",
+     "start": 0.38,
+     "end": 0.6,
+     "p": 0.974
+    },
+    {
+     "w": "looking.",
+     "start": 0.6,
+     "end": 1.12,
+     "p": 0.998
+    },
+    {
+     "w": "I'm",
+     "start": 1.6,
+     "end": 1.68,
+     "p": 0.908
+    },
+    {
+     "w": "not",
+     "start": 1.68,
+     "end": 1.96,
+     "p": 0.975
+    },
+    {
+     "w": "looking.",
+     "start": 1.96,
+     "end": 2.5,
+     "p": 0.996
+    },
+    {
+     "w": "Okay,",
+     "start": 3.18,
+     "end": 3.64,
+     "p": 0.811
+    },
+    {
+     "w": "I",
+     "start": 3.96,
+     "end": 4.16,
+     "p": 0.994
+    },
+    {
+     "w": "looked.",
+     "start": 4.16,
+     "end": 4.44,
+     "p": 0.988
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:33 PM MT",
+   "file": "audio/voice/source/B7.07.take1.wav"
+  },
+  "d180524bf7dbd7624d2c03ad4a6ac9917fd85a9122cb2c058910aec3994c6092:small.en": {
+   "text": "I'm not looking. I'm not looking. Okay, I looked.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.933
+    },
+    {
+     "w": "not",
+     "start": 0.36,
+     "end": 0.58,
+     "p": 0.975
+    },
+    {
+     "w": "looking.",
+     "start": 0.58,
+     "end": 1.1,
+     "p": 0.997
+    },
+    {
+     "w": "I'm",
+     "start": 1.58,
+     "end": 1.64,
+     "p": 0.889
+    },
+    {
+     "w": "not",
+     "start": 1.64,
+     "end": 1.92,
+     "p": 0.979
+    },
+    {
+     "w": "looking.",
+     "start": 1.92,
+     "end": 2.48,
+     "p": 0.996
+    },
+    {
+     "w": "Okay,",
+     "start": 3.14,
+     "end": 3.64,
+     "p": 0.799
+    },
+    {
+     "w": "I",
+     "start": 3.92,
+     "end": 4.14,
+     "p": 0.994
+    },
+    {
+     "w": "looked.",
+     "start": 4.14,
+     "end": 4.38,
+     "p": 0.985
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:33 PM MT",
+   "file": "out/work/sound/rest-cuts/B7.07.take1/B7.07.wav"
   }
  },
  "rows": {
@@ -99358,6 +99482,60 @@
    "listenFirst": false,
    "by": "the second hearing",
    "when": "Dec 5, 2026, 3:32 PM MT"
+  },
+  "B7.07": {
+   "id": "B7.07",
+   "piece": "rest9",
+   "take": "B7.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I'm not looking, I'm not looking... okay, I looked.",
+   "cut": {
+    "file": "audio/voice/source/B7.07.take1.wav",
+    "start": 0.03,
+    "end": 4.8
+   },
+   "sha256": "d180524bf7dbd762",
+   "first": {
+    "model": "small.en",
+    "heard": "I'm not looking. I'm not looking. Okay, I looked.",
+    "pass": true,
+    "want": [
+     "im",
+     "not",
+     "looking",
+     "im",
+     "not",
+     "looking",
+     "okay",
+     "i",
+     "looked"
+    ],
+    "got": [
+     "im",
+     "not",
+     "looking",
+     "im",
+     "not",
+     "looking",
+     "okay",
+     "i",
+     "looked"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:33 PM MT"
   }
  }
 }

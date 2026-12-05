@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 568 cut files heard; 537 pass (32 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
+Counts: 569 cut files heard; 538 pass (32 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -71,7 +71,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (537)
+## Passed (538)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -477,6 +477,7 @@ None.
 | `B6.06` | rest9 | The cards won't change. | The cards won't change. | not needed | passed |
 | `B7.01` | rest9 | I can see your cards. | I can see your cards. | not needed | passed |
 | `B7.03` | rest9 | Nice pair. | Nice pair. | not needed | passed |
+| `B7.07` | rest9 | I'm not looking, I'm not looking... okay, I looked. | I'm not looking. I'm not looking. Okay, I looked. | not needed | passed |
 | `B7.11` | rest9 | New guy, you're showing the whole table your hand. | New guy, you're showing the whole table your hand. | not needed | passed |
 | `B7.16` | rest9 | I saw what I saw. I'm out. | I saw what I saw. I'm out. | not needed | passed |
 | `B8.01` | rest9 | Private. | Private. | not needed | passed |

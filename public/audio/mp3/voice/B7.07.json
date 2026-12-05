@@ -1,0 +1,363 @@
+{
+ "id": "B7.07",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "B7.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B7.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[strained, then guilty] I'm not looking, I'm not looking... okay, I looked.",
+ "scene": {
+  "file": "audio/voice/source/B7.07.take1.wav",
+  "start": 0.03,
+  "end": 4.8
+ },
+ "seconds": 4.77,
+ "words": {
+  "start": 0.13,
+  "end": 4.85
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.18,
+   "end": 0.18
+  },
+  {
+   "c": "I",
+   "start": 0.18,
+   "end": 0.22
+  },
+  {
+   "c": "'",
+   "start": 0.22,
+   "end": 0.261
+  },
+  {
+   "c": "m",
+   "start": 0.261,
+   "end": 0.281
+  },
+  {
+   "c": " ",
+   "start": 0.281,
+   "end": 0.361
+  },
+  {
+   "c": "n",
+   "start": 0.361,
+   "end": 0.481
+  },
+  {
+   "c": "o",
+   "start": 0.481,
+   "end": 0.541
+  },
+  {
+   "c": "t",
+   "start": 0.541,
+   "end": 0.581
+  },
+  {
+   "c": " ",
+   "start": 0.581,
+   "end": 0.661
+  },
+  {
+   "c": "l",
+   "start": 0.661,
+   "end": 0.701
+  },
+  {
+   "c": "o",
+   "start": 0.701,
+   "end": 0.802
+  },
+  {
+   "c": "o",
+   "start": 0.802,
+   "end": 0.862
+  },
+  {
+   "c": "k",
+   "start": 0.862,
+   "end": 1.002
+  },
+  {
+   "c": "i",
+   "start": 1.002,
+   "end": 1.042
+  },
+  {
+   "c": "n",
+   "start": 1.042,
+   "end": 1.102
+  },
+  {
+   "c": "g",
+   "start": 1.102,
+   "end": 1.122
+  },
+  {
+   "c": ",",
+   "start": 1.122,
+   "end": 1.122
+  },
+  {
+   "c": " ",
+   "start": 1.122,
+   "end": 1.543
+  },
+  {
+   "c": "I",
+   "start": 1.543,
+   "end": 1.563
+  },
+  {
+   "c": "'",
+   "start": 1.563,
+   "end": 1.603
+  },
+  {
+   "c": "m",
+   "start": 1.603,
+   "end": 1.643
+  },
+  {
+   "c": " ",
+   "start": 1.643,
+   "end": 1.724
+  },
+  {
+   "c": "n",
+   "start": 1.724,
+   "end": 1.864
+  },
+  {
+   "c": "o",
+   "start": 1.864,
+   "end": 1.924
+  },
+  {
+   "c": "t",
+   "start": 1.924,
+   "end": 1.944
+  },
+  {
+   "c": " ",
+   "start": 1.944,
+   "end": 2.024
+  },
+  {
+   "c": "l",
+   "start": 2.024,
+   "end": 2.084
+  },
+  {
+   "c": "o",
+   "start": 2.084,
+   "end": 2.185
+  },
+  {
+   "c": "o",
+   "start": 2.185,
+   "end": 2.225
+  },
+  {
+   "c": "k",
+   "start": 2.225,
+   "end": 2.385
+  },
+  {
+   "c": "i",
+   "start": 2.385,
+   "end": 2.405
+  },
+  {
+   "c": "n",
+   "start": 2.405,
+   "end": 2.445
+  },
+  {
+   "c": "g",
+   "start": 2.445,
+   "end": 2.485
+  },
+  {
+   "c": ".",
+   "start": 2.485,
+   "end": 2.485
+  },
+  {
+   "c": ".",
+   "start": 2.485,
+   "end": 2.485
+  },
+  {
+   "c": ".",
+   "start": 2.485,
+   "end": 2.485
+  },
+  {
+   "c": " ",
+   "start": 2.485,
+   "end": 3.407
+  },
+  {
+   "c": "o",
+   "start": 3.407,
+   "end": 3.487
+  },
+  {
+   "c": "k",
+   "start": 3.487,
+   "end": 3.668
+  },
+  {
+   "c": "a",
+   "start": 3.668,
+   "end": 3.708
+  },
+  {
+   "c": "y",
+   "start": 3.708,
+   "end": 3.728
+  },
+  {
+   "c": ",",
+   "start": 3.728,
+   "end": 3.728
+  },
+  {
+   "c": " ",
+   "start": 3.728,
+   "end": 4.069
+  },
+  {
+   "c": "I",
+   "start": 4.069,
+   "end": 4.089
+  },
+  {
+   "c": " ",
+   "start": 4.089,
+   "end": 4.189
+  },
+  {
+   "c": "l",
+   "start": 4.189,
+   "end": 4.229
+  },
+  {
+   "c": "o",
+   "start": 4.229,
+   "end": 4.329
+  },
+  {
+   "c": "o",
+   "start": 4.329,
+   "end": 4.369
+  },
+  {
+   "c": "k",
+   "start": 4.369,
+   "end": 4.409
+  },
+  {
+   "c": "e",
+   "start": 4.409,
+   "end": 4.429
+  },
+  {
+   "c": "d",
+   "start": 4.429,
+   "end": 4.469
+  },
+  {
+   "c": ".",
+   "start": 4.469,
+   "end": 4.469
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'm",
+   "start": 0.18,
+   "end": 0.281
+  },
+  {
+   "w": "not",
+   "start": 0.361,
+   "end": 0.581
+  },
+  {
+   "w": "looking,",
+   "start": 0.661,
+   "end": 1.122
+  },
+  {
+   "w": "I'm",
+   "start": 1.543,
+   "end": 1.643
+  },
+  {
+   "w": "not",
+   "start": 1.724,
+   "end": 1.944
+  },
+  {
+   "w": "looking...",
+   "start": 2.024,
+   "end": 2.485
+  },
+  {
+   "w": "okay,",
+   "start": 3.407,
+   "end": 3.728
+  },
+  {
+   "w": "I",
+   "start": 4.069,
+   "end": 4.089
+  },
+  {
+   "w": "looked.",
+   "start": 4.189,
+   "end": 4.469
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d180524bf7dbd762",
+  "sound": {
+   "from": 0.03,
+   "to": 4.65
+  },
+  "firstWordAfterSound": 0.15,
+  "movedBy": {
+   "start": {
+    "w": "okay,",
+    "by": 0.157,
+    "timing": 3.25,
+    "tool": 3.407
+   },
+   "end": {
+    "w": "looking,",
+    "by": 0.128,
+    "timing": 1.25,
+    "tool": 1.122
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}
