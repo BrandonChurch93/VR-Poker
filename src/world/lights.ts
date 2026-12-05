@@ -209,6 +209,25 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const SAL_HAND_OFF = trialQuery?.get("salhand") === "0";
   const DONNIE_WRAP_OFF = trialQuery?.get("donniewrap") === "0";
   const DONNIE_HAIR_OFF = trialQuery?.get("donniehair") === "0";
+  const MEN_HANDS_OFF = trialQuery?.get("menhands") === "0";
+  const MEN_HAND_SPECS: Record<string, { scale: string; mask: string | null }> = {
+    "vince.built.clay": { scale: "vec3(0.720, 0.525, 0.325)", mask: null },
+    vince_clay_skin: { scale: "vec3(0.720, 0.525, 0.325)", mask: null },
+    vince_painted: {
+      scale: "vec3(0.790, 0.670, 0.520)",
+      mask: "smoothstep(0.24, 0.34, diffuseColor.r - diffuseColor.b) * smoothstep(0.10, 0.16, diffuseColor.b)",
+    },
+    "donnie.built.clay": { scale: "vec3(0.760, 0.645, 0.525)", mask: null },
+    donnie_clay_skin: { scale: "vec3(0.760, 0.645, 0.525)", mask: null },
+    donnie_painted: {
+      scale: "vec3(0.760, 0.675, 0.605)",
+      mask: "smoothstep(0.18, 0.28, diffuseColor.r - diffuseColor.b) * smoothstep(0.16, 0.22, diffuseColor.b)",
+    },
+  };
+  const menHandsSeen = new WeakSet<THREE.Material>();
+  let menHandsTaggedCount = 0;
+  let menHandsScanCalls = 0;
+  const uMenHandsTint = { value: 0 };
   const HEAD_WRAP_BY_MAT: Record<string, number> = {
     donnie_clay_face: 0.05,
   };
@@ -603,6 +622,39 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
     }
     donnieHairScanCalls++;
     uDonnieHairGain.value = !DONNIE_HAIR_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
+    if (!MEN_HANDS_OFF && menHandsTaggedCount < 4 && (menHandsScanCalls < 4 || menHandsScanCalls % 30 === 0)) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh) return;
+        const m = o as THREE.Mesh;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || menHandsSeen.has(mat)) continue;
+          const hspec = MEN_HAND_SPECS[mat.name];
+          if (!hspec) continue;
+          menHandsSeen.add(mat);
+          menHandsTaggedCount++;
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|menHandV1:${mat.name}`;
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.uniforms.uMenHandsTint = uMenHandsTint;
+            const weightExpr = hspec.mask ? `uMenHandsTint * (${hspec.mask})` : "uMenHandsTint";
+            shader.fragmentShader = shader.fragmentShader
+              .replace("#include <common>", "#include <common>\nuniform float uMenHandsTint;")
+              .replace(
+                "#include <lights_fragment_end>",
+                `#include <lights_fragment_end>\n{\n  if (uMenHandsTint > 0.0001) {\n    vec3 mhScale = mix(vec3(1.0), ${hspec.scale}, ${weightExpr});\n    reflectedLight.directDiffuse *= mhScale;\n    reflectedLight.indirectDiffuse *= mhScale;\n  }\n}`,
+              );
+          };
+          mat.needsUpdate = true;
+        }
+      });
+    }
+    menHandsScanCalls++;
+    uMenHandsTint.value = !MEN_HANDS_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
   };
   return { group, lamp, wide, men, neon, eyePoint, set };
 };
