@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { readLedger, runningTotal, num } from "./lib/ledger.mjs";
-import { REST9, isRest9Row, rest9Charged, restWalk } from "./lib/rest.mjs";
+import { REST9, isRest9Row, rest9Charged, restWalk, secondWhy } from "./lib/rest.mjs";
 import { restNow } from "./restplan.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -87,7 +87,8 @@ for (;;) {
       const rows = mine(u.key).filter((r) => (num(r.credits_charged) ?? 0) > 0 && !/failed call|refused|thrown away|cut off/i.test(r.note));
       return rows.length === 1 && says(rows[0].note) === "not passed" && !u.held.length && charged + u.credits <= REST9.ceiling;
     }) ?? null;
-    if (unit) second = `failed check, ${missedOf(mine(unit.key).pop().note)}`.slice(0, 300);
+    // The lead's mail B676 (4): the second take's words and one line of why stand in the plan's row.
+    if (unit) second = secondWhy({ unit, missed: missedOf(mine(unit.key).pop().note), lines: now.lines });
   }
   if (!unit) stop(secondPass ? "no unit of the first pass and no second take fits what is left of the ceiling" : `no unit of the first pass fits what is left of the ceiling (${REST9.ceiling - charged} credits); held ${walk.held.length}, spoken in no night ${walk.unplayed.length}, over the ceiling ${walk.over.length}`);
   if (dryDir && !dryPlan.answers?.[unit.key]) stop(`the dry run holds no made-up answer for the order's next unit ${unit.key}`, 19);

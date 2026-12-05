@@ -158,6 +158,27 @@ export const shareVoiced = (plays, voicedIds, run) => {
 };
 
 /**
+ * The lead's mail B676 (4), Dec 5, 2026: before a second take is bought, its words stand in the plan's row with one
+ * line of why they answer the first take's failure (which check named it, and what in the words is meant to end
+ * that). A spoken row's words are the script's and its tags the kit's; a cue goes in its scene as the kit has it
+ * (the lead's mail B687 (2)). None of them is the sound owner's to change, so a second take of such a unit is the
+ * same words drawn once more, and the line says that and no more. `missed`: the check take 1 missed, as its ledger
+ * row names it. Pure. The text holds neither of the two phrases by which the tools read a verdict off a note.
+ */
+export const SECOND_WHY9 = { rule: "the lead's mail B676 (4), Dec 5, 2026" };
+export const secondWhy = ({ unit, missed, lines }) => {
+  const words = unit.ids
+    .map((id) => lines.find((l) => l.id === id))
+    .filter(Boolean)
+    .map((l) => `${l.id} ${String(l.spoken ?? "").trim() ? l.spoken : `[${l.text}] ...`}`)
+    .join(" / ")
+    .replace(/;/g, ",")
+    .replace(/"/g, "'");
+  const clean = String(missed).replace(/checks? (not )?passed/g, "check").replace(/;/g, ",");
+  return `failed check, ${clean}. The words of the second take (${SECOND_WHY9.rule}): ${words} -- why they answer it: they are take 1's own words, the script's rows with the kit's tags, not the sound owner's to change, so nothing in them is new and the second take answers the miss only as one more draw of the same words`;
+};
+
+/**
  * The job's guard. `unit`: the unit asked for; `units`: the order as it stands now; `rows`: the ledger; `planned`:
  * this call's planned credits. Refuses: a unit that is held; a unit whose take is already in the ledger (one take
  * of every line before any second take); a unit that is not the next one of the order that fits; a call that would

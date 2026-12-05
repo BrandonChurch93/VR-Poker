@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
 import { unitState } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
-import { REST9, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9 } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
@@ -307,5 +307,37 @@ describe("a scene left with only rows that have no word and were named in its ta
     const two = make({ voiced: new Set(["D1.01"]), namedInScene: ["D1.03"] });
     expect(two.find((x) => x.key === "rest.D1.m01")!.held).toEqual([]);
     expect(make({ voiced: new Set(["D1.01", "D1.02"]) }).find((x) => x.key === "rest.D1.m01")!.held).toEqual([]);
+  });
+});
+
+describe("a second take's words and its one line of why stand in the plan's row (the lead's mail B676 (4))", () => {
+  const lines = [
+    { id: "C10.12", spoken: "You're closest to the floor; kid.", text: "You're closest to the floor; kid." },
+    { id: "C10.r01", spoken: "", text: "a snort" },
+  ];
+  const unit = { key: "rest.C10.m04", ids: ["C10.12", "C10.r01"] };
+  const why = secondWhy({ unit, missed: "the words heard in each cut file are the row's own words; check not passed", lines });
+
+  it("names the check missed, the rule, every row's words as they are sent, and says the words are not new", () => {
+    expect(why.startsWith("failed check, the words heard in each cut file are the row's own words")).toBe(true);
+    expect(why).toContain(SECOND_WHY9.rule);
+    expect(why).toContain("C10.12 You're closest to the floor, kid.");
+    expect(why).toContain("C10.r01 [a snort] ...");
+    expect(why).toContain("one more draw of the same words");
+  });
+
+  it("holds no phrase by which a tool reads a verdict off a note, no semicolon inside the words, and no double quote", () => {
+    expect(why).not.toMatch(/checks passed|check not passed/);
+    expect(why).not.toContain('"');
+    expect(why.split(";")).toHaveLength(1);
+  });
+
+  it("the guard puts it whole in the second take's ledger note, which still begins as every remake's does", () => {
+    const u = { key: "A1.01", how: "line", ids: ["A1.01"], keep: ["A1.01"], credits: 10, held: [], plays: 1, place: 1, first: null };
+    const row = { row_id: "A1.01", kind: "voice", credits_charged: "10", planned_credits: "10", note: `${REST9.reason}: take 1 of 1; check not passed: x` };
+    const g = rest9Guard([row], u as never, [u] as never, 10, { second: why });
+    expect(g.ok).toBe(true);
+    expect(g.note!.startsWith("remake of take 1 of 1: failed check, ")).toBe(true);
+    expect(g.note).toContain(why);
   });
 });
