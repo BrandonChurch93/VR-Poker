@@ -4,6 +4,7 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { ManState, SpokenLine, Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
+import type { LaughSound } from "./laugh-sound";
 
 /** A turn in radians. In the head's own space: yaw to his left is positive, pitch down is positive. */
 export interface Turn {
@@ -97,6 +98,8 @@ export interface Performance {
   mood: MoodSpan[];
   /** [first frame, last frame]: on these frames the file's own lid, squint and wide curves win over the live lids. */
   looks: [number, number][];
+  /** Optional wordless sound-burst & 30 Hz level record (B613, B622) loaded beside the voice file. */
+  sound?: LaughSound | null;
 }
 
 /** The parts of the world faceAt reads. A whole World fits. */
@@ -122,6 +125,8 @@ export interface FaceInput {
   head?: HeadNumbers;
   /** His resting face between lines. Left out: restOf(man). */
   rest?: Readonly<Record<string, number>>;
+  /** Optional wordless sound-burst & 30 Hz level record (B613) overriding `performance.sound`. */
+  laughSound?: LaughSound | null;
 }
 
 export type LineState = "none" | "playing" | "no-file" | "over" | "cut";
