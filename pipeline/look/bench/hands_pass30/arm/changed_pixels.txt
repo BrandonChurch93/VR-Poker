@@ -1,0 +1,6 @@
+rough reach: pixels changed by more than 24 of 255: whole frame 1.9 in 100, lower half 3.8
+rough grab: pixels changed by more than 24 of 255: whole frame 3.4 in 100, lower half 6.7
+rough rest: pixels changed by more than 24 of 255: whole frame 4.2 in 100, lower half 8.4; the watch in the box (470,515)-(590,575) round the left wrist, pixels of dial and case / of strap: before 153 / 145, after 182 / 197
+film reach: pixels changed by more than 24 of 255: whole frame 1.9 in 100, lower half 3.9
+film grab: pixels changed by more than 24 of 255: whole frame 3.5 in 100, lower half 6.8
+film rest: pixels changed by more than 24 of 255: whole frame 4.1 in 100, lower half 8.2; the watch in the box (470,515)-(590,575) round the left wrist, pixels of dial and case / of strap: before 146 / 109, after 171 / 155
