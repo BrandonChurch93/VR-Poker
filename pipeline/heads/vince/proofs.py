@@ -135,6 +135,11 @@ M = {
     "through": {"note": "film head. teethTongue: points of teeth or tongue that sit inside the flesh of a lip or cheek (a ray to the front crosses skin or mouth lining an odd number of times), each shape alone at 1, the rest's own count taken off. eyeball: skin points inside an eyeball.",
                 "teethTongueAtRest": through[0], "teethTongueShapesWithCases": len([r for r in through[1:] if r["points"]]), "teethTongueShapesTried": len(through) - 1,
                 "teethTongueWorst": sorted(through[1:], key=lambda r: -r["points"])[:8], "teethTongue": through[1:], "eyeball": R["eyeballThroughLid"]},
+    "throughRough": {"note": "the same count on the rough head", "teethTongueAtRest": EXP["throughRough"][0], "teethTongueShapesWithCases": len([r for r in EXP["throughRough"][1:] if r["points"]]),
+                     "teethTongueShapesTried": len(EXP["throughRough"]) - 1, "teethTongueWorst": sorted(EXP["throughRough"][1:], key=lambda r: -r["points"])[:8]},
+    "tucked": {"note": "export_head.py tuck(): per shape, teeth and tongue points found through a lip or cheek are drawn back inside in that shape only. shapes: points through before the tuck; left: after it. Point-based: a triangle between two safe points is not tested.",
+               "film": EXP["tuckedFilm"], "rough": EXP["tuckedRough"]},
+    "nostrils": R.get("nostrils"), "lobes": R.get("lobes"), "finer": R.get("finer"), "neck": R.get("neck"), "neckNote": R.get("neckNote"), "tongue": R.get("tongue"),
     "notes": R["notes"],
 }
 json.dump(M, open(os.path.join(OUT, "metrics.json"), "w"), indent=1)

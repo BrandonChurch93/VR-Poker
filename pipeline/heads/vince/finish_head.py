@@ -158,7 +158,7 @@ for g in SC["grooves"]["lines"]:
         continue
     for sgn in ((1, -1) if g["both"] else (1,)):
         near = np.minimum(near, _seg_dist(xz_all, np.array(g["pts"], dtype=float) * 1e-3 * np.array([sgn, 1])))
-for dm in SC["domes"]["spots"]:
+for dm in SC["domes"]["spots"] + SC["lobes"]["spots"]:
     for sgn in (1, -1):
         c = np.array(dm["c"]) * 1e-3 * np.array([sgn, 1])
         rho = np.sqrt(((xz_all[:, 0] - c[0]) / (dm["halfWide"] * 1e-3)) ** 2 + ((xz_all[:, 1] - c[1]) / (dm["halfHigh"] * 1e-3)) ** 2)
@@ -415,6 +415,30 @@ for sp in SC["pushes"]["spots"]:
         V[face] += wgt[:, None] * np.array(sp["move"]) * 1e-3 * np.array([sgn, 1, 1])
         if sp["c"][0] == 0:
             break
+# lobes: a ball of clay stuck on (the wing of the nose). Each is half an ellipsoid seen from the front; a skin point that
+# the front view shows and that lies behind the ball's face is brought forward on to it, so the ball meets the nose and
+# the cheek in a crease, as a ball pressed on does. Points the front view does not show (the closed nostril) stay behind.
+lobed = 0
+for lb in SC["lobes"]["spots"]:
+    for sgn in (1, -1):
+        c = np.array(lb["c"]) * 1e-3 * np.array([sgn, 1])
+        rho2 = ((V[face, 0] - c[0]) / (lb["halfWide"] * 1e-3)) ** 2 + ((V[face, 2] - c[1]) / (lb["halfHigh"] * 1e-3)) ** 2
+        cand = face[rho2 < 1.0]
+        y_ball = lb["middleYM"] - lb["deepMm"] * 1e-3 * np.sqrt(1.0 - rho2[rho2 < 1.0])
+        tA = V[ntr[:, 0]]; tE1 = V[ntr[:, 1]] - tA; tE2 = V[ntr[:, 2]] - tA
+        dr = np.array([0.0, -1.0, 0.0])
+        O = V[cand] + dr * 3e-4
+        pv = np.cross(dr, tE2); det = (tE1 * pv).sum(1); ok = np.abs(det) > 1e-14; det = np.where(ok, det, 1.0)
+        tv = O[:, None, :] - tA[None]
+        uu = (tv * pv[None]).sum(2) / det
+        qv = np.cross(tv, tE1[None])
+        vv = (qv * dr).sum(2) / det
+        tt = (qv * tE2[None]).sum(2) / det
+        shown = ~(ok[None] & (uu >= 0) & (vv >= 0) & (uu + vv <= 1) & (tt > 0)).any(1)
+        move = shown & (V[cand, 1] > y_ball) & (guard[cand] > 0.5)
+        V[cand[move], 1] = y_ball[move]
+        lobed += int(move.sum())
+REC["lobes"] = {"pointsBroughtForward": lobed}
 # thumb marks: shallow dents pressed along the surface's own direction
 stris = tris_of([p for p in polys if skin[p[0]]])
 N = vnormals(V, stris)
