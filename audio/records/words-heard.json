@@ -50948,6 +50948,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 10:53 AM MT",
    "file": "out/work/sound/rest-cuts/F1.20.take1/F1.20.wav"
+  },
+  "db699e55f81e202be7cfda540eeef6b452a9bae0859cb9af9c69bf93b467c5b0:small.en": {
+   "text": "Hmm",
+   "words": [
+    {
+     "w": "Hmm",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.323
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:54 AM MT",
+   "file": "audio/voice/source/F1.20.take1.remake.wav"
+  },
+  "8d53a4c6f2ee271d4cfbdb33528b54f1a0ab2ffb69a369abb183e05f03cc5d01:small.en": {
+   "text": "Hmm",
+   "words": [
+    {
+     "w": "Hmm",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.344
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:54 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.20.take1.remake/F1.20.wav"
   }
  },
  "rows": {
@@ -70808,6 +70836,42 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 10:52 AM MT"
+  },
+  "F1.20": {
+   "id": "F1.20",
+   "piece": "rest9",
+   "take": "F1.20.take1.remake",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.20.take1.remake.wav",
+    "start": 0.07,
+    "end": 0.93
+   },
+   "sha256": "8d53a4c6f2ee271d",
+   "first": {
+    "model": "small.en",
+    "heard": "Hmm",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hmm"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 10:54 AM MT"
   }
  }
 }
