@@ -1,0 +1,140 @@
+{
+ "layout": "left half: the sheet's tile (Target). right half: the render. Each half 600 x 680 pixels, 12 grey pixels between.",
+ "pictures": [
+  {
+   "file": "rest_front__width_after_c4bdf815.png",
+   "target": "F3.png, tile F3_rest (pixels [345, 152, 850, 724] of the sheet)",
+   "view": "preset_neutral",
+   "preset": "neutral",
+   "commit": "c4bdf8154d5129e9bae9a47ab24ef53c1a7766ce",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 100,
+    "distM": 2.6,
+    "turnDeg": 18,
+    "riseDeg": 22,
+    "followsCamera": 1.0,
+    "kind": "one soft round lamp",
+    "skyStrength": 1.1,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.04,
+    "nearestOtherTileDiffers": 16.13,
+    "same": true
+   }
+  },
+  {
+   "file": "rest_side__width_after_c4bdf815.png",
+   "target": "P3.png, tile P3_profile (pixels [1018, 50, 1451, 541] of the sheet)",
+   "view": "side",
+   "preset": null,
+   "commit": "c4bdf8154d5129e9bae9a47ab24ef53c1a7766ce",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 100,
+    "distM": 2.6,
+    "turnDeg": 18,
+    "riseDeg": 22,
+    "followsCamera": 1.0,
+    "kind": "one soft round lamp",
+    "skyStrength": 1.1,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.22,
+    "nearestOtherTileDiffers": 41.93,
+    "same": true
+   }
+  },
+  {
+   "file": "laugh__width_after_c4bdf815.png",
+   "target": "F3.png, tile F3_laugh (pixels [1547, 147, 2049, 716] of the sheet)",
+   "view": "preset_open_laugh",
+   "preset": "open laugh",
+   "commit": "c4bdf8154d5129e9bae9a47ab24ef53c1a7766ce",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 100,
+    "distM": 2.6,
+    "turnDeg": 18,
+    "riseDeg": 22,
+    "followsCamera": 1.0,
+    "kind": "one soft round lamp",
+    "skyStrength": 1.1,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.05,
+    "nearestOtherTileDiffers": 16.06,
+    "same": true
+   }
+  },
+  {
+   "file": "scowl__width_after_c4bdf815.png",
+   "target": "F3.png, tile F3_scowl (pixels [340, 1041, 860, 1631] of the sheet)",
+   "view": "preset_scowl",
+   "preset": "scowl",
+   "commit": "c4bdf8154d5129e9bae9a47ab24ef53c1a7766ce",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 100,
+    "distM": 2.6,
+    "turnDeg": 18,
+    "riseDeg": 22,
+    "followsCamera": 1.0,
+    "kind": "one soft round lamp",
+    "skyStrength": 1.1,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.6,
+    "nearestOtherTileDiffers": 16.64,
+    "same": true
+   }
+  },
+  {
+   "file": "side_eye__width_after_c4bdf815.png",
+   "target": "F3.png, tile F3_side_eye (pixels [1540, 1048, 2054, 1631] of the sheet)",
+   "view": "preset_side_eye",
+   "preset": "sceptical side-eye",
+   "commit": "c4bdf8154d5129e9bae9a47ab24ef53c1a7766ce",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 100,
+    "distM": 2.6,
+    "turnDeg": 18,
+    "riseDeg": 22,
+    "followsCamera": 1.0,
+    "kind": "one soft round lamp",
+    "skyStrength": 1.1,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.77,
+    "nearestOtherTileDiffers": 23.64,
+    "same": true
+   }
+  }
+ ]
+}
