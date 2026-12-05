@@ -181,4 +181,110 @@ describe("B1000 (1): Sal right hand at rest clears money.Sal stacks and table to
     },
     30_000,
   );
+
+  it(
+    "B1038 (4): way INTO idle-at-the-table.1@0 from actions arcs over money.Sal with 0 ticks > 2 mm inside piles on rough and film",
+    async () => {
+      await withPublicMen(async () => {
+        const clock = clockNumbers(config);
+        const k = clock.tickHz / clock.puppetStepHz;
+        const w0 = emptyWorld(config, 2);
+        makeMoney(w0.things, "Sal", 4, 2);
+        const piles = moneyOf(w0.things, "Sal").map((t) => ({
+          x: t.p[0],
+          z: t.p[2],
+          radius: t.kind === "roll" ? 0.025 : 0.036,
+          topY: TABLE.feltY + (t.kind === "roll" ? 0.048 : 0.027),
+        }));
+        const v = new THREE.Vector3();
+        const sources: { action: string; variant: number; steps: number }[] = [
+          { action: "deal", variant: 0, steps: 25 },
+          { action: "push a bet", variant: 0, steps: 20 },
+          { action: "pull in the pot", variant: 0, steps: 20 },
+          { action: "fold", variant: 0, steps: 18 },
+          { action: "look at his cards", variant: 0, steps: 22 },
+        ];
+        for (const tier of ["rough", "film"] as const) {
+          const root = new THREE.Group();
+          await builtSal({
+            site: "/",
+            files: { body: "public/assets/men/sal-body", head: "public/assets/men/sal-head" },
+            load: () => joinFromDisk(tier),
+          })(SAL, { tier, root } as never, { config } as never);
+          const man = builtState().man!;
+          const skinned: THREE.SkinnedMesh[] = [];
+          man.body.root.traverse((o) => {
+            if ((o as THREE.SkinnedMesh).isSkinnedMesh) skinned.push(o as THREE.SkinnedMesh);
+          });
+          const handVertsPerMesh = skinned.map((mesh) => {
+            const bones = mesh.skeleton.bones;
+            const si = mesh.geometry.attributes.skinIndex as THREE.BufferAttribute;
+            const sw = mesh.geometry.attributes.skinWeight as THREE.BufferAttribute;
+            const idxs: number[] = [];
+            for (let i = 0; i < si.count; i++) {
+              let rw = 0;
+              for (let c = 0; c < 4; c++) {
+                const bi = si.getComponent(i, c);
+                if (bi >= 0 && bi < bones.length && R_HAND_BONES.has(bones[bi]!.name)) rw += sw.getComponent(i, c);
+              }
+              if (rw >= 0.5) idxs.push(i);
+            }
+            return { mesh, idxs };
+          });
+
+          let violTicks = 0;
+          let maxPenMm = 0;
+          for (const src of sources) {
+            const cutAt = src.steps * k;
+            const before = { action: src.action, variant: src.variant, since: 0, line: null, lineSince: 0 };
+            for (let dt = 0; dt <= 16 * k; dt += k) {
+              const tick = cutAt + dt;
+              const w = {
+                ...w0,
+                tick,
+                men: {
+                  ...w0.men,
+                  Sal: {
+                    ...w0.men.Sal,
+                    action: "idle" as const,
+                    actionVariant: 0,
+                    actionSince: cutAt,
+                    actionUntil: cutAt + 120,
+                    before,
+                    befores: [before],
+                  },
+                },
+              };
+              man.drawAt(w as never, tick);
+              man.root.updateMatrixWorld(true);
+              let tickPen = 0;
+              for (const { mesh, idxs } of handVertsPerMesh) {
+                mesh.skeleton.update();
+                for (const vi of idxs) {
+                  v.fromBufferAttribute(mesh.geometry.attributes.position as THREE.BufferAttribute, vi);
+                  mesh.applyBoneTransform(vi, v);
+                  v.applyMatrix4(mesh.matrixWorld);
+                  for (const p of piles) {
+                    const penR = p.radius - Math.hypot(v.x - p.x, v.z - p.z);
+                    const penY = p.topY - v.y;
+                    if (penR > MAX_PENETRATION_M && penY > MAX_PENETRATION_M && v.y >= TABLE.feltY - 0.01) {
+                      const penMm = Math.min(penR, penY) * 1000;
+                      if (penMm > tickPen) tickPen = penMm;
+                    }
+                  }
+                }
+              }
+              if (tickPen > 2.0) {
+                violTicks++;
+                if (tickPen > maxPenMm) maxPenMm = tickPen;
+              }
+            }
+          }
+          expect(violTicks, `${tier} way-into-rest R-hand ticks > 2 mm inside stacks (max ${maxPenMm.toFixed(2)} mm)`).toBe(0);
+          man.dispose();
+        }
+      });
+    },
+    30_000,
+  );
 });
