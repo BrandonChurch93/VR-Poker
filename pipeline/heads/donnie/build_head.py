@@ -1489,6 +1489,130 @@ class FaceRelief:
         return h - groove
 
 
+def lips_picture(marks, core, path):
+    """The lips' colour, kept in the file as the skin's colour picture: the points' colour (the skin's) is multiplied
+    by it, as the hair's is by its strands. It lies on the same unrolling as the marks of the face, so it is as sharp
+    as that picture's points (about 0.4 mm), not as the mesh (3 mm at the lips), and it rides the skin when the face
+    moves. The lips are drawn on the front view: the upper lip between `upperTop` and the line where the lips meet,
+    the lower lip between that line and `lowerBottom`; their colour ends at those edges over `edgeMm`; the meeting
+    line is dark. The line is not drawn by hand: it is where, seen from the front, the skin that goes down with the
+    jaw begins. Every triangle of the head near the mouth is filled point by point of the picture from its own
+    place at rest, the ones that face the front last."""
+    lp = D.get("lipsPaint")
+    if not lp:
+        return None, None
+    P, part, polys = core["P"], core["part"], core["polys"]
+    W, H = marks.W, marks.H
+    corner = lp["cornerXMm"]
+    head = np.isin(part, ["skin", "mouth_interior"])
+    tris = np.array([t for t in tris_of(polys) if head[t[0]] and head[t[1]] and head[t[2]]])
+    sk = part == "skin"
+    skin_tris = tris[sk[tris].all(1)]
+    bvh = BVHTree.FromPolygons([Vector(p) for p in P], [tuple(int(i) for i in t) for t in skin_tris])
+    jaw = np.linalg.norm(core["shapes"]["jawOpen"], axis=1)
+    near = sk & (np.abs(P[:, 0]) < corner) & (np.abs(P[:, 2] - D["mouthLineMm"]) < 8) & (P[:, 1] < -18)
+    half = 0.5 * jaw[near].max()
+    # the meeting line, column by column: going down the front view, the first place where the skin seen is the lower lip's
+    xs = np.arange(0.0, corner + 1e-6, 1.0); zs = np.arange(D["mouthLineMm"] + 6, D["mouthLineMm"] - 8, -0.05)
+    line = []
+    for x in xs:
+        found = []
+        for sx in ((x, -x) if x else (x,)):
+            for z in zs:
+                hit, n, fi, _ = bvh.ray_cast(Vector((sx, -400.0, z)), Vector((0, 1, 0)))
+                if hit is not None and jaw[skin_tris[fi]].mean() > half:
+                    found.append(z)
+                    break
+        if found:
+            line.append((x, float(np.mean(found))))
+    line = np.array(line)
+    k = np.ones(5) / 5                                              # a clay line, not a row of steps
+    line[:, 1] = np.convolve(np.r_[line[4:0:-1, 1], line[:, 1], line[-1:-5:-1, 1]], k, mode="same")[4:-4]
+    top = np.array(lp["upperTop"], float); bot = np.array(lp["lowerBottom"], float)
+    z_corner = float(line[-1, 1])
+    top = np.vstack([top[top[:, 0] < corner - 1], [corner, z_corner]]); bot = np.vstack([bot[bot[:, 0] < corner - 1], [corner, z_corner]])
+
+    def both_sides(c):
+        return np.vstack([c[::-1] * np.array([-1, 1]), c[1:] if c[0, 0] == 0 else c])
+
+    def dist(q, c):
+        """nearest distance from the places q [x, z] to the bent line c"""
+        best = np.full(len(q), 1e9)
+        for a_, b_ in zip(c[:-1], c[1:]):
+            ab = b_ - a_; ln2 = float(ab @ ab)
+            t = np.clip(((q - a_) @ ab) / ln2, 0, 1)
+            best = np.minimum(best, np.linalg.norm(q - (a_ + t[:, None] * ab), axis=1))
+        return best
+    def fine(c):
+        """a point every half millimetre across, the bends rounded (mirrored at the middle, held at the corner)"""
+        x = np.arange(0.0, c[-1, 0] + 1e-6, 0.5)
+        z = np.interp(x, c[:, 0], c[:, 1])
+        for _ in range(2):
+            pad = np.r_[z[4:0:-1], z, 2 * z[-1] - z[-2:-6:-1]]
+            z = np.r_[np.convolve(pad, np.ones(5) / 5, mode="same")[4:-4][:-1], z[-1]]
+        return np.stack([x, z], 1)
+    top_f, bot_f, line_f = fine(top), fine(bot), line
+    edge = np.vstack([both_sides(top_f), both_sides(bot_f)[::-1]])
+    top_b, bot_b, line_b = both_sides(top_f), both_sides(bot_f), both_sides(line_f)
+    skin_c = np.array(COL["skin"])
+    r_up, r_lo, r_line = (np.minimum(np.array(srgb(lp[k_])) / skin_c, 1.0) for k_ in ("upperColour", "lowerColour", "lineColour"))
+    r_lo_edge = np.minimum(np.array(srgb(lp.get("lowerColourAtItsLowerEdge", lp["lowerColour"]))) / skin_c, 1.0)
+    turn_from = lp.get("lowerColourTurnsFrom", 0.0)                 # share of the way down the lower lip where its colour begins to turn
+
+    def paint(q):
+        ax = np.abs(q[:, 0]); z = q[:, 1]
+        zt = np.interp(ax, top_f[:, 0], top_f[:, 1]); zb = np.interp(ax, bot_f[:, 0], bot_f[:, 1]); zl = np.interp(ax, line_f[:, 0], line_f[:, 1])
+        inside = (ax < corner) & (z < zt) & (z > zb)
+        d = np.minimum(dist(q, top_b), dist(q, bot_b))
+        w = smooth01(0.5 + np.where(inside, d, -d) / lp["edgeMm"])
+        upper = z > zl
+        down = smooth01((np.clip((zl - z) / np.maximum(zl - zb, 1e-6), 0, 1) - turn_from) / max(1 - turn_from, 1e-6))
+        lower = r_lo[None] + down[:, None] * (r_lo_edge - r_lo)[None]
+        f = 1 + w[:, None] * (np.where(upper[:, None], r_up[None], lower) - 1)
+        dl = dist(q, line_b)
+        ends = 1 - smooth01((ax - (corner - lp["lineFadeAtCornerMm"])) / lp["lineFadeAtCornerMm"])
+        wl = (1 - smooth01((dl - lp["lineHalfMm"]) / lp["lineSoftMm"])) * lp["lineStrength"]
+        wl = np.maximum(wl, upper * lp["shadeOverLineStrength"] * np.exp(-np.maximum(z - zl, 0) / lp["shadeOverLineMm"]) * w) * ends
+        return f * (1 - wl[:, None]) + r_line[None] * wl[:, None]
+
+    pic = np.ones((H, W, 3))
+    uv = marks.uv(P) * np.array([W, H])
+    reach = corner + 8
+    sel = (np.abs(P[tris][:, :, 0]).min(1) < reach) & (P[tris][:, :, 2].max(1) > bot[:, 1].min() - 6) & (P[tris][:, :, 2].min(1) < top[:, 1].max() + 6) & (P[tris][:, :, 1].min(1) < -15)
+    cand = tris[sel]
+    nrm = np.cross(P[cand[:, 1]] - P[cand[:, 0]], P[cand[:, 2]] - P[cand[:, 0]])
+    filled = 0
+    for t in cand[np.argsort(-nrm[:, 1] / np.maximum(np.linalg.norm(nrm, axis=1), 1e-9), kind="stable")]:     # facing the front last
+        a_, b_, c_ = uv[t]
+        j0, j1 = int(np.floor(min(a_[0], b_[0], c_[0]) - 1)), int(np.ceil(max(a_[0], b_[0], c_[0]) + 1))
+        i0, i1 = max(int(np.floor(min(a_[1], b_[1], c_[1]) - 1)), 0), min(int(np.ceil(max(a_[1], b_[1], c_[1]) + 1)), H - 1)
+        if j1 - j0 > W // 4:
+            continue
+        jj, ii = np.meshgrid(np.arange(j0, j1 + 1), np.arange(i0, i1 + 1))
+        px = np.stack([jj.ravel() + 0.5, ii.ravel() + 0.5], 1)
+        v0, v1 = b_ - a_, c_ - a_
+        den = v0[0] * v1[1] - v0[1] * v1[0]
+        if abs(den) < 1e-9:
+            continue
+        v2 = px - a_
+        l1 = (v2[:, 0] * v1[1] - v2[:, 1] * v1[0]) / den; l2 = (v0[0] * v2[:, 1] - v0[1] * v2[:, 0]) / den
+        l0 = 1 - l1 - l2
+        m = (l0 > -0.35) & (l1 > -0.35) & (l2 > -0.35)                 # a little over the triangle's edge: no point of the picture is left between two
+        if not m.any():
+            continue
+        q3 = l0[m, None] * P[t[0]] + l1[m, None] * P[t[1]] + l2[m, None] * P[t[2]]
+        pic[ii.ravel()[m], jj.ravel()[m] % W] = paint(q3[:, [0, 2]])
+        filled += int(m.sum())
+    enc = np.where(pic <= 0.0031308, pic * 12.92, 1.055 * pic ** (1 / 2.4) - 0.055)
+    img = bpy.data.images.new("donnie_face_colour", W, H, alpha=False)
+    rgba = np.ones((H, W, 4), np.float32); rgba[..., :3] = enc
+    img.pixels.foreach_set(rgba.ravel())
+    img.filepath_raw = path; img.file_format = "JPEG"; img.save(quality=lp["jpegQuality"])
+    rec = dict(meetingLine=[[round(float(x), 1), round(float(z), 2)] for x, z in line[::3]], cornerAt=[corner, round(z_corner, 2)],
+               pictureOnePointIsMm=[round(marks.mm_u, 3), round(marks.mm_v, 3)], trianglesFilled=int(len(cand)), pointsOfThePictureNotWhite=int((pic.min(2) < 0.995).sum()))
+    return img, rec
+
+
 def lay_uv(ob, corners):
     me = ob.data
     layer = me.uv_layers.new(name="UVMap")
@@ -2048,7 +2172,10 @@ def build(tier, out_dir, core, record):
     skin = Skin(core)
     strands, strand_tint = strand_picture(os.path.join(out_dir, f"donnie-hair-strands.{tier}.png"), D["hair"]["strandPicture"]["px"][tier])
     marks = FaceRelief(skin, core["eyeC"], os.path.join(out_dir, f"donnie-face-marks.{tier}.jpg"), tier)
-    mats = dict(face=material("donnie_clay_face", 0.86, relief=marks.image, strength=D["faceRelief"]["strength"]), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"], tint=strand_tint), mouth=material("donnie_clay_mouth", 0.6),
+    lips_tint, lips_rec = lips_picture(marks, core, os.path.join(out_dir, f"donnie-face-colour.{tier}.jpg"))
+    if lips_rec:
+        record.setdefault("lipsPicture", {})[tier] = lips_rec
+    mats = dict(face=material("donnie_clay_face", 0.86, relief=marks.image, strength=D["faceRelief"]["strength"], tint=lips_tint), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"], tint=strand_tint), mouth=material("donnie_clay_mouth", 0.6),
                 teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", D["eye"]["roughness"], coat=D["eye"]["coat"], coat_rough=D["eye"]["coatRoughness"], ior=D["eye"].get("ior"), spec=D["eye"].get("specularLevel")))
     root = bpy.data.objects.new("donnie_head", None)
     bpy.context.scene.collection.objects.link(root)

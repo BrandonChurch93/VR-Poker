@@ -431,34 +431,6 @@
    "both": true
   },
   {
-   "colour": "lip",
-   "at": [
-    0,
-    -46,
-    -99
-   ],
-   "radius": [
-    33,
-    16,
-    9
-   ],
-   "strength": 0.95
-  },
-  {
-   "colour": "lip",
-   "at": [
-    0,
-    -48,
-    -86
-   ],
-   "radius": [
-    27,
-    14,
-    5
-   ],
-   "strength": 0.8
-  },
-  {
    "colour": "nostril",
    "at": [
     13,
@@ -2000,6 +1972,95 @@
   "frontOfYMm": -18,
   "lowerIsJawShare": 0.5
  },
+ "lipsPaint": {
+  "note": "the lips' colour, drawn on the front view [x, z] in mm (x from the middle, the other side mirrored) and kept in the file as the skin's colour picture. upperTop is the upper edge of the upper lip, lowerBottom the lower edge of the lower lip (both read off F3 at rest); both run to the corner of the mouth at cornerXMm, where the meeting line ends. The colour ends at an edge over edgeMm. The meeting line is found from the head itself and painted lineColour within lineHalfMm (soft over lineSoftMm); above it the upper lip is shaded toward lineColour, falling off over shadeOverLineMm. Colours are what the lip would be as a colour of the points.",
+  "cornerXMm": 36.5,
+  "upperTop": [
+   [
+    0,
+    -83.8
+   ],
+   [
+    8,
+    -83.6
+   ],
+   [
+    15,
+    -83.9
+   ],
+   [
+    23,
+    -85.4
+   ],
+   [
+    30,
+    -87.6
+   ],
+   [
+    34,
+    -90.0
+   ]
+  ],
+  "lowerBottom": [
+   [
+    0,
+    -106.8
+   ],
+   [
+    6,
+    -106.3
+   ],
+   [
+    12,
+    -105.3
+   ],
+   [
+    18,
+    -104.3
+   ],
+   [
+    24,
+    -103.0
+   ],
+   [
+    30,
+    -100.5
+   ],
+   [
+    34,
+    -97.6
+   ]
+  ],
+  "upperColour": [
+   180,
+   98,
+   85
+  ],
+  "lowerColour": [
+   206,
+   140,
+   123
+  ],
+  "lineColour": [
+   95,
+   30,
+   28
+  ],
+  "edgeMm": 2.6,
+  "lineHalfMm": 0.4,
+  "lineSoftMm": 0.45,
+  "lineStrength": 1.0,
+  "lineFadeAtCornerMm": 4.0,
+  "shadeOverLineMm": 2.5,
+  "shadeOverLineStrength": 0.45,
+  "jpegQuality": 88,
+  "lowerColourAtItsLowerEdge": [
+   208,
+   124,
+   108
+  ],
+  "lowerColourTurnsFrom": 0.35
+ },
  "sculpt": [
   {
    "what": "cheek, fuller and rounder",
@@ -2206,6 +2267,42 @@
     4
    ],
    "both": true
+  },
+  {
+   "what": "lower lip: its lower half rolls forward, so the lip is fullest lower down and hangs over the dip beneath it (F3: the lip is light down to 5 mm above its lower edge)",
+   "at": [
+    0,
+    -45,
+    -107
+   ],
+   "radius": [
+    21,
+    8,
+    4.5
+   ],
+   "push": [
+    0,
+    -4.0,
+    -1.0
+   ]
+  },
+  {
+   "what": "the dip under the lower lip: deeper, so the lip has a lower edge with shade under it (F3)",
+   "at": [
+    0,
+    -40,
+    -118
+   ],
+   "radius": [
+    22,
+    8,
+    5.5
+   ],
+   "push": [
+    0,
+    3.0,
+    0
+   ]
   }
  ],
  "sculptNote": "clay put on and taken off, as numbers: at [x, y, z] (y is minus toward his front), each lobe moves the space round it by push, fading over radius; 'both' does the same on the other side",
