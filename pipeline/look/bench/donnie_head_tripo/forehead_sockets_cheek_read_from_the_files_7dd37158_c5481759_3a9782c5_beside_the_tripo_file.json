@@ -1,0 +1,1278 @@
+{
+ "tool": "read_face.py",
+ "placesMm": {
+  "forehead": [
+   -32,
+   32,
+   34,
+   58,
+   0,
+   200
+  ],
+  "socket_his_left": [
+   26,
+   66,
+   -16,
+   20,
+   -15,
+   200
+  ],
+  "socket_his_right": [
+   -66,
+   -26,
+   -16,
+   20,
+   -15,
+   200
+  ],
+  "cheek_his_left": [
+   40,
+   70,
+   -60,
+   -30,
+   -20,
+   200
+  ]
+ },
+ "source": {
+  "file": "source.glb",
+  "points": 1474634,
+  "boxM": [
+   [
+    -0.1284,
+    -0.2102,
+    -0.2565
+   ],
+   [
+    0.1282,
+    0.1767,
+    0.0579
+   ]
+  ]
+ },
+ "heads": {
+  "film_7dd37158": {
+   "file": "film.7dd37158.glb",
+   "pointColour": "COLOR_0",
+   "picturePx": [
+    2048,
+    2048
+   ],
+   "normalScale": 1.0,
+   "places": {
+    "forehead": {
+     "triangles": 165,
+     "areaMm2": 1671.4,
+     "picture255": [
+      221.9,
+      152.8,
+      144.5
+     ],
+     "pointColour": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pointColourLeast": 1.0,
+     "spotsWithPointColourUnder09": 0.0,
+     "drawnLinear": [
+      0.7328,
+      0.3196,
+      0.2824
+     ],
+     "drawnLinearLight": 0.4048,
+     "normalUp": 0.3333,
+     "normalForward": 0.9278,
+     "normalSide": 0.0174,
+     "normalPictureMean": [
+      -0.0087,
+      -0.0031,
+      0.987
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.3,
+      "picture255": [
+       221.7,
+       152.7,
+       144.4
+      ],
+      "linearLight": 0.4042,
+      "normalUp": 0.3226,
+      "normalForward": 0.9201
+     },
+     "drawnOverTripoLight": 1.0013,
+     "pictureOverTripo": [
+      1.0007,
+      1.0011,
+      1.0013
+     ]
+    },
+    "socket_his_left": {
+     "triangles": 1041,
+     "areaMm2": 2685.1,
+     "picture255": [
+      213.4,
+      140.5,
+      136.1
+     ],
+     "pointColour": [
+      0.963,
+      0.9513,
+      0.9492
+     ],
+     "pointColourLeast": 0.197,
+     "spotsWithPointColourUnder09": 0.1406,
+     "drawnLinear": [
+      0.6564,
+      0.2667,
+      0.2482
+     ],
+     "drawnLinearLight": 0.3482,
+     "normalUp": -0.1724,
+     "normalForward": 0.7419,
+     "normalSide": 0.1942,
+     "normalPictureMean": [
+      -0.0179,
+      0.0025,
+      0.7581
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.4,
+      "picture255": [
+       213.1,
+       145.3,
+       141.3
+      ],
+      "linearLight": 0.3907,
+      "normalUp": -0.155,
+      "normalForward": 0.7484
+     },
+     "drawnOverTripoLight": 0.8914,
+     "pictureOverTripo": [
+      1.0014,
+      0.9665,
+      0.9626
+     ]
+    },
+    "socket_his_right": {
+     "triangles": 1028,
+     "areaMm2": 2854.7,
+     "picture255": [
+      207.9,
+      137.7,
+      133.5
+     ],
+     "pointColour": [
+      0.9613,
+      0.9495,
+      0.9476
+     ],
+     "pointColourLeast": 0.199,
+     "spotsWithPointColourUnder09": 0.1369,
+     "drawnLinear": [
+      0.6246,
+      0.256,
+      0.2378
+     ],
+     "drawnLinearLight": 0.3331,
+     "normalUp": -0.1297,
+     "normalForward": 0.7365,
+     "normalSide": -0.2135,
+     "normalPictureMean": [
+      0.011,
+      0.0184,
+      0.7558
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.41,
+      "picture255": [
+       198.7,
+       134.9,
+       132.0
+      ],
+      "linearLight": 0.3533,
+      "normalUp": -0.114,
+      "normalForward": 0.7475
+     },
+     "drawnOverTripoLight": 0.9427,
+     "pictureOverTripo": [
+      1.0463,
+      1.0213,
+      1.0113
+     ]
+    },
+    "cheek_his_left": {
+     "triangles": 127,
+     "areaMm2": 1083.0,
+     "picture255": [
+      217.5,
+      127.8,
+      124.6
+     ],
+     "pointColour": [
+      0.9166,
+      0.9019,
+      0.9027
+     ],
+     "pointColourLeast": 0.029,
+     "spotsWithPointColourUnder09": 0.1101,
+     "drawnLinear": [
+      0.6511,
+      0.1941,
+      0.1848
+     ],
+     "drawnLinearLight": 0.2906,
+     "normalUp": 0.0674,
+     "normalForward": 0.9068,
+     "normalSide": 0.327,
+     "normalPictureMean": [
+      -0.0343,
+      -0.0056,
+      0.9889
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.32,
+      "picture255": [
+       219.6,
+       128.0,
+       125.0
+      ],
+      "linearLight": 0.3209,
+      "normalUp": 0.1,
+      "normalForward": 0.9071
+     },
+     "drawnOverTripoLight": 0.9056,
+     "pictureOverTripo": [
+      0.9907,
+      0.9983,
+      0.9967
+     ]
+    }
+   }
+  },
+  "film_c5481759": {
+   "file": "film.c5481759.glb",
+   "pointColour": "COLOR_0",
+   "picturePx": [
+    2048,
+    2048
+   ],
+   "normalScale": 1.0,
+   "places": {
+    "forehead": {
+     "triangles": 165,
+     "areaMm2": 1671.4,
+     "picture255": [
+      221.9,
+      152.9,
+      144.5
+     ],
+     "pointColour": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pointColourLeast": 1.0,
+     "spotsWithPointColourUnder09": 0.0,
+     "drawnLinear": [
+      0.7329,
+      0.3196,
+      0.2824
+     ],
+     "drawnLinearLight": 0.4048,
+     "normalUp": 0.3333,
+     "normalForward": 0.9278,
+     "normalSide": 0.0174,
+     "normalPictureMean": [
+      -0.0031,
+      0.0032,
+      0.9889
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.3,
+      "picture255": [
+       221.7,
+       152.7,
+       144.4
+      ],
+      "linearLight": 0.4042,
+      "normalUp": 0.3226,
+      "normalForward": 0.9201
+     },
+     "drawnOverTripoLight": 1.0015,
+     "pictureOverTripo": [
+      1.0007,
+      1.0011,
+      1.0013
+     ]
+    },
+    "socket_his_left": {
+     "triangles": 1041,
+     "areaMm2": 2685.1,
+     "picture255": [
+      213.6,
+      140.8,
+      136.4
+     ],
+     "pointColour": [
+      0.963,
+      0.9513,
+      0.9492
+     ],
+     "pointColourLeast": 0.197,
+     "spotsWithPointColourUnder09": 0.1406,
+     "drawnLinear": [
+      0.6577,
+      0.2683,
+      0.2497
+     ],
+     "drawnLinearLight": 0.3497,
+     "normalUp": -0.1724,
+     "normalForward": 0.7419,
+     "normalSide": 0.1942,
+     "normalPictureMean": [
+      -0.0067,
+      0.0052,
+      0.8303
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.4,
+      "picture255": [
+       213.1,
+       145.3,
+       141.3
+      ],
+      "linearLight": 0.3907,
+      "normalUp": -0.155,
+      "normalForward": 0.7484
+     },
+     "drawnOverTripoLight": 0.8952,
+     "pictureOverTripo": [
+      1.0022,
+      0.9688,
+      0.9653
+     ]
+    },
+    "socket_his_right": {
+     "triangles": 1028,
+     "areaMm2": 2854.7,
+     "picture255": [
+      208.3,
+      137.9,
+      133.7
+     ],
+     "pointColour": [
+      0.9613,
+      0.9495,
+      0.9476
+     ],
+     "pointColourLeast": 0.199,
+     "spotsWithPointColourUnder09": 0.1369,
+     "drawnLinear": [
+      0.6266,
+      0.2566,
+      0.2383
+     ],
+     "drawnLinearLight": 0.3339,
+     "normalUp": -0.1297,
+     "normalForward": 0.7365,
+     "normalSide": -0.2135,
+     "normalPictureMean": [
+      0.0149,
+      0.0032,
+      0.8209
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.41,
+      "picture255": [
+       198.7,
+       134.9,
+       132.0
+      ],
+      "linearLight": 0.3533,
+      "normalUp": -0.114,
+      "normalForward": 0.7475
+     },
+     "drawnOverTripoLight": 0.9451,
+     "pictureOverTripo": [
+      1.0481,
+      1.0227,
+      1.0125
+     ]
+    },
+    "cheek_his_left": {
+     "triangles": 127,
+     "areaMm2": 1083.0,
+     "picture255": [
+      217.5,
+      127.8,
+      124.6
+     ],
+     "pointColour": [
+      0.9166,
+      0.9019,
+      0.9027
+     ],
+     "pointColourLeast": 0.029,
+     "spotsWithPointColourUnder09": 0.1101,
+     "drawnLinear": [
+      0.6508,
+      0.1942,
+      0.1848
+     ],
+     "drawnLinearLight": 0.2906,
+     "normalUp": 0.0674,
+     "normalForward": 0.9068,
+     "normalSide": 0.327,
+     "normalPictureMean": [
+      -0.0187,
+      0.005,
+      0.9943
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.32,
+      "picture255": [
+       219.6,
+       128.0,
+       125.0
+      ],
+      "linearLight": 0.3209,
+      "normalUp": 0.1,
+      "normalForward": 0.9071
+     },
+     "drawnOverTripoLight": 0.9056,
+     "pictureOverTripo": [
+      0.9905,
+      0.9985,
+      0.9967
+     ]
+    }
+   }
+  },
+  "film_3a9782c5": {
+   "file": "film.3a9782c5.glb",
+   "pointColour": "COLOR_0",
+   "picturePx": [
+    2048,
+    2048
+   ],
+   "normalScale": 1.0,
+   "places": {
+    "forehead": {
+     "triangles": 165,
+     "areaMm2": 1671.4,
+     "picture255": [
+      221.9,
+      152.8,
+      144.6
+     ],
+     "pointColour": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pointColourLeast": 1.0,
+     "spotsWithPointColourUnder09": 0.0,
+     "drawnLinear": [
+      0.7329,
+      0.3196,
+      0.2825
+     ],
+     "drawnLinearLight": 0.4048,
+     "normalUp": 0.3333,
+     "normalForward": 0.9278,
+     "normalSide": 0.0174,
+     "normalPictureMean": [
+      -0.0031,
+      0.0037,
+      0.9889
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.3,
+      "picture255": [
+       221.7,
+       152.7,
+       144.4
+      ],
+      "linearLight": 0.4042,
+      "normalUp": 0.3226,
+      "normalForward": 0.9201
+     },
+     "drawnOverTripoLight": 1.0014,
+     "pictureOverTripo": [
+      1.0007,
+      1.001,
+      1.0013
+     ]
+    },
+    "socket_his_left": {
+     "triangles": 1041,
+     "areaMm2": 2685.1,
+     "picture255": [
+      209.9,
+      134.2,
+      127.6
+     ],
+     "pointColour": [
+      0.963,
+      0.9513,
+      0.9492
+     ],
+     "pointColourLeast": 0.197,
+     "spotsWithPointColourUnder09": 0.1406,
+     "drawnLinear": [
+      0.6257,
+      0.2297,
+      0.2053
+     ],
+     "drawnLinearLight": 0.3121,
+     "normalUp": -0.1724,
+     "normalForward": 0.7419,
+     "normalSide": 0.1942,
+     "normalPictureMean": [
+      -0.0099,
+      0.0023,
+      0.9588
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.4,
+      "picture255": [
+       213.1,
+       145.3,
+       141.3
+      ],
+      "linearLight": 0.3907,
+      "normalUp": -0.155,
+      "normalForward": 0.7484
+     },
+     "drawnOverTripoLight": 0.7989,
+     "pictureOverTripo": [
+      0.985,
+      0.9234,
+      0.9026
+     ]
+    },
+    "socket_his_right": {
+     "triangles": 1028,
+     "areaMm2": 2854.7,
+     "picture255": [
+      208.9,
+      134.1,
+      127.5
+     ],
+     "pointColour": [
+      0.9613,
+      0.9495,
+      0.9476
+     ],
+     "pointColourLeast": 0.199,
+     "spotsWithPointColourUnder09": 0.1369,
+     "drawnLinear": [
+      0.6176,
+      0.2294,
+      0.2055
+     ],
+     "drawnLinearLight": 0.3102,
+     "normalUp": -0.1297,
+     "normalForward": 0.7365,
+     "normalSide": -0.2135,
+     "normalPictureMean": [
+      0.0062,
+      0.0126,
+      0.9498
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.41,
+      "picture255": [
+       198.7,
+       134.9,
+       132.0
+      ],
+      "linearLight": 0.3533,
+      "normalUp": -0.114,
+      "normalForward": 0.7475
+     },
+     "drawnOverTripoLight": 0.8779,
+     "pictureOverTripo": [
+      1.0511,
+      0.9941,
+      0.9657
+     ]
+    },
+    "cheek_his_left": {
+     "triangles": 129,
+     "areaMm2": 1192.6,
+     "picture255": [
+      215.8,
+      127.8,
+      124.4
+     ],
+     "pointColour": [
+      0.8942,
+      0.8755,
+      0.8765
+     ],
+     "pointColourLeast": 0.029,
+     "spotsWithPointColourUnder09": 0.1818,
+     "drawnLinear": [
+      0.6265,
+      0.1886,
+      0.179
+     ],
+     "drawnLinearLight": 0.281,
+     "normalUp": 0.1045,
+     "normalForward": 0.8646,
+     "normalSide": 0.3267,
+     "normalPictureMean": [
+      -0.0168,
+      0.004,
+      0.9941
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.32,
+      "picture255": [
+       219.2,
+       128.4,
+       125.2
+      ],
+      "linearLight": 0.3214,
+      "normalUp": 0.0943,
+      "normalForward": 0.8914
+     },
+     "drawnOverTripoLight": 0.8742,
+     "pictureOverTripo": [
+      0.9845,
+      0.9956,
+      0.9937
+     ]
+    }
+   }
+  },
+  "rough_7dd37158": {
+   "file": "rough.7dd37158.glb",
+   "pointColour": "COLOR_0",
+   "picturePx": [
+    1024,
+    1024
+   ],
+   "normalScale": 1.0,
+   "places": {
+    "forehead": {
+     "triangles": 30,
+     "areaMm2": 1622.7,
+     "picture255": [
+      222.8,
+      153.4,
+      144.9
+     ],
+     "pointColour": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pointColourLeast": 1.0,
+     "spotsWithPointColourUnder09": 0.0,
+     "drawnLinear": [
+      0.7375,
+      0.321,
+      0.2831
+     ],
+     "drawnLinearLight": 0.4068,
+     "normalUp": 0.3174,
+     "normalForward": 0.9397,
+     "normalSide": 0.0208,
+     "normalPictureMean": [
+      -0.0426,
+      0.0052,
+      0.9648
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.4,
+      "picture255": [
+       222.0,
+       152.7,
+       144.3
+      ],
+      "linearLight": 0.4046,
+      "normalUp": 0.3224,
+      "normalForward": 0.9209
+     },
+     "drawnOverTripoLight": 1.0053,
+     "pictureOverTripo": [
+      1.0034,
+      1.0043,
+      1.0037
+     ]
+    },
+    "socket_his_left": {
+     "triangles": 402,
+     "areaMm2": 2157.4,
+     "picture255": [
+      211.7,
+      139.2,
+      134.7
+     ],
+     "pointColour": [
+      0.9824,
+      0.9769,
+      0.9756
+     ],
+     "pointColourLeast": 0.192,
+     "spotsWithPointColourUnder09": 0.0412,
+     "drawnLinear": [
+      0.6615,
+      0.2668,
+      0.2473
+     ],
+     "drawnLinearLight": 0.3493,
+     "normalUp": -0.1762,
+     "normalForward": 0.7851,
+     "normalSide": 0.2307,
+     "normalPictureMean": [
+      -0.023,
+      -0.0141,
+      0.7163
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.44,
+      "picture255": [
+       203.4,
+       134.8,
+       131.1
+      ],
+      "linearLight": 0.3532,
+      "normalUp": -0.1729,
+      "normalForward": 0.7353
+     },
+     "drawnOverTripoLight": 0.9889,
+     "pictureOverTripo": [
+      1.0411,
+      1.0328,
+      1.0278
+     ]
+    },
+    "socket_his_right": {
+     "triangles": 429,
+     "areaMm2": 2069.5,
+     "picture255": [
+      206.7,
+      135.0,
+      130.4
+     ],
+     "pointColour": [
+      0.9747,
+      0.9657,
+      0.9646
+     ],
+     "pointColourLeast": 0.192,
+     "spotsWithPointColourUnder09": 0.0634,
+     "drawnLinear": [
+      0.6261,
+      0.2479,
+      0.2283
+     ],
+     "drawnLinearLight": 0.3269,
+     "normalUp": -0.1519,
+     "normalForward": 0.8074,
+     "normalSide": -0.2346,
+     "normalPictureMean": [
+      0.0439,
+      -0.0215,
+      0.7283
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.41,
+      "picture255": [
+       195.1,
+       127.3,
+       124.2
+      ],
+      "linearLight": 0.3216,
+      "normalUp": -0.1387,
+      "normalForward": 0.7328
+     },
+     "drawnOverTripoLight": 1.0166,
+     "pictureOverTripo": [
+      1.0595,
+      1.0602,
+      1.0499
+     ]
+    },
+    "cheek_his_left": {
+     "triangles": 34,
+     "areaMm2": 1102.4,
+     "picture255": [
+      219.6,
+      128.1,
+      125.1
+     ],
+     "pointColour": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pointColourLeast": 1.0,
+     "spotsWithPointColourUnder09": 0.0,
+     "drawnLinear": [
+      0.713,
+      0.2166,
+      0.2054
+     ],
+     "drawnLinearLight": 0.3213,
+     "normalUp": 0.1314,
+     "normalForward": 0.8996,
+     "normalSide": 0.3928,
+     "normalPictureMean": [
+      -0.1136,
+      -0.0142,
+      0.9036
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.37,
+      "picture255": [
+       219.6,
+       128.0,
+       124.9
+      ],
+      "linearLight": 0.321,
+      "normalUp": 0.1118,
+      "normalForward": 0.8984
+     },
+     "drawnOverTripoLight": 1.001,
+     "pictureOverTripo": [
+      0.9999,
+      1.001,
+      1.001
+     ]
+    }
+   }
+  },
+  "rough_c5481759": {
+   "file": "rough.c5481759.glb",
+   "pointColour": "COLOR_0",
+   "picturePx": [
+    1024,
+    1024
+   ],
+   "normalScale": 1.0,
+   "places": {
+    "forehead": {
+     "triangles": 30,
+     "areaMm2": 1622.7,
+     "picture255": [
+      222.9,
+      153.3,
+      144.9
+     ],
+     "pointColour": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pointColourLeast": 1.0,
+     "spotsWithPointColourUnder09": 0.0,
+     "drawnLinear": [
+      0.7378,
+      0.3207,
+      0.2832
+     ],
+     "drawnLinearLight": 0.4066,
+     "normalUp": 0.3174,
+     "normalForward": 0.9397,
+     "normalSide": 0.0208,
+     "normalPictureMean": [
+      -0.0077,
+      -0.004,
+      0.9887
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.4,
+      "picture255": [
+       222.0,
+       152.7,
+       144.3
+      ],
+      "linearLight": 0.4046,
+      "normalUp": 0.3224,
+      "normalForward": 0.9209
+     },
+     "drawnOverTripoLight": 1.005,
+     "pictureOverTripo": [
+      1.0037,
+      1.004,
+      1.0039
+     ]
+    },
+    "socket_his_left": {
+     "triangles": 402,
+     "areaMm2": 2157.4,
+     "picture255": [
+      211.4,
+      138.8,
+      134.3
+     ],
+     "pointColour": [
+      0.9824,
+      0.9769,
+      0.9756
+     ],
+     "pointColourLeast": 0.192,
+     "spotsWithPointColourUnder09": 0.0412,
+     "drawnLinear": [
+      0.6606,
+      0.2661,
+      0.2464
+     ],
+     "drawnLinearLight": 0.3485,
+     "normalUp": -0.1762,
+     "normalForward": 0.7851,
+     "normalSide": 0.2307,
+     "normalPictureMean": [
+      -0.0108,
+      0.0625,
+      0.8582
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.44,
+      "picture255": [
+       203.4,
+       134.8,
+       131.1
+      ],
+      "linearLight": 0.3532,
+      "normalUp": -0.1729,
+      "normalForward": 0.7353
+     },
+     "drawnOverTripoLight": 0.9867,
+     "pictureOverTripo": [
+      1.0394,
+      1.0292,
+      1.0242
+     ]
+    },
+    "socket_his_right": {
+     "triangles": 429,
+     "areaMm2": 2069.5,
+     "picture255": [
+      206.9,
+      134.8,
+      130.2
+     ],
+     "pointColour": [
+      0.9747,
+      0.9657,
+      0.9646
+     ],
+     "pointColourLeast": 0.192,
+     "spotsWithPointColourUnder09": 0.0634,
+     "drawnLinear": [
+      0.6279,
+      0.2477,
+      0.228
+     ],
+     "drawnLinearLight": 0.3271,
+     "normalUp": -0.1519,
+     "normalForward": 0.8074,
+     "normalSide": -0.2346,
+     "normalPictureMean": [
+      -0.0004,
+      0.0419,
+      0.8606
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.41,
+      "picture255": [
+       195.1,
+       127.3,
+       124.2
+      ],
+      "linearLight": 0.3216,
+      "normalUp": -0.1387,
+      "normalForward": 0.7328
+     },
+     "drawnOverTripoLight": 1.0172,
+     "pictureOverTripo": [
+      1.0603,
+      1.0587,
+      1.0481
+     ]
+    },
+    "cheek_his_left": {
+     "triangles": 34,
+     "areaMm2": 1102.4,
+     "picture255": [
+      219.6,
+      128.1,
+      125.0
+     ],
+     "pointColour": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pointColourLeast": 1.0,
+     "spotsWithPointColourUnder09": 0.0,
+     "drawnLinear": [
+      0.7131,
+      0.2165,
+      0.2054
+     ],
+     "drawnLinearLight": 0.3213,
+     "normalUp": 0.1314,
+     "normalForward": 0.8996,
+     "normalSide": 0.3928,
+     "normalPictureMean": [
+      -0.0251,
+      0.0244,
+      0.9903
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.37,
+      "picture255": [
+       219.6,
+       128.0,
+       124.9
+      ],
+      "linearLight": 0.321,
+      "normalUp": 0.1118,
+      "normalForward": 0.8984
+     },
+     "drawnOverTripoLight": 1.0009,
+     "pictureOverTripo": [
+      0.9999,
+      1.0009,
+      1.0008
+     ]
+    }
+   }
+  },
+  "rough_3a9782c5": {
+   "file": "rough.3a9782c5.glb",
+   "pointColour": "COLOR_0",
+   "picturePx": [
+    1024,
+    1024
+   ],
+   "normalScale": 1.0,
+   "places": {
+    "forehead": {
+     "triangles": 30,
+     "areaMm2": 1622.7,
+     "picture255": [
+      222.8,
+      153.3,
+      144.8
+     ],
+     "pointColour": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pointColourLeast": 1.0,
+     "spotsWithPointColourUnder09": 0.0,
+     "drawnLinear": [
+      0.7374,
+      0.3205,
+      0.2829
+     ],
+     "drawnLinearLight": 0.4064,
+     "normalUp": 0.3174,
+     "normalForward": 0.9397,
+     "normalSide": 0.0208,
+     "normalPictureMean": [
+      -0.0072,
+      -0.0051,
+      0.9882
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.4,
+      "picture255": [
+       222.0,
+       152.7,
+       144.3
+      ],
+      "linearLight": 0.4046,
+      "normalUp": 0.3224,
+      "normalForward": 0.9209
+     },
+     "drawnOverTripoLight": 1.0044,
+     "pictureOverTripo": [
+      1.0034,
+      1.0036,
+      1.0033
+     ]
+    },
+    "socket_his_left": {
+     "triangles": 402,
+     "areaMm2": 2157.4,
+     "picture255": [
+      212.8,
+      136.1,
+      129.3
+     ],
+     "pointColour": [
+      0.9824,
+      0.9769,
+      0.9756
+     ],
+     "pointColourLeast": 0.192,
+     "spotsWithPointColourUnder09": 0.0412,
+     "drawnLinear": [
+      0.6569,
+      0.2429,
+      0.217
+     ],
+     "drawnLinearLight": 0.3291,
+     "normalUp": -0.1762,
+     "normalForward": 0.7851,
+     "normalSide": 0.2307,
+     "normalPictureMean": [
+      -0.0123,
+      0.0323,
+      0.9289
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.44,
+      "picture255": [
+       203.4,
+       134.8,
+       131.1
+      ],
+      "linearLight": 0.3532,
+      "normalUp": -0.1729,
+      "normalForward": 0.7353
+     },
+     "drawnOverTripoLight": 0.9315,
+     "pictureOverTripo": [
+      1.0466,
+      1.0098,
+      0.9867
+     ]
+    },
+    "socket_his_right": {
+     "triangles": 429,
+     "areaMm2": 2069.5,
+     "picture255": [
+      211.4,
+      135.2,
+      128.3
+     ],
+     "pointColour": [
+      0.9747,
+      0.9657,
+      0.9646
+     ],
+     "pointColourLeast": 0.192,
+     "spotsWithPointColourUnder09": 0.0634,
+     "drawnLinear": [
+      0.6426,
+      0.2368,
+      0.2112
+     ],
+     "drawnLinearLight": 0.3212,
+     "normalUp": -0.1519,
+     "normalForward": 0.8074,
+     "normalSide": -0.2346,
+     "normalPictureMean": [
+      0.0023,
+      0.0233,
+      0.9341
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.41,
+      "picture255": [
+       195.1,
+       127.3,
+       124.2
+      ],
+      "linearLight": 0.3216,
+      "normalUp": -0.1387,
+      "normalForward": 0.7328
+     },
+     "drawnOverTripoLight": 0.9989,
+     "pictureOverTripo": [
+      1.0836,
+      1.0617,
+      1.033
+     ]
+    },
+    "cheek_his_left": {
+     "triangles": 34,
+     "areaMm2": 1102.4,
+     "picture255": [
+      219.6,
+      128.1,
+      125.0
+     ],
+     "pointColour": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pointColourLeast": 1.0,
+     "spotsWithPointColourUnder09": 0.0,
+     "drawnLinear": [
+      0.713,
+      0.2166,
+      0.2054
+     ],
+     "drawnLinearLight": 0.3213,
+     "normalUp": 0.1314,
+     "normalForward": 0.8996,
+     "normalSide": 0.3928,
+     "normalPictureMean": [
+      -0.024,
+      0.025,
+      0.9907
+     ],
+     "tripo": {
+      "apartMmMiddle": 0.37,
+      "picture255": [
+       219.6,
+       128.0,
+       124.9
+      ],
+      "linearLight": 0.321,
+      "normalUp": 0.1118,
+      "normalForward": 0.8984
+     },
+     "drawnOverTripoLight": 1.001,
+     "pictureOverTripo": [
+      0.9999,
+      1.001,
+      1.0008
+     ]
+    }
+   }
+  }
+ },
+ "seatStillsForehead": {
+  "what": "mean linear light (0.2126 R + 0.7152 G + 0.0722 B of the still's pixels taken to linear) in the box x 225..400, y 300..400 of each 960 px panel (forehead under the fringe, some of the fringe's tips inside it) and the cheek's box x 514..654, y 560..760, on the seat stills at rest already on this branch (the join's page at 4a1e7ed3, preset hand.before-draw, lamp on 1)",
+  "rows": {
+   "7dd37158": {
+    "filmForehead": 0.0745,
+    "filmCheek": 0.0446,
+    "roughForehead": 0.1359,
+    "roughCheek": 0.0538
+   },
+   "c5481759": {
+    "filmForehead": 0.0746,
+    "filmCheek": 0.0446,
+    "roughForehead": 0.1382,
+    "roughCheek": 0.0537
+   },
+   "d1c3282a": {
+    "filmForehead": 0.0744,
+    "filmCheek": 0.0446,
+    "roughForehead": 0.1367,
+    "roughCheek": 0.0537
+   },
+   "c3138d54": {
+    "filmForehead": 0.0752,
+    "filmCheek": 0.0445,
+    "roughForehead": 0.13,
+    "roughCheek": 0.0537
+   }
+  }
+ }
+}
