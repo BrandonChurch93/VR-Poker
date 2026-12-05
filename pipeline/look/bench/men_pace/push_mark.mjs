@@ -50,6 +50,7 @@ try {
     let w = null;
     let at = 0;
     let skipped = -1;
+    const cuts = [];
     // One tick a call. With --action the night is played to the first time the man begins that action with
     // that variant, then on to the tick of the mark: actionSince + round(at x the action's length), as
     // `marksOf` (src/scenes/sal/puppet/api.ts) counts it. The page's night is not the night of `startNight`
@@ -67,6 +68,8 @@ try {
         begun = s.actionSince;
         want = s.actionSince + Math.round(markAt * (s.actionUntil - s.actionSince));
       }
+      // Cut before its mark (he began another action): that one is passed over and the next is looked for.
+      if (action && want !== null && s.actionSince !== begun) { cuts.push(begun); skipped = begun; begun = null; want = null; continue; }
       if (want !== null && at >= want) break;
       if (w.game.over) break;
     }
@@ -79,12 +82,12 @@ try {
     v.setCamera(null);
     const hold = scene.getObjectByName(`${lower}_hold_R`);
     const s = w.men[man];
-    return { begun, markTick: want, tick: w.tick, over: w.game.over, png, hold: hold ? hold.getWorldPosition(new V3()).toArray() : null, slice: { action: s.action, variant: s.variant, args: s.args, actionSince: s.actionSince, actionUntil: s.actionUntil, busyUntil: s.busyUntil, lineId: s.lineId } };
+    return { begun, cuts, markTick: want, tick: w.tick, over: w.game.over, png, hold: hold ? hold.getWorldPosition(new V3()).toArray() : null, slice: { action: s.action, variant: s.variant, args: s.args, actionSince: s.actionSince, actionUntil: s.actionUntil, busyUntil: s.busyUntil, lineId: s.lineId } };
   }, { man, seed, tick, eye: EYE, aim, fov: fov3, action, variant, markAt, nth, limit });
   const out = join(outDir, `${name}_${tier}_3x.png`);
   writeFileSync(out, pngOf(got.png));
   const camera = { place: EYE, aim, fov: fov3, times: TIMES, of: "room.v1, upright field of view 70 degrees" };
-  writeFileSync(join(outDir, `${name}_${tier}_3x.json`), JSON.stringify({ man, seed, tier, preset: "night.first", asked: action ? { action, variant, at: markAt, nth } : { tick }, actionBegan: got.begun, markTick: got.markTick, tick: got.tick, over: got.over, slice: got.slice, builtHoldR: got.hold, camera, format: { width, height } }, null, 1) + "\n");
+  writeFileSync(join(outDir, `${name}_${tier}_3x.json`), JSON.stringify({ man, seed, tier, preset: "night.first", asked: action ? { action, variant, at: markAt, nth } : { tick }, actionBegan: got.begun, cutBeforeTheirMark: got.cuts, markTick: got.markTick, tick: got.tick, over: got.over, slice: got.slice, builtHoldR: got.hold, camera, format: { width, height } }, null, 1) + "\n");
   writeRecord(out, { commit: commitAtStart, commitWhenWritten: fullCommit(), what: `${man} on tick ${got.tick} of night.first seed ${seed} from the seat at 3 times the seat view's size, ${tier} tier`, tier, samples: info.samples, format: { width, height }, seed, preset: "night.first", tick: got.tick, camera, seconds: seconds(opened), approved: false });
   console.log(`${relative(root, out)}: ${man} tick ${got.tick} ${got.slice.action} v${got.slice.variant} (+${got.tick - got.slice.actionSince}); built hold R ${got.hold ? got.hold.map((x) => x.toFixed(3)).join(", ") : "not found"}; ${seconds(opened).toFixed(1)} s; commit ${commitAtStart}`);
 } catch (e) {
