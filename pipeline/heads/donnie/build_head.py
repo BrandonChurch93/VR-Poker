@@ -465,11 +465,48 @@ def build_core(T):
                     w = w * smooth01((fm["under"][0] - P[skin_i, 2]) / fm["under"][1])
                 shapes[fm["shape"] + side][skin_i] += w[:, None] * (np.array(fm["push"], float) * np.array([k, 1, 1]))[None]
                 form_rec.setdefault(fm["shape"] + side, []).append(fm["what"])
+    # a fold of our own on a shape: a groove along a line drawn on the front view of the face as that shape leaves
+    # it (x to his left, z from the eye line), with the skin on the far side of the line from the middle of the face
+    # (the cheek) standing forward over it. Only skin that faces the front takes it (not the inside of a lip).
+    fn = np.zeros_like(P)
+    for q in polys:
+        q = [int(i) for i in q]
+        if all(part_k[i] == "skin" for i in q):
+            n_ = np.cross(P[q[1]] - P[q[0]], P[q[2]] - P[q[0]])
+            for i in q:
+                fn[i] += n_
+    fn /= np.maximum(np.linalg.norm(fn, axis=1), 1e-9)[:, None]
+    faces_front = smooth01((-fn[skin_i, 1] - 0.05) / 0.3)
+    fold_rec = {}
+    for fo in D["shapeForms"].get("folds", []):
+        for side, sgn in (("Left", 1.0), ("Right", -1.0)):
+            nm = fo["shape"] + side
+            Q = (P[skin_i] + shapes[nm][skin_i])[:, [0, 2]]
+            line = np.array(fo["line"], float) * np.array([sgn, 1.0])
+            best = np.full(len(Q), 1e9); sd = np.zeros(len(Q)); along = np.zeros(len(Q)); run = 0.0
+            for a_, b_ in zip(line[:-1], line[1:]):
+                ab = b_ - a_; L_ = float(np.linalg.norm(ab))
+                t_ = np.clip(((Q - a_) @ ab) / (L_ * L_), 0, 1)
+                near = a_ + t_[:, None] * ab
+                d_ = np.linalg.norm(Q - near, axis=1)
+                take = d_ < best
+                best[take] = d_[take]; along[take] = run + t_[take] * L_
+                sd[take] = d_[take] * np.sign((Q[take, 0] - near[take, 0]) * sgn)
+                run += L_
+            ends = smooth01(along / fo["fadeEndsMm"]) * smooth01((run - along) / fo["fadeEndsMm"])
+            groove = fo["deepMm"] * np.exp(-0.5 * (best / fo["widthMm"]) ** 2)
+            cheek = fo["cheekMm"] * np.exp(-0.5 * ((sd - fo["cheekAtMm"]) / fo["cheekWideMm"]) ** 2)
+            push = faces_front * ends * (groove - cheek)
+            shapes[nm][skin_i, 1] += push
+            form_rec.setdefault(nm, []).append(fo["what"])
+            fold_rec[nm] = dict(skinPointsWithinOneWidthOfTheLine=int(((best < fo["widthMm"]) & (faces_front * ends > 0.5)).sum()),
+                                deepestAtAPointMm=round(float(push.max()), 2), cheekFurthestForwardAtAPointMm=round(float(-push.min()), 2))
     for nm in form_rec:
         mv = skin_i[np.linalg.norm(shapes[nm][skin_i], axis=1) > 0]
         Q = off_eyes(P + shapes[nm], mv, rest=P)
         shapes[nm][mv] = Q[mv] - P[mv]
     fitted["formsLaidOnShapes"] = form_rec
+    fitted["foldsLaidOnShapes"] = fold_rec
     # The lids meet part of the way up the opening: the upper lid comes down less far than the template's and the
     # lower lid comes up to it. A shape travels in a straight line, so a lid that sweeps a long way round the ball
     # has to end standing far off it or cut through it half way; the shorter sweep keeps both small. The upper

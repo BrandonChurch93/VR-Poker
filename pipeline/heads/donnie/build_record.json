@@ -96,7 +96,25 @@
     "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
     "the bag of the lower lid: a roll of skin under the lid's edge stands forward (F3 laugh)",
     "the crease under that roll, between it and the cheek"
+   ],
+   "mouthSmileLeft": [
+    "the laugh's one fold: from the wing of the nose out and down past the corner of the mouth, the cheek standing over it (F3 laugh)"
+   ],
+   "mouthSmileRight": [
+    "the laugh's one fold: from the wing of the nose out and down past the corner of the mouth, the cheek standing over it (F3 laugh)"
    ]
+  },
+  "foldsLaidOnShapes": {
+   "mouthSmileLeft": {
+    "skinPointsWithinOneWidthOfTheLine": 64,
+    "deepestAtAPointMm": 0.7,
+    "cheekFurthestForwardAtAPointMm": 6.49
+   },
+   "mouthSmileRight": {
+    "skinPointsWithinOneWidthOfTheLine": 63,
+    "deepestAtAPointMm": 0.7,
+    "cheekFurthestForwardAtAPointMm": 6.49
+   }
   },
   "lidsSeam": {
    "eyeBlinkLeft": {
@@ -216,7 +234,7 @@
  "names": 67,
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 8977784,
+  "bytes": 8978000,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -417,20 +435,20 @@
    "squeezedShare": 0.0942
   },
   "mouthSmileLeft": {
-   "worstStretch": 8.873,
-   "worstSqueeze": 0.061,
-   "stretch99": 1.672,
-   "squeeze01": 0.59,
-   "stretchedShare": 0.0521,
-   "squeezedShare": 0.0346
+   "worstStretch": 20.726,
+   "worstSqueeze": 0.144,
+   "stretch99": 1.693,
+   "squeeze01": 0.595,
+   "stretchedShare": 0.0554,
+   "squeezedShare": 0.0361
   },
   "mouthSmileRight": {
-   "worstStretch": 8.871,
-   "worstSqueeze": 0.061,
-   "stretch99": 1.672,
-   "squeeze01": 0.589,
-   "stretchedShare": 0.0519,
-   "squeezedShare": 0.0346
+   "worstStretch": 20.729,
+   "worstSqueeze": 0.114,
+   "stretch99": 1.693,
+   "squeeze01": 0.596,
+   "stretchedShare": 0.055,
+   "squeezedShare": 0.0367
   },
   "mouthFrownLeft": {
    "worstStretch": 9.244,
@@ -705,12 +723,12 @@
    "squeezedShare": 0.0455
   },
   "viseme_SS": {
-   "worstStretch": 9.195,
-   "worstSqueeze": 0.525,
-   "stretch99": 1.593,
-   "squeeze01": 0.706,
-   "stretchedShare": 0.0515,
-   "squeezedShare": 0.0362
+   "worstStretch": 9.256,
+   "worstSqueeze": 0.358,
+   "stretch99": 1.588,
+   "squeeze01": 0.705,
+   "stretchedShare": 0.0528,
+   "squeezedShare": 0.0363
   },
   "viseme_nn": {
    "worstStretch": 8.579,
@@ -737,20 +755,20 @@
    "squeezedShare": 0.0737
   },
   "viseme_E": {
-   "worstStretch": 21.974,
+   "worstStretch": 21.647,
    "worstSqueeze": 0.061,
    "stretch99": 2.013,
-   "squeeze01": 0.691,
-   "stretchedShare": 0.0741,
-   "squeezedShare": 0.052
+   "squeeze01": 0.69,
+   "stretchedShare": 0.0749,
+   "squeezedShare": 0.0522
   },
   "viseme_I": {
-   "worstStretch": 12.43,
-   "worstSqueeze": 0.493,
-   "stretch99": 1.737,
-   "squeeze01": 0.683,
-   "stretchedShare": 0.0748,
-   "squeezedShare": 0.045
+   "worstStretch": 12.616,
+   "worstSqueeze": 0.451,
+   "stretch99": 1.724,
+   "squeeze01": 0.681,
+   "stretchedShare": 0.0766,
+   "squeezedShare": 0.0462
   },
   "viseme_O": {
    "worstStretch": 21.784,
@@ -955,18 +973,18 @@
    "squeezedShare": 0.0
   },
   "mouthSmileLeft": {
-   "worstStretch": 1.345,
-   "worstSqueeze": 0.97,
-   "stretch99": 1.109,
+   "worstStretch": 1.346,
+   "worstSqueeze": 0.969,
+   "stretch99": 1.11,
    "squeeze01": 0.979,
    "stretchedShare": 0.0015,
    "squeezedShare": 0.0
   },
   "mouthSmileRight": {
-   "worstStretch": 1.289,
-   "worstSqueeze": 0.96,
+   "worstStretch": 1.293,
+   "worstSqueeze": 0.959,
    "stretch99": 1.112,
-   "squeeze01": 0.979,
+   "squeeze01": 0.978,
    "stretchedShare": 0.0005,
    "squeezedShare": 0.0
   },
@@ -1243,8 +1261,8 @@
    "squeezedShare": 0.0
   },
   "viseme_SS": {
-   "worstStretch": 1.224,
-   "worstSqueeze": 0.981,
+   "worstStretch": 1.225,
+   "worstSqueeze": 0.98,
    "stretch99": 1.104,
    "squeeze01": 0.99,
    "stretchedShare": 0.0,
@@ -1277,15 +1295,15 @@
   "viseme_E": {
    "worstStretch": 1.17,
    "worstSqueeze": 0.994,
-   "stretch99": 1.078,
+   "stretch99": 1.077,
    "squeeze01": 0.996,
    "stretchedShare": 0.0,
    "squeezedShare": 0.0
   },
   "viseme_I": {
-   "worstStretch": 1.247,
-   "worstSqueeze": 0.982,
-   "stretch99": 1.112,
+   "worstStretch": 1.248,
+   "worstSqueeze": 0.981,
+   "stretch99": 1.114,
    "squeeze01": 0.991,
    "stretchedShare": 0.0,
    "squeezedShare": 0.0
@@ -1309,7 +1327,7 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2833588,
+  "bytes": 2833708,
   "blenderPoints": {
    "head": 4789,
    "teeth_upper": 293,

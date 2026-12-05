@@ -2174,7 +2174,7 @@
   "reachMm": 19.0
  },
  "shapeForms": {
-  "note": "forms of our own laid on a shape, in millimetres at the shape's value 1: a lobe of skin about `at` (his left side; `sides` does shapeLeft there and shapeRight mirrored) of size `radius` is pushed by `push`. `under` [height, fade] keeps the push to skin below that height. `over` [height, rise] keeps it to skin above that height (full `rise` mm higher).",
+  "note": "forms of our own laid on a shape, in millimetres at the shape's value 1: a lobe of skin about `at` (his left side; `sides` does shapeLeft there and shapeRight mirrored) of size `radius` is pushed by `push`. `under` [height, fade] keeps the push to skin below that height. `over` [height, rise] keeps it to skin above that height (full `rise` mm higher). folds: a groove deepMm deep and widthMm wide (one sigma) along `line`, points [x, z] on the front view of the face with that shape at 1 (his left; mirrored for the right); the skin beyond the line stands forward by cheekMm about cheekAtMm from it, over cheekWideMm; both fade out over fadeEndsMm at the line's ends.",
   "lobes": [
    {
     "shape": "cheekSquint",
@@ -2239,6 +2239,44 @@
      2.6,
      0
     ]
+   }
+  ],
+  "folds": [
+   {
+    "shape": "mouthSmile",
+    "what": "the laugh's one fold: from the wing of the nose out and down past the corner of the mouth, the cheek standing over it (F3 laugh)",
+    "line": [
+     [
+      27,
+      -46
+     ],
+     [
+      40,
+      -56
+     ],
+     [
+      53,
+      -68
+     ],
+     [
+      61,
+      -82
+     ],
+     [
+      63,
+      -97
+     ],
+     [
+      58,
+      -112
+     ]
+    ],
+    "deepMm": 4.0,
+    "widthMm": 3.0,
+    "cheekMm": 6.5,
+    "cheekAtMm": 10,
+    "cheekWideMm": 9,
+    "fadeEndsMm": 10
    }
   ]
  },
