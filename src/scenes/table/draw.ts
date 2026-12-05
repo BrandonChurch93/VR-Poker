@@ -82,6 +82,19 @@ const joined = (parts: readonly THREE.BufferGeometry[]): THREE.BufferGeometry =>
 };
 
 /**
+ * For the part of a bought thing whose model the shop has built: the table draws no shape for it, plain or
+ * otherwise. A thing of such a kind is drawn by the shop's drawer alone (src/shop/draw3d.ts), which says so
+ * on the stage's root while it is up. With no such drawer nothing may stand in for the model silently.
+ */
+const SHOP_DRAWS: Record<string, () => never> = {};
+const shopDrawsIt = (part: string): (() => never) => {
+  const refuse = (): never => {
+    throw new Error(`The table was asked to draw a thing of the part ${part}. The shop has built its model and draws it itself; no stand-in shape is drawn for it. The shop's scene is not up on this stage, or the thing carries no data.bought.`);
+  };
+  SHOP_DRAWS[part] = refuse;
+  return refuse;
+};
+/**
  * Flags a loose thing's shape by the part it stands in for. Each id is written out in its own call:
  * the parts check reads the source for them.
  */
@@ -105,21 +118,26 @@ const FLAG: Record<string, (stage: Stage, o: THREE.Object3D) => void> = {
   "table.thing.bottle-caps": (s, o) => s.standIn("table.thing.bottle-caps", o),
   "table.words.ranking-card": (s, o) => s.standIn("table.words.ranking-card", o),
   "shop.house-card": (s, o) => s.standIn("shop.house-card", o),
-  "shop.item.darts": (s, o) => s.standIn("shop.item.darts", o),
+  // The darts' model is the shop's too (src/shop/props3d.ts, `shop.thing.dart`): see the note below.
+  "shop.item.darts": shopDrawsIt("shop.item.darts"),
   // The bought things that are not a second copy of a thing of the table (the lead's ruling, Dec 4, 2026,
   // 4:27 PM MT): the shop's builder writes their rows in kinds.ts; a thing of such a kind draws as its
   // stand-in shape under its own part of parts/PARTS.json until the shop builds its model.
-  "shop.item.ball": (s, o) => s.standIn("shop.item.ball", o),
+  // Eight of them, and the darts above, have their model (src/shop/props3d.ts), drawn by the shop's drawer wherever the thing is
+  // (the lead's rulings B421, point 3, and B441, point 3): no stand-in is flagged for them and none is drawn.
+  // The loop below passes over a bought thing while the shop's scene is up; reaching one of these means a
+  // thing of the kind is in the room with no drawer of the shop's, and that fails here, by name.
+  "shop.item.ball": shopDrawsIt("shop.item.ball"),
   "shop.item.quarters": (s, o) => s.standIn("shop.item.quarters", o),
   "shop.item.camera": (s, o) => s.standIn("shop.item.camera", o),
-  "shop.item.boombox": (s, o) => s.standIn("shop.item.boombox", o),
-  "shop.item.hairspray": (s, o) => s.standIn("shop.item.hairspray", o),
-  "shop.item.flare": (s, o) => s.standIn("shop.item.flare", o),
+  "shop.item.boombox": shopDrawsIt("shop.item.boombox"),
+  "shop.item.hairspray": shopDrawsIt("shop.item.hairspray"),
+  "shop.item.flare": shopDrawsIt("shop.item.flare"),
   "shop.item.firecrackers": (s, o) => s.standIn("shop.item.firecrackers", o),
-  "shop.item.bottle-rocket": (s, o) => s.standIn("shop.item.bottle-rocket", o),
-  "shop.item.extinguisher": (s, o) => s.standIn("shop.item.extinguisher", o),
-  "shop.item.clippers": (s, o) => s.standIn("shop.item.clippers", o),
-  "shop.item.tonic": (s, o) => s.standIn("shop.item.tonic", o),
+  "shop.item.bottle-rocket": shopDrawsIt("shop.item.bottle-rocket"),
+  "shop.item.extinguisher": shopDrawsIt("shop.item.extinguisher"),
+  "shop.item.clippers": shopDrawsIt("shop.item.clippers"),
+  "shop.item.tonic": shopDrawsIt("shop.item.tonic"),
 };
 /** Every kind's part has a flag above: a kind added without one fails here, in the browser's first build, and in tests/table.layout.test.ts. */
 export const FLAGGED_PARTS: readonly string[] = Object.keys(FLAG);
@@ -260,6 +278,8 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
   const manyOf = (name: string, room: () => number, geometry: () => THREE.BufferGeometry, material: () => THREE.Material | THREE.Material[], part: string): Instances => {
     let m = many.get(name);
     if (!m) {
+      // Before any shape is made: a part whose model the shop has built gets none here.
+      SHOP_DRAWS[part]?.();
       const given = material();
       m = instancesOf({ name, geometry: geometry(), material: Array.isArray(given) ? given.map((m) => forInstances(m)) : forInstances(given), room: room(), scene: stage.scene });
       // Which thing each row is, this frame: the picture's own record of what it drew where.
@@ -280,6 +300,7 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
   const shapeOf = (t: Thing): THREE.Mesh => {
     let mesh = shapes.get(t.id);
     if (!mesh) {
+      SHOP_DRAWS[kindOf(t.kind).part]?.();
       mesh = new THREE.Mesh(geometryOf(t.kind), materialOf(t.kind));
       mesh.name = t.id;
       root.add(mesh);
