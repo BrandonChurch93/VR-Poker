@@ -1,0 +1,532 @@
+{
+  "what": "bare page: three's GLTFLoader, one white DirectionalLight (intensity 3) and nothing else",
+  "width": 1280,
+  "height": 720,
+  "grid": false,
+  "files": [
+    {
+      "label": "today",
+      "file": "public/models/table/table.rough.glb",
+      "draws": 8,
+      "triangles": 9044,
+      "shapes": 8,
+      "pictures": 21,
+      "materials": [
+        {
+          "name": "table.table.mat",
+          "class": "MeshPhysicalMaterial",
+          "standard": true,
+          "transparent": false,
+          "side": 2,
+          "ior": 1.5,
+          "specularIntensity": 0.800000011920929,
+          "specularColor": [
+            1,
+            1,
+            1
+          ],
+          "clearcoat": 0,
+          "map": {
+            "name": "table.table.mat_albedo",
+            "size": [
+              512,
+              512
+            ],
+            "colorSpace": "srgb",
+            "uuid": "9c4518f3"
+          },
+          "normalMap": {
+            "name": "table.table.mat_normal",
+            "size": [
+              512,
+              512
+            ],
+            "colorSpace": "",
+            "uuid": "2741dcac"
+          },
+          "roughnessMap": {
+            "name": "table.table.mat_roughness",
+            "size": [
+              512,
+              512
+            ],
+            "colorSpace": "",
+            "uuid": "f30f5ff4"
+          },
+          "metalnessMap": {
+            "name": "table.table.mat_roughness",
+            "size": [
+              512,
+              512
+            ],
+            "colorSpace": "",
+            "uuid": "f30f5ff4"
+          },
+          "specularIntensityMap": null,
+          "clearcoatMap": null
+        },
+        {
+          "name": "table.felt.mat",
+          "class": "MeshPhysicalMaterial",
+          "standard": true,
+          "transparent": false,
+          "side": 2,
+          "ior": 1.5,
+          "specularIntensity": 0.5,
+          "specularColor": [
+            1,
+            1,
+            1
+          ],
+          "clearcoat": 0,
+          "map": {
+            "name": "table.felt.mat_albedo",
+            "size": [
+              1024,
+              1024
+            ],
+            "colorSpace": "srgb",
+            "uuid": "01d7aad6"
+          },
+          "normalMap": {
+            "name": "table.felt.mat_normal",
+            "size": [
+              1024,
+              1024
+            ],
+            "colorSpace": "",
+            "uuid": "804a1d7e"
+          },
+          "roughnessMap": {
+            "name": "table.felt.mat_roughness",
+            "size": [
+              1024,
+              1024
+            ],
+            "colorSpace": "",
+            "uuid": "069df7e3"
+          },
+          "metalnessMap": {
+            "name": "table.felt.mat_roughness",
+            "size": [
+              1024,
+              1024
+            ],
+            "colorSpace": "",
+            "uuid": "069df7e3"
+          },
+          "specularIntensityMap": null,
+          "clearcoatMap": null
+        },
+        {
+          "name": "table.rail.mat",
+          "class": "MeshPhysicalMaterial",
+          "standard": true,
+          "transparent": false,
+          "side": 2,
+          "ior": 1.5,
+          "specularIntensity": 0.8999999761581421,
+          "specularColor": [
+            1,
+            1,
+            1
+          ],
+          "clearcoat": 0,
+          "map": {
+            "name": "table.rail.mat_albedo",
+            "size": [
+              1024,
+              256
+            ],
+            "colorSpace": "srgb",
+            "uuid": "6263e02e"
+          },
+          "normalMap": {
+            "name": "table.rail.mat_normal",
+            "size": [
+              1024,
+              256
+            ],
+            "colorSpace": "",
+            "uuid": "675b07da"
+          },
+          "roughnessMap": {
+            "name": "table.rail.mat_roughness",
+            "size": [
+              1024,
+              256
+            ],
+            "colorSpace": "",
+            "uuid": "f3637772"
+          },
+          "metalnessMap": {
+            "name": "table.rail.mat_roughness",
+            "size": [
+              1024,
+              256
+            ],
+            "colorSpace": "",
+            "uuid": "f3637772"
+          },
+          "specularIntensityMap": null,
+          "clearcoatMap": null
+        },
+        {
+          "name": "table.rail.tape.mat",
+          "class": "MeshPhysicalMaterial",
+          "standard": true,
+          "transparent": false,
+          "side": 2,
+          "ior": 1.5,
+          "specularIntensity": 1,
+          "specularColor": [
+            1.100000023841858,
+            1.100000023841858,
+            1.100000023841858
+          ],
+          "clearcoat": 0,
+          "map": {
+            "name": "table.rail.tape.mat_albedo",
+            "size": [
+              256,
+              256
+            ],
+            "colorSpace": "srgb",
+            "uuid": "c78c9717"
+          },
+          "normalMap": {
+            "name": "table.rail.tape.mat_normal",
+            "size": [
+              256,
+              256
+            ],
+            "colorSpace": "",
+            "uuid": "de3e1538"
+          },
+          "roughnessMap": {
+            "name": "table.rail.tape.mat_roughness",
+            "size": [
+              256,
+              256
+            ],
+            "colorSpace": "",
+            "uuid": "8b6dbc9c"
+          },
+          "metalnessMap": {
+            "name": "table.rail.tape.mat_roughness",
+            "size": [
+              256,
+              256
+            ],
+            "colorSpace": "",
+            "uuid": "8b6dbc9c"
+          },
+          "specularIntensityMap": null,
+          "clearcoatMap": null
+        },
+        {
+          "name": "table.side-crate.mat",
+          "class": "MeshPhysicalMaterial",
+          "standard": true,
+          "transparent": false,
+          "side": 2,
+          "ior": 1.5,
+          "specularIntensity": 0.5,
+          "specularColor": [
+            1,
+            1,
+            1
+          ],
+          "clearcoat": 0,
+          "map": {
+            "name": "table.side-crate.mat_albedo",
+            "size": [
+              512,
+              512
+            ],
+            "colorSpace": "srgb",
+            "uuid": "8c1daa94"
+          },
+          "normalMap": {
+            "name": "table.side-crate.mat_normal",
+            "size": [
+              512,
+              512
+            ],
+            "colorSpace": "",
+            "uuid": "627bcc4b"
+          },
+          "roughnessMap": {
+            "name": "table.side-crate.mat_roughness",
+            "size": [
+              512,
+              512
+            ],
+            "colorSpace": "",
+            "uuid": "acf75db2"
+          },
+          "metalnessMap": {
+            "name": "table.side-crate.mat_roughness",
+            "size": [
+              512,
+              512
+            ],
+            "colorSpace": "",
+            "uuid": "acf75db2"
+          },
+          "specularIntensityMap": null,
+          "clearcoatMap": null
+        },
+        {
+          "name": "table.side-table.mat",
+          "class": "MeshPhysicalMaterial",
+          "standard": true,
+          "transparent": false,
+          "side": 2,
+          "ior": 1.5,
+          "specularIntensity": 0.7599999904632568,
+          "specularColor": [
+            1,
+            1,
+            1
+          ],
+          "clearcoat": 0,
+          "map": {
+            "name": "table.side-table.mat_albedo",
+            "size": [
+              512,
+              512
+            ],
+            "colorSpace": "srgb",
+            "uuid": "2302101c"
+          },
+          "normalMap": {
+            "name": "table.side-table.mat_normal",
+            "size": [
+              512,
+              512
+            ],
+            "colorSpace": "",
+            "uuid": "c31602d8"
+          },
+          "roughnessMap": {
+            "name": "table.side-table.mat_roughness",
+            "size": [
+              512,
+              512
+            ],
+            "colorSpace": "",
+            "uuid": "55c87d11"
+          },
+          "metalnessMap": {
+            "name": "table.side-table.mat_roughness",
+            "size": [
+              512,
+              512
+            ],
+            "colorSpace": "",
+            "uuid": "55c87d11"
+          },
+          "specularIntensityMap": null,
+          "clearcoatMap": null
+        },
+        {
+          "name": "table.the-line.mat",
+          "class": "MeshPhysicalMaterial",
+          "standard": true,
+          "transparent": false,
+          "side": 2,
+          "ior": 1.5,
+          "specularIntensity": 0.4000000059604645,
+          "specularColor": [
+            1,
+            1,
+            1
+          ],
+          "clearcoat": 0,
+          "map": {
+            "name": "table.the-line.mat_albedo",
+            "size": [
+              128,
+              128
+            ],
+            "colorSpace": "srgb",
+            "uuid": "baf9c0bc"
+          },
+          "normalMap": {
+            "name": "table.the-line.mat_normal",
+            "size": [
+              128,
+              128
+            ],
+            "colorSpace": "",
+            "uuid": "071b607f"
+          },
+          "roughnessMap": {
+            "name": "table.the-line.mat_roughness",
+            "size": [
+              128,
+              128
+            ],
+            "colorSpace": "",
+            "uuid": "3e141fb0"
+          },
+          "metalnessMap": {
+            "name": "table.the-line.mat_roughness",
+            "size": [
+              128,
+              128
+            ],
+            "colorSpace": "",
+            "uuid": "3e141fb0"
+          },
+          "specularIntensityMap": null,
+          "clearcoatMap": null
+        }
+      ]
+    },
+    {
+      "label": "keep",
+      "file": "out/work/table_pack/run1/table.rough.glb",
+      "draws": 8,
+      "triangles": 9044,
+      "shapes": 8,
+      "pictures": 3,
+      "materials": [
+        {
+          "name": "table.sheet.table",
+          "class": "MeshPhysicalMaterial",
+          "standard": true,
+          "transparent": false,
+          "side": 2,
+          "ior": 1.5,
+          "specularIntensity": 1,
+          "specularColor": [
+            1,
+            1,
+            1
+          ],
+          "clearcoat": 0,
+          "map": {
+            "name": "table.sheet.table.colour",
+            "size": [
+              1040,
+              2304
+            ],
+            "colorSpace": "srgb",
+            "uuid": "604f8949"
+          },
+          "normalMap": {
+            "name": "table.sheet.table.normal",
+            "size": [
+              1040,
+              2304
+            ],
+            "colorSpace": "",
+            "uuid": "ea98bafc"
+          },
+          "roughnessMap": {
+            "name": "table.sheet.table.roughmetal",
+            "size": [
+              1040,
+              2304
+            ],
+            "colorSpace": "",
+            "uuid": "a3be8d5a"
+          },
+          "metalnessMap": {
+            "name": "table.sheet.table.roughmetal",
+            "size": [
+              1040,
+              2304
+            ],
+            "colorSpace": "",
+            "uuid": "a3be8d5a"
+          },
+          "specularIntensityMap": {
+            "name": "table.sheet.table.roughmetal",
+            "size": [
+              1040,
+              2304
+            ],
+            "colorSpace": "",
+            "uuid": "a3be8d5a"
+          },
+          "clearcoatMap": null
+        }
+      ]
+    },
+    {
+      "label": "merged",
+      "file": "out/work/table_pack/merged/table.rough.glb",
+      "draws": 2,
+      "triangles": 9044,
+      "shapes": 2,
+      "pictures": 3,
+      "materials": [
+        {
+          "name": "table.sheet.table",
+          "class": "MeshPhysicalMaterial",
+          "standard": true,
+          "transparent": false,
+          "side": 2,
+          "ior": 1.5,
+          "specularIntensity": 1,
+          "specularColor": [
+            1,
+            1,
+            1
+          ],
+          "clearcoat": 0,
+          "map": {
+            "name": "table.sheet.table.colour",
+            "size": [
+              1040,
+              2304
+            ],
+            "colorSpace": "srgb",
+            "uuid": "91df7b9c"
+          },
+          "normalMap": {
+            "name": "table.sheet.table.normal",
+            "size": [
+              1040,
+              2304
+            ],
+            "colorSpace": "",
+            "uuid": "901c2010"
+          },
+          "roughnessMap": {
+            "name": "table.sheet.table.roughmetal",
+            "size": [
+              1040,
+              2304
+            ],
+            "colorSpace": "",
+            "uuid": "22fec632"
+          },
+          "metalnessMap": {
+            "name": "table.sheet.table.roughmetal",
+            "size": [
+              1040,
+              2304
+            ],
+            "colorSpace": "",
+            "uuid": "22fec632"
+          },
+          "specularIntensityMap": {
+            "name": "table.sheet.table.roughmetal",
+            "size": [
+              1040,
+              2304
+            ],
+            "colorSpace": "",
+            "uuid": "22fec632"
+          },
+          "clearcoatMap": null
+        }
+      ]
+    }
+  ],
+  "console": []
+}

@@ -1,0 +1,62 @@
+# pack_rough.mjs: the rough table's pictures on three sheets
+
+The lead's ruling B658 (Dec 5, 2026). A step the table's builder runs after every export; it never writes over
+what it reads and opens no film file.
+
+## The command line
+
+```
+bash pipeline/blender/table/make_table.sh rough
+bash pipeline/blender/table/make_props.sh rough
+node pipeline/table/pack_rough.mjs --keep-shapes \
+  public/models/table/table.rough.glb public/models/table/table_props.rough.glb \
+  out/work/table_pack/table.rough.glb out/work/table_pack/table_props.rough.glb \
+  --pictures out/work/table_pack/sheets --record out/work/table_pack/record.json
+```
+
+The four paths are: the exported table, the exported things, the packed table, the packed things. The two
+packed files are then copied over the two public files and committed by the table's builder (not by this tool:
+an output path that is one of the inputs is refused, so the export can always be packed again).
+
+| argument | what it does |
+|---|---|
+| `--keep-shapes` | every node, mesh and run keeps its name, its triangles and its place; only UVs and the material change |
+| `--merge-table` | as above, and the table's 8 shapes become 2: `table.cast` (table, rail, chairs, crate, side table) and `table.flat` (felt, line, tape) |
+| `--size <sheet>=<W>x<H>` | pins a sheet (`table`, `solid`, `clear`); without it a sheet is the fewest pixels that hold its places, in whole 16s |
+| `--scale <material>=<factor>` | a material's place at less (or more) than its picture's own pixels, for example `--scale table.table.mat=0.8` |
+| `--quality <1-100>` | the JPEGs' quality (colour and normal); 90 when not given |
+| `--gutter <pixels>` | the border of continued picture round each place; 4 when not given |
+| `--names cast=<name>,flat=<name>` | the two merged shapes' names |
+| `--pack-cards` | puts the cards on the solid sheet too (the card shader of `draw.ts` cannot read that; off) |
+| `--pictures <folder>` | also writes each sheet's three pictures as files |
+| `--record <file.json>` | also writes the numbers: each sheet's size, places and memory, each shape's triangles, corners, pixels a metre and UV box |
+
+## What it writes
+
+- The packed table: one material `table.sheet.table`, three pictures. `--keep-shapes`: the 8 shapes by their
+  names. `--merge-table`: `table.cast` and `table.flat`; each node's `extras.runs` says where each old shape's
+  triangles lie (`start` and `count` in the index list, `firstCorner` and `corners`), and `extras.castShadow`
+  is true for the first and false for the second.
+- The packed things: `table.sheet.solid` (everything not see-through), `table.sheet.clear` (alphaMode BLEND:
+  the glass, the bottle, the ashtray's glass, the whiskey), and `prop.cards.mat` with the cards' own three
+  pictures, byte for byte. Every node keeps its name and its `extras` (`kind`, `partId`).
+- Each sheet's material: `baseColorTexture` (JPEG; PNG with alpha on the clear sheet), `normalTexture` (JPEG),
+  `metallicRoughnessTexture` (PNG: green rough, blue metal). The same PNG is the material's
+  `KHR_materials_specular.specularTexture` (alpha: each old material's specular strength) and, where a sheet
+  has clearcoat, its `KHR_materials_clearcoat.clearcoatTexture` (red). Colour factor, normal scale, rough and
+  metal factors are 1 on the sheet's material: they are in the pictures. `extras.regions` gives each old
+  material's place on the sheet in pixels. The sheet's sampler does not repeat.
+- Corners: a corner is doubled only where two of its triangles lay in different repeats of a picture. Triangles
+  and their order are not changed.
+
+## What it cannot hold
+
+One material has one index of refraction and one specular colour factor. The sheet takes those of most of its
+triangles. A material with another index or factor gets the alpha that gives its old reflectance at normal
+incidence, held to 1; the tool prints each such material and how far it is from today (`specularResidual` in
+the record).
+
+## The proofs
+
+`pipeline/look/bench/table_pack/` (PROOF.md, the sheets as pictures, the pairs, the record).
+The test: `npx vitest run tests/table.pack-rough.test.ts`.

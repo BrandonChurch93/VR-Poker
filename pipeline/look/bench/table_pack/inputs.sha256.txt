@@ -1,0 +1,2 @@
+54430386f22a1c7bc48bc601e722b2c3a3f004bba8af24bec1422c80472ebc53  public/models/table/table.rough.glb
+a982c660c843b9aa6452fac93466e2ceb7862d4fbd345f107405d3ba01ed9e6b  public/models/table/table_props.rough.glb

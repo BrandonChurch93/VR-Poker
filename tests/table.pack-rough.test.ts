@@ -1,0 +1,181 @@
+// THE ROUGH TABLE'S PICTURES ON SHARED SHEETS (the lead's ruling B658, Dec 5, 2026). pipeline/table/pack_rough.mjs
+// reads the two exported rough files and writes packed copies to the paths it is given. This file runs the tool on
+// the two committed rough files into a temp folder and checks: every shape keeps its name and its triangles, every
+// packed UV lies inside 0 to 1, each sheet is one material with three pictures of one size, the cards keep their
+// own material and pictures byte for byte, a second run gives the same bytes, and --merge-table gives the two
+// named shapes with the triangles of the shapes they are made of. No film file is opened: the tool refuses one.
+import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { afterAll, describe, expect, it } from "vitest";
+
+const TOOL = resolve(process.cwd(), "pipeline/table/pack_rough.mjs");
+const TABLE_IN = resolve(process.cwd(), "public/models/table/table.rough.glb");
+const PROPS_IN = resolve(process.cwd(), "public/models/table/table_props.rough.glb");
+const FLAT = ["table.felt", "table.the-line", "table.rail.tape"];
+const KEPT_MATERIAL = "prop.cards.mat";
+
+type Json = Record<string, any>;
+interface Glb { gltf: Json; bin: Buffer; bytes: Buffer }
+const readGlb = (path: string): Glb => {
+  const bytes = readFileSync(path);
+  const jsonLength = bytes.readUInt32LE(12);
+  return { bytes, gltf: JSON.parse(bytes.toString("utf8", 20, 20 + jsonLength)), bin: bytes.subarray(28 + jsonLength) };
+};
+const sha = (b: Buffer): string => createHash("sha256").update(b).digest("hex");
+/** A float accessor's numbers (the UVs). */
+const floats = (g: Glb, accessor: number): number[] => {
+  const a = g.gltf.accessors[accessor];
+  const view = g.gltf.bufferViews[a.bufferView];
+  const width = ({ SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 } as Record<string, number>)[a.type];
+  const stride = view.byteStride ?? width * 4;
+  const start = (view.byteOffset ?? 0) + (a.byteOffset ?? 0);
+  const out: number[] = [];
+  for (let i = 0; i < a.count; i++) for (let k = 0; k < width; k++) out.push(g.bin.readFloatLE(start + i * stride + k * 4));
+  return out;
+};
+const imageBytes = (g: Glb, image: number): Buffer => {
+  const view = g.gltf.bufferViews[g.gltf.images[image].bufferView];
+  return g.bin.subarray(view.byteOffset ?? 0, (view.byteOffset ?? 0) + view.byteLength);
+};
+/** A PNG's or a JPEG's width and height, from its own header. */
+const sizeOf = (b: Buffer): [number, number] => {
+  if (b[0] === 0x89) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  for (let p = 2; p < b.length; ) {
+    const marker = b[p + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) return [b.readUInt16BE(p + 7), b.readUInt16BE(p + 5)];
+    p += 2 + b.readUInt16BE(p + 2);
+  }
+  throw new Error("no size in the picture");
+};
+/** Each shape of a file: its node's name, its mesh's name, its node's extras, and the triangles of each of its runs. */
+const shapesOf = (g: Glb) =>
+  (g.gltf.nodes as Json[]).filter((n) => n.mesh !== undefined).map((n) => ({
+    node: n.name as string,
+    mesh: g.gltf.meshes[n.mesh].name as string,
+    extras: n.extras,
+    triangles: (g.gltf.meshes[n.mesh].primitives as Json[]).map((p) => g.gltf.accessors[p.indices].count / 3),
+    primitives: g.gltf.meshes[n.mesh].primitives as Json[],
+  }));
+const trianglesOf = (g: Glb): number => shapesOf(g).reduce((s, x) => s + x.triangles.reduce((a, b) => a + b, 0), 0);
+
+const folders: string[] = [];
+const runs = new Map<string, { table: Glb; props: Glb }>();
+/** One run of the tool into a temp folder of its own; `key` names the run so that a later test can read it again. */
+const pack = (key: string, mode: "--keep-shapes" | "--merge-table") => {
+  if (!runs.has(key)) {
+    const dir = mkdtempSync(join(tmpdir(), "table-pack-rough-"));
+    folders.push(dir);
+    execFileSync(process.execPath, [TOOL, mode, TABLE_IN, PROPS_IN, join(dir, "table.glb"), join(dir, "props.glb")], { cwd: process.cwd(), stdio: "pipe" });
+    runs.set(key, { table: readGlb(join(dir, "table.glb")), props: readGlb(join(dir, "props.glb")) });
+  }
+  return runs.get(key)!;
+};
+afterAll(() => { for (const dir of folders) rmSync(dir, { recursive: true, force: true }); });
+
+/** A sheet's material: one material whose three pictures are three files of one size, the size it says it has. */
+const expectSheet = (g: Glb, name: string, blend: boolean) => {
+  const m = (g.gltf.materials as Json[]).find((x) => x.name === name)!;
+  expect(m, name).toBeDefined();
+  const textures = [m.pbrMetallicRoughness.baseColorTexture.index, m.normalTexture.index, m.pbrMetallicRoughness.metallicRoughnessTexture.index];
+  const images = textures.map((t: number) => g.gltf.textures[t].source as number);
+  expect(new Set(images).size, `${name}: three pictures`).toBe(3);
+  for (const i of images) expect(sizeOf(imageBytes(g, i)), `${name}: ${g.gltf.images[i].name}`).toEqual(m.extras.size);
+  expect(m.alphaMode ?? "OPAQUE").toBe(blend ? "BLEND" : "OPAQUE");
+  // The rough-metal picture also carries the specular strength (alpha) and the clearcoat (red): no fourth picture.
+  expect(m.extensions.KHR_materials_specular.specularTexture.index).toBe(textures[2]);
+  if (m.extensions.KHR_materials_clearcoat) expect(m.extensions.KHR_materials_clearcoat.clearcoatTexture.index).toBe(textures[2]);
+  const sampler = g.gltf.samplers[g.gltf.textures[textures[0]].sampler];
+  expect([sampler.wrapS, sampler.wrapT], `${name}: the sheet does not repeat`).toEqual([33071, 33071]);
+  return (g.gltf.materials as Json[]).indexOf(m);
+};
+/** Every UV of every run on a sheet lies inside 0 to 1. */
+const expectUvsInside = (g: Glb, sheetMaterials: number[]) => {
+  let checked = 0;
+  for (const s of shapesOf(g)) for (const p of s.primitives) {
+    if (!sheetMaterials.includes(p.material)) continue;
+    const uv = floats(g, p.attributes.TEXCOORD_0);
+    const least = uv.reduce((a, b) => Math.min(a, b), Infinity), greatest = uv.reduce((a, b) => Math.max(a, b), -Infinity);
+    expect(least, `${s.node}: least UV`).toBeGreaterThanOrEqual(0);
+    expect(greatest, `${s.node}: greatest UV`).toBeLessThanOrEqual(1);
+    checked += uv.length / 2;
+  }
+  expect(checked).toBeGreaterThan(0);
+};
+
+describe("pipeline/table/pack_rough.mjs", () => {
+  const tableIn = readGlb(TABLE_IN), propsIn = readGlb(PROPS_IN);
+
+  it("--keep-shapes: every shape keeps its name and its triangles; the table is one material with three pictures", () => {
+    const { table } = pack("first", "--keep-shapes");
+    expect(shapesOf(table).map(({ node, mesh, triangles }) => ({ node, mesh, triangles }))).toEqual(shapesOf(tableIn).map(({ node, mesh, triangles }) => ({ node, mesh, triangles })));
+    expect(trianglesOf(table)).toBe(trianglesOf(tableIn));
+    expect((table.gltf.materials as Json[]).map((m) => m.name)).toEqual(["table.sheet.table"]);
+    expect(table.gltf.images.length).toBe(3);
+    const sheet = expectSheet(table, "table.sheet.table", false);
+    expectUvsInside(table, [sheet]);
+    // The input repeats its pictures (UVs outside 0 to 1), so the check above is of something the tool did.
+    const before = shapesOf(tableIn).flatMap((s) => s.primitives.flatMap((p) => floats(tableIn, p.attributes.TEXCOORD_0)));
+    expect(Math.max(...before)).toBeGreaterThan(1);
+  });
+
+  it("--keep-shapes: the things are two sheets (solid, see-through), each one material with three pictures; the cards keep theirs", () => {
+    const { props } = pack("first", "--keep-shapes");
+    expect(shapesOf(props).map(({ node, mesh, extras, triangles }) => ({ node, mesh, extras, triangles }))).toEqual(shapesOf(propsIn).map(({ node, mesh, extras, triangles }) => ({ node, mesh, extras, triangles })));
+    expect((props.gltf.materials as Json[]).map((m) => m.name)).toEqual(["table.sheet.solid", "table.sheet.clear", KEPT_MATERIAL]);
+    expect(props.gltf.images.length).toBe(9);
+    const solid = expectSheet(props, "table.sheet.solid", false), clear = expectSheet(props, "table.sheet.clear", true);
+    expectUvsInside(props, [solid, clear]);
+    // Each run is on the sheet its old material belongs to: see-through (BLEND) on the clear sheet, the cards on their own, the rest solid.
+    const oldMaterials = propsIn.gltf.materials as Json[];
+    shapesOf(propsIn).forEach((s, i) => s.primitives.forEach((p, k) => {
+      const old = oldMaterials[p.material];
+      const now = props.gltf.materials[shapesOf(props)[i].primitives[k].material].name;
+      expect(now, `${s.node} run ${k}`).toBe(old.name === KEPT_MATERIAL ? KEPT_MATERIAL : old.alphaMode === "BLEND" ? "table.sheet.clear" : "table.sheet.solid");
+    }));
+    // The cards: their three pictures and their UVs byte for byte.
+    const picturesOf = (g: Glb) => {
+      const m = (g.gltf.materials as Json[]).find((x) => x.name === KEPT_MATERIAL)!;
+      return [m.pbrMetallicRoughness.baseColorTexture.index, m.normalTexture.index, m.pbrMetallicRoughness.metallicRoughnessTexture.index].map((t: number) => sha(imageBytes(g, g.gltf.textures[t].source)));
+    };
+    expect(picturesOf(props)).toEqual(picturesOf(propsIn));
+    const cardsUv = (g: Glb) => floats(g, shapesOf(g).find((s) => s.node === "table.thing.cards")!.primitives[0].attributes.TEXCOORD_0);
+    expect(cardsUv(props)).toEqual(cardsUv(propsIn));
+  });
+
+  it("the same input gives the same bytes on a second run", () => {
+    const first = pack("first", "--keep-shapes"), second = pack("second", "--keep-shapes");
+    expect(sha(second.table.bytes)).toBe(sha(first.table.bytes));
+    expect(sha(second.props.bytes)).toBe(sha(first.props.bytes));
+  });
+
+  it("--merge-table: the table is two shapes, what casts a shadow and what lies flat, with the triangles of their parts", () => {
+    const { table, props } = pack("merged", "--merge-table");
+    const sum = (flat: boolean) => shapesOf(tableIn).filter((s) => FLAT.includes(s.node) === flat).reduce((n, s) => n + s.triangles[0], 0);
+    expect(shapesOf(table).map(({ node, mesh, triangles }) => ({ node, mesh, triangles }))).toEqual([
+      { node: "table.cast", mesh: "table.cast", triangles: [sum(false)] },
+      { node: "table.flat", mesh: "table.flat", triangles: [sum(true)] },
+    ]);
+    const [cast, flat] = shapesOf(table);
+    expect(cast.extras.castShadow).toBe(true);
+    expect(flat.extras.castShadow).toBe(false);
+    expect((flat.extras.runs as Json[]).map((r) => r.name).sort()).toEqual([...FLAT].sort());
+    for (const s of [cast, flat]) expect((s.extras.runs as Json[]).reduce((n, r) => n + r.count, 0)).toBe(s.triangles[0] * 3);
+    expectUvsInside(table, [expectSheet(table, "table.sheet.table", false)]);
+    // The things are not touched by the merge: the same bytes as with --keep-shapes.
+    expect(sha(props.bytes)).toBe(sha(pack("first", "--keep-shapes").props.bytes));
+  });
+
+  it("refuses a film file, and an output that is one of its inputs", () => {
+    const dir = mkdtempSync(join(tmpdir(), "table-pack-rough-"));
+    folders.push(dir);
+    const film = spawnSync(process.execPath, [TOOL, "--keep-shapes", TABLE_IN.replace(".rough.", ".film."), PROPS_IN, join(dir, "a.glb"), join(dir, "b.glb")], { encoding: "utf8" });
+    expect(film.status).not.toBe(0);
+    expect(film.stderr).toMatch(/film/);
+    const over = spawnSync(process.execPath, [TOOL, "--keep-shapes", TABLE_IN, PROPS_IN, TABLE_IN, join(dir, "b.glb")], { encoding: "utf8" });
+    expect(over.status).not.toBe(0);
+    expect(sha(readFileSync(TABLE_IN))).toBe(sha(tableIn.bytes));
+  });
+});

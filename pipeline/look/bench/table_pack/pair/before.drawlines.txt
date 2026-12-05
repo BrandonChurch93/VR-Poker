@@ -1,0 +1,86 @@
+at the frame drawn: 0 caption(s) up (0 placed), the help shut.
+rough 1280x720, hand.before-draw frame 33, one sample: the whole frame 141 draws, 347595 triangles; 72 lines of 86 shapes sum to 141 draws, 347595 triangles; the rest (0 draws, 0 triangles) is the whole frame's own (the pass for shapes that bend light: without them the frame is 141 draws).
+draws  main  shadow  tri      shapes  line                                                          file
+12     6     6       24       1       shop: shop.scene/shop.house-card.lit                          src/shop/draw3d.ts
+10     9     1       18848    9       Sal: head, eyes and cigar (under sal_head_mount)              src/scenes/sal/built/man.ts
+4      3     1       1740     2       table: ashtray                                                src/scenes/table/draw.ts
+3      2     1       9928     2       Vince: body (Scene/Armature, skinned)                         src/scenes/vince/built/man.ts
+3      2     1       9880     2       Donnie: body (Scene/donnie_skeleton, skinned)                 src/scenes/donnie/built/man.ts
+3      2     1       9876     2       Sal: body (Scene/sal_skeleton, skinned)                       src/scenes/sal/built/man.ts
+3      2     1       32       2       table: ranking_card                                           src/scenes/table/draw.ts
+2      1     1       91268    1       hands: right_hand_clay                                        src/hands/built.ts
+2      1     1       91192    1       hands: left_hand_clay                                         src/hands/built.ts
+2      1     1       6720     1       table: every stack                                            src/scenes/table/draw.ts
+2      1     1       5376     1       table: every peanut_bowl                                      src/scenes/table/draw.ts
+2      1     1       5040     1       table: every cap                                              src/scenes/table/draw.ts
+2      1     1       4880     1       table: Scene/tabletable                                       src/scenes/table/draw.ts
+2      1     1       4608     1       table: Scene/tablethe-line                                    src/scenes/table/draw.ts
+2      1     1       4576     1       table: every card                                             src/scenes/table/draw.ts
+2      1     1       3188     1       hands: left_denim_cuff                                        src/hands/built.ts
+2      1     1       3188     1       hands: right_denim_cuff                                       src/hands/built.ts
+2      2     0       3168     1       table: every glass                                            src/scenes/table/draw.ts
+2      1     1       3072     1       table: Scene/tablerail                                        src/scenes/table/draw.ts
+2      1     1       2432     1       table: Scene/tablefelt                                        src/scenes/table/draw.ts
+2      1     1       2240     1       table: every roll                                             src/scenes/table/draw.ts
+2      1     1       1992     1       table: every cigar_cutter                                     src/scenes/table/draw.ts
+2      2     0       1800     1       table: every liquid                                           src/scenes/table/draw.ts
+2      1     1       1640     1       hands: left_hand_nails                                        src/hands/built.ts
+2      1     1       1640     1       hands: right_hand_nails                                       src/hands/built.ts
+2      2     0       1536     1       table: every whiskey_bottle                                   src/scenes/table/draw.ts
+2      0     2       1392     2       table: beer_case                                              src/scenes/table/draw.ts
+2      1     1       1336     1       table: every keys                                             src/scenes/table/draw.ts
+2      1     1       1248     1       table: Scene/tablechairs                                      src/scenes/table/draw.ts
+2      1     1       1104     1       table: every cigar_box                                        src/scenes/table/draw.ts
+2      1     1       896      1       Vince: stand-in head (vince_standin_head)                     src/scenes/vince/built/man.ts
+2      1     1       792      1       table: every lighter                                          src/scenes/table/draw.ts
+2      1     1       720      1       table: Scene/tablerailtape                                    src/scenes/table/draw.ts
+2      1     1       664      1       hands: left_cuff_button                                       src/hands/built.ts
+2      1     1       664      1       hands: right_cuff_button                                      src/hands/built.ts
+2      1     1       648      1       hands: left_watch_case                                        src/hands/built.ts
+2      2     0       640      1       smoke: world.smoke.sheets                                     src/world/smoke.ts
+2      1     1       584      1       table: every bottle_opener                                    src/scenes/table/draw.ts
+2      2     0       384      1       smoke: world.smoke.threads                                    src/world/smoke.ts
+2      1     1       320      1       hands: left_watch_strap                                       src/hands/built.ts
+by owner:
+53           24      57360            table
+22           11      194448           hands
+22           0       44410            room
+13           2       28724            Sal
+12           6       24               shop
+8            3       11096            Vince
+7            2       10509            Donnie
+4            0       1024             smoke
+against the shares (config/showcase.json, budgets.rough.shares):
+  who                                         draws         triangles           
+! room                                        22 of 20      44410 of 40000      OVER by 2 draws and 4410 triangles
+! table                                       53 of 20      57360 of 45000      OVER by 33 draws and 12360 triangles
+! Sal                                         13 of 12      28724 of 25000      OVER by 1 draw and 3724 triangles
+    Sal: head group                           10 of 4       18848 of 14000      OVER by 6 draws and 4848 triangles
+    Sal: body                                 2+1 of 2+1    9876 of 10000       within
+    Sal: held cards                           0+0 of 1+1    0                   within
+    Sal: glass                                0+0 of 1+0    0                   within
+    Sal: held cards and glass together        0             0 of 1000           within
+    Sal: anything else (from his spare)       0 of 2        0                   within
+  Vince                                       8 of 12       11096 of 25000      within
+    Vince: head group                         2 of 4        896 of 14000        within
+    Vince: body                               2+1 of 2+1    9928 of 10000       within
+    Vince: held cards                         1+1 of 1+1    120                 within
+    Vince: glass                              1+0 of 1+0    152                 within
+    Vince: held cards and glass together      3             272 of 1000         within
+    Vince: anything else (from his spare)     0 of 2        0                   within
+  Donnie                                      7 of 12       10509 of 25000      within
+    Donnie: head group                        1 of 4        288 of 14000        within
+    Donnie: body                              2+1 of 2+1    9880 of 10000       within
+    Donnie: held cards                        1+1 of 1+1    160                 within
+    Donnie: glass                             1+0 of 1+0    181                 within
+    Donnie: held cards and glass together     3             341 of 1000         within
+    Donnie: anything else (from his spare)    0 of 2        0                   within
+! hands                                       22 of 6       194448 of 30000     OVER by 16 draws and 164448 triangles
+! shop                                        12 of 10      24 of 8000          OVER by 2 draws
+  smoke                                       4 of 4        1024 of 1100        within
+  words in the world                          0 of 2        0                   within
+  no owner's line (from the spare)            0 of 2        0                   within
+! the whole frame                             141 of 100    347595 of 200000    OVER by 41 draws and 147595 triangles
+  drawn in the shadow pass against the ruling (6 draws): shop: shop.scene/shop.house-card.lit
+OVER its share: room, table, Sal, hands, shop, the whole frame.
+drawlines exit 1

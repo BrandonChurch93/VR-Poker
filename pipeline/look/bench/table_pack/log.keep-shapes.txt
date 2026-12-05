@@ -1,0 +1,14 @@
+sheet table: 1040x2304, 7 materials and 21 pictures into 1 and 3; pictures' memory 33.25 MB -> 36.56 MB; 91% of the sheet used; in the file colour 324513, normal 1110809, roughmetal 1184396 bytes
+    specular of table.rail.tape.mat: reflectance at normal incidence 0.9091 of today's, strength at grazing 1 of today's
+sheet solid: 800x2560, 16 materials and 48 pictures into 1 and 3; pictures' memory 25.00 MB -> 31.25 MB; 95% of the sheet used; in the file colour 404471, normal 239092, roughmetal 409448 bytes
+    specular of prop.bbottle.mat: reflectance at normal incidence 0.7143 of today's, strength at grazing 1 of today's
+    specular of prop.caps.mat: reflectance at normal incidence 0.5682 of today's, strength at grazing 1 of today's
+    specular of prop.opener.mat: reflectance at normal incidence 0.5556 of today's, strength at grazing 1 of today's
+    specular of prop.keys.mat: reflectance at normal incidence 0.7143 of today's, strength at grazing 1 of today's
+    specular of prop.cutter.mat: reflectance at normal incidence 0.5682 of today's, strength at grazing 1 of today's
+    specular of prop.lighter.mat: reflectance at normal incidence 0.5882 of today's, strength at grazing 1 of today's
+sheet clear: 544x1056, 4 materials and 12 pictures into 1 and 3; pictures' memory 8.00 MB -> 8.77 MB; 95% of the sheet used; in the file colour 64748, normal 20302, roughmetal 26415 bytes
+    specular of prop.liquid.mat: reflectance at normal incidence 1 of today's, strength at grazing 0.3757 of today's
+    specular of prop.wbottle.mat: reflectance at normal incidence 0.9412 of today's, strength at grazing 1 of today's
+out/work/table_pack/run1/table.rough.glb: 8 shapes, 7 materials, 21 pictures, 9044 triangles, 1731920 bytes -> 8 shapes, 1 materials, 3 pictures, 9044 triangles, 3118376 bytes; sha256 c1175b0526d37aa9f267b530e84735579315e9ae6676477b4719da33f5a2d007
+out/work/table_pack/run1/table_props.rough.glb: 20 shapes, 21 materials, 63 pictures, 11126 triangles, 2435068 bytes -> 20 shapes, 3 materials, 9 pictures, 11126 triangles, 2181000 bytes; sha256 b2b13b5ab52aa68b3ea9eaf00970f23cdd08905c4c1dc4bdd48f9580da91e703
