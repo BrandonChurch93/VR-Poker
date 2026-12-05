@@ -3,7 +3,7 @@
 // without slicing another unit's source text.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import { gripFor } from "../src/hands/grips";
+import { gripFor, heldAs } from "../src/hands/grips";
 import { lookPose } from "../src/hands/poses";
 import { pinchPointLocal } from "../src/hands/skeleton";
 import { add, dist, rot } from "../src/hands/math";
@@ -44,11 +44,13 @@ describe("ranking card size, held pose, margin grip, and paper stock (B397a, B40
   });
 
   it("holds the ranking card at reading distance (0.27 to 0.30 m) and tilted upward toward the overhead lamp", () => {
-    const grip = gripFor("right", rkShape);
+    const readShape = { ...rkShape, radius: Math.min(boxW, boxD) / 2 };
+    const grip = gripFor("right", readShape);
     const eye: [number, number, number] = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
     const rkPose = lookPose("right", config, grip, eye, "ranking_card");
     // B1011 (1) / B935 (2): at RANK_READ the card's middle is 0.27 to 0.30 m from the seat's eyes
-    const cardMid = add(rkPose.p, rot(rkPose.q, grip.thingInHand.p));
+    const held = heldAs(grip, rkPose.q).thingInHand;
+    const cardMid = add(rkPose.p, rot(rkPose.q, held.p));
     const d = dist(cardMid, eye);
     expect(d).toBeGreaterThanOrEqual(0.27);
     expect(d).toBeLessThanOrEqual(0.30);
