@@ -1,0 +1,13 @@
+{
+ "note": "lead's B1178 (1): his file as it came, the film tier at rest and the rough tier at rest through one camera under one even light. The camera is the proof camera's lens and height of frame, turned about the head's middle; the light is an even white sky from every side at skyStrength and nothing else (no lamp, no neon). Each frame is 1024 px high.",
+ "size": [832, 1024],
+ "lensMm": 110,
+ "sensorMm": 24,
+ "heightM": 0.56,
+ "centreM": [0, 0.06, -0.045],
+ "yawsDeg": {"front": 0, "threeQuarter": 40},
+ "skyStrength": 1.0,
+ "labels": {"his": "his file as it came", "film": "film tier at rest", "rough": "rough tier at rest"},
+ "labelHeightPx": 56,
+ "nearest": 12
+}
