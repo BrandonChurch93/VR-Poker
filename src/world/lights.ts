@@ -208,7 +208,12 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const wide = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, 0, THREE.MathUtils.degToRad(g.lamp.wide.angleDegrees), g.lamp.wide.softness, g.lamp.wide.decay);
   wide.name = "world.light.lamp-wide";
   wide.castShadow = false;
-  const makeMenSpot = (name: string, spec: MenSpotSpec): THREE.SpotLight => {
+  const topShadowCfg = (
+    look.lightGroups.lamp.men.top as {
+      shadow?: { mapPx: number; bias: number; normalBias: number; radius: number; nearM: number; farM: number; intensity: number };
+    }
+  ).shadow;
+  const makeMenSpot = (name: string, spec: MenSpotSpec, withShadow = false): THREE.SpotLight => {
     const s = new THREE.SpotLight(
       new THREE.Color(g.lamp.colour),
       0,
@@ -219,21 +224,30 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     );
     s.name = name;
     s.castShadow = false;
+    if (withShadow && topShadowCfg) {
+      s.shadow.mapSize.set(topShadowCfg.mapPx, topShadowCfg.mapPx);
+      s.shadow.bias = topShadowCfg.bias;
+      s.shadow.normalBias = topShadowCfg.normalBias;
+      s.shadow.radius = topShadowCfg.radius;
+      s.shadow.intensity = topShadowCfg.intensity;
+      s.shadow.camera.near = topShadowCfg.nearM;
+      s.shadow.camera.far = topShadowCfg.farM;
+    }
     group.add(s, s.target);
     return s;
   };
   const initMen = menRigConfig();
   const men = {
     sal: {
-      top: makeMenSpot("world.light.man-top-sal", initMen.top),
+      top: makeMenSpot("world.light.man-top-sal", initMen.top, true),
       fill: makeMenSpot("world.light.man-fill-sal", initMen.fill),
     },
     vince: {
-      top: makeMenSpot("world.light.man-top-vince", initMen.top),
+      top: makeMenSpot("world.light.man-top-vince", initMen.top, true),
       fill: makeMenSpot("world.light.man-fill-vince", initMen.fill),
     },
     donnie: {
-      top: makeMenSpot("world.light.man-top-donnie", initMen.top),
+      top: makeMenSpot("world.light.man-top-donnie", initMen.top, true),
       fill: makeMenSpot("world.light.man-fill-donnie", initMen.fill),
     },
   } satisfies Record<SeatName, SeatLights>;
@@ -292,25 +306,34 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     const restY = now.pivot[1] - pendulumLen;
     const restZ = now.pivot[2];
     const menCfg = menRigConfig();
+    const menCast = Boolean(topShadowCfg) && frame.tier === "film" && live.lamp > 0;
     for (const seat of SEAT_NAMES) {
       const [ux, uz] = SEAT_DIRECTIONS[seat];
       const swingGain = menSwingGain(now.bulb, now.pivot, seat, menCfg.swing);
       const seatScale = now.lamp * menCfg.seats[seat] * swingGain;
       placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, seatScale);
+      men[seat].top.castShadow = menCast;
       placeMenSpot(men[seat].fill, menCfg.fill, restX, restY, restZ, ux, uz, seatScale);
     }
+    const neonReachLit = typeof (g.neon as { reachWhenLitM?: number }).reachWhenLitM === "number"
+      ? (g.neon as { reachWhenLitM: number }).reachWhenLitM
+      : g.neon.reachM;
+    neon.distance = THREE.MathUtils.lerp(g.neon.reachM, neonReachLit, Math.min(1, Math.max(0, now.lamp)));
     neon.intensity = live.neon;
     fill.intensity = live.fill;
     bounce.intensity = live.bounce;
     const eyeCfg = eyesPointConfig();
     eyePoint.uEyeBulbPos.value.set(now.bulb[0], now.bulb[1], now.bulb[2]);
-    if (eyeCfg && now.lamp > 0) {
-      const s = now.lamp * eyeCfg.strength;
-      eyePoint.uEyeBulbColor.value.set(lampColour.r * s, lampColour.g * s, lampColour.b * s);
+    if (eyeCfg) {
+      // Tag built eyeballs even at lamp=0 so neon never leaves a hard specular point on the inner eye (B588 (3)).
       if (eyeTaggedCount < 6 && (eyeScanCalls < 4 || eyeScanCalls % 30 === 0)) {
         eyeTaggedCount += tagBuiltEyes(parent, eyePoint, eyeCfg, eyeSeen);
       }
       eyeScanCalls++;
+    }
+    if (eyeCfg && now.lamp > 0) {
+      const s = now.lamp * eyeCfg.strength;
+      eyePoint.uEyeBulbColor.value.set(lampColour.r * s, lampColour.g * s, lampColour.b * s);
     } else {
       eyePoint.uEyeBulbColor.value.set(0, 0, 0);
     }

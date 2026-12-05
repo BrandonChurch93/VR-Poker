@@ -163,8 +163,9 @@ const collectGpuResources = (root: THREE.Object3D) => {
 describe("pose-to-pose transition continuity & mid-interpolation clearance", () => {
   it("preserves Pass 10 endpoint invariants (PINCH, CURLS.fist, open hand)", () => {
     expect(PINCH.thumb).toBe(0.48);
-    expect(PINCH.index).toBe(0.68);
-    expect(PINCH.gap * 1000).toBeCloseTo(19.165, 2);
+    // the thumb's end bone is 25.5 mm (17.0 before B541 (3)'s measure on H5): the pads now meet at index 0.69, 19.499 mm apart
+    expect(PINCH.index).toBe(0.69);
+    expect(PINCH.gap * 1000).toBeCloseTo(19.499, 2);
     expect(CURLS.fist).toEqual([0.6, 0.9, 0.9, 0.9, 0.9]);
     expect(CURLS.open).toEqual([0.05, 0.08, 0.1, 0.1, 0.1]);
     // thumbTransitionArc is identically 0 at <= 0.48 and >= 0.60

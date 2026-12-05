@@ -49,7 +49,17 @@
           "angleDegrees": 16,
           "softness": 0.35,
           "decay": 0,
-          "strength": 6.2
+          "strength": 6.2,
+          "shadow": {
+            "mapPx": 512,
+            "bias": -0.0008,
+            "normalBias": 0.024,
+            "radius": 2.0,
+            "nearM": 0.4,
+            "farM": 1.65,
+            "intensity": 0.55,
+            "note": "B588 (1): dedicated 512 shadow map on men.<who>.top for film tier only (rough stays unshadowed at +0 draws); intensity 0.55 keeps brow/nose/fringe shade clear without closing Sal's eye sockets into dark bands."
+          }
         },
         "fill": {
           "dy": -0.34,
@@ -89,6 +99,8 @@
       "baked": 3.0,
       "candelaPerBaked": 3.98,
       "reachM": 6,
+      "reachWhenLitM": 1.65,
+      "reachWhenLitNote": "B574 (3): with the lamp on, V1 shows no magenta on the three men's hair or shoulders. Limiting neon reach to 1.65 m when lamp=1 keeps the doorway and beads glow within dE 2.0 while cutting neon contribution to zero at Sal (>=1.85 m), Donnie (>=2.15 m), and Vince (>=2.85 m); when lamp=0 reach returns to reachM (6 m).",
       "tube": "#ff58b4",
       "tubeWhenOff": 0.1
     },

@@ -150,7 +150,7 @@ HAND = {
     "thumbBase": [0.026, -0.012, -0.014],
     "thumbStraight": [0.60, -0.18, -0.78],
     "thumbClose": [-0.78, -0.62, -0.05],
-    "thumbBones": [0.030, 0.024, 0.017],
+    "thumbBones": [0.030, 0.024, 0.0255],
     "tipRadius": 0.0095,
     "knuckleRadius": 0.0115,
     "wristRadius": 0.026,
@@ -191,8 +191,8 @@ FINGER_RZ = [
 FINGER_FAN_X = [0.0024, 0.0007, -0.0008, -0.0026]
 
 # H3 clay wedge thumb radii (~31 mm halfway C->T, allowing clean deep thumb crotch ~30.5 mm below M-F web)
-THUMB_RX = (0.0148, 0.0140, 0.0128, 0.0114)
-THUMB_RZ = (0.0142, 0.0135, 0.0124, 0.0110)
+THUMB_RX = (0.0148, 0.0132, 0.0110, 0.0096)
+THUMB_RZ = (0.0142, 0.0128, 0.0106, 0.0093)
 
 
 def joint_positions_blender(side):
