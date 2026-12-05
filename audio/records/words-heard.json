@@ -33246,6 +33246,414 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:37 AM MT",
    "file": "out/work/sound/rest-cuts/D3.10.take1/D3.10.wav"
+  },
+  "acccee406cf22650e86ecef60427141a653be0615860fbe8ab0b8506761b5543:small.en": {
+   "text": "Kid, your mother's got me on a diet. How's that going? I'm eating peanuts, aren't I? That's a vegetable! It's a legume. Watch your mouth. This is a family bar.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.813
+    },
+    {
+     "w": "your",
+     "start": 0.9,
+     "end": 1.02,
+     "p": 0.94
+    },
+    {
+     "w": "mother's",
+     "start": 1.02,
+     "end": 1.42,
+     "p": 0.958
+    },
+    {
+     "w": "got",
+     "start": 1.42,
+     "end": 1.6,
+     "p": 0.917
+    },
+    {
+     "w": "me",
+     "start": 1.6,
+     "end": 1.76,
+     "p": 0.999
+    },
+    {
+     "w": "on",
+     "start": 1.76,
+     "end": 1.9,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 1.9,
+     "end": 2.06,
+     "p": 0.997
+    },
+    {
+     "w": "diet.",
+     "start": 2.06,
+     "end": 2.44,
+     "p": 0.997
+    },
+    {
+     "w": "How's",
+     "start": 2.92,
+     "end": 3.28,
+     "p": 0.962
+    },
+    {
+     "w": "that",
+     "start": 3.28,
+     "end": 3.5,
+     "p": 0.997
+    },
+    {
+     "w": "going?",
+     "start": 3.5,
+     "end": 3.86,
+     "p": 0.998
+    },
+    {
+     "w": "I'm",
+     "start": 4.28,
+     "end": 4.46,
+     "p": 0.994
+    },
+    {
+     "w": "eating",
+     "start": 4.46,
+     "end": 4.62,
+     "p": 0.998
+    },
+    {
+     "w": "peanuts,",
+     "start": 4.62,
+     "end": 5.14,
+     "p": 0.974
+    },
+    {
+     "w": "aren't",
+     "start": 5.3,
+     "end": 5.5,
+     "p": 0.994
+    },
+    {
+     "w": "I?",
+     "start": 5.5,
+     "end": 5.76,
+     "p": 0.988
+    },
+    {
+     "w": "That's",
+     "start": 6.04,
+     "end": 6.32,
+     "p": 0.991
+    },
+    {
+     "w": "a",
+     "start": 6.32,
+     "end": 6.42,
+     "p": 0.999
+    },
+    {
+     "w": "vegetable!",
+     "start": 6.42,
+     "end": 6.8,
+     "p": 0.997
+    },
+    {
+     "w": "It's",
+     "start": 7.4,
+     "end": 7.64,
+     "p": 0.988
+    },
+    {
+     "w": "a",
+     "start": 7.64,
+     "end": 7.74,
+     "p": 0.998
+    },
+    {
+     "w": "legume.",
+     "start": 7.74,
+     "end": 8.4,
+     "p": 0.922
+    },
+    {
+     "w": "Watch",
+     "start": 8.8,
+     "end": 8.94,
+     "p": 0.992
+    },
+    {
+     "w": "your",
+     "start": 8.94,
+     "end": 9.18,
+     "p": 0.983
+    },
+    {
+     "w": "mouth.",
+     "start": 9.18,
+     "end": 9.46,
+     "p": 0.999
+    },
+    {
+     "w": "This",
+     "start": 9.76,
+     "end": 9.86,
+     "p": 0.996
+    },
+    {
+     "w": "is",
+     "start": 9.86,
+     "end": 9.98,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 9.98,
+     "end": 10.14,
+     "p": 0.997
+    },
+    {
+     "w": "family",
+     "start": 10.14,
+     "end": 10.48,
+     "p": 0.956
+    },
+    {
+     "w": "bar.",
+     "start": 10.48,
+     "end": 10.88,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:38 AM MT",
+   "file": "audio/voice/source/rest.D1.m08.take1.wav"
+  },
+  "65cea78c453f0123ccb9431b8a89700a5e52d16cded02a106b0c8b53f6bec17d:small.en": {
+   "text": "Kid, your mother's got me on a diet.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.679
+    },
+    {
+     "w": "your",
+     "start": 0.76,
+     "end": 0.86,
+     "p": 0.94
+    },
+    {
+     "w": "mother's",
+     "start": 0.86,
+     "end": 1.28,
+     "p": 0.947
+    },
+    {
+     "w": "got",
+     "start": 1.28,
+     "end": 1.44,
+     "p": 0.882
+    },
+    {
+     "w": "me",
+     "start": 1.44,
+     "end": 1.62,
+     "p": 0.999
+    },
+    {
+     "w": "on",
+     "start": 1.62,
+     "end": 1.74,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 1.74,
+     "end": 1.92,
+     "p": 0.996
+    },
+    {
+     "w": "diet.",
+     "start": 1.92,
+     "end": 2.26,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:38 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m08.take1/D1.56.wav"
+  },
+  "95e07c9aa74534c64e1acf18ac02ed8fdcc94bde261d11f94c29076764960a82:small.en": {
+   "text": "How's that going?",
+   "words": [
+    {
+     "w": "How's",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.926
+    },
+    {
+     "w": "that",
+     "start": 0.4,
+     "end": 0.62,
+     "p": 0.989
+    },
+    {
+     "w": "going?",
+     "start": 0.62,
+     "end": 0.94,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:38 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m08.take1/D1.57.wav"
+  },
+  "3172fc7d4c9bab88e71d406f10391b221a6c705a54fd918c9cdfa6a63af564db:small.en": {
+   "text": "I'm eating peanuts, aren't I? That's a vegetable!",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.959
+    },
+    {
+     "w": "eating",
+     "start": 0.22,
+     "end": 0.38,
+     "p": 0.995
+    },
+    {
+     "w": "peanuts,",
+     "start": 0.38,
+     "end": 0.9,
+     "p": 0.945
+    },
+    {
+     "w": "aren't",
+     "start": 1.14,
+     "end": 1.3,
+     "p": 0.991
+    },
+    {
+     "w": "I?",
+     "start": 1.3,
+     "end": 1.52,
+     "p": 0.986
+    },
+    {
+     "w": "That's",
+     "start": 1.8,
+     "end": 2.08,
+     "p": 0.988
+    },
+    {
+     "w": "a",
+     "start": 2.08,
+     "end": 2.18,
+     "p": 0.999
+    },
+    {
+     "w": "vegetable!",
+     "start": 2.18,
+     "end": 2.48,
+     "p": 0.985
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:38 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m08.take1/D1.58.wav"
+  },
+  "c343d76806467a812e2c9b23005f535773c029d68aeca6f246c3a50d3d4af8d0:small.en": {
+   "text": "It's a legume.",
+   "words": [
+    {
+     "w": "It's",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.922
+    },
+    {
+     "w": "a",
+     "start": 0.28,
+     "end": 0.4,
+     "p": 0.995
+    },
+    {
+     "w": "legume.",
+     "start": 0.4,
+     "end": 0.94,
+     "p": 0.738
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:38 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m08.take1/D1.59.wav"
+  },
+  "b34436793b5a91722abe4acd5d80ef5aeae10a1cc737fbc125e0b2e151638b58:small.en": {
+   "text": "Watch your mouth! This is a family bar!",
+   "words": [
+    {
+     "w": "Watch",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.87
+    },
+    {
+     "w": "your",
+     "start": 0.22,
+     "end": 0.44,
+     "p": 0.95
+    },
+    {
+     "w": "mouth!",
+     "start": 0.44,
+     "end": 0.74,
+     "p": 0.997
+    },
+    {
+     "w": "This",
+     "start": 1.02,
+     "end": 1.12,
+     "p": 0.984
+    },
+    {
+     "w": "is",
+     "start": 1.12,
+     "end": 1.24,
+     "p": 0.995
+    },
+    {
+     "w": "a",
+     "start": 1.24,
+     "end": 1.4,
+     "p": 0.995
+    },
+    {
+     "w": "family",
+     "start": 1.4,
+     "end": 1.72,
+     "p": 0.846
+    },
+    {
+     "w": "bar!",
+     "start": 1.72,
+     "end": 2.12,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:38 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m08.take1/D1.60.wav"
   }
  },
  "rows": {
@@ -44821,6 +45229,246 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:37 AM MT"
+  },
+  "D1.56": {
+   "id": "D1.56",
+   "piece": "rest.D1.m08",
+   "take": "rest.D1.m08.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Kid, your mother's got me on a diet.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m08.take1.wav",
+    "start": 0.15,
+    "end": 2.73
+   },
+   "sha256": "65cea78c453f0123",
+   "first": {
+    "model": "small.en",
+    "heard": "Kid, your mother's got me on a diet.",
+    "pass": true,
+    "want": [
+     "kid",
+     "your",
+     "mothers",
+     "got",
+     "me",
+     "on",
+     "a",
+     "diet"
+    ],
+    "got": [
+     "kid",
+     "your",
+     "mothers",
+     "got",
+     "me",
+     "on",
+     "a",
+     "diet"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:38 AM MT"
+  },
+  "D1.57": {
+   "id": "D1.57",
+   "piece": "rest.D1.m08",
+   "take": "rest.D1.m08.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "How's that going?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m08.take1.wav",
+    "start": 2.88,
+    "end": 4.17
+   },
+   "sha256": "95e07c9aa74534c6",
+   "first": {
+    "model": "small.en",
+    "heard": "How's that going?",
+    "pass": true,
+    "want": [
+     "hows",
+     "that",
+     "going"
+    ],
+    "got": [
+     "hows",
+     "that",
+     "going"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:38 AM MT"
+  },
+  "D1.58": {
+   "id": "D1.58",
+   "piece": "rest.D1.m08",
+   "take": "rest.D1.m08.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I'm eating peanuts, aren't I? That's a vegetable.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m08.take1.wav",
+    "start": 4.25,
+    "end": 7.2
+   },
+   "sha256": "3172fc7d4c9bab88",
+   "first": {
+    "model": "small.en",
+    "heard": "I'm eating peanuts, aren't I? That's a vegetable!",
+    "pass": true,
+    "want": [
+     "im",
+     "eating",
+     "peanuts",
+     "arent",
+     "i",
+     "thats",
+     "a",
+     "vegetable"
+    ],
+    "got": [
+     "im",
+     "eating",
+     "peanuts",
+     "arent",
+     "i",
+     "thats",
+     "a",
+     "vegetable"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:38 AM MT"
+  },
+  "D1.59": {
+   "id": "D1.59",
+   "piece": "rest.D1.m08",
+   "take": "rest.D1.m08.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "It's a legume.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m08.take1.wav",
+    "start": 7.37,
+    "end": 8.65
+   },
+   "sha256": "c343d76806467a81",
+   "first": {
+    "model": "small.en",
+    "heard": "It's a legume.",
+    "pass": true,
+    "want": [
+     "its",
+     "a",
+     "legume"
+    ],
+    "got": [
+     "its",
+     "a",
+     "legume"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:38 AM MT"
+  },
+  "D1.60": {
+   "id": "D1.60",
+   "piece": "rest.D1.m08",
+   "take": "rest.D1.m08.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Watch your mouth. This is a family bar.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m08.take1.wav",
+    "start": 8.74,
+    "end": 11.07
+   },
+   "sha256": "b34436793b5a9172",
+   "first": {
+    "model": "small.en",
+    "heard": "Watch your mouth! This is a family bar!",
+    "pass": true,
+    "want": [
+     "watch",
+     "your",
+     "mouth",
+     "this",
+     "is",
+     "a",
+     "family",
+     "bar"
+    ],
+    "got": [
+     "watch",
+     "your",
+     "mouth",
+     "this",
+     "is",
+     "a",
+     "family",
+     "bar"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:38 AM MT"
   }
  }
 }

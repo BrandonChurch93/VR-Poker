@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 232 cut files heard; 219 pass (15 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
+Counts: 237 cut files heard; 224 pass (15 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -50,7 +50,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (219)
+## Passed (224)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -138,6 +138,11 @@ None.
 | `D1.45` | rest.D1.m07 | Also handled. | Also handled. | not needed | passed |
 | `D1.46` | rest.D1.m07 | What thing? | WHAT THING?! | not needed | passed |
 | `D1.47` | rest.D1.m07 | Play your cards, kid. | Play your cards, kid. | not needed | passed |
+| `D1.56` | rest.D1.m08 | Kid, your mother's got me on a diet. | Kid, your mother's got me on a diet. | not needed | passed |
+| `D1.57` | rest.D1.m08 | How's that going? | How's that going? | not needed | passed |
+| `D1.58` | rest.D1.m08 | I'm eating peanuts, aren't I? That's a vegetable. | I'm eating peanuts, aren't I? That's a vegetable! | not needed | passed |
+| `D1.59` | rest.D1.m08 | It's a legume. | It's a legume. | not needed | passed |
+| `D1.60` | rest.D1.m08 | Watch your mouth. This is a family bar. | Watch your mouth! This is a family bar! | not needed | passed |
 | `D1.99` | rest.D1.m10 | Are these cards sticky? | Are these cards sticky? | not needed | passed |
 | `D1.100` | rest.D1.m10 | They're seasoned. | They're seasoned! | not needed | passed |
 | `D1.105` | rest.D1.m11 | I owned a piece of a racehorse once. | I owned a piece of a racehorse once. | not needed | passed |

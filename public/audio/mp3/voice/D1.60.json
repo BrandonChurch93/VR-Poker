@@ -1,0 +1,296 @@
+{
+ "id": "D1.60",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D1.m08",
+ "take": "rest.D1.m08.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[mock stern, quick] Watch your mouth. This is a family bar.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m08.take1.wav",
+  "start": 8.74,
+  "end": 11.07
+ },
+ "seconds": 2.33,
+ "words": {
+  "start": 0.279,
+  "end": 2.461
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "W",
+   "start": 0.04,
+   "end": 0.121
+  },
+  {
+   "c": "a",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": "t",
+   "start": 0.141,
+   "end": 0.221
+  },
+  {
+   "c": "c",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": "h",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": " ",
+   "start": 0.261,
+   "end": 0.321
+  },
+  {
+   "c": "y",
+   "start": 0.321,
+   "end": 0.362
+  },
+  {
+   "c": "o",
+   "start": 0.362,
+   "end": 0.382
+  },
+  {
+   "c": "u",
+   "start": 0.382,
+   "end": 0.422
+  },
+  {
+   "c": "r",
+   "start": 0.422,
+   "end": 0.462
+  },
+  {
+   "c": " ",
+   "start": 0.462,
+   "end": 0.522
+  },
+  {
+   "c": "m",
+   "start": 0.522,
+   "end": 0.603
+  },
+  {
+   "c": "o",
+   "start": 0.603,
+   "end": 0.623
+  },
+  {
+   "c": "u",
+   "start": 0.623,
+   "end": 0.683
+  },
+  {
+   "c": "t",
+   "start": 0.683,
+   "end": 0.703
+  },
+  {
+   "c": "h",
+   "start": 0.703,
+   "end": 0.743
+  },
+  {
+   "c": ".",
+   "start": 0.743,
+   "end": 0.743
+  },
+  {
+   "c": " ",
+   "start": 0.743,
+   "end": 1.004
+  },
+  {
+   "c": "T",
+   "start": 1.004,
+   "end": 1.024
+  },
+  {
+   "c": "h",
+   "start": 1.024,
+   "end": 1.065
+  },
+  {
+   "c": "i",
+   "start": 1.065,
+   "end": 1.105
+  },
+  {
+   "c": "s",
+   "start": 1.105,
+   "end": 1.125
+  },
+  {
+   "c": " ",
+   "start": 1.125,
+   "end": 1.205
+  },
+  {
+   "c": "i",
+   "start": 1.205,
+   "end": 1.225
+  },
+  {
+   "c": "s",
+   "start": 1.225,
+   "end": 1.265
+  },
+  {
+   "c": " ",
+   "start": 1.265,
+   "end": 1.326
+  },
+  {
+   "c": "a",
+   "start": 1.326,
+   "end": 1.346
+  },
+  {
+   "c": " ",
+   "start": 1.346,
+   "end": 1.486
+  },
+  {
+   "c": "f",
+   "start": 1.486,
+   "end": 1.607
+  },
+  {
+   "c": "a",
+   "start": 1.607,
+   "end": 1.667
+  },
+  {
+   "c": "m",
+   "start": 1.667,
+   "end": 1.707
+  },
+  {
+   "c": "i",
+   "start": 1.707,
+   "end": 1.748
+  },
+  {
+   "c": "l",
+   "start": 1.748,
+   "end": 1.808
+  },
+  {
+   "c": "y",
+   "start": 1.808,
+   "end": 1.828
+  },
+  {
+   "c": " ",
+   "start": 1.828,
+   "end": 1.908
+  },
+  {
+   "c": "b",
+   "start": 1.908,
+   "end": 2.069
+  },
+  {
+   "c": "a",
+   "start": 2.069,
+   "end": 2.109
+  },
+  {
+   "c": "r",
+   "start": 2.109,
+   "end": 2.129
+  },
+  {
+   "c": ".",
+   "start": 2.129,
+   "end": 2.129
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Watch",
+   "start": 0.04,
+   "end": 0.261
+  },
+  {
+   "w": "your",
+   "start": 0.321,
+   "end": 0.462
+  },
+  {
+   "w": "mouth.",
+   "start": 0.522,
+   "end": 0.743
+  },
+  {
+   "w": "This",
+   "start": 1.004,
+   "end": 1.125
+  },
+  {
+   "w": "is",
+   "start": 1.205,
+   "end": 1.265
+  },
+  {
+   "w": "a",
+   "start": 1.326,
+   "end": 1.346
+  },
+  {
+   "w": "family",
+   "start": 1.486,
+   "end": 1.828
+  },
+  {
+   "w": "bar.",
+   "start": 1.908,
+   "end": 2.129
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "b34436793b5a9172",
+  "sound": {
+   "from": 0.03,
+   "to": 2.21
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "Watch",
+    "by": 0.239,
+    "timing": 0.279,
+    "tool": 0.04
+   },
+   "end": {
+    "w": "bar.",
+    "by": 0.092,
+    "timing": 2.221,
+    "tool": 2.129
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}
