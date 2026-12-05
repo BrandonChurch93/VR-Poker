@@ -30460,6 +30460,74 @@
     ]
    }
   },
+  "G3.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G3.07",
+     "seconds": 3.74,
+     "loop": null,
+     "lufs": -16.6,
+     "peakDb": -2,
+     "index": 0,
+     "id": "G3.07",
+     "take": 1,
+     "source": "audio/voice/cuts/G3.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.63
+    },
+    "firstWordAfterSound": 0.111,
+    "words": [
+     {
+      "w": "A",
+      "start": 0.141,
+      "end": 0.161
+     },
+     {
+      "w": "pinky",
+      "start": 0.322,
+      "end": 0.744
+     },
+     {
+      "w": "ball!",
+      "start": 0.845,
+      "end": 1.146
+     },
+     {
+      "w": "Pal",
+      "start": 1.508,
+      "end": 1.83
+     },
+     {
+      "w": "over",
+      "start": 2.172,
+      "end": 2.292
+     },
+     {
+      "w": "here!",
+      "start": 2.353,
+      "end": 2.594
+     },
+     {
+      "w": "I'm",
+      "start": 2.956,
+      "end": 3.056
+     },
+     {
+      "w": "open!",
+      "start": 3.177,
+      "end": 3.559
+     }
+    ]
+   }
+  },
   "G3.09": {
    "kind": "line",
    "pieces": [
@@ -36736,6 +36804,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"A\" starts at 0.682 s, the file sounds from 0.03 s, 0.652 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G3.07",
+   "id": "G3.07",
+   "piece": "G3.07",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"A\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -107976,6 +108053,126 @@
       "timing": "public/audio/mp3/voice/G3.05.json"
      }
     }
+   },
+   {
+    "id": "G3.07",
+    "piece": "G3.07",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/G3.07.wav",
+    "gainDb": 0,
+    "seconds": 3.74,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.63
+     },
+     "firstWordAfterSound": 0.111,
+     "movedBy": {
+      "start": {
+       "w": "here!",
+       "by": 0.107,
+       "timing": 2.46,
+       "tool": 2.353
+      },
+      "end": {
+       "w": "open!",
+       "by": 0.059,
+       "timing": 3.5,
+       "tool": 3.559
+      }
+     },
+     "words": [
+      {
+       "w": "A",
+       "start": 0.141,
+       "end": 0.161
+      },
+      {
+       "w": "pinky",
+       "start": 0.322,
+       "end": 0.744
+      },
+      {
+       "w": "ball!",
+       "start": 0.845,
+       "end": 1.146
+      },
+      {
+       "w": "Pal",
+       "start": 1.508,
+       "end": 1.83
+      },
+      {
+       "w": "over",
+       "start": 2.172,
+       "end": 2.292
+      },
+      {
+       "w": "here!",
+       "start": 2.353,
+       "end": 2.594
+      },
+      {
+       "w": "I'm",
+       "start": 2.956,
+       "end": 3.056
+      },
+      {
+       "w": "open!",
+       "start": 3.177,
+       "end": 3.559
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G3.07.ogg",
+      "bytes": 33967,
+      "sha256": "ec5b4d3defdcbd0e",
+      "seconds": 3.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 179520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.740 s on disk against 3.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -16.6,
+      "timing": "public/audio/opus/voice/G3.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G3.07.mp3",
+      "bytes": 30356,
+      "sha256": "e373763c2564ec66",
+      "seconds": 3.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 179520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.740 s on disk against 3.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -16.9,
+      "timing": "public/audio/mp3/voice/G3.07.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"A\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "G3.09",

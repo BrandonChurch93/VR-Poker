@@ -67963,6 +67963,230 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:38 PM MT",
    "file": "out/work/sound/rest-cuts/rest.G4.m07.take1/G4.11.wav"
+  },
+  "486f31ddf3ddfc6fcd31b3f5b4ec011e8b9ecaebaff4ba67a2e2be3035be770e:small.en": {
+   "text": "A pinkie ball! Pal! Over here! I'm open!",
+   "words": [
+    {
+     "w": "A",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.869
+    },
+    {
+     "w": "pinkie",
+     "start": 0.22,
+     "end": 0.82,
+     "p": 0.63
+    },
+    {
+     "w": "ball!",
+     "start": 0.82,
+     "end": 1.18,
+     "p": 0.771
+    },
+    {
+     "w": "Pal!",
+     "start": 1.7,
+     "end": 1.8,
+     "p": 0.745
+    },
+    {
+     "w": "Over",
+     "start": 2.1,
+     "end": 2.3,
+     "p": 0.99
+    },
+    {
+     "w": "here!",
+     "start": 2.3,
+     "end": 2.6,
+     "p": 0.994
+    },
+    {
+     "w": "I'm",
+     "start": 2.92,
+     "end": 3.12,
+     "p": 0.99
+    },
+    {
+     "w": "open!",
+     "start": 3.12,
+     "end": 3.3,
+     "p": 0.987
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:39 PM MT",
+   "file": "audio/voice/source/G3.07.take1.wav"
+  },
+  "486f31ddf3ddfc6fcd31b3f5b4ec011e8b9ecaebaff4ba67a2e2be3035be770e:medium.en": {
+   "text": "A pinky ball! Pal! Over here! I'm open!",
+   "words": [
+    {
+     "w": "A",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.93
+    },
+    {
+     "w": "pinky",
+     "start": 0.22,
+     "end": 0.9,
+     "p": 0.72
+    },
+    {
+     "w": "ball!",
+     "start": 0.9,
+     "end": 1.18,
+     "p": 0.941
+    },
+    {
+     "w": "Pal!",
+     "start": 1.6,
+     "end": 1.84,
+     "p": 0.928
+    },
+    {
+     "w": "Over",
+     "start": 2.16,
+     "end": 2.3,
+     "p": 0.991
+    },
+    {
+     "w": "here!",
+     "start": 2.3,
+     "end": 2.64,
+     "p": 0.993
+    },
+    {
+     "w": "I'm",
+     "start": 2.94,
+     "end": 3.14,
+     "p": 0.988
+    },
+    {
+     "w": "open!",
+     "start": 3.14,
+     "end": 3.4,
+     "p": 0.973
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:39 PM MT",
+   "file": "audio/voice/source/G3.07.take1.wav"
+  },
+  "46cacdeeb1dd4ba8796fcd616ceeef28d2926ab18254b4631876e9cbd8670eba:small.en": {
+   "text": "A pinkie ball! Pal! Over here! I'm open!",
+   "words": [
+    {
+     "w": "A",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.837
+    },
+    {
+     "w": "pinkie",
+     "start": 0.22,
+     "end": 0.8,
+     "p": 0.62
+    },
+    {
+     "w": "ball!",
+     "start": 0.8,
+     "end": 1.16,
+     "p": 0.759
+    },
+    {
+     "w": "Pal!",
+     "start": 1.68,
+     "end": 1.78,
+     "p": 0.738
+    },
+    {
+     "w": "Over",
+     "start": 2.08,
+     "end": 2.28,
+     "p": 0.991
+    },
+    {
+     "w": "here!",
+     "start": 2.28,
+     "end": 2.58,
+     "p": 0.994
+    },
+    {
+     "w": "I'm",
+     "start": 2.9,
+     "end": 3.1,
+     "p": 0.99
+    },
+    {
+     "w": "open!",
+     "start": 3.1,
+     "end": 3.28,
+     "p": 0.985
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:39 PM MT",
+   "file": "out/work/sound/rest-cuts/G3.07.take1/G3.07.wav"
+  },
+  "46cacdeeb1dd4ba8796fcd616ceeef28d2926ab18254b4631876e9cbd8670eba:medium.en": {
+   "text": "A pinky ball! Pal! Over here! I'm open!",
+   "words": [
+    {
+     "w": "A",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.923
+    },
+    {
+     "w": "pinky",
+     "start": 0.2,
+     "end": 0.88,
+     "p": 0.707
+    },
+    {
+     "w": "ball!",
+     "start": 0.88,
+     "end": 1.16,
+     "p": 0.942
+    },
+    {
+     "w": "Pal!",
+     "start": 1.56,
+     "end": 1.8,
+     "p": 0.931
+    },
+    {
+     "w": "Over",
+     "start": 2.14,
+     "end": 2.28,
+     "p": 0.991
+    },
+    {
+     "w": "here!",
+     "start": 2.28,
+     "end": 2.62,
+     "p": 0.992
+    },
+    {
+     "w": "I'm",
+     "start": 2.92,
+     "end": 3.12,
+     "p": 0.987
+    },
+    {
+     "w": "open!",
+     "start": 3.12,
+     "end": 3.38,
+     "p": 0.971
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:39 PM MT",
+   "file": "out/work/sound/rest-cuts/G3.07.take1/G3.07.wav"
   }
  },
  "rows": {
@@ -95721,6 +95945,91 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:38 PM MT"
+  },
+  "G3.07": {
+   "id": "G3.07",
+   "piece": "rest9",
+   "take": "G3.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "A pinky ball! Pal — over here! I'm open!",
+   "cut": {
+    "file": "audio/voice/source/G3.07.take1.wav",
+    "start": 0.02,
+    "end": 3.76
+   },
+   "sha256": "46cacdeeb1dd4ba8",
+   "first": {
+    "model": "small.en",
+    "heard": "A pinkie ball! Pal! Over here! I'm open!",
+    "pass": false,
+    "want": [
+     "a",
+     "pinky",
+     "ball",
+     "pal",
+     "over",
+     "here",
+     "im",
+     "open"
+    ],
+    "got": [
+     "a",
+     "pinkie",
+     "ball",
+     "pal",
+     "over",
+     "here",
+     "im",
+     "open"
+    ],
+    "missing": [
+     "pinky"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "pinkie"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "A pinky ball! Pal! Over here! I'm open!",
+    "pass": true,
+    "want": [
+     "a",
+     "pinky",
+     "ball",
+     "pal",
+     "over",
+     "here",
+     "im",
+     "open"
+    ],
+    "got": [
+     "a",
+     "pinky",
+     "ball",
+     "pal",
+     "over",
+     "here",
+     "im",
+     "open"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 2:39 PM MT"
   }
  }
 }
