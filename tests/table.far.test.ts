@@ -23,7 +23,7 @@ type Tier = "rough" | "film";
 const FRAME = { diagnostic: "none" } as FrameInfo;
 const REST_KINDS = ["cap", "matchbook", "bottle_opener", "cigar_cutter", "peanut_bowl", "cigar_box"];
 /** The speed, m/s, that slides each thing about 50 mm over the table by the world's own step (MEASURED in the test's own line). */
-const PUSH: Record<string, number> = { ashtray: 0.73, cap: 0.64 };
+const PUSH: Record<string, number> = { ashtray: 0.73, cap: 0.64, peanut_bowl: 0.7, cigar_box: 0.7 };
 
 const parseGlbFromDisk = async (relPath: string): Promise<{ scene: THREE.Group }> => {
   const buf = readFileSync(resolve(process.cwd(), relPath));
@@ -150,14 +150,14 @@ describe("the table's lamp's pass on the rough tier (B886, B967)", () => {
     expect(lampDraws(t.root).length).toBe(before);
   });
 
-  it("a thing the world itself moves is not at rest: a pushed ashtray is out of the caster from the first moving tick to the tick it sleeps, a pushed cap casts for as long", async () => {
+  it("a thing the world itself moves is not at rest: a pushed ashtray is out of the caster from the first moving tick to the tick it sleeps; a pushed cap, peanut bowl and cigar box cast for as long", async () => {
     const t = await built("rough");
     dispose = t.dispose;
     const things = await import("../src/scenes/table/things");
     const clock = clockNumbers();
     const atRest = casterTriangles(t.root);
     const before = lampDraws(t.root);
-    for (const kind of ["ashtray", "cap"]) {
+    for (const kind of ["ashtray", "cap", "peanut_bowl", "cigar_box"]) {
       const thing = thingOf(t.world, kind);
       const from = [...thing.p];
       // A push by the world's own step: woken with a speed along the table, then stepped a tick at a time.
@@ -174,7 +174,7 @@ describe("the table's lamp's pass on the rough tier (B886, B967)", () => {
           if (kind === "ashtray") {
             expect(casterTriangles(t.root), `tick ${ticks}: the moving ashtray is out of the caster`).toBeLessThan(atRest);
             expect(lampDraws(t.root).length, `tick ${ticks}: the moving ashtray casts by itself, one draw more`).toBe(before.length + 1);
-          } else expect(lampDraws(t.root), `tick ${ticks}: the moving cap casts`).toContain("every cap");
+          } else expect(lampDraws(t.root), `tick ${ticks}: the moving ${kind} casts`).toContain(`every ${kind}`);
         }
       } while (!thing.asleep && ticks < 600);
       const went = Math.hypot(thing.p[0] - from[0], thing.p[2] - from[2]);
