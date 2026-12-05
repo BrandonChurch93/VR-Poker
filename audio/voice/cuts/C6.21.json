@@ -3,119 +3,45 @@
  "speaker": "Vince",
  "kind": "line",
  "piece": "peanut",
- "take": "peanut.take1",
+ "take": "peanut.note.laugh3",
  "model": "eleven_v4",
  "voice_id": "C9irrDLknTy8Zt3d9QPK",
- "text_sent": "[one short laugh, it escapes him] [chuckles] Heh.",
+ "text_sent": "[bursts out laughing, loud, fast and breathless, cannot stop] Hahahahaha!",
  "scene": {
-  "file": "audio/voice/source/peanut.take1.wav",
-  "start": 7.35,
-  "end": 9.89
+  "file": "audio/voice/source/peanut.note.laugh3.wav",
+  "start": 4.54,
+  "end": 6.62
  },
- "seconds": 2.54,
- "words": {
-  "start": 2.17,
-  "end": 2.738
- },
- "characters": [
-  {
-   "c": " ",
-   "start": 1.33,
-   "end": 1.45
-  },
-  {
-   "c": " ",
-   "start": 1.93,
-   "end": 2.17
-  },
-  {
-   "c": "H",
-   "start": 2.17,
-   "end": 2.21
-  },
-  {
-   "c": "e",
-   "start": 2.21,
-   "end": 2.25
-  },
-  {
-   "c": "h",
-   "start": 2.25,
-   "end": 2.42
-  },
-  {
-   "c": ".",
-   "start": 2.42,
-   "end": 2.42
-  }
- ],
+ "seconds": 2.08,
+ "words": null,
+ "characters": [],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
- "wordTimes": [
-  {
-   "w": "Heh.",
-   "start": 2.17,
-   "end": 2.42
-  }
- ],
+ "note": "Times are in seconds from the start of this file. This cut is a laugh with no word in it: it has no spoken character.",
+ "laughWrittenOut": {
+  "letters": "Hahahahaha!",
+  "note": "The laugh was sent written out in letters. It is the row's sound, not a word of the row: no letter of it is timed here and none is a caption part."
+ },
+ "laughEndsInside": {
+  "cutEnds": 2.08,
+  "how": "in the measured silence of 0.20 s (1.98 to 2.18 s of the work cut) inside the laugh, at its middle, where the level is -47.6 dB against the cut's loudest sample; the 1.82 s of the take's laughing that follow that silence are left out, because the whole cut (4.130 s) is longer than the 4 s of mark 3",
+  "secondsLeftOut": 1.82,
+  "note": "The take's laughing goes on after this file ends. The file ends in a measured silence inside the laugh. Times are seconds from the start of this file."
+ },
+ "onBrandonsWord": "Brandon's word on Vince's laugh, read Dec 4, 2026 (kit/notes/brief-sound-ninth-owner.md, Job 1): call 3 of 4, road a; made in one call with C6.20, whose cut was not kept",
+ "wordTimes": [],
  "timing": {
-  "passed": false,
-  "state": "not timed: the tool could not place the words",
-  "by": "the service's letter times as they came",
-  "why": "the tool's \"Heh.\" (0.202 to 1.552 s) holds a measured silence of 0.31 s, longer than the tolerance: one word is not said across a silence",
+  "passed": true,
+  "state": "no words",
+  "by": "nothing to time",
+  "why": "the row has no spoken word",
   "rule": "kit/addenda/009, section 4 (M23)",
   "toleranceSeconds": 0.1,
-  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
-  "cut": "6de8c71f5ba6007c",
+  "tool": null,
+  "cut": "8699c3f3b8a20a93",
   "sound": {
    "from": 0.03,
-   "to": 2.42
+   "to": 2.08
   },
-  "firstWordAfterSound": 2.14,
-  "outsideTheSoundAsItCame": [
-   "Heh."
-  ],
-  "endMovedToTheSound": {
-   "words": [
-    {
-     "w": "Heh.",
-     "from": 2.73,
-     "to": 2.42
-    }
-   ],
-   "note": "the manager's call M33: the word as it came ended after the file's last sounding slice (slices of 0.01 s, within 40 dB of the file's peak); its end is moved to that edge, in seconds from the file's start. Nothing else of the row's timing is changed and the row stays not passed."
-  }
- },
- "charactersAsCame": [
-  {
-   "c": " ",
-   "start": 1.33,
-   "end": 1.45
-  },
-  {
-   "c": " ",
-   "start": 1.93,
-   "end": 2.17
-  },
-  {
-   "c": "H",
-   "start": 2.17,
-   "end": 2.21
-  },
-  {
-   "c": "e",
-   "start": 2.21,
-   "end": 2.25
-  },
-  {
-   "c": "h",
-   "start": 2.25,
-   "end": 2.73
-  },
-  {
-   "c": ".",
-   "start": 2.73,
-   "end": 2.738
-  }
- ]
+  "firstWordAfterSound": null
+ }
 }

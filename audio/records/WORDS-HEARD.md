@@ -78,7 +78,7 @@ None.
 | `D1.r03` | mustache | (no words: a cue or a wordless sound) | Hahahaha | not needed | passed |
 | `C6.19` | peanut | In the glass! He got it in the glass! | In the glass! He got it in the glass! | not needed | passed |
 | `C6.20` | peanut | That is now a three-dollar whiskey with a free peanut. | That is now a $3 whiskey with a free peanut. | not needed | passed |
-| `C6.21` | peanut | Heh. | Heh, heh, heh, heh. | not needed | passed |
+| `C6.21` | peanut | (no words: a cue or a wordless sound) | Ha ha ha ha ha ha ha! | not needed | passed |
 | `C6.22` | peanut | Did Vince just laugh? | Did Vince just laugh? | not needed | passed |
 | `C6.23` | peanut | Vince laughed! Somebody write it down! | Vince laughed! Somebody write it down! | not needed | passed |
 | `C6.24` | peanut | No I didn't. | No, I didn't. | not needed | passed |

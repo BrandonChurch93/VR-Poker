@@ -1,6 +1,6 @@
 # The join before a wordless sound (M81, the last point)
 
-Read Dec 2, 2026, 5:53 PM MT by `node pipeline/sound/joinrule.mjs --write`. No call, no credits. No take is cut here: the cuts are planned and compared. Every number below is MEASURED by that command unless it says STATED.
+Read Dec 5, 2026, 12:04 AM MT by `node pipeline/sound/joinrule.mjs --write`. No call, no credits. No take is cut here: the cuts are planned and compared. Every number below is MEASURED by that command unless it says STATED.
 
 ## The rule, in the buying code's own measure
 
@@ -47,7 +47,7 @@ None. 12 joins before a row that opens with a wordless sound have a shipped row 
 | weather.take1 | D2.01 / D2.02 | D2.01, D2.02 | 3.340 | 3.26-3.42 | 3.42-4.37 | 0.95 | 3 in 100 | 4.37-4.72 | stays: the sound is longer than 0.1 s |
 | weather.take1 | D2.02 / D2.r01 | D2.02, D2.r01 | 6.525 | 6.36-6.69 | 6.69-8.24 | 1.55 | 5 in 100 | 8.24-8.79 | stays: the sound is longer than 0.1 s |
 | weather.take1 | D2.09 / D2.10 | D2.09, D2.10 | 32.535 | 32.45-32.62 | 32.62-34.48 | 1.86 | 0 in 100 | 34.48-34.55 | stays: the sound is longer than 0.1 s |
-| peanut.take1 | C6.20 / C6.21 | C6.20, C6.21 | 7.230 | 7.08-7.38 | 7.38-7.79 | 0.41 | 5 in 100 | 7.79-8.02 | stays: the sound is longer than 0.1 s |
+| peanut.take1 | C6.20 / C6.21 | C6.20 | 7.230 | 7.08-7.38 | 7.38-7.79 | 0.41 | 5 in 100 | 7.79-8.02 | stays: the sound is longer than 0.1 s |
 | head.take1 | C14.01 / C14.02 | C14.01, C14.02 | 3.175 | 3.06-3.29 | 3.29-3.81 | 0.52 | 90 in 100 | 3.81-3.92 | stays: the sound is longer than 0.1 s |
 
 How each take's joins were planned: peanut.note.wordless: the words heard (small.en); peanut.note.take1: the words heard (small.en); peanut.note.take1.remake: the words heard (small.en); hand.take1: the older way (no words heard on this take); debt.take1: the words heard (small.en); mustache.take1: the older way (no words heard on this take); bottle.take1: the older way (no words heard on this take); pride.take1: the words heard (small.en); weather.take1: the words heard (medium.en); peanut.take1: the words heard (small.en); head.take1: the words heard (small.en).

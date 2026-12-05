@@ -30,13 +30,14 @@ describe("captions by the checked word times", () => {
     useWordTimes(null);
   });
 
-  it("reads the timing of the 76 voice rows and keeps the 69 spoken lines that passed; A5.07, C6.21 and D1.13 are not kept", () => {
-    // 73 rows passed. Four of them are wordless cues with no word to time (and no caption): 69 are kept.
+  it("reads the timing of the 76 voice rows and keeps the 69 spoken lines that passed; A5.07 and D1.13 did not pass, and C6.21 has no word to keep", () => {
+    // 74 rows passed. Five of them have no word to time: four wordless cues (no caption), and the line C6.21,
+    // Vince's laugh, whose cut of Dec 5, 2026 carries no word (its caption is shared out by characters). 69 are kept.
     const passed = timed.filter(([, item]) => item.timing!.passed);
-    expect(passed.length).toBe(73);
-    expect(passed.filter(([, item]) => item.timing!.words.length === 0).map(([id]) => `${id} ${LINE.get(id)!.kind}`).sort()).toEqual(["D1.r01 cue", "D1.r03 cue", "D2.r01 cue", "D2.r04 cue"]);
+    expect(passed.length).toBe(74);
+    expect(passed.filter(([, item]) => item.timing!.words.length === 0).map(([id]) => `${id} ${LINE.get(id)!.kind}`).sort()).toEqual(["C6.21 line", "D1.r01 cue", "D1.r03 cue", "D2.r01 cue", "D2.r04 cue"]);
     expect(read).toEqual({ rows: 76, kept: 69 });
-    expect(timed.filter(([, item]) => !item.timing!.passed).map(([id]) => id).sort()).toEqual(["A5.07", "C6.21", "D1.13"]);
+    expect(timed.filter(([, item]) => !item.timing!.passed).map(([id]) => id).sort()).toEqual(["A5.07", "D1.13"]);
     for (const id of ["A5.07", "C6.21", "D1.13"]) expect(wordTimesOf(id)).toBeNull();
     // Every kept row's words are found, in order, in the row's spoken words: none falls back to characters.
     for (const [id, item] of timed) {
@@ -48,8 +49,9 @@ describe("captions by the checked word times", () => {
         at = i + word.w.length;
       }
     }
-    // The first word comes more than 0.1 s after the first sound on 31 of the 76 rows, 30 of them among the 73 that passed.
-    expect(timed.filter(([, item]) => lateBy(item.timing!) > 0.1).length).toBe(31);
+    // The first word comes more than 0.1 s after the first sound on 30 of the 76 rows, all 30 among the 74 that passed.
+    // (It was 31 while C6.21 shipped as a word 2.14 s after its first sound; it has no word now.)
+    expect(timed.filter(([, item]) => lateBy(item.timing!) > 0.1).length).toBe(30);
     expect(timed.filter(([, item]) => item.timing!.passed && lateBy(item.timing!) > 0.1).length).toBe(30);
   });
 

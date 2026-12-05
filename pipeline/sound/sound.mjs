@@ -35,7 +35,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { readLedger, writeLedger, runningTotal, openRows, mayBuy, planRow, closeRow, checkLedger, measuredPrice, num } from "./lib/ledger.mjs";
-import { checkSound, cutPerf, clipRuns, peak, db, NOT_SILENT_MIN_DB, marksLaugh } from "../../tools/lib/audiochecks.mjs";
+import { checkSound, cutPerf, clipRuns, peak, rms, db, NOT_SILENT_MIN_DB, marksLaugh } from "../../tools/lib/audiochecks.mjs";
 import { hearFiles, hearCuts, readData as readHeard, writeData as writeHeard, sameWords, toolThere, MODELS as STT_MODELS, TOOL as STT_TOOL, SETUP as STT_SETUP } from "./hear.mjs";
 import { rowsInScene } from "./lib/words.mjs";
 import { remakePrompt, remakeEntry, whereSoundsLie, judgeRemake, whatShips } from "./lib/remake.mjs";
@@ -924,6 +924,8 @@ const noteMeasure = ({ key, sceneRows, inputs }) => {
  * laugh was sent with words that are cut away, the laugh's cut ends at the last sound before the first of them; the
  * five marks are read on that cut alone; it is kept as C6.21's cut only if every mark passes.
  */
+/** Mark 3's longest cut, in seconds (kit/notes/brief-sound-ninth-owner.md, Job 1; the number lives in marksLaugh too). */
+const LAUGH_MAX_SECONDS = 4;
 const laughMeasure = ({ key, sceneRows, inputs, call }) => {
   let rows = readLedger(P.ledger);
   const stem = LAUGH9.stem(call.n);
@@ -972,6 +974,22 @@ const laughMeasure = ({ key, sceneRows, inputs, call }) => {
       const e = laughEnd(work.mono, work.rate, firstWord - 0.1 * k);
       if (e.end > 0.05 && !cands.some((x) => Math.abs(x.end - e.end) < 0.005)) cands.push({ k, before: r3(firstWord - 0.1 * k), ...e });
     }
+  // A laugh sent with no word after it, whose whole cut is longer than the mark allows: the ends that lie in the
+  // measured silences inside the laugh (the silences mark 2 reads: between two runs of sound), each at the middle of
+  // its silence. One of them is used only if the whole cut misses the length and nothing else (see `chosen` below).
+  // Written Dec 5, 2026, AFTER calls 2 and 3 were measured, and said so in the record and the report.
+  if (firstWord === null && work.seconds > LAUGH_MAX_SECONDS) {
+    const runs = laughRuns(work.mono, work.rate);
+    const peakAll = peak(work.mono);
+    for (let i = 0; i + 1 < runs.length; i++) {
+      const from = runs[i].end;
+      const to = runs[i + 1].start;
+      const end = (from + to) / 2;
+      const at = Math.floor(end * work.rate);
+      const here = db(rms(work.mono.subarray(Math.max(0, at - Math.round(0.005 * work.rate)), at + Math.round(0.005 * work.rate)))) - db(peakAll);
+      cands.push({ k: i + 1, end, fade: 0.005, inSilence: true, bout: true, leftOut: r3(runs[runs.length - 1].end - to), how: `in the measured silence of ${f(to - from)} s (${f(from)} to ${f(to)} s of the work cut) inside the laugh, at its middle, where the level is ${f(here, 1)} dB against the cut's loudest sample; the ${f(runs[runs.length - 1].end - to)} s of the take's laughing that follow that silence are left out, because the whole cut (${f(work.seconds, 3)} s) is longer than the ${LAUGH_MAX_SECONDS} s of mark 3` });
+    }
+  }
   for (const x of cands) {
     x.file = path.join(workDir, `${LAUGH9.row}.laugh.${x.k}.wav`);
     if (x.whole) fs.copyFileSync(workWav, x.file);
@@ -983,18 +1001,31 @@ const laughMeasure = ({ key, sceneRows, inputs, call }) => {
   const heardBy = STT_MODELS.map((model) => ({ model, files: hearFiles(cands.map((x) => x.file), model, heardData) }));
   if (!dry && JSON.stringify(heardData) !== heardBefore) writeHeard(heardData);
   for (const x of cands) x.words = laughWords(heardBy.map((h) => ({ model: h.model, text: h.files.get(x.file).text })), { direction: sceneRows[1].tag ?? "", before: sceneRows[0].spoken ?? "", cutAway: call.cutAway ?? "", same, syllables: wordless.syllables });
-  const chosen = cands.find((x) => x.words.pass) ?? cands[0];
-  const cut = decode(chosen.file);
-  const loud = loudness(chosen.file);
-  const three = marksLaugh(cut.mono, cut.rate);
-  const level = laughLevel({ truePeakDb: loud.truePeak, lufs: loud.lufs, samplePeakDb: db(peak(cut.mono)), clipRuns: clipRuns(cut.mono, E.checks.clipRunSamples), seconds: cut.seconds }, { truePeakMaxDb: config.mix.truePeakMaxDb, notSilentMinDb: NOT_SILENT_MIN_DB });
-  const marks = [
-    { n: 1, ...three[0] },
-    { n: 2, ...three[1] },
-    { n: 3, ...three[2] },
-    { n: 4, name: chosen.words.name, pass: chosen.words.pass, detail: chosen.words.detail },
-    { n: 5, name: level.name, pass: level.pass, detail: level.detail },
-  ];
+  const readCut = (x) => {
+    const cut = decode(x.file);
+    const loud = loudness(x.file);
+    const three = marksLaugh(cut.mono, cut.rate);
+    const level = laughLevel({ truePeakDb: loud.truePeak, lufs: loud.lufs, samplePeakDb: db(peak(cut.mono)), clipRuns: clipRuns(cut.mono, E.checks.clipRunSamples), seconds: cut.seconds }, { truePeakMaxDb: config.mix.truePeakMaxDb, notSilentMinDb: NOT_SILENT_MIN_DB });
+    const marks = [
+      { n: 1, ...three[0] },
+      { n: 2, ...three[1] },
+      { n: 3, ...three[2] },
+      { n: 4, name: x.words.name, pass: x.words.pass, detail: x.words.detail },
+      { n: 5, name: level.name, pass: level.pass, detail: level.detail },
+    ];
+    return { cut, loud, marks };
+  };
+  for (const x of cands) if (x.whole || x.bout) x.read = readCut(x);
+  // Which cut: with words to cut away, the latest end at which no word is heard. With none, the whole work cut; and
+  // where the whole cut misses the length by being too long and misses no other mark, the shortest cut that ends in
+  // a measured silence inside the laugh and passes all five marks (the shortest, because the laughs Brandon passed
+  // are 1.1 to 2.3 s long and the script's row asks for a laugh of "three beats").
+  const whole = cands.find((x) => x.whole);
+  const wholeMisses = whole ? whole.read.marks.filter((x) => !x.pass).map((x) => x.n) : [];
+  const tooLongOnly = Boolean(whole) && wholeMisses.length === 1 && wholeMisses[0] === 3 && whole.read.cut.seconds > LAUGH_MAX_SECONDS;
+  const chosen = whole ? (tooLongOnly ? cands.find((x) => x.bout && x.read.marks.every((y) => y.pass)) ?? whole : whole) : cands.find((x) => x.words.pass) ?? cands[0];
+  const { cut, loud, marks } = chosen.read ?? readCut(chosen);
+  const asWhole = whole && chosen !== whole ? { seconds: r3(whole.read.cut.seconds), runs: laughRuns(whole.read.cut.mono, whole.read.cut.rate).map((r) => [Math.round(r.start * 100) / 100, Math.round(r.end * 100) / 100]), marks: whole.read.marks.map((x) => ({ n: x.n, name: x.name, pass: x.pass, value: x.value ?? null, detail: x.detail })), file: rel(whole.file), sha256: sha(whole.file).slice(0, 16) } : null;
   // What is counted of the scene's own checks: the three that are about the laugh's cut as it ships. The others are
   // about the work cuts with the words still in them, which do not ship; they are written down and fail nothing.
   const sceneLine = (name) => m.lines.find((l) => l.name === name);
@@ -1018,6 +1049,7 @@ const laughMeasure = ({ key, sceneRows, inputs, call }) => {
     level: { truePeakDb: loud.truePeak, lufs: loud.lufs, samplePeakDb: Math.round(db(peak(cut.mono)) * 10) / 10 },
     scene: counted.slice(0, 3).map((l) => ({ name: l.name, pass: l.pass })),
     file: rel(chosen.file), sha256: sha(chosen.file).slice(0, 16),
+    ...(asWhole ? { asWholeCut: { note: "The same take read on its whole work cut, as the rule written before the call cut it. The cut above ends in a measured silence inside the laugh instead, by a rule written after this take was first measured.", ...asWhole } } : {}),
   };
   let keptNow = false;
   if (passed) {
@@ -1034,6 +1066,7 @@ const laughMeasure = ({ key, sceneRows, inputs, call }) => {
       characters: [],
       ...(call.cutAway ? { wordsCutAway: { words: call.cutAway, firstWordAt: firstWord, estimates, cutEnds: r3(chosen.end), how: chosen.how, note: "The row was sent with these words after the laugh so that the laugh runs into speech. They are cut away and never ship: this file ends at the last sound before the first of them. Times are seconds from the start of this file." } } : {}),
       ...(call.spelled && !call.cutAway ? { laughWrittenOut: { letters: call.spelled, note: "The laugh was sent written out in letters. It is the row's sound, not a word of the row: no letter of it is timed here and none is a caption part." } } : {}),
+      ...(chosen.bout ? { laughEndsInside: { cutEnds: r3(chosen.end), how: chosen.how, secondsLeftOut: chosen.leftOut, note: "The take's laughing goes on after this file ends. The file ends in a measured silence inside the laugh. Times are seconds from the start of this file." } } : {}),
       onBrandonsWord: `${LAUGH9.reason}: call ${call.n} of ${LAUGH9.maxCalls}, road ${call.road}; made in one call with ${LAUGH9.before}, whose cut was not kept`,
       note: "Times are in seconds from the start of this file. This cut is a laugh with no word in it: it has no spoken character.",
     };
@@ -1065,7 +1098,8 @@ const laughMeasure = ({ key, sceneRows, inputs, call }) => {
     `- The scene as heard (STATED by a tool, ${m.words.model}): "${m.words.sceneText.trim()}"`,
     `- The laugh's cut (MEASURED): ${f(c.cut.start, 3)} to ${f(sceneEnd, 3)} s of the scene, ${f(cut.seconds, 3)} s. It starts ${join?.silent ? `after the measured silence of ${f(join.silenceAt.from, 3)} to ${f(join.silenceAt.to, 3)} s that follows ${LAUGH9.before}'s last word` : "where no silence was measured"}. It ends ${chosen.how}`,
     ...(estimates.length ? [`- Where the first word that is cut away starts, in seconds of the work cut (the earliest is used: ${f(firstWord, 3)} s): ${estimates.map((e) => `${f(e.t, 3)} s by ${e.by}`).join("; ")}`] : []),
-    ...(cands.length > 1 ? [`- Ends tried, each heard by both hearings (the latest end at which no word is heard is the one used): ${cands.map((x) => `${f(x.end, 3)} s: ${x.words.pass ? "no word" : "a word"} (${x.words.each.map((e) => `${e.model} "${e.heard}"`).join(", ")})`).join("; ")}`] : []),
+    ...(asWhole ? [`- The same take on its WHOLE work cut, as the rule written before the call cut it (${f(asWhole.seconds, 3)} s; runs ${asWhole.runs.map((r) => `${f(r[0])} to ${f(r[1])} s`).join(", ")}): ${asWhole.marks.map((x) => `mark ${x.n} ${x.pass ? "PASSED" : "MISSED"}`).join(", ")}. ${asWhole.marks.filter((x) => !x.pass).map((x) => `Mark ${x.n}: ${x.detail}`).join(" ")}. The cut above ends in a measured silence inside the laugh by a rule written AFTER this take was first measured (pipeline/sound/sound.mjs, laughMeasure): it is used only where the whole cut is longer than mark 3 allows and misses no other mark, and it is the shortest such cut that passes all five`] : []),
+    ...(cands.length > 1 ? [`- Ends tried, each heard by both hearings (${call.cutAway ? "the latest end at which no word is heard is the one used" : "the whole cut first, then each measured silence inside the laugh"}): ${cands.map((x) => `${f(x.end, 3)} s: ${x.words.pass ? "no word" : "a word"} (${x.words.each.map((e) => `${e.model} "${e.heard}"`).join(", ")})`).join("; ")}`] : []),
     `- Its runs of sound (MEASURED; slices of 10 ms within 25 dB of the cut's loudest slice, each slice by its mean level, dips under 0.15 s joined): ${readings.runs.map((r) => `${f(r[0])} to ${f(r[1])} s`).join(", ") || "none"}`,
     "- The five marks, read on that cut alone, and the scene's checks that are about it:",
     ...counted.map((l) => `  - ${l.pass ? "PASSED" : "MISSED"}: ${l.name}: ${l.detail}`),
@@ -1080,7 +1114,8 @@ const laughMeasure = ({ key, sceneRows, inputs, call }) => {
   console.log(`  the scene as heard (${m.words.model}): "${m.words.sceneText.trim()}"`);
   console.log(`  the laugh's cut: ${f(c.cut.start, 3)} to ${f(sceneEnd, 3)} s of the scene (${f(cut.seconds, 3)} s); it ends ${chosen.how}`);
   for (const e of estimates) console.log(`    first word at ${f(e.t, 3)} s of the work cut by ${e.by}`);
-  for (const x of cands) console.log(`    end tried ${f(x.end, 3)} s: ${x.words.pass ? "no word" : "a word"} (${x.words.each.map((e) => `${e.model} "${e.heard}"`).join(", ")})`);
+  for (const x of cands) console.log(`    end tried ${f(x.end, 3)} s: ${x.words.pass ? "no word" : "a word"}${x.read ? `; marks ${x.read.marks.map((y) => `${y.n} ${y.pass ? "passed" : "MISSED"}`).join(", ")}` : ""} (${x.words.each.map((e) => `${e.model} "${String(e.heard).slice(0, 60)}"`).join(", ")})`);
+  if (asWhole) console.log(`  THE WHOLE WORK CUT (${f(asWhole.seconds, 3)} s), as the rule written before the call cut it: ${asWhole.marks.map((x) => `mark ${x.n} ${x.pass ? "passed" : "MISSED"}`).join(", ")}. The cut read below ends in a measured silence inside the laugh, by a rule written after this take was first measured.`);
   console.log(`  runs: ${readings.runs.map((r) => `${f(r[0])}-${f(r[1])}`).join(", ")}`);
   for (const l of counted) console.log(`  ${l.pass ? "PASSED" : "MISSED"}: ${l.name}: ${l.detail}`);
   for (const l of notCounted) console.log(`  (not counted) ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail.slice(0, 300)}`);
