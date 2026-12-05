@@ -3407,8 +3407,37 @@ def build(tier, out_dir, core, record):
     return skin, pieces
 
 
+def wire_hair():
+    """THE HAIR, THE FRINGE AND THE BROWS ARE THE HAIR BUILDER'S (B774): hair_build.py and hair.json beside this file.
+    This one call puts its four functions in the place of the ones above, which stay as they were (--own-hair builds
+    with them). The brows come back as points on the rest skin and are bound here to the skin they lie nearest."""
+    import hair_build as hb
+    g = globals()
+    own_lay = g["lay_pieces"]
+
+    def strand_picture_(path, px=512):
+        img, tint = hb.strand_picture(path, px)
+        STRAND_GAIN.update(hb.STRAND_GAIN)          # what hair_colour() multiplies the points' colour by
+        return img, tint
+
+    def lay_pieces_(skin, spec, nu, nv):
+        for nm in ("brow_L", "brow_R"):
+            if spec is D["pieces"][nm]:
+                V, F, puv = hb.build_brow(skin, nm, nu, nv)
+                binds = []
+                for p_ in V:
+                    hit, n_, fi, dist = skin.nearest(p_)
+                    binds.append(skin.bind(hit, fi))
+                return V, F, binds, puv
+        return own_lay(skin, spec, nu, nv)
+
+    g.update(strand_picture=strand_picture_, build_hair=hb.build_hair, build_fringe=hb.build_fringe, lay_pieces=lay_pieces_)
+    return hb
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    hb = None if "--own-hair" in argv else wire_hair()
     out_dir = argv[argv.index("--out") + 1] if "--out" in argv else os.path.join(ROOT, "out/work/donnie_head")
     os.makedirs(out_dir, exist_ok=True)
     T = load_template()
@@ -3427,6 +3456,9 @@ def main():
                                 names=np.array(core["names"]), shapes=np.stack([core["shapes"][n] for n in core["names"]]).astype(np.float32),
                                 eyeC=core["eyeC"], mustV=m["V"], mustTri=np.array([b[0] for b in m["binds"]]), mustW=np.array([b[1] for b in m["binds"]]), mustShapes=np.stack([full[n] for n in core["names"]]).astype(np.float32),
                                 polys=np.array([p + (-1,) * (4 - len(p)) for p in core["polys"]]))
+    record["hairBuiltBy"] = "hair_build.py and hair.json (the hair builder's)" if hb else "build_head.py (--own-hair)"
+    if hb:
+        record["hairRecord"] = hb.RECORD
     json.dump(record, open(os.path.join(out_dir, "build_record.json"), "w"), indent=1)
     print("BUILD_RECORD", json.dumps({k: record[k] for k in ("fitted", "names", "film", "rough")}))
 

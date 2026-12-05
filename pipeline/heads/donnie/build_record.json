@@ -1455,7 +1455,7 @@
  },
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 9210112,
+  "bytes": 9235284,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -1464,8 +1464,8 @@
    "brow_R": 270,
    "brow_L": 270,
    "mustache": 1152,
-   "hair": 9845,
-   "fringe": 750,
+   "hair": 9870,
+   "fringe": 704,
    "eyeball_L": 434,
    "eyeball_R": 434
   },
@@ -1477,12 +1477,12 @@
    "brow_R": 464,
    "brow_L": 464,
    "mustache": 2016,
-   "hair": 19078,
-   "fringe": 1080,
+   "hair": 19118,
+   "fringe": 1280,
    "eyeball_L": 864,
    "eyeball_R": 864
   },
-  "triangles": 56882
+  "triangles": 57122
  },
  "stretch": {
   "eyeBlinkLeft": {
@@ -2632,7 +2632,7 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2660520,
+  "bytes": 2656628,
   "blenderPoints": {
    "head": 4507,
    "teeth_upper": 249,
@@ -2641,8 +2641,8 @@
    "brow_R": 60,
    "brow_L": 60,
    "mustache": 160,
-   "hair": 1142,
-   "fringe": 225,
+   "hair": 1102,
+   "fringe": 192,
    "eyeball_L": 110,
    "eyeball_R": 110
   },
@@ -2654,12 +2654,12 @@
    "brow_R": 88,
    "brow_L": 88,
    "mustache": 240,
-   "hair": 2049,
+   "hair": 1970,
    "fringe": 240,
    "eyeball_L": 216,
    "eyeball_R": 216
   },
-  "triangles": 13872,
+  "triangles": 13793,
   "draws": {
    "head": [
     "head",
@@ -2680,6 +2680,109 @@
    "eyeball_R": [
     "eyeball_R"
    ]
+  }
+ },
+ "hairBuiltBy": "hair_build.py and hair.json (the hair builder's)",
+ "hairRecord": {
+  "strandPicture": {
+   "512": {
+    "strandsAcrossOneRepeat": 40,
+    "repeatAcrossMm": 45.0,
+    "meanStrandMm": 1.125,
+    "locksAcrossOneRepeat": 7,
+    "lightestOverMiddle": 1.231864458021857
+   },
+   "256": {
+    "strandsAcrossOneRepeat": 40,
+    "repeatAcrossMm": 45.0,
+    "meanStrandMm": 1.125,
+    "locksAcrossOneRepeat": 7,
+    "lightestOverMiddle": 1.231964512938697
+   }
+  },
+  "brows": {
+   "brow_R_30x9": {
+    "points": 270,
+    "mostHalfWidthMm": 5.758535570598126
+   },
+   "brow_L_30x9": {
+    "points": 270,
+    "mostHalfWidthMm": 5.758535570598126
+   },
+   "brow_R_12x5": {
+    "points": 60,
+    "mostHalfWidthMm": 5.752524794097057
+   },
+   "brow_L_12x5": {
+    "points": 60,
+    "mostHalfWidthMm": 5.752524794097057
+   }
+  },
+  "flow": {
+   "filmDense": {
+    "points": 8430,
+    "edges": 16728,
+    "roundsU": 339,
+    "roundsV": 379,
+    "strandWidthAgainstAsked": {
+     "p05": 0.7842094995165587,
+     "median": 1.5402892539502002,
+     "p95": 1000000.0
+    },
+    "note": "edges whose asked step across is over 0.02 of a repeat; 1.0 = the strand is as wide as hair.json asks"
+   },
+   "roughDense": {
+    "points": 4494,
+    "edges": 8887,
+    "roundsU": 264,
+    "roundsV": 282,
+    "strandWidthAgainstAsked": {
+     "p05": 0.7453173006752458,
+     "median": 1.5651560801045057,
+     "p95": 1000000.0
+    },
+    "note": "edges whose asked step across is over 0.02 of a repeat; 1.0 = the strand is as wide as hair.json asks"
+   },
+   "rough": {
+    "points": 910,
+    "edges": 2363,
+    "roundsU": 116,
+    "roundsV": 119,
+    "strandWidthAgainstAsked": {
+     "p05": 0.48011729955984533,
+     "median": 1.4978864404635543,
+     "p95": 1000000.0
+    },
+    "note": "edges whose asked step across is over 0.02 of a repeat; 1.0 = the strand is as wide as hair.json asks"
+   }
+  },
+  "hair": {
+   "film": {
+    "lumpPoints": 8430,
+    "tipPoints": 1440
+   },
+   "rough": {
+    "lumpPoints": 910,
+    "tipPoints": 192
+   }
+  },
+  "fringe": {
+   "film": {
+    "locks": 8,
+    "points": 704,
+    "grid": [
+     11,
+     8
+    ]
+   },
+   "rough": {
+    "locks": 8,
+    "points": 192,
+    "grid": [
+     6,
+     4
+    ]
+   }
   }
  }
 }

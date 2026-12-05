@@ -1,0 +1,684 @@
+{
+ "note": "Every number of Donnie's hair, fringe and brows as built by hair_build.py. Millimetres in the head's frame: x to his left, minus y to the front, z up from the eye line. 'depth' is millimetres behind the front of the eye (the cornea): y = depth + depthToY.",
+ "depthToY": -12.4,
+ "depthToYNote": "-eyeballRadiusMm + profileShiftMm of donnie.json at 4a1eada6 (-17.4 + 5.0); written here so this file reads nothing of donnie.json",
+ "lump": {
+  "slicesNote": "[height, half width from the front, front depth, back depth]. Above 100 the front is the roll over the forehead; under it the front is the hairline at the temple, then the sideburn, then behind the ear, then the mullet",
+  "slices": [
+   [
+    178,
+    24,
+    90,
+    116
+   ],
+   [
+    172,
+    30,
+    78,
+    128
+   ],
+   [
+    166,
+    51,
+    62,
+    147
+   ],
+   [
+    160,
+    66,
+    36,
+    167
+   ],
+   [
+    154,
+    80,
+    19,
+    182
+   ],
+   [
+    148,
+    87,
+    10.6,
+    190.7
+   ],
+   [
+    142,
+    95,
+    2,
+    200
+   ],
+   [
+    136,
+    100,
+    -3,
+    208
+   ],
+   [
+    130,
+    104,
+    -6,
+    215
+   ],
+   [
+    124,
+    110,
+    -8.5,
+    221
+   ],
+   [
+    118,
+    112,
+    -9.5,
+    227
+   ],
+   [
+    112,
+    113.5,
+    -9.5,
+    230
+   ],
+   [
+    109,
+    114,
+    -8,
+    232
+   ],
+   [
+    106,
+    114.5,
+    -6.5,
+    234
+   ],
+   [
+    104.5,
+    115.5,
+    56,
+    236.5
+   ],
+   [
+    97,
+    118.5,
+    58,
+    240
+   ],
+   [
+    88,
+    121.7,
+    62,
+    245
+   ],
+   [
+    76,
+    123,
+    62,
+    248
+   ],
+   [
+    64,
+    123.5,
+    62,
+    250
+   ],
+   [
+    52,
+    124,
+    62,
+    251
+   ],
+   [
+    40,
+    124,
+    63,
+    253
+   ],
+   [
+    34,
+    124,
+    68,
+    254
+   ],
+   [
+    28,
+    124.5,
+    75,
+    255
+   ],
+   [
+    22,
+    125,
+    81,
+    255.5
+   ],
+   [
+    16,
+    124,
+    88,
+    256.5
+   ],
+   [
+    4,
+    116,
+    93,
+    257.5
+   ],
+   [
+    -14,
+    113,
+    95,
+    258.5
+   ],
+   [
+    -28,
+    112,
+    98,
+    258.5
+   ],
+   [
+    -34,
+    113,
+    150,
+    258
+   ],
+   [
+    -60,
+    126,
+    165,
+    255
+   ],
+   [
+    -68,
+    128,
+    150,
+    254
+   ],
+   [
+    -80,
+    126,
+    125,
+    254
+   ],
+   [
+    -98,
+    126,
+    116,
+    259.6
+   ],
+   [
+    -110,
+    125.5,
+    115,
+    265
+   ],
+   [
+    -122,
+    126,
+    110,
+    269
+   ],
+   [
+    -134,
+    128,
+    106,
+    271
+   ],
+   [
+    -146,
+    130,
+    104,
+    272
+   ],
+   [
+    -156,
+    122,
+    112,
+    262
+   ],
+   [
+    -160,
+    104,
+    128,
+    250
+   ]
+  ],
+  "squareTop": 2.5,
+  "squareMullet": 3.2,
+  "dropInsideMm": 4,
+  "ear": {
+   "centre": [
+    143,
+    -28
+   ],
+   "radius": [
+    28,
+    34.5
+   ],
+   "fromHalfWidthMm": 88,
+   "rimMm": 2.5,
+   "growPerMm": 0.9,
+   "note": "a hole through the hair for the ear, from this half width outward; round it the hair may stand rimMm off the skin, more going away from it"
+  },
+  "edge": {
+   "fromPoint": 1,
+   "thickMm": 3.5,
+   "growPerMm": 0.85,
+   "mostMm": 40,
+   "note": "behind the hairline (from its point fromPoint on: the forehead's part of the line limits nothing, the roll stands off the brow) the hair may stand thickMm off the skin, growing by growPerMm for each millimetre back"
+  },
+  "sideburn": {
+   "topMm": 14,
+   "lowMm": -36,
+   "growPerMm": 0.3
+  },
+  "rollFromMm": 104,
+  "dome": [
+   [
+    0.72,
+    1.2
+   ],
+   [
+    0.4,
+    2.0
+   ]
+  ],
+  "lumpMm": 1.2,
+  "topCalmMm": 22,
+  "lumpFrontMm": 50,
+  "relaxRounds": 30,
+  "relaxAfterLayingRounds": 10,
+  "hairlineNote": "P3's hairline as [depth from the cornea, height]: across the forehead under the roll, down the temple, the sideburn's front, its foot, up the front of the ear (the ear's own hole takes over there), then the front of the mullet behind the ear. The face side of this line is cut out of the lump. MEASURED on a copy of P3 (1.0595 mm a pixel, cornea at x 1110, eye line y 258): temple 70,88 / 65,50; the corner 94,14; the sideburn's front 97,-17; its foot 109,-29.",
+  "hairline": [
+   [
+    62,
+    105
+   ],
+   [
+    68,
+    98
+   ],
+   [
+    68,
+    86
+   ],
+   [
+    61,
+    56
+   ],
+   [
+    72,
+    36
+   ],
+   [
+    90,
+    14
+   ],
+   [
+    92,
+    -16
+   ],
+   [
+    97,
+    -28
+   ],
+   [
+    105,
+    -33
+   ],
+   [
+    114,
+    -30
+   ],
+   [
+    146,
+    -70
+   ],
+   [
+    152,
+    -100
+   ],
+   [
+    152,
+    -200
+   ]
+  ],
+  "crown": {
+   "fromMm": 160,
+   "topMm": 167.0,
+   "note": "P3's crown is lower than F3's top of the hair (MEASURED on sheet_rows.json: the first row with hair is 168 to 170 on P3, 176 on F3). Slices above fromMm are squeezed so the top slice lands at topMm; the dome adds its own lift (2.4 mm) on top"
+  },
+  "tips": {
+   "note": "pointed locks at the lower edge of the mullet: count of them from one side of the neck round the back to the other (fromDeg is where the first sits, 0 = beside the neck, 90 = middle of the back); each starts sunkMm inside the lump at rootZ, hangs lengthMm (x0.75..1.15), kicks outward by flare at its point (more beside the neck than at the back), is widthMm wide and thickMm thick and narrows late to a rounded end (pointed: how late; roundPower: 1 = a point, 0.5 = a round end; P3 and F3 show rounded ends)",
+   "seed": 11,
+   "count": {
+    "film": 30,
+    "rough": 12
+   },
+   "grid": {
+    "film": [
+     8,
+     6
+    ],
+    "rough": [
+     4,
+     4
+    ]
+   },
+   "fromDeg": 8,
+   "rootZ": -128,
+   "lengthMm": 40,
+   "flareBackMm": 12,
+   "flareSideMm": 10,
+   "swayMm": 5,
+   "widthMm": 26,
+   "thickMm": 11,
+   "sunkMm": 6,
+   "pointed": 5.0,
+   "tileAcrossMm": 30,
+   "lumpGivesUp": {
+    "film": 0,
+    "rough": 40
+   },
+   "roundPower": 0.5
+  },
+  "rollEdge": {
+   "hairlinePoints": 2,
+   "dropAtX": [
+    [
+     0,
+     -3
+    ],
+    [
+     30,
+     -2
+    ],
+    [
+     55,
+     2
+    ],
+    [
+     80,
+     7
+    ],
+    [
+     98,
+     14
+    ],
+    [
+     112,
+     30
+    ],
+    [
+     300,
+     30
+    ]
+   ],
+   "note": "F3: the roll's lower edge over the forehead is an arch, about 108 mm over the eye line in the middle, 100 at 80 mm to the side, 92 at 100 mm. The first hairlinePoints points of the hairline (its forehead part) are lowered by this many millimetres at each distance from the middle [x, drop]"
+  },
+  "coat": {
+   "depth": [
+    56,
+    140
+   ],
+   "z": [
+    -40,
+    104
+   ],
+   "fromHalfWidthMm": 60,
+   "coatMm": 5.0,
+   "note": "where the lump is pushed out to stand coatMm off the skin before it is carved: [depth from, to], [height from, to], and only further than fromHalfWidthMm from the middle"
+  }
+ },
+ "locks": {
+  "deepMm": 0.0,
+  "note": "the clay's own ridges along the deep grooves of the picture. Off (0): at 9,000 points an edge is about 6 mm and the ridges came out as zigzags (STATED on the 6 px/mm pair of c1); the locks are in the picture only"
+ },
+ "flow": {
+  "note": "which way the strands run, as a direction at every place: round a line through the head from ear to ear (centre [y, z]): up the front of the roll, back over the top, down the back; a fan from the root of the fringe (fanFrom, strength fan, fading over fanReachMm); under hangFromZ the strands turn to hang straight down (wholly by hangToZ). The place of each point across the strands (u) and along them (v) is then solved on the hair's own surface so that strands keep one width everywhere: no pinch and no rings.",
+  "centre": [
+   48.0,
+   -150.0
+  ],
+  "fanFrom": [
+   0.0,
+   -95.0,
+   100.0
+  ],
+  "fan": 4.0,
+  "fanReachMm": 90.0,
+  "hangFromZ": -40.0,
+  "hangToZ": -120.0,
+  "anchor": [
+   0.0,
+   20.0,
+   175.0
+  ],
+  "templeComb": {
+   "fromHalfWidthMm": [
+    70,
+    100
+   ],
+   "depth": [
+    90,
+    170
+   ],
+   "z": [
+    0,
+    115
+   ],
+   "strength": 0.6,
+   "back": 0.45,
+   "note": "where: further than fromHalfWidthMm[0] from the middle (wholly by [1]), in front of depth[1] (wholly by depth[0]), between the heights z; strength against the main direction's 1; back: how far back the combed direction leans for each millimetre down"
+  }
+ },
+ "strandPicture": {
+  "note": "one repeat across (tileAcrossMm) holds `strands` fine strands of uneven width (widthSwing, a share of the mean width), gathered into locks of lockStrands[0] to [1] strands. A lock is a rounded bundle lockDeepMm high (lockSquare: how flat its top is) with a deep groove on each side; each strand on it is a fine roll fineDeepMm high; the groove between two strands of one lock goes down a share of that drawn between grooveShare[0] and [1] and swells and fades along the strand (fadeAlong). MEASURED on a 6 px/mm copy of F3 (tools/measure.py): 33 grooves across 100 mm of the crown, with finer lines about 1.1 mm apart inside them. colour: the points' colour is multiplied by a grey picture: 1 on a lock's top down to grooveTimes in the groove between two locks, times 1 on a strand's top down to fineGrooveTimes between two strands; each strand lighter or darker by at most strandSwing. On the rough head (px 256 or under) the picture does not change along the strand.",
+  "px": {
+   "film": 512,
+   "rough": 256
+  },
+  "strands": 40,
+  "tileAcrossMm": 45.0,
+  "tileAlongMm": 70.0,
+  "widthSwing": 0.4,
+  "grooveShare": [
+   0.55,
+   1.0
+  ],
+  "fadeAlong": 0.35,
+  "wanderShare": 0.006,
+  "seed": 7,
+  "colour": {
+   "grooveTimes": 0.22,
+   "gamma": 0.8,
+   "strandSwing": 0.1,
+   "jpegQuality": 88,
+   "seed": 11,
+   "fineGrooveTimes": 0.6
+  },
+  "lockStrands": [
+   3,
+   8
+  ],
+  "lockDeepMm": 1.3,
+  "fineDeepMm": 0.35,
+  "lockSquare": 2.6
+ },
+ "fringe": {
+  "note": "fat locks that come out from under the roll and hang over the forehead, read off F3 on a millimetre grid: root and tip are [x, z] on the front view; widthMm at the belly; bend bows the lock sideways (mm); layer: which lies in front. Each is a rounded arch of clay thickMm high at its belly with a round tip (tipFromShare: where along the lock the narrowing to the tip starts). The root is sunk rootSunkMm into the roll; the tip stands tipStandMm in front of the forehead (P3: the fringe's front is 12 to 20 mm in front of the skin at 66 to 78 mm over the eye line), less toward the temples (tipStandSideMm at |x| = 90). strandScale: how many millimetres of the strand picture one millimetre across a lock shows (under 1 = wider strands than the hair's).",
+  "locks": [
+   {
+    "root": [
+     -46,
+     106
+    ],
+    "tip": [
+     -83,
+     73
+    ],
+    "widthMm": 16,
+    "bend": -4,
+    "layer": 0
+   },
+   {
+    "root": [
+     -36,
+     108
+    ],
+    "tip": [
+     -68,
+     75
+    ],
+    "widthMm": 16,
+    "bend": -4,
+    "layer": 1
+   },
+   {
+    "root": [
+     -26,
+     109
+    ],
+    "tip": [
+     -52,
+     69
+    ],
+    "widthMm": 16,
+    "bend": -3,
+    "layer": 0
+   },
+   {
+    "root": [
+     -16,
+     110
+    ],
+    "tip": [
+     -34,
+     79
+    ],
+    "widthMm": 15,
+    "bend": -2,
+    "layer": 2
+   },
+   {
+    "root": [
+     -6,
+     110
+    ],
+    "tip": [
+     -10,
+     67
+    ],
+    "widthMm": 17,
+    "bend": -2,
+    "layer": 1
+   },
+   {
+    "root": [
+     8,
+     110
+    ],
+    "tip": [
+     38,
+     70
+    ],
+    "widthMm": 17,
+    "bend": 4,
+    "layer": 1
+   },
+   {
+    "root": [
+     22,
+     109
+    ],
+    "tip": [
+     62,
+     74
+    ],
+    "widthMm": 16,
+    "bend": 4,
+    "layer": 0
+   },
+   {
+    "root": [
+     36,
+     107
+    ],
+    "tip": [
+     82,
+     74
+    ],
+    "widthMm": 16,
+    "bend": 4,
+    "layer": 1
+   }
+  ],
+  "thickMm": 4.0,
+  "tipFromShare": 0.3,
+  "rootShare": 0.8,
+  "rootSunkMm": 4.0,
+  "tipStandMm": 15.0,
+  "tipStandSideMm": 11.0,
+  "layerMm": 1.6,
+  "bulgeMm": 3.0,
+  "grid": {
+   "film": [
+    11,
+    8
+   ],
+   "rough": [
+    6,
+    4
+   ]
+  },
+  "strandScale": 0.7,
+  "tipPower": 0.6
+ },
+ "brows": {
+  "note": "one brow on the front view, for his left (x > 0); the right is its mirror. line: [x, z] from the inner end to the tail; half: half the thickness at each point of the line (mm); the inner end is rounded over innerRoundMm, the tail runs to a point over tailRoundMm; thickMm: how far the clay stands off the skin; slantMm: how far the hairs lean outward from the lower edge to the upper; tileMm: one repeat of the strand picture along the brow",
+  "line": [
+   [
+    20,
+    26
+   ],
+   [
+    35,
+    28.5
+   ],
+   [
+    50,
+    29
+   ],
+   [
+    62,
+    27.5
+   ],
+   [
+    72,
+    23
+   ],
+   [
+    80,
+    17
+   ],
+   [
+    83.5,
+    13.5
+   ]
+  ],
+  "half": [
+   5.3,
+   5.8,
+   5.6,
+   5.0,
+   4.1,
+   3.0,
+   1.6
+  ],
+  "innerRoundMm": 3.5,
+  "tailRoundMm": 6.0,
+  "roundMm": 4.0,
+  "thickMm": 3.0,
+  "tuckMm": 0.8,
+  "lean": 0.7,
+  "slantMm": 6.0,
+  "tileMm": 34.0
+ }
+}
