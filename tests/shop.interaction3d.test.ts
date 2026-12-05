@@ -14,7 +14,6 @@ import { getHouseCardLayout, type UvBox } from "../src/shop/card";
 import {
   buildShopScene as buildShopSceneAlone,
   CARD_PALETTE,
-  HOUSE_CARD_FACE_MATERIAL_INDEX,
   houseCardUvToWorldPoint,
 } from "../src/shop/draw3d";
 import { testPlaceOf, withTable } from "./shop.things-helper";
@@ -217,9 +216,7 @@ describe("Shop Pass 12: end-to-end 3D Raycaster interaction, lazy canvas redraw 
       },
     });
 
-    const faceMat = (drawer.cardMesh.material as THREE.MeshStandardMaterial[])[
-      HOUSE_CARD_FACE_MATERIAL_INDEX
-    ];
+    const faceMat = drawer.cardMesh.material as THREE.MeshStandardMaterial;
     const cardTex = faceMat.map as THREE.CanvasTexture;
     expect(cardTex).toBeInstanceOf(THREE.CanvasTexture);
 
@@ -477,9 +474,7 @@ describe("Shop Pass 12: end-to-end 3D Raycaster interaction, lazy canvas redraw 
       },
     });
 
-    const faceMat = (drawer.cardMesh.material as THREE.MeshStandardMaterial[])[
-      HOUSE_CARD_FACE_MATERIAL_INDEX
-    ];
+    const faceMat = drawer.cardMesh.material as THREE.MeshStandardMaterial;
     const cardTex = faceMat.map as THREE.CanvasTexture;
     const initialTexVersion = cardTex.version;
 

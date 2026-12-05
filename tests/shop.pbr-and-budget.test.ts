@@ -300,11 +300,12 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         const world = makeWorldWithAll18Bought();
         drawer.draw(world, makeFrame(tier), openGridState, 200);
 
-        // Audit House Card (all 6 box faces)
+        // Audit House Card: one material for all six sides (the lead's ruling B373: one draw)
         const cardMats = Array.isArray(drawer.cardMesh.material)
           ? drawer.cardMesh.material
           : [drawer.cardMesh.material];
-        expect(cardMats).toHaveLength(6);
+        expect(Array.isArray(drawer.cardMesh.material)).toBe(false);
+        expect(cardMats).toHaveLength(1);
         cardMats.forEach((m, idx) => {
           assertPbrMaterialBounds(m, `${tier}:house_card:mat[${idx}]`);
         });
@@ -360,16 +361,13 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         };
         drawer.draw(world, makeFrame(tier), state, 200);
 
-        // House Card +Y face carries sRGB CanvasTexture; other 5 faces have no map
-        const cardMats = drawer.cardMesh.material as THREE.MeshStandardMaterial[];
+        // House Card: its one material carries the sRGB CanvasTexture (the lead's ruling B373: one material,
+        // one picture for its faces; the edges and the back take one texel of the picture's card stock)
+        const cardMats = [drawer.cardMesh.material as THREE.MeshStandardMaterial];
         cardMats.forEach((m, idx) => {
           assertTextureColorSpaces(m, `${tier}:house_card:mat[${idx}]`);
-          if (idx === 2) {
-            expect(m.map).toBeInstanceOf(THREE.CanvasTexture);
-            expect(m.map!.colorSpace).toBe(THREE.SRGBColorSpace);
-          } else {
-            expect(m.map).toBeNull();
-          }
+          expect(m.map).toBeInstanceOf(THREE.CanvasTexture);
+          expect(m.map!.colorSpace).toBe(THREE.SRGBColorSpace);
           for (const slot of LINEAR_DATA_MAP_SLOTS) {
             expect(m[slot], `${tier}:house_card:mat[${idx}].${slot}`).toBeNull();
           }
@@ -539,16 +537,18 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         drawer.draw(world, makeFrame(tier), openState, 200);
 
         // House Card shadow, culling & geometry budget
-        expect(drawer.cardMesh.castShadow, `${tier}:house_card castShadow`).toBe(true);
+        // On the rough tier the house card casts no shadow in the lamp's pass (the lead's ruling B373); it was
+        // `true` on both tiers before.
+        expect(drawer.cardMesh.castShadow, `${tier}:house_card castShadow`).toBe(tier !== "rough");
         expect(drawer.cardMesh.receiveShadow, `${tier}:house_card receiveShadow`).toBe(true);
         expect(drawer.cardMesh.frustumCulled, `${tier}:house_card frustumCulled`).toBe(true);
         const cardBudget = measureObjectBudget(drawer.cardMesh);
         expect(cardBudget.meshCount).toBe(1);
         expect(cardBudget.triangles).toBe(12);
         expect(cardBudget.vertices).toBe(24);
-        expect(cardBudget.drawCalls).toBe(6);
+        expect(cardBudget.drawCalls).toBe(1);
 
-        const cardFaceMat = (drawer.cardMesh.material as THREE.MeshStandardMaterial[])[2];
+        const cardFaceMat = drawer.cardMesh.material as THREE.MeshStandardMaterial;
         const cardAnisotropy = cardFaceMat.map!.anisotropy;
 
         // Per-prop shadow, culling & geometry budget across all 18 props

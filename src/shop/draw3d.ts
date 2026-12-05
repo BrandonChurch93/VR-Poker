@@ -55,8 +55,15 @@ export {
 export const CARD_WIDTH_M = 0.19;
 export const CARD_HEIGHT_M = 0.125;
 export const CARD_THICKNESS_M = 0.0016;
-/** Material index of the +Y printed menu face on the house card's THREE.BoxGeometry. */
-export const HOUSE_CARD_FACE_MATERIAL_INDEX = 2;
+/**
+ * The house card is one shape with one material and one picture (the lead's ruling B373: one draw, and on the rough
+ * tier no shadow in the lamp's pass). Its printed face is the box's +y side; the four edges and the back take one texel of the
+ * picture's card stock (`HOUSE_CARD_STOCK_PIXEL`). The printed face is told from the others by its normal.
+ */
+export const isHouseCardPrintedFace = (face: { normal: { y: number } } | null | undefined): boolean =>
+  !!face && face.normal.y > 0.5;
+/** The pixel of the card's picture, from its top left, that the edges and the back are coloured by: bare card stock outside the border. */
+export const HOUSE_CARD_STOCK_PIXEL = 3;
 
 export interface HouseCardRaycastResult extends HouseCardHitResult {
   readonly hitMesh: boolean;
@@ -130,7 +137,7 @@ export const raycastHouseCard = (
     return { kind: "none", hitMesh: false };
   }
   if (
-    first.face?.materialIndex !== HOUSE_CARD_FACE_MATERIAL_INDEX ||
+    !isHouseCardPrintedFace(first.face) ||
     !first.uv ||
     !Number.isFinite(first.uv.x) ||
     !Number.isFinite(first.uv.y)
@@ -1327,26 +1334,25 @@ export const buildShopScene = (
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
-  const cardEdgeMat = new THREE.MeshStandardMaterial({
-    color: 0xd8c8a8,
-    roughness: 0.72,
-    metalness: 0.0,
-  });
 
-  // Card mesh: top face (+Y) carries the printed menu texture; sides & bottom are card stock.
+  // Card mesh: one shape, one material, one picture, so one draw. The top face (+Y) carries the printed menu;
+  // the four edges and the back are given one texel of the picture's bare card stock, outside its border.
+  // On the rough tier it casts no shadow in the lamp's pass (it is 1.6 mm thick); on the film tier it does.
   const cardGeo = new THREE.BoxGeometry(CARD_WIDTH_M, CARD_THICKNESS_M, CARD_HEIGHT_M);
+  {
+    // BoxGeometry: six sides of four corners each, in the order +x, -x, +y, -y, +z, -z. The +y side keeps its 0..1.
+    const uv = cardGeo.getAttribute("uv") as THREE.BufferAttribute;
+    const su = (HOUSE_CARD_STOCK_PIXEL + 0.5) / pxW;
+    const sv = 1 - (HOUSE_CARD_STOCK_PIXEL + 0.5) / pxH;
+    for (let i = 0; i < uv.count; i++) if (Math.floor(i / 4) !== 2) uv.setXY(i, su, sv);
+    uv.needsUpdate = true;
+    cardGeo.clearGroups();
+  }
   cardGeo.computeBoundingBox();
   cardGeo.computeBoundingSphere();
-  const cardMesh = new THREE.Mesh(cardGeo, [
-    cardEdgeMat,
-    cardEdgeMat,
-    cardFaceMat,
-    cardEdgeMat,
-    cardEdgeMat,
-    cardEdgeMat,
-  ]);
+  const cardMesh = new THREE.Mesh(cardGeo, cardFaceMat);
   cardMesh.name = "shop.house-card.lit";
-  cardMesh.castShadow = true;
+  cardMesh.castShadow = stage.tier !== "rough";
   cardMesh.receiveShadow = true;
   cardMesh.visible = false;
   group.add(cardMesh);
