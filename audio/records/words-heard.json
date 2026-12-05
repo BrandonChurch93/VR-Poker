@@ -15992,6 +15992,206 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 1:25 AM MT",
    "file": "out/work/sound/rest-cuts/B1.04.take1/B1.04.wav"
+  },
+  "13356f2a5823e9473c68d7feb0ab36efc667e3c2413daa276f961b5f1080f25c:small.en": {
+   "text": "On you, new guy. Knock a bet.",
+   "words": [
+    {
+     "w": "On",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.705
+    },
+    {
+     "w": "you,",
+     "start": 0.24,
+     "end": 0.48,
+     "p": 0.882
+    },
+    {
+     "w": "new",
+     "start": 0.64,
+     "end": 0.68,
+     "p": 0.973
+    },
+    {
+     "w": "guy.",
+     "start": 0.68,
+     "end": 0.98,
+     "p": 0.996
+    },
+    {
+     "w": "Knock",
+     "start": 1.56,
+     "end": 1.68,
+     "p": 0.832
+    },
+    {
+     "w": "a",
+     "start": 1.68,
+     "end": 1.86,
+     "p": 0.543
+    },
+    {
+     "w": "bet.",
+     "start": 1.86,
+     "end": 2.08,
+     "p": 0.986
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:25 AM MT",
+   "file": "audio/voice/source/A3.01.take1.wav"
+  },
+  "13356f2a5823e9473c68d7feb0ab36efc667e3c2413daa276f961b5f1080f25c:medium.en": {
+   "text": "On you, new guy. Knock a bet.",
+   "words": [
+    {
+     "w": "On",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.905
+    },
+    {
+     "w": "you,",
+     "start": 0.24,
+     "end": 0.5,
+     "p": 0.988
+    },
+    {
+     "w": "new",
+     "start": 0.64,
+     "end": 0.7,
+     "p": 0.955
+    },
+    {
+     "w": "guy.",
+     "start": 0.7,
+     "end": 1.02,
+     "p": 0.999
+    },
+    {
+     "w": "Knock",
+     "start": 1.52,
+     "end": 1.72,
+     "p": 0.943
+    },
+    {
+     "w": "a",
+     "start": 1.72,
+     "end": 1.86,
+     "p": 0.462
+    },
+    {
+     "w": "bet.",
+     "start": 1.86,
+     "end": 2.1,
+     "p": 0.962
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:25 AM MT",
+   "file": "audio/voice/source/A3.01.take1.wav"
+  },
+  "526d374c0efb16a329389dbf7ad3ba143a74ebe5f09b29c41904a12bd27e2ced:small.en": {
+   "text": "On you, new guy. Knock a bet.",
+   "words": [
+    {
+     "w": "On",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.715
+    },
+    {
+     "w": "you,",
+     "start": 0.24,
+     "end": 0.48,
+     "p": 0.889
+    },
+    {
+     "w": "new",
+     "start": 0.62,
+     "end": 0.68,
+     "p": 0.973
+    },
+    {
+     "w": "guy.",
+     "start": 0.68,
+     "end": 0.98,
+     "p": 0.996
+    },
+    {
+     "w": "Knock",
+     "start": 1.58,
+     "end": 1.68,
+     "p": 0.85
+    },
+    {
+     "w": "a",
+     "start": 1.68,
+     "end": 1.86,
+     "p": 0.543
+    },
+    {
+     "w": "bet.",
+     "start": 1.86,
+     "end": 2.08,
+     "p": 0.986
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:25 AM MT",
+   "file": "out/work/sound/rest-cuts/A3.01.take1/A3.01.wav"
+  },
+  "526d374c0efb16a329389dbf7ad3ba143a74ebe5f09b29c41904a12bd27e2ced:medium.en": {
+   "text": "On you, new guy. Knock a bet.",
+   "words": [
+    {
+     "w": "On",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.915
+    },
+    {
+     "w": "you,",
+     "start": 0.24,
+     "end": 0.5,
+     "p": 0.986
+    },
+    {
+     "w": "new",
+     "start": 0.64,
+     "end": 0.7,
+     "p": 0.949
+    },
+    {
+     "w": "guy.",
+     "start": 0.7,
+     "end": 1.02,
+     "p": 0.999
+    },
+    {
+     "w": "Knock",
+     "start": 1.52,
+     "end": 1.72,
+     "p": 0.941
+    },
+    {
+     "w": "a",
+     "start": 1.72,
+     "end": 1.86,
+     "p": 0.463
+    },
+    {
+     "w": "bet.",
+     "start": 1.86,
+     "end": 2.1,
+     "p": 0.959
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:26 AM MT",
+   "file": "out/work/sound/rest-cuts/A3.01.take1/A3.01.wav"
   }
  },
  "rows": {
