@@ -616,17 +616,19 @@ describe("Call 260: Sal Scene GPU Disposal, 1,000-Tick Zero-GPU-Allocation & Rep
           // 2. Animate into peak sip (cigar in R hand, glass lifted > 300 mm, speech + gaze active)
           const animWorld: World = emptyWorld(config, 2);
           tableSystem.init(animWorld, ctx);
+          const sip3Steps = man.clips.get("sal.action.sip.3")?.steps ?? 58;
+          const sip3PeakStep = Math.floor(sip3Steps / 2);
           animWorld.men.Sal.action = "sip";
           animWorld.men.Sal.variant = 2; // sip.3
           animWorld.men.Sal.actionSince = 100;
-          animWorld.men.Sal.actionUntil = 100 + 42 * k;
+          animWorld.men.Sal.actionUntil = 100 + sip3Steps * k;
           animWorld.men.Sal.lookPoint = [-0.85, 1.25, -0.15];
           animWorld.men.Sal.lookSince = 100;
           animWorld.men.Sal.lineId = "A1.06";
           animWorld.men.Sal.lineSince = 100;
           animWorld.men.Sal.lineUntil = 260;
 
-          const peakTick = 100 + 16 * k;
+          const peakTick = 100 + sip3PeakStep * k;
           drawer.draw(animWorld, makeFrame(peakTick, tier, 2));
           smoke.set(lightsFull, makeFrame(peakTick, tier, 2), clock.tickHz, builtCigarTip());
           tableSystem.draw!(animWorld, makeFrame(peakTick, tier, 2));

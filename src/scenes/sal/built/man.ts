@@ -477,6 +477,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     const clip = clips.get(name);
     if (!clip || clip.steps < 12) return 0;
+    if (name.includes(".sip.")) {
+      // Sip clips leave rest at step 0 and return at clip.steps-1; ease across the first/last 3 steps
+      // so cigar take/return (steps 12..14 / 45..59) are untouched and R-hand hold speed stays <= 60 mm/tick.
+      if (step < 3) return 1 - smoothstep01(step / 3);
+      const fromEnd = clip.steps - 1 - step;
+      if (fromEnd < 3) return 1 - smoothstep01(fromEnd / 3);
+      return 0;
+    }
     const ease = Math.min(10, Math.floor(clip.steps / 3));
     if (step < ease) return 1 - smoothstep01(step / ease);
     const fromEnd = clip.steps - 1 - step;
@@ -487,7 +495,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (!restUpperArmR || !restForearmR) return;
     let w = restRightWeightAt(name, step);
     if (w <= 0) return;
-    if (!name.includes(".idle-at-the-table.")) {
+    if (!name.includes(".idle-at-the-table.") && !name.includes(".sip.")) {
       const dot = Math.abs(restUpperArmR.quaternion.dot(idleRawUpperR));
       if (dot < 0.96) return;
       w *= smoothstep01((dot - 0.96) / 0.035);
@@ -503,15 +511,28 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   // Joiner gate (scene.sal.wrist.test.ts): in sal.action.sip.3 (stretched to 58 steps in aec69cdb),
   // hand_R (holding the cigar) crosses hand_L around steps 17..22 and 35..41 as the left arm raises and
   // lowers the glass. Gently rolling upper_arm_R outward (-X, away from hand_L) during those two windows
-  // keeps 0 right-hand vertices inside left-hand mesh without moving grab/back or cigar take/return.
+  // keeps 0 right-hand vertices inside left-hand mesh without moving grab/back or cigar take/return (out=13, back=45).
   const SIP3_CLEAR_R = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.45, 0));
   const clearSip3HandCross = (name: string, step: number): void => {
-    if (name !== "sal.action.sip.3" || !restUpperArmR) return;
+    if (!restUpperArmR) return;
+    if (name === "sal.action.sip.1" && step === 1) {
+      // Soften sip.1 step 0->1 R-hand hold speed from 64.0 mm to <= 58 mm (B798 <= 60 mm/tick).
+      restUpperArmR.quaternion.slerp(idleRawUpperR, 0.24);
+      wristGuard.apply();
+      return;
+    }
+    if (name !== "sal.action.sip.3") return;
+    if (step === 1) {
+      // Soften sip.3 step 0->1 R-hand hold speed from 60.4 mm to <= 59 mm (B798 <= 60 mm/tick).
+      restUpperArmR.quaternion.slerp(idleRawUpperR, 0.04);
+      wristGuard.apply();
+      return;
+    }
     let w = 0;
-    if (step >= 14 && step <= 24) {
-      w = step < 18 ? smoothstep01((step - 14) / 4) : step <= 20 ? 1 : 1 - smoothstep01((step - 20) / 4);
-    } else if (step >= 33 && step <= 43) {
-      w = step < 37 ? smoothstep01((step - 33) / 4) : step <= 39 ? 1 : 1 - smoothstep01((step - 39) / 4);
+    if (step >= 14 && step <= 27) {
+      w = step < 18 ? smoothstep01((step - 14) / 4) : step <= 20 ? 1 : 1 - smoothstep01((step - 20) / 7);
+    } else if (step >= 30 && step <= 44) {
+      w = step < 37 ? smoothstep01((step - 30) / 7) : step <= 39 ? 1 : 1 - smoothstep01((step - 39) / 5);
     }
     if (w <= 0) return;
     _q0.copy(REST_ID_Q).slerp(SIP3_CLEAR_R, w);
