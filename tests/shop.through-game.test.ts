@@ -10,6 +10,8 @@
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
+import { inOrder } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
 import type { GameEvent, NightHookObject } from "../src/game/events";
 import { gameNumbers } from "../src/game/numbers";
 import { happeningInWords } from "../src/game/transcript";
@@ -56,6 +58,25 @@ const play = (name: string) => {
 describe("the shop's events go through the game", () => {
   it("98 events of script/shop_events.json have a moment", () => {
     expect(WITH_A_MOMENT.length).toBe(98);
+  });
+
+  // The lead's ruling B407: the engine's order stays the moves, then the giver, then the game.
+  it("in the engine's order the shop's giver comes after every system of the slot \"moves\" and straight before the system named \"game\"", () => {
+    for (const playerByHands of [false, true]) {
+      const set = makeSystems({ playerByHands });
+      // The engine's own order of the night's list (src/core/engine.ts: slot by slot, the list's order inside a slot).
+      const ordered = inOrder(set.systems);
+      const giver = ordered.indexOf(set.shop.gives);
+      expect(giver, "the giver is in the night's list").toBeGreaterThanOrEqual(0);
+      expect(ordered.filter((sy) => sy === set.shop.gives).length).toBe(1);
+      const moves = ordered.map((sy, i) => (sy.slot === "moves" ? i : -1)).filter((i) => i >= 0);
+      expect(moves.length).toBe(playerByHands ? 1 : 2);
+      for (const i of moves) expect(i, `${ordered[i].name} is before the giver`).toBeLessThan(giver);
+      expect(ordered[giver + 1].name).toBe("game");
+      expect(ordered[giver + 1]).toBe(set.game);
+      // Nothing stands between the last system of the slot "moves" and the giver.
+      expect(giver).toBe(Math.max(...moves) + 1);
+    }
   });
 
   it.each(WITH_A_MOMENT.map((e) => e.event))("%s: one happening on the tick after it is raised, in the transcript, and the talk is told it once", (name) => {

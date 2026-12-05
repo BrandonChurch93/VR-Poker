@@ -3,7 +3,8 @@
 //
 // THE SHOP'S EVENTS GO THROUGH THE GAME (the lead's ruling B381, point 3, Dec 4, 2026). An event the shop raises
 // on tick N is given to the game on tick N + 1 as the player's `thing` (name, man), on the list the move reader
-// fills (`world.hands.moves`), by the system `gives` below, which stands in the slot "moves" after the reader.
+// fills (`world.hands.moves`), by the system `gives` below, which stands in the slot "game", before the game itself and so after every
+// system of the slot "moves" (the reader, and the made-up player in a night played by name).
 // The game says `thing_done`; it is in `world.game.happenings` on tick N + 1, where a man's scene reads it as it
 // reads every other happening, it is in the night's transcript, and the talk hears it there through its own
 // hook. The shop tells the talk nothing itself and calls no code of the game: one event, one happening, one moment.
@@ -73,7 +74,7 @@ export interface ShopSystem extends System {
   /** Every event the shop raised during this night, in order, each with the tick it was given to the game on. */
   dispatchedEvents(): readonly DispatchedShopEvent[];
   /**
-   * The system that gives the shop's events to the game (slot "moves", after the move reader): on each tick it
+   * The system that gives the shop's events to the game (slot "game", before the game: after the move reader and the made-up player): on each tick it
    * puts every event raised since its last step on `world.hands.moves` as `{ do: "thing", name, man }`.
    * It belongs in the night's list beside this system (src/core/systems.ts).
    */
@@ -477,9 +478,11 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   };
 
   const gives: System = {
-    // Two systems may not share a name; the reader is "moves".
-    name: "moves.shopGives",
-    slot: "moves",
+    // In the slot "game", listed before the game. Not in the slot "moves": that slot holds the move reader
+    // and, in a night played by name, the made-up player, and two tests outside the shop count them
+    // (tests/engine.test.ts, tests/engine.keysnight.test.ts). The engine keeps the list's order inside a slot.
+    name: "game.shopGives",
+    slot: "game",
     init(): void {
       // The shop's own init (it runs after this one: its slot is later) starts the night's lists.
     },

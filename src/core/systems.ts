@@ -73,7 +73,8 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     movesSystem(tablePort),
     ...(playerByHands ? [] : [madeUpPlayerByName()]),
     // The shop's events of the tick before, given to the game as the player's `thing` (the lead's ruling B381,
-    // point 3): the game says `thing_done`, and the men's scenes and the talk hear it there. Last in the slot.
+    // point 3): the game says `thing_done`, and the men's scenes and the talk hear it there. Its slot is the
+    // game's and it stands before the game: after every system of the slot "moves", which it leaves as it was.
     shop.gives,
     game, //                                src/game (real)
     sal, //                                  src/scenes/sal (real)

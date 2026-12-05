@@ -144,7 +144,7 @@ beside the game's): 98 of 99 failed. The talk's and the shop's test files on it:
   in `world.game.happenings` on tick N + 1. The men's scenes step after the game (`SYSTEM_ORDER`: inputs, hands,
   things, moves, game, men, room, shop, talk, sound, ui), so a man's scene reads it in its own step of tick N + 1,
   16.7 ms after the use at 60 ticks a second. The talk hears it on the same tick through the night's hook.
-- The way: the shop's system `gives` (slot "moves", after the move reader) puts `{ do: "thing", name, man }` on
+- The way: the shop's system `gives` (slot "game", listed before the game, so after the move reader and the made-up player) puts `{ do: "thing", name, man }` on
   `world.hands.moves`; the game takes that list in its step and says `thing_done`. The shop calls no code of the
   game and tells the talk nothing itself. Nothing new is in `world.shop`.
 - STATED by the code of `src/scenes/sal/puppet/respond.ts` (line 102, not run here for this): Sal's scene answers
