@@ -211,7 +211,7 @@ const clearOf = (input: PlacerInput, rect: Rect, room = 0, held = 0): boolean =>
   }
   for (const obs of input.obstacles ?? []) {
     const r = rectOfBox(input.view, obs);
-    if (r && overlaps(rect, r, margin)) return false;
+    if (r && overlaps(rect, r, off)) return false;
   }
   for (const other of input.taken ?? []) {
     const r = rectOfBox(input.view, other);

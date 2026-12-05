@@ -10,7 +10,7 @@ import { handPoints, headBox, manSolids } from "../scenes/sal/puppet/api";
 import { captionParts } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize } from "./cards";
-import { boxOfPlacement, eyesView, placeCaption, stillGood, stillInView, turn, type Box, type PlacerInput } from "./placer";
+import { boxOfPlacement, eyesView, placeCaption, stillGood, stillInView, turn, turnedTo, type Box, type PlacerInput } from "./placer";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -92,6 +92,39 @@ const init = (world: World, ctx: Ctx): void => {
   // The capture switch (config captions.captureSwitch) may already have been set on the slice; it is kept.
   const on = world.ui ? world.ui.captionsOn : ctx.config.captions.on;
   world.ui = { captionsOn: on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
+};
+
+const MAX_SLIDE_DEG_PER_TICK = 0.75; // <= 45 deg/s; never jumps (> 1 deg in one tick), B405 item 4
+
+const slidePlacement = (
+  eye: Vec3,
+  from: NonNullable<Caption["place"]>,
+  to: { p: Vec3; q: [number, number, number, number]; widthM: number; heightM: number; atEdge: boolean },
+  tick: number,
+  maxDeg = MAX_SLIDE_DEG_PER_TICK,
+): NonNullable<Caption["place"]> => {
+  const ax = from.p[0] - eye[0];
+  const ay = from.p[1] - eye[1];
+  const az = from.p[2] - eye[2];
+  const bx = to.p[0] - eye[0];
+  const by = to.p[1] - eye[1];
+  const bz = to.p[2] - eye[2];
+  const la = Math.hypot(ax, ay, az);
+  const lb = Math.hypot(bx, by, bz);
+  if (la < 1e-6 || lb < 1e-6) return { ...to, sinceTick: tick };
+  const dot = Math.max(-1, Math.min(1, (ax * bx + ay * by + az * bz) / (la * lb)));
+  const deg = (Math.acos(dot) * 180) / Math.PI;
+  if (deg <= maxDeg) return { ...to, sinceTick: tick };
+  const t = maxDeg / deg;
+  const p: Vec3 = [
+    from.p[0] + (to.p[0] - from.p[0]) * t,
+    from.p[1] + (to.p[1] - from.p[1]) * t,
+    from.p[2] + (to.p[2] - from.p[2]) * t,
+  ];
+  const q = turnedTo(p, eye);
+  const widthM = from.widthM + (to.widthM - from.widthM) * t;
+  const heightM = from.heightM + (to.heightM - from.heightM) * t;
+  return { p, q, widthM, heightM, atEdge: to.atEdge, sinceTick: tick };
 };
 
 const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
@@ -180,6 +213,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         const found = placeCaption({ ...d.input, taken }, c);
         const old = kept.get(d.caption);
         if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
+        else if (old) d.caption.place = slidePlacement(d.input.view.eye, old, found, tick);
         else d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
         taken.push(boxOfPlacement(d.caption.place));
       }
