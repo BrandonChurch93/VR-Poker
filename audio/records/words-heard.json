@@ -51735,6 +51735,230 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 11:02 AM MT",
    "file": "out/work/halves/A9.07.take1.remake.second.wav"
+  },
+  "b0f0f705d68b778f73e10c3ed1bc9c86bfa1174135f9162da4a0dac8c2937573:small.en": {
+   "text": "Heh, there he is. Now you look like you belong here. Can I have one? No.",
+   "words": [
+    {
+     "w": "Heh,",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.594
+    },
+    {
+     "w": "there",
+     "start": 0.62,
+     "end": 0.96,
+     "p": 0.957
+    },
+    {
+     "w": "he",
+     "start": 0.96,
+     "end": 1.18,
+     "p": 0.996
+    },
+    {
+     "w": "is.",
+     "start": 1.18,
+     "end": 1.5,
+     "p": 1
+    },
+    {
+     "w": "Now",
+     "start": 2.1,
+     "end": 2.28,
+     "p": 0.971
+    },
+    {
+     "w": "you",
+     "start": 2.28,
+     "end": 2.5,
+     "p": 0.962
+    },
+    {
+     "w": "look",
+     "start": 2.5,
+     "end": 2.68,
+     "p": 0.985
+    },
+    {
+     "w": "like",
+     "start": 2.68,
+     "end": 2.9,
+     "p": 0.997
+    },
+    {
+     "w": "you",
+     "start": 2.9,
+     "end": 3.06,
+     "p": 0.997
+    },
+    {
+     "w": "belong",
+     "start": 3.06,
+     "end": 3.4,
+     "p": 0.999
+    },
+    {
+     "w": "here.",
+     "start": 3.4,
+     "end": 3.86,
+     "p": 0.997
+    },
+    {
+     "w": "Can",
+     "start": 4.24,
+     "end": 4.38,
+     "p": 0.954
+    },
+    {
+     "w": "I",
+     "start": 4.38,
+     "end": 4.58,
+     "p": 0.989
+    },
+    {
+     "w": "have",
+     "start": 4.58,
+     "end": 4.82,
+     "p": 0.999
+    },
+    {
+     "w": "one?",
+     "start": 4.82,
+     "end": 5.1,
+     "p": 0.999
+    },
+    {
+     "w": "No.",
+     "start": 5.5,
+     "end": 5.84,
+     "p": 0.966
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:12 AM MT",
+   "file": "audio/voice/source/rest.C15.m01.take1.wav"
+  },
+  "788fa16f427c17ec0fcf62f9cca78176141d9a13448015ad9f9e40afde41d733:small.en": {
+   "text": "Heh, there he is. Now you look like you belong here.",
+   "words": [
+    {
+     "w": "Heh,",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.556
+    },
+    {
+     "w": "there",
+     "start": 0.54,
+     "end": 0.9,
+     "p": 0.96
+    },
+    {
+     "w": "he",
+     "start": 0.9,
+     "end": 1.14,
+     "p": 0.997
+    },
+    {
+     "w": "is.",
+     "start": 1.14,
+     "end": 1.48,
+     "p": 1
+    },
+    {
+     "w": "Now",
+     "start": 2.02,
+     "end": 2.24,
+     "p": 0.971
+    },
+    {
+     "w": "you",
+     "start": 2.24,
+     "end": 2.44,
+     "p": 0.968
+    },
+    {
+     "w": "look",
+     "start": 2.44,
+     "end": 2.62,
+     "p": 0.966
+    },
+    {
+     "w": "like",
+     "start": 2.62,
+     "end": 2.86,
+     "p": 0.998
+    },
+    {
+     "w": "you",
+     "start": 2.86,
+     "end": 3.02,
+     "p": 0.997
+    },
+    {
+     "w": "belong",
+     "start": 3.02,
+     "end": 3.34,
+     "p": 0.999
+    },
+    {
+     "w": "here.",
+     "start": 3.34,
+     "end": 3.78,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:12 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C15.m01.take1/C15.03.wav"
+  },
+  "5c61d4b7f136ab984420464ebf2f6eded1b8c77b5282eab1e2848f2f9c0b21c1:small.en": {
+   "text": "Can I have one?",
+   "words": [
+    {
+     "w": "Can",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.816
+    },
+    {
+     "w": "I",
+     "start": 0.2,
+     "end": 0.4,
+     "p": 0.985
+    },
+    {
+     "w": "have",
+     "start": 0.4,
+     "end": 0.64,
+     "p": 0.993
+    },
+    {
+     "w": "one?",
+     "start": 0.64,
+     "end": 0.9,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:12 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C15.m01.take1/C15.04.wav"
+  },
+  "05f16d7fed0a53fc11620f2a1b2d6896b67656765622dd8e8ccfcbf2a0400fce:small.en": {
+   "text": "No.",
+   "words": [
+    {
+     "w": "No.",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.762
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:12 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C15.m01.take1/C15.05.wav"
   }
  },
  "rows": {
@@ -71749,6 +71973,146 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:00 AM MT"
+  },
+  "C15.03": {
+   "id": "C15.03",
+   "piece": "rest.C15.m01",
+   "take": "rest.C15.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "There he is. Now you look like you belong here.",
+   "cut": {
+    "file": "audio/voice/source/rest.C15.m01.take1.wav",
+    "start": 0.05,
+    "end": 3.98
+   },
+   "sha256": "788fa16f427c17ec",
+   "first": {
+    "model": "small.en",
+    "heard": "Heh, there he is. Now you look like you belong here.",
+    "pass": true,
+    "want": [
+     "there",
+     "he",
+     "is",
+     "now",
+     "you",
+     "look",
+     "like",
+     "you",
+     "belong",
+     "here"
+    ],
+    "got": [
+     "there",
+     "he",
+     "is",
+     "now",
+     "you",
+     "look",
+     "like",
+     "you",
+     "belong",
+     "here"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "heh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:12 AM MT"
+  },
+  "C15.04": {
+   "id": "C15.04",
+   "piece": "rest.C15.m01",
+   "take": "rest.C15.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Can I have one?",
+   "cut": {
+    "file": "audio/voice/source/rest.C15.m01.take1.wav",
+    "start": 4.18,
+    "end": 5.425
+   },
+   "sha256": "5c61d4b7f136ab98",
+   "first": {
+    "model": "small.en",
+    "heard": "Can I have one?",
+    "pass": true,
+    "want": [
+     "can",
+     "i",
+     "have",
+     "one"
+    ],
+    "got": [
+     "can",
+     "i",
+     "have",
+     "one"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:12 AM MT"
+  },
+  "C15.05": {
+   "id": "C15.05",
+   "piece": "rest.C15.m01",
+   "take": "rest.C15.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "No.",
+   "cut": {
+    "file": "audio/voice/source/rest.C15.m01.take1.wav",
+    "start": 5.5,
+    "end": 6.04
+   },
+   "sha256": "05f16d7fed0a53fc",
+   "first": {
+    "model": "small.en",
+    "heard": "No.",
+    "pass": true,
+    "want": [
+     "no"
+    ],
+    "got": [
+     "no"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:12 AM MT"
   }
  }
 }
