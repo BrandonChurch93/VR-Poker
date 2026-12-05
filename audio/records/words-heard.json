@@ -14740,6 +14740,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:16 AM MT",
    "file": "out/work/sound/rest-cuts/A6.29.take1/A6.29.wav"
+  },
+  "18f14a80fcaa405398fcf572401556ec792c4ac5a822512d7149f55e4d20e58a:small.en": {
+   "text": "Call.",
+   "words": [
+    {
+     "w": "Call.",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.857
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:16 AM MT",
+   "file": "audio/voice/source/A6.39.take1.wav"
+  },
+  "f0fbbcf7ddb168366136cd6d15b22d0302626ae5255a243c08ff7ac768caf980:small.en": {
+   "text": "Call.",
+   "words": [
+    {
+     "w": "Call.",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.805
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:16 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.39.take1/A6.39.wav"
   }
  },
  "rows": {
@@ -18743,6 +18771,44 @@
     "end": 0.82
    },
    "sha256": "fd876a59dfc2cdbd",
+   "first": {
+    "model": "small.en",
+    "heard": "Call.",
+    "pass": true,
+    "want": [
+     "call"
+    ],
+    "got": [
+     "call"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:16 AM MT"
+  },
+  "A6.39": {
+   "id": "A6.39",
+   "piece": "rest9",
+   "take": "A6.39.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Call.",
+   "cut": {
+    "file": "audio/voice/source/A6.39.take1.wav",
+    "start": 0.05,
+    "end": 0.8
+   },
+   "sha256": "f0fbbcf7ddb16836",
    "first": {
     "model": "small.en",
     "heard": "Call.",
