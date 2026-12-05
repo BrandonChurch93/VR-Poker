@@ -1,9 +1,16 @@
 // Live System wrapper for ShopEngine (slot "shop", right before "talk" in SYSTEM_ORDER).
-// Bridges inputs.presses, world.game.happenings, ServeGate, TalkJoin, and world.shop / world.men[man].temper.
+// Bridges inputs.presses, world.game.happenings, ServeGate, and world.shop / world.men[man].temper.
+//
+// THE SHOP'S EVENTS GO THROUGH THE GAME (the lead's ruling B381, point 3, Dec 4, 2026). An event the shop raises
+// on tick N is given to the game on tick N + 1 as the player's `thing` (name, man), on the list the move reader
+// fills (`world.hands.moves`), by the system `gives` below, which stands in the slot "game", before the game itself and so after every
+// system of the slot "moves" (the reader, and the made-up player in a night played by name).
+// The game says `thing_done`; it is in `world.game.happenings` on tick N + 1, where a man's scene reads it as it
+// reads every other happening, it is in the night's transcript, and the talk hears it there through its own
+// hook. The shop tells the talk nothing itself and calls no code of the game: one event, one happening, one moment.
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import type { Ctx, FrameInfo, Inputs, Stage, System, World } from "../core/world";
-import type { HookLine, ManName, TableView } from "../game/events";
-import type { NightTalk } from "../talk/adapter";
+import type { ManName, TableView } from "../game/events";
 import { MOMENT } from "../talk/data";
 import type { PlayerWallet, ServeGate } from "./buying";
 import {
@@ -23,6 +30,7 @@ import {
 } from "./card";
 import { createShopEngine, type ShopEngine } from "./engine";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
+import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
 
 export interface DispatchedShopEvent {
@@ -30,15 +38,15 @@ export interface DispatchedShopEvent {
   readonly man: ManName | null;
   readonly moment: string | null;
   readonly raisedTick: number;
+  /** The tick the shop's step took the event up: the tick of the use or the buy. */
   readonly dispatchedTick: number;
-  readonly lines: readonly HookLine[];
+  /** The tick it was put on `world.hands.moves` as the player's `thing`, one after `dispatchedTick`; null until then. */
+  givenTick: number | null;
 }
 
 export interface ShopSystemOptions {
   readonly config?: ShowcaseConfig;
-  /** Supplies the live night's NightTalk adapter so raised shop events flow into Talk. */
-  readonly getTalk?: () => NightTalk | null;
-  /** Optional observer called each time a shop event is dispatched to Talk. */
+  /** Optional observer called each time the shop's step takes up an event it raised. */
   readonly onEventDispatched?: (record: DispatchedShopEvent) => void;
 }
 
@@ -61,8 +69,16 @@ export interface ShopSystem extends System {
   gag(): { readonly name: string; readonly done: number; readonly steps: number } | null;
   /** Presses of the shop that did nothing this night, with the reason. */
   refusedPresses(): readonly RefusedShopPress[];
-  /** Every shop event dispatched to Talk during this night, with its returned HookLines. */
+  /** What the card's touch reader read on its last step: where the card is, each free index fingertip against it, the presses it gave. */
+  cardTouch(): ReturnType<CardTouchReader["last"]>;
+  /** Every event the shop raised during this night, in order, each with the tick it was given to the game on. */
   dispatchedEvents(): readonly DispatchedShopEvent[];
+  /**
+   * The system that gives the shop's events to the game (slot "game", before the game: after the move reader and the made-up player): on each tick it
+   * puts every event raised since its last step on `world.hands.moves` as `{ do: "thing", name, man }`.
+   * It belongs in the night's list beside this system (src/core/systems.ts).
+   */
+  readonly gives: System;
   /** Releases any live 3D shop drawer GPU resources (idempotent). */
   dispose(): void;
 }
@@ -142,9 +158,14 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
   };
 };
 
-/** True when the thing can be used now: it was in the room from the start, or one served tonight is loose and Vince has not taken it. */
+/**
+ * True when the thing can be used now: it was in the room from the start, or one served tonight is loose and
+ * Vince has not taken it, or (the quarters) a roll was cracked tonight: the roll is gone and its quarters are loose.
+ */
 const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
-  IN_THE_ROOM_FROM_THE_START.includes(item) || engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true);
+  IN_THE_ROOM_FROM_THE_START.includes(item) ||
+  engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true) ||
+  (item === "quarters" && engine.looseQuartersMade > 0);
 
 const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[]): void => {
   if (press.startsWith(USE_PRESS)) {
@@ -394,22 +415,7 @@ export const applyHouseCardNav = (
   };
 };
 
-/** The house card's state as `world.shop` holds it (the face the engine mirrored on its last step). */
-export const cardStateOfWorld = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ShopEngine["menu"] => {
-  const face = world.shop?.card;
-  const category = face && isShopCategory(face.category) ? face.category : (c.shop.categories[0] as ShopCategory);
-  const idOf = (id: unknown): ShopItemId | null => (typeof id === "string" && isShopItemId(id) ? id : null);
-  const selected = idOf(face?.selected);
-  return {
-    open: world.shop?.cardOpen === true,
-    pickedUpTonight: world.shop?.cardOpen === true,
-    category,
-    view: face?.view === "detail" && selected ? "detail" : "grid",
-    selectedItemId: selected,
-    hoveredItemId: idOf(face?.hovered),
-    detailFocus: face?.focus === "buy" || face?.focus === "back" ? face.focus : null,
-  };
-};
+export { cardStateOfWorld };
 
 export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   const baseConfig = options.config ?? defaultConfig;
@@ -420,6 +426,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let refused: RefusedShopPress[] = [];
   // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
   let gag: { name: string; steps: readonly GagStep[]; next: number; readyAt: number | null } | null = null;
+  let touch: CardTouchReader = createCardTouchReader(baseConfig);
   const gagPresses = (world: Readonly<World>, tick: number, hz: number): string[] => {
     const out: string[] = [];
     while (gag && gag.next < gag.steps.length) {
@@ -449,39 +456,47 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     dispose(): void;
   } | null = null;
 
-  const dispatchNewEvents = (world: Readonly<World>, tick: number): void => {
-    if (eventCursor >= engine.raisedEvents.length) return;
-    const nightTalk = options.getTalk?.() ?? null;
-    const view = world.game.view;
-    const hand = view?.handNumber ?? 0;
+  /** Events taken up and not yet given to the game: `dispatched` from this index on. */
+  let givenCursor = 0;
 
+  // The events raised before or during this tick are taken up, in order. Nobody is told here: `gives` hands
+  // them to the game on the next tick.
+  const dispatchNewEvents = (tick: number): void => {
     while (eventCursor < engine.raisedEvents.length) {
       const ev: RaisedShopEvent = engine.raisedEvents[eventCursor++];
-      let lines: readonly HookLine[] = [];
-      if (nightTalk && view) {
-        const res = nightTalk.tell(
-          {
-            kind: "thing_done",
-            tick,
-            hand,
-            name: ev.event,
-            man: ev.man,
-          },
-          view,
-        );
-        if (res) lines = res;
-      }
       const record: DispatchedShopEvent = {
         event: ev.event,
         man: ev.man,
         moment: ev.moment,
         raisedTick: ev.tick,
         dispatchedTick: tick,
-        lines,
+        givenTick: null,
       };
       dispatched.push(record);
       options.onEventDispatched?.(record);
     }
+  };
+
+  const gives: System = {
+    // In the slot "game", listed before the game. Not in the slot "moves": that slot holds the move reader
+    // and, in a night played by name, the made-up player, and two tests outside the shop count them
+    // (tests/engine.test.ts, tests/engine.keysnight.test.ts). The engine keeps the list's order inside a slot.
+    name: "game.shopGives",
+    slot: "game",
+    init(): void {
+      // The shop's own init (it runs after this one: its slot is later) starts the night's lists.
+    },
+    step(world: World, _inputs: Inputs, tick: number): void {
+      // world.hands.moves is the reader's, emptied by it before this system on every tick. The game takes the
+      // list on this tick, after the reader's own moves of the tick.
+      for (; givenCursor < dispatched.length; givenCursor++) {
+        const e = dispatched[givenCursor];
+        // The tick of the use travels with it (the lead's ruling B429, point 2 (a)): the game says it on
+        // `thing_done`, and the talk counts the wait before the answer's first line from it, not from this tick.
+        world.hands.moves.push({ do: "thing", name: e.event, man: e.man, happenedTick: e.dispatchedTick });
+        e.givenTick = tick;
+      }
+    },
   };
 
   return {
@@ -489,6 +504,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     slot: "shop",
     engine: () => engine,
     dispatchedEvents: () => dispatched,
+    gives,
     playGag(name: string): boolean {
       if (!Object.prototype.hasOwnProperty.call(SHOP_GAGS, name)) return false;
       gag = { name, steps: SHOP_GAGS[name].steps, next: 0, readyAt: null };
@@ -496,6 +512,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     },
     gag: () => (gag ? { name: gag.name, done: gag.next, steps: gag.steps.length } : null),
     refusedPresses: () => refused,
+    cardTouch: () => touch.last(),
     init(world: World, ctx: Ctx): void {
       engine = createShopEngine({
         config: ctx.config,
@@ -505,8 +522,10 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       soundCursor = 0;
       eventCursor = 0;
       dispatched = [];
+      givenCursor = 0;
       refused = [];
       gag = null;
+      touch = createCardTouchReader(ctx.config);
       soundCursor = engine.syncWorld(world, soundCursor);
     },
     step(world: World, inputs: Inputs, tick: number): void {
@@ -545,9 +564,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       const handPresses = Array.isArray(world.hands?.presses) ? world.hands.presses : [];
       // The presses of the gag being played (src/shop/gags.ts) come after the script's and the hands' own.
       const ownPresses = gate.nightOver ? [] : gagPresses(world, safeTick, engine.config.clock.tickHz);
-      if (!gate.nightOver && (inputPresses.length > 0 || handPresses.length > 0 || ownPresses.length > 0)) {
+      // What the player's fingers do to the card itself (src/shop/touch.ts): taking it up, laying it down, and a
+      // fingertip on a tag, a tile, Buy or Back. Read from world.hands and world.things as they stand this tick.
+      const touchPresses = gate.nightOver ? [] : touch.read(world, safeTick, engine.menu);
+      if (!gate.nightOver && (inputPresses.length > 0 || handPresses.length > 0 || ownPresses.length > 0 || touchPresses.length > 0)) {
         const seen = new Set<string>();
-        for (const p of [...inputPresses, ...handPresses, ...ownPresses]) {
+        for (const p of [...inputPresses, ...handPresses, ...touchPresses, ...ownPresses]) {
           if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
             seen.add(p);
             handlePress(engine, p, refused);
@@ -555,11 +577,14 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         }
       }
 
+      // Where tonight's bought things are and whether the head sees them (the table's things, the hands' head).
+      engine.readWorld(world);
+
       // Step serve queue and recovery aligned with engine tick.
       engine.step(gate);
 
-      // Dispatch any shop events raised before or during this tick into Talk (which steps next).
-      dispatchNewEvents(world, safeTick);
+      // Take up the events raised before or during this tick. The game is given them on the next tick.
+      dispatchNewEvents(safeTick);
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);

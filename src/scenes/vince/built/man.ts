@@ -37,8 +37,12 @@ export interface JoinOptions {
   /** The body file's scene and its performances, as GLTFLoader gives them. */
   body: THREE.Object3D;
   animations: readonly THREE.AnimationClip[];
-  /** The tier drawn. Given as "rough", his glass is made without three.js `transmission` (puppet/props.ts). */
+  /** The tier drawn. Given as "rough", his own glass (only with `ownGlass`) is made without three.js `transmission` (puppet/props.ts). */
   tier?: Tier;
+  /** True: his own glass is built (a bench with no table). Left out, as in the game: no glass of his; the table's is the one (B510). */
+  ownGlass?: boolean;
+  /** True: his own fan of five is built (a bench with no table). Left out, as in the game: no fan of his; the table's cards are his hand (B505). */
+  ownFan?: boolean;
   /** His built head (src/faces/head.ts). Left out (a test of the body alone), the stand-in ovoid stays on the mount. */
   head?: Head;
   /** The baked faces of his lines, by line id. Left out: every line plays with a resting mouth. */
@@ -152,7 +156,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   if (!chest) throw new Error(`built Vince: the body's file holds no bone named ${CHEST}`);
   const standinHead = options.body.getObjectByName(STANDIN_HEAD_NAME);
   if (!standinHead) throw new Error(`built Vince: the body's file holds no stand-in head named ${STANDIN_HEAD_NAME}`);
-  const props = attachVinceProps(root, body, c, options.tier);
+  const props = attachVinceProps(root, body, c, options.tier, options.ownGlass === true, options.ownFan === true);
   const head = options.head ?? null;
   if (head) {
     // The built head takes the stand-in's place on the mount: the ovoid leaves the scene (B480), it is not hidden.

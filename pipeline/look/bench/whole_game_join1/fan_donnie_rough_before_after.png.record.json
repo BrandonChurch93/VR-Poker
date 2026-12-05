@@ -1,0 +1,47 @@
+{
+  "made": "Dec 4, 2026, 8:13 PM MT",
+  "agent": "whole_game_joiner",
+  "commit": "e5575f45121321435a31c724c375deb060aa8a01",
+  "what": "whole-game join: Donnie's held cards from the seat, before (fifteen meshes) and after (one mesh, one material)",
+  "left": {
+    "what": "before",
+    "file": "pipeline/look/bench/whole_game_join1/v2_rough_at_c5a3349e.png",
+    "drawnFromCommit": "c5a3349ef6fa4b283e86024de03a296b0cbdca38",
+    "heldIn": "this proofs commit",
+    "sha256": "49c8d2bd58d1400f8c3cd1b36b4445b217437004986ba91237080e01bb2f01b4"
+  },
+  "right": {
+    "what": "after",
+    "file": "pipeline/look/bench/whole_game_join1/v2_rough_at_e5575f45.png",
+    "drawnFromCommit": "e5575f45121321435a31c724c375deb060aa8a01",
+    "heldIn": "this proofs commit",
+    "sha256": "3b36900108374b4dafddaf21959d14428cfb2b43732bd60dc70b26ddb634f7cb"
+  },
+  "crop": {
+    "x": 330,
+    "y": 340,
+    "width": 130,
+    "height": 90
+  },
+  "scale": "8x, nearest pixel; the two crops side by side, 8 black pixels between",
+  "tier": "rough",
+  "view": "room.v2",
+  "preset": "hand.before-draw",
+  "frame": 33,
+  "wholeStillsCompared": {
+    "pixels": 921600,
+    "pixelsThatDiffer": 61,
+    "byMoreThan2Of255": 10,
+    "boxOfTheDifference": [
+      364,
+      369,
+      423,
+      408
+    ],
+    "draws": {
+      "before": 238,
+      "after": 181
+    },
+    "note": "between the two stills lie both fans' commits; Vince's fan is not in this crop"
+  }
+}

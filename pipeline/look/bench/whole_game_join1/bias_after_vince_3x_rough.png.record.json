@@ -1,0 +1,65 @@
+{
+  "made": "Dec 5, 2026, 2:47 AM MT",
+  "agent": "whole_game_joiner",
+  "commit": "fe8a106d8839e4cc5e5c5d9cb070797ec3e30321",
+  "configSha256": "fbe16485816ce1ec931c9284599ff491d37ae73d057409413242095ecf59f6c8",
+  "lookSha256": "d4b92b5e523e3333b7b4db86cc196b8ef3800ee73739018f99fb909eb8725ed7",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "whole-game join: the lamp's shadow bias, after: vince_3x",
+  "tier": "rough",
+  "samples": 1,
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "name": "1280x720"
+  },
+  "seed": 1987,
+  "preset": "hand.before-draw",
+  "frame": 33,
+  "takeSha256": "1be2b480fa4bccb63b2d3fd36a9b675534bf96d2fb23d326d41fe0e8def930b4",
+  "lampShadowBias": -0.0002,
+  "men": {
+    "Sal": {
+      "drawn": "built",
+      "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+      "set": "rough"
+    }
+  },
+  "view": "free camera",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      -0.8040505461411526,
+      1.2500000424168352,
+      -0.0016664260023656295
+    ],
+    "fov": 26.27556255681157
+  },
+  "times": 3,
+  "headMount": {
+    "at": [
+      -0.8040505461411526,
+      1.3300000424168352,
+      -0.0016664260023656295
+    ],
+    "meshes": [
+      "head",
+      "eyeball_L",
+      "eyeball_R",
+      "toothpick"
+    ]
+  },
+  "drawSeconds": 3.371152505
+}

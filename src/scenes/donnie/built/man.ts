@@ -41,6 +41,10 @@ export interface JoinDonnieOptions {
   head?: Head;
   lines?: { get(id: string | null | undefined): Performance | null };
   stepped?: boolean;
+  /** True: his own glass is built (a bench with no table). Left out, as in the game: no glass of his; the table's is the one (B510). */
+  ownGlass?: boolean;
+  /** True: his own fan of five is built (a bench with no table). Left out, as in the game: no fan of his; the table's cards are his hand (B505). */
+  ownFan?: boolean;
 }
 
 export interface DrawDonnieOptions {
@@ -151,7 +155,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
   const holdL = options.body.getObjectByName("donnie_hold_L") ?? null;
   const holdR = options.body.getObjectByName("donnie_hold_R") ?? null;
-  const props = attachDonnieProps(root, holdL, holdR);
+  const props = attachDonnieProps(root, holdL, holdR, options.ownGlass === true, options.ownFan === true);
 
   const headRest = new THREE.Quaternion();
   root.updateMatrixWorld(true);
@@ -242,7 +246,12 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
           performance: options.lines?.get(s.lineId) ?? null,
           lastPerformance: options.lines?.get(s.lastLineId) ?? null,
           seat: { eyes: [_v.x, _v.y, _v.z], forward, up, eyeHalfM },
-          body: { puff: told.puff, smile: told.smile, brow: told.brow },
+          body: {
+            puff: told.puff,
+            smile: told.smile,
+            brow: told.brow,
+            laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined,
+          },
           stepped: man.stepped,
           head: head?.numbers,
         });

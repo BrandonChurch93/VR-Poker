@@ -7,7 +7,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { FiveFingers, HandSide, Pose } from "../src/core/world";
-import { captureClayHandRest, disposeClayHandRig, poseClayHand, type ClayHandRig } from "../src/hands/clay-pose";
+import { HAND_PART, captureClayHandRest, disposeClayHandRig, poseClayHand, type ClayHandRig } from "../src/hands/clay-pose";
+import { SLEEVE_STRAIGHT, sleeveAim } from "../src/hands/sleeve";
 
 const OPEN: FiveFingers = [0, 0, 0, 0, 0];
 const WRIST: Pose = { p: [0.1, 0.9, -0.3], q: [0, 0, 0, 1] };
@@ -38,6 +39,18 @@ const skinned = (rig: ClayHandRig): THREE.SkinnedMesh[] => {
   return out;
 };
 const isSleeve = (m: THREE.SkinnedMesh): boolean => /cuff|button|watch/i.test(m.name) || /cuff|button|watch/i.test(m.geometry.name);
+/**
+ * Which part of the sleeve vertex i of a mesh is, or null when it is the hand's (the clay, the nails). The film
+ * tier's parts are meshes of their own, known by name; the rough tier's hand is one mesh that says it of each vertex
+ * in `_part` (the part's number is returned, so the parts can be counted).
+ */
+const sleevePart = (m: THREE.SkinnedMesh, i: number): string | null => {
+  if (isSleeve(m)) return m.name;
+  const part = m.geometry.getAttribute("_part");
+  if (!part) return null;
+  const k = Math.round(part.getX(i));
+  return k === HAND_PART.cuff || k === HAND_PART.button || k === HAND_PART.strap || k === HAND_PART.case ? `${m.name}:${k}` : null;
+};
 
 /** Where vertex i of a skinned mesh is drawn, in the world, as the page's shader would put it. */
 const drawnAt = (m: THREE.SkinnedMesh, i: number): THREE.Vector3 => {
@@ -91,49 +104,80 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
         expect(skeleton.bones.filter((b) => b === forearm).length).toBe(1);
         expect(skeleton.bones.length).toBe(skeleton.boneInverses.length);
         const at = skeleton.bones.indexOf(wrist), to = skeleton.bones.indexOf(forearm);
-        let sleeveMeshes = 0;
+        const sleeveParts = new Set<string>();
         for (const m of meshes) {
           const index = m.geometry.getAttribute("skinIndex"), weight = m.geometry.getAttribute("skinWeight"), place = m.geometry.getAttribute("position");
-          const sleeve = isSleeve(m);
-          if (sleeve) sleeveMeshes++;
-          let worstSum = 0, onWrist = 0, onForearm = 0, forearmInHand = 0, wristInArm = 0;
+          // the sleeve's vertices and the hand's, each counted by itself (one mesh can hold both)
+          let worstSum = 0, sleeveVerts = 0, handVerts = 0, onWrist = 0, onForearm = 0, forearmInHand = 0, wristInArm = 0;
           for (let i = 0; i < index.count; i++) {
+            const sleeve = sleevePart(m, i);
+            if (sleeve !== null) {
+              sleeveParts.add(sleeve);
+              sleeveVerts++;
+            } else handVerts++;
             let sum = 0;
             for (let c = 0; c < 4; c++) {
               const w = weight.getComponent(i, c), b = index.getComponent(i, c);
               sum += w;
               if (w <= 0) continue;
               if (b === at) {
-                onWrist += w;
-                if (place.getZ(i) >= 0.03) wristInArm += w;
+                if (sleeve !== null) onWrist += w;
+                else if (place.getZ(i) >= 0.03) wristInArm += w;
               }
               if (b === to) {
-                onForearm += w;
-                if (place.getZ(i) <= -0.004) forearmInHand += w;
+                if (sleeve !== null) onForearm += w;
+                else if (place.getZ(i) <= -0.004) forearmInHand += w;
               }
             }
             worstSum = Math.max(worstSum, Math.abs(sum - 1));
           }
           expect(worstSum).toBeLessThan(1e-3);
-          if (sleeve) {
+          expect(sleeveVerts + handVerts).toBe(index.count);
+          if (sleeveVerts > 0) {
             // the cuff, its button and the watch are the forearm's alone
             expect(onWrist).toBe(0);
             expect(onForearm).toBeGreaterThan(0);
-          } else {
-            // the hand is the hand's: no forearm in the palm or the fingers, no wrist far up the arm
-            expect(forearmInHand).toBe(0);
-            expect(wristInArm).toBe(0);
           }
+          // the hand is the hand's: no forearm in the palm or the fingers, no wrist far up the arm
+          expect(forearmInHand).toBe(0);
+          expect(wristInArm).toBe(0);
         }
-        expect(sleeveMeshes).toBeGreaterThanOrEqual(2);
+        // the cuff and its button at the least
+        expect(sleeveParts.size).toBeGreaterThanOrEqual(2);
       });
 
-      it(`${side} hand, ${tier} tier: left alone the forearm changes nothing; turned, it carries the cuff and not the fingers`, async () => {
+      it(`${side} hand, ${tier} tier: run straight on the forearm changes nothing; left alone it is aimed at the elbow and the hand stays; turned, it carries the cuff and not the fingers`, async () => {
         const rig = await load(side, tier);
         const meshes = skinned(rig);
-        const errsStraight = poseClayHand(rig, side, WRIST, 0, OPEN);
+        // the sleeve run straight on from the hand: the forearm's bone is where the file has it, to the last bit
+        const errsStraight = poseClayHand(rig, side, WRIST, 0, OPEN, 0, SLEEVE_STRAIGHT);
+        expect(rig.forearm).toBeDefined();
+        expect(rig.forearm!.bone.quaternion.equals(rig.forearm!.restQ)).toBe(true);
+        expect(rig.forearm!.bone.position.equals(rig.forearm!.restP)).toBe(true);
         const straight = meshes.map((m) => sample(m, 37).map((i) => drawnAt(m, i)));
-        // the same pose, with the forearm named where it already is: nothing moves
+        // left alone (the page gives no forearm) the sleeve is aimed at the elbow (sleeve.ts): the same as that aim
+        // given by name, and the palm and the fingers are where they were with the sleeve straight
+        const errsAimed = poseClayHand(rig, side, WRIST, 0, OPEN, 0, sleeveAim(side, WRIST));
+        const aimed = meshes.map((m) => sample(m, 37).map((i) => drawnAt(m, i)));
+        const errsAlone = poseClayHand(rig, side, WRIST, 0, OPEN);
+        expect(errsAimed).toEqual(errsStraight);
+        expect(errsAlone).toEqual(errsStraight);
+        let handStayed = 0, sleeveWent = 0;
+        meshes.forEach((m, k) => {
+          const place = m.geometry.getAttribute("position");
+          sample(m, 37).forEach((i, n) => {
+            const now = drawnAt(m, i);
+            expect(now.distanceTo(aimed[k]![n]!)).toBeLessThan(1e-6);
+            if (sleevePart(m, i) === null && place.getZ(i) <= -0.004) {
+              expect(now.distanceTo(straight[k]![n]!)).toBeLessThan(1e-6);
+              handStayed++;
+            } else if (sleevePart(m, i) !== null && now.distanceTo(straight[k]![n]!) > 1e-4) sleeveWent++;
+          });
+        });
+        expect(handStayed).toBeGreaterThan(0);
+        // at this wrist the elbow is not straight behind the hand: the aim does turn the sleeve
+        expect(sleeveWent).toBeGreaterThan(0);
+        // the same pose again, with the forearm named straight: nothing moves from the straight one
         const errsSame = poseClayHand(rig, side, WRIST, 0, OPEN, 0, { p: [0, 0, 0], q: [0, 0, 0, 1] });
         expect(errsSame).toEqual(errsStraight);
         meshes.forEach((m, k) => sample(m, 37).forEach((i, n) => expect(drawnAt(m, i).distanceTo(straight[k]![n]!)).toBeLessThan(1e-6)));
@@ -152,7 +196,7 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
           let moved = 0, stayed = 0;
           sample(m, 37).forEach((i, n) => {
             const was = straight[k]![n]!, now = drawnAt(m, i);
-            if (isSleeve(m)) {
+            if (sleevePart(m, i) !== null) {
               // the sleeve goes with the forearm, whole
               expect(now.distanceTo(was.clone().applyMatrix4(turn))).toBeLessThan(1e-5);
               moved++;
@@ -169,7 +213,7 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
           expect(moved + stayed).toBeGreaterThan(0);
         });
         // and back: the sleeve runs straight on again
-        poseClayHand(rig, side, WRIST, 0, OPEN);
+        poseClayHand(rig, side, WRIST, 0, OPEN, 0, SLEEVE_STRAIGHT);
         meshes.forEach((m, k) => sample(m, 37).forEach((i, n) => expect(drawnAt(m, i).distanceTo(straight[k]![n]!)).toBeLessThan(1e-6)));
       });
     }
@@ -177,11 +221,14 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
 
   it("a forearm that is not a number leaves the sleeve where the hand puts it", async () => {
     const rig = await load("right", "rough");
-    const meshes = skinned(rig).filter(isSleeve);
+    const meshes = skinned(rig);
+    // the sleeve's vertices of every mesh (on the rough tier they are in the hand's one mesh)
+    const sleeve = (m: THREE.SkinnedMesh): number[] => sample(m, 7).filter((i) => sleevePart(m, i) !== null);
     poseClayHand(rig, "right", WRIST, 0, OPEN);
-    const straight = meshes.map((m) => sample(m, 37).map((i) => drawnAt(m, i)));
+    const straight = meshes.map((m) => sleeve(m).map((i) => drawnAt(m, i)));
+    expect(straight.reduce((n, list) => n + list.length, 0)).toBeGreaterThan(50);
     poseClayHand(rig, "right", WRIST, 0, OPEN, 0, { p: [Number.NaN, Infinity, 0], q: [Number.NaN, 0, 0, 0] });
-    meshes.forEach((m, k) => sample(m, 37).forEach((i, n) => {
+    meshes.forEach((m, k) => sleeve(m).forEach((i, n) => {
       const now = drawnAt(m, i);
       expect(Number.isFinite(now.x) && Number.isFinite(now.y) && Number.isFinite(now.z)).toBe(true);
       expect(now.distanceTo(straight[k]![n]!)).toBeLessThan(1e-6);

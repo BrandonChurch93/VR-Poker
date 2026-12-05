@@ -155,7 +155,17 @@ describe("Phase 6 live System + Talk wiring", () => {
     expect(dispatchedNames.has("use.extinguisher.blast.sal")).toBe(true);
     expect(dispatchedNames.has("use.extinguisher.blast.vince")).toBe(true);
     expect(dispatchedNames.has("use.extinguisher.blast.donnie")).toBe(true);
-    expect(startedLines.some((l) => l.momentId?.startsWith("G"))).toBe(true);
+    // A line of a moment that one of these events of the shop named has started. Until the lead's ruling B369 this
+    // looked for a line of part G, and the first lines to start were the waiting words on the buys. Now the answers
+    // to the uses go ahead, and the first of them are of parts C and H (the lighter held out to Sal, the drink on
+    // Donnie), so the line is looked for by the moment its event names, whatever its part.
+    const momentsOfTheShop = new Set(set.shop.dispatchedEvents().map((e) => e.moment).filter((m): m is string => !!m));
+    const ofTheShop = startedLines.filter((l) => l.momentId && momentsOfTheShop.has(l.momentId));
+    // Changed with the lead's ruling B369 (accepted B394): the answers to the uses go ahead of the words on the buys, so the first lines are of parts C and H, not G.
+    expect(ofTheShop.length).toBeGreaterThan(0);
+    // The first line to start answers a use, not a buy: the answers went ahead.
+    const firstEvent = set.shop.dispatchedEvents().find((e) => e.moment === ofTheShop[0].momentId);
+    expect(firstEvent?.event.startsWith("buy.")).toBe(false);
     expect(engine.world.sound.events.some((s) => s.id === "shop.slide")).toBe(true);
   });
 

@@ -8,6 +8,7 @@ import { createRandom, valueAt } from "../core/random";
 import type { Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
 import { MEN } from "./names";
+import { LAUGH_TAIL_EASE_SECONDS, laughSoundAt, type LaughSound } from "./laugh-sound";
 import type { Accent, BodyFace, FaceWorld, HeadNumbers, Performance, Seat, Turn } from "./types";
 
 /** A mix of shapes: a value for each shape name it moves. */
@@ -64,6 +65,10 @@ export interface LiveNumbers {
   smileMix: Mix;
   browUpMix: Mix;
   browDownMix: Mix;
+  laughEaseSeconds?: number;
+  laughHoldMix?: Mix;
+  laughPulseMix?: Mix;
+  laughByMan?: Partial<Record<ManName, { hold: number; pulse: number }>>;
 }
 
 /**
@@ -244,10 +249,14 @@ export const lookBlinkStart = (world: Readonly<FaceWorld>, man: ManName, c: Show
   return at;
 };
 
-/** How shut his lids are at a tick from blinks alone, 0 to 1. */
-export const blinkAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, seat?: Seat): number => {
+/** How shut his lids are at a tick from blinks alone, 0 to 1. No blink starts inside a laugh's first 0.4 s (B551). */
+export const blinkAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, seat?: Seat, laughSince?: number | null): number => {
   const b = blinkTicks(c);
   const starts = blinkStarts(world.seed, man, tick, c);
+  const m = world.men[man] as { action?: string; actionSince?: number } | undefined;
+  const lStart = laughSince ?? (m?.action === "laugh" && typeof m.actionSince === "number" ? m.actionSince : null);
+  const laughNoBlinkUntil = lStart !== null ? lStart + Math.round(0.4 * c.clock.tickHz) : -Infinity;
+  const blocked = (start: number): boolean => lStart !== null && start >= lStart && start < laughNoBlinkUntil;
   let v = 0;
   // The blink that began last at or before this tick.
   let a = 0;
@@ -257,9 +266,12 @@ export const blinkAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, 
     if (starts[mid]! <= tick) a = mid + 1;
     else z = mid;
   }
-  if (a > 0) v = blinkShape(tick - starts[a - 1]!, b, c);
+  if (a > 0) {
+    const s = starts[a - 1]!;
+    if (!blocked(s)) v = blinkShape(tick - s, b, c);
+  }
   const extra = lookBlinkStart(world, man, c, seat);
-  if (extra !== null) v = Math.max(v, blinkShape(tick - extra, b, c));
+  if (extra !== null && !blocked(extra)) v = Math.max(v, blinkShape(tick - extra, b, c));
   return v;
 };
 
@@ -550,8 +562,137 @@ const add = (out: Record<string, number>, mix: Readonly<Record<string, number>>,
   for (const name in mix) out[name] = (out[name] ?? 0) + mix[name]! * amount;
 };
 
+const smooth01 = (x: number): number => {
+  const t = clamp(x, 0, 1);
+  return t * t * (3 - 2 * t);
+};
+
+/** Smooth 0 -> 1 -> 0 envelope for a body laugh action, easing in and out over easeTicks (>= 0.2 s). */
+export const laughEnvelope = (tick: number, since: number, until: number, easeTicks: number): number => {
+  if (!Number.isFinite(since) || !Number.isFinite(until) || until <= since) return 0;
+  if (tick <= since || tick >= until) return 0;
+  const e = Math.max(1, easeTicks);
+  return Math.min(smooth01((tick - since) / e), smooth01((until - tick) / e));
+};
+
+/**
+ * B673 (2) / B686 (3): per-man laugh hold and pulse mixes, tuned against the built film heads
+ * (`public/assets/men/{vince,donnie,sal}-head.film.glb`) and approved sheets F1/F2/F3 so the upper lid,
+ * lower lid/cheek, and mouth height land on each man's sheet targets.
+ */
+export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
+  Vince: {
+    hold: {
+      mouthSmileLeft: 0.68,
+      mouthSmileRight: 0.68,
+      eyeBlinkLeft: 0.14,
+      eyeBlinkRight: 0.14,
+      eyeSquintLeft: 0.24,
+      eyeSquintRight: 0.24,
+      cheekSquintLeft: 0.30,
+      cheekSquintRight: 0.30,
+      browOuterUpLeft: 0.15,
+      browOuterUpRight: 0.15,
+      browInnerUp: 0.11,
+      noseSneerLeft: 0.11,
+      noseSneerRight: 0.11,
+    },
+    pulse: {
+      jawOpen: 0.36,
+      mouthLowerDownLeft: 0.20,
+      mouthLowerDownRight: 0.20,
+      mouthUpperUpLeft: 0.16,
+      mouthUpperUpRight: 0.16,
+      eyeBlinkLeft: 0.07,
+      eyeBlinkRight: 0.07,
+      eyeSquintLeft: 0.16,
+      eyeSquintRight: 0.16,
+      cheekSquintLeft: 0.16,
+      cheekSquintRight: 0.16,
+    },
+  },
+  Donnie: {
+    hold: {
+      mouthSmileLeft: 0.72,
+      mouthSmileRight: 0.72,
+      eyeBlinkLeft: 0.17,
+      eyeBlinkRight: 0.17,
+      eyeSquintLeft: 0.05,
+      eyeSquintRight: 0.05,
+      cheekSquintLeft: 0.12,
+      cheekSquintRight: 0.12,
+      browOuterUpLeft: 0.16,
+      browOuterUpRight: 0.16,
+      browInnerUp: 0.12,
+      noseSneerLeft: 0.12,
+      noseSneerRight: 0.12,
+    },
+    pulse: {
+      jawOpen: 0.34,
+      mouthLowerDownLeft: 0.20,
+      mouthLowerDownRight: 0.20,
+      mouthUpperUpLeft: 0.14,
+      mouthUpperUpRight: 0.14,
+      eyeBlinkLeft: 0.08,
+      eyeBlinkRight: 0.08,
+      eyeSquintLeft: 0.03,
+      eyeSquintRight: 0.03,
+      cheekSquintLeft: 0.08,
+      cheekSquintRight: 0.08,
+    },
+  },
+  Sal: {
+    hold: {
+      mouthSmileLeft: 0.80,
+      mouthSmileRight: 0.80,
+      eyeBlinkLeft: 0.06,
+      eyeBlinkRight: 0.06,
+      eyeSquintLeft: 0.06,
+      eyeSquintRight: 0.06,
+      cheekSquintLeft: 0.10,
+      cheekSquintRight: 0.10,
+      browOuterUpLeft: 0.18,
+      browOuterUpRight: 0.18,
+      browInnerUp: 0.14,
+      noseSneerLeft: 0.14,
+      noseSneerRight: 0.14,
+    },
+    pulse: {
+      jawOpen: 0.45,
+      mouthLowerDownLeft: 0.28,
+      mouthLowerDownRight: 0.28,
+      mouthUpperUpLeft: 0.16,
+      mouthUpperUpRight: 0.16,
+      eyeBlinkLeft: 0.04,
+      eyeBlinkRight: 0.04,
+      eyeSquintLeft: 0.05,
+      eyeSquintRight: 0.05,
+      cheekSquintLeft: 0.08,
+      cheekSquintRight: 0.08,
+    },
+  },
+};
+
+const DEFAULT_LAUGH_HOLD: Mix = LAUGH_MIX_BY_MAN.Sal.hold;
+const DEFAULT_LAUGH_PULSE: Mix = LAUGH_MIX_BY_MAN.Sal.pulse;
+
+export interface LaughLineContext {
+  file: Performance | null;
+  values: Record<string, number> | null;
+  ease: number;
+  at: number;
+}
+
 /** What the tell, the temper, the listening and the scene's body numbers add to the face. */
-export const addsAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, body: BodyFace | undefined): { adds: Record<string, number>; headYaw: number } => {
+export const addsAt = (
+  world: Readonly<FaceWorld>,
+  man: ManName,
+  tick: number,
+  c: ShowcaseConfig,
+  body: BodyFace | undefined,
+  line?: LaughLineContext,
+  laughSound?: LaughSound | null,
+): { adds: Record<string, number>; headYaw: number; headPitch: number; laughSoundActive: boolean } => {
   const adds: Record<string, number> = {};
   const L = liveOf(c);
   const m = world.men[man];
@@ -562,11 +703,79 @@ export const addsAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c
   }
   const listen = listenAt(world, man, tick, c);
   add(adds, listen.mix, listen.amount);
+  let headYaw = listen.headYaw;
+  let headPitch = 0;
+  let laughSoundActive = false;
+  const tailTicks = Math.ceil(LAUGH_TAIL_EASE_SECONDS * c.clock.tickHz);
+  const soundLaughRow = laughSound
+    ? world.talk.speaking.find(
+        (l) => l.speaker === man && l.cutTick === null && l.startTick <= tick && tick <= l.endTick + tailTicks,
+      )
+    : undefined;
+  if (soundLaughRow && laughSound) {
+    // B613 / B673 (2): wordless laugh row driven directly by sound's bursts and 30 Hz level, using per-man tuned mixes.
+    const tuned = LAUGH_MIX_BY_MAN[man];
+    const holdMix = tuned ? tuned.hold : (L.laughHoldMix ?? DEFAULT_LAUGH_HOLD);
+    const pulseMix = tuned ? tuned.pulse : (L.laughPulseMix ?? DEFAULT_LAUGH_PULSE);
+    const byMan = tuned ? { hold: 1, pulse: 1 } : (L.laughByMan?.[man] ?? { hold: 1, pulse: 1 });
+    const tSec = (tick - soundLaughRow.startTick) / c.clock.tickHz;
+    const ls = laughSoundAt(laughSound, tSec);
+    add(adds, holdMix, ls.hold * byMan.hold);
+    add(adds, pulseMix, ls.jaw * byMan.pulse);
+    headPitch += ls.shake * 3.5 * RAD;
+    headYaw += ls.shake * 1.5 * RAD;
+    laughSoundActive = true;
+  }
   if (body) {
     add(adds, L.puffMix, clamp(body.puff ?? 0, 0, 1));
-    add(adds, L.smileMix, clamp(body.smile ?? 0, 0, 1));
+    if (body.laugh && !laughSoundActive) {
+      const easeSec = Math.max(0.2, L.laughEaseSeconds ?? 0.25);
+      const easeTicks = easeSec * c.clock.tickHz;
+      const speakingRow = world.talk.speaking.find(
+        (l) => l.speaker === man && l.cutTick === null && l.startTick <= tick && l.endTick > tick,
+      );
+      if (speakingRow) {
+        const tuned = LAUGH_MIX_BY_MAN[man];
+        const holdMix = tuned ? tuned.hold : (L.laughHoldMix ?? DEFAULT_LAUGH_HOLD);
+        const pulseMix = tuned ? tuned.pulse : (L.laughPulseMix ?? DEFAULT_LAUGH_PULSE);
+        const byMan = tuned ? { hold: 1, pulse: 1 } : (L.laughByMan?.[man] ?? { hold: 1, pulse: 1 });
+        // B582 (2): when a sound row is spoken, the laugh face starts and ends with the sound row.
+        const env = laughEnvelope(tick, speakingRow.startTick, speakingRow.endTick, easeTicks);
+        if (env > 0) {
+          const lineActive = !!(line && line.file && line.values && line.ease < 1);
+          let pulse = 0;
+          if (lineActive) {
+            let beatPulse = 0;
+            let hasBeat = false;
+            for (const a of line!.file!.accents) {
+              if (a.kind === "beat") {
+                hasBeat = true;
+                beatPulse = Math.max(beatPulse, a.amount * Math.max(0, accentAt(a, line!.at, c)));
+              }
+            }
+            pulse = hasBeat ? clamp(beatPulse, 0, 1) : 0;
+          } else {
+            const bodyScale = man === "Vince" ? 4.2 : 1.0;
+            pulse = clamp(body.laugh.open * bodyScale * byMan.pulse, 0, 1);
+          }
+          add(adds, holdMix, env * byMan.hold);
+          add(adds, pulseMix, env * pulse);
+        }
+      } else {
+        // B582 (2): without a spoken sound row, show pleased smile with mouth shut and a small head shake.
+        const env = laughEnvelope(tick, body.laugh.since, body.laugh.until, easeTicks);
+        if (env > 0) {
+          add(adds, L.smileMix, 0.75 * env);
+          const span = Math.max(1, body.laugh.until - body.laugh.since);
+          const phase = ((tick - body.laugh.since) / span) * Math.PI * 4;
+          headYaw += Math.sin(phase) * 2.5 * RAD * env;
+        }
+      }
+    } else if (!laughSoundActive) {
+      add(adds, L.smileMix, clamp(body.smile ?? 0, 0, 1));
+    }
     const brow = clamp(body.brow ?? 0, -1, 1);
     add(adds, brow >= 0 ? L.browUpMix : L.browDownMix, Math.abs(brow));
   }
-  return { adds, headYaw: listen.headYaw };
+  return { adds, headYaw, headPitch, laughSoundActive };
 };

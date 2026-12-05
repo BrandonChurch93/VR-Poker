@@ -1,0 +1,77 @@
+{
+  "made": "Dec 4, 2026, 4:16 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "film",
+  "format": {
+    "width": 2720,
+    "height": 1530
+  },
+  "seed": 1987,
+  "what": "the room from the seat (view room.v1) after one pull of the lamp's chain, with bought things on the felt",
+  "view": "room.v1",
+  "frame": 392,
+  "lamp": {
+    "on": false,
+    "level": 0,
+    "pulls": 1
+  },
+  "bought": [
+    {
+      "item": "flare",
+      "tick": 4505
+    },
+    {
+      "item": "boombox",
+      "tick": 4735
+    },
+    {
+      "item": "whiskey_bottle",
+      "tick": 4965
+    }
+  ],
+  "take": {
+    "ticks": 2400,
+    "sha256": "3d494497bc9e337b8237156291d26a70ab2c7ee22d44f4f4d38f1d71d1827424",
+    "script": [
+      {
+        "tick": 4,
+        "presses": [
+          "shop.buy:flare"
+        ]
+      },
+      {
+        "tick": 8,
+        "presses": [
+          "shop.buy:boombox"
+        ]
+      },
+      {
+        "tick": 12,
+        "presses": [
+          "shop.buy:whiskey_bottle"
+        ]
+      },
+      {
+        "tick": 30,
+        "presses": [
+          "lamp.chain"
+        ]
+      }
+    ]
+  },
+  "loadSeconds": 14.56,
+  "drawSeconds": 244.71
+}

@@ -3,7 +3,7 @@
 // tungsten lamp, bounce, neon, fill (src/world/lights.ts) and G3 grade (src/world/look.ts).
 import * as THREE from "three";
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
-import type { Ctx, FrameInfo, Stage, World } from "../core/world";
+import type { Ctx, FrameInfo, Stage, Thing, World } from "../core/world";
 import { shell as roomShell } from "../scenes/room/index";
 import { SEATS, TABLE } from "../scenes/table/layout";
 import {
@@ -21,9 +21,11 @@ import {
   type HouseCardState,
 } from "./menu";
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
-import { ACTIVE_PROP_SLOTS, buildShopPropMesh, disposeObject3D, type ActivePropSlot } from "./props3d";
-
-export { ACTIVE_PROP_SLOTS, type ActivePropSlot };
+import { KINDS } from "../scenes/table/kinds";
+import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
+import { ROUGH_THINGS_CAST_SHADOW, makeRoughTable, mergeThingForRough } from "./roughthing";
+import { buildFlareFx } from "./flare3d";
+import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 
 export {
   applyHouseCardHoverHit,
@@ -54,8 +56,21 @@ export {
 export const CARD_WIDTH_M = 0.19;
 export const CARD_HEIGHT_M = 0.125;
 export const CARD_THICKNESS_M = 0.0016;
-/** Material index of the +Y printed menu face on the house card's THREE.BoxGeometry. */
-export const HOUSE_CARD_FACE_MATERIAL_INDEX = 2;
+/**
+ * The house card is one shape with one material and one picture (the lead's ruling B373: one draw, and on the rough
+ * tier no shadow in the lamp's pass). Its printed face is the box's +y side; the four edges and the back take one texel of the
+ * picture's card stock (`HOUSE_CARD_STOCK_PIXEL`). The printed face is told from the others by its normal.
+ */
+export const isHouseCardPrintedFace = (face: { normal: { y: number } } | null | undefined): boolean =>
+  !!face && face.normal.y > 0.5;
+/** The pixel of the card's picture, from its top left, that the edges and the back are coloured by: bare card stock outside the border. */
+export const HOUSE_CARD_STOCK_PIXEL = 3;
+/**
+ * The colour the card's four edges and its back are seen in: the colour their own material had while the card was
+ * six groups. The one material multiplies the stock texel by a colour held on each corner (`color`): 1 on the
+ * printed face, and on the edges and the back this colour over the stock's, so nothing seen changes.
+ */
+export const HOUSE_CARD_EDGE_COLOR = 0xd8c8a8;
 
 export interface HouseCardRaycastResult extends HouseCardHitResult {
   readonly hitMesh: boolean;
@@ -129,7 +144,7 @@ export const raycastHouseCard = (
     return { kind: "none", hitMesh: false };
   }
   if (
-    first.face?.materialIndex !== HOUSE_CARD_FACE_MATERIAL_INDEX ||
+    !isHouseCardPrintedFace(first.face) ||
     !first.uv ||
     !Number.isFinite(first.uv.x) ||
     !Number.isFinite(first.uv.y)
@@ -1322,39 +1337,58 @@ export const buildShopScene = (
     map: tex,
     roughness: 0.72,
     metalness: 0.0,
+    vertexColors: true,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
-  const cardEdgeMat = new THREE.MeshStandardMaterial({
-    color: 0xd8c8a8,
-    roughness: 0.72,
-    metalness: 0.0,
-  });
 
-  // Card mesh: top face (+Y) carries the printed menu texture; sides & bottom are card stock.
+  // Card mesh: one shape, one material, one picture, so one draw. The top face (+Y) carries the printed menu;
+  // the four edges and the back are given one texel of the picture's bare card stock, outside its border,
+  // times a colour on their corners that brings it to HOUSE_CARD_EDGE_COLOR, the colour they had before.
+  // On the rough tier it casts no shadow in the lamp's pass (it is 1.6 mm thick); on the film tier it does.
   const cardGeo = new THREE.BoxGeometry(CARD_WIDTH_M, CARD_THICKNESS_M, CARD_HEIGHT_M);
+  {
+    // BoxGeometry: six sides of four corners each, in the order +x, -x, +y, -y, +z, -z. The +y side keeps its 0..1.
+    const uv = cardGeo.getAttribute("uv") as THREE.BufferAttribute;
+    const su = (HOUSE_CARD_STOCK_PIXEL + 0.5) / pxW;
+    const sv = 1 - (HOUSE_CARD_STOCK_PIXEL + 0.5) / pxH;
+    // The colour on each corner, in the renderer's working (linear) colours: the edge's colour over the stock's.
+    const edge = new THREE.Color(HOUSE_CARD_EDGE_COLOR);
+    const stock = new THREE.Color(PALETTE.cardBg);
+    const tint = new Float32Array(uv.count * 3);
+    for (let i = 0; i < uv.count; i++) {
+      const printed = Math.floor(i / 4) === 2;
+      if (!printed) uv.setXY(i, su, sv);
+      tint[i * 3] = printed ? 1 : edge.r / stock.r;
+      tint[i * 3 + 1] = printed ? 1 : edge.g / stock.g;
+      tint[i * 3 + 2] = printed ? 1 : edge.b / stock.b;
+    }
+    uv.needsUpdate = true;
+    cardGeo.setAttribute("color", new THREE.BufferAttribute(tint, 3));
+    cardGeo.clearGroups();
+  }
   cardGeo.computeBoundingBox();
   cardGeo.computeBoundingSphere();
-  const cardMesh = new THREE.Mesh(cardGeo, [
-    cardEdgeMat,
-    cardEdgeMat,
-    cardFaceMat,
-    cardEdgeMat,
-    cardEdgeMat,
-    cardEdgeMat,
-  ]);
+  const cardMesh = new THREE.Mesh(cardGeo, cardFaceMat);
   cardMesh.name = "shop.house-card.lit";
-  cardMesh.castShadow = true;
+  cardMesh.castShadow = stage.tier !== "rough";
   cardMesh.receiveShadow = true;
   cardMesh.visible = false;
   group.add(cardMesh);
 
-  // Live active props spawned on the felt when bought via world.shop.bought.
+  // The shop's model of every bought thing (src/shop/things.ts), each at the pose of its thing in world.things
+  // (the lead's ruling B357: the table makes, slides and takes away every bought thing; the shop draws its model
+  // where the thing is, held or loose, and places none itself). One copy (the lead's rulings B408 and B421,
+  // point 3): while this scene is up it says so on the stage's root, and the table's draw passes over every
+  // thing that carries `data.bought`; taken down, it takes the word back and the table draws them again.
   const activePropsGroup = new THREE.Group();
   activePropsGroup.name = "shop.active.props";
   group.add(activePropsGroup);
-  const spawnedProps = new Map<string, THREE.Group>();
+  stage.root.userData.shopDrawsBought = true;
+  const thingModels = new Map<string, THREE.Group>();
+  let lastThings: readonly Thing[] = [];
+  let lastServe: World["shop"]["serve"] = null;
 
   // Optional bench-only 3D miniature shop props showcase (only built if ?shopbench=1).
   let benchOverride: ShopBenchOverride | null = null;
@@ -1447,29 +1481,33 @@ export const buildShopScene = (
 
   // For the capture tools (pipeline/look/bench/shop_tools): where a bought thing is put and how big it is,
   // so a tool can aim a camera at it. Read-only; play never calls it.
+  const thingForTools = (t: Thing | undefined) => {
+    if (!t || t.where === "away") return null;
+    const size = (Object.prototype.hasOwnProperty.call(KINDS, t.kind) ? KINDS[t.kind].size : [0, 0, 0]) as readonly [number, number, number];
+    return {
+      id: t.id,
+      kind: t.kind,
+      centre: [t.p[0], t.p[1], t.p[2]] as [number, number, number],
+      q: [t.q[0], t.q[1], t.q[2], t.q[3]] as [number, number, number, number],
+      size: [size[0], size[1], size[2]] as [number, number, number],
+      radius: Math.hypot(size[0], size[1], size[2]) / 2,
+      where: t.where,
+      heldBy: t.heldBy,
+      model: thingModels.has(t.id),
+    };
+  };
   const toolHandle = {
-    info: () => ({ slots: ACTIVE_PROP_SLOTS.length, feltY: TABLE.feltY }),
+    info: () => ({ models: thingModels.size, feltY: TABLE.feltY }),
     /** Where the card was drawn on the last frame: its middle in the room, and whether it was shown. */
     card: () => ({ shown: cardMesh.visible, centre: [cardMesh.position.x, cardMesh.position.y, cardMesh.position.z] as [number, number, number], scale: cardMesh.scale.x }),
-    /** The thing `id` as the `index`-th thing bought tonight: the middle of its box in the room and the radius of the ball around it. */
-    landing: (id: string, index = 0) => {
-      const slot = ACTIVE_PROP_SLOTS[Math.min(Math.max(0, Math.floor(index)), ACTIVE_PROP_SLOTS.length - 1)];
-      const mesh = buildShopPropMesh(id as ShopItemId);
-      if (!mesh) return null;
-      mesh.position.set(slot.x, TABLE.feltY, slot.z);
-      mesh.rotation.y = slot.yaw;
-      mesh.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(mesh);
-      const centre = box.getCenter(new THREE.Vector3());
-      const size = box.getSize(new THREE.Vector3());
-      disposeObject3D(mesh);
-      return {
-        slot: { x: slot.x, z: slot.z, yaw: slot.yaw },
-        centre: [centre.x, centre.y, centre.z] as [number, number, number],
-        size: [size.x, size.y, size.z] as [number, number, number],
-        radius: size.length() / 2,
-      };
-    },
+    /** The flare as it was drawn in the frame last drawn: its light, its smoke, how many puffs and sparks, and the burning end. */
+    flare: () => flareFx.last(),
+    /** The thing of the serve that is sliding in the frame last drawn, as the table has it in world.things. Null when none slides or the table has made none. */
+    sliding: () => (lastServe && lastServe.phase === "sliding" ? thingForTools(lastThings.find((t) => t.id === lastServe?.uid)) : null),
+    /** A thing of world.things by its id, in the frame last drawn: the middle of its box in the room, its kind's size, the radius of the ball around it, and whether the shop drew a model for it. */
+    thing: (id: string) => thingForTools(lastThings.find((t) => t.id === id)),
+    /** The ids of the things the shop drew a model for in the frame last drawn. */
+    models: () => [...thingModels.keys()],
   };
   if (typeof window !== "undefined") (window as unknown as { vrPokerShop?: unknown }).vrPokerShop = toolHandle;
 
@@ -1481,38 +1519,104 @@ export const buildShopScene = (
     }
   };
 
-  const syncActiveProps = (
-    safeBought: readonly { item: ShopItemId; tick: number }[],
-    hideForBench: boolean,
-  ): void => {
-    activePropsGroup.visible = !hideForBench;
-    const activeKeys = new Set<string>();
-    let spawnedAny = false;
-    safeBought.slice(0, ACTIVE_PROP_SLOTS.length).forEach((entry, idx) => {
-      const propKey = `${entry.item}:${entry.tick}:${idx}`;
-      activeKeys.add(propKey);
-      if (!spawnedProps.has(propKey)) {
-        const mesh = buildShopPropMesh(entry.item);
-        if (!mesh) return;
-        const slot = ACTIVE_PROP_SLOTS[idx];
-        mesh.position.set(slot.x, TABLE.feltY, slot.z);
-        mesh.rotation.y = slot.yaw;
-        activePropsGroup.add(mesh);
-        spawnedProps.set(propKey, mesh);
-        spawnedAny = true;
-      }
-    });
-    for (const [key, mesh] of spawnedProps.entries()) {
-      if (!activeKeys.has(key)) {
-        activePropsGroup.remove(mesh);
-        disposeObject3D(mesh);
-        spawnedProps.delete(key);
+  /**
+   * One of the shop's models, made the size of its thing's kind. The model is made small with its foot at its
+   * own origin (a miniature on a tray); the thing is the size the table's list of kinds gives it and its `p` is
+   * the middle of its box. One scale for all three directions, set by the kind's longest side. `userData.middle`
+   * is the point of the scaled model that is put at the thing's `p`: the middle of the model's box across and
+   * along, and half the kind's height above the model's foot, so that the model's foot is the box's foot and a
+   * thing that stands or lies on the felt neither sinks into it nor floats.
+   */
+  // The rough tier's small picture of roughness and metalness, one for all the bought things (src/shop/roughthing.ts).
+  const roughTable = makeRoughTable();
+  const buildThingModel = (t: Thing): THREE.Group | null => {
+    const item = (SHOP_MODEL_OF_KIND[t.kind] as ShopItemId | undefined) ?? null;
+    const row = KINDS[t.kind];
+    const model = buildShopKindMesh(t.kind, item, { shape: row.shape, size: row.size, colour: row.colour });
+    if (!model) return null;
+    model.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(model);
+    if (box.isEmpty()) return null;
+    const want = row.size;
+    // The lighter (B535, 1): the table's kind stands now (0.0684 x 0.0694 x 0.013 m, src/scenes/table/kinds.ts)
+    // and the model comes laid on its back with its lid toward -z. While the kind's box is taller than it is
+    // deep and the model lies, the model is turned up again, lid on top, to stand in its kind's box. Without
+    // this the lying model, 0.016 m high, was scaled until that height was the box's 0.0694 m: drawn
+    // 0.247 x 0.069 x 0.300 m (MEASURED by tests/shop.props3d.audit.test.ts and tests/shop.things3d.test.ts).
+    if (t.kind === "lighter" && want[1] > want[2]) {
+      const lying = box.getSize(new THREE.Vector3());
+      if (lying.y < lying.z) {
+        const up = new THREE.Matrix4().makeRotationX(Math.PI / 2);
+        for (const child of model.children) child.applyMatrix4(up);
+        model.updateMatrixWorld(true);
+        box.setFromObject(model);
       }
     }
-    if (spawnedAny) {
-      group.updateMatrixWorld(true);
+    const size = box.getSize(new THREE.Vector3());
+    const centre = box.getCenter(new THREE.Vector3());
+    const axis = want[0] >= want[1] && want[0] >= want[2] ? 0 : want[1] >= want[2] ? 1 : 2;
+    const have = size.getComponent(axis);
+    const k = have > 1e-6 ? want[axis] / have : 1;
+    model.scale.setScalar(k);
+    model.userData.thing = t.id;
+    model.userData.thingId = t.id;
+    model.userData.boughtUid = boughtUidOf(t);
+    model.userData.kind = t.kind;
+    model.userData.item = item;
+    model.userData.scale = k;
+    model.userData.middle = [centre.x * k, box.min.y * k + want[1] / 2, centre.z * k];
+    // The rough tier (B605, B656): the thing's solid shapes are one shape with one material, and whether it is
+    // drawn in the lamp's shadow pass is read from the one flag of src/shop/roughthing.ts. The film tier keeps
+    // the model as it was made, shape for shape.
+    if (stage.tier === "rough") {
+      const done = mergeThingForRough(model, roughTable, ROUGH_THINGS_CAST_SHADOW);
+      model.userData.roughJoined = done.joined;
+      model.userData.roughKept = done.kept;
     }
+    return model;
   };
+  const scratchMiddle = new THREE.Vector3();
+
+  const syncThings = (world: Readonly<World>, hideForBench: boolean): void => {
+    activePropsGroup.visible = !hideForBench;
+    lastThings = Array.isArray(world.things?.list) ? world.things.list : [];
+    lastServe = world.shop?.serve ?? null;
+    const list = drawnThings(lastThings);
+    let changed = false;
+    for (const t of list) {
+      let holder: THREE.Group | undefined = thingModels.get(t.id);
+      if (holder && holder.userData.kind !== t.kind) {
+        activePropsGroup.remove(holder);
+        disposeObject3D(holder);
+        thingModels.delete(t.id);
+        holder = undefined;
+      }
+      if (!holder) {
+        holder = buildThingModel(t) ?? undefined;
+        if (!holder) continue;
+        activePropsGroup.add(holder);
+        thingModels.set(t.id, holder);
+      }
+      const safeQ = sanitizeQuaternionTuple4(t.q);
+      const middle = holder.userData.middle as [number, number, number];
+      holder.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
+      scratchMiddle.set(middle[0], middle[1], middle[2]).applyQuaternion(holder.quaternion);
+      holder.position.set(t.p[0] - scratchMiddle.x, t.p[1] - scratchMiddle.y, t.p[2] - scratchMiddle.z);
+      changed = true;
+    }
+    if (thingModels.size > list.length) {
+      for (const [id, holder] of thingModels.entries()) {
+        if (list.some((t) => t.id === id)) continue;
+        activePropsGroup.remove(holder);
+        disposeObject3D(holder);
+        thingModels.delete(id);
+      }
+    }
+    if (changed) activePropsGroup.updateMatrixWorld(true);
+  };
+
+  // The struck flare's light, glare, sparks and smoke (world.shop.flare).
+  const flareFx = buildFlareFx(group, TABLE.feltY, cfg);
 
   return {
     group,
@@ -1560,7 +1664,8 @@ export const buildShopScene = (
         if (all18PropsItems) all18PropsItems.visible = isAll18;
         if (showBenchProps) propsGroup.updateMatrixWorld(true);
       }
-      syncActiveProps(activeBought, showBenchProps);
+      syncThings(world, showBenchProps);
+      flareFx.draw(showBenchProps ? ({ ...world, shop: { ...world.shop, flare: null } } as World) : world, _frame);
 
       const hc = benchOverride?.cardPose
         ? null
@@ -1618,8 +1723,22 @@ export const buildShopScene = (
       const effectiveHeldBy =
         benchOverride?.heldBy !== undefined ? benchOverride.heldBy : hc.heldBy;
 
-      if (effectiveHeldBy === "left" || effectiveHeldBy === "right") {
-        // Held in hand: tilt ergonomically toward the player's eyes while clearing fingers, palm, and table rim.
+      const inTheGrip =
+        benchOverride?.heldBy === undefined &&
+        (hc.heldBy === "left" || hc.heldBy === "right") &&
+        world.hands?.[hc.heldBy]?.holds === hc.id;
+      if (inTheGrip) {
+        // The hand has it (src/hands says so, and the table keeps the thing in the grip): the card is drawn
+        // where the thing is, so it is between the fingers and the fingertip of the other hand taps what it shows
+        // (src/shop/touch.ts places it the same way).
+        const safeP = clampInRoomTuple3(hc.p, OPEN_CARD_FELT_POSE.p);
+        const safeQ = sanitizeQuaternionTuple4(hc.q);
+        cardMesh.position.set(safeP[0], safeP[1], safeP[2]);
+        cardMesh.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
+        cardMesh.scale.setScalar(1);
+      } else if (effectiveHeldBy === "left" || effectiveHeldBy === "right") {
+        // Held with no grip to go by (a bench's override, a world made by hand): by the wrist alone, tilted
+        // toward the player's eyes while clearing fingers, palm, and table rim.
         const wrist = world.hands?.[effectiveHeldBy]?.wrist?.p as readonly [number, number, number];
         const eyePos: readonly [number, number, number] = [
           0,
@@ -1663,11 +1782,16 @@ export const buildShopScene = (
       cardMesh.visible = false;
       activePropsGroup.visible = false;
       syncStandInCardVisibility(false);
-      for (const mesh of spawnedProps.values()) {
-        activePropsGroup.remove(mesh);
-        disposeObject3D(mesh);
+      for (const holder of thingModels.values()) {
+        activePropsGroup.remove(holder);
+        disposeObject3D(holder);
       }
-      spawnedProps.clear();
+      thingModels.clear();
+      delete stage.root.userData.shopDrawsBought;
+      lastThings = [];
+      lastServe = null;
+      flareFx.dispose();
+      roughTable.dispose();
       disposeObject3D(group);
       // tex is already disposed via cardFaceMat.map inside disposeObject3D(group);
       // only dispose directly if it was detached from cardFaceMat.

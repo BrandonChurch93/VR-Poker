@@ -1,3 +1,4 @@
+// Where a bought thing lands is no longer promised here (the lead's rulings B367 and B381, point 2): a landed thing clear of every other thing at rest, no landing place under a resting hand and the slide's path through no thing are held by the table's tests/table.serve.promises.test.ts and tests/table.landing.test.ts, and by the shop's landing test against the table's orderLandings, owed as soon as the two branches are one.
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
@@ -6,21 +7,28 @@ import { DRAWN } from "../src/hands/draw";
 import { restPose } from "../src/hands/poses";
 import { JOINT_NAMES, jointsOf } from "../src/hands/skeleton";
 import { PLACES, SEATS, TABLE } from "../src/scenes/table/layout";
+import { CARD_PALETTE } from "../src/shop/card";
 import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
 import {
-  ACTIVE_PROP_SLOTS,
-  buildShopScene,
+  buildShopScene as buildShopSceneAlone,
   CARD_HEIGHT_M,
   CARD_THICKNESS_M,
   CARD_WIDTH_M,
   computeHeldCardPose,
   GRID_PRICE_FONT_RATIO,
+  HOUSE_CARD_EDGE_COLOR,
+  HOUSE_CARD_STOCK_PIXEL,
   HELD_CARD_PITCH_RAD,
   HELD_CARD_SCALE,
   OPEN_CARD_FELT_POSE,
 } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
 import { buildShopPropMesh, disposeObject3D, SHOWCASE_PROP_IDS } from "../src/shop/props3d";
+import { withTable } from "./shop.things-helper";
+
+// Every scene of this file is given the things of world.shop.bought before each draw, as the table's system
+// gives them in the game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself).
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 
 interface RecordedCanvas {
   canvas: HTMLCanvasElement;
@@ -224,8 +232,42 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     expect(geo.parameters.height).toBeCloseTo(CARD_THICKNESS_M, 5);
     expect(geo.parameters.depth).toBeCloseTo(CARD_HEIGHT_M, 5);
 
-    const mats = drawer.cardMesh.material as THREE.MeshStandardMaterial[];
-    expect(mats).toHaveLength(6);
+    // One material: one draw in the main pass. On the rough tier it casts no shadow, so it is not drawn in the
+    // lamp's pass (the lead's ruling B373).
+    expect(Array.isArray(drawer.cardMesh.material)).toBe(false);
+    expect(drawer.cardMesh.castShadow).toBe(true);
+    const rough = buildShopScene(makeStage("rough"), makeCtx(), { createCanvas: (w, h) => makeMockCanvas(w, h).canvas });
+    expect(Array.isArray(rough.cardMesh.material)).toBe(false);
+    expect(rough.cardMesh.castShadow).toBe(false);
+    // The printed face keeps the whole picture; the four edges and the back take one texel of its card stock.
+    const uv = rough.cardMesh.geometry.getAttribute("uv");
+    for (let i = 0; i < uv.count; i++) {
+      if (Math.floor(i / 4) === 2) continue;
+      expect(uv.getX(i)).toBe(Math.fround((HOUSE_CARD_STOCK_PIXEL + 0.5) / 512));
+      expect(uv.getY(i)).toBe(Math.fround(1 - (HOUSE_CARD_STOCK_PIXEL + 0.5) / Math.round(512 * (CARD_HEIGHT_M / CARD_WIDTH_M))));
+    }
+    expect([8, 9, 10, 11].map((i) => [uv.getX(i), uv.getY(i)]).flat().sort()).toEqual([0, 0, 0, 0, 1, 1, 1, 1]);
+    // The colour on each corner: 1 on the printed face, so the picture is seen as it is drawn; on the edges and
+    // the back, the stock texel times it is the colour those sides had as their own material (0xd8c8a8).
+    expect(HOUSE_CARD_EDGE_COLOR).toBe(0xd8c8a8);
+    expect((rough.cardMesh.material as THREE.MeshStandardMaterial).vertexColors).toBe(true);
+    const tint = rough.cardMesh.geometry.getAttribute("color");
+    expect(tint.count).toBe(uv.count);
+    const edge = new THREE.Color(HOUSE_CARD_EDGE_COLOR);
+    const stock = new THREE.Color(CARD_PALETTE.cardBg);
+    for (let i = 0; i < tint.count; i++) {
+      if (Math.floor(i / 4) === 2) {
+        expect([tint.getX(i), tint.getY(i), tint.getZ(i)]).toEqual([1, 1, 1]);
+        continue;
+      }
+      expect(tint.getX(i) * stock.r).toBeCloseTo(edge.r, 6);
+      expect(tint.getY(i) * stock.g).toBeCloseTo(edge.g, 6);
+      expect(tint.getZ(i) * stock.b).toBeCloseTo(edge.b, 6);
+    }
+    rough.dispose();
+    expect((drawer.cardMesh.geometry as THREE.BufferGeometry).groups).toHaveLength(0);
+    const mats = [drawer.cardMesh.material as THREE.MeshStandardMaterial];
+    expect(mats).toHaveLength(1);
     for (const m of mats) {
       expect(m).toBeInstanceOf(THREE.MeshStandardMaterial);
       expect(m.emissive.getHex()).toBe(0x000000);
@@ -505,59 +547,14 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     drawer.dispose();
   });
 
-  it("places all ACTIVE_PROP_SLOTS flush on the felt and clear of pot, glasses, chips, cards, ashtray, hands, and house card", () => {
-    expect(ACTIVE_PROP_SLOTS.length).toBeGreaterThanOrEqual(8);
-
-    // Every showcase prop has local bounding-box base flush on y = 0 so feltY sits without floating or sinking
+  it("every one of the eighteen models has its foot at its own origin, so a model set on a top neither floats nor sinks", () => {
+    // Where a bought thing lands is the table's to choose (the lead's ruling B357); what is the shop's is that
+    // each model's lowest point is at y = 0 of the model, which is what puts its foot on the foot of its thing's box.
     for (const id of SHOWCASE_PROP_IDS) {
       const prop = buildShopPropMesh(id);
       const box = new THREE.Box3().setFromObject(prop);
       expect(Math.abs(box.min.y)).toBeLessThanOrEqual(0.002);
       disposeObject3D(prop);
-    }
-
-    const leftRest = restPose("left", config);
-    const rightRest = restPose("right", config);
-    const hazards: Array<{ name: string; x: number; z: number; minClear: number }> = [
-      { name: "pot", x: 0, z: 0, minClear: 0.19 },
-      { name: "open_house_card", x: OPEN_CARD_FELT_POSE.p[0], z: OPEN_CARD_FELT_POSE.p[2], minClear: 0.16 },
-      { name: "left_hand", x: leftRest.p[0], z: leftRest.p[2], minClear: 0.18 },
-      { name: "right_hand", x: rightRest.p[0], z: rightRest.p[2], minClear: 0.18 },
-    ];
-    for (const place of PLACES) {
-      if (place.on !== "felt" || place.id === "pot") continue;
-      const minClear =
-        place.id === "whiskey_bottle"
-          ? 0.13
-          : place.id === "ashtray" || place.id === "house_card"
-            ? 0.11
-            : 0.085;
-      if (place.parts.length > 0) {
-        for (let pi = 0; pi < place.parts.length; pi++) {
-          const part = place.parts[pi];
-          hazards.push({ name: `${place.id}[${pi}]`, x: part.at[0], z: part.at[1], minClear });
-        }
-      } else {
-        hazards.push({ name: place.id, x: place.at[0], z: place.at[1], minClear });
-      }
-    }
-
-    for (let i = 0; i < ACTIVE_PROP_SLOTS.length; i++) {
-      const s = ACTIVE_PROP_SLOTS[i];
-      // Inside felt with margin from wooden rail
-      expect(Math.hypot(s.x, s.z)).toBeLessThan(TABLE.feltRadius - 0.05);
-
-      // Pairwise separation between prop slots
-      for (let j = i + 1; j < ACTIVE_PROP_SLOTS.length; j++) {
-        const o = ACTIVE_PROP_SLOTS[j];
-        expect(Math.hypot(s.x - o.x, s.z - o.z)).toBeGreaterThanOrEqual(0.14);
-      }
-
-      // Clearance against every felt hazard in PLACES + pot + resting hands + open card
-      for (const h of hazards) {
-        const d = Math.hypot(s.x - h.x, s.z - h.z);
-        expect(d, `slot ${i} (${s.x}, ${s.z}) too close to ${h.name}`).toBeGreaterThanOrEqual(h.minClear);
-      }
     }
   });
 
@@ -582,7 +579,7 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     expect(drawer.activePropsGroup.children).toHaveLength(0);
 
     // Buying tonic + boombox spawns 2 distinct 3D prop groups at distinct felt positions
-    world.shop.bought.push({ item: "tonic", tick: 10 }, { item: "boombox", tick: 42 });
+    world.shop.bought.push({ uid: "bought.1", item: "tonic", tick: 10 }, { uid: "bought.2", item: "boombox", tick: 42 });
     drawer.draw(world, frame, state, 120);
     expect(drawer.activePropsGroup.children).toHaveLength(2);
     expect(drawer.activePropsGroup.children[0].name).toBe("shop.prop.tonic");
@@ -594,7 +591,7 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
 
     // Spy on geometry & material disposal before clearing/disposing
     const cardGeoDispose = vi.spyOn(drawer.cardMesh.geometry, "dispose");
-    const faceMat = (drawer.cardMesh.material as THREE.MeshStandardMaterial[])[2];
+    const faceMat = drawer.cardMesh.material as THREE.MeshStandardMaterial;
     const texDispose = vi.spyOn(faceMat.map!, "dispose");
 
     // Clearing bought list (new night) removes spawned props
@@ -603,7 +600,7 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     expect(drawer.activePropsGroup.children).toHaveLength(0);
 
     // Re-spawn one prop and verify full drawer.dispose()
-    world.shop.bought.push({ item: "camera", tick: 100 });
+    world.shop.bought.push({ uid: "bought.1", item: "camera", tick: 100 });
     drawer.draw(world, frame, state, 160);
     expect(drawer.activePropsGroup.children).toHaveLength(1);
 

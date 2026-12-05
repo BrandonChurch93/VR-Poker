@@ -1,0 +1,291 @@
+// The lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3). No call is made here. What is held: how
+// the rows without a voice become units (a `sequence` moment one scene, a row answered with its replies one scene,
+// every other row alone); the order (the most plays in a night for each credit first, an exchange at the place of
+// its most played line); that no row is in two units; that a shop row not on the lead's list holds its unit; the
+// walk to a ceiling; the share of a night with a voice; and the job's guard (the ceiling, the order, one take of
+// every unit before any second).
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+// @ts-expect-error a plain module with no types
+import { unitState } from "../pipeline/sound/lib/plan.mjs";
+// @ts-expect-error a plain module with no types
+import { REST9, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay } from "../pipeline/sound/lib/rest.mjs";
+// @ts-expect-error a plain module with no types
+import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
+// @ts-expect-error a plain module with no types
+import { restNow, tagsBilled } from "../pipeline/sound/restplan.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+type L = Record<string, string>;
+type Unit = { key: string; how: string; ids: string[]; keep: string[]; characters: number; credits: number; plays: number; place: number; held: string[]; mostPlayed: string };
+const line = (id: string, speaker: string, v4: string, part = id[0]) => ({ id, part, block: id.split(".")[0], speaker, kind: "line", text: v4, spoken: v4, v4 });
+const play = (id: string, n: number, kind = "line") => ({ id, kind, playsANight: { first: n, later: n, doing: n } });
+const moment = (id: string, playAs: string, ids: string[], reply_to: string | null = null) => ({ id, play: playAs, reply_to, entries: ids.map((x) => ({ id: x })) });
+
+// A small script: two calls of the game, one exchange of three rows, one row answered by two replies, a shop row.
+const lines = [
+  line("A1.01", "Sal", "[brisk] Ante up."), // 16 characters
+  line("A1.02", "Sal", "[brisk] Ante up, gentlemen."), // 27
+  line("D1.01", "Sal", "[dry] You again."), // 16
+  line("D1.02", "Donnie", "[loud] Me again!"), // 16
+  line("D1.03", "Vince", "[flat] Him again."), // 17
+  line("A4.07", "Sal", "[plain] Who dealt?"), // 18
+  line("A4.09", "Vince", "[flat] You did."), // 15
+  line("A4.10", "Donnie", "[loud] He did!"), // 14
+  line("G1.01", "Sal", "[warm] Nice watch."), // 18
+  line("G1.02", "Sal", "[warm] Nice hat."), // 16
+];
+const moments = [
+  moment("A1.m01", "pick", ["A1.01", "A1.02"]),
+  moment("D1.m01", "sequence", ["D1.01", "D1.02", "D1.03"]),
+  moment("A4.m02", "pick", ["A4.07"]),
+  moment("A4.m03", "pick", ["A4.09", "A4.10"], "A4.07"),
+  moment("G1.m01", "pick", ["G1.01", "G1.02"]),
+];
+const plays = [play("A1.01", 8), play("A1.02", 1), play("D1.01", 2), play("D1.02", 2), play("D1.03", 2), play("A4.07", 3), play("A4.09", 1.5), play("A4.10", 1.5), play("G1.01", 0.5), play("G1.02", 0)];
+const make = (over: Partial<{ voiced: Set<string>; shop: Set<string>; maxCharacters: number }> = {}) =>
+  restUnits({ lines, moments, plays, voiced: new Set<string>(), shop: new Set(["G1.01", "G1.02"]), price: 0.5, maxCharacters: 2000, ...over }) as Unit[];
+const bought = (rows: L[], key: string, planned: number, charged: number, tail = "kept x.wav; checks passed", why = `${REST9.reason}: take 1 of 1`): L[] => {
+  const p = planRow(rows, { time_mt: "Dec 5, 2026, 1:00:00 AM MT", row_id: key, kind: "voice", model: "eleven_v4", seconds_or_characters: "20", planned_credits: String(planned), note: `${why}; one line alone` });
+  return closeRow(p.rows, p.index, { charged, accountRemaining: 1, note: tail });
+};
+
+describe("the rows without a voice as units", () => {
+  it("a sequence is one scene; a row answered and its replies are one scene; every other row is alone", () => {
+    const u = make();
+    const by = Object.fromEntries(u.map((x) => [x.key, x]));
+    expect(by["rest.D1.m01"].how).toBe("scene");
+    expect(by["rest.D1.m01"].ids).toEqual(["D1.01", "D1.02", "D1.03"]);
+    expect(by["rest.A4.m03"].ids).toEqual(["A4.07", "A4.09", "A4.10"]);
+    expect(by["A1.01"].how).toBe("line");
+    expect(by["A1.01"].ids).toEqual(["A1.01"]);
+    // The row answered is in its replies' scene and in no unit of its own.
+    expect(by["A4.07"]).toBeUndefined();
+  });
+
+  it("no row is in two units, and every row without a voice is in one", () => {
+    const kept = make().flatMap((x) => x.keep);
+    expect(new Set(kept).size).toBe(kept.length);
+    expect([...kept].sort()).toEqual(lines.map((l) => l.id).sort());
+  });
+
+  it("a unit's characters are the texts as sent, and its credits those times the price, rounded up", () => {
+    const by = Object.fromEntries(make().map((x) => [x.key, x]));
+    expect(by["A1.01"].characters).toBe(16);
+    expect(by["A1.01"].credits).toBe(8);
+    expect(by["rest.D1.m01"].characters).toBe(16 + 16 + 17);
+    expect(by["rest.D1.m01"].credits).toBe(Math.ceil(49 * 0.5));
+  });
+
+  it("a row with a voice is left out of what is kept; a scene whose rows all have one is no unit", () => {
+    const some = Object.fromEntries(make({ voiced: new Set(["D1.02", "A1.01"]) }).map((x) => [x.key, x]));
+    expect(some["A1.01"]).toBeUndefined();
+    // The scene still sends the voiced row, so the men answer each other, and keeps only the two without a voice.
+    expect(some["rest.D1.m01"].ids).toEqual(["D1.01", "D1.02", "D1.03"]);
+    expect(some["rest.D1.m01"].keep).toEqual(["D1.01", "D1.03"]);
+    const none = make({ voiced: new Set(["D1.01", "D1.02", "D1.03"]) });
+    expect(none.find((x) => x.key === "rest.D1.m01")).toBeUndefined();
+  });
+
+  it("the order: the most plays in a night for each credit first; an exchange stands at the place of its most played line", () => {
+    const u = make();
+    // A1.01: 8 plays over 8 credits = 1. The reply scene: its most played row is A4.07, 3 plays over 9 credits.
+    // The sequence: 2 plays over 8 credits (D1.01 alone). A1.02: 1 over 14. G1.01: 0.5 over 9. G1.02: 0.
+    expect(u.map((x) => x.key)).toEqual(["A1.01", "rest.A4.m03", "rest.D1.m01", "A1.02", "G1.01", "G1.02"]);
+    expect(u[1].mostPlayed).toBe("A4.07");
+    expect(u[1].place).toBeCloseTo(3 / 9, 9);
+    expect(u[2].place).toBeCloseTo(2 / 8, 9);
+    expect(u[2].plays).toBeCloseTo(6, 9);
+  });
+
+  it("plays in a night are the mean of the table's three kinds of night", () => {
+    expect(playsOf({ playsANight: { first: 1, later: 2, doing: 6 } })).toBeCloseTo(3, 9);
+    expect(playsOf(undefined)).toBe(0);
+  });
+
+  it("a shop row that is not on the lead's list holds its unit; a scene over a request's characters is held", () => {
+    const u = make({ shop: new Set(["G1.01"]) });
+    expect(u.find((x) => x.key === "G1.01")!.held).toEqual([]);
+    expect(u.find((x) => x.key === "G1.02")!.held[0]).toContain("not on the lead's list");
+    const small = make({ maxCharacters: 40 });
+    expect(small.find((x) => x.key === "rest.D1.m01")!.held[0]).toContain("over elevenlabs.dialogueMaxCharacters");
+  });
+});
+
+describe("the walk to a ceiling, and the share of a night", () => {
+  it("buys down the order while a unit fits; one that does not fit is passed over; a held or unspoken unit is never bought", () => {
+    const u = make({ shop: new Set(["G1.02"]) }); // G1.01 is held; G1.02 has no plays
+    const w = restWalk(u, 40);
+    // 8, then the reply scene (24), then the sequence (25) does not fit in 40; A1.02 (14) does not fit either: 8 + 24 = 32.
+    expect(w.buy.map((x: Unit) => x.key)).toEqual(["A1.01", "rest.A4.m03"]);
+    expect(w.credits).toBe(32);
+    expect(w.over.map((x: Unit) => x.key)).toEqual(["rest.D1.m01", "A1.02"]);
+    expect(w.held.map((x: Unit) => x.key)).toEqual(["G1.01"]);
+    expect(w.unplayed.map((x: Unit) => x.key)).toEqual(["G1.02"]);
+    // With 46: the sequence does not fit after 32, the cheaper line further down does.
+    expect(restWalk(u, 46).buy.map((x: Unit) => x.key)).toEqual(["A1.01", "rest.A4.m03", "A1.02"]);
+    // What is charged already counts.
+    expect(restWalk(u, 40, 30).buy.map((x: Unit) => x.key)).toEqual(["A1.01"]);
+  });
+
+  it("the share is the plays of rows with a voice over all plays, for one kind of night; a cue is not counted", () => {
+    const table = [...plays, play("D1.c1", 5, "cue")];
+    const s = shareVoiced(table, new Set(["A1.01", "D1.c1"]), "first");
+    expect(s.plays).toBeCloseTo(21.5, 9);
+    expect(s.withVoice).toBeCloseTo(8, 9);
+    expect(s.share).toBeCloseTo(8 / 21.5, 9);
+  });
+});
+
+describe("the job's guard", () => {
+  const u = make();
+  const first = u[0];
+  it("lets the order's next unit through, and no other", () => {
+    expect(rest9Guard([], first, u, first.credits).ok).toBe(true);
+    const no = rest9Guard([], u[2], u, u[2].credits);
+    expect(no.ok).toBe(false);
+    expect(no.why).toContain("the order's next unit is A1.01");
+  });
+
+  it("a row of this job is known by its reason, and its charge is counted; other rows are not", () => {
+    const rows = bought(bought([], "A1.01", 8, 7), "peanut.note", 73, 72, "kept y.wav", "another job");
+    expect(isRest9Row(rows[0])).toBe(true);
+    expect(isRest9Row(rows[1])).toBe(false);
+    expect(rest9Charged(rows)).toBe(7);
+  });
+
+  it("one take of every unit before any second: a unit with its take is refused, and the next one is the order's next", () => {
+    const rows = bought([], "A1.01", 8, 7);
+    expect(rest9Guard(rows, first, u, first.credits).why).toContain("one take of every line before any second take");
+    expect(rest9Guard(rows, u[1], u, u[1].credits).ok).toBe(true);
+  });
+
+  it("refuses a call that would take the job over its ceiling, and a held unit", () => {
+    const g = rest9Guard(bought([], "A1.01", 8, 7), u[1], u, u[1].credits, { ceiling: 30 });
+    expect(g.ok).toBe(false);
+    expect(g.why).toContain("7 of its 30 charged");
+    const held = make({ shop: new Set<string>() }).find((x) => x.key === "G1.01")!;
+    expect(rest9Guard([], held, u, held.credits).why).toContain("is held");
+    expect(REST9.ceiling).toBe(7500);
+  });
+
+  it("a second take: only for a unit that missed a check, only once, only after the whole first pass", () => {
+    const missed = bought([], "A1.01", 8, 7, "kept x.wav; check not passed: words heard");
+    // The first pass is not over.
+    expect(rest9Guard(missed, first, u, 8, { second: "words heard" }).why).toContain("the first pass is not over");
+    // Two rows alone may have it before the pass is over, on the lead's word (B612 (4)); each once, and only after a missed check.
+    expect(REST9.secondOnTheLeadsWord.keys).toEqual(["F1.31", "F1.05", "A6.18"]);
+    for (const key of REST9.secondOnTheLeadsWord.keys) {
+      const named = { ...first, key };
+      const one = bought([], key, 20, 20, "kept x.wav; check not passed: stop-start");
+      const g = rest9Guard(one, named, u, 20, { second: "stop-start" });
+      expect(g.ok, key).toBe(true);
+      expect(g.note, key).toContain("before the first pass is over on the lead's word (the lead's mails B612 (4) and B637 (1), Dec 5, 2026)");
+      expect(rest9Guard(bought([], key, 20, 20, "kept x.wav; checks passed"), named, u, 20, { second: "x" }).why, key).toContain("missed no check");
+      expect(rest9Guard(bought(one, key, 20, 20, g.note), named, u, 20, { second: "x" }).why, key).toContain("has had its one second take");
+      expect(rest9Guard(one, named, u, 20, { second: "x", ceiling: 30 }).ok, key).toBe(false);
+    }
+    // With every other unit that has plays bought, it is allowed, once.
+    let rows = missed;
+    for (const x of u.slice(1, 5)) rows = bought(rows, x.key, x.credits, x.credits);
+    const ok = rest9Guard(rows, first, u, 8, { second: "words heard" });
+    expect(ok.ok).toBe(true);
+    // Its note begins as every remake's does, so that the rules that read the ledger know it for one.
+    expect(ok.note).toMatch(/^remake of take 1 of 1: words heard; /);
+    expect(isRest9Row({ note: ok.note })).toBe(true);
+    expect(unitState(bought(rows, "A1.01", 8, 7, "kept x2.wav; checks passed", ok.note), "A1.01", "voice", 1).state).toBe("bought");
+    const twice = bought(rows, "A1.01", 8, 7, "kept x2.wav; checks passed", ok.note);
+    expect(rest9Guard(twice, first, u, 8, { second: "again" }).why).toContain("has had its one second take");
+    // A unit that missed nothing has no second take.
+    expect(rest9Guard(rows, u[1], u, u[1].credits, { second: "a wish" }).why).toContain("missed no check");
+  });
+
+  it("a failed call that kept nothing has one retry, and a unit with its take has none", () => {
+    const failed = bought([], "A1.01", 8, 0, "failed call: HTTP 500, no answer");
+    expect(rest9Guard(failed, first, u, 8).why).toContain("has its take in the ledger");
+    const ok = rest9Guard(failed, first, u, 8, { retry: "HTTP 500" });
+    expect(ok.ok).toBe(true);
+    expect(ok.note).toMatch(/^retry of take 1 of 1: HTTP 500; /);
+    expect(isRest9Row({ note: ok.note })).toBe(true);
+    const again = bought(failed, "A1.01", 8, 0, "failed call: HTTP 500, no answer", ok.note);
+    expect(rest9Guard(again, first, u, 8, { retry: "once more" }).why).toContain("has had its 1 retry");
+    expect(rest9Guard(bought([], "A1.01", 8, 7), first, u, 8, { retry: "a wish" }).why).toContain("has its take");
+    expect(rest9Guard([], first, u, 8, { retry: "a wish" }).why).toContain("no failed call");
+  });
+
+  it("B514: a charge more than 10 in 100 over the plan's number stops every further call", () => {
+    const dear = bought([], "A1.01", 10, 12);
+    expect(rest9Guard(dear, u[1], u, u[1].credits).why).toContain("more than 10 in 100 over");
+    const near = bought([], "A1.01", 10, 11);
+    expect(rest9Guard(near, u[1], u, u[1].credits).ok).toBe(true);
+  });
+});
+
+describe("the plan on the real files", () => {
+  const now = restNow();
+  const units = now.units as Unit[];
+  it("every id of the lead's shop list is a row of the script", () => {
+    const ids = new Set((now.lines as { id: string }[]).map((l) => l.id));
+    expect([...now.shop].filter((id) => !ids.has(id as string))).toEqual([]);
+    expect(now.shop.size).toBe(122);
+  });
+
+  it("every row without a voice is in one unit and no row is in two; no unit is held; none is over a request's characters", () => {
+    const kept = units.flatMap((x) => x.keep);
+    expect(new Set(kept).size).toBe(kept.length);
+    const none = (now.lines as { id: string; kind: string }[]).filter((l) => !now.voiced.has(l.id)).map((l) => l.id);
+    expect([...kept].sort()).toEqual([...none].sort());
+    expect(units.filter((x) => x.held.length)).toEqual([]);
+    expect(Math.max(...units.map((x) => x.characters))).toBeLessThanOrEqual(now.config.elevenlabs.dialogueMaxCharacters);
+  });
+
+  it("the table of plays was made on this tree's script", () => {
+    const { createHash } = require("node:crypto") as typeof import("node:crypto");
+    expect(now.table.sources["script/lines.json"]).toBe(createHash("sha256").update(readFileSync(join(root, "script/lines.json"))).digest("hex"));
+    expect(now.table.rows).toHaveLength(now.lines.length);
+  });
+
+  it("the order goes down by plays for each credit, and what the ceiling buys stays inside it", () => {
+    // The rows with no word that the lead ordered first (B582 (1), B591; tests/sound.noword.test.ts) stand at the
+    // head in his order; after them the order goes down by plays for each credit, as before.
+    const head = units.filter((u) => (u as Unit & { first: number | null }).first !== null).length;
+    expect(units.slice(head).every((u) => (u as Unit & { first: number | null }).first === null)).toBe(true);
+    for (let i = head + 1; i < units.length; i++) expect(units[i].place).toBeLessThanOrEqual(units[i - 1].place + 1e-12);
+    const w = restWalk(units, REST9.ceiling, 0);
+    expect(w.credits).toBeLessThanOrEqual(REST9.ceiling);
+    // Nothing that no night speaks is bought, but the rows the lead ordered first (the bodies laugh to them).
+    expect(w.buy.every((x: Unit) => x.plays > 0 || (x as Unit & { first: number | null }).first !== null)).toBe(true);
+  });
+
+  it("the tags' characters are billed: every kept voice call was charged its characters sent times 0.44, to the nearest credit", () => {
+    const t = tagsBilled(now.ledger);
+    expect(t.calls).toBeGreaterThanOrEqual(40);
+    expect(t.asRounded044).toBe(t.calls);
+    expect(t.ledgerCountsSent).toBe(t.calls);
+    expect(t.perOutside.most / t.perOutside.least).toBeGreaterThan(2);
+  });
+});
+
+describe("a row that is in the list is not taken out before its replacement is in (B626 (a))", () => {
+  it("a take that passes ships; a row in the list whose take does not pass, or that is held, stays with its old file; a row not in the list stays out", () => {
+    expect(shipOrStay({ inList: true, passes: true, held: false })).toBe(B626.ships);
+    expect(shipOrStay({ inList: false, passes: true, held: false })).toBe(B626.ships);
+    expect(shipOrStay({ inList: true, passes: false, held: false })).toBe(B626.stays);
+    expect(shipOrStay({ inList: true, passes: true, held: true })).toBe(B626.stays);
+    expect(shipOrStay({ inList: false, passes: false, held: false })).toBe(B626.out);
+    expect(shipOrStay({ inList: false, passes: true, held: true })).toBe(B626.out);
+  });
+
+  it("ship asks it before it takes a row's files and entry away", () => {
+    const src = readFileSync(join(root, "pipeline/sound/sound.mjs"), "utf8");
+    const at = src.indexOf("if (shipOrStay({ inList, passes: sceneOk.get(scene), held }) === B626.stays)");
+    expect(at).toBeGreaterThan(0);
+    const removes = src.indexOf("m.voice = m.voice.filter((v) => v.id !== id);", at);
+    expect(removes).toBeGreaterThan(at);
+    // Nothing between the question and the removal takes a file away, and the question ends in `continue`.
+    expect(src.slice(at, removes)).toContain("continue;");
+    expect(src.slice(0, at).lastIndexOf("fs.rmSync(path.join(P.ship, set.name, \"voice\"")).toBeLessThan(src.slice(0, at).lastIndexOf("if (!sceneOk.get(scene) || held) {"));
+  });
+});

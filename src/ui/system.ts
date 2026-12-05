@@ -2,15 +2,17 @@
 // reads the talk, the hands and the game and writes which captions show and where they hang, whether
 // the help is open, the name of the player's hand, and which screen the page is on.
 // init and step run with no browser; the drawing is in words3d.ts, loaded only by build.
+import { copy } from "../copy";
+import { readingFocusTarget, stepReadingFocus, type FocusRamp } from "../capture/focus";
 import type { ManName } from "../game/events";
-import { standIn } from "../core/parts";
-import type { ShowcaseConfig } from "../core/config";
-import type { Caption, Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
-import { headBox } from "../scenes/sal/puppet/api";
-import { captionParts } from "../talk/captions";
+import { look, type ShowcaseConfig } from "../core/config";
+import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
+import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
+import { KINDS } from "../scenes/table/kinds";
+import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
-import { captionSize } from "./cards";
-import { boxOfPlacement, eyesView, placeCaption, stillGood, stillInView, turn, type Box, type PlacerInput } from "./placer";
+import { captionSize, handNameSize } from "./cards";
+import { boxOfPlacement, eyesView, placeCaption, stillGood, stillInView, turn, turnedTo, type Box, type Placement, type PlacerInput } from "./placer";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -25,6 +27,103 @@ const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
  * asks it of the tick that is drawn, one on from the tick being stepped.
  */
 export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => headBox(world, man, c);
+
+/** Extract both face boxes and hand/fan obstacle boxes from a single `manPose` pass per man (3 poses total instead of 9). */
+const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { faces: Box[]; obstacles: Box[] } => {
+  const faces: Box[] = [];
+  const obstacles: Box[] = [];
+  for (const man of MEN) {
+    const p = manPose(world, man, c);
+    const hr = p.headRadius * 1.2;
+    faces.push({
+      min: [p.head[0] - hr, p.head[1] - hr, p.head[2] - hr],
+      max: [p.head[0] + hr, p.head[1] + hr, p.head[2] + hr],
+    });
+    const limb = 0.027 * (p.headRadius / CHARACTERS[man].build.headTop);
+    const handRad = limb * 1.2;
+    const hands: [Vec3, string | null][] = [
+      [p.handL, p.holdsL],
+      [p.handR, p.holdsR],
+    ];
+    for (const [hp, holds] of hands) {
+      const holdingCards = holds === "cards" || holds === "card";
+      const r = Math.max(handRad, holdingCards ? 0.075 : 0.055);
+      const topExtra = holdingCards ? 0.07 : 0;
+      obstacles.push({
+        min: [hp[0] - r, hp[1] - r, hp[2] - r],
+        max: [hp[0] + r, hp[1] + r + topExtra, hp[2] + r],
+      });
+    }
+  }
+  for (const thing of world.things.list) {
+    if (thing.where === "away") continue;
+    const spot = thing.data.spot;
+    if (thing.kind === "card") {
+      if (thing.owner === "You") continue;
+      if (spot !== "fan" && thing.where !== "hand" && thing.where !== "man") continue;
+      const pad = 0.055;
+      obstacles.push({
+        min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
+        max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+      });
+      continue;
+    }
+    if (thing.where !== "table") continue;
+    // B420 (2): keep captions clear of the lying ranking card, pot stacks/bills/rolls, and served order items in orderLandings.
+    const isRankingCard = thing.kind === "ranking_card";
+    const isPotMoney =
+      (thing.kind === "stack" || thing.kind === "bill" || thing.kind === "roll") &&
+      (spot === "pot" || thing.owner === "pot" || Math.hypot(thing.p[0], thing.p[2]) < 0.28);
+    const inOrderLanding =
+      thing.p[0] >= -0.51 && thing.p[0] <= 0.51 && thing.p[2] >= -0.101 && thing.p[2] <= 0.29;
+    const isServedOrder =
+      thing.kind === "house_card" ||
+      thing.data.order != null ||
+      thing.data.served != null ||
+      (inOrderLanding && thing.kind !== "stack" && thing.kind !== "bill" && thing.kind !== "roll");
+    if (!isRankingCard && !isPotMoney && !isServedOrder) continue;
+    const sz = KINDS[thing.kind]?.size ?? [0.08, 0.08, 0.08];
+    const hx = Math.max(0.025, sz[0] * 0.5 + 0.008);
+    const hy = Math.max(0.012, sz[1] * 0.5 + 0.008);
+    const hz = Math.max(0.025, sz[2] * 0.5 + 0.008);
+    obstacles.push({
+      min: [thing.p[0] - hx, thing.p[1] - hy, thing.p[2] - hz],
+      max: [thing.p[0] + hx, thing.p[1] + hy, thing.p[2] + hz],
+    });
+  }
+  return { faces, obstacles };
+};
+
+/** Boxes around every man's two hands and every man's held card/fan (B401 1d, Fault 5). */
+export const menHandsAndFansBoxes = (world: Readonly<World>, c: ShowcaseConfig): Box[] => menFacesAndObstacles(world, c).obstacles;
+
+/** Boxes around the player's own left & right hands (wrist + palm/fingers) and any player-held card (B555 4c). */
+const playerHandObstacles = (world: Readonly<World>): Box[] => {
+  const out: Box[] = [];
+  const r = 0.065;
+  for (const side of ["left", "right"] as const) {
+    const h = world.hands[side];
+    if (!h?.wrist) continue;
+    const wp = h.wrist.p;
+    const fwd = turn([0, 0, -0.09], h.wrist.q);
+    const palm: Vec3 = [wp[0] + fwd[0], wp[1] + fwd[1], wp[2] + fwd[2]];
+    for (const pt of [wp, palm]) {
+      out.push({
+        min: [pt[0] - r, pt[1] - r, pt[2] - r],
+        max: [pt[0] + r, pt[1] + r, pt[2] + r],
+      });
+    }
+  }
+  for (const thing of world.things.list) {
+    if (thing.where !== "hand") continue;
+    const pad = 0.065;
+    out.push({
+      min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
+      max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+    });
+  }
+  return out;
+};
 
 /** The box around the player's cards, wherever they are; null when he has none on the table or in his hands. */
 export const playerCardsBox = (world: Readonly<World>): Box | null => {
@@ -44,24 +143,161 @@ export const playerCardsBox = (world: Readonly<World>): Box | null => {
   return box;
 };
 
-/** Is the watch's face turned to the eyes? The watch sits on the back of the left wrist, whose own y axis points out of it. */
-const watchIsUp = (world: Readonly<World>, eye: Vec3): boolean => {
+/** Angle in degrees between the left watch dial's face normal (+y in wrist space) and the eye. */
+export const watchAngleDeg = (world: Readonly<World>, eye: Vec3): number => {
   const wrist = world.hands.left.wrist;
   const out = turn([0, 1, 0], wrist.q);
   const to: Vec3 = [eye[0] - wrist.p[0], eye[1] - wrist.p[1], eye[2] - wrist.p[2]];
   const l = Math.hypot(to[0], to[1], to[2]);
-  if (l <= 0) return false;
-  const cos = (out[0] * to[0] + out[1] * to[1] + out[2] * to[2]) / l;
-  return cos >= Math.cos((ui.watch.upWithinDegrees * Math.PI) / 180);
+  if (l <= 0) return 180;
+  const cos = Math.max(-1, Math.min(1, (out[0] * to[0] + out[1] * to[1] + out[2] * to[2]) / l));
+  return (Math.acos(cos) * 180) / Math.PI;
+};
+
+/** Is the watch's face turned to the eyes? The watch sits on the back of the left wrist, whose own y axis points out of it. */
+const watchIsUp = (world: Readonly<World>, eye: Vec3): boolean => watchAngleDeg(world, eye) <= ui.watch.upWithinDegrees;
+
+/** Per-world help-card forearm-fold state (Fault 6, B401 4a), kept internal to the UI unit without changing UiSlice. */
+const helpFoldMap = new WeakMap<object, { foldedDown: boolean; foldSince: number }>();
+export const helpFoldStateOf = (world: Readonly<World>): { foldedDown: boolean; foldSince: number } => {
+  let st = helpFoldMap.get(world);
+  if (!st) {
+    st = { foldedDown: false, foldSince: 0 };
+    helpFoldMap.set(world, st);
+  }
+  return st;
 };
 
 /** The rows of a caption, parted from its text. */
 export const captionRows = (caption: Pick<Caption, "text">): string[] => caption.text.split("\n");
 
+/** Cached caption parts and max plate size per spoken line (depends only on lineId, startTick, endTick, and config). */
+interface CachedLineInfo {
+  parts: CaptionPart[];
+  texts: string[];
+  maxW: number;
+  maxH: number;
+}
+const lineInfoCache = new Map<string, CachedLineInfo>();
+const getLineInfo = (lineId: string, startTick: number, endTick: number, c: ShowcaseConfig): CachedLineInfo | null => {
+  const key = `${lineId}|${startTick}|${endTick}|${c.captions.charactersPerLine}|${c.captions.maxLines}|${c.captions.textHeightDegrees}`;
+  const hit = lineInfoCache.get(key);
+  if (hit) return hit;
+  const row = LINE.get(lineId);
+  if (!row) return null;
+  const parts = captionParts(lineId, startTick, endTick, c);
+  const texts: string[] = [];
+  let maxW = 0;
+  let maxH = 0;
+  for (const p of parts) {
+    const rows = p.rows.map(([from, to]) => row.spoken.slice(from, to));
+    texts.push(rows.join("\n"));
+    const s = captionSize(rows, c);
+    if (s.widthCaps > maxW) maxW = s.widthCaps;
+    if (s.heightCaps > maxH) maxH = s.heightCaps;
+  }
+  const info: CachedLineInfo = { parts, texts, maxW, maxH };
+  if (lineInfoCache.size > 256) lineInfoCache.clear();
+  lineInfoCache.set(key, info);
+  return info;
+};
+
+/** Per-world caption placement state: active slide targets and last full pose-check signature so steady captions don't re-solve poses every tick. */
+interface WorldUiCache {
+  slideTargets: Map<string, { target: Placement; startedTick: number }>;
+  lastCheckTick: number;
+  headP: Vec3;
+  headQ: Quat;
+  actionsKey: string;
+  linesKey: string;
+  cardsSig: string;
+  rankingOpenLinear: number;
+  refusalTurnKey: string;
+  refusalCount: number;
+  refusalText: string | null;
+  refusalUntilTick: number;
+  focusRamp: FocusRamp;
+}
+const uiCacheMap = new WeakMap<object, WorldUiCache>();
+const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
+  let c = uiCacheMap.get(world);
+  if (!c) {
+    c = {
+      slideTargets: new Map(),
+      lastCheckTick: -999,
+      headP: [0, 0, 0],
+      headQ: [0, 0, 0, 1],
+      actionsKey: "",
+      linesKey: "",
+      cardsSig: "",
+      rankingOpenLinear: 0,
+      refusalTurnKey: "",
+      refusalCount: 0,
+      refusalText: null,
+      refusalUntilTick: -1,
+      focusRamp: { blend: 0, nearM: 1.25 },
+    };
+    uiCacheMap.set(world, c);
+  }
+  return c;
+};
+
 const init = (world: World, ctx: Ctx): void => {
   // The capture switch (config captions.captureSwitch) may already have been set on the slice; it is kept.
   const on = world.ui ? world.ui.captionsOn : ctx.config.captions.on;
   world.ui = { captionsOn: on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
+  (world.ui as { rankingOpen?: number; refusalLine?: string | null; focus?: FocusRamp }).rankingOpen = 0;
+  (world.ui as { rankingOpen?: number; refusalLine?: string | null; focus?: FocusRamp }).refusalLine = null;
+  (world.ui as { rankingOpen?: number; refusalLine?: string | null; focus?: FocusRamp }).focus = { blend: 0, nearM: 1.25 };
+  uiCacheMap.set(world, {
+    slideTargets: new Map(),
+    lastCheckTick: -999,
+    headP: [0, 0, 0],
+    headQ: [0, 0, 0, 1],
+    actionsKey: "",
+    linesKey: "",
+    cardsSig: "",
+    rankingOpenLinear: 0,
+    refusalTurnKey: "",
+    refusalCount: 0,
+    refusalText: null,
+    refusalUntilTick: -1,
+    focusRamp: { blend: 0, nearM: 1.25 },
+  });
+  helpFoldMap.set(world, { foldedDown: false, foldSince: 0 });
+};
+
+const MAX_SLIDE_DEG_PER_TICK = 0.75; // <= 45 deg/s; never jumps (> 1 deg in one tick), B405 item 4
+
+const slidePlacement = (
+  eye: Vec3,
+  from: NonNullable<Caption["place"]>,
+  to: { p: Vec3; q: [number, number, number, number]; widthM: number; heightM: number; atEdge: boolean },
+  tick: number,
+  maxDeg = MAX_SLIDE_DEG_PER_TICK,
+): NonNullable<Caption["place"]> => {
+  const ax = from.p[0] - eye[0];
+  const ay = from.p[1] - eye[1];
+  const az = from.p[2] - eye[2];
+  const bx = to.p[0] - eye[0];
+  const by = to.p[1] - eye[1];
+  const bz = to.p[2] - eye[2];
+  const la = Math.hypot(ax, ay, az);
+  const lb = Math.hypot(bx, by, bz);
+  if (la < 1e-6 || lb < 1e-6) return { ...to, sinceTick: tick };
+  const dot = Math.max(-1, Math.min(1, (ax * bx + ay * by + az * bz) / (la * lb)));
+  const deg = (Math.acos(dot) * 180) / Math.PI;
+  if (deg <= maxDeg) return { ...to, sinceTick: tick };
+  const t = maxDeg / deg;
+  const p: Vec3 = [
+    from.p[0] + (to.p[0] - from.p[0]) * t,
+    from.p[1] + (to.p[1] - from.p[1]) * t,
+    from.p[2] + (to.p[2] - from.p[2]) * t,
+  ];
+  const q = turnedTo(p, eye);
+  const widthM = from.widthM + (to.widthM - from.widthM) * t;
+  const heightM = from.heightM + (to.heightM - from.heightM) * t;
+  return { p, q, widthM, heightM, atEdge: to.atEdge, sinceTick: tick };
 };
 
 const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
@@ -72,9 +308,29 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
 
   // The watch: one press opens the help, the next closes it.
   const presses = world.hands.presses;
+  const foldSt = helpFoldStateOf(world);
   if (presses.includes(PRESS_HELP)) {
     u.helpOpen = !u.helpOpen;
     u.helpSince = tick;
+    if (u.helpOpen) {
+      const ang = watchAngleDeg(world, inputs.head.p);
+      foldSt.foldedDown = ang > 40;
+      foldSt.foldSince = tick;
+    } else {
+      foldSt.foldedDown = false;
+      foldSt.foldSince = tick;
+    }
+  } else if (u.helpOpen) {
+    // Fault 6 (B401 4a): outside the reading pose (> 40 deg off the eye) the card folds flat along the forearm;
+    // inside 30 deg it stands again (0.25 s each way). helpOpen and handName do not change.
+    const ang = watchAngleDeg(world, inputs.head.p);
+    if (!foldSt.foldedDown && ang > 40) {
+      foldSt.foldedDown = true;
+      foldSt.foldSince = tick;
+    } else if (foldSt.foldedDown && ang < 30) {
+      foldSt.foldedDown = false;
+      foldSt.foldSince = tick;
+    }
   }
   // The hands say what a fingertip rests on and since when (world.hands.more.watch); the ui only shows it.
   const watch = world.hands.more ? world.hands.more.watch : null;
@@ -86,66 +342,256 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   // The name of his hand shows under the fan while the help is open (kit/02-SUBJECT.md, Help). The game names it.
   u.handName = u.helpOpen && view ? view.seats.You.handName : null;
 
+  // B485 (2, 3): Folded ranking card hinge (0 closed on table, 1 open in hand), eased 0.25 s each way.
+  // Written to world.ui.rankingOpen (our own slice per src/core/CONTRACT.md); table/draw.ts reads it.
+  const rkThing = world.things.list.find((t) => t.kind === "ranking_card");
+  const rkHeld = rkThing ? rkThing.where === "hand" : false;
+  const rkRate = 1 / Math.max(1, Math.round(0.25 * c.clock.tickHz));
+  const cache = uiCacheOf(world);
+  cache.rankingOpenLinear = Math.max(0, Math.min(1, cache.rankingOpenLinear + (rkHeld ? rkRate : -rkRate)));
+  const s = cache.rankingOpenLinear;
+  (u as { rankingOpen?: number }).rankingOpen = s * s * (3 - 2 * s);
+
+  // B397 (d): Refusal line — shown for 3 s at the hand-name plate's place after two refused moves in one turn;
+  // never shown on the first refusal; per-turn count resets when the turn passes.
+  const turnKey = `${view?.handNumber ?? 0}|${view?.stage ?? ""}|${world.game.pending?.actor ?? ""}|${world.game.pending?.what ?? ""}`;
+  const turnPassed =
+    (cache.refusalTurnKey !== "" && turnKey !== cache.refusalTurnKey) ||
+    world.game.happenings.some(
+      (h) =>
+        h.kind === "hand_started" ||
+        h.kind === "hand_ended" ||
+        h.kind === "turn_started" ||
+        h.kind === "draw_turn_started" ||
+        ((h.kind === "move" || h.kind === "cards_swapped" || h.kind === "ante_paid") && h.seat === "You"),
+    );
+  cache.refusalTurnKey = turnKey;
+  if (turnPassed) {
+    cache.refusalCount = 0;
+    cache.refusalText = null;
+    cache.refusalUntilTick = -1;
+  }
+  const refusalTicks = Math.max(1, Math.round(3 * ctx.clock.tickHz));
+  for (const h of world.game.happenings) {
+    if (h.kind !== "move_refused") continue;
+    cache.refusalCount += 1;
+    if (cache.refusalCount >= 2) {
+      cache.refusalText = copy.world.refusal[h.reason] ?? copy.world.refusal.not_now;
+      cache.refusalUntilTick = tick + refusalTicks;
+    }
+  }
+  (u as { refusalLine?: string | null }).refusalLine =
+    cache.refusalText !== null && tick < cache.refusalUntilTick ? cache.refusalText : null;
+
+  // B542 (2) & B550 (3): Dynamic thin-lens reading focus (0.2 s to raised watch/help or looked-at player card, 0.2 s back).
+  const focusTarget = readingFocusTarget(world, Boolean(cache.focusRamp.heldEngaged));
+  (u as { focus?: FocusRamp }).focus = stepReadingFocus(
+    cache.focusRamp,
+    focusTarget.depthM,
+    ctx.clock.tickHz,
+    focusTarget.heldEngaged,
+  );
+
   // Captions: every spoken line being said shows the part of its words that is due now.
   const before = u.captions;
   const now: Caption[] = [];
   if (u.captionsOn && world.talk.speaking.length) {
-    standIn("table.words.captions");
-    // The view that is drawn: the head of this tick, as the capture aims its camera (Decision B29).
-    const eyes = eyesView(inputs.head, c);
-    // The men as they are drawn: this step's men, read at the tick the engine moves on to when the step ends
-    // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
-    const drawn = { ...world, tick: tick + 1 };
-    const faces = MEN.map((man) => faceBox(drawn, man, c));
-    const cards = playerCardsBox(world);
-    // Two men may speak at once: a caption that already hangs keeps its place first, then each new
-    // one is hung clear of the faces, the cards and every caption hung before it.
-    const due: { caption: Caption; input: PlacerInput }[] = [];
+    const cache = uiCacheOf(world);
+    const slideTargets = cache.slideTargets;
+    // Resolve active caption parts first (cheap cached lookup; avoids calling `manPose` when captions are steady).
+    const active: { caption: Caption; maxW: number; maxH: number; partIdx: number }[] = [];
+    let linesKey = "";
+    let allPlaced = true;
     for (const line of world.talk.speaking) {
       if (line.what !== "line" || (line.cutTick !== null && tick >= line.cutTick)) continue;
-      const row = LINE.get(line.lineId);
-      if (!row) continue;
-      const part = captionParts(line.lineId, line.startTick, line.endTick, c).find((p) => tick >= p.startTick && tick < p.endTick);
-      if (!part) continue;
-      const text = part.rows.map(([from, to]) => row.spoken.slice(from, to)).join("\n");
-      const input: PlacerInput = { view: eyes, speaker: faces[MEN.indexOf(line.speaker)], faces, cards, ...captionSize(text.split("\n"), c) };
-      const old = before.find((b) => b.lineId === line.lineId && b.fromTick === part.startTick);
-      due.push({ caption: { lineId: line.lineId, speaker: line.speaker, text, fromTick: part.startTick, toTick: part.endTick, place: old?.place ?? null }, input });
+      const info = getLineInfo(line.lineId, line.startTick, line.endTick, c);
+      if (!info) continue;
+      const partIdx = info.parts.findIndex((p) => tick >= p.startTick && tick < p.endTick);
+      if (partIdx < 0) continue;
+      const part = info.parts[partIdx];
+      const text = info.texts[partIdx];
+      const old = before.find((b) => b.lineId === line.lineId);
+      const place = old?.place ?? null;
+      if (!place) allPlaced = false;
+      linesKey += `${line.lineId}:${partIdx}|`;
+      active.push({
+        caption: { lineId: line.lineId, speaker: line.speaker, text, fromTick: part.startTick, toTick: part.endTick, place },
+        maxW: info.maxW,
+        maxH: info.maxH,
+        partIdx,
+      });
     }
-    // A caption stays where it hangs in the room. It is hung again only when it would leave the view
-    // or come to lie over a face, the cards or another caption, or when its words change.
-    const taken: Box[] = [];
-    const kept = new Map<Caption, NonNullable<Caption["place"]>>();
-    for (const d of due) {
-      const old = d.caption.place;
-      if (old && stillGood({ ...d.input, taken }, old)) taken.push(boxOfPlacement(old));
-      else {
-        if (old) kept.set(d.caption, old);
-        d.caption.place = null;
+    if (active.length > 0) {
+      const hp = inputs.head.p;
+      const hq = inputs.head.q;
+      const headMoved =
+        Math.abs(hp[0] - cache.headP[0]) > 1e-4 ||
+        Math.abs(hp[1] - cache.headP[1]) > 1e-4 ||
+        Math.abs(hp[2] - cache.headP[2]) > 1e-4 ||
+        Math.abs(hq[0] - cache.headQ[0]) > 1e-4 ||
+        Math.abs(hq[1] - cache.headQ[1]) > 1e-4 ||
+        Math.abs(hq[2] - cache.headQ[2]) > 1e-4 ||
+        Math.abs(hq[3] - cache.headQ[3]) > 1e-4;
+      const mSal = world.men.Sal;
+      const mVince = world.men.Vince;
+      const mDonnie = world.men.Donnie;
+      const actionsKey = `${mSal.action}|${mVince.action}|${mDonnie.action}`;
+      const anyActing = mSal.action !== "idle" || mVince.action !== "idle" || mDonnie.action !== "idle";
+      const cards = playerCardsBox(world);
+      const cardsSig = cards
+        ? `${Math.round(cards.min[0] * 100)},${Math.round(cards.min[1] * 100)},${Math.round(cards.min[2] * 100)},${Math.round(cards.max[0] * 100)},${Math.round(cards.max[1] * 100)},${Math.round(cards.max[2] * 100)}`
+        : "";
+      const checkInterval = anyActing ? 3 : 6;
+      const needCheck =
+        !allPlaced ||
+        slideTargets.size > 0 ||
+        headMoved ||
+        linesKey !== cache.linesKey ||
+        actionsKey !== cache.actionsKey ||
+        cardsSig !== cache.cardsSig ||
+        tick - cache.lastCheckTick >= checkInterval;
+
+      if (!needCheck) {
+        for (const a of active) now.push(a.caption);
+      } else {
+        cache.lastCheckTick = tick;
+        cache.headP = [hp[0], hp[1], hp[2]];
+        cache.headQ = [hq[0], hq[1], hq[2], hq[3]];
+        cache.actionsKey = actionsKey;
+        cache.linesKey = linesKey;
+        cache.cardsSig = cardsSig;
+
+        // The view that is drawn: the head of this tick, as the capture aims its camera (Decision B29).
+        const eyes = eyesView(inputs.head, c);
+        // The men as they are drawn: this step's men, read at the tick the engine moves on to when the step ends
+        // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
+        const drawn = { ...world, tick: tick + 1 };
+        const { faces, obstacles } = menFacesAndObstacles(drawn, c);
+        // Two men may speak at once: a caption that already hangs keeps its place first, then each new
+        // one is hung clear of the faces, the men's hands and held fans, the player's cards and every caption hung before it.
+        const due: { caption: Caption; input: PlacerInput }[] = active.map((a) => ({
+          caption: a.caption,
+          input: {
+            view: eyes,
+            speaker: faces[MEN.indexOf(a.caption.speaker)],
+            faces,
+            obstacles,
+            cards,
+            widthCaps: a.maxW,
+            heightCaps: a.maxH,
+          },
+        }));
+        // Prune slide targets for lines no longer speaking.
+        if (slideTargets.size > 0) {
+          const activeIds = new Set(due.map((d) => d.caption.lineId));
+          for (const id of slideTargets.keys()) if (!activeIds.has(id)) slideTargets.delete(id);
+        }
+        // A caption stays where it hangs in the room. It is hung again only when it would leave the view
+        // or come to lie over a face, the cards or another caption, or when its words change.
+        const taken: Box[] = [];
+        const kept = new Map<Caption, NonNullable<Caption["place"]>>();
+        for (const d of due) {
+          const old = d.caption.place;
+          if (old && stillGood({ ...d.input, taken }, old)) {
+            taken.push(boxOfPlacement(old));
+            slideTargets.delete(d.caption.lineId);
+          } else {
+            if (old) kept.set(d.caption, old);
+            d.caption.place = null;
+          }
+        }
+        for (const d of due) {
+          if (!d.caption.place) {
+            const old = kept.get(d.caption);
+            const cached = old ? slideTargets.get(d.caption.lineId) : undefined;
+            // Reuse an in-flight slide target if it is still clear of all faces/obstacles/taken boxes;
+            // only re-run `placeCaption` when the caption first comes up or its target is no longer clear.
+            let found: Placement;
+            let slideSince = cached ? cached.startedTick : tick;
+            if (cached && !cached.target.forced && stillGood({ ...d.input, taken }, cached.target)) {
+              found = cached.target;
+            } else {
+              found = placeCaption({ ...d.input, taken }, c);
+              if (!found.forced) slideTargets.set(d.caption.lineId, { target: found, startedTick: slideSince });
+              else slideTargets.delete(d.caption.lineId);
+            }
+            if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
+            else if (old && stillInView(d.input.view, old)) {
+              const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
+              d.caption.place = stillInView(d.input.view, stepped)
+                ? stepped
+                : { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
+            } else {
+              slideTargets.delete(d.caption.lineId);
+              d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
+            }
+            taken.push(boxOfPlacement(d.caption.place));
+          }
+          now.push(d.caption);
+        }
       }
-    }
-    for (const d of due) {
-      if (!d.caption.place) {
-        // Every caption gets a place (the placer never gives none). When the view has no free place the
-        // placer gives the one that covers least; a caption that already hangs in the view then stays where
-        // it hangs rather than being hung again every tick.
-        const found = placeCaption({ ...d.input, taken }, c);
-        const old = kept.get(d.caption);
-        if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
-        else d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
-        taken.push(boxOfPlacement(d.caption.place));
-      }
-      now.push(d.caption);
     }
   }
   u.captions = now;
+
+  // B555 (4): Refusal plate uses the caption's own placer at look.lens.focusM, >= 24 px above 720 bottom,
+  // and clear of every face, man's hand, player hand, held card, and active caption.
+  const activeRefusal = (u as { refusalLine?: string | null }).refusalLine ?? null;
+  if (activeRefusal) {
+    const eyes = eyesView(inputs.head, c);
+    const drawn = { ...world, tick: tick + 1 };
+    const { faces, obstacles } = menFacesAndObstacles(drawn, c);
+    const pHands = playerHandObstacles(world);
+    const cards = playerCardsBox(world);
+    const taken = now.filter((cap) => cap.place).map((cap) => boxOfPlacement(cap.place!));
+    const size = handNameSize(activeRefusal);
+    const anchor: Box = {
+      min: [-0.001, c.seat.tableHeightM + 0.28, -0.45],
+      max: [0.001, c.seat.tableHeightM + 0.282, -0.448],
+    };
+    const baseInput: PlacerInput = {
+      view: eyes,
+      speaker: anchor,
+      faces,
+      obstacles: [...obstacles, ...pHands],
+      cards,
+      taken,
+      widthCaps: size.widthCaps,
+      heightCaps: size.heightCaps,
+      distanceM: look.lens.focusM,
+      bottomMarginDegrees: 3.0,
+    };
+    let placed = placeCaption(baseInput, c);
+    if (placed.forced) {
+      // If table props (pot/served orders) leave no free slot, guarantee zero overlap with faces, hands, and held cards.
+      const handsOnly: Box[] = [...pHands];
+      for (const man of MEN) {
+        const p = manPose(drawn, man, c);
+        const limb = 0.027 * (p.headRadius / CHARACTERS[man].build.headTop);
+        for (const [hp, holds] of [[p.handL, p.holdsL], [p.handR, p.holdsR]] as [Vec3, string | null][]) {
+          const holdingCards = holds === "cards" || holds === "card";
+          const r = Math.max(limb * 1.2, holdingCards ? 0.075 : 0.055);
+          const topExtra = holdingCards ? 0.07 : 0;
+          handsOnly.push({
+            min: [hp[0] - r, hp[1] - r, hp[2] - r],
+            max: [hp[0] + r, hp[1] + r + topExtra, hp[2] + r],
+          });
+        }
+      }
+      placed = placeCaption({ ...baseInput, obstacles: handsOnly }, c);
+    }
+    (u as { refusalPlace?: Placement | null }).refusalPlace = placed;
+  } else {
+    (u as { refusalPlace?: Placement | null }).refusalPlace = null;
+  }
 };
 
 // The drawing, in a browser only: the file with three.js in it is loaded by build and by nothing else.
-let words: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
+let words: { draw(world: Readonly<World>, frame: FrameInfo): void; ready: Promise<void> } | null = null;
 const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const { buildWords } = await import("./words3d");
   words = buildWords(stage, ctx);
+  await words.ready;
 };
 const draw = (world: Readonly<World>, frame: FrameInfo): void => {
   if (words) words.draw(world, frame);

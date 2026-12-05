@@ -35,7 +35,15 @@ export interface Places {
   cigarTip: P3 | null;
   mount: P3;
   forward: P3;
+  /** Seated reach at a forward lean about spine_1 (matching push-a-bet.3; B368). */
+  reach: {
+    leanDeg: number;
+    shoulder: { L: P3; R: P3 };
+    palmM: number;
+    fingertipM: number;
+  };
 }
+export const REACH_LEAN_DEG = 25;
 const round = (n: number): number => Math.round(n * 1e4) / 1e4;
 const p3 = (v: THREE.Vector3): P3 => [round(v.x), round(v.y), round(v.z)];
 const at = (o: THREE.Object3D): THREE.Vector3 => o.getWorldPosition(new THREE.Vector3());
@@ -77,17 +85,52 @@ export const placesOf = (man: BuiltSal, from: { body: string; head: string }): P
     const most = Math.max(...far);
     return room.filter((_v, i) => far[i]! > most / 2);
   };
-  const upper = lip("mouthRollUpper");
-  const lower = lip("mouthRollLower");
-  const mean = (vs: THREE.Vector3[]): THREE.Vector3 => vs.reduce((sum, v) => sum.add(v), new THREE.Vector3()).multiplyScalar(1 / vs.length);
-  // Between the lips: midway from the upper lip's middle to the lower's. At the front: moved along his forward to the lips' foremost point.
-  const mouth = mean(upper).add(mean(lower)).multiplyScalar(0.5);
-  const front = Math.max(...[...upper, ...lower].map((v) => v.dot(forward)));
-  mouth.addScaledVector(forward, front - mouth.dot(forward));
+  const namedMouth = man.head.root.getObjectByName("mouth") ?? man.head.root.getObjectByName("lips");
+  let mouth: THREE.Vector3;
+  if (namedMouth) {
+    mouth = at(namedMouth);
+  } else {
+    const upper = lip("mouthRollUpper");
+    const lower = lip("mouthRollLower");
+    const mean = (vs: THREE.Vector3[]): THREE.Vector3 => vs.reduce((sum, v) => sum.add(v), new THREE.Vector3()).multiplyScalar(1 / vs.length);
+    // Between the lips: midway from the upper lip's middle to the lower's. At the front: moved along his forward to the lips' foremost point.
+    mouth = mean(upper).add(mean(lower)).multiplyScalar(0.5);
+    const front = Math.max(...[...upper, ...lower].map((v) => v.dot(forward)));
+    mouth.addScaledVector(forward, front - mouth.dot(forward));
+  }
   const tip = cigarTipOf(man.head);
+  // Seated reach at REACH_LEAN_DEG forward lean about spine_1 (matching sal.action.push-a-bet.3; B368).
+  const boneAt = (name: string): THREE.Vector3 => {
+    const o = man.body.root.getObjectByName(name);
+    if (!o) throw new Error(`sal:places: missing bone ${name}`);
+    return at(o);
+  };
+  const spine1 = boneAt("spine_1");
+  const leanAxis = new THREE.Vector3(1, 0, 0);
+  const leanRad = (REACH_LEAN_DEG * Math.PI) / 180;
+  const leanShoulder = (side: "L" | "R"): THREE.Vector3 =>
+    boneAt(`upper_arm_${side}`).sub(spine1).applyAxisAngle(leanAxis, leanRad).add(spine1);
+  const armReach = (side: "L" | "R"): { palm: number; fingertip: number } => {
+    const ua = boneAt(`upper_arm_${side}`);
+    const fa = boneAt(`forearm_${side}`);
+    const ha = boneAt(`hand_${side}`);
+    const m1 = boneAt(`middle_1_${side}`);
+    const m2 = boneAt(`middle_2_${side}`);
+    const m3 = boneAt(`middle_3_${side}`);
+    const palm = ua.distanceTo(fa) + fa.distanceTo(ha) + ha.distanceTo(m1);
+    return { palm, fingertip: palm + m1.distanceTo(m2) + m2.distanceTo(m3) };
+  };
+  const reachL = armReach("L");
+  const reachR = armReach("R");
+  const reach = {
+    leanDeg: REACH_LEAN_DEG,
+    shoulder: { L: p3(leanShoulder("L")), R: p3(leanShoulder("R")) },
+    palmM: round(Math.min(reachL.palm, reachR.palm)),
+    fingertipM: round(Math.min(reachL.fingertip, reachR.fingertip)),
+  };
   return {
     about:
-      "Made by `npm run sal:places` from the built files. Do not edit by hand. Where the built Sal's points are in the room at rest, for code that must know them on a machine that does not hold the files (the engine; the lead, B205). eyes: midway between the two eyeballs' own points. mouth: midway between the middle of the upper lip and of the lower (a lip: the skin's points that mouthRollUpper or mouthRollLower moves more than half its greatest move), moved along his forward to the lips' foremost point. head: the middle of the box round the head file's skin (the mesh that carries the shapes) and the distance from it to the skin's farthest point. grip: the body file's hold points sal_hold_L and sal_hold_R. cigarTip: the cigar's far end, in his mouth. mount: where the head hangs on the body. tests/scene.sal.places.test.ts holds this file equal to the tool to 1 mm where the files are.",
+      "Made by `npm run sal:places` from the built files. Do not edit by hand. Where the built Sal's points are in the room at rest, for code that must know them on a machine that does not hold the files (the engine; the lead, B205). eyes: midway between the two eyeballs' own points. mouth: midway between the middle of the upper lip and of the lower (a lip: the skin's points that mouthRollUpper or mouthRollLower moves more than half its greatest move), moved along his forward to the lips' foremost point. head: the middle of the box round the head file's skin (the mesh that carries the shapes) and the distance from it to the skin's farthest point. grip: the body file's hold points sal_hold_L and sal_hold_R. cigarTip: the cigar's far end, in his mouth. mount: where the head hangs on the body. reach: the two shoulders at a 25 deg forward lean about spine_1 (matching push-a-bet.3), the palm reach (upper_arm -> forearm -> hand -> middle_1) and the fingertip reach (through middle_3; B368). tests/scene.sal.places.test.ts holds this file equal to the tool to 1 mm where the files are.",
     pose: "step 0 of sal.action.idle-at-the-table.1 (the home pose), seated by config seat, the face player's face at tick 0 of an empty table with no turn of the head or the shoulders and no breath",
     from,
     eyes: p3(eyes),
@@ -97,6 +140,7 @@ export const placesOf = (man: BuiltSal, from: { body: string; head: string }): P
     cigarTip: tip ? (cigarTipNow(man.head, tip).map(round) as P3) : null,
     mount: p3(at(man.body.mount)),
     forward: p3(forward),
+    reach,
   };
 };
 const sha256 = (file: string): string => createHash("sha256").update(readFileSync(file)).digest("hex");

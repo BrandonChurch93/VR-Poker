@@ -1,0 +1,177 @@
+{
+  "made": "Dec 4, 2026, 8:21 PM MT",
+  "agent": "lead",
+  "commit": "3d639befd08368e54d3ccccd5fe5fb9dc2ee4b62",
+  "configSha256": "750a2e1e2652662e1c975cb28768d3d79a6a9fdecdfd747fb312ec23ab7959b5",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the hands' fixed test view near_glass",
+  "marks": null,
+  "tier": "rough",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "handsDir": "/home/user/workspace/VR-Poker/out/work/hands_pass27/files/film",
+  "smallShadows": false,
+  "view": "near_glass",
+  "page": "seat",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      0,
+      0.86,
+      0.05
+    ],
+    "fov": 70
+  },
+  "mmPerPx": null,
+  "note": "the glass held 0.3 m from the eye",
+  "hands": [
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          0.13407615595399208,
+          1.088082797093769,
+          0.6621534299249184
+        ],
+        "q": [
+          -0.16245984811645314,
+          0.16245984811645317,
+          -0.6881909602355867,
+          0.6881909602355868
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.152,
+        0.3135,
+        0.33725,
+        0.30875,
+        0.26599999999999996
+      ],
+      "around": 1,
+      "grip": "glass",
+      "gripName": "whiskey glass",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "glass",
+          "deepestMm": 5.98,
+          "pointsOver1mm": 1263,
+          "pointsWithin20mm": 32060,
+          "deepestInHandMm": [
+            -16.6,
+            -49.5,
+            -41.8
+          ],
+          "deepestAtRestMm": [
+            -53.6,
+            -0.7,
+            -47.9
+          ],
+          "deepestBone": "thumb-phalanx-proximal",
+          "pointsOver1mmByBone": {
+            "thumb-phalanx-proximal": 1031,
+            "thumb-phalanx-distal": 181,
+            "thumb-metacarpal": 51
+          }
+        }
+      ],
+      "joints": {
+        "wrist": [
+          0.13408,
+          1.08808,
+          0.66215
+        ],
+        "thumb-tip": [
+          0.05071,
+          1.09719,
+          0.67221
+        ],
+        "index-finger-tip": [
+          0.04836,
+          1.12208,
+          0.57033
+        ],
+        "middle-finger-tip": [
+          0.03769,
+          1.09708,
+          0.5692
+        ],
+        "ring-finger-tip": [
+          0.04881,
+          1.07208,
+          0.5707
+        ],
+        "pinky-finger-tip": [
+          0.06851,
+          1.04958,
+          0.5765
+        ],
+        "middle-finger-phalanx-proximal": [
+          0.10188,
+          1.09708,
+          0.59775
+        ]
+      }
+    }
+  ],
+  "things": [
+    {
+      "kind": "glass",
+      "shape": "disc",
+      "size": [
+        0.078,
+        0.085,
+        0.078
+      ],
+      "pose": {
+        "p": [
+          0.04999999999999999,
+          1.078582797093769,
+          0.6214569927344222
+        ],
+        "q": [
+          0,
+          0.22975292054736118,
+          0,
+          0.9732489894677301
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "calls": 149,
+    "triangles": 326061,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 130,
+    "textures": 40,
+    "programs": 46,
+    "perSample": {
+      "calls": 147,
+      "triangles": 326057
+    }
+  },
+  "seconds": 29.3
+}

@@ -1,0 +1,66 @@
+{
+  "made": "Dec 5, 2026, 12:06 AM MT",
+  "commit": "224097ec6254ff42f10e120645bdca8c413a07c7",
+  "changes": 0,
+  "what": "table proof",
+  "file": "crop_v1_rough_lamp1.jpg",
+  "sha256": "1aaa326d290c2e4ddea60608690efad7e4a8c83ff9c17348e1e3f8b8d3f1adea",
+  "left": "the build, the lamp on, 3x",
+  "right": "approved picture V1, drawn with the lamp on, 3x (a /tmp copy; sha256 417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26)",
+  "zoom": 3,
+  "resample": "bicubic",
+  "tier": "rough",
+  "view": "room.v1",
+  "lamp": "the lamp on",
+  "boxes": [
+    {
+      "what": "the bottle and two glasses",
+      "buildBoxAt2720": [
+        1679,
+        829,
+        420,
+        460
+      ],
+      "approvedBoxAt2720": [
+        1500,
+        690,
+        420,
+        460
+      ],
+      "approvedBoxScaledToTheBuildBox": false
+    },
+    {
+      "what": "a whiskey glass (build: the glass at the left seat; approved: the player's)",
+      "buildBoxAt2720": [
+        850,
+        873,
+        220,
+        250
+      ],
+      "approvedBoxAt2720": [
+        1870,
+        1280,
+        220,
+        250
+      ],
+      "approvedBoxScaledToTheBuildBox": false
+    },
+    {
+      "what": "the ashtray",
+      "buildBoxAt2720": [
+        988,
+        1126,
+        320,
+        180
+      ],
+      "approvedBoxAt2720": [
+        440,
+        1170,
+        320,
+        180
+      ],
+      "approvedBoxScaledToTheBuildBox": false
+    }
+  ],
+  "stillCommit": "224097ec"
+}

@@ -1,0 +1,93 @@
+{
+ "id": "A6.70",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A6.70",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.70.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, no regret] Fold.",
+ "scene": {
+  "file": "audio/voice/source/A6.70.take1.wav",
+  "start": 0.16,
+  "end": 1.11
+ },
+ "seconds": 0.95,
+ "words": {
+  "start": 0.587,
+  "end": 0.88
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.162,
+   "end": 0.162
+  },
+  {
+   "c": "F",
+   "start": 0.162,
+   "end": 0.303
+  },
+  {
+   "c": "o",
+   "start": 0.303,
+   "end": 0.364
+  },
+  {
+   "c": "l",
+   "start": 0.364,
+   "end": 0.465
+  },
+  {
+   "c": "d",
+   "start": 0.465,
+   "end": 0.485
+  },
+  {
+   "c": ".",
+   "start": 0.485,
+   "end": 0.485
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Fold.",
+   "start": 0.162,
+   "end": 0.485
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "7ea4e81a62e00bf2",
+  "sound": {
+   "from": 0.03,
+   "to": 0.83
+  },
+  "firstWordAfterSound": 0.132,
+  "movedBy": {
+   "start": {
+    "w": "Fold.",
+    "by": 0.425,
+    "timing": 0.587,
+    "tool": 0.162
+   },
+   "end": {
+    "w": "Fold.",
+    "by": 0.155,
+    "timing": 0.64,
+    "tool": 0.485
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

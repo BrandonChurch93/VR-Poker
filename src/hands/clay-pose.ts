@@ -7,6 +7,7 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
+import { sleeveAim } from "./sleeve";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
 
@@ -19,6 +20,11 @@ export interface ClayHandRig {
    * joints, so it is kept out of `bones`. Absent on a root with no wrist bone or no skinned mesh.
    */
   forearm?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
+  /**
+   * The hand's own watch case and face (the left hand's; absent on a hand with none): the meshes that are only that,
+   * and the one-mesh hands whose case is the last triangles of what the main pass draws (showClayWatch).
+   */
+  watch?: { meshes: THREE.Object3D[]; folded: THREE.BufferGeometry[]; shown: boolean };
 }
 
 interface ClayScratch {
@@ -56,8 +62,125 @@ const getScratch = (rig: ClayHandRig): ClayScratch => {
  * precomputes finite geometry bounds, enables shadow casting/receiving on every mesh,
  * and disables frustum culling on every hand/watch mesh (skinned or bone-attached) so
  * bone-deformed hands, cuffs, and the left wrist watch never falsely pop out in VR.
+ *
+ * Whether the small parts (the nails, the cuff's button and the watch's three parts) cast a shadow is the tier's, and
+ * the hand's own file says which tier it is (`isRoughHand`): a film hand's small parts cast, a rough hand's do not.
+ * No caller has to say so, and none can forget to (B416, 2). `smallShadows` overrides it for a bench that asks.
+ * With them off the clay and the cuff still cast, each small part costs one draw a frame, not two (it is left out of
+ * the lamp's shadow map), and every mesh still receives shadow.
  */
-export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
+export const SMALL_PARTS = /nail|button|watch/i;
+/** The mesh a hand's file carries for the lamp's shadow pass alone (the rough tier): a coarser hand and the cuff. */
+export const SHADOW_HAND = /_shadow/i;
+/** What `_part` says of a vertex of the one-mesh hand (the rough tier), as `pipeline/blender/hands/build_hands.py` writes it. */
+export const HAND_PART = { clay: 0, cuff: 1, nails: 2, button: 3, strap: 4, case: 5 } as const;
+
+/**
+ * The rough tier's hand is one mesh, and its file carries a second, coarser one for the lamp's shadow pass. The
+ * renderer draws a mesh's own geometry in both passes, so the coarser hand is put into the first one's geometry,
+ * after it: the main pass draws the first range, the shadow pass the second (`onBeforeShadow`, `onAfterShadow`).
+ * The second mesh is taken out of the root. One draw in each pass. Returns whether a hand was folded so.
+ * (The shadow hand has no nails, button or watch in it, so on such a hand `smallShadows` only says whether the
+ * watch's face, the one part still a mesh of its own, casts.)
+ * A root with no such mesh is left as it is; a pair that does not fit (other attributes, another skeleton) loses
+ * the coarser mesh and the hand casts its own shadow.
+ */
+function foldShadowHand(root: THREE.Object3D): boolean {
+  const found: THREE.SkinnedMesh[] = [];
+  root.traverse((o) => {
+    const m = o as THREE.SkinnedMesh;
+    if (m.isSkinnedMesh && SHADOW_HAND.test(m.name)) found.push(m);
+  });
+  let folded = false;
+  for (const proxy of found) {
+    const want = proxy.name.replace(SHADOW_HAND, "");
+    let main: THREE.SkinnedMesh | undefined;
+    root.traverse((o) => {
+      const m = o as THREE.SkinnedMesh;
+      if (m.isSkinnedMesh && m !== proxy && m.name === want) main = m;
+    });
+    proxy.parent?.remove(proxy);
+    const pg = proxy.geometry;
+    const done = (): void => {
+      if (pg && typeof pg.dispose === "function") pg.dispose();
+    };
+    if (!main || !main.geometry || !pg) {
+      done();
+      continue;
+    }
+    const mg = main.geometry;
+    if (mg.userData.shadowHand !== undefined) {
+      done();
+      folded = true;
+      continue;
+    }
+    const names = Object.keys(mg.attributes);
+    const mi = mg.getIndex();
+    const pi = pg.getIndex();
+    const fits =
+      !!mi &&
+      !!pi &&
+      main.skeleton === proxy.skeleton &&
+      names.length === Object.keys(pg.attributes).length &&
+      names.every((n) => {
+        const a = mg.getAttribute(n) as THREE.BufferAttribute;
+        const b = pg.getAttribute(n) as THREE.BufferAttribute | undefined;
+        return !!b && a.itemSize === b.itemSize && a.normalized === b.normalized && a.array.constructor === b.array.constructor && !(a as { isInterleavedBufferAttribute?: boolean }).isInterleavedBufferAttribute;
+      });
+    if (!fits || !mi || !pi) {
+      done();
+      continue;
+    }
+    const nMain = (mg.getAttribute("position") as THREE.BufferAttribute).count;
+    const nProxy = (pg.getAttribute("position") as THREE.BufferAttribute).count;
+    for (const n of names) {
+      const a = mg.getAttribute(n) as THREE.BufferAttribute;
+      const b = pg.getAttribute(n) as THREE.BufferAttribute;
+      const Arr = a.array.constructor as new (n: number) => THREE.TypedArray;
+      const all = new Arr(a.array.length + b.array.length);
+      all.set(a.array, 0);
+      all.set(b.array, a.array.length);
+      const Attr = a.constructor as new (array: THREE.TypedArray, itemSize: number, normalized: boolean) => THREE.BufferAttribute;
+      mg.setAttribute(n, new Attr(all, a.itemSize, a.normalized));
+    }
+    const Idx = (nMain + nProxy > 65535 ? Uint32Array : mi.array.constructor) as new (n: number) => THREE.TypedArray;
+    const index = new Idx(mi.count + pi.count);
+    for (let i = 0; i < mi.count; i++) index[i] = mi.getX(i);
+    for (let i = 0; i < pi.count; i++) index[mi.count + i] = pi.getX(i) + nMain;
+    const IdxAttr = mi.constructor as new (array: THREE.TypedArray, itemSize: number) => THREE.BufferAttribute;
+    const range = { main: mi.count, shadow: pi.count };
+    mg.setIndex(new IdxAttr(index, 1));
+    mg.setDrawRange(0, range.main);
+    mg.userData.shadowHand = range;
+    mg.boundingBox = null;
+    mg.boundingSphere = null;
+    main.onBeforeShadow = () => mg.setDrawRange(range.main, range.shadow);
+    // (the main pass's range is shorter while the hand's own watch case is left out: showClayWatch)
+    main.onAfterShadow = () => mg.setDrawRange(0, (mg.userData.mainShown as number | undefined) ?? range.main);
+    done();
+    folded = true;
+  }
+  return folded;
+}
+
+/**
+ * Whether a loaded hand is the rough tier's: its file is the one-mesh hand, whose vertices carry `_part`, or it brings
+ * a coarser hand for the lamp's shadow pass. The film tier's file has neither (pipeline/blender/hands/build_hands.py).
+ */
+export function isRoughHand(root: THREE.Object3D): boolean {
+  let rough = false;
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    if (SHADOW_HAND.test(m.name) || m.geometry?.getAttribute?.("_part") !== undefined || m.geometry?.userData?.shadowHand !== undefined) rough = true;
+  });
+  return rough;
+}
+
+export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?: boolean } = {}): ClayHandRig {
+  const rough = isRoughHand(root);
+  foldShadowHand(root);
+  const smallShadows = opts.smallShadows ?? !rough;
   const bones: Record<string, THREE.Bone> = {};
   const restQ: Record<string, THREE.Quaternion> = {};
   root.updateMatrixWorld(true);
@@ -69,7 +192,7 @@ export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
     }
     const mesh = o as THREE.Mesh;
     if (mesh.isMesh) {
-      mesh.castShadow = true;
+      mesh.castShadow = smallShadows || !SMALL_PARTS.test(mesh.name);
       mesh.receiveShadow = true;
       const geo = mesh.geometry;
       if (geo) {
@@ -86,7 +209,75 @@ export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
   });
   const rig: ClayHandRig = { root, bones, restQ };
   splitForearm(rig);
+  const watch = gatherWatch(root);
+  if (watch) rig.watch = watch;
   return rig;
+}
+
+/** The hand's own watch case and face among its meshes. The strap is not one of them: it stays (ruling B561, 3). */
+const WATCH_CASE = /watch_(case|dial)/i;
+
+/**
+ * Finds the hand's own watch case and face, so that they can be left out while the page draws the one watch the
+ * player reads (showClayWatch). On the film tier they are meshes of their own. On the rough tier the face is a mesh
+ * and the case is vertices of the one-mesh hand (`_part` 5, HAND_PART.case): its triangles are put last in the range
+ * the main pass draws, in their own order, so that a shorter range leaves them out. Still one draw; nothing a frame
+ * shows changes until the range is shortened. Null where the hand has no watch.
+ */
+function gatherWatch(root: THREE.Object3D): ClayHandRig["watch"] | null {
+  const meshes: THREE.Object3D[] = [];
+  const folded: THREE.BufferGeometry[] = [];
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || SHADOW_HAND.test(m.name)) return;
+    if (WATCH_CASE.test(m.name)) {
+      meshes.push(m);
+      return;
+    }
+    const geo = m.geometry;
+    const part = geo?.getAttribute?.("_part") as THREE.BufferAttribute | undefined;
+    const index = geo?.getIndex?.();
+    if (!part || !index) return;
+    if (typeof geo.userData.watchCase === "number") {
+      if (geo.userData.watchCase > 0) folded.push(geo);
+      return;
+    }
+    const main = Math.min(index.count, (geo.userData.shadowHand as { main: number } | undefined)?.main ?? index.count);
+    const isCase = (i: number): boolean => Math.round(part.getX(index.getX(i))) === HAND_PART.case;
+    const keep: number[] = [];
+    const last: number[] = [];
+    for (let t = 0; t + 2 < main; t += 3) {
+      const to = isCase(t) && isCase(t + 1) && isCase(t + 2) ? last : keep;
+      to.push(index.getX(t), index.getX(t + 1), index.getX(t + 2));
+    }
+    geo.userData.watchCase = last.length;
+    if (last.length === 0) return;
+    const all = keep.concat(last);
+    for (let i = 0; i < all.length; i++) index.setX(i, all[i]!);
+    index.needsUpdate = true;
+    folded.push(geo);
+  });
+  return meshes.length + folded.length > 0 ? { meshes, folded, shown: true } : null;
+}
+
+/**
+ * Draws or leaves out the hand's own watch case and face (the strap is always drawn). One watch only (ruling B561,
+ * 3): src/hands/built.ts leaves them out while the page draws its watch (watch-seat.ts, pageWatchDrawn). A hand with
+ * no watch is left as it is.
+ */
+export function showClayWatch(rig: ClayHandRig, shown: boolean): void {
+  const w = rig.watch;
+  if (!w || w.shown === shown || disposedClayRigs.has(rig)) return;
+  w.shown = shown;
+  for (const m of w.meshes) m.visible = shown;
+  for (const geo of w.folded) {
+    const index = geo.getIndex();
+    if (!index) continue;
+    const main = Math.min(index.count, (geo.userData.shadowHand as { main: number } | undefined)?.main ?? index.count);
+    const drawn = main - (shown ? 0 : (geo.userData.watchCase as number));
+    geo.userData.mainShown = drawn;
+    geo.setDrawRange(0, drawn);
+  }
 }
 
 /** The name of the bone the sleeve follows. */
@@ -143,8 +334,12 @@ function splitForearm(rig: ClayHandRig): void {
     const weight = geo.getAttribute("skinWeight") as THREE.BufferAttribute | undefined;
     const place = geo.getAttribute("position") as THREE.BufferAttribute | undefined;
     if (index && weight && place && geo.userData.clayForearm === undefined) {
-      const sleeve = SLEEVE.test(mesh.name) || SLEEVE.test(geo.name);
+      const whole = SLEEVE.test(mesh.name) || SLEEVE.test(geo.name);
+      // the one-mesh hand says of each vertex which part it is: the cuff, its button and the watch are the sleeve's
+      const part = geo.getAttribute("_part") as THREE.BufferAttribute | undefined;
       for (let i = 0; i < index.count; i++) {
+        const which = part ? Math.round(part.getX(i)) : -1;
+        const sleeve = whole || which === HAND_PART.cuff || which === HAND_PART.button || which === HAND_PART.strap || which === HAND_PART.case;
         let share = 1;
         if (!sleeve) {
           const k = (place.getZ(i) - FOREARM_BLEND.from) / (FOREARM_BLEND.to - FOREARM_BLEND.from);
@@ -191,8 +386,9 @@ export function poseClayHand(
   /** 0 to 1: the thumb carried over into its hold round a thing across the palm (skeleton.ts, HAND.thumbAround). */
   around = 0,
   /**
-   * Where the forearm (the sleeve) is, in the hand's own frame: the bend of the wrist. Left out, the sleeve runs
-   * straight on from the hand.
+   * Where the forearm (the sleeve) is, in the hand's own frame: the bend of the wrist. Left out, the sleeve is aimed
+   * at the player's elbow by his seat (sleeve.ts, sleeveAim), so that its end stays out of his view; SLEEVE_STRAIGHT
+   * runs it straight on from the hand.
    */
   forearm?: Pose,
 ): Record<string, number> {
@@ -211,6 +407,9 @@ export function poseClayHand(
   const sleeve = rig.forearm;
   if (sleeve) {
     // the forearm's rest is the wrist's: the hand's frame turned onto the bone's own axes
+    // a forearm that is not all numbers counts as left out
+    const whole = !!forearm && Array.isArray(forearm.p) && Array.isArray(forearm.q) && forearm.p.length === 3 && forearm.q.length === 4 && forearm.p.every(Number.isFinite) && forearm.q.every(Number.isFinite);
+    if (!whole) forearm = sleeveAim(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] });
     const fq = forearm?.q ? qSafe(forearm.q) : ([0, 0, 0, 1] as const);
     sleeve.bone.quaternion.set(fq[0], fq[1], fq[2], fq[3]).multiply(sleeve.restQ);
     sleeve.bone.position.set(safeCoord(forearm?.p?.[0]), safeCoord(forearm?.p?.[1]), safeCoord(forearm?.p?.[2])).add(sleeve.restP);

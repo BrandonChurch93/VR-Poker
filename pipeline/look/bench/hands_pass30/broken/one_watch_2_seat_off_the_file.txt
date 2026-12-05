@@ -1,0 +1,19 @@
+BROKEN ON PURPOSE 2: WATCH_SEAT.atM given the watch's place of before Pass 29 (2 mm up the arm, not 12.5).
+     × rough: the strap's outer face, the face's middle and size, the strap's width and middle line 58ms
+     × film: the strap's outer face, the face's middle and size, the strap's width and middle line 56ms
+     ✓ rough, at rest: every point of the face stands where the seat says, within 0.2 mm 32ms
+     ✓ rough, the watch raised: every point of the face stands where the seat says, within 0.2 mm 17ms
+     ✓ rough, turned over and lifted: every point of the face stands where the seat says, within 0.2 mm 24ms
+     ✓ film, at rest: every point of the face stands where the seat says, within 0.2 mm 52ms
+     ✓ film, the watch raised: every point of the face stands where the seat says, within 0.2 mm 32ms
+     ✓ film, turned over and lifted: every point of the face stands where the seat says, within 0.2 mm 56ms
+     ✓ the page's watch is drawn while the watch is up or the help is open 1ms
+     ✓ rough: built.ts leaves the case and the face out with the watch up or the help open, keeps the strap, and brings them back 55ms
+     ✓ film: built.ts leaves the case and the face out with the watch up or the help open, keeps the strap, and brings them back 262ms
+     ✓ a hand with no watch is left as it is 12ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/hands.one-watch.test.ts > the watch's seat is where the built files' own watch sits > rough: the strap's outer face, the face's middle and size, the strap's width and middle line
+ FAIL   unit  tests/hands.one-watch.test.ts > the watch's seat is where the built files' own watch sits > film: the strap's outer face, the face's middle and size, the strap's width and middle line
+AssertionError: the strap's middle line runs through the seat, mm: expected 10.500000069849193 to be less than 0.3
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)

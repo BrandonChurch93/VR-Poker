@@ -11,9 +11,14 @@
 // shoulders' share, all together. The turn is the angle between the mount's facing on one drawn step and on
 // the next.
 //
-// THE BARS ARE PROPOSED, not ruled. MEASURED on the commit that adds this file, seeds 2 / 1987 / 3, radians:
-// see TODAY below. Sal's are his sips cut to the idle by a line (the glass comes down in one step); Vince's
-// and Donnie's are no cut.
+// THE BARS (the lead's ruling B698 (3), Dec 5, 2026): Vince's and Donnie's built heads are held at 0.30 rad
+// a drawn step and fail over it; Sal's number is reported and does not fail (his largest are his sips cut to
+// the idle by a line, his scene's own to mend). A drawn step is 4 ticks (60 ticks a second, 15 drawn steps).
+// MEASURED, seeds 2 / 1987 / 3, radians: on the commit that added this file (8d322b05) Sal 0.3650 / 0.5457 /
+// 0.5381, Vince 0.2548 / 0.2516 / 0.2518, Donnie 0.2461 / 0.2480 / 0.2629; on the merge of the join's tip
+// 5a52e082 into agent/rough-bodies: seed 2 the same three, seed 1987 Donnie 0.2581 and the others the same,
+// seed 3 Sal 0.3650 and the others the same. The numbers of a day are printed, not pinned: every merge that
+// moves the men's night moves them.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -28,14 +33,9 @@ import { joinVince, seatVince } from "../src/scenes/vince/built/man";
 const SEEDS = [2, 1987, 3] as const;
 type Man = "Sal" | "Vince" | "Donnie";
 const MEN: readonly Man[] = ["Sal", "Vince", "Donnie"];
-/** The proposed bar for each head, radians a puppet step. */
+/** The bar for each head, radians a drawn step (B698 (3)). Sal's is reported against 0.60 and does not fail. */
 const MOST_RAD: Record<Man, number> = { Sal: 0.6, Vince: 0.3, Donnie: 0.3 };
-/** What was MEASURED on the commit that adds this file: the largest turn on each night, radians. The test holds today's numbers to these within 0.0005, so a commit that moves one says so. */
-const TODAY: Record<Man, Record<(typeof SEEDS)[number], number>> = {
-  Sal: { 2: 0.365, 1987: 0.5457, 3: 0.5381 },
-  Vince: { 2: 0.2548, 1987: 0.2516, 3: 0.2518 },
-  Donnie: { 2: 0.2461, 1987: 0.248, 3: 0.2629 },
-};
+const HELD: readonly Man[] = ["Vince", "Donnie"];
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
 const file = (man: string, part: string): string => repoPath("public", "assets", "men", `${man}-${part}.rough.glb`);
@@ -83,16 +83,22 @@ const night = (seed: number, drawn: Record<Man, Drawn>): Record<Man, Most> => {
 };
 
 describe("the built heads: the largest turn between two drawn steps over whole nights of seeds 2, 1987 and 3 (B667 (b))", () => {
-  it("no built head turns further in one puppet step than its bar (proposed: Sal 0.60, Vince 0.30, Donnie 0.30 rad), and today's largest are the ones written here", async () => {
+  it("a drawn step is 4 ticks", () => {
+    expect(k).toBe(4);
+  });
+
+  it("Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported against 0.60 and does not fail", async () => {
     const drawn = await men();
+    const over: string[] = [];
     for (const seed of SEEDS) {
       const most = night(seed, drawn);
       for (const m of MEN) {
         const r = most[m];
-        console.log(`MEASURED seed ${seed} ${m}: largest head turn in one puppet step ${r.rad.toFixed(4)} rad at tick ${r.tick} (${r.action}${r.cut ? ", a cut" : ""}${r.line ? `, line ${r.line}` : ""}); bar ${MOST_RAD[m]}`);
-        expect(r.rad, `seed ${seed} ${m} at tick ${r.tick}`).toBeLessThanOrEqual(MOST_RAD[m]);
-        expect(Math.abs(r.rad - TODAY[m][seed]), `seed ${seed} ${m}: today's largest was ${TODAY[m][seed]}, is ${r.rad.toFixed(4)} at tick ${r.tick}`).toBeLessThan(0.0005);
+        const held = HELD.includes(m);
+        console.log(`MEASURED seed ${seed} ${m}: largest head turn in one drawn step ${r.rad.toFixed(4)} rad at tick ${r.tick} (${r.action}${r.cut ? ", a cut" : ""}${r.line ? `, line ${r.line}` : ""}); ${held ? "bar" : "reported against"} ${MOST_RAD[m]}`);
+        if (held && r.rad > MOST_RAD[m]) over.push(`seed ${seed} ${m}: ${r.rad.toFixed(4)} rad at tick ${r.tick}`);
       }
     }
+    expect(over).toEqual([]);
   }, 900_000);
 });

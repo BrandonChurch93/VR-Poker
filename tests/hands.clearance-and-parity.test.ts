@@ -396,7 +396,7 @@ describe("extreme XR controller & tracked-hand orientation NaN immunity", () => 
 });
 
 describe("film vs rough rig bone-transform & draw-call parity", () => {
-  it("matches draw-call, mesh, material, and bone budgets identically between film and rough tiers", () => {
+  it("keeps the film tier's draw-call, mesh, material and bone counts, the same bones on the rough tier, and the rough tier's ruled share of draws", () => {
     const buildFilm = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "public/models/hands/build.film.json"), "utf8")) as {
       hands: Array<{ side: string; meshCount: number; boneCount: number; totalTris: number; skinningWarnings: number }>;
     };
@@ -407,6 +407,13 @@ describe("film vs rough rig bone-transform & draw-call parity", () => {
     const expectedBudget: Record<HandSide, { drawCalls: number; materials: number; bones: number }> = {
       left: { drawCalls: 7, materials: 7, bones: 25 },
       right: { drawCalls: 4, materials: 4, bones: 25 },
+    };
+    // The rough tier (ruled B373, B390: both hands with their cuffs in 6 draws, the main pass and the lamp's shadow
+    // pass counted). A rough file holds the hand as one mesh with one material, a coarser hand for the shadow pass
+    // with the same material, and on the left the watch's face with its own: one mesh of the file for each draw.
+    const expectedRough: Record<HandSide, { drawCalls: number; materials: number; bones: number }> = {
+      left: { drawCalls: 3, materials: 2, bones: 25 },
+      right: { drawCalls: 2, materials: 1, bones: 25 },
     };
 
     let filmTotalDrawCalls = 0;
@@ -420,13 +427,17 @@ describe("film vs rough rig bone-transform & draw-call parity", () => {
         expect(film.boneCount, `${side} film bones`).toBe(exp.bones);
         expect(rough.boneCount, `${side} rough bones`).toBe(exp.bones);
         expect(film.meshCount, `${side} film meshes`).toBe(exp.drawCalls);
-        expect(rough.meshCount, `${side} rough meshes`).toBe(exp.drawCalls);
+        expect(rough.meshCount, `${side} rough meshes`).toBe(expectedRough[side].drawCalls);
         expect(film.drawCalls, `${side} film draw calls`).toBe(exp.drawCalls);
-        expect(rough.drawCalls, `${side} rough draw calls`).toBe(exp.drawCalls);
+        expect(rough.drawCalls, `${side} rough draw calls`).toBe(expectedRough[side].drawCalls);
         expect(film.materialCount, `${side} film materials`).toBe(exp.materials);
-        expect(rough.materialCount, `${side} rough materials`).toBe(exp.materials);
+        expect(rough.materialCount, `${side} rough materials`).toBe(expectedRough[side].materials);
+        expect(rough.boneCount, `${side} rough bones`).toBe(expectedRough[side].bones);
+        expect((rough.json.meshes ?? []).map((m) => m.name).sort(), `${side} rough meshes of the file`).toEqual(
+          [`${side}_hand_mesh`, `${side}_hand_shadow_mesh`, ...(side === "left" ? ["left_watch_dial_mesh"] : [])].sort(),
+        );
 
-        // Rough LOD reduces triangle count while keeping draw calls & bone count invariant
+        // The rough tier has fewer triangles (its main pass's hand and its shadow pass's hand together) and the same bones
         expect(rough.totalTris, `${side} rough tris < film tris`).toBeLessThan(film.totalTris);
 
         // Build manifests agree with parsed GLBs and carry 0 skinning warnings
@@ -447,9 +458,10 @@ describe("film vs rough rig bone-transform & draw-call parity", () => {
       }
     }
 
-    // Combined left + right hand draw-call budget invariance (7 + 4 = 11)
+    // Left + right: the film tier 7 + 4 = 11 meshes; the rough tier 3 + 2 = 5 draws in its two passes, of the 6 ruled
     expect(filmTotalDrawCalls).toBe(11);
-    expect(roughTotalDrawCalls).toBe(11);
+    expect(roughTotalDrawCalls).toBe(5);
+    expect(roughTotalDrawCalls).toBeLessThanOrEqual(6);
   });
 
   it("produces identical bone positions, bone orientations, and 0.00 mm tip error between film and rough rigs across all 7 canonical poses", () => {

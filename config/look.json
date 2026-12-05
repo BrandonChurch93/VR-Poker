@@ -20,7 +20,7 @@
       "candelaPerBaked": 3.98,
       "reachM": 7,
       "sourceRadiusM": 0.03,
-      "shadowBias": -0.002,
+      "shadowBias": -0.0002,
       "shadowRadius": 1.5,
       "bounce": {
         "sky": "#ffe6c2",
@@ -49,7 +49,17 @@
           "angleDegrees": 16,
           "softness": 0.35,
           "decay": 0,
-          "strength": 6.2
+          "strength": 6.2,
+          "shadow": {
+            "mapPx": 512,
+            "bias": -0.0008,
+            "normalBias": 0.024,
+            "radius": 2.0,
+            "nearM": 0.4,
+            "farM": 1.65,
+            "intensity": 0.55,
+            "note": "B588 (1): dedicated 512 shadow map on men.<who>.top for film tier only (rough stays unshadowed at +0 draws); intensity 0.55 keeps brow/nose/fringe shade clear without closing Sal's eye sockets into dark bands."
+          }
         },
         "fill": {
           "dy": -0.34,
@@ -69,6 +79,13 @@
         },
         "note": "The men's light rig (Trial L6c carried forward in M151 pt 2, moved into game code in Call 242): two non-shadow SpotLights per seat (steep overhead crown `top` + back-set chest/chin `fill`), three per-seat strength multipliers (`seats`: sal, vince, donnie, all 1.00 until Vince and Donnie heads are judged). Scales by lamp level and goes out cleanly at lamp_out."
       },
+      "eyesPoint": {
+        "cornea": 0.28,
+        "roughness": 0.084,
+        "strength": 8.5,
+        "salBias": [0.08, 0],
+        "note": "Catchlight mirror term on built eyeballs (`eyeball_L`, `eyeball_R`; B532/B539, adapted from M70 for Join 37's men rig). Runs only on built eyeball materials via `onBeforeCompile` in `src/world/lights.ts`, driven by the real bulb position (`uEyeBulbPos`) and lamp-scaled bulb colour (`uEyeBulbColor`, zero when lamp is off). `salBias` ([viewer-right, up] radians in eyeball space, ~0.09 iris widths, within B539's 0.15 iw allowance for Sal) nudges Sal's catchlight toward F1's upper-right side. Zero extra lights, zero extra draws."
+      },
       "shadowNormalBias": 0.012,
       "shadowFocus": 0.7,
       "shadeInside": "#fff0c8",
@@ -82,6 +99,8 @@
       "baked": 3.0,
       "candelaPerBaked": 3.98,
       "reachM": 6,
+      "reachWhenLitM": 1.65,
+      "reachWhenLitNote": "B574 (3): with the lamp on, V1 shows no magenta on the three men's hair or shoulders. Limiting neon reach to 1.65 m when lamp=1 keeps the doorway and beads glow within dE 2.0 while cutting neon contribution to zero at Sal (>=1.85 m), Donnie (>=2.15 m), and Vince (>=2.85 m); when lamp=0 reach returns to reachM (6 m).",
       "tube": "#ff58b4",
       "tubeWhenOff": 0.1
     },

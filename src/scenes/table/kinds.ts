@@ -48,7 +48,7 @@ export const KINDS: Record<string, Kind> = {
   lighter: k("table.thing.lighter", "box", [0.0684, 0.0694, 0.013], 0.06, "lighter", 0xe2b53e, { bounce: 0.2 }),
   die: k("table.thing.dice", "box", [0.016, 0.016, 0.016], 0.005, "dice", 0xf7f4ea, { drag: 0.35, bounce: 0.45 }),
   keys: k("table.thing.car-keys", "disc", [0.09, 0.008, 0.09], 0.06, "car keys", 0xc9c6c0, { drag: 0.55, bounce: 0.15 }),
-  ranking_card: k("table.words.ranking-card", "box", [0.065, 0.0005, 0.09], 0.003, "ranking card", 0xd9cfae, { flat: true, drag: 0.5, bounce: 0, air: 1.2 }),
+  ranking_card: k("table.words.ranking-card", "box", [0.105, 0.0008, 0.1454], 0.005, "ranking card", 0xb6aa92, { flat: true, drag: 0.5, bounce: 0, air: 1.2 }),
   house_card: k("shop.house-card", "box", [0.19, 0.001, 0.125], 0.03, "house card", 0xe8dfc4, { flat: true, drag: 0.5, bounce: 0, air: 0.8 }),
   cigar_box: k("table.thing.cigars", "box", [0.218, 0.05, 0.142], 0.4, "fist", 0x8a5a36, { bounce: 0.05 }),
   cigar: k("table.thing.cigars", "box", [0.018, 0.018, 0.13], 0.012, "cigar", 0x7a4a24, { bounce: 0.1 }),
@@ -61,10 +61,44 @@ export const KINDS: Record<string, Kind> = {
   cap: k("table.thing.bottle-caps", "disc", [0.026, 0.006, 0.026], 0.002, "pinch", 0xe0b84e, { flat: true, drag: 0.4, bounce: 0, air: 0.3 }),
   // A dart of the buy menu (kit/13-SHOP.md): thin and fast, so it is here for the sweep and its test.
   dart: k("shop.item.darts", "box", [0.012, 0.012, 0.14], 0.022, "pinch", 0xcc3333, { bounce: 0.05 }),
+  // The bought things that are not a second copy of a thing above (kit/13-SHOP.md, section 5; the lead's rulings
+  // of Dec 4, 2026, 4:27 PM MT and B357). Written by the shop's builder: the sizes are the real things', each
+  // standing as it rests; the weights are the real things'. Until the hands unit builds a grip for a shape, the
+  // grip is the nearest that exists: the roll of quarters takes "roll", the rest the generic "fist" or "pinch".
+  // A pink rubber ball, 60 mm: it bounces and rolls on.
+  ball: k("shop.item.ball", "disc", [0.06, 0.06, 0.06], 0.04, "fist", 0xf08ab0, { drag: 0.15, bounce: 0.75 }),
+  // A paper roll of forty quarters lying on its side: 70 mm long, 24.3 mm thick, 227 g.
+  quarters: k("shop.item.quarters", "disc", [0.07, 0.0243, 0.0243], 0.227, "roll", 0xc98f5a, { drag: 0.6, bounce: 0.1 }),
+  // One quarter out of the roll: 24.26 mm across, 1.75 mm thick, 5.67 g.
+  quarter: k("shop.item.quarters", "disc", [0.0243, 0.00175, 0.0243], 0.00567, "pinch", 0xc9ccd2, { flat: true, drag: 0.35, bounce: 0.2, air: 0.05 }),
+  // An instant camera, lens toward +z.
+  camera: k("shop.item.camera", "box", [0.12, 0.095, 0.134], 0.45, "fist", 0x2b2b2e, { bounce: 0.1 }),
+  // One print of the camera: 88 by 107 mm, paper.
+  print: k("shop.item.camera", "box", [0.088, 0.0005, 0.107], 0.004, "pinch", 0xf1ede2, { flat: true, drag: 0.5, bounce: 0, air: 1.5 }),
+  // A boombox standing on its base, speakers toward +z: wider than any free place on the felt.
+  boombox: k("shop.item.boombox", "box", [0.45, 0.298, 0.164], 3.5, "fist", 0x3a3d44, { bounce: 0.05 }),
+  // A can of hairspray standing.
+  hairspray: k("shop.item.hairspray", "disc", [0.055, 0.175, 0.055], 0.3, "fist", 0xd9a7c7, { tips: true, bounce: 0.15 }),
+  // A road flare lying, its striking end toward +x.
+  flare: k("shop.item.flare", "box", [0.2, 0.038, 0.038], 0.2, "fist", 0xc23a2a, { bounce: 0.1 }),
+  // A string of firecrackers lying flat, and one cracker off the string.
+  firecrackers: k("shop.item.firecrackers", "box", [0.089, 0.0143, 0.15], 0.05, "pinch", 0xb8302a, { drag: 0.6, bounce: 0.05, air: 0.1 }),
+  firecracker: k("shop.item.firecrackers", "box", [0.008, 0.008, 0.04], 0.002, "pinch", 0xb8302a, { drag: 0.5, bounce: 0.2, air: 0.1 }),
+  // A bottle rocket lying on its stick, its head toward +x.
+  bottle_rocket: k("shop.item.bottle-rocket", "box", [0.28, 0.04, 0.04], 0.02, "pinch", 0xd8c24a, { bounce: 0.1, air: 0.1 }),
+  // A small fire extinguisher standing.
+  extinguisher: k("shop.item.extinguisher", "disc", [0.13, 0.38, 0.13], 2.5, "fist", 0xc0281f, { tips: true, bounce: 0.05 }),
+  // Barber's clippers lying, the blade toward +z.
+  clippers: k("shop.item.clippers", "box", [0.064, 0.033, 0.17], 0.3, "fist", 0x8c9099, { bounce: 0.1 }),
+  // A flat-sided bottle of hair tonic standing.
+  tonic: k("shop.item.tonic", "box", [0.064, 0.16, 0.052], 0.3, "fist", 0x3f7f5a, { tips: true, bounce: 0.1 }),
 };
 
+/** The kinds' names as they were when this file loaded: the quick answer for a name that is one of them. */
+const KIND_NAMES: ReadonlySet<string> = new Set(Object.keys(KINDS));
+/** True for the name of a kind. Asked for every thing on every tick: the set answers first, the list itself for any other name. */
 export const hasKind = (name: unknown): name is string =>
-  typeof name === "string" && Object.prototype.hasOwnProperty.call(KINDS, name);
+  typeof name === "string" && (KIND_NAMES.has(name) || Object.prototype.hasOwnProperty.call(KINDS, name));
 
 export const kindOf = (name: string): Kind => {
   const kind = hasKind(name) ? KINDS[name] : undefined;
@@ -74,6 +108,33 @@ export const kindOf = (name: string): Kind => {
 
 /** The radius the solver uses for a thing seen from above: half of its smaller side. */
 export const plainRadius = (kind: Kind): number => Math.min(kind.size[0], kind.size[2]) / 2;
+
+/**
+ * What a thing of the buy menu is made as when it is served (config shop.items, by id): the kind, and how many of
+ * it one order is. Seven are second copies of the table's own kinds; the rest are the rows above. The table's
+ * reader of world.shop makes them (the lead's ruling B357): the first under the order's `uid`, the others under
+ * `<uid>.2`, `<uid>.3`. The count of darts is config shop.dartsPerBuy (tests/shop.kinds.test.ts holds them equal).
+ */
+export const BOUGHT: Record<string, { kind: string; count: number }> = {
+  lighter: { kind: "lighter", count: 1 },
+  whiskey_bottle: { kind: "whiskey_bottle", count: 1 },
+  glass: { kind: "glass", count: 1 },
+  beer: { kind: "beer_bottle", count: 1 },
+  dice: { kind: "die", count: 2 },
+  peanuts: { kind: "peanut_bowl", count: 1 },
+  darts: { kind: "dart", count: 3 },
+  ball: { kind: "ball", count: 1 },
+  quarters: { kind: "quarters", count: 1 },
+  camera: { kind: "camera", count: 1 },
+  boombox: { kind: "boombox", count: 1 },
+  hairspray: { kind: "hairspray", count: 1 },
+  flare: { kind: "flare", count: 1 },
+  firecrackers: { kind: "firecrackers", count: 1 },
+  bottle_rocket: { kind: "bottle_rocket", count: 1 },
+  extinguisher: { kind: "extinguisher", count: 1 },
+  clippers: { kind: "clippers", count: 1 },
+  tonic: { kind: "tonic", count: 1 },
+};
 
 // ---- the small sums of turning ----
 export const qMul = (a: Quat, b: Quat): Quat => [

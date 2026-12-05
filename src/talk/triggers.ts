@@ -73,6 +73,19 @@ export interface Fire {
   pool?: "first" | "story" | "exchange";
   /** Goes ahead of other waiting moments of its level. */
   ahead?: boolean;
+  /**
+   * An exchange on a buy (the lead's ruling B369): once it has started, its lines not yet said are dropped for the
+   * night when a line of an answer that goes ahead, set off after it, starts in front of them, by the rule
+   * kit/11-TALK.md, section 4, has for an exchange that is cut. A remark overtaken by what the player did is not
+   * said afterwards.
+   */
+  givesWay?: boolean;
+  /** An answer to a thing used or done with the hands (`use.*`, `hands.*`): the words on a buy give way to it. */
+  overtakes?: boolean;
+  /** The thing of the menu the event is of: `hairspray` for `buy.hairspray` and for `use.hairspray.fire.sal`. None for `buy.card`, `buy.short`, `buy.again`. */
+  thing?: string;
+  /** The event of script/shop_events.json that set the moment off. */
+  event?: string;
   /** Done once the moment has been put in the queue. */
   then?(c: Ctx): void;
 }
@@ -434,7 +447,59 @@ const shopRows = (): TriggerRow[] => {
   });
 };
 
-export const ROWS: readonly TriggerRow[] = [...TABLE, ...shopRows()];
+// ---- an answer to a use goes ahead, and the words on a buy give way (the lead's ruling B369, Dec 4, 2026) ----
+/** The player used a thing or did a thing with his hands: an event `use.*` or `hands.*` of script/shop_events.json. */
+export const answersAUse = (kind: string): boolean => kind.startsWith("use.") || kind.startsWith("hands.");
+/** The player bought a thing, or took up the card: an event `buy.*` of script/shop_events.json. */
+export const isABuy = (kind: string): boolean => kind.startsWith("buy.");
+/** A man has had enough: an event `temper.*` of script/shop_events.json, raised by the event before it. */
+export const isATemper = (kind: string): boolean => kind.startsWith("temper.");
+/** The press of Buy with too little money: it answers a press, as an answer to a use does. */
+export const BUY_SHORT = "buy.short";
+/** The events `buy.*` that name no thing of the menu. */
+const BUYS_OF_NO_THING: readonly string[] = ["buy.card", BUY_SHORT, "buy.again"];
+/** The thing of the menu an event is of: `hairspray` for `buy.hairspray` and `use.hairspray.fire.sal`; null where it names none. */
+export const thingOf = (kind: string): string | null =>
+  (kind.startsWith("use.") || (isABuy(kind) && !BUYS_OF_NO_THING.includes(kind))) ? (kind.split(".")[1] ?? null) : null;
+/** How a moment set off by an event of the shop stands among the waiting moments (the lead's rulings B369 and B394). */
+export const shopsOrderOf = (kind: string): Fire | null => {
+  const thing = thingOf(kind);
+  const named = { event: kind, ...(thing ? { thing } : {}) };
+  if (answersAUse(kind)) return { ahead: true, overtakes: true, ...named };
+  if (kind === BUY_SHORT || isATemper(kind)) return { ahead: true, ...named };
+  if (isABuy(kind)) return { givesWay: true, ...named };
+  return null;
+};
+/**
+ * The answer to a use goes ahead of the other waiting moments of its level, so it starts as the line being said
+ * ends and not after every older remark. The words on a buy give way to it: what is unsaid of a remark that has
+ * started is dropped, and a remark that has not started is dropped only when the use is of the very thing bought.
+ * The answer to a press of Buy with too little money, and the answer of a man who has had enough, go ahead too and
+ * drop nothing; the second is set off after the answer to the event that raised it and keeps that order. All go by
+ * the happening that set the row off, so a row that a happening of the table also sets off (a lean toward a man's
+ * cards) is played for that happening exactly as before. No line that is being said is stopped by this, and a line
+ * of level 1 still goes first: that is the engine's order, and it is not changed.
+ */
+const inTheShopsOrder = (r: TriggerRow): TriggerRow => {
+  const uses = r.on.filter(answersAUse).length;
+  const others = r.on.filter((k) => k === BUY_SHORT || isATemper(k)).length;
+  const buys = r.on.filter((k) => isABuy(k) && k !== BUY_SHORT);
+  if (!uses && !others && !buys.length) return r;
+  const said = uses
+    ? `. Set off by ${uses === r.on.length ? "this" : "a thing used or done with the hands"}, it goes ahead of the other waiting moments of its level`
+    : others
+      ? `. It is said before the other moments of its level that are waiting${r.on.some(isATemper) ? ", after the answer to what raised it" : ""}, and drops nothing`
+      : `${(MOMENT.get(r.moment)?.entries.length ?? 0) > 1 ? ". What is not yet said of it when an answer to a use starts ahead of it is dropped for the night" : ""}${buys.some((k) => thingOf(k)) ? ". If the thing is used before these words have started, they are not said that night" : ""}`;
+  const when: TriggerRow["when"] = (c) => {
+    const fired = r.when ? r.when(c) : true;
+    if (!fired) return fired;
+    const how = shopsOrderOf(c.h.kind);
+    return how ? { ...(fired === true ? {} : fired), ...how } : fired;
+  };
+  return { ...r, words: `${r.words}${said}`, when };
+};
+
+export const ROWS: readonly TriggerRow[] = [...TABLE, ...shopRows()].map(inTheShopsOrder);
 
 export const ROWS_BY_KIND: ReadonlyMap<string, TriggerRow[]> = (() => {
   const map = new Map<string, TriggerRow[]>();

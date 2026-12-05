@@ -1,0 +1,161 @@
+{
+  "made": "Dec 4, 2026, 4:24 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "5f6ebbd068b88adf2d9575371e352e2dc61322bb",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "one frame of a play of the house card by hands, from the player's eyes (the head as the take turns it), the seat's own lens",
+  "view": "eyes",
+  "play": "where-it-lies",
+  "preset": "shop.card.where-it-lies",
+  "change": {
+    "what": "opened",
+    "tickOfTheChange": 63,
+    "card": {
+      "open": true,
+      "view": "grid",
+      "category": "Buy it again",
+      "selected": null,
+      "dollars": 200,
+      "heldBy": null
+    }
+  },
+  "frame": 33,
+  "tickOfTheTake": 66,
+  "worldAtTheFrame": {
+    "card": {
+      "open": true,
+      "view": "grid",
+      "category": "Buy it again",
+      "selected": null,
+      "dollars": 200,
+      "heldBy": null
+    },
+    "hands": {
+      "left": {
+        "tracked": true,
+        "wrist": {
+          "p": [
+            -0.14,
+            0.825,
+            0.52
+          ],
+          "q": [
+            0.0499301,
+            -0.044258,
+            0.0022147,
+            0.9977692
+          ]
+        },
+        "pinch": 0,
+        "curl": [
+          0.25,
+          0.3,
+          0.32,
+          0.34,
+          0.36
+        ],
+        "holds": null,
+        "grip": null,
+        "gripBlend": 0
+      },
+      "right": {
+        "tracked": true,
+        "wrist": {
+          "p": [
+            0.1517956,
+            0.8987709,
+            0.265
+          ],
+          "q": [
+            -0.3388371,
+            0.6206363,
+            0.3388371,
+            0.6206363
+          ]
+        },
+        "pinch": 0,
+        "curl": [
+          0.6,
+          0,
+          0.85,
+          0.85,
+          0.85
+        ],
+        "holds": null,
+        "grip": null,
+        "gripBlend": 0
+      }
+    },
+    "houseCard": {
+      "id": "house_card",
+      "kind": "house_card",
+      "p": [
+        0.055,
+        0.7404999999999999,
+        0.29
+      ],
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "v": [
+        0,
+        0,
+        0
+      ],
+      "w": [
+        0,
+        0,
+        0
+      ],
+      "asleep": true,
+      "heldBy": null,
+      "where": "table",
+      "owner": "You",
+      "data": {
+        "rest": 0,
+        "on": "felt",
+        "place": "house_card",
+        "homeX": 0.055,
+        "homeZ": 0.29,
+        "homeYaw": 0,
+        "path": false
+      }
+    }
+  },
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      0,
+      0.766,
+      0.24
+    ],
+    "scale": 0.86
+  },
+  "take": {
+    "ticks": 720,
+    "sha256": "6a68f83e650bf2ee9837e8e133b26cd7b36f4f16f4e1c2f2f067da13ee1266cb",
+    "scriptRows": 0
+  },
+  "loadSeconds": 4.37,
+  "drawSeconds": 3.77
+}

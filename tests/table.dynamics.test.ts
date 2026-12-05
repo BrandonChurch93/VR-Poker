@@ -55,7 +55,8 @@ import {
   undersideOf,
   unit,
 } from "../src/scenes/table";
-import { buildTable, disposeTable } from "../src/scenes/table/draw";
+import { buildTable, disposeTable, whiskeyFitOf } from "../src/scenes/table/draw";
+import { aModelForEveryKind } from "./table.helpers";
 
 const TIERS: readonly Stage["tier"][] = ["film", "rough"];
 const GLASS_IDS = ["glass.Sal", "glass.Donnie", "glass.Vince", "glass.You"] as const;
@@ -772,6 +773,8 @@ describe("TableSystem dynamic hand-lifecycle audit (Pass 11)", () => {
       );
       liqSrc.name = "table.thing.liquid";
       propsScene.add(glassSrc, liqSrc);
+      // A whole file: a built part with no model is an error now, not a plain shape (B441, 3).
+      aModelForEveryKind(propsScene);
 
       vi.stubGlobal("window", {});
       vi.spyOn(GLTFLoader.prototype, "loadAsync").mockImplementation(async (url: string) => {
@@ -788,16 +791,21 @@ describe("TableSystem dynamic hand-lifecycle audit (Pass 11)", () => {
 
       const glassMesh = instancedByName(stage.root, "every glass")!;
       const liquidMesh = instancedByName(stage.root, "every liquid")!;
-      // Liquid renders inside clear glass (renderOrder 1 < 2), and sits above thick glass base (+0.0155m).
+      // Liquid renders inside clear glass (renderOrder 1 < 2). Before the lead's B598 (1) the column began on the
+      // glass's inner floor (+0.0155 m) and a clear band showed under it; now it begins `bottom` over the foot
+      // (3 mm) and what is under the inner floor (still +0.0155 m: `floor`) is painted as the thick base.
       expect(liquidMesh.renderOrder).toBe(1);
       expect(glassMesh.renderOrder).toBe(2);
+      const glassFit = whiskeyFitOf("glass")!;
+      expect(glassFit.bottom).toBe(0.003);
+      expect(glassFit.bottom + glassFit.floor).toBeCloseTo(0.0155, 9);
       for (const id of GLASS_IDS) {
         const rows = liquidMesh.userData.rows as string[];
         const idx = rows.indexOf(`${id} liquid`);
         expect(idx).toBeGreaterThanOrEqual(0);
         const mat = (liquidMesh.userData.place as (r: number) => number[])(idx);
         const bottom = mat[13] - mat[5] / 2;
-        expect(Math.abs(bottom - (TABLE.feltY + 0.0155))).toBeLessThan(1e-5);
+        expect(Math.abs(bottom - (TABLE.feltY + glassFit.bottom))).toBeLessThan(1e-5);
       }
 
       disposeTable();

@@ -1,5 +1,246 @@
 # Hand-over of the sound's owner
 
+## The ninth owner's hand-over (Dec 5, 2026, 12:52 AM MT, kept current as the job goes): the laugh's new cut is on this branch; the pulses of a wordless row; the lines without a voice are being bought
+
+Written by `sound_owner_ninth` (the ninth owner). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (someone or a tool says so), UNKNOWN. Nobody here can hear: how any sound below sounds is UNKNOWN.
+
+### The rules to read first
+
+- The brief is `kit/notes/brief-sound-ninth-owner.md` on `main`. The lead's mails win over it: B503, B506, B511, B514.
+- Paid calls are open for two things only (STATED by the lead): the laugh C6.21 (closed again by B511 and B514: "No call for C6.21") and the lines without a voice, Job 3, inside a ceiling of 7,500 credits of a budget of 25,000. Voices on `eleven_v4` only; a format, a model or a length is never lowered to fit a ceiling.
+- The key reaches a command only through the saved credential: `pplx credentials run 'custom-cred:<id>@api.elevenlabs.io' -- node pipeline/sound/sound.mjs ...`. Never set `HTTPS_PROXY`. The speech-to-text tool does not run inside the wrapper: a take is measured outside it, after the call, with no second call. On 401 or 403: stop spending and tell the lead at once.
+- One thing stops the buying (B514): a charge more than 10 in 100 over the plan's number for that call. The guard refuses every later call once one such row is in the ledger (`rest9Guard`, `chargeOverPlanStops`).
+- Write "on my branch" or "on main" for where a file is; a report names which tests were run.
+- A merge made by hand must carry the trailer too (`git merge --no-ff origin/main -m "Merge ..." -m "Co-authored-by: Perplexity <noreply@perplexity.ai>"`). This owner pushed two merges without it (`0f5f2cce`, `b4e57f08`); they stay as they are, since nothing is pushed by force. `restbuyer.mjs` writes the trailer on its own merges. Read `git log -1 --format=%B` before every push.
+
+### The rows with no word that go first (the lead's mails B582 (1) and B591, Dec 5, 2026, 3:32 and 3:35 AM MT)
+
+- Why (STATED by the lead, from the faces' count): the bodies laugh and no row of block F1 had a file, so a man laughed with his mouth open and no sound. Donnie's F1.31 to F1.35 go first, then Sal's F1.01 to F1.05 and Vince's F1.17: alone, on `eleven_v4`, one take each, inside Job 3's ceiling. None is called by a kind of sound in a report until Brandon has heard it: write "the row F1.31".
+- The list and the words each row is sent as: `pipeline/sound/rest/first.json` (read by `restplan.mjs`, `firstRows`; checked by `lib/noword.mjs`, `firstFaults`). The script is not touched. The words are this owner's choice, from what Job 1 MEASURED: a bracket and three dots gave separate sounds with silences; a bracket and the sound written out in letters as one piece gave one run. How any of them sounds is UNKNOWN.
+- The order: `restUnits({ first })` puts them at the head whatever the table's plays say (the joiner's table counts spoken rows and gives all 46 rows of F1 0 plays, so they move no share). `restWalk` buys them; the guard is unchanged. A dry run (a ledger of its own) reads no row as going first.
+- The check B591 asks for: `burstsOf` on the row's cut (the kit's laugh runs: 10 ms slices by mean level, within 25 dB of the loudest, dips under 0.15 s joined). Two bursts or more with a silence of 0.3 s or longer between them (the kit's number, `kit/addenda/013`, 3.5; that it is the measure of "like the old one" is this owner's reading) is a check not passed: the cut is not kept and the row waits for its one second take. Every take's line prints its bursts beside Vince's old cut (4 bursts of 0.19, 0.09, 0.06, 0.11 s; gaps 0.54, 0.56, 0.66 s) and versions A (1 burst of 1.93 s), B (1.93, 1.55, 0.11 s; gaps 0.20, 0.16 s) and C (0.75, 2.81 s; gap 0.18 s), all MEASURED.
+- A hearing of such a row: a laugh the tool writes in one piece ("Ahahaha", "A-ha-ha") is the row's sound and no word (`hear.mjs`); any other word heard by both hearings misses the check, as for every line made alone.
+- A kept row's record (`audio/voice/cuts/<id>.json`, and the shipped `.json` beside the sound) carries `noWord` (its bursts and its listen-first reason) and `pulses`/`pulsesBy` (B511's field, for the face). `listenfirst.mjs` names every such row in the one list of Job 3.
+- F1.31's take 1 (Dec 5, 3:48:58 AM MT; plan 24, charge 24) was NOT KEPT. Sent as `[a quick giggle, light, it slips out of him] Hehehehe!`. Both hearings heard "it slips out of him" spoken (STATED by a tool); MEASURED 4 bursts of 0.59, 1.47, 0.43, 0.03 s, gaps of 0.23, 0.36, 0.17 s: separate bursts with pauses. This owner's fault: a whole clause stood in the bracket. Before any other row was bought every bracket was rewritten to hold no clause with he, him, his, it or that (`first.json`, `before_F1.31`; a test holds it). Whether that is why it was spoken is UNKNOWN: it is one take.
+- Held back, not bought (the lead's mail B597 (3)): F1.01, F1.02, F1.17. The script's cue rows `D1.r01`, `D1.r03`, `D2.r04` name them as their sound (`sound_id`) and have files on this branch. MEASURED on the cuts those files are made from (gain 0): `D1.r01` (1.26 s) 2 bursts of 0.40, 0.05 s, gap 0.16 s; `D1.r03` (2.28 s) 5 bursts of 1.11, 0.06, 0.05, 0.03, 0.01 s, gaps 0.17, 0.19, 0.23, 0.25 s; `D2.r04` (0.74 s) 1 burst of 0.57 s. None has a silence of 0.3 s or longer between bursts. They are in `first.json` under `held`. 79 credits of the 352 not spent.
+- The first pass of the eight (Dec 5, 3:48 to 4:03 AM MT; plan 244, charged 241; MEASURED on each cut, how any sounds is UNKNOWN):
+  - KEPT, shipped, on the listen-first list: F1.33 Donnie (7.93 s; 2 bursts of 7.32, 0.06 s, gap 0.18 s; 36 credits), F1.34 Donnie (2.18 s; 1 burst of 2.04 s; 21), F1.04 Sal (3.55 s; 5 bursts of 1.29, 0.17, 0.90, 0.08, 0.04 s, gaps 0.17, 0.15, 0.15, 0.19 s; 28).
+  - NOT KEPT, each waits for its one second take at the pass's end: F1.31 Donnie (24; its bracket spoken; a silence of 0.36 s), F1.32 Donnie (25; 6.48 s; 4 bursts of 1.42, 1.06, 0.68, 2.06 s, gaps 0.29, 0.15, 0.32 s), F1.35 Donnie (37; 5.68 s; 5 bursts of 0.77, 0.19, 0.82, 1.42, 1.14 s, gaps 0.16, 0.19, 0.40, 0.17 s), F1.03 Sal (40; 8.89 s; 10 bursts, the widest silence 0.49 s), F1.05 Sal (30; 2.37 s; 3 bursts of 0.44, 0.28, 0.06 s, gaps 0.90, 0.15 s).
+  - F1.33 is 7.93 s long. No rule of the kit bounds a wordless row's length; the lead is told.
+- SINCE THEN (the lead's mails B612, B622, B626, B633 and B637, Dec 5, 2026, 4:09 to 4:29 AM MT). What is written above about the check and about F1.32, F1.35 and F1.03 is as it stood at 4:03 AM MT; this is what holds now:
+  - The check is four lines (`stopStartOf`, `STOPSTART9` in `lib/noword.mjs`), on the bursts `burstsOf` reads. A cut is named when (a) a silence is 0.5 s or longer; or (b) more than one silence is 0.3 s or longer; or (c) a silence of 0.3 s or longer stands beside a burst shorter than 0.6 s; or (d) bursts shorter than 0.25 s make more than 15 in 100 of the voiced time, or three such stand in a row. A cut of one burst is never named, however short. It is a first sort and not a judgement of how a take sounds (STATED by the lead). The table B612 pins is in `tests/sound.noword.test.ts`: Vince's old cut by (a) (and (b)); F1.05's take 1 by (a) and (c); F1.31's take 1 by (c); A, B, C, F1.32, F1.35, F1.03, F1.04, F1.33, F1.34 not named.
+  - F1.32, F1.35 and F1.03 are KEPT WHOLE with no call (B612 (3)): each first take measured again by `node pipeline/sound/sound.mjs scene --rest <id> --measure --again` (it works only for the ids of `MEASURED_AGAIN`), every check passed, then `ship --piece <id>`. On the listen-first list each is marked as a first take kept by its bursts, with a snort or a cough UNKNOWN to the tool (B637 (2)). The hearings wrote only "ha" sounds on each (STATED by a tool).
+  - Near a line, said on the listen-first list so those two are played first (B622 (3)): F1.04 (short bursts 12 in 100 of its voiced time, against 15) and F1.03 (widest silence 0.49 s, against 0.50). `nearTheLines` writes the line.
+  - No take of a wordless row is cut for its length (B612 (5)). Every wordless row over 6.0 s is marked on the listen-first list (F1.33 7.93 s, F1.32 6.48 s, F1.03 8.89 s).
+  - `D1.r03` is named by (d) (four bursts under 0.25 s in a row after its run) and STANDS uncut (B612 (6), B622 (6)): `NAMED_AND_STANDS`. It played in Test Talk 03 at Review stop 2. `D2.r04` plays at -19.0 LUFS, no gain (B612 (7)).
+  - One second take each for F1.31 and F1.05 (B612 (4)) and for A6.18 (B637 (1)), before the pass ends: `REST9.secondOnTheLeadsWord` in `lib/rest.mjs`; `restbuyer.mjs` buys them first. If one is named again the loop stops (exit 24): no third take without the lead's word. The words sent are in `first.json`.
+  - THE FACES' FIELDS (B622 (5)): every wordless row's three records (`audio/voice/cuts/<id>.json`, `public/audio/opus/voice/<id>.json`, `public/audio/mp3/voice/<id>.json`) hold `bursts` (pairs of start and end in seconds from the file's start; the check's own runs) and `level30` (one number for every 1/30 s of the cut: its RMS level in dB of full scale, floor -100, before the game's gain), with `faceFieldsBy`. `node pipeline/sound/facefields.mjs --write` writes them for every wordless row; `ship` writes them for a row shipped from now on. A test holds that `bursts` is the check's count and `level30` is the length times 30, within 1.
+  - A ROW IN THE LIST KEEPS ITS OLD FILE UNTIL A NEW TAKE PASSES (B626, B633). Before this commit `ship` did not hold that: A6.18 left the list at 3:14 AM MT when its piece was shipped again without it. Now `shipOrStay` (`lib/rest.mjs`) is asked before `ship` takes any row's files or entry away. `tests/sound.rest.test.ts` holds it; it was shown failing once on the old `ship` (1 failed, 22 passed), 23 passed with the rule.
+- The pin writer: `tests/talk.wordtimes.test.ts` names the passed rows with no word. `marknumbers.mjs` now writes that list too, only for the five of before and for rows of `first.json` (`noWordStrangers`); any other row with no word stops it (exit 4).
+- `D1.r03` is on the listen-first list by the lead's name (B602 (4a)) through `pipeline/sound/rest/listen-also.json`: four short sounds after its run, heard by medium.en as "Heh heh heh heh." on the tail alone (STATED by a tool).
+- `D2.r04` (B602 (4b)): its file is -29.4 LUFS with its loudest sample at -11.4 dB; the game's rule (`src/sound/levels.ts`; `voiceGain` of `lib/ship.mjs` is the same rule) turns it up 10.4 dB to mix.voiceLufs, not held by its peak, so it plays at -19 LUFS, 24 dB over a bed's class level. No gain proposed. Not measured on a render.
+- Tests: `tests/sound.noword.test.ts`, `tests/sound.listenfirst.test.ts`.
+
+### Where things stand (MEASURED unless labelled)
+
+- Job 1, the laugh C6.21: three calls, 215 credits (ledger rows of Dec 4, 11:4x PM). Take 3's cut of 2.08 s is on this branch (`audio/voice/cuts/C6.21.wav`, `public/audio/{opus,mp3}/voice/C6.21.*`); the three files for Brandon are under `audio/trials/laugh9/` ((a) on this branch, (b) take 3 whole, (c) take 2 cut). B511: (a) stays as it is; no fourth call; nothing more is cut.
+- The pulses of a row with no word (B511): `laughPulses` in `pipeline/sound/lib/laugh.mjs`; the timing records of C6.21 and of the three trial files carry `pulses` (each pulse's start, peak, end in seconds and its level in dBFS of the cut before the gain of shipping) and `pulsesBy`. The two numbers of the reading (slices evened over 3; a dip of 6 dB parts two pulses) are this owner's, not the kit's. Test: `tests/sound.pulses.test.ts`.
+- The engine's mend is merged (`ee53aa3d`, Dec 5, 1:36 AM MT: `agent/sound-guardcount` at `34943872`): `tests/livesound.browser.test.ts` passes again, B74 (b) too. The whole test on `ee53aa3d` (200 files, beside the buying loop): 194 passed, 3 failed, 3 skipped; 2,023 tests passed, 3 failed, 38 skipped; 2,218 s. The three: the two tests of pinned numbers named under "The marks" below, and `tests/page.contextlost.test.ts` stopped by its own 240 s limit (run it alone; no limit is lengthened).
+- A TIP IS NAMED TO THE JOINER only after a whole `npm test` on it reads 0 failed (B514, B544 (1)); between marks none is named. Two tests pin the list's numbers; since B565 (4) they are written again in every commit that changes the list (see "The marks" below), so no tip is pushed with a pin failing. Named so far: `00563cd9`, and `ad0ea2f7` (Dec 5, 3:05 AM MT; whole test alone: 201 files, 198 passed, 0 failed, 3 skipped; 2,043 tests passed, 38 skipped; 1,898 s; the joiner's own check on `origin/agent/whole-game` `07656965`: tsc 0, 3 files 14 tests passed).
+- `tools/talkreview.mjs` takes the Test Talk's number as a parameter: commit `c1e0576b`.
+
+### Job 3: the lines without a voice
+
+- The plan: `node pipeline/sound/restplan.mjs --write` writes `pipeline/sound/rest/plan.json` and `pipeline/sound/reports/rest-plan.md` (no call). The order: the most plays in a night for each credit first, by the mean of the three kinds of night (`pipeline/sound/rest/voice-plays-by-line.json`, the game's table of `agent/whole-game`); the lines of one exchange are one call (a scene), at the place of the exchange's most played line; a moment that answers a row with several replies is one scene. The shop's ids the lead allowed: `pipeline/sound/rest/shop-ids.json` (122, all in `script/lines.json`).
+- One unit on paper, no call: `node pipeline/sound/sound.mjs scene --rest <unit> --plan` (the unit's key is the row's id for a line alone, `rest.<moment>` for a scene). Exit 0 if the guard is open, 7 if closed.
+- The loop, one unit at a time, each wholly finished before the next call: `SOUND_CREDENTIAL='custom-cred:<id>@api.elevenlabs.io' node pipeline/sound/restbuyer.mjs --calls N --minutes 9 --until <job credits>` (run it UNWRAPPED: it wraps only the one command that calls). For each unit: plan; call (`scene --rest <unit>`, the ledger row is written by it); `scene --rest <unit> --measure` outside the wrapper (the marks of every kept row; only the rows that had no voice are kept, and only if every check passed; `audio/records/talk.<unit>.md`); `ship --piece <unit>`; `gate`; a commit; main fetched and merged; a push. Log: `out/work/sound/restbuyer.log`.
+- After the whole first pass, a unit that missed a check gets its one second take: `restbuyer.mjs --second`. A unit that fails twice is set aside and named to the lead.
+- It stops by itself on 401 or 403 (exit 20), on a charge more than 10 in 100 over the plan (exit 21), on a take that is not kept or not measured, on a failed ship, on a failed merge or `tsc`, and (B565 (4)) where the pinned numbers cannot be written (exit 22) or the two tests that pin them do not read 0 failed (exit 23): then nothing of that call is committed, and it is finished by hand before the loop is started again.
+- A line to the lead at every 1,500 credits of the job, without stopping; a report after the first 1,500; stop at 7,500 and report: lines voiced, the share of a night's spoken lines that now has a voice, credits left of the 25,000.
+- Tests with no call: `tests/sound.rest.test.ts` (the order, the guard), `tests/sound.restbuy.test.ts` (the command before any call).
+- The loop with no call and no credit, to try a change of it: `node pipeline/sound/restbuyer.mjs --dry-dir <a folder of takes>` (`tests/sound.restloop.test.ts`).
+- The loop wants a clean tree before each call (exit 11 if not). To stop it between two units without killing a call: `touch STOP-THE-LOOP.tmp` in the repo's root; it stops with 11 before the next call; then `rm` the file. Never edit or run a tool that writes (`halves.mjs`, `hear.mjs`) in this clone while it runs: use a second work tree. Exit 15 is a failed fetch, merge or push (GitHub answered 503 once at 1:47 AM MT; the unit was whole on disk, a push by hand mended it).
+- Start it so that it outlives the command: `(set -m; (SOUND_CREDENTIAL=... node pipeline/sound/restbuyer.mjs --calls 400 --minutes 240 --until 3000 > /tmp/loop.log 2>&1; echo "LOOPEXIT=$?" >> /tmp/loop.log) >/dev/null 2>&1 &)`. About 45 s a unit alone; about twice that beside a whole test.
+
+### The marks of Job 3 (every 1,500 credits, and at the end): the lead's B544, Dec 5, 2026, 1:55 AM MT
+
+At a mark the loop has stopped by itself (`--until`). Then, in this order, by hand:
+
+1. A first take of ONE word that holds the word twice (two sounds, a measured silence between; Vince does it on about half of his one-word lines) is cut with no call (`kit/addenda/009`, section 6, M27; the lead reads M27's "no third call" as a cap on calls). `node pipeline/sound/halves.mjs --line <row>`: for a line of Job 3 it measures each stretch by B544 (3): one sound only in it; at least 0.04 s of quiet kept on each side; both ends of the cut under the silence line; both hearings hear the row's words once; the pitch over its last voiced 150 ms falls or holds within 1 semitone (`pipeline/sound/lib/pitch.mjs`, autocorrelation; the numbers in `PITCH` are this owner's; UNKNOWN whether a reading through fewer than 30 frames, or one that drops an octave, is the voice or the tool); the level of its sound inside the range of that man's other kept cuts. It keeps the stretch the service's letters lie in if that one holds every measure, else the other; exit 0 and a ledger note with no credits, or exit 3 and nothing written: the line waits for its one second take. Then `node pipeline/sound/hear.mjs --cuts --piece <row>` and `node pipeline/sound/sound.mjs ship --piece <row>`. Both stretches stay in `out/work/halves/` (not in git) and the other stretch in `audio/voice/cuts/other/<row>.wav` (in git). The row is named among those to listen to first.
+2. A line of more than three words that the forced aligner cannot place (most often: its own score for the LAST word is 0, a sliver of 40 to 60 ms at the file's end) is placed by a second way at no cost (B544 (5)): the word times of the first of the two hearings that heard the row's words one for one, proven on the file's sound as the aligner's are. `ship` does it by itself (`timeRow` in `lib/retime.mjs`, `timeCuts` in `timing.mjs`). The row then reads `timing.passed: true`, `timing.state: "placed by a second way: the word times of a hearing"`, `timing.by` naming the model, `timing.secondWay`; each word's letters are spread evenly over the word; it is named among those to listen to first. If no hearing holds either, the line is HELD OUT of the game's list by `ship` (named in the manifest's `notShipped` with `heldForItsWords: true`); its cut stays in `audio/voice/cuts/`. Lines of one to three words ship with the service's times, `timing.passed: false`. Why it matters (STATED, read in `src/faces/line.ts`, `pipeline/faces/FORMAT.md` and `src/talk/captions.ts`): a man's mouth moves from a baked face file made from the row's word and letter times, never from the sound itself, and a caption keeps word times only where `timing.passed` is true.
+3. `node pipeline/sound/sound.mjs gate`; `node pipeline/sound/joinrule.mjs --write`; `node pipeline/sound/restplan.mjs --write`; `node pipeline/sound/partslist.mjs --write`.
+4. The two tests that pin the list's numbers (`tests/talk.wordtimes.test.ts`, `tests/livesound.listread.test.ts`): SEE B565 (4) BELOW, which replaced "once a mark": the numbers are written in the same commit as every change of the list, by `marknumbers.mjs --write`. Only the pinned numbers change; no assertion is removed, loosened or skipped. Before and after of every number, against the mark before, go to the lead in the mark's mail with the cause.
+5. Tests, `npx tsc --noEmit`, a commit, main fetched and merged, a push; the loop is started again to the next mark; a whole test on the mark's tip in the second work tree (`/home/user/workspace/joincheck` on this machine); only at 0 failed is the tip named to the joiner with `pipeline/sound/reports/parts-with-files.md`.
+6. At the LAST mark only, in the same commit as the last numbers: `src/sound/HAND-OVER.md` and `README.md` may be changed where they name seed 2's tick and rows, and nowhere else (B544 (2e)). No code under `src/sound/`.
+
+Second takes, after the whole first pass, paid only from what the first pass saved under 7,500: Sal's six heard with another word (A9.07, B1.04, A3.01, A8.03, A2.03, A5.24), and each one-word line whose take holds its word more than once with no stretch that holds every measure (A6.18, Vince "Bet.", by B559 (3): 8 credits planned; A6.12 was cut with no call by B559 (2) and needs none). If the savings do not cover them, the list and the shortfall go to the lead. Never past 7,500 for Job 3 or 25,000 in all.
+
+The lead's ruling B559 (Dec 5, 2026, 2:34 AM MT), on top of B544:
+
+- B559 (2), the stop and its release: inside one stretch, sounds parted by 120 ms or less count as ONE where the row's word ends in p, t or k and the last sound is 120 ms or shorter (the word's own stop and its release, not a second sound). Every other measure as it stands. `countedSounds` and `B559` in `pipeline/sound/halves.mjs`; the measure line of a cut says when a release was counted so. Tests in `tests/sound.halves.test.ts`, with the case that must still fail: a breath of 200 ms after the word. First use: A6.12 (Sal, "Bet."), second stretch.
+- B559 (3), said once: a one-word take that holds its word more than once and has no stretch that holds every measure counts as MISSED, whatever the two hearings say. Measured on the take's sound only (`oneWordTwice`): a silence of 0.2 s or longer between two sounds with 0.1 s or more of sound on each side of it. The 0.1 s is this owner's number, told to the lead: a click of one 10 ms slice after the word (A6.39 Donnie "Call.", A6.01 Sal "Check.", both MEASURED) is no second saying. The check "a one-word line is said once in its take" is in every new one-word take's measuring (`restMeasure` in `sound.mjs`), so such a take is a miss when it is made; at the mark `halves.mjs --line <row>` cuts it if a stretch holds every measure, else it waits for its one second take. For a take that had PASSED before the rule (A6.18 only): `halves.mjs --line <row>` writes "check not passed" on its ledger row when no stretch holds, and `sound.mjs ship --piece <row>` then takes the row out of the list and its cut out of `audio/voice/cuts/` (kept in `out/work/sound/rest-cuts/<take>/`, not in git). If the second take misses too, the row stays silent with its caption.
+- B559 (4): a line placed by the second way keeps `timing.passed: true`. Every count keeps the two apart: placed by the aligner, placed by a hearing. The faces' owner was told (`/root/faces_owner_nine`, 2:42 AM MT): a face file's "checked" can now mean either.
+- B559 (6), for the samplers at Review stop 2: the listen-first rows of Job 3 are kept as ONE list, each with its reason: `pipeline/sound/reports/listen-first-job3.md` (and `.json`), written by `node pipeline/sound/listenfirst.mjs --write` (no call; run it after every change of the list). It holds what the manifest's own list says of each row (a hearing that heard another word, a cut at the silence between two sayings, words placed by a hearing, a late first word, a level held by its peak) and two reasons measured only there: a one-word take with a short sound after its word (A6.39, A6.01: kept by B565 (2), named there) and a stretch whose last sound was counted as the word's stop and release (A6.12).
+
+The lead's ruling B565 (Dec 5, 2026, 2:53 AM MT), point 4, which replaces "once a mark" of B544 (2b): NO TIP OF THIS BRANCH IS PUSHED WITH A TEST THAT READS FAILED. The list's change, the two tests' pinned numbers, and one line in the commit's message saying why each number moved (before, after) go in ONE commit. A pin is never left failing to wait for a mark.
+
+- By hand: after the list changed, `node pipeline/sound/marknumbers.mjs --before <the commit before> --write --cause "<why>"` (13 s MEASURED: it runs the guard's night of seed 2). It writes only the numbers (and the ids of the rows not passed) into `tests/talk.wordtimes.test.ts` and `tests/livesound.listread.test.ts`, and prints a line starting `PINS:` for the commit's message. It refuses (exit 4 or 5, nothing written) a text it does not know or a new passed row with no word: then the test is changed by hand and the lead is told. `tests/sound.marknumbers.test.ts` holds that nothing but numbers and ids changes and no assertion goes.
+- The loop (`restbuyer.mjs`) does the same before each of its commits where the list changed, then runs the two tests (16 s MEASURED) and stops with nothing committed if the writer fails (exit 22) or the two tests do not read 0 failed (exit 23). About 30 s more a call.
+- At a mark the lead still gets every number's before and after against the mark before, with the cause (`node pipeline/sound/marknumbers.mjs --before <the mark before>` prints them; no `--write`).
+- A whole test (32 min alone) cannot be run on every tip. Run before a hand push: `npx tsc --noEmit` and the 69 test files that read this folder's files (`rg -l "pipeline/sound|public/audio|audio/LEDGER|audio/voice|audio/records|manifest\.json" tests`). The whole test runs on each mark's tip, alone.
+
+### Job 4
+
+- After Job 3's first report and after each batch: send the joiner (`whole_game_joiner`) the list by id, with files and commit, of the rows that have their own file on this branch (`parts/PARTS.json` marks all 783 sound rows stand-in). Change nothing under `src/sound/`.
+
+## The eighth owner's hand-over (Dec 2, 2026, 11:05 PM MT): no call made; Call 195 (M106 point 2) implemented for joined files; clean whole test run
+
+Written by `sound_files_eight` (the eighth owner). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (someone or a tool says so), UNKNOWN. Nobody here can hear: how any sound below sounds is UNKNOWN.
+
+### The rules to read first
+
+- NO PAID CALL IS OPEN: Review stop 2 holds all further paid ElevenLabs calls until Brandon's yes. This owner made none and never read any key.
+- M50 stays a plan (`M50_OPEN` is `false` in `pipeline/sound/lib/parts.mjs`). Nothing is bought before Brandon's yes.
+- MEASURED: This owner changed no byte under `public/audio/` or `audio/` (`git diff --stat 9eb99d35 HEAD -- public/audio audio` prints nothing), and `git status --short references/approved` is empty.
+- Per M106 point 2 (STATED in `kit/notes/mgr/M106.txt`): when the first real joined file is made (after M50 opens), its gain must be told to the manager; if turned down by more than 3 dB, the file goes to the manager before it ships.
+
+### Where things stand (MEASURED unless labelled)
+
+- Branch `agent/pipeline-sound`. `origin/main` (`7336e1ae`) was merged cleanly with `--no-ff` in `263fbb2c`; `origin/main` had not moved at push time (`git fetch origin`).
+- Commits on `agent/pipeline-sound` since `9eb99d35`:
+  - `263fbb2c` — `Merge origin/main into agent/pipeline-sound` (merged `origin/main` `7336e1ae` cleanly).
+  - `063e8e94` — `Sound: Call 195 (M106 point 2): set joined file gain by the higher of two true-peak readings and record which gave it`.
+  - The handover commit that holds this text.
+
+### Job: Call 195 (M106 point 2) — the higher true-peak reading stands
+
+- `pipeline/sound/lib/parts.mjs`:
+  - `holdJoined(sum, truePeakMaxDb, measure = MIXER_MEASURE)` now accepts either a single `{ read(samples) -> dB, by }` or a non-empty array of measures (throws on an empty array).
+  - Reads `sum` with every measure, selects the highest reading (`highest`) to set `gainDb`, re-reads the gained `samples` with every measure, sets `held` true only when every reading is `<= truePeakMaxDb + 1e-9`, and returns `record` with `by: highest.by`, `gainBy: highest.by`, and `readings: [{ by, sumTruePeakDb, afterTruePeakDb, held }]` alongside all existing fields (`limitDb`, `marginDb`, `targetDb`, `sumTruePeakDb`, `gainDb`, `afterTruePeakDb`, `held`).
+  - `joinParts` ceiling line `detail` names the winning reading (`gain set by the higher reading (<gainBy>): ... (Call 195)`) when multiple measures are supplied.
+  - Comment at lines 119–128 updated to record Call 195.
+- `pipeline/sound/parts.mjs`:
+  - Replaced the opaque `Math.max` wrapper with `FFMPEG_MEASURE = Object.freeze({ read: ffmpegTruePeak, by: "ffmpeg's ebur128" })` and `BOTH_MEASURES = [MIXER_MEASURE, FFMPEG_MEASURE]`, passed into `joinParts` in the dry run.
+- Dry run (`node pipeline/sound/parts.mjs dry`, MEASURED, six made-up parts; proves the code runs and nothing about a real sound):
+  - `tape.load`: sum mixer `-0.44 dB`, ffmpeg `-0.1 dB`; gain set by `ffmpeg's ebur128` (`-1.00 dB`); after gain mixer `-1.44 dB`, ffmpeg `-1.1 dB`; written file `-1.1 dB` by ffmpeg.
+  - `rocket.launch`: sum mixer `+2.16 dB`, ffmpeg `+2.7 dB`; gain set by `ffmpeg's ebur128` (`-3.80 dB`); after gain mixer `-1.64 dB`, ffmpeg `-1.1 dB`; written file `-1.1 dB` by ffmpeg.
+- Tests (`tests/sound.parts.test.ts`, MEASURED: 26 tests passed, up from 21):
+  - Added 5 Call 195 unit tests proving: reading A > reading B sets gain by A and names A in `record.by` and `record.gainBy` while both hold `<= truePeakMaxDb`; reading B > reading A sets gain by B and names B while both hold `<= truePeakMaxDb`; when only the higher reading exceeds the limit, that higher reading sets the gain and is named while both hold; `joinParts` with `[measureA, measureB]` in both orderings propagates `ceiling.by`, `ceiling.gainBy`, `ceiling.held`, `pass`, and names the winning reading in the detail line while both readings on `j.samples` hold; empty measures array throws.
+  - Existing invariants still pass: no literal `\d\.\d` inside `holdJoined` before `const gained =`; no `child_process` or ElevenLabs API strings in `pipeline/sound/lib/parts.mjs` or `pipeline/sound/parts.mjs`.
+
+### Verification on final code (`063e8e94`, MEASURED)
+
+- `npx tsc --noEmit`: 0 errors (exit 0).
+- `npx vitest run tests/sound.parts.test.ts`: 1 file passed, 26 passed, 0 failed (1.35 s).
+- `npx vitest run tests/sound*.test.ts tests/pipeline*`: 38 files passed, 455 passed, 2 skipped (in `tests/pipeline-faces.test.ts`), 0 failed (47.32 s).
+- `npm run build` (1.4 s) + `npm run sound:listcheck`: PASS (`211 rows, 384 pieces, 768 files in the site (0.4 s)`).
+- Solo whole `npx vitest run`: 178 test files passed, 3 skipped (181 total); 1,889 tests passed, 38 skipped (1,927 total), 0 failed; duration 863.50 s (14 min 23.5 s).
+
+### Exact next steps for a fresh owner
+
+1. Read the lead's newest brief first. If it differs from this text, the brief wins.
+2. `git fetch origin` and merge `origin/main` with `--no-ff` and trailer `Co-authored-by: Perplexity <noreply@perplexity.ai>` if main moved.
+3. When M50 opens (only on Brandon's yes via the lead): build the buying road so each kept joined file uses `joinParts(..., { truePeakMaxDb, measure: BOTH_MEASURES })`, writes `ceiling` (including `gainBy` and `readings`) into the piece's record, reports the gain of the first real joined file to the manager, and holds any joined file turned down by more than 3 dB for manager review before shipping.
+4. Before every commit: verify `git status --short references/approved` is empty and end every commit message with `Co-authored-by: Perplexity <noreply@perplexity.ai>`.
+
+## The seventh owner's hand-over (Dec 2, 2026, 6:11 PM MT): no call made; the hiss's record corrected (M86); the tails of the voice cuts read (M81); the join before a wordless sound (M81); the joined file's ceiling in M50's plan (M80); the whole test run
+
+Written by the sound's owner that started at 5:37 PM MT (the seventh; its limit ends 7:37 PM MT). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (someone or a tool says so), UNKNOWN. Nobody here can hear: how any sound below sounds is UNKNOWN.
+
+### The rules to read first
+
+- NO PAID CALL IS OPEN: not one call to ElevenLabs or to any paid service. This owner made none and never read the key.
+- NOT OPEN, whatever any older text says: row 10 (the rest of the script); M50's calls (`M50_OPEN` is false); a new take or a new cut of any shipped sound or voice row; any change to what a shipped file sounds like. Voices stay on `eleven_v4`.
+- This owner changed no byte under `public/audio/` or `audio/`. MEASURED: `git diff --stat fc64ecce HEAD -- public/audio audio` prints nothing.
+- `script/`, `kit/`, `config/showcase.json`, `sound/sounds.json` and `src/sound/` are not the sound owner's to edit. A change there is a written request to the lead (file, what, why).
+- After any ship or any new ledger row, run `node pipeline/sound/sound.mjs gate`. Nothing shipped in this owner's time, so it was not run.
+
+### Where things stand (MEASURED unless labelled)
+
+- Branch `agent/pipeline-sound`. `origin/main` (`7c7f3f10`) is in it; main did not move in this owner's time (read at each push).
+- Pushed, in order: `3bb15db3` (5:41 PM, the hiss's record corrected), `aa83e1a5` (5:47 PM, the tails), `3c2c6d45` (5:54 PM, the join rule), `b7c7c9e5` (5:59 PM, the joined file's ceiling), and the commit that holds this text.
+- Nothing is left unpushed but work files under `out/work/sound/` (git-ignored).
+
+### Job 1, M86: the record of the tape's hiss corrected
+
+- Two lines of this file said the steady hiss was lower. It is not. Both are corrected in place (search "CORRECTED Dec 2, 2026, 5:41 PM MT" below). No other place on the branch said it.
+- The measure, again by `node pipeline/sound/hisssteady.mjs` (no call, writes nothing, under 1 s). Opus files, sharp band of 90 to 9000 Hz, slices of 0.1 s: the middle slice reads -50.62 dB on the old loop and -50.73 dB on the new one (the manager's numbers: -50.68 and -50.77). The old loop has 21 slices more than 10 dB over its middle, at 3.40 to 5.90 s, the loudest 34.2 dB over; the new loop's loudest slice is 3.9 dB over. Without those 21 slices the old loop reads -50.23 dB against the new loop's -50.57 dB (the manager: -50.46 against -50.60).
+- UNKNOWN: why this owner's last pair differs from the manager's by up to 0.23 dB. The mixer's own band (`narrowBand`) reads 0.55 dB higher than a brick-wall band; the script prints both.
+- The test: `tests/sound.hisssteady.test.ts` (3 tests).
+
+### Job 2, M81: the tails of the shipped voice cuts
+
+- The report: `pipeline/sound/reports/tails.md`, written by `node pipeline/sound/tailsounds.mjs --write` (23 s, no call). It is the head look turned round.
+- 76 shipped voice rows from 30 takes (23 rows made alone, 53 from 7 scene takes).
+- STRICT (a small high sound in the cut's last 0.1 s after a silence): 2 rows, A10.41 and D1.14. On both it is the last 0.01 s of the take itself, with 1 and 4 in 100 of its energy above 5 kHz.
+- WIDE (this owner's addition: the last sounding part is 0.1 s or shorter with a silence before it, wherever it ends): 2 rows, D1.r01 (37 in 100 above 5 kHz) and D1.r03 (8 in 100). Why WIDE was added: a cut ends 0.12 s after its last sound, so a small last sound seldom lies wholly in the last 0.1 s.
+- 72 rows have neither.
+- A5.33: its take `A5.33.take1.remake.wav` holds one input, sent alone. The small sound the manager asked about is the take's first sounding part (0.04 to 0.08 s of the take, -27.5 dBFS, 0 in 100 above 5 kHz). So it is not the tail of a row before: there is no row before in that take.
+- The test: `tests/sound.tailsounds.test.ts` (5 tests).
+
+### Job 3, M81: the join before a row that opens with a wordless sound
+
+- The rule is `keepsRelease` and `JOIN_KEEPS_RELEASE` in `pipeline/sound/lib/scene.mjs`, in the measure every join is placed by (slices of 10 ms by the loudest sample; silent at 40 dB or more under the take's loudest slice; a measured silence is 0.05 s or longer).
+- As before, the join lies in the middle of the first measured silence after the last word of the row before. New: if the sound after that silence is 0.1 s long or shorter, and the silence before it is shorter than 0.2 s and shorter than the measured silence after it, that sound stays with the row before, and the join moves to the middle of the silence after it. It moves once.
+- No new number: 0.1 s is the head look's `HEAD_SECONDS`; 0.2 s is `WALL_SILENCE_SECONDS` (Decision B68). The test holds them equal.
+- On the laugh's kept take (`audio/voice/source/peanut.note.wordless.wav`, rows C6.20 and C6.21): without the rule the join is at 3.960 s, in the silence 3.92 to 4.00 s. The small sound is 4.00 to 4.06 s (loudest sample -21.0 dBFS; 51 in 100 above 5 kHz). The silence after it is 4.06 to 4.37 s. With the rule the join is at 4.215 s: INSIDE the manager's silence of 4.06 to 4.37 s. C6.20's cut would be 0.07 to 4.18 s (was 0.07 to 3.96 s); C6.21's would be 4.34 to 9.20 s (was 3.97 to 9.20 s). Nothing was cut.
+- The table of shipped rows whose join would move is EMPTY. 11 kept takes of a scene, 18 joins before a row that opens with a wordless sound, 12 of them with a shipped row beside them. The rule moves 2 joins (the laugh's take above, and `peanut.note.take1` from 4.075 to 4.270 s); neither take ships a row. The whole table: `pipeline/sound/reports/join-before-wordless.md`, written by `node pipeline/sound/joinrule.mjs --write` (2 s, no call; it plans and cuts nothing).
+- Switched on for scenes bought from now on only. A newly bought scene writes `joinRule: "M81"` into its take's record (`audio/voice/source/<take>.json`), and every later measure or second cut of that take reads the line. No kept take of today has the line, so no command cuts a take of today another way. The ship command reads the cuts on disk and writes what it wrote.
+- This owner's choice, told to the lead: the rule does not read how high the sound is. The head look's line (more than half its energy above 5 kHz) reads 51 in 100 on the laugh's small sound, one point over. That is too near the line to stand on.
+- UNKNOWN: whether that small sound is the end of the word "peanut" (STATED by the manager; nobody heard it). UNKNOWN: how often a future wordless sound opens with a sound of 0.1 s or less that stands nearer the row before. The rule would give it to the row before.
+- The rule sits in one branch of `planCuts` only. A join placed another way (two wordless rows with no word between; a next row whose words were not heard; the older way with no heard words) is not moved by it.
+- The test: `tests/sound.joinrule.test.ts` (11 tests).
+
+### Job 4, M80: the joined file's ceiling, in M50's plan
+
+- M50 is still a plan. `M50_OPEN` is false. Nothing was bought.
+- `holdJoined` and `joinParts` in `pipeline/sound/lib/parts.mjs`: the joined file is the float sum of its parts; it is not clipped and no limiter runs. Where the sum's true peak is over the limit, the whole file is turned down by one gain: the overshoot and the margin.
+- The limit is `mix.truePeakMaxDb` of `config/showcase.json` (-1.0), handed in by the caller. The margin is `PEAK_MARGIN_DB` of `pipeline/sound/lib/ship.mjs` (0.1, Decision B59). No new number. A join with no limit handed in throws.
+- M66's mark is read as built: on each part as laid, before the sum and before the gain. The parts' levels against each other are untouched.
+- The dry run (`node pipeline/sound/parts.mjs dry`, under 1 s, six MADE-UP parts; it proves the code runs and nothing about a sound):
+  - `tape.load`: parts as laid T1 -5.00, T2 -5.00, T3 -3.00 dB; the sum's true peak -0.10 dB; one gain -1.00 dB; the true peak after it -1.10 dB.
+  - `rocket.launch`: parts as laid R1 -15.00, R2 -9.00, R3 -3.00 dB; the sum's true peak +2.70 dB; one gain -3.80 dB; the true peak after it -1.10 dB.
+  - Both written files read -1.1 dB by ffmpeg.
+- Three things told to the lead. (1) The rocket's gain is 3.8 dB, not the manager's "about 1.5 dB": his number follows from the loudest sample (+0.35 dB), and his words also say "or what its true peak asks". (2) The tape is turned down too, though its parts never cross: the made-up noise's true peak stands 2.9 dB over its loudest sample. (3) The repo reads a true peak two ways and they differ on noise: the mixer's `truePeakDb` read the sums at -0.44 and +2.16 dB, ffmpeg's ebur128 (`loudness` in `lib/files.mjs`) at -0.1 and +2.7 dB. Held by the mixer's reading alone, the written files read -0.8 and -0.6 dB by ffmpeg: over the limit. So the dry run takes the higher of the two. `holdJoined` alone defaults to the mixer's reading; a road that writes a kept file must hand in the higher one, as `parts.mjs` does (`BOTH_MEASURES`).
+- UNKNOWN: whether a bought part would show the same gap between its loudest sample and its true peak.
+- The dry run's writer no longer clamps a sample at full scale: a sample over full scale stops the write.
+- The test: `tests/sound.parts.test.ts` (21 tests; 15 before). The old test that forbids `child_process` in the plan's two files passes as written: the float sum goes to ffmpeg through `loudness` of `lib/files.mjs`.
+
+### The whole test run
+
+- `npx vitest run`, once, alone on the machine, on the tree of `b7c7c9e5` (clean, `origin/main` `7c7f3f10` in it): started 5:59:37 PM MT, 683 s (11 min 23 s). MEASURED: 165 test files, 1,794 tests; 1,755 passed, 1 failed, 38 skipped.
+- The one that fails: `tests/pipeline-faces.test.ts`, "row_moods.json is what the script's how and to give today, and names only moods of the table". It is one of the two the lead named as failing on main `7c7f3f10` and mended by join 32. It is not the sound owner's.
+- The other one the lead named, `tests/sound.notebuy.test.ts` (the laugh's string), does NOT fail on this branch: it passes here (the sixth owner's work is on the branch and not yet on main).
+- No other test fails.
+- The 38 skipped, by file: `tests/faces.body.sal.test.ts` 8 of 8; `tests/faces.head.test.ts` 8 of 8; `tests/look.winding.test.ts` 4 of 4; `tests/pipeline-faces.test.ts` 2 of 13; `tests/scene.sal.joined.test.ts` 13 of 14; `tests/scene.sal.loading.test.ts` 1 of 7; `tests/scene.sal.places.test.ts` 1 of 2; `tests/scene.sal.played.test.ts` 1 of 7. None is a sound test. The count is the lead's count on join 32's tree (38).
+- Against the lead's run on join 32's tree (STATED: 1,884 tests, 0 failed, 38 skipped): this branch has 90 tests fewer, because join 32 is not in it yet.
+- The run's own record is `out/work/sound/whole.json` and `whole.log` (git-ignored work files).
+
+### Commands, with their minutes (MEASURED on this machine by this owner)
+
+- `npx tsc --noEmit`: about 2 s.
+- `npx vitest run tests/sound`: 43 s (37 files, 439 tests, 0 failed).
+- `npx vitest run`, the whole, alone on the machine: 11 min 23 s (683 s).
+- `node pipeline/sound/hisssteady.mjs`: under 1 s.
+- `node pipeline/sound/tailsounds.mjs --write`: 23 s.
+- `node pipeline/sound/joinrule.mjs --write`: 2 s.
+- `node pipeline/sound/parts.mjs dry`: under 1 s. `node pipeline/sound/parts.mjs plan`: not run by this owner.
+- Not run by this owner: the ship (5.5 min, STATED by the sixth owner), the gate, any buying command, the speech-to-text tool (every reading above used the words already heard, in `audio/records/words-heard.json`).
+
+### What is not done
+
+- Nothing of jobs 1 to 4 is left open. No answer from the lead or the manager had come by the time of writing on: the WIDE reading of the tails; the rule's two choices (no 5 kHz line; on for new scenes only); the higher of the two true-peak readings.
+- The buying road of M50 (`sound.mjs buy --part`) is still not built. It must not be built to make a call until the lead passes on the manager's mail that opens M50.
+
+### Exact next steps for a fresh owner
+
+1. Read the lead's newest brief first. If it differs from this text, the brief wins.
+2. `git fetch origin`, then `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main` if main moved (join 32 was due this evening). Then `npx tsc --noEmit` and `npx vitest run tests/sound`. After join 32, run `node pipeline/sound/joinrule.mjs --write`, `node pipeline/sound/tailsounds.mjs --write` and their two tests again: both reports are held to the files on disk.
+3. If the manager answers on the join rule: to switch it off for new scenes, set `JOIN_KEEPS_RELEASE.on` to false in `pipeline/sound/lib/scene.mjs` and change the one line of `tests/sound.joinrule.test.ts` that expects true. To add the 5 kHz line, add it in `keepsRelease` and hand the samples in; today the function sees silences only.
+4. If the manager wants one true-peak reading only for M80: hand that one measure to `joinParts` in `pipeline/sound/parts.mjs` (`measure:`), and say in the record which.
+5. When M50 opens (only on the lead's word): build the buying road so that each kept joined file is written from `joinParts(...).samples` with `truePeakMaxDb` and `BOTH_MEASURES` handed in, and its record holds `ceiling` (the sum's true peak, the gain, the peak after it).
+6. Before every commit: `git status --short references/approved` must print nothing. Every commit message ends with the trailer `Co-authored-by: Perplexity <noreply@perplexity.ai>`, once.
+
 ## The sixth owner's hand-over (Dec 2, 2026, 4:14 PM MT): addendum 013; seven cuts from takes already bought; the tape's loop of 6.300 s; the laugh's one call missed and is not kept; two cuts of its take for Brandon's ear, not shipped; the whole test run
 
 Written by the sound's owner that started at 2:49 PM MT (the sixth; its limit ends 4:49 PM MT). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (someone or a tool says so), UNKNOWN. Nobody here can hear: how any sound below sounds is UNKNOWN.
@@ -39,7 +280,7 @@ Written by the sound's owner that started at 2:49 PM MT (the sixth; its limit en
   - The method, as this owner read the player's rule (STATED from the code, not heard): the hiss is a plain sound played at its file's own level, so its loudness is read on the whole shipped file, one channel, after the tape's band of 90 to 9000 Hz, by the mixer's own `lufsAfterBand` (`tools/lib/mixer.mjs`). The tape's music is brought to `mix.voiceLufs` - `mix.radioBelowVoiceDb` + `tapeAboveRadioDb` = -19 - 18 + 8 = -29 LUFS after the same band (`tapeAboveRadioDb` is in `src/sound/tuning.ts`, line 56) and keeps that level with distance. The hiss falls as 1/distance beyond 1 m, so at 2 m it is 6.02 dB lower.
   - MEASURED on the new loop: opus -49.89 LUFS after the band, mp3 -50.19. The hiss stands 20.9 dB (opus) and 21.2 dB (mp3) under the tape's music at 1 m, and 26.9 and 27.2 dB under it at 2 m.
   - MEASURED the same way on the old loop (the files of `f6927bf8`): opus -37.71, mp3 -37.21 LUFS; 8.7 and 8.2 dB under at 1 m, 14.7 and 14.2 dB at 2 m. Item 60 has 6.5 to 7.7 dB at 1 m and 13.4 to 14.6 dB at 2 m for that loop. So this way is not the tools' owner's way to the decibel: it reads 0.5 to 2.2 dB further under. The tools' owner's script is not on disk; what it does otherwise is UNKNOWN.
-  - The change does not hang on the way: the hiss is 12.2 dB (opus) and 13.0 dB (mp3) lower than it was. Laid on item 60's own numbers that gives 18.7 to 20.7 dB under at 1 m and 25.6 to 27.6 dB under at 2 m.
+  - CORRECTED Dec 2, 2026, 5:41 PM MT by the seventh owner, on the manager's call M86 (4:53 PM MT): THE STEADY HISS IS NOT LOWER. This line said the hiss was 12.2 dB (opus) and 13.0 dB (mp3) under what it was, and laid that on item 60's numbers. That is withdrawn. Those two numbers are the old loop's loud events leaving the whole-file number of the two lines above; the steady hiss plays where it played, and only the loud events are gone. MEASURED by the seventh owner at 5:40 PM MT with `node pipeline/sound/hisssteady.mjs` on the two shipped opus files (main `7c7f3f10` and this branch `fc64ecce`; the mean of the channels, 90 to 9000 Hz with nothing outside the band left, 10 ms slices): the middle slice is -50.62 dB in the old loop and -50.73 dB in the new (the manager's own read: -50.68 and -50.77); the old loop has 21 slices more than 10 dB over its middle one, at 3.40 to 5.90 s of the file, the loudest 34.2 dB over (his: 21, 34.3); in the new loop none, the loudest 3.9 dB over (his: 4.0); without those 21 slices the old loop reads -50.23 dB against -50.57 dB for the new (his: -50.46 against -50.60). With the mixer's own `narrowBand` as the band every level reads about 0.55 dB higher and the steps are the same: -50.08 and -50.18; 21 and 0 slices; 34.9 and 3.9 dB; -49.68 and -50.03 dB. The mp3 files, sharp band: -50.92 and -51.05; 21 and 0 slices; 34.3 and 4.0 dB; -50.54 and -50.86 dB. So the steady hiss differs by 0.1 to 0.35 dB between the two loops. The new loop still stands about 21 dB under the tape's music at 1 m, as the first MEASURED line above has it. No status and no card tells Brandon the hiss is lower.
   - The one loud event of item 60 (near 4.99 s of the take, about 19 dB over the rest) is not in the loop: no 10 ms slice of it stands more than 3.8 dB over the median slice.
 
 ### The laugh (addendum 013, section 3.5)
@@ -81,7 +322,7 @@ Written by the sound's owner that started at 2:49 PM MT (the sixth; its limit en
 
 1. `TZ=America/Boise date`. `git fetch origin`, `git checkout agent/pipeline-sound`, `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`.
 2. `npx tsc --noEmit`, then `npx vitest run tests/sound`. Both must pass before anything else.
-3. Wait for the manager's word, through the lead, on these. Do none of them without it: (a) what becomes of C6.21 after Brandon has heard Test Talk 11 and 12 (if he picks a cut, it is shipped by copying that folder's `cuts/C6.21.wav` and `.json` to `audio/voice/cuts/` and running `node pipeline/sound/sound.mjs ship --piece peanut`, then `gate`; ask the lead first, and send the new timing record to the faces' owner); (b) the tape's hiss being about 12 dB lower in the page; (c) a top number for a joined file of parts; (d) whether and when the eight cue rows are bought; (e) whether the tails of the voice cuts are read as the heads were; (f) the cost of the listening tool, before `watch.button.2` is asked a third time.
+3. Wait for the manager's word, through the lead, on these. Do none of them without it: (a) what becomes of C6.21 after Brandon has heard Test Talk 11 and 12 (if he picks a cut, it is shipped by copying that folder's `cuts/C6.21.wav` and `.json` to `audio/voice/cuts/` and running `node pipeline/sound/sound.mjs ship --piece peanut`, then `gate`; ask the lead first, and send the new timing record to the faces' owner); (b) NOTHING WAITS HERE NOW (corrected Dec 2, 2026, 5:41 PM MT on the manager's call M86: "Wait (b) needs no word from me."; this point asked for his word on a level the steady hiss does not have: it is not lower, see the corrected line under measure (c) above); (c) a top number for a joined file of parts; (d) whether and when the eight cue rows are bought; (e) whether the tails of the voice cuts are read as the heads were; (f) the cost of the listening tool, before `watch.button.2` is asked a third time.
 4. If the manager asks for another loop of the tape: change only `WORD_LOOPS["tape.hiss"]`, run `node pipeline/sound/sound.mjs ship --id tape.hiss`, read the record's checks, then `gate`, the tests, and tell the lead each file's sha256 before and after.
 5. Before every commit: `git status --short references/approved` must print nothing. Every commit message ends with the trailer line, once.
 

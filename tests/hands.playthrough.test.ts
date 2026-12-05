@@ -90,6 +90,10 @@ interface DesktopPlaythrough {
   allFinite: boolean;
   stuckAfterHandEnd: number;
   houseCardMovedPoker: boolean;
+  /** The names of the things (entries whose `do` is "thing") put on the list while the house card was taken up. */
+  houseCardThings: string[];
+  /** Whether the shop's giver ("game.shopGives") is among this build's systems: it writes those entries. */
+  shopGives: boolean;
   watchHelpToggledOn: boolean;
   watchHelpToggledOff: boolean;
   tossedChipStack: boolean;
@@ -120,6 +124,8 @@ const runDesktopMultiHand = (seed: number): DesktopPlaythrough => {
     allFinite: true,
     stuckAfterHandEnd: 0,
     houseCardMovedPoker: false,
+    houseCardThings: [],
+    shopGives: systems.some((s) => s.name === "game.shopGives"),
     watchHelpToggledOn: false,
     watchHelpToggledOff: false,
     tossedChipStack: false,
@@ -279,7 +285,11 @@ const runDesktopMultiHand = (seed: number): DesktopPlaythrough => {
     return grab(FAN);
   };
 
-  /** Tap / inspect the house card and put it back down cleanly; must emit zero poker moves. */
+  /**
+   * Tap / inspect the house card and put it back down cleanly; must emit zero poker moves. A poker move is an entry
+   * of `world.hands.moves` whose `do` is not "thing": the shop's giver puts its own events on the same list as
+   * `{ do: "thing", name, man }`, and those are listed by name beside the count.
+   */
   const inspectHouseCard = () => {
     const movesBefore = out.moves.length;
     const shape = tablePort.shape(world, HOUSE_CARD);
@@ -298,7 +308,10 @@ const runDesktopMultiHand = (seed: number): DesktopPlaythrough => {
       aside();
       run(0.3);
     }
-    if (out.moves.length !== movesBefore) out.houseCardMovedPoker = true;
+    for (const { move } of out.moves.slice(movesBefore)) {
+      if (move.do === "thing") out.houseCardThings.push(move.name);
+      else out.houseCardMovedPoker = true;
+    }
   };
 
   /** Raise wrist watch, tap watch.help twice (open then close), and lower watch. */
@@ -511,6 +524,8 @@ describe("Pass 17: end-to-end multi-hand desktop (mouseHands) + WebXR (trackedHa
       expect(p.held).toContain(HOUSE_CARD);
       expect(p.held.some((id) => id.startsWith("stack.You."))).toBe(true);
       expect(p.houseCardMovedPoker).toBe(false);
+      // With the shop's giver in the build, taking the house card up raises exactly one thing; without it, none.
+      expect(p.houseCardThings).toEqual(p.shopGives ? ["buy.card"] : []);
       expect(p.watchHelpToggledOn).toBe(true);
       expect(p.watchHelpToggledOff).toBe(true);
       expect(p.presses.some((pr) => pr.press === "watch.help")).toBe(true);
@@ -570,10 +585,9 @@ describe("Pass 17: end-to-end multi-hand desktop (mouseHands) + WebXR (trackedHa
           engine.step(1);
           maxPen = Math.max(maxPen, maxTablePenetration(world));
           expect(handsFinite(world)).toBe(true);
-          if (world.hands.more.knocks.length > 0 && world.hands.moves.some((m) => m.do === "knock")) {
-            knocked = true;
-            knockAt = world.hands.more.knocks[0].at;
-          }
+          // the strike on its own tick; the knock move on the tick the fist has come up again (ruling B376), after it
+          if (world.hands.more.knocks.length > 0) knockAt = world.hands.more.knocks[0].at;
+          if (knockAt !== null && world.hands.moves.some((m) => m.do === "knock")) knocked = true;
         }
         expect(knocked, `knock failed for ${a.label} (${a.code})`).toBe(true);
         expect(knockAt, `knock position missing for ${a.label}`).not.toBeNull();

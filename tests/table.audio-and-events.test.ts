@@ -348,6 +348,9 @@ describe("Pass 18: Table & Props spatial audio placement, gain/rate bounds & sou
     // `grabHoldCache` in draw.ts (his hold pose at the grab row, kept per built Sal; ruled by the lead
     // on Dec 4, 2026, 3:47 PM MT). `seen` must be there; `grabHoldCache` is there only on a tree
     // that carries Sal's scene.
+    // `servePlans` of bought.ts stood here from ruling B371, 2 until ruling B371, 4: the search for a
+    // landing place in slices is gone, the table keeps nothing between the ticks of a serve, and the name
+    // is taken out of the list.
     const ALLOWED_WEAKMAPS: Record<string, string> = { seen: "things.ts", grabHoldCache: "draw.ts" };
     const tableDir = join(process.cwd(), "src", "scenes", "table");
     const tsFiles = readdirSync(tableDir).filter((f) => f.endsWith(".ts")).sort();

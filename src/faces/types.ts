@@ -4,6 +4,7 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { ManState, SpokenLine, Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
+import type { LaughSound } from "./laugh-sound";
 
 /** A turn in radians. In the head's own space: yaw to his left is positive, pitch down is positive. */
 export interface Turn {
@@ -20,6 +21,16 @@ export interface Seat {
   eyeHalfM?: number;
 }
 
+/** From the man's scene: a body laugh action in progress (actions.ts:laugh). */
+export interface BodyLaugh {
+  /** Tick the body's laugh action started (`s.actionSince`). */
+  since: number;
+  /** Tick the body's laugh action ends (`s.actionUntil`). */
+  until: number;
+  /** 0 to 1: the body clip's mouth-opening pulse at this tick (`told.mouthOpen`). */
+  open: number;
+}
+
 /** From the man's scene: face numbers that belong to a body action, each 0 to 1. All optional. */
 export interface BodyFace {
   /** A draw on the cigar: the lips close on it and the cheeks pull in. */
@@ -28,6 +39,8 @@ export interface BodyFace {
   smile?: number;
   /** Brows up (above 0) or down (below 0), -1 to 1. */
   brow?: number;
+  /** Present while the man's body action is `laugh`: eases in/out and pulses jaw/lips/eyes/cheeks. */
+  laugh?: BodyLaugh;
 }
 
 /** Numbers of the head itself (CONTRACT, section 8). Until the head file carries them, the STATED ones. */
@@ -85,6 +98,8 @@ export interface Performance {
   mood: MoodSpan[];
   /** [first frame, last frame]: on these frames the file's own lid, squint and wide curves win over the live lids. */
   looks: [number, number][];
+  /** Optional wordless sound-burst & 30 Hz level record (B613, B622) loaded beside the voice file. */
+  sound?: LaughSound | null;
 }
 
 /** The parts of the world faceAt reads. A whole World fits. */
@@ -110,6 +125,8 @@ export interface FaceInput {
   head?: HeadNumbers;
   /** His resting face between lines. Left out: restOf(man). */
   rest?: Readonly<Record<string, number>>;
+  /** Optional wordless sound-burst & 30 Hz level record (B613) overriding `performance.sound`. */
+  laughSound?: LaughSound | null;
 }
 
 export type LineState = "none" | "playing" | "no-file" | "over" | "cut";

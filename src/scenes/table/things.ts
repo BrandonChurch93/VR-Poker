@@ -19,7 +19,7 @@
 import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
 import { CRATE, ROOM, SEATS, SIDE_TABLE, TABLE, type Box } from "./layout";
-import { hasKind, kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
+import { KINDS, hasKind, kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 
 export const SIM = {
   gravity: 9.81,
@@ -122,6 +122,15 @@ export const groundAt = (x: number, z: number): Ground => {
   if (inBox(CRATE, x, z)) return { y: CRATE.top, name: "crate" };
   return { y: 0, name: "floor" };
 };
+/** groundAt's height alone, with nothing made: for the pile rule, which asks on every tick for every thing near a move. */
+const groundYAt = (x: number, z: number): number => {
+  const d = Math.hypot(x, z);
+  if (d <= TABLE.feltRadius) return TABLE.feltY;
+  if (d <= TABLE.radius) return TABLE.feltY + TABLE.railRise;
+  if (inBox(SIDE_TABLE, x, z)) return SIDE_TABLE.top;
+  if (inBox(CRATE, x, z)) return CRATE.top;
+  return 0;
+};
 export const MEN_SOLIDS = (["Sal", "Vince", "Donnie"] as const).map((name) => ({ name, x: SEATS[name].at[0], z: SEATS[name].at[1], r: SEATS[name].solidRadius }));
 
 /** True when a point with a radius, at this height, is inside a solid: the test the 10,000 ticks are held to. */
@@ -137,8 +146,7 @@ export const insideASolid = (p: Vec3, half: number, radius = 0): string | null =
 // ---- flat things lie on flat things ----
 /** No flat thing is wider than this from its middle. */
 const FAR = 0.13;
-const footprintHolds = (g: Thing, x: number, z: number): boolean => {
-  const kind = kindOf(g.kind);
+const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kindOf(g.kind)): boolean => {
   const dx = x - g.p[0];
   const dz = z - g.p[2];
   if (Math.abs(dx) > FAR || Math.abs(dz) > FAR) return false;
@@ -174,16 +182,21 @@ export const pileUnder = (list: readonly Thing[], self: Thing): number => {
     if (dz > FAR || dz < -FAR) continue;
     if (g.p[1] > y) continue;
     // A flat thing that lies on something holds up what lies on it, moving or not; one in the air holds up nothing.
-    if (g.heldBy !== null || g.data?.path || (g.where !== "table" && g.where !== "floor") || !isFlat(g)) continue;
+    if (g.heldBy !== null || g.data?.path || (g.where !== "table" && g.where !== "floor")) continue;
+    // Its kind is looked up once here (isFlat and kindOf each ask again): this loop runs for every card of a
+    // pile against every card under it, on every tick something near the pile moves.
+    const kind = hasKind(g.kind) ? KINDS[g.kind] : undefined;
+    if (!kind || !kind.flat) continue;
+    const gTop = g.p[1] + kind.size[1] / 2;
+    if (!(gTop > top)) continue;
     if (g.p[1] === y) {
       // Two at the very same height (two cards that slid to one spot): the earlier of the list is the lower.
       if (selfAt < 0) selfAt = list.indexOf(self);
       if (i > selfAt) continue;
     }
-    const gTop = g.p[1] + kindOf(g.kind).size[1] / 2;
-    if (gTop > top && footprintHolds(g, x, z)) top = gTop;
+    if (footprintHolds(g, x, z, kind)) top = gTop;
   }
-  return Math.max(0, top - groundAt(x, z).y);
+  return Math.max(0, top - groundYAt(x, z));
 };
 /** Lays every flat thing at rest again by the rule, lowest first, until nothing moves: for a table that was set by hand. */
 export const settlePiles = (things: ThingsSlice): void => {
@@ -198,7 +211,7 @@ export const settlePiles = (things: ThingsSlice): void => {
   }
 };
 /** The height a thing's underside rests at, where it is now. */
-export const supportOf = (list: readonly Thing[], t: Thing): number => groundAt(t.p[0], t.p[2]).y + pileUnder(list, t);
+export const supportOf = (list: readonly Thing[], t: Thing): number => groundYAt(t.p[0], t.p[2]) + pileUnder(list, t);
 
 /**
  * Where a thing in a hand may be: the hand goes where the player's own hand goes, but what it holds stays
@@ -719,6 +732,7 @@ const remember = (things: ThingsSlice) => {
 const changedSince = (things: ThingsSlice): number[] | null => {
   const s = seen.get(things);
   const list = things.list;
+  anyChange = false;
   if (!s || s.ids.length !== list.length) return null;
   const out: number[] = [];
   for (let i = 0; i < list.length; i++) {
@@ -733,10 +747,29 @@ const changedSince = (things: ThingsSlice): number[] | null => {
     const qy = t.q?.[1] ?? NaN;
     const qz = t.q?.[2] ?? NaN;
     const qw = t.q?.[3] ?? NaN;
-    if (n[o] === px && n[o + 1] === py && n[o + 2] === pz && n[o + 3] === qx && n[o + 4] === qy && n[o + 5] === qz && n[o + 6] === qw && n[o + 7] === flagsOf(t)) continue;
+    const flags = flagsOf(t);
+    if (n[o] === px && n[o + 1] === py && n[o + 2] === pz && n[o + 3] === qx && n[o + 4] === qy && n[o + 5] === qz && n[o + 6] === qw && n[o + 7] === flags) continue;
+    anyChange = true;
+    // A thing that held nothing up before and holds nothing up now (in a hand, on a computed path, in the air,
+    // with a man, put away: pileUnder passes each of these by), and is not itself a free sleeper now, changes
+    // no sleeper's support: its move is not a place to look near. A card flying along its path is the case
+    // that costs: without this every card of the deck was measured against the deck on every tick of a deal.
+    if (holdsNothingUp(n[o + 7]) && holdsNothingUp(flags) && !isFreeSleeper(flags)) continue;
     out.push(n[o], n[o + 2], px, pz);
   }
   return out;
+};
+/** Set by changedSince: true when anything at all is not as the last step left it, a place to look near or not. */
+let anyChange = false;
+/** By its flags (flagsOf): held, on a path, or anywhere but on the table or the floor. pileUnder's own three reasons. */
+const holdsNothingUp = (flags: number): boolean => {
+  const where = Math.floor(flags / 16);
+  return (flags & 2) !== 0 || (flags & 4) !== 0 || (where !== WHERE_CODE.table && where !== WHERE_CODE.floor);
+};
+/** By its flags: asleep and one the solver moves (isFree: not held, not on a path, on the table, on the floor or in the air). */
+const isFreeSleeper = (flags: number): boolean => {
+  const where = Math.floor(flags / 16);
+  return (flags & 1) !== 0 && (flags & 2) === 0 && (flags & 4) === 0 && (where === WHERE_CODE.table || where === WHERE_CODE.floor || where === WHERE_CODE.air);
 };
 
 /** Forgets what the step last saw of a slice, so that the next step looks at everything: for the test that the memory changes nothing. */
@@ -782,7 +815,7 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
   // after every tick nothing that sleeps is off what is under it. What holds a thing up lies within FAR of
   // its middle (pileUnder), so only the sleepers that changed, or lie that near a change, are looked at.
   const changed = changedSince(things);
-  if (changed === null || changed.length > 0) {
+  if (changed === null || anyChange) {
     for (const t of list) {
       if (!t || !t.asleep || !isFree(t)) continue;
       if (isBadPos(t.p) || isBadQuat(t.q) || isBadVec3(t.v) || isBadVec3(t.w)) {

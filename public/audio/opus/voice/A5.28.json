@@ -1,0 +1,198 @@
+{
+ "id": "A5.28",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A5.28",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.28.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] Three for the new guy.",
+ "scene": {
+  "file": "audio/voice/source/A5.28.take1.wav",
+  "start": 0.09,
+  "end": 1.46
+ },
+ "seconds": 1.37,
+ "words": {
+  "start": 0.286,
+  "end": 1.43
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "T",
+   "start": 0.081,
+   "end": 0.101
+  },
+  {
+   "c": "h",
+   "start": 0.101,
+   "end": 0.161
+  },
+  {
+   "c": "r",
+   "start": 0.161,
+   "end": 0.201
+  },
+  {
+   "c": "e",
+   "start": 0.201,
+   "end": 0.282
+  },
+  {
+   "c": "e",
+   "start": 0.282,
+   "end": 0.302
+  },
+  {
+   "c": " ",
+   "start": 0.302,
+   "end": 0.403
+  },
+  {
+   "c": "f",
+   "start": 0.403,
+   "end": 0.463
+  },
+  {
+   "c": "o",
+   "start": 0.463,
+   "end": 0.484
+  },
+  {
+   "c": "r",
+   "start": 0.484,
+   "end": 0.504
+  },
+  {
+   "c": " ",
+   "start": 0.504,
+   "end": 0.564
+  },
+  {
+   "c": "t",
+   "start": 0.564,
+   "end": 0.584
+  },
+  {
+   "c": "h",
+   "start": 0.584,
+   "end": 0.604
+  },
+  {
+   "c": "e",
+   "start": 0.604,
+   "end": 0.625
+  },
+  {
+   "c": " ",
+   "start": 0.625,
+   "end": 0.685
+  },
+  {
+   "c": "n",
+   "start": 0.685,
+   "end": 0.766
+  },
+  {
+   "c": "e",
+   "start": 0.766,
+   "end": 0.786
+  },
+  {
+   "c": "w",
+   "start": 0.786,
+   "end": 0.806
+  },
+  {
+   "c": " ",
+   "start": 0.806,
+   "end": 0.886
+  },
+  {
+   "c": "g",
+   "start": 0.886,
+   "end": 1.169
+  },
+  {
+   "c": "u",
+   "start": 1.169,
+   "end": 1.189
+  },
+  {
+   "c": "y",
+   "start": 1.189,
+   "end": 1.209
+  },
+  {
+   "c": ".",
+   "start": 1.209,
+   "end": 1.209
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Three",
+   "start": 0.081,
+   "end": 0.302
+  },
+  {
+   "w": "for",
+   "start": 0.403,
+   "end": 0.504
+  },
+  {
+   "w": "the",
+   "start": 0.564,
+   "end": 0.625
+  },
+  {
+   "w": "new",
+   "start": 0.685,
+   "end": 0.806
+  },
+  {
+   "w": "guy.",
+   "start": 0.886,
+   "end": 1.209
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0a70d64d3db7e540",
+  "sound": {
+   "from": 0.03,
+   "to": 1.25
+  },
+  "firstWordAfterSound": 0.051,
+  "movedBy": {
+   "start": {
+    "w": "Three",
+    "by": 0.205,
+    "timing": 0.286,
+    "tool": 0.081
+   },
+   "end": {
+    "w": "the",
+    "by": 0.035,
+    "timing": 0.59,
+    "tool": 0.625
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

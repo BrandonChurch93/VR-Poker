@@ -1,0 +1,67 @@
+{
+  "made": "Dec 4, 2026, 11:22 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "10d0e034d8b678a4f3e95673a916eb046b76e055",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the house card open on one tab, in the left hand, from the player's eyes",
+  "view": "eyes",
+  "frame": 165,
+  "take": {
+    "preset": "shop.card.held",
+    "ticks": 330,
+    "sha256": "b9dfe8e974eb73a2c535150f0ac9d5d05edcf43b02cfaa6597fe7bd5dd28ac32",
+    "script": [
+      {
+        "tick": 200,
+        "presses": [
+          "shop.category:Buy it again"
+        ]
+      }
+    ]
+  },
+  "worldShop": {
+    "cardOpen": true,
+    "card": {
+      "view": "grid",
+      "category": "Buy it again",
+      "selected": null,
+      "hovered": null,
+      "focus": null,
+      "dollars": 200
+    }
+  },
+  "cardHeldBy": "left",
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "scale": 1
+  },
+  "leftWrist": [
+    -0.0493082,
+    0.8397277,
+    0.466842
+  ],
+  "loadSeconds": 4.84,
+  "drawSeconds": 6.74
+}

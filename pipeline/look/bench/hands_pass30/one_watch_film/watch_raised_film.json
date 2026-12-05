@@ -1,0 +1,169 @@
+{
+ "made": "Dec 5, 2026, 3:17 AM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "395922035664b5c5455c7cc81a9ec996842054e4",
+ "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+ "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the watches the page draws with the watch raised, and where each stands in the left wrist's frame",
+ "tier": "film",
+ "preset": "hand.before-draw",
+ "size": {
+  "width": 1360,
+  "height": 765
+ },
+ "how": "live play, mouse hands, the key W; the frame drawn by the page; nothing hidden or moved",
+ "raised": {
+  "took": true,
+  "ticks": 44,
+  "tick": 4864,
+  "watchUp": true,
+  "helpOpen": false,
+  "wrist": {
+   "p": [
+    -0.0800009,
+    1.0349968,
+    0.5599995
+   ],
+   "q": [
+    0.2756424,
+    -0.5563219,
+    -0.3480258,
+    0.7024281
+   ]
+  },
+  "head": null
+ },
+ "wordsWatchLocalPosM": [
+  -0.002,
+  0.025,
+  -0.008
+ ],
+ "wordsWatchLocalPosMm": [
+  -2,
+  25,
+  -8
+ ],
+ "eyeOfTheCloseFrame": [
+  0,
+  1.2,
+  0.9
+ ],
+ "watchesDrawn": 1,
+ "drawnBy": [
+  "words"
+ ],
+ "found": [
+  {
+   "whose": "hands",
+   "mesh": "left_watch_case",
+   "shown": false,
+   "drawsColour": true,
+   "case": {
+    "vertices": 260,
+    "lowMm": [
+     -18.3,
+     -29.5,
+     -4.4
+    ],
+    "highMm": [
+     27.8,
+     23.4,
+     30.9
+    ],
+    "middleMm": [
+     4.7,
+     -3.1,
+     13.2
+    ]
+   }
+  },
+  {
+   "whose": "hands",
+   "mesh": "left_watch_dial",
+   "shown": false,
+   "drawsColour": true,
+   "case": {
+    "vertices": 33,
+    "lowMm": [
+     -8.7,
+     18.4,
+     1.4
+    ],
+    "highMm": [
+     18.4,
+     22.3,
+     28.3
+    ],
+    "middleMm": [
+     4.8,
+     20.4,
+     14.8
+    ]
+   }
+  },
+  {
+   "whose": "hands",
+   "mesh": "left_watch_strap",
+   "shown": true,
+   "drawsColour": true,
+   "strap": {
+    "vertices": 185,
+    "lowMm": [
+     -34,
+     -27.3,
+     -10
+    ],
+    "highMm": [
+     42.4,
+     19.7,
+     32.6
+    ],
+    "middleMm": [
+     4.2,
+     -3.8,
+     11.3
+    ]
+   }
+  },
+  {
+   "whose": "words",
+   "mesh": "ui.watch",
+   "shown": true,
+   "drawsColour": true,
+   "groupAtMm": [
+    -2,
+    25,
+    -8
+   ],
+   "all": {
+    "vertices": 1820,
+    "lowMm": [
+     -41.7,
+     12.6,
+     -34.8
+    ],
+    "highMm": [
+     37.7,
+     32.1,
+     14.2
+    ],
+    "middleMm": [
+     -2,
+     22.3,
+     -10.3
+    ]
+   }
+  }
+ ],
+ "othersNamedWatch": [],
+ "error": null
+}

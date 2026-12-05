@@ -28,13 +28,13 @@ export const HAND = {
   thumbBase: [0.026, -0.012, -0.014] as Vec3,
   thumbStraight: [0.60, -0.18, -0.78] as Vec3,
   thumbClose: [-0.78, -0.62, -0.05] as Vec3,
-  thumbBones: [0.030, 0.024, 0.017],
+  thumbBones: [0.030, 0.024, 0.0255],
   thumbBend: [0.95, 1.85],
   /** Smooth thumb CMC/MCP/IP opposition (curl 0..0.45, O-pinch) and medial fist wrap (curl 0.45..0.60, across fore & middle). */
   thumbOpp: { cmcX: 0.24, cmcY: 0.45, mcpX: 0.0, mcpY: 0.06, ipX: -0.60, ipY: 0.25 },
   thumbWrap: { cmcX: 0.64, cmcY: 0.12, mcpX: -0.18, mcpY: 0.44, ipX: -0.10, ipY: 0.48 },
   /** Smooth C1 thumb clearance arc (rad) active only for curl in (0.48, 0.60) — identically 0 for open/rest/grips/pinch (<= 0.48) and fist (>= 0.60) — preventing mid-transition thumb/index snap. */
-  thumbTransitionArc: { cmcX: -0.22, cmcY: 0.34, mcpY: 0.18 },
+  thumbTransitionArc: { cmcX: -0.22, cmcY: 0.34, mcpX: 0, mcpY: 0.18, ipX: 0, ipY: 0 },
   /**
    * The thumb round a thing that lies across the palm (the whole-hand core grips, src/hands/grips.ts). Its base stands
    * out of the palm on the wrist's side of the thing (`cmcX`, turned `cmcY` toward the fingers) and stays there: the
@@ -53,7 +53,7 @@ export const HAND = {
   /** Left-wrist dorsal watch colliders (stand-in band + sculpted watch case top), wrist frame. */
   watchColliders: [
     { at: [0, 0.018, 0.035] as Vec3, r: 0.006 },
-    { at: [0, 0.016, 0.002] as Vec3, r: 0.008 },
+    { at: [0, 0.016, 0.0125] as Vec3, r: 0.008 },
   ],
 } as const;
 export const FINGER_BEND_TOTAL = HAND.bend[0] + HAND.bend[1] + HAND.bend[2];
@@ -96,10 +96,10 @@ const thumbFreeAngles = (curl: number) => {
   return {
     cmcX: opp * HAND.thumbOpp.cmcX + wrap * HAND.thumbWrap.cmcX + arc * HAND.thumbTransitionArc.cmcX,
     cmcY: opp * HAND.thumbOpp.cmcY + wrap * HAND.thumbWrap.cmcY + arc * HAND.thumbTransitionArc.cmcY,
-    mcpX: opp * HAND.thumbOpp.mcpX + wrap * HAND.thumbWrap.mcpX,
+    mcpX: opp * HAND.thumbOpp.mcpX + wrap * HAND.thumbWrap.mcpX + arc * HAND.thumbTransitionArc.mcpX,
     mcpY: opp * HAND.thumbOpp.mcpY + wrap * HAND.thumbWrap.mcpY + arc * HAND.thumbTransitionArc.mcpY,
-    ipX: opp * HAND.thumbOpp.ipX + wrap * HAND.thumbWrap.ipX,
-    ipY: opp * HAND.thumbOpp.ipY + wrap * HAND.thumbWrap.ipY,
+    ipX: opp * HAND.thumbOpp.ipX + wrap * HAND.thumbWrap.ipX + arc * HAND.thumbTransitionArc.ipX,
+    ipY: opp * HAND.thumbOpp.ipY + wrap * HAND.thumbWrap.ipY + arc * HAND.thumbTransitionArc.ipY,
   };
 };
 
@@ -190,16 +190,32 @@ export const shownCurls = (pinch: number, curl: FiveFingers): FiveFingers => {
   let tc = clamp01(c0 + (PINCH.thumb - c0) * p);
   let ic = clamp01(c1 + (PINCH.index - c1) * p);
   const minGap = 2 * HAND.tipRadius;
-  if (dist(thumbChain("right", tc)[3], fingerChain("right", 1, ic)[3]) < minGap) {
-    // Gently pull index back until thumb and index pads stay clear (>= 2 * tipRadius)
-    let lo = 0;
-    let hi = ic;
-    for (let k = 0; k < 16; k++) {
-      const mid = (lo + hi) * 0.5;
-      if (dist(thumbChain("right", tc)[3], fingerChain("right", 1, mid)[3]) < minGap) hi = mid;
-      else lo = mid;
-    }
-    ic = lo;
+  const clear = (x: number) => dist(thumbChain("right", tc)[3], fingerChain("right", 1, x)[3]) >= minGap;
+  if (!clear(ic)) {
+    // The index goes to the nearest curl at which the two pads stand clear (>= 2 * tipRadius), tucked further or opened
+    // again, whichever is the smaller move: a hand that closes from a pinch into a fist tucks its index ahead of the
+    // thumb, and the finger a player shows moves the least. (Opening it always, as before the thumb's end bone grew
+    // (B541 3), threw the index 0.13 of its curl in one step where the wrapping thumb comes on it from above.)
+    const edge = (way: 1 | -1): number => {
+      const step = 0.01;
+      for (let x = ic + way * step; way > 0 ? x <= 1 + 1e-9 : x >= -1e-9; x += way * step) {
+        const at = clamp01(x);
+        if (!clear(at)) continue;
+        let out = at;
+        let inn = clamp01(at - way * step);
+        for (let k = 0; k < 16; k++) {
+          const mid = (out + inn) * 0.5;
+          if (clear(mid)) out = mid;
+          else inn = mid;
+        }
+        return out;
+      }
+      return -1;
+    };
+    const up = edge(1);
+    const down = edge(-1);
+    if (up >= 0 && (down < 0 || up - ic <= ic - down)) ic = up;
+    else if (down >= 0) ic = down;
   }
   return [tc, ic, clamp01(curl?.[2] ?? 0), clamp01(curl?.[3] ?? 0), clamp01(curl?.[4] ?? 0)];
 };

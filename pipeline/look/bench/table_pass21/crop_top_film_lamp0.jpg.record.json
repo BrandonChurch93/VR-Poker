@@ -1,0 +1,50 @@
+{
+  "made": "Dec 4, 2026, 11:19 PM MT",
+  "commit": "7fd62bb6bb754179882509ca2a95e47cbe45d149",
+  "changes": 0,
+  "what": "table proof",
+  "file": "crop_top_film_lamp0.jpg",
+  "sha256": "44706e7e38ec5d9d232483f19cb511bbe038d9f286911783660c049f89288007",
+  "left": "the build, the lamp out, 3x",
+  "right": "approved picture T, drawn with the lamp on, 3x (a /tmp copy; sha256 0cd8ef9256326a63039f36f6944b3d8a69353be64e3d374fef5b65b41ea98881)",
+  "zoom": 3,
+  "resample": "bicubic",
+  "tier": "film",
+  "view": "table.top",
+  "lamp": "the lamp out",
+  "boxes": [
+    {
+      "what": "the table from above",
+      "buildBoxAt2720": [
+        1040,
+        430,
+        640,
+        640
+      ],
+      "approvedBoxAt2720": [
+        426,
+        432,
+        730,
+        730
+      ],
+      "approvedBoxScaledToTheBuildBox": true
+    },
+    {
+      "what": "the player's glass, the bottle and the ashtray, from above",
+      "buildBoxAt2720": [
+        1190,
+        760,
+        420,
+        280
+      ],
+      "approvedBoxAt2720": [
+        597,
+        808,
+        479,
+        319
+      ],
+      "approvedBoxScaledToTheBuildBox": true
+    }
+  ],
+  "stillCommit": "7fd62bb6"
+}

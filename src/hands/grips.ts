@@ -4,7 +4,7 @@
 // stand-in shape by search, so no finger passes into the thing it holds.
 import { standIn } from "../core/parts";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
-import { add, cross, dist, dot, len, lerp, norm, qAxis, qConj, qMul, rot, scale, sub } from "./math";
+import { add, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub } from "./math";
 import type { ThingShape } from "./port";
 import { HAND, PINCH, THUMB_SIDE, fingerChain, palmPointLocal, pinchPointLocal, thumbChain } from "./skeleton";
 
@@ -30,7 +30,80 @@ export interface Grip {
   core?: string;
   /** 1 where the thumb holds the thing from round its far side (skeleton.ts, HAND.thumbAround); left out: 0. */
   around?: number;
+  /**
+   * The card fan alone: where it is in the hand, and the curls, once the hand is turned up off the level (held up to
+   * look, turned to the men). `thingInHand` and `curl` are then the fan lying flat under a level palm, as it is taken
+   * from the felt, carried over it and laid down; `heldAs` gives the one or the other by the wrist's turn.
+   */
+  up?: { thingInHand: Pose; curl: FiveFingers; thumbSeat: Vec3 };
 }
+
+/**
+ * THE CARD FAN'S HOLD (ruling B417, 2c: "the thumb's pad on the top card's face, the fingers behind ... thumb and
+ * fingers 0 to 0.5 mm into the cards, both tiers"). One row for each hand and each number of cards, one to five: where
+ * the fan's plate is in the hand's frame and the five curls, thumb first. The thumb's pad lies on the face of the top
+ * card (the last of the fan, in front of the others), which stays where it is in the hand as cards leave the fan or
+ * come to it; the index, and the middle finger where it reaches a card, lie on the backs; the ring and little fingers
+ * reach no card and stay curled. The numbers are reckoned, not drawn: `pipeline/look/bench/hands_tools/hold_fit.ts
+ * --solve 1` measures the clay skin of both tiers against the cards as the table places them, and the comment over
+ * each row is what it measured, rough tier / film tier, mm into the cards (negative: that far off; "-": over no card).
+ * `tests/hands.fan-hold.test.ts` measures every row again.
+ */
+export const FAN_HOLD: Record<HandSide, readonly { p: Vec3; q: Quat; curl: FiveFingers }[]> = {
+  left: [
+    // 1: pad on the top card 0.22 / 0.28 (256 / 1873), on any card 0.22 / 0.28; index 0.21 / 0.29; middle 0.17 / 0.33; cut: thumb root - / -, palm -9.33 / -9.07
+    { p: [0.02430, -0.02715, -0.08470], q: [-0.266907, 0.162736, 0.928318, -0.201256], curl: [0.240, 0.270, 0.325, 0.750, 0.800] },
+    // 2: pad on the top card 0.22 / 0.28 (256 / 1873), on any card 0.22 / 0.28; index 0.20 / 0.27; middle 0.17 / 0.33; cut: thumb root - / -, palm -8.65 / -8.15
+    { p: [0.02599, -0.02545, -0.08377], q: [-0.312970, 0.152474, 0.913818, -0.209138], curl: [0.240, 0.264, 0.325, 0.750, 0.800] },
+    // 3: pad on the top card 0.22 / 0.28 (256 / 1873), on any card 0.22 / 0.28; index 0.22 / 0.27; middle 0.17 / 0.33; cut: thumb root -8.58 / -6.80, palm -5.93 / -5.79
+    { p: [0.02753, -0.02372, -0.08266], q: [-0.358251, 0.141831, 0.897034, -0.216497], curl: [0.240, 0.258, 0.325, 0.750, 0.800] },
+    // 4: pad on the top card 0.22 / 0.28 (256 / 1873), on any card 0.22 / 0.28; index 0.22 / 0.27; middle 0.17 / 0.33; cut: thumb root -4.63 / -3.81, palm -4.52 / -3.62
+    { p: [0.02889, -0.02197, -0.08136], q: [-0.402636, 0.130834, 0.878008, -0.223315], curl: [0.240, 0.258, 0.325, 0.750, 0.800] },
+    // 5: pad on the top card 0.22 / 0.28 (256 / 1873), on any card 0.22 / 0.28; index 0.22 / 0.27; middle 0.17 / 0.33; cut: thumb root -1.45 / -0.94, palm -2.94 / -1.46
+    { p: [0.03006, -0.02020, -0.07991], q: [-0.446015, 0.119509, 0.856787, -0.229575], curl: [0.240, 0.258, 0.325, 0.750, 0.800] },
+  ],
+  right: [
+    // 1: pad on the top card 0.23 / 0.27 (389 / 3592), on any card 0.23 / 0.27; index 0.20 / 0.28; middle - / -; cut: thumb root -5.46 / -5.52, palm -2.80 / -2.51
+    { p: [-0.02528, -0.02951, -0.09400], q: [0.670494, 0.092924, 0.695307, 0.241562], curl: [0.240, 0.275, 0.291, 0.750, 0.800] },
+    // 2: pad on the top card 0.23 / 0.27 (389 / 3592), on any card 0.23 / 0.27; index 0.21 / 0.27; middle - / -; cut: thumb root -5.46 / -5.52, palm -2.80 / -2.51
+    { p: [-0.02507, -0.03016, -0.09648], q: [0.634905, 0.104881, 0.727949, 0.236616], curl: [0.240, 0.269, 0.291, 0.750, 0.800] },
+    // 3: pad on the top card 0.23 / 0.27 (389 / 3592), on any card 0.23 / 0.27; index 0.23 / 0.27; middle -3.94 / -3.59; cut: thumb root -5.46 / -5.52, palm -2.80 / -2.51
+    { p: [-0.02462, -0.03086, -0.09891], q: [0.597729, 0.116576, 0.758771, 0.231079], curl: [0.240, 0.264, 0.291, 0.750, 0.800] },
+    // 4: pad on the top card 0.23 / 0.27 (389 / 3592), on any card 0.23 / 0.27; index 0.23 / 0.26; middle -0.60 / -0.51; cut: thumb root -5.46 / -5.52, palm -2.80 / -2.51
+    { p: [-0.02392, -0.03157, -0.10128], q: [0.559059, 0.127979, 0.787697, 0.224963], curl: [0.240, 0.258, 0.291, 0.750, 0.800] },
+    // 5: pad on the top card 0.23 / 0.27 (389 / 3592), on any card 0.23 / 0.27; index 0.23 / 0.26; middle 0.22 / 0.26; cut: thumb root -5.46 / -5.52, palm -2.80 / -2.51
+    { p: [-0.02300, -0.03230, -0.10357], q: [0.518992, 0.139063, 0.814654, 0.218286], curl: [0.240, 0.253, 0.291, 0.750, 0.800] },
+  ],
+};
+/** The fan's row for a number of cards (none said, or more than five: five). */
+export const fanHold = (side: HandSide, count?: number): { p: Vec3; q: Quat; curl: FiveFingers } =>
+  FAN_HOLD[side][Math.max(1, Math.min(5, Math.round(count ?? 5))) - 1]!;
+
+const smooth01 = (x: number): number => {
+  const k = Math.max(0, Math.min(1, x));
+  return k * k * (3 - 2 * k);
+};
+/**
+ * How far a wrist is turned up off the level, 0 to 1: 0 while the palm faces down or up within 14 degrees (the back of
+ * the hand's own line 0.97 or more of the way to the room's up), 1 from 37 degrees (0.8) on, smooth between.
+ */
+export const turnedUp = (wristQ: Quat): number => 1 - smooth01((Math.abs(rot(wristQ, [0, 1, 0])[1]) - 0.8) / 0.17);
+/**
+ * Where a grip has its thing in the hand, and its curls, with the wrist turned as it is. Every grip but the card
+ * fan's: its own. The fan goes over from lying flat under the palm to standing between thumb and fingers as the
+ * wrist turns up off the level (turnedUp), and back.
+ */
+export const heldAs = (grip: Grip, wristQ: Quat): { thingInHand: Pose; curl: FiveFingers; thumbSeat: Vec3 } => {
+  if (!grip.up) return grip;
+  const u = turnedUp(wristQ);
+  if (u <= 0) return grip;
+  if (u >= 1) return grip.up;
+  return {
+    thingInHand: { p: lerp3(grip.thingInHand.p, grip.up.thingInHand.p, u), q: qSlerp(grip.thingInHand.q, grip.up.thingInHand.q, u) },
+    curl: grip.curl.map((c, i) => c + (grip.up!.curl[i]! - c) * u) as FiveFingers,
+    thumbSeat: lerp3(grip.thumbSeat, grip.up.thumbSeat, u),
+  };
+};
 
 /** Kinds held in the whole hand; everything else is pinched. One marked list, until the core grips are authored. */
 const FIST_KINDS = new Set(["glass", "whiskey_glass", "whiskey_bottle", "beer_bottle", "roll", "keys", "lighter", "bottle_opener", "can"]);
@@ -230,7 +303,6 @@ export const depthInHeld = (side: HandSide, curl: FiveFingers, held: Pose, shape
 /** The grip of a thing for one hand: its whole-hand core grip where one is authored, else a generic grip. */
 export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
   if (isWrapped(shape)) {
-    standIn(`hands.grip.${WRAP_GRIPS[shape.kind]!.replace(/ /g, "-")}`);
     return wrapGrip(side, shape);
   }
   return genericGripFor(side, shape);
@@ -243,21 +315,26 @@ export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
     const t = THUMB_SIDE(side);
     const body = gripBody(shape);
     if (shape.kind === "fan") {
-      // Fan plate sits 50 mm below the cards' middles (table-port.ts FAN_PLATE_BELOW_MIDDLES_M),
-      // so place the plate near z = -92 mm, y = -56.2 mm: thumb pad presses the front face (-y)
-      // without cutting any card edge, while index/middle/ring support the back face (+y) with zero air gap.
+      // Lying flat under a level palm (taken from the felt, carried, laid down): the plate 50 mm below the cards'
+      // middles (table-port.ts FAN_PLATE_BELOW_MIDDLES_M), the faces to the palm, so palm down lays the fan face down.
       const held: Vec3 = [t * 0.034, -0.042, -0.092];
       const thumb = 0.46;
-      const index = 0.26;
       const tip = thumbChain(side, thumb)[3];
+      const hold = fanHold(side, shape.count);
+      // the thumb's seat on the top card's face: the tip's own middle, carried the skin's depth along the faces' way into the fan
+      const upTip = thumbChain(side, hold.curl[0])[3];
+      const upSeat = add(upTip, scale(rot(hold.q, [0, 1, 0]), -HAND.tipRadius));
       return {
         name,
         twoStage: true,
         thingInHand: { p: held, q: qAxis([0, 0, 1], Math.PI) },
-        curl: [thumb, index, 0.22, 0.28, 0.9],
+        curl: [thumb, 0.26, 0.22, 0.28, 0.9],
         pinch: 0,
         reach: "over",
+        core: "card fan",
         thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
+        // turned up off the level: the fan stands between the thumb's pad and the fingers (FAN_HOLD)
+        up: { thingInHand: { p: hold.p, q: hold.q }, curl: hold.curl, thumbSeat: upSeat },
       };
     }
     if (shape.kind === "card") {
@@ -301,7 +378,9 @@ export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
     }
     const centre = pinchPointLocal(side);
     // A flat thing is held by its near edge, reaching out past the fingertips. A round one sits between the two tips.
-    const held: Vec3 = shape.flat ? add(centre, [0, 0, -body.radius * 0.6]) : centre;
+    // Ranking card is gripped in its dedicated bottom margin (B397a) so no hand name or pip is covered.
+    const edgeShare = shape.kind === "ranking_card" ? 0.88 : 0.6;
+    const held: Vec3 = shape.flat ? add(centre, [0, 0, -body.radius * edgeShare]) : centre;
     const thumb = closeOnto((c) => thumbChain(side, c)[3], 0, PINCH.thumb, held, body);
     const index = closeOnto((c) => fingerChain(side, 1, c)[3], 0, PINCH.index, held, body);
     // the other three fingers tuck back out of the way, and stop on the thing if they meet it

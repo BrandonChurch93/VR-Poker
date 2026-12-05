@@ -1,0 +1,333 @@
+{
+ "id": "E4.06",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.E4.m01",
+ "take": "rest.E4.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[bursting, vindicated] I told you he's alright!",
+ "scene": {
+  "file": "audio/voice/source/rest.E4.m01.take1.wav",
+  "start": 4.56,
+  "end": 6.47
+ },
+ "seconds": 1.91,
+ "words": {
+  "start": 0.16,
+  "end": 2
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.181,
+   "end": 0.181
+  },
+  {
+   "c": "I",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.382
+  },
+  {
+   "c": "t",
+   "start": 0.382,
+   "end": 0.543
+  },
+  {
+   "c": "o",
+   "start": 0.543,
+   "end": 0.583
+  },
+  {
+   "c": "l",
+   "start": 0.583,
+   "end": 0.663
+  },
+  {
+   "c": "d",
+   "start": 0.663,
+   "end": 0.684
+  },
+  {
+   "c": " ",
+   "start": 0.684,
+   "end": 0.764
+  },
+  {
+   "c": "y",
+   "start": 0.764,
+   "end": 0.824
+  },
+  {
+   "c": "o",
+   "start": 0.824,
+   "end": 0.844
+  },
+  {
+   "c": "u",
+   "start": 0.844,
+   "end": 0.865
+  },
+  {
+   "c": " ",
+   "start": 0.865,
+   "end": 0.965
+  },
+  {
+   "c": "h",
+   "start": 0.965,
+   "end": 1.005
+  },
+  {
+   "c": "e",
+   "start": 1.005,
+   "end": 1.086
+  },
+  {
+   "c": "'",
+   "start": 1.086,
+   "end": 1.106
+  },
+  {
+   "c": "s",
+   "start": 1.106,
+   "end": 1.146
+  },
+  {
+   "c": " ",
+   "start": 1.146,
+   "end": 1.226
+  },
+  {
+   "c": "a",
+   "start": 1.226,
+   "end": 1.247
+  },
+  {
+   "c": "l",
+   "start": 1.247,
+   "end": 1.407
+  },
+  {
+   "c": "r",
+   "start": 1.407,
+   "end": 1.528
+  },
+  {
+   "c": "i",
+   "start": 1.528,
+   "end": 1.568
+  },
+  {
+   "c": "g",
+   "start": 1.568,
+   "end": 1.608
+  },
+  {
+   "c": "h",
+   "start": 1.608,
+   "end": 1.629
+  },
+  {
+   "c": "t",
+   "start": 1.629,
+   "end": 1.669
+  },
+  {
+   "c": "!",
+   "start": 1.669,
+   "end": 1.669
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "w": "told",
+   "start": 0.382,
+   "end": 0.684
+  },
+  {
+   "w": "you",
+   "start": 0.764,
+   "end": 0.865
+  },
+  {
+   "w": "he's",
+   "start": 0.965,
+   "end": 1.146
+  },
+  {
+   "w": "alright!",
+   "start": 1.226,
+   "end": 1.669
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "4e2e325ef431d5a1",
+  "sound": {
+   "from": 0.03,
+   "to": 1.79
+  },
+  "firstWordAfterSound": 0.151,
+  "movedBy": {
+   "start": {
+    "w": "you",
+    "by": 0.036,
+    "timing": 0.8,
+    "tool": 0.764
+   },
+   "end": {
+    "w": "I",
+    "by": 0.119,
+    "timing": 0.32,
+    "tool": 0.201
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "c": "I",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "t",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": "o",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "c": "l",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "c": "d",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "c": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "c": "y",
+   "start": 0.8,
+   "end": 0.827
+  },
+  {
+   "c": "o",
+   "start": 0.827,
+   "end": 0.853
+  },
+  {
+   "c": "u",
+   "start": 0.853,
+   "end": 0.88
+  },
+  {
+   "c": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": "h",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "c": "e",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "c": "'",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "c": "s",
+   "start": 1.08,
+   "end": 1.12
+  },
+  {
+   "c": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "c": "a",
+   "start": 1.2,
+   "end": 1.32
+  },
+  {
+   "c": "l",
+   "start": 1.32,
+   "end": 1.44
+  },
+  {
+   "c": "r",
+   "start": 1.44,
+   "end": 1.488
+  },
+  {
+   "c": "i",
+   "start": 1.488,
+   "end": 1.536
+  },
+  {
+   "c": "g",
+   "start": 1.536,
+   "end": 1.584
+  },
+  {
+   "c": "h",
+   "start": 1.584,
+   "end": 1.632
+  },
+  {
+   "c": "t",
+   "start": 1.632,
+   "end": 1.68
+  },
+  {
+   "c": "!",
+   "start": 1.68,
+   "end": 2
+  }
+ ]
+}

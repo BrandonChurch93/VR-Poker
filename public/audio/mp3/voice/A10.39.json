@@ -1,0 +1,118 @@
+{
+ "id": "A10.39",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A10.39",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A10.39.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[grudging, after a silence] Well played.",
+ "scene": {
+  "file": "audio/voice/source/A10.39.take1.wav",
+  "start": 0.05,
+  "end": 2.29
+ },
+ "seconds": 2.24,
+ "words": {
+  "start": 0.91,
+  "end": 2.35
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.9,
+   "end": 0.91
+  },
+  {
+   "c": "W",
+   "start": 0.91,
+   "end": 0.97
+  },
+  {
+   "c": "e",
+   "start": 0.97,
+   "end": 1.03
+  },
+  {
+   "c": "l",
+   "start": 1.03,
+   "end": 1.09
+  },
+  {
+   "c": "l",
+   "start": 1.09,
+   "end": 1.15
+  },
+  {
+   "c": " ",
+   "start": 1.15,
+   "end": 1.31
+  },
+  {
+   "c": "p",
+   "start": 1.31,
+   "end": 1.417
+  },
+  {
+   "c": "l",
+   "start": 1.417,
+   "end": 1.523
+  },
+  {
+   "c": "a",
+   "start": 1.523,
+   "end": 1.63
+  },
+  {
+   "c": "y",
+   "start": 1.63,
+   "end": 1.737
+  },
+  {
+   "c": "e",
+   "start": 1.737,
+   "end": 1.843
+  },
+  {
+   "c": "d",
+   "start": 1.843,
+   "end": 1.95
+  },
+  {
+   "c": ".",
+   "start": 1.95,
+   "end": 2.35
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Well",
+   "start": 0.91,
+   "end": 1.15
+  },
+  {
+   "w": "played.",
+   "start": 1.31,
+   "end": 1.95
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "eccc166c28026334",
+  "sound": {
+   "from": 0.03,
+   "to": 2.12
+  },
+  "firstWordAfterSound": 0.88
+ }
+}

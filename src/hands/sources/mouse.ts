@@ -8,8 +8,8 @@
 // same poses (kit/05, Determinism). The source makes poses only; what is held, where a thing goes
 // and what move was made are decided by the hands system and the move reader, as for any source.
 import type { ShowcaseConfig } from "../../core/config";
-import { standIn } from "../../core/parts";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
+import { bareSpotNear } from "../bare";
 import { gripFor } from "../grips";
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
@@ -110,7 +110,6 @@ const easeOf = (kind: Phase["ease"], u: number) => (kind === "in" ? u * u : kind
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
 
 export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOptions = {}): MouseHands => {
-  standIn("hands.mouse-hands");
   const hz = c.clock.tickHz;
   const ticks = (seconds: number) => Math.max(1, Math.round(seconds * hz));
   const feltY = c.seat.tableHeightM;
@@ -220,7 +219,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!shape) return null;
     const grip = gripFor(side, shape);
     const turn = onFelt ? (TURNS[h.turn] === "up" ? "up" : "down") : TURNS[h.turn];
-    if (turn === "you") return lookPose(side, c, grip, headAt);
+    if (turn === "you") return lookPose(side, c, grip, headAt, shape.kind);
     if (turn === "men") return showPose(side, c, grip);
     const a = aim();
     const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : 0.03 + h.lift + (turn === "up" ? 0.03 : 0));
@@ -306,7 +305,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const z = clamp(a[2], 0.1, 0.44);
     const maxR = Math.max(0.12, feltR - 0.05);
     const maxX = Math.sqrt(Math.max(0, maxR * maxR - z * z));
-    const at: Vec3 = [clamp(a[0], -maxX, maxX), feltY, z];
+    const aimed: Vec3 = [clamp(a[0], -maxX, maxX), feltY, z];
+    // on bare felt: a strike that lands on his cards or his glass is no knock, so the fist goes to the bare spot nearest the aim
+    const at = bareSpotNear(port, world, side, c, aimed, (p) => p[2] >= 0.1 && p[2] <= 0.44 && Math.hypot(p[0], p[2]) <= maxR);
     const over = knockPose(side, c, at, 0.06);
     const into = knockPose(side, c, at, -0.006);
     play(h, [

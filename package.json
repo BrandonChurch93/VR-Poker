@@ -20,6 +20,7 @@
     "sal:built": "tsx src/scenes/sal/built/built.tool.ts",
     "sal:played": "tsx src/scenes/sal/built/played.tool.ts",
     "sal:places": "tsx src/scenes/sal/built/places.tool.ts",
+    "men:holds": "tsx src/scenes/men/holds.tool.ts",
     "still": "node tools/still.mjs",
     "sheet": "node tools/sheet.mjs",
     "take": "node tools/take.mjs",

@@ -5,9 +5,18 @@ import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "..
 import { TABLE } from "../src/scenes/table/layout";
 import { CARD_PALETTE } from "../src/shop/card";
 import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
-import { buildShopScene, renderHouseCardCanvas } from "../src/shop/draw3d";
+import { buildShopScene as buildShopSceneAlone, renderHouseCardCanvas } from "../src/shop/draw3d";
+import { BOUGHT, KINDS } from "../src/scenes/table/kinds";
+import { drawnCountOf, modelNameOf, SHOP_DRAWN_ITEMS, withTable } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
+// things on the menu the shop draws a model for each thing of all eighteen (B421, point 3; it was eleven).
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
+const DRAWN_ITEMS = SHOP_ITEMS.filter((item) => SHOP_DRAWN_ITEMS.includes(item.id));
 import type { HouseCardState } from "../src/shop/menu";
 import { buildShopPropMesh, disposeObject3D, SHOWCASE_PROP_IDS } from "../src/shop/props3d";
+import { ROUGH_THINGS_CAST_SHADOW } from "../src/shop/roughthing";
 
 interface RecordedCanvas {
   canvas: HTMLCanvasElement;
@@ -114,7 +123,7 @@ const makeWorldWithAll18Bought = (): World => {
     data: {},
   });
   SHOP_ITEMS.forEach((item, idx) => {
-    w.shop.bought.push({ item: item.id, tick: 10 + idx });
+    w.shop.bought.push({ uid: `bought.${idx + 1}`, item: item.id, tick: 10 + idx });
   });
   return w;
 };
@@ -125,6 +134,8 @@ interface PropAuditStats {
   readonly drawCalls: number;
   readonly triangles: number;
   readonly worldBox: THREE.Box3;
+  /** The box of the corners themselves (`precise`), for the comparison across the tiers. */
+  readonly trueBox: THREE.Box3;
   readonly position: THREE.Vector3;
   readonly rotationY: number;
 }
@@ -221,7 +232,9 @@ const auditPropGroup = (
     for (let mi = 0; mi < mats.length; mi++) {
       assertZeroEmissive(mats[mi], `${tierLabel}:${id}:mesh[${meshes.length - 1}]:mat[${mi}]`);
     }
-    expect(mesh.castShadow, `${tierLabel}:${id} castShadow`).toBe(true);
+    // On the rough tier whether a bought thing is drawn in the lamp's shadow pass is the shop's one flag (B656,
+    // point 3: src/shop/roughthing.ts); on the film tier every shape casts, as before.
+    expect(mesh.castShadow, `${tierLabel}:${id} castShadow`).toBe(tierLabel === "rough" ? ROUGH_THINGS_CAST_SHADOW : true);
     expect(mesh.receiveShadow, `${tierLabel}:${id} receiveShadow`).toBe(true);
     triangles += assertGeometryIntegrity(mesh.geometry, `${tierLabel}:${id}:mesh[${meshes.length - 1}]`);
   });
@@ -249,7 +262,17 @@ const auditPropGroup = (
   expect(size.x, `${tierLabel}:${id} degenerate size.x`).toBeGreaterThan(0.004);
   expect(size.y, `${tierLabel}:${id} degenerate size.y`).toBeGreaterThan(0.008);
   expect(size.z, `${tierLabel}:${id} degenerate size.z`).toBeGreaterThan(0.004);
-  expect(Math.max(size.x, size.y, size.z), `${tierLabel}:${id} oversized prop`).toBeLessThan(0.25);
+  // A model in the room is drawn at the size of its thing (the kind's row in src/scenes/table/kinds.ts), no longer
+  // shrunk to fit a slot (the old bound here was 0.25 m for every model). Its box in the room, turned as the thing
+  // is turned, is no longer than the kind's longest side across a square's corners (x 1.42), and no shorter than it.
+  // A model built alone (the card's pictures, the tray) is still the miniature: the old bound holds for it.
+  if (expectedBaseY === 0) {
+    expect(Math.max(size.x, size.y, size.z), `${tierLabel}:${id} oversized prop`).toBeLessThan(0.25);
+  } else {
+    const kindLongest = Math.max(...KINDS[BOUGHT[id].kind].size);
+    expect(Math.max(size.x, size.y, size.z), `${tierLabel}:${id} oversized prop`).toBeLessThanOrEqual(kindLongest * 1.42 + 0.001);
+    expect(Math.max(size.x, size.y, size.z), `${tierLabel}:${id} undersized prop`).toBeGreaterThanOrEqual(kindLongest * 0.7);
+  }
   expect(
     Math.abs(worldBox.min.y - expectedBaseY),
     `${tierLabel}:${id} base min.y=${worldBox.min.y} vs expected ${expectedBaseY}`,
@@ -261,6 +284,7 @@ const auditPropGroup = (
     drawCalls,
     triangles,
     worldBox,
+    trueBox: new THREE.Box3().setFromObject(prop, true),
     position: prop.position.clone(),
     rotationY: prop.rotation.y,
   };
@@ -360,7 +384,7 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
     const tierResults = new Map<
       Stage["tier"],
       {
-        props: Map<ShopItemId, PropAuditStats>;
+        props: Map<string, PropAuditStats>;
         cardWorldBox: THREE.Box3;
         canvasSize: readonly [number, number];
         anisotropy: number;
@@ -387,31 +411,39 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
       const world = makeWorldWithAll18Bought();
       drawer.draw(world, makeFrame(), openGridState, 200);
 
-      // House card materials: zero self-lit emissive on all 6 faces
-      const cardMats = drawer.cardMesh.material as THREE.MeshStandardMaterial[];
-      expect(cardMats).toHaveLength(6);
+      // House card material: zero self-lit emissive. One material for all six sides since the lead's ruling
+      // B373 (one draw); it was six, with the picture on the third.
+      expect(Array.isArray(drawer.cardMesh.material)).toBe(false);
+      const cardMats = [drawer.cardMesh.material as THREE.MeshStandardMaterial];
+      expect(cardMats).toHaveLength(1);
       for (let i = 0; i < cardMats.length; i++) {
         assertZeroEmissive(cardMats[i], `${tier}:house_card:face[${i}]`);
       }
-      const faceTex = cardMats[2].map!;
+      const faceTex = cardMats[0].map!;
       expect(faceTex).toBeInstanceOf(THREE.CanvasTexture);
       drawer.cardMesh.updateMatrixWorld(true);
       const cardWorldBox = new THREE.Box3().setFromObject(drawer.cardMesh);
       expect(cardWorldBox.isEmpty()).toBe(false);
 
-      // All 18 mounted props on felt
-      expect(drawer.activePropsGroup.children).toHaveLength(18);
-      const propsMap = new Map<ShopItemId, PropAuditStats>();
+      // Every bought thing the shop draws, on the felt
+      // B421, point 3: all eighteen items are the shop's to draw, a model for each thing of each (two dice, three
+      // darts): 21 models, each audited as an item's model was, and kept under its thing's id (it was eleven
+      // models kept under the item's id). The mean of draw calls is still taken over the items.
+      expect(DRAWN_ITEMS).toHaveLength(18);
+      expect(drawer.activePropsGroup.children).toHaveLength(drawnCountOf(DRAWN_ITEMS.map((item) => ({ item: item.id }))));
+      expect(drawer.activePropsGroup.children).toHaveLength(21);
+      const propsMap = new Map<string, PropAuditStats>();
       let tierDrawCalls = 0;
-      for (let i = 0; i < SHOP_ITEMS.length; i++) {
-        const id = SHOP_ITEMS[i].id;
-        const prop = drawer.activePropsGroup.children[i];
-        expect(prop.name).toBe(`shop.prop.${id}`);
+      for (const prop of drawer.activePropsGroup.children) {
+        const id = prop.userData.item as ShopItemId;
+        expect(DRAWN_ITEMS.some((item) => item.id === id), prop.name).toBe(true);
+        expect(prop.name).toBe(modelNameOf(id));
         const stats = auditPropGroup(prop, id, tier, TABLE.feltY);
-        propsMap.set(id, stats);
+        expect(propsMap.has(prop.userData.thing as string), `${prop.userData.thing} drawn once`).toBe(false);
+        propsMap.set(prop.userData.thing as string, stats);
         tierDrawCalls += stats.drawCalls;
       }
-      expect(tierDrawCalls / SHOP_ITEMS.length).toBeLessThanOrEqual(5);
+      expect(tierDrawCalls / DRAWN_ITEMS.length).toBeLessThanOrEqual(5);
 
       tierResults.set(tier, {
         props: propsMap,
@@ -436,17 +468,27 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
     expect(rough.cardWorldBox.min.distanceTo(film.cardWorldBox.min)).toBeLessThan(1e-6);
     expect(rough.cardWorldBox.max.distanceTo(film.cardWorldBox.max)).toBeLessThan(1e-6);
 
-    // Every one of the 18 props has matching draw calls, mesh/tri counts, and world placement bounds across rough and film
-    for (const item of SHOP_ITEMS) {
-      const r = rough.props.get(item.id)!;
-      const f = film.props.get(item.id)!;
-      expect(r.meshCount, `${item.id} meshCount rough vs film`).toBe(f.meshCount);
-      expect(r.drawCalls, `${item.id} drawCalls rough vs film`).toBe(f.drawCalls);
+    // Every model the shop draws has matching draw calls, mesh/tri counts, and world placement bounds across rough and film
+    expect([...rough.props.keys()]).toEqual([...film.props.keys()]);
+    expect(film.props.size).toBe(21);
+    for (const thingId of film.props.keys()) {
+      const item = { id: thingId };
+      const r = rough.props.get(thingId)!;
+      const f = film.props.get(thingId)!;
+      // By tier (the lead's B605 and B656, Dec 5; the shapes and draws were "the same on both"): on the rough
+      // tier the solid parts of a thing are one shape, so a thing there is never more shapes or draws than on the
+      // film tier and never more than three (the joined solid parts, a label this test's stand-in canvas cannot
+      // be read from, a see-through part). Its triangles are the film tier's, every one.
+      expect(r.meshCount, `${item.id} meshCount rough vs film`).toBeLessThanOrEqual(f.meshCount);
+      expect(r.meshCount, `${item.id} meshCount rough`).toBeLessThanOrEqual(3);
+      expect(r.drawCalls, `${item.id} drawCalls rough vs film`).toBeLessThanOrEqual(f.drawCalls);
       expect(r.triangles, `${item.id} triangles rough vs film`).toBe(f.triangles);
       expect(r.position.distanceTo(f.position), `${item.id} position rough vs film`).toBeLessThan(1e-6);
       expect(Math.abs(r.rotationY - f.rotationY), `${item.id} yaw rough vs film`).toBeLessThan(1e-6);
-      expect(r.worldBox.min.distanceTo(f.worldBox.min), `${item.id} worldBox.min rough vs film`).toBeLessThan(1e-6);
-      expect(r.worldBox.max.distanceTo(f.worldBox.max), `${item.id} worldBox.max rough vs film`).toBeLessThan(1e-6);
+      // The box of the corners themselves: the loose box around each shape's own box is not the same for one
+      // shape as for several once the thing is turned; the corners are where they were.
+      expect(r.trueBox.min.distanceTo(f.trueBox.min), `${item.id} worldBox.min rough vs film`).toBeLessThan(1e-6);
+      expect(r.trueBox.max.distanceTo(f.trueBox.max), `${item.id} worldBox.max rough vs film`).toBeLessThan(1e-6);
     }
   });
 });

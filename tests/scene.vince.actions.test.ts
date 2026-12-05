@@ -119,13 +119,16 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
           expect(b1).toEqual(b2);
         }
 
-        // Card fan in left hand during look-at-his-cards
+        // The cards are in his left hand during look-at-his-cards. In the game he has no fan of his own (the
+        // lead's rulings B505 and B651, 4: the table's cards are his hand) and no glass of his own (B510: the
+        // table's is the one at his place); his left hold, where the table puts its cards, is over the felt.
         man.drawAt(world, 40, { play: { name: "vince.action.look-at-his-cards.1", step: 10 } });
-        expect(man.props.cardFan.visible).toBe(true);
-        expect(man.props.cardFan.parent).toBe(man.body.holds.L);
-        expect(man.props.whiskeyGlass.parent).toBe(man.props.tableAnchor);
+        expect(man.props.cardFan).toBeNull();
+        expect(man.props.state.showCards).toBe(true);
+        expect(man.props.whiskeyGlass).toBeNull();
+        expect(man.props.state.glassMode).toBe("table");
         const cardPos = new THREE.Vector3();
-        man.props.cardFan.getWorldPosition(cardPos);
+        man.body.holds.L.getWorldPosition(cardPos);
         expect(cardPos.y).toBeGreaterThan(tblY - 0.02);
 
         // Whiskey glass lifted in right hand during sip drink, clear of table rail and head. The step is 19, the
@@ -133,16 +136,35 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
         // way back down, and since that ruling his hand takes and sets the glass at the table's own place for it
         // (felt height) and no longer 49 mm above it, so at step 26 the glass is 73 mm over the felt, not 100.
         man.drawAt(world, 76, { play: { name: "vince.action.sip.1", step: 19 } });
-        expect(man.props.whiskeyGlass.parent).toBe(man.props.handGlassAnchor);
+        expect(man.props.whiskeyGlass).toBeNull();
+        expect(man.props.state.glassMode).toBe("hand");
+      } finally {
+        man.dispose();
+      }
+      // His own glass and his own fan, as a bench with no table asks for them (`ownGlass`, `ownFan`; never in the
+      // game: B510, B505): the same measures as before those rulings, on the same two steps.
+      const bench = await joinFromDisk("film", { ownGlass: true, ownFan: true });
+      try {
+        seatVince(bench, config);
+        const world = makeWorld(true);
+        bench.drawAt(world, 40, { play: { name: "vince.action.look-at-his-cards.1", step: 10 } });
+        expect(bench.props.cardFan!.visible).toBe(true);
+        expect(bench.props.cardFan!.parent).toBe(bench.body.holds.L);
+        const fanPos = new THREE.Vector3();
+        bench.props.cardFan!.getWorldPosition(fanPos);
+        expect(fanPos.y).toBeGreaterThan(TABLE.feltY - 0.02);
+        expect(bench.props.whiskeyGlass!.parent).toBe(bench.props.tableAnchor);
+        bench.drawAt(world, 76, { play: { name: "vince.action.sip.1", step: 19 } });
+        expect(bench.props.whiskeyGlass!.parent).toBe(bench.props.handGlassAnchor);
         const glassPos = new THREE.Vector3();
         const headPos = new THREE.Vector3();
-        man.props.whiskeyGlass.getWorldPosition(glassPos);
-        man.body.mount.getWorldPosition(headPos);
-        expect(glassPos.y).toBeGreaterThan(tblY + 0.10);
+        bench.props.whiskeyGlass!.getWorldPosition(glassPos);
+        bench.body.mount.getWorldPosition(headPos);
+        expect(glassPos.y).toBeGreaterThan(TABLE.feltY + 0.10);
         // Glass origin sits clearly forward/below head eye mount (non-overlapping)
         expect(glassPos.distanceTo(headPos)).toBeGreaterThan(0.08);
       } finally {
-        man.dispose();
+        bench.dispose();
       }
     });
   },

@@ -14,6 +14,7 @@ export interface LineRow {
   text: string;
   spoken: string;
   lands: string;
+  sound_id?: string;
 }
 
 export interface Entry {

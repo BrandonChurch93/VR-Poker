@@ -4,7 +4,7 @@ Uses system Python Pillow + TrueType serif fonts to render crisp, print-grade 2D
   - Playing cards 13x4 face atlas (H3/H5: slab-serif ranks, crisp pips, ornate Ace of Spades,
     illustrated court figures inside blue line frame) + plum diagonal lattice back (S1, no medallion)
   - Engraved grey-cream bills (S10: denomination "20", never 100) for banded stack (tan strap) & roll (tan band)
-  - Whiskey bottle RGBA map (clear glass alpha ~0.11, opaque cream label with fine-line mop + "OLD PAIL")
+  - Whiskey bottle RGBA map (clear glass alpha ~0.11, opaque cream label with a fine-line mop, no lettering)
   - Beer 6-pack kraft carrier with crisp black 5-point star in thick ring (V3)
   - Long-neck brown beer bottle with cream anchor label (H4)
   - Cross-hatched netted peanut shell albedo & height map (H4)
@@ -640,10 +640,15 @@ def make_whiskey_bottle_texture(out_dir: Path, size: int) -> None:
     # Neck dark collar band & threaded cap (glTF v in [0.84, 1.00] -> PIL y in [0, 0.16*S]): opaque dark brown-black
     y_cap = int(round(S * 0.16))
     y_band = int(round(S * 0.21))
-    d.rectangle([0, 0, S, y_cap], fill=(38, 24, 18, 255))
-    d.rectangle([0, y_cap, S, y_band], fill=(64, 34, 22, 255))
-    # Subtle metallic gold foil neck ring
-    d.rectangle([0, y_cap - int(S * 0.012), S, y_cap + int(S * 0.008)], fill=(176, 138, 66, 255))
+    # V1 and V2 show an open threaded neck of clear glass over one dark band; no cap, no foil ring.
+    # The threads (the profile's v 0.865 to 1.0): clear glass, each ridge a brighter, more covering line.
+    y_thread = int(round(S * 0.135))
+    d.rectangle([0, 0, S, y_thread], fill=(214, 220, 216, 60))
+    for ridge_v in (0.90, 0.95, 0.99):
+        yr = S - int(round(S * ridge_v))
+        d.rectangle([0, yr - int(S * 0.006), S, yr + int(S * 0.006)], fill=(236, 240, 236, 150))
+    # The dark band below the threads (the profile's v 0.80 to 0.865).
+    d.rectangle([0, y_thread, S, y_band], fill=(26, 24, 30, 255))
 
     # Opaque cream paper label on front (+Z, u=0.75 with u_flip=True in build_whiskey_bottle -> faces player seat & reads L->R! M153 4f):
     # Wrap u in [0.63, 0.87] (~0.24 of circumference -> ~3/5 of projected body width from front, matching V1!),
@@ -657,8 +662,7 @@ def make_whiskey_bottle_texture(out_dir: Path, size: int) -> None:
     cream = (228, 210, 170, 255)
     ink = (34, 26, 20, 255)
     d.rectangle([lx0, ly0, lx1, ly1], fill=cream)
-    pad = max(6, lw // 26)
-    d.rectangle([lx0 + pad, ly0 + pad, lx1 - pad, ly1 - pad], outline=ink, width=max(2, lw // 110))
+    # V1's and V2's label carries the drawing alone: no ruled frame and no lettering.
 
     # Fine-line ink illustration of a string mop standing in a wavy puddle (matching V1 bottle!)
     cx = (lx0 + lx1) * 0.5
@@ -697,14 +701,6 @@ def make_whiskey_bottle_texture(out_dir: Path, size: int) -> None:
         mx = (sx0 + sx1) * 0.5 + t * lw * 0.025
         my = (sy0 + sy1) * 0.5
         d.line([(sx0, sy0), (mx, my), (sx1, sy1)], fill=ink, width=max(2, lw // 115))
-
-    # Subtle made-up vintage serif brand lettering underneath puddle ("OLD PAIL")
-    f_brand = _font(SERIF_BOLD, int(lh * 0.075))
-    f_sub = _font(SERIF_REG, int(lh * 0.042))
-    for txt, fnt, py in [("OLD PAIL", f_brand, ly0 + lh * 0.84), ("STRAIGHT WHISKEY", f_sub, ly0 + lh * 0.915)]:
-        bb = d.textbbox((0, 0), txt, font=fnt)
-        tw, th = bb[2] - bb[0], bb[3] - bb[1]
-        d.text((cx - tw * 0.5 - bb[0], py - th * 0.5 - bb[1]), txt, fill=ink, font=fnt)
 
     img.resize((size, size), Image.LANCZOS).save(out_dir / f"whiskey_bottle_{size}.png")
 

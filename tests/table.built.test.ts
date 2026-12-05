@@ -1,0 +1,291 @@
+// THE TABLE'S BUILT PARTS CARRY NO STAND-IN (the lead's B441, 3, Dec 4, 2026). The parts drawn from the table's own
+// models are not flagged anywhere in the table's source. In a browser a table file that does not load, or a props
+// file with no model for a kind of a built part, is an error by name: no plain shape is drawn in its place. Where
+// there is no browser (a test) the plain shapes are made, unflagged.
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { clockNumbers, config } from "../src/core/config";
+import { STAND_IN_MARK, markStandIn } from "../src/core/parts";
+import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
+import { KINDS, START_FILL, TABLE, kindOf, makeThing, setPictureT, system } from "../src/scenes/table";
+import { BUILT_PARTS, FLAGGED_PARTS, WHISKEY_FIT_ATTR, buildTable, disposeTable, SHOP_DRAWN_PARTS, whiskeyFitOf, whiskeyOutline } from "../src/scenes/table/draw";
+
+const FRAME = { diagnostic: "none" } as FrameInfo;
+const TABLE_PARTS = ["table.table", "table.felt", "table.rail", "table.the-line", "table.chairs", "table.side-table", "table.side-crate"];
+
+const parseGlbFromDisk = async (relPath: string): Promise<{ scene: THREE.Group }> => {
+  const buf = readFileSync(resolve(process.cwd(), relPath));
+  const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+  return new Promise((res, rej) => new GLTFLoader().parse(ab, "", (gltf) => res({ scene: gltf.scene }), rej));
+};
+/** A browser, as far as the table's loader can tell, whose two files come from the disk; `change` may alter a file. */
+const aBrowser = (change: (url: string, file: { scene: THREE.Group }) => void = () => {}) => {
+  vi.stubGlobal("window", {});
+  vi.stubGlobal("self", globalThis);
+  vi.stubGlobal("createImageBitmap", async () => ({ width: 1, height: 1, close() {} }));
+  vi.spyOn(GLTFLoader.prototype, "loadAsync").mockImplementation(async (url: string) => {
+    const set = url.includes(".film.glb") ? "film" : "rough";
+    const file = await parseGlbFromDisk(`public/models/table/${url.includes("table_props.") ? "table_props" : "table"}.${set}.glb`);
+    change(url, file);
+    return file as never;
+  });
+};
+const stageOf = (tier: Stage["tier"]) => {
+  const root = new THREE.Group();
+  const stage = { scene: new THREE.Scene(), root, tier, standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  const ctx = { clock: clockNumbers(), config } as Ctx;
+  return { stage, ctx, root };
+};
+/**
+ * The world of picture T with one more thing of every kind that T does not show, so that every kind the table
+ * draws is drawn. The nine kinds whose model the shop has built are left out: the table makes no shape for them
+ * and fails by name if asked to (rulings B500 (1) and B522 (5); tests/table.shopdraws.test.ts holds that side).
+ */
+const everyKind = () => {
+  const world = emptyWorld(config, 1987);
+  setPictureT(world.things);
+  const shown = new Set(world.things.list.map((t) => t.kind));
+  let n = 0;
+  for (const kind of Object.keys(KINDS)) if (!shown.has(kind) && !SHOP_DRAWN_PARTS.has(KINDS[kind].part)) makeThing(world.things, kind, [0.6 + 0.01 * n++, 0.9, 0.8], { id: `built.${kind}` });
+  return world;
+};
+/** The flags found under a root: the part each marked object is flagged as. */
+const flagsUnder = (root: THREE.Object3D): Set<string> => {
+  const out = new Set<string>();
+  root.traverse((o) => void (typeof o.userData[STAND_IN_MARK] === "string" && out.add(o.userData[STAND_IN_MARK] as string)));
+  return out;
+};
+
+afterEach(() => {
+  disposeTable();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe("the table's built parts", () => {
+  it("are the 24 rows of the register the table builds, and the ranking card: none has a flag, and every kind's part is built or flagged, never both", () => {
+    expect([...BUILT_PARTS].filter((id) => id.startsWith("table.thing.") || TABLE_PARTS.includes(id))).toHaveLength(24);
+    expect([...BUILT_PARTS].filter((id) => !id.startsWith("table.thing.") && !TABLE_PARTS.includes(id))).toEqual(["table.words.ranking-card"]);
+    // The one row of the table's that is not built: a loose bill has no model yet.
+    expect(BUILT_PARTS.has("table.thing.banded-stack")).toBe(false);
+    for (const id of BUILT_PARTS) expect(FLAGGED_PARTS, id).not.toContain(id);
+    for (const [name, kind] of Object.entries(KINDS)) expect(BUILT_PARTS.has(kind.part) !== FLAGGED_PARTS.includes(kind.part), `${name}: ${kind.part}`).toBe(true);
+  });
+
+  it("have no stand-in call left in the table's source (what `npm run parts` reads)", () => {
+    const dir = resolve(process.cwd(), "src/scenes/table");
+    const files = readdirSync(dir).filter((f) => f.endsWith(".ts"));
+    expect(files.length).toBeGreaterThan(10);
+    for (const f of files) {
+      const text = readFileSync(resolve(dir, f), "utf8");
+      for (const id of BUILT_PARTS) expect(text.includes(`standIn("${id}"`), `${f}: ${id}`).toBe(false);
+    }
+  });
+
+  for (const tier of ["film", "rough"] as const) {
+    it(`[${tier}] in a browser, with the two files loaded, flag nothing: only the parts that are not built are marked`, async () => {
+      aBrowser();
+      const { stage, ctx, root } = stageOf(tier);
+      await buildTable(stage, ctx);
+      system.draw!(everyKind(), FRAME);
+      const flags = flagsUnder(root);
+      for (const id of flags) expect(BUILT_PARTS.has(id), id).toBe(false);
+      // What is still a stand-in is still marked: the loose bill, and the shop's things with no model.
+      expect(flags.has("table.thing.banded-stack")).toBe(true);
+    });
+
+    it(`[${tier}] in a browser, a table file that does not load is an error that names the files, and no plain shape is drawn`, async () => {
+      vi.stubGlobal("window", {});
+      vi.spyOn(GLTFLoader.prototype, "loadAsync").mockImplementation(async () => {
+        throw new Error("404 on purpose");
+      });
+      const { stage, ctx, root } = stageOf(tier);
+      await expect(buildTable(stage, ctx)).rejects.toThrow(`models/table/table.${tier}.glb`);
+      await expect(buildTable(stage, ctx)).rejects.toThrow(`models/table/table_props.${tier}.glb`);
+      await expect(buildTable(stage, ctx)).rejects.toThrow("404 on purpose");
+      expect(root.children).toHaveLength(0);
+    });
+
+    it(`[${tier}] in a browser, a props file with no model for a built part's kind is an error that names the part`, async () => {
+      aBrowser((url, file) => {
+        if (!url.includes("table_props.")) return;
+        const dice = file.scene.getObjectByName("tablethingdice") ?? file.scene.children.find((c) => c.name.replace(/[^a-z]/g, "") === "tablethingdice");
+        expect(dice, "the props file's dice").toBeTruthy();
+        dice!.removeFromParent();
+      });
+      const { stage, ctx } = stageOf(tier);
+      // The shape of a kind is made when the table is built or at the kind's first thing: either is where it fails.
+      const buildAndDraw = async () => {
+        await buildTable(stage, ctx);
+        system.draw!(everyKind(), FRAME);
+      };
+      await expect(buildAndDraw()).rejects.toThrow("table.thing.dice");
+    });
+  }
+
+  it("where there is no browser, are plain shapes with no flag (a test reads places off them; nothing is drawn)", async () => {
+    const { stage, ctx, root } = stageOf("rough");
+    await buildTable(stage, ctx);
+    system.draw!(everyKind(), FRAME);
+    expect(root.getObjectByName("table (plain shapes, no browser)")).toBeTruthy();
+    const flags = flagsUnder(root);
+    for (const id of flags) expect(BUILT_PARTS.has(id), id).toBe(false);
+    expect(flags.has("table.thing.banded-stack")).toBe(true);
+    // The shapes are there all the same: the drum, the felt and one shape for every card.
+    expect(root.getObjectByName("every card")).toBeTruthy();
+    expect(root.getObjectByName("every glass")).toBeTruthy();
+  });
+});
+
+// THE WHISKEY REACHES ITS VESSEL'S WALL AND NEVER PASSES IT (the lead's B598, 1, Dec 5, 2026: before, a plug 0.77 of
+// the glass's width with a clear band under it). The outline the vertex program draws (`whiskeyOutline`, the same
+// sum) is held against the models of the glass and the bottle, cut level every 1.5 mm, toward every side the
+// whiskey's own model has a corner on.
+describe("the whiskey is fitted to its vessel", () => {
+  /** A model's mesh by the letters of its name, with its place in the file applied. */
+  const meshOf = (scene: THREE.Group, letters: string): THREE.BufferGeometry => {
+    let found: THREE.Mesh | null = null;
+    scene.updateMatrixWorld(true);
+    scene.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.name.replace(/[^a-z]/g, "").startsWith(letters) && !found) found = o as THREE.Mesh; });
+    expect(found, letters).toBeTruthy();
+    return found!.geometry.clone().applyMatrix4(found!.matrixWorld);
+  };
+  /** How far from the upright axis the model's outside is, at height `y`, toward `angle`: its triangles cut level. */
+  const wallOf = (g: THREE.BufferGeometry) => {
+    const p = g.getAttribute("position");
+    const index = g.getIndex()!;
+    return (y: number, angle: number): number => {
+      const ux = Math.cos(angle), uz = Math.sin(angle);
+      let far = 0;
+      for (let i = 0; i < index.count; i += 3) {
+        const cut: [number, number][] = [];
+        for (let e = 0; e < 3; e++) {
+          const a = index.getX(i + e), b = index.getX(i + ((e + 1) % 3));
+          const ya = p.getY(a), yb = p.getY(b);
+          if ((ya - y) * (yb - y) > 0 || ya === yb) continue;
+          const t = (y - ya) / (yb - ya);
+          cut.push([p.getX(a) + t * (p.getX(b) - p.getX(a)), p.getZ(a) + t * (p.getZ(b) - p.getZ(a))]);
+        }
+        if (cut.length < 2) continue;
+        // The ray from the axis toward `angle` against the cut's stretch.
+        const [a, b] = cut;
+        const dx = b[0] - a[0], dz = b[1] - a[1];
+        const den = ux * dz - uz * dx;
+        if (Math.abs(den) < 1e-12) continue;
+        const along = (a[0] * dz - a[1] * dx) / den;
+        const on = (a[0] * uz - a[1] * ux) / den;
+        if (along > far && on >= -1e-6 && on <= 1 + 1e-6) far = along;
+      }
+      return far;
+    };
+  };
+
+  for (const tier of ["film", "rough"] as const) {
+    it(`[${tier}] the outline the whiskey is drawn to lies inside the outer wall of the glass and of the bottle, no more than 2.5 mm from it, from its bottom to the tallest it is drawn`, async () => {
+      aBrowser(); // the file's pictures are read as a browser reads them
+      const { scene } = await parseGlbFromDisk(`public/models/table/table_props.${tier}.glb`);
+      const liquid = meshOf(scene, "tablethingliquid").getAttribute("position");
+      // The whiskey's model is the unit column: its side one unit from the axis, its ends half a unit up and down.
+      const angles = new Set<number>();
+      let low = Infinity, high = -Infinity, heelRing = 0;
+      for (let i = 0; i < liquid.count; i++) {
+        const r = Math.hypot(liquid.getX(i), liquid.getZ(i));
+        low = Math.min(low, liquid.getY(i));
+        high = Math.max(high, liquid.getY(i));
+        if (Math.abs(liquid.getY(i) + 0.47) < 1e-4) heelRing++;
+        expect(r, `[${tier}] nothing of the column is wider than its side`).toBeLessThanOrEqual(1 + 1e-5);
+        // The side's corners (the caps have corners nearer the axis too).
+        if (liquid.getY(i) < 0.4 && r > 0.999) {
+          angles.add(Math.round(Math.atan2(liquid.getZ(i), liquid.getX(i)) * 1e4) / 1e4);
+        }
+      }
+      expect(low).toBeCloseTo(-0.5, 5);
+      expect(high).toBeCloseTo(0.5, 5);
+      expect(heelRing).toBeGreaterThanOrEqual(angles.size);
+      expect(angles.size).toBe(tier === "film" ? 32 : 18);
+
+      const least: Record<string, number> = {};
+      const most: Record<string, number> = {};
+      for (const [kindName, letters] of [["glass", "tablethingwhiskeyglass"], ["whiskey_bottle", "tablethingwhiskeybottle"]] as const) {
+        const fit = whiskeyFitOf(kindName)!;
+        const tall = kindOf(kindName).size[1];
+        const wall = wallOf(meshOf(scene, letters));
+        least[kindName] = Infinity;
+        most[kindName] = 0;
+        let narrowest = Infinity;
+        for (let up = 0; up <= fit.most + 1e-9; up += 0.0015) {
+          for (const angle of angles) {
+            const out = whiskeyOutline(fit, up, angle);
+            const glass = wall(-tall / 2 + fit.bottom + up, angle);
+            const room = glass - out;
+            least[kindName] = Math.min(least[kindName], room);
+            most[kindName] = Math.max(most[kindName], room);
+            narrowest = Math.min(narrowest, out / glass);
+            expect(room, `[${tier}] ${kindName}: the whiskey ${Math.round(up * 1000)} mm up is ${(room * 1000).toFixed(2)} mm inside the wall`).toBeGreaterThan(0.0002);
+            expect(room, `[${tier}] ${kindName}: the whiskey ${Math.round(up * 1000)} mm up is ${(room * 1000).toFixed(2)} mm short of the wall`).toBeLessThan(0.0025);
+          }
+          // Between two of its corners the whiskey's side is straight: three points of each such stretch are inside too.
+          const round = [...angles].sort((a, b) => a - b);
+          for (let i = 0; i < round.length; i++) {
+            const a = round[i], b = round[(i + 1) % round.length];
+            const ra = whiskeyOutline(fit, up, a), rb = whiskeyOutline(fit, up, b);
+            for (const t of [0.25, 0.5, 0.75]) {
+              const x = ra * Math.cos(a) * (1 - t) + rb * Math.cos(b) * t, z = ra * Math.sin(a) * (1 - t) + rb * Math.sin(b) * t;
+              const room = wall(-tall / 2 + fit.bottom + up, Math.atan2(z, x)) - Math.hypot(x, z);
+              least[kindName] = Math.min(least[kindName], room);
+              expect(room, `[${tier}] ${kindName}: between two corners, ${Math.round(up * 1000)} mm up`).toBeGreaterThan(0.0002);
+            }
+          }
+        }
+        // Before: 0.77 of the glass's width. Now nowhere under 0.93 of the vessel's.
+        expect(narrowest, `[${tier}] ${kindName}`).toBeGreaterThan(0.93);
+        // A full vessel's whiskey stops where the wall turns in; the first fill of each is under that.
+        expect(START_FILL[kindName] * tall).toBeLessThan(fit.bottom + fit.most);
+      }
+      console.log(`[${tier}] MEASURED the whiskey's side inside its vessel's outer wall, mm: glass ${(least.glass * 1000).toFixed(2)} to ${(most.glass * 1000).toFixed(2)}, bottle ${(least.whiskey_bottle * 1000).toFixed(2)} to ${(most.whiskey_bottle * 1000).toFixed(2)}`);
+    });
+
+    it(`[${tier}] each whiskey drawn carries its vessel's fit: it begins just over the foot, an upright glass's is unturned, and one that leans keeps the plain column`, async () => {
+      aBrowser();
+      const { stage, ctx, root } = stageOf(tier);
+      await buildTable(stage, ctx);
+      const world = emptyWorld(config, 1987);
+      setPictureT(world.things);
+      system.draw!(world, FRAME);
+      const mesh = root.getObjectByName("every liquid") as THREE.InstancedMesh;
+      const rows = mesh.userData.rows as string[];
+      const fits = () => mesh.geometry.getAttribute(WHISKEY_FIT_ATTR) as THREE.InstancedBufferAttribute;
+      const place = (row: number): number[] => (mesh.userData.place as (r: number) => number[])(row);
+      for (const [id, kindName] of [["glass.You", "glass"], ["glass.Sal", "glass"], ["whiskey_bottle", "whiskey_bottle"]] as const) {
+        const row = rows.indexOf(`${id} liquid`);
+        expect(row, id).toBeGreaterThanOrEqual(0);
+        const fit = whiskeyFitOf(kindName)!;
+        expect(fits().getX(row)).toBeCloseTo(fit.shape, 4);
+        expect(fits().getY(row)).toBeCloseTo(fit.heel, 6);
+        expect(fits().getZ(row)).toBeCloseTo(fit.heelScale, 6);
+        expect(fits().getW(row)).toBeCloseTo(fit.floor, 6);
+        const m = place(row);
+        expect(m[0]).toBeCloseTo(fit.rad, 6);
+        // No clear band under it: its bottom is `bottom` over the felt (2 to 3 mm), its top at the fill.
+        expect(m[13] - m[5] / 2 - TABLE.feltY).toBeCloseTo(fit.bottom, 6);
+        expect(fit.bottom).toBeLessThanOrEqual(0.003);
+        expect(m[13] + m[5] / 2 - TABLE.feltY).toBeCloseTo(START_FILL[kindName] * kindOf(kindName).size[1], 6);
+      }
+      // A glass and the bottle have fits of different signs: a slope, and a rounded square.
+      expect(whiskeyFitOf("glass")!.shape).toBeGreaterThan(0);
+      expect(whiskeyFitOf("whiskey_bottle")!.shape).toBeLessThan(0);
+      expect(whiskeyFitOf("ashtray")).toBe(null);
+      // A glass that leans: the plain column, all four numbers 0, narrower than the fitted one.
+      const sal = world.things.list.find((t) => t.id === "glass.Sal")!;
+      sal.q = [Math.sin(0.2), 0, 0, Math.cos(0.2)];
+      system.draw!(world, FRAME);
+      const leaning = (mesh.userData.rows as string[]).indexOf("glass.Sal liquid");
+      expect(leaning).toBeGreaterThanOrEqual(0);
+      expect([fits().getX(leaning), fits().getY(leaning), fits().getZ(leaning), fits().getW(leaning)]).toEqual([0, 0, 0, 0]);
+      expect(place(leaning)[0]).toBeLessThan(whiskeyFitOf("glass")!.rad);
+    });
+  }
+});

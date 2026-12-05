@@ -48,7 +48,8 @@ const PINNED_HEADS: PinnedHeads = {
     halfSize: [salPlaces.head.halfSize[0]!, salPlaces.head.halfSize[1]!, salPlaces.head.halfSize[2]!],
   },
 };
-const activeBuiltHeads = (): PinnedHeads => (BUILT_FILES_ON_MAIN && builtState().drawn !== "stand-in" ? PINNED_HEADS : {});
+const activeBuiltHeads = (): PinnedHeads =>
+  BUILT_FILES_ON_MAIN && builtState().drawn !== "stand-in" && (builtState().drawn === "built" || builtState().why === "") ? PINNED_HEADS : {};
 /** A box in room space around his head, his hair and what he has in his mouth. */
 export const headBox = (world: Readonly<Men>, man: ManName, c: ShowcaseConfig = config, built: PinnedHeads = activeBuiltHeads()): Box => {
   const p = manPose(world, man, c);

@@ -1,0 +1,153 @@
+{
+ "id": "A9.20",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A9.20",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.20.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[gloating, slow] Trips — count 'em.",
+ "scene": {
+  "file": "audio/voice/source/A9.20.take1.wav",
+  "start": 0.05,
+  "end": 2.45
+ },
+ "seconds": 2.4,
+ "words": {
+  "start": 0.11,
+  "end": 2.51
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.097,
+   "end": 0.11
+  },
+  {
+   "c": "T",
+   "start": 0.11,
+   "end": 0.243
+  },
+  {
+   "c": "r",
+   "start": 0.243,
+   "end": 0.377
+  },
+  {
+   "c": "i",
+   "start": 0.377,
+   "end": 0.51
+  },
+  {
+   "c": "p",
+   "start": 0.51,
+   "end": 0.71
+  },
+  {
+   "c": "s",
+   "start": 0.71,
+   "end": 0.91
+  },
+  {
+   "c": " ",
+   "start": 0.91,
+   "end": 1.39
+  },
+  {
+   "c": "—",
+   "start": 1.39,
+   "end": 1.43
+  },
+  {
+   "c": " ",
+   "start": 1.43,
+   "end": 1.47
+  },
+  {
+   "c": "c",
+   "start": 1.47,
+   "end": 1.55
+  },
+  {
+   "c": "o",
+   "start": 1.55,
+   "end": 1.63
+  },
+  {
+   "c": "u",
+   "start": 1.63,
+   "end": 1.71
+  },
+  {
+   "c": "n",
+   "start": 1.71,
+   "end": 1.79
+  },
+  {
+   "c": "t",
+   "start": 1.79,
+   "end": 1.87
+  },
+  {
+   "c": " ",
+   "start": 1.87,
+   "end": 2.03
+  },
+  {
+   "c": "'",
+   "start": 2.03,
+   "end": 2.083
+  },
+  {
+   "c": "e",
+   "start": 2.083,
+   "end": 2.137
+  },
+  {
+   "c": "m",
+   "start": 2.137,
+   "end": 2.19
+  },
+  {
+   "c": ".",
+   "start": 2.19,
+   "end": 2.51
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Trips",
+   "start": 0.11,
+   "end": 0.91
+  },
+  {
+   "w": "count",
+   "start": 1.47,
+   "end": 1.87
+  },
+  {
+   "w": "'em.",
+   "start": 2.083,
+   "end": 2.19
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"'em.\" (score 0, at 2.178 to 2.218 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2b0a60ecdcffba85",
+  "sound": {
+   "from": 0.03,
+   "to": 2.28
+  },
+  "firstWordAfterSound": 0.08
+ }
+}

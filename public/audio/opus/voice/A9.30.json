@@ -1,0 +1,193 @@
+{
+ "id": "A9.30",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A9.30",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.30.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[amazed, joyful] Flush! They all match!",
+ "scene": {
+  "file": "audio/voice/source/A9.30.take1.wav",
+  "start": 0.01,
+  "end": 2.47
+ },
+ "seconds": 2.46,
+ "words": {
+  "start": 0.15,
+  "end": 2.47
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.202,
+   "end": 0.202
+  },
+  {
+   "c": "F",
+   "start": 0.202,
+   "end": 0.282
+  },
+  {
+   "c": "l",
+   "start": 0.282,
+   "end": 0.524
+  },
+  {
+   "c": "u",
+   "start": 0.524,
+   "end": 0.585
+  },
+  {
+   "c": "s",
+   "start": 0.585,
+   "end": 0.625
+  },
+  {
+   "c": "h",
+   "start": 0.625,
+   "end": 0.645
+  },
+  {
+   "c": "!",
+   "start": 0.645,
+   "end": 0.645
+  },
+  {
+   "c": " ",
+   "start": 0.645,
+   "end": 1.149
+  },
+  {
+   "c": "T",
+   "start": 1.149,
+   "end": 1.17
+  },
+  {
+   "c": "h",
+   "start": 1.17,
+   "end": 1.23
+  },
+  {
+   "c": "e",
+   "start": 1.23,
+   "end": 1.25
+  },
+  {
+   "c": "y",
+   "start": 1.25,
+   "end": 1.27
+  },
+  {
+   "c": " ",
+   "start": 1.27,
+   "end": 1.432
+  },
+  {
+   "c": "a",
+   "start": 1.432,
+   "end": 1.492
+  },
+  {
+   "c": "l",
+   "start": 1.492,
+   "end": 1.553
+  },
+  {
+   "c": "l",
+   "start": 1.553,
+   "end": 1.573
+  },
+  {
+   "c": " ",
+   "start": 1.573,
+   "end": 1.674
+  },
+  {
+   "c": "m",
+   "start": 1.674,
+   "end": 1.916
+  },
+  {
+   "c": "a",
+   "start": 1.916,
+   "end": 1.936
+  },
+  {
+   "c": "t",
+   "start": 1.936,
+   "end": 2.037
+  },
+  {
+   "c": "c",
+   "start": 2.037,
+   "end": 2.077
+  },
+  {
+   "c": "h",
+   "start": 2.077,
+   "end": 2.097
+  },
+  {
+   "c": "!",
+   "start": 2.097,
+   "end": 2.097
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Flush!",
+   "start": 0.202,
+   "end": 0.645
+  },
+  {
+   "w": "They",
+   "start": 1.149,
+   "end": 1.27
+  },
+  {
+   "w": "all",
+   "start": 1.432,
+   "end": 1.573
+  },
+  {
+   "w": "match!",
+   "start": 1.674,
+   "end": 2.097
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "be3d05e2885e4048",
+  "sound": {
+   "from": 0.03,
+   "to": 2.34
+  },
+  "firstWordAfterSound": 0.172,
+  "movedBy": {
+   "start": {
+    "w": "all",
+    "by": 0.082,
+    "timing": 1.35,
+    "tool": 1.432
+   },
+   "end": {
+    "w": "match!",
+    "by": 0.133,
+    "timing": 2.23,
+    "tool": 2.097
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

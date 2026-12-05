@@ -629,7 +629,7 @@ describe("Pass 26 — Shop Corrupt-Input, Prototype-Key, Negative/NaN Bankroll &
         expect(prop).toBeInstanceOf(THREE.Group);
         assertNoNaNInScene(prop);
 
-        world.shop.bought = [{ item: badKey, tick: 1 }];
+        world.shop.bought = [{ uid: "bought.1", item: badKey, tick: 1 }];
         const corruptCardState = {
           ...createHouseCardState(),
           open: true,

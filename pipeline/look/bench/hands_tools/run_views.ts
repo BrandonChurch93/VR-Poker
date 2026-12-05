@@ -25,10 +25,12 @@ import { args, openPage, pngOf, now, seconds, record } from "../../../../tools/l
 import { root, config } from "../../../../tools/lib/paths.mjs";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../../../../src/core/world";
 import { HAND, fingerChain, qFacing, thumbChain } from "../../../../src/hands/skeleton";
-import { CURLS } from "../../../../src/hands/poses";
-import { gripFor, gripNameFor } from "../../../../src/hands/grips";
+import { CURLS, carryPose, knockPose, lookPose, restPose, watchPose } from "../../../../src/hands/poses";
+import { elbowFor } from "../../../../src/hands/sleeve";
+import { gameViews } from "../../../../src/capture/views";
+import { gripFor, gripNameFor, heldAs } from "../../../../src/hands/grips";
 import type { ThingShape } from "../../../../src/hands/port";
-import { add, norm, qAxis, qConj, qMul, rot, scale, sub } from "../../../../src/hands/math";
+import { add, cross, norm, qAxis, qConj, qMul, rot, scale, sub } from "../../../../src/hands/math";
 import { FAN, fanCardPose } from "../../../../src/scenes/table/cards";
 import { KINDS } from "../../../../src/scenes/table/kinds";
 import { TABLE } from "../../../../src/scenes/table/layout";
@@ -40,13 +42,21 @@ const tier = a.flag("tier", "film") as "film" | "rough";
 const outDir = resolve(a.flag("out", `out/work/hands_views`));
 const only = String(a.flag("only", "")).split(",").filter((s: string) => s.length > 0);
 const trial = a.flag("trial", "0") === "1";
+const sleeveAsked = String(a.flag("sleeve", ""));
 const preset = a.flag("preset", "hand.before-draw");
 const seed = Number(a.flag("seed", cfg.seed));
 const frame = Number(a.flag("frame", "0"));
 // A trial of other hand files: a folder that holds <side>-hand.<tier>.glb (given from the repo's root or whole).
 const handsDir = resolve(root, a.flag("handsDir", "public/models/hands"));
 // --mask 1: beside each frame, the same frame with the hands drawn as one flat colour (to read their outline from).
-const wantMask = a.flag("mask", "0") === "1";
+const maskAsked = a.flag("mask", "0"); // 1: the hands' whole outline in one colour; 2: by parts (left skin, right skin, the rest)
+const wantMask = maskAsked === "1" || maskAsked === "2";
+const maskParts = maskAsked === "2";
+// Whether the nails, the button and the watch cast shadows: on the film tier yes, on the rough tier no (--smallShadows 1|0 says otherwise).
+// --poke "<js>": a trial only. The words are run in the page once the hands are loaded, with hb (this tool's helper) in reach.
+const poke = String(a.flag("poke", ""));
+if (poke.length > 0 && !trial) { console.error("[views] --poke is for a trial (--trial 1), never for a proof"); process.exit(2); }
+const smallShadows = a.flag("smallShadows", tier === "rough" ? "0" : "1") === "1";
 mkdirSync(outDir, { recursive: true });
 
 const gitOut = (...g: string[]) => execFileSync("git", g, { cwd: root, encoding: "utf8" }).trim();
@@ -64,14 +74,17 @@ const composePose = (parent: Pose, local: Pose): Pose => ({ p: add(parent.p, rot
 const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
 const holdOf = (thing: Pose, up: number): Pose => ({ p: add(thing.p, rot(thing.q, [0, 0, up])), q: qMul(thing.q, TO_HOLD) });
 
-interface DrawnThing { shape: "box" | "disc"; size: Vec3; colour: number; pose: Pose; kind: string }
+/** `face`: a card drawn as the table's own card with this face printed on it (the deck's index, src/game/cards.ts); none: a plain box. */
+interface DrawnThing { shape: "box" | "disc"; size: Vec3; colour: number; pose: Pose; kind: string; face?: number }
+/** The faces of a held fan, back card first: A of spades, K of hearts, K of clubs, 7 of diamonds, A of clubs (index = (rank - 2) * 4 + suit, suits c d h s). --faces 0: plain boxes. */
+const FAN_FACES = a.flag("faces", "1") === "0" ? [] : [51, 46, 44, 21, 48];
 interface DrawnHand { side: HandSide; wrist: Pose; pinch: number; curl: FiveFingers; around?: number; forearm?: Pose; grip?: string; gripName?: string }
 interface Cam { place: Vec3; aim: Vec3; fov: number }
-interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHand[]; things: DrawnThing[]; mmPerPx?: number; note?: string }
+interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHand[]; things: DrawnThing[]; mmPerPx?: number; note?: string; marks?: Record<string, Vec3> }
 
 /** The shape the hands' port would hand to gripFor for a thing of a kind (src/hands/table-port.ts, shapeOf). */
-const shapeOfKind = (kind: string): ThingShape => {
-  if (kind === "fan") return { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand" };
+const shapeOfKind = (kind: string, count?: number): ThingShape => {
+  if (kind === "fan") return { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", ...(count ? { count } : {}) };
   if (kind === "lamp_chain") return { id: "lamp_chain", kind: "lamp_chain", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.004, halfHeight: 0.06, flat: false, where: "room" };
   const k = KINDS[kind];
   if (!k) throw new Error(`no kind ${kind}`);
@@ -98,8 +111,8 @@ const BEND = Number(a.flag("bend", "1")), BEND_ASIDE = Number(a.flag("bendAside"
  */
 const ROUND = Number(a.flag("round", "25"));
 /** A hand that holds a thing of a kind by the game's own grip, and the thing where that grip has it. */
-const holding = (side: HandSide, wristIn: Pose, kind: string): { hand: DrawnHand; things: DrawnThing[] } => {
-  const shape = shapeOfKind(kind);
+const holding = (side: HandSide, wristIn: Pose, kind: string, cards = 5): { hand: DrawnHand; things: DrawnThing[] } => {
+  const shape = shapeOfKind(kind, kind === "fan" ? cards : undefined);
   const grip = gripFor(side, shape);
   // A whole-hand grip has its thing across the palm. Shown palm to the viewer, the hand is bent at the wrist in the
   // picture's plane until the thing leans as it does in the approved picture, and the sleeve stays where it stood.
@@ -115,12 +128,14 @@ const holding = (side: HandSide, wristIn: Pose, kind: string): { hand: DrawnHand
   const wrist: Pose = bent && ROUND !== 0 ? { p: bentOnly.p, q: qMul(qAxis(about, (s * ROUND * Math.PI) / 180), bentOnly.q) } : bentOnly;
   // the sleeve's place in the bent hand's own frame
   const forearm: Pose | undefined = bent ? { p: rot(qConj(wrist.q), sub(wristIn.p, wrist.p)), q: qMul(qConj(wrist.q), wristIn.q) } : undefined;
-  const hand: DrawnHand = { side, wrist, pinch: grip.pinch, curl: grip.curl, around: grip.around ?? 0, ...(forearm ? { forearm } : {}), grip: kind, gripName: grip.core ?? gripNameFor(shape) };
-  const held = composePose(wrist, grip.thingInHand);
+  // the fan has two places in the hand, by the wrist's turn off the level, as in the game's own step (heldAs)
+  const as = heldAs(grip, wrist.q);
+  const hand: DrawnHand = { side, wrist, pinch: grip.pinch, curl: as.curl, around: grip.around ?? 0, ...(forearm ? { forearm } : {}), grip: kind, gripName: grip.core ?? gripNameFor(shape) };
+  const held = composePose(wrist, as.thingInHand);
   const card = KINDS.card!;
   if (kind === "fan") {
     const hold = holdOf(held, FAN.pivotM - FAN_PLATE_BELOW_MIDDLES_M);
-    return { hand, things: Array.from({ length: 5 }, (_, i) => ({ shape: "box" as const, size: card.size, colour: card.colour, pose: fanCardPose(hold, i, 5), kind: "card" })) };
+    return { hand, things: Array.from({ length: cards }, (_, i) => ({ shape: "box" as const, size: card.size, colour: card.colour, pose: fanCardPose(hold, i, cards), kind: "card", ...(FAN_FACES[i] === undefined ? {} : { face: FAN_FACES[i] }) })) };
   }
   if (kind === "card") {
     const hold = holdOf(held, FAN.pivotM);
@@ -226,9 +241,9 @@ const SEAT_CAM: Cam = { place: [0, cfg.seat.eyeHeightM ?? 1.2, 0.9], aim: [0, 0.
 const seatHands = (): { hands: DrawnHand[]; things: DrawnThing[]; rightKnuckles: Vec3 } => {
   // The left hand holds the fan up, faces to the holder; the right rests its fingers on a banded stack on the felt.
   const eye = SEAT_CAM.place;
-  const lp: Vec3 = [-0.2, TABLE.feltY + 0.16, 0.5];
-  const lq = qFacing(norm([0.3, 0.92, -0.2]), norm([eye[0] - lp[0], 0.35 * (eye[1] - lp[1]), eye[2] - lp[2]]));
-  const fan = holding("left", { p: lp, q: lq }, "fan");
+  // the game's own pose for a fan held up to look (src/hands/poses.ts)
+  const look = lookPose("left", cfg, gripFor("left", shapeOfKind("fan", 5)), eye);
+  const fan = holding("left", { p: look.p, q: look.q }, "fan");
   const stack = KINDS.stack!;
   const stackAt: Vec3 = [0.1, TABLE.feltY + stack.size[1] / 2, 0.4];
   const curl: FiveFingers = [0.2, 0.2, 0.22, 0.25, 0.3];
@@ -245,8 +260,7 @@ const seatHands = (): { hands: DrawnHand[]; things: DrawnThing[]; rightKnuckles:
 const fanUp = (): { hands: DrawnHand[]; things: DrawnThing[]; centre: Vec3 } => {
   // hands.fan: the fan held up, close, faces to the holder (the game's lookPose: src/hands/poses.ts).
   const eye = SEAT_CAM.place;
-  const p: Vec3 = [-0.1, TABLE.feltY + 0.17, 0.44];
-  const q = qFacing(UP, norm([eye[0] - p[0], 0.25 * (eye[1] - p[1]), eye[2] - p[2]]));
+  const { p, q } = lookPose("left", cfg, gripFor("left", shapeOfKind("fan", 5)), eye);
   const fan = holding("left", { p, q }, "fan");
   return { hands: [fan.hand], things: fan.things, centre: fan.things[2]!.pose.p };
 };
@@ -285,8 +299,83 @@ const nearOpen = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
   return { hands: [{ side: "right", wrist: { p: nearPoint(0.02, -0.075), q: qFacing(up, scale(seatLook, -1)) }, pinch: 0, curl: CURLS.open, grip: "open, palm to the eye" }], things: [] };
 };
 
+// ---------------------------------------------------------------- the game's own hands, to lay beside the approved pictures
+/** The middle of a hand's knuckle row, on the back of the hand. */
+const knucklesOf = (h: DrawnHand): Vec3 => add(h.wrist.p, rot(h.wrist.q, [0, 0.01, HAND.knuckleZ]));
+/**
+ * H5's hands are drawn about one and a half times as large as the seat's camera draws a hand at the table (MEASURED
+ * on H5 against the seat frame: the cuff's width and the hand's width). A pack frame looks from the seat's own place
+ * through a lens that much longer, at the middle between the two hands, so a tile of it is at H5's size.
+ */
+const PACK_ZOOM = 1.5;
+const packCam = (hands: DrawnHand[]): Cam => {
+  const k = hands.map(knucklesOf);
+  const mid = scale(k.reduce((s, p) => add(s, p), [0, 0, 0] as Vec3), 1 / k.length);
+  return { place: SEAT_CAM.place, aim: mid, fov: SEAT_CAM.fov / PACK_ZOOM };
+};
+const packMarks = (hands: DrawnHand[]): Record<string, Vec3> => Object.fromEntries(hands.map((h) => [h.side, knucklesOf(h)]));
+/** Both hands where the game rests them on the player's side (src/hands/poses.ts, restPose). */
+const packRest = (): { hands: DrawnHand[]; things: DrawnThing[] } => ({
+  hands: (["left", "right"] as HandSide[]).map((side) => {
+    const r = restPose(side, cfg);
+    return { side, wrist: { p: r.p, q: r.q }, pinch: r.pinch, curl: r.curl, grip: "at rest (restPose)" };
+  }),
+  things: [],
+});
+/** The left hand holds the player's two cards where H5's left hand holds its fan; the right is a fist with its knuckles down on the felt (knockPose). */
+const packPlay = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
+  const eye = SEAT_CAM.place;
+  const look = lookPose("left", cfg, gripFor("left", shapeOfKind("fan", 2)), eye);
+  const two = holding("left", { p: look.p, q: look.q }, "fan", 2);
+  two.hand.grip = "the two cards (the card fan's grip)";
+  const k = knockPose("right", cfg, [0.1, 0, 0.4], 0);
+  return { hands: [two.hand, { side: "right", wrist: { p: k.p, q: k.q }, pinch: k.pinch, curl: k.curl, grip: "fist on the felt (knockPose)" }], things: two.things };
+};
+/**
+ * The open hand where H3 has it, and where H3's pinch stands the game's own pinch with a small disc in it. The table
+ * has no chip (src/scenes/table/kinds.ts): the disc is its bottle cap, the smallest round flat thing a pinch takes.
+ */
+const packStudio = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
+  const w = H3_WRISTS.map(([x, y]) => at(x, y));
+  const cap = holding("right", { p: w[1]!, q: thumbToViewer }, "cap");
+  cap.hand.grip = "pinch holding a bottle cap";
+  return { hands: [{ side: "right", wrist: { p: w[0]!, q: palmToViewer }, pinch: 0, curl: [0, 0, 0, 0, 0], grip: "open hand" }, cap.hand], things: cap.things };
+};
+
+// ---------------------------------------------------------------- the sleeve's end (B417 2a, B440 3)
+/**
+ * The player's own view on the page (src/capture/views.ts, room.v1; src/capture/gamescene.ts draws "eyes" along it):
+ * it looks 10.1 degrees below the level. SEAT_CAM above, the bench's own, looks 21.8 degrees below it from the same
+ * place, so a SEAT_CAM frame shows 11.7 degrees more of what lies under the player's view than the page does.
+ */
+const GAME_CAM: Cam = { place: gameViews["room.v1"]!.from, aim: gameViews["room.v1"]!.aim, fov: cfg.formats.seatFovDegrees };
+/** A wider lens from the page's own place and aim: the page's frame is its middle part, and the rest shows what the page cuts off. */
+const WIDE_FOV = 110;
+const asDrawn = (side: HandSide, h: { p: Vec3; q: Quat; pinch: number; curl: FiveFingers }, grip: string): DrawnHand => ({ side, wrist: { p: h.p, q: h.q }, pinch: h.pinch, curl: h.curl, grip });
+const restOf = (side: HandSide): DrawnHand => asDrawn(side, restPose(side, cfg), "at rest (restPose)");
+/** The farthest spot the knock key strikes (pipeline/look/bench/hands_pass27/far_knock.json), the right fist down on it; the left at rest. */
+const farKnock = (): { hands: DrawnHand[]; things: DrawnThing[] } => ({
+  hands: [restOf("left"), asDrawn("right", knockPose("right", cfg, [-0.0945076, TABLE.feltY, 0.1674762], 0), "fist on the felt at the farthest knock (knockPose)")],
+  things: [],
+});
+/** The left wrist raised to read the watch (watchPose), the right at rest. */
+const watchUp = (): { hands: DrawnHand[]; things: DrawnThing[]; wrist: Vec3; elbow: Vec3 } => {
+  const w = watchPose(cfg, SEAT_CAM.place);
+  return { hands: [asDrawn("left", w, "the watch raised to read (watchPose)"), restOf("right")], things: [], wrist: w.p, elbow: elbowFor("left", { p: w.p, q: w.q }).elbow };
+};
+/** The right arm stretched out, its hand carrying a chip over the pot; where a player who looks down at his own forearm looks. */
+const armOut = (): { hands: DrawnHand[]; things: DrawnThing[]; forearm: Vec3 } => {
+  const chip: ThingShape = { id: "chip", kind: "chip", p: [0, TABLE.feltY, 0.3], q: [0, 0, 0, 1], radius: 0.0195, halfHeight: 0.0017, flat: true, where: "table" };
+  const h = carryPose("right", cfg, chip, [0, TABLE.feltY + 0.06, 0.08]);
+  const e = elbowFor("right", { p: h.p, q: h.q }).elbow;
+  const along = norm(sub(e, h.p));
+  return { hands: [restOf("left"), asDrawn("right", h, "the arm stretched out over the pot (carryPose)")], things: [], forearm: add(h.p, scale(along, 0.3)) };
+};
+
 // ---------------------------------------------------------------- the list
 const h3 = h3Hands(), h4 = h4Hands(), seat = seatHands(), fanShot = fanUp(), nearG = nearGlass(), nearR = nearRaised(), nearO = nearOpen();
+const packR = packRest(), packP = packPlay(), packS = packStudio();
+const farK = farKnock(), watchU = watchUp(), armO = armOut();
 const zoom = (name: string, of: { hands: DrawnHand[]; things: DrawnThing[] }, px: number, py: number): Shot => ({ name, page: "studio", cam: studioCam(at(px, py), 3), ...of, mmPerPx: (MM * 1000) / 3, note: `3x, centred on pixel ${px},${py} of the approved sheet` });
 const SHOTS: Shot[] = [
   { name: "h3", page: "studio", cam: studioCam(), ...h3, mmPerPx: MM * 1000 },
@@ -309,12 +398,25 @@ const SHOTS: Shot[] = [
   { name: "near_raised", page: "seat", cam: SEAT_CAM, hands: nearR.hands, things: nearR.things, note: `both forearms level, ${NEAR_M} m from the eye` },
   { name: "close_sleeve_left", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.leftSleeve, fov: SEAT_CAM.fov / 3 }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the left sleeve" },
   { name: "close_sleeve_right", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.rightSleeve, fov: SEAT_CAM.fov / 3 }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the right sleeve" },
+  { name: "end_rest", page: "seat", cam: GAME_CAM, hands: packR.hands, things: [], note: "both hands where the game rests them; the player's own view" },
+  { name: "end_rest_wide", page: "seat", cam: { ...GAME_CAM, fov: WIDE_FOV }, hands: packR.hands, things: [], note: `both hands where the game rests them; the player's own view opened to ${WIDE_FOV} degrees, so what lies under the page's frame shows (the page's frame is the middle ${(Math.tan((GAME_CAM.fov * Math.PI) / 360) / Math.tan((WIDE_FOV * Math.PI) / 360)).toFixed(4)} of this one, both ways)` },
+  { name: "end_knock", page: "seat", cam: GAME_CAM, ...farK, note: "the right fist down at the farthest knock; the player's own view" },
+  { name: "end_pot", page: "seat", cam: GAME_CAM, hands: armO.hands, things: [], note: "the right hand carrying a chip over the pot; the player's own view" },
+  { name: "end_watch", page: "seat", cam: GAME_CAM, hands: watchU.hands, things: [], note: "the left wrist raised to read the watch; the player's own view" },
+  { name: "end_watch_x3", page: "seat", cam: { place: GAME_CAM.place, aim: watchU.wrist, fov: GAME_CAM.fov / 3 }, hands: watchU.hands, things: [], note: "3x, aimed at the left wrist" },
+  { name: "end_low_knock", page: "seat", cam: SEAT_CAM, ...farK, note: "the right fist down at the farthest knock; the bench's lower view" },
+  { name: "end_low_pot", page: "seat", cam: SEAT_CAM, hands: armO.hands, things: [], note: "the right hand carrying a chip over the pot; the bench's lower view" },
+  { name: "end_arm_out", page: "seat", cam: { place: SEAT_CAM.place, aim: armO.forearm, fov: 100 }, hands: armO.hands, things: [], note: "the right arm stretched out over the pot; from the eye's place, looking down at the forearm 0.3 m up from the wrist, 100 degrees high" },
+  { name: "pack_rest", page: "seat", cam: packCam(packR.hands), hands: packR.hands, things: packR.things, marks: packMarks(packR.hands), note: `both hands where the game rests them; from the seat, ${PACK_ZOOM}x` },
+  { name: "pack_play", page: "seat", cam: packCam(packP.hands), hands: packP.hands, things: packP.things, marks: packMarks(packP.hands), note: `the two cards held up; a fist down on the felt; from the seat, ${PACK_ZOOM}x` },
+  { name: "pack_studio", page: "studio", cam: studioCam(), ...packS, mmPerPx: MM * 1000, note: "the open hand; a pinch with a bottle cap in it" },
 ].filter((s) => only.length === 0 || only.some((o) => s.name === o || s.name.startsWith(o + "_") || (o === "grips" && s.name.startsWith("grips"))));
 
 // ---------------------------------------------------------------- the page's own helper (plain JS, no second three.js)
 const HELPER = `
 (() => {
   const w = window;
+  const SMALL_SHADOWS = ${smallShadows};
   const bench = w.vrPokerWorld.bench;
   const grp = bench.group;
   let top = grp; while (top.parent) top = top.parent;
@@ -328,6 +430,8 @@ const HELPER = `
   const hb = (w.vrPokerHB = { rigs: { left: [], right: [] }, things: [], home, top, ctor: {} });
   hb.hideStandIns = () => top.traverse((o) => {
     if ((o.userData && (o.userData.standIn === 'hands.left-hand' || o.userData.standIn === 'hands.right-hand')) || o.name === 'hands.left-hand' || o.name === 'hands.right-hand') o.visible = false;
+    // the game's own two clay hands (src/hands/built.ts), which the page draws at rest: the bench's are named with a number after
+    if (o.name === 'hands.built.left' || o.name === 'hands.built.right') o.visible = false;
   });
   hb.load = async (side, bytes) => {
     const before = grp.children.length;
@@ -337,13 +441,15 @@ const HELPER = `
     home.add(added);
     added.name = 'hands.built.' + side + '.' + hb.rigs[side].length;
     added.visible = false;
-    const rig = w.vrPokerClayPose.captureClayHandRest(added);
+    const rig = w.vrPokerClayPose.captureClayHandRest(added, { smallShadows: SMALL_SHADOWS });
     hb.rigs[side].push(rig);
     added.traverse((o) => {
       if (!o.isMesh) return;
       if (!hb.ctor.Geometry && o.geometry && o.geometry.type === 'BufferGeometry') { hb.ctor.Geometry = o.geometry.constructor; hb.ctor.Attribute = o.geometry.getAttribute('position').constructor; }
       const m = Array.isArray(o.material) ? o.material[0] : o.material;
       if (!hb.ctor.Material && m && m.type === 'MeshStandardMaterial') hb.ctor.Material = m.constructor;
+      // the one-mesh hand's material is a physical one (it carries its parts' shine): the standard one is the class it is made from
+      if (!hb.ctor.Material && m && m.type === 'MeshPhysicalMaterial') hb.ctor.Material = Object.getPrototypeOf(m.constructor);
     });
     return { ...info, bones: Object.keys(rig.bones).length };
   };
@@ -384,12 +490,35 @@ const HELPER = `
     }
     return geo(pos, nor, idx);
   };
+  /**
+   * A card of the table's own: the model and the printed sheet of the table's 'every card' (src/scenes/table/draw.ts),
+   * one card of it with one face. The table moves each card's face along its sheet of 13 by 4 by a number of the
+   * card's own (forGlbCardAtlas: above v 0.33, u + col / 13, v - row / 4 * 0.66); here the same move is written into
+   * this card's own map places. Null where the page has no such card (the plain box is drawn).
+   */
+  const printed = (index) => {
+    let src = null;
+    top.traverse((o) => { if (o.name === 'every card' && o.geometry && o.geometry.getAttribute('uv')) src = o; });
+    const mat = src && (Array.isArray(src.material) ? null : src.material);
+    if (!src || !mat || !mat.map) return null;
+    const g = new hb.ctor.Geometry();
+    for (const n of ['position', 'normal', 'uv', 'tangent']) { const at = src.geometry.getAttribute(n); if (at) g.setAttribute(n, at.clone()); }
+    if (src.geometry.index) g.setIndex(src.geometry.index.clone());
+    const uv = g.getAttribute('uv'), col = index >> 2, row = index & 3;
+    for (let i = 0; i < uv.count; i++) if (uv.getY(i) > 0.33) uv.setXY(i, uv.getX(i) + col / 13, uv.getY(i) - (row / 4) * 0.66);
+    uv.needsUpdate = true;
+    const m = mat.clone();
+    m.onBeforeCompile = () => {};
+    m.customProgramCacheKey = () => 'hands-bench/printed-card';
+    return { g, m };
+  };
   hb.setThings = (list) => {
     for (const m of hb.things) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); }
     hb.things = [];
     for (const t of list) {
-      const g = t.shape === 'disc' ? disc(t.size[0] / 2, t.size[1]) : box(t.size[0], t.size[1], t.size[2]);
-      const m = new hb.ctor.Mesh(g, new hb.ctor.Material({ color: t.colour, roughness: 0.85, metalness: 0 }));
+      const own = t.face === undefined ? null : printed(t.face);
+      const g = own ? own.g : t.shape === 'disc' ? disc(t.size[0] / 2, t.size[1]) : box(t.size[0], t.size[1], t.size[2]);
+      const m = new hb.ctor.Mesh(g, own ? own.m : new hb.ctor.Material({ color: t.colour, roughness: 0.85, metalness: 0 }));
       m.name = 'hands.bench.thing.' + t.kind;
       m.position.set(t.pose.p[0], t.pose.p[1], t.pose.p[2]);
       m.quaternion.set(t.pose.q[0], t.pose.q[1], t.pose.q[2], t.pose.q[3]);
@@ -417,12 +546,18 @@ const HELPER = `
     return out;
   };
   /** The hands as one flat colour (on) or as they are (off): the frame then shows the hands' outline and nothing of their shading. */
-  hb.flat = (on) => {
+  hb.flat = (on, parts) => {
+    const mat = (hex) => new hb.ctor.Material({ color: 0x000000, emissive: hex, emissiveIntensity: 1, roughness: 1, metalness: 0 });
     for (const side of ['left', 'right']) for (const r of hb.rigs[side]) r.root.traverse((o) => {
       if (!o.isMesh) return;
       if (on) {
-        if (!hb.flatMat) hb.flatMat = new hb.ctor.Material({ color: 0x000000, emissive: 0xff00ff, emissiveIntensity: 1, roughness: 1, metalness: 0 });
+        if (!hb.flatMat) hb.flatMat = mat(0xff00ff);
         o.userData.hbWas = o.material; o.material = hb.flatMat;
+        // by parts (the film tier, whose skin is a mesh of its own): the left skin and nails magenta, the right yellow, all else of a hand's file cyan
+        if (parts) {
+          if (!hb.partMats) hb.partMats = { left: mat(0xff00ff), right: mat(0xffff00), other: mat(0x00ffff) };
+          o.material = /clay|nails/.test(o.name + ' ' + (o.parent ? o.parent.name : '')) ? hb.partMats[side] : hb.partMats.other;
+        }
       } else if (o.userData.hbWas) { o.material = o.userData.hbWas; delete o.userData.hbWas; }
     });
   };
@@ -430,8 +565,18 @@ const HELPER = `
   hb.inside = (rig) => {
     const res = [];
     let clay = null;
-    rig.root.traverse((o) => { if (o.isSkinnedMesh && /clay/.test(o.name + ' ' + (o.parent ? o.parent.name : ''))) clay = o; });
+    rig.root.traverse((o) => { if (o.isSkinnedMesh && (/clay/.test(o.name + ' ' + (o.parent ? o.parent.name : '')) || o.geometry.getAttribute('_part'))) clay = o; });
     if (!clay || hb.things.length === 0) return res;
+    // the one-mesh hand (the rough tier): only its clay's points are asked, never the cuff's, the nails' or the shadow hand's
+    const part = clay.geometry.getAttribute('_part');
+    const mainTop = (() => {
+      const r = clay.geometry.userData.shadowHand, ix = clay.geometry.getIndex();
+      if (!r || !ix) return Infinity;
+      let top = -1;
+      for (let i = 0; i < r.main; i++) top = Math.max(top, ix.getX(i));
+      return top;
+    })();
+    const isClay = (i) => i <= mainTop && (!part || Math.round(part.getX(i)) === 0);
     clay.skeleton.update();
     const V = rig.root.position.constructor, M = rig.root.matrixWorld.constructor;
     const v = new V(), l = new V(), inv = new M();
@@ -455,6 +600,7 @@ const HELPER = `
       let deepest = 0, over1 = 0, near = 0, deepestI = -1;
       const byBone = {};
       for (let i = 0; i < n; i++) {
+        if (!isClay(i)) continue;
         l.set(world[i * 3], world[i * 3 + 1], world[i * 3 + 2]).applyMatrix4(inv);
         let d; // signed distance: negative inside
         if (t.shape === 'disc') {
@@ -490,7 +636,7 @@ const HELPER = `
 
 // ---------------------------------------------------------------- the run
 const started = now();
-const summary: Record<string, unknown> = { commit: commitNamed, tier, preset, seed, frame, handsDir, studio: { mmPerPx: MM * 1000, z: STUDIO_Z, y: STUDIO_Y, camBack: CAM_BACK }, seatCam: SEAT_CAM, shots: {} };
+const summary: Record<string, unknown> = { commit: commitNamed, tier, preset, seed, frame, handsDir, smallShadows, sleeve: sleeveAsked || "as the shot says", studio: { mmPerPx: MM * 1000, z: STUDIO_Z, y: STUDIO_Y, camBack: CAM_BACK }, seatCam: SEAT_CAM, shots: {} };
 const clayPose = buildSync({ entryPoints: [resolve(root, "src/hands/clay-pose.ts")], bundle: true, format: "iife", globalName: "vrPokerClayPose", write: false }).outputFiles[0]!.text;
 
 const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
@@ -522,9 +668,10 @@ const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
     }
     await page.evaluate(() => { (window as any).vrPokerHB.b64 = null; (window as any).vrPokerHB.hideStandIns(); });
     (summary as any)[`${which}Loaded`] = loaded;
+    if (poke.length > 0) await page.evaluate((js: string) => { new Function("hb", js)((window as any).vrPokerHB); }, poke);
     for (const shot of shots) {
       const t0 = now();
-      const res = await page.evaluate(async ({ shot, frame, wantMask }: { shot: Shot; frame: number; wantMask: boolean }) => {
+      const res = await page.evaluate(async ({ shot, frame, wantMask, maskParts }: { shot: Shot; frame: number; wantMask: boolean; maskParts: boolean }) => {
         const hb = (window as any).vrPokerHB;
         hb.hideStandIns();
         hb.setThings(shot.things);
@@ -533,14 +680,21 @@ const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
         const dataUrl = await (window as any).vrPoker.still("room.v1", frame);
         const stats = (window as any).vrPoker.stats();
         let maskUrl: string | null = null;
-        if (wantMask) { hb.flat(true); maskUrl = await (window as any).vrPoker.still("room.v1", frame); hb.flat(false); }
+        if (wantMask) { hb.flat(true, maskParts); maskUrl = await (window as any).vrPoker.still("room.v1", frame); hb.flat(false); }
         return { dataUrl, maskUrl, stats, hands };
-      }, { shot, frame, wantMask });
+      }, { shot, frame, wantMask, maskParts });
       const file = resolve(outDir, `${shot.name}_${tier}.png`);
       writeFileSync(file, pngOf(res.dataUrl));
       if (res.maskUrl) writeFileSync(resolve(outDir, `${shot.name}_${tier}.mask.png`), pngOf(res.maskUrl));
+      // where a shot's marked points fall on its frame, pixels (a plain pinhole: the camera has no roll)
+      const fwd = norm(sub(shot.cam.aim, shot.cam.place)), right = norm(cross(fwd, UP)), upward = cross(right, fwd);
+      const focal = size.height / 2 / Math.tan((shot.cam.fov * Math.PI) / 360);
+      const dot = (u: Vec3, v: Vec3) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+      const marks = shot.marks
+        ? Object.fromEntries(Object.entries(shot.marks).map(([k, p]) => { const d = sub(p, shot.cam.place); const z = dot(d, fwd); return [k, [Math.round(size.width / 2 + (dot(d, right) / z) * focal), Math.round(size.height / 2 - (dot(d, upward) / z) * focal)]]; }))
+        : null;
       const rec = {
-        ...record({ what: `the hands' fixed test view ${shot.name}`, tier, preset, seed, frame, handsDir, view: shot.name, page: which, camera: shot.cam, mmPerPx: shot.mmPerPx ?? null, note: shot.note ?? null, hands: shot.hands.map((h, i) => ({ ...h, ...res.hands[i] })), things: shot.things.map((t) => ({ kind: t.kind, shape: t.shape, size: t.size, pose: t.pose })), stats: res.stats, seconds: Number(seconds(t0).toFixed(1)) }),
+        ...record({ what: `the hands' fixed test view ${shot.name}`, marks, tier, preset, seed, frame, handsDir, smallShadows, sleeve: sleeveAsked || "as the shot says", view: shot.name, page: which, camera: shot.cam, mmPerPx: shot.mmPerPx ?? null, note: shot.note ?? null, hands: shot.hands.map((h, i) => ({ ...h, ...res.hands[i] })), things: shot.things.map((t) => ({ kind: t.kind, shape: t.shape, size: t.size, pose: t.pose })), stats: res.stats, seconds: Number(seconds(t0).toFixed(1)) }),
         commit: commitNamed,
       };
       writeFileSync(file + ".record.json", JSON.stringify(rec, null, 2) + "\n");
@@ -555,6 +709,15 @@ const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
   }
 };
 
+// THE SLEEVE'S LINE. A hand whose shot gives no forearm is posed as the game poses it: the library aims its sleeve at
+// the elbow by the seat (src/hands/sleeve.ts). A hand set out alone for the lens (the studio page, and the frames
+// held near the eye, whose forearms were laid level by hand) has no seat to come from: its sleeve runs straight on.
+// --sleeve straight|aimed asks for one or the other in every shot (a before and after pair).
+const SLEEVE_STRAIGHT: Pose = { p: [0, 0, 0], q: [0, 0, 0, 1] };
+for (const s of SHOTS) {
+  const straight = sleeveAsked === "straight" || (sleeveAsked !== "aimed" && (s.page === "studio" || s.name.startsWith("near_") || s.name.startsWith("close_")));
+  if (straight) s.hands = s.hands.map((h) => (h.forearm ? h : { ...h, forearm: SLEEVE_STRAIGHT }));
+}
 await runPage("studio", SHOTS.filter((s) => s.page === "studio"));
 await runPage("seat", SHOTS.filter((s) => s.page === "seat"));
 summary.madeSeconds = Number(seconds(started).toFixed(1));

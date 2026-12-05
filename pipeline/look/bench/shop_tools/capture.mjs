@@ -120,12 +120,12 @@ const open = async (query = {}) => {
   return o;
 };
 /** Makes a take in the page from a script and loads it; returns the take (parsed) and its hash. */
-const takeOf = async (page, script, ticks) => {
+const takeOf = async (page, script, ticks, preset = PRESET) => {
   const made = await page.evaluate(async ({ preset, seed, script, ticks }) => {
     const t = await window.vrPoker.makeTake({ preset, seed, script, ticks });
     await window.vrPoker.loadTake(t.text);
     return t;
-  }, { preset: PRESET, seed: SEED, script, ticks });
+  }, { preset, seed: SEED, script, ticks });
   return { take: JSON.parse(made.text), sha256: made.sha256, ticks: made.ticks };
 };
 const shopAt = (take, t) => {
@@ -166,31 +166,23 @@ const run = async () => {
       // ---- the card, in the left hand, on each tab ----
       if (only.includes("card")) {
         for (const [i, category] of CATEGORIES.entries()) {
-          // The left hand goes to the card where it lies, takes it (the hands system grips a thing only within
-          // reach), lifts it in front of the chest, and the head looks down at it.
-          const wrist = [-0.17, FELT_Y + 0.17, 0.52];
-          const start = await takeOf(page, [], 2);
-          const rest = start.take.slices.hands[0][1].left.wrist;
-          const card = start.take.slices.things[0][1].list.find((t) => t.kind === "house_card");
-          if (!card) throw new Error("No thing of kind house_card is on the table.");
-          const cardThing = card.id;
-          const over = [card.p[0] - 0.035, FELT_Y + 0.05, card.p[2] + 0.11];
-          const cardAt = [wrist[0] + 0.058, wrist[1] + 0.052, wrist[2] - 0.092];
-          const script = [
-            { tick: 0, head: { p: EYES, q: lookQuat(EYES, cardAt) }, left: { wrist: { p: over, q: rest.q }, holds: cardThing } },
-            { tick: 30, left: { wrist: { p: wrist, q: rest.q }, holds: cardThing } },
-            { tick: 40, presses: ["shop.card.pick"] },
-            { tick: 46, presses: [`shop.category:${category}`] },
-          ];
-          const made = await takeOf(page, script, 120);
+          // The preset shop.card.held: the left hand goes to the card where it lies, takes it into the grip and
+          // holds it to the eyes, and the head looks at it (src/shop/cardhands.ts; taking it up opens it). The
+          // script gives one press alone, the tab.
+          const script = [{ tick: 200, presses: [`shop.category:${category}`] }];
+          const made = await takeOf(page, script, 330, "shop.card.held");
           const frame = Math.floor(made.ticks / TICKS_PER_FRAME);
           const shop = shopAt(made.take, made.ticks);
-          const heldBy = made.take.slices.things.at(-1)[1].list.find((t) => t.id === cardThing)?.heldBy ?? null;
+          const held = made.take.slices.things.at(-1)[1].list.find((t) => t.kind === "house_card");
+          if (!held) throw new Error("No thing of kind house_card is on the table.");
+          const heldBy = held.heldBy ?? null;
+          const wrist = made.take.slices.hands.at(-1)[1].left.wrist.p;
           if (heldBy !== "left") summary.errors.push(`card tab ${category}: the left hand does not hold the card at the take's end (heldBy ${heldBy})`);
+          if (!shop.cardOpen || shop.card?.category !== category) summary.errors.push(`card tab ${category}: the card is not open on that tab at the take's end`);
           const d = await draw(page, "eyes", frame, null);
           const name = `card.tab${i + 1}.${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${tier}.png`;
           const drawn = await page.evaluate(() => window.vrPokerShop.card());
-          const common = { frame, take: { ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, cardHeldBy: heldBy, cardDrawnAt: drawn, leftWrist: wrist, loadSeconds: o.loadSeconds };
+          const common = { frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, cardHeldBy: heldBy, cardDrawnAt: drawn, leftWrist: wrist, loadSeconds: o.loadSeconds };
           save(name, d.dataUrl, { what: "the house card open on one tab, in the left hand, from the player's eyes", view: "eyes", ...common, drawSeconds: d.drawSeconds });
           // The same frame from the same eyes through a narrow lens, to read the card's words and prices.
           const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: 26 };
@@ -216,7 +208,20 @@ const run = async () => {
             continue;
           }
           const frame = Math.min(Math.floor(made.ticks / TICKS_PER_FRAME), Math.ceil((servedAt + 1.5 * HZ) / TICKS_PER_FRAME));
-          const where = await page.evaluate((id) => window.vrPokerShop.landing(id, 0), id);
+          // The bought thing is the table's, in world.things under its order's name; the shop draws its model there.
+          const uid = (made.take.slices.shop.find(([, s]) => s.bought.some((b) => b.item === id))?.[1].bought.find((b) => b.item === id) ?? {}).uid;
+          let lying = null;
+          for (const [at, slice] of made.take.slices.things) {
+            if (at > frame * TICKS_PER_FRAME) break;
+            lying = (slice.list ?? []).find((t) => t && t.id === uid && t.where !== "away") ?? lying;
+          }
+          if (!lying) {
+            summary.errors.push(`${id}: served, but no thing "${uid}" is in world.things: the table's system that makes the bought things is not in this build`);
+            console.error(`[${tier}] ${id}: NO THING in world.things for ${uid}`);
+            continue;
+          }
+          const sizeOf = await page.evaluate((thing) => window.vrPokerShop.thing(thing), uid);
+          const where = { id: lying.id, kind: lying.kind, centre: lying.p, q: lying.q, where: lying.where, size: sizeOf?.size ?? null, radius: sizeOf?.radius ?? 0.05, shopsModel: sizeOf?.model ?? null };
           const centre = where.centre;
           const r = Math.max(0.012, where.radius);
           const common = { item: id, price: cfg.shop.items.find((it) => it.id === id).price, frame, servedAtTick: servedAt, take: { ticks: made.ticks, sha256: made.sha256, script }, lands: where, loadSeconds: o.loadSeconds };

@@ -60,6 +60,15 @@ const LINEAR_TEXTURE_SLOTS = [
 ] as const;
 
 const CLEAR_GLASS_INSTANCED = new Set(["every glass", "every whiskey_bottle"]);
+/** The clear things that throw a thin shadow on the film tier (B442, 4): the glasses, the bottle, the ashtray's glass. */
+const THIN_SHADOW_MESHES = new Set(["every glass", "every whiskey_bottle", "tablethingashtray_1"]);
+
+/**
+ * What lies flat on the table's top, by the name of its shape (the lead's B584 a and B657 1, Dec 5, 2026): on the
+ * rough tier none of these is drawn into the lamp's shadow picture; on the film tier each casts. Every other
+ * solid shape casts on both tiers.
+ */
+const FLAT_NO_SHADOW_ON_ROUGH = new Set(["tablefelt", "tablethe-line", "tablerailtape", "every card", "ranking_card"]);
 
 const parseGlbFromDisk = async (relPath: string): Promise<{ scene: THREE.Group }> => {
   const abs = resolve(process.cwd(), relPath);
@@ -307,9 +316,9 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
       const { stage, ctx } = makeStageAndCtx(tier);
       const world = emptyWorld(config, 1987);
       setPictureT(world.things);
-      // Also spawn a loose bill and a dart so every single prop kind in KINDS is visible and audited.
+      // Also spawn a loose bill so every prop kind the table draws is visible and audited. (A dart stood here
+      // too until the darts became the shop's to draw: rulings B500 (1) and B522 (5), tests/table.shopdraws.test.ts.)
       makeThing(world.things, "bill", [0.02, 0.7405, 0.04], { id: "audit.bill" });
-      makeThing(world.things, "dart", [0.65, 0.75, 0.78], { id: "audit.dart" });
 
       await buildTable(stage, ctx);
       system.draw?.(world, FRAME);
@@ -325,6 +334,8 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
       let auditedVisibleMeshes = 0;
       let auditedOpaqueShadowCasters = 0;
       let auditedTransparentProps = 0;
+      const thinShadowCasters: string[] = [];
+      const flatWithoutShadow: string[] = [];
 
       tableRoot!.traverse((obj) => {
         if (!(obj instanceof THREE.Mesh) || !isEffectivelyVisible(obj)) return;
@@ -349,7 +360,27 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
           expect(obj.renderOrder, `[${tier}] liquid renderOrder`).toBe(1);
           auditedTransparentProps++;
         } else if (CLEAR_GLASS_INSTANCED.has(obj.name) || isTransparent) {
-          expect(obj.castShadow, `[${tier}] transparent ${obj.name} must not cast opaque shadow`).toBe(false);
+          // Three.js draws a see-through mesh into the lamp's shadow picture as a solid one, so a clear thing that
+          // casts by its own material throws an opaque shadow (M145 pt 4): until B442 no clear thing cast at all.
+          // Since the lead's B442 (4), Dec 4, 2026: on the film tier the glasses, the bottle and the ashtray's
+          // glass cast through a depth material of their own that writes only a share of the lamp's shadow
+          // points; on the rough tier they cast none. A solid shadow from a clear thing fails on either tier.
+          const cover = (obj.customDepthMaterial as THREE.Material | undefined)?.userData.cover as number | undefined;
+          const thin = THIN_SHADOW_MESHES.has(obj.name) && tier === "film";
+          expect(obj.castShadow, `[${tier}] transparent ${obj.name} must not cast opaque shadow`).toBe(thin);
+          if (thin) {
+            expect(cover, `[${tier}] ${obj.name} must not cast opaque shadow`).toBeGreaterThan(0);
+            expect(cover, `[${tier}] ${obj.name} must not cast opaque shadow`).toBeLessThan(1);
+            thinShadowCasters.push(obj.name);
+          } else {
+            expect(obj.customDepthMaterial, `[${tier}] ${obj.name} has no shadow material of its own`).toBeUndefined();
+          }
+          // Both sides of a thin caster are drawn into the lamp's shadow picture: three.js draws only the back faces
+          // of a one-sided thing there, and a clear thing's back faces under a lamp overhead are its far wall and
+          // its underside on the felt (MEASURED on 7fd62bb6: crescents beside the glasses, nothing under the
+          // ashtray). A thing that throws no thin shadow keeps three.js's own choice.
+          for (const one of [obj.material].flat())
+            expect(one.shadowSide, `[${tier}] ${obj.name} (${one.name}) the sides drawn into the lamp's shadow picture`).toBe(thin ? THREE.DoubleSide : null);
           expect(obj.receiveShadow, `[${tier}] transparent ${obj.name} must receive shadow`).toBe(true);
           expect(obj.renderOrder, `[${tier}] transparent ${obj.name} renderOrder`).toBe(2);
           auditedTransparentProps++;
@@ -358,16 +389,21 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
           expect(obj.castShadow, `[${tier}] ranking_card face castShadow`).toBe(false);
           expect(obj.receiveShadow, `[${tier}] ranking_card face receiveShadow`).toBe(true);
         } else {
-          expect(obj.castShadow, `[${tier}] opaque ${obj.name} must cast shadow`).toBe(true);
+          const casts = !(tier === "rough" && FLAT_NO_SHADOW_ON_ROUGH.has(obj.name));
+          expect(obj.castShadow, `[${tier}] opaque ${obj.name} ${casts ? "must cast shadow" : "lies flat on the table's top: no shadow of its own on the rough tier"}`).toBe(casts);
           expect(obj.receiveShadow, `[${tier}] opaque ${obj.name} must receive shadow`).toBe(true);
-          auditedOpaqueShadowCasters++;
+          if (casts) auditedOpaqueShadowCasters++;
+          else flatWithoutShadow.push(obj.name);
         }
       });
 
       // Sanity floor: table (8 meshes) + instanced props + alone props (ashtray, beer_case, ranking_card + face)
       expect(auditedVisibleMeshes, `[${tier}] visible meshes audited`).toBeGreaterThanOrEqual(28);
-      expect(auditedOpaqueShadowCasters, `[${tier}] opaque shadow casters audited`).toBeGreaterThanOrEqual(23);
+      // The rough tier's five flat shapes are named one by one; with them the floor is the same 23 on both tiers.
+      expect(flatWithoutShadow.sort(), `[${tier}] the solid shapes that cast no shadow`).toEqual(tier === "rough" ? [...FLAT_NO_SHADOW_ON_ROUGH].sort() : []);
+      expect(auditedOpaqueShadowCasters + flatWithoutShadow.length, `[${tier}] opaque shadow casters audited`).toBeGreaterThanOrEqual(23);
       expect(auditedTransparentProps, `[${tier}] transparent glass/liquid meshes audited`).toBeGreaterThanOrEqual(4);
+      expect(thinShadowCasters.sort(), `[${tier}] the clear things that throw a thin shadow`).toEqual(tier === "film" ? [...THIN_SHADOW_MESHES].sort() : []);
 
       const budget = measureSceneBudget(tableRoot!);
       expect(Number.isFinite(budget.triangles) && budget.triangles > 0).toBe(true);

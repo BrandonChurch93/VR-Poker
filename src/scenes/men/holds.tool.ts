@@ -1,0 +1,617 @@
+// `npm run men:holds`: WHERE VINCE'S AND DONNIE'S GLASS IS WHILE EACH LIFTS IT, DRINKS AND SETS IT DOWN (the
+// lead's rulings B510 and B621, Dec 5, 2026), read from each man's built body file as it is on this machine.
+// It writes, for each man, src/scenes/<man>/built/glass.json in the form of src/scenes/sal/built/glass.json
+// (`grab`, `back`, `steps` of every sip, and the hand that lifts: "R"), and beside this file
+// holds.measured.json: what the table's one glass does in his hand by those rows (the finger pads to its wall
+// at every held step, its rim to his lips, its tilt), with the sha256 of the body and head files it was
+// measured on; and under `fans` what the table's fan of five does in his left hand (rulings B505 and B651, 4:
+// the pads of the left hand to the nearest card at every step of every performance with the cards in the hand).
+// `npm run men:holds -- --check` writes nothing and fails where a file differs.
+// `npm run men:holds -- --print [--dir <folder>]` writes nothing and prints the rows and the measures of the
+// files in <folder> (named as in public/assets/men/: <man>-body.<tier>.glb, <man>-head.<tier>.glb), one line a
+// sip, with the bars of B621 beside them: for whoever poses the sips, to measure as he poses.
+//
+// The rows, from the body file alone (no breath, `man.pose`):
+//   grab: before the hand's highest step and below the middle of its rise, the step the right hold moved least
+//         to reach (the hand's pause at the glass); of equal steps the last. The glass is at rest up to and at
+//         this step and is carried from the hold's pose at it.
+//   back: after the hand's highest step, the first step at which the right hold is in the pose it had at
+//         `grab` again (to 0.05 mm and 0.01 degrees); with none, the step nearest it (said in the measures).
+// The table carries its glass as it carries Sal's: rigidly from its rest by the turn and the move of the hold
+// since `grab` (`salSipGlassPose`, src/scenes/table/glass.ts), so a hand that is not at the glass at `grab`
+// carries it at that same distance from the hand. The measures say how far that is.
+// Never part of the site: nothing under src/ imports this file.
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { config } from "../../core/config";
+import type { Pose, Quat, Vec3 } from "../../core/world";
+import { emptyWorld } from "../../core/world";
+import { headOf, type Head } from "../../faces/head";
+import { joinDonnie, seatDonnie } from "../donnie/built/man";
+import { parseGlb } from "../sal/built/testing";
+import { fanCardPose } from "../table/cards";
+import { salSipGlassPose } from "../table/glass";
+import { kindOf, qTurn } from "../table/kinds";
+import { TABLE } from "../table/layout";
+import { setTable } from "../table/setup";
+import { joinVince, seatVince } from "../vince/built/man";
+import { fanDownAt, fanHoldOf } from "./holds";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+export const HELD_MEN = ["Vince", "Donnie"] as const;
+export type HeldManName = (typeof HELD_MEN)[number];
+export type FileSet = "rough" | "film";
+const SETS: readonly FileSet[] = ["rough", "film"];
+
+/** Where the men's files are read from: public/assets/men/, or the folder named after `--dir` (a body's builder's own files). */
+const dirArg = process.argv.indexOf("--dir");
+const menDir = dirArg >= 0 && process.argv[dirArg + 1] ? resolve(process.argv[dirArg + 1]!) : join(repo, "public", "assets", "men");
+export const menFile = (man: HeldManName, part: "body" | "head", set: FileSet): string => join(menDir, `${man.toLowerCase()}-${part}.${set}.glb`);
+export const glassFileOf = (man: HeldManName): string => join(repo, "src", "scenes", man.toLowerCase(), "built", "glass.json");
+export const MEASURED_FILE = join(repo, "src", "scenes", "men", "holds.measured.json");
+const sha256 = (file: string): string => createHash("sha256").update(readFileSync(file)).digest("hex");
+
+interface Joined {
+  root: THREE.Group;
+  body: { holds: { L: THREE.Object3D; R: THREE.Object3D } };
+  head: Head | null;
+  clips: ReadonlyMap<string, { steps: number }>;
+  pose(name: string, step: number): void;
+  drawAt(world: never, tick: number, options?: { play?: { name: string; step: number } }): unknown;
+  dispose(): void;
+}
+
+/** A man joined from his files on this machine, seated; with his head when `withHead` (the lips are the head's). */
+export const joinHeld = async (man: HeldManName, set: FileSet, withHead = false): Promise<Joined> => {
+  const body = await parseGlb(menFile(man, "body", set));
+  const head = withHead ? headOf(man, set, (await parseGlb(menFile(man, "head", set))).scene) : undefined;
+  if (man === "Vince") {
+    const m = joinVince({ config, body: body.scene, animations: body.animations, tier: set, head });
+    seatVince(m, config);
+    return m as unknown as Joined;
+  }
+  const m = joinDonnie({ config, body: body.scene, animations: body.animations, head });
+  seatDonnie(m, config);
+  return m as unknown as Joined;
+};
+
+const poseOf = (o: THREE.Object3D): Pose => {
+  const p = new THREE.Vector3();
+  const q = new THREE.Quaternion();
+  o.getWorldPosition(p);
+  o.getWorldQuaternion(q);
+  return { p: [p.x, p.y, p.z], q: [q.x, q.y, q.z, q.w] };
+};
+const dist = (a: Readonly<Vec3>, b: Readonly<Vec3>): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const turnBetweenDeg = (a: Readonly<Quat>, b: Readonly<Quat>): number => {
+  const dot = Math.min(1, Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]));
+  return (2 * Math.acos(dot) * 180) / Math.PI;
+};
+
+export interface GlassRowOut {
+  grab: number;
+  back: number;
+  steps: number;
+}
+export interface RowsOf {
+  rows: Record<string, GlassRowOut>;
+  /** For each sip: how far the hold at `back` is from its pose at `grab`, with no breath. */
+  backFromGrab: Record<string, { mm: number; deg: number }>;
+}
+
+/** The right hold's pose at every step of a performance, with no breath. */
+const holdSteps = (man: Joined, name: string): Pose[] => {
+  const steps = man.clips.get(name)!.steps;
+  const out: Pose[] = [];
+  for (let s = 0; s < steps; s++) {
+    man.pose(name, s);
+    man.root.updateMatrixWorld(true);
+    out.push(poseOf(man.body.holds.R));
+  }
+  return out;
+};
+
+/** The rows of a man's sips from his joined body (see the head of this file). */
+export const rowsOf = (man: Joined, who: HeldManName): RowsOf => {
+  const rows: Record<string, GlassRowOut> = {};
+  const backFromGrab: RowsOf["backFromGrab"] = {};
+  const names = [...man.clips.keys()].filter((n) => n.startsWith(`${who.toLowerCase()}.action.sip.`)).sort();
+  if (names.length === 0) throw new Error(`men:holds: ${who}'s body file holds no sip`);
+  for (const name of names) {
+    const hold = holdSteps(man, name);
+    const steps = hold.length;
+    const ys = hold.map((h) => h.p[1]);
+    const high = Math.max(...ys);
+    const low = Math.min(...ys);
+    const top = ys.findIndex((y) => y >= high - 1e-6);
+    const lastTop = ys.length - 1 - [...ys].reverse().findIndex((y) => y >= high - 1e-6);
+    const middle = (low + high) / 2;
+    let grab = -1;
+    let least = Infinity;
+    for (let s = 1; s < top && ys[s]! < middle; s++) {
+      const moved = dist(hold[s]!.p, hold[s - 1]!.p);
+      if (moved <= least + 1e-7) {
+        least = moved;
+        grab = s;
+      }
+    }
+    if (grab < 0) throw new Error(`men:holds: ${name}: no step before the hand's highest and below the middle of its rise`);
+    let back = -1;
+    let nearest = Infinity;
+    for (let s = lastTop + 1; s < steps; s++) {
+      const mm = dist(hold[s]!.p, hold[grab]!.p) * 1000;
+      const deg = turnBetweenDeg(hold[s]!.q, hold[grab]!.q);
+      if (mm <= 0.05 && deg <= 0.01) {
+        back = s;
+        break;
+      }
+      if (mm + deg < nearest) {
+        nearest = mm + deg;
+        back = s;
+      }
+    }
+    if (back < 0) throw new Error(`men:holds: ${name}: no step after the hand's highest`);
+    rows[name] = { grab, back, steps };
+    backFromGrab[name] = { mm: dist(hold[back]!.p, hold[grab]!.p) * 1000, deg: turnBetweenDeg(hold[back]!.q, hold[grab]!.q) };
+  }
+  return { rows, backFromGrab };
+};
+
+const FINGERS = ["thumb", "index", "middle", "ring", "little"] as const;
+type Side = "L" | "R";
+/** The last bone of each finger of a hand; Donnie's little finger is named `pinky`. */
+const tipBone = (finger: (typeof FINGERS)[number], side: Side = "R"): RegExp => (finger === "little" ? new RegExp(`^(little|pinky)_3_${side}$`) : new RegExp(`^${finger}_3_${side}$`));
+const handBone = (side: Side): RegExp => new RegExp(`^(hand|thumb_\\d|index_\\d|middle_\\d|ring_\\d|little_\\d|pinky_\\d)_${side}$`);
+
+interface HandPoints {
+  mesh: THREE.SkinnedMesh;
+  /** Vertices of the skin that the last bone of each finger carries most of. */
+  pads: Record<(typeof FINGERS)[number], number[]>;
+  /** Every vertex the hand's bones carry most of. */
+  hand: number[];
+}
+
+/** A hand's points (the right, unless the left is asked for) in every skinned mesh of the body: by the bone that carries most of each vertex. */
+const handPointsOf = (man: Joined, side: Side = "R"): HandPoints[] => {
+  const HAND_BONE = handBone(side);
+  const out: HandPoints[] = [];
+  man.root.traverse((o) => {
+    const mesh = o as THREE.SkinnedMesh;
+    if (!mesh.isSkinnedMesh) return;
+    const index = mesh.geometry.getAttribute("skinIndex");
+    const weight = mesh.geometry.getAttribute("skinWeight");
+    if (!index || !weight) return;
+    const names = mesh.skeleton.bones.map((b) => b.name);
+    const pads = { thumb: [], index: [], middle: [], ring: [], little: [] } as HandPoints["pads"];
+    const hand: number[] = [];
+    for (let i = 0; i < index.count; i++) {
+      let most = 0;
+      for (let k = 1; k < 4; k++) if (weight.getComponent(i, k) > weight.getComponent(i, most)) most = k;
+      const bone = names[index.getComponent(i, most)] ?? "";
+      if (!HAND_BONE.test(bone)) continue;
+      hand.push(i);
+      for (const f of FINGERS) if (tipBone(f, side).test(bone)) pads[f].push(i);
+    }
+    if (hand.length > 0) out.push({ mesh, pads, hand });
+  });
+  if (out.length === 0) throw new Error(`men:holds: no skinned mesh carries the ${side === "R" ? "right" : "left"} hand`);
+  return out;
+};
+
+/**
+ * Between the lips, at their front, as `npm run sal:places` finds Sal's mouth (src/scenes/sal/built/places.tool.ts):
+ * a lip is the points a lip's shape (`mouthRollUpper`, `mouthRollLower`) moves more than half as far as the point
+ * it moves the most; here over every skin of the head that carries the shape (a head may be cut into several).
+ */
+const mouthOf = (head: Head): THREE.Vector3 => {
+  const lip = (shape: string): THREE.Vector3[] => {
+    const all: { at: THREE.Vector3; far: number }[] = [];
+    const d = new THREE.Vector3();
+    for (const skin of head.skins) {
+      const k = skin.at[shape];
+      const moves = k === undefined ? undefined : skin.mesh.geometry.morphAttributes.position?.[k];
+      if (!moves) continue;
+      const reader = skin.mesh as THREE.Mesh & { getVertexPosition(i: number, v: THREE.Vector3): THREE.Vector3 };
+      for (let i = 0; i < moves.count; i++) {
+        const far = d.fromBufferAttribute(moves, i).length();
+        if (far > 0) all.push({ at: reader.getVertexPosition(i, new THREE.Vector3()).applyMatrix4(skin.mesh.matrixWorld), far });
+      }
+    }
+    if (all.length === 0) throw new Error(`men:holds: no skin of the head carries the shape ${shape}`);
+    const most = Math.max(...all.map((x) => x.far));
+    return all.filter((x) => x.far > most / 2).map((x) => x.at);
+  };
+  const upper = lip("mouthRollUpper");
+  const lower = lip("mouthRollLower");
+  const mean = (vs: THREE.Vector3[]): THREE.Vector3 => vs.reduce((sum, v) => sum.add(v), new THREE.Vector3()).multiplyScalar(1 / vs.length);
+  const forward = new THREE.Vector3(0, 0, 1).transformDirection(head.root.matrixWorld);
+  const mouth = mean(upper).add(mean(lower)).multiplyScalar(0.5);
+  const front = Math.max(...[...upper, ...lower].map((v) => v.dot(forward)));
+  return mouth.addScaledVector(forward, front - mouth.dot(forward));
+};
+
+const r1 = (v: number): number => Math.round(v * 10) / 10;
+
+export interface SipMeasure {
+  grab: number;
+  back: number;
+  steps: number;
+  /** The hold at `back` from its pose at `grab`, no breath: what is left of the glass's way back to its rest. */
+  backFromGrabMm: number;
+  backFromGrabDeg: number;
+  /** With breath (tick = step x 4): the carried glass from its rest at `grab` and at `back`, mm (the breath between the pose the carry starts from and the pose drawn). */
+  carriedFromRestAtGrabMm: number;
+  carriedFromRestAtBackMm: number;
+  /** At `grab`, the glass at rest: the right hold from the glass's middle, and from its axis. */
+  holdToGlassMiddleAtGrabMm: number;
+  holdToGlassAxisAtGrabMm: number;
+  /** At `grab`: each finger's pad from the glass's wall, mm; under 0 is inside the glass. */
+  padsAtGrabMm: Record<string, number>;
+  /** Over the held steps (grab < step < back): the nearest finger pad to the wall at each step, its least and its most; and the hand's deepest point inside the glass (under 0). */
+  nearestPadLeastMm: number;
+  nearestPadMostMm: number;
+  handDeepestMm: number;
+  /** Held steps at which the nearest pad is within the bar (0 to 3 mm outside) and the hand is nowhere more than 1 mm inside. */
+  heldStepsInBar: number;
+  heldSteps: number;
+  /** The rim's nearest point to between the lips: the least over the held steps, and its step. Null with no head joined. */
+  rimToLipsLeastMm: number | null;
+  rimToLipsStep: number | null;
+  /** The glass's axis from upright at that step, and its most over the sip, degrees. */
+  tiltAtLipsDeg: number | null;
+  tiltMostDeg: number;
+  /** The first step of that most tilt. Null where the glass never tilts. */
+  tiltMostStep: number | null;
+  /** The glass's middle above its rest at its highest, mm. */
+  liftMostMm: number;
+}
+
+/** The measures of every sip of one man on one set of files, by the rows given. */
+export const measureMan = async (who: HeldManName, set: FileSet, rows: Record<string, GlassRowOut>): Promise<Record<string, SipMeasure>> => {
+  const man = await joinHeld(who, set, true);
+  try {
+    const world = emptyWorld(config, 2);
+    setTable(world.things);
+    const thing = world.things.list.find((t) => t.id === `glass.${who}`);
+    if (!thing) throw new Error(`men:holds: the table sets no glass.${who}`);
+    const rest: Pose = { p: [...thing.p] as Vec3, q: [...thing.q] as Quat };
+    const kind = kindOf("glass");
+    const radius = kind.size[0] / 2;
+    const halfH = kind.size[1] / 2;
+    const hands = handPointsOf(man);
+    const v = new THREE.Vector3();
+    const inv = new THREE.Matrix4();
+    const m = new THREE.Matrix4();
+    /** How far a room point is outside the glass's solid (under 0: inside), with the glass at `pose`. */
+    const outside = (point: THREE.Vector3): number => {
+      const x = point.clone().applyMatrix4(inv);
+      const dr = Math.hypot(x.x, x.z) - radius;
+      const dy = Math.abs(x.y) - halfH;
+      return dr > 0 && dy > 0 ? Math.hypot(dr, dy) : Math.max(dr, dy);
+    };
+    const setGlass = (pose: Pose): void => {
+      m.compose(new THREE.Vector3(...pose.p), new THREE.Quaternion(...pose.q), new THREE.Vector3(1, 1, 1));
+      inv.copy(m).invert();
+    };
+    const padsNow = (): Record<string, number> => {
+      const out: Record<string, number> = {};
+      for (const f of FINGERS) {
+        let least = Infinity;
+        for (const h of hands) for (const i of h.pads[f]) least = Math.min(least, outside(h.mesh.getVertexPosition(i, v).applyMatrix4(h.mesh.matrixWorld)));
+        out[f] = least;
+      }
+      return out;
+    };
+    const handDeepestNow = (): number => {
+      let least = Infinity;
+      for (const h of hands) for (const i of h.hand) least = Math.min(least, outside(h.mesh.getVertexPosition(i, v).applyMatrix4(h.mesh.matrixWorld)));
+      return least;
+    };
+    const out: Record<string, SipMeasure> = {};
+    for (const [name, row] of Object.entries(rows)) {
+      man.pose(name, row.grab);
+      man.root.updateMatrixWorld(true);
+      const atGrab = poseOf(man.body.holds.R);
+      man.pose(name, row.back);
+      man.root.updateMatrixWorld(true);
+      const atBack = poseOf(man.body.holds.R);
+      const drawn = (s: number): Pose => {
+        man.drawAt(world as never, s * 4, { play: { name, step: s } });
+        man.root.updateMatrixWorld(true);
+        return poseOf(man.body.holds.R);
+      };
+      const carried = (now: Pose): Pose => salSipGlassPose(now, atGrab, rest, TABLE.feltY);
+      const grabNow = drawn(row.grab);
+      setGlass(rest);
+      const padsAtGrab = padsNow();
+      const sip: SipMeasure = {
+        grab: row.grab,
+        back: row.back,
+        steps: row.steps,
+        backFromGrabMm: r1(dist(atBack.p, atGrab.p) * 1000),
+        backFromGrabDeg: Math.round(turnBetweenDeg(atBack.q, atGrab.q) * 100) / 100,
+        carriedFromRestAtGrabMm: r1(dist(carried(grabNow).p, rest.p) * 1000),
+        carriedFromRestAtBackMm: 0,
+        holdToGlassMiddleAtGrabMm: r1(dist(grabNow.p, rest.p) * 1000),
+        holdToGlassAxisAtGrabMm: r1(Math.hypot(grabNow.p[0] - rest.p[0], grabNow.p[2] - rest.p[2]) * 1000),
+        padsAtGrabMm: Object.fromEntries(Object.entries(padsAtGrab).map(([f, d]) => [f, r1(d * 1000)])),
+        nearestPadLeastMm: Infinity,
+        nearestPadMostMm: -Infinity,
+        handDeepestMm: Infinity,
+        heldStepsInBar: 0,
+        heldSteps: 0,
+        rimToLipsLeastMm: null,
+        rimToLipsStep: null,
+        tiltAtLipsDeg: null,
+        tiltMostDeg: 0,
+        tiltMostStep: null,
+        liftMostMm: 0,
+      };
+      sip.carriedFromRestAtBackMm = r1(dist(carried(drawn(row.back)).p, rest.p) * 1000);
+      let rimLeast = Infinity;
+      for (let s = row.grab + 1; s < row.back; s++) {
+        const pose = carried(drawn(s));
+        setGlass(pose);
+        const nearest = Math.min(...Object.values(padsNow())) * 1000;
+        const deepest = handDeepestNow() * 1000;
+        sip.heldSteps += 1;
+        sip.nearestPadLeastMm = Math.min(sip.nearestPadLeastMm, nearest);
+        sip.nearestPadMostMm = Math.max(sip.nearestPadMostMm, nearest);
+        sip.handDeepestMm = Math.min(sip.handDeepestMm, deepest);
+        if (nearest >= 0 && nearest <= 3 && deepest >= -1) sip.heldStepsInBar += 1;
+        const axis = qTurn(pose.q, [0, 1, 0]);
+        const tilt = (Math.acos(Math.max(-1, Math.min(1, axis[1]))) * 180) / Math.PI;
+        if (tilt > sip.tiltMostDeg) sip.tiltMostStep = s;
+        sip.tiltMostDeg = Math.max(sip.tiltMostDeg, tilt);
+        sip.liftMostMm = Math.max(sip.liftMostMm, (pose.p[1] - rest.p[1]) * 1000);
+        if (man.head) {
+          // The rim: the circle of the glass's radius at its top. Its nearest point to between the lips.
+          const mouth = mouthOf(man.head).applyMatrix4(inv);
+          const out2 = Math.hypot(mouth.x, mouth.z);
+          const rim = Math.hypot(out2 - radius, mouth.y - halfH) * 1000;
+          if (rim < rimLeast) {
+            rimLeast = rim;
+            sip.rimToLipsLeastMm = r1(rim);
+            sip.rimToLipsStep = s;
+            sip.tiltAtLipsDeg = r1(tilt);
+          }
+        }
+      }
+      sip.nearestPadLeastMm = r1(sip.nearestPadLeastMm);
+      sip.nearestPadMostMm = r1(sip.nearestPadMostMm);
+      sip.handDeepestMm = r1(sip.handDeepestMm);
+      sip.tiltMostDeg = r1(sip.tiltMostDeg);
+      sip.liftMostMm = r1(sip.liftMostMm);
+      out[name] = sip;
+    }
+    return out;
+  } finally {
+    man.dispose();
+  }
+};
+
+export interface FanStep {
+  name: string;
+  step: number;
+  nearestPadMm: number;
+  handDeepestMm: number;
+}
+
+export interface FanMeasure {
+  /** The performances of his file, and their steps: those with the fan in the hand, those with it laid down (`fanDownAt`). */
+  performances: number;
+  heldSteps: number;
+  downSteps: number;
+  /** Each finger's pad to the nearest card's face or edge at step 0 of his first performance, mm; under 0 is inside a card. */
+  at: { name: string; step: number };
+  padsMm: Record<string, number>;
+  /** Over the held steps: the nearest pad at its least and its most, and the hand's deepest point in a card. */
+  nearestPadLeastMm: number;
+  nearestPadMostMm: number;
+  handDeepestMm: number;
+  /** Held steps in the bar: the nearest pad 0 to 3 mm off a card and no point of the hand over 1 mm inside one. */
+  heldStepsInBar: number;
+  /** The step with the hand deepest in a card, and the step with the nearest pad farthest off. */
+  deepest: FanStep;
+  farthest: FanStep;
+}
+
+/**
+ * What the table's fan of five does in a man's left hand (rulings B505 and B651, 4): at every step of every
+ * performance of his file where his cards are in his hand, the table's cards are fanned at his left hold as the
+ * table fans them (`fanHoldOf`, `fanCardPose`), and the left hand's points are measured against the five cards
+ * (each a box of the card's size).
+ */
+export const measureFan = async (who: HeldManName, set: FileSet): Promise<FanMeasure> => {
+  const man = await joinHeld(who, set);
+  try {
+    const world = emptyWorld(config, 2);
+    const size = kindOf("card").size;
+    const half = [size[0] / 2, size[1] / 2, size[2] / 2] as const;
+    const hands = handPointsOf(man, "L");
+    const v = new THREE.Vector3();
+    const x = new THREE.Vector3();
+    const invs = [0, 1, 2, 3, 4].map(() => new THREE.Matrix4());
+    const m = new THREE.Matrix4();
+    /** How far a room point is outside the nearest of the five cards (under 0: inside one). */
+    const outside = (point: THREE.Vector3): number => {
+      let least = Infinity;
+      for (const inv of invs) {
+        x.copy(point).applyMatrix4(inv);
+        const dx = Math.abs(x.x) - half[0];
+        const dy = Math.abs(x.y) - half[1];
+        const dz = Math.abs(x.z) - half[2];
+        const d = Math.hypot(Math.max(dx, 0), Math.max(dy, 0), Math.max(dz, 0)) + Math.min(Math.max(dx, dy, dz), 0);
+        if (d < least) least = d;
+      }
+      return least;
+    };
+    const padsNow = (): Record<string, number> => {
+      const out: Record<string, number> = {};
+      for (const f of FINGERS) {
+        let least = Infinity;
+        for (const h of hands) for (const i of h.pads[f]) least = Math.min(least, outside(h.mesh.getVertexPosition(i, v).applyMatrix4(h.mesh.matrixWorld)));
+        out[f] = least;
+      }
+      return out;
+    };
+    const handDeepestNow = (): number => {
+      let least = Infinity;
+      for (const h of hands) for (const i of h.hand) least = Math.min(least, outside(h.mesh.getVertexPosition(i, v).applyMatrix4(h.mesh.matrixWorld)));
+      return least;
+    };
+    const names = [...man.clips.keys()];
+    const out: FanMeasure = {
+      performances: names.length,
+      heldSteps: 0,
+      downSteps: 0,
+      at: { name: names[0] ?? "", step: 0 },
+      padsMm: {},
+      nearestPadLeastMm: Infinity,
+      nearestPadMostMm: -Infinity,
+      handDeepestMm: Infinity,
+      heldStepsInBar: 0,
+      deepest: { name: "", step: 0, nearestPadMm: 0, handDeepestMm: Infinity },
+      farthest: { name: "", step: 0, nearestPadMm: -Infinity, handDeepestMm: 0 },
+    };
+    for (const name of names) {
+      const steps = man.clips.get(name)!.steps;
+      for (let s = 0; s < steps; s++) {
+        if (fanDownAt(who, { name, step: s, as: "PLAYS" }, man.clips)) {
+          out.downSteps += 1;
+          continue;
+        }
+        man.drawAt(world as never, s * 4, { play: { name, step: s } });
+        man.root.updateMatrixWorld(true);
+        const hold = fanHoldOf(who, poseOf(man.body.holds.L));
+        for (let i = 0; i < 5; i++) {
+          const card = fanCardPose(hold, i, 5);
+          m.compose(new THREE.Vector3(...card.p), new THREE.Quaternion(...card.q), new THREE.Vector3(1, 1, 1));
+          invs[i]!.copy(m).invert();
+        }
+        const pads = padsNow();
+        const nearest = Math.min(...Object.values(pads)) * 1000;
+        const deepest = handDeepestNow() * 1000;
+        if (name === out.at.name && s === 0) out.padsMm = Object.fromEntries(Object.entries(pads).map(([f, d]) => [f, r1(d * 1000)]));
+        out.heldSteps += 1;
+        out.nearestPadLeastMm = Math.min(out.nearestPadLeastMm, nearest);
+        out.nearestPadMostMm = Math.max(out.nearestPadMostMm, nearest);
+        out.handDeepestMm = Math.min(out.handDeepestMm, deepest);
+        if (nearest >= 0 && nearest <= 3 && deepest >= -1) out.heldStepsInBar += 1;
+        if (deepest < out.deepest.handDeepestMm) out.deepest = { name, step: s, nearestPadMm: r1(nearest), handDeepestMm: r1(deepest) };
+        if (nearest > out.farthest.nearestPadMm) out.farthest = { name, step: s, nearestPadMm: r1(nearest), handDeepestMm: r1(deepest) };
+      }
+    }
+    out.nearestPadLeastMm = r1(out.nearestPadLeastMm);
+    out.nearestPadMostMm = r1(out.nearestPadMostMm);
+    out.handDeepestMm = r1(out.handDeepestMm);
+    return out;
+  } finally {
+    man.dispose();
+  }
+};
+
+export interface HoldFile {
+  about: string;
+  hand: "R";
+  body: Record<FileSet, string>;
+  performances: Record<string, GlassRowOut>;
+}
+
+/** The rows of one man: the same from both sets of his body files, or it throws. */
+export const holdFileOf = async (who: HeldManName): Promise<{ file: HoldFile; backFromGrab: RowsOf["backFromGrab"] }> => {
+  const bySet: Record<string, RowsOf> = {};
+  for (const set of SETS) {
+    const man = await joinHeld(who, set);
+    try {
+      bySet[set] = rowsOf(man, who);
+    } finally {
+      man.dispose();
+    }
+  }
+  if (JSON.stringify(bySet.rough!.rows) !== JSON.stringify(bySet.film!.rows)) {
+    throw new Error(`men:holds: ${who}'s two body files give different rows: rough ${JSON.stringify(bySet.rough!.rows)}, film ${JSON.stringify(bySet.film!.rows)}`);
+  }
+  return {
+    file: {
+      about: `Made by \`npm run men:holds\` from ${who}'s built body files (public/assets/men/${who.toLowerCase()}-body.{rough,film}.glb; their sha256 is in \`body\`). Do not edit by hand. The steps of each sip between which the table's one glass (\`glass.${who}\`, B510) is carried in his right hand (\`${who.toLowerCase()}_hold_R\`): at rest up to and at \`grab\`, carried while grab < step < back, at rest again from \`back\`. The form of src/scenes/sal/built/glass.json, with the hand named.`,
+      hand: "R",
+      body: { rough: sha256(menFile(who, "body", "rough")), film: sha256(menFile(who, "body", "film")) },
+      performances: bySet.rough!.rows,
+    },
+    backFromGrab: bySet.rough!.backFromGrab,
+  };
+};
+
+const text = (o: unknown): string => `${JSON.stringify(o, null, 2)}\n`;
+
+const main = async (): Promise<void> => {
+  const check = process.argv.includes("--check");
+  const print = process.argv.includes("--print") || dirArg >= 0;
+  const files: Record<string, string> = {};
+  const measured: Record<string, unknown> = {
+    about:
+      "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the files named in `files` (sha256): what the table's one glass does in each man's right hand by the rows of his glass.json, carried as the table carries Sal's (`salSipGlassPose`: rigidly from its rest by the hold's turn and move since `grab`). Distances in mm, with breath (tick = step x 4). A pad: the skin's points that the last bone of a finger carries most of; its distance is from the wall of the glass's solid (radius 39 mm, 85 mm tall), under 0 inside it. The bar (B621): the nearest pad 0 to 3 mm from the wall and the hand nowhere more than 1 mm inside.",
+    files: {},
+    fans: {},
+  };
+  for (const who of HELD_MEN) {
+    const { file } = await holdFileOf(who);
+    files[glassFileOf(who)] = text(file);
+    const sets: Record<string, unknown> = {};
+    for (const set of SETS) {
+      (measured.files as Record<string, string>)[`${who.toLowerCase()}-body.${set}.glb`] = sha256(menFile(who, "body", set));
+      (measured.files as Record<string, string>)[`${who.toLowerCase()}-head.${set}.glb`] = sha256(menFile(who, "head", set));
+      sets[set] = await measureMan(who, set, file.performances);
+      if (print) {
+        console.log(`${who} ${set}  ${menFile(who, "body", set)}  sha256 ${sha256(menFile(who, "body", set)).slice(0, 12)}`);
+        for (const [name, m] of Object.entries(sets[set] as Record<string, SipMeasure>)) {
+          const inBar = m.heldStepsInBar === m.heldSteps;
+          console.log(
+            `  ${name}: grab ${m.grab}, back ${m.back} of ${m.steps} steps\n` +
+              `    hold to the glass's axis at grab ${m.holdToGlassAxisAtGrabMm} mm (its middle ${m.holdToGlassMiddleAtGrabMm})\n` +
+              `    pads to the wall at grab, mm (under 0 is inside): ${Object.entries(m.padsAtGrabMm).map(([f, v]) => `${f} ${v}`).join(", ")}\n` +
+              `    over the ${m.heldSteps} held steps: nearest pad ${m.nearestPadLeastMm} to ${m.nearestPadMostMm} mm, the hand's deepest point ${m.handDeepestMm} mm; in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at ${m.heldStepsInBar} of ${m.heldSteps}: ${inBar ? "MEETS" : "MISSES"}\n` +
+              `    rim to lips at its nearest ${m.rimToLipsLeastMm} mm (step ${m.rimToLipsStep}); tilt there ${m.tiltAtLipsDeg} degrees, most ${m.tiltMostDeg}; lifted ${m.liftMostMm} mm\n` +
+              `    back at its rest: the hold at back from its pose at grab ${m.backFromGrabMm} mm, ${m.backFromGrabDeg} degrees; with breath the glass is ${m.carriedFromRestAtGrabMm} mm from its rest at grab, ${m.carriedFromRestAtBackMm} at back`,
+          );
+        }
+      }
+    }
+    measured[who] = sets;
+    const fans: Record<string, FanMeasure> = {};
+    for (const set of SETS) {
+      const f = (fans[set] = await measureFan(who, set));
+      if (print) {
+        console.log(
+          `${who} ${set}, the table's fan of five in his left hand (B505): ${f.performances} performances, ${f.heldSteps} steps with the fan in the hand, ${f.downSteps} with it laid down\n` +
+            `    pads to the nearest card at ${f.at.name} step ${f.at.step}, mm (under 0 is inside): ${Object.entries(f.padsMm).map(([k, x]) => `${k} ${x}`).join(", ")}\n` +
+            `    over the held steps: nearest pad ${f.nearestPadLeastMm} to ${f.nearestPadMostMm} mm, the hand's deepest point ${f.handDeepestMm} mm; in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at ${f.heldStepsInBar} of ${f.heldSteps}\n` +
+            `    deepest at ${f.deepest.name} step ${f.deepest.step} (${f.deepest.handDeepestMm} mm, nearest pad ${f.deepest.nearestPadMm}); nearest pad farthest at ${f.farthest.name} step ${f.farthest.step} (${f.farthest.nearestPadMm} mm)`,
+        );
+      }
+    }
+    (measured.fans as Record<string, unknown>)[who] = fans;
+  }
+  files[MEASURED_FILE] = text(measured);
+  if (print) return;
+  let differs = 0;
+  for (const [file, body] of Object.entries(files)) {
+    const same = existsSync(file) && readFileSync(file, "utf8") === body;
+    if (!same) differs += 1;
+    if (check) console.log(`${same ? "same" : "DIFFERS"}  ${file.slice(repo.length + 1)}`);
+    else {
+      writeFileSync(file, body);
+      console.log(`${same ? "unchanged" : "written"}  ${file.slice(repo.length + 1)}`);
+    }
+  }
+  if (check && differs > 0) {
+    console.error(`men:holds --check: ${differs} file(s) differ from what the body files give; run \`npm run men:holds\``);
+    process.exit(1);
+  }
+};
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await main();

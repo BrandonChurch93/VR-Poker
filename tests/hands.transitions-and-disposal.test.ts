@@ -1,7 +1,11 @@
+// WHAT THIS FILE HOLDS OF THE BALLS AND STICKS (the lead's ruling B473, item 3, Dec 4, 2026): where it builds the
+// skeleton's drawing of src/hands/draw.ts (buildHands, or handsSystem.build with no browser), it holds the joints'
+// reckoning and that builder's own safety, NOT what a player is drawn. In a browser the hands' system builds the two
+// clay hands only and never calls that builder (tests/hands.built.test.ts).
 // Player Hands Pass 11 regression suite:
 // 1. Pose-to-pose transition continuity & mid-interpolation clearance across gameplay transitions.
 // 2. Left-wrist watch/cuff clearance across wrist flexion/extension and sculpted GLB geometry.
-// 3. 0/11 emissive material invariant across left & right hand GLBs (film & rough).
+// 3. No emissive material across left & right hand GLBs (film: 0 of 11; rough: 0 of 3).
 // 4. Clean GPU resource disposal & lifecycle on unmount and rebuild for stand-in & clay-hand rigs.
 import fs from "node:fs";
 import path from "node:path";
@@ -10,7 +14,7 @@ import * as THREE from "three";
 import { config } from "../src/core/config";
 import { markStandIn } from "../src/core/parts";
 import type { FiveFingers, FrameInfo, HandSide, Stage } from "../src/core/world";
-import { captureClayHandRest, disposeClayHandRig, poseClayHand } from "../src/hands/clay-pose";
+import { HAND_PART, captureClayHandRest, disposeClayHandRig, poseClayHand } from "../src/hands/clay-pose";
 import { buildHands, DRAWN } from "../src/hands/draw";
 import { gripFor } from "../src/hands/grips";
 import { dist, lerp, qAxis } from "../src/hands/math";
@@ -88,6 +92,26 @@ const readGlb = (relPath: string): GlbParsed => {
   return { json, buf, binStart: 20 + jsonLen + 8 };
 };
 
+/**
+ * The denim cuff's vertices of a left hand's file. The film tier's cuff is a mesh of its own; the rough tier's is a
+ * part of the hand's one mesh, where each vertex says its part in `_PART` (the cuff is HAND_PART.cuff).
+ */
+const readCuffPositions = (glb: GlbParsed): Float32Array => {
+  if (glb.json.meshes?.some((m) => m.name === "left_denim_cuff_mesh")) return readMeshPositions(glb, "left_denim_cuff_mesh");
+  const mesh = glb.json.meshes?.find((m) => m.name === "left_hand_mesh");
+  if (!mesh) throw new Error("Missing mesh left_hand_mesh");
+  const all = readMeshPositions(glb, "left_hand_mesh");
+  const acc = glb.json.accessors[(mesh.primitives[0].attributes as Record<string, number>)["_PART"]!];
+  const bv = glb.json.bufferViews[acc.bufferView];
+  const offset = glb.binStart + (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+  const out: number[] = [];
+  for (let i = 0; i < acc.count; i++) {
+    if (Math.round(glb.buf.readFloatLE(offset + i * 4)) !== HAND_PART.cuff) continue;
+    out.push(all[i * 3]!, all[i * 3 + 1]!, all[i * 3 + 2]!);
+  }
+  return Float32Array.from(out);
+};
+
 const readMeshPositions = (glb: GlbParsed, meshName: string): Float32Array => {
   const mesh = glb.json.meshes?.find((m) => m.name === meshName);
   if (!mesh) throw new Error(`Missing mesh ${meshName}`);
@@ -139,8 +163,9 @@ const collectGpuResources = (root: THREE.Object3D) => {
 describe("pose-to-pose transition continuity & mid-interpolation clearance", () => {
   it("preserves Pass 10 endpoint invariants (PINCH, CURLS.fist, open hand)", () => {
     expect(PINCH.thumb).toBe(0.48);
-    expect(PINCH.index).toBe(0.68);
-    expect(PINCH.gap * 1000).toBeCloseTo(19.165, 2);
+    // the thumb's end bone is 25.5 mm (17.0 before B541 (3)'s measure on H5): the pads now meet at index 0.69, 19.499 mm apart
+    expect(PINCH.index).toBe(0.69);
+    expect(PINCH.gap * 1000).toBeCloseTo(19.499, 2);
     expect(CURLS.fist).toEqual([0.6, 0.9, 0.9, 0.9, 0.9]);
     expect(CURLS.open).toEqual([0.05, 0.08, 0.1, 0.1, 0.1]);
     // thumbTransitionArc is identically 0 at <= 0.48 and >= 0.60
@@ -223,7 +248,8 @@ describe("left-wrist watch & cuff clearance across wrist flexion/extension", () 
     for (const rel of ["public/models/hands/left-hand.film.glb", "public/models/hands/left-hand.rough.glb"]) {
       const glb = readGlb(rel);
       const dial = readMeshPositions(glb, "left_watch_dial_mesh");
-      const cuff = readMeshPositions(glb, "left_denim_cuff_mesh");
+      const cuff = readCuffPositions(glb);
+      expect(cuff.length / 3, `${rel} cuff vertices`).toBeGreaterThan(500);
 
       let dMinY = Infinity;
       let dMaxY = -Infinity;
@@ -297,13 +323,14 @@ describe("left-wrist watch & cuff clearance across wrist flexion/extension", () 
   });
 });
 
-describe("0/11 emissive material invariant across hand GLBs", () => {
-  it("confirms 0/11 emissive materials across left + right hand GLBs for both film and rough tiers", () => {
+describe("no emissive material across hand GLBs (0 of the film tier's 11, 0 of the rough tier's 3)", () => {
+  it("confirms no emissive material across left + right hand GLBs for both film and rough tiers", () => {
     for (const tier of ["film", "rough"] as const) {
       const left = readGlb(`public/models/hands/left-hand.${tier}.glb`);
       const right = readGlb(`public/models/hands/right-hand.${tier}.glb`);
       const mats = [...(left.json.materials ?? []), ...(right.json.materials ?? [])];
-      expect(mats.length, `${tier} total hand materials`).toBe(11);
+      // film: 7 on the left and 4 on the right; rough: each hand's one material, and the watch's face on the left
+      expect(mats.length, `${tier} total hand materials`).toBe(tier === "film" ? 11 : 3);
       const emissive = mats.filter((m) => {
         const ef = m.emissiveFactor ?? [0, 0, 0];
         return ef[0] > 0 || ef[1] > 0 || ef[2] > 0 || Boolean(m.emissiveTexture);

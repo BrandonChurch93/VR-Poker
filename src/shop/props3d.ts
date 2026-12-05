@@ -259,7 +259,9 @@ export const disposeObject3D = (root: THREE.Object3D): void => {
       if (!m) continue;
       materials.add(m);
       for (const value of Object.values(m)) {
-        if (value && typeof value === "object" && (value as THREE.Texture).isTexture) {
+        // The rough tier's small picture of roughness and metalness is the shop's, one for all its things
+        // (src/shop/roughthing.ts): a thing put away leaves it; the shop's scene disposes of it.
+        if (value && typeof value === "object" && (value as THREE.Texture).isTexture && !(value as THREE.Texture).userData?.shopKeeps) {
           textures.add(value as THREE.Texture);
         }
       }
@@ -481,7 +483,7 @@ const buildClippers = (): THREE.Group => {
 };
 
 /** Roll of quarters (kraft-paper roll + two loose silver coins). Base at y = 0. */
-const buildQuarters = (): THREE.Group => {
+const buildQuarters = (loose = true): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.quarters";
   const kraft = mat(0xc28a46, 0.84, 0.0);
@@ -490,9 +492,12 @@ const buildQuarters = (): THREE.Group => {
   addMesh(g, new THREE.CylinderGeometry(0.0125, 0.0125, 0.058, 20), kraft, [0, 0.0125, 0], [0, 0, Math.PI / 2]);
   addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.003, 18), silver, [-0.029, 0.0125, 0], [0, 0, Math.PI / 2]);
   addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.003, 18), silver, [0.029, 0.0125, 0], [0, 0, Math.PI / 2]);
-  // Two loose quarters lying beside the roll
-  addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.0022, 18), silver, [-0.016, 0.0012, 0.022]);
-  addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.0022, 18), silver, [0.014, 0.0012, 0.024]);
+  // Two loose quarters lying beside the roll: on the card's picture and the tray only. A roll that is a thing
+  // in the room is the roll alone; a loose quarter in the room is a thing of its own (kind `quarter`).
+  if (loose) {
+    addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.0022, 18), silver, [-0.016, 0.0012, 0.022]);
+    addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.0022, 18), silver, [0.014, 0.0012, 0.024]);
+  }
   return mergeByMaterial(g);
 };
 
@@ -690,42 +695,6 @@ const buildPeanuts = (): THREE.Group => {
   return mergeByMaterial(g);
 };
 
-export interface ActivePropSlot {
-  readonly x: number;
-  readonly z: number;
-  readonly yaw: number;
-}
-
-/**
- * 18 collision-free tabletop felt slots for live bought props spawned from `world.shop.bought`.
- * Every slot sits inside `TABLE.feltRadius` (0.517 m) at `y = TABLE.feltY`, with >= 0.05 m slot-center
- * margin from the padded rail (and every 3D prop AABB corner strictly inside `TABLE.feltRadius`),
- * >= 0.14 m pairwise center separation (zero 3D AABB intersections across all 18 simultaneously
- * mounted props), and full clearance from every felt hazard in `src/scenes/table/layout.ts`
- * (pot, player & men's cards, glasses, whiskey bottle, money stacks/rolls, ashtray, dice, lighter,
- * keys, deck, discards, house card, ranking card), resting player hands, and open/held house-card zones.
- */
-export const ACTIVE_PROP_SLOTS: readonly ActivePropSlot[] = [
-  { x: 0.185, z: 0.215, yaw: 0.0 },
-  { x: -0.295, z: 0.185, yaw: 0.0 },
-  { x: -0.195, z: 0.045, yaw: 0.0 },
-  { x: 0.235, z: 0.020, yaw: -0.30 },
-  { x: -0.435, z: 0.125, yaw: 1.57 },
-  { x: -0.450, z: -0.045, yaw: 1.57 },
-  { x: -0.310, z: -0.075, yaw: 0.40 },
-  { x: 0.330, z: -0.085, yaw: -0.45 },
-  { x: -0.170, z: -0.095, yaw: 0.25 },
-  { x: 0.015, z: -0.195, yaw: -0.08 },
-  { x: 0.245, z: -0.200, yaw: -0.45 },
-  { x: -0.405, z: -0.200, yaw: 1.57 },
-  { x: 0.390, z: -0.230, yaw: -1.57 },
-  { x: -0.110, z: -0.265, yaw: 0.20 },
-  { x: 0.295, z: -0.335, yaw: 0.0 },
-  { x: -0.225, z: -0.395, yaw: 0.0 },
-  { x: 0.050, z: -0.420, yaw: -0.10 },
-  { x: -0.090, z: -0.440, yaw: 0.10 },
-];
-
 export const SHOWCASE_PROP_IDS: readonly ShopItemId[] = [
   "lighter",
   "whiskey_bottle",
@@ -791,4 +760,87 @@ export const buildShopPropMesh = (id: ShopItemId): THREE.Group => {
       return empty;
     }
   }
+};
+
+/**
+ * How far a model is turned about the upright to lie as its kind's row says (src/scenes/table/kinds.ts): "a
+ * road flare lying, its striking end toward +x", "a bottle rocket lying on its stick, its head toward +x". Both
+ * were modelled with that end toward -x. The other nine already agree with their rows (the camera's lens, the
+ * boombox's speakers and the clippers' blade toward +z; the roll, the string and the standing things have no end
+ * the row names).
+ */
+export const THING_TURN: Readonly<Partial<Record<ShopItemId, number>>> = {
+  flare: Math.PI,
+  bottle_rocket: Math.PI,
+};
+
+/**
+ * One of the shop's models as a thing in the room: the model of buildShopPropMesh turned as THING_TURN says,
+ * and for the roll of quarters the roll alone, without the two loose coins of the card's picture.
+ */
+export const buildShopThingMesh = (id: ShopItemId): THREE.Group => {
+  const g = id === "quarters" ? buildQuarters(false) : buildShopPropMesh(id);
+  const turn = THING_TURN[id];
+  if (turn) {
+    const m = new THREE.Matrix4().makeRotationY(turn);
+    for (const child of g.children) child.applyMatrix4(m);
+    g.updateMatrixWorld(true);
+  }
+  return g;
+};
+
+/**
+ * The shop's model of one thing of a kind, as it is in the room. An order of dice is two things and an order of
+ * darts three, each with its own place: one die, one dart, lying along +z as the kind's row says, and not the
+ * pair or the three of the card's picture. A kind with no model of the shop's yet (a loose quarter, one
+ * firecracker, a print) is a plain piece of the kind's size and colour.
+ */
+export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: { shape: "disc" | "box"; size: readonly [number, number, number]; colour: number }): THREE.Group => {
+  if (kind === "die") {
+    const g = new THREE.Group();
+    g.name = "shop.thing.die";
+    const atlasTex = dieAtlasTexture();
+    addMesh(g, makeDieGeometry(0.022, [2, 5, 3, 4, 1, 6]), new THREE.MeshStandardMaterial({ color: atlasTex ? 0xffffff : 0x9c1e1a, map: atlasTex, roughness: 0.62, metalness: 0.02 }), [0, 0.011, 0]);
+    return mergeByMaterial(g);
+  }
+  if (kind === "dart") {
+    const g = new THREE.Group();
+    g.name = "shop.thing.dart";
+    // Two materials a dart, so an order of three is six meshes (an item's bound is eight): the brass barrel and
+    // the steel point are one metal, their two colours in the corners (the order's model of three had them apart,
+    // roughness 0.36 and 0.30, metalness 0.65 and 0.80).
+    const metal = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.34, metalness: 0.7 });
+    const red = mat(0xb52420, 0.74, 0.0);
+    addMesh(g, withVertexColor(new THREE.CylinderGeometry(0.004, 0.003, 0.044, 12), 0xc59a3a), metal, [0, 0.007, 0], [Math.PI / 2, 0, 0]);
+    addMesh(g, withVertexColor(new THREE.ConeGeometry(0.0022, 0.022, 10), 0x9ea2a6), metal, [0, 0.007, 0.032], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.CylinderGeometry(0.002, 0.002, 0.028, 10), red, [0, 0.007, -0.034], [Math.PI / 2, 0, 0]);
+    addMesh(g, new THREE.BoxGeometry(0.016, 0.0014, 0.020), red, [0, 0.007, -0.044]);
+    addMesh(g, new THREE.BoxGeometry(0.0014, 0.014, 0.020), red, [0, 0.007, -0.044]);
+    return mergeByMaterial(g);
+  }
+  if (item) {
+    const g = buildShopThingMesh(item);
+    // The table's lighter lies flat, 57 mm long along z and 13 mm high (src/scenes/table/kinds.ts); the model of
+    // the card's picture stands. Laid on its back, its face up and its lid toward -z.
+    if (kind === "lighter") {
+      const m = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
+      for (const child of g.children) child.applyMatrix4(m);
+      g.updateMatrixWorld(true);
+    }
+    return g;
+  }
+  const g = new THREE.Group();
+  g.name = `shop.thing.plain.${kind}`;
+  const [x, y, z] = plain.size;
+  const shape = plain.shape === "disc" ? new THREE.CylinderGeometry(x / 2, x / 2, y, 16) : new THREE.BoxGeometry(x, y, z);
+  addMesh(g, shape, mat(plain.colour, 0.7, 0.0), [0, y / 2, 0]);
+  return g;
+};
+
+/** A point of a model of buildShopPropMesh, in the model as buildShopThingMesh turns it. */
+export const pointInThingMesh = (id: ShopItemId, p: readonly [number, number, number]): [number, number, number] => {
+  const turn = THING_TURN[id];
+  if (!turn) return [p[0], p[1], p[2]];
+  const v = new THREE.Vector3(p[0], p[1], p[2]).applyMatrix4(new THREE.Matrix4().makeRotationY(turn));
+  return [v.x, v.y, v.z];
 };

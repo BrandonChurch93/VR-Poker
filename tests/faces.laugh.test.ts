@@ -1,0 +1,348 @@
+// WHEN A MAN'S BODY LAUGHS HIS FACE LAUGHS (B534, B538).
+// Tests:
+//  1. Body laugh without sound: mouth opens in pulses matching poseOf's mouthOpen; eyes squeeze; Vince stays small.
+//  2. Ease in and out over >= 0.2 s (0 at since and until, smooth ramp on both ends).
+//  3. Laugh sound playing (F1.01 / F1.17 / F1.31): sound's face file owns mouth pulses; eyes squeeze with beat accents.
+//  4. Spoken line begins during body laugh (A9.16): spoken line takes over mouth; body laugh keeps cheeks/lids/brows only.
+//  5. All shapes stay within [0, faces.checks.maxShapeValue].
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import type { ManName } from "../src/game/events";
+import { faceAt, isMouthShape, laughEnvelope, liveOf, readPerformance, valuesAt } from "../src/faces";
+import type { Performance } from "../src/faces";
+import { SAL } from "../src/scenes/sal/character";
+import { VINCE } from "../src/scenes/vince/character";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { poseOf } from "../src/scenes/sal/puppet/pose";
+import { SEAT, worldWith } from "./faces.helpers";
+
+const CHAR = { Sal: SAL, Vince: VINCE, Donnie: DONNIE } as const;
+const addSpeaking = (w: ReturnType<typeof worldWith>, man: ManName, lineId: string, startTick: number, endTick: number) => {
+  w.talk.speaking.push({ lineId, speaker: man, what: "cue", startTick, endTick, cutTick: null, momentId: null });
+};
+const loadFace = (id: string): Performance => {
+  const p = readPerformance(JSON.parse(readFileSync(`public/faces/${id}.json`, "utf8")));
+  if (!p) throw new Error(`missing performance ${id}`);
+  return p;
+};
+
+describe("body laugh on the face (B534 / B538)", () => {
+  const c = config;
+  const hz = c.clock.tickHz; // 60
+  const since = 600;
+  const until = 696; // 1.6 s = 96 ticks
+
+  it("eases in and out smoothly over at least 0.2 s", () => {
+    const easeSec = liveOf(c).laughEaseSeconds ?? 0.25;
+    expect(easeSec).toBeGreaterThanOrEqual(0.2);
+    const easeTicks = easeSec * hz;
+    expect(laughEnvelope(since, since, until, easeTicks)).toBe(0);
+    expect(laughEnvelope(until, since, until, easeTicks)).toBe(0);
+    expect(laughEnvelope(since - 1, since, until, easeTicks)).toBe(0);
+    expect(laughEnvelope(until + 1, since, until, easeTicks)).toBe(0);
+
+    // Strictly rising across the first 0.2 s (12 ticks)
+    let prev = 0;
+    for (let dt = 1; dt <= Math.floor(0.2 * hz); dt++) {
+      const e = laughEnvelope(since + dt, since, until, easeTicks);
+      expect(e).toBeGreaterThan(prev);
+      prev = e;
+    }
+    expect(laughEnvelope(since + Math.ceil(easeTicks), since, until, easeTicks)).toBeCloseTo(1, 5);
+
+    // Strictly falling across the last 0.2 s (12 ticks)
+    prev = 1;
+    for (let dt = Math.floor(0.2 * hz); dt >= 1; dt--) {
+      const e = laughEnvelope(until - dt, since, until, easeTicks);
+      expect(e).toBeLessThanOrEqual(prev);
+      prev = e;
+    }
+  });
+
+  it("pulses mouth opening and eye squeeze with the body clip when a sound row plays (Sal, Vince, Donnie)", () => {
+    const peakJaw: Record<ManName, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+    for (const man of ["Sal", "Vince", "Donnie"] as const) {
+      const w = worldWith(1987, man, null);
+      addSpeaking(w, man, man === "Sal" ? "D1.r01" : man === "Vince" ? "D2.r04" : "F1.31", since, until);
+      const s = w.men[man];
+      s.action = "laugh";
+      s.actionSince = since;
+      s.actionUntil = until;
+      s.variant = 1;
+      // Variant 1 peaks at 0.20 (t+19), dips at 0.35 (t+34), peaks at 0.50 (t+48), dips at 0.65 (t+62), peaks at 0.80 (t+77)
+      const sample = (t: number) => {
+        const told = poseOf(s, t, w.seed, CHAR[man], c);
+        return faceAt({
+          man,
+          world: w,
+          tick: t,
+          config: c,
+          seat: SEAT,
+          stepped: false,
+          body: { puff: told.puff, smile: told.smile, brow: told.brow, laugh: { since, until, open: told.mouthOpen } },
+        });
+      };
+      const rest = sample(since);
+      const p1 = sample(since + 19);
+      const d1 = sample(since + 34);
+      const p2 = sample(since + 48);
+      const d2 = sample(since + 62);
+      const p3 = sample(since + 77);
+      const end = sample(until);
+
+      // Mouth opens in pulses: peaks > dips > rest
+      expect(p1.shapes.jawOpen).toBeGreaterThan(d1.shapes.jawOpen!);
+      expect(p2.shapes.jawOpen).toBeGreaterThan(d1.shapes.jawOpen!);
+      expect(p2.shapes.jawOpen).toBeGreaterThan(d2.shapes.jawOpen!);
+      expect(p3.shapes.jawOpen).toBeGreaterThan(d2.shapes.jawOpen!);
+      expect(rest.shapes.jawOpen).toBeCloseTo(end.shapes.jawOpen!, 5);
+      expect(p2.shapes.jawOpen).toBeGreaterThan(rest.shapes.jawOpen! + 0.05);
+
+      // Eyes engage (upper lid drop + lower lid squint) and cheeks lift during the laugh, and return to rest at until
+      expect(p2.shapes.eyeBlinkLeft! + p2.shapes.eyeSquintLeft!).toBeGreaterThan(
+        rest.shapes.eyeBlinkLeft! + rest.shapes.eyeSquintLeft! + 0.2,
+      );
+      expect(p2.shapes.eyeBlinkRight! + p2.shapes.eyeSquintRight!).toBeGreaterThan(
+        rest.shapes.eyeBlinkRight! + rest.shapes.eyeSquintRight! + 0.2,
+      );
+      expect(p2.shapes.cheekSquintLeft).toBeGreaterThan(rest.shapes.cheekSquintLeft! + 0.15);
+      expect(end.shapes.eyeSquintLeft).toBeCloseTo(rest.shapes.eyeSquintLeft!, 5);
+
+      // Every shape stays within [0, maxShapeValue]
+      for (const f of [rest, p1, d1, p2, d2, p3, end]) {
+        for (const v of Object.values(f.shapes)) {
+          expect(v).toBeGreaterThanOrEqual(0);
+          expect(v).toBeLessThanOrEqual(c.faces.checks.maxShapeValue);
+        }
+      }
+      peakJaw[man] = p2.shapes.jawOpen!;
+    }
+    // Vince's jaw stays smaller than Sal/Donnie but visibly open (~0.28, matching F2)
+    expect(peakJaw.Vince).toBeLessThan(peakJaw.Sal);
+    expect(peakJaw.Vince).toBeLessThan(peakJaw.Donnie);
+    expect(peakJaw.Vince).toBeGreaterThanOrEqual(0.25);
+  });
+
+  it("follows the laugh sound's face file when a laugh sound plays (F1.01, F1.17, F1.31)", () => {
+    const cases: Array<[ManName, string, number]> = [
+      ["Sal", "F1.01", 12],
+      ["Vince", "F1.17", 16],
+      ["Donnie", "F1.31", 12],
+    ];
+    for (const [man, id, beatFrame] of cases) {
+      const perf = loadFace(id);
+      const lineSince = since + 15;
+      const w = worldWith(1987, man, perf, lineSince);
+      addSpeaking(w, man, id, lineSince, until + 30);
+      w.men[man].action = "laugh";
+      w.men[man].actionSince = since;
+      w.men[man].actionUntil = until + 30;
+      w.men[man].variant = 1;
+
+      const tBeat = lineSince + beatFrame;
+      const tQuiet = lineSince + 2;
+      const beatFace = faceAt({
+        man,
+        world: w,
+        tick: tBeat,
+        config: c,
+        performance: perf,
+        seat: SEAT,
+        stepped: false,
+        body: { smile: 1, laugh: { since, until: until + 30, open: 0.9 } },
+      });
+      const quietFace = faceAt({
+        man,
+        world: w,
+        tick: tQuiet,
+        config: c,
+        performance: perf,
+        seat: SEAT,
+        stepped: false,
+        body: { smile: 1, laugh: { since, until: until + 30, open: 0.9 } },
+      });
+      // Sound's face file owns the mouth
+      expect(beatFace.layers.mouth).toBe("line");
+      const fileVals = valuesAt(perf, beatFrame);
+      expect(beatFace.shapes.jawOpen).toBeCloseTo(fileVals.jawOpen ?? 0, 4);
+      // Cheeks (and lids when not overridden by a file-marked line-look like F1.17's [[10,30]]) squeeze more on the beat
+      expect(beatFace.shapes.cheekSquintLeft).toBeGreaterThan(quietFace.shapes.cheekSquintLeft!);
+      if (beatFace.layers.lids !== "line-look") {
+        expect(beatFace.shapes.eyeSquintLeft).toBeGreaterThan(quietFace.shapes.eyeSquintLeft!);
+      }
+    }
+  });
+
+  it("gives the mouth over to a spoken line when one begins during a body laugh (A9.16)", () => {
+    const perf = loadFace("A9.16"); // Vince: "Two pair. Is that good?" (0 beats)
+    const lineSince = since + 20;
+    const tTalk = lineSince + 30;
+    const w = worldWith(1987, "Vince", perf, lineSince);
+    addSpeaking(w, "Vince", "A9.16", lineSince, until + 60);
+    w.men.Vince.action = "laugh";
+    w.men.Vince.actionSince = since;
+    w.men.Vince.actionUntil = until;
+    w.men.Vince.variant = 1;
+
+    const withLaugh = faceAt({
+      man: "Vince",
+      world: w,
+      tick: tTalk,
+      config: c,
+      performance: perf,
+      seat: SEAT,
+      stepped: false,
+      body: { smile: 1, laugh: { since, until, open: 0.9 } },
+    });
+    const withoutLaugh = faceAt({
+      man: "Vince",
+      world: w,
+      tick: tTalk,
+      config: c,
+      performance: perf,
+      seat: SEAT,
+      stepped: false,
+      body: {},
+    });
+
+    expect(withLaugh.layers.mouth).toBe("line");
+    // Every mouth shape matches the spoken line identically (laugh does NOT contaminate lips or jaw)
+    for (const name of Object.keys(withLaugh.shapes)) {
+      if (isMouthShape(name, "Vince", c)) {
+        expect(withLaugh.shapes[name]).toBeCloseTo(withoutLaugh.shapes[name]!, 5);
+      }
+    }
+    // Non-mouth laugh shapes (cheeks, lids, brows) still lift during the body laugh
+    expect(withLaugh.shapes.eyeBlinkLeft! + withLaugh.shapes.eyeSquintLeft!).toBeGreaterThan(
+      withoutLaugh.shapes.eyeBlinkLeft! + withoutLaugh.shapes.eyeSquintLeft! + 0.15,
+    );
+    expect(withLaugh.shapes.cheekSquintLeft).toBeGreaterThan(withoutLaugh.shapes.cheekSquintLeft! + 0.15);
+  });
+
+  it("starts no blink inside a laugh's first 0.4 s for any man (B551)", () => {
+    const noBlinkTicks = Math.round(0.4 * c.clock.tickHz);
+    for (const man of ["Sal", "Vince", "Donnie"] as const) {
+      // Find a real scheduled blink tick for this man on seed 1987
+      const wBase = worldWith(1987, man, null, 0);
+      let blinkStart = -1;
+      for (let t = 60; t < 2000; t++) {
+        const bPrev = faceAt({ man, world: wBase, tick: t - 1, config: c, seat: SEAT, stepped: false }).blink;
+        const bNow = faceAt({ man, world: wBase, tick: t, config: c, seat: SEAT, stepped: false }).blink;
+        if (bPrev === 0 && bNow > 0) {
+          blinkStart = t;
+          break;
+        }
+      }
+      expect(blinkStart).toBeGreaterThan(0);
+
+      // Place a laugh starting 10 ticks before that blink (inside the first 0.4 s = 24 ticks)
+      const laughSince = blinkStart - 10;
+      const laughUntil = laughSince + 96;
+      const wLaugh = worldWith(1987, man, null, 0);
+      wLaugh.men[man].action = "laugh";
+      wLaugh.men[man].actionSince = laughSince;
+      wLaugh.men[man].actionUntil = laughUntil;
+
+      for (let t = blinkStart; t < blinkStart + 9; t++) {
+        const f = faceAt({
+          man,
+          world: wLaugh,
+          tick: t,
+          config: c,
+          seat: SEAT,
+          stepped: false,
+          body: { laugh: { since: laughSince, until: laughUntil, open: 0.5 } },
+        });
+        expect(f.blink).toBe(0);
+      }
+
+      // A laugh starting > 0.4 s before that same blink lets the blink through normally
+      const earlySince = blinkStart - noBlinkTicks - 2;
+      const wEarly = worldWith(1987, man, null, 0);
+      wEarly.men[man].action = "laugh";
+      wEarly.men[man].actionSince = earlySince;
+      wEarly.men[man].actionUntil = earlySince + 120;
+      const peakAfter = Math.max(
+        ...Array.from({ length: 9 }, (_, i) =>
+          faceAt({
+            man,
+            world: wEarly,
+            tick: blinkStart + i,
+            config: c,
+            seat: SEAT,
+            stepped: false,
+            body: { laugh: { since: earlySince, until: earlySince + 120, open: 0.5 } },
+          }).blink,
+        ),
+      );
+      expect(peakAfter).toBeGreaterThan(0.5);
+    }
+  });
+
+  it("opens Vince's mouth visibly (>= 0.25) on his body laugh pulse when his laugh sound plays (B551 / B582)", () => {
+    const w = worldWith(1987, "Vince", null, 0);
+    addSpeaking(w, "Vince", "D2.r04", since, until);
+    w.men.Vince.action = "laugh";
+    w.men.Vince.actionSince = since;
+    w.men.Vince.actionUntil = until;
+    const f = faceAt({
+      man: "Vince",
+      world: w,
+      tick: since + 24,
+      config: c,
+      seat: SEAT,
+      stepped: false,
+      body: { laugh: { since, until, open: 0.18 } },
+    });
+    expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.25);
+    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.45);
+  });
+
+  it("B582 (2): without a spoken sound row, body laugh shows pleased smile with mouth shut and small shake; with a sound row, laugh face starts and ends with the sound row", () => {
+    for (const man of ["Sal", "Vince", "Donnie"] as const) {
+      const wSilent = worldWith(1987, man, null, 0);
+      wSilent.men[man].action = "laugh";
+      wSilent.men[man].actionSince = since;
+      wSilent.men[man].actionUntil = until;
+      const silentFace = faceAt({
+        man,
+        world: wSilent,
+        tick: since + 28,
+        config: c,
+        seat: SEAT,
+        stepped: false,
+        body: { laugh: { since, until, open: 0.9 } },
+      });
+      expect(silentFace.shapes.jawOpen ?? 0).toBe(0);
+      expect(silentFace.shapes.mouthSmileLeft ?? 0).toBeGreaterThan(0.3);
+      expect(Math.abs(silentFace.head.yaw)).toBeGreaterThan(0.005);
+
+      // Sound row shorter than body laugh: open-mouth laugh ends at soundEnd even while body laugh continues.
+      const wSound = worldWith(1987, man, null, 0);
+      const soundStart = since + 10;
+      const soundEnd = since + 50;
+      addSpeaking(wSound, man, man === "Sal" ? "D1.r01" : man === "Vince" ? "D2.r04" : "F1.31", soundStart, soundEnd);
+      const during = faceAt({
+        man,
+        world: wSound,
+        tick: soundStart + 20,
+        config: c,
+        seat: SEAT,
+        stepped: false,
+        body: { laugh: { since, until: since + 120, open: 0.5 } },
+      });
+      const afterSound = faceAt({
+        man,
+        world: wSound,
+        tick: soundEnd + 10,
+        config: c,
+        seat: SEAT,
+        stepped: false,
+        body: { laugh: { since, until: since + 120, open: 0.5 } },
+      });
+      expect(during.shapes.jawOpen ?? 0).toBeGreaterThan(0.15);
+      expect(afterSound.shapes.jawOpen ?? 0).toBe(0);
+    }
+  });
+});

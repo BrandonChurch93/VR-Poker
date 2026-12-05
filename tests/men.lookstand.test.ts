@@ -108,8 +108,13 @@ const nightOf = (seed: number): Read => {
  * seed 1987: 3,536 -> 3,454 and 463 -> 472), the game's and the talk's did not (tests/men.cuts.test.ts, the
  * same chained hash), wrong=0 and big===bigOld on all 3 seeds, and the counts are 17 / 33 / 33: seed 2 fell by
  * 7, seed 1987 ROSE by 8, seed 3 is the same.
+ * RE-PINNED ONCE (the lead's B698 (5)) on the merge of the join's tip 5a52e082 (the faces' bd7f06a7 in it) into
+ * agent/rough-bodies at fe9d3ed3 (the leans of f2296c0c in it), MEASURED Dec 5, 2026, 6:57 AM MT: 19 / 30 / 36
+ * on seeds 2 / 3 / 1987 where 17 / 33 / 33 stood (seed 2 up 2, seed 3 down 3, seed 1987 up 3); wrong=0 and
+ * big<=bigOld on all three. The faces' owner MEASURED 27 / 27 on seeds 3 / 1987 on its own merge, which has not
+ * the leans; the joiner 28 / 28 on 191904fc. The count moves with any change that moves the men's night.
  */
-const PINNED: Record<number, number> = { 2: 17, 3: 33, 1987: 33 };
+const PINNED: Record<number, number> = { 2: 19, 3: 30, 1987: 36 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {
