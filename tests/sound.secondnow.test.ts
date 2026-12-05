@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 // @ts-expect-error a plain module with no types
-import { REST9, FIRST_SHIPS9, firstShips, restWalk, restSettings, secondWhySetting, secondWhyKit, secondNowOrder, rest9Guard, isRest9Row } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, FIRST_SHIPS9, firstShips, restWalk, restSettings, secondWhySetting, secondWhyKit, secondNowOrder, rest9Guard, isRest9Row, kitRemakeOf, secondWhyKitNow, tagWordsHeard } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
@@ -152,8 +152,17 @@ describe("a pair of the same words said, added on the lead's word (B778 (4))", (
   });
 
   it("the row measured again with no call is the one the lead names, and the phrase written into its row holds no verdict", () => {
-    expect(REST9.recheck.keys).toEqual(["A10.34", "E2.03"]);
+    expect(REST9.recheck.keys).toEqual(["A10.34", "E2.03", "C5.02"]);
     for (const says of [REST9.recheck.says, ...Object.values(REST9.recheck.saysOf as Record<string, string>)]) expect(says).not.toMatch(/checks passed|check not passed|failed call|refused|thrown away|cut off|;/);
+  });
+
+  it("'Ohh! Man down!' heard as 'Oh, man down!' is the row's words on the lead's word (B827 (4)); 'Aw' for 'Oh' is not", () => {
+    expect(same.some((s: { said: string; heard: string; added: string }) => s.said === "ohh" && s.heard === "oh" && s.added.includes("B827 (4)") && s.added.includes("C5.02"))).toBe(true);
+    expect(hear("Ohh! Man down!", "Oh, man down!").pass).toBe(true);
+    expect(hearing({ spoken: "Ohh! Man down!", heard: "Oh, man down!", same: same.filter((s: { said: string }) => s.said !== "ohh"), syllables: wordless.syllables }).pass).toBe(false);
+    expect(hear("Ohh! Man down!", "Aw, man down!").pass).toBe(false);
+    expect(hear("Oh, come on.", "Aw, come on.").pass).toBe(false);
+    expect(same.some((s: { said: string; heard: string }) => /^(aw|a|race)$/.test(s.said) || /^(aw|of|raise)$/.test(s.heard))).toBe(false);
   });
 
   it("'in to fold' heard as 'into fold' is the row's words on the lead's word (B801 (1)); 'in the fold' is not", () => {
@@ -161,6 +170,46 @@ describe("a pair of the same words said, added on the lead's word (B778 (4))", (
     const row = "There's a bet. One stack to call, two to raise. Or toss your cards in to fold.";
     expect(hear(row, "There's a bet. One stack to call, two to raise, or toss your cards into fold.").pass).toBe(true);
     expect(hear(row, "There's a bet. One stack to call, two to raise, or toss your cards in the fold.").pass).toBe(false);
+  });
+});
+
+describe("the kit's remake right after a miss (the lead's mail B827 (2)), and a tag's word heard (B869 (2))", () => {
+  const note = (says: string, more = "") => `${more}${REST9.reason}: take 1 of 1; kept X.take1.wav; ${says}`;
+  const row = (id: string, n: string, charged = 10) => ({ row_id: id, kind: "voice", planned_credits: String(charged), credits_charged: String(charged), note: n });
+  const old = Array.from({ length: REST9.kitRemake.afterRows }, (_, i) => row(`old.${i}`, note("checks passed")));
+
+  it("a unit bought after B827 that missed has its one remake at once; one bought before it has not, but the owed one has; the three cues alone have none", () => {
+    const missed = note("check not passed: a line voiced alone is not heard with the same other word by both hearings");
+    expect(kitRemakeOf([...old, row("B8.10", missed)], unit("B8.10")).ok).toBe(true);
+    expect(kitRemakeOf([row("B8.10", missed), ...old], unit("B8.10")).ok).toBe(false);
+    expect(kitRemakeOf([row("B7.17", missed), ...old], unit("B7.17")).ok).toBe(true);
+    expect(kitRemakeOf([...old, row("B8.10", note("checks passed"))], unit("B8.10")).ok).toBe(false);
+    expect(kitRemakeOf([...old, row("B8.10", missed), row("B8.10", `remake of take 1 of 1: x; ${missed}`)], unit("B8.10")).ok).toBe(false);
+    for (const cue of REST9.kitRemake.none) expect(kitRemakeOf([...old, row(cue, missed)], unit(cue)).why).toContain("no remake");
+    expect(REST9.kitRemake.none).toEqual(["B2.r01", "D2.r02", "C10.r01"]);
+    // The guard takes it as a second take while first takes are still to come.
+    const u = unit("B8.10");
+    const g = rest9Guard([...old, row("B8.10", missed)], u, [u, unit("B9.01")], 10, { second: "failed check" });
+    expect(g.ok).toBe(true);
+    expect(g.note).toContain("the kit's remake at once after the miss");
+    expect(rest9Guard([row("B8.10", missed), ...old], u, [u, unit("B9.01")], 10, { second: "failed check" }).ok).toBe(false);
+  });
+
+  it("the why-line holds no verdict phrase and no semicolon, and says what the remake is", () => {
+    for (const u of [unit("B8.10"), { ...unit("rest.D1.m14"), how: "scene" }, { ...unit("F1.18"), first: 8 }]) {
+      const why = secondWhyKitNow({ unit: u, missed: "the words heard; check not passed" });
+      expect(why).not.toMatch(/checks passed|check not passed|;/);
+      expect(why).toContain("no third take");
+    }
+    expect(secondWhyKitNow({ unit: { ...unit("rest.D1.m14"), how: "scene" }, missed: "x" })).toContain("the whole scene");
+    expect(secondWhyKitNow({ unit: unit("B8.10"), missed: "x" })).toContain("a line voiced alone");
+  });
+
+  it("a tag's word heard in a take is named; a word the row itself says, or a short joining word, is not", () => {
+    expect(tagWordsHeard({ tags: ["[flat, deadpan]", "[flat, feeding him the line]"], spoken: ["Big."], heard: ["Flat. Big."] })).toEqual(["flat"]);
+    expect(tagWordsHeard({ tags: ["[stern, then soft]"], spoken: ["Those are for paying customers. Go ahead."], heard: ["Those are for paying customers. Then go ahead."] })).toEqual([]);
+    expect(tagWordsHeard({ tags: ["[gentle, final, kind]"], spoken: ["What kind?"], heard: ["What kind?"] })).toEqual([]);
+    expect(tagWordsHeard({ tags: ["[hopeful, resigned]", "[hopeful, knows the answer]"], spoken: ["Any chance?"], heard: ["Any chance? Knows the answer."] })).toEqual(["knows", "answer"]);
   });
 });
 
@@ -175,5 +224,28 @@ describe("the rows whose tag holds a clause wait for the lead's shorter tag (B80
     const free = unit("B7.17", 0.5);
     expect(restWalk([held, free], REST9.ceiling, 0).buy.map((u: { key: string }) => u.key)).toEqual(["B7.17"]);
     expect(rest9Guard([], held, [held, free], 20).ok).toBe(false);
+  });
+
+  it("each of the 33 has its shorter tag in the script: four words or fewer, no verb of the word list, `tag` and `v4` only (B827 (3), B846 (3))", () => {
+    const shorter = JSON.parse(readFileSync("pipeline/sound/rest/shorter-tags.json", "utf8")) as { rule: string; rows: { id: string; before: string; after: string; v4Before: string; v4After: string }[] };
+    expect(shorter.rule).toContain("B827 (3)");
+    expect(shorter.rows.map((r) => r.id).sort()).toEqual([...REST9.tagHeld.ids].sort());
+    const all = JSON.parse(readFileSync("script/lines.json", "utf8")) as { id: string; tag: string; v4: string; spoken: string; how: string }[];
+    const VERB = /\b(is|was|are|were|be|been|has|have|had|do|does|did|will|would|can|could|should|won't|can't|don't|doesn't|didn't|isn't|wasn't|knows|means|wants|thinks|says|holds|gets|got|goes|went|makes|made|takes|took|gives|gave|sees|saw|loves|hates|needs|feels|likes|cares|wins|won|lost|loses)\b|\b\w+'(s|re|m|ll|d|ve)\b|n't\b/i;
+    const words = (t: string) => t.replace(/[\[\]]/g, "").split(/[^A-Za-z'-]+/).filter(Boolean);
+    for (const r of shorter.rows) {
+      const row = all.find((l) => l.id === r.id)!;
+      expect(row.tag, r.id).toBe(r.after);
+      expect(row.v4, r.id).toBe(r.v4After);
+      expect(/^\[[^\]]+\]$/.test(r.after), r.id).toBe(true);
+      expect(words(r.after).length, r.id).toBeLessThanOrEqual(4);
+      expect(VERB.test(r.after), r.id).toBe(false);
+      expect(words(r.before).length > 4 || VERB.test(r.before), r.id).toBe(true);
+      // Only the tag moved inside `v4`: what follows it is what followed the old one, and outside its brackets it is the row's spoken words.
+      expect(r.v4After.slice(r.after.length), r.id).toBe(r.v4Before.slice(r.before.length));
+      expect(r.v4After.replace(/\[[^\]]*\]\s*/g, "").trim(), r.id).toBe(row.spoken);
+      // `how` is the script's direction and stands as it was: the old tag was that direction in brackets.
+      expect(`[${row.how}]`, r.id).toBe(r.before);
+    }
   });
 });

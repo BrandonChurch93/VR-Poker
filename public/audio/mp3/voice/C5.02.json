@@ -1,0 +1,154 @@
+{
+ "id": "C5.02",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "C5.02",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C5.02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[loud, delighted] Ohh! Man down!",
+ "scene": {
+  "file": "audio/voice/source/C5.02.take1.wav",
+  "start": 0.06,
+  "end": 2.56
+ },
+ "seconds": 2.5,
+ "words": {
+  "start": 0.1,
+  "end": 2.5
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.262,
+   "end": 0.262
+  },
+  {
+   "c": "O",
+   "start": 0.262,
+   "end": 0.363
+  },
+  {
+   "c": "h",
+   "start": 0.363,
+   "end": 0.504
+  },
+  {
+   "c": "h",
+   "start": 0.504,
+   "end": 0.524
+  },
+  {
+   "c": "!",
+   "start": 0.524,
+   "end": 0.524
+  },
+  {
+   "c": " ",
+   "start": 0.524,
+   "end": 1.129
+  },
+  {
+   "c": "M",
+   "start": 1.129,
+   "end": 1.31
+  },
+  {
+   "c": "a",
+   "start": 1.31,
+   "end": 1.411
+  },
+  {
+   "c": "n",
+   "start": 1.411,
+   "end": 1.431
+  },
+  {
+   "c": " ",
+   "start": 1.431,
+   "end": 1.593
+  },
+  {
+   "c": "d",
+   "start": 1.593,
+   "end": 1.956
+  },
+  {
+   "c": "o",
+   "start": 1.956,
+   "end": 1.976
+  },
+  {
+   "c": "w",
+   "start": 1.976,
+   "end": 2.137
+  },
+  {
+   "c": "n",
+   "start": 2.137,
+   "end": 2.258
+  },
+  {
+   "c": "!",
+   "start": 2.258,
+   "end": 2.258
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "measuredAgain": {
+  "rule": "the lead's mails B778 (4), B801 (1) and B827 (4), Dec 5, 2026",
+  "says": "measured again with no call after the pair 'ohh' and 'oh' was added to the config's short list of the same words said (the lead's mail B827 (4), Dec 5, 2026)",
+  "heard": "this take, the first and the only one bought, is heard as \"Oh, man down!\"",
+  "take": 1
+ },
+ "wordTimes": [
+  {
+   "w": "Ohh!",
+   "start": 0.262,
+   "end": 0.524
+  },
+  {
+   "w": "Man",
+   "start": 1.129,
+   "end": 1.431
+  },
+  {
+   "w": "down!",
+   "start": 1.593,
+   "end": 2.258
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0e3ee0956ffdf310",
+  "sound": {
+   "from": 0.03,
+   "to": 2.3
+  },
+  "firstWordAfterSound": 0.232,
+  "movedBy": {
+   "start": {
+    "w": "Ohh!",
+    "by": 0.162,
+    "timing": 0.1,
+    "tool": 0.262
+   },
+   "end": {
+    "w": "Ohh!",
+    "by": 0.136,
+    "timing": 0.66,
+    "tool": 0.524
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

@@ -1,8 +1,8 @@
 {
- "what": "Vince's laugh alone, cut c: call 2's take, ended in its last silence inside the laugh. For Brandon's ear (the lead's mail B503, Dec 5, 2026). NOT SHIPPED and not in the game. How it sounds is UNKNOWN until he has heard it.",
+ "what": "Vince's laugh alone, cut c: call 2's take, ended in its last measured silence inside the laugh. IN THE GAME SINCE Dec 5, 2026, 10:25 AM MT in cut a's place, as the lead's decision and Brandon's to overrule (the lead's mail B884 (2), Dec 5, 2026). The files here are made by the same code as the shipped ones. How it sounds is UNKNOWN until he has heard it; nobody calls it a laugh before then.",
  "written": "Dec 5, 2026, 12:36 AM MT",
  "row": "C6.21",
- "says": "call 2's take, ended in its last silence inside the laugh",
+ "says": "call 2's take, ended in its last silence inside the laugh: the cut that ships since Dec 5, 2026, 10:25 AM MT",
  "key": "c",
  "name": "c-take2-cut",
  "call": 2,
@@ -349,5 +349,11 @@
     "timing": "audio/trials/laugh9/c-take2-cut/mp3/voice/C6.21.json"
    }
   }
+ },
+ "inTheGame": {
+  "now": true,
+  "since": "Dec 5, 2026, 10:25 AM MT",
+  "inThePlaceOf": "a",
+  "by": "the lead's mail B884 (2), Dec 5, 2026"
  }
 }

@@ -2,12 +2,12 @@
 
 For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node pipeline/sound/listenfirst.mjs --write`; no call. Nobody in the build can hear: each reason is a measured number (MEASURED) or a tool's words (STATED), never a judgement of how a line sounds.
 
-171 of the 313 rows of Job 3 that have a file in the game's list are named here.
+172 of the 314 rows of Job 3 that have a file in the game's list are named here.
 
 ## By reason
 
 - 21: a voice row heard with another word: `A1.01`, `A4.07`, `A5.08`, `A5.09`, `A6.05`, `A6.12`, `A6.18`, `A8.03`, `A9.03`, `A9.07`, `A9.22`, `A10.22a`, `A10.30`, `A13.01`, `B5.04`, `D2.36`, `D2.64`, `D2.67`, `D3.07`, `E1.06`, `E4.08`
-- 116: the first word starts late after the file's first sound: `A1.01`, `A3.01`, `A3.16`, `A4.07`, `A4.09`, `A5.05`, `A5.09`, `A5.13`, `A5.15`, `A5.21`, `A5.24`, `A5.26`, `A6.04`, `A6.07`, `A6.12`, `A6.23`, `A6.33`, `A6.45`, `A6.54`, `A6.56`, `A6.64`, `A6.70`, `A6.76`, `A6.82`, `A7.05`, `A7.19`, `A8.10`, `A8.11`, `A9.01`, `A9.05`, `A9.11`, `A9.24`, `A9.26`, `A9.28`, `A9.29`, `A9.30`, `A9.31`, `A9.33`, `A9.34`, `A10.08`, `A10.13`, `A10.20`, `A10.22`, `A10.22a`, `A10.27`, `A10.38`, `A10.39`, `A11.11`, `A12.04`, `A12.09`, `A13.04`, `A13.06`, `A13.08a`, `B1.03`, `B1.09`, `B1.10`, `B2.03`, `B2.04`, `B2.13`, `B3.07`, `B5.07`, `B6.01`, `B6.06`, `B6.08`, `B12.09`, `B12.10`, `B13.05`, `C2.10`, `C3.09`, `C7.02`, `C7.05`, `C10.11`, `C11.01`, `C11.05`, `C11.06`, `C11.08`, `C11.14`, `D1.42`, `D1.46`, `D1.106`, `D1.107`, `D1.124`, `D1.125`, `D1.150`, `D2.30`, `D2.32`, `D2.33`, `D2.34`, `D2.38`, `D2.57`, `D2.58`, `D2.60`, `D2.64`, `D2.66`, `D2.99`, `D2.101`, `D2.104`, `D2.108`, `D2.110`, `D2.113`, `D3.07`, `D3.08`, `D3.27`, `D4.02`, `D5.01`, `D5.08`, `D5.08a`, `E1.03`, `E1.08`, `E1.10`, `E1.12`, `E2.02`, `E4.06`, `E4.09`, `E9.01`, `G4.23`
+- 117: the first word starts late after the file's first sound: `A1.01`, `A3.01`, `A3.16`, `A4.07`, `A4.09`, `A5.05`, `A5.09`, `A5.13`, `A5.15`, `A5.21`, `A5.24`, `A5.26`, `A6.04`, `A6.07`, `A6.12`, `A6.23`, `A6.33`, `A6.45`, `A6.54`, `A6.56`, `A6.64`, `A6.70`, `A6.76`, `A6.82`, `A7.05`, `A7.19`, `A8.10`, `A8.11`, `A9.01`, `A9.05`, `A9.11`, `A9.24`, `A9.26`, `A9.28`, `A9.29`, `A9.30`, `A9.31`, `A9.33`, `A9.34`, `A10.08`, `A10.13`, `A10.20`, `A10.22`, `A10.22a`, `A10.27`, `A10.38`, `A10.39`, `A11.11`, `A12.04`, `A12.09`, `A13.04`, `A13.06`, `A13.08a`, `B1.03`, `B1.09`, `B1.10`, `B2.03`, `B2.04`, `B2.13`, `B3.07`, `B5.07`, `B6.01`, `B6.06`, `B6.08`, `B12.09`, `B12.10`, `B13.05`, `C2.10`, `C3.09`, `C5.02`, `C7.02`, `C7.05`, `C10.11`, `C11.01`, `C11.05`, `C11.06`, `C11.08`, `C11.14`, `D1.42`, `D1.46`, `D1.106`, `D1.107`, `D1.124`, `D1.125`, `D1.150`, `D2.30`, `D2.32`, `D2.33`, `D2.34`, `D2.38`, `D2.57`, `D2.58`, `D2.60`, `D2.64`, `D2.66`, `D2.99`, `D2.101`, `D2.104`, `D2.108`, `D2.110`, `D2.113`, `D3.07`, `D3.08`, `D3.27`, `D4.02`, `D5.01`, `D5.08`, `D5.08a`, `E1.03`, `E1.08`, `E1.10`, `E1.12`, `E2.02`, `E4.06`, `E4.09`, `E9.01`, `G4.23`
 - 13: the words were placed by a second way, a hearing's word times: `A1.10`, `A2.07`, `A3.02`, `A7.11`, `A7.14`, `B1.06`, `B1.11`, `B11.05`, `B12.06`, `C2.05`, `D1.105`, `D2.31`, `D2.69`
 - 6: its one second take, made with settings.stability 1 where every other voice call sent no settings: `A2.03`, `A3.01`, `A5.24`, `A9.29`, `B1.04`, `E2.03`
 - 7: the timing that ships did not pass the check: `A3.16`, `A9.11`, `A9.20`, `A10.30`, `A13.06`, `B6.04`, `C11.06`
@@ -17,6 +17,7 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
 - 3: its first take, shipped because its one remake was not kept: `A8.03`, `A9.07`, `A10.30`
 - 3: a row with no word, made inside its scene and sent as its bracket and the filler: `B6.r01`, `C8.r01`, `D2.106`
 - 3: near a line of the stop-start check, so heard first among the rows with no word: `B6.r01`, `F1.03`, `F1.04`
+- 1: a first take that passes only by a pair of the same words said, measured again with no call after the pair 'ohh' and 'oh' was added to the config's short list of the same words said: `C5.02`
 - 1: a voice row passed with a breath heard where it asks for a wordless sound: `D5.01`
 - 1: a second take that passes only by a pair of the same words said, measured again with no call after the pair 'in to' and 'into' was added to the config's short list of the same words said: `E2.03`
 - 7: a row with no word, bought alone and first on the lead's word: `F1.03`, `F1.04`, `F1.31`, `F1.32`, `F1.33`, `F1.34`, `F1.35`
@@ -249,6 +250,9 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
     - the first word starts late after the file's first sound (Decision B48): "Obliged." starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `C3.09` Vince, "The game." (`public/audio/opus/voice/C3.09.ogg`, `public/audio/mp3/voice/C3.09.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "The" starts at 0.143 s, the file sounds from 0.03 s, 0.113 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `C5.02` Donnie, "Ohh! Man down!" (`public/audio/opus/voice/C5.02.ogg`, `public/audio/mp3/voice/C5.02.mp3`)
+    - the first word starts late after the file's first sound (Decision B48): "Ohh!" starts at 0.262 s, the file sounds from 0.03 s, 0.232 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+    - a first take that passes only by a pair of the same words said, measured again with no call after the pair 'ohh' and 'oh' was added to the config's short list of the same words said (the lead's mail B827 (4), Dec 5, 2026): this take, the first and the only one bought, is heard as "Oh, man down!" (STATED by a tool, not a hearing). No second take of it was bought. UNKNOWN to the build which words are said
 - `C7.02` Sal, "Wrong game, new guy." (`public/audio/opus/voice/C7.02.ogg`, `public/audio/mp3/voice/C7.02.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Wrong" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `C7.05` Donnie, "Seven, lucky seven! Bet big, pal!" (`public/audio/opus/voice/C7.05.ogg`, `public/audio/mp3/voice/C7.05.mp3`)

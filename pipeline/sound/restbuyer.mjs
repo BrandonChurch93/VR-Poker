@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { readLedger, runningTotal, num } from "./lib/ledger.mjs";
-import { REST9, isRest9Row, rest9Charged, restWalk, secondWhy, secondWhySetting, secondWhyKit, secondNowOrder, firstShips } from "./lib/rest.mjs";
+import { REST9, isRest9Row, rest9Charged, restWalk, secondWhy, secondWhySetting, secondWhyKit, secondNowOrder, firstShips, kitRemakeOf, secondWhyKitNow, tagWordsHeard } from "./lib/rest.mjs";
 import { restNow } from "./restplan.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -89,6 +89,26 @@ for (;;) {
     const missed = missedOf(mine(unit.key).pop().note);
     second = (REST9.secondNow.keys.includes(unit.key) ? secondWhySetting({ unit, missed, lines: now.lines }) : secondWhyKit({ unit, missed })).slice(0, 1400);
   }
+  // The lead's mail B827 (2): "each unit with its kit remake inside the line, no third take of anything": the remake
+  // of a unit that missed goes before the order's next unit. B869 (2): "a row in which a tag's word is spoken aloud
+  // comes to me with its old tag before a second call": such a unit is not remade; the run stops and says so.
+  const kitNow = onWord || nowUnit ? null : now.units.find((u) => oneMissed(u) && kitRemakeOf(ledger, u).ok) ?? null;
+  if (kitNow) {
+    const takeRow = mine(kitNow.key).pop();
+    const tagRows = kitNow.ids.filter((id) => REST9.tagHeld.ids.includes(id));
+    if (tagRows.length && !dryDir) {
+      const stem = (/\bkept ([^\s;]+)\.wav/.exec(takeRow.note) ?? [])[1];
+      const record = stem && fs.existsSync(path.join(root, "audio/voice/source", `${stem}.json`)) ? JSON.parse(fs.readFileSync(path.join(root, "audio/voice/source", `${stem}.json`), "utf8")) : null;
+      const shorter = JSON.parse(fs.readFileSync(path.join(root, "pipeline/sound/rest/shorter-tags.json"), "utf8")).rows;
+      const heard = [record?.wordsHeard?.scene ?? "", ...(record?.wordsHeard?.listenFirst ?? []).flatMap((x) => [...String(x.why ?? "").matchAll(/heard \"([^"]*)\"/g)].map((m) => m[1]))];
+      const tags = tagRows.flatMap((id) => [now.lines.find((l) => l.id === id)?.tag ?? "", shorter.find((r) => r.id === id)?.before ?? ""]);
+      const spoken = kitNow.ids.map((id) => now.lines.find((l) => l.id === id)?.spoken ?? "");
+      const aloud = tagWordsHeard({ tags, spoken, heard });
+      if (!record || aloud.length) stop(`${kitNow.key} missed a check (${missedOf(takeRow.note).slice(0, 160)}) and ${record ? `a word of a tag of ${tagRows.join(" ")} is heard in its take ("${aloud.join('", "')}")` : "its take's record cannot be read"}: no second call before the lead has it with its old tag (${REST9.kitRemake.tagRule}). Set it aside in REST9.kitRemake.notRemade to go on`, 27);
+    }
+    unit = kitNow;
+    second = secondWhyKitNow({ unit, missed: missedOf(takeRow.note) }).slice(0, 1400);
+  }
   if (!unit && secondPass) {
     // The second pass: the first unit of the order whose one take missed a check and that has had no second take.
     unit = now.units.find((u) => {
@@ -99,6 +119,11 @@ for (;;) {
     if (unit) second = secondWhy({ unit, missed: missedOf(mine(unit.key).pop().note), lines: now.lines });
   }
   if (!unit) stop(secondPass ? "no unit of the first pass and no second take fits what is left of the ceiling" : `no unit of the first pass fits what is left of the ceiling (${REST9.ceiling - charged} credits); held ${walk.held.length}, spoken in no night ${walk.unplayed.length}, over the ceiling ${walk.over.length}`);
+  // B827 (2): "Stop when the next unit does not fit": no smaller unit further down the order is bought in its place.
+  const firstOver = walk.over[0] ?? null;
+  if (unit && unit === walk.buy[0] && firstOver && now.units.indexOf(firstOver) < now.units.indexOf(unit)) stop(`the order's next unit ${firstOver.key} is planned at ${firstOver.credits} credits and ${REST9.ceiling - charged} are left of the ceiling of ${REST9.ceiling}: it does not fit, and no smaller unit after it is bought in its place (${REST9.kitRemake.rule})`);
+  // B827 (2): "THE LEDGER NEVER OVER 23,000 BY JOB 3".
+  if (runningTotal(ledger) + unit.credits > REST9.ledgerMax) stop(`${unit.key} is planned at ${unit.credits} credits and the ledger stands at ${runningTotal(ledger)}: with it the ledger would pass ${REST9.ledgerMax} (the lead's mail B827 (2))`);
   if (dryDir && !dryPlan.answers?.[unit.key]) stop(`the dry run holds no made-up answer for the order's next unit ${unit.key}`, 19);
   if (!dryDir && git("status", "--short").stdout.trim()) stop("the work tree is not clean before a paid call: the last call's files are committed and pushed first", 11);
 
@@ -134,7 +159,17 @@ for (;;) {
   // it stands (B766 (1)); a scene's remake that misses stops the loop (kit/11-TALK.md, section 7, is done by hand).
   let firstNote = "";
   let firstShipped = false;
-  if (nowUnit && keptTake && says(row.note) === "not passed" && !dryDir) {
+  // B827 (8), B869 (2): "each call's model read from the service's history item as eleven_v4, none taken on the
+  // request's word". A take whose record does not name the config's voice model by the history item is not kept:
+  // nothing is shipped or committed, the run stops, and the lead is told at once.
+  if (keptTake && !dryDir) {
+    const stem = (/\bkept ([^\s;]+)\.wav/.exec(last.note) ?? [])[1];
+    const file = path.join(root, "audio/voice/source", `${stem}.json`);
+    const named = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")).model_named ?? [] : [];
+    const want = JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8")).elevenlabs.voiceModel;
+    if (!named.some((m) => /history item/.test(String(m.where ?? "")) && m.model === want)) stop(`THE HISTORY ITEM OF ${unit.key}'s CALL DOES NOT NAME ${want} (the take's record says: ${JSON.stringify(named).slice(0, 300)}): the take is not kept, nothing is shipped, committed or pushed, and the lead is told at once (B827 (8), B869 (2)). The ledger's row and the take's files lie uncommitted in the work tree`, 26);
+  }
+  if ((nowUnit || kitNow) && keptTake && says(row.note) === "not passed" && !dryDir) {
     const fsOk = unit.how === "line" && firstShips(measured, unit.key);
     if (fsOk && fsOk.ok) {
       const again = sound("scene", "--rest", unit.key, "--measure", "--first-ships");
@@ -193,7 +228,7 @@ for (;;) {
   // What stops the buying.
   if (!dryDir && onWord && says(row.note) !== "passed") stop(`${unit.key}'s one second take on the lead's word did not pass (${verdict.slice(0, 200)}): stop and report; no third take without the lead's word (${REST9.secondOnTheLeadsWord.rule})`, 24);
   if (/HTTP 40[13]\b/.test(row.note) || /HTTP 40[13]\b/.test(out)) stop("the service answered 401 or 403: the spending stops and the lead is told", 20);
-  if (nowUnit && unit.how !== "line" && says(row.note) === "not passed") stop(`the remake of the scene ${unit.key} missed too (${verdict.slice(0, 200)}): kit/11-TALK.md, section 7, says what is kept and cut, by hand, no third take`, 25);
+  if ((nowUnit || kitNow) && unit.how !== "line" && says(row.note) === "not passed") stop(`the remake of the scene ${unit.key} missed too (${verdict.slice(0, 200)}): kit/11-TALK.md, section 7, says what is kept and cut, by hand, no third take`, 25);
   if (!keptTake) stop(`the call kept no take: ${row.note.slice(-300)}`, 16);
   if ((num(row.credits_charged) ?? 0) > (num(row.planned_credits) ?? 0) * (1 + REST9.chargeOverPlanStops)) stop(`${unit.key} was charged ${row.credits_charged} against ${row.planned_credits} planned, more than 10 in 100 over: the lead is told at once (B514)`, 21);
   if (says(row.note) === "not measured") stop(`the kept take of ${unit.key} was not measured`, 17);

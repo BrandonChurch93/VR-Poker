@@ -81,9 +81,9 @@ describe("the measure of a laugh's pulses", () => {
 describe("the pulses in the records, read again from each cut", () => {
   const files: [string, string][] = [
     ["the cut that ships", "audio/voice/cuts/C6.21"],
-    ["file a, the shipped cut", "audio/trials/laugh9/a-shipped/cuts/C6.21"],
+    ["file a, the cut that was in the game until Dec 5, 2026, 10:25 AM MT", "audio/trials/laugh9/a-shipped/cuts/C6.21"],
     ["file b, take 3 whole", "audio/trials/laugh9/b-take3-whole/cuts/C6.21"],
-    ["file c, take 2 cut", "audio/trials/laugh9/c-take2-cut/cuts/C6.21"],
+    ["file c, take 2 cut, in the game since then (the lead's mail B884 (2))", "audio/trials/laugh9/c-take2-cut/cuts/C6.21"],
   ];
   for (const [name, stem] of files) {
     it(`${name}: the record's pulses are the measure on its own cut, and the record carries no word`, () => {
@@ -119,12 +119,23 @@ describe("the pulses in the records, read again from each cut", () => {
     }
   });
 
-  it("file a and the cut that ships carry the same pulses; file b's first pulses are file a's", () => {
+  it("file c and the cut that ships are the same file and carry the same pulses; file b's first pulses are file a's", () => {
+    // The lead's mail B884 (2), Dec 5, 2026: cut c is in the game in cut a's place; a is kept for Brandon's ear.
     const read = (stem: string) => JSON.parse(readFileSync(join(root, `${stem}.json`), "utf8")).pulses as Pulse[];
     const ships = read("audio/voice/cuts/C6.21");
     const a = read("audio/trials/laugh9/a-shipped/cuts/C6.21");
     const b = read("audio/trials/laugh9/b-take3-whole/cuts/C6.21");
-    expect(a).toEqual(ships);
+    const c = read("audio/trials/laugh9/c-take2-cut/cuts/C6.21");
+    expect(c).toEqual(ships);
+    expect(a).not.toEqual(ships);
+    expect(readFileSync(join(root, "audio/voice/cuts/C6.21.wav")).equals(readFileSync(join(root, "audio/trials/laugh9/c-take2-cut/cuts/C6.21.wav")))).toBe(true);
+    for (const [set, ext] of [["opus", "ogg"], ["mp3", "mp3"]]) expect(readFileSync(join(root, `public/audio/${set}/voice/C6.21.${ext}`)).equals(readFileSync(join(root, `audio/trials/laugh9/c-take2-cut/${set}/voice/C6.21.${ext}`))), set).toBe(true);
+    // File a, with the record it shipped with: its bursts and the faces' levels are kept beside it.
+    const aRecord = JSON.parse(readFileSync(join(root, "audio/trials/laugh9/a-shipped/cuts/C6.21.json"), "utf8"));
+    expect(aRecord.bursts).toEqual([[0.05, 1.98]]);
+    expect(aRecord.seconds).toBe(2.08);
+    expect(String(aRecord.trial)).toContain("B884 (2)");
+    expect(JSON.parse(readFileSync(join(root, "audio/voice/cuts/C6.21.json"), "utf8")).trial).toBeUndefined();
     // File a is the first 2.08 s of file b: every pulse of a but its last, which the cut's end may shorten, is b's.
     expect(b.length).toBeGreaterThan(a.length);
     expect(b.slice(0, a.length - 1).map((p) => [p.start, p.peak, p.end])).toEqual(a.slice(0, -1).map((p) => [p.start, p.peak, p.end]));

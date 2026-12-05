@@ -353,11 +353,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[a prompt, low and serious]",
+  "tag": "[low, serious]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[a prompt, low and serious] Sixty to you."
+  "v4": "[low, serious] Sixty to you."
  },
  {
   "id": "A4.03",
@@ -3320,7 +3320,7 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[gleeful, can't hold it in]",
+  "tag": "[gleeful, bursting]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [
@@ -3329,7 +3329,7 @@
     "tag": "laughs"
    }
   ],
-  "v4": "[gleeful, can't hold it in] Want to see? [laughs] Nothing, I had nothing!"
+  "v4": "[gleeful, bursting] Want to see? [laughs] Nothing, I had nothing!"
  },
  {
   "id": "A11.04",
@@ -4398,11 +4398,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[outraged, then grudging, then a threat]",
+  "tag": "[outraged, grudging, threatening]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[outraged, then grudging, then a threat] You're raising me? In my bar? Good, I respect it. I'll remember it."
+  "v4": "[outraged, grudging, threatening] You're raising me? In my bar? Good, I respect it. I'll remember it."
  },
  {
   "id": "B6.01",
@@ -4823,11 +4823,11 @@
   "lands": "cuts in",
   "gap_seconds": -0.15,
   "tone_shared": false,
-  "tag": "[sharp, louder the second \"hey\"]",
+  "tag": "[sharp, louder]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[sharp, louder the second \"hey\"] Hey, hey! Hands out of the pot."
+  "v4": "[sharp, louder] Hey, hey! Hands out of the pot."
  },
  {
   "id": "B9.04",
@@ -5303,11 +5303,11 @@
   "lands": "a beat",
   "gap_seconds": 0.75,
   "tone_shared": false,
-  "tag": "[gentle, final, a little kind]",
+  "tag": "[gentle, final, kind]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[gentle, final, a little kind] Well, that's the car. Long walk, new guy. Take a peanut for the road."
+  "v4": "[gentle, final, kind] Well, that's the car. Long walk, new guy. Take a peanut for the road."
  },
  {
   "id": "B12.16",
@@ -5855,7 +5855,7 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[stern, then gives in]",
+  "tag": "[stern, then soft]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [
@@ -5864,7 +5864,7 @@
     "tag": "sighs"
    }
   ],
-  "v4": "[stern, then gives in] Those are for paying customers. [sighs] Go ahead."
+  "v4": "[stern, then soft] Those are for paying customers. [sighs] Go ahead."
  },
  {
   "id": "C4.04",
@@ -5956,11 +5956,11 @@
   "lands": "cuts in",
   "gap_seconds": -0.15,
   "tone_shared": false,
-  "tag": "[outraged, corrects himself, still outraged]",
+  "tag": "[outraged]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[outraged, corrects himself, still outraged] My drink! That was a full... that was half a drink!"
+  "v4": "[outraged] My drink! That was a full... that was half a drink!"
  },
  {
   "id": "C5.05",
@@ -5980,11 +5980,11 @@
   "lands": "long pause",
   "gap_seconds": 2.0,
   "tone_shared": false,
-  "tag": "[quiet, flat, not a request]",
+  "tag": "[quiet, flat, firm]",
   "added": false,
   "sound_lead": "exhales",
   "sound_mid": [],
-  "v4": "[quiet, flat, not a request] [exhales] You'll pour me another."
+  "v4": "[quiet, flat, firm] [exhales] You'll pour me another."
  },
  {
   "id": "C5.06",
@@ -6081,11 +6081,11 @@
   "lands": "cuts in",
   "gap_seconds": -0.15,
   "tone_shared": false,
-  "tag": "[outraged, hunting, then finds you]",
+  "tag": "[outraged, accusing]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[outraged, hunting, then finds you] Who threw that? Who threw... New guy!"
+  "v4": "[outraged, accusing] Who threw that? Who threw... New guy!"
  },
  {
   "id": "C6.04",
@@ -6105,11 +6105,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[laughing, can hardly say it]",
+  "tag": "[laughing, breathless]",
   "added": false,
   "sound_lead": "laughing",
   "sound_mid": [],
-  "v4": "[laughing, can hardly say it] [laughing] Right off the head!"
+  "v4": "[laughing, breathless] [laughing] Right off the head!"
  },
  {
   "id": "C6.07",
@@ -6626,11 +6626,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[pleased, then a dig at Donnie]",
+  "tag": "[pleased, then teasing]",
   "added": false,
   "sound_lead": "exhales",
   "sound_mid": [],
-  "v4": "[pleased, then a dig at Donnie] [exhales] Now that's respect. Kid, take notes."
+  "v4": "[pleased, then teasing] [exhales] Now that's respect. Kid, take notes."
  },
  {
   "id": "C9.04",
@@ -7339,11 +7339,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[hopeful, knows the answer]",
+  "tag": "[hopeful, resigned]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[hopeful, knows the answer] Can I have one?"
+  "v4": "[hopeful, resigned] Can I have one?"
  },
  {
   "id": "C15.05",
@@ -7500,11 +7500,11 @@
   "lands": "starts it",
   "gap_seconds": null,
   "tone_shared": false,
-  "tag": "[grumbling, wants sympathy]",
+  "tag": "[grumbling, plaintive]",
   "added": false,
   "sound_lead": "sighs",
   "sound_mid": [],
-  "v4": "[grumbling, wants sympathy] [sighs] Doctor says I gotta quit the cigars."
+  "v4": "[grumbling, plaintive] [sighs] Doctor says I gotta quit the cigars."
  },
  {
   "id": "D1.06",
@@ -7524,11 +7524,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[flat, feeding him the line]",
+  "tag": "[flat, deadpan]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[flat, feeding him the line] What'd you tell him?"
+  "v4": "[flat, deadpan] What'd you tell him?"
  },
  {
   "id": "D1.07",
@@ -7589,11 +7589,11 @@
   "lands": "starts it",
   "gap_seconds": null,
   "tone_shared": false,
-  "tag": "[plain, sizing you up out loud]",
+  "tag": "[plain, appraising]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[plain, sizing you up out loud] Kid, your friend doesn't say much."
+  "v4": "[plain, appraising] Kid, your friend doesn't say much."
  },
  {
   "id": "D1.09",
@@ -7637,11 +7637,11 @@
   "lands": "a beat",
   "gap_seconds": 0.75,
   "tone_shared": false,
-  "tag": "[dry, and he means it]",
+  "tag": "[dry, serious]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[dry, and he means it] I like him already."
+  "v4": "[dry, serious] I like him already."
  },
  {
   "id": "D1.11",
@@ -7774,11 +7774,11 @@
   "lands": "starts it",
   "gap_seconds": null,
   "tone_shared": false,
-  "tag": "[honestly curious, a little careful]",
+  "tag": "[curious, careful]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[honestly curious, a little careful] Vince, what do you actually do?"
+  "v4": "[curious, careful] Vince, what do you actually do?"
  },
  {
   "id": "D1.16",
@@ -8662,11 +8662,11 @@
   "lands": "a beat",
   "gap_seconds": 0.75,
   "tone_shared": false,
-  "tag": "[quiet, perfect, to no one]",
+  "tag": "[quiet, to himself]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[quiet, perfect, to no one] Jag älskar dig."
+  "v4": "[quiet, to himself] Jag älskar dig."
  },
  {
   "id": "D1.158",
@@ -8758,11 +8758,11 @@
   "lands": "long pause",
   "gap_seconds": 2.0,
   "tone_shared": false,
-  "tag": "[a breath out, forced casual]",
+  "tag": "[forced casual]",
   "added": false,
   "sound_lead": "exhales",
   "sound_mid": [],
-  "v4": "[a breath out, forced casual] [exhales] Where were we?"
+  "v4": "[forced casual] [exhales] Where were we?"
  },
  {
   "id": "D1.166",
@@ -10745,11 +10745,11 @@
   "lands": "a beat",
   "gap_seconds": 0.75,
   "tone_shared": false,
-  "tag": "[a little hurt, then selling it]",
+  "tag": "[hurt, then upbeat]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[a little hurt, then selling it] Pal, you listening? This is the good part."
+  "v4": "[hurt, then upbeat] Pal, you listening? This is the good part."
  },
  {
   "id": "D3.24",
@@ -12882,11 +12882,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[curious, then thinks better of it]",
+  "tag": "[curious, then hesitant]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[curious, then thinks better of it] Another one? What happened to the... no. Don't tell me."
+  "v4": "[curious, then hesitant] Another one? What happened to the... no. Don't tell me."
  },
  {
   "id": "G2.01",
@@ -13098,11 +13098,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[dry, a warning in it]",
+  "tag": "[dry, warning]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[dry, a warning in it] Darts — the board's on the wall. I'm not the board."
+  "v4": "[dry, warning] Darts — the board's on the wall. I'm not the board."
  },
  {
   "id": "G3.02",
@@ -13122,11 +13122,11 @@
   "lands": "a beat",
   "gap_seconds": 0.75,
   "tone_shared": false,
-  "tag": "[flat, he means it]",
+  "tag": "[flat, serious]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[flat, he means it] Not bad."
+  "v4": "[flat, serious] Not bad."
  },
  {
   "id": "G3.03",
@@ -13266,11 +13266,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[thrilled, then working it out]",
+  "tag": "[thrilled, then thoughtful]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[thrilled, then working it out] Got it! Go long, pal... go medium. You're in a chair."
+  "v4": "[thrilled, then thoughtful] Got it! Go long, pal... go medium. You're in a chair."
  },
  {
   "id": "G3.09",
@@ -13482,11 +13482,11 @@
   "lands": "cuts in",
   "gap_seconds": -0.15,
   "tone_shared": false,
-  "tag": "[overjoyed, can't believe it]",
+  "tag": "[overjoyed, disbelieving]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[overjoyed, can't believe it] That's my tape! Pal, you bought my tape!"
+  "v4": "[overjoyed, disbelieving] That's my tape! Pal, you bought my tape!"
  },
  {
   "id": "G3.18",
@@ -13746,11 +13746,11 @@
   "lands": "cuts in",
   "gap_seconds": -0.15,
   "tone_shared": false,
-  "tag": "[real alarm, voice jumping up]",
+  "tag": "[alarmed, high]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[real alarm, voice jumping up] Whoa, whoa! That's super dangerous! What are you doing, man?"
+  "v4": "[alarmed, high] Whoa, whoa! That's super dangerous! What are you doing, man?"
  },
  {
   "id": "G4.06",
@@ -13770,11 +13770,11 @@
   "lands": "a beat",
   "gap_seconds": 0.75,
   "tone_shared": false,
-  "tag": "[slow, stunned, counting it off]",
+  "tag": "[slow, stunned]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[slow, stunned, counting it off] He made a flamethrower. At my table. Out of the kid's hairspray."
+  "v4": "[slow, stunned] He made a flamethrower. At my table. Out of the kid's hairspray."
  },
  {
   "id": "G4.07",
@@ -14226,11 +14226,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[dry, a shrug in it]",
+  "tag": "[dry, offhand]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[dry, a shrug in it] Clippers — don't look at me, I got nothing left to cut."
+  "v4": "[dry, offhand] Clippers — don't look at me, I got nothing left to cut."
  },
  {
   "id": "G5.02",
@@ -14315,11 +14315,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[still laughing, short of breath]",
+  "tag": "[laughing, winded]",
   "added": false,
   "sound_lead": "wheezing",
   "sound_mid": [],
-  "v4": "[still laughing, short of breath] [wheezing] Kid, you're gonna want a hat."
+  "v4": "[laughing, winded] [wheezing] Kid, you're gonna want a hat."
  },
  {
   "id": "G5.05",
@@ -14531,11 +14531,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[a whisper, then a shout]",
+  "tag": "[whispered, then loud]",
   "added": false,
   "sound_lead": "inhales sharply",
   "sound_mid": [],
-  "v4": "[a whisper, then a shout] [inhales sharply] What is that? What's... is that hair? That's hair!"
+  "v4": "[whispered, then loud] [inhales sharply] What is that? What's... is that hair? That's hair!"
  },
  {
   "id": "G5.r02",
@@ -14596,11 +14596,11 @@
   "lands": "starts it",
   "gap_seconds": null,
   "tone_shared": false,
-  "tag": "[casual, then pleased with himself]",
+  "tag": "[casual, then smug]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[casual, then pleased with himself] Whose deal is it... mine, it's always mine. I just wanted to do that."
+  "v4": "[casual, then smug] Whose deal is it... mine, it's always mine. I just wanted to do that."
  },
  {
   "id": "G5.16",
@@ -15100,11 +15100,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[flat, then honest, then flat]",
+  "tag": "[flat, honest, flat]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[flat, then honest, then flat] That's a fine, it's on the card... it's not on the card. It's still a fine."
+  "v4": "[flat, honest, flat] That's a fine, it's on the card... it's not on the card. It's still a fine."
  },
  {
   "id": "H2.03",
@@ -15196,11 +15196,11 @@
   "lands": "right away",
   "gap_seconds": 0.2,
   "tone_shared": false,
-  "tag": "[trying to be stern, failing]",
+  "tag": "[stern, wavering]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[trying to be stern, failing] Okay, pal, now I'm getting mad. I'm serious. This is my serious face."
+  "v4": "[stern, wavering] Okay, pal, now I'm getting mad. I'm serious. This is my serious face."
  },
  {
   "id": "H2.07",

@@ -233,7 +233,8 @@ export const noWordReasons = (bursts, seconds, { inScene = false } = {}) => {
 /** A token written outside the brackets of a row with no word: a laugh written out, or a breath syllable; never a word. */
 export const isNoWord = (w, syllables = []) => {
   const t = String(w).toLowerCase().replace(/[^\p{L}]/gu, "");
-  return t.length > 0 && (isLaughToken(t) || syllables.includes(t) || /^(ha|he|ho|hu)+h?$/.test(t) || /^h?m+$/.test(t));
+  // "Hmhmhm": a laugh behind a shut mouth written out (the cues B2.r01 and D2.r02, the lead's mail B827 (6)).
+  return t.length > 0 && (isLaughToken(t) || syllables.includes(t) || /^(ha|he|ho|hu)+h?$/.test(t) || /^h?m+$/.test(t) || /^(hm+)+$/.test(t));
 };
 
 /**
@@ -242,14 +243,16 @@ export const isNoWord = (w, syllables = []) => {
  * stands outside the brackets is `spelled`, token for token, and every token is a laugh written out or a breath
  * syllable (or nothing: the filler " ..."). No string is sent twice. Returns the faults; none means it may be read.
  */
-export const firstFaults = (first, lines, syllables = []) => {
+// `cuesAlone`: the cues the lead names to be bought alone (his mail B827 (6): "these three, by name, are bought alone,
+// once each ... an exception to B687 (2)"); any other cue in the list is a fault, as before.
+export const firstFaults = (first, lines, syllables = [], cuesAlone = []) => {
   const byId = new Map(lines.map((l) => [l.id, l]));
   const faults = [];
   const seen = new Set();
   for (const r of first) {
     const row = byId.get(r.id);
     if (!row) faults.push(`${r.id} is no row of the script`);
-    else if (row.kind !== "sound") faults.push(`${r.id} is a ${row.kind}, not a wordless sound`);
+    else if (row.kind !== "sound" && !(row.kind === "cue" && cuesAlone.includes(r.id))) faults.push(`${r.id} is a ${row.kind}, not a wordless sound`);
     else if (row.speaker !== r.man) faults.push(`${r.id} is ${row.speaker}'s, not ${r.man}'s`);
     if (typeof r.sentAs !== "string" || !/^\[[^\]]+\]\s+\S/.test(r.sentAs)) faults.push(`${r.id} has no words to be sent as, or they do not open with a bracket and something after it`);
     else {

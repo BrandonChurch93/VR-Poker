@@ -12977,6 +12977,49 @@
     ]
    }
   },
+  "C5.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C5.02",
+     "seconds": 2.5,
+     "loop": null,
+     "lufs": -16.9,
+     "peakDb": -2.4,
+     "index": 0,
+     "id": "C5.02",
+     "take": 1,
+     "source": "audio/voice/cuts/C5.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.3
+    },
+    "firstWordAfterSound": 0.232,
+    "words": [
+     {
+      "w": "Ohh!",
+      "start": 0.262,
+      "end": 0.524
+     },
+     {
+      "w": "Man",
+      "start": 1.129,
+      "end": 1.431
+     },
+     {
+      "w": "down!",
+      "start": 1.593,
+      "end": 2.258
+     }
+    ]
+   }
+  },
   "C6.01": {
    "kind": "line",
    "pieces": [
@@ -13269,10 +13312,10 @@
    "pieces": [
     {
      "file": "voice/C6.21",
-     "seconds": 2.08,
+     "seconds": 3.91,
      "loop": null,
-     "lufs": -17.9,
-     "peakDb": -1.6,
+     "lufs": -16.7,
+     "peakDb": -1.4,
      "index": 0,
      "id": "C6.21",
      "take": 1,
@@ -13285,7 +13328,7 @@
     "by": "nothing to time",
     "sound": {
      "from": 0.03,
-     "to": 2.08
+     "to": 3.83
     },
     "firstWordAfterSound": null,
     "words": []
@@ -26737,6 +26780,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"The\" starts at 0.143 s, the file sounds from 0.03 s, 0.113 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C5.02",
+   "id": "C5.02",
+   "piece": "C5.02",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Ohh!\" starts at 0.262 s, the file sounds from 0.03 s, 0.232 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -65678,6 +65730,101 @@
     }
    },
    {
+    "id": "C5.02",
+    "piece": "C5.02",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/C5.02.wav",
+    "gainDb": 0,
+    "seconds": 2.5,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.3
+     },
+     "firstWordAfterSound": 0.232,
+     "movedBy": {
+      "start": {
+       "w": "Ohh!",
+       "by": 0.162,
+       "timing": 0.1,
+       "tool": 0.262
+      },
+      "end": {
+       "w": "Ohh!",
+       "by": 0.136,
+       "timing": 0.66,
+       "tool": 0.524
+      }
+     },
+     "words": [
+      {
+       "w": "Ohh!",
+       "start": 0.262,
+       "end": 0.524
+      },
+      {
+       "w": "Man",
+       "start": 1.129,
+       "end": 1.431
+      },
+      {
+       "w": "down!",
+       "start": 1.593,
+       "end": 2.258
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C5.02.ogg",
+      "bytes": 23015,
+      "sha256": "f8fb96c529ba7efa",
+      "seconds": 2.5,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 120000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.500 s on disk against 2.500 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      },
+      "lufs": -16.9,
+      "timing": "public/audio/opus/voice/C5.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C5.02.mp3",
+      "bytes": 20564,
+      "sha256": "0be8b0ce1ad569d8",
+      "seconds": 2.5,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 120000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.500 s on disk against 2.500 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -17.3,
+      "timing": "public/audio/mp3/voice/C5.02.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Ohh!\" starts at 0.262 s, the file sounds from 0.03 s, 0.232 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
     "id": "C6.01",
     "piece": "rest.C6.m01",
     "speaker": "Donnie",
@@ -66166,22 +66313,8 @@
     "speaker": "Vince",
     "kind": "line",
     "source": "audio/voice/cuts/levelled/C6.21.wav",
-    "gainDb": -1.2,
-    "peakHold": {
-     "limitDb": -1,
-     "before": {
-      "opus": -1,
-      "mp3": -0.6
-     },
-     "turnedDownDb": 0.5,
-     "after": {
-      "opus": -1.6,
-      "mp3": -1.8
-     },
-     "steps": 1,
-     "held": true
-    },
-    "seconds": 2.08,
+    "gainDb": -1,
+    "seconds": 3.91,
     "timing": {
      "passed": true,
      "state": "no words",
@@ -66190,7 +66323,7 @@
      "toleranceSeconds": 0.1,
      "sound": {
       "from": 0.03,
-      "to": 2.08
+      "to": 3.83
      },
      "firstWordAfterSound": null,
      "words": []
@@ -66198,40 +66331,40 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C6.21.ogg",
-      "bytes": 18744,
-      "sha256": "1bc55aad82e4aa23",
-      "seconds": 2.08,
+      "bytes": 35370,
+      "sha256": "e4b548cf39ec0151",
+      "seconds": 3.91,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -1.6,
+      "peakDb": -1.4,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 99840 samples at 48000 Hz",
-        "PASS: the shipped file's length: 2.080 s on disk against 2.080 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+        "PASS: the shipped file decodes: 187680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.910 s on disk against 3.910 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
        ]
       },
-      "lufs": -17.9,
+      "lufs": -16.7,
       "timing": "public/audio/opus/voice/C6.21.json"
      },
      "mp3": {
       "file": "public/audio/mp3/voice/C6.21.mp3",
-      "bytes": 17108,
-      "sha256": "3433a89152b9eef0",
-      "seconds": 2.08,
+      "bytes": 31700,
+      "sha256": "a2d14d8f32ea108c",
+      "seconds": 3.91,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -1.8,
+      "peakDb": -1,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 99840 samples at 48000 Hz",
-        "PASS: the shipped file's length: 2.080 s on disk against 2.080 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+        "PASS: the shipped file decodes: 187680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.910 s on disk against 3.910 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
        ]
       },
-      "lufs": -18.1,
+      "lufs": -16.9,
       "timing": "public/audio/mp3/voice/C6.21.json"
      }
     }

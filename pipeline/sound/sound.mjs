@@ -53,7 +53,7 @@ import { timeCuts, alignerThere, ALIGN_SETUP, heldForItsWords, SECOND_WAY } from
 import { joinBeforeOf, joinFlagsByRow } from "./lib/joins.mjs";
 import { writeGate } from "./gate.mjs";
 import { oneWordTwice, ONE_WORD_ONCE, B559, HALVES, restCutOf } from "./halves.mjs";
-import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, roadRow, laughEnd, laughWords, laughLevel, laughRuns, pulsesFields } from "./lib/laugh.mjs";
+import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, isLaughTrial, laughSyllables, roadRow, laughEnd, laughWords, laughLevel, laughRuns, pulsesFields } from "./lib/laugh.mjs";
 import { hearing } from "./lib/words.mjs";
 import { REST9, isRest9Row, rest9Charged, rest9Guard, restSettings, FIRST_SHIPS9, firstShips, B626, shipOrStay } from "./lib/rest.mjs";
 import { writeFaceFields } from "./facefields.mjs";
@@ -931,6 +931,78 @@ const noteMeasure = ({ key, sceneRows, inputs }) => {
  */
 /** Mark 3's longest cut, in seconds (kit/notes/brief-sound-ninth-owner.md, Job 1; the number lives in marksLaugh too). */
 const LAUGH_MAX_SECONDS = 4;
+/**
+ * A TRIAL TAKE OF VINCE'S LAUGH MADE ALONE, measured with no call (lib/laugh.mjs, LAUGH9.trials; the lead's mails
+ * B846 (1), B874 (5) and B884 (3), Dec 5, 2026). The take is one row. Its cut is the scene's own cut of that row
+ * (the take with its first and last silence taken off, as every row made alone is cut). It is read by the kit's
+ * checks of a scene, the five marks of the laugh, the stop-start check (the kit's burst counter, lib/noword.mjs) and
+ * both hearings (a word of the direction spoken aloud is mark 4). The cut, its timing record with the pulses, and
+ * one record of everything measured are written under the trial's own folder in audio/trials/laugh9/ and NOWHERE
+ * ELSE: nothing under audio/voice/cuts/ or public/audio/ is touched, whatever the checks say. The syllables' table
+ * is a description and counts for nothing (B884 (1)). Nobody in the build can hear: nothing here says how it sounds.
+ */
+const laughTrialMeasure = ({ key, sceneRows, inputs, call, rows, index, kept, takeFile, take, stem, measuredBefore, againWhy }) => {
+  const r3 = (x) => Math.round(x * 1000) / 1000;
+  const workDir = path.join(base, "out/work/sound/note-cuts", stem);
+  const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows, byWords: true, cutsDir: workDir, joinRule: take.joinRule ?? null });
+  const c = m.cuts[0];
+  const workWav = path.join(workDir, `${LAUGH9.row}.wav`);
+  const { same, wordless } = sameWords();
+  const heardData = readHeard();
+  const heardBefore = JSON.stringify(heardData);
+  const heardBy = STT_MODELS.map((model) => ({ model, text: hearFiles([workWav], model, heardData).get(workWav).text }));
+  if (!dry && JSON.stringify(heardData) !== heardBefore) writeHeard(heardData);
+  const words = laughWords(heardBy, { direction: sceneRows[0].tag ?? "", before: "", cutAway: "", same, syllables: wordless.syllables });
+  const cut = decode(workWav);
+  const loud = loudness(workWav);
+  const three = marksLaugh(cut.mono, cut.rate);
+  const level = laughLevel({ truePeakDb: loud.truePeak, lufs: loud.lufs, samplePeakDb: db(peak(cut.mono)), clipRuns: clipRuns(cut.mono, E.checks.clipRunSamples), seconds: cut.seconds }, { truePeakMaxDb: config.mix.truePeakMaxDb, notSilentMinDb: NOT_SILENT_MIN_DB });
+  const marks = [{ n: 1, ...three[0] }, { n: 2, ...three[1] }, { n: 3, ...three[2] }, { n: 4, name: words.name, pass: words.pass, detail: words.detail }, { n: 5, name: level.name, pass: level.pass, detail: level.detail }];
+  const bursts = burstsOf(cut.mono, cut.rate);
+  const counted = [
+    ...m.lines.map((l) => ({ name: `the scene's check, ${l.name}`, pass: l.pass, detail: l.detail })),
+    ...marks.map((x) => ({ name: `mark ${x.n}, ${x.name}`, pass: x.pass, detail: x.detail })),
+    { name: "the stop-start check (the kit's burst counter; the lead's mail B612 (2))", pass: !bursts.apart, detail: `${bursts.count} burst${bursts.count === 1 ? "" : "s"} of ${bursts.lengths.join(", ")} s with silences of ${bursts.gaps.join(", ") || "none"} s between them; ${bursts.apart ? `named by: ${(bursts.stopStart.by ?? []).join("; ")}` : "named by none of the four lines"}` },
+  ];
+  const passed = counted.every((l) => l.pass);
+  const syllables = laughSyllables(cut.mono, cut.rate);
+  const folder = path.join(base, LAUGH9.trials.folder(call.n));
+  fs.mkdirSync(path.join(folder, "cuts"), { recursive: true });
+  const outWav = path.join(folder, "cuts", `${LAUGH9.row}.wav`);
+  fs.copyFileSync(workWav, outWav);
+  const timing = JSON.parse(fs.readFileSync(path.join(workDir, `${LAUGH9.row}.json`), "utf8"));
+  fs.writeFileSync(path.join(folder, "cuts", `${LAUGH9.row}.json`), JSON.stringify({ ...timing, piece: LAUGH9.piece, scene: { file: rel(kept), start: r3(c.cut.start), end: r3(c.cut.end ?? c.cut.start + cut.seconds) }, seconds: r3(cut.seconds), words: null, characters: [], ...pulsesFields(cut.mono, cut.rate), laughWrittenOut: { letters: call.spelled, note: "The laugh was sent written out in letters. It is the row's sound, not a word of the row: no letter of it is timed here and none is a caption part." }, onTheLeadsWord: `${LAUGH9.trials.rule}: call ${call.n}, the row made alone; a trial for Brandon's ear, not in the game`, note: "Times are in seconds from the start of this file. This cut holds no spoken character." }, null, 1) + "\n");
+  const failed = counted.filter((l) => !l.pass).map((l) => l.name);
+  rows = rows.map((r) => ({ ...r }));
+  rows[index].note = `${rows[index].note}; ${measuredBefore ? `measured again with no call (${mtNow()}: ${againWhy}): ` : ""}${failed.length ? `check not passed: ${failed.join(" + ")}` : "checks passed"}; a trial kept under ${LAUGH9.trials.folder(call.n)}, not in the game`;
+  writeLedger(P.ledger, rows);
+  const row = rows[index];
+  const record = {
+    what: `Vince's laugh alone, a trial take made alone (call ${call.n}). For Brandon's ear (${LAUGH9.trials.rule}). NOT SHIPPED and not in the game. How it sounds is UNKNOWN until he has heard it; nothing here calls it a laugh.`,
+    written: mtNow(), row: LAUGH9.row, call: call.n, sent: call.v4, why: call.why,
+    model: { sent: take.model_sent, named: take.model_named ?? [], byTheHistoryItem: (take.model_named ?? []).some((n) => /history item/.test(n.where) && n.model === E.voiceModel) },
+    credits: { planned: num(row.planned_credits), charged: num(row.credits_charged), ledgerRowOf: row.time_mt },
+    take: rel(kept), takeSha256: sha(kept), takeSeconds: r3(m.d.seconds),
+    cut: { file: rel(outWav), sha256: sha(outWav), start: r3(c.cut.start), seconds: r3(cut.seconds), samplePeakDb: Math.round(db(peak(cut.mono)) * 10) / 10, truePeakDb: loud.truePeak, lufs: loud.lufs },
+    checks: counted.map((l) => ({ name: l.name, pass: l.pass, detail: l.detail })), checksPass: passed,
+    wordsHeard: { tool: STT_TOOL, each: heardBy.map((h) => ({ model: h.model, heard: h.text })), scene: m.words.sceneText, note: "STATED by a tool, not a hearing" },
+    bursts: { count: bursts.count, lengths: bursts.lengths, gaps: bursts.gaps, widest: bursts.widest, namedStopStart: bursts.apart, by: bursts.stopStart.by ?? [] },
+    syllables,
+    ...pulsesFields(cut.mono, cut.rate),
+  };
+  fs.writeFileSync(path.join(folder, "record.json"), JSON.stringify(record, null, 1) + "\n");
+  fs.writeFileSync(takeFile, JSON.stringify({ ...take, failedRows: passed ? [] : [LAUGH9.row], cutBy: CUT_BY_WORDS, wordsHeard: { tool: STT_TOOL, model: m.words.model, scene: m.words.sceneText }, laughTrial: { folder: LAUGH9.trials.folder(call.n), passed, measured: mtNow() } }, null, 1) + "\n");
+  console.log(`Measured call ${call.n} for Vince's laugh, a trial take made alone (${stem}); no call was made.`);
+  console.log(`  model: sent ${take.model_sent}; named ${(take.model_named ?? []).map((n) => `${n.model} by ${n.where}`).join("; ") || "by nothing in the answer"}`);
+  console.log(`  the take: ${f(m.d.seconds, 3)} s; the cut: ${f(cut.seconds, 3)} s from ${f(c.cut.start, 3)} s of the take; peak ${f(db(peak(cut.mono)), 1)} dB, true peak ${f(loud.truePeak, 1)} dB, ${f(loud.lufs, 1)} LUFS`);
+  for (const h of heardBy) console.log(`  heard by ${h.model} (STATED by a tool): "${String(h.text).trim()}"`);
+  for (const l of counted) console.log(`  ${l.pass ? "PASSED" : "MISSED"}: ${l.name}: ${String(l.detail).slice(0, 400)}`);
+  console.log(`  syllables (a description, no gate): ${JSON.stringify(syllables).slice(0, 700)}`);
+  console.log(`  KEPT AS A TRIAL: ${rel(outWav)} and ${rel(path.join(folder, "record.json"))}. audio/voice/cuts/${LAUGH9.row}.wav and public/audio/ are not touched.`);
+  console.log(`  credits: planned ${row.planned_credits}, charged ${row.credits_charged}; this job ${laugh9Charged(rows)} of ${LAUGH9.ceiling}; running total ${runningTotal(rows)} of ${E.cap}`);
+  process.exit(passed ? 0 : 3);
+};
+
 const laughMeasure = ({ key, sceneRows, inputs, call }) => {
   let rows = readLedger(P.ledger);
   const stem = LAUGH9.stem(call.n);
@@ -945,6 +1017,7 @@ const laughMeasure = ({ key, sceneRows, inputs, call }) => {
   const take = JSON.parse(fs.readFileSync(takeFile, "utf8"));
   if (JSON.stringify(take.inputs) !== JSON.stringify(inputs)) fail(`The texts of the kept take ${stem} are not the texts of call ${call.n} in pipeline/sound/laugh-roads.json. Nothing was done.`, 7);
   if (!toolThere()) fail(`The speech-to-text tool is not set up on this machine. Set it up: ${STT_SETUP}. Nothing was done.`);
+  if (isLaughTrial(call)) return laughTrialMeasure({ key, sceneRows, inputs, call, rows, index, kept, takeFile, take, stem, measuredBefore, againWhy });
   const r3 = (x) => Math.round(x * 1000) / 1000;
   const workDir = path.join(base, "out/work/sound/note-cuts", stem);
   const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows, byWords: true, cutsDir: workDir, joinRule: take.joinRule ?? null });
@@ -1246,10 +1319,10 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
         fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, noWord: { rule: NOWORD9.rule, stopStart: STOPSTART9.rule, bursts, seconds: cut.seconds, listenFirst: noWordReasons(bursts, cut.seconds)[0] }, ...pulsesFields(cut.mono, cut.rate) }, null, 1) + "\n");
       }
       // The listen-first list reads these two off the cut's record (pipeline/sound/listenfirst.mjs).
-      if (firstShipsAsk || take.settings_sent) {
+      if (firstShipsAsk || take.settings_sent || (flag("recheck") === true && REST9.recheck.saysOf?.[key])) {
         const record = JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8"));
         const heard = words.listen.filter((x) => x.id === id).map((x) => x.why).join(" | ");
-        fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, ...(firstShipsAsk ? { firstTakeShips: { rule: FIRST_SHIPS9.rule, heard } } : {}), ...(flag("recheck") === true && REST9.recheck.saysOf?.[key] ? { measuredAgain: { rule: REST9.recheck.rule, says: REST9.recheck.saysOf[key], heard: (() => { const first = path.join(P.voiceSource, `${stem.replace(/\.remake$/, "")}.json`); const one = fs.existsSync(first) ? JSON.parse(fs.readFileSync(first, "utf8")).wordsHeard?.scene ?? null : null; return `take 1 was heard as "${one ?? "UNKNOWN"}"; this take, the second, is heard as "${words.sceneText?.trim?.() ?? take.wordsHeard?.scene ?? "UNKNOWN"}"`; })() } } : {}), ...(take.settings_sent ? { madeWith: { rule: REST9.secondNow.rule, settings: take.settings_sent, readBack: take.settingsReadBack?.historyItemSettings ?? null, same: take.settingsReadBack?.same ?? null } } : {}) }, null, 1) + "\n");
+        fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, ...(firstShipsAsk ? { firstTakeShips: { rule: FIRST_SHIPS9.rule, heard } } : {}), ...(flag("recheck") === true && REST9.recheck.saysOf?.[key] ? { measuredAgain: { rule: REST9.recheck.rule, says: REST9.recheck.saysOf[key], heard: (() => { const first = path.join(P.voiceSource, `${stem.replace(/\.remake$/, "")}.json`); const one = fs.existsSync(first) ? JSON.parse(fs.readFileSync(first, "utf8")).wordsHeard?.scene ?? null : null; const now = words.sceneText?.trim?.() ?? take.wordsHeard?.scene ?? "UNKNOWN"; return /\.remake$/.test(stem) ? `take 1 was heard as "${one ?? "UNKNOWN"}"; this take, the second, is heard as "${now}"` : `this take, the first and the only one bought, is heard as "${now}"`; })(), take: /\.remake$/.test(stem) ? 2 : 1 } } : {}), ...(take.settings_sent ? { madeWith: { rule: REST9.secondNow.rule, settings: take.settings_sent, readBack: take.settingsReadBack?.historyItemSettings ?? null, same: take.settingsReadBack?.same ?? null } } : {}) }, null, 1) + "\n");
       }
       // A row with no word kept from inside a scene carries its bursts too, for the listen-first list.
       const within = sceneWordless.find((w) => w.id === id);
@@ -1366,12 +1439,15 @@ const cmdScene = () => {
       laughCall = laughCallOf(flag("laugh"));
       if (!laughCall) fail(`pipeline/sound/laugh-roads.json has no call ${flag("laugh")}. Its words and its one line of reason are written there, and committed, before the call. Nothing was bought.`, 7);
       two[1] = roadRow(two[1], laughCall);
-      laughRows = two;
+      // A trial take on the lead's word (lib/laugh.mjs, LAUGH9.trials): the row alone, one input, no row before it.
+      laughRows = isLaughTrial(laughCall) ? [two[1]] : two;
+      if (laughCall.alone && !isLaughTrial(laughCall)) fail(`Call ${laughCall.n} says \`alone\` and is no trial take of ${LAUGH9.trials.rule}. Nothing was bought.`, 7);
     }
+    if (laughRows && laughRows.length === 1) two.splice(0, 1);
     const sent = sceneInputs(two, E.voices);
     if (!laughCall && sent[1].text !== NOTE_VOICE.v4) fail(`The row ${NOTE_VOICE.keep} of script/lines.json would be sent as "${sent[1].text}"; the addendum's string is "${NOTE_VOICE.v4}". Nothing was bought.`, 7);
     noteOf = key;
-    piece = { key: NOTE_VOICE.stem, name: `${piece.name}: the ${VOICE_UNIT}, on Brandon's note`, ids: [...NOTE_VOICE.rows], characters: sceneCharacters(sent) - two.filter((r) => r.kind !== "line").length * wordlessFiller.length };
+    piece = { key: NOTE_VOICE.stem, name: `${piece.name}: the ${VOICE_UNIT}, on Brandon's note`, ids: two.map((r) => r.id), characters: sceneCharacters(sent) - two.filter((r) => r.kind !== "line").length * wordlessFiller.length };
     key = NOTE_VOICE.stem;
   }
   // kit/addenda/004, section 5 (M17; Decision B23): a piece that is not a conversation is made one line at a time.

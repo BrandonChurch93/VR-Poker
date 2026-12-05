@@ -50358,6 +50358,396 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 8:48 AM MT",
    "file": "out/work/sound/rest-cuts/G5.12.take1/G5.12.wav"
+  },
+  "616a3921811278ca9bc5d448b87f4db9a27a9433b093463efc3e72a49e4f09d7:small.en": {
+   "text": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA",
+   "words": [
+    {
+     "w": "HA",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.168
+    },
+    {
+     "w": "HA",
+     "start": 0.56,
+     "end": 0.82,
+     "p": 0.168
+    },
+    {
+     "w": "HA",
+     "start": 0.82,
+     "end": 1.86,
+     "p": 0.975
+    },
+    {
+     "w": "HA",
+     "start": 1.86,
+     "end": 2.26,
+     "p": 0.955
+    },
+    {
+     "w": "HA",
+     "start": 2.26,
+     "end": 2.54,
+     "p": 0.935
+    },
+    {
+     "w": "HA",
+     "start": 2.54,
+     "end": 2.72,
+     "p": 0.889
+    },
+    {
+     "w": "HA",
+     "start": 2.72,
+     "end": 2.8,
+     "p": 0.825
+    },
+    {
+     "w": "HA",
+     "start": 2.8,
+     "end": 3.34,
+     "p": 0.771
+    },
+    {
+     "w": "HA",
+     "start": 3.34,
+     "end": 3.34,
+     "p": 0.791
+    },
+    {
+     "w": "HA",
+     "start": 3.34,
+     "end": 3.42,
+     "p": 0.822
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.846
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.863
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.904
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.936
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.941
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.948
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.957
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.955
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.962
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.967
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.968
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.971
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.968
+    },
+    {
+     "w": "HA",
+     "start": 3.42,
+     "end": 3.42,
+     "p": 0.971
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:18 AM MT",
+   "file": "audio/voice/source/peanut.note.laugh4.wav"
+  },
+  "5322958d15de0062aa75857d434effd3a8a12eef2f12a9eac694c6b3142a7e47:small.en": {
+   "text": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA",
+   "words": [
+    {
+     "w": "HA",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.188
+    },
+    {
+     "w": "HA",
+     "start": 0.54,
+     "end": 0.8,
+     "p": 0.164
+    },
+    {
+     "w": "HA",
+     "start": 0.8,
+     "end": 1.66,
+     "p": 0.974
+    },
+    {
+     "w": "HA",
+     "start": 1.66,
+     "end": 2.24,
+     "p": 0.952
+    },
+    {
+     "w": "HA",
+     "start": 2.24,
+     "end": 2.52,
+     "p": 0.931
+    },
+    {
+     "w": "HA",
+     "start": 2.52,
+     "end": 2.62,
+     "p": 0.892
+    },
+    {
+     "w": "HA",
+     "start": 2.62,
+     "end": 2.8,
+     "p": 0.832
+    },
+    {
+     "w": "HA",
+     "start": 2.8,
+     "end": 2.86,
+     "p": 0.775
+    },
+    {
+     "w": "HA",
+     "start": 2.86,
+     "end": 3.14,
+     "p": 0.766
+    },
+    {
+     "w": "HA",
+     "start": 3.14,
+     "end": 3.2,
+     "p": 0.812
+    },
+    {
+     "w": "HA",
+     "start": 3.2,
+     "end": 3.26,
+     "p": 0.837
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.875
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.916
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.927
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.941
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.95
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.953
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.956
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.964
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.966
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.966
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.968
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.97
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.971
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.97
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.971
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.973
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.974
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.973
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.974
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:18 AM MT",
+   "file": "out/work/sound/note-cuts/peanut.note.laugh4/C6.21.wav"
+  },
+  "5322958d15de0062aa75857d434effd3a8a12eef2f12a9eac694c6b3142a7e47:medium.en": {
+   "text": "Ha ha ha ha ha ha ha!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.06
+    },
+    {
+     "w": "ha",
+     "start": 0.48,
+     "end": 0.92,
+     "p": 0.659
+    },
+    {
+     "w": "ha",
+     "start": 0.92,
+     "end": 1.26,
+     "p": 0.954
+    },
+    {
+     "w": "ha",
+     "start": 1.26,
+     "end": 1.68,
+     "p": 0.885
+    },
+    {
+     "w": "ha",
+     "start": 1.68,
+     "end": 2.06,
+     "p": 0.756
+    },
+    {
+     "w": "ha",
+     "start": 2.06,
+     "end": 2.46,
+     "p": 0.829
+    },
+    {
+     "w": "ha!",
+     "start": 2.46,
+     "end": 2.7,
+     "p": 0.836
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 10:18 AM MT",
+   "file": "out/work/sound/note-cuts/peanut.note.laugh4/C6.21.wav"
   }
  },
  "rows": {
@@ -70035,6 +70425,48 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 8:48 AM MT"
+  },
+  "C5.02": {
+   "id": "C5.02",
+   "piece": "rest9",
+   "take": "C5.02.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Ohh! Man down!",
+   "cut": {
+    "file": "audio/voice/source/C5.02.take1.wav",
+    "start": 0.06,
+    "end": 2.56
+   },
+   "sha256": "0e3ee0956ffdf310",
+   "first": {
+    "model": "small.en",
+    "heard": "Oh, man down!",
+    "pass": true,
+    "want": [
+     "oh",
+     "man",
+     "down"
+    ],
+    "got": [
+     "oh",
+     "man",
+     "down"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 9:47 AM MT"
   }
  }
 }

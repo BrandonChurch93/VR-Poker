@@ -3,12 +3,15 @@
 // twice; where a laugh that runs into words ends; what the speech-to-text mark passes and misses; the level mark;
 // the name of a kept take; and that the plan on paper needs no key and writes nothing.
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { LAUGH9, SENT_BEFORE, isLaugh9Row, laugh9Charged, laugh9Guard, laughWhy, roadRow, laughEnd, laughWords, laughLevel, isLaughToken } from "../pipeline/sound/lib/laugh.mjs";
+import { LAUGH9, SENT_BEFORE, isLaugh9Row, laugh9Charged, laugh9Guard, laughWhy, roadRow, laughEnd, laughWords, laughLevel, isLaughToken, isLaughTrial, laughSyllables, LAUGH_SYLLABLES } from "../pipeline/sound/lib/laugh.mjs";
+// @ts-expect-error a plain module with no types
+import { decode } from "../pipeline/sound/lib/files.mjs";
 // @ts-expect-error a plain module with no types
 import { NOTE, isNoteRow, noteCharged } from "../pipeline/sound/lib/note.mjs";
 // @ts-expect-error a plain module with no types
@@ -233,4 +236,58 @@ describe("mark 5 and the name of a kept take", () => {
     expect(keptFileId("A5.16.take1.remake.json")).toBe("A5.16");
     expect(LAUGH9.stem(2)).toBe("peanut.note.laugh2");
   });
+});
+
+describe("a trial take of Vince's laugh made alone, on the lead's word (B846 (1), B874 (5), B884 (3)); the syllables' table is a description", () => {
+  const trial = { n: 4, road: "a", trial: true, alone: true, v4: "[laughing hard] Ahahahaha!", spelled: "Ahahahaha!", why: "r" };
+  const ledger = readLedger(join(root, "audio/LEDGER.csv")) as { row_id: string; note: string; credits_charged: string; planned_credits: string }[];
+  const before = ledger.filter((r) => !r.note.includes(LAUGH9.trials.rule));
+
+  it("one trial, call 4, 12 credits: open after the take that passed; no other number, no word to cut away, nothing over 12, and it says both `trial` and `alone`", () => {
+    expect(LAUGH9.trials.calls).toEqual([4]);
+    expect(LAUGH9.trials.ceiling).toBe(12);
+    expect(isLaughTrial(trial)).toBe(true);
+    const g = laugh9Guard(before, trial, 12);
+    expect(g.ok, g.why).toBe(true);
+    expect(g.note).toContain("a trial take of the row made alone");
+    expect(g.note).toContain("not put in the game");
+    expect(g.note).toContain(LAUGH9.reason);
+    expect(laugh9Guard(before, trial, 13).why).toContain("would pass the 12 the lead gave");
+    expect(laugh9Guard(before, { ...trial, trial: false }, 12).ok).toBe(false);
+    expect(laugh9Guard(before, { ...trial, alone: false }, 12).ok).toBe(false);
+    expect(laugh9Guard(before, { ...trial, n: 5 }, 12).ok).toBe(false);
+    expect(laugh9Guard(before, { ...trial, v4: "[laughing hard] Ahaha, stop!", spelled: undefined, cutAway: "stop!" }, 12).ok).toBe(false);
+    // The same words are never sent twice, a trial too; and a call that is no trial is still closed after the pass.
+    for (const c of roads.calls.slice(0, 3)) expect(laugh9Guard(before, { ...trial, v4: c.v4, spelled: c.spelled ?? "Ha" }, 12).ok, c.v4).toBe(false);
+    expect(laugh9Guard(before, { n: 4, road: "a", v4: "[x] Hahaha!", spelled: "Hahaha!", why: "r" }, 12).ok).toBe(false);
+  });
+
+  it("the roads' call 4 is that trial, written before the call, and its folder is under audio/trials/laugh9/", () => {
+    const four = roads.calls.find((c: { n: number }) => c.n === 4);
+    expect(four).toMatchObject({ n: 4, road: "a", trial: true, alone: true, v4: "[laughing hard] Ahahahaha!", spelled: "Ahahahaha!" });
+    expect(LAUGH9.trials.folder(4)).toBe("audio/trials/laugh9/d-alone-call4");
+    // A trial is never in the game: where its record is written, the game's cut is not the trial's cut.
+    const rec = join(root, LAUGH9.trials.folder(4), "record.json");
+    if (existsSync(rec)) {
+      const r = JSON.parse(readFileSync(rec, "utf8")) as { cut: { sha256: string }; model: { byTheHistoryItem: boolean }; what: string };
+      expect(r.what).toContain("NOT SHIPPED");
+      expect(r.model.byTheHistoryItem).toBe(true);
+      expect(createHash("sha256").update(readFileSync(join(root, "audio/voice/cuts/C6.21.wav"))).digest("hex")).not.toBe(r.cut.sha256);
+    }
+  });
+
+  it("the syllables: tops nearer than the lead's 0.16 s are one syllable; numbers only, no verdict", () => {
+    expect(LAUGH_SYLLABLES.joinSeconds).toBe(0.16);
+    const read = (f: string) => { const d = decode(join(root, f)); return laughSyllables(d.mono, d.rate) as Record<string, any>; };
+    const a = read("audio/trials/laugh9/a-shipped/cuts/C6.21.wav");
+    const c = read("audio/trials/laugh9/c-take2-cut/cuts/C6.21.wav");
+    const sal = read("audio/voice/cuts/F1.03.wav");
+    // As sent to the lead, Dec 5, 2026, 10:08 AM MT (MEASURED): A 10 pulses in 5 syllables, C 16 in 14, F1.03 30 in 26.
+    expect([a.pulses, a.syllables, a.byFirstTop.steps]).toEqual([10, 5, [0.54, 0.34, 0.25, 0.27]]);
+    expect([c.pulses, c.syllables, c.byFirstTop.median, c.byFirstTop.mostInFirst, c.byHighestTop.mostInFirst, c.quietShare]).toEqual([16, 14, 0.26, 0.5, 0.3, 50]);
+    expect([sal.pulses, sal.syllables, sal.byFirstTop.median, sal.byFirstTop.mostInFirst]).toEqual([30, 26, 0.34, 0.52]);
+    // B884 (1): the range is withdrawn; the reader gives no "inside" and no pass.
+    for (const r of [a, c, sal]) expect(Object.keys(r).some((k) => /inside|pass/i.test(k))).toBe(false);
+  });
+
 });

@@ -6,14 +6,22 @@
 //
 //   node pipeline/sound/laughtrials9.mjs
 //
-//   a  audio/trials/laugh9/a-shipped/      the cut that ships: call 3's take, ended in the silence inside the laugh
+//   a  audio/trials/laugh9/a-shipped/      call 3's take, ended in the silence inside the laugh: IN THE GAME UNTIL
+//                                          Dec 5, 2026, 10:25 AM MT, not since (the folder keeps its name)
 //   b  audio/trials/laugh9/b-take3-whole/  call 3's take whole, as the rule written before the call cut it
-//   c  audio/trials/laugh9/c-take2-cut/    call 2's take, ended in its last measured silence inside the laugh
+//   c  audio/trials/laugh9/c-take2-cut/    call 2's take, ended in its last measured silence inside the laugh:
+//                                          THE CUT THAT SHIPS since then, in a's place (the lead's mail B884 (2),
+//                                          his decision and Brandon's to overrule)
+//   d  audio/trials/laugh9/d-alone-call4/  call 4, the row made alone: written by `sound.mjs scene --piece peanut
+//                                          --note --laugh 4 --measure`, not by this file, and never in the game
+//
+// THIS FILE IS NOT RUN AGAIN AS IT STANDS without reading it first: a run writes the three folders anew, and the
+// records of a and c were given their words on the change by hand (what, says, inTheGame; a's bursts and level30).
 //
 // The numbers of each cut (where its work cut starts in the scene, how long the work cut is, where the file ends
 // in it) are the ones `sound.mjs scene --piece peanut --note --laugh N --measure` wrote into the take's own JSON
-// (laughReadings) and, for c, the ones a dry measure of take 2 gave under the end-in-silence rule. Cut a is
-// compared byte for byte with audio/voice/cuts/C6.21.wav: if it differs, nothing is written and the run fails.
+// (laughReadings) and, for c, the ones a dry measure of take 2 gave under the end-in-silence rule. The cut marked
+// `ships` (c since B884 (2)) is compared byte for byte with audio/voice/cuts/C6.21.wav: if it differs, nothing is written and the run fails.
 // Nobody in the build can hear: a record here holds what was measured, never how it sounds.
 import fs from "node:fs";
 import path from "node:path";
@@ -41,9 +49,9 @@ const mtNow = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/Boise"
 
 /** The three cuts. `workStart` and `workSeconds`: the laugh's work cut in the scene; `end`: where the file ends in the work cut, null for the whole. */
 export const CUTS = Object.freeze([
-  { key: "a", name: "a-shipped", call: 3, take: "audio/voice/source/peanut.note.laugh3.wav", workStart: 4.54, workSeconds: 4.13, end: 2.08, says: "call 3's take, its first 2.080 s: the cut that ships", ships: true },
+  { key: "a", name: "a-shipped", call: 3, take: "audio/voice/source/peanut.note.laugh3.wav", workStart: 4.54, workSeconds: 4.13, end: 2.08, says: "call 3's take, its first 2.080 s: the cut that was in the game until Dec 5, 2026, 10:25 AM MT", ships: false },
   { key: "b", name: "b-take3-whole", call: 3, take: "audio/voice/source/peanut.note.laugh3.wav", workStart: 4.54, workSeconds: 4.13, end: null, says: "call 3's take whole", ships: false },
-  { key: "c", name: "c-take2-cut", call: 2, take: "audio/voice/source/peanut.note.laugh2.wav", workStart: 4.46, workSeconds: 4.2, end: 3.91, says: "call 2's take, ended in its last silence inside the laugh", ships: false },
+  { key: "c", name: "c-take2-cut", call: 2, take: "audio/voice/source/peanut.note.laugh2.wav", workStart: 4.46, workSeconds: 4.2, end: 3.91, says: "call 2's take, ended in its last silence inside the laugh: the cut that ships since Dec 5, 2026, 10:25 AM MT (the lead's mail B884 (2))", ships: true },
 ]);
 
 const run = () => {
@@ -74,7 +82,7 @@ const run = () => {
     made.push({ c, takeFile, takeJson, work, wav });
   }
   const a = made.find((m) => m.c.ships);
-  if (sha(a.wav) !== sha(shippedWav)) throw new Error(`Cut a, made here from the take, is not the file that ships (audio/voice/cuts/${ROW}.wav): ${sha(a.wav).slice(0, 16)} against ${sha(shippedWav).slice(0, 16)}. Nothing was written.`);
+  if (sha(a.wav) !== sha(shippedWav)) throw new Error(`Cut ${a.c.key}, made here from the take, is not the file that ships (audio/voice/cuts/${ROW}.wav): ${sha(a.wav).slice(0, 16)} against ${sha(shippedWav).slice(0, 16)}. Nothing was written.`);
 
   const out = [];
   for (const { c, takeFile, takeJson, work, wav: made1 } of made) {

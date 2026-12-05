@@ -30,8 +30,9 @@ export const SHOP = "pipeline/sound/rest/shop-ids.json";
  * B591). Read against the script; a fault in the list stops everything that reads it.
  */
 export const firstRows = (lines, config = read("config/showcase.json")) => {
-  const first = read(NOWORD9.file).rows;
-  const faults = firstFaults(first, lines, config.elevenlabs.checks.sameWords?.wordless?.syllables ?? []);
+  const file = read(NOWORD9.file);
+  const first = file.rows;
+  const faults = firstFaults(first, lines, config.elevenlabs.checks.sameWords?.wordless?.syllables ?? [], file.cuesAlone?.ids ?? []);
   if (faults.length) throw new Error(`${NOWORD9.file} cannot be read: ${faults.join("; ")}`);
   return first;
 };

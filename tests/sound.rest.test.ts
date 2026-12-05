@@ -171,7 +171,8 @@ describe("the job's guard", () => {
     expect(g.why).toContain("7 of its 30 charged");
     const held = make({ shop: new Set<string>() }).find((x) => x.key === "G1.01")!;
     expect(rest9Guard([], held, u, held.credits).why).toContain("is held");
-    expect(REST9.ceiling).toBe(7500);
+    expect(REST9.ceiling).toBe(11800); // the lead's mail B827 (2), Dec 5, 2026, 9:08 AM MT: it was 7,500
+    expect(REST9.ledgerMax).toBe(23000);
   });
 
   it("a second take: only for a unit that missed a check, only once, only after the whole first pass", () => {
@@ -248,13 +249,15 @@ describe("the plan on the real files", () => {
     // holds a clause, which is not bought before the lead has ruled a shorter tag for it (REST9.tagHeld).
     for (const u of units.filter((x) => x.held.length)) {
       const byName = u.keep.every((id) => named.includes(id));
-      const byTag = u.keep.some((id) => REST9.tagHeld.ids.includes(id));
-      expect(byName || byTag, u.key).toBe(true);
-      expect(u.held, u.key).toHaveLength(Number(byName) + Number(byTag));
-      if (byName) expect(u.held.some((h) => h.includes("not bought twice in this pass")), u.key).toBe(true);
-      if (byTag) expect(u.held.some((h) => h.includes("the tag holds a clause") && h.includes("B801 (3)")), u.key).toBe(true);
+      // From 9:47 AM MT the second cause is gone (the lead's mail B869 (2): "THE 29 HELD UNITS ARE FREE TO BUY"): he
+      // read the 33 shorter tags, and no unit is held for its tag any more.
+      expect(byName, u.key).toBe(true);
+      expect(u.held, u.key).toHaveLength(1);
+      expect(u.held.some((h) => h.includes("not bought twice in this pass")), u.key).toBe(true);
+      expect(u.held.some((h) => h.includes("the tag held a clause")), u.key).toBe(false);
     }
-    for (const u of units.filter((x) => !x.held.length)) expect(u.keep.some((id) => REST9.tagHeld.ids.includes(id)), u.key).toBe(false);
+    expect(REST9.tagHeld.freed).toContain("B869 (2)");
+    expect(units.filter((x) => !x.held.length && x.keep.some((id) => REST9.tagHeld.ids.includes(id))).length).toBeGreaterThan(0);
     expect(Math.max(...units.map((x) => x.characters))).toBeLessThanOrEqual(now.config.elevenlabs.dialogueMaxCharacters);
   });
 
@@ -271,10 +274,18 @@ describe("the plan on the real files", () => {
       ['  "tag": "[flat, matter-of-fact]",', '  "tag": "[flat, that was the name]",'],
       ['  "v4": "[flat, matter-of-fact] Dog."', '  "v4": "[flat, that was the name] Dog."'],
     ];
+    // The lead's mails B827 (3) and B846 (3), Dec 5, 2026: 33 rows more got a shorter tag, `tag` and `v4` only
+    // (pipeline/sound/rest/shorter-tags.json holds old and new of each). They are put back the same way.
+    const shorter = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/shorter-tags.json"), "utf8")) as { rows: { id: string; before: string; after: string; v4Before: string; v4After: string }[] };
+    expect(shorter.rows).toHaveLength(33);
+    for (const r of shorter.rows) {
+      back.push([`  "tag": ${JSON.stringify(r.after)},`, `  "tag": ${JSON.stringify(r.before)},`]);
+      back.push([`  "v4": ${JSON.stringify(r.v4After)}`, `  "v4": ${JSON.stringify(r.v4Before)}`]);
+    }
     let before = script;
     for (const [is, was] of back) {
       expect(before.split(is).length - 1, is).toBe(1);
-      before = before.replace(is, was);
+      before = before.replace(is, () => was);
     }
     expect(now.table.sources["script/lines.json"]).toBe(createHash("sha256").update(before).digest("hex"));
     expect(now.table.rows).toHaveLength(now.lines.length);
