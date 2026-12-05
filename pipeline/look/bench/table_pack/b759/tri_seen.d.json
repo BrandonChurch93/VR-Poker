@@ -1,0 +1,600 @@
+{
+ "commit": "377fe5fecb161296eeae3fe59afb7bb5586dc20c+changes",
+ "preset": "hand.before-draw",
+ "frame": 33,
+ "size": 2048,
+ "places": [
+  [
+   -0.3,
+   1.05,
+   0.55
+  ],
+  [
+   -0.3,
+   1.05,
+   0.775
+  ],
+  [
+   -0.3,
+   1.05,
+   1
+  ],
+  [
+   -0.3,
+   1.2,
+   0.55
+  ],
+  [
+   -0.3,
+   1.2,
+   0.775
+  ],
+  [
+   -0.3,
+   1.2,
+   1
+  ],
+  [
+   -0.3,
+   1.35,
+   0.55
+  ],
+  [
+   -0.3,
+   1.35,
+   0.775
+  ],
+  [
+   -0.3,
+   1.35,
+   1
+  ],
+  [
+   0,
+   1.05,
+   0.55
+  ],
+  [
+   0,
+   1.05,
+   0.775
+  ],
+  [
+   0,
+   1.05,
+   1
+  ],
+  [
+   0,
+   1.2,
+   0.55
+  ],
+  [
+   0,
+   1.2,
+   0.775
+  ],
+  [
+   0,
+   1.2,
+   1
+  ],
+  [
+   0,
+   1.35,
+   0.55
+  ],
+  [
+   0,
+   1.35,
+   0.775
+  ],
+  [
+   0,
+   1.35,
+   1
+  ],
+  [
+   0.3,
+   1.05,
+   0.55
+  ],
+  [
+   0.3,
+   1.05,
+   0.775
+  ],
+  [
+   0.3,
+   1.05,
+   1
+  ],
+  [
+   0.3,
+   1.2,
+   0.55
+  ],
+  [
+   0.3,
+   1.2,
+   0.775
+  ],
+  [
+   0.3,
+   1.2,
+   1
+  ],
+  [
+   0.3,
+   1.35,
+   0.55
+  ],
+  [
+   0.3,
+   1.35,
+   0.775
+  ],
+  [
+   0.3,
+   1.35,
+   1
+  ]
+ ],
+ "triangles": 29662,
+ "seen": 14644,
+ "kinds": [
+  {
+   "kind": "Scene",
+   "shapes": 2,
+   "rows": 1,
+   "triangles": 9044,
+   "seen": 4863,
+   "neverSeen": 4181
+  },
+  {
+   "kind": "every stack",
+   "shapes": 1,
+   "rows": 60,
+   "triangles": 3360,
+   "seen": 1142,
+   "neverSeen": 2218
+  },
+  {
+   "kind": "every peanut_bowl",
+   "shapes": 1,
+   "rows": 1,
+   "triangles": 2688,
+   "seen": 1293,
+   "neverSeen": 1395
+  },
+  {
+   "kind": "every cap",
+   "shapes": 1,
+   "rows": 3,
+   "triangles": 2520,
+   "seen": 1274,
+   "neverSeen": 1246
+  },
+  {
+   "kind": "every card",
+   "shapes": 1,
+   "rows": 52,
+   "triangles": 2288,
+   "seen": 889,
+   "neverSeen": 1399
+  },
+  {
+   "kind": "every glass",
+   "shapes": 1,
+   "rows": 4,
+   "triangles": 1584,
+   "seen": 678,
+   "neverSeen": 906
+  },
+  {
+   "kind": "beer_case",
+   "shapes": 2,
+   "rows": 1,
+   "triangles": 1392,
+   "seen": 935,
+   "neverSeen": 457
+  },
+  {
+   "kind": "every roll",
+   "shapes": 1,
+   "rows": 4,
+   "triangles": 1120,
+   "seen": 658,
+   "neverSeen": 462
+  },
+  {
+   "kind": "every cigar_cutter",
+   "shapes": 1,
+   "rows": 1,
+   "triangles": 996,
+   "seen": 623,
+   "neverSeen": 373
+  },
+  {
+   "kind": "every liquid",
+   "shapes": 1,
+   "rows": 5,
+   "triangles": 900,
+   "seen": 95,
+   "neverSeen": 805
+  },
+  {
+   "kind": "ashtray",
+   "shapes": 2,
+   "rows": 1,
+   "triangles": 870,
+   "seen": 578,
+   "neverSeen": 292
+  },
+  {
+   "kind": "every whiskey_bottle",
+   "shapes": 1,
+   "rows": 1,
+   "triangles": 768,
+   "seen": 528,
+   "neverSeen": 240
+  },
+  {
+   "kind": "every keys",
+   "shapes": 1,
+   "rows": 1,
+   "triangles": 668,
+   "seen": 336,
+   "neverSeen": 332
+  },
+  {
+   "kind": "every cigar_box",
+   "shapes": 1,
+   "rows": 1,
+   "triangles": 552,
+   "seen": 328,
+   "neverSeen": 224
+  },
+  {
+   "kind": "every lighter",
+   "shapes": 1,
+   "rows": 1,
+   "triangles": 396,
+   "seen": 136,
+   "neverSeen": 260
+  },
+  {
+   "kind": "every bottle_opener",
+   "shapes": 1,
+   "rows": 1,
+   "triangles": 292,
+   "seen": 150,
+   "neverSeen": 142
+  },
+  {
+   "kind": "every die",
+   "shapes": 1,
+   "rows": 2,
+   "triangles": 120,
+   "seen": 74,
+   "neverSeen": 46
+  },
+  {
+   "kind": "every matchbook",
+   "shapes": 1,
+   "rows": 1,
+   "triangles": 84,
+   "seen": 48,
+   "neverSeen": 36
+  },
+  {
+   "kind": "ranking_card",
+   "shapes": 2,
+   "rows": 1,
+   "triangles": 20,
+   "seen": 16,
+   "neverSeen": 4
+  }
+ ],
+ "shapes": [
+  {
+   "shape": "Scene/tablecast",
+   "top": "Scene",
+   "rows": 1,
+   "trianglesOfOne": 5164,
+   "triangles": 5164,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.table",
+   "seen": 1846,
+   "neverSeen": 3318
+  },
+  {
+   "shape": "Scene/tableflat",
+   "top": "Scene",
+   "rows": 1,
+   "trianglesOfOne": 3880,
+   "triangles": 3880,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": false,
+   "material": "table.sheet.table",
+   "seen": 3017,
+   "neverSeen": 863
+  },
+  {
+   "shape": "every stack",
+   "top": "every stack",
+   "rows": 60,
+   "trianglesOfOne": 56,
+   "triangles": 3360,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.sharp",
+   "seen": 1142,
+   "neverSeen": 2218
+  },
+  {
+   "shape": "every peanut_bowl",
+   "top": "every peanut_bowl",
+   "rows": 1,
+   "trianglesOfOne": 2688,
+   "triangles": 2688,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.solid",
+   "seen": 1293,
+   "neverSeen": 1395
+  },
+  {
+   "shape": "every cap",
+   "top": "every cap",
+   "rows": 3,
+   "trianglesOfOne": 840,
+   "triangles": 2520,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.solid",
+   "seen": 1274,
+   "neverSeen": 1246
+  },
+  {
+   "shape": "every card",
+   "top": "every card",
+   "rows": 52,
+   "trianglesOfOne": 44,
+   "triangles": 2288,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": false,
+   "material": "prop.cards.mat",
+   "seen": 889,
+   "neverSeen": 1399
+  },
+  {
+   "shape": "every glass",
+   "top": "every glass",
+   "rows": 4,
+   "trianglesOfOne": 396,
+   "triangles": 1584,
+   "doubleSided": true,
+   "seeThrough": true,
+   "castShadow": false,
+   "material": "prop.glass.mat",
+   "seen": 678,
+   "neverSeen": 906
+  },
+  {
+   "shape": "beer_case/tablethingbeer-case_2",
+   "top": "beer_case",
+   "rows": 1,
+   "trianglesOfOne": 1260,
+   "triangles": 1260,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.solid",
+   "seen": 861,
+   "neverSeen": 399
+  },
+  {
+   "shape": "every roll",
+   "top": "every roll",
+   "rows": 4,
+   "trianglesOfOne": 280,
+   "triangles": 1120,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.sharp",
+   "seen": 658,
+   "neverSeen": 462
+  },
+  {
+   "shape": "every cigar_cutter",
+   "top": "every cigar_cutter",
+   "rows": 1,
+   "trianglesOfOne": 996,
+   "triangles": 996,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.solid",
+   "seen": 623,
+   "neverSeen": 373
+  },
+  {
+   "shape": "every liquid",
+   "top": "every liquid",
+   "rows": 5,
+   "trianglesOfOne": 180,
+   "triangles": 900,
+   "doubleSided": true,
+   "seeThrough": true,
+   "castShadow": false,
+   "material": "prop.liquid.mat",
+   "seen": 95,
+   "neverSeen": 805
+  },
+  {
+   "shape": "every whiskey_bottle",
+   "top": "every whiskey_bottle",
+   "rows": 1,
+   "trianglesOfOne": 768,
+   "triangles": 768,
+   "doubleSided": true,
+   "seeThrough": true,
+   "castShadow": false,
+   "material": "prop.wbottle.mat",
+   "seen": 528,
+   "neverSeen": 240
+  },
+  {
+   "shape": "every keys",
+   "top": "every keys",
+   "rows": 1,
+   "trianglesOfOne": 668,
+   "triangles": 668,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "prop.keys.mat",
+   "seen": 336,
+   "neverSeen": 332
+  },
+  {
+   "shape": "every cigar_box",
+   "top": "every cigar_box",
+   "rows": 1,
+   "trianglesOfOne": 552,
+   "triangles": 552,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.solid",
+   "seen": 328,
+   "neverSeen": 224
+  },
+  {
+   "shape": "ashtray/tablethingashtray_1",
+   "top": "ashtray",
+   "rows": 1,
+   "trianglesOfOne": 504,
+   "triangles": 504,
+   "doubleSided": true,
+   "seeThrough": true,
+   "castShadow": false,
+   "material": "prop.ashtray.mat",
+   "seen": 316,
+   "neverSeen": 188
+  },
+  {
+   "shape": "every lighter",
+   "top": "every lighter",
+   "rows": 1,
+   "trianglesOfOne": 396,
+   "triangles": 396,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "prop.lighter.mat",
+   "seen": 136,
+   "neverSeen": 260
+  },
+  {
+   "shape": "ashtray/tablethingashtray_2",
+   "top": "ashtray",
+   "rows": 1,
+   "trianglesOfOne": 366,
+   "triangles": 366,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.solid",
+   "seen": 262,
+   "neverSeen": 104
+  },
+  {
+   "shape": "every bottle_opener",
+   "top": "every bottle_opener",
+   "rows": 1,
+   "trianglesOfOne": 292,
+   "triangles": 292,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.solid",
+   "seen": 150,
+   "neverSeen": 142
+  },
+  {
+   "shape": "beer_case/tablethingbeer-case_1",
+   "top": "beer_case",
+   "rows": 1,
+   "trianglesOfOne": 132,
+   "triangles": 132,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.solid",
+   "seen": 74,
+   "neverSeen": 58
+  },
+  {
+   "shape": "every die",
+   "top": "every die",
+   "rows": 2,
+   "trianglesOfOne": 60,
+   "triangles": 120,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.solid",
+   "seen": 74,
+   "neverSeen": 46
+  },
+  {
+   "shape": "every matchbook",
+   "top": "every matchbook",
+   "rows": 1,
+   "trianglesOfOne": 84,
+   "triangles": 84,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": true,
+   "material": "table.sheet.solid",
+   "seen": 48,
+   "neverSeen": 36
+  },
+  {
+   "shape": "ranking_card",
+   "top": "ranking_card",
+   "rows": 1,
+   "trianglesOfOne": 12,
+   "triangles": 12,
+   "doubleSided": false,
+   "seeThrough": false,
+   "castShadow": false,
+   "material": "MeshStandardMaterial",
+   "seen": 8,
+   "neverSeen": 4
+  },
+  {
+   "shape": "ranking_card/ranking_card face",
+   "top": "ranking_card",
+   "rows": 1,
+   "trianglesOfOne": 8,
+   "triangles": 8,
+   "doubleSided": true,
+   "seeThrough": false,
+   "castShadow": false,
+   "material": "MeshStandardMaterial",
+   "seen": 8,
+   "neverSeen": 0
+  }
+ ]
+}
