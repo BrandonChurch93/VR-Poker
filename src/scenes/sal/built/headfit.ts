@@ -93,7 +93,6 @@ export const makeHeadFit = (
   poseBase: (name: string, step: number) => void,
   c: ShowcaseConfig = defaultConfig,
 ): HeadFit => {
-  const t0 = performance.now();
   const savedPos = root.position.clone();
   const savedRot = root.rotation.clone();
   const savedScale = root.scale.clone();
@@ -359,10 +358,10 @@ export const makeHeadFit = (
   root.rotation.copy(savedRot);
   root.scale.copy(savedScale);
   root.updateMatrixWorld(true);
-  const loadMs = performance.now() - t0;
 
   return {
-    loadMs,
+    // B751: men's code reads no wall clock; kept at 0 for interface compatibility.
+    loadMs: 0,
     apply: (name: string, step: number): void => {
       const fit = fits.get(name);
       if (!fit) return;
