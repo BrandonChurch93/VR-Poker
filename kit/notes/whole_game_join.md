@@ -1651,3 +1651,20 @@ All MEASURED from its log (`/tmp/whole10.txt` on the joiner's machine) unless ma
 - The joiner's miss: on `b5a45067` the smoke's file was run and the men's files were not. Asked of Sal's builder from now: `men.cuts`, `men.test` and `men.rowswhole` on his merge with the join's tip beside B446's three.
 - Told to the lead at 2:51 PM MT. No tip is pushed with this failing without the owner's time (B510, B750).
 - The hands' three for the next batch, named 2:50 PM MT in form: `f20d60ed`, `60bba314`, `0d434522` (STATED by the hands' builder: hands on the card 30.40 MB to 15.37 MB on rough).
+
+## Dec 5, 3:09 to 3:15 PM MT: the unit project on `474ca190` ended with nine files failed
+
+- MEASURED: 379 files (365 passed, 9 failed, 5 skipped), 3,729 tests (3,676 passed, 9 failed, 44 skipped), 2,587.91 s, exit 1. Began 2:26:34 PM MT, nothing beside it but single-file reads at lowest priority.
+- The probe of B733 (2) in the same run, silent-lengths nights of seeds 2, 5, 9 (67,059 / 93,247 / 138,154 ticks), MEASURED: 37,162 moves, over 60 mm 0. Sal 21,601 moves, largest 58.6 mm; Vince 7,133, largest 58.6; Donnie 8,057, largest 57.7. Begin over 30 mm from the hold: Sal 19,133 of 21,601, Vince 7,133 of 7,133, Donnie 8,047 of 8,057 (NOT MET, known).
+- The nine, each with its first error line (MEASURED) and the first of the join's merges on which it fails (MEASURED by the file alone, by halving over the first parents; a file can fail for a second cause on a later merge, so "first" is the earliest cause only):
+  1. `tests/men.cuts.test.ts`, the release-key case: `expected 'glass' to be null`. First fails on the merge of Sal's `b5a45067`. Mend named by the men's builder at 3:05 PM MT: `116ba62b` (one test file).
+  2. `tests/scene.sal.wrist.test.ts`: `sal.action.sip.3 right hand inside left hand: expected 126 to be +0`. First fails on the merge of Sal's `aec69cdb`. Sal's builder's time: 3:18 PM MT.
+  3. `tests/faces.store.test.ts`: line 62 `expected true to be false`. First fails on the merge of the sound's `b7330004`. Mend named by the faces' owner at 3:06 PM MT: `10b07702` (one test file).
+  4. `tests/table.handsteps.test.ts`, "hand.whole, seed 2: every stamped stack's move has a top …": `stacks went by a hand in this hand: expected 5 to be greater than 8`. First merge: being read.
+  5. `tests/faces.sal-laugh-nights.test.ts`: `seed 8 had 5 Sal laughs (> 4)`. First merge: being read.
+  6. `tests/scene.sal.lifecycle.test.ts`: `cycle 0 (film) glass lifted during sip.3: expected 0.0711308410792374 to be greater than 0.22`. First fails on the merge of Sal's `b5a45067`.
+  7. `tests/faces.config.test.ts`, "the same seed and input give the same faces as before the move": bytes 62,933,041 against the pinned 62,933,051. First fails on the merge of the faces' `f10af3e2`.
+  8. `tests/livesound.loader.test.ts`, "gives every line of the shipped list its timing": first fails on the merge of the sound's `b7330004`.
+  9. `tests/ui.portraits.test.ts`: `vince head width 281/512: expected 0.548828125 to be greater than or equal to 0.55`. First fails on the merge of Sal's `b5a45067` (cause on that merge not yet read; on the tip the cause is Vince's picture as the joiner drew it in `df15152f`).
+- The joiner's miss, said plainly: single files were run after each merge, the whole unit project only at the end, so nine came out together. No tip is pushed.
+- `474ca190` is on the remote as `agent/whole-game-scratch-474ca190` for Sal's builder's runs (asked by him at 3:03 PM MT); it is not the join's tip and is taken down after the push.
