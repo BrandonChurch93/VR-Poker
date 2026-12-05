@@ -11,7 +11,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { STAND_IN_MARK, markStandIn } from "../src/core/parts";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { KINDS, makeThing, setPictureT, system } from "../src/scenes/table";
-import { BUILT_PARTS, FLAGGED_PARTS, buildTable, disposeTable } from "../src/scenes/table/draw";
+import { BUILT_PARTS, FLAGGED_PARTS, buildTable, disposeTable, SHOP_DRAWN_PARTS } from "../src/scenes/table/draw";
 
 const FRAME = { diagnostic: "none" } as FrameInfo;
 const TABLE_PARTS = ["table.table", "table.felt", "table.rail", "table.the-line", "table.chairs", "table.side-table", "table.side-crate"];
@@ -39,13 +39,17 @@ const stageOf = (tier: Stage["tier"]) => {
   const ctx = { clock: clockNumbers(), config } as Ctx;
   return { stage, ctx, root };
 };
-/** The world of picture T with one more thing of every kind that T does not show, so that every kind is drawn. */
+/**
+ * The world of picture T with one more thing of every kind that T does not show, so that every kind the table
+ * draws is drawn. The nine kinds whose model the shop has built are left out: the table makes no shape for them
+ * and fails by name if asked to (rulings B500 (1) and B522 (5); tests/table.shopdraws.test.ts holds that side).
+ */
 const everyKind = () => {
   const world = emptyWorld(config, 1987);
   setPictureT(world.things);
   const shown = new Set(world.things.list.map((t) => t.kind));
   let n = 0;
-  for (const kind of Object.keys(KINDS)) if (!shown.has(kind)) makeThing(world.things, kind, [0.6 + 0.01 * n++, 0.9, 0.8], { id: `built.${kind}` });
+  for (const kind of Object.keys(KINDS)) if (!shown.has(kind) && !SHOP_DRAWN_PARTS.has(KINDS[kind].part)) makeThing(world.things, kind, [0.6 + 0.01 * n++, 0.9, 0.8], { id: `built.${kind}` });
   return world;
 };
 /** The flags found under a root: the part each marked object is flagged as. */

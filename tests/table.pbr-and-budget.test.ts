@@ -309,9 +309,9 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
       const { stage, ctx } = makeStageAndCtx(tier);
       const world = emptyWorld(config, 1987);
       setPictureT(world.things);
-      // Also spawn a loose bill and a dart so every single prop kind in KINDS is visible and audited.
+      // Also spawn a loose bill so every prop kind the table draws is visible and audited. (A dart stood here
+      // too until the darts became the shop's to draw: rulings B500 (1) and B522 (5), tests/table.shopdraws.test.ts.)
       makeThing(world.things, "bill", [0.02, 0.7405, 0.04], { id: "audit.bill" });
-      makeThing(world.things, "dart", [0.65, 0.75, 0.78], { id: "audit.dart" });
 
       await buildTable(stage, ctx);
       system.draw?.(world, FRAME);
