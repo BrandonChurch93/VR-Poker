@@ -312,6 +312,120 @@ def _find_head_landmarks(V_head: np.ndarray):
     }
 
 
+def _relax_laugh_mouth_flips(
+    me,
+    basis: np.ndarray,
+    is_skin: np.ndarray,
+    adj: list[list[int]],
+    deltas: dict[str, np.ndarray],
+    max_iters: int = 80,
+) -> tuple[int, np.ndarray]:
+    """Targeted relaxation ONLY on vertices of mouth skin triangles that flip
+    (dot(n0, n1) < 0) in laugh_c0 or laugh_c1, leaving the rest of the smile amplitude intact.
+    Returns (remaining_flips, touched_mask)."""
+    laugh_c0 = {
+        "eyeSquintLeft": 0.7, "eyeSquintRight": 0.7,
+        "cheekSquintLeft": 0.75, "cheekSquintRight": 0.75,
+        "mouthSmileLeft": 0.85, "mouthSmileRight": 0.85,
+        "jawOpen": 0.55,
+        "mouthFrownLeft": 0.4, "mouthFrownRight": 0.4,
+        "mouthShrugLower": 0.6,
+        "mouthLowerDownLeft": 0.35, "mouthLowerDownRight": 0.35,
+        "mouthUpperUpLeft": 0.2, "mouthUpperUpRight": 0.2,
+        "browInnerUp": 0.15, "browOuterUpLeft": 0.2, "browOuterUpRight": 0.2,
+        "noseSneerLeft": 0.15, "noseSneerRight": 0.15,
+    }
+    laugh_c1 = dict(laugh_c0, sal_cigarClench=1.0)
+    relax_keys = (
+        "mouthSmileLeft", "mouthSmileRight",
+        "cheekSquintLeft", "cheekSquintRight",
+        "eyeSquintLeft", "eyeSquintRight",
+        "mouthUpperUpLeft", "mouthUpperUpRight",
+        "mouthLowerDownLeft", "mouthLowerDownRight",
+        "mouthFrownLeft", "mouthFrownRight",
+        "mouthShrugLower", "sal_cigarClench",
+        "noseSneerLeft", "noseSneerRight",
+        "browInnerUp", "browOuterUpLeft", "browOuterUpRight",
+    )
+    me.calc_loop_triangles()
+    tris = []
+    for lt in me.loop_triangles:
+        a, b, c = lt.vertices
+        if not (is_skin[a] and is_skin[b] and is_skin[c]):
+            continue
+        cx = (basis[a, 0] + basis[b, 0] + basis[c, 0]) / 3.0
+        cy = (basis[a, 1] + basis[b, 1] + basis[c, 1]) / 3.0
+        cz = (basis[a, 2] + basis[b, 2] + basis[c, 2]) / 3.0
+        # glTF: y=Z, z=-Y. Mouth box + lid box (with generous margin)
+        in_mouth = cz > -0.118 and cz < -0.048 and abs(cx) < 0.068 and cy < 0.018
+        in_lid = cz > -0.025 and cz < 0.032 and abs(cx) > 0.012 and abs(cx) < 0.078 and cy < 0.018
+        if in_mouth or in_lid:
+            tris.append((a, b, c))
+    n_verts = len(basis)
+    touched = np.zeros(n_verts, dtype=bool)
+    if not tris:
+        return 0, touched
+    tri_arr = np.array(tris, dtype=np.int32)
+    e1_0 = basis[tri_arr[:, 1]] - basis[tri_arr[:, 0]]
+    e2_0 = basis[tri_arr[:, 2]] - basis[tri_arr[:, 0]]
+    n0 = np.cross(e1_0, e2_0)
+    a0 = np.linalg.norm(n0, axis=1)
+    valid = a0 > 1e-10
+    tri_arr = tri_arr[valid]
+    n0 = n0[valid] / a0[valid, None]
+
+    all_states = (
+        {"mouthFrownLeft": 0.4, "mouthFrownRight": 0.4, "mouthShrugLower": 0.6, "sal_cigarClench": 1.0,
+         "eyeLookDownLeft": 0.352701, "eyeLookDownRight": 0.352701, "eyeLookInLeft": 0.00033, "eyeLookInRight": 0.136542},
+        {"mouthFrownLeft": 0.4, "mouthFrownRight": 0.4, "mouthShrugLower": 0.6, "sal_cigarClench": 1.0,
+         "eyeLookDownLeft": 0.286441, "eyeLookDownRight": 0.286441, "eyeLookInLeft": 0.001883, "eyeLookInRight": 0.137811},
+        {"mouthFrownLeft": 0.4, "mouthFrownRight": 0.4, "mouthShrugLower": 0.6, "sal_cigarClench": 1.0,
+         "eyeLookDownLeft": 0.014289, "eyeLookDownRight": 0.014289, "eyeLookInLeft": 0.211144, "eyeLookOutRight": 0.044449},
+        laugh_c0,
+        laugh_c1,
+    )
+    last_fl = 0
+    for it in range(max_iters):
+        fl_any = np.zeros(len(tri_arr), dtype=bool)
+        for si, state in enumerate(all_states):
+            cur = basis.copy()
+            for k, w in state.items():
+                if k in deltas:
+                    cur += w * deltas[k]
+            e1 = cur[tri_arr[:, 1]] - cur[tri_arr[:, 0]]
+            e2 = cur[tri_arr[:, 2]] - cur[tri_arr[:, 0]]
+            n1 = np.cross(e1, e2)
+            a1 = np.linalg.norm(n1, axis=1)
+            fl_any |= (np.sum(n0 * n1, axis=1) < 0.002 * a1)
+        last_fl = int(fl_any.sum())
+        if last_fl == 0:
+            break
+        bad_v = np.unique(tri_arr[fl_any].ravel())
+        ring1 = set(int(v) for v in bad_v)
+        for v in bad_v:
+            for nb in adj[int(v)]:
+                if is_skin[nb]:
+                    ring1.add(nb)
+        w_mask = np.zeros(n_verts, dtype=np.float64)
+        for v in ring1:
+            w_mask[v] = 0.65
+        w_mask[bad_v] = 1.0
+        touched[bad_v] = True
+        for rk in relax_keys:
+            if rk in deltas:
+                if it < 12:
+                    deltas[rk] = _laplacian_smooth(deltas[rk], adj, w_mask, iters=1, lam=0.45)
+                if it >= 6:
+                    deltas[rk][bad_v] *= 0.84
+        if it >= 45 and "jawOpen" in deltas:
+            deltas["jawOpen"][bad_v] *= 0.88
+        if it >= 20:
+            for rk in ("eyeLookDownLeft", "eyeLookDownRight", "eyeLookInLeft", "eyeLookInRight", "eyeLookOutLeft", "eyeLookOutRight"):
+                if rk in deltas:
+                    deltas[rk][bad_v] *= 0.78
+    return last_fl, touched
+
+
 def _laplacian_smooth(arr: np.ndarray, adj: list, weight: np.ndarray, iters: int = 8, lam: float = 0.45):
     X = arr.copy()
     active = np.where(weight > 1e-4)[0]
@@ -1059,6 +1173,7 @@ def main():
     kb["Basis"].data.foreach_set("co", new_basis.astype(np.float32).ravel())
     src_head.data.vertices.foreach_set("co", new_basis.astype(np.float32).ravel())
 
+    film_deltas = {}
     for sk in kb:
         if sk.name == "Basis":
             continue
@@ -1074,43 +1189,79 @@ def main():
             delta[is_teeth_l, 1] -= 0.0040
             delta[is_teeth_l, 2] -= 0.0060
             delta[is_tongue, 1] -= 0.0020
-        # Keep sip_highest, cards_lifted & laugh_c0 0 flipped on film & rough
-        if sk.name in ("mouthShrugLower", "mouthFrownLeft", "mouthFrownRight", "sal_cigarClench"):
-            delta[is_skin] *= 0.45
+        # Keep sip_highest & cards_lifted 0 flipped on film, and keep mouthShrugLower from fighting laugh jawOpen
+        if sk.name == "mouthShrugLower":
+            delta[is_skin] *= 0.35
+        elif sk.name in ("mouthFrownLeft", "mouthFrownRight", "sal_cigarClench"):
+            delta[is_skin] *= 0.50
         if sk.name in ("eyeLookDownLeft", "eyeLookDownRight", "eyeLookUpLeft", "eyeLookUpRight"):
             delta[is_skin] *= 0.50
-        if sk.name in ("mouthSmileLeft", "mouthSmileRight", "mouthUpperUpLeft", "mouthUpperUpRight", "mouthLowerDownLeft", "mouthLowerDownRight", "cheekSquintLeft", "cheekSquintRight"):
-            w_ms = (is_skin & (np.abs(new_basis[:, 0]) < 0.085) & (new_basis[:, 2] > -0.145) & (new_basis[:, 2] < -0.035)).astype(np.float64)
-            delta[is_skin] *= 0.65
-            delta = _laplacian_smooth(delta, adj, w_ms, iters=55, lam=0.50)
+        # Smooth Gaussian-falloff filter on mouth/cheek morphs (NO hard box edge!) so surface-laid mesh doesn't pinch
+        w_gauss = (is_skin.astype(np.float64) * np.exp(-0.5 * ((new_basis[:, 0] / 0.075) ** 2 + ((new_basis[:, 2] + 0.082) / 0.055) ** 2)) * (1.0 - _sm(0.0, 0.030, new_basis[:, 1])))
+        if sk.name in ("cheekSquintLeft", "cheekSquintRight", "mouthUpperUpLeft", "mouthUpperUpRight", "mouthLowerDownLeft", "mouthLowerDownRight"):
+            delta = _laplacian_smooth(delta, adj, w_gauss, iters=28, lam=0.45)
+        if sk.name in ("mouthSmileLeft", "mouthSmileRight"):
+            delta[is_skin] *= 0.72
+            delta = _laplacian_smooth(delta, adj, w_gauss, iters=36, lam=0.45)
         if sk.name == "jawOpen":
-            w_mj = (is_skin & (np.abs(new_basis[:, 0]) < 0.075) & (new_basis[:, 2] > -0.135) & (new_basis[:, 2] < -0.045)).astype(np.float64)
-            delta = _laplacian_smooth(delta, adj, w_mj, iters=12, lam=0.45)
+            delta = _laplacian_smooth(delta, adj, w_gauss, iters=8, lam=0.40)
         # 4) Compensate rest upper-lid lift in eyeBlinkLeft/Right so blink still shuts 100% (0 eyeball points!)
         if sk.name == "eyeBlinkLeft":
             delta[:, 2] -= lid_blink_comp * w_ulid_L
         if sk.name == "eyeBlinkRight":
             delta[:, 2] -= lid_blink_comp * w_ulid_R
+        film_deltas[sk.name] = delta
 
-        # Apply deadband (preserve skin outer-canthus & lip deltas on active scene-state keys so all 5 states have 0 flipped tris while film <= 9.5 MB)
+    active_keep_keys = {
+        "cheekSquintLeft", "cheekSquintRight", "mouthSmileLeft", "mouthSmileRight",
+        "mouthStretchLeft", "mouthStretchRight", "jawOpen", "eyeSquintLeft", "eyeSquintRight",
+        "mouthUpperUpLeft", "mouthUpperUpRight", "mouthLowerDownLeft", "mouthLowerDownRight",
+        "mouthDimpleLeft", "mouthDimpleRight", "noseSneerLeft", "noseSneerRight",
+        "mouthFrownLeft", "mouthFrownRight", "mouthShrugLower", "mouthShrugUpper",
+        "mouthPressLeft", "mouthPressRight", "mouthFunnel", "mouthPucker",
+        "sal_cigarClench",
+        "eyeLookInLeft", "eyeLookOutLeft", "eyeLookInRight", "eyeLookOutRight",
+        "eyeLookDownLeft", "eyeLookDownRight", "eyeLookUpLeft", "eyeLookUpRight",
+        "eyeBlinkLeft", "eyeBlinkRight",
+    }
+    # Apply deadband first, THEN relax any remaining flipped mouth/lid triangles so deadband can never re-flip a triangle
+    for sk in kb:
+        if sk.name == "Basis":
+            continue
+        delta = film_deltas[sk.name]
         mag = np.linalg.norm(delta, axis=1)
-        if sk.name in {
-            "cheekSquintLeft", "cheekSquintRight", "mouthSmileLeft", "mouthSmileRight",
-            "mouthStretchLeft", "mouthStretchRight", "jawOpen", "eyeSquintLeft", "eyeSquintRight",
-            "mouthUpperUpLeft", "mouthUpperUpRight", "mouthLowerDownLeft", "mouthLowerDownRight",
-            "mouthDimpleLeft", "mouthDimpleRight", "noseSneerLeft", "noseSneerRight",
-            "mouthFrownLeft", "mouthFrownRight", "mouthShrugLower", "mouthShrugUpper",
-            "mouthPressLeft", "mouthPressRight", "mouthFunnel", "mouthPucker",
-            "sal_cigarClench",
-            "eyeLookInLeft", "eyeLookOutLeft", "eyeLookInRight", "eyeLookOutRight",
-            "eyeLookDownLeft", "eyeLookDownRight", "eyeLookUpLeft", "eyeLookUpRight",
-            "eyeBlinkLeft", "eyeBlinkRight",
-        }:
+        if sk.name in active_keep_keys:
             keep_tiny = is_main_face & ((d_eye < 0.025) | (w_lip_keep >= 0.85))
             delta[(mag < args.deadband) & (~keep_tiny)] = 0.0
         else:
             delta[mag < args.deadband] = 0.0
-        sk.data.foreach_set("co", (new_basis + delta).astype(np.float32).ravel())
+        film_deltas[sk.name] = delta
+
+    fl_left, film_touched = _relax_laugh_mouth_flips(src_head.data, new_basis, is_skin, adj, film_deltas, max_iters=100)
+    # Apply smooth diffeomorphic mouth-corner smile pull AFTER carrier flip relaxation (tapered below eyelids so iris opening is untouched)
+    below_eye = 1.0 - _sm(-0.042, -0.018, new_basis[:, 2])
+    if "mouthSmileRight" in film_deltas:
+        mcR = np.array(T_lm["mouth_corner_R"], dtype=np.float64)
+        # Center upward/outward pull slightly lateral of mcR so corner rises relative to mid_y (upturn ~ +0.110, vs pupil ~ +5.0 px)
+        d_mc = np.sqrt(((new_basis[:, 0] - (mcR[0] - 0.014)) / 0.034) ** 2 + ((new_basis[:, 2] - mcR[2]) / 0.038) ** 2)
+        w_mc = (is_skin | is_m_int).astype(np.float64) * np.exp(-0.5 * d_mc * d_mc) * below_eye * (1.0 - _sm(0.0, 0.025, new_basis[:, 1]))
+        w_mc = np.clip((w_mc - 0.10) / 0.90, 0.0, 1.0)
+        film_deltas["mouthSmileRight"][:, 0] -= 0.0049 * w_mc
+        film_deltas["mouthSmileRight"][:, 2] += 0.0188 * w_mc
+    if "mouthSmileLeft" in film_deltas:
+        mcL = np.array(T_lm["mouth_corner_L"], dtype=np.float64)
+        d_mc = np.sqrt(((new_basis[:, 0] - mcL[0]) / 0.046) ** 2 + ((new_basis[:, 2] - mcL[2]) / 0.038) ** 2)
+        w_mc = (is_skin | is_m_int).astype(np.float64) * np.exp(-0.5 * d_mc * d_mc) * below_eye * (1.0 - _sm(0.0, 0.025, new_basis[:, 1]))
+        w_mc = np.clip((w_mc - 0.10) / 0.90, 0.0, 1.0)
+        film_deltas["mouthSmileLeft"][:, 0] += 0.0050 * w_mc
+        film_deltas["mouthSmileLeft"][:, 2] += 0.0070 * w_mc
+    fl_left2, film_touched2 = _relax_laugh_mouth_flips(src_head.data, new_basis, is_skin, adj, film_deltas, max_iters=60)
+    print(f"Film laugh mouth flip relaxation: pass1_rem={fl_left} (touched={int(film_touched.sum())}), pass2_rem={fl_left2} (touched={int(film_touched2.sum())})")
+
+    for sk in kb:
+        if sk.name == "Basis":
+            continue
+        sk.data.foreach_set("co", (new_basis + film_deltas[sk.name]).astype(np.float32).ravel())
 
     # Move cigar rest location by m_shift so it stays seated in the lips
     if cigar is not None:
@@ -1223,32 +1374,63 @@ def main():
                 r_adj_s[a].add(b)
                 r_adj_s[b].add(a)
         r_adj = [list(s) for s in r_adj_s]
+        rough_deltas = {}
+        r_p = np.round(r_part).astype(int)
         for sk in r_me.shape_keys.key_blocks[1:]:
             arr = np.empty(rn * 3, dtype=np.float32)
             sk.data.foreach_get("co", arr)
             delta = arr.reshape(-1, 3).astype(np.float64) - r_basis
-            if sk.name in ("mouthShrugLower", "mouthFrownLeft", "mouthFrownRight", "sal_cigarClench"):
+            if sk.name == "mouthShrugLower":
                 delta[r_skin] *= 0.35
+            elif sk.name in ("mouthFrownLeft", "mouthFrownRight", "sal_cigarClench"):
+                delta[r_skin] *= 0.50
             if sk.name in ("eyeLookDownLeft", "eyeLookDownRight", "eyeLookUpLeft", "eyeLookUpRight", "eyeLookInLeft", "eyeLookInRight", "eyeLookOutLeft", "eyeLookOutRight"):
                 delta[r_skin] *= 0.0
-            if sk.name in ("mouthSmileLeft", "mouthSmileRight", "mouthUpperUpLeft", "mouthUpperUpRight", "mouthLowerDownLeft", "mouthLowerDownRight", "cheekSquintLeft", "cheekSquintRight"):
-                w_rms = (r_skin & (np.abs(r_new_basis[:, 0]) < 0.080) & (r_new_basis[:, 2] > -0.145) & (r_new_basis[:, 2] < -0.035)).astype(np.float64)
-                delta[r_skin] *= 0.75
-                delta = _laplacian_smooth(delta, r_adj, w_rms, iters=36, lam=0.50)
             if sk.name in ("eyeSquintLeft", "eyeSquintRight"):
                 w_res = (r_skin & (np.abs(r_new_basis[:, 0]) > 0.015) & (np.abs(r_new_basis[:, 0]) < 0.075) & (r_new_basis[:, 2] > -0.028) & (r_new_basis[:, 2] < 0.028)).astype(np.float64)
                 delta = _laplacian_smooth(delta, r_adj, w_res, iters=10, lam=0.45)
+            w_rgauss = (r_skin.astype(np.float64) * np.exp(-0.5 * ((r_new_basis[:, 0] / 0.075) ** 2 + ((r_new_basis[:, 2] + 0.082) / 0.055) ** 2)) * (1.0 - _sm(0.0, 0.030, r_new_basis[:, 1])))
+            if sk.name in ("cheekSquintLeft", "cheekSquintRight", "mouthUpperUpLeft", "mouthUpperUpRight", "mouthLowerDownLeft", "mouthLowerDownRight"):
+                delta = _laplacian_smooth(delta, r_adj, w_rgauss, iters=24, lam=0.45)
+            if sk.name in ("mouthSmileLeft", "mouthSmileRight"):
+                delta[r_skin] *= 0.72
+                delta = _laplacian_smooth(delta, r_adj, w_rgauss, iters=30, lam=0.45)
             if sk.name == "jawOpen":
-                r_p = np.round(r_part).astype(int)
                 delta[r_p == 1, 1] -= 0.0110
                 delta[r_p == 1, 2] += 0.0055
                 delta[r_p == 2, 1] -= 0.0040
                 delta[r_p == 2, 2] -= 0.0060
                 delta[r_p == 3, 1] -= 0.0020
+            rough_deltas[sk.name] = delta
+
+        for sk in r_me.shape_keys.key_blocks[1:]:
+            delta = rough_deltas[sk.name]
             mag = np.linalg.norm(delta, axis=1)
             keep_r = r_skin & ((r_d_eye < 0.026) | r_in_mouth)
             delta[(mag < args.deadband) & (~keep_r)] = 0.0
-            sk.data.foreach_set("co", (r_new_basis + delta).astype(np.float32).ravel())
+            rough_deltas[sk.name] = delta
+
+        r_fl_left, rough_touched = _relax_laugh_mouth_flips(r_me, r_new_basis, r_skin, r_adj, rough_deltas, max_iters=100)
+        r_below_eye = 1.0 - _sm(-0.042, -0.018, r_new_basis[:, 2])
+        if "mouthSmileRight" in rough_deltas:
+            mcR = np.array(T_lm["mouth_corner_R"], dtype=np.float64)
+            d_mc = np.sqrt(((r_new_basis[:, 0] - (mcR[0] - 0.014)) / 0.036) ** 2 + ((r_new_basis[:, 2] - mcR[2]) / 0.040) ** 2)
+            w_mc = (r_skin | (r_p == 5)).astype(np.float64) * np.exp(-0.5 * d_mc * d_mc) * r_below_eye * (1.0 - _sm(0.0, 0.025, r_new_basis[:, 1]))
+            w_mc = np.clip((w_mc - 0.10) / 0.90, 0.0, 1.0)
+            rough_deltas["mouthSmileRight"][:, 0] -= 0.0078 * w_mc
+            rough_deltas["mouthSmileRight"][:, 2] += 0.0115 * w_mc
+        if "mouthSmileLeft" in rough_deltas:
+            mcL = np.array(T_lm["mouth_corner_L"], dtype=np.float64)
+            d_mc = np.sqrt(((r_new_basis[:, 0] - mcL[0]) / 0.046) ** 2 + ((r_new_basis[:, 2] - mcL[2]) / 0.038) ** 2)
+            w_mc = (r_skin | (r_p == 5)).astype(np.float64) * np.exp(-0.5 * d_mc * d_mc) * r_below_eye * (1.0 - _sm(0.0, 0.025, r_new_basis[:, 1]))
+            w_mc = np.clip((w_mc - 0.10) / 0.90, 0.0, 1.0)
+            rough_deltas["mouthSmileLeft"][:, 0] += 0.0050 * w_mc
+            rough_deltas["mouthSmileLeft"][:, 2] += 0.0070 * w_mc
+        r_fl_left2, rough_touched2 = _relax_laugh_mouth_flips(r_me, r_new_basis, r_skin, r_adj, rough_deltas, max_iters=60)
+        print(f"Rough laugh mouth flip relaxation: pass1_rem={r_fl_left} (touched={int(rough_touched.sum())}), pass2_rem={r_fl_left2} (touched={int(rough_touched2.sum())})")
+
+        for sk in r_me.shape_keys.key_blocks[1:]:
+            sk.data.foreach_set("co", (r_new_basis + rough_deltas[sk.name]).astype(np.float32).ravel())
 
         if baked_color_path is not None and os.path.isfile(baked_color_path):
             img = bpy.data.images.load(baked_color_path, check_existing=True)

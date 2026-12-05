@@ -89,6 +89,30 @@ def measure_fat_2d(rest_arr: np.ndarray, L_pt=None, R_pt=None, ipd: float | None
         pass
 
     eyes_r = m.measure_eyes(rest_arr, L_pt, R_pt, ipd)
+    # B955 (2): horizontal iris diameter over distance between the two iris centres (IOD = IPD)
+    iris_diams = []
+    for pt in (L_pt, R_pt):
+        px, py = int(round(pt[0])), int(round(pt[1]))
+        h_img, w_img = L_img.shape
+        y0, y1 = max(0, py - 2), min(h_img, py + 3)
+        x0, x1 = max(0, int(px - 0.28 * ipd)), min(w_img, int(px + 0.28 * ipd))
+        row = L_img[y0:y1, x0:x1].mean(axis=0)
+        cx_loc = int(np.clip(px - x0, 0, len(row) - 1))
+        # Dark iris center vs bright sclera flanks
+        dark_val = float(np.percentile(row[max(0, cx_loc - 3) : min(len(row), cx_loc + 4)], 25))
+        bright_val = float(np.percentile(row, 88))
+        thresh = 0.5 * (dark_val + bright_val)
+        # Walk left and right from cx_loc while below thresh
+        li = cx_loc
+        while li > 0 and row[li] < thresh:
+            li -= 1
+        ri = cx_loc
+        while ri < len(row) - 1 and row[ri] < thresh:
+            ri += 1
+        iris_diams.append(float(max(1, ri - li)))
+    iris_diam_px = float(np.mean(iris_diams))
+    iris_diam_over_iod = float(iris_diam_px / max(ipd, 1.0))
+
     iris_d_ipd = 0.243  # Sal iris diameter / IPD (~17.5 mm / 72 mm)
     lid_cover = float(np.clip(1.0 - eyes_r["eye_open_ipd"] / iris_d_ipd, 0.0, 1.0))
 
@@ -97,6 +121,8 @@ def measure_fat_2d(rest_arr: np.ndarray, L_pt=None, R_pt=None, ipd: float | None
 
     return {
         "ipd_px": float(ipd),
+        "iris_diam_px": iris_diam_px,
+        "iris_diam_over_iod": iris_diam_over_iod,
         "nose_w_px": nose_w,
         "nose_w_wings_px": nose_w_wings,
         "cheek_w_px": w_cheek,
@@ -134,6 +160,7 @@ def main():
         ("nose_w_over_face_w", "Nose width / face width (old grad)", ".3f"),
         ("mouth_w_over_cheek_w", "Mouth-row width / cheekbone width", ".3f"),
         ("lid_cover_of_iris_rest", "Lid cover of iris at rest", ".3f"),
+        ("iris_diam_over_iod", "Iris diameter / IOD (B955)", ".3f"),
         ("lower_lip_height_ipd", "Lower lip height (IPD)", ".3f"),
     ]
     for key, label, fmt in rows:
