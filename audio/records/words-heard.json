@@ -68187,6 +68187,106 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:39 PM MT",
    "file": "out/work/sound/rest-cuts/G3.07.take1/G3.07.wav"
+  },
+  "3846b38669b754f2b928aac78972e415f1f2b864de9e00c09c036178051b226c:small.en": {
+   "text": "Keep it coming, pal! That's laundry money!",
+   "words": [
+    {
+     "w": "Keep",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.849
+    },
+    {
+     "w": "it",
+     "start": 0.3,
+     "end": 0.48,
+     "p": 0.993
+    },
+    {
+     "w": "coming,",
+     "start": 0.48,
+     "end": 0.9,
+     "p": 0.956
+    },
+    {
+     "w": "pal!",
+     "start": 1.32,
+     "end": 1.32,
+     "p": 0.844
+    },
+    {
+     "w": "That's",
+     "start": 1.72,
+     "end": 1.96,
+     "p": 0.991
+    },
+    {
+     "w": "laundry",
+     "start": 1.96,
+     "end": 2.28,
+     "p": 0.929
+    },
+    {
+     "w": "money!",
+     "start": 2.28,
+     "end": 2.7,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:41 PM MT",
+   "file": "audio/voice/source/G3.12.take1.wav"
+  },
+  "03637f05528e1afccac8e7abd35d473b6fb913e84bd8b290d8a1e9672d31bc79:small.en": {
+   "text": "Keep it coming, pal! That's laundry money!",
+   "words": [
+    {
+     "w": "Keep",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.845
+    },
+    {
+     "w": "it",
+     "start": 0.3,
+     "end": 0.48,
+     "p": 0.993
+    },
+    {
+     "w": "coming,",
+     "start": 0.48,
+     "end": 0.9,
+     "p": 0.961
+    },
+    {
+     "w": "pal!",
+     "start": 1.32,
+     "end": 1.32,
+     "p": 0.849
+    },
+    {
+     "w": "That's",
+     "start": 1.72,
+     "end": 1.96,
+     "p": 0.991
+    },
+    {
+     "w": "laundry",
+     "start": 1.96,
+     "end": 2.28,
+     "p": 0.932
+    },
+    {
+     "w": "money!",
+     "start": 2.28,
+     "end": 2.7,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:41 PM MT",
+   "file": "out/work/sound/rest-cuts/G3.12.take1/G3.12.wav"
   }
  },
  "rows": {
@@ -96030,6 +96130,56 @@
    "listenFirst": false,
    "by": "the second hearing",
    "when": "Dec 5, 2026, 2:39 PM MT"
+  },
+  "G3.12": {
+   "id": "G3.12",
+   "piece": "rest9",
+   "take": "G3.12.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Keep it coming, pal! That's laundry money!",
+   "cut": {
+    "file": "audio/voice/source/G3.12.take1.wav",
+    "start": 0,
+    "end": 3.02
+   },
+   "sha256": "03637f05528e1afc",
+   "first": {
+    "model": "small.en",
+    "heard": "Keep it coming, pal! That's laundry money!",
+    "pass": true,
+    "want": [
+     "keep",
+     "it",
+     "coming",
+     "pal",
+     "thats",
+     "laundry",
+     "money"
+    ],
+    "got": [
+     "keep",
+     "it",
+     "coming",
+     "pal",
+     "thats",
+     "laundry",
+     "money"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:41 PM MT"
   }
  }
 }

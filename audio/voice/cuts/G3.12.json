@@ -1,0 +1,293 @@
+{
+ "id": "G3.12",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "G3.12",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G3.12.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[delighted, greedy] Keep it coming, pal! That's laundry money!",
+ "scene": {
+  "file": "audio/voice/source/G3.12.take1.wav",
+  "start": 0,
+  "end": 3.02
+ },
+ "seconds": 3.02,
+ "words": {
+  "start": 0.08,
+  "end": 3.12
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.072,
+   "end": 0.08
+  },
+  {
+   "c": "K",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "c": "e",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "c": "e",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "c": "p",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "c": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "c": "i",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "t",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "c": "c",
+   "start": 0.56,
+   "end": 0.613
+  },
+  {
+   "c": "o",
+   "start": 0.613,
+   "end": 0.667
+  },
+  {
+   "c": "m",
+   "start": 0.667,
+   "end": 0.72
+  },
+  {
+   "c": "i",
+   "start": 0.72,
+   "end": 0.773
+  },
+  {
+   "c": "n",
+   "start": 0.773,
+   "end": 0.827
+  },
+  {
+   "c": "g",
+   "start": 0.827,
+   "end": 0.88
+  },
+  {
+   "c": ",",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": " ",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "c": "p",
+   "start": 1.04,
+   "end": 1.147
+  },
+  {
+   "c": "a",
+   "start": 1.147,
+   "end": 1.253
+  },
+  {
+   "c": "l",
+   "start": 1.253,
+   "end": 1.36
+  },
+  {
+   "c": "!",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "c": " ",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "c": "T",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "c": "h",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "c": "a",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "c": "t",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "c": "'",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "c": "s",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "c": " ",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "c": "l",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "c": "a",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "c": "u",
+   "start": 2.08,
+   "end": 2.144
+  },
+  {
+   "c": "n",
+   "start": 2.144,
+   "end": 2.208
+  },
+  {
+   "c": "d",
+   "start": 2.208,
+   "end": 2.272
+  },
+  {
+   "c": "r",
+   "start": 2.272,
+   "end": 2.336
+  },
+  {
+   "c": "y",
+   "start": 2.336,
+   "end": 2.4
+  },
+  {
+   "c": " ",
+   "start": 2.4,
+   "end": 2.56
+  },
+  {
+   "c": "m",
+   "start": 2.56,
+   "end": 2.608
+  },
+  {
+   "c": "o",
+   "start": 2.608,
+   "end": 2.656
+  },
+  {
+   "c": "n",
+   "start": 2.656,
+   "end": 2.704
+  },
+  {
+   "c": "e",
+   "start": 2.704,
+   "end": 2.752
+  },
+  {
+   "c": "y",
+   "start": 2.752,
+   "end": 2.8
+  },
+  {
+   "c": "!",
+   "start": 2.8,
+   "end": 3.12
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Keep",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "w": "it",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "w": "coming,",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "w": "pal!",
+   "start": 1.04,
+   "end": 1.36
+  },
+  {
+   "w": "That's",
+   "start": 1.68,
+   "end": 1.92
+  },
+  {
+   "w": "laundry",
+   "start": 2,
+   "end": 2.4
+  },
+  {
+   "w": "money!",
+   "start": 2.56,
+   "end": 2.8
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"pal!\" (score 0.069, at 1.047 to 1.309 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "03637f05528e1afc",
+  "sound": {
+   "from": 0.02,
+   "to": 2.9
+  },
+  "firstWordAfterSound": 0.06
+ }
+}
