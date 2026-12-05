@@ -13,7 +13,7 @@ import { drawnOnMove } from "./onmove";
 import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
 import { builtState } from "../sal/built";
-import { heldBy, type GlassRow, type HeldBody, type HeldNow } from "../men/holds";
+import { heldBy, mayCarryGlass, sipHomeTicks, type GlassRow, type HeldBody, type HeldNow } from "../men/holds";
 import { levelLiquidOf, levelLiquidRoom } from "./level";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
@@ -1403,7 +1403,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const glass = list.find((t) => t && t.id === `glass.${name}`);
       const state = world.men?.[name];
       if (!man || !glass || !state || !frame || !Number.isFinite(frame.tick)) return;
-      if (state.action !== "sip" && !(state.cut === true && state.cutOf?.action === "sip")) return;
+      if (!mayCarryGlass(state, frame.tick, sipHomeTicks(name))) return;
       if (glass.where !== "table" || glass.data.on !== "felt" || tiltOf(glass) >= 0.25) return;
       const now = nowOf(man);
       const row = rowOf(now, man.clips.get(now.name)?.steps);

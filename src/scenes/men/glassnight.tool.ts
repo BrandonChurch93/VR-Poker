@@ -15,7 +15,12 @@
 //     from the tick before (mm, and degrees of turn). 0 = the glass leaves and comes home with the hand.
 //   - A CUT: a set-down that is not the sip's own (the game's action is no longer that sip, or the man's step is
 //     before the row's `back`). The glass's own move in that tick, against the largest move of the glass in one
-//     tick while carried through a whole sip of that man in this run (the fastest tick of a whole sip).
+//     tick of a whole sip of that man in this run (the fastest tick of a whole sip): its pick-up's tick, the
+//     ticks it is carried, and its set-down's tick. Until the lead's B772 (Dec 5, 2026) the pick-up's and the
+//     set-down's ticks were left out, and the bar asked of a cut what no whole sip does: on a local merge with
+//     Sal's 5f4c65b4 a whole sip of his moved the glass 216.2 mm in its pick-up's tick (the hold itself 206.5 mm
+//     in that one drawn step of his clip) and 215.5 mm at the most in the ticks between, and a cut at that same
+//     step, going home by it, moved it the same 216.2 mm and was counted faster than a whole sip.
 //   - For every sip that lifts the glass: the tilt of the glass (its axis from upright) at the step the tool
 //     found the rim nearest the lips (`rimToLipsStep` of holds.measured.json; Sal has none) and at the most; the
 //     ticks at which the whiskey's level top would stand over the rim's lowest point (`crossesRim`, level.ts;
@@ -23,7 +28,11 @@
 //   - THE FAN'S FACES AGAINST THE SEAT (B505: the table's cards are the game's cards, with their faces): at every
 //     tick a card of the man's fan stands in his left hand (its middle within FAN_IN_HAND_M of `body.holds.L`),
 //     whether its face is turned to the side of the seat's eye place (SEAT_EYE, the place the proofs are drawn
-//     from), and how far from edge-on at the most (0 = seen on its edge, 90 = seen square on). Measured, no bar.
+//     from), and how far from edge-on at the most (0 = seen on its edge, 90 = seen square on). And for every card
+//     of a man that the game has not turned face up (`data.faceUp`; in his fan, in his row, on its way), drawn by
+//     the table: the angle between its face's normal and the line from the card to each tested place of the
+//     box the player's eye may be in (SEAT_HEAD_BOX, holds.ts; the lead's B737: the eye place, the eight
+//     corners, the middle of the forward face).
 //   - The time of the four draws (the three men and the table) at the first 300 ticks of the first seed at
 //     which the game has a card in Vince's fan and in Donnie's, and the mean over every tick of that night (node,
 //     no renderer: the scenes' own work only).
@@ -31,7 +40,12 @@
 // THE BARS OF --check (B708 4)
 //   1. no pick-up and no set-down (a cut's too) with a jump of JUMP_MM or more, or of JUMP_DEG or more;
 //   2. no cut whose tick moves the glass farther than the fastest tick of a whole sip of that man (with no whole
-//      sip of his in the run there is nothing to measure against, and a cut does not pass).
+//      sip of his in the run there is nothing to measure against, and a cut does not pass);
+//   3. no card of a man that the game has not turned face up with its face's normal within FACE_DEG of the line
+//      to any tested place of SEAT_HEAD_BOX (the lead's rule B723: before the showdown no card of a man may be
+//      readable from the seat, nor from any place the player's head can reach in the seat's box);
+//   4. no such card with its face turned to the seat's eye place at all (under FACE_BACK_DEG to it), nor to any
+//      other tested place of the box (the lead's B772).
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -54,13 +68,16 @@ import { builtState as builtVinceState, builtVince } from "../vince/built";
 import vinceGlass from "../vince/built/glass.json";
 import { joinVince } from "../vince/built/man";
 import { VINCE } from "../vince/character";
+import { FACE_AWAY_DEGREES, FACE_BACK_DEGREES, faceToSeat, SEAT_HEAD_BOX, SEAT_HEAD_PLACES } from "./holds";
 
 export const JUMP_MM = 5;
 export const JUMP_DEG = 1;
+export const FACE_DEG = FACE_AWAY_DEGREES;
+export const FACE_BACK_DEG = FACE_BACK_DEGREES;
 /** A card of a fan that stands in the hand has its middle this near the man's left hold, at the most (as tests/join.oneglass.test.ts). */
 const FAN_IN_HAND_M = 0.15;
 /** The seat's eye place, as the proofs are drawn from it (pipeline/look/bench/men_glass_holds/). */
-const SEAT_EYE = new THREE.Vector3(0, 1.2, 0.9);
+const SEAT_EYE = new THREE.Vector3(...SEAT_HEAD_BOX.eye);
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "..", "..", "..");
@@ -191,6 +208,16 @@ interface PerMan {
   faceTicks: number;
   faceMost: number;
   faceMostAt: string;
+  /** Ticks with a card of his, not turned face up by the game, whose face's normal is within FACE_DEG of the line to a tested place of the seat's box; the least angle and where. */
+  nearTicks: number;
+  /** Ticks with such a card's face under FACE_BACK_DEG to the seat's eye place itself; to any tested place. */
+  eyeTicks: number;
+  backTicks: number;
+  nearLeast: number;
+  nearLeastAt: string;
+  /** The least way, in metres, from the seat's eye place to the plane of such a card (the eye is behind the plane; past it the face is in front of the eye), and where. */
+  planeLeast: number;
+  planeLeastAt: string;
   begun: number;
   sips: Sip[];
   leave: Leave[];
@@ -201,7 +228,7 @@ const range = (a: readonly number[], d = 2): string => (a.length ? `${Math.min(.
 const median = (a: readonly number[]): number => (a.length ? [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)] : NaN);
 
 const scene = await sceneOf();
-const all = Object.fromEntries(MEN.map((m) => [m, { fanTicks: 0, faceTicks: 0, faceMost: 0, faceMostAt: "", begun: 0, sips: [], leave: [], back: [] } as PerMan])) as Record<Man, PerMan>;
+const all = Object.fromEntries(MEN.map((m) => [m, { fanTicks: 0, faceTicks: 0, faceMost: 0, faceMostAt: "", nearTicks: 0, eyeTicks: 0, backTicks: 0, nearLeast: 180, nearLeastAt: "", planeLeast: Infinity, planeLeastAt: "", begun: 0, sips: [], leave: [], back: [] } as PerMan])) as Record<Man, PerMan>;
 const times: number[] = [];
 let nightMs = 0;
 let nightTicks = 0;
@@ -257,18 +284,41 @@ try {
         const holdL = scene.man[m].body.holds.L;
         let inHand = false;
         let most = -1;
+        let near = false;
+        let toEyeNow = false;
+        let toPlaceNow = false;
         for (const t of world.things.list) {
-          if (t.kind !== "card" || t.data.seat !== m || t.data.spot !== "fan") continue;
+          if (t.kind !== "card" || t.data.seat !== m || t.data.faceUp === true || t.data.spot === "deck" || t.data.spot === "discards" || t.where === "away") continue;
           const row = cardRows.indexOf(t.id);
           if (row < 0) continue;
           everyCard.getMatrixAt(row, C);
           C.decompose(cp, cq, sc);
+          if (sc.x === 0 && sc.y === 0 && sc.z === 0) continue;
+          // A card's face looks along its own +y (`faceOf`, cards.ts).
+          const cos = face.set(0, 1, 0).applyQuaternion(cq).dot(toEye.copy(SEAT_EYE).sub(cp).normalize());
+          const toSeat = faceToSeat([cp.x, cp.y, cp.z], [face.x, face.y, face.z]);
+          if (toSeat.degrees < FACE_DEG) near = true;
+          if (toSeat.degrees < FACE_BACK_DEG) toPlaceNow = true;
+          if ((Math.acos(Math.max(-1, Math.min(1, cos))) * 180) / Math.PI < FACE_BACK_DEG) toEyeNow = true;
+          if (toSeat.degrees < all[m].nearLeast) {
+            all[m].nearLeast = toSeat.degrees;
+            all[m].nearLeastAt = `seed ${seed} tick ${world.tick}, ${t.id} in the spot "${String(t.data.spot)}", ${world.men[m].action}, to the place ${toSeat.place} [${SEAT_HEAD_PLACES[toSeat.place].map((v) => v.toFixed(2)).join(", ")}]`;
+          }
+          // How far the eye is behind the card's plane: the head would have to move at least this far to see the face at all.
+          const behind = -face.dot(toEye.copy(SEAT_EYE).sub(cp));
+          if (behind < all[m].planeLeast) {
+            all[m].planeLeast = behind;
+            all[m].planeLeastAt = `seed ${seed} tick ${world.tick}, ${t.id} in the spot "${String(t.data.spot)}", ${world.men[m].action}`;
+          }
+          if (t.data.spot !== "fan") continue;
           holdL.updateWorldMatrix(true, false);
           if (cp.distanceTo(hl.setFromMatrixPosition(holdL.matrixWorld)) > FAN_IN_HAND_M) continue;
           inHand = true;
-          // A card's face looks along its own +y (`faceOf`, cards.ts).
-          most = Math.max(most, face.set(0, 1, 0).applyQuaternion(cq).dot(toEye.copy(SEAT_EYE).sub(cp).normalize()));
+          most = Math.max(most, cos);
         }
+        if (near) all[m].nearTicks += 1;
+        if (toEyeNow) all[m].eyeTicks += 1;
+        if (toPlaceNow) all[m].backTicks += 1;
         if (!inHand) continue;
         all[m].fanTicks += 1;
         if (most > 0) {
@@ -319,12 +369,16 @@ try {
             s.leave.push(at);
             if (s.cur) s.cur.lifted = true;
           }
-          if (heldNow && s.held && s.cur) s.cur.fastest = Math.max(s.cur.fastest, glassMm);
+          // The pick-up's tick and the carried ticks; a whole sip's own set-down's tick below.
+          if (heldNow && s.cur) s.cur.fastest = Math.max(s.cur.fastest, glassMm);
           if (!heldNow && s.held) {
             const cut = !sipping || !row || now!.step < row.back || (s.cur !== null && s.cur.since !== a.actionSince);
             s.back.push({ ...at, back: row ? row.back : null, cut });
             const last = s.sips.filter((x) => x.lifted).at(-1);
-            if (last && last.end === "") last.end = cut ? "cut" : "whole";
+            if (last && last.end === "") {
+              last.end = cut ? "cut" : "whole";
+              if (!cut) last.fastest = Math.max(last.fastest, glassMm);
+            }
           }
         }
         if (heldNow && s.cur && now) {
@@ -382,19 +436,24 @@ for (const m of men) {
   const wholeSips = a.sips.filter((x) => x.lifted && x.end === "whole");
   const fastest = wholeSips.length ? Math.max(...wholeSips.map((x) => x.fastest)) : null;
   const cuts = a.back.filter((b) => b.cut);
-  const fast = cuts.filter((b) => fastest === null || b.glassMm > fastest).map((b) => `cut moves the glass ${b.glassMm.toFixed(1)} mm in one tick (${where(b)})`);
+  const fast = cuts.filter((b) => fastest === null || b.glassMm > fastest).map((b) => `cut moves the glass ${b.glassMm.toFixed(3)} mm in one tick (${where(b)})`);
   console.log(
     `${m} (${tier}, seeds ${seeds.join(", ")}): pick-ups ${a.leave.length}, set-downs ${a.back.length} (cuts ${cuts.length}); a jump of ${JUMP_MM} mm or ${JUMP_DEG} degree or more at ${jumps.length}; ` +
-      `the fastest tick of a whole sip ${fastest === null ? "none: no whole sip in the run" : fastest.toFixed(1) + " mm"}; cuts that move the glass farther in their tick: ${fast.length} of ${cuts.length}`,
+      `the fastest tick of a whole sip ${fastest === null ? "none: no whole sip in the run" : fastest.toFixed(3) + " mm"}; cuts that move the glass farther in their tick: ${fast.length} of ${cuts.length}`,
   );
   console.log(`    the fan: a card in his left hand at ${a.fanTicks} ticks; a face turned to the seat's side at ${a.faceTicks} of them${a.faceTicks > 0 ? `, at the most ${a.faceMost.toFixed(1)} degrees off edge-on (${a.faceMostAt})` : ""}`);
+  console.log(`    his cards not turned face up by the game: a face's normal within ${FACE_DEG} degrees of the line to one of the ${SEAT_HEAD_PLACES.length} tested places of the seat's box at ${a.nearTicks} ticks; the least angle ${a.nearLeast.toFixed(1)} degrees (${a.nearLeastAt || "no card drawn"})`);
+  console.log(`    the seat's eye place is at the least ${(a.planeLeast * 1000).toFixed(0)} mm behind the plane of such a card (${a.planeLeastAt || "no card drawn"})`);
+  console.log(`    such a card's face under ${FACE_BACK_DEG} degrees to the seat's eye place itself at ${a.eyeTicks} ticks; to any of the ${SEAT_HEAD_PLACES.length} tested places at ${a.backTicks} ticks`);
+  if (a.backTicks > 0) failures.push(`${m}: a card not turned face up has its face turned to a tested place of the seat's box (under ${FACE_BACK_DEG} degrees to it; the least ${a.nearLeast.toFixed(1)}) at ${a.backTicks} ticks, to the eye place itself at ${a.eyeTicks}`);
+  if (a.nearTicks > 0) failures.push(`${m}: a card not turned face up shows its face within ${FACE_DEG} degrees of the line to a tested place of the seat's box at ${a.nearTicks} ticks`);
   for (const line of [...jumps.slice(0, listMost), ...(jumps.length > listMost ? [`... and ${jumps.length - listMost} more jumps`] : []), ...fast.slice(0, listMost), ...(fast.length > listMost ? [`... and ${fast.length - listMost} more cuts`] : [])]) console.log(`    ${line}`);
   if (jumps.length > 0) failures.push(`${m}: ${jumps.length} pick-ups or set-downs with a jump of ${JUMP_MM} mm or ${JUMP_DEG} degree or more`);
   if (fast.length > 0) failures.push(`${m}: ${fast.length} cuts move the glass farther in their tick than the fastest tick of a whole sip`);
 }
 if (times.length > 0)
   console.log(`the four draws (the three men and the table), seed ${seeds[0]}, the first ${times.length} ticks with a card in Vince's fan and in Donnie's: median ${median(times).toFixed(3)} ms, worst ${Math.max(...times).toFixed(3)} ms, mean ${(times.reduce((x, y) => x + y, 0) / times.length).toFixed(3)} ms; every tick of that night (${nightTicks}): mean ${(nightMs / Math.max(1, nightTicks)).toFixed(3)} ms (node, nothing rendered)`);
-if (failures.length === 0) console.log(`men:glassnight: every pick-up and set-down under ${JUMP_MM} mm and ${JUMP_DEG} degree, and no cut faster than a whole sip's fastest tick`);
+if (failures.length === 0) console.log(`men:glassnight: every pick-up and set-down under ${JUMP_MM} mm and ${JUMP_DEG} degree, no cut faster than a whole sip's fastest tick, and no face of a man's card within ${FACE_DEG} degrees of the line to a tested place of the seat's box nor turned to one at all (under ${FACE_BACK_DEG})`);
 else {
   console.log(`men:glassnight: ${failures.length} bars not met`);
   for (const f of failures) console.log(`  ${f}`);
