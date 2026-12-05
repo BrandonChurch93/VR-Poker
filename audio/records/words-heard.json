@@ -67363,6 +67363,230 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:36 PM MT",
    "file": "out/work/sound/rest-cuts/G4.24.take1/G4.24.wav"
+  },
+  "cf37892ede36a9bfb18176753c4c27f3f7d1e0627b395c668dd80ea8ed1b0d71:small.en": {
+   "text": "What did I do? I didn't do anything!",
+   "words": [
+    {
+     "w": "What",
+     "start": 0,
+     "end": 1.34,
+     "p": 0.638
+    },
+    {
+     "w": "did",
+     "start": 1.34,
+     "end": 1.46,
+     "p": 0.978
+    },
+    {
+     "w": "I",
+     "start": 1.46,
+     "end": 1.6,
+     "p": 0.979
+    },
+    {
+     "w": "do?",
+     "start": 1.6,
+     "end": 1.98,
+     "p": 0.993
+    },
+    {
+     "w": "I",
+     "start": 2.4,
+     "end": 2.74,
+     "p": 0.99
+    },
+    {
+     "w": "didn't",
+     "start": 2.74,
+     "end": 3.02,
+     "p": 0.995
+    },
+    {
+     "w": "do",
+     "start": 3.02,
+     "end": 3.16,
+     "p": 0.997
+    },
+    {
+     "w": "anything!",
+     "start": 3.16,
+     "end": 3.68,
+     "p": 0.983
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:36 PM MT",
+   "file": "audio/voice/source/G4.24.take1.remake.wav"
+  },
+  "cf37892ede36a9bfb18176753c4c27f3f7d1e0627b395c668dd80ea8ed1b0d71:medium.en": {
+   "text": "What did I do? I didn't do anything!",
+   "words": [
+    {
+     "w": "What",
+     "start": 0,
+     "end": 1.34,
+     "p": 0.499
+    },
+    {
+     "w": "did",
+     "start": 1.34,
+     "end": 1.48,
+     "p": 0.986
+    },
+    {
+     "w": "I",
+     "start": 1.48,
+     "end": 1.64,
+     "p": 0.976
+    },
+    {
+     "w": "do?",
+     "start": 1.64,
+     "end": 2,
+     "p": 0.997
+    },
+    {
+     "w": "I",
+     "start": 2.42,
+     "end": 2.74,
+     "p": 0.99
+    },
+    {
+     "w": "didn't",
+     "start": 2.74,
+     "end": 3.06,
+     "p": 0.997
+    },
+    {
+     "w": "do",
+     "start": 3.06,
+     "end": 3.22,
+     "p": 0.997
+    },
+    {
+     "w": "anything!",
+     "start": 3.22,
+     "end": 3.66,
+     "p": 0.984
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:36 PM MT",
+   "file": "audio/voice/source/G4.24.take1.remake.wav"
+  },
+  "eab4fd223375d5453b1f07aa8d5f30ae0a9a4793d797fbb916055defd0ff72e8:small.en": {
+   "text": "What did I do? I didn't do anything!",
+   "words": [
+    {
+     "w": "What",
+     "start": 0,
+     "end": 1.34,
+     "p": 0.652
+    },
+    {
+     "w": "did",
+     "start": 1.34,
+     "end": 1.46,
+     "p": 0.977
+    },
+    {
+     "w": "I",
+     "start": 1.46,
+     "end": 1.6,
+     "p": 0.981
+    },
+    {
+     "w": "do?",
+     "start": 1.6,
+     "end": 1.98,
+     "p": 0.993
+    },
+    {
+     "w": "I",
+     "start": 2.4,
+     "end": 2.74,
+     "p": 0.989
+    },
+    {
+     "w": "didn't",
+     "start": 2.74,
+     "end": 3.02,
+     "p": 0.994
+    },
+    {
+     "w": "do",
+     "start": 3.02,
+     "end": 3.16,
+     "p": 0.997
+    },
+    {
+     "w": "anything!",
+     "start": 3.16,
+     "end": 3.68,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:36 PM MT",
+   "file": "out/work/sound/rest-cuts/G4.24.take1.remake/G4.24.wav"
+  },
+  "eab4fd223375d5453b1f07aa8d5f30ae0a9a4793d797fbb916055defd0ff72e8:medium.en": {
+   "text": "What did I do? I didn't do anything!",
+   "words": [
+    {
+     "w": "What",
+     "start": 0.7,
+     "end": 1.34,
+     "p": 0.467
+    },
+    {
+     "w": "did",
+     "start": 1.34,
+     "end": 1.48,
+     "p": 0.985
+    },
+    {
+     "w": "I",
+     "start": 1.48,
+     "end": 1.64,
+     "p": 0.979
+    },
+    {
+     "w": "do?",
+     "start": 1.64,
+     "end": 2,
+     "p": 0.997
+    },
+    {
+     "w": "I",
+     "start": 2.42,
+     "end": 2.74,
+     "p": 0.99
+    },
+    {
+     "w": "didn't",
+     "start": 2.74,
+     "end": 3.06,
+     "p": 0.996
+    },
+    {
+     "w": "do",
+     "start": 3.06,
+     "end": 3.22,
+     "p": 0.997
+    },
+    {
+     "w": "anything!",
+     "start": 3.22,
+     "end": 3.66,
+     "p": 0.98
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:36 PM MT",
+   "file": "out/work/sound/rest-cuts/G4.24.take1.remake/G4.24.wav"
   }
  },
  "rows": {
