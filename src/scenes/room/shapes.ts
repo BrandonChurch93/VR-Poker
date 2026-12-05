@@ -24,6 +24,15 @@ import {
   fanTasselMaterial,
 } from "./fan";
 import { BULB_HDR_GAIN, buildLampGeometries, lampDomeInsideY, lampInsideMaterial, lampShadeMaterial } from "./lamp";
+import {
+  MERGED_BAKED_PROP_NAMES,
+  ROOM_MERGE_DEFAULT,
+  mergeBakedPropsGeometry,
+  mergeLampGlowGeometry,
+  mergedBakedPropsMaterial,
+  mergedLampGlowMaterial,
+  type MergedBakedPropName,
+} from "./merge";
 import { lampPlaces } from "./room";
 import {
   beadsRailMaterial,
@@ -284,7 +293,15 @@ const finiteOr = (v: number, fallback: number): number => (Number.isFinite(v) ? 
 const clamp = (v: number, lo: number, hi: number, fallback = lo): number => (Number.isNaN(v) ? fallback : Math.min(hi, Math.max(lo, v)));
 const safeTickOf = (tick: number): number => (Number.isFinite(tick) ? clamp(tick, -1e12, 1e12, 0) : 0);
 
-export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, light: RoomLight | null = null): RoomDrawing => {
+export const buildRoomShapes = (
+  stage: Stage,
+  ctx: Ctx,
+  shapes: RoomShapes,
+  light: RoomLight | null = null,
+  options?: { mergeDraws?: boolean },
+): RoomDrawing => {
+  const roomMergeSearch = typeof location !== "undefined" ? new URLSearchParams(location.search).get("roomMerge") : null;
+  const mergeDraws = options?.mergeDraws ?? (ROOM_MERGE_DEFAULT || roomMergeSearch === "1");
   const hz = ctx.clock.tickHz;
   const plainColour = new THREE.Color(LIGHT.colour);
   const flagColour = new THREE.Color(STAND_IN_COLOUR);
@@ -419,11 +436,41 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   // joined as they are and not one point changes. The joined mesh hangs under the part of its first object and keeps
   // every object's name; an object that is alone in its material, or is not at the room's origin, stays as it was.
   const stillByMaterial = new Map<THREE.Material, THREE.Mesh[]>();
+  const mergedPropSet = new Set<string>(mergeDraws && baked ? MERGED_BAKED_PROP_NAMES : []);
+  const mergedPropEntries: { name: MergedBakedPropName; geometry: THREE.BufferGeometry; mesh: THREE.Mesh }[] = [];
   for (const name of ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"]) {
+    if (mergedPropSet.has(name)) {
+      const from = shapes.meshes.get(name) as THREE.Mesh;
+      const geom =
+        name === "room.crates"
+          ? reshapeCratesGeometry(from.geometry)
+          : name === "room.phone"
+            ? buildPhoneGeometry(stage.tier, from.geometry)
+            : from.geometry;
+      const tmp = new THREE.Mesh(geom, plain);
+      from.getWorldPosition(tmp.position);
+      if (tmp.position.lengthSq() === 0 && from.geometry.getAttribute("uv") !== undefined) {
+        mergedPropEntries.push({ name: name as MergedBakedPropName, geometry: geom, mesh: tmp });
+        continue;
+      }
+      if (geom !== from.geometry) geom.dispose();
+    }
     const mesh = take(name);
     const list = stillByMaterial.get(mesh.material as THREE.Material) ?? [];
     list.push(mesh);
     stillByMaterial.set(mesh.material as THREE.Material, list);
+  }
+  if (mergedPropEntries.length > 0) {
+    const mergedGeo = mergeBakedPropsGeometry(mergedPropEntries);
+    for (const entry of mergedPropEntries) {
+      if (entry.geometry !== shapes.meshes.get(entry.name)?.geometry) entry.geometry.dispose();
+    }
+    const mergedMat = mergedBakedPropsMaterial(stage.tier, bakedUniforms);
+    bakedOf.set("mergedProps", mergedMat);
+    const mergedMesh = new THREE.Mesh(mergedGeo, mergedMat);
+    mergedMesh.receiveShadow = true;
+    mergedMesh.name = mergedPropEntries.map((e) => e.name).join("+");
+    parts[SHAPE_PARTS[mergedPropEntries[0].name]].add(mergedMesh);
   }
   for (const list of stillByMaterial.values()) {
     const joinable = list.length > 1 && list.every((m) => m.position.lengthSq() === 0 && m.receiveShadow === list[0].receiveShadow);
@@ -502,17 +549,28 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const lampGeoms = buildLampGeometries(stage.tier, (shapes.meshes.get("room.lamp") as THREE.Mesh).geometry, lampRimY);
   const enamel = lampShadeMaterial(stage.tier, lampRimY);
   const enamelUniforms = (enamel as unknown as { uniforms: { uLampLevel: { value: number } } }).uniforms;
-  const insideGlow = lampInsideMaterial(lampRimY);
+  const insideGlow = mergeDraws ? null : lampInsideMaterial(lampRimY);
+  const mergedLampGlow = mergeDraws ? mergedLampGlowMaterial(lampRimY) : null;
   const outerShade = take("room.lamp", enamel);
   outerShade.geometry = lampGeoms.outer;
-  const inside = take("room.lamp", insideGlow.material);
-  inside.name = "room.lamp.inside";
-  inside.geometry = lampGeoms.inside;
-  const bulbMesh = take("room.lamp.bulb", bulbGlow.material);
-  bulbMesh.geometry = lampGeoms.bulb;
-  for (const mesh of [outerShade, inside, bulbMesh]) {
-    mesh.position.set(0, 0, 0);
-    swinging.add(mesh);
+  outerShade.position.set(0, 0, 0);
+  swinging.add(outerShade);
+  let mergedLampGlowMesh: THREE.Mesh | null = null;
+  if (mergedLampGlow) {
+    mergedLampGlowMesh = new THREE.Mesh(mergeLampGlowGeometry(lampGeoms.inside, lampGeoms.bulb), mergedLampGlow.material);
+    mergedLampGlowMesh.name = "room.lamp.inside+bulb";
+    mergedLampGlowMesh.position.set(0, 0, 0);
+    swinging.add(mergedLampGlowMesh);
+  } else {
+    const inside = take("room.lamp", insideGlow!.material);
+    inside.name = "room.lamp.inside";
+    inside.geometry = lampGeoms.inside;
+    const bulbMesh = take("room.lamp.bulb", bulbGlow.material);
+    bulbMesh.geometry = lampGeoms.bulb;
+    for (const mesh of [inside, bulbMesh]) {
+      mesh.position.set(0, 0, 0);
+      swinging.add(mesh);
+    }
   }
   const pullMat = pullCordMaterial(stage.tier, lampRimY);
   const pullUniforms = (pullMat as unknown as { uniforms: { uCordTarget: { value: THREE.Vector3 } } }).uniforms;
@@ -711,8 +769,14 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
     lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame);
     bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, BULB_HDR_GAIN, lampLevel));
-    insideGlow.uniforms.uLampLevel.value = lampLevel;
-    insideGlow.uniforms.flagged.value = flagged ? 1 : 0;
+    if (insideGlow) {
+      insideGlow.uniforms.uLampLevel.value = lampLevel;
+      insideGlow.uniforms.flagged.value = flagged ? 1 : 0;
+    }
+    if (mergedLampGlow) {
+      mergedLampGlow.uniforms.uLampLevel.value = lampLevel;
+      mergedLampGlow.uniforms.flagged.value = flagged ? 1 : 0;
+    }
     tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.neon.tubeWhenOff, 1, neonLevel));
     tubeGlow.uniforms.uNeonLevel.value = neonLevel;
     tubeGlow.uniforms.uFlagged.value = flagged ? 1 : 0;
@@ -727,6 +791,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       lampGeoms.outer,
       lampGeoms.inside,
       lampGeoms.bulb,
+      ...(mergedLampGlowMesh ? [mergedLampGlowMesh.geometry] : []),
       fanRod.geometry,
       rotor.geometry,
       ...(fanTassel ? [fanTassel.geometry] : []),
@@ -743,7 +808,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       fanRotorMat,
       ...(fanTasselMat ? [fanTasselMat] : []),
       enamel,
-      insideGlow.material,
+      ...(insideGlow ? [insideGlow.material] : []),
+      ...(mergedLampGlow ? [mergedLampGlow.material] : []),
       pullMat,
       ...(phoneCradleMat ? [phoneCradleMat] : []),
       beadsRailMat,

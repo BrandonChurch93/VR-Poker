@@ -3476,7 +3476,7 @@ uniform float uShelfTopY;`,
 
 const calendarTextures = new Map<number, THREE.DataTexture>();
 
-const calendarTexture = (tier: Tier): THREE.DataTexture => {
+export const calendarTexture = (tier: Tier): THREE.DataTexture => {
   const width = tier === "rough" ? 128 : 256;
   const height = tier === "rough" ? 208 : 416;
   const cached = calendarTextures.get(width);
