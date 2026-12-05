@@ -48,7 +48,8 @@ import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
 import { FACE_AWAY_DEGREES, faceToSeat } from "../src/scenes/men/holds";
 import { readTheList } from "../src/sound/testing/listread";
-import { FAN_WAY_TICKS } from "../src/scenes/table/cards";
+import { FAN_WAY_TICKS, wayFromOf, wayShareOf } from "../src/scenes/table/cards";
+import { drawnOnMove } from "../src/scenes/table/onmove";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
 import { joinVince } from "../src/scenes/vince/built/man";
 import { VINCE } from "../src/scenes/vince/character";
@@ -292,6 +293,107 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
         }
         console.log(`MEASURED rough, seed ${SEED}, tick ${at.tick} (${man} has a card in the middle of a way): the ${rows.size} cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number ${most}`);
         expect(most, `tick ${at.tick}: the same places`).toBe(0);
+      }
+    } finally {
+      scene.dispose();
+    }
+  }, 300000);
+
+  // A CARD THAT HAS LEFT A HAND TAKES NONE OF THE HAND'S LATER STEPS (the lead's B960 (2)). A card that left a
+  // man's fan on a path (a fold, a discard, a gather from the hand) is drawn at its path's place moved by what
+  // the built hand is away from the world's hand, as much as is left of its way (cards.ts, `rideWayPose`).
+  // That offset is now the hand's as it was on the tick the card left it (`data.fanAt`; draw.ts, `holdLThen`),
+  // so it is the same on every tick of the way, however the hand goes meanwhile. MEASURED before, on the
+  // list-read night of seed 2 with the holds' 08a649a8 and Sal's c77db17f merged: card.37 stepped 60.5 mm at
+  // tick 45264, six ticks out of Vince's fan, 11/17 of his left hold's step of 31.6 mm in it.
+  it("a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none", async () => {
+    await readTheList();
+    const scene = await sceneOf();
+    try {
+      const m = new THREE.Matrix4();
+      const placesAt = (world: World): Map<string, number[]> => {
+        scene.draw(world, SEED);
+        const out = new Map<string, number[]>();
+        const rows = scene.cards.userData.rows as string[];
+        for (let r = 0; r < scene.cards.count; r++) {
+          scene.cards.getMatrixAt(r, m);
+          out.set(rows[r]!, [...m.elements]);
+        }
+        return out;
+      };
+      const holds: Record<Man, THREE.Object3D> = { Sal: builtSalState().man!.body.holds.L, Vince: builtVinceState().man!.body.holds.L as THREE.Object3D, Donnie: builtDonnieState().man!.body.holds.L as THREE.Object3D };
+      const drawn = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const world: World = drawn.engine.world;
+      // Per card and leaving tick: the offset of the built hand that is drawn (what is drawn less the path's
+      // place, over the share of the way that is left), and the hold's place, on the tick before.
+      const was = new Map<string, { offset: THREE.Vector3; hold: THREE.Vector3 }>();
+      const leavings = new Set<string>();
+      const men = new Set<string>();
+      let read = 0;
+      let offsetMost = 0;
+      let offsetMostAt = "";
+      let holdMost = 0;
+      let holdMostAt = "";
+      const stills: { tick: number; rows: Map<string, number[]>; id: string }[] = [];
+      for (let i = 0; i < 20000 && !world.game.over; i++) {
+        drawn.engine.step(1);
+        const rows = placesAt(world);
+        const now = new Map<string, { offset: THREE.Vector3; hold: THREE.Vector3 }>();
+        for (const t of world.things.list) {
+          if (t.kind !== "card" || t.where === "away") continue;
+          const from = wayFromOf(t);
+          if (!from || from.at === null || !(from.seat in holds)) continue;
+          const onMove = drawnOnMove(world, t, world.tick);
+          if (onMove?.hidden) continue;
+          const share = onMove ? (onMove.way ?? 0) : wayShareOf(t);
+          const row = rows.get(t.id);
+          if (!row || share < 0.2) continue;
+          const base = onMove ? onMove.p : t.p;
+          const key = `${t.id}|${from.at}`;
+          const offset = new THREE.Vector3((row[12]! - base[0]) / share, (row[13]! - base[1]) / share, (row[14]! - base[2]) / share);
+          const hold = holds[from.seat as Man].getWorldPosition(new THREE.Vector3());
+          now.set(key, { offset, hold });
+          const b = was.get(key);
+          if (b) {
+            read += 1;
+            leavings.add(key);
+            men.add(from.seat);
+            const d = offset.distanceTo(b.offset);
+            if (d > offsetMost) {
+              offsetMost = d;
+              offsetMostAt = `${t.id} at tick ${world.tick}, out of ${from.seat}'s fan since tick ${from.at}`;
+            }
+            const h = hold.distanceTo(b.hold);
+            if (h > holdMost) {
+              holdMost = h;
+              holdMostAt = `${from.seat}'s left hold at tick ${world.tick}, ${t.id} out of his fan since tick ${from.at}`;
+            }
+            if (stills.length < 3 && world.tick - from.at >= 6 && h > 0.005 && !stills.some((x) => x.id.endsWith(`|${from.seat}`))) stills.push({ tick: world.tick, rows, id: `${t.id}|${from.seat}` });
+          }
+        }
+        was.clear();
+        for (const [k, v] of now) was.set(k, v);
+      }
+      console.log(
+        `MEASURED rough, seed ${SEED}, the first ${world.tick} ticks drawn at every tick: ${leavings.size} cards that left a fan on a path (${[...men].sort().join(", ")}), ${read} ticks of them read: the drawn hand's offset changed ${(offsetMost * 1000).toFixed(3)} mm in a tick at the most (${offsetMostAt}); the man's left hold itself went ${(holdMost * 1000).toFixed(1)} mm in a tick at the most meanwhile (${holdMostAt})`,
+      );
+      expect(leavings.size, "cards that left a fan on a path").toBeGreaterThan(10);
+      expect(holdMost, "the hold itself went in a tick while a card was on its way from it").toBeGreaterThan(0.02);
+      expect(offsetMost, `the drawn hand's offset changed in a tick: ${offsetMostAt}`).toBeLessThan(0.0005);
+      // The same night stepped with nothing drawn, and drawn at those ticks alone (B818, 3).
+      expect(stills.length, "ticks with a card six ticks or more out of a hand whose hold went on that tick").toBeGreaterThan(0);
+      const stepped = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      for (const still of stills.sort((a, b) => a.tick - b.tick)) {
+        while (stepped.engine.world.tick < still.tick) stepped.engine.step(1);
+        const rows = placesAt(stepped.engine.world);
+        let most = 0;
+        for (const [id, row] of rows) {
+          const b = still.rows.get(id);
+          expect(b, `tick ${still.tick}: ${id} drawn in both`).toBeDefined();
+          for (let k = 0; k < 16; k++) most = Math.max(most, Math.abs(row[k]! - b![k]!));
+        }
+        console.log(`MEASURED rough, seed ${SEED}, tick ${still.tick} (${still.id.replace("|", ", out of the fan of ")}): the ${rows.size} cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number ${most}`);
+        expect(most, `tick ${still.tick}: the same places`).toBe(0);
       }
     } finally {
       scene.dispose();
