@@ -677,9 +677,18 @@ export const marksPeanut = (samples, rate) => {
   ];
 };
 
-/** (4) Vince's laugh, C6.21: "one unbroken run of at least 0.3 s; no silence of 0.3 s or more between the cut's first and its last sound; the cut no longer than 4 s" (kit/addenda/013, section 3.5; the 3 s of addendum 012 is gone by the manager's word). */
+/**
+ * (4) Vince's laugh, C6.21. kit/addenda/013, section 3.5, gave: "one unbroken run of at least 0.3 s; no silence of
+ * 0.3 s or more between the cut's first and its last sound; the cut no longer than 4 s". The ninth owner's brief
+ * (Job 1, Dec 4, 2026) gives: the longest unbroken run at least 0.8 s; no silence of 0.3 s or more; the cut at
+ * least 1.2 s and no longer than 4 s. The brief's numbers are the ones read here.
+ */
 export const marksLaugh = (samples, rate) => {
-  const M = NOTE_MARKS.laugh;
+  // The marks as Brandon's word of Dec 4, 2026 has them (kit/notes/brief-sound-ninth-owner.md, Job 1; changed by
+  // the sound's ninth owner, whom the brief gives this one function): the longest unbroken run at least 0.8 s (it
+  // was 0.3 s: the take of Dec 2 passed that mark with runs of 0.52 s, and he heard "heh (pause) heh (pause)"),
+  // and the cut at least 1.2 s long. The silence (under 0.3 s) and the longest cut (4 s) stand as kit/addenda/013 gave them.
+  const M = { ...NOTE_MARKS.laugh, runMinSeconds: 0.8, minSeconds: 1.2 };
   const runs = soundRuns(samples, rate, NOTE_MARKS.runJoinSeconds, NOTE_MARKS.runWithinDb, RUNS_BY.level);
   const longest = runs.reduce((t, r) => Math.max(t, r.end - r.start), 0);
   const gaps = runs.slice(1).map((r, i) => r.start - runs[i].end);
@@ -688,7 +697,7 @@ export const marksLaugh = (samples, rate) => {
   return [
     { name: "laugh: one unbroken run", pass: longest >= M.runMinSeconds - 1e-9, value: longest, detail: `the longest unbroken run is ${f(longest)} s (at least ${M.runMinSeconds} s asked); ${runs.length} run${runs.length === 1 ? "" : "s"}: ${runWords(runs)}; counted in slices of 10 ms within ${NOTE_MARKS.runWithinDb} dB of the loudest slice, ${RUNS_BY.level}, dips under ${NOTE_MARKS.runJoinSeconds} s joined` },
     { name: "laugh: no silence inside", pass: widest < M.silenceMaxSeconds - 1e-9, value: widest, detail: `the widest silence between the first and the last sound is ${f(widest)} s (under ${M.silenceMaxSeconds} s asked)${gaps.length ? `; the silences: ${gaps.map((g) => f(g)).join(", ")} s` : ""}` },
-    { name: "laugh: length", pass: seconds <= M.maxSeconds + 1e-9, value: seconds, detail: `the cut is ${f(seconds, 3)} s long (no longer than ${M.maxSeconds} s asked)` },
+    { name: "laugh: length", pass: seconds >= M.minSeconds - 1e-9 && seconds <= M.maxSeconds + 1e-9, value: seconds, detail: `the cut is ${f(seconds, 3)} s long (at least ${M.minSeconds} s and no longer than ${M.maxSeconds} s asked)` },
   ];
 };
 
