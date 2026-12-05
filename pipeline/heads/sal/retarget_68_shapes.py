@@ -1877,6 +1877,16 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
     nb = len(brows_verts)
     bv_out = np.asarray(brows_verts, dtype=np.float64).copy()
 
+    # Pass 20 (b) 4: Relax angry V-slope on 3D rest brows into a gentle natural arch
+    # peaking over mid-brow (ax~36mm) so 0% rest neither slants down to the nose nor peaks worriedly inward.
+    bx = np.abs(bv_out[:, 0])
+    t_inner = np.clip((0.036 - bx) / 0.024, 0.0, 1.0)
+    t_inner = t_inner * t_inner * (3.0 - 2.0 * t_inner)
+    t_mid = np.exp(-(((bx - 0.036) / 0.015) ** 2))
+    t_outer = np.clip((bx - 0.048) / 0.020, 0.0, 1.0)
+    t_outer = t_outer * t_outer * (3.0 - 2.0 * t_outer)
+    bv_out[:, 2] += 0.0026 * t_inner + 0.0018 * t_mid - 0.0010 * t_outer
+
     # Build brow mesh adjacency & open boundary loop to eliminate staircase grid notches on the clay-brow rim
     b_adj = [set() for _ in range(nb)]
     bnd_adj = [set() for _ in range(nb)]
@@ -3077,7 +3087,8 @@ def apply_pass19_laugh_smile_shapes(H):
                 mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
                 print(f"[pass19_step2] {k} max delta edit: {mx:.2f} mm")
 
-        # 5. Step 4(e): browOuterUpLeft / browOuterUpRight — brows rise and arch high at their outer ends (F1)
+        # 5. Pass 20 (b) 4: browOuterUpLeft/Right & browInnerUp — brows lift & relax into a warm jovial dome (F1),
+        # never an angry downward-sloping V, and glabella furrows relax out across 0..100%.
         for k in ("browOuterUpLeft", "browOuterUpRight"):
             if k not in shapes_dict:
                 continue
@@ -3085,41 +3096,64 @@ def apply_pass19_laugh_smile_shapes(H):
             D = D0.copy()
             sgn = 1.0 if k.endswith("Left") else -1.0
             ax = sgn * x
-            # Damp inner-brow lift so browOuterUp creates a true outer arch rather than a flat block shift
-            w_inner = (
+            # Damp only the far outer-tail spike (>52mm) while keeping mid-to-outer arch lift
+            w_outer_damp = (
                 is_skin.astype(np.float64)
-                * _sm(-0.005, 0.006, ax) * (1.0 - _sm(0.022, 0.034, ax))
-                * _sm(0.008, 0.016, z) * (1.0 - _sm(0.038, 0.056, z))
-                * (1.0 - _sm(0.004, 0.024, y))
+                * _sm(0.050, 0.062, ax) * (1.0 - _sm(0.076, 0.092, ax))
+                * _sm(0.006, 0.016, z) * (1.0 - _sm(0.046, 0.068, z))
+                * (1.0 - _sm(0.008, 0.034, y))
             )
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.45 * w_inner), D[:, 2])
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.30 * w_outer_damp), D[:, 2])
 
-            # Strong outer-brow arch lift peaking over the mid-to-outer brow (ax=38..66 mm, z=12..44 mm)
-            w_outer_arch = (
+            # Warm mid-brow dome lift peaking over the center-outer eye (ax=38 mm, z=26 mm)
+            w_mid_arch = (
                 is_skin.astype(np.float64)
-                * _sm(0.024, 0.044, ax) * (1.0 - _sm(0.068, 0.088, ax))
+                * _sm(0.016, 0.028, ax) * (1.0 - _sm(0.058, 0.074, ax))
                 * _sm(0.006, 0.016, z) * (1.0 - _sm(0.044, 0.068, z))
                 * (1.0 - _sm(0.008, 0.034, y))
             )
-            # Peak arch right around ax=52 mm, z=26 mm
-            arch_peak = np.exp(-(((ax - 0.052) / 0.020) ** 2)) * np.exp(-(((z - 0.027) / 0.018) ** 2))
-            D[:, 2] += 0.0110 * w_outer_arch * (0.45 + 0.55 * arch_peak)
-            D[:, 0] += sgn * 0.0018 * w_outer_arch * arch_peak
-            D[:, 1] -= 0.0012 * w_outer_arch * arch_peak
+            arch_peak = np.exp(-(((ax - 0.038) / 0.018) ** 2)) * np.exp(-(((z - 0.026) / 0.018) ** 2))
+            D[:, 2] += 0.0052 * w_mid_arch * (0.40 + 0.60 * arch_peak)
 
-            # Two gentle forehead expression creases above the raised outer brow
+            shapes_dict[k] = D
+            if log:
+                mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
+                print(f"[pass20_b4] {k} max delta edit: {mx:.2f} mm")
+
+        if "browInnerUp" in shapes_dict:
+            D0 = shapes_dict["browInnerUp"].copy()
+            D = D0.copy()
+            ax_abs = np.abs(x)
+            # ICT's raw browInnerUp already lifts the inner brow strongly; tame the inner-only peak
+            # so inner brow stays gently below the mid-brow arch peak (joyful dome, never worried / \).
+            w_in_tame = (
+                is_skin.astype(np.float64)
+                * (1.0 - _sm(0.018, 0.032, ax_abs))
+                * _sm(0.006, 0.016, z) * (1.0 - _sm(0.046, 0.070, z))
+                * (1.0 - _sm(0.006, 0.030, y))
+            )
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.48 * w_in_tame), D[:, 2])
+            # Relax and smooth glabella frown furrows between the brows (|x| < 18 mm, z = 12..34 mm)
+            w_glab = (
+                is_skin.astype(np.float64)
+                * (1.0 - _sm(0.012, 0.022, ax_abs))
+                * _sm(0.010, 0.018, z) * (1.0 - _sm(0.030, 0.042, z))
+                * (1.0 - _sm(-0.004, 0.016, y))
+            )
+            D[:, 1] -= 0.0014 * w_glab
+            # Two gentle horizontal forehead expression creases matching F1's laugh
             w_fh = (
                 is_skin.astype(np.float64)
-                * _sm(0.016, 0.032, ax) * (1.0 - _sm(0.064, 0.082, ax))
+                * (1.0 - _sm(0.044, 0.062, ax_abs))
                 * (1.0 - _sm(0.006, 0.028, y))
             )
             fh_cr = np.exp(-(((z - 0.045) / 0.0032) ** 2)) + 0.75 * np.exp(-(((z - 0.055) / 0.0032) ** 2))
             D[:, 1] += 0.0011 * w_fh * fh_cr
 
-            shapes_dict[k] = D
+            shapes_dict["browInnerUp"] = D
             if log:
                 mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
-                print(f"[pass19_step4e] {k} max delta edit: {mx:.2f} mm")
+                print(f"[pass20_b4] browInnerUp max delta edit: {mx:.2f} mm")
 
     _apply_to(H["verts"], H["shapes"], H["part"], faces_arr=H.get("faces"), log=True)
     if "rest0" in H and "shapes0" in H:
@@ -3163,6 +3197,26 @@ def apply_pass19_step3_rest_sculpt(H):
         # 3. Gently lift drooping underside of tip (+Z) so it does not overhang the upper lip
         w_lift = w_nose_x * np.exp(-(((z - (-0.0415)) / 0.0048) ** 2)) * _sm(-0.036, -0.050, y)
         Q[:, 2] += 0.0018 * w_lift
+
+        # --- Pass 20 (b) 4: Relaxed neutral rest brows & smooth glabella ---
+        # Gentle inner lift + mid-brow arch and glabella crease fill so 0% rest reads neutral.
+        w_rest_brow_in = (
+            (1.0 - _sm(0.024, 0.040, ax))
+            * _sm(0.010, 0.018, z) * (1.0 - _sm(0.034, 0.048, z))
+            * (1.0 - _sm(-0.002, 0.020, y))
+        )
+        w_rest_brow_mid = (
+            np.exp(-(((ax - 0.036) / 0.015) ** 2))
+            * _sm(0.010, 0.018, z) * (1.0 - _sm(0.034, 0.048, z))
+            * (1.0 - _sm(-0.002, 0.020, y))
+        )
+        Q[:, 2] += 0.0018 * w_rest_brow_in + 0.0014 * w_rest_brow_mid
+        w_rest_glab = (
+            (1.0 - _sm(0.010, 0.020, ax))
+            * _sm(0.010, 0.018, z) * (1.0 - _sm(0.030, 0.042, z))
+            * (1.0 - _sm(-0.006, 0.014, y))
+        )
+        Q[:, 1] -= 0.0014 * w_rest_glab
         # 4. Subtle bulbous fullness across tip sides (X)
         w_bulb_x = _sm(0.003, 0.009, ax) * (1.0 - _sm(0.014, 0.023, ax))
         Q[:, 0] += np.sign(x) * 0.0012 * w_bulb_x * w_cap_z * _sm(-0.036, -0.048, y)
