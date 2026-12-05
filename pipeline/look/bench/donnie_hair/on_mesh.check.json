@@ -31,6 +31,32 @@
    "seconds": 2.3,
    "hairTopMm": 175.5,
    "hairFrontYMm": -20.6,
+   "sits": {
+    "hair": {
+     "pointsUnderTheSkinByOver1Mm": 415,
+     "deepestUnderMm": 11.6,
+     "medianOffMm": 24.1,
+     "furthestOffMm": 102.6
+    },
+    "fringe": {
+     "pointsUnderTheSkinByOver1Mm": 8,
+     "deepestUnderMm": 3.3,
+     "medianOffMm": 13.4,
+     "furthestOffMm": 24.5
+    },
+    "brow_L": {
+     "pointsUnderTheSkinByOver1Mm": 0,
+     "deepestUnderMm": 0.8,
+     "medianOffMm": 2.5,
+     "furthestOffMm": 3.0
+    },
+    "brow_R": {
+     "pointsUnderTheSkinByOver1Mm": 0,
+     "deepestUnderMm": 0.8,
+     "medianOffMm": 2.5,
+     "furthestOffMm": 3.0
+    }
+   },
    "browOffTheSkinMm": [
     2.17,
     2.17
@@ -66,6 +92,32 @@
    "seconds": 1.2,
    "hairTopMm": 175.8,
    "hairFrontYMm": -20.0,
+   "sits": {
+    "hair": {
+     "pointsUnderTheSkinByOver1Mm": 161,
+     "deepestUnderMm": 15.4,
+     "medianOffMm": 23.2,
+     "furthestOffMm": 103.9
+    },
+    "fringe": {
+     "pointsUnderTheSkinByOver1Mm": 4,
+     "deepestUnderMm": 2.0,
+     "medianOffMm": 13.6,
+     "furthestOffMm": 23.5
+    },
+    "brow_L": {
+     "pointsUnderTheSkinByOver1Mm": 0,
+     "deepestUnderMm": 0.8,
+     "medianOffMm": 0.8,
+     "furthestOffMm": 3.0
+    },
+    "brow_R": {
+     "pointsUnderTheSkinByOver1Mm": 0,
+     "deepestUnderMm": 0.8,
+     "medianOffMm": 0.8,
+     "furthestOffMm": 3.0
+    }
+   },
    "browOffTheSkinMm": [
     1.81,
     1.81

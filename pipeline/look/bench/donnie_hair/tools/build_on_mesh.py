@@ -147,6 +147,21 @@ def save_glb(path, skin, parts, pictures):
                               export_all_vertex_colors=False, export_texcoords=True, export_normals=True, export_image_format="AUTO")
 
 
+def sits(skin, parts):
+    """how each piece sits on the skull: each point's distance from the skin along the skin's outward side (minus =
+    under the skin). MEASURED on the mesh given, in millimetres."""
+    out = {}
+    for nm, part in parts.items():
+        d = []
+        for q in part[0]:
+            hit, n, _, dist = skin.nearest(q)
+            d.append(dist if float((q - hit) @ n) >= 0 else -dist)
+        d = np.array(d)
+        out[nm] = dict(pointsUnderTheSkinByOver1Mm=int((d < -1.0).sum()), deepestUnderMm=round(float(-d.min()), 1) if d.min() < 0 else 0.0,
+                       medianOffMm=round(float(np.median(d)), 1), furthestOffMm=round(float(d.max()), 1))
+    return out
+
+
 def main():
     out = arg("--out", os.path.join(ROOT, "out/work/hair/on_mesh")); os.makedirs(out, exist_ok=True)
     tiers = arg("--tiers", "film,rough").split(",")
@@ -186,6 +201,7 @@ def main():
         record["tiers"][tier] = dict(counts=counts(parts, tier), seconds=round(time.time() - t1, 1),
                                      hairTopMm=round(float(parts["hair"][0][:, 2].max()), 1),
                                      hairFrontYMm=round(float(parts["hair"][0][:, 1].min()), 1),
+                                     sits=sits(skin, parts),
                                      browOffTheSkinMm=[round(float(np.mean([skin.nearest(p)[3] for p in parts[nm][0]])), 2) for nm in ("brow_L", "brow_R")])
     record["hairJson"] = dict(crownTopMm=hb.H["lump"]["crown"]["topMm"], depthToY=hb.OFF)
     record["seconds"] = round(time.time() - t0, 1)

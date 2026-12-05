@@ -28,9 +28,35 @@
      "browPoints": 540
     }
    },
-   "seconds": 3.9,
+   "seconds": 2.2,
    "hairTopMm": 175.5,
    "hairFrontYMm": -20.6,
+   "sits": {
+    "hair": {
+     "pointsUnderTheSkinByOver1Mm": 419,
+     "deepestUnderMm": 22.3,
+     "medianOffMm": 19.7,
+     "furthestOffMm": 97.7
+    },
+    "fringe": {
+     "pointsUnderTheSkinByOver1Mm": 7,
+     "deepestUnderMm": 3.0,
+     "medianOffMm": 13.1,
+     "furthestOffMm": 23.3
+    },
+    "brow_L": {
+     "pointsUnderTheSkinByOver1Mm": 0,
+     "deepestUnderMm": 0.8,
+     "medianOffMm": 2.5,
+     "furthestOffMm": 3.0
+    },
+    "brow_R": {
+     "pointsUnderTheSkinByOver1Mm": 0,
+     "deepestUnderMm": 0.8,
+     "medianOffMm": 2.5,
+     "furthestOffMm": 3.0
+    }
+   },
    "browOffTheSkinMm": [
     2.18,
     2.18
@@ -63,9 +89,35 @@
      "triangles": 2465
     }
    },
-   "seconds": 2.0,
+   "seconds": 1.1,
    "hairTopMm": 175.8,
    "hairFrontYMm": -20.0,
+   "sits": {
+    "hair": {
+     "pointsUnderTheSkinByOver1Mm": 177,
+     "deepestUnderMm": 24.7,
+     "medianOffMm": 18.0,
+     "furthestOffMm": 99.1
+    },
+    "fringe": {
+     "pointsUnderTheSkinByOver1Mm": 1,
+     "deepestUnderMm": 1.5,
+     "medianOffMm": 13.5,
+     "furthestOffMm": 22.3
+    },
+    "brow_L": {
+     "pointsUnderTheSkinByOver1Mm": 0,
+     "deepestUnderMm": 0.8,
+     "medianOffMm": 0.8,
+     "furthestOffMm": 3.0
+    },
+    "brow_R": {
+     "pointsUnderTheSkinByOver1Mm": 0,
+     "deepestUnderMm": 0.8,
+     "medianOffMm": 0.8,
+     "furthestOffMm": 3.0
+    }
+   },
    "browOffTheSkinMm": [
     1.82,
     1.82
@@ -125,6 +177,5 @@
   "crownTopMm": 173.0,
   "depthToY": -12.4
  },
- "seconds": 6.2,
- "standIn": "the head's rest skin made 4% larger about the eye line's middle, smoothed (8 rounds, 0.5) and thinned to a third, written as a GLB in metres standing 0.3 m to one side and 1.2 m up; read back through frame.json"
+ "seconds": 3.6
 }

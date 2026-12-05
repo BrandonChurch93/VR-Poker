@@ -632,7 +632,7 @@ Read so (MEASURED): under the proof light mine is darker than the sheet's (18 of
 
 ## c8: the hair's colour by the tint; the seat against V1 through room.v1; a record that says what the page gave
 
-Code commit: the commit that adds this section (its hash is written under this heading by the commit after it). Proof pictures: 6 px/mm, 24 samples, the head's own camera and light.
+Code commit: 6e9c7639. Proof pictures: 6 px/mm, 24 samples, the head's own camera and light.
 
 | Picture | What |
 |---|---|
@@ -751,3 +751,26 @@ Read so (MEASURED): the tint that meets F3 under the proof light leaves the seat
 - The seat's hair against V1's (the rows above), with the light's owner and the lead.
 - UNKNOWN: how any of this reads to the blind reader.
 
+
+## c8a: one picture of the stand-in skull's result (B923 (4)); no change to hair_build.py or hair.json
+
+Code commit: the commit that adds this section (its hash is written under this heading by the commit after it). The head files are c8's (6e9c7639), not built again.
+
+| Picture | What |
+|---|---|
+| `on_mesh.standin.film.front-side.jpg` | the stand-in skull with my film hair, fringe and brows laid on it by `tools/build_on_mesh.py --mesh`, left front, right side; drawn by the head's `render_proofs.py` with `shots.json`'s camera and light through `tools/render3x.sh` at 4 px a mm (twice the proofs'), 16 samples; `.record.json` beside it |
+
+- The stand-in is the one of c7's section: the head's rest skin made 4% larger, smoothed, thinned to a third, written in metres 0.3 m aside and 1.2 m up, read back through a frame file. It is not a foreign skull: its ear, forehead and nape lie about where his do. So this picture shows that the route runs and draws, not how the hair would sit on a skull of another shape (UNKNOWN until one is given).
+- I looked at the picture before putting it here: it holds the stand-in skull with the hair, the fringe and both brows on it (STATED by eye). The looking file carries the points' colour and the tint as a colour picture, not the head's materials, so its colours are not the head's and are not to be compared.
+- What is seen (STATED by eye, not a score): the hair closes against the forehead and the temple with no gap in either view; the ear comes through the hair's ear hole; the lock in front of the ear is there; the brows lie on the brow ridge; the fringe hangs in front of the forehead as on his head; the tail's lower skirt is the same separate row of tips as on his head ((b), not yet done).
+- How it sits, MEASURED (`build_on_mesh.py` now prints `sits`: each point's distance from the skull on its outward side, `on_mesh.standin.json`; the same on the head's own rest skin in `on_mesh.check.json`):
+
+| Piece, film | On the stand-in: points under the skin by over 1 mm / deepest / median off / furthest off, mm | On the head's own rest skin |
+|---|---|---|
+| hair | 419 / 22.3 / 19.7 / 97.7 | 415 / 11.6 / 24.1 / 102.6 |
+| fringe | 7 / 3.0 / 13.1 / 23.3 | 8 / 3.3 / 13.4 / 24.5 |
+| each brow | 0 / 0.8 / 2.5 / 3.0 | 0 / 0.8 / 2.5 / 3.0 |
+
+  Rough: hair 177 / 24.7 / 18.0 / 99.1 (own skin 161 / 15.4 / 23.2 / 103.9); fringe 1 / 1.5 / 13.5 / 22.3 (4 / 2.0 / 13.6 / 23.5); each brow 0 / 0.8 / 0.8 / 3.0 (the same).
+  Read so: the hair's points that lie under the skin are its tucked edges (about as many on both skulls); on the 4% larger stand-in the hair stands 4.4 mm less proud at the median and its deepest tucked point is 22.3 mm under against 11.6, because the crown, the ear hole and the hairline loop are hair.json's numbers and did not grow with the skull. That is the list B905 named to be measured again on a new skull.
+- `build_on_mesh.py --check` run again after the change: the same point counts, the same faces, furthest apart 0.0 mm (MEASURED, `on_mesh.check.json`).
