@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
+import { faceAt } from "../src/faces";
 import type { ManName } from "../src/game/events";
 import { gameSystem } from "../src/game/system";
 import { DONNIE } from "../src/scenes/donnie/puppet";
@@ -11,10 +12,39 @@ import { poseOf } from "../src/scenes/sal/puppet/pose";
 import { laughRowsFor } from "../src/scenes/sal/puppet/system";
 import { VINCE } from "../src/scenes/vince/puppet";
 import { lineSecondsFrom, readManifest } from "../src/sound/manifest";
-import { talkJoin } from "../src/talk/system";
+import { sayLine, talkJoin } from "../src/talk/system";
 
+interface ScriptLine {
+  id: string;
+  speaker: string;
+  kind: string;
+  sound_id?: string;
+}
+
+const SCRIPT_LINES = JSON.parse(readFileSync("script/lines.json", "utf8")) as ScriptLine[];
 const { manifest } = readManifest(JSON.parse(readFileSync("public/audio/manifest.json", "utf8")));
 const manifestSeconds = lineSecondsFrom(manifest);
+
+const REACTIVE_CANDIDATES: Record<ManName, readonly string[]> = {
+  Sal: ["F1.01", "F1.02", "F1.03", "F1.04", "F1.05"],
+  Vince: ["F1.17"],
+  Donnie: ["F1.31", "F1.32", "F1.33", "F1.34", "F1.35"],
+};
+
+function expectedLaughRowsFromManifest(man: ManName): { shipped: string[]; plannedOnly: string[] } {
+  const shipped: string[] = [];
+  const plannedOnly: string[] = [];
+  for (const f1 of REACTIVE_CANDIDATES[man]) {
+    if (manifestSeconds(f1) !== undefined) {
+      shipped.push(f1);
+      continue;
+    }
+    const cue = SCRIPT_LINES.find((r) => r.kind === "cue" && r.speaker === man && r.sound_id === f1 && manifestSeconds(r.id) !== undefined);
+    if (cue) shipped.push(cue.id);
+    else plannedOnly.push(f1);
+  }
+  return { shipped, plannedOnly };
+}
 
 function makeWorld(opts?: { lineSeconds?: (id: string) => number | undefined; seed?: number }) {
   const talk = talkJoin({ lineSeconds: opts?.lineSeconds ?? manifestSeconds });
@@ -43,21 +73,12 @@ function advanceToCalm(engine: ReturnType<typeof createEngine>, maxTicks = 2000)
   }
 }
 
-describe("B551 (5)-(6): reactive laugh sound routing", () => {
-  it("resolves shipped vs planned-only laugh rows from public/audio/manifest.json", () => {
+describe("B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence gate", () => {
+  it("resolves shipped vs planned-only laugh rows directly from public/audio/manifest.json", () => {
     const { engine } = makeWorld();
-    expect(laughRowsFor(engine.world, "Sal")).toEqual({
-      shipped: ["D1.r01", "D1.r03"],
-      plannedOnly: ["F1.03", "F1.04", "F1.05"],
-    });
-    expect(laughRowsFor(engine.world, "Vince")).toEqual({
-      shipped: ["D2.r04"],
-      plannedOnly: [],
-    });
-    expect(laughRowsFor(engine.world, "Donnie")).toEqual({
-      shipped: [],
-      plannedOnly: ["F1.31", "F1.32", "F1.33", "F1.34", "F1.35"],
-    });
+    for (const man of ["Sal", "Vince", "Donnie"] as const) {
+      expect(laughRowsFor(engine.world, man)).toEqual(expectedLaughRowsFromManifest(man));
+    }
   });
 
   it("a reactive laugh cue with a line due inside the lockout gives a pleased smile and speaks no row", () => {
@@ -78,23 +99,27 @@ describe("B551 (5)-(6): reactive laugh sound routing", () => {
     w.men.Sal.actionUntil = T;
     w.men.Sal.inbox.push({ action: "laugh" });
 
+    const salLaughSet = new Set(laughRowsFor(w, "Sal").shipped);
     const started: string[] = [];
     for (let i = 0; i < 20; i++) {
       engine.step(1);
       for (const l of w.talk.started) if (l.speaker === "Sal") started.push(l.lineId);
     }
-    expect(started.filter((id) => id === "D1.r01" || id === "D1.r03" || id.startsWith("F1."))).toEqual([]);
+    expect(started.filter((id) => salLaughSet.has(id) || id.startsWith("F1."))).toEqual([]);
     expect(w.men.Sal.action).toBe("lean back");
     expect(w.men.Sal.args).toEqual(["pleased"]);
     const pose = poseOf(w.men.Sal, w.men.Sal.actionSince + 25, w.seed, SAL, config);
     expect(pose.smile).toBeGreaterThan(0.5);
   });
 
-  it("a reactive laugh cue alone gives exactly one row and his next line waits for its end", () => {
+  it("a reactive laugh cue alone gives exactly one shipped row and his next line waits for its end", () => {
     const { engine } = makeWorld();
     advanceToCalm(engine);
     const w = engine.world;
     const T = w.tick;
+    const salShipped = new Set(laughRowsFor(w, "Sal").shipped);
+    expect(salShipped.size).toBeGreaterThan(0);
+
     w.men.Sal.action = "idle";
     w.men.Sal.actionUntil = T;
     w.men.Sal.inbox.push({ action: "laugh" });
@@ -103,7 +128,7 @@ describe("B551 (5)-(6): reactive laugh sound routing", () => {
     for (let i = 0; i < 30; i++) {
       engine.step(1);
       for (const l of w.talk.started) {
-        if (l.speaker === "Sal" && (l.lineId === "D1.r01" || l.lineId === "D1.r03")) {
+        if (l.speaker === "Sal" && salShipped.has(l.lineId)) {
           laughStarts.push({ lineId: l.lineId, startTick: l.startTick, endTick: l.endTick });
         }
       }
@@ -113,7 +138,6 @@ describe("B551 (5)-(6): reactive laugh sound routing", () => {
     const laugh = laughStarts[0];
     expect(laugh.endTick).toBeGreaterThan(laugh.startTick);
 
-    // While the laugh row is playing, no new Sal line starts before laugh.endTick.
     const earlySalLines: string[] = [];
     while (w.tick < laugh.endTick) {
       engine.step(1);
@@ -124,12 +148,14 @@ describe("B551 (5)-(6): reactive laugh sound routing", () => {
     expect(earlySalLines).toEqual([]);
   });
 
-  it("Sal and Donnie never play the same laugh row twice running; Donnie smiles when he has 0 shipped files", () => {
-    // 1) Today on the join: Donnie has 0 shipped laugh rows -> smiles instead, no row spoken.
+  it("Sal and Donnie never play the same laugh row twice running; a man with 0 shipped laugh rows smiles instead", () => {
+    // 1) When Donnie has 0 shipped laugh rows, he smiles instead and speaks no row.
     {
-      const { engine } = makeWorld();
+      const noDonnieLaughs = (id: string) => (id.startsWith("F1.3") ? undefined : manifestSeconds(id));
+      const { engine } = makeWorld({ lineSeconds: noDonnieLaughs });
       advanceToCalm(engine);
       const w = engine.world;
+      expect(laughRowsFor(w, "Donnie").shipped).toEqual([]);
       w.men.Donnie.action = "idle";
       w.men.Donnie.actionUntil = w.tick;
       w.men.Donnie.inbox.push({ action: "laugh" });
@@ -145,7 +171,7 @@ describe("B551 (5)-(6): reactive laugh sound routing", () => {
       expect(pose.smile).toBeGreaterThan(0.5);
     }
 
-    // 2) Sal alternates across 6 consecutive reactive laugh cues (never the same row twice running).
+    // 2) Sal and Donnie (with 2+ shipped rows) alternate across 6 consecutive reactive laugh cues.
     const checkNoRepeat = (man: ManName, customSeconds?: (id: string) => number | undefined) => {
       const { engine } = makeWorld({ lineSeconds: customSeconds });
       const picked: string[] = [];
@@ -170,14 +196,21 @@ describe("B551 (5)-(6): reactive laugh sound routing", () => {
     };
 
     checkNoRepeat("Sal");
-    // 3) Once Donnie has 2+ shipped F1 rows, Donnie also never plays the same row twice running.
-    checkNoRepeat("Donnie", (id) => (id === "F1.31" || id === "F1.32" ? 1.4 : manifestSeconds(id)));
+    const donnieShipped = expectedLaughRowsFromManifest("Donnie").shipped;
+    if (donnieShipped.length >= 2) {
+      checkNoRepeat("Donnie");
+    } else {
+      checkNoRepeat("Donnie", (id) => (id === "F1.31" || id === "F1.32" ? 1.4 : manifestSeconds(id)));
+    }
   });
 
-  it("Vince speaks his single shipped laugh row D2.r04 (F1.17) on a calm reactive laugh cue", () => {
+  it("Vince speaks a shipped laugh row on a calm reactive laugh cue", () => {
     const { engine } = makeWorld();
     advanceToCalm(engine);
     const w = engine.world;
+    const vinceShipped = laughRowsFor(w, "Vince").shipped;
+    expect(vinceShipped.length).toBeGreaterThan(0);
+
     w.men.Vince.action = "idle";
     w.men.Vince.actionUntil = w.tick;
     w.men.Vince.inbox.push({ action: "laugh" });
@@ -186,9 +219,67 @@ describe("B551 (5)-(6): reactive laugh sound routing", () => {
       engine.step(1);
       for (const l of w.talk.started) if (l.speaker === "Vince") started.push(l.lineId);
     }
-    expect(started).toEqual(["D2.r04"]);
+    expect(started.length).toBe(1);
+    expect(vinceShipped).toContain(started[0]);
     expect(w.men.Vince.action).toBe("laugh");
     const pose = poseOf(w.men.Vince, w.men.Vince.actionSince + 20, w.seed, VINCE, config);
     expect(pose.smile).toBeGreaterThan(0.5);
+  });
+
+  it("B679 (2): every cue row in script/lines.json (and D2.106) plays its file or sound_id file, and does nothing in silence", () => {
+    const cueAndSoundRows = SCRIPT_LINES.filter((r) => r.kind === "cue" || r.id === "D2.106");
+    expect(cueAndSoundRows.length).toBeGreaterThanOrEqual(13);
+
+    for (const row of cueAndSoundRows) {
+      const ownFile = manifestSeconds(row.id) !== undefined;
+      const namedFile = !!row.sound_id && manifestSeconds(row.sound_id) !== undefined;
+      const expectedId = ownFile ? row.id : namedFile ? row.sound_id! : null;
+
+      const { engine } = makeWorld();
+      advanceToCalm(engine);
+      const w = engine.world;
+      w.talk.speaking = [];
+      w.talk.coming = [];
+      sayLine(w, row.id);
+      const started: string[] = [];
+      for (let i = 0; i < 15; i++) {
+        engine.step(1);
+        for (const l of w.talk.started) started.push(l.lineId);
+      }
+      if (expectedId) {
+        expect(started, `${row.id} should play ${expectedId}`).toContain(expectedId);
+      } else {
+        const cueStarted = started.filter((id) => id === row.id || (row.sound_id !== undefined && id === row.sound_id));
+        expect(cueStarted, `${row.id} has no voice file and must emit nothing`).toEqual([]);
+        const man = row.speaker as ManName;
+        expect(w.men[man].lineId, `${row.id} must not set man.lineId`).not.toBe(row.id);
+        expect(w.men[man].action, `${row.id} must not start a silent body laugh`).not.toBe("laugh");
+        const f = faceAt({ man, world: w, tick: w.tick, config });
+        expect(f.shapes.jawOpen ?? 0, `${row.id} silent jawOpen`).toBe(0);
+      }
+    }
+
+    // Also verify sound_id forwarding explicitly when the named F1 row IS shipped (e.g. G5.r01 -> F1.03, B6.r01 -> F1.31, C10.r01 -> F1.32).
+    const withSoundBranchF1 = (id: string) =>
+      id === "F1.03" || id === "F1.31" || id === "F1.32" ? 1.5 : manifestSeconds(id);
+    for (const [cueId, soundId] of [
+      ["G5.r01", "F1.03"],
+      ["B6.r01", "F1.31"],
+      ["D1.r02", "F1.31"],
+      ["C10.r01", "F1.32"],
+    ] as const) {
+      const { engine } = makeWorld({ lineSeconds: withSoundBranchF1 });
+      advanceToCalm(engine);
+      const w = engine.world;
+      w.talk.speaking = [];
+      w.talk.coming = [];
+      sayLine(w, cueId);
+      const started: string[] = [];
+      for (let i = 0; i < 15; i++) {
+        engine.step(1);
+        for (const l of w.talk.started) started.push(l.lineId);
+      }
+      expect(started, `${cueId} should play shipped sound_id ${soundId}`).toContain(soundId);
+    }
   });
 });
