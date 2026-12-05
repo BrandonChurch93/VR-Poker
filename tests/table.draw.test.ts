@@ -69,11 +69,18 @@ describe("the table drawn as stand-ins", () => {
     expect(alone + together).toBe(world.things.list.length);
     // No shape draws more rows than there are things of its kind.
     for (const m of meshes) if ((m as THREE.InstancedMesh).isInstancedMesh && m.name !== "every liquid") expect((m as THREE.InstancedMesh).count, m.name).toBe(world.things.list.filter((t) => `every ${t.kind}` === m.name).length);
-    // Every drawn shape but T's reach guide is flagged, and none of them takes light.
+    // Every drawn shape but T's reach guide is flagged; all stand-ins are unlit except the ranking card face (lit by room, zero self-light per B351 A3 / B356).
     for (const m of meshes) {
       const guide = m.parent?.name.startsWith("reach line") ?? false;
       expect(typeof m.userData[STAND_IN_MARK] === "string" || guide, m.name).toBe(true);
-      for (const material of [m.material].flat()) expect((material as THREE.MeshBasicMaterial).isMeshBasicMaterial).toBe(true);
+      for (const material of [m.material].flat()) {
+        if (m.name === "ranking_card face") {
+          expect((material as THREE.MeshStandardMaterial).isMeshStandardMaterial).toBe(true);
+          expect((material as THREE.MeshStandardMaterial).emissiveIntensity).toBe(0);
+        } else {
+          expect((material as THREE.MeshBasicMaterial).isMeshBasicMaterial).toBe(true);
+        }
+      }
     }
     for (const id of ["table.table", "table.felt", "table.rail", "table.the-line", "table.chairs", "table.side-table", "table.side-crate", "table.thing.liquid", "table.thing.cards"]) expect(standInsSeen()).toContain(id);
   });
@@ -157,8 +164,9 @@ describe("the table drawn as stand-ins", () => {
     expect(face).toBeTruthy();
     expect(face.parent!.name).toBe("ranking_card");
     expect(face.userData[STAND_IN_MARK]).toBe("table.words.ranking-card");
-    const material = face.material as THREE.MeshBasicMaterial;
-    expect(material.isMeshBasicMaterial).toBe(true);
+    const material = face.material as THREE.MeshStandardMaterial;
+    expect(material.isMeshStandardMaterial).toBe(true);
+    expect(material.emissiveIntensity).toBe(0);
     expect((material.map as THREE.DataTexture).image.width).toBeGreaterThan(100);
     const { widthM, heightM, shrink } = face.userData.readAt as { widthM: number; heightM: number; shrink: number };
     const plane = (face.geometry as THREE.PlaneGeometry).parameters;

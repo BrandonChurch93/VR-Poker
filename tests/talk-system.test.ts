@@ -29,7 +29,7 @@ const silentTicks = (id: string) => Math.max(1, sec(silentSeconds(id)));
 const night = (seed: number, options: TalkJoinOptions = {}, mode: Mode = "capture") => {
   const join = talkJoin(options);
   const game = gameSystem({ hook: join.hook });
-  const systems = makeSystems().systems.map((s) => (s.slot === "game" ? game : s.slot === "talk" ? join.system : s));
+  const systems = makeSystems().systems.map((s) => (s.name === "game" ? game : s.slot === "talk" ? join.system : s));
   const engine = createEngine({ seed, mode, preset: "night.first", config, systems, autoplay: true });
   return { join, game, engine, world: engine.world };
 };

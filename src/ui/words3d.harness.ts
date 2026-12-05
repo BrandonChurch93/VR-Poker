@@ -48,6 +48,11 @@ export const makeBench = (canvas: HTMLCanvasElement) => {
   renderer.setSize(canvas.width, canvas.height, false);
   renderer.setClearColor(WALL, 1);
   const scene = new THREE.Scene();
+  // Room-like lighting for lit MeshStandardMaterial meshes (watch and help card, B3).
+  scene.add(new THREE.AmbientLight(0xfff1dc, 0.7));
+  const key = new THREE.DirectionalLight(0xffe8c8, 1.4);
+  key.position.set(0.3, 1.8, 0.9);
+  scene.add(key);
   const root = new THREE.Group();
   scene.add(root);
   const view0 = seatView([0, 0, 0], [0, 0, 0, 1]);
@@ -156,39 +161,42 @@ export const makeBench = (canvas: HTMLCanvasElement) => {
     }
 
     const focalPx = canvas.height / 2 / Math.tan((camera.fov * Math.PI) / 360);
-    const sheets = words.group.children.map((object) => {
-      const mesh = object as THREE.Mesh;
-      mesh.updateMatrixWorld(true);
-      const xs: number[] = [];
-      const ys: number[] = [];
-      /** The four corners from the eyes, in metres: lower left, lower right, upper left, upper right. */
-      const corners: number[][] = [];
-      let ahead = true;
-      for (const [x, y] of [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]]) {
-        const p = new THREE.Vector3(x, y, 0).applyMatrix4(mesh.matrixWorld);
-        corners.push(p.clone().sub(camera.position).toArray());
-        if (p.clone().applyMatrix4(camera.matrixWorldInverse).z >= 0) ahead = false;
-        p.project(camera);
-        xs.push(((p.x + 1) / 2) * canvas.width);
-        ys.push(((1 - p.y) / 2) * canvas.height);
-      }
-      // How tall the sheet stands to the eye, in degrees: from the middle of its lower edge to the middle of its upper edge.
-      const eyeAt = camera.position;
-      const low = new THREE.Vector3(0, -0.5, 0).applyMatrix4(mesh.matrixWorld).sub(eyeAt);
-      const high = new THREE.Vector3(0, 0.5, 0).applyMatrix4(mesh.matrixWorld).sub(eyeAt);
-      const degreesTall = (low.angleTo(high) * 180) / Math.PI;
-      const map = (mesh.material as THREE.MeshBasicMaterial).map as THREE.DataTexture | null;
-      return {
-        name: mesh.name,
-        visible: mesh.visible,
-        standIn: (mesh.userData[STAND_IN_MARK] as string | undefined) ?? null,
-        ahead,
-        degreesTall,
-        corners,
-        rect: { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) },
-        texture: map ? { width: map.image.width, height: map.image.height } : null,
-      };
-    });
+    const sheets = words.group.children
+      .filter((object) => !object.userData.roughBatch)
+      .map((object) => {
+        const mesh = object as THREE.Mesh;
+        mesh.updateMatrixWorld(true);
+        const xs: number[] = [];
+        const ys: number[] = [];
+        /** The four corners from the eyes, in metres: lower left, lower right, upper left, upper right. */
+        const corners: number[][] = [];
+        let ahead = true;
+        for (const [x, y] of [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]]) {
+          const p = new THREE.Vector3(x, y, 0).applyMatrix4(mesh.matrixWorld);
+          corners.push(p.clone().sub(camera.position).toArray());
+          if (p.clone().applyMatrix4(camera.matrixWorldInverse).z >= 0) ahead = false;
+          p.project(camera);
+          xs.push(((p.x + 1) / 2) * canvas.width);
+          ys.push(((1 - p.y) / 2) * canvas.height);
+        }
+        // How tall the sheet stands to the eye, in degrees: from the middle of its lower edge to the middle of its upper edge.
+        const eyeAt = camera.position;
+        const low = new THREE.Vector3(0, -0.5, 0).applyMatrix4(mesh.matrixWorld).sub(eyeAt);
+        const high = new THREE.Vector3(0, 0.5, 0).applyMatrix4(mesh.matrixWorld).sub(eyeAt);
+        const degreesTall = (low.angleTo(high) * 180) / Math.PI;
+        const map = ((mesh.material as THREE.MeshBasicMaterial | undefined)?.map ?? null) as THREE.DataTexture | null;
+        const size = map ? { width: map.image.width, height: map.image.height } : ((mesh.userData.sheetSize as { width: number; height: number } | undefined) ?? null);
+        return {
+          name: mesh.name,
+          visible: mesh.visible,
+          standIn: (mesh.userData[STAND_IN_MARK] as string | undefined) ?? null,
+          ahead,
+          degreesTall,
+          corners,
+          rect: { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) },
+          texture: size,
+        };
+      });
     return {
       size: { width: canvas.width, height: canvas.height },
       /** Pixels a degree at the middle of the picture. */

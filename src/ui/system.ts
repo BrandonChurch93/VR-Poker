@@ -5,12 +5,12 @@
 import type { ManName } from "../game/events";
 import { standIn } from "../core/parts";
 import type { ShowcaseConfig } from "../core/config";
-import type { Caption, Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
-import { headBox } from "../scenes/sal/puppet/api";
-import { captionParts } from "../talk/captions";
+import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
+import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
+import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize } from "./cards";
-import { boxOfPlacement, eyesView, placeCaption, stillGood, stillInView, turn, type Box, type PlacerInput } from "./placer";
+import { boxOfPlacement, eyesView, placeCaption, stillGood, stillInView, turn, turnedTo, type Box, type Placement, type PlacerInput } from "./placer";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -25,6 +25,49 @@ const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
  * asks it of the tick that is drawn, one on from the tick being stepped.
  */
 export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => headBox(world, man, c);
+
+/** Extract both face boxes and hand/fan obstacle boxes from a single `manPose` pass per man (3 poses total instead of 9). */
+const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { faces: Box[]; obstacles: Box[] } => {
+  const faces: Box[] = [];
+  const obstacles: Box[] = [];
+  for (const man of MEN) {
+    const p = manPose(world, man, c);
+    const hr = p.headRadius * 1.2;
+    faces.push({
+      min: [p.head[0] - hr, p.head[1] - hr, p.head[2] - hr],
+      max: [p.head[0] + hr, p.head[1] + hr, p.head[2] + hr],
+    });
+    const limb = 0.027 * (p.headRadius / CHARACTERS[man].build.headTop);
+    const handRad = limb * 1.2;
+    const hands: [Vec3, string | null][] = [
+      [p.handL, p.holdsL],
+      [p.handR, p.holdsR],
+    ];
+    for (const [hp, holds] of hands) {
+      const holdingCards = holds === "cards" || holds === "card";
+      const r = Math.max(handRad, holdingCards ? 0.075 : 0.055);
+      const topExtra = holdingCards ? 0.07 : 0;
+      obstacles.push({
+        min: [hp[0] - r, hp[1] - r, hp[2] - r],
+        max: [hp[0] + r, hp[1] + r + topExtra, hp[2] + r],
+      });
+    }
+  }
+  for (const thing of world.things.list) {
+    if (thing.kind !== "card" || thing.owner === "You" || thing.where === "away") continue;
+    const spot = thing.data.spot;
+    if (spot !== "fan" && thing.where !== "hand" && thing.where !== "man") continue;
+    const pad = 0.055;
+    obstacles.push({
+      min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
+      max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+    });
+  }
+  return { faces, obstacles };
+};
+
+/** Boxes around every man's two hands and every man's held card/fan (B401 1d, Fault 5). */
+export const menHandsAndFansBoxes = (world: Readonly<World>, c: ShowcaseConfig): Box[] => menFacesAndObstacles(world, c).obstacles;
 
 /** The box around the player's cards, wherever they are; null when he has none on the table or in his hands. */
 export const playerCardsBox = (world: Readonly<World>): Box | null => {
@@ -58,10 +101,95 @@ const watchIsUp = (world: Readonly<World>, eye: Vec3): boolean => {
 /** The rows of a caption, parted from its text. */
 export const captionRows = (caption: Pick<Caption, "text">): string[] => caption.text.split("\n");
 
+/** Cached caption parts and max plate size per spoken line (depends only on lineId, startTick, endTick, and config). */
+interface CachedLineInfo {
+  parts: CaptionPart[];
+  texts: string[];
+  maxW: number;
+  maxH: number;
+}
+const lineInfoCache = new Map<string, CachedLineInfo>();
+const getLineInfo = (lineId: string, startTick: number, endTick: number, c: ShowcaseConfig): CachedLineInfo | null => {
+  const key = `${lineId}|${startTick}|${endTick}|${c.captions.charactersPerLine}|${c.captions.maxLines}|${c.captions.textHeightDegrees}`;
+  const hit = lineInfoCache.get(key);
+  if (hit) return hit;
+  const row = LINE.get(lineId);
+  if (!row) return null;
+  const parts = captionParts(lineId, startTick, endTick, c);
+  const texts: string[] = [];
+  let maxW = 0;
+  let maxH = 0;
+  for (const p of parts) {
+    const rows = p.rows.map(([from, to]) => row.spoken.slice(from, to));
+    texts.push(rows.join("\n"));
+    const s = captionSize(rows, c);
+    if (s.widthCaps > maxW) maxW = s.widthCaps;
+    if (s.heightCaps > maxH) maxH = s.heightCaps;
+  }
+  const info: CachedLineInfo = { parts, texts, maxW, maxH };
+  if (lineInfoCache.size > 256) lineInfoCache.clear();
+  lineInfoCache.set(key, info);
+  return info;
+};
+
+/** Per-world caption placement state: active slide targets and last full pose-check signature so steady captions don't re-solve poses every tick. */
+interface WorldUiCache {
+  slideTargets: Map<string, Placement>;
+  lastCheckTick: number;
+  headP: Vec3;
+  headQ: Quat;
+  actionsKey: string;
+  linesKey: string;
+  cardsSig: string;
+}
+const uiCacheMap = new WeakMap<object, WorldUiCache>();
+const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
+  let c = uiCacheMap.get(world);
+  if (!c) {
+    c = { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "" };
+    uiCacheMap.set(world, c);
+  }
+  return c;
+};
+
 const init = (world: World, ctx: Ctx): void => {
   // The capture switch (config captions.captureSwitch) may already have been set on the slice; it is kept.
   const on = world.ui ? world.ui.captionsOn : ctx.config.captions.on;
   world.ui = { captionsOn: on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
+  uiCacheMap.set(world, { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "" });
+};
+
+const MAX_SLIDE_DEG_PER_TICK = 0.75; // <= 45 deg/s; never jumps (> 1 deg in one tick), B405 item 4
+
+const slidePlacement = (
+  eye: Vec3,
+  from: NonNullable<Caption["place"]>,
+  to: { p: Vec3; q: [number, number, number, number]; widthM: number; heightM: number; atEdge: boolean },
+  tick: number,
+  maxDeg = MAX_SLIDE_DEG_PER_TICK,
+): NonNullable<Caption["place"]> => {
+  const ax = from.p[0] - eye[0];
+  const ay = from.p[1] - eye[1];
+  const az = from.p[2] - eye[2];
+  const bx = to.p[0] - eye[0];
+  const by = to.p[1] - eye[1];
+  const bz = to.p[2] - eye[2];
+  const la = Math.hypot(ax, ay, az);
+  const lb = Math.hypot(bx, by, bz);
+  if (la < 1e-6 || lb < 1e-6) return { ...to, sinceTick: tick };
+  const dot = Math.max(-1, Math.min(1, (ax * bx + ay * by + az * bz) / (la * lb)));
+  const deg = (Math.acos(dot) * 180) / Math.PI;
+  if (deg <= maxDeg) return { ...to, sinceTick: tick };
+  const t = maxDeg / deg;
+  const p: Vec3 = [
+    from.p[0] + (to.p[0] - from.p[0]) * t,
+    from.p[1] + (to.p[1] - from.p[1]) * t,
+    from.p[2] + (to.p[2] - from.p[2]) * t,
+  ];
+  const q = turnedTo(p, eye);
+  const widthM = from.widthM + (to.widthM - from.widthM) * t;
+  const heightM = from.heightM + (to.heightM - from.heightM) * t;
+  return { p, q, widthM, heightM, atEdge: to.atEdge, sinceTick: tick };
 };
 
 const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
@@ -91,61 +219,143 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   const now: Caption[] = [];
   if (u.captionsOn && world.talk.speaking.length) {
     standIn("table.words.captions");
-    // The view that is drawn: the head of this tick, as the capture aims its camera (Decision B29).
-    const eyes = eyesView(inputs.head, c);
-    // The men as they are drawn: this step's men, read at the tick the engine moves on to when the step ends
-    // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
-    const drawn = { ...world, tick: tick + 1 };
-    const faces = MEN.map((man) => faceBox(drawn, man, c));
-    const cards = playerCardsBox(world);
-    // Two men may speak at once: a caption that already hangs keeps its place first, then each new
-    // one is hung clear of the faces, the cards and every caption hung before it.
-    const due: { caption: Caption; input: PlacerInput }[] = [];
+    const cache = uiCacheOf(world);
+    const slideTargets = cache.slideTargets;
+    // Resolve active caption parts first (cheap cached lookup; avoids calling `manPose` when captions are steady).
+    const active: { caption: Caption; maxW: number; maxH: number; partIdx: number }[] = [];
+    let linesKey = "";
+    let allPlaced = true;
     for (const line of world.talk.speaking) {
       if (line.what !== "line" || (line.cutTick !== null && tick >= line.cutTick)) continue;
-      const row = LINE.get(line.lineId);
-      if (!row) continue;
-      const part = captionParts(line.lineId, line.startTick, line.endTick, c).find((p) => tick >= p.startTick && tick < p.endTick);
-      if (!part) continue;
-      const text = part.rows.map(([from, to]) => row.spoken.slice(from, to)).join("\n");
-      const input: PlacerInput = { view: eyes, speaker: faces[MEN.indexOf(line.speaker)], faces, cards, ...captionSize(text.split("\n"), c) };
-      const old = before.find((b) => b.lineId === line.lineId && b.fromTick === part.startTick);
-      due.push({ caption: { lineId: line.lineId, speaker: line.speaker, text, fromTick: part.startTick, toTick: part.endTick, place: old?.place ?? null }, input });
+      const info = getLineInfo(line.lineId, line.startTick, line.endTick, c);
+      if (!info) continue;
+      const partIdx = info.parts.findIndex((p) => tick >= p.startTick && tick < p.endTick);
+      if (partIdx < 0) continue;
+      const part = info.parts[partIdx];
+      const text = info.texts[partIdx];
+      const old = before.find((b) => b.lineId === line.lineId);
+      const place = old?.place ?? null;
+      if (!place) allPlaced = false;
+      linesKey += `${line.lineId}:${partIdx}|`;
+      active.push({
+        caption: { lineId: line.lineId, speaker: line.speaker, text, fromTick: part.startTick, toTick: part.endTick, place },
+        maxW: info.maxW,
+        maxH: info.maxH,
+        partIdx,
+      });
     }
-    // A caption stays where it hangs in the room. It is hung again only when it would leave the view
-    // or come to lie over a face, the cards or another caption, or when its words change.
-    const taken: Box[] = [];
-    const kept = new Map<Caption, NonNullable<Caption["place"]>>();
-    for (const d of due) {
-      const old = d.caption.place;
-      if (old && stillGood({ ...d.input, taken }, old)) taken.push(boxOfPlacement(old));
-      else {
-        if (old) kept.set(d.caption, old);
-        d.caption.place = null;
+    if (active.length > 0) {
+      const hp = inputs.head.p;
+      const hq = inputs.head.q;
+      const headMoved =
+        Math.abs(hp[0] - cache.headP[0]) > 1e-4 ||
+        Math.abs(hp[1] - cache.headP[1]) > 1e-4 ||
+        Math.abs(hp[2] - cache.headP[2]) > 1e-4 ||
+        Math.abs(hq[0] - cache.headQ[0]) > 1e-4 ||
+        Math.abs(hq[1] - cache.headQ[1]) > 1e-4 ||
+        Math.abs(hq[2] - cache.headQ[2]) > 1e-4 ||
+        Math.abs(hq[3] - cache.headQ[3]) > 1e-4;
+      const mSal = world.men.Sal;
+      const mVince = world.men.Vince;
+      const mDonnie = world.men.Donnie;
+      const actionsKey = `${mSal.action}|${mVince.action}|${mDonnie.action}`;
+      const anyActing = mSal.action !== "idle" || mVince.action !== "idle" || mDonnie.action !== "idle";
+      const cards = playerCardsBox(world);
+      const cardsSig = cards
+        ? `${Math.round(cards.min[0] * 100)},${Math.round(cards.min[1] * 100)},${Math.round(cards.min[2] * 100)},${Math.round(cards.max[0] * 100)},${Math.round(cards.max[1] * 100)},${Math.round(cards.max[2] * 100)}`
+        : "";
+      const checkInterval = anyActing ? 3 : 6;
+      const needCheck =
+        !allPlaced ||
+        slideTargets.size > 0 ||
+        headMoved ||
+        linesKey !== cache.linesKey ||
+        actionsKey !== cache.actionsKey ||
+        cardsSig !== cache.cardsSig ||
+        tick - cache.lastCheckTick >= checkInterval;
+
+      if (!needCheck) {
+        for (const a of active) now.push(a.caption);
+      } else {
+        cache.lastCheckTick = tick;
+        cache.headP = [hp[0], hp[1], hp[2]];
+        cache.headQ = [hq[0], hq[1], hq[2], hq[3]];
+        cache.actionsKey = actionsKey;
+        cache.linesKey = linesKey;
+        cache.cardsSig = cardsSig;
+
+        // The view that is drawn: the head of this tick, as the capture aims its camera (Decision B29).
+        const eyes = eyesView(inputs.head, c);
+        // The men as they are drawn: this step's men, read at the tick the engine moves on to when the step ends
+        // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
+        const drawn = { ...world, tick: tick + 1 };
+        const { faces, obstacles } = menFacesAndObstacles(drawn, c);
+        // Two men may speak at once: a caption that already hangs keeps its place first, then each new
+        // one is hung clear of the faces, the men's hands and held fans, the player's cards and every caption hung before it.
+        const due: { caption: Caption; input: PlacerInput }[] = active.map((a) => ({
+          caption: a.caption,
+          input: {
+            view: eyes,
+            speaker: faces[MEN.indexOf(a.caption.speaker)],
+            faces,
+            obstacles,
+            cards,
+            widthCaps: a.maxW,
+            heightCaps: a.maxH,
+          },
+        }));
+        // Prune slide targets for lines no longer speaking.
+        if (slideTargets.size > 0) {
+          const activeIds = new Set(due.map((d) => d.caption.lineId));
+          for (const id of slideTargets.keys()) if (!activeIds.has(id)) slideTargets.delete(id);
+        }
+        // A caption stays where it hangs in the room. It is hung again only when it would leave the view
+        // or come to lie over a face, the cards or another caption, or when its words change.
+        const taken: Box[] = [];
+        const kept = new Map<Caption, NonNullable<Caption["place"]>>();
+        for (const d of due) {
+          const old = d.caption.place;
+          if (old && stillGood({ ...d.input, taken }, old)) {
+            taken.push(boxOfPlacement(old));
+            slideTargets.delete(d.caption.lineId);
+          } else {
+            if (old) kept.set(d.caption, old);
+            d.caption.place = null;
+          }
+        }
+        for (const d of due) {
+          if (!d.caption.place) {
+            const old = kept.get(d.caption);
+            const cached = old ? slideTargets.get(d.caption.lineId) : undefined;
+            // Reuse an in-flight slide target if it is still clear of all faces/obstacles/taken boxes;
+            // only re-run `placeCaption` when the caption first comes up or its target is no longer clear.
+            let found: Placement;
+            if (cached && !cached.forced && stillGood({ ...d.input, taken }, cached)) {
+              found = cached;
+            } else {
+              found = placeCaption({ ...d.input, taken }, c);
+              if (!found.forced) slideTargets.set(d.caption.lineId, found);
+              else slideTargets.delete(d.caption.lineId);
+            }
+            if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
+            else if (old) d.caption.place = slidePlacement(d.input.view.eye, old, found, tick);
+            else d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
+            taken.push(boxOfPlacement(d.caption.place));
+          }
+          now.push(d.caption);
+        }
       }
-    }
-    for (const d of due) {
-      if (!d.caption.place) {
-        // Every caption gets a place (the placer never gives none). When the view has no free place the
-        // placer gives the one that covers least; a caption that already hangs in the view then stays where
-        // it hangs rather than being hung again every tick.
-        const found = placeCaption({ ...d.input, taken }, c);
-        const old = kept.get(d.caption);
-        if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
-        else d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
-        taken.push(boxOfPlacement(d.caption.place));
-      }
-      now.push(d.caption);
     }
   }
   u.captions = now;
 };
 
 // The drawing, in a browser only: the file with three.js in it is loaded by build and by nothing else.
-let words: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
+let words: { draw(world: Readonly<World>, frame: FrameInfo): void; ready: Promise<void> } | null = null;
 const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const { buildWords } = await import("./words3d");
   words = buildWords(stage, ctx);
+  await words.ready;
 };
 const draw = (world: Readonly<World>, frame: FrameInfo): void => {
   if (words) words.draw(world, frame);

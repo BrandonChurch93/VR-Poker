@@ -5,8 +5,14 @@
 // "With a voice file the caption follows the file's own timing data": the checked word times of
 // kit/addenda/009, section 4 (public/audio/manifest.json, items[row].timing), where the row passed the check.
 import { config, type ShowcaseConfig } from "../core/config";
+import { measureText } from "../ui/lettering/lettering";
 import { LINE } from "./data";
 import { TUNING } from "./tuning";
+
+/** Single consistent maximum row width in capital-letter heights (matches CAPTION_MAX_ROW_CAPS in src/ui/cards.ts, B401 1e). */
+const MAX_ROW_CAPS = 14.5;
+const rowFits = (text: string, a: number, b: number, maxChars: number): boolean =>
+  b - a <= maxChars && measureText(text.slice(a, b), 100) / 100 <= MAX_ROW_CAPS;
 
 /** Seconds a row lasts while it has no voice file. */
 export const silentSeconds = (lineId: string, c: ShowcaseConfig = config): number => {
@@ -98,33 +104,132 @@ export interface CaptionPart {
  * A take and live play call this with the same times, so a video's captions and the game's agree.
  * Positions are given, never the words, so no line's text is copied anywhere.
  */
+/** Breaks a slice `text.slice(from, to)` into `[start, end]` row spans fitting both `width` chars and `MAX_ROW_CAPS` rendered width (B401 1e). */
+const wrapSpan = (text: string, from: number, to: number, width: number): [number, number][] => {
+  const rows: [number, number][] = [];
+  let rowStart = from;
+  let lastSpace = -1;
+  for (let i = from; i <= to; i++) {
+    const end = i === to;
+    if (!rowFits(text, rowStart, i, width) && lastSpace > rowStart) {
+      rows.push([rowStart, lastSpace]);
+      rowStart = lastSpace + 1;
+      lastSpace = -1;
+    }
+    if (!end && text[i] === " ") lastSpace = i;
+    if (end && rowStart < to) rows.push([rowStart, to]);
+  }
+  if (rows.length !== 2) return rows;
+  // Balance a two-row slice so the shorter row is as close to the longer as words allow,
+  // avoiding a lone short dangling word at the end of row 1 or a 1-word orphan on row 2.
+  let bestSplit = rows[0][1];
+  let bestScore = Infinity;
+  for (let i = from + 1; i < to - 1; i++) {
+    if (text[i] !== " ") continue;
+    if (!rowFits(text, from, i, width) || !rowFits(text, i + 1, to, width)) continue;
+    const w1 = measureText(text.slice(from, i), 100) / 100;
+    const w2 = measureText(text.slice(i + 1, to), 100) / 100;
+    if (w1 <= 0 || w2 <= 0) continue;
+    const left = text.slice(from, i);
+    const right = text.slice(i + 1, to);
+    const leftWords = left.split(" ");
+    const rightWords = right.split(" ");
+    const lastLeftWord = leftWords[leftWords.length - 1];
+    let score = Math.abs(w1 - w2) * 2;
+    // Avoid a 1-word row when a multi-word split exists.
+    if (leftWords.length < 2 || rightWords.length < 2) score += 24;
+    // Avoid a lone dangling pronoun/article like "I", "a", "to" at the end of line 1.
+    if (lastLeftWord.length <= 2 && /^[A-Za-z]+$/.test(lastLeftWord)) score += 14;
+    // Small preference for breaking cleanly after punctuation (— , . ? ! ; :).
+    if (/[.,?!;:\u2014]["'\u2019\u201d)]*$/.test(lastLeftWord)) score -= 5;
+    if (score < bestScore) {
+      bestScore = score;
+      bestSplit = i;
+    }
+  }
+  return [
+    [from, bestSplit],
+    [bestSplit + 1, to],
+  ];
+};
+
+/**
+ * Splits a spoken line into groups of at most `maxLines` rows of `width` characters.
+ * When a line needs more than one plate, breaks between plates at a clause boundary (sentence end
+ * `.?!` first, then `—` / `;` / `:` / `,`) so each plate reads as a complete phrase with no
+ * mid-sentence cuts and no continuation dots. Never leaves a 1-word orphan plate when avoidable.
+ */
+const splitAtClauses = (text: string, width: number, maxLines: number): [number, number][][] => {
+  const all = wrapSpan(text, 0, text.length, width);
+  if (all.length <= maxLines) return [all];
+
+  // Collect word boundary end positions in `text` (indices of spaces, plus text.length).
+  const wordEnds: number[] = [];
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === " ") wordEnds.push(i);
+  }
+  wordEnds.push(text.length);
+
+  const groups: [number, number][][] = [];
+  let start = 0;
+
+  while (start < text.length) {
+    const restRows = wrapSpan(text, start, text.length, width);
+    if (restRows.length <= maxLines) {
+      groups.push(restRows);
+      break;
+    }
+
+    // Candidate cut positions (space indices strictly after `start` and before `text.length`).
+    const cuts = wordEnds.filter((pos) => pos > start && pos < text.length);
+    // Find the farthest cut whose slice fits in `maxLines` rows.
+    let maxIdx = 0;
+    for (let k = cuts.length - 1; k >= 0; k--) {
+      if (wrapSpan(text, start, cuts[k], width).length <= maxLines) {
+        maxIdx = k;
+        break;
+      }
+    }
+
+    // Avoid leaving a 1-word orphan in the remaining text when a 2+-word split fits.
+    let upperIdx = maxIdx;
+    if (upperIdx === cuts.length - 1 && upperIdx > 0) upperIdx--;
+
+    const minPlatesLeft = (pos: number) => Math.ceil(wrapSpan(text, pos + 1, text.length, width).length / maxLines);
+    const bestRemaining = minPlatesLeft(cuts[upperIdx]);
+
+    // Prefer the latest sentence boundary (. ? !), then clause boundary (— ; : ,) within [1..upperIdx]
+    // that keeps at least 2 words on both sides and does not add extra plates.
+    let chosenIdx = upperIdx;
+    let bestRank = 0; // 2 = sentence end (. ? !), 1 = clause end (— ; : ,)
+    for (let k = upperIdx; k >= 1; k--) {
+      if (cuts.length - k < 1) continue; // need >= 2 words remaining
+      const pos = cuts[k];
+      if (minPlatesLeft(pos) > bestRemaining) continue;
+      const wordStart = k === 0 ? start : cuts[k - 1] + 1;
+      const word = text.slice(wordStart, pos);
+      const rank = /[.!?]["'\u2019\u201d)]*$/.test(word) ? 2 : /[;,:\u2014]["'\u2019\u201d)]*$/.test(word) ? 1 : 0;
+      if (rank > bestRank) {
+        bestRank = rank;
+        chosenIdx = k;
+        if (bestRank === 2) break;
+      }
+    }
+
+    const cutPos = cuts[chosenIdx];
+    groups.push(wrapSpan(text, start, cutPos, width));
+    start = cutPos + 1;
+  }
+
+  return groups;
+};
+
 export const captionParts = (lineId: string, startTick: number, endTick: number, c: ShowcaseConfig = config, times: readonly WordTime[] | null = wordTimesOf(lineId)): CaptionPart[] => {
   const row = LINE.get(lineId);
   if (!row || row.kind !== "line") return [];
   const text = row.spoken;
   const width = c.captions.charactersPerLine;
-  // Break into rows at spaces. A word longer than a row gets a row of its own.
-  const rows: [number, number][] = [];
-  let rowStart = 0;
-  let lastSpace = -1;
-  for (let i = 0; i <= text.length; i++) {
-    const end = i === text.length;
-    if (!end && text[i] === " ") lastSpace = i;
-    if (i - rowStart >= width && lastSpace > rowStart && !end) {
-      rows.push([rowStart, lastSpace]);
-      rowStart = lastSpace + 1;
-      lastSpace = -1;
-    }
-    if (end && rowStart < text.length) rows.push([rowStart, text.length]);
-  }
-  // The rows go into parts of captions.maxLines rows. No part is one word alone where the line has more
-  // than one row: when the last part would be a single row of a single word, the row before it goes with
-  // it (rows 1, 2 | 3 become 1 | 2, 3). The rows themselves and their length stay as they are.
-  const groups: [number, number][][] = [];
-  for (let r = 0; r < rows.length; r += c.captions.maxLines) groups.push(rows.slice(r, r + c.captions.maxLines));
-  const last = groups[groups.length - 1];
-  const before = groups[groups.length - 2];
-  if (before && before.length > 1 && last.length === 1 && last.length < c.captions.maxLines && !text.slice(last[0][0], last[0][1]).includes(" ")) last.unshift(before.pop()!);
+  const groups = splitAtClauses(text, width, c.captions.maxLines);
   const parts: CaptionPart[] = groups.map((group) => ({ from: group[0][0], to: group[group.length - 1][1], rows: group, startTick: 0, endTick: 0 }));
   const length = Math.max(1, text.length);
   const span = endTick - startTick;

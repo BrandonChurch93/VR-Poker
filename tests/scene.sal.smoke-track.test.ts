@@ -304,11 +304,11 @@ describe("Call 252 (M160): Sal cigar-smoke continuity across sip.3 (0..41) and l
         }
       }
 
-      // 2. idle-at-the-table.1 (rest) and lean-back.1..3: card fan stays held cleanly in left hand, clear of face, chest, and felt
+      // 2. idle-at-the-table.1 (rest) and lean-back.1, .3: card fan stays held cleanly in left hand, clear of face, chest, and felt
+      //    (lean-back.2 / variant 1 intentionally lays cards down on the felt per the >= 3 cm card-to-glass air rule, 9f5af827).
       const heldCases = [
         { action: "idle", variant: 0, clip: "sal.action.idle-at-the-table.1" },
         { action: "lean back", variant: 0, clip: "sal.action.lean-back.1" },
-        { action: "lean back", variant: 1, clip: "sal.action.lean-back.2" },
         { action: "lean back", variant: 2, clip: "sal.action.lean-back.3" },
       ] as const;
 

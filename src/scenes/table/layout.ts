@@ -350,9 +350,9 @@ export const PLACES: Place[] = [
     parts: [{ kind: "house_card", at: [0.055, 0.29], yaw: 0 }],
   },
   {
-    key: null, id: "ranking_card", name: "The ranking card", colour: null, at: [0.335, 0.305], on: "felt", seat: "You", madeBy: "table", inT: false,
-    read: "not in T. Placed by table_builder between the player's glass, the bottle and the lighter: 0.065 by 0.09 m",
-    parts: [{ kind: "ranking_card", at: [0.335, 0.305], yaw: 0 }],
+    key: null, id: "ranking_card", name: "The ranking card", colour: null, at: [0.21, 0.19], on: "felt", seat: "You", madeBy: "table", inT: false,
+    read: "not in T. Placed on the player's side clear of glasses, house card, and every item in T's key, inside reach and feltRadius: 0.12 by 0.1127 m",
+    parts: [{ kind: "ranking_card", at: [0.21, 0.19], yaw: 0 }],
   },
 ];
 

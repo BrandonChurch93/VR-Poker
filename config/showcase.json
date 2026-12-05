@@ -1271,7 +1271,69 @@
       "triangles": 200000,
       "drawCalls": 100,
       "textureMb": 256,
-      "note": "STATED starting numbers for a Quest 3 browser, not measured; Plan 3 owns the real ones"
+      "note": "STATED starting numbers for a Quest 3 browser, not measured; Plan 3 owns the real ones",
+      "shares": {
+        "note": "Each owner's share of the rough frame's drawCalls and triangles (the lead's ruling B373 and its corrections, Dec 4, 2026). Both passes are counted: the main pass and the lamp's shadow pass, as the renderer counts them. Measured by pipeline/look/bench/whole_game_join1/drawlines.mjs at the seat view room.v1, preset hand.before-draw, frame 33; that command prints each owner against its share and exits 1 when one is over. The draws sum to 100 and the triangles to 199,100. In the shadow pass a share is spent only on shapes whose shadow a viewer would miss: bodies, heads, hands, the things on the felt as one merged or instanced line each, a fan of held cards as one line; the men's glasses and the house card cast none.",
+        "room": {
+          "draws": 20,
+          "triangles": 40000
+        },
+        "table": {
+          "draws": 20,
+          "triangles": 45000,
+          "note": "with everything it draws on the felt"
+        },
+        "eachMan": {
+          "draws": 12,
+          "triangles": 25000,
+          "note": "36 draws and 75,000 triangles for the three. Inside a man's 12: the head group 4, the body 2 and 1 in the shadow pass, the held cards 1 and 1 in the shadow pass, the glass 1, and 2 spare.",
+          "head": {
+            "draws": 4,
+            "triangles": 14000,
+            "note": "skin, hair, eyes, teeth, tongue, cigar or toothpick"
+          },
+          "body": {
+            "mainDraws": 2,
+            "shadowDraws": 1,
+            "triangles": 10000
+          },
+          "heldCards": {
+            "mainDraws": 1,
+            "shadowDraws": 1
+          },
+          "glass": {
+            "mainDraws": 1,
+            "shadowDraws": 0
+          },
+          "heldCardsAndGlass": {
+            "triangles": 1000
+          },
+          "spare": {
+            "draws": 2
+          }
+        },
+        "hands": {
+          "draws": 6,
+          "triangles": 30000,
+          "note": "the player's hands with cuffs"
+        },
+        "shop": {
+          "draws": 10,
+          "triangles": 8000,
+          "note": "the shop, the house card and the bought things it draws"
+        },
+        "smoke": {
+          "draws": 4,
+          "triangles": 1100
+        },
+        "words": {
+          "draws": 2,
+          "note": "words in the world"
+        },
+        "spare": {
+          "draws": 2
+        }
+      }
     },
     "film": {
       "note": "no live budget; drawn frame by frame"
