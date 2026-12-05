@@ -3,18 +3,18 @@
   "performances": {
     "sal.action.sip.1": {
       "grab": 12,
-      "back": 42,
-      "steps": 60
+      "back": 45,
+      "steps": 63
     },
     "sal.action.sip.2": {
-      "grab": 11,
-      "back": 54,
-      "steps": 72
+      "grab": 14,
+      "back": 58,
+      "steps": 75
     },
     "sal.action.sip.3": {
-      "grab": 10,
-      "back": 25,
-      "steps": 42
+      "grab": 13,
+      "back": 32,
+      "steps": 46
     }
   }
 }
