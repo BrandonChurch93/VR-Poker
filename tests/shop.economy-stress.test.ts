@@ -334,11 +334,21 @@ const NIGHT_BUY_PLANS: readonly (readonly {
   ],
 ];
 
-const runThreeNightLiveSession = (opts: {
+/** A live session of three nights played one night at a time, so that a test need play no more than one night
+ * (the lead's B1070, 6). The nights are chained as before by the one memory store; `result()` is what the three
+ * nights played in one call gave. */
+interface LiveSession {
+  nightsPlayed(): number;
+  /** Plays the next night whole, with every per-tick invariant and end-of-night check. */
+  playNight(): void;
+  result(): MultiNightResult;
+}
+
+const startLiveSession = (opts: {
   readonly seeds: readonly [number, number, number];
   readonly handsPerNight: number;
   readonly verify3D?: boolean;
-}): MultiNightResult => {
+}): LiveSession => {
   const store = makeMemoryStore();
   const nights: NightSummary[] = [];
   let totalHandsPlayed = 0;
@@ -347,7 +357,9 @@ const runThreeNightLiveSession = (opts: {
   let totalMidHandDeferredBuys = 0;
   let totalNightOverDrops = 0;
 
-  for (let n = 0; n < 3; n++) {
+  const playNight = (): void => {
+    const n = nights.length;
+    if (n >= 3) throw new Error("the session has three nights, all played");
     const seed = opts.seeds[n];
     const loadedMemory = loadMemory("autopilot", store);
     expect(loadedMemory.nightsPlayed).toBe(n);
@@ -587,15 +599,19 @@ const runThreeNightLiveSession = (opts: {
       dispatchedCount: set.shop.dispatchedEvents().length,
       soundEventCount: engine.world.sound.events.length,
     });
-  }
+  };
 
   return {
-    nights,
-    totalHandsPlayed,
-    totalDeliveredItems,
-    totalRollBreaks,
-    totalMidHandDeferredBuys,
-    totalNightOverDrops,
+    nightsPlayed: () => nights.length,
+    playNight,
+    result: () => ({
+      nights: [...nights],
+      totalHandsPlayed,
+      totalDeliveredItems,
+      totalRollBreaks,
+      totalMidHandDeferredBuys,
+      totalNightOverDrops,
+    }),
   };
 };
 
@@ -624,14 +640,37 @@ describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrit
     vi.restoreAllMocks();
   });
 
+  // The live session is played one night to a test (the lead's B1070, 6: each test under half its limit on a quiet
+  // machine; no limit is changed). Before, the one test below played the three nights itself: 45.4 s of its 60 s on
+  // the shop's machine inside the three-file run. What it asserted it asserts still, on the same session; each
+  // night's test asserts that night's hands and its saved memory as well. A test run without the ones before it (a
+  // name filter) plays the nights it lacks itself, so only the whole file, or the whole describe, keeps each test
+  // to one night.
+  let live: LiveSession | null = null;
+  const liveThrough = (night: number): MultiNightResult => {
+    live ??= startLiveSession({ seeds: [1987, 1988, 1989], handsPerNight: 7, verify3D: true });
+    while (live.nightsPlayed() < night) live.playNight();
+    return live.result();
+  };
+  const expectNightPlayed = (result: MultiNightResult, night: number): void => {
+    const played = result.nights[night - 1];
+    expect(played.nightIndex).toBe(night);
+    expect(played.handsPlayed).toBeGreaterThanOrEqual(7);
+    expect(played.savedMemoryJson).not.toBeNull();
+    expect((JSON.parse(played.savedMemoryJson!) as { nightsPlayed: number }).nightsPlayed).toBe(night);
+  };
+  for (const night of [1, 2, 3]) {
+    it(
+      `the live session, night ${night} of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with ${night} night${night === 1 ? "" : "s"} played`,
+      () => expectNightPlayed(liveThrough(night), night),
+      60_000,
+    );
+  }
+
   it(
     "simulates 21+ live hands across 3 nights with mid-hand deferred buys, roll breaks, nightOver teardown, 3D prop checks, and save/reload cycles",
     () => {
-      const result = runThreeNightLiveSession({
-        seeds: [1987, 1988, 1989],
-        handsPerNight: 7,
-        verify3D: true,
-      });
+      const result = liveThrough(3);
 
       expect(result.nights).toHaveLength(3);
       expect(result.totalHandsPlayed).toBeGreaterThanOrEqual(21);
@@ -1050,28 +1089,56 @@ describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrit
     tracker.restore();
   });
 
-  // The two runs of one event stream are made in two tests, one run each (the lead's B851, 5): together in one
-  // test they took 76 to 77.5 s of its 90 s. What was asserted in the one test is asserted in the two: the first
-  // run plays 21 hands or more; the second run is the first, deeply equal and the same JSON. No limit is changed.
-  // The second test, run without the first (a name filter), makes the first run itself.
+  // The two runs of one event stream were made in two tests, one run each (the lead's B851, 5): 40.2 s and 40.0 s
+  // of their 90 s on the shop's machine inside the three-file run, and the second, run alone, made both runs. Now
+  // each run is played one night to a test (the lead's B1070, 6). What was asserted in the two tests is asserted in
+  // them still: the first run plays 21 hands or more; the second run is the first, deeply equal and the same JSON.
+  // Each night of the second run is also held equal to that night of the first as it is played. No limit is
+  // changed. A test run without the ones before it (a name filter) plays the nights it lacks itself.
   const determinismSeeds: readonly [number, number, number] = [3101, 3102, 3103];
-  const oneDeterminismRun = (): ReturnType<typeof runThreeNightLiveSession> => runThreeNightLiveSession({ seeds: determinismSeeds, handsPerNight: 7, verify3D: false });
-  let determinismRunA: ReturnType<typeof runThreeNightLiveSession> | null = null;
+  const determinismRuns: { A: LiveSession | null; B: LiveSession | null } = { A: null, B: null };
+  const determinismThrough = (run: "A" | "B", night: number): MultiNightResult => {
+    const session = (determinismRuns[run] ??= startLiveSession({ seeds: determinismSeeds, handsPerNight: 7, verify3D: false }));
+    while (session.nightsPlayed() < night) session.playNight();
+    return session.result();
+  };
+
+  for (const night of [1, 2]) {
+    it(
+      `the first of the two runs, night ${night} of 3: 7 or more hands`,
+      () => {
+        expect(determinismThrough("A", night).nights[night - 1].handsPlayed).toBeGreaterThanOrEqual(7);
+      },
+      90_000,
+    );
+  }
 
   it(
     "plays the first of two independent 3-night, 21+ hand runs of the same event stream",
     () => {
-      determinismRunA = oneDeterminismRun();
-      expect(determinismRunA.totalHandsPlayed).toBeGreaterThanOrEqual(21);
+      expect(determinismThrough("A", 3).totalHandsPlayed).toBeGreaterThanOrEqual(21);
     },
     90_000,
   );
 
+  for (const night of [1, 2]) {
+    it(
+      `the second of the two runs, night ${night} of 3: the same night as the first run's, deeply equal`,
+      () => {
+        const first = determinismThrough("A", night).nights[night - 1];
+        const second = determinismThrough("B", night).nights[night - 1];
+        expect(second).not.toBe(first);
+        expect(second).toEqual(first);
+      },
+      90_000,
+    );
+  }
+
   it(
     "achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream",
     () => {
-      const runA = determinismRunA ?? oneDeterminismRun();
-      const runB = oneDeterminismRun();
+      const runA = determinismThrough("A", 3);
+      const runB = determinismThrough("B", 3);
 
       expect(runA.totalHandsPlayed).toBeGreaterThanOrEqual(21);
       expect(runB).not.toBe(runA);
