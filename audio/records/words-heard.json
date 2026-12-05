@@ -58693,6 +58693,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:42 PM MT",
    "file": "out/work/sound/rest-cuts/B8.11.take1/B8.11.wav"
+  },
+  "26dcc8ba85a72f288db5a29e8673fe87c9b2a2afbeab96d195db39e328701a47:small.en": {
+   "text": "WRONG HEAD",
+   "words": [
+    {
+     "w": "WRONG",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.59
+    },
+    {
+     "w": "HEAD",
+     "start": 0.52,
+     "end": 0.8,
+     "p": 0.63
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:43 PM MT",
+   "file": "audio/voice/source/H1.14.take1.wav"
+  },
+  "6dc3baba05aab27244bf28b347ef4e969f035aaf103f7464e6c7215d0d53f988:small.en": {
+   "text": "WRONG HEAD",
+   "words": [
+    {
+     "w": "WRONG",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.561
+    },
+    {
+     "w": "HEAD",
+     "start": 0.38,
+     "end": 0.66,
+     "p": 0.721
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:43 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.14.take1/H1.14.wav"
   }
  },
  "rows": {
@@ -82355,6 +82395,46 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:42 PM MT"
+  },
+  "H1.14": {
+   "id": "H1.14",
+   "piece": "rest9",
+   "take": "H1.14.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Wrong head.",
+   "cut": {
+    "file": "audio/voice/source/H1.14.take1.wav",
+    "start": 0.13,
+    "end": 1.17
+   },
+   "sha256": "6dc3baba05aab272",
+   "first": {
+    "model": "small.en",
+    "heard": "WRONG HEAD",
+    "pass": true,
+    "want": [
+     "wrong",
+     "head"
+    ],
+    "got": [
+     "wrong",
+     "head"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:43 PM MT"
   }
  }
 }
