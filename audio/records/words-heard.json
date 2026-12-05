@@ -68274,20 +68274,20 @@
   "E2.03": {
    "id": "E2.03",
    "piece": "rest9",
-   "take": "E2.03.take1",
+   "take": "E2.03.take1.remake",
    "kind": "line",
    "alone": true,
    "spoken": "There's a bet. One stack to call, two to raise. Or toss your cards in to fold.",
    "cut": {
-    "file": "audio/voice/source/E2.03.take1.wav",
-    "start": 0.02,
-    "end": 6.26
+    "file": "audio/voice/source/E2.03.take1.remake.wav",
+    "start": 0.03,
+    "end": 6.22
    },
-   "sha256": "f8bc82d7fafe3019",
+   "sha256": "5c4304122c1eabe0",
    "first": {
     "model": "small.en",
-    "heard": "There's a bet. One stack to call, two to raise, or toss your cards in the fold.",
-    "pass": false,
+    "heard": "There's a bet. One stack to call, two to raise, or toss your cards into fold.",
+    "pass": true,
     "want": [
      "theres",
      "a",
@@ -68303,8 +68303,7 @@
      "toss",
      "your",
      "cards",
-     "in",
-     "to",
+     "into",
      "fold"
     ],
     "got": [
@@ -68322,79 +68321,23 @@
      "toss",
      "your",
      "cards",
-     "in",
-     "the",
+     "into",
      "fold"
     ],
-    "missing": [
-     "to"
-    ],
+    "missing": [],
     "twice": [],
     "neighbour": [],
-    "other": [
-     "the"
-    ],
+    "other": [],
     "syllablesLeftOut": []
    },
-   "second": {
-    "model": "medium.en",
-    "heard": "There's a bet. One stack to call, two to raise. Or, toss your cards in the fold.",
-    "pass": false,
-    "want": [
-     "theres",
-     "a",
-     "bet",
-     "one",
-     "stack",
-     "to",
-     "call",
-     "two",
-     "to",
-     "raise",
-     "or",
-     "toss",
-     "your",
-     "cards",
-     "in",
-     "to",
-     "fold"
-    ],
-    "got": [
-     "theres",
-     "a",
-     "bet",
-     "one",
-     "stack",
-     "to",
-     "call",
-     "two",
-     "to",
-     "raise",
-     "or",
-     "toss",
-     "your",
-     "cards",
-     "in",
-     "the",
-     "fold"
-    ],
-    "missing": [
-     "to"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [
-     "the"
-    ],
-    "syllablesLeftOut": []
-   },
-   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
-   "pass": false,
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
    "fault": false,
-   "remake": true,
-   "listenFirst": true,
-   "by": "both hearings",
-   "when": "Dec 5, 2026, 8:16 AM MT"
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:36 AM MT"
   },
   "A9.29": {
    "id": "A9.29",

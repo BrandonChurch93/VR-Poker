@@ -7,20 +7,19 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 389 cut files heard; 365 pass (18 of them by the second hearing only); 0 a fault by both hearings; 5 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
+Counts: 389 cut files heard; 366 pass (18 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
 None.
 
-## A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7) (5)
+## A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7) (4)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
 | `A8.03` | rest9 | Pair for the new guy. | Prepare for the new guy! | Prepare for the new guy. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `A9.07` | rest9 | Pair. | Huh. | Huh. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `A10.30` | rest9 | Aw, man. | Oh, man. | Oh, man... | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
-| `E2.03` | rest9 | There's a bet. One stack to call, two to raise. Or toss your cards in to fold. | There's a bet. One stack to call, two to raise, or toss your cards in the fold. | There's a bet. One stack to call, two to raise. Or, toss your cards in the fold. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `E2.05` | rest9 | After the draw it's two stacks a bet. That's when it hurts. | After the draw, it's two stacks of bet, that's when it hurts. | After the draw, it's two stacks of bet. Heh, that's when it hurts. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
 ## Not failed, to listen to first, with what was heard (25)
@@ -62,7 +61,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (365)
+## Passed (366)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -407,6 +406,7 @@ None.
 | `D5.08a` | rest9 | Sorry. | Sorry. | not needed | passed |
 | `E2.01` | rest9 | See the line on the felt? Push one stack past it. That's your ante. | See the line on the felt push one stack past it. That's your auntie | See the line on the felt? Push one stack past it. That's your ante. | passed |
 | `E2.02` | rest9 | On you. Knock on the table to check. Push a stack past the line to bet. | on you. Knock on the table to check. Push a stack past the line to bet. | not needed | passed |
+| `E2.03` | rest9 | There's a bet. One stack to call, two to raise. Or toss your cards in to fold. | There's a bet. One stack to call, two to raise, or toss your cards into fold. | not needed | passed |
 | `E2.04` | rest9 | Pinch the cards you don't want and slide 'em to me, up to three. Love 'em all, keep 'em all. | Pinch the cards you don't want and slide them to me, up to three. Love them all, keep them all. | not needed | passed |
 | `E4.07` | rest9 | New guy, same time next week. That wasn't a question. | New guy, same time next week, that wasn't a question. | not needed | passed |
 | `E4.08` | rest9 | Here. | Here. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |

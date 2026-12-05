@@ -235,7 +235,7 @@ describe("the plan on the real files", () => {
     expect(now.shop.size).toBe(122);
   });
 
-  it("every row without a voice is in one unit and no row is in two; no unit is held but one left with only rows named in their scene's take; none is over a request's characters", () => {
+  it("every row without a voice is in one unit and no row is in two; no unit is held but one left with only rows named in their scene's take or one that keeps a row whose tag holds a clause; none is over a request's characters", () => {
     const kept = units.flatMap((x) => x.keep);
     expect(new Set(kept).size).toBe(kept.length);
     const none = (now.lines as { id: string; kind: string }[]).filter((l) => !now.voiced.has(l.id)).map((l) => l.id);
@@ -244,11 +244,17 @@ describe("the plan on the real files", () => {
     // named inside its scene's take (pipeline/sound/rest/not-kept-in-scene.json; the lead's mails B597 and B612 (2)).
     const namedFile = join(root, "pipeline/sound/rest/not-kept-in-scene.json");
     const named: string[] = existsSync(namedFile) ? (JSON.parse(readFileSync(namedFile, "utf8")).rows as { id: string }[]).map((r) => r.id) : [];
+    // From Dec 5, 2026, 8:22 AM MT a second cause holds a unit (the lead's mail B801 (3)): it keeps a row whose tag
+    // holds a clause, which is not bought before the lead has ruled a shorter tag for it (REST9.tagHeld).
     for (const u of units.filter((x) => x.held.length)) {
-      expect(u.keep.every((id) => named.includes(id)), u.key).toBe(true);
-      expect(u.held, u.key).toHaveLength(1);
-      expect(u.held[0]).toContain("not bought twice in this pass");
+      const byName = u.keep.every((id) => named.includes(id));
+      const byTag = u.keep.some((id) => REST9.tagHeld.ids.includes(id));
+      expect(byName || byTag, u.key).toBe(true);
+      expect(u.held, u.key).toHaveLength(Number(byName) + Number(byTag));
+      if (byName) expect(u.held.some((h) => h.includes("not bought twice in this pass")), u.key).toBe(true);
+      if (byTag) expect(u.held.some((h) => h.includes("the tag holds a clause") && h.includes("B801 (3)")), u.key).toBe(true);
     }
+    for (const u of units.filter((x) => !x.held.length)) expect(u.keep.some((id) => REST9.tagHeld.ids.includes(id)), u.key).toBe(false);
     expect(Math.max(...units.map((x) => x.characters))).toBeLessThanOrEqual(now.config.elevenlabs.dialogueMaxCharacters);
   });
 

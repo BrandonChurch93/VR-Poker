@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 // @ts-expect-error a plain module with no types
-import { REST9, FIRST_SHIPS9, firstShips, restSettings, secondWhySetting, secondWhyKit, secondNowOrder, rest9Guard, isRest9Row } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, FIRST_SHIPS9, firstShips, restWalk, restSettings, secondWhySetting, secondWhyKit, secondNowOrder, rest9Guard, isRest9Row } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
@@ -152,7 +152,28 @@ describe("a pair of the same words said, added on the lead's word (B778 (4))", (
   });
 
   it("the row measured again with no call is the one the lead names, and the phrase written into its row holds no verdict", () => {
-    expect(REST9.recheck.keys).toEqual(["A10.34"]);
-    expect(REST9.recheck.says).not.toMatch(/checks passed|check not passed|failed call|refused|thrown away|cut off|;/);
+    expect(REST9.recheck.keys).toEqual(["A10.34", "E2.03"]);
+    for (const says of [REST9.recheck.says, ...Object.values(REST9.recheck.saysOf as Record<string, string>)]) expect(says).not.toMatch(/checks passed|check not passed|failed call|refused|thrown away|cut off|;/);
+  });
+
+  it("'in to fold' heard as 'into fold' is the row's words on the lead's word (B801 (1)); 'in the fold' is not", () => {
+    expect(same.some((s: { said: string; heard: string; added: string }) => s.said === "in to" && s.heard === "into" && s.added.includes("B801 (1)") && s.added.includes("E2.03"))).toBe(true);
+    const row = "There's a bet. One stack to call, two to raise. Or toss your cards in to fold.";
+    expect(hear(row, "There's a bet. One stack to call, two to raise, or toss your cards into fold.").pass).toBe(true);
+    expect(hear(row, "There's a bet. One stack to call, two to raise, or toss your cards in the fold.").pass).toBe(false);
+  });
+});
+
+describe("the rows whose tag holds a clause wait for the lead's shorter tag (B801 (3))", () => {
+  it("33 rows are named, and a unit that keeps one is held: the guard refuses it and the walk passes it by", () => {
+    expect(REST9.tagHeld.ids).toHaveLength(33);
+    expect(new Set(REST9.tagHeld.ids).size).toBe(33);
+    const lines = (JSON.parse(readFileSync("script/lines.json", "utf8")) as { lines?: { id: string; tag?: string }[] });
+    const all = (Array.isArray(lines) ? lines : lines.lines) as { id: string; tag?: string }[];
+    for (const id of REST9.tagHeld.ids) expect(all.some((l) => l.id === id && typeof l.tag === "string" && l.tag.length > 0)).toBe(true);
+    const held = { ...unit("C15.04"), held: [`C15.04: the tag holds a clause (${REST9.tagHeld.rule})`] };
+    const free = unit("B7.17", 0.5);
+    expect(restWalk([held, free], REST9.ceiling, 0).buy.map((u: { key: string }) => u.key)).toEqual(["B7.17"]);
+    expect(rest9Guard([], held, [held, free], 20).ok).toBe(false);
   });
 });

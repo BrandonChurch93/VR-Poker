@@ -1,62 +1,62 @@
 # The lines without a voice: the plan, with no call made
 
-Written Dec 5, 2026, 8:26:26 AM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
+Written Dec 5, 2026, 8:37:38 AM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
 
 ## What it is counted from
 
 - `script/lines.json` (sha256 d2929f86ccdb0a8f): 657 rows; 645 voice rows (kinds `line` and `sound`) and 12 cues.
-- `public/audio/manifest.json` (sha256 790da1245940239d): 361 voice rows and 6 cues have their shipped file in both sets.
+- `public/audio/manifest.json` (sha256 e0641a6bcedd1a5f): 379 voice rows and 6 cues have their shipped file in both sets.
 - The joiner's table of plays, `pipeline/sound/rest/voice-plays-by-line.json` (sha256 5dcc34533889c012; a copy of `kit/notes/voice-plays-by-line.json` of `agent/whole-game`, made Dec 4, 2026, 10:25 PM MT by whole_game_joiner at commit 147f60d21f14da2d3401f2f51183497407524e48): 400 nights on paper for each of three kinds of night, `first` (485.6 spoken rows a night), `later` (481.2) and `doing` (719.2). STATED by the joiner; not run again here. The table's own `script/lines.json` is NOT this tree's file (sha256 differs).
 - The lead's list of the shop's ids, `pipeline/sound/rest/shop-ids.json`: 122 ids, 0 of them not in `script/lines.json`, 4 of them with a voice already.
 - The price: 0.4399 credits a character, the ledger's own (`audio/LEDGER.csv`: every kept voice call's charge over its characters). A call is planned at its characters times that, rounded up.
 
 ## Does the service bill the tags' characters
 
-Yes: the tags' characters are billed like any other. MEASURED on the 258 kept voice calls of the ledger whose take's record holds the texts sent (22138 characters sent, 10937 of them outside square brackets, 9738 credits charged). The charge over the characters sent, tags and all, lies between 0.412 and 0.458 on every call, while the share of a call's characters that lie outside the brackets runs from 10 to 82 in 100; the charge over the characters outside the brackets alone runs from 0.535 to 4.286. On 258 of the 258 calls the charge is the characters sent times 0.44, rounded to the nearest credit. How the service counts is not STATED anywhere this owner read; this is what its charges show.
+Yes: the tags' characters are billed like any other. MEASURED on the 263 kept voice calls of the ledger whose take's record holds the texts sent (22941 characters sent, 11267 of them outside square brackets, 10091 credits charged). The charge over the characters sent, tags and all, lies between 0.412 and 0.458 on every call, while the share of a call's characters that lie outside the brackets runs from 10 to 82 in 100; the charge over the characters outside the brackets alone runs from 0.535 to 4.286. On 263 of the 263 calls the charge is the characters sent times 0.44, rounded to the nearest credit. How the service counts is not STATED anywhere this owner read; this is what its charges show.
 
 ## Every row without a voice, each counted alone
 
-290 rows: 244 lines, 40 wordless sounds and 6 cues. 8400 characters spoken, 15637 sent with the tone tags (a wordless row is sent as its text in brackets and ` ...`). **6879 credits** at the ledger's price. The ledger stands at 18197 of 25000: 6803 are left.
+272 rows: 227 lines, 39 wordless sounds and 6 cues. 8136 characters spoken, 14953 sent with the tone tags (a wordless row is sent as its text in brackets and ` ...`). **6578 credits** at the ledger's price. The ledger stands at 18550 of 25000: 6450 are left.
 
 | man | rows | lines | sounds | cues | characters spoken | characters sent | credits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sal | 128 | 110 | 15 | 3 | 4474 | 7965 | 3504 |
-| Vince | 80 | 65 | 14 | 1 | 1136 | 2803 | 1233 |
-| Donnie | 82 | 69 | 11 | 2 | 2790 | 4869 | 2142 |
+| Sal | 123 | 106 | 14 | 3 | 4398 | 7775 | 3420 |
+| Vince | 73 | 58 | 14 | 1 | 1068 | 2595 | 1142 |
+| Donnie | 76 | 63 | 11 | 2 | 2670 | 4583 | 2016 |
 
 | part | rows | lines | sounds | cues | characters spoken | characters sent | credits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | 17 | 17 | 0 | 0 | 447 | 863 | 380 |
+| A | 15 | 15 | 0 | 0 | 434 | 808 | 356 |
 | B | 36 | 35 | 0 | 1 | 1377 | 2229 | 981 |
-| C | 41 | 40 | 0 | 1 | 1221 | 2244 | 988 |
-| D | 42 | 39 | 1 | 2 | 889 | 1967 | 866 |
+| C | 37 | 36 | 0 | 1 | 1148 | 2082 | 916 |
+| D | 30 | 28 | 0 | 2 | 711 | 1500 | 660 |
 | E | 14 | 14 | 0 | 0 | 435 | 785 | 346 |
 | F | 39 | 0 | 39 | 0 | 0 | 1194 | 526 |
 | G | 76 | 74 | 0 | 2 | 3027 | 4775 | 2101 |
-| H | 25 | 25 | 0 | 0 | 1004 | 1580 | 696 |
+| H | 25 | 25 | 0 | 0 | 1004 | 1580 | 695 |
 
 | man and part | rows | lines | sounds | cues | characters spoken | characters sent | credits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sal A | 12 | 12 | 0 | 0 | 338 | 650 | 286 |
+| Sal A | 11 | 11 | 0 | 0 | 333 | 620 | 273 |
 | Sal B | 21 | 20 | 0 | 1 | 869 | 1430 | 630 |
-| Sal C | 17 | 17 | 0 | 0 | 651 | 1094 | 482 |
-| Sal D | 14 | 12 | 1 | 1 | 286 | 689 | 304 |
+| Sal C | 15 | 15 | 0 | 0 | 601 | 1014 | 447 |
+| Sal D | 12 | 11 | 0 | 1 | 265 | 609 | 268 |
 | Sal E | 6 | 6 | 0 | 0 | 230 | 393 | 173 |
 | Sal F | 14 | 0 | 14 | 0 | 0 | 489 | 216 |
 | Sal G | 35 | 34 | 0 | 1 | 1645 | 2517 | 1108 |
 | Sal H | 9 | 9 | 0 | 0 | 455 | 703 | 310 |
 | Vince A | 2 | 2 | 0 | 0 | 24 | 67 | 30 |
 | Vince B | 10 | 10 | 0 | 0 | 303 | 470 | 207 |
-| Vince C | 12 | 12 | 0 | 0 | 206 | 458 | 202 |
-| Vince D | 15 | 15 | 0 | 0 | 201 | 527 | 232 |
+| Vince C | 11 | 11 | 0 | 0 | 190 | 420 | 185 |
+| Vince D | 9 | 9 | 0 | 0 | 149 | 357 | 158 |
 | Vince E | 4 | 4 | 0 | 0 | 63 | 150 | 66 |
 | Vince F | 14 | 0 | 14 | 0 | 0 | 394 | 174 |
 | Vince G | 16 | 15 | 0 | 1 | 229 | 518 | 228 |
 | Vince H | 7 | 7 | 0 | 0 | 110 | 219 | 97 |
-| Donnie A | 3 | 3 | 0 | 0 | 85 | 146 | 65 |
+| Donnie A | 2 | 2 | 0 | 0 | 77 | 121 | 54 |
 | Donnie B | 5 | 5 | 0 | 0 | 205 | 329 | 145 |
-| Donnie C | 12 | 11 | 0 | 1 | 364 | 692 | 305 |
-| Donnie D | 13 | 12 | 0 | 1 | 402 | 751 | 331 |
+| Donnie C | 11 | 10 | 0 | 1 | 357 | 648 | 286 |
+| Donnie D | 9 | 8 | 0 | 1 | 297 | 534 | 235 |
 | Donnie E | 4 | 4 | 0 | 0 | 142 | 242 | 107 |
 | Donnie F | 11 | 0 | 11 | 0 | 0 | 311 | 137 |
 | Donnie G | 25 | 25 | 0 | 0 | 1153 | 1740 | 766 |
@@ -77,15 +77,15 @@ The credits of a table's rows do not add up to the line above it to the credit: 
 | block C6 | 6 | 6 | 0 | 0 | 122 | 289 | 128 |
 | block C9 | 2 | 2 | 0 | 0 | 43 | 110 | 49 |
 | part G | 76 | 74 | 0 | 2 | 3027 | 4775 | 2101 |
-| part H | 25 | 25 | 0 | 0 | 1004 | 1580 | 696 |
+| part H | 25 | 25 | 0 | 0 | 1004 | 1580 | 695 |
 
 ## Bought as the kit's method has it
 
-A row of a `sequence` moment is made in one scene with every row of its moment, the rows that have a voice too, so that the men answer each other in one performance (kit/11-TALK.md, section 7). A moment that answers a row is one scene: the row answered, then the moment's replies in the script's order. Every other row is made alone. That gives 218 units: 38 scenes and 180 lines alone, **7441 credits** for all of them. 16 rows that have a voice are sent again inside 3 of those scenes (456 credits of the sum); their shipped files are not changed.
+A row of a `sequence` moment is made in one scene with every row of its moment, the rows that have a voice too, so that the men answer each other in one performance (kit/11-TALK.md, section 7). A moment that answers a row is one scene: the row answered, then the moment's replies in the script's order. Every other row is made alone. That gives 215 units: 37 scenes and 178 lines alone, **7210 credits** for all of them. 20 rows that have a voice are sent again inside 4 of those scenes (528 credits of the sum); their shipped files are not changed.
 
-Held, and bought by no command: 1 units (rest.B2.m03: its only rows without a voice (B2.r01) have no word and were named stop-start in their scene's take: not kept, not bought twice in this pass (the lead's mails B597 and B612 (2), Dec 5, 2026)).
+Held, and bought by no command: 31 units (rest.C15.m01: C15.04: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.D1.m14: D1.157: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | B9.01: B9.01: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.D1.m03: D1.08 D1.10: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.D1.m02: D1.05 D1.06: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | C4.03: C4.03: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.D1.m05: D1.15: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.B2.m03: its only rows without a voice (B2.r01) have no word and were named stop-start in their scene's take: not kept, not bought twice in this pass (the lead's mails B597 and B612 (2), Dec 5, 2026) | B5.09: B5.09: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.B12.m04: B12.15: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.G3.m02: G3.02: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.G5.m11: G5.13: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | C5.05: C5.05: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.G3.m16: G3.17: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.C10.m04: its only rows without a voice (C10.r01) have no word and were named stop-start in their scene's take: not kept, not bought twice in this pass (the lead's mails B597 and B612 (2), Dec 5, 2026) | rest.G4.m04: G4.05 G4.06: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.C6.m02: C6.03 C6.04: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | G3.01: G3.01: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.G5.m02: G5.04: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | C5.04: C5.04: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | G3.08: G3.08: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | C9.03: C9.03: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.G5.m01: G5.01: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | G1.03: G1.03: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | A3.19: A3.19: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | A11.01: A11.01: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | D3.23: D3.23: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | H2.06: H2.06: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | G5.15: G5.15: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | H2.02: H2.02: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026) | rest.D1.m15: D1.165: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (the lead's mail B801 (3), Dec 5, 2026)).
 
-Rows without a voice that no night of the table speaks (0 plays in all three kinds of night): 52 of 290, 912 credits counted alone.
+Rows without a voice that no night of the table speaks (0 plays in all three kinds of night): 52 of 272, 912 credits counted alone.
 
 ## The order, and what the ceiling buys
 
@@ -93,15 +93,15 @@ The order (the lead's mail B766 (2), Dec 5, 2026, 7:43 AM MT): a unit stands by 
 
 | | units | rows given a voice | credits planned | share of a night's spoken rows with a voice: first | later | doing |
 | --- | --- | --- | --- | --- | --- | --- |
-| today | | 367 | | 95.4 in 100 | 95.0 in 100 | 88.3 in 100 |
-| the first takes still to come under the ceiling of 7500 (7028 charged so far) | 10 | 19 | 463, ending at 7491 | 95.7 in 100 | 95.5 in 100 | 89.8 in 100 |
-| first takes a night speaks that do not fit under the ceiling | 147 | 192 | 5084 | | | |
-| bought once and not kept, its one second take ruled and still to come (inside the ceiling; the lead's mails B766, B777, B778): if every one passed | 5 | 20 | 355 | 98.1 in 100 | 97.5 in 100 | 90.3 in 100 |
-| the first takes the ceiling buys once those second takes are bought first, as the buyer buys them (7028 charged + 355): rest.C15.m01, B7.17, B8.10, G5.12 | 4 | 6 | 115, ending at 7498 | 98.1 in 100 | 97.5 in 100 | 90.8 in 100 |
-| bought and not kept, no further take in this pass (both takes taken, or ruled out by the lead, or passed and held for its words, or measured again at no call): F1.05, A6.60, A6.53, rest.B3.m02, C4.05, rest.B2.m03, rest.D2.m02 | 7 | 8 | 621 if bought again, which nothing here plans | | | |
-| every unit bought | 218 | 290 | 7441 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
+| today | | 385 | | 97.9 in 100 | 97.5 in 100 | 90.2 in 100 |
+| the first takes still to come under the ceiling of 7500 (7381 charged so far) | 4 | 6 | 117, ending at 7498 | 97.9 in 100 | 97.5 in 100 | 90.6 in 100 |
+| first takes a night speaks that do not fit under the ceiling | 128 | 153 | 3996 | | | |
+| bought once and not kept, its one second take ruled and still to come (inside the ceiling; the lead's mails B766, B777, B778): if every one passed | 0 | 0 | 0 | 97.9 in 100 | 97.5 in 100 | 90.2 in 100 |
+| the first takes the ceiling buys once those second takes are bought first, as the buyer buys them (7381 charged + 0): rest.C2.m02, B7.17, C5.02, G5.12 | 4 | 6 | 117, ending at 7498 | 97.9 in 100 | 97.5 in 100 | 90.6 in 100 |
+| bought and not kept, no further take in this pass (both takes taken, or ruled out by the lead, or passed and held for its words, or measured again at no call): F1.05, A6.60, A6.53, rest.B3.m02, E2.05, C4.05, rest.B2.m03, rest.C10.m04, rest.D2.m02 | 9 | 10 | 745 if bought again, which nothing here plans | | | |
+| every unit bought | 215 | 272 | 7210 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
 
-A share is the plays of rows with a voice over all plays of a night, by the table, over its voice rows (kinds `line` and `sound`), as the joiner's own sums count it; cues are left out. It is a plan: a take that misses a check ships nothing and lowers it. Still to come inside the ceiling: 3 scenes and 7 lines alone; 0 units hold a row of the lead's shop list (0 of its 118 rows). Already charged to this job: 7028 credits. Bought once and not kept: F1.05 19; A9.07 14; A10.30 11; A6.60 14; A6.53 16; rest.D2.m05 206; rest.B3.m02 55; rest.C10.m04 81; E2.05 43; C4.05 23; rest.B2.m03 95; rest.D2.m02 399. A unit that no night of the table speaks (49 units, 918 credits) is not bought inside a ceiling.
+A share is the plays of rows with a voice over all plays of a night, by the table, over its voice rows (kinds `line` and `sound`), as the joiner's own sums count it; cues are left out. It is a plan: a take that misses a check ships nothing and lowers it. Still to come inside the ceiling: 1 scenes and 3 lines alone; 1 units hold a row of the lead's shop list (1 of its 118 rows). Already charged to this job: 7381 credits. Bought once and not kept: F1.05 19; A6.60 14; A6.53 16; rest.B3.m02 55; E2.05 43; C4.05 23; rest.B2.m03 95; rest.C10.m04 81; rest.D2.m02 399. A unit that no night of the table speaks (45 units, 721 credits) is not bought inside a ceiling.
 
 ## The rows with no word that go first
 
@@ -125,43 +125,43 @@ All 8: 482 characters, **217 credits planned** (each call rounded up alone), ins
 | # | unit | made as | rows kept | characters | credits | plays a night (mean) | plays for each credit of the unit |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | F1.05 | line | F1.05 | 41 | 19 | 0.000 | 0.0000 |
-| 2 | A9.07 | line | A9.07 | 30 | 14 | 5.211 | 0.3722 |
-| 3 | A10.30 | line | A10.30 | 25 | 11 | 0.371 | 0.0337 |
-| 4 | A6.60 | line | A6.60 | 31 | 14 | 0.415 | 0.0296 |
-| 5 | A6.53 | line | A6.53 | 36 | 16 | 0.469 | 0.0293 |
-| 6 | rest.D2.m05 | scene of 12 | D2.97 D2.98 D2.99 D2.100 D2.101 D2.102 D2.103 D2.104 D2.105 D2.106 D2.107 D2.108 | 467 | 206 | 5.803 | 0.0282 |
-| 7 | rest.B3.m02 | scene of 2 | B3.05 | 123 | 55 | 1.000 | 0.0182 |
-| 8 | rest.C10.m04 | scene of 5 | C10.10 C10.11 C10.12 C10.13 C10.r01 | 184 | 81 | 1.404 | 0.0173 |
-| 9 | E2.05 | line | E2.05 | 97 | 43 | 0.667 | 0.0155 |
-| 10 | rest.C15.m01 | scene of 3 | C15.03 C15.04 C15.05 | 134 | 59 | 0.818 | 0.0139 |
-| 11 | C4.05 | line | C4.05 | 52 | 23 | 0.275 | 0.0120 |
-| 12 | rest.C2.m02 | scene of 3 | C2.03 C2.04 C2.05 | 171 | 76 | 0.831 | 0.0109 |
-| 13 | rest.D1.m14 | scene of 6 | D1.154 D1.155 D1.156 D1.157 D1.158 D1.159 | 331 | 146 | 1.573 | 0.0108 |
-| 14 | B7.17 | line | B7.17 | 34 | 15 | 0.152 | 0.0101 |
-| 15 | B8.10 | line | B8.10 | 67 | 30 | 0.302 | 0.0101 |
-| 16 | B9.01 | line | B9.01 | 64 | 29 | 0.287 | 0.0099 |
-| 17 | A9.36 | line | A9.36 | 67 | 30 | 0.294 | 0.0098 |
-| 18 | C1.01 | line | C1.01 | 67 | 30 | 0.289 | 0.0096 |
-| 19 | C11.04 | line | C11.04 | 73 | 33 | 0.313 | 0.0095 |
-| 20 | B11.02 | line | B11.02 | 67 | 30 | 0.275 | 0.0092 |
-| 21 | C5.02 | line | C5.02 | 32 | 15 | 0.134 | 0.0089 |
-| 22 | rest.D1.m03 | scene of 3 | D1.08 D1.09 D1.10 | 143 | 63 | 0.561 | 0.0089 |
-| 23 | rest.D1.m02 | scene of 4 | D1.05 D1.06 D1.07 D1.r02 | 190 | 84 | 0.743 | 0.0088 |
-| 24 | rest.E5.m03 | scene of 2 | E5.08 E5.09 | 119 | 53 | 0.466 | 0.0088 |
-| 25 | A9.25 | line | A9.25 | 63 | 28 | 0.246 | 0.0088 |
-| 26 | rest.D1.m06 | scene of 4 | D1.19 D1.20 D1.21 D1.22 | 188 | 83 | 0.724 | 0.0087 |
-| 27 | C4.03 | line | C4.03 | 72 | 32 | 0.275 | 0.0086 |
-| 28 | A10.37 | line | A10.37 | 55 | 25 | 0.214 | 0.0086 |
-| 29 | C1.07 | line | C1.07 | 72 | 32 | 0.273 | 0.0085 |
-| 30 | C8.07 | line | C8.07 | 46 | 21 | 0.177 | 0.0085 |
-| 31 | G5.12 | line | G5.12 | 25 | 11 | 0.093 | 0.0084 |
-| 32 | rest.D1.m05 | scene of 4 | D1.15 D1.16 D1.17 D1.18 | 203 | 90 | 0.752 | 0.0084 |
-| 33 | H1.05 | line | H1.05 | 23 | 11 | 0.091 | 0.0083 |
-| 34 | C11.10 | line | C11.10 | 89 | 40 | 0.330 | 0.0083 |
-| 35 | G3.10 | line | G3.10 | 28 | 13 | 0.106 | 0.0081 |
-| 36 | B5.09 | line | B5.09 | 108 | 48 | 0.387 | 0.0081 |
-| 37 | C2.09 | line | C2.09 | 84 | 37 | 0.295 | 0.0080 |
-| 38 | C14.07 | line | C14.07 | 29 | 13 | 0.103 | 0.0079 |
-| 39 | G5.06 | line | G5.06 | 28 | 13 | 0.102 | 0.0078 |
-| 40 | G3.05 | line | G3.05 | 27 | 12 | 0.093 | 0.0078 |
+| 2 | A6.60 | line | A6.60 | 31 | 14 | 0.415 | 0.0296 |
+| 3 | A6.53 | line | A6.53 | 36 | 16 | 0.469 | 0.0293 |
+| 4 | rest.B3.m02 | scene of 2 | B3.05 | 123 | 55 | 1.000 | 0.0182 |
+| 5 | E2.05 | line | E2.05 | 97 | 43 | 0.667 | 0.0155 |
+| 6 | C4.05 | line | C4.05 | 52 | 23 | 0.275 | 0.0120 |
+| 7 | rest.C2.m02 | scene of 3 | C2.03 C2.04 C2.05 | 171 | 76 | 0.831 | 0.0109 |
+| 8 | B7.17 | line | B7.17 | 34 | 15 | 0.152 | 0.0101 |
+| 9 | B8.10 | line | B8.10 | 67 | 30 | 0.302 | 0.0101 |
+| 10 | A9.36 | line | A9.36 | 67 | 30 | 0.294 | 0.0098 |
+| 11 | C1.01 | line | C1.01 | 67 | 30 | 0.289 | 0.0096 |
+| 12 | C11.04 | line | C11.04 | 73 | 33 | 0.313 | 0.0095 |
+| 13 | B11.02 | line | B11.02 | 67 | 30 | 0.275 | 0.0092 |
+| 14 | C5.02 | line | C5.02 | 32 | 15 | 0.134 | 0.0089 |
+| 15 | rest.E5.m03 | scene of 2 | E5.08 E5.09 | 119 | 53 | 0.466 | 0.0088 |
+| 16 | A9.25 | line | A9.25 | 63 | 28 | 0.246 | 0.0088 |
+| 17 | rest.D1.m06 | scene of 4 | D1.19 D1.20 D1.21 D1.22 | 188 | 83 | 0.724 | 0.0087 |
+| 18 | A10.37 | line | A10.37 | 55 | 25 | 0.214 | 0.0086 |
+| 19 | C1.07 | line | C1.07 | 72 | 32 | 0.273 | 0.0085 |
+| 20 | C8.07 | line | C8.07 | 46 | 21 | 0.177 | 0.0085 |
+| 21 | G5.12 | line | G5.12 | 25 | 11 | 0.093 | 0.0084 |
+| 22 | H1.05 | line | H1.05 | 23 | 11 | 0.091 | 0.0083 |
+| 23 | C11.10 | line | C11.10 | 89 | 40 | 0.330 | 0.0083 |
+| 24 | G3.10 | line | G3.10 | 28 | 13 | 0.106 | 0.0081 |
+| 25 | C2.09 | line | C2.09 | 84 | 37 | 0.295 | 0.0080 |
+| 26 | C14.07 | line | C14.07 | 29 | 13 | 0.103 | 0.0079 |
+| 27 | G5.06 | line | G5.06 | 28 | 13 | 0.102 | 0.0078 |
+| 28 | G3.05 | line | G3.05 | 27 | 12 | 0.093 | 0.0078 |
+| 29 | A7.21 | line | A7.21 | 42 | 19 | 0.147 | 0.0078 |
+| 30 | B7.03 | line | B7.03 | 22 | 10 | 0.076 | 0.0076 |
+| 31 | A10.35 | line | A10.35 | 65 | 29 | 0.219 | 0.0076 |
+| 32 | C9.04 | line | C9.04 | 32 | 15 | 0.111 | 0.0074 |
+| 33 | G4.09 | line | G4.09 | 28 | 13 | 0.096 | 0.0074 |
+| 34 | rest.G4.m01 | scene of 2 | G4.01 G4.02 | 68 | 30 | 0.221 | 0.0074 |
+| 35 | D5.05 | line | D5.05 | 55 | 25 | 0.182 | 0.0073 |
+| 36 | B7.11 | line | B7.11 | 66 | 30 | 0.217 | 0.0073 |
+| 37 | H1.02 | line | H1.02 | 31 | 14 | 0.100 | 0.0071 |
+| 38 | C2.01 | line | C2.01 | 89 | 40 | 0.283 | 0.0071 |
+| 39 | C9.01 | line | C9.01 | 89 | 40 | 0.282 | 0.0070 |
+| 40 | G5.17 | line | G5.17 | 28 | 13 | 0.089 | 0.0069 |
 

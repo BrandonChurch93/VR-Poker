@@ -2,13 +2,13 @@
 
 MADE BY A TOOL: `node pipeline/sound/partslist.mjs --write`. It reads `parts/PARTS.json` (unit `sound`) and `public/audio/manifest.json` and looks for every file on the disk. No call is made. "Own file" means: the manifest names the row and every file of every piece is there in both sets. It says nothing of how a file sounds.
 
-Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 496. Without: 287.
+Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 514. Without: 269.
 
 | group | rows | own file | none |
 |---|---|---|---|
 | sound | 132 | 130 | 2 |
 | music | 5 | 5 | 0 |
-| voice | 645 | 361 | 284 |
+| voice | 645 | 379 | 266 |
 | mix | 1 | 0 | 1 |
 
 ## Rows with their own file
@@ -241,6 +241,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 4
 | sound.voice.A9.01 | 1 | public/audio/opus/voice/A9.01.ogg |
 | sound.voice.A9.03 | 1 | public/audio/opus/voice/A9.03.ogg |
 | sound.voice.A9.05 | 1 | public/audio/opus/voice/A9.05.ogg |
+| sound.voice.A9.07 | 1 | public/audio/opus/voice/A9.07.ogg |
 | sound.voice.A9.09 | 1 | public/audio/opus/voice/A9.09.ogg |
 | sound.voice.A9.11 | 1 | public/audio/opus/voice/A9.11.ogg |
 | sound.voice.A9.13 | 1 | public/audio/opus/voice/A9.13.ogg |
@@ -268,6 +269,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 4
 | sound.voice.A10.22 | 1 | public/audio/opus/voice/A10.22.ogg |
 | sound.voice.A10.22a | 1 | public/audio/opus/voice/A10.22a.ogg |
 | sound.voice.A10.27 | 1 | public/audio/opus/voice/A10.27.ogg |
+| sound.voice.A10.30 | 1 | public/audio/opus/voice/A10.30.ogg |
 | sound.voice.A10.34 | 1 | public/audio/opus/voice/A10.34.ogg |
 | sound.voice.A10.38 | 1 | public/audio/opus/voice/A10.38.ogg |
 | sound.voice.A10.39 | 1 | public/audio/opus/voice/A10.39.ogg |
@@ -348,6 +350,10 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 4
 | sound.voice.C8.04 | 1 | public/audio/opus/voice/C8.04.ogg |
 | sound.voice.C8.05 | 1 | public/audio/opus/voice/C8.05.ogg |
 | sound.voice.C10.07 | 1 | public/audio/opus/voice/C10.07.ogg |
+| sound.voice.C10.10 | 1 | public/audio/opus/voice/C10.10.ogg |
+| sound.voice.C10.11 | 1 | public/audio/opus/voice/C10.11.ogg |
+| sound.voice.C10.12 | 1 | public/audio/opus/voice/C10.12.ogg |
+| sound.voice.C10.13 | 1 | public/audio/opus/voice/C10.13.ogg |
 | sound.voice.C11.01 | 1 | public/audio/opus/voice/C11.01.ogg |
 | sound.voice.C11.05 | 1 | public/audio/opus/voice/C11.05.ogg |
 | sound.voice.C11.06 | 1 | public/audio/opus/voice/C11.06.ogg |
@@ -447,6 +453,18 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 4
 | sound.voice.D2.82 | 1 | public/audio/opus/voice/D2.82.ogg |
 | sound.voice.D2.83 | 1 | public/audio/opus/voice/D2.83.ogg |
 | sound.voice.D2.84 | 1 | public/audio/opus/voice/D2.84.ogg |
+| sound.voice.D2.97 | 1 | public/audio/opus/voice/D2.97.ogg |
+| sound.voice.D2.98 | 1 | public/audio/opus/voice/D2.98.ogg |
+| sound.voice.D2.99 | 1 | public/audio/opus/voice/D2.99.ogg |
+| sound.voice.D2.100 | 1 | public/audio/opus/voice/D2.100.ogg |
+| sound.voice.D2.101 | 1 | public/audio/opus/voice/D2.101.ogg |
+| sound.voice.D2.102 | 1 | public/audio/opus/voice/D2.102.ogg |
+| sound.voice.D2.103 | 1 | public/audio/opus/voice/D2.103.ogg |
+| sound.voice.D2.104 | 1 | public/audio/opus/voice/D2.104.ogg |
+| sound.voice.D2.105 | 1 | public/audio/opus/voice/D2.105.ogg |
+| sound.voice.D2.106 | 1 | public/audio/opus/voice/D2.106.ogg |
+| sound.voice.D2.107 | 1 | public/audio/opus/voice/D2.107.ogg |
+| sound.voice.D2.108 | 1 | public/audio/opus/voice/D2.108.ogg |
 | sound.voice.D2.109 | 1 | public/audio/opus/voice/D2.109.ogg |
 | sound.voice.D2.110 | 1 | public/audio/opus/voice/D2.110.ogg |
 | sound.voice.D2.111 | 1 | public/audio/opus/voice/D2.111.ogg |
@@ -516,5 +534,5 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 4
 
 - sound: tape.load rocket.launch
 - music: none
-- voice: A3.13 A3.19 A6.16 A6.53 A6.60 A7.21 A8.12 A8.13 A9.07 A9.25 A9.36 A10.23 A10.30 A10.35 A10.37 A11.01 A11.04 B2.15 B3.05 B4.01 B4.04 B4.07 B5.01 B5.02 B5.09 B7.02 B7.03 B7.07 B7.11 B7.16 B7.17 B8.03 B8.10 B8.11 B9.01 B9.04 B9.05 B9.06 B9.07 B9.09 B9.11 B11.02 B12.12 B12.13 B12.14 B12.15 B12.16 B12.17 B12.19 B12.22 B13.01 B13.02 C1.01 C1.03 C1.07 C2.01 C2.03 C2.04 C2.05 C2.09 C3.06 C4.03 C4.05 C5.02 C5.04 C5.05 C5.06 C6.03 C6.04 C6.07 C6.09 C6.10 C6.11 C8.07 C9.01 C9.03 C9.04 C10.01 C10.05 C10.06 C10.06a C10.10 C10.11 C10.12 C10.13 C11.04 C11.10 C11.13 C14.07 C15.03 C15.04 C15.05 D1.05 D1.06 D1.07 D1.08 D1.09 D1.10 D1.15 D1.16 D1.17 D1.18 D1.19 D1.20 D1.21 D1.22 D1.154 D1.155 D1.156 D1.157 D1.158 D1.159 D1.164 D1.165 D1.166 D2.41 D2.97 D2.98 D2.99 D2.100 D2.101 D2.102 D2.103 D2.104 D2.105 D2.106 D2.107 D2.108 D3.23 D3.24 D5.05 D5.05a E2.05 E3.02 E3.04 E3.07 E5.01 E5.02 E5.04 E5.08 E5.09 E8.01 E8.05 E8.06 E8.07 E8.08 F1.01 F1.02 F1.05 F1.06 F1.07 F1.08 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.16 F1.17 F1.18 F1.19 F1.20 F1.21 F1.22 F1.23 F1.24 F1.25 F1.26 F1.27 F1.28 F1.29 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.45 F1.46 G1.01 G1.02 G1.03 G2.01 G2.02 G2.03 G2.04 G2.05 G2.06 G2.07 G2.08 G3.01 G3.02 G3.03 G3.04 G3.05 G3.06 G3.07 G3.08 G3.09 G3.10 G3.11 G3.12 G3.13 G3.14 G3.15 G3.16 G3.17 G3.18 G3.19 G3.20 G3.21 G3.22 G3.23 G4.01 G4.02 G4.03 G4.04 G4.05 G4.06 G4.07 G4.08 G4.09 G4.10 G4.11 G4.12 G4.13 G4.14 G4.15 G4.16 G4.17 G4.18 G4.19 G4.20 G4.21 G4.22 G4.24 G5.01 G5.02 G5.03 G5.04 G5.05 G5.06 G5.07 G5.08 G5.09 G5.10 G5.11 G5.12 G5.13 G5.14 G5.15 G5.16 G5.17 H1.01 H1.02 H1.03 H1.04 H1.05 H1.06 H1.07 H1.08 H1.09 H1.10 H1.11 H1.12 H1.13 H1.14 H1.15 H1.16 H1.17 H2.01 H2.02 H2.03 H2.04 H2.05 H2.06 H2.07 H2.08
+- voice: A3.13 A3.19 A6.16 A6.53 A6.60 A7.21 A8.12 A8.13 A9.25 A9.36 A10.23 A10.35 A10.37 A11.01 A11.04 B2.15 B3.05 B4.01 B4.04 B4.07 B5.01 B5.02 B5.09 B7.02 B7.03 B7.07 B7.11 B7.16 B7.17 B8.03 B8.10 B8.11 B9.01 B9.04 B9.05 B9.06 B9.07 B9.09 B9.11 B11.02 B12.12 B12.13 B12.14 B12.15 B12.16 B12.17 B12.19 B12.22 B13.01 B13.02 C1.01 C1.03 C1.07 C2.01 C2.03 C2.04 C2.05 C2.09 C3.06 C4.03 C4.05 C5.02 C5.04 C5.05 C5.06 C6.03 C6.04 C6.07 C6.09 C6.10 C6.11 C8.07 C9.01 C9.03 C9.04 C10.01 C10.05 C10.06 C10.06a C11.04 C11.10 C11.13 C14.07 C15.03 C15.04 C15.05 D1.05 D1.06 D1.07 D1.08 D1.09 D1.10 D1.15 D1.16 D1.17 D1.18 D1.19 D1.20 D1.21 D1.22 D1.154 D1.155 D1.156 D1.157 D1.158 D1.159 D1.164 D1.165 D1.166 D2.41 D3.23 D3.24 D5.05 D5.05a E2.05 E3.02 E3.04 E3.07 E5.01 E5.02 E5.04 E5.08 E5.09 E8.01 E8.05 E8.06 E8.07 E8.08 F1.01 F1.02 F1.05 F1.06 F1.07 F1.08 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.16 F1.17 F1.18 F1.19 F1.20 F1.21 F1.22 F1.23 F1.24 F1.25 F1.26 F1.27 F1.28 F1.29 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.45 F1.46 G1.01 G1.02 G1.03 G2.01 G2.02 G2.03 G2.04 G2.05 G2.06 G2.07 G2.08 G3.01 G3.02 G3.03 G3.04 G3.05 G3.06 G3.07 G3.08 G3.09 G3.10 G3.11 G3.12 G3.13 G3.14 G3.15 G3.16 G3.17 G3.18 G3.19 G3.20 G3.21 G3.22 G3.23 G4.01 G4.02 G4.03 G4.04 G4.05 G4.06 G4.07 G4.08 G4.09 G4.10 G4.11 G4.12 G4.13 G4.14 G4.15 G4.16 G4.17 G4.18 G4.19 G4.20 G4.21 G4.22 G4.24 G5.01 G5.02 G5.03 G5.04 G5.05 G5.06 G5.07 G5.08 G5.09 G5.10 G5.11 G5.12 G5.13 G5.14 G5.15 G5.16 G5.17 H1.01 H1.02 H1.03 H1.04 H1.05 H1.06 H1.07 H1.08 H1.09 H1.10 H1.11 H1.12 H1.13 H1.14 H1.15 H1.16 H1.17 H2.01 H2.02 H2.03 H2.04 H2.05 H2.06 H2.07 H2.08
 - mix: mix

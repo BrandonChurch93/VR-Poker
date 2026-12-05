@@ -1158,11 +1158,12 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
   // The lead's mail B778 (4): a first take measured once more, with no call, after a pair was added to the config's
   // short list of the same words said. Only the rows that mail names, only with --recheck, only once.
   if (flag("recheck") === true) {
+    const recheckSays = REST9.recheck.saysOf?.[key] ?? REST9.recheck.says;
     if (!REST9.recheck.keys.includes(key)) fail(`${key} is not a row the lead's mail names to be measured again (${REST9.recheck.keys.join(", ")}; ${REST9.recheck.rule}). Nothing was done.`, 7);
     rows.forEach((r, i) => {
-      if (r.row_id === key && r.kind === "voice" && isRest9Row(r) && /\bkept [^\s;]+\.wav/.test(r.note) && r.note.lastIndexOf("check not passed") > r.note.lastIndexOf("checks passed") && !r.note.includes(REST9.recheck.says)) index = i;
+      if (r.row_id === key && r.kind === "voice" && isRest9Row(r) && /\bkept [^\s;]+\.wav/.test(r.note) && r.note.lastIndexOf("check not passed") > r.note.lastIndexOf("checks passed") && !r.note.includes(recheckSays)) index = i;
     });
-    if (index >= 0) { rows = rows.map((r) => ({ ...r })); rows[index].note = `${rows[index].note}; ${REST9.recheck.says}`; }
+    if (index >= 0) { rows = rows.map((r) => ({ ...r })); rows[index].note = `${rows[index].note}; ${recheckSays}`; }
   }
   // kit/addenda/009, section 5, and the lead's mail B777 (1): the first take of a line alone whose one remake was not
   // kept ships, named to listen to first. Only with --first-ships, with no call; every other check must pass.
@@ -1248,7 +1249,7 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
       if (firstShipsAsk || take.settings_sent) {
         const record = JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8"));
         const heard = words.listen.filter((x) => x.id === id).map((x) => x.why).join(" | ");
-        fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, ...(firstShipsAsk ? { firstTakeShips: { rule: FIRST_SHIPS9.rule, heard } } : {}), ...(take.settings_sent ? { madeWith: { rule: REST9.secondNow.rule, settings: take.settings_sent, readBack: take.settingsReadBack?.historyItemSettings ?? null, same: take.settingsReadBack?.same ?? null } } : {}) }, null, 1) + "\n");
+        fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, ...(firstShipsAsk ? { firstTakeShips: { rule: FIRST_SHIPS9.rule, heard } } : {}), ...(flag("recheck") === true && REST9.recheck.saysOf?.[key] ? { measuredAgain: { rule: REST9.recheck.rule, says: REST9.recheck.saysOf[key], heard: (() => { const first = path.join(P.voiceSource, `${stem.replace(/\.remake$/, "")}.json`); const one = fs.existsSync(first) ? JSON.parse(fs.readFileSync(first, "utf8")).wordsHeard?.scene ?? null : null; return `take 1 was heard as "${one ?? "UNKNOWN"}"; this take, the second, is heard as "${words.sceneText?.trim?.() ?? take.wordsHeard?.scene ?? "UNKNOWN"}"`; })() } } : {}), ...(take.settings_sent ? { madeWith: { rule: REST9.secondNow.rule, settings: take.settings_sent, readBack: take.settingsReadBack?.historyItemSettings ?? null, same: take.settingsReadBack?.same ?? null } } : {}) }, null, 1) + "\n");
       }
       // A row with no word kept from inside a scene carries its bursts too, for the listen-first list.
       const within = sceneWordless.find((w) => w.id === id);
@@ -1337,7 +1338,7 @@ const cmdScene = () => {
     if (restAsk === true || key || flag("line") || flag("note") || flag("recut") || flag("remake")) fail("--rest <unit> stands alone: the unit's key, and one of --plan, --measure, --second \"<the check missed>\" or --retry \"<what failed>\". Nothing was bought.", 7);
     // Beside --dry only (no call is made there): the dry folder's own ledger, and the ids a test reads as having no
     // voice, so that a unit already bought is played again from its kept answer.
-    const restNow_ = restNow(dry ? { ledgerFile: P.ledger, unvoiced: typeof flag("dry-unvoiced") === "string" ? flag("dry-unvoiced").split(",").filter(Boolean) : [] } : {});
+    const restNow_ = restNow(dry ? { ledgerFile: P.ledger, unvoiced: typeof flag("dry-unvoiced") === "string" ? flag("dry-unvoiced").split(",").filter(Boolean) : [] } : flag("recheck") === true && flag("measure") && REST9.recheck.keys.includes(restAsk) ? { unvoiced: [restAsk] } : {}); // B801 (1): a row whose first take ships is read as a unit once more, only to measure its kept second take again with no call
     restUnits_ = restNow_.units;
     // The rows with no word that the lead ordered first (B582 (1), B591) are read with the words they are sent as
     // (pipeline/sound/rest/first.json); the script's file is not touched.

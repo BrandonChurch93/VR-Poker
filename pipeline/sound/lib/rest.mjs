@@ -67,7 +67,15 @@ export const REST9 = {
   // said in another spelling. Add that pair to the config's short list, logged as the kit asks, run the no-cost
   // recheck, and the first take ships. No call." `scene --rest A10.34 --measure --recheck` measures the kept first
   // take once more, with no call; `says` is written into its ledger row and holds no verdict phrase.
-  recheck: { rule: "the lead's mail B778 (4), Dec 5, 2026", keys: ["A10.34"], says: "measured again with no call after the pair 'damn it' and 'dammit' was added to the config's short list of the same words said (the lead's mail B778 (4), Dec 5, 2026)" },
+  // The lead's mail B801 (3), Dec 5, 2026, 8:22 AM MT: "The 33 rows whose tag holds a clause: no change now. Before
+  // any of the 29 that a night speaks is bought, send me the list with a shorter tag proposed for each; spoken words
+  // never change." The 33 rows not yet bought at that mail whose tag has more than four words (28, MEASURED) or a
+  // verb by the ninth owner's word list (a rough rule). A unit that keeps one of them is held until the lead's word.
+  tagHeld: { rule: "the lead's mail B801 (3), Dec 5, 2026", ids: ["C15.04", "D1.157", "B9.01", "D1.08", "D1.10", "D1.05", "D1.06", "C4.03", "D1.15", "B5.09", "B12.15", "G3.02", "G5.13", "C5.05", "G3.17", "G4.05", "G4.06", "C6.03", "C6.04", "G3.01", "G5.04", "C5.04", "G3.08", "C9.03", "G5.01", "G1.03", "A3.19", "A11.01", "D3.23", "H2.06", "G5.15", "H2.02", "D1.165"] },
+  // The lead's mail B801 (1), Dec 5, 2026, 8:22 AM MT: "E2.03: yes, the pair 'in to' / 'into' goes on the config's list with its
+  // log line (the same sounds in another spelling). The remake is then measured again with no call and ships if every
+  // other check passes; it stays on the listen-first list with what was heard on both takes."
+  recheck: { rule: "the lead's mails B778 (4) and B801 (1), Dec 5, 2026", keys: ["A10.34", "E2.03"], says: "measured again with no call after the pair 'damn it' and 'dammit' was added to the config's short list of the same words said (the lead's mail B778 (4), Dec 5, 2026)", saysOf: { "E2.03": "measured again with no call after the pair 'in to' and 'into' was added to the config's short list of the same words said (the lead's mail B801 (1), Dec 5, 2026)" } },
   // The three kinds of night of the joiner's table, each counted alike in the order (this owner's choice, told to the lead).
   runs: ["first", "later", "doing"],
 };
@@ -143,6 +151,8 @@ export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxChara
     if (characters > maxCharacters) held.push(`${characters} characters, over elevenlabs.dialogueMaxCharacters (${maxCharacters}): it is cut into scenes first`);
     // A scene left with only rows that have no word and that the stop-start check named in the scene's own take:
     // such a row is not kept and not bought twice in this pass (the lead's mails B597 and B612 (2)).
+    const clause = keep.filter((id) => REST9.tagHeld.ids.includes(id));
+    if (clause.length) held.push(`${clause.join(" ")}: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (${REST9.tagHeld.rule})`);
     if (keep.every((id) => namedInScene.includes(id))) held.push(`its only rows without a voice (${keep.join(" ")}) have no word and were named stop-start in their scene's take: not kept, not bought twice in this pass (the lead's mails B597 and B612 (2), Dec 5, 2026)`);
     units.push({ key, how, moment: moment?.id ?? null, ids, keep, characters, credits, plays: playsKept, mostPlayed: most, place, perCredit: playsKept / credits, held, first: how === "line" && first.includes(key) ? first.indexOf(key) : null });
   };
