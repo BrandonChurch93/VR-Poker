@@ -42002,6 +42002,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:25 AM MT",
    "file": "out/work/sound/rest-cuts/A9.27.take1/A9.27.wav"
+  },
+  "a042ebc920fcf9f20f347f6b99d9f728dd188100c1124fbceaab952b4e00ceec:small.en": {
+   "text": "Come to papa",
+   "words": [
+    {
+     "w": "Come",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.817
+    },
+    {
+     "w": "to",
+     "start": 0.42,
+     "end": 0.82,
+     "p": 0.99
+    },
+    {
+     "w": "papa",
+     "start": 0.82,
+     "end": 1.64,
+     "p": 0.701
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:26 AM MT",
+   "file": "audio/voice/source/A10.01.take1.wav"
+  },
+  "16e3c8c983a77c90ae6ca40057e28dacf60e0b2726db2d461801f6b65abac4dc:small.en": {
+   "text": "Come to papa",
+   "words": [
+    {
+     "w": "Come",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.789
+    },
+    {
+     "w": "to",
+     "start": 0.4,
+     "end": 0.78,
+     "p": 0.99
+    },
+    {
+     "w": "papa",
+     "start": 0.78,
+     "end": 1.58,
+     "p": 0.672
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:26 AM MT",
+   "file": "out/work/sound/rest-cuts/A10.01.take1/A10.01.wav"
   }
  },
  "rows": {
@@ -57777,6 +57829,48 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:25 AM MT"
+  },
+  "A10.01": {
+   "id": "A10.01",
+   "piece": "rest9",
+   "take": "A10.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Come to papa.",
+   "cut": {
+    "file": "audio/voice/source/A10.01.take1.wav",
+    "start": 0.03,
+    "end": 2.04
+   },
+   "sha256": "16e3c8c983a77c90",
+   "first": {
+    "model": "small.en",
+    "heard": "Come to papa",
+    "pass": true,
+    "want": [
+     "come",
+     "to",
+     "papa"
+    ],
+    "got": [
+     "come",
+     "to",
+     "papa"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:26 AM MT"
   }
  }
 }

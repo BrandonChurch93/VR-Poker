@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 316 cut files heard; 300 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
+Counts: 317 cut files heard; 301 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -53,7 +53,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (300)
+## Passed (301)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -280,6 +280,7 @@ None.
 | `A9.31` | rest9 | Full house, this is why I own the building. | Full House! This is why I own the building! | not needed | passed |
 | `A9.32` | rest9 | Full house. Sorry. | Full House, sorry. | not needed | passed |
 | `A9.35` | rest9 | You're not going to like this. | You're not going to like this. | not needed | passed |
+| `A10.01` | rest9 | Come to papa. | Come to papa | not needed | passed |
 | `A10.06` | rest9 | I'll take that. | I'll take that. | not needed | passed |
 | `A10.08` | rest9 | Yes! | Yes! | not needed | passed |
 | `A10.13` | rest9 | Look at that pile. That's a boat payment. | Look at that pile! That's a boat payment! | not needed | passed |
