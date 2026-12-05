@@ -1,0 +1,526 @@
+#!/usr/bin/env python3
+"""THE HANDS' INTAKE (rulings B1012, 6 and B1033, 3): one unrigged GLB of a hand goes in; the film file of that hand,
+bound to the built hand's own 25 bones, comes out, and its mirror for the other side.
+
+  python3 pipeline/hands_intake/intake.py --in <file.glb> --out-dir <folder> [--side left] [--mirror-ok 1]
+      [--turns 0] [--film-tris 133910] [--film-bytes 10000000] [--report <file.json>]
+
+What it does, in order (no Blender; numpy and scipy):
+ 1. READ. Every triangle of every mesh of the file, with its node's place; loose shells under 0.5 in 100 of the
+    whole area are dropped and counted. Normals are made where the file has none.
+ 2. SCALE, AXES, PLACE. The 24 turns of the axes, each plain and mirrored, are tried against the built hand's clay in
+    its bind pose; the best is settled by a two-way trimmed fit of scale, turn and place. A mirrored fit that is the
+    better one means the file is the other hand: refused unless --mirror-ok 1.
+ 3. THE FINGERS' TURN. One angle for each of the four fingers about its knuckle's joint, about the way out of the back
+    of the hand (the spread stills of B1033, 3a), found by turning the BUILT hand's fingers onto the file's; the whole
+    fit is then settled again. No bone of the file is moved.
+ 4. BIND. Each point takes the weights of the built hand's nearest points that face the same way (the built hand
+    standing in the pose of 3), the four largest kept.
+ 5. BACK TO THE BIND POSE. Each point is carried back by the inverse of its own blended matrix, so that the built
+    skeleton, posed as in 3, draws the file's shape exactly, and at rest draws it with the fingers as the bones lie.
+ 6. WRITE. The built film file with its clay mesh replaced (the file's own colour, normal and roughness pictures and
+    UVs go with it; the names of the mesh and the material stay), and the same for the other side, mirrored in x with
+    the winding turned. Triangles over the budget are taken down (meshoptimizer); the file is held under its bytes.
+ 7. MEASURE against the bars of B1033 (3e) and print PASS or MISS with each number.
+"""
+import argparse, copy, io, json, os, subprocess, sys, tempfile
+import numpy as np
+from scipy.spatial import cKDTree
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from glb import Glb, write_glb
+from rig import Rig, FINGERS, BACK, blend, apply, dense, top4, mesh_of
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+say = lambda *a: print("[intake]", *a, flush=True)
+mm = lambda x: round(float(x) * 1000, 3)
+
+
+# ---------------------------------------------------------------- 1. read
+def read_unrigged(path):
+    g = Glb(path)
+    if any("KHR_draco_mesh_compression" in p.get("extensions", {}) for m in g.json.get("meshes", []) for p in m["primitives"]) or "EXT_meshopt_compression" in g.json.get("extensionsRequired", []):
+        raise SystemExit("intake: the file's meshes are packed (Draco or meshopt): export it unpacked")
+    world = g.node_world()
+    ps, ns, uvs, fs, mats, off, rigged = [], [], [], [], [], 0, 0
+    for ni, node in enumerate(g.json.get("nodes", [])):
+        if "mesh" not in node:
+            continue
+        m4 = np.eye(4) if "skin" in node else world[ni]
+        rigged += 1 if "skin" in node else 0
+        for prim in g.json["meshes"][node["mesh"]]["primitives"]:
+            if prim.get("mode", 4) != 4:
+                continue
+            a = prim["attributes"]
+            p = g.acc(a["POSITION"]).astype(np.float64) @ m4[:3, :3].T + m4[:3, 3]
+            n = (g.acc(a["NORMAL"]).astype(np.float64) @ np.linalg.inv(m4[:3, :3])) if "NORMAL" in a else np.zeros_like(p)
+            uv = g.acc(a["TEXCOORD_0"]).astype(np.float64) if "TEXCOORD_0" in a else np.zeros((len(p), 2))
+            f = (g.acc(prim["indices"]).astype(np.int64).reshape(-1, 3) if "indices" in prim else np.arange(len(p)).reshape(-1, 3))
+            if np.linalg.det(m4[:3, :3]) < 0:
+                f = f[:, ::-1]
+            ps.append(p); ns.append(n); uvs.append(uv); fs.append(f + off); mats.append(np.full(len(f), prim.get("material", -1)))
+            off += len(p)
+    if not ps:
+        raise SystemExit("intake: no triangles in the file")
+    P, N, UV, F, M = np.vstack(ps), np.vstack(ns), np.vstack(uvs), np.vstack(fs), np.concatenate(mats)
+    made = False
+    if not np.any(N):
+        N, made = vertex_normals(P, F), True
+    N = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
+    return g, {"P": P, "N": N, "UV": UV, "F": F, "M": M}, {"meshes": len(ps), "rigged": rigged, "normalsMade": made}
+
+
+def vertex_normals(P, F):
+    fn = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
+    n = np.zeros_like(P)
+    for k in range(3):
+        np.add.at(n, F[:, k], fn)
+    return n
+
+
+def areas(P, F):
+    return 0.5 * np.linalg.norm(np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]), axis=1)
+
+
+def drop_shells(mesh, least=0.005):
+    P, F = mesh["P"], mesh["F"]
+    size = np.ptp(P, axis=0).max()
+    _, weld = np.unique(np.round(P / (size * 1e-6)).astype(np.int64), axis=0, return_inverse=True)
+    weld = weld.ravel()
+    wf = weld[F]
+    nw = weld.max() + 1
+    g = coo_matrix((np.ones(len(F) * 2), (np.r_[wf[:, 0], wf[:, 1]], np.r_[wf[:, 1], wf[:, 2]])), shape=(nw, nw))
+    _, lab = connected_components(g, directed=False)
+    fl = lab[wf[:, 0]]
+    ar = areas(P, F)
+    by = np.bincount(fl, weights=ar)
+    keep = by >= least * by.sum()
+    shells = sorted(((int((fl == k).sum()), float(by[k] / by.sum())) for k in range(len(by))), key=lambda t: -t[1])
+    kf = keep[fl]
+    used = np.zeros(len(P), dtype=bool)
+    used[F[kf].ravel()] = True
+    re = np.cumsum(used) - 1
+    out = {"P": P[used], "N": mesh["N"][used], "UV": mesh["UV"][used], "F": re[F[kf]], "M": mesh["M"][kf]}
+    return out, {"shells": len(by), "kept": int(keep.sum()), "droppedTriangles": int((~kf).sum()), "largest": shells[:6]}
+
+
+# ---------------------------------------------------------------- 2. scale, axes, place
+def axis_turns():
+    out = []
+    for perm in [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]:
+        for s in range(8):
+            m = np.zeros((3, 3))
+            for r in range(3):
+                m[r, perm[r]] = -1.0 if (s >> r) & 1 else 1.0
+            if np.linalg.det(m) > 0:
+                out.append(m)
+    return out
+
+
+def umeyama(a, b):
+    """Scale, turn and place that carry points a onto points b (least squares; no mirror)."""
+    ca, cb = a.mean(axis=0), b.mean(axis=0)
+    x, y = a - ca, b - cb
+    u, d, vt = np.linalg.svd(y.T @ x / len(a))
+    s = np.eye(3)
+    if np.linalg.det(u) * np.linalg.det(vt) < 0:
+        s[2, 2] = -1
+    r = u @ s @ vt
+    sc = np.trace(np.diag(d) @ s) / (x ** 2).sum() * len(a)
+    return sc, r, cb - sc * r @ ca
+
+
+class Fit:
+    """Two-way trimmed fit of scale, turn and place: the file's points onto the built hand's. Each side's sample is
+    asked for its nearest point among ALL the other side's points."""
+
+    def __init__(self, src, ref):
+        self.src, self.ref = src, ref
+        self.src_tree, self.ref_tree = cKDTree(src), cKDTree(ref)
+
+    def run(self, tr, a_idx, b_idx, iters, keep=0.9, tol=1e-10):
+        sc, r, t = tr
+        a, b = self.src[a_idx], self.ref[b_idx]
+        last = err = None
+        for _ in range(iters):
+            d1, i1 = self.ref_tree.query(sc * a @ r.T + t)
+            d2, i2 = self.src_tree.query((b - t) @ r / sc)
+            d2 = d2 * sc
+            k1, k2 = d1 <= np.quantile(d1, keep), d2 <= np.quantile(d2, keep)
+            sc, r, t = umeyama(np.vstack([a[k1], self.src[i2[k2]]]), np.vstack([self.ref[i1[k1]], b[k2]]))
+            err = float(np.r_[d1[k1], d2[k2]].mean())
+            if last is not None and abs(last - err) < tol:
+                break
+            last = err
+        return (sc, r, t), err
+
+
+def fit_whole(P, ref, rng):
+    ca, cb = P.mean(axis=0), ref.mean(axis=0)
+    s0 = np.sqrt(((ref - cb) ** 2).sum(axis=1).mean() / ((P - ca) ** 2).sum(axis=1).mean())
+    out = {}
+    for mirror in (False, True):
+        flip = np.diag([-1.0, 1, 1]) if mirror else np.eye(3)
+        fit = Fit(P @ flip.T, ref)
+        ai, bi = rng.choice(len(P), min(1500, len(P)), replace=False), rng.choice(len(ref), 1500, replace=False)
+        rows = []
+        for m in axis_turns():
+            tr, err = fit.run((s0, m, cb - s0 * m @ flip @ ca), ai, bi, 12)
+            rows.append((err, tr))
+        rows.sort(key=lambda t: t[0])
+        ai, bi = rng.choice(len(P), min(12000, len(P)), replace=False), rng.choice(len(ref), 12000, replace=False)
+        tr2, err2 = fit.run(rows[0][1], ai, bi, 300)
+        out[mirror] = (err2, tr2, flip, fit)
+    return out
+
+
+# ---------------------------------------------------------------- 3. the fingers' turn
+def finger_points(rig, wd):
+    """For each finger: the built hand's points that its own bones hold by half or more."""
+    out = []
+    for f in FINGERS:
+        cols = [k for k, n in enumerate(rig.names) if n.startswith(f + "-phalanx") or n == f + "-tip"]
+        out.append(np.nonzero(wd[:, cols].sum(axis=1) >= 0.5)[0])
+    return out
+
+
+def fit_turns(rig, ref, wd4, X, rng, thumb_sign):
+    """Angles (toward the thumb, degrees) that carry the built hand's fingers onto the file's (X: the file, fitted)."""
+    tree = cKDTree(X)
+    own = finger_points(rig, dense(*wd4, len(rig.names)))
+    deg = [0.0, 0.0, 0.0, 0.0]
+
+    def cost(k, d):
+        trial = list(deg)
+        trial[k] = d
+        idx = own[k][:: max(1, len(own[k]) // 1500)]
+        mats = blend(wd4[0][idx], wd4[1][idx], rig.skin(rig.spread(trial, thumb_sign)))
+        dist, _ = tree.query(apply(mats, ref[idx]))
+        return float(np.sort(dist)[: int(len(dist) * 0.9)].mean())
+    for k in range(4):
+        grid = np.arange(-40.0, 40.1, 4.0)
+        best = grid[int(np.argmin([cost(k, d) for d in grid]))]
+        for step in (1.0, 0.25, 0.05, 0.01):
+            cand = best + step * np.arange(-4, 5)
+            best = cand[int(np.argmin([cost(k, d) for d in cand]))]
+        deg[k] = float(round(best, 2))
+    return deg
+
+
+# ---------------------------------------------------------------- 4. bind
+def carry_weights(X, XN, ref, refn, wd, k=8, eps=1e-5):
+    d, i = cKDTree(ref).query(X, k=k)
+    face = np.einsum("vkj,vj->vk", refn[i], XN)
+    a = 1.0 / (d ** 2 + eps ** 2) * (face > 0.3)
+    none = a.sum(axis=1) <= 0
+    a[none, 0] = 1.0
+    a = a / a.sum(axis=1, keepdims=True)
+    w = np.einsum("vk,vkj->vj", a, wd[i])
+    return w, {"nearestMmMean": mm(d[:, 0].mean()), "nearestMm95": mm(np.quantile(d[:, 0], 0.95)), "nearestMmMax": mm(d[:, 0].max()), "pointsWithNoSameFacingNeighbour": int(none.sum())}
+
+
+# ---------------------------------------------------------------- 6. write
+def template(path):
+    g = Glb(path)
+    j = copy.deepcopy(g.json)
+    as_index = {p["indices"] for m in j["meshes"] for p in m["primitives"] if "indices" in p}
+    as_attr = {v for m in j["meshes"] for p in m["primitives"] for v in p["attributes"].values()}
+    arrays, blobs = {}, {}
+    for i, a in enumerate(j["accessors"]):
+        arrays[i] = (g.acc(i).copy() if a["type"] != "SCALAR" else g.acc(i).reshape(-1).copy(), 34963 if i in as_index else 34962 if i in as_attr else None)
+        a["_data"] = i
+        a.pop("bufferView", None); a.pop("byteOffset", None)
+    for i, im in enumerate(j.get("images", [])):
+        blobs[i] = g.view(im["bufferView"])
+        im["_blob"] = i
+        im.pop("bufferView", None)
+    return g, j, arrays, blobs
+
+
+def add_accessor(j, arrays, arr, typ, target, minmax=False):
+    key = max(arrays.keys(), default=-1) + 1 if all(isinstance(k, int) for k in arrays) else len(arrays)
+    arrays[key] = (arr, target)
+    a = {"type": typ, "_data": key}
+    if minmax:
+        a["_minmax"] = True
+    j["accessors"].append(a)
+    return len(j["accessors"]) - 1
+
+
+def carry_material(src_g, src_mat, j, blobs, keep_name, side_fix=None):
+    """The file's own material goes into the template under the built material's name; its pictures go with it."""
+    mat = copy.deepcopy(src_g.json["materials"][src_mat]) if src_mat is not None and src_mat >= 0 else {"pbrMetallicRoughness": {"metallicFactor": 0, "roughnessFactor": 0.6}}
+    mat["name"] = keep_name
+    mat["doubleSided"] = True
+
+    def walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get("index"), int) and "source" in src_g.json["textures"][o["index"]]:
+                im = src_g.json["images"][src_g.json["textures"][o["index"]]["source"]]
+                key = max(blobs.keys(), default=-1) + 1
+                blobs[key] = src_g.view(im["bufferView"])
+                j.setdefault("images", []).append({"name": im.get("name", keep_name), "mimeType": im["mimeType"], "_blob": key})
+                j.setdefault("textures", []).append({"source": len(j["images"]) - 1, "sampler": 0})
+                o["index"] = len(j["textures"]) - 1
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(mat)
+    used = set(j.get("extensionsUsed", []))
+    for ext in list(mat.get("extensions", {})) + [e for o in (mat.get("normalTexture", {}), mat.get("pbrMetallicRoughness", {}).get("baseColorTexture", {}), mat.get("pbrMetallicRoughness", {}).get("metallicRoughnessTexture", {})) for e in o.get("extensions", {})]:
+        used.add(ext)
+    j["extensionsUsed"] = sorted(used)
+    j["materials"].append(mat)
+    return len(j["materials"]) - 1
+
+
+def prune(j):
+    """What nothing names any more leaves the file: accessors, materials, textures, pictures."""
+    used_m = sorted({p["material"] for m in j["meshes"] for p in m["primitives"] if "material" in p})
+    rm = {o: n for n, o in enumerate(used_m)}
+    j["materials"] = [j["materials"][o] for o in used_m]
+    for m in j["meshes"]:
+        for p in m["primitives"]:
+            if "material" in p:
+                p["material"] = rm[p["material"]]
+    refs = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get("index"), int):
+                refs.append(o)
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(j["materials"])
+    used_t = sorted({o["index"] for o in refs})
+    rt = {o: n for n, o in enumerate(used_t)}
+    for o in refs:
+        o["index"] = rt[o["index"]]
+    j["textures"] = [j["textures"][o] for o in used_t]
+    used_i = sorted({t["source"] for t in j["textures"]})
+    ri = {o: n for n, o in enumerate(used_i)}
+    for t in j["textures"]:
+        t["source"] = ri[t["source"]]
+    j["images"] = [j["images"][o] for o in used_i]
+    used_a = set()
+    for m in j["meshes"]:
+        for p in m["primitives"]:
+            used_a.update(p["attributes"].values())
+            if "indices" in p:
+                used_a.add(p["indices"])
+    for s in j.get("skins", []):
+        used_a.add(s["inverseBindMatrices"])
+    used_a = sorted(used_a)
+    ra = {o: n for n, o in enumerate(used_a)}
+    j["accessors"] = [j["accessors"][o] for o in used_a]
+    for m in j["meshes"]:
+        for p in m["primitives"]:
+            p["attributes"] = {k: ra[v] for k, v in p["attributes"].items()}
+            if "indices" in p:
+                p["indices"] = ra[p["indices"]]
+    for s in j.get("skins", []):
+        s["inverseBindMatrices"] = ra[s["inverseBindMatrices"]]
+
+
+def write_hand(template_path, mesh_name, out_path, P, N, UV, F, J, W, src_g, src_mat):
+    g, j, arrays, blobs = template(template_path)
+    mesh = next(m for m in j["meshes"] if m["name"] == mesh_name)
+    old = mesh["primitives"][0]
+    mat = carry_material(src_g, src_mat, j, blobs, j["materials"][old["material"]]["name"])
+    idx = F.astype(np.uint32 if len(P) > 65535 else np.uint16).reshape(-1)
+    prim = {"attributes": {
+        "POSITION": add_accessor(j, arrays, P.astype(np.float32), "VEC3", 34962, True),
+        "NORMAL": add_accessor(j, arrays, N.astype(np.float32), "VEC3", 34962),
+        "TEXCOORD_0": add_accessor(j, arrays, UV.astype(np.float32), "VEC2", 34962),
+        "JOINTS_0": add_accessor(j, arrays, J.astype(np.uint8), "VEC4", 34962),
+        "WEIGHTS_0": add_accessor(j, arrays, W.astype(np.float32), "VEC4", 34962)},
+        "indices": add_accessor(j, arrays, idx, "SCALAR", 34963), "material": mat}
+    mesh["primitives"] = [prim]
+    prune(j)
+    for a in j["accessors"]:
+        for k in ("min", "max"):
+            if k in a and a.get("_minmax"):
+                a.pop(k)
+    size = write_glb(out_path, j, arrays, blobs)
+    return size
+
+
+def simplify(P, UV, F, target_tris):
+    """meshoptimizer's simplifier (node_modules), the UVs held as attributes. Returns the kept triangles."""
+    with tempfile.TemporaryDirectory() as d:
+        P.astype(np.float32).tofile(d + "/p.bin"); UV.astype(np.float32).tofile(d + "/uv.bin"); F.astype(np.uint32).tofile(d + "/f.bin")
+        subprocess.run(["node", os.path.join(HERE, "simplify.mjs"), d, str(int(target_tris))], check=True)
+        return np.fromfile(d + "/out.bin", dtype=np.uint32).reshape(-1, 3).astype(np.int64)
+
+
+def compact(F, *arrs):
+    used = np.zeros(len(arrs[0]), dtype=bool)
+    used[F.ravel()] = True
+    re = np.cumsum(used) - 1
+    return (re[F],) + tuple(a[used] for a in arrs)
+
+
+# ---------------------------------------------------------------- 7. measures
+def finger_gaps(P, wd, rig):
+    """The least gap between neighbouring fingers' skins from the web's end (where it first stays 1.5 mm or more)."""
+    own = finger_points(rig, wd)
+    out = []
+    for a, b in ((0, 1), (1, 2), (2, 3)):
+        A, B = P[own[a]], P[own[b]]
+        if len(A) == 0 or len(B) == 0:
+            out.append(None)
+            continue
+        d, _ = cKDTree(B).query(A)
+        st = np.floor(A[:, 2] * -500).astype(int)  # 2 mm stations along -z
+        gaps = {s: d[st == s].min() for s in np.unique(st)}
+        ss = sorted(gaps)
+        web = next((s for k, s in enumerate(ss) if all(gaps[t] >= 0.0015 for t in ss[k:])), None)
+        out.append(None if web is None else mm(min(gaps[t] for t in ss if t >= web)))
+    return out
+
+
+def joints_off_middle(P, wd, rig, world):
+    """How far each finger joint lies from the middle of its finger's skin there (a slab 6 mm long across the bone)."""
+    out = {}
+    for f in FINGERS + ["thumb"]:
+        cols = [k for k, n in enumerate(rig.names) if n.startswith(f + "-phalanx") or n == f + "-tip"]
+        pts = P[wd[:, cols].sum(axis=1) >= 0.5]
+        # the knuckles and the thumb's first joint lie in the palm's flesh, where a finger has no middle line of its own
+        for part in ("phalanx-intermediate", "phalanx-distal") if f != "thumb" else ("phalanx-distal",):
+            name = f + "-" + part
+            j = rig.names.index(name)
+            c = world[j][:3, 3]
+            kid = next(k for k in range(len(rig.names)) if rig.parent[k] == j)
+            ax = world[kid][:3, 3] - c
+            ax = ax / np.linalg.norm(ax)
+            rel = pts - c
+            along = rel @ ax
+            slab = rel[np.abs(along) <= 0.003]
+            if len(slab) < 12:
+                out[name] = None
+                continue
+            flat = slab - np.outer(slab @ ax, ax)
+            mid = (flat.max(axis=0) + flat.min(axis=0)) / 2
+            out[name] = mm(np.linalg.norm(mid))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--in", dest="src", required=True)
+    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--side", default="left")
+    ap.add_argument("--mirror-ok", default="0")
+    ap.add_argument("--turns", default="1")
+    ap.add_argument("--film-tris", type=int, default=133910)
+    ap.add_argument("--film-bytes", type=int, default=10_000_000)
+    ap.add_argument("--models", default="public/models/hands")
+    ap.add_argument("--report", default=None)
+    a = ap.parse_args()
+    other = "right" if a.side == "left" else "left"
+    thumb_sign = 1.0 if a.side == "left" else -1.0
+    rng = np.random.default_rng(1987)
+    rep = {"file": a.src, "side": a.side}
+    os.makedirs(a.out_dir, exist_ok=True)
+
+    src_g, mesh, rep["read"] = read_unrigged(a.src)
+    mesh, rep["shells"] = drop_shells(mesh)
+    say(f"read: {len(mesh['P'])} points, {len(mesh['F'])} triangles in {rep['read']['meshes']} meshes; shells {rep['shells']['shells']}, kept {rep['shells']['kept']}, {rep['shells']['droppedTriangles']} triangles dropped")
+    mats, counts = np.unique(mesh["M"], return_counts=True)
+    src_mat = int(mats[np.argmax(counts)])
+    rep["materials"] = {"inTheFile": len(mats), "taken": src_mat}
+
+    ref_g = Glb(f"{a.models}/{a.side}-hand.film.glb")
+    rig = Rig(ref_g)
+    ref = mesh_of(ref_g, f"{a.side}_hand_clay_mesh")
+    wd = dense(ref["J"], ref["W"], len(rig.names))
+
+    fits = fit_whole(mesh["P"], ref["P"], rng)
+    rep["fitWhole"] = {("mirrored" if k else "plain"): mm(v[0]) for k, v in fits.items()}
+    mirrored = fits[True][0] < fits[False][0]
+    say(f"scale, axes, place: trimmed two-way mean {rep['fitWhole']['plain']} mm plain, {rep['fitWhole']['mirrored']} mm mirrored")
+    if mirrored and a.mirror_ok != "1":
+        raise SystemExit(f"intake: REFUSED: the file fits the {a.side} hand better mirrored ({rep['fitWhole']['mirrored']} mm against {rep['fitWhole']['plain']} mm): it is a {other} hand. Run it with --side {other}, or with --mirror-ok 1 to take its mirror.")
+    err, tr, flip, _ = fits[mirrored]
+    src_pts = mesh["P"] @ flip.T
+    src_nrm = mesh["N"] @ flip.T
+    F = mesh["F"][:, ::-1] if mirrored else mesh["F"]
+    deg = [0.0, 0.0, 0.0, 0.0]
+    posed_ref, posed_refn = ref["P"], ref["N"]
+    world = rig.bind
+    for round_ in range(3 if a.turns == "1" else 0):
+        X = tr[0] * src_pts @ tr[1].T + tr[2]
+        deg = fit_turns(rig, ref["P"], (ref["J"], ref["W"]), X, rng, thumb_sign)
+        world = rig.spread(deg, thumb_sign)
+        posed_ref, posed_refn = apply(blend(ref["J"], ref["W"], rig.skin(world)), ref["P"], ref["N"])
+        tr, err = Fit(src_pts, posed_ref).run(tr, rng.choice(len(src_pts), min(12000, len(src_pts)), replace=False), rng.choice(len(posed_ref), 12000, replace=False), 300)
+        say(f"fingers' turn, round {round_ + 1}: toward the thumb {deg} degrees; trimmed two-way mean {mm(err)} mm")
+    X = tr[0] * src_pts @ tr[1].T + tr[2]
+    XN = src_nrm @ tr[1].T
+    rep["scale"] = float(tr[0]); rep["turn"] = np.round(tr[1], 6).tolist(); rep["placeM"] = np.round(tr[2], 6).tolist(); rep["mirrored"] = bool(mirrored)
+    rep["fingersTowardTheThumbDeg"] = dict(zip(FINGERS, deg))
+    d_all, _ = cKDTree(posed_ref).query(X)
+    rep["fit"] = {"meanMm": mm(d_all.mean()), "p95Mm": mm(np.quantile(d_all, 0.95)), "maxMm": mm(d_all.max()), "note": "every point of the file to the nearest POINT of the built hand in the fitted pose"}
+    say(f"fit: scale {tr[0]:.6f}; mean {rep['fit']['meanMm']} mm, 95th {rep['fit']['p95Mm']} mm, most {rep['fit']['maxMm']} mm")
+
+    w, rep["weights"] = carry_weights(X, XN, posed_ref, posed_refn, wd)
+    J4, W4 = top4(w)
+    wd_new = dense(J4, W4, len(rig.names))
+    m_pose = blend(J4, W4, rig.skin(world))
+    inv = np.linalg.inv(m_pose)
+    P0, N0 = apply(inv, X, XN)
+    back, _ = apply(m_pose, P0, N0)
+    rep["backToBind"] = {"roundTripMmMax": mm(np.linalg.norm(back - X, axis=1).max())}
+    rep["gapsMm"] = {"asDelivered": finger_gaps(X, wd_new, rig), "atTheBindPose": finger_gaps(P0, wd_new, rig), "builtHandAtBind": finger_gaps(ref["P"], wd, rig)}
+    rep["jointsOffTheMiddleLineMm"] = joints_off_middle(P0, wd_new, rig, rig.bind)
+    rep["jointsOffTheMiddleLineBuiltMm"] = joints_off_middle(ref["P"], wd, rig, rig.bind)
+
+    UV = mesh["UV"]
+    tris = len(F)
+    if tris > a.film_tris:
+        F = simplify(P0, UV, F, a.film_tris)
+        F, P0, N0, UV, J4, W4 = compact(F, P0, N0, UV, J4, W4)
+        say(f"triangles: {tris} taken down to {len(F)} (budget {a.film_tris})")
+    rep["film"] = {"triangles": int(len(F)), "points": int(len(P0)), "budgetTriangles": a.film_tris}
+    out = {}
+    for side, sx in ((a.side, 1.0), (other, -1.0)):
+        path = os.path.join(a.out_dir, f"{side}-hand.film.glb")
+        mirror = np.array([sx, 1.0, 1.0])
+        size = write_hand(f"{a.models}/{side}-hand.film.glb", f"{side}_hand_clay_mesh", path, P0 * mirror, N0 * mirror, UV, F if sx > 0 else F[:, ::-1], J4, W4, src_g, src_mat)
+        g2 = Glb(path)
+        out[side] = {"file": path, "bytes": size, "meshes": len(g2.json["meshes"]), "pictures": len(g2.json.get("images", []))}
+        say(f"wrote {path}: {size} bytes, {len(g2.json['meshes'])} meshes")
+    rep["out"] = out
+
+    bars = []
+    def bar(name, ok, value):
+        bars.append({"bar": name, "pass": bool(ok), "value": value})
+        say(("PASS " if ok else "MISS ") + name + ": " + str(value))
+    bar("the fit's mean under 1.0 mm", rep["fit"]["meanMm"] < 1.0, rep["fit"]["meanMm"])
+    bar("the fit's 95th centile under 2.5 mm", rep["fit"]["p95Mm"] < 2.5, rep["fit"]["p95Mm"])
+    offs = [v for v in rep["jointsOffTheMiddleLineMm"].values() if v is not None]
+    worst = max(rep["jointsOffTheMiddleLineMm"], key=lambda k: rep["jointsOffTheMiddleLineMm"][k] or 0)
+    bar("every joint within 3 mm of its finger's middle line", len(offs) > 0 and max(offs) <= 3.0, f"{max(offs) if offs else None} at {worst} (the built hand today: {rep['jointsOffTheMiddleLineBuiltMm'][worst]})")
+    gaps = rep["gapsMm"]["atTheBindPose"]
+    bar("the gaps 2 mm or more (at the bind pose, from the web's end)", all(g is not None and g >= 2.0 for g in gaps), gaps)
+    for side in out:
+        was = len(Glb(f"{a.models}/{side}-hand.film.glb").json["meshes"])
+        bar(f"no more draws than today's ({side} film: {was} meshes)", out[side]["meshes"] <= was, out[side]["meshes"])
+        bar(f"the {side} film file {a.film_bytes} bytes or under", out[side]["bytes"] <= a.film_bytes, out[side]["bytes"])
+    rep["bars"] = bars
+    rep["notMeasuredHere"] = "the three grips' gaps within 2 mm of today's: prove.mts, by the page's own poser"
+    if a.report:
+        with open(a.report, "w") as f:
+            json.dump(rep, f, indent=1)
+            f.write("\n")
+    return 0 if all(b["pass"] for b in bars) else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
