@@ -29134,6 +29134,79 @@
     ]
    }
   },
+  "G4.15": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G4.15",
+     "seconds": 4.11,
+     "loop": null,
+     "lufs": -23.2,
+     "peakDb": -5,
+     "index": 0,
+     "id": "G4.15",
+     "take": 1,
+     "source": "audio/voice/cuts/G4.15.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.99
+    },
+    "firstWordAfterSound": 0.13,
+    "words": [
+     {
+      "w": "Fireworks",
+      "start": 0.16,
+      "end": 0.782
+     },
+     {
+      "w": "I",
+      "start": 1.504,
+      "end": 1.524
+     },
+     {
+      "w": "never",
+      "start": 1.604,
+      "end": 1.784
+     },
+     {
+      "w": "sold",
+      "start": 1.885,
+      "end": 2.085
+     },
+     {
+      "w": "you",
+      "start": 2.125,
+      "end": 2.205
+     },
+     {
+      "w": "those.",
+      "start": 2.286,
+      "end": 2.546
+     },
+     {
+      "w": "We",
+      "start": 3.208,
+      "end": 3.288
+     },
+     {
+      "w": "never",
+      "start": 3.368,
+      "end": 3.549
+     },
+     {
+      "w": "met.",
+      "start": 3.649,
+      "end": 3.97
+     }
+    ]
+   }
+  },
   "G4.20": {
    "kind": "line",
    "pieces": [
@@ -33042,6 +33115,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Not\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G4.15",
+   "id": "G4.15",
+   "piece": "G4.15",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Fireworks\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -101692,6 +101774,131 @@
       "timing": "public/audio/mp3/voice/G4.09.json"
      }
     }
+   },
+   {
+    "id": "G4.15",
+    "piece": "G4.15",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G4.15.wav",
+    "gainDb": 0,
+    "seconds": 4.11,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.99
+     },
+     "firstWordAfterSound": 0.13,
+     "movedBy": {
+      "start": {
+       "w": "met.",
+       "by": 0.121,
+       "timing": 3.77,
+       "tool": 3.649
+      },
+      "end": {
+       "w": "Fireworks",
+       "by": 0.108,
+       "timing": 0.89,
+       "tool": 0.782
+      }
+     },
+     "words": [
+      {
+       "w": "Fireworks",
+       "start": 0.16,
+       "end": 0.782
+      },
+      {
+       "w": "I",
+       "start": 1.504,
+       "end": 1.524
+      },
+      {
+       "w": "never",
+       "start": 1.604,
+       "end": 1.784
+      },
+      {
+       "w": "sold",
+       "start": 1.885,
+       "end": 2.085
+      },
+      {
+       "w": "you",
+       "start": 2.125,
+       "end": 2.205
+      },
+      {
+       "w": "those.",
+       "start": 2.286,
+       "end": 2.546
+      },
+      {
+       "w": "We",
+       "start": 3.208,
+       "end": 3.288
+      },
+      {
+       "w": "never",
+       "start": 3.368,
+       "end": 3.549
+      },
+      {
+       "w": "met.",
+       "start": 3.649,
+       "end": 3.97
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G4.15.ogg",
+      "bytes": 32798,
+      "sha256": "b2e2229337b1483d",
+      "seconds": 4.11,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 197280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.110 s on disk against 4.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.0 dB against -4.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -23.2,
+      "timing": "public/audio/opus/voice/G4.15.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G4.15.mp3",
+      "bytes": 33428,
+      "sha256": "68983bb85526feb0",
+      "seconds": 4.11,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 197280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.110 s on disk against 4.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -4.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -23.1,
+      "timing": "public/audio/mp3/voice/G4.15.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Fireworks\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "G4.20",

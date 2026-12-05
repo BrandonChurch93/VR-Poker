@@ -60345,6 +60345,130 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:38 PM MT",
    "file": "out/work/sound/rest-cuts/B4.07.take1/B4.07.wav"
+  },
+  "f2444fde64739ff58b74bbcc3f04a77b24ca299e294054e9b4e48d3d2c178fc5:small.en": {
+   "text": "Fireworks. I never sold you those. We never met.",
+   "words": [
+    {
+     "w": "Fireworks.",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.916
+    },
+    {
+     "w": "I",
+     "start": 1.46,
+     "end": 1.64,
+     "p": 0.989
+    },
+    {
+     "w": "never",
+     "start": 1.64,
+     "end": 1.8,
+     "p": 0.992
+    },
+    {
+     "w": "sold",
+     "start": 1.8,
+     "end": 2.1,
+     "p": 0.969
+    },
+    {
+     "w": "you",
+     "start": 2.1,
+     "end": 2.3,
+     "p": 0.997
+    },
+    {
+     "w": "those.",
+     "start": 2.3,
+     "end": 2.54,
+     "p": 0.998
+    },
+    {
+     "w": "We",
+     "start": 3.26,
+     "end": 3.38,
+     "p": 0.993
+    },
+    {
+     "w": "never",
+     "start": 3.38,
+     "end": 3.58,
+     "p": 0.998
+    },
+    {
+     "w": "met.",
+     "start": 3.58,
+     "end": 3.92,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:40 PM MT",
+   "file": "audio/voice/source/G4.15.take1.wav"
+  },
+  "11b5950d05ab0ad0d0a115aa461dccfa33cbcc9982c6823b6e05755f8c55c5da:small.en": {
+   "text": "Fireworks. I never sold you those. We never met.",
+   "words": [
+    {
+     "w": "Fireworks.",
+     "start": 0,
+     "end": 0.8,
+     "p": 0.869
+    },
+    {
+     "w": "I",
+     "start": 1.54,
+     "end": 1.56,
+     "p": 0.985
+    },
+    {
+     "w": "never",
+     "start": 1.56,
+     "end": 1.74,
+     "p": 0.992
+    },
+    {
+     "w": "sold",
+     "start": 1.74,
+     "end": 2.04,
+     "p": 0.981
+    },
+    {
+     "w": "you",
+     "start": 2.04,
+     "end": 2.22,
+     "p": 0.997
+    },
+    {
+     "w": "those.",
+     "start": 2.22,
+     "end": 2.46,
+     "p": 0.997
+    },
+    {
+     "w": "We",
+     "start": 3.2,
+     "end": 3.32,
+     "p": 0.991
+    },
+    {
+     "w": "never",
+     "start": 3.32,
+     "end": 3.5,
+     "p": 0.998
+    },
+    {
+     "w": "met.",
+     "start": 3.5,
+     "end": 3.84,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:40 PM MT",
+   "file": "out/work/sound/rest-cuts/G4.15.take1/G4.15.wav"
   }
  },
  "rows": {
@@ -84932,6 +85056,60 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:38 PM MT"
+  },
+  "G4.15": {
+   "id": "G4.15",
+   "piece": "rest9",
+   "take": "G4.15.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Fireworks — I never sold you those. We never met.",
+   "cut": {
+    "file": "audio/voice/source/G4.15.take1.wav",
+    "start": 0.07,
+    "end": 4.18
+   },
+   "sha256": "11b5950d05ab0ad0",
+   "first": {
+    "model": "small.en",
+    "heard": "Fireworks. I never sold you those. We never met.",
+    "pass": true,
+    "want": [
+     "fireworks",
+     "i",
+     "never",
+     "sold",
+     "you",
+     "those",
+     "we",
+     "never",
+     "met"
+    ],
+    "got": [
+     "fireworks",
+     "i",
+     "never",
+     "sold",
+     "you",
+     "those",
+     "we",
+     "never",
+     "met"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:40 PM MT"
   }
  }
 }

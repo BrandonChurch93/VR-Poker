@@ -1,0 +1,605 @@
+{
+ "id": "G4.15",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G4.15",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G4.15.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[low, quick, conspiratorial] Fireworks — I never sold you those. We never met.",
+ "scene": {
+  "file": "audio/voice/source/G4.15.take1.wav",
+  "start": 0.07,
+  "end": 4.18
+ },
+ "seconds": 4.11,
+ "words": {
+  "start": 0.17,
+  "end": 4.33
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.16,
+   "end": 0.16
+  },
+  {
+   "c": "F",
+   "start": 0.16,
+   "end": 0.321
+  },
+  {
+   "c": "i",
+   "start": 0.321,
+   "end": 0.381
+  },
+  {
+   "c": "r",
+   "start": 0.381,
+   "end": 0.421
+  },
+  {
+   "c": "e",
+   "start": 0.421,
+   "end": 0.521
+  },
+  {
+   "c": "w",
+   "start": 0.521,
+   "end": 0.581
+  },
+  {
+   "c": "o",
+   "start": 0.581,
+   "end": 0.622
+  },
+  {
+   "c": "r",
+   "start": 0.622,
+   "end": 0.682
+  },
+  {
+   "c": "k",
+   "start": 0.682,
+   "end": 0.742
+  },
+  {
+   "c": "s",
+   "start": 0.742,
+   "end": 0.782
+  },
+  {
+   "c": " ",
+   "start": 0.782,
+   "end": 1.504
+  },
+  {
+   "c": "—",
+   "start": 0.782,
+   "end": 1.504
+  },
+  {
+   "c": " ",
+   "start": 0.782,
+   "end": 1.504
+  },
+  {
+   "c": "I",
+   "start": 1.504,
+   "end": 1.524
+  },
+  {
+   "c": " ",
+   "start": 1.524,
+   "end": 1.604
+  },
+  {
+   "c": "n",
+   "start": 1.604,
+   "end": 1.644
+  },
+  {
+   "c": "e",
+   "start": 1.644,
+   "end": 1.704
+  },
+  {
+   "c": "v",
+   "start": 1.704,
+   "end": 1.724
+  },
+  {
+   "c": "e",
+   "start": 1.724,
+   "end": 1.744
+  },
+  {
+   "c": "r",
+   "start": 1.744,
+   "end": 1.784
+  },
+  {
+   "c": " ",
+   "start": 1.784,
+   "end": 1.885
+  },
+  {
+   "c": "s",
+   "start": 1.885,
+   "end": 1.965
+  },
+  {
+   "c": "o",
+   "start": 1.965,
+   "end": 2.005
+  },
+  {
+   "c": "l",
+   "start": 2.005,
+   "end": 2.065
+  },
+  {
+   "c": "d",
+   "start": 2.065,
+   "end": 2.085
+  },
+  {
+   "c": " ",
+   "start": 2.085,
+   "end": 2.125
+  },
+  {
+   "c": "y",
+   "start": 2.125,
+   "end": 2.165
+  },
+  {
+   "c": "o",
+   "start": 2.165,
+   "end": 2.185
+  },
+  {
+   "c": "u",
+   "start": 2.185,
+   "end": 2.205
+  },
+  {
+   "c": " ",
+   "start": 2.205,
+   "end": 2.286
+  },
+  {
+   "c": "t",
+   "start": 2.286,
+   "end": 2.306
+  },
+  {
+   "c": "h",
+   "start": 2.306,
+   "end": 2.406
+  },
+  {
+   "c": "o",
+   "start": 2.406,
+   "end": 2.486
+  },
+  {
+   "c": "s",
+   "start": 2.486,
+   "end": 2.526
+  },
+  {
+   "c": "e",
+   "start": 2.526,
+   "end": 2.546
+  },
+  {
+   "c": ".",
+   "start": 2.546,
+   "end": 2.546
+  },
+  {
+   "c": " ",
+   "start": 2.546,
+   "end": 3.208
+  },
+  {
+   "c": "W",
+   "start": 3.208,
+   "end": 3.248
+  },
+  {
+   "c": "e",
+   "start": 3.248,
+   "end": 3.288
+  },
+  {
+   "c": " ",
+   "start": 3.288,
+   "end": 3.368
+  },
+  {
+   "c": "n",
+   "start": 3.368,
+   "end": 3.408
+  },
+  {
+   "c": "e",
+   "start": 3.408,
+   "end": 3.468
+  },
+  {
+   "c": "v",
+   "start": 3.468,
+   "end": 3.488
+  },
+  {
+   "c": "e",
+   "start": 3.488,
+   "end": 3.529
+  },
+  {
+   "c": "r",
+   "start": 3.529,
+   "end": 3.549
+  },
+  {
+   "c": " ",
+   "start": 3.549,
+   "end": 3.649
+  },
+  {
+   "c": "m",
+   "start": 3.649,
+   "end": 3.749
+  },
+  {
+   "c": "e",
+   "start": 3.749,
+   "end": 3.829
+  },
+  {
+   "c": "t",
+   "start": 3.829,
+   "end": 3.97
+  },
+  {
+   "c": ".",
+   "start": 3.97,
+   "end": 3.97
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Fireworks",
+   "start": 0.16,
+   "end": 0.782
+  },
+  {
+   "w": "I",
+   "start": 1.504,
+   "end": 1.524
+  },
+  {
+   "w": "never",
+   "start": 1.604,
+   "end": 1.784
+  },
+  {
+   "w": "sold",
+   "start": 1.885,
+   "end": 2.085
+  },
+  {
+   "w": "you",
+   "start": 2.125,
+   "end": 2.205
+  },
+  {
+   "w": "those.",
+   "start": 2.286,
+   "end": 2.546
+  },
+  {
+   "w": "We",
+   "start": 3.208,
+   "end": 3.288
+  },
+  {
+   "w": "never",
+   "start": 3.368,
+   "end": 3.549
+  },
+  {
+   "w": "met.",
+   "start": 3.649,
+   "end": 3.97
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "11b5950d05ab0ad0",
+  "sound": {
+   "from": 0.03,
+   "to": 3.99
+  },
+  "firstWordAfterSound": 0.13,
+  "movedBy": {
+   "start": {
+    "w": "met.",
+    "by": 0.121,
+    "timing": 3.77,
+    "tool": 3.649
+   },
+   "end": {
+    "w": "Fireworks",
+    "by": 0.108,
+    "timing": 0.89,
+    "tool": 0.782
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.155,
+   "end": 0.17
+  },
+  {
+   "c": "F",
+   "start": 0.17,
+   "end": 0.25
+  },
+  {
+   "c": "i",
+   "start": 0.25,
+   "end": 0.33
+  },
+  {
+   "c": "r",
+   "start": 0.33,
+   "end": 0.41
+  },
+  {
+   "c": "e",
+   "start": 0.41,
+   "end": 0.49
+  },
+  {
+   "c": "w",
+   "start": 0.49,
+   "end": 0.57
+  },
+  {
+   "c": "o",
+   "start": 0.57,
+   "end": 0.65
+  },
+  {
+   "c": "r",
+   "start": 0.65,
+   "end": 0.73
+  },
+  {
+   "c": "k",
+   "start": 0.73,
+   "end": 0.81
+  },
+  {
+   "c": "s",
+   "start": 0.81,
+   "end": 0.89
+  },
+  {
+   "c": " ",
+   "start": 0.89,
+   "end": 1.37
+  },
+  {
+   "c": "—",
+   "start": 1.37,
+   "end": 1.45
+  },
+  {
+   "c": " ",
+   "start": 1.45,
+   "end": 1.53
+  },
+  {
+   "c": "I",
+   "start": 1.53,
+   "end": 1.57
+  },
+  {
+   "c": " ",
+   "start": 1.57,
+   "end": 1.61
+  },
+  {
+   "c": "n",
+   "start": 1.61,
+   "end": 1.658
+  },
+  {
+   "c": "e",
+   "start": 1.658,
+   "end": 1.706
+  },
+  {
+   "c": "v",
+   "start": 1.706,
+   "end": 1.754
+  },
+  {
+   "c": "e",
+   "start": 1.754,
+   "end": 1.802
+  },
+  {
+   "c": "r",
+   "start": 1.802,
+   "end": 1.85
+  },
+  {
+   "c": " ",
+   "start": 1.85,
+   "end": 1.97
+  },
+  {
+   "c": "s",
+   "start": 1.97,
+   "end": 2
+  },
+  {
+   "c": "o",
+   "start": 2,
+   "end": 2.03
+  },
+  {
+   "c": "l",
+   "start": 2.03,
+   "end": 2.06
+  },
+  {
+   "c": "d",
+   "start": 2.06,
+   "end": 2.09
+  },
+  {
+   "c": " ",
+   "start": 2.09,
+   "end": 2.17
+  },
+  {
+   "c": "y",
+   "start": 2.17,
+   "end": 2.197
+  },
+  {
+   "c": "o",
+   "start": 2.197,
+   "end": 2.223
+  },
+  {
+   "c": "u",
+   "start": 2.223,
+   "end": 2.25
+  },
+  {
+   "c": " ",
+   "start": 2.25,
+   "end": 2.33
+  },
+  {
+   "c": "t",
+   "start": 2.33,
+   "end": 2.378
+  },
+  {
+   "c": "h",
+   "start": 2.378,
+   "end": 2.426
+  },
+  {
+   "c": "o",
+   "start": 2.426,
+   "end": 2.474
+  },
+  {
+   "c": "s",
+   "start": 2.474,
+   "end": 2.522
+  },
+  {
+   "c": "e",
+   "start": 2.522,
+   "end": 2.57
+  },
+  {
+   "c": ".",
+   "start": 2.57,
+   "end": 3.13
+  },
+  {
+   "c": " ",
+   "start": 3.13,
+   "end": 3.21
+  },
+  {
+   "c": "W",
+   "start": 3.21,
+   "end": 3.25
+  },
+  {
+   "c": "e",
+   "start": 3.25,
+   "end": 3.29
+  },
+  {
+   "c": " ",
+   "start": 3.29,
+   "end": 3.37
+  },
+  {
+   "c": "n",
+   "start": 3.37,
+   "end": 3.418
+  },
+  {
+   "c": "e",
+   "start": 3.418,
+   "end": 3.466
+  },
+  {
+   "c": "v",
+   "start": 3.466,
+   "end": 3.514
+  },
+  {
+   "c": "e",
+   "start": 3.514,
+   "end": 3.562
+  },
+  {
+   "c": "r",
+   "start": 3.562,
+   "end": 3.61
+  },
+  {
+   "c": " ",
+   "start": 3.61,
+   "end": 3.77
+  },
+  {
+   "c": "m",
+   "start": 3.77,
+   "end": 3.823
+  },
+  {
+   "c": "e",
+   "start": 3.823,
+   "end": 3.877
+  },
+  {
+   "c": "t",
+   "start": 3.877,
+   "end": 3.93
+  },
+  {
+   "c": ".",
+   "start": 3.93,
+   "end": 4.33
+  }
+ ]
+}
