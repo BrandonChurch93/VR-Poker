@@ -8,6 +8,8 @@
 //
 // The shop says the state; how a plate looks is the words' builder's.
 
+import type { ShopSlice } from "../core/world";
+
 export type ShopPlateWord = "BUY" | "ORDERED" | "TABLE'S FULL";
 
 export interface ShopPlate {
@@ -27,4 +29,14 @@ export const plateOf = (orders: number, droppedAtTick: number | null, tick: numb
   const n = Number.isFinite(orders) && orders > 0 ? Math.floor(orders) : 0;
   if (droppedAtTick !== null && Number.isFinite(droppedAtTick) && tick >= droppedAtTick && tick - droppedAtTick < fullTicks) return { word: "TABLE'S FULL", orders: n };
   return { word: n > 0 ? "ORDERED" : "BUY", orders: n };
+};
+
+/**
+ * The plate of one thing read from the world alone (B930, 3), for a drawing: the orders of it that wait
+ * (`world.shop.orders`) and the one under way (`world.shop.serve`), and TABLE'S FULL while the shop keeps a
+ * dropped order of it in `world.shop.full`. The same plate as the engine's on every tick (tests/shop.guard.test.ts).
+ */
+export const plateFromWorld = (shop: Pick<ShopSlice, "orders" | "serve" | "full">, item: string): ShopPlate => {
+  const orders = shop.orders.reduce((n, o) => n + (o.item === item ? 1 : 0), 0) + (shop.serve?.item === item ? 1 : 0);
+  return { word: shop.full.some((f) => f.item === item) ? "TABLE'S FULL" : orders > 0 ? "ORDERED" : "BUY", orders };
 };

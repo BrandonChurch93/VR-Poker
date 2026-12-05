@@ -12,6 +12,7 @@ import { config } from "../src/core/config";
 import { stillInputs } from "../src/core/world";
 import { SHOP_CAP, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS } from "../src/shop/cap";
 import { SHOP_ITEMS, secondsToTicks, type ShopItemId } from "../src/shop/catalog";
+import { plateFromWorld } from "../src/shop/plate";
 import { readTheList } from "../src/sound/testing/listread";
 
 /** 30 s of ticks: written out, so that this file fails by its counts on a commit that has no guard. */
@@ -93,6 +94,8 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
         const full = dropped !== undefined && tick - dropped < FULL && !((lastPress.get(item) ?? -1) > dropped);
         const plate = shop.plate(item as ShopItemId);
         expect(plate, `tick ${tick}: the plate of ${item}`).toEqual({ word: full ? "TABLE'S FULL" : n > 0 ? "ORDERED" : "BUY", orders: n });
+        // and the plate a drawing reads from the world alone (B930, 3) is that plate
+        expect(plateFromWorld(world.shop, item), `tick ${tick}: the plate of ${item} read from the world`).toEqual(plate);
         plateTicks[plate.word] += 1;
         mostOrdersOfOne = Math.max(mostOrdersOfOne, n);
       }

@@ -716,6 +716,9 @@ export class ShopEngine {
     }));
     world.shop.orders = this.buying.queue.filter((o) => o.phase === "queued" || o.phase === "waiting").map((o) => ({ uid: o.uid, item: o.itemId, tick: o.orderedAtTick }));
     world.shop.gone = this.gone.splice(0, this.gone.length);
+    // The orders the guard dropped, each kept while its thing's plate says TABLE'S FULL (B930, 3; src/shop/plate.ts).
+    const fullTicks = secondsToTicks(SHOP_FULL_PLATE_SECONDS, this.config);
+    world.shop.full = [...this.fullAt].filter(([, tick]) => this.tick >= tick && this.tick - tick < fullTicks).map(([item, tick]) => ({ item, tick }));
     world.shop.made = this.made.splice(0, this.made.length);
     world.shop.temper = {
       Sal: this.temper.temper.Sal,

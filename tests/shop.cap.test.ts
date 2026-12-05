@@ -19,6 +19,7 @@ import { SHOP_CAP, SHOP_CAP_VIEW_DEGREES, capCall, standingOrders, type Standing
 import { SHOP_ITEMS, secondsToTicks, type ShopItemId } from "../src/shop/catalog";
 import { nonPotDollars } from "../src/shop/buying";
 import { createShopEngine } from "../src/shop/engine";
+import { plateFromWorld } from "../src/shop/plate";
 import { servePlanAt } from "../src/scenes/sal/built/serve";
 
 const rect = (x0: number, x1: number, z0: number, z1: number): Flat[] => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
@@ -477,7 +478,7 @@ describe("the cap on bought things (B813)", () => {
     let ran = 0;
     // The camera's plate on every tick (B907, 3): BUY to the press, ORDERED from the press to the serve's end, BUY
     // after. The press is an input of tick 2,610; the order is in the world from the tick after.
-    const plate = (): string => `${shop.plate("camera").word} ${shop.plate("camera").orders}`;
+    const plate = (): string => { expect(plateFromWorld(world.shop, "camera"), `tick ${at.tick}: the camera's plate read from the world`).toEqual(shop.plate("camera")); return `${shop.plate("camera").word} ${shop.plate("camera").orders}`; };
     while (at.phase !== "waiting" && ran < 4000) { step(); ran += 1; expect(plate(), `tick ${at.tick}: the camera's plate`).toBe(at.tick <= at.cameraPressed ? "BUY 0" : "ORDERED 1"); }
     expect(at.phase, "the ninth order waits").toBe("waiting");
     const waitFrom = at.tick;
@@ -587,7 +588,7 @@ describe("the cap on bought things (B813)", () => {
     const flarePressed = 300 + 7 * 330 + 300;
     const { world, shop, step, at, turn } = liveNightOfEight([[flarePressed, "flare"]]);
     const price = (id: string): number => SHOP_ITEMS.find((i) => i.id === id)!.price;
-    const plate = (id: ShopItemId): string => `${shop.plate(id).word} ${shop.plate(id).orders}`;
+    const plate = (id: ShopItemId): string => { expect(plateFromWorld(world.shop, id), `tick ${at.tick}: the plate of ${id} read from the world`).toEqual(shop.plate(id)); return `${shop.plate(id).word} ${shop.plate(id).orders}`; };
     const flare = () => shop.buying.queue.find((o) => o.itemId === "flare") ?? null;
     // A press is an input of its tick; the order is in the world from the tick after.
     while (at.tick <= at.cameraPressed) { step(); expect(plate("camera"), `tick ${at.tick}: the camera's plate`).toBe(at.tick <= at.cameraPressed ? "BUY 0" : "ORDERED 1"); }
@@ -618,9 +619,13 @@ describe("the cap on bought things (B813)", () => {
     expect(world.shop.orders.map((o) => o.item)).toEqual(["flare"]);
     // The camera's plate: TABLE'S FULL for FULL_PLATE ticks from the drop, then BUY.
     expect(plate("camera")).toBe("TABLE'S FULL 0");
-    for (let i = 1; i < FULL_PLATE; i++) { step(); expect(plate("camera"), `tick ${at.tick}: the camera's plate, ${i} ticks after the drop`).toBe("TABLE'S FULL 0"); expect(plate("flare")).toBe("ORDERED 1"); }
+    // and the world says it (B930, 3): one row, the camera, with the shop's tick of the drop, for the same ticks
+    const fullRow = [{ item: "camera", tick: shop.fullOrders[0].tick }];
+    expect(world.shop.full, `tick ${at.tick}: world.shop.full on the tick of the drop`).toEqual(fullRow);
+    for (let i = 1; i < FULL_PLATE; i++) { step(); expect(plate("camera"), `tick ${at.tick}: the camera's plate, ${i} ticks after the drop`).toBe("TABLE'S FULL 0"); expect(plate("flare")).toBe("ORDERED 1"); expect(world.shop.full, `tick ${at.tick}: world.shop.full`).toEqual(fullRow); }
     step();
     expect(plate("camera"), `tick ${at.tick}: the camera's plate, ${FULL_PLATE} ticks after the drop`).toBe("BUY 0");
+    expect(world.shop.full, `tick ${at.tick}: world.shop.full, ${FULL_PLATE} ticks after the drop`).toEqual([]);
     // The head turns: the flare is paid for once and served. The camera never comes.
     const turnFrom = at.tick + 1;
     turn.to = -170;
@@ -683,6 +688,7 @@ describe("the cap on bought things (B813)", () => {
         expect(world.shop.card.dollars, `tick ${at.tick}: the card's dollars`).toBe(nonPotDollars(shop.wallet, config));
       }
       expect(`${shop.plate("camera").word} ${shop.plate("camera").orders}`, `tick ${at.tick}: the camera's plate`).toBe(servedAt === 0 ? "ORDERED 1" : "BUY 0");
+      expect(plateFromWorld(world.shop, "camera"), `tick ${at.tick}: the camera's plate read from the world`).toEqual(shop.plate("camera"));
     }
     expect(reachAt, "the reach begins on the tick of the limit").toBe(at.cameraPressed + WAIT_LIMIT);
     expect(servedAt).toBe(reachAt + secondsToTicks(config.shop.reachUnderSeconds, config) + secondsToTicks(config.shop.slideAcrossSeconds, config));
