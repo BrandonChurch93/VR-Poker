@@ -15312,6 +15312,48 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:20 AM MT",
    "file": "out/work/sound/rest-cuts/B1.09.take1/B1.09.wav"
+  },
+  "77aae1b1a9e5ee226d4460ab2921bae0dbfa9b8d5ccf1c8c38eda271c8a5d0f2:small.en": {
+   "text": "Pear!",
+   "words": [
+    {
+     "w": "Pear!",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.373
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:20 AM MT",
+   "file": "audio/voice/source/A9.11.take1.wav"
+  },
+  "77aae1b1a9e5ee226d4460ab2921bae0dbfa9b8d5ccf1c8c38eda271c8a5d0f2:medium.en": {
+   "text": "Pear!",
+   "words": [
+    {
+     "w": "Pear!",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.513
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:20 AM MT",
+   "file": "audio/voice/source/A9.11.take1.wav"
+  },
+  "1b43533640bc4ddaae12e9fba377b81f567a66ffa193e4f5fea93ae20ee2376f:small.en": {
+   "text": "PAIR!",
+   "words": [
+    {
+     "w": "PAIR!",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.544
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:20 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.11.take1/A9.11.wav"
   }
  },
  "rows": {
@@ -19761,6 +19803,44 @@
      "to",
      "see",
      "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:20 AM MT"
+  },
+  "A9.11": {
+   "id": "A9.11",
+   "piece": "rest9",
+   "take": "A9.11.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Pair!",
+   "cut": {
+    "file": "audio/voice/source/A9.11.take1.wav",
+    "start": 0.01,
+    "end": 0.95
+   },
+   "sha256": "1b43533640bc4dda",
+   "first": {
+    "model": "small.en",
+    "heard": "PAIR!",
+    "pass": true,
+    "want": [
+     "pair"
+    ],
+    "got": [
+     "pair"
     ],
     "missing": [],
     "twice": [],

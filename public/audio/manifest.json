@@ -5062,6 +5062,39 @@
     ]
    }
   },
+  "A9.11": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A9.11",
+     "seconds": 0.94,
+     "loop": null,
+     "lufs": -17,
+     "peakDb": -5.4,
+     "index": 0,
+     "id": "A9.11",
+     "take": 1,
+     "source": "audio/voice/cuts/A9.11.wav"
+    }
+   ],
+   "timing": {
+    "passed": false,
+    "state": "not timed: the tool could not place the words",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 0.82
+    },
+    "firstWordAfterSound": 0.12,
+    "words": [
+     {
+      "w": "Pair!",
+      "start": 0.15,
+      "end": 0.71
+     }
+    ]
+   }
+  },
   "A9.16": {
    "kind": "line",
    "pieces": [
@@ -9996,6 +10029,16 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Moment\" starts at 0.242 s, the file sounds from 0.03 s, 0.212 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A9.11",
+   "id": "A9.11",
+   "piece": "A9.11",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"Pair!\" (score 0, at 0.552 to 0.654 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+    "the first word starts late after the file's first sound (Decision B48): \"Pair!\" starts at 0.15 s, the file sounds from 0.03 s, 0.12 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -33205,6 +33248,78 @@
     "listenFirst": [
      "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Vince, again.\"; small.en heard \"Ah, Vince, again.\"; medium.en heard \"Ah, Vince again.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
      "the first word starts late after the file's first sound (Decision B48): \"Vince,\" starts at 0.843 s, the file sounds from 0.03 s, 0.813 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A9.11",
+    "piece": "A9.11",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/A9.11.wav",
+    "gainDb": 0,
+    "seconds": 0.94,
+    "timing": {
+     "passed": false,
+     "state": "not timed: the tool could not place the words",
+     "by": "the service's letter times as they came",
+     "why": "the tool is not sure of \"Pair!\" (score 0, at 0.552 to 0.654 s): its own score for the word is under 0.1",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.82
+     },
+     "firstWordAfterSound": 0.12,
+     "words": [
+      {
+       "w": "Pair!",
+       "start": 0.15,
+       "end": 0.71
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A9.11.ogg",
+      "bytes": 8576,
+      "sha256": "8af7dbd97e17a954",
+      "seconds": 0.94,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 45120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.940 s on disk against 0.940 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.4 dB against -5.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -17,
+      "timing": "public/audio/opus/voice/A9.11.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A9.11.mp3",
+      "bytes": 8084,
+      "sha256": "a268b92c086e43af",
+      "seconds": 0.94,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 45120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.940 s on disk against 0.940 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.5 dB against -5.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.4,
+      "timing": "public/audio/mp3/voice/A9.11.json"
+     }
+    },
+    "listenFirst": [
+     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"Pair!\" (score 0, at 0.552 to 0.654 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+     "the first word starts late after the file's first sound (Decision B48): \"Pair!\" starts at 0.15 s, the file sounds from 0.03 s, 0.12 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
