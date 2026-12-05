@@ -1,0 +1,39 @@
+{
+  "made": "Dec 4, 2026, 8:13 PM MT",
+  "agent": "whole_game_joiner",
+  "commit": "378ddd00512c6fe1c281da5cdc9c6b500197f87f",
+  "what": "whole-game join: Vince's held cards from the seat, before (five meshes of six materials) and after (one mesh, one material)",
+  "left": {
+    "what": "before",
+    "file": "pipeline/look/bench/whole_game_join1/v3_rough_at_c5a3349e.png",
+    "drawnFromCommit": "c5a3349ef6fa4b283e86024de03a296b0cbdca38",
+    "heldIn": "this proofs commit",
+    "sha256": "a8a0535c6e3e6e57bfdb8b631f0009b3a03a78bba22b1bda5ac834c5d8111539"
+  },
+  "right": {
+    "what": "after",
+    "file": "pipeline/look/bench/whole_game_join1/v3_rough_at_378ddd00.png",
+    "drawnFromCommit": "378ddd00512c6fe1c281da5cdc9c6b500197f87f",
+    "heldIn": "this proofs commit",
+    "sha256": "a8a0535c6e3e6e57bfdb8b631f0009b3a03a78bba22b1bda5ac834c5d8111539"
+  },
+  "crop": {
+    "x": 940,
+    "y": 240,
+    "width": 200,
+    "height": 120
+  },
+  "scale": "5x, nearest pixel; the two crops side by side, 8 black pixels between",
+  "tier": "rough",
+  "view": "room.v3",
+  "preset": "hand.before-draw",
+  "frame": 33,
+  "wholeStillsCompared": {
+    "pixels": 921600,
+    "pixelsThatDiffer": 0,
+    "draws": {
+      "before": 250,
+      "after": 192
+    }
+  }
+}

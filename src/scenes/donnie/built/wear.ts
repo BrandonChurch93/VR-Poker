@@ -23,9 +23,11 @@ export const KEPT: readonly string[] = [
   "donnie_metal_chain",
   "donnie_metal_zipper",
   "donnie_clay_standin_head",
-  "donnie.prop.card_ivory",
-  "donnie.prop.card_back",
-  "donnie.prop.card_pattern",
+  // The rough tier's second mesh (pipeline/blender/rough_pack.mjs): hands and neck, the bomber's black body,
+  // stripes and ribbing, tee, zipper, chain, jeans, stitching and shoes as one draw, each part's colour painted
+  // on its corners (COLOR_0). Kept as the file has it.
+  "donnie_painted",
+  "donnie.prop.cards",
   "donnie.prop.whiskey_base",
   "donnie.prop.whiskey_glass",
   "donnie.prop.whiskey_amber",

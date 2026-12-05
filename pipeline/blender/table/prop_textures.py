@@ -477,12 +477,15 @@ def generate_whiskey_glass_textures(size: int) -> dict[str, np.ndarray]:
     rgba[:, :, 1] = 0.91 + ripple * 0.015
     rgba[:, :, 2] = 0.90 + ripple * 0.015
 
-    # Clear thin walls (0.045 so stacked passes stay well below +15 L* over dark bg), crisp lip (0.16), solid base (0.15, no white streaks, M153 4a)
-    alpha = np.full((size, size), 0.045, dtype=np.float32)
-    alpha = np.where(vv < 0.20, 0.15, alpha)
-    alpha = np.where((vv >= 0.16) & (vv < 0.22), 0.12, alpha)
-    alpha = np.where(vv > 0.93, 0.16, alpha)
-    rgba[:, :, 3] = np.clip(alpha + ripple * 0.006, 0.035, 0.22)
+    # Thin clear wall (0.06). The thick base (v < 0.20) and the lip (v > 0.93) cover more, as V1's and V2's
+    # tumblers do: the base in soft upright streaks, the light the thick glass gathers; the lip one even ring.
+    # The glancing edge and the lamp's glint are added by the drawing (src/scenes/table/draw.ts, asClearGlass).
+    streak = 0.5 + 0.5 * np.sin(uu * np.pi * 2.0 * 9.0 + ripple * 6.0)
+    alpha = np.full((size, size), 0.06, dtype=np.float32)
+    alpha = np.where(vv < 0.20, 0.26 + 0.22 * streak ** 2, alpha)
+    alpha = np.where((vv >= 0.20) & (vv < 0.24), 0.16, alpha)
+    alpha = np.where(vv > 0.93, 0.34, alpha)
+    rgba[:, :, 3] = np.clip(alpha + ripple * 0.006, 0.05, 0.50)
 
     rough = np.clip(0.05 + np.abs(ripple) * 0.02, 0.04, 0.09).astype(np.float32)
     h = ripple * 0.04
@@ -652,11 +655,15 @@ def generate_ashtray_textures(size: int) -> dict[str, np.ndarray]:
     rgba[:, :, 1] = 0.85 + n * 0.015
     rgba[:, :, 2] = 0.84 + n * 0.015
 
-    # Low-veil glass wall (0.045), thicker rim/base (0.10-0.11) so ashtray glass reads ~+10 L* over felt, never milky
-    g_alpha = np.full((size, size), 0.045, dtype=np.float32)
-    g_alpha = np.where(vv < 0.12, 0.10, g_alpha)
-    g_alpha = np.where((vv >= 0.34) & (vv <= 0.50), 0.11, g_alpha)
-    rgba[:, :, 3] = np.clip(g_alpha + n * 0.006, 0.035, 0.14)
+    # V1's ashtray is heavy pressed glass, grey over the felt with a bright top rim. The outer wall
+    # (v 0.08 to 0.34) carries upright pressed ribs; the base (v < 0.12) and the top rim (v 0.34 to 0.50)
+    # cover more. The glancing edge and the lamp's glint are added by the drawing (draw.ts, asClearGlass).
+    rib = 0.5 + 0.5 * np.sin(uu * np.pi * 2.0 * 28.0)
+    g_alpha = np.full((size, size), 0.10, dtype=np.float32)
+    g_alpha = np.where((vv >= 0.08) & (vv < 0.34), 0.12 + 0.14 * rib, g_alpha)
+    g_alpha = np.where(vv < 0.12, 0.24, g_alpha)
+    g_alpha = np.where((vv >= 0.34) & (vv <= 0.50), 0.34, g_alpha)
+    rgba[:, :, 3] = np.clip(g_alpha + n * 0.006, 0.08, 0.42)
 
     rough = np.clip(0.06 + np.abs(n) * 0.02, 0.04, 0.10).astype(np.float32)
     h = n * 0.04

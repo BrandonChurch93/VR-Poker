@@ -82,6 +82,7 @@ const cloneGroupZeroAlloc = (src: THREE.Group): THREE.Group => {
     out.quaternion.copy(node.quaternion);
     out.scale.copy(node.scale);
     out.castShadow = node.castShadow;
+    if (node.customDepthMaterial) out.customDepthMaterial = node.customDepthMaterial;
     out.receiveShadow = node.receiveShadow;
     out.renderOrder = node.renderOrder;
     out.frustumCulled = node.frustumCulled;
@@ -150,46 +151,83 @@ const joined = (parts: readonly THREE.BufferGeometry[]): THREE.BufferGeometry =>
 };
 
 /**
- * Flags a loose thing's shape by the part it stands in for. Each id is written out in its own call:
- * the parts check reads the source for them.
+ * THE BUILT PARTS (the lead's B441, 3, Dec 4, 2026): the parts this file draws from the table's own models
+ * (public/models/table/table.{film,rough}.glb and table_props.{film,rough}.glb), and the ranking card, whose
+ * box is lit paper with the words' picture on it. None of them is flagged as a stand-in anywhere, and in a
+ * browser none of them is ever drawn as a plain shape: a table file that does not load, or a props file with
+ * no model for a kind of one of these parts, is an error thrown by name (loadTableGlbs, flagOrFail).
+ * Where there is no browser (a test) no file is read and nothing is ever drawn: the plain shapes are made
+ * there, unflagged, so that a test can read off a scene where each thing is.
+ */
+export const BUILT_PARTS: ReadonlySet<string> = new Set([
+  "table.table",
+  "table.felt",
+  "table.rail",
+  "table.the-line",
+  "table.chairs",
+  "table.side-table",
+  "table.side-crate",
+  "table.thing.cards",
+  "table.thing.roll",
+  "table.thing.whiskey-glass",
+  "table.thing.whiskey-bottle",
+  "table.thing.beer-bottle",
+  "table.thing.ashtray",
+  "table.thing.lighter",
+  "table.thing.dice",
+  "table.thing.car-keys",
+  "table.thing.peanut-bowl",
+  "table.thing.peanut",
+  "table.thing.cigars",
+  "table.thing.cigar-cutter",
+  "table.thing.matchbook",
+  "table.thing.bottle-opener",
+  "table.thing.bottle-caps",
+  "table.thing.liquid",
+  "table.words.ranking-card",
+]);
+
+/**
+ * The parts of bought things whose model the shop has built (src/shop/props3d.ts). The table makes no shape
+ * for a thing of such a part, plain or otherwise: the shop's drawer (src/shop/draw3d.ts) draws it wherever
+ * it is, and says so on the stage's root while it is up (`userData.shopDrawsBought`). Asked to draw one all
+ * the same (no drawer of the shop's on this stage, or a thing with no `data.bought`), the table fails by the
+ * part's name. Rulings B441 (3), B500 (1) and B522 (5); the shop's commit 10d0e034, taken in by the table's hand.
+ */
+const SHOP_DRAWS = new Set<string>();
+const shopDrawsIt = (part: string): (() => never) => {
+  SHOP_DRAWS.add(part);
+  return (): never => {
+    throw new Error(`The table was asked to draw a thing of the part ${part}. The shop has built its model and draws it itself; no stand-in shape is drawn for it. The shop's scene is not up on this stage, or the thing carries no data.bought.`);
+  };
+};
+/** The parts the shop draws: a test reads them. */
+export const SHOP_DRAWN_PARTS: ReadonlySet<string> = SHOP_DRAWS;
+/**
+ * Flags a loose thing's shape by the part it stands in for, for the parts that are not built yet. Each id is
+ * written out in its own call: the parts check reads the source for them.
  */
 const FLAG: Record<string, (stage: Stage, o: THREE.Object3D) => void> = {
-  "table.thing.cards": (s, o) => s.standIn("table.thing.cards", o),
   "table.thing.banded-stack": (s, o) => s.standIn("table.thing.banded-stack", o),
-  "table.thing.roll": (s, o) => s.standIn("table.thing.roll", o),
-  "table.thing.whiskey-glass": (s, o) => s.standIn("table.thing.whiskey-glass", o),
-  "table.thing.whiskey-bottle": (s, o) => s.standIn("table.thing.whiskey-bottle", o),
-  "table.thing.beer-bottle": (s, o) => s.standIn("table.thing.beer-bottle", o),
-  "table.thing.ashtray": (s, o) => s.standIn("table.thing.ashtray", o),
-  "table.thing.lighter": (s, o) => s.standIn("table.thing.lighter", o),
-  "table.thing.dice": (s, o) => s.standIn("table.thing.dice", o),
-  "table.thing.car-keys": (s, o) => s.standIn("table.thing.car-keys", o),
-  "table.thing.peanut-bowl": (s, o) => s.standIn("table.thing.peanut-bowl", o),
-  "table.thing.peanut": (s, o) => s.standIn("table.thing.peanut", o),
-  "table.thing.cigars": (s, o) => s.standIn("table.thing.cigars", o),
-  "table.thing.cigar-cutter": (s, o) => s.standIn("table.thing.cigar-cutter", o),
-  "table.thing.matchbook": (s, o) => s.standIn("table.thing.matchbook", o),
-  "table.thing.bottle-opener": (s, o) => s.standIn("table.thing.bottle-opener", o),
-  "table.thing.bottle-caps": (s, o) => s.standIn("table.thing.bottle-caps", o),
-  "table.words.ranking-card": (s, o) => s.standIn("table.words.ranking-card", o),
   "shop.house-card": (s, o) => s.standIn("shop.house-card", o),
-  "shop.item.darts": (s, o) => s.standIn("shop.item.darts", o),
+  "shop.item.darts": shopDrawsIt("shop.item.darts"),
   // The bought things that are not a second copy of a thing of the table (the lead's ruling, Dec 4, 2026,
   // 4:27 PM MT): the shop's builder writes their rows in kinds.ts; a thing of such a kind draws as its
   // stand-in shape under its own part of parts/PARTS.json until the shop builds its model.
-  "shop.item.ball": (s, o) => s.standIn("shop.item.ball", o),
+  // Eight of them, and the darts above, have their model: no stand-in is flagged for them and none is made.
+  "shop.item.ball": shopDrawsIt("shop.item.ball"),
   "shop.item.quarters": (s, o) => s.standIn("shop.item.quarters", o),
   "shop.item.camera": (s, o) => s.standIn("shop.item.camera", o),
-  "shop.item.boombox": (s, o) => s.standIn("shop.item.boombox", o),
-  "shop.item.hairspray": (s, o) => s.standIn("shop.item.hairspray", o),
-  "shop.item.flare": (s, o) => s.standIn("shop.item.flare", o),
+  "shop.item.boombox": shopDrawsIt("shop.item.boombox"),
+  "shop.item.hairspray": shopDrawsIt("shop.item.hairspray"),
+  "shop.item.flare": shopDrawsIt("shop.item.flare"),
   "shop.item.firecrackers": (s, o) => s.standIn("shop.item.firecrackers", o),
-  "shop.item.bottle-rocket": (s, o) => s.standIn("shop.item.bottle-rocket", o),
-  "shop.item.extinguisher": (s, o) => s.standIn("shop.item.extinguisher", o),
-  "shop.item.clippers": (s, o) => s.standIn("shop.item.clippers", o),
-  "shop.item.tonic": (s, o) => s.standIn("shop.item.tonic", o),
+  "shop.item.bottle-rocket": shopDrawsIt("shop.item.bottle-rocket"),
+  "shop.item.extinguisher": shopDrawsIt("shop.item.extinguisher"),
+  "shop.item.clippers": shopDrawsIt("shop.item.clippers"),
+  "shop.item.tonic": shopDrawsIt("shop.item.tonic"),
 };
-/** Every kind's part has a flag above: a kind added without one fails here, in the browser's first build, and in tests/table.layout.test.ts. */
+/** Every kind's part is built (BUILT_PARTS) or has a flag above, never both: a kind added without either fails in the browser's first build and in tests/table.draw.test.ts. */
 export const FLAGGED_PARTS: readonly string[] = Object.keys(FLAG);
 
 /** A thin flat piece of a ring lying on the felt, between two room angles (0 is toward the player, +z; turning toward +x). */
@@ -239,7 +277,7 @@ const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M =
 };
 
 /** Part name -> GLB mesh name mapping for table_props.{film,rough}.glb. */
-const PROP_GLB_NAME: Readonly<Record<string, string>> = {
+export const PROP_GLB_NAME: Readonly<Record<string, string>> = {
   card: "table.thing.cards",
   stack: "table.thing.banded-stack",
   roll: "table.thing.roll",
@@ -263,6 +301,48 @@ const PROP_GLB_NAME: Readonly<Record<string, string>> = {
 };
 
 const CLEAR_GLASS_KINDS = new Set(["glass", "whiskey_bottle", "ashtray"]);
+
+/**
+ * TUNING (the lead's B442, 4, Dec 4, 2026): how much of the lamp's light a clear thing stops on its way to the
+ * felt, on the film tier. A glass, the bottle and the ashtray's glass throw a thin shadow, not a solid one: this
+ * share of the points of the lamp's shadow picture is written, in a fixed pattern of 4 by 4 points, and the
+ * lamp's own softening spreads it. One number for a kind; no number is a look judged yet. The rough tier draws
+ * none of it: each would be one more draw in the lamp's shadow pass, and the table's share there is spent.
+ */
+export const THIN_SHADOW_COVER: Readonly<Record<string, number>> = { glass: 0.375, whiskey_bottle: 0.5, ashtray: 0.375 };
+
+/** The share for a kind on a tier: none on the rough tier, none for a kind that is not clear glass. */
+export const thinShadowCover = (kindName: string, tier: Stage["tier"]): number | undefined => (tier === "film" ? THIN_SHADOW_COVER[kindName] : undefined);
+
+/** The depth material of a thin shadow: three.js's own, less the points the pattern leaves out. */
+export const thinShadowMaterial = (cover: number): THREE.MeshDepthMaterial => {
+  const m = new THREE.MeshDepthMaterial();
+  m.name = `thin shadow ${cover}`;
+  m.userData.cover = cover;
+  m.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace("void main() {", "float thinBayer2( vec2 a ) { a = floor( a ); return fract( a.x / 2.0 + a.y * a.y * 0.75 ); }\nvoid main() {")
+      .replace(
+        "#include <clipping_planes_fragment>",
+        `#include <clipping_planes_fragment>\n\tif ( thinBayer2( 0.5 * gl_FragCoord.xy ) * 0.25 + thinBayer2( gl_FragCoord.xy ) >= ${cover.toFixed(4)} ) discard;`,
+      );
+  };
+  m.customProgramCacheKey = () => `table.thin-shadow.${cover.toFixed(4)}`;
+  return m;
+};
+
+/**
+ * A thin shadow is thrown by both sides of the glass. three.js draws a one-sided thing's back faces into the
+ * lamp's shadow picture (WebGLShadowMap: front side in, back side drawn), which keeps a solid thing from
+ * shading itself. For clear glass under a lamp overhead the back faces are the far wall and the underside,
+ * and the underside lies on the felt: MEASURED on 7fd62bb6, the glasses' shades were crescents on the side
+ * away from the lamp and the ashtray's glass threw none that showed. With both sides drawn the whole outline
+ * throws the shade. The pattern is fixed to the shadow picture's points, so two layers of glass over a point
+ * take no more light than one.
+ */
+const castsFromBothSides = (m: THREE.Material): void => {
+  m.shadowSide = THREE.DoubleSide;
+};
 
 interface LoadedGlbProp {
   geometry?: THREE.BufferGeometry;
@@ -292,6 +372,136 @@ const outerSideOnly = <M extends THREE.Material>(mat: M): M => {
   return mat;
 };
 
+/**
+ * How a clear glass thing is drawn in one drawing, with no second drawing of the room behind it
+ * (`transmission` stays 0 on both tiers: MEASURED by the hands unit, 147 draws and 213,380 triangles for
+ * one glass with it). Alpha blending alone gives a pale veil over what is behind. So, in the material's own
+ * shader, read against V1's bottle, tumblers and ashtray:
+ *  1. where the surface turns away from the eye (the two sides of a round wall, a shoulder, a neck) the glass
+ *     covers more, by `edge`, and is dark there: V1's glass is outlined dark, not light;
+ *  2. thin wall (little cover in the model's own picture) keeps `body` of its lit paint: a grey breath;
+ *  3. thick glass (the base, the lip: more cover in the picture) is lit `thick` times its paint: the bright
+ *     foot and the bright rim;
+ *  4. just inside that dark edge runs a bright line (`streak`), lit by the light that falls there: with the lamp
+ *     out it is as dark as the rest;
+ *  4b. the lamp's glint keeps its full strength and covers what is behind it;
+ *  5. painted parts (a label, a neck band: cover over 0.9) are left as they are.
+ * The numbers are this unit's choices (pipeline/look/bench/table_tools/NOTES.md).
+ */
+interface GlassLook {
+  /** How much of the thin wall's own lit paint is kept, 0 to 1. */
+  body: number;
+  /** The lit paint of thick glass (base, lip) as a multiple. */
+  thick: number;
+  /** The least cover of the clear wall, whatever the model's picture says: the glass's own colour over what is behind. */
+  least: number;
+  /** The glass's own colour, as a multiple of its paint: red, green, blue. */
+  tint: readonly [number, number, number];
+  /** The most cover the turning edge adds, 0 to 1. */
+  edge: number;
+  /** How fast the edge falls off toward the eye: the power on (1 - |normal . eye|). */
+  edgePower: number;
+  /** The edge's own light as a share of the light that falls on it (small: the edge is dark). */
+  edgeLight: number;
+  /** The bright line that runs just inside the dark edge, where a round wall gathers the lamp: its cover, 0 to 1. */
+  streak: number;
+}
+export const GLASS_LOOK: Readonly<Record<string, GlassLook>> = {
+  glass: { body: 0.3, thick: 0.5, least: 0.06, tint: [1, 0.92, 0.84], edge: 0.85, edgePower: 3, edgeLight: 0.02, streak: 0.4 },
+  whiskey_bottle: { body: 0.4, thick: 0.7, least: 0.22, tint: [0.85, 0.45, 0.26], edge: 0.9, edgePower: 2, edgeLight: 0.015, streak: 0.45 },
+  ashtray: { body: 0.16, thick: 0.32, least: 0.18, tint: [0.85, 0.84, 0.8], edge: 0.8, edgePower: 2.5, edgeLight: 0.02, streak: 0.5 },
+};
+const glsl = (n: number): string => (Number.isInteger(n) ? `${n}.0` : `${n}`);
+const vec3Of = (v: readonly number[]): string => `vec3( ${v.map(glsl).join(", ")} )`;
+const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: string): M => {
+  const look = GLASS_LOOK[kindName];
+  if (!look) return mat;
+  mat.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      `{
+        float gClear = 1.0 - smoothstep( 0.80, 0.95, diffuseColor.a );
+        float gA = mix( diffuseColor.a, max( diffuseColor.a, ${glsl(look.least)} ), gClear );
+        float gTurn = 1.0 - abs( dot( normal, normalize( vViewPosition ) ) );
+        float gEdge = pow( gTurn, ${glsl(look.edgePower)} ) * ${glsl(look.edge)} * gClear;
+        float gThick = smoothstep( 0.14, 0.30, diffuseColor.a ) * gClear;
+        vec3 gShine = max( outgoingLight - totalDiffuse - totalEmissiveRadiance, vec3( 0.0 ) );
+        float gGlintCover = clamp( max( gShine.r, max( gShine.g, gShine.b ) ), 0.0, 1.0 ) * gClear;
+        float gStreak = smoothstep( 0.40, 0.48, gTurn ) * ( 1.0 - smoothstep( 0.50, 0.58, gTurn ) ) * ${glsl(look.streak)} * gClear;
+        float gUnder = ( 1.0 - gA ) * ( 1.0 - gEdge );
+        float gCover = max( 1.0 - gUnder * ( 1.0 - gStreak ), gGlintCover );
+        vec3 gOwn = totalDiffuse * mix( vec3( 1.0 ), ${vec3Of(look.tint)}, gClear );
+        vec3 gPaint = gOwn * mix( 1.0, mix( ${glsl(look.body)}, ${glsl(look.thick)}, gThick ), gClear );
+        vec3 gLight = gPaint * gA + gOwn * ${glsl(look.edgeLight)} * gEdge * ( 1.0 - gA ) + totalDiffuse * gStreak * gUnder + gShine + totalEmissiveRadiance;
+        outgoingLight = gLight / max( gCover, 0.001 );
+        diffuseColor.a = gCover;
+      }
+      #include <opaque_fragment>`,
+    );
+  };
+  mat.customProgramCacheKey = () => `table/clear-glass-v5/${kindName}`;
+  return mat;
+};
+
+/**
+ * The whiskey in a glass or the bottle, read against V1: not one flat orange. Through the middle of the
+ * column the eye looks through the most whiskey, so it is darkest there (`core`); toward the two sides it is
+ * thinner and lighter (`side`); near the foot the thick glass gathers the lamp's light (`foot`); the level top
+ * is lighter than the core, with a brighter line where it meets the wall (`top`, `line`). All of it is paint:
+ * the lamp and the room's light fall on it as on any other thing, and with the lamp out it is dark.
+ * The shape is the unit column of the props file: y from -0.5 to 0.5, radius 1.
+ */
+export const WHISKEY_LOOK = {
+  /** Each is a multiple of the whiskey's own painted colour (the props file's picture), red, green, blue. */
+  core: [0.26, 0.27, 0.16],
+  side: [1.0, 1.25, 0.9],
+  /** How far the light on the column's side is taken as the light on a level top, 0 to 1. */
+  through: 0.8,
+  foot: [1.0, 1.2, 0.9],
+  top: [0.32, 0.3, 0.17],
+  line: [1.0, 1.1, 0.7],
+  /** How much of the room's mirrored picture the whiskey keeps (the props file gives 1). */
+  mirror: 0.2,
+  /** How much of what is behind the whiskey it covers, through its middle and at its two sides. */
+  coverCore: 0.95,
+  coverSide: 0.8,
+} as const;
+const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
+  const w = WHISKEY_LOOK;
+  mat.envMapIntensity = w.mirror;
+  mat.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWhiskeyAt = position;\nvWhiskeyUp = normal.y;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;")
+      .replace(
+        "#include <normal_fragment_maps>",
+        `#include <normal_fragment_maps>
+        // The whiskey is lit through, not on its skin: the lamp above lights the whole column, also the side
+        // that is turned away from it. Its light is taken as on a level top (${glsl(w.through)} of the way to straight up).
+        vec3 wSkin = normal;
+        normal = normalize( mix( normal, normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ), ${glsl(w.through)} ) );`,
+      )
+      .replace(
+        "#include <emissivemap_fragment>",
+        `{
+          float wTop = smoothstep( 0.5, 0.9, vWhiskeyUp );
+          float wDeep = smoothstep( 0.6, 0.95, abs( dot( wSkin, normalize( vViewPosition ) ) ) );
+          float wFoot = smoothstep( -0.2, -0.5, vWhiskeyAt.y );
+          vec3 wWall = mix( ${vec3Of(w.side)}, ${vec3Of(w.core)}, wDeep );
+          wWall = mix( wWall, ${vec3Of(w.foot)}, wFoot * 0.7 );
+          vec3 wLevel = mix( ${vec3Of(w.top)}, ${vec3Of(w.line)}, smoothstep( 0.84, 0.98, length( vWhiskeyAt.xz ) ) );
+          diffuseColor.rgb *= mix( wWall, wLevel, wTop );
+          diffuseColor.a = mix( mix( ${glsl(w.coverSide)}, ${glsl(w.coverCore)}, wDeep ), 0.92, wTop );
+        }
+        #include <emissivemap_fragment>`,
+      );
+  };
+  mat.customProgramCacheKey = () => "table/whiskey-v3";
+  return mat;
+};
+
 /** Configures a GLB prop material with the game's glass, whiskey, and card-atlas rules (M145 pt 3 & 4). */
 const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Material => {
   const mat = raw.clone();
@@ -304,9 +514,11 @@ const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Mat
       mat.depthWrite = false;
       mat.side = THREE.DoubleSide;
       if ("transmission" in mat) (mat as THREE.MeshPhysicalMaterial).transmission = 0;
+      asClearGlass(mat, kindName);
     } else if (kindName === "liquid") {
       mat.transparent = true;
       mat.depthWrite = true;
+      asWhiskey(mat);
     } else if (kindName === "card") {
       if (mat.map) mat.map.anisotropy = 8;
       const atlasMat = forGlbCardAtlas(mat);
@@ -321,7 +533,8 @@ const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Mat
 
 /**
  * Loads the built table and loose-prop GLBs (`table.{film,rough}.glb` and `table_props.{film,rough}.glb`)
- * when running in a browser. Returns null in headless Node tests so stand-in geometry stays available.
+ * when running in a browser, and throws by name when either does not load. Returns null where there is no
+ * browser (a test): no file is read there and nothing is drawn, and the plain shapes are made instead.
  */
 const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | null> => {
   if (typeof window === "undefined") return null;
@@ -392,6 +605,14 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
               ? configured.some((m) => m.transparent)
               : configured.transparent;
             c.castShadow = !isTransparent;
+            // The ashtray's glass throws a thin shadow on the film tier (B442, 4); what lies in it casts as before.
+            const cover = isTransparent ? thinShadowCover(kindName, tier) : undefined;
+            if (cover !== undefined) {
+              c.castShadow = true;
+              for (const one of [configured].flat()) castsFromBothSides(one);
+              c.customDepthMaterial = thinShadowMaterial(cover);
+              trackKeptMat(c.customDepthMaterial);
+            }
             c.receiveShadow = true;
             if (isTransparent) c.renderOrder = 2;
           }
@@ -413,15 +634,18 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
       }
     });
     return { tableScene: tableGltf.scene, props };
-  } catch {
-    return null;
+  } catch (cause) {
+    // Nothing ships with a stand-in (the lead's B441, 3): the plain shapes are not drawn in the table's place.
+    throw new Error(
+      `The table's models did not load (models/table/table.${set}.glb, models/table/table_props.${set}.glb): ${cause instanceof Error ? cause.message : String(cause)}. The table and the things on it are built parts; no stand-in is drawn for them.`,
+    );
   }
 };
 
 /**
  * Builds the table and every loose thing it can show, and registers the function that moves them each frame.
- * Loads the built GLB files in the browser (`table.{film,rough}.glb`, `table_props.{film,rough}.glb`) and
- * falls back to stand-ins in headless Node tests.
+ * Loads the built GLB files in the browser (`table.{film,rough}.glb`, `table_props.{film,rough}.glb`); a file
+ * that does not load is an error. Where there is no browser (a test) the plain shapes are made, unflagged.
  */
 export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const glb = await loadTableGlbs(stage.tier);
@@ -487,12 +711,12 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       if (prop.group) trackObject(prop.group);
     }
   } else {
-    root.name = "table (stand-ins)";
-    // ---- what does not move (Node / fallback stand-ins) ----
+    root.name = "table (plain shapes, no browser)";
+    // ---- what does not move, where there is no browser (a test): plain shapes at the built parts' places, ----
+    // ---- unflagged (BUILT_PARTS). In a browser this branch is never reached: loadTableGlbs throws.         ----
     const drum = new THREE.Mesh(new THREE.CylinderGeometry(TABLE.radius, TABLE.radius, TABLE.feltY, 48), plain(COLOUR.wood));
     drum.position.y = TABLE.feltY / 2;
     root.add(drum);
-    stage.standIn("table.table", drum);
 
     const felt = new THREE.Group();
     const feltTop = new THREE.Mesh(new THREE.CircleGeometry(TABLE.feltRadius, 64), plain(COLOUR.felt));
@@ -503,7 +727,6 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     potDisc.position.y = TABLE.feltY + 0.0008;
     felt.add(feltTop, potDisc);
     root.add(felt);
-    stage.standIn("table.felt", felt);
 
     const rail = new THREE.Mesh(new THREE.CylinderGeometry(TABLE.radius, TABLE.radius, TABLE.railRise, 64, 1, true), plain(COLOUR.rail, { side: THREE.DoubleSide }));
     rail.position.y = TABLE.feltY + TABLE.railRise / 2;
@@ -513,7 +736,6 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     const railGroup = new THREE.Group();
     railGroup.add(rail, railTop);
     root.add(railGroup);
-    stage.standIn("table.rail", railGroup);
 
     // The line stitched on the felt: one arc for each seat, by the one rule (the ring of LINE.radius), drawn as
     // stitches. A seat's stitches never move apart, so they are one shape: 4 draws for the line, not 36.
@@ -534,7 +756,6 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       line.add(arcOfSeat);
     }
     root.add(line);
-    stage.standIn("table.the-line", line);
 
     const boxOf = (b: { x0: number; x1: number; z0: number; z1: number; top: number }, color: number) => {
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(b.x1 - b.x0, b.top, b.z1 - b.z0), plain(color));
@@ -542,8 +763,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       root.add(mesh);
       return mesh;
     };
-    stage.standIn("table.side-table", boxOf(SIDE_TABLE, COLOUR.box));
-    stage.standIn("table.side-crate", boxOf(CRATE, COLOUR.box));
+    boxOf(SIDE_TABLE, COLOUR.box).name = "side table";
+    boxOf(CRATE, COLOUR.box).name = "side crate";
 
     const chairs = new THREE.Group();
     for (const name of SEAT_NAMES) {
@@ -552,7 +773,6 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       chairs.add(seat);
     }
     root.add(chairs);
-    stage.standIn("table.chairs", chairs);
   }
 
   // The dashed line of the seated reach is T's own drawing, not a thing in the room: shown only in a diagnostic view.
@@ -598,9 +818,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const loaded = glb?.props.get(kindName);
       if (loaded?.material) {
         m = loaded.material;
-      } else if (glb) {
+      } else if (glb || kindName === "ranking_card") {
         // Lit matte material (zero emissive) for table-owned cards/props without a GLB mesh (e.g. house_card, ranking_card)
-        // so they darken naturally under ?lamp=0 alongside felt, bills, and whiskey.
+        // so they darken naturally under ?lamp=0 alongside felt, bills, and whiskey. The ranking card's box is this
+        // lit paper with or without the table's files: it is a built part and draws no plain shape anywhere.
         m = new THREE.MeshStandardMaterial({
           color: KINDS[kindName].colour,
           roughness: 0.88,
@@ -640,10 +861,29 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
    * one draw for a kind, each at its own place (src/core/instances.ts). A kind is made at its first thing,
    * with room for as many as the world holds of it.
    */
+  /**
+   * A shape made here, not taken from the props file. Of a part that is not built yet it is that part's
+   * stand-in and is flagged. Of a built part (BUILT_PARTS) it carries no flag, and with the table's files
+   * loaded it may not be made at all: the props file has no model for it, which is an error by name. Only
+   * the ranking card is made here by design (lit paper, the words' picture on it). With no file loaded
+   * there is no browser (loadTableGlbs), and the plain shape is for a test to read.
+   */
+  const flagOrFail = (shape: THREE.Object3D, part: string, what: string): void => {
+    if (BUILT_PARTS.has(part)) {
+      if (glb && part !== "table.words.ranking-card")
+        throw new Error(`The table's props file has no model for ${what} (part ${part}). It is a built part; no stand-in is drawn for it.`);
+      return;
+    }
+    const flag = FLAG[part];
+    if (!flag) throw new Error(`${what} has no stand-in flag for its part ${part}, and the part is not among the built ones.`);
+    flag(stage, shape);
+  };
   const many = new Map<string, Instances>();
   const manyOf = (name: string, kindName: string, room: () => number, geometry: () => THREE.BufferGeometry, material: () => THREE.Material | THREE.Material[], part: string): Instances => {
     let m = many.get(name);
     if (!m) {
+      // Before any shape is made: a part whose model the shop has built gets none here.
+      if (SHOP_DRAWS.has(part)) FLAG[part](stage, root);
       const given = material();
       const isGlbProp = Boolean(glb?.props.has(kindName));
       const isLit = isGlbProp || Boolean(glb);
@@ -678,7 +918,14 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           m.mesh.receiveShadow = true;
         } else if (CLEAR_GLASS_KINDS.has(kindName)) {
           m.mesh.renderOrder = 2;
-          m.mesh.castShadow = false;
+          // A glass and the bottle throw a thin shadow on the felt on the film tier (B442, 4): one more draw each
+          // in the lamp's shadow pass there. On the rough tier they cast none.
+          const cover = thinShadowCover(kindName, stage.tier);
+          m.mesh.castShadow = cover !== undefined;
+          if (cover !== undefined) {
+            m.mesh.customDepthMaterial = trackMaterial(thinShadowMaterial(cover));
+            for (const one of [mat].flat()) castsFromBothSides(one);
+          }
           m.mesh.receiveShadow = true;
         } else {
           m.mesh.castShadow = true;
@@ -690,11 +937,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       m.mesh.userData.place = m.place;
       if (name === "every card") m.mesh.userData.cardIndices = [] as number[];
       root.add(m.mesh);
-      if (!isGlbProp) {
-        const flag = part === "table.thing.liquid" ? (s: Stage, o: THREE.Object3D) => s.standIn("table.thing.liquid", o) : FLAG[part];
-        if (!flag) throw new Error(`The shape ${name} has no stand-in flag for its part ${part}.`);
-        flag(stage, m.mesh);
-      }
+      if (!isGlbProp) flagOrFail(m.mesh, part, name);
       many.set(name, m);
     }
     return m;
@@ -706,6 +949,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const shapeOf = (t: Thing): THREE.Object3D => {
     let obj = shapes.get(t.id);
     if (!obj) {
+      if (SHOP_DRAWS.has(kindOf(t.kind).part)) FLAG[kindOf(t.kind).part](stage, root);
       const grp = glb?.props.get(t.kind)?.group;
       if (grp) {
         obj = cloneGroupZeroAlloc(grp);
@@ -719,9 +963,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           mesh.receiveShadow = true;
         }
         root.add(mesh);
-        const flag = FLAG[kindOf(t.kind).part];
-        if (!flag) throw new Error(`The kind ${t.kind} has no stand-in flag for its part ${kindOf(t.kind).part}.`);
-        flag(stage, mesh);
+        flagOrFail(mesh, kindOf(t.kind).part, t.kind);
         if (t.kind === "ranking_card") mesh.add(rankingFace());
         obj = mesh;
       }
@@ -734,40 +976,69 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
    * picture, unstretched, as large as the card's box lets it be, its top away from whoever it lies before.
    * The box is the size of a card that fits the spot on the felt (layout.ts), which is smaller than the
    * size the picture is read at (`widthM` by `heightM`): `RANKING_FACE.readAt` says how much smaller.
-   * Pre-built once during buildTable so draw() performs zero GPU allocations.
+   * It fills the entire card outline (no extra margin bands or jutting corners), is lit by the room (zero
+   * self-light), and has a subtle 3D dog-ear bend at the lower-right corner (the words unit, 1b8f9ae1).
+   * Pre-built once during buildTable so draw() performs zero GPU allocations (the table unit).
    */
   const rankingTex = rankingCardTexture(stage.tier, ctx.config);
   ownedTextures.add(rankingTex.texture);
   const rankingBox = kindOf("ranking_card").size;
   const rankingShrink = Math.min(rankingBox[0] / rankingTex.widthM, rankingBox[2] / rankingTex.heightM);
   const rankingFaceMaterial = trackMaterial(
-    glb
-      ? new THREE.MeshStandardMaterial({
-          map: rankingTex.texture,
-          roughness: 0.88,
-          metalness: 0.0,
-          emissive: 0x000000,
-          emissiveIntensity: 0,
-        })
-      : new THREE.MeshBasicMaterial({ map: rankingTex.texture }),
+    new THREE.MeshStandardMaterial({
+      map: rankingTex.texture,
+      color: 0xffffff,
+      emissive: 0x000000,
+      emissiveIntensity: 0,
+      roughness: 0.86,
+      metalness: 0.0,
+      side: THREE.DoubleSide,
+    }),
   );
   const rankingFaceGeometry = trackGeometry(
-    new THREE.PlaneGeometry(rankingTex.widthM * rankingShrink, rankingTex.heightM * rankingShrink),
+    (() => {
+      const pw = rankingTex.widthM * rankingShrink;
+      const ph = rankingTex.heightM * rankingShrink;
+      // The words unit (6c47a435, B431 4): the rough tier's face is 2 by 2 (8 triangles, the mark is 16); the film tier keeps the 8 by 10 dog-ear mesh.
+      const geo = new THREE.PlaneGeometry(pw, ph, stage.tier === "rough" ? 2 : 8, stage.tier === "rough" ? 2 : 10);
+      // Subtle physical dog-ear lift on the lower-right corner (+x, -y in PlaneGeometry before -PI/2 X rotation).
+      const pos = geo.getAttribute("position");
+      const hw = pw / 2;
+      const hh = ph / 2;
+      for (let i = 0; i < pos.count; i++) {
+        const vx = pos.getX(i);
+        const vy = pos.getY(i);
+        const fromRight = hw - vx;
+        const fromBottom = hh + vy;
+        const d = fromRight + fromBottom;
+        if (d < 0.022) {
+          const lift = ((0.022 - d) / 0.022) ** 2 * 0.0045;
+          pos.setZ(i, lift);
+        }
+      }
+      pos.needsUpdate = true;
+      geo.computeVertexNormals();
+      return geo;
+    })(),
   );
   const rankingFace = (): THREE.Mesh => {
     const face = new THREE.Mesh(rankingFaceGeometry, rankingFaceMaterial);
-    if (glb) face.receiveShadow = true;
     face.name = "ranking_card face";
     face.rotation.x = -Math.PI / 2;
-    face.position.y = Math.max(rankingBox[1], 0.001) / 2 + 0.0004;
+    face.position.y = Math.max(rankingBox[1], 0.0008) / 2 + 0.0002;
+    // The join: the words unit set castShadow here; the table's test (tests/table.pbr-and-budget.test.ts) holds
+    // that the face casts none, since the card's box under it casts the shadow. The table's rule is kept.
+    face.castShadow = false;
+    face.receiveShadow = true;
     face.userData.readAt = { widthM: rankingTex.widthM, heightM: rankingTex.heightM, shrink: rankingShrink };
-    stage.standIn("table.words.ranking-card", face);
     return face;
   };
 
   // Pre-allocate all prop geometries, materials, and instanced meshes during buildTable so draw()
   // performs zero per-tick BufferGeometry / Material / Texture / InstancedBufferAttribute allocations.
   for (const [kindName, kind] of Object.entries(KINDS)) {
+    // Nothing is made for a kind the shop draws.
+    if (SHOP_DRAWS.has(kind.part)) continue;
     if (isAlone(kindName)) {
       if (!glb?.props.get(kindName)?.group) {
         geometryOf(kindName);
@@ -923,6 +1194,11 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     // bottle and dice carry none and are drawn. The same words as boughtUidOf in src/shop/things.ts.
     const shopDrawsBought = stage.root.userData.shopDrawsBought === true;
     const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t?.kind === kindName ? 1 : 0), 0));
+    // One copy of a bought thing (rulings B408 and B421, point 3): while the shop's scene is up it draws its
+    // own model of every thing that carries `data.bought`, and says so on the stage's root. Such a thing is
+    // passed over here by its own `data.bought`, not by its kind: the table's own lighter, glasses, bottle
+    // and dice carry none and are drawn. The same words as boughtUidOf in src/shop/things.ts.
+    const shopDrawsBought = stage.root.userData.shopDrawsBought === true;
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
       if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0) continue;

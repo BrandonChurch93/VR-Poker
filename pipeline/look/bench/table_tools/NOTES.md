@@ -318,3 +318,79 @@ things to three places; put to the lead.
 
 `config.table.serve.searchWorkATick` (700) replaces `LANDING.sliceWork` (ruling B371, 3): a slice ends by a
 count of the search's own steps, never by the clock.
+
+## Dec 4, 2026, 8:25 PM MT: `world.shop.made`; the lists of places (ruling B371, 4); one order is one group (B380, 3)
+
+`world.shop.made` is read by the table in commit `d9fa379e` (its message says "Heartbeat": my heartbeat tool
+pushed the working copy's tree by mistake; the diff is the `made` change alone). `bought.ts`, `makeMade`;
+`tests/table.made.test.ts`.
+
+The search in slices is gone (`landingSteps`, `servePlans`, `tableNumber`, `searchWorkATick`). What stands:
+- `src/scenes/table/serve-places.json`: for each order of the menu up to `config.table.serve.placesTriedMost`
+  (20) places, first choice first. Made by `src/scenes/table/serve-list.ts` with the search (`landingFor`):
+  `npx tsx pipeline/table/make_serve_places.ts` (`--check` to compare). After a change to the layout, a size
+  in `kinds.ts`, `SAL_REACH`, `LANDING`, `config.table.serve` or T's key: make the file again, or
+  `tests/table.serve.places.test.ts` fails.
+- A list's order depends on the order's outline, the table's fixed layout AND T's key as `setPictureT` sets
+  it (the places with the most room on that table first, then places of the bare felt). Not on any tick's world.
+- While the game plays: nothing on the ticks before the slide. On the slide's tick `orderChoice` takes the
+  first place of the list that is clear (`firstClear`, landing.ts): what the order sweeps from its come-down
+  to its rest is `LANDING.clearLeastM` or more from every loose thing's own outline, and the arc over what
+  lies between is `arcMostM` or less. None clear: by the floor. Nothing is kept between ticks, so a world cut
+  at any tick lands the same.
+- MEASURED (build machine; Headset: UNKNOWN): worst tick of a serve 1.09 ms (whiskey bottle) against 4 ms;
+  with a thing moved by hand on each of the last 76 ticks, lighter 0.90 ms and 2 places looked at; the most
+  places a tick can look at is the list's length (20 for lighter and dice).
+- MEASURED against the search it replaces (a scratch comparison, 60 runs of 5 random orders on T's table):
+  orders on the felt by position in the run, search 60 37 33 30 23, list 60 37 33 29 22; the first order the
+  same place 60 of 60; mean room where both land 20.1 mm (search) and 18.5 mm (list). So after several
+  buys the list sends a thing by the floor a little more often than the search did, and lands with less room.
+- MEASURED: a fourth three of darts, with a die on each of the three places before it, goes by the floor.
+
+One order is one group: `orderKind(item)` is the one outline the place is chosen for (the box around two
+dice or three darts, `SERVE.besideM` 8 mm apart); `memberStep` is each thing's step from its middle;
+`serveWayOf` gives `item`, `count`, `index`, one `side` and one palm point in the room for the whole order.
+MEASURED: least gap between two things of an order on every tick of the way and at rest, 8.00 mm.
+
+The stick (B380, 4). MEASURED on T's table, sticks 0.28 to 0.32 m: the arc by the stick's own outline is
+0.090 to 0.091 m at the place the search takes; by the round bound the old search measured with it is 3.5 to
+7.7 m, over `arcMostM` 0.45. The old search turned a long thing through the same 12 turns. So the cause is
+the arc's measure, not a new turn.
+
+Arcs over 0.15 m with the group, MEASURED over every place of every list that is clear on T's table and on
+a later night's table (222 clear places): two, both over Vince's roll of bills: lighter place 10 at
+[-0.24, 0.10] 0.317 m, flare place 5 at [-0.22, 0.10] 0.438 m (0.087 m without the roll). The first places
+on T's table: 0.085 to 0.094 m.
+
+The arc's height (B411, 5). An arc lifted for what lies between rises no higher than the top of the tallest
+thing it passes over plus 50 mm (`LANDING.overTopMostM`; landing.ts, `arcOver` says Infinity, and the place is
+out for that thing). The way every carried thing has with nothing between (0.12 x its length + 0.02 m) is not
+a lift and is not weighed. A served thing's underside starts 0.100 m over the felt, so a lift is only ever
+allowed over a thing some 0.09 m tall or more; over cards, money and glasses none is.
+The ten played nights are `PLAYED_NIGHTS` (tests/table.helpers.ts): night.later, seeds 1 to 10, the made-up
+player's hands playing, each read at 600, 1,200, 1,800, 2,400, 3,000 and 3,600 ticks (60 tables; with
+autoplay off and no script the table is one and the same from tick 600 on every seed). MEASURED on them,
+every order of the menu alone on each table (1,080 orders):
+- before the rule: 6,540 clear places, 601 lifted, 288 with an arc over 0.15 m; 32 taken places lifted, 17 of
+  them over 0.15 m (all peanuts, 0.348 to 0.391 m, over a card on the felt); 94 orders by the floor (boombox
+  60, camera 17, extinguisher 17).
+- with the rule and the lists remade: 6,054 clear places, 0 lifted, 0 over 0.15 m; the highest taken arc
+  0.094 m; 116 orders by the floor (the 94, and peanuts 7, firecrackers 7, clippers 8).
+
+The clear things (pass 24; B522 6, place 3). One drawing each, `transmission` 0 on both tiers, no new draw:
+the glass and the whiskey are drawn by their own materials' shaders in src/scenes/table/draw.ts
+(`GLASS_LOOK`, `WHISKEY_LOOK`; the numbers are this unit's choices, set by eye on V1 at 1280x720 and read
+again at 2720x1530).
+- Why not alpha alone: three.js's blending lays a pale veil of the glass's paint over what is behind, and a
+  wall that turns from the eye is as pale as one that faces it. V1's glass is dark at its outline, has a
+  bright line just inside it, and is its own colour over what is behind (amber bottle, grey ashtray).
+- The lamp's light on this table is strong enough that any paint over about 0.3 of white draws as white.
+  So the whiskey's numbers are multiples of its own painted colour and stay under 1.25; the first try with
+  plain colours drew one flat orange (MEASURED: 239, 162, 79 through the middle).
+- The whiskey's side that is turned from the lamp was near black with the light on its skin (MEASURED 116,
+  51, 23 against V1's 146, 87, 46 below the label); its light is taken as on a level top, `through` 0.8.
+- Rough tier, `node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough`, MEASURED on f6610afe:
+  the table 53 draws (24 in the lamp's shadow pass) and 57,556 triangles, as before the pass in draws
+  (57,708 triangles before: the props file's glass changed by 152). Its share is 20 and 45,000 (B371, 5).
+- A second glass with an orange column stands at Vince's and Donnie's places in room.v1: the men's own
+  (B510 takes it away); the pink sheet on it is not the table's whiskey.

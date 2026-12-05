@@ -1,0 +1,58 @@
+{
+  "man": "Vince",
+  "note": "The plan pipeline/blender/rough_pack.mjs packs Vince's rough body by (the lead's rulings B373, B412 and B419, Dec 4, 2026). Mesh 1 is the jacket alone, every triangle of the build's, in the world's leather; it casts none. Mesh 2 is every other part the build wrote, every triangle, with the part's colour painted on its corners and one material; it casts by a shadow set thinned from the hands, wrists and neck (vince_body) and the jacket, so the arms, the hands and the trunk throw their shadow in one draw. The numbers under \"parts\" are triangles asked: a number at or above the part's own count leaves the part as the build wrote it. \"paint\" gives a part another linear colour than its file material's.",
+  "limit": {
+    "trianglesBothPasses": 10000
+  },
+  "keep": [
+    "vince_standin_head"
+  ],
+  "meshes": [
+    {
+      "name": "vince_jacket",
+      "castShadow": false,
+      "material": "vince_leather_jacket",
+      "parts": {
+        "vince_jacket": 3508
+      }
+    },
+    {
+      "name": "vince_body",
+      "castShadow": true,
+      "painted": true,
+      "material": {
+        "name": "vince_painted",
+        "roughness": 0.82,
+        "metalness": 0
+      },
+      "parts": {
+        "vince_body": 1592,
+        "vince_turtleneck": 1504,
+        "vince_trousers": 752,
+        "vince_belt": 160,
+        "vince_buckle": 80,
+        "vince_buttons": 192,
+        "vince_shoes": 640
+      },
+      "shadow": {
+        "parts": {
+          "vince_body": 900,
+          "vince_jacket": 600
+        }
+      },
+      "paint": {
+        "vince_body": [
+          0.669,
+          0.352,
+          0.257
+        ],
+        "vince_turtleneck": [
+          0.335,
+          0.262,
+          0.164
+        ]
+      }
+    }
+  ],
+  "paintNote": "The film tier and the rough tier before the pack wore the world's clay on the hands and neck and the world's knit on the turtleneck; the painted mesh wears neither. Its two colours are the file materials' own (0.64, 0.34, 0.23 and 0.36, 0.24, 0.13) scaled once so that the mean linear colour of the hand and of the turtleneck in the seat's picture at three times (take hand.whole, frame 1300) is the film tier's: MEASURED before the scaling, film over rough, hand 1.045, 1.034, 1.116; turtleneck 0.93, 1.09, 1.26."
+}

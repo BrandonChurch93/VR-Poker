@@ -7,7 +7,9 @@
 //                     serve's `uid` (a buy of several: `<uid>.2`, `<uid>.3`; kinds.ts, BOUGHT), owned by the
 //                     player, and started on a way that ends on the tick the phase ends: `since` + the ticks
 //                     of shop.slideAcrossSeconds. From then it is a plain loose thing the hands can take.
-//   world.shop.gone   the orders the shop's rule sends away this tick: every thing of each is set `away`.
+//   world.shop.gone   what the shop sends away this tick, each an order's `uid` or a `made` row's `id`:
+//                     every thing of each is set `away`.
+//   world.shop.made   what a use of a bought thing made this tick: the things are made (`makeMade`).
 //
 // Where it lands is landing.ts: on the felt if its footprint has a clear place there, else by the floor.
 //   On the felt: it leaves Sal over the rail beside his left hand (`serveStart`), is carried over what lies
@@ -25,12 +27,13 @@
 import type { Quat, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import { config } from "../../core/config";
-import { BOUGHT, hasKind, kindOf, type Kind } from "./kinds";
+import { BOUGHT, hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
 import { SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
-import { halfOf, makeThing, wake } from "./things";
+import { halfOf, makeThing, radiusOf, wake } from "./things";
 import { START_FILL } from "./setup";
-import { footprintOf, foundSteps, insideGrew, insideHolds, landingAgain, landingQ, tableState, type Carry, type Found, type Landing, type TableState } from "./landing";
+import { firstClear, floorLanding, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
+import serveList from "./serve-places.json";
 
 export const SERVE = {
   /**
@@ -43,6 +46,8 @@ export const SERVE = {
   undersideOverFeltM: 0.1,
   /** The least ticks a way is given, when the serve is first seen late. */
   leastTicks: 2,
+  /** The things of one order (two dice, three darts) are set down side by side this far apart (ruling B380, 3: at least 5 mm). */
+  besideM: 0.008,
   /** How full a bought glass and a bought bottle are. */
   fill: { glass: START_FILL.glass, whiskey_bottle: 1 } as Record<string, number>,
 } as const;
@@ -145,129 +150,183 @@ export const comesOutAt = (kind: Kind, place: Flat): Flat => {
   return [from[0] + dx * s, from[1] + dz * s];
 };
 
+interface MadeRow { id: string; kind: string; count: number; from: string }
 interface ShopFeed {
   serve: { uid: string; item: string; phase: string; since: number } | null;
   gone: readonly string[];
+  made?: readonly MadeRow[];
 }
+
+/**
+ * WHAT A USE MAKES (rulings B367, 4 and B380, 7; the names settled with the shop's builder): the shop names
+ * for one tick, in `world.shop.made`, what a use of a bought thing made: the loose quarters out of a cracked
+ * roll, a print out of the camera, one cracker off the string. The table makes the things here, on the tick
+ * after: `count` things of `kind`, with the ids `<id>`, `<id>.2` ... (`madeIds`), owned by the player, each
+ * marked `data.made` (the row's id) and `data.from` (the thing they come out of).
+ *
+ * Where, when what they come out of is used up on the same tick (the row's `from` is in `world.shop.gone`: a
+ * roll cracked): where it was. A lone thing is made at its middle; several are laid in a row along its
+ * longest side, inside its length, each one its own thickness higher than the one before, so no two are made
+ * in one another.
+ * Where, when it stays (a print out of the camera, one cracker off the string): beside it, off the end of its
+ * longest side that is nearer the player, `MADE.besideM` clear of it, at its height, so nothing is made
+ * inside a thing that is still there and nothing is pushed out of it.
+ * Either way they are let go there with no speed, wherever `from` is (on the felt or in a hand): from then
+ * they are plain loose things, and the things' own rules let them fall and come to rest.
+ * A row that names no kind of the table's, no thing in the world, or an id already made, makes nothing.
+ */
+export const MADE = {
+  /** The most things one row makes (the shop's own rule is 9: shop.maxLooseOfAKind). */
+  countMost: 9,
+  /** How far clear of the thing it came out of a thing is made, when that thing stays, in metres. */
+  besideM: 0.005,
+} as const;
+export const madeIds = (id: string, count: number): string[] => boughtIds(id, count);
+
+const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] => {
+  if (!row || typeof row.id !== "string" || row.id === "" || typeof row.kind !== "string" || !hasKind(row.kind) || typeof row.from !== "string") return [];
+  const count = Math.min(MADE.countMost, Math.floor(Number(row.count)));
+  if (!(count >= 1)) return [];
+  const from = things.list.find((t) => t && t.id === row.from);
+  if (!from || !hasKind(from.kind) || !from.p.every(Number.isFinite)) return [];
+  const ids = madeIds(row.id, count);
+  if (things.list.some((t) => t && (ids.includes(t.id) || t.data?.made === row.id))) return [];
+  const kind = kindOf(row.kind);
+  const size = kindOf(from.kind).size;
+  // The longest side of what they come out of, in the room.
+  const axis = size[0] >= size[1] && size[0] >= size[2] ? 0 : size[2] >= size[1] ? 2 : 1;
+  const unit: Vec3 = [0, 0, 0];
+  unit[axis] = 1;
+  const q = qUnit(from.q);
+  const along = qTurn(q, unit);
+  // Each keeps the turn of what it comes out of about the upright axis, and stands as its kind stands.
+  const ahead = qTurn(q, [1, 0, 0]);
+  const yaw = Math.atan2(-ahead[2], ahead[0]);
+  // Off its end: level, toward the player (who sits at +z); an axis that stands upright gives no end, so straight toward the player.
+  let off: Vec3 = [along[0], 0, along[2]];
+  const flatLength = Math.hypot(off[0], off[2]);
+  off = flatLength > 0.3 ? [off[0] / flatLength, 0, off[2] / flatLength] : [0, 0, 1];
+  if (off[2] < 0) off = [-off[0], 0, -off[2]];
+  const out: Thing[] = [];
+  for (let n = 0; n < count; n++) {
+    const step = count === 1 ? 0 : ((n + 0.5) / count - 0.5) * size[axis];
+    const at: Vec3 = [from.p[0] + along[0] * step, from.p[1] + along[1] * step + n * kind.size[1], from.p[2] + along[2] * step];
+    const t = makeThing(things, row.kind, at, { id: ids[n], q: landingQ(Number.isFinite(yaw) ? yaw : 0), owner: "You", where: "air", data: { made: row.id, from: row.from } });
+    if (!usedUp) {
+      // Clear of it by their outlines seen from above, and by the rounds the things push apart by.
+      const ownHalf = Math.max(kind.size[0], kind.size[2]) / 2;
+      const far = Math.max(size[axis] / 2 + ownHalf, kind.flat ? 0 : radiusOf(from) + radiusOf(t)) + MADE.besideM;
+      const row2 = (n - (count - 1) / 2) * (Math.min(kind.size[0], kind.size[2]) + MADE.besideM);
+      t.p = [from.p[0] + off[0] * far + off[2] * row2, from.p[1], from.p[2] + off[2] * far - off[0] * row2];
+    }
+    wake(t);
+    out.push(t);
+  }
+  return out;
+};
 
 const slideTicksOf = (clock: ClockNumbers): number => Math.max(1, Math.round(config.shop.slideAcrossSeconds * clock.tickHz));
 
-/** A thing of an order standing where it will land, before it is made: later things of the order stay clear of it and are lifted over it. */
-const toCome = (kindName: string, kind: Kind, n: number, landing: Landing): Thing => {
-  const onFelt = landing.on === "felt";
-  return {
-    id: `${kindName}.to-come.${n + 1}`, kind: kindName, p: [landing.at[0], (onFelt ? TABLE.feltY : 0) + kind.size[1] / 2, landing.at[1]], q: landingQ(landing.yaw),
-    v: [0, 0, 0], w: [0, 0, 0], asleep: true, heldBy: null, owner: "You", where: onFelt ? "table" : "floor", data: {},
-  };
+/**
+ * ONE ORDER IS ONE GROUP (ruling B380, 3). Sal carries the things of one order in one hand, in one carry,
+ * and sets them down side by side: two dice, three darts. For the choice of a place the order is one
+ * outline (`orderKind`): the kind itself for an order of one thing; for several, a box as wide as all of
+ * them side by side, `SERVE.besideM` apart, as deep and as high as one. Each thing keeps its step from the
+ * middle of that box (`memberStep`) from the tick it is made to the tick it rests: the same start tick, the
+ * same come-down, the same arc. So no two things of an order are in one another on any tick, and at rest
+ * they are loose things `SERVE.besideM` apart, in one turn.
+ */
+export const orderKind = (item: string): Kind | null => {
+  const row = BOUGHT[item];
+  if (!row || !hasKind(row.kind)) return null;
+  const kind = kindOf(row.kind);
+  const count = Math.max(1, Math.floor(row.count));
+  if (count === 1) return kind;
+  return { ...kind, shape: "box", size: [count * kind.size[0] + (count - 1) * SERVE.besideM, kind.size[1], kind.size[2]] };
+};
+/** The step, seen from above, from the middle of an order's outline to the middle of its thing `n` (0 the first) when the outline stands in the turn `yaw`. */
+export const memberStep = (item: string, n: number, yaw: number): Flat => {
+  const row = BOUGHT[item];
+  if (!row || !hasKind(row.kind)) return [0, 0];
+  const count = Math.max(1, Math.floor(row.count));
+  const a = (n - (count - 1) / 2) * (kindOf(row.kind).size[0] + SERVE.besideM);
+  // As landing.ts turns a box (boxPoly): the box's own (a, 0) in the room.
+  return [a * Math.cos(yaw), -a * Math.sin(yaw)];
 };
 
 /**
- * What the search finds for each thing of one order, first to last, as the table lies: each after the first
- * stays clear of the places given to those before it, which count as if they already stood there. In steps
- * (landing.ts, the search in slices): one slice between stops.
+ * THE LIST OF PLACES of each order (ruling B371, 4): `serve-places.json`, made ahead of time by
+ * `serve-list.ts` with the search (`npx tsx pipeline/table/make_serve_places.ts`) and held by a test. The
+ * order of a list depends on the order's outline, the table's fixed layout and T's key as `setPictureT` sets
+ * it: the places with the most room on that table come first. No more than
+ * `config.table.serve.placesTriedMost` of a list are ever read.
  */
-export function* orderFoundSteps(list: readonly Thing[], kindName: string, count: number): Generator<void, Found[], void> {
-  const kind = kindOf(kindName);
-  const from = serveCarry(kind);
-  const meter = { spent: 0 };
-  const out: Found[] = [];
-  const given: Flat[][] = [];
-  const standing: Thing[] = [];
-  for (let n = 0; n < Math.max(1, Math.floor(count)); n++) {
-    const found: Found = yield* foundSteps(standing.length > 0 ? [...list, ...standing] : list, kind, from, given, undefined, meter);
-    out.push(found);
-    const there = toCome(kindName, kind, n, found.landing);
-    given.push(footprintOf({ ...there, where: "table" }));
-    if (found.landing.on === "felt") standing.push(there);
+const listed = serveList.places as Record<string, readonly (readonly number[])[]>;
+const placesOf = new Map<string, readonly ServePlace[]>();
+export const servePlacesOf = (item: string): readonly ServePlace[] => {
+  let places = placesOf.get(item);
+  if (!places) {
+    places = (listed[item] ?? []).slice(0, config.table.serve.placesTriedMost).map((row) => ({ at: [row[0], row[1]] as Flat, yaw: (row[2] * Math.PI) / 180, room: row[3] / 1000 }));
+    placesOf.set(item, places);
   }
-  return out;
-}
-
-/** The landings alone (`orderFoundSteps`). */
-export function* orderLandingSteps(list: readonly Thing[], kindName: string, count: number): Generator<void, Landing[], void> {
-  return (yield* orderFoundSteps(list, kindName, count)).map((f) => f.landing);
-}
-
-/**
- * The landings of a search done earlier, for the table as it lies now (landing.ts, `landingAgain`): good
- * when things have only come to lie inside the fixed places since. Null when the whole search is owed: a
- * place found is no longer allowed, or a thing with others after it in the order would land elsewhere now.
- */
-const landingsAgain = (list: readonly Thing[], kindName: string, founds: readonly Found[]): Landing[] | null => {
-  const kind = kindOf(kindName);
-  const from = serveCarry(kind);
-  const out: Landing[] = [];
-  const standing: Thing[] = [];
-  for (let n = 0; n < founds.length; n++) {
-    const was = founds[n].landing;
-    const now = landingAgain(standing.length > 0 ? [...list, ...standing] : list, kind, from, founds[n]);
-    if (!now) return null;
-    // The things after it were searched for around the place it had then.
-    if (n < founds.length - 1 && (now.on !== was.on || now.at[0] !== was.at[0] || now.at[1] !== was.at[1] || now.yaw !== was.yaw)) return null;
-    out.push(now);
-    if (now.on === "felt") standing.push(toCome(kindName, kind, n, now));
-  }
-  return out;
+  return places;
 };
 
-/** The landings of one order of the menu, as the table lies: the whole search at once. For tests, benches and the shop's own tests. */
+/**
+ * Where one order lands as the world lies: the first place of its list that is clear (landing.ts,
+ * `firstClear`), or the floor. A function of the things of this tick and of nothing else: nothing is kept
+ * from one tick to the next, so a world cut at any tick and played on lands the same. `tried` is how many
+ * places of the list were looked at: never more than `config.table.serve.placesTriedMost`.
+ */
+export const orderChoice = (list: readonly Thing[], item: string): { landing: Landing; tried: number } | null => {
+  const kind = orderKind(item);
+  if (!kind) return null;
+  const choice = firstClear(list, kind, servePlacesOf(item), (at) => serveStart(kind, serveSide(at[0])));
+  return { landing: choice.landing ?? floorLanding(kind), tried: choice.tried };
+};
+
+/**
+ * The landing of each thing of one order, first to last, as the world lies: the order's one landing
+ * (`orderChoice`), stepped to each thing's own middle. `gap`, `room` and `arc` are the whole order's.
+ * For the serve itself, and for tests, benches and the shop's own tests.
+ */
 export const orderLandings = (list: readonly Thing[], item: string): Landing[] => {
-  const row = BOUGHT[item];
-  if (!row) return [];
-  const steps = orderLandingSteps(list, row.kind, row.count);
-  for (;;) {
-    const r = steps.next();
-    if (r.done) return r.value;
-  }
+  const choice = orderChoice(list, item);
+  return choice ? landingsOf(item, choice.landing) : [];
 };
+const landingsOf = (item: string, l: Landing): Landing[] =>
+  boughtIds("", BOUGHT[item].count).map((_, n) => {
+    const step = memberStep(item, n, l.yaw);
+    return { ...l, at: [l.at[0] + step[0], l.at[1] + step[1]] as Flat, down: [l.down[0] + step[0], l.down[1] + step[1]] as Flat };
+  });
 
 /**
- * The search of the serve under way, kept beside the world and not in it: it is only work done early. The
- * world of any tick gives the same landings with or without it (`tableState` says whether the table is
- * still the table the search was begun on), so a take cut anywhere in a serve plays on the same.
+ * Makes the things of one order and starts each on its way, on the tick the serve begins to slide. The
+ * place is chosen here, on this tick, from the world as it lies (`orderChoice`).
  */
-interface Plan {
-  uid: string;
-  item: string;
-  /** landing.ts, `tableState`, of the table the search was begun on. */
-  table: number;
-  inside: TableState["inside"];
-  /** True once a thing has come to lie inside a fixed place since (a bet, a card dealt): the arcs are owed again. */
-  grew: boolean;
-  steps: Generator<void, Found[], void>;
-  founds: Found[] | null;
-  /** How many slices have been run, and how many searches this serve has begun. */
-  slices: number;
-  begun: number;
-}
-const servePlans = new WeakMap<ThingsSlice, Plan>();
-
-/** For the tests and the bench: the search of the serve under way, or null. */
-export const servePlanOf = (things: ThingsSlice): { uid: string; ready: boolean; slices: number; begun: number } | null => {
-  const plan = servePlans.get(things);
-  return plan ? { uid: plan.uid, ready: plan.founds !== null, slices: plan.slices, begun: plan.begun } : null;
-};
-
-/** Makes the things of one order and starts each on its way. Returns them. `landings` are the places already found for them, if any. */
-export const serveOrder = (things: ThingsSlice, uid: string, item: string, since: number, tick: number, clock: ClockNumbers, landings?: readonly Landing[]): Thing[] => {
+export const serveOrder = (things: ThingsSlice, uid: string, item: string, since: number, tick: number, clock: ClockNumbers): Thing[] => {
   const row = BOUGHT[item];
-  if (!row) return [];
+  const group = orderKind(item);
+  if (!row || !group) return [];
   const kind = kindOf(row.kind);
   const end = Math.max(tick + SERVE.leastTicks, (Number.isFinite(since) ? since : tick) + slideTicksOf(clock));
   const total = end - tick;
   const made: Thing[] = [];
   const ids = boughtIds(uid, row.count);
-  let found = landings;
-  if (!found || found.length !== ids.length) found = orderLandings(things.list, item);
+  // The whole order leaves Sal from one place, in the hand on the side its place is on.
+  const whole = orderChoice(things.list, item)!.landing;
+  const found = landingsOf(item, whole);
+  const start = serveStart(group, serveSide(whole.at[0]));
   for (let n = 0; n < ids.length; n++) {
     const id = ids[n];
     const landing: Landing = found[n];
     const q = landingQ(landing.yaw);
-    const data: Thing["data"] = { bought: uid, item };
+    const step = memberStep(item, n, landing.yaw);
+    const data: Thing["data"] = { bought: uid, item, orderN: n, orderOf: ids.length, stepX: step[0], stepZ: step[1] };
     if (row.kind in SERVE.fill) data.fill = SERVE.fill[row.kind];
     if (landing.on === "felt") {
       // Sal's hand on that side of him carries it: his left to the player's right, his right to the player's left.
-      const t = makeThing(things, row.kind, serveStart(kind, serveSide(landing.at[0])), { id, q, owner: "You", where: "air", data });
+      const t = makeThing(things, row.kind, [start[0] + step[0], start[1], start[2] + step[1]], { id, q, owner: "You", where: "air", data });
       startPath(t, landing.at, q, tick, clock);
       // The way ends on the tick the shop's phase ends; its last stretch is the slide landing.ts tested clear.
       const slide = Math.min(Math.max(1, Math.round(config.table.serve.pushSeconds * clock.tickHz)), total - 1);
@@ -280,10 +339,10 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
     } else {
       // By the floor: unseen under the table, then out from under its edge and on to its place.
       const out = comesOutAt(kind, landing.at);
-      const whole = Math.hypot(landing.at[0] - SEATS.Sal.at[0], landing.at[1] - SEATS.Sal.at[1]);
+      const far = Math.hypot(landing.at[0] - SEATS.Sal.at[0], landing.at[1] - SEATS.Sal.at[1]);
       const seen = Math.hypot(landing.at[0] - out[0], landing.at[1] - out[1]);
-      // The whole shove slows evenly, so the last `seen` of its length takes sqrt(seen / whole) of its time.
-      const seenTicks = Math.min(total - 1, Math.max(1, Math.round(total * Math.sqrt(whole > 1e-9 ? seen / whole : 1))));
+      // The whole shove slows evenly, so the last `seen` of its length takes sqrt(seen / far) of its time.
+      const seenTicks = Math.min(total - 1, Math.max(1, Math.round(total * Math.sqrt(far > 1e-9 ? seen / far : 1))));
       const t = makeThing(things, row.kind, [out[0], 0, out[1]], { id, q, owner: "You", where: "away", data });
       t.p[1] = halfOf(t);
       startPath(t, landing.at, q, tick, clock, { slideOnly: true, delayTicks: total - seenTicks, waitsWith: "away" });
@@ -300,6 +359,14 @@ export interface ServeWay {
   /** The thing's id and the order it is of. */
   id: string;
   uid: string;
+  /**
+   * The order as Sal's one group (ruling B380, 3): the menu's name of it, how many things it is (two dice,
+   * three darts, one of anything else) and which of them this is (0 the first). The things of one order
+   * have the same ticks, the same arc, the same side and the same palm point in the room.
+   */
+  item: string;
+  count: number;
+  index: number;
   /** True for a thing that goes by the floor: it has no arc, and is not drawn before `fromTick`. */
   byFloor: boolean;
   /** Where its middle is as the way starts, and the tick: over the rail at Sal's edge, or out from under the table. */
@@ -318,8 +385,10 @@ export interface ServeWay {
   /** Which of Sal's hands carries it: 1 his left (the player's right), -1 his right; 0 by the floor (no hand is on it in view). */
   side: 1 | -1 | 0;
   /**
-   * Where on the thing his palm is, as a step from the thing's middle in the room's axes, the same the
-   * whole way (`servePalm` at the come-down): his palm is at `servePoseAt(...).p` plus this. Null by the floor.
+   * Where his palm is, as a step from this thing's middle in the room's axes, the same the whole way
+   * (`servePalm` of the order's one outline at the come-down): his palm is at `servePoseAt(...).p` plus
+   * this, and that is one point in the room for every thing of the order. For an order of several things
+   * the point is on the box around them, so it can be over the gap between two. Null by the floor.
    */
   palm: Vec3 | null;
 }
@@ -335,16 +404,24 @@ export const serveWayOf = (list: readonly Thing[], t: Thing): ServeWay | null =>
   const byFloor = fly === 0;
   const from: Vec3 = [Number(t.data.fromX), Number(t.data.fromY), Number(t.data.fromZ)];
   const down = byFloor ? from : pathAt(list, t, t0 + fly).p;
-  const side = byFloor ? 0 : serveSide(end.p[0]);
+  // The order it is of, and its own step from the middle of the order's outline.
+  const item = typeof t.data.item === "string" ? t.data.item : "";
+  const group = orderKind(item) ?? (hasKind(t.kind) ? kindOf(t.kind) : null);
+  const stepX = Number.isFinite(Number(t.data.stepX)) ? Number(t.data.stepX) : 0;
+  const stepZ = Number.isFinite(Number(t.data.stepZ)) ? Number(t.data.stepZ) : 0;
+  const side = byFloor ? 0 : serveSide(end.p[0] - stepX);
   let palm: Vec3 | null = null;
-  if (side !== 0 && hasKind(t.kind)) {
+  if (side !== 0 && group) {
     const q = end.q;
     // The turn about the upright axis of a thing that stands upright (landingQ).
     const yaw = 2 * Math.atan2(q[1], q[3]);
-    const at = servePalm(kindOf(t.kind), side, [down[0], down[2]], yaw).at;
+    // One palm for the whole order: on the order's outline as it comes down, the same point in the room for each of its things.
+    const at = servePalm(group, side, [down[0] - stepX, down[2] - stepZ], yaw).at;
     palm = [at[0] - down[0], at[1] - down[1], at[2] - down[2]];
   }
-  return { id: t.id, uid: t.data.bought, byFloor, from, fromTick: t0, down, downTick: t0 + fly, rest: end.p, restTick: t0 + fly + slide, arc: byFloor ? 0 : Number(t.data.arc) || 0, q: end.q, side, palm };
+  const count = Number.isFinite(Number(t.data.orderOf)) ? Number(t.data.orderOf) : 1;
+  const index = Number.isFinite(Number(t.data.orderN)) ? Number(t.data.orderN) : 0;
+  return { id: t.id, uid: t.data.bought, item, count, index, byFloor, from, fromTick: t0, down, downTick: t0 + fly, rest: end.p, restTick: t0 + fly + slide, arc: byFloor ? 0 : Number(t.data.arc) || 0, q: end.q, side, palm };
 };
 
 /** Where a thing being served is at a tick of its way (cards.ts, `pathAt`): the pose Sal's hand goes with. */
@@ -358,11 +435,20 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
   const things = world.things;
   const feed: ShopFeed = world.shop;
   if (!feed) return;
-  for (const uid of Array.isArray(feed.gone) ? feed.gone : []) {
+  // What a use made, and whether what it came out of is used up on this same tick.
+  const made = Array.isArray(feed.made) ? feed.made : [];
+  const gone: readonly string[] = Array.isArray(feed.gone) ? feed.gone : [];
+  for (const row of made) makeMade(things, row, Boolean(row) && gone.includes(row.from));
+  for (const uid of gone) {
     for (const t of things.list) {
-      if (!t || t.data?.bought !== uid || t.where === "away") continue;
+      // `gone` names an order (every thing of it goes) or a row of `made` (every thing it made goes).
+      if (!t || (t.data?.bought !== uid && t.data?.made !== uid) || t.where === "away") continue;
       // A thing in a hand is never taken out of it: the shop's rule sends away only what is out of view.
-      if (t.heldBy !== null) continue;
+      // But what a use was made out of on this tick is used up, in a hand or not (a roll of quarters cracked).
+      if (t.heldBy !== null) {
+        if (!made.some((row) => row && row.from === t.id)) continue;
+        t.heldBy = null;
+      }
       t.where = "away";
       t.v = [0, 0, 0];
       t.w = [0, 0, 0];
@@ -372,36 +458,10 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
   }
   const serve = feed.serve;
   const row = serve && typeof serve.uid === "string" ? BOUGHT[serve.item] : undefined;
-  // No serve, or a serve cut short: the search is dropped and nothing lands.
-  if (!serve || !row || things.list.some((t) => t && (t.id === serve.uid || t.data?.bought === serve.uid))) {
-    servePlans.delete(things);
-    return;
-  }
-  // The search is spread over the ticks before the slide, one slice a tick (ruling B365). It is begun again
-  // if the table is no longer the table it was begun on.
-  const state = tableState(things.list);
-  let plan = servePlans.get(things);
-  let good = plan !== undefined && plan.uid === serve.uid && plan.item === serve.item && plan.table === state.number;
-  // Every thing that lay inside a fixed place then lies there still, the same and no lower.
-  if (good && !insideHolds(plan!.inside, state.inside)) good = false;
-  if (!plan || !good) {
-    plan = { uid: serve.uid, item: serve.item, table: state.number, inside: state.inside, grew: false, steps: orderFoundSteps(things.list, row.kind, row.count), founds: null, slices: 0, begun: (plan && plan.uid === serve.uid ? plan.begun : 0) + 1 };
-    servePlans.set(things, plan);
-  } else if (!plan.grew && insideGrew(plan.inside, state.inside)) plan.grew = true;
-  if (serve.phase !== "sliding") {
-    if (plan.founds) return;
-    const r = plan.steps.next();
-    plan.slices++;
-    if (r.done) plan.founds = r.value;
-    return;
-  }
-  // The slide starts. A search not yet ended (the table was moved in the last ticks, or the world was set
-  // to this tick from a take) is run to its end here, so the thing is made on this tick all the same.
-  if (!plan.founds) for (let r = plan.steps.next(); ; r = plan.steps.next()) { plan.slices++; if (r.done) { plan.founds = r.value; break; } }
-  servePlans.delete(things);
-  // What has come to lie inside the pot or a card place since the search was begun (a bet, a card dealt)
-  // changes no place's room and can only raise an arc: the arcs of the places found are measured again on
-  // the table of this tick. If that would send a thing elsewhere, the whole search is done here.
-  const landings = plan.grew ? landingsAgain(things.list, row.kind, plan.founds) : plan.founds.map((f) => f.landing);
-  serveOrder(things, serve.uid, serve.item, serve.since, tick, clock, landings ?? undefined);
+  // No serve, a serve of nothing on the menu, or its things made already: nothing to do.
+  if (!serve || !row || things.list.some((t) => t && (t.id === serve.uid || t.data?.bought === serve.uid))) return;
+  // Nothing is done, and nothing is kept, on the ticks before the slide (ruling B371, 4): the place is
+  // chosen on the tick the slide starts, from the world of that tick.
+  if (serve.phase !== "sliding") return;
+  serveOrder(things, serve.uid, serve.item, serve.since, tick, clock);
 };

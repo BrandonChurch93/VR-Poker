@@ -10,6 +10,7 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { system } from "../src/scenes/table";
 import { buildTable, disposeTable } from "../src/scenes/table/draw";
+import { aModelForEveryKind } from "./table.helpers";
 
 const TEXTURE_SLOTS = [
   "map",
@@ -235,6 +236,8 @@ describe("table GPU resource disposal", () => {
 
     const propsScene = new THREE.Group();
     propsScene.add(cardMesh, matchMesh, caseGroup);
+    // A whole file: a built part with no model is an error now, not a plain shape (B441, 3).
+    aModelForEveryKind(propsScene);
 
     vi.stubGlobal("window", {});
     vi.spyOn(GLTFLoader.prototype, "loadAsync").mockImplementation(async (url: string) => {
