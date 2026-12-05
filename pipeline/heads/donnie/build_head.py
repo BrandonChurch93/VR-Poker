@@ -452,6 +452,37 @@ def out_of_lining(P, polys, part, clear):
     return moved
 
 
+def lips_meet(P, jaw_open, skin_i):
+    """At rest the template's lips stand a little apart and the teeth show between them. The lower edge of the upper
+    lip and the upper edge of the lower lip are found column by column (the lower lip is the skin that goes down with
+    the jaw), and each is brought to the other, plus a little more so that they press: the nearer the edge, the more
+    a point moves, up or down only. Nothing is moved at the corners, where they meet already."""
+    lm = D["lipsMeet"]
+    line = D["mouthLineMm"]
+    span, fade = lm["halfSpanMm"], lm["fadeAtCornersMm"]
+    zone = skin_i[(np.abs(P[skin_i, 0]) < span + fade) & (np.abs(P[skin_i, 2] - line) < lm["bandMm"]) & (P[skin_i, 1] < lm["frontOfYMm"])]
+    jaw = np.linalg.norm(jaw_open[zone], axis=1)
+    lower = jaw > lm["lowerIsJawShare"] * jaw.max()
+    ax = np.abs(P[zone, 0]); z = P[zone, 2]
+    xs = np.arange(0.0, span + fade + 1e-6, lm["binMm"])
+    up_edge = np.full(len(xs), np.nan); lo_edge = np.full(len(xs), np.nan)
+    for k, x in enumerate(xs):
+        near = np.abs(ax - x) < lm["binMm"]
+        u = near & ~lower & (z > line - lm["edgeWithinMm"]); l = near & lower & (z < line + lm["edgeWithinMm"])
+        if u.any() and l.any():
+            up_edge[k] = z[u].min(); lo_edge[k] = z[l].max()
+    ok = ~np.isnan(up_edge)
+    up_at = np.interp(ax, xs[ok], up_edge[ok]); lo_at = np.interp(ax, xs[ok], lo_edge[ok])
+    gap = up_at - lo_at
+    move = np.maximum(gap + lm["overlapMm"], 0.0) * (1 - smooth01((ax - span) / fade))
+    dz = np.where(lower, move * (1 - lm["upperShare"]) * np.exp(-0.5 * ((lo_at - z) / lm["reachMm"]) ** 2),
+                  -move * lm["upperShare"] * np.exp(-0.5 * ((z - up_at) / lm["reachMm"]) ** 2))
+    P[zone, 2] += dz
+    return dict(gapWasMmByColumn={str(round(float(x), 1)): round(float(g), 2) for x, g in zip(xs[ok], (up_edge - lo_edge)[ok])},
+                widestGapWasMm=round(float(np.nanmax(up_edge - lo_edge)), 2), pointsMoved=int((np.abs(dz) > 0.01).sum()),
+                mostUpMm=round(float(dz.max()), 2), mostDownMm=round(float(-dz.min()), 2))
+
+
 class LipsOffTeeth:
     """In no shape may a tooth, the gums or the tongue come through a lip or cheek. Where one would by a little,
     the skin there is carried out past it (a soft push that fades with distance), so the lip lies on the tooth.
@@ -827,6 +858,8 @@ def build_core(T):
                 Q = off_eyes(P2 + d, mv, rest=P2)
                 d[mv] = Q[mv] - P2[mv]
         P = P2
+    if D.get("lipsMeet"):
+        fitted["lipsMeetAtRest"] = lips_meet(P, shapes["jawOpen"], skin_i)
     fitted["teethBroughtOutOfTissueAtRest"] = out_of_lining(P, polys, part_k, D["lipsOffTeeth"]["restClearMm"])
     # the top of the upper gum and the roots of the upper teeth, which no face ever shows, lean back out of the way of
     # the fold of the upper lip: a grin with the lip raised lifts that fold up over them

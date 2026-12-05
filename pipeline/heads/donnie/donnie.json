@@ -1987,6 +1987,19 @@
   "upperFadeMm": 16
  },
  "mouthLineMm": -91,
+ "lipsMeet": {
+  "note": "the lips at rest are brought together so nothing shows between them: within halfSpanMm of the middle (fading to nothing over fadeAtCornersMm) the gap between the upper lip's lower edge and the lower lip's upper edge is closed and overlapMm more; the upper lip takes upperShare of the move, the lower lip the rest; a point moves less the further it is from its lip's edge (reachMm). The lower lip is the skin that moves with jawOpen by more than lowerIsJawShare of the most; edges are looked for within edgeWithinMm of mouthLineMm, in columns binMm wide.",
+  "halfSpanMm": 30,
+  "fadeAtCornersMm": 7,
+  "overlapMm": 0.3,
+  "upperShare": 0.4,
+  "reachMm": 4.0,
+  "binMm": 3.0,
+  "bandMm": 16,
+  "edgeWithinMm": 3.0,
+  "frontOfYMm": -18,
+  "lowerIsJawShare": 0.5
+ },
  "sculpt": [
   {
    "what": "cheek, fuller and rounder",
