@@ -159,4 +159,15 @@ describe("the live lights on what moves", () => {
     expect(uSoft!.z).toBeCloseTo(expectedCos, 12);
     expect(uSoft!.w).toBeCloseTo(0.5 * 0.55 * (1 - expectedCos), 12);
   });
+
+  it("caps neon reach to reachWhenLitM when the lamp is on and restores reachM when lamp is out (B574)", () => {
+    const lights = built();
+    const reachLit = (look.lightGroups.neon as { reachWhenLitM: number }).reachWhenLitM;
+    expect(reachLit).toBeGreaterThan(0);
+    expect(reachLit).toBeLessThan(look.lightGroups.neon.reachM);
+    lights.set(now(1), frame());
+    expect(lights.neon.distance).toBeCloseTo(reachLit, 12);
+    lights.set(now(0), frame());
+    expect(lights.neon.distance).toBeCloseTo(look.lightGroups.neon.reachM, 12);
+  });
 });

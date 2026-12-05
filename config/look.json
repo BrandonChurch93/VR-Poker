@@ -89,6 +89,8 @@
       "baked": 3.0,
       "candelaPerBaked": 3.98,
       "reachM": 6,
+      "reachWhenLitM": 1.65,
+      "reachWhenLitNote": "B574 (3): with the lamp on, V1 shows no magenta on the three men's hair or shoulders. Limiting neon reach to 1.65 m when lamp=1 keeps the doorway and beads glow within dE 2.0 while cutting neon contribution to zero at Sal (>=1.85 m), Donnie (>=2.15 m), and Vince (>=2.85 m); when lamp=0 reach returns to reachM (6 m).",
       "tube": "#ff58b4",
       "tubeWhenOff": 0.1
     },

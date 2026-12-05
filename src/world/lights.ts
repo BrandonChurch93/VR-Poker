@@ -299,6 +299,10 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, seatScale);
       placeMenSpot(men[seat].fill, menCfg.fill, restX, restY, restZ, ux, uz, seatScale);
     }
+    const neonReachLit = typeof (g.neon as { reachWhenLitM?: number }).reachWhenLitM === "number"
+      ? (g.neon as { reachWhenLitM: number }).reachWhenLitM
+      : g.neon.reachM;
+    neon.distance = THREE.MathUtils.lerp(g.neon.reachM, neonReachLit, Math.min(1, Math.max(0, now.lamp)));
     neon.intensity = live.neon;
     fill.intensity = live.fill;
     bounce.intensity = live.bounce;
