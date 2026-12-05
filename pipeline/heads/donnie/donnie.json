@@ -2414,6 +2414,9 @@
    "eyeSquint": {
     "lowerUpShare": 0.2,
     "upperDownShare": 0.15
+   },
+   "browDown": {
+    "upperDownShare": 0.14
    }
   }
  }
