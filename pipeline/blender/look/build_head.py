@@ -2549,7 +2549,7 @@ def export(H, names, path, is_film=False):
     if is_film and "shapes" in H:
         H_exp = dict(H)
         sh_exp = {}
-        db = 0.00025
+        db = 0.00028
         for k, d in H["shapes"].items():
             if k in ("eyeBlinkLeft", "eyeBlinkRight"):
                 sh_exp[k] = d

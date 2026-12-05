@@ -2430,7 +2430,9 @@ def assign_retargeted_uvs_and_bake_albedo(
             * (1.0 - _smooth(-0.062, -0.056, sz))
             * _smooth(-0.002, -0.016, sy)
         )
-        deband_w = 0.42 * (1.0 - np.clip(eye_keep + mouth_keep, 0.0, 1.0))
+        # B543 (3)(iii): turn deband blur completely OFF below the mouth (sz < -0.062)
+        below_mouth_keep = 1.0 - _smooth(-0.066, -0.056, sz)
+        deband_w = 0.42 * (1.0 - np.clip(eye_keep + mouth_keep + below_mouth_keep, 0.0, 1.0))
         sc = sc * (1.0 - deband_w[:, None]) + sc_blur * deband_w[:, None]
 
         # 1. Cooler/paler forehead & upper dome
@@ -2545,16 +2547,15 @@ def assign_retargeted_uvs_and_bake_albedo(
         sc[:, 1] *= (1.0 - 1.04 * ao_k)
         sc[:, 2] *= (1.0 - 1.12 * ao_k)
 
-        # B443 (3) Step (2b) SKIN BASE TONE:
-        # Lift global skin base tone from dark terracotta-orange into F1's lighter creamy-peach clay
-        # under the frozen 5b538ea6 lamp, and remove the baked lower-face darkening/reddening so
-        # forehead, both cheeks, and chin pad land within 8% of F1 on every RGB channel.
+        # B543 (3)(i)+(ii) HUE-PRESERVING LOWER-FACE LIFT & UNIFIED WARM CLAY SKIN:
+        # Keep R - G on the chin within 10 of the cheek's (0.00% >= 250) and cheeks + chin + nose
+        # reading as one continuous warm clay skin like F1.
         w_lower_lift = _smooth(-0.005, -0.080, sz) * _smooth(0.055, -0.010, sy)
-        # Subtle extra lift on viewer's left cheek (sx < 0) where target texture had baked shadow
         w_left_cheek = _smooth(0.010, -0.055, sx) * _smooth(0.015, -0.045, sz) * _smooth(0.030, -0.015, sy)
-        sc[:, 0] *= (1.045 + 0.100 * w_lower_lift + 0.065 * w_left_cheek)
-        sc[:, 1] *= (1.155 + 0.295 * w_lower_lift + 0.080 * w_left_cheek)
-        sc[:, 2] *= (1.235 + 0.355 * w_lower_lift + 0.135 * w_left_cheek)
+        _uni_lift = 0.145 * w_lower_lift + 0.080 * w_left_cheek
+        sc[:, 0] *= (1.035 + _uni_lift + 0.038 * w_lower_lift)
+        sc[:, 1] *= (1.065 + _uni_lift - 0.016 * w_lower_lift)
+        sc[:, 2] *= (1.105 + _uni_lift - 0.016 * w_lower_lift)
 
         # B537 (c) NOSE ALBEDO:
         # Clean target-mesh baked nostril-seam & under-tip dark bar off the front nose ball AND
@@ -2598,35 +2599,36 @@ def assign_retargeted_uvs_and_bake_albedo(
             _target_rgb = _ref_rgb[None, :] * (1.0 + 0.14 * _columella_clean[:, None])
             sc[_nose_clean_zone] = _n_rgb * (1.0 - _clean_w[:, None]) + _target_rgb * _clean_w[:, None]
 
-        # Subtle warm terracotta tone on the rounded nose bulb & wings (softened so it reads as a round ball, not a flat pink plate)
+        # B543 (3)(ii): Gentle warm clay tint on nose bulb so nose(R-G) - cheek(R-G) matches F1 (+3.5, within 8)
         _nose_red = (
             np.exp(-0.5 * (sx / 0.028) ** 2)
             * np.exp(-0.5 * ((sz - (-0.041)) / 0.016) ** 2)
             * _smooth(-0.018, -0.042, sy)
             * _smooth(-0.059, -0.050, sz)
         )
-        sc[:, 0] *= (1.0 - 0.05 * _nose_red)
-        sc[:, 1] *= (1.0 - 0.13 * _nose_red)
-        sc[:, 2] *= (1.0 - 0.16 * _nose_red)
+        sc[:, 0] *= (1.0 - 0.01 * _nose_red)
+        sc[:, 1] *= (1.0 - 0.04 * _nose_red)
+        sc[:, 2] *= (1.0 - 0.05 * _nose_red)
         # Soft alar-wing crease definition along outer nostril flanks (matches ballW/W >= 0.36)
         _alar_crease = (
             np.exp(-0.5 * ((np.abs(sx) - 0.0335) / 0.0045) ** 2)
             * np.exp(-0.5 * ((sz - (-0.046)) / 0.0085) ** 2)
             * _smooth(-0.016, -0.036, sy)
         )
-        sc[:, 0] *= (1.0 - 0.14 * _alar_crease)
-        sc[:, 1] *= (1.0 - 0.21 * _alar_crease)
-        sc[:, 2] *= (1.0 - 0.23 * _alar_crease)
-        # B537 (c): NO painted under-tip shadow band! Only two small, strictly separated nostril openings
-        # (sigma_x = 3.1 mm at |sx| = 16.5 mm -> zero darkening on the columella between the nostrils).
+        sc[:, 0] *= (1.0 - 0.10 * _alar_crease)
+        sc[:, 1] *= (1.0 - 0.14 * _alar_crease)
+        sc[:, 2] *= (1.0 - 0.15 * _alar_crease)
+        # B543 (3)(iv): No front-facing dark slits painted on the nose! Only a very subtle underside
+        # shade strictly tucked underneath each wing (sz = -0.0535); the visible under-wing shade comes
+        # from turning the under-nose geometry plane downward, matching F1.
         _nostril_hole = (
-            np.exp(-0.5 * ((np.abs(sx) - 0.0165) / 0.0031) ** 2)
-            * np.exp(-0.5 * ((sz - (-0.0495)) / 0.0020) ** 2)
-            * _smooth(-0.026, -0.042, sy)
+            np.exp(-0.5 * ((np.abs(sx) - 0.0165) / 0.0030) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.0535)) / 0.0016) ** 2)
+            * _smooth(-0.026, -0.040, sy)
         )
-        sc[:, 0] *= (1.0 - 0.56 * _nostril_hole)
-        sc[:, 1] *= (1.0 - 0.62 * _nostril_hole)
-        sc[:, 2] *= (1.0 - 0.64 * _nostril_hole)
+        sc[:, 0] *= (1.0 - 0.24 * _nostril_hole)
+        sc[:, 1] *= (1.0 - 0.28 * _nostril_hole)
+        sc[:, 2] *= (1.0 - 0.30 * _nostril_hole)
 
         albedo[skin_mask] = np.clip(sc, 0.0, 1.0).astype(np.float32)
 
@@ -3973,24 +3975,25 @@ def apply_pass19_step3_rest_sculpt(H):
             * np.exp(-0.5 * ((_nz - (-0.044)) / 0.0088) ** 2)
         )
         Q[:, 1] += 0.0028 * _w_alar_groove
-        # Two small strictly separated nostril openings (recessed +3.6 mm +Y, +1.8 mm +Z) at |nx| = 16.5 mm,
-        # leaving a plump, forward-facing, lit columella bridge between them (|nx| < 9 mm untouched).
-        _w_nostril_open = (
-            (1.0 - _sm(-0.030, -0.016, _ny))
-            * np.exp(-0.5 * ((_nx - 0.0165) / 0.0034) ** 2)
-            * np.exp(-0.5 * ((_nz - (-0.0495)) / 0.0024) ** 2)
-            * _sm(-0.056, -0.051, _nz)
+        # B543 (3)(iv): Turn the under-nose plane cleanly DOWNWARD so ICT's concave nostril rim
+        # closes from the front (no open slits under a hard ledge), leaving only a soft symmetric
+        # downward-turned shade under each wing, matching F1.
+        _w_under_turn = (
+            (1.0 - _sm(-0.028, -0.014, _ny))
+            * np.exp(-0.5 * ((_nx - 0.0200) / 0.0105) ** 2)
+            * np.exp(-0.5 * ((_nz - (-0.0490)) / 0.0046) ** 2)
+            * _sm(-0.058, -0.051, _nz)
         )
-        Q[:, 1] += 0.0036 * _w_nostril_open
-        Q[:, 2] += 0.0018 * _w_nostril_open
+        Q[:, 2] -= 0.0048 * _w_under_turn
+        Q[:, 1] -= 0.0028 * _w_under_turn
         # Gentle forward & downward support on the columella bridge (|nx| < 9 mm) so the central ball
-        # curves cleanly down between the two nostrils and catches the proof light (no undercut shelf)
+        # curves cleanly down between the two wings and catches the proof light
         _w_columella = (
             (1.0 - _sm(-0.030, -0.016, _ny))
             * np.exp(-0.5 * (_nx / 0.0090) ** 2)
             * np.exp(-0.5 * ((_nz - (-0.0505)) / 0.0045) ** 2)
         )
-        Q[:, 1] -= 0.0038 * _w_columella
+        Q[:, 1] -= 0.0032 * _w_columella
         Q[:, 2] -= 0.0012 * _w_columella
 
         # --- MOUTH'S PLACE: Lower mouth + oral cavity rigidly by -5.5 mm (-Z) toward F1's +136 px ---
@@ -4036,7 +4039,16 @@ def apply_pass19_step3_rest_sculpt(H):
             * (1.0 - _sm(-0.102, -0.088, vz))
             * (1.0 - _sm(0.040, 0.075, vy))
         )
-        V_sm = _laplacian_smooth(V_new, adj_c, w_jaw_sm, iters=8, lam=0.35)
+        # B543 (3)(iv): smooth the sharp concave nostril-rim crease under each wing into a soft downward-turned curve
+        w_nostril_sm = (
+            skin_m.astype(np.float64)
+            * _sm(0.008, 0.012, np.abs(V_new[:, 0]))
+            * (1.0 - _sm(0.032, 0.038, np.abs(V_new[:, 0])))
+            * _sm(-0.058, -0.054, vz)
+            * (1.0 - _sm(-0.045, -0.040, vz))
+            * (1.0 - _sm(-0.026, -0.014, vy))
+        )
+        V_sm = _laplacian_smooth(V_new, adj_c, np.maximum(w_jaw_sm, w_nostril_sm), iters=12, lam=0.35)
         jaw_delta = V_sm - V_new
         V_new = V_sm
         # B518 (6): Remove the dotted curved line across the front of the nose ball.
