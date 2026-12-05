@@ -1,0 +1,463 @@
+{
+ "id": "D5.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "D5.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D5.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[soft, sentimental] This is nice. This is a nice night.",
+ "scene": {
+  "file": "audio/voice/source/D5.05.take1.wav",
+  "start": 0.08,
+  "end": 3.14
+ },
+ "seconds": 3.06,
+ "words": {
+  "start": 0,
+  "end": 3.2
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "T",
+   "start": 0.06,
+   "end": 0.081
+  },
+  {
+   "c": "h",
+   "start": 0.081,
+   "end": 0.121
+  },
+  {
+   "c": "i",
+   "start": 0.121,
+   "end": 0.161
+  },
+  {
+   "c": "s",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": " ",
+   "start": 0.181,
+   "end": 0.302
+  },
+  {
+   "c": "i",
+   "start": 0.302,
+   "end": 0.322
+  },
+  {
+   "c": "s",
+   "start": 0.322,
+   "end": 0.362
+  },
+  {
+   "c": " ",
+   "start": 0.362,
+   "end": 0.503
+  },
+  {
+   "c": "n",
+   "start": 0.503,
+   "end": 0.664
+  },
+  {
+   "c": "i",
+   "start": 0.664,
+   "end": 0.765
+  },
+  {
+   "c": "c",
+   "start": 0.765,
+   "end": 0.785
+  },
+  {
+   "c": "e",
+   "start": 0.785,
+   "end": 0.825
+  },
+  {
+   "c": ".",
+   "start": 0.825,
+   "end": 0.825
+  },
+  {
+   "c": " ",
+   "start": 0.825,
+   "end": 1.59
+  },
+  {
+   "c": "T",
+   "start": 1.59,
+   "end": 1.611
+  },
+  {
+   "c": "h",
+   "start": 1.611,
+   "end": 1.691
+  },
+  {
+   "c": "i",
+   "start": 1.691,
+   "end": 1.731
+  },
+  {
+   "c": "s",
+   "start": 1.731,
+   "end": 1.751
+  },
+  {
+   "c": " ",
+   "start": 1.751,
+   "end": 1.852
+  },
+  {
+   "c": "i",
+   "start": 1.852,
+   "end": 1.892
+  },
+  {
+   "c": "s",
+   "start": 1.892,
+   "end": 1.912
+  },
+  {
+   "c": " ",
+   "start": 1.912,
+   "end": 2.013
+  },
+  {
+   "c": "a",
+   "start": 2.013,
+   "end": 2.033
+  },
+  {
+   "c": " ",
+   "start": 2.033,
+   "end": 2.194
+  },
+  {
+   "c": "n",
+   "start": 2.194,
+   "end": 2.315
+  },
+  {
+   "c": "i",
+   "start": 2.315,
+   "end": 2.396
+  },
+  {
+   "c": "c",
+   "start": 2.396,
+   "end": 2.456
+  },
+  {
+   "c": "e",
+   "start": 2.456,
+   "end": 2.476
+  },
+  {
+   "c": " ",
+   "start": 2.476,
+   "end": 2.617
+  },
+  {
+   "c": "n",
+   "start": 2.617,
+   "end": 2.738
+  },
+  {
+   "c": "i",
+   "start": 2.738,
+   "end": 2.758
+  },
+  {
+   "c": "g",
+   "start": 2.758,
+   "end": 2.798
+  },
+  {
+   "c": "h",
+   "start": 2.798,
+   "end": 2.818
+  },
+  {
+   "c": "t",
+   "start": 2.818,
+   "end": 2.859
+  },
+  {
+   "c": ".",
+   "start": 2.859,
+   "end": 2.859
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "This",
+   "start": 0.06,
+   "end": 0.181
+  },
+  {
+   "w": "is",
+   "start": 0.302,
+   "end": 0.362
+  },
+  {
+   "w": "nice.",
+   "start": 0.503,
+   "end": 0.825
+  },
+  {
+   "w": "This",
+   "start": 1.59,
+   "end": 1.751
+  },
+  {
+   "w": "is",
+   "start": 1.852,
+   "end": 1.912
+  },
+  {
+   "w": "a",
+   "start": 2.013,
+   "end": 2.033
+  },
+  {
+   "w": "nice",
+   "start": 2.194,
+   "end": 2.476
+  },
+  {
+   "w": "night.",
+   "start": 2.617,
+   "end": 2.859
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "051f6ab50efbc9f2",
+  "sound": {
+   "from": 0.03,
+   "to": 2.94
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "is",
+    "by": 0.062,
+    "timing": 0.24,
+    "tool": 0.302
+   },
+   "end": {
+    "w": "nice.",
+    "by": 0.135,
+    "timing": 0.96,
+    "tool": 0.825
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "This"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.008,
+   "end": 0
+  },
+  {
+   "c": "T",
+   "start": 0,
+   "end": 0.04
+  },
+  {
+   "c": "h",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "c": "i",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "c": "s",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "c": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "c": "i",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "c": "s",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": "n",
+   "start": 0.48,
+   "end": 0.6
+  },
+  {
+   "c": "i",
+   "start": 0.6,
+   "end": 0.72
+  },
+  {
+   "c": "c",
+   "start": 0.72,
+   "end": 0.84
+  },
+  {
+   "c": "e",
+   "start": 0.84,
+   "end": 0.96
+  },
+  {
+   "c": ".",
+   "start": 0.96,
+   "end": 1.28
+  },
+  {
+   "c": " ",
+   "start": 1.28,
+   "end": 1.6
+  },
+  {
+   "c": "T",
+   "start": 1.6,
+   "end": 1.64
+  },
+  {
+   "c": "h",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "c": "i",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "c": "s",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "c": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "c": "i",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "c": "s",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "c": " ",
+   "start": 1.92,
+   "end": 1.96
+  },
+  {
+   "c": "a",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "c": " ",
+   "start": 2,
+   "end": 2.16
+  },
+  {
+   "c": "n",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "c": "i",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "c": "c",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "c": "e",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "c": " ",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "c": "n",
+   "start": 2.56,
+   "end": 2.624
+  },
+  {
+   "c": "i",
+   "start": 2.624,
+   "end": 2.688
+  },
+  {
+   "c": "g",
+   "start": 2.688,
+   "end": 2.752
+  },
+  {
+   "c": "h",
+   "start": 2.752,
+   "end": 2.816
+  },
+  {
+   "c": "t",
+   "start": 2.816,
+   "end": 2.88
+  },
+  {
+   "c": ".",
+   "start": 2.88,
+   "end": 3.2
+  }
+ ]
+}
