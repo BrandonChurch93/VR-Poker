@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 297 cut files heard; 282 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
+Counts: 300 cut files heard; 285 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -52,7 +52,7 @@ None.
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (282)
+## Passed (285)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -200,6 +200,9 @@ None.
 | `E4.04` | rest.E4.m01 | You know something, new guy? You're alright. | You know something, new guy? You're alright. | not needed | passed |
 | `E4.05` | rest.E4.m01 | He's alright. | He's alright. | not needed | passed |
 | `E4.06` | rest.E4.m01 | I told you he's alright! | I told you he's alright! | not needed | passed |
+| `E9.03` | rest.E9.m02 | Tell nobody about this place. Tell them it's a laundromat. | Tell nobody about this place. Tell them it's a laundromat. | not needed | passed |
+| `E9.04` | rest.E9.m02 | Later, pal! Call me! ...You don't have my number. I'll call you. | Later pal, call me. You don't have my number. I'll call you. | not needed | passed |
+| `E9.05` | rest.E9.m02 | Next week, pal. | next week, pal. | not needed | passed |
 | `A1.06` | rest9 | Ten bucks buys you five cards and a dream. | Ten bucks buys you five cards and a dream. | not needed | passed |
 | `A1.10` | rest9 | One stack past the line, new guy. | One stack past the line, new guy. | not needed | passed |
 | `A1.11` | rest9 | We're all waiting on your ten, new guy. | We're all waiting on your 10, new guy. | not needed | passed |

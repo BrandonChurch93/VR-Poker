@@ -39490,6 +39490,338 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:01 AM MT",
    "file": "out/work/sound/rest-cuts/rest.E1.m02.take1/E1.23.wav"
+  },
+  "145bb75ecac76799c900f4192fc9c27c8e924e2e9a153f5abdeac66c1e5ebf46:small.en": {
+   "text": "Tell nobody about this place. Tell them it's a laundromat. Later, pal. Call me. You don't have my number. I'll call you. Next week, pal.",
+   "words": [
+    {
+     "w": "Tell",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.903
+    },
+    {
+     "w": "nobody",
+     "start": 0.36,
+     "end": 0.78,
+     "p": 0.903
+    },
+    {
+     "w": "about",
+     "start": 0.78,
+     "end": 1.3,
+     "p": 0.997
+    },
+    {
+     "w": "this",
+     "start": 1.3,
+     "end": 1.54,
+     "p": 0.995
+    },
+    {
+     "w": "place.",
+     "start": 1.54,
+     "end": 1.84,
+     "p": 0.999
+    },
+    {
+     "w": "Tell",
+     "start": 2.54,
+     "end": 2.68,
+     "p": 0.992
+    },
+    {
+     "w": "them",
+     "start": 2.68,
+     "end": 2.78,
+     "p": 0.373
+    },
+    {
+     "w": "it's",
+     "start": 2.78,
+     "end": 2.94,
+     "p": 0.974
+    },
+    {
+     "w": "a",
+     "start": 2.94,
+     "end": 3.04,
+     "p": 0.997
+    },
+    {
+     "w": "laundromat.",
+     "start": 3.04,
+     "end": 3.7,
+     "p": 0.998
+    },
+    {
+     "w": "Later,",
+     "start": 4.1,
+     "end": 4.3,
+     "p": 0.924
+    },
+    {
+     "w": "pal.",
+     "start": 4.48,
+     "end": 4.52,
+     "p": 0.939
+    },
+    {
+     "w": "Call",
+     "start": 4.96,
+     "end": 5.1,
+     "p": 0.995
+    },
+    {
+     "w": "me.",
+     "start": 5.1,
+     "end": 5.32,
+     "p": 0.999
+    },
+    {
+     "w": "You",
+     "start": 5.84,
+     "end": 6.16,
+     "p": 0.959
+    },
+    {
+     "w": "don't",
+     "start": 6.16,
+     "end": 6.34,
+     "p": 0.999
+    },
+    {
+     "w": "have",
+     "start": 6.34,
+     "end": 6.48,
+     "p": 0.999
+    },
+    {
+     "w": "my",
+     "start": 6.48,
+     "end": 6.62,
+     "p": 0.998
+    },
+    {
+     "w": "number.",
+     "start": 6.62,
+     "end": 6.82,
+     "p": 0.999
+    },
+    {
+     "w": "I'll",
+     "start": 7.12,
+     "end": 7.32,
+     "p": 0.995
+    },
+    {
+     "w": "call",
+     "start": 7.32,
+     "end": 7.48,
+     "p": 0.999
+    },
+    {
+     "w": "you.",
+     "start": 7.48,
+     "end": 7.74,
+     "p": 0.995
+    },
+    {
+     "w": "Next",
+     "start": 8.16,
+     "end": 8.4,
+     "p": 0.99
+    },
+    {
+     "w": "week,",
+     "start": 8.4,
+     "end": 8.76,
+     "p": 0.993
+    },
+    {
+     "w": "pal.",
+     "start": 9.1,
+     "end": 9.14,
+     "p": 0.981
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:09 AM MT",
+   "file": "audio/voice/source/rest.E9.m02.take1.wav"
+  },
+  "f3cedc948dacdb65011b2f1688a928e432bd6e034cd3612e51123c69b410c8c3:small.en": {
+   "text": "Tell nobody about this place. Tell them it's a laundromat.",
+   "words": [
+    {
+     "w": "Tell",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.812
+    },
+    {
+     "w": "nobody",
+     "start": 0.28,
+     "end": 0.84,
+     "p": 0.939
+    },
+    {
+     "w": "about",
+     "start": 0.84,
+     "end": 1.24,
+     "p": 0.998
+    },
+    {
+     "w": "this",
+     "start": 1.24,
+     "end": 1.48,
+     "p": 0.997
+    },
+    {
+     "w": "place.",
+     "start": 1.48,
+     "end": 1.8,
+     "p": 0.999
+    },
+    {
+     "w": "Tell",
+     "start": 2.5,
+     "end": 2.6,
+     "p": 0.991
+    },
+    {
+     "w": "them",
+     "start": 2.6,
+     "end": 2.7,
+     "p": 0.491
+    },
+    {
+     "w": "it's",
+     "start": 2.7,
+     "end": 2.88,
+     "p": 0.985
+    },
+    {
+     "w": "a",
+     "start": 2.88,
+     "end": 2.98,
+     "p": 0.998
+    },
+    {
+     "w": "laundromat.",
+     "start": 2.98,
+     "end": 3.6,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:09 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E9.m02.take1/E9.03.wav"
+  },
+  "b6d4d4251f8a557dad7f5cdba9f43be67e8f59fe53ecf8ca8b9f6587b78704bd:small.en": {
+   "text": "Later pal, call me. You don't have my number. I'll call you.",
+   "words": [
+    {
+     "w": "Later",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.671
+    },
+    {
+     "w": "pal,",
+     "start": 0.32,
+     "end": 0.62,
+     "p": 0.478
+    },
+    {
+     "w": "call",
+     "start": 0.94,
+     "end": 1.12,
+     "p": 0.948
+    },
+    {
+     "w": "me.",
+     "start": 1.12,
+     "end": 1.36,
+     "p": 0.999
+    },
+    {
+     "w": "You",
+     "start": 1.88,
+     "end": 2.18,
+     "p": 0.962
+    },
+    {
+     "w": "don't",
+     "start": 2.18,
+     "end": 2.36,
+     "p": 0.997
+    },
+    {
+     "w": "have",
+     "start": 2.36,
+     "end": 2.5,
+     "p": 0.998
+    },
+    {
+     "w": "my",
+     "start": 2.5,
+     "end": 2.66,
+     "p": 0.998
+    },
+    {
+     "w": "number.",
+     "start": 2.66,
+     "end": 2.88,
+     "p": 0.999
+    },
+    {
+     "w": "I'll",
+     "start": 3.18,
+     "end": 3.34,
+     "p": 0.994
+    },
+    {
+     "w": "call",
+     "start": 3.34,
+     "end": 3.5,
+     "p": 0.998
+    },
+    {
+     "w": "you.",
+     "start": 3.5,
+     "end": 3.76,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:09 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E9.m02.take1/E9.04.wav"
+  },
+  "0778a8df1a2afb75e212c1ca8c6780e72eb7330caba4d5d14d55beb394903eea:small.en": {
+   "text": "next week, pal.",
+   "words": [
+    {
+     "w": "next",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.473
+    },
+    {
+     "w": "week,",
+     "start": 0.36,
+     "end": 0.72,
+     "p": 0.995
+    },
+    {
+     "w": "pal.",
+     "start": 1.02,
+     "end": 1.1,
+     "p": 0.97
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:09 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E9.m02.take1/E9.05.wav"
   }
  },
  "rows": {
@@ -54267,6 +54599,164 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:01 AM MT"
+  },
+  "E9.03": {
+   "id": "E9.03",
+   "piece": "rest.E9.m02",
+   "take": "rest.E9.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Tell nobody about this place. Tell them it's a laundromat.",
+   "cut": {
+    "file": "audio/voice/source/rest.E9.m02.take1.wav",
+    "start": 0.07,
+    "end": 3.88
+   },
+   "sha256": "f3cedc948dacdb65",
+   "first": {
+    "model": "small.en",
+    "heard": "Tell nobody about this place. Tell them it's a laundromat.",
+    "pass": true,
+    "want": [
+     "tell",
+     "nobody",
+     "about",
+     "this",
+     "place",
+     "tell",
+     "them",
+     "its",
+     "a",
+     "laundromat"
+    ],
+    "got": [
+     "tell",
+     "nobody",
+     "about",
+     "this",
+     "place",
+     "tell",
+     "them",
+     "its",
+     "a",
+     "laundromat"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:09 AM MT"
+  },
+  "E9.04": {
+   "id": "E9.04",
+   "piece": "rest.E9.m02",
+   "take": "rest.E9.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Later, pal! Call me! ...You don't have my number. I'll call you.",
+   "cut": {
+    "file": "audio/voice/source/rest.E9.m02.take1.wav",
+    "start": 3.97,
+    "end": 7.92
+   },
+   "sha256": "b6d4d4251f8a557d",
+   "first": {
+    "model": "small.en",
+    "heard": "Later pal, call me. You don't have my number. I'll call you.",
+    "pass": true,
+    "want": [
+     "later",
+     "pal",
+     "call",
+     "me",
+     "you",
+     "dont",
+     "have",
+     "my",
+     "number",
+     "ill",
+     "call",
+     "you"
+    ],
+    "got": [
+     "later",
+     "pal",
+     "call",
+     "me",
+     "you",
+     "dont",
+     "have",
+     "my",
+     "number",
+     "ill",
+     "call",
+     "you"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:09 AM MT"
+  },
+  "E9.05": {
+   "id": "E9.05",
+   "piece": "rest.E9.m02",
+   "take": "rest.E9.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Next week, pal.",
+   "cut": {
+    "file": "audio/voice/source/rest.E9.m02.take1.wav",
+    "start": 8.09,
+    "end": 9.41
+   },
+   "sha256": "0778a8df1a2afb75",
+   "first": {
+    "model": "small.en",
+    "heard": "next week, pal.",
+    "pass": true,
+    "want": [
+     "next",
+     "week",
+     "pal"
+    ],
+    "got": [
+     "next",
+     "week",
+     "pal"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:09 AM MT"
   }
  }
 }
