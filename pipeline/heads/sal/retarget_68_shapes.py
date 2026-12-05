@@ -4341,6 +4341,16 @@ def apply_pass19_step3_rest_sculpt(H):
         )
         Q[:, 1] += 0.0028 * _w_shelf_recess
 
+        # B747 (3)(b): Lower nose bulb + columella + alar base by -3.6 mm (-Z)
+        # so Nose base to mouth drops from 0.409 -> ~0.335 IPD (Sheet 0.335) and Nose tip hang rises to ~0.095 IPD (Sheet 0.092).
+        _w_nose_drop = (
+            (1.0 - _sm(-0.028, -0.010, _ny))
+            * np.exp(-0.5 * (_nx / 0.030) ** 2)
+            * _sm(-0.066, -0.056, _nz)
+            * (1.0 - _sm(-0.024, -0.010, _nz))
+        )
+        Q[:, 2] -= 0.0036 * _w_nose_drop
+
         # --- MOUTH'S PLACE: Lower mouth + oral cavity rigidly by -5.5 mm (-Z) toward F1's +136 px ---
         # B568 (3): Start upper transition at z = -60..-72 mm (below the nose base, strictly in the philtrum)
         # so the nostril floor is never pulled downward into a horizontal wing-to-wing crease!
@@ -4354,6 +4364,17 @@ def apply_pass19_step3_rest_sculpt(H):
             * (1.0 - _sm(0.025, 0.055, _my))
         )
         Q[:, 2] -= 0.0055 * _w_mouth_place
+
+        # B747 (3)(b): Widen outer temples/cheeks/sides (+7.8 mm per side for |x| > 52 mm, strictly outside eye sockets,
+        # and kept clear of the forward cigar barrel at y < -42 mm, z < -55 mm) so IPD / W lands at ~0.442 (Sheet 0.439).
+        _wx = np.abs(Q[:, 0])
+        _w_head_wide = (
+            _sm(0.052, 0.074, _wx)
+            * _sm(-0.145, -0.105, Q[:, 2])
+            * (1.0 - _sm(0.045, 0.085, Q[:, 2]))
+            * _sm(-0.050, -0.022, Q[:, 1])
+        )
+        Q[:, 0] += np.sign(Q[:, 0]) * 0.0078 * _w_head_wide
 
         return Q
 
@@ -4381,7 +4402,7 @@ def apply_pass19_step3_rest_sculpt(H):
         if H.get("cigar") is not None and "a0" in H["cigar"]:
             _a0 = np.asarray(H["cigar"]["a0"], dtype=np.float64).copy()
             _a0[0] -= 0.0015
-            _a0[1] += 0.0042
+            _a0[1] += 0.0017
             _a0[2] -= 0.0100
             H["cigar"]["a0"] = _a0
             H["cigar"].pop("ride_ring", None)
@@ -4675,7 +4696,7 @@ def apply_b683_unfold_and_laugh_lids(H):
     F_skin = np.asarray(tris, dtype=np.int32)
     C_skin = V_new[F_skin].mean(axis=1)
     # Blender space: X=left/right, Y=-forward, Z=up
-    mouth_tri = (np.abs(C_skin[:, 0]) < 0.068) & (C_skin[:, 2] > -0.118) & (C_skin[:, 2] < -0.050) & (C_skin[:, 1] < 0.020)
+    mouth_tri = (np.abs(C_skin[:, 0]) < 0.075) & (C_skin[:, 2] > -0.130) & (C_skin[:, 2] < -0.042) & (C_skin[:, 1] < 0.025)
     lid_tri = (np.abs(C_skin[:, 0]) > 0.013) & (np.abs(C_skin[:, 0]) < 0.075) & (C_skin[:, 2] > -0.028) & (C_skin[:, 2] < 0.035) & (C_skin[:, 1] < 0.020)
     F_chk = F_skin[mouth_tri | lid_tri]
     n0_raw = np.cross(V_new[F_chk[:, 1]] - V_new[F_chk[:, 0]], V_new[F_chk[:, 2]] - V_new[F_chk[:, 0]])
@@ -4747,27 +4768,29 @@ def apply_b683_unfold_and_laugh_lids(H):
          "mouthUpperUpLeft": 0.20, "mouthUpperUpRight": 0.20, "browInnerUp": 0.15, "browOuterUpLeft": 0.20, "browOuterUpRight": 0.20,
          "noseSneerLeft": 0.15, "noseSneerRight": 0.15, "sal_cigarClench": 1.0}),
     ]
-    for sname, st in scene_states:
+    for _pass_b in range(2):
+      for sname, st in scene_states:
         active = [(k, w) for k, w in st.items() if k in H["shapes"] and w > 0.0]
-        for _it in range(80):
+        for _it in range(110):
             P_st = V_new.copy()
             for k, w in active:
                 P_st += w * H["shapes"][k]
-            vs, cnt = _flipped_verts(P_st, dot_thresh=0.06)
+            vs, cnt = _flipped_verts(P_st, dot_thresh=(0.16 if sname == "sip_highest" else 0.10))
             if cnt == 0:
                 break
             for k, w in active:
-                if k == "jawOpen" and _it < 55:
+                if k == "jawOpen" and _it < 45:
                     continue
                 if _it < 16:
                     _smooth_relax_delta(H["shapes"][k], vs, lam=0.35, damp=0.86)
                 else:
                     H["shapes"][k][vs] *= 0.78
-        P_chk = V_new.copy()
-        for k, w in active:
-            P_chk += w * H["shapes"][k]
-        _, rem = _flipped_verts(P_chk, dot_thresh=0.0)
-        print(f"[b683_unfold] {sname:14s}: remaining flipped tris (dot<0) = {rem}")
+        if _pass_b == 1:
+            P_chk = V_new.copy()
+            for k, w in active:
+                P_chk += w * H["shapes"][k]
+            _, rem = _flipped_verts(P_chk, dot_thresh=0.0)
+            print(f"[b683_unfold] {sname:14s}: remaining flipped tris (dot<0) = {rem}")
 
 
 
