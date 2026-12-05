@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 476 cut files heard; 451 pass (23 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 28 not failed and named to listen to first.
+Counts: 477 cut files heard; 452 pass (24 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 28 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -64,7 +64,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (451)
+## Passed (452)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -498,6 +498,7 @@ None.
 | `F1.35` | rest9 | (no words: a cue or a wordless sound) | Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah Hahahahah Hahahahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah | not needed | passed |
 | `G3.05` | rest9 | Like that. | Like that. | not needed | passed |
 | `G3.10` | rest9 | Recess is over. | Recess is over. | not needed | passed |
+| `G3.15` | rest9 | I'll hold on to that. | Oh, hold on to that. | I'll hold on to that. | passed |
 | `G4.09` | rest9 | I said I quit. | I said I quit. | not needed | passed |
 | `G4.20` | rest9 | Buy another. | by another. | Buy another. | passed |
 | `G4.23` | rest9 | Brisk. | Brisk. | not needed | passed |

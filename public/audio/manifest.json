@@ -28065,6 +28065,59 @@
     ]
    }
   },
+  "G3.15": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G3.15",
+     "seconds": 1.76,
+     "loop": null,
+     "lufs": -19.9,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "G3.15",
+     "take": 1,
+     "source": "audio/voice/cuts/G3.15.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.54
+    },
+    "firstWordAfterSound": 0.213,
+    "words": [
+     {
+      "w": "I'll",
+      "start": 0.243,
+      "end": 0.405
+     },
+     {
+      "w": "hold",
+      "start": 0.526,
+      "end": 0.728
+     },
+     {
+      "w": "on",
+      "start": 0.85,
+      "end": 0.91
+     },
+     {
+      "w": "to",
+      "start": 0.991,
+      "end": 1.072
+     },
+     {
+      "w": "that.",
+      "start": 1.133,
+      "end": 1.396
+     }
+    ]
+   }
+  },
   "G4.01": {
    "kind": "line",
    "pieces": [
@@ -31989,6 +32042,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Leaving?\" starts at 0.181 s, the file sounds from 0.03 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G3.15",
+   "id": "G3.15",
+   "piece": "G3.15",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I'll\" starts at 0.243 s, the file sounds from 0.03 s, 0.213 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -98666,6 +98728,111 @@
       "timing": "public/audio/mp3/voice/G3.10.json"
      }
     }
+   },
+   {
+    "id": "G3.15",
+    "piece": "G3.15",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/G3.15.wav",
+    "gainDb": 0,
+    "seconds": 1.76,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.54
+     },
+     "firstWordAfterSound": 0.213,
+     "movedBy": {
+      "start": {
+       "w": "I'll",
+       "by": 0.163,
+       "timing": 0.08,
+       "tool": 0.243
+      },
+      "end": {
+       "w": "on",
+       "by": 0.05,
+       "timing": 0.96,
+       "tool": 0.91
+      }
+     },
+     "words": [
+      {
+       "w": "I'll",
+       "start": 0.243,
+       "end": 0.405
+      },
+      {
+       "w": "hold",
+       "start": 0.526,
+       "end": 0.728
+      },
+      {
+       "w": "on",
+       "start": 0.85,
+       "end": 0.91
+      },
+      {
+       "w": "to",
+       "start": 0.991,
+       "end": 1.072
+      },
+      {
+       "w": "that.",
+       "start": 1.133,
+       "end": 1.396
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G3.15.ogg",
+      "bytes": 15938,
+      "sha256": "9933bb3f786e3c13",
+      "seconds": 1.76,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 84480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.760 s on disk against 1.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19.9,
+      "timing": "public/audio/opus/voice/G3.15.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G3.15.mp3",
+      "bytes": 14612,
+      "sha256": "4daa5ecf15cbd4d5",
+      "seconds": 1.76,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 84480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.760 s on disk against 1.760 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -20.3,
+      "timing": "public/audio/mp3/voice/G3.15.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I'll\" starts at 0.243 s, the file sounds from 0.03 s, 0.213 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "G4.01",
