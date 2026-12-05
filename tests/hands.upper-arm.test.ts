@@ -26,7 +26,7 @@ import { createRandom } from "../src/core/random";
 import type { HandSide, Pose, Quat, Vec3 } from "../src/core/world";
 import { cross, dist, dot, norm, rot, sub } from "../src/hands/math";
 import { captureClayHandRest } from "../src/hands/clay-pose";
-import { SLEEVE, SLEEVE_THIN_GLSL, armAim, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveEnd, sleeveThin, sleeveThinDrawn, sleeveThinLevel } from "../src/hands/sleeve";
+import { CUFF, SLEEVE, SLEEVE_THIN_GLSL, armAim, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveEnd, sleeveInsideDrawn, sleeveThin, sleeveThinDrawn, sleeveThinLevel } from "../src/hands/sleeve";
 import { readTheList } from "../src/sound/testing/listread";
 
 const SEEDS = [1987, 2, 5, 9];
@@ -61,6 +61,9 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
   /** The cap's points that the built hands draw, by tier: counted from the files as the page makes them ready. */
   const capDrawn: Record<string, number> = {};
   const capSaid: string[] = [];
+  /** The meshes that draw the sleeve's far end, by tier, and those of them whose programs lack the inner side's rule. */
+  const sleeveMeshes: Record<string, number> = {};
+  const insideUnruled: Record<string, number> = {};
   const g = globalThis as Record<string, unknown>;
   const had = { window: g.window, self: g.self, createImageBitmap: g.createImageBitmap };
   beforeAll(async () => {
@@ -72,6 +75,8 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
     g.createImageBitmap = async () => ({ width: 1, height: 1, close() {} });
     for (const tier of ["rough", "film"]) {
       capDrawn[tier] = 0;
+      sleeveMeshes[tier] = 0;
+      insideUnruled[tier] = 0;
       for (const side of SIDES) {
         const buf = fs.readFileSync(path.resolve(process.cwd(), `public/models/hands/${side}-hand.${tier}.glb`));
         const root = (await new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer, "")).scene;
@@ -103,6 +108,10 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
             if (left) drawn++;
           }
           if (far) { meshes++; thinned += far; }
+          if (far) {
+            sleeveMeshes[tier]!++;
+            if (!ruled || !program.fragmentShader.includes(SLEEVE_THIN_GLSL.insideBody)) insideUnruled[tier]!++;
+          }
         });
         capDrawn[tier]! += drawn;
         capSaid.push(`${tier} ${side}: ${meshes} mesh with ${thinned} points in the last ${SLEEVE.thinM} m, ${cap} of them the cap's, ${drawn} of those drawn at any picture point`);
@@ -142,6 +151,22 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
     expect(SLEEVE.endM - SLEEVE.thinM).toBeGreaterThanOrEqual(SLEEVE.forearmM + SLEEVE.elbowBlendM);
     console.log(`[upper-arm] the files as made ready: ${capSaid.join("; ")}`);
     expect(capDrawn).toEqual({ rough: 0, film: 0 });
+  });
+  it("past the cuff no inner side of the cloth is drawn, by a rule that stands in the programs of every mesh that draws the sleeve, on both tiers' files (B935, 3)", () => {
+    // the cuff's band and the cloth gathered behind it keep their inner side; nothing farther up the arm does
+    expect(SLEEVE.insideToM).toBeCloseTo(CUFF.bandM + CUFF.blendM, 9);
+    expect(SLEEVE.insideToM).toBeLessThan(SLEEVE.forearmM - SLEEVE.elbowBlendM);
+    expect(sleeveInsideDrawn(0)).toBe(true);
+    expect(sleeveInsideDrawn(SLEEVE.insideToM)).toBe(true);
+    for (const z of [SLEEVE.insideToM + 0.0005, SLEEVE.forearmM, SLEEVE.endM - SLEEVE.thinM, SLEEVE.endM]) expect(sleeveInsideDrawn(z), `${z} m up the arm`).toBe(false);
+    // the drawing's own words: a back face past that place is left out, before the far end's thinning is asked
+    expect(SLEEVE_THIN_GLSL.insideBody).toBe(`if ( ! gl_FrontFacing && vSleeveZ > ${SLEEVE.insideToM.toFixed(4)} ) discard;`);
+    expect(SLEEVE_THIN_GLSL.fragmentBody.startsWith(SLEEVE_THIN_GLSL.insideBody)).toBe(true);
+    expect(SLEEVE_THIN_GLSL.key).toContain(SLEEVE.insideToM.toFixed(4));
+    console.log(`[upper-arm] meshes that draw the sleeve's far end: ${JSON.stringify(sleeveMeshes)}; of them without the inner side's rule: ${JSON.stringify(insideUnruled)}`);
+    expect(sleeveMeshes.rough).toBeGreaterThanOrEqual(2);
+    expect(sleeveMeshes.film).toBeGreaterThanOrEqual(2);
+    expect(insideUnruled).toEqual({ rough: 0, film: 0 });
   });
   it("inside the arm's reach the cloth's elbow is the solved one and the piece ends on the line to the shoulder, 0.04 m short of it; past the reach the sleeve runs straight", () => {
     const random = createRandom(7).stream("upper-arm");
