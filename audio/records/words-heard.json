@@ -53263,6 +53263,446 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:18 AM MT",
    "file": "out/work/sound/rest-cuts/A9.36.take1/A9.36.wav"
+  },
+  "58a148f97ce37aad527fa753d626eb9e0e6c77c61d8934155b9ba52e21e74859:small.en": {
+   "text": "Dr. says I gotta quit the cigars. What'd you tell him? I told him I'd quit the doctor!",
+   "words": [
+    {
+     "w": "Dr.",
+     "start": 1.12,
+     "end": 1.68,
+     "p": 0.062
+    },
+    {
+     "w": "says",
+     "start": 2.1,
+     "end": 2.1,
+     "p": 0.796
+    },
+    {
+     "w": "I",
+     "start": 2.1,
+     "end": 2.3,
+     "p": 0.929
+    },
+    {
+     "w": "gotta",
+     "start": 2.3,
+     "end": 2.46,
+     "p": 0.664
+    },
+    {
+     "w": "quit",
+     "start": 2.46,
+     "end": 2.78,
+     "p": 0.993
+    },
+    {
+     "w": "the",
+     "start": 2.78,
+     "end": 2.98,
+     "p": 0.992
+    },
+    {
+     "w": "cigars.",
+     "start": 2.98,
+     "end": 3.5,
+     "p": 0.991
+    },
+    {
+     "w": "What'd",
+     "start": 4.12,
+     "end": 4.34,
+     "p": 0.808
+    },
+    {
+     "w": "you",
+     "start": 4.34,
+     "end": 4.44,
+     "p": 0.911
+    },
+    {
+     "w": "tell",
+     "start": 4.44,
+     "end": 4.7,
+     "p": 0.998
+    },
+    {
+     "w": "him?",
+     "start": 4.7,
+     "end": 4.88,
+     "p": 0.811
+    },
+    {
+     "w": "I",
+     "start": 5.44,
+     "end": 5.5,
+     "p": 0.991
+    },
+    {
+     "w": "told",
+     "start": 5.5,
+     "end": 5.78,
+     "p": 0.931
+    },
+    {
+     "w": "him",
+     "start": 5.78,
+     "end": 6.02,
+     "p": 0.981
+    },
+    {
+     "w": "I'd",
+     "start": 6.02,
+     "end": 6.28,
+     "p": 0.599
+    },
+    {
+     "w": "quit",
+     "start": 6.28,
+     "end": 6.56,
+     "p": 0.995
+    },
+    {
+     "w": "the",
+     "start": 6.56,
+     "end": 6.86,
+     "p": 0.992
+    },
+    {
+     "w": "doctor!",
+     "start": 6.86,
+     "end": 7.32,
+     "p": 0.955
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:19 AM MT",
+   "file": "audio/voice/source/rest.D1.m02.take1.wav"
+  },
+  "58a148f97ce37aad527fa753d626eb9e0e6c77c61d8934155b9ba52e21e74859:medium.en": {
+   "text": "Mmm. Doctor says I gotta quit the cigars. What'd you tell him? I told him I quit the doctor!",
+   "words": [
+    {
+     "w": "Mmm.",
+     "start": 0,
+     "end": 0.94,
+     "p": 0.478
+    },
+    {
+     "w": "Doctor",
+     "start": 1.6,
+     "end": 1.82,
+     "p": 0.926
+    },
+    {
+     "w": "says",
+     "start": 1.82,
+     "end": 2.14,
+     "p": 0.985
+    },
+    {
+     "w": "I",
+     "start": 2.14,
+     "end": 2.34,
+     "p": 0.979
+    },
+    {
+     "w": "gotta",
+     "start": 2.34,
+     "end": 2.5,
+     "p": 0.827
+    },
+    {
+     "w": "quit",
+     "start": 2.5,
+     "end": 2.8,
+     "p": 0.995
+    },
+    {
+     "w": "the",
+     "start": 2.8,
+     "end": 3.02,
+     "p": 0.998
+    },
+    {
+     "w": "cigars.",
+     "start": 3.02,
+     "end": 3.66,
+     "p": 0.993
+    },
+    {
+     "w": "What'd",
+     "start": 4.2,
+     "end": 4.38,
+     "p": 0.885
+    },
+    {
+     "w": "you",
+     "start": 4.38,
+     "end": 4.46,
+     "p": 0.844
+    },
+    {
+     "w": "tell",
+     "start": 4.46,
+     "end": 4.74,
+     "p": 0.999
+    },
+    {
+     "w": "him?",
+     "start": 4.74,
+     "end": 4.92,
+     "p": 0.743
+    },
+    {
+     "w": "I",
+     "start": 5.32,
+     "end": 5.5,
+     "p": 0.993
+    },
+    {
+     "w": "told",
+     "start": 5.5,
+     "end": 5.8,
+     "p": 0.984
+    },
+    {
+     "w": "him",
+     "start": 5.8,
+     "end": 6.04,
+     "p": 0.977
+    },
+    {
+     "w": "I",
+     "start": 6.04,
+     "end": 6.22,
+     "p": 0.978
+    },
+    {
+     "w": "quit",
+     "start": 6.22,
+     "end": 6.6,
+     "p": 0.93
+    },
+    {
+     "w": "the",
+     "start": 6.6,
+     "end": 6.9,
+     "p": 0.994
+    },
+    {
+     "w": "doctor!",
+     "start": 6.9,
+     "end": 7.4,
+     "p": 0.944
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:19 AM MT",
+   "file": "audio/voice/source/rest.D1.m02.take1.wav"
+  },
+  "710eac970f112b8c2dd4196d46c84426a673b976c34877b3b91fc023611d8773:small.en": {
+   "text": "Dr. says I gotta quit the cigars.",
+   "words": [
+    {
+     "w": "Dr.",
+     "start": 1.16,
+     "end": 1.64,
+     "p": 0.043
+    },
+    {
+     "w": "says",
+     "start": 1.88,
+     "end": 2.08,
+     "p": 0.924
+    },
+    {
+     "w": "I",
+     "start": 2.08,
+     "end": 2.28,
+     "p": 0.941
+    },
+    {
+     "w": "gotta",
+     "start": 2.28,
+     "end": 2.42,
+     "p": 0.629
+    },
+    {
+     "w": "quit",
+     "start": 2.42,
+     "end": 2.76,
+     "p": 0.993
+    },
+    {
+     "w": "the",
+     "start": 2.76,
+     "end": 2.96,
+     "p": 0.992
+    },
+    {
+     "w": "cigars.",
+     "start": 2.96,
+     "end": 3.42,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:19 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m02.take1/D1.05.wav"
+  },
+  "9d0866517b87580389707ef6d54b9b15b339201df9d18a2fabdc9eb3ca0e6e75:small.en": {
+   "text": "What'd you tell him?",
+   "words": [
+    {
+     "w": "What'd",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.722
+    },
+    {
+     "w": "you",
+     "start": 0.26,
+     "end": 0.36,
+     "p": 0.773
+    },
+    {
+     "w": "tell",
+     "start": 0.36,
+     "end": 0.6,
+     "p": 0.997
+    },
+    {
+     "w": "him?",
+     "start": 0.6,
+     "end": 0.8,
+     "p": 0.54
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:19 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m02.take1/D1.06.wav"
+  },
+  "0be13c75e005ed6551d3d94abe573f7b3a915eca3802a0feaa8a1fa1a8b34d0b:small.en": {
+   "text": "I told him I quit the doctor!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.906
+    },
+    {
+     "w": "told",
+     "start": 0.26,
+     "end": 0.52,
+     "p": 0.922
+    },
+    {
+     "w": "him",
+     "start": 0.52,
+     "end": 0.76,
+     "p": 0.856
+    },
+    {
+     "w": "I",
+     "start": 0.76,
+     "end": 0.96,
+     "p": 0.952
+    },
+    {
+     "w": "quit",
+     "start": 0.96,
+     "end": 1.3,
+     "p": 0.78
+    },
+    {
+     "w": "the",
+     "start": 1.3,
+     "end": 1.56,
+     "p": 0.991
+    },
+    {
+     "w": "doctor!",
+     "start": 1.56,
+     "end": 1.9,
+     "p": 0.948
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:19 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m02.take1/D1.07.wav"
+  },
+  "c12953f8c6efa9275e7e56b5dfd8645c459d1a21927462e474fcbb96b54b22d3:small.en": {
+   "text": "Hahahaha",
+   "words": [
+    {
+     "w": "Hahahaha",
+     "start": 0,
+     "end": 0.74,
+     "p": 0.41
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:19 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m02.take1/D1.r02.wav"
+  },
+  "710eac970f112b8c2dd4196d46c84426a673b976c34877b3b91fc023611d8773:medium.en": {
+   "text": "Mmm. Doctor says I gotta quit the cigars.",
+   "words": [
+    {
+     "w": "Mmm.",
+     "start": 0,
+     "end": 0.88,
+     "p": 0.464
+    },
+    {
+     "w": "Doctor",
+     "start": 1.58,
+     "end": 1.8,
+     "p": 0.922
+    },
+    {
+     "w": "says",
+     "start": 1.8,
+     "end": 2.12,
+     "p": 0.984
+    },
+    {
+     "w": "I",
+     "start": 2.12,
+     "end": 2.32,
+     "p": 0.987
+    },
+    {
+     "w": "gotta",
+     "start": 2.32,
+     "end": 2.5,
+     "p": 0.815
+    },
+    {
+     "w": "quit",
+     "start": 2.5,
+     "end": 2.78,
+     "p": 0.992
+    },
+    {
+     "w": "the",
+     "start": 2.78,
+     "end": 3,
+     "p": 0.998
+    },
+    {
+     "w": "cigars.",
+     "start": 3,
+     "end": 3.46,
+     "p": 0.993
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:20 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m02.take1/D1.05.wav"
   }
  },
  "rows": {
@@ -74036,6 +74476,219 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:18 AM MT"
+  },
+  "D1.05": {
+   "id": "D1.05",
+   "piece": "rest.D1.m02",
+   "take": "rest.D1.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Doctor says I gotta quit the cigars.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m02.take1.wav",
+    "start": 0.02,
+    "end": 3.95
+   },
+   "sha256": "710eac970f112b8c",
+   "first": {
+    "model": "small.en",
+    "heard": "Dr. says I gotta quit the cigars.",
+    "pass": false,
+    "want": [
+     "doctor",
+     "says",
+     "i",
+     "gotta",
+     "quit",
+     "the",
+     "cigars"
+    ],
+    "got": [
+     "dr",
+     "says",
+     "i",
+     "gotta",
+     "quit",
+     "the",
+     "cigars"
+    ],
+    "missing": [
+     "doctor"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "dr"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Mmm. Doctor says I gotta quit the cigars.",
+    "pass": true,
+    "want": [
+     "doctor",
+     "says",
+     "i",
+     "gotta",
+     "quit",
+     "the",
+     "cigars"
+    ],
+    "got": [
+     "doctor",
+     "says",
+     "i",
+     "gotta",
+     "quit",
+     "the",
+     "cigars"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "mmm"
+    ]
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 11:20 AM MT"
+  },
+  "D1.06": {
+   "id": "D1.06",
+   "piece": "rest.D1.m02",
+   "take": "rest.D1.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "What'd you tell him?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m02.take1.wav",
+    "start": 4.09,
+    "end": 5.11
+   },
+   "sha256": "9d0866517b875803",
+   "first": {
+    "model": "small.en",
+    "heard": "What'd you tell him?",
+    "pass": true,
+    "want": [
+     "whatd",
+     "you",
+     "tell",
+     "him"
+    ],
+    "got": [
+     "whatd",
+     "you",
+     "tell",
+     "him"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:20 AM MT"
+  },
+  "D1.07": {
+   "id": "D1.07",
+   "piece": "rest.D1.m02",
+   "take": "rest.D1.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I told him I quit the doctor.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m02.take1.wav",
+    "start": 5.26,
+    "end": 7.57
+   },
+   "sha256": "0be13c75e005ed65",
+   "first": {
+    "model": "small.en",
+    "heard": "I told him I quit the doctor!",
+    "pass": true,
+    "want": [
+     "i",
+     "told",
+     "him",
+     "i",
+     "quit",
+     "the",
+     "doctor"
+    ],
+    "got": [
+     "i",
+     "told",
+     "him",
+     "i",
+     "quit",
+     "the",
+     "doctor"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:20 AM MT"
+  },
+  "D1.r02": {
+   "id": "D1.r02",
+   "piece": "rest.D1.m02",
+   "take": "rest.D1.m02.take1",
+   "kind": "cue",
+   "alone": false,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m02.take1.wav",
+    "start": 7.64,
+    "end": 8.52
+   },
+   "sha256": "c12953f8c6efa927",
+   "first": {
+    "model": "small.en",
+    "heard": "Hahahaha",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hahahaha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:20 AM MT"
   }
  }
 }

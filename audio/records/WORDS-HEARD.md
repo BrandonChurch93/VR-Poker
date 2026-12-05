@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 416 cut files heard; 392 pass (19 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
+Counts: 420 cut files heard; 396 pass (20 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -63,7 +63,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (392)
+## Passed (396)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -176,6 +176,10 @@ None.
 | `C8.04` | rest.C8.m02 | Kid — the hand. | Kid. The Hand. | not needed | passed |
 | `C8.05` | rest.C8.m02 | I was protecting it! | I was protecting it! | not needed | passed |
 | `C8.r01` | rest.C8.m02 | (no words: a cue or a wordless sound) | Hah! | not needed | passed |
+| `D1.05` | rest.D1.m02 | Doctor says I gotta quit the cigars. | Dr. says I gotta quit the cigars. | Mmm. Doctor says I gotta quit the cigars. | passed |
+| `D1.06` | rest.D1.m02 | What'd you tell him? | What'd you tell him? | not needed | passed |
+| `D1.07` | rest.D1.m02 | I told him I quit the doctor. | I told him I quit the doctor! | not needed | passed |
+| `D1.r02` | rest.D1.m02 | (no words: a cue or a wordless sound) | Hahahaha | not needed | passed |
 | `D1.08` | rest.D1.m03 | Kid, your friend doesn't say much. | Kid, your friend doesn't say much. | not needed | passed |
 | `D1.09` | rest.D1.m03 | He's shy. | He's shy. | not needed | passed |
 | `D1.10` | rest.D1.m03 | I like him already. | I like him already. | not needed | passed |
