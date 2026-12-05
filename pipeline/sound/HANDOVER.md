@@ -1,5 +1,39 @@
 # Hand-over of the sound's owner
 
+## The ninth owner's hand-over (Dec 5, 2026, 12:52 AM MT, kept current as the job goes): the laugh's new cut is on this branch; the pulses of a wordless row; the lines without a voice are being bought
+
+Written by `sound_owner_ninth` (the ninth owner). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (someone or a tool says so), UNKNOWN. Nobody here can hear: how any sound below sounds is UNKNOWN.
+
+### The rules to read first
+
+- The brief is `kit/notes/brief-sound-ninth-owner.md` on `main`. The lead's mails win over it: B503, B506, B511, B514.
+- Paid calls are open for two things only (STATED by the lead): the laugh C6.21 (closed again by B511 and B514: "No call for C6.21") and the lines without a voice, Job 3, inside a ceiling of 7,500 credits of a budget of 25,000. Voices on `eleven_v4` only; a format, a model or a length is never lowered to fit a ceiling.
+- The key reaches a command only through the saved credential: `pplx credentials run 'custom-cred:<id>@api.elevenlabs.io' -- node pipeline/sound/sound.mjs ...`. Never set `HTTPS_PROXY`. The speech-to-text tool does not run inside the wrapper: a take is measured outside it, after the call, with no second call. On 401 or 403: stop spending and tell the lead at once.
+- One thing stops the buying (B514): a charge more than 10 in 100 over the plan's number for that call. The guard refuses every later call once one such row is in the ledger (`rest9Guard`, `chargeOverPlanStops`).
+- Write "on my branch" or "on main" for where a file is; a report names which tests were run.
+- A merge made by hand must carry the trailer too (`git merge --no-ff origin/main -m "Merge ..." -m "Co-authored-by: Perplexity <noreply@perplexity.ai>"`). This owner pushed two merges without it (`0f5f2cce`, `b4e57f08`); they stay as they are, since nothing is pushed by force. `restbuyer.mjs` writes the trailer on its own merges. Read `git log -1 --format=%B` before every push.
+
+### Where things stand (MEASURED unless labelled)
+
+- Job 1, the laugh C6.21: three calls, 215 credits (ledger rows of Dec 4, 11:4x PM). Take 3's cut of 2.08 s is on this branch (`audio/voice/cuts/C6.21.wav`, `public/audio/{opus,mp3}/voice/C6.21.*`); the three files for Brandon are under `audio/trials/laugh9/` ((a) on this branch, (b) take 3 whole, (c) take 2 cut). B511: (a) stays as it is; no fourth call; nothing more is cut.
+- The pulses of a row with no word (B511): `laughPulses` in `pipeline/sound/lib/laugh.mjs`; the timing records of C6.21 and of the three trial files carry `pulses` (each pulse's start, peak, end in seconds and its level in dBFS of the cut before the gain of shipping) and `pulsesBy`. The two numbers of the reading (slices evened over 3; a dip of 6 dB parts two pulses) are this owner's, not the kit's. Test: `tests/sound.pulses.test.ts`.
+- ONE TEST FAILS on this branch and is not this owner's to mend: `tests/livesound.browser.test.ts`, B74 (b), "expected 1 to be 2". The new C6.21 is no longer the list's highest peak-over-loudness row, so the test holds D1.r01 and the player's count of holds differs from the count by hand. With main's C6.21 files the test passes. The sound engine's eleventh owner (`/root/sound_engine_eleven`, branch `agent/sound-guardcount`) mends it; when its tip arrives: merge it, run the whole test once on the clean merge, send the lead passed, skipped, failed and the seconds. The lead does not join this branch before the whole test reads 0 failed.
+- `tools/talkreview.mjs` takes the Test Talk's number as a parameter: commit `c1e0576b`.
+
+### Job 3: the lines without a voice
+
+- The plan: `node pipeline/sound/restplan.mjs --write` writes `pipeline/sound/rest/plan.json` and `pipeline/sound/reports/rest-plan.md` (no call). The order: the most plays in a night for each credit first, by the mean of the three kinds of night (`pipeline/sound/rest/voice-plays-by-line.json`, the game's table of `agent/whole-game`); the lines of one exchange are one call (a scene), at the place of the exchange's most played line; a moment that answers a row with several replies is one scene. The shop's ids the lead allowed: `pipeline/sound/rest/shop-ids.json` (122, all in `script/lines.json`).
+- One unit on paper, no call: `node pipeline/sound/sound.mjs scene --rest <unit> --plan` (the unit's key is the row's id for a line alone, `rest.<moment>` for a scene). Exit 0 if the guard is open, 7 if closed.
+- The loop, one unit at a time, each wholly finished before the next call: `SOUND_CREDENTIAL='custom-cred:<id>@api.elevenlabs.io' node pipeline/sound/restbuyer.mjs --calls N --minutes 9 --until <job credits>` (run it UNWRAPPED: it wraps only the one command that calls). For each unit: plan; call (`scene --rest <unit>`, the ledger row is written by it); `scene --rest <unit> --measure` outside the wrapper (the marks of every kept row; only the rows that had no voice are kept, and only if every check passed; `audio/records/talk.<unit>.md`); `ship --piece <unit>`; `gate`; a commit; main fetched and merged; a push. Log: `out/work/sound/restbuyer.log`.
+- After the whole first pass, a unit that missed a check gets its one second take: `restbuyer.mjs --second`. A unit that fails twice is set aside and named to the lead.
+- It stops by itself on 401 or 403 (exit 20), on a charge more than 10 in 100 over the plan (exit 21), on a take that is not kept or not measured, on a failed ship, on a failed merge or `tsc`.
+- A line to the lead at every 1,500 credits of the job, without stopping; a report after the first 1,500; stop at 7,500 and report: lines voiced, the share of a night's spoken lines that now has a voice, credits left of the 25,000.
+- Tests with no call: `tests/sound.rest.test.ts` (the order, the guard), `tests/sound.restbuy.test.ts` (the command before any call).
+
+### Job 4
+
+- After Job 3's first report and after each batch: send the joiner (`whole_game_joiner`) the list by id, with files and commit, of the rows that have their own file on this branch (`parts/PARTS.json` marks all 783 sound rows stand-in). Change nothing under `src/sound/`.
+
 ## The eighth owner's hand-over (Dec 2, 2026, 11:05 PM MT): no call made; Call 195 (M106 point 2) implemented for joined files; clean whole test run
 
 Written by `sound_files_eight` (the eighth owner). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (someone or a tool says so), UNKNOWN. Nobody here can hear: how any sound below sounds is UNKNOWN.
