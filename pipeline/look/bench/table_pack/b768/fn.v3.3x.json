@@ -1,0 +1,64 @@
+{
+ "commit": "377fe5fecb161296eeae3fe59afb7bb5586dc20c+changes",
+ "size": [
+  3840,
+  2160
+ ],
+ "view": "room.v3",
+ "asked": [
+  "every cap",
+  "every matchbook",
+  "every card",
+  "ranking_card"
+ ],
+ "casting": {
+  "draws": 86,
+  "triangles": 170514
+ },
+ "notCasting": {
+  "draws": 84,
+  "triangles": 167910
+ },
+ "shapesSet": [
+  {
+   "shape": "every card",
+   "rows": 52,
+   "trianglesOfOne": 44,
+   "castBefore": false,
+   "visible": true,
+   "rowsInPicture": 7
+  },
+  {
+   "shape": "every matchbook",
+   "rows": 1,
+   "trianglesOfOne": 84,
+   "castBefore": true,
+   "visible": true,
+   "rowsInPicture": 0
+  },
+  {
+   "shape": "every cap",
+   "rows": 3,
+   "trianglesOfOne": 840,
+   "castBefore": true,
+   "visible": true,
+   "rowsInPicture": 3
+  },
+  {
+   "shape": "ranking_card",
+   "rows": 1,
+   "trianglesOfOne": 12,
+   "castBefore": false,
+   "visible": true,
+   "rowsInPicture": 1
+  },
+  {
+   "shape": "ranking_card/ranking_card face",
+   "rows": 1,
+   "trianglesOfOne": 8,
+   "castBefore": false,
+   "visible": true,
+   "rowsInPicture": 1
+  }
+ ]
+}

@@ -12,6 +12,9 @@ import json, sys, collections
 off, on = (json.load(open(p)) for p in sys.argv[1:3])
 out = {"off": {"commit": off["commit"], "trialAsked": off["trialAsked"]}, "on": {"commit": on["commit"], "trialAsked": on["trialAsked"]}, "preset": on["preset"], "frames": []}
 moved = collections.Counter()
+held = collections.Counter()
+in_air = collections.Counter()
+drawn_as = collections.defaultdict(set)
 kinds_on_one = collections.Counter()
 previous = None
 worst_all = 0.0
@@ -21,6 +24,10 @@ for a, b in zip(off["result"], on["result"]):
     ids_a, ids_b = set(a["rows"]), set(b["rows"])
     differ = [i for i in ids_a & ids_b if a["rows"][i]["place"] != b["rows"][i]["place"]]
     kind = {t["id"]: t["kind"] for t in b["things"]}
+    # A row "<thing>/<shape>" (a shape of a kind drawn as a group) is of its thing's kind and at its thing's place.
+    for i in list(ids_a | ids_b):
+        if "/" in i and i.split("/")[0] in kind:
+            kind[i] = kind[i.split("/")[0]]
     # Corner for corner: the instanced row's corners (64-bit sums in the check) against the one shape's (32-bit, the page's).
     corner_rows = corner_count = unlike = 0
     corner_worst = 0.0
@@ -36,6 +43,19 @@ for a, b in zip(off["result"], on["result"]):
         corner_worst = max(corner_worst, max((abs(x - y) for x, y in zip(ca, cb)), default=0.0))
     worst_corner_all = max(worst_corner_all, corner_worst)
     world = {t["id"]: t["p"] for t in b["things"]}
+    for i in list(ids_b):
+        if "/" in i and i.split("/")[0] in world:
+            world[i] = world[i.split("/")[0]]
+    # Things a hand holds and things in the air at this frame, and the shape each is drawn in with the trial on.
+    for t in b["things"]:
+        if t["id"] not in b["rows"]:
+            continue
+        if t.get("heldBy"):
+            held[t["kind"]] += 1
+            drawn_as["held " + t["kind"]].add(b["rows"][t["id"]]["shape"])
+        if t.get("where") == "air":
+            in_air[t["kind"]] += 1
+            drawn_as["in the air " + t["kind"]].add(b["rows"][t["id"]]["shape"])
     # A drawn row against the world's own place for its id (a thing a man carries or that rides a move is drawn elsewhere on purpose).
     away = {}
     for i, r in b["rows"].items():
@@ -60,6 +80,11 @@ for a, b in zip(off["result"], on["result"]):
     })
 out["kindsOnOneShapeRowsSummedOverFrames"] = dict(kinds_on_one)
 out["rowsThatChangedPlaceBetweenDrawnFramesByKind"] = dict(moved)
+out["rowsHeldByAHandSummedOverFramesByKind"] = dict(held)
+out["rowsInTheAirSummedOverFramesByKind"] = dict(in_air)
+out["shapesTheyAreDrawnInWithTheTrialOn"] = {k: sorted(v) for k, v in drawn_as.items()}
+if on.get("carried"):
+    out["carried"] = on["carried"]
 out["greatestDistanceOfAOneShapeRowFromTheWorldsPlaceM"] = worst_all
 out["greatestCornerDifferenceM"] = worst_corner_all
 print(json.dumps(out, indent=1))

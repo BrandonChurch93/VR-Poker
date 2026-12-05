@@ -1,0 +1,24 @@
+q_one.seat.png vs q_24.seat.png: over8 0 over32 0
+   
+q_one.3x.png vs q_24.3x.png: over8 0 over32 0
+   
+q_d.seat.png vs q_24.seat.png: over8 0 over32 0
+   
+q_d.3x.png vs q_24.3x.png: over8 5 over32 5
+   stack #31 3/3 (106); stack #4 1/1 (66); stack #8 1/1 (75)
+q_today.seat.png vs q_24.seat.png: over8 87 over32 2
+   Scene/tablethe-line 52/1 (36); ashtray/tablethingashtray_2 16/0 (23); ranking_card 13/1 (35); ashtray/tablethingashtray_1 2/0 (14); stack #59 1/0 (13); stack #31 1/0 (10); stack #48 1/0 (9); stack #51 1/0 (11)
+q_today.3x.png vs q_24.3x.png: over8 83 over32 8
+   Scene/tablethe-line 33/2 (111); ashtray/tablethingashtray_2 21/0 (28); roll #1 7/0 (12); stack #15 3/0 (10); stack #25 3/0 (14); stack #31 3/3 (107); roll #2 3/0 (9); stack #19 2/0 (10); Scene/tablefelt 1/0 (9); ranking_card 1/0 (9); stack #59 1/0 (18); stack #42 1/1 (39); stack #41 1/0 (9); stack #4 1/1 (65); stack #8 1/1 (74); keys 1/0 (9)
+q_one.seat.png vs q_22.seat.png: over8 0 over32 0
+   
+q_one.3x.png vs q_22.3x.png: over8 0 over32 0
+   
+q_d.seat.png vs q_22.seat.png: over8 0 over32 0
+   
+q_d.3x.png vs q_22.3x.png: over8 5 over32 5
+   stack #31 3/3 (106); stack #4 1/1 (66); stack #8 1/1 (75)
+q_today.seat.png vs q_22.seat.png: over8 87 over32 2
+   Scene/tablethe-line 52/1 (36); ashtray/tablethingashtray_2 16/0 (23); ranking_card 13/1 (35); ashtray/tablethingashtray_1 2/0 (14); stack #59 1/0 (13); stack #31 1/0 (10); stack #48 1/0 (9); stack #51 1/0 (11)
+q_today.3x.png vs q_22.3x.png: over8 83 over32 8
+   Scene/tablethe-line 33/2 (111); ashtray/tablethingashtray_2 21/0 (28); roll #1 7/0 (12); stack #15 3/0 (10); stack #25 3/0 (14); stack #31 3/3 (107); roll #2 3/0 (9); stack #19 2/0 (10); Scene/tablefelt 1/0 (9); ranking_card 1/0 (9); stack #59 1/0 (18); stack #42 1/1 (39); stack #41 1/0 (9); stack #4 1/1 (65); stack #8 1/1 (74); keys 1/0 (9)

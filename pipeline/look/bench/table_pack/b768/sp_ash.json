@@ -1,0 +1,26 @@
+{
+ "commit": "377fe5fecb161296eeae3fe59afb7bb5586dc20c+changes",
+ "size": [
+  3840,
+  2160
+ ],
+ "only": [
+  "prop.ashtray.mat"
+ ],
+ "twoPasses": {
+  "draws": 94,
+  "triangles": 203291
+ },
+ "onePass": {
+  "draws": 93,
+  "triangles": 202787
+ },
+ "materialsSet": [
+  {
+   "shape": "tablethingashtray_1",
+   "material": "prop.ashtray.mat",
+   "visible": true,
+   "depthWrite": false
+  }
+ ]
+}

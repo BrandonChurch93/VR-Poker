@@ -1,0 +1,249 @@
+{
+ "off": {
+  "commit": "377fe5fecb161296eeae3fe59afb7bb5586dc20c+changes",
+  "trialAsked": false,
+  "shapes": [
+   {
+    "name": "every stack",
+    "instanced": true
+   }
+  ],
+  "samples": 1
+ },
+ "on": {
+  "commit": "377fe5fecb161296eeae3fe59afb7bb5586dc20c+changes",
+  "trialAsked": true,
+  "shapes": [
+   {
+    "name": "every thing on table.sheet.sharp",
+    "instanced": false
+   }
+  ],
+  "samples": 1
+ },
+ "size": [
+  3840,
+  2160
+ ],
+ "card": null,
+ "gridBits": 4,
+ "pixels": [
+  {
+   "pixel": [
+    2442,
+    1558
+   ],
+   "stackOff": "stack.Donnie.6",
+   "stackOn": "stack.Donnie.6",
+   "edgePxOff": 0.012915898118578234,
+   "edgePxOn": 0.012907959508351753,
+   "edgePxOff32": 0.012970778877303631,
+   "edgePxOn32": 0.012918309498586923,
+   "signedOff": 0.012915898118696503,
+   "signedOn": 0.012907959508299488,
+   "edgeLengthPx": 33.639638998283154,
+   "centreInsideItsTriangleOff": true,
+   "centreInsideItsTriangleOn": true,
+   "ends": [
+    {
+     "movedPx": 7.095711779903049e-05,
+     "gridOff": [
+      39345,
+      25323
+     ],
+     "gridOn": [
+      39345,
+      25323
+     ],
+     "otherGridPoint": false
+    },
+    {
+     "movedPx": 6.778596346023972e-05,
+     "gridOff": [
+      39041,
+      24879
+     ],
+     "gridOn": [
+      39041,
+      24879
+     ],
+     "otherGridPoint": false
+    }
+   ]
+  },
+  {
+   "pixel": [
+    2455,
+    1577
+   ],
+   "stackOff": "stack.Donnie.6",
+   "stackOn": "stack.Donnie.6",
+   "edgePxOff": 0.010180259398425715,
+   "edgePxOn": 0.01017059850917487,
+   "edgePxOff32": 0.010212118354182408,
+   "edgePxOn32": 0.010194435452780534,
+   "signedOff": 0.010180259398585592,
+   "signedOn": 0.010170598509056052,
+   "edgeLengthPx": 33.639638998283154,
+   "centreInsideItsTriangleOff": true,
+   "centreInsideItsTriangleOn": true,
+   "ends": [
+    {
+     "movedPx": 7.095711779903049e-05,
+     "gridOff": [
+      39345,
+      25323
+     ],
+     "gridOn": [
+      39345,
+      25323
+     ],
+     "otherGridPoint": false
+    },
+    {
+     "movedPx": 6.778596346023972e-05,
+     "gridOff": [
+      39041,
+      24879
+     ],
+     "gridOn": [
+      39041,
+      24879
+     ],
+     "otherGridPoint": false
+    }
+   ]
+  },
+  {
+   "pixel": [
+    1291,
+    1655
+   ],
+   "stackOff": "stack.Vince.7",
+   "stackOn": "stack.Vince.7",
+   "edgePxOff": 0.01527934673608769,
+   "edgePxOn": 0.015355840316014075,
+   "edgePxOff32": 0.015165707071336007,
+   "edgePxOn32": 0.01528330248135474,
+   "signedOff": -0.015279346736172955,
+   "signedOn": -0.015355840315956416,
+   "edgeLengthPx": 63.87946379705991,
+   "centreInsideItsTriangleOff": false,
+   "centreInsideItsTriangleOn": false,
+   "ends": [
+    {
+     "movedPx": 6.999890957067713e-05,
+     "gridOff": [
+      21649,
+      26353
+     ],
+     "gridOn": [
+      21649,
+      26353
+     ],
+     "otherGridPoint": false
+    },
+    {
+     "movedPx": 7.887498724822217e-05,
+     "gridOff": [
+      20637,
+      26491
+     ],
+     "gridOn": [
+      20637,
+      26491
+     ],
+     "otherGridPoint": false
+    }
+   ]
+  },
+  {
+   "pixel": [
+    1269,
+    1658
+   ],
+   "stackOff": "stack.Vince.7",
+   "stackOn": "stack.Vince.7",
+   "edgePxOff": 0.0033205883400656915,
+   "edgePxOn": 0.0033967859304875445,
+   "edgePxOff32": 0.0031987851638335773,
+   "edgePxOn32": 0.0033196947076060473,
+   "signedOff": -0.003320588340186825,
+   "signedOn": -0.003396785930488707,
+   "edgeLengthPx": 65.20814523164671,
+   "centreInsideItsTriangleOff": false,
+   "centreInsideItsTriangleOn": false,
+   "ends": [
+    {
+     "movedPx": 7.887498724822217e-05,
+     "gridOff": [
+      20637,
+      26491
+     ],
+     "gridOn": [
+      20637,
+      26491
+     ],
+     "otherGridPoint": false
+    },
+    {
+     "movedPx": 7.834434837533106e-05,
+     "gridOff": [
+      19603,
+      26633
+     ],
+     "gridOn": [
+      19603,
+      26633
+     ],
+     "otherGridPoint": false
+    }
+   ]
+  },
+  {
+   "pixel": [
+    1247,
+    1661
+   ],
+   "stackOff": "stack.Vince.7",
+   "stackOn": "stack.Vince.7",
+   "edgePxOff": 0.008638170055731033,
+   "edgePxOn": 0.008562632732309065,
+   "edgePxOff32": 0.00876642694254867,
+   "edgePxOn32": 0.00864182145639081,
+   "signedOff": 0.008638170055804978,
+   "signedOn": 0.008562632732329134,
+   "edgeLengthPx": 65.20814523164671,
+   "centreInsideItsTriangleOff": true,
+   "centreInsideItsTriangleOn": true,
+   "ends": [
+    {
+     "movedPx": 7.887498724822217e-05,
+     "gridOff": [
+      20637,
+      26491
+     ],
+     "gridOn": [
+      20637,
+      26491
+     ],
+     "otherGridPoint": false
+    },
+    {
+     "movedPx": 7.834434837533106e-05,
+     "gridOff": [
+      19603,
+      26633
+     ],
+     "gridOn": [
+      19603,
+      26633
+     ],
+     "otherGridPoint": false
+    }
+   ]
+  }
+ ],
+ "greatestEdgeDistancePx": 0.015355840316014075,
+ "greatestEndMovePx": 7.887498724822217e-05
+}

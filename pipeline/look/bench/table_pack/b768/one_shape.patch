@@ -1,0 +1,296 @@
+diff --git a/src/scenes/table/draw.ts b/src/scenes/table/draw.ts
+index 7dd6ee9b..b55262ec 100644
+--- a/src/scenes/table/draw.ts
++++ b/src/scenes/table/draw.ts
+@@ -17,6 +17,7 @@ import { heldBy, type GlassRow, type HeldBody, type HeldNow } from "../men/holds
+ import { levelLiquidOf, levelLiquidRoom } from "./level";
+ import { rankingCardTexture } from "../../ui/words3d";
+ import { forInstances, instancesOf, type Instances } from "../../core/instances";
++import { ONE_SHAPE_ASKED, oneShapeOf, sheetOf, type OneShape } from "./oneshape";
+ import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
+ 
+ /** The two named views of the table, as numbers. The scene that owns the views registers them (see applyView). */
+@@ -1113,6 +1114,55 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
+     }
+     return m;
+   };
++  // A TRIAL, off unless asked (B727 2a; oneshape.ts): one shape for every thing on one shared sheet of the pack.
++  const oneShapes = new Map<string, OneShape>();
++  const oneShapeOn = (material: THREE.Material | THREE.Material[]): OneShape | null => {
++    const sheet = ONE_SHAPE_ASKED ? sheetOf(material) : null;
++    if (!sheet) return null;
++    let s = oneShapes.get(sheet);
++    if (!s) {
++      s = oneShapeOf({ name: `every thing on ${sheet}`, material: material as THREE.Material, onGeometry: (made, gone) => { if (gone) ownedGeometries.delete(gone); ownedGeometries.add(made); } });
++      root.add(s.mesh);
++      oneShapes.set(sheet, s);
++    }
++    return s;
++  };
++  const oneShapeFor = (kindName: string): OneShape | null => (ONE_SHAPE_ASKED && glb?.props.get(kindName)?.geometry ? oneShapeOn(materialOf(kindName)) : null);
++  // The trial, for the ashtray (a kind drawn as a group): each of its shapes whose material is a sheet (the ash)
++  // goes into that sheet's one shape, its corners moved once to the group's own space, and is itself not drawn.
++  // The beer case is not taken (the lead's ruling B804): from the seat the camera's test leaves it out of the
++  // frame, and in a one shape it would be drawn on every frame (1,392 triangles more).
++  interface SheetPart { id: string; geometry: THREE.BufferGeometry; shape: OneShape }
++  const sheetParts = new WeakMap<THREE.Object3D, SheetPart[]>();
++  const movedGeometries = new Map<string, THREE.BufferGeometry>();
++  const sheetPartsOf = (kindName: string, obj: THREE.Object3D): SheetPart[] => {
++    let parts = sheetParts.get(obj);
++    if (!parts) {
++      parts = [];
++      const walk = (node: THREE.Object3D, toGroup: THREE.Matrix4): void => {
++        for (const child of node.children) {
++          child.updateMatrix();
++          const m = new THREE.Matrix4().multiplyMatrices(toGroup, child.matrix);
++          const shape = child instanceof THREE.Mesh ? oneShapeOn(child.material) : null;
++          if (shape && child instanceof THREE.Mesh) {
++            const key = `${kindName}/${child.name}`;
++            let g = movedGeometries.get(key);
++            if (!g) {
++              g = (child.geometry as THREE.BufferGeometry).clone().applyMatrix4(m);
++              movedGeometries.set(key, g);
++              ownedGeometries.add(g);
++            }
++            child.visible = false;
++            parts!.push({ id: `${obj.name}/${child.name}`, geometry: g, shape });
++          }
++          walk(child, m);
++        }
++      };
++      walk(obj, new THREE.Matrix4());
++      sheetParts.set(obj, parts);
++    }
++    return parts;
++  };
+   /** The name of the one shape that draws every thing of a kind. */
+   const kindShape = (kindName: string): string => `every ${kindName}`;
+   /** A kind drawn individually (ranking card with its own face, or multi-material GLB group like beer_case). */
+@@ -1347,6 +1397,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
+     carriedGeometry.setDrawRange(0, 0);
+     (carriedLiquid.userData.rows as string[]).length = 0;
+     (carriedLiquid.userData.levels as unknown[]).length = 0;
++    for (const s of oneShapes.values()) s.begin();
+     for (const m of many.values()) {
+       m.clear();
+       (m.mesh.userData.rows as string[]).length = 0;
+@@ -1434,6 +1485,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
+         obj.visible = true;
+         obj.position.set(pos[0], pos[1], pos[2]);
+         obj.quaternion.set(quat[0], quat[1], quat[2], quat[3]);
++        if (ONE_SHAPE_ASKED && t.kind === "ashtray") for (const part of sheetPartsOf(t.kind, obj)) part.shape.put(part.geometry, pos, quat, part.id);
++      } else if (oneShapeFor(t.kind)) {
++        oneShapeFor(t.kind)!.put(geometryOf(t.kind), pos, quat, t.id ?? "");
+       } else {
+         // A geometry of its own for the kind's one shape: the rows are written into it.
+         const m = many.get(kindShape(t.kind)) ?? manyOf(kindShape(t.kind), t.kind, roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
+@@ -1513,6 +1567,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
+       putWhiskeyFit(row, fitted);
+     }
+     for (const m of many.values()) m.mesh.visible = m.count() > 0;
++    for (const s of oneShapes.values()) s.end();
+     if (carriedCorners > 0) {
+       carriedGeometry.setDrawRange(0, carriedCorners);
+       carriedGeometry.getAttribute("position").needsUpdate = true;
+diff --git a/src/scenes/table/oneshape.ts b/src/scenes/table/oneshape.ts
+new file mode 100644
+index 00000000..e15ceb08
+--- /dev/null
++++ b/src/scenes/table/oneshape.ts
+@@ -0,0 +1,196 @@
++// A TRIAL (the lead's ruling B727, item 2a, Dec 5, 2026; the table's packer, not the table's builder): every thing
++// whose material is one shared sheet of the packed props file (pipeline/table/pack_rough.mjs: `table.sheet.solid`,
++// `table.sheet.sharp`) drawn as ONE shape a sheet, in one draw (and one more in the lamp's shadow pass), in place of
++// one instanced shape a kind. Off unless asked: `?tableOneShape=1` in the address, or VITE_TABLE_ONE_SHAPE=1 when
++// the page is built. With the unpacked files no material is a sheet and nothing here is used.
++//
++// How: the shape's geometry is written by the page. Each thing's corners are its kind's corners moved to the thing's
++// place (its position and turn, the same two the instanced shape is given), its normals and tangents turned with it,
++// its UVs as they are. A thing whose kind, position and turn are those of the frame before, at the same row, is not
++// written again; the geometry is sent to the graphics card only on a frame where a row changed.
++// What it costs: the sums for a moved thing are made by the page and not by the graphics card, and a frame where any
++// thing of a sheet moved sends that sheet's whole geometry again (48 bytes a corner).
++import * as THREE from "three";
++
++/** Whether the trial is asked for. */
++export const ONE_SHAPE_ASKED: boolean =
++  typeof window !== "undefined" &&
++  (new URLSearchParams(window.location.search).get("tableOneShape") === "1" ||
++    (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_TABLE_ONE_SHAPE === "1");
++
++/** The sheet a kind's material is, or null: one opaque material whose name says it is a sheet of the pack. */
++export const sheetOf = (material: THREE.Material | THREE.Material[]): string | null => {
++  if (Array.isArray(material) || material.transparent || !material.name.startsWith("table.sheet.")) return null;
++  return material.name;
++};
++
++interface Source { position: Float32Array; normal: Float32Array; tangent: Float32Array; uv: Float32Array; index: Uint32Array; corners: number }
++const sources = new WeakMap<THREE.BufferGeometry, Source>();
++const sourceOf = (g: THREE.BufferGeometry): Source => {
++  let s = sources.get(g);
++  if (!s) {
++    const read = (name: string, width: number): Float32Array => {
++      const a = g.getAttribute(name);
++      const corners = g.getAttribute("position").count;
++      const out = new Float32Array(corners * width);
++      if (!a) {
++        // A geometry with no tangents: a tangent that does nothing wrong for a material with no normal picture.
++        if (name === "tangent") for (let i = 0; i < corners; i++) { out[i * 4] = 1; out[i * 4 + 3] = 1; }
++        return out;
++      }
++      for (let i = 0; i < corners; i++) for (let k = 0; k < width; k++) out[i * width + k] = a.getComponent(i, k);
++      return out;
++    };
++    const corners = g.getAttribute("position").count;
++    const given = g.getIndex();
++    const index = new Uint32Array(given ? given.count : corners);
++    for (let i = 0; i < index.length; i++) index[i] = given ? given.getX(i) : i;
++    s = { position: read("position", 3), normal: read("normal", 3), tangent: read("tangent", 4), uv: read("uv", 2), index, corners };
++    sources.set(g, s);
++  }
++  return s;
++};
++
++export interface OneShape {
++  readonly mesh: THREE.Mesh;
++  /** Before a frame's things are put. */
++  begin(): void;
++  /** One thing of a kind at its place; gives its row. */
++  put(kindGeometry: THREE.BufferGeometry, p: readonly number[], q: readonly number[], id: string): number;
++  /** After the frame's things are put. */
++  end(): void;
++  /** How many things the frame put. */
++  count(): number;
++  /** How many frames sent the geometry to the graphics card, and how many corners were written, since it was made. */
++  readonly sent: { frames: number; corners: number; ms: number[] };
++}
++
++/** One shape for every thing on one sheet. `onGeometry` is told each geometry made and each let go (for disposal). */
++export const oneShapeOf = (o: { name: string; material: THREE.Material; onGeometry: (made: THREE.BufferGeometry, gone: THREE.BufferGeometry | null) => void }): OneShape => {
++  let cornerRoom = 4096, indexRoom = 8192;
++  let position = new Float32Array(cornerRoom * 3), normal = new Float32Array(cornerRoom * 3), tangent = new Float32Array(cornerRoom * 4), uv = new Float32Array(cornerRoom * 2), index = new Uint32Array(indexRoom);
++  const geometryOf = (): THREE.BufferGeometry => {
++    const g = new THREE.BufferGeometry();
++    for (const [name, array, width] of [["position", position, 3], ["normal", normal, 3], ["tangent", tangent, 4], ["uv", uv, 2]] as const) {
++      const a = new THREE.BufferAttribute(array, width);
++      a.setUsage(THREE.DynamicDrawUsage);
++      g.setAttribute(name, a);
++    }
++    const i = new THREE.BufferAttribute(index, 1);
++    i.setUsage(THREE.DynamicDrawUsage);
++    g.setIndex(i);
++    g.setDrawRange(0, 0);
++    return g;
++  };
++  const mesh = new THREE.Mesh(geometryOf(), o.material);
++  o.onGeometry(mesh.geometry, null);
++  mesh.name = o.name;
++  // Each thing is somewhere of its own: the shape as a whole is never left out for being out of the picture.
++  mesh.frustumCulled = false;
++  mesh.castShadow = true;
++  mesh.receiveShadow = true;
++  mesh.visible = false;
++  const rows = (mesh.userData.rows = [] as string[]);
++  // Each row as it was written: its kind's geometry, where its corners and its triangles start, its place (7 numbers).
++  let kept: { g: THREE.BufferGeometry; corner: number; at: number; place: Float64Array }[] = [];
++  let row = 0, corner = 0, at = 0, changed = false, grown = false;
++  // `ms`: the page's time on each frame where a row changed (the rows written again and the geometry marked), the first 5,000.
++  const sent = { frames: 0, corners: 0, ms: [] as number[] };
++  let spent = 0;
++  const grow = (corners: number, indices: number): void => {
++    const widen = <A extends Float32Array | Uint32Array>(old: A, room: number): A => { const next = new (old.constructor as new (n: number) => A)(room); next.set(old); return next; };
++    while (cornerRoom < corners) cornerRoom *= 2;
++    while (indexRoom < indices) indexRoom *= 2;
++    position = widen(position, cornerRoom * 3); normal = widen(normal, cornerRoom * 3); tangent = widen(tangent, cornerRoom * 4); uv = widen(uv, cornerRoom * 2); index = widen(index, indexRoom);
++    grown = true;
++  };
++  const turn = new THREE.Quaternion(), turned = new THREE.Matrix3(), whole = new THREE.Matrix4();
++  mesh.userData.place = (r: number): number[] => {
++    const k = kept[r].place;
++    return whole.compose(new THREE.Vector3(k[0], k[1], k[2]), new THREE.Quaternion(k[3], k[4], k[5], k[6]), new THREE.Vector3(1, 1, 1)).toArray();
++  };
++  // For a check from outside (pipeline/look/bench/table_pack/oneshape_places.mjs): what was sent, and each row's corners.
++  mesh.userData.sent = sent;
++  mesh.userData.span = (r: number): [number, number] => [kept[r].corner, sourceOf(kept[r].g).corners];
++  const api: OneShape = {
++    mesh,
++    sent,
++    begin() { row = 0; corner = 0; at = 0; changed = false; spent = 0; rows.length = 0; },
++    put(g, p, q, id) {
++      const s = sourceOf(g);
++      const had = kept[row];
++      const same = !!had && had.g === g && had.corner === corner && had.at === at && had.place[0] === p[0] && had.place[1] === p[1] && had.place[2] === p[2] && had.place[3] === q[0] && had.place[4] === q[1] && had.place[5] === q[2] && had.place[6] === q[3];
++      if (!same) {
++        const t0 = performance.now();
++        if (corner + s.corners > cornerRoom || at + s.index.length > indexRoom) grow(corner + s.corners, at + s.index.length);
++        // The thing's turn as nine numbers, made as three.js makes a shape's own (Matrix4.compose).
++        turn.set(q[0], q[1], q[2], q[3]);
++        turned.setFromMatrix4(whole.makeRotationFromQuaternion(turn));
++        const e = turned.elements;
++        for (let i = 0; i < s.corners; i++) {
++          const x = s.position[i * 3], y = s.position[i * 3 + 1], z = s.position[i * 3 + 2];
++          const o3 = (corner + i) * 3, o4 = (corner + i) * 4, o2 = (corner + i) * 2;
++          position[o3] = e[0] * x + e[3] * y + e[6] * z + p[0];
++          position[o3 + 1] = e[1] * x + e[4] * y + e[7] * z + p[1];
++          position[o3 + 2] = e[2] * x + e[5] * y + e[8] * z + p[2];
++          const nx = s.normal[i * 3], ny = s.normal[i * 3 + 1], nz = s.normal[i * 3 + 2];
++          normal[o3] = e[0] * nx + e[3] * ny + e[6] * nz;
++          normal[o3 + 1] = e[1] * nx + e[4] * ny + e[7] * nz;
++          normal[o3 + 2] = e[2] * nx + e[5] * ny + e[8] * nz;
++          const tx = s.tangent[i * 4], ty = s.tangent[i * 4 + 1], tz = s.tangent[i * 4 + 2];
++          tangent[o4] = e[0] * tx + e[3] * ty + e[6] * tz;
++          tangent[o4 + 1] = e[1] * tx + e[4] * ty + e[7] * tz;
++          tangent[o4 + 2] = e[2] * tx + e[5] * ty + e[8] * tz;
++          tangent[o4 + 3] = s.tangent[i * 4 + 3];
++          uv[o2] = s.uv[i * 2];
++          uv[o2 + 1] = s.uv[i * 2 + 1];
++        }
++        for (let i = 0; i < s.index.length; i++) index[at + i] = s.index[i] + corner;
++        kept[row] = { g, corner, at, place: Float64Array.of(p[0], p[1], p[2], q[0], q[1], q[2], q[3]) };
++        sent.corners += s.corners;
++        changed = true;
++        spent += performance.now() - t0;
++      }
++      rows[row] = id;
++      corner += s.corners;
++      at += s.index.length;
++      return row++;
++    },
++    end() {
++      const t0 = performance.now();
++      if (kept.length > row) kept = kept.slice(0, row);
++      if (grown) {
++        const gone = mesh.geometry;
++        mesh.geometry = geometryOf();
++        o.onGeometry(mesh.geometry, gone);
++        gone.dispose();
++        grown = false;
++      } else if (changed) {
++        for (const name of ["position", "normal", "tangent", "uv"]) (mesh.geometry.getAttribute(name) as THREE.BufferAttribute).needsUpdate = true;
++        mesh.geometry.getIndex()!.needsUpdate = true;
++      }
++      if (changed) {
++        sent.frames++;
++        if (sent.ms.length < 5000) sent.ms.push(spent + (performance.now() - t0));
++      }
++      mesh.geometry.setDrawRange(0, at);
++      mesh.visible = at > 0;
++    },
++    count: () => row,
++  };
++  // For a bench from outside (pipeline/look/bench/table_pack/oneshape_bench.mjs): the rows as they stand are put
++  // again `reps` times, row 0 (or every row) a hair higher on every other time; the milliseconds of them all.
++  mesh.userData.rebuildBench = (every: boolean, reps: number): number => {
++    const was = kept.map((k) => ({ g: k.g, p: [k.place[0], k.place[1], k.place[2]] as [number, number, number], q: [k.place[3], k.place[4], k.place[5], k.place[6]] as [number, number, number, number] }));
++    const ids = rows.slice();
++    const t0 = performance.now();
++    for (let i = 0; i < reps * 2; i++) {
++      const lift = i % 2 === 0 ? 1e-4 : 0;
++      api.begin();
++      for (let r = 0; r < was.length; r++) api.put(was[r].g, every || r === 0 ? [was[r].p[0], was[r].p[1] + lift, was[r].p[2]] : was[r].p, was[r].q, ids[r]);
++      api.end();
++    }
++    return performance.now() - t0;
++  };
++  return api;
++};

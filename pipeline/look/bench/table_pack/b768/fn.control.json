@@ -1,0 +1,29 @@
+{
+ "commit": "377fe5fecb161296eeae3fe59afb7bb5586dc20c+changes",
+ "size": [
+  1280,
+  720
+ ],
+ "view": "room.v1",
+ "asked": [
+  "every stack"
+ ],
+ "casting": {
+  "draws": 110,
+  "triangles": 203291
+ },
+ "notCasting": {
+  "draws": 109,
+  "triangles": 199931
+ },
+ "shapesSet": [
+  {
+   "shape": "every stack",
+   "rows": 60,
+   "trianglesOfOne": 56,
+   "castBefore": true,
+   "visible": true,
+   "rowsInPicture": 60
+  }
+ ]
+}

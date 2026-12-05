@@ -1,0 +1,6 @@
+bench: rows changing, 100 of 100 drawings (345 s since the page was up)
+377fe5fecb161296eeae3fe59afb7bb5586dc20c+changes, trial on, preset hand.pot: frames 0 and 19 (12 stacks elsewhere), clock step 0.09999999776482582 ms, card ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) (SUBPIXEL_BITS 4), one shapes: every thing on table.sheet.solid, every thing on table.sheet.sharp
+  rows changing (100 drawings): buffers 503664 bytes median, 503664 worst, in 23 calls; time in those calls 0.100 ms median, 0.1780 mean, 1.300 worst; one shapes wrote 1140 corners median, 1140 worst, in 0.100 ms median, 0.0750 mean, 0.400 worst; whole drawing 2505.2 ms median, 2648.5 worst
+  no row changing (30 drawings): buffers 44880 bytes median, 44880 worst, in 17 calls; time in those calls 0.000 ms median, 0.0533 mean, 0.200 worst; one shapes wrote 0 corners median, 0 worst, in 0.000 ms median, 0.0000 mean, 0.000 worst; whole drawing 2512.3 ms median, 2594.8 worst
+  every thing on table.sheet.solid (11 rows, 7618 triangles): one row moved 8.0 us median, 104.0 worst; every row moved 150.0 us median, 425.0 worst
+  every thing on table.sheet.sharp (64 rows, 4480 triangles): one row moved 6.0 us median, 24.0 worst; every row moved 175.0 us median, 375.0 worst

@@ -1,0 +1,5 @@
+# the packed files drawn in B768 (the default pack; the same bytes as b727's q_d) and the builder's files they were packed from
+c48b979081f64983b634fcf368743bd55d6e8cbfa6b4b24e88010ba23edc9a5c  q_d/t.glb
+9a323000587bcab12646abcdf6d0e240e25eb92bf8e0f867deaef5b0b648bdc4  q_d/p.glb
+54430386f22a1c7bc48bc601e722b2c3a3f004bba8af24bec1422c80472ebc53  from 377fe5fe: table.rough.glb
+480b1736efdccd29136c97cba264529e9876697b9553c0ca30da648445404f59  from 377fe5fe: table_props.rough.glb

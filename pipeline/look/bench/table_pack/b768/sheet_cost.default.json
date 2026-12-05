@@ -1,0 +1,75 @@
+{
+ "record": "/tmp/w/q_d/record.json",
+ "arguments": {
+  "gutter": 8,
+  "align": 16,
+  "keep": [
+   "prop.lighter.mat",
+   "prop.keys.mat"
+  ],
+  "sheet": {
+   "prop.stack.mat": "sharp",
+   "prop.roll.mat": "sharp"
+  }
+ },
+ "sheets": [
+  {
+   "sheet": "table",
+   "size": [
+    1056,
+    2400
+   ],
+   "pictures": 4,
+   "afterMB": 38.71,
+   "beforeMB": 33.25,
+   "picturesBefore": 21,
+   "materialsBefore": 7,
+   "differenceMB": 5.46,
+   "guttersMB": 3.48,
+   "nothingOnItMB": 2.92,
+   "placesLessWhatTheyReplaceMB": -0.93
+  },
+  {
+   "sheet": "solid",
+   "size": [
+    832,
+    1856
+   ],
+   "pictures": 4,
+   "afterMB": 23.59,
+   "beforeMB": 17.0,
+   "picturesBefore": 36,
+   "materialsBefore": 12,
+   "differenceMB": 6.59,
+   "guttersMB": 4.06,
+   "nothingOnItMB": 0.57,
+   "placesLessWhatTheyReplaceMB": 1.96
+  },
+  {
+   "sheet": "sharp",
+   "size": [
+    544,
+    1056
+   ],
+   "pictures": 3,
+   "afterMB": 8.77,
+   "beforeMB": 6.0,
+   "picturesBefore": 6,
+   "materialsBefore": 2,
+   "differenceMB": 2.77,
+   "guttersMB": 1.05,
+   "nothingOnItMB": 0.0,
+   "placesLessWhatTheyReplaceMB": 1.72
+  }
+ ],
+ "all": {
+  "afterMB": 71.06,
+  "beforeMB": 56.25,
+  "differenceMB": 14.81,
+  "guttersMB": 8.59,
+  "nothingOnItMB": 3.48,
+  "placesLessWhatTheyReplaceMB": 2.74,
+  "picturesBefore": 63,
+  "materialsBefore": 21
+ }
+}
