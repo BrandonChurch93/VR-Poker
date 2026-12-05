@@ -1399,8 +1399,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const now = (): HeldNow => nowOf(man);
       const played = fan.some(inFan) ? byPlay(now) : 1;
       const shares = fan.map((t) => (inFan(t) ? Math.min(played, fanUpOf(t)) : fanUpOf(t)));
-      // In the row: a card of the fan at its slot's place face down, a card of the row as it lies.
-      const lying = (t: Thing): Pose => (inFan(t) ? rowCardPose(name, Number(t.data.slot), false) : { p: t.p, q: t.q });
+      // In the row: a card of the fan at its slot's place face down, a card of the row at its slot's place, turned
+      // as it lies (the world's own place of a card on its way is on the way too: `stepFanWays`).
+      const lying = (t: Thing): Pose => (inFan(t) ? rowCardPose(name, Number(t.data.slot), false) : { p: rowCardPose(name, Number(t.data.slot), t.data.faceUp === true).p, q: t.q });
       if (shares.every((s) => s <= 0)) {
         fan.forEach((t) => salPropPoses.set(t.id, lying(t)));
         return;

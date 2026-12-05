@@ -643,15 +643,51 @@ const salSliceBefore = (s: SalCardActionState): SalCardActionState | null => {
  * card is taken up (`takeRowUp`: 0) or laid down (`layFanOnItsWay`: FAN_WAY_TICKS), goes one a tick toward the end
  * its spot names, and is taken off there: a card with none is at the end its spot names. Kept in the world, so
  * the drawer keeps nothing: a fan laid down in the middle of its way up goes down from where it had got to.
+ * The world's own place of the card (`t.p`) goes the same way: on the straight line between where it lies in
+ * the row and where the world has it in the fan (at the seat's fixed hold, `holdPoseOf`), so no reader of the
+ * world sees it go the whole way in one tick either. Its turn, `where` and the rest are its spot's from the
+ * first tick, as before.
  */
 export const stepFanWays = (things: ThingsSlice): void => {
+  const seats = new Set<SeatName>();
+  const landed: Thing[] = [];
   for (const t of things.list) {
     if (!t || t.kind !== "card" || typeof t.data?.fanUp !== "number") continue;
     const spot = spotOf(t);
     const on = (spot === "fan" || spot === "row") && !t.data.path && t.where !== "away" && t.heldBy === null && Number.isFinite(t.data.fanUp);
     const next = !on ? -1 : spot === "fan" ? t.data.fanUp + 1 : t.data.fanUp - 1;
-    if (!on || next >= FAN_WAY_TICKS || next <= 0) delete t.data.fanUp;
-    else t.data.fanUp = next;
+    if (!on || next >= FAN_WAY_TICKS || next <= 0) {
+      delete t.data.fanUp;
+      if (on) landed.push(t);
+    } else t.data.fanUp = next;
+    if (on) seats.add(t.data.seat as SeatName);
+  }
+  for (const seat of seats) {
+    const hold = holdPoseOf(seat);
+    // His fan as the world poses it (`poseFan`), with the cards still on their way down among its cards.
+    const his = cardsOf(things)
+      .filter((t) => t.data.seat === seat && !t.data.path && t.where !== "away" && t.heldBy === null && (spotOf(t) === "fan" || (spotOf(t) === "row" && typeof t.data.fanUp === "number")))
+      .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+    const fan = his.filter((t) => spotOf(t) === "fan");
+    for (const t of his) {
+      const inFan = spotOf(t) === "fan";
+      const inHand = inFan ? keepOut(fanCardPose(hold, fan.indexOf(t), fan.length).p, CARD_LONG / 2, CARD_LONG / 2) : fanCardPose(hold, his.indexOf(t), his.length).p;
+      if (typeof t.data.fanUp !== "number") {
+        // At its end in the fan (a card that came up this tick, or one that stood): where `poseFan` has it.
+        if (inFan && landed.includes(t)) t.p = inHand;
+        continue;
+      }
+      const row = rowCardPose(seat, Number(t.data.slot), t.data.faceUp === true).p;
+      const s = t.data.fanUp / FAN_WAY_TICKS;
+      t.p = [row[0] + (inHand[0] - row[0]) * s, row[1] + (inHand[1] - row[1]) * s, row[2] + (inHand[2] - row[2]) * s];
+    }
+  }
+  // A card that came down this tick lies in the row where `layFanDown` lays it.
+  for (const t of landed) {
+    if (spotOf(t) !== "row") continue;
+    const seat = t.data.seat as SeatName;
+    const at = rowPlace(seat, Number(t.data.slot));
+    layAt(things, t, at[0], at[1], qLying(ROWS[seat].yaw, t.data.faceUp === true));
   }
 };
 

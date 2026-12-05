@@ -20,6 +20,10 @@
 // of an idle, with his five cards in it).
 // Before the way (MEASURED by this test's count on the cards of the fan alone): every laying down and taking up
 // was one step of the whole way from the row to the hand, up to about 0.49 m for Sal.
+// THE WORLD'S OWN PLACE of the same cards (`t.p`, at the seat's fixed hold, which a reader of the world such as
+// kit/notes/pace-against-drawn.probe.ts reads) goes the same way: no step of it over 60 mm on the same night.
+// Not in this count, and not mended here: a card laid down and sent on a path on the same tick (a discard, a
+// fold, a gather from the hand); it is on a path, and this test reads the cards no path moves.
 // THE DRAWER KEEPS NOTHING (B818, 3): how far a card is on its way is in the world (`data.fanUp` of the card,
 // moved by the table's step), so the cards are drawn at the same places at a tick whether every tick before it
 // was drawn or none was. Held by the second test at ticks where a card is in the middle of its way.
@@ -129,6 +133,10 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       const holdAt = (): Record<Man, THREE.Vector3> => ({ Sal: holds.Sal.getWorldPosition(new THREE.Vector3()), Vince: holds.Vince.getWorldPosition(new THREE.Vector3()), Donnie: holds.Donnie.getWorldPosition(new THREE.Vector3()) });
       let before = new Map<string, [number, number, number]>();
       let holdWas: Record<Man, THREE.Vector3> | null = null;
+      let worldBefore = new Map<string, [number, number, number]>();
+      let worldOver = 0;
+      let worldLargest = 0;
+      let worldLargestAt = "";
       const tables: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
       const hands: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
       const byAction = new Map<string, number>();
@@ -155,6 +163,22 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
           if (t.kind !== "card" || (t.data.spot !== "fan" && t.data.spot !== "row") || t.data.path || t.where === "away" || !(MEN as readonly string[]).includes(String(t.data.seat))) continue;
           his.set(t.id, { man: t.data.seat as Man, hid: t.data.faceUp !== true, way: typeof t.data.fanUp === "number" });
         }
+        // The world's own place of the same cards (`t.p`), which the joiner's probe reads: held as the drawn place is.
+        const worldNow = new Map<string, [number, number, number]>();
+        for (const t of world.things.list) {
+          if (!his.has(t.id)) continue;
+          const at: [number, number, number] = [t.p[0], t.p[1], t.p[2]];
+          worldNow.set(t.id, at);
+          const was = worldBefore.get(t.id);
+          if (!was) continue;
+          const d = Math.hypot(at[0] - was[0], at[1] - was[1], at[2] - was[2]);
+          if (d > STEP_MOST_M) worldOver += 1;
+          if (d > worldLargest) {
+            worldLargest = d;
+            worldLargestAt = `tick ${world.tick}, ${t.id}, ${String(t.data.seat)} doing "${world.men[t.data.seat as Man].action}"`;
+          }
+        }
+        worldBefore = worldNow;
         const now = new Map<string, [number, number, number]>();
         if (his.size > 0) {
           cards.updateWorldMatrix(true, false);
@@ -218,6 +242,8 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       expect(tableLargest, `the table's largest step, at ${tableLargestAt}`).toBeLessThan(TABLE_LARGEST_UNDER_M);
       expect(table, "the table's steps over 60 mm").toBeLessThanOrEqual(TABLE_OVER_MOST);
       expect(far, `standing cards out of the hand, the first at ${farAt}`).toBe(0);
+      console.log(`MEASURED the same night, the world's own place of the same cards (t.p): steps over ${STEP_MOST_M * 1000} mm ${worldOver}; the largest ${(worldLargest * 1000).toFixed(1)} mm at ${worldLargestAt}`);
+      expect(worldOver, `the world's own steps over 60 mm; the largest at ${worldLargestAt}`).toBe(0);
       expect(faceLeast, `the least face angle, at ${faceAt}`).toBeGreaterThanOrEqual(FACE_AWAY_DEGREES);
     } finally {
       scene.dispose();
