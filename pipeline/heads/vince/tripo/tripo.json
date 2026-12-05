@@ -271,6 +271,19 @@
   ],
   "eyeFrontWithinM": 0.006,
   "lidClearM": 0.0004,
+  "lidRise": {
+   "note": "eyeSquint and cheekSquint turn the lower lid up round its eyeball's middle by this much where eyeSquint's own rise is largest (lead's B1069 (3): at the laugh the lids' gap at the ball's middle no more than a quarter of the gap at rest, a third of the closing or more from the lower lid)",
+   "eyeSquintM": 0.0052,
+   "cheekSquintM": 0.0065,
+   "underDeg": [
+    -30,
+    -55
+   ],
+   "reachM": [
+    0.036,
+    0.046
+   ]
+  },
   "socketReachM": 0.008,
   "socketFacing": 0.2,
   "mouthBoxM": [

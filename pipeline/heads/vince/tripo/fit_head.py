@@ -473,8 +473,31 @@ def lay(Hd, name):
     Js = J.copy(); Js[outer] = Jw[winv[outer]].reshape(-1, 3, 3)
     tg = []; zeroed = 0; most_zeroed = 0.0; left_out = 0; stored = 0
     eo = np.unique(np.sort(np.r_[tri_[:, [0, 1]], tri_[:, [1, 2]], tri_[:, [2, 0]]], axis=1), axis=0); torn = {}; most_move = [0.0, 0.0]
+    # the lower lids at the laugh (lead's B1069 (3)): eyeSquint and cheekSquint each turn the lower lid up round its
+    # eyeball's middle, on the ball's own curve, by the field of eyeSquint's own rise (1 where it rises most), so the lid
+    # rises with the cheek. MEASURED on the film tier without this: at the laugh's largest jawOpen the lids' gap at the
+    # ball's middle is 8.45 mm of 17.65 at rest.
+    lid_rise = {}
+    for side, c in (("Left", balls_new[0]), ("Right", balls_new[1])):
+        ix, d_ = Hd["tg"][Hd["names"].index("eyeSquint" + side)]
+        dy = np.zeros(len(P)); dy[ix] = np.einsum("nij,nj->ni", Js[ix], d_)[:, 1]
+        v = Y - c
+        # only the lid and the bag under it: whole down to underDeg[0] under the ball's level (seen from its middle),
+        # none under underDeg[1]; whole within reachM[0] of the middle, none beyond reachM[1]
+        el = np.degrees(np.arctan2(v[:, 1], np.maximum(v[:, 2], 1e-6))); r_ = np.linalg.norm(v, axis=1)
+        ramp = lambda x_: (lambda t_: t_ * t_ * (3 - 2 * t_))(np.clip(x_, 0, 1))
+        win = ramp((el - K["lidRise"]["underDeg"][1]) / (K["lidRise"]["underDeg"][0] - K["lidRise"]["underDeg"][1])) * ramp((K["lidRise"]["reachM"][1] - r_) / (K["lidRise"]["reachM"][1] - K["lidRise"]["reachM"][0]))
+        low = (part == 0) & (v[:, 2] > 0) & (v[:, 1] < 0) & (dy > 0)
+        w = np.where(low, dy * win, 0.0); w /= w.max()
+        for nm_ in ("eyeSquint", "cheekSquint"):
+            ang = K["lidRise"][nm_ + "M"] / R_new * w; ca, sa = np.cos(ang), np.sin(ang)
+            e = np.zeros((len(P), 3)); e[:, 1] = v[:, 1] * ca + v[:, 2] * sa - v[:, 1]; e[:, 2] = -v[:, 1] * sa + v[:, 2] * ca - v[:, 2]
+            lid_rise[nm_ + side] = e
     for (ix, d_), nm_ in zip(Hd["tg"], Hd["names"]):
         nd = np.einsum("nij,nj->ni", Js[ix], d_)
+        if nm_ in lid_rise:
+            full = lid_rise[nm_].copy(); full[ix] += nd; old = np.zeros((len(P), 3)); old[ix] = d_
+            ix = np.where(np.linalg.norm(full, axis=1) > 0)[0]; nd = full[ix]; d_ = old[ix]
         # torn: an edge of the head whose two ends part by over shapeTornOverM in this shape and by over twice what
         # the old head's parted by plus shapeTornOverOldM
         a_ = np.zeros((len(P), 3)); b_ = np.zeros((len(P), 3)); a_[ix] = d_; b_[ix] = np.where(still_pts[ix][:, None], 0.0, nd)
