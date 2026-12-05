@@ -2534,6 +2534,28 @@ def assign_retargeted_uvs_and_bake_albedo(
         sc[:, 1] -= 0.006 * lip_tint
         sc[:, 2] -= 0.006 * lip_tint
 
+        # B747 (3)(c): Warm clay crease AO inside the sculpted mentolabial groove (~0.21 IPD below mouth)
+        # and the two sculpted chin/sub-chin creases (~1.62 & ~1.81 IPD below pupils) so both Film and Rough
+        # preserve natural fold shading matching F1.
+        _chin_ao_front = 1.0 - _smooth(-0.028, -0.008, sy)
+        _mento_ao = (
+            _chin_ao_front
+            * np.exp(-0.5 * (sx / 0.026) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.0995)) / 0.0030) ** 2)
+        )
+        _chin1_ao = (
+            _chin_ao_front
+            * np.exp(-0.5 * (sx / 0.038) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.140)) / 0.0035) ** 2)
+        )
+        _chin2_ao = (
+            (1.0 - _smooth(-0.018, 0.002, sy))
+            * np.exp(-0.5 * (sx / 0.044) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.156)) / 0.0038) ** 2)
+        )
+        _ao_shade = np.clip(0.24 * _mento_ao + 0.26 * _chin1_ao + 0.24 * _chin2_ao, 0.0, 0.36)
+        sc *= (1.0 - _ao_shade[:, None]) * np.array([1.0, 0.96, 0.94])[None, :] ** (_ao_shade[:, None] * 2.0)
+
         # B675 (1)(d): Remove thin pale line running down from right eye's inner corner beside the nose
         _pale_line_zone = (
             _smooth(-0.030, -0.023, sx)
@@ -4375,6 +4397,54 @@ def apply_pass19_step3_rest_sculpt(H):
             * _sm(-0.050, -0.022, Q[:, 1])
         )
         Q[:, 0] += np.sign(Q[:, 0]) * 0.0078 * _w_head_wide
+
+        # B747 (3)(c): Lower lip volume + mentolabial shadow + two under-mouth chin creases (strictly below z=-86 mm
+        # so mouth parting, jawOpen, and cigar ride stay untouched).
+        _cx = np.abs(Q[:, 0])
+        _cy = Q[:, 1]
+        _cz = Q[:, 2]
+
+        _w_chin_front = (1.0 - _sm(-0.032, -0.010, _cy)) * _sm(-0.175, -0.162, _cz)
+        # 1) Plump protruding lower-lip roll (z ~ -91 mm, |x| < 22 mm, cleanly clear of cigar at x=+21, z=-81 mm)
+        _w_ll_roll = (
+            _w_chin_front
+            * (1.0 - _sm(-0.088, -0.085, _cz))
+            * np.exp(-0.5 * (_cx / 0.020) ** 2)
+            * np.exp(-0.5 * ((_cz - (-0.091)) / 0.0045) ** 2)
+        )
+        Q[:, 1] -= 0.0046 * _w_ll_roll
+        # 2) Crisp mentolabial groove at z ~ -99.5 mm (~0.21 IPD below mouth_y)
+        _w_mento = (
+            _w_chin_front
+            * (1.0 - _sm(-0.090, -0.086, _cz))
+            * np.exp(-0.5 * (_cx / 0.028) ** 2)
+            * np.exp(-0.5 * ((_cz - (-0.0995)) / 0.0042) ** 2)
+        )
+        Q[:, 1] += 0.0055 * _w_mento
+        # 3) Rounded chin boss (z ~ -122 mm) + first chin crease (z ~ -140 mm, ~1.62 IPD)
+        #    + heavy sub-chin roll (z ~ -148 mm) + second sub-chin crease (z ~ -156 mm, ~1.81 IPD)
+        _w_chin_boss = (
+            _w_chin_front
+            * np.exp(-0.5 * (_cx / 0.036) ** 2)
+            * np.exp(-0.5 * ((_cz - (-0.122)) / 0.0090) ** 2)
+        )
+        _w_chin_c1 = (
+            _w_chin_front
+            * np.exp(-0.5 * (_cx / 0.042) ** 2)
+            * np.exp(-0.5 * ((_cz - (-0.140)) / 0.0042) ** 2)
+        )
+        _w_chin_roll2 = (
+            _w_chin_front
+            * np.exp(-0.5 * (_cx / 0.046) ** 2)
+            * np.exp(-0.5 * ((_cz - (-0.148)) / 0.0048) ** 2)
+        )
+        _w_chin_c2 = (
+            _w_chin_front
+            * np.exp(-0.5 * (_cx / 0.050) ** 2)
+            * np.exp(-0.5 * ((_cz - (-0.156)) / 0.0045) ** 2)
+        )
+        Q[:, 1] -= 0.0045 * _w_chin_boss + 0.0048 * _w_chin_roll2
+        Q[:, 1] += 0.0068 * _w_chin_c1 + 0.0068 * _w_chin_c2
 
         return Q
 
