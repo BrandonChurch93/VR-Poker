@@ -15524,6 +15524,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:22 AM MT",
    "file": "out/work/sound/rest-cuts/A6.45.take1/A6.45.wav"
+  },
+  "a9e3b8bb5c67cc9a15bfcbe1ec9f35118a6b2266c6c04b65755417ca73f091a6:small.en": {
+   "text": "Your move, new guy.",
+   "words": [
+    {
+     "w": "Your",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.83
+    },
+    {
+     "w": "move,",
+     "start": 0.42,
+     "end": 0.72,
+     "p": 0.986
+    },
+    {
+     "w": "new",
+     "start": 0.92,
+     "end": 0.98,
+     "p": 0.954
+    },
+    {
+     "w": "guy.",
+     "start": 0.98,
+     "end": 1.24,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:22 AM MT",
+   "file": "audio/voice/source/A3.02.take1.wav"
+  },
+  "f1ce278bec11f29699229eb090c04c77114043e5e4d3e1a52972f161d056f188:small.en": {
+   "text": "Your move, new guy.",
+   "words": [
+    {
+     "w": "Your",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.772
+    },
+    {
+     "w": "move,",
+     "start": 0.22,
+     "end": 0.54,
+     "p": 0.985
+    },
+    {
+     "w": "new",
+     "start": 0.72,
+     "end": 0.8,
+     "p": 0.968
+    },
+    {
+     "w": "guy.",
+     "start": 0.8,
+     "end": 1.06,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:22 AM MT",
+   "file": "out/work/sound/rest-cuts/A3.02.take1/A3.02.wav"
   }
  },
  "rows": {
@@ -20137,6 +20201,50 @@
     ],
     "got": [
      "raise"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:22 AM MT"
+  },
+  "A3.02": {
+   "id": "A3.02",
+   "piece": "rest9",
+   "take": "A3.02.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Your move, new guy.",
+   "cut": {
+    "file": "audio/voice/source/A3.02.take1.wav",
+    "start": 0.19,
+    "end": 1.6
+   },
+   "sha256": "f1ce278bec11f296",
+   "first": {
+    "model": "small.en",
+    "heard": "Your move, new guy.",
+    "pass": true,
+    "want": [
+     "your",
+     "move",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "your",
+     "move",
+     "new",
+     "guy"
     ],
     "missing": [],
     "twice": [],

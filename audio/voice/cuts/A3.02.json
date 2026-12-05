@@ -1,0 +1,163 @@
+{
+ "id": "A3.02",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A3.02",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A3.02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[plain, a prompt] Your move, new guy.",
+ "scene": {
+  "file": "audio/voice/source/A3.02.take1.wav",
+  "start": 0.19,
+  "end": 1.6
+ },
+ "seconds": 1.41,
+ "words": {
+  "start": 0.05,
+  "end": 1.41
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.05
+  },
+  {
+   "c": "Y",
+   "start": 0.05,
+   "end": 0.09
+  },
+  {
+   "c": "o",
+   "start": 0.09,
+   "end": 0.13
+  },
+  {
+   "c": "u",
+   "start": 0.13,
+   "end": 0.17
+  },
+  {
+   "c": "r",
+   "start": 0.17,
+   "end": 0.21
+  },
+  {
+   "c": " ",
+   "start": 0.21,
+   "end": 0.29
+  },
+  {
+   "c": "m",
+   "start": 0.29,
+   "end": 0.37
+  },
+  {
+   "c": "o",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "c": "v",
+   "start": 0.45,
+   "end": 0.53
+  },
+  {
+   "c": "e",
+   "start": 0.53,
+   "end": 0.61
+  },
+  {
+   "c": ",",
+   "start": 0.61,
+   "end": 0.65
+  },
+  {
+   "c": " ",
+   "start": 0.65,
+   "end": 0.69
+  },
+  {
+   "c": "n",
+   "start": 0.69,
+   "end": 0.717
+  },
+  {
+   "c": "e",
+   "start": 0.717,
+   "end": 0.743
+  },
+  {
+   "c": "w",
+   "start": 0.743,
+   "end": 0.77
+  },
+  {
+   "c": " ",
+   "start": 0.77,
+   "end": 0.85
+  },
+  {
+   "c": "g",
+   "start": 0.85,
+   "end": 0.93
+  },
+  {
+   "c": "u",
+   "start": 0.93,
+   "end": 1.05
+  },
+  {
+   "c": "y",
+   "start": 1.05,
+   "end": 1.17
+  },
+  {
+   "c": ".",
+   "start": 1.17,
+   "end": 1.41
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Your",
+   "start": 0.05,
+   "end": 0.21
+  },
+  {
+   "w": "move,",
+   "start": 0.29,
+   "end": 0.61
+  },
+  {
+   "w": "new",
+   "start": 0.69,
+   "end": 0.77
+  },
+  {
+   "w": "guy.",
+   "start": 0.85,
+   "end": 1.17
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"guy.\" (score 0, at 1.128 to 1.188 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f1ce278bec11f296",
+  "sound": {
+   "from": 0.03,
+   "to": 1.29
+  },
+  "firstWordAfterSound": 0.02
+ }
+}
