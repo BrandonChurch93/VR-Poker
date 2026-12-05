@@ -314,6 +314,14 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     lamp.target.position.copy(lamp.position).add(down);
     lamp.intensity = live.lamp;
     lamp.castShadow = live.lamp > 0;
+    const lampShadowPx = frame.tier === "rough" ? 1024 : g.lamp.shadowMapPx;
+    if (lamp.shadow.mapSize.width !== lampShadowPx || lamp.shadow.mapSize.height !== lampShadowPx) {
+      lamp.shadow.mapSize.set(lampShadowPx, lampShadowPx);
+      if (lamp.shadow.map) {
+        lamp.shadow.map.dispose();
+        lamp.shadow.map = null;
+      }
+    }
     wide.position.copy(lamp.position);
     wide.target.position.copy(lamp.target.position);
     wide.intensity = live.wide;
@@ -363,21 +371,54 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           if (!mat || handSeen.has(mat)) continue;
           handSeen.add(mat);
           handTaggedCount++;
+          const hasPartAttr = Boolean(m.geometry?.attributes?._part);
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
-          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|handFillV1`;
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|handFillV1${hasPartAttr ? "|sleeveV1" : ""}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHandFillColor = uHandFillColor;
-            shader.fragmentShader = shader.fragmentShader
-              .replace(
-                "#include <common>",
-                "#include <common>\nuniform vec3 uHandFillColor;",
-              )
-              .replace(
-                "#include <lights_fragment_end>",
-                "#include <lights_fragment_end>\n{\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);\n  float hfView = clamp(normal.z, 0.0, 1.0);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));\n}",
-              );
+            if (hasPartAttr) {
+              shader.vertexShader = shader.vertexShader
+                .replace("#include <common>", "#include <common>\nattribute float _part;\nvarying float vHandPart;")
+                .replace("#include <begin_vertex>", "#include <begin_vertex>\nvHandPart = _part;");
+              shader.fragmentShader = shader.fragmentShader
+                .replace("#include <common>", "#include <common>\nuniform vec3 uHandFillColor;\nvarying float vHandPart;")
+                .replace(
+                  "#include <map_fragment>",
+                  `#include <map_fragment>
+if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.0001) {
+  float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), 0.18) * vec3(1.65, 2.20, 2.00);
+}`,
+                )
+                .replace(
+                  "#include <lights_fragment_end>",
+                  `#include <lights_fragment_end>
+{
+  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));
+  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);
+  float hfView = clamp(normal.z, 0.0, 1.0);
+  if (vHandPart > 0.5 && vHandPart < 1.5) {
+    float lampOn = step(0.0001, dot(uHandFillColor, vec3(1.0)));
+    vec3 cuffFill = vec3(0.19, 0.27, 0.38) * lampOn;
+    reflectedLight.indirectDiffuse += diffuseColor.rgb * cuffFill * (0.45 + 0.55 * hfShadow) * (0.55 + 0.45 * hfView);
+  } else {
+    reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));
+  }
+}`,
+                );
+            } else {
+              shader.fragmentShader = shader.fragmentShader
+                .replace(
+                  "#include <common>",
+                  "#include <common>\nuniform vec3 uHandFillColor;",
+                )
+                .replace(
+                  "#include <lights_fragment_end>",
+                  "#include <lights_fragment_end>\n{\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);\n  float hfView = clamp(normal.z, 0.0, 1.0);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));\n}",
+                );
+            }
           };
           mat.needsUpdate = true;
         }
