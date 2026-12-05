@@ -33,7 +33,7 @@ import { fileURLToPath } from "node:url";
 import { startNight } from "../../../../src/capture/worldtake";
 import { config } from "../../../../src/core/config";
 import { stillInputs } from "../../../../src/core/world";
-import { SHOP_CAP, SHOP_CAP_VIEW_DEGREES } from "../../../../src/shop/cap";
+import { SHOP_CAP, SHOP_CAP_VIEW_DEGREES, SHOP_WAIT_LIMIT_SECONDS } from "../../../../src/shop/cap";
 import { SHOP_ITEMS } from "../../../../src/shop/catalog";
 import { readTheList } from "../../../../src/sound/testing/listread";
 
@@ -93,7 +93,7 @@ const sweepYaw = (tick: number): number => {
   return Math.max(0, SWEEP.yaw - (t - SWEEP.rest - turn - SWEEP.away + 1) * SWEEP.step);
 };
 
-interface OrderRow { orderId: string; left: null | { tick: number; from: string; playerDollars: number; priceDollars: number; nightOver: boolean; events: string[] }; uid: string; item: string; pressedTick: number; waitTicks: number; servedTick: number | null; byFloor: boolean; stillWaiting: boolean; dropped: boolean; lastPhase: string; lastTick: number }
+interface OrderRow { orderId: string; left: null | { tick: number; from: string; playerDollars: number; priceDollars: number; nightOver: boolean; events: string[] }; uid: string; item: string; pressedTick: number; waitTicks: number; servedTick: number | null; byFloor: boolean; stillWaiting: boolean; dropped: boolean; lastPhase: string; lastTick: number; heldTicks: number; paidWaitTicks: number; reachTick: number | null; byGuard: boolean }
 interface NightRow { seed: number; ticks: number; over: boolean; presses: number; orders: OrderRow[]; mostStanding: number; mostByFloor: number; headYawMoved: number; refusedSpends: number; named: number; namedThings: number; nearestNamedDegrees: number | null }
 
 const read = await readTheList();
@@ -131,8 +131,12 @@ for (const seed of NIGHTS.seeds) {
     tick = world.tick - night.startTick;
     for (const o of shop.buying.queue) {
       let row = orders.get(o.orderId);
-      if (!row) { row = { orderId: o.orderId, left: null, uid: o.uid, item: o.itemId, pressedTick: tick, waitTicks: 0, servedTick: null, byFloor: false, stillWaiting: false, dropped: false, lastPhase: o.phase, lastTick: tick }; orders.set(o.orderId, row); }
+      if (!row) { row = { orderId: o.orderId, left: null, uid: o.uid, item: o.itemId, pressedTick: tick, waitTicks: 0, servedTick: null, byFloor: false, stillWaiting: false, dropped: false, lastPhase: o.phase, lastTick: tick, heldTicks: 0, paidWaitTicks: 0, reachTick: null, byGuard: false }; orders.set(o.orderId, row); }
       if (o.phase === "waiting") row.waitTicks += 1;
+      // the guard (B907, 2a): the ticks an order is `queued` or `waiting`, the ticks it waits paid for, the tick its reach begins
+      if (o.phase === "queued" || o.phase === "waiting") row.heldTicks += 1;
+      if (o.phase === "waiting" && o.paid) row.paidWaitTicks += 1;
+      if (o.phase === "reaching_under" && row.reachTick === null) row.reachTick = tick;
       row.lastPhase = o.phase; row.lastTick = tick;
     }
     // an order that is in the queue no more: served if it left from `sliding`, dropped otherwise
@@ -160,6 +164,8 @@ for (const seed of NIGHTS.seeds) {
     const q = world.hands.head.q;
     headYawMoved = Math.max(headYawMoved, (2 * Math.acos(Math.min(1, Math.abs(q[0] * yaw0[0] + q[1] * yaw0[1] + q[2] * yaw0[2] + q[3] * yaw0[3]))) * 180) / Math.PI);
   }
+  const byGuard = new Set(shop.fullOrders.map((f) => f.orderId));
+  for (const row of orders.values()) row.byGuard = byGuard.has(row.orderId);
   const inQueue = new Map(shop.buying.queue.map((o) => [o.orderId, o.phase]));
   for (const row of orders.values()) row.stillWaiting = inQueue.get(row.orderId) === "waiting";
   nights.push({ seed, ticks: tick, over: world.game.over, presses, orders: [...orders.values()], mostStanding, mostByFloor, headYawMoved: +headYawMoved.toFixed(1), refusedSpends, named, namedThings, nearestNamedDegrees: nearestNamed === null ? null : +(nearestNamed as number).toFixed(1) });
@@ -176,6 +182,9 @@ const summary = {
   orders: all.length, served: served.length, dropped: all.filter((o) => o.dropped).length, stillWaitingAtTheEnd: still.length,
   droppedLastSeen: nights.flatMap((n) => n.orders.filter((o) => o.dropped).map((o) => `seed ${n.seed} ${o.item} ${o.lastPhase} on tick ${o.lastTick} of ${n.ticks}, waited ${secs(o.waitTicks)} s, the player's dollars ${o.left?.playerDollars} against the price ${o.left?.priceDollars}${o.left?.nightOver ? ", the night over" : ""}`)).join("; "),
   droppedWithDollarsShort: all.filter((o) => o.dropped && o.left !== null && !o.left.nightOver && o.left.playerDollars < o.left.priceDollars).length,
+  droppedByTheGuard: all.filter((o) => o.byGuard).length,
+  droppedByTheGuardEach: nights.flatMap((n) => n.orders.filter((o) => o.byGuard).map((o) => `seed ${n.seed} ${o.item}: in the queue from tick ${o.pressedTick}, gone on tick ${o.left?.tick}, ${o.heldTicks} ticks queued or waiting`)),
+  guard: { limitSeconds: SHOP_WAIT_LIMIT_SECONDS, longestQueuedOrWaitingTicks: Math.max(0, ...all.map((o) => o.heldTicks)), paidAndWaited: all.filter((o) => o.paidWaitTicks > 0).map((o) => `${o.item}: ${o.paidWaitTicks} ticks paid for and waiting, reach ${o.reachTick === null ? "never" : `${o.reachTick - o.pressedTick} ticks after it came into the queue`}`) },
   droppedAtTheNightsEnd: all.filter((o) => o.dropped && o.left !== null && o.left.nightOver).length,
   waitedAndNeverServed: nights.flatMap((n) => n.orders.filter((o) => o.servedTick === null && o.waitTicks > 0).map((o) => `seed ${n.seed} ${o.item}: pressed on tick ${o.pressedTick}, waiting ${secs(o.waitTicks)} s, last seen ${o.lastPhase} on tick ${o.lastTick} of ${n.ticks}${o.left?.nightOver ? " (the night's last tick)" : ""}`)),
   queuedBehindAndNeverServed: nights.map((n) => n.orders.filter((o) => o.servedTick === null && o.waitTicks === 0).length),
@@ -199,9 +208,10 @@ const md = [
   `The wait of a served order, seconds: median ${summary.waitSecondsPerServedOrder.median}, 9 in 10 ${summary.waitSecondsPerServedOrder.nineInTen}, longest ${summary.waitSecondsPerServedOrder.longest}.`,
   `Of the served orders that waited, seconds: median ${summary.waitSecondsOfThoseThatWaited.median}, 9 in 10 ${summary.waitSecondsOfThoseThatWaited.nineInTen}, longest ${summary.waitSecondsOfThoseThatWaited.longest}.`,
   `Orders that waited and were never served: ${summary.waitedAndNeverServed.join("; ") || "none"}. Orders never served that did not wait themselves (in the queue behind, first in first out), a night: ${summary.queuedBehindAndNeverServed.join(", ")}.`,
+  `The guard (${SHOP_WAIT_LIMIT_SECONDS} s from the press; an order is in the queue from the tick after its press): orders it dropped ${summary.droppedByTheGuard} (${summary.droppedByTheGuardEach.join("; ") || "none"}). The longest any order was queued or waiting, served or not: ${summary.guard.longestQueuedOrWaitingTicks} ticks. Orders that waited paid for: ${summary.guard.paidAndWaited.join("; ") || "none"}.`,
   `Still waiting on the last tick, seconds so far: ${summary.stillWaitingSecondsSoFar.join(", ") || "none"}.`,
   `Most bought things standing at once ${summary.mostStanding}; most orders by the floor at once ${summary.mostByFloor}.`,
-  `Orders named to go for room: ${summary.ordersNamedToGo}; the nearest of their things to straight ahead of the head on the tick it was named: ${summary.nearestNamedDegrees ?? "none"} degrees (a thing within ${SHOP_CAP_VIEW_DEGREES} degrees is not named).`,
+  `Orders named to go for room: ${summary.ordersNamedToGo}; the nearest of their things to straight ahead of the head on the tick it was named: ${summary.nearestNamedDegrees ?? "none"} degrees (a thing within ${SHOP_CAP_VIEW_DEGREES} degrees is not named, but for an order paid for and past the guard's limit).`,
   "",
   "| seed | ticks played | night over | presses | orders | served | dropped | still waiting | by the floor | waited (s, each served order that waited) | most standing | most by the floor | the head turned at most (degrees) | spends refused | orders named to go | their things | the nearest of them to straight ahead (degrees) |",
   "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
