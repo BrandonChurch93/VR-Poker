@@ -41,6 +41,19 @@ export interface HandMove {
   /** Where the thing lies before the move and where it lands, in the room, in metres. */
   from: Vec3;
   to: Vec3;
+  /**
+   * The `from` of the highest thing of this one move (the stacks of one push, one pot, one top up: the same on
+   * every thing of the move; of two as high, the first to go). `moveOf` always gives it: a thing whose move
+   * has no other thing, or that was stamped alone, has its own `from`. A move made by hand (a test) may leave
+   * it out. (Asked for by the men's builder, Dec 5, 2026: how far the hand's way in is hangs on the highest.)
+   */
+  top?: Vec3;
+  /**
+   * How much of a way from a man's hand the thing gives up in a tick while it goes, metres (a card that left
+   * his fan onto a path: cards.ts, `rideOn` writes `mvRide`), or absent. A thing that goes alone from where it
+   * lay goes that much slower, so the two together are no longer in a tick than the go alone is.
+   */
+  ride?: number;
   /** His action as world.men had it on `first`: its name, its variant and the tick it began. The giver finds its clip by these. */
   action: string;
   variant: number;
@@ -72,6 +85,8 @@ export const STEPS = {
   goFirstStepM: 0.05,
   /** A thing whose man's action was cut before the hand had it goes alone, in a slide of this long or longer, in seconds. */
   aloneLeastSeconds: 0.2,
+  /** A thing that goes alone with a way from a hand still on it (`HandMove.ride`) starts no slower than this, in metres a tick. */
+  goLeastFirstStepM: 0.01,
 } as const;
 
 const givers = new Map<ManName, StepsGiver>();
@@ -98,7 +113,7 @@ const asked = new Map<string, HandSteps | null>();
 // Everything of a move a giver may read but `cutAt` (it must answer the same after a cut): two moves of two
 // nights played in one process that share a thing, a tick and an action's start are still two moves when
 // his action, its variant or the places differ (the lead's B844, 1).
-const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}`;
+const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}`;
 /** A new night begins (the table's `init`): no answer of the night before is kept. The givers stay. */
 export const forgetSteps = () => {
   asked.clear();
@@ -137,7 +152,14 @@ const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const far = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 /** How many ticks a thing takes from `a` to `b` when it starts at `goFirstStepM` a tick and slows evenly to a stop: its first step is its longest. */
-const goTicks = (a: Vec3, b: Vec3, least = 1): number => Math.max(least, Math.ceil((2 * far(a, b)) / STEPS.goFirstStepM));
+const goTicks = (a: Vec3, b: Vec3, least = 1, firstStepM: number = STEPS.goFirstStepM): number => Math.max(least, Math.ceil((2 * far(a, b)) / firstStepM));
+/**
+ * The first step of a thing that goes alone from where it lay (its hand never had it: `leaves` before the
+ * touch): `goFirstStepM` less what it gives up of a way from a hand in the same tick (`move.ride`), and
+ * `goLeastFirstStepM` at the least. A thing that goes on from a hand has no such way left on it.
+ */
+const firstStepOf = (move: Readonly<HandMove>, steps: HandSteps, leaves: number): number =>
+  leaves < steps.touch && typeof move.ride === "number" && move.ride > 0 ? Math.max(STEPS.goLeastFirstStepM, STEPS.goFirstStepM - move.ride) : STEPS.goFirstStepM;
 /** Where it is `n` ticks into such a way of `ticks` ticks. */
 const goAt = (a: Vec3, b: Vec3, n: number, ticks: number): Vec3 => {
   const u = Math.min(1, Math.max(0, n / ticks));
@@ -168,7 +190,7 @@ export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: nu
   // It goes on: from the hand at the let go, or alone from where it was when his action was cut.
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
-  const ticks = goTicks(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz));
+  const ticks = goTicks(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves));
   const n = tick - leaves;
   return n >= ticks ? { p: [move.to[0], move.to[1], move.to[2]], part: "landed" } : { p: goAt(at, move.to, n, ticks), part: "goes" };
 };
@@ -178,7 +200,7 @@ export const landingTickOf = (move: Readonly<HandMove>, steps: HandSteps, tickHz
   const cut = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : null;
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
-  return leaves + goTicks(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz));
+  return leaves + goTicks(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves));
 };
 
 // ---- the stamp: what the world keeps of a move, on the thing itself (world.things is the table's) ----
@@ -200,7 +222,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvKnown", "mvCut", "mvAlone"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvKnown", "mvCut", "mvAlone", "mvRide"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -223,6 +245,26 @@ export const stampMove = (t: Thing, by: MoveBy, tick: number) => {
   // A stack that is not on the table yet (he pulls out more money for this move: money.ts, pushToPot and
   // bringStacks make it at his hand's place, in the air): it is not drawn standing there (B844, 2).
   if (t.kind === "stack" && t.where === "man") t.data.mvFromHand = true;
+};
+
+/**
+ * The things of one move, all stamped: each is given the place of the highest of them before the move
+ * (`mvTx, mvTy, mvTz`; of two as high, the one that goes first), which `moveOf` gives as `top`. Called where
+ * the table starts the things of one move on their ways (money.ts).
+ */
+export const stampTop = (things: readonly Thing[]) => {
+  let top: Thing | null = null;
+  for (const t of things) {
+    if (typeof t.data.mvSeat !== "string") continue;
+    if (!top || Number(t.data.mvFy) > Number(top.data.mvFy) || (Number(t.data.mvFy) === Number(top.data.mvFy) && Number(t.data.mvNth) < Number(top.data.mvNth))) top = t;
+  }
+  if (!top) return;
+  for (const t of things) {
+    if (typeof t.data.mvSeat !== "string") continue;
+    t.data.mvTx = top.data.mvFx;
+    t.data.mvTy = top.data.mvFy;
+    t.data.mvTz = top.data.mvFz;
+  }
 };
 
 /**
@@ -305,6 +347,8 @@ export const aloneSteps = (move: Readonly<HandMove>, known: number): { move: Han
 export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
   const d = t.data;
   if (!d || typeof d.mvSeat !== "string" || typeof d.mvSince !== "number") return null;
+  const from: Vec3 = [Number(d.mvFx), Number(d.mvFy), Number(d.mvFz)];
+  const top: Vec3 = [Number(d.mvTx), Number(d.mvTy), Number(d.mvTz)];
   return {
     seat: d.mvSeat as ManName,
     kind: d.mvKind as HandMoveKind,
@@ -313,11 +357,13 @@ export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
     first: Number(d.mvFirst),
     nth: Number(d.mvNth),
     of: Number(d.mvOf),
-    from: [Number(d.mvFx), Number(d.mvFy), Number(d.mvFz)],
+    from,
     to,
+    top: typeof d.mvTx === "number" && top.every(Number.isFinite) ? top : [from[0], from[1], from[2]],
     action: String(d.mvAction),
     variant: Number(d.mvVariant),
     actionSince: d.mvSince,
     cutAt: typeof d.mvCut === "number" ? d.mvCut : null,
+    ...(typeof d.mvRide === "number" && d.mvRide > 0 ? { ride: d.mvRide } : {}),
   };
 };

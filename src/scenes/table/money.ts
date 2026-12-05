@@ -12,7 +12,7 @@ import { LINE, SEATS, TABLE, moneySpots, type Flat } from "./layout";
 import { kindOf, qLying } from "./kinds";
 import { layAt, makeThing } from "./things";
 import { holdPointOf, startPath } from "./cards";
-import type { MoveBy } from "./handsteps";
+import { stampTop, type MoveBy } from "./handsteps";
 
 const game = config.game;
 
@@ -107,6 +107,7 @@ export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName,
     startPath(t, spot.at, qLying(spot.yaw), tick, clock, { delayTicks: 1 + n * 4, waitsWith: "man", ...(by ? { by: { ...by, nth: n, of: count } } : {}) });
     out.push(t);
   }
+  if (by) stampTop(out);
   return out;
 };
 
@@ -134,6 +135,7 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   // From the top of the piles down: the highest first.
   const take = loose().sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1)).slice(0, stacks);
   take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : undefined));
+  if (by) stampTop(take);
   return take;
 };
 
@@ -200,5 +202,6 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   const byHeight = sends.map((s, i) => ({ s, i })).sort((a, b) => b.s.t.p[1] - a.s.t.p[1] || a.i - b.i);
   byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
   if (by) for (const t of went) t.data.mvOf = went.length;
+  if (by) stampTop(went);
   return stacks - left;
 };
