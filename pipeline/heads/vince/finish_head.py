@@ -201,7 +201,8 @@ for g in SC["grooves"]["lines"]:
     if g["name"] in RF["notFor"]:
         continue
     for sgn in ((1, -1) if g["both"] else (1,)):
-        near = np.minimum(near, _seg_dist(xz_all, np.array(g["pts"], dtype=float) * 1e-3 * np.array([sgn, 1])))
+        # a groove with finerMm has a band of its own: its distances are counted as shares of that band
+        near = np.minimum(near, _seg_dist(xz_all, np.array(g["pts"], dtype=float) * 1e-3 * np.array([sgn, 1])) * (RF["bandM"] / (g["finerMm"] * 1e-3) if "finerMm" in g else 1.0))
 for dm in SC["domes"]["spots"] + SC["lobes"]["spots"]:
     if not dm.get("finer", True):                    # a soft rim needs no finer skin
         continue
@@ -524,7 +525,8 @@ def fold_row(pts, mid, ok):
 
 
 def fold_move(xz, pts, F, lip):
-    """lip: True for the points on the line. Returns the move in the front view (metres, x and z), the move back, and s."""
+    """lip: True for the points on the line. Returns the move in the front view (metres, x and z), the move back, s,
+    the place along the line and the line's length."""
     m = np.array(F["mid"], dtype=float) * 1e-3
     S, Dir, Al, total = fold_field(xz, pts, m)
     S = np.where(lip, 0.0, S)
@@ -534,7 +536,7 @@ def fold_move(xz, pts, F, lip):
     s2 = np.where(S <= 0, S, np.where(S < ga, l0 + (l1 - l0) * S / ga, np.interp(S, [ga, so], [l1, so])))
     s2 = np.where(S > so, S, s2)
     ends = smooth(0.0, F["endFadeMm"] * 1e-3, np.minimum(Al, total - Al))
-    return Dir * ((s2 - S) * ends)[:, None], F["deepMm"] * 1e-3 * back * ends, S
+    return Dir * ((s2 - S) * ends)[:, None], F["deepMm"] * 1e-3 * back * ends, S, Al, total
 
 
 fold_xz = np.zeros((len(V), 2)); fold_y = np.zeros(len(V)); FOLDS = []
@@ -610,10 +612,13 @@ if FOLDS:
         row, cut, most = fold_row(pts, np.array(F_["mid"], dtype=float) * 1e-3, _ok)
         lipm = np.zeros(len(V), dtype=bool); lipm[row] = True
         fi = np.where(_ok)[0]
-        mv, bk, S_ = fold_move(V[fi][:, [0, 2]], pts, F_, lipm[fi])
+        mv, bk, S_, Al_, tot_ = fold_move(V[fi][:, [0, 2]], pts, F_, lipm[fi])
         fold_xz[fi] += mv; fold_y[fi] += bk
         # the clay is darkest on the fold's floor, which lies on the lid's side of the line
-        _b = np.where(S_ <= 0, np.exp(-(S_ / (F_["riseMm"] * 1e-3)) ** 2), 0.0) * (bk > 0)
+        _b = bk / (F_["deepMm"] * 1e-3)                                  # 1 on the foot, falling as the lid comes forward and toward the fold's ends
+        # and a share of it on the hood's lip, which the fold's own shadow reaches (F2: the hood is darker just over the crease)
+        _ends = smooth(0.0, F_["endFadeMm"] * 1e-3, np.minimum(Al_, tot_ - Al_))
+        _b = np.maximum(_b, F_.get("lipTint", 0.0) * _ends * np.where(S_ > 0, np.exp(-(S_ / (F_["gatherMm"] * 1e-3)) ** 2), 0.0))
         bed[fi] = np.maximum(bed[fi], _b * min(1.0, g["depth"] / 3.0))
         if "tint" in g:
             tint[fi] = np.maximum(tint[fi], _b[:, None] * np.array(g["tint"])[None])
