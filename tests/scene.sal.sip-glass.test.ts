@@ -251,11 +251,11 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
       tableSystem.draw!(world, frame(tick));
       expect(dist3(readDrawnPos("every glass", "glass.Sal"), restP)).toBe(0);
 
-      // 2. Peak sip on sip.1@20, sip.2@32, sip.3@16: both glass and liquid lifted > 0.30 m above felt
+      // 2. Peak sip on sip.1@22, sip.2@32, sip.3@23: both glass and liquid lifted > 0.22 m above rest
       for (const [variant, step, totalSteps] of [
-        [0, 20, 60],
-        [1, 32, 72],
-        [2, 16, 42],
+        [0, 22, 63],
+        [1, 32, 75],
+        [2, 23, 46],
       ] as const) {
         world.men.Sal.action = "sip";
         world.men.Sal.variant = variant;
@@ -272,11 +272,11 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
         expect(dist3(glassP, liquidP), `sip.${variant + 1}@${step} liquid inside glass`).toBeLessThan(0.03);
       }
 
-      // 3. Return to table on sip.1@42, sip.2@54, sip.3@25: glass back at exact table rest (0.00 mm)
+      // 3. Return to table on sip.1@45, sip.2@57, sip.3@32: glass back at exact table rest (0.00 mm)
       for (const [variant, backStep, totalSteps] of [
-        [0, 42, 60],
-        [1, 54, 72],
-        [2, 25, 42],
+        [0, 45, 63],
+        [1, 57, 75],
+        [2, 32, 46],
       ] as const) {
         world.men.Sal.action = "sip";
         world.men.Sal.variant = variant;

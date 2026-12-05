@@ -9,21 +9,21 @@
     },
     "sal.action.sip.1": {
       "hand": "R",
-      "out": 10,
-      "back": 43,
-      "steps": 60
+      "out": 12,
+      "back": 46,
+      "steps": 63
     },
     "sal.action.sip.2": {
       "hand": "R",
-      "out": 10,
-      "back": 55,
-      "steps": 72
+      "out": 12,
+      "back": 58,
+      "steps": 75
     },
     "sal.action.sip.3": {
       "hand": "R",
-      "out": 10,
-      "back": 26,
-      "steps": 42
+      "out": 13,
+      "back": 33,
+      "steps": 46
     }
   }
 }

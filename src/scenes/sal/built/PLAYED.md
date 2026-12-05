@@ -83,9 +83,9 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | action lean in #0 | UNKNOWN | `sal.action.look-at-the-player.1` | 36 | 2.40 | 1.00 | leans in across the table (the body's part; the head is aimed live) | not ruled which: the puppet has 1 of it, the file has 3 of sal.action.look-at-the-player. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. Number 1 plays until it is ruled |
 | action nod #0 | NONE |  |  |  | 0.80 |  | parts.ts names no part for this action |
 | action good night #0 | NONE |  |  |  | 2.00 |  | parts.ts names no part for this action |
-| action sip #0 | PLAYS | `sal.action.sip.1` | 60 | 4.00 | 2.20 | lays his cards down, takes the glass and takes the cigar out, a sip, holds the glass before his chest a moment, puts both back, takes his cards | variant v plays sal.action.sip.<v + 1> (3 and 3) |
-| action sip #1 | PLAYS | `sal.action.sip.2` | 72 | 4.80 | 2.20 | cigar out, swirls the glass, then a long sip | variant v plays sal.action.sip.<v + 1> (3 and 3) |
-| action sip #2 | PLAYS | `sal.action.sip.3` | 42 | 2.80 | 2.20 | cigar out, a quick one: the glass up and he throws it back, his trunk going back with it | variant v plays sal.action.sip.<v + 1> (3 and 3) |
+| action sip #0 | PLAYS | `sal.action.sip.1` | 63 | 4.20 | 2.20 | lays his cards down, takes the glass and takes the cigar out, a sip, holds the glass before his chest a moment, puts both back, takes his cards | variant v plays sal.action.sip.<v + 1> (3 and 3) |
+| action sip #1 | PLAYS | `sal.action.sip.2` | 75 | 5.00 | 2.20 | cigar out, swirls the glass, then a long sip | variant v plays sal.action.sip.<v + 1> (3 and 3) |
+| action sip #2 | PLAYS | `sal.action.sip.3` | 46 | 3.07 | 2.20 | cigar out, a quick one: the glass up and he throws it back, his trunk going back with it | variant v plays sal.action.sip.<v + 1> (3 and 3) |
 | action puff his cigar #0 | PLAYS | `sal.action.idle-at-the-table.1` | 44 | 2.93 | 2.00 | idle: a puff on the cigar: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md) | explicitly mapped to sal.action.idle-at-the-table.1 (actions.json shows: ["puff his cigar"]) |
 | action puff his cigar #1 | PLAYS | `sal.action.idle-at-the-table.4` | 54 | 3.60 | 2.00 | idle: a long deep puff on the cigar (kit/14-FACES.md: "puffs are a face and chest action"): he sits up as he draws, his chest and both shoulders rise high and hold, then he lets it out forward and low; his hands stay at home and the cigar stays in his mouth (the puff itself is the face's). Slower than his tell (kit/02-SUBJECT.md: "He puffs faster when he is bluffing") | explicitly mapped to sal.action.idle-at-the-table.4 (actions.json shows: ["puff his cigar"]) |
 | action puff his cigar #2 | PLAYS | `sal.action.idle-at-the-table.5` | 46 | 3.07 | 2.00 | idle: two slow puffs with a turn (kit/14-FACES.md: "puffs are a face and chest action"; "One cigar in the corner of his mouth"): his trunk turns a little and his right shoulder rises with each draw, a long one and a shorter one; his hands stay at home and the cigar stays in his mouth (the puff itself is the face's). Each draw is held 8 steps or more; in his tell a draw is held 2 (kit/02-SUBJECT.md: "He puffs faster when he is bluffing") | explicitly mapped to sal.action.idle-at-the-table.5 (actions.json shows: ["puff his cigar"]) |
@@ -205,9 +205,9 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | `sal.action.pull-in-the-pot.1` | 34 | action pull in the pot #0 | in his mouth | both arms out, rakes it home |
 | `sal.action.pull-in-the-pot.2` | 43 | action pull in the pot #1 | in his mouth | one arm, two pulls |
 | `sal.action.pull-in-the-pot.3` | 44 | action pull in the pot #2 | in his mouth | both arms, rakes it home and pats the pile |
-| `sal.action.sip.1` | 60 | action sip #0 | hand R from step 10, mouth from step 43 | lays his cards down, takes the glass and takes the cigar out, a sip, holds the glass before his chest a moment, puts both back, takes his cards |
-| `sal.action.sip.2` | 72 | action sip #1 | hand R from step 10, mouth from step 55 | cigar out, swirls the glass, then a long sip |
-| `sal.action.sip.3` | 42 | action sip #2 | hand R from step 10, mouth from step 26 | cigar out, a quick one: the glass up and he throws it back, his trunk going back with it |
+| `sal.action.sip.1` | 63 | action sip #0 | hand R from step 12, mouth from step 46 | lays his cards down, takes the glass and takes the cigar out, a sip, holds the glass before his chest a moment, puts both back, takes his cards |
+| `sal.action.sip.2` | 75 | action sip #1 | hand R from step 12, mouth from step 58 | cigar out, swirls the glass, then a long sip |
+| `sal.action.sip.3` | 46 | action sip #2 | hand R from step 13, mouth from step 33 | cigar out, a quick one: the glass up and he throws it back, his trunk going back with it |
 | `sal.action.lean-back.1` | 42 | action lean back #0 | in his mouth | leans back, hands at the table's edge |
 | `sal.action.lean-back.2` | 49 | action lean back #1 | in his mouth | leans back, hands on his belly |
 | `sal.action.lean-back.3` | 44 | action lean back #2 | in his mouth | leans back, his right hand at his lapel |
@@ -516,9 +516,9 @@ performance are in seconds.json beside this file, for the puppet to read (the le
 
 | Row of the game | Performance | Seconds in the file | Seconds of the puppet's action | Today |
 | --- | --- | --- | --- | --- |
-| action sip #0 | `sal.action.sip.1` | 4.00 | 2.20 | cut 1.80 s before its end |
-| action sip #1 | `sal.action.sip.2` | 4.80 | 2.20 | cut 2.60 s before its end |
-| action sip #2 | `sal.action.sip.3` | 2.80 | 2.20 | cut 0.60 s before its end |
+| action sip #0 | `sal.action.sip.1` | 4.20 | 2.20 | cut 2.00 s before its end |
+| action sip #1 | `sal.action.sip.2` | 5.00 | 2.20 | cut 2.80 s before its end |
+| action sip #2 | `sal.action.sip.3` | 3.07 | 2.20 | cut 0.87 s before its end |
 | action puff his cigar #0 | `sal.action.idle-at-the-table.1` | 2.93 | 2.00 | cut 0.93 s before its end |
 | action puff his cigar #1 | `sal.action.idle-at-the-table.4` | 3.60 | 2.00 | cut 1.60 s before its end |
 | action puff his cigar #2 | `sal.action.idle-at-the-table.5` | 3.07 | 2.00 | cut 1.07 s before its end |

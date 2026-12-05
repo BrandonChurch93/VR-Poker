@@ -29,9 +29,9 @@
   "sal.action.pull-in-the-pot.1": 34,
   "sal.action.pull-in-the-pot.2": 43,
   "sal.action.pull-in-the-pot.3": 44,
-  "sal.action.sip.1": 60,
-  "sal.action.sip.2": 72,
-  "sal.action.sip.3": 42,
+  "sal.action.sip.1": 63,
+  "sal.action.sip.2": 75,
+  "sal.action.sip.3": 46,
   "sal.action.lean-back.1": 42,
   "sal.action.lean-back.2": 49,
   "sal.action.lean-back.3": 44,
@@ -286,9 +286,9 @@
     null
    ],
    "sip": [
-    4,
-    4.8,
-    2.8
+    4.2,
+    5,
+    3.066667
    ],
    "puff his cigar": [
     2.933333,
