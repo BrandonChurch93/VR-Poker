@@ -1,0 +1,138 @@
+{
+ "id": "A7.08",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.08",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A7.08.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] Vince takes it.",
+ "scene": {
+  "file": "audio/voice/source/A7.08.take1.wav",
+  "start": 0.24,
+  "end": 1.32
+ },
+ "seconds": 1.08,
+ "words": {
+  "start": 0.08,
+  "end": 1.28
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.064,
+   "end": 0.08
+  },
+  {
+   "c": "V",
+   "start": 0.08,
+   "end": 0.2
+  },
+  {
+   "c": "i",
+   "start": 0.2,
+   "end": 0.23
+  },
+  {
+   "c": "n",
+   "start": 0.23,
+   "end": 0.26
+  },
+  {
+   "c": "c",
+   "start": 0.26,
+   "end": 0.29
+  },
+  {
+   "c": "e",
+   "start": 0.29,
+   "end": 0.32
+  },
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "t",
+   "start": 0.4,
+   "end": 0.464
+  },
+  {
+   "c": "a",
+   "start": 0.464,
+   "end": 0.528
+  },
+  {
+   "c": "k",
+   "start": 0.528,
+   "end": 0.592
+  },
+  {
+   "c": "e",
+   "start": 0.592,
+   "end": 0.656
+  },
+  {
+   "c": "s",
+   "start": 0.656,
+   "end": 0.72
+  },
+  {
+   "c": " ",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "c": "i",
+   "start": 0.8,
+   "end": 0.84
+  },
+  {
+   "c": "t",
+   "start": 0.84,
+   "end": 0.88
+  },
+  {
+   "c": ".",
+   "start": 0.88,
+   "end": 1.28
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Vince",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "w": "takes",
+   "start": 0.4,
+   "end": 0.72
+  },
+  {
+   "w": "it.",
+   "start": 0.8,
+   "end": 0.88
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2fb0cecd917221f8",
+  "sound": {
+   "from": 0.03,
+   "to": 0.96
+  },
+  "firstWordAfterSound": 0.05
+ }
+}

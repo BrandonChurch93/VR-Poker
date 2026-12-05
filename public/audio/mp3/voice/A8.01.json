@@ -1,0 +1,178 @@
+{
+ "id": "A8.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A8.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A8.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, flat] New guy's got nothing.",
+ "scene": {
+  "file": "audio/voice/source/A8.01.take1.wav",
+  "start": 0.14,
+  "end": 1.67
+ },
+ "seconds": 1.53,
+ "words": {
+  "start": 0.1,
+  "end": 1.78
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.092,
+   "end": 0.1
+  },
+  {
+   "c": "N",
+   "start": 0.1,
+   "end": 0.127
+  },
+  {
+   "c": "e",
+   "start": 0.127,
+   "end": 0.153
+  },
+  {
+   "c": "w",
+   "start": 0.153,
+   "end": 0.18
+  },
+  {
+   "c": " ",
+   "start": 0.18,
+   "end": 0.26
+  },
+  {
+   "c": "g",
+   "start": 0.26,
+   "end": 0.34
+  },
+  {
+   "c": "u",
+   "start": 0.34,
+   "end": 0.38
+  },
+  {
+   "c": "y",
+   "start": 0.38,
+   "end": 0.42
+  },
+  {
+   "c": "'",
+   "start": 0.42,
+   "end": 0.5
+  },
+  {
+   "c": "s",
+   "start": 0.5,
+   "end": 0.58
+  },
+  {
+   "c": " ",
+   "start": 0.58,
+   "end": 0.7
+  },
+  {
+   "c": "g",
+   "start": 0.7,
+   "end": 0.74
+  },
+  {
+   "c": "o",
+   "start": 0.74,
+   "end": 0.78
+  },
+  {
+   "c": "t",
+   "start": 0.78,
+   "end": 0.82
+  },
+  {
+   "c": " ",
+   "start": 0.82,
+   "end": 0.98
+  },
+  {
+   "c": "n",
+   "start": 0.98,
+   "end": 1.037
+  },
+  {
+   "c": "o",
+   "start": 1.037,
+   "end": 1.094
+  },
+  {
+   "c": "t",
+   "start": 1.094,
+   "end": 1.151
+  },
+  {
+   "c": "h",
+   "start": 1.151,
+   "end": 1.209
+  },
+  {
+   "c": "i",
+   "start": 1.209,
+   "end": 1.266
+  },
+  {
+   "c": "n",
+   "start": 1.266,
+   "end": 1.323
+  },
+  {
+   "c": "g",
+   "start": 1.323,
+   "end": 1.38
+  },
+  {
+   "c": ".",
+   "start": 1.38,
+   "end": 1.78
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.1,
+   "end": 0.18
+  },
+  {
+   "w": "guy's",
+   "start": 0.26,
+   "end": 0.58
+  },
+  {
+   "w": "got",
+   "start": 0.7,
+   "end": 0.82
+  },
+  {
+   "w": "nothing.",
+   "start": 0.98,
+   "end": 1.38
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "7351676bdfbed14f",
+  "sound": {
+   "from": 0.03,
+   "to": 1.41
+  },
+  "firstWordAfterSound": 0.07
+ }
+}

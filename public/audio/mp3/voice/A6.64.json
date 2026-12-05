@@ -1,0 +1,78 @@
+{
+ "id": "A6.64",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A6.64",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.64.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[sour, short] Fold.",
+ "scene": {
+  "file": "audio/voice/source/A6.64.take1.wav",
+  "start": 0.14,
+  "end": 1.35
+ },
+ "seconds": 1.21,
+ "words": {
+  "start": 0.42,
+  "end": 1.3
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.38,
+   "end": 0.42
+  },
+  {
+   "c": "F",
+   "start": 0.42,
+   "end": 0.54
+  },
+  {
+   "c": "o",
+   "start": 0.54,
+   "end": 0.66
+  },
+  {
+   "c": "l",
+   "start": 0.66,
+   "end": 0.78
+  },
+  {
+   "c": "d",
+   "start": 0.78,
+   "end": 0.9
+  },
+  {
+   "c": ".",
+   "start": 0.9,
+   "end": 1.3
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Fold.",
+   "start": 0.42,
+   "end": 0.9
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "64b3babc9a4b0e36",
+  "sound": {
+   "from": 0.03,
+   "to": 1.09
+  },
+  "firstWordAfterSound": 0.39
+ }
+}

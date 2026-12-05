@@ -1,0 +1,198 @@
+{
+ "id": "A9.03",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A9.03",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, no excuse] Nothing.",
+ "scene": {
+  "file": "audio/voice/source/A9.03.take1.wav",
+  "start": 1.24,
+  "end": 2.08
+ },
+ "seconds": 0.84,
+ "words": {
+  "start": 0.2,
+  "end": 0.6
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0,
+   "end": 0.2
+  },
+  {
+   "c": "N",
+   "start": 0.2,
+   "end": 0.257
+  },
+  {
+   "c": "o",
+   "start": 0.257,
+   "end": 0.314
+  },
+  {
+   "c": "t",
+   "start": 0.314,
+   "end": 0.371
+  },
+  {
+   "c": "h",
+   "start": 0.371,
+   "end": 0.429
+  },
+  {
+   "c": "i",
+   "start": 0.429,
+   "end": 0.486
+  },
+  {
+   "c": "n",
+   "start": 0.486,
+   "end": 0.543
+  },
+  {
+   "c": "g",
+   "start": 0.543,
+   "end": 0.6
+  },
+  {
+   "c": ".",
+   "start": 0.6,
+   "end": 0.84
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "halves": {
+  "decision": "M27",
+  "rule": "kit/addenda/009, section 6: the take holds the row's words twice with a measured silence between; it was cut at that silence at no cost",
+  "when": "Dec 5, 2026, 2:15:31 AM MT",
+  "takeBefore": "A9.03.take1",
+  "silence": {
+   "from": 0.95,
+   "to": 1.39
+  },
+  "kept": "second",
+  "lettersLieIn": "second",
+  "lettersInTake": {
+   "start": 1.44,
+   "end": 1.84
+  },
+  "timedAgain": false,
+  "other": {
+   "file": "audio/voice/cuts/other/A9.03.wav",
+   "start": 0.04,
+   "end": 1.1
+  },
+  "heard": {
+   "first": {
+    "small.en": "Nothing.",
+    "medium.en": "Nothing."
+   },
+   "second": {
+    "small.en": "Nothing.",
+    "medium.en": "Nothing."
+   }
+  },
+  "tried": [
+   "A9.03.take1"
+  ],
+  "b544": {
+   "rule": "the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT",
+   "firstTake": true,
+   "measures": {
+    "first": {
+     "sounds": 1,
+     "oneSound": true,
+     "quietBefore": 0.15,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 42.1,
+     "pitch": {
+      "ends": "down",
+      "semitones": -4.795926347270055,
+      "frames": 30,
+      "from": 0.285,
+      "to": 0.43,
+      "hzFrom": 118.04563022194021,
+      "hzTo": 89.48291182291257
+     },
+     "endsDownOrHeld": true,
+     "levelDb": -21.3
+    },
+    "second": {
+     "sounds": 1,
+     "oneSound": true,
+     "quietBefore": 0.15,
+     "quietAfter": 0.11,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 41.2,
+     "pitch": {
+      "ends": "down",
+      "semitones": -8.71735177583433,
+      "frames": 30,
+      "from": 1.48,
+      "to": 1.84,
+      "hzFrom": 102.00853036255103,
+      "hzTo": 61.653034944015985
+     },
+     "endsDownOrHeld": true,
+     "levelDb": -20.1
+    }
+   },
+   "rangeOfTheMan": {
+    "man": "Vince",
+    "lines": 35,
+    "min": -25.9,
+    "max": -16.9,
+    "lowest": "A10.38",
+    "highest": "A6.38"
+   },
+   "pitchNumbers": {
+    "frameSeconds": 0.04,
+    "hopSeconds": 0.005,
+    "minHz": 55,
+    "maxHz": 400,
+    "clarity": 0.5,
+    "silenceDbUnderPeak": 40,
+    "aroundMedian": 1.5,
+    "lastSeconds": 0.15,
+    "leastFrames": 6,
+    "holdsWithinSemitones": 1
+   },
+   "bothStretchesKept": [
+    "out/work/halves/A9.03.take1.first.wav",
+    "out/work/halves/A9.03.take1.second.wav"
+   ]
+  }
+ },
+ "wordTimes": [
+  {
+   "w": "Nothing.",
+   "start": 0.2,
+   "end": 0.6
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "5d6fecdcb8d3494f",
+  "sound": {
+   "from": 0.15,
+   "to": 0.73
+  },
+  "firstWordAfterSound": 0.05
+ }
+}

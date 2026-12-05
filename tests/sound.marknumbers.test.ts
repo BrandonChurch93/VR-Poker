@@ -1,0 +1,72 @@
+// The writer of the numbers two tests pin on the list of sound files (pipeline/sound/marknumbers.mjs `--write`).
+// The lead's rulings B544 (2a) and B565 (4), Dec 5, 2026: only the pinned numbers change; no assertion is removed,
+// loosened to a range, or skipped; the numbers go in the same commit as the list's change, with one line in the
+// commit's message saying why each number moved (before, after). Held here: the writer touches numbers and the ids
+// of the rows not passed and nothing else, on the two tests as they stand; it refuses a text it does not know.
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+// @ts-expect-error a plain module with no types
+import { writePins, pinsLine, pinnedNight, lateOfList, wordTimesOfList } from "../pipeline/sound/marknumbers.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const wordText = readFileSync(join(root, "tests/talk.wordtimes.test.ts"), "utf8");
+const listText = readFileSync(join(root, "tests/livesound.listread.test.ts"), "utf8");
+const pins = { rows: 901, passed: 892, kept: 887, notPassed: ["A5.07", "D1.13", "Z9.99"], late: 333, latePassed: 331, tick: 71234, soundRows: 2001 };
+// Every run of digits (with its commas) and every list of quoted ids becomes one mark: what is left is the text.
+const shape = (t: string) => t.replace(/\[(?:"[A-Z]\d+\.[\w.]+"(?:, )?)+\]/g, "[IDS]").replace(/\d[\d,]*/g, "N");
+
+describe("the pinned numbers of the list are written by a tool that changes numbers only (B544 (2a), B565 (4))", () => {
+  it("writes every pinned number into the two tests as they stand, and nothing but numbers and ids changes", () => {
+    const out = writePins(wordText, listText, pins);
+    expect(shape(out.wordText)).toBe(shape(wordText));
+    expect(shape(out.listText)).toBe(shape(listText));
+    expect(out.wordText).toContain("expect(passed.length).toBe(892);");
+    expect(out.wordText).toContain("expect(read).toEqual({ rows: 901, kept: 887 });");
+    expect(out.wordText).toContain('.sort()).toEqual(["A5.07", "D1.13", "Z9.99"]);');
+    expect(out.wordText).toContain('for (const id of ["A5.07", "C6.21", "D1.13", "Z9.99"]) expect(wordTimesOf(id)).toBeNull();');
+    expect(out.wordText).toContain("lateBy(item.timing!) > 0.1).length).toBe(333);");
+    expect(out.wordText).toContain("item.timing!.passed && lateBy(item.timing!) > 0.1).length).toBe(331);");
+    expect(out.listText).toContain('expect(first(list)).toContain("ends in tick 71234");');
+    expect(out.listText).toContain("seed 2: the list read ends in tick 71,234 with 2,001 sound rows;");
+    expect(pinnedNight(out.listText)).toEqual({ endedAt: 71234, rows: 2001 });
+    // The silent lengths' pins are not the list's: they stay.
+    expect(out.listText).toContain('expect(first(silent)).toContain("ends in tick 67059");');
+    // As many assertions after as before: none removed, none skipped, none turned into a range.
+    const count = (t: string, re: RegExp) => (t.match(re) ?? []).length;
+    for (const [a, b] of [[wordText, out.wordText], [listText, out.listText]]) {
+      expect(count(b, /expect\(/g)).toBe(count(a, /expect\(/g));
+      expect(count(b, /\.toBe\(|\.toEqual\(/g)).toBe(count(a, /\.toBe\(|\.toEqual\(/g));
+      expect(count(b, /\.skip|\.todo|toBeGreaterThan|toBeLessThan|toBeCloseTo/g)).toBe(count(a, /\.skip|\.todo|toBeGreaterThan|toBeLessThan|toBeCloseTo/g));
+    }
+  });
+
+  it("written twice with the same numbers, the texts do not move", () => {
+    const once = writePins(wordText, listText, pins);
+    const twice = writePins(once.wordText, once.listText, pins);
+    expect(twice).toEqual(once);
+  });
+
+  it("refuses a text where a pinned line is not found exactly once, and writes nothing", () => {
+    expect(() => writePins(wordText.replace("expect(passed.length).toBe(", "expect(passed.length).toBeGreaterThan("), listText, pins)).toThrow(/not found exactly once \(0\): passed/);
+    expect(() => writePins(wordText, listText.replace(/expect\(first\(list\)\)\.toContain\("ends in tick \d+"\);/, ""), pins)).toThrow(/the first line's tick/);
+  });
+
+  it("the commit's line names each number that moved, before and after, with its cause, and none that did not", () => {
+    const a = { ...pins, notPassed: ["A5.07", "D1.13"] };
+    const b = { ...pins, rows: 902, passed: 893, kept: 888, notPassed: ["A5.07", "D1.13"], tick: 71300 };
+    const line = pinsLine(a, b, { moved: [{ id: "A6.12", before: 1.5, now: 0.84, by: -0.66, newFile: true }], sum: -0.66 }, "the line A6.12 got its file");
+    expect(line).toContain("rows with a timing 901 -> 902; passed 892 -> 893; kept 887 -> 888; seed 2's last tick 71,234 -> 71,300.");
+    expect(line).toContain("Cause: the line A6.12 got its file; 1 line changed length (A6.12 -0.660 s, its own file where there was none), -0.660 s in all.");
+    expect(line).not.toContain("late");
+    expect(line).not.toContain("sound rows");
+    expect(pinsLine(a, a, { moved: [], sum: 0 }, "")).toBe("Pinned numbers (B565 (4)): none moved.");
+  });
+
+  it("counts a late first word as the test does", () => {
+    const list = { items: { a: { timing: { passed: true, words: [{ w: "x", start: 0.3, end: 0.5 }], sound: { from: 0.1, to: 0.6 } } }, b: { timing: { passed: false, words: [{ w: "x", start: 0.3, end: 0.5 }], sound: { from: 0.1, to: 0.6 } } }, c: { timing: { passed: true, words: [], sound: { from: 0, to: 1 } } }, d: {} } };
+    expect(lateOfList(list)).toEqual({ late: 2, latePassed: 1 });
+    expect(wordTimesOfList(list)).toMatchObject({ rows: 3, passed: 2, kept: 1, notPassed: ["b"], passedWithNoWord: ["c"] });
+  });
+});
