@@ -3819,34 +3819,65 @@ def apply_pass19_step3_rest_sculpt(H):
         pull_or_fill = np.where(delta_prof < 0.0, 0.90 * delta_prof, 0.65 * delta_prof)
         Q[:, 1] -= pull_or_fill * w_prof_x * w_prof_z * w_front
 
-        # Gently round the central bulb slightly downward (-2.5 mm Z) so the fleshy tip sits low like F1/P1
-        w_tip_hang = np.exp(-((ax / 0.0165) ** 2)) * np.exp(-(((z - (-0.042)) / 0.0095) ** 2)) * _sm(0.035, 0.052, y_fwd)
-        Q[:, 2] -= 0.0026 * w_tip_hang
-
-        # 3. Wide, plump rounded alar wings flanking the central ball (ax=18..33 mm -> ~0.27 W)
-        w_above_lip = _sm(-0.058, -0.052, z)
-        # B568 (3): Keep pre-warp wings compact (no +4.6 mm horizontal over-stretch) and tuck alar crease at ax~27.5 mm
-        w_wing_z = np.exp(-(((z - (-0.0445)) / 0.0088) ** 2)) * w_above_lip
-        w_wing_x = np.exp(-(((ax - 0.0215) / 0.0068) ** 2))
-        w_wing_y = _sm(0.022, 0.040, y_fwd)
+        # --- B592 (d) THE NOSE: blunt pointy beak into round P1 bulb + 3-lobed F1 nose (hanging central ball + 2 tucked-higher alar wings) ---
+        w_nose_front = _sm(0.020, 0.038, y_fwd) * _sm(-0.058, -0.050, z)
+        # (d1) Pull back overly-long beak tip (+11.5 mm +Y at z=-35 mm) while rounding lower bulb (-2.5 mm -Y at z=-46 mm)
+        w_beak_tip = (
+            np.exp(-((ax / 0.019) ** 2))
+            * np.exp(-(((z - (-0.0355)) / 0.0115) ** 2))
+            * _sm(0.042, 0.058, y_fwd)
+        )
+        Q[:, 1] += 0.0115 * w_beak_tip
+        # (d2) Fill upper bridge slightly (-2.2 mm -Y at z=-20..-6 mm) for P1's gentler convex bridge curve
+        w_bridge_fill = (
+            np.exp(-((ax / 0.015) ** 2))
+            * np.exp(-(((z - (-0.014)) / 0.0095) ** 2))
+            * _sm(0.022, 0.036, y_fwd)
+        )
+        Q[:, 1] -= 0.0022 * w_bridge_fill
+        # (d3) Distinct plump round central ball hanging lower than wings (-4.8 mm Z, -2.5 mm -Y at z=-45 mm)
+        w_ball = (
+            np.exp(-((ax / 0.0135) ** 2))
+            * np.exp(-(((z - (-0.0445)) / 0.0085) ** 2))
+            * _sm(0.034, 0.050, y_fwd)
+            * w_nose_front
+        )
+        Q[:, 1] -= 0.0028 * w_ball
+        Q[:, 2] -= 0.0052 * w_ball
+        # (d4) Two distinct rounded alar wings sitting slightly HIGHER (+2.5 mm Z) and flanking the central ball
+        w_above_lip = _sm(-0.058, -0.051, z)
+        w_wing_z = np.exp(-(((z - (-0.0435)) / 0.0068) ** 2)) * w_above_lip
+        w_wing_x = np.exp(-(((ax - 0.0225) / 0.0062) ** 2))
+        w_wing_y = _sm(0.018, 0.034, y_fwd)
         w_wing = w_wing_z * w_wing_x * w_wing_y
-        Q[:, 1] -= 0.0022 * w_wing
-        # Soft vertical groove separating round central ball from alar wing (ax~14.5 mm)
+        Q[:, 0] += np.sign(x) * 0.0038 * w_wing
+        Q[:, 1] -= 0.0044 * w_wing
+        Q[:, 2] += 0.0018 * w_wing
+        # Defined groove separating central hanging ball from each round alar wing (ax~15.5 mm)
         w_ball_wing_cr = (
-            np.exp(-(((ax - 0.0145) / 0.0028) ** 2))
-            * np.exp(-(((z - (-0.043)) / 0.0080) ** 2))
-            * _sm(0.030, 0.048, y_fwd)
+            np.exp(-(((ax - 0.0155) / 0.0028) ** 2))
+            * np.exp(-(((z - (-0.0425)) / 0.0072) ** 2))
+            * _sm(0.028, 0.044, y_fwd)
             * w_above_lip
         )
-        Q[:, 1] += 0.0018 * w_ball_wing_cr
-        # Crisp alar-cheek crease (ax~27.5 mm) framing F1's 53.2 mm wing width
+        Q[:, 1] += 0.0032 * w_ball_wing_cr
+        # Crisp curved alar-cheek crease (ax~29.5 mm) framing F1's flared nostril wings
         w_alar_cr = (
-            np.exp(-(((ax - 0.0275) / 0.0038) ** 2))
-            * np.exp(-(((z - (-0.045)) / 0.0085) ** 2))
-            * _sm(0.018, 0.034, y_fwd)
+            np.exp(-(((ax - 0.0295) / 0.0038) ** 2))
+            * np.exp(-(((z - (-0.0445)) / 0.0080) ** 2))
+            * _sm(0.016, 0.032, y_fwd)
             * w_above_lip
         )
-        Q[:, 1] += 0.0026 * w_alar_cr
+        Q[:, 1] += 0.0038 * w_alar_cr
+        # Arched nostril-opening tuck underneath the wings (ax~13..20 mm, z~-49.5 mm)
+        w_nostril_tuck = (
+            np.exp(-(((ax - 0.0165) / 0.0042) ** 2))
+            * np.exp(-(((z - (-0.0495)) / 0.0032) ** 2))
+            * _sm(0.026, 0.042, y_fwd)
+            * w_above_lip
+        )
+        Q[:, 1] += 0.0036 * w_nostril_tuck
+        Q[:, 2] += 0.0024 * w_nostril_tuck
 
         # --- Pass 20 (b) 4: Relaxed neutral rest brows & smooth glabella ---
         # Gentle inner lift + mid-brow arch and glabella crease fill so 0% rest reads neutral.
