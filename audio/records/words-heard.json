@@ -15224,6 +15224,94 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:19 AM MT",
    "file": "out/work/sound/rest-cuts/A7.05.take1/A7.05.wav"
+  },
+  "042d1317a36bca36bdb05966de798126f3c659d84bccd99a44ed3b7903ac3882:small.en": {
+   "text": "New guy pays to see it!",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.682
+    },
+    {
+     "w": "guy",
+     "start": 0.42,
+     "end": 0.74,
+     "p": 0.859
+    },
+    {
+     "w": "pays",
+     "start": 0.74,
+     "end": 1.24,
+     "p": 0.926
+    },
+    {
+     "w": "to",
+     "start": 1.24,
+     "end": 1.62,
+     "p": 0.994
+    },
+    {
+     "w": "see",
+     "start": 1.62,
+     "end": 1.94,
+     "p": 0.995
+    },
+    {
+     "w": "it!",
+     "start": 1.94,
+     "end": 2.16,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:20 AM MT",
+   "file": "audio/voice/source/B1.09.take1.wav"
+  },
+  "baa47198341df7b03b748f8b71673a2b2c3a13f4cfca6ace9b139bfc29b4886e:small.en": {
+   "text": "New guy pays to see it!",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.537
+    },
+    {
+     "w": "guy",
+     "start": 0.36,
+     "end": 0.68,
+     "p": 0.828
+    },
+    {
+     "w": "pays",
+     "start": 0.68,
+     "end": 1.18,
+     "p": 0.936
+    },
+    {
+     "w": "to",
+     "start": 1.18,
+     "end": 1.54,
+     "p": 0.992
+    },
+    {
+     "w": "see",
+     "start": 1.54,
+     "end": 1.86,
+     "p": 0.994
+    },
+    {
+     "w": "it!",
+     "start": 1.86,
+     "end": 2.08,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:20 AM MT",
+   "file": "out/work/sound/rest-cuts/B1.09.take1/B1.09.wav"
   }
  },
  "rows": {
@@ -19640,6 +19728,54 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:19 AM MT"
+  },
+  "B1.09": {
+   "id": "B1.09",
+   "piece": "rest9",
+   "take": "B1.09.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "New guy pays to see it.",
+   "cut": {
+    "file": "audio/voice/source/B1.09.take1.wav",
+    "start": 0.07,
+    "end": 2.37
+   },
+   "sha256": "baa47198341df7b0",
+   "first": {
+    "model": "small.en",
+    "heard": "New guy pays to see it!",
+    "pass": true,
+    "want": [
+     "new",
+     "guy",
+     "pays",
+     "to",
+     "see",
+     "it"
+    ],
+    "got": [
+     "new",
+     "guy",
+     "pays",
+     "to",
+     "see",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:20 AM MT"
   }
  }
 }
