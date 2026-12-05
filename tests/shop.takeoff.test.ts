@@ -10,7 +10,7 @@ import { emptyWorld, type Thing, type World } from "../src/core/world";
 import { setPictureT } from "../src/scenes/table";
 import { stepBought } from "../src/scenes/table/bought";
 import { stepPaths } from "../src/scenes/table/cards";
-import type { ServeGate } from "../src/shop/buying";
+import { guardClockTicks, type ServeGate } from "../src/shop/buying";
 import { SHOP_CAP, SHOP_CAP_VIEW_DEGREES, SHOP_WAIT_LIMIT_SECONDS } from "../src/shop/cap";
 import { secondsToTicks, type ShopItemId } from "../src/shop/catalog";
 import { createShopEngine } from "../src/shop/engine";
@@ -214,11 +214,16 @@ describe("the take-off (B930, 2): the rule", () => {
 // ---- through the shop's engine and the table's own serve ----
 
 /**
- * A night of eight single things in a seeing head's view (as tests/shop.cap.test.ts), with a stand-in for the
+ * A night of eight things (by default eight single ones) in a seeing head's view (as tests/shop.cap.test.ts), with a stand-in for the
  * table's part of a take-off: on the tick world.shop.takeOff's thing is `AWAY` ticks old its row says "away",
  * unless `tableTakesIt` is false.
  */
-const nightOfEight = (mayTakeOff: ((list: readonly Thing[], thing: Thing) => boolean) | null) => {
+const EIGHT: readonly ShopItemId[] = ["lighter", "glass", "whiskey_bottle", "peanuts", "hairspray", "beer", "ball", "quarters"];
+const EIGHT_STAND: readonly string[] = ["bought.1:table", "bought.2:table", "bought.3:floor", "bought.4:floor", "bought.5:table", "bought.6:table", "bought.7:table", "bought.8:floor"];
+/** Eight things in seven orders, one order by the floor: an order of three more can come once three are off the felt. */
+const ONE_BY_FLOOR: readonly ShopItemId[] = ["lighter", "glass", "hairspray", "beer", "ball", "dice", "quarters"];
+const ONE_BY_FLOOR_STAND: readonly string[] = ["bought.1:table", "bought.2:table", "bought.3:table", "bought.4:table", "bought.5:table", "bought.6:table", "bought.6:table", "bought.7:floor"];
+const nightOfEight = (mayTakeOff: ((list: readonly Thing[], thing: Thing) => boolean) | null, eight: readonly ShopItemId[] = EIGHT, stand: readonly string[] = EIGHT_STAND) => {
   const shop = createShopEngine({ wallet: { looseStacks: 4_000, rolls: 0, potDollars: 0 } });
   shop.mayTakeOff = mayTakeOff;
   const w: World = emptyWorld(config, config.seed);
@@ -251,7 +256,6 @@ const nightOfEight = (mayTakeOff: ((list: readonly Thing[], thing: Thing) => boo
     expect(w.shop.serve !== null && w.shop.takeOff !== null, `tick ${tick}: a serve and a take-off at once`).toBe(false);
   };
   const idle = (): boolean => w.shop.serve === null && w.shop.orders.length === 0 && shop.buying.queue.length === 0;
-  const eight: ShopItemId[] = ["lighter", "glass", "whiskey_bottle", "peanuts", "hairspray", "beer", "ball", "quarters"];
   for (const item of eight) {
     expect(shop.buyDirect(item).order, item).not.toBeNull();
     let ran = 0;
@@ -260,7 +264,7 @@ const nightOfEight = (mayTakeOff: ((list: readonly Thing[], thing: Thing) => boo
   }
   for (let i = 0; i < 400; i++) step();
   const standing = w.things.list.filter(isBought);
-  expect(standing.map((t) => `${t.data.bought}:${t.where}`)).toEqual(["bought.1:table", "bought.2:table", "bought.3:floor", "bought.4:floor", "bought.5:table", "bought.6:table", "bought.7:table", "bought.8:floor"]);
+  expect(standing.map((t) => `${t.data.bought}:${t.where}`)).toEqual(stand);
   for (const t of standing) expect(degreesOff(seeing, t.p), `${t.id} from straight ahead`).toBeLessThan(SHOP_CAP_VIEW_DEGREES - 10);
   expect(fields.every((f) => f === null), "no take-off while the eight are bought").toBe(true);
   const thing = (id: string): Thing => w.things.list.find((t) => t.id === id)!;
@@ -472,5 +476,98 @@ describe("the take-off (B930, 2): through the shop's engine and the table's serv
     const heard = shop.syncWorld(w, shop.sounds.length);
     expect(heard).toBe(shop.sounds.length);
     expect(w.shop.takeOff).toBeNull();
+  }, 60_000);
+});
+
+// ---- the guard's clock (the lead's ruling B993, 3) ----
+
+describe("the guard's clock (B993, 3): it counts the ticks in which an order is itself first in line", () => {
+  it(`the rule: a thing is named for an order pressed over ${LIMIT} ticks ago when the ticks it stood behind an earlier order bring its own clock under the limit, and not otherwise`, () => {
+    // Pressed on 99, first in line and waiting since 1,500: on tick 2,100 it has waited WAIT for room.
+    const late = { orderId: "order.9", orderedAtTick: 99, waiting: true, waitingSinceTick: 1_500 };
+    const state = createTakeOffState();
+    expect(stepTakeOff(state, ask(2_100, { first: late })), "no ticks behind: the limit is past").toBe("none");
+    // 2,100 + AWAY = 2,296 against 99 + behind + 1,800: behind must be over 397.
+    expect(stepTakeOff(state, ask(2_100, { first: { ...late, behindTicks: 397 } })), "the thing would be away on the limit's tick").toBe("none");
+    expect(stepTakeOff(state, ask(2_100, { first: { ...late, behindTicks: 398 } }))).toBe("named");
+    expect(state.field).toEqual({ thing: "bought.1", since: 2_100 });
+  });
+
+  it(`an order of three things (the darts) behind an order with two take-offs (the dice) is served: its reach begins over ${LIMIT} ticks after its press, its own clock under ${LIMIT}; five things are taken off by hand, the guard drops nothing, eight stand`, () => {
+    const night = nightOfEight(yes, ONE_BY_FLOOR, ONE_BY_FLOOR_STAND);
+    const { shop, w, step } = night;
+    const pressed = night.tick;
+    const dice = shop.buyDirect("dice").order!;
+    const darts = shop.buyDirect("darts").order!;
+    let dartsFirstFrom = 0;
+    let dartsReach = 0;
+    let clockAtReach = -1;
+    let ran = 0;
+    while ((w.shop.serve !== null || shop.buying.queue.length > 0) && ran < 6_000) {
+      step();
+      ran += 1;
+      const o = shop.buying.queue.find((x) => x.orderId === darts.orderId);
+      if (o && dartsFirstFrom === 0 && shop.buying.queue[0] === o) dartsFirstFrom = night.tick;
+      if (o && dartsReach === 0 && o.phase === "reaching_under") { dartsReach = night.tick; clockAtReach = guardClockTicks(o, night.tick); }
+      // while the dice stand before them, the darts' clock stands still
+      if (o && shop.buying.queue[0] !== o) expect(guardClockTicks(o, night.tick), `tick ${night.tick}: the darts' clock behind the dice`).toBe(0);
+    }
+    expect(shop.fullOrders, "the guard dropped nothing").toEqual([]);
+    expect(dartsFirstFrom - pressed, "the darts are first in line only after the dice's wait, two take-offs and serve").toBeGreaterThan(WAIT + 2 * REST);
+    expect(dartsReach, "the darts' reach began").toBeGreaterThan(0);
+    expect(dartsReach - pressed, "later than the limit after the press: on a clock from the press they were dropped").toBeGreaterThan(LIMIT);
+    // `dartsFirstFrom` is the tick on which the dice left the line: the darts' own ticks are the ones after it.
+    expect(clockAtReach, "their own clock").toBe(dartsReach - dartsFirstFrom);
+    expect(clockAtReach).toBeLessThan(LIMIT);
+    for (let i = 0; i < 400; i++) step();
+    expect(shop.takeOffLog.map((l) => `${l.did}:${l.thing}:${l.orderId}`)).toEqual([
+      ...["bought.1", "bought.2"].flatMap((t) => [`named:${t}:${dice.orderId}`, `done:${t}:${dice.orderId}`]),
+      ...["bought.3", "bought.4", "bought.5"].flatMap((t) => [`named:${t}:${darts.orderId}`, `done:${t}:${darts.orderId}`]),
+    ]);
+    expect(night.standingNow()).toEqual(["bought.6", "bought.6", "bought.7", dice.uid, dice.uid, darts.uid, darts.uid, darts.uid]);
+  }, 60_000);
+
+  it(`today's fact, three orders by the floor: the same two orders at the night of eight single things. The dice are served after two take-offs; no thing is named for the darts (with one thing off the felt they would still come by the floor, which is full: B930, point i) and the guard drops them ${LIMIT} ticks after they are first in line, not ${LIMIT} after the press`, () => {
+    const night = nightOfEight(yes);
+    const { shop, w, step } = night;
+    const pressed = night.tick;
+    const dice = shop.buyDirect("dice").order!;
+    const darts = shop.buyDirect("darts").order!;
+    let dartsFirstFrom = 0;
+    let dartsLeft = 0;
+    for (let ran = 0; ran < 6_000 && dartsLeft === 0; ran++) {
+      step();
+      const o = shop.buying.queue.find((x) => x.orderId === darts.orderId);
+      if (!o) dartsLeft = night.tick;
+      else if (dartsFirstFrom === 0 && shop.buying.queue[0] === o) dartsFirstFrom = night.tick;
+      if (o) expect(o.phase === "queued" || o.phase === "waiting", `tick ${night.tick}: the darts' reach never begins`).toBe(true);
+    }
+    expect(dartsFirstFrom - pressed).toBeGreaterThan(WAIT + 2 * REST);
+    expect(dartsLeft - dartsFirstFrom, "dropped on their own clock").toBe(LIMIT);
+    expect(dartsLeft - pressed).toBeGreaterThan(LIMIT + WAIT + 2 * REST);
+    expect(shop.fullOrders.map((f) => `${f.orderId}:${f.itemId}`)).toEqual([`${darts.orderId}:darts`]);
+    expect(shop.takeOffLog.map((l) => `${l.did}:${l.thing}:${l.orderId}`)).toEqual(["bought.1", "bought.2"].flatMap((t) => [`named:${t}:${dice.orderId}`, `done:${t}:${dice.orderId}`]));
+    expect(w.shop.takeOff).toBeNull();
+    expect(night.standingNow()).toEqual(["bought.3", "bought.4", "bought.5", "bought.6", "bought.7", "bought.8", dice.uid, dice.uid]);
+  }, 60_000);
+
+  it(`an order first in line for which no thing can be named still drops ${LIMIT} ticks after its press; the order pressed with it, behind it, drops ${LIMIT} ticks after that and not with it`, () => {
+    const night = nightOfEight(() => false);
+    const { shop, w, step } = night;
+    const pressed = night.tick;
+    const first = shop.buyDirect("lighter").order!;
+    const behind = shop.buyDirect("beer").order!;
+    const leftAt = new Map<string, number>();
+    for (let i = 0; i < 2 * LIMIT + 300 && leftAt.size < 2; i++) {
+      step();
+      expect(w.shop.takeOff, `tick ${night.tick}`).toBeNull();
+      expect(w.shop.serve, `tick ${night.tick}`).toBeNull();
+      for (const o of [first, behind]) if (!leftAt.has(o.orderId) && !shop.buying.queue.some((x) => x.orderId === o.orderId)) leftAt.set(o.orderId, night.tick);
+    }
+    expect(leftAt.get(first.orderId)! - pressed).toBe(LIMIT);
+    expect(leftAt.get(behind.orderId)! - pressed).toBe(2 * LIMIT);
+    expect(shop.fullOrders.map((f) => `${f.orderId}:${f.itemId}`)).toEqual([`${first.orderId}:lighter`, `${behind.orderId}:beer`]);
+    expect(shop.takeOffLog).toEqual([]);
+    expect(night.standingNow()).toHaveLength(8);
   }, 60_000);
 });

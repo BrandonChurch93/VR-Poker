@@ -5,12 +5,14 @@
 // go, as many as make room. Never one the head sees, never one in a hand or on its way. If none may go, the new
 // order waits where it is, under the table and out of sight, until one may.
 //
-// A wait has an end (the guard, the lead's ruling B907, 2a; SHOP_WAIT_LIMIT_SECONDS below). Counted from the
-// press: an order not paid for, for which there is still no room 30 s after its press, leaves the queue; nothing
-// is taken, the orders behind it go on, and its plate on the card says TABLE'S FULL for 3 s (src/shop/plate.ts).
-// An order that was paid for and then held (the head turned back in the one tick the game took the money) comes
-// 30 s after its press with the head where it is: then, and only then, the oldest order goes though the head may
-// see it. A thing in a hand, with a man or on its way never goes; if only such things could make the room, the
+// A wait has an end (the guard, the lead's ruling B907, 2a; SHOP_WAIT_LIMIT_SECONDS below). Its clock counts the
+// ticks in which the order is itself first in line: from the press, less the ticks it stood behind an earlier
+// order still in the queue or behind a take-off for another order (the lead's ruling B993, 3). An order not paid
+// for, for which there is still no room 30 s on that clock, leaves the queue; nothing is taken, the orders behind
+// it go on (each with its own 30 s from there), and its plate on the card says TABLE'S FULL for 3 s
+// (src/shop/plate.ts). An order that was paid for and then held (the head turned back in the one tick the game
+// took the money) comes 30 s on that clock with the head where it is: then, and only then, the oldest order goes
+// though the head may see it. A thing in a hand, with a man or on its way never goes; if only such things could make the room, the
 // paid order waits on (not reached in any night counted).
 //
 // The shop only NAMES what goes: each name is an order's `uid`, written to `world.shop.gone` for one tick, and the
@@ -42,11 +44,14 @@ export const capSees = (head: { p: readonly number[]; q: readonly number[] } | n
 };
 
 /**
- * THE GUARD ON A WAIT (the lead's ruling B907, 2a): no order waits over this long. Counted from the press.
- * An order not paid for that the cap still holds this long after its press leaves the queue: nothing is taken,
+ * THE GUARD ON A WAIT (the lead's ruling B907, 2a): no order waits FIRST IN LINE over this long. Counted from the
+ * press, less the ticks the order stood behind an earlier order still in the queue or behind a take-off for
+ * another order (the lead's ruling B993, 3; `guardClockTicks` in src/shop/buying.ts): the guard is for a night
+ * that jams, not for a line the game itself is working through.
+ * An order not paid for that the cap still holds this long on that clock leaves the queue: nothing is taken,
  * the orders behind it go on, and its plate on the card says TABLE'S FULL for SHOP_FULL_PLATE_SECONDS.
- * An order paid for and then held (the head turned back as the money was taken) is served this long after its
- * press with the head where it is: the oldest order goes though the head may see it, since its money is taken.
+ * An order paid for and then held (the head turned back as the money was taken) is served this long on that
+ * clock with the head where it is: the oldest order goes though the head may see it, since its money is taken.
  */
 export const SHOP_WAIT_LIMIT_SECONDS = 30;
 /** How long a thing's plate says TABLE'S FULL after the guard dropped an order of it (B907, 3). */

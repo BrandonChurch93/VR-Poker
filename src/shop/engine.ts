@@ -342,7 +342,7 @@ export class ShopEngine {
     this.tick = baseTick + 1;
     this.lastValidTick = this.tick;
     this.stepTheTakeOff(gate);
-    const serve = stepServeQueue(this.buying, this.tick, this.takeOff.field ? { ...gate, takeOffRuns: true } : gate, this.config, this.wallet, this.capOf);
+    const serve = stepServeQueue(this.buying, this.tick, this.takeOff.field ? { ...gate, takeOffRuns: true, takeOffFor: this.takeOff.forOrder } : gate, this.config, this.wallet, this.capOf);
     for (const s of serve.sounds) this.sounds.push(s);
     for (const sp of serve.spends) this.pendingSpends.push(sp);
     // What the rule of shop.maxLooseOfAKind sent away on this tick: told to the table in world.shop.gone.
@@ -815,7 +815,7 @@ export class ShopEngine {
     const asks = !running && this.mayTakeOff !== null && next !== null && next.phase === "waiting" && this.tick - next.phaseSinceTick >= TAKE_OFF.waitTicks;
     const did = stepTakeOff<Thing>(this.takeOff, {
       tick: this.tick,
-      first: next ? { orderId: next.orderId, orderedAtTick: next.orderedAtTick, waiting: next.phase === "waiting", waitingSinceTick: next.phaseSinceTick } : null,
+      first: next ? { orderId: next.orderId, orderedAtTick: next.orderedAtTick, behindTicks: next.behindTicks, waiting: next.phase === "waiting", waitingSinceTick: next.phaseSinceTick } : null,
       cap: asks && next ? this.capOf(next.itemId) : { waits: false },
       capWithout: (thing) => (next && this.roomThings ? this.capOn(this.roomThings.filter((t) => t !== thing), next.itemId) : { waits: false }),
       serveRuns: q.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding"),

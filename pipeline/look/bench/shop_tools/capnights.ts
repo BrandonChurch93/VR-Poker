@@ -109,11 +109,12 @@ const sweepYaw = (tick: number): number => {
   return Math.max(0, SWEEP.yaw - (t - SWEEP.rest - turn - SWEEP.away + 1) * SWEEP.step);
 };
 
-interface OrderRow { orderId: string; left: null | { tick: number; from: string; playerDollars: number; priceDollars: number; nightOver: boolean; events: string[] }; uid: string; item: string; pressedTick: number; waitTicks: number; servedTick: number | null; byFloor: boolean; stillWaiting: boolean; dropped: boolean; lastPhase: string; lastTick: number; heldTicks: number; paidWaitTicks: number; reachTick: number | null; byGuard: boolean }
+interface OrderRow { orderId: string; left: null | { tick: number; from: string; playerDollars: number; priceDollars: number; nightOver: boolean; events: string[] }; uid: string; item: string; pressedTick: number; waitTicks: number; servedTick: number | null; byFloor: boolean; stillWaiting: boolean; dropped: boolean; lastPhase: string; lastTick: number; heldTicks: number; firstTicks: number; paidWaitTicks: number; reachTick: number | null; byGuard: boolean }
 interface NightRow { seed: number; ticks: number; over: boolean; presses: number; orders: OrderRow[]; mostStanding: number; mostByFloor: number; headYawMoved: number; refusedSpends: number; named: number; namedThings: number; nearestNamedDegrees: number | null; leftInPicture: string[]; leftInCapView: string[]; cameWithNoServe: string[]; takeOff: { named: number; done: number; takenByPlayer: number; gaveUp: number; orderLeft: number; each: string[] } }
 
 const read = await readTheList();
 const nights: NightRow[] = [];
+let mostInQueue = 0;
 for (const seed of NIGHTS.seeds) {
   const night = startNight({ preset: NIGHTS.preset, seed, autoplay: NIGHTS.autoplay });
   const world = night.engine.world;
@@ -148,12 +149,15 @@ for (const seed of NIGHTS.seeds) {
   while (tick < TO && !world.game.over) {
     night.engine.step(1);
     tick = world.tick - night.startTick;
-    for (const o of shop.buying.queue) {
+    mostInQueue = Math.max(mostInQueue, shop.buying.queue.length);
+    for (const [at, o] of shop.buying.queue.entries()) {
       let row = orders.get(o.orderId);
-      if (!row) { row = { orderId: o.orderId, left: null, uid: o.uid, item: o.itemId, pressedTick: tick, waitTicks: 0, servedTick: null, byFloor: false, stillWaiting: false, dropped: false, lastPhase: o.phase, lastTick: tick, heldTicks: 0, paidWaitTicks: 0, reachTick: null, byGuard: false }; orders.set(o.orderId, row); }
+      if (!row) { row = { orderId: o.orderId, left: null, uid: o.uid, item: o.itemId, pressedTick: tick, waitTicks: 0, servedTick: null, byFloor: false, stillWaiting: false, dropped: false, lastPhase: o.phase, lastTick: tick, heldTicks: 0, firstTicks: 0, paidWaitTicks: 0, reachTick: null, byGuard: false }; orders.set(o.orderId, row); }
       if (o.phase === "waiting") row.waitTicks += 1;
       // the guard (B907, 2a): the ticks an order is `queued` or `waiting`, the ticks it waits paid for, the tick its reach begins
       if (o.phase === "queued" || o.phase === "waiting") row.heldTicks += 1;
+      // the guard's clock (B993, 3): the ticks it is queued or waiting with no order before it in the queue
+      if ((o.phase === "queued" || o.phase === "waiting") && at === 0) row.firstTicks += 1;
       if (o.phase === "waiting" && o.paid) row.paidWaitTicks += 1;
       if (o.phase === "reaching_under" && row.reachTick === null) row.reachTick = tick;
       row.lastPhase = o.phase; row.lastTick = tick;
@@ -231,7 +235,7 @@ const summary = {
   droppedWithDollarsShort: all.filter((o) => o.dropped && o.left !== null && !o.left.nightOver && o.left.playerDollars < o.left.priceDollars).length,
   droppedByTheGuard: all.filter((o) => o.byGuard).length,
   droppedByTheGuardEach: nights.flatMap((n) => n.orders.filter((o) => o.byGuard).map((o) => `seed ${n.seed} ${o.item}: in the queue from tick ${o.pressedTick}, gone on tick ${o.left?.tick}, ${o.heldTicks} ticks queued or waiting`)),
-  guard: { limitSeconds: SHOP_WAIT_LIMIT_SECONDS, longestQueuedOrWaitingTicks: Math.max(0, ...all.map((o) => o.heldTicks)), paidAndWaited: all.filter((o) => o.paidWaitTicks > 0).map((o) => `${o.item}: ${o.paidWaitTicks} ticks paid for and waiting, reach ${o.reachTick === null ? "never" : `${o.reachTick - o.pressedTick} ticks after it came into the queue`}`) },
+  guard: { limitSeconds: SHOP_WAIT_LIMIT_SECONDS, longestQueuedOrWaitingTicks: Math.max(0, ...all.map((o) => o.heldTicks)), longestFirstInLineTicks: Math.max(0, ...all.map((o) => o.firstTicks)), mostOrdersInTheQueueAtOnce: mostInQueue, paidAndWaited: all.filter((o) => o.paidWaitTicks > 0).map((o) => `${o.item}: ${o.paidWaitTicks} ticks paid for and waiting, reach ${o.reachTick === null ? "never" : `${o.reachTick - o.pressedTick} ticks after it came into the queue`}`) },
   droppedAtTheNightsEnd: all.filter((o) => o.dropped && o.left !== null && o.left.nightOver).length,
   waitedAndNeverServed: nights.flatMap((n) => n.orders.filter((o) => o.servedTick === null && o.waitTicks > 0).map((o) => `seed ${n.seed} ${o.item}: pressed on tick ${o.pressedTick}, waiting ${secs(o.waitTicks)} s, last seen ${o.lastPhase} on tick ${o.lastTick} of ${n.ticks}${o.left?.nightOver ? " (the night's last tick)" : ""}`)),
   queuedBehindAndNeverServed: nights.map((n) => n.orders.filter((o) => o.servedTick === null && o.waitTicks === 0).length),
@@ -255,7 +259,7 @@ const md = [
   `The wait of a served order, seconds: median ${summary.waitSecondsPerServedOrder.median}, 9 in 10 ${summary.waitSecondsPerServedOrder.nineInTen}, longest ${summary.waitSecondsPerServedOrder.longest}.`,
   `Of the served orders that waited, seconds: median ${summary.waitSecondsOfThoseThatWaited.median}, 9 in 10 ${summary.waitSecondsOfThoseThatWaited.nineInTen}, longest ${summary.waitSecondsOfThoseThatWaited.longest}.`,
   `Orders that waited and were never served: ${summary.waitedAndNeverServed.join("; ") || "none"}. Orders never served that did not wait themselves (in the queue behind, first in first out), a night: ${summary.queuedBehindAndNeverServed.join(", ")}.`,
-  `The guard (${SHOP_WAIT_LIMIT_SECONDS} s from the press; an order is in the queue from the tick after its press): orders it dropped ${summary.droppedByTheGuard} (${summary.droppedByTheGuardEach.join("; ") || "none"}). The longest any order was queued or waiting, served or not: ${summary.guard.longestQueuedOrWaitingTicks} ticks. Orders that waited paid for: ${summary.guard.paidAndWaited.join("; ") || "none"}.`,
+  `The guard (${SHOP_WAIT_LIMIT_SECONDS} s on the order's own clock, src/shop/cap.ts; an order is in the queue from the tick after its press): orders it dropped ${summary.droppedByTheGuard} (${summary.droppedByTheGuardEach.join("; ") || "none"}). The longest any order was queued or waiting, served or not: ${summary.guard.longestQueuedOrWaitingTicks} ticks; the longest any was so with no order before it in the queue: ${summary.guard.longestFirstInLineTicks} ticks; the most orders in the queue at once: ${summary.guard.mostOrdersInTheQueueAtOnce}. Orders that waited paid for: ${summary.guard.paidAndWaited.join("; ") || "none"}.`,
   `Still waiting on the last tick, seconds so far: ${summary.stillWaitingSecondsSoFar.join(", ") || "none"}.`,
   `Most bought things standing at once ${summary.mostStanding}; most orders by the floor at once ${summary.mostByFloor}.`,
   `Things that left with no hand on them (every thing of an order named to go): ${summary.noHand.thingsNamedToGo}. Of them within ${IN_PICTURE_DEGREES} degrees of straight ahead of the head on that tick (the headset's picture to its corners): ${summary.noHand.leftInThePicture.length} (${summary.noHand.leftInThePicture.join("; ") || "none"}); within the cap's ${SHOP_CAP_VIEW_DEGREES} degrees: ${summary.noHand.leftInTheCapsView.length} (${summary.noHand.leftInTheCapsView.join("; ") || "none"}). Bought things that came into the room of an order not served and not being served: ${summary.noHand.cameWithNoServe.length} (${summary.noHand.cameWithNoServe.join("; ") || "none"}).`,

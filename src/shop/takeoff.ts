@@ -74,7 +74,7 @@ export const createTakeOffState = (): TakeOffState => ({ field: null, forOrder: 
 export interface TakeOffAsk<T extends TakeOffThing = TakeOffThing> {
   readonly tick: number;
   /** The first order of the queue not yet begun (`queued` or `waiting`), or null. */
-  readonly first: { readonly orderId: string; readonly orderedAtTick: number; readonly waiting: boolean; readonly waitingSinceTick: number } | null;
+  readonly first: { readonly orderId: string; readonly orderedAtTick: number; /** The ticks the order stood behind an earlier one: off the guard's clock (B993, 3). */ readonly behindTicks?: number; readonly waiting: boolean; readonly waitingSinceTick: number } | null;
   /** The cap's answer for that order on this tick: it waits, and whether the missing room is the floor's. */
   readonly cap: { readonly waits: boolean; readonly floor?: boolean };
   /** The cap's answer for that order with one thing gone from the list: asked of the thing chosen, before it is named. */
@@ -83,7 +83,7 @@ export interface TakeOffAsk<T extends TakeOffThing = TakeOffThing> {
   readonly serveRuns: boolean;
   /** The serve's gate: no level-1 line spoken, Sal not dealing, the night not over. */
   readonly gateOpen: boolean;
-  /** The guard's limit, in ticks from the order's press. */
+  /** The guard's limit, in ticks of the order's own clock: from its press, less the ticks it stood behind (B993, 3). */
   readonly limitTicks: number;
   /** The table's list as read on this tick, or null when no room was read. */
   readonly list: readonly T[] | null;
@@ -160,7 +160,7 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
   if (ask.serveRuns || !ask.gateOpen) return "none";
   if (tick < state.notBefore || state.gaveUpFor === first.orderId) return "none";
   // The thing must be away before the guard's limit on this order, or the order would be dropped with the thing gone.
-  if (tick + TAKE_OFF.awayTicks >= first.orderedAtTick + ask.limitTicks) return "none";
+  if (tick + TAKE_OFF.awayTicks >= first.orderedAtTick + (first.behindTicks ?? 0) + ask.limitTicks) return "none";
   const thing = takeOffChoice(ask.list, ask.mayTakeOff);
   if (!thing) return "none";
   // With the thing gone the order must not wait for the floor's room instead: a thing does not leave for nothing.

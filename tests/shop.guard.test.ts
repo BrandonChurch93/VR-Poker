@@ -26,7 +26,7 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
     expect(secondsToTicks(SHOP_FULL_PLATE_SECONDS, config)).toBe(FULL);
   });
 
-  it(`the still-head night of seed 1, the whole menu round and round, through the game's own spend: no order is "queued" or "waiting" over ${LIMIT} ticks, the card's dollars are the game's less the orders not yet paid for on every tick, and every thing's plate says what its order does on every tick`, async () => {
+  it(`the still-head night of seed 1, the whole menu round and round, through the game's own spend: no order is first in line, "queued" or "waiting", over ${LIMIT} ticks (B993, 3: an order's clock does not run while it stands behind an earlier one), the card's dollars are the game's less the orders not yet paid for on every tick, and every thing's plate says what its order does on every tick`, async () => {
     const read = await readTheList();
     console.log(`list read: ${read.said}`);
     const seed = 1;
@@ -46,9 +46,9 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
       },
     });
     // Counted by this test, an order by its orderId (its uid goes to a later order once it is dropped).
-    const held = new Map<string, { item: string; ticks: number; phase: string; paid: boolean }>();
+    const held = new Map<string, { item: string; ticks: number; first: number; phase: string; paid: boolean }>();
     const served = new Set<string>();
-    let longest = 0; let longestWas = ""; let mostStanding = 0; let orders = 0;
+    let longest = 0; let longestWas = ""; let longestFirst = 0; let longestFirstWas = ""; let mostInLine = 0; let mostStanding = 0; let orders = 0;
     // The guard's drops as the world alone shows them: an order in world.shop.orders on the tick before, in
     // neither world.shop.orders nor world.shop.serve on this one, the night not over, LIMIT ticks after its press.
     let before = new Map<string, { item: string; tick: number }>();
@@ -63,15 +63,21 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
       const standing = world.things.list.filter((t) => t.where !== "away" && typeof t.data?.bought === "string").length;
       mostStanding = Math.max(mostStanding, standing);
       expect(standing, `tick ${tick}: bought things in the room`).toBeLessThanOrEqual(SHOP_CAP.things);
-      // (1) no order queued or waiting over the limit
-      for (const o of shop.buying.queue) {
+      // (1) no order first in line, queued or waiting, over the limit (B993, 3). Counted by this test from the
+      // queue alone: an order is first in line on a tick when no order stands before it in the queue.
+      mostInLine = Math.max(mostInLine, shop.buying.queue.length);
+      for (const [at, o] of shop.buying.queue.entries()) {
         let row = held.get(o.orderId);
-        if (!row) { row = { item: o.itemId, ticks: 0, phase: o.phase, paid: o.paid }; held.set(o.orderId, row); orders += 1; }
+        if (!row) { row = { item: o.itemId, ticks: 0, first: 0, phase: o.phase, paid: o.paid }; held.set(o.orderId, row); orders += 1; }
         row.phase = o.phase; row.paid = o.paid;
         if (o.phase === "queued" || o.phase === "waiting") {
           row.ticks += 1;
           if (row.ticks > longest) { longest = row.ticks; longestWas = `${o.itemId} (${o.orderId})`; }
-          expect(row.ticks, `tick ${tick}: ${o.itemId} (${o.orderId}) has been "queued" or "waiting" this many ticks`).toBeLessThanOrEqual(LIMIT);
+          if (at === 0) {
+            row.first += 1;
+            if (row.first > longestFirst) { longestFirst = row.first; longestFirstWas = `${o.itemId} (${o.orderId})`; }
+            expect(row.first, `tick ${tick}: ${o.itemId} (${o.orderId}) has been first in line, "queued" or "waiting", this many ticks`).toBeLessThanOrEqual(LIMIT);
+          }
         }
       }
       for (const b of world.shop.bought) served.add(b.uid);
@@ -105,6 +111,6 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
     expect(worldDrops.map((d) => d.item)).toEqual(shop.fullOrders.map((d) => d.itemId));
     expect(shop.fullOrders.length, "orders the guard dropped").toBeGreaterThan(0);
     const ticks = world.tick - night.startTick;
-    console.log(`MEASURED the still-head night of seed 1 with the guard: ${ticks} ticks, ${presses} presses, ${orders} orders, ${served.size} served, ${shop.fullOrders.length} dropped by the guard (${shop.fullOrders.map((d) => `${d.itemId} on tick ${d.tick - night.startTick}`).join(", ")}); the longest an order was "queued" or "waiting": ${longest} ticks, ${longestWas}; most standing ${mostStanding}; plate ticks over the ${items.length} things: BUY ${plateTicks.BUY}, ORDERED ${plateTicks.ORDERED}, TABLE'S FULL ${plateTicks["TABLE'S FULL"]}; most orders of one thing at once ${mostOrdersOfOne}.`);
+    console.log(`MEASURED the still-head night of seed 1 with the guard: ${ticks} ticks, ${presses} presses, ${orders} orders, ${served.size} served, ${shop.fullOrders.length} dropped by the guard (${shop.fullOrders.map((d) => `${d.itemId} on tick ${d.tick - night.startTick}`).join(", ")}); the longest an order was "queued" or "waiting": ${longest} ticks, ${longestWas}; the longest first in line: ${longestFirst} ticks, ${longestFirstWas}; most orders in the queue at once ${mostInLine}; most standing ${mostStanding}; plate ticks over the ${items.length} things: BUY ${plateTicks.BUY}, ORDERED ${plateTicks.ORDERED}, TABLE'S FULL ${plateTicks["TABLE'S FULL"]}; most orders of one thing at once ${mostOrdersOfOne}.`);
   }, 120_000);
 });
