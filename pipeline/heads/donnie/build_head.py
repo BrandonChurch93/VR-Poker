@@ -1528,7 +1528,11 @@ def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
                 else:
                     o[k] = o[hair_root[k]] + so[k] - so[hair_root[k]]
                 if stuck is not None:
-                    o[k] = o[k] + stuck_end[k][:, None] * (g[k] - o[k])
+                    # the first columns past the last root still lie on the lip: there every row keeps to the skin, and
+                    # that passes over into the end's own share between `lipToMm` and `endFromMm` from the middle
+                    t_ = smooth01((np.abs(under[k, 0]) - st["lipToMm"]) / (st["endFromMm"] - st["lipToMm"])) if "lipToMm" in st else np.ones(len(k))
+                    se = stuck[k] * (1 - t_) + stuck_end[k] * t_
+                    o[k] = o[k] + se[:, None] * (g[k] - o[k])
         o[np.linalg.norm(o, axis=1) < floor] = 0
         if np.abs(o).max() > 0:
             out[name] = o
@@ -2744,14 +2748,21 @@ def build(tier, out_dir, core, record):
     for nm, spec in D["pieces"].items():
         nu, nv = tp["pieceGrid"][nm]
         V, F, binds, puv = lay_pieces(skin, spec, nu, nv)
+        # a shape that is never played alone (mouthClose shuts the lips of an open jaw; alone it drives the lower lip
+        # up through the upper one) is built for the piece as it is played: the piece is laid on the skin of the two
+        # shapes together, kept out of that skin, and what the other shape already does is taken off again
+        with_ = spec.get("follow", {}).get("builtWith", {})
+        core_p = dict(core, shapes=dict(core["shapes"], **{a: core["shapes"][a] + core["shapes"][b] for a, b in with_.items()})) if with_ else core
         if "follow" in spec:
-            sh = stiff_ride(skin, V, binds, core, spec, nu, nv)
+            sh = stiff_ride(skin, V, binds, core_p, spec, nu, nv)
         else:
             sh = piece_shapes(binds, core, ride=ride_line(skin, spec, V) if "rideLine" in spec else None)
         if "keepOutOfSkin" in spec:
-            record.setdefault("piecesCarriedOutOfTheSkin", {}).setdefault(tier, {})[nm] = out_of_skin(skin, V, F, sh, core, spec["keepOutOfSkin"])
+            record.setdefault("piecesCarriedOutOfTheSkin", {}).setdefault(tier, {})[nm] = out_of_skin(skin, V, F, sh, core_p, spec["keepOutOfSkin"])
         if "follow" in spec:
-            record.setdefault("mustacheRide", {})[tier] = ride_report(skin, V, binds, sh, core, spec, nu, nv)
+            record.setdefault("mustacheRide", {})[tier] = dict(ride_report(skin, V, binds, sh, core_p, spec, nu, nv), measuredAsPlayedTogether=dict(with_))
+        for a, b in with_.items():
+            sh[a] = sh.get(a, np.zeros_like(V)) - sh.get(b, np.zeros_like(V))
         pieces[nm] = dict(V=V, F=F, shapes=sh, binds=binds)
         made[nm] = make_object(nm, V, F, np.tile(hair_colour("brow" if nm.startswith("brow") else nm), (len(V), 1)), mats.get(nm, mats["hair"]), sh, root)
         lay_uv(made[nm], into_band(puv, lay["rodsMidPx"] if nm in rod_pics else lay["strandsMidPx"], lay) if lay else puv)

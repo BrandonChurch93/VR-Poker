@@ -696,8 +696,13 @@
       "noneUnderMouthLineMm": -6,
       "wholeOverMouthLineMm": 2,
       "endRowPower": 1.0,
-      "endShare": 0.6
+      "endShare": 0.75,
+      "lipToMm": 34.2,
+      "endFromMm": 38
      }
+    },
+    "builtWith": {
+     "mouthClose": "jawOpen"
     }
    },
    "roundCornersMm": 4.0,
