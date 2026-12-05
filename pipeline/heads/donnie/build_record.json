@@ -791,7 +791,21 @@
    "fringe": 750,
    "eyeball_L": 434,
    "eyeball_R": 434
-  }
+  },
+  "trianglesByPart": {
+   "head": 26772,
+   "teeth_upper": 1522,
+   "teeth_lower": 1520,
+   "gums": 2225,
+   "brow_R": 464,
+   "brow_L": 464,
+   "mustache": 2016,
+   "hair": 19078,
+   "fringe": 1080,
+   "eyeball_L": 864,
+   "eyeball_R": 864
+  },
+  "triangles": 56869
  },
  "stretch": {
   "eyeBlinkLeft": {
@@ -1869,14 +1883,104 @@
    "squeezedShare": 0.122
   }
  },
+ "onePicture": {
+  "rough": {
+   "heightPx": 592,
+   "widthPx": 512,
+   "face": [
+    80,
+    512
+   ],
+   "strandsMidPx": 48.0,
+   "rodsMidPx": 16.0,
+   "pxAUnitAlong": 2.0
+  }
+ },
+ "sliversMended": {
+  "rough": {
+   "underSquareMm": 4.0,
+   "atMmInBlendersAxes": [
+    [
+     -26.0,
+     -6.7,
+     -2.7
+    ],
+    [
+     55.8,
+     -22.8,
+     -38.3
+    ],
+    [
+     -106.6,
+     92.0,
+     -41.2
+    ],
+    [
+     -28.8,
+     18.7,
+     -123.7
+    ],
+    [
+     59.3,
+     13.5,
+     -18.5
+    ],
+    [
+     -27.7,
+     11.9,
+     -16.8
+    ],
+    [
+     35.5,
+     -26.7,
+     -93.2
+    ],
+    [
+     -106.0,
+     92.2,
+     -42.5
+    ],
+    [
+     33.9,
+     18.4,
+     -121.1
+    ],
+    [
+     -25.8,
+     -6.6,
+     -2.0
+    ],
+    [
+     59.5,
+     14.6,
+     -17.8
+    ],
+    [
+     -105.0,
+     90.4,
+     -45.5
+    ],
+    [
+     -25.4,
+     -5.7,
+     -2.9
+    ],
+    [
+     -25.3,
+     -5.4,
+     -3.5
+    ]
+   ]
+  }
+ },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2911552,
+  "bytes": 2668168,
   "blenderPoints": {
-   "head": 4776,
-   "teeth_upper": 293,
-   "teeth_lower": 292,
-   "gums": 622,
+   "head": 4507,
+   "teeth_upper": 249,
+   "teeth_lower": 249,
+   "gums": 480,
    "brow_R": 60,
    "brow_L": 60,
    "mustache": 160,
@@ -1884,6 +1988,41 @@
    "fringe": 225,
    "eyeball_L": 110,
    "eyeball_R": 110
+  },
+  "trianglesByPart": {
+   "head": 8968,
+   "teeth_upper": 434,
+   "teeth_lower": 434,
+   "gums": 894,
+   "brow_R": 88,
+   "brow_L": 88,
+   "mustache": 240,
+   "hair": 2049,
+   "fringe": 240,
+   "eyeball_L": 216,
+   "eyeball_R": 216
+  },
+  "triangles": 13867,
+  "draws": {
+   "head": [
+    "head",
+    "hair",
+    "fringe",
+    "brow_L",
+    "brow_R",
+    "mustache"
+   ],
+   "mouth": [
+    "gums",
+    "teeth_upper",
+    "teeth_lower"
+   ],
+   "eyeball_L": [
+    "eyeball_L"
+   ],
+   "eyeball_R": [
+    "eyeball_R"
+   ]
   }
  }
 }

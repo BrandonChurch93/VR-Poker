@@ -1,7 +1,8 @@
 // DONNIE'S HEAD FILES, AS THEY SHIP (kit/14-FACES.md, section 3; src/faces/CONTRACT.md, section 8).
 // Read with the page's own small reader (src/faces/glb.ts): no browser, no three.js, no camera.
 // What is checked on public/assets/men/donnie-head.film.glb and .rough.glb:
-//   the parts the page looks for by name; every shape name of the config and none besides; the point
+//   the parts the page looks for by name (film: each its own node; rough: few meshes, the parts told apart by
+//   `_PART` on every point, and the caps of 4 draws and 14,000 triangles); every shape name of the config and none besides; the point
 //   caps (film 30,000, rough 8,000) and the 10 MB cap of a file the page loads; the step at the root;
 //   the head's own numbers; and that with both blinks at the file's shut value no point of an eyeball
 //   shows from the front. A file that is not there fails: both are in the repo.
@@ -14,6 +15,10 @@ import { eyeShowing, posed, readGlb } from "../../../src/faces/glb";
 const CAPS = { film: 30000, rough: 8000 };
 const MAX_BYTES = 10 * 1024 * 1024;
 const ROOT = "donnie_head";
+// the rough head's share of the frame (the lead, B373, B378 and Dec 4, 11:55 PM MT): 4 draws, 14,000 triangles
+const ROUGH_CAPS = { draws: 4, triangles: 14000 };
+const ROUGH_HOLDS = { head: ["skin", "mouth_interior", "hair", "fringe", "brow_L", "brow_R", "mustache"], mouth: ["gums", "tongue", "teeth_upper", "teeth_lower"] };
+const MIN_POINTS = { skin: 2000, hair: 500 };
 
 for (const tier of ["film", "rough"]) {
   const file = `public/assets/men/donnie-head.${tier}.glb`;
@@ -29,9 +34,49 @@ for (const tier of ["film", "rough"]) {
 
     it("carries the parts the page looks for, by name", () => {
       for (const part of Object.values(PARTS)) expect(glb.parts.has(part), part).toBe(true);
-      for (const part of ["teeth_upper", "teeth_lower", "gums", "mustache", "hair"]) expect(glb.parts.has(part), part).toBe(true);
+      if (tier === "film") {
+        for (const part of ["teeth_upper", "teeth_lower", "gums", "mustache", "hair"]) expect(glb.parts.has(part), part).toBe(true);
+      } else {
+        // the rough head is few draws (B373, B378): hair, brows and mustache are in the mesh `head`, the teeth, gums and
+        // tongue in the mesh `mouth`. Each is still there and told apart: every point carries `_PART`, and the node's
+        // `extras.partNumbers` names the numbers.
+        for (const [node, held] of Object.entries(ROUGH_HOLDS)) {
+          const part = glb.parts.get(node);
+          expect(part, node).toBeTruthy();
+          expect(part.primitives.length, node).toBe(1);
+          const numbers = part.extras.partNumbers;
+          const ofPoint = part.primitives[0].partOfPoint;
+          expect(ofPoint, `${node}: _PART`).toBeTruthy();
+          const counts = {};
+          for (const name of held) {
+            expect(numbers[name], `${node}: the number of ${name}`).toBeTypeOf("number");
+            counts[name] = ofPoint.reduce((n, v) => n + (v === numbers[name] ? 1 : 0), 0);
+            expect(counts[name], `${node}: points of ${name}`).toBeGreaterThan(MIN_POINTS[name] ?? 20);
+          }
+          expect(Object.values(counts).reduce((a, b) => a + b, 0), `${node}: every point is of a named part`).toBe(ofPoint.length);
+          console.log(`donnie head: the rough mesh ${node} holds ${JSON.stringify(counts)}`);
+        }
+      }
       expect(glb.parts.get(PARTS.head).primitives.length).toBe(1);
     });
+
+    if (tier === "rough") {
+      it(`is no more than ${ROUGH_CAPS.draws} draws and ${ROUGH_CAPS.triangles} triangles, and one mesh says it casts the shadow`, () => {
+        let draws = 0;
+        let triangles = 0;
+        const casts = [];
+        for (const part of glb.parts.values()) {
+          draws += part.primitives.length;
+          for (const prim of part.primitives) triangles += prim.indices.length / 3;
+          if (part.primitives.length > 0) expect(part.extras.castShadow, `${part.name}: extras.castShadow`).toBeTypeOf("boolean");
+          if (part.extras.castShadow === true) casts.push(part.name);
+        }
+        console.log(`donnie head: the rough head is ${draws} draws and ${triangles} triangles (caps ${ROUGH_CAPS.draws} and ${ROUGH_CAPS.triangles}); the shadow is cast by ${JSON.stringify(casts)}`);
+        expect(draws).toBeLessThanOrEqual(ROUGH_CAPS.draws);
+        expect(triangles).toBeLessThanOrEqual(ROUGH_CAPS.triangles);
+        expect(casts).toEqual([PARTS.head]);
+      });
+    }
 
     it("carries every shape name of the config and no other", () => {
       const wanted = shapeNames("Donnie", config);

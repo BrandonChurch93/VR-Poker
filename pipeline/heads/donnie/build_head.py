@@ -25,6 +25,7 @@ import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "../../.."))
@@ -2483,6 +2484,40 @@ def decimate(ob, ratio, apart=None, apart_ratio=None):
     ob.vertex_groups.remove(g)
 
 
+def mend_slivers(ob, under_mm2):
+    """thinning leaves a few splinters: a triangle a fraction of a square mm in size whose third point lies just
+    across its long edge, so it is folded back on the triangle beside it and shows as a dark nick. Its long edge is
+    turned to run from that point to the far corner of the triangle beside it: two whole triangles, the same points,
+    no point moved (so no shape is changed)."""
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.mode_set(mode="EDIT")
+    bm = bmesh.from_edit_mesh(ob.data)
+    turned = []
+    for _ in range(3):
+        bm.faces.ensure_lookup_table(); bm.normal_update()
+        todo = []
+        for f in bm.faces:
+            if len(f.verts) != 3 or f.calc_area() * 1e6 > under_mm2:
+                continue
+            e = max(f.edges, key=lambda x: x.calc_length())
+            if len(e.link_faces) != 2:
+                continue
+            g = next(x for x in e.link_faces if x is not f)
+            if len(g.verts) == 3 and f.normal.dot(g.normal) < 0.0:
+                todo.append((e, [round(c * 1000.0, 1) for c in f.calc_center_median()]))
+        if not todo:
+            break
+        done = set()
+        for e, at in todo:
+            if e.is_valid and e.index not in done:
+                done.add(e.index)
+                if bmesh.ops.rotate_edges(bm, edges=[e], use_ccw=False)["edges"]:
+                    turned.append(at)
+    bmesh.update_edit_mesh(ob.data)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return turned
+
+
 def stretch_of(P, tris, shapes, over, under):
     """worst and share of triangles stretched or squeezed, per shape at value 1."""
     a, b, c = P[tris[:, 0]], P[tris[:, 1]], P[tris[:, 2]]
@@ -2524,6 +2559,87 @@ def hair_colour(name):
     return tuple(np.minimum(c * STRAND_GAIN.get(name, STRAND_GAIN.get("times", 1.0)), 1.0))
 
 
+PART_NUMBERS = {"skin": 0, "teeth_upper": 1, "teeth_lower": 2, "tongue": 3, "gums": 4, "mouth_interior": 5,
+                "hair": 6, "fringe": 7, "brow_L": 8, "brow_R": 9, "mustache": 10}
+
+
+def pixels_of(img):
+    a = np.empty(img.size[0] * img.size[1] * 4, np.float32)
+    img.pixels.foreach_get(a)
+    return a.reshape(img.size[1], img.size[0], 4)[..., :3].astype(float)
+
+
+def one_picture(face_n, face_c, strand_n, strand_c, rod_n, rod_c, path, mg):
+    """the rough tier draws skin, hair, brows and mustache as one mesh, so they share one material and one pair of
+    pictures. The face's picture keeps its full size; under it lie two bands a few rows tall: the hair's strands and
+    the mustache's rolls, each as one row of its own picture drawn out (a strand is then straight along its length:
+    the hair's small wander along the strand is not kept in this tier). All three repeat across the picture's width
+    as before, so no piece's count of strands changes. Rows, from the bottom: rolls, strands, a guard, the face."""
+    fn, fc = pixels_of(face_n), pixels_of(face_c)
+    H, W = fn.shape[:2]
+    rows = mg["bandRowsPx"]; guard = mg["guardRowsPx"]
+
+    def drawn_out(img, normal):
+        a = pixels_of(img)
+        row = a[a.shape[0] // 2]
+        n = len(row)
+        x = (np.arange(W) + 0.5) / W * n - 0.5
+        i0 = np.floor(x).astype(int); t = (x - i0)[:, None]
+        r = row[i0 % n] * (1 - t) + row[(i0 + 1) % n] * t
+        if normal:                                  # no slope along the strand; unit length again
+            v = r * 2 - 1; v[:, 1] = 0.0
+            v /= np.linalg.norm(v, axis=1, keepdims=True)
+            r = v * 0.5 + 0.5
+        return np.tile(r[None], (rows, 1, 1))
+    out = []
+    for face, strand, rod, normal in ((fn, strand_n, rod_n, True), (fc, strand_c, rod_c, False)):
+        out.append(np.vstack([drawn_out(rod, normal), drawn_out(strand, normal), np.tile(face[:1], (guard, 1, 1)), face]))
+    Ht = out[0].shape[0]
+    imgs = []
+    for a, name, data, q in ((out[0], "donnie_head_marks", True, D["faceRelief"]["jpegQuality"]), (out[1], "donnie_head_colour", False, mg["colourJpegQuality"])):
+        img = bpy.data.images.new(name, W, Ht, alpha=False, is_data=data)
+        rgba = np.ones((Ht, W, 4), np.float32); rgba[..., :3] = a
+        img.pixels.foreach_set(rgba.ravel())
+        img.filepath_raw = path + ("-marks.jpg" if data else "-colour.jpg"); img.file_format = "JPEG"; img.save(quality=q)
+        if data:
+            img.colorspace_settings.name = "Non-Color"
+        imgs.append(img)
+    lay = dict(heightPx=Ht, widthPx=W, face=(2 * rows + guard, H), strandsMidPx=rows + rows / 2, rodsMidPx=rows / 2, pxAUnitAlong=mg["bandPxAUnitAlong"])
+    return imgs[0], imgs[1], lay
+
+
+def into_face_rows(corners, lay):
+    y0, h = lay["face"]
+    return [[(u, (y0 + h * v) / lay["heightPx"]) for u, v in c] for c in corners]
+
+
+def into_band(corners, mid_px, lay):
+    """a piece's place on its band: across the strands as before; along them a few picture points in all, enough to
+    say which way the strand runs (the pictures' slopes are measured against that) and no more than the band is tall."""
+    vs = [v for c in corners for _u, v in c]
+    vm = (min(vs) + max(vs)) / 2
+    return [[(u, (mid_px + lay["pxAUnitAlong"] * (v - vm)) / lay["heightPx"]) for u, v in c] for c in corners]
+
+
+def mark_part(ob, numbers):
+    """each point's part, as a number the file keeps (`_PART`): after pieces are joined into one mesh the parts are
+    still told apart."""
+    at = ob.data.attributes.new("_PART", "INT8", "POINT")
+    at.data.foreach_set("value", np.asarray(numbers, np.int8))
+
+
+def join_into(first, others, name=None):
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    for o in [first] + others:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = first
+    bpy.ops.object.join()
+    if name:
+        first.name = name; first.data.name = name
+    return first
+
+
 def build(tier, out_dir, core, record):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     tp = D["tiers"][tier]
@@ -2537,10 +2653,22 @@ def build(tier, out_dir, core, record):
         record.setdefault("lipsPicture", {})[tier] = lips_rec
     mats = dict(face=material("donnie_clay_face", 0.86, relief=marks.image, strength=D["faceRelief"]["strength"], tint=lips_tint), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"], tint=strand_tint), mouth=material("donnie_clay_mouth", 0.6),
                 teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", D["eye"]["roughness"], coat=D["eye"]["coat"], coat_rough=D["eye"]["coatRoughness"], ior=D["eye"].get("ior"), spec=D["eye"].get("specularLevel")))
+    rod_pics = {}
     for nm, spec in D["pieces"].items():       # a piece with strands of its own (rolls of clay side by side): its own two small pictures
         if "rods" in spec.get("hairs", {}):
             rods, rod_tint = rod_picture(nm, os.path.join(out_dir, f"donnie-{nm}-rods.{tier}.png"), spec["hairs"], spec["hairs"]["rods"]["px"][tier])
             mats[nm] = material(f"donnie_clay_{nm}", 0.72, relief=rods, strength=1.0, tint=rod_tint)
+            rod_pics[nm] = (rods, rod_tint)
+    mg = tp.get("merge")
+    lay = None
+    if mg:      # few draws: one material and one pair of pictures for skin, hair, brows and mustache; one material for the mouth's parts
+        one_n, one_c, lay = one_picture(marks.image, lips_tint, strands, strand_tint, rod_pics["mustache"][0], rod_pics["mustache"][1], os.path.join(out_dir, f"donnie-head.{tier}"), mg)
+        for old_mat in {id(m): m for k, m in mats.items() if k != "eye"}.values():        # the separate materials are not in this file
+            bpy.data.materials.remove(old_mat)
+        one = material("donnie_clay_head", mg["roughness"]["head"], relief=one_n, strength=D["faceRelief"]["strength"], tint=one_c)
+        inside = material("donnie_clay_mouth", mg["roughness"]["mouth"])
+        mats = dict(face=one, hair=one, mustache=one, mouth=inside, teeth=inside, eye=mats["eye"])
+        record.setdefault("onePicture", {})[tier] = lay
     root = bpy.data.objects.new("donnie_head", None)
     bpy.context.scene.collection.objects.link(root)
     root.location = tuple(np.array(D["mountOffsetMm"]) / 1000.0)
@@ -2563,11 +2691,24 @@ def build(tier, out_dir, core, record):
         if c[:, 0].max() - c[:, 0].min() > 0.5:
             c[c[:, 0] < 0.5, 0] += 1.0
         corners.append([tuple(q) for q in c])
-    lay_uv(head, corners)
+    lay_uv(head, into_face_rows(corners, lay) if lay else corners)
     head["eyeTurnDegrees"] = TPL["eyeTurnDegrees"]
     head["blinkShutAt"] = {"left": 1.0, "right": 1.0}
     decimate(head, tp["skinRatio"])
     made["head"] = head
+
+    def mark_nearest(ob, idx_):                 # after thinning: each point takes the part of the build's point nearest it
+        me_ = ob.data
+        co = np.empty(len(me_.vertices) * 3); me_.vertices.foreach_get("co", co)
+        kd = KDTree(len(idx_))
+        for k_, i_ in enumerate(idx_):
+            kd.insert(Vector(P[i_] / 1000.0), k_)
+        kd.balance()
+        mark_part(ob, [PART_NUMBERS[str(part[idx_[kd.find(Vector(c))[1]]])] for c in co.reshape(-1, 3)])
+    if mg:
+        if mg.get("mendSliversUnderMm2"):
+            record.setdefault("sliversMended", {})[tier] = dict(underSquareMm=mg["mendSliversUnderMm2"], atMmInBlendersAxes=mend_slivers(head, mg["mendSliversUnderMm2"]))
+        mark_nearest(head, idx)
     for nm, parts, mat, ratio in (("teeth_upper", ["teeth_upper"], "teeth", tp["teethRatio"]), ("teeth_lower", ["teeth_lower"], "teeth", tp["teethRatio"]),
                                   ("gums", ["gums", "tongue"], "mouth", tp["gumsRatio"])):
         idx, f, sh = sub(parts)
@@ -2578,6 +2719,8 @@ def build(tier, out_dir, core, record):
             own_move = core["shapes"]["tongueOut"][idx] - core["fitted"]["tongueOutOpensJawBy"] * core["shapes"]["jawOpen"][idx]
             comes_out = np.linalg.norm(own_move, axis=1) > D["tongueOut"]["thinnedApartOverMm"]
         decimate(ob, ratio, apart=comes_out, apart_ratio=tp.get("tongueRatio"))
+        if mg:
+            mark_nearest(ob, idx)
         made[nm] = ob
     # brows and mustache ride the skin
     pieces = {}
@@ -2594,22 +2737,36 @@ def build(tier, out_dir, core, record):
             record.setdefault("mustacheRide", {})[tier] = ride_report(skin, V, binds, sh, core, spec, nu, nv)
         pieces[nm] = dict(V=V, F=F, shapes=sh, binds=binds)
         made[nm] = make_object(nm, V, F, np.tile(hair_colour("brow" if nm.startswith("brow") else nm), (len(V), 1)), mats.get(nm, mats["hair"]), sh, root)
-        lay_uv(made[nm], puv)
+        lay_uv(made[nm], into_band(puv, lay["rodsMidPx"] if nm in rod_pics else lay["strandsMidPx"], lay) if lay else puv)
     hv, hf, huv = build_hair(tp["hairGrid"][0], tp["hairGrid"][1], skin, tp["hairSkinMm"], tp["hairPointsMost"])
     made["hair"] = make_object("hair", hv, hf, np.tile(hair_colour("hair"), (len(hv), 1)), mats["hair"], None, root)
-    lay_uv(made["hair"], huv)
+    lay_uv(made["hair"], into_band(huv, lay["strandsMidPx"], lay) if lay else huv)
     fv, ff, fuv = build_fringe(skin, tp["fringeGrid"][0], tp["fringeGrid"][1], hair=(hv, hf))
     made["fringe"] = make_object("fringe", fv, ff, np.tile(hair_colour("hair"), (len(fv), 1)), mats["hair"], None, root)
-    lay_uv(made["fringe"], fuv)
+    lay_uv(made["fringe"], into_band(fuv, lay["strandsMidPx"], lay) if lay else fuv)
     ev, ef, ec, en = build_eye(tp["eyeSegments"], D["eye"]["ringsDeg"][tier])
     for nm, c in (("eyeball_L", core["eyeC"][0]), ("eyeball_R", core["eyeC"][1])):
         made[nm] = make_object(nm, ev + c, ef, ec, mats["eye"], None, root, origin=c, normals=en)
+    points = {k: len(o.data.vertices) for k, o in made.items()}
+    tris_made = {k: int(sum(len(p.vertices) - 2 for p in o.data.polygons)) for k, o in made.items()}
+    if mg:
+        for nm in mg["draws"]["head"][1:]:
+            mark_part(made[nm], np.full(len(made[nm].data.vertices), PART_NUMBERS[nm]))
+        head = join_into(made["head"], [made[nm] for nm in mg["draws"]["head"][1:]])
+        mouth = join_into(made[mg["draws"]["mouth"][0]], [made[nm] for nm in mg["draws"]["mouth"][1:]], name="mouth")
+        head["partNumbers"] = {k: PART_NUMBERS[k] for k in ["skin", "mouth_interior"] + mg["draws"]["head"][1:]}
+        mouth["partNumbers"] = {k: PART_NUMBERS[k] for k in ("gums", "tongue", "teeth_upper", "teeth_lower")}
+        head["castShadow"] = True                   # the one mesh of this file that casts the shadow
+        for o in (mouth, made["eyeball_L"], made["eyeball_R"]):
+            o["castShadow"] = False
     path = os.path.join(out_dir, f"donnie-head.{tier}.glb")
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, export_apply=False, export_morph=True,
                               export_morph_normal=False, export_morph_tangent=False, export_try_sparse_sk=True, export_try_omit_sparse_sk=False,
                               export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_extras=True, export_animations=False,
-                              export_texcoords=True, export_normals=True, export_image_format="AUTO")
-    record[tier] = dict(file=path, bytes=os.path.getsize(path), blenderPoints={k: len(o.data.vertices) for k, o in made.items()})
+                              export_texcoords=True, export_normals=True, export_image_format="AUTO", **(dict(export_attributes=True) if mg else {}))
+    record[tier] = dict(file=path, bytes=os.path.getsize(path), blenderPoints=points, trianglesByPart=tris_made, triangles=int(sum(tris_made.values())))
+    if mg:
+        record[tier]["draws"] = dict(head=mg["draws"]["head"], mouth=mg["draws"]["mouth"], eyeball_L=["eyeball_L"], eyeball_R=["eyeball_R"])
     return skin, pieces
 
 

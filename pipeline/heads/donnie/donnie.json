@@ -1876,8 +1876,8 @@
    "tongueRatio": 1.0
   },
   "rough": {
-   "skinRatio": 0.355,
-   "teethRatio": 0.12,
+   "skinRatio": 0.335,
+   "teethRatio": 0.1,
    "gumsRatio": 0.1,
    "pieceGrid": {
     "brow_R": [
@@ -1904,7 +1904,33 @@
    "eyeSegments": 12,
    "hairSkinMm": 8.5,
    "hairPointsMost": 900,
-   "tongueRatio": 1.0
+   "tongueRatio": 0.6,
+   "merge": {
+    "draws": {
+     "head": [
+      "head",
+      "hair",
+      "fringe",
+      "brow_L",
+      "brow_R",
+      "mustache"
+     ],
+     "mouth": [
+      "gums",
+      "teeth_upper",
+      "teeth_lower"
+     ]
+    },
+    "roughness": {
+     "head": 0.86,
+     "mouth": 0.5
+    },
+    "bandRowsPx": 32,
+    "guardRowsPx": 16,
+    "bandPxAUnitAlong": 2.0,
+    "colourJpegQuality": 90,
+    "mendSliversUnderMm2": 4.0
+   }
   }
  },
  "widen": {
