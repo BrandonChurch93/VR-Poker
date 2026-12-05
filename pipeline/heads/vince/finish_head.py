@@ -524,6 +524,8 @@ for nm, spec in FA["shapes"].items():
             else:
                 c = front_point(sx * op["c"][0] / 1000, op["c"][1] / 1000)
                 w = near_w(c, op["r"] / 1000)
+            if op.get("side"):                              # only this shape's own half of the face (the two halves meet evenly)
+                w = w * smooth(-0.008, 0.008, sx * V0[soft_i, 0])
             if kind == "amplify":
                 d[soft_i] *= (1.0 + op["by"] * w)[:, None]
             elif kind == "push":
