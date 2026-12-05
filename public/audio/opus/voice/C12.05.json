@@ -1,0 +1,291 @@
+{
+ "id": "C12.05",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.C12.m02",
+ "take": "rest.C12.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[wistful, hushed] I've never been back there. I've asked.",
+ "scene": {
+  "file": "audio/voice/source/rest.C12.m02.take1.wav",
+  "start": 2.08,
+  "end": 4.89
+ },
+ "seconds": 2.81,
+ "words": {
+  "start": 0.08,
+  "end": 2.96
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "I",
+   "start": 0.1,
+   "end": 0.161
+  },
+  {
+   "c": "'",
+   "start": 0.161,
+   "end": 0.201
+  },
+  {
+   "c": "v",
+   "start": 0.201,
+   "end": 0.221
+  },
+  {
+   "c": "e",
+   "start": 0.221,
+   "end": 0.261
+  },
+  {
+   "c": " ",
+   "start": 0.261,
+   "end": 0.321
+  },
+  {
+   "c": "n",
+   "start": 0.321,
+   "end": 0.381
+  },
+  {
+   "c": "e",
+   "start": 0.381,
+   "end": 0.422
+  },
+  {
+   "c": "v",
+   "start": 0.422,
+   "end": 0.462
+  },
+  {
+   "c": "e",
+   "start": 0.462,
+   "end": 0.502
+  },
+  {
+   "c": "r",
+   "start": 0.502,
+   "end": 0.522
+  },
+  {
+   "c": " ",
+   "start": 0.522,
+   "end": 0.622
+  },
+  {
+   "c": "b",
+   "start": 0.622,
+   "end": 0.662
+  },
+  {
+   "c": "e",
+   "start": 0.662,
+   "end": 0.743
+  },
+  {
+   "c": "e",
+   "start": 0.743,
+   "end": 0.763
+  },
+  {
+   "c": "n",
+   "start": 0.763,
+   "end": 0.803
+  },
+  {
+   "c": " ",
+   "start": 0.803,
+   "end": 0.903
+  },
+  {
+   "c": "b",
+   "start": 0.903,
+   "end": 0.963
+  },
+  {
+   "c": "a",
+   "start": 0.963,
+   "end": 1.004
+  },
+  {
+   "c": "c",
+   "start": 1.004,
+   "end": 1.064
+  },
+  {
+   "c": "k",
+   "start": 1.064,
+   "end": 1.084
+  },
+  {
+   "c": " ",
+   "start": 1.084,
+   "end": 1.164
+  },
+  {
+   "c": "t",
+   "start": 1.164,
+   "end": 1.184
+  },
+  {
+   "c": "h",
+   "start": 1.184,
+   "end": 1.285
+  },
+  {
+   "c": "e",
+   "start": 1.285,
+   "end": 1.305
+  },
+  {
+   "c": "r",
+   "start": 1.305,
+   "end": 1.365
+  },
+  {
+   "c": "e",
+   "start": 1.365,
+   "end": 1.385
+  },
+  {
+   "c": ".",
+   "start": 1.385,
+   "end": 1.385
+  },
+  {
+   "c": " ",
+   "start": 1.385,
+   "end": 2.007
+  },
+  {
+   "c": "I",
+   "start": 2.007,
+   "end": 2.067
+  },
+  {
+   "c": "'",
+   "start": 2.067,
+   "end": 2.087
+  },
+  {
+   "c": "v",
+   "start": 2.087,
+   "end": 2.128
+  },
+  {
+   "c": "e",
+   "start": 2.128,
+   "end": 2.148
+  },
+  {
+   "c": " ",
+   "start": 2.148,
+   "end": 2.328
+  },
+  {
+   "c": "a",
+   "start": 2.328,
+   "end": 2.368
+  },
+  {
+   "c": "s",
+   "start": 2.368,
+   "end": 2.489
+  },
+  {
+   "c": "k",
+   "start": 2.489,
+   "end": 2.549
+  },
+  {
+   "c": "e",
+   "start": 2.549,
+   "end": 2.589
+  },
+  {
+   "c": "d",
+   "start": 2.589,
+   "end": 2.609
+  },
+  {
+   "c": ".",
+   "start": 2.609,
+   "end": 2.609
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I've",
+   "start": 0.1,
+   "end": 0.261
+  },
+  {
+   "w": "never",
+   "start": 0.321,
+   "end": 0.522
+  },
+  {
+   "w": "been",
+   "start": 0.622,
+   "end": 0.803
+  },
+  {
+   "w": "back",
+   "start": 0.903,
+   "end": 1.084
+  },
+  {
+   "w": "there.",
+   "start": 1.164,
+   "end": 1.385
+  },
+  {
+   "w": "I've",
+   "start": 2.007,
+   "end": 2.148
+  },
+  {
+   "w": "asked.",
+   "start": 2.328,
+   "end": 2.609
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0c166f5f62bad350",
+  "sound": {
+   "from": 0.01,
+   "to": 2.71
+  },
+  "firstWordAfterSound": 0.09,
+  "movedBy": {
+   "start": {
+    "w": "there.",
+    "by": 0.116,
+    "timing": 1.28,
+    "tool": 1.164
+   },
+   "end": {
+    "w": "been",
+    "by": 0.077,
+    "timing": 0.88,
+    "tool": 0.803
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}
