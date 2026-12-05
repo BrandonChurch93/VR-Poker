@@ -49,6 +49,7 @@ def _parse_args():
     ap = argparse.ArgumentParser(description="Convert any generated head GLB/OBJ into Sal game head (film + rough).")
     ap.add_argument("--target", required=True, help="Input generated head mesh (.glb, .gltf, .obj)")
     ap.add_argument("--source", default="public/models/sal/sal-head.film.glb", help="68-shape carrier head GLB")
+    ap.add_argument("--rough-source", default=None, help="Optional rough carrier GLB (defaults to sibling *.rough.glb if present)")
     ap.add_argument("--film-out", required=True, help="Output film-tier GLB path")
     ap.add_argument("--rough-out", required=True, help="Output rough-tier GLB path")
     ap.add_argument("--report", default=None, help="Optional JSON report path")
@@ -799,11 +800,17 @@ def main():
     )
     D[:, 0] += 0.075 * x * w_jowl
 
+    # Fade D cleanly to 0 before the coronal seam (y >= 0.052 where comp 0 meets back-skull comp 71)
+    # so the bald scalp stays 100% sealed with zero hairline split in side views.
+    w_coronal_seal = 1.0 - _sm(0.018, 0.048, y)
+    D *= w_coronal_seal[:, None]
+
     # Final transition skirt smoothing on main face (preserving exact eye-lid & lip lock!)
     w_trans = np.where(is_main_face & (~w_lock_zero), np.clip(4.0 * w_proj * (1.0 - w_proj) + 0.25, 0.0, 1.0), 0.0)
-    w_trans *= (1.0 - _sm(0.70, 0.90, np.maximum(w_eye_keep, w_lip_keep)))
-    D = _laplacian_smooth(D, adj, w_trans, iters=12, lam=0.45)
+    w_trans *= (1.0 - _sm(0.70, 0.90, np.maximum(w_eye_keep, w_lip_keep))) * w_coronal_seal
+    D = _laplacian_smooth(D, adj, w_trans, iters=16, lam=0.45)
     D[w_lock_zero] = 0.0
+    D *= w_coronal_seal[:, None]
 
     # 7b. Carry ALL accessory shells (brows, hair fringe, ears, back skull, neck collar) via smooth
     # 3D k-NN inverse-distance interpolation of main_face's displacement field!
@@ -934,9 +941,86 @@ def main():
     film_bytes = os.path.getsize(args.film_out)
     film_pts = len(src_head.data.vertices)
 
-    # 10. Build and export Rough GLB (<= 8,000 head points, all 68 shapes, exact same cigar rideM!)
-    rough_pts = _build_rough_from_film(src_head, part_arr, args.rough_budget, args.deadband)
-    _export_glb(args.rough_out)
+    # 10. Build and export Rough GLB (transfer exact film warp onto clean rough carrier when present, else decimate)
+    rough_src_path = args.rough_source
+    if rough_src_path is None:
+        cand = args.source.replace(".film.glb", ".rough.glb")
+        if cand != args.source and os.path.isfile(cand):
+            rough_src_path = cand
+
+    if rough_src_path is not None and os.path.isfile(rough_src_path):
+        film_skin_idx = np.where(is_skin)[0]
+        kd_film_skin = KDTree(len(film_skin_idx))
+        for loc_i, orig_i in enumerate(film_skin_idx):
+            kd_film_skin.insert(Vector(src_co[orig_i]), int(orig_i))
+        kd_film_skin.balance()
+        film_D_total = (new_basis - src_co).copy()
+        film_eyelid_deltas = {}
+        for sk in src_head.data.shape_keys.key_blocks:
+            if sk.name in ("eyeSquintLeft", "eyeSquintRight", "eyeBlinkLeft", "eyeBlinkRight"):
+                arr = np.empty(n_src * 3, dtype=np.float32)
+                sk.data.foreach_get("co", arr)
+                film_eyelid_deltas[sk.name] = arr.reshape(-1, 3).astype(np.float64) - new_basis
+
+        r_part_raw = _read_glb_part_attr(rough_src_path)
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        bpy.ops.import_scene.gltf(filepath=rough_src_path)
+        r_head = bpy.data.objects.get("head")
+        r_me = r_head.data
+        rn = len(r_me.vertices)
+        r_basis = np.empty(rn * 3, dtype=np.float32)
+        r_me.shape_keys.key_blocks[0].data.foreach_get("co", r_basis)
+        r_basis = r_basis.reshape(-1, 3).astype(np.float64)
+        if r_part_raw is not None and len(r_part_raw) == rn:
+            r_part = r_part_raw.astype(np.float32)
+        else:
+            r_part = np.zeros(rn, dtype=np.float32)
+            if "_PART" in r_me.attributes:
+                r_me.attributes["_PART"].data.foreach_get("value", r_part)
+        if "_PART" in r_me.attributes:
+            r_me.attributes.remove(r_me.attributes["_PART"])
+        r_pa = r_me.attributes.new("_PART", "FLOAT", "POINT")
+        r_pa.data.foreach_set("value", r_part)
+
+        r_skin = np.round(r_part).astype(int) == 0
+        r_d_eye = np.minimum(
+            np.sqrt((r_basis[:, 0] - 0.043) ** 2 + (r_basis[:, 2] * 1.15) ** 2),
+            np.sqrt((r_basis[:, 0] + 0.043) ** 2 + (r_basis[:, 2] * 1.15) ** 2),
+        )
+        r_in_mouth = r_skin & (np.abs(r_basis[:, 0]) < 0.058) & (r_basis[:, 2] > -0.112) & (r_basis[:, 2] < -0.044) & (r_basis[:, 1] < 0.015)
+        r_in_lid = r_skin & (r_d_eye < 0.026) & (r_basis[:, 1] < 0.016)
+        r_D = np.zeros((rn, 3), dtype=np.float64)
+        for i in range(rn):
+            if r_skin[i] and (not r_in_mouth[i]) and (not r_in_lid[i]):
+                _, idx_f, _ = kd_film_skin.find(Vector(r_basis[i]))
+                r_D[i] = film_D_total[idx_f]
+        r_new_basis = r_basis + r_D
+
+        r_me.shape_keys.key_blocks[0].data.foreach_set("co", r_new_basis.astype(np.float32).ravel())
+        r_me.vertices.foreach_set("co", r_new_basis.astype(np.float32).ravel())
+
+        for sk in r_me.shape_keys.key_blocks[1:]:
+            arr = np.empty(rn * 3, dtype=np.float32)
+            sk.data.foreach_get("co", arr)
+            delta = arr.reshape(-1, 3).astype(np.float64) - r_basis
+            mag = np.linalg.norm(delta, axis=1)
+            keep_r = r_skin & ((r_d_eye < 0.026) | r_in_mouth)
+            delta[(mag < args.deadband) & (~keep_r)] = 0.0
+            sk.data.foreach_set("co", (r_new_basis + delta).astype(np.float32).ravel())
+
+        if baked_color_path is not None and os.path.isfile(baked_color_path):
+            img = bpy.data.images.load(baked_color_path, check_existing=True)
+            for mat in r_me.materials:
+                if mat and mat.use_nodes:
+                    for nd in mat.node_tree.nodes:
+                        if nd.type == "TEX_IMAGE":
+                            nd.image = img
+        r_me.update()
+        rough_pts = rn
+        _export_glb(args.rough_out)
+    else:
+        rough_pts = _build_rough_from_film(src_head, part_arr, args.rough_budget, args.deadband)
+        _export_glb(args.rough_out)
     rough_bytes = os.path.getsize(args.rough_out)
 
     # Surface fit statistics on full-projection fat zone
