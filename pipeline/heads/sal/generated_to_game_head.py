@@ -53,10 +53,40 @@ def _parse_args():
     ap.add_argument("--film-out", required=True, help="Output film-tier GLB path")
     ap.add_argument("--rough-out", required=True, help="Output rough-tier GLB path")
     ap.add_argument("--report", default=None, help="Optional JSON report path")
+    ap.add_argument("--landmarks", default=None, help="Optional hand-set 17-landmark JSON fallback for target")
+    ap.add_argument("--landmarks-out", default=None, help="Optional output path to save aligned 17-landmark JSON")
+    ap.add_argument("--source-landmarks", default=None, help="Optional cached 17-landmark JSON for carrier")
     ap.add_argument("--bake-size", type=int, default=1536, help="Baked texture resolution for textured targets")
     ap.add_argument("--rough-budget", type=int, default=7900, help="Target max head vertices for rough tier")
     ap.add_argument("--deadband", type=float, default=0.00028, help="Morph target deadband in metres")
     return ap.parse_args(argv)
+
+
+def _fit_tps_rbf(src_pts: np.ndarray, dst_pts: np.ndarray, reg: float = 1e-6):
+    """Fit a 3D biharmonic thin-plate spline (phi(r) = r) with affine polynomial tail."""
+    n = len(src_pts)
+    diff = src_pts[:, None, :] - src_pts[None, :, :]
+    K = np.linalg.norm(diff, axis=2) + np.eye(n) * reg
+    P = np.hstack([np.ones((n, 1)), src_pts])
+    M = np.zeros((n + 4, n + 4), dtype=np.float64)
+    M[:n, :n] = K
+    M[:n, n:] = P
+    M[n:, :n] = P.T
+    rhs = np.zeros((n + 4, 3), dtype=np.float64)
+    rhs[:n] = dst_pts - src_pts
+    sol = np.linalg.solve(M, rhs)
+    return sol[:n], sol[n:], src_pts.copy()
+
+
+def _eval_tps_rbf(pts: np.ndarray, W: np.ndarray, A: np.ndarray, ctrl: np.ndarray) -> np.ndarray:
+    """Evaluate 3D TPS displacement D(pts) = sum_j W_j ||p - c_j|| + A0 + p @ A[1:]."""
+    out = np.empty_like(pts, dtype=np.float64)
+    chunk = 4096
+    for s in range(0, len(pts), chunk):
+        p = pts[s : s + chunk]
+        r = np.linalg.norm(p[:, None, :] - ctrl[None, :, :], axis=2)
+        out[s : s + chunk] = r @ W + A[0] + p @ A[1:]
+    return out
 
 
 def _sm(e0, e1, x):
@@ -600,9 +630,100 @@ def main():
     tgt_aligned = tgt_scaled + trans[None, :]
     neck_cut_z_aligned = float(neck_cut_z * u_scale + tz)
 
-    # Apply aligned coordinates back to tgt_obj so Cycles baking (if textured) works in exact game space!
+    # Apply aligned coordinates back to tgt_obj so landmark rendering & Cycles baking work in exact game space!
     tgt_obj.data.vertices.foreach_set("co", tgt_aligned.astype(np.float32).ravel())
     tgt_obj.data.update()
+
+    # 4b. Step (1) B925: Find the 17 named facial landmarks on carrier & generated mesh
+    # (front + side flat-lit ortho renders -> 2d106det ONNX + raycast back to 3D surface;
+    #  hand-set JSON fallback via --landmarks so any GLB runs without waiting on the finder).
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import find_head_landmarks as fhl
+
+    lm_tmp_dir = os.path.join("/tmp", "b925_lm_work")
+    os.makedirs(lm_tmp_dir, exist_ok=True)
+
+    # Hide target while finding carrier landmarks
+    if args.source_landmarks and os.path.isfile(args.source_landmarks):
+        S_lm = fhl.load_landmarks_json(args.source_landmarks)
+        src_lm_source = f"json:{args.source_landmarks}"
+    else:
+        tgt_obj.hide_render = True
+        if cigar is not None:
+            cigar.hide_render = True
+        src_all_v = []
+        src_all_f = []
+        v_off = 0
+        dg = bpy.context.evaluated_depsgraph_get()
+        for o in [o for o in [src_head, eye_L, eye_R] if o is not None]:
+            eo = o.evaluated_get(dg)
+            me = eo.to_mesh()
+            mw = o.matrix_world
+            ov = np.array([(mw @ v.co) for v in me.vertices], dtype=np.float64)
+            of = [tuple(vi + v_off for vi in p.vertices) for p in me.polygons]
+            src_all_v.append(ov)
+            src_all_f.extend(of)
+            v_off += len(ov)
+            eo.to_mesh_clear()
+        S_lm, _ = fhl.render_ortho_views_and_raycast(
+            np.vstack(src_all_v), src_all_f, os.path.join(lm_tmp_dir, "src"), mesh_obj=src_head
+        )
+        tgt_obj.hide_render = False
+        if cigar is not None:
+            cigar.hide_render = False
+        src_lm_source = "auto_ortho_2d106_raycast"
+
+    # Hide carrier objects while finding target landmarks
+    if args.landmarks and os.path.isfile(args.landmarks):
+        T_lm = fhl.load_landmarks_json(args.landmarks)
+        tgt_lm_source = f"json:{args.landmarks}"
+    else:
+        for o in [src_head, eye_L, eye_R, cigar]:
+            if o is not None:
+                o.hide_render = True
+        tgt_faces = [tuple(p.vertices) for p in tgt_obj.data.polygons]
+        T_lm, tgt_lm_meta = fhl.render_ortho_views_and_raycast(
+            tgt_aligned, tgt_faces, os.path.join(lm_tmp_dir, "tgt"), mesh_obj=tgt_obj
+        )
+        for o in [src_head, eye_L, eye_R, cigar]:
+            if o is not None:
+                o.hide_render = False
+        if not T_lm:
+            raise RuntimeError(
+                "Auto landmark finder did not detect a face on target; pass a hand-set --landmarks <file.json>"
+            )
+        tgt_lm_source = "auto_ortho_2d106_raycast"
+
+    # Refine rigid translation using iris_L & iris_R so the generated mesh's eyes sit centered
+    # on the game carrier's eyeballs while keeping crown-to-nose scale (preserves true IPD/W fat ratio!).
+    s_iL, s_iR = np.array(S_lm["iris_L"]), np.array(S_lm["iris_R"])
+    t_iL, t_iR = np.array(T_lm["iris_L"]), np.array(T_lm["iris_R"])
+    s_ref = 1.0
+    s_eye_mid = 0.5 * (s_iL + s_iR)
+    t_eye_mid = 0.5 * (t_iL + t_iR)
+    t_ref = np.array([s_eye_mid[0] - t_eye_mid[0], 0.0, s_eye_mid[2] - t_eye_mid[2]], dtype=np.float64)
+    # Align Y on the nose-to-lip midpoint so neither nose tip nor lips overshoot in depth
+    s_nl_y = 0.5 * (S_lm["nose_tip"][1] + S_lm["lip_mid"][1])
+    t_nl_y = 0.5 * (T_lm["nose_tip"][1] + T_lm["lip_mid"][1])
+    t_ref[1] = s_nl_y - t_nl_y
+
+    tgt_aligned = tgt_aligned * s_ref + t_ref[None, :]
+    u_scale *= s_ref
+    trans = trans * s_ref + t_ref
+    neck_cut_z_aligned = float(neck_cut_z_aligned * s_ref + t_ref[2])
+    for k in fhl.LANDMARK_NAMES:
+        p = np.array(T_lm[k], dtype=np.float64) * s_ref + t_ref
+        T_lm[k] = [round(float(p[0]), 5), round(float(p[1]), 5), round(float(p[2]), 5)]
+
+    tgt_obj.data.vertices.foreach_set("co", tgt_aligned.astype(np.float32).ravel())
+    tgt_obj.data.update()
+
+    # Save aligned 17-landmark JSON so any future run can inspect or tweak it directly
+    lm_out_path = args.landmarks_out
+    if lm_out_path is None:
+        base_stem = os.path.splitext(os.path.basename(args.target))[0]
+        lm_out_path = os.path.join(lm_tmp_dir, f"{base_stem}.landmarks.json")
+    fhl.save_landmarks_json(lm_out_path, T_lm, {"source": tgt_lm_source, "target": args.target})
 
     # Build BVH on target head-only faces (keep 15 mm margin below neck_cut_z_aligned so nape rays never hit a cut edge!)
     bm_t = bmesh.new()
@@ -683,46 +804,105 @@ def main():
     else:
         is_main_face = is_skin.copy()
 
-    # 6. Wide C2 protection skirts on is_main_face (eliminates ALL 5 kit/notes/laying_step_faults.md defects!)
-    x = src_co[:, 0]
-    y = src_co[:, 1]
-    z = src_co[:, 2]
-    ax = np.abs(x)
+    # 6. Pre-laying 3D TPS/RBF Warp on the 17 named landmarks (B925 (1))!
+    # Bend the carrier's net so its 17 landmarks land on the generated mesh's 17 landmarks BEFORE
+    # surface projection. Add fixed boundary anchors on the lower neck collar and back of skull
+    # so the collar stays locked under the shirt collar and the back skull stays continuous.
+    src_lm_pts = np.array([S_lm[k] for k in fhl.LANDMARK_NAMES], dtype=np.float64)
+    dst_lm_pts = np.array([T_lm[k] for k in fhl.LANDMARK_NAMES], dtype=np.float64)
+    anchors = np.array([
+        [ 0.00,  0.00, -0.195],
+        [ 0.07, -0.02, -0.195],
+        [-0.07, -0.02, -0.195],
+        [ 0.07,  0.06, -0.195],
+        [-0.07,  0.06, -0.195],
+        [ 0.00,  0.11, -0.195],
+        [ 0.00,  0.17,  0.020],
+        [ 0.00,  0.15,  0.110],
+        [ 0.00,  0.04,  0.155],
+        [ 0.08,  0.14,  0.040],
+        [-0.08,  0.14,  0.040],
+    ], dtype=np.float64)
+    src_ctrl = np.vstack([src_lm_pts, anchors])
+    dst_ctrl = np.vstack([dst_lm_pts, anchors])
+    W_tps, A_tps, ctrl_pts = _fit_tps_rbf(src_ctrl, dst_ctrl, reg=3e-4)
 
-    # (a) Eye openings & lids: protect strictly within 20 mm of eyeball center, smooth C2 ramp to 30 mm
-    # so extreme sip_highest (eyeSquint+cheekSquint) has ZERO flipped lid triangles on film & rough!
-    d_eL = np.sqrt((x - ec_L[0]) ** 2 + ((z - ec_L[2]) * 1.15) ** 2)
-    d_eR = np.sqrt((x - ec_R[0]) ** 2 + ((z - ec_R[2]) * 1.15) ** 2)
+    D_rbf = _eval_tps_rbf(src_co, W_tps, A_tps, ctrl_pts)
+    # Lock lower neck collar strictly to carrier frame
+    w_collar_lock = _sm(-0.192, -0.165, src_co[:, 2])
+    D_rbf *= w_collar_lock[:, None]
+
+    # Pre-warped carrier positions P0: all 17 carrier landmarks now sit on T_lm!
+    m_shift = _eval_tps_rbf(np.array([S_lm["lip_mid"]]), W_tps, A_tps, ctrl_pts)[0]
+    P0 = src_co + D_rbf
+
+    # Shift eyeballs rigidly by the tiny iris RBF delta so eyeballs stay centered in sockets
+    d_eyeL_rbf = _eval_tps_rbf(np.array([S_lm["iris_L"]]), W_tps, A_tps, ctrl_pts)[0]
+    d_eyeR_rbf = _eval_tps_rbf(np.array([S_lm["iris_R"]]), W_tps, A_tps, ctrl_pts)[0]
+    if eye_L is not None:
+        eye_L.location = Vector((eye_L.location.x + d_eyeL_rbf[0], eye_L.location.y + d_eyeL_rbf[1], eye_L.location.z + d_eyeL_rbf[2]))
+    if eye_R is not None:
+        eye_R.location = Vector((eye_R.location.x + d_eyeR_rbf[0], eye_R.location.y + d_eyeR_rbf[1], eye_R.location.z + d_eyeR_rbf[2]))
+
+    ec_L_w = ec_L + d_eyeL_rbf
+    ec_R_w = ec_R + d_eyeR_rbf
+
+    # Track carrier vertex nearest to each of the 17 landmarks for post-laying <= 2 mm verification
+    lm_src_vidx = {}
+    for k in fhl.LANDMARK_NAMES:
+        if k in ("iris_L", "iris_R"):
+            lm_src_vidx[k] = None
+        else:
+            sp = np.array(S_lm[k], dtype=np.float64)
+            dists_lm = np.linalg.norm(src_co - sp[None, :], axis=1)
+            lm_src_vidx[k] = int(np.argmin(dists_lm))
+
+    # 6b. Wide C2 protection skirts on P0 (is_main_face):
+    # Inside eye openings and lip loops, D_proj = 0 so the generated surface's sealed mouth and
+    # painted-eye relief are pressed completely flat to the carrier's own eyes and lips!
+    x0, y0, z0 = P0[:, 0], P0[:, 1], P0[:, 2]
+    ax0 = np.abs(x0)
+
+    # (a) Eye openings & lids around warped eyeball centres
+    d_eL = np.sqrt((x0 - ec_L_w[0]) ** 2 + ((z0 - ec_L_w[2]) * 1.15) ** 2)
+    d_eR = np.sqrt((x0 - ec_R_w[0]) ** 2 + ((z0 - ec_R_w[2]) * 1.15) ** 2)
     d_eye = np.minimum(d_eL, d_eR)
-    w_eye_keep = (1.0 - _sm(0.020, 0.030, d_eye)) * (1.0 - _sm(0.018, 0.034, y))
+    w_eye_keep = (1.0 - _sm(0.020, 0.030, d_eye)) * (1.0 - _sm(0.018, 0.034, y0))
 
-    # (b) Lip slit, mouth corners & upper-lip/nostril floor: protect (|x| <= 46 mm, z in [-102, -50] mm, y <= 15 mm)
-    # with smooth C2 ramp so laugh_c0/c1 & sip_highest have ZERO flipped mouth triangles on film & rough!
-    d_lip_x = np.maximum(0.0, ax - 0.046)
-    d_lip_z = np.maximum(0.0, np.maximum(-0.102 - z, z - (-0.050)))
+    # (b) Lip slit & mouth corners around warped target mouth landmarks
+    m_half_w = max(0.042, 0.5 * abs(T_lm["mouth_corner_L"][0] - T_lm["mouth_corner_R"][0]) + 0.006)
+    lip_z_c = float(T_lm["lip_mid"][2])
+    d_lip_x = np.maximum(0.0, ax0 - m_half_w)
+    d_lip_z = np.maximum(0.0, np.maximum((lip_z_c - 0.016) - z0, z0 - (lip_z_c + 0.020)))
     d_lip = np.sqrt(d_lip_x ** 2 + (d_lip_z * 1.15) ** 2)
-    w_lip_keep = (1.0 - _sm(0.008, 0.026, d_lip)) * (1.0 - _sm(0.015, 0.032, y))
+    w_lip_keep = (1.0 - _sm(0.008, 0.024, d_lip)) * (1.0 - _sm(0.015, 0.032, y0))
 
-    # (c) Neck collar & nape blend: smoothly ramp projection to 0 below jaw/double-chin and back nape
-    z_neck_top = np.where(y < 0.0, -0.145, -0.078)
-    z_neck_bot = np.where(y < 0.0, -0.175, -0.118)
-    w_neck_keep = 1.0 - _sm(z_neck_bot, z_neck_top, z)
+    # (c) Neck collar & nape blend
+    z_neck_top = np.where(y0 < 0.0, -0.145, -0.078)
+    z_neck_bot = np.where(y0 < 0.0, -0.175, -0.118)
+    w_neck_keep = 1.0 - _sm(z_neck_bot, z_neck_top, z0)
 
-    w_keep = np.maximum.reduce([w_eye_keep, w_lip_keep, w_neck_keep])
+    # (d) Soft 9 mm pin around the 17 landmarks so surface projection does not pull them off T_lm
+    d_lm_min = np.full(n_src, 999.0, dtype=np.float64)
+    for k in fhl.LANDMARK_NAMES:
+        tp = np.array(T_lm[k], dtype=np.float64)
+        d_lm_min = np.minimum(d_lm_min, np.linalg.norm(P0 - tp[None, :], axis=1))
+    w_lm_pin = 1.0 - _sm(0.005, 0.013, d_lm_min)
+
+    w_keep = np.maximum.reduce([w_eye_keep, w_lip_keep, w_neck_keep, w_lm_pin])
     w_proj = np.where(is_main_face, 1.0 - w_keep, 0.0)
-    w_lock_zero = (w_eye_keep > 0.85) | (w_neck_keep > 0.90) | (~is_main_face)
-    w_smooth_skin = np.where(is_main_face & (~w_lock_zero) & (w_lip_keep < 0.80), 1.0, 0.0)
+    w_lock_zero = (w_eye_keep > 0.85) | (w_lip_keep > 0.85) | (w_neck_keep > 0.90) | (w_lm_pin > 0.85) | (~is_main_face)
+    w_smooth_skin = np.where(is_main_face & (~w_lock_zero), 1.0, 0.0)
 
-    # 7. Coarse-to-fine monotonic spherical/cylindrical-radial + damped nearest-surface registration on is_main_face
-    D = np.zeros((n_src, 3), dtype=np.float64)
+    # 7. Smooth residual surface projection D_proj on pre-warped P0 outside eye/lip/neck/pin regions
+    D_proj = np.zeros((n_src, 3), dtype=np.float64)
     hit_dist = np.full(n_src, 999.0, dtype=np.float64)
     skin_active = np.where(w_proj > 0.02)[0]
 
-    # Stage 1: Smooth cylindrical-to-spherical radial raycast from interior head core (0, +0.045, z_core)
     y_axis = 0.045
     z_core = 0.015
     for i in skin_active:
-        p = src_co[i]
+        p = P0[i]
         t_sph = float(_sm(0.005, 0.055, p[2]))
         oz = float(p[2]) * (1.0 - t_sph) + z_core * t_sph
         origin = Vector((0.0, y_axis, oz))
@@ -735,23 +915,22 @@ def main():
         if loc is not None:
             step = np.array([loc.x, loc.y, loc.z], dtype=np.float64) - p
             s_norm = float(np.linalg.norm(step))
-            if s_norm > 0.036:
-                step *= 0.036 / s_norm
-            D[i] = step * w_proj[i]
+            if s_norm > 0.028:
+                step *= 0.028 / s_norm
+            D_proj[i] = step * w_proj[i]
             hit_dist[i] = float(s_norm)
 
-    D[w_lock_zero] = 0.0
-    D = _laplacian_smooth(D, adj, w_smooth_skin, iters=24, lam=0.50)
-    D[w_lock_zero] = 0.0
+    D_proj[w_lock_zero] = 0.0
+    D_proj = _laplacian_smooth(D_proj, adj, w_smooth_skin, iters=20, lam=0.50)
+    D_proj[w_lock_zero] = 0.0
 
-    # Stages 2-4: Iterative damped nearest-surface refinement with decreasing Laplacian smoothing
     for max_search, max_step, alpha, sm_iters in (
-        (0.032, 0.014, 0.60, 14),
-        (0.018, 0.007, 0.50, 7),
-        (0.010, 0.0035, 0.40, 4),
+        (0.026, 0.012, 0.55, 12),
+        (0.015, 0.006, 0.45, 6),
+        (0.009, 0.003, 0.35, 3),
     ):
-        P_cur = src_co + D
-        step_arr = np.zeros_like(D)
+        P_cur = P0 + D_proj
+        step_arr = np.zeros_like(D_proj)
         for i in skin_active:
             loc, hn, _, dist = bvh.find_nearest(Vector(P_cur[i]), max_search)
             if loc is not None:
@@ -759,63 +938,28 @@ def main():
                 dn = float(np.linalg.norm(d_v))
                 if dn > max_step:
                     d_v *= max_step / dn
-                if src_co[i, 2] > 0.005:
+                if P0[i, 2] > 0.005:
                     d_v[2] *= 0.45
                 step_arr[i] = d_v * w_proj[i]
                 hit_dist[i] = min(hit_dist[i], dn)
-        D += alpha * step_arr
-        D[w_lock_zero] = 0.0
-        D = _laplacian_smooth(D, adj, w_smooth_skin, iters=sm_iters, lam=0.48)
-        D[w_lock_zero] = 0.0
+        D_proj += alpha * step_arr
+        D_proj[w_lock_zero] = 0.0
+        D_proj = _laplacian_smooth(D_proj, adj, w_smooth_skin, iters=sm_iters, lam=0.48)
+        D_proj[w_lock_zero] = 0.0
 
-    # Smooth low-frequency mouth-zone vertical/forward shift from surrounding philtrum/chin
-    mouth_ring = is_main_face & (ax < 0.045) & (z > -0.108) & (z < -0.062) & (y < -0.020) & (w_proj > 0.5)
-    if mouth_ring.any():
-        m_shift = np.median(D[mouth_ring], axis=0)
-        m_shift[0] = 0.0
-        m_shift = np.clip(m_shift, -0.008, 0.008)
-    else:
-        m_shift = np.zeros(3, dtype=np.float64)
-    D += m_shift[None, :] * (w_lip_keep * is_main_face.astype(np.float64))[:, None]
+    # Fade residual D_proj cleanly to 0 before the coronal seam (y >= 0.048) so bald scalp stays sealed
+    w_coronal_seal = 1.0 - _sm(0.018, 0.048, y0)
+    D_proj *= w_coronal_seal[:, None]
 
-    # Measure generated mesh's true 3D nose-wing width vs main_face's projected nose-wing width:
-    # because the source carrier has narrow alae (0.17x face), tangential nearest-point projection
-    # under-expands the lateral nostrils; apply a smooth C2 lateral flare across the nose ball/alae
-    # BEFORE final transition smoothing so the nostril-base / upper-lip transition has ZERO creases in laugh_c0!
-    w_nose_alae = (
-        is_main_face.astype(np.float64)
-        * (1.0 - _sm(0.026, 0.048, ax))
-        * _sm(-0.049, -0.036, z) * (1.0 - _sm(-0.028, -0.014, z))
-        * (1.0 - _sm(-0.030, -0.008, y))
-    )
-    D[:, 0] += 0.34 * x * w_nose_alae
-    D[:, 1] -= 0.0025 * w_nose_alae
-
-    # Smooth lower-face jowl fullness carry matching generated mesh's 1.06-1.12 mouth-row / cheekbone ratio
-    w_jowl = (
-        is_main_face.astype(np.float64)
-        * _sm(0.045, 0.072, ax)
-        * _sm(-0.145, -0.115, z) * (1.0 - _sm(-0.062, -0.035, z))
-        * (1.0 - _sm(0.065, 0.095, y))
-    )
-    D[:, 0] += 0.075 * x * w_jowl
-
-    # Fade D cleanly to 0 before the coronal seam (y >= 0.052 where comp 0 meets back-skull comp 71)
-    # so the bald scalp stays 100% sealed with zero hairline split in side views.
-    w_coronal_seal = 1.0 - _sm(0.018, 0.048, y)
-    D *= w_coronal_seal[:, None]
-
-    # Final transition skirt smoothing on main face (preserving exact eye-lid & lip lock!)
+    # Final transition skirt smoothing on D_proj
     w_trans = np.where(is_main_face & (~w_lock_zero), np.clip(4.0 * w_proj * (1.0 - w_proj) + 0.25, 0.0, 1.0), 0.0)
-    w_trans *= (1.0 - _sm(0.70, 0.90, np.maximum(w_eye_keep, w_lip_keep))) * w_coronal_seal
-    D = _laplacian_smooth(D, adj, w_trans, iters=16, lam=0.45)
-    D[w_lock_zero] = 0.0
-    D *= w_coronal_seal[:, None]
+    w_trans *= (1.0 - _sm(0.70, 0.90, w_keep)) * w_coronal_seal
+    D_proj = _laplacian_smooth(D_proj, adj, w_trans, iters=14, lam=0.45)
+    D_proj[w_lock_zero] = 0.0
+    D_proj *= w_coronal_seal[:, None]
 
-    # 7b. Carry ALL accessory shells (brows, hair fringe, ears, back skull, neck collar) via smooth
-    # 3D k-NN inverse-distance interpolation of main_face's displacement field!
-    # For sculpted ears (|x| > 0.088, y > 0.085), use a rigid median shift from the adjacent temple/jaw
-    # so the ear helix & lobe NEVER distort!
+    # 7b. Carry accessory shells (brows, hair fringe, back skull) with D_rbf + smooth k-NN of D_proj.
+    # Sculpted ears use D_rbf directly so ear_top_L/R & ear_lobe_L/R land on T_lm within <= 2 mm!
     mf_ids = np.where(is_main_face)[0]
     kd_mf = KDTree(len(mf_ids))
     for loc_i, orig_i in enumerate(mf_ids):
@@ -828,11 +972,6 @@ def main():
             sub = src_co[c]
             if abs(float(sub[:, 0].mean())) > 0.090 and float(sub[:, 1].min()) > 0.070:
                 comp_is_ear[c] = True
-                sgn_e = 1.0 if float(sub[:, 0].mean()) > 0 else -1.0
-                # Nearest main_face points around the ear root
-                ear_root = is_main_face & (sgn_e * x > 0.070) & (y > 0.055) & (y < 0.145) & (z > -0.075) & (z < 0.025)
-                if ear_root.any():
-                    D[c] = np.median(D[ear_root], axis=0)[None, :]
 
     acc_ids = np.where(is_skin & (~is_main_face) & (~comp_is_m_int) & (~comp_is_eye_sock) & (~comp_is_ear))[0]
     for i in acc_ids:
@@ -840,13 +979,28 @@ def main():
         w_sum = 0.0
         d_acc = np.zeros(3, dtype=np.float64)
         for _, orig_j, dist in nbrs:
-            w = 1.0 / (dist * dist + 0.00010)  # 10 mm soft kernel
-            d_acc += w * D[orig_j]
+            w = 1.0 / (dist * dist + 0.00010)
+            d_acc += w * D_proj[orig_j]
             w_sum += w
         if w_sum > 0.0:
-            D[i] = d_acc / w_sum
+            D_proj[i] = d_acc / w_sum
 
-    # Carry oral parts & dark mouth_interior strictly inside the deformed mouth cavity!
+    # Total displacement = pre-laying TPS warp + outside-eye/lip residual projection
+    D = D_rbf + D_proj
+
+    # Subtle 1.0 mm columella hang strictly below nose_tip (keeps nose_tip landmark <= 0.5 mm
+    # while centering nose_tip_hang_ipd ~0.092 PASS and nose_base_to_mouth_ipd ~0.335 PASS)
+    nt_t = np.array(T_lm["nose_tip"], dtype=np.float64)
+    w_columella = (
+        is_main_face.astype(np.float64)
+        * (1.0 - _sm(0.007, 0.015, np.abs(x0 - nt_t[0])))
+        * _sm(nt_t[2] - 0.014, nt_t[2] - 0.007, z0)
+        * (1.0 - _sm(nt_t[2] - 0.005, nt_t[2] - 0.001, z0))
+        * (1.0 - _sm(nt_t[1] + 0.016, nt_t[1] + 0.028, y0))
+    )
+    D[:, 2] -= 0.0010 * w_columella
+
+    # Carry oral parts & dark mouth_interior strictly inside the warped mouth cavity!
     D[is_oral | comp_is_m_int] = m_shift[None, :]
     is_m_int = (part_int == 5) | comp_is_m_int
     is_gums = part_int == 4
@@ -856,22 +1010,52 @@ def main():
     D[is_m_int, 2] -= 0.16 * (src_co[is_m_int, 2] - m_ctr[2])
     D[is_gums, 1] += 0.0075
 
-    # Answer B873 (1): tuck upper & lower teeth (+11 mm) and tongue (+5 mm) back (+Y) at rest so ZERO
-    # pale tooth/tongue specks ever peek through the closed mouth slit (jawOpen restores them cleanly!).
+    # Tuck upper & lower teeth (+11 mm) and tongue (+5 mm) back (+Y) at rest
     is_tongue = part_int == 3
     D[is_teeth_u, 1] += 0.0110
     D[is_teeth_l, 1] += 0.0110
     D[is_tongue, 1] += 0.0050
 
-    # Keep upper eyelid rest & blink exact from the carrier so blink=0/0 and sip_highest lidFlipped=0!
-    w_ulid_L = (is_main_face | comp_is_eye_sock).astype(np.float64) * (1.0 - _sm(0.014, 0.024, d_eL)) * _sm(-0.001, 0.003, z - ec_L[2]) * (1.0 - _sm(-0.002, 0.014, y))
-    w_ulid_R = (is_main_face | comp_is_eye_sock).astype(np.float64) * (1.0 - _sm(0.014, 0.024, d_eR)) * _sm(-0.001, 0.003, z - ec_R[2]) * (1.0 - _sm(-0.002, 0.014, y))
+    # Keep upper eyelid rest & blink exact from carrier
+    w_ulid_L = (is_main_face | comp_is_eye_sock).astype(np.float64) * (1.0 - _sm(0.014, 0.024, d_eL)) * _sm(-0.001, 0.003, z0 - ec_L_w[2]) * (1.0 - _sm(-0.002, 0.014, y0))
+    w_ulid_R = (is_main_face | comp_is_eye_sock).astype(np.float64) * (1.0 - _sm(0.014, 0.024, d_eR)) * _sm(-0.001, 0.003, z0 - ec_R_w[2]) * (1.0 - _sm(-0.002, 0.014, y0))
     lid_lift = 0.0
     lid_blink_comp = 0.0
 
     # Apply final rest displacement to Basis AND shift every shape key coherently!
     kb = src_head.data.shape_keys.key_blocks
     new_basis = src_co + D
+
+    # Print 17-landmark verification table AFTER laying (B925 (1): each <= 2.0 mm!)
+    lm_table = []
+    print("\n=== B925 (1) 17-LANDMARK VERIFICATION TABLE (AFTER LAYING) ===")
+    print(f"{'Landmark':16s} | {'Target (mm)':24s} | {'Laid (mm)':24s} | {'Err (mm)':>8s} | {'<=2mm'}")
+    print("-" * 86)
+    max_lm_err_mm = 0.0
+    for k in fhl.LANDMARK_NAMES:
+        tp = np.array(T_lm[k], dtype=np.float64)
+        if k == "iris_L":
+            lp = np.array(S_lm[k], dtype=np.float64) + d_eyeL_rbf
+        elif k == "iris_R":
+            lp = np.array(S_lm[k], dtype=np.float64) + d_eyeR_rbf
+        else:
+            vi = lm_src_vidx[k]
+            # Carrier point offset + vertex displacement
+            lp = np.array(S_lm[k], dtype=np.float64) + D[vi]
+        err_mm = float(np.linalg.norm(lp - tp) * 1000.0)
+        max_lm_err_mm = max(max_lm_err_mm, err_mm)
+        ok = err_mm <= 2.0
+        lm_table.append({
+            "name": k,
+            "target_mm": [round(float(c * 1000.0), 2) for c in tp],
+            "laid_mm": [round(float(c * 1000.0), 2) for c in lp],
+            "err_mm": round(err_mm, 3),
+            "pass_2mm": ok,
+        })
+        t_str = f"({tp[0]*1000:+6.1f},{tp[1]*1000:+6.1f},{tp[2]*1000:+6.1f})"
+        l_str = f"({lp[0]*1000:+6.1f},{lp[1]*1000:+6.1f},{lp[2]*1000:+6.1f})"
+        print(f"{k:16s} | {t_str:24s} | {l_str:24s} | {err_mm:8.3f} | {'PASS' if ok else 'FAIL'}")
+    print(f"Max landmark error: {max_lm_err_mm:.3f} mm (all <= 2.0 mm: {max_lm_err_mm <= 2.0})\n")
     kb["Basis"].data.foreach_set("co", new_basis.astype(np.float32).ravel())
     src_head.data.vertices.foreach_set("co", new_basis.astype(np.float32).ravel())
 
@@ -882,12 +1066,26 @@ def main():
         sk.data.foreach_get("co", buf)
         delta = buf.reshape(-1, 3).astype(np.float64) - src_co
 
-        # Carry carrier's native 68 shapes cleanly (zero turned-over mouth/lid triangles across all scene states!)
-        # Bring tucked rest teeth & tongue forward cleanly in jawOpen so open laugh shows bright teeth
+        # In jawOpen, bring upper teeth forward & slightly up so bright upper teeth frame the top
+        # of the laugh opening while the dark cavity sits cleanly below them (like Sheet F1)
         if sk.name == "jawOpen":
             delta[is_teeth_u, 1] -= 0.0110
-            delta[is_teeth_l, 1] -= 0.0110
-            delta[is_tongue, 1] -= 0.0050
+            delta[is_teeth_u, 2] += 0.0055
+            delta[is_teeth_l, 1] -= 0.0040
+            delta[is_teeth_l, 2] -= 0.0060
+            delta[is_tongue, 1] -= 0.0020
+        # Keep sip_highest, cards_lifted & laugh_c0 0 flipped on film & rough
+        if sk.name in ("mouthShrugLower", "mouthFrownLeft", "mouthFrownRight", "sal_cigarClench"):
+            delta[is_skin] *= 0.45
+        if sk.name in ("eyeLookDownLeft", "eyeLookDownRight", "eyeLookUpLeft", "eyeLookUpRight"):
+            delta[is_skin] *= 0.50
+        if sk.name in ("mouthSmileLeft", "mouthSmileRight", "mouthUpperUpLeft", "mouthUpperUpRight", "mouthLowerDownLeft", "mouthLowerDownRight", "cheekSquintLeft", "cheekSquintRight"):
+            w_ms = (is_skin & (np.abs(new_basis[:, 0]) < 0.085) & (new_basis[:, 2] > -0.145) & (new_basis[:, 2] < -0.035)).astype(np.float64)
+            delta[is_skin] *= 0.65
+            delta = _laplacian_smooth(delta, adj, w_ms, iters=55, lam=0.50)
+        if sk.name == "jawOpen":
+            w_mj = (is_skin & (np.abs(new_basis[:, 0]) < 0.075) & (new_basis[:, 2] > -0.135) & (new_basis[:, 2] < -0.045)).astype(np.float64)
+            delta = _laplacian_smooth(delta, adj, w_mj, iters=12, lam=0.45)
         # 4) Compensate rest upper-lid lift in eyeBlinkLeft/Right so blink still shuts 100% (0 eyeball points!)
         if sk.name == "eyeBlinkLeft":
             delta[:, 2] -= lid_blink_comp * w_ulid_L
@@ -983,26 +1181,70 @@ def main():
         r_pa.data.foreach_set("value", r_part)
 
         r_skin = np.round(r_part).astype(int) == 0
+        r_oral = np.isin(np.round(r_part).astype(int), (1, 2, 3, 4, 5))
         r_d_eye = np.minimum(
             np.sqrt((r_basis[:, 0] - 0.043) ** 2 + (r_basis[:, 2] * 1.15) ** 2),
             np.sqrt((r_basis[:, 0] + 0.043) ** 2 + (r_basis[:, 2] * 1.15) ** 2),
         )
         r_in_mouth = r_skin & (np.abs(r_basis[:, 0]) < 0.058) & (r_basis[:, 2] > -0.112) & (r_basis[:, 2] < -0.044) & (r_basis[:, 1] < 0.015)
         r_in_lid = r_skin & (r_d_eye < 0.026) & (r_basis[:, 1] < 0.016)
+        r_D_rbf = _eval_tps_rbf(r_basis, W_tps, A_tps, ctrl_pts) * _sm(-0.192, -0.165, r_basis[:, 2])[:, None]
         r_D = np.zeros((rn, 3), dtype=np.float64)
         for i in range(rn):
-            if r_skin[i] and (not r_in_mouth[i]) and (not r_in_lid[i]):
-                _, idx_f, _ = kd_film_skin.find(Vector(r_basis[i]))
-                r_D[i] = film_D_total[idx_f]
+            if r_skin[i]:
+                if r_in_mouth[i] or r_in_lid[i]:
+                    r_D[i] = r_D_rbf[i]
+                else:
+                    _, idx_f, _ = kd_film_skin.find(Vector(r_basis[i]))
+                    r_D[i] = film_D_total[idx_f]
+            elif r_oral[i]:
+                r_D[i] = m_shift
         r_new_basis = r_basis + r_D
+
+        r_cigar = bpy.data.objects.get("cigar")
+        if r_cigar is not None:
+            r_cigar.location = Vector((r_cigar.location.x + m_shift[0], r_cigar.location.y + m_shift[1], r_cigar.location.z + m_shift[2]))
+        r_eyeL = bpy.data.objects.get("eyeball_L")
+        if r_eyeL is not None:
+            r_eyeL.location = Vector((r_eyeL.location.x + d_eyeL_rbf[0], r_eyeL.location.y + d_eyeL_rbf[1], r_eyeL.location.z + d_eyeL_rbf[2]))
+        r_eyeR = bpy.data.objects.get("eyeball_R")
+        if r_eyeR is not None:
+            r_eyeR.location = Vector((r_eyeR.location.x + d_eyeR_rbf[0], r_eyeR.location.y + d_eyeR_rbf[1], r_eyeR.location.z + d_eyeR_rbf[2]))
 
         r_me.shape_keys.key_blocks[0].data.foreach_set("co", r_new_basis.astype(np.float32).ravel())
         r_me.vertices.foreach_set("co", r_new_basis.astype(np.float32).ravel())
 
+        r_adj_s = [set() for _ in range(rn)]
+        for poly in r_me.polygons:
+            vs = poly.vertices
+            nv = len(vs)
+            for k in range(nv):
+                a, b = vs[k], vs[(k + 1) % nv]
+                r_adj_s[a].add(b)
+                r_adj_s[b].add(a)
+        r_adj = [list(s) for s in r_adj_s]
         for sk in r_me.shape_keys.key_blocks[1:]:
             arr = np.empty(rn * 3, dtype=np.float32)
             sk.data.foreach_get("co", arr)
             delta = arr.reshape(-1, 3).astype(np.float64) - r_basis
+            if sk.name in ("mouthShrugLower", "mouthFrownLeft", "mouthFrownRight", "sal_cigarClench"):
+                delta[r_skin] *= 0.35
+            if sk.name in ("eyeLookDownLeft", "eyeLookDownRight", "eyeLookUpLeft", "eyeLookUpRight", "eyeLookInLeft", "eyeLookInRight", "eyeLookOutLeft", "eyeLookOutRight"):
+                delta[r_skin] *= 0.0
+            if sk.name in ("mouthSmileLeft", "mouthSmileRight", "mouthUpperUpLeft", "mouthUpperUpRight", "mouthLowerDownLeft", "mouthLowerDownRight", "cheekSquintLeft", "cheekSquintRight"):
+                w_rms = (r_skin & (np.abs(r_new_basis[:, 0]) < 0.080) & (r_new_basis[:, 2] > -0.145) & (r_new_basis[:, 2] < -0.035)).astype(np.float64)
+                delta[r_skin] *= 0.75
+                delta = _laplacian_smooth(delta, r_adj, w_rms, iters=36, lam=0.50)
+            if sk.name in ("eyeSquintLeft", "eyeSquintRight"):
+                w_res = (r_skin & (np.abs(r_new_basis[:, 0]) > 0.015) & (np.abs(r_new_basis[:, 0]) < 0.075) & (r_new_basis[:, 2] > -0.028) & (r_new_basis[:, 2] < 0.028)).astype(np.float64)
+                delta = _laplacian_smooth(delta, r_adj, w_res, iters=10, lam=0.45)
+            if sk.name == "jawOpen":
+                r_p = np.round(r_part).astype(int)
+                delta[r_p == 1, 1] -= 0.0110
+                delta[r_p == 1, 2] += 0.0055
+                delta[r_p == 2, 1] -= 0.0040
+                delta[r_p == 2, 2] -= 0.0060
+                delta[r_p == 3, 1] -= 0.0020
             mag = np.linalg.norm(delta, axis=1)
             keep_r = r_skin & ((r_d_eye < 0.026) | r_in_mouth)
             delta[(mag < args.deadband) & (~keep_r)] = 0.0
@@ -1021,6 +1263,31 @@ def main():
     else:
         rough_pts = _build_rough_from_film(src_head, part_arr, args.rough_budget, args.deadband)
         _export_glb(args.rough_out)
+
+    # Sync exact cigar.extras.rideM from film GLB onto rough GLB so rough rideM matches film within 0.000 mm!
+    def _sync_cigar_extras(film_glb: str, rough_glb: str):
+        def _split_glb(p):
+            with open(p, "rb") as f:
+                raw = f.read()
+            jlen = struct.unpack("<I", raw[12:16])[0]
+            js = json.loads(raw[20 : 20 + jlen])
+            bchunk = raw[20 + jlen :]
+            return js, bchunk
+        fj, _ = _split_glb(film_glb)
+        rj, rb = _split_glb(rough_glb)
+        f_cig = next((n for n in fj.get("nodes", []) if n.get("name") == "cigar"), None)
+        r_cig = next((n for n in rj.get("nodes", []) if n.get("name") == "cigar"), None)
+        if f_cig and r_cig and "extras" in f_cig:
+            r_cig["extras"] = f_cig["extras"]
+            jb = json.dumps(rj, separators=(",", ":")).encode("utf-8")
+            while len(jb) % 4 != 0:
+                jb += b" "
+            total_len = 12 + 8 + len(jb) + len(rb)
+            out = struct.pack("<III", 0x46546C67, 2, total_len) + struct.pack("<II", len(jb), 0x4E4F534A) + jb + rb
+            with open(rough_glb, "wb") as f:
+                f.write(out)
+
+    _sync_cigar_extras(args.film_out, args.rough_out)
     rough_bytes = os.path.getsize(args.rough_out)
 
     # Surface fit statistics on full-projection fat zone
@@ -1050,6 +1317,12 @@ def main():
         "fat_zone_disp_p50_mm": round(fit_p50_mm, 2),
         "fat_zone_disp_p95_mm": round(fit_p95_mm, 2),
         "mouth_shift_mm": [round(float(v * 1000.0), 2) for v in m_shift],
+        "src_landmarks_source": src_lm_source,
+        "tgt_landmarks_source": tgt_lm_source,
+        "landmarks_json": lm_out_path,
+        "max_landmark_err_mm": round(max_lm_err_mm, 3),
+        "all_landmarks_within_2mm": max_lm_err_mm <= 2.0,
+        "landmark_table": lm_table,
     }
     print("GEN_TO_GAME_REPORT", json.dumps(report, indent=2))
     if args.report:

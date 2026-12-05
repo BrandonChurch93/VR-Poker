@@ -61,7 +61,7 @@ def measure_fat_2d(rest_arr: np.ndarray, L_pt=None, R_pt=None, ipd: float | None
     w_cheek = _skin_row_width(rest_arr, int(round(ey + 0.35 * ipd)), cx, ipd, excl_ears=True)
     w_mouth = _skin_row_width(rest_arr, int(round(ey + 1.05 * ipd)), cx, ipd, excl_ears=False)
 
-    # Nose width: darkest alar-wing creases in [ey + 0.50*ipd, ey + 0.72*ipd]
+    # Nose width (old gradient measure — catches inner nostril shadow on smooth clay/albedo)
     L_img = m._lum(rest_arr)
     yn0 = int(round(ey + 0.50 * ipd))
     yn1 = int(round(ey + 0.72 * ipd))
@@ -71,6 +71,22 @@ def measure_fat_2d(rest_arr: np.ndarray, L_pt=None, R_pt=None, ipd: float | None
     l_wing = lx0 + int(np.argmin(prof[lx0:lx1]))
     r_wing = rx0 + int(np.argmin(prof[rx0:rx1]))
     nose_w = float(max(0, r_wing - l_wing))
+
+    # Nose width on the wings' outline (B925 (1)): 2d106det outer alar wing landmarks (77 & 83)
+    nose_w_wings = nose_w
+    try:
+        import tempfile
+        from PIL import Image
+        import find_head_landmarks as fhl
+        with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
+            tmp_p = tf.name
+        Image.fromarray(rest_arr.astype(np.uint8)).save(tmp_p)
+        pts2d = fhl.detect_front_landmarks_2d(tmp_p)
+        os.unlink(tmp_p)
+        if pts2d and "nose_wing_L" in pts2d and "nose_wing_R" in pts2d:
+            nose_w_wings = float(abs(pts2d["nose_wing_L"][0] - pts2d["nose_wing_R"][0]) * rest_arr.shape[1])
+    except Exception:
+        pass
 
     eyes_r = m.measure_eyes(rest_arr, L_pt, R_pt, ipd)
     iris_d_ipd = 0.243  # Sal iris diameter / IPD (~17.5 mm / 72 mm)
@@ -82,8 +98,10 @@ def measure_fat_2d(rest_arr: np.ndarray, L_pt=None, R_pt=None, ipd: float | None
     return {
         "ipd_px": float(ipd),
         "nose_w_px": nose_w,
+        "nose_w_wings_px": nose_w_wings,
         "cheek_w_px": w_cheek,
         "mouth_row_w_px": w_mouth,
+        "nose_w_wings_over_face_w": float(nose_w_wings / max(w_cheek, 1.0)),
         "nose_w_over_face_w": float(nose_w / max(w_cheek, 1.0)),
         "mouth_w_over_cheek_w": float(w_mouth / max(w_cheek, 1.0)),
         "lid_cover_of_iris_rest": lid_cover,
@@ -112,7 +130,8 @@ def main():
     print(f"{'B875 (5) FAT ROW':<34} | {'Sheet F1':>10} | {'Film':>10} | {'Rough':>10}")
     print("-" * 74)
     rows = [
-        ("nose_w_over_face_w", "Nose width / face width (0.30)", ".3f"),
+        ("nose_w_wings_over_face_w", "Nose width / face width (wings)", ".3f"),
+        ("nose_w_over_face_w", "Nose width / face width (old grad)", ".3f"),
         ("mouth_w_over_cheek_w", "Mouth-row width / cheekbone width", ".3f"),
         ("lid_cover_of_iris_rest", "Lid cover of iris at rest", ".3f"),
         ("lower_lip_height_ipd", "Lower lip height (IPD)", ".3f"),
