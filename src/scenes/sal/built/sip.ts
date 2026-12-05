@@ -28,9 +28,9 @@ interface SipWindow {
 }
 
 export const SIP_LIPS_WINDOWS: Readonly<Record<string, SipWindow>> = {
-  "sal.action.sip.1": { liftStart: 12, holdStart: 25, holdEnd: 31, lowerEnd: 45 },
-  "sal.action.sip.2": { liftStart: 26, holdStart: 38, holdEnd: 41, lowerEnd: 58 },
-  "sal.action.sip.3": { liftStart: 13, holdStart: 28, holdEnd: 29, lowerEnd: 44 },
+  "sal.action.sip.1": { liftStart: 12, holdStart: 26, holdEnd: 30, lowerEnd: 45 },
+  "sal.action.sip.2": { liftStart: 26, holdStart: 38, holdEnd: 40, lowerEnd: 58 },
+  "sal.action.sip.3": { liftStart: 13, holdStart: 27, holdEnd: 27, lowerEnd: 44 },
 };
 
 const GLASS_KIND = kindOf("glass");
@@ -73,6 +73,7 @@ const _vB = new THREE.Vector3();
 const _vPole = new THREE.Vector3();
 const _vWantEl = new THREE.Vector3();
 const _vLips = new THREE.Vector3();
+const _vCigar = new THREE.Vector3();
 const _vFwd = new THREE.Vector3();
 const _vTiltAxis = new THREE.Vector3();
 const _vU = new THREE.Vector3();
@@ -108,6 +109,8 @@ interface GrabCache {
 export interface SipRig {
   /** Applies B893 lips-and-fill-tilt left-arm IK when `now` is inside a sip carry window. Returns true if applied. */
   apply(world: SipWorld, now: { name: string; step: number; as: string }): boolean;
+  /** B1038 (1): routes Sal's empty left hand over/around `glass.Sal` on the felt during cut-sip release into another action. */
+  clearGlassOnRelease(world: SipWorld, weight: number): void;
 }
 
 /** Builds a reusable zero-alloc B893 sip IK rig for a joined `BuiltSal`. */
@@ -220,6 +223,111 @@ export const makeSipRig = (
     fore.updateMatrixWorld(true);
   };
 
+  // B999 (3) + B1038 (2): Read Sal's lip contact point from the loaded head (not a hardcoded offset)
+  // so the sip automatically follows any new head file (e.g. 287cb56d):
+  //   1. Prefer a named lip anchor on the head (`sal_lips` / `lips` / `mouth_lips`) if present.
+  //   2. Otherwise measure the point between the upper and lower lips from the head's lip morph
+  //      targets (vertices moving > 50% of peak displacement on `mouthRollUpper`/`mouthRollLower`,
+  //      else `mouthUpperUpLeft/Right` + `mouthLowerDownLeft/Right`), projected to the front-most
+  // Resolve Sal's lip vertices once per loaded head, then read their live morphed world pose at
+  // sip time so the rim tracks the actual lips (including live facial morphs like cigar clench or
+  // frown) on both the current head and any replacement head (B999 (3), B1038 (2)).
+  interface LipVert {
+    mesh: THREE.Mesh;
+    i: number;
+  }
+  interface LipSource {
+    anchor: THREE.Object3D | null;
+    upper: LipVert[];
+    lower: LipVert[];
+  }
+  const resolveLipSource = (): LipSource => {
+    for (const anchorName of ["sal_lips", "lips", "mouth_lips"]) {
+      const anchor = head.root.getObjectByName(anchorName);
+      if (anchor) return { anchor, upper: [], lower: [] };
+    }
+    const collectLip = (shapes: readonly string[]): LipVert[] => {
+      const all: { mesh: THREE.Mesh; i: number; far: number }[] = [];
+      let most = 0;
+      const d = new THREE.Vector3();
+      for (const skin of head.skins) {
+        const mPos = skin.mesh.geometry.morphAttributes.position as THREE.BufferAttribute[] | undefined;
+        if (!mPos) continue;
+        const moves = shapes
+          .map((s) => (skin.at[s] === undefined ? undefined : mPos[skin.at[s]!]))
+          .filter((m): m is THREE.BufferAttribute => m !== undefined);
+        if (moves.length === 0) continue;
+        const count = moves[0]!.count;
+        for (let i = 0; i < count; i++) {
+          let far = 0;
+          for (const m of moves) {
+            const len = d.fromBufferAttribute(m, i).length();
+            if (len > far) far = len;
+          }
+          if (far > 0) {
+            if (far > most) most = far;
+            all.push({ mesh: skin.mesh, i, far });
+          }
+        }
+      }
+      if (all.length === 0 || most <= 0) return [];
+      const cut = most * 0.5;
+      return all.filter((x) => x.far > cut).map(({ mesh, i }) => ({ mesh, i }));
+    };
+    const lipShapePairs: ReadonlyArray<{ upper: readonly string[]; lower: readonly string[] }> = [
+      { upper: ["mouthRollUpper"], lower: ["mouthRollLower"] },
+      { upper: ["mouthUpperUpLeft", "mouthUpperUpRight"], lower: ["mouthLowerDownLeft", "mouthLowerDownRight"] },
+    ];
+    for (const pair of lipShapePairs) {
+      const upper = collectLip(pair.upper);
+      const lower = collectLip(pair.lower);
+      if (upper.length > 0 && lower.length > 0) return { anchor: null, upper, lower };
+    }
+    return { anchor: null, upper: [], lower: [] };
+  };
+  let cachedLipSource: LipSource | null = null;
+  const _vLipTmp = new THREE.Vector3();
+  const _vLipUpper = new THREE.Vector3();
+  const _vLipLower = new THREE.Vector3();
+  const _vHeadFwd = new THREE.Vector3();
+  const _vHeadUp = new THREE.Vector3();
+  const readLiveLipsWorld = (own: NonNullable<Head["own"]>, out: THREE.Vector3): void => {
+    if (!cachedLipSource) cachedLipSource = resolveLipSource();
+    if (cachedLipSource.anchor) {
+      cachedLipSource.anchor.getWorldPosition(out);
+      return;
+    }
+    const { upper, lower } = cachedLipSource;
+    if (upper.length > 0 && lower.length > 0) {
+      _vHeadFwd.set(0, 0, 1).transformDirection(head.root.matrixWorld).normalize();
+      _vHeadUp.set(0, 1, 0).transformDirection(head.root.matrixWorld).normalize();
+      _vLipUpper.set(0, 0, 0);
+      let front = -Infinity;
+      for (const v of upper) {
+        v.mesh.getVertexPosition(v.i, _vLipTmp).applyMatrix4(v.mesh.matrixWorld);
+        _vLipUpper.add(_vLipTmp);
+        const f = _vLipTmp.dot(_vHeadFwd);
+        if (f > front) front = f;
+      }
+      _vLipUpper.multiplyScalar(1 / upper.length);
+      _vLipLower.set(0, 0, 0);
+      for (const v of lower) {
+        v.mesh.getVertexPosition(v.i, _vLipTmp).applyMatrix4(v.mesh.matrixWorld);
+        _vLipLower.add(_vLipTmp);
+        const f = _vLipTmp.dot(_vHeadFwd);
+        if (f > front) front = f;
+      }
+      _vLipLower.multiplyScalar(1 / lower.length);
+      out.addVectors(_vLipUpper, _vLipLower).multiplyScalar(0.5);
+      // Place rim target 6.5 mm forward of the front-most outer lip surface so the rim clears
+      // the face skin (> 5 mm SDF, throughLipsMm < 0) while staying closer than aec69cdb (9.6-10.4 mm).
+      out.addScaledVector(_vHeadFwd, front - out.dot(_vHeadFwd) + 0.0065);
+      out.addScaledVector(_vHeadUp, -0.0015);
+      return;
+    }
+    out.set(0, own.rest[1] - 0.004, own.rest[2] + 0.025).applyMatrix4(own.home.matrixWorld);
+  };
+
   return {
     apply(world, now) {
       if (now.as !== "PLAYS" || !upper || !fore || !hand) return false;
@@ -250,10 +358,10 @@ export const makeSipRig = (
       holdL.getWorldPosition(_pHold);
       holdL.getWorldQuaternion(_qHold);
 
-      // Sal's lips target in world space: front of lower lip (~2 mm clear of lip skin) at x=0 of head.own.home.
+      // Sal's lips target in world space, read live from the loaded head (B999 (3), B1038 (2)).
       const own = head.own;
       if (!own) return false;
-      _vLips.set(0, own.rest[1] - 0.004, own.rest[2] + 0.025).applyMatrix4(own.home.matrixWorld);
+      readLiveLipsWorld(own, _vLips);
 
       // Horizontal forward direction of Sal's head (+Z in head local -> world, projected horizontal).
       _vFwd.set(0, 0, 1).transformDirection(own.home.matrixWorld);
@@ -298,11 +406,12 @@ export const makeSipRig = (
         _vBlendHoldP.lerpVectors(gc.holdP, _vTargetHoldP, w);
         _qBlendHoldQ.slerpQuaternions(gc.holdQ, _qTargetHoldQ, w);
       }
-      // Gentle outward arc (+2.5 cm to Sal's left at mid-carry, zero value & zero slope at grab/lips/back)
-      // keeps the glass rim well clear of the right-hand cigar without adding end-step velocity.
+      // Gentle outward arc to Sal's left (+X, away from his right hand that holds the cigar; zero
+      // value & zero slope at grab/lips/back) keeps the glass rim well clear of the cigar without
+      // ever flipping sign mid-arc when his right hand moves the cigar across center (B1038 (3)).
       if (w > 0 && w < 1) {
         const s = Math.sin(Math.PI * w);
-        _vBlendHoldP.x += 0.025 * s * s;
+        _vBlendHoldP.x += 0.048 * s * s;
       }
 
       // Convert blended holdL pose -> hand_L world pose via rigid localHold offset.
@@ -318,6 +427,42 @@ export const makeSipRig = (
       hand.quaternion.copy(_qParent).invert().multiply(_qTargetHandQ);
       root.updateMatrixWorld(true);
       return true;
+    },
+    clearGlassOnRelease(world, weight) {
+      if (!upper || !fore || !hand) return;
+      const glass = world.things?.list?.find((t) => t && t.id === "glass.Sal");
+      if (!glass || glass.where !== "table" || glass.data.on !== "felt") return;
+      root.updateMatrixWorld(true);
+      hand.getWorldPosition(_pHand);
+      holdL.getWorldPosition(_pHold);
+      const gx = glass.p[0];
+      const gz = glass.p[2];
+      const gTopY = TABLE.feltY + GLASS_TALL;
+      const dx = _pHold.x - gx;
+      const dz = _pHold.z - gz;
+      const distXZ = Math.hypot(dx, dz);
+      // Hand mesh extends ~55 mm from holds.L; keep holds.L >= 115 mm radially or >= 90 mm above glass top
+      // so every vertex of the left hand & cuff clears the 36 mm glass wall by >= 10 mm on every step.
+      const minClearR = 0.115;
+      const minClearY = gTopY + 0.095;
+      const needsClear = distXZ < minClearR && _pHold.y < minClearY;
+      const arc = Math.sin(Math.PI * Math.max(0, Math.min(1, weight)));
+      if (!needsClear && arc <= 1e-4) return;
+      _vTargetHandP.copy(_pHand);
+      // Smoothly lift up and outward (+X, toward Sal's left away from the glass) over the glass.
+      const liftY = Math.max(0, minClearY - _pHold.y) + 0.055 * arc;
+      const pushR = Math.max(0, minClearR - distXZ);
+      if (pushR > 0) {
+        if (distXZ > 1e-4) {
+          _vTargetHandP.x += (dx / distXZ) * pushR;
+          _vTargetHandP.z += (dz / distXZ) * pushR;
+        } else {
+          _vTargetHandP.x += pushR;
+        }
+      }
+      _vTargetHandP.y += liftY;
+      solveLeftArm(_vTargetHandP);
+      root.updateMatrixWorld(true);
     },
   };
 };
