@@ -48484,6 +48484,584 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 8:17 AM MT",
    "file": "out/work/sound/rest-cuts/A9.29.take1.remake/A9.29.wav"
+  },
+  "662ad8b0703424b8f6416224eb94116a4bded2a8b9c88ffb4b60c7c3fe9b9d70:small.en": {
+   "text": "I had a dog once. Yeah? What kind? Big. What was his name? Dog. What happened to him? He left. He left? Dogs don't leave? This one packed. Wait, was that a joke? Did Vince make a joke? No.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.862
+    },
+    {
+     "w": "had",
+     "start": 0.28,
+     "end": 0.42,
+     "p": 0.993
+    },
+    {
+     "w": "a",
+     "start": 0.42,
+     "end": 0.56,
+     "p": 0.995
+    },
+    {
+     "w": "dog",
+     "start": 0.56,
+     "end": 0.84,
+     "p": 0.981
+    },
+    {
+     "w": "once.",
+     "start": 0.84,
+     "end": 1.34,
+     "p": 0.988
+    },
+    {
+     "w": "Yeah?",
+     "start": 1.82,
+     "end": 2.04,
+     "p": 0.888
+    },
+    {
+     "w": "What",
+     "start": 2.44,
+     "end": 2.6,
+     "p": 0.968
+    },
+    {
+     "w": "kind?",
+     "start": 2.6,
+     "end": 2.96,
+     "p": 0.996
+    },
+    {
+     "w": "Big.",
+     "start": 3.58,
+     "end": 3.8,
+     "p": 0.936
+    },
+    {
+     "w": "What",
+     "start": 4.38,
+     "end": 4.58,
+     "p": 0.986
+    },
+    {
+     "w": "was",
+     "start": 4.58,
+     "end": 4.76,
+     "p": 0.993
+    },
+    {
+     "w": "his",
+     "start": 4.76,
+     "end": 4.9,
+     "p": 0.998
+    },
+    {
+     "w": "name?",
+     "start": 4.9,
+     "end": 5.2,
+     "p": 0.999
+    },
+    {
+     "w": "Dog.",
+     "start": 5.72,
+     "end": 6.08,
+     "p": 0.955
+    },
+    {
+     "w": "What",
+     "start": 6.62,
+     "end": 6.88,
+     "p": 0.983
+    },
+    {
+     "w": "happened",
+     "start": 6.88,
+     "end": 7.16,
+     "p": 0.996
+    },
+    {
+     "w": "to",
+     "start": 7.16,
+     "end": 7.48,
+     "p": 0.998
+    },
+    {
+     "w": "him?",
+     "start": 7.48,
+     "end": 7.6,
+     "p": 0.968
+    },
+    {
+     "w": "He",
+     "start": 7.92,
+     "end": 8.1,
+     "p": 0.993
+    },
+    {
+     "w": "left.",
+     "start": 8.1,
+     "end": 8.42,
+     "p": 0.999
+    },
+    {
+     "w": "He",
+     "start": 8.96,
+     "end": 9.12,
+     "p": 0.981
+    },
+    {
+     "w": "left?",
+     "start": 9.12,
+     "end": 9.54,
+     "p": 0.997
+    },
+    {
+     "w": "Dogs",
+     "start": 10.18,
+     "end": 10.36,
+     "p": 0.989
+    },
+    {
+     "w": "don't",
+     "start": 10.36,
+     "end": 10.74,
+     "p": 0.995
+    },
+    {
+     "w": "leave?",
+     "start": 10.74,
+     "end": 11.14,
+     "p": 0.995
+    },
+    {
+     "w": "This",
+     "start": 11.6,
+     "end": 11.82,
+     "p": 0.992
+    },
+    {
+     "w": "one",
+     "start": 11.82,
+     "end": 12.08,
+     "p": 0.998
+    },
+    {
+     "w": "packed.",
+     "start": 12.08,
+     "end": 12.56,
+     "p": 0.933
+    },
+    {
+     "w": "Wait,",
+     "start": 13.7,
+     "end": 13.92,
+     "p": 0.523
+    },
+    {
+     "w": "was",
+     "start": 14.28,
+     "end": 14.46,
+     "p": 0.979
+    },
+    {
+     "w": "that",
+     "start": 14.46,
+     "end": 14.64,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 14.64,
+     "end": 14.78,
+     "p": 0.992
+    },
+    {
+     "w": "joke?",
+     "start": 14.78,
+     "end": 15.1,
+     "p": 1
+    },
+    {
+     "w": "Did",
+     "start": 15.6,
+     "end": 15.74,
+     "p": 0.993
+    },
+    {
+     "w": "Vince",
+     "start": 15.74,
+     "end": 16,
+     "p": 0.989
+    },
+    {
+     "w": "make",
+     "start": 16,
+     "end": 16.24,
+     "p": 0.995
+    },
+    {
+     "w": "a",
+     "start": 16.24,
+     "end": 16.42,
+     "p": 0.997
+    },
+    {
+     "w": "joke?",
+     "start": 16.42,
+     "end": 16.76,
+     "p": 0.999
+    },
+    {
+     "w": "No.",
+     "start": 17.18,
+     "end": 17.52,
+     "p": 0.987
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "audio/voice/source/rest.D2.m05.take1.remake.wav"
+  },
+  "6fc311b9f3f5cd83b324ffe9393e59b7a5f536d3c69d29212b76c1de9c0ec243:small.en": {
+   "text": "What was his name?",
+   "words": [
+    {
+     "w": "What",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.796
+    },
+    {
+     "w": "was",
+     "start": 0.18,
+     "end": 0.36,
+     "p": 0.991
+    },
+    {
+     "w": "his",
+     "start": 0.36,
+     "end": 0.48,
+     "p": 0.997
+    },
+    {
+     "w": "name?",
+     "start": 0.48,
+     "end": 0.78,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m05.take1.remake/D2.100.wav"
+  },
+  "ed58e27d3b93fb73b3187017c27ecb3aad85af88d266f2aef4fcb746e37a9462:small.en": {
+   "text": "DOG",
+   "words": [
+    {
+     "w": "DOG",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.647
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m05.take1.remake/D2.101.wav"
+  },
+  "aecbd606d0791ccc275e38e056c551f8250575089b484f4fa6238d8f0689c3f2:small.en": {
+   "text": "What happened to him?",
+   "words": [
+    {
+     "w": "What",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.754
+    },
+    {
+     "w": "happened",
+     "start": 0.26,
+     "end": 0.54,
+     "p": 0.987
+    },
+    {
+     "w": "to",
+     "start": 0.54,
+     "end": 0.84,
+     "p": 0.997
+    },
+    {
+     "w": "him?",
+     "start": 0.84,
+     "end": 0.96,
+     "p": 0.89
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m05.take1.remake/D2.102.wav"
+  },
+  "4d5fa15adb3dbcb860ab9ceefc49e4a71cddc5c28d1e06e607fe656dc25f4baf:small.en": {
+   "text": "He left.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.784
+    },
+    {
+     "w": "left.",
+     "start": 0.18,
+     "end": 0.48,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m05.take1.remake/D2.103.wav"
+  },
+  "8c0355a2f85dbf1977fb6113d69a1c4f1a352afd2d5114b2576ae5564bc9d5ff:small.en": {
+   "text": "He left. Dogs don't leave.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.909
+    },
+    {
+     "w": "left.",
+     "start": 0.28,
+     "end": 0.74,
+     "p": 0.989
+    },
+    {
+     "w": "Dogs",
+     "start": 1.34,
+     "end": 1.52,
+     "p": 0.985
+    },
+    {
+     "w": "don't",
+     "start": 1.52,
+     "end": 1.92,
+     "p": 0.996
+    },
+    {
+     "w": "leave.",
+     "start": 1.92,
+     "end": 2.26,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m05.take1.remake/D2.104.wav"
+  },
+  "e41e4b391cd786028db4a669a492a7a42f38e3473139531637be8188b91ef954:small.en": {
+   "text": "This one packed.",
+   "words": [
+    {
+     "w": "This",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.815
+    },
+    {
+     "w": "one",
+     "start": 0.26,
+     "end": 0.52,
+     "p": 0.988
+    },
+    {
+     "w": "packed.",
+     "start": 0.52,
+     "end": 0.96,
+     "p": 0.784
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m05.take1.remake/D2.105.wav"
+  },
+  "303a76bdce6130dfcc2a6b65a2122e694e698502ac267d1e5f261e938a2a7e92:small.en": {
+   "text": "Ha!",
+   "words": [
+    {
+     "w": "Ha!",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.384
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m05.take1.remake/D2.106.wav"
+  },
+  "bc5df1c8501a05a1820c1d4ccf8b6480dfefadb6bba92fca510403e01e0473fb:small.en": {
+   "text": "Wait, was that a joke? Did Vince make a joke?",
+   "words": [
+    {
+     "w": "Wait,",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.917
+    },
+    {
+     "w": "was",
+     "start": 0.64,
+     "end": 0.8,
+     "p": 0.965
+    },
+    {
+     "w": "that",
+     "start": 0.8,
+     "end": 0.98,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 0.98,
+     "end": 1.12,
+     "p": 0.996
+    },
+    {
+     "w": "joke?",
+     "start": 1.12,
+     "end": 1.44,
+     "p": 1
+    },
+    {
+     "w": "Did",
+     "start": 1.96,
+     "end": 2.06,
+     "p": 0.99
+    },
+    {
+     "w": "Vince",
+     "start": 2.06,
+     "end": 2.3,
+     "p": 0.979
+    },
+    {
+     "w": "make",
+     "start": 2.3,
+     "end": 2.58,
+     "p": 0.987
+    },
+    {
+     "w": "a",
+     "start": 2.58,
+     "end": 2.74,
+     "p": 0.998
+    },
+    {
+     "w": "joke?",
+     "start": 2.74,
+     "end": 3.08,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m05.take1.remake/D2.107.wav"
+  },
+  "b5077b1c910040e6e1256e836ad94f0eee22fce10fbbe612a94c78f7ea92fd4a:small.en": {
+   "text": "No.",
+   "words": [
+    {
+     "w": "No.",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.715
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m05.take1.remake/D2.108.wav"
+  },
+  "e3b0208c67897fbd36605b384be1dc9d594c7278813e40c034f8cdeb9963bae0:small.en": {
+   "text": "I had a dog once.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.91
+    },
+    {
+     "w": "had",
+     "start": 0.2,
+     "end": 0.34,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 0.34,
+     "end": 0.46,
+     "p": 0.997
+    },
+    {
+     "w": "dog",
+     "start": 0.46,
+     "end": 0.74,
+     "p": 0.987
+    },
+    {
+     "w": "once.",
+     "start": 0.74,
+     "end": 1.12,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m05.take1.remake/D2.97.wav"
+  },
+  "e67859998bf4eb258edbdc4c45de4a2d153f53785d3b029ba61d4c33053a3ccd:small.en": {
+   "text": "Yeah? What kind?",
+   "words": [
+    {
+     "w": "Yeah?",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.851
+    },
+    {
+     "w": "What",
+     "start": 0.78,
+     "end": 0.96,
+     "p": 0.973
+    },
+    {
+     "w": "kind?",
+     "start": 0.96,
+     "end": 1.3,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m05.take1.remake/D2.98.wav"
+  },
+  "35cd7b8696450db327de2cdc87185f1db1add31b3a7f9b7f99b900b797aac6b1:small.en": {
+   "text": "BIG.",
+   "words": [
+    {
+     "w": "BIG.",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.514
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D2.m05.take1.remake/D2.99.wav"
   }
  },
  "rows": {
@@ -67093,6 +67671,516 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 8:25 AM MT"
+  },
+  "D2.100": {
+   "id": "D2.100",
+   "piece": "rest.D2.m05",
+   "take": "rest.D2.m05.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "What was his name?",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+    "start": 4.4,
+    "end": 5.53
+   },
+   "sha256": "6fc311b9f3f5cd83",
+   "first": {
+    "model": "small.en",
+    "heard": "What was his name?",
+    "pass": true,
+    "want": [
+     "what",
+     "was",
+     "his",
+     "name"
+    ],
+    "got": [
+     "what",
+     "was",
+     "his",
+     "name"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:27 AM MT"
+  },
+  "D2.101": {
+   "id": "D2.101",
+   "piece": "rest.D2.m05",
+   "take": "rest.D2.m05.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Dog.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+    "start": 5.66,
+    "end": 6.43
+   },
+   "sha256": "ed58e27d3b93fb73",
+   "first": {
+    "model": "small.en",
+    "heard": "DOG",
+    "pass": true,
+    "want": [
+     "dog"
+    ],
+    "got": [
+     "dog"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:27 AM MT"
+  },
+  "D2.102": {
+   "id": "D2.102",
+   "piece": "rest.D2.m05",
+   "take": "rest.D2.m05.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "What happened to him?",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+    "start": 6.63,
+    "end": 7.74
+   },
+   "sha256": "aecbd606d0791ccc",
+   "first": {
+    "model": "small.en",
+    "heard": "What happened to him?",
+    "pass": true,
+    "want": [
+     "what",
+     "happened",
+     "to",
+     "him"
+    ],
+    "got": [
+     "what",
+     "happened",
+     "to",
+     "him"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:27 AM MT"
+  },
+  "D2.103": {
+   "id": "D2.103",
+   "piece": "rest.D2.m05",
+   "take": "rest.D2.m05.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "He left.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+    "start": 7.93,
+    "end": 8.785
+   },
+   "sha256": "4d5fa15adb3dbcb8",
+   "first": {
+    "model": "small.en",
+    "heard": "He left.",
+    "pass": true,
+    "want": [
+     "he",
+     "left"
+    ],
+    "got": [
+     "he",
+     "left"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:27 AM MT"
+  },
+  "D2.104": {
+   "id": "D2.104",
+   "piece": "rest.D2.m05",
+   "take": "rest.D2.m05.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "He left? Dogs don't leave.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+    "start": 8.85,
+    "end": 11.46
+   },
+   "sha256": "8c0355a2f85dbf19",
+   "first": {
+    "model": "small.en",
+    "heard": "He left. Dogs don't leave.",
+    "pass": true,
+    "want": [
+     "he",
+     "left",
+     "dogs",
+     "dont",
+     "leave"
+    ],
+    "got": [
+     "he",
+     "left",
+     "dogs",
+     "dont",
+     "leave"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:27 AM MT"
+  },
+  "D2.105": {
+   "id": "D2.105",
+   "piece": "rest.D2.m05",
+   "take": "rest.D2.m05.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "This one packed.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+    "start": 11.57,
+    "end": 12.89
+   },
+   "sha256": "e41e4b391cd78602",
+   "first": {
+    "model": "small.en",
+    "heard": "This one packed.",
+    "pass": true,
+    "want": [
+     "this",
+     "one",
+     "packed"
+    ],
+    "got": [
+     "this",
+     "one",
+     "packed"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:27 AM MT"
+  },
+  "D2.106": {
+   "id": "D2.106",
+   "piece": "rest.D2.m05",
+   "take": "rest.D2.m05.take1.remake",
+   "kind": "sound",
+   "alone": false,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+    "start": 12.95,
+    "end": 13.48
+   },
+   "sha256": "303a76bdce6130df",
+   "first": {
+    "model": "small.en",
+    "heard": "Ha!",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:27 AM MT"
+  },
+  "D2.107": {
+   "id": "D2.107",
+   "piece": "rest.D2.m05",
+   "take": "rest.D2.m05.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Wait, was that a joke? Did Vince make a joke?",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+    "start": 13.67,
+    "end": 17.07
+   },
+   "sha256": "bc5df1c8501a05a1",
+   "first": {
+    "model": "small.en",
+    "heard": "Wait, was that a joke? Did Vince make a joke?",
+    "pass": true,
+    "want": [
+     "wait",
+     "was",
+     "that",
+     "a",
+     "joke",
+     "did",
+     "vince",
+     "make",
+     "a",
+     "joke"
+    ],
+    "got": [
+     "wait",
+     "was",
+     "that",
+     "a",
+     "joke",
+     "did",
+     "vince",
+     "make",
+     "a",
+     "joke"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:27 AM MT"
+  },
+  "D2.108": {
+   "id": "D2.108",
+   "piece": "rest.D2.m05",
+   "take": "rest.D2.m05.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "No.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+    "start": 17.16,
+    "end": 17.76
+   },
+   "sha256": "b5077b1c910040e6",
+   "first": {
+    "model": "small.en",
+    "heard": "No.",
+    "pass": true,
+    "want": [
+     "no"
+    ],
+    "got": [
+     "no"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:27 AM MT"
+  },
+  "D2.97": {
+   "id": "D2.97",
+   "piece": "rest.D2.m05",
+   "take": "rest.D2.m05.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I had a dog once.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+    "start": 0.08,
+    "end": 1.55
+   },
+   "sha256": "e3b0208c67897fbd",
+   "first": {
+    "model": "small.en",
+    "heard": "I had a dog once.",
+    "pass": true,
+    "want": [
+     "i",
+     "had",
+     "a",
+     "dog",
+     "once"
+    ],
+    "got": [
+     "i",
+     "had",
+     "a",
+     "dog",
+     "once"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:27 AM MT"
+  },
+  "D2.98": {
+   "id": "D2.98",
+   "piece": "rest.D2.m05",
+   "take": "rest.D2.m05.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Yeah? What kind?",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+    "start": 1.65,
+    "end": 3.3
+   },
+   "sha256": "e67859998bf4eb25",
+   "first": {
+    "model": "small.en",
+    "heard": "Yeah? What kind?",
+    "pass": true,
+    "want": [
+     "yeah",
+     "what",
+     "kind"
+    ],
+    "got": [
+     "yeah",
+     "what",
+     "kind"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:27 AM MT"
+  },
+  "D2.99": {
+   "id": "D2.99",
+   "piece": "rest.D2.m05",
+   "take": "rest.D2.m05.take1.remake",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Big.",
+   "cut": {
+    "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+    "start": 3.44,
+    "end": 4.19
+   },
+   "sha256": "35cd7b8696450db3",
+   "first": {
+    "model": "small.en",
+    "heard": "BIG.",
+    "pass": true,
+    "want": [
+     "big"
+    ],
+    "got": [
+     "big"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:27 AM MT"
   }
  }
 }

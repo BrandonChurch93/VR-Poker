@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 370 cut files heard; 349 pass (17 of them by the second hearing only); 0 a fault by both hearings; 2 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
+Counts: 382 cut files heard; 361 pass (17 of them by the second hearing only); 0 a fault by both hearings; 2 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -59,7 +59,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (349)
+## Passed (361)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -207,6 +207,18 @@ None.
 | `D2.66` | rest.D2.m03 | Wait, Grandma owns the bar? | Wait, Grandma owns the bar? | not needed | passed |
 | `D2.68` | rest.D2.m03 | You're the dealer. | You're the dealer. | not needed | passed |
 | `D2.69` | rest.D2.m03 | Then I'm dealing the cards! | Then I'm dealing the cards! | not needed | passed |
+| `D2.97` | rest.D2.m05 | I had a dog once. | I had a dog once. | not needed | passed |
+| `D2.98` | rest.D2.m05 | Yeah? What kind? | Yeah? What kind? | not needed | passed |
+| `D2.99` | rest.D2.m05 | Big. | BIG. | not needed | passed |
+| `D2.100` | rest.D2.m05 | What was his name? | What was his name? | not needed | passed |
+| `D2.101` | rest.D2.m05 | Dog. | DOG | not needed | passed |
+| `D2.102` | rest.D2.m05 | What happened to him? | What happened to him? | not needed | passed |
+| `D2.103` | rest.D2.m05 | He left. | He left. | not needed | passed |
+| `D2.104` | rest.D2.m05 | He left? Dogs don't leave. | He left. Dogs don't leave. | not needed | passed |
+| `D2.105` | rest.D2.m05 | This one packed. | This one packed. | not needed | passed |
+| `D2.106` | rest.D2.m05 | (no words: a cue or a wordless sound) | Ha! | not needed | passed |
+| `D2.107` | rest.D2.m05 | Wait, was that a joke? Did Vince make a joke? | Wait, was that a joke? Did Vince make a joke? | not needed | passed |
+| `D2.108` | rest.D2.m05 | No. | No. | not needed | passed |
 | `D2.109` | rest.D2.m06 | Vince, tell the new guy about the boat. | Vince, tell the new guy about the boat! | not needed | passed |
 | `D2.110` | rest.D2.m06 | No. | No. | not needed | passed |
 | `D2.111` | rest.D2.m06 | Come on, it's a great story. | Come on, it's a great story! | not needed | passed |

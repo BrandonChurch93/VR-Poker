@@ -1,0 +1,357 @@
+{
+ "id": "D2.104",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D2.m05",
+ "take": "rest.D2.m05.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[confused, protesting] He left? Dogs don't leave.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+  "start": 8.85,
+  "end": 11.46
+ },
+ "seconds": 2.61,
+ "words": {
+  "start": -0.314,
+  "end": 2.118
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "H",
+   "start": 0.141,
+   "end": 0.221
+  },
+  {
+   "c": "e",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": " ",
+   "start": 0.241,
+   "end": 0.402
+  },
+  {
+   "c": "l",
+   "start": 0.402,
+   "end": 0.622
+  },
+  {
+   "c": "e",
+   "start": 0.622,
+   "end": 0.683
+  },
+  {
+   "c": "f",
+   "start": 0.683,
+   "end": 0.783
+  },
+  {
+   "c": "t",
+   "start": 0.783,
+   "end": 0.803
+  },
+  {
+   "c": "?",
+   "start": 0.803,
+   "end": 0.803
+  },
+  {
+   "c": " ",
+   "start": 0.803,
+   "end": 1.285
+  },
+  {
+   "c": "D",
+   "start": 1.285,
+   "end": 1.425
+  },
+  {
+   "c": "o",
+   "start": 1.425,
+   "end": 1.486
+  },
+  {
+   "c": "g",
+   "start": 1.486,
+   "end": 1.566
+  },
+  {
+   "c": "s",
+   "start": 1.566,
+   "end": 1.586
+  },
+  {
+   "c": " ",
+   "start": 1.586,
+   "end": 1.646
+  },
+  {
+   "c": "d",
+   "start": 1.646,
+   "end": 1.707
+  },
+  {
+   "c": "o",
+   "start": 1.707,
+   "end": 1.727
+  },
+  {
+   "c": "n",
+   "start": 1.727,
+   "end": 1.787
+  },
+  {
+   "c": "'",
+   "start": 1.787,
+   "end": 1.827
+  },
+  {
+   "c": "t",
+   "start": 1.827,
+   "end": 1.847
+  },
+  {
+   "c": " ",
+   "start": 1.847,
+   "end": 2.008
+  },
+  {
+   "c": "l",
+   "start": 2.008,
+   "end": 2.128
+  },
+  {
+   "c": "e",
+   "start": 2.128,
+   "end": 2.188
+  },
+  {
+   "c": "a",
+   "start": 2.188,
+   "end": 2.249
+  },
+  {
+   "c": "v",
+   "start": 2.249,
+   "end": 2.289
+  },
+  {
+   "c": "e",
+   "start": 2.289,
+   "end": 2.429
+  },
+  {
+   "c": ".",
+   "start": 2.429,
+   "end": 2.429
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He",
+   "start": 0.141,
+   "end": 0.241
+  },
+  {
+   "w": "left?",
+   "start": 0.402,
+   "end": 0.803
+  },
+  {
+   "w": "Dogs",
+   "start": 1.285,
+   "end": 1.586
+  },
+  {
+   "w": "don't",
+   "start": 1.646,
+   "end": 1.847
+  },
+  {
+   "w": "leave.",
+   "start": 2.008,
+   "end": 2.429
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "8c0355a2f85dbf19",
+  "sound": {
+   "from": 0.03,
+   "to": 2.49
+  },
+  "firstWordAfterSound": 0.111,
+  "movedBy": {
+   "start": {
+    "w": "leave.",
+    "by": 0.618,
+    "timing": 1.39,
+    "tool": 2.008
+   },
+   "end": {
+    "w": "don't",
+    "by": 0.617,
+    "timing": 1.23,
+    "tool": 1.847
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "He",
+   "left?"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.338,
+   "end": -0.314
+  },
+  {
+   "c": "H",
+   "start": -0.314,
+   "end": -0.302
+  },
+  {
+   "c": "e",
+   "start": -0.302,
+   "end": -0.29
+  },
+  {
+   "c": " ",
+   "start": -0.29,
+   "end": -0.21
+  },
+  {
+   "c": "l",
+   "start": -0.21,
+   "end": -0.09
+  },
+  {
+   "c": "e",
+   "start": -0.09,
+   "end": 0.03
+  },
+  {
+   "c": "f",
+   "start": 0.03,
+   "end": 0.15
+  },
+  {
+   "c": "t",
+   "start": 0.15,
+   "end": 0.27
+  },
+  {
+   "c": "?",
+   "start": 0.27,
+   "end": 0.47
+  },
+  {
+   "c": " ",
+   "start": 0.47,
+   "end": 0.67
+  },
+  {
+   "c": "D",
+   "start": 0.67,
+   "end": 0.75
+  },
+  {
+   "c": "o",
+   "start": 0.75,
+   "end": 0.83
+  },
+  {
+   "c": "g",
+   "start": 0.83,
+   "end": 0.91
+  },
+  {
+   "c": "s",
+   "start": 0.91,
+   "end": 0.99
+  },
+  {
+   "c": " ",
+   "start": 0.99,
+   "end": 1.03
+  },
+  {
+   "c": "d",
+   "start": 1.03,
+   "end": 1.043
+  },
+  {
+   "c": "o",
+   "start": 1.043,
+   "end": 1.057
+  },
+  {
+   "c": "n",
+   "start": 1.057,
+   "end": 1.07
+  },
+  {
+   "c": "'",
+   "start": 1.07,
+   "end": 1.15
+  },
+  {
+   "c": "t",
+   "start": 1.15,
+   "end": 1.23
+  },
+  {
+   "c": " ",
+   "start": 1.23,
+   "end": 1.39
+  },
+  {
+   "c": "l",
+   "start": 1.39,
+   "end": 1.534
+  },
+  {
+   "c": "e",
+   "start": 1.534,
+   "end": 1.678
+  },
+  {
+   "c": "a",
+   "start": 1.678,
+   "end": 1.822
+  },
+  {
+   "c": "v",
+   "start": 1.822,
+   "end": 1.966
+  },
+  {
+   "c": "e",
+   "start": 1.966,
+   "end": 2.11
+  },
+  {
+   "c": ".",
+   "start": 2.11,
+   "end": 2.118
+  }
+ ]
+}
