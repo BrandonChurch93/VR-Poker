@@ -202,7 +202,11 @@ const dropHidden = (name, pos, nor, index, rule) => {
   return { kept: Uint32Array.from(kept), hiddenAtFirst: first, dropped: count - kept.length / 3 };
 };
 
-const thin = (name, target, paint, hide, forShadow = false) => {
+const thin = (name, asked, paint, hide, forShadow = false) => {
+  // A part's number is the triangles asked; a part may instead give { triangles, lockBorder, greatestError, weld, permissive } where
+  // the plan's own rule stops it short (a shoe of many loose shells, a zipper's two tapes).
+  const target = typeof asked === "number" ? asked : asked.triangles;
+  const own = typeof asked === "number" ? {} : asked;
   const mesh = gltf.meshes[meshIndexByName.get(name)];
   if (mesh.primitives.length !== 1) throw new Error(`${name} has ${mesh.primitives.length} primitives: this tool reads one`);
   const p = mesh.primitives[0];
@@ -225,7 +229,7 @@ const thin = (name, target, paint, hide, forShadow = false) => {
   if (target < index.length / 3) {
     // The normals count in what a collapse costs, so a fold (a lapel, a collar, a knuckle) is given up last.
     const weights = [plan.normalWeight ?? 0.5, plan.normalWeight ?? 0.5, plan.normalWeight ?? 0.5];
-    const flags = plan.lockBorder === false ? [] : ["LockBorder"];
+    const flags = [...((own.lockBorder ?? plan.lockBorder) === false ? [] : ["LockBorder"]), ...(own.permissive ? ["Permissive"] : [])];
     // A shadow set is only ever seen as a shadow: its borders are free and its error is whatever the count asks.
     if (forShadow) {
       // Corners at one place are one corner for a shadow (the file splits them where UVs or normals part).
@@ -240,12 +244,29 @@ const thin = (name, target, paint, hide, forShadow = false) => {
       // gathered by place instead, shells and all, which is what a shadow needs.
       if (kept.length / 3 > target * 1.1) [kept, error] = MeshoptSimplifier.simplifySloppy(welded, pos, 3, null, target * 3, 1);
     }
-    else [kept, error] = MeshoptSimplifier.simplifyWithAttributes(index, pos, 3, nor, 3, weights, null, target * 3, plan.greatestError ?? 0.05, flags);
+    else {
+      // A part going into a painted mesh has no use for its UVs, so corners the file split only for a UV seam are
+      // one corner again ("normal": same place and same normal). A part of hard-edged small shells may ask for
+      // "place": corners at one place are one, and the shading across its hard edges is given up with them.
+      const weld = own.weld ?? (plan.meshes.some((m) => m.painted && name in m.parts) ? "normal" : "none");
+      let from = index;
+      if (weld !== "none") {
+        const first = new Map();
+        from = Uint32Array.from(index, (v) => {
+          let key = `${pos[v * 3]},${pos[v * 3 + 1]},${pos[v * 3 + 2]}`;
+          if (weld === "normal") key += `,${nor[v * 3].toFixed(3)},${nor[v * 3 + 1].toFixed(3)},${nor[v * 3 + 2].toFixed(3)}`;
+          if (!first.has(key)) first.set(key, v);
+          return first.get(key);
+        });
+      }
+      [kept, error] = MeshoptSimplifier.simplifyWithAttributes(from, pos, 3, nor, 3, weights, null, target * 3, own.greatestError ?? plan.greatestError ?? 0.05, flags);
+    }
   }
   const map = new Int32Array(pos.length / 3).fill(-1);
   let n = 0;
   for (const v of kept) if (map[v] === -1) map[v] = n++;
   const out = { name, from, hid, tris: kept.length / 3, error, n, material, pos: new Float32Array(n * 3), nor: new Float32Array(n * 3), uv: new Float32Array(n * 2), jnt: new Uint8Array(n * 4), wgt: new Float32Array(n * 4), col: new Float32Array(n * 3), idx: Uint32Array.from(kept, (v) => map[v]) };
+  if (paint === undefined && material.pbrMetallicRoughness?.baseColorTexture && plan.meshes.some((m) => m.painted && name in m.parts)) throw new Error(`${name}: its material has a picture; the plan must give the part a colour ("paint")`);
   const colour = paint ?? (material.pbrMetallicRoughness?.baseColorFactor ?? [1, 1, 1]).slice(0, 3);
   out.colour = colour;
   for (let v = 0; v < map.length; v++) {
@@ -318,7 +339,8 @@ for (const m of plan.meshes) {
   parts.length -= shadowParts.length;
   let material;
   if (m.painted) {
-    material = { name: m.material.name, doubleSided: parts.some((p) => p.material.doubleSided) || undefined, pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: m.material.metalness ?? 0, roughnessFactor: m.material.roughness ?? 0.8 } };
+    material = { name: m.material.name, doubleSided: parts.some((p) => p.material.doubleSided) || undefined, pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: m.material.metalness ?? 0, roughnessFactor: m.material.roughness ?? 0.8 }, ...(m.material.extensions ? { extensions: m.material.extensions } : {}) };
+    for (const e of Object.keys(m.material.extensions ?? {})) if (!(gltf.extensionsUsed ?? []).includes(e)) throw new Error(`${m.material.name}: the file does not use ${e}; the plan may give only an extension the file already names`);
   } else {
     const names = new Set(parts.map((p) => p.material.name));
     if (names.size !== 1 || !names.has(m.material)) throw new Error(`${m.name}: not painted, so every part must have the material ${m.material}; the parts have ${[...names].join(", ")}`);
@@ -335,7 +357,7 @@ for (const m of plan.meshes) {
     if (at !== own) nodesGone.add(at);
   }
   nodeGets.set(own, { mesh: newMeshes.length - 1, name: m.name, castShadow: m.castShadow !== false, shadowDraw: m.shadow ? { start: mainTris * 3, count: shadowTris * 3 } : null });
-  report.meshes.push({ name: m.name, castShadow: m.castShadow !== false, painted: !!m.painted, material: material.name, triangles: mainTris, shadowTriangles: m.shadow ? shadowTris : null, corners: n, shadowParts: shadowParts.map((p) => ({ name: p.name, from: p.from, asked: m.shadow.parts[p.name], triangles: p.tris, corners: p.n, error: +p.error.toFixed(5) })), parts: parts.map((p) => ({ name: p.name, from: p.from, asked: m.parts[p.name], triangles: p.tris, corners: p.n, error: +p.error.toFixed(5), ...(p.hid ? { hiddenInTheFilesPose: p.hid.hiddenAtFirst, droppedAsHidden: p.hid.dropped } : {}), ...(m.painted ? { colour: p.colour } : {}) })) });
+  report.meshes.push({ name: m.name, castShadow: m.castShadow !== false, painted: !!m.painted, material: material.name, triangles: mainTris, shadowTriangles: m.shadow ? shadowTris : null, corners: n, shadowParts: shadowParts.map((p) => ({ name: p.name, from: p.from, asked: m.shadow.parts[p.name], triangles: p.tris, corners: p.n, error: +p.error.toFixed(5) })), parts: parts.map((p) => ({ name: p.name, from: p.from, asked: m.parts[p.name].triangles ?? m.parts[p.name], ...(typeof m.parts[p.name] === "object" ? { ownRule: m.parts[p.name] } : {}), triangles: p.tris, corners: p.n, error: +p.error.toFixed(5), ...(p.hid ? { hiddenInTheFilesPose: p.hid.hiddenAtFirst, droppedAsHidden: p.hid.dropped } : {}), ...(m.painted ? { colour: p.colour } : {}) })) });
 }
 
 // ---- nodes, skins, animations ----
@@ -366,7 +388,12 @@ const animations = (gltf.animations ?? []).map((a) => ({
 
 const pad = (4 - (length % 4)) % 4;
 if (pad) { chunks.push(Buffer.alloc(pad)); length += pad; }
-const outJson = { ...gltf, accessors, bufferViews: views, buffers: [{ byteLength: length }], meshes: newMeshes, materials: newMaterials, nodes, scenes, ...(gltf.skins ? { skins } : {}), ...(gltf.animations ? { animations } : {}) };
+// Pictures are not carried: a part with a picture on it goes into a painted mesh under a colour the plan gives
+// it ("paint"). A material the packed file still uses must have none.
+for (const m of newMaterials) if (/"index"\s*:/.test(JSON.stringify([m.pbrMetallicRoughness?.baseColorTexture, m.pbrMetallicRoughness?.metallicRoughnessTexture, m.normalTexture, m.occlusionTexture, m.emissiveTexture].filter(Boolean)))) throw new Error(`${m.name}: a material with a picture is still used; pictures are not carried`);
+const { images: _images, textures: _textures, samplers: _samplers, ...gltfNoPictures } = gltf;
+report.picturesLeftOut = (gltf.images ?? []).length;
+const outJson = { ...gltfNoPictures, accessors, bufferViews: views, buffers: [{ byteLength: length }], meshes: newMeshes, materials: newMaterials, nodes, scenes, ...(gltf.skins ? { skins } : {}), ...(gltf.animations ? { animations } : {}) };
 let text = Buffer.from(JSON.stringify(outJson), "utf8");
 if (text.length % 4) text = Buffer.concat([text, Buffer.alloc(4 - (text.length % 4), 0x20)]);
 const head = Buffer.alloc(12);

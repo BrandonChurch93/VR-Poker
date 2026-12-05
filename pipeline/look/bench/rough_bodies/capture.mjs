@@ -35,7 +35,7 @@ const TAKE = "hand.whole";
 /** Frames of hand.whole (seed of the config). What the man does there is read back from the world and recorded. */
 const STATES = {
   vince: { rest: 1300, cards: 1224, action: 784 },
-  donnie: { rest: 1300, cards: 1224, action: 784 },
+  donnie: { rest: 1300, cards: 1212, action: 2940 },
 };
 const states = (a.flag("states") ?? Object.keys(STATES[man]).join(",")).split(",");
 const outDir = join(root, "out", "work", "rough_bodies", man, label);

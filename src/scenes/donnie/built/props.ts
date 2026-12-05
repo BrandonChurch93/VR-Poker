@@ -249,6 +249,116 @@ const buildWhiskeyGlass = (): THREE.Group => {
   return group;
 };
 
+/** The opacity the rough glass's one material has: the wall's own. A part's corners carry its share of it. */
+const ROUGH_GLASS_OPACITY = 0.42;
+
+/**
+ * The rough tier's glass as ONE mesh with ONE material and no shadow (the lead's rulings B373 and B412, Dec 4,
+ * 2026: a man's glass has 1 draw in the main pass and none in the lamp's shadow pass). The glass is built as
+ * five meshes, the puck, the wall, the whiskey and two ice cubes, with four materials; the loader made each cast
+ * (MEASURED on e5575f45, rough, room.v1: 5 draws and 5 in the shadow pass). Called by built/load.ts on the rough
+ * tier only, on the glass `attachDonnieProps` built: the same shapes are merged where they stood, in the order
+ * puck, whiskey, ice, wall, and each corner carries its part's colour and its share of the material's opacity
+ * (the fourth number of `color`): the wall 1, the puck 0.58 / 0.42, the ice 0.72 / 0.42, the whiskey just under
+ * 1 / 0.42, which makes it solid. No depth is written, as the wall never wrote any, so a part is laid over the
+ * parts before it in the order the triangles come: the wall over the whiskey and the ice. The half of each ice
+ * cube under the whiskey's top, which the whiskey hid, is cut away (`above`).
+ * GIVEN UP on the rough tier: the whiskey's own glow (emissive 0x2e1102 at 0.35), and each part's own roughness
+ * and metalness (0.12 to 0.18, 0 to 0.08): all five take the wall's 0.12 and 0.05. 184 triangles before; the
+ * cut ice changes the count by a few (MEASURED by drawlines.mjs).
+ */
+/**
+ * The part of a shape at or above a height, as a new shape (every triangle cut at the height; position, normal and
+ * uv carried to the new corners). The rough glass writes no depth, so the whiskey cannot hide the half of an ice
+ * cube that sits under its top as it does on the film tier: that half is cut away instead.
+ */
+const above = (shape: THREE.BufferGeometry, y: number): THREE.BufferGeometry => {
+  const flat = shape.index ? shape.toNonIndexed() : shape.clone();
+  const names = ["position", "normal", "uv"] as const;
+  const sizes = [3, 3, 2] as const;
+  const from = names.map((n) => flat.getAttribute(n));
+  const out: number[][] = [[], [], []];
+  type Corner = number[][];
+  const corner = (i: number): Corner => from.map((a, k) => Array.from({ length: sizes[k] }, (_, c) => a.getComponent(i, c)));
+  const mix = (p: Corner, q: Corner, t: number): Corner => p.map((v, k) => v.map((x, c) => x + (q[k]![c]! - x) * t));
+  for (let t = 0; t < from[0]!.count; t += 3) {
+    const tri = [corner(t), corner(t + 1), corner(t + 2)];
+    const kept: Corner[] = [];
+    for (let k = 0; k < 3; k++) {
+      const p = tri[k]!;
+      const q = tri[(k + 1) % 3]!;
+      const py = p[0]![1]!;
+      const qy = q[0]![1]!;
+      if (py >= y) kept.push(p);
+      if (py >= y !== qy >= y) kept.push(mix(p, q, (y - py) / (qy - py)));
+    }
+    for (let k = 1; k + 1 < kept.length; k++) for (const c of [kept[0]!, kept[k]!, kept[k + 1]!]) c.forEach((v, n) => out[n]!.push(...v));
+  }
+  flat.dispose();
+  const cut = new THREE.BufferGeometry();
+  names.forEach((n, k) => cut.setAttribute(n, new THREE.BufferAttribute(new Float32Array(out[k]!), sizes[k]!)));
+  cut.setIndex(Array.from({ length: out[0]!.length / 3 }, (_, i) => i));
+  return cut;
+};
+
+export const packRoughGlass = (glass: THREE.Group): THREE.Mesh => {
+  const old = glass.children.filter((o): o is THREE.Mesh => (o as THREE.Mesh).isMesh);
+  const order = ["donnie.prop.whiskey_base", "donnie.prop.whiskey_amber", "donnie.prop.whiskey_ice", "donnie.prop.whiskey_glass"];
+  const nameOf = (m: THREE.Mesh): string => (m.material as THREE.Material).name;
+  const sorted = [...old].sort((a, b) => order.indexOf(nameOf(a)) - order.indexOf(nameOf(b)));
+  let whiskeyTop = -Infinity;
+  const parts = sorted.map((m) => {
+    if (!order.includes(nameOf(m))) throw new Error(`Donnie's glass has a part this pack does not know: ${nameOf(m)}`);
+    const mat = m.material as THREE.MeshStandardMaterial;
+    let shape = m.geometry.clone();
+    m.updateMatrix();
+    shape.applyMatrix4(m.matrix);
+    if (nameOf(m) === "donnie.prop.whiskey_amber") {
+      shape.computeBoundingBox();
+      whiskeyTop = shape.boundingBox!.max.y;
+    }
+    if (nameOf(m) === "donnie.prop.whiskey_ice") {
+      const whole = shape;
+      shape = above(whole, whiskeyTop);
+      whole.dispose();
+    }
+    // Just under opacity / 0.42, so a solid part never comes out above 1 when multiplied back.
+    const alpha = Math.floor(((mat.transparent ? mat.opacity : 1) / ROUGH_GLASS_OPACITY) * 1e5) / 1e5;
+    const n = shape.getAttribute("position").count;
+    const rgba = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) rgba.set([mat.color.r, mat.color.g, mat.color.b, alpha], i * 4);
+    shape.setAttribute("color", new THREE.BufferAttribute(rgba, 4));
+    shape.clearGroups();
+    return shape;
+  });
+  const geos = new Set(old.map((m) => m.geometry));
+  const mats = new Set(old.map((m) => m.material as THREE.Material));
+  for (const m of old) glass.remove(m);
+  for (const g of geos) g.dispose();
+  for (const m of mats) m.dispose();
+  const material = new THREE.MeshPhysicalMaterial({
+    name: "donnie.prop.whiskey_glass",
+    color: 0xffffff,
+    vertexColors: true,
+    roughness: 0.12,
+    metalness: 0.05,
+    transmission: 0,
+    transparent: true,
+    opacity: ROUGH_GLASS_OPACITY,
+    depthWrite: false,
+  });
+  const merged = mergeGeometries(parts, false);
+  if (!merged) throw new Error("Donnie's glass: its parts do not merge");
+  for (const part of parts) part.dispose();
+  const mesh = new THREE.Mesh(merged, material);
+  mesh.name = "donnie_glass";
+  mesh.castShadow = false;
+  mesh.userData.castShadow = false;
+  mesh.receiveShadow = true;
+  glass.add(mesh);
+  return mesh;
+};
+
 const minDistanceBetweenObjects = (a: THREE.Object3D, b: THREE.Object3D): number | null => {
   a.updateMatrixWorld(true);
   b.updateMatrixWorld(true);

@@ -230,8 +230,16 @@ describe("Donnie Phase 4 body, skeleton, actions, and stand-in head", () => {
     const wear = wearWorld(man.root, "rough", (name) => new THREE.MeshStandardMaterial({ name: `test.${name}` }));
     expect(wear.neither).toEqual([]);
     expect(wear.worn.donnie_cloth_satin_cream).toBe("satin");
-    expect(wear.worn.donnie_cloth_denim).toBe("denim");
-    expect(wear.worn.donnie_clay_skin).toBe("clay");
+    // The rough body is two draws (the lead's rulings B373 and B412, Dec 4, 2026): the cream sleeves in the
+    // world's satin, and every other part in one painted mesh that keeps the file's material. The film body
+    // still wears all three of the world's materials.
+    expect(wear.kept).toContain("donnie_painted");
+    const film = await parseGlbThree(BODY_FILES[0]);
+    const filmWear = wearWorld(film.scene, "film", (name) => new THREE.MeshStandardMaterial({ name: `test.${name}` }));
+    expect(filmWear.neither).toEqual([]);
+    expect(filmWear.worn.donnie_cloth_satin_cream).toBe("satin");
+    expect(filmWear.worn.donnie_cloth_denim).toBe("denim");
+    expect(filmWear.worn.donnie_clay_skin).toBe("clay");
 
     // Deterministic action solve across ticks & out-of-order replay
     const world = emptyWorld(config, 7);
