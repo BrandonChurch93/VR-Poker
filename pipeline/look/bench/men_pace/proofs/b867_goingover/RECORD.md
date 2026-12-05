@@ -82,8 +82,10 @@ more than 100 mm. It needs the way of B843 (3) (the giver answers for a stack th
 reach paces the hand) with the way going up outside the edge before it goes in.
 
 `tests/men.reach.test.ts` counts 0 of 9,729 (rough) and 0 of 9,736 (film) under the felt, but only on drawings of
-a push clip with a stack of his on the move by its own count; the 8 are not among them. UNKNOWN to me why not
-(not looked at yet); the whole-night count above is the one to read.
+a push clip with a stack of his still on its way; the 8 are not among them, because a stack that carries
+"top up" goes alone and has landed before the hand's step 3 (READ in `tests/men.reach.helpers.ts`, `live`). The
+whole-night count above is the one to read; the test's count is to be made on every drawing of a push action
+with B843 (3)'s commit, where it fails once.
 
 ## The pin (said to the lead at 10:13 AM MT before it was written; ruled B890 (1))
 
