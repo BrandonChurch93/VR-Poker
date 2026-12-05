@@ -6873,6 +6873,44 @@
     ]
    }
   },
+  "A10.39": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A10.39",
+     "seconds": 2.24,
+     "loop": null,
+     "lufs": -22.6,
+     "peakDb": -4.7,
+     "index": 0,
+     "id": "A10.39",
+     "take": 1,
+     "source": "audio/voice/cuts/A10.39.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 2.12
+    },
+    "firstWordAfterSound": 0.88,
+    "words": [
+     {
+      "w": "Well",
+      "start": 0.91,
+      "end": 1.15
+     },
+     {
+      "w": "played.",
+      "start": 1.31,
+      "end": 1.95
+     }
+    ]
+   }
+  },
   "A10.41": {
    "kind": "line",
    "pieces": [
@@ -12375,6 +12413,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Damn.\" starts at 0.805 s, the file sounds from 0.03 s, 0.775 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A10.39",
+   "id": "A10.39",
+   "piece": "A10.39",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Well\" starts at 0.91 s, the file sounds from 0.03 s, 0.88 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -39289,6 +39336,82 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Damn.\" starts at 0.805 s, the file sounds from 0.03 s, 0.775 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A10.39",
+    "piece": "A10.39",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A10.39.wav",
+    "gainDb": 0,
+    "seconds": 2.24,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.12
+     },
+     "firstWordAfterSound": 0.88,
+     "words": [
+      {
+       "w": "Well",
+       "start": 0.91,
+       "end": 1.15
+      },
+      {
+       "w": "played.",
+       "start": 1.31,
+       "end": 1.95
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A10.39.ogg",
+      "bytes": 18310,
+      "sha256": "96fdd55b1a2d8e05",
+      "seconds": 2.24,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 107520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.240 s on disk against 2.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.7 dB against -4.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -22.6,
+      "timing": "public/audio/opus/voice/A10.39.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A10.39.mp3",
+      "bytes": 18452,
+      "sha256": "769cde5e3ec08efc",
+      "seconds": 2.24,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 107520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.240 s on disk against 2.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.1 dB against -4.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -23,
+      "timing": "public/audio/mp3/voice/A10.39.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Well\" starts at 0.91 s, the file sounds from 0.03 s, 0.88 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
