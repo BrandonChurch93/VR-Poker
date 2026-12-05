@@ -3848,6 +3848,79 @@
     ]
    }
   },
+  "A1.06": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A1.06",
+     "seconds": 3.23,
+     "loop": null,
+     "lufs": -17.8,
+     "peakDb": -1.9,
+     "index": 0,
+     "id": "A1.06",
+     "take": 1,
+     "source": "audio/voice/cuts/A1.06.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.11
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "Ten",
+      "start": 0.04,
+      "end": 0.241
+     },
+     {
+      "w": "bucks",
+      "start": 0.341,
+      "end": 0.602
+     },
+     {
+      "w": "buys",
+      "start": 0.722,
+      "end": 0.983
+     },
+     {
+      "w": "you",
+      "start": 1.023,
+      "end": 1.103
+     },
+     {
+      "w": "five",
+      "start": 1.304,
+      "end": 1.585
+     },
+     {
+      "w": "cards",
+      "start": 1.685,
+      "end": 2.107
+     },
+     {
+      "w": "and",
+      "start": 2.187,
+      "end": 2.267
+     },
+     {
+      "w": "a",
+      "start": 2.347,
+      "end": 2.367
+     },
+     {
+      "w": "dream.",
+      "start": 2.448,
+      "end": 3.009
+     }
+    ]
+   }
+  },
   "A1.10": {
    "kind": "line",
    "pieces": [
@@ -35259,6 +35332,128 @@
      "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Ante up, gentlemen.\"; small.en heard \"Handy up, gentlemen!\"; medium.en heard \"Annie up, gentlemen!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
      "the first word starts late after the file's first sound (Decision B48): \"Ante\" starts at 0.142 s, the file sounds from 0.04 s, 0.102 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "A1.06",
+    "piece": "A1.06",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A1.06.wav",
+    "gainDb": 0,
+    "seconds": 3.23,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.11
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "dream.",
+       "by": 0.042,
+       "timing": 2.49,
+       "tool": 2.448
+      },
+      "end": {
+       "w": "you",
+       "by": 0.107,
+       "timing": 1.21,
+       "tool": 1.103
+      }
+     },
+     "words": [
+      {
+       "w": "Ten",
+       "start": 0.04,
+       "end": 0.241
+      },
+      {
+       "w": "bucks",
+       "start": 0.341,
+       "end": 0.602
+      },
+      {
+       "w": "buys",
+       "start": 0.722,
+       "end": 0.983
+      },
+      {
+       "w": "you",
+       "start": 1.023,
+       "end": 1.103
+      },
+      {
+       "w": "five",
+       "start": 1.304,
+       "end": 1.585
+      },
+      {
+       "w": "cards",
+       "start": 1.685,
+       "end": 2.107
+      },
+      {
+       "w": "and",
+       "start": 2.187,
+       "end": 2.267
+      },
+      {
+       "w": "a",
+       "start": 2.347,
+       "end": 2.367
+      },
+      {
+       "w": "dream.",
+       "start": 2.448,
+       "end": 3.009
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A1.06.ogg",
+      "bytes": 29387,
+      "sha256": "eeffe4e294edda07",
+      "seconds": 3.23,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 155040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.230 s on disk against 3.230 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -17.8,
+      "timing": "public/audio/opus/voice/A1.06.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A1.06.mp3",
+      "bytes": 26324,
+      "sha256": "41f89ef42292ac82",
+      "seconds": 3.23,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 155040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.230 s on disk against 3.230 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/mp3/voice/A1.06.json"
+     }
+    }
    },
    {
     "id": "A1.10",
