@@ -1,0 +1,2266 @@
+{
+ "what": "B758 (2), the hole check: Vince's head on his body in the game's scene, from the seat's eye and the eight corners of the head's box round [0, 1.2, 0.9] (0.30 m to either side, 0.15 m up and down, 0.35 m forward, 0.10 m back), at rest, at the laugh's peak with the head thrown back, at the widest smile",
+ "scene": "a sparse worktree of origin/agent/whole-game e6807c57feffa051b40fb7546dc18f705ad44f8d (never pushed), drawn by the game's own page; one added line in src/capture/api.ts hands the scene to the builder's measuring script (holes.mjs, kept outside the branch), which sets the camera, the face and the head's and neck's bones and reads the frame; preset hand.before-draw, frame 33, lamp 1",
+ "frame": "1536 x 1536 pixels at 0.375 mm a pixel at the head, aimed at the middle of the head's box; camera near 0.05 m, far 60 m",
+ "faces": {
+  "rest": {
+   "shapes": {
+    "eyeLookDownLeft": 0.12,
+    "eyeLookDownRight": 0.12,
+    "mouthPressLeft": 0.3,
+    "mouthPressRight": 0.3,
+    "mouthFrownLeft": 0.25,
+    "mouthFrownRight": 0.3,
+    "browOuterUpLeft": 0.25,
+    "vince_toothpickBite": 0.5
+   }
+  },
+  "laughPeakHeadBack": {
+   "headBackDeg": 14,
+   "neckBackDeg": 8,
+   "shapes": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "jawOpen": 0.3,
+    "mouthUpperUpLeft": 0.35,
+    "mouthUpperUpRight": 0.35,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "eyeSquintLeft": 0.9,
+    "eyeSquintRight": 0.9,
+    "eyeBlinkLeft": 0.15,
+    "eyeBlinkRight": 0.15,
+    "browInnerUp": 0.3,
+    "browOuterUpLeft": 0.3,
+    "browOuterUpRight": 0.3
+   }
+  },
+  "widestSmile": {
+   "shapes": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "jawOpen": 0.4,
+    "mouthUpperUpLeft": 1.0,
+    "mouthUpperUpRight": 1.0,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "cheekSquintLeft": 1.0,
+    "cheekSquintRight": 1.0
+   }
+  }
+ },
+ "counts": {
+  "backFirst": "pixels of the head's files where a triangle's back is the first hit (the game draws the head one-sided, so such a pixel is drawn as whatever lies behind)",
+  "ofThoseNothingOfTheHeadBehind": "of those, pixels where the fronts-only draw IN THE SCENE is not the pure measuring colour. MEASURED by a probe on the rough head from [-0.3, 1.35, 0.55]: over that whole part of the frame the measuring blue reads 254 and not 255 (something faint of the room lies in front), so this count calls a pixel bare when a front of the head is in fact behind it; the next count does not have that fault",
+  "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": "of the back-first pixels, those where the head drawn alone (fronts only, everything else hidden) has no front: the room or the body shows through there. The bar of B808: 0",
+  "backFirstWhenATieGoesToTheFront": "back-first pixels when every back is set 1e-6 of the depth's range farther (about 0.03 mm at 1.2 m), so a back that only ties with a front along an outline loses. The bar of B808: 0",
+  "headAloneEnclosedGapPixels": "pixels with no head in the head-alone draw that are closed in by head pixels on all sides, a corner-to-corner step counting as open (an outline's one-pixel diagonal notch is outline). The bar of B808: 0"
+ },
+ "stillOpen": [
+  "film, the four corners at x -0.30: 1 pixel is back first under the tie rule (rest, from [-0.3, 1.35, 0.55], a front of the head behind it); its place and cause are UNKNOWN; the head-alone pass for these 12 views is being drawn and follows",
+  "rough before: no tie-rule pass and no head-alone pass were drawn on the file of ac3fbe9e"
+ ],
+ "headFiles": {
+  "before": "ac3fbe9e86c820b0f47eb9ad7ea371fa31d5c334",
+  "after": "ff1cffb926980cc31bfd33a6dfa727ca7362d7ee (cap inside the neck's ring 9ac9ccc9, rough brow rims ff1cffb9); the film views from the seat and x +0.30 were drawn on the files of 8800f7be, whose points are those of ff1cffb9 (largest move 0.0, MEASURED)"
+ },
+ "renderedFrom": {
+  "commit": "8800f7beb1ee13058f25c2d618054ef1c0c84c6d",
+  "changes": 0
+ },
+ "tables": {
+  "rough, file of ac3fbe9e (before the cap and the brow rims)": {
+   "totals": {
+    "views": 27,
+    "backFirst": 240,
+    "ofThoseNothingOfTheHeadBehind": 127,
+    "mostBackFirstInOneView": 50
+   },
+   "rows": [
+    {
+     "face": "rest",
+     "place": "seat",
+     "placeM": [
+      0,
+      1.2,
+      0.9
+     ],
+     "headPixels": 651316,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "seat",
+     "placeM": [
+      0,
+      1.2,
+      0.9
+     ],
+     "headPixels": 627511,
+     "backFirst": 16,
+     "ofThoseNothingOfTheHeadBehind": 12,
+     "byMesh": {
+      "head/clay_head": [
+       15,
+       12
+      ],
+      "toothpick/clay_toothpick": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "seat",
+     "placeM": [
+      0,
+      1.2,
+      0.9
+     ],
+     "headPixels": 654755,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yminus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 631251,
+     "backFirst": 21,
+     "ofThoseNothingOfTheHeadBehind": 19,
+     "byMesh": {
+      "head/clay_head": [
+       21,
+       19
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yminus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 574499,
+     "backFirst": 16,
+     "ofThoseNothingOfTheHeadBehind": 14,
+     "byMesh": {
+      "head/clay_head": [
+       16,
+       14
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yminus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 637071,
+     "backFirst": 22,
+     "ofThoseNothingOfTheHeadBehind": 20,
+     "byMesh": {
+      "head/clay_head": [
+       22,
+       20
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yminus15_zback10",
+     "placeM": [
+      -0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 667558,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yminus15_zback10",
+     "placeM": [
+      -0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 642259,
+     "backFirst": 50,
+     "ofThoseNothingOfTheHeadBehind": 45,
+     "byMesh": {
+      "head/clay_head": [
+       49,
+       45
+      ],
+      "toothpick/clay_toothpick": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yminus15_zback10",
+     "placeM": [
+      -0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 666275,
+     "backFirst": 5,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       5,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yplus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 683026,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yplus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 638165,
+     "backFirst": 13,
+     "ofThoseNothingOfTheHeadBehind": 11,
+     "byMesh": {
+      "head/clay_head": [
+       13,
+       11
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yplus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 684424,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yplus15_zback10",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 696540,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yplus15_zback10",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 681718,
+     "backFirst": 9,
+     "ofThoseNothingOfTheHeadBehind": 5,
+     "byMesh": {
+      "head/clay_head": [
+       9,
+       5
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yplus15_zback10",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 695429,
+     "backFirst": 4,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       4,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xplus30_yminus15_zforward35",
+     "placeM": [
+      0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 588734,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xplus30_yminus15_zforward35",
+     "placeM": [
+      0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 550978,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xplus30_yminus15_zforward35",
+     "placeM": [
+      0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 605213,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xplus30_yminus15_zback10",
+     "placeM": [
+      0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 623653,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xplus30_yminus15_zback10",
+     "placeM": [
+      0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 601806,
+     "backFirst": 37,
+     "ofThoseNothingOfTheHeadBehind": 1,
+     "byMesh": {
+      "head/clay_head": [
+       37,
+       1
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xplus30_yminus15_zback10",
+     "placeM": [
+      0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 632285,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xplus30_yplus15_zforward35",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 611219,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "toothpick/clay_toothpick": [
+       1,
+       0
+      ],
+      "head/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xplus30_yplus15_zforward35",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 588626,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xplus30_yplus15_zforward35",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 625109,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "toothpick/clay_toothpick": [
+       1,
+       0
+      ],
+      "head/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xplus30_yplus15_zback10",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 638118,
+     "backFirst": 5,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       5,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xplus30_yplus15_zback10",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 629113,
+     "backFirst": 6,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       5,
+       0
+      ],
+      "toothpick/clay_toothpick": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xplus30_yplus15_zback10",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 647024,
+     "backFirst": 6,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head/clay_head": [
+       6,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    }
+   ]
+  },
+  "film, file of ac3fbe9e (before), 8 views only": {
+   "totals": {
+    "views": 8,
+    "backFirst": 69,
+    "ofThoseNothingOfTheHeadBehind": 49,
+    "mostBackFirstInOneView": 53
+   },
+   "rows": [
+    {
+     "face": "rest",
+     "place": "seat",
+     "placeM": [
+      0,
+      1.2,
+      0.9
+     ],
+     "headPixels": 584276,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head_1/clay_head": [
+       2,
+       0
+      ],
+      "head_2/clay_hair": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "seat",
+     "placeM": [
+      0,
+      1.2,
+      0.9
+     ],
+     "headPixels": 606625,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head_1/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "seat",
+     "placeM": [
+      0,
+      1.2,
+      0.9
+     ],
+     "headPixels": 587865,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head_2/clay_hair": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yminus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 600719,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head_1/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yminus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 545560,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head_1/clay_head": [
+       1,
+       0
+      ],
+      "head_2/clay_hair": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yminus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 606221,
+     "backFirst": 4,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head_1/clay_head": [
+       4,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yminus15_zback10",
+     "placeM": [
+      -0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 653245,
+     "backFirst": 4,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "byMesh": {
+      "head_2/clay_hair": [
+       4,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yminus15_zback10",
+     "placeM": [
+      -0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 628064,
+     "backFirst": 53,
+     "ofThoseNothingOfTheHeadBehind": 49,
+     "byMesh": {
+      "head_1/clay_head": [
+       51,
+       49
+      ],
+      "head_2/clay_hair": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    }
+   ]
+  },
+  "rough, file of ff1cffb9 (after)": {
+   "totals": {
+    "views": 27,
+    "backFirst": 67,
+    "ofThoseNothingOfTheHeadBehind": 2,
+    "mostBackFirstInOneView": 8,
+    "backFirstWhenATieGoesToTheFront": 0,
+    "ofThoseNothingBehind": 0,
+    "headAloneEnclosedGapPixels": 0,
+    "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0
+   },
+   "rows": [
+    {
+     "face": "rest",
+     "place": "seat",
+     "placeM": [
+      0,
+      1.2,
+      0.9
+     ],
+     "headPixels": 598920,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "seat",
+     "placeM": [
+      0,
+      1.2,
+      0.9
+     ],
+     "headPixels": 623109,
+     "backFirst": 4,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       3,
+       0
+      ],
+      "toothpick/clay_toothpick": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "seat",
+     "placeM": [
+      0,
+      1.2,
+      0.9
+     ],
+     "headPixels": 602680,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yminus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 631250,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yminus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 575403,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yminus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 637071,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yminus15_zback10",
+     "placeM": [
+      -0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 667558,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yminus15_zback10",
+     "placeM": [
+      -0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 642787,
+     "backFirst": 5,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       4,
+       0
+      ],
+      "toothpick/clay_toothpick": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yminus15_zback10",
+     "placeM": [
+      -0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 666275,
+     "backFirst": 5,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       5,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yplus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 554519,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 1,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       1,
+       1
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yplus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 564215,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yplus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 556651,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 1,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       2,
+       1
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yplus15_zback10",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 696540,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yplus15_zback10",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 681923,
+     "backFirst": 4,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       4,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yplus15_zback10",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 695429,
+     "backFirst": 4,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       4,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xplus30_yminus15_zforward35",
+     "placeM": [
+      0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 515777,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xplus30_yminus15_zforward35",
+     "placeM": [
+      0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 517276,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xplus30_yminus15_zforward35",
+     "placeM": [
+      0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 532425,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xplus30_yminus15_zback10",
+     "placeM": [
+      0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 565649,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xplus30_yminus15_zback10",
+     "placeM": [
+      0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 581473,
+     "backFirst": 8,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       8,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xplus30_yminus15_zback10",
+     "placeM": [
+      0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 574474,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xplus30_yplus15_zforward35",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 262721,
+     "backFirst": 0,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {},
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xplus30_yplus15_zforward35",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 285707,
+     "backFirst": 0,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {},
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xplus30_yplus15_zforward35",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 278898,
+     "backFirst": 0,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {},
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xplus30_yplus15_zback10",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 482604,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xplus30_yplus15_zback10",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 507775,
+     "backFirst": 5,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       4,
+       0
+      ],
+      "toothpick/clay_toothpick": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xplus30_yplus15_zback10",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 492322,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head/clay_head": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    }
+   ]
+  },
+  "film, file of ff1cffb9 (after), the four corners at x -0.30": {
+   "totals": {
+    "views": 12,
+    "backFirst": 60,
+    "ofThoseNothingOfTheHeadBehind": 0,
+    "mostBackFirstInOneView": 11,
+    "backFirstWhenATieGoesToTheFront": 1,
+    "ofThoseNothingBehind": 0
+   },
+   "rows": [
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yminus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 600719,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "byMesh": {
+      "head_1/": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": []
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yminus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 546222,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "byMesh": {
+      "head_1/": [
+       1,
+       0
+      ],
+      "head_2/": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": []
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yminus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 606221,
+     "backFirst": 4,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "byMesh": {
+      "head_1/": [
+       4,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": []
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yminus15_zback10",
+     "placeM": [
+      -0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 653245,
+     "backFirst": 4,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "byMesh": {
+      "head_2/": [
+       4,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": []
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yminus15_zback10",
+     "placeM": [
+      -0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 628460,
+     "backFirst": 4,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "byMesh": {
+      "head_1/": [
+       2,
+       0
+      ],
+      "head_2/": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": []
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yminus15_zback10",
+     "placeM": [
+      -0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 652249,
+     "backFirst": 7,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "byMesh": {
+      "head_1/": [
+       3,
+       0
+      ],
+      "head_2/": [
+       4,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": []
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yplus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 536949,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 1,
+     "ofThoseNothingBehind": 0,
+     "byMesh": {
+      "head_2/": [
+       2,
+       0
+      ],
+      "head_1/": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": []
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yplus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 546681,
+     "backFirst": 11,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "byMesh": {
+      "head_2/": [
+       11,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": []
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yplus15_zforward35",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 539129,
+     "backFirst": 5,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "byMesh": {
+      "head_1/": [
+       3,
+       0
+      ],
+      "head_2/": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": []
+    },
+    {
+     "face": "rest",
+     "place": "corner_xminus30_yplus15_zback10",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 687977,
+     "backFirst": 5,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "byMesh": {
+      "head_1/": [
+       1,
+       0
+      ],
+      "head_2/": [
+       4,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": []
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xminus30_yplus15_zback10",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 673506,
+     "backFirst": 7,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "byMesh": {
+      "head_1/": [
+       4,
+       0
+      ],
+      "head_2/": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": []
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xminus30_yplus15_zback10",
+     "placeM": [
+      -0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 687079,
+     "backFirst": 7,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "byMesh": {
+      "head_1/": [
+       3,
+       0
+      ],
+      "head_2/": [
+       4,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": []
+    }
+   ],
+   "note": "no head-alone pass in this run: the gap count there is UNKNOWN; the materials' sides were read after the measuring colours were set in this run, so they are left out"
+  },
+  "film, file of 8800f7be (points those of ff1cffb9), the seat and the four corners at x +0.30": {
+   "totals": {
+    "views": 15,
+    "backFirst": 67,
+    "ofThoseNothingOfTheHeadBehind": 1,
+    "mostBackFirstInOneView": 16,
+    "backFirstWhenATieGoesToTheFront": 0,
+    "ofThoseNothingBehind": 0,
+    "headAloneEnclosedGapPixels": 0,
+    "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0
+   },
+   "rows": [
+    {
+     "face": "rest",
+     "place": "seat",
+     "placeM": [
+      0,
+      1.2,
+      0.9
+     ],
+     "headPixels": 584276,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_1/clay_head": [
+       2,
+       0
+      ],
+      "head_2/clay_hair": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "seat",
+     "placeM": [
+      0,
+      1.2,
+      0.9
+     ],
+     "headPixels": 607030,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_1/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "seat",
+     "placeM": [
+      0,
+      1.2,
+      0.9
+     ],
+     "headPixels": 587865,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_2/clay_hair": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xplus30_yminus15_zforward35",
+     "placeM": [
+      0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 498022,
+     "backFirst": 4,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_2/clay_hair": [
+       2,
+       0
+      ],
+      "head_1/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xplus30_yminus15_zforward35",
+     "placeM": [
+      0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 496715,
+     "backFirst": 4,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_1/clay_head": [
+       4,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xplus30_yminus15_zforward35",
+     "placeM": [
+      0.3,
+      1.05,
+      0.55
+     ],
+     "headPixels": 514263,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_2/clay_hair": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xplus30_yminus15_zback10",
+     "placeM": [
+      0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 551694,
+     "backFirst": 5,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_2/clay_hair": [
+       3,
+       0
+      ],
+      "head_1/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xplus30_yminus15_zback10",
+     "placeM": [
+      0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 565602,
+     "backFirst": 16,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_2/clay_hair": [
+       14,
+       0
+      ],
+      "head_1/clay_head": [
+       2,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xplus30_yminus15_zback10",
+     "placeM": [
+      0.3,
+      1.05,
+      1
+     ],
+     "headPixels": 560383,
+     "backFirst": 6,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_1/clay_head": [
+       3,
+       0
+      ],
+      "head_2/clay_hair": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xplus30_yplus15_zforward35",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 256251,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 1,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_1/clay_head": [
+       2,
+       1
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xplus30_yplus15_zforward35",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 276058,
+     "backFirst": 1,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_2/clay_hair": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xplus30_yplus15_zforward35",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      0.55
+     ],
+     "headPixels": 272050,
+     "backFirst": 3,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_1/clay_head": [
+       3,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "rest",
+     "place": "corner_xplus30_yplus15_zback10",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 472974,
+     "backFirst": 2,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_2/clay_hair": [
+       1,
+       0
+      ],
+      "head_1/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "laughPeakHeadBack",
+     "place": "corner_xplus30_yplus15_zback10",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 496343,
+     "backFirst": 4,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_2/clay_hair": [
+       3,
+       0
+      ],
+      "head_1/clay_head": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    },
+    {
+     "face": "widestSmile",
+     "place": "corner_xplus30_yplus15_zback10",
+     "placeM": [
+      0.3,
+      1.3499999999999999,
+      1
+     ],
+     "headPixels": 482558,
+     "backFirst": 12,
+     "ofThoseNothingOfTheHeadBehind": 0,
+     "backFirstWhenATieGoesToTheFront": 0,
+     "ofThoseNothingBehind": 0,
+     "headAloneEnclosedGapPixels": 0,
+     "backFirstWithNoHeadFrontBehindInTheHeadAlonePass": 0,
+     "byMesh": {
+      "head_1/clay_head": [
+       11,
+       0
+      ],
+      "head_2/clay_hair": [
+       1,
+       0
+      ]
+     },
+     "materialSidesAsTheGameDrewThem": [
+      0
+     ]
+    }
+   ]
+  }
+ }
+}
