@@ -125,8 +125,8 @@ describe("the words in the room, as drawn", () => {
       expect(capPxFor("rough")).toBeGreaterThanOrEqual(capOnScreenPx * 0.9);
       expect(drawn[0].standIn).toBe("table.words.captions");
       expect(got.standIns).toContain("table.words.captions");
-      // The round picture beside the words is a stand-in too, and the page says so.
-      expect(got.standIns).toContain("table.words.caption-face-pictures");
+      // All three men's caption face pictures are now rendered from their built heads (B401 item 2), not stand-ins.
+      expect(got.standIns).not.toContain("table.words.caption-face-pictures");
     });
   }
 

@@ -46,17 +46,19 @@ afterAll(async () => {
 });
 
 describe("pass 5 in-world words in the browser", () => {
-  it("loads Sal's built-head portrait asset cleanly at 256x256", async () => {
-    const info = await page.evaluate(async () => {
-      const res = await fetch("/assets/ui/portrait-sal.png");
-      if (!res.ok) return { ok: false, width: 0, height: 0 };
-      const blob = await res.blob();
-      const bmp = await createImageBitmap(blob);
-      return { ok: true, width: bmp.width, height: bmp.height };
-    });
-    expect(info.ok).toBe(true);
-    expect(info.width).toBe(256);
-    expect(info.height).toBe(256);
+  it("loads all three built-head portrait assets (Sal, Vince, Donnie) cleanly at 512x512", async () => {
+    for (const man of ["sal", "vince", "donnie"]) {
+      const info = await page.evaluate(async (m) => {
+        const res = await fetch(`/assets/ui/portrait-${m}.png`);
+        if (!res.ok) return { ok: false, width: 0, height: 0 };
+        const blob = await res.blob();
+        const bmp = await createImageBitmap(blob);
+        return { ok: true, width: bmp.width, height: bmp.height };
+      }, man);
+      expect(info.ok).toBe(true);
+      expect(info.width).toBe(512);
+      expect(info.height).toBe(512);
+    }
   });
 
   it("keeps caption plates level with the room (roll < 1 deg) and sized within help-to-watch bounds", () => {

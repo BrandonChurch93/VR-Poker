@@ -214,7 +214,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     faces.set(man, picture);
     evictSpeaker(man);
   };
-  // Load built-head portrait renders when running in a browser (Sal's head is built on main; Vince and Donnie stay stand-ins until joined).
+  // Load built-head portrait renders for all three men (Sal, Vince, Donnie) when running in a browser.
+  // All three are rendered by one studio script (tools/render-portraits.mjs) with identical framing,
+  // ground, and lighting and zero second grading (B401 item 2).
   const portraitLoads: Promise<void>[] = [];
   if (typeof window !== "undefined" && typeof Image !== "undefined" && typeof document !== "undefined") {
     const loadPortrait = (man: string, url: string) =>
@@ -238,10 +240,10 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         img.src = url;
       });
     portraitLoads.push(loadPortrait("Sal", "/assets/ui/portrait-sal.png"));
+    portraitLoads.push(loadPortrait("Vince", "/assets/ui/portrait-vince.png"));
+    portraitLoads.push(loadPortrait("Donnie", "/assets/ui/portrait-donnie.png"));
   }
   const ready = Promise.all(portraitLoads).then(() => undefined);
-  // Vince and Donnie remain stand-ins in the register until their built heads are joined.
-  if (c.captions.facePicture) standIn("table.words.caption-face-pictures");
 
   const watch3d = roughBatch ? null : buildWatch3D(stage, ctx);
 
