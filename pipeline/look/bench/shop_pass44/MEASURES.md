@@ -10,7 +10,9 @@ The take `shop.boombox`, frame 560, the camera at the seat (0, 1.2, 0.9) aimed a
 | --- | --- | --- |
 | `39c554f8/boombox_3x_rough.png` and `6b25ed20/boombox_3x_rough.png` | 0 | 0 |
 
-The film pair of the same aim follows in this folder when its two pictures are drawn.
+The film pair of the same aim and frame (`--tier film`, 2720x1530): `39c554f8/boombox_3x_film.png` and `6b25ed20/boombox_3x_film.png`: 0 of 4,161,600 pixels differ, largest step 0.
+
+Counted by `pipeline/look/bench/shop_tools/pairdiff.py` (a pixel's step is the largest difference among its red, green, blue and alpha).
 
 ## The floor's one place, before (B719, 4)
 
