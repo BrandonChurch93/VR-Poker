@@ -28294,6 +28294,102 @@
     "words": []
    }
   },
+  "G3.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G3.02",
+     "seconds": 1.05,
+     "loop": null,
+     "lufs": -18.6,
+     "peakDb": -1.3,
+     "index": 0,
+     "id": "G3.02",
+     "take": 1,
+     "source": "audio/voice/cuts/G3.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.93
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+     {
+      "w": "Not",
+      "start": 0.101,
+      "end": 0.263
+     },
+     {
+      "w": "bad.",
+      "start": 0.343,
+      "end": 0.788
+     }
+    ]
+   }
+  },
+  "G3.03": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G3.03",
+     "seconds": 2.95,
+     "loop": null,
+     "lufs": -21,
+     "peakDb": -5.8,
+     "index": 0,
+     "id": "G3.03",
+     "take": 1,
+     "source": "audio/voice/cuts/G3.03.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 2.84
+    },
+    "firstWordAfterSound": 0.1,
+    "words": [
+     {
+      "w": "From",
+      "start": 0.12,
+      "end": 0.261
+     },
+     {
+      "w": "Vince,",
+      "start": 0.441,
+      "end": 0.743
+     },
+     {
+      "w": "pal,",
+      "start": 0.843,
+      "end": 1.104
+     },
+     {
+      "w": "that's",
+      "start": 1.666,
+      "end": 1.906
+     },
+     {
+      "w": "a",
+      "start": 2.007,
+      "end": 2.027
+     },
+     {
+      "w": "trophy.",
+      "start": 2.147,
+      "end": 2.689
+     }
+    ]
+   }
+  },
   "G3.05": {
    "kind": "line",
    "pieces": [
@@ -99434,6 +99530,200 @@
       },
       "lufs": -19.2,
       "timing": "public/audio/mp3/voice/F1.35.json"
+     }
+    }
+   },
+   {
+    "id": "G3.02",
+    "piece": "rest.G3.m02",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/G3.02.wav",
+    "gainDb": 0,
+    "seconds": 1.05,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.93
+     },
+     "firstWordAfterSound": 0.071,
+     "movedBy": {
+      "start": {
+       "w": "Not",
+       "by": 0.101,
+       "timing": 0,
+       "tool": 0.101
+      },
+      "end": {
+       "w": "Not",
+       "by": 0.023,
+       "timing": 0.24,
+       "tool": 0.263
+      }
+     },
+     "words": [
+      {
+       "w": "Not",
+       "start": 0.101,
+       "end": 0.263
+      },
+      {
+       "w": "bad.",
+       "start": 0.343,
+       "end": 0.788
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G3.02.ogg",
+      "bytes": 9527,
+      "sha256": "9bece473fe804107",
+      "seconds": 1.05,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 50400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.050 s on disk against 1.050 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/opus/voice/G3.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G3.02.mp3",
+      "bytes": 8852,
+      "sha256": "41e32dd439d28af5",
+      "seconds": 1.05,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 50400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.050 s on disk against 1.050 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.9,
+      "timing": "public/audio/mp3/voice/G3.02.json"
+     }
+    }
+   },
+   {
+    "id": "G3.03",
+    "piece": "rest.G3.m02",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/G3.03.wav",
+    "gainDb": 0,
+    "seconds": 2.95,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 2.84
+     },
+     "firstWordAfterSound": 0.1,
+     "movedBy": {
+      "start": {
+       "w": "a",
+       "by": 0.397,
+       "timing": 1.61,
+       "tool": 2.007
+      },
+      "end": {
+       "w": "that's",
+       "by": 0.336,
+       "timing": 1.57,
+       "tool": 1.906
+      }
+     },
+     "words": [
+      {
+       "w": "From",
+       "start": 0.12,
+       "end": 0.261
+      },
+      {
+       "w": "Vince,",
+       "start": 0.441,
+       "end": 0.743
+      },
+      {
+       "w": "pal,",
+       "start": 0.843,
+       "end": 1.104
+      },
+      {
+       "w": "that's",
+       "start": 1.666,
+       "end": 1.906
+      },
+      {
+       "w": "a",
+       "start": 2.007,
+       "end": 2.027
+      },
+      {
+       "w": "trophy.",
+       "start": 2.147,
+       "end": 2.689
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G3.03.ogg",
+      "bytes": 23672,
+      "sha256": "025484c4f0a1cb02",
+      "seconds": 2.95,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 141600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.950 s on disk against 2.950 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -5.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -21,
+      "timing": "public/audio/opus/voice/G3.03.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G3.03.mp3",
+      "bytes": 24020,
+      "sha256": "04c545d92ed874d9",
+      "seconds": 2.95,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 141600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.950 s on disk against 2.950 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.4 dB against -5.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      },
+      "lufs": -20.9,
+      "timing": "public/audio/mp3/voice/G3.03.json"
      }
     }
    },

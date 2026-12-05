@@ -59423,6 +59423,176 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:50 PM MT",
    "file": "out/work/sound/rest-cuts/B9.04.take1/B9.04.wav"
+  },
+  "d09e8c6c13c1055b5c897455a02b12b3402931435bf430eef480c6816839f206:small.en": {
+   "text": "Not bad. From Thinspal, that's a trophy.",
+   "words": [
+    {
+     "w": "Not",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.916
+    },
+    {
+     "w": "bad.",
+     "start": 0.4,
+     "end": 0.84,
+     "p": 0.965
+    },
+    {
+     "w": "From",
+     "start": 1.42,
+     "end": 1.66,
+     "p": 0.925
+    },
+    {
+     "w": "Thinspal,",
+     "start": 1.66,
+     "end": 2.44,
+     "p": 0.562
+    },
+    {
+     "w": "that's",
+     "start": 2.96,
+     "end": 3.3,
+     "p": 0.955
+    },
+    {
+     "w": "a",
+     "start": 3.3,
+     "end": 3.44,
+     "p": 0.996
+    },
+    {
+     "w": "trophy.",
+     "start": 3.44,
+     "end": 3.82,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:51 PM MT",
+   "file": "audio/voice/source/rest.G3.m02.take1.wav"
+  },
+  "d09e8c6c13c1055b5c897455a02b12b3402931435bf430eef480c6816839f206:medium.en": {
+   "text": "Not bad. From Vince, pal. That's a trophy.",
+   "words": [
+    {
+     "w": "Not",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.878
+    },
+    {
+     "w": "bad.",
+     "start": 0.42,
+     "end": 0.92,
+     "p": 0.991
+    },
+    {
+     "w": "From",
+     "start": 1.52,
+     "end": 1.66,
+     "p": 0.973
+    },
+    {
+     "w": "Vince,",
+     "start": 1.66,
+     "end": 2.08,
+     "p": 0.494
+    },
+    {
+     "w": "pal.",
+     "start": 2.34,
+     "end": 2.48,
+     "p": 0.984
+    },
+    {
+     "w": "That's",
+     "start": 3.06,
+     "end": 3.32,
+     "p": 0.995
+    },
+    {
+     "w": "a",
+     "start": 3.32,
+     "end": 3.5,
+     "p": 0.998
+    },
+    {
+     "w": "trophy.",
+     "start": 3.5,
+     "end": 3.98,
+     "p": 0.998
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:51 PM MT",
+   "file": "audio/voice/source/rest.G3.m02.take1.wav"
+  },
+  "9058f089f3444784832c7e8cf95fd36c9b167770906fde6b0638937e303bd940:small.en": {
+   "text": "Not bad.",
+   "words": [
+    {
+     "w": "Not",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.913
+    },
+    {
+     "w": "bad.",
+     "start": 0.24,
+     "end": 0.62,
+     "p": 0.952
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:51 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G3.m02.take1/G3.02.wav"
+  },
+  "bb1f75e9defc9f25789a2aa3746dc884a6ad584c6ba200c7eb761a2361c69a24:small.en": {
+   "text": "From Vince, pal. That's a trophy.",
+   "words": [
+    {
+     "w": "From",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.913
+    },
+    {
+     "w": "Vince,",
+     "start": 0.32,
+     "end": 0.74,
+     "p": 0.267
+    },
+    {
+     "w": "pal.",
+     "start": 0.84,
+     "end": 1.08,
+     "p": 0.792
+    },
+    {
+     "w": "That's",
+     "start": 1.68,
+     "end": 1.96,
+     "p": 0.984
+    },
+    {
+     "w": "a",
+     "start": 1.96,
+     "end": 2.12,
+     "p": 0.997
+    },
+    {
+     "w": "trophy.",
+     "start": 2.12,
+     "end": 2.52,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:51 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G3.m02.take1/G3.03.wav"
   }
  },
  "rows": {
@@ -83479,6 +83649,94 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:50 PM MT"
+  },
+  "G3.02": {
+   "id": "G3.02",
+   "piece": "rest.G3.m02",
+   "take": "rest.G3.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Not bad.",
+   "cut": {
+    "file": "audio/voice/source/rest.G3.m02.take1.wav",
+    "start": 0.16,
+    "end": 1.21
+   },
+   "sha256": "9058f089f3444784",
+   "first": {
+    "model": "small.en",
+    "heard": "Not bad.",
+    "pass": true,
+    "want": [
+     "not",
+     "bad"
+    ],
+    "got": [
+     "not",
+     "bad"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:51 PM MT"
+  },
+  "G3.03": {
+   "id": "G3.03",
+   "piece": "rest.G3.m02",
+   "take": "rest.G3.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "From Vince, pal, that's a trophy.",
+   "cut": {
+    "file": "audio/voice/source/rest.G3.m02.take1.wav",
+    "start": 1.35,
+    "end": 4.3
+   },
+   "sha256": "bb1f75e9defc9f25",
+   "first": {
+    "model": "small.en",
+    "heard": "From Vince, pal. That's a trophy.",
+    "pass": true,
+    "want": [
+     "from",
+     "vince",
+     "pal",
+     "thats",
+     "a",
+     "trophy"
+    ],
+    "got": [
+     "from",
+     "vince",
+     "pal",
+     "thats",
+     "a",
+     "trophy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:51 PM MT"
   }
  }
 }
