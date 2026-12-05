@@ -456,18 +456,36 @@ def lay(Hd, name):
            "pressStepMm": {"middle": round(float(np.median(off[got]) * 1e3), 2), "p95": round(float(np.percentile(off[got], 95) * 1e3), 2), "most": round(float(off[got].max() * 1e3), 2)},
            "skinPushedOutOfTheEyeballs": pushed, "mouthPointsPushedUnderHisSurface": int(m.sum()),
            "show": int((st == 0).sum()), "inTheEyeOpenings": int((st == 1).sum()), "behindTheLips": int((st == 2).sum()), "skinUnderTheHair": int((st == 3).sum()), "mouthParts": int((st == 4).sum())}
-    # the shapes: each move through the bend's local frame; his hair and cloth stay still
-    still_pts = (part == 6) | (((out_kind == 2) | (out_kind == 7)) & (st == 0))
+    # the shapes: each move through the bend's local frame; the hair's own shell stays still (skin that lies on his
+    # painted hair or cloth moves as the old head's skin did: stilled, it tore from its neighbours)
+    still_pts = part == 6
+    # the bend's local frame evened over the skin's net (shapeFrameEvenings rounds), so that two neighbours carry one
+    # move alike. MEASURED on the film tier without this: 14 skin edges at the chin whose two ends part by over 4 mm in
+    # jawOpen where the old head's parted by under 1.5 mm.
+    Jw = np.stack([np.bincount(winv, weights=J.reshape(-1, 9)[:, c], minlength=nW) for c in range(9)], 1) / cntw[:, None]
+    for _ in range(K["shapeFrameEvenings"]):
+        Jw = 0.5 * Jw + 0.5 * (Aw @ Jw) / degw[:, None]
+    Js = J.copy(); Js[outer] = Jw[winv[outer]].reshape(-1, 3, 3)
     tg = []; zeroed = 0; most_zeroed = 0.0; left_out = 0; stored = 0
-    for ix, d_ in Hd["tg"]:
-        nd = np.einsum("nij,nj->ni", J[ix], d_)
+    eo = np.unique(np.sort(np.r_[tri_[:, [0, 1]], tri_[:, [1, 2]], tri_[:, [2, 0]]], axis=1), axis=0); torn = {}; most_move = [0.0, 0.0]
+    for (ix, d_), nm_ in zip(Hd["tg"], Hd["names"]):
+        nd = np.einsum("nij,nj->ni", Js[ix], d_)
+        # torn: an edge of the head whose two ends part by over shapeTornOverM in this shape and by over twice what
+        # the old head's parted by plus shapeTornOverOldM
+        a_ = np.zeros((len(P), 3)); b_ = np.zeros((len(P), 3)); a_[ix] = d_; b_[ix] = np.where(still_pts[ix][:, None], 0.0, nd)
+        jo_ = np.linalg.norm(a_[eo[:, 0]] - a_[eo[:, 1]], axis=1); jn_ = np.linalg.norm(b_[eo[:, 0]] - b_[eo[:, 1]], axis=1)
+        bad_ = (jn_ > K["shapeTornOverM"]) & (jn_ > 2 * jo_ + K["shapeTornOverOldM"]) & ~still_pts[eo].any(1)
+        if bad_.any():
+            torn[nm_] = [int(bad_.sum()), round(float(jn_[bad_].max() * 1e3), 1)]
+        if nm_ == "jawOpen":
+            most_move = [round(float(np.linalg.norm(a_, axis=1).max() * 1e3), 2), round(float(np.linalg.norm(b_, axis=1).max() * 1e3), 2)]
         z = still_pts[ix]
         if z.any():
             zeroed += int(z.sum()); most_zeroed = max(most_zeroed, float(np.linalg.norm(nd[z], axis=1).max()))
         small = np.linalg.norm(nd, axis=1) < K["leastMoveStoredM"]
         left_out += int((small & ~z).sum()); stored += int((~small & ~z).sum())
         tg.append((ix[~z & ~small], nd[~z & ~small]))
-    rec["shapes"] = {"names": len(tg), "movesStilledOnHisHairOrCloth": zeroed, "largestStilledMoveMm": round(most_zeroed * 1e3, 2), "movesStored": stored, "movesUnder%gMmLeftOut" % (K["leastMoveStoredM"] * 1e3): left_out}
+    rec["shapes"] = {"names": len(tg), "tornEdges": torn, "tornEdgesOfAllShapes": int(sum(v_[0] for v_ in torn.values())), "jawOpenLargestMoveMmOldAndNew": most_move, "movesOfTheHairsShellStilled": zeroed, "largestStilledMoveMm": round(most_zeroed * 1e3, 2), "movesStored": stored, "movesUnder%gMmLeftOut" % (K["leastMoveStoredM"] * 1e3): left_out}
     lap(f"{name} laid: " + json.dumps(rec))
     return Y, J, out_kind, tg, rec
 

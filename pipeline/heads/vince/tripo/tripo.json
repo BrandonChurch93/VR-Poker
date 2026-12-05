@@ -362,6 +362,9 @@
    "skinWithinM": 0.006,
    "skinUnderAtTheEdgeM": 0.0005,
    "deepFromM": 0.01
-  }
+  },
+  "shapeFrameEvenings": 20,
+  "shapeTornOverM": 0.004,
+  "shapeTornOverOldM": 0.001
  }
 }
