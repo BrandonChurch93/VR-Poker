@@ -1,0 +1,388 @@
+{
+ "pxPerMm": 6.0,
+ "renders": "out/work/hair/c4/r3_film",
+ "front": {
+  "grooves": {
+   "sheet": {
+    "rows": 15,
+    "groovesAcross100mm": 33.0,
+    "spacingSpread": 0.49,
+    "spacingMm": {
+     "mean": 2.97,
+     "p10": 1.17,
+     "p90": 4.83
+    },
+    "depthSpread": 0.46,
+    "spreadNote": "spacingSpread: the spread (standard deviation) of the distance from one counted groove to the next on a row, over its mean, all rows together: 0 = evenly spaced. depthSpread: the same for the grooves' depth (dip under the lower of its two crests)",
+    "per100ReaderPx": 16.5,
+    "contrast": 18.8,
+    "strip": "z 135.0..150.0 mm over the eye line, x -50.0..50.0 mm; reader px = 2 a mm"
+   },
+   "mine": {
+    "rows": 15,
+    "groovesAcross100mm": 40.0,
+    "spacingSpread": 0.48,
+    "spacingMm": {
+     "mean": 2.45,
+     "p10": 1.0,
+     "p90": 3.67
+    },
+    "depthSpread": 0.5,
+    "spreadNote": "spacingSpread: the spread (standard deviation) of the distance from one counted groove to the next on a row, over its mean, all rows together: 0 = evenly spaced. depthSpread: the same for the grooves' depth (dip under the lower of its two crests)",
+    "per100ReaderPx": 20.0,
+    "contrast": 12.5,
+    "strip": "z 135.0..150.0 mm over the eye line, x -50.0..50.0 mm; reader px = 2 a mm"
+   }
+  },
+  "fringe": {
+   "sheet": {
+    "locks": 6,
+    "tips": [
+     {
+      "xMm": -79.8,
+      "zMm": 72.3,
+      "widthAt3Mm": 8.5,
+      "widthAt6Mm": 13.0
+     },
+     {
+      "xMm": -65.7,
+      "zMm": 74.7,
+      "widthAt3Mm": 13.3,
+      "widthAt6Mm": 93.3
+     },
+     {
+      "xMm": -50.2,
+      "zMm": 68.8,
+      "widthAt3Mm": 20.8,
+      "widthAt6Mm": 27.8
+     },
+     {
+      "xMm": -15.3,
+      "zMm": 69.0,
+      "widthAt3Mm": 8.3,
+      "widthAt6Mm": 22.8
+     },
+     {
+      "xMm": -1.8,
+      "zMm": 66.1,
+      "widthAt3Mm": 8.3,
+      "widthAt6Mm": 11.0
+     },
+     {
+      "xMm": 42.8,
+      "zMm": 66.4,
+      "widthAt3Mm": 11.2,
+      "widthAt6Mm": 15.2
+     }
+    ],
+    "medianTipWidthAt3Mm": 9.8,
+    "medianTipWidthAt6Mm": 19.0,
+    "how": "lower outline of the hair over the forehead, |x| under 92 mm; a tip stands 2.5 mm or more under the outline on both sides"
+   },
+   "mine": {
+    "locks": 5,
+    "tips": [
+     {
+      "xMm": -73.2,
+      "zMm": 68.2,
+      "widthAt3Mm": 10.2,
+      "widthAt6Mm": 23.7
+     },
+     {
+      "xMm": -51.2,
+      "zMm": 68.7,
+      "widthAt3Mm": 17.2,
+      "widthAt6Mm": 47.7
+     },
+     {
+      "xMm": -42.3,
+      "zMm": 68.7,
+      "widthAt3Mm": 17.2,
+      "widthAt6Mm": 47.7
+     },
+     {
+      "xMm": -9.5,
+      "zMm": 67.5,
+      "widthAt3Mm": 11.8,
+      "widthAt6Mm": 16.0
+     },
+     {
+      "xMm": 36.8,
+      "zMm": 67.3,
+      "widthAt3Mm": 13.8,
+      "widthAt6Mm": 67.5
+     }
+    ],
+    "medianTipWidthAt3Mm": 13.8,
+    "medianTipWidthAt6Mm": 47.7,
+    "how": "lower outline of the hair over the forehead, |x| under 92 mm; a tip stands 2.5 mm or more under the outline on both sides"
+   }
+  },
+  "brows": {
+   "sheet": {
+    "left of the picture": {
+     "thickestMm": 11.2,
+     "medianMm": 9.3,
+     "lengthMm": 59.2,
+     "thickestReaderPx": 22.3,
+     "medianReaderPx": 18.7,
+     "innerEndShare": 0.93,
+     "innerEndReaches80PercentAfterMm": 1.2
+    },
+    "right of the picture": {
+     "thickestMm": 15.2,
+     "medianMm": 11.2,
+     "lengthMm": 60.8,
+     "thickestReaderPx": 30.3,
+     "medianReaderPx": 22.3,
+     "innerEndShare": 0.63,
+     "innerEndReaches80PercentAfterMm": 1.5
+    }
+   },
+   "mine": {
+    "left of the picture": {
+     "thickestMm": 10.8,
+     "medianMm": 10.2,
+     "lengthMm": 57.2,
+     "thickestReaderPx": 21.7,
+     "medianReaderPx": 20.3,
+     "innerEndShare": 0.85,
+     "innerEndReaches80PercentAfterMm": 1.7
+    },
+    "right of the picture": {
+     "thickestMm": 11.0,
+     "medianMm": 10.2,
+     "lengthMm": 57.3,
+     "thickestReaderPx": 22.0,
+     "medianReaderPx": 20.3,
+     "innerEndShare": 0.77,
+     "innerEndReaches80PercentAfterMm": 2.2
+    }
+   }
+  }
+ },
+ "side": {
+  "sheet": {
+   "crownMm": 170.0,
+   "crownSidePx": 222.2,
+   "crownAtMm": 126.8,
+   "fringeFrontMm": -9.8,
+   "rollFrontMm": 5.5,
+   "backAtZ40Mm": 377.5,
+   "sideburnRows": {
+    "8": {
+     "behindTheFringeFrontMm": 118.5,
+     "widthMm": 42.3,
+     "behindTheForeheadMm": 108.7
+    },
+    "6": {
+     "behindTheFringeFrontMm": 118.8,
+     "widthMm": 39.5,
+     "behindTheForeheadMm": 109.0
+    },
+    "4": {
+     "behindTheFringeFrontMm": 119.2,
+     "widthMm": 37.5,
+     "behindTheForeheadMm": 109.4
+    },
+    "2": {
+     "behindTheFringeFrontMm": 119.5,
+     "widthMm": 35.2,
+     "behindTheForeheadMm": 109.7
+    },
+    "0": {
+     "behindTheFringeFrontMm": 119.7,
+     "widthMm": 33.8,
+     "behindTheForeheadMm": 109.9
+    },
+    "-2": {
+     "behindTheFringeFrontMm": 119.5,
+     "widthMm": 32.7,
+     "behindTheForeheadMm": 109.7
+    },
+    "-4": {
+     "behindTheFringeFrontMm": 119.3,
+     "widthMm": 31.8,
+     "behindTheForeheadMm": 109.5
+    },
+    "-6": {
+     "behindTheFringeFrontMm": 119.7,
+     "widthMm": 30.7,
+     "behindTheForeheadMm": 109.9
+    },
+    "-8": {
+     "behindTheFringeFrontMm": 120.0,
+     "widthMm": 30.0,
+     "behindTheForeheadMm": 110.2
+    },
+    "-10": {
+     "behindTheFringeFrontMm": 120.0,
+     "widthMm": 29.8,
+     "behindTheForeheadMm": 110.2
+    },
+    "-12": {
+     "behindTheFringeFrontMm": 120.2,
+     "widthMm": 29.3,
+     "behindTheForeheadMm": 110.4
+    },
+    "-14": {
+     "behindTheFringeFrontMm": 120.3,
+     "widthMm": 28.8,
+     "behindTheForeheadMm": 110.5
+    },
+    "-16": {
+     "behindTheFringeFrontMm": 120.5,
+     "widthMm": 27.8,
+     "behindTheForeheadMm": 110.7
+    },
+    "-18": {
+     "behindTheFringeFrontMm": 121.2,
+     "widthMm": 26.5,
+     "behindTheForeheadMm": 111.4
+    },
+    "-20": {
+     "behindTheFringeFrontMm": 121.7,
+     "widthMm": 24.3,
+     "behindTheForeheadMm": 111.9
+    },
+    "-22": {
+     "behindTheFringeFrontMm": 122.3,
+     "widthMm": 22.2,
+     "behindTheForeheadMm": 112.5
+    },
+    "-24": {
+     "behindTheFringeFrontMm": 123.2,
+     "widthMm": 19.3,
+     "behindTheForeheadMm": 113.4
+    },
+    "-26": {
+     "behindTheFringeFrontMm": 125.0,
+     "widthMm": 15.2,
+     "behindTheForeheadMm": 115.2
+    },
+    "-28": {
+     "behindTheFringeFrontMm": 130.0,
+     "widthMm": 5.3,
+     "behindTheForeheadMm": 120.2
+    }
+   },
+   "sideburnFootZMm": -28,
+   "how": "heights in mm over the eye line; places front-to-back in mm behind the forehead's front (minus = in front of it); side reader px = 0.765 mm"
+  },
+  "mine": {
+   "crownMm": 175.7,
+   "crownSidePx": 229.6,
+   "crownAtMm": 120.5,
+   "fringeFrontMm": -10.7,
+   "rollFrontMm": 6.8,
+   "backAtZ40Mm": 271.2,
+   "sideburnRows": {
+    "8": {
+     "behindTheFringeFrontMm": 116.5,
+     "widthMm": 40.3,
+     "behindTheForeheadMm": 105.8
+    },
+    "6": {
+     "behindTheFringeFrontMm": 116.8,
+     "widthMm": 35.8,
+     "behindTheForeheadMm": 106.1
+    },
+    "4": {
+     "behindTheFringeFrontMm": 117.3,
+     "widthMm": 33.8,
+     "behindTheForeheadMm": 106.6
+    },
+    "2": {
+     "behindTheFringeFrontMm": 117.7,
+     "widthMm": 32.3,
+     "behindTheForeheadMm": 107.0
+    },
+    "0": {
+     "behindTheFringeFrontMm": 117.8,
+     "widthMm": 31.5,
+     "behindTheForeheadMm": 107.1
+    },
+    "-2": {
+     "behindTheFringeFrontMm": 118.2,
+     "widthMm": 29.8,
+     "behindTheForeheadMm": 107.5
+    },
+    "-4": {
+     "behindTheFringeFrontMm": 118.3,
+     "widthMm": 29.2,
+     "behindTheForeheadMm": 107.6
+    },
+    "-6": {
+     "behindTheFringeFrontMm": 118.5,
+     "widthMm": 28.3,
+     "behindTheForeheadMm": 107.8
+    },
+    "-8": {
+     "behindTheFringeFrontMm": 118.5,
+     "widthMm": 27.0,
+     "behindTheForeheadMm": 107.8
+    },
+    "-10": {
+     "behindTheFringeFrontMm": 118.7,
+     "widthMm": 26.8,
+     "behindTheForeheadMm": 108.0
+    },
+    "-12": {
+     "behindTheFringeFrontMm": 118.7,
+     "widthMm": 26.2,
+     "behindTheForeheadMm": 108.0
+    },
+    "-14": {
+     "behindTheFringeFrontMm": 118.7,
+     "widthMm": 25.5,
+     "behindTheForeheadMm": 108.0
+    },
+    "-16": {
+     "behindTheFringeFrontMm": 118.7,
+     "widthMm": 24.8,
+     "behindTheForeheadMm": 108.0
+    },
+    "-18": {
+     "behindTheFringeFrontMm": 118.8,
+     "widthMm": 24.2,
+     "behindTheForeheadMm": 108.1
+    },
+    "-20": {
+     "behindTheFringeFrontMm": 119.0,
+     "widthMm": 23.7,
+     "behindTheForeheadMm": 108.3
+    },
+    "-22": {
+     "behindTheFringeFrontMm": 119.3,
+     "widthMm": 19.0,
+     "behindTheForeheadMm": 108.6
+    },
+    "-24": {
+     "behindTheFringeFrontMm": 119.8,
+     "widthMm": 17.0,
+     "behindTheForeheadMm": 109.1
+    },
+    "-26": {
+     "behindTheFringeFrontMm": 121.3,
+     "widthMm": 13.2,
+     "behindTheForeheadMm": 110.6
+    },
+    "-28": {
+     "behindTheFringeFrontMm": 125.2,
+     "widthMm": 6.2,
+     "behindTheForeheadMm": 114.5
+    }
+   },
+   "sideburnFootZMm": -28,
+   "how": "heights in mm over the eye line; places front-to-back in mm behind the forehead's front (minus = in front of it); side reader px = 0.765 mm"
+  },
+  "mineLessSheet": {
+   "crownMm": 5.7,
+   "crownSidePx": 7.5,
+   "fringeFrontMm": -0.9,
+   "fringeFrontSidePx": -1.2,
+   "rollFrontMm": 1.3,
+   "note": "plus = mine is higher / further back"
+  }
+ }
+}

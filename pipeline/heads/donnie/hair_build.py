@@ -98,7 +98,7 @@ def strand_height(U, Vv):
     Uw = (U + wander) % 1.0
     k = np.clip(np.searchsorted(edges, Uw, side="right") - 1, 0, n - 1)
     t = (Uw - edges[k]) / (edges[k + 1] - edges[k])
-    rod = np.sqrt(np.clip(1 - (2 * t - 1) ** 2, 0, 1)) ** 0.8                 # a roll of clay seen across
+    rod = np.clip(1 - (2 * t - 1) ** 2, 0, 1) ** sp["rodPower"]               # a roll of clay seen across (1.0: its slope runs evenly from crest to groove, so the whole strand is shaded, not only its edges)
     kl, kr = k, (k + 1) % n
 
     def deep(q):                                                              # a groove swells and fades along the strand
@@ -120,6 +120,8 @@ def strand_height(U, Vv):
     h = sp["lockDeepMm"] * ltop * lrod + sp["fineDeepMm"] * fine * (0.35 + 0.65 * lrod)
     sc = sp["colour"]
     light = (sc["grooveTimes"] + (1 - sc["grooveTimes"]) * lrod ** (sc["gamma"] * lsoft)) * (sc["fineGrooveTimes"] + (1 - sc["fineGrooveTimes"]) * fine)
+    streak = 0.5 + 0.5 * np.sin(2 * math.pi * (waves[k] * Vv + phase[k] + 0.3))   # the crest of a strand catches the light in streaks along it
+    light = light * (1 + sc["crestTimes"] * rod ** 3 * top[k] * (0.4 + 0.6 * streak))
     return h, k, light
 
 
@@ -180,7 +182,12 @@ def flow_dir(P):
     wt = smooth01((np.abs(P[:, 0]) - tc["fromHalfWidthMm"][0]) / (tc["fromHalfWidthMm"][1] - tc["fromHalfWidthMm"][0])) \
         * smooth01((tc["depth"][1] - (P[:, 1] - OFF)) / (tc["depth"][1] - tc["depth"][0])) \
         * smooth01((P[:, 2] - tc["z"][0]) / 30.0) * smooth01((tc["z"][1] - P[:, 2]) / 20.0)
-    d = d + (tc["strength"] * wt)[:, None] * unit(np.array([[0.0, tc["back"], -1.0]]))
+    if "fanPoint" in tc:                                                      # the temple's strands fan out from a point by the roll's corner: down to the sideburn, back over the ear
+        fy, fz = tc["fanPoint"][0] + OFF, tc["fanPoint"][1]
+        comb = unit(np.stack([np.zeros(len(P)), np.maximum(P[:, 1] - fy, 5.0), np.minimum(P[:, 2] - fz, -5.0)], 1))
+    else:
+        comb = unit(np.array([[0.0, tc["back"], -1.0]]))
+    d = d + (tc["strength"] * wt)[:, None] * comb
     hang = smooth01((f["hangFromZ"] - P[:, 2]) / (f["hangFromZ"] - f["hangToZ"]))
     d = unit(d) * (1 - hang[:, None]) + hang[:, None] * np.array([0.0, 0.0, -1.0])
     d = unit(d)
@@ -550,9 +557,10 @@ def _tips(S, tier):
             cen2 = p0 + out * (-tp_["sunkMm"] * (1 - uu) + flare * uu * uu) + tg * sway * uu * uu
             z = tp_["rootZ"] - L * uu
             taper = max(1 - uu ** tp_["pointed"], 0.0) ** tp_["roundPower"] + 0.04
+            thin = tp_["rootThin"] + (1 - tp_["rootThin"]) * float(smooth01(uu / 0.4))   # thin at its root, so that it comes out of the lump gradually and not at one level line
             for j in range(nv):
                 an = 2 * math.pi * j / nv
-                q2 = cen2 + tg * Wd * taper * math.cos(an) + out * Dk * taper * math.sin(an)
+                q2 = cen2 + tg * Wd * taper * math.cos(an) + out * Dk * taper * thin * math.sin(an)
                 Vt.append((q2[0], q2[1], z))
                 UVt.append((q * 0.37 + j / nv * (2 * Wd * 2.2) / sp["tileAcrossMm"], uu * L / sp["tileAlongMm"]))
         for i in range(nu - 1):
