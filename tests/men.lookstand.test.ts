@@ -128,8 +128,10 @@ const nightOf = (seed: number): Read => {
  * sound's b7330004) and on 7e7cf896 (the men's 3d4e0993); 17 / 30 / 35 on 129f4152 (Sal's aec69cdb merged; 19 / 27
  * / 39 still on 02a42cb2, the merge before it) and on df15152f. No mover has said why; the count moves with any change that moves
  * the men's night.
+ * Dec 5, 3:57 PM MT: 22 / 25 / 38 counted on 2abc67ed, the tree for the eleventh WITHOUT Sal's b5a45067 and aec69cdb
+ * (the lead's B1128 (2)), wrong 0 and big equal to the old rule's on all three.
  */
-const PINNED: Record<number, number> = { 2: 17, 3: 30, 1987: 35 };
+const PINNED: Record<number, number> = { 2: 22, 3: 25, 1987: 38 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {
