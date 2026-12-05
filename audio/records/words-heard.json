@@ -23444,6 +23444,106 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 3:38 AM MT",
    "file": "out/work/sound/rest-cuts/A6.53.take1/A6.53.wav"
+  },
+  "b8789029cc62d97b5d09736c16cf1caf6e7d17e027ac814b2d870ffa924a4a1b:small.en": {
+   "text": "Folded. Smart or scared? Can't tell yet.",
+   "words": [
+    {
+     "w": "Folded.",
+     "start": 0,
+     "end": 0.8,
+     "p": 0.873
+    },
+    {
+     "w": "Smart",
+     "start": 1.38,
+     "end": 1.62,
+     "p": 0.782
+    },
+    {
+     "w": "or",
+     "start": 1.62,
+     "end": 1.84,
+     "p": 0.882
+    },
+    {
+     "w": "scared?",
+     "start": 1.84,
+     "end": 2.26,
+     "p": 0.895
+    },
+    {
+     "w": "Can't",
+     "start": 2.84,
+     "end": 3.04,
+     "p": 0.948
+    },
+    {
+     "w": "tell",
+     "start": 3.04,
+     "end": 3.24,
+     "p": 0.999
+    },
+    {
+     "w": "yet.",
+     "start": 3.24,
+     "end": 3.48,
+     "p": 0.964
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:38 AM MT",
+   "file": "audio/voice/source/B1.15.take1.wav"
+  },
+  "2e3c240b5c9dba5442a755309030e54028c95cea57c1f4d15265bd7f68151814:small.en": {
+   "text": "Folded smart or scared can't tell yet",
+   "words": [
+    {
+     "w": "Folded",
+     "start": 0,
+     "end": 0.92,
+     "p": 0.834
+    },
+    {
+     "w": "smart",
+     "start": 0.92,
+     "end": 1.48,
+     "p": 0.224
+    },
+    {
+     "w": "or",
+     "start": 1.48,
+     "end": 1.68,
+     "p": 0.915
+    },
+    {
+     "w": "scared",
+     "start": 1.68,
+     "end": 2.18,
+     "p": 0.993
+    },
+    {
+     "w": "can't",
+     "start": 2.18,
+     "end": 2.92,
+     "p": 0.856
+    },
+    {
+     "w": "tell",
+     "start": 2.92,
+     "end": 3.12,
+     "p": 0.999
+    },
+    {
+     "w": "yet",
+     "start": 3.12,
+     "end": 3.34,
+     "p": 0.935
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:38 AM MT",
+   "file": "out/work/sound/rest-cuts/B1.15.take1/B1.15.wav"
   }
  },
  "rows": {
@@ -32333,6 +32433,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:37 AM MT"
+  },
+  "B1.15": {
+   "id": "B1.15",
+   "piece": "rest9",
+   "take": "B1.15.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Folded. Smart or scared, can't tell yet.",
+   "cut": {
+    "file": "audio/voice/source/B1.15.take1.wav",
+    "start": 0.14,
+    "end": 3.68
+   },
+   "sha256": "2e3c240b5c9dba54",
+   "first": {
+    "model": "small.en",
+    "heard": "Folded smart or scared can't tell yet",
+    "pass": true,
+    "want": [
+     "folded",
+     "smart",
+     "or",
+     "scared",
+     "cant",
+     "tell",
+     "yet"
+    ],
+    "got": [
+     "folded",
+     "smart",
+     "or",
+     "scared",
+     "cant",
+     "tell",
+     "yet"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:38 AM MT"
   }
  }
 }

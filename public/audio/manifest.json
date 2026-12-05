@@ -8726,6 +8726,69 @@
     ]
    }
   },
+  "B1.15": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B1.15",
+     "seconds": 3.54,
+     "loop": null,
+     "lufs": -20.8,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "B1.15",
+     "take": 1,
+     "source": "audio/voice/cuts/B1.15.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 3.42
+    },
+    "firstWordAfterSound": 0.07,
+    "words": [
+     {
+      "w": "Folded.",
+      "start": 0.1,
+      "end": 0.58
+     },
+     {
+      "w": "Smart",
+      "start": 1.14,
+      "end": 1.54
+     },
+     {
+      "w": "or",
+      "start": 1.62,
+      "end": 1.7
+     },
+     {
+      "w": "scared,",
+      "start": 1.78,
+      "end": 2.26
+     },
+     {
+      "w": "can't",
+      "start": 2.66,
+      "end": 2.9
+     },
+     {
+      "w": "tell",
+      "start": 3.02,
+      "end": 3.14
+     },
+     {
+      "w": "yet.",
+      "start": 3.26,
+      "end": 3.38
+     }
+    ]
+   }
+  },
   "B2.01": {
    "kind": "line",
    "pieces": [
@@ -45496,6 +45559,104 @@
       },
       "lufs": -19,
       "timing": "public/audio/mp3/voice/B1.13.json"
+     }
+    }
+   },
+   {
+    "id": "B1.15",
+    "piece": "B1.15",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B1.15.wav",
+    "gainDb": 0,
+    "seconds": 3.54,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.42
+     },
+     "firstWordAfterSound": 0.07,
+     "words": [
+      {
+       "w": "Folded.",
+       "start": 0.1,
+       "end": 0.58
+      },
+      {
+       "w": "Smart",
+       "start": 1.14,
+       "end": 1.54
+      },
+      {
+       "w": "or",
+       "start": 1.62,
+       "end": 1.7
+      },
+      {
+       "w": "scared,",
+       "start": 1.78,
+       "end": 2.26
+      },
+      {
+       "w": "can't",
+       "start": 2.66,
+       "end": 2.9
+      },
+      {
+       "w": "tell",
+       "start": 3.02,
+       "end": 3.14
+      },
+      {
+       "w": "yet.",
+       "start": 3.26,
+       "end": 3.38
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B1.15.ogg",
+      "bytes": 32760,
+      "sha256": "9e6f20dabacc4775",
+      "seconds": 3.54,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 169920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.540 s on disk against 3.540 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.8,
+      "timing": "public/audio/opus/voice/B1.15.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B1.15.mp3",
+      "bytes": 28820,
+      "sha256": "9adfd4ccfa3e31fb",
+      "seconds": 3.54,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 169920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.540 s on disk against 3.540 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -21,
+      "timing": "public/audio/mp3/voice/B1.15.json"
      }
     }
    },
