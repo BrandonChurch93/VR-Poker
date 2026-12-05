@@ -1,0 +1,53 @@
+tests/men.test.ts -t 'stacks a man pushes' on the code of commit d6a501511cc9f15dc60b98de3e167ed2c51d0f81 (src/scenes/sal/puppet as committed; Sat Dec  5 07:37:59 MST 2026)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯  unit  tests/men.test.ts (27 tests | 1 failed | 26 skipped) 23055ms
+     ↓ each man's seat is within seat.layoutToleranceM of picture T, read as the table helper reads it
+     ↓ each man's height against Vince's is within seat.heightTolerance of picture L and of the config
+     ↓ the three folders each export a system for the slot of the men
+     ↓ every kind of happening the game has is in the table of answers, and every action named there is in the action table
+     ↓ every kind the three kept nights give out is answered by a man, but the ones that are not something done at the table
+     ↓ every action of the game a happening asks for starts on the next puppet step
+     ↓ every action of the game ends before the game asks the same man for the next one
+     ↓ the dealer's long actions end inside the time the game's pace gives them
+     ↓ the marks of an action (a card let go toward a seat, stacks grabbed and let go) fall inside the action
+     × stacks a man pushes are let go past his line: his hand is inside the line's ring on the tick of every release 17ms
+     ↓ the places the men's hands go to are the table helper's own, and the seats the men read off picture T are its seats
+     ↓ every stand-in flag of the men names a part of parts/PARTS.json, written out as a plain string, and every action of the table is flagged or known to have no part
+     ↓ no man holds exactly the same pose for longer than a few puppet steps, anywhere in a kept night
+     ↓ a man's state changes only on a puppet step, on every tick of the three nights
+     ↓ between two puppet steps the pose is the same, number for number
+     ↓ the same seed gives the same poses at every puppet step, and another seed gives others
+     ↓ the world of the men stays plain data
+     ↓ the men's code reads no wall clock and draws no number outside the seeded streams
+     ↓ each frequent action has at least acting.actionVariantsMin performances, and no man does one the same way twice running
+     ↓ each man does his own business between the game's actions: Sal his cigar, Donnie his fidgeting, Vince his cuffs
+     ↓ a line whose act is an action of the table (laughing, leaning in, a small nod) has the man do it as he begins the line
+     ↓ the men look at the player more when his hand moves than when he sits still
+     ↓ a man's mouth opens while he says a line and is shut when he has none
+     ↓ what the other folders read of the men holds on every sampled step
+     ↓ the hand that holds a man's fan stays under the table helper's hold point through his business and his reactions
+     ↓ put into the engine's own list of systems in place of the stand-in men, they do not move one happening of a night by a tick
+     ↓ each man's mouth at rest is given by the sound's source names, inside his head box, on his side of the table
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/men.test.ts > the men: the table they act on, and the parts they stand in for > stacks a man pushes are let go past his line: his hand is inside the line's ring on the tick of every release
+AssertionError: Donnie raise at tick 81803 of seed 3: expected 0.2908062069488889 to be less than 0.16
+ ❯ tests/men.test.ts:450:125
+    448|       expect(night.releases.length).toBeGreaterThan(20);
+    449|       for (const man of MEN) expect(night.releases.some((x) => x.man =…
+    450|       for (const x of night.releases) expect(x.fromCentreM, `${x.man} …
+       |                                                                                                                             ^
+    451|     }
+    452|     // A raise is two pushes.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 skipped (27)
+   Start at  14:38:00
+   Duration  25.13s (transform 1.43s, setup 0ms, import 1.88s, tests 23.05s, environment 0ms)
+
