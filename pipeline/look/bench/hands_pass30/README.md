@@ -42,3 +42,20 @@ at commit `38c28c95dd9a1099e857dedc6434d79ab7c482ba`, rough tier, the same play 
 | `one_watch_1_case_always_drawn.txt` | `built.ts` always shows the hand's own watch | 2 of 12 | 324 and 492 case triangles drawn while the page's watch is |
 | `one_watch_2_seat_off_the_file.txt` | `WATCH_SEAT.atM` moved 10.5 mm down the arm (the place before Pass 29) | 2 of 12 | 10.5 mm off the built file |
 | `one_watch_3_seat_without_the_bend.txt` | `watchSeat()` in the wrist's own frame, without the sleeve's bend | 6 of 12 | 8.6 to 24.8 mm off the posed file's face |
+
+## The watch's button on the watch's face (B575 3)
+
+Code `90ab43039a7c454009c3a45d4b30f2fc1fba8cde`. `tests/hands.watch-button.test.ts`, 15 tests, 15 of 15 passing there.
+All numbers MEASURED, with the watch raised for eyes at 1.10, 1.20 and 1.32 m.
+
+| What | Before (`[0, 0.022, 0.035]` of the wrist's frame) | Now (`watchButton(wrist)`) |
+|---|---|---|
+| The button from the middle of the watch's face | 19.4 to 24.5 mm, up the arm under the cuff | 0.90 mm (the glass over the face) |
+| The pressing fingertip's pad off the watch's top | not on the watch | 0.50 mm, square over the button |
+| Least gap, any ball of the pressing hand to any ball of the left hand (wrist, palm, tips, knuckles) | above 0 (the tests passed) | 0.26 mm (the left wrist's ball against the right forefinger's tip) |
+| The same fingertip against the watch's own stand-in ball over the case (`HAND.watchColliders[1]`) | clear | -0.86 to -1.28 mm: that ball stays in the wrist's frame and does not follow the seat; open, see below |
+
+- `broken/watch_button_at_the_old_place.txt`: the new test with the button put back at the old place, 6 of 15 failing
+  (24.5 mm from the face). Made from a changed file, never a proof; the file was put back.
+- Open: the watch's two stand-in balls against the table do not follow the seat (the first is at the old place, 22.5 mm
+  up the arm). They follow in the sleeve's commit (B561 4), with the five test files that place them themselves.
