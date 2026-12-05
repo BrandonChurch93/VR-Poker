@@ -8,7 +8,9 @@ the bend and their neighbours, the shapes carried as offsets through the bend's 
 his colour unchanged and a normal picture drawn by nearest places of his surface. The brow's own piece of the old
 head is left out (his brows are on his skin); the seams' copies come after the old points, whose order is kept.
 
-usage: python3 fit_head.py <vince_head_tripo_e754451b.glb> <old film glb> <old rough glb> <still film glb> <out folder> [cache folder] [--piece <folder>]
+usage: python3 fit_head.py <vince_head_tripo_e754451b.glb> <old film glb> <old rough glb> <still film glb> <out folder> [cache folder] [--piece <folder>] [--hairnormal <folder>]
+With --hairnormal the hair builder's normal picture of his hair, drawn into this head's atlas (tripo.json fit.hairNormal),
+is laid over the normal picture's texels he drew.
 With --piece the old head's hair shell is left out and the hair builder's piece of his hair (tripo.json fit.hairPiece,
 never in git) stands in its place, inside the head's one primitive and one atlas (lead's B1018).
 System Python: numpy, scipy, Pillow, xatlas. No Blender, no paid call. The file is never in git.
@@ -35,6 +37,9 @@ if os.environ.get("FIT_TRY"):                                           # a tria
 PIECE = None                                                            # the hair builder's piece, a folder outside the tree
 if "--piece" in sys.argv:
     i__ = sys.argv.index("--piece"); PIECE = sys.argv[i__ + 1]; del sys.argv[i__:i__ + 2]
+HAIRN = None                                                            # the hair builder's normal picture of his hair in this head's atlas, a folder outside the tree
+if "--hairnormal" in sys.argv:
+    i__ = sys.argv.index("--hairnormal"); HAIRN = sys.argv[i__ + 1]; del sys.argv[i__:i__ + 2]
 SRC, OLD_FILM, OLD_ROUGH, STILL, OUT = sys.argv[1:6]
 CACHE = sys.argv[6] if len(sys.argv) > 6 else None
 os.makedirs(OUT, exist_ok=True)
@@ -716,6 +721,16 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         k_ = S // S2
         npic = npic.reshape(S2, k_, S2, k_, 3).mean(axis=(1, 3))
     npic = unit(npic) * 0.5 + 0.5
+    hair_normal = None
+    if HAIRN:
+        # the hair's strands as the hair builder drew them into this atlas (lead's B1054 (5)): laid over the texels he drew
+        f_ = os.path.join(HAIRN, K["hairNormal"]["file"] % name)
+        if sha(f_) != K["hairNormal"]["sha256"][name]:
+            raise SystemExit("the hair's normal picture is not the one named in tripo.json: " + f_)
+        hn = np.asarray(Image.open(f_).convert("RGBA")).astype(np.float32) / 255.0
+        if hn.shape[0] != S2 or hn.shape[1] != S2:
+            raise SystemExit("the hair's normal picture is not the atlas's size")
+        m_ = hn[:, :, 3] > 0.5; npic[m_] = hn[m_][:, :3]; hair_normal = {"file": os.path.basename(f_), "sha256": sha(f_), "texelsLaidOver": int(m_.sum())}
     cb = io.BytesIO(); Image.fromarray(np.clip(pic + 0.5, 0, 255).astype(np.uint8)).save(cb, format="JPEG", quality=spec["jpegQuality"])
     nb_ = io.BytesIO()
     if spec["normalFormat"] == "JPEG":
@@ -746,7 +761,7 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     lin = np.where(SKIN_RGB / 255 <= 0.04045, SKIN_RGB / 255 / 12.92, ((SKIN_RGB / 255 + 0.055) / 1.055) ** 2.4)
     col[nopic, :3] = (lin * full).astype(col.dtype) if col.dtype.kind == "u" else lin
     rec = {"charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()), "roughnessPicture": S3, "roughnessBytes": len(rb_.getvalue()), "hairTexels": int((A_K[near[:, 0]] == 2).sum()),
-           "texelsDrawn": int(done.sum()), "texelsInTheEyeOpeningsOrBehindTheLips": int(hidden.sum()), "texelsLeftFlat": int((~good).sum() + over.sum()),
+           "hairNormal": hair_normal, "texelsDrawn": int(done.sum()), "texelsInTheEyeOpeningsOrBehindTheLips": int(hidden.sum()), "texelsLeftFlat": int((~good).sum() + over.sum()),
            "turnFromTheLaidSurfaceToHisDegrees": {"middle": round(float(np.median(turn[good])), 2), "p95": round(float(np.percentile(turn[good], 95)), 2)},
            "farthestHisSurfaceFromATexelMm": round(float(dist[:, 0].max() * 1e3), 2)}
     lap(f"{name} unwrapped and drawn: " + json.dumps(rec))

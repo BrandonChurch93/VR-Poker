@@ -196,6 +196,7 @@
   "tornOverM": 0.004,
   "hair": {
    "closePx": 2,
+   "commonInPx": 8,
    "v1Box": [
     415,
     405,
@@ -376,6 +377,14 @@
    "skinWithinM": 0.006,
    "skinUnderAtTheEdgeM": 0.0005,
    "deepFromM": 0.01
+  },
+  "hairNormal": {
+   "note": "the hair builder's normal picture of the Tripo file's hair drawn into this head's atlas (16 rays a texel from this head's hair shell to the file's hair; three.js's frame, green up; alpha on the texels drawn), outside git; laid over the head's normal picture with --hairnormal (lead's B1054 (5))",
+   "file": "vince_hair_normal_in_his_atlas.%s.png",
+   "sha256": {
+    "film": "38936e42ce87e2f9803e89929c570e293ab22b4e4300cca9d48f4c8ddd29f617",
+    "rough": "d65ec3b45b37c5c29bddad176dcaa2ce730f959cd52d4d5e7d9b45ad53853500"
+   }
   },
   "shapeFrameEvenings": 20,
   "shapeTornOverM": 0.004,
