@@ -683,6 +683,78 @@ export interface LaughLineContext {
   at: number;
 }
 
+/** B718 (d): Per-man closed-mouth smile mixes tuned on the built film heads against F1, F2, and F3. */
+const SMILE_MIX_BY_MAN: Record<ManName, Mix> = {
+  Sal: {
+    mouthSmileLeft: 0.68,
+    mouthSmileRight: 0.68,
+    cheekSquintLeft: 0.35,
+    cheekSquintRight: 0.35,
+    eyeSquintLeft: 0.10,
+    eyeSquintRight: 0.10,
+    browOuterUpLeft: 0.12,
+    browOuterUpRight: 0.12,
+    browInnerUp: 0.08,
+  },
+  Vince: {
+    mouthSmileLeft: 0.65,
+    mouthSmileRight: 0.65,
+    cheekSquintLeft: 0.42,
+    cheekSquintRight: 0.42,
+    eyeSquintLeft: 0.18,
+    eyeSquintRight: 0.18,
+    browOuterUpLeft: 0.10,
+    browOuterUpRight: 0.10,
+    browInnerUp: 0.08,
+  },
+  Donnie: {
+    mouthSmileLeft: 0.74,
+    mouthSmileRight: 0.74,
+    cheekSquintLeft: 0.48,
+    cheekSquintRight: 0.48,
+  },
+};
+
+/** B718 (d): Per-man scowl (temper) mixes tuned on the built film heads against F1, F2, and F3 bottom-left. */
+const SCOWL_MIX_BY_MAN: Record<ManName, Mix> = {
+  Sal: {
+    browDownLeft: 0.78,
+    browDownRight: 0.78,
+    eyeSquintLeft: 0.32,
+    eyeSquintRight: 0.32,
+    noseSneerLeft: 0.06,
+    noseSneerRight: 0.06,
+    mouthFrownLeft: 0.72,
+    mouthFrownRight: 0.72,
+    mouthPressLeft: 0.25,
+    mouthPressRight: 0.25,
+  },
+  Vince: {
+    browDownLeft: 0.85,
+    browDownRight: 0.85,
+    eyeSquintLeft: 0.35,
+    eyeSquintRight: 0.35,
+    noseSneerLeft: 0.05,
+    noseSneerRight: 0.05,
+    mouthFrownLeft: 0.78,
+    mouthFrownRight: 0.78,
+    mouthPressLeft: 0.28,
+    mouthPressRight: 0.28,
+  },
+  Donnie: {
+    browDownLeft: 0.85,
+    browDownRight: 0.85,
+    eyeSquintLeft: 0.28,
+    eyeSquintRight: 0.28,
+    noseSneerLeft: 0.04,
+    noseSneerRight: 0.04,
+    mouthFrownLeft: 0.82,
+    mouthFrownRight: 0.82,
+    mouthPressLeft: 0.25,
+    mouthPressRight: 0.25,
+  },
+};
+
 /** What the tell, the temper, the listening and the scene's body numbers add to the face. */
 export const addsAt = (
   world: Readonly<FaceWorld>,
@@ -698,7 +770,7 @@ export const addsAt = (
   const m = world.men[man];
   if (m) {
     const steps = Math.max(1, c.shop.tempers.steps);
-    add(adds, L.temperMix, clamp((m.temper ?? 0) / steps, 0, 1));
+    add(adds, SCOWL_MIX_BY_MAN[man] ?? L.temperMix, clamp((m.temper ?? 0) / steps, 0, 1));
     for (const tell of m.tells ?? []) add(adds, L.tellMixes[tell] ?? {}, 1);
   }
   const listen = listenAt(world, man, tick, c);
@@ -765,14 +837,14 @@ export const addsAt = (
         // B582 (2): without a spoken sound row, show pleased smile with mouth shut and a small head shake.
         const env = laughEnvelope(tick, body.laugh.since, body.laugh.until, easeTicks);
         if (env > 0) {
-          add(adds, L.smileMix, 0.75 * env);
+          add(adds, SMILE_MIX_BY_MAN[man] ?? L.smileMix, 0.75 * env);
           const span = Math.max(1, body.laugh.until - body.laugh.since);
           const phase = ((tick - body.laugh.since) / span) * Math.PI * 4;
           headYaw += Math.sin(phase) * 2.5 * RAD * env;
         }
       }
     } else if (!laughSoundActive) {
-      add(adds, L.smileMix, clamp(body.smile ?? 0, 0, 1));
+      add(adds, SMILE_MIX_BY_MAN[man] ?? L.smileMix, clamp(body.smile ?? 0, 0, 1));
     }
     const brow = clamp(body.brow ?? 0, -1, 1);
     add(adds, brow >= 0 ? L.browUpMix : L.browDownMix, Math.abs(brow));
