@@ -11,6 +11,7 @@ import { valueAt } from "../../core/random";
 import { MAN_HOLD, ROWS, SEATS, TABLE, eyesOf, placeOf, rowPlace } from "./layout";
 import { cross, hasKind, kindOf, qAxis, qFromAxes, qLying, qMul, qTurn, qUnit, unit, yawOf } from "./kinds";
 import { clampInRoom, groundAt, halfOf, keepOut, layAt, makeThing, pileUnder, thingById, wake } from "./things";
+import { stampMove, unstampMove, type MoveBy } from "./handsteps";
 
 export const CARD_COUNT = 52;
 export const cardId = (index: number) => `card.${index}`;
@@ -100,9 +101,13 @@ export const startPath = (
   toQ: Quat,
   tick: number,
   clock: ClockNumbers,
-  options: { slideOnly?: boolean; turns?: number; delayTicks?: number; waitsWith?: Thing["where"]; then?: "away"; from?: Vec3 } = {},
+  options: { slideOnly?: boolean; turns?: number; delayTicks?: number; waitsWith?: Thing["where"]; then?: "away"; from?: Vec3; by?: MoveBy } = {},
 ) => {
   const safeTick = Number.isFinite(tick) ? tick : 0;
+  // Whose hand moves it (B528): written from where the thing lies now, before anything of the way is. A way
+  // that is nobody's hand's takes an older stamp off.
+  if (options.by) stampMove(t, options.by, safeTick);
+  else unstampMove(t);
   const safeDelay = Number.isFinite(options.delayTicks ?? 0) ? (options.delayTicks ?? 0) : 0;
   const safeTo: [number, number] = [Number.isFinite(to[0]) ? to[0] : 0, Number.isFinite(to[1]) ? to[1] : 0];
   // Where the way starts: where the thing is, or the point given (a dealt card that leaves the dealer's hand).
@@ -233,7 +238,7 @@ export const DEAL_GAP_SECONDS = 0.16;
  * Deals one card from the deck to a seat's row: it leaves the deck's place, flies, lands and slides to the
  * slot. `card` names which card (the game decides the cards; the table only moves them).
  */
-export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: number, tick: number, clock: ClockNumbers, delayTicks = 0, from?: Vec3, draw = false): Thing => {
+export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: number, tick: number, clock: ClockNumbers, delayTicks = 0, from?: Vec3, draw = false, by?: MoveBy): Thing => {
   const t = thingById(things, cardIdOf(card));
   if (!t) throw new Error(`There is no card ${card.rank}${card.suit} on the table.`);
   if (spotOf(t) !== "deck") throw new Error(`The ${card.rank}${card.suit} is not in the deck: it is ${spotOf(t)}.`);
@@ -244,7 +249,7 @@ export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: 
   t.owner = seat;
   // One whole turn in the air for the look of a dealt card; the seed picks which way.
   const turns = valueAt(Number(t.data.index), tick, slot) < 0.5 ? 1 : -1;
-  startPath(t, to, qLying(ROWS[seat].yaw, false), tick, clock, from ? { turns, delayTicks, from } : { turns, delayTicks });
+  startPath(t, to, qLying(ROWS[seat].yaw, false), tick, clock, { turns, delayTicks, ...(from ? { from } : {}), ...(by ? { by } : {}) });
   // M49 (ruling B165): the row a sound can be timed by, written now, before the card leaves.
   const ground = groundAt(to[0], to[1]);
   things.happened.push({ what: "dealt", id: t.id, at: clampInRoom([to[0], ground.y + halfOf(t), to[1]]), speed: 0, on: ground.name, seat, slot, leaveTick: Number(t.data.pathT0), restTick: pathEnd(t), draw });
@@ -300,16 +305,21 @@ export const dealHands = (
   gapSeconds: number = DEAL_GAP_SECONDS,
   /** One entry a card in the order dealt (Sal's body's record). Absent, or null for a card: the deck's place and the fixed gap, as before. */
   leaves?: readonly (CardLeave | null)[],
+  /** Whose hand deals (B528): each card is stamped as his move, the n-th of all the cards dealt. */
+  dealer?: MoveBy["seat"],
 ): number => {
   const gap = Math.max(1, Math.round(gapSeconds * clock.tickHz));
   let n = 0;
   let last = tick;
+  let of = 0;
+  for (const seat of order) of += Math.min(5, hands[seat]?.length ?? 0);
   for (let slot = 0; slot < 5; slot++) {
     for (const seat of order) {
       const cards = hands[seat];
       if (!cards || !cards[slot]) continue;
       const leave = leaves?.[n] ?? null;
-      const t = leave ? dealCard(things, cards[slot], seat, slot, tick, clock, Math.max(0, Math.round(leave.afterTicks)), leave.from) : dealCard(things, cards[slot], seat, slot, tick, clock, n * gap);
+      const by: MoveBy | undefined = dealer ? { seat: dealer, kind: "deal", nth: n, of } : undefined;
+      const t = leave ? dealCard(things, cards[slot], seat, slot, tick, clock, Math.max(0, Math.round(leave.afterTicks)), leave.from, false, by) : dealCard(things, cards[slot], seat, slot, tick, clock, n * gap, undefined, false, by);
       last = Math.max(last, pathEnd(t));
       n++;
     }
@@ -318,7 +328,7 @@ export const dealHands = (
 };
 
 /** A card goes to the discard pile past the line: it slides or flies there face down, by a computed path. */
-export const discard = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, delayTicks = 0) => {
+export const discard = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, delayTicks = 0, by?: MoveBy) => {
   const n = cardsAt(things, "discards").length;
   const spots = discardsAt.parts;
   const spot = spots[n % spots.length];
@@ -327,13 +337,15 @@ export const discard = (things: ThingsSlice, t: Thing, tick: number, clock: Cloc
   t.data.slot = n;
   t.owner = null;
   const onTable = t.where === "table" && t.heldBy === null;
-  startPath(t, spot.at, qLying(spot.yaw, false), tick, clock, { slideOnly: onTable, delayTicks });
+  startPath(t, spot.at, qLying(spot.yaw, false), tick, clock, { slideOnly: onTable, delayTicks, ...(by ? { by } : {}) });
 };
 
 /** Every card back into one squared deck at T's item 11, by computed paths. The players' cards never stay over from the hand before. */
-export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbers) => {
+export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbers, dealer?: MoveBy["seat"]) => {
   const cards = cardsOf(things).sort((a, b) => Number(a.data.index) - Number(b.data.index));
   let n = 0;
+  const of = cards.filter((t) => spotOf(t) !== "deck").length;
+  let nth = 0;
   for (const t of deckCards(things)) t.data.slot = n++;
   for (const t of cards) {
     if (spotOf(t) === "deck") continue;
@@ -347,7 +359,7 @@ export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbe
       const hold = holdPointOf("Sal");
       t.p = [hold[0], hold[1], hold[2]];
     }
-    startPath(t, deckAt, qLying(0, false), tick, clock, { slideOnly: onTable });
+    startPath(t, deckAt, qLying(0, false), tick, clock, { slideOnly: onTable, ...(dealer ? { by: { seat: dealer, kind: "gather", nth: nth++, of } } : {}) });
   }
 };
 
@@ -454,7 +466,11 @@ export const SAL_FLAT_TABLE_ACTIONS: ReadonlySet<string> = new Set([
   "shuffle",
   "sip",
   "fold",
+  "gather the cards",
   "push the pot",
+  "slide stacks back",
+  "take stacks back",
+  "serve",
 ]);
 
 /** Puppet steps over which BuiltSal blends across action transitions / mid-clip interrupts (matches `TRANSITION_BLEND_STEPS`). */

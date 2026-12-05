@@ -9,6 +9,7 @@ import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
 import { fanCardPose, rowCardPose, salFanHoldAt, salLaysCardsDown, spotOf } from "./cards";
+import { drawnOnMove } from "./onmove";
 import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
 import { builtState } from "../sal/built";
@@ -1243,16 +1244,19 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const held = heldBy(name);
       if (held) carryGlass(name, held.man as unknown as HeldBody, held.glassHand, held.glassRow);
     }
-    const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t?.kind === kindName ? 1 : 0), 0));
-    // One copy of a bought thing (rulings B408 and B421, point 3): while the shop's scene is up it draws its
-    // own model of every thing that carries `data.bought`, and says so on the stage's root. Such a thing is
-    // passed over here by its own `data.bought`, not by its kind: the table's own lighter, glasses, bottle
-    // and dice carry none and are drawn. The same words as boughtUidOf in src/shop/things.ts.
+    // One copy of a bought thing (the lead's rulings B408 and B421, point 3): while the shop's scene is up it
+    // draws its own model of every thing that carries `data.bought`, and says so on the stage's root. Such a
+    // thing is passed over here by its own `data.bought`, not by its kind: the table's own lighter, glasses,
+    // bottle and dice carry none and are drawn. The same words as boughtUidOf in src/shop/things.ts.
     const shopDrawsBought = stage.root.userData.shopDrawsBought === true;
+    const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t?.kind === kindName ? 1 : 0), 0));
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
       if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0) continue;
-      const override = salPropPoses.get(t.id);
+      // A thing on a man's move stands, rides at his hold and goes on, by his scene's steps (B528, B572; onmove.ts).
+      const onMove = salPropPoses.has(t.id) || !frame || !Number.isFinite(frame.tick) ? null : drawnOnMove(world, t, frame.tick);
+      if (onMove?.hidden) continue;
+      const override = salPropPoses.get(t.id) ?? onMove;
       const pos = sanitizeDrawPos(override ? override.p : t.p);
       const quat = sanitizeDrawQuat(override ? override.q : t.q);
       if (isAlone(t.kind)) {

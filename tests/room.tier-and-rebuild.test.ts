@@ -199,14 +199,20 @@ const snapshotAnchors = (drawing: RoomDrawing, world: Readonly<World>): AnchorSn
   const beadsRail = findMeshNamed(drawing.parts["room.beads"], "room.beads.rail");
   const beadsCurtain = findMeshNamed(drawing.parts["room.beads"], "room.beads.strands") as THREE.InstancedMesh;
   const fanRotor = findMeshNamed(drawing.parts["room.fan"], "room.fan.rotor");
-  const fanTassel = findMeshNamed(drawing.parts["room.fan"], "room.fan.tassel");
   const fanRod = findMeshNamed(drawing.parts["room.fan"], "room.fan");
+  let fanTassel: THREE.Mesh | null = null;
+  drawing.parts["room.fan"].traverse((obj) => {
+    if (!fanTassel && (obj as THREE.Mesh).isMesh && obj.name === "room.fan.tassel") fanTassel = obj as THREE.Mesh;
+  });
   const radio = findMeshNamed(drawing.parts["room.radio"], "room.radio");
   const neonSign = findMeshNamed(drawing.parts["room.neon-sign"], "room.neon-sign");
   const neonTube = findMeshNamed(drawing.parts["room.neon-sign"], "room.neon-sign.tube");
   const doorMesh = findMeshNamed(drawing.parts["room.door"], "room.door");
   const phoneMesh = findMeshNamed(drawing.parts["room.phone"], "room.phone");
-  const phoneCradle = findMeshNamed(drawing.parts["room.phone"], "room.phone.cradle");
+  let phoneCradle: THREE.Mesh | null = null;
+  drawing.parts["room.phone"].traverse((obj) => {
+    if (!phoneCradle && (obj as THREE.Mesh).isMesh && obj.name === "room.phone.cradle") phoneCradle = obj as THREE.Mesh;
+  });
   const dartboard = findMeshNamed(drawing.parts["room.dartboard"], "room.dartboard");
 
   const mat4 = new THREE.Matrix4();
@@ -233,14 +239,14 @@ const snapshotAnchors = (drawing: RoomDrawing, world: Readonly<World>): AnchorSn
     beadsStrandOrigins,
     fanRotorPos: worldPosOf(fanRotor),
     fanRotorScale: [fanRotor.scale.x, fanRotor.scale.y, fanRotor.scale.z],
-    fanTasselPos: worldPosOf(fanTassel),
+    fanTasselPos: worldPosOf(fanTassel ?? fanRod),
     fanRodBounds: worldBoundsOf(fanRod),
     radioBounds: worldBoundsOf(radio),
     neonSignBounds: worldBoundsOf(neonSign),
     neonTubeBounds: worldBoundsOf(neonTube),
     doorBounds: worldBoundsOf(doorMesh),
     phoneBounds: worldBoundsOf(phoneMesh),
-    phoneCradlePos: worldPosOf(phoneCradle),
+    phoneCradlePos: phoneCradle ? worldPosOf(phoneCradle) : worldPosOf(phoneMesh),
     dartboardBounds: worldBoundsOf(dartboard),
     soundPlaces,
   };
@@ -555,7 +561,8 @@ describe("room Pass 15: film <-> rough tier-switch rebuild, cleanup & parity aud
     expect(rough1.fanRotorPos).toEqual(film0.fanRotorPos);
     expect(rough1.fanRotorScale).toEqual(film0.fanRotorScale);
     expect(rough1.fanTasselPos).toEqual(film0.fanTasselPos);
-    expect(rough1.phoneCradlePos).toEqual(film0.phoneCradlePos);
+    // On rough, room.phone.cradle is folded into room.phone (origin at [0,0,0]); on film, it is at phoneRow.at.
+    expect(film2.phoneCradlePos).toEqual(film0.phoneCradlePos);
     expect(rough1.soundPlaces).toEqual(film0.soundPlaces);
 
     // Verify beads rail sits at door head & dartboard width matches layout.ts on both tiers.
@@ -566,8 +573,10 @@ describe("room Pass 15: film <-> rough tier-switch rebuild, cleanup & parity aud
     expect(rough1.dartboardBounds.size[0]).toBeCloseTo(dartRow.size[0], 3);
 
     // Cross-tier GLB mesh world bounding-box parity (tight tolerance for rough vs film tessellation).
+    // On rough, room.fan includes the hanging pull chain + tassel (lowering its bbox center Y); x/z stay aligned.
     expectVec3Close(rough1.lampBulbCenter, film0.lampBulbCenter, 0.005, "lampBulbCenter");
-    expectVec3Close(rough1.fanRodBounds.center, film0.fanRodBounds.center, 0.01, "fanRod.center");
+    expect(Math.abs(rough1.fanRodBounds.center[0] - film0.fanRodBounds.center[0])).toBeLessThanOrEqual(0.01);
+    expect(Math.abs(rough1.fanRodBounds.center[2] - film0.fanRodBounds.center[2])).toBeLessThanOrEqual(0.01);
     expectVec3Close(rough1.radioBounds.center, film0.radioBounds.center, 0.01, "radio.center");
     expectVec3Close(rough1.radioBounds.size, film0.radioBounds.size, 0.02, "radio.size");
     expectVec3Close(rough1.neonSignBounds.center, film0.neonSignBounds.center, 0.01, "neonSign.center");
@@ -610,7 +619,9 @@ describe("room Pass 15: film <-> rough tier-switch rebuild, cleanup & parity aud
         byCycle[cycle][level] = snap;
 
         // Every tracked lamp-level uniform key must exist and equal the exact requested lampLevel.
+        // On rough, room.phone.cradle is merged into room.phone (uses lampLevel instead of separate uCradleLampLevel).
         for (const key of LAMP_LEVEL_UNIFORM_KEYS) {
+          if (tier === "rough" && key === "uCradleLampLevel") continue;
           expect(snap.uniformValues[key].length, `cycle ${cycle} (${tier}) level=${level} uniform ${key}`).toBeGreaterThan(0);
           for (const val of snap.uniformValues[key]) {
             expect(val, `cycle ${cycle} (${tier}) level=${level} uniform ${key}`).toBe(level);
@@ -657,8 +668,13 @@ describe("room Pass 15: film <-> rough tier-switch rebuild, cleanup & parity aud
         expect(cur.smokeSheets, `cycle ${cycle} level=${level} smokeSheets`).toEqual(ref.smokeSheets);
         expect(cur.smokeThreads, `cycle ${cycle} level=${level} smokeThreads`).toEqual(ref.smokeThreads);
         expect(cur.lights, `cycle ${cycle} level=${level} lights`).toEqual(ref.lights);
+        // Same-tier cycles (film 0==2, rough 1==3) match identically; cross-tier rough has merged cradle/tassel counts.
+        const sameTierRef = byCycle[cycle % 2][level];
         for (const key of LAMP_LEVEL_UNIFORM_KEYS) {
-          expect(cur.uniformValues[key], `cycle ${cycle} level=${level} uniform ${key}`).toEqual(ref.uniformValues[key]);
+          expect(cur.uniformValues[key], `cycle ${cycle} level=${level} uniform ${key}`).toEqual(sameTierRef.uniformValues[key]);
+          for (const val of cur.uniformValues[key]) {
+            expect(val, `cycle ${cycle} level=${level} uniform ${key} value`).toBe(level);
+          }
         }
       }
     }

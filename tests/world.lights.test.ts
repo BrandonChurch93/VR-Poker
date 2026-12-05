@@ -159,4 +159,37 @@ describe("the live lights on what moves", () => {
     expect(uSoft!.z).toBeCloseTo(expectedCos, 12);
     expect(uSoft!.w).toBeCloseTo(0.5 * 0.55 * (1 - expectedCos), 12);
   });
+
+  it("caps neon reach to reachWhenLitM when the lamp is on and restores reachM when lamp is out (B574)", () => {
+    const lights = built();
+    const reachLit = (look.lightGroups.neon as { reachWhenLitM: number }).reachWhenLitM;
+    expect(reachLit).toBeGreaterThan(0);
+    expect(reachLit).toBeLessThan(look.lightGroups.neon.reachM);
+    lights.set(now(1), frame());
+    expect(lights.neon.distance).toBeCloseTo(reachLit, 12);
+    lights.set(now(0), frame());
+    expect(lights.neon.distance).toBeCloseTo(look.lightGroups.neon.reachM, 12);
+  });
+
+  it("enables 512 head shadows on men.<who>.top only on film tier with lamp on, keeping rough unshadowed and lamp map untouched (B588)", () => {
+    const lights = built();
+    const filmFrame = (): FrameInfo => ({ ...frame(), tier: "film" });
+    lights.set(now(1), filmFrame());
+    expect(lights.lamp.shadow.mapSize.x).toBe(2048);
+    expect(lights.lamp.shadow.mapSize.y).toBe(2048);
+    for (const seat of SEAT_NAMES) {
+      expect(lights.men[seat].top.castShadow).toBe(true);
+      expect(lights.men[seat].top.shadow.mapSize.x).toBe(512);
+      expect(lights.men[seat].top.shadow.mapSize.y).toBe(512);
+      expect(lights.men[seat].fill.castShadow).toBe(false);
+    }
+    lights.set(now(0), filmFrame());
+    for (const seat of SEAT_NAMES) {
+      expect(lights.men[seat].top.castShadow).toBe(false);
+    }
+    lights.set(now(1), frame());
+    for (const seat of SEAT_NAMES) {
+      expect(lights.men[seat].top.castShadow).toBe(false);
+    }
+  });
 });
