@@ -204,7 +204,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const uHeadFeltLamp = { value: new THREE.Vector3(0, 0, 0) };
   const uSalRimColor = { value: new THREE.Vector3(0, 0, 0) };
   const trialQuery = typeof location === "undefined" ? null : new URLSearchParams(location.search);
-  const MEN_GRADE_OFF = trialQuery?.get("mengrade") === "0";
+  const MEN_GRADE_OFF = trialQuery?.get("mengrade") === "0" || trialQuery?.get("mengrade") === "tripo";
   const SAL_RIM_OFF = trialQuery?.get("salrim") === "0";
   const SAL_HAND_OFF = trialQuery?.get("salhand") === "0";
   const DONNIE_WRAP_OFF = trialQuery?.get("donniewrap") === "0";
@@ -236,12 +236,30 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     return new THREE.Vector3(parts[0], parts[1], parts[2]);
   };
   const TRIPO_PRESET = trialQuery?.get("mengrade") === "tripo";
-  const TRIPO_D_GRADE = parseRgbParam("dgrade") ?? (TRIPO_PRESET ? new THREE.Vector3(0.96, 1.38, 1.30) : null);
-  const TRIPO_V_GRADE = parseRgbParam("vgrade") ?? (TRIPO_PRESET ? new THREE.Vector3(0.76, 1.08, 1.12) : null);
+  const TRIPO_D_OVERRIDE = parseRgbParam("dgrade");
+  const TRIPO_V_OVERRIDE = parseRgbParam("vgrade");
+  const TRIPO_S_OVERRIDE = parseRgbParam("sgrade");
+  const TRIPO_TIERS = {
+    rough: {
+      donnie: new THREE.Vector3(0.82, 1.46, 1.52),
+      vince: new THREE.Vector3(0.54, 1.20, 1.42),
+      sal: new THREE.Vector3(0.88, 0.80, 0.72),
+    },
+    film: {
+      donnie: new THREE.Vector3(0.85, 1.54, 1.56),
+      vince: new THREE.Vector3(0.74, 1.09, 1.26),
+      sal: new THREE.Vector3(0.88, 0.80, 0.72),
+    },
+  } as const;
+  const TRIPO_GRADE_ACTIVE = Boolean(TRIPO_PRESET || TRIPO_D_OVERRIDE || TRIPO_V_OVERRIDE || TRIPO_S_OVERRIDE);
   const tripoGradeSeen = new WeakSet<THREE.Material>();
   let tripoGradeTaggedCount = 0;
   let tripoGradeScanCalls = 0;
   const uTripoGradeLamp = { value: 0 };
+  const uTripoDonnieRgb = { value: new THREE.Vector3(1, 1, 1) };
+  const uTripoVinceRgb = { value: new THREE.Vector3(1, 1, 1) };
+  const uTripoSalRgb = { value: new THREE.Vector3(1, 1, 1) };
+  const TRIPO_ONE = new THREE.Vector3(1, 1, 1);
   const HEAD_WRAP_BY_MAT: Record<string, number> = {
     donnie_clay_face: 0.05,
   };
@@ -669,27 +687,36 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
     }
     menHandsScanCalls++;
     uMenHandsTint.value = !MEN_HANDS_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
-    if ((TRIPO_D_GRADE || TRIPO_V_GRADE) && tripoGradeTaggedCount < 4 && (tripoGradeScanCalls < 4 || tripoGradeScanCalls % 30 === 0)) {
+    if (TRIPO_GRADE_ACTIVE && tripoGradeTaggedCount < 6 && (tripoGradeScanCalls < 4 || tripoGradeScanCalls % 30 === 0)) {
       let rootObj: THREE.Object3D = parent;
       while (rootObj.parent) rootObj = rootObj.parent;
+      const wp = new THREE.Vector3();
       rootObj.traverse((o) => {
         if (!(o as THREE.Mesh).isMesh) return;
         const m = o as THREE.Mesh;
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         for (const mat of mats) {
           if (!mat || tripoGradeSeen.has(mat)) continue;
-          const gvec = mat.name === "donnie_clay_face" ? TRIPO_D_GRADE : mat.name === "clay_head" ? TRIPO_V_GRADE : null;
-          if (!gvec) continue;
+          let manKey: "donnie" | "vince" | "sal" | null = null;
+          if (mat.name === "donnie_clay_face") {
+            manKey = "donnie";
+          } else if (mat.name === "clay_head.004") {
+            manKey = "sal";
+          } else if (mat.name === "clay_head") {
+            m.getWorldPosition(wp);
+            manKey = wp.x < -0.25 ? "vince" : wp.x > 0.25 ? "donnie" : "sal";
+          }
+          if (!manKey) continue;
+          const uRgb = manKey === "donnie" ? uTripoDonnieRgb : manKey === "vince" ? uTripoVinceRgb : uTripoSalRgb;
           tripoGradeSeen.add(mat);
           tripoGradeTaggedCount++;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
-          const tag = `${gvec.x.toFixed(3)},${gvec.y.toFixed(3)},${gvec.z.toFixed(3)}`;
-          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|tripoGradeV1:${mat.name}:${tag}`;
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|tripoGradeV2:${mat.name}:${manKey}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uTripoGradeLamp = uTripoGradeLamp;
-            shader.uniforms.uTripoGradeRgb = { value: gvec };
+            shader.uniforms.uTripoGradeRgb = uRgb;
             shader.fragmentShader = shader.fragmentShader
               .replace("#include <common>", "#include <common>\nuniform float uTripoGradeLamp;\nuniform vec3 uTripoGradeRgb;")
               .replace(
@@ -702,7 +729,11 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
       });
     }
     tripoGradeScanCalls++;
-    uTripoGradeLamp.value = (TRIPO_D_GRADE || TRIPO_V_GRADE) && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
+    const tripoTierSet = frame.tier === "rough" ? TRIPO_TIERS.rough : TRIPO_TIERS.film;
+    uTripoDonnieRgb.value.copy(TRIPO_D_OVERRIDE ?? (TRIPO_PRESET ? tripoTierSet.donnie : TRIPO_ONE));
+    uTripoVinceRgb.value.copy(TRIPO_V_OVERRIDE ?? (TRIPO_PRESET ? tripoTierSet.vince : TRIPO_ONE));
+    uTripoSalRgb.value.copy(TRIPO_S_OVERRIDE ?? (TRIPO_PRESET ? tripoTierSet.sal : TRIPO_ONE));
+    uTripoGradeLamp.value = TRIPO_GRADE_ACTIVE && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
   };
   return { group, lamp, wide, men, neon, eyePoint, set };
 };
