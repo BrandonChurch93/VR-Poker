@@ -1,0 +1,257 @@
+{
+ "note": "The hair in a seat picture: the pixels where the head's hair part (_PART 6) is the surface drawn in front\n(holes.mjs's parts picture). The strands' relief: the mean step of luma (0..255) between neighbouring pixels, across\nand down, both pixels inside the hair shrunk by 2 px. Skin through the hair and the room through the hair: pixels of\nthe head's skin part, and pixels that are not the head, inside the largest patch of hair closed over proof.hair.closePx\nand its holes filled: their count and the largest patch's smaller side in px. The room through the head: holes.mjs's\ncount of pixels whose first hit is a triangle's back with nothing of the head behind. V1's Vince: the same mean step in\na box wholly on his hair (proof.hair.v1Box), and the trial's pictures brought to V1's size (proof.hair.v1Scale, by eye\nfrom brow to chin) for a like reading.",
+ "v1": {
+  "box": [
+   415,
+   405,
+   525,
+   437
+  ],
+  "meanStepOfLuma": 13.995,
+  "scaleOfTheTrialsPicturesToV1": 0.38
+ },
+ "seat": {
+  "rough": {
+   "rest": {
+    "shell": {
+     "headTurnedDeg": 0.0,
+     "headPixels": 547510,
+     "backFirstPixels": 3080,
+     "ofThoseTheRoomShowsThrough": 0,
+     "hairPixels": 79906,
+     "meanStepOfLuma": 4.159,
+     "skinInsideTheHairPixels": 0,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 0,
+     "roomInsideTheHairPixels": 0,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+     "meanStepOfLumaAtV1sSize": 6.809
+    },
+    "piece": {
+     "headTurnedDeg": 0.0,
+     "headPixels": 547724,
+     "backFirstPixels": 2697,
+     "ofThoseTheRoomShowsThrough": 0,
+     "hairPixels": 83626,
+     "meanStepOfLuma": 2.742,
+     "skinInsideTheHairPixels": 21,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 5,
+     "roomInsideTheHairPixels": 0,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+     "meanStepOfLumaAtV1sSize": 5.985
+    }
+   },
+   "toSal": {
+    "shell": {
+     "headTurnedDeg": 54.8,
+     "headPixels": 560120,
+     "backFirstPixels": 3743,
+     "ofThoseTheRoomShowsThrough": 0,
+     "hairPixels": 228850,
+     "meanStepOfLuma": 3.006,
+     "skinInsideTheHairPixels": 4,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 1,
+     "roomInsideTheHairPixels": 2,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 1,
+     "meanStepOfLumaAtV1sSize": 5.318
+    },
+    "piece": {
+     "headTurnedDeg": 54.8,
+     "headPixels": 560949,
+     "backFirstPixels": 3130,
+     "ofThoseTheRoomShowsThrough": 0,
+     "hairPixels": 235167,
+     "meanStepOfLuma": 2.605,
+     "skinInsideTheHairPixels": 22,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 4,
+     "roomInsideTheHairPixels": 1,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 1,
+     "meanStepOfLumaAtV1sSize": 5.556
+    }
+   },
+   "toPlayer": {
+    "shell": {
+     "headTurnedDeg": -49.3,
+     "headPixels": 471584,
+     "backFirstPixels": 286,
+     "ofThoseTheRoomShowsThrough": 0,
+     "hairPixels": 29263,
+     "meanStepOfLuma": 6.539,
+     "skinInsideTheHairPixels": 0,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 0,
+     "roomInsideTheHairPixels": 13,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 3,
+     "meanStepOfLumaAtV1sSize": 10.065
+    },
+    "piece": {
+     "headTurnedDeg": -49.3,
+     "headPixels": 472836,
+     "backFirstPixels": 302,
+     "ofThoseTheRoomShowsThrough": 0,
+     "hairPixels": 29383,
+     "meanStepOfLuma": 2.896,
+     "skinInsideTheHairPixels": 12,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 2,
+     "roomInsideTheHairPixels": 15,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 3,
+     "meanStepOfLumaAtV1sSize": 6.277
+    }
+   }
+  },
+  "film": {
+   "rest": {
+    "shell": {
+     "headTurnedDeg": 0.0,
+     "headPixels": 553055,
+     "backFirstPixels": 4261,
+     "ofThoseTheRoomShowsThrough": 0,
+     "hairPixels": 84567,
+     "meanStepOfLuma": 2.965,
+     "skinInsideTheHairPixels": 15,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 2,
+     "roomInsideTheHairPixels": 0,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+     "meanStepOfLumaAtV1sSize": 5.764
+    },
+    "piece": {
+     "headTurnedDeg": 0.0,
+     "headPixels": 553081,
+     "backFirstPixels": 3754,
+     "ofThoseTheRoomShowsThrough": 0,
+     "hairPixels": 82894,
+     "meanStepOfLuma": 2.589,
+     "skinInsideTheHairPixels": 4,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 1,
+     "roomInsideTheHairPixels": 0,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+     "meanStepOfLumaAtV1sSize": 5.636
+    }
+   },
+   "toSal": {
+    "shell": {
+     "headTurnedDeg": 53.3,
+     "headPixels": 564323,
+     "backFirstPixels": 5235,
+     "ofThoseTheRoomShowsThrough": 0,
+     "hairPixels": 233236,
+     "meanStepOfLuma": 2.513,
+     "skinInsideTheHairPixels": 40,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 3,
+     "roomInsideTheHairPixels": 0,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+     "meanStepOfLumaAtV1sSize": 5.417
+    },
+    "piece": {
+     "headTurnedDeg": 53.3,
+     "headPixels": 564370,
+     "backFirstPixels": 4275,
+     "ofThoseTheRoomShowsThrough": 0,
+     "hairPixels": 231010,
+     "meanStepOfLuma": 2.416,
+     "skinInsideTheHairPixels": 12,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 1,
+     "roomInsideTheHairPixels": 0,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+     "meanStepOfLumaAtV1sSize": 5.272
+    }
+   },
+   "toPlayer": {
+    "shell": {
+     "headTurnedDeg": -49.3,
+     "headPixels": 477928,
+     "backFirstPixels": 1105,
+     "ofThoseTheRoomShowsThrough": 0,
+     "hairPixels": 29766,
+     "meanStepOfLuma": 5.549,
+     "skinInsideTheHairPixels": 18,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 5,
+     "roomInsideTheHairPixels": 15,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 4,
+     "meanStepOfLumaAtV1sSize": 7.928
+    },
+    "piece": {
+     "headTurnedDeg": -49.3,
+     "headPixels": 477894,
+     "backFirstPixels": 1150,
+     "ofThoseTheRoomShowsThrough": 0,
+     "hairPixels": 29054,
+     "meanStepOfLuma": 2.975,
+     "skinInsideTheHairPixels": 0,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 0,
+     "roomInsideTheHairPixels": 15,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 4,
+     "meanStepOfLumaAtV1sSize": 6.192
+    }
+   }
+  }
+ },
+ "files": {
+  "shell": {
+   "film": {
+    "file": "vince-head.film.glb",
+    "bytes": 9572380,
+    "sha256": "56e7f16e2015eb1d923088517ecd0c29113517d57bf283b502fcf0b639ef4bdd",
+    "points": 28571,
+    "triangles": 51949,
+    "draws": 8,
+    "shapes": 68
+   },
+   "rough": {
+    "file": "vince-head.rough.glb",
+    "bytes": 3394956,
+    "sha256": "00438b71a01e8073cbd558f3d7f0d0a3473bee79b42391eae70489bc40ea49f8",
+    "points": 7986,
+    "triangles": 13664,
+    "draws": 4,
+    "shapes": 68
+   }
+  },
+  "piece": {
+   "film": {
+    "file": "vince-head.film.glb",
+    "bytes": 9699704,
+    "sha256": "8d17838a0365e4090ab8ae2336ecb73a138e2dfa0495d14046baf37b507192ab",
+    "points": 28413,
+    "triangles": 51985,
+    "draws": 8,
+    "shapes": 68
+   },
+   "rough": {
+    "file": "vince-head.rough.glb",
+    "bytes": 3456532,
+    "sha256": "d2bf5bc69230657f715dbd24050d60b0c0612168c55514292bb1dd1f8c7ee601",
+    "points": 7979,
+    "triangles": 13991,
+    "draws": 4,
+    "shapes": 68
+   }
+  },
+  "pieceBuild": {
+   "film": {
+    "file": "vince_hair.film.npz",
+    "sha256": "a0e285b7308f4b8988e03d017f29aff192f8f0a58e5b6dd55385b156ac68314e",
+    "points": 5578,
+    "triangles": 10973,
+    "shellPointsLeftOut": 5615,
+    "shellTrianglesLeftOut": 10742,
+    "skinPointsDeepUnderHisHairLeftOut": 93,
+    "skinTrianglesDeepUnderHisHairLeftOut": 195,
+    "skinPointsUnderHisHair": 577,
+    "skinPointsTheShellHidThatShowNow": 310
+   },
+   "rough": {
+    "file": "vince_hair.rough.npz",
+    "sha256": "2b1628d17797ca3b752d4ae10c19813b05db0bfff3d02b7d3a7158976a2057ca",
+    "points": 1385,
+    "triangles": 2678,
+    "shellPointsLeftOut": 1213,
+    "shellTrianglesLeftOut": 2294,
+    "skinPointsDeepUnderHisHairLeftOut": 45,
+    "skinTrianglesDeepUnderHisHairLeftOut": 57,
+    "skinPointsUnderHisHair": 253,
+    "skinPointsTheShellHidThatShowNow": 67
+   }
+  }
+ },
+ "commit": "7f7cf8ca6628ec2a109c3813546a0a36a37a8223",
+ "changes": "0"
+}
