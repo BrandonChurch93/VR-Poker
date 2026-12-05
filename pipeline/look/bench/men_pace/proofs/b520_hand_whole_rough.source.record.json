@@ -1,0 +1,1222 @@
+{
+  "made": "Dec 5, 2026, 2:35 AM MT",
+  "agent": "lead",
+  "commit": "72d7d99b",
+  "code": {
+    "tools/clip.mjs": "ec243f0aca2083f7501a316a61dd6d18ba07e7a7c3207121a4c96a6a53c1544e",
+    "tools/lib/cli.mjs": "fd52153d0efd129196abd277b293598e9bded420839e83f0b5f01298b6156241"
+  },
+  "configSha256": "7e6758e33ce3290ad416eeae858ab014f476a0fa0d673dd144906645698176dd",
+  "lookSha256": "b05e11984984d01eb8f7571b58652c89ecf7a291f8bc57b3c8572fe959e2fbf7",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "clip",
+  "name": "b520_hand_whole_rough",
+  "take": {
+    "preset": "hand.whole",
+    "seed": 1987,
+    "sha256": "a43695a431b2ea9cb2c8ceb3b0e998a17fda7200edad1b6ff9f747e64a02d957",
+    "file": null,
+    "kept": "out/work/clips/b520_hand_whole_rough/take.json",
+    "ticks": 6840,
+    "tickHz": 60
+  },
+  "view": "room.v1",
+  "tier": "rough",
+  "samples": 1,
+  "format": {
+    "width": 640,
+    "height": 360,
+    "name": "640x360"
+  },
+  "captions": false,
+  "from": 0,
+  "frames": 3420,
+  "fps": 30,
+  "seconds": 114,
+  "frameCountIsLengthTimesRate": true,
+  "drawnAlone": true,
+  "chunk": 15,
+  "chunks": 228,
+  "chunksUsedAgain": 0,
+  "site": {
+    "sha256": "dc1330baeaa2eb3f08f6fb2caed6aaeafd952b18e813af19e7279caa16082781",
+    "files": 1634,
+    "bytes": 180728479,
+    "commit": "72d7d99b",
+    "built": "Dec 5, 2026, 2:35 AM MT",
+    "what": "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it"
+  },
+  "where": "detached",
+  "frameSeconds": 3.149627333,
+  "estimateSeconds": 12962.5,
+  "drawSeconds": 4826.89,
+  "secondsThisRun": 4869.5,
+  "freeDiskGb": 6.152317047119141,
+  "framesDeleted": true,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "standIns": [
+    "donnie.action.idle-at-the-table",
+    "donnie.action.look-at-another-man",
+    "donnie.action.look-at-the-player",
+    "hands.grip.roll",
+    "hands.grip.whiskey-bottle",
+    "hands.grip.whiskey-glass",
+    "hands.left-hand",
+    "hands.move-reading",
+    "hands.right-hand",
+    "hands.scripted-hands",
+    "room.beads",
+    "room.calendar",
+    "room.crates",
+    "room.dartboard",
+    "room.door",
+    "room.fan",
+    "room.floor",
+    "room.kegs",
+    "room.lamp",
+    "room.lamp-chain",
+    "room.light-bake",
+    "room.neon-sign",
+    "room.phone",
+    "room.radio",
+    "room.shelf",
+    "room.smoke-in-the-room",
+    "room.walls",
+    "sal.action.idle-at-the-table",
+    "sal.action.lean-back",
+    "sal.action.look-at-another-man",
+    "sal.action.look-at-the-player",
+    "shop.house-card",
+    "shop.item.darts",
+    "table.thing.banded-stack",
+    "table.words.caption-face-pictures",
+    "table.words.captions",
+    "table.words.ranking-card",
+    "table.words.watch",
+    "table.words.watch-help",
+    "vince.act.E1.06",
+    "vince.action.idle-at-the-table",
+    "vince.action.look-at-another-man",
+    "vince.action.look-at-the-player"
+  ],
+  "stats": {
+    "calls": 172,
+    "triangles": 403668,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 109,
+    "textures": 158,
+    "programs": 80,
+    "perSample": {
+      "calls": 170,
+      "triangles": 403664
+    }
+  },
+  "sound": {
+    "mixCode": {
+      "tools/mix.mjs": "09dfe793770eb886420af0b4f70e69d7696d0da7e273ab48d35a7eb191680fce",
+      "tools/lib/mixer.mjs": "4fc7787eaf0ca4af34f36f857485c5360910c3c173caf19b2e2d88ce0baf6a44"
+    },
+    "mix": {
+      "voiceLufs": -19,
+      "programLufs": -18,
+      "truePeakMaxDb": -1,
+      "bedsBelowVoiceDb": 24,
+      "radioBelowVoiceDb": 18,
+      "voiceOverRestMinDb": 10,
+      "roomReverbSeconds": 0.5,
+      "roomTailBelowDryDb": 18,
+      "roomTailToleranceDb": 0.5,
+      "pageMasterDb": 0,
+      "trimDb": {
+        "bed.room_tone": -6,
+        "bed.fan_motor": -3,
+        "bed.neon": -3,
+        "bed.street": -3,
+        "bed.radio_static": -6,
+        "fan.tick": -3
+      },
+      "radioStaticFadeSeconds": 0.3,
+      "peanutOnHairDb": -6,
+      "dealForce": {
+        "shortFlightSeconds": 0.5,
+        "longFlightSeconds": 0.7,
+        "shortForce": 0.45,
+        "longForce": 0.55
+      },
+      "trimNote": "trimDb: decibels laid on one sound's own level, by its id, over the level its class has (Brandon's notes at Review stop 2, calls M57 and M58). The sound system writes it into the row's gain in the sound log, so the page and the offline mixer play the same number. radioStaticFadeSeconds: the fade in and the fade out of bed.radio_static in the gap between two pieces of the radio.",
+      "note": "Starting numbers. Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 2. programLufs is the loudness of a finished video's sound: previews, samplers and the test talking. peanutOnHairDb: a peanut on a head with hair plays the row peanut.leather this many decibels under that row's level (the manager's call M60); a starting number. dealForce: a dealt card's force by the length of its flight (the manager's call M52, step 2): shortForce at shortFlightSeconds or under, longForce at longFlightSeconds or over, even between. Starting numbers; nobody in the build has heard them."
+    },
+    "stats": {
+      "rate": 48000,
+      "samples": 5472000,
+      "seconds": 114,
+      "events": 211,
+      "played": 145,
+      "skipped": 31,
+      "silent": false,
+      "beforeProgram": {
+        "lufs": -30.09,
+        "truePeakDb": -2.65
+      },
+      "programGainDb": 1.64,
+      "heldByPeak": true,
+      "lufs": -28.46,
+      "truePeakDb": -1.01,
+      "highest": {
+        "seconds": 32.1289,
+        "side": "right",
+        "sampleDb": -1.02,
+        "voicesDb": -1,
+        "restDb": -53.04,
+        "byAVoice": true,
+        "voices": [
+          {
+            "tick": 1876,
+            "id": "A2.01",
+            "ownHighestDb": -1.07,
+            "ownHighestAtSeconds": 32.1289,
+            "itsOwnHighestIsThisSample": true
+          }
+        ],
+        "others": [
+          {
+            "tick": -1865,
+            "id": "bed.room_tone",
+            "class": "bed"
+          },
+          {
+            "tick": -1865,
+            "id": "bed.fan_motor",
+            "class": "bed"
+          },
+          {
+            "tick": -1865,
+            "id": "bed.neon",
+            "class": "bed"
+          },
+          {
+            "tick": -1865,
+            "id": "bed.street",
+            "class": "bed"
+          },
+          {
+            "tick": -1865,
+            "id": "radio.in_your_arms",
+            "class": "radio"
+          },
+          {
+            "tick": 1876,
+            "id": "cards.riffle",
+            "class": "sound"
+          }
+        ],
+        "voicesAloneTruePeakDb": -0.99,
+        "note": "MEASURED on the mix after its one gain: the sample furthest from zero (not the true peak, which is read between samples), the voices' part and everything else's part of that one sample, the rows that sound at it (a row sounds to the end of its file, its last silence included; for a voice, its own highest sample before the room and when it is), and the true peak of the voices mixed alone at the same gain."
+      },
+      "room": {
+        "on": true,
+        "kind": "two ears (M36, kit/addenda/010)",
+        "earSamples": 48000,
+        "feed": "each sound before its place and before its fall with distance; the plain sounds after their turn under a voice",
+        "back": "the two ears added at 1, the same wherever the sound is; no send"
+      },
+      "place": {
+        "placed": {
+          "placedDb": 1.55,
+          "trims": [
+            {
+              "place": "the radio's shelf",
+              "db": -1.07
+            },
+            {
+              "place": "the fan",
+              "db": -4.53
+            },
+            {
+              "place": "the neon",
+              "db": -2.78
+            }
+          ],
+          "words": "a gain on every placed row, both ears alike, after the room is fed; the split between the ears is equal power (M40 (b))"
+        },
+        "noPlace": {
+          "how": "page",
+          "words": "no place in the take: the file's two channels folded to their mean, at 1 a side (the fold M40 (a) allows)",
+          "rows": 1,
+          "foldUnderThePage": {
+            "db": -0.15,
+            "on": "bed.room_tone, the one row of the take review.hand that has no place",
+            "words": "MEASURED on its shipped file (Dec 2, 2026): the two ears together, plain energy, the mean of the two channels at 1 a side less the two channels each at 1 (they correlate 0.93). In loudness (BS.1770, two channels) the fold reads 0.12 dB under. The manager's own rough figure was 0.15 dB (M40 (a))."
+          }
+        }
+      },
+      "voiceOverRestDb": 13.77,
+      "voiceOverPlainDb": 43.65,
+      "voiceBlocks": {
+        "count": 51,
+        "blockSeconds": 0.4,
+        "stepSeconds": 0.1,
+        "atOrOverDb": 10,
+        "shareOverRest": 0.5882,
+        "shareOverPlain": 0.9608,
+        "lowestOverRest": {
+          "db": -28.54,
+          "fromSeconds": 30.9
+        },
+        "insideLines": {
+          "count": 37,
+          "shareOverRest": 0.6216,
+          "shareOverPlain": 1
+        },
+        "note": "MEASURED: a block counts where the voices in it are over -70 LUFS (the same blocks as voiceOverRestDb); for each, the voices' K-weighted energy over the other's in the same block. insideLines counts only the blocks that lie wholly between a line's first and last instant."
+      },
+      "lines": [
+        {
+          "tick": 1876,
+          "id": "A2.01",
+          "fromSeconds": 31.267,
+          "toSeconds": 33.627,
+          "overRestDb": 13.84,
+          "overPlainDb": 44.36,
+          "blocks": 20,
+          "blocksAtOrOver": 11,
+          "lowestBlock": {
+            "db": -6.88,
+            "fromSeconds": 33.2
+          }
+        },
+        {
+          "tick": 3440,
+          "id": "A5.01",
+          "fromSeconds": 57.333,
+          "toSeconds": 58.813,
+          "overRestDb": 15.92,
+          "overPlainDb": 288.33,
+          "blocks": 11,
+          "blocksAtOrOver": 8,
+          "lowestBlock": {
+            "db": -2.88,
+            "fromSeconds": 58.4
+          }
+        },
+        {
+          "tick": 5970,
+          "id": "A7.01",
+          "fromSeconds": 99.5,
+          "toSeconds": 100.43,
+          "overRestDb": 11.65,
+          "overPlainDb": 343.7,
+          "blocks": 6,
+          "blocksAtOrOver": 4,
+          "lowestBlock": {
+            "db": -13.67,
+            "fromSeconds": 100
+          }
+        }
+      ],
+      "duck": {
+        "on": true,
+        "depthDb": 10,
+        "rampSeconds": 0.08,
+        "rowsTurned": 49,
+        "lines": 13,
+        "stretches": 4,
+        "secondsDown": 5.01,
+        "instants": "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)"
+      },
+      "levels": {
+        "sound|bed.room_tone|0": {
+          "class": "bed",
+          "fileLufs": -37.2,
+          "measure": "integrated, gated (BS.1770)",
+          "lufsFrom": "listed",
+          "targetLufs": -43,
+          "gainDb": -5.8
+        },
+        "sound|bed.fan_motor|0": {
+          "class": "bed",
+          "fileLufs": -43.6,
+          "measure": "integrated, gated (BS.1770)",
+          "lufsFrom": "listed",
+          "targetLufs": -43,
+          "gainDb": 0.6
+        },
+        "sound|bed.neon|0": {
+          "class": "bed",
+          "fileLufs": -40.4,
+          "measure": "integrated, gated (BS.1770)",
+          "lufsFrom": "listed",
+          "targetLufs": -43,
+          "gainDb": -2.6
+        },
+        "sound|bed.street|0": {
+          "class": "bed",
+          "fileLufs": -40.6,
+          "measure": "integrated, gated (BS.1770)",
+          "lufsFrom": "listed",
+          "targetLufs": -43,
+          "gainDb": -2.4
+        },
+        "music|radio.in_your_arms|0": {
+          "class": "radio",
+          "fileLufs": -20.43,
+          "measure": "integrated, gated (BS.1770)",
+          "lufsFrom": "listed, after its band (lufsAfterBand)",
+          "targetLufs": -37,
+          "gainDb": -16.57,
+          "band": [
+            300,
+            3400
+          ],
+          "beforeBandLufs": -21.6,
+          "afterBandAndGainLufs": -37
+        },
+        "sound|fan.tick|1": {
+          "class": "bed",
+          "fileLufs": -25.9,
+          "measure": "whole file, under one block",
+          "lufsFrom": "listed",
+          "targetLufs": -43,
+          "gainDb": -17.1
+        },
+        "sound|fan.tick|0": {
+          "class": "bed",
+          "fileLufs": -26.9,
+          "measure": "whole file, under one block",
+          "lufsFrom": "listed",
+          "targetLufs": -43,
+          "gainDb": -16.1
+        },
+        "sound|fan.tick|2": {
+          "class": "bed",
+          "fileLufs": -27.7,
+          "measure": "integrated, gated (BS.1770)",
+          "lufsFrom": "listed",
+          "targetLufs": -43,
+          "gainDb": -15.3
+        },
+        "sound|beads.click|0": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|neon.flicker|0": {
+          "class": "bed",
+          "fileLufs": -26.7,
+          "measure": "integrated, gated (BS.1770)",
+          "lufsFrom": "listed",
+          "targetLufs": -43,
+          "gainDb": -16.3
+        },
+        "sound|money.push|0": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|money.push|1": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|cards.riffle|0": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "line|A2.01|0": {
+          "class": "voice",
+          "fileLufs": -18.9,
+          "measure": null,
+          "lufsFrom": "listed",
+          "targetLufs": -19,
+          "gainDb": -0.1,
+          "filePeakDb": -1.1,
+          "peakFrom": "listed",
+          "heldByItsPeakDb": 0
+        },
+        "sound|cards.deal|2": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|cards.deal|4": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|cards.deal|3": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|table.knock|0": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|table.knock|3": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|bed.radio_static|0": {
+          "class": "bed",
+          "fileLufs": -41.87,
+          "measure": "integrated, gated (BS.1770)",
+          "lufsFrom": "listed, after its band (lufsAfterBand)",
+          "targetLufs": -43,
+          "gainDb": -1.13,
+          "band": [
+            300,
+            3400
+          ],
+          "beforeBandLufs": -43.2,
+          "afterBandAndGainLufs": -43
+        },
+        "music|radio.niles_blues|0": {
+          "class": "radio",
+          "fileLufs": -26.52,
+          "measure": "integrated, gated (BS.1770)",
+          "lufsFrom": "listed, after its band (lufsAfterBand)",
+          "targetLufs": -37,
+          "gainDb": -10.48,
+          "band": [
+            300,
+            3400
+          ],
+          "beforeBandLufs": -21.3,
+          "afterBandAndGainLufs": -37
+        },
+        "sound|table.knock|1": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "line|A5.01|0": {
+          "class": "voice",
+          "fileLufs": -17.8,
+          "measure": null,
+          "lufsFrom": "listed",
+          "targetLufs": -19,
+          "gainDb": -1.2,
+          "filePeakDb": -2.2,
+          "peakFrom": "listed",
+          "heldByItsPeakDb": 0
+        },
+        "sound|cards.slide|1": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|cards.slide|2": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|cards.toss|0": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|cards.toss|1": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|money.push|3": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "line|A7.01|0": {
+          "class": "voice",
+          "fileLufs": -16.5,
+          "measure": null,
+          "lufsFrom": "listed",
+          "targetLufs": -19,
+          "gainDb": -2.5,
+          "filePeakDb": -1.6,
+          "peakFrom": "listed",
+          "heldByItsPeakDb": 0
+        },
+        "sound|cards.flip|1": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|cards.flip|2": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        },
+        "sound|money.rake|0": {
+          "class": "sound",
+          "fileLufs": null,
+          "measure": null,
+          "targetLufs": null,
+          "gainDb": 0
+        }
+      }
+    },
+    "levelRule": "src/sound/levels.ts gainDbOf (the game's own, read through tsx)",
+    "finished": {
+      "what": "MEASURED on the sound read back out of the AAC coder at 192 kb/s, the coder of this clip (Decision B49); trimDb is what the one gain of the whole clip was lowered by to hold mix.truePeakMaxDb; stats above are of the mix before the coder and before the trim",
+      "truePeakMaxDb": -1,
+      "trimDb": 0,
+      "marginDb": 0.1,
+      "tries": [
+        {
+          "trimDb": 0,
+          "handedTruePeakDb": -1.01,
+          "readBackTruePeakDb": -1.027
+        }
+      ],
+      "readBack": {
+        "lufs": -28.5,
+        "truePeakDb": -1.027
+      }
+    },
+    "used": {
+      "sound|bed.room_tone|0": {
+        "file": "audio/sfx/cuts/bed.room_tone.piece1.wav",
+        "sha256": "47ba83528c8a04bf5f6dbe743439a4a8fe2bc70bc56aa81ddd09514fb931a512",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 30,
+        "seconds": 30
+      },
+      "sound|bed.fan_motor|0": {
+        "file": "audio/sfx/cuts/bed.fan_motor.piece1.wav",
+        "sha256": "0a0ed92fb3dc48c55a46c56ff9f1f1dbfe630b06aab0230b0bdd4f9b901cfe6f",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 20,
+        "seconds": 20
+      },
+      "sound|bed.neon|0": {
+        "file": "audio/sfx/cuts/bed.neon.piece1.wav",
+        "sha256": "2b58e0da874d5b4ea35163b8256076ca37e77312c38358f424942b91a9443510",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 15,
+        "seconds": 15
+      },
+      "sound|bed.street|0": {
+        "file": "audio/sfx/cuts/bed.street.piece1.wav",
+        "sha256": "138336bc4ac586b1c9f5f682c2fcc6835fafcae51e7c6f7e7686b2a430076f16",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 30,
+        "seconds": 30
+      },
+      "music|radio.in_your_arms|0": {
+        "file": "public/audio/opus/music/radio.in_your_arms.ogg",
+        "sha256": "a9d878407a05d8fd4ab68bf8e9808f9f566777f83513d121148e5287e0356e2d",
+        "by": "the list's shipped file",
+        "road": "whole",
+        "why": "the file the game loads: the list's shipped file, in the first of the list's sets that has it; played whole",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 168.751,
+        "seconds": 168.751
+      },
+      "sound|fan.tick|1": {
+        "file": "audio/sfx/cuts/fan.tick.piece2.wav",
+        "sha256": "ef8736bf1bfc736d7d2b7f29c8f5c605184f7f8b08f7726b25f6cf893c79285b",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.18,
+        "seconds": 0.18
+      },
+      "sound|fan.tick|0": {
+        "file": "audio/sfx/cuts/fan.tick.piece1.wav",
+        "sha256": "0c555fe595d3bf8940e11f739e0cf376a9d0979c6ad8ad717cd66be416044ac7",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.19,
+        "seconds": 0.19
+      },
+      "sound|fan.tick|2": {
+        "file": "audio/sfx/cuts/fan.tick.piece3.wav",
+        "sha256": "e00838af0ac500b9a29229345132fe123c7c9d54baf132349bb8c565fe624738",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.63,
+        "seconds": 0.63
+      },
+      "sound|beads.click|0": {
+        "file": "audio/sfx/cuts/beads.click.piece1.wav",
+        "sha256": "34c8713f202f84977d2394ec650321671fc311f9bcb06c7a79e6773d99d2939d",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.8,
+        "seconds": 0.8
+      },
+      "sound|neon.flicker|0": {
+        "file": "audio/sfx/cuts/neon.flicker.piece1.wav",
+        "sha256": "491a87f7fdc6192fa9da815986369fcc2aeabb298a15c958cd71636c9f16046c",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 1.39,
+        "seconds": 1.39
+      },
+      "sound|money.push|0": {
+        "file": "audio/sfx/cuts/money.push.piece1.wav",
+        "sha256": "39ce7689f301a419c7ad6ce45f729e20d5c9bf890b60ac203a6768c01f128b81",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.81,
+        "seconds": 0.81
+      },
+      "sound|money.push|1": {
+        "file": "audio/sfx/cuts/money.push.piece2.wav",
+        "sha256": "e90cd5f94ec094a5377eeb3ac2aab0755e75e4d379515ec14b92f0f25e799061",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.84,
+        "seconds": 0.84
+      },
+      "sound|cards.riffle|0": {
+        "file": "audio/sfx/cuts/cards.riffle.piece1.wav",
+        "sha256": "63c14a5964889ae22244e3b5dba7ecd1d1f8e018188dc28f7d441c09116c62f7",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 4,
+        "seconds": 4
+      },
+      "line|A2.01|0": {
+        "file": "audio/voice/cuts/levelled/A2.01.wav",
+        "sha256": "61fd49592a05f96b51de2fc4e979001158a6847c7ce99362ac7f61b29c04f978",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 2.36,
+        "seconds": 2.36
+      },
+      "sound|cards.deal|2": {
+        "file": "audio/sfx/cuts/cards.deal.piece3.wav",
+        "sha256": "5e4603c9ea76bb2eb58d678ec9ca031d9fad0acbd07d884bbf39fe8d6127aea2",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.52,
+        "seconds": 0.52
+      },
+      "sound|cards.deal|4": {
+        "file": "audio/sfx/cuts/cards.deal.piece5.wav",
+        "sha256": "d0c5dc3579e89f224a33ee78a0472e16507fe2b2598e00554c2fab64a57f241d",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.29,
+        "seconds": 0.29
+      },
+      "sound|cards.deal|3": {
+        "file": "audio/sfx/cuts/cards.deal.piece4.wav",
+        "sha256": "0efaaf46565e9787ce2c470ecc361bf34c5e88b2ebf6377e986b3089abd89bed",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.69,
+        "seconds": 0.69
+      },
+      "sound|table.knock|0": {
+        "file": "audio/sfx/cuts/table.knock.piece1.wav",
+        "sha256": "bce66ba6013bcf79fc41b71092e0d9eefa8f67fe8c7578d62cd13ce5510d8013",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.53,
+        "seconds": 0.53
+      },
+      "sound|table.knock|3": {
+        "file": "audio/sfx/cuts/table.knock.piece4.wav",
+        "sha256": "26789dd75bb1f45ea20fbc9092696468aeb324c5f6cb41adda8f4b517370dd09",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.45,
+        "seconds": 0.45
+      },
+      "sound|bed.radio_static|0": {
+        "file": "audio/sfx/cuts/bed.radio_static.piece1.wav",
+        "sha256": "1c593b482641c1f2167d01e2b514bb40156a342a396fa8de3edf1395288a57b4",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 15,
+        "seconds": 15
+      },
+      "music|radio.niles_blues|0": {
+        "file": "public/audio/opus/music/radio.niles_blues.ogg",
+        "sha256": "9e4cb747ca933fc7b8f7352ffa5bcaeeb4c4434ce0e650a764b73c258e5a1c11",
+        "by": "the list's shipped file",
+        "road": "whole",
+        "why": "the file the game loads: the list's shipped file, in the first of the list's sets that has it; played whole",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 153.4694,
+        "seconds": 153.4694
+      },
+      "sound|table.knock|1": {
+        "file": "audio/sfx/cuts/table.knock.piece2.wav",
+        "sha256": "0777336e53206479b8d16f0803aa84a6dc91b6b37f5ded27d6aef77a25816024",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.55,
+        "seconds": 0.55
+      },
+      "line|A5.01|0": {
+        "file": "audio/voice/cuts/A5.01.wav",
+        "sha256": "11b82767c733ac0373d8f4bedced05162be088237e0c00080160033719437699",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 1.48,
+        "seconds": 1.48
+      },
+      "sound|cards.slide|1": {
+        "file": "audio/sfx/cuts/cards.slide.piece2.wav",
+        "sha256": "c24643091e1cbd951ff22d34c9c474d52356d17088de0ffde9456dd424f179f6",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.75,
+        "seconds": 0.75
+      },
+      "sound|cards.slide|2": {
+        "file": "audio/sfx/cuts/cards.slide.piece3.wav",
+        "sha256": "ae5ddb032a489b0f75939a198eb23b1517c98fd378b8dc4c04c9629b4ad7db47",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.69,
+        "seconds": 0.69
+      },
+      "sound|cards.toss|0": {
+        "file": "audio/sfx/cuts/cards.toss.piece1.wav",
+        "sha256": "0887dd1ca783319546f56300167875bede64cce4ed2ef0cf964568fb8ca96dd4",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 1.23,
+        "seconds": 1.23
+      },
+      "sound|cards.toss|1": {
+        "file": "audio/sfx/cuts/cards.toss.piece2.wav",
+        "sha256": "4edcd9b73b98b09e13d82c28bfa0480977202d9963d319d63cef24a93c7210ae",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 1.19,
+        "seconds": 1.19
+      },
+      "sound|money.push|3": {
+        "file": "audio/sfx/cuts/money.push.piece4.wav",
+        "sha256": "0081f8bd04fef312e4f3a63e615b86b61e5074671e3581422601faada0dc7959",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.85,
+        "seconds": 0.85
+      },
+      "line|A7.01|0": {
+        "file": "audio/voice/cuts/A7.01.wav",
+        "sha256": "05245d5caea8df8c5635ec66165b28e2821c7d7e8e0c3bdb15cde6e49d1b3de3",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.93,
+        "seconds": 0.93
+      },
+      "sound|cards.flip|1": {
+        "file": "audio/sfx/cuts/cards.flip.piece2.wav",
+        "sha256": "43feb0efcb2ff9775d290d432cde88c374790e693fd5d8eb80cb32fc5208d864",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.68,
+        "seconds": 0.68
+      },
+      "sound|cards.flip|2": {
+        "file": "audio/sfx/cuts/cards.flip.piece3.wav",
+        "sha256": "030c6d8396802d11a81a9c3fc5b32ff11cf88d46f2511db3ef37510897b4434f",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 0.42,
+        "seconds": 0.42
+      },
+      "sound|money.rake|0": {
+        "file": "audio/sfx/cuts/money.rake.piece1.wav",
+        "sha256": "8d1d071eb5db5213150cd736cca0ec6230e02cb91a4679ddc03b3d831ac0575f",
+        "by": "the list's source",
+        "road": "a",
+        "why": "the source is the piece's own cut (in a folder named cuts, its length the piece's within 0.03 s); played whole, no gain and no fade added",
+        "cut": null,
+        "gainDb": 0,
+        "sourceSeconds": 3,
+        "seconds": 3
+      }
+    },
+    "played": 145,
+    "skipped": [
+      {
+        "tick": -357,
+        "id": "E1.11",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": -165,
+        "id": "E1.12",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": -73,
+        "id": "E1.13",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 44,
+        "id": "E1.14",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 364,
+        "id": "E1.19",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 472,
+        "id": "E1.20",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 624,
+        "id": "E1.21",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 801,
+        "id": "E1.22",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 1158,
+        "id": "E1.23",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 1230,
+        "id": "E2.01",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 1510,
+        "id": "D4.05",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 1703,
+        "id": "D4.03",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 2702,
+        "id": "A6.08",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 2792,
+        "id": "E2.02",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 3076,
+        "id": "B1.03",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 3350,
+        "id": "A6.01",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 3638,
+        "id": "A5.13",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 3728,
+        "id": "E2.04",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 4284,
+        "id": "A5.26",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 4513,
+        "id": "A5.09",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 4626,
+        "id": "A5.22",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 4749,
+        "id": "E2.05",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 4997,
+        "id": "A6.23",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 5087,
+        "id": "A3.10",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 5376,
+        "id": "B1.15",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 5581,
+        "id": "A6.70",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 5730,
+        "id": "A6.33",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 6090,
+        "id": "A9.11",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 6210,
+        "id": "A9.07",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 6300,
+        "id": "A7.13",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      },
+      {
+        "tick": 6678,
+        "id": "A1.06",
+        "kind": "line",
+        "take": 0,
+        "why": "its file is not there"
+      }
+    ],
+    "notes": [],
+    "heard": "UNKNOWN: nobody in the build can hear (mix.note)"
+  },
+  "output": {
+    "path": "out/work/clips/b520_hand_whole_rough.mp4",
+    "bytes": 28732493,
+    "sha256": "220cf036e7a4f0308ef87a2a5fcd709f7925eebc3deccb32ca046b7dcb373ee1",
+    "probe": {
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "seconds": 114,
+      "video": {
+        "codec": "h264",
+        "width": 640,
+        "height": 360,
+        "pixFmt": "yuv420p",
+        "fps": 30,
+        "frames": 3420
+      },
+      "audio": {
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 2
+      }
+    }
+  }
+}

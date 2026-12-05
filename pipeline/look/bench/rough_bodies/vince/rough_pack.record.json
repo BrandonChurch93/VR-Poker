@@ -147,20 +147,21 @@
       "triangles": 448
     }
   ],
+  "picturesLeftOut": 0,
   "man": "Vince",
   "plan": "pipeline/blender/vince/rough_pack.json",
   "planSha256": "ffde7dfc4297b4b6115b477b1e515a56a078477beaa9718929f60f86554fa65d",
   "from": {
     "file": "out/work/vince/vince-body.rough.parts.glb",
     "bytes": 1192796,
-    "sha256": "2cc644539fba02832367f44288c9b611a3c67750e5212e9ada0f28e5dda8f5b4",
+    "sha256": "4b04cea4b17b3d8fffc9f2f6d2332eaf6e21013b84b388b085c0b0b237892ec1",
     "meshes": 9,
     "materials": 9
   },
   "to": {
     "file": "out/work/vince/vince-body.rough.glb",
     "bytes": 1294452,
-    "sha256": "a4526a589c5c434ff5644672c93cd32d7e436857ef45797fe17ef6400eb6f49b",
+    "sha256": "5d3d070e6eeefb00282e72e1a0501cf81e1b176612e2e5e5226695c55599ff6b",
     "meshes": 3,
     "materials": 3,
     "nodes": 57,

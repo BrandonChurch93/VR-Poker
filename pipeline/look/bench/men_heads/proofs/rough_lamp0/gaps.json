@@ -1,0 +1,45 @@
+{
+ "folder": "out/work/men_heads/rough_lamp0",
+ "tier": "rough",
+ "lamp": "0",
+ "frame": 2638,
+ "boxM": 0.12,
+ "pictures": {
+  "donnie_front_x3_man": {
+   "neckAtPx": [
+    640.0,
+    481.5
+   ],
+   "neckInPicture": true,
+   "mmPerPxAtNeck": 0.823,
+   "whitePieces": 1,
+   "holes": 0,
+   "holePx": 0,
+   "greatestHolePx": 0,
+   "greatestHoleMm2": 0,
+   "eyesAtPx": [
+    591.2,
+    210.5
+   ],
+   "headAndNeckOneOutline": true
+  },
+  "vince_front_x3_man": {
+   "neckAtPx": [
+    640.0,
+    483.3
+   ],
+   "neckInPicture": true,
+   "mmPerPxAtNeck": 0.811,
+   "whitePieces": 1,
+   "holes": 0,
+   "holePx": 0,
+   "greatestHolePx": 0,
+   "greatestHoleMm2": 0,
+   "eyesAtPx": [
+    684.7,
+    177.2
+   ],
+   "headAndNeckOneOutline": true
+  }
+ }
+}
