@@ -862,8 +862,8 @@
       "shoulderMaxDegrees": 20,
       "eyeUse": 0.9,
       "dartDegrees": {
-        "yaw": 4,
-        "pitch": 2.5
+        "yaw": 1.2,
+        "pitch": 1.0
       },
       "glanceHoldSeconds": [
         3.5,
