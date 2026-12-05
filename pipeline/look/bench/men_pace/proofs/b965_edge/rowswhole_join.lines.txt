@@ -1,0 +1,7 @@
+ ✓  unit  tests/men.rowswhole.test.ts (3 tests) 212424ms
+     ✓ with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written  105083ms
+     ✓ with the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length  107337ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Duration  214.34s (transform 1.34s, setup 0ms, import 1.74s, tests 212.42s, environment 0ms)
+EXIT 0
