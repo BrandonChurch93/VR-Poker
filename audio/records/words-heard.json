@@ -31088,6 +31088,82 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 4:12 AM MT",
    "file": "out/work/sound/rest-cuts/A11.07.take1/A11.07.wav"
+  },
+  "1d81b6fbdba8f38e31e4110fc280aea39ae7858fc4f1bf17a96094c66dec7d10:small.en": {
+   "text": "I can see your cards.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.914
+    },
+    {
+     "w": "can",
+     "start": 0.24,
+     "end": 0.38,
+     "p": 0.992
+    },
+    {
+     "w": "see",
+     "start": 0.38,
+     "end": 0.64,
+     "p": 0.995
+    },
+    {
+     "w": "your",
+     "start": 0.64,
+     "end": 0.78,
+     "p": 0.988
+    },
+    {
+     "w": "cards.",
+     "start": 0.78,
+     "end": 1.16,
+     "p": 0.979
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:13 AM MT",
+   "file": "audio/voice/source/B7.01.take1.wav"
+  },
+  "1c9529fc23041c4f48ef4020ebc554b0f0359b890894737a16057487f432b96c:small.en": {
+   "text": "I can see your cards.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.937
+    },
+    {
+     "w": "can",
+     "start": 0.18,
+     "end": 0.32,
+     "p": 0.99
+    },
+    {
+     "w": "see",
+     "start": 0.32,
+     "end": 0.58,
+     "p": 0.995
+    },
+    {
+     "w": "your",
+     "start": 0.58,
+     "end": 0.74,
+     "p": 0.986
+    },
+    {
+     "w": "cards.",
+     "start": 0.74,
+     "end": 1.1,
+     "p": 0.965
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:13 AM MT",
+   "file": "out/work/sound/rest-cuts/B7.01.take1/B7.01.wav"
   }
  },
  "rows": {
@@ -40951,6 +41027,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 4:12 AM MT"
+  },
+  "B7.01": {
+   "id": "B7.01",
+   "piece": "rest9",
+   "take": "B7.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I can see your cards.",
+   "cut": {
+    "file": "audio/voice/source/B7.01.take1.wav",
+    "start": 0.06,
+    "end": 1.58
+   },
+   "sha256": "1c9529fc23041c4f",
+   "first": {
+    "model": "small.en",
+    "heard": "I can see your cards.",
+    "pass": true,
+    "want": [
+     "i",
+     "can",
+     "see",
+     "your",
+     "cards"
+    ],
+    "got": [
+     "i",
+     "can",
+     "see",
+     "your",
+     "cards"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:13 AM MT"
   }
  }
 }
