@@ -1,0 +1,7 @@
+{
+ "made": "Dec 5, 2026, 2:09 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "7a91f905610acf8d47eff4044679270c978dfbb6",
+ "what": "the intake's own numbers for the stand-in 'rightin' (the built right film hand, spread, given as the right side)",
+ "command": "stand_in.py --pose spread --side right; intake.py --in stand_rightin.glb --side right"
+}

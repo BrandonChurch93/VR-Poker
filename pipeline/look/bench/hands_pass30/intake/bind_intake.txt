@@ -1,0 +1,27 @@
+[intake] read: 70694 points, 133910 triangles in 1 meshes; shells 1, kept 1, 0 triangles dropped
+[intake] scale, axes, place: trimmed two-way mean 0.0 mm plain, 0.903 mm mirrored
+[intake] fingers' turn, round 1: toward the thumb [0.0, 0.0, 0.0, 0.0] degrees; the palm's trimmed two-way mean 0.0 mm
+[intake] fingers' turn, round 2: toward the thumb [0.0, 0.0, 0.0, 0.0] degrees; the palm's trimmed two-way mean 0.0 mm
+[intake] fingers' turn, round 3: toward the thumb [0.0, 0.0, 0.0, 0.0] degrees; the palm's trimmed two-way mean 0.0 mm
+[intake] the whole settled on the turned fingers: trimmed two-way mean 0.0 mm
+[intake] fit: scale 0.136986; mean 0.0 mm, 95th 0.0 mm, most 0.0 mm
+[intake] wrote out_bind/left-hand.film.glb: 9426036 bytes, 7 meshes
+[intake] wrote out_bind/right-hand.film.glb: 9020560 bytes, 4 meshes
+[simplify] 133910 -> 7212 triangles (asked 7212), error 0.00083 of the mesh's size
+[simplify] 133910 -> 3004 triangles (asked 3004), error 0.00185 of the mesh's size
+[intake] wrote out_bind/left-hand.rough.glb: 2091808 bytes (built: 1949932), clay 7212 triangles, shadow clay 3004
+[simplify] 133910 -> 7218 triangles (asked 7218), error 0.00083 of the mesh's size
+[simplify] 133910 -> 3006 triangles (asked 3006), error 0.00186 of the mesh's size
+[intake] wrote out_bind/right-hand.rough.glb: 2039892 bytes (built: 1904452), clay 7218 triangles, shadow clay 3006
+[intake] PASS the fit's mean under 1.0 mm: 0.0
+[intake] PASS the fit's 95th centile under 2.5 mm: 0.0
+[intake] MISS every joint within 3 mm of its finger's middle line: 3.168 at thumb-phalanx-distal (the built hand today: 3.168)
+[intake] PASS the gaps 2 mm or more (at the bind pose, from the web's end): [2.911, 2.124, 3.558]
+[intake] PASS no more draws than today's (left film: 7 meshes): 7
+[intake] PASS the left film file 10000000 bytes or under: 9426036
+[intake] PASS no more draws than today's (right film: 4 meshes): 4
+[intake] PASS the right film file 10000000 bytes or under: 9020560
+[intake] PASS no more draws than today's (left rough: 3 meshes): 3
+[intake] PASS the left rough hand's clay no more triangles than the built one's (7212): 7212
+[intake] PASS no more draws than today's (right rough: 2 meshes): 2
+[intake] PASS the right rough hand's clay no more triangles than the built one's (7218): 7218

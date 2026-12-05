@@ -1,0 +1,7 @@
+{
+ "made": "Dec 5, 2026, 2:07 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "7a91f905610acf8d47eff4044679270c978dfbb6",
+ "what": "the stand-in 'spread' through the tool, its right film file posed beside the built right film hand by the page's poser: bind pose and three grips",
+ "command": "prove.mts --side right --was public/models/hands/right-hand.film.glb --now out_spread/right-hand.film.glb"
+}

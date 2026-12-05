@@ -1,0 +1,7 @@
+{
+ "made": "Dec 5, 2026, 2:07 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "7a91f905610acf8d47eff4044679270c978dfbb6",
+ "what": "the intake's own numbers for the stand-in 'spread' (--pose spread)",
+ "command": "intake.py --in stand_spread.glb"
+}
