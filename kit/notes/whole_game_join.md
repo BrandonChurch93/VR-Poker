@@ -1484,3 +1484,23 @@ Browser files in the eighth against the seventh, MEASURED: `engine.headset` 921.
 - **The same three on `f3434ec6`** (the batch without the faces' `cb7d7f69`), MEASURED, one worker beside the run: `talk.siren` 13 of 13 (359.8 s), `men.rowswhole` 3 of 3 (245.6 s), `livesound.listread` 5 of 5 (38.1 s). So the three fall with `cb7d7f69` (B922 (1): the talk's wordless-row gate reads the manifest in Node, which moves the silent-lengths night's talk). The pins: the siren's three chains (mine by B794 (2), `8c5b1421`), the silent night's rows 1,866 (mine by B824 (2), `1452fcf3`), the STANDING chains of `men.rowswhole` (the men's builder's). Their printed lines come at the run's end.
 - **B945 (the lead)**: the hands' `d8774e92` on the batch after the tenth under B935; if another unit's still moves with it and not without it, it comes off.
 - **Named for the batch after the tenth**: the shop's `adfd8456` and `db7cb788` (`src/core/world.ts`, four lines, B930 (2), (3)), over `4575f2b9`.
+
+## Dec 5, 11:49 AM to 12:03 PM MT: the unit project on `8330f588` ended; the batch built again without five movers
+
+- **The whole unit project on `8330f588`**, 11:16:13 to 11:56 AM MT, MEASURED: exit 1; 366 files: 354 passed, 7 failed, 5 skipped; 3,640 tests: 3,586 passed, 10 failed, 44 skipped; 2,392.05 s. `engine.test` 23 of 23 (with the faces' `cb7d7f69`).
+
+| file | failed | first line | falls at (MEASURED by the file on the merges) | owner |
+|---|---|---|---|---|
+| `tests/faces.laugh-sound.test.ts` | 2 of 6 | `expected [ 'B6.r01' ] to deeply equal []` | passes `07021917`, falls `8e915fd8` (the sound's `3a391ec4`) | the faces' test; the sound's move (B6.r01 has its own file since `bc379e71`, STATED) |
+| `tests/faces.smile-scowl.test.ts` | 1 of 6 | `expected 83.21377870607617 to be less than or equal to 83` | passes `180ecf93`, falls `d45d0fac` (Vince's head `c9f636da`) | a bar; Vince's head builder names the mend on the faces' side (eyeSquint 0.18 to 0.20 reads 82.74, STATED) |
+| `tests/table.loosesteps.test.ts` | 1 of 1 | `the table's steps over 60 mm: 42 card, Vince doing "fold" … expected 60 to be less than or equal to 0` | the file is new in the table's `e53c2d31`; on `d4af5470` it reads 81 | the table's builder; mend `6a54a970` STATED |
+| `tests/men.reach.test.ts` | 2 of 6 | `a wrist or an elbow under the felt at other times of a push clip: expected [ …(4) ] to deeply equal []` (seed 1987, Donnie's wrist, ticks 38428 to 38431, 6.4 mm under) | not bisected; the men's `e179fc74` | the men's builder |
+| `tests/talk.siren.test.ts` | 2 of 13 | seed 2's chain `expected 'ef3ac5353cd495b4' to be '3908ea50de4f0f16'` | passes `f3434ec6`, falls `8330f588` (the faces' `cb7d7f69`) | pin mine by B794 (2) |
+| `tests/men.rowswhole.test.ts` | 1 of 3 | the same chain | the same | pin the men's builder's |
+| `tests/livesound.listread.test.ts` | 1 of 5 | the silent-lengths night's object (1,866 rows pinned) | the same | pin mine by B824 (2) |
+
+- **The probe on `8330f588`** (silent-lengths nights, seeds 2, 5, 9, three givers), MEASURED: 32,460 moves, 175 over 60 mm, all Vince's (largest 62.1 mm); Sal 16,073 moves, 2,408 within 30 mm, 0 over 60 mm, 58.6 mm; Donnie 7,063, 3, 0, 58.6 mm; no man 3,077, 0, 48.9 mm.
+- **The batch built again** (B510: no failing test goes on the join on purpose), branch `wg-batch2`, on `07021917` (Sal's `c77db17f`, the shop's `8d231bc8`, the words' `eec832df`, the light's `23ce8810`, the men's `4f81dcf1`, the faces' `1fb310a0` as before), then: the table's `75477be0` (`holds.measured.json` by the tool), the words' `47f58686`, the faces' `65ff9779`, the shop's `e7dc2fee`, the sound's pins by its tool (tick 70,864 to 71,064, rows 1,933 to 1,936: the faces' `1fb310a0` alone), `PLAYED.md` by its tool, the lookstand counts 15 / 31 / 38, the light's `a914acee`, the shop's `02afa9e6`, the light's `3ef25d7f`, the notes, the lines' check as a browser test, the portraits by the tool (Sal's body `8acad91b`; the three PNGs unchanged). Tip `55ef88f5`; tsc exit 0 MEASURED at each merge.
+- **Off this batch, to come back each with its mend**: the sound's `3a391ec4` + `6f2d4465`; Vince's head `c9f636da` + `f56bb9a6`; the table's `e53c2d31`; the men's `79c01aad`; the faces' `cb7d7f69`.
+- **The whole unit project on `55ef88f5`**: started 12:02:15 PM MT, the probe beside it. Expected to fail there: `engine.test` 1 (382 for 385).
+- **Named and waiting for the batch after the tenth**: the hands' `d8774e92` (B935), the shop's `8c8e7ce8`, `002573bf`, `4575f2b9`, `adfd8456`, `db7cb788`, `1854f04b`, `c565ea84`, `a07c8dc2`; the table's `92c5e65f` + `6a54a970`; Sal's `f4ddd9d4`; the light's `aeb730f9`; the words' `8f605318` (B934 (4)); Vince's `22324f87`, `8d815493`.
