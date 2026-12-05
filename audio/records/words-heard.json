@@ -51056,6 +51056,41 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 10:55 AM MT",
    "file": "out/work/sound/rest-cuts/F1.22.take1.remake/F1.22.wav"
+  },
+  "648a6d25f8567e5aececde5a9e1d0802c88c1c5cdc7b7f6ee2a66a0b43df3fd2:small.en": {
+   "text": "Tch.",
+   "words": [
+    {
+     "w": "Tch.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.546
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:55 AM MT",
+   "file": "audio/voice/source/F1.23.take1.wav"
+  },
+  "23b679b8ce22c0d4cdf18cf3533acedfa27cc152271b94605b8c98b64b6450cb:small.en": {
+   "text": "Tch.",
+   "words": [
+    {
+     "w": "Tch.",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.418
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:55 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.23.take1/F1.23.wav"
+  },
+  "23b679b8ce22c0d4cdf18cf3533acedfa27cc152271b94605b8c98b64b6450cb:medium.en": {
+   "text": "",
+   "words": [],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 10:55 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.23.take1/F1.23.wav"
   }
  },
  "rows": {
@@ -70952,6 +70987,55 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 10:54 AM MT"
+  },
+  "F1.23": {
+   "id": "F1.23",
+   "piece": "rest9",
+   "take": "F1.23.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.23.take1.wav",
+    "start": 0.12,
+    "end": 0.73
+   },
+   "sha256": "23b679b8ce22c0d4",
+   "first": {
+    "model": "small.en",
+    "heard": "Tch.",
+    "pass": false,
+    "want": [],
+    "got": [
+     "tch"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "tch"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 10:55 AM MT"
   }
  }
 }
