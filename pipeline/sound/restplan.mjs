@@ -58,7 +58,10 @@ export const restNow = ({ ledgerFile = null, unvoiced = [], first = null } = {})
   }).map((l) => l.id));
   const shop = new Set([...list.linesOfPartsGAndH, ...list.cues, ...list.linesOutsideGAndH]);
   const price = measuredPrice(ledger, "voice") ?? config.elevenlabs.statedPrices.voiceCreditsPerCharacter;
-  const units = restUnits({ lines, moments, plays: table.rows, voiced, shop, price, maxCharacters: config.elevenlabs.dialogueMaxCharacters, first: firstList.map((r) => r.id) });
+  // Rows with no word named stop-start inside their scene's take (written by `scene --rest <unit> --measure`).
+  const namedFile = path.join(ledgerFile ? path.resolve(path.dirname(ledgerFile), "..") : root, "pipeline/sound/rest/not-kept-in-scene.json");
+  const namedInScene = fs.existsSync(namedFile) ? JSON.parse(fs.readFileSync(namedFile, "utf8")).rows.map((r) => r.id) : [];
+  const units = restUnits({ lines, moments, plays: table.rows, voiced, shop, price, maxCharacters: config.elevenlabs.dialogueMaxCharacters, first: firstList.map((r) => r.id), namedInScene });
   return { config, lines, moments, table, list, shop, voiced, ledger, price, units, first: firstList };
 };
 

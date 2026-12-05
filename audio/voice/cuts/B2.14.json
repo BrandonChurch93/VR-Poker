@@ -1,0 +1,311 @@
+{
+ "id": "B2.14",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.B2.m03",
+ "take": "rest.B2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, short, a clean hit] Then how's he winning?",
+ "scene": {
+  "file": "audio/voice/source/rest.B2.m03.take1.wav",
+  "start": 6.05,
+  "end": 7.34
+ },
+ "seconds": 1.29,
+ "words": {
+  "start": 0.137,
+  "end": 1.43
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "T",
+   "start": 0.04,
+   "end": 0.06
+  },
+  {
+   "c": "h",
+   "start": 0.06,
+   "end": 0.101
+  },
+  {
+   "c": "e",
+   "start": 0.101,
+   "end": 0.141
+  },
+  {
+   "c": "n",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.222
+  },
+  {
+   "c": "h",
+   "start": 0.222,
+   "end": 0.343
+  },
+  {
+   "c": "o",
+   "start": 0.343,
+   "end": 0.363
+  },
+  {
+   "c": "w",
+   "start": 0.363,
+   "end": 0.443
+  },
+  {
+   "c": "'",
+   "start": 0.443,
+   "end": 0.464
+  },
+  {
+   "c": "s",
+   "start": 0.464,
+   "end": 0.484
+  },
+  {
+   "c": " ",
+   "start": 0.484,
+   "end": 0.544
+  },
+  {
+   "c": "h",
+   "start": 0.544,
+   "end": 0.585
+  },
+  {
+   "c": "e",
+   "start": 0.585,
+   "end": 0.605
+  },
+  {
+   "c": " ",
+   "start": 0.605,
+   "end": 0.746
+  },
+  {
+   "c": "w",
+   "start": 0.746,
+   "end": 0.847
+  },
+  {
+   "c": "i",
+   "start": 0.847,
+   "end": 0.867
+  },
+  {
+   "c": "n",
+   "start": 0.867,
+   "end": 0.947
+  },
+  {
+   "c": "n",
+   "start": 0.947,
+   "end": 1.028
+  },
+  {
+   "c": "i",
+   "start": 1.028,
+   "end": 1.048
+  },
+  {
+   "c": "n",
+   "start": 1.048,
+   "end": 1.068
+  },
+  {
+   "c": "g",
+   "start": 1.068,
+   "end": 1.088
+  },
+  {
+   "c": "?",
+   "start": 1.088,
+   "end": 1.088
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Then",
+   "start": 0.04,
+   "end": 0.161
+  },
+  {
+   "w": "how's",
+   "start": 0.222,
+   "end": 0.484
+  },
+  {
+   "w": "he",
+   "start": 0.544,
+   "end": 0.605
+  },
+  {
+   "w": "winning?",
+   "start": 0.746,
+   "end": 1.088
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "9c8f9292a4284751",
+  "sound": {
+   "from": 0.03,
+   "to": 1.19
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "Then",
+    "by": 0.097,
+    "timing": 0.137,
+    "tool": 0.04
+   },
+   "end": {
+    "w": "winning?",
+    "by": 0.302,
+    "timing": 1.39,
+    "tool": 1.088
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "winning?"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.083,
+   "end": 0.137
+  },
+  {
+   "c": "T",
+   "start": 0.137,
+   "end": 0.15
+  },
+  {
+   "c": "h",
+   "start": 0.15,
+   "end": 0.163
+  },
+  {
+   "c": "e",
+   "start": 0.163,
+   "end": 0.177
+  },
+  {
+   "c": "n",
+   "start": 0.177,
+   "end": 0.19
+  },
+  {
+   "c": " ",
+   "start": 0.19,
+   "end": 0.27
+  },
+  {
+   "c": "h",
+   "start": 0.27,
+   "end": 0.297
+  },
+  {
+   "c": "o",
+   "start": 0.297,
+   "end": 0.323
+  },
+  {
+   "c": "w",
+   "start": 0.323,
+   "end": 0.35
+  },
+  {
+   "c": "'",
+   "start": 0.35,
+   "end": 0.43
+  },
+  {
+   "c": "s",
+   "start": 0.43,
+   "end": 0.51
+  },
+  {
+   "c": " ",
+   "start": 0.51,
+   "end": 0.59
+  },
+  {
+   "c": "h",
+   "start": 0.59,
+   "end": 0.63
+  },
+  {
+   "c": "e",
+   "start": 0.63,
+   "end": 0.67
+  },
+  {
+   "c": " ",
+   "start": 0.67,
+   "end": 0.75
+  },
+  {
+   "c": "w",
+   "start": 0.75,
+   "end": 0.803
+  },
+  {
+   "c": "i",
+   "start": 0.803,
+   "end": 0.857
+  },
+  {
+   "c": "n",
+   "start": 0.857,
+   "end": 0.91
+  },
+  {
+   "c": "n",
+   "start": 0.91,
+   "end": 1.03
+  },
+  {
+   "c": "i",
+   "start": 1.03,
+   "end": 1.15
+  },
+  {
+   "c": "n",
+   "start": 1.15,
+   "end": 1.27
+  },
+  {
+   "c": "g",
+   "start": 1.27,
+   "end": 1.39
+  },
+  {
+   "c": "?",
+   "start": 1.39,
+   "end": 1.43
+  }
+ ]
+}

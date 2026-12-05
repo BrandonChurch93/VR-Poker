@@ -5,7 +5,7 @@
 // walk to a ceiling; the share of a night with a voice; and the job's guard (the ceiling, the order, one take of
 // every unit before any second).
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
@@ -45,7 +45,7 @@ const moments = [
   moment("G1.m01", "pick", ["G1.01", "G1.02"]),
 ];
 const plays = [play("A1.01", 8), play("A1.02", 1), play("D1.01", 2), play("D1.02", 2), play("D1.03", 2), play("A4.07", 3), play("A4.09", 1.5), play("A4.10", 1.5), play("G1.01", 0.5), play("G1.02", 0)];
-const make = (over: Partial<{ voiced: Set<string>; shop: Set<string>; maxCharacters: number }> = {}) =>
+const make = (over: Partial<{ voiced: Set<string>; shop: Set<string>; maxCharacters: number; namedInScene: string[] }> = {}) =>
   restUnits({ lines, moments, plays, voiced: new Set<string>(), shop: new Set(["G1.01", "G1.02"]), price: 0.5, maxCharacters: 2000, ...over }) as Unit[];
 const bought = (rows: L[], key: string, planned: number, charged: number, tail = "kept x.wav; checks passed", why = `${REST9.reason}: take 1 of 1`): L[] => {
   const p = planRow(rows, { time_mt: "Dec 5, 2026, 1:00:00 AM MT", row_id: key, kind: "voice", model: "eleven_v4", seconds_or_characters: "20", planned_credits: String(planned), note: `${why}; one line alone` });
@@ -232,12 +232,20 @@ describe("the plan on the real files", () => {
     expect(now.shop.size).toBe(122);
   });
 
-  it("every row without a voice is in one unit and no row is in two; no unit is held; none is over a request's characters", () => {
+  it("every row without a voice is in one unit and no row is in two; no unit is held but one left with only rows named in their scene's take; none is over a request's characters", () => {
     const kept = units.flatMap((x) => x.keep);
     expect(new Set(kept).size).toBe(kept.length);
     const none = (now.lines as { id: string; kind: string }[]).filter((l) => !now.voiced.has(l.id)).map((l) => l.id);
     expect([...kept].sort()).toEqual([...none].sort());
-    expect(units.filter((x) => x.held.length)).toEqual([]);
+    // A unit is held for one cause alone: every row it still has is a row with no word that the stop-start check
+    // named inside its scene's take (pipeline/sound/rest/not-kept-in-scene.json; the lead's mails B597 and B612 (2)).
+    const namedFile = join(root, "pipeline/sound/rest/not-kept-in-scene.json");
+    const named: string[] = existsSync(namedFile) ? (JSON.parse(readFileSync(namedFile, "utf8")).rows as { id: string }[]).map((r) => r.id) : [];
+    for (const u of units.filter((x) => x.held.length)) {
+      expect(u.keep.every((id) => named.includes(id)), u.key).toBe(true);
+      expect(u.held, u.key).toHaveLength(1);
+      expect(u.held[0]).toContain("not bought twice in this pass");
+    }
     expect(Math.max(...units.map((x) => x.characters))).toBeLessThanOrEqual(now.config.elevenlabs.dialogueMaxCharacters);
   });
 
@@ -287,5 +295,17 @@ describe("a row that is in the list is not taken out before its replacement is i
     // Nothing between the question and the removal takes a file away, and the question ends in `continue`.
     expect(src.slice(at, removes)).toContain("continue;");
     expect(src.slice(0, at).lastIndexOf("fs.rmSync(path.join(P.ship, set.name, \"voice\"")).toBeLessThan(src.slice(0, at).lastIndexOf("if (!sceneOk.get(scene) || held) {"));
+  });
+});
+
+describe("a scene left with only rows that have no word and were named in its take (the lead's mails B597 and B612 (2))", () => {
+  it("is held, so no command buys such a row twice in this pass; a scene with another row without a voice is not held", () => {
+    const left = make({ voiced: new Set(["D1.01", "D1.02"]), namedInScene: ["D1.03"] });
+    const scene = left.find((x) => x.key === "rest.D1.m01")!;
+    expect(scene.keep).toEqual(["D1.03"]);
+    expect(scene.held.join(" ")).toContain("not bought twice in this pass");
+    const two = make({ voiced: new Set(["D1.01"]), namedInScene: ["D1.03"] });
+    expect(two.find((x) => x.key === "rest.D1.m01")!.held).toEqual([]);
+    expect(make({ voiced: new Set(["D1.01", "D1.02"]) }).find((x) => x.key === "rest.D1.m01")!.held).toEqual([]);
   });
 });

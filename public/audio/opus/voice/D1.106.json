@@ -1,0 +1,134 @@
+{
+ "id": "D1.106",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D1.m11",
+ "take": "rest.D1.m11.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[dry, mild, an honest question] Which piece?",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m11.take1.wav",
+  "start": 2.53,
+  "end": 3.64
+ },
+ "seconds": 1.11,
+ "words": {
+  "start": 0.335,
+  "end": 1.323
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.161
+  },
+  {
+   "c": "W",
+   "start": 0.161,
+   "end": 0.202
+  },
+  {
+   "c": "h",
+   "start": 0.202,
+   "end": 0.262
+  },
+  {
+   "c": "i",
+   "start": 0.262,
+   "end": 0.303
+  },
+  {
+   "c": "c",
+   "start": 0.303,
+   "end": 0.323
+  },
+  {
+   "c": "h",
+   "start": 0.323,
+   "end": 0.343
+  },
+  {
+   "c": " ",
+   "start": 0.343,
+   "end": 0.464
+  },
+  {
+   "c": "p",
+   "start": 0.464,
+   "end": 0.585
+  },
+  {
+   "c": "i",
+   "start": 0.585,
+   "end": 0.605
+  },
+  {
+   "c": "e",
+   "start": 0.605,
+   "end": 0.727
+  },
+  {
+   "c": "c",
+   "start": 0.727,
+   "end": 0.767
+  },
+  {
+   "c": "e",
+   "start": 0.767,
+   "end": 0.787
+  },
+  {
+   "c": "?",
+   "start": 0.787,
+   "end": 0.787
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Which",
+   "start": 0.161,
+   "end": 0.343
+  },
+  {
+   "w": "piece?",
+   "start": 0.464,
+   "end": 0.787
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "fb6deb744d76b555",
+  "sound": {
+   "from": 0.03,
+   "to": 0.99
+  },
+  "firstWordAfterSound": 0.131,
+  "movedBy": {
+   "start": {
+    "w": "Which",
+    "by": 0.174,
+    "timing": 0.335,
+    "tool": 0.161
+   },
+   "end": {
+    "w": "piece?",
+    "by": 0.523,
+    "timing": 1.31,
+    "tool": 0.787
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "piece?"
+  ]
+ }
+}
