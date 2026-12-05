@@ -1,7 +1,7 @@
 # usage: eye8.py <pair png> <half 0|1> <eye 0|1> <out> [gamma] : one eye at 8x with a ruler in pack pixels (within the half)
 import sys
 from PIL import Image, ImageDraw
-im=Image.open(sys.argv[1]).convert('RGB'); W=im.width//2
+im=Image.open(sys.argv[1]).convert('RGB'); W=im.width-600   # the right half starts after the left half and the gap
 h=int(sys.argv[2]); e=int(sys.argv[3]); g=float(sys.argv[5]) if len(sys.argv)>5 else 1.0
 cx=208 if e==0 else 392
 x0,x1,y0,y1=cx-60,cx+60,205,295
