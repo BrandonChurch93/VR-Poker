@@ -481,3 +481,27 @@ both at 3x; `seat_film.jpg`, `seat_rough.jpg` the whole view).
   the glass is 52 px narrower and 66 px shorter on the pair (the table's size, settled difference S1); where the
   bottle stands behind the glass the wall reads brown (the bottle seen through it, not a film on the glass); the
   rough tier's whiskey side is 19 levels redder than film's.
+
+## Pass 29 (Dec 5, 2026): the white points in the tumbler's base (B598, 2)
+
+Code `b66c5249c1d1eb3fcba954e6415af59d948ccb9b`. Proofs in `pipeline/look/bench/table_pass29/` (same views and boxes as pass 28).
+
+- What changed: the glass's own picture only. The bright points 16 round the heel and 10 under the inner floor,
+  each 2 to 6 mm across (they were 22 and 13, under 1.5 mm: under one texel of the rough tier's 256 px picture,
+  so they came out orange); the base's paint paler.
+- MEASURED on the pairs, the base strip beside the hand, pass 28 -> pass 29, then V1's whole base: film mean
+  (144,76,24) -> (149,86,41), brightest tenth from (195,110,40) -> (201,126,67), pixels with every channel over
+  200: 0 -> 0 in 100; rough mean (163,93,33) -> (167,103,51), brightest tenth (217,134,55) -> (221,148,84),
+  over 200: 0 -> 1.0 in 100; V1 mean (164,110,75), brightest tenth (251,210,166), over 200: 2.9 in 100.
+- A CORRECTION to pass 28: "the near rim (86,102,62) / (90,106,65) / (112,120,83)" was read on a box that does
+  not lie on my rim. Read as the brightest row across the rim at three places: my near rim film (147,105,73),
+  (139,97,65), (148,108,67); rough (156,109,72), (183,107,37), (157,114,69); V1's (142,126,86), (129,116,78),
+  (137,113,82). My far rim film (171,153,120), (191,159,133); V1's (146,122,103), (152,134,111), (170,154,121).
+  The rim is not darker than V1's; it is redder (green 10 to 20 under V1's) where the bottle stands behind it.
+  A trial with the lip's cover at 0.27 read (200,162,130) to (226,192,171): not taken, the lip stays 0.20.
+- A CORRECTION to pass 28: "the glass over the whiskey 16 levels darker" is the felt's own difference: felt
+  beside the glass reads (92,113,70) in mine and (109,127,88) in V1; through the glass (94,105,67) and
+  (110,116,81).
+- Still differs from V1: of my base only the right quarter shows beside the player's hand; the film tier's points
+  stay under 200 (the brightest tenth 50 levels under V1's in red, 84 in green, 99 in blue); V1's base has one
+  white patch about 20 px wide at the seat's size, mine separate points of 3 to 10 px.
