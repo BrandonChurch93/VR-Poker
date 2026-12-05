@@ -186,7 +186,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     ? null
     : new THREE.Mesh(
         new THREE.BoxGeometry(1, 1, 0.0012),
-        new THREE.MeshStandardMaterial({ color: 0xd8ceba, emissive: 0x000000, emissiveIntensity: 0, roughness: 0.9, metalness: 0.0 }),
+        new THREE.MeshStandardMaterial({ color: 0xe2d7c3, emissive: 0x000000, emissiveIntensity: 0, roughness: 0.9, metalness: 0.0 }),
       );
   if (helpBack) {
     helpBack.name = "ui.help.back";
@@ -201,7 +201,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     ? null
     : new THREE.Mesh(
         new THREE.BoxGeometry(0.026, 0.022, 0.0014),
-        new THREE.MeshStandardMaterial({ color: 0xd8ceba, emissive: 0x000000, emissiveIntensity: 0, roughness: 0.9, metalness: 0.0 }),
+        new THREE.MeshStandardMaterial({ color: 0xe2d7c3, emissive: 0x000000, emissiveIntensity: 0, roughness: 0.9, metalness: 0.0 }),
       );
   if (helpTab) {
     helpTab.name = "ui.help.tab";

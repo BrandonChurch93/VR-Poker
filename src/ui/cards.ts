@@ -315,8 +315,8 @@ export const helpCard = (args: {
   const height = foldCreaseY + Math.round(capPx * 0.46);
 
   const pixels = makePixels(width, height);
-  // B461 (3)(i): lighter cream paper #d8ceba (zero self-light, lit only by room).
-  drawBacking(pixels, "card", capPx, args.standIn, [216, 206, 186]);
+  // B484 (3): lighter cream paper #e2d7c3 (zero self-light, lit only by room) to clear 4.5:1 on both tiers.
+  drawBacking(pixels, "card", capPx, args.standIn, [226, 215, 195]);
   applyPaperWear(pixels, capPx, { creaseY: foldCreaseY });
 
   // B461 (3)(iii): ink #0e0b08 and ~1.3x horizontal stroke weight (letter height unchanged).
