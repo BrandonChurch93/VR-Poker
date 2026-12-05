@@ -5,6 +5,14 @@
 // go, as many as make room. Never one the head sees, never one in a hand or on its way. If none may go, the new
 // order waits where it is, under the table and out of sight, until one may.
 //
+// A wait has an end (the guard, the lead's ruling B907, 2a; SHOP_WAIT_LIMIT_SECONDS below). Counted from the
+// press: an order not paid for, for which there is still no room 30 s after its press, leaves the queue; nothing
+// is taken, the orders behind it go on, and its plate on the card says TABLE'S FULL for 3 s (src/shop/plate.ts).
+// An order that was paid for and then held (the head turned back in the one tick the game took the money) comes
+// 30 s after its press with the head where it is: then, and only then, the oldest order goes though the head may
+// see it. A thing in a hand, with a man or on its way never goes; if only such things could make the room, the
+// paid order waits on (not reached in any night counted).
+//
 // The shop only NAMES what goes: each name is an order's `uid`, written to `world.shop.gone` for one tick, and the
 // table takes every thing of that order out of the room (src/scenes/table/bought.ts, `stepBought`; B357). So a
 // thing of an order of several (three darts, two dice) goes with its order, and only when the head sees none of them.
@@ -32,6 +40,17 @@ export const capSees = (head: { p: readonly number[]; q: readonly number[] } | n
   if (!Number.isFinite(far) || !Number.isFinite(len) || far < 1e-6 || len < 1e-6) return true;
   return (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]) / (far * len) >= Math.cos((SHOP_CAP_VIEW_DEGREES * Math.PI) / 180);
 };
+
+/**
+ * THE GUARD ON A WAIT (the lead's ruling B907, 2a): no order waits over this long. Counted from the press.
+ * An order not paid for that the cap still holds this long after its press leaves the queue: nothing is taken,
+ * the orders behind it go on, and its plate on the card says TABLE'S FULL for SHOP_FULL_PLATE_SECONDS.
+ * An order paid for and then held (the head turned back as the money was taken) is served this long after its
+ * press with the head where it is: the oldest order goes though the head may see it, since its money is taken.
+ */
+export const SHOP_WAIT_LIMIT_SECONDS = 30;
+/** How long a thing's plate says TABLE'S FULL after the guard dropped an order of it (B907, 3). */
+export const SHOP_FULL_PLATE_SECONDS = 3;
 
 export const SHOP_CAP = {
   /** The most bought things in the room at once. */
@@ -68,7 +87,7 @@ const orderNumber = (uid: string): number => {
 };
 
 /** The orders that stand in the room, oldest first, read from the table's list and the head (nothing is written). */
-export const standingOrders = (list: readonly CapThing[] | null | undefined, head: { p: readonly number[]; q: readonly number[] } | null | undefined): StandingOrder[] => {
+export const standingOrders = (list: readonly CapThing[] | null | undefined, head: { p: readonly number[]; q: readonly number[] } | null | undefined, viewCounts = true): StandingOrder[] => {
   const by = new Map<string, { things: number; byFloor: boolean; mayGo: boolean }>();
   if (!Array.isArray(list)) return [];
   for (const t of list) {
@@ -79,7 +98,9 @@ export const standingOrders = (list: readonly CapThing[] | null | undefined, hea
     row.things += 1;
     if (t.where === "floor") row.byFloor = true;
     const held = (t.heldBy !== null && t.heldBy !== undefined) || t.where === "hand" || t.where === "man";
-    if (held || t.data.path === true || capSees(head, t.p)) row.mayGo = false;
+    // `viewCounts` false: the head's view holds nothing back (the guard's paid order, B907 2a). A thing in a
+    // hand, with a man or on its way never goes.
+    if (held || t.data.path === true || (viewCounts && capSees(head, t.p))) row.mayGo = false;
     by.set(uid, row);
   }
   return [...by.entries()].map(([uid, row]) => ({ uid, n: orderNumber(uid), ...row })).sort((a, b) => a.n - b.n || (a.uid < b.uid ? -1 : 1));

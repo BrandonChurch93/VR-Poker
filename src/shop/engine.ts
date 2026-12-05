@@ -9,7 +9,8 @@ import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
 import { orderChoice } from "../scenes/table/bought";
 import { BOUGHT } from "../scenes/table/kinds";
 import { placeOf } from "../sound/places";
-import { capCall, standingOrders } from "./cap";
+import { capCall, SHOP_FULL_PLATE_SECONDS, standingOrders } from "./cap";
+import { plateOf, type ShopPlate } from "./plate";
 import {
   createBuyingState,
   netAvailableDollars,
@@ -128,6 +129,10 @@ export class ShopEngine {
   /** Spends queued for the game's `spend` input (`src/game/game.ts:1112`), drained into `world.shop.spends` by `syncWorld`. */
   readonly pendingSpends: ShopSpend[] = [];
   private lastBuyShortTick: number | null = null;
+  /** The tick the guard last dropped an order of a thing, with no press of it since (B907: TABLE'S FULL). */
+  private readonly fullAt = new Map<ShopItemId, number>();
+  /** Every order the guard dropped tonight, in order, with the tick (B907, 2a). Read by tests and counts. */
+  readonly fullOrders: { readonly orderId: string; readonly uid: string; readonly itemId: ShopItemId; readonly tick: number }[] = [];
   /** The flare as the world is told of it: kept past its burning until its smoke has cleared (src/shop/flare.ts). */
   /** The ids of the things sent away since the world was last written (syncWorld empties it). */
   private readonly gone: string[] = [];
@@ -151,10 +156,10 @@ export class ShopEngine {
    * The cap (src/shop/cap.ts, B813), asked before Sal's reach for an order begins (B851, 1): the orders to
    * go first, or that it waits. With no room read yet nothing stands, so nothing goes and nothing waits.
    */
-  private readonly capOf: ServeCap = (itemId) => {
+  private readonly capOf: ServeCap = (itemId, headHoldsNothing = false) => {
     const list = this.roomThings;
     if (!list) return { go: [], waits: false };
-    return capCall(standingOrders(list, this.roomHead), BOUGHT[itemId]?.count ?? 1, (gone) => {
+    return capCall(standingOrders(list, this.roomHead, !headHoldsNothing), BOUGHT[itemId]?.count ?? 1, (gone) => {
       // The table's choice is a search of the floor: asked again only when a thing has moved, come or gone.
       let sum = 0;
       let count = 0;
@@ -278,7 +283,14 @@ export class ShopEngine {
       tick,
       this.config,
     );
+    if (order) this.fullAt.delete(order.itemId);
     return { menu: menuRes, payment, order };
+  }
+
+  /** What the BUY plate of a thing's page says on this tick (src/shop/plate.ts; B907, 3). */
+  plate(itemId: ShopItemId): ShopPlate {
+    const orders = this.buying.queue.reduce((n, o) => n + (o.itemId === itemId && o.phase !== "delivered" ? 1 : 0), 0);
+    return plateOf(orders, this.fullAt.get(itemId) ?? null, this.tick, secondsToTicks(SHOP_FULL_PLATE_SECONDS, this.config));
   }
 
   /** Convenience for scripted `shop.buy:<itemId>` presses: opens detail view and taps Buy. */
@@ -324,6 +336,11 @@ export class ShopEngine {
     // What the rule of shop.maxLooseOfAKind sent away on this tick: told to the table in world.shop.gone.
     for (const d of serve.delivered) this.gone.push(...d.evictedUids);
     this.gone.push(...serve.evictedUids);
+    // The guard's drops of this tick: each thing's plate says TABLE'S FULL from now.
+    for (const f of serve.full ?? []) {
+      this.fullAt.set(f.itemId, this.tick);
+      this.fullOrders.push({ ...f, tick: this.tick });
+    }
     for (const eventName of serve.events) {
       // buy.clippers triggers G5.m01 which requires sal=bald (addendum 001 §6).
       this.recordShopEvent(eventName);
@@ -543,6 +560,8 @@ export class ShopEngine {
     this.quartersMade = 0;
     this.printThings.clear();
     this.lastBuyShortTick = null;
+    this.fullAt.clear();
+    this.fullOrders.length = 0;
     resetRecoveryForNewNight(this.recovery);
     resetTemperForNewNight(this.temper);
     this.flareShown = null;
@@ -640,6 +659,8 @@ export class ShopEngine {
 
     this.pendingSpends.length = 0;
     this.lastBuyShortTick = null;
+    this.fullAt.clear();
+    this.fullOrders.length = 0;
 
     resetTemperForNewNight(this.temper);
     for (const man of MEN_NAMES) {
