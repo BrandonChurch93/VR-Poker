@@ -1,0 +1,241 @@
+{
+  "made": "Dec 5, 2026, 8:03 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "63a4a2d06d36145a9c1bfb9bf2324281abf65a95",
+  "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "several bought things in the room at once, by the free camera",
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "preset": "shop.camera",
+  "script": [
+    {
+      "tick": 30,
+      "presses": [
+        "lamp.chain"
+      ]
+    }
+  ],
+  "frame": 560,
+  "takeSha256": "4ddeb73fcac698e7de13ae8bb2a547920889217be01f8c8129911e4ea1583a7c",
+  "asked": [
+    "camera"
+  ],
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      0,
+      0.78,
+      -0.09
+    ],
+    "fov": 26.2756
+  },
+  "things": [
+    {
+      "item": "camera",
+      "thing": "bought.1",
+      "at": [
+        0.21,
+        0.74,
+        0.108
+      ]
+    },
+    {
+      "item": "lighter",
+      "thing": "bought.901",
+      "at": [
+        -0.404,
+        0.74,
+        -0.3
+      ]
+    },
+    {
+      "item": "whiskey_bottle",
+      "thing": "bought.902",
+      "at": [
+        -0.28,
+        0.74,
+        -0.3
+      ]
+    },
+    {
+      "item": "glass",
+      "thing": "bought.903",
+      "at": [
+        -0.14,
+        0.74,
+        -0.3
+      ]
+    },
+    {
+      "item": "beer",
+      "thing": "bought.904",
+      "at": [
+        0,
+        0.74,
+        -0.301
+      ]
+    },
+    {
+      "item": "dice",
+      "thing": "bought.905.1",
+      "at": [
+        0.14,
+        0.74,
+        -0.3
+      ]
+    },
+    {
+      "item": "dice",
+      "thing": "bought.905.2",
+      "at": [
+        0.28,
+        0.74,
+        -0.3
+      ]
+    },
+    {
+      "item": "peanuts",
+      "thing": "bought.906",
+      "at": [
+        0.42,
+        0.74,
+        -0.3
+      ]
+    },
+    {
+      "item": "darts",
+      "thing": "bought.907.1",
+      "at": [
+        -0.42,
+        0.74,
+        -0.152
+      ]
+    },
+    {
+      "item": "darts",
+      "thing": "bought.907.2",
+      "at": [
+        -0.28,
+        0.74,
+        -0.152
+      ]
+    },
+    {
+      "item": "darts",
+      "thing": "bought.907.3",
+      "at": [
+        -0.14,
+        0.74,
+        -0.152
+      ]
+    },
+    {
+      "item": "ball",
+      "thing": "bought.908",
+      "at": [
+        0,
+        0.74,
+        -0.16
+      ]
+    },
+    {
+      "item": "quarters",
+      "thing": "bought.909",
+      "at": [
+        0.14,
+        0.74,
+        -0.16
+      ]
+    },
+    {
+      "item": "boombox",
+      "thing": "bought.910",
+      "at": [
+        0.28,
+        0.74,
+        -0.172
+      ]
+    },
+    {
+      "item": "hairspray",
+      "thing": "bought.911",
+      "at": [
+        0.42,
+        0.74,
+        -0.16
+      ]
+    },
+    {
+      "item": "flare",
+      "thing": "bought.912",
+      "at": [
+        -0.413,
+        0.74,
+        -0.02
+      ]
+    },
+    {
+      "item": "firecrackers",
+      "thing": "bought.913",
+      "at": [
+        -0.28,
+        0.739,
+        -0.02
+      ]
+    },
+    {
+      "item": "bottle_rocket",
+      "thing": "bought.914",
+      "at": [
+        -0.127,
+        0.74,
+        -0.02
+      ]
+    },
+    {
+      "item": "extinguisher",
+      "thing": "bought.915",
+      "at": [
+        0.02,
+        0.74,
+        -0.021
+      ]
+    },
+    {
+      "item": "clippers",
+      "thing": "bought.916",
+      "at": [
+        0.418,
+        0.74,
+        -0.032
+      ]
+    },
+    {
+      "item": "tonic",
+      "thing": "bought.917",
+      "at": [
+        -0.42,
+        0.74,
+        0.12
+      ]
+    }
+  ]
+}

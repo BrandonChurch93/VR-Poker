@@ -1,0 +1,6 @@
+/tmp/b656/H_twice/lighter_seat_rough.png  18.0 s  commit 0a525d891901848102d6b6a098a7e53aa69400a2
+the bought things' middle at 0.2300, 0.7747, 0.1200; size 0.0575 x 0.0694 x 0.0425 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.lighter.rough of bought.1  materials 1  groups 0  triangles 140  castShadow true
+  meshes under shop.scene: 2, seen 2
+exit 0

@@ -2,6 +2,9 @@
 // No three.js here so Node tests can verify every mapping against src/scenes/donnie/parts.ts and the GLB.
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
+import { clipStepsOf, drawnAt, type Book, type Drawn } from "../../men/drawn";
+import type { SipRow } from "../../men/sip";
+import table from "./seconds.json";
 
 /** Puppet action -> Donnie part id, matching src/scenes/donnie/parts.ts. */
 export const PART_OF: Readonly<Record<string, string>> = {
@@ -109,19 +112,46 @@ export const actFor = (
   return names.has(name) ? name : null;
 };
 
-export interface Now {
-  name: string;
-  step: number;
-  as: "PLAYS" | "HOLD";
-}
+/** The puppet steps of every performance of his body's file (seconds.json, made from the file by src/scenes/men/clipsteps.tool.ts). */
+export const CLIP_STEPS: Readonly<Record<string, number>> = table.steps;
+/** The names of the table's performances: what the puppet's side reads where the file itself is not loaded. */
+export const CLIP_NAMES: ReadonlySet<string> = new Set(Object.keys(CLIP_STEPS));
 
-/** Deterministic performance + puppet step at `tick` from Donnie's state alone. */
-export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => {
-  const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
-  if (s.action === "idle" || tick >= s.actionUntil || tick < s.actionSince) return hold;
-  const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names).name;
-  if (name === null) return hold;
-  return { name, step: Math.floor((tick - s.actionSince) / k), as: "PLAYS" };
+/** His sips' rows (seconds.json, `sips`): the step his hand is at the glass, the step the glass is back, the steps at the lips (src/scenes/men/sip.ts). */
+export const SIPS: Readonly<Record<string, SipRow>> = (table as { sips?: Record<string, SipRow> }).sips ?? {};
+
+/** What the scene knows of his file, for what is drawn of him (src/scenes/men/drawn.ts). */
+export const BOOK: Book = {
+  home: HOME_PERFORMANCE,
+  nameOf: (start, k, names) =>
+    actFor({ action: start.action, actionSince: start.since, lineId: start.line, lineSince: start.lineSince, lastLineId: start.line }, k, names) ??
+    playedFor(start.action, start.variant, names).name,
+  stepsOf: (name) => CLIP_STEPS[name] ?? null,
+  sipOf: (name) => SIPS[name] ?? null,
+};
+
+/** What is drawn: a performance at a step, and for the first steps after a change the pose he was in, mixed under it (`from`, `mix`). */
+export type Now = Drawn;
+
+/**
+ * Which performance and puppet step Donnie shows at `tick`, from his slice alone. An action is drawn to the end
+ * of its performance; where another begins first, or it ends, he goes over from the pose he was in
+ * (src/scenes/men/drawn.ts; the lead's ruling B520 (2)): never a cut to the home pose.
+ */
+export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => drawnAt(BOOK, s, tick, k, names);
+
+/** The puppet steps of the performance drawn for the action just written on his slice (the puppet's `clipSteps`); null where none is. */
+export const clipSteps = (s: Readonly<ManState>, k: number): number | null => clipStepsOf(BOOK, s, k, CLIP_NAMES);
+
+/** The most puppet steps any of an action's variants is drawn for; null where none is drawn (for a business he may not begin unless it can end). */
+export const longestSteps = (action: string): number | null => {
+  let most: number | null = null;
+  for (let v = 0; v < (ACTIONS[action]?.variants ?? 1); v++) {
+    const name = playedFor(action, v, CLIP_NAMES).name;
+    const steps = name === null ? null : (CLIP_STEPS[name] ?? null);
+    if (steps !== null && (most === null || steps > most)) most = steps;
+  }
+  return most;
 };
 
 export const LOOKS = { actions: LOOK_ACTIONS, variants: LOOK_VARIANTS } as const;

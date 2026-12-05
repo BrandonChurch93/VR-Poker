@@ -2,6 +2,9 @@
 // No three.js here so Node tools and tests can read it directly. Mirrors src/scenes/sal/built/played.ts.
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
+import { clipStepsOf, drawnAt, type Book, type Drawn } from "../../men/drawn";
+import type { SipRow } from "../../men/sip";
+import table from "./seconds.json";
 
 /** The puppet's action -> the part id, matching src/scenes/vince/parts.ts (verified by tests/scene.vince.body.test.ts). */
 export const PART_OF: Readonly<Record<string, string>> = {
@@ -70,6 +73,10 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
   const inFile = countOf(part, names);
   if (inFile === 0) return { kind: "NONE", name: null, why: `the file holds no performance of ${part}` };
   const variants = ACTIONS[action]?.variants ?? 1;
+  // The puppet's k of an action is drawn by the file's clip ((k - 1) mod n) + 1 (the lead's ruling B520, Dec 5,
+  // 2026): where the puppet has more of an action than the file has clips the clips go round, and no action
+  // of his that the file holds is left at the home pose.
+  const number = (((variant % inFile) + inFile) % inFile) + 1;
   if (variants !== inFile) {
     if (variants === 1) {
       return {
@@ -81,11 +88,15 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
             : `the puppet has 1 of it, the file has ${inFile} of ${part}; number 1 plays`,
       };
     }
-    return { kind: "UNKNOWN", name: null, why: `the puppet has ${variants} of it, the file has ${inFile} of ${part}; holds home pose` };
+    return {
+      kind: "PLAYS",
+      name: `${part}.${number}`,
+      why: `the puppet has ${variants} of it, the file has ${inFile} of ${part}; the puppet's k plays ${part}.<((k - 1) mod ${inFile}) + 1>`,
+    };
   }
   return {
     kind: "PLAYS",
-    name: `${part}.${variant + 1}`,
+    name: `${part}.${number}`,
     why: variants === 1 ? "one in the puppet, one in the file" : `variant v plays ${part}.<v + 1> (${variants} and ${inFile})`,
   };
 };
@@ -104,19 +115,46 @@ export const actFor = (
   return names.has(name) ? name : null;
 };
 
-export interface Now {
-  name: string;
-  step: number;
-  as: "PLAYS" | "HOLD";
-}
+/** The puppet steps of every performance of his body's file (seconds.json, made from the file by src/scenes/men/clipsteps.tool.ts). */
+export const CLIP_STEPS: Readonly<Record<string, number>> = table.steps;
+/** The names of the table's performances: what the puppet's side reads where the file itself is not loaded. */
+export const CLIP_NAMES: ReadonlySet<string> = new Set(Object.keys(CLIP_STEPS));
 
-/** Deterministic lookup of which body performance and puppet step Vince shows at `tick`. */
-export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => {
-  const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
-  if (s.action === "idle" || tick >= s.actionUntil || tick < s.actionSince) return hold;
-  const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names).name;
-  if (name === null) return hold;
-  return { name, step: Math.floor((tick - s.actionSince) / k), as: "PLAYS" };
+/** His sips' rows (seconds.json, `sips`): the step his hand is at the glass, the step the glass is back, the steps at the lips (src/scenes/men/sip.ts). */
+export const SIPS: Readonly<Record<string, SipRow>> = (table as { sips?: Record<string, SipRow> }).sips ?? {};
+
+/** What the scene knows of his file, for what is drawn of him (src/scenes/men/drawn.ts). */
+export const BOOK: Book = {
+  home: HOME_PERFORMANCE,
+  nameOf: (start, k, names) =>
+    actFor({ action: start.action, actionSince: start.since, lineId: start.line, lineSince: start.lineSince, lastLineId: start.line }, k, names) ??
+    playedFor(start.action, start.variant, names).name,
+  stepsOf: (name) => CLIP_STEPS[name] ?? null,
+  sipOf: (name) => SIPS[name] ?? null,
+};
+
+/** What is drawn: a performance at a step, and for the first steps after a change the pose he was in, mixed under it (`from`, `mix`). */
+export type Now = Drawn;
+
+/**
+ * Which performance and puppet step Vince shows at `tick`, from his slice alone. An action is drawn to the end
+ * of its performance; where another begins first, or it ends, he goes over from the pose he was in
+ * (src/scenes/men/drawn.ts; the lead's ruling B520 (2)): never a cut to the home pose.
+ */
+export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => drawnAt(BOOK, s, tick, k, names);
+
+/** The puppet steps of the performance drawn for the action just written on his slice (the puppet's `clipSteps`); null where none is. */
+export const clipSteps = (s: Readonly<ManState>, k: number): number | null => clipStepsOf(BOOK, s, k, CLIP_NAMES);
+
+/** The most puppet steps any of an action's variants is drawn for; null where none is drawn (for a business he may not begin unless it can end). */
+export const longestSteps = (action: string): number | null => {
+  let most: number | null = null;
+  for (let v = 0; v < (ACTIONS[action]?.variants ?? 1); v++) {
+    const name = playedFor(action, v, CLIP_NAMES).name;
+    const steps = name === null ? null : (CLIP_STEPS[name] ?? null);
+    if (steps !== null && (most === null || steps > most)) most = steps;
+  }
+  return most;
 };
 
 export const LOOKS = { actions: LOOK_ACTIONS, variants: LOOK_VARIANTS } as const;

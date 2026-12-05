@@ -20,16 +20,16 @@ describe("rough tier antialiasing (B609)", () => {
     expect(roughMsaaSamples(4, 2)).toBe(2);
   });
 
-  it("reads config.tiers.rough.samples in both src/capture/api.ts and src/core/sampler.ts", () => {
+  it("pays for rough 4x MSAA once in Sampler (Road B, B779), keeps default canvas 1-sample, and releases targets at headset start", () => {
     const apiSrc = fs.readFileSync(path.resolve("src/capture/api.ts"), "utf8");
     const samplerSrc = fs.readFileSync(path.resolve("src/core/sampler.ts"), "utf8");
-    // Headset / canvas WebGL2 context reads config.tiers.rough.samples for antialias.
+    // B779 (1) Road B: default canvas is 1-sample (antialias: false); rough 4x MSAA lives once in Sampler's msaaSample target.
     expect(apiSrc).toMatch(/config\.tiers\.rough\.samples/);
-    expect(apiSrc).toMatch(/antialias:\s*roughSamples\s*>\s*1|antialias:\s*roughAntialias/);
-    // Rough-tier stills pass msaaSamples derived from config.tiers.rough.samples to Sampler,
-    // and Sampler applies WebGL2 MSAA `samples` on its sample render target.
+    expect(apiSrc).toMatch(/antialias:\s*false/);
+    expect(apiSrc).toMatch(/sampler\.releaseTargets\(\)/);
     expect(apiSrc).toMatch(/msaaSamples/);
     expect(samplerSrc).toMatch(/msaaSamples/);
     expect(samplerSrc).toMatch(/samples\s*:/);
+    expect(samplerSrc).toMatch(/releaseTargets\s*\(\)/);
   });
 });

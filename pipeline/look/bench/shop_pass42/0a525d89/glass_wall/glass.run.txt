@@ -1,0 +1,9 @@
+glass: see-through shapes of bought things set not to cast: 1
+/tmp/b656/H_glass/glass_seat_rough.png  5.4 s  commit 0a525d891901848102d6b6a098a7e53aa69400a2
+/tmp/b656/H_glass/glass_3x_rough.png  3.1 s  commit 0a525d891901848102d6b6a098a7e53aa69400a2
+the bought things' middle at 0.2200, 0.7825, 0.1300; size 0.0743 x 0.0850 x 0.0735 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 40  castShadow false
+  seen: shop.prop.glass.rough of bought.1  materials 1  groups 0  triangles 624  castShadow true
+  meshes under shop.scene: 3, seen 3
+exit 0
