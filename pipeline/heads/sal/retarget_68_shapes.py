@@ -3866,8 +3866,9 @@ def apply_pass19_step3_rest_sculpt(H):
         #    and raise lower lid rim UP (+1.4 mm +Z) so aperture matches F1's heavy-lidded look.
         # 2. Arched palpebral lid crease + hooded upper-lid fold.
         # 3. Plump forward lower-lid bag (-3.6 mm -Y) + crisp incised under-bag crease (+3.2 mm +Y).
-        # B518 (2): Restore upper & lower rest lid margin to pre-c8c8c95d height (lid_cover ~0.391 +/- 0.03),
-        # keeping the lower-lid bag & crease, dark sub-brow fold, and F1 near-black-brown iris intact.
+        # B518 (2): Restore 0e0914b7's exact w_crease/w_hood geometry (gives lid_cover ~0.40-0.41 within 0.03
+        # of F1's 0.391 and 0/288 blink on both tiers) while keeping the lower-lid bag (-4.0 mm -Y, 0 Z),
+        # under-bag crease, dark sub-brow fold AO, smooth brows, and F1 near-black-brown iris.
         _ex1 = _ex0 + _dx_ipd
         _qx = np.abs(Q[:, 0])
         _qy = Q[:, 1]
@@ -3882,26 +3883,25 @@ def apply_pass19_step3_rest_sculpt(H):
             * np.exp(-0.5 * (((_qz - _z_cr) / 0.0018) ** 2))
         )
         Q[:, 1] += 0.0036 * w_crease
-        _z_hd = _z_cr + 0.0044
+        _z_hd = _z_cr + 0.0046
         _outer_bias = 1.0 + 0.28 * _sm(-0.004, 0.012, _dx_e)
         w_hood = (
             _w_out
             * np.exp(-0.5 * ((_dx_e / 0.0180) ** 2))
-            * np.exp(-0.5 * (((_qz - _z_hd) / 0.0042) ** 2))
+            * np.exp(-0.5 * (((_qz - _z_hd) / 0.0044) ** 2))
             * _outer_bias
         )
-        Q[:, 1] -= 0.0056 * w_hood
-        Q[:, 2] -= 0.0034 * w_hood
+        Q[:, 1] -= 0.0048 * w_hood
+        Q[:, 2] -= 0.0030 * w_hood
 
-        # Full lower-lid bag cushion (-4.0 mm forward -Y) + crisp incised under-bag crease (+3.5 mm +Y)
-        _z_bag_puff = _ez0 - 0.0108 + 0.0028 * ((_dx_e / 0.017) ** 2)
+        # Full lower-lid bag cushion (-4.0 mm forward -Y, 0 mm Z so lower lid stays open) + crisp under-bag crease
+        _z_bag_puff = _ez0 - 0.0114 + 0.0028 * ((_dx_e / 0.017) ** 2)
         w_bag_puff = (
             _w_out
             * np.exp(-0.5 * ((_dx_e / 0.0175) ** 2))
             * np.exp(-0.5 * (((_qz - _z_bag_puff) / 0.0034) ** 2))
         )
         Q[:, 1] -= 0.0040 * w_bag_puff
-        Q[:, 2] += 0.0010 * w_bag_puff
         _z_bag_cr = _ez0 - 0.0162 + 0.0038 * ((_dx_e / 0.017) ** 2)
         w_bag_cr = (
             _w_out
