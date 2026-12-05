@@ -65287,6 +65287,94 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:22 PM MT",
    "file": "out/work/sound/rest-cuts/H1.15.take1/H1.15.wav"
+  },
+  "8b34373187de40c2b5b7f7f1dd20b16ee2be6c01a7fef3e4cf8e93351e7ff30c:small.en": {
+   "text": "New rule. Nobody touches the hair.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.724
+    },
+    {
+     "w": "rule.",
+     "start": 0.42,
+     "end": 0.82,
+     "p": 0.85
+    },
+    {
+     "w": "Nobody",
+     "start": 1.66,
+     "end": 1.98,
+     "p": 0.984
+    },
+    {
+     "w": "touches",
+     "start": 1.98,
+     "end": 2.62,
+     "p": 0.961
+    },
+    {
+     "w": "the",
+     "start": 2.62,
+     "end": 2.92,
+     "p": 0.984
+    },
+    {
+     "w": "hair.",
+     "start": 2.92,
+     "end": 3.22,
+     "p": 0.974
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:22 PM MT",
+   "file": "audio/voice/source/H1.15.take1.remake.wav"
+  },
+  "d4300b2444c801403fb7499d376621291bcce9c6082289dcd41c4da5b5339a2f:small.en": {
+   "text": "New rule. Nobody touches the hair.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.754
+    },
+    {
+     "w": "rule.",
+     "start": 0.32,
+     "end": 0.72,
+     "p": 0.83
+    },
+    {
+     "w": "Nobody",
+     "start": 1.54,
+     "end": 1.88,
+     "p": 0.985
+    },
+    {
+     "w": "touches",
+     "start": 1.88,
+     "end": 2.54,
+     "p": 0.956
+    },
+    {
+     "w": "the",
+     "start": 2.54,
+     "end": 2.82,
+     "p": 0.98
+    },
+    {
+     "w": "hair.",
+     "start": 2.82,
+     "end": 3.1,
+     "p": 0.98
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:22 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.15.take1.remake/H1.15.wav"
   }
  },
  "rows": {
@@ -92057,6 +92145,54 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:19 PM MT"
+  },
+  "H1.15": {
+   "id": "H1.15",
+   "piece": "rest9",
+   "take": "H1.15.take1.remake",
+   "kind": "line",
+   "alone": true,
+   "spoken": "New rule. Nobody touches the hair.",
+   "cut": {
+    "file": "audio/voice/source/H1.15.take1.remake.wav",
+    "start": 0.1,
+    "end": 3.44
+   },
+   "sha256": "d4300b2444c80140",
+   "first": {
+    "model": "small.en",
+    "heard": "New rule. Nobody touches the hair.",
+    "pass": true,
+    "want": [
+     "new",
+     "rule",
+     "nobody",
+     "touches",
+     "the",
+     "hair"
+    ],
+    "got": [
+     "new",
+     "rule",
+     "nobody",
+     "touches",
+     "the",
+     "hair"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:22 PM MT"
   }
  }
 }

@@ -31896,6 +31896,64 @@
     ]
    }
   },
+  "H1.15": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/H1.15",
+     "seconds": 3.34,
+     "loop": null,
+     "lufs": -20.3,
+     "peakDb": -1,
+     "index": 0,
+     "id": "H1.15",
+     "take": 1,
+     "source": "audio/voice/cuts/H1.15.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.24
+    },
+    "firstWordAfterSound": 0.111,
+    "words": [
+     {
+      "w": "New",
+      "start": 0.141,
+      "end": 0.302
+     },
+     {
+      "w": "rule.",
+      "start": 0.423,
+      "end": 0.724
+     },
+     {
+      "w": "Nobody",
+      "start": 1.529,
+      "end": 2.012
+     },
+     {
+      "w": "touches",
+      "start": 2.314,
+      "end": 2.636
+     },
+     {
+      "w": "the",
+      "start": 2.736,
+      "end": 2.837
+     },
+     {
+      "w": "hair.",
+      "start": 2.877,
+      "end": 3.119
+     }
+    ]
+   }
+  },
   "radio.last_kiss_goodnight": {
    "kind": "music",
    "pieces": [
@@ -32489,6 +32547,16 @@
    "why": [
     "a voice row held by its peak (Decision B50): the file that ships measures -26.7 LUFS with its loudest sample at -7.6 dB. To reach mix.voiceLufs (-19) it would be turned up 7.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 6.6 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 1.25 s, the file sounds from 0.03 s, 1.22 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "H1.15",
+   "id": "H1.15",
+   "piece": "H1.15",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -20.3 LUFS with its loudest sample at -1 dB. To reach mix.voiceLufs (-19) it would be turned up 1.3 dB; mix.truePeakMaxDb (-1) lets it be turned up 0 dB. It plays 1.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+    "the first word starts late after the file's first sound (Decision B48): \"New\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -109449,6 +109517,117 @@
       "timing": "public/audio/mp3/voice/H1.14.json"
      }
     }
+   },
+   {
+    "id": "H1.15",
+    "piece": "H1.15",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/H1.15.wav",
+    "gainDb": 0,
+    "seconds": 3.34,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.24
+     },
+     "firstWordAfterSound": 0.111,
+     "movedBy": {
+      "start": {
+       "w": "rule.",
+       "by": 0.043,
+       "timing": 0.38,
+       "tool": 0.423
+      },
+      "end": {
+       "w": "rule.",
+       "by": 0.136,
+       "timing": 0.86,
+       "tool": 0.724
+      }
+     },
+     "words": [
+      {
+       "w": "New",
+       "start": 0.141,
+       "end": 0.302
+      },
+      {
+       "w": "rule.",
+       "start": 0.423,
+       "end": 0.724
+      },
+      {
+       "w": "Nobody",
+       "start": 1.529,
+       "end": 2.012
+      },
+      {
+       "w": "touches",
+       "start": 2.314,
+       "end": 2.636
+      },
+      {
+       "w": "the",
+       "start": 2.736,
+       "end": 2.837
+      },
+      {
+       "w": "hair.",
+       "start": 2.877,
+       "end": 3.119
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/H1.15.ogg",
+      "bytes": 29861,
+      "sha256": "4330a38878120de9",
+      "seconds": 3.34,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 160320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.340 s on disk against 3.340 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.3,
+      "timing": "public/audio/opus/voice/H1.15.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/H1.15.mp3",
+      "bytes": 27284,
+      "sha256": "2a07a5c03607fb11",
+      "seconds": 3.34,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 160320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.340 s on disk against 3.340 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.6,
+      "timing": "public/audio/mp3/voice/H1.15.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -20.3 LUFS with its loudest sample at -1 dB. To reach mix.voiceLufs (-19) it would be turned up 1.3 dB; mix.truePeakMaxDb (-1) lets it be turned up 0 dB. It plays 1.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+     "the first word starts late after the file's first sound (Decision B48): \"New\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    }
   ],
   "music": [
