@@ -2556,9 +2556,9 @@ def assign_retargeted_uvs_and_bake_albedo(
         subm_ao = np.exp(-0.5 * (sx / 0.052) ** 2) * np.exp(-0.5 * ((sz - (-0.114)) / 0.0065) ** 2) * _smooth(0.025, -0.010, sy)
 
         ao_k = np.clip(
-            0.08 * lid_ao + 0.48 * crease_ao + 0.36 * subbrow_ao + 0.36 * lash_ao + 0.42 * bag_ao + 0.11 * glab_ao + 0.07 * fh_ao + 0.05 * alar_ao + 0.07 * subm_ao,
+            0.08 * lid_ao + 0.48 * crease_ao + 0.52 * subbrow_ao + 0.36 * lash_ao + 0.42 * bag_ao + 0.11 * glab_ao + 0.07 * fh_ao + 0.05 * alar_ao + 0.07 * subm_ao,
             0.0,
-            0.54,
+            0.58,
         )
         # Warm-tinted AO (darken G/B slightly more than R so shadows read warm clay, never muddy grey)
         sc[:, 0] *= (1.0 - 0.78 * ao_k)
@@ -2720,10 +2720,15 @@ def assign_retargeted_uvs_and_bake_albedo(
             albedo[hair_mask] = _sample_image_bilinear(h_img, u_h, v_h) / 255.0
 
     if use_direct_brows_uv and target_form.get("brows_img") is not None:
-        # B418 (1) Part B: soften high-contrast corduroy stripes on brow texture into smooth warm combed clay strands
+        # B549 (3) + B553 (2)(5): Crisp striped grey-brown clay brows matching F1 (no flat olive blur)
         b_raw = target_form["brows_img"].astype(np.float64)
-        b_soft = np.stack([_gauss2d(b_raw[:, :, c], (2.2, 5.5)) for c in range(3)], axis=2)
-        b_img_clean = np.clip(np.round(0.42 * b_raw + 0.58 * b_soft), 0, 255).astype(np.uint8)
+        b_soft = np.stack([_gauss2d(b_raw[:, :, c], (1.4, 3.0)) for c in range(3)], axis=2)
+        b_hi = b_raw + 0.68 * (b_raw - b_soft)
+        # Shift olive cast -> cool grey-brown matching F1
+        b_hi[:, :, 0] = b_hi[:, :, 0] * 1.09 + 8.0
+        b_hi[:, :, 1] = b_hi[:, :, 1] * 1.00 + 6.0
+        b_hi[:, :, 2] = b_hi[:, :, 2] * 1.13 + 12.0
+        b_img_clean = np.clip(np.round(b_hi), 0, 255).astype(np.uint8)
         _blit_uv_box(albedo, pid_map, b_img_clean, 0.750, 0.990, 0.195, 0.270, 8)
 
     # Paint solid inner-hair UV box around (0.735, 0.615) so hidden inner cap never reads dark/skin
@@ -3876,13 +3881,33 @@ def apply_pass19_step3_rest_sculpt(H):
         w_sh_x = _sm(0.020, 0.052, ax) * (1.0 - _sm(0.072, 0.096, ax))
         Q[:, 2] += 0.0010 * _sm(0.072, 0.094, z) * w_sh_x
 
-        # --- Step 3(f): Flare ears slightly outward & forward so they read from the front (F1/P1) ---
+        # --- Step 3(f): B537 (e) + B549 (3) Ears, Outline (jowls/lower cheeks), and Arched Thick Brows ---
+        # 1. Lift & flare ONLY the ear pinna (y in 0.090..0.155) upward (+14 mm Z) and outward (+8.5 mm X)
+        #    so the ear's widest rim sits at cheek_ear (dy=+42) matching F1 instead of drooping to nose_base.
         w_ear_x = _sm(0.088, 0.104, ax)
-        w_ear_y = _sm(0.065, 0.088, y) * (1.0 - _sm(0.135, 0.155, y))
-        w_ear_z = _sm(-0.078, -0.055, z) * (1.0 - _sm(0.015, 0.036, z))
-        w_ear = w_ear_x * w_ear_y * w_ear_z
-        Q[:, 0] += np.sign(x) * 0.0068 * w_ear
-        Q[:, 1] -= 0.0032 * w_ear
+        w_ear_y = _sm(0.088, 0.106, y) * (1.0 - _sm(0.142, 0.160, y))
+        w_ear_base = w_ear_x * w_ear_y * _sm(-0.078, -0.055, z) * (1.0 - _sm(0.010, 0.028, z))
+        w_ear_mid  = w_ear_x * w_ear_y * _sm(-0.066, -0.048, z) * (1.0 - _sm(-0.022, -0.006, z))
+        Q[:, 0] += np.sign(x) * (0.0068 * w_ear_base + 0.0082 * w_ear_mid)
+        Q[:, 1] -= 0.0040 * w_ear_base + 0.0030 * w_ear_mid
+        Q[:, 2] += 0.0060 * w_ear_mid
+
+        # 2. Broaden heavy lower cheeks & jowls (z in -0.155..-0.058, full side-cheek depth y < 0.125)
+        #    so nose_base, mouth_hi, and jowl_chin land within 3 mm of F1 on both sides while keeping eye_line clean.
+        w_jowl_out = (
+            _sm(0.050, 0.076, ax)
+            * _sm(-0.155, -0.120, z)
+            * (1.0 - _sm(-0.075, -0.052, z))
+            * (1.0 - _sm(0.105, 0.135, y))
+        )
+        Q[:, 0] += np.sign(x) * 0.0062 * w_jowl_out
+
+        # 3. Arch & thicken brows (+3.2 mm mid-arch Z lift, -2.5 mm forward overhang -Y, gentle outer-tail down-curve)
+        w_brow_zone = _sm(0.014, 0.022, z) * (1.0 - _sm(0.038, 0.052, z)) * (1.0 - _sm(0.008, 0.028, y))
+        w_brow_arch = np.exp(-0.5 * ((ax - 0.038) / 0.016) ** 2) * w_brow_zone
+        w_brow_tail = np.exp(-0.5 * ((ax - 0.062) / 0.010) ** 2) * w_brow_zone
+        Q[:, 2] += 0.0032 * w_brow_arch - 0.0022 * w_brow_tail
+        Q[:, 1] -= 0.0025 * (w_brow_arch + 0.5 * w_brow_tail)
 
         # --- B504 3(b) EYES: Widen IPD from 0.35 -> 0.42 of face width (+7.2 mm per side, rigid in eye socket)
         #     + crisp palpebral lid crease + hooded F1 upper lid fold (strictly clear of eyeball for 0/288 blink) ---
