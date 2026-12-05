@@ -73,7 +73,7 @@
   "browSetBack": {
     "note": "P2 shows the brow of his left side (the side camera stands on his left) starting 50.5 mm in front of the eye's middle, about 8 mm behind the profile's outline, and ending 4.5 mm behind it; with F2's left brow (the same brow from the front, nose end to nose end, peak to peak, tail to tail) that puts the skin under the brow far behind the template's brow ridge, about as deep as the eye. backByX: [mm from the middle line, mm the skin is moved back]; middleByX: [mm from the middle line, the band's middle in mm over the eye line] (the mean of F2's two brows' middles); the band is halfBandMm to each side of that middle and fades to nothing fadeUpMm over it and fadeDownMm under it. noneWithinMm: nothing moves this near the middle line (the profile's outline is the middle line's). Both sides alike (P2 shows one side). Not met by this: F2's left brow has its outer end raised and P2's has not, so behind the peak P2's edges lie 6 to 9 mm under F2's at the same share of the way along; F2 holds from the front (B415).",
     "on": true,
-    "backByX": [[0, 0], [7, 0], [13, 6.0], [21, 14.7], [31, 18.5], [43, 20.6], [55, 19.6], [67, 15.5], [77, 13.0], [82, 11.5], [87, 9.0], [91.5, 5.0], [97, 0], [140, 0]],
+    "backByX": [[0, 0], [7, 0], [13, 6.0], [21, 14.7], [31, 18.5], [43, 20.6], [55, 19.6], [61, 17.5], [67, 13.5], [72, 8.5], [77, 4.5], [82, 1.5], [87, 0], [97, 0], [140, 0]],
     "middleByX": [[0, 40], [22, 40.3], [34, 41.8], [46, 45.0], [59, 48.5], [71, 51.0], [81, 48.0], [91, 37.0], [97, 30], [140, 30]],
     "halfBandMm": 10.0,
     "fadeUpMm": 34.0,
