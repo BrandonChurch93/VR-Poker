@@ -9,7 +9,9 @@
 //   - no point of a sleeve stands above the height of the seat's eyes,
 //   - each elbow stands 0.20 m or more below them, on its own side of the middle: the elbow the solve gives, and the
 //     place a forearm's length up the sleeve as it is drawn,
-//   - the sleeve as it is drawn runs to the elbow the solve gives,
+//   - the left sleeve as it is drawn runs to the elbow the solve gives; the right, drawn on the mean line of this tick
+//     and the seven before it (ruling B866, 1), stands no farther off it than the farthest of those ticks' own lines,
+//   - the drawn sleeve's line turns no more than 15 degrees in one tick (ruling B732, 5),
 //   - with the wrist inside the arm's reach by more than the fade, the upper arm and the forearm are their own lengths.
 // And for a player in a headset alike: the same for wrists anywhere a hand can be, turned any way.
 import { describe, expect, it } from "vitest";
@@ -17,7 +19,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandSide, Pose, Quat, Vec3 } from "../src/core/world";
 import { dist, dot, norm, rot, sub } from "../src/hands/math";
-import { SLEEVE, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveEnd } from "../src/hands/sleeve";
+import { SLEEVE, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveAimDrawn, sleeveEnd } from "../src/hands/sleeve";
 
 const SEEDS = [1987, 2, 5, 9];
 const TICKS = 9300;
@@ -27,21 +29,25 @@ const SIDES: HandSide[] = ["left", "right"];
 const sx = (side: HandSide) => (side === "left" ? -1 : 1);
 const deg = (r: number) => (r * 180) / Math.PI;
 const REACH = SLEEVE.upperArmM + SLEEVE.forearmM;
-/** The most a sleeve's line may turn in one tick, degrees (measured before the solve: left 3.3, right 43.9). */
-const TURN_A_TICK_DEG: Record<HandSide, number> = { left: 9, right: 35 };
+/**
+ * The most a sleeve's line as it is drawn may turn in one tick, degrees (ruling B732, 5: 15). Measured before the
+ * solve: left 3.3, right 43.9; with the solve: left 8.0, right 31.0; with the right sleeve drawn on the mean line of
+ * eight ticks (ruling B866, 1; sleeve.ts, SLEEVE.easeTicks): right 13.7.
+ */
+const TURN_A_TICK_DEG: Record<HandSide, number> = { left: 9, right: 15 };
 
 interface Arm { elbow: Vec3; drawnElbow: Vec3; line: Vec3; sleeveTopY: number; offDeg: number; fromShoulderM: number; lifted: number }
-/** One arm as the game draws it for a wrist. */
-const armOf = (side: HandSide, wrist: Pose): Arm => {
+/** One arm as the game draws it for a wrist, told the same wrist on the ticks `before` (the nearest first), as a frame is (FrameInfo.wristsBefore). */
+const armOf = (side: HandSide, wrist: Pose, before: readonly Pose[] = []): Arm => {
   const e = elbowFor(side, wrist);
-  const aim = sleeveAim(side, wrist);
+  const aim = sleeveAimDrawn(side, wrist, before);
   const end = sleeveEnd(wrist, aim);
   const line = norm(sub(end.middle, wrist.p));
   // the sleeve's points: the rim of its end, and the same rim at the wrist (the cuff is narrower)
   let sleeveTopY = -Infinity;
   for (const p of end.rim) sleeveTopY = Math.max(sleeveTopY, p[1], p[1] - line[1] * SLEEVE.endM);
   // and the upper-arm piece as it is drawn, turned at the elbow toward the shoulder (ruling B732, 3): the rim of its end
-  for (const p of armEnd(side, wrist).rim) sleeveTopY = Math.max(sleeveTopY, p[1]);
+  for (const p of armEnd(side, wrist, config, 24, SLEEVE.endM, before).rim) sleeveTopY = Math.max(sleeveTopY, p[1]);
   const drawnElbow: Vec3 = [wrist.p[0] + line[0] * SLEEVE.forearmM, wrist.p[1] + line[1] * SLEEVE.forearmM, wrist.p[2] + line[2] * SLEEVE.forearmM];
   const offDeg = deg(Math.acos(Math.max(-1, Math.min(1, dot(line, norm(sub(e.elbow, wrist.p)))))));
   return { elbow: e.elbow, drawnElbow, line, sleeveTopY, offDeg, fromShoulderM: dist(wrist.p, shoulderOf(side)), lifted: e.lifted };
@@ -60,6 +66,7 @@ describe("the player's arms: the forearm runs to an elbow solved from a shoulder
   it("at every tick of hand.whole on seeds 1987, 2, 5 and 9, both arms: no point of a sleeve above the eyes, each elbow 0.20 m or more below them on its own side, the sleeve run to the solved elbow", { timeout: 120_000 }, () => {
     const worst = { top: -Infinity, topAt: "", elbow: -Infinity, elbowAt: "", drawn: -Infinity, drawnAt: "", near: Infinity, nearAt: "", off: 0, offAt: "", bone: 0, boneAt: "" };
     const bad: string[] = [];
+    const note0 = (what: string) => { if (bad.length < 12) bad.push(what); };
     const count = { top: 0, elbow: 0, drawn: 0, side: 0, off: 0, bone: 0, turn: 0 };
     // the most the sleeve's line turns in one tick (a sixtieth of a second), each arm: the right hand turns the fan
     // over at 18 degrees a tick, the left pinches at 8
@@ -73,8 +80,14 @@ describe("the player's arms: the forearm runs to an elbow solved from a shoulder
         for (const side of SIDES) {
           const wr = w.hands[side].wrist;
           const wrist: Pose = { p: [...wr.p] as Vec3, q: [...wr.q] as Quat };
-          const a = armOf(side, wrist);
+          // the arm as the page draws it: with the wrists of the seven ticks before, kept by the night as it steps
+          const earlier = night.wristsBefore().map((row) => row[side]);
+          const a = armOf(side, wrist, earlier);
           const at = `seed ${seed} ${side} tick ${t}`;
+          // an eased sleeve stands among the solved lines of its eight ticks: no farther off this tick's than the farthest of them
+          let offBar = 0.01;
+          if (SLEEVE.easedSides.includes(side)) for (const was of earlier) offBar = Math.max(offBar, 0.01 + deg(Math.acos(Math.max(-1, Math.min(1, dot(norm(sub(elbowFor(side, was).elbow, was.p)), norm(sub(a.elbow, wrist.p))))))));
+          if (earlier.length < Math.min(t, SLEEVE.easeTicks - 1)) note0(`${at}: the night kept ${earlier.length} ticks' wrists`);
           if (a.sleeveTopY > worst.top) { worst.top = a.sleeveTopY; worst.topAt = at; }
           if (a.elbow[1] > worst.elbow) { worst.elbow = a.elbow[1]; worst.elbowAt = at; }
           if (a.drawnElbow[1] > worst.drawn) { worst.drawn = a.drawnElbow[1]; worst.drawnAt = at; }
@@ -94,7 +107,7 @@ describe("the player's arms: the forearm runs to an elbow solved from a shoulder
           if (a.elbow[1] > EYE_Y - ELBOW_BELOW_EYES_M) note("elbow", `the solved elbow at ${a.elbow[1].toFixed(3)} m, ${(EYE_Y - a.elbow[1]).toFixed(3)} below the eyes (bar ${ELBOW_BELOW_EYES_M})`);
           if (a.drawnElbow[1] > EYE_Y - ELBOW_BELOW_EYES_M) note("drawn", `a forearm's length up the drawn sleeve at ${a.drawnElbow[1].toFixed(3)} m, ${(EYE_Y - a.drawnElbow[1]).toFixed(3)} below the eyes (bar ${ELBOW_BELOW_EYES_M})`);
           if (!(near > 0)) note("side", `the elbow ${near.toFixed(3)} m from the middle on its own side`);
-          if (a.offDeg > 0.01) note("off", `the drawn sleeve ${a.offDeg.toFixed(1)} degrees off the line to the solved elbow`);
+          if (a.offDeg > offBar) note("off", `the drawn sleeve ${a.offDeg.toFixed(1)} degrees off the line to the solved elbow (bar ${offBar.toFixed(2)})`);
           if (a.fromShoulderM <= REACH - SLEEVE.reachFadeM) {
             const bone = Math.max(Math.abs(dist(a.elbow, shoulderOf(side)) - SLEEVE.upperArmM), Math.abs(dist(a.elbow, wrist.p) - SLEEVE.forearmM));
             if (bone > worst.bone) { worst.bone = bone; worst.boneAt = at; }

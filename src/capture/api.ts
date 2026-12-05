@@ -12,7 +12,7 @@ import { buildPhase0Scene, type AssetSet, type Phase0Scene } from "../scenes/pha
 import { Phase0Sim, makeTake } from "../scenes/phase0/sim";
 import { scriptedSource, cleanScript, type ScriptRow } from "../core/inputs";
 import { browserStore, loadMemory, saveMemory } from "../core/storage";
-import { stillInputs, type InputSource, type Inputs, type Mode, type World } from "../core/world";
+import { stillInputs, type InputSource, type Inputs, type Mode, type World, type WristsAt } from "../core/world";
 import { headsetSource, type HeadsetSource } from "../core/headset";
 import { useHeadsetGrade } from "../core/headsetgrade";
 import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hands";
@@ -27,7 +27,7 @@ import { gradeNumbers } from "../world";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
-import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
+import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, wristsBeforeAt, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
 
 export type { Mode };
 /** The modes of kit/05. `probe` and `face` are stubs in Phase 2: they say so and show the game. */
@@ -216,14 +216,14 @@ export const createStage = (o: StageOptions) => {
   };
 
   /** Draws one frame of the game: every system's draw() for every sample, each at its place in the open shutter. */
-  const drawGame = (game: { world: World; sceneTick: number; next: World | null; frame: number }, viewName: string | null) => {
+  const drawGame = (game: { world: World; sceneTick: number; next: World | null; frame: number; wristsBefore?: readonly WristsAt[] }, viewName: string | null) => {
     const g = gameScene;
     if (!g) throw new Error("The game's scene is not built yet: wait for vrPoker.ready.");
     const world = game.world;
     const named: ViewNumbers | null = free ? { from: free.place, aim: free.aim, up: [0, 1, 0], fovDegrees: free.fieldOfView } : viewName && g.views[viewName] ? g.views[viewName] : null;
     g.aim(named, world, width / height);
     const samples = config.tiers[tier].samples;
-    const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
+    const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions, wristsBefore: game.wristsBefore };
     g.draw(world, info);
     let unpaint = g.paint(diagnostic);
     const turn = Math.max(0, Math.floor(world.tick / ticksPerFrame(clock)));
@@ -259,7 +259,7 @@ export const createStage = (o: StageOptions) => {
     const g = gameScene;
     if (!g) return;
     g.aim(null, world, width / height);
-    g.draw(world, { tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic, captions });
+    g.draw(world, { tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic, captions, wristsBefore: night?.wristsBefore() });
     const unpaint = g.paint(diagnostic);
     renderer.info.reset();
     renderer.render(g.scene, g.camera);
@@ -275,7 +275,9 @@ export const createStage = (o: StageOptions) => {
       // A capture's frame has a number; a live or autopilot frame has -1 (src/core/world.ts, FrameInfo).
       const frame = worldTake ? Math.floor(tick / ticksPerFrame(clock)) : o.mode === "capture" ? Math.floor(game.world.tick / ticksPerFrame(clock)) : -1;
       const next = worldTake && Math.floor(tick) + 1 <= worldTake.ticks ? worldAt(worldTake, Math.floor(tick) + 1) : null;
-      drawGame({ ...game, next, frame }, viewName);
+      // The wrists of the ticks before this one, for the hands' drawing: read from the take, or kept by the night as it steps.
+      const wristsBefore = worldTake ? wristsBeforeAt(worldTake, Math.floor(tick)) : night?.wristsBefore();
+      drawGame({ ...game, next, frame, wristsBefore }, viewName);
       return;
     }
     const s = stage;

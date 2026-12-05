@@ -100,6 +100,19 @@ file added. `tests/hands.upper-arm.test.ts` holds it on both tiers. Standing fau
 thinned, so the arm's shadow keeps its end; the cloth is drawn on both sides, so where the near wall is thinned the
 inside of the far wall shows through it.
 
+The sleeve's ease (ruling B866 (1); Dec 5, 2026). The solved elbow swings as far as 31.0 degrees in one tick when a
+hand turns over (the right sleeve, a look after a show). The right sleeve is drawn on the mean of the solved lines of
+its tick and the seven before it (`SLEEVE.easeTicks`, `sleeveAimDrawn` and `armAimDrawn` of `src/hands/sleeve.ts`):
+13.7 degrees a tick at the most over the four nights, 0 arm-ticks over 15 (`tests/hands.arm.test.ts`). The seven
+earlier ticks' wrists come in the frame (`FrameInfo.wristsBefore` of `src/core/world.ts`): a capture reads them from
+the take (`wristsBeforeAt` of `src/capture/worldtake.ts`), and in live play the night keeps them as it steps
+(`keepWrists`, called from the engine's `after`). Nothing of it is in the world's state, and a still at T is the same
+arm whether T was reached by the whole night, from the take alone, or stepped from T - 8
+(`tests/hands.ease.test.ts`). The left sleeve is drawn on its own tick's line (8.0 degrees at the most), so the
+watch's seat on it is where the words' watch reckons it. Standing: while the right hand turns over, the drawn sleeve
+trails the solved one by as much as 60.3 degrees for a few ticks, and the wrist's whole bend is 83.3 degrees at the
+most there, against 70.7 on the solved line (both measured with the list read).
+
 The button (ruling B575 (3)): what a fingertip presses is `watchButton(wrist)` of `src/hands/watch-seat.ts`, the
 middle of the watch's top (3.0 mm off the seat, 0.9 mm over the face's middle), in the left wrist's frame for that
 wrist's pose, with the way out of the face. `handsTuning.watchButton` is the same place with the sleeve straight and

@@ -21,6 +21,6 @@ export { handsTuning } from "./tuning";
 export { HAND, JOINT, handPoints, jointsOf } from "./skeleton";
 export { captureClayHandRest, isRoughHand, poseClayHand, showClayWatch, disposeClayHandRig, CLAY_FINGERS, type ClayHandRig } from "./clay-pose";
 export { WATCH_SEAT, watchSeat, watchButton, pageWatchDrawn } from "./watch-seat";
-export { SLEEVE, SLEEVE_STRAIGHT, armAim, armEnd, elbowFor, elbowOf, shoulderOf, sidewaysBend, sleeveAim, sleeveEnd, type ArmAim } from "./sleeve";
+export { SLEEVE, SLEEVE_STRAIGHT, armAim, armAimDrawn, armEnd, elbowFor, elbowOf, shoulderOf, sidewaysBend, sleeveAim, sleeveAimDrawn, sleeveEnd, type ArmAim } from "./sleeve";
 export * from "./table-port";
 export * from "./watch";

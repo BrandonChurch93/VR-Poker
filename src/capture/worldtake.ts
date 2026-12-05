@@ -10,7 +10,7 @@ import { createRandom } from "../core/random";
 import { makeSystems, type SystemSet } from "../core/systems";
 import { clockNumbers } from "../core/config";
 import type { ClockNumbers } from "../core/tick";
-import type { Mode, SoundEvent, World } from "../core/world";
+import { WRISTS_BEFORE, keepWrists, type Mode, type SoundEvent, type WristsAt, type World } from "../core/world";
 import { freshDeck } from "../game/cards";
 import type { Card } from "../game/events";
 import { gameNumbers } from "../game/numbers";
@@ -56,6 +56,8 @@ export interface StartedNight {
   notes: string[];
   /** Gives the night its inputs. In a night played by hands these are the inputs while autoplay is off. */
   setSource(source: InputSource): void;
+  /** The two wrists of the ticks just before the world's own, the nearest first, kept as the night steps from the preset's start (FrameInfo.wristsBefore). */
+  wristsBefore(): WristsAt[];
 }
 
 /** A deck that deals the player the given cards on the first deal; the other cards come from the night's seed. */
@@ -104,6 +106,8 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
       soundingSpan: o.soundingSpan,
     });
     const memory = o.memory ?? preset.memory;
+    // For drawing alone: the wrists of the last ticks (src/core/world.ts, keepWrists), counted from the preset's start as a take's are.
+    let kept = keepWrists();
     const engine = createEngine({
       seed,
       mode,
@@ -116,6 +120,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
         if (memory) world.talk.memory = { ...memory, heard: [...memory.heard] };
         if (o.captions !== undefined) world.ui.captionsOn = o.captions;
       },
+      after: (world) => kept.note(world),
     });
     // A night played by hands: while autoplay is on, the made-up player's scripted hands are the inputs;
     // while it is off, whatever source is given (the script's rows, the page's).
@@ -131,7 +136,9 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
       engine.step(1);
       reached = preset.reached!(engine.world);
     }
-    return { engine, set, reached, setSource };
+    kept = keepWrists();
+    kept.note(engine.world);
+    return { engine, set, reached, setSource, wristsBefore: () => kept.before(engine.world) };
   };
 
   let seed = forTake?.ownSeed && preset.seed !== undefined ? preset.seed : (o.seed ?? preset.seed ?? config.seed);
@@ -143,7 +150,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
     made = make(seed);
   }
   if (!made.reached) notes.push(`VR Poker: the night of seed ${seed} never comes to ${name}; it stands at the night's end.`);
-  const { engine, set, setSource } = made;
+  const { engine, set, setSource, wristsBefore } = made;
   engine.world.hands.autoplay = autoplay;
   const startTick = engine.world.tick;
   if (o.line && !set.talk.say(engine.world, engine.ctx, o.line)) notes.push(`VR Poker: line=${o.line} is no row of script/lines.json that a man says; no line is played.`);
@@ -166,7 +173,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
       },
     });
   } else setSource(scripted);
-  return { engine, set, preset: name, seed, startTick, autoplay, notes, setSource };
+  return { engine, set, preset: name, seed, startTick, autoplay, notes, setSource, wristsBefore };
 };
 
 // ---- the take ----
@@ -266,6 +273,17 @@ export const makeWorldTake = (o: TakeOptions = {}): WorldTake => {
     disturbances,
     standIns: [...night.set.standIns],
   };
+};
+
+/** The two wrists as they stood on the ticks before `t` ticks into the take, the nearest first, read from the take alone (FrameInfo.wristsBefore). */
+export const wristsBeforeAt = (take: WorldTake, t: number): WristsAt[] => {
+  const at = Math.min(take.ticks, Math.max(0, Math.floor(t)));
+  const out: WristsAt[] = [];
+  for (let k = 1; k <= WRISTS_BEFORE && at - k >= 0; k++) {
+    const hands = latest(take.slices.hands, at - k) as World["hands"];
+    out.push({ left: hands.left.wrist, right: hands.right.wrist });
+  }
+  return out;
 };
 
 /** The take as a file's text. The same options give the same text, byte for byte. */

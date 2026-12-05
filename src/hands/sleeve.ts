@@ -50,6 +50,18 @@ export const SLEEVE = {
    * picture is cloth that gives out, with no edge and no cap.
    */
   thinM: 0.1,
+  /**
+   * The drawn sleeve does not jump (ruling B866, 1). The solved elbow can swing far in one tick as a hand turns over
+   * (31.0 degrees at the most over four nights, the right sleeve at a look after a show), so the right sleeve is
+   * drawn on the mean of the solved lines of this tick and the easeTicks - 1 before it (FrameInfo.wristsBefore, which
+   * a capture reads from the take and the page keeps in live play). The world's state has no part in it: the same
+   * frame is drawn whether the night was stepped all the way or only from easeTicks ticks before. Measured over
+   * every tick of the four nights by window (tests/hands.arm.test.ts holds 15 degrees): 1 tick 31.0, 4 ticks 17.7,
+   * 5 ticks 16.8, 6 ticks 16.1, 8 ticks 13.7 degrees. The left sleeve is drawn on its solved line as before (8.0
+   * degrees at the most), so the watch's seat on it (watch-seat.ts) is where the words' watch reckons it.
+   */
+  easeTicks: 8,
+  easedSides: ["right"] as readonly HandSide[],
   /** The elbow is never nearer the height of the eyes than this (the ruling's 0.20 m and 5 mm), nor nearer the middle of the table than elbowOwnSideM, metres (ruling B650, 2). */
   elbowBelowEyesM: 0.205,
   elbowOwnSideM: 0.02,
@@ -251,7 +263,48 @@ const add3 = (p: Vec3, line: Vec3, by: number): Vec3 => [p[0] + line[0] * by, p[
  */
 export const sleeveAim = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config): Pose => {
   if (!wrist.p.every(Number.isFinite) || !wrist.q.every(Number.isFinite)) return SLEEVE_STRAIGHT;
+  return aimAlong(wrist, sub(elbowFor(side, wrist, c).elbow, wrist.p));
+};
+
+/** The solved sleeve's line in the room for one wrist: from the wrist toward the elbow, one long; null where there is none. */
+const sleeveLine = (side: HandSide, wrist: Pose, c: ShowcaseConfig): Vec3 | null => {
+  if (!wrist?.p?.every?.(Number.isFinite) || !wrist?.q?.every?.(Number.isFinite)) return null;
   const toElbow = sub(elbowFor(side, wrist, c).elbow, wrist.p);
+  return toElbow.every(Number.isFinite) && len(toElbow) >= 1e-6 ? norm(toElbow) : null;
+};
+
+/**
+ * The forearm the sleeve is DRAWN with (SLEEVE.easeTicks): for an eased side, aimed along the mean of the solved
+ * lines of this tick's wrist and of the wrists `before` it (the nearest first; no more than easeTicks - 1 are read).
+ * With none before, or for a side that is not eased, it is sleeveAim itself. A pure reckoning of what it is given.
+ */
+export const sleeveAimDrawn = (side: HandSide, wrist: Pose, before: readonly Pose[] | undefined, c: ShowcaseConfig = config): Pose => {
+  if (!before || before.length === 0 || !SLEEVE.easedSides.includes(side)) return sleeveAim(side, wrist, c);
+  const now = sleeveLine(side, wrist, c);
+  if (!now) return sleeveAim(side, wrist, c);
+  const mean: Vec3 = [now[0], now[1], now[2]];
+  for (const was of before.slice(0, SLEEVE.easeTicks - 1)) {
+    const line = sleeveLine(side, was, c);
+    if (!line) continue;
+    mean[0] += line[0];
+    mean[1] += line[1];
+    mean[2] += line[2];
+  }
+  if (len(mean) < 1e-6) return sleeveAim(side, wrist, c);
+  // the mean line stands at this tick's wrist, which may have risen since: the place a forearm up it is kept as far
+  // below the eyes as the solved elbow is (SLEEVE.elbowBelowEyesM), by tipping the line down on its own heading
+  const line = norm(mean);
+  const most = (c.seat.eyeHeightM - SLEEVE.elbowBelowEyesM - wrist.p[1]) / SLEEVE.forearmM;
+  const flat = Math.hypot(line[0], line[2]);
+  if (line[1] > most && most > -1 && flat > 1e-9) {
+    const along = Math.sqrt(1 - most * most) / flat;
+    return aimAlong(wrist, [line[0] * along, most, line[2] * along]);
+  }
+  return aimAlong(wrist, line);
+};
+
+/** The forearm in the hand's own frame that points the sleeve from the wrist along `toElbow`, a line in the room. */
+const aimAlong = (wrist: Pose, toElbow: Vec3): Pose => {
   if (!toElbow.every(Number.isFinite) || len(toElbow) < 1e-6) return SLEEVE_STRAIGHT;
   const want = rot(qConj(wrist.q), norm(toElbow));
   if (!want.every(Number.isFinite)) return SLEEVE_STRAIGHT;
@@ -315,9 +368,13 @@ export const armAim = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config, 
   return { forearm, elbow: about(turn / 2), upper: about(turn) };
 };
 
-/** The upper-arm piece's end cap in the room (the sleeve's far end as built, turned at the elbow): its middle and `n` points round its rim. With `endM`, the ring that far up the arm from the wrist instead. */
-export const armEnd = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config, n = 24, endM: number = SLEEVE.endM): { middle: Vec3; rim: Vec3[]; elbow: Vec3 } => {
-  const aim = armAim(side, wrist, c);
+/** The whole arm as it is drawn: armAim on the drawn forearm (sleeveAimDrawn), with the wrists `before` this tick's. */
+export const armAimDrawn = (side: HandSide, wrist: Pose, before: readonly Pose[] | undefined, c: ShowcaseConfig = config): ArmAim =>
+  before && before.length > 0 && SLEEVE.easedSides.includes(side) ? armAim(side, wrist, c, sleeveAimDrawn(side, wrist, before, c)) : armAim(side, wrist, c);
+
+/** The upper-arm piece's end cap in the room (the sleeve's far end as built, turned at the elbow): its middle and `n` points round its rim. With `endM`, the ring that far up the arm from the wrist instead; with the wrists `before`, the arm as drawn (armAimDrawn). */
+export const armEnd = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config, n = 24, endM: number = SLEEVE.endM, before?: readonly Pose[]): { middle: Vec3; rim: Vec3[]; elbow: Vec3 } => {
+  const aim = armAimDrawn(side, wrist, before, c);
   const at = (pose: Pose, local: Vec3): Vec3 => {
     const inHand = rot(pose.q, local);
     const inRoom = rot(wrist.q, [inHand[0] + pose.p[0], inHand[1] + pose.p[1], inHand[2] + pose.p[2]]);

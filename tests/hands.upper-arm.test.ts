@@ -209,11 +209,13 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
         for (const side of SIDES) {
           const wr = w.hands[side].wrist;
           const wrist: Pose = { p: [...wr.p] as Vec3, q: [...wr.q] as Quat };
-          const end = armEnd(side, wrist);
+          // the arm as the page draws it: told the wrists of the seven ticks before (the right sleeve's ease, B866, 1)
+          const earlier = night.wristsBefore().map((row) => row[side]);
+          const end = armEnd(side, wrist, config, 24, SLEEVE.endM, earlier);
           // the thinned cloth: rings from where it begins to thin up to the cap
           const rings: Vec3[] = [];
           // (the piece is stiff from where it thins to its end: the rings between lie on the lines from one to the other)
-          const from = armEnd(side, wrist, config, 12, SLEEVE.endM - SLEEVE.thinM).rim;
+          const from = armEnd(side, wrist, config, 12, SLEEVE.endM - SLEEVE.thinM, earlier).rim;
           for (let r = 0; r < RINGS; r++) {
             const k = r / RINGS;
             from.forEach((a, i) => {
