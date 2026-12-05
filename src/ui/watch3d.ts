@@ -10,10 +10,10 @@ import { watchFaceCard } from "./cards";
 import { helpOnWrist } from "./help";
 
 /** Left-wrist local placement seated directly on the wrist cuff edge beneath the folded help card's paper crease. */
-const WATCH_LOCAL_POS = new THREE.Vector3(-0.002, 0.025, -0.008);
+export const WATCH_LOCAL_POS = new THREE.Vector3(-0.002, 0.025, -0.008);
 
-/** Procedural shaded pebble-leather texture with cream saddle stitching along both edges (deterministic, no DOM). */
-const makeStitchedLeatherTexture = (): THREE.DataTexture => {
+/** Raw RGBA pixels (top row first) for the stitched leather strap, shared by film and rough-tier atlas. */
+export const makeStitchedLeatherPixels = (): { width: number; height: number; data: Uint8ClampedArray } => {
   const w = 128;
   const h = 128;
   const data = new Uint8ClampedArray(w * h * 4);
@@ -58,6 +58,12 @@ const makeStitchedLeatherTexture = (): THREE.DataTexture => {
       data[i + 3] = 255;
     }
   }
+  return { width: w, height: h, data };
+};
+
+/** Procedural shaded pebble-leather texture with cream saddle stitching along both edges (deterministic, no DOM). */
+const makeStitchedLeatherTexture = (): THREE.DataTexture => {
+  const { width: w, height: h, data } = makeStitchedLeatherPixels();
   const tex = new THREE.DataTexture(data, w, h, THREE.RGBAFormat, THREE.UnsignedByteType);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = THREE.RepeatWrapping;
