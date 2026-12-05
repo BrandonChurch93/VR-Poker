@@ -455,6 +455,7 @@ export const SAL_FLAT_TABLE_ACTIONS: ReadonlySet<string> = new Set([
   "sip",
   "fold",
   "push the pot",
+  "serve",
 ]);
 
 /** Puppet steps over which BuiltSal blends across action transitions / mid-clip interrupts (matches `TRANSITION_BLEND_STEPS`). */

@@ -10,6 +10,7 @@
 // (the face on its own step), so frames may be drawn in any order and twice.
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
+import type { ShopServe, Thing } from "../../../core/world";
 import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
@@ -20,6 +21,7 @@ import { aheadOf, frameOf, poseOf } from "../puppet/pose";
 import cigarSteps from "./cigar.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, type CigarStepsRow, type Now } from "./played";
+import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
 
@@ -287,6 +289,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const EMBER_HOT = new THREE.Color(1.0, 0.22, 0.02);
   const headRest = new THREE.Quaternion();
   const wristGuard = makeWristGuard(options.body);
+  const serveRig = makeServeRig(root, body);
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
   root.getWorldQuaternion(_man);
@@ -302,6 +305,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const feltY = c.seat.tableHeightM;
   const railY = feltY + 0.012;
   const blendArms = (["L", "R"] as const).map((side) => ({
+    side,
     arm: options.body.getObjectByName(`upper_arm_${side}`) ?? null,
     probes: [
       body.holds[side],
@@ -309,10 +313,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     ],
     tips: bones.filter((b) => new RegExp(`^(?:index|middle|ring|little|thumb)_3_${side}$`).test(b.name)),
   }));
-  const liftBlendClearance = (): void => {
+  const liftBlendClearance = (onlySide?: "L" | "R"): void => {
     root.updateMatrixWorld(true);
-    for (const { arm, probes, tips } of blendArms) {
-      if (!arm) continue;
+    for (const { side, arm, probes, tips } of blendArms) {
+      if (!arm || (onlySide && side !== onlySide)) continue;
       for (let iter = 0; iter < 4; iter++) {
         let maxDip = 0;
         let worstX = 0;
@@ -701,6 +705,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     root.updateMatrixWorld(true);
     order.push("action");
+    // 1b. Sal's shop serve (B368): compute pure target & lean from `(world.shop.serve, world.things, tick)`
+    // and apply the forward spine lean before `faceAt` so his head/eyes track from the leaned torso.
+    let servePlan: ServePlan | null = null;
+    if (!play && s.action === "serve") {
+      const shopServe = (safeWorld as { shop?: { serve?: ShopServe | null } }).shop?.serve ?? null;
+      const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
+      if (shopServe) {
+        servePlan = servePlanAt(shopServe, worldThings, safeTick, c, serveRig.measureRestShoulders(), serveRig.palmReachM);
+        if (servePlan) serveRig.applyLean(servePlan.leanRad);
+      }
+    }
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
     // the bone `head` faces and its up as the action left them.
     let face = o.face;
@@ -780,6 +795,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     order.push("shoulders");
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)));
     order.push("breath");
+    if (servePlan) {
+      serveRig.applyArm(servePlan, () => wristGuard.apply());
+      // Keep the resting non-serving hand above the felt/rail as the spine leans forward,
+      // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
+      const offSide = servePlan.side === "L" ? "R" : "L";
+      liftBlendClearance(offSide);
+      if (!servePlan.underTable && !servePlan.carrying) liftBlendClearance(servePlan.side);
+      order.push("serve");
+    }
     root.updateMatrixWorld(true);
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     if (cigarGlide && own && own.heldBy === null) {

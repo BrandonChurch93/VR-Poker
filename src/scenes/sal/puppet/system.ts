@@ -432,6 +432,24 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
       s.cards = cards;
     }
+    // Sal's shop serve (B368): keyed on `world.shop.serve`. Game actions (`musts`) always take precedence
+    // and can cut `"serve"` at any tick; when Sal is free and a serve is active, he runs `"serve"` until
+    // `world.shop.serve` clears.
+    if (me === "Sal") {
+      const shopServe = world.shop?.serve ?? null;
+      if (shopServe) {
+        if (s.action === "serve") {
+          if (s.actionUntil <= T) s.actionUntil = T + k;
+          if (s.args[0] !== shopServe.uid || s.args[1] !== shopServe.phase) {
+            s.args = [shopServe.uid, shopServe.phase];
+          }
+        } else if (musts.length === 0 && free) {
+          start(s, "serve", [shopServe.uid, shopServe.phase], T, world, ctx, k);
+        }
+      } else if (s.action === "serve") {
+        start(s, "idle", [], T, world, ctx, k);
+      }
+    }
     // A man does not speak with the glass or his hand at his mouth (the lead's ruling B231, a trial, and his
     // word of Dec 2, 2026, 2:27 PM MT). On the puppet step a line of his own starts while a sip, a puff with
     // the hand or a peanut he picked himself still runs, it is cut as an action of the game cuts it (above):

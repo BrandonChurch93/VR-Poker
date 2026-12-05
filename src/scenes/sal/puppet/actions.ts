@@ -715,6 +715,18 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
       { at: 0.9, open: 0.3 },
     ],
   },
+  serve: {
+    kind: "react",
+    seconds: fixed(4.0),
+    variants: 1,
+    look: "You",
+    keys: (_v, _a, ch) => [
+      { at: 0.1, L: R("line", 0.06), lean: 0.06 * ch.gesture },
+      { at: 0.4, L: R("restL", -0.18, -0.06, -0.04), lean: 0.08 * ch.gesture },
+      { at: 0.78, L: R("pot", 0.04), lean: 0.16 * ch.gesture },
+      { at: 1, L: R("restL"), lean: 0 },
+    ],
+  },
 };
 /**
  * The action table. An action he picks on his own takes the seconds of the performance drawn for it, when the
