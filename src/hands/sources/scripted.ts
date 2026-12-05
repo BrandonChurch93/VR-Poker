@@ -293,13 +293,16 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     skipped,
     at(tick: number, world: Readonly<World>): Inputs {
       // stepped once per tick, in order; asking again for the same tick gives the same answer
-      while (s.tick < tick) {
-        s.tick++;
-        stepOnce(world);
+      if (Number.isFinite(tick) && tick >= 0 && tick <= 1e9) {
+        const targetTick = Math.floor(tick);
+        while (s.tick < targetTick) {
+          s.tick++;
+          stepOnce(world);
+        }
       }
       // the head looks along its own -z with its -y down: the same frame as a hand's wrist
       const q = headTurn();
-      return { tick, head: { p: headAt, q: tidyQ(q) }, hands: { left: input("left"), right: input("right") }, presses: [] };
+      return { tick: Math.max(0, s.tick), head: { p: headAt, q: tidyQ(q) }, hands: { left: input("left"), right: input("right") }, presses: [] };
     },
     add(more) {
       steps.push(...more);

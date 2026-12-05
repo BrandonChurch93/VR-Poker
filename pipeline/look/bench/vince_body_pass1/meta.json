@@ -1,0 +1,136 @@
+{
+  "pass": "vince_body_pass1",
+  "code_commit": "df7fa52ec3d2fc5295d7381b9b336612c0308153",
+  "dirty": false,
+  "addendum_015_clean_tree": true,
+  "standin_head_only": true,
+  "references_verified": "15 OK (sha256sum -c MANIFEST.sha256)",
+  "sheets": {
+    "standing_beside_P2.png": {
+      "Approved P2 (unstretched)": {
+        "src": [
+          2400,
+          1792
+        ],
+        "dst": [
+          964,
+          720
+        ],
+        "sx": 0.401667,
+        "sy": 0.401786
+      },
+      "Built Vince: Front (film)": {
+        "src": [
+          640,
+          860
+        ],
+        "dst": [
+          536,
+          720
+        ],
+        "sx": 0.8375,
+        "sy": 0.837209
+      },
+      "Built Vince: Side (film)": {
+        "src": [
+          640,
+          860
+        ],
+        "dst": [
+          536,
+          720
+        ],
+        "sx": 0.8375,
+        "sy": 0.837209
+      },
+      "Built Vince: Back (film)": {
+        "src": [
+          640,
+          860
+        ],
+        "dst": [
+          536,
+          720
+        ],
+        "sx": 0.8375,
+        "sy": 0.837209
+      }
+    },
+    "seated_beside_V1_V3.png": {
+      "Approved V1 Vince crop (sx==sy)": {
+        "src": [
+          1142,
+          1224
+        ],
+        "dst": [
+          597,
+          640
+        ],
+        "sx": 0.522767,
+        "sy": 0.522876
+      },
+      "Seated Vince: V1 angle (film)": {
+        "src": [
+          720,
+          720
+        ],
+        "dst": [
+          640,
+          640
+        ],
+        "sx": 0.888889,
+        "sy": 0.888889
+      },
+      "Approved V3 Vince (sx==sy)": {
+        "src": [
+          2285,
+          1530
+        ],
+        "dst": [
+          956,
+          640
+        ],
+        "sx": 0.418381,
+        "sy": 0.418301
+      },
+      "Seated Vince: V3 angle (film)": {
+        "src": [
+          720,
+          720
+        ],
+        "dst": [
+          640,
+          640
+        ],
+        "sx": 0.888889,
+        "sy": 0.888889
+      },
+      "Seated Vince: Front (film)": {
+        "src": [
+          720,
+          720
+        ],
+        "dst": [
+          640,
+          640
+        ],
+        "sx": 0.888889,
+        "sy": 0.888889
+      }
+    },
+    "actions_contact_sheet.png": {
+      "grid": "4x2",
+      "cell_px": 440,
+      "actions": [
+        "vince.action.idle-at-the-table.1",
+        "vince.action.push-a-bet.1",
+        "vince.action.call.1",
+        "vince.action.raise.1",
+        "vince.action.check.1",
+        "vince.action.fold.1",
+        "vince.action.sip.1",
+        "vince.action.laugh.1"
+      ]
+    }
+  }
+}

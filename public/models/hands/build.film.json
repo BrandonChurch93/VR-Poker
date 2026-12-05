@@ -1,0 +1,80 @@
+{
+  "level": "film",
+  "seed": 1987,
+  "hands": [
+    {
+      "side": "left",
+      "level": "film",
+      "file": "public/models/hands/left-hand.film.glb",
+      "bytes": 9351456,
+      "kb": 9132.3,
+      "totalTris": 142684,
+      "meshCount": 7,
+      "boneCount": 25,
+      "skinningWarnings": 0,
+      "perMesh": {
+        "left_hand_clay": {
+          "verts": 66825,
+          "tris": 133646
+        },
+        "left_hand_nails": {
+          "verts": 990,
+          "tris": 1960
+        },
+        "left_denim_cuff": {
+          "verts": 2907,
+          "tris": 5654
+        },
+        "left_cuff_button": {
+          "verts": 312,
+          "tris": 612
+        },
+        "left_watch_strap": {
+          "verts": 148,
+          "tris": 288
+        },
+        "left_watch_case": {
+          "verts": 260,
+          "tris": 492
+        },
+        "left_watch_dial": {
+          "verts": 33,
+          "tris": 32
+        }
+      },
+      "seconds": 9.87,
+      "blender": "5.3.0"
+    },
+    {
+      "side": "right",
+      "level": "film",
+      "file": "public/models/hands/right-hand.film.glb",
+      "bytes": 8951516,
+      "kb": 8741.7,
+      "totalTris": 141524,
+      "meshCount": 4,
+      "boneCount": 25,
+      "skinningWarnings": 0,
+      "perMesh": {
+        "right_hand_clay": {
+          "verts": 66651,
+          "tris": 133298
+        },
+        "right_hand_nails": {
+          "verts": 990,
+          "tris": 1960
+        },
+        "right_denim_cuff": {
+          "verts": 2907,
+          "tris": 5654
+        },
+        "right_cuff_button": {
+          "verts": 312,
+          "tris": 612
+        }
+      },
+      "seconds": 6.32,
+      "blender": "5.3.0"
+    }
+  ]
+}

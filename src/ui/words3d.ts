@@ -13,6 +13,7 @@ import { helpOnWrist } from "./help";
 import { capMetresFor, turnedTo } from "./placer";
 import { captionRows, playerCardsBox } from "./system";
 import { ui } from "./tuning";
+import { buildWatch3D } from "./watch3d";
 
 const KEEP = 24;
 
@@ -107,6 +108,8 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   // first tick one is drawn, so the list of stand-ins of a page names it whenever captions can be drawn.
   if (c.captions.facePicture) standIn("table.words.caption-face-pictures");
 
+  const watch3d = buildWatch3D(stage, ctx);
+
   const wristTurn = new THREE.Quaternion();
   // On the wrist the card's words run along the forearm toward the fingers and its face looks out of the back of the wrist.
   const axes = helpOnWrist(c);
@@ -119,6 +122,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   const draw = (world: Readonly<World>, frame: FrameInfo): void => {
     const u = world.ui;
     const eye = world.hands.head.p;
+
+    // The 1980s wristwatch on the back of the left wrist (visible when the wrist is raised or help is open).
+    watch3d.draw(world, frame);
 
     // Captions, where the ui system hung them. Switched off by the address in a capture (captions.captureSwitch).
     captionSheets.forEach((s) => (s.visible = false));

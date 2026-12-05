@@ -1,0 +1,37 @@
+{
+  "call": 252,
+  "order": "M162 pt 8(b)",
+  "baseCommit": "983f068b",
+  "sheet": "pipeline/look/bench/call252_scene_deal3/call252_deal3_before_after.jpg",
+  "limits": {
+    "flexMaxDeg": 45,
+    "radialMaxDeg": 15,
+    "ulnarMaxDeg": 35.5,
+    "handClearanceM": 0.06,
+    "fingertipOffsetM": 0.035
+  },
+  "deal3": {
+    "steps": 57,
+    "before": {
+      "worstRightUlnarDeg": 79.6,
+      "worstRightCuffRecessM": -0.0542,
+      "worstLeftCuffRecessM": -0.0271,
+      "maxHandOverlapVerts": 18,
+      "overlapSteps": 3
+    },
+    "after": {
+      "worstRightUlnarDeg": 35.5,
+      "worstRightCuffRecessM": -0.0078,
+      "worstLeftCuffRecessM": -0.0042,
+      "maxHandOverlapVerts": 0,
+      "overlapSteps": 0
+    }
+  },
+  "homePosePlacesDiffMm": 0.0,
+  "captionAndCigarChecked": [
+    "rest",
+    "sal.action.deal.3@22",
+    "sal.action.sip.3@16",
+    "sal.action.laugh.1@12"
+  ]
+}

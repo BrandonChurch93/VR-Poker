@@ -3,10 +3,10 @@
 // how far each finger closes on it, and where the thumb's seat is. The fingers are closed onto the
 // stand-in shape by search, so no finger passes into the thing it holds.
 import { standIn } from "../core/parts";
-import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
-import { add, dist, len, lerp, norm, qAxis, scale, sub } from "./math";
+import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
+import { add, cross, dist, dot, len, lerp, norm, qAxis, qConj, qMul, rot, scale, sub } from "./math";
 import type { ThingShape } from "./port";
-import { HAND, PINCH, fingerChain, palmPointLocal, pinchPointLocal, thumbChain } from "./skeleton";
+import { HAND, PINCH, THUMB_SIDE, fingerChain, palmPointLocal, pinchPointLocal, thumbChain } from "./skeleton";
 
 export type GripName = "pinch" | "fist";
 export interface Grip {
@@ -21,6 +21,15 @@ export interface Grip {
   pinch: number;
   /** The thumb's seat on the thing, in the hand's frame. */
   thumbSeat: Vec3;
+  /**
+   * How the hand comes to the thing and carries it. "over": palm down, from above (every pinch, the generic fist).
+   * "side": the palm to the thing's side with the thumb up, so that a thing that stands keeps standing in the hand.
+   */
+  reach: "over" | "side";
+  /** A core grip of config hands.coreGrips, once it is authored for the thing's own shape; left out for the two generic grips. */
+  core?: string;
+  /** 1 where the thumb holds the thing from round its far side (skeleton.ts, HAND.thumbAround); left out: 0. */
+  around?: number;
 }
 
 /** Kinds held in the whole hand; everything else is pinched. One marked list, until the core grips are authored. */
@@ -31,12 +40,28 @@ export const gripNameFor = (shape: ThingShape): GripName => (FIST_KINDS.has(shap
 export const depthInThing = (tipLocal: Vec3, centreLocal: Vec3, shape: Pick<ThingShape, "radius" | "halfHeight" | "flat">): number => {
   const d = sub(tipLocal, centreLocal);
   if (shape.flat) {
-    // a thin plate held between thumb and index: its face across the pinch, which in this hand is along y
-    const inPlane = Math.hypot(d[0], d[2]);
-    if (inPlane > shape.radius) return -1;
-    return shape.halfHeight + HAND.tipRadius - Math.abs(d[1]);
+    // a thin plate/disc held between thumb and index: signed distance to cylinder (radius, halfHeight)
+    const dr = Math.max(0, Math.hypot(d[0], d[2]) - shape.radius);
+    const dy = Math.max(0, Math.abs(d[1]) - shape.halfHeight);
+    if (dr === 0 && dy === 0) return shape.halfHeight + HAND.tipRadius - Math.abs(d[1]);
+    return HAND.tipRadius - Math.hypot(dr, dy);
   }
   return shape.radius + HAND.tipRadius - len(d);
+};
+
+/** Quaternion whose local +y aligns with `up` (used to seat a pinched disc squarely between thumb and index pads). */
+const qFromUp = (up: Vec3): Quat => {
+  const y = norm(up);
+  const ref: Vec3 = Math.abs(y[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+  const x = norm(cross(ref, y));
+  const z = cross(x, y);
+  const m00 = x[0], m01 = y[0], m02 = z[0], m10 = x[1], m11 = y[1], m12 = z[1], m20 = x[2], m21 = y[2], m22 = z[2];
+  const tr = m00 + m11 + m22;
+  if (tr > 0) { const s = Math.sqrt(tr + 1) * 2; return [(m21 - m12) / s, (m02 - m20) / s, (m10 - m01) / s, s / 4]; }
+  if (m00 > m11 && m00 > m22) { const s = Math.sqrt(1 + m00 - m11 - m22) * 2; return [s / 4, (m01 + m10) / s, (m02 + m20) / s, (m21 - m12) / s]; }
+  if (m11 > m22) { const s = Math.sqrt(1 + m11 - m00 - m22) * 2; return [(m01 + m10) / s, s / 4, (m12 + m21) / s, (m02 - m20) / s]; }
+  const s = Math.sqrt(1 + m22 - m00 - m11) * 2;
+  return [(m02 + m20) / s, (m12 + m21) / s, s / 4, (m10 - m01) / s];
 };
 
 const closeOnto = (chainTip: (curl: number) => Vec3, from: number, to: number, centre: Vec3, shape: Pick<ThingShape, "radius" | "halfHeight" | "flat">): number => {
@@ -61,13 +86,220 @@ export const closeLimits = (side: HandSide, centreLocal: Vec3, shape: Pick<Thing
   return out as FiveFingers;
 };
 
-/** The generic grip of a thing for one hand. */
+// ---- the whole hand around a thing that stands (the roll, the whiskey glass, the two bottles) ----
+// The thing's own axis (its +y, bottom to top) lies across the palm along the hand's x, top to the thumb's side, and
+// its wall rests on the palm. Each finger and the thumb close until their skin meets the thing's real round wall or
+// its ends, not a ball. With the palm to the side and the thumb up the thing stands as it stood on the table.
+/** The core grips authored this way: the table's kind, and the grip's name in config hands.coreGrips. */
+export const WRAP_GRIPS: Readonly<Record<string, string>> = { roll: "roll", glass: "whiskey glass", whiskey_glass: "whiskey glass", whiskey_bottle: "whiskey bottle", beer_bottle: "beer bottle" };
+export const isWrapped = (shape: Pick<ThingShape, "kind" | "flat">): boolean => !shape.flat && shape.kind in WRAP_GRIPS;
+/**
+ * Half the thickness of the clay's thumb and four fingers, metres. MEASURED on the clay model at rest
+ * (public/models/hands/right-hand.rough.glb, pass 25): index 11.3, middle 11.6, ring 10.9, little 9.5 mm, thumb 11 mm.
+ */
+export const SKIN = [0.011, 0.0113, 0.0116, 0.0109, 0.0095] as const;
+/** The palm's skin under the knuckles, in the hand's y, metres. MEASURED on the same model: -17.4 mm at the palm's middle. */
+export const PALM_SKIN_Y = -0.0175;
+/** The hand's lowest edge when the thumb is up: the little finger's knuckle as the table keeps it out (its solid ball, and 2 mm), along the hand's x from the wrist, metres. */
+const LITTLE_EDGE = Math.abs(HAND.knuckleX[3]) + HAND.knuckleRadius + 0.002;
+/** How far a tall thing's bottom hangs below the hand's lowest edge, metres. STATED from the approved picture H4: the beer bottle's bottom is about a finger's width under the little finger. */
+const BELOW_HAND = 0.015;
+/** How far a point is outside a standing round thing (negative: inside), in the thing's own frame. */
+const outsideRound = (d: Vec3, radius: number, halfHeight: number): number => {
+  const dr = Math.hypot(d[0], d[2]) - radius;
+  const dy = Math.abs(d[1]) - halfHeight;
+  return Math.hypot(Math.max(dr, 0), Math.max(dy, 0)) + Math.min(Math.max(dr, dy), 0);
+};
+/** Half the thickness of the ball of the thumb round its first bone, metres (the clay at rest stands 25 mm off the hand's plane there, the bone 12 to 17 mm). */
+const BALL_SKIN = 0.013;
+/** The points along one finger (0 the thumb, 1 to 4) that its skin is tested at, with the skin's half thickness at each, in the hand's frame. */
+const skinPoints = (side: HandSide, finger: number, curl: number, around: number): { at: Vec3; skin: number; tip: boolean }[] => {
+  const chain = finger === 0 ? thumbChain(side, curl, around) : fingerChain(side, finger, curl);
+  const out: { at: Vec3; skin: number; tip: boolean }[] = [];
+  // The thumb's first bone lies in the ball of the thumb. Where the thumb goes round the thing (around > 0) the ball's
+  // outer half is tested too; a free thumb's ball is the palm's.
+  for (let s = finger === 0 ? (around > 0 ? 0 : 1) : 0; s < 3; s++) {
+    const a = chain[s]!, b = chain[s + 1]!;
+    // a knuckle's own ball is the palm's: its bone is sampled from a quarter of the way along (the thumb's ball from half way)
+    const from = finger === 0 ? (s === 0 ? 2 : s === 1 && around <= 0 ? 1 : 0) : s === 0 ? 1 : 0;
+    for (let i = from; i <= 4; i++) {
+      const tip = s === 2 && i === 4;
+      // the pad at the tip is thinner than the finger
+      const skin = tip ? Math.min(SKIN[finger]!, HAND.tipRadius) : finger === 0 && s === 0 ? BALL_SKIN : SKIN[finger]!;
+      out.push({ at: [lerp(a[0], b[0], i / 4), lerp(a[1], b[1], i / 4), lerp(a[2], b[2], i / 4)], skin, tip });
+    }
+  }
+  return out;
+};
+/** How deep the skin of one finger (0 the thumb, 1 to 4) is in a round thing held at `thing` in the hand's frame, metres (0 or less: clear). */
+export const fingerDepthInRound = (side: HandSide, finger: number, curl: number, thing: Pose, radius: number, halfHeight: number, around = 1): number => {
+  const back = qConj(thing.q);
+  let deepest = -Infinity;
+  for (const pnt of skinPoints(side, finger, curl, around)) deepest = Math.max(deepest, pnt.skin - outsideRound(rot(back, sub(pnt.at, thing.p)), radius, halfHeight));
+  return deepest;
+};
+/** How far the pad of the thumb's tip is from a round thing's skin, metres. */
+const thumbTipGap = (side: HandSide, curl: number, thing: Pose, radius: number, halfHeight: number): number => {
+  const tip = thumbChain(side, curl, 1)[3]!;
+  return outsideRound(rot(qConj(thing.q), sub(tip, thing.p)), radius, halfHeight) - HAND.tipRadius;
+};
+/** How far each finger (thumb first) can close before its skin meets a round thing held at `thing` in the hand's frame; -1 for one that never meets it. */
+export const closeOnRound = (side: HandSide, thing: Pose, radius: number, halfHeight: number, to = 1, around = 1): number[] => {
+  const out: number[] = [];
+  for (let f = 0; f <= 4; f++) {
+    let last = 0, met = false;
+    for (let i = 0; i <= 200; i++) {
+      const c = (to * i) / 200;
+      if (fingerDepthInRound(side, f, c, thing, radius, halfHeight, around) > 0) { met = true; break; }
+      last = c;
+    }
+    out.push(met ? last : -1);
+  }
+  return out;
+};
+const wrapped = new Map<string, Grip>();
+const wrapGrip = (side: HandSide, shape: ThingShape): Grip => {
+  const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}`;
+  const have = wrapped.get(key);
+  if (have) return have;
+  const t = THUMB_SIDE(side);
+  const r = shape.radius, hh = shape.halfHeight;
+  // Along the hand's x: a short thing's bottom is level with the little finger's edge, so the hand sets it down
+  // without the felt in the way; a tall one hangs BELOW_HAND under that edge, held low as in the approved picture.
+  const up = hh - LITTLE_EDGE - Math.min(BELOW_HAND, Math.max(0, hh - 0.06));
+  // top to the thumb's side: the thing's +y on the hand's x
+  const q = qAxis([0, 0, 1], (-t * Math.PI) / 2);
+  // Its wall on the palm's skin. Along the fingers: the place nearest the wrist where the four fingers close round
+  // its far side and the thumb, from the wrist's side, comes to rest on it with its pad within a few millimetres.
+  let best: { p: Vec3; curls: number[]; cost: number } | null = null;
+  for (let z = -0.05; z >= -0.0901; z -= 0.004) {
+    const p: Vec3 = [t * up, PALM_SKIN_Y - r - 0.0005, z];
+    // a thumb that is in the thing before it has closed at all cannot hold it here
+    if (fingerDepthInRound(side, 0, 0, { p, q }, r, hh, 1) > 0) continue;
+    const curls = closeOnRound(side, { p, q }, r, hh, 0.95);
+    const met = curls.slice(1).filter((c) => c >= 0);
+    if (met.length < 3) continue;
+    const thumbMet = curls[0]! >= 0;
+    const gap = thumbTipGap(side, thumbMet ? curls[0]! : 0.95, { p, q }, r, hh);
+    const cost = (thumbMet ? 0 : 15) + gap * 1000 + (-z - 0.05) * 500 - (6 * met.reduce((a, c) => a + c, 0)) / met.length;
+    if (!best || cost < best.cost - 1e-9) best = { p, curls, cost };
+  }
+  const p: Vec3 = best ? best.p : [t * up, PALM_SKIN_Y - r - 0.0005, -0.07];
+  const found = best ? best.curls : closeOnRound(side, { p, q }, r, hh, 0.95);
+  // a finger past the thing's end lies beside its neighbours
+  const fingers = found.slice(1);
+  const most = Math.max(0.3, ...fingers.filter((c) => c >= 0));
+  const curl = [found[0]! >= 0 ? found[0]! : 0.45, ...fingers.map((c) => (c >= 0 ? c : most))] as FiveFingers;
+  const tip = thumbChain(side, curl[0], 1)[3];
+  // the thumb's seat: the point of the thing's skin nearest the thumb's tip
+  const local = rot(qConj(q), sub(tip, p));
+  const rad = Math.hypot(local[0], local[2]) || 1;
+  const onWall: Vec3 = [(local[0] / rad) * r, Math.max(-hh, Math.min(hh, local[1])), (local[2] / rad) * r];
+  const grip: Grip = { name: "fist", twoStage: false, thingInHand: { p, q }, curl, pinch: 0, thumbSeat: add(p, rot(q, onWall)), reach: "side", core: WRAP_GRIPS[shape.kind]!, around: 1 };
+  wrapped.set(key, grip);
+  return grip;
+};
+/**
+ * Where a thing's own axis (its +y), given its turn in the hand's frame, is nearest to lying across the palm: the turn
+ * that lays it there by the shortest way (top to the thumb's side or away from it, whichever is nearer), and how far
+ * that is, radians.
+ */
+export const wrapAxis = (side: HandSide, q: Quat): { q: Quat; angle: number } => {
+  const axis = norm(rot(q, [0, 1, 0]));
+  const want: Vec3 = [axis[0] >= 0 ? 1 : -1, 0, 0];
+  const c = Math.max(-1, Math.min(1, dot(axis, want)));
+  const angle = Math.acos(c);
+  if (angle < 1e-6) return { q, angle: 0 };
+  const about = norm(cross(axis, want));
+  return { q: qMul(qAxis(about, angle), q), angle };
+};
+/** How far each finger (thumb first) can close on a held thing where it is in the hand now, by its real shape where the grip is authored. */
+export const closeLimitsHeld = (side: HandSide, held: Pose, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat">, around = 1): FiveFingers => {
+  if (!isWrapped(shape)) return closeLimits(side, held.p, shape);
+  const found = closeOnRound(side, held, shape.radius, shape.halfHeight, 1, around);
+  const most = Math.max(0.3, ...found.slice(1).filter((c) => c >= 0));
+  return [found[0]! >= 0 ? found[0]! : 0.6, ...found.slice(1).map((c) => (c >= 0 ? c : most))] as FiveFingers;
+};
+/** How deep, metres, the hand's skin is in a held thing where it is in the hand now (0 or less: clear): the fingers' whole length for an authored grip, the fingertips for a generic one. */
+export const depthInHeld = (side: HandSide, curl: FiveFingers, held: Pose, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat">, wrapped = true, around = 1): number => {
+  if (wrapped && isWrapped(shape)) return Math.max(...curl.map((c, f) => fingerDepthInRound(side, f, c, held, shape.radius, shape.halfHeight, around)));
+  const tips = [thumbChain(side, curl[0])[3]!, ...[1, 2, 3, 4].map((f) => fingerChain(side, f, curl[f]!)[3]!)];
+  return Math.max(...tips.map((tip) => depthInThing(tip, held.p, gripBody(shape))));
+};
+
+/** The grip of a thing for one hand: its whole-hand core grip where one is authored, else a generic grip. */
 export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
+  if (isWrapped(shape)) {
+    standIn(`hands.grip.${WRAP_GRIPS[shape.kind]!.replace(/ /g, "-")}`);
+    return wrapGrip(side, shape);
+  }
+  return genericGripFor(side, shape);
+};
+/** The generic grip of a thing for one hand (pinch or fist), whatever its kind. */
+export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
   const name = gripNameFor(shape);
   standIn(name === "pinch" ? "hands.grip.pinch" : "hands.grip.fist");
   if (name === "pinch") {
-    const centre = pinchPointLocal(side);
+    const t = THUMB_SIDE(side);
     const body = gripBody(shape);
+    if (shape.kind === "fan") {
+      // Fan plate sits 50 mm below the cards' middles (table-port.ts FAN_PLATE_BELOW_MIDDLES_M),
+      // so place the plate near z = -92 mm, y = -56.2 mm: thumb pad presses the front face (-y)
+      // without cutting any card edge, while index/middle/ring support the back face (+y) with zero air gap.
+      const held: Vec3 = [t * 0.034, -0.042, -0.092];
+      const thumb = 0.46;
+      const index = 0.26;
+      const tip = thumbChain(side, thumb)[3];
+      return {
+        name,
+        twoStage: true,
+        thingInHand: { p: held, q: qAxis([0, 0, 1], Math.PI) },
+        curl: [thumb, index, 0.22, 0.28, 0.9],
+        pinch: 0,
+        reach: "over",
+        thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
+      };
+    }
+    if (shape.kind === "card") {
+      // Single card held between opposing pads: thumb pad on front face (-y), index pad on back face (+y),
+      // kept within 20 mm of pinchPointLocal so pull-from-fan reaches cleanly within grabReachM.
+      const held: Vec3 = [t * 0.036, -0.0415, -0.103];
+      const thumb = 0.24;
+      const index = 0.64;
+      const tip = thumbChain(side, thumb)[3];
+      return {
+        name,
+        twoStage: true,
+        thingInHand: { p: held, q: qAxis([0, 0, 1], Math.PI) },
+        curl: [thumb, index, 0.9, 0.9, 0.9],
+        pinch: 0,
+        reach: "over",
+        thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
+      };
+    }
+    if (shape.kind === "chip") {
+      // Poker chip pinched cleanly face-to-face between opposing thumb and index pads,
+      // extending palmar-outward (-y/-z) so all phalanges j0..j3 stay clear with zero interpenetration.
+      const thumb = 0.46;
+      const index = 0.52;
+      const thTip = thumbChain(side, thumb)[3];
+      const ixTip = fingerChain(side, 1, index)[3];
+      const axis = norm(sub(ixTip, thTip));
+      const mid = scale(add(thTip, ixTip), 0.5);
+      const want: Vec3 = [0, -1, -0.4];
+      const inPlaneOut = norm(sub(want, scale(axis, dot(want, axis))));
+      const held = add(mid, scale(inPlaneOut, body.radius * 0.55));
+      return {
+        name,
+        twoStage: true,
+        thingInHand: { p: held, q: qFromUp(axis) },
+        curl: [thumb, index, 0.9, 0.9, 0.9],
+        pinch: 0,
+        reach: "over",
+        thumbSeat: add(thTip, scale(axis, HAND.tipRadius)),
+      };
+    }
+    const centre = pinchPointLocal(side);
     // A flat thing is held by its near edge, reaching out past the fingertips. A round one sits between the two tips.
     const held: Vec3 = shape.flat ? add(centre, [0, 0, -body.radius * 0.6]) : centre;
     const thumb = closeOnto((c) => thumbChain(side, c)[3], 0, PINCH.thumb, held, body);
@@ -82,6 +314,7 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
       thingInHand: { p: held, q: shape.flat ? qAxis([0, 0, 1], Math.PI) : [0, 0, 0, 1] },
       curl: [thumb, index, rest[0], rest[1], rest[2]],
       pinch: 0,
+      reach: "over",
       thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
     };
   }
@@ -97,6 +330,7 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
     thingInHand: { p: centre, q: [0, 0, 0, 1] },
     curl: curls as FiveFingers,
     pinch: 0,
+    reach: "over",
     thumbSeat: add(tip, scale(norm(sub(centre, tip)), Math.max(0, Math.min(HAND.tipRadius, dist(centre, tip) - r)))),
   };
 };

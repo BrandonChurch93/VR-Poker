@@ -133,7 +133,7 @@ export const realTablePort = (): TablePort => {
     return out;
   };
   const port: TablePort = {
-    layout: (): TableLayout => ({ feltY: TABLE.feltY, tableRadius: TABLE.radius, lineRadius: LINE.radius, menEyes: { Sal: eyesOf("Sal"), Vince: eyesOf("Vince"), Donnie: eyesOf("Donnie") } }),
+    layout: (): TableLayout => ({ feltY: TABLE.feltY, tableRadius: TABLE.radius, lineRadius: LINE.radius, feltRadius: TABLE.feltRadius, railRise: TABLE.railRise, menEyes: { Sal: eyesOf("Sal"), Vince: eyesOf("Vince"), Donnie: eyesOf("Donnie") } }),
     shape: (world, id) => {
       if (id === FAN_ID) return fanShape(world);
       const t = world.things.list.find((x) => x.id === id);
@@ -157,8 +157,16 @@ export const realTablePort = (): TablePort => {
     playerThingsBusy: (world, what) =>
       world.things.list.some((t) => {
         const is = what === "money" ? isMoney(t) && t.owner === "You" : what === "cards" ? mine(t) : t.kind === "keys";
+        if (!is) return false;
         // in a hand, in the air, on a computed path, or still sliding on the felt
-        return is && (t.heldBy === "left" || t.heldBy === "right" || t.where === "air" || t.data.path === true || (t.where === "table" && !t.asleep));
+        if (t.heldBy === "left" || t.heldBy === "right" || t.where === "air" || t.data.path === true) return true;
+        if (t.where === "table" && !t.asleep) {
+          // A motionless prop on the player's own side with rest >= 1 can stay awake due to
+          // sub-nanometre pushApart contact between non-flat props; don't let it deadlock commits.
+          const moving = Math.hypot(t.v[0], t.v[1], t.v[2]) > 1e-4 || Math.hypot(t.w[0], t.w[1], t.w[2]) > 1e-3;
+          return moving || Number(t.data.rest ?? 0) < 1 || isPastLineOf("You", flat(t.p));
+        }
+        return false;
       }),
     solids: (): Solid[] => [
       ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {

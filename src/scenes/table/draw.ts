@@ -5,11 +5,13 @@
 // Everything is set from the world alone on each draw: nothing of the state lives here.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import type { Ctx, FrameInfo, Stage, Thing, World } from "../../core/world";
+import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
-import { KINDS, hasKind, kindOf } from "./kinds";
-import { holdsLiquid, liquidOf } from "./glass";
+import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
+import { fanCardPose, rowCardPose, salFanHoldAt, salLaysCardsDown, spotOf } from "./cards";
+import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
+import { builtState } from "../sal/built";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
@@ -47,6 +49,13 @@ const collectMaterialTextures = (mat: THREE.Material, out: Set<THREE.Texture>): 
     if (tex instanceof THREE.Texture) out.add(tex);
   }
 };
+
+/**
+ * Per-BuiltSal cache of `holds.L` pose at each sip clip's grab step. Keyed weakly by the `builtSal` object
+ * instance: when a scene is torn down and built again, the old `builtSal` becomes unreachable and GC frees
+ * its entry automatically. Made once, at module level (Sal's 557c995c; the lead's ruling B356).
+ */
+const grabHoldCache = new WeakMap<object, Map<string, Pose>>();
 
 /** Teardown handle for the currently mounted table scene, if any. */
 let activeDispose: (() => void) | null = null;
@@ -834,6 +843,18 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
 
   let disposed = false;
 
+  const _holdL = new THREE.Vector3();
+  const _holdLQ = new THREE.Quaternion();
+  const _rootQ = new THREE.Quaternion();
+  const readHoldLPose = (holdNode: THREE.Object3D): Pose => {
+    root.updateMatrixWorld(true);
+    holdNode.getWorldPosition(_holdL);
+    root.worldToLocal(_holdL);
+    holdNode.getWorldQuaternion(_holdLQ);
+    root.getWorldQuaternion(_rootQ).invert();
+    _holdLQ.premultiply(_rootQ);
+    return { p: [_holdL.x, _holdL.y, _holdL.z], q: [_holdLQ.x, _holdLQ.y, _holdLQ.z, _holdLQ.w] };
+  };
   setDrawer((world: Readonly<World>, frame: FrameInfo) => {
     if (disposed) return;
     guides.visible = (frame?.diagnostic ?? "none") !== "none";
@@ -849,11 +870,59 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       for (const m of many.values()) m.mesh.visible = false;
       return;
     }
+    // Whole-game join: the table's draw loop (blender-table) and Sal's prop poses (scene-sal-body) meet here; both kept.
+    // Built Sal places his own fan of cards and his glass while he sips; the table draws them, and everything else, its own way.
+    const salPropPoses = new Map<string, Pose>();
+    const builtSal = builtState().man;
+    if (builtSal && world.men?.Sal && frame && Number.isFinite(frame.tick)) {
+      const salFan = list
+        .filter((t) => t && t.kind === "card" && t.data?.seat === "Sal" && spotOf(t) === "fan")
+        .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+      const salGlass = list.find((t) => t && t.id === "glass.Sal");
+      const salLaysDown = salLaysCardsDown(world.men.Sal, frame.tick);
+      const wantGlassSip =
+        salGlass !== undefined &&
+        salGlass.where === "table" &&
+        salGlass.data.on === "felt" &&
+        tiltOf(salGlass) < 0.25 &&
+        world.men.Sal?.action === "sip";
+      const wantFanHold = salFan.length > 0 && !salLaysDown;
+      if (salFan.length > 0 && salLaysDown) {
+        salFan.forEach((t) => salPropPoses.set(t.id, rowCardPose("Sal", Number(t.data.slot), false)));
+      }
+      if (wantFanHold || wantGlassSip) {
+        const shown = builtSal.drawAt(world, frame.tick);
+        const holdLNow = readHoldLPose(builtSal.body.holds.L);
+        if (wantFanHold) {
+          const hold = salFanHoldAt(holdLNow.p);
+          salFan.forEach((t, i) => salPropPoses.set(t.id, fanCardPose(hold, i, salFan.length)));
+        }
+        if (wantGlassSip && salGlass) {
+          const clipSteps = builtSal.clips.get(shown.now.name)?.steps;
+          const sipRow = salSipGlassRow(shown.now, clipSteps);
+          if (sipRow && salHoldsGlassAt(shown.now, clipSteps)) {
+            let byClip = grabHoldCache.get(builtSal);
+            if (!byClip) grabHoldCache.set(builtSal, (byClip = new Map()));
+            let holdLAtGrab = byClip.get(shown.now.name);
+            if (!holdLAtGrab) {
+              builtSal.pose(shown.now.name, sipRow.grab);
+              builtSal.root.updateMatrixWorld(true);
+              holdLAtGrab = readHoldLPose(builtSal.body.holds.L);
+              byClip.set(shown.now.name, holdLAtGrab);
+              // Restore Sal's bones to the current frame's pose.
+              builtSal.drawAt(world, frame.tick);
+            }
+            salPropPoses.set(salGlass.id, salSipGlassPose(holdLNow, holdLAtGrab, { p: salGlass.p, q: salGlass.q }, TABLE.feltY));
+          }
+        }
+      }
+    }
     const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t?.kind === kindName ? 1 : 0), 0));
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
-      const pos = sanitizeDrawPos(t.p);
-      const quat = sanitizeDrawQuat(t.q);
+      const override = salPropPoses.get(t.id);
+      const pos = sanitizeDrawPos(override ? override.p : t.p);
+      const quat = sanitizeDrawQuat(override ? override.q : t.q);
       if (isAlone(t.kind)) {
         const obj = shapeOf(t);
         obj.visible = true;
@@ -882,18 +951,35 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         }
       }
       if (!holdsLiquid(t)) continue;
+      const kind = kindOf(t.kind);
+      const baseLift = glb ? (t.kind === "glass" ? 0.0155 : t.kind === "whiskey_bottle" ? 0.012 : 0) : 0;
+      const rad = t.kind === "whiskey_bottle" ? kind.size[0] * 0.44 : kind.size[0] * 0.41;
+      if (override) {
+        // Sal's sipping glass (scene-sal-body): the column stays on the glass's own axis so it never pokes through the wall.
+        // Its width and the lift over the thick glass base are the table's (blender-table).
+        const liquid = liquidOf({ ...t, p: [pos[0], pos[1], pos[2]], q: [quat[0], quat[1], quat[2], quat[3]] });
+        if (!Number.isFinite(liquid.fill) || liquid.fill <= 0) continue;
+        const tall = Math.max(0.001, Math.min(kind.size[1], kind.size[1] * liquid.fill - baseLift));
+        const axis = qTurn([quat[0], quat[1], quat[2], quat[3]], [0, 1, 0]);
+        const shift = -kind.size[1] / 2 + baseLift + tall / 2;
+        liquidPos[0] = pos[0] + axis[0] * shift;
+        liquidPos[1] = pos[1] + axis[1] * shift;
+        liquidPos[2] = pos[2] + axis[2] * shift;
+        liquidScale[0] = rad;
+        liquidScale[1] = tall;
+        liquidScale[2] = rad;
+        (liquidInstances.mesh.userData.rows as string[])[liquidInstances.put(liquidPos, quat, liquidScale)] = `${t.id ?? ""} liquid`;
+        continue;
+      }
       // Level and tilt only: a level-topped column from above the thick glass base up to the liquid's top.
       const liquid = liquidOf(t);
       if (!Number.isFinite(liquid.fill) || liquid.fill <= 0) continue;
-      const kind = kindOf(t.kind);
       const tilt = Number.isFinite(liquid.tilt) ? liquid.tilt : 0;
       const lean = Math.cos(tilt);
-      const baseLift = glb ? (t.kind === "glass" ? 0.0155 : t.kind === "whiskey_bottle" ? 0.012 : 0) : 0;
       const topY = pos[1] + lean * kind.size[1] * (liquid.fill - 0.5);
       const bottomY = pos[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(tilt) + baseLift;
       const maxTall = Math.hypot(kind.size[0], kind.size[1]);
       const tall = Math.max(0.001, Math.min(maxTall, topY - bottomY));
-      const rad = t.kind === "whiskey_bottle" ? kind.size[0] * 0.44 : kind.size[0] * 0.41;
       liquidPos[0] = pos[0];
       liquidPos[1] = bottomY + tall / 2;
       liquidPos[2] = pos[2];

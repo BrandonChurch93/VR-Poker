@@ -6,7 +6,8 @@
 //
 // Everything is set from the world alone on each draw: nothing of the state lives here.
 import * as THREE from "three";
-import { HAND_SIDES, type FrameInfo, type HandSide, type Stage, type World } from "../core/world";
+import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose, type Stage, type Vec3, type World } from "../core/world";
+import { clamp01, qSafe } from "./math";
 import { JOINT_NAMES, jointsOf } from "./skeleton";
 
 const COLOUR = { left: 0xc9a27c, right: 0xd1ab85, watch: 0x2b2b2b } as const;
@@ -30,49 +31,154 @@ const UP = new THREE.Vector3(0, 1, 0);
 const makeHand = (side: HandSide): DrawnHand => {
   const group = new THREE.Group();
   group.name = `hands.${side}-hand`;
-  const material = new THREE.MeshBasicMaterial({ color: COLOUR[side] });
+  const material = new THREE.MeshStandardMaterial({
+    color: COLOUR[side],
+    roughness: 0.9,
+    metalness: 0,
+    envMapIntensity: 1,
+    emissive: 0x000000,
+    emissiveIntensity: 0,
+  });
   const ball = new THREE.SphereGeometry(DRAWN.jointRadiusM, 10, 8);
+  ball.computeBoundingBox();
+  ball.computeBoundingSphere();
   const stick = new THREE.CylinderGeometry(DRAWN.boneRadiusM, DRAWN.boneRadiusM, 1, 8);
+  stick.computeBoundingBox();
+  stick.computeBoundingSphere();
   const joints = JOINT_NAMES.map((name) => {
     const m = new THREE.Mesh(ball, material);
     m.name = `${side}.${name}`;
+    m.castShadow = true;
+    m.receiveShadow = true;
+    m.frustumCulled = false;
     group.add(m);
     return m;
   });
   const bones = BONES.map(([a, b]) => {
     const m = new THREE.Mesh(stick, material);
     m.name = `${side}.bone.${JOINT_NAMES[a]}.${JOINT_NAMES[b]}`;
+    m.castShadow = true;
+    m.receiveShadow = true;
+    m.frustumCulled = false;
     group.add(m);
     return m;
   });
-  const palm = new THREE.Mesh(new THREE.BoxGeometry(DRAWN.palmM[0], DRAWN.palmM[1], DRAWN.palmM[2]), material);
+  const palmGeo = new THREE.BoxGeometry(DRAWN.palmM[0], DRAWN.palmM[1], DRAWN.palmM[2]);
+  palmGeo.computeBoundingBox();
+  palmGeo.computeBoundingSphere();
+  const palm = new THREE.Mesh(palmGeo, material);
   palm.name = `${side}.palm`;
+  palm.castShadow = true;
+  palm.receiveShadow = true;
+  palm.frustumCulled = false;
   group.add(palm);
   if (side === "left") {
     // the watch, on the back of the left wrist: a child of the palm so it turns with the wrist
-    const watch = new THREE.Mesh(new THREE.BoxGeometry(DRAWN.watchM[0], DRAWN.watchM[1], DRAWN.watchM[2]), new THREE.MeshBasicMaterial({ color: COLOUR.watch }));
+    const watchGeo = new THREE.BoxGeometry(DRAWN.watchM[0], DRAWN.watchM[1], DRAWN.watchM[2]);
+    watchGeo.computeBoundingBox();
+    watchGeo.computeBoundingSphere();
+    const watchMaterial = new THREE.MeshStandardMaterial({
+      color: COLOUR.watch,
+      roughness: 0.45,
+      metalness: 0.35,
+      envMapIntensity: 1,
+      emissive: 0x000000,
+      emissiveIntensity: 0,
+    });
+    const watch = new THREE.Mesh(watchGeo, watchMaterial);
     watch.name = "left.watch";
+    watch.castShadow = true;
+    watch.receiveShadow = true;
+    watch.frustumCulled = false;
     watch.position.set(DRAWN.watchAtM[0] - DRAWN.palmAtM[0], DRAWN.watchAtM[1] - DRAWN.palmAtM[1], DRAWN.watchAtM[2] - DRAWN.palmAtM[2]);
     palm.add(watch);
   }
   return { group, joints, bones, palm };
 };
 
-/** Builds both hands under the stage's root and gives back the function that sets them from a world. */
-export const buildHands = (stage: Stage): ((world: Readonly<World>, frame: FrameInfo) => void) => {
+const disposedHandsObjects = new WeakSet<THREE.Object3D>();
+
+/** Disposes all unique geometries, materials, textures, and SkinnedMesh skeletons under `root` and removes it from its parent. Idempotent. */
+export const disposeHandsObject = (root: THREE.Object3D): void => {
+  if (disposedHandsObjects.has(root)) {
+    root.parent?.remove(root);
+    return;
+  }
+  disposedHandsObjects.add(root);
+  const geometries = new Set<THREE.BufferGeometry>();
+  const materials = new Set<THREE.Material>();
+  const textures = new Set<THREE.Texture>();
+  const skeletons = new Set<THREE.Skeleton>();
+  root.traverse((o) => {
+    const skinned = o as THREE.SkinnedMesh;
+    if (skinned.isSkinnedMesh && skinned.skeleton) skeletons.add(skinned.skeleton);
+    const mesh = o as THREE.Mesh;
+    if (mesh.geometry) geometries.add(mesh.geometry);
+    const mat = mesh.material;
+    const list = Array.isArray(mat) ? mat : mat ? [mat] : [];
+    for (const m of list) {
+      materials.add(m);
+      for (const value of Object.values(m as unknown as Record<string, unknown>)) {
+        if (value && typeof value === "object" && (value as { isTexture?: boolean }).isTexture) {
+          textures.add(value as THREE.Texture);
+        }
+      }
+    }
+  });
+  for (const skel of skeletons) skel.dispose();
+  for (const tex of textures) tex.dispose();
+  for (const mat of materials) mat.dispose();
+  for (const geo of geometries) geo.dispose();
+  root.parent?.remove(root);
+};
+
+export type HandsDrawer = ((world: Readonly<World>, frame: FrameInfo) => void) & {
+  /** Removes both hand groups from the stage and disposes all geometries, materials, and textures. Idempotent. */
+  dispose(): void;
+};
+
+/** Builds both hands under the stage's root and gives back the function that sets them from a world (with `.dispose()`). */
+export const buildHands = (stage: Stage): HandsDrawer => {
   const left = makeHand("left");
   const right = makeHand("right");
   stage.root.add(left.group, right.group);
   stage.standIn("hands.left-hand", left.group);
   stage.standIn("hands.right-hand", right.group);
   const drawn = { left, right };
+  const lastGood: Record<HandSide, { p: Vec3; q: Pose["q"] }> = {
+    left: { p: [0, 0, 0], q: [0, 0, 0, 1] },
+    right: { p: [0, 0, 0], q: [0, 0, 0, 1] },
+  };
+  const finiteBounded3 = (v: Vec3 | undefined): v is Vec3 =>
+    Array.isArray(v) &&
+    Number.isFinite(v[0]) &&
+    Number.isFinite(v[1]) &&
+    Number.isFinite(v[2]) &&
+    Math.abs(v[0]) <= 1e6 &&
+    Math.abs(v[1]) <= 1e6 &&
+    Math.abs(v[2]) <= 1e6;
   const a = new THREE.Vector3();
   const b = new THREE.Vector3();
-  return (world) => {
+  let disposed = false;
+  const drawFn = (world: Readonly<World>) => {
+    if (disposed) return;
     for (const side of HAND_SIDES) {
       const hand = world.hands[side];
       const d = drawn[side];
-      const j = jointsOf(side, hand.wrist, hand.pinch, hand.curl);
+      const safeP: Vec3 = finiteBounded3(hand?.wrist?.p) ? [hand.wrist.p[0], hand.wrist.p[1], hand.wrist.p[2]] : lastGood[side].p;
+      const safeQ = hand?.wrist?.q ? qSafe(hand.wrist.q) : lastGood[side].q;
+      lastGood[side] = { p: safeP, q: safeQ };
+      const safeWrist: Pose = { p: safeP, q: safeQ };
+      const safePinch = clamp01(hand?.pinch ?? 0);
+      const safeCurl: FiveFingers = [
+        clamp01(hand?.curl?.[0] ?? 0),
+        clamp01(hand?.curl?.[1] ?? 0),
+        clamp01(hand?.curl?.[2] ?? 0),
+        clamp01(hand?.curl?.[3] ?? 0),
+        clamp01(hand?.curl?.[4] ?? 0),
+      ];
+      const around = world.hands.more?.[side]?.around;
+      const j = jointsOf(side, safeWrist, safePinch, safeCurl, typeof around === "number" && Number.isFinite(around) ? around : 0);
       d.joints.forEach((m, i) => m.position.set(j[i * 7], j[i * 7 + 1], j[i * 7 + 2]));
       d.bones.forEach((m, i) => {
         const [from, to] = BONES[i];
@@ -80,14 +186,22 @@ export const buildHands = (stage: Stage): ((world: Readonly<World>, frame: Frame
         b.set(j[to * 7], j[to * 7 + 1], j[to * 7 + 2]);
         m.position.copy(a).add(b).multiplyScalar(0.5);
         const length = a.distanceTo(b);
-        m.scale.set(1, Math.max(length, 1e-6), 1);
-        if (length > 1e-9) m.quaternion.setFromUnitVectors(UP, b.sub(a).divideScalar(length));
+        m.scale.set(1, Number.isFinite(length) ? Math.max(length, 1e-6) : 1e-6, 1);
+        if (Number.isFinite(length) && length > 1e-9) m.quaternion.setFromUnitVectors(UP, b.sub(a).divideScalar(length));
       });
-      d.palm.quaternion.set(hand.wrist.q[0], hand.wrist.q[1], hand.wrist.q[2], hand.wrist.q[3]);
+      d.palm.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
       d.palm.position.set(DRAWN.palmAtM[0], DRAWN.palmAtM[1], DRAWN.palmAtM[2]).applyQuaternion(d.palm.quaternion);
-      d.palm.position.x += hand.wrist.p[0];
-      d.palm.position.y += hand.wrist.p[1];
-      d.palm.position.z += hand.wrist.p[2];
+      d.palm.position.x += safeP[0];
+      d.palm.position.y += safeP[1];
+      d.palm.position.z += safeP[2];
     }
   };
+  return Object.assign(drawFn, {
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      disposeHandsObject(left.group);
+      disposeHandsObject(right.group);
+    },
+  });
 };

@@ -4,24 +4,97 @@
 // it runs the checks that can be run and looks in kit/PROGRESS.md for what must be logged.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
 import { args } from "./lib/page.mjs";
 import { root, at, git, config } from "./lib/paths.mjs";
-import { testsLine, determinismLine, hostcheckLine, captureLine, emulatorFresh, emulatorLine, asItWas, liveLine, partsLine, judgedLine, statusLine } from "./lib/gate2.mjs";
+import { testsLine, determinismLine, hostcheckLine, captureLine, emulatorFresh, emulatorLine, asItWas, liveLine, partsLine, judgedLine, sectionOf, statusLine } from "./lib/gate2.mjs";
 
+const short = (s, n = 150) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+
+/**
+ * Phase 7 parts check: every registered part must pass (zero stand-in rows, zero stand-in flags in src).
+ * When units are still held off main, fails honestly and names each unit waiting on merges/built state.
+ */
+export const partsPassLine = (partsRecordFile, { exit = 0 } = {}) => {
+  if (!partsRecordFile || !existsSync(partsRecordFile)) return { ok: false, detail: `the parts record is missing (exit ${exit})` };
+  let record;
+  try {
+    record = JSON.parse(readFileSync(partsRecordFile, "utf8"));
+  } catch (e) {
+    return { ok: false, detail: `the parts record cannot be read as JSON: ${e.message}` };
+  }
+  const byUnit = record.byUnit && typeof record.byUnit === "object" ? record.byUnit : null;
+  const total = byUnit ? Object.values(byUnit).reduce((sum, u) => sum + Number(u.parts ?? 0), 0) : Number(record.register?.rows ?? 0);
+  const passed = byUnit ? Object.values(byUnit).reduce((sum, u) => sum + Number(u.pass ?? 0), 0) : 0;
+  const waiting = byUnit
+    ? Object.entries(byUnit)
+        .filter(([, u]) => Number(u.pass ?? 0) < Number(u.parts ?? 0))
+        .map(([name, u]) => `${name} (${u.pass ?? 0}/${u.parts ?? 0})`)
+    : [];
+  const flags = typeof record.flags === "number" ? record.flags : -1;
+  const strays = Array.isArray(record.strays) ? record.strays.length : 0;
+  const faults = [];
+  if (exit !== 0) faults.push(`tools/parts.mjs exit ${exit}`);
+  if (record.pass !== true) faults.push(`${passed} of ${total} parts pass`);
+  if (total <= 0) faults.push("the register holds no parts");
+  if (flags !== 0) faults.push(`${flags} stand-in flags left in src`);
+  if (strays > 0) faults.push(`${strays} stray stand-in flags not in the register`);
+  if (waiting.length) faults.push(`units still waiting on merges/built state: ${waiting.join(", ")}`);
+  if (faults.length) return { ok: false, detail: short(faults.join("; "), 460) };
+  return { ok: true, detail: `${passed} of ${total} parts pass across ${Object.keys(byUnit ?? {}).length} units; 0 stand-in flags left in src` };
+};
+
+/** Phase 7 filming handoff check: FILMING.md exists and covers every section asked by kit/01-BRIEF.md. */
+export const filmingDocLine = (filmingFile) => {
+  if (!filmingFile || !existsSync(filmingFile)) return { ok: false, detail: "FILMING.md is missing at repo root (waiting for FILMING.md to land on main)" };
+  const text = readFileSync(filmingFile, "utf8");
+  if (!text.trim()) return { ok: false, detail: "FILMING.md is empty" };
+  const checks = [
+    ["capture at film tier", /\bcapture\b/i.test(text) && /\bfilm\b/i.test(text)],
+    ["camera interface (window.vrPoker)", /window\.vrPoker|setCamera/i.test(text)],
+    ["1920x1080 frame cost", /1920\s*[x×]\s*1080/i.test(text)],
+    ["3840x2160 frame cost", /3840\s*[x×]\s*2160/i.test(text)],
+    ["MEASURED and UNKNOWN labels", /\bMEASURED\b/.test(text) && /\bUNKNOWN\b/.test(text)],
+  ];
+  const missing = checks.filter(([, ok]) => !ok).map(([label]) => label);
+  if (missing.length) return { ok: false, detail: `FILMING.md is missing required sections: ${missing.join(", ")}` };
+  return { ok: true, detail: `FILMING.md present (${text.length} bytes) with capture/film, camera interface, 1920x1080 & 3840x2160 costs, and MEASURED/UNKNOWN` };
+};
+
+/** Phase 7 freeze check: kit/PROGRESS.md records that the Phase 7 build is frozen. */
+export const freezeLine = (progress) => {
+  const phases = sectionOf(progress, "Phases");
+  const status = sectionOf(progress, "Status");
+  const phase7Row = /^\| 7 \|.*$/m.exec(phases)?.[0] ?? "";
+  const frozenInRow = /\bfroze(?:n)?\b|\bfreeze\b/i.test(phase7Row);
+  const frozenInStatus = /^- (?:Build|Freeze):.*\bfroze(?:n)?\b/im.exec(status)?.[0] ?? "";
+  if (frozenInRow) return { ok: true, detail: short(`logged under "Phases": ${phase7Row.replace(/\s+/g, " ")}`, 320) };
+  if (frozenInStatus) return { ok: true, detail: short(`logged under "Status": ${frozenInStatus.replace(/\s+/g, " ")}`, 320) };
+  return { ok: false, detail: 'Phase 7 freeze is not logged under "Phases" (row | 7 |) or "Status" in kit/PROGRESS.md yet' };
+};
+
+/** Phase 7 signed-out deploy check: kit/PROGRESS.md logs a MEASURED signed-out open of the deployed address. */
+export const signedOutLine = (progress) => {
+  const status = sectionOf(progress, "Status");
+  const live = /^- Live address:.*$/m.exec(status)?.[0] ?? "";
+  const signedOut = /^- .*signed[- ]out.*MEASURED.*$/im.exec(status)?.[0] ?? /^- .*MEASURED.*signed[- ]out.*$/im.exec(status)?.[0] ?? "";
+  if (signedOut) return { ok: true, detail: short(`logged under "Status": ${signedOut.replace(/\s+/g, " ")}`, 320) };
+  if (live && /signed[- ]out/i.test(live) && /\bMEASURED\b/.test(live)) return { ok: true, detail: short(`logged under "Status": ${live.replace(/\s+/g, " ")}`, 320) };
+  return { ok: false, detail: 'no MEASURED signed-out open of the deployed address is logged under "Status" in kit/PROGRESS.md yet' };
+};
+
+const runGateCli = () => {
 const a = args();
 const phase = Number(a.flag("phase", "0"));
 const progress = readFileSync(at("kit", "PROGRESS.md"), "utf8");
-const section = (name) => {
-  const m = new RegExp(`^## ${name}\\n([\\s\\S]*?)(?=^## )`, "m").exec(progress + "\n## ");
-  return m ? m[1] : "";
-};
+const section = (name) => sectionOf(progress, name);
 const lines = [];
 const say = (ok, what, detail) => {
   lines.push({ ok, what, detail });
   console.log(`${ok ? "PASS" : "FAIL"}  ${what}: ${detail}`);
 };
-const short = (s, n = 150) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 const logged = (what, sectionName, pattern, missing) => {
   const m = pattern.exec(section(sectionName));
   say(!!m, what, m ? `logged under "${sectionName}": ${short(m[0].replace(/\s+/g, " ").trim())}` : missing);
@@ -216,9 +289,76 @@ const phase2 = () => {
   line("a status delivered with the blockout", statusLine(progress));
 };
 
+// Phase 7, the whole game (kit/08-BUILD-ORDER.md): "Gate: tests, `determinism`, `hostcheck` and the parts
+// check green; the every-tick hand checks green for every core grip; the scripted whole night plays to its
+// end in `capture`; freeze logged; the game opens from the deployed address signed out." Plus FILMING.md.
+// Reports honestly what still waits on held unit merges rather than faking green on unmerged units.
+const phase7 = () => {
+  const cfg = config();
+  const head = git("rev-parse", "--short", "HEAD");
+  const work = at("out", "work", "gate");
+  mkdirSync(work, { recursive: true });
+  const quiet = (cmd, cmdArgs) => {
+    const r = spawnSync(cmd, cmdArgs, { cwd: root, encoding: "utf8", maxBuffer: 256 * 2 ** 20 });
+    const tail = ((r.stdout || "") + (r.stderr || "")).trim().split("\n").filter((l) => l.trim()).slice(-1)[0] || "";
+    return { exit: r.status ?? -1, tail: tail.replace(/\u001b\[[0-9;]*m/g, "") };
+  };
+  const line = (what, r) => say(r.ok, what, r.detail);
+  // a. The approved pictures.
+  approved();
+  // b. Clean build.
+  run("the build", "npm", ["run", "-s", "build"]);
+  // c. Every test of the repo, and the typecheck.
+  const reportFile = `${work}/phase7.vitest.json`;
+  rmSync(reportFile, { force: true });
+  const tests = quiet("npx", ["vitest", "run", "--reporter=json", `--outputFile=${reportFile}`]);
+  let report = null;
+  try {
+    report = JSON.parse(readFileSync(reportFile, "utf8"));
+  } catch {
+    report = null;
+  }
+  line("every test of the repo, and the typecheck", testsLine(report, tests.exit, quiet("npx", ["tsc", "--noEmit"]).exit));
+  // d. Determinism on the whole hand.
+  const determinismFile = at("out", "work", "determinism", "determinism.json");
+  rmSync(determinismFile, { force: true });
+  const determinism = quiet("npm", ["run", "-s", "determinism", "--", "--preset", "hand.whole"]);
+  line("determinism of the whole hand (preset hand.whole): the same hash every time", determinismLine(determinismFile, { preset: "hand.whole", head, exit: determinism.exit }));
+  // e. hostcheck --strict.
+  const hostFile = at("out", "work", "hostcheck", "hostcheck.json");
+  rmSync(hostFile, { force: true });
+  const host = quiet("node", ["tools/hostcheck.mjs", "--strict"]);
+  const changed = (spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).stdout || "").split("\n").filter((l) => l.trim()).map((l) => l.slice(3).replace(/^.* -> /, ""));
+  line("hostcheck --strict: the site's sizes, the headset permission and the sound that ships", hostcheckLine(hostFile, { head, strict: true, exit: host.exit, changed }));
+  // f. Parts check: every part passes with zero stand-ins left.
+  const partsFile = `${work}/phase7.parts.json`;
+  rmSync(partsFile, { force: true });
+  const partsRun = quiet("node", ["tools/parts.mjs", "--record", partsFile]);
+  line("the parts check: every part built with no stand-in path left", partsPassLine(partsFile, { exit: partsRun.exit }));
+  // g. Scripted whole hand in capture.
+  const takeFile = `${work}/phase7.hand.whole.s${cfg.seed}.take.json`;
+  rmSync(takeFile, { force: true });
+  const take = quiet("node", ["tools/take.mjs", "--preset", "hand.whole", "--seed", String(cfg.seed), "--out", takeFile]);
+  line("a scripted hand plays to its end in capture", captureLine(takeFile, { preset: "hand.whole", seed: cfg.seed, exit: take.exit }));
+  // h. Every-tick hand checks in the emulator (emulator, not a headset).
+  const trackedRecord = at("tools", "emulator", "records", "emulator_hands.json");
+  const runRecord = `${work}/phase7.emulator_hands.json`;
+  const emulatorFile = emulatorFresh(trackedRecord, head) ? trackedRecord : runRecord;
+  const fresh = emulatorFresh(emulatorFile, head);
+  const emulator = fresh ? { exit: 0 } : existsSync(at("tools", "emulator", "hands-play.mjs")) ? asItWas(trackedRecord, runRecord, () => quiet("node", ["tools/emulator/hands-play.mjs"])) : { exit: -1 };
+  line("every-tick hand checks in the emulator (emulator, not a headset)", emulatorLine(emulatorFile, { head, ran: !fresh, exit: emulator.exit }));
+  // i. FILMING.md at repo root.
+  line("FILMING.md written for Plan 2", filmingDocLine(at("FILMING.md")));
+  // j. Freeze logged in kit/PROGRESS.md.
+  line("Phase 7 freeze logged", freezeLine(progress));
+  // k. Signed-out open from the deployed address.
+  line("the game opens from the deployed address signed out", signedOutLine(progress));
+};
+
 if (phase === 0) phase0();
 else if (phase === 1) phase1();
 else if (phase === 2) phase2();
+else if (phase === 7) phase7();
 else {
   approved();
   say(false, `phase ${phase}`, "this phase's gate is added to tools/gate.mjs when the phase is reached");
@@ -226,3 +366,7 @@ else {
 const failed = lines.filter((l) => !l.ok).length;
 console.log(`Phase ${phase} gate: ${failed ? `FAIL, ${failed} of ${lines.length} lines` : `PASS, ${lines.length} of ${lines.length} lines`}.`);
 process.exit(failed ? 1 : 0);
+};
+
+const isMain = process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
+if (isMain) runGateCli();

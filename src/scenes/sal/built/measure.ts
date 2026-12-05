@@ -37,10 +37,12 @@ export const cigarTipOf = (head: Head): THREE.Vector3 | null => {
   return far(a) >= far(b) ? a : b;
 };
 
+const _tip = new THREE.Vector3();
+
 /** The tip's place in the room now. */
 export const cigarTipNow = (head: Head, tip: THREE.Vector3): [number, number, number] => {
   const own = head.own!;
   own.node.updateWorldMatrix(true, false);
-  const v = tip.clone().applyMatrix4(own.node.matrixWorld);
-  return [v.x, v.y, v.z];
+  _tip.copy(tip).applyMatrix4(own.node.matrixWorld);
+  return [_tip.x, _tip.y, _tip.z];
 };

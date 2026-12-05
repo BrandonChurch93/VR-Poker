@@ -12,6 +12,7 @@ import { BUILT_FILES_ON_MAIN } from "./shipped";
 
 export interface Drawer {
   draw(world: Readonly<World>, frame: FrameInfo): void;
+  dispose?(): void;
 }
 export interface BuiltSalOptions {
   /** The site's address, ending in "/". Left out: the page's own (import.meta.env.BASE_URL). */
@@ -23,6 +24,8 @@ export interface BuiltSalOptions {
   files?: BuiltFiles;
   /** The face in steps (true, and left out) or smooth (false). `setStepped` changes it later. */
   stepped?: boolean;
+  /** For a test: override BUILT_FILES_ON_MAIN when checking the unshipped stand-in fallback path. */
+  shipped?: boolean;
   /** For a test: the stand-in's builder, in place of src/scenes/sal/puppet/draw.ts. */
   standIn?: (ch: Character, stage: Stage, ctx: Ctx) => Drawer;
   /** For a test: the loader, in place of ./load. */
@@ -36,6 +39,9 @@ export interface BuiltState {
 }
 const state: BuiltState = { drawn: "not built yet", why: "", man: null };
 export const builtState = (): Readonly<BuiltState> => state;
+let liveCigarTip: (() => [number, number, number]) | null = null;
+/** Live world-space position of the built Sal's cigar tip, or null when the stand-in is active. */
+export const builtCigarTip = (): [number, number, number] | null => (state.drawn === "built" && liveCigarTip ? liveCigarTip() : null);
 
 let stepped = true;
 /** The switch a capture sets before it draws: true, the face in steps of faces.stepHz; false, smooth. The body's pose stays on the puppet step either way. */
@@ -58,11 +64,13 @@ export const builtSal =
       state.drawn = "stand-in";
       state.why = why;
       state.man = null;
+      liveCigarTip = null;
       const build = options.standIn ?? (await import("../puppet/draw")).buildMan;
       return build(ch, stage, ctx);
     };
     const site = options.site ?? import.meta.env.BASE_URL;
-    const files = options.files ?? (BUILT_FILES_ON_MAIN ? shippedFiles(site) : null);
+    const isShipped = options.shipped ?? BUILT_FILES_ON_MAIN;
+    const files = options.files ?? (isShipped ? shippedFiles(site) : null);
     if (!files) return asBefore("the four built files are not on main (src/scenes/sal/built/shipped.ts): none was asked for");
     let man: BuiltSal;
     try {
@@ -72,15 +80,31 @@ export const builtSal =
       return asBefore(`a built file was not found or did not join: ${e instanceof Error ? e.message : String(e)}`);
     }
     const { seatSal } = await import("./man");
+    const { cigarTipNow, cigarTipOf } = await import("./measure");
     seatSal(man, ctx.config);
+    const tip = cigarTipOf(man.head);
+    liveCigarTip = tip ? () => cigarTipNow(man.head, tip) : null;
     stage.root.add(man.root);
     state.drawn = "built";
     state.why = `body ${files.body}, head ${files.head}`;
     state.man = man;
+    let disposed = false;
     return {
       draw(world, frame) {
+        if (disposed) return;
         man.stepped = stepped;
         man.drawAt(world, frame.tick);
+      },
+      dispose() {
+        if (disposed) return;
+        disposed = true;
+        man.dispose();
+        if (state.man === man) {
+          state.man = null;
+          state.drawn = "not built yet";
+          state.why = "disposed";
+          liveCigarTip = null;
+        }
       },
     };
   };

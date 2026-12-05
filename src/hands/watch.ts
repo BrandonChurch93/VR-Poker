@@ -46,3 +46,16 @@ export const touchedSpot = (c: ShowcaseConfig, tip: Vec3, helpOpen: boolean): Wa
   }
   return best;
 };
+
+/** Normalized press-and-hold progress in [0, 1] for a held watch item ("seat" or "leave"); 0 otherwise. */
+export const watchHoldProgress = (
+  watch: { up: boolean; touching: string | null; touchingSince: number },
+  tick: number,
+  tickHz: number,
+): number => {
+  if (!watch.up || watch.touching === null || watch.touching === "watch") return 0;
+  if (!Number.isFinite(tick) || !Number.isFinite(watch.touchingSince) || !Number.isFinite(tickHz) || tickHz <= 0) return 0;
+  const holdTicks = Math.max(1, Math.round(T.watchHoldSeconds * tickHz));
+  const raw = (tick - watch.touchingSince) / holdTicks;
+  return raw <= 0 ? 0 : raw >= 1 ? 1 : raw;
+};

@@ -1,0 +1,262 @@
+{
+  "call": 254,
+  "title": "Sal multi-action prop-interaction continuity audit (puff, tap-ash, look-at-his-cards, push-a-bet)",
+  "baseCommit": "3ec8ceb6",
+  "view": "room.v1",
+  "tier": "film",
+  "resolution": [
+    1280,
+    720
+  ],
+  "sheet": "pipeline/look/bench/call254_scene_actions_audit/call254_actions_audit_sheet.jpg",
+  "idleRestDiffVsCall253": {
+    "changedPixels": 0,
+    "totalPixels": 921600,
+    "changedPct": 0.0,
+    "maxChannelDiff": 0
+  },
+  "placesJsonDiffMm": 0.0,
+  "measurements": {
+    "worstSmokeOriginLagMm": 6.3e-05,
+    "puff": {
+      "clips": [
+        "sal.action.idle-at-the-table.1",
+        "sal.action.idle-at-the-table.4",
+        "sal.action.idle-at-the-table.5",
+        "sal.act.E8.06.1"
+      ],
+      "cigarHandoffJumpMm": 0.0,
+      "minEyeSmokeClearanceMm": 152.9,
+      "minNoseSmokeClearanceMm": 103.0,
+      "minCardToCigarMm": 167.6,
+      "minCardToEyeMm": 306.9,
+      "minCardToGlassMm": 217.6
+    },
+    "tapAsh": {
+      "clip": "sal.action.idle-at-the-table.2",
+      "steps": 71,
+      "cigarHand": "R",
+      "outStep": 6,
+      "backStep": 50,
+      "stillTakeJumpMm": 0.0,
+      "stillReturnJumpMm": 0.0,
+      "liveTakeJumpMm": 0.0001,
+      "liveReturnJumpMm": 0.0001,
+      "ashtrayAnchor": [
+        -0.15,
+        0.768,
+        0.188
+      ],
+      "closestTipAtStep20": [
+        -0.1286,
+        0.8889,
+        -0.1513
+      ],
+      "minDistToAshtrayMm": 360.8,
+      "ashtrayXOffsetMm": 21.4,
+      "minTipYM": 0.8725,
+      "minHoldRYM": 0.7884,
+      "minCigarToGlassMm": 386.7,
+      "minHoldRToGlassMm": 364.0,
+      "minCardToCigarMm": 126.0,
+      "minEyeSmokeClearanceMm": 150.8,
+      "minNoseSmokeClearanceMm": 85.3
+    },
+    "lookAtHisCards": {
+      "variant0_lifted": {
+        "clip": "sal.action.look-at-his-cards.1",
+        "laysCardsDown": false,
+        "minHeadSkinSdfMm": 166.5,
+        "minTorsoSdfMm": 17.4,
+        "minCardToCigarMm": 139.3,
+        "minCardToGlassMm": 216.4
+      },
+      "variant1_flat": {
+        "clip": "sal.action.look-at-his-cards.2",
+        "laysCardsDown": true,
+        "minHeadSkinSdfMm": 427.6,
+        "minTorsoSdfMm": 199.1,
+        "minCardToCigarMm": 406.3,
+        "minCardToGlassMm": 195.7
+      },
+      "variant2_leanBack": {
+        "clip": "sal.action.look-at-his-cards.3",
+        "laysCardsDown": false,
+        "minHeadSkinSdfMm": 168.3,
+        "minTorsoSdfMm": 17.4,
+        "minCardToCigarMm": 137.1,
+        "minCardToGlassMm": 217.5
+      }
+    },
+    "pushABet": {
+      "clips": [
+        "sal.action.push-a-bet.1",
+        "sal.action.push-a-bet.2",
+        "sal.action.push-a-bet.3"
+      ],
+      "minHoldRYM": 0.787,
+      "minHoldRToGlassMm": 299.1,
+      "minCardToCigarMm": 122.0,
+      "minEyeSmokeClearanceMm": 145.0,
+      "minNoseSmokeClearanceMm": 102.1
+    }
+  },
+  "shots": [
+    {
+      "id": "idle_rest",
+      "label": "idle-at-the-table.1 @ s0 (home rest)",
+      "action": "idle",
+      "variant": 0,
+      "step": 0,
+      "totalSteps": 44,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call254_scene_actions_audit/raw/idle_rest.png"
+    },
+    {
+      "id": "puff1_s14",
+      "label": "puff.1 (idle.1) @ s14 (draw peak)",
+      "action": "puff his cigar",
+      "variant": 0,
+      "step": 14,
+      "totalSteps": 44,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call254_scene_actions_audit/raw/puff1_s14.png"
+    },
+    {
+      "id": "puff4_s16",
+      "label": "puff.4 (idle.4) @ s16 (deep puff)",
+      "action": "puff his cigar",
+      "variant": 1,
+      "step": 16,
+      "totalSteps": 54,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call254_scene_actions_audit/raw/puff4_s16.png"
+    },
+    {
+      "id": "tap_ash_s6",
+      "label": "tap-ash (idle.2) @ s6 (cigar take)",
+      "action": "idle",
+      "variant": 0,
+      "step": 6,
+      "totalSteps": 71,
+      "benchPlay": {
+        "name": "sal.action.idle-at-the-table.2",
+        "step": 6
+      },
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call254_scene_actions_audit/raw/tap_ash_s6.png"
+    },
+    {
+      "id": "tap_ash_s20",
+      "label": "tap-ash (idle.2) @ s20 (reach toward ashtray)",
+      "action": "idle",
+      "variant": 0,
+      "step": 20,
+      "totalSteps": 71,
+      "benchPlay": {
+        "name": "sal.action.idle-at-the-table.2",
+        "step": 20
+      },
+      "tick": 4487,
+      "draws": 242,
+      "triangles": 528770,
+      "rawFile": "pipeline/look/bench/call254_scene_actions_audit/raw/tap_ash_s20.png"
+    },
+    {
+      "id": "tap_ash_s50",
+      "label": "tap-ash (idle.2) @ s50 (cigar return)",
+      "action": "idle",
+      "variant": 0,
+      "step": 50,
+      "totalSteps": 71,
+      "benchPlay": {
+        "name": "sal.action.idle-at-the-table.2",
+        "step": 50
+      },
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call254_scene_actions_audit/raw/tap_ash_s50.png"
+    },
+    {
+      "id": "look_cards1_s18",
+      "label": "look-at-his-cards.1 @ s18 (lifted fan)",
+      "action": "look at his cards",
+      "variant": 0,
+      "step": 18,
+      "totalSteps": 53,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call254_scene_actions_audit/raw/look_cards1_s18.png"
+    },
+    {
+      "id": "look_cards2_s15",
+      "label": "look-at-his-cards.2 @ s15 (flat on felt)",
+      "action": "look at his cards",
+      "variant": 1,
+      "step": 15,
+      "totalSteps": 40,
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call254_scene_actions_audit/raw/look_cards2_s15.png"
+    },
+    {
+      "id": "look_cards3_s16",
+      "label": "look-at-his-cards.3 @ s16 (lean-back fan)",
+      "action": "look at his cards",
+      "variant": 2,
+      "step": 16,
+      "totalSteps": 53,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call254_scene_actions_audit/raw/look_cards3_s16.png"
+    },
+    {
+      "id": "push_bet1_s12",
+      "label": "push-a-bet.1 @ s12 (push stack)",
+      "action": "push a bet",
+      "variant": 0,
+      "step": 12,
+      "totalSteps": 36,
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call254_scene_actions_audit/raw/push_bet1_s12.png"
+    },
+    {
+      "id": "push_bet2_s16",
+      "label": "push-a-bet.2 @ s16 (lift & toss)",
+      "action": "push a bet",
+      "variant": 1,
+      "step": 16,
+      "totalSteps": 35,
+      "tick": 4487,
+      "draws": 238.9375,
+      "triangles": 525980.75,
+      "rawFile": "pipeline/look/bench/call254_scene_actions_audit/raw/push_bet2_s16.png"
+    },
+    {
+      "id": "push_bet3_s32",
+      "label": "push-a-bet.3 @ s32 (push far stack)",
+      "action": "push a bet",
+      "variant": 2,
+      "step": 32,
+      "totalSteps": 52,
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call254_scene_actions_audit/raw/push_bet3_s32.png"
+    }
+  ]
+}

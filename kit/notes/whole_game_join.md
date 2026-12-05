@@ -1,0 +1,376 @@
+# The whole-game join (`agent/whole-game`)
+
+Written by the builder `/root/whole_game_joiner` on Dec 4, 2026. This branch is every built unit merged together so the whole game is seen and tested in one place. It is not `main` and nothing here is a join until the lead says so.
+
+Labels: MEASURED (run here and read), STATED (someone or something says so), UNKNOWN.
+
+## Stage 1: the merges
+
+Start: `origin/main` at `fc7c1554`. One merge commit each, in the order given, each of the commit the lead named.
+
+| # | Unit | Commit merged | Merge commit | Conflicts |
+| --- | --- | --- | --- | --- |
+| 1 | `agent/world-light-m193` | `d48e7977` | `b735b49e` | none |
+| 2 | `agent/blender-table` | `c40998ad` | `60e1c47d` | none |
+| 3 | `agent/blender-hands` | `d8744bc0` | `3bdc10e4` | none |
+| 4 | `agent/shop-unit` | `53b84f12` | `7fef7e24` | 1 file |
+| 5 | `agent/scene-sal-body` | `ea57e34b` | `3b7b03d1` | 3 files |
+| 6 | `agent/scene-vince` | `fa8d731b` | `3c550740` | none |
+| 7 | `agent/scene-donnie` | `055b142f` | `c79b837c` | 1 file |
+| 8 | `agent/ui-words-phase7` | `24c600b7` | `8ccb6588` | none |
+| 9a | `agent/phase7-gate-and-readme` | `92cdd04c` | `24b8f6c4` | 2 files |
+| 9b | `agent/phase7-filming-doc` | `584cb62b` | `8e4ac13e` | none |
+
+All MEASURED (`git log`). `npx tsc --noEmit` exit 0 after every merge from 5 on (MEASURED).
+
+### Branches that have moved past the commit named (MEASURED, `git fetch` at the end of Stage 1)
+
+- `agent/blender-table`: named `c40998ad`, tip now `b95384a4`. Not merged.
+- `agent/blender-hands`: named `d8744bc0`, tip now `e9c64dd0`. Not merged.
+- `agent/ui-words-phase7`: named `24c600b7`, tip now `4e959816`. Not merged.
+- `main`: this branch starts at `fc7c1554`, `origin/main` is now `af0b5f20`. Not merged.
+
+### Every conflict and how it was settled
+
+1. Merge 4 (shop), `src/scenes/room/room.ts`, `stepRadio`. The room (main, Join 50) had added guards against not-a-number values at the top of the function; the shop had added, at the same place, the block that drops the radio's piece while Donnie's tape plays (`world.shop.boomboxPlaying`). Two units meet: both kept, the guards first, then the shop's block.
+2. Merge 5 (Sal's body), `src/scenes/table/draw.ts`. The table unit had rewritten the draw loop (its built glb, sanitized poses, pre-allocated instances, the card atlas); Sal's unit had, in the old loop, placed Sal's own fan of cards and his glass while he sips (`salPropPoses`, `readHoldLPose`). Two units meet inside the table's folder: the table's loop is the base, and Sal's prop poses are carried into it. The liquid in Sal's tilted glass keeps Sal's rule (the column stays on the glass's axis) with the table's width and its lift over the thick glass base.
+3. Merge 5, `src/scenes/table/glass.ts`, imports only. Union of both.
+4. Merge 5, `src/scenes/table/index.ts`. Imports: union. Both kept: the table's `safeVec3` and Sal's `syncSalFan`; `syncSalFan` is called with the table's `safeTick`.
+5. Merge 7 (Donnie), `tests/scene.sal.loading.test.ts`. Vince's branch and Donnie's branch had each taken its own man out of the line that checks "this man's scene gives no drawer". With both merged no man is left in it, so the line now checks that both scenes do give one. Said plainly: this is one assertion of a test rewritten by the join.
+6. Merge 9a (gate and README), `README.md`. The README unit's text wins. The hands unit had added a "Headset status" note about the pinch distances; it is kept as one more line under UNKNOWN.
+7. Merge 9a, `src/core/systems.ts`, imports only. Kept both: `soundingSpanOf` (gate branch) and `shopSystem` (shop).
+
+### Changes that merged with no conflict but reach outside a unit's own folders (MEASURED, `git diff`)
+
+- Sal's body branch changes ten smoke numbers in `config/look.json` (`smoke.sheet.fromY`, `acrossM`, `density`, `wisp`; `smoke.threads.fromM[1]`, a new `driftM`, `highM`, `widthM`, `swayM`, `wavesPerM`, `density`, `segments`) and rewrites `src/world/smoke.ts` (Sal's Call 251, cigar smoke). The light builder's branch did not touch these lines, so git merged them with no conflict and they are kept, because Sal's cigar smoke code reads them. Rule 9 of this task gives `config/look.json` to the light builder: the lead should know these numbers are Sal's, not the light builder's.
+- Sal's body branch also touches `src/ui/placer.ts` (caption clear of the cards), `src/scenes/room/shapes.ts` (smoke thread starts at Sal's cigar tip), `package.json` (`sal:built`), and `src/scenes/table/cards.ts`.
+- The shop branch touches `config/showcase.json`, `src/core/*`, `src/game/system.ts`, `src/sound/system.ts`, `src/talk/*`, `src/scenes/sal/puppet/system.ts`.
+- The hands branch added a section to `README.md` (see conflict 6).
+
+## Stage 2: the built things made to show (Dec 4, 2026)
+
+Read first: `kit/notes/phase7_readiness_audit.md`.
+
+### Flags turned (MEASURED, `git diff`)
+
+- `src/scenes/vince/built/shipped.ts`: `BUILT_FILES_ON_MAIN` `false` to `true`. It is the only flag turned.
+
+Flags read and left as they were:
+
+- `src/scenes/sal/built/shipped.ts`: `BUILT_FILES_ON_MAIN = true` already; his four files are in `public/assets/men/`.
+- `src/scenes/donnie/built/shipped.ts`: `BODY_FILES_ON_MAIN = true` already. `HEAD_FILES_ON_MAIN = false` is left: no finished head of Donnie is built anywhere (see below).
+- The table has no flag: `src/scenes/table/draw.ts` loads `public/models/table/*.glb`.
+- The shop has no flag: `shopSystem` is in the list of `src/core/systems.ts` (merge 4) and draws through `src/shop/draw3d.ts`.
+
+### Files added (MEASURED)
+
+- `public/assets/men/vince-body.film.glb`, 1,857,748 bytes, sha256 `038fc079e5139281da29a794fc6b296387b0ee696678e9878d89bae90875578e`.
+- `public/assets/men/vince-body.rough.glb`, 1,192,796 bytes, sha256 `2cc644539fba02832367f44288c9b611a3c67750e5212e9ada0f28e5dda8f5b4`.
+  Made here with `bash pipeline/blender/vince/make_body.sh quick` (Blender 5.3.0 from `pipeline/blender/install.sh`). The script's own checks: winding PASS for both, 26,084 and 8,876 triangles, 33 animations, built twice with the same bytes. The byte sizes are the ones written in `pipeline/look/bench/vince_body_pass3/metrics.json`.
+- `src/hands/built.ts` (new) and four lines in `build()` of `src/hands/system.ts`. The hands unit ships its two sculpted hands (`public/models/hands/{left,right}-hand.{film,rough}.glb`) and its poser (`src/hands/clay-pose.ts`), but the game's drawer (`src/hands/draw.ts`) drew only the stand-in balls and sticks: nothing in the page loaded the files. `built.ts` loads the two files of the tier, poses them with the unit's own `poseClayHand` from `world.hands` on every draw, and hides the two stand-in groups. With no browser, or when a file does not load, the stand-ins draw as before. This is wiring written by the join, not by the hands unit: its builder should read it.
+- `pipeline/look/bench/whole_game_join1/capture.mjs` and `beside.mjs`: the two scripts that draw the pictures of Stage 4.
+
+### What draws now (MEASURED, one rough frame, take `hand.before-draw`, frame 0, `room.v1`, looked at)
+
+- Before the wiring: 202,448 triangles in 417 draws. After: 609,908 triangles in 438 draws.
+- Sal: built body and built head, cigar and smoke.
+- Vince: built body (leather jacket, cream scarf), with the clay stand-in head.
+- Donnie: built body (two-tone jacket, chain), with the two-tone stand-in head.
+- The table and its things: the built table, money, cards, glasses, bottle, ashtray, dice, lighter, ranking card.
+- The player's hands: the built clay hands with cuffs, sleeves and the watch.
+- The buy menu: the house card lies on the felt and shows its grid of things. Opened the live way (the press `shop.card.pick`, then the night stepped) `world.shop.cardOpen` reads `true` and Sal says the house-card line with its caption.
+
+### Still a stand-in, and why
+
+- Vince's head and Donnie's head. The finished heads wait for Review stop 1 (STATED, `kit/notes/phase7_readiness_audit.md`); no head file of either man is in the repo (MEASURED, `ls public/assets/men`).
+- `window.vrPoker.info().men` names only Sal, as `built` (MEASURED). Vince and Donnie are not in that list though their built bodies draw: the capture's list is written for Sal alone (`src/capture/meninfo.ts`). Not changed: it draws nothing.
+- The page's own list of stand-ins, `info().standIns`, still has 53 names at that frame (MEASURED). They are flags a unit registers, and the join turned none of them off, so some name a thing that now draws built (the two hands; the room's parts drawn from the room's model):
+  `donnie.action.*` (6), `sal.action.*` (10), `vince.action.*` (7) and `vince.act.E1.06`; `hands.left-hand`, `hands.right-hand`, `hands.move-reading`, `hands.scripted-hands`; `room.*` (17: beads, calendar, crates, dartboard, door, fan, floor, kegs, lamp, lamp-chain, light-bake, neon-sign, phone, radio, shelf, smoke-in-the-room, walls); `shop.house-card`, `shop.item.darts`; `table.thing.banded-stack`, `table.words.caption-face-pictures`, `table.words.captions`, `table.words.ranking-card`, `table.words.watch`, `table.words.watch-help`.
+  UNKNOWN for each of these whether the flag is still true of what is drawn: the join did not check them one by one.
+- The things bought from the menu, the gags (`?gag=` is not wired), and a held house card: no preset of `src/capture/presets.ts` presses anything of the shop, so no take shows them. A take read back also draws the menu from the live engine's own state (`engine.menu` in `src/shop/system.ts`), not from `world.shop` of the take: the menu can only be shown open in a night that is stepped, which is how the Stage 4 picture is made.
+- The camera names `sal.seat`, `vince.seat`, `donnie.seat`, `hands.seat`, `shop.things` and `head.close` are named in `src/main.ts` and are not in `src/capture/views.ts` (STATED by the audit, MEASURED by `rg`). The hands picture of Stage 4 uses the free camera of capture instead.
+- `parts/PARTS.json`: see the count of `npm run parts` in Stage 3.
+
+### Code written by the join, not by a unit's builder (for each builder to read)
+
+Line numbers are those of commit `25262a5e542e5e58b71099203209e731fbec5795` (MEASURED, `git diff -U0` and `git show --cc -U0` of the merge commits).
+
+Written new by the join:
+
+| File | Lines | What | Whose unit |
+|---|---|---|---|
+| `src/hands/built.ts` | 1 to 58 (the whole file) | loads the two clay hands of the tier and poses them with `poseClayHand`; hides the stand-in groups | hands |
+| `src/hands/system.ts` | 469 to 490 | `build()`: the stand-in drawer first, then the built hands; one drawer that calls both | hands |
+| `src/scenes/vince/built/shipped.ts` | 6 | `BUILT_FILES_ON_MAIN = true` | Vince |
+| `pipeline/look/bench/whole_game_join1/*.mjs` | whole files | the scripts of the Stage 4 pictures and counts | the join |
+
+Settled by hand in a merge (both sides' lines are inside these ranges; the join chose how they sit together):
+
+| File | Lines | What | Whose units |
+|---|---|---|---|
+| `src/scenes/room/room.ts` | 504 to 518 | `stepRadio`: the room's guards, then the shop's tape block | room, shop |
+| `src/scenes/table/draw.ts` | 7 to 8, 10 to 12 | imports | table, Sal |
+| `src/scenes/table/draw.ts` | 728 to 819 | the draw loop: the table's loop with Sal's `salPropPoses` and `readHoldLPose` carried in | table, Sal |
+| `src/scenes/table/draw.ts` | 835 to 882, 884 to 892, 916 to 951 | Sal's fan of cards in his hand; his glass and its liquid while he sips | table, Sal |
+| `src/scenes/table/glass.ts` | 5 to 8 | imports | table, Sal |
+| `src/scenes/table/index.ts` | 15 to 16, 191 to 214, 237 to 239 | imports; `safeVec3` and `syncSalFan` both kept; `syncSalFan(world, safeTick)` | table, Sal |
+| `src/core/systems.ts` | 13 to 14 | imports | gate branch, shop |
+| `tests/scene.sal.loading.test.ts` | 81 to 83 | one assertion rewritten: both Vince's and Donnie's scene give a drawer | Vince, Donnie |
+| `README.md` | 62 to 70 | the hands' pinch note kept as a line under UNKNOWN | README unit, hands |
+
+## Stage 3: the checks, on `25262a5e542e5e58b71099203209e731fbec5795` (in progress)
+
+- `npx tsc --noEmit`: exit 0 (MEASURED).
+- `npm run build`: exit 1 (MEASURED). Its one failing line: "Build failed: the largest file, assets/men/sal-head.film.glb, is 13.62 MB, over budgets.site.largestFileMb (10)." `dist/` is written all the same: 1,630 files, 163,972,861 bytes (163.97 MB of the 400 MB the build allows); the page and the code it asks for at once, 1.87 MB of 25 MB (the build's own words).
+- `npm test`: exit 1 (MEASURED), 2,504.43 seconds. Files: 243 passed, 21 failed, 5 skipped (269). Tests: 2,304 passed, 30 failed, 49 skipped (2,383). `tests/room.shaders.test.ts` passed (rough and film: compiled 146, linked 73, shader errors 0).
+- `npm run hostcheck -- --strict`: exit 1 (MEASURED), 4 of 14 lines FAIL: the build (exit 1); the largest file `sal-head.film.glb` 13.62 MB of 10; 1 shipped file over the hosted limit; first load 423 files, 32,513,740 bytes (32.51 MB) of `budgets.site.firstLoadMb` 25.
+- `npm run parts`: exit 1 (MEASURED): 0 of 1,836 rows pass; all 1,836 read `stand-in`.
+
+### The failed tests, sorted (the lead's ruling of 3:06 PM MT), as far as sorted at 3:15 PM MT
+
+Method (MEASURED): each failed file was run again alone on the unit's own named commit, in a second checkout of that commit, and its first failing line read beside the join's.
+
+List (b), fails the same way on the unit's own commit (not mended here):
+
+| File | Fails the same on | Tests | First failing line |
+| --- | --- | --- | --- |
+| 11 files `tests/scene.sal.*` (transitions, audio-and-perf, smoke-stress, pbr-and-budget, lifecycle, vr-and-resilience, actions-props, all-clips, smokecaption, wrist, sip-glass) | Sal's body `ea57e34b` | 21 | listed one by one in the full report |
+| `tests/men.cuts.test.ts`, `tests/men.lookstand.test.ts`, `tests/men.sipcut.test.ts` | Sal's body `ea57e34b` (they pass on main `fc7c1554`) | 3 | `expected 207.70799… ≤ 19.5297…`; `expected 33 to be 34`; `expected 0 to be greater than 0` |
+| `tests/table.hands.test.ts` | the hands `d8744bc0` (passes on main, on the table's and on the shop's commit) | 1 | `expected { feltY: 0.74, tableRadius: 0.6, …(4) } to deeply equal { feltY: 0.74, tableRadius: 0.6, …(2) }` |
+| `tests/livesound.played.test.ts` | the shop `53b84f12` (passes on main, Sal's and the hands' commit): `src/sound/PLAYED.md` is not what `npm run sound:played` writes, since the shop's commit moved lines of `src/sound/system.ts` | 1 | `expected '# What plays each sound of the game…' to be '# What plays each sound of the game…'` at line 191 |
+
+Where two units meet (passes on each unit's own commit, fails in the join; neither side's code is the join's to change, so both are reported, not mended):
+
+- `tests/table.audio-and-events.test.ts` line 355, `expected [ …(2) ] to deeply equal [ Array(1) ]` (MEASURED): the table's test allows one `new WeakMap` in `src/scenes/table/`; Sal's commit `3ec8ceb6` ("Call 253: wire Sal's whiskey glass into holds.L during sip.1..3") adds a second, `grabHoldCache` in `src/scenes/table/draw.ts` (line 810 in the join). The test file is on the table's branch only; the line is on Sal's branch only. Passes on the table's `c40998ad` and at the join's merge `3bdc10e4` (table and hands joined, Sal not yet).
+- `tests/hands.vr-and-perf.test.ts` line 404, `TypeError: Cannot read properties of null (reading 'p')` (MEASURED): passes on the hands' `d8744bc0`; fails at the join's merge `3bdc10e4` (table and hands, nothing else) and on. What happens, read tick by tick on both trees: the test moves the right hand from its rest to the house card in one tick; the card is pushed at 5.07 m/s on tick 1 on both trees. With main's table code (the hands' own commit) the card stays on the felt for all 1,000 ticks. With the table's code of `c40998ad` the card comes to rest on the rail (`on: rail`, tick 29), is pushed again on tick 201 at 17.8 m/s, leaves the table, hits the wall on tick 208 and the floor on tick 227, and at tick 400 is `where: "man"` on its way back; `tablePort.shape` gives `null` for a thing a man carries, and the test reads `.p` of it. So: the hands' test supposes the house card never leaves the table; the table's newer code lets a card that a one-tick hand jump pushes leave it. Which of the two gives way is not the join's to say.
+
+The three browser files (MEASURED, run alone on `25262a5e`, nothing else running, 920 s): all three fail alone too, the same way as in the whole run. `tests/page.seatpress.test.ts` line 61 and `tests/page.contextlost.test.ts` line 82: `Hook timed out in 120000ms` (the hook opens the page, waits for `vrPoker.ready`, presses Sit down and waits for `seated()`). `tests/engine.headset.test.ts` line 200: `Test timed out in 600000ms`; line 374: `page.click: Timeout 30000ms exceeded`. What the page was doing when each limit ran out: see "Where the seconds go" below.
+
+### `sal-head.film.glb` (the lead's mail of 2:35 PM MT)
+
+- MEASURED: 13,615,512 bytes. It came with the merge of `agent/scene-sal-body` `ea57e34b` (the join's merge `3b7b03d1`); the commit that wrote it at that size is Sal's `37957c0e` (Dec 4, 12:12 PM MT). It is not on main (`fc7c1554`, nor main's tip at 3:12 PM MT) and not on `agent/blender-look`.
+- MEASURED at 3:12 PM MT, every branch of `origin` read: no branch holds a `public/assets/men/sal-head.film.glb` of 10,000,000 bytes or under. `agent/blender-look` is at `3476d019` ("pass18: Step 1 likeness measurement + Step 2 rowwise mass warp and overlays") and holds no such file.
+- What the checks print (MEASURED on `25262a5e`): `npm run build`: "Build failed: the largest file, assets/men/sal-head.film.glb, is 13.62 MB, over budgets.site.largestFileMb (10)." `hostcheck --strict`: FAIL on "the largest file" and on "no shipped file over the hosted limit" (1 file). The pre-commit hook's size limit is 50 MB a file and let it through.
+
+### One seat still on the film tier, for the lead's read of Vince's and Donnie's size (asked 3:24 PM MT)
+
+- `pipeline/look/bench/whole_game_join1/v1_film_at_25262a5e.png` with its `.record.json` beside it (MEASURED): view `room.v1`, take `hand.before-draw`, frame 33, seed 1987, film tier, 16 samples, 2720x1530, drawn from the clean commit `25262a5e542e5e58b71099203209e731fbec5795` (the record's `commit` has no `+changes`). 445.3 s to draw; 15.3 s to load. The record's `agent` field reads `lead` because `VRPOKER_AGENT` was not set for that run; the joiner made it.
+- What is in it (MEASURED by `vrPoker.drawn()`: built `["sal"]`, 54 stand-in names): Sal's built body and head; Vince's and Donnie's built bodies, each with its stand-in head (a plain egg); the built table things; the clay hands; the house card.
+- It is a still of the commit before the mends and before the shop's `57ee925d`; Stage 4's pictures are drawn again from the final commit.
+
+### Where the seconds go in the browser files (MEASURED 3:40 to 3:50 PM MT; more to come)
+
+The page opened the way `tests/page.seatpress.test.ts` opens it (vite's dev server, headless Chrome 1280x720, software WebGL, `?seed=2`, rough tier), alone on this machine (4 cores), by a script of the join that makes the same steps and reads the clock at each:
+
+| Mark | main `fc7c1554` | the join `25262a5e` |
+| --- | --- | --- |
+| The Sit down button is in the page | 1.3 s | 1.9 s |
+| `window.vrPoker` exists | 4.5 s | 8.0 s |
+| `vrPoker.ready` answers | 11.3 s | 29.2 s |
+| From the press of Sit down to `seated()` | 26.3 s, 17 page frames | about 99 s |
+| `seated()` (the hook's whole wait; its limit is 120 s) | 49.1 s | 128.2 s |
+| One page frame, seated | 1,627 ms | 6,088 ms |
+| 30 ticks stepped | 1.63 s | 6.07 s |
+| The frame: triangles, draws | 62,171, 242 | 609,322, 351 |
+| Asked for until ready | 220 files, 19.0 MB | 771 files, 53.3 MB (the dev server's files, not the build's) |
+
+So in `page.seatpress` and `page.contextlost` the hook's 120 s ran out while the page was drawing the frames between the press of Sit down and `seated()`: the load took 29 s of the 128 s; each drawn frame takes 6.1 s where main's takes 1.6 s.
+
+### What each unit costs to draw, rough tier, from the seat (MEASURED on `25262a5e`)
+
+Method: the page's own capture draws the take `hand.before-draw`, frame 33, view `room.v1`, at 1280x720, and the renderer's own count is read from `vrPoker.stats()`. A unit's shapes are left out of a drawing by their layer (`layers.mask = 0`), the way `npm run draws` does it, never by hiding them. "Alone" is the frame with only that unit's shapes; "share" is the whole frame minus the frame drawn without that unit. The two differ because a shape's cost hangs on others': the lamp's shadow pass draws every shadow-casting shape a second time, and one see-through material that bends light (three.js `transmission`) makes the renderer draw every solid shape a third time. The script is `pipeline/look/bench/whole_game_join1/units.mjs` (in the next code commit).
+
+The whole frame: 609,494 triangles in 437 draws (the 133 shapes drawn hold 222,352 triangles between them).
+
+| Unit | Triangles in its shapes | Alone: triangles | Alone: draws | Share: triangles | Share: draws |
+| --- | --- | --- | --- | --- | --- |
+| Clay hands | 97,224 | 194,448 | 22 | 291,672 | 33 |
+| Table things | 29,754 | 57,550 | 53 | 81,512 | 74 |
+| Sal body | 19,154 | 38,308 | 20 | 57,462 | 30 |
+| Sal head (head, eyes, cigar) | 10,774 | 18,862 | 10 | 29,636 | 19 |
+| Vince body (with his cards and glass) | 8,640 | 25,840 | 119 | 230,660 | 227 |
+| Donnie body (with his cards and glass) | 11,512 | 23,024 | 64 | 34,416 | 92 |
+| The two stand-in heads | 736 | 1,184 | 3 | 1,920 | 5 |
+| Room | 44,410 | 44,410 | 22 | 85,976 | 43 |
+| Smoke | 136 | 1,024 | 4 | 1,024 | 4 |
+| Shop things (the house card) | 12 | 24 | 12 | 36 | 18 |
+| In-world words | none drawn at this frame (5 flat cards of 2 triangles each, all hidden); a frame with a caption up is measured next | | | | |
+
+One shape carries most of Vince's share: `vince.prop.glassWall` (80 triangles, Vince's whiskey glass, the only shape in the frame whose material has `transmission`). The frame drawn without that one shape: 395,954 triangles in 288 draws, and 2,656 ms where the whole frame took 6,116 ms on this machine (one drawing each; times are being taken again three at a time). That is 213,540 triangles and 149 draws for one glass, because every solid shape of the scene is drawn once more for it.
+
+The film tier's two totals (MEASURED, the still `v1_film_at_25262a5e.png`, 2720x1530, 16 samples): 32,034,834 triangles in 7,009 draws for the whole frame; by the page's own sum for one sample, about 2,002,175 triangles in 437 draws. The per-unit rows for film come with Stage 4.
+
+## Second round, from 4:00 PM MT: what was merged, mended and measured after the first run
+
+Everything below is MEASURED on this machine unless it is marked STATED.
+
+### Merges and takes, in order
+
+| What | Named by | Commit on this branch | Conflicts |
+| --- | --- | --- | --- |
+| `agent/shop-unit` `57ee925d` | the lead, 3:24 PM MT | `62d6a7bf` | 1: the imports of `src/main.ts`, both sides kept (`gameViewNames` and `gagNames`) |
+| `agent/blender-table` `86e2c8b9` | its builder, 4:00 PM MT, after the lead's ruling of 3:41 PM MT | `605b4dd6` | 0 |
+| `agent/scene-sal-body` `557c995c` | the lead, 4:06 PM MT | `9fc54674` | 1: the top of `src/scenes/table/draw.ts`. The join's `TEXTURE_SLOTS` / `collectMaterialTextures` block kept; `const grabHoldCache = new WeakMap<object, Map<string, Pose>>();` put at module level after it (the lead's ruling B356) |
+| `agent/blender-table` `9370dd47` | the lead, 4:22 PM MT | `9268ee0f` | 0. It adds the optional field `moved` to `handWas` in `src/core/world.ts` (ruled by the lead to stay there) |
+| Sal's head of Pass 19 step 1, the two files of `agent/blender-look` `efec0f75` | its builder, 4:13 PM MT, after the lead's ruling of 3:41 PM MT | `693dee37` | not a merge: the two blobs of `efec0f75:public/models/sal/` copied to `public/assets/men/`, where the page reads them |
+
+- The shop's list `src/sound/PLAYED.md`: after each merge `node src/sound/testing/played.mjs --check` printed "src/sound/PLAYED.md is what the tool writes now (88 rows, 19 played today, 69 planned (RULED), 0 UNKNOWN; 242 files read)". So the tool did not have to write it again, and nobody edited it by hand.
+- Sal's head: film 8,671,736 bytes (sha256 `b994b0240bfc24c50fb438c9ab33a2ab539752ff1846397fdd233917e9369e2c`), rough 2,584,688 bytes (`2d973be45836056cd73d22f6b8be90afdd25ed74ee296e8b5c46a9780c8aba1f`); both are what its builder STATED. The file before was 13,615,512 bytes. Both tiers were taken, as a pair. `src/scenes/sal/built/places.json` pins the head's sha256 and the points measured on it, so the unit's own tool was run, `npm run sal:places`; the file was not edited by hand. What moved in it: the cigar's tip by (-8.1, +1.8, -4.8) mm, the mouth by (-2.6, -1.4, +0.1) mm, the head's radius from 0.2720 to 0.2746 m.
+
+### Code written by the join in this round (for each builder to read)
+
+| Commit | Files | What |
+| --- | --- | --- |
+| `4d0cab11` | `pipeline/look/bench/whole_game_join1/capture.mjs`, `units.mjs` | The shot `smoke_alone`; the per-unit count |
+| `5fe8cca8` | `tests/table.hands.test.ts` line 292 to 294 | The expected layout takes `feltRadius: TABLE.feltRadius, railRise: TABLE.railRise`, read from the table's `TABLE`. The lead's ruling B356 (the table's side gives way; the table's own branch cannot hold it until the hands' port is on it) |
+| `e718d217` | `src/scenes/vince/puppet/props.ts` (`buildWhiskeyGlass(tier)`, `attachVinceProps(..., tier)`), `src/scenes/vince/built/man.ts` (`JoinOptions.tier`), `src/scenes/vince/built/load.ts`, new `tests/join.glass.test.ts`, `vite.config.ts` (the file added to the `browser` list) | On the rough tier Vince's glass is made with `transmission: 0` and `depthWrite: false`, see-through by its opacity 0.42 as Donnie's is. Film and preview are untouched. The lead's ruling B356; Vince's scene has no builder running |
+| `26a32303` | `tools/hostcheck.mjs`, `tests/tools.files.test.ts` | The first load's end point moved (below) |
+
+### The first load: the check's end point moved, and why
+
+- The kit's own line, `kit/02-SUBJECT.md` line 207 (STATED by the kit): "Progressive loading: the page and its still first (`budgets.site.firstLoadMb`); the room, the men and the first night's lines while the player reads the button; the rest of the lines, the stories and the bought things as the night goes on."
+- Until `26a32303`, `tools/hostcheck.mjs` added up every file asked for until `vrPoker.ready` and held that to `budgets.site.firstLoadMb` (25 MB). That sum counts the room and the men in, which the kit's line places after the first load. On `25262a5e` it was 423 files, 32,513,740 bytes: a failure.
+- By the lead's ruling B356 (4:06 PM MT) the first sum now ends when the Sit down button (`#sit`) is in the page with its still shown (`#still` holds its picture and `body[data-picture="still"]`). The moment is stamped inside the page by a watcher put in before the page's own code; a file counts in the first sum when the server was asked for it at or before that moment. That sum is held to 25 MB.
+- This is a moved end point, not a lighter page: the same files are fetched in the same order as before.
+- The second sum, every file asked for until `vrPoker.ready`, and the seconds to it, is printed in every run on a line that begins "NOTE  asked for until the game said it was ready:" and is kept in the record as `untilReady`. The kit gives it no limit; it is there so that growth is seen.
+- A page that shows no button before the game is ready gets the one sum for both, the larger.
+- The game must still become ready for the line to pass.
+- `tests/tools.files.test.ts`: 22 passed of 22. The new tests: the numbers alone (the sum ends at the button's millisecond); and a small site that asks for 27 MB after its button, which passes with a first sum of 2 files and a printed second sum of 5, and the same 27 MB asked for before its button, which fails.
+
+### Vince's glass on the rough tier: before and after
+
+- Before (`4d0cab11`), `room.v1`, take `hand.before-draw`, frame 33, 1280x720: 609,498 triangles in 439 draws. After (`693dee37`): 396,104 triangles in 292 draws. The stills: `glass_rough_before_4d0cab11.png` and `glass_rough_after_693dee37.png` in `pipeline/look/bench/whole_game_join1/`, each the same crop of `v1_rough.png` of its commit.
+- `tests/join.glass.test.ts`, 2 passed of 2 in 86.6 s: rough, 133 shown meshes, 0 with `transmission` above 0; film, `vince.prop.glassWall` still has 0.78, and the film frame is 2,002,175 triangles in 437 draws a sample, as before.
+- The page opened as `tests/page.seatpress.test.ts` opens it (vite's dev server, 1280x720, rough, `?seed=2`, alone on the machine):
+
+| Mark | main `fc7c1554` | the join `25262a5e` | the join `693dee37` |
+| --- | --- | --- | --- |
+| The Sit down button is in the page | 1.3 s | 1.9 s | 1.9 s |
+| `window.vrPoker` exists | 4.5 s | 8.0 s | 7.5 s |
+| `vrPoker.ready` answers | 11.3 s | 29.2 s | 19.1 s |
+| `seated()` (the hook's whole wait; its limit is 120 s) | 49.1 s | 128.2 s | 59.2 s |
+| One page frame, seated | 1,627 ms | 6,088 ms | 2,406 ms |
+| 30 ticks stepped | 1.63 s | 6.07 s | 2.41 s |
+| The frame: triangles, draws | 62,171, 242 | 609,322, 351 | 395,988, 234 |
+
+### The tests after these merges, file by file (each run alone, before the whole run)
+
+- `tests/table.audio-and-events.test.ts`: 4 passed of 4 (with Sal's hoist `557c995c`).
+- `tests/hands.vr-and-perf.test.ts`: 5 passed of 5 (with the table's `86e2c8b9`).
+- `tests/table.hand-arrives.test.ts`: 9 passed of 9 on `86e2c8b9`.
+- `tests/table.hands.test.ts`: 13 passed of 13 (with the mend `5fe8cca8`).
+- `tests/livesound.played.test.ts` 16 passed, `tests/shop.take.test.ts` 3, `tests/shop.gags.test.ts` 133 (with the shop's `57ee925d`).
+- Sal's own files (`tests/scene.sal.*`, `men.cuts`, `men.lookstand`, `men.sipcut`): 14 files and 24 tests failed with the hoist and the old head; 13 files and 22 tests with the Pass 19 head and `places.json` written again. `tests/scene.sal.audio-and-perf.test.ts` and one test of `tests/scene.sal.pbr-and-budget.test.ts` passed with the new head; no test failed that had passed before. These are Sal's builder's to mend, not the join's.
+
+New, a meeting point of the table and the hands, mended by nobody yet. The lead first gave it to the table's builder (4:33 PM MT), then changed that at 4:43 PM MT (ruling B357): both are the hands unit's to mend, the table's two tips stay as merged, the join mends neither and takes the commit the hands unit names. Until then the two lines stand in the whole-run report as known:
+
+- `tests/hands.twohand.test.ts:336` "right hand registered a felt knock: expected 0 to be greater than or equal to 1". Passes at `62d6a7bf`; fails from the merge of the table's `86e2c8b9` on.
+- `tests/hands.fuzz.test.ts:375` "expected 0 to be greater than 0" (`watchPresses`). Passes at `26a32303`; fails from the merge of the table's `9370dd47` on.
+- The cause of each, STATED by the table's builder (4:38 PM MT): the eased glass is now taken by the closing fist, and a holding hand does not knock; the one watch press of the 500 ticks fell on a tick that the new rule no longer gives.
+
+### Not done, and waiting on a name
+
+- `src/hands/built.ts` (the join's own file) calls `poseClayHand(rig, side, wrist, pinch, curl)`. On `agent/blender-hands` `b78ccbd8` the function takes a sixth argument `around` (and a seventh, `forearm`); on the hands' `d8744bc0`, which this branch holds, it does not. By the lead's word (4:33 PM MT) `b78ccbd8` is merged and the call mended after the whole `npm test` on `693dee37` has given its line.
+
+## Third round, from 4:45 PM MT: the whole run on `693dee37`, then the hands' and the table's newer commits
+
+Every number here is MEASURED by the join on its own machine unless it says STATED. Times are MT, Dec 4, 2026.
+
+### Order of work (the lead's mail of 4:33 PM MT, item 1)
+
+- The film tier's per-unit count (`units.mjs --tier film`, 480x270, each drawing three times) was stopped after 26 minutes with nothing written: it stood in the way of the whole run. `units.mjs` now takes `--times 1` (each drawing once; the counts do not change) and the film count is drawn again after the whole run.
+- 5:05 PM MT: the whole `npm test` started on the tree of `693dee37` (the main work tree, clean, nothing else drawing on the machine). Its line is written below when it ends.
+- While it runs, in a second work tree (`/tmp/wt/main`) and not pushed until the run has given its line, so the two are not mixed in one measure:
+  - the merge of `agent/blender-hands` `b78ccbd8` (passes 25 and 26). MEASURED in that commit: `poseClayHand(rig, side, wrist, pinch, curl, around = 0, forearm?: Pose)` (`src/hands/clay-pose.ts` line 185). One conflict, `tests/table.hands.test.ts`: a comment over the same expectation on both sides; the two comments were made one, no line of code differs from either side.
+  - the mend of the join's own call in `src/hands/built.ts`: the built hands are now posed with `around` read from `world.hands.more[side].around`, as the hands' own drawing of the bones reads it (`src/hands/draw.ts` line 180 on `b78ccbd8`). The reading is one function, `builtHandPose`; `tests/join.hands.test.ts` (3 unit tests, no browser) reads it. `forearm` is not passed: on `b78ccbd8` nothing in `world.hands` or `world.hands.more` carries it (MEASURED, `rg forearm src/hands` finds it in `clay-pose.ts` only); the hands' commit message STATES that only its proof views give it.
+  - the merge of `agent/blender-table` `4bd04e4a`, which holds `a65c38fc` (pass 20: the rail's leather and the grey tape, both table files rebuilt; and the stand-in flags for the eleven bought things in `src/scenes/table/draw.ts`). No conflict. Its builder named both commits for the join at 4:38 PM MT and STATES the table's and the hands' files on its tree: 30 of 30 files, 256 tests, 98.75 s.
+  - `npx tsc --noEmit` after each of the three: exit 0.
+- 5:23 PM MT, 18 minutes into the whole run: 253 files have given their line; 15 of them have a failed test so far (Sal's own 13 files, and `tests/hands.twohand.test.ts` and `tests/hands.fuzz.test.ts`, the two known lines of ruling B357). The run goes on.
+- 5:44 PM MT, 39 minutes in: 254 files have given their line. `tests/engine.headset.test.ts` passed, 6 tests of 6, in 701.6 s (on `25262a5e` it failed). 15 browser files are still to run.
+- 5:40 PM MT, the hands unit names `911e1ee30fc7de9e2bacf29d2e3f1c815df004e1` (the tip of `agent/blender-hands`, which holds `b78ccbd8`) as the commit with the mend of the two lines (ruling B357), and STATES on a scratch merge of it into this branch: 28 of 28 files, 228 of 228 tests in `tests/hands.*`, `tests/table.hands.test.ts` and `tests/table.hand-arrives.test.ts`. The join merges `911e1ee3`, not `b78ccbd8` alone, when the whole run has given its line.
+
+### The whole `npm test` on `693dee37e452dada55a1e8859fe86997490377f3` (one run, clean tree, nothing else drawing)
+
+- Exit 1, 3,238.47 s. Files: 252 passed, 16 failed, 5 skipped (273). Tests: 2,471 passed, 25 failed, 44 skipped (2,540). On `25262a5e` it was 21 failed files, 30 failed tests, 2,504.43 s.
+- Sal's own, 13 files and 22 tests, the same as when run alone: `men.cuts:179`, `men.lookstand:117`, `men.sipcut:70`, `scene.sal.actions-props:207`, `:305`, `:438`, `scene.sal.all-clips` (353 violations) and `:415`, `scene.sal.lifecycle:636`, `scene.sal.pbr-and-budget:305`, `:414` and the ember's emissiveMap, `scene.sal.sip-glass:147`, `:250`, `scene.sal.smoke-stress:605`, `scene.sal.smokecaption:62`, `:133`, `:253`, `scene.sal.transitions:348`, `:742`, `scene.sal.vr-and-resilience:223`, `scene.sal.wrist:262`.
+- The two known lines of ruling B357: `tests/hands.twohand.test.ts:336`, `tests/hands.fuzz.test.ts:375`.
+- `tests/page.contextlost.test.ts:235`, the third test: "Test timed out in 240000ms". Its first two tests passed in 210.2 s and 207.2 s of 240 s.
+- Passed in this run and failed or skipped on `25262a5e`: `engine.headset` 6 of 6 in 701.6 s; `page.seatpress` 2 of 2 in 158.1 s.
+
+The ten slowest files of this run, and the same file on `25262a5e` (the whole run grew from 2,504 s to 3,238 s):
+
+| File | `693dee37` | `25262a5e` |
+| --- | --- | --- |
+| `tests/page.contextlost.test.ts` (browser) | 718.8 s, 1 of 3 failed | 126.3 s, 3 skipped (the hook ran out at 120 s) |
+| `tests/engine.headset.test.ts` (browser) | 701.6 s, 6 passed | 663.6 s, 2 of 6 failed |
+| `tests/page.settier.test.ts` (browser) | 394.7 s | 434.5 s |
+| `tests/engine.test.ts` | 269.4 s | 266.4 s |
+| `tests/talk.siren.test.ts` | 263.3 s | 258.0 s |
+| `tests/men.test.ts` | 197.0 s | 196.3 s |
+| `tests/men.cuts.test.ts` | 175.1 s | 167.4 s |
+| `tests/men.rowswhole.test.ts` | 167.0 s | 169.6 s |
+| `tests/page.seatpress.test.ts` (browser) | 158.1 s, 2 passed | 122.9 s, 2 skipped (the hook ran out) |
+| `tests/room.shaders.test.ts` (browser) | 95.8 s | 99.8 s |
+
+So the run is 734 s longer because two browser files now get past their hook and run their tests (`page.contextlost` +592 s, `page.seatpress` +35 s) and `engine.headset` runs 38 s longer with all six passing; no file of the ten is slower at the same work.
+
+### The final tree of this round (the lead's ruling B366, 6:07 PM MT)
+
+- `e6a07a5b`: merge of `agent/blender-hands` `911e1ee30fc7de9e2bacf29d2e3f1c815df004e1` (named by the hands unit at 5:40 PM MT; it holds `b78ccbd8` and the knock-or-take rule with the two mended tests). One conflict, the comment in `tests/table.hands.test.ts` told above.
+- `1408a6a8`: the mend of `src/hands/built.ts` (`around`) with `tests/join.hands.test.ts`.
+- `8be94b0a`: `units.mjs --times`.
+- merge of `agent/blender-table` `4bd04e4a`. No conflict.
+- `6656f9c22327d68d76ba483fc4dd0c525cd59bfd`: merge of `agent/scene-sal-body` `d3022d36`. One conflict, `src/scenes/sal/built/places.json`: the unit's side taken and `npm run sal:places` run again; the tool writes the unit's bytes (sha256 `07da2285c569946c4f3430bdad76eea738dae007ad056aee9f60c1ecf2e1d477`). The head files are the same bytes on both sides (film `b994b024…`, rough `2d973be4…`). The merge reaches into one file of the table's, `src/scenes/table/cards.ts`, two lines (`laugh`, variant 2, lays the cards flat): accepted on the join by the lead (B366).
+- `src/sound/system.ts`, `src/scenes/room/room.ts` and `src/shop/` are not touched by any of the three (MEASURED, `git diff --stat f388361e 6656f9c2` on those paths prints nothing), so `PLAYED.md` is not written again.
+- `npx tsc --noEmit` on `6656f9c2`: exit 0.
+- The hands', the table's, Sal's and the men's files, the shop's, the join's own, `ui.system`, `tools.files` and `blender.table` on `6656f9c2`, one run of the unit project: 110 files passed of 110, 831 tests passed of 831, 559.01 s. The 13 files of Sal's and the two lines of B357 pass in it.
+- `11940994`: `drawlines.mjs` (below).
+
+### The draws of one rough frame from the seat, line by line (B366, item 3)
+
+The command, for any unit on its own tree: `node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough` (options `--preset`, `--frame`, `--top`, `--tier film`). It cuts nothing. Method: every seen shape is put on a line (a man's body, held cards, glass and head apart; each group of the table; each model of the room; each mesh of a clay hand); a line is drawn alone by layer mask, as it stands and with `castShadow` off on its shapes; the renderer's own count is read; "shadow" is the difference, what the lamp's shadow pass adds.
+
+MEASURED on the tree of `6656f9c2` (with the tool's own file not yet committed; drawn again from the clean commit for the record): take `hand.before-draw`, frame 33, `room.v1`, 1280x720, one sample. The whole frame is 290 draws and 396,100 triangles; the 72 lines sum to 290 draws and 396,100 triangles (nothing left over: no shape of the rough tier bends light).
+
+| Draws | In the main pass | In the lamp's shadow pass | Triangles | Shapes | Line (mesh or group) | Source file |
+| --- | --- | --- | --- | --- | --- | --- |
+| 60 | 30 | 30 | 120 | 5 | Vince: held cards (vince.prop.cardFan) | `src/scenes/vince/puppet/props.ts` |
+| 30 | 15 | 15 | 160 | 15 | Donnie: held cards (donnie_prop_cards) | `src/scenes/donnie/built/props.ts` |
+| 24 | 12 | 12 | 22,496 | 12 | Donnie: body (Scene/donnie_skeleton, skinned) | `src/scenes/donnie/built/man.ts` |
+| 20 | 10 | 10 | 38,308 | 10 | Sal: body (Scene/sal_skeleton, skinned) | `src/scenes/sal/built/man.ts` |
+| 16 | 8 | 8 | 16,856 | 8 | Vince: body (Scene/Armature, skinned) | `src/scenes/vince/built/man.ts` |
+| 12 | 6 | 6 | 24 | 1 | shop: shop.scene/shop.house-card.lit | `src/shop/draw3d.ts` |
+| 10 | 9 | 1 | 18,848 | 9 | Sal: head, eyes and cigar (under sal_head_mount) | `src/scenes/sal/built/man.ts` |
+| 10 | 5 | 5 | 368 | 5 | Donnie: glass (donnie_prop_glass) | `src/scenes/donnie/built/props.ts` |
+| 4 | 3 | 1 | 1,776 | 2 | table: ashtray | `src/scenes/table/draw.ts` |
+| 4 | 2 | 2 | 304 | 2 | Vince: glass (vince.prop.tableGlassAnchor) | `src/scenes/vince/puppet/props.ts` |
+| 3 | 2 | 1 | 26 | 2 | table: ranking_card | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 91,268 | 1 | hands: right_hand_clay | `src/hands/built.ts` |
+| 2 | 1 | 1 | 91,192 | 1 | hands: left_hand_clay | `src/hands/built.ts` |
+| 2 | 1 | 1 | 6,720 | 1 | table: every stack | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 5,376 | 1 | table: every peanut_bowl | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 5,040 | 1 | table: every cap | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 4,880 | 1 | table: Scene/tabletable | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 4,608 | 1 | table: Scene/tablethe-line | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 4,576 | 1 | table: every card | `src/scenes/table/draw.ts` |
+| 2 | 1 | 1 | 3,188 | 1 | hands: left_denim_cuff | `src/hands/built.ts` |
+
+By owner: Vince 82 draws (41 of them in the shadow pass), 18,176 triangles; Donnie 65 draws (32 of them in the shadow pass), 23,312 triangles; table 53 draws (24 of them in the shadow pass), 57,550 triangles; Sal 30 draws (11 of them in the shadow pass), 57,156 triangles; hands 22 draws (11 of them in the shadow pass), 194,448 triangles; room 22 draws (0 of them in the shadow pass), 44,410 triangles; shop 12 draws (6 of them in the shadow pass), 24 triangles; smoke 4 draws (0 of them in the shadow pass), 1,024 triangles.
+
+- Vince's five held cards are 60 of the frame's 290 draws: five meshes of six materials each (30 draws), and the shadow pass draws each again (30). Donnie's five held cards are 30: fifteen meshes of one material, each drawn again in the shadow pass.
+- Money is not a man's: the stacks and rolls before every seat are two instanced lines of the table (`table: every stack`, `table: every roll`), 2 draws each (1 main, 1 shadow), 6,720 and 2,240 triangles.
+- The clay hands are 22 draws and 194,448 triangles: 49 % of the frame's triangles on 8 % of its draws.
+- The room's 22 draws are all in the main pass: no shape of the room is drawn in the shadow pass.
+- Nothing was cut.
+
+### `tests/page.contextlost.test.ts`: where the seconds go (B366, item 2), on the tree of `11940994`
+
+The test's own steps, run one by one with a clock by a script outside the repo (`out/work/wgj_tools/ctxtime.mjs`; no expectation in it), the page as the test opens it (vite's dev server, window 1280x720, canvas 1280x720, the page's own tier here is rough), alone on the machine. MEASURED.
+
+- One page frame: 2.57 s (20 frames in 51.4 s). On `25262a5e` it was 6.09 s, on `main` `fc7c1554` 1.63 s.
+- The hook: 61.8 s of 120 (load 1.7, until `vrPoker.ready` answers 18.4, Sit down until `seated()` 41.7).
+- Test 1: 192.3 s of 240. 70 drawn frames 189.2 s; the loss 2.6 s; 30 frames while lost 0.5 s.
+- Test 2: 200.0 s of 240. 60 drawn frames 162.5 s (20 of them standing, 58.5 s); the Sit down after the restore 34.4 s.
+- Test 3: 295.7 s, over its 240. Opening the page again 24.2 s; Sit down 40.7 s; until a pot 4.9 s; 70 drawn frames 189.1 s (20 standing 60.3 s); the second Sit down 34.0 s. When the limit ran out in the whole run the page was drawing the last 30 frames after the second Sit down.
+- Against `25262a5e` no step is slower on this tree. Against `main` one frame is 0.94 s slower.
+- A window of 640x360 is no mend: under 820 px wide the page is the phone's page (`ui.page.phoneMaxWidthPx`, `src/ui/tuning.ts` line 87) and Sit down does not seat; the canvas does not follow the window (MEASURED: canvas 1280x720 in a 640x360 window). The canvas is named in the address (`?width=640&height=360`, `src/main.ts` line 137), the window stays 1280x720. That is the mend being measured (accepted by the lead, B373, item 2: no limit touched, what the three tests assert stays word for word).

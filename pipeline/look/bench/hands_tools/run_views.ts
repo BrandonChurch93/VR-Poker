@@ -1,0 +1,562 @@
+#!/usr/bin/env npx tsx
+// THE HANDS' FIXED TEST VIEWS, remade for a pass (kit/07-QUALITY-BAR.md: hands.h3, hands.h4, hands.seat, hands.fan),
+// each grip of config hands.coreGrips holding its thing, and 3x frames of the fingers, nails, knuckles, palm and cuff.
+//
+//   npx tsx pipeline/look/bench/hands_tools/run_views.ts --out out/work/hands_passNN --tier film [--only h3,h4] [--trial 1]
+//   [--handsDir <folder of other hand files>] [--mask 1]
+//
+// What is drawn, and by whom:
+//   - the clay hands are the shipped files public/models/hands/*.glb, posed by the game's own poser
+//     (src/hands/clay-pose.ts) from the game's own skeleton; a held thing sits where the game's own gripFor()
+//     (src/hands/grips.ts) puts it, and the fan's cards where the table's fanCardPose() puts them;
+//   - a held thing is drawn as the table's stand-in of its kind (src/scenes/table/kinds.ts: a box or a disc of the
+//     kind's size and flat colour). The built things are the table unit's, not the hands';
+//   - the light is the room's live light with nothing overridden. The studio frames hang the hands in front of the
+//     look bench's grey card (bench=card); the seat frames are the game at a preset, from the seat.
+// A proof is made from a clean commit: the runner refuses a tree with changes unless --trial 1 is given, and writes
+// beside every picture a .record.json that names the full commit.
+import { execFileSync } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { buildSync } from "esbuild";
+// @ts-ignore — JS helper module
+import { args, openPage, pngOf, now, seconds, record } from "../../../../tools/lib/page.mjs";
+// @ts-ignore — JS helper module
+import { root, config } from "../../../../tools/lib/paths.mjs";
+import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../../../../src/core/world";
+import { HAND, fingerChain, qFacing, thumbChain } from "../../../../src/hands/skeleton";
+import { CURLS } from "../../../../src/hands/poses";
+import { gripFor, gripNameFor } from "../../../../src/hands/grips";
+import type { ThingShape } from "../../../../src/hands/port";
+import { add, norm, qAxis, qConj, qMul, rot, scale, sub } from "../../../../src/hands/math";
+import { FAN, fanCardPose } from "../../../../src/scenes/table/cards";
+import { KINDS } from "../../../../src/scenes/table/kinds";
+import { TABLE } from "../../../../src/scenes/table/layout";
+import { FAN_PLATE_BELOW_MIDDLES_M } from "../../../../src/scenes/table/index";
+
+const a = args();
+const cfg = config();
+const tier = a.flag("tier", "film") as "film" | "rough";
+const outDir = resolve(a.flag("out", `out/work/hands_views`));
+const only = String(a.flag("only", "")).split(",").filter((s: string) => s.length > 0);
+const trial = a.flag("trial", "0") === "1";
+const preset = a.flag("preset", "hand.before-draw");
+const seed = Number(a.flag("seed", cfg.seed));
+const frame = Number(a.flag("frame", "0"));
+// A trial of other hand files: a folder that holds <side>-hand.<tier>.glb (given from the repo's root or whole).
+const handsDir = resolve(root, a.flag("handsDir", "public/models/hands"));
+// --mask 1: beside each frame, the same frame with the hands drawn as one flat colour (to read their outline from).
+const wantMask = a.flag("mask", "0") === "1";
+mkdirSync(outDir, { recursive: true });
+
+const gitOut = (...g: string[]) => execFileSync("git", g, { cwd: root, encoding: "utf8" }).trim();
+const fullCommit = gitOut("rev-parse", "HEAD");
+const changes = gitOut("status", "--porcelain");
+if (changes.length > 0 && !trial) {
+  console.error(`[views] the tree has changes; a proof comes from a clean commit (or say --trial 1):\n${changes}`);
+  process.exit(2);
+}
+const commitNamed = changes.length > 0 ? `${fullCommit}+changes` : fullCommit;
+
+// ---------------------------------------------------------------- the small sums
+const composePose = (parent: Pose, local: Pose): Pose => ({ p: add(parent.p, rot(parent.q, local.p)), q: qMul(parent.q, local.q) });
+/** The table's own holdOf (src/hands/table-port.ts): the fan's frame from the held plate. */
+const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
+const holdOf = (thing: Pose, up: number): Pose => ({ p: add(thing.p, rot(thing.q, [0, 0, up])), q: qMul(thing.q, TO_HOLD) });
+
+interface DrawnThing { shape: "box" | "disc"; size: Vec3; colour: number; pose: Pose; kind: string }
+interface DrawnHand { side: HandSide; wrist: Pose; pinch: number; curl: FiveFingers; around?: number; forearm?: Pose; grip?: string; gripName?: string }
+interface Cam { place: Vec3; aim: Vec3; fov: number }
+interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHand[]; things: DrawnThing[]; mmPerPx?: number; note?: string }
+
+/** The shape the hands' port would hand to gripFor for a thing of a kind (src/hands/table-port.ts, shapeOf). */
+const shapeOfKind = (kind: string): ThingShape => {
+  if (kind === "fan") return { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand" };
+  if (kind === "lamp_chain") return { id: "lamp_chain", kind: "lamp_chain", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.004, halfHeight: 0.06, flat: false, where: "room" };
+  const k = KINDS[kind];
+  if (!k) throw new Error(`no kind ${kind}`);
+  const half = k.size[1] / 2;
+  return { id: `${kind}.0`, kind, p: [0, 0, 0], q: [0, 0, 0, 1], radius: Math.min(k.size[0], k.size[2]) / 2, halfHeight: k.flat ? Math.min(half, 0.004) : half, ...(kind === "card" ? { halfLength: k.size[2] / 2 } : {}), flat: k.flat, where: "hand" };
+};
+
+/**
+ * How far a thing held in the whole hand leans from upright in the approved pictures, degrees, toward the thumb.
+ * MEASURED by measure.py (approved.thingTilt): the glass on H3, the roll and the beer bottle on H4. No approved picture
+ * shows the whiskey bottle held; it takes the beer bottle's.
+ */
+const APPROVED_LEAN_DEG: Record<string, number> = { glass: 10.6, roll: 59.1, beer_bottle: 16.1, whiskey_bottle: 16.1 };
+/**
+ * How much of that bend is made (1: all of it), and where the bent hand's wrist goes from the sleeve's top, metres at
+ * a right angle's bend. Tried on the rough tier: at 0.03 up the hand's heel is down inside the cuff, at 0.065 the
+ * clay between hand and cuff shows as a thin neck.
+ */
+const BEND = Number(a.flag("bend", "1")), BEND_ASIDE = Number(a.flag("bendAside", "0.035")), BEND_UP = Number(a.flag("bendUp", "0.055"));
+/**
+ * How far the bent hand is then turned about the thing's own axis, degrees, so the fingers' side of the thing comes
+ * round toward the viewer. STATED from H3 and H4: the fingers lie over the front of the thing with their nails to the
+ * viewer and the thumb is seen on its other side; at 40 the thumb is hidden behind the thing, at 0 the fingers are.
+ */
+const ROUND = Number(a.flag("round", "25"));
+/** A hand that holds a thing of a kind by the game's own grip, and the thing where that grip has it. */
+const holding = (side: HandSide, wristIn: Pose, kind: string): { hand: DrawnHand; things: DrawnThing[] } => {
+  const shape = shapeOfKind(kind);
+  const grip = gripFor(side, shape);
+  // A whole-hand grip has its thing across the palm. Shown palm to the viewer, the hand is bent at the wrist in the
+  // picture's plane until the thing leans as it does in the approved picture, and the sleeve stays where it stood.
+  const lean = APPROVED_LEAN_DEG[kind];
+  const bent = grip.reach === "side" && wristIn.q === palmToViewer && lean !== undefined && BEND > 0;
+  const turn = bent ? ((90 - lean!) * Math.PI) / 180 * BEND : 0;
+  const s = side === "right" ? 1 : -1;
+  const bentOnly: Pose = bent
+    ? { p: add(wristIn.p, [s * Math.sin(turn) * BEND_ASIDE, Math.sin(turn) * BEND_UP, 0]), q: qMul(qAxis([0, 0, 1], s * turn), wristIn.q) }
+    : wristIn;
+  // ... and turned about the thing's own axis, so the fingers' side of the thing comes round toward the viewer
+  const about = bent ? rot(qMul(bentOnly.q, grip.thingInHand.q), [0, 1, 0]) : ([0, 1, 0] as Vec3);
+  const wrist: Pose = bent && ROUND !== 0 ? { p: bentOnly.p, q: qMul(qAxis(about, (s * ROUND * Math.PI) / 180), bentOnly.q) } : bentOnly;
+  // the sleeve's place in the bent hand's own frame
+  const forearm: Pose | undefined = bent ? { p: rot(qConj(wrist.q), sub(wristIn.p, wrist.p)), q: qMul(qConj(wrist.q), wristIn.q) } : undefined;
+  const hand: DrawnHand = { side, wrist, pinch: grip.pinch, curl: grip.curl, around: grip.around ?? 0, ...(forearm ? { forearm } : {}), grip: kind, gripName: grip.core ?? gripNameFor(shape) };
+  const held = composePose(wrist, grip.thingInHand);
+  const card = KINDS.card!;
+  if (kind === "fan") {
+    const hold = holdOf(held, FAN.pivotM - FAN_PLATE_BELOW_MIDDLES_M);
+    return { hand, things: Array.from({ length: 5 }, (_, i) => ({ shape: "box" as const, size: card.size, colour: card.colour, pose: fanCardPose(hold, i, 5), kind: "card" })) };
+  }
+  if (kind === "card") {
+    const hold = holdOf(held, FAN.pivotM);
+    return { hand, things: [{ shape: "box", size: card.size, colour: card.colour, pose: fanCardPose(hold, 0, 1), kind: "card" }] };
+  }
+  if (kind === "lamp_chain") return { hand, things: [{ shape: "disc", size: [0.008, 0.24, 0.008], colour: 0xb9a36a, pose: held, kind }] };
+  const k = KINDS[kind]!;
+  return { hand, things: [{ shape: k.shape, size: k.size, colour: k.colour, pose: held, kind }] };
+};
+
+// ---------------------------------------------------------------- the studio (in front of the bench's grey card)
+// H3 is 2752x1536. MEASURED on H3 (pass 10's ruler): the open hand is 0.291 mm to the pixel. The studio frames are
+// drawn at that scale, so a build frame and the approved picture lie side by side at one size.
+const W = 2752, H = 1536;
+const MM = 0.000291; // metres to the pixel at the hands' plane
+const STUDIO_Z = -0.6, STUDIO_Y = 1.12, CAM_BACK = Number(a.flag("back", "1.9"));
+const fovFor = (pxHigh: number) => (2 * Math.atan((pxHigh * MM) / 2 / CAM_BACK) * 180) / Math.PI;
+/** The place in the studio of a pixel of an approved 2752x1536 sheet. */
+const at = (px: number, py: number, z = STUDIO_Z): Vec3 => [(px - W / 2) * MM, STUDIO_Y - (py - H / 2) * MM, z];
+const studioCam = (centre: Vec3 = [0, STUDIO_Y, STUDIO_Z], zoom = 1): Cam => ({ place: [centre[0], centre[1], STUDIO_Z + CAM_BACK], aim: [centre[0], centre[1], STUDIO_Z], fov: fovFor(H / zoom) });
+const UP: Vec3 = [0, 1, 0];
+const thumbToViewer = qFacing(UP, norm([-1, 0, 0.25])); // a right hand seen from its thumb's side: the O of a pinch is seen through
+const palmToViewer = qFacing(UP, [0, 0, 1]);
+const O_CURL: FiveFingers = [0.35, 0.35, 0.14, 0.18, 0.22];
+
+// The wrists of H3's five hands: where the cuff's top edge meets the hand in the approved picture (pixels of H3).
+const H3_WRISTS: [number, number][] = [[330, 965], [850, 965], [1360, 965], [1870, 975], [2380, 975]];
+const h3Hands = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
+  const w = H3_WRISTS.map(([x, y]) => at(x, y));
+  const fan = holding("right", { p: w[2]!, q: palmToViewer }, "fan");
+  const glass = holding("right", { p: w[3]!, q: palmToViewer }, "glass");
+  const cigar = holding("right", { p: w[4]!, q: palmToViewer }, "cigar");
+  return {
+    hands: [
+      { side: "right", wrist: { p: w[0]!, q: palmToViewer }, pinch: 0, curl: [0, 0, 0, 0, 0] },
+      { side: "right", wrist: { p: w[1]!, q: thumbToViewer }, pinch: 1, curl: O_CURL },
+      fan.hand, glass.hand, cigar.hand,
+    ],
+    things: [...fan.things, ...glass.things, ...cigar.things],
+  };
+};
+
+// H4: a hand pushing a banded stack on a surface, then a roll, the lighter, a peanut and the beer bottle.
+const H4_WRISTS: [number, number][] = [[960, 900], [1500, 895], [1970, 900], [2490, 915]];
+const H4_STACK: [number, number] = [490, 1020];
+const h4Hands = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
+  const w = H4_WRISTS.map(([x, y]) => at(x, y));
+  const roll = holding("right", { p: w[0]!, q: palmToViewer }, "roll");
+  const lighter = holding("right", { p: w[1]!, q: palmToViewer }, "lighter");
+  const peanut = holding("right", { p: w[2]!, q: thumbToViewer }, "peanut");
+  const beer = holding("right", { p: w[3]!, q: palmToViewer }, "beer_bottle");
+  // The pushing hand: a left hand, palm down, its index and middle tips resting on the stack's top.
+  const stack = KINDS.stack!;
+  const stackAt = at(H4_STACK[0], H4_STACK[1]);
+  const slabTop = stackAt[1] - stack.size[1] / 2;
+  const pushCurl: FiveFingers = [0.2, 0.22, 0.24, 0.27, 0.3];
+  const q = qFacing(norm([0.84, -0.46, 0.28]), norm([0.42, -0.9, 0.05]));
+  const tip = scale(add(fingerChain("left", 1, pushCurl[1])[3]!, fingerChain("left", 2, pushCurl[2])[3]!), 0.5);
+  const want: Vec3 = [stackAt[0] + 0.01, stackAt[1] + stack.size[1] / 2 + HAND.tipRadius, stackAt[2]];
+  const wrist: Pose = { p: sub(want, rot(q, tip)), q };
+  return {
+    hands: [{ side: "left", wrist, pinch: 0, curl: pushCurl, grip: "banded stack (pushed)" }, roll.hand, lighter.hand, peanut.hand, beer.hand],
+    things: [
+      { shape: "box", size: [0.62, 0.02, 0.36], colour: 0xc9c9cc, pose: { p: [stackAt[0] - 0.05, slabTop - 0.01, STUDIO_Z + 0.02], q: [0, 0, 0, 1] }, kind: "bench.slab" },
+      { shape: stack.shape, size: stack.size, colour: stack.colour, pose: { p: stackAt, q: qAxis([0, 1, 0], 0.35) }, kind: "stack" },
+      ...roll.things, ...lighter.things, ...peanut.things, ...beer.things,
+    ],
+  };
+};
+
+// Each core grip holding its thing, close, at H3's scale, once palm to the viewer and once from the thumb's side.
+// A frame is a row of [core grip, kind, mm right of the frame's middle]. The two bottles are long and a whole-hand
+// grip has them across the palm, so they stand further apart than the rest; no thing crosses a neighbour's hand.
+const PITCH = 133;
+const rowOf = (names: [string, string][]): [string, string, number][] => names.map(([n, k], i) => [n, k, (i - (names.length - 1) / 2) * PITCH]);
+const GRIP_FRAMES: [string, string, number][][] = [
+  [["card fan", "fan", -290], ["single card", "card", -155], ["banded stack", "stack", -20], ["roll", "roll", 150], ["whiskey glass", "glass", 295]],
+  [["whiskey bottle", "whiskey_bottle", -258], ["beer bottle", "beer_bottle", 12], ["bottle opener", "bottle_opener", 235], ["lighter", "lighter", 345]],
+  rowOf([["peanut", "peanut"], ["dice", "die"], ["car keys", "keys"], ["lamp chain", "lamp_chain"], ["ranking card", "ranking_card"]]),
+  rowOf([["cigar", "cigar"], ["cigar cutter", "cigar_cutter"], ["house card", "house_card"]]),
+];
+const CORE = GRIP_FRAMES.flat();
+const coreMissing = (cfg.hands.coreGrips as string[]).filter((g) => !CORE.some(([name]) => name === g));
+if (coreMissing.length > 0) throw new Error(`core grips with no frame: ${coreMissing.join(", ")}`);
+const gripFrames = (): Shot[] => {
+  const shots: Shot[] = [];
+  GRIP_FRAMES.forEach((row, f) => {
+    for (const [view, q] of [["palm", palmToViewer], ["side", thumbToViewer]] as const) {
+      const made = row.map(([name, kind, x]) => {
+        const h = holding("right", { p: [x / 1000, STUDIO_Y - 0.075, STUDIO_Z], q }, kind);
+        h.hand.grip = name;
+        return h;
+      });
+      shots.push({ name: `grips${f + 1}_${view}`, page: "studio", cam: studioCam(), hands: made.map((m) => m.hand), things: made.flatMap((m) => m.things), mmPerPx: MM * 1000 });
+    }
+  });
+  return shots;
+};
+
+// ---------------------------------------------------------------- the seat (the game at a preset, from the seat)
+const SEAT_W = 2720, SEAT_H = 1530;
+const SEAT_CAM: Cam = { place: [0, cfg.seat.eyeHeightM ?? 1.2, 0.9], aim: [0, 0.86, 0.05], fov: cfg.formats.seatFovDegrees };
+const seatHands = (): { hands: DrawnHand[]; things: DrawnThing[]; rightKnuckles: Vec3 } => {
+  // The left hand holds the fan up, faces to the holder; the right rests its fingers on a banded stack on the felt.
+  const eye = SEAT_CAM.place;
+  const lp: Vec3 = [-0.2, TABLE.feltY + 0.16, 0.5];
+  const lq = qFacing(norm([0.3, 0.92, -0.2]), norm([eye[0] - lp[0], 0.35 * (eye[1] - lp[1]), eye[2] - lp[2]]));
+  const fan = holding("left", { p: lp, q: lq }, "fan");
+  const stack = KINDS.stack!;
+  const stackAt: Vec3 = [0.1, TABLE.feltY + stack.size[1] / 2, 0.4];
+  const curl: FiveFingers = [0.2, 0.2, 0.22, 0.25, 0.3];
+  const q = qFacing(norm([-0.88, -0.2, -0.42]), norm([-0.12, -0.97, 0.2]));
+  const tip = scale(add(fingerChain("right", 1, curl[1])[3]!, fingerChain("right", 2, curl[2])[3]!), 0.5);
+  const want: Vec3 = [stackAt[0] - 0.01, stackAt[1] + stack.size[1] / 2 + HAND.tipRadius, stackAt[2]];
+  const wrist: Pose = { p: sub(want, rot(q, tip)), q };
+  return {
+    hands: [fan.hand, { side: "right", wrist, pinch: 0, curl, grip: "banded stack (rested on)" }],
+    things: [...fan.things, { shape: stack.shape, size: stack.size, colour: stack.colour, pose: { p: stackAt, q: qAxis([0, 1, 0], 0.5) }, kind: "stack" }],
+    rightKnuckles: add(wrist.p, rot(q, [0, 0.01, HAND.knuckleZ])),
+  };
+};
+const fanUp = (): { hands: DrawnHand[]; things: DrawnThing[]; centre: Vec3 } => {
+  // hands.fan: the fan held up, close, faces to the holder (the game's lookPose: src/hands/poses.ts).
+  const eye = SEAT_CAM.place;
+  const p: Vec3 = [-0.1, TABLE.feltY + 0.17, 0.44];
+  const q = qFacing(UP, norm([eye[0] - p[0], 0.25 * (eye[1] - p[1]), eye[2] - p[2]]));
+  const fan = holding("left", { p, q }, "fan");
+  return { hands: [fan.hand], things: fan.things, centre: fan.things[2]!.pose.p };
+};
+
+// ---------------------------------------------------------------- near the eye (the game at a preset, from the seat)
+// The player's own eye is the seat camera. A hand held up is about 0.3 m from it: the nearest a hand is drawn.
+const NEAR_M = 0.3;
+const seatLook = norm(sub(SEAT_CAM.aim, SEAT_CAM.place));
+const nearPoint = (aside: number, up: number): Vec3 => add(add(SEAT_CAM.place, scale(seatLook, NEAR_M)), [aside, up, 0]);
+/** A right hand that holds a glass upright near the eye, its forearm coming level from the player's right shoulder. */
+const nearGlass = (): { hands: DrawnHand[]; things: DrawnThing[]; centre: Vec3 } => {
+  const g = gripFor("right", shapeOfKind("glass"));
+  const ang = (v: Vec3) => Math.atan2(v[0], v[2]);
+  const sleeveInThing = rot(qConj(g.thingInHand.q), [0, 0, 1]);
+  const thingQ = qAxis([0, 1, 0], ang([0.5, 0, 1]) - ang(sleeveInThing));
+  const q = qMul(thingQ, qConj(g.thingInHand.q));
+  const centre = nearPoint(0.05, -0.01);
+  const made = holding("right", { p: sub(centre, rot(q, g.thingInHand.p)), q }, "glass");
+  return { hands: [made.hand], things: made.things, centre };
+};
+/** Both forearms held level across the view near the eye, the fists knuckle to knuckle, their backs to the player. */
+const nearRaised = (): { hands: DrawnHand[]; things: DrawnThing[]; leftSleeve: Vec3; rightSleeve: Vec3 } => {
+  const c = nearPoint(0, 0);
+  const away = norm([0, seatLook[1] * 0.4, seatLook[2]]);
+  const one = (side: HandSide): DrawnHand => {
+    const s = side === "right" ? 1 : -1;
+    const fingers = norm([-s, 0, 0]);
+    const palm = norm(sub(away, scale(fingers, away[0] * fingers[0])));
+    return { side, wrist: { p: add(c, [s * 0.088, 0, 0]), q: qFacing(fingers, palm) }, pinch: 0, curl: CURLS.fist, grip: "fist, forearm level near the eye" };
+  };
+  return { hands: [one("left"), one("right")], things: [], leftSleeve: add(c, [-0.2, 0.03, 0]), rightSleeve: add(c, [0.2, 0.03, 0]) };
+};
+/** The open right hand held up near the eye, its palm to the player and its fingers up. */
+const nearOpen = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
+  const up = norm(sub(UP, scale(seatLook, seatLook[1])));
+  return { hands: [{ side: "right", wrist: { p: nearPoint(0.02, -0.075), q: qFacing(up, scale(seatLook, -1)) }, pinch: 0, curl: CURLS.open, grip: "open, palm to the eye" }], things: [] };
+};
+
+// ---------------------------------------------------------------- the list
+const h3 = h3Hands(), h4 = h4Hands(), seat = seatHands(), fanShot = fanUp(), nearG = nearGlass(), nearR = nearRaised(), nearO = nearOpen();
+const zoom = (name: string, of: { hands: DrawnHand[]; things: DrawnThing[] }, px: number, py: number): Shot => ({ name, page: "studio", cam: studioCam(at(px, py), 3), ...of, mmPerPx: (MM * 1000) / 3, note: `3x, centred on pixel ${px},${py} of the approved sheet` });
+const SHOTS: Shot[] = [
+  { name: "h3", page: "studio", cam: studioCam(), ...h3, mmPerPx: MM * 1000 },
+  { name: "h4", page: "studio", cam: studioCam(), ...h4, mmPerPx: MM * 1000 },
+  zoom("x3_fingers", h3, 370, 560),
+  zoom("x3_palm", h3, 370, 800),
+  zoom("x3_cuff", h3, 340, 1130),
+  zoom("x3_pinch", h3, 840, 660),
+  zoom("x3_nails", h3, 2390, 780),
+  zoom("x3_knuckles", h4, 360, 800),
+  zoom("x3_cuff_button", h4, 1490, 1010),
+  ...gripFrames(),
+  { name: "seat", page: "seat", cam: SEAT_CAM, hands: seat.hands, things: seat.things },
+  { name: "seat_x3_right", page: "seat", cam: { place: SEAT_CAM.place, aim: seat.rightKnuckles, fov: SEAT_CAM.fov / 3 }, hands: seat.hands, things: seat.things, note: "3x, aimed at the right hand's knuckles" },
+  { name: "fan", page: "seat", cam: SEAT_CAM, hands: fanShot.hands, things: fanShot.things },
+  { name: "fan_close", page: "seat", cam: { place: SEAT_CAM.place, aim: fanShot.centre, fov: SEAT_CAM.fov / 3 }, hands: fanShot.hands, things: fanShot.things, note: "3x, aimed at the middle card" },
+  { name: "near_glass", page: "seat", cam: SEAT_CAM, hands: nearG.hands, things: nearG.things, note: `the glass held ${NEAR_M} m from the eye` },
+  { name: "close_glass", page: "seat", cam: { place: SEAT_CAM.place, aim: nearG.centre, fov: SEAT_CAM.fov / 3 }, hands: nearG.hands, things: nearG.things, note: "3x, aimed at the held glass" },
+  { name: "near_open", page: "seat", cam: SEAT_CAM, hands: nearO.hands, things: nearO.things, note: `the open hand, palm to the eye, ${NEAR_M} m from it` },
+  { name: "near_raised", page: "seat", cam: SEAT_CAM, hands: nearR.hands, things: nearR.things, note: `both forearms level, ${NEAR_M} m from the eye` },
+  { name: "close_sleeve_left", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.leftSleeve, fov: SEAT_CAM.fov / 3 }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the left sleeve" },
+  { name: "close_sleeve_right", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.rightSleeve, fov: SEAT_CAM.fov / 3 }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the right sleeve" },
+].filter((s) => only.length === 0 || only.some((o) => s.name === o || s.name.startsWith(o + "_") || (o === "grips" && s.name.startsWith("grips"))));
+
+// ---------------------------------------------------------------- the page's own helper (plain JS, no second three.js)
+const HELPER = `
+(() => {
+  const w = window;
+  const bench = w.vrPokerWorld.bench;
+  const grp = bench.group;
+  let top = grp; while (top.parent) top = top.parent;
+  const home = bench.alone ? grp : top;
+  if (bench.alone) {
+    // the bench's group holds the card; bring the group to the room's origin so that a place is a place of the room
+    for (const c of grp.children) c.position.add(grp.position);
+    grp.position.set(0, 0, 0);
+    grp.updateMatrixWorld(true);
+  }
+  const hb = (w.vrPokerHB = { rigs: { left: [], right: [] }, things: [], home, top, ctor: {} });
+  hb.hideStandIns = () => top.traverse((o) => {
+    if ((o.userData && (o.userData.standIn === 'hands.left-hand' || o.userData.standIn === 'hands.right-hand')) || o.name === 'hands.left-hand' || o.name === 'hands.right-hand') o.visible = false;
+  });
+  hb.load = async (side, bytes) => {
+    const before = grp.children.length;
+    const info = await bench.addHead(bytes.buffer, [0, 0, 0], 0);
+    const added = grp.children[grp.children.length - 1];
+    if (grp.children.length !== before + 1) throw new Error('the bench did not add the hand');
+    home.add(added);
+    added.name = 'hands.built.' + side + '.' + hb.rigs[side].length;
+    added.visible = false;
+    const rig = w.vrPokerClayPose.captureClayHandRest(added);
+    hb.rigs[side].push(rig);
+    added.traverse((o) => {
+      if (!o.isMesh) return;
+      if (!hb.ctor.Geometry && o.geometry && o.geometry.type === 'BufferGeometry') { hb.ctor.Geometry = o.geometry.constructor; hb.ctor.Attribute = o.geometry.getAttribute('position').constructor; }
+      const m = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (!hb.ctor.Material && m && m.type === 'MeshStandardMaterial') hb.ctor.Material = m.constructor;
+    });
+    return { ...info, bones: Object.keys(rig.bones).length };
+  };
+  top.traverse((o) => { if (!hb.ctor.Mesh && o.isMesh && o.type === 'Mesh') hb.ctor.Mesh = o.constructor; });
+  const geo = (pos, nor, idx) => {
+    const g = new hb.ctor.Geometry();
+    g.setAttribute('position', new hb.ctor.Attribute(new Float32Array(pos), 3));
+    g.setAttribute('normal', new hb.ctor.Attribute(new Float32Array(nor), 3));
+    g.setIndex(new hb.ctor.Attribute(new Uint32Array(idx), 1));
+    return g;
+  };
+  const box = (sx, sy, sz) => {
+    const pos = [], nor = [], idx = [];
+    const h = [sx / 2, sy / 2, sz / 2];
+    for (let ax = 0; ax < 3; ax++) for (const s of [-1, 1]) {
+      const u = (ax + 1) % 3, v = (ax + 2) % 3, b = pos.length / 3;
+      for (const [cu, cv] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+        const p = [0, 0, 0]; p[ax] = s * h[ax]; p[u] = cu * h[u]; p[v] = cv * h[v];
+        pos.push(p[0], p[1], p[2]);
+        const n = [0, 0, 0]; n[ax] = s; nor.push(n[0], n[1], n[2]);
+      }
+      if (s > 0) idx.push(b, b + 1, b + 2, b, b + 2, b + 3); else idx.push(b, b + 2, b + 1, b, b + 3, b + 2);
+    }
+    return geo(pos, nor, idx);
+  };
+  const disc = (r, high) => {
+    const pos = [], nor = [], idx = [], N = 64;
+    for (let i = 0; i <= N; i++) {
+      const t = (i / N) * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
+      pos.push(r * c, -high / 2, r * s, r * c, high / 2, r * s); nor.push(c, 0, s, c, 0, s);
+    }
+    for (let i = 0; i < N; i++) { const b = i * 2; idx.push(b, b + 1, b + 3, b, b + 3, b + 2); }
+    for (const s of [-1, 1]) {
+      const b = pos.length / 3;
+      pos.push(0, s * high / 2, 0); nor.push(0, s, 0);
+      for (let i = 0; i <= N; i++) { const t = (i / N) * Math.PI * 2; pos.push(r * Math.cos(t), s * high / 2, r * Math.sin(t)); nor.push(0, s, 0); }
+      for (let i = 1; i <= N; i++) { if (s > 0) idx.push(b, b + i + 1, b + i); else idx.push(b, b + i, b + i + 1); }
+    }
+    return geo(pos, nor, idx);
+  };
+  hb.setThings = (list) => {
+    for (const m of hb.things) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); }
+    hb.things = [];
+    for (const t of list) {
+      const g = t.shape === 'disc' ? disc(t.size[0] / 2, t.size[1]) : box(t.size[0], t.size[1], t.size[2]);
+      const m = new hb.ctor.Mesh(g, new hb.ctor.Material({ color: t.colour, roughness: 0.85, metalness: 0 }));
+      m.name = 'hands.bench.thing.' + t.kind;
+      m.position.set(t.pose.p[0], t.pose.p[1], t.pose.p[2]);
+      m.quaternion.set(t.pose.q[0], t.pose.q[1], t.pose.q[2], t.pose.q[3]);
+      m.castShadow = true; m.receiveShadow = true;
+      m.userData.spec = t;
+      home.add(m);
+      hb.things.push(m);
+    }
+  };
+  /** Poses the hands of a shot; returns each hand's tip errors and how deep its clay is inside each thing (mm). */
+  hb.setHands = (hands) => {
+    const used = { left: 0, right: 0 };
+    for (const side of ['left', 'right']) for (const r of hb.rigs[side]) r.root.visible = false;
+    const out = [];
+    for (const h of hands) {
+      const rig = hb.rigs[h.side][used[h.side]++];
+      if (!rig) throw new Error('not enough ' + h.side + ' hands loaded');
+      rig.root.visible = true;
+      const tipErrs = w.vrPokerClayPose.poseClayHand(rig, h.side, h.wrist, h.pinch, h.curl, h.around || 0, h.forearm);
+      rig.root.updateMatrixWorld(true);
+      const all = hb.bones(rig), joints = {};
+      for (const k of ['wrist', 'thumb-tip', 'index-finger-tip', 'middle-finger-tip', 'ring-finger-tip', 'pinky-finger-tip', 'middle-finger-phalanx-proximal']) if (all[k]) joints[k] = all[k].map((x) => Number(x.toFixed(5)));
+      out.push({ side: h.side, grip: h.grip || null, tipErrs, inside: hb.inside(rig), joints });
+    }
+    return out;
+  };
+  /** The hands as one flat colour (on) or as they are (off): the frame then shows the hands' outline and nothing of their shading. */
+  hb.flat = (on) => {
+    for (const side of ['left', 'right']) for (const r of hb.rigs[side]) r.root.traverse((o) => {
+      if (!o.isMesh) return;
+      if (on) {
+        if (!hb.flatMat) hb.flatMat = new hb.ctor.Material({ color: 0x000000, emissive: 0xff00ff, emissiveIntensity: 1, roughness: 1, metalness: 0 });
+        o.userData.hbWas = o.material; o.material = hb.flatMat;
+      } else if (o.userData.hbWas) { o.material = o.userData.hbWas; delete o.userData.hbWas; }
+    });
+  };
+  /** How deep the hand's clay (its skinned points) is inside each drawn thing: the deepest point and how many are over 1 mm in. */
+  hb.inside = (rig) => {
+    const res = [];
+    let clay = null;
+    rig.root.traverse((o) => { if (o.isSkinnedMesh && /clay/.test(o.name + ' ' + (o.parent ? o.parent.name : ''))) clay = o; });
+    if (!clay || hb.things.length === 0) return res;
+    clay.skeleton.update();
+    const V = rig.root.position.constructor, M = rig.root.matrixWorld.constructor;
+    const v = new V(), l = new V(), inv = new M();
+    const n = clay.geometry.getAttribute('position').count;
+    const world = new Float32Array(n * 3);
+    const rest = clay.geometry.getAttribute('position'), si = clay.geometry.getAttribute('skinIndex'), sw = clay.geometry.getAttribute('skinWeight');
+    const handInv = new M();
+    /** The bone with the most weight on a point of the clay. */
+    const boneOf = (i) => {
+      let best = 0, bw = -1;
+      for (let k = 0; k < 4; k++) { const wgt = sw.getComponent(i, k); if (wgt > bw) { bw = wgt; best = si.getComponent(i, k); } }
+      const b = clay.skeleton.bones[best];
+      return b ? b.name : String(best);
+    };
+    for (let i = 0; i < n; i++) { clay.getVertexPosition(i, v); v.applyMatrix4(clay.matrixWorld); world[i * 3] = v.x; world[i * 3 + 1] = v.y; world[i * 3 + 2] = v.z; }
+    for (const m of hb.things) {
+      const t = m.userData.spec;
+      if (t.kind === 'bench.slab') continue;
+      m.updateMatrixWorld(true);
+      inv.copy(m.matrixWorld).invert();
+      let deepest = 0, over1 = 0, near = 0, deepestI = -1;
+      const byBone = {};
+      for (let i = 0; i < n; i++) {
+        l.set(world[i * 3], world[i * 3 + 1], world[i * 3 + 2]).applyMatrix4(inv);
+        let d; // signed distance: negative inside
+        if (t.shape === 'disc') {
+          const dr = Math.hypot(l.x, l.z) - t.size[0] / 2, dy = Math.abs(l.y) - t.size[1] / 2;
+          d = dr > 0 || dy > 0 ? Math.hypot(Math.max(dr, 0), Math.max(dy, 0)) : Math.max(dr, dy);
+        } else {
+          const qx = Math.abs(l.x) - t.size[0] / 2, qy = Math.abs(l.y) - t.size[1] / 2, qz = Math.abs(l.z) - t.size[2] / 2;
+          d = qx > 0 || qy > 0 || qz > 0 ? Math.hypot(Math.max(qx, 0), Math.max(qy, 0), Math.max(qz, 0)) : Math.max(qx, qy, qz);
+        }
+        if (d < 0.02) near++;
+        if (-d > deepest) { deepest = -d; deepestI = i; }
+        if (d < -0.001) { over1++; const b = boneOf(i); byBone[b] = (byBone[b] || 0) + 1; }
+      }
+      const out = { thing: t.kind, deepestMm: Number((deepest * 1000).toFixed(2)), pointsOver1mm: over1, pointsWithin20mm: near };
+      if (deepestI >= 0 && deepest > 0.001) {
+        // where the deepest point is: in the hand's own frame now, where it lies in the model at rest, and the bone that carries it most
+        const mm = (x) => Number((x * 1000).toFixed(1));
+        handInv.copy(rig.root.matrixWorld).invert();
+        l.set(world[deepestI * 3], world[deepestI * 3 + 1], world[deepestI * 3 + 2]).applyMatrix4(handInv);
+        out.deepestInHandMm = [mm(l.x), mm(l.y), mm(l.z)];
+        out.deepestAtRestMm = [mm(rest.getX(deepestI)), mm(rest.getY(deepestI)), mm(rest.getZ(deepestI))];
+        out.deepestBone = boneOf(deepestI);
+        out.pointsOver1mmByBone = byBone;
+      }
+      if (near > 0) res.push(out);
+    }
+    return res;
+  };
+  /** Where each bone of a hand is in the room now. */
+  hb.bones = (rig) => { const o = {}; const V = rig.root.position.constructor; for (const [k, b] of Object.entries(rig.bones)) { const p = new V(); b.getWorldPosition(p); o[k] = [p.x, p.y, p.z]; } return o; };
+})();
+`;
+
+// ---------------------------------------------------------------- the run
+const started = now();
+const summary: Record<string, unknown> = { commit: commitNamed, tier, preset, seed, frame, handsDir, studio: { mmPerPx: MM * 1000, z: STUDIO_Z, y: STUDIO_Y, camBack: CAM_BACK }, seatCam: SEAT_CAM, shots: {} };
+const clayPose = buildSync({ entryPoints: [resolve(root, "src/hands/clay-pose.ts")], bundle: true, format: "iife", globalName: "vrPokerClayPose", write: false }).outputFiles[0]!.text;
+
+const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
+  if (shots.length === 0) return;
+  const size = which === "studio" ? { width: W, height: H } : { width: SEAT_W, height: SEAT_H };
+  const { page, close, consoleLines } = await openPage({ ...size, tier, seed, query: { preset, bench: which === "studio" ? "card" : "men", lamp: "1" } });
+  try {
+    await page.evaluate(async ({ preset, seed }: { preset: string; seed: number }) => {
+      const t = await (window as any).vrPoker.makeTake({ preset, seed });
+      await (window as any).vrPoker.loadTake(t.text);
+    }, { preset, seed });
+    await page.evaluate((f: number) => (window as any).vrPoker.still("room.v1", f), frame);
+    await page.addScriptTag({ content: clayPose });
+    await page.addScriptTag({ content: HELPER });
+    const need = { left: Math.max(0, ...shots.map((s) => s.hands.filter((h) => h.side === "left").length)), right: Math.max(0, ...shots.map((s) => s.hands.filter((h) => h.side === "right").length)) };
+    const loaded: Record<string, unknown> = {};
+    for (const side of ["left", "right"] as const) {
+      if (need[side] === 0) continue;
+      const b64 = readFileSync(resolve(handsDir, `${side}-hand.${tier}.glb`)).toString("base64");
+      await page.evaluate((b: string) => { (window as any).vrPokerHB.b64 = b; }, b64);
+      for (let i = 0; i < need[side]; i++) {
+        loaded[`${side}.${i}`] = await page.evaluate(async (side: string) => {
+          const raw = atob((window as any).vrPokerHB.b64);
+          const bytes = new Uint8Array(raw.length);
+          for (let j = 0; j < raw.length; j++) bytes[j] = raw.charCodeAt(j);
+          return (window as any).vrPokerHB.load(side, bytes);
+        }, side);
+      }
+    }
+    await page.evaluate(() => { (window as any).vrPokerHB.b64 = null; (window as any).vrPokerHB.hideStandIns(); });
+    (summary as any)[`${which}Loaded`] = loaded;
+    for (const shot of shots) {
+      const t0 = now();
+      const res = await page.evaluate(async ({ shot, frame, wantMask }: { shot: Shot; frame: number; wantMask: boolean }) => {
+        const hb = (window as any).vrPokerHB;
+        hb.hideStandIns();
+        hb.setThings(shot.things);
+        const hands = hb.setHands(shot.hands);
+        (window as any).vrPoker.setCamera(shot.cam.place, shot.cam.aim, shot.cam.fov);
+        const dataUrl = await (window as any).vrPoker.still("room.v1", frame);
+        const stats = (window as any).vrPoker.stats();
+        let maskUrl: string | null = null;
+        if (wantMask) { hb.flat(true); maskUrl = await (window as any).vrPoker.still("room.v1", frame); hb.flat(false); }
+        return { dataUrl, maskUrl, stats, hands };
+      }, { shot, frame, wantMask });
+      const file = resolve(outDir, `${shot.name}_${tier}.png`);
+      writeFileSync(file, pngOf(res.dataUrl));
+      if (res.maskUrl) writeFileSync(resolve(outDir, `${shot.name}_${tier}.mask.png`), pngOf(res.maskUrl));
+      const rec = {
+        ...record({ what: `the hands' fixed test view ${shot.name}`, tier, preset, seed, frame, handsDir, view: shot.name, page: which, camera: shot.cam, mmPerPx: shot.mmPerPx ?? null, note: shot.note ?? null, hands: shot.hands.map((h, i) => ({ ...h, ...res.hands[i] })), things: shot.things.map((t) => ({ kind: t.kind, shape: t.shape, size: t.size, pose: t.pose })), stats: res.stats, seconds: Number(seconds(t0).toFixed(1)) }),
+        commit: commitNamed,
+      };
+      writeFileSync(file + ".record.json", JSON.stringify(rec, null, 2) + "\n");
+      (summary.shots as any)[shot.name] = { file: `${shot.name}_${tier}.png`, seconds: rec.seconds, calls: res.stats?.perSample?.calls, triangles: res.stats?.perSample?.triangles, hands: res.hands };
+      const worst = Math.max(0, ...res.hands.flatMap((h: any) => Object.values(h.tipErrs as Record<string, number>)));
+      const deep = Math.max(0, ...res.hands.flatMap((h: any) => h.inside.map((x: any) => x.deepestMm)));
+      console.log(`[views] ${shot.name} (${tier}): ${seconds(t0).toFixed(1)} s, worst tip error ${worst} mm, deepest clay in a thing ${deep} mm`);
+    }
+    for (const l of consoleLines.filter((l: string) => /^(error|pageerror)/.test(l)).slice(-6)) console.log("  page " + l);
+  } finally {
+    await close();
+  }
+};
+
+await runPage("studio", SHOTS.filter((s) => s.page === "studio"));
+await runPage("seat", SHOTS.filter((s) => s.page === "seat"));
+summary.madeSeconds = Number(seconds(started).toFixed(1));
+writeFileSync(resolve(outDir, `summary_${tier}.json`), JSON.stringify(summary, null, 2) + "\n");
+console.log(`[views] done in ${seconds(started).toFixed(1)} s -> ${outDir}`);
