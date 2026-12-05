@@ -540,9 +540,9 @@ export class RoughLitWordsBatch {
     }
     this.watchPart = mergeParts(watchParts);
     this.helpFrontPart = bakePart(new THREE.PlaneGeometry(1, 1), trs([0, 0, 0]), 0xffffff, whiteUv, false);
-    this.helpBackPart = bakePart(new THREE.BoxGeometry(1, 1, 0.0009), trs([0, 0, -0.0006]), 0xe2d7c3, whiteUv, true);
-    // Fault 17 (B401 4c) + B690 (2)(a): neat cardstock fold tab clear of the watch dial and bezel.
-    this.helpTabPart = bakePart(new THREE.BoxGeometry(0.022, 0.008, 0.0012), trs([0, 0, 0]), 0xe2d7c3, whiteUv, true);
+    this.helpBackPart = bakePart(new THREE.BoxGeometry(1, 1, 0.001), trs([0, 0, -0.0014]), 0xf2eada, whiteUv, true);
+    // Fault 17 (B401 4c) + B690 (2)(a)/(b): neat cardstock fold tab clear of the watch dial and bezel.
+    this.helpTabPart = bakePart(new THREE.BoxGeometry(0.022, 0.008, 0.0012), trs([0, 0, 0]), 0xf2eada, whiteUv, true);
 
     const maxVerts = this.watchPart.vertexCount + this.helpFrontPart.vertexCount + this.helpBackPart.vertexCount + this.helpTabPart.vertexCount;
     const maxIndices = this.watchPart.indices.length + this.helpFrontPart.indices.length + this.helpBackPart.indices.length + this.helpTabPart.indices.length;
@@ -587,7 +587,9 @@ export class RoughLitWordsBatch {
     mesh.visible = false;
     mesh.frustumCulled = false;
     mesh.castShadow = false;
-    mesh.receiveShadow = true;
+    // B690 (2)(b): disable shadow-map sampling on the thin cardstock batch to eliminate dotted acne
+    // along the help card's lower edge and fold stub on rough tier.
+    mesh.receiveShadow = false;
     mesh.userData.roughBatch = true;
     this.mesh = mesh;
   }
