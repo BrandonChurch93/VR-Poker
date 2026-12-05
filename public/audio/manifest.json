@@ -5138,6 +5138,39 @@
     ]
    }
   },
+  "A6.70": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.70",
+     "seconds": 0.95,
+     "loop": null,
+     "lufs": -19.4,
+     "peakDb": -1.6,
+     "index": 0,
+     "id": "A6.70",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.70.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.83
+    },
+    "firstWordAfterSound": 0.132,
+    "words": [
+     {
+      "w": "Fold.",
+      "start": 0.162,
+      "end": 0.485
+     }
+    ]
+   }
+  },
   "A6.79": {
    "kind": "line",
    "pieces": [
@@ -10357,6 +10390,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Fold.\" starts at 0.42 s, the file sounds from 0.03 s, 0.39 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A6.70",
+   "id": "A6.70",
+   "piece": "A6.70",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Fold.\" starts at 0.162 s, the file sounds from 0.03 s, 0.132 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -33753,6 +33795,91 @@
     "listenFirst": [
      "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Damn, fold.\"; small.en heard \"Ah, damn, fold.\"; medium.en heard \"Damn. Fold.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
      "the first word starts late after the file's first sound (Decision B48): \"Damn,\" starts at 0.923 s, the file sounds from 0.03 s, 0.893 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A6.70",
+    "piece": "A6.70",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.70.wav",
+    "gainDb": 0,
+    "seconds": 0.95,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.83
+     },
+     "firstWordAfterSound": 0.132,
+     "movedBy": {
+      "start": {
+       "w": "Fold.",
+       "by": 0.425,
+       "timing": 0.587,
+       "tool": 0.162
+      },
+      "end": {
+       "w": "Fold.",
+       "by": 0.155,
+       "timing": 0.64,
+       "tool": 0.485
+      }
+     },
+     "words": [
+      {
+       "w": "Fold.",
+       "start": 0.162,
+       "end": 0.485
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.70.ogg",
+      "bytes": 8797,
+      "sha256": "6c604301ced054e6",
+      "seconds": 0.95,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 45600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.950 s on disk against 0.950 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19.4,
+      "timing": "public/audio/opus/voice/A6.70.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.70.mp3",
+      "bytes": 8084,
+      "sha256": "97e958e618be917b",
+      "seconds": 0.95,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 45600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.950 s on disk against 0.950 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.9,
+      "timing": "public/audio/mp3/voice/A6.70.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Fold.\" starts at 0.162 s, the file sounds from 0.03 s, 0.132 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
