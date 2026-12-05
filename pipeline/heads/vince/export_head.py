@@ -83,7 +83,11 @@ ROUGH_NORMAL = {"file": "rough_skin_normal.png", "flatFile": "rough_flat_normal.
                 # the hair's grooves: the film hair's tile laid out once, unrolled, along the picture's top rows (the
                 # skin's disc ends at row 30, its border at row 22); every hair point sits on the one row, at its own
                 # place across the strands, so the page's frame has one arm only, across the strands, as the film's has
-                "hairStrip": {"tile": "hair_normal.png", "rows": [0, 18], "row": 8, "x": [8.0, 1016.0], "u": [0.5, 17.5]}}
+                "hairStrip": {"tile": "hair_normal.png", "rows": [0, 18], "row": 8, "x": [8.0, 1016.0], "u": [0.5, 17.5]},
+                # the hair's own roughness on the one material: a picture of 4 by 64 on the same second unwrapping, its
+                # top two rows (32 rows of the normal picture; the skin begins at its row 245) the film hair's roughness, the rest the skin's.
+                # The hair reads those two rows alone.
+                "roughness": {"file": "rough_roughness.png", "width": 4, "height": 64, "hairRows": 2}}
 ROUGH_NORMAL_NOW = {"file": ROUGH_NORMAL["file"]}
 
 
@@ -169,7 +173,7 @@ def picture(name, colour_data):
     return im
 
 
-def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None, coat=0.0, coat_rough=0.05, normal_uv=None):
+def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None, coat=0.0, coat_rough=0.05, normal_uv=None, rough_map=None):
     """normal, colour: file names of maps.py's pictures in the work folder (the head's own UVs)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -202,6 +206,12 @@ def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None, c
             um = nt.nodes.new("ShaderNodeUVMap"); um.uv_map = normal_uv
             nt.links.new(um.outputs["UV"], t.inputs["Vector"])
         nt.links.new(t.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
+    if rough_map:                                           # (file, unwrapping): the file's green is the roughness itself
+        t = nt.nodes.new("ShaderNodeTexImage"); t.image = picture(rough_map[0], False); t.interpolation = "Linear"
+        um = nt.nodes.new("ShaderNodeUVMap"); um.uv_map = rough_map[1]
+        sep = nt.nodes.new("ShaderNodeSeparateColor")
+        nt.links.new(um.outputs["UV"], t.inputs["Vector"]); nt.links.new(t.outputs["Color"], sep.inputs["Color"])
+        nt.links.new(sep.outputs["Green"], b.inputs["Roughness"])
     return m
 
 
@@ -347,7 +357,8 @@ def build_objects(H, names, ball_rings=10, one_draw=False):
         uv[hairy] = mg["uv"]
         uv[browy] = 0.004                        # the flat, plain place of the skin's pictures: the rough head's brow has no strands
         colour[hairy] /= mg["pictureLinear"]
-        head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True, normal=ROUGH_NORMAL_NOW["file"], colour=ROUGH_NORMAL["colourFile"], normal_uv=ROUGH_NORMAL["uvMap"])])
+        head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True, normal=ROUGH_NORMAL_NOW["file"], colour=ROUGH_NORMAL["colourFile"], normal_uv=ROUGH_NORMAL["uvMap"],
+                                                           rough_map=(roughness_picture(), ROUGH_NORMAL["uvMap"]))])
     else:
         head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True, normal="skin_normal.png", colour="skin_colour.png"),
                                                            clay("clay_hair", GEO["colours"]["hair"], vertex_colour=True, rough=HAIR_ROUGH, normal="hair_normal.png"),
@@ -982,6 +993,23 @@ def flat_picture(name, size, rows=None):
     im.pixels.foreach_set(px.ravel())
     im.filepath_raw = os.path.join(WORK, name); im.file_format = "PNG"; im.save(quality=100)
     bpy.data.images.remove(im)
+
+
+def roughness_picture():
+    """The rough head's roughness picture (see ROUGH_NORMAL): green is the roughness, blue (metal) nothing."""
+    Q = ROUGH_NORMAL["roughness"]; name = Q["file"]
+    w, h = Q["width"], Q["height"]
+    px = np.zeros((h, w, 4), dtype=np.float32); px[:, :, 3] = 1.0
+    px[:, :, 1] = round(0.78 * 255) / 255                      # clay()'s own roughness, the skin's
+    px[h - Q["hairRows"]:, :, 1] = round(HAIR_ROUGH * 255) / 255   # the picture's top rows are the array's last
+    for im in [i for i in bpy.data.images if i.name == name]:
+        bpy.data.images.remove(im)
+    im = bpy.data.images.new(name, w, h, alpha=False)
+    im.colorspace_settings.name = "Non-Color"
+    im.pixels.foreach_set(px.ravel())
+    im.filepath_raw = os.path.join(WORK, name); im.file_format = "PNG"; im.save(quality=100)
+    bpy.data.images.remove(im)
+    return name
 
 
 def colour_as_jpeg():
