@@ -1280,24 +1280,41 @@ def even_row(nm, sgn, RW):
     miss = float(np.linalg.norm(C(s_old) - cen, axis=1).max())
     t_old, n_old = frame(s_old)
     # each tooth in its own frame: a along the arch, d in from its outermost point, z
+    FL, CU, CR = RW["face"], RW["cusps"], RW["crown"]
     loc = []
     for k, t in enumerate(teeth):
         q = V[t][:, :2] - cen[k]
         a = q @ t_old[k]; o = q @ n_old[k]
         z_end = V[t, 2].min() if sgn > 0 else V[t, 2].max()
         h = (V[t, 2] - z_end) * sgn                              # height above the crown's end
-        # the crown as a block: at each height its middle along the arch and its half width there. A template tooth
-        # leans and narrows to its end, so its crown fills less than its place and a dark gap stands beside it.
-        CR = RW["crown"]; top = CR["blockToMm"][1] / 1000
-        edges = np.arange(0.0, top + 1e-9, CR["sliceMm"] / 1000)
-        hm, am, ah = [], [], []
-        for h0, h1 in zip(edges[:-1], edges[1:]):
-            m = (h >= h0 - 0.0005) & (h < h1 + 0.0005)
-            if m.sum() >= 4:
-                hm.append(0.5 * (h0 + h1)); am.append(0.5 * (a[m].min() + a[m].max())); ah.append(0.5 * (a[m].max() - a[m].min()))
-        a_mid = np.interp(h, hm, am); a_half = np.interp(h, hm, ah)
+        # a crown that lies turned in its place (longer one way than the other, and that way not the arch's) is turned to the arch
+        cr = h < CR["blockToMm"][0] / 1000
+        turned = 0.0
+        if cr.sum() >= 8:
+            m2 = np.stack([a[cr] - a[cr].mean(), o[cr] - o[cr].mean()], axis=1)
+            ev, evec = np.linalg.eigh(m2.T @ m2)
+            ang = math.atan2(evec[1, 1], evec[0, 1]); ang = (ang + math.pi / 2) % math.pi - math.pi / 2
+            if math.sqrt(ev[1] / max(ev[0], 1e-18)) > CR["turnIfLongerBy"] and abs(ang) < math.radians(CR["turnAtMostDeg"]):
+                ca, sa = math.cos(-ang), math.sin(-ang); a0, o0 = a[cr].mean(), o[cr].mean()
+                a, o = a0 + ca * (a - a0) - sa * (o - o0), o0 + sa * (a - a0) + ca * (o - o0)
+                turned = math.degrees(ang)
+        d = o.max() - o; deep = float(d.max())
+        # the outer part of the crown's depth is pressed toward its outermost point (the neck and the root keep theirs: they sit in the gum)
+        d0 = FL["outerShare"] * deep
+        d_flat = np.where(d < d0, d * FL["keep"], d0 * FL["keep"] + (d - d0) * (deep - d0 * FL["keep"]) / max(deep - d0, 1e-9))
+        d = d + (1 - smooth(FL["crownMm"][0] / 1000, FL["crownMm"][1] / 1000, h)) * (d_flat - d)
+        # the crown as a block: at each height its middle and half width along the arch and through its depth. A template
+        # tooth leans, narrows to its end and is a wedge seen from below (wide outside, narrow inside), so its crown fills
+        # less than its place and a dark gap stands beside it.
+        top = CR["blockToMm"][1] / 1000; half_win = 0.5 * CR["sliceMm"] / 1000
+        hm, am, ah, dm, dh = [], [], [], [], []
+        for hc in np.arange(0.0, top + 1e-9, CR["sliceStepMm"] / 1000):
+            m = np.abs(h - hc) <= half_win
+            if m.sum() >= 6:
+                hm.append(hc); am.append(0.5 * (a[m].min() + a[m].max())); ah.append(0.5 * (a[m].max() - a[m].min())); dm.append(0.5 * (d[m].min() + d[m].max())); dh.append(0.5 * (d[m].max() - d[m].min()))
         whole = 0.5 * (a.min() + a.max())
-        loc.append({"a": a - whole, "aMid": a_mid - whole, "aHalf": a_half, "h": h, "crownWide": float(2 * np.median(ah)), "wide": float(a.max() - a.min()), "d": o.max() - o, "out": float(o.max()), "deep": float(o.max() - o.min()), "zEnd": float(z_end)})
+        loc.append({"a": a - whole, "aMid": np.interp(h, hm, am) - whole, "aHalf": np.interp(h, hm, ah), "dMid": np.interp(h, hm, dm), "dHalf": np.interp(h, hm, dh), "h": h, "crownWide": float(2 * np.median(ah)),
+                    "wide": float(a.max() - a.min()), "d": d, "out": float(o.max()), "deep": deep, "zEnd": float(z_end), "turned": turned})
     # the arch's half length: to the outer end of the last tooth on each side
     L = 0.5 * ((s_old[-1] + 0.5 * loc[-1]["wide"]) - (s_old[0] - 0.5 * loc[0]["wide"]))
     front = [w / 1000 for w in RW["frontWidthsMm"]]
@@ -1313,20 +1330,23 @@ def even_row(nm, sgn, RW):
     c_end = np.linalg.lstsq(Q(s_old), np.array([l["zEnd"] for l in loc]), rcond=None)[0]
     t_new, n_new = frame(s_new); c_new = C(s_new)
     out_new = Q(s_new) @ c_out; end_new = Q(s_new) @ c_end
-    FL, CU = RW["face"], RW["cusps"]
     moved = 0.0
     for k, t in enumerate(teeth):
         l = loc[k]; w = wide[k - half] if k >= half else wide[half - 1 - k]
-        CR = RW["crown"]
         block = 1 - smooth(CR["blockToMm"][0] / 1000, CR["blockToMm"][1] / 1000, l["h"])
-        a_block = (l["a"] - l["aMid"]) * (0.5 * w * RW["overlap"] / np.maximum(l["aHalf"], CR["leastHalfShare"] * 0.5 * w))     # upright, and as wide as its place at every height
-        a = block * a_block + (1 - block) * l["a"] * (w * RW["overlap"] / l["wide"])
-        d0 = FL["outerShare"] * l["deep"]                       # the outer part of the tooth's depth is pressed toward its outermost point
-        d = np.where(l["d"] < d0, l["d"] * FL["keep"], d0 * FL["keep"] + (l["d"] - d0) * (l["deep"] - d0 * FL["keep"]) / max(l["deep"] - d0, 1e-9))
+        # seen from below the crown's outline is drawn out to its own box (a round goes to a square), so it meets its neighbours along its whole depth
+        u = (l["a"] - l["aMid"]) / np.maximum(l["aHalf"], CR["leastHalfShare"] * 0.5 * w)
+        v = (l["d"] - l["dMid"]) / np.maximum(l["dHalf"], 1e-4)
+        mx = np.maximum(np.maximum(np.abs(u), np.abs(v)), 1e-6)
+        f = np.minimum((np.hypot(u, v) / mx) ** CR["square"], 1.0 / mx)
+        f = np.where(mx < 1e-5, 1.0, f)
+        # behind its outer face a crown is wider than its place, so it runs into its neighbours: between two crowns a
+        # shallow groove is left at the front and nothing is seen through to the mouth behind them
+        over = RW["overlap"] + (CR["innerOverlap"] - RW["overlap"]) * smooth(CR["innerFromShare"][0], CR["innerFromShare"][1], l["d"] / max(l["deep"], 1e-9))
+        a = block * (u * f * 0.5 * w * over) + (1 - block) * l["a"] * (w * RW["overlap"] / l["wide"])
+        d = block * (l["dMid"] + v * np.where(v > 0, f, 1.0) * l["dHalf"]) + (1 - block) * l["d"]     # the outer face is not drawn out: a corner there would stand in the lip
         z = V[t, 2] + (end_new[k] - l["zEnd"])
         h = (z - end_new[k]) * sgn                              # height above the crown's end
-        crown = 1 - smooth(FL["crownMm"][0] / 1000, FL["crownMm"][1] / 1000, h)     # the crown only: the neck and the root keep their depth, they sit in the gum
-        d = l["d"] + crown * (d - l["d"])
         xy = c_new[k] + a[:, None] * t_new[k] + (out_new[k] - d)[:, None] * n_new[k]
         h0, h1 = CU["withinMm"] / 1000, CU["blendToMm"] / 1000
         hh = np.where(h < h0, h * CU["keep"], np.where(h < h1, h0 * CU["keep"] + (h - h0) * (h1 - h0 * CU["keep"]) / (h1 - h0), h))
@@ -1340,7 +1360,7 @@ def even_row(nm, sgn, RW):
     return {"teeth": n, "archHalfLengthMm": round(L * 1000, 1), "archFitWorstMissMm": round(miss * 1000, 2), "widthsBeforeMm": [round(0.5 * (loc[half + k]["wide"] + loc[half - 1 - k]["wide"]) * 1000, 1) for k in range(half)],
             "crownWidthsBeforeMm": [round(0.5 * (loc[half + k]["crownWide"] + loc[half - 1 - k]["crownWide"]) * 1000, 1) for k in range(half)],
             "widthsNowMm": [round(w * 1000, 1) for w in wide], "crownEndsBeforeMm": [round(loc[half + k]["zEnd"] * 1000, 1) for k in range(half)], "crownEndsNowMm": [round(float(e) * 1000, 1) for e in end_new[half:]],
-            "farthestAPointMovedMm": round(moved * 1000, 1)}
+            "crownsTurnedToTheArchDeg": [round(l["turned"], 1) for l in loc], "farthestAPointMovedMm": round(moved * 1000, 1)}
 
 
 REC["teethRow"] = {}
