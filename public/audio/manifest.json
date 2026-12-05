@@ -13678,6 +13678,89 @@
     ]
    }
   },
+  "C2.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C2.01",
+     "seconds": 4.21,
+     "loop": null,
+     "lufs": -18.8,
+     "peakDb": -1.9,
+     "index": 0,
+     "id": "C2.01",
+     "take": 1,
+     "source": "audio/voice/cuts/C2.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 4.09
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "Help",
+      "start": 0.04,
+      "end": 0.2
+     },
+     {
+      "w": "yourself,",
+      "start": 0.261,
+      "end": 0.722
+     },
+     {
+      "w": "it's",
+      "start": 1.103,
+      "end": 1.223
+     },
+     {
+      "w": "on",
+      "start": 1.343,
+      "end": 1.403
+     },
+     {
+      "w": "the",
+      "start": 1.484,
+      "end": 1.564
+     },
+     {
+      "w": "house.",
+      "start": 1.624,
+      "end": 1.905
+     },
+     {
+      "w": "I'm",
+      "start": 2.426,
+      "end": 2.546
+     },
+     {
+      "w": "the",
+      "start": 2.626,
+      "end": 2.706
+     },
+     {
+      "w": "house,",
+      "start": 2.767,
+      "end": 3.027
+     },
+     {
+      "w": "you're",
+      "start": 3.468,
+      "end": 3.629
+     },
+     {
+      "w": "welcome.",
+      "start": 3.669,
+      "end": 4.05
+     }
+    ]
+   }
+  },
   "C2.03": {
    "kind": "line",
    "pieces": [
@@ -70792,6 +70875,138 @@
       },
       "lufs": -18.8,
       "timing": "public/audio/mp3/voice/C1.07.json"
+     }
+    }
+   },
+   {
+    "id": "C2.01",
+    "piece": "C2.01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C2.01.wav",
+    "gainDb": 0,
+    "seconds": 4.21,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 4.09
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "house.",
+       "by": 0.176,
+       "timing": 1.8,
+       "tool": 1.624
+      },
+      "end": {
+       "w": "house.",
+       "by": 0.135,
+       "timing": 2.04,
+       "tool": 1.905
+      }
+     },
+     "words": [
+      {
+       "w": "Help",
+       "start": 0.04,
+       "end": 0.2
+      },
+      {
+       "w": "yourself,",
+       "start": 0.261,
+       "end": 0.722
+      },
+      {
+       "w": "it's",
+       "start": 1.103,
+       "end": 1.223
+      },
+      {
+       "w": "on",
+       "start": 1.343,
+       "end": 1.403
+      },
+      {
+       "w": "the",
+       "start": 1.484,
+       "end": 1.564
+      },
+      {
+       "w": "house.",
+       "start": 1.624,
+       "end": 1.905
+      },
+      {
+       "w": "I'm",
+       "start": 2.426,
+       "end": 2.546
+      },
+      {
+       "w": "the",
+       "start": 2.626,
+       "end": 2.706
+      },
+      {
+       "w": "house,",
+       "start": 2.767,
+       "end": 3.027
+      },
+      {
+       "w": "you're",
+       "start": 3.468,
+       "end": 3.629
+      },
+      {
+       "w": "welcome.",
+       "start": 3.669,
+       "end": 4.05
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C2.01.ogg",
+      "bytes": 37525,
+      "sha256": "6a22346f0d9f02d8",
+      "seconds": 4.21,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 202080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.210 s on disk against 4.210 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -1.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18.8,
+      "timing": "public/audio/opus/voice/C2.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C2.01.mp3",
+      "bytes": 34196,
+      "sha256": "a403ad23054ecf14",
+      "seconds": 4.21,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 202080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.210 s on disk against 4.210 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -1.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/mp3/voice/C2.01.json"
      }
     }
    },

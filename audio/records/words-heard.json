@@ -57335,6 +57335,154 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:28 PM MT",
    "file": "out/work/sound/rest-cuts/H1.02.take1/H1.02.wav"
+  },
+  "bebe1c4a9128c7588477be0da84921d338a7c1664eba1d145ae292cd1d54141e:small.en": {
+   "text": "Help yourself, it's on the house. I'm the house, you're welcome.",
+   "words": [
+    {
+     "w": "Help",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.907
+    },
+    {
+     "w": "yourself,",
+     "start": 0.26,
+     "end": 0.68,
+     "p": 0.982
+    },
+    {
+     "w": "it's",
+     "start": 1.06,
+     "end": 1.28,
+     "p": 0.968
+    },
+    {
+     "w": "on",
+     "start": 1.28,
+     "end": 1.46,
+     "p": 0.985
+    },
+    {
+     "w": "the",
+     "start": 1.46,
+     "end": 1.62,
+     "p": 0.894
+    },
+    {
+     "w": "house.",
+     "start": 1.62,
+     "end": 1.96,
+     "p": 0.94
+    },
+    {
+     "w": "I'm",
+     "start": 2.5,
+     "end": 2.64,
+     "p": 0.988
+    },
+    {
+     "w": "the",
+     "start": 2.64,
+     "end": 2.78,
+     "p": 0.988
+    },
+    {
+     "w": "house,",
+     "start": 2.78,
+     "end": 3.08,
+     "p": 0.937
+    },
+    {
+     "w": "you're",
+     "start": 3.5,
+     "end": 3.7,
+     "p": 0.981
+    },
+    {
+     "w": "welcome.",
+     "start": 3.7,
+     "end": 3.96,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:29 PM MT",
+   "file": "audio/voice/source/C2.01.take1.wav"
+  },
+  "425ac8def63e679e04b54498ef6fd376dd578bfd3ec3d2743f6b8bc47697d6d4:small.en": {
+   "text": "Help yourself, it's on the house. I'm the house, you're welcome.",
+   "words": [
+    {
+     "w": "Help",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.917
+    },
+    {
+     "w": "yourself,",
+     "start": 0.22,
+     "end": 0.64,
+     "p": 0.983
+    },
+    {
+     "w": "it's",
+     "start": 1.02,
+     "end": 1.24,
+     "p": 0.971
+    },
+    {
+     "w": "on",
+     "start": 1.24,
+     "end": 1.42,
+     "p": 0.989
+    },
+    {
+     "w": "the",
+     "start": 1.42,
+     "end": 1.58,
+     "p": 0.91
+    },
+    {
+     "w": "house.",
+     "start": 1.58,
+     "end": 1.92,
+     "p": 0.954
+    },
+    {
+     "w": "I'm",
+     "start": 2.46,
+     "end": 2.6,
+     "p": 0.993
+    },
+    {
+     "w": "the",
+     "start": 2.6,
+     "end": 2.72,
+     "p": 0.987
+    },
+    {
+     "w": "house,",
+     "start": 2.72,
+     "end": 3.04,
+     "p": 0.949
+    },
+    {
+     "w": "you're",
+     "start": 3.46,
+     "end": 3.66,
+     "p": 0.984
+    },
+    {
+     "w": "welcome.",
+     "start": 3.66,
+     "end": 3.88,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:29 PM MT",
+   "file": "out/work/sound/rest-cuts/C2.01.take1/C2.01.wav"
   }
  },
  "rows": {
@@ -80342,6 +80490,64 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:28 PM MT"
+  },
+  "C2.01": {
+   "id": "C2.01",
+   "piece": "rest9",
+   "take": "C2.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Help yourself, it's on the house. I'm the house, you're welcome.",
+   "cut": {
+    "file": "audio/voice/source/C2.01.take1.wav",
+    "start": 0.04,
+    "end": 4.25
+   },
+   "sha256": "425ac8def63e679e",
+   "first": {
+    "model": "small.en",
+    "heard": "Help yourself, it's on the house. I'm the house, you're welcome.",
+    "pass": true,
+    "want": [
+     "help",
+     "yourself",
+     "its",
+     "on",
+     "the",
+     "house",
+     "im",
+     "the",
+     "house",
+     "youre",
+     "welcome"
+    ],
+    "got": [
+     "help",
+     "yourself",
+     "its",
+     "on",
+     "the",
+     "house",
+     "im",
+     "the",
+     "house",
+     "youre",
+     "welcome"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:29 PM MT"
   }
  }
 }
