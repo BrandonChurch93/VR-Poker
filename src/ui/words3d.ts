@@ -30,6 +30,9 @@ const turnByQ = (v: Vec3, q: readonly [number, number, number, number]): Vec3 =>
 
 const KEEP = 24;
 
+/** Physical thickness of a caption card body (B401 1c: 6 mm, visible from side angles, casts no shadow). */
+export const CAPTION_THICKNESS_M = 0.006;
+
 /** A texture of a card of words: the bytes as they are, top row first, in sRGB. */
 export const textureOf = (card: WordCard): THREE.DataTexture => {
   const t = new THREE.DataTexture(card.pixels.data, card.pixels.width, card.pixels.height, THREE.RGBAFormat, THREE.UnsignedByteType);
@@ -141,9 +144,35 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     obj.visible = true;
   };
 
-  // B401 1(b): Captions are printed cards shaded by the room's lamp with a self-lit floor keeping >= 7:1 lamp-out;
-  // they cast no shadow on a man's hands or cards.
+  // B401 1(b), 1(c): Captions are printed cards shaded by the room's lamp with a self-lit floor keeping >= 7:1 lamp-out,
+  // backed by a 6 mm 3D body with lit edge faces; neither front nor body casts any shadow on hands or cards.
   const captionSheets = Object.keys(c.elevenlabs.voices).map((man) => sheet(`ui.caption.${man}`, true, true, 0.42, false));
+  const captionBodyGeom = roughBatch ? null : new THREE.BoxGeometry(1, 1, 1);
+  const captionBodyMat = roughBatch
+    ? null
+    : new THREE.MeshStandardMaterial({
+        color: 0x3b281c,
+        emissive: 0x1a1009,
+        emissiveIntensity: 0.18,
+        roughness: 0.72,
+        metalness: 0.04,
+        depthTest: false,
+        depthWrite: false,
+        side: THREE.FrontSide,
+      });
+  const captionBodies = roughBatch
+    ? []
+    : Object.keys(c.elevenlabs.voices).map((man) => {
+        const body = new THREE.Mesh(captionBodyGeom!, captionBodyMat!);
+        body.name = `ui.caption.${man}.body`;
+        body.visible = false;
+        body.frustumCulled = false;
+        body.castShadow = false;
+        body.receiveShadow = false;
+        body.renderOrder = 999;
+        group.add(body);
+        return body;
+      });
   const helpSheet = sheet("ui.help", false, true);
   // Thin cream cardstock backing behind the folded-out help card, 100% lit by the room (no self-light).
   const helpBack = roughBatch
@@ -253,6 +282,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       if (sawLamp) lampOn = anyLit;
     }
     captionSheets.forEach((s) => (s.visible = false));
+    captionBodies.forEach((b) => (b.visible = false));
     if (frame.captions && u.captionsOn) {
       u.captions.forEach((caption, i) => {
         const s = captionSheets[i];
@@ -270,9 +300,22 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         s.position.fromArray(caption.place.p);
         s.quaternion.fromArray(caption.place.q);
         s.scale.set(caption.place.widthM, caption.place.heightM, 1);
+        const normal = turnByQ([0, 0, 1], caption.place.q);
+        const body = captionBodies[i];
+        if (body) {
+          const backOff = CAPTION_THICKNESS_M * 0.5 + 0.0004;
+          body.position.set(
+            caption.place.p[0] - normal[0] * backOff,
+            caption.place.p[1] - normal[1] * backOff,
+            caption.place.p[2] - normal[2] * backOff,
+          );
+          body.quaternion.fromArray(caption.place.q);
+          body.scale.set(caption.place.widthM, caption.place.heightM, CAPTION_THICKNESS_M);
+          body.visible = true;
+        }
         if (roughUnlit) {
           s.updateMatrix();
-          const normal = turnByQ([0, 0, 1], caption.place.q);
+          roughUnlit.addCaptionSides(s.matrix, CAPTION_THICKNESS_M, caption.place.p, caption.place.q, lampOn);
           const tint = captionRoomTint(caption.place.p, normal, lampOn);
           roughUnlit.addQuad(i, capKey, card.pixels, s.matrix, tint);
         }

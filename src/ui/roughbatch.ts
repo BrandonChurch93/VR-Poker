@@ -178,18 +178,21 @@ export const captionRoomTint = (
   ];
 };
 
+const MAX_UNLIT_QUADS = 24;
+
 /**
- * Single unlit draw call for all captions (with portraits) and the hand-name plate on the rough tier.
- * Uses per-vertex linear RGB tinting so each caption responds to the room's overhead lamp (B401 1b).
+ * Single unlit draw call for all captions (with portraits and 3D edge faces) and the hand-name plate on the rough tier.
+ * Uses per-vertex linear RGB tinting so each caption responds to the room's overhead lamp (B401 1b, 1c).
  */
 export class RoughUnlitWordsBatch {
   readonly mesh: THREE.Mesh;
   private readonly atlas = new RgbaAtlas(2048, 2048);
+  private readonly solidUv: UvRect;
   private readonly geometry: THREE.BufferGeometry;
   private readonly material: THREE.MeshBasicMaterial;
-  private readonly positions = new Float32Array(UNLIT_SLOTS.length * 4 * 3);
-  private readonly uvs = new Float32Array(UNLIT_SLOTS.length * 4 * 2);
-  private readonly colors = new Float32Array(UNLIT_SLOTS.length * 4 * 3);
+  private readonly positions = new Float32Array(MAX_UNLIT_QUADS * 4 * 3);
+  private readonly uvs = new Float32Array(MAX_UNLIT_QUADS * 4 * 2);
+  private readonly colors = new Float32Array(MAX_UNLIT_QUADS * 4 * 3);
   private readonly posAttr: THREE.BufferAttribute;
   private readonly uvAttr: THREE.BufferAttribute;
   private readonly colorAttr: THREE.BufferAttribute;
@@ -199,6 +202,7 @@ export class RoughUnlitWordsBatch {
   private activeQuads = 0;
 
   constructor() {
+    this.solidUv = this.atlas.fillSolid(2044, 2044, 4, 4, 255, 255, 255, 255);
     const geom = new THREE.BufferGeometry();
     this.posAttr = new THREE.BufferAttribute(this.positions, 3);
     this.posAttr.setUsage(THREE.DynamicDrawUsage);
@@ -209,8 +213,8 @@ export class RoughUnlitWordsBatch {
     geom.setAttribute("position", this.posAttr);
     geom.setAttribute("uv", this.uvAttr);
     geom.setAttribute("color", this.colorAttr);
-    const indices = new Uint16Array(UNLIT_SLOTS.length * 6);
-    for (let q = 0; q < UNLIT_SLOTS.length; q++) {
+    const indices = new Uint16Array(MAX_UNLIT_QUADS * 6);
+    for (let q = 0; q < MAX_UNLIT_QUADS; q++) {
       const v = q * 4;
       const i = q * 6;
       indices[i] = v;
@@ -282,6 +286,65 @@ export class RoughUnlitWordsBatch {
     this.uvs[uOff + 5] = uv.v0;
     this.uvs[uOff + 6] = uv.u1;
     this.uvs[uOff + 7] = uv.v0;
+  }
+
+  /**
+   * Add the four lit edge faces of a caption card body (B401 1c) into the same single unlit draw call.
+   * `matrixWorld` has scale (widthM, heightM, 1), so local z = -thicknessM is exact metres behind the front face.
+   */
+  addCaptionSides(
+    matrixWorld: THREE.Matrix4,
+    thicknessM: number,
+    worldPos: readonly [number, number, number],
+    worldQuat: readonly [number, number, number, number],
+    lampOn: boolean,
+  ): void {
+    const z0 = -0.0004;
+    const z1 = -thicknessM - 0.0004;
+    const baseEdge: readonly [number, number, number] = [0.23, 0.16, 0.11];
+    const [qx, qy, qz, qw] = worldQuat;
+    const rot = (vx: number, vy: number, vz: number): [number, number, number] => {
+      const tx = 2 * (qy * vz - qz * vy);
+      const ty = 2 * (qz * vx - qx * vz);
+      const tz = 2 * (qx * vy - qy * vx);
+      return [
+        vx + qw * tx + (qy * tz - qz * ty),
+        vy + qw * ty + (qz * tx - qx * tz),
+        vz + qw * tz + (qx * ty - qy * tx),
+      ];
+    };
+    // Four side strips in local plate coordinates ([-0.5, 0.5] x [-0.5, 0.5] x [z1, z0]).
+    const sides: Array<{ corners: [number, number, number][]; normal: [number, number, number] }> = [
+      { corners: [[-0.5, 0.5, z1], [-0.5, 0.5, z0], [-0.5, -0.5, z1], [-0.5, -0.5, z0]], normal: rot(-1, 0, 0) },
+      { corners: [[0.5, 0.5, z0], [0.5, 0.5, z1], [0.5, -0.5, z0], [0.5, -0.5, z1]], normal: rot(1, 0, 0) },
+      { corners: [[-0.5, 0.5, z1], [0.5, 0.5, z1], [-0.5, 0.5, z0], [0.5, 0.5, z0]], normal: rot(0, 1, 0) },
+      { corners: [[-0.5, -0.5, z0], [0.5, -0.5, z0], [-0.5, -0.5, z1], [0.5, -0.5, z1]], normal: rot(0, -1, 0) },
+    ];
+    const uv = this.solidUv;
+    const midU = (uv.u0 + uv.u1) * 0.5;
+    const midV = (uv.v0 + uv.v1) * 0.5;
+    for (const side of sides) {
+      if (this.activeQuads >= MAX_UNLIT_QUADS) break;
+      const room = captionRoomTint(worldPos, side.normal, lampOn);
+      const r = baseEdge[0] * room[0];
+      const g = baseEdge[1] * room[1];
+      const b = baseEdge[2] * room[2];
+      const q = this.activeQuads++;
+      const vBase = q * 4;
+      for (let c = 0; c < 4; c++) {
+        this.tmp.set(side.corners[c][0], side.corners[c][1], side.corners[c][2]).applyMatrix4(matrixWorld);
+        const pOff = (vBase + c) * 3;
+        this.positions[pOff] = this.tmp.x;
+        this.positions[pOff + 1] = this.tmp.y;
+        this.positions[pOff + 2] = this.tmp.z;
+        this.colors[pOff] = r;
+        this.colors[pOff + 1] = g;
+        this.colors[pOff + 2] = b;
+        const uOff = (vBase + c) * 2;
+        this.uvs[uOff] = midU;
+        this.uvs[uOff + 1] = midV;
+      }
+    }
   }
 
   end(): void {
