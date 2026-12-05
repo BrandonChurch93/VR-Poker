@@ -1,0 +1,9 @@
+{
+ "agent": "shop_builder_thirtyone",
+ "commit": "54f14d944cb454cfe9f8631f9294d6876c09cd9c",
+ "what": "the cap on bought things and the take-off: waits, the guard, the things that left or came with no hand on them and what the take-off did, counted over the ten played nights; nothing drawn, no browser; the take-off with a STAND-IN for the table in the tool alone (mayTakeOff yes for every thing; the named thing away 196 ticks after its naming; no arm drawn)",
+ "command": "npx tsx pipeline/look/bench/shop_tools/capnights.ts --out <folder outside the repo>/nine-end-standin --menu nine --to end --takeoff standin",
+ "tree": "clean (the tool stops on a changed tree unless --allow-changes is given; it was not given)",
+ "linesTimed": "THE LIST READ (411 items, from public/audio/manifest.json on disk): 276 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 276 lines handed to the captions, 256 kept.",
+ "note": "this record was written after the run from the commit the tool wrote into capnights.json"
+}

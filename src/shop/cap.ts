@@ -113,11 +113,23 @@ export interface CapCall {
   readonly waits: boolean;
 }
 
+/** The cap's answer and, when the order waits, whether the missing room is the floor's (src/shop/takeoff.ts). */
+export interface CapCallWhy extends CapCall {
+  /** Set, and true, when it waits for room by the floor: no order by the floor may go. */
+  readonly floor?: boolean;
+}
+
 /**
  * What goes before an order of `things` things comes. `comesByFloor` says whether the new order would go by the
  * floor once the named ones are gone (the table's own choice of a place, asked by the engine).
  */
 export const capCall = (standing: readonly StandingOrder[], things: number, comesByFloor: (gone: readonly string[]) => boolean): CapCall => {
+  const { go, waits } = capCallWhy(standing, things, comesByFloor);
+  return { go, waits };
+};
+
+/** `capCall`, and why it waits: the same answer, with `floor: true` when the missing room is the floor's. */
+export const capCallWhy = (standing: readonly StandingOrder[], things: number, comesByFloor: (gone: readonly string[]) => boolean): CapCallWhy => {
   const left = [...standing];
   const go: string[] = [];
   const oldestGoes = (only: (o: StandingOrder) => boolean): boolean => {
@@ -134,13 +146,13 @@ export const capCall = (standing: readonly StandingOrder[], things: number, come
   // The fewest go (the lead's B870, 3). First the new order's own place: if it comes by the floor and the floor
   // is full, the oldest unseen order by the floor goes, and it counts for the whole cap too.
   if (floorFull() && comesByFloor(go)) {
-    while (floorFull()) if (!oldestGoes((o) => o.byFloor)) return { go: [], waits: true };
+    while (floorFull()) if (!oldestGoes((o) => o.byFloor)) return { go: [], waits: true, floor: true };
   }
   // Then the whole count: another goes only if it is still over.
   while (count() + coming > SHOP_CAP.things) if (!oldestGoes(() => true)) return { go: [], waits: true };
   // An order gone from the felt may have changed where the new one comes: by the floor, the floor must hold it.
   if (floorFull() && comesByFloor(go)) {
-    while (floorFull()) if (!oldestGoes((o) => o.byFloor)) return { go: [], waits: true };
+    while (floorFull()) if (!oldestGoes((o) => o.byFloor)) return { go: [], waits: true, floor: true };
   }
   return { go, waits: false };
 };

@@ -1,0 +1,171 @@
+// THE TAKE-OFF (the lead's ruling B930, 2).
+//
+// When the table is full and the head sees every bought thing, the cap can send nothing away (src/shop/cap.ts) and
+// a new order waits. So that it does not wait to the guard's limit, Sal takes one thing off the table BY HAND, in
+// the player's view: the shop NAMES the thing in `world.shop.takeOff = { thing, since }`, Sal's arm and the table
+// do the rest from that field (Sal's builder: a serve run backwards, 228 ticks; the table takes the thing out of
+// the room). The shop never moves a thing and never writes world.things (B357).
+//
+// WHEN A THING IS NAMED: on the first tick on which
+//   the first order in the queue has waited TAKE_OFF.waitTicks for room,
+//   nothing may go by the cap, and the missing room is not the floor's,
+//   no serve and no take-off runs,
+//   the serve's gate is open (no level-1 line spoken, Sal not dealing, the night not over),
+//   and the thing can be away before the guard's limit on that order (since + awayTicks comes before it).
+// WHICH THING: the oldest bought thing on the table for which the table's `mayTakeOff(list, thing)` is true (the
+// table's own function says no for a thing with a card or a stack on it). None passes: nothing is named. Nor is
+// it named if, with it gone, the order would wait for the floor's room instead: a thing does not leave for nothing.
+//
+// FROM THE NAMING (`since`), in ticks (Sal's numbers, B930):
+//   + touchTicks  Sal's hand is on the thing. Before this tick the player's hands may take the thing: on the tick
+//                 it is held, or is no longer on the table, the field goes to null and no thing is named again
+//                 for againAfterTicks. From this tick on the thing is Sal's.
+//   + liftTicks   the thing does not move before this.
+//   + awayTicks   the thing is out of the room (the table's row says "away").
+//   + restTicks   Sal's hand is at rest. The field goes to null on this tick if the thing is away, and the order
+//                 that waited may begin on the same tick.
+//   + giveUpTicks if the thing still stands, the field goes to null; nothing more is named for that order, and
+//                 its wait runs on to the guard.
+// While the field is not null no serve begins.
+
+/** The ticks of the take-off (B930, 2): all counted in ticks, as ruled. */
+export const TAKE_OFF = {
+  /** How long the first order has waited for room before a thing is named. */
+  waitTicks: 600,
+  /** Sal's hand touches the thing at since + this. Before it the player's hands may take the thing. */
+  touchTicks: 48,
+  /** The thing does not move before since + this. */
+  liftTicks: 60,
+  /** The thing is away at since + this. */
+  awayTicks: 196,
+  /** Sal's hand is at rest at since + this. */
+  restTicks: 228,
+  /** A thing still standing at since + this is given up. */
+  giveUpTicks: 600,
+  /** After the player took the named thing, no thing is named for this long. */
+  againAfterTicks: 60,
+} as const;
+
+/** What the take-off reads of a thing: the table's own row. */
+export interface TakeOffThing {
+  readonly id: string;
+  readonly where: string;
+  readonly heldBy?: unknown;
+  readonly data?: Readonly<Record<string, unknown>> | null;
+}
+
+/** The table's question (to be `mayTakeOff` of src/scenes/table): may Sal take this thing off the table by hand? */
+export type MayTakeOff<T extends TakeOffThing = TakeOffThing> = (list: readonly T[], thing: T) => boolean;
+
+export interface TakeOffState {
+  /** What `world.shop.takeOff` says. */
+  field: { thing: string; since: number } | null;
+  /** The order the thing was named for. */
+  forOrder: string | null;
+  /** No thing is named before this tick. */
+  notBefore: number;
+  /** The order for which a named thing stood to the give-up: nothing more is named for it. */
+  gaveUpFor: string | null;
+}
+
+export const createTakeOffState = (): TakeOffState => ({ field: null, forOrder: null, notBefore: 0, gaveUpFor: null });
+
+/** What one tick's step reads. Nothing here is written. */
+export interface TakeOffAsk<T extends TakeOffThing = TakeOffThing> {
+  readonly tick: number;
+  /** The first order of the queue not yet begun (`queued` or `waiting`), or null. */
+  readonly first: { readonly orderId: string; readonly orderedAtTick: number; readonly waiting: boolean; readonly waitingSinceTick: number } | null;
+  /** The cap's answer for that order on this tick: it waits, and whether the missing room is the floor's. */
+  readonly cap: { readonly waits: boolean; readonly floor?: boolean };
+  /** The cap's answer for that order with one thing gone from the list: asked of the thing chosen, before it is named. */
+  readonly capWithout?: (thing: T) => { readonly waits: boolean; readonly floor?: boolean };
+  /** A serve is under way (the price being taken, the reach, the slide). */
+  readonly serveRuns: boolean;
+  /** The serve's gate: no level-1 line spoken, Sal not dealing, the night not over. */
+  readonly gateOpen: boolean;
+  /** The guard's limit, in ticks from the order's press. */
+  readonly limitTicks: number;
+  /** The table's list as read on this tick, or null when no room was read. */
+  readonly list: readonly T[] | null;
+  /** The table's function, or null while there is none: then nothing is ever named. */
+  readonly mayTakeOff: MayTakeOff<T> | null;
+}
+
+const orderNumber = (uid: unknown): number => {
+  const m = typeof uid === "string" ? /^bought\.(\d+)$/.exec(uid) : null;
+  return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;
+};
+
+const held = (t: TakeOffThing): boolean => (t.heldBy !== null && t.heldBy !== undefined) || t.where === "hand" || t.where === "man";
+
+/** A bought thing that stands on the table, in no hand and not on its way. */
+const standsOnTable = (t: TakeOffThing | null | undefined): t is TakeOffThing =>
+  Boolean(t && typeof t === "object" && t.where === "table" && !held(t) && t.data && typeof t.data === "object" && typeof t.data.bought === "string" && t.data.bought.length > 0 && t.data.path !== true);
+
+/** The thing to name: the oldest bought thing on the table the table says yes for, or null. Reads only. */
+export const takeOffChoice = <T extends TakeOffThing>(list: readonly T[] | null | undefined, mayTakeOff: MayTakeOff<T> | null): T | null => {
+  if (!Array.isArray(list) || !mayTakeOff) return null;
+  const rows = (list as readonly T[]).filter((t) => standsOnTable(t));
+  rows.sort((a, b) => orderNumber(a.data?.bought) - orderNumber(b.data?.bought) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  for (const t of rows) if (mayTakeOff(list as readonly T[], t) === true) return t;
+  return null;
+};
+
+/** What a tick's step did, for the tests and the counts. */
+export type TakeOffStep = "none" | "named" | "runs" | "taken_by_player" | "order_left" | "done" | "gave_up";
+
+/**
+ * One tick of the take-off. Called before the serve's step of the same tick: on the tick the field goes to null
+ * the order that waited may begin. Writes `state` only.
+ */
+export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: TakeOffAsk<T>): TakeOffStep => {
+  const tick = ask.tick;
+  if (state.field) {
+    const age = tick - state.field.since;
+    const row = Array.isArray(ask.list) ? (ask.list as readonly T[]).find((t) => t && t.id === state.field?.thing) ?? null : null;
+    const end = (): void => {
+      state.field = null;
+      state.forOrder = null;
+    };
+    if (age < TAKE_OFF.touchTicks) {
+      // Before the touch the thing is still the player's: a hand on it, or it is no longer where it stood.
+      if (!row || row.where !== "table" || held(row)) {
+        end();
+        state.notBefore = tick + TAKE_OFF.againAfterTicks;
+        return "taken_by_player";
+      }
+      // The order it was named for has left the queue or begun: Sal has not touched the thing, and leaves it.
+      if (!ask.first || ask.first.orderId !== state.forOrder) {
+        end();
+        return "order_left";
+      }
+      return "runs";
+    }
+    // From the touch on the thing is Sal's.
+    const away = !row || row.where === "away";
+    if (age >= TAKE_OFF.restTicks && away) {
+      end();
+      return "done";
+    }
+    if (age >= TAKE_OFF.giveUpTicks) {
+      state.gaveUpFor = state.forOrder;
+      end();
+      return "gave_up";
+    }
+    return "runs";
+  }
+  const first = ask.first;
+  if (!first || !first.waiting || tick - first.waitingSinceTick < TAKE_OFF.waitTicks) return "none";
+  if (!ask.cap.waits || ask.cap.floor === true) return "none";
+  if (ask.serveRuns || !ask.gateOpen) return "none";
+  if (tick < state.notBefore || state.gaveUpFor === first.orderId) return "none";
+  // The thing must be away before the guard's limit on this order, or the order would be dropped with the thing gone.
+  if (tick + TAKE_OFF.awayTicks >= first.orderedAtTick + ask.limitTicks) return "none";
+  const thing = takeOffChoice(ask.list, ask.mayTakeOff);
+  if (!thing) return "none";
+  // With the thing gone the order must not wait for the floor's room instead: a thing does not leave for nothing.
+  if (ask.capWithout && ask.capWithout(thing).floor === true) return "none";
+  state.field = { thing: thing.id, since: tick };
+  state.forOrder = first.orderId;
+  return "named";
+};

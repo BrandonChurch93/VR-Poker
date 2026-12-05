@@ -1,0 +1,90 @@
+{
+ "made": "Dec 5, 2026, 1:12 PM MT",
+ "agent": "shop_builder_thirtyone",
+ "commit": "e43bdec6571da6d5636512cfef52d55e15ff94da",
+ "what": "the house card at 3x from the seat with OWNED x2 on the thing's page: left the badge as it was, right the badge as built",
+ "left": {
+  "commit": "9e1383b34660582828fdd59ef91696fd7b0ff7aa",
+  "file": "rough_on_c418.png",
+  "sha256": "4f36fe4084d7bfcb12aecd0415994925a1b0bcd46e0e4ed27cad0c6db152351b",
+  "takeSha256": "bb357ea65bc493bbf3274d078c0f0f372643825991c10d13de136f4aee4b7410",
+  "partOfItsFrame": {
+   "x": 320,
+   "y": 0,
+   "w": 640,
+   "h": 720
+  }
+ },
+ "right": {
+  "commit": "e43bdec6571da6d5636512cfef52d55e15ff94da",
+  "file": "rough_on_c418.png",
+  "sha256": "f5ebd937dcfa8c76d9984a44614c04030373b60c82f5441e0a0363a92939aee4",
+  "takeSha256": "bb357ea65bc493bbf3274d078c0f0f372643825991c10d13de136f4aee4b7410",
+  "partOfItsFrame": {
+   "x": 320,
+   "y": 0,
+   "w": 640,
+   "h": 720
+  }
+ },
+ "made_by": "/tmp/b907/compose.py with PIL, outside the repo: the middle half of the width of each still, pixel for pixel, side by side; saved JPEG at quality 90; nothing drawn on it",
+ "tier": "rough",
+ "format": {
+  "width": 1280,
+  "height": 720
+ },
+ "seed": 1987,
+ "preset": "shop.lighter",
+ "script": "9 rows: buys glass, whiskey_bottle, peanuts, hairspray, beer, ball, whiskey_bottle every 330 ticks from 300, whiskey_bottle at 2610, the head -35 degrees down and still",
+ "tick": 3028,
+ "ticksAfterTheNinthsPress": 418,
+ "times": 3,
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "aim": [
+   0,
+   0.766,
+   0.24
+  ],
+  "fov": 26.27556255681157
+ },
+ "lamp": "on, as the take has it",
+ "shop": {
+  "tick": 2611,
+  "orders": [
+   {
+    "uid": "bought.9",
+    "item": "whiskey_bottle",
+    "tick": 2610
+   }
+  ],
+  "full": [],
+  "cardDollars": 70,
+  "bought": [
+   "bought.1:lighter",
+   "bought.2:glass",
+   "bought.3:whiskey_bottle",
+   "bought.4:peanuts",
+   "bought.5:hairspray",
+   "bought.6:beer",
+   "bought.7:ball",
+   "bought.8:whiskey_bottle"
+  ],
+  "serve": null
+ },
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de"
+}
