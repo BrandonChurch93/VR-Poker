@@ -1,0 +1,71 @@
+{
+ "made": "Dec 5, 2026, 03:40 UTC",
+ "agent": "vince_head_builder",
+ "commit": "c2f78389c759fb22ba818ac4e8c537cb24c56927",
+ "changes": "0",
+ "what": "columns 250 to 650, rows 280 to 620 of a 1200 x 896 frame, twice the size, nothing painted on: left P2's left-profile tile, right the rest preset of the head at this commit, 24 samples. The numbers are pipeline/heads/vince/profile_measure.py's on the two whole frames",
+ "light": "the proof's one wide lamp and even sky (vince.json proofs.lamp). For the wet eyeballs alone that lamp is split in two (export_head.py studio): one that lights them and is not mirrored, a small one that is only mirrored. Still open against F2's rest tile: forehead right over left 1.180 against the tile's 1.042; cheeks 1.09 and right jaw 0.91 of the tile's",
+ "tile": {
+  "box": [
+   "0",
+   "0",
+   "1200",
+   "896"
+  ],
+  "unitPx": 167.0,
+  "rootColumn": 369,
+  "rootRow": 402,
+  "browRow": 352,
+  "tipRow": 572,
+  "noseOutFromRootPx": 89,
+  "px": {
+   "eyeFrontBehindRoot": 54,
+   "openingLong": 57,
+   "openingHigh": 29,
+   "irisBand": 15
+  },
+  "whiteMeanSrgb": [
+   167.6,
+   146.6,
+   136.8
+  ],
+  "share": {
+   "eyeFrontBehindRoot": 0.3234,
+   "openingLong": 0.3413,
+   "openingHigh": 0.1737,
+   "irisBand": 0.0898
+  }
+ },
+ "render": {
+  "box": [
+   "1200",
+   "0",
+   "2400",
+   "896"
+  ],
+  "unitPx": 167.0,
+  "rootColumn": 370,
+  "rootRow": 405,
+  "browRow": 342,
+  "tipRow": 599,
+  "noseOutFromRootPx": 110,
+  "px": {
+   "eyeFrontBehindRoot": 55,
+   "openingLong": 35,
+   "openingHigh": 19,
+   "irisBand": 0
+  },
+  "whiteMeanSrgb": [
+   196.1,
+   176.0,
+   162.4
+  ],
+  "share": {
+   "eyeFrontBehindRoot": 0.3293,
+   "openingLong": 0.2096,
+   "openingHigh": 0.1138,
+   "irisBand": 0.0
+  }
+ },
+ "sha256": "15427244692bd836909e0a645dcde0ebefe0d9e54927f8f013a83ed3b15ba760"
+}
