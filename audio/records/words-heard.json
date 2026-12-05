@@ -62607,6 +62607,134 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:01 PM MT",
    "file": "out/work/sound/rest-cuts/B9.06.take1/B9.06.wav"
+  },
+  "a42fddfeb1e60702a55aa6892db80c36551da1e2155dd6d10fbae2ddba93323a:small.en": {
+   "text": "Lose in Florida now.",
+   "words": [
+    {
+     "w": "Lose",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.645
+    },
+    {
+     "w": "in",
+     "start": 0.46,
+     "end": 0.68,
+     "p": 0.987
+    },
+    {
+     "w": "Florida",
+     "start": 0.68,
+     "end": 1.1,
+     "p": 0.996
+    },
+    {
+     "w": "now.",
+     "start": 1.1,
+     "end": 1.48,
+     "p": 0.934
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:01 PM MT",
+   "file": "audio/voice/source/B9.06.take1.remake.wav"
+  },
+  "a42fddfeb1e60702a55aa6892db80c36551da1e2155dd6d10fbae2ddba93323a:medium.en": {
+   "text": "Lose in Florida now.",
+   "words": [
+    {
+     "w": "Lose",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.843
+    },
+    {
+     "w": "in",
+     "start": 0.48,
+     "end": 0.74,
+     "p": 0.984
+    },
+    {
+     "w": "Florida",
+     "start": 0.74,
+     "end": 1.16,
+     "p": 0.991
+    },
+    {
+     "w": "now.",
+     "start": 1.16,
+     "end": 1.5,
+     "p": 0.881
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:01 PM MT",
+   "file": "audio/voice/source/B9.06.take1.remake.wav"
+  },
+  "8d1c682f7a070f574143f8c374632f9371f68bef6f72c19af367a5bea5d69723:small.en": {
+   "text": "Lose in Florida now.",
+   "words": [
+    {
+     "w": "Lose",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.554
+    },
+    {
+     "w": "in",
+     "start": 0.3,
+     "end": 0.52,
+     "p": 0.987
+    },
+    {
+     "w": "Florida",
+     "start": 0.52,
+     "end": 0.92,
+     "p": 0.996
+    },
+    {
+     "w": "now.",
+     "start": 0.92,
+     "end": 1.34,
+     "p": 0.921
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:01 PM MT",
+   "file": "out/work/sound/rest-cuts/B9.06.take1.remake/B9.06.wav"
+  },
+  "8d1c682f7a070f574143f8c374632f9371f68bef6f72c19af367a5bea5d69723:medium.en": {
+   "text": "Lose in Florida now.",
+   "words": [
+    {
+     "w": "Lose",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.847
+    },
+    {
+     "w": "in",
+     "start": 0.32,
+     "end": 0.56,
+     "p": 0.969
+    },
+    {
+     "w": "Florida",
+     "start": 0.56,
+     "end": 1,
+     "p": 0.993
+    },
+    {
+     "w": "now.",
+     "start": 1,
+     "end": 1.34,
+     "p": 0.864
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:01 PM MT",
+   "file": "out/work/sound/rest-cuts/B9.06.take1.remake/B9.06.wav"
   }
  },
  "rows": {
@@ -88234,6 +88362,79 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:59 PM MT"
+  },
+  "B9.06": {
+   "id": "B9.06",
+   "piece": "rest9",
+   "take": "B9.06.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Lou's in Florida now.",
+   "cut": {
+    "file": "audio/voice/source/B9.06.take1.wav",
+    "start": 0.18,
+    "end": 1.79
+   },
+   "sha256": "26013bf73a0d5f5a",
+   "first": {
+    "model": "small.en",
+    "heard": "Lose in Florida now.",
+    "pass": false,
+    "want": [
+     "lous",
+     "in",
+     "florida",
+     "now"
+    ],
+    "got": [
+     "lose",
+     "in",
+     "florida",
+     "now"
+    ],
+    "missing": [
+     "lous"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "lose"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Lose in Florida now.",
+    "pass": false,
+    "want": [
+     "lous",
+     "in",
+     "florida",
+     "now"
+    ],
+    "got": [
+     "lose",
+     "in",
+     "florida",
+     "now"
+    ],
+    "missing": [
+     "lous"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "lose"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+   "pass": false,
+   "fault": false,
+   "remake": true,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 2:01 PM MT"
   }
  }
 }

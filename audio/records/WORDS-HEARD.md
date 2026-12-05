@@ -7,13 +7,13 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 513 cut files heard; 484 pass (25 of them by the second hearing only); 0 a fault by both hearings; 5 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
+Counts: 514 cut files heard; 484 pass (25 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
 None.
 
-## A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7) (5)
+## A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7) (6)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -21,6 +21,7 @@ None.
 | `A10.30` | rest9 | Aw, man. | Oh, man. | Oh, man... | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `B5.02` | rest9 | Easy, twenty's the bet. Nobody needs a hero. | Easy. 20's the bet. Nobody needs a hero. | Easy. 20's the bet. Nobody needs a hero. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `B7.17` | rest9 | Raise. No reason. | Race. No reason. | Race. No reason. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
+| `B9.06` | rest9 | Lou's in Florida now. | Lose in Florida now. | Lose in Florida now. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `E2.05` | rest9 | After the draw it's two stacks a bet. That's when it hurts. | After the draw, it's two stacks of bet, that's when it hurts. | After the draw, it's two stacks of bet. Heh, that's when it hurts. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
 ## Not failed, to listen to first, with what was heard (32)
