@@ -178,3 +178,9 @@ The same code path as the camera (`mergeThingForRough`), nothing written for one
 - STATED, reckoned from the prices: from the $200 a player starts with and no winnings, 32 things (9 buys of dice are 18 dice, 3 buys of darts are 9 darts, and 5 more).
 - So the counts of four and nine above are well inside one night: the 21 of the stress test is reached by spending $390.
 
+### The film pairs (MEASURED)
+
+Film tier, 1280x720, the take `shop.<thing>`, frame 560, the 3x picture aimed at the bought things; before at `39c554f89d78648ec13e1d44cf01ede9d46c16b2`, after at `e7d1ee2a787b5f21c645387bf11f1fe68bf3fbbb` (camera, darts) and `b20c754e68393af5e1d809ded13b99bbdf438706` (the other sixteen), all three clean, the two later ones the same `src/` as `6b25ed20` but for this file. Both pictures of a pair are aimed at one place, the one the rough picture's record at `39c554f8` names (`seat3x.mjs --aim-from`), for the sixteen; the camera's and the darts' were aimed by the tool's own reading on each commit.
+
+So far 13 of the 18 pairs are drawn and 13 of them differ in 0 pixels of 921,600; the others are being drawn.
+
