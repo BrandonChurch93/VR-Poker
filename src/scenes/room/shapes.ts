@@ -427,7 +427,18 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   }
   for (const list of stillByMaterial.values()) {
     const joinable = list.length > 1 && list.every((m) => m.position.lengthSq() === 0 && m.receiveShadow === list[0].receiveShadow);
-    const joined = joinable ? mergeGeometries(list.map((m) => m.geometry), false) : null;
+    const joinSources = joinable
+      ? list.map((m) => {
+          if (!m.geometry.getAttribute("aPhoneCradle")) return m.geometry;
+          const stripped = m.geometry.clone();
+          stripped.deleteAttribute("aPhoneCradle");
+          return stripped;
+        })
+      : [];
+    const joined = joinable ? mergeGeometries(joinSources, false) : null;
+    for (let i = 0; i < joinSources.length; i++) {
+      if (joinSources[i] !== list[i].geometry) joinSources[i].dispose();
+    }
     if (!joined) {
       for (const mesh of list) parts[SHAPE_PARTS[mesh.name]].add(mesh);
       continue;
@@ -459,12 +470,17 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   rotor.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
   parts["room.fan"].add(rotor);
 
-  const fanTasselMat = fanTasselMaterial(stage.tier);
-  const fanTasselUniforms = (fanTasselMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms;
-  const fanTassel = new THREE.Mesh(buildFanTasselGeometry(stage.tier), fanTasselMat);
-  fanTassel.name = "room.fan.tassel";
-  fanTassel.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
-  parts["room.fan"].add(fanTassel);
+  // On `rough`, pull chain + tassel are folded into `room.fan` (-1 draw, 0 visual loss); `film` keeps them separate.
+  const fanTasselMat = stage.tier === "rough" ? null : fanTasselMaterial(stage.tier);
+  const fanTasselUniforms = fanTasselMat
+    ? (fanTasselMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms
+    : null;
+  const fanTassel = fanTasselMat ? new THREE.Mesh(buildFanTasselGeometry(stage.tier), fanTasselMat) : null;
+  if (fanTassel) {
+    fanTassel.name = "room.fan.tassel";
+    fanTassel.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
+    parts["room.fan"].add(fanTassel);
+  }
 
   // Optional bench-only query parameters for proof stills (?fanAngle=<deg>, ?lampSwing=<rad>, ?lampSwingZ=<rad>); never used in play.
   const searchParams = typeof location !== "undefined" ? new URLSearchParams(location.search) : null;
@@ -508,15 +524,20 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   parts["room.lamp-chain"].add(pull);
 
   // Pass 5 / M163 Point 5: Brushed-steel wall-phone cradle hooks & bottom cord grommet (baked lightmap UV blocks live neon at ?lamp=0).
+  // On `rough`, the cradle is folded into `room.phone` (-1 draw, 0 visual loss); `film` keeps it separate.
   const phoneRow = places.find((p) => p.id === "phone");
   const phoneSource = (shapes.meshes.get("room.phone") as THREE.Mesh | undefined)?.geometry;
   const phoneFrontUv = phoneSource ? extractPhoneFrontUv(phoneSource) : ([0.5, 0.5] as [number, number]);
-  const phoneCradleMat = phoneCradleMaterial(stage.tier, bakedUniforms);
-  const phoneCradleUniforms = (phoneCradleMat as unknown as { uniforms: { uCradleLampLevel: { value: number } } }).uniforms;
-  const phoneCradle = new THREE.Mesh(buildPhoneCradleGeometry(stage.tier, phoneFrontUv), phoneCradleMat);
-  phoneCradle.name = "room.phone.cradle";
-  if (phoneRow) phoneCradle.position.set(phoneRow.at[0], phoneRow.at[1], phoneRow.at[2]);
-  parts["room.phone"].add(phoneCradle);
+  const phoneCradleMat = stage.tier === "rough" ? null : phoneCradleMaterial(stage.tier, bakedUniforms);
+  const phoneCradleUniforms = phoneCradleMat
+    ? (phoneCradleMat as unknown as { uniforms: { uCradleLampLevel: { value: number } } }).uniforms
+    : null;
+  const phoneCradle = phoneCradleMat ? new THREE.Mesh(buildPhoneCradleGeometry(stage.tier, phoneFrontUv), phoneCradleMat) : null;
+  if (phoneCradle) {
+    phoneCradle.name = "room.phone.cradle";
+    if (phoneRow) phoneCradle.position.set(phoneRow.at[0], phoneRow.at[1], phoneRow.at[2]);
+    parts["room.phone"].add(phoneCradle);
+  }
 
   // The beads: one close dark beaded strand, drawn beads.strands times, hung from the door's head (M163 Point 2).
   const beadsStrandGeo = buildBeadStrandGeometry(stage.tier);
@@ -674,16 +695,16 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     flagMaterial(enamel, flagged);
     flagMaterial(fanRodMat, flagged);
     flagMaterial(fanRotorMat, flagged);
-    flagMaterial(fanTasselMat, flagged);
+    if (fanTasselMat) flagMaterial(fanTasselMat, flagged);
     flagMaterial(pullMat, flagged);
-    flagMaterial(phoneCradleMat, flagged);
+    if (phoneCradleMat) flagMaterial(phoneCradleMat, flagged);
     flagMaterial(beadsRailMat, flagged);
     flagMaterial(beadsStrandMat, flagged);
     enamelUniforms.uLampLevel.value = lampLevel;
     fanRodUniforms.uFanLampLevel.value = lampLevel;
     fanRotorUniforms.uFanLampLevel.value = lampLevel;
-    fanTasselUniforms.uFanLampLevel.value = lampLevel;
-    phoneCradleUniforms.uCradleLampLevel.value = lampLevel;
+    if (fanTasselUniforms) fanTasselUniforms.uFanLampLevel.value = lampLevel;
+    if (phoneCradleUniforms) phoneCradleUniforms.uCradleLampLevel.value = lampLevel;
     beadsRailUniforms.uRailLampLevel.value = lampLevel;
     beadsStrandUniforms.lampLevel.value = lampLevel;
     beadsStrandUniforms.uNeonLevel.value = neonLevel;
@@ -708,9 +729,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       lampGeoms.bulb,
       fanRod.geometry,
       rotor.geometry,
-      fanTassel.geometry,
+      ...(fanTassel ? [fanTassel.geometry] : []),
       pull.geometry,
-      phoneCradle.geometry,
+      ...(phoneCradle ? [phoneCradle.geometry] : []),
       beadsRail.geometry,
       beadsStrandGeo,
     ]);
@@ -720,11 +741,11 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       tubeGlow.material,
       fanRodMat,
       fanRotorMat,
-      fanTasselMat,
+      ...(fanTasselMat ? [fanTasselMat] : []),
       enamel,
       insideGlow.material,
       pullMat,
-      phoneCradleMat,
+      ...(phoneCradleMat ? [phoneCradleMat] : []),
       beadsRailMat,
       beadsStrandMat,
       ...bakedOf.values(),
