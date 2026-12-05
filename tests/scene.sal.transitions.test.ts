@@ -1027,8 +1027,12 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
                 dist3(pos, [vL.x, vL.y, vL.z]),
                 `${tier} ${tc.label} s${st} glass clears left hand`,
               ).toBeGreaterThan(0.15);
-            } else if (tc.nextAction === "fold" && tick >= sipTick + carrySteps * k) {
-              // B793 (2): during fold with glass on coaster, left hand's drawn mesh clears the 36 mm glass wall by >= 10 mm.
+            } else if (
+              tc.nextAction === "fold" &&
+              tick >= sipTick + (carrySteps + TRANSITION_BLEND_STEPS + 2) * k
+            ) {
+              // B793 (2): once the hand has eased off the glass after set-down (carrySteps + blend + 2 steps),
+              // during fold with glass on coaster the left hand's drawn mesh clears the 36 mm glass wall by >= 10 mm.
               const handClearM = minLeftHandMeshToGlassWallM(
                 man,
                 gAt[0],

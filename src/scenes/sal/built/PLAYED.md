@@ -206,7 +206,7 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | `sal.action.pull-in-the-pot.2` | 43 | action pull in the pot #1 | in his mouth | one arm, two pulls |
 | `sal.action.pull-in-the-pot.3` | 44 | action pull in the pot #2 | in his mouth | both arms, rakes it home and pats the pile |
 | `sal.action.sip.1` | 63 | action sip #0 | hand R from step 12, mouth from step 46 | lays his cards down, takes the glass and takes the cigar out, a sip, holds the glass before his chest a moment, puts both back, takes his cards |
-| `sal.action.sip.2` | 75 | action sip #1 | hand R from step 12, mouth from step 58 | cigar out, swirls the glass, then a long sip |
+| `sal.action.sip.2` | 75 | action sip #1 | hand R from step 14, mouth from step 59 | cigar out, swirls the glass, then a long sip |
 | `sal.action.sip.3` | 46 | action sip #2 | hand R from step 13, mouth from step 33 | cigar out, a quick one: the glass up and he throws it back, his trunk going back with it |
 | `sal.action.lean-back.1` | 42 | action lean back #0 | in his mouth | leans back, hands at the table's edge |
 | `sal.action.lean-back.2` | 49 | action lean back #1 | in his mouth | leans back, hands on his belly |

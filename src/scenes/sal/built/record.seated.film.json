@@ -5547,18 +5547,18 @@
         "moveSha": "8dbe38ac38fc",
         "held": [
           0,
-          4,
-          11,
-          17,
-          20,
-          23,
+          2,
+          13,
+          19,
+          22,
           25,
-          29,
-          32,
-          48,
-          57,
-          64,
-          70
+          27,
+          31,
+          34,
+          49,
+          58,
+          65,
+          71
         ],
         "heldNames": [
           "home",
@@ -5594,23 +5594,23 @@
         "cigar": {
           "node": "sal_hold_R",
           "close": {
-            "step": 12,
-            "seconds": 0.8,
+            "step": 14,
+            "seconds": 0.9333,
             "pose": "glass_grab"
           },
           "away": {
-            "step": 17,
-            "seconds": 1.1333,
+            "step": 19,
+            "seconds": 1.2667,
             "pose": "glass_swirl_a"
           },
           "back": {
-            "step": 58,
-            "seconds": 3.8667,
+            "step": 59,
+            "seconds": 3.9333,
             "pose": "glass_grab"
           },
           "leaves": {
-            "step": 64,
-            "seconds": 4.2667,
+            "step": 65,
+            "seconds": 4.3333,
             "pose": "table"
           }
         },

@@ -58,21 +58,22 @@ const SCHEDULES: Record<string, ClipSchedule> = {
     origSteps: 72,
     steps: 75, // +3 steps (+0.200 s <= 0.30 s)
     segments: [
-      [0, 11, 0, 10, "reach_in"], // 11 steps home -> glass_grab (46.9 mm/step)
-      [11, 12, 10, 10, "hold"], // stationary at glass_grab: cigar out=12, glass grab=12
-      [12, 20, 11, 19, "slerp"], // 8 steps glass_grab -> glass_swirl_a
-      [20, 25, 20, 25, "preserve"], // original swirl (max step 48.3 mm)
-      [25, 32, 25, 32, "slerp"], // 7 steps swirl -> glass_tilt (s32 lifted > 0.22 m)
-      [32, 48, 32, 32, "hold"], // hold glass_tilt
-      [48, 57, 45, 54, "path"], // 9 steps along original return arc (keeps smoke clear of eyes!)
-      [57, 58, 54, 54, "hold"], // stationary at glass_grab: glass back=57, cigar back=58
-      [58, 70, 55, 67, "slerp"], // 12 steps glass_grab -> home
-      [70, 74, 67, 67, "hold"], // hold home
+      [0, 2, 0, 0, "hold"], // stationary at home during initial blend-in from prior action (prevents shuffle->sip.2 spike)
+      [2, 13, 0, 10, "reach_in"], // 11 steps home -> glass_grab (<= 48 mm/step)
+      [13, 14, 10, 10, "hold"], // stationary at glass_grab: cigar out=14, glass grab=14
+      [14, 22, 11, 19, "slerp"], // 8 steps glass_grab -> glass_swirl_a (<= 55 mm/step)
+      [22, 27, 20, 25, "preserve"], // original swirl (max step 48.3 mm)
+      [27, 34, 25, 32, "slerp"], // 7 steps swirl -> glass_tilt (s30 > 0.15 m, s34 > 0.22 m)
+      [34, 49, 32, 32, "hold"], // hold glass_tilt
+      [49, 58, 45, 54, "path"], // 9 steps along original return arc (keeps smoke clear of eyes!)
+      [58, 59, 54, 54, "hold"], // stationary at glass_grab: glass back=58, cigar back=59
+      [59, 71, 55, 67, "slerp"], // 12 steps glass_grab -> home
+      [71, 74, 67, 67, "hold"], // hold home
     ],
     recordPatch: {
       steps: 75,
-      cigar: { close: 12, away: 17, back: 58, leaves: 64 },
-      held: [0, 4, 11, 17, 20, 23, 25, 29, 32, 48, 57, 64, 70],
+      cigar: { close: 14, away: 19, back: 59, leaves: 65 },
+      held: [0, 2, 13, 19, 22, 25, 27, 31, 34, 49, 58, 65, 71],
     },
   },
   "sal.action.sip.3": {
