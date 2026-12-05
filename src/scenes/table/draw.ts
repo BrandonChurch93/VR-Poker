@@ -1181,13 +1181,19 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     // for the three men: the cards of a built man's fan stand in his left hold, fanned in the frame `fanAt` makes of
     // that hold's pose at this tick; at the steps where his cards are not in his hand (`down`) they lie face down
     // in his row. Each man's frame and steps are his scene's (Sal: cards.ts; Vince, Donnie: src/scenes/men/holds.ts).
+    // A man's bones are put in this frame's pose once for his fan and his glass, when his step or a hold of his is
+    // first asked for.
+    const shownOf = new Map<HeldBody, HeldNow>();
+    const nowOf = (man: HeldBody): HeldNow => {
+      let shown = shownOf.get(man);
+      if (!shown) shownOf.set(man, (shown = man.drawAt(world as never, frame.tick).now));
+      return shown;
+    };
     const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, down: (now: () => HeldNow) => boolean, fanAt: (holdL: Pose) => Pose): void => {
       if (!man || !world.men?.[name] || !frame || !Number.isFinite(frame.tick)) return;
       const fan = list.filter((t) => t && t.kind === "card" && t.data?.seat === name && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
       if (fan.length === 0) return;
-      // The man's bones are put in this frame's pose once, when his step or his hold is first asked for.
-      let shown: HeldNow | null = null;
-      const now = (): HeldNow => (shown ??= man.drawAt(world as never, frame.tick).now);
+      const now = (): HeldNow => nowOf(man);
       if (down(now)) {
         fan.forEach((t) => salPropPoses.set(t.id, rowCardPose(name, Number(t.data.slot), false)));
         return;
@@ -1202,13 +1208,20 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       if (held) carryFan(name, held.man as unknown as HeldBody, (now) => held.fanDown(now()), held.fanHold);
     }
     // The men's glasses (B510: one glass at each place, the table's). One reading for the three men: while a man
-    // sips, his glass is carried from its rest by the turn and the move, since the step `grab`, of the hold of the
-    // hand that lifts it; each man's steps and hand are in his built/glass.json (Sal's own; src/scenes/men/holds.ts).
+    // plays a sip between its steps `grab` and `back`, his glass is carried from its rest by the turn and the move,
+    // since the step `grab`, of the hold of the hand that lifts it; each man's steps and hand are in his
+    // built/glass.json (Sal's own; src/scenes/men/holds.ts). What the man plays decides (B708, 3), and he is asked
+    // while the game has him sip and through the action that was started over a sip (`cut` and `cutOf` of his
+    // state): so a man whose sip the game has cut can carry the glass home in his hand, and it is let go at its
+    // place, at the first tick he plays no step between `grab` and `back`. At every other tick he is not posed
+    // for this.
     const carryGlass = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, hand: "L" | "R", rowOf: (now: HeldNow, clipSteps?: number) => GlassRow | null): void => {
       const glass = list.find((t) => t && t.id === `glass.${name}`);
-      if (!man || !glass || !frame || !Number.isFinite(frame.tick) || world.men?.[name]?.action !== "sip") return;
+      const state = world.men?.[name];
+      if (!man || !glass || !state || !frame || !Number.isFinite(frame.tick)) return;
+      if (state.action !== "sip" && !(state.cut === true && state.cutOf?.action === "sip")) return;
       if (glass.where !== "table" || glass.data.on !== "felt" || tiltOf(glass) >= 0.25) return;
-      const now = man.drawAt(world as never, frame.tick).now;
+      const now = nowOf(man);
       const row = rowOf(now, man.clips.get(now.name)?.steps);
       if (!row || now.step <= row.grab || now.step >= row.back) return;
       const holdNow = readHoldLPose(man.body.holds[hand] as THREE.Object3D);
