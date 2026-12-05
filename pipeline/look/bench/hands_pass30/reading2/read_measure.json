@@ -1,0 +1,12 @@
+{
+ "rough": {
+  "face_px": 79314,
+  "face_centre": [
+   1138,
+   784
+  ],
+  "face_radius_px": 158.9,
+  "cloth_px_within_1_25_radius": 0,
+  "face_radius_px_before_in_hands_pass30_reading": 112.8
+ }
+}
