@@ -2502,10 +2502,10 @@
    "cheekSquintRight": 0.75,
    "eyeSquintLeft": 0.0,
    "eyeSquintRight": 0.0,
-   "mouthLowerDownLeft": 0.9,
-   "mouthLowerDownRight": 0.9,
-   "mouthStretchLeft": 0.3,
-   "mouthStretchRight": 0.3
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "mouthStretchLeft": 0.0,
+   "mouthStretchRight": 0.0
   },
   "scowl": {
    "browDownLeft": 1.0,
@@ -2856,21 +2856,21 @@
    {
     "shape": "mouthSmile",
     "sides": true,
-    "what": "the laugh's upper lip: the skin between the nose and the lip's red is pushed up against the nose (F3 laugh: the mustache's top stands 3.5 mm under the nose's base, 10 at rest)",
+    "what": "the laugh's upper lip: the skin between the nose and the lip's red is pushed up against the nose (F3 laugh: the mustache's top stands 3.5 mm under the nose's base, 10.5 at rest)",
     "at": [
      10,
      -46,
-     -62
+     -66
     ],
     "radius": [
      17,
      30,
-     9
+     8
     ],
     "push": [
      0,
      0,
-     3.0
+     2.8
     ],
     "over": [
      -86,
@@ -2883,18 +2883,82 @@
     "what": "the laugh's nose: its base comes down and its wings spread a little (F3 laugh: base 54.5 mm under the eye line, 53 at rest)",
     "at": [
      9,
-     -52,
-     -47
+     -58,
+     -52
     ],
     "radius": [
-     14,
-     22,
+     16,
+     16,
      7
     ],
     "push": [
      1.0,
      0,
-     -1.3
+     -0.9
+    ]
+   },
+   {
+    "shape": "mouthSmile",
+    "sides": true,
+    "what": "the laugh's upper lip, its red edge: it rises less than the template's (F3 laugh: the opening's upper edge 3.5 mm over the mouth's line at rest; the template's smile takes it 7.3)",
+    "at": [
+     12,
+     -42,
+     -88
+    ],
+    "radius": [
+     20,
+     30,
+     6
+    ],
+    "push": [
+     0,
+     0,
+     -1.5
+    ],
+    "over": [
+     -93,
+     1.5
+    ]
+   },
+   {
+    "shape": "mouthSmile",
+    "sides": true,
+    "what": "the laugh's corners: further out (F3 laugh: corners 51 mm from the middle; the template's smile with the jaw half open reaches 48)",
+    "at": [
+     35,
+     -29,
+     -94
+    ],
+    "radius": [
+     5,
+     20,
+     8
+    ],
+    "push": [
+     4.5,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": "mouthSmile",
+    "sides": true,
+    "what": "the laugh's cheek under the mustache's end: it goes out less than the template's (F3 laugh: the end's outer edge 63 mm from the middle, 55 at rest; the template's smile takes it to 66)",
+    "at": [
+     52,
+     -25,
+     -96
+    ],
+    "radius": [
+     7,
+     20,
+     10
+    ],
+    "push": [
+     -2.5,
+     0,
+     0
     ]
    }
   ],
@@ -3074,7 +3138,7 @@
    {
     "shape": "mouthLowerDown",
     "fullWithinMm": 16,
-    "noneBeyondMm": 36,
+    "noneBeyondMm": 34,
     "what": "the lower lip comes down in the middle only, so the lower front teeth show and the side teeth stay behind the lip (F3 laugh)"
    }
   ]
