@@ -7,7 +7,7 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
-import { CUFF, SLEEVE as ARM, armAim } from "./sleeve";
+import { CUFF, SLEEVE as ARM, SLEEVE_THIN_GLSL, armAim } from "./sleeve";
 import { cuffRide } from "./watch-seat";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
@@ -222,9 +222,50 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   });
   const rig: ClayHandRig = { root, bones, restQ };
   splitForearm(rig);
+  thinSleeveEnd(root);
   const watch = gatherWatch(root);
   if (watch) rig.watch = watch;
   return rig;
+}
+
+type Program = { vertexShader: string; fragmentShader: string };
+type Compiled = { onBeforeCompile: (shader: Program, renderer: unknown) => void; customProgramCacheKey: () => string; userData: Record<string, unknown>; needsUpdate: boolean };
+const MAIN = "void main() {";
+const CLIP = "#include <clipping_planes_fragment>";
+
+/**
+ * The sleeve's end thins out to nothing (ruling B823; sleeve.ts, SLEEVE.thinM). Every material that draws a vertex
+ * within thinM of the end cap is given the rule in its own programs: the lamp's shadow pass has its own material
+ * and is not thinned. No shape, no file and no draw is added. A program without the two places the rule goes into
+ * is an error thrown by name, not a sleeve drawn whole.
+ */
+function thinSleeveEnd(root: THREE.Object3D): void {
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    const place = mesh.isMesh ? (mesh.geometry?.getAttribute?.("position") as THREE.BufferAttribute | undefined) : undefined;
+    if (!place) return;
+    let far = false;
+    for (let i = 0; i < place.count && !far; i++) far = place.getZ(i) > ARM.endM - ARM.thinM;
+    if (!far) return;
+    for (const one of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      const m = one as unknown as Compiled | undefined;
+      if (!m || m.userData?.sleeveThin === SLEEVE_THIN_GLSL.key) continue;
+      const before = m.onBeforeCompile;
+      const key = m.customProgramCacheKey;
+      m.onBeforeCompile = (shader, renderer) => {
+        before?.call(m, shader, renderer);
+        if (!shader.vertexShader.includes(MAIN) || !shader.fragmentShader.includes(MAIN) || !shader.fragmentShader.includes(CLIP)) {
+          throw new Error(`hands: the sleeve's end cannot be thinned: the program of ${mesh.name || "a hand's mesh"} has no place for the rule. The arm's cut end is not drawn whole in its place.`);
+        }
+        shader.vertexShader = shader.vertexShader.replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}`);
+        shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${SLEEVE_THIN_GLSL.fragmentHead}\n${MAIN}`).replace(CLIP, `${CLIP}\n\t${SLEEVE_THIN_GLSL.fragmentBody}`);
+      };
+      m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|${SLEEVE_THIN_GLSL.key}`;
+      m.userData = m.userData ?? {};
+      m.userData.sleeveThin = SLEEVE_THIN_GLSL.key;
+      m.needsUpdate = true;
+    }
+  });
 }
 
 /** The hand's own watch case and face among its meshes. The strap is not one of them: it stays (ruling B561, 3). */

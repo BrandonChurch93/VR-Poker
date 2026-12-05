@@ -91,6 +91,15 @@ the seat's eyes and brought near them (`cuffRide` of `src/hands/watch-seat.ts`),
 the wrist's pose alone. `tests/hands.cuff.test.ts` holds it on both tiers. Standing fault: a rebuild of the files
 with a level lip would let the mend at making-ready go; the right hand's cuff has no dip and no ride.
 
+The arm's end (ruling B823; Dec 5, 2026). The built sleeve ends in a flat cap 0.52 m from the wrist, and a head that
+turns brings it into its own picture. The files keep the cap. As a hand is made ready every material that draws
+cloth within 0.10 m of the cap is given a rule in its own programs (`thinSleeveEnd` of `src/hands/clay-pose.ts`,
+`SLEEVE.thinM` and `SLEEVE_THIN_GLSL` of `src/hands/sleeve.ts`): by a fixed pattern of 4 by 4 picture points the
+cloth is left undrawn more and more toward the end, and wholly at the cap. No blending, no draw, no shape and no
+file added. `tests/hands.upper-arm.test.ts` holds it on both tiers. Standing faults: the lamp's shadow pass is not
+thinned, so the arm's shadow keeps its end; the cloth is drawn on both sides, so where the near wall is thinned the
+inside of the far wall shows through it.
+
 The button (ruling B575 (3)): what a fingertip presses is `watchButton(wrist)` of `src/hands/watch-seat.ts`, the
 middle of the watch's top (3.0 mm off the seat, 0.9 mm over the face's middle), in the left wrist's frame for that
 wrist's pose, with the way out of the face. `handsTuning.watchButton` is the same place with the sleeve straight and

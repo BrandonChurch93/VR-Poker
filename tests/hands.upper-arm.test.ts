@@ -8,16 +8,25 @@
 //   - with the wrist inside the arm's reach the cloth's elbow is the solved elbow and the piece's end lies on the
 //     line from it to the shoulder; past the reach, where the two bones have no elbow, the sleeve runs straight;
 //   - at every tick of the made-up player's night `hand.whole` on seeds 1987, 2, 5 and 9, both arms: no point of the
-//     piece's end cap inside the seat's frame (room.v1) at 4:3, 16:9 or 21:9.
-// Counted and printed, not held: the same as the made-up player's head turns.
-import { beforeAll, describe, expect, it } from "vitest";
+//     piece's end cap inside the seat's frame (room.v1) at 4:3, 16:9 or 21:9;
+//   - no cut end of an arm may be seen (ruling B823): the cloth's last SLEEVE.thinM toward the cap thins out to
+//     nothing, on both tiers' files, and the cap itself is not drawn at any picture point. Held over the same nights
+//     as the made-up player's head turns (every look, the rest gaze, the puts and the takes): 0 arm-ticks with a
+//     drawn point of the cap in the head's picture at 4:3, 16:9 and 21:9.
+// Counted and printed, not held: the arm-ticks on which any of the thinned cloth is in the head's picture.
+import fs from "node:fs";
+import path from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { startNight } from "../src/capture/worldtake";
 import { eyesFovDegrees, gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import type { HandSide, Pose, Quat, Vec3 } from "../src/core/world";
 import { cross, dist, dot, norm, rot, sub } from "../src/hands/math";
-import { SLEEVE, armAim, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveEnd } from "../src/hands/sleeve";
+import { captureClayHandRest } from "../src/hands/clay-pose";
+import { SLEEVE, SLEEVE_THIN_GLSL, armAim, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveEnd, sleeveThin, sleeveThinDrawn, sleeveThinLevel } from "../src/hands/sleeve";
 import { readTheList } from "../src/sound/testing/listread";
 
 const SEEDS = [1987, 2, 5, 9];
@@ -49,10 +58,90 @@ const shows = (head: Pose, p: Vec3, aspect: number): number => {
 describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)", () => {
   /** The nights here are the page's: the sound's list is read before each is made (src/sound/testing/listread.ts). */
   let timed = "";
+  /** The cap's points that the built hands draw, by tier: counted from the files as the page makes them ready. */
+  const capDrawn: Record<string, number> = {};
+  const capSaid: string[] = [];
+  const g = globalThis as Record<string, unknown>;
+  const had = { window: g.window, self: g.self, createImageBitmap: g.createImageBitmap };
   beforeAll(async () => {
     const read = await readTheList();
     timed = read.timed;
     console.log(`[upper-arm] ${read.said}`);
+    g.window = globalThis;
+    g.self = globalThis;
+    g.createImageBitmap = async () => ({ width: 1, height: 1, close() {} });
+    for (const tier of ["rough", "film"]) {
+      capDrawn[tier] = 0;
+      for (const side of SIDES) {
+        const buf = fs.readFileSync(path.resolve(process.cwd(), `public/models/hands/${side}-hand.${tier}.glb`));
+        const root = (await new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer, "")).scene;
+        captureClayHandRest(root);
+        let cap = 0, drawn = 0, thinned = 0, meshes = 0;
+        root.traverse((o) => {
+          const mesh = o as THREE.Mesh;
+          const place = mesh.isMesh ? (mesh.geometry.getAttribute("position") as THREE.BufferAttribute) : undefined;
+          if (!place) return;
+          const material = mesh.material as THREE.Material;
+          // the rule is in this mesh's programs when the material carries it and puts it into three.js's own
+          const lib = THREE.ShaderLib[material.type === "MeshPhysicalMaterial" ? "physical" : "standard"]!;
+          const program = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader };
+          let ruled = material.userData.sleeveThin === SLEEVE_THIN_GLSL.key;
+          if (ruled) {
+            (material.onBeforeCompile as unknown as (s: typeof program, r: unknown) => void)(program, null);
+            ruled = program.vertexShader.includes(SLEEVE_THIN_GLSL.vertexBody) && program.fragmentShader.includes(SLEEVE_THIN_GLSL.fragmentBody) && program.fragmentShader.includes("float sleeveThinLevel");
+          }
+          let far = 0;
+          for (let i = 0; i < place.count; i++) {
+            const z = place.getZ(i);
+            if (z <= SLEEVE.endM - SLEEVE.thinM) continue;
+            far++;
+            if (z < SLEEVE.endM - 1e-4) continue;
+            cap++;
+            // a cap's point is drawn where the mesh has no rule, or the rule leaves a picture point of the 16
+            let left = 0;
+            for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) if (!ruled || sleeveThinDrawn(sleeveThin(z), x + 0.5, y + 0.5)) left++;
+            if (left) drawn++;
+          }
+          if (far) { meshes++; thinned += far; }
+        });
+        capDrawn[tier]! += drawn;
+        capSaid.push(`${tier} ${side}: ${meshes} mesh with ${thinned} points in the last ${SLEEVE.thinM} m, ${cap} of them the cap's, ${drawn} of those drawn at any picture point`);
+        expect(cap, `${tier} ${side}: the file's sleeve has an end cap at ${SLEEVE.endM} m`).toBeGreaterThan(0);
+      }
+    }
+  });
+  afterAll(() => {
+    for (const [k, v] of Object.entries(had)) {
+      if (v === undefined) delete g[k];
+      else g[k] = v;
+    }
+  });
+  it("the cloth's last 0.10 m thins out to nothing by a fixed pattern of 16 picture points, and the cap is not drawn at any of them, on both tiers' files", () => {
+    // the pattern: 16 levels, each once in every 4 by 4, the same wherever the 4 by 4 is laid
+    for (const [ox, oy] of [[0, 0], [4, 8], [1000, 764], [1783, 2]] as const) {
+      const levels: number[] = [];
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) levels.push(sleeveThinLevel(ox + x + 0.5, oy + y + 0.5));
+      expect(levels.slice().sort((a, b) => a - b)).toEqual(Array.from({ length: 16 }, (_, i) => i / 16));
+    }
+    // whole below the last thinM, nothing at the cap, and never more drawn farther up
+    const left = (z: number): number => {
+      let n = 0;
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) if (sleeveThinDrawn(sleeveThin(z), x + 0.5, y + 0.5)) n++;
+      return n;
+    };
+    expect(left(0)).toBe(16);
+    expect(left(SLEEVE.endM - SLEEVE.thinM)).toBe(16);
+    expect(left(SLEEVE.endM - SLEEVE.thinM / 2)).toBe(8);
+    expect(left(SLEEVE.endM)).toBe(0);
+    let last = 16;
+    for (let z = SLEEVE.endM - SLEEVE.thinM; z <= SLEEVE.endM; z += 0.001) {
+      expect(left(z)).toBeLessThanOrEqual(last);
+      last = left(z);
+    }
+    // the upper-arm piece is longer than the thinned stretch: the elbow and the forearm are whole cloth
+    expect(SLEEVE.endM - SLEEVE.thinM).toBeGreaterThanOrEqual(SLEEVE.forearmM + SLEEVE.elbowBlendM);
+    console.log(`[upper-arm] the files as made ready: ${capSaid.join("; ")}`);
+    expect(capDrawn).toEqual({ rough: 0, film: 0 });
   });
   it("inside the arm's reach the cloth's elbow is the solved one and the piece ends on the line to the shoulder, 0.04 m short of it; past the reach the sleeve runs straight", () => {
     const random = createRandom(7).stream("upper-arm");
@@ -101,10 +190,15 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
     let worst = -Infinity, worstAt = "";
     const seen: string[] = [];
     let count = 0, bent = 0, straight = 0;
-    // A FAULT NAMED, NOT HELD: as the made-up player's head turns (up to 47 degrees to a side and 47 down on these
-    // nights) the shoulder itself comes into his picture, and the end of an arm with no body on it with it. Counted
-    // here by the shape of the frame, for the lead's ruling with the trial of the head nearer level (B802, 2).
+    // As the made-up player's head turns (up to 47 degrees to a side and 47 down on these nights) the shoulder
+    // itself comes into his picture, and the end of an arm with no body on it with it. HELD (ruling B823): on no
+    // arm-tick is a drawn point of the cap in that picture, because the cap is not drawn (the files' count above).
+    // Printed: the arm-ticks on which the cap's place is in the picture, and those with any thinned cloth in it.
     const turnedIn = ASPECTS.map(() => 0);
+    const capIn = ASPECTS.map(() => 0);
+    const thinIn = ASPECTS.map(() => 0);
+    const drawnCap = Math.max(capDrawn.rough ?? 1, capDrawn.film ?? 1);
+    const RINGS = 6;
     let turnedWorst = -Infinity, turnedAt = "";
     for (const seed of SEEDS) {
       const night = startNight({ preset: "hand.whole", seed });
@@ -116,6 +210,17 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
           const wr = w.hands[side].wrist;
           const wrist: Pose = { p: [...wr.p] as Vec3, q: [...wr.q] as Quat };
           const end = armEnd(side, wrist);
+          // the thinned cloth: rings from where it begins to thin up to the cap
+          const rings: Vec3[] = [];
+          // (the piece is stiff from where it thins to its end: the rings between lie on the lines from one to the other)
+          const from = armEnd(side, wrist, config, 12, SLEEVE.endM - SLEEVE.thinM).rim;
+          for (let r = 0; r < RINGS; r++) {
+            const k = r / RINGS;
+            from.forEach((a, i) => {
+              const b = end.rim[i * 2]!;
+              rings.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]);
+            });
+          }
           if (elbowFor(side, wrist).lifted >= 1) bent++;
           else straight++;
           ASPECTS.forEach(([name, aspect], k) => {
@@ -127,14 +232,21 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
             }
             if (most > worst) { worst = most; worstAt = `seed ${seed} ${side} tick ${t}, ${name}`; }
             if (most > -CLEAR && count++ < 12) seen.push(`seed ${seed} ${side} tick ${t}, ${name}: ${most.toFixed(3)}`);
-            if (turned > -CLEAR) turnedIn[k]!++;
+            if (turned > -CLEAR) {
+              capIn[k]!++;
+              if (drawnCap > 0) turnedIn[k]!++;
+            }
+            let thin = turned;
+            for (const p of rings) thin = Math.max(thin, shows(head, p, aspect));
+            if (thin > -CLEAR) thinIn[k]!++;
             if (turned > turnedWorst) { turnedWorst = turned; turnedAt = `seed ${seed} ${side} tick ${t}, ${name}`; }
           });
         }
       }
     }
     console.log(`[upper-arm] over ${SEEDS.length} nights of ${TICKS} ticks (${timed}), both arms (${bent} arm-ticks bent at a solved elbow, ${straight} past the reach or coming to it): the nearest the piece's end cap comes to the seat's frame ${worst.toFixed(3)} of its half (${worstAt}); 0 is the edge, above 0 shows; arm-ticks by shape inside ${count}`);
-    console.log(`[upper-arm] NOT HELD, as the head turns: arm-ticks with the end cap inside the frame or within 2 % of its edge, of ${bent + straight}: ${ASPECTS.map(([name], k) => `${name} ${turnedIn[k]}`).join(", ")}; the farthest in ${turnedWorst.toFixed(3)} of the frame's half (${turnedAt})`);
+    console.log(`[upper-arm] as the head turns, of ${bent + straight} arm-ticks: with a drawn point of the end cap inside the frame or within 2 % of its edge: ${ASPECTS.map(([name], k) => `${name} ${turnedIn[k]}`).join(", ")} (the cap's place is there on ${ASPECTS.map(([name], k) => `${name} ${capIn[k]}`).join(", ")}, the farthest in ${turnedWorst.toFixed(3)} at ${turnedAt}; the cap's points drawn: rough ${capDrawn.rough}, film ${capDrawn.film}); with any of the thinned cloth there: ${ASPECTS.map(([name], k) => `${name} ${thinIn[k]}`).join(", ")}`);
+    expect(turnedIn, "arm-ticks with a drawn point of an arm's cut end in the made-up head's picture, at 4:3, 16:9, 21:9").toEqual([0, 0, 0]);
     expect(seen, "upper-arm end caps that show in the seat's frame, or come within 2 % of its edge").toEqual([]);
   });
 });

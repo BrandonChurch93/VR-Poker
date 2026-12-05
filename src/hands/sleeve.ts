@@ -43,6 +43,13 @@ export const SLEEVE = {
    * passes from the forearm's line to the upper arm's, by way of a ring that stands at half the turn.
    */
   elbowBlendM: 0.05,
+  /**
+   * No cut end of an arm may be seen (ruling B823). Over its last thinM toward the end cap, metres, the cloth thins
+   * out to nothing: by a fixed pattern of 4 by 4 picture points more and more of them are left undrawn, and at the
+   * cap all of them. No blending, so nothing to sort, and no draw added. What a turned head brings into its
+   * picture is cloth that gives out, with no edge and no cap.
+   */
+  thinM: 0.1,
   /** The elbow is never nearer the height of the eyes than this (the ruling's 0.20 m and 5 mm), nor nearer the middle of the table than elbowOwnSideM, metres (ruling B650, 2). */
   elbowBelowEyesM: 0.205,
   elbowOwnSideM: 0.02,
@@ -308,8 +315,8 @@ export const armAim = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config, 
   return { forearm, elbow: about(turn / 2), upper: about(turn) };
 };
 
-/** The upper-arm piece's end cap in the room (the sleeve's far end as built, turned at the elbow): its middle and `n` points round its rim. */
-export const armEnd = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config, n = 24): { middle: Vec3; rim: Vec3[]; elbow: Vec3 } => {
+/** The upper-arm piece's end cap in the room (the sleeve's far end as built, turned at the elbow): its middle and `n` points round its rim. With `endM`, the ring that far up the arm from the wrist instead. */
+export const armEnd = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config, n = 24, endM: number = SLEEVE.endM): { middle: Vec3; rim: Vec3[]; elbow: Vec3 } => {
   const aim = armAim(side, wrist, c);
   const at = (pose: Pose, local: Vec3): Vec3 => {
     const inHand = rot(pose.q, local);
@@ -319,9 +326,9 @@ export const armEnd = (side: HandSide, wrist: Pose, c: ShowcaseConfig = config, 
   const rim: Vec3[] = [];
   for (let i = 0; i < n; i++) {
     const a = (i / n) * 2 * Math.PI;
-    rim.push(at(aim.upper, [Math.cos(a) * SLEEVE.endHalfWideM, Math.sin(a) * SLEEVE.endHalfDeepM, SLEEVE.endM]));
+    rim.push(at(aim.upper, [Math.cos(a) * SLEEVE.endHalfWideM, Math.sin(a) * SLEEVE.endHalfDeepM, endM]));
   }
-  return { middle: at(aim.upper, [0, 0, SLEEVE.endM]), rim, elbow: at(aim.forearm, [0, 0, SLEEVE.forearmM]) };
+  return { middle: at(aim.upper, [0, 0, endM]), rim, elbow: at(aim.forearm, [0, 0, SLEEVE.forearmM]) };
 };
 
 /** The sleeve's end cap in the room: its middle and `n` points round its rim, for a wrist and the forearm it is posed with. */
@@ -338,3 +345,33 @@ export const sleeveEnd = (wrist: Pose, forearm: Pose, n = 24): { middle: Vec3; r
   }
   return { middle: at([0, 0, SLEEVE.endM]), rim };
 };
+
+/** How far the sleeve's cloth is thinned at `z` metres up the arm from the wrist: 0 whole, 1 nothing left (ruling B823). */
+export const sleeveThin = (z: number): number => Math.max(0, Math.min(1, (z - (SLEEVE.endM - SLEEVE.thinM)) / SLEEVE.thinM));
+
+const half2 = (x: number, y: number): number => {
+  const ax = ((Math.floor(x) % 2) + 2) % 2, ay = ((Math.floor(y) % 2) + 2) % 2;
+  const v = ax * 0.5 + ay * 0.75;
+  return v - Math.floor(v);
+};
+/** The level of the picture point (x, y) in the fixed pattern of 4 by 4: one of 0, 1/16 ... 15/16, each once. */
+export const sleeveThinLevel = (x: number, y: number): number => half2(x, y) + half2(x * 0.5, y * 0.5) * 0.25;
+/** Is cloth thinned by `thin` drawn at the picture point (x, y)? The shader's own rule (SLEEVE_THIN_GLSL). */
+export const sleeveThinDrawn = (thin: number, x: number, y: number): boolean => !(thin > sleeveThinLevel(x, y));
+
+/**
+ * The same rule for the drawing: what is put into the vertex and the fragment programs of a material that draws the
+ * sleeve's end (clay-pose.ts, thinSleeveEnd). A vertex's place at rest is its place up the arm, so nothing is added
+ * to the files or to the shapes.
+ */
+export const SLEEVE_THIN_GLSL = {
+  key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}`,
+  vertexHead: "varying float vSleeveZ;",
+  vertexBody: "vSleeveZ = position.z;",
+  fragmentHead: [
+    "varying float vSleeveZ;",
+    "float sleeveHalf2( vec2 p ) { vec2 a = mod( floor( p ), 2.0 ); return fract( a.x * 0.5 + a.y * 0.75 ); }",
+    "float sleeveThinLevel( vec2 p ) { return sleeveHalf2( p ) + sleeveHalf2( p * 0.5 ) * 0.25; }",
+  ].join("\n"),
+  fragmentBody: `if ( clamp( ( vSleeveZ - ${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)} ) / ${SLEEVE.thinM.toFixed(4)}, 0.0, 1.0 ) > sleeveThinLevel( gl_FragCoord.xy ) ) discard;`,
+} as const;
