@@ -1,0 +1,57 @@
+{
+ "pair": "pipeline/look/bench/donnie_head_pass5/pairs/rest_front__laughing_eyes_after_5a317aaf.png",
+ "sheet": {
+  "upperOverCheek": 0.589,
+  "lowerOverCheek": 1.033,
+  "meanOverCheek": 0.811
+ },
+ "render": {
+  "upperOverCheek": 0.602,
+  "lowerOverCheek": 1.229,
+  "meanOverCheek": 0.915
+ },
+ "boxesInEachHalfPx": {
+  "upper": [
+   [
+    154,
+    197,
+    238,
+    221
+   ],
+   [
+    350,
+    197,
+    434,
+    221
+   ]
+  ],
+  "lower": [
+   [
+    154,
+    262,
+    238,
+    285
+   ],
+   [
+    350,
+    262,
+    434,
+    285
+   ]
+  ],
+  "cheek": [
+   [
+    113,
+    307,
+    190,
+    372
+   ],
+   [
+    410,
+    307,
+    487,
+    372
+   ]
+  ]
+ }
+}

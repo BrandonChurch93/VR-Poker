@@ -1,0 +1,147 @@
+{
+ "file": "eyes_rest_at_3x__sheet_film_8af56a3e_film_5a317aaf_rough_5a317aaf.png",
+ "layout": "strips top to bottom, 16 grey pixels between",
+ "view": "eyes_rest",
+ "frameMm": [
+  160,
+  56
+ ],
+ "centreMm": [
+  0,
+  -2
+ ],
+ "pxPerMm": 6.0,
+ "strips": [
+  {
+   "strip": 1,
+   "sheetPanel": "F3_rest",
+   "note": "cut from a copy of the sheet and enlarged to the view's pixels a millimetre"
+  },
+  {
+   "strip": 2,
+   "view": "eyes_rest",
+   "file": "eyes_rest.png",
+   "commit": "8af56a3e118cf52a8bc964667eeb1910784e3344",
+   "changes": 0,
+   "commitLabel": "8af56a3e118cf52a8bc964667eeb1910784e3344",
+   "head": "public/assets/men/donnie-head.film",
+   "body": "public/assets/men/donnie-body.film.glb",
+   "engine": "CYCLES",
+   "samples": 48,
+   "pxPerMm": 6.0,
+   "eyeRow": 156.0,
+   "midColumn": 480.0,
+   "cameraM": 6.0,
+   "turnDeg": 0,
+   "shapes": {},
+   "preset": null,
+   "blender": "5.3.0",
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "addedAtRender": "nothing: every material number and the normal maps are the file's own; only the colour of the points is wired to the base colour (times the file's own colour picture where a material has one), as the page reads it"
+  },
+  {
+   "strip": 3,
+   "view": "eyes_rest",
+   "file": "eyes_rest.png",
+   "commit": "5a317aaf8ca8125db4a09e4cc15ea2404452093c",
+   "changes": 0,
+   "commitLabel": "5a317aaf8ca8125db4a09e4cc15ea2404452093c",
+   "head": "public/assets/men/donnie-head.film",
+   "body": "public/assets/men/donnie-body.film.glb",
+   "engine": "CYCLES",
+   "samples": 48,
+   "pxPerMm": 6.0,
+   "eyeRow": 156.0,
+   "midColumn": 480.0,
+   "cameraM": 6.0,
+   "turnDeg": 0,
+   "shapes": {},
+   "preset": null,
+   "blender": "5.3.0",
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "addedAtRender": "nothing: every material number and the normal maps are the file's own; only the colour of the points is wired to the base colour (times the file's own colour picture where a material has one), as the page reads it"
+  },
+  {
+   "strip": 4,
+   "view": "eyes_rest",
+   "file": "eyes_rest.png",
+   "commit": "5a317aaf8ca8125db4a09e4cc15ea2404452093c",
+   "changes": 0,
+   "commitLabel": "5a317aaf8ca8125db4a09e4cc15ea2404452093c",
+   "head": "public/assets/men/donnie-head.rough",
+   "body": "public/assets/men/donnie-body.film.glb",
+   "engine": "CYCLES",
+   "samples": 48,
+   "pxPerMm": 6.0,
+   "eyeRow": 156.0,
+   "midColumn": 480.0,
+   "cameraM": 6.0,
+   "turnDeg": 0,
+   "shapes": {},
+   "preset": null,
+   "blender": "5.3.0",
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "addedAtRender": "nothing: every material number and the normal maps are the file's own; only the colour of the points is wired to the base colour (times the file's own colour picture where a material has one), as the page reads it"
+  }
+ ]
+}
