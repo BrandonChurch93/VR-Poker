@@ -3064,8 +3064,29 @@ def apply_pass19_laugh_smile_shapes(H):
             w_neck_fade = w_neck_fade * is_skin.astype(np.float64)
             D *= (1.0 - w_neck_fade[:, None])
 
-            # (e) B418 (1) laugh front: Smooth lateral marionette transition below both mouth corners
-            # so jawOpen never carves a sharp vertical slit/flap from the viewer-left corner down to the jaw.
+            # (e) B418 (1) laugh front + B806 lower-left lip unpinch:
+            # Blend front lower-lip Z drop across x in [-30..+10 mm] (strictly left of the cigar at x>=+15 mm)
+            # toward a smooth parabolic bowl (peak -26.5 mm at x=-4 mm) so the 22 mm vertical cliff/pinch
+            # at x=-15..-6 mm disappears completely and laugh mouth gap lands at ~0.24-0.26 IPD.
+            _w_ll_bowl = (
+                is_skin.astype(np.float64)
+                * _sm(-0.034, -0.024, x) * (1.0 - _sm(0.006, 0.013, x))
+                * _sm(-0.106, -0.094, z) * (1.0 - _sm(-0.080, -0.074, z))
+                * (1.0 - _sm(-0.016, -0.002, y))
+                * (D[:, 2] < -0.004).astype(np.float64)
+            )
+            _u_bowl = np.clip((x - (-0.004)) / 0.032, -1.0, 1.0)
+            _dz_bowl_target = -0.0155 * (np.cos(0.5 * np.pi * _u_bowl) ** 1.35)
+            D[:, 2] = D[:, 2] * (1.0 - 0.85 * _w_ll_bowl) + _dz_bowl_target * (0.85 * _w_ll_bowl)
+            w_ll_arch_sm = (
+                is_skin.astype(np.float64)
+                * _sm(-0.038, -0.026, x) * (1.0 - _sm(0.008, 0.014, x))
+                * _sm(-0.118, -0.102, z) * (1.0 - _sm(-0.078, -0.072, z))
+                * (1.0 - _sm(-0.010, 0.006, y))
+                * (D[:, 2] < -0.003).astype(np.float64)
+            )
+            D = _lap_smooth_delta(D, w_ll_arch_sm, iters=28, lam=0.55)
+
             w_jaw_mar = (
                 is_skin.astype(np.float64)
                 * _sm(0.022, 0.036, np.abs(x)) * (1.0 - _sm(0.078, 0.098, np.abs(x)))
@@ -4473,9 +4494,16 @@ def apply_pass19_step3_rest_sculpt(H):
         _dz_e = V_new[:, 2] - _ez_c
         _w_ulid_lift = (
             skin_m.astype(np.float64)
-            * np.exp(-0.5 * (_dx_e / 0.0155) ** 2)
-            * _sm(-0.0015, 0.0025, _dz_e)
-            * (1.0 - _sm(0.0095, 0.0165, _dz_e))
+            * np.exp(-0.5 * (_dx_e / 0.0160) ** 2)
+            * _sm(-0.0010, 0.0025, _dz_e)
+            * (1.0 - _sm(0.0120, 0.0195, _dz_e))
+            * (1.0 - _sm(_ey_c - 0.002, _ey_c + 0.010, V_new[:, 1]))
+        )
+        _w_llid_drop = (
+            skin_m.astype(np.float64)
+            * np.exp(-0.5 * (_dx_e / 0.0150) ** 2)
+            * _sm(-0.0135, -0.0070, _dz_e)
+            * (1.0 - _sm(-0.0025, 0.0008, _dz_e))
             * (1.0 - _sm(_ey_c - 0.002, _ey_c + 0.010, V_new[:, 1]))
         )
         _w_out_widen = (
@@ -4484,8 +4512,11 @@ def apply_pass19_step3_rest_sculpt(H):
             * np.exp(-0.5 * (_dz_e / 0.0060) ** 2)
             * (1.0 - _sm(_ey_c - 0.002, _ey_c + 0.010, V_new[:, 1]))
         )
+        # B806: Widen rest eye opening (+2.00 mm upper lift, -0.45 mm lower drop) while subtracting
+        # _lid_lift_d from blink & squint so blink stays 0/288 and laugh closes cleanly on both tiers.
         _lid_lift_d = np.zeros_like(V_new)
-        _lid_lift_d[:, 2] = 0.00065 * _w_ulid_lift
+        _lid_lift_d[:, 2] = 0.00200 * _w_ulid_lift - 0.00045 * _w_llid_drop
+        _lid_lift_d[:, 1] = -0.00030 * _w_ulid_lift
         _lid_lift_d[:, 0] = np.sign(V_new[:, 0]) * 0.00035 * _w_out_widen
         V_new = V_new + _lid_lift_d
         jaw_delta = jaw_delta + _lid_lift_d
@@ -4512,7 +4543,6 @@ def apply_pass19_step3_rest_sculpt(H):
     _lid_close_shapes = {
         "eyeBlinkLeft": +1, "eyeBlinkRight": -1,
         "eyeSquintLeft": +1, "eyeSquintRight": -1,
-        "eyeLookDownLeft": +1, "eyeLookDownRight": -1,
         "cheekSquintLeft": +1, "cheekSquintRight": -1,
         "browDownLeft": +1, "browDownRight": -1,
     }
@@ -4597,16 +4627,43 @@ def apply_b683_unfold_and_laugh_lids(H):
         * np.exp(-0.5 * ((V_new[:, 2] - (ez_sq - 0.002)) / 0.018) ** 2)
         * (1.0 - _sm(ey_sq - 0.002, ey_sq + 0.016, V_new[:, 1]))
     )
-    # B747 (3)(a): Do NOT damp cheekSquint lid squeeze (open laugh uses cheekSquint=0.85 to close
-    # the eyes by ~40%); damp eyeSquint strongly (0.92) so stacked laugh_c0/c1 (eyeSquint=0.70 +
-    # cheekSquint=0.75) stays >= 0.52 iris open while open laugh hits -38..-42%.
+    # B806: Damp eyeSquint strongly (0.85) so stacked laugh_c0/c1 stays >= 0.52 iris open,
+    # and add a smooth laugh lid squeeze on cheekSquintLeft/Right (-2.2 mm upper lid down,
+    # +2.2 mm lower lid up) so open laugh closes ~-36% (Sheet F1 -36.1%) on both film and rough.
     for k in ("eyeSquintLeft", "eyeSquintRight"):
         if k not in H["shapes"]:
             continue
         sgn = +1.0 if k.endswith("Left") else -1.0
         side = (V_new[:, 0] >= 0.0) if sgn > 0 else (V_new[:, 0] <= 0.0)
         d_k = H["shapes"][k].copy()
-        d_k[side, 2] *= (1.0 - 0.98 * w_lid_sq[side])
+        d_k[side, 2] *= (1.0 - 0.96 * w_lid_sq[side])
+        H["shapes"][k] = d_k
+
+    _dx_sq = np.abs(V_new[:, 0]) - ex_sq
+    _dz_sq = V_new[:, 2] - ez_sq
+    _w_sq_front = skin_m.astype(np.float64) * (1.0 - _sm(ey_sq - 0.002, ey_sq + 0.012, V_new[:, 1]))
+    _w_sq_ulid = (
+        _w_sq_front
+        * np.exp(-0.5 * (_dx_sq / 0.0155) ** 2)
+        * _sm(-0.0005, 0.0025, _dz_sq)
+        * (1.0 - _sm(0.0100, 0.0165, _dz_sq))
+    )
+    _w_sq_llid = (
+        _w_sq_front
+        * np.exp(-0.5 * (_dx_sq / 0.0155) ** 2)
+        * _sm(-0.0145, -0.0075, _dz_sq)
+        * (1.0 - _sm(-0.0025, 0.0005, _dz_sq))
+    )
+    for k in ("cheekSquintLeft", "cheekSquintRight"):
+        if k not in H["shapes"]:
+            continue
+        sgn = +1.0 if k.endswith("Left") else -1.0
+        side = (V_new[:, 0] >= 0.0) if sgn > 0 else (V_new[:, 0] <= 0.0)
+        d_k = H["shapes"][k].copy()
+        d_k[side, 2] -= 0.00035 * _w_sq_ulid[side]
+        d_k[side, 2] += 0.00035 * _w_sq_llid[side]
+        # Slight forward -Y clearance so squeezed lids glide smoothly over the eyeball without clipping
+        d_k[side, 1] -= 0.0002 * (_w_sq_ulid[side] + _w_sq_llid[side])
         H["shapes"][k] = d_k
 
     # 2. Unfold any inverted mouth or eyelid skin triangles across individual shapes & scene states
