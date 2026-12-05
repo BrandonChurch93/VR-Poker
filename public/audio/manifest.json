@@ -7265,6 +7265,79 @@
     ]
    }
   },
+  "A9.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A9.01",
+     "seconds": 3.34,
+     "loop": null,
+     "lufs": -18.7,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "A9.01",
+     "take": 1,
+     "source": "audio/voice/cuts/A9.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.23
+    },
+    "firstWordAfterSound": 0.131,
+    "words": [
+     {
+      "w": "Nothing!",
+      "start": 0.161,
+      "end": 0.543
+     },
+     {
+      "w": "I",
+      "start": 1.026,
+      "end": 1.046
+     },
+     {
+      "w": "had",
+      "start": 1.167,
+      "end": 1.328
+     },
+     {
+      "w": "nothing",
+      "start": 1.509,
+      "end": 1.871
+     },
+     {
+      "w": "and",
+      "start": 2.032,
+      "end": 2.113
+     },
+     {
+      "w": "I'd",
+      "start": 2.193,
+      "end": 2.294
+     },
+     {
+      "w": "do",
+      "start": 2.455,
+      "end": 2.575
+     },
+     {
+      "w": "it",
+      "start": 2.696,
+      "end": 2.736
+     },
+     {
+      "w": "again.",
+      "start": 2.817,
+      "end": 3.219
+     }
+    ]
+   }
+  },
   "A9.03": {
    "kind": "line",
    "pieces": [
@@ -15702,6 +15775,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Same\" starts at 0.18 s, the file sounds from 0.03 s, 0.15 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A9.01",
+   "id": "A9.01",
+   "piece": "A9.01",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Nothing!\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -43527,6 +43609,131 @@
       "timing": "public/audio/mp3/voice/A8.07.json"
      }
     }
+   },
+   {
+    "id": "A9.01",
+    "piece": "A9.01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A9.01.wav",
+    "gainDb": 0,
+    "seconds": 3.34,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.23
+     },
+     "firstWordAfterSound": 0.131,
+     "movedBy": {
+      "start": {
+       "w": "again.",
+       "by": 0.123,
+       "timing": 2.94,
+       "tool": 2.817
+      },
+      "end": {
+       "w": "had",
+       "by": 0.092,
+       "timing": 1.42,
+       "tool": 1.328
+      }
+     },
+     "words": [
+      {
+       "w": "Nothing!",
+       "start": 0.161,
+       "end": 0.543
+      },
+      {
+       "w": "I",
+       "start": 1.026,
+       "end": 1.046
+      },
+      {
+       "w": "had",
+       "start": 1.167,
+       "end": 1.328
+      },
+      {
+       "w": "nothing",
+       "start": 1.509,
+       "end": 1.871
+      },
+      {
+       "w": "and",
+       "start": 2.032,
+       "end": 2.113
+      },
+      {
+       "w": "I'd",
+       "start": 2.193,
+       "end": 2.294
+      },
+      {
+       "w": "do",
+       "start": 2.455,
+       "end": 2.575
+      },
+      {
+       "w": "it",
+       "start": 2.696,
+       "end": 2.736
+      },
+      {
+       "w": "again.",
+       "start": 2.817,
+       "end": 3.219
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A9.01.ogg",
+      "bytes": 30284,
+      "sha256": "5eabcada17518964",
+      "seconds": 3.34,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 160320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.340 s on disk against 3.340 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.7,
+      "timing": "public/audio/opus/voice/A9.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A9.01.mp3",
+      "bytes": 27284,
+      "sha256": "800cbac7c5c0a787",
+      "seconds": 3.34,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 160320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.340 s on disk against 3.340 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/mp3/voice/A9.01.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Nothing!\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A9.03",
