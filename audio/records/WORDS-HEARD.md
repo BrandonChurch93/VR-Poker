@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 180 cut files heard; 167 pass (11 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 20 not failed and named to listen to first.
+Counts: 183 cut files heard; 170 pass (11 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 20 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -49,7 +49,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (167)
+## Passed (170)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -130,6 +130,9 @@ None.
 | `D1.47` | rest.D1.m07 | Play your cards, kid. | Play your cards, kid. | not needed | passed |
 | `D1.99` | rest.D1.m10 | Are these cards sticky? | Are these cards sticky? | not needed | passed |
 | `D1.100` | rest.D1.m10 | They're seasoned. | They're seasoned! | not needed | passed |
+| `E4.04` | rest.E4.m01 | You know something, new guy? You're alright. | You know something, new guy? You're alright. | not needed | passed |
+| `E4.05` | rest.E4.m01 | He's alright. | He's alright. | not needed | passed |
+| `E4.06` | rest.E4.m01 | I told you he's alright! | I told you he's alright! | not needed | passed |
 | `A1.06` | rest9 | Ten bucks buys you five cards and a dream. | Ten bucks buys you five cards and a dream. | not needed | passed |
 | `A1.10` | rest9 | One stack past the line, new guy. | One stack past the line, new guy. | not needed | passed |
 | `A1.11` | rest9 | We're all waiting on your ten, new guy. | We're all waiting on your 10, new guy. | not needed | passed |
