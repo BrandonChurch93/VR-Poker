@@ -53939,6 +53939,318 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:22 AM MT",
    "file": "out/work/sound/rest-cuts/C11.04.take1/C11.04.wav"
+  },
+  "b9a875ae5c63be3c1f549c2d26415da79cfa3b83197219996e4f895b9a0b65bd:small.en": {
+   "text": "Vince, what do you actually do? Consulting who? People who ask too many questions.",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.896
+    },
+    {
+     "w": "what",
+     "start": 0.74,
+     "end": 1.14,
+     "p": 0.962
+    },
+    {
+     "w": "do",
+     "start": 1.14,
+     "end": 1.24,
+     "p": 0.917
+    },
+    {
+     "w": "you",
+     "start": 1.24,
+     "end": 1.38,
+     "p": 0.998
+    },
+    {
+     "w": "actually",
+     "start": 1.38,
+     "end": 1.72,
+     "p": 0.997
+    },
+    {
+     "w": "do?",
+     "start": 1.72,
+     "end": 2.24,
+     "p": 0.992
+    },
+    {
+     "w": "Consulting",
+     "start": 4.68,
+     "end": 5.08,
+     "p": 0.949
+    },
+    {
+     "w": "who?",
+     "start": 5.08,
+     "end": 5.68,
+     "p": 0.97
+    },
+    {
+     "w": "People",
+     "start": 6.08,
+     "end": 6.5,
+     "p": 0.975
+    },
+    {
+     "w": "who",
+     "start": 6.5,
+     "end": 6.8,
+     "p": 0.99
+    },
+    {
+     "w": "ask",
+     "start": 6.8,
+     "end": 7.16,
+     "p": 0.985
+    },
+    {
+     "w": "too",
+     "start": 7.16,
+     "end": 7.5,
+     "p": 0.992
+    },
+    {
+     "w": "many",
+     "start": 7.5,
+     "end": 7.8,
+     "p": 0.999
+    },
+    {
+     "w": "questions.",
+     "start": 7.8,
+     "end": 8.42,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:23 AM MT",
+   "file": "audio/voice/source/rest.D1.m05.take1.wav"
+  },
+  "b9a875ae5c63be3c1f549c2d26415da79cfa3b83197219996e4f895b9a0b65bd:medium.en": {
+   "text": "Vince, what do you actually do? Consulting. Consulting who? People who ask too many questions.",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.952
+    },
+    {
+     "w": "what",
+     "start": 1.04,
+     "end": 1.14,
+     "p": 0.973
+    },
+    {
+     "w": "do",
+     "start": 1.14,
+     "end": 1.24,
+     "p": 0.989
+    },
+    {
+     "w": "you",
+     "start": 1.24,
+     "end": 1.4,
+     "p": 0.999
+    },
+    {
+     "w": "actually",
+     "start": 1.4,
+     "end": 1.78,
+     "p": 0.998
+    },
+    {
+     "w": "do?",
+     "start": 1.78,
+     "end": 2.32,
+     "p": 0.997
+    },
+    {
+     "w": "Consulting.",
+     "start": 3.42,
+     "end": 3.98,
+     "p": 0.864
+    },
+    {
+     "w": "Consulting",
+     "start": 4.62,
+     "end": 5.22,
+     "p": 0.978
+    },
+    {
+     "w": "who?",
+     "start": 5.22,
+     "end": 5.64,
+     "p": 0.942
+    },
+    {
+     "w": "People",
+     "start": 6.14,
+     "end": 6.5,
+     "p": 0.986
+    },
+    {
+     "w": "who",
+     "start": 6.5,
+     "end": 6.88,
+     "p": 0.996
+    },
+    {
+     "w": "ask",
+     "start": 6.88,
+     "end": 7.22,
+     "p": 0.995
+    },
+    {
+     "w": "too",
+     "start": 7.22,
+     "end": 7.52,
+     "p": 0.994
+    },
+    {
+     "w": "many",
+     "start": 7.52,
+     "end": 7.84,
+     "p": 0.999
+    },
+    {
+     "w": "questions.",
+     "start": 7.84,
+     "end": 8.46,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:23 AM MT",
+   "file": "audio/voice/source/rest.D1.m05.take1.wav"
+  },
+  "98d3eaef1544cd99ccf3ff967b98177d291706c61b750f2b23aa9b21a98662d6:small.en": {
+   "text": "Vince, what do you actually do?",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.919
+    },
+    {
+     "w": "what",
+     "start": 0.74,
+     "end": 1.14,
+     "p": 0.982
+    },
+    {
+     "w": "do",
+     "start": 1.14,
+     "end": 1.24,
+     "p": 0.961
+    },
+    {
+     "w": "you",
+     "start": 1.24,
+     "end": 1.38,
+     "p": 0.999
+    },
+    {
+     "w": "actually",
+     "start": 1.38,
+     "end": 1.72,
+     "p": 0.999
+    },
+    {
+     "w": "do?",
+     "start": 1.72,
+     "end": 2.2,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:23 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m05.take1/D1.15.wav"
+  },
+  "26f28368fc67f8c64e879c1ea8a3d66ecd51ff812f7c40f4648677d1c08a5b71:small.en": {
+   "text": "Consulting.",
+   "words": [
+    {
+     "w": "Consulting.",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.653
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:23 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m05.take1/D1.16.wav"
+  },
+  "d106cc2647f51174abfd0f7729aad98c3d2ce36eb988079440c9dc6555e4e906:small.en": {
+   "text": "Consulting who?",
+   "words": [
+    {
+     "w": "Consulting",
+     "start": 0,
+     "end": 0.7,
+     "p": 0.464
+    },
+    {
+     "w": "who?",
+     "start": 0.7,
+     "end": 1.18,
+     "p": 0.876
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:23 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m05.take1/D1.17.wav"
+  },
+  "082fa2dedaff9aea821273612d578aa3ff2e2bc9fe47c95d56f1d22728508d62:small.en": {
+   "text": "people who ask too many questions.",
+   "words": [
+    {
+     "w": "people",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.355
+    },
+    {
+     "w": "who",
+     "start": 0.42,
+     "end": 0.76,
+     "p": 0.992
+    },
+    {
+     "w": "ask",
+     "start": 0.76,
+     "end": 1.08,
+     "p": 0.981
+    },
+    {
+     "w": "too",
+     "start": 1.08,
+     "end": 1.42,
+     "p": 0.993
+    },
+    {
+     "w": "many",
+     "start": 1.42,
+     "end": 1.72,
+     "p": 0.998
+    },
+    {
+     "w": "questions.",
+     "start": 1.72,
+     "end": 2.34,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:23 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m05.take1/D1.18.wav"
   }
  },
  "rows": {
@@ -75031,6 +75343,180 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:22 AM MT"
+  },
+  "D1.15": {
+   "id": "D1.15",
+   "piece": "rest.D1.m05",
+   "take": "rest.D1.m05.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Vince, what do you actually do?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m05.take1.wav",
+    "start": 0,
+    "end": 3.16
+   },
+   "sha256": "98d3eaef1544cd99",
+   "first": {
+    "model": "small.en",
+    "heard": "Vince, what do you actually do?",
+    "pass": true,
+    "want": [
+     "vince",
+     "what",
+     "do",
+     "you",
+     "actually",
+     "do"
+    ],
+    "got": [
+     "vince",
+     "what",
+     "do",
+     "you",
+     "actually",
+     "do"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:23 AM MT"
+  },
+  "D1.16": {
+   "id": "D1.16",
+   "piece": "rest.D1.m05",
+   "take": "rest.D1.m05.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Consulting.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m05.take1.wav",
+    "start": 3.35,
+    "end": 4.34
+   },
+   "sha256": "26f28368fc67f8c6",
+   "first": {
+    "model": "small.en",
+    "heard": "Consulting.",
+    "pass": true,
+    "want": [
+     "consulting"
+    ],
+    "got": [
+     "consulting"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:23 AM MT"
+  },
+  "D1.17": {
+   "id": "D1.17",
+   "piece": "rest.D1.m05",
+   "take": "rest.D1.m05.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Consulting who?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m05.take1.wav",
+    "start": 4.5,
+    "end": 5.96
+   },
+   "sha256": "d106cc2647f51174",
+   "first": {
+    "model": "small.en",
+    "heard": "Consulting who?",
+    "pass": true,
+    "want": [
+     "consulting",
+     "who"
+    ],
+    "got": [
+     "consulting",
+     "who"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:23 AM MT"
+  },
+  "D1.18": {
+   "id": "D1.18",
+   "piece": "rest.D1.m05",
+   "take": "rest.D1.m05.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "People who ask too many questions.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m05.take1.wav",
+    "start": 6.07,
+    "end": 8.9
+   },
+   "sha256": "082fa2dedaff9aea",
+   "first": {
+    "model": "small.en",
+    "heard": "people who ask too many questions.",
+    "pass": true,
+    "want": [
+     "people",
+     "who",
+     "ask",
+     "too",
+     "many",
+     "questions"
+    ],
+    "got": [
+     "people",
+     "who",
+     "ask",
+     "too",
+     "many",
+     "questions"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:23 AM MT"
   }
  }
 }
