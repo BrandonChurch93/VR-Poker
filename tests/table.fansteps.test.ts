@@ -61,6 +61,13 @@ type Man = (typeof MEN)[number];
 const SEED = 2;
 /** B528: no thing goes further than this in a tick, metres. */
 const STEP_MOST_M = 0.06;
+/**
+ * A card's way between row and hand takes no step of its own on a tick his hold goes further than this,
+ * metres (cards.ts, `stepFanWays`: the way stands on the tick his body steps). MEASURED Dec 5, 2026, the
+ * list-read night of seed 2: 9,198 ticks of a card on such a way, the way stood on 2,475, and on the ticks
+ * it went on his hold went 0.0 mm at the most.
+ */
+const HOLD_STILL_M = 0.005;
 /** No step of the table's own is this long, metres (the lead's bar for the largest step of all is 0.1: B785, 4). */
 const TABLE_LARGEST_UNDER_M = 0.08;
 /**
@@ -154,6 +161,14 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       let farAt = "";
       let faceLeast = 180;
       let faceAt = "";
+      // THE WAY TAKES NO STEP OF ITS OWN ON THE TICK HIS BODY STEPS (cards.ts, `stepFanWays`): how far along
+      // its way each card was a tick ago, and what his hold did on the ticks a way went on.
+      let upWas = new Map<string, number>();
+      let wayTicks = 0;
+      let wayStood = 0;
+      let wentWithHold = 0;
+      let wentWithHoldMost = 0;
+      let wentWithHoldAt = "";
       for (let i = 0; i < 400000 && !world.game.over; i++) {
         n.engine.step(1);
         scene.draw(world, SEED);
@@ -165,6 +180,26 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
           if (t.kind !== "card" || (t.data.spot !== "fan" && t.data.spot !== "row") || t.data.path || t.where === "away" || !(MEN as readonly string[]).includes(String(t.data.seat))) continue;
           his.set(t.id, { man: t.data.seat as Man, hid: t.data.faceUp !== true, way: typeof t.data.fanUp === "number" });
         }
+        const upNow = new Map<string, number>();
+        for (const [id, card] of his) {
+          const up = world.things.list.find((t) => t.id === id)!.data.fanUp;
+          if (typeof up !== "number") continue;
+          upNow.set(id, up);
+          const was = upWas.get(id);
+          if (was === undefined || !holdWas) continue;
+          wayTicks += 1;
+          if (up === was) {
+            wayStood += 1;
+            continue;
+          }
+          const hold = holdNow[card.man].distanceTo(holdWas[card.man]);
+          if (hold > HOLD_STILL_M) wentWithHold += 1;
+          if (hold > wentWithHoldMost) {
+            wentWithHoldMost = hold;
+            wentWithHoldAt = `tick ${world.tick}, ${id}, ${card.man} doing "${world.men[card.man].action}"`;
+          }
+        }
+        upWas = upNow;
         // The world's own place of the same cards (`t.p`), which the joiner's probe reads: held as the drawn place is.
         const worldNow = new Map<string, [number, number, number]>();
         for (const t of world.things.list) {
@@ -244,6 +279,11 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       expect(tableLargest, `the table's largest step, at ${tableLargestAt}`).toBeLessThan(TABLE_LARGEST_UNDER_M);
       expect(table, "the table's steps over 60 mm").toBeLessThanOrEqual(TABLE_OVER_MOST);
       expect(far, `standing cards out of the hand, the first at ${farAt}`).toBe(0);
+      console.log(
+        `MEASURED the same night, the ways between row and hand: ${wayTicks} ticks of a card on such a way, the way stood on ${wayStood} of them (his body's step); it went on while his hold went over ${HOLD_STILL_M * 1000} mm on ${wentWithHold}; the largest step of his hold on a tick a way went on ${(wentWithHoldMost * 1000).toFixed(1)} mm at ${wentWithHoldAt}`,
+      );
+      expect(wayStood, "ticks on which a way stood for his body's step").toBeGreaterThan(1000);
+      expect(wentWithHold, `a way went on while his hold stepped: the largest ${(wentWithHoldMost * 1000).toFixed(1)} mm at ${wentWithHoldAt}`).toBe(0);
       console.log(`MEASURED the same night, the world's own place of the same cards (t.p): steps over ${STEP_MOST_M * 1000} mm ${worldOver}; the largest ${(worldLargest * 1000).toFixed(1)} mm at ${worldLargestAt}`);
       expect(worldOver, `the world's own steps over 60 mm; the largest at ${worldLargestAt}`).toBe(0);
       expect(faceLeast, `the least face angle, at ${faceAt}`).toBeGreaterThanOrEqual(FACE_AWAY_DEGREES);
