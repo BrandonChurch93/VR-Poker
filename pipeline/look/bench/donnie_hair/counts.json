@@ -1,15 +1,15 @@
 {
  "note": "points and triangles as they are in the files (after the file's own splits), read by file_facts.py from the files try_build.py wrote",
- "builtFrom": "bb6a5f94 plus the working tree",
+ "builtFrom": "c7a8f7cc plus the working tree",
  "film": {
-  "bytes": 9233644,
+  "bytes": 9109124,
   "draws": 11,
-  "points": 29607,
-  "triangles": 57108,
+  "points": 29688,
+  "triangles": 57270,
   "parts": {
    "hair": {
-    "points": 10110,
-    "triangles": 19118
+    "points": 10191,
+    "triangles": 19280
    },
    "fringe": {
     "points": 704,
@@ -28,7 +28,7 @@
    {
     "name": "donnie-hair-strands.film",
     "kind": "image/png",
-    "bytes": 193995,
+    "bytes": 63187,
     "px": [
      512,
      512
@@ -37,7 +37,7 @@
    {
     "name": "donnie-hair-strands.film-colour",
     "kind": "image/jpeg",
-    "bytes": 33789,
+    "bytes": 35871,
     "px": [
      512,
      512
@@ -82,13 +82,13 @@
   ]
  },
  "rough": {
-  "bytes": 2658236,
+  "bytes": 2658692,
   "draws": 4,
-  "points": 7368,
+  "points": 7372,
   "triangles": 13788,
   "parts": {
    "hair": {
-    "points": 1150,
+    "points": 1154,
     "triangles": 1970
    },
    "fringe": {
@@ -108,7 +108,7 @@
    {
     "name": "donnie-head.rough-marks",
     "kind": "image/jpeg",
-    "bytes": 41226,
+    "bytes": 41383,
     "px": [
      512,
      592
@@ -117,7 +117,7 @@
    {
     "name": "donnie-head.rough-colour",
     "kind": "image/jpeg",
-    "bytes": 9288,
+    "bytes": 9411,
     "px": [
      512,
      592

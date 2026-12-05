@@ -31,7 +31,7 @@ Counts: `tools/try_build.py` builds the two head files with `hair_build.py` put 
 
 ## c2: two-level strand picture, leaf fringe, brows, crown, sideburn lock (first build of hair_build.py)
 
-Code commit: the commit that adds this section (its hash is written under this heading by the commit after it). Proof pictures: 6 px/mm, 24 samples, the head's own camera and light.
+Code commit: c7a8f7cc. Proof pictures: 6 px/mm, 24 samples, the head's own camera and light.
 
 | Picture | What |
 |---|---|
@@ -92,5 +92,98 @@ Each picture has a `.record.json` beside it (camera, light, samples, box). The m
 - Sideburn lock: MEASURED 25.2 mm wide at 12 mm under the eye line against P3's 29.3; it runs to the ear as the ear stands in 4a1eada6 (the ear's front is MEASURED about 134 mm behind the forehead's front, P3's about 140). Its foot is narrower than P3's.
 - The mullet's lower locks show a seam where they meet the lump (side picture).
 - F3 and P3 do not agree on the crown: the first row with hair is 176 mm over the eye line on F3 and 170 on P3 (MEASURED). c2 follows P3 (the fault was measured from the side).
+- UNKNOWN: how any of this reads to the blind reader.
+
+
+Added with c3 to number 1 (strands), by the lead's B825 (4): on each row of the strip the distance from one counted groove to the next is taken; `spacingSpread` is the spread (standard deviation) of all those distances over their mean (0 = evenly spaced grooves), `depthSpread` the same for the grooves' depth. Both pictures the same way.
+
+## c3: the rough head's zigzag out, the fan, the temple, uneven grooves, the crown after F3, the fringe on the skin
+
+Code commit: the commit that adds this section (its hash is written under this heading by the commit after it). Proof pictures: 6 px/mm, film 48 samples, rough 24, the head's own camera and light.
+
+| Picture | What |
+|---|---|
+| `c3.film.front.3x.jpg` | left F3 rest panel (copy), right my hair, fringe and brows on the film head, front |
+| `c3.film.side.3x.jpg` | left P3 profile panel (copy), right the same film head, side |
+| `c3.rough.front.3x.jpg` | the same, rough head, front |
+| `c3.rough.side.3x.jpg` | the same, rough head, side |
+| `c3.rough.seat-angle.proof-light.3x.jpg` | the rough head alone from the seat's angle, under the PROOF light (not the game's) |
+
+Each picture has a `.record.json` beside it (camera, light, samples, box). The measurements are in `c3.film.measure.json` and `c3.rough.measure.json`.
+
+### The four faults (MEASURED, `tools/measure.py`)
+
+| Fault and number | Sheet's copy | Mine, film | Mine, rough | Start 4a1eada6 |
+|---|---|---|---|---|
+| 1 strands: grooves per 100 reader px across the crown | 16.5 | 22.3 | 21.6 | 22.6 |
+| 1 strands: contrast of the grooves in that strip (spread of brightness, of 255) | 18.8 | 7.3 | 6.5 | 7.3 |
+| 1 strands: spread of the grooves' spacing over its mean (0 = evenly spaced) | 0.49 | 0.45 | 0.48 | - |
+| 1 strands: spread of the grooves' depth over its mean | 0.46 | 0.57 | 0.72 | - |
+| 2 fringe: locks counted (tips of the lower outline) | 6 | 3 | 4 | 7 |
+| 2 fringe: tip width 3 mm above the tip, median, mm | 9.8 | 13 | 12.4 | 3.7 |
+| 2 fringe: tip width 6 mm above the tip, median, mm | 19 | 47.8 | 22.2 | 6 |
+| 3 brow, left of the picture: thickness, median, reader px | 18.7 | 20.3 | 17.3 | 28 |
+| 3 brow, left of the picture: thickness, thickest, reader px | 22.3 | 21.7 | 20 | 33 |
+| 3 brow, left of the picture: inner end reaches 80% of its thickness after, mm | 1.2 | 1.8 | 3.8 | 1.7 |
+| 3 brow, right of the picture: thickness, median, reader px | 22.3 | 20.3 | 19 | 28.3 |
+| 3 brow, right of the picture: thickness, thickest, reader px | 30.3 | 22 | 20.3 | 35.7 |
+| 3 brow, right of the picture: inner end reaches 80% of its thickness after, mm | 1.5 | 2 | 3.8 | 2.2 |
+| 4 crown: height over the eye line, mm | 170 | 176.2 | 176.5 | 180.5 |
+| 4 crown: mine less the sheet's, side reader px (0.765 mm) | - | 8.1 | 8.5 | 13.7 |
+| 4 fringe: its front, mm behind the forehead's front (minus = in front) | -9.8 | -12.2 | -11.7 | 2.5 |
+| 4 fringe: mine less the sheet's, side reader px (plus = further back) | - | -3.1 | -2.5 | 16.1 |
+| 4 roll: its front, mm behind the forehead's front | 5.5 | 6.5 | 8.7 | -0.3 |
+| 4 sideburn lock at 0 mm: front edge, mm behind the forehead's front | 109.9 | 107.1 | 108.8 | 113.1 |
+| 4 sideburn lock at 0 mm: width, mm | 33.8 | 31.5 | 27.2 | 20.5 |
+| 4 sideburn lock at -12 mm: front edge, mm behind the forehead's front | 110.4 | 108 | 109.6 | - |
+| 4 sideburn lock at -12 mm: width, mm | 29.3 | 25.8 | 24.2 | - |
+| 4 sideburn lock at -20 mm: front edge, mm behind the forehead's front | 111.9 | 108.3 | 110.1 | - |
+| 4 sideburn lock at -20 mm: width, mm | 24.3 | 23.3 | 22.3 | - |
+| 4 sideburn lock: lowest row that has it, mm over the eye line | -28 | -28 | -26 | -22 |
+
+### Counts against the budget (MEASURED, `counts.json`, checked by `hair.test.mjs`)
+
+| Count | Got | Most |
+|---|---|---|
+| Film: hair plus fringe, points | 10191 + 704 = 10895 | 10,895 |
+| Film: the two brows, points | 270 + 270 = 540 | 540 |
+| Film file: points | 29688 | 30,000 |
+| Film file: bytes | 9109124 | 9,500,000 |
+| Film file: draws | 11 | 11 |
+| Rough: hair + fringe + brows, points | 1154 + 192 + 60 + 60 = 1466 | 1,487 |
+| Rough: hair + fringe + brows, triangles | 1970 + 240 + 88 + 88 = 2386 | 2,465 |
+| Rough file: draws | 4 | 4 |
+| Rough file: triangles (the head's own cap is 14,000) | 13788 | 14,000 |
+
+Samples in c3: the two film pairs are at 48 samples (the lead's B809), the two rough pairs and the seat-angle picture at 24.
+
+One more picture: `c3.rough.seat-angle.proof-light.3x.jpg`, the rough head alone at 6 px/mm, turned 43.7 degrees and seen from 5.4 degrees under the eye line (the seat's angle, STATED by the head's builder from `pipeline/look/bench/donnie_head_pass5/pairs/shots_eyes_at_3x.json`). The light is the head's PROOF light and NOT the game's. The game's light was tried with `node src/world/bench/men.mjs --head <rough glb> --views close --tier rough`; it stopped after 141.6 s with "Men failed: No head's stand-in found for donnie" (the page does not mount the head yet, STATED by the head's builder). No picture of the rough head in the game's light exists.
+
+### The bars in c3, each said (MEASURED numbers from the table above; film / rough)
+
+| Bar | Sheet | c3 | Said |
+|---|---|---|---|
+| 1 strands: grooves per 100 reader px | 16.5 | 22.3 / 21.6 | NOT MET (the start had 22.6; c2 had 19.0 / 13.4; the finer, uneven grooves of c3 count higher) |
+| 1 strands: contrast of the grooves | 18.8 | 7.3 / 6.5 | NOT MET |
+| 1 strands: spread of the spacing (B825 (4)) | 0.49 | 0.45 / 0.48 | within 0.04 of the sheet's (c2 film: 0.58) |
+| 1 strands: spread of the depth | 0.46 | 0.57 / 0.72 | film within 0.11, rough 0.26 over |
+| 2 fringe: locks | 8 STATED by the reader; the tool counts 6 tips on the sheet | 8 locks built; the tool counts 3 / 4 tips | NOT MET by the tool's count: the locks lie against each other and the lower outline shows fewer tips than the sheet's |
+| 2 fringe: tip width 3 mm above the tip | 9.8 mm | 13.0 / 12.4 | rounder than the sheet's by the tool; the start had 3.7 |
+| 3 brows: thickness, median | 18.7 / 22.3 px (left / right of the picture) | film 20.3 / 20.3, rough 17.3 / 19.0 | within 2 px on film, within 3.3 px on rough; the reader's bar was 20 |
+| 3 brows: inner end | 1.2 / 1.5 mm | film 1.8 / 2.0, rough 3.8 / 3.8 | film within 0.6 mm; rough NOT MET (60 points a brow) |
+| 4 crown from the side | 170.0 mm | 176.2 / 176.5 | B825 (2) allows up to 176.0 (F3 wins): NOT MET by 0.2 mm film, 0.5 mm rough. From the front the first row with hair follows F3's 176 |
+| 4 fringe's place | -9.8 mm | -12.2 / -11.7 | 3.1 / 2.5 reader px further forward than the sheet's (the start: 16.1 px further back) |
+| 4 sideburn lock | front 110.4, width 29.3 mm at -12 mm (the lead's number: 28) ; foot -28 | front 108.0 / 109.6, width 25.8 / 24.2, foot -28 / -26 | present; width NOT MET by 3.5 / 5.1 mm; built to the ear as it stands (ear's front MEASURED about 134 mm behind the forehead's front, P3's about 140) |
+
+### What stands open after c3 (STATED by eye on the pictures unless marked)
+
+- Strands: the fine strands are fainter than the sheet's (contrast MEASURED above). On the rough head the grooves read as wide bands and the top and back show flat facets (front, side and seat-angle pictures).
+- Top from the front: a rounder, higher dome than c2's, with a fan toward the middle; the roll's lower edge shows a small pucker in the middle on film and an uneven line on rough.
+- Fringe: 8 leaf locks with strand lines under the roll; from the side they read as thin spikes with gaps between them where P3 has a mass, and one outer lock lies back along the temple.
+- Temple: the strands run down and back on a slant so that the front view reads as F3's (B820); P3's side strands are more level.
+- Crown from the side: higher than P3's with a slight hump near the top.
+- Sideburn lock: a tongue narrower at its foot than P3's.
+- Mullet: the lower locks show a seam where they meet the lump; on rough the tail ends in a few pointed wedges.
+- The film count has no room: hair plus fringe is exactly 10,895 of 10,895 points.
 - UNKNOWN: how any of this reads to the blind reader.
 

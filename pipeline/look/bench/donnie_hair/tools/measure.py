@@ -59,22 +59,27 @@ def grooves(p, z0=135.0, z1=150.0, x0=-50.0, x1=50.0):
     lum = np.asarray(p.im.convert("L").filter(ImageFilter.GaussianBlur(0.3 * px))).astype(float)
     slow = np.asarray(p.im.convert("L").filter(ImageFilter.GaussianBlur(2.5 * px))).astype(float)
     hp = lum - slow
-    counts = []
+    counts = []; gaps = []; depths = []
     for r in range(p.row(z1), p.row(z0), max(1, int(px))):
         s = hp[r, p.col(x0):p.col(x1)]
         if not p.m[r, p.col(x0):p.col(x1)].mean() > 0.9:
             continue
-        sd = s.std(); n = 0; i = 1
+        sd = s.std(); n = 0; i = 1; at = []
         mins = [i for i in range(1, len(s) - 1) if s[i] <= s[i - 1] and s[i] < s[i + 1]]
         for i in mins:
             l = s[max(0, i - int(3 * px)):i].max() if i > 0 else s[i]
             rr = s[i + 1:i + 1 + int(3 * px)].max() if i + 1 < len(s) else s[i]
             if min(l, rr) - s[i] > 0.5 * sd:
-                n += 1
+                n += 1; at.append(i); depths.append(float(min(l, rr) - s[i]))
         counts.append(n)
+        gaps += [float(b - a_) / px for a_, b in zip(at[:-1], at[1:])]
     mm = x1 - x0
     per100 = float(np.mean(counts)) / (mm * FRONT_PX_PER_MM) * 100.0 if counts else None
     return dict(rows=len(counts), groovesAcross100mm=None if not counts else round(float(np.mean(counts)), 1),
+                spacingSpread=None if len(gaps) < 3 else round(float(np.std(gaps) / np.mean(gaps)), 2),
+                spacingMm=None if len(gaps) < 3 else dict(mean=round(float(np.mean(gaps)), 2), p10=round(float(np.percentile(gaps, 10)), 2), p90=round(float(np.percentile(gaps, 90)), 2)),
+                depthSpread=None if len(depths) < 3 else round(float(np.std(depths) / np.mean(depths)), 2),
+                spreadNote="spacingSpread: the spread (standard deviation) of the distance from one counted groove to the next on a row, over its mean, all rows together: 0 = evenly spaced. depthSpread: the same for the grooves' depth (dip under the lower of its two crests)",
                 per100ReaderPx=None if per100 is None else round(per100, 1), contrast=round(float(hp[p.row(z1):p.row(z0), p.col(x0):p.col(x1)].std()), 1),
                 strip=f"z {z0}..{z1} mm over the eye line, x {x0}..{x1} mm; reader px = 2 a mm")
 

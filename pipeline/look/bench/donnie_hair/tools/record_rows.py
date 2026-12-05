@@ -31,6 +31,8 @@ def main():
     fr, sd = ("front",), ("side",)
     row("1 strands: grooves per 100 reader px across the crown", fr + ("grooves", "sheet", "per100ReaderPx"), fr + ("grooves", "mine", "per100ReaderPx"))
     row("1 strands: contrast of the grooves in that strip (spread of brightness, of 255)", fr + ("grooves", "sheet", "contrast"), fr + ("grooves", "mine", "contrast"))
+    row("1 strands: spread of the grooves' spacing over its mean (0 = evenly spaced)", fr + ("grooves", "sheet", "spacingSpread"), fr + ("grooves", "mine", "spacingSpread"))
+    row("1 strands: spread of the grooves' depth over its mean", fr + ("grooves", "sheet", "depthSpread"), fr + ("grooves", "mine", "depthSpread"))
     row("2 fringe: locks counted (tips of the lower outline)", fr + ("fringe", "sheet", "locks"), fr + ("fringe", "mine", "locks"))
     row("2 fringe: tip width 3 mm above the tip, median, mm", fr + ("fringe", "sheet", "medianTipWidthAt3Mm"), fr + ("fringe", "mine", "medianTipWidthAt3Mm"))
     row("2 fringe: tip width 6 mm above the tip, median, mm", fr + ("fringe", "sheet", "medianTipWidthAt6Mm"), fr + ("fringe", "mine", "medianTipWidthAt6Mm"))
