@@ -1,0 +1,199 @@
+{
+ "id": "B12.17",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.B12.m04",
+ "take": "rest.B12.m04.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, courteous] Pleasure doing business.",
+ "scene": {
+  "file": "audio/voice/source/rest.B12.m04.take1.wav",
+  "start": 9.41,
+  "end": 10.8
+ },
+ "seconds": 1.39,
+ "words": {
+  "start": -0.29,
+  "end": 1.15
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "P",
+   "start": 0.04,
+   "end": 0.081
+  },
+  {
+   "c": "l",
+   "start": 0.081,
+   "end": 0.141
+  },
+  {
+   "c": "e",
+   "start": 0.141,
+   "end": 0.181
+  },
+  {
+   "c": "a",
+   "start": 0.181,
+   "end": 0.222
+  },
+  {
+   "c": "s",
+   "start": 0.222,
+   "end": 0.302
+  },
+  {
+   "c": "u",
+   "start": 0.302,
+   "end": 0.322
+  },
+  {
+   "c": "r",
+   "start": 0.322,
+   "end": 0.363
+  },
+  {
+   "c": "e",
+   "start": 0.363,
+   "end": 0.383
+  },
+  {
+   "c": " ",
+   "start": 0.383,
+   "end": 0.423
+  },
+  {
+   "c": "d",
+   "start": 0.423,
+   "end": 0.483
+  },
+  {
+   "c": "o",
+   "start": 0.483,
+   "end": 0.584
+  },
+  {
+   "c": "i",
+   "start": 0.584,
+   "end": 0.604
+  },
+  {
+   "c": "n",
+   "start": 0.604,
+   "end": 0.645
+  },
+  {
+   "c": "g",
+   "start": 0.645,
+   "end": 0.665
+  },
+  {
+   "c": " ",
+   "start": 0.665,
+   "end": 0.725
+  },
+  {
+   "c": "b",
+   "start": 0.725,
+   "end": 0.806
+  },
+  {
+   "c": "u",
+   "start": 0.806,
+   "end": 0.866
+  },
+  {
+   "c": "s",
+   "start": 0.866,
+   "end": 0.907
+  },
+  {
+   "c": "i",
+   "start": 0.907,
+   "end": 0.947
+  },
+  {
+   "c": "n",
+   "start": 0.947,
+   "end": 1.007
+  },
+  {
+   "c": "e",
+   "start": 1.007,
+   "end": 1.027
+  },
+  {
+   "c": "s",
+   "start": 1.027,
+   "end": 1.088
+  },
+  {
+   "c": "s",
+   "start": 1.088,
+   "end": 1.128
+  },
+  {
+   "c": ".",
+   "start": 1.128,
+   "end": 1.128
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pleasure",
+   "start": 0.04,
+   "end": 0.383
+  },
+  {
+   "w": "doing",
+   "start": 0.423,
+   "end": 0.665
+  },
+  {
+   "w": "business.",
+   "start": 0.725,
+   "end": 1.128
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "b9bf514169c6813e",
+  "sound": {
+   "from": 0.03,
+   "to": 1.3
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "Pleasure",
+    "by": 0.33,
+    "timing": -0.29,
+    "tool": 0.04
+   },
+   "end": {
+    "w": "Pleasure",
+    "by": 0.353,
+    "timing": 0.03,
+    "tool": 0.383
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Pleasure"
+  ]
+ }
+}

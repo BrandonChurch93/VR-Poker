@@ -56227,6 +56227,362 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:19 PM MT",
    "file": "out/work/sound/rest-cuts/B7.03.take1/B7.03.wav"
+  },
+  "fa13f98548a5259018bb7d95f6face51509812459916b0f10d3aa54c5165148e:small.en": {
+   "text": "Well, that's the car. Long walk, new guy. Take a peanut for the road. I'll call you a cab. You got cab money? Right. Pleasure doing business.",
+   "words": [
+    {
+     "w": "Well,",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.948
+    },
+    {
+     "w": "that's",
+     "start": 0.7,
+     "end": 1.04,
+     "p": 0.988
+    },
+    {
+     "w": "the",
+     "start": 1.04,
+     "end": 1.18,
+     "p": 0.995
+    },
+    {
+     "w": "car.",
+     "start": 1.18,
+     "end": 1.52,
+     "p": 0.997
+    },
+    {
+     "w": "Long",
+     "start": 2.28,
+     "end": 2.46,
+     "p": 0.992
+    },
+    {
+     "w": "walk,",
+     "start": 2.46,
+     "end": 2.76,
+     "p": 0.991
+    },
+    {
+     "w": "new",
+     "start": 2.96,
+     "end": 3.02,
+     "p": 0.979
+    },
+    {
+     "w": "guy.",
+     "start": 3.02,
+     "end": 3.28,
+     "p": 0.998
+    },
+    {
+     "w": "Take",
+     "start": 3.96,
+     "end": 4.12,
+     "p": 0.991
+    },
+    {
+     "w": "a",
+     "start": 4.12,
+     "end": 4.28,
+     "p": 0.999
+    },
+    {
+     "w": "peanut",
+     "start": 4.28,
+     "end": 4.52,
+     "p": 0.941
+    },
+    {
+     "w": "for",
+     "start": 4.52,
+     "end": 4.78,
+     "p": 0.996
+    },
+    {
+     "w": "the",
+     "start": 4.78,
+     "end": 4.92,
+     "p": 0.997
+    },
+    {
+     "w": "road.",
+     "start": 4.92,
+     "end": 5.18,
+     "p": 0.999
+    },
+    {
+     "w": "I'll",
+     "start": 5.68,
+     "end": 5.88,
+     "p": 0.985
+    },
+    {
+     "w": "call",
+     "start": 5.88,
+     "end": 6.06,
+     "p": 0.998
+    },
+    {
+     "w": "you",
+     "start": 6.06,
+     "end": 6.22,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 6.22,
+     "end": 6.42,
+     "p": 0.998
+    },
+    {
+     "w": "cab.",
+     "start": 6.42,
+     "end": 6.62,
+     "p": 0.97
+    },
+    {
+     "w": "You",
+     "start": 7.12,
+     "end": 7.3,
+     "p": 0.975
+    },
+    {
+     "w": "got",
+     "start": 7.3,
+     "end": 7.42,
+     "p": 0.989
+    },
+    {
+     "w": "cab",
+     "start": 7.42,
+     "end": 7.66,
+     "p": 0.98
+    },
+    {
+     "w": "money?",
+     "start": 7.66,
+     "end": 7.88,
+     "p": 0.998
+    },
+    {
+     "w": "Right.",
+     "start": 8.64,
+     "end": 8.9,
+     "p": 0.924
+    },
+    {
+     "w": "Pleasure",
+     "start": 9.5,
+     "end": 9.76,
+     "p": 0.988
+    },
+    {
+     "w": "doing",
+     "start": 9.76,
+     "end": 10.02,
+     "p": 0.842
+    },
+    {
+     "w": "business.",
+     "start": 10.02,
+     "end": 10.36,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:20 PM MT",
+   "file": "audio/voice/source/rest.B12.m04.take1.wav"
+  },
+  "400ceb732f4fe923ceccf5d93ed484a3f93f1e8064544e0d60949155515be4ed:small.en": {
+   "text": "Well, that's the car. Long walk, new guy. Take a peanut for the road.",
+   "words": [
+    {
+     "w": "Well,",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.938
+    },
+    {
+     "w": "that's",
+     "start": 0.58,
+     "end": 0.96,
+     "p": 0.988
+    },
+    {
+     "w": "the",
+     "start": 0.96,
+     "end": 1.08,
+     "p": 0.997
+    },
+    {
+     "w": "car.",
+     "start": 1.08,
+     "end": 1.44,
+     "p": 0.998
+    },
+    {
+     "w": "Long",
+     "start": 2.2,
+     "end": 2.36,
+     "p": 0.992
+    },
+    {
+     "w": "walk,",
+     "start": 2.36,
+     "end": 2.68,
+     "p": 0.994
+    },
+    {
+     "w": "new",
+     "start": 2.86,
+     "end": 2.94,
+     "p": 0.981
+    },
+    {
+     "w": "guy.",
+     "start": 2.94,
+     "end": 3.18,
+     "p": 0.997
+    },
+    {
+     "w": "Take",
+     "start": 3.84,
+     "end": 4.02,
+     "p": 0.994
+    },
+    {
+     "w": "a",
+     "start": 4.02,
+     "end": 4.18,
+     "p": 0.999
+    },
+    {
+     "w": "peanut",
+     "start": 4.18,
+     "end": 4.44,
+     "p": 0.95
+    },
+    {
+     "w": "for",
+     "start": 4.44,
+     "end": 4.7,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 4.7,
+     "end": 4.82,
+     "p": 0.999
+    },
+    {
+     "w": "road.",
+     "start": 4.82,
+     "end": 5.06,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:20 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.B12.m04.take1/B12.15.wav"
+  },
+  "517daf9405172887a39166f08e7e749f7c62a30f00e05fb11b69fd25bfe6acf9:small.en": {
+   "text": "I'll call you a cab. You got cab money? Right.",
+   "words": [
+    {
+     "w": "I'll",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.965
+    },
+    {
+     "w": "call",
+     "start": 0.26,
+     "end": 0.42,
+     "p": 0.996
+    },
+    {
+     "w": "you",
+     "start": 0.42,
+     "end": 0.58,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 0.58,
+     "end": 0.78,
+     "p": 0.997
+    },
+    {
+     "w": "cab.",
+     "start": 0.78,
+     "end": 1,
+     "p": 0.947
+    },
+    {
+     "w": "You",
+     "start": 1.5,
+     "end": 1.66,
+     "p": 0.978
+    },
+    {
+     "w": "got",
+     "start": 1.66,
+     "end": 1.78,
+     "p": 0.989
+    },
+    {
+     "w": "cab",
+     "start": 1.78,
+     "end": 2.02,
+     "p": 0.981
+    },
+    {
+     "w": "money?",
+     "start": 2.02,
+     "end": 2.24,
+     "p": 0.998
+    },
+    {
+     "w": "Right.",
+     "start": 3,
+     "end": 3.24,
+     "p": 0.91
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:20 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.B12.m04.take1/B12.16.wav"
+  },
+  "b9bf514169c6813e5bcfa6712d0c34c14a301e08a8928f1eb1e7acdf075eadc1:small.en": {
+   "text": "Pleasure doing business.",
+   "words": [
+    {
+     "w": "Pleasure",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.874
+    },
+    {
+     "w": "doing",
+     "start": 0.36,
+     "end": 0.62,
+     "p": 0.879
+    },
+    {
+     "w": "business.",
+     "start": 0.62,
+     "end": 1,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:20 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.B12.m04.take1/B12.17.wav"
   }
  },
  "rows": {
@@ -78744,6 +79100,168 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:19 PM MT"
+  },
+  "B12.15": {
+   "id": "B12.15",
+   "piece": "rest.B12.m04",
+   "take": "rest.B12.m04.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Well, that's the car. Long walk, new guy. Take a peanut for the road.",
+   "cut": {
+    "file": "audio/voice/source/rest.B12.m04.take1.wav",
+    "start": 0.09,
+    "end": 5.42
+   },
+   "sha256": "400ceb732f4fe923",
+   "first": {
+    "model": "small.en",
+    "heard": "Well, that's the car. Long walk, new guy. Take a peanut for the road.",
+    "pass": true,
+    "want": [
+     "well",
+     "thats",
+     "the",
+     "car",
+     "long",
+     "walk",
+     "new",
+     "guy",
+     "take",
+     "a",
+     "peanut",
+     "for",
+     "the",
+     "road"
+    ],
+    "got": [
+     "well",
+     "thats",
+     "the",
+     "car",
+     "long",
+     "walk",
+     "new",
+     "guy",
+     "take",
+     "a",
+     "peanut",
+     "for",
+     "the",
+     "road"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:20 PM MT"
+  },
+  "B12.16": {
+   "id": "B12.16",
+   "piece": "rest.B12.m04",
+   "take": "rest.B12.m04.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I'll call you a cab. You got cab money? Right.",
+   "cut": {
+    "file": "audio/voice/source/rest.B12.m04.take1.wav",
+    "start": 5.64,
+    "end": 9.28
+   },
+   "sha256": "517daf9405172887",
+   "first": {
+    "model": "small.en",
+    "heard": "I'll call you a cab. You got cab money? Right.",
+    "pass": true,
+    "want": [
+     "ill",
+     "call",
+     "you",
+     "a",
+     "cab",
+     "you",
+     "got",
+     "cab",
+     "money",
+     "right"
+    ],
+    "got": [
+     "ill",
+     "call",
+     "you",
+     "a",
+     "cab",
+     "you",
+     "got",
+     "cab",
+     "money",
+     "right"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:20 PM MT"
+  },
+  "B12.17": {
+   "id": "B12.17",
+   "piece": "rest.B12.m04",
+   "take": "rest.B12.m04.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Pleasure doing business.",
+   "cut": {
+    "file": "audio/voice/source/rest.B12.m04.take1.wav",
+    "start": 9.41,
+    "end": 10.8
+   },
+   "sha256": "b9bf514169c6813e",
+   "first": {
+    "model": "small.en",
+    "heard": "Pleasure doing business.",
+    "pass": true,
+    "want": [
+     "pleasure",
+     "doing",
+     "business"
+    ],
+    "got": [
+     "pleasure",
+     "doing",
+     "business"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:20 PM MT"
   }
  }
 }
