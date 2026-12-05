@@ -151,7 +151,11 @@ describe("B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence 
   it("Sal and Donnie never play the same laugh row twice running; a man with 0 shipped laugh rows smiles instead", () => {
     // 1) When Donnie has 0 shipped laugh rows, he smiles instead and speaks no row.
     {
-      const noDonnieLaughs = (id: string) => (id.startsWith("F1.3") ? undefined : manifestSeconds(id));
+      // B964 (1): hide all Donnie laugh rows (F1.* and wordless laugh cues such as B6.r01/C10.r01/D1.r02 that ship their own files per kit/11-TALK.md:181).
+      const donnieLaughIds = new Set(
+        SCRIPT_LINES.filter((r) => r.speaker === "Donnie" && (r.id.startsWith("F1.") || r.kind === "cue")).map((r) => r.id),
+      );
+      const noDonnieLaughs = (id: string) => (donnieLaughIds.has(id) ? undefined : manifestSeconds(id));
       const { engine } = makeWorld({ lineSeconds: noDonnieLaughs });
       advanceToCalm(engine);
       const w = engine.world;
@@ -260,16 +264,18 @@ describe("B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence 
       }
     }
 
-    // Also verify sound_id forwarding explicitly when the named F1 row IS shipped (e.g. G5.r01 -> F1.03, B6.r01 -> F1.31, C10.r01 -> F1.32).
-    const withSoundBranchF1 = (id: string) =>
-      id === "F1.03" || id === "F1.31" || id === "F1.32" ? 1.5 : manifestSeconds(id);
+    // B964 (1): per kit/11-TALK.md:181, a cue with its own shipped file (e.g. B6.r01, C10.r01, D1.r02) plays its own id;
+    // when its own file is absent and its named sound_id IS shipped, it forwards to sound_id.
     for (const [cueId, soundId] of [
       ["G5.r01", "F1.03"],
       ["B6.r01", "F1.31"],
       ["D1.r02", "F1.31"],
       ["C10.r01", "F1.32"],
     ] as const) {
-      const { engine } = makeWorld({ lineSeconds: withSoundBranchF1 });
+      // (a) With cue's own file absent and sound_id shipped, forwards to sound_id.
+      const onlySoundId = (id: string) =>
+        id === cueId ? undefined : id === soundId ? 1.5 : manifestSeconds(id);
+      const { engine } = makeWorld({ lineSeconds: onlySoundId });
       advanceToCalm(engine);
       const w = engine.world;
       w.talk.speaking = [];
@@ -280,7 +286,23 @@ describe("B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence 
         engine.step(1);
         for (const l of w.talk.started) started.push(l.lineId);
       }
-      expect(started, `${cueId} should play shipped sound_id ${soundId}`).toContain(soundId);
+      expect(started, `${cueId} without own file should forward to shipped sound_id ${soundId}`).toContain(soundId);
+
+      // (b) When the cue ships its own file, it plays its own id rather than sound_id.
+      const withOwnFile = (id: string) =>
+        id === cueId || id === soundId ? 1.5 : manifestSeconds(id);
+      const { engine: ownEngine } = makeWorld({ lineSeconds: withOwnFile });
+      advanceToCalm(ownEngine);
+      const ow = ownEngine.world;
+      ow.talk.speaking = [];
+      ow.talk.coming = [];
+      sayLine(ow, cueId);
+      const ownStarted: string[] = [];
+      for (let i = 0; i < 15; i++) {
+        ownEngine.step(1);
+        for (const l of ow.talk.started) ownStarted.push(l.lineId);
+      }
+      expect(ownStarted, `${cueId} with own shipped file should play ${cueId}`).toContain(cueId);
     }
   });
 });
