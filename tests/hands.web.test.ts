@@ -25,6 +25,9 @@ const BEFORE: Record<string, { fan: number; chip: number }> = {
   "left rough": { fan: 17.61, chip: 20.3 }, "right rough": { fan: 16.57, chip: 19.9 },
   "left film": { fan: 10.6, chip: 20.16 }, "right film": { fan: 10.59, chip: 20.15 },
 };
+/** Ruling B1138 (2): the rough clay cut again with the skin's weights held. On the rough hand the fan's and the chip's
+ *  longest stretch were 17.61 and 20.30 mm (left), 16.57 and 19.64 mm (right): an edge passed a finger's first bone whole. */
+const ROUGH_AFTER_THE_RECUT_MM = 12;
 const g = globalThis as Record<string, unknown>;
 const had = { self: g.self, createImageBitmap: g.createImageBitmap };
 beforeAll(() => {
@@ -105,6 +108,10 @@ describe("the web between the palm and the thumb's root does not tear (ruling B1
       expect(gl.most).toBeLessThan(30);
       expect(f.most, "the fan's longest stretch against before the mend").toBeLessThanOrEqual(BEFORE[`${side} ${tier}`]!.fan + 0.005);
       expect(ch.most, "the chip's longest stretch against before the mend").toBeLessThanOrEqual(BEFORE[`${side} ${tier}`]!.chip + 0.005);
+      if (tier === "rough") {
+        expect(f.most, "the rough fan's longest stretch after the re-cut").toBeLessThan(ROUGH_AFTER_THE_RECUT_MM);
+        expect(ch.most, "the rough chip's longest stretch after the re-cut").toBeLessThan(ROUGH_AFTER_THE_RECUT_MM);
+      }
     });
   }
 });

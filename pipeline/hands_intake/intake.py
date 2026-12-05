@@ -459,6 +459,7 @@ def write_rough(template_path, side, out_path, P, N, UV, F, J, W, src_g, src_mat
         fpart = old["PART"][old["F"]].max(axis=1)
         budget = int((fpart == 0).sum())
         Fs = simplify(P, UV, F, budget, skin=(J, W)) if len(F) > budget else F
+        Fs, folded = mend_against(P, N, Fs)
         Fs, Ps, Ns, UVs, Js, Ws = compact(Fs, P, N, UV, J, W)
         clay_uv = old["UV"][old["PART"] == 0]
         lo, hi = (np.array(shared["lo"]), np.array(shared["hi"])) if shared else (clay_uv.min(axis=0), clay_uv.max(axis=0))
@@ -484,7 +485,7 @@ def write_rough(template_path, side, out_path, P, N, UV, F, J, W, src_g, src_mat
             "WEIGHTS_0": add_accessor(j, arrays, allW.astype(np.float32), "VEC4", 34962)},
             "indices": add_accessor(j, arrays, allF.astype(np.uint32 if len(allP) > 65535 else np.uint16).reshape(-1), "SCALAR", 34963), "material": mesh["primitives"][0]["material"]}
         mesh["primitives"] = [prim]
-        rep[mesh_name] = {"clayTriangles": int(len(Fs)), "builtClayTriangles": budget, "triangles": int(len(allF)), "points": int(len(allP))}
+        rep[mesh_name] = {"clayTriangles": int(len(Fs)), "builtClayTriangles": budget, "triangles": int(len(allF)), "points": int(len(allP)), "foldedOver": folded}
     if shared:
         for im in j["images"]:
             if im.get("name") in shared["pictures"]:
@@ -503,16 +504,67 @@ def write_rough(template_path, side, out_path, P, N, UV, F, J, W, src_g, src_mat
     return rep
 
 
+SKIN_ATTR = "3"   # ruling B1138, 2: the simplifier holds the skin's weights beside the UVs, each with this weight (0: not held)
+
+
 def simplify(P, UV, F, target_tris, skin=None):
-    """meshoptimizer's simplifier (node_modules), the UVs held as attributes. Returns the kept triangles."""
+    """meshoptimizer's simplifier (node_modules), the UVs held as attributes, and the skin's weights too, so that
+    points stay where the weights change (across the fingers' joints): without them the rough hand had no point on a
+    finger's back between the knuckle and the far side of the middle joint. Returns the kept triangles."""
     with tempfile.TemporaryDirectory() as d:
         P.astype(np.float32).tofile(d + "/p.bin"); UV.astype(np.float32).tofile(d + "/uv.bin"); F.astype(np.uint32).tofile(d + "/f.bin")
-        if skin is not None and float(os.environ.get("SKIN_ATTR", "0")) > 0:
+        held = os.environ.get("SKIN_ATTR", SKIN_ATTR)
+        if skin is not None and float(held) > 0:
             used = np.unique(skin[0][skin[1] > 0.02]); wd = dense(skin[0], skin[1], int(skin[0].max()) + 1)[:, used]
             if wd.shape[1] > 30: raise SystemExit("intake: more than 30 bones carry weight")
             wd.astype(np.float32).tofile(d + "/w.bin")
-        subprocess.run(["node", os.path.join(HERE, "simplify.mjs"), d, str(int(target_tris))], check=True)
+        subprocess.run(["node", os.path.join(HERE, "simplify.mjs"), d, str(int(target_tris))], check=True, env={**os.environ, "SKIN_ATTR": held})
         return np.fromfile(d + "/out.bin", dtype=np.uint32).reshape(-1, 3).astype(np.int64)
+
+
+def against(P, N, F):
+    """The triangles that face against their own points' normals (seen from outside they show their back), and the
+    slivers of next to no area."""
+    fn = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]); area = np.linalg.norm(fn, axis=1) / 2
+    fn = fn / np.maximum(2 * area[:, None], 1e-20)
+    d = (fn[:, None, :] * N[F]).sum(axis=2).mean(axis=1)
+    return (d < 0.15) | (area < 1e-9)
+
+
+def mend_against(P, N, F):
+    """The simplifier leaves a few triangles folded over (their back to the eye: a dark fleck). Each is taken out by
+    drawing its shortest edge together, both sides of a sheet's border going along; a pull is kept only if fewer
+    triangles face against their points afterwards."""
+    _, pos = np.unique(np.round(P * 1e7).astype(np.int64), axis=0, return_inverse=True); pos = pos.reshape(-1)
+    F = F.copy(); before = int(against(P, N, F).sum()); pulls = 0
+    for _ in range(40):
+        bad = np.where(against(P, N, F))[0]
+        if not len(bad): break
+        done = False
+        for t in bad:
+            tri = F[t]
+            cand = sorted(((np.linalg.norm(P[tri[i]] - P[tri[j]]), int(tri[i]), int(tri[j])) for i in range(3) for j in range(3) if i != j), key=lambda c: c[0])
+            for _, u, v in cand:
+                # every point on u's place goes to the point on v's place that it shares a triangle with
+                re = np.arange(len(P)); ok = True
+                for pnt in np.where(pos == pos[u])[0]:
+                    around = np.unique(F[(F == pnt).any(axis=1)])
+                    q = [x for x in around if pos[x] == pos[v]]
+                    if not len(around): continue
+                    if len(q) != 1: ok = False; break
+                    re[pnt] = q[0]
+                if not ok: continue
+                F2 = re[F]; pp = pos[F2]
+                F2 = F2[(pp[:, 0] != pp[:, 1]) & (pp[:, 1] != pp[:, 2]) & (pp[:, 0] != pp[:, 2])]
+                if int(against(P, N, F2).sum()) < len(bad):
+                    F = F2; pulls += 1; done = True; break
+            if done: break
+        if not done: break
+    # what no pull mends: a triangle lying folded over its neighbour is turned to face out (it lies on the surface)
+    fn = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]); fn = fn / np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-20)
+    back = ((fn[:, None, :] * N[F]).sum(axis=2) < 0).all(axis=1)
+    F[back] = F[back][:, ::-1]
+    return F, {"facingAgainstTheirPointsBefore": before, "edgesDrawnTogether": pulls, "turnedToFaceOut": int(back.sum()), "after": int(against(P, N, F).sum())}
 
 
 def compact(F, *arrs):
@@ -729,9 +781,10 @@ def main():
         g3 = Glb(path)
         return {im.get("name"): hashlib.sha256(bytes(g3.view(im["bufferView"]))).hexdigest() for im in g3.json.get("images", [])}
     first, second = pictures(rep["rough"][a.side]["file"]), pictures(rep["rough"][other]["file"])
-    same = sorted(n for n, h in second.items() if first.get(n) == h)
+    both = sorted(n for n in second if n in first)   # a picture only one hand has (the watch's dial) is not a sheet
+    same = sorted(n for n in both if first[n] == second[n])
     rep["oneSetOfSheets"] = {"picturesOfTheOtherSide": len(second), "theSameBytesAsTheFirstSide": same, "sha256": {n: second[n][:16] for n in sorted(second)}}
-    bar(f"one set of sheets: each of the {other} rough file's {len(second)} pictures is the {a.side}'s bytes", len(same) == len(second), len(same))
+    bar(f"one set of sheets: each of the {len(both)} pictures both rough files carry is the same bytes", len(same) == len(both), len(same))
     rep["bars"] = bars
     rep["notMeasuredHere"] = "the three grips' gaps within 2 mm of today's: prove.mts, by the page's own poser"
     if a.report:

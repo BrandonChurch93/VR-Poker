@@ -45,9 +45,16 @@ numbers are read.
    same for the other side, mirrored in x with the winding turned. ONE SET OF SHEETS (ruling B1043, 3): the first
    side's rough file paints the three sheets; the other side's rough file is given the same bytes and its clay is
    laid on the same place of the sheet, so the page holds one set for both hands (`src/hands/built.ts`). The tool
-   says PASS or MISS on it. A TRIAL, OFF (ruling B1088, 3, not yet ruled): with `SKIN_ATTR=<weight>` in the
-   environment the simplifier holds the skin's weights as attributes beside the UVs, so the rough hand keeps points
-   where the weights change (across the fingers' joints) at the same count of triangles.
+   says PASS or MISS on it (of the pictures both files carry; the watch's dial is the left's alone).
+   THE SKIN'S WEIGHTS HELD (ruling B1138, 2): the simplifier holds the skin's weights as attributes beside the UVs
+   (`SKIN_ATTR` in intake.py, 3; `SKIN_ATTR=0` in the environment turns it off), so the rough hand keeps points
+   where the weights change, across the fingers' joints. Without it one straight edge ran from the knuckle past the
+   middle joint and a bent finger drew a tooth on the outline. The few triangles the simplifier leaves folded over
+   are then taken out (`mend_against`). The BUILT rough hand's clay was cut again the same way by `recut.py`, which
+   keeps the built sheets: each point takes its place on them from the old rough clay. It is run once on the built
+   files; `pipeline/blender/hands/build_hands.py` does not hold it. Where a collapse leaves an edge with the thumb's
+   weight stepping by over a half across it, `recut.py` runs the web's mend (`web.py`) on the cut clay (the right
+   hand: 1 edge, 0 after, the most step 0.422).
 7. Measures against the bars of B1033 (3e) and prints PASS or MISS with each number. `prove.mts` poses the old and
    the new file by the page's own loader and poser (the bones as they lie, the fan of five, a glass wrapped, a chip
    pinched) and prints how far the new skin is from the old and how far each grip's gap moved.
