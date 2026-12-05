@@ -23544,6 +23544,210 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:38 AM MT",
    "file": "out/work/sound/rest-cuts/B1.15.take1/B1.15.wav"
+  },
+  "7974f3852cfe23f144413677ef002cf69cace7f3f02d1f868894103c2defd949:small.en": {
+   "text": "You believe me, right pal? He believes me, I can tell. He's got honest eyes.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.913
+    },
+    {
+     "w": "believe",
+     "start": 0.36,
+     "end": 0.68,
+     "p": 0.971
+    },
+    {
+     "w": "me,",
+     "start": 0.68,
+     "end": 0.98,
+     "p": 0.998
+    },
+    {
+     "w": "right",
+     "start": 1.06,
+     "end": 1.3,
+     "p": 0.989
+    },
+    {
+     "w": "pal?",
+     "start": 1.3,
+     "end": 1.56,
+     "p": 0.54
+    },
+    {
+     "w": "He",
+     "start": 2.14,
+     "end": 2.3,
+     "p": 0.978
+    },
+    {
+     "w": "believes",
+     "start": 2.3,
+     "end": 2.6,
+     "p": 0.987
+    },
+    {
+     "w": "me,",
+     "start": 2.6,
+     "end": 2.9,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 3.08,
+     "end": 3.2,
+     "p": 0.984
+    },
+    {
+     "w": "can",
+     "start": 3.2,
+     "end": 3.36,
+     "p": 0.996
+    },
+    {
+     "w": "tell.",
+     "start": 3.36,
+     "end": 3.62,
+     "p": 0.999
+    },
+    {
+     "w": "He's",
+     "start": 3.98,
+     "end": 4.14,
+     "p": 0.989
+    },
+    {
+     "w": "got",
+     "start": 4.14,
+     "end": 4.3,
+     "p": 0.997
+    },
+    {
+     "w": "honest",
+     "start": 4.3,
+     "end": 4.6,
+     "p": 0.989
+    },
+    {
+     "w": "eyes.",
+     "start": 4.6,
+     "end": 4.92,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:39 AM MT",
+   "file": "audio/voice/source/rest.D3.m06.take1.wav"
+  },
+  "2a19f66f1f9cac945b9fdfd40e9c6adae8b56903d16e8d10c3584eb4a7ddf386:small.en": {
+   "text": "You believe me, right pal?",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.874
+    },
+    {
+     "w": "believe",
+     "start": 0.34,
+     "end": 0.66,
+     "p": 0.934
+    },
+    {
+     "w": "me,",
+     "start": 0.66,
+     "end": 0.96,
+     "p": 0.998
+    },
+    {
+     "w": "right",
+     "start": 1.08,
+     "end": 1.28,
+     "p": 0.99
+    },
+    {
+     "w": "pal?",
+     "start": 1.28,
+     "end": 1.52,
+     "p": 0.609
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:39 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D3.m06.take1/D3.27.wav"
+  },
+  "88f3dc8fd5f042aa53a633fd59124f46ddd73d474bf89b1207292f6faf9c2d83:small.en": {
+   "text": "He believes me, I can tell. He's got honest eyes.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.929
+    },
+    {
+     "w": "believes",
+     "start": 0.2,
+     "end": 0.5,
+     "p": 0.986
+    },
+    {
+     "w": "me,",
+     "start": 0.5,
+     "end": 0.78,
+     "p": 0.998
+    },
+    {
+     "w": "I",
+     "start": 0.94,
+     "end": 1.06,
+     "p": 0.981
+    },
+    {
+     "w": "can",
+     "start": 1.06,
+     "end": 1.22,
+     "p": 0.996
+    },
+    {
+     "w": "tell.",
+     "start": 1.22,
+     "end": 1.5,
+     "p": 0.999
+    },
+    {
+     "w": "He's",
+     "start": 1.88,
+     "end": 2.02,
+     "p": 0.993
+    },
+    {
+     "w": "got",
+     "start": 2.02,
+     "end": 2.18,
+     "p": 0.998
+    },
+    {
+     "w": "honest",
+     "start": 2.18,
+     "end": 2.48,
+     "p": 0.984
+    },
+    {
+     "w": "eyes.",
+     "start": 2.48,
+     "end": 2.8,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:39 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D3.m06.take1/D3.30.wav"
   }
  },
  "rows": {
@@ -32483,6 +32687,108 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:38 AM MT"
+  },
+  "D3.27": {
+   "id": "D3.27",
+   "piece": "rest.D3.m06",
+   "take": "rest.D3.m06.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "You believe me, right, pal?",
+   "cut": {
+    "file": "audio/voice/source/rest.D3.m06.take1.wav",
+    "start": 0.01,
+    "end": 1.85
+   },
+   "sha256": "2a19f66f1f9cac94",
+   "first": {
+    "model": "small.en",
+    "heard": "You believe me, right pal?",
+    "pass": true,
+    "want": [
+     "you",
+     "believe",
+     "me",
+     "right",
+     "pal"
+    ],
+    "got": [
+     "you",
+     "believe",
+     "me",
+     "right",
+     "pal"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:39 AM MT"
+  },
+  "D3.30": {
+   "id": "D3.30",
+   "piece": "rest.D3.m06",
+   "take": "rest.D3.m06.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "He believes me, I can tell. He's got honest eyes.",
+   "cut": {
+    "file": "audio/voice/source/rest.D3.m06.take1.wav",
+    "start": 2.13,
+    "end": 5.25
+   },
+   "sha256": "88f3dc8fd5f042aa",
+   "first": {
+    "model": "small.en",
+    "heard": "He believes me, I can tell. He's got honest eyes.",
+    "pass": true,
+    "want": [
+     "he",
+     "believes",
+     "me",
+     "i",
+     "can",
+     "tell",
+     "hes",
+     "got",
+     "honest",
+     "eyes"
+    ],
+    "got": [
+     "he",
+     "believes",
+     "me",
+     "i",
+     "can",
+     "tell",
+     "hes",
+     "got",
+     "honest",
+     "eyes"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:39 AM MT"
   }
  }
 }
