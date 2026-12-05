@@ -867,6 +867,14 @@ def lay_piece(skin, spec, nu, nv):
     us = np.linspace(0, seg[-1], nu)
     cx, cz = np.interp(us, seg, line[:, 0]), np.interp(us, seg, line[:, 1])
     hh = np.interp(us, seg, half)
+    if spec.get("roundCornersMm"):
+        # the drawn line is made of straight runs; at each corner the points on the inside of the bend would pile on
+        # each other. Round the corners: every place on the line becomes the mean of the places near it.
+        step = seg[-1] / (nu - 1)
+        k = max(1, int(round(3 * spec["roundCornersMm"] / step)))
+        g = np.exp(-0.5 * (np.arange(-k, k + 1) * step / spec["roundCornersMm"]) ** 2); g /= g.sum()
+        ext = lambda a: np.r_[2 * a[0] - a[k:0:-1], a, 2 * a[-1] - a[-2:-k - 2:-1]]
+        cx, cz = np.convolve(ext(cx), g, mode="valid"), np.convolve(ext(cz), g, mode="valid")
     tx, tz = np.gradient(cx), np.gradient(cz)
     tl = np.hypot(tx, tz); nx, nz = -tz / tl, tx / tl
     verts, binds = [], []
