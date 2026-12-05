@@ -1,6 +1,9 @@
 """One measuring step (B490): a generated shape of Vince's head placed in my head's frame by marked points, then
 (a) each head's outline against the sheet (F2 from the front, P2 from the side) by one rule, (b) my head against the
-generated surface by region. Changes nothing in the head. Usage: measure.py <generated.glb> <my head.glb> <out dir>"""
+generated surface by region. Changes nothing in the head.
+BOTH HEADS ARE DRAWN FLAT HERE (no camera). The proof's camera shows what lies behind the face 4 to 7 % narrower, so the
+front rows of this table over-read the head's width: for a pair beside F2 use outline_picture.py or outline_camera.py.
+ Usage: measure.py <generated.glb> <my head.glb> <out dir>"""
 import sys, json, numpy as np
 import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from load import mine, gen

@@ -67,7 +67,7 @@
   "ears": {
     "note": "sheet: the ear on P2 as [front, back] y and [lobe, top] z, mm, read off a COPY with a grid. The template's ear is stretched from its lobe (tall) and its back edge (wide) and stood out from the head by standOffM at its rim. fromXM: the ear is the skin that stands this far from the middle inside the box.",
     "sheet": {"yM": [0.105, 0.178], "zM": [-0.081, 0.018]},
-    "box": {"y": [0.085, 0.205], "z": [-0.105, 0.05]}, "fromXM": [0.110, 0.120], "lobeZM": -0.082, "backYM": 0.177, "tall": 1.37, "wide": 1.12, "standOffM": 0.013
+    "box": {"y": [0.085, 0.205], "z": [-0.105, 0.05]}, "fromXM": [0.110, 0.120], "lobeZM": -0.082, "backYM": 0.177, "tall": 1.37, "wide": 1.12, "standOffM": 0.013, "lowOutM": 0.004, "lowZM": [-0.01, -0.045], "lowNote": "MEASURED Dec 5 on the proof picture: the ears' lower halves stood 2.5 to 4.9 mm inside F2's at rows 430 to 490; they stand out lowOutM further, in full under lowZM[1], not at all over lowZM[0]"
   },
   "thumbMarks": {"count": 46, "seed": 7, "radiusM": [0.007, 0.013], "depthM": [0.00035, 0.0008]},
   "brows": {
@@ -84,7 +84,7 @@
     "frontUntilYM": [0.03, 0.085],
     "earBox": {"xOver": 0.116, "y": [0.095, 0.195], "z": [-0.1, 0.03]},
     "axisYZM": [0.135, -0.05], "sideFromZM": 0.03, "strandPitchM": 0.0085, "columnsAStrand": 2, "rowStepDeg": 5, "frontRollDeg": [37, 68], "rowStepFrontDeg": 3, "seed": 11, "grooveDepthM": 0.0032, "grooveDark": 0.6, "crestLight": 0.25, "wander": 0.35,
-    "frontWiden": 1.06, "frontWidenNote": "MEASURED Dec 4: with the outline at F2's own width the hair in the proof (camera 2.57 m off, the hair 100 mm behind the eyes) stood 8 px inside F2's at the brows; the outline is widened by this so the picture matches", "thickMostM": 0.046, "thickSideM": 0.024, "thickLeastM": 0.005, "edgeM": 0.007, "lipM": 0.006, "tuckM": 0.0015
+    "frontWiden": 1.06, "frontWidenNote": "MEASURED Dec 4: with the outline at F2's own width the hair in the proof (camera 2.57 m off, the hair 100 mm behind the eyes) stood 8 px inside F2's at the brows; the outline is widened by this so the picture matches", "topLift": {"share": 0.026, "fromSin": 0.45, "fullSin": 0.85, "note": "MEASURED Dec 5 by the outline rule on the proof picture: the hair's top stood 12 px (7.3 mm) under F2's. The profile's radius about the ear line grows by share where the ray points up (none where its sine is under fromSin, all over fullSin). The cost, MEASURED: from the side the top then stands 3.6 to 5.8 mm over P2's, where it lay within 1 mm; the two sheets do not agree on the top's height through the proof's cameras."}, "crownWiden": {"share": 0.10, "fromShare": [0.62, 0.84], "untilShare": [0.86, 0.96], "note": "F2's crown has square shoulders: the front outline's width grows by share between these shares of the way from the ear line to the top"}, "thickMostM": 0.046, "thickSideM": 0.024, "thickLeastM": 0.005, "edgeM": 0.007, "lipM": 0.006, "tuckM": 0.0015
   },
   "maps": {
     "note": "the fine tool work, as pictures written by maps.py: a normal map and a colour map for the skin (the face from the front over box, metres; a point behind behindYM is put on the flat margin), and a tiling normal map of comb lines for the hair. Every groove above also gets a sharp bed here (coreWideMm, coreDeepMm at a groove 4 mm deep or more); lines: more creases that are only in the pictures, [x, z] mm as the grooves, mirrored unless both is false.",

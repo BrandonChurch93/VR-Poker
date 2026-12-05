@@ -698,6 +698,8 @@ ear_before = {"yM": [float(V[we > 0.6, 1].min()), float(V[we > 0.6, 1].max())], 
 V[:, 2] = EA["lobeZM"] + (V[:, 2] - EA["lobeZM"]) * (1 + (EA["tall"] - 1) * we)
 V[:, 1] = EA["backYM"] + (V[:, 1] - EA["backYM"]) * (1 + (EA["wide"] - 1) * we)
 V[:, 0] += np.sign(V[:, 0]) * EA["standOffM"] * smooth(EA["fromXM"][0], ear_before["outM"], np.abs(V[:, 0])) * (we > 0)
+# the ear's lower half and lobe stand out a little further still (lowOutM, full under lowZM[1], none over lowZM[0])
+V[:, 0] += np.sign(V[:, 0]) * EA["lowOutM"] * we * smooth(EA["lowZM"][0], EA["lowZM"][1], V[:, 2])
 REC["ears"] = {"before": ear_before, "after": {"yM": [float(V[we > 0.6, 1].min()), float(V[we > 0.6, 1].max())], "zM": [float(V[we > 0.6, 2].min()), float(V[we > 0.6, 2].max())], "outM": float(np.abs(V[we > 0.6, 0]).max())},
                "sheet": EA["sheet"]}
 lap("sculpt")
@@ -1230,6 +1232,9 @@ th_o = np.degrees(np.arctan2(OP[:, 1] - Ch[2], -(OP[:, 0] - Ch[1])))
 th_o = np.where(th_o < -90, th_o + 360, th_o)
 r_o = np.hypot(OP[:, 1] - Ch[2], OP[:, 0] - Ch[1])
 o = np.argsort(th_o); th_o, r_o = th_o[o], r_o[o]
+# the top, lifted (sculpt.json hair.topLift): the profile's radius grows by a share where the ray points up
+TL = Hh["topLift"]
+r_o = r_o * (1 + TL["share"] * smooth(TL["fromSin"], TL["fullSin"], np.sin(np.radians(th_o))))
 FZ = D["hair_front_zw"].astype(float)
 fz, fw = FZ[::-1, 0], FZ[::-1, 1] * Hh["frontWiden"]                              # rising height
 crown_f = float(fz.max())
@@ -1241,6 +1246,8 @@ for _ in range(6):
     xs[1:-1] = (xs[:-2] + 2 * xs[1:-1] + xs[2:]) / 4
 xs[-1] = 0.0
 ss = (zs - Ch[2]) / (crown_f - Ch[2])                           # the share of the way from the axis to the crown
+CW = Hh["crownWiden"]                                           # the crown, widened between two shares of that way
+xs = xs * (1 + CW["share"] * smooth(CW["fromShare"][0], CW["fromShare"][1], ss) * smooth(CW["untilShare"][1], CW["untilShare"][0], ss))
 arc = np.r_[0, np.cumsum(np.hypot(np.diff(xs), np.diff(zs)))]
 n_half = int(round(arc[-1] / Hh["strandPitchM"])) * Hh["columnsAStrand"]
 arc_c = np.linspace(arc[-1], 0, n_half + 1)                      # from the crown out to the side
@@ -1366,7 +1373,7 @@ shade = np.where(col_of % Hh["columnsAStrand"] == 0, 1 - Hh["grooveDark"] * e * 
 hair_uv = np.c_[gjj / (Hh["columnsAStrand"] * SC["maps"]["hair"]["tileStrands"]), gth / 40.0][used.reshape(-1)]      # across the strands, along them
 add_part(hv, hf, "hair", np.clip(np.asarray(COL["hair"])[None] * shade[used.reshape(-1), None], 0, 1), None, hair_uv)
 REC["hair"] = {"points": int(len(hv)), "faces": len(hf), "strands": int(okc.sum() // Hh["columnsAStrand"]), "rowsRoundTheTurn": nrow, "edgePointsSlidToTheHairline": slid, "pointsDrawnUpToTheLip": len(lipped),
-               "widestM": float(np.abs(hv[:, 0]).max()), "topM": float(hv[:, 2].max()), "backM": float(hv[:, 1].max()), "sheetTopM": crown_f, "sheetSideHalfWidthM": w_side}
+               "widestM": float(np.abs(hv[:, 0]).max()), "topM": float(hv[:, 2].max()), "pointsHeldByThickMost": int(((table(Ro_tab, gth, gjj) - Rs) > tmax)[used.reshape(-1)].sum()), "backM": float(hv[:, 1].max()), "sheetTopM": crown_f, "sheetSideHalfWidthM": w_side}
 # the scalp wholly under the hair is taken out of the skin (it is never seen and costs points)
 under = np.zeros(len(V), dtype=bool); under[sk_i] = sd[sk_i] > 0.012
 polys = [p for p in polys if not all(under[i] for i in p)]
