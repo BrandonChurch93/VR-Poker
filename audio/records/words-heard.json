@@ -18062,6 +18062,66 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:36 AM MT",
    "file": "out/work/sound/rest-cuts/A6.58.take1/A6.58.wav"
+  },
+  "35dc864591c94de92b5b36ec5877d54e861833f69de95b9ebceb38f7aa781cfd:small.en": {
+   "text": "Nothing. Nothing.",
+   "words": [
+    {
+     "w": "Nothing.",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.761
+    },
+    {
+     "w": "Nothing.",
+     "start": 1.44,
+     "end": 1.66,
+     "p": 0.963
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:37 AM MT",
+   "file": "audio/voice/source/A9.03.take1.wav"
+  },
+  "1c0f6529b104dadbac0ed48250c369dfa40b779c485a872eda01571e90aad0a0:small.en": {
+   "text": "Nothing. Nothing.",
+   "words": [
+    {
+     "w": "Nothing.",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.692
+    },
+    {
+     "w": "Nothing.",
+     "start": 1.32,
+     "end": 1.5,
+     "p": 0.967
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:37 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.03.take1/A9.03.wav"
+  },
+  "1c0f6529b104dadbac0ed48250c369dfa40b779c485a872eda01571e90aad0a0:medium.en": {
+   "text": "Nothing. Nothing.",
+   "words": [
+    {
+     "w": "Nothing.",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.813
+    },
+    {
+     "w": "Nothing.",
+     "start": 1.32,
+     "end": 1.56,
+     "p": 0.973
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:37 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.03.take1/A9.03.wav"
   }
  },
  "rows": {
