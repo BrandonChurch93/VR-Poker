@@ -1,0 +1,51 @@
+{
+ "what": "The game's own still from the player's seat (node tools/still.mjs --tier rough --preset hand.before-draw, view eyes, frame 33, seed 1987, 2720x1530, one sample), drawn three times with only the words `castShadow` of Donnie's rough head file changed. LEFT: all four meshes say true. RIGHT: head true; mouth, eyeball_L, eyeball_R false (the file of 997bbba8). The picture holds each still at half size; the counts below are on the full-size stills.",
+ "drawnFrom": "the join's tip 74500a2db720d76a564f294e752d58a352377919 (origin/agent/whole-game) in a separate checkout, with public/assets/men/donnie-head.film.glb and .rough.glb of 997bbba8026998b0b6783647cdb752d6dfbbe706 laid in; the tool's own record names it 74500a2d+changes for that reason. Not a proof of the head's look: no file of my folder was changed to draw it.",
+ "headFiles": {
+  "headOnlyCasts_sha256": "69c4ddda0df23aca2839c1dedd5edbc79fcfeeee7eadd7e2960f8a61f101befa",
+  "allFourCast_sha256": "d7e1a360a77d91d331b86318b6c26661b721463da7c98ef1b352004c87647763",
+  "noneCasts_sha256": "f2aab40b9c72ff902027ebe0711dc0eefa2a14c1d6ef6f129b6552d219e7ec70",
+  "howTheOtherTwoWereMade": "the same bytes with the word castShadow set on every mesh and node in the file's JSON; nothing else differs"
+ },
+ "measured": {
+  "pixelsThatDiffer_allFour_vs_headOnly": {
+   "wholeFrame": 0,
+   "onTheTable": 0,
+   "onHisBody": 0,
+   "worstChannelDifferenceOf255": 0
+  },
+  "pixelsThatDiffer_noneCasts_vs_headOnly": {
+   "wholeFrame": 0,
+   "worstChannelDifferenceOf255": 0
+  },
+  "drawsOfOneSample": {
+   "allFourCast": 129,
+   "headOnlyCasts": 129,
+   "noneCasts": 129
+  },
+  "trianglesOfOneSample": {
+   "allFourCast": 209716,
+   "headOnlyCasts": 209716,
+   "noneCasts": 209716
+  },
+  "shadowDrawsSavedAtThisMoment": 0
+ },
+ "reading": "At this moment no mesh of his head is drawn in the lamp's shadow pass whatever the file says: the count of draws and of triangles is the same with four, one or no mesh casting, and no pixel differs. The page's count of draws holds the lamp's shadow pass (STATED, src/capture/gamescene.ts).",
+ "stated": "config/look.json gives the live lamp a cone of 38 degrees with shadow focus 0.95; that his head stands outside that cone is my reading of the counts, not a measured angle.",
+ "unknown": [
+  "any other moment: his head leaning toward the table (the laugh's dip), the lamp swinging",
+  "the film tier",
+  "a headset: these stills are the workspace's desktop browser drawing in software"
+ ],
+ "sizes": {
+  "fullStill": [
+   2720,
+   1530
+  ],
+  "eachHalfHere": [
+   1360,
+   765
+  ],
+  "gapPx": 12
+ }
+}
