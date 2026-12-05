@@ -8940,6 +8940,94 @@
     ]
    }
   },
+  "A12.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A12.02",
+     "seconds": 4.55,
+     "loop": null,
+     "lufs": -22.9,
+     "peakDb": -4.2,
+     "index": 0,
+     "id": "A12.02",
+     "take": 1,
+     "source": "audio/voice/cuts/A12.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 4.43
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "This",
+      "start": 0.04,
+      "end": 0.16
+     },
+     {
+      "w": "is",
+      "start": 0.261,
+      "end": 0.301
+     },
+     {
+      "w": "from",
+      "start": 0.361,
+      "end": 0.481
+     },
+     {
+      "w": "the",
+      "start": 0.561,
+      "end": 0.621
+     },
+     {
+      "w": "register,",
+      "start": 0.702,
+      "end": 1.122
+     },
+     {
+      "w": "don't",
+      "start": 1.463,
+      "end": 1.664
+     },
+     {
+      "w": "tell",
+      "start": 1.724,
+      "end": 1.904
+     },
+     {
+      "w": "my",
+      "start": 1.964,
+      "end": 2.044
+     },
+     {
+      "w": "accountant.",
+      "start": 2.145,
+      "end": 2.626
+     },
+     {
+      "w": "I'm",
+      "start": 3.387,
+      "end": 3.488
+     },
+     {
+      "w": "my",
+      "start": 3.588,
+      "end": 3.728
+     },
+     {
+      "w": "accountant.",
+      "start": 3.828,
+      "end": 4.309
+     }
+    ]
+   }
+  },
   "A12.04": {
    "kind": "line",
    "pieces": [
@@ -53086,6 +53174,143 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Okay,\" starts at 0.262 s, the file sounds from 0.03 s, 0.232 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "A12.02",
+    "piece": "A12.02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A12.02.wav",
+    "gainDb": 0,
+    "seconds": 4.55,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 4.43
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "I'm",
+       "by": 0.097,
+       "timing": 3.29,
+       "tool": 3.387
+      },
+      "end": {
+       "w": "accountant.",
+       "by": 0.101,
+       "timing": 4.41,
+       "tool": 4.309
+      }
+     },
+     "words": [
+      {
+       "w": "This",
+       "start": 0.04,
+       "end": 0.16
+      },
+      {
+       "w": "is",
+       "start": 0.261,
+       "end": 0.301
+      },
+      {
+       "w": "from",
+       "start": 0.361,
+       "end": 0.481
+      },
+      {
+       "w": "the",
+       "start": 0.561,
+       "end": 0.621
+      },
+      {
+       "w": "register,",
+       "start": 0.702,
+       "end": 1.122
+      },
+      {
+       "w": "don't",
+       "start": 1.463,
+       "end": 1.664
+      },
+      {
+       "w": "tell",
+       "start": 1.724,
+       "end": 1.904
+      },
+      {
+       "w": "my",
+       "start": 1.964,
+       "end": 2.044
+      },
+      {
+       "w": "accountant.",
+       "start": 2.145,
+       "end": 2.626
+      },
+      {
+       "w": "I'm",
+       "start": 3.387,
+       "end": 3.488
+      },
+      {
+       "w": "my",
+       "start": 3.588,
+       "end": 3.728
+      },
+      {
+       "w": "accountant.",
+       "start": 3.828,
+       "end": 4.309
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A12.02.ogg",
+      "bytes": 43413,
+      "sha256": "04ea6fa6a181fb1a",
+      "seconds": 4.55,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 218400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.550 s on disk against 4.550 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.2 dB against -4.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -22.9,
+      "timing": "public/audio/opus/voice/A12.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A12.02.mp3",
+      "bytes": 36884,
+      "sha256": "60ad880ffb11032e",
+      "seconds": 4.55,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 218400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.550 s on disk against 4.550 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.3 dB against -4.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -23,
+      "timing": "public/audio/mp3/voice/A12.02.json"
+     }
+    }
    },
    {
     "id": "A12.04",

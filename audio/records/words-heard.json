@@ -41394,6 +41394,166 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:20 AM MT",
    "file": "out/work/sound/rest-cuts/B11.05.take1/B11.05.wav"
+  },
+  "c56280d60ac36345db639d63d1c27133ed3b90ca8ed601f6f59d22b4357b2a29:small.en": {
+   "text": "This is from the register. Don't tell my accountant. I'm my accountant.",
+   "words": [
+    {
+     "w": "This",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.872
+    },
+    {
+     "w": "is",
+     "start": 0.24,
+     "end": 0.38,
+     "p": 0.992
+    },
+    {
+     "w": "from",
+     "start": 0.38,
+     "end": 0.58,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 0.58,
+     "end": 0.74,
+     "p": 0.988
+    },
+    {
+     "w": "register.",
+     "start": 0.74,
+     "end": 1.1,
+     "p": 0.928
+    },
+    {
+     "w": "Don't",
+     "start": 1.56,
+     "end": 1.76,
+     "p": 0.991
+    },
+    {
+     "w": "tell",
+     "start": 1.76,
+     "end": 1.96,
+     "p": 0.999
+    },
+    {
+     "w": "my",
+     "start": 1.96,
+     "end": 2.16,
+     "p": 0.998
+    },
+    {
+     "w": "accountant.",
+     "start": 2.16,
+     "end": 2.56,
+     "p": 0.998
+    },
+    {
+     "w": "I'm",
+     "start": 3.34,
+     "end": 3.66,
+     "p": 0.942
+    },
+    {
+     "w": "my",
+     "start": 3.66,
+     "end": 3.8,
+     "p": 0.996
+    },
+    {
+     "w": "accountant.",
+     "start": 3.8,
+     "end": 4.2,
+     "p": 1
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:21 AM MT",
+   "file": "audio/voice/source/A12.02.take1.wav"
+  },
+  "8e043e67c727e0afde75378abcd7dda99758a559e202f427126eedcf29926414:small.en": {
+   "text": "This is from the register. Don't tell my accountant. I'm my accountant.",
+   "words": [
+    {
+     "w": "This",
+     "start": 0,
+     "end": 0.16,
+     "p": 0.859
+    },
+    {
+     "w": "is",
+     "start": 0.16,
+     "end": 0.3,
+     "p": 0.994
+    },
+    {
+     "w": "from",
+     "start": 0.3,
+     "end": 0.5,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 0.5,
+     "end": 0.66,
+     "p": 0.982
+    },
+    {
+     "w": "register.",
+     "start": 0.66,
+     "end": 1.06,
+     "p": 0.905
+    },
+    {
+     "w": "Don't",
+     "start": 1.5,
+     "end": 1.68,
+     "p": 0.993
+    },
+    {
+     "w": "tell",
+     "start": 1.68,
+     "end": 1.88,
+     "p": 0.999
+    },
+    {
+     "w": "my",
+     "start": 1.88,
+     "end": 2.08,
+     "p": 0.998
+    },
+    {
+     "w": "accountant.",
+     "start": 2.08,
+     "end": 2.52,
+     "p": 0.999
+    },
+    {
+     "w": "I'm",
+     "start": 3.26,
+     "end": 3.6,
+     "p": 0.966
+    },
+    {
+     "w": "my",
+     "start": 3.6,
+     "end": 3.74,
+     "p": 0.997
+    },
+    {
+     "w": "accountant.",
+     "start": 3.74,
+     "end": 4.12,
+     "p": 1
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:21 AM MT",
+   "file": "out/work/sound/rest-cuts/A12.02.take1/A12.02.wav"
   }
  },
  "rows": {
@@ -56901,6 +57061,66 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:20 AM MT"
+  },
+  "A12.02": {
+   "id": "A12.02",
+   "piece": "rest9",
+   "take": "A12.02.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "This is from the register, don't tell my accountant. I'm my accountant.",
+   "cut": {
+    "file": "audio/voice/source/A12.02.take1.wav",
+    "start": 0.07,
+    "end": 4.62
+   },
+   "sha256": "8e043e67c727e0af",
+   "first": {
+    "model": "small.en",
+    "heard": "This is from the register. Don't tell my accountant. I'm my accountant.",
+    "pass": true,
+    "want": [
+     "this",
+     "is",
+     "from",
+     "the",
+     "register",
+     "dont",
+     "tell",
+     "my",
+     "accountant",
+     "im",
+     "my",
+     "accountant"
+    ],
+    "got": [
+     "this",
+     "is",
+     "from",
+     "the",
+     "register",
+     "dont",
+     "tell",
+     "my",
+     "accountant",
+     "im",
+     "my",
+     "accountant"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:21 AM MT"
   }
  }
 }
