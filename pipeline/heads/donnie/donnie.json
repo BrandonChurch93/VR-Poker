@@ -3317,12 +3317,14 @@
    }
   },
   "outerEdge": {
-   "note": "the lower lid's edge beside the outer corner, read point by point for the shapes below: in each column from fromMmInside inside the outer corner outward, the highest point on the ball (within onTheBallWithinMm) within columnHalfMm of the column and at least underTheLineMm under the line between the corners; points more than topIsLeftOverMm over that edge are the corner's own top and are not turned with the lower lid",
+   "note": "the lower lid's edge beside both corners, read point by point for the shapes below, from fromMmInside inside the outer corner outward (innerFromMmInside at the inner): of the lower lid's points on the ball (within onTheBallWithinMm), in front of the ball's middle by inFrontMm and at least underTheLineMm under the line between the corners, the edge's own are those no line between two others (each within spanMm to either side) passes over by more than overMm; a column's edge is read off the line through them; points more than topIsLeftOverMm over that edge are the corner's own top and are not turned with the lower lid",
    "fromMmInside": 3.0,
    "innerFromMmInside": 2.5,
-   "columnHalfMm": 0.75,
    "underTheLineMm": 0.8,
    "onTheBallWithinMm": 1.0,
+   "inFrontMm": 9.0,
+   "spanMm": 2.5,
+   "overMm": 0.3,
    "topIsLeftOverMm": 0.4
   },
   "endsClose": {

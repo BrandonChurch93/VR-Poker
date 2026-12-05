@@ -1116,29 +1116,50 @@ def build_core(T):
         # inside the outer corner outward, the highest point that lies on the ball, within outerEdgeColumnHalfMm of
         # the column and at least outerEdgeUnderTheLineMm under the line between the corners.
         oe = D["lidForms"].get("outerEdge") if kc else None
-        pick_ = {}
+        # THE EDGE IS A LINE THROUGH THE EDGE'S OWN POINTS. Read as the highest point in a column 1.5 mm wide, a column
+        # that held no point of the edge (they lie 1 to 2 mm apart) took what it found: at 68.9 mm a point of the
+        # socket's lining 6 mm behind the lid (edge read -6.25 beside -3.99 and -3.80: a rise of 3.2 mm asked beside
+        # 0.9 and 0.6, the crumpled folds outside the laughing eye's outer corner), and at his right eye's inner end
+        # the row under the edge (-7.63 where the left reads -5.88). Now: of the lower lid's points on the ball that
+        # lie in front of the ball's middle by inFrontMm and underTheLineMm under the line between the corners, the
+        # edge's are those no line between two others (each within spanMm to either side) passes over by more than
+        # overMm; a column's edge is read off the line through them, at rest and in a shape alike.
+        ex_ = np.zeros(0); ei_ = np.zeros(0, int); zone_ = np.zeros(len(xs), bool)
         if oe:
             xo_ = xs[jb] if sg_ > 0 else xs[ja]
             xi_ = xs[ja] if sg_ > 0 else xs[jb]                 # and the same at the inner corner (innerFromMmInside), where the edge at 29 mm rose 0.2 mm beside 3.2 at 31
-            onb_ = lo[np.linalg.norm(P[lo] - c, axis=1) - R_EYE < oe["onTheBallWithinMm"]]
-            for j in range(len(xs)):
-                if sg_ * (xs[j] - xo_) > -oe["fromMmInside"] or -sg_ * (xs[j] - xi_) > -oe.get("innerFromMmInside", -1e9):
-                    u = onb_[(np.abs(P[onb_, 0] - xs[j]) < oe["columnHalfMm"]) & (P[onb_, 2] < chord[j] - oe["underTheLineMm"])]
-                    if len(u):
-                        pick_[j] = int(u[np.argmax(P[u, 2])])
+            zone_ = (sg_ * (xs - xo_) > -oe["fromMmInside"]) | (-sg_ * (xs - xi_) > -oe.get("innerFromMmInside", -1e9))
+            onb_ = lo[(np.linalg.norm(P[lo] - c, axis=1) - R_EYE < oe["onTheBallWithinMm"]) & (P[lo, 1] < c[1] - oe["inFrontMm"]) & (P[lo, 2] < col(chord, P[lo, 0]) - oe["underTheLineMm"])]
+            onb_ = onb_[np.argsort(P[onb_, 0])]
+            keep_ = []
+            for i in onb_:
+                near_ = onb_[(np.abs(P[onb_, 0] - P[i, 0]) <= oe["spanMm"]) & (onb_ != i)]
+                A_, B_ = near_[P[near_, 0] <= P[i, 0]], near_[P[near_, 0] >= P[i, 0]]
+                over_ = False
+                for a_ in A_:
+                    for b_ in B_:
+                        w_ab = P[b_, 0] - P[a_, 0]
+                        z_ab = max(P[a_, 2], P[b_, 2]) if w_ab < 1e-6 else P[a_, 2] + (P[b_, 2] - P[a_, 2]) * (P[i, 0] - P[a_, 0]) / w_ab
+                        if z_ab > P[i, 2] + oe["overMm"]:
+                            over_ = True
+                keep_.append(not over_)
+            ei_ = onb_[np.array(keep_, bool)] if len(onb_) else onb_
+            # two of the edge's points at one place (a seam's doubles) are one point of the line
+            _, first_ = np.unique(np.round(P[ei_, 0], 3), return_index=True)
+            ei_ = ei_[first_]; ex_ = P[ei_, 0]
         zl_c = zl_rest.copy()
-        for j, i in pick_.items():
-            zl_c[j] = P[i, 2]
+        if len(ei_) > 1:
+            zl_c[zone_] = np.interp(xs[zone_], ex_, P[ei_, 2])
         lo_c = lo[P[lo, 2] <= col(zl_c, P[lo, 0]) + oe["topIsLeftOverMm"]] if oe else lo      # the corner's own top is not the lower lid's
 
         def edge_c(Q):
             e = by_column(lo, Q, False, R_EYE + 6.0)
-            for j, i in pick_.items():
-                e[j] = Q[i, 2]
+            if len(ei_) > 1:
+                e[zone_] = np.interp(xs[zone_], ex_, Q[ei_, 2])
             return e
         if oe:
-            lid_rec[nm + " lower edge beside the outer corner"] = dict(columns=len(pick_), edgeAtRestMm=[[round(float(xs[j]), 1), round(float(zl_c[j]), 2), round(float(zl_rest[j]), 2)] for j in sorted(pick_)],
-                                                                         note="[x, the edge read point by point, the edge read as the column's highest point]")
+            lid_rec[nm + " lower edge beside the corners"] = dict(columns=int(zone_.sum()), edgePoints=int(len(ei_)), edgeAtRestMm=[[round(float(xs[j]), 1), round(float(zl_c[j]), 2), round(float(zl_rest[j]), 2)] for j in np.where(zone_)[0]],
+                                                                  note="[x, the edge read off the line through the edge's own points, the edge read as the column's highest point]")
 
         def lower_rise(lf):
             r_ = lf.get("lowerUpShare", 0.0) * (opening.max() if lf.get("even") else opening)
@@ -1268,6 +1289,17 @@ def build_core(T):
                 if lf.get("upperOuterMore") and kc:
                     t_ = np.clip(sg_ * (xs - (xs[ja] + xs[jb]) / 2) / max((xs[jb] - xs[ja]) / 2, 1e-6), -1.0, 1.0)
                     drop_ = drop_ * (1 + lf["upperOuterMore"] * t_)
+                oc_ = D["lidForms"].get("outerEndShuts")
+                if oc_ and kc and played_ > 0 and base in oc_["shapes"]:
+                    # THE LAUGHING EYE'S OUTER END SHUTS. On F3 the white beside the iris, at the iris's middle row, is
+                    # 0.26 / 0.33 of the iris at rest and 0.17 in the laugh: the upper lid's outer third comes down
+                    # onto the lower lid, whose line then reads level out to where the two meet, and the upper
+                    # lid's line runs on past the corner as the fold beside the eye. Ours kept 0.28 / 0.26 (the lid
+                    # crossed the iris's row at 60.3 mm, F3's at 57.5). The upper lid's edge comes down by downMm
+                    # from fullAtMmInside inside the corner one sees outward, by nothing fromMmInside inside it; the
+                    # rule below stops it 0.3 mm over the laugh's lower lid.
+                    pw_ = (xo_ - xs) * sg_ if oe else ((xs[jb] if sg_ > 0 else xs[ja]) - xs) * sg_
+                    drop_ = drop_ + oc_["downMm"] * smooth01((oc_["fromMmInside"] - pw_) / (oc_["fromMmInside"] - oc_["fullAtMmInside"])) * lf["upperDownShare"] / played_up
                 if lf.get("upperEven") and kc and played_ > 0:
                     if lf.get("upperArchExponent"):
                         # ... and the lid's line is an arch over the line between the corners, as tall in the middle
@@ -1278,7 +1310,7 @@ def build_core(T):
                         tall_ = zu_rest[jm_] - played_up * opening.max() - chord[jm_]
                         arch_ = chord + tall_ * np.maximum(1 - np.abs(t_) ** lf["upperArchExponent"], 0.0)
                         drop_ = np.maximum(drop_, np.maximum(zu_rest - arch_, 0.0) * lf["upperDownShare"] / played_up)
-                    low_ = zl_rest + np.minimum(played_ * opening.max(), np.maximum(chord - zl_rest, 0.0))     # the laugh's lower lid
+                    low_ = zl_c + np.minimum(played_ * opening.max(), np.maximum(chord - zl_c, 0.0))     # the laugh's lower lid (its edge read point by point beside the corners)
                     drop_ = np.minimum(drop_, np.maximum(zu_rest - low_ - 0.3, 0.0) * lf["upperDownShare"] / played_up)
                 got["upperLidComesDownUpToMm"] = round(turn(up, zu_rest - drop_, zu_rest, lf.get("upperFadeMm", ld["upperFadeMm"]), 1, dd)[0], 2)
             both = np.concatenate([up, lo])
