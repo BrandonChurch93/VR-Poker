@@ -1118,6 +1118,7 @@ for k, w in rest_face.items():
 bx = np.abs(V[stris][:, :, 0]).max(1); bz0 = V[stris][:, :, 2].min(1); bz1 = V[stris][:, :, 2].max(1)
 bsel = np.where((bx > 0.008) & (bz1 > mid_b[2] + 0.010) & (bz0 < mid_b[2] + 0.080) & (V[stris][:, :, 1].min(1) < 0.07))[0]
 btris = stris[bsel]
+bvert = np.unique(btris)
 REC["brows"] = {}
 for side in ("left", "right"):
     st = np.array(B["sheet"][side], dtype=float)
@@ -1159,7 +1160,10 @@ for side in ("left", "right"):
                 j = j_ok[np.argmin(np.linalg.norm(foot[j_ok] - foot[i], axis=1))]
                 y[i], ti[i], bw[i] = y[j], ti[j], bw[j]
         base = (V[btris[ti]] * bw[:, :, None]).sum(1)
-        nrm = (Nb[btris[ti]] * bw[:, :, None]).sum(1); nrm /= np.maximum(np.linalg.norm(nrm, axis=1), 1e-9)[:, None]
+        # the roll stands along the skin's normal as a pressed-on roll does: the mean normal of the skin round its foot
+        # (normalSmoothMm), not the normal of each crease and tool mark under it
+        nrm = np.exp(-(np.linalg.norm(base[:, None, :] - V[bvert][None], axis=2) / (B["normalSmoothMm"] * 1e-3)) ** 2) @ Nb[bvert]
+        nrm /= np.maximum(np.linalg.norm(nrm, axis=1), 1e-9)[:, None]
         top = base + nrm * hh[:, None]
         if rnd == 5:
             break
