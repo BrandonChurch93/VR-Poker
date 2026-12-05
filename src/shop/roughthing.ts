@@ -526,3 +526,167 @@ export const makeShadowShape = (how: Exclude<OneShadowShape, "off">): ShadowShap
     },
   };
 };
+
+/**
+ * One shape drawn in the frame for all the bought things that rest and whose one material is the plain one (the
+ * lead's B394, point 4, and B930, point 7): every such thing is one draw now, each with a material of its own that
+ * has the same numbers and the same two pictures (no label), so the frame draws the same thing once for each.
+ *   - "off": every bought thing is drawn in the frame by its own shapes.
+ *   - "on": the joined shape of a bought thing at rest (mergeThingForRough's, with no picture) is not drawn by
+ *     itself; its corners, where the thing stands, are in one shape with one material of those same numbers. A
+ *     thing that is held, moves or is on a path is drawn by its own shapes, and so is a thing with a label, a
+ *     see-through part (the wall of the glass) and a thing whose solid parts were one shape already.
+ * The one shape is made anew only when the set of things in it changes. Rough tier only. The page reads
+ * `?shopOneStill=off|on` over this, so the bench can draw each.
+ */
+export type OneStillShape = "off" | "on";
+export const ROUGH_THINGS_ONE_STILL_SHAPE: OneStillShape = "on";
+const ONE_STILL_WORDS: readonly OneStillShape[] = ["off", "on"];
+
+/** What is asked for here: the page's `?shopOneStill=` when it is one of the two words, else the setting above. */
+export const oneStillShapeAsked = (): OneStillShape => {
+  if (typeof window !== "undefined" && window.location && typeof window.location.search === "string") {
+    const said = new URLSearchParams(window.location.search).get("shopOneStill");
+    if (said !== null && (ONE_STILL_WORDS as readonly string[]).includes(said)) return said as OneStillShape;
+  }
+  return ROUGH_THINGS_ONE_STILL_SHAPE;
+};
+
+export const STILL_SHAPE_NAME = "shop.things.still";
+/** The numbers every corner of the one still shape has, and every joined shape that can stand in it. */
+export const STILL_SHAPE_ATTRIBUTES = ["position", "normal", "color", "uv", "uv1"] as const;
+
+/**
+ * The joined shape of a bought thing if it can stand in the one still shape, else null: made by
+ * mergeThingForRough, its material the plain one (no label's picture, both pictures of roughness and metalness
+ * this table's), every set of corners' numbers there, no moving corners, and it takes the lamp's shadow.
+ */
+export const stillPartOf = (mesh: THREE.Mesh | null | undefined, table: RoughTable): THREE.Mesh | null => {
+  if (!mesh || Array.isArray(mesh.material)) return null;
+  const mat = mesh.material as THREE.MeshStandardMaterial;
+  if (!mat.isMeshStandardMaterial || mat.name !== "shop.thing.rough" || mat.map !== null) return null;
+  if (mat.roughnessMap !== table.texture || mat.metalnessMap !== table.texture || !mat.vertexColors) return null;
+  if (mat.transparent || mat.side !== THREE.FrontSide || mat.opacity !== 1 || mat.alphaTest > 0) return null;
+  const g = mesh.geometry;
+  if (STILL_SHAPE_ATTRIBUTES.some((name) => !g.attributes[name]) || Object.keys(g.morphAttributes).length > 0) return null;
+  if (!mesh.receiveShadow) return null;
+  return mesh;
+};
+
+/** The one still shape: the resting plain things, drawn in the frame once. */
+export interface StillShape {
+  readonly mesh: THREE.Mesh;
+  /** Puts these joined shapes in the one shape, each where its matrix (in the space of the one shape's parent) stands it. */
+  set(parts: readonly { part: THREE.Mesh; matrix: THREE.Matrix4 }[]): void;
+  /** How many things, corners and triangles are in it. */
+  count(): { things: number; corners: number; triangles: number };
+  /** How many times it was made anew. */
+  made(): number;
+  dispose(): void;
+}
+
+/** `cast`: whether the one shape is drawn in the lamp's shadow pass (it is when its things do not cast by another shape). */
+export const makeStillShape = (table: RoughTable, cast: boolean): StillShape => {
+  // The numbers of mergeThingForRough's material, with no picture.
+  const material = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 1, metalness: 1, roughnessMap: table.texture, metalnessMap: table.texture, map: null });
+  material.name = "shop.things.still";
+  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), material);
+  mesh.name = STILL_SHAPE_NAME;
+  mesh.castShadow = cast;
+  mesh.receiveShadow = true;
+  mesh.visible = false;
+  mesh.matrixAutoUpdate = false;
+  let things = 0;
+  let corners = 0;
+  let triangles = 0;
+  let made = 0;
+  const v = new THREE.Vector3();
+  const turn = new THREE.Matrix3();
+  return {
+    mesh,
+    set(parts): void {
+      let nc = 0;
+      let ni = 0;
+      for (const { part } of parts) {
+        const g = part.geometry;
+        nc += g.attributes.position.count;
+        const n = g.index ? g.index.count : g.attributes.position.count;
+        ni += n - (n % 3);
+      }
+      mesh.geometry.dispose();
+      const g = new THREE.BufferGeometry();
+      const position = new Float32Array(nc * 3);
+      const normal = new Float32Array(nc * 3);
+      const colour = new Float32Array(nc * 3);
+      const uv = new Float32Array(nc * 2);
+      const uv1 = new Float32Array(nc * 2);
+      const index = new Uint32Array(ni);
+      const box = new THREE.Box3();
+      let at = 0;
+      let ix = 0;
+      for (const { part, matrix } of parts) {
+        const from = part.geometry;
+        const pos = from.attributes.position;
+        const nor = from.attributes.normal;
+        const col = from.attributes.color;
+        const u0 = from.attributes.uv;
+        const u1 = from.attributes.uv1;
+        const n = pos.count;
+        turn.getNormalMatrix(matrix);
+        for (let i = 0; i < n; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(matrix);
+          position[(at + i) * 3] = v.x;
+          position[(at + i) * 3 + 1] = v.y;
+          position[(at + i) * 3 + 2] = v.z;
+          box.expandByPoint(v);
+          v.fromBufferAttribute(nor, i).applyMatrix3(turn).normalize();
+          normal[(at + i) * 3] = v.x;
+          normal[(at + i) * 3 + 1] = v.y;
+          normal[(at + i) * 3 + 2] = v.z;
+          colour[(at + i) * 3] = col.getX(i);
+          colour[(at + i) * 3 + 1] = col.getY(i);
+          colour[(at + i) * 3 + 2] = col.getZ(i);
+          uv[(at + i) * 2] = u0.getX(i);
+          uv[(at + i) * 2 + 1] = u0.getY(i);
+          uv1[(at + i) * 2] = u1.getX(i);
+          uv1[(at + i) * 2 + 1] = u1.getY(i);
+        }
+        // A mirrored shape is wound the other way once its corners are where they stand.
+        const mirrored = matrix.determinant() < 0;
+        const places = from.index ? from.index.count : n;
+        const corner = (k: number): number => at + (from.index ? from.index.getX(k) : k);
+        for (let k = 0; k + 2 < places; k += 3) {
+          index[ix++] = corner(k);
+          index[ix++] = corner(mirrored ? k + 2 : k + 1);
+          index[ix++] = corner(mirrored ? k + 1 : k + 2);
+        }
+        at += n;
+      }
+      g.setAttribute("position", new THREE.BufferAttribute(position, 3));
+      g.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
+      g.setAttribute("color", new THREE.BufferAttribute(colour, 3));
+      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+      g.setAttribute("uv1", new THREE.BufferAttribute(uv1, 2));
+      g.setIndex(new THREE.BufferAttribute(index, 1));
+      g.boundingBox = box.clone();
+      g.boundingSphere = box.isEmpty() ? new THREE.Sphere() : box.getBoundingSphere(new THREE.Sphere());
+      mesh.geometry = g;
+      things = parts.length;
+      corners = nc;
+      triangles = ni / 3;
+      mesh.visible = ni > 0;
+      made++;
+      // For a bench tool and the tests: what is in it, read off the shape itself.
+      mesh.userData.things = things;
+      mesh.userData.triangles = triangles;
+      mesh.userData.made = made;
+    },
+    count: () => ({ things, corners, triangles }),
+    made: () => made,
+    dispose(): void {
+      mesh.parent?.remove(mesh);
+      mesh.geometry.dispose();
+      material.dispose();
+    },
+  };
+};

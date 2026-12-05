@@ -23,7 +23,7 @@ import {
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { KINDS } from "../scenes/table/kinds";
 import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
-import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, mergeThingForRough, oneShadowShapeAsked, type Casters, type OneShadowShape, type ShadowShape } from "./roughthing";
+import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 import { plateFromWorld, plateText, type ShopPlate } from "./plate";
@@ -1255,6 +1255,8 @@ export interface ShopSceneOptions {
   createCanvas?: (width: number, height: number) => HTMLCanvasElement | null;
   /** The one shadow-only shape for the resting bought things (src/shop/roughthing.ts, B719, B803): given here, it is used in place of the setting and the page's query. Rough tier only. */
   oneShadowShape?: OneShadowShape;
+  /** The one shape in the frame for the resting plain bought things (src/shop/roughthing.ts, B394, B930): given here, it is used in place of the setting and the page's query. Rough tier only. */
+  oneStillShape?: OneStillShape;
 }
 
 /**
@@ -1593,6 +1595,8 @@ export const buildShopScene = (
   const roughTable = makeRoughTable();
   // The one shadow-only shape (B719, point 2; B803; src/shop/roughthing.ts). Off: none of this runs.
   const oneShadow: OneShadowShape = stage.tier === "rough" && ROUGH_THINGS_CAST_SHADOW ? (options.oneShadowShape ?? oneShadowShapeAsked()) : "off";
+  // The one shape in the frame for the resting plain things (B394, point 4; B930, point 7; src/shop/roughthing.ts). Off: none of this runs.
+  const oneStill: OneStillShape = stage.tier === "rough" ? (options.oneStillShape ?? oneStillShapeAsked()) : "off";
   const buildThingModel = (t: Thing): THREE.Group | null => {
     const item = (SHOP_MODEL_OF_KIND[t.kind] as ShopItemId | undefined) ?? null;
     const row = KINDS[t.kind];
@@ -1636,11 +1640,18 @@ export const buildShopScene = (
       const done = mergeThingForRough(model, roughTable, ROUGH_THINGS_CAST_SHADOW);
       model.userData.roughJoined = done.joined;
       model.userData.roughKept = done.kept;
+      // The joined shape if it can stand in the one still shape, and whether it casts by itself: read before the
+      // one shadow shape below takes any resting thing's own shapes out of the shadow pass.
+      const still = oneStill !== "off" ? stillPartOf(done.merged, roughTable) : null;
+      model.userData.stillPart = still;
+      model.userData.stillCasts = still ? still.castShadow : false;
+      model.userData.inStillShape = false;
+      model.userData.poseWas = null;
+      model.userData.restsNow = false;
       if (oneShadow !== "off") {
         const casters = castersOf(model);
         model.userData.casters = casters && casters.index.length > 0 ? casters : null;
         model.userData.inShadowShape = false;
-        model.userData.poseWas = null;
       }
     }
     return model;
@@ -1667,7 +1678,7 @@ export const buildShopScene = (
     now[5] = t.q[2];
     now[6] = t.q[3];
     holder.userData.poseWas = now;
-    if (moved || holder.userData.casters === null) return false;
+    if (moved) return false;
     return t.asleep === true && t.heldBy === null && !(t.data && t.data.path) && (t.where === "table" || t.where === "floor");
   };
   const syncShadowShape = (list: readonly Thing[], leftOne: boolean): void => {
@@ -1675,7 +1686,7 @@ export const buildShopScene = (
     for (const t of list) {
       const holder = thingModels.get(t.id);
       if (!holder) continue;
-      const rests = restsNow(t, holder);
+      const rests = holder.userData.restsNow === true && holder.userData.casters !== null;
       if (rests === holder.userData.inShadowShape) continue;
       holder.userData.inShadowShape = rests;
       const casters = holder.userData.casters as Casters | null;
@@ -1701,6 +1712,44 @@ export const buildShopScene = (
     if (shadowShape) shadowShape.mesh.visible = activePropsGroup.visible && shadowShape.count().triangles > 0;
   };
 
+  // The one still shape: what puts a resting plain thing in it and takes it out.
+  let stillShape: StillShape | null = null;
+  const syncStillShape = (list: readonly Thing[], leftOne: boolean): void => {
+    let dirty = leftOne;
+    for (const t of list) {
+      const holder = thingModels.get(t.id);
+      if (!holder) continue;
+      const part = holder.userData.stillPart as THREE.Mesh | null;
+      if (!part) continue;
+      // Its shadow: with the one shadow shape, the thing is in that shape (or never cast); without it, the one
+      // still shape casts as the flag says, and so must the thing.
+      const shadowKept = oneShadow !== "off" ? holder.userData.inShadowShape === true || holder.userData.stillCasts === false : holder.userData.stillCasts === ROUGH_THINGS_CAST_SHADOW;
+      const inIt = holder.userData.restsNow === true && shadowKept;
+      if (inIt === holder.userData.inStillShape) continue;
+      holder.userData.inStillShape = inIt;
+      part.visible = !inIt;
+      dirty = true;
+    }
+    if (dirty) {
+      if (!stillShape) {
+        stillShape = makeStillShape(roughTable, oneShadow === "off" && ROUGH_THINGS_CAST_SHADOW);
+        group.add(stillShape.mesh);
+      }
+      group.updateWorldMatrix(true, false);
+      scratchInv.copy(group.matrixWorld).invert();
+      const parts: { part: THREE.Mesh; matrix: THREE.Matrix4 }[] = [];
+      for (const t of list) {
+        const holder = thingModels.get(t.id);
+        if (!holder || holder.userData.inStillShape !== true) continue;
+        const part = holder.userData.stillPart as THREE.Mesh;
+        part.updateWorldMatrix(true, false);
+        parts.push({ part, matrix: new THREE.Matrix4().multiplyMatrices(scratchInv, part.matrixWorld) });
+      }
+      stillShape.set(parts);
+    }
+    if (stillShape) stillShape.mesh.visible = activePropsGroup.visible && stillShape.count().triangles > 0;
+  };
+
   const syncThings = (world: Readonly<World>, hideForBench: boolean): void => {
     activePropsGroup.visible = !hideForBench;
     lastThings = Array.isArray(world.things?.list) ? world.things.list : [];
@@ -1708,10 +1757,12 @@ export const buildShopScene = (
     const list = drawnThings(lastThings);
     let changed = false;
     let leftShadowShape = false;
+    let leftStillShape = false;
     for (const t of list) {
       let holder: THREE.Group | undefined = thingModels.get(t.id);
       if (holder && holder.userData.kind !== t.kind) {
         if (holder.userData.inShadowShape === true) leftShadowShape = true;
+        if (holder.userData.inStillShape === true) leftStillShape = true;
         activePropsGroup.remove(holder);
         disposeObject3D(holder);
         thingModels.delete(t.id);
@@ -1734,13 +1785,22 @@ export const buildShopScene = (
       for (const [id, holder] of thingModels.entries()) {
         if (list.some((t) => t.id === id)) continue;
         if (holder.userData.inShadowShape === true) leftShadowShape = true;
+        if (holder.userData.inStillShape === true) leftStillShape = true;
         activePropsGroup.remove(holder);
         disposeObject3D(holder);
         thingModels.delete(id);
       }
     }
     if (changed) activePropsGroup.updateMatrixWorld(true);
+    if (oneShadow !== "off" || oneStill !== "off") {
+      // Whether each thing rests, read once a frame (the reading keeps where the thing was at the last draw).
+      for (const t of list) {
+        const holder = thingModels.get(t.id);
+        if (holder) holder.userData.restsNow = restsNow(t, holder);
+      }
+    }
     if (oneShadow !== "off") syncShadowShape(list, leftShadowShape);
+    if (oneStill !== "off") syncStillShape(list, leftStillShape);
   };
 
   // The struck flare's light, glare, sparks and smoke (world.shop.flare).
@@ -1919,6 +1979,8 @@ export const buildShopScene = (
       thingModels.clear();
       if (shadowShape) shadowShape.dispose();
       shadowShape = null;
+      if (stillShape) stillShape.dispose();
+      stillShape = null;
       delete stage.root.userData.shopDrawsBought;
       lastThings = [];
       lastServe = null;
