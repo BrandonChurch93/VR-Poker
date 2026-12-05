@@ -610,3 +610,40 @@ What the stills show, read by eye and not measured:
 - Vince, from behind and below, both tiers: the neck's skin stops short of my piece's lower edge in dark three-cornered gaps (the skin's own open edge, where his shell joined it); through one of them on film a grey round thing inside the head is seen, which I take for an eyeball or the mouth's inside. From the front, the side and the seat: dark gaps at the hairline by the temple and before the ear where neither his skin nor my piece covers, larger on rough; the inside of the body shows along the front hairline.
 
 UNKNOWN still: how the page draws the inside of the body (one side or two); the look in the game's light and with the normal pictures; whether the 24 px of room on rough at rest seen by Donnie's builder are this edge (his stills have not come).
+
+## B1126: how the page draws the inside of the hair; the same sheet for Sal (3:41 to 3:47 PM MT)
+
+(1) One-sided or two-sided, read in the code and in the files (MEASURED; `on_head/mats.py` prints the files' material entries). The page sets no side on a head's material: `src/faces/head.ts` line 84 loads the head by three's GLTFLoader (three 0.185.0), and `node_modules/three/examples/jsm/loaders/GLTFLoader.js` lines 3610 to 3612 make a material two-sided only when the file's material says `doubleSided: true`. No `.side` is set on a head's material in `src/faces` or `src/scenes/*/built`; the wear step keeps the head's file material (Donnie's names are not in `WORN`, `src/scenes/donnie/built/wear.ts` lines 10 to 14 and 66 to 68; Sal's `clay_head` is in `KEPT`, `src/scenes/sal/built/wear.ts` line 29). So the head FILE decides, the same on both tiers of a man:
+
+| head file | material of the hair | `doubleSided` | the inside of the hair in the game |
+|---|---|---|---|
+| Donnie at 3a9782c5, film | `donnie_clay_hair` (node `hair`) | true | drawn and lit |
+| Donnie at 3a9782c5, rough | `donnie_clay_face` (part 6 of the head mesh) | true | drawn and lit |
+| Vince at 8a3f09d3, both | `clay_head` | not set | not drawn |
+| Sal at 639f809d, both | `clay_head` | true | drawn and lit |
+
+"Lit": on a two-sided material three turns the normal toward the viewer on a back face (`normal_fragment_begin.glsl.js` lines 14 to 16), so the inside takes light as a surface facing the viewer; it is dark only where the lamp is on the other side or something shades it. STATED from the same lines and not drawn in the page: a triangle whose winding opposes its normals is drawn on a two-sided material with its normal turned inward; on a one-sided material it is not drawn from outside.
+
+(2) Sal: my compact piece on his pushed head at 639f809d (`public/models/sal/sal-head.{film,rough}.glb`, sha256 aed9d988... and 364fbbf5...), read by `gh api` raw; nothing of his is in this branch. MEASURED unless said:
+- His head has no hair shell of its own. Its head mesh carries parts 0 to 5 (skin, upper teeth, lower teeth, tongue, gums, the mouth's inside); his hair is in the skin. So nothing of his is made unseen, my piece is drawn over his own hair, and the mm are against his skin, not against a shell.
+- Frame: his statement of about 1:57 PM MT (498.95 mm a unit, origin -0.0018, 0.4738, 0.1993 in the file's frame). In that frame my piece's body points lie 0.14, 1.84, 5.49, 7.94 mm (film; 5th, middle, 95th in 100, most) and 0.14, 1.75, 5.65, 9.44 mm (rough) from his skin. A closest-point fit for the record (scale, turn, shift) would turn the piece 4.5 degrees (film) and 3.9 (rough) and bring the middle to 0.74 and 1.00 mm; it was not used.
+- Fit: as Donnie's (`--mm 498.95 --gap 1.5 --ramp 6 --reach 30 --pull 12`), without the two new rules; scalp = his skin, points at one place made one. Seat views: the camera 0.05 m under the eye line, my choice (STATED: I have no figure of his seat camera).
+
+| | Sal film | Sal rough |
+|---|---|---|
+| piece: points / triangles / body | 5,186 / 10,170 / 9,998 | 889 / 1,680 / 1,596 |
+| edge points laid on the scalp | 196 of 196 | 90 of 90 |
+| points under the scalp, before / after the fit | 2,583 / 40 | 358 / 1 |
+| points short of the 1.5 mm gap after | 52 | 2 |
+| triangles turned over by the fit | 373 | 19 |
+| body triangles whose winding opposes their normals, before / after | 0 / 162 (939.07 mm2) | 0 / 12 (140.81 mm2) |
+| points moved by the fit, mm | 0.93, 4.23, 12.91, 25.25 | 0.72, 3.01, 7.47, 14.49 |
+| my piece before the fit to his skin, mm | 0.14, 1.84, 5.49, 7.94 | 0.14, 1.75, 5.65, 9.44 |
+| my fitted body points to his skin, mm | 0.51, 3.62, 8.90, 23.18 | 0.00, 2.95, 5.71, 8.18 |
+| his skin's points under the piece that stand outside it, before / after (over 1 mm; most) | 6,911 / 2,703 (2,341; 25.0 mm) | 236 / 63 (52; 25.0 mm) |
+
+Pixels where the nearest hair is the body seen from inside, of 306,000 a view (the rim from inside is 0 in every view): film 278 / 49 / 24 / 110 / 26 (from behind and below / his left side / front / seat turned left / seat turned right); rough 2 / 0 / 1 / 2 / 0.
+
+Sheet `sal.hair.on_head.jpg`; from behind and below and the side at full size, `sal.hair.on_head.under_side.jpg`; numbers `sal.hair.on_head.{numbers,pixels,frames}.json`. By eye, not measured: on rough the piece lies as a smooth band round the back and sides, its lower edge standing proud of the skin with a shadow line under it, the ears clear of it. On film the piece is crumpled over the top of his left ear (a ragged dark patch where it folds) and at the two ends of the back's lower edge, where the inside shows; that is where the 373 turned triangles would be, which I have not placed one by one. Under the piece's lower edge at the back a paler band of his skin shows on both tiers; the dark slit and the grey shapes on the nape below it are his head's own and not my piece.
+
+`tripo_hair_on_head.py` now draws a head with neither `--his` nor `--hisHairNode` (nothing made unseen). `tripo_hair_fit.py` is as at 87406403: the two options stay, off unless asked (B1126 (3)).

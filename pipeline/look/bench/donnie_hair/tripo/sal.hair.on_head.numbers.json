@@ -1,0 +1,108 @@
+{
+ "sal.film": {
+  "points": 5186,
+  "triangles": 10170,
+  "body": 9998,
+  "bodyTrianglesOpposedToTheirNormals": 162,
+  "theirArea_mm2": 939.07,
+  "bodyTrianglesOpposedBeforeTheFit": 0,
+  "fit": {
+   "edgePoints": 196,
+   "laidOnTheScalp": 196,
+   "pointsUnderTheScalpBefore": 2583,
+   "after": 40,
+   "pointsShortOfTheGapAfter": 52,
+   "trianglesTurnedOverByTheMove": 373,
+   "moved_mm_5_50_95_most": [
+    0.93,
+    4.23,
+    12.91,
+    25.25
+   ],
+   "restToTheScalpBefore_mm_5_50_95": [
+    -4.62,
+    -0.01,
+    4.71
+   ],
+   "restToTheScalpAfter_mm_5_50_95": [
+    0.98,
+    3.69,
+    8.93
+   ],
+   "skinPointsUnderThePieceThatStandOutsideItBefore": 6911,
+   "after_": 2703,
+   "byOver1mmAfter": 2341,
+   "mostOutsideAfter_mm": 25.0
+  },
+  "myFittedBodyPointsToHisSkin_mm_5_50_95_most": [
+   0.51,
+   3.62,
+   8.9,
+   23.18
+  ],
+  "myPieceBeforeTheFitToHisSkin_mm_5_50_95_most": [
+   0.14,
+   1.84,
+   5.49,
+   7.94
+  ],
+  "hisSkin": {
+   "points": 31109,
+   "triangles": 62153
+  },
+  "sha256OfTheFittedNpz": "304de08005ecbc4c72bde1ee46a1f052a2ecba347d302e8d6536a8390374f3c0"
+ },
+ "sal.rough": {
+  "points": 889,
+  "triangles": 1680,
+  "body": 1596,
+  "bodyTrianglesOpposedToTheirNormals": 12,
+  "theirArea_mm2": 140.81,
+  "bodyTrianglesOpposedBeforeTheFit": 0,
+  "fit": {
+   "edgePoints": 90,
+   "laidOnTheScalp": 90,
+   "pointsUnderTheScalpBefore": 358,
+   "after": 1,
+   "pointsShortOfTheGapAfter": 2,
+   "trianglesTurnedOverByTheMove": 19,
+   "moved_mm_5_50_95_most": [
+    0.72,
+    3.01,
+    7.47,
+    14.49
+   ],
+   "restToTheScalpBefore_mm_5_50_95": [
+    -2.92,
+    0.55,
+    5.7
+   ],
+   "restToTheScalpAfter_mm_5_50_95": [
+    1.5,
+    3.17,
+    5.78
+   ],
+   "skinPointsUnderThePieceThatStandOutsideItBefore": 236,
+   "after_": 63,
+   "byOver1mmAfter": 52,
+   "mostOutsideAfter_mm": 24.96
+  },
+  "myFittedBodyPointsToHisSkin_mm_5_50_95_most": [
+   0.0,
+   2.95,
+   5.71,
+   8.18
+  ],
+  "myPieceBeforeTheFitToHisSkin_mm_5_50_95_most": [
+   0.14,
+   1.75,
+   5.65,
+   9.44
+  ],
+  "hisSkin": {
+   "points": 6607,
+   "triangles": 12954
+  },
+  "sha256OfTheFittedNpz": "1ecf2547b353d59ee8acd05a38cf0ae1d5496b54c96348e3d947c0ab1cd97675"
+ }
+}

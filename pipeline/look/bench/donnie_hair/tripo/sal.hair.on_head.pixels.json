@@ -1,0 +1,66 @@
+{
+ "sal.film": {
+  "under": {
+   "bodyOutside": 28790,
+   "bodyInside": 278,
+   "rimOutside": 0,
+   "rimInside": 0
+  },
+  "side": {
+   "bodyOutside": 20654,
+   "bodyInside": 49,
+   "rimOutside": 0,
+   "rimInside": 0
+  },
+  "front": {
+   "bodyOutside": 4717,
+   "bodyInside": 24,
+   "rimOutside": 5,
+   "rimInside": 0
+  },
+  "seatL": {
+   "bodyOutside": 7180,
+   "bodyInside": 110,
+   "rimOutside": 0,
+   "rimInside": 0
+  },
+  "seatR": {
+   "bodyOutside": 6621,
+   "bodyInside": 26,
+   "rimOutside": 4,
+   "rimInside": 0
+  }
+ },
+ "sal.rough": {
+  "under": {
+   "bodyOutside": 24976,
+   "bodyInside": 2,
+   "rimOutside": 0,
+   "rimInside": 0
+  },
+  "side": {
+   "bodyOutside": 19773,
+   "bodyInside": 0,
+   "rimOutside": 0,
+   "rimInside": 0
+  },
+  "front": {
+   "bodyOutside": 2968,
+   "bodyInside": 1,
+   "rimOutside": 5,
+   "rimInside": 0
+  },
+  "seatL": {
+   "bodyOutside": 6191,
+   "bodyInside": 2,
+   "rimOutside": 0,
+   "rimInside": 0
+  },
+  "seatR": {
+   "bodyOutside": 6045,
+   "bodyInside": 0,
+   "rimOutside": 0,
+   "rimInside": 0
+  }
+ }
+}

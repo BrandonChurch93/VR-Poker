@@ -5,6 +5,7 @@
 
 frames.json[key]: s, R, t taking the file's frame to the head's own (metres): p = s R co + t. --his: the builder's shell in the file's frame (co, tri); its
 triangles in the head's mesh are found by their middles and given a see-through material (where his hair is a node of its own, --hisHairNode, the node is not drawn).
+With neither --his nor --hisHairNode (a head whose hair is in its skin, with no shell of its own) nothing of the head is made unseen.
 --eye: the eye point in the file's frame. Views, each 510 x 600 px:
   under  from behind and below: orthographic, 1.5 px a mm, looking forward and 35 degrees up at the back's lower edge
   side   his left side, orthographic, the eye line on the middle row (as tripo_hair_views.py)
@@ -27,7 +28,7 @@ gone = bpy.data.materials.new("his_shell_unseen"); gone.use_nodes = True; nt = g
 rec = dict(head=os.path.basename(arg["--head"]), piece=os.path.basename(arg["--piece"]), root=[float(v) for v in RT], hisShell={})
 if "--hisHairNode" in arg:
     ob = bpy.data.objects[arg["--hisHairNode"]]; ob.hide_render = True; rec["hisShell"] = dict(node=ob.name, notDrawn=True, triangles=len(ob.data.polygons))
-else:
+elif "--his" in arg:
     from mathutils import kdtree
     hz = np.load(arg["--his"]); mid = bl(to_head(hz["co"][hz["tri"]].mean(1))); ob = bpy.data.objects["head"]; me = ob.data; kd = kdtree.KDTree(len(mid))
     for i, q in enumerate(mid.tolist()): kd.insert(q, i)

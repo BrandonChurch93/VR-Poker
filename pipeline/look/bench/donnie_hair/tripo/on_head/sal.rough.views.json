@@ -1,0 +1,118 @@
+{
+ "head": "s_sal-head.rough.glb",
+ "piece": "sal_hair.rough.fit.npz",
+ "root": [
+  0.0,
+  0.0,
+  -0.0
+ ],
+ "hisShell": {},
+ "views": {
+  "under": {
+   "kind": "ORTHO",
+   "camera": [
+    0.0,
+    4.19254,
+    -2.84209
+   ],
+   "looksAlong": [
+    0.0,
+    -0.81915,
+    0.57358
+   ],
+   "right": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "pxPerMm": 1.5
+  },
+  "side": {
+   "kind": "ORTHO",
+   "camera": [
+    5.0,
+    0.1052,
+    0.00908
+   ],
+   "looksAlong": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "right": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "pxPerMm": 1.5
+  },
+  "front": {
+   "kind": "ORTHO",
+   "camera": [
+    0.0009,
+    -5.0,
+    0.00908
+   ],
+   "looksAlong": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "right": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "pxPerMm": 1.5
+  },
+  "seatL": {
+   "kind": "PERSP",
+   "camera": [
+    -0.7842,
+    -0.93457,
+    -0.04092
+   ],
+   "looksAlong": [
+    0.64259,
+    0.76581,
+    0.02458
+   ],
+   "right": [
+    0.76604,
+    -0.64279,
+    -0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "headTurnedToHisLeftDeg": 40.0
+  },
+  "seatR": {
+   "kind": "PERSP",
+   "camera": [
+    0.7842,
+    -0.93457,
+    -0.04092
+   ],
+   "looksAlong": [
+    -0.64259,
+    0.76581,
+    0.02458
+   ],
+   "right": [
+    0.76604,
+    0.64279,
+    0.0
+   ],
+   "axes": "Blender's: x his left, y his back, z up",
+   "headTurnedToHisLeftDeg": -40.0
+  }
+ },
+ "eyeInTheScene": [
+  0.0008981099999999999,
+  0.00908088999999998,
+  0.024797815
+ ],
+ "backsLowestY": -0.044203627348670976
+}
