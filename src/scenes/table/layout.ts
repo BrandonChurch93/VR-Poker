@@ -178,6 +178,14 @@ export interface Place {
 const deg = (d: number) => (d * Math.PI) / 180;
 const CARD_STEP = 0.074;
 
+/**
+ * The least gap, seen from above and each thing as it lies, between a card laid at rest on the player's side
+ * (the ranking card, the house card) and any other thing on the table. One number, read in two places: the
+ * search that finds the ranking card's box and rest place keeps it, and tests/table.layout.test.ts holds the
+ * laid cards to it, so the two cannot disagree (the lead's B457, 4, and B476, 2).
+ */
+export const REST_CLEAR_M = 0.003;
+
 export const PLACES: Place[] = [
   {
     key: 1, id: "cards.You", name: "Player's five cards, face down", colour: "amber", at: [0, 0.418], on: "felt", seat: "You", madeBy: "table", inT: true,
