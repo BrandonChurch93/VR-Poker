@@ -67587,6 +67587,154 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:36 PM MT",
    "file": "out/work/sound/rest-cuts/G4.24.take1.remake/G4.24.wav"
+  },
+  "312f06c60d5c8ac4d959927f67db14dd3c135ae359a8226c8bf5676b6e9ce995:small.en": {
+   "text": "Ow! What did I do? What did I do this time?",
+   "words": [
+    {
+     "w": "Ow!",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.17
+    },
+    {
+     "w": "What",
+     "start": 1.06,
+     "end": 1.18,
+     "p": 0.978
+    },
+    {
+     "w": "did",
+     "start": 1.18,
+     "end": 1.26,
+     "p": 0.981
+    },
+    {
+     "w": "I",
+     "start": 1.26,
+     "end": 1.4,
+     "p": 0.986
+    },
+    {
+     "w": "do?",
+     "start": 1.4,
+     "end": 1.74,
+     "p": 0.998
+    },
+    {
+     "w": "What",
+     "start": 2.38,
+     "end": 2.58,
+     "p": 0.968
+    },
+    {
+     "w": "did",
+     "start": 2.58,
+     "end": 2.7,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 2.7,
+     "end": 2.82,
+     "p": 0.996
+    },
+    {
+     "w": "do",
+     "start": 2.82,
+     "end": 3,
+     "p": 0.997
+    },
+    {
+     "w": "this",
+     "start": 3,
+     "end": 3.26,
+     "p": 0.803
+    },
+    {
+     "w": "time?",
+     "start": 3.26,
+     "end": 3.66,
+     "p": 1
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:37 PM MT",
+   "file": "audio/voice/source/H1.03.take1.wav"
+  },
+  "d00ecdf6cc2c37730a707c7aa65e4dbf8e55520b071c619c60db21318c6a28c1:small.en": {
+   "text": "Ow! What did I do? What did I do this time?",
+   "words": [
+    {
+     "w": "Ow!",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.243
+    },
+    {
+     "w": "What",
+     "start": 1.04,
+     "end": 1.14,
+     "p": 0.976
+    },
+    {
+     "w": "did",
+     "start": 1.14,
+     "end": 1.24,
+     "p": 0.985
+    },
+    {
+     "w": "I",
+     "start": 1.24,
+     "end": 1.38,
+     "p": 0.985
+    },
+    {
+     "w": "do?",
+     "start": 1.38,
+     "end": 1.72,
+     "p": 0.998
+    },
+    {
+     "w": "What",
+     "start": 2.38,
+     "end": 2.56,
+     "p": 0.969
+    },
+    {
+     "w": "did",
+     "start": 2.56,
+     "end": 2.66,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 2.66,
+     "end": 2.78,
+     "p": 0.994
+    },
+    {
+     "w": "do",
+     "start": 2.78,
+     "end": 2.96,
+     "p": 0.997
+    },
+    {
+     "w": "this",
+     "start": 2.96,
+     "end": 3.22,
+     "p": 0.739
+    },
+    {
+     "w": "time?",
+     "start": 3.22,
+     "end": 3.62,
+     "p": 1
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:37 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.03.take1/H1.03.wav"
   }
  },
  "rows": {
@@ -95181,6 +95329,64 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:34 PM MT"
+  },
+  "H1.03": {
+   "id": "H1.03",
+   "piece": "rest9",
+   "take": "H1.03.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Ow! What did I do... what did I do this time?",
+   "cut": {
+    "file": "audio/voice/source/H1.03.take1.wav",
+    "start": 0.03,
+    "end": 4.04
+   },
+   "sha256": "d00ecdf6cc2c3773",
+   "first": {
+    "model": "small.en",
+    "heard": "Ow! What did I do? What did I do this time?",
+    "pass": true,
+    "want": [
+     "ow",
+     "what",
+     "did",
+     "i",
+     "do",
+     "what",
+     "did",
+     "i",
+     "do",
+     "this",
+     "time"
+    ],
+    "got": [
+     "ow",
+     "what",
+     "did",
+     "i",
+     "do",
+     "what",
+     "did",
+     "i",
+     "do",
+     "this",
+     "time"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:37 PM MT"
   }
  }
 }
