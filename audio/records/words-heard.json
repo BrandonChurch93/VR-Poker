@@ -15644,6 +15644,62 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 1:22 AM MT",
    "file": "out/work/sound/rest-cuts/A9.07.take1/A9.07.wav"
+  },
+  "3e18c1f479836d5a3063fc27750b7a616bacd1ebffe04a46977b4c6d6e15743e:small.en": {
+   "text": "Pear.",
+   "words": [
+    {
+     "w": "Pear.",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.386
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:23 AM MT",
+   "file": "audio/voice/source/A9.09.take1.wav"
+  },
+  "3e18c1f479836d5a3063fc27750b7a616bacd1ebffe04a46977b4c6d6e15743e:medium.en": {
+   "text": "PAIR.",
+   "words": [
+    {
+     "w": "PAIR.",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.582
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:23 AM MT",
+   "file": "audio/voice/source/A9.09.take1.wav"
+  },
+  "5122401c915bd93a5eef81cf8574512741ea0e5ce3706f30f663f32e53b29fd1:small.en": {
+   "text": "Pear.",
+   "words": [
+    {
+     "w": "Pear.",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.231
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:23 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.09.take1/A9.09.wav"
+  },
+  "5122401c915bd93a5eef81cf8574512741ea0e5ce3706f30f663f32e53b29fd1:medium.en": {
+   "text": "PAIR",
+   "words": [
+    {
+     "w": "PAIR",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.537
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:23 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.09.take1/A9.09.wav"
   }
  },
  "rows": {
@@ -20316,6 +20372,63 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:22 AM MT"
+  },
+  "A9.09": {
+   "id": "A9.09",
+   "piece": "rest9",
+   "take": "A9.09.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Pair.",
+   "cut": {
+    "file": "audio/voice/source/A9.09.take1.wav",
+    "start": 0.13,
+    "end": 0.84
+   },
+   "sha256": "5122401c915bd93a",
+   "first": {
+    "model": "small.en",
+    "heard": "Pear.",
+    "pass": false,
+    "want": [
+     "pair"
+    ],
+    "got": [
+     "pear"
+    ],
+    "missing": [
+     "pair"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "pear"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "PAIR",
+    "pass": true,
+    "want": [
+     "pair"
+    ],
+    "got": [
+     "pair"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 1:23 AM MT"
   }
  }
 }

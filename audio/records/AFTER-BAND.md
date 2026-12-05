@@ -1,6 +1,6 @@
 # The loudness after the band (M39)
 
-Written by `npm run sound -- ship` (Dec 5, 2026, 1:22:27 AM MT). No call was made, no credits were spent and no sound file was changed: the shipped files are read and measured.
+Written by `npm run sound -- ship` (Dec 5, 2026, 1:23:30 AM MT). No call was made, no credits were spent and no sound file was changed: the shipped files are read and measured.
 
 - The manager's call M39 (Dec 2, 2026, 6:44 AM MT): "a piece that plays through a band is levelled by its loudness after that band." Each such piece carries a second loudness in the list, `lufsAfterBand`, beside `lufs`: of the whole piece after its own band, as the mixer runs it. It is measured once, here, and stored, so both players read one number and nothing is measured at run time.
 - Which row takes which band: `speakerBand` of `tools/mix.mjs`. The band: `narrowBand` of `tools/lib/mixer.mjs` (one high-pass at the low number, then one low-pass at the high number), run by the mixer's own `lufsAfterBand`, which this command calls. The two bands' numbers: `TUNING.radioBandHz` and `TUNING.tapeBandHz` of `src/sound/tuning.ts`. All are imported and not copied.

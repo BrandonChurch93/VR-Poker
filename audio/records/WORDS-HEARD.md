@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 93 cut files heard; 85 pass (7 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 7 not failed and named to listen to first.
+Counts: 94 cut files heard; 86 pass (8 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 7 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -36,7 +36,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (85)
+## Passed (86)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -112,6 +112,7 @@ None.
 | `A6.45` | rest9 | Raise. | RAISE | not needed | passed |
 | `A6.64` | rest9 | Fold. | Fold. | not needed | passed |
 | `A7.05` | rest9 | Moment of truth. | Moment of truth. | not needed | passed |
+| `A9.09` | rest9 | Pair. | Pear. | PAIR | passed |
 | `A9.11` | rest9 | Pair! | PAIR! | not needed | passed |
 | `B1.07` | rest9 | New guy calls. | New Guy Calls | not needed | passed |
 | `B1.09` | rest9 | New guy pays to see it. | New guy pays to see it! | not needed | passed |
