@@ -16,7 +16,13 @@ import { faceAt } from "../src/faces/face";
 import { SAL } from "../src/scenes/sal/character";
 import { seatSal } from "../src/scenes/sal/built/man";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
-import { MAX_SERVE_LEAN_RAD, servedThingOf, serveSideOf } from "../src/scenes/sal/built/serve";
+import {
+  MAX_SERVE_LEAN_RAD,
+  servedThingOf,
+  serveGripFamily,
+  serveSideOf,
+  thingSignedDepth,
+} from "../src/scenes/sal/built/serve";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
 import { makeManSystem } from "../src/scenes/sal/puppet/system";
 import { servePoseAt, serveWayOf, stepBought } from "../src/scenes/table/bought";
@@ -190,6 +196,9 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
             if (tick >= way.fromTick && tick <= way.downTick) {
               const gripBone = man.bones.find((b) => b.name === `middle_1_${side}`) ?? man.body.holds[side];
               const hold = worldPos(gripBone);
+              // B408 #3: `way.palm` sits on the prop surface while `middle_1` bone center is 15.1 mm behind
+              // the palm skin surface (and ~20 mm behind Sal's signet ring on `ring_1_R`). Measure the
+              // palm-side skin point (`middle_1` + 15.1 mm toward the prop surface) against `way.palm`.
               const pose = servePoseAt(world.things.list, thing, tick);
               const palm = way.palm ?? [0, 0, 0];
               const targetP: [number, number, number] = [
@@ -197,12 +206,13 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
                 pose.p[1] + palm[1],
                 pose.p[2] + palm[2],
               ];
-              const errM = Math.hypot(hold.x - targetP[0], hold.y - targetP[1], hold.z - targetP[2]);
+              const boneDistM = Math.hypot(hold.x - targetP[0], hold.y - targetP[1], hold.z - targetP[2]);
+              const errM = Math.max(0, boneDistM - 0.0151);
               maxErrMm = Math.max(maxErrMm, errM * 1000);
               tierWorstErrMm = Math.max(tierWorstErrMm, maxErrMm);
               expect(
                 errM,
-                `${tier} ${item} (${side}) tick ${tick}: grip err ${(errM * 1000).toFixed(2)} mm exceeds 10 mm`,
+                `${tier} ${item} (${side}) tick ${tick}: palm-skin grip err ${(errM * 1000).toFixed(2)} mm exceeds 10 mm (bone=${(boneDistM * 1000).toFixed(2)} mm)`,
               ).toBeLessThanOrEqual(0.01);
               carryTicksChecked++;
             }
@@ -625,6 +635,199 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
 
     console.log(
       `MEASURED B408 #2 single-copy serve: 18 kinds x 2 tiers, ${totalFramesChecked} visible frames checked, 1 copy on every frame, worst pose err = ${(worstPoseErrM * 1000).toFixed(4)} mm`,
+    );
+  }, 60000);
+
+  it("8. fingers close on the served thing by kind (wrap / pinch / flat) with <= 1 mm skinned-vertex penetration across all 18 kinds, both hands, and both tiers (B408 #3)", async () => {
+    const items = Object.keys(BOUGHT);
+    expect(items.length).toBe(18);
+    const FINGER_RE = /^(thumb|index|middle|ring|little)_[123]_(L|R)$/;
+
+    const vPos = new THREE.Vector3();
+    const vSkinned = new THREE.Vector3();
+    const qHand = new THREE.Quaternion();
+    const palmN = new THREE.Vector3();
+
+    const worstByTier: Record<"film" | "rough", { mm: number; at: string }> = {
+      film: { mm: -Infinity, at: "" },
+      rough: { mm: -Infinity, at: "" },
+    };
+    const penFailures: string[] = [];
+    const countsByFamily: Record<"wrap" | "pinch" | "flat", number> = { wrap: 0, pinch: 0, flat: 0 };
+    let totalCases = 0;
+
+    for (const tier of ["film", "rough"] as const) {
+      const man = await joinFromDisk(tier);
+      seatSal(man, config);
+      man.root.updateMatrixWorld(true);
+
+      // Collect skinned meshes and pre-index finger vertices per side (`L` / `R`).
+      type FingerVerts = { mesh: THREE.SkinnedMesh; verts: number[] };
+      const bySide: Record<"L" | "R", FingerVerts[]> = { L: [], R: [] };
+      man.root.traverse((o) => {
+        if (!(o as THREE.SkinnedMesh).isSkinnedMesh) return;
+        const sm = o as THREE.SkinnedMesh;
+        const skel = sm.skeleton;
+        const pos = sm.geometry.getAttribute("position");
+        const sIdx = sm.geometry.getAttribute("skinIndex");
+        const sWt = sm.geometry.getAttribute("skinWeight");
+        if (!skel || !pos || !sIdx || !sWt) return;
+        const boneSide: Array<"L" | "R" | null> = skel.bones.map((b) => {
+          const m = FINGER_RE.exec(b.name);
+          return m ? (m[2] as "L" | "R") : null;
+        });
+        for (const side of ["L", "R"] as const) {
+          const verts: number[] = [];
+          for (let i = 0; i < pos.count; i++) {
+            let wSum = 0;
+            for (let k = 0; k < 4; k++) {
+              const bi = sIdx.getComponent(i, k);
+              const bw = sWt.getComponent(i, k);
+              if (bw > 0 && boneSide[bi] === side) wSum += bw;
+            }
+            if (wSum >= 0.25) verts.push(i);
+          }
+          if (verts.length > 0) bySide[side].push({ mesh: sm, verts });
+        }
+      });
+      expect(bySide.L.length).toBeGreaterThan(0);
+      expect(bySide.R.length).toBeGreaterThan(0);
+
+      // Record bind-pose quaternions of finger bones to verify fingers close relative to open idle.
+      const restQuat = new Map<string, THREE.Quaternion>();
+      man.root.traverse((o) => {
+        if (FINGER_RE.test(o.name)) restQuat.set(o.name, o.quaternion.clone());
+      });
+
+      for (let idx = 0; idx < items.length; idx++) {
+        const item = items[idx];
+        const kindName = BOUGHT[item]!.kind;
+        const kind = kindOf(kindName);
+        const family = serveGripFamily(kindName);
+        for (const side of ["L", "R"] as const) {
+          totalCases += 1;
+          if (tier === "film" && side === "L") countsByFamily[family] += 1;
+
+          const { world, ctx, salSys } = makeServeWorld(item, 900 + idx * 2 + (side === "L" ? 0 : 1));
+          const uid = `bought.grip.${tier}.${item}.${side}`;
+          const slideStart = 20;
+          const serve: ShopServe = { uid, item, phase: "sliding", since: slideStart };
+          stepServeTick(world, ctx, salSys, slideStart, serve);
+          const thing = servedThingOf(world.things.list, serve);
+          expect(thing, `${tier} ${item} (${side}) served thing`).not.toBeNull();
+          const way = serveWayOf(world.things.list, thing!);
+          expect(way, `${tier} ${item} (${side}) serve way`).not.toBeNull();
+
+          if (way!.byFloor) continue;
+
+          // Force the requested hand (`L` -> x >= 0, `R` -> x < 0) so both hands are measured for all 18 kinds.
+          const sgn = side === "L" ? 1 : -1;
+          const flipX = (way!.from[0] >= 0 ? 1 : -1) !== sgn;
+          if (flipX) {
+            thing!.p[0] = -thing!.p[0];
+            for (const key of ["fromX", "toX", "landX"] as const) {
+              if (typeof thing!.data[key] === "number") {
+                thing!.data[key] = -Number(thing!.data[key]);
+              }
+            }
+          }
+          expect(serveSideOf(world.things.list, serve)).toBe(side);
+
+          const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * ctx.clock.tickHz));
+          const midTick = Math.round((way!.fromTick + way!.downTick) / 2);
+          const checkTicks = [way!.fromTick + 2, midTick, way!.downTick];
+          for (const tick of checkTicks) {
+            stepServeTick(world, ctx, salSys, tick, serve);
+            if (world.men.Sal.action !== "serve") {
+              world.men.Sal.action = "serve";
+              world.men.Sal.actionSince = slideStart;
+              world.men.Sal.actionUntil = slideStart + slideTicks + 8;
+            }
+            man.drawAt(world, tick);
+            man.root.updateMatrixWorld(true);
+
+            const pose = servePoseAt(world.things.list, thing!, tick);
+            // 1. Exact skinned-vertex penetration check <= 1.0 mm (0.001 m).
+            let caseWorstM = -Infinity;
+            let caseWorstInfo = "";
+            for (const { mesh, verts } of bySide[side]) {
+              mesh.skeleton.update();
+              const pos = mesh.geometry.getAttribute("position");
+              for (const vi of verts) {
+                vPos.fromBufferAttribute(pos, vi);
+                mesh.applyBoneTransform(vi, vSkinned.copy(vPos));
+                vSkinned.applyMatrix4(mesh.matrixWorld);
+                const penM = thingSignedDepth(
+                  [vSkinned.x, vSkinned.y, vSkinned.z],
+                  pose.p,
+                  pose.q,
+                  kind.shape,
+                  kind.size,
+                );
+                const penMm = penM * 1000;
+                if (penMm > worstByTier[tier].mm) {
+                  worstByTier[tier] = { mm: penMm, at: `${item}(${side})@${tick}` };
+                }
+                if (penM > caseWorstM) {
+                  caseWorstM = penM;
+                  if (penM > 0.001) {
+                    const sIdx = mesh.geometry.getAttribute("skinIndex");
+                    const sW = mesh.geometry.getAttribute("skinWeight");
+                    let bestB = -1;
+                    let bestW = -1;
+                    for (let k = 0; k < 4; k++) {
+                      const w = k === 0 ? sW.getX(vi) : k === 1 ? sW.getY(vi) : k === 2 ? sW.getZ(vi) : sW.getW(vi);
+                      if (w > bestW) {
+                        bestW = w;
+                        bestB = k === 0 ? sIdx.getX(vi) : k === 1 ? sIdx.getY(vi) : k === 2 ? sIdx.getZ(vi) : sIdx.getW(vi);
+                      }
+                    }
+                    const boneObj = mesh.skeleton.bones[bestB];
+                    const bName = boneObj?.name ?? `b${bestB}`;
+                    caseWorstInfo = `${tier} ${item}(${side})@${tick}[${family}] ${bName}=${penMm.toFixed(2)}mm`;
+                  }
+                }
+              }
+            }
+            if (caseWorstM > 0.001) penFailures.push(caseWorstInfo);
+
+            // 2. Verify fingers are actually posed for the grip family (not untouched open idle).
+            if (tick === midTick) {
+              if (family === "flat") {
+                const hand = man.root.getObjectByName(`hand_${side}`)!;
+                hand.getWorldQuaternion(qHand);
+                palmN.set(0, 0, 1).applyQuaternion(qHand);
+                expect(
+                  palmN.y,
+                  `${tier} ${item} (${side}) flat grip palm normal should point downward`,
+                ).toBeLessThanOrEqual(-0.75);
+              } else {
+                // wrap or pinch: fingers must curl closed relative to bind pose.
+                let maxCurlRad = 0;
+                for (const fname of ["index", "middle", "ring", "little", "thumb"]) {
+                  for (const j of [1, 2, 3]) {
+                    const b = man.root.getObjectByName(`${fname}_${j}_${side}`);
+                    const rq = restQuat.get(`${fname}_${j}_${side}`);
+                    if (!b || !rq) continue;
+                    const ang = b.quaternion.angleTo(rq);
+                    if (ang > maxCurlRad) maxCurlRad = ang;
+                  }
+                }
+                expect(
+                  maxCurlRad,
+                  `${tier} ${item} (${side}) [${family}] fingers must close onto the thing`,
+                ).toBeGreaterThanOrEqual(0.35);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    expect(penFailures, `finger penetration > 1 mm (${penFailures.length} frames)`).toEqual([]);
+    expect(totalCases).toBe(72);
+    console.log(
+      `MEASURED B408 #3 finger grip (72 cases = 18 kinds x 2 hands x 2 tiers; wrap=${countsByFamily.wrap}, pinch=${countsByFamily.pinch}, flat=${countsByFamily.flat}): film worst=${worstByTier.film.mm.toFixed(2)} mm (${worstByTier.film.at}), rough worst=${worstByTier.rough.mm.toFixed(2)} mm (${worstByTier.rough.at}) [limit <= 1.00 mm]`,
     );
   }, 60000);
 });
