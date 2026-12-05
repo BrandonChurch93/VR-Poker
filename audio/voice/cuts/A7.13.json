@@ -1,0 +1,440 @@
+{
+ "id": "A7.13",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.13",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A7.13.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[smug, innocent] Dealer wins, funny how that works.",
+ "scene": {
+  "file": "audio/voice/source/A7.13.take1.wav",
+  "start": 0.04,
+  "end": 2.8
+ },
+ "seconds": 2.76,
+ "words": {
+  "start": 0.12,
+  "end": 2.84
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "D",
+   "start": 0.101,
+   "end": 0.181
+  },
+  {
+   "c": "e",
+   "start": 0.181,
+   "end": 0.262
+  },
+  {
+   "c": "a",
+   "start": 0.262,
+   "end": 0.302
+  },
+  {
+   "c": "l",
+   "start": 0.302,
+   "end": 0.423
+  },
+  {
+   "c": "e",
+   "start": 0.423,
+   "end": 0.463
+  },
+  {
+   "c": "r",
+   "start": 0.463,
+   "end": 0.484
+  },
+  {
+   "c": " ",
+   "start": 0.484,
+   "end": 0.544
+  },
+  {
+   "c": "w",
+   "start": 0.544,
+   "end": 0.685
+  },
+  {
+   "c": "i",
+   "start": 0.685,
+   "end": 0.766
+  },
+  {
+   "c": "n",
+   "start": 0.766,
+   "end": 0.886
+  },
+  {
+   "c": "s",
+   "start": 0.886,
+   "end": 0.947
+  },
+  {
+   "c": ",",
+   "start": 0.947,
+   "end": 0.947
+  },
+  {
+   "c": " ",
+   "start": 0.947,
+   "end": 1.41
+  },
+  {
+   "c": "f",
+   "start": 1.41,
+   "end": 1.531
+  },
+  {
+   "c": "u",
+   "start": 1.531,
+   "end": 1.551
+  },
+  {
+   "c": "n",
+   "start": 1.551,
+   "end": 1.632
+  },
+  {
+   "c": "n",
+   "start": 1.632,
+   "end": 1.672
+  },
+  {
+   "c": "y",
+   "start": 1.672,
+   "end": 1.692
+  },
+  {
+   "c": " ",
+   "start": 1.692,
+   "end": 1.773
+  },
+  {
+   "c": "h",
+   "start": 1.773,
+   "end": 1.833
+  },
+  {
+   "c": "o",
+   "start": 1.833,
+   "end": 1.853
+  },
+  {
+   "c": "w",
+   "start": 1.853,
+   "end": 1.874
+  },
+  {
+   "c": " ",
+   "start": 1.874,
+   "end": 1.954
+  },
+  {
+   "c": "t",
+   "start": 1.954,
+   "end": 1.994
+  },
+  {
+   "c": "h",
+   "start": 1.994,
+   "end": 2.035
+  },
+  {
+   "c": "a",
+   "start": 2.035,
+   "end": 2.055
+  },
+  {
+   "c": "t",
+   "start": 2.055,
+   "end": 2.095
+  },
+  {
+   "c": " ",
+   "start": 2.095,
+   "end": 2.176
+  },
+  {
+   "c": "w",
+   "start": 2.176,
+   "end": 2.276
+  },
+  {
+   "c": "o",
+   "start": 2.276,
+   "end": 2.297
+  },
+  {
+   "c": "r",
+   "start": 2.297,
+   "end": 2.377
+  },
+  {
+   "c": "k",
+   "start": 2.377,
+   "end": 2.478
+  },
+  {
+   "c": "s",
+   "start": 2.478,
+   "end": 2.498
+  },
+  {
+   "c": ".",
+   "start": 2.498,
+   "end": 2.498
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Dealer",
+   "start": 0.101,
+   "end": 0.484
+  },
+  {
+   "w": "wins,",
+   "start": 0.544,
+   "end": 0.947
+  },
+  {
+   "w": "funny",
+   "start": 1.41,
+   "end": 1.692
+  },
+  {
+   "w": "how",
+   "start": 1.773,
+   "end": 1.874
+  },
+  {
+   "w": "that",
+   "start": 1.954,
+   "end": 2.095
+  },
+  {
+   "w": "works.",
+   "start": 2.176,
+   "end": 2.498
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "4c3e6951cf932d1d",
+  "sound": {
+   "from": 0.03,
+   "to": 2.66
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "how",
+    "by": 0.027,
+    "timing": 1.8,
+    "tool": 1.773
+   },
+   "end": {
+    "w": "wins,",
+    "by": 0.133,
+    "timing": 1.08,
+    "tool": 0.947
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.105,
+   "end": 0.12
+  },
+  {
+   "c": "D",
+   "start": 0.12,
+   "end": 0.173
+  },
+  {
+   "c": "e",
+   "start": 0.173,
+   "end": 0.227
+  },
+  {
+   "c": "a",
+   "start": 0.227,
+   "end": 0.28
+  },
+  {
+   "c": "l",
+   "start": 0.28,
+   "end": 0.333
+  },
+  {
+   "c": "e",
+   "start": 0.333,
+   "end": 0.387
+  },
+  {
+   "c": "r",
+   "start": 0.387,
+   "end": 0.44
+  },
+  {
+   "c": " ",
+   "start": 0.44,
+   "end": 0.52
+  },
+  {
+   "c": "w",
+   "start": 0.52,
+   "end": 0.66
+  },
+  {
+   "c": "i",
+   "start": 0.66,
+   "end": 0.8
+  },
+  {
+   "c": "n",
+   "start": 0.8,
+   "end": 0.94
+  },
+  {
+   "c": "s",
+   "start": 0.94,
+   "end": 1.08
+  },
+  {
+   "c": ",",
+   "start": 1.08,
+   "end": 1.24
+  },
+  {
+   "c": " ",
+   "start": 1.24,
+   "end": 1.4
+  },
+  {
+   "c": "f",
+   "start": 1.4,
+   "end": 1.453
+  },
+  {
+   "c": "u",
+   "start": 1.453,
+   "end": 1.507
+  },
+  {
+   "c": "n",
+   "start": 1.507,
+   "end": 1.56
+  },
+  {
+   "c": "n",
+   "start": 1.56,
+   "end": 1.64
+  },
+  {
+   "c": "y",
+   "start": 1.64,
+   "end": 1.72
+  },
+  {
+   "c": " ",
+   "start": 1.72,
+   "end": 1.8
+  },
+  {
+   "c": "h",
+   "start": 1.8,
+   "end": 1.827
+  },
+  {
+   "c": "o",
+   "start": 1.827,
+   "end": 1.853
+  },
+  {
+   "c": "w",
+   "start": 1.853,
+   "end": 1.88
+  },
+  {
+   "c": " ",
+   "start": 1.88,
+   "end": 1.96
+  },
+  {
+   "c": "t",
+   "start": 1.96,
+   "end": 2
+  },
+  {
+   "c": "h",
+   "start": 2,
+   "end": 2.04
+  },
+  {
+   "c": "a",
+   "start": 2.04,
+   "end": 2.08
+  },
+  {
+   "c": "t",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "c": " ",
+   "start": 2.12,
+   "end": 2.2
+  },
+  {
+   "c": "w",
+   "start": 2.2,
+   "end": 2.28
+  },
+  {
+   "c": "o",
+   "start": 2.28,
+   "end": 2.36
+  },
+  {
+   "c": "r",
+   "start": 2.36,
+   "end": 2.44
+  },
+  {
+   "c": "k",
+   "start": 2.44,
+   "end": 2.52
+  },
+  {
+   "c": "s",
+   "start": 2.52,
+   "end": 2.6
+  },
+  {
+   "c": ".",
+   "start": 2.6,
+   "end": 2.84
+  }
+ ]
+}
