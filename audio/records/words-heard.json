@@ -51381,6 +51381,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 10:59 AM MT",
    "file": "out/work/sound/rest-cuts/F1.29.take1/F1.29.wav"
+  },
+  "b2609ba5eff243fd60d74ba5149da8299d6eb1a50d715e32c966fbe0c3b43342:small.en": {
+   "text": "Ugh... Ugh...",
+   "words": [
+    {
+     "w": "Ugh...",
+     "start": 0,
+     "end": 1.08,
+     "p": 0.385
+    },
+    {
+     "w": "Ugh...",
+     "start": 1.08,
+     "end": 2.14,
+     "p": 0.772
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:59 AM MT",
+   "file": "audio/voice/source/F1.29.take1.remake.wav"
+  },
+  "e2cbc772cf9c35518f951f37a5c8fe7ad3b795477b78e66f66ac06fb026a4ecd:small.en": {
+   "text": "Ugh! Ugh!",
+   "words": [
+    {
+     "w": "Ugh!",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.475
+    },
+    {
+     "w": "Ugh!",
+     "start": 1,
+     "end": 1.44,
+     "p": 0.834
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:59 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.29.take1.remake/F1.29.wav"
   }
  },
  "rows": {
