@@ -21987,6 +21987,119 @@
     ]
    }
   },
+  "E2.03": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E2.03",
+     "seconds": 6.24,
+     "loop": null,
+     "lufs": -18.9,
+     "peakDb": -2.2,
+     "index": 0,
+     "id": "E2.03",
+     "take": 1,
+     "source": "audio/voice/cuts/E2.03.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 6.12
+    },
+    "firstWordAfterSound": 0.07,
+    "words": [
+     {
+      "w": "There's",
+      "start": 0.1,
+      "end": 0.361
+     },
+     {
+      "w": "a",
+      "start": 0.421,
+      "end": 0.441
+     },
+     {
+      "w": "bet.",
+      "start": 0.522,
+      "end": 0.762
+     },
+     {
+      "w": "One",
+      "start": 1.405,
+      "end": 1.525
+     },
+     {
+      "w": "stack",
+      "start": 1.585,
+      "end": 1.826
+     },
+     {
+      "w": "to",
+      "start": 1.906,
+      "end": 1.986
+     },
+     {
+      "w": "call,",
+      "start": 2.067,
+      "end": 2.388
+     },
+     {
+      "w": "two",
+      "start": 2.789,
+      "end": 2.929
+     },
+     {
+      "w": "to",
+      "start": 3.03,
+      "end": 3.11
+     },
+     {
+      "w": "raise.",
+      "start": 3.19,
+      "end": 3.511
+     },
+     {
+      "w": "Or",
+      "start": 4.214,
+      "end": 4.274
+     },
+     {
+      "w": "toss",
+      "start": 4.635,
+      "end": 4.835
+     },
+     {
+      "w": "your",
+      "start": 4.916,
+      "end": 5.016
+     },
+     {
+      "w": "cards",
+      "start": 5.056,
+      "end": 5.357
+     },
+     {
+      "w": "in",
+      "start": 5.437,
+      "end": 5.478
+     },
+     {
+      "w": "to",
+      "start": 5.558,
+      "end": 5.638
+     },
+     {
+      "w": "fold.",
+      "start": 5.718,
+      "end": 6.039
+     }
+    ]
+   }
+  },
   "E2.04": {
    "kind": "line",
    "pieces": [
@@ -23865,6 +23978,15 @@
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Pal.\"; small.en heard \"P.A.L.\"; medium.en heard \"Pow.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+   ]
+  },
+  {
+   "row": "E2.03",
+   "id": "E2.03",
+   "piece": "E2.03",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"There's a bet. One stack to call, two to raise. Or toss your cards in to fold.\"; small.en heard \"There's a bet. One stack to call, two to raise, or toss your cards in the fold.\"; medium.en heard \"There's a bet. One stack to call, two to raise. Or, toss your cards in the fold.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake"
    ]
   },
   {
@@ -81132,6 +81254,171 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"On\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "E2.03",
+    "piece": "E2.03",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/E2.03.wav",
+    "gainDb": 0,
+    "seconds": 6.24,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 6.12
+     },
+     "firstWordAfterSound": 0.07,
+     "movedBy": {
+      "start": {
+       "w": "Or",
+       "by": 0.154,
+       "timing": 4.06,
+       "tool": 4.214
+      },
+      "end": {
+       "w": "raise.",
+       "by": 0.149,
+       "timing": 3.66,
+       "tool": 3.511
+      }
+     },
+     "words": [
+      {
+       "w": "There's",
+       "start": 0.1,
+       "end": 0.361
+      },
+      {
+       "w": "a",
+       "start": 0.421,
+       "end": 0.441
+      },
+      {
+       "w": "bet.",
+       "start": 0.522,
+       "end": 0.762
+      },
+      {
+       "w": "One",
+       "start": 1.405,
+       "end": 1.525
+      },
+      {
+       "w": "stack",
+       "start": 1.585,
+       "end": 1.826
+      },
+      {
+       "w": "to",
+       "start": 1.906,
+       "end": 1.986
+      },
+      {
+       "w": "call,",
+       "start": 2.067,
+       "end": 2.388
+      },
+      {
+       "w": "two",
+       "start": 2.789,
+       "end": 2.929
+      },
+      {
+       "w": "to",
+       "start": 3.03,
+       "end": 3.11
+      },
+      {
+       "w": "raise.",
+       "start": 3.19,
+       "end": 3.511
+      },
+      {
+       "w": "Or",
+       "start": 4.214,
+       "end": 4.274
+      },
+      {
+       "w": "toss",
+       "start": 4.635,
+       "end": 4.835
+      },
+      {
+       "w": "your",
+       "start": 4.916,
+       "end": 5.016
+      },
+      {
+       "w": "cards",
+       "start": 5.056,
+       "end": 5.357
+      },
+      {
+       "w": "in",
+       "start": 5.437,
+       "end": 5.478
+      },
+      {
+       "w": "to",
+       "start": 5.558,
+       "end": 5.638
+      },
+      {
+       "w": "fold.",
+       "start": 5.718,
+       "end": 6.039
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E2.03.ogg",
+      "bytes": 57513,
+      "sha256": "b3ae538499b098de",
+      "seconds": 6.24,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 299520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 6.240 s on disk against 6.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.9,
+      "timing": "public/audio/opus/voice/E2.03.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E2.03.mp3",
+      "bytes": 50324,
+      "sha256": "f82b5fd1f812d877",
+      "seconds": 6.24,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 299520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 6.240 s on disk against 6.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.2,
+      "timing": "public/audio/mp3/voice/E2.03.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"There's a bet. One stack to call, two to raise. Or toss your cards in to fold.\"; small.en heard \"There's a bet. One stack to call, two to raise, or toss your cards in the fold.\"; medium.en heard \"There's a bet. One stack to call, two to raise. Or, toss your cards in the fold.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake"
     ]
    },
    {

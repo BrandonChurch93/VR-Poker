@@ -1,0 +1,542 @@
+{
+ "id": "E2.03",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "E2.03",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "E2.03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[plain, laying out the choices] There's a bet. One stack to call, two to raise. Or toss your cards in to fold.",
+ "scene": {
+  "file": "audio/voice/source/E2.03.take1.wav",
+  "start": 0.02,
+  "end": 6.26
+ },
+ "seconds": 6.24,
+ "words": {
+  "start": 0.14,
+  "end": 6.38
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "T",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "c": "h",
+   "start": 0.12,
+   "end": 0.181
+  },
+  {
+   "c": "e",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "c": "r",
+   "start": 0.201,
+   "end": 0.241
+  },
+  {
+   "c": "e",
+   "start": 0.241,
+   "end": 0.301
+  },
+  {
+   "c": "'",
+   "start": 0.301,
+   "end": 0.321
+  },
+  {
+   "c": "s",
+   "start": 0.321,
+   "end": 0.361
+  },
+  {
+   "c": " ",
+   "start": 0.361,
+   "end": 0.421
+  },
+  {
+   "c": "a",
+   "start": 0.421,
+   "end": 0.441
+  },
+  {
+   "c": " ",
+   "start": 0.441,
+   "end": 0.522
+  },
+  {
+   "c": "b",
+   "start": 0.522,
+   "end": 0.622
+  },
+  {
+   "c": "e",
+   "start": 0.622,
+   "end": 0.742
+  },
+  {
+   "c": "t",
+   "start": 0.742,
+   "end": 0.762
+  },
+  {
+   "c": ".",
+   "start": 0.762,
+   "end": 0.762
+  },
+  {
+   "c": " ",
+   "start": 0.762,
+   "end": 1.405
+  },
+  {
+   "c": "O",
+   "start": 1.405,
+   "end": 1.445
+  },
+  {
+   "c": "n",
+   "start": 1.445,
+   "end": 1.485
+  },
+  {
+   "c": "e",
+   "start": 1.485,
+   "end": 1.525
+  },
+  {
+   "c": " ",
+   "start": 1.525,
+   "end": 1.585
+  },
+  {
+   "c": "s",
+   "start": 1.585,
+   "end": 1.645
+  },
+  {
+   "c": "t",
+   "start": 1.645,
+   "end": 1.726
+  },
+  {
+   "c": "a",
+   "start": 1.726,
+   "end": 1.746
+  },
+  {
+   "c": "c",
+   "start": 1.746,
+   "end": 1.806
+  },
+  {
+   "c": "k",
+   "start": 1.806,
+   "end": 1.826
+  },
+  {
+   "c": " ",
+   "start": 1.826,
+   "end": 1.906
+  },
+  {
+   "c": "t",
+   "start": 1.906,
+   "end": 1.966
+  },
+  {
+   "c": "o",
+   "start": 1.966,
+   "end": 1.986
+  },
+  {
+   "c": " ",
+   "start": 1.986,
+   "end": 2.067
+  },
+  {
+   "c": "c",
+   "start": 2.067,
+   "end": 2.247
+  },
+  {
+   "c": "a",
+   "start": 2.247,
+   "end": 2.267
+  },
+  {
+   "c": "l",
+   "start": 2.267,
+   "end": 2.348
+  },
+  {
+   "c": "l",
+   "start": 2.348,
+   "end": 2.388
+  },
+  {
+   "c": ",",
+   "start": 2.388,
+   "end": 2.388
+  },
+  {
+   "c": " ",
+   "start": 2.388,
+   "end": 2.789
+  },
+  {
+   "c": "t",
+   "start": 2.789,
+   "end": 2.809
+  },
+  {
+   "c": "w",
+   "start": 2.809,
+   "end": 2.909
+  },
+  {
+   "c": "o",
+   "start": 2.909,
+   "end": 2.929
+  },
+  {
+   "c": " ",
+   "start": 2.929,
+   "end": 3.03
+  },
+  {
+   "c": "t",
+   "start": 3.03,
+   "end": 3.09
+  },
+  {
+   "c": "o",
+   "start": 3.09,
+   "end": 3.11
+  },
+  {
+   "c": " ",
+   "start": 3.11,
+   "end": 3.19
+  },
+  {
+   "c": "r",
+   "start": 3.19,
+   "end": 3.311
+  },
+  {
+   "c": "a",
+   "start": 3.311,
+   "end": 3.371
+  },
+  {
+   "c": "i",
+   "start": 3.371,
+   "end": 3.471
+  },
+  {
+   "c": "s",
+   "start": 3.471,
+   "end": 3.491
+  },
+  {
+   "c": "e",
+   "start": 3.491,
+   "end": 3.511
+  },
+  {
+   "c": ".",
+   "start": 3.511,
+   "end": 3.511
+  },
+  {
+   "c": " ",
+   "start": 3.511,
+   "end": 4.214
+  },
+  {
+   "c": "O",
+   "start": 4.214,
+   "end": 4.234
+  },
+  {
+   "c": "r",
+   "start": 4.234,
+   "end": 4.274
+  },
+  {
+   "c": " ",
+   "start": 4.274,
+   "end": 4.635
+  },
+  {
+   "c": "t",
+   "start": 4.635,
+   "end": 4.735
+  },
+  {
+   "c": "o",
+   "start": 4.735,
+   "end": 4.755
+  },
+  {
+   "c": "s",
+   "start": 4.755,
+   "end": 4.815
+  },
+  {
+   "c": "s",
+   "start": 4.815,
+   "end": 4.835
+  },
+  {
+   "c": " ",
+   "start": 4.835,
+   "end": 4.916
+  },
+  {
+   "c": "y",
+   "start": 4.916,
+   "end": 4.936
+  },
+  {
+   "c": "o",
+   "start": 4.936,
+   "end": 4.956
+  },
+  {
+   "c": "u",
+   "start": 4.956,
+   "end": 4.996
+  },
+  {
+   "c": "r",
+   "start": 4.996,
+   "end": 5.016
+  },
+  {
+   "c": " ",
+   "start": 5.016,
+   "end": 5.056
+  },
+  {
+   "c": "c",
+   "start": 5.056,
+   "end": 5.197
+  },
+  {
+   "c": "a",
+   "start": 5.197,
+   "end": 5.217
+  },
+  {
+   "c": "r",
+   "start": 5.217,
+   "end": 5.277
+  },
+  {
+   "c": "d",
+   "start": 5.277,
+   "end": 5.337
+  },
+  {
+   "c": "s",
+   "start": 5.337,
+   "end": 5.357
+  },
+  {
+   "c": " ",
+   "start": 5.357,
+   "end": 5.437
+  },
+  {
+   "c": "i",
+   "start": 5.437,
+   "end": 5.457
+  },
+  {
+   "c": "n",
+   "start": 5.457,
+   "end": 5.478
+  },
+  {
+   "c": " ",
+   "start": 5.478,
+   "end": 5.558
+  },
+  {
+   "c": "t",
+   "start": 5.558,
+   "end": 5.618
+  },
+  {
+   "c": "o",
+   "start": 5.618,
+   "end": 5.638
+  },
+  {
+   "c": " ",
+   "start": 5.638,
+   "end": 5.718
+  },
+  {
+   "c": "f",
+   "start": 5.718,
+   "end": 5.879
+  },
+  {
+   "c": "o",
+   "start": 5.879,
+   "end": 5.939
+  },
+  {
+   "c": "l",
+   "start": 5.939,
+   "end": 6.019
+  },
+  {
+   "c": "d",
+   "start": 6.019,
+   "end": 6.039
+  },
+  {
+   "c": ".",
+   "start": 6.039,
+   "end": 6.039
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "firstTakeShips": {
+  "rule": "kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026",
+  "heard": "E2.03: the row \"There's a bet. One stack to call, two to raise. Or toss your cards in to fold.\"; small.en heard \"There's a bet. One stack to call, two to raise, or toss your cards in the fold.\"; medium.en heard \"There's a bet. One stack to call, two to raise. Or, toss your cards in the fold.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake)"
+ },
+ "wordTimes": [
+  {
+   "w": "There's",
+   "start": 0.1,
+   "end": 0.361
+  },
+  {
+   "w": "a",
+   "start": 0.421,
+   "end": 0.441
+  },
+  {
+   "w": "bet.",
+   "start": 0.522,
+   "end": 0.762
+  },
+  {
+   "w": "One",
+   "start": 1.405,
+   "end": 1.525
+  },
+  {
+   "w": "stack",
+   "start": 1.585,
+   "end": 1.826
+  },
+  {
+   "w": "to",
+   "start": 1.906,
+   "end": 1.986
+  },
+  {
+   "w": "call,",
+   "start": 2.067,
+   "end": 2.388
+  },
+  {
+   "w": "two",
+   "start": 2.789,
+   "end": 2.929
+  },
+  {
+   "w": "to",
+   "start": 3.03,
+   "end": 3.11
+  },
+  {
+   "w": "raise.",
+   "start": 3.19,
+   "end": 3.511
+  },
+  {
+   "w": "Or",
+   "start": 4.214,
+   "end": 4.274
+  },
+  {
+   "w": "toss",
+   "start": 4.635,
+   "end": 4.835
+  },
+  {
+   "w": "your",
+   "start": 4.916,
+   "end": 5.016
+  },
+  {
+   "w": "cards",
+   "start": 5.056,
+   "end": 5.357
+  },
+  {
+   "w": "in",
+   "start": 5.437,
+   "end": 5.478
+  },
+  {
+   "w": "to",
+   "start": 5.558,
+   "end": 5.638
+  },
+  {
+   "w": "fold.",
+   "start": 5.718,
+   "end": 6.039
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f8bc82d7fafe3019",
+  "sound": {
+   "from": 0.03,
+   "to": 6.12
+  },
+  "firstWordAfterSound": 0.07,
+  "movedBy": {
+   "start": {
+    "w": "Or",
+    "by": 0.154,
+    "timing": 4.06,
+    "tool": 4.214
+   },
+   "end": {
+    "w": "raise.",
+    "by": 0.149,
+    "timing": 3.66,
+    "tool": 3.511
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

@@ -47876,6 +47876,422 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 8:14 AM MT",
    "file": "out/work/sound/rest-cuts/A5.24.take1.remake/A5.24.wav"
+  },
+  "40a856064aae1d10d69de55414ad59cf57de646d66a6bc7beca4b1b01fe76885:small.en": {
+   "text": "There's a bet. One stack to call, two to raise. Or toss your cards into fold.",
+   "words": [
+    {
+     "w": "There's",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.966
+    },
+    {
+     "w": "a",
+     "start": 0.4,
+     "end": 0.52,
+     "p": 0.995
+    },
+    {
+     "w": "bet.",
+     "start": 0.52,
+     "end": 0.72,
+     "p": 0.99
+    },
+    {
+     "w": "One",
+     "start": 1.34,
+     "end": 1.46,
+     "p": 0.908
+    },
+    {
+     "w": "stack",
+     "start": 1.46,
+     "end": 1.7,
+     "p": 0.931
+    },
+    {
+     "w": "to",
+     "start": 1.7,
+     "end": 1.92,
+     "p": 0.998
+    },
+    {
+     "w": "call,",
+     "start": 1.92,
+     "end": 2.34,
+     "p": 0.995
+    },
+    {
+     "w": "two",
+     "start": 2.62,
+     "end": 2.9,
+     "p": 0.967
+    },
+    {
+     "w": "to",
+     "start": 2.9,
+     "end": 3.04,
+     "p": 0.998
+    },
+    {
+     "w": "raise.",
+     "start": 3.04,
+     "end": 3.38,
+     "p": 0.996
+    },
+    {
+     "w": "Or",
+     "start": 3.96,
+     "end": 4.24,
+     "p": 0.968
+    },
+    {
+     "w": "toss",
+     "start": 4.24,
+     "end": 4.7,
+     "p": 0.75
+    },
+    {
+     "w": "your",
+     "start": 4.7,
+     "end": 4.9,
+     "p": 0.987
+    },
+    {
+     "w": "cards",
+     "start": 4.9,
+     "end": 5.22,
+     "p": 0.997
+    },
+    {
+     "w": "into",
+     "start": 5.22,
+     "end": 5.52,
+     "p": 0.932
+    },
+    {
+     "w": "fold.",
+     "start": 5.52,
+     "end": 5.88,
+     "p": 0.951
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:15 AM MT",
+   "file": "audio/voice/source/E2.03.take1.remake.wav"
+  },
+  "40a856064aae1d10d69de55414ad59cf57de646d66a6bc7beca4b1b01fe76885:medium.en": {
+   "text": "There's a bet. One stack to call, two to raise. Or, toss your cards into fold.",
+   "words": [
+    {
+     "w": "There's",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.949
+    },
+    {
+     "w": "a",
+     "start": 0.4,
+     "end": 0.48,
+     "p": 0.997
+    },
+    {
+     "w": "bet.",
+     "start": 0.48,
+     "end": 0.78,
+     "p": 0.997
+    },
+    {
+     "w": "One",
+     "start": 1.3,
+     "end": 1.46,
+     "p": 0.935
+    },
+    {
+     "w": "stack",
+     "start": 1.46,
+     "end": 1.78,
+     "p": 0.978
+    },
+    {
+     "w": "to",
+     "start": 1.78,
+     "end": 1.94,
+     "p": 0.996
+    },
+    {
+     "w": "call,",
+     "start": 1.94,
+     "end": 2.36,
+     "p": 0.999
+    },
+    {
+     "w": "two",
+     "start": 2.76,
+     "end": 2.9,
+     "p": 0.986
+    },
+    {
+     "w": "to",
+     "start": 2.9,
+     "end": 3.08,
+     "p": 0.992
+    },
+    {
+     "w": "raise.",
+     "start": 3.08,
+     "end": 3.5,
+     "p": 0.995
+    },
+    {
+     "w": "Or,",
+     "start": 3.98,
+     "end": 4.28,
+     "p": 0.966
+    },
+    {
+     "w": "toss",
+     "start": 4.56,
+     "end": 4.72,
+     "p": 0.99
+    },
+    {
+     "w": "your",
+     "start": 4.72,
+     "end": 4.9,
+     "p": 0.995
+    },
+    {
+     "w": "cards",
+     "start": 4.9,
+     "end": 5.26,
+     "p": 0.998
+    },
+    {
+     "w": "into",
+     "start": 5.26,
+     "end": 5.54,
+     "p": 0.961
+    },
+    {
+     "w": "fold.",
+     "start": 5.54,
+     "end": 5.92,
+     "p": 0.64
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:15 AM MT",
+   "file": "audio/voice/source/E2.03.take1.remake.wav"
+  },
+  "5c4304122c1eabe08e4ac05d2b09e7976ca48740c50912674944ec508bfdea63:small.en": {
+   "text": "There's a bet. One stack to call, two to raise, or toss your cards into fold.",
+   "words": [
+    {
+     "w": "There's",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.966
+    },
+    {
+     "w": "a",
+     "start": 0.36,
+     "end": 0.48,
+     "p": 0.995
+    },
+    {
+     "w": "bet.",
+     "start": 0.48,
+     "end": 0.7,
+     "p": 0.989
+    },
+    {
+     "w": "One",
+     "start": 1.28,
+     "end": 1.4,
+     "p": 0.912
+    },
+    {
+     "w": "stack",
+     "start": 1.4,
+     "end": 1.68,
+     "p": 0.921
+    },
+    {
+     "w": "to",
+     "start": 1.68,
+     "end": 1.88,
+     "p": 0.998
+    },
+    {
+     "w": "call,",
+     "start": 1.88,
+     "end": 2.3,
+     "p": 0.995
+    },
+    {
+     "w": "two",
+     "start": 2.56,
+     "end": 2.86,
+     "p": 0.973
+    },
+    {
+     "w": "to",
+     "start": 2.86,
+     "end": 3.02,
+     "p": 0.998
+    },
+    {
+     "w": "raise,",
+     "start": 3.02,
+     "end": 3.36,
+     "p": 0.997
+    },
+    {
+     "w": "or",
+     "start": 3.9,
+     "end": 4.22,
+     "p": 0.976
+    },
+    {
+     "w": "toss",
+     "start": 4.22,
+     "end": 4.66,
+     "p": 0.951
+    },
+    {
+     "w": "your",
+     "start": 4.66,
+     "end": 4.86,
+     "p": 0.989
+    },
+    {
+     "w": "cards",
+     "start": 4.86,
+     "end": 5.2,
+     "p": 0.996
+    },
+    {
+     "w": "into",
+     "start": 5.2,
+     "end": 5.48,
+     "p": 0.902
+    },
+    {
+     "w": "fold.",
+     "start": 5.48,
+     "end": 5.84,
+     "p": 0.951
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:15 AM MT",
+   "file": "out/work/sound/rest-cuts/E2.03.take1.remake/E2.03.wav"
+  },
+  "5c4304122c1eabe08e4ac05d2b09e7976ca48740c50912674944ec508bfdea63:medium.en": {
+   "text": "There's a bet. One stack to call, two to raise. Or, toss your cards into fold.",
+   "words": [
+    {
+     "w": "There's",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.947
+    },
+    {
+     "w": "a",
+     "start": 0.36,
+     "end": 0.46,
+     "p": 0.997
+    },
+    {
+     "w": "bet.",
+     "start": 0.46,
+     "end": 0.76,
+     "p": 0.997
+    },
+    {
+     "w": "One",
+     "start": 1.28,
+     "end": 1.44,
+     "p": 0.939
+    },
+    {
+     "w": "stack",
+     "start": 1.44,
+     "end": 1.74,
+     "p": 0.98
+    },
+    {
+     "w": "to",
+     "start": 1.74,
+     "end": 1.9,
+     "p": 0.997
+    },
+    {
+     "w": "call,",
+     "start": 1.9,
+     "end": 2.32,
+     "p": 0.999
+    },
+    {
+     "w": "two",
+     "start": 2.74,
+     "end": 2.86,
+     "p": 0.985
+    },
+    {
+     "w": "to",
+     "start": 2.86,
+     "end": 3.04,
+     "p": 0.994
+    },
+    {
+     "w": "raise.",
+     "start": 3.04,
+     "end": 3.48,
+     "p": 0.994
+    },
+    {
+     "w": "Or,",
+     "start": 3.94,
+     "end": 4.24,
+     "p": 0.962
+    },
+    {
+     "w": "toss",
+     "start": 4.54,
+     "end": 4.7,
+     "p": 0.992
+    },
+    {
+     "w": "your",
+     "start": 4.7,
+     "end": 4.86,
+     "p": 0.995
+    },
+    {
+     "w": "cards",
+     "start": 4.86,
+     "end": 5.24,
+     "p": 0.997
+    },
+    {
+     "w": "into",
+     "start": 5.24,
+     "end": 5.5,
+     "p": 0.956
+    },
+    {
+     "w": "fold.",
+     "start": 5.5,
+     "end": 5.9,
+     "p": 0.612
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:16 AM MT",
+   "file": "out/work/sound/rest-cuts/E2.03.take1.remake/E2.03.wav"
   }
  },
  "rows": {
@@ -66284,6 +66700,131 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 8:14 AM MT"
+  },
+  "E2.03": {
+   "id": "E2.03",
+   "piece": "rest9",
+   "take": "E2.03.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "There's a bet. One stack to call, two to raise. Or toss your cards in to fold.",
+   "cut": {
+    "file": "audio/voice/source/E2.03.take1.wav",
+    "start": 0.02,
+    "end": 6.26
+   },
+   "sha256": "f8bc82d7fafe3019",
+   "first": {
+    "model": "small.en",
+    "heard": "There's a bet. One stack to call, two to raise, or toss your cards in the fold.",
+    "pass": false,
+    "want": [
+     "theres",
+     "a",
+     "bet",
+     "one",
+     "stack",
+     "to",
+     "call",
+     "two",
+     "to",
+     "raise",
+     "or",
+     "toss",
+     "your",
+     "cards",
+     "in",
+     "to",
+     "fold"
+    ],
+    "got": [
+     "theres",
+     "a",
+     "bet",
+     "one",
+     "stack",
+     "to",
+     "call",
+     "two",
+     "to",
+     "raise",
+     "or",
+     "toss",
+     "your",
+     "cards",
+     "in",
+     "the",
+     "fold"
+    ],
+    "missing": [
+     "to"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "the"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "There's a bet. One stack to call, two to raise. Or, toss your cards in the fold.",
+    "pass": false,
+    "want": [
+     "theres",
+     "a",
+     "bet",
+     "one",
+     "stack",
+     "to",
+     "call",
+     "two",
+     "to",
+     "raise",
+     "or",
+     "toss",
+     "your",
+     "cards",
+     "in",
+     "to",
+     "fold"
+    ],
+    "got": [
+     "theres",
+     "a",
+     "bet",
+     "one",
+     "stack",
+     "to",
+     "call",
+     "two",
+     "to",
+     "raise",
+     "or",
+     "toss",
+     "your",
+     "cards",
+     "in",
+     "the",
+     "fold"
+    ],
+    "missing": [
+     "to"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "the"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+   "pass": false,
+   "fault": false,
+   "remake": true,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 8:16 AM MT"
   }
  }
 }
