@@ -19462,6 +19462,94 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:00 AM MT",
    "file": "out/work/sound/rest-cuts/A10.39.take1/A10.39.wav"
+  },
+  "00b460779c19c8cbfdfbf31fa7420ea9138c3e96413e4a1c1323387cf71f1170:small.en": {
+   "text": "Same hand, high card settles it.",
+   "words": [
+    {
+     "w": "Same",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.877
+    },
+    {
+     "w": "hand,",
+     "start": 0.46,
+     "end": 0.9,
+     "p": 0.957
+    },
+    {
+     "w": "high",
+     "start": 1.26,
+     "end": 1.5,
+     "p": 0.576
+    },
+    {
+     "w": "card",
+     "start": 1.5,
+     "end": 1.86,
+     "p": 0.891
+    },
+    {
+     "w": "settles",
+     "start": 1.86,
+     "end": 2.24,
+     "p": 0.995
+    },
+    {
+     "w": "it.",
+     "start": 2.24,
+     "end": 2.54,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:01 AM MT",
+   "file": "audio/voice/source/A7.19.take1.wav"
+  },
+  "e4fe155334fb51ab13c923a7c6ab4492ebb8feb3d53ae984abf6d26c3c6ac79a:small.en": {
+   "text": "Same hand, high card settles it.",
+   "words": [
+    {
+     "w": "Same",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.858
+    },
+    {
+     "w": "hand,",
+     "start": 0.4,
+     "end": 0.84,
+     "p": 0.94
+    },
+    {
+     "w": "high",
+     "start": 1.2,
+     "end": 1.44,
+     "p": 0.556
+    },
+    {
+     "w": "card",
+     "start": 1.44,
+     "end": 1.8,
+     "p": 0.867
+    },
+    {
+     "w": "settles",
+     "start": 1.8,
+     "end": 2.18,
+     "p": 0.995
+    },
+    {
+     "w": "it.",
+     "start": 2.18,
+     "end": 2.48,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:01 AM MT",
+   "file": "out/work/sound/rest-cuts/A7.19.take1/A7.19.wav"
   }
  },
  "rows": {
@@ -26199,6 +26287,54 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:00 AM MT"
+  },
+  "A7.19": {
+   "id": "A7.19",
+   "piece": "rest9",
+   "take": "A7.19.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Same hand, high card settles it.",
+   "cut": {
+    "file": "audio/voice/source/A7.19.take1.wav",
+    "start": 0.06,
+    "end": 2.73
+   },
+   "sha256": "e4fe155334fb51ab",
+   "first": {
+    "model": "small.en",
+    "heard": "Same hand, high card settles it.",
+    "pass": true,
+    "want": [
+     "same",
+     "hand",
+     "high",
+     "card",
+     "settles",
+     "it"
+    ],
+    "got": [
+     "same",
+     "hand",
+     "high",
+     "card",
+     "settles",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:01 AM MT"
   }
  }
 }
