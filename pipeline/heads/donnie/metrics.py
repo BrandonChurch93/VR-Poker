@@ -160,6 +160,75 @@ def depth_inside(bvh, Q):
     return out, face
 
 
+class SecondReading:
+    """A second reading beside depth_inside's, which is kept as it is (B897 4). depth_inside takes the nearest place
+    on the surface and says how far the point lies behind THAT ONE FACE's plane. Where the nearest place is on an edge
+    or a corner, the faces that meet there look different ways (a lip's rim, a triangle folded over), and a point that
+    stands millimetres clear of the surface can read as millimetres behind one of them. Here each point gets: how far it
+    is from the nearest place of the surface, and on which side it lies by the normal of that place itself (inside a
+    face the face's; on an edge the sum of the two faces' that share it; on a corner the sum of all the faces' round
+    it, each weighed by its angle there). Points that lie at one place count as one point (the file doubles a point
+    where the picture's layout is cut)."""
+    EDGE = "the measure's reading at an edge"
+
+    def __init__(self, P, tris):
+        key = {}
+        self.weld = np.array([key.setdefault(tuple(np.round(p, 4)), len(key)) for p in P])
+        self.tris = tris
+        self.at = {}
+        for fi, t in enumerate(self.weld[tris]):
+            for v in t:
+                self.at.setdefault(int(v), []).append(fi)
+
+    def of(self, bvh, Q, pts):
+        """per point: (distance to the nearest place, True if inside by that place's own normal)."""
+        out = []
+        T, W = self.tris, self.weld
+        for q in pts:
+            hit, n, fi, dist = bvh.find_nearest(Vector(q))
+            a, b, c = (Q[i] for i in T[fi])
+            v0, v1, v2 = b - a, c - a, np.array(hit) - a
+            d00, d01, d11, d20, d21 = v0 @ v0, v0 @ v1, v1 @ v1, v2 @ v0, v2 @ v1
+            den = max(d00 * d11 - d01 * d01, 1e-18)
+            v = (d11 * d20 - d01 * d21) / den; w = (d00 * d21 - d01 * d20) / den
+            bary = np.array([1 - v - w, v, w])
+            on = [int(W[T[fi][k]]) for k in range(3) if bary[k] > 1e-4]          # the corners the place lies between
+            if len(on) == 3:
+                nn = np.array(n)
+            else:
+                faces = set(self.at[on[0]])
+                for o in on[1:]:
+                    faces &= set(self.at[o])
+                nn = np.zeros(3)
+                for g in faces:
+                    ga, gb, gc = (Q[i] for i in T[g])
+                    gn = np.cross(gb - ga, gc - ga); ln = np.linalg.norm(gn)
+                    if ln < 1e-12:
+                        continue
+                    wt = 1.0
+                    if len(on) == 1:                                             # a corner: each face by its angle there
+                        k = [int(x) for x in W[T[g]]].index(on[0])
+                        pts_ = [ga, gb, gc]
+                        e1 = pts_[(k + 1) % 3] - pts_[k]; e2 = pts_[(k + 2) % 3] - pts_[k]
+                        wt = float(np.arccos(np.clip(e1 @ e2 / max(np.linalg.norm(e1) * np.linalg.norm(e2), 1e-12), -1, 1)))
+                    nn += wt * gn / ln
+            out.append((float(dist), bool((np.array(q) - np.array(hit)) @ nn < 0)))
+        return out
+
+    def said(self, bvh, Q, pts):
+        """what goes beside a case: the count inside by the second reading, the distances, and the words when every
+        point lies outside and more than 3 mm from the nearest surface. The case still counts."""
+        r = self.of(bvh, Q, pts)
+        if not r:
+            return {}
+        inside = [d for d, i in r if i]
+        d = dict(pointsInsideByTheNearestPlacesOwnNormal=len(inside), nearestSurfaceMm=round(min(x[0] for x in r), 2), furthestFromTheSurfaceMm=round(max(x[0] for x in r), 2),
+                 deepestInsideByDistanceMm=round(max(inside), 2) if inside else 0.0)
+        if not inside and min(x[0] for x in r) > 3.0:
+            d["reading"] = self.EDGE
+        return d
+
+
 def along_skin(Q, tris, faces, dif):
     """the part of each point's parting `dif` that lies in the plane of the skin's triangle `faces[i]`, as `Q` has it."""
     a, b, c = Q[tris[faces, 0]], Q[tris[faces, 1]], Q[tris[faces, 2]]
@@ -231,6 +300,7 @@ def main():
     R = D["eye"].get("radiusMm", D["eyeballRadiusMm"])
     inner = [k for k in ("teeth_upper", "teeth_lower", "gums") if k in G]
     rest_bvh = bvh_of(HP, HT)
+    second = SecondReading(HP, HT)
     rest_depth = {k: depth_inside(rest_bvh, G[k]["P"])[0] for k in inner}
     # which faces of the head are the mouth's dark lining (never seen from outside) and which are skin
     dark = np.array(D["colours"]["mouth"]) / 255.0
@@ -301,6 +371,8 @@ def main():
             for label, sel in (("skin (lip or cheek)", new & ~lining_f[fc]), ("the mouth's lining", new & lining_f[fc])):
                 if sel.any():
                     case = dict(shape=name, part=k, into=label, points=int(sel.sum()), deepestMm=round(float(dep[sel].max()), 2))
+                    if label.startswith("skin"):
+                        case["secondReading"] = second.said(bvh, Q, Pk[sel])
                     row[k + (" in skin" if label.startswith("skin") else " in lining")] = dict(points=case["points"], deepestMm=case["deepestMm"])
                     (through if label.startswith("skin") else through_lining).append(case)
         for frac in (1.0, 0.5):
@@ -329,7 +401,7 @@ def main():
         mdep = depth_inside(bvh, mu["P"] + dm)[0]
         und = mu_out & (mdep > TOL)
         if und.any():
-            row["mustachePointsUnderSkin"] = dict(points=int(und.sum()), deepestMm=round(float(mdep[und].max()), 2))
+            row["mustachePointsUnderSkin"] = dict(points=int(und.sum()), deepestMm=round(float(mdep[und].max()), 2), secondReading=second.said(bvh, Q, (mu["P"] + dm)[und]))
             if mdep[und].max() > worst_under[2] and name not in not_alone:
                 worst_under = (name, int(und.sum()), float(mdep[und].max()))
         lift = mu_edge & on_lip
@@ -385,7 +457,7 @@ def main():
             Pk = G[k]["P"] + sum((G[k]["shapes"][n] for n in mix if n in G[k]["shapes"]), np.zeros_like(G[k]["P"]))
             dep, fc = depth_inside(bvh, Pk)
             new = (dep > TOL) & (dep > rest_depth[k] + TOL) & ~lining_f[fc]
-            inn[k] = dict(points=int(new.sum()), deepestMm=round(float(dep[new].max()), 2) if new.any() else 0.0)
+            inn[k] = dict(points=int(new.sum()), deepestMm=round(float(dep[new].max()), 2) if new.any() else 0.0, **(dict(secondReading=second.said(bvh, HP + d, Pk[new])) if new.any() else {}))
         row["toothGumOrTongueInSkin"] = inn
         together[" + ".join(mix)] = row
     M["playedTogether"] = dict(note="each mix at value 1 of every shape in it, measured as one shape; skinStretch here is on every triangle of the file's head mesh (the mouth's lining with it), where the per-shape table is on the build's skin", mixes=together)
@@ -447,6 +519,7 @@ def main():
             tooth_skin += int((new & ~lining_f[fc]).sum()); tooth_lining += int((new & lining_f[fc]).sum())
             if (new & ~lining_f[fc]).any():
                 deepest = max(deepest, float(dep[new & ~lining_f[fc]].max()))
+                row.setdefault("secondReading", {})[k] = second.said(b, Q, Pk[new & ~lining_f[fc]])
         row["toothGumOrTonguePointsInSkin"] = tooth_skin; row["deepestMm"] = round(deepest, 2); row["pointsInTheMouthLining"] = tooth_lining
         row["skinPointsInsideAnEyeball"] = int(sum((np.linalg.norm(Q[near_eye] - c, axis=1) < R - TOL).sum() for c in eyes.values()))
         # and inside the eye as it is in this face: the ball with its dome over the iris, turned by the eyeLook shares
@@ -483,7 +556,10 @@ def main():
                          worstSqueeze=min(((n, v["worstSqueeze"]) for n, v in ms.items()), key=lambda e: e[1]), stretchPerShape=ms)
     M["fit"] = rec["fitted"].get("fit")
     M["passingThrough"] = dict(note="cases where a tooth, the gums or tongue, or an eyeball is inside skin (lip, cheek, lid) that it was not inside at rest",
-                               cases=len(through), list=through)
+                               cases=len(through), list=through,
+                               secondReadingNote="beside each case of a tooth, the gums or the tongue (B897 4): how many of its points lie inside by the normal of the nearest place itself (see SecondReading), and how far they are from the nearest surface. A case whose points all lie outside by it and more than 3 mm from the nearest surface carries the words '" + SecondReading.EDGE + "'. Every case still counts in `cases`.",
+                               casesWithTheWordsAtAnEdge=sum(1 for c in through if c.get("secondReading", {}).get("reading")),
+                               casesWithNoPointInsideByTheSecondReading=sum(1 for c in through if "secondReading" in c and c["secondReading"].get("pointsInsideByTheNearestPlacesOwnNormal") == 0))
     M["insideTheMouthLining"] = dict(note="the same test against the dark lining of the mouth, which is behind the teeth and never seen from outside", cases=len(through_lining), list=through_lining)
     M["perShape"] = per
     json.dump(M, open(out_path, "w"), indent=1)
