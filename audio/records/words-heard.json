@@ -38670,6 +38670,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 6:58 AM MT",
    "file": "out/work/sound/rest-cuts/rest.B6.m03.take1/B6.r01.wav"
+  },
+  "58b9a8d2a9d87be026576295dac6ad187c4366e42cd5b93f63f793b4d55e638e:small.en": {
+   "text": "You'll never know.",
+   "words": [
+    {
+     "w": "You'll",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.829
+    },
+    {
+     "w": "never",
+     "start": 0.4,
+     "end": 0.6,
+     "p": 0.991
+    },
+    {
+     "w": "know.",
+     "start": 0.6,
+     "end": 0.98,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:59 AM MT",
+   "file": "audio/voice/source/A11.05.take1.wav"
+  },
+  "aeeb921ba8234d30d9638b38e8ca45c5f464c6df57cae9d587abe6c0a69d5861:small.en": {
+   "text": "You'll never know.",
+   "words": [
+    {
+     "w": "You'll",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.837
+    },
+    {
+     "w": "never",
+     "start": 0.28,
+     "end": 0.5,
+     "p": 0.994
+    },
+    {
+     "w": "know.",
+     "start": 0.5,
+     "end": 0.86,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:59 AM MT",
+   "file": "out/work/sound/rest-cuts/A11.05.take1/A11.05.wav"
   }
  },
  "rows": {
@@ -53035,6 +53087,48 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 6:58 AM MT"
+  },
+  "A11.05": {
+   "id": "A11.05",
+   "piece": "rest9",
+   "take": "A11.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "You'll never know.",
+   "cut": {
+    "file": "audio/voice/source/A11.05.take1.wav",
+    "start": 0.11,
+    "end": 1.39
+   },
+   "sha256": "aeeb921ba8234d30",
+   "first": {
+    "model": "small.en",
+    "heard": "You'll never know.",
+    "pass": true,
+    "want": [
+     "youll",
+     "never",
+     "know"
+    ],
+    "got": [
+     "youll",
+     "never",
+     "know"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 6:59 AM MT"
   }
  }
 }
