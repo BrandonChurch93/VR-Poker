@@ -38822,6 +38822,674 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:00 AM MT",
    "file": "out/work/sound/rest-cuts/D4.05.take1/D4.05.wav"
+  },
+  "3d855e76ad9566faad640d3da48a6968366527be57ee01a2d539cdca8d14c409:small.en": {
+   "text": "Five card draw, that's 200 in front of you. Every stack is 10 bucks. And don't touch the pot. Yeah, the last guy touched the pot. We don't talk about the last guy. You forget what beats what, there's a card by your elbow. Or check your watch. Alright, ante up!",
+   "words": [
+    {
+     "w": "Five",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.511
+    },
+    {
+     "w": "card",
+     "start": 0.3,
+     "end": 0.52,
+     "p": 0.731
+    },
+    {
+     "w": "draw,",
+     "start": 0.52,
+     "end": 0.88,
+     "p": 0.979
+    },
+    {
+     "w": "that's",
+     "start": 1.06,
+     "end": 1.36,
+     "p": 0.98
+    },
+    {
+     "w": "200",
+     "start": 1.36,
+     "end": 1.68,
+     "p": 0.55
+    },
+    {
+     "w": "in",
+     "start": 1.68,
+     "end": 2,
+     "p": 0.977
+    },
+    {
+     "w": "front",
+     "start": 2,
+     "end": 2.18,
+     "p": 0.998
+    },
+    {
+     "w": "of",
+     "start": 2.18,
+     "end": 2.32,
+     "p": 0.994
+    },
+    {
+     "w": "you.",
+     "start": 2.32,
+     "end": 2.46,
+     "p": 0.998
+    },
+    {
+     "w": "Every",
+     "start": 2.84,
+     "end": 2.98,
+     "p": 0.991
+    },
+    {
+     "w": "stack",
+     "start": 2.98,
+     "end": 3.3,
+     "p": 0.993
+    },
+    {
+     "w": "is",
+     "start": 3.3,
+     "end": 3.52,
+     "p": 0.995
+    },
+    {
+     "w": "10",
+     "start": 3.52,
+     "end": 3.78,
+     "p": 0.545
+    },
+    {
+     "w": "bucks.",
+     "start": 3.78,
+     "end": 4.08,
+     "p": 0.991
+    },
+    {
+     "w": "And",
+     "start": 4.56,
+     "end": 4.7,
+     "p": 0.912
+    },
+    {
+     "w": "don't",
+     "start": 4.7,
+     "end": 5.24,
+     "p": 0.981
+    },
+    {
+     "w": "touch",
+     "start": 5.24,
+     "end": 5.5,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 5.5,
+     "end": 5.82,
+     "p": 0.998
+    },
+    {
+     "w": "pot.",
+     "start": 5.82,
+     "end": 6.12,
+     "p": 0.981
+    },
+    {
+     "w": "Yeah,",
+     "start": 6.46,
+     "end": 6.8,
+     "p": 0.95
+    },
+    {
+     "w": "the",
+     "start": 7.1,
+     "end": 7.24,
+     "p": 0.983
+    },
+    {
+     "w": "last",
+     "start": 7.24,
+     "end": 7.46,
+     "p": 0.985
+    },
+    {
+     "w": "guy",
+     "start": 7.46,
+     "end": 7.72,
+     "p": 0.998
+    },
+    {
+     "w": "touched",
+     "start": 7.72,
+     "end": 7.92,
+     "p": 0.83
+    },
+    {
+     "w": "the",
+     "start": 7.92,
+     "end": 8.18,
+     "p": 0.994
+    },
+    {
+     "w": "pot.",
+     "start": 8.18,
+     "end": 8.46,
+     "p": 0.999
+    },
+    {
+     "w": "We",
+     "start": 8.8,
+     "end": 8.94,
+     "p": 0.992
+    },
+    {
+     "w": "don't",
+     "start": 8.94,
+     "end": 9.28,
+     "p": 0.999
+    },
+    {
+     "w": "talk",
+     "start": 9.28,
+     "end": 9.48,
+     "p": 0.992
+    },
+    {
+     "w": "about",
+     "start": 9.48,
+     "end": 9.78,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 9.78,
+     "end": 9.96,
+     "p": 0.985
+    },
+    {
+     "w": "last",
+     "start": 9.96,
+     "end": 10.18,
+     "p": 0.996
+    },
+    {
+     "w": "guy.",
+     "start": 10.18,
+     "end": 10.56,
+     "p": 0.999
+    },
+    {
+     "w": "You",
+     "start": 11.18,
+     "end": 11.34,
+     "p": 0.972
+    },
+    {
+     "w": "forget",
+     "start": 11.34,
+     "end": 11.62,
+     "p": 0.981
+    },
+    {
+     "w": "what",
+     "start": 11.62,
+     "end": 11.88,
+     "p": 0.991
+    },
+    {
+     "w": "beats",
+     "start": 11.88,
+     "end": 12.12,
+     "p": 0.998
+    },
+    {
+     "w": "what,",
+     "start": 12.12,
+     "end": 12.44,
+     "p": 0.998
+    },
+    {
+     "w": "there's",
+     "start": 12.64,
+     "end": 12.86,
+     "p": 0.986
+    },
+    {
+     "w": "a",
+     "start": 12.86,
+     "end": 12.98,
+     "p": 0.996
+    },
+    {
+     "w": "card",
+     "start": 12.98,
+     "end": 13.18,
+     "p": 0.999
+    },
+    {
+     "w": "by",
+     "start": 13.18,
+     "end": 13.4,
+     "p": 0.998
+    },
+    {
+     "w": "your",
+     "start": 13.4,
+     "end": 13.58,
+     "p": 0.994
+    },
+    {
+     "w": "elbow.",
+     "start": 13.58,
+     "end": 13.9,
+     "p": 0.998
+    },
+    {
+     "w": "Or",
+     "start": 14.22,
+     "end": 14.46,
+     "p": 0.979
+    },
+    {
+     "w": "check",
+     "start": 14.46,
+     "end": 14.72,
+     "p": 0.894
+    },
+    {
+     "w": "your",
+     "start": 14.72,
+     "end": 14.92,
+     "p": 0.986
+    },
+    {
+     "w": "watch.",
+     "start": 14.92,
+     "end": 15.2,
+     "p": 0.999
+    },
+    {
+     "w": "Alright,",
+     "start": 15.76,
+     "end": 16.06,
+     "p": 0.827
+    },
+    {
+     "w": "ante",
+     "start": 16.48,
+     "end": 16.5,
+     "p": 0.82
+    },
+    {
+     "w": "up!",
+     "start": 16.5,
+     "end": 16.82,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:01 AM MT",
+   "file": "audio/voice/source/rest.E1.m02.take1.wav"
+  },
+  "c1a3c99d47d79fe3d313469bfa22511ae885bf3d4e9c2a4d7aa8e6386f22a144:small.en": {
+   "text": "Five-card draw, that's 200 in front of you. Every stack is 10 bucks.",
+   "words": [
+    {
+     "w": "Five",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.421
+    },
+    {
+     "w": "-card",
+     "start": 0.26,
+     "end": 0.48,
+     "p": 0.529
+    },
+    {
+     "w": "draw,",
+     "start": 0.48,
+     "end": 0.84,
+     "p": 0.969
+    },
+    {
+     "w": "that's",
+     "start": 1.04,
+     "end": 1.34,
+     "p": 0.992
+    },
+    {
+     "w": "200",
+     "start": 1.34,
+     "end": 1.66,
+     "p": 0.538
+    },
+    {
+     "w": "in",
+     "start": 1.66,
+     "end": 1.98,
+     "p": 0.985
+    },
+    {
+     "w": "front",
+     "start": 1.98,
+     "end": 2.16,
+     "p": 0.999
+    },
+    {
+     "w": "of",
+     "start": 2.16,
+     "end": 2.3,
+     "p": 0.995
+    },
+    {
+     "w": "you.",
+     "start": 2.3,
+     "end": 2.48,
+     "p": 0.999
+    },
+    {
+     "w": "Every",
+     "start": 2.76,
+     "end": 2.94,
+     "p": 0.997
+    },
+    {
+     "w": "stack",
+     "start": 2.94,
+     "end": 3.26,
+     "p": 0.993
+    },
+    {
+     "w": "is",
+     "start": 3.26,
+     "end": 3.5,
+     "p": 0.997
+    },
+    {
+     "w": "10",
+     "start": 3.5,
+     "end": 3.74,
+     "p": 0.491
+    },
+    {
+     "w": "bucks.",
+     "start": 3.74,
+     "end": 4.04,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:01 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m02.take1/E1.14.wav"
+  },
+  "bf115b35604ff36455b7b3ed91a88a20e4f1f2cebfdcbeaccdecde50cf500ddd:small.en": {
+   "text": "and don't touch the pot.",
+   "words": [
+    {
+     "w": "and",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.519
+    },
+    {
+     "w": "don't",
+     "start": 0.22,
+     "end": 0.86,
+     "p": 0.938
+    },
+    {
+     "w": "touch",
+     "start": 0.86,
+     "end": 1.08,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 1.08,
+     "end": 1.3,
+     "p": 0.996
+    },
+    {
+     "w": "pot.",
+     "start": 1.3,
+     "end": 1.62,
+     "p": 0.898
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:01 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m02.take1/E1.19.wav"
+  },
+  "f3978d798bcce44ae0ebfed5f6d9c1e79418596c229d6f66141ab6e38012fab2:small.en": {
+   "text": "Yeah, the last guy touched the pot.",
+   "words": [
+    {
+     "w": "Yeah,",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.849
+    },
+    {
+     "w": "the",
+     "start": 0.66,
+     "end": 0.8,
+     "p": 0.971
+    },
+    {
+     "w": "last",
+     "start": 0.8,
+     "end": 1.02,
+     "p": 0.991
+    },
+    {
+     "w": "guy",
+     "start": 1.02,
+     "end": 1.3,
+     "p": 0.988
+    },
+    {
+     "w": "touched",
+     "start": 1.3,
+     "end": 1.52,
+     "p": 0.887
+    },
+    {
+     "w": "the",
+     "start": 1.52,
+     "end": 1.76,
+     "p": 0.993
+    },
+    {
+     "w": "pot.",
+     "start": 1.76,
+     "end": 2.02,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:01 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m02.take1/E1.20.wav"
+  },
+  "dcbf80f5a9cc29042df3114bb573bac88a39632e1163c38123ee62c7760b4296:small.en": {
+   "text": "We don't talk about the last guy.",
+   "words": [
+    {
+     "w": "We",
+     "start": 0,
+     "end": 0.14,
+     "p": 0.803
+    },
+    {
+     "w": "don't",
+     "start": 0.14,
+     "end": 0.52,
+     "p": 0.993
+    },
+    {
+     "w": "talk",
+     "start": 0.52,
+     "end": 0.66,
+     "p": 0.983
+    },
+    {
+     "w": "about",
+     "start": 0.66,
+     "end": 0.98,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 0.98,
+     "end": 1.16,
+     "p": 0.923
+    },
+    {
+     "w": "last",
+     "start": 1.16,
+     "end": 1.36,
+     "p": 0.899
+    },
+    {
+     "w": "guy.",
+     "start": 1.36,
+     "end": 1.76,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:01 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m02.take1/E1.21.wav"
+  },
+  "2b1f99c514fa6b41a0d2e326e67f1c78a39e784043963c94a19fcd85debb96cb:small.en": {
+   "text": "You forget what beats what, there's a card by your elbow. Or check your watch.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.14,
+     "p": 0.835
+    },
+    {
+     "w": "forget",
+     "start": 0.14,
+     "end": 0.42,
+     "p": 0.986
+    },
+    {
+     "w": "what",
+     "start": 0.42,
+     "end": 0.66,
+     "p": 0.988
+    },
+    {
+     "w": "beats",
+     "start": 0.66,
+     "end": 0.9,
+     "p": 0.998
+    },
+    {
+     "w": "what,",
+     "start": 0.9,
+     "end": 1.26,
+     "p": 0.993
+    },
+    {
+     "w": "there's",
+     "start": 1.48,
+     "end": 1.66,
+     "p": 0.971
+    },
+    {
+     "w": "a",
+     "start": 1.66,
+     "end": 1.78,
+     "p": 0.996
+    },
+    {
+     "w": "card",
+     "start": 1.78,
+     "end": 1.98,
+     "p": 0.995
+    },
+    {
+     "w": "by",
+     "start": 1.98,
+     "end": 2.2,
+     "p": 0.997
+    },
+    {
+     "w": "your",
+     "start": 2.2,
+     "end": 2.36,
+     "p": 0.995
+    },
+    {
+     "w": "elbow.",
+     "start": 2.36,
+     "end": 2.7,
+     "p": 0.999
+    },
+    {
+     "w": "Or",
+     "start": 3.02,
+     "end": 3.24,
+     "p": 0.983
+    },
+    {
+     "w": "check",
+     "start": 3.24,
+     "end": 3.52,
+     "p": 0.898
+    },
+    {
+     "w": "your",
+     "start": 3.52,
+     "end": 3.72,
+     "p": 0.987
+    },
+    {
+     "w": "watch.",
+     "start": 3.72,
+     "end": 3.96,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:01 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m02.take1/E1.22.wav"
+  },
+  "f7c8e8248395284d24418eeb3a24868001fda4170a4300e1aebdcdd17744ee30:small.en": {
+   "text": "Alright, ante up!",
+   "words": [
+    {
+     "w": "Alright,",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.7
+    },
+    {
+     "w": "ante",
+     "start": 0.8,
+     "end": 0.84,
+     "p": 0.443
+    },
+    {
+     "w": "up!",
+     "start": 0.84,
+     "end": 1.12,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:01 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E1.m02.take1/E1.23.wav"
   }
  },
  "rows": {
@@ -53279,6 +53947,326 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:00 AM MT"
+  },
+  "E1.14": {
+   "id": "E1.14",
+   "piece": "rest.E1.m02",
+   "take": "rest.E1.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Five-card draw, that's two hundred in front of you. Every stack is ten bucks.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m02.take1.wav",
+    "start": 0.03,
+    "end": 4.405
+   },
+   "sha256": "c1a3c99d47d79fe3",
+   "first": {
+    "model": "small.en",
+    "heard": "Five-card draw, that's 200 in front of you. Every stack is 10 bucks.",
+    "pass": true,
+    "want": [
+     "five",
+     "card",
+     "draw",
+     "thats",
+     "two",
+     "hundred",
+     "in",
+     "front",
+     "of",
+     "you",
+     "every",
+     "stack",
+     "is",
+     "ten",
+     "bucks"
+    ],
+    "got": [
+     "five",
+     "card",
+     "draw",
+     "thats",
+     "two",
+     "hundred",
+     "in",
+     "front",
+     "of",
+     "you",
+     "every",
+     "stack",
+     "is",
+     "ten",
+     "bucks"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:01 AM MT"
+  },
+  "E1.19": {
+   "id": "E1.19",
+   "piece": "rest.E1.m02",
+   "take": "rest.E1.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "And don't touch the pot.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m02.take1.wav",
+    "start": 4.49,
+    "end": 6.37
+   },
+   "sha256": "bf115b35604ff364",
+   "first": {
+    "model": "small.en",
+    "heard": "and don't touch the pot.",
+    "pass": true,
+    "want": [
+     "and",
+     "dont",
+     "touch",
+     "the",
+     "pot"
+    ],
+    "got": [
+     "and",
+     "dont",
+     "touch",
+     "the",
+     "pot"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:01 AM MT"
+  },
+  "E1.20": {
+   "id": "E1.20",
+   "piece": "rest.E1.m02",
+   "take": "rest.E1.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Yeah, the last guy touched the pot.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m02.take1.wav",
+    "start": 6.42,
+    "end": 8.72
+   },
+   "sha256": "f3978d798bcce44a",
+   "first": {
+    "model": "small.en",
+    "heard": "Yeah, the last guy touched the pot.",
+    "pass": true,
+    "want": [
+     "yeah",
+     "the",
+     "last",
+     "guy",
+     "touched",
+     "the",
+     "pot"
+    ],
+    "got": [
+     "yeah",
+     "the",
+     "last",
+     "guy",
+     "touched",
+     "the",
+     "pot"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:01 AM MT"
+  },
+  "E1.21": {
+   "id": "E1.21",
+   "piece": "rest.E1.m02",
+   "take": "rest.E1.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "We don't talk about the last guy.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m02.take1.wav",
+    "start": 8.8,
+    "end": 10.84
+   },
+   "sha256": "dcbf80f5a9cc2904",
+   "first": {
+    "model": "small.en",
+    "heard": "We don't talk about the last guy.",
+    "pass": true,
+    "want": [
+     "we",
+     "dont",
+     "talk",
+     "about",
+     "the",
+     "last",
+     "guy"
+    ],
+    "got": [
+     "we",
+     "dont",
+     "talk",
+     "about",
+     "the",
+     "last",
+     "guy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:01 AM MT"
+  },
+  "E1.22": {
+   "id": "E1.22",
+   "piece": "rest.E1.m02",
+   "take": "rest.E1.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "You forget what beats what, there's a card by your elbow. Or check your watch.",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m02.take1.wav",
+    "start": 11.21,
+    "end": 15.47
+   },
+   "sha256": "2b1f99c514fa6b41",
+   "first": {
+    "model": "small.en",
+    "heard": "You forget what beats what, there's a card by your elbow. Or check your watch.",
+    "pass": true,
+    "want": [
+     "you",
+     "forget",
+     "what",
+     "beats",
+     "what",
+     "theres",
+     "a",
+     "card",
+     "by",
+     "your",
+     "elbow",
+     "or",
+     "check",
+     "your",
+     "watch"
+    ],
+    "got": [
+     "you",
+     "forget",
+     "what",
+     "beats",
+     "what",
+     "theres",
+     "a",
+     "card",
+     "by",
+     "your",
+     "elbow",
+     "or",
+     "check",
+     "your",
+     "watch"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:01 AM MT"
+  },
+  "E1.23": {
+   "id": "E1.23",
+   "piece": "rest.E1.m02",
+   "take": "rest.E1.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Alright, ante up!",
+   "cut": {
+    "file": "audio/voice/source/rest.E1.m02.take1.wav",
+    "start": 15.69,
+    "end": 17.02
+   },
+   "sha256": "f7c8e8248395284d",
+   "first": {
+    "model": "small.en",
+    "heard": "Alright, ante up!",
+    "pass": true,
+    "want": [
+     "alright",
+     "ante",
+     "up"
+    ],
+    "got": [
+     "alright",
+     "ante",
+     "up"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:01 AM MT"
   }
  }
 }

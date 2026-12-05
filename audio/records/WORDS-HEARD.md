@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 291 cut files heard; 276 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
+Counts: 297 cut files heard; 282 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -52,7 +52,7 @@ None.
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (276)
+## Passed (282)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -191,6 +191,12 @@ None.
 | `E1.11` | rest.E1.m01 | What is it? | What is it? | not needed | passed |
 | `E1.12` | rest.E1.m01 | I just call him pal. | I just call him pal. | not needed | passed |
 | `E1.13` | rest.E1.m01 | New guy it is. | New guy it is! | not needed | passed |
+| `E1.14` | rest.E1.m02 | Five-card draw, that's two hundred in front of you. Every stack is ten bucks. | Five-card draw, that's 200 in front of you. Every stack is 10 bucks. | not needed | passed |
+| `E1.19` | rest.E1.m02 | And don't touch the pot. | and don't touch the pot. | not needed | passed |
+| `E1.20` | rest.E1.m02 | Yeah, the last guy touched the pot. | Yeah, the last guy touched the pot. | not needed | passed |
+| `E1.21` | rest.E1.m02 | We don't talk about the last guy. | We don't talk about the last guy. | not needed | passed |
+| `E1.22` | rest.E1.m02 | You forget what beats what, there's a card by your elbow. Or check your watch. | You forget what beats what, there's a card by your elbow. Or check your watch. | not needed | passed |
+| `E1.23` | rest.E1.m02 | Alright, ante up! | Alright, ante up! | not needed | passed |
 | `E4.04` | rest.E4.m01 | You know something, new guy? You're alright. | You know something, new guy? You're alright. | not needed | passed |
 | `E4.05` | rest.E4.m01 | He's alright. | He's alright. | not needed | passed |
 | `E4.06` | rest.E4.m01 | I told you he's alright! | I told you he's alright! | not needed | passed |

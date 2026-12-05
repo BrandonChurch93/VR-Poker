@@ -17565,6 +17565,429 @@
     ]
    }
   },
+  "E1.14": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E1.14",
+     "seconds": 4.375,
+     "loop": null,
+     "lufs": -18.7,
+     "peakDb": -2.4,
+     "index": 0,
+     "id": "E1.14",
+     "take": 1,
+     "source": "audio/voice/cuts/E1.14.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.01,
+     "to": 4.26
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "Five-card",
+      "start": 0.04,
+      "end": 0.522
+     },
+     {
+      "w": "draw,",
+      "start": 0.602,
+      "end": 0.863
+     },
+     {
+      "w": "that's",
+      "start": 1.064,
+      "end": 1.264
+     },
+     {
+      "w": "two",
+      "start": 1.345,
+      "end": 1.465
+     },
+     {
+      "w": "hundred",
+      "start": 1.585,
+      "end": 1.826
+     },
+     {
+      "w": "in",
+      "start": 1.886,
+      "end": 1.927
+     },
+     {
+      "w": "front",
+      "start": 2.007,
+      "end": 2.188
+     },
+     {
+      "w": "of",
+      "start": 2.228,
+      "end": 2.268
+     },
+     {
+      "w": "you.",
+      "start": 2.308,
+      "end": 2.388
+     },
+     {
+      "w": "Every",
+      "start": 2.79,
+      "end": 2.97
+     },
+     {
+      "w": "stack",
+      "start": 3.03,
+      "end": 3.311
+     },
+     {
+      "w": "is",
+      "start": 3.412,
+      "end": 3.492
+     },
+     {
+      "w": "ten",
+      "start": 3.552,
+      "end": 3.713
+     },
+     {
+      "w": "bucks.",
+      "start": 3.833,
+      "end": 4.094
+     }
+    ]
+   }
+  },
+  "E1.19": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E1.19",
+     "seconds": 1.88,
+     "loop": null,
+     "lufs": -18.3,
+     "peakDb": -1.1,
+     "index": 0,
+     "id": "E1.19",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/E1.19.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.8
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+     {
+      "w": "And",
+      "start": 0.101,
+      "end": 0.182
+     },
+     {
+      "w": "don't",
+      "start": 0.384,
+      "end": 0.667
+     },
+     {
+      "w": "touch",
+      "start": 0.849,
+      "end": 1.092
+     },
+     {
+      "w": "the",
+      "start": 1.213,
+      "end": 1.294
+     },
+     {
+      "w": "pot.",
+      "start": 1.395,
+      "end": 1.718
+     }
+    ]
+   }
+  },
+  "E1.20": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E1.20",
+     "seconds": 2.3,
+     "loop": null,
+     "lufs": -22.8,
+     "peakDb": -6.1,
+     "index": 0,
+     "id": "E1.20",
+     "take": 1,
+     "source": "audio/voice/cuts/E1.20.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.22
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+     {
+      "w": "Yeah,",
+      "start": 0.101,
+      "end": 0.343
+     },
+     {
+      "w": "the",
+      "start": 0.706,
+      "end": 0.787
+     },
+     {
+      "w": "last",
+      "start": 0.868,
+      "end": 1.089
+     },
+     {
+      "w": "guy",
+      "start": 1.17,
+      "end": 1.271
+     },
+     {
+      "w": "touched",
+      "start": 1.392,
+      "end": 1.614
+     },
+     {
+      "w": "the",
+      "start": 1.675,
+      "end": 1.735
+     },
+     {
+      "w": "pot.",
+      "start": 1.796,
+      "end": 2.078
+     }
+    ]
+   }
+  },
+  "E1.21": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E1.21",
+     "seconds": 2.04,
+     "loop": null,
+     "lufs": -22.5,
+     "peakDb": -1.2,
+     "index": 0,
+     "id": "E1.21",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/E1.21.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.92
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "We",
+      "start": 0.04,
+      "end": 0.101
+     },
+     {
+      "w": "don't",
+      "start": 0.162,
+      "end": 0.343
+     },
+     {
+      "w": "talk",
+      "start": 0.465,
+      "end": 0.707
+     },
+     {
+      "w": "about",
+      "start": 0.828,
+      "end": 1.03
+     },
+     {
+      "w": "the",
+      "start": 1.07,
+      "end": 1.151
+     },
+     {
+      "w": "last",
+      "start": 1.212,
+      "end": 1.434
+     },
+     {
+      "w": "guy.",
+      "start": 1.515,
+      "end": 1.858
+     }
+    ]
+   }
+  },
+  "E1.22": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E1.22",
+     "seconds": 4.26,
+     "loop": null,
+     "lufs": -18.7,
+     "peakDb": -1.5,
+     "index": 0,
+     "id": "E1.22",
+     "take": 1,
+     "source": "audio/voice/cuts/E1.22.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 4.14
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "You",
+      "start": 0.04,
+      "end": 0.1
+     },
+     {
+      "w": "forget",
+      "start": 0.201,
+      "end": 0.442
+     },
+     {
+      "w": "what",
+      "start": 0.522,
+      "end": 0.663
+     },
+     {
+      "w": "beats",
+      "start": 0.723,
+      "end": 0.965
+     },
+     {
+      "w": "what,",
+      "start": 1.045,
+      "end": 1.266
+     },
+     {
+      "w": "there's",
+      "start": 1.467,
+      "end": 1.668
+     },
+     {
+      "w": "a",
+      "start": 1.708,
+      "end": 1.728
+     },
+     {
+      "w": "card",
+      "start": 1.808,
+      "end": 2.009
+     },
+     {
+      "w": "by",
+      "start": 2.09,
+      "end": 2.19
+     },
+     {
+      "w": "your",
+      "start": 2.271,
+      "end": 2.391
+     },
+     {
+      "w": "elbow.",
+      "start": 2.452,
+      "end": 2.733
+     },
+     {
+      "w": "Or",
+      "start": 3.155,
+      "end": 3.215
+     },
+     {
+      "w": "check",
+      "start": 3.396,
+      "end": 3.577
+     },
+     {
+      "w": "your",
+      "start": 3.617,
+      "end": 3.738
+     },
+     {
+      "w": "watch.",
+      "start": 3.798,
+      "end": 4.019
+     }
+    ]
+   }
+  },
+  "E1.23": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E1.23",
+     "seconds": 1.33,
+     "loop": null,
+     "lufs": -16.6,
+     "peakDb": -3,
+     "index": 0,
+     "id": "E1.23",
+     "take": 1,
+     "source": "audio/voice/cuts/E1.23.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.22
+    },
+    "firstWordAfterSound": 0.051,
+    "words": [
+     {
+      "w": "Alright,",
+      "start": 0.081,
+      "end": 0.443
+     },
+     {
+      "w": "ante",
+      "start": 0.725,
+      "end": 0.907
+     },
+     {
+      "w": "up!",
+      "start": 1.048,
+      "end": 1.128
+     }
+    ]
+   }
+  },
   "E2.01": {
    "kind": "line",
    "pieces": [
@@ -18816,6 +19239,15 @@
    "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
    "why": [
     "a voice row held by its peak (Decision B50): the file that ships measures -21.1 LUFS with its loudest sample at -1.9 dB. To reach mix.voiceLufs (-19) it would be turned up 2.1 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.9 dB. It plays 1.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
+   "row": "E1.21",
+   "id": "E1.21",
+   "piece": "rest.E1.m02",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -22.5 LUFS with its loudest sample at -1.2 dB. To reach mix.voiceLufs (-19) it would be turned up 3.5 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.2 dB. It plays 3.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
    ]
   },
   {
@@ -68275,6 +68707,726 @@
       },
       "lufs": -17.9,
       "timing": "public/audio/mp3/voice/E1.13.json"
+     }
+    }
+   },
+   {
+    "id": "E1.14",
+    "piece": "rest.E1.m02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/E1.14.wav",
+    "gainDb": 0,
+    "seconds": 4.375,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.01,
+      "to": 4.26
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "stack",
+       "by": 0.141,
+       "timing": 3.171,
+       "tool": 3.03
+      },
+      "end": {
+       "w": "bucks.",
+       "by": 0.357,
+       "timing": 4.451,
+       "tool": 4.094
+      }
+     },
+     "words": [
+      {
+       "w": "Five-card",
+       "start": 0.04,
+       "end": 0.522
+      },
+      {
+       "w": "draw,",
+       "start": 0.602,
+       "end": 0.863
+      },
+      {
+       "w": "that's",
+       "start": 1.064,
+       "end": 1.264
+      },
+      {
+       "w": "two",
+       "start": 1.345,
+       "end": 1.465
+      },
+      {
+       "w": "hundred",
+       "start": 1.585,
+       "end": 1.826
+      },
+      {
+       "w": "in",
+       "start": 1.886,
+       "end": 1.927
+      },
+      {
+       "w": "front",
+       "start": 2.007,
+       "end": 2.188
+      },
+      {
+       "w": "of",
+       "start": 2.228,
+       "end": 2.268
+      },
+      {
+       "w": "you.",
+       "start": 2.308,
+       "end": 2.388
+      },
+      {
+       "w": "Every",
+       "start": 2.79,
+       "end": 2.97
+      },
+      {
+       "w": "stack",
+       "start": 3.03,
+       "end": 3.311
+      },
+      {
+       "w": "is",
+       "start": 3.412,
+       "end": 3.492
+      },
+      {
+       "w": "ten",
+       "start": 3.552,
+       "end": 3.713
+      },
+      {
+       "w": "bucks.",
+       "start": 3.833,
+       "end": 4.094
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E1.14.ogg",
+      "bytes": 41607,
+      "sha256": "982abe199aaa6ced",
+      "seconds": 4.375,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 210000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.375 s on disk against 4.375 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18.7,
+      "timing": "public/audio/opus/voice/E1.14.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E1.14.mp3",
+      "bytes": 35540,
+      "sha256": "953d9b1474cb5162",
+      "seconds": 4.375,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 210000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.375 s on disk against 4.375 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19,
+      "timing": "public/audio/mp3/voice/E1.14.json"
+     }
+    }
+   },
+   {
+    "id": "E1.19",
+    "piece": "rest.E1.m02",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/E1.19.wav",
+    "gainDb": -0.4,
+    "seconds": 1.88,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.8
+     },
+     "firstWordAfterSound": 0.071,
+     "movedBy": {
+      "start": {
+       "w": "pot.",
+       "by": 0.276,
+       "timing": 1.671,
+       "tool": 1.395
+      },
+      "end": {
+       "w": "pot.",
+       "by": 0.273,
+       "timing": 1.991,
+       "tool": 1.718
+      }
+     },
+     "words": [
+      {
+       "w": "And",
+       "start": 0.101,
+       "end": 0.182
+      },
+      {
+       "w": "don't",
+       "start": 0.384,
+       "end": 0.667
+      },
+      {
+       "w": "touch",
+       "start": 0.849,
+       "end": 1.092
+      },
+      {
+       "w": "the",
+       "start": 1.213,
+       "end": 1.294
+      },
+      {
+       "w": "pot.",
+       "start": 1.395,
+       "end": 1.718
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E1.19.ogg",
+      "bytes": 18118,
+      "sha256": "b19322703bfcac95",
+      "seconds": 1.88,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 90240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.880 s on disk against 1.880 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.3,
+      "timing": "public/audio/opus/voice/E1.19.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E1.19.mp3",
+      "bytes": 15572,
+      "sha256": "a028922b7f0824f1",
+      "seconds": 1.88,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 90240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.880 s on disk against 1.880 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/mp3/voice/E1.19.json"
+     }
+    }
+   },
+   {
+    "id": "E1.20",
+    "piece": "rest.E1.m02",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/E1.20.wav",
+    "gainDb": 0,
+    "seconds": 2.3,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.22
+     },
+     "firstWordAfterSound": 0.071,
+     "movedBy": {
+      "start": {
+       "w": "Yeah,",
+       "by": 0.04,
+       "timing": 0.141,
+       "tool": 0.101
+      },
+      "end": {
+       "w": "pot.",
+       "by": 0.303,
+       "timing": 2.381,
+       "tool": 2.078
+      }
+     },
+     "words": [
+      {
+       "w": "Yeah,",
+       "start": 0.101,
+       "end": 0.343
+      },
+      {
+       "w": "the",
+       "start": 0.706,
+       "end": 0.787
+      },
+      {
+       "w": "last",
+       "start": 0.868,
+       "end": 1.089
+      },
+      {
+       "w": "guy",
+       "start": 1.17,
+       "end": 1.271
+      },
+      {
+       "w": "touched",
+       "start": 1.392,
+       "end": 1.614
+      },
+      {
+       "w": "the",
+       "start": 1.675,
+       "end": 1.735
+      },
+      {
+       "w": "pot.",
+       "start": 1.796,
+       "end": 2.078
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E1.20.ogg",
+      "bytes": 20693,
+      "sha256": "7836d0429ccff0e0",
+      "seconds": 2.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 110400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.300 s on disk against 2.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.1 dB against -6.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -22.8,
+      "timing": "public/audio/opus/voice/E1.20.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E1.20.mp3",
+      "bytes": 18836,
+      "sha256": "438437f4396d0de5",
+      "seconds": 2.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 110400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.300 s on disk against 2.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.6 dB against -6.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -22.8,
+      "timing": "public/audio/mp3/voice/E1.20.json"
+     }
+    }
+   },
+   {
+    "id": "E1.21",
+    "piece": "rest.E1.m02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/E1.21.wav",
+    "gainDb": -0.1,
+    "seconds": 2.04,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.92
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "We",
+       "by": 0.11,
+       "timing": 0.15,
+       "tool": 0.04
+      },
+      "end": {
+       "w": "don't",
+       "by": 0.138,
+       "timing": 0.481,
+       "tool": 0.343
+      }
+     },
+     "words": [
+      {
+       "w": "We",
+       "start": 0.04,
+       "end": 0.101
+      },
+      {
+       "w": "don't",
+       "start": 0.162,
+       "end": 0.343
+      },
+      {
+       "w": "talk",
+       "start": 0.465,
+       "end": 0.707
+      },
+      {
+       "w": "about",
+       "start": 0.828,
+       "end": 1.03
+      },
+      {
+       "w": "the",
+       "start": 1.07,
+       "end": 1.151
+      },
+      {
+       "w": "last",
+       "start": 1.212,
+       "end": 1.434
+      },
+      {
+       "w": "guy.",
+       "start": 1.515,
+       "end": 1.858
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E1.21.ogg",
+      "bytes": 19094,
+      "sha256": "2194d93f0664e700",
+      "seconds": 2.04,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 97920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.040 s on disk against 2.040 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -22.5,
+      "timing": "public/audio/opus/voice/E1.21.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E1.21.mp3",
+      "bytes": 16724,
+      "sha256": "2e8d909250e6ce08",
+      "seconds": 2.04,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 97920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.040 s on disk against 2.040 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -22.8,
+      "timing": "public/audio/mp3/voice/E1.21.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -22.5 LUFS with its loudest sample at -1.2 dB. To reach mix.voiceLufs (-19) it would be turned up 3.5 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.2 dB. It plays 3.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
+   },
+   {
+    "id": "E1.22",
+    "piece": "rest.E1.m02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/E1.22.wav",
+    "gainDb": 0,
+    "seconds": 4.26,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 4.14
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "watch.",
+       "by": 0.114,
+       "timing": 3.912,
+       "tool": 3.798
+      },
+      "end": {
+       "w": "elbow.",
+       "by": 0.299,
+       "timing": 3.032,
+       "tool": 2.733
+      }
+     },
+     "words": [
+      {
+       "w": "You",
+       "start": 0.04,
+       "end": 0.1
+      },
+      {
+       "w": "forget",
+       "start": 0.201,
+       "end": 0.442
+      },
+      {
+       "w": "what",
+       "start": 0.522,
+       "end": 0.663
+      },
+      {
+       "w": "beats",
+       "start": 0.723,
+       "end": 0.965
+      },
+      {
+       "w": "what,",
+       "start": 1.045,
+       "end": 1.266
+      },
+      {
+       "w": "there's",
+       "start": 1.467,
+       "end": 1.668
+      },
+      {
+       "w": "a",
+       "start": 1.708,
+       "end": 1.728
+      },
+      {
+       "w": "card",
+       "start": 1.808,
+       "end": 2.009
+      },
+      {
+       "w": "by",
+       "start": 2.09,
+       "end": 2.19
+      },
+      {
+       "w": "your",
+       "start": 2.271,
+       "end": 2.391
+      },
+      {
+       "w": "elbow.",
+       "start": 2.452,
+       "end": 2.733
+      },
+      {
+       "w": "Or",
+       "start": 3.155,
+       "end": 3.215
+      },
+      {
+       "w": "check",
+       "start": 3.396,
+       "end": 3.577
+      },
+      {
+       "w": "your",
+       "start": 3.617,
+       "end": 3.738
+      },
+      {
+       "w": "watch.",
+       "start": 3.798,
+       "end": 4.019
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E1.22.ogg",
+      "bytes": 42696,
+      "sha256": "8d6306e5e816b27c",
+      "seconds": 4.26,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 204480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.260 s on disk against 4.260 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18.7,
+      "timing": "public/audio/opus/voice/E1.22.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E1.22.mp3",
+      "bytes": 34580,
+      "sha256": "305a4e04a3e1f1f4",
+      "seconds": 4.26,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 204480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.260 s on disk against 4.260 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/mp3/voice/E1.22.json"
+     }
+    }
+   },
+   {
+    "id": "E1.23",
+    "piece": "rest.E1.m02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/E1.23.wav",
+    "gainDb": 0,
+    "seconds": 1.33,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.22
+     },
+     "firstWordAfterSound": 0.051,
+     "movedBy": {
+      "start": {
+       "w": "Alright,",
+       "by": 0.355,
+       "timing": 0.436,
+       "tool": 0.081
+      },
+      "end": {
+       "w": "up!",
+       "by": 0.064,
+       "timing": 1.192,
+       "tool": 1.128
+      }
+     },
+     "words": [
+      {
+       "w": "Alright,",
+       "start": 0.081,
+       "end": 0.443
+      },
+      {
+       "w": "ante",
+       "start": 0.725,
+       "end": 0.907
+      },
+      {
+       "w": "up!",
+       "start": 1.048,
+       "end": 1.128
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E1.23.ogg",
+      "bytes": 12541,
+      "sha256": "be711d01a15f10b7",
+      "seconds": 1.33,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 63840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.330 s on disk against 1.330 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -3.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -16.6,
+      "timing": "public/audio/opus/voice/E1.23.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E1.23.mp3",
+      "bytes": 11156,
+      "sha256": "ef7d98a9fa347d1d",
+      "seconds": 1.33,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 63840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.330 s on disk against 1.330 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -3.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17,
+      "timing": "public/audio/mp3/voice/E1.23.json"
      }
     }
    },
