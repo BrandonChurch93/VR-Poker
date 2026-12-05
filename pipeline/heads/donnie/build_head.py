@@ -1093,6 +1093,8 @@ def build_core(T):
         played_ = sum(v_ * D["lidForms"]["shapes"].get(b_, {}).get("lowerUpShare", 0.0) for b_, v_ in zc_.get("playedAt", {}).items()
                       if D["lidForms"]["shapes"].get(b_, {}).get("notPastTheCornersLine"))
 
+        played_up = sum(v_ * D["lidForms"]["shapes"].get(b_, {}).get("upperDownShare", 0.0) for b_, v_ in zc_.get("playedAt", {}).items()) or 1.0
+
         def lower_rise(lf):
             r_ = lf.get("lowerUpShare", 0.0) * (opening.max() if lf.get("even") else opening)
             if lf.get("notPastTheCornersLine") and kc and played_ > 0:
@@ -1108,7 +1110,31 @@ def build_core(T):
                 # (never under where it lies at rest: beside the corners, where the lids lie together, the 0.5 mm kept under the upper lid had drawn it down and opened a slit)
                 got["lowerLidRisesUpToMm"] = round(turn(lo, np.maximum(np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest) if kc else np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd)[0], 2)
             if "upperDownShare" in lf:                                    # 0 holds the upper lid's edge where it is at rest
-                got["upperLidComesDownUpToMm"] = round(turn(up, zu_rest - lf["upperDownShare"] * opening, zu_rest, lf.get("upperFadeMm", ld["upperFadeMm"]), 1, dd)[0], 2)
+                # upperOuterMore: the drop is that much more at the outer corner and that much less at the inner one
+                # than the share gives (F3's laughing eye: the upper lid's line is highest over the inner third and
+                # runs down to the outer corner); it never comes nearer than 0.3 mm to the line between the corners,
+                # which is as far as the lower lid rises
+                # upperEven: the drop is the share of the opening at its tallest in every column (so the lid's line
+                # keeps its arch and the ends come down with the middle; a share of each column's own opening
+                # flattened the arch); it stops 0.3 mm over where the laugh's lower lid lies, so toward the corners
+                # the two lids lie together and the eye is shorter by what the drop closes
+                drop_ = lf["upperDownShare"] * (opening.max() if lf.get("upperEven") else opening)
+                if lf.get("upperOuterMore") and kc:
+                    t_ = np.clip(sg_ * (xs - (xs[ja] + xs[jb]) / 2) / max((xs[jb] - xs[ja]) / 2, 1e-6), -1.0, 1.0)
+                    drop_ = drop_ * (1 + lf["upperOuterMore"] * t_)
+                if lf.get("upperEven") and kc and played_ > 0:
+                    if lf.get("upperArchExponent"):
+                        # ... and the lid's line is an arch over the line between the corners, as tall in the middle
+                        # as the even drop leaves it: 1 - |distance from the middle / half length| ^ upperArchExponent
+                        # of that height. Where the lid at rest stands higher than the arch (its shoulders, beside a
+                        # flat middle) it comes down to it.
+                        jm_ = int(np.argmin(np.abs(xs - (xs[ja] + xs[jb]) / 2)))
+                        tall_ = zu_rest[jm_] - played_up * opening.max() - chord[jm_]
+                        arch_ = chord + tall_ * np.maximum(1 - np.abs(t_) ** lf["upperArchExponent"], 0.0)
+                        drop_ = np.maximum(drop_, np.maximum(zu_rest - arch_, 0.0) * lf["upperDownShare"] / played_up)
+                    low_ = zl_rest + np.minimum(played_ * opening.max(), np.maximum(chord - zl_rest, 0.0))     # the laugh's lower lid
+                    drop_ = np.minimum(drop_, np.maximum(zu_rest - low_ - 0.3, 0.0) * lf["upperDownShare"] / played_up)
+                got["upperLidComesDownUpToMm"] = round(turn(up, zu_rest - drop_, zu_rest, lf.get("upperFadeMm", ld["upperFadeMm"]), 1, dd)[0], 2)
             both = np.concatenate([up, lo])
             Q = off_eyes(P + dd, both, rest=P, dip=LID_DIP)
             dd[both] = Q[both] - P[both]

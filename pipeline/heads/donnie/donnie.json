@@ -3167,17 +3167,24 @@
   "note": "lids in shapes other than the blink, as shares of the eye's opening at rest (middle of the eye; nothing at the corners): lowerUpShare turns the lower lid's edge up the ball by that share, upperDownShare the upper lid's down; the turn fades out over lowerFadeMm / upperFadeMm from the lid's edge; even: the rise is the same in every column, the share taken of the opening at its tallest",
   "shapes": {
    "cheekSquint": {
-    "lowerUpShare": 0.26,
+    "lowerUpShare": 0.22,
     "even": true,
     "notPastTheCornersLine": true,
     "lowerFadeMm": 18,
-    "upperDownShare": 0.0
+    "upperDownShare": 0.12,
+    "upperEven": true,
+    "upperArchExponent": 2.2,
+    "upperOuterMore": 0.3
    },
    "mouthSmile": {
-    "lowerUpShare": 0.07,
+    "lowerUpShare": 0.06,
     "even": true,
     "notPastTheCornersLine": true,
-    "lowerFadeMm": 18
+    "lowerFadeMm": 18,
+    "upperDownShare": 0.025,
+    "upperEven": true,
+    "upperArchExponent": 2.2,
+    "upperOuterMore": 0.3
    },
    "eyeSquint": {
     "lowerUpShare": 0.2,
