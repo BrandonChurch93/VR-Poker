@@ -248,7 +248,12 @@ class Baker:
         a = px[tid, 0]; e1 = px[tid, 1] - a; e2 = px[tid, 2] - a; pp = np.stack([xs, ys], 1) - a
         den = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]; ok = np.abs(den) > 1e-12; den = np.where(ok, den, 1)
         w1 = (pp[:, 0] * e2[:, 1] - pp[:, 1] * e2[:, 0]) / den; w2 = (e1[:, 0] * pp[:, 1] - e1[:, 1] * pp[:, 0]) / den
-        w = np.clip(np.stack([1 - w1 - w2, w1, w2], 1), 0, None); w[~ok] = 1 / 3; w /= w.sum(1, keepdims=True)        # a texel whose middle is just off its triangle reads the triangle's edge
+        wr = np.stack([1 - w1 - w2, w1, w2], 1); w = np.clip(wr, 0, None); w[~ok] = 1 / 3; w /= w.sum(1, keepdims=True)
+        off = (wr < 0).any(1) | ~ok        # a texel whose middle is off its triangle reads the nearest place on it. (Shares clipped at 0 are that place only on a
+        if off.any() and not os.environ.get("GEN_RIM_CLIPPED"):        # well-shaped triangle: on a sliver they lie up to its whole length away, MEASURED 29 mm in Pass 5.)
+            z3 = lambda x: np.concatenate([np.asarray(x, float), np.zeros((len(x), 1))], 1)
+            w[off] = closest_on_triangles(z3(np.stack([xs, ys], 1)[off]), z3(px[tid[off], 0]), z3(px[tid[off], 1]), z3(px[tid[off], 2]))[0]
+            self.rec["texelsOffTheirTriangle"] = dict(count=int(off.sum()), reads="the nearest place on the triangle, in the page's plane")
         q = (v[f[tid]] * w[:, :, None]).sum(1); qn = (self.vn[f[tid]] * w[:, :, None]).sum(1); l = np.linalg.norm(qn, axis=1, keepdims=True); l[l == 0] = 1; qn /= l
         k = BAKE["nearest"]; dtri = np.empty(len(q), np.int64); dw = np.empty((len(q), 3)); dd = np.empty(len(q)); opposed = np.empty(len(q), bool)
         for s in range(0, len(q), 100000):
