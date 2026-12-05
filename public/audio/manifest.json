@@ -30404,6 +30404,59 @@
     ]
    }
   },
+  "H1.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/H1.09",
+     "seconds": 2.36,
+     "loop": null,
+     "lufs": -23.4,
+     "peakDb": -6.6,
+     "index": 0,
+     "id": "H1.09",
+     "take": 1,
+     "source": "audio/voice/cuts/H1.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.02,
+     "to": 2.24
+    },
+    "firstWordAfterSound": 0.14,
+    "words": [
+     {
+      "w": "Thanks,",
+      "start": 0.16,
+      "end": 0.48
+     },
+     {
+      "w": "pal,",
+      "start": 0.56,
+      "end": 0.88
+     },
+     {
+      "w": "I",
+      "start": 1.44,
+      "end": 1.52
+     },
+     {
+      "w": "needed",
+      "start": 1.6,
+      "end": 1.84
+     },
+     {
+      "w": "that.",
+      "start": 1.92,
+      "end": 2.16
+     }
+    ]
+   }
+  },
   "H1.11": {
    "kind": "line",
    "pieces": [
@@ -34144,6 +34197,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"We're\" starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "H1.09",
+   "id": "H1.09",
+   "piece": "H1.09",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Thanks,\" starts at 0.16 s, the file sounds from 0.02 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -105256,6 +105318,97 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"We're\" starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "H1.09",
+    "piece": "H1.09",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/H1.09.wav",
+    "gainDb": 0,
+    "seconds": 2.36,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 2.24
+     },
+     "firstWordAfterSound": 0.14,
+     "words": [
+      {
+       "w": "Thanks,",
+       "start": 0.16,
+       "end": 0.48
+      },
+      {
+       "w": "pal,",
+       "start": 0.56,
+       "end": 0.88
+      },
+      {
+       "w": "I",
+       "start": 1.44,
+       "end": 1.52
+      },
+      {
+       "w": "needed",
+       "start": 1.6,
+       "end": 1.84
+      },
+      {
+       "w": "that.",
+       "start": 1.92,
+       "end": 2.16
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/H1.09.ogg",
+      "bytes": 20607,
+      "sha256": "b791657d697a7ce7",
+      "seconds": 2.36,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 113280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.360 s on disk against 2.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.6 dB against -6.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -23.4,
+      "timing": "public/audio/opus/voice/H1.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/H1.09.mp3",
+      "bytes": 19412,
+      "sha256": "a88c27be68d6ab8b",
+      "seconds": 2.36,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 113280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.360 s on disk against 2.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.9 dB against -6.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -23.7,
+      "timing": "public/audio/mp3/voice/H1.09.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Thanks,\" starts at 0.16 s, the file sounds from 0.02 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

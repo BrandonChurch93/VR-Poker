@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 510 cut files heard; 481 pass (25 of them by the second hearing only); 0 a fault by both hearings; 5 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
+Counts: 511 cut files heard; 482 pass (25 of them by the second hearing only); 0 a fault by both hearings; 5 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -69,7 +69,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (481)
+## Passed (482)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -542,6 +542,7 @@ None.
 | `H1.02` | rest9 | Feel better? | Feel better? | not needed | passed |
 | `H1.05` | rest9 | Slow. | Slow | not needed | passed |
 | `H1.08` | rest9 | We're not there yet. | We're not there yet. | not needed | passed |
+| `H1.09` | rest9 | Thanks, pal, I needed that. | Thanks, pal. I needed that. | not needed | passed |
 | `H1.11` | rest9 | You missed the glass. | You missed the glass. | not needed | passed |
 | `H1.14` | rest9 | Wrong head. | WRONG HEAD | not needed | passed |
 | `D2.01` | weather | Did I ever tell you guys I dated the weather girl? Channel nine. | Did I ever tell you guys I dated the Weather Girl? Channel 9! | not needed | passed |
