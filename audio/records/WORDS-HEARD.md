@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 437 cut files heard; 413 pass (21 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
+Counts: 438 cut files heard; 414 pass (21 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -63,7 +63,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (413)
+## Passed (414)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -420,6 +420,7 @@ None.
 | `B11.02` | rest9 | Flush beats a straight. Saved you some time. | Flush beats a straight, saved you some time. | not needed | passed |
 | `B11.05` | rest9 | You got somewhere to be, new guy? | You got somewhere to be, new guy? | not needed | passed |
 | `C1.01` | rest9 | That's the good stuff. Well, that's the stuff. | That's the good stuff. Well, that's the stuff. | not needed | passed |
+| `C1.07` | rest9 | Glass! We're not animals. We're mostly not animals. | Glass. We're not animals. We're mostly not animals. | not needed | passed |
 | `C2.10` | rest9 | Obliged. | obliged. | not needed | passed |
 | `C2.12` | rest9 | Thanks, pal! See, this is why I brought him. | Thanks, pal. See, this is why I brought him. | not needed | passed |
 | `C4.03` | rest9 | Those are for paying customers. Go ahead. | Those are for paying customers. Go ahead. | not needed | passed |

@@ -55315,6 +55315,118 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:31 AM MT",
    "file": "out/work/sound/rest-cuts/A10.37.take1/A10.37.wav"
+  },
+  "c406b88249f3e855ec4087bfec88a645e9706b5e631c13abd94a7d608d95dc38:small.en": {
+   "text": "Glass. We're not animals. We're mostly not animals.",
+   "words": [
+    {
+     "w": "Glass.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.896
+    },
+    {
+     "w": "We're",
+     "start": 0.98,
+     "end": 1.08,
+     "p": 0.989
+    },
+    {
+     "w": "not",
+     "start": 1.08,
+     "end": 1.22,
+     "p": 0.996
+    },
+    {
+     "w": "animals.",
+     "start": 1.22,
+     "end": 1.76,
+     "p": 0.995
+    },
+    {
+     "w": "We're",
+     "start": 2.6,
+     "end": 2.82,
+     "p": 0.992
+    },
+    {
+     "w": "mostly",
+     "start": 2.82,
+     "end": 3.12,
+     "p": 0.993
+    },
+    {
+     "w": "not",
+     "start": 3.12,
+     "end": 3.52,
+     "p": 0.997
+    },
+    {
+     "w": "animals.",
+     "start": 3.52,
+     "end": 3.9,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:32 AM MT",
+   "file": "audio/voice/source/C1.07.take1.wav"
+  },
+  "148d9c7d4fe844df31c29f9935632a3763f2fa693740ffae3dcba2a14cdf740c:small.en": {
+   "text": "Glass. We're not animals. We're mostly not animals.",
+   "words": [
+    {
+     "w": "Glass.",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.92
+    },
+    {
+     "w": "We're",
+     "start": 0.92,
+     "end": 1.04,
+     "p": 0.987
+    },
+    {
+     "w": "not",
+     "start": 1.04,
+     "end": 1.18,
+     "p": 0.994
+    },
+    {
+     "w": "animals.",
+     "start": 1.18,
+     "end": 1.72,
+     "p": 0.996
+    },
+    {
+     "w": "We're",
+     "start": 2.54,
+     "end": 2.78,
+     "p": 0.992
+    },
+    {
+     "w": "mostly",
+     "start": 2.78,
+     "end": 3.04,
+     "p": 0.994
+    },
+    {
+     "w": "not",
+     "start": 3.04,
+     "end": 3.48,
+     "p": 0.996
+    },
+    {
+     "w": "animals.",
+     "start": 3.48,
+     "end": 3.84,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:32 AM MT",
+   "file": "out/work/sound/rest-cuts/C1.07.take1/C1.07.wav"
   }
  },
  "rows": {
@@ -77152,6 +77264,58 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:31 AM MT"
+  },
+  "C1.07": {
+   "id": "C1.07",
+   "piece": "rest9",
+   "take": "C1.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Glass! We're not animals. We're mostly not animals.",
+   "cut": {
+    "file": "audio/voice/source/C1.07.take1.wav",
+    "start": 0.05,
+    "end": 4.24
+   },
+   "sha256": "148d9c7d4fe844df",
+   "first": {
+    "model": "small.en",
+    "heard": "Glass. We're not animals. We're mostly not animals.",
+    "pass": true,
+    "want": [
+     "glass",
+     "were",
+     "not",
+     "animals",
+     "were",
+     "mostly",
+     "not",
+     "animals"
+    ],
+    "got": [
+     "glass",
+     "were",
+     "not",
+     "animals",
+     "were",
+     "mostly",
+     "not",
+     "animals"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:32 AM MT"
   }
  }
 }
