@@ -11,7 +11,7 @@ for f in sys.argv[1:]:
         rows=np.where(dark[:,cx-6:cx+7].mean(1)>0.5)[0]; runs=np.split(rows,np.where(np.diff(rows)>1)[0]+1); r=max(runs,key=len)
         # widest dark run over the rows = the iris's width; its row
         best=(0,0,0,0)
-        for rr in range(r[0],r[-1]+1):
+        for rr in range(r[0]+int(0.3*len(r)),r[-1]+1):      # not the top rows: there the upper lid's dark line joins the iris's run
             row=dark[rr]; l=cx
             while l>0 and row[l-1]: l-=1
             k=cx
