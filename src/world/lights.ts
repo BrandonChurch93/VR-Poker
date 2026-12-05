@@ -314,6 +314,14 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     lamp.target.position.copy(lamp.position).add(down);
     lamp.intensity = live.lamp;
     lamp.castShadow = live.lamp > 0;
+    const lampShadowPx = frame.tier === "rough" ? 1024 : g.lamp.shadowMapPx;
+    if (lamp.shadow.mapSize.width !== lampShadowPx || lamp.shadow.mapSize.height !== lampShadowPx) {
+      lamp.shadow.mapSize.set(lampShadowPx, lampShadowPx);
+      if (lamp.shadow.map) {
+        lamp.shadow.map.dispose();
+        lamp.shadow.map = null;
+      }
+    }
     wide.position.copy(lamp.position);
     wide.target.position.copy(lamp.target.position);
     wide.intensity = live.wide;
