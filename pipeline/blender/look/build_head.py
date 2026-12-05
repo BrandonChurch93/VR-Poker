@@ -2653,12 +2653,8 @@ def main():
         e["budget"] = film_b
         REC["exports"].append(e)
         lap("export_film")
-        used = set(FACES["shapes"]["visemes"])
-        # the live layer turns the eyes and blinks on every man on every tick: these ten count as used (the lead's decision B51)
-        used |= {f"eyeLook{w}{sd}" for w in ("In", "Out", "Up", "Down") for sd in ("Left", "Right")} | {"eyeBlinkLeft", "eyeBlinkRight"}
-        for p in MANCFG["presets"].values():
-            used |= set(p)
-        rn = [k for k in NAMES if k in used]
+        # B512 (2): rough carries all 68 shape names (21 talk-line files + places.tool.ts use shapes outside the 53)
+        rn = list(NAMES)
         if H0 is not H:
             fit_speech(H0, "rough")        # before the points are thinned: the units are all still on it
         teeth_clear_of_the_lip(H0, "rough")
