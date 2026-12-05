@@ -425,7 +425,7 @@ def with_modifier(H, parts, kind, protect_mask=None, **kw):
         pm_sel = protect_mask[sel]
         for idx_local in np.where(pm_sel > 0.01)[0]:
             vg.add([int(idx_local)], float(pm_sel[idx_local]), "REPLACE")
-        kw = dict(kw, vertex_group="protect", invert_vertex_group=True, vertex_group_factor=3.0)
+        kw = dict(kw, vertex_group="protect", invert_vertex_group=True, vertex_group_factor=6.0)
     mod = ob.modifiers.new("m", kind)
     for k, v in kw.items():
         setattr(mod, k, v)
@@ -582,27 +582,79 @@ def reduce(H, budget, keep_names):
         if "skin" in grp:
             V_all = H["verts"]
             pmask = np.zeros(len(V_all), dtype=np.float64)
-            # B601 (2): Smooth-ramp protection on eyelid closure seams, nostrils/nose wings, mid-cheeks, and lips
-            # (eliminating binary-step temple creases, collapsed nostril triangles, and giant flat cheek triangles).
-            pmask[:] = 0.30
+            # B675 Step 2 (ROUGH ONLY): take triangles from hidden back-of-skull/nape first (0.08),
+            # while protecting ears (1.00), eyelids (1.00), nostril wings (0.98, B691), lips (0.94),
+            # and jaw/cheek/crown silhouette outline (0.90) so rough ears and outline read like film at 3x.
+            pmask[:] = 0.08
             for side in ("L", "R"):
                 if "eyes" in H and side in H["eyes"]:
                     ec = H["eyes"][side]["c"]
                     d_eye = ((V_all[:, 0] - ec[0]) / 0.023) ** 2 + ((V_all[:, 2] - ec[2]) / 0.015) ** 2
                     w_eye = np.clip((1.75 - d_eye) / 0.70, 0.0, 1.0) * np.clip((ec[1] + 0.020 - V_all[:, 1]) / 0.020, 0.0, 1.0)
                     pmask = np.maximum(pmask, 1.00 * w_eye)
-            # Smooth ramp across nose wings, nostrils, adjacent cheeks, and lips
             ax_a = np.abs(V_all[:, 0])
+            # Ears (helix, antihelix, lobe) — full protection so rough ears match film silhouette at 3x
+            w_ear = (
+                np.clip((ax_a - 0.078) / 0.014, 0.0, 1.0)
+                * np.clip((V_all[:, 2] - (-0.092)) / 0.016, 0.0, 1.0)
+                * np.clip((0.055 - V_all[:, 2]) / 0.016, 0.0, 1.0)
+                * np.clip((0.098 - V_all[:, 1]) / 0.022, 0.0, 1.0)
+                * np.clip((V_all[:, 1] - (-0.028)) / 0.018, 0.0, 1.0)
+            )
+            pmask = np.maximum(pmask, 1.00 * w_ear)
+            # Nose wings & nostrils (B691: prevent pinched/self-overlapping right nostril wing triangle)
+            w_nose = (
+                np.clip((0.038 - ax_a) / 0.010, 0.0, 1.0)
+                * np.clip((V_all[:, 2] - (-0.068)) / 0.012, 0.0, 1.0)
+                * np.clip((-0.012 - V_all[:, 2]) / 0.012, 0.0, 1.0)
+                * np.clip((-0.014 - V_all[:, 1]) / 0.016, 0.0, 1.0)
+            )
+            pmask = np.maximum(pmask, 0.98 * w_nose)
+            # Mid-face, lips, and chin front
             w_mid = (
                 np.clip((0.068 - ax_a) / 0.024, 0.0, 1.0)
-                * np.clip((V_all[:, 2] - (-0.104)) / 0.016, 0.0, 1.0)
-                * np.clip((-0.012 - V_all[:, 2]) / 0.018, 0.0, 1.0)
+                * np.clip((V_all[:, 2] - (-0.112)) / 0.016, 0.0, 1.0)
+                * np.clip((-0.010 - V_all[:, 2]) / 0.018, 0.0, 1.0)
                 * np.clip((0.030 - V_all[:, 1]) / 0.025, 0.0, 1.0)
             )
-            pmask = np.maximum(pmask, 0.92 * w_mid)
+            pmask = np.maximum(pmask, 0.94 * w_mid)
+            # Jaw, cheek, temple & forehead/crown silhouette outline
+            w_outline = (
+                np.clip((ax_a - 0.042) / 0.016, 0.0, 1.0)
+                * np.clip((0.048 - V_all[:, 1]) / 0.022, 0.0, 1.0)
+                * np.clip((V_all[:, 2] - (-0.148)) / 0.018, 0.0, 1.0)
+            )
+            w_crown = (
+                np.clip((V_all[:, 2] - 0.035) / 0.020, 0.0, 1.0)
+                * np.clip((0.055 - V_all[:, 1]) / 0.025, 0.0, 1.0)
+            )
+            pmask = np.maximum(pmask, 0.90 * np.maximum(w_outline, w_crown))
+            # Cigar contact ring — keep balanced upper+lower lip vertex density around cigar seat
+            if H.get("cigar") is not None and len(H["cigar"].get("ring", [])) > 0:
+                _cg_c = V_all[H["cigar"]["ring"]].mean(axis=0)
+                _d_cg = np.linalg.norm(V_all - _cg_c, axis=1)
+                pmask = np.maximum(pmask, 1.00 * np.clip((0.018 - _d_cg) / 0.008, 0.0, 1.0))
+            # Hidden interior throat/mouth socket yields triangles freely (never shows on outline or ear)
+            pmask[H["part"] == "mouth_interior"] = 0.01
         ev, done, order, sel = with_modifier(H, grp, "DECIMATE", protect_mask=pmask, ratio=min(1.0, aim / have))
         V, polys, uvs, mi = ev(full=True)
         done()
+        if "skin" not in grp and uvs:
+            # B675 Step 2 (ROUGH ONLY): interior-mouth parts (teeth, tongue, gums, mouth_interior) sample
+            # solid-color atlas swatches; collapsing per-face seam UVs to their median swatch UV prevents
+            # glTF export from splitting each quad into 3.8x duplicate vertices, freeing ~3,400 verts for skin.
+            _all_u = [uv for poly_uv in uvs for uv in poly_uv]
+            if _all_u:
+                _arr_u = np.asarray(_all_u, dtype=np.float64)
+                _med_uv = (float(np.median(_arr_u[:, 0])), float(np.median(_arr_u[:, 1])))
+                uvs = [[_med_uv for _ in poly_uv] for poly_uv in uvs]
+        elif "mouth_interior" in order and uvs:
+            _mi_idx = order.index("mouth_interior")
+            _mi_u = [uv for pi, poly_uv in enumerate(uvs) if mi[pi] == _mi_idx for uv in poly_uv]
+            if _mi_u:
+                _arr_mi = np.asarray(_mi_u, dtype=np.float64)
+                _med_mi = (float(np.median(_arr_mi[:, 0])), float(np.median(_arr_mi[:, 1])))
+                uvs = [[_med_mi for _ in poly_uv] if mi[pi] == _mi_idx else poly_uv for pi, poly_uv in enumerate(uvs)]
         old = H["verts"][sel]
         remap = -np.ones(len(H["part"]), dtype=np.int64)
         remap[sel] = np.arange(len(sel))
