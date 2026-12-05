@@ -517,9 +517,10 @@ Code `6678d435de8f94d1b08429cb40594b8c9a45a782`. Proofs in `pipeline/look/bench/
   and one on the neck. No shape, draw or triangle count changed.
 - A CORRECTION to the code commit's message: it says the heel band is "to 8 mm up (was a grey band to 21 mm)".
   The picture's rows give 9 mm and 30 mm.
-- MEASURED at 2720x1530 from the seat, pass 29 -> pass 30, then V1: the label film (121,86,48) is not read
-  again; rough (123,87,48) -> (216,174,127), film now (214,172,125); V1 (214,163,113). The glass over the
-  whiskey with the hand behind it: rough (141,87,54) -> (144,97,65), film now (140,92,63); V1's, with the suit
+- MEASURED at 2720x1530 from the seat, pass 29 -> pass 30, then V1: the label rough (123,87,48) ->
+  (216,174,127), film (123,87,48) -> (214,172,125); V1 (214,163,113). The glass over the whiskey with the hand
+  behind it: rough (141,87,54) -> (144,97,65), film (137,84,52) -> (140,92,63); the band under the cap film
+  (21,9,4) -> (66,50,36), rough (20,8,3) -> (68,51,38); V1's glass over the whiskey, with the suit
   behind it, (134,81,82): not the same thing behind, so no number of the film's going is read from it. The
   heel's strip: mean rough (101,63,33) -> (114,73,38), film (90,56,29) -> (104,65,35), V1 (140,66,28);
   brightest tenth rough (134,119,83) -> (179,121,80), film (135,116,82) -> (175,121,83), V1 (216,157,107);
