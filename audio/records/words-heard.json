@@ -40378,6 +40378,82 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 7:12 AM MT",
    "file": "out/work/sound/rest-cuts/E2.03.take1/E2.03.wav"
+  },
+  "acbdae47c4d915a0386e24e95e93d83b8fd1af2c315832e4ccf36ec14f49e2be:small.en": {
+   "text": "He didn't get a vote.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.697
+    },
+    {
+     "w": "didn't",
+     "start": 0.32,
+     "end": 0.64,
+     "p": 0.991
+    },
+    {
+     "w": "get",
+     "start": 0.64,
+     "end": 0.78,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 0.78,
+     "end": 0.94,
+     "p": 0.994
+    },
+    {
+     "w": "vote.",
+     "start": 0.94,
+     "end": 1.16,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:13 AM MT",
+   "file": "audio/voice/source/D4.03.take1.wav"
+  },
+  "b427ed93e07b0b314f37952d93500738ce46b53d9bc4009c154feb19acd3f33d:small.en": {
+   "text": "He didn't get a vote.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.719
+    },
+    {
+     "w": "didn't",
+     "start": 0.24,
+     "end": 0.54,
+     "p": 0.991
+    },
+    {
+     "w": "get",
+     "start": 0.54,
+     "end": 0.68,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 0.68,
+     "end": 0.84,
+     "p": 0.995
+    },
+    {
+     "w": "vote.",
+     "start": 0.84,
+     "end": 1.06,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:13 AM MT",
+   "file": "out/work/sound/rest-cuts/D4.03.take1/D4.03.wav"
   }
  },
  "rows": {
@@ -55399,6 +55475,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:11 AM MT"
+  },
+  "D4.03": {
+   "id": "D4.03",
+   "piece": "rest9",
+   "take": "D4.03.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "He didn't get a vote.",
+   "cut": {
+    "file": "audio/voice/source/D4.03.take1.wav",
+    "start": 0.1,
+    "end": 1.57
+   },
+   "sha256": "b427ed93e07b0b31",
+   "first": {
+    "model": "small.en",
+    "heard": "He didn't get a vote.",
+    "pass": true,
+    "want": [
+     "he",
+     "didnt",
+     "get",
+     "a",
+     "vote"
+    ],
+    "got": [
+     "he",
+     "didnt",
+     "get",
+     "a",
+     "vote"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:13 AM MT"
   }
  }
 }
