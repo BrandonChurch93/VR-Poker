@@ -20,7 +20,7 @@ ap.add_argument('--report', default=''); ap.add_argument('--hair-triangles', typ
 a = ap.parse_args()
 S = dict(pxPerMm=2.0, eyeRow=440.0, midCol=420.0, marksFrom=33, sinkMm=5.0, sinkSlope=0.8, neckFreeUnderMm=-196.0,
          alphas=[30, 10, 4, 1.5, 0.6, 0.25, 0.1, 0.05], reachMm=[25, 20, 15, 12, 10, 8, 8, 8], hairDropUnderMm=-162.4,
-         hairTriangles=dict(film=14000, rough=2600), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, shapeFloorMm=dict(film=0.15, rough=0.05), atlasPx=dict(film=2048, rough=1024))
+         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.3, rough=0.05), atlasPx=dict(film=2048, rough=1024))
 if a.settings: S.update(json.load(open(a.settings)))
 tier = a.tier
 J, B = glbio.load(a.old)
@@ -104,6 +104,7 @@ def tps(src, dst, ridge=1.0):
 _, f5, w5 = np.unique(np.round(P, 4), axis=0, return_index=True, return_inverse=True); w5 = w5.ravel()
 is5 = np.zeros(len(f5), bool); is5[np.unique(w5[Th[kt == 5]])] = True; not5 = np.zeros(len(f5), bool); not5[np.unique(w5[Th[kt != 5]])] = True
 his_rim = P[f5][is5 & not5]; eye_patch = P[f5][is5]
+col5 = np.load(a.src + '/src_col.npy')[f5][is5]
 ee = np.r_[Tw[:, [0, 1]], Tw[:, [1, 2]], Tw[:, [2, 0]]]
 by_lining = np.zeros(n, bool); by_lining[ee[~ext[ee[:, 1]], 0]] = True; by_lining[ee[~ext[ee[:, 0]], 1]] = True
 rim_i = []; rim_t = []; eye_c = {}
@@ -123,9 +124,20 @@ for nm, sgn in (('eyeball_L', 1.0), ('eyeball_R', -1.0)):
         m_ = upR == up
         tgt[m_] = np.stack([np.interp(np.clip(tR[m_], 0, 1), grid, sm[:, k]) for k in range(3)], 1)
     rim_i.append(ri); rim_t.append(tgt)
-    ep = eye_patch[eye_patch[:, 0] * sgn > 0]; eye_c[nm] = [float(0.5 * (B_[:, 0].min() + B_[:, 0].max())), float(0.5 * (B_[:, 1].min() + B_[:, 1].max())), float(ep[:, 2].max())]
+    # the ball's new middle: the ball (its own radius, its bulge left out) laid under his painted eye by least squares
+    ep = eye_patch[eye_patch[:, 0] * sgn > 0]; r_ball = float(np.percentile(np.linalg.norm((old[nm]['P'] * mm)[:, :2], axis=1), 100))
+    from scipy.optimize import least_squares
+    # across and up it stands behind the middle of his painted dark disc (so the game's iris looks where his looks); its depth is fitted
+    ec = col5[eye_patch[:, 0] * sgn > 0].astype(float).sum(1); dk = ep[ec < S['darkDiscUnder']].mean(0)
+    solz = least_squares(lambda z: np.linalg.norm(ep - np.array([dk[0], dk[1], z[0]]), axis=1) - r_ball, [ep[:, 2].max() - r_ball])
+    class sol: x = np.array([dk[0], dk[1], solz.x[0]]); fun = solz.fun
+    eye_c[nm] = dict(c=sol.x, r=r_ball, was=c_old, offHisEyeMmMiddle=float(np.median(np.abs(sol.fun))), offHisEyeMmMost=float(np.abs(sol.fun).max()))
 rim_i = np.concatenate(rim_i); rim_t = np.concatenate(rim_t)
-Co = np.r_[Co, X0[rim_i]]; Cn = np.r_[Cn, rim_t]
+# into the warp go only rim points a few mm apart (two marks nearly on one place with different goals throw the warp far)
+pick_ = []
+for i_ in range(len(rim_i)):
+    if all(np.linalg.norm(X0[rim_i[i_]] - X0[rim_i[q]]) > S['rimMarkApartMm'] for q in pick_): pick_.append(i_)
+Co = np.r_[Co, X0[rim_i[pick_]]]; Cn = np.r_[Cn, rim_t[pick_]]
 warp = tps(Co, Cn)
 X = warp(X0)
 
@@ -152,9 +164,12 @@ for alpha, reach in zip(S['alphas'], S['reachMm']):
 # no skin inside an eyeball: a point nearer a ball's middle than the ball's own radius and a clearance goes out along the radius
 push = []
 for nm in ('eyeball_L', 'eyeball_R'):
-    c_ = np.array(node_of[nm].get('translation', [0, 0, 0])) * mm; r_ball = float(np.linalg.norm(old[nm]['P'] * mm, axis=1).max()) + S['lidClearMm']
-    v_ = X - c_; dd = np.linalg.norm(v_, axis=1); m_ = dd < r_ball
-    X[m_] = c_ + v_[m_] / np.maximum(dd[m_], 1e-9)[:, None] * r_ball; push.append(dict(eye=nm, ballRadiusMm=round(r_ball - S['lidClearMm'], 3), pointsPushedOut=int(m_.sum()), mostMm=round(float((r_ball - dd[m_]).max()) if m_.any() else 0.0, 3)))
+    c_ = eye_c[nm]['c']; r_ball = eye_c[nm]['r'] + S['lidClearMm']
+    v_ = X - c_; dd = np.linalg.norm(v_, axis=1); m_ = (dd < r_ball) & ext
+    X[m_] = c_ + v_[m_] / np.maximum(dd[m_], 1e-9)[:, None] * r_ball
+    push.append(dict(eye=nm, ballRadiusMm=round(eye_c[nm]['r'], 3), middleWasMm=[round(float(v), 2) for v in eye_c[nm]['was']], middleIsMm=[round(float(v), 2) for v in c_],
+                     ballOffHisPaintedEyeMm=dict(middle=round(eye_c[nm]['offHisEyeMmMiddle'], 3), most=round(eye_c[nm]['offHisEyeMmMost'], 3)),
+                     pointsPushedOut=int(m_.sum()), mostMm=round(float((r_ball - dd[m_]).max()) if m_.any() else 0.0, 3)))
 under_hair = has & (sinkt[j] > 0.5)
 on_face = has & ~under_hair
 
@@ -265,7 +280,7 @@ def add(name, m, material, extras=None, translation=None):
     if translation: nd['translation'] = translation
     nodes.append(nd)
 for nm in ('eyeball_L', 'eyeball_R'):
-    add(nm, old[nm], old[nm]['material'], {k: v for k, v in old[nm]['extras'].items() if k != 'targetNames'}, node_of[nm].get('translation'))
+    add(nm, old[nm], old[nm]['material'], {k: v for k, v in old[nm]['extras'].items() if k != 'targetNames'}, [float(v) / mm for v in eye_c[nm]['c']])
 ex_head = {k: v for k, v in head['extras'].items() if k != 'targetNames'}
 if tier == 'rough':
     nS = len(skin['P']); nH = len(hair['P'])

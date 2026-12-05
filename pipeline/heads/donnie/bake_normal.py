@@ -244,21 +244,43 @@ def bake(film_path, rough_path, out_path, S):
     Pt = (P[tris[t]] * wt[:, :, None]).sum(1); Nt = unit((N[tris[t]] * wt[:, :, None]).sum(1))
 
     FT = F["T"]; FP = F["P"]; FN = unit(F["N"])
-    if S.get("filmKeep"):                                       # a yes or no for each of the film's triangles, in the file's order (his painted eyes are left out)
-        FT = FT[np.load(S["filmKeep"]).astype(bool)]
-    tree = BVHTree.FromPolygons([tuple(p) for p in FP], [tuple(int(i) for i in tr) for tr in FT])
+    # which of the film's triangles a texel may be drawn from: `filmKeep` alone, or `filmFirst` and, where that finds nothing in
+    # reach, `filmSecond` (a yes or no for each of the film's triangles, in the file's order); `secondNotBelow` (the file's y)
+    # keeps the second from texels under that height
+    sets = []
+    if S.get("filmFirst"):
+        sets.append(np.load(S["filmFirst"]).astype(bool))
+        if S.get("filmSecond"):
+            sets.append(np.load(S["filmSecond"]).astype(bool))
+    elif S.get("filmKeep"):
+        sets.append(np.load(S["filmKeep"]).astype(bool))
+    else:
+        sets.append(np.ones(len(FT), dtype=bool))
+    verts = [tuple(p) for p in FP]
+    trees = []
+    for keep_ in sets:
+        rows = np.nonzero(keep_)[0]
+        trees.append((BVHTree.FromPolygons(verts, [tuple(int(i) for i in FT[r]) for r in rows]), rows))
     fface = unit(np.cross(FP[FT[:, 1]] - FP[FT[:, 0]], FP[FT[:, 2]] - FP[FT[:, 0]]))
-    hit_t = np.full(len(Pt), -1, dtype=np.int64); hit_p = np.zeros((len(Pt), 3)); how = np.zeros(len(Pt), dtype=np.int8)
+    not_below = S.get("secondNotBelow")
+    hit_t = np.full(len(Pt), -1, dtype=np.int64); hit_p = np.zeros((len(Pt), 3)); how = np.zeros(len(Pt), dtype=np.int8); from_second = 0
     for i in range(len(Pt)):
-        p = Vector(Pt[i]); n = Vector(Nt[i]); bestd = None
-        for sgn, code in ((1.0, 1), (-1.0, 2)):
-            loc, _nrm, fi, dist = tree.ray_cast(p, n * sgn, reach)
-            if fi is not None and float(np.dot(fface[fi], Nt[i])) > S["minAgree"] and (bestd is None or dist < bestd):
-                bestd = dist; hit_t[i] = fi; hit_p[i] = loc; how[i] = code
-        if bestd is None:
-            loc, _nrm, fi, dist = tree.find_nearest(p, reach)
-            if fi is not None and float(np.dot(fface[fi], Nt[i])) > S["minAgree"]:
-                hit_t[i] = fi; hit_p[i] = loc; how[i] = 3
+        p = Vector(Pt[i]); n = Vector(Nt[i])
+        for which, (tree, rows) in enumerate(trees):
+            if which == 1 and not_below is not None and Pt[i][1] < not_below:
+                break
+            bestd = None
+            for sgn, code in ((1.0, 1), (-1.0, 2)):
+                loc, _nrm, fi, dist = tree.ray_cast(p, n * sgn, reach)
+                if fi is not None and float(np.dot(fface[rows[fi]], Nt[i])) > S["minAgree"] and (bestd is None or dist < bestd):
+                    bestd = dist; hit_t[i] = rows[fi]; hit_p[i] = loc; how[i] = code
+            if bestd is None:
+                loc, _nrm, fi, dist = tree.find_nearest(p, reach)
+                if fi is not None and float(np.dot(fface[rows[fi]], Nt[i])) > S["minAgree"]:
+                    hit_t[i] = rows[fi]; hit_p[i] = loc; how[i] = 3
+            if hit_t[i] >= 0:
+                from_second += which
+                break
     ok = hit_t >= 0
     ft = FT[hit_t[ok]]; hp = hit_p[ok]
     A, Bp, C = FP[ft[:, 0]], FP[ft[:, 1]], FP[ft[:, 2]]
@@ -320,6 +342,11 @@ def bake(film_path, rough_path, out_path, S):
             return int(X["J"]["textures"][m["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"])
         fcol = picture_rows(F["J"], F["B"], colour_image(F))
         cpic = np.zeros((h, w, 3)); cfill = np.zeros((h, w), dtype=bool)
+        if S.get("colourKeepOld"):                              # a second part drawn into the same picture: the first part's texels stay
+            cold = picture_rows(R["J"], R["B"], colour_image(R))
+            if cold.shape[:2] == (h, w):
+                keep_old = np.ones((h, w), dtype=bool); keep_old[ys, xs] = False
+                cpic[keep_old] = cold[keep_old]; cfill[keep_old] = True
         cval = bilinear(fcol, (fuv[ft] * fw[:, :, None]).sum(1))
         cpic[yy, xx] = cval; cfill[yy, xx] = True
         mean = cval.mean(0)

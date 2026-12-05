@@ -20,3 +20,22 @@ writes a tier's file and draws the file's colour and shaded normals onto it by r
 `donnie-head.film.glb` and `donnie-head.rough.glb` here are what the two tools gave: the head as the file has it, at
 rest, no shapes, no eyes or mouth of their own. They are not yet in `public/assets/men/` (the page's test of the head
 asks for the named shapes). `donnie-head.*.json` is what the drawing of colour and normals measured.
+
+## The game head's points on his surface (lead's B986)
+
+From B986 the two tier files here are no longer his surface reduced (tripo_tier.py) but the game head's own skin points, in
+their order, laid on his surface at rest, so that the 67 named shapes, the sockets, the eyeballs that turn and the mouth's
+inside with teeth and tongue go with them:
+
+    python3 source_arrays.py                         # his surface as arrays (points mm, triangles, kinds) from tripo_cut.py's source.glb
+    python3 lm106.py                                 # 106 marks in a front picture of each head (2d106det.onnx, a free download; not in git)
+    python3 fit.py --tier film|rough --old <the built head of 6becf6c9> --src <arrays> --marks-old lm106_old.npy --marks-new lm106_new.npy --out donnie-head.<tier>.glb --report x.json
+    blender --background --python bake_tier.py -- --source source.glb --tier donnie-head.<tier>.glb --size 2048 --skin source.skin.npy --hair source.hair.npy
+    python3 pictures.py --glb ... --out ... --set material:colour|normal:size:png|jpegNN ...
+
+fit.py: marks warp the old skin towards his face; then in rounds each outside point goes to his nearest skin (under his hair
+it sinks up to 5 mm below the hair); the lids' rim is laid on the edge of his painted eye and the eyeballs are set behind it;
+the neck under his cut runs on to the old ring; each shape's offsets go through the turn and stretch their neighbourhood took;
+gums, teeth and the mouth's inside go by one move fitted on the lips; his hair is a still piece reduced from his own hair
+triangles; unwrap.py lays the skin out round the head with one seam at the back and leaves folds to xatlas. The numbers of a
+build are in donnie-head.<tier>.json. His painted eyes are not drawn from: no texel takes their colour.
