@@ -57,6 +57,9 @@ def _parse_args():
     ap.add_argument("--landmarks-out", default=None, help="Optional output path to save aligned 17-landmark JSON")
     ap.add_argument("--source-landmarks", default=None, help="Optional cached 17-landmark JSON for carrier")
     ap.add_argument("--bake-size", type=int, default=1536, help="Baked texture resolution for textured targets")
+    ap.add_argument("--normal-bake-size", type=int, default=1024, help="Baked tangent-space normal map resolution (0 to skip)")
+    ap.add_argument("--kinds-map", default=None, help="Optional target UV kinds PNG (e.g. sal.kinds.2048.png) to lock hair (grey 56)")
+    ap.add_argument("--full-skull", action="store_true", help="Conform full skull/crown/back-of-head to target (for complete 3D Tripo heads)")
     ap.add_argument("--rough-budget", type=int, default=7900, help="Target max head vertices for rough tier")
     ap.add_argument("--deadband", type=float, default=0.00028, help="Morph target deadband in metres")
     return ap.parse_args(argv)
@@ -442,16 +445,68 @@ def _laplacian_smooth(arr: np.ndarray, adj: list, weight: np.ndarray, iters: int
     return X
 
 
-def _bake_target_texture(src_head, tgt_obj, out_img_path: str, bake_size: int = 1536):
-    """Bake textured target's diffuse color onto src_head's UVMap via Cycles."""
+def _inpaint_alpha_holes(rgba: np.ndarray, default_rgb=(0.62, 0.44, 0.36), max_iters: int = 96) -> np.ndarray:
+    """Fill every alpha < 0.5 texel from nearest valid baked texel via iterative 8-neighbor dilation."""
+    rgb = rgba[:, :, :3].copy()
+    valid = rgba[:, :, 3] >= 0.5
+    if not valid.any():
+        rgb[:, :, :] = default_rgb
+        return rgb
+    for _ in range(max_iters):
+        if valid.all():
+            break
+        acc = np.zeros_like(rgb)
+        cnt = np.zeros(valid.shape, dtype=np.float32)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if dy == 0 and dx == 0:
+                    continue
+                v_s = np.roll(np.roll(valid, dy, axis=0), dx, axis=1)
+                c_s = np.roll(np.roll(rgb, dy, axis=0), dx, axis=1)
+                # Prevent wrap-around across image borders
+                if dy == 1:
+                    v_s[0, :] = False
+                elif dy == -1:
+                    v_s[-1, :] = False
+                if dx == 1:
+                    v_s[:, 0] = False
+                elif dx == -1:
+                    v_s[:, -1] = False
+                w = v_s.astype(np.float32)
+                acc += c_s * w[:, :, None]
+                cnt += w
+        fill = (~valid) & (cnt > 0.0)
+        if not fill.any():
+            break
+        rgb[fill] = acc[fill] / cnt[fill, None]
+        valid[fill] = True
+    if not valid.all():
+        # Fill any remaining isolated island with median valid color
+        med = np.median(rgb[valid], axis=0)
+        rgb[~valid] = med
+    return rgb
+
+
+def _bake_target_texture(
+    src_head,
+    tgt_obj,
+    out_img_path: str,
+    bake_size: int = 1536,
+    normal_out_path: str | None = None,
+    normal_bake_size: int = 1024,
+):
+    """Bake textured target's diffuse color (and optionally tangent-space normal) onto src_head's UVMap via Cycles.
+    Uses alpha=True and nearest-valid-neighbor inpainting so missed rays (e.g. lower neck tuck) never turn black.
+    """
     scene = bpy.context.scene
     prev_engine = scene.render.engine
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.samples = 8
 
-    bake_img = bpy.data.images.new("sal_gen_baked", width=bake_size, height=bake_size, alpha=False)
+    bake_img = bpy.data.images.new("sal_gen_baked", width=bake_size, height=bake_size, alpha=True)
     bake_img.colorspace_settings.name = "sRGB"
+    bake_img.pixels.foreach_set(np.zeros(bake_size * bake_size * 4, dtype=np.float32))
 
     mat = src_head.data.materials[0]
     mat.use_nodes = True
@@ -471,24 +526,128 @@ def _bake_target_texture(src_head, tgt_obj, out_img_path: str, bake_size: int = 
         type="DIFFUSE",
         pass_filter={"COLOR"},
         use_selected_to_active=True,
-        cage_extrusion=0.035,
-        max_ray_distance=0.045,
-        margin=16,
+        cage_extrusion=0.065,
+        max_ray_distance=0.10,
+        margin=24,
+        use_clear=True,
     )
+    # Inpaint any missed-ray alpha==0 texels so lower neck tuck / ear creases never bake black!
+    pix = np.empty(bake_size * bake_size * 4, dtype=np.float32)
+    bake_img.pixels.foreach_get(pix)
+    rgba = pix.reshape(bake_size, bake_size, 4)
+    hole_pct = float((rgba[:, :, 3] < 0.5).mean() * 100.0)
+    filled_rgb = _inpaint_alpha_holes(rgba, max_iters=120)
+
+    # B998 (4): carry clean throat skin color down from the last whole row into the lower neck tuck (z < -0.134)
+    # so zero dark collar/shirt streaks or margin-bleed appear above the knot or along the cut!
+    if src_head.data.uv_layers.active is not None:
+        uv_d = src_head.data.uv_layers.active.data
+        verts_co = np.empty(len(src_head.data.vertices) * 3, dtype=np.float32)
+        src_head.data.vertices.foreach_get("co", verts_co)
+        verts_co = verts_co.reshape(-1, 3)
+        throat_samples = []
+        tuck_uvs = []
+        for poly in src_head.data.polygons:
+            v_ids = list(poly.vertices)
+            if not v_ids:
+                continue
+            pts = verts_co[v_ids]
+            cz = float(pts[:, 2].mean())
+            cy = float(pts[:, 1].mean())
+            cx = float(pts[:, 0].mean())
+            if -0.126 < cz < -0.104 and cy < 0.035 and abs(cx) < 0.075:
+                for li in poly.loop_indices:
+                    uv = uv_d[li].uv
+                    px = int(max(0, min(bake_size - 1, round(uv.x * (bake_size - 1)))))
+                    py = int(max(0, min(bake_size - 1, round(uv.y * (bake_size - 1)))))
+                    if rgba[py, px, 3] >= 0.5:
+                        throat_samples.append(filled_rgb[py, px])
+            elif cz < -0.130:
+                tuck_uvs.append([uv_d[li].uv for li in poly.loop_indices])
+        if throat_samples and tuck_uvs:
+            clean_skin = np.median(np.array(throat_samples, dtype=np.float32), axis=0)
+            # Blend lower-neck-tuck UV bounding boxes smoothly to clean_skin
+            for uvs in tuck_uvs:
+                us = [int(max(0, min(bake_size - 1, round(u.x * (bake_size - 1))))) for u in uvs]
+                vs = [int(max(0, min(bake_size - 1, round(u.y * (bake_size - 1))))) for u in uvs]
+                x0, x1 = max(0, min(us) - 2), min(bake_size - 1, max(us) + 2)
+                y0_p, y1_p = max(0, min(vs) - 2), min(bake_size - 1, max(vs) + 2)
+                filled_rgb[y0_p : y1_p + 1, x0 : x1 + 1] = clean_skin
+            print(f"Carried clean throat skin {np.round(clean_skin, 3).tolist()} into {len(tuck_uvs)} lower-neck tuck faces")
+
+    out_rgba = np.ones_like(rgba)
+    out_rgba[:, :, :3] = np.clip(filled_rgb, 0.0, 1.0)
+    bake_img.pixels.foreach_set(out_rgba.ravel())
+    bake_img.update()
     bake_img.filepath_raw = out_img_path
     bake_img.file_format = "JPEG"
-    bake_img.save()
+    scene.render.image_settings.file_format = "JPEG"
+    scene.render.image_settings.quality = 90
+    bake_img.save_render(filepath=out_img_path, scene=scene)
+    reloaded_bc = bpy.data.images.load(out_img_path, check_existing=False)
+    reloaded_bc.colorspace_settings.name = "sRGB"
+    reloaded_bc.pack()
+    img_node.image = reloaded_bc
+    print(f"Baked diffuse color ({bake_size}px, inpainted {hole_pct:.1f}% missed-ray texels) -> {out_img_path}")
 
-    # Wire baked image into Base Color (keeping teeth/mouth interior intact via UV mask if needed)
+    # Wire baked color image into Base Color
     bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
     if bsdf is not None:
-        # Remove old base color links and connect baked image
         for lk in list(bsdf.inputs["Base Color"].links):
             nt.links.remove(lk)
         nt.links.new(img_node.outputs["Color"], bsdf.inputs["Base Color"])
 
+    # Optional tangent-space NORMAL map bake from target -> src_head UVMap
+    baked_normal_saved = None
+    if normal_out_path and normal_bake_size > 0 and bsdf is not None:
+        norm_img = bpy.data.images.new("sal_gen_normal", width=normal_bake_size, height=normal_bake_size, alpha=True)
+        norm_img.colorspace_settings.name = "Non-Color"
+        norm_img.pixels.foreach_set(np.zeros(normal_bake_size * normal_bake_size * 4, dtype=np.float32))
+        norm_node = nt.nodes.new("ShaderNodeTexImage")
+        norm_node.image = norm_img
+        nt.nodes.active = norm_node
+
+        bpy.ops.object.select_all(action="DESELECT")
+        tgt_obj.select_set(True)
+        src_head.select_set(True)
+        bpy.context.view_layer.objects.active = src_head
+        bpy.ops.object.bake(
+            type="NORMAL",
+            normal_space="TANGENT",
+            use_selected_to_active=True,
+            cage_extrusion=0.065,
+            max_ray_distance=0.10,
+            margin=16,
+            use_clear=True,
+        )
+        npix = np.empty(normal_bake_size * normal_bake_size * 4, dtype=np.float32)
+        norm_img.pixels.foreach_get(npix)
+        nrgba = npix.reshape(normal_bake_size, normal_bake_size, 4)
+        miss = nrgba[:, :, 3] < 0.5
+        nrgba[miss, 0] = 0.5
+        nrgba[miss, 1] = 0.5
+        nrgba[miss, 2] = 1.0
+        nrgba[:, :, 3] = 1.0
+        norm_img.pixels.foreach_set(nrgba.ravel())
+        norm_img.update()
+        scene.render.image_settings.file_format = "JPEG"
+        scene.render.image_settings.quality = 92
+        norm_img.save_render(filepath=normal_out_path, scene=scene)
+        reloaded_n = bpy.data.images.load(normal_out_path, check_existing=False)
+        reloaded_n.colorspace_settings.name = "Non-Color"
+        reloaded_n.pack()
+        norm_node.image = reloaded_n
+        nmap = nt.nodes.new("ShaderNodeNormalMap")
+        nmap.inputs["Strength"].default_value = 0.85
+        for lk in list(bsdf.inputs["Normal"].links):
+            nt.links.remove(lk)
+        nt.links.new(norm_node.outputs["Color"], nmap.inputs["Color"])
+        nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+        baked_normal_saved = normal_out_path
+        print(f"Baked tangent normal ({normal_bake_size}px) -> {normal_out_path}")
+
     scene.render.engine = prev_engine
-    return out_img_path
+    return out_img_path, baked_normal_saved
 
 
 def _export_glb(path: str):
@@ -924,19 +1083,30 @@ def main():
     # so the collar stays locked under the shirt collar and the back skull stays continuous.
     src_lm_pts = np.array([S_lm[k] for k in fhl.LANDMARK_NAMES], dtype=np.float64)
     dst_lm_pts = np.array([T_lm[k] for k in fhl.LANDMARK_NAMES], dtype=np.float64)
-    anchors = np.array([
-        [ 0.00,  0.00, -0.195],
-        [ 0.07, -0.02, -0.195],
-        [-0.07, -0.02, -0.195],
-        [ 0.07,  0.06, -0.195],
-        [-0.07,  0.06, -0.195],
-        [ 0.00,  0.11, -0.195],
-        [ 0.00,  0.17,  0.020],
-        [ 0.00,  0.15,  0.110],
-        [ 0.00,  0.04,  0.155],
-        [ 0.08,  0.14,  0.040],
-        [-0.08,  0.14,  0.040],
-    ], dtype=np.float64)
+    if args.full_skull:
+        # Only anchor the lower neck collar (inside shirt); let the whole skull/crown conform to target!
+        anchors = np.array([
+            [ 0.00,  0.00, -0.195],
+            [ 0.07, -0.02, -0.195],
+            [-0.07, -0.02, -0.195],
+            [ 0.07,  0.06, -0.195],
+            [-0.07,  0.06, -0.195],
+            [ 0.00,  0.11, -0.195],
+        ], dtype=np.float64)
+    else:
+        anchors = np.array([
+            [ 0.00,  0.00, -0.195],
+            [ 0.07, -0.02, -0.195],
+            [-0.07, -0.02, -0.195],
+            [ 0.07,  0.06, -0.195],
+            [-0.07,  0.06, -0.195],
+            [ 0.00,  0.11, -0.195],
+            [ 0.00,  0.17,  0.020],
+            [ 0.00,  0.15,  0.110],
+            [ 0.00,  0.04,  0.155],
+            [ 0.08,  0.14,  0.040],
+            [-0.08,  0.14,  0.040],
+        ], dtype=np.float64)
     src_ctrl = np.vstack([src_lm_pts, anchors])
     dst_ctrl = np.vstack([dst_lm_pts, anchors])
     W_tps, A_tps, ctrl_pts = _fit_tps_rbf(src_ctrl, dst_ctrl, reg=3e-4)
@@ -1004,9 +1174,17 @@ def main():
     w_lm_pin = 1.0 - _sm(0.005, 0.013, d_lm_min)
 
     w_keep = np.maximum.reduce([w_eye_keep, w_lip_keep, w_neck_keep, w_lm_pin])
-    w_proj = np.where(is_main_face, 1.0 - w_keep, 0.0)
-    w_lock_zero = (w_eye_keep > 0.85) | (w_lip_keep > 0.85) | (w_neck_keep > 0.90) | (w_lm_pin > 0.85) | (~is_main_face)
-    w_smooth_skin = np.where(is_main_face & (~w_lock_zero), 1.0, 0.0)
+    # Under --full-skull, project ALL outer skin/skull shells (not only main face), leaving only ears/eye sockets/mouth interior out
+    comp_is_ear = np.zeros(n_src, dtype=bool)
+    for c in comps:
+        if 1500 < len(c) < 6000:
+            sub = src_co[c]
+            if abs(float(sub[:, 0].mean())) > 0.090 and float(sub[:, 1].min()) > 0.070:
+                comp_is_ear[c] = True
+    proj_region = (is_skin & (~comp_is_m_int) & (~comp_is_eye_sock) & (~comp_is_ear)) if args.full_skull else is_main_face
+    w_proj = np.where(proj_region, 1.0 - w_keep, 0.0)
+    w_lock_zero = (w_eye_keep > 0.85) | (w_lip_keep > 0.85) | (w_neck_keep > 0.90) | (w_lm_pin > 0.85) | (~proj_region)
+    w_smooth_skin = np.where(proj_region & (~w_lock_zero), 1.0, 0.0)
 
     # 7. Smooth residual surface projection D_proj on pre-warped P0 outside eye/lip/neck/pin regions
     D_proj = np.zeros((n_src, 3), dtype=np.float64)
@@ -1015,6 +1193,7 @@ def main():
 
     y_axis = 0.045
     z_core = 0.015
+    max_ray_step = 0.055 if args.full_skull else 0.028
     for i in skin_active:
         p = P0[i]
         t_sph = float(_sm(0.005, 0.055, p[2]))
@@ -1029,8 +1208,8 @@ def main():
         if loc is not None:
             step = np.array([loc.x, loc.y, loc.z], dtype=np.float64) - p
             s_norm = float(np.linalg.norm(step))
-            if s_norm > 0.028:
-                step *= 0.028 / s_norm
+            if s_norm > max_ray_step:
+                step *= max_ray_step / s_norm
             D_proj[i] = step * w_proj[i]
             hit_dist[i] = float(s_norm)
 
@@ -1039,9 +1218,9 @@ def main():
     D_proj[w_lock_zero] = 0.0
 
     for max_search, max_step, alpha, sm_iters in (
-        (0.026, 0.012, 0.55, 12),
-        (0.015, 0.006, 0.45, 6),
-        (0.009, 0.003, 0.35, 3),
+        (0.036 if args.full_skull else 0.026, 0.018 if args.full_skull else 0.012, 0.65 if args.full_skull else 0.55, 10),
+        (0.020 if args.full_skull else 0.015, 0.010 if args.full_skull else 0.006, 0.55 if args.full_skull else 0.45, 5),
+        (0.012 if args.full_skull else 0.009, 0.005 if args.full_skull else 0.003, 0.45 if args.full_skull else 0.35, 2),
     ):
         P_cur = P0 + D_proj
         step_arr = np.zeros_like(D_proj)
@@ -1052,7 +1231,7 @@ def main():
                 dn = float(np.linalg.norm(d_v))
                 if dn > max_step:
                     d_v *= max_step / dn
-                if P0[i, 2] > 0.005:
+                if (not args.full_skull) and P0[i, 2] > 0.005:
                     d_v[2] *= 0.45
                 step_arr[i] = d_v * w_proj[i]
                 hit_dist[i] = min(hit_dist[i], dn)
@@ -1061,33 +1240,26 @@ def main():
         D_proj = _laplacian_smooth(D_proj, adj, w_smooth_skin, iters=sm_iters, lam=0.48)
         D_proj[w_lock_zero] = 0.0
 
-    # Fade residual D_proj cleanly to 0 before the coronal seam (y >= 0.048) so bald scalp stays sealed
-    w_coronal_seal = 1.0 - _sm(0.018, 0.048, y0)
+    # Fade residual D_proj cleanly to 0 before the coronal seam (y >= 0.048) ONLY when not --full-skull
+    w_coronal_seal = np.ones(n_src, dtype=np.float64) if args.full_skull else (1.0 - _sm(0.018, 0.048, y0))
     D_proj *= w_coronal_seal[:, None]
 
     # Final transition skirt smoothing on D_proj
-    w_trans = np.where(is_main_face & (~w_lock_zero), np.clip(4.0 * w_proj * (1.0 - w_proj) + 0.25, 0.0, 1.0), 0.0)
+    w_trans = np.where(proj_region & (~w_lock_zero), np.clip(4.0 * w_proj * (1.0 - w_proj) + 0.25, 0.0, 1.0), 0.0)
     w_trans *= (1.0 - _sm(0.70, 0.90, w_keep)) * w_coronal_seal
-    D_proj = _laplacian_smooth(D_proj, adj, w_trans, iters=14, lam=0.45)
+    D_proj = _laplacian_smooth(D_proj, adj, w_trans, iters=12, lam=0.45)
     D_proj[w_lock_zero] = 0.0
     D_proj *= w_coronal_seal[:, None]
 
-    # 7b. Carry accessory shells (brows, hair fringe, back skull) with D_rbf + smooth k-NN of D_proj.
+    # 7b. Carry remaining accessory shells with D_rbf + smooth k-NN of D_proj.
     # Sculpted ears use D_rbf directly so ear_top_L/R & ear_lobe_L/R land on T_lm within <= 2 mm!
-    mf_ids = np.where(is_main_face)[0]
+    mf_ids = np.where(proj_region)[0]
     kd_mf = KDTree(len(mf_ids))
     for loc_i, orig_i in enumerate(mf_ids):
         kd_mf.insert(Vector(src_co[orig_i]), int(orig_i))
     kd_mf.balance()
 
-    comp_is_ear = np.zeros(n_src, dtype=bool)
-    for c in comps:
-        if len(c) > 1500 and len(c) < 6000:
-            sub = src_co[c]
-            if abs(float(sub[:, 0].mean())) > 0.090 and float(sub[:, 1].min()) > 0.070:
-                comp_is_ear[c] = True
-
-    acc_ids = np.where(is_skin & (~is_main_face) & (~comp_is_m_int) & (~comp_is_eye_sock) & (~comp_is_ear))[0]
+    acc_ids = np.where(is_skin & (~proj_region) & (~comp_is_m_int) & (~comp_is_eye_sock) & (~comp_is_ear))[0]
     for i in acc_ids:
         nbrs = kd_mf.find_n(Vector(src_co[i]), 12)
         w_sum = 0.0
@@ -1124,11 +1296,15 @@ def main():
     D[is_m_int, 2] -= 0.16 * (src_co[is_m_int, 2] - m_ctr[2])
     D[is_gums, 1] += 0.0075
 
-    # Tuck upper & lower teeth (+11 mm) and tongue (+5 mm) back (+Y) at rest
+    # Tuck upper teeth (+14.5 mm), lower teeth (+11 mm) and tongue (+5 mm) back (+Y) at rest
     is_tongue = part_int == 3
-    D[is_teeth_u, 1] += 0.0110
+    D[is_teeth_u, 1] += 0.0145
     D[is_teeth_l, 1] += 0.0110
     D[is_tongue, 1] += 0.0050
+
+    # Keep dark eye_sock cleanly behind the outer canthus skin (+2.8 mm +Y) so it never pokes through
+    eye_sock_outer = comp_is_eye_sock & (np.abs(src_co[:, 0]) > 0.044)
+    D[eye_sock_outer, 1] += 0.0028
 
     # Keep upper eyelid rest & blink exact from carrier
     w_ulid_L = (is_main_face | comp_is_eye_sock).astype(np.float64) * (1.0 - _sm(0.014, 0.024, d_eL)) * _sm(-0.001, 0.003, z0 - ec_L_w[2]) * (1.0 - _sm(-0.002, 0.014, y0))
@@ -1139,6 +1315,45 @@ def main():
     # Apply final rest displacement to Basis AND shift every shape key coherently!
     kb = src_head.data.shape_keys.key_blocks
     new_basis = src_co + D
+
+    # Seal coincident seam edges between disconnected outer-skin components (coronal crown seam + ear-root seam)
+    if args.full_skull:
+        comp_id = np.full(n_src, -1, dtype=np.int32)
+        for ci, c in enumerate(comps):
+            comp_id[c] = ci
+        outer_skin_ids = np.where(is_skin & (~comp_is_m_int) & (~comp_is_eye_sock))[0]
+        kd_outer = KDTree(len(outer_skin_ids))
+        for loc_i, orig_i in enumerate(outer_skin_ids):
+            kd_outer.insert(Vector(src_co[orig_i]), int(orig_i))
+        kd_outer.balance()
+        seam_pairs = []
+        for i in outer_skin_ids:
+            ci = comp_id[i]
+            for _, j, dist in kd_outer.find_range(Vector(src_co[i]), 0.0012):
+                if comp_id[j] != ci and i < j:
+                    seam_pairs.append((i, j))
+        if seam_pairs:
+            # Snap seam pairs together, then gently blend 1-ring neighbors to avoid any pinch
+            seam_fixed = np.zeros(n_src, dtype=bool)
+            for i, j in seam_pairs:
+                mid = 0.5 * (new_basis[i] + new_basis[j])
+                new_basis[i] = mid
+                new_basis[j] = mid
+                seam_fixed[i] = True
+                seam_fixed[j] = True
+            # Relax 1-ring neighbors of seam vertices slightly
+            seam_nbrs = set()
+            for i, j in seam_pairs:
+                for u in (i, j):
+                    for nb in adj[u]:
+                        if not seam_fixed[nb]:
+                            seam_nbrs.add(nb)
+            if seam_nbrs:
+                w_sn = np.zeros(n_src, dtype=np.float64)
+                w_sn[list(seam_nbrs)] = 0.45
+                new_basis = _laplacian_smooth(new_basis, adj, w_sn, iters=3, lam=0.45)
+            D = new_basis - src_co
+            print(f"Sealed {len(seam_pairs)} inter-component seam vertex pairs (crown & ear roots)")
 
     # Print 17-landmark verification table AFTER laying (B925 (1): each <= 2.0 mm!)
     lm_table = []
@@ -1258,6 +1473,90 @@ def main():
     fl_left2, film_touched2 = _relax_laugh_mouth_flips(src_head.data, new_basis, is_skin, adj, film_deltas, max_iters=60)
     print(f"Film laugh mouth flip relaxation: pass1_rem={fl_left} (touched={int(film_touched.sum())}), pass2_rem={fl_left2} (touched={int(film_touched2.sum())})")
 
+    # Optional hair-lock from kinds map (grey 56 = hair, B998 (1))
+    w_hair_lock = np.zeros(n_src, dtype=np.float64)
+    hair_locked_verts = 0
+    if args.kinds_map and os.path.isfile(args.kinds_map) and tgt_obj.data.uv_layers.active is not None:
+        k_img = bpy.data.images.load(args.kinds_map, check_existing=False)
+        kw, kh = k_img.size[0], k_img.size[1]
+        kpix = np.empty(kw * kh * 4, dtype=np.float32)
+        k_img.pixels.foreach_get(kpix)
+        kgrey = (kpix.reshape(kh, kw, 4)[:, :, 0] * 255.0).round()
+        uv_layer = tgt_obj.data.uv_layers.active.data
+        tgt_polys = tgt_obj.data.polygons
+        tgt_verts = tgt_obj.data.vertices
+        for i in np.where(is_skin)[0]:
+            loc, _, fidx, _ = bvh.find_nearest(Vector(new_basis[i]), 0.06)
+            if loc is None or fidx is None or fidx < 0 or fidx >= len(tgt_polys):
+                continue
+            poly = tgt_polys[fidx]
+            l_ids = poly.loop_indices
+            if len(l_ids) < 3:
+                continue
+            p0 = tgt_verts[tgt_obj.data.loops[l_ids[0]].vertex_index].co
+            p1 = tgt_verts[tgt_obj.data.loops[l_ids[1]].vertex_index].co
+            p2 = tgt_verts[tgt_obj.data.loops[l_ids[2]].vertex_index].co
+            # Barycentric projection in 3D onto triangle (p0, p1, p2)
+            v0 = p1 - p0
+            v1 = p2 - p0
+            v2 = loc - p0
+            d00 = v0.dot(v0)
+            d01 = v0.dot(v1)
+            d11 = v1.dot(v1)
+            d20 = v2.dot(v0)
+            d21 = v2.dot(v1)
+            denom = d00 * d11 - d01 * d01
+            if abs(denom) > 1e-12:
+                bv = (d11 * d20 - d01 * d21) / denom
+                bw = (d00 * d21 - d01 * d20) / denom
+                bu = 1.0 - bv - bw
+            else:
+                bu, bv, bw = 1.0 / 3.0, 1.0 / 3.0, 1.0 / 3.0
+            bu = max(0.0, min(1.0, bu))
+            bv = max(0.0, min(1.0, bv))
+            bw = max(0.0, min(1.0, bw))
+            bs = bu + bv + bw
+            if bs > 1e-8:
+                bu, bv, bw = bu / bs, bv / bs, bw / bs
+            uv0 = uv_layer[l_ids[0]].uv
+            uv1 = uv_layer[l_ids[1]].uv
+            uv2 = uv_layer[l_ids[2]].uv
+            u = bu * uv0.x + bv * uv1.x + bw * uv2.x
+            v = bu * uv0.y + bv * uv1.y + bw * uv2.y
+            px = int(max(0, min(kw - 1, round(u * (kw - 1)))))
+            py = int(max(0, min(kh - 1, round(v * (kh - 1)))))
+            if abs(float(kgrey[py, px]) - 56.0) < 14.0:
+                w_hair_lock[i] = 1.0
+        hair_locked_verts = int((w_hair_lock > 0.5).sum())
+        # Smooth 2 iterations so hairline transitions cleanly into forehead skin
+        for _ in range(2):
+            nxt = w_hair_lock.copy()
+            for i in np.where(is_skin)[0]:
+                if adj[i]:
+                    nxt[i] = 0.5 * w_hair_lock[i] + 0.5 * float(np.mean(w_hair_lock[adj[i]]))
+            w_hair_lock = np.maximum(w_hair_lock, nxt)
+        for sk_name in list(film_deltas.keys()):
+            film_deltas[sk_name] *= (1.0 - w_hair_lock)[:, None]
+        print(f"Hair locked from kinds map ({args.kinds_map}): {hair_locked_verts} film vertices")
+
+    # Measure laid rest surface vs target cut surface over face & skull excluding lower neck tuck (z > -0.145)
+    eval_mask = is_skin & (~comp_is_m_int) & (~comp_is_eye_sock) & (~comp_is_ear) & (new_basis[:, 2] > -0.145)
+    eval_idx = np.where(eval_mask)[0]
+    eval_dists_mm = np.zeros(len(eval_idx), dtype=np.float64)
+    for k_i, v_i in enumerate(eval_idx):
+        loc, _, _, d_m = bvh.find_nearest(Vector(new_basis[v_i]), 0.20)
+        eval_dists_mm[k_i] = float(d_m * 1000.0) if loc is not None else 200.0
+    surface_mean_mm = float(np.mean(eval_dists_mm)) if len(eval_dists_mm) else -1.0
+    surface_p95_mm = float(np.percentile(eval_dists_mm, 95)) if len(eval_dists_mm) else -1.0
+    worst_k = int(np.argmax(eval_dists_mm)) if len(eval_dists_mm) else 0
+    surface_max_mm = float(eval_dists_mm[worst_k]) if len(eval_dists_mm) else -1.0
+    worst_vi = int(eval_idx[worst_k]) if len(eval_idx) else 0
+    surface_worst_pos_mm = [round(float(v * 1000.0), 1) for v in new_basis[worst_vi]]
+    print(
+        f"Laid rest surface vs target (face+skull, n={len(eval_idx)}, tuck z<=-145mm excluded): "
+        f"mean={surface_mean_mm:.2f} mm, p95={surface_p95_mm:.2f} mm, max={surface_max_mm:.2f} mm at {surface_worst_pos_mm} mm"
+    )
+
     for sk in kb:
         if sk.name == "Basis":
             continue
@@ -1273,11 +1572,21 @@ def main():
     pa = src_head.data.attributes.new("_PART", "FLOAT", "POINT")
     pa.data.foreach_set("value", part_arr.astype(np.float32))
 
-    # 8. Color: bake target's own texture when present, else keep clean F1/P1 sheet albedo
+    # 8. Color & Normal: bake target's own texture + tangent normal when present
     baked_color_path = None
+    baked_normal_path = None
     if tgt_has_color:
-        baked_color_path = os.path.join(os.path.dirname(os.path.abspath(args.film_out)), "sal_gen_baked_albedo.jpg")
-        _bake_target_texture(src_head, tgt_obj, baked_color_path, bake_size=args.bake_size)
+        tmp_bake_dir = "/tmp/brandon_sal" if os.path.isdir("/tmp/brandon_sal") else os.path.dirname(os.path.abspath(args.film_out))
+        baked_color_path = os.path.join(tmp_bake_dir, "sal_gen_baked_albedo.jpg")
+        norm_path_arg = os.path.join(tmp_bake_dir, "sal_gen_baked_normal.jpg") if args.normal_bake_size > 0 else None
+        baked_color_path, baked_normal_path = _bake_target_texture(
+            src_head,
+            tgt_obj,
+            baked_color_path,
+            bake_size=args.bake_size,
+            normal_out_path=norm_path_arg,
+            normal_bake_size=args.normal_bake_size,
+        )
         color_source = "target_texture_baked"
     else:
         color_source = "sheet_F1_P1_albedo"
@@ -1429,16 +1738,43 @@ def main():
         r_fl_left2, rough_touched2 = _relax_laugh_mouth_flips(r_me, r_new_basis, r_skin, r_adj, rough_deltas, max_iters=60)
         print(f"Rough laugh mouth flip relaxation: pass1_rem={r_fl_left} (touched={int(rough_touched.sum())}), pass2_rem={r_fl_left2} (touched={int(rough_touched2.sum())})")
 
+        if hair_locked_verts > 0:
+            r_hair = np.zeros(rn, dtype=np.float64)
+            for i in range(rn):
+                if r_skin[i]:
+                    _, idx_f, _ = kd_film_skin.find(Vector(r_basis[i]))
+                    r_hair[i] = w_hair_lock[idx_f]
+            for sk_name in list(rough_deltas.keys()):
+                rough_deltas[sk_name] *= (1.0 - r_hair)[:, None]
+
         for sk in r_me.shape_keys.key_blocks[1:]:
             sk.data.foreach_set("co", (r_new_basis + rough_deltas[sk.name]).astype(np.float32).ravel())
 
         if baked_color_path is not None and os.path.isfile(baked_color_path):
-            img = bpy.data.images.load(baked_color_path, check_existing=True)
+            img = bpy.data.images.load(baked_color_path, check_existing=False)
+            img.colorspace_settings.name = "sRGB"
+            img.pack()
+            norm_img_r = None
+            if baked_normal_path is not None and os.path.isfile(baked_normal_path):
+                norm_img_r = bpy.data.images.load(baked_normal_path, check_existing=False)
+                norm_img_r.colorspace_settings.name = "Non-Color"
+                norm_img_r.pack()
             for mat in r_me.materials:
                 if mat and mat.use_nodes:
-                    for nd in mat.node_tree.nodes:
+                    nt_r = mat.node_tree
+                    bsdf_r = next((n for n in nt_r.nodes if n.type == "BSDF_PRINCIPLED"), None)
+                    for nd in list(nt_r.nodes):
                         if nd.type == "TEX_IMAGE":
                             nd.image = img
+                    if norm_img_r is not None and bsdf_r is not None:
+                        n_tex = nt_r.nodes.new("ShaderNodeTexImage")
+                        n_tex.image = norm_img_r
+                        n_map = nt_r.nodes.new("ShaderNodeNormalMap")
+                        n_map.inputs["Strength"].default_value = 0.85
+                        for lk in list(bsdf_r.inputs["Normal"].links):
+                            nt_r.links.remove(lk)
+                        nt_r.links.new(n_tex.outputs["Color"], n_map.inputs["Color"])
+                        nt_r.links.new(n_map.outputs["Normal"], bsdf_r.inputs["Normal"])
         r_me.update()
         rough_pts = rn
         _export_glb(args.rough_out)
@@ -1490,6 +1826,13 @@ def main():
         "target_has_color": tgt_has_color,
         "color_source": color_source,
         "baked_color_path": baked_color_path,
+        "baked_normal_path": baked_normal_path,
+        "hair_locked_verts": hair_locked_verts,
+        "surface_eval_verts": int(len(eval_idx)),
+        "surface_mean_mm": round(surface_mean_mm, 2),
+        "surface_p95_mm": round(surface_p95_mm, 2),
+        "surface_max_mm": round(surface_max_mm, 2),
+        "surface_worst_pos_mm": surface_worst_pos_mm,
         "film_out": args.film_out,
         "film_bytes": film_bytes,
         "film_head_verts": film_pts,
