@@ -15,6 +15,7 @@ import { setDrawer } from "./index";
 import { builtState } from "../sal/built";
 import { heldBy, type GlassRow, type HeldBody, type HeldNow } from "../men/holds";
 import { levelLiquidOf, levelLiquidRoom } from "./level";
+import { FAR, makeOneCaster } from "./farcast";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
@@ -59,6 +60,14 @@ const collectMaterialTextures = (mat: THREE.Material, out: Set<THREE.Texture>): 
  * its entry automatically. Made once, at module level (Sal's 557c995c; the lead's ruling B356).
  */
 const grabHoldCache = new WeakMap<object, Map<string, Pose>>();
+
+/**
+ * Per built man: his left hold as his slice and a tick give it (`holdLThen`). What is kept is the answer of a
+ * question with one answer, under the whole of the question as its key, so a still is the same whether the
+ * night was played to it or stepped to it from any tick before.
+ */
+const thenHoldCache = new WeakMap<object, Map<string, Pose>>();
+const THEN_HOLDS_MOST = 48;
 
 /** Teardown handle for the currently mounted table scene, if any. */
 let activeDispose: (() => void) | null = null;
@@ -1290,6 +1299,21 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   root.add(carriedLiquid);
   if (!glb?.props.has("liquid")) flagOrFail(carriedLiquid, "table.thing.liquid", "the whiskey of a carried glass");
   let carriedCorners = 0;
+  // B886 and B967 (farcast.ts), on the rough tier only and on unless asked off: one caster for what never moves,
+  // and kinds that cast no shadow while they lie at rest.
+  // The caster hangs beside the table's group, not in it: it is no shape of the table (no draw of the main pass,
+  // no picture, on no film tier), and it casts only while the table's group is shown.
+  const farOn = stage.tier === "rough" && Boolean(glb);
+  const oneCaster =
+    farOn && FAR.oneCaster && glb
+      ? makeOneCaster(stage.root, [glb.tableScene, ...[...FAR.stillKinds].map((k) => glb.props.get(k)?.group).filter((g): g is THREE.Group => Boolean(g))], root)
+      : null;
+  if (oneCaster) {
+    trackGeometry(oneCaster.mesh.geometry);
+    trackMaterial(oneCaster.mesh.material);
+  }
+  const casterMembers: THREE.Object3D[] = [];
+  const shapesUp = new Set<string>();
 
   const MAX_DRAW_COORD = 1e4;
   const drawPos: [number, number, number] = [0, 0, 0];
@@ -1390,6 +1414,35 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     // How far it is from the row (0) to the hand (1) is the lesser of two: the card's own `fanUpOf` (cards.ts:
     // kept in the world by the table's step from the tick the game takes it up or lays it down) and `byPlay`,
     // what the man plays at this tick (he lays the fan down for a step of his own). `fanWayPose` is its place there.
+    // A CARD THAT HAS LEFT A HAND TAKES NONE OF THE HAND'S LATER STEPS (the lead's B960 (2)). His left hold as
+    // it was on a tick gone by: his slice is read back to the start he was in on that tick (`before`,
+    // `befores`), he is posed on it, the hold is read, and he is posed again as he is now. MEASURED Dec 5, 2026
+    // on the list-read night of seed 2 with the holds' 08a649a8 and Sal's c77db17f merged: card.37, six ticks
+    // out of Vince's fan, stepped 60.5 mm at tick 45264, 43.0 mm of it the world's and the rest 11/17 of his
+    // left hold's step of 31.6 mm with what the built hand is away from the world's coming off.
+    const holdLThen = (name: "Sal" | "Vince" | "Donnie", man: HeldBody, tick: number): Pose => {
+      type Start = { action: string; variant: number; since: number; line?: unknown; lineSince?: unknown };
+      type Slice = { action: string; variant: number; actionSince: number; actionUntil?: number; before?: Start | null; befores?: Start[] };
+      let slice = world.men[name] as unknown as Slice;
+      for (let n = 0; n < 12 && tick < slice.actionSince; n++) {
+        const before = slice.befores && slice.befores.length > 0 ? slice.befores[0] : slice.before;
+        if (!before) break;
+        const rest = (slice.befores ?? []).slice(1);
+        slice = { ...slice, action: before.action, variant: before.variant, actionSince: before.since, actionUntil: slice.actionSince, before: rest[0] ?? null, befores: rest };
+      }
+      const starts = (slice.befores && slice.befores.length > 0 ? slice.befores : slice.before ? [slice.before] : []).map((b) => `${b.action}.${b.variant}.${b.since}`).join(",");
+      const key = `${tick}|${slice.action}.${slice.variant}.${slice.actionSince}.${slice.actionUntil ?? ""}|${starts}`;
+      let kept = thenHoldCache.get(man);
+      if (!kept) thenHoldCache.set(man, (kept = new Map()));
+      const had = kept.get(key);
+      if (had) return had;
+      man.drawAt({ ...world, men: { ...world.men, [name]: slice } } as never, tick);
+      const pose = readHoldLPose(man.body.holds.L as THREE.Object3D);
+      shownOf.set(man, man.drawAt(world as never, frame.tick).now);
+      if (kept.size >= THEN_HOLDS_MOST) kept.clear();
+      kept.set(key, pose);
+      return pose;
+    };
     const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, byPlay: (now: () => HeldNow) => number, fanAt: (holdL: Pose) => Pose): void => {
       if (!man || !world.men?.[name] || !frame || !Number.isFinite(frame.tick)) return;
       const inFan = (t: Thing): boolean => spotOf(t) === "fan";
@@ -1398,17 +1451,18 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         .filter((t) => t && t.kind === "card" && t.data?.seat === name && (inFan(t) || (spotOf(t) === "row" && !t.data.path && t.where !== "away" && t.heldBy === null && fanUpOf(t) > 0)))
         .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
       // The cards that left his fan on a path with some of their way from his hand still on them (a fold, a
-      // discard, a gather: cards.ts, wayLeftOf): drawn from his built hand, not from the world's fixed hold.
+      // discard, a gather: cards.ts, wayLeftOf): drawn from his built hand as it was on the tick they left it,
+      // not from the world's fixed hold.
       const riders = list.filter((t) => t && t.kind === "card" && t.where !== "away" && wayFromOf(t)?.seat === name);
       if (riders.length > 0) {
         nowOf(man);
         const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
-        const hold = fanAt(holdL);
         for (const t of riders) {
           const from = wayFromOf(t)!;
           const onMove = drawnOnMove(world, t, frame.tick);
           if (onMove?.hidden) continue;
-          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(hold, from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), holdL.p));
+          const then = from.at !== null && from.at < frame.tick ? holdLThen(name, man, from.at) : holdL;
+          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), then.p));
         }
       }
       if (fan.length === 0) return;
@@ -1489,6 +1543,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     // passed over here by its own `data.bought`, not by its kind: the table's own lighter, glasses, bottle
     // and dice carry none and are drawn. The same words as boughtUidOf in src/shop/things.ts.
     const shopDrawsBought = stage.root.userData.shopDrawsBought === true;
+    casterMembers.length = 0;
+    shapesUp.clear();
+    if (oneCaster && glb) casterMembers.push(glb.tableScene);
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
       if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0) continue;
@@ -1498,11 +1555,18 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const override = salPropPoses.get(t.id) ?? onMove;
       const pos = sanitizeDrawPos(override ? override.p : t.p);
       const quat = sanitizeDrawQuat(override ? override.q : t.q);
+      // At rest: in no hand, on no man's move, not in the air, and not moved by the world itself either (on a path,
+      // or awake: a slide, a push by a hand, a tip, a roll). The table's builder's condition 2 on B967.
+      const atRest = !override && t.where !== "hand" && t.where !== "air" && t.where !== "man" && !t.data?.path && t.asleep !== false;
+      // A shape casts if ANY thing drawn from it does: one of a kind that keeps its shadow, or one not at rest
+      // (two kinds may draw from one shape; the builder's condition 3).
+      if (farOn && !isAlone(t.kind) && (!atRest || !FAR.restNoShadow.has(t.kind))) shapesUp.add(kindShape(t.kind));
       if (isAlone(t.kind)) {
         const obj = shapeOf(t);
         obj.visible = true;
         obj.position.set(pos[0], pos[1], pos[2]);
         obj.quaternion.set(quat[0], quat[1], quat[2], quat[3]);
+        if (oneCaster && atRest && FAR.stillKinds.has(t.kind)) casterMembers.push(obj);
       } else {
         // A geometry of its own for the kind's one shape: the rows are written into it.
         const m = many.get(kindShape(t.kind)) ?? manyOf(kindShape(t.kind), t.kind, roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
@@ -1582,6 +1646,14 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       putWhiskeyFit(row, fitted);
     }
     for (const m of many.values()) m.mesh.visible = m.count() > 0;
+    if (oneCaster) oneCaster.set(casterMembers);
+    if (farOn) {
+      for (const kind of FAR.restNoShadow) {
+        const shape = kindShape(kind);
+        const m = many.get(shape);
+        if (m && kind !== "liquid" && !CLEAR_GLASS_KINDS.has(kind) && castsOnTier(shape, stage.tier)) m.mesh.castShadow = shapesUp.has(shape);
+      }
+    }
     if (carriedCorners > 0) {
       carriedGeometry.setDrawRange(0, carriedCorners);
       carriedGeometry.getAttribute("position").needsUpdate = true;
@@ -1598,6 +1670,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       setDrawer(null);
     }
     root.removeFromParent();
+    oneCaster?.mesh.removeFromParent();
     for (const im of ownedInstancedMeshes) im.dispose();
     for (const g of ownedGeometries) g.dispose();
     for (const m of ownedMaterials) m.dispose();

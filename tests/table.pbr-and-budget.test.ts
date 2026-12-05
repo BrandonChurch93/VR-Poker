@@ -70,6 +70,13 @@ const THIN_SHADOW_MESHES = new Set(["every glass", "every whiskey_bottle", "tabl
  */
 const FLAT_NO_SHADOW_ON_ROUGH = new Set(["tablefelt", "tablethe-line", "tablerailtape", "every card", "ranking_card"]);
 
+/**
+ * The four small kinds that cast nothing on the rough tier while every one of them lies at rest, as all do in this
+ * test, and cast again while one is in a hand or moved by the world (the lead's B967 (2b), Dec 5, 2026: each read
+ * 0 px of shadow at rest; tests/table.far.test.ts holds the hand and the push). On the film tier each casts.
+ */
+const REST_NO_SHADOW_ON_ROUGH = new Set(["every cap", "every matchbook", "every bottle_opener", "every cigar_cutter"]);
+
 const parseGlbFromDisk = async (relPath: string): Promise<{ scene: THREE.Group }> => {
   const abs = resolve(process.cwd(), relPath);
   const buf = readFileSync(abs);
@@ -336,6 +343,9 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
       let auditedTransparentProps = 0;
       const thinShadowCasters: string[] = [];
       const flatWithoutShadow: string[] = [];
+      const restWithoutShadow: string[] = [];
+      const castsThroughCaster: string[] = [];
+      let castsThroughTriangles = 0;
 
       tableRoot!.traverse((obj) => {
         if (!(obj instanceof THREE.Mesh) || !isEffectivelyVisible(obj)) return;
@@ -389,10 +399,24 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
           expect(obj.castShadow, `[${tier}] ranking_card face castShadow`).toBe(false);
           expect(obj.receiveShadow, `[${tier}] ranking_card face receiveShadow`).toBe(true);
         } else {
-          const casts = !(tier === "rough" && FLAT_NO_SHADOW_ON_ROUGH.has(obj.name));
-          expect(obj.castShadow, `[${tier}] opaque ${obj.name} ${casts ? "must cast shadow" : "lies flat on the table's top: no shadow of its own on the rough tier"}`).toBe(casts);
+          const restsWithout = tier === "rough" && REST_NO_SHADOW_ON_ROUGH.has(obj.name);
+          const casts = !(tier === "rough" && FLAT_NO_SHADOW_ON_ROUGH.has(obj.name)) && !restsWithout;
+          // A shape whose shadow is drawn by the rough tier's one caster (src/scenes/table/farcast.ts; the lead's
+          // B967 (2a), Dec 5, 2026) says so on itself: `userData.castsThrough`. It holds as much as before: the
+          // caster is in the scene, seen and casting, the shape has no second shadow of its own, and below the
+          // caster's triangles are the sum of the shapes that say so.
+          const through = obj.userData.castsThrough as string | undefined;
+          if (casts && through !== undefined) {
+            const caster = stage.scene.getObjectByName(through) as THREE.Mesh | undefined;
+            expect(tier, `[${tier}] ${obj.name} casts through ${through}: the rough tier only`).toBe("rough");
+            expect(caster?.castShadow === true && caster.visible === true, `[${tier}] ${obj.name} casts through ${through}, which must be in the scene, seen and casting`).toBe(true);
+            expect(obj.castShadow, `[${tier}] ${obj.name} casts through ${through}: no second shadow of its own`).toBe(false);
+            castsThroughCaster.push(obj.name);
+            castsThroughTriangles += trianglesOfGeometry(obj.geometry);
+          } else expect(obj.castShadow, `[${tier}] opaque ${obj.name} ${casts ? "must cast shadow" : restsWithout ? "lies at rest: no shadow on the rough tier" : "lies flat on the table's top: no shadow of its own on the rough tier"}`).toBe(casts);
           expect(obj.receiveShadow, `[${tier}] opaque ${obj.name} must receive shadow`).toBe(true);
           if (casts) auditedOpaqueShadowCasters++;
+          else if (restsWithout) restWithoutShadow.push(obj.name);
           else flatWithoutShadow.push(obj.name);
         }
       });
@@ -401,7 +425,20 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
       expect(auditedVisibleMeshes, `[${tier}] visible meshes audited`).toBeGreaterThanOrEqual(28);
       // The rough tier's five flat shapes are named one by one; with them the floor is the same 23 on both tiers.
       expect(flatWithoutShadow.sort(), `[${tier}] the solid shapes that cast no shadow`).toEqual(tier === "rough" ? [...FLAT_NO_SHADOW_ON_ROUGH].sort() : []);
-      expect(auditedOpaqueShadowCasters + flatWithoutShadow.length, `[${tier}] opaque shadow casters audited`).toBeGreaterThanOrEqual(23);
+      // The four small kinds at rest are named one by one too (B967 2b); with them the floor is still the same 23.
+      expect(restWithoutShadow.sort(), `[${tier}] the small kinds that cast no shadow at rest`).toEqual(tier === "rough" ? [...REST_NO_SHADOW_ON_ROUGH].sort() : []);
+      expect(auditedOpaqueShadowCasters + flatWithoutShadow.length + restWithoutShadow.length, `[${tier}] opaque shadow casters audited`).toBeGreaterThanOrEqual(23);
+      // The one caster (rough only): every shape that says it casts through it is in it, triangle for triangle,
+      // so a member whose shape is not in the caster fails here. On the film tier no shape says so.
+      if (tier === "rough") {
+        const caster = stage.scene.getObjectByName("table.caster") as THREE.Mesh | undefined;
+        expect(caster, "[rough] table.caster").toBeDefined();
+        (caster!.onBeforeShadow as unknown as () => void)();
+        const casterTriangles = caster!.geometry.drawRange.count / 3;
+        (caster!.onAfterShadow as unknown as () => void)();
+        expect(castsThroughCaster.length, "[rough] shapes that cast through table.caster").toBeGreaterThan(0);
+        expect(casterTriangles, `[rough] table.caster's triangles in the lamp's pass against the sum of ${castsThroughCaster.join(", ")}`).toBe(castsThroughTriangles);
+      } else expect(castsThroughCaster, `[${tier}] no shape casts through a caster`).toEqual([]);
       expect(auditedTransparentProps, `[${tier}] transparent glass/liquid meshes audited`).toBeGreaterThanOrEqual(4);
       expect(thinShadowCasters.sort(), `[${tier}] the clear things that throw a thin shadow`).toEqual(tier === "film" ? [...THIN_SHADOW_MESHES].sort() : []);
 
