@@ -492,20 +492,22 @@ def generate_whiskey_glass_textures(size: int) -> dict[str, np.ndarray]:
     # floor (the lead's B598, 2). The outer wall of the base is v 0.05 to 0.18. A point is solid paint (cover 1).
     base = (vv >= 0.045) & (vv < 0.185)
     rgba[:, :, 0] = np.where(base, 0.92, rgba[:, :, 0])
-    rgba[:, :, 1] = np.where(base, 0.58 + 0.10 * streak, rgba[:, :, 1])
-    rgba[:, :, 2] = np.where(base, 0.26 + 0.10 * streak, rgba[:, :, 2])
+    rgba[:, :, 1] = np.where(base, 0.62 + 0.10 * streak, rgba[:, :, 1])
+    rgba[:, :, 2] = np.where(base, 0.42 + 0.10 * streak, rgba[:, :, 2])
     rng = np.random.default_rng(2302)
     points = np.zeros((size, size), dtype=np.float32)
-    for row_v, count, wide, tall in ((0.078, 22, 0.0085, 0.011), (0.150, 13, 0.0065, 0.007)):
+    # A point's solid heart is 0.375 of `wide` (of the way round) and of `tall` (of the profile): 2 to 6 mm across at
+    # the heel, so it keeps its white on the rough tier's 256 px picture and from the seat (V1's are 2 to 7 mm).
+    for row_v, count, wide, tall in ((0.078, 16, 0.020, 0.032), (0.150, 10, 0.014, 0.022)):
         for i in range(count):
             pu = (i + rng.uniform(0.15, 0.85)) / count
             pv = row_v + rng.uniform(-0.012, 0.012)
-            grow = rng.uniform(0.6, 1.5)
+            grow = rng.uniform(0.6, 1.9)
             du = np.minimum(np.abs(uu - pu), 1.0 - np.abs(uu - pu)) / (wide * grow)
             dv = (vv - pv) / (tall * grow)
             points = np.maximum(points, np.clip(1.6 - 1.6 * np.sqrt(du * du + dv * dv), 0.0, 1.0))
     points = np.where(base, points, 0.0)
-    for c, bright in enumerate((1.0, 0.95, 0.80)):
+    for c, bright in enumerate((1.0, 1.0, 0.97)):
         rgba[:, :, c] = rgba[:, :, c] * (1.0 - points) + bright * points
     rgba[:, :, 3] = np.maximum(alpha, points)
 
