@@ -24,8 +24,13 @@ const size = Number(a.flag("size", "2048"));
 const FOREARM = 0.26; // the forearm bone, src/hands (elbow to wrist joint)
 const HAND_UP = 0.06;
 const trial = a.flag("trial", "0") === "1";
-const rec0 = record({});
-if (!trial && String(rec0.commit).includes("+")) throw new Error("the tree has changes: commit first, or --trial 1");
+// The commit is read once, before this run writes anything: its own stills would else count as changes.
+const { execFileSync } = await import("node:child_process");
+const gitOut = (...g) => execFileSync("git", g, { cwd: REPO, encoding: "utf8" }).trim();
+const changes = gitOut("status", "--porcelain");
+if (!trial && changes.length > 0) throw new Error("the tree has changes: commit first, or --trial 1");
+const commitNamed = gitOut("rev-parse", "HEAD") + (changes.length > 0 ? "+changes" : "");
+const rec = (extra) => ({ ...record(extra), commit: commitNamed });
 mkdirSync(out, { recursive: true });
 const TYPES = { ".js": "text/javascript", ".mjs": "text/javascript", ".glb": "model/gltf-binary", ".html": "text/html" };
 const HTML = `<!doctype html><html><head><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body style="margin:0;background:#808080"><canvas id="c" width="${size}" height="${size}"></canvas><script type="module">
@@ -142,11 +147,11 @@ try {
     for (const [name, url] of Object.entries(r.stills)) {
       const file = join(out, `${name.startsWith("watch") ? name : side + "_" + name}_${tier}.jpg`);
       writeFileSync(file, Buffer.from(url.split(",")[1], "base64"));
-      writeFileSync(file + ".record.json", JSON.stringify(record({ what: `the built ${name.startsWith("watch") ? "watch alone" : side + " hand and cuff, the watch hidden"} in the file's bind pose: ${name.replace(/_/g, " ")}`, tier, file: `public/models/hands/${side}-hand.${tier}.glb`, size, mmPerPx: Math.round((name.startsWith("watch") ? r.watchMmPerPx : r.frames[name.split("_")[0]].mmPerPx) * 10000) / 10000, ...(name.startsWith("watch") ? {} : { framedFromTheWristJointMm: r.frames[name.split("_")[0]].fromTheWristJointMm.map((v) => Math.round(v * 10) / 10) }), light: `an even white light from every side (${r.lights.ENV}) and one from the eye (${r.lights.HEAD}); no shadows; three's standard material, not the page's shaders`, ground: "#808080", perspective: "none" }), null, 2) + "\n");
+      writeFileSync(file + ".record.json", JSON.stringify(rec({ what: `the built ${name.startsWith("watch") ? "watch alone" : side + " hand and cuff, the watch hidden"} in the file's bind pose: ${name.replace(/_/g, " ")}`, tier, file: `public/models/hands/${side}-hand.${tier}.glb`, size, mmPerPx: Math.round((name.startsWith("watch") ? r.watchMmPerPx : r.frames[name.split("_")[0]].mmPerPx) * 10000) / 10000, ...(name.startsWith("watch") ? {} : { framedFromTheWristJointMm: r.frames[name.split("_")[0]].fromTheWristJointMm.map((v) => Math.round(v * 10) / 10) }), light: `an even white light from every side (${r.lights.ENV}) and one from the eye (${r.lights.HEAD}); no shadows; three's standard material, not the page's shaders`, ground: "#808080", perspective: "none" }), null, 2) + "\n");
     }
     all[side] = { frames: r.frames, mmPerPxWatch: r.watchMmPerPx ?? null, ...r.measures };
     console.log(`[bind] ${side}: ${Object.keys(r.stills).join(", ")}`);
   }
-  writeFileSync(join(out, `measures_${tier}.json`), JSON.stringify({ ...record({ what: "sizes of the built hands, cuffs and watch in the bind pose, mm", tier }), measures: all }, null, 1) + "\n");
+  writeFileSync(join(out, `measures_${tier}.json`), JSON.stringify({ ...rec({ what: "sizes of the built hands, cuffs and watch in the bind pose, mm", tier }), measures: all }, null, 1) + "\n");
   console.log(JSON.stringify(all, null, 0).slice(0, 6000));
 } finally { if (consoleLines.length) console.log(consoleLines.slice(0, 8).join("\n")); await browser.close(); server.close(); }
