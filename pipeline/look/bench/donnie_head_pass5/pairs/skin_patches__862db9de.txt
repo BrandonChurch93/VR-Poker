@@ -1,0 +1,6 @@
+measure_light.py on blind_rest_front__862db9de.png (the pack's one light: wide lamp turn -34 rise 25, 82 W; small lamp for the gleam turn -27 rise 14, 7 W, diffuse share 0). Mean of red, green, blue in seven skin patches, render over F3; the bar is within 0.10 of F3's.
+862db9de: foreheadLeft 0.980 (F3 202.4, render 198.4), foreheadRight 0.920 (F3 149.8, render 137.8), foreheadMiddle 1.056 (F3 191.4, render 202.1), cheekLeft 0.982 (F3 177.9, render 174.7), cheekRight 1.010 (F3 121.4, render 122.6), jawLeft 1.072 (F3 183.6, render 196.9), jawRight 1.137 (F3 129.6, render 147.4)
+   forehead right over left: F3 0.740, render 0.695
+3c8f8c04: foreheadLeft 0.976 (F3 202.4, render 197.5), foreheadRight 0.936 (F3 149.8, render 140.2), foreheadMiddle 1.059 (F3 191.4, render 202.6), cheekLeft 0.974 (F3 177.9, render 173.3), cheekRight 1.023 (F3 121.4, render 124.2), jawLeft 1.066 (F3 183.6, render 195.7), jawRight 1.150 (F3 129.6, render 149.0)
+   forehead right over left: F3 0.740, render 0.710
+Six of seven within 0.10; jawRight is 0.137 over (0.150 at 3c8f8c04, before the small lamp moved).
