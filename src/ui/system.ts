@@ -6,6 +6,7 @@ import type { ManName } from "../game/events";
 import type { ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
+import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize } from "./cards";
@@ -53,13 +54,39 @@ const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { face
     }
   }
   for (const thing of world.things.list) {
-    if (thing.kind !== "card" || thing.owner === "You" || thing.where === "away") continue;
+    if (thing.where === "away") continue;
     const spot = thing.data.spot;
-    if (spot !== "fan" && thing.where !== "hand" && thing.where !== "man") continue;
-    const pad = 0.055;
+    if (thing.kind === "card") {
+      if (thing.owner === "You") continue;
+      if (spot !== "fan" && thing.where !== "hand" && thing.where !== "man") continue;
+      const pad = 0.055;
+      obstacles.push({
+        min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
+        max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+      });
+      continue;
+    }
+    if (thing.where !== "table") continue;
+    // B420 (2): keep captions clear of the lying ranking card, pot stacks/bills/rolls, and served order items in orderLandings.
+    const isRankingCard = thing.kind === "ranking_card";
+    const isPotMoney =
+      (thing.kind === "stack" || thing.kind === "bill" || thing.kind === "roll") &&
+      (spot === "pot" || thing.owner === "pot" || Math.hypot(thing.p[0], thing.p[2]) < 0.28);
+    const inOrderLanding =
+      thing.p[0] >= -0.51 && thing.p[0] <= 0.51 && thing.p[2] >= -0.101 && thing.p[2] <= 0.29;
+    const isServedOrder =
+      thing.kind === "house_card" ||
+      thing.data.order != null ||
+      thing.data.served != null ||
+      (inOrderLanding && thing.kind !== "stack" && thing.kind !== "bill" && thing.kind !== "roll");
+    if (!isRankingCard && !isPotMoney && !isServedOrder) continue;
+    const sz = KINDS[thing.kind]?.size ?? [0.08, 0.08, 0.08];
+    const hx = Math.max(0.025, sz[0] * 0.5 + 0.008);
+    const hy = Math.max(0.012, sz[1] * 0.5 + 0.008);
+    const hz = Math.max(0.025, sz[2] * 0.5 + 0.008);
     obstacles.push({
-      min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
-      max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+      min: [thing.p[0] - hx, thing.p[1] - hy, thing.p[2] - hz],
+      max: [thing.p[0] + hx, thing.p[1] + hy, thing.p[2] + hz],
     });
   }
   return { faces, obstacles };
@@ -147,7 +174,7 @@ const getLineInfo = (lineId: string, startTick: number, endTick: number, c: Show
 
 /** Per-world caption placement state: active slide targets and last full pose-check signature so steady captions don't re-solve poses every tick. */
 interface WorldUiCache {
-  slideTargets: Map<string, Placement>;
+  slideTargets: Map<string, { target: Placement; startedTick: number }>;
   lastCheckTick: number;
   headP: Vec3;
   headQ: Quat;
@@ -363,16 +390,24 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             // Reuse an in-flight slide target if it is still clear of all faces/obstacles/taken boxes;
             // only re-run `placeCaption` when the caption first comes up or its target is no longer clear.
             let found: Placement;
-            if (cached && !cached.forced && stillGood({ ...d.input, taken }, cached)) {
-              found = cached;
+            let slideSince = cached ? cached.startedTick : tick;
+            if (cached && !cached.target.forced && stillGood({ ...d.input, taken }, cached.target)) {
+              found = cached.target;
             } else {
               found = placeCaption({ ...d.input, taken }, c);
-              if (!found.forced) slideTargets.set(d.caption.lineId, found);
+              if (!found.forced) slideTargets.set(d.caption.lineId, { target: found, startedTick: slideSince });
               else slideTargets.delete(d.caption.lineId);
             }
             if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
-            else if (old) d.caption.place = slidePlacement(d.input.view.eye, old, found, tick);
-            else d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
+            else if (old && stillInView(d.input.view, old)) {
+              const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
+              d.caption.place = stillInView(d.input.view, stepped)
+                ? stepped
+                : { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
+            } else {
+              slideTargets.delete(d.caption.lineId);
+              d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
+            }
             taken.push(boxOfPlacement(d.caption.place));
           }
           now.push(d.caption);

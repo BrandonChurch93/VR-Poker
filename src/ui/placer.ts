@@ -345,9 +345,8 @@ const clearOfProjected = (edge: Rect, proj: ProjectedInput, rect: Rect, room = 0
   for (let i = 0; i < proj.faces.length; i++) {
     if (overlaps(rect, proj.faces[i], off)) return false;
   }
-  const obsOff = Math.tan(rad(ui.caption.marginDegrees + Math.max(room, 4.5)));
   for (let i = 0; i < proj.obstacles.length; i++) {
-    if (overlaps(rect, proj.obstacles[i], obsOff)) return false;
+    if (overlaps(rect, proj.obstacles[i], off)) return false;
   }
   for (let i = 0; i < proj.taken.length; i++) {
     if (overlaps(rect, proj.taken[i], margin)) return false;
