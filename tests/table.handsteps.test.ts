@@ -17,7 +17,7 @@ import type { Thing, Vec3 } from "../src/core/world";
 import type { ManName } from "../src/game/events";
 import { startNight } from "../src/capture/worldtake";
 import { gamePresets } from "../src/capture/presets";
-import { STEPS, forgetNoSteps, handStepsOf, landingTickOf, noSteps, placeOnMove, registerHandSteps, type HandMove, type HandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
+import { STEPS, forgetNoSteps, handStepsOf, landingTickOf, noSteps, placeOnMove, registerHandSteps, stampMen, stampMove, type HandMove, type HandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 
 const clock = clockNumbers();
@@ -221,5 +221,63 @@ describe("hand.whole with a made-up giver for the three men: every move of chips
     expect(drawnElsewhere).toBe(0);
     console.log(`Hand steps, MEASURED (hand.whole, seed 2, no giver): drawn elsewhere than the world has it ${drawnElsewhere}; no steps ${JSON.stringify(Object.fromEntries(noSteps))}.`);
     expect([...noSteps.values()].reduce((a, b) => a + b, 0)).toBeGreaterThan(40);
+  });
+});
+
+// ---- the stamp of a gather and of a pot (the lead's B785, 4) ----
+describe("stampMen writes a gather as \"gather the cards\" and a pot as \"pull in the pot\", whatever the man does", () => {
+  const aThing = (id: string, kind: "card" | "stack"): Thing => ({ id, kind, p: [0.1, 0.75, 0.1], q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], where: "table", heldBy: null, owner: null, asleep: false, data: {} }) as unknown as Thing;
+  const man = (action: string, variant: number, actionSince: number) => ({ Sal: { action, variant, actionSince } }) as never;
+  const WAIT = 4;
+  it("he is doing something else: the stamp waits the puppet step, then names the move's own action with no hand at it; no giver is asked and the thing goes alone", () => {
+    let asks = 0;
+    takeAway.push(registerHandSteps("Sal", (m) => (asks++, { touch: m.first + 6, letGo: m.first + 12, holdAt: () => [0, 0.8, 0] })));
+    const card = aThing("card.7", "card");
+    stampMove(card, { seat: "Sal", kind: "gather", nth: 0, of: 5 }, 1000);
+    // He began to puff on the tick after: before, the gather was written as "puff his cigar".
+    for (let tick = 1000; tick < 1000 + WAIT; tick++) {
+      stampMen([card], man("puff his cigar", 2, 1001), tick, clock.tickHz, WAIT);
+      expect(card.data.mvSince, `tick ${tick}: it waits for him to begin the gather`).toBeUndefined();
+    }
+    stampMen([card], man("puff his cigar", 2, 1001), 1000 + WAIT, clock.tickHz, WAIT);
+    expect([card.data.mvAction, card.data.mvVariant, card.data.mvSince, card.data.mvKnown, card.data.mvAlone]).toEqual(["gather the cards", 0, 1000, 1000 + WAIT, true]);
+    // He begins another action later: a move with no hand at it is not cut by it.
+    stampMen([card], man("call the ante", 0, 1010), 1010, clock.tickHz, WAIT);
+    expect(card.data.mvCut).toBeNull();
+    const on = stepsOnMove([card], card);
+    expect(asks, "no giver was asked").toBe(0);
+    expect(on?.alone, "it goes alone").toBe(true);
+    expect(noSteps.get("Sal gather"), "and is counted as a move with no steps").toBe(1);
+    // Alone: from the tick the stamp was written, no step over 60 mm.
+    let was = placeOnMove(on!.move, on!.steps, 1000 + WAIT, clock.tickHz).p;
+    for (let tick = 1001 + WAIT; tick < 1100; tick++) {
+      const at = placeOnMove(on!.move, on!.steps, tick, clock.tickHz).p;
+      expect(far(was, at), `tick ${tick}`).toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
+      was = at;
+    }
+  });
+  it("he is doing the move's own action, begun before or after the move's first tick: its variant and start are written at once", () => {
+    const stack = aThing("stack.You.3", "stack");
+    stampMove(stack, { seat: "Sal", kind: "pot", nth: 0, of: 4 }, 2000);
+    // Begun 30 ticks before the stacks go (a line of his ran long): before, the stamp waited and took it only after the wait.
+    stampMen([stack], man("pull in the pot", 2, 1970), 2000, clock.tickHz, WAIT);
+    expect([stack.data.mvAction, stack.data.mvVariant, stack.data.mvSince, stack.data.mvKnown, stack.data.mvAlone]).toEqual(["pull in the pot", 2, 1970, 2000, undefined]);
+    // The dealer plays "gather the cards" as the pot goes (the same clip): it is the pot's action, written by the pot's name.
+    const other = aThing("stack.You.4", "stack");
+    stampMove(other, { seat: "Sal", kind: "pot", nth: 1, of: 4 }, 3000);
+    stampMen([other], man("idle", 0, 2900), 3000, clock.tickHz, WAIT);
+    expect(other.data.mvSince).toBeUndefined();
+    stampMen([other], man("gather the cards", 0, 3002), 3002, clock.tickHz, WAIT);
+    expect([other.data.mvAction, other.data.mvVariant, other.data.mvSince, other.data.mvKnown, other.data.mvAlone]).toEqual(["pull in the pot", 0, 3002, 3002, undefined]);
+    stampMen([other], man("idle", 0, 3110), 3110, clock.tickHz, WAIT);
+    expect(other.data.mvCut, "his next action cuts it as before").toBe(3110);
+  });
+  it("every other kind is written as before: the action he began on the move's first tick or after, or what he is doing when the wait is over", () => {
+    const stack = aThing("stack.Sal.3", "stack");
+    stampMove(stack, { seat: "Sal", kind: "raise", nth: 0, of: 1 }, 4000);
+    stampMen([stack], man("idle", 0, 3900), 4001, clock.tickHz, WAIT);
+    expect(stack.data.mvSince).toBeUndefined();
+    stampMen([stack], man("raise", 1, 4002), 4002, clock.tickHz, WAIT);
+    expect([stack.data.mvAction, stack.data.mvVariant, stack.data.mvSince, stack.data.mvKnown]).toEqual(["raise", 1, 4002, 4002]);
   });
 });

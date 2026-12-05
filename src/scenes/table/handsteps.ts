@@ -95,17 +95,26 @@ export const forgetNoSteps = () => {
 };
 
 const asked = new Map<string, HandSteps | null>();
-const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.actionSince}`;
+// Everything of a move a giver may read but `cutAt` (it must answer the same after a cut): two moves of two
+// nights played in one process that share a thing, a tick and an action's start are still two moves when
+// his action, its variant or the places differ (the lead's B844, 1).
+const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}`;
+/** A new night begins (the table's `init`): no answer of the night before is kept. The givers stay. */
+export const forgetSteps = () => {
+  asked.clear();
+  counted.clear();
+};
 const fine = (v: Vec3 | undefined): v is Vec3 => !!v && v.length === 3 && v.every(Number.isFinite);
 
 /**
  * The steps of the seat's hand for a move, or null: no giver, no answer, or an answer that cannot be (a touch
  * before the move's first tick, a let go before the touch, a hold that is no place). Asked of the giver once
- * a move; a move with none is counted once in `noSteps`.
+ * a move; a move with none is counted once in `noSteps`. With `ask` false no giver is asked (the stamp says
+ * no hand of his is at it: `mvAlone`): the move has no steps and is counted the same.
  */
-export const handStepsOf = (move: Readonly<HandMove>): HandSteps | null => {
+export const handStepsOf = (move: Readonly<HandMove>, ask = true): HandSteps | null => {
   const key = keyOf(move);
-  let steps = asked.get(key);
+  let steps = ask ? asked.get(key) : null;
   if (steps === undefined) {
     const given = givers.get(move.seat)?.(move) ?? null;
     steps =
@@ -191,7 +200,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvFace", "mvAction", "mvVariant", "mvSince", "mvKnown", "mvCut"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvKnown", "mvCut", "mvAlone"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -211,6 +220,20 @@ export const stampMove = (t: Thing, by: MoveBy, tick: number) => {
   t.data.mvFy = t.p[1];
   t.data.mvFz = t.p[2];
   t.data.mvFace = t.data.faceUp === true;
+  // A stack that is not on the table yet (he pulls out more money for this move: money.ts, pushToPot and
+  // bringStacks make it at his hand's place, in the air): it is not drawn standing there (B844, 2).
+  if (t.kind === "stack" && t.where === "man") t.data.mvFromHand = true;
+};
+
+/**
+ * The moves that have one action of the man's, by kind (the lead's B785, 4): the cards are gathered by "gather
+ * the cards" and the pot is pulled in by "pull in the pot", whatever he is doing on the tick the stamp is
+ * written. `his` are the actions of his that are that move's (the dealer plays "gather the cards" as the pot
+ * goes; its clip is the pot's).
+ */
+const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[] }>> = {
+  gather: { name: "gather the cards", his: ["gather the cards"] },
+  pot: { name: "pull in the pot", his: ["pull in the pot", "gather the cards"] },
 };
 
 /**
@@ -221,6 +244,7 @@ export const stampMove = (t: Thing, by: MoveBy, tick: number) => {
  * `waitTicks` after it (MEASURED Dec 5, 2026, hand.whole seed 2: 0 to 3 ticks after). So: an action that
  * began on `first - 1` or later is the move's and is written at once; otherwise the stamp waits, at most
  * `waitTicks`, for him to begin one, and takes the action he is doing then if he begins none.
+ * A gather and a pot are written by the move's own name and not by what he is doing (`NAMED`).
  * An older stamp gets the tick on which he first did another action (`mvCut`); one older than
  * `STAMP_KEPT_SECONDS` is taken off.
  */
@@ -235,13 +259,28 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
     const man = men[t.data.mvSeat as ManName];
     if (!man) continue;
     if (typeof t.data.mvSince !== "number") {
+      const named = NAMED[t.data.mvKind as HandMoveKind];
+      if (named) {
+        // The move's own action, whatever he does. He is doing it (whenever it began): its variant and its
+        // start are written at once. He is not: the stamp waits `waitTicks` for him to begin it, and then is
+        // written with no hand at it (`mvAlone`): no giver is asked, and the thing goes alone.
+        const doing = named.his.includes(man.action);
+        if (!doing && tick - first < waitTicks) continue;
+        t.data.mvAction = named.name;
+        t.data.mvVariant = doing ? man.variant : 0;
+        t.data.mvSince = doing ? man.actionSince : first;
+        t.data.mvKnown = tick;
+        t.data.mvCut = null;
+        if (!doing) t.data.mvAlone = true;
+        continue;
+      }
       if (man.actionSince < first - 1 && tick - first < waitTicks) continue;
       t.data.mvAction = man.action;
       t.data.mvVariant = man.variant;
       t.data.mvSince = man.actionSince;
       t.data.mvKnown = tick;
       t.data.mvCut = null;
-    } else if (t.data.mvCut === null && man.actionSince !== t.data.mvSince) t.data.mvCut = tick;
+    } else if (t.data.mvCut === null && t.data.mvAlone !== true && man.actionSince !== t.data.mvSince) t.data.mvCut = tick;
   }
 };
 

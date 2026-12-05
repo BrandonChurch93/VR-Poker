@@ -4,7 +4,7 @@
 // times gravity, so from a hand's push it stops within a few centimetres. Money moved by the game (a man's
 // bet, the pot to the winner) goes along a computed path, as a dealt card does.
 import type { ClockNumbers } from "../../core/tick";
-import type { Thing, ThingsSlice } from "../../core/world";
+import type { Quat, Thing, ThingsSlice } from "../../core/world";
 import type { SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
@@ -168,6 +168,8 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   let n = 0;
   // The stamp's count is of the pieces that go, known only when all are chosen: written after the loop.
   const went: Thing[] = [];
+  // Where each chosen piece goes; they are sent after the loop, the highest first (see there).
+  const sends: { t: Thing; to: [number, number]; q: Quat }[] = [];
   // Rolls first while they fit, then stacks: the nearest to the seat first, so the heap is pulled apart from his side.
   const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || (a.id < b.id ? -1 : 1));
   for (const t of pot) {
@@ -179,18 +181,24 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
       const spot = moneySpots(seat).roll;
       const have = moneyOf(things, seat).filter((x) => x.kind === "roll" && x !== t).length;
       t.data.pile = -1;
-      startPath(t, [spot.at[0] + have * (ROLL.size[0] + 0.004), spot.at[1]], qLying(0), tick, clock, { delayTicks: n * 3, ...(by ? { by: { ...by, nth: n, of: 0 } } : {}) });
+      sends.push({ t, to: [spot.at[0] + have * (ROLL.size[0] + 0.004), spot.at[1]], q: qLying(0) });
     } else {
       const pile = nextPile(things, seat);
       t.data.pile = pile;
       const spot = pileAt(seat, pile, Number(things.made[`stack.${seat}`] ?? 0) + n);
-      startPath(t, spot.at, qLying(spot.yaw), tick, clock, { delayTicks: n * 3, ...(by ? { by: { ...by, nth: n, of: 0 } } : {}) });
+      sends.push({ t, to: [spot.at[0], spot.at[1]], q: qLying(spot.yaw) });
     }
     went.push(t);
     left -= worth;
     n++;
     if (left <= 0) break;
   }
+  // The heap is taken from its top down: the highest piece goes first (as a push takes from the top of his
+  // piles), so none is taken from under one that still lies there. Which pieces go and where is as chosen
+  // above; only the order of going is by height. With a hand's steps that do not come earlier for a later
+  // piece, no stack then stands drawn in the air over a gap (the lead's B844, 2).
+  const byHeight = sends.map((s, i) => ({ s, i })).sort((a, b) => b.s.t.p[1] - a.s.t.p[1] || a.i - b.i);
+  byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
   if (by) for (const t of went) t.data.mvOf = went.length;
   return stacks - left;
 };

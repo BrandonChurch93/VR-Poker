@@ -31,7 +31,7 @@ export const stepsOnMove = (list: readonly Thing[], t: Thing): { move: HandMove;
   if (!t.data || typeof t.data.mvSeat !== "string" || t.heldBy !== null) return null;
   const move = moveOf(t, landingOf(list, t));
   if (!move) return null;
-  const steps = handStepsOf(move);
+  const steps = handStepsOf(move, t.data.mvAlone !== true);
   if (steps) return { move, steps };
   const alone = hasGiver(move.seat) ? aloneSteps(move, Number(t.data.mvKnown)) : null;
   return alone ? { ...alone, alone: true } : null;
@@ -76,11 +76,17 @@ export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): Dra
   const k = whole > 0 ? way / whole : 0;
   return { ...drawn, p: [drawn.p[0] + ride[0] * k, drawn.p[1] + ride[1] * k, drawn.p[2] + ride[2] * k], way };
 };
+/**
+ * A stack that is not on the table before a hand brings it: one he tops up with (B567, 2), and one he pulls
+ * out for a push of his (an ante, a call, a bet, a raise he has too few stacks for: `mvFromHand`). It is made
+ * at his hand's place in the air, and is not drawn standing there (B844, 2).
+ */
+const notOutYet = (t: Readonly<Thing>): boolean => t.data.mvKind === "top_up" || t.data.mvFromHand === true;
 const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => {
   const list = world.things.list;
   // His action for the move is not written yet (a puppet step at most): at a seat with a giver the thing waits where it lay.
   const waits = t.heldBy === null ? waitingForHisAction(t) : null;
-  if (waits) return hasGiver(t.data.mvSeat as ManName) ? { p: waits, q: qLying(fin(t.data.fromYaw, 0), t.kind === "card" ? t.data.mvFace === true : true), part: "stands", hidden: t.data.mvKind === "top_up" } : null;
+  if (waits) return hasGiver(t.data.mvSeat as ManName) ? { p: waits, q: qLying(fin(t.data.fromYaw, 0), t.kind === "card" ? t.data.mvFace === true : true), part: "stands", hidden: notOutYet(t) } : null;
   const on = stepsOnMove(list, t);
   if (!on) return null;
   const { move, steps } = on;
@@ -102,5 +108,5 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
     const e = 1 - (1 - u) * (1 - u);
     q = qLying(fromYaw + (toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw) * e, isCard ? t.data.toFaceUp === true : true);
   }
-  return { p: at.p, q, part: at.part, hidden: move.kind === "top_up" && at.part === "stands" };
+  return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
 };
