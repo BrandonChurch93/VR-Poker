@@ -18,10 +18,19 @@ export interface Plain {
   step: number;
   as: "PLAYS" | "HOLD";
 }
-/** What is drawn: `mix` of this performance's pose over `from` (what he was in when it began); no `from`: this pose alone. */
+/**
+ * What is drawn. No `from`: this pose alone. With `from` (what he was in when this performance began): this
+ * pose, and laid on it what is left, `1 - mix`, of the gap there was at the change: from this performance's
+ * pose on the step the going-over began (`over`) to `from`. The performance's own steps go through whole; only
+ * the gap fades. (Up to Dec 5, 9:50 AM MT the pose was `mix` of this step's over `from`: where he came from
+ * the pose a clip begins in, which is every change of a night but 2 of 354 for Donnie and none over 27.6 mm of
+ * the wrist for Vince, MEASURED on night.first seed 2, that held the clip's first four steps back and then
+ * caught them up in one: a wrist's step of up to twice the clip's own. The lead's B843 (2).)
+ */
 export interface Drawn extends Plain {
   from?: Drawn;
   mix?: number;
+  over?: Plain;
 }
 /** One start of his, as the puppet writes it (`before`, `befores`, and the action he is doing). */
 export interface StartOf {
@@ -70,7 +79,8 @@ export const plainAt = (book: Book, start: Readonly<StartOf>, tick: number, k: n
 /**
  * What is drawn of him on a tick: a function of his slice and the tick alone (the puppet's `before` and
  * `befores` say what he was doing; nothing is kept between frames). For BLEND_STEPS puppet steps after a
- * start the pose he was in on the step before it (itself going over, if it was) is mixed into the new one.
+ * start the gap from the new performance's first drawn pose to the pose he was in on the step before it
+ * (itself going over, if it was) is laid on the new one, less on every step (`Drawn`).
  *
  * A SIP CUT WITH THE GLASS IN THE HAND (the lead's ruling B706 (3)): where the pose he was in is a sip between
  * its `grab` and its `back`, the sip's own steps home are drawn first (src/scenes/men/sip.ts, `wayHomeOf`: no
@@ -78,7 +88,11 @@ export const plainAt = (book: Book, start: Readonly<StartOf>, tick: number, k: n
  * the glass stands at its place again. What cut it (his line, his next action) begins on its own tick: its
  * sound and his face are on time, his body joins it that many steps in.
  */
-export const drawnAt = (book: Book, s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Drawn => {
+export const drawnAt = (book: Book, s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Drawn =>
+  goingOver(book, s, k, names).at(startOf(s), 0, tick, s.actionUntil);
+
+/** His starts before this one, and what is drawn of one of them (`i`: how many starts back) on a tick. */
+const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>) => {
   const history: readonly Readonly<StartOf>[] = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
   const at = (start: Readonly<StartOf>, i: number, t: number, until?: number): Drawn => {
     const plain = plainAt(book, start, t, k, names, until);
@@ -97,9 +111,27 @@ export const drawnAt = (book: Book, s: Readonly<ManState>, tick: number, k: numb
     if (mixed >= BLEND_STEPS) return plain;
     // The same pose on both sides (home to home, or a performance begun again on the step it stood on): nothing to mix.
     if (!from.from && from.name === plain.name && from.step === plain.step) return plain;
-    return { ...plain, from, mix: (mixed + 1) / (BLEND_STEPS + 1) };
+    const over = mixed === 0 ? plain : plainAt(book, start, t - mixed * k, k, names, until);
+    return { ...plain, from, mix: (mixed + 1) / (BLEND_STEPS + 1), over: { name: over.name, step: over.step, as: over.as } };
   };
-  return at(startOf(s), 0, tick, s.actionUntil);
+  return { history, at };
+};
+
+/**
+ * How he came into the performance of the action he is doing: the pose he was in on the puppet step before it
+ * was first drawn, and the step of it that was drawn first (0; later where a sip's own steps home were drawn
+ * first, as `drawnAt` has it). Null with no start before this one. A function of his slice alone, the same on
+ * every tick of the action: what paces a hand's way in from where it was reads it (src/scenes/men/reach.ts).
+ */
+export const enteredAt = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { step: number; before: Drawn } | null => {
+  const { history, at } = goingOver(book, s, k, names);
+  const prev = history[0];
+  if (!prev) return null;
+  const from = at(prev, 1, s.actionSince - k);
+  const row = !from.from && from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
+  const home = row ? wayHomeOf(row, from.step) : null;
+  if (home && home.length > 0) return { step: home.length, before: { name: from.name, step: home[home.length - 1]!, as: "PLAYS" } };
+  return { step: 0, before: from };
 };
 
 const mostHome = new WeakMap<Book, number>();

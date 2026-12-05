@@ -136,7 +136,37 @@ export interface NightMeasure {
   /** The wrist's joint's longest step in a tick through push clips, by man. */
   wristStepMostM: Record<Man, number>;
   wristStepMostAt: Record<Man, string>;
+  /**
+   * The hand's ways in to its stacks: the wrist's steps on the drawn steps of a push clip up to its first touch,
+   * a stack of his on the move. By man, a row a way in; `unseen`: first steps of a way in whose tick before
+   * could not be drawn (0, or the rows are short).
+   */
+  wayIn: Record<Man, { ways: WayIn[]; unseen: number }>;
 }
+
+/** One way in of a hand to its stacks. Metres. */
+export interface WayIn {
+  at: string;
+  clip: string;
+  /** The wrist's steps (ticks it moved on), their sum, the longest. */
+  steps: number;
+  wayM: number;
+  mostM: number;
+  over60: number;
+  /** Each step of the wrist in order, metres, and the clip's step it arrived on. */
+  each: number[];
+  on: number[];
+  /** A stack on the move carries another action than the one he is doing (he was topping up when it was asked: no reach for it yet, B843 (3)). */
+  foreign: boolean;
+  /** How far over the felt the highest of the stacks stands. */
+  highestM: number;
+}
+
+/** A way in's even step: its length by the clip's drawn steps it went on (a step's share can arrive on two ticks: the tick the action begins and the tick after, when his stacks are stamped). */
+export const evenStepM = (w: WayIn): number => w.wayM / Math.max(1, new Set(w.on).size);
+
+/** The puppet's actions that play a push clip: he is drawn through them here from their first tick, so the tick before his stacks are stamped is seen. */
+const PUSH_ACTIONS: ReadonlySet<string> = new Set(["ante", "call", "raise", "push a bet"]);
 
 const PAD = /^(thumb|index|middle|ring|little|pinky)_3_R$/;
 const far = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
@@ -172,21 +202,33 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
   await readTheList();
   const night = startNight({ preset: preset as never, seed, mode: "capture", ...(ticks === undefined ? { autoplay: true } : {}) });
   const until = ticks === undefined ? 400000 : ticks;
-  const out: NightMeasure = { seed, preset, over: false, endTick: 0, rows: [], noSteps: [], drawings: 0, inHand: 0, piercesInHand: [], piercesElse: [], padsUnder: { Vince: 0, Donnie: 0 }, padsUnderMostM: { Vince: 0, Donnie: 0 }, wristStepMostM: { Vince: 0, Donnie: 0 }, wristStepMostAt: { Vince: "", Donnie: "" } };
+  const out: NightMeasure = { seed, preset, over: false, endTick: 0, rows: [], noSteps: [], drawings: 0, inHand: 0, piercesInHand: [], piercesElse: [], padsUnder: { Vince: 0, Donnie: 0 }, padsUnderMostM: { Vince: 0, Donnie: 0 }, wristStepMostM: { Vince: 0, Donnie: 0 }, wristStepMostAt: { Vince: "", Donnie: "" }, wayIn: { Vince: { ways: [], unseen: 0 }, Donnie: { ways: [], unseen: 0 } } };
   const open = new Map<string, StackRow & { prev: number[] | null; prevPart: string; landed: boolean }>();
   const wristWas: Record<Man, number[] | null> = { Vince: null, Donnie: null };
+  const sliceWas: Record<Man, unknown> = { Vince: null, Donnie: null };
+  const wayOpen: Record<Man, WayIn | null> = { Vince: null, Donnie: null };
+  const waySince: Record<Man, number> = { Vince: -1, Donnie: -1 };
   const world = (): World => night.engine.world as World;
   for (let n = 0; n < until && !world().game.over; n++) {
     night.engine.step(1);
     const w = world();
     for (const who of MEN) {
+      const sliceBefore = sliceWas[who];
+      sliceWas[who] = structuredClone((w.men as unknown as Record<string, unknown>)[who]);
       const mine = w.things.list.filter((t: Thing) => t && t.data && t.data.mvSeat === who && PUSH_KINDS.has(t.data.mvKind as never));
       const live = mine.filter((t) => !open.get(`${t.id}|${t.data.mvFirst}`)?.landed);
-      if (live.length === 0) {
+      if (live.length === 0 && !PUSH_ACTIONS.has(String((w.men as unknown as Record<string, { action: string }>)[who]!.action))) {
         wristWas[who] = null;
         continue;
       }
       const man = seated.men[who];
+      // The wrist on the tick before, where he was not drawn on it: his slice of that tick is kept, and drawn now.
+      if (!wristWas[who] && sliceBefore) {
+        man.drawAt({ ...w, tick: w.tick - 1, men: { ...w.men, [who]: sliceBefore } } as World, w.tick - 1);
+        man.root.updateMatrixWorld(true);
+        joint[who].wrist.getWorldPosition(v);
+        wristWas[who] = [v.x, v.y, v.z];
+      }
       const now = man.drawAt(w, w.tick).now;
       man.root.updateMatrixWorld(true);
       const seen = new Set<THREE.Skeleton>();
@@ -203,7 +245,34 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
         const r = open.get(`${t.id}|${t.data.mvFirst}`);
         return !!r && r.steps === "hand" && w.tick >= r.touch && w.tick <= r.letGo;
       });
-      if (now.as === "PLAYS" && PUSH_STEPS[now.name]) {
+      joint[who].wrist.getWorldPosition(v);
+      const wristAt = [v.x, v.y, v.z];
+      if (live.length > 0 && now.as === "PLAYS" && PUSH_STEPS[now.name]) {
+        // The way in: the drawn steps up to the clip's first touch.
+        if (now.step <= PUSH_STEPS[now.name]![0]![0]) {
+          const sl = (w.men as unknown as Record<string, { action: string; actionSince: number }>)[who]!;
+          if (!wristWas[who]) out.wayIn[who].unseen++;
+          else {
+            let way = wayOpen[who];
+            if (!way || waySince[who] !== sl.actionSince) {
+              way = { at: `seed ${seed} tick ${w.tick} ${now.name}, his action "${sl.action}"`, clip: now.name, steps: 0, wayM: 0, mostM: 0, over60: 0, each: [], on: [], foreign: false, highestM: 0 };
+              wayOpen[who] = way;
+              waySince[who] = sl.actionSince;
+              out.wayIn[who].ways.push(way);
+            }
+            const d = far(wristAt, wristWas[who]!);
+            if (d > 1e-6) {
+              way.steps++;
+              way.each.push(d);
+              way.on.push(now.step);
+              way.wayM += d;
+              way.mostM = Math.max(way.mostM, d);
+              if (d > 0.06) way.over60++;
+            }
+            if (live.some((t) => t.data.mvSince !== undefined && (t.data.mvSince !== sl.actionSince || t.data.mvAction !== sl.action))) way.foreign = true;
+            way.highestM = Math.max(way.highestM, ...live.map((t) => Number(t.data.mvFy) - feltY));
+          }
+        }
         out.drawings++;
         if (held) out.inHand++;
         for (const [name, b] of [["elbow", joint[who].elbow], ["wrist", joint[who].wrist]] as const) {
@@ -217,14 +286,12 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
             out.padsUnderMostM[who] = Math.max(out.padsUnderMostM[who], feltY - Math.min(...under.map((p) => p[1]!)));
           }
         }
-        joint[who].wrist.getWorldPosition(v);
-        const at = [v.x, v.y, v.z];
-        if (wristWas[who] && far(at, wristWas[who]!) > out.wristStepMostM[who]) {
-          out.wristStepMostM[who] = far(at, wristWas[who]!);
+        if (wristWas[who] && far(wristAt, wristWas[who]!) > out.wristStepMostM[who]) {
+          out.wristStepMostM[who] = far(wristAt, wristWas[who]!);
           out.wristStepMostAt[who] = `seed ${seed} tick ${w.tick} ${now.name} step ${now.step}${held ? ", a stack in the hand" : ""}`;
         }
-        wristWas[who] = at;
-      } else wristWas[who] = null;
+      }
+      wristWas[who] = wristAt;
       for (const t of live) {
         const key = `${t.id}|${t.data.mvFirst}`;
         const on = stepsOnMove(w.things.list, t);
