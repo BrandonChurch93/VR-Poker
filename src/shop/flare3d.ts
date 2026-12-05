@@ -1,0 +1,240 @@
+// The struck flare as it is drawn: its glare, its sparks and its smoke (kit/13-SHOP.md, section 5:
+// "Red light and smoke fill the room"). Every number of it comes from src/shop/flare.ts, which reads only
+// world.shop.flare and the tick; this file turns them into flat pieces that face the lens.
+//
+// What it is and is not, written as it is:
+// - There is NO light here. A light of the shop's own in the scene is a light the room's lamp does not rule
+//   (tests/shop.pbr-and-budget, tests/shop.tier-switch: the shop's scene holds no light), and the room's walls,
+//   floor and table are lit by the baked groups (src/world/materials.ts), which take nothing from a live light.
+//   The flare's red on the room, the men, the hands and the loose things is the world light's to give: one live
+//   light at flareTipInRoom(world.shop.flare.slot, feltY), colour FLARE_LOOK.colour, reach FLARE_LOOK.lightReachM,
+//   strength FLARE_LOOK.lightStrength times flareLight(world.shop.flare, tick), which is 0 before the strike and
+//   after config shop.flareBurnSeconds. `last().light` is that level, for whoever draws it.
+// - What is drawn here is a wide glare around the burning end that reddens the picture near the flare. It is
+//   a glare in the lens, not light on anything.
+// - The smoke is the flare's own plume and a thin hanging layer. The room's smoke (src/world/smoke.ts) is not changed.
+import * as THREE from "three";
+import { config, type ShowcaseConfig } from "../core/config";
+import type { FrameInfo, World } from "../core/world";
+import { FLARE_TIP, flareLight, flarePuffs, flareSeconds, flareSmoke, hash01, HAZE, PLUME } from "./flare";
+import { ACTIVE_PROP_SLOTS } from "./props3d";
+
+/** The look of it. Starting numbers, none judged. */
+export const FLARE_LOOK = {
+  colour: 0xff3418,
+  /** What the world's live light would be at full burn, in three.js's units for a point light, and how far it reaches. Not drawn here. */
+  lightStrength: 1.6,
+  lightReachM: 6,
+  coreM: 0.045,
+  glowM: 0.36,
+  glareM: 3.2,
+  glareAlpha: 0.2,
+  smokeGrey: [0.5, 0.48, 0.47] as const,
+  smokeLit: [1.0, 0.3, 0.16] as const,
+  puffAlpha: 0.42,
+  hazeAlpha: 0.075,
+  sparks: 12,
+  sparkLifeSeconds: 0.55,
+  sparkM: 0.012,
+} as const;
+
+// three.js makes one square for all sprites the first time a sprite is made and keeps it for the life of the
+// page. It is made here, when the file is read, so that it is not counted as made (and never let go of) by
+// whichever build is the first to make a sprite. A build's pieces use a copy of it that the build lets go of.
+const THREE_SQUARE: THREE.BufferGeometry = (() => {
+  const first = new THREE.Sprite();
+  first.material.dispose();
+  return first.geometry;
+})();
+
+/** A soft round spot, brightest in the middle. `lumps` breaks its edge up, for smoke. */
+const spotTexture = (px: number, lumps: number, name: string): THREE.DataTexture => {
+  const data = new Uint8Array(px * px * 4);
+  const cell = 8;
+  const value = (gx: number, gy: number) => hash01(gx + 17, gy + 91);
+  for (let y = 0; y < px; y++) {
+    for (let x = 0; x < px; x++) {
+      const u = (x + 0.5) / px - 0.5;
+      const v = (y + 0.5) / px - 0.5;
+      const r = Math.min(1, Math.hypot(u, v) * 2);
+      let a = Math.pow(1 - r * r, 2);
+      if (lumps > 0) {
+        const fx = x / cell;
+        const fy = y / cell;
+        const x0 = Math.floor(fx);
+        const y0 = Math.floor(fy);
+        const tx = fx - x0;
+        const ty = fy - y0;
+        const sx = tx * tx * (3 - 2 * tx);
+        const sy = ty * ty * (3 - 2 * ty);
+        const n = (value(x0, y0) * (1 - sx) + value(x0 + 1, y0) * sx) * (1 - sy) + (value(x0, y0 + 1) * (1 - sx) + value(x0 + 1, y0 + 1) * sx) * sy;
+        a *= 1 - lumps + lumps * 2 * n * (1 - r);
+      }
+      const i = (y * px + x) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 255;
+      data[i + 3] = Math.round(255 * Math.min(1, Math.max(0, a)));
+    }
+  }
+  const t = new THREE.DataTexture(data, px, px, THREE.RGBAFormat, THREE.UnsignedByteType);
+  t.name = name;
+  t.magFilter = THREE.LinearFilter;
+  t.minFilter = THREE.LinearFilter;
+  t.needsUpdate = true;
+  return t;
+};
+
+export interface FlareFx {
+  readonly group: THREE.Group;
+  /** Places everything from the world and the frame alone. */
+  draw(world: Readonly<World>, frame: FrameInfo | undefined): void;
+  /** What was drawn last: for the capture tools and the tests. */
+  last(): { light: number; smoke: number; puffs: number; sparks: number; tip: [number, number, number] | null };
+  dispose(): void;
+}
+
+/** The burning end in the room, for the flare bought as the `slot`-th thing of the night. */
+export const flareTipInRoom = (slot: number, feltY: number): [number, number, number] => {
+  const s = ACTIVE_PROP_SLOTS[Math.min(Math.max(0, Math.floor(Number.isFinite(slot) ? slot : 0)), ACTIVE_PROP_SLOTS.length - 1)];
+  const c = Math.cos(s.yaw);
+  const n = Math.sin(s.yaw);
+  return [s.x + FLARE_TIP[0] * c + FLARE_TIP[2] * n, feltY + FLARE_TIP[1], s.z - FLARE_TIP[0] * n + FLARE_TIP[2] * c];
+};
+
+export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: ShowcaseConfig = config): FlareFx => {
+  const group = new THREE.Group();
+  group.name = "shop.flare";
+  parent.add(group);
+  const soft = spotTexture(64, 0, "shop.flare.spot");
+  const lumpy = spotTexture(64, 0.45, "shop.flare.smoke");
+  // Every piece shares one square of this build's own, let go of in dispose (below).
+  const square = THREE_SQUARE.clone();
+  square.name = "shop.flare.square";
+  const sprite = (name: string, map: THREE.Texture, blending: THREE.Blending, depthTest = true): THREE.Sprite => {
+    const m = new THREE.SpriteMaterial({ map, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, depthTest, blending, fog: false });
+    m.name = name;
+    const s = new THREE.Sprite(m);
+    s.geometry = square;
+    s.name = name;
+    s.visible = false;
+    s.frustumCulled = false;
+    group.add(s);
+    return s;
+  };
+  const glare = sprite("shop.flare.glare", soft, THREE.AdditiveBlending, false);
+  glare.renderOrder = 20;
+  const glow = sprite("shop.flare.glow", soft, THREE.AdditiveBlending);
+  const core = sprite("shop.flare.core", soft, THREE.AdditiveBlending);
+  const sparks = Array.from({ length: FLARE_LOOK.sparks }, (_, i) => sprite(`shop.flare.spark.${i}`, soft, THREE.AdditiveBlending));
+  const puffs = Array.from({ length: PLUME.puffs }, (_, i) => sprite(`shop.flare.puff.${i}`, lumpy, THREE.NormalBlending));
+  const haze = Array.from({ length: HAZE.sheets }, (_, i) => sprite(`shop.flare.haze.${i}`, lumpy, THREE.NormalBlending));
+  const red = new THREE.Color(FLARE_LOOK.colour);
+  let drawn: ReturnType<FlareFx["last"]> = { light: 0, smoke: 0, puffs: 0, sparks: 0, tip: null };
+  const put = (s: THREE.Sprite, x: number, y: number, z: number, size: number, alpha: number, r: number, g: number, b: number): void => {
+    const m = s.material as THREE.SpriteMaterial;
+    s.visible = alpha > 0.002 && size > 0;
+    if (!s.visible) return;
+    s.position.set(x, y, z);
+    s.scale.set(size, size, 1);
+    m.opacity = Math.min(1, alpha);
+    m.color.setRGB(r, g, b);
+  };
+  const hideAll = (): void => {
+    for (const s of [glare, glow, core, ...sparks, ...puffs, ...haze]) s.visible = false;
+  };
+
+  return {
+    group,
+    draw(world, frame): void {
+      const flare = world.shop?.flare ?? null;
+      const now = (Number.isFinite(world.tick) ? world.tick : 0) + (Number.isFinite(frame?.shutter) ? (frame as FrameInfo).shutter : 0);
+      const s = flareSeconds(flare, now, cfg);
+      if (!flare || !s) {
+        hideAll();
+        drawn = { light: 0, smoke: 0, puffs: 0, sparks: 0, tip: null };
+        return;
+      }
+      const tip = flareTipInRoom(flare.slot, feltY);
+      const level = flareLight(flare, now, cfg);
+      const smoke = flareSmoke(flare, now, cfg);
+      // How bright the room's own lamp is: the grey of the smoke is the lamp's light on it.
+      const lampLevel = Math.min(1, Math.max(0, Number(world.room?.lamp?.level ?? 1)));
+      const grey = 0.22 + 0.78 * lampLevel;
+
+      put(glare, tip[0], tip[1], tip[2], FLARE_LOOK.glareM, FLARE_LOOK.glareAlpha * level, red.r, red.g * 0.6, red.b * 0.5);
+      put(glow, tip[0], tip[1] + 0.01, tip[2], FLARE_LOOK.glowM * (0.85 + 0.15 * level), 0.9 * level, red.r, red.g, red.b);
+      put(core, tip[0], tip[1] + 0.004, tip[2], FLARE_LOOK.coreM * (0.7 + 0.5 * level), Math.min(1, 1.4 * level), 1, 0.86, 0.8);
+
+      // Sparks: each is thrown from the burning end again and again, up and away from the flare's body, and falls.
+      let sparkCount = 0;
+      const life = FLARE_LOOK.sparkLifeSeconds;
+      sparks.forEach((sp, i) => {
+        const offset = (i / sparks.length) * life;
+        const round = Math.floor((s.burnt - offset) / life);
+        const age = s.burnt - offset - round * life;
+        const bornBurning = round >= 0 && offset + round * life < s.burnt - Math.max(0, s.out);
+        if (!bornBurning || level <= 0) {
+          sp.visible = false;
+          return;
+        }
+        const a = hash01(i + 7, round) * Math.PI * 2;
+        const out = 0.25 + 0.5 * hash01(i + 53, round);
+        const up = 0.5 + 0.7 * hash01(i + 211, round);
+        const part = age / life;
+        put(sp, tip[0] + Math.cos(a) * out * age, tip[1] + Math.max(0, up * age - 4.9 * age * age), tip[2] + Math.sin(a) * out * age, FLARE_LOOK.sparkM * (1 - 0.6 * part), (1 - part) * 0.95, 1, 0.75 - 0.4 * part, 0.45 - 0.35 * part);
+        if (sp.visible) sparkCount++;
+      });
+
+      // The plume.
+      const list = flarePuffs(flare, now, tip[1], cfg);
+      puffs.forEach((p, i) => {
+        const puff = list[i];
+        if (!puff) {
+          p.visible = false;
+          return;
+        }
+        const lit = puff.lit * level;
+        put(
+          p,
+          tip[0] + puff.x,
+          tip[1] + puff.y,
+          tip[2] + puff.z,
+          puff.sizeM,
+          FLARE_LOOK.puffAlpha * puff.alpha,
+          FLARE_LOOK.smokeGrey[0] * grey * (1 - lit) + FLARE_LOOK.smokeLit[0] * lit,
+          FLARE_LOOK.smokeGrey[1] * grey * (1 - lit) + FLARE_LOOK.smokeLit[1] * lit,
+          FLARE_LOOK.smokeGrey[2] * grey * (1 - lit) + FLARE_LOOK.smokeLit[2] * lit,
+        );
+      });
+
+      // The hanging smoke: wide thin sheets under the ceiling that drift slowly, reddened a little while it burns.
+      haze.forEach((h, i) => {
+        const a = hash01(i, 401) * Math.PI * 2;
+        const far = 0.25 + 0.75 * hash01(i, 409);
+        const drift = s.burnt * 0.035;
+        const tint = 0.35 * level;
+        put(
+          h,
+          tip[0] * 0.5 + Math.cos(a + drift) * far,
+          HAZE.lowY + ((HAZE.highY - HAZE.lowY) * (i + 0.5)) / haze.length,
+          tip[2] * 0.5 - 0.3 + Math.sin(a + drift) * far,
+          HAZE.acrossM * (0.75 + 0.5 * hash01(i, 419)),
+          FLARE_LOOK.hazeAlpha * smoke,
+          FLARE_LOOK.smokeGrey[0] * grey * (1 - tint) + FLARE_LOOK.smokeLit[0] * tint,
+          FLARE_LOOK.smokeGrey[1] * grey * (1 - tint) + FLARE_LOOK.smokeLit[1] * tint,
+          FLARE_LOOK.smokeGrey[2] * grey * (1 - tint) + FLARE_LOOK.smokeLit[2] * tint,
+        );
+      });
+      group.updateMatrixWorld(true);
+      drawn = { light: level, smoke, puffs: puffs.filter((p) => p.visible).length, sparks: sparkCount, tip };
+    },
+    last: () => drawn,
+    dispose(): void {
+      hideAll();
+      for (const s of [glare, glow, core, ...sparks, ...puffs, ...haze]) (s.material as THREE.SpriteMaterial).dispose();
+      soft.dispose();
+      lumpy.dispose();
+      square.dispose();
+      parent.remove(group);
+    },
+  };
+};

@@ -437,13 +437,13 @@ describe("Pass 19 — Shop memory save/load corruption guards", () => {
       const world = makeWorldWithCard(19);
       // Inject corrupt bought entries directly into world.shop.bought (simulating tampered deserialized state).
       world.shop.bought = [
-        { item: "bogus_widget", tick: 5 },
-        { item: "tonic", tick: 10 },
-        { item: "tonic", tick: 10 }, // duplicate
-        { item: "beer", tick: Number.NaN },
-        { item: "flare", tick: -1 },
-        { item: "boombox", tick: 20 },
-        null as unknown as { item: string; tick: number },
+        { uid: "bought.1", item: "bogus_widget", tick: 5 },
+        { uid: "bought.2", item: "tonic", tick: 10 },
+        { uid: "bought.3", item: "tonic", tick: 10 }, // duplicate
+        { uid: "bought.4", item: "beer", tick: Number.NaN },
+        { uid: "bought.5", item: "flare", tick: -1 },
+        { uid: "bought.6", item: "boombox", tick: 20 },
+        null as unknown as { uid: string; item: string; tick: number },
       ];
 
       const corruptMenu: HouseCardState = {

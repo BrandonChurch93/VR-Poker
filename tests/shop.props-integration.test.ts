@@ -209,7 +209,7 @@ describe("Shop Pass 20 — End-to-end 18-prop table clearance, active-effect wir
         tableSystem.init(world, ctx);
         const coreBoxes = buildCoreTablePropBoxes(world);
 
-        world.shop.bought = ids.map((item, idx) => ({ item, tick: 100 + idx }));
+        world.shop.bought = ids.map((item, idx) => ({ uid: `bought.${idx + 1}`, item, tick: 100 + idx }));
 
         const stage = makeStage(tier);
         const drawer = buildShopScene(stage, ctx, { createCanvas: makeMockCanvas });
@@ -313,7 +313,7 @@ describe("Shop Pass 20 — End-to-end 18-prop table clearance, active-effect wir
     const ctx = makeCtx();
     const world = emptyWorld(config, config.seed, "capture", "hand.before-draw");
     tableSystem.init(world, ctx);
-    world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ item: item.id, tick: 50 + idx }));
+    world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ uid: `bought.${idx + 1}`, item: item.id, tick: 50 + idx }));
 
     const canvasDims: Record<"film" | "rough", [number, number]> = {
       film: [0, 0],
@@ -562,7 +562,7 @@ describe("Shop Pass 20 — End-to-end 18-prop table clearance, active-effect wir
     expect(engine.recovery.hair.salShufflePending).toBe(false);
 
     // Mount all 18 bought props on the felt before hand end + night rollover
-    world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ item: item.id, tick: 70 + idx }));
+    world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ uid: `bought.${idx + 1}`, item: item.id, tick: 70 + idx }));
     drawer.draw(world, makeFrame("film", 70), engine.menu, engine.availableDollars);
     expect(drawer.activePropsGroup.children).toHaveLength(18);
 

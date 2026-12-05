@@ -179,3 +179,55 @@ highlight along its top that the build's has not.
 
 Proof tools: `table.side` and `table.crate` are drawn with `still.mjs`'s free camera (`crops.json`, `closes`),
 each beside its part of V2 or V3 (the lead's ruling, 4:22 PM MT).
+
+## Dec 4, 2026, 5:55 PM MT: pass 20's clean proofs; the bought things (ruling B357)
+
+Pass 20 proofs: `pipeline/look/bench/table_pass20/` (commit `9b86f7f8`), drawn from `852228e6`, an empty commit
+whose tree is the tested `4bd04e4a`'s. They were drawn twice: a measuring script of mine wrote a `__pycache__`
+into this folder during the first drawing and ten still records said `+changes`. Every Python run in the tree
+now writes no bytecode (`PYTHONDONTWRITEBYTECODE=1`, or `python3 -B`).
+
+MEASURED on the clean V1 still (film, dE2000 of patch means; pass 19 in brackets): rail near left 1.5 (6.0),
+above the tape 5.1 (7.5), right 6.4 (7.3), far 6.3, tape 2.9 (10.8), felt 7.2. The whole felt-and-rail crop went
+the other way, 9.65 (9.01), build lighter by dL 10.09 (8.66): the patch sits on the tape's lit top; over the whole
+crop the build's tape is one wide pale band. Side table sheet 10.69 and crate sheet 5.51 (first sheets; the
+free camera is not the approved pictures' camera, so the numbers compare two framings).
+
+The bought things. The shop's `f5bb20d1` is merged whole (`85ee892a`): the kinds of the bought things are rows
+of `kinds.ts` (the shop's commit; `BOUGHT` says what each menu thing is made as), and `world.shop` carries
+`serve`, `orders`, `bought[].uid`, `gone`. The table reads them and is the one writer of `world.things`:
+- `landing.ts`: the landing place. One pass at the tick the slide starts. Every place of a 2 cm grid inside the
+  reach line, in twelve turns, the thing's own outline (a rectangle, or a 16-sided round); the place with the
+  most room wins (room = the least of: the gap at rest to every thing, pile, card place, the pot's disc and the
+  two resting hands' boxes; the gap on its last 7 cm of slide; the gap to the reach line). Room under 2 mm, or an
+  arc over 0.45 m, is no place: the thing goes by the floor, to [0.352, 0.86], between the chair
+  (`chairSideX` 0.235, my number: the chair is a solid in no unit) and the side table.
+- `bought.ts`: `stepBought` in the table system's step. Nothing while Sal takes the price or reaches under.
+  On the first `sliding` tick seen the things are made (`<uid>`, `<uid>.2`, `<uid>.3`; `data.bought` = the uid)
+  over the rail on Sal's left and sent on a path timed to end on `since` + round(slideAcrossSeconds x 60).
+  A floor thing is `away` until it comes out from under the table's edge. `gone` sets each thing of the order
+  `away` unless a hand holds it.
+- No clear SLIDING way exists on T's table for a circle of radius 3 cm or more (MEASURED, 1 cm grid, 1 cm
+  clearance; radius 2 cm has one). So a felt thing is carried over in a low arc and slides the last 7 cm.
+  Asked of the lead: is that what "carry it" means, or does something give way.
+
+Ruling B361 (5:46 PM MT), coded in the same commit:
+- The arc is accepted as Sal's hand's path. `serveWayOf(list, thing)` gives the whole way (from, come-down,
+  rest, their ticks, the arc's lift, the turn) and `servePoseAt(list, thing, tick)` the pose at any tick, for
+  Sal's scene. Until his scene plays the hand, the thing moves with NO HAND ON IT; a proof of a serve says so.
+- The come-down is `config.table.serve.comeDownShortM` (0.07 m before the place) and the push takes
+  `config.table.serve.pushSeconds` (0.28 s): numbers in the config, to be ruled again if the come-down lies
+  beyond Sal's reach. (A dealt card's own slide stays `PATH.slideM` in `cards.ts`.)
+- The places are tried on the 2 cm grid and then on a 1 cm grid (`fineGridM`); the fine grid's place is taken
+  unless its arc is higher. The fine pass measures only places the field says could beat the coarse best.
+  MEASURED: the camera's arc 0.186 m (0.345 m on the coarse grid alone), room 7.4 mm (2.3 mm).
+- The bottle rocket is ruled 0.28 m and on the felt; the row is the shop's to change. MEASURED: a 0.28 m stick
+  lands at [-0.25, 0.11] turned 60 degrees, 4.9 mm clear, arc 0.315 m; a 0.29 m stick has no place.
+- One search, both grids, on this machine with nothing else running: 2.6 to 38 ms a thing; the two dice
+  together 56 ms, the three darts 50 ms, all in the one tick the slide starts. On the headset UNKNOWN.
+
+MEASURED on T's table (seed 1987), before B361's finer grid: 16 of the 18 menu things land on the felt; the boombox (0.45 m) and the
+bottle rocket (0.30 m; a 0.28 m stick fits) go by the floor. Least rooms: camera 2.3 mm (7.4 mm on a 1 cm
+grid), clippers 4.2 mm, extinguisher 11.6 mm, flare 12 mm, peanuts 12.6 mm. One search takes 2.0 to 11.5 ms on
+this machine with two renders running (5 to 53 ms on a 1 cm grid, which is why the grid is 2 cm); on the
+headset UNKNOWN.

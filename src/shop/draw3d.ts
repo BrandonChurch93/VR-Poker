@@ -22,6 +22,8 @@ import {
 } from "./menu";
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { ACTIVE_PROP_SLOTS, buildShopPropMesh, disposeObject3D, type ActivePropSlot } from "./props3d";
+import { buildFlareFx } from "./flare3d";
+import { servePoseAt } from "./serve";
 
 export { ACTIVE_PROP_SLOTS, type ActivePropSlot };
 
@@ -1451,6 +1453,13 @@ export const buildShopScene = (
     info: () => ({ slots: ACTIVE_PROP_SLOTS.length, feltY: TABLE.feltY }),
     /** Where the card was drawn on the last frame: its middle in the room, and whether it was shown. */
     card: () => ({ shown: cardMesh.visible, centre: [cardMesh.position.x, cardMesh.position.y, cardMesh.position.z] as [number, number, number], scale: cardMesh.scale.x }),
+    /** The flare as it was drawn in the frame last drawn: its light, its smoke, how many puffs and sparks, and the burning end. */
+    flare: () => flareFx.last(),
+    /** The thing that is sliding across the felt in the frame last drawn: what it is and where its foot is. Null when none slides. */
+    sliding: () => {
+      const m = group.getObjectByName("shop.serve.sliding");
+      return m && m.visible ? { item: m.userData.item ?? null, p: [m.position.x, m.position.y, m.position.z], yaw: m.rotation.y } : null;
+    },
     /** The thing `id` as the `index`-th thing bought tonight: the middle of its box in the room and the radius of the ball around it. */
     landing: (id: string, index = 0) => {
       const slot = ACTIVE_PROP_SLOTS[Math.min(Math.max(0, Math.floor(index)), ACTIVE_PROP_SLOTS.length - 1)];
@@ -1514,6 +1523,41 @@ export const buildShopScene = (
     }
   };
 
+  // The struck flare's light, glare, sparks and smoke (world.shop.flare).
+  const flareFx = buildFlareFx(group, TABLE.feltY, cfg);
+
+  // The thing Sal is sliding across the felt (world.shop.serve): one mesh, made when a slide of that thing is first
+  // drawn, placed from the world and the frame alone.
+  let serveMesh: THREE.Group | null = null;
+  let serveMeshItem: string | null = null;
+  const syncServe = (world: Readonly<World>, frame: FrameInfo | undefined, hideForBench: boolean): void => {
+    const serve = hideForBench ? null : world.shop?.serve;
+    const shutter = Number.isFinite(frame?.shutter) ? (frame as FrameInfo).shutter : 0;
+    const pose = servePoseAt(serve, Array.isArray(world.shop?.bought) ? world.shop.bought.length : 0, (Number.isFinite(world.tick) ? world.tick : 0) + shutter, cfg);
+    if (!pose || !serve) {
+      if (serveMesh) serveMesh.visible = false;
+      return;
+    }
+    if (serveMeshItem !== serve.item || !serveMesh) {
+      if (serveMesh) {
+        group.remove(serveMesh);
+        disposeObject3D(serveMesh);
+      }
+      serveMesh = buildShopPropMesh(serve.item as ShopItemId);
+      serveMeshItem = serve.item;
+      if (serveMesh) {
+        serveMesh.name = "shop.serve.sliding";
+        serveMesh.userData.item = serve.item;
+        group.add(serveMesh);
+      }
+    }
+    if (!serveMesh) return;
+    serveMesh.visible = true;
+    serveMesh.position.set(pose.x, TABLE.feltY, pose.z);
+    serveMesh.rotation.set(0, pose.yaw, 0);
+    serveMesh.updateMatrixWorld(true);
+  };
+
   return {
     group,
     cardMesh,
@@ -1561,6 +1605,8 @@ export const buildShopScene = (
         if (showBenchProps) propsGroup.updateMatrixWorld(true);
       }
       syncActiveProps(activeBought, showBenchProps);
+      syncServe(world, _frame, showBenchProps);
+      flareFx.draw(showBenchProps ? ({ ...world, shop: { ...world.shop, flare: null } } as World) : world, _frame);
 
       const hc = benchOverride?.cardPose
         ? null
@@ -1618,8 +1664,22 @@ export const buildShopScene = (
       const effectiveHeldBy =
         benchOverride?.heldBy !== undefined ? benchOverride.heldBy : hc.heldBy;
 
-      if (effectiveHeldBy === "left" || effectiveHeldBy === "right") {
-        // Held in hand: tilt ergonomically toward the player's eyes while clearing fingers, palm, and table rim.
+      const inTheGrip =
+        benchOverride?.heldBy === undefined &&
+        (hc.heldBy === "left" || hc.heldBy === "right") &&
+        world.hands?.[hc.heldBy]?.holds === hc.id;
+      if (inTheGrip) {
+        // The hand has it (src/hands says so, and the table keeps the thing in the grip): the card is drawn
+        // where the thing is, so it is between the fingers and the fingertip of the other hand taps what it shows
+        // (src/shop/touch.ts places it the same way).
+        const safeP = clampInRoomTuple3(hc.p, OPEN_CARD_FELT_POSE.p);
+        const safeQ = sanitizeQuaternionTuple4(hc.q);
+        cardMesh.position.set(safeP[0], safeP[1], safeP[2]);
+        cardMesh.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
+        cardMesh.scale.setScalar(1);
+      } else if (effectiveHeldBy === "left" || effectiveHeldBy === "right") {
+        // Held with no grip to go by (a bench's override, a world made by hand): by the wrist alone, tilted
+        // toward the player's eyes while clearing fingers, palm, and table rim.
         const wrist = world.hands?.[effectiveHeldBy]?.wrist?.p as readonly [number, number, number];
         const eyePos: readonly [number, number, number] = [
           0,
@@ -1668,6 +1728,9 @@ export const buildShopScene = (
         disposeObject3D(mesh);
       }
       spawnedProps.clear();
+      serveMesh = null;
+      serveMeshItem = null;
+      flareFx.dispose();
       disposeObject3D(group);
       // tex is already disposed via cardFaceMat.map inside disposeObject3D(group);
       // only dispose directly if it was detached from cardFaceMat.

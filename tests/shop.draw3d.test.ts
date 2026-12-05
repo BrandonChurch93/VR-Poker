@@ -582,7 +582,7 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     expect(drawer.activePropsGroup.children).toHaveLength(0);
 
     // Buying tonic + boombox spawns 2 distinct 3D prop groups at distinct felt positions
-    world.shop.bought.push({ item: "tonic", tick: 10 }, { item: "boombox", tick: 42 });
+    world.shop.bought.push({ uid: "bought.1", item: "tonic", tick: 10 }, { uid: "bought.2", item: "boombox", tick: 42 });
     drawer.draw(world, frame, state, 120);
     expect(drawer.activePropsGroup.children).toHaveLength(2);
     expect(drawer.activePropsGroup.children[0].name).toBe("shop.prop.tonic");
@@ -603,7 +603,7 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     expect(drawer.activePropsGroup.children).toHaveLength(0);
 
     // Re-spawn one prop and verify full drawer.dispose()
-    world.shop.bought.push({ item: "camera", tick: 100 });
+    world.shop.bought.push({ uid: "bought.1", item: "camera", tick: 100 });
     drawer.draw(world, frame, state, 160);
     expect(drawer.activePropsGroup.children).toHaveLength(1);
 

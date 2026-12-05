@@ -255,7 +255,7 @@ describe("Shop Pass 15: GPU resource disposal audit", () => {
     });
     const engine = createShopEngine({ config });
     const world = makeWorldWithHouseCard();
-    world.shop.bought = SHOP_ITEMS.map((item, i) => ({ item: item.id, tick: 10 + i }));
+    world.shop.bought = SHOP_ITEMS.map((item, i) => ({ uid: `bought.${i + 1}`, item: item.id, tick: 10 + i }));
 
     drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
     expect(drawer.activePropsGroup.children.length).toBe(18);
@@ -291,7 +291,7 @@ describe("Shop Pass 15: GPU resource disposal audit", () => {
     const world = makeWorldWithHouseCard();
 
     // Mount all 18 props.
-    const allBought = SHOP_ITEMS.map((item, i) => ({ item: item.id, tick: 100 + i }));
+    const allBought = SHOP_ITEMS.map((item, i) => ({ uid: `bought.${i + 1}`, item: item.id, tick: 100 + i }));
     world.shop.bought = [...allBought];
     drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
     expect(drawer.activePropsGroup.children.length).toBe(18);
@@ -336,7 +336,7 @@ describe("Shop Pass 15: GPU resource disposal audit", () => {
     const ctx = makeCtx();
     const world = makeWorldWithHouseCard();
     sys.init(world, ctx);
-    world.shop.bought = SHOP_ITEMS.map((item, i) => ({ item: item.id, tick: 200 + i }));
+    world.shop.bought = SHOP_ITEMS.map((item, i) => ({ uid: `bought.${i + 1}`, item: item.id, tick: 200 + i }));
 
     const tiers: Stage["tier"][] = ["rough", "film", "rough", "film"];
     const stage = makeStage("rough");

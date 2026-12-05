@@ -130,7 +130,7 @@ describe("Shop Pass 14 — 18-item ACTIVE_PROP_SLOTS clearance audit", () => {
       const stage = makeStage();
       const drawer = buildShopScene(stage, makeCtx());
       const world = emptyWorld(config, config.seed, "capture", "hand.before-draw");
-      world.shop.bought = ids.map((item, idx) => ({ item, tick: 100 + idx }));
+      world.shop.bought = ids.map((item, idx) => ({ uid: `bought.${idx + 1}`, item, tick: 100 + idx }));
 
       const state: HouseCardState = {
         open: true,

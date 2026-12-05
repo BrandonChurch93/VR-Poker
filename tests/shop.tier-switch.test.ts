@@ -236,7 +236,7 @@ const makeWorldWithAll18Props = (opts?: {
     data: {},
   });
   SHOP_ITEMS.forEach((item, idx) => {
-    w.shop.bought.push({ item: item.id, tick: 10 + idx });
+    w.shop.bought.push({ uid: `bought.${idx + 1}`, item: item.id, tick: 10 + idx });
     const slot = ACTIVE_PROP_SLOTS[idx];
     w.things.list.push({
       id: `prop.${item.id}`,
@@ -413,7 +413,10 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
         expect(snap.geometries.size).toBeGreaterThanOrEqual(19);
         expect(snap.materials.size).toBeGreaterThanOrEqual(20);
         // 1 House Card CanvasTexture + 5 prop procedural CanvasTextures (tonic, extinguisher, whiskey_bottle, beer, dice)
-        expect(snap.textures.size).toBe(6);
+        // + the 2 pictures of the flare's pieces (src/shop/flare3d.ts: its soft spot and its smoke), which are in
+        // the scene from the build on so that striking a flare makes nothing new.
+        expect(snap.textures.size).toBe(8);
+        expect([...snap.textures].map((t) => t.name).filter((n) => n.startsWith("shop.flare.")).sort()).toEqual(["shop.flare.smoke", "shop.flare.spot"]);
 
         // Teardown this cycle
         drawer.dispose();
@@ -487,7 +490,7 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
       sys.init(world, ctx);
       sys.step(world, emptyInputs(["shop.card.pick"]), 1, ctx);
       // Restore all 18 bought props on world.shop.bought so every build spawns all 18 props
-      world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ item: item.id, tick: 10 + idx }));
+      world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ uid: `bought.${idx + 1}`, item: item.id, tick: 10 + idx }));
 
       const stage = makeStage("film");
       let prevSnap: ResourceSnapshot | null = null;
@@ -514,7 +517,7 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
         expect(activeProps.children.length).toBe(18);
 
         prevSnap = collectResources(shopGroup);
-        expect(prevSnap.textures.size).toBe(6);
+        expect(prevSnap.textures.size).toBe(8);
       }
 
       // Overlapping concurrent tier-switch builds (film superseded by rough) leak 0 resources
@@ -536,7 +539,7 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
 
       sys.draw!(world, makeFrame("rough", 99));
       const finalSnap = collectResources(overlapStageB.root);
-      expect(finalSnap.textures.size).toBe(6);
+      expect(finalSnap.textures.size).toBe(8);
 
       // Teardown + double-dispose + post-dispose draw()
       sys.dispose();

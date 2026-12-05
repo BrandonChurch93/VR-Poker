@@ -47,8 +47,12 @@ describe("the shop's gags", () => {
       expect(preset.reached).toBeUndefined();
       expect(preset.memory?.nightsPlayed).toBeGreaterThan(0);
     }
-    // 18 things, 107 other events
-    expect(Object.keys(gamePresets).filter((n) => n.startsWith("shop.")).length).toBe(18);
+    // 18 things, 107 other events. The other presets under `shop.` are the card's plays by hand (`shop.card.<play>`,
+    // src/shop/cardhands.ts), and there is nothing else under it.
+    const underShop = Object.keys(gamePresets).filter((n) => n.startsWith("shop."));
+    expect(underShop.filter((n) => !n.startsWith("shop.card.")).sort()).toEqual(SHOP_ITEMS.map((it) => `shop.${it.id}`).sort());
+    expect(underShop.filter((n) => !n.startsWith("shop.card.")).length).toBe(18);
+    expect(underShop.filter((n) => n.startsWith("shop.card.")).sort()).toEqual(["shop.card.held", "shop.card.in-hand", "shop.card.where-it-lies"]);
     expect(Object.keys(gamePresets).filter((n) => n.startsWith("gag.")).length).toBe(107);
   });
 
