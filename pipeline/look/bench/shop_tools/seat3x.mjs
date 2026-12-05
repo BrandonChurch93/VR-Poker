@@ -7,6 +7,9 @@
 // --aim-at gives the place the second picture is aimed at, in metres, instead of the middle this tool reads: for a
 // pair of two commits whose shapes are cut differently, where the middle of the shapes' boxes is not the same
 // place to the last decimal (give the `camera.aim` of the first picture's record, so both look at one place).
+// --aim-from <folder> (with --only 3x) reads that place for each thing from the record of a picture already
+// taken, <folder>/<name>_3x_rough.png.record.json (or _film), and draws the one picture alone: without it the
+// tool draws a still first to read where the things are, which on the film tier is minutes a thing.
 // With --aim things the second picture is aimed at the middle of the bought things the shop draws (the seen shapes
 // under shop.active.props) on that frame, e.g. --preset shop.camera --frame 560 --aim things --name camera.
 // The frame is the one the join's draw count stands on (pipeline/look/bench/whole_game_join1/drawlines.mjs):
@@ -17,7 +20,7 @@
 // with the full commit, the camera, and every mesh under shop.scene as the page holds it (how many materials,
 // whether it is seen, whether it casts a shadow).
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { args, openPage, pngOf, now, seconds, writeRecord } from "../../../../tools/lib/page.mjs";
 import { root, config } from "../../../../tools/lib/paths.mjs";
@@ -46,6 +49,17 @@ HAND = RUNS[0].preset;
 const AIM_AT_FLAG = a.flag("aim-at", "");
 const AIM_AT = AIM_AT_FLAG ? AIM_AT_FLAG.split(",").map(Number) : null;
 if (AIM_AT && (AIM_AT.length !== 3 || AIM_AT.some((n) => !Number.isFinite(n)))) { console.error("seat3x.mjs: --aim-at is <x>,<y>,<z> in metres"); process.exit(2); }
+const AIM_FROM = a.flag("aim-from", "");
+if (AIM_FROM && (ONLY !== "3x" || AIM_AT)) { console.error("seat3x.mjs: --aim-from goes with --only 3x and without --aim-at"); process.exit(2); }
+const aimFrom = (name) => {
+  for (const t of ["rough", "film"]) {
+    const file = join(AIM_FROM, `${name}_3x_${t}.png.record.json`);
+    if (!existsSync(file)) continue;
+    const r = JSON.parse(readFileSync(file, "utf8"));
+    if (r && r.camera && Array.isArray(r.camera.aim) && r.camera.aim.length === 3 && r.camera.aim.every((n) => Number.isFinite(n)) && r.target) return { aim: r.camera.aim, target: r.target, record: `${name}_3x_${t}.png.record.json`, commit: r.commit };
+  }
+  return null;
+};
 if (!Number.isInteger(FRAME) || FRAME < 0 || !["card", "things"].includes(AIM) || !["", "seat", "3x"].includes(ONLY)) { console.error("seat3x.mjs: --frame is a whole number, --aim is card or things, --only is seat or 3x"); process.exit(2); }
 // room.v1 as src/scenes/room/views.ts gives it: the eye place and the upright field of view.
 const EYE = [0, 1.2, 0.9];
@@ -132,7 +146,11 @@ try {
   }, { preset: HAND, seed: cfg.seed });
   // The page's shop as it is on the frame: read after a still has been drawn (the seat's own, kept or not).
   let shop;
-  if (ONLY === "3x") {
+  const given = AIM_FROM ? aimFrom(NAME) : null;
+  if (AIM_FROM && !given) { console.error(`seat3x.mjs: no record with a camera.aim for ${NAME} in ${AIM_FROM}`); code = 1; continue; }
+  if (given) {
+    shop = { meshes: [], card: given.target, things: given.target };
+  } else if (ONLY === "3x") {
     await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME });
     shop = await shopOf();
   } else {
@@ -144,9 +162,10 @@ try {
     code = 1;
   } else {
     if (ONLY !== "seat") {
-      const camera = { place: EYE, aim: AIM_AT ?? target.at, fov: fov3, ...(AIM_AT ? { aimGiven: true } : {}) };
+      const camera = { place: EYE, aim: given ? given.aim : AIM_AT ?? target.at, fov: fov3, ...(AIM_AT || given ? { aimGiven: true } : {}), ...(given ? { aimFrom: { record: given.record, commit: given.commit } } : {}) };
       await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), camera);
-      await save(AIM === "things" ? "3x" : "card_3x", { view: "free camera", camera, times: TIMES, aim: AIM, target }, () => page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME }));
+      const drawn = await save(AIM === "things" ? "3x" : "card_3x", { view: "free camera", camera, times: TIMES, aim: AIM, target }, () => page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME }));
+      if (given) shop = drawn;
       await page.evaluate(() => window.vrPoker.setCamera(null));
     }
     console.log(`${AIM === "things" ? "the bought things' middle" : "the card's middle"} at ${target.at.map((v) => v.toFixed(4)).join(", ")}; size ${target.size.map((v) => v.toFixed(4)).join(" x ")} m`);
