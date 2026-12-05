@@ -1208,6 +1208,12 @@ lap("the nape " + json.dumps(REC["nape"]))
 # the neck's front under it is stretched down to where the ring begins, which does not move.
 JU = J["underEdge"]
 ue = np.array(JU["line"], dtype=float) * 1e-3                        # [y, z] from the eye middle
+CB = J["chinBottom"]                                                 # F2 and P2: the chin ends lower than it was built
+yy, zz = V[:, 1] - meN[1], V[:, 2] - meN[2]
+dzc = -CB["dropM"] * smooth(CB["startZM"], CB["bottomZM"], zz) * smooth(CB["fadeYM"][1], CB["fadeYM"][0], yy) * smooth(CB["halfWidthM"], 0.0, np.abs(V[:, 0])) * skin
+V[:, 2] += dzc
+REC["chinBottom"] = {"pointsMoved": int((dzc < -5e-5).sum()), "largestDropMm": round(float(-dzc.min()) * 1000, 1)}
+lap("the chin's bottom " + json.dumps(REC["chinBottom"]))
 yy, zz = V[:, 1] - meN[1], V[:, 2] - meN[2]
 yb = np.arange(-0.020, JU["floorUntilYM"] + 1e-6, 0.004)
 midj = skin & (np.abs(V[:, 0]) < 0.008) & (zz < -0.150)
