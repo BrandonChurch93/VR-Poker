@@ -459,3 +459,25 @@ Code `09b41634da94c95a34cc9e04e7661f644dc05f1a`. Proofs in `pipeline/look/bench/
   pixels that differ by more than 8 levels / more than 24 / the largest difference: glass alone 2,964 / 1,838 /
   140; whiskey alone 3,961 / 192 / 81; bottle alone 3,126 / 1,368 / 179; ashtray alone 2,300 / 1,764 / 122;
   all four 12,382 / 5,170 / 179. All four stay drawn twice.
+
+## Pass 28 (Dec 5, 2026): the tumbler's taper, lip and base; the whiskey's top (B598, 2; B659, 2)
+
+Code `0ad028126f7465db72e886453b2dc2560ed5e0c3`. Proofs in `pipeline/look/bench/table_pass28/` (the build LEFT, V1 RIGHT,
+both at 3x; `seat_film.jpg`, `seat_rough.jpg` the whole view).
+
+- What changed: the glass's foot 0.034 -> 0.0316 m radius (0.81 of the rim in the file; 396 rough and 704 film
+  triangles a glass, unchanged); the lip 4.6 mm across; the solid base painted warm with two rows of bright points;
+  thick and painted glass lit as a level top (`GlassLook.through`); the whiskey's top and line lit more; a leaning
+  glass's plain column 0.39 of its width.
+- MEASURED on `pair_glass_film_3x.jpg` as drawn, the build beside V1: rim 423 px wide (V1 475); height 604 (V1 670);
+  height over width 1.43 (V1 1.41). The foot's left side is behind the player's hand in this view, so the foot's
+  width is not read on the pair; worked out from the file and the view it is 0.79 of the rim (V1 0.77; before 0.87).
+- MEASURED colours on the pairs, film / rough / V1: top of the whiskey (127,69,27) / (128,70,27) / (138,81,36),
+  before (83,31,18); the whiskey's side (101,45,21) / (120,55,26) / (107,49,15); the base strip mean (144,76,24) /
+  (163,93,33) / (164,110,75), its brightest tenth from (198,111,34) / (217,135,51) / (248,212,162), near-white
+  pixels 0 / 0 / 2.9 in 100; the glass over the whiskey where felt is behind (94,105,67) / (93,103,66) /
+  (110,116,81); the near rim (86,102,62) / (90,106,65) / (112,120,83).
+- Still differs from V1: the base has no white points (V1 2.9 in 100) and less blue; the rim is 26 levels darker;
+  the glass is 52 px narrower and 66 px shorter on the pair (the table's size, settled difference S1); where the
+  bottle stands behind the glass the wall reads brown (the bottle seen through it, not a film on the glass); the
+  rough tier's whiskey side is 19 levels redder than film's.
