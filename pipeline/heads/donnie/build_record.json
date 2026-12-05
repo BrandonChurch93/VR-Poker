@@ -119,11 +119,15 @@
    ],
    "browDownLeft": [
     "the scowl's brow: its inner end goes down and a little in (the template takes the outer end down and in instead; F3 scowl)",
-    "the scowl's brow: its outer end keeps its height and its place"
+    "the scowl's brow: its outer end keeps its height and its place",
+    "the scowl's furrow: an upright groove between the brows on each side of the middle, the skin over the brow's inner end bunched beside it (F3 scowl)",
+    "the scowl's crease across the root of the nose"
    ],
    "browDownRight": [
     "the scowl's brow: its inner end goes down and a little in (the template takes the outer end down and in instead; F3 scowl)",
-    "the scowl's brow: its outer end keeps its height and its place"
+    "the scowl's brow: its outer end keeps its height and its place",
+    "the scowl's furrow: an upright groove between the brows on each side of the middle, the skin over the brow's inner end bunched beside it (F3 scowl)",
+    "the scowl's crease across the root of the nose"
    ],
    "mouthSmileLeft": [
     "the laugh's one fold: from the wing of the nose out and down past the corner of the mouth, the cheek standing over it (F3 laugh)"
@@ -142,6 +146,16 @@
     "skinPointsWithinOneWidthOfTheLine": 57,
     "deepestAtAPointMm": 0.7,
     "cheekFurthestForwardAtAPointMm": 6.49
+   },
+   "browDownLeft": {
+    "skinPointsWithinOneWidthOfTheLine": 5,
+    "deepestAtAPointMm": 2.67,
+    "cheekFurthestForwardAtAPointMm": -0.0
+   },
+   "browDownRight": {
+    "skinPointsWithinOneWidthOfTheLine": 5,
+    "deepestAtAPointMm": 2.67,
+    "cheekFurthestForwardAtAPointMm": -0.0
    }
   },
   "lidsSeam": {
@@ -608,19 +622,19 @@
   },
   "browDownLeft": {
    "worstStretch": 3.455,
-   "worstSqueeze": 0.226,
-   "stretch99": 1.4,
-   "squeeze01": 0.678,
-   "stretchedShare": 0.0219,
-   "squeezedShare": 0.0291
+   "worstSqueeze": 0.228,
+   "stretch99": 1.424,
+   "squeeze01": 0.695,
+   "stretchedShare": 0.0234,
+   "squeezedShare": 0.0277
   },
   "browDownRight": {
    "worstStretch": 3.423,
-   "worstSqueeze": 0.21,
-   "stretch99": 1.403,
-   "squeeze01": 0.678,
-   "stretchedShare": 0.0219,
-   "squeezedShare": 0.0289
+   "worstSqueeze": 0.211,
+   "stretch99": 1.431,
+   "squeeze01": 0.695,
+   "stretchedShare": 0.0236,
+   "squeezedShare": 0.0275
   },
   "browInnerUp": {
    "worstStretch": 1.73,
@@ -1355,7 +1369,7 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2851008,
+  "bytes": 2851004,
   "blenderPoints": {
    "head": 4789,
    "teeth_upper": 293,
