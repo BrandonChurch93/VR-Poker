@@ -6,6 +6,8 @@ Reads the raw generated mesh named in fit.json, puts it in the fit's frame (glb 
 metres, feet on y = 0), cuts it at the collar plane (through the nape and the notch under the chin) and at the two
 cuff planes (square to the arm at the cuff's end), drops every loose piece but the largest, and thins it to the
 asked number of triangles (the part under the table top is thinned first). Writes points and triangles as .npz.
+If the file has a UV layer, the cut and the thinning carry it (Blender interpolates it a triangle corner) and the .npz
+also holds `uv`: one pair a triangle corner, in the file's own convention (v down).
 """
 import bpy, bmesh, sys, json
 import numpy as np
@@ -24,10 +26,23 @@ for o in obs: o.select_set(True)
 bpy.context.view_layer.objects.active = obs[0]
 if len(obs) > 1: bpy.ops.object.join()
 ob = bpy.context.view_layer.objects.active
-bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM"); bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+# a delivered rig is not used (the men keep the game's skeleton and its performances): the mesh is taken as it stands
+# in the file, its bone modifier, bone groups, shape keys and clips dropped, the bones themselves deleted
+dropped = dict(armatures=[o.name for o in bpy.context.scene.objects if o.type == "ARMATURE"], boneGroups=len(ob.vertex_groups), shapeKeys=len(ob.data.shape_keys.key_blocks) if ob.data.shape_keys else 0, clips=len(bpy.data.actions))
+bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
+for md in list(ob.modifiers): ob.modifiers.remove(md)
+ob.vertex_groups.clear()
+if ob.data.shape_keys: ob.shape_key_clear()
+ob.animation_data_clear()
+for o in [o for o in bpy.context.scene.objects if o.type != "MESH"]: bpy.data.objects.remove(o, do_unlink=True)
+if dropped["armatures"] or dropped["boneGroups"] or dropped["shapeKeys"] or dropped["clips"]: print("PREP dropped the file's own rig:", json.dumps(dropped))
+bpy.ops.object.select_all(action="DESELECT"); ob.select_set(True); bpy.context.view_layer.objects.active = ob
+bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 me = ob.data
 n = len(me.vertices); co = np.empty(n * 3, np.float32); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3).astype(np.float64)
 g = np.stack([co[:, 0], co[:, 2], -co[:, 1]], 1)        # Blender -> glb frame
+M = np.array((fit.get("turn") or {}).get("matrix", np.eye(3)))        # a file with another axis up: the fit's turn into our frame
+if not (M == np.eye(3)).all(): g = g @ M.T.astype(np.float64); print("PREP turned into our frame:", fit["turn"]["upAxisInFile"], "up in the file")
 g *= fit["scale"]; g[:, 1] -= g[:, 1].min(); g[:, 0] *= fit["widen"]; g[:, 0] += fit["shift_x"]; g[:, 2] += fit["shift_z"]
 co = np.stack([g[:, 0], -g[:, 2], g[:, 1]], 1)
 me.vertices.foreach_set("co", co.astype(np.float32).ravel()); me.update()
@@ -75,6 +90,12 @@ for path, tris in outs:
     # sorted by x, y, z; each triangle turned so its lowest point comes first; triangles sorted
     order = np.lexsort((v[:, 2], v[:, 1], v[:, 0])); back = np.empty(nv, np.int64); back[order] = np.arange(nv); v = v[order]; f = back[f]
     k = f.argmin(1); f = np.stack([np.take_along_axis(f, ((k + i) % 3)[:, None], 1)[:, 0] for i in range(3)], 1)
-    f = f[np.lexsort((f[:, 2], f[:, 1], f[:, 0]))]
-    np.savez(path, v=v, f=f.astype(np.int32))
-    print("PREP", path, "points", nv, "triangles", nt, "asked", tris, "from", now)
+    o = np.lexsort((f[:, 2], f[:, 1], f[:, 0])); f = f[o]
+    if me.uv_layers.active is None:
+        np.savez(path, v=v, f=f.astype(np.int32)); uvn = "no UV layer in the file"
+    else:        # the file's own UV, a triangle corner, turned and sorted with its triangle
+        luv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers.active.data.foreach_get("uv", luv); luv = luv.reshape(-1, 2).astype(np.float64)
+        tl = np.empty(nt * 3, np.int32); me.loop_triangles.foreach_get("loops", tl); uv = luv[tl.reshape(-1, 3)]; uv[..., 1] = 1.0 - uv[..., 1]
+        rows = np.arange(nt); uv = np.stack([uv[rows, (k + i) % 3] for i in range(3)], 1)[o]
+        np.savez(path, v=v, f=f.astype(np.int32), uv=uv); uvn = "UV layer '%s' carried" % me.uv_layers.active.name
+    print("PREP", path, "points", nv, "triangles", nt, "asked", tris, "from", now, "|", uvn)

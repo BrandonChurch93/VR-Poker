@@ -38,7 +38,13 @@ one() { # $1 = folder
 one "$OUT"; one "$OUT/again"
 for t in film rough; do
   a=$(sha256sum < "$OUT/$MAN-body.gen.$t.glb" | cut -d' ' -f1); b=$(sha256sum < "$OUT/again/$MAN-body.gen.$t.glb" | cut -d' ' -f1)
-  echo "$t: $(stat -c %s "$OUT/$MAN-body.gen.$t.glb") bytes  sha256 $a  second build $([ "$a" = "$b" ] && echo SAME || echo DIFFERENT:$b)"
+  n=$(stat -c %s "$OUT/$MAN-body.gen.$t.glb"); [ "$n" -le 10000000 ] || OVERBYTES=1
+  echo "$t: $n bytes  sha256 $a  second build $([ "$a" = "$b" ] && echo SAME || echo DIFFERENT:$b)  against repo.hostedFileMaxMb 10 (10,000,000 bytes): $([ "$n" -le 10000000 ] && echo under by $((10000000 - n)) || echo OVER by $((n - 10000000)))"
+  python3 - "$OUT/record.$t.json" "$t" <<'P'
+import json, sys; x = json.load(open(sys.argv[1]))["texture"]; o = x.get("otherMaps") or {}
+pages = {v["sharedPage"]: (k, v) for k, v in o.items()}
+print(f"  {sys.argv[2]} colour: {x['kind']}; images in the file {x.get('images', 1)}: base colour {x['px'][0]}x{x['px'][1]} {x['bytes']:,} bytes" + "".join(f"; {'+'.join(k for k, v in o.items() if v['sharedPage'] == sp)} {v['px'][0]}x{v['px'][1]} {v['bytes']:,} bytes" for sp, (_, v) in pages.items()) + (f"; not carried: {x['notCarried']}" if x.get("notCarried") else ""))
+P
 done
 python3 - "$OUT/record.film.json" <<'P'
 import json, sys; r = json.load(open(sys.argv[1])); b = r.get("budget") or {}
@@ -46,3 +52,4 @@ if b.get("triangles"):
     print(f"film body: {r['trianglesTotal']} triangles against the budget of {b['triangles']}: {'within' if b['within'] else 'OVER'}")
     sys.exit(0 if b["within"] else 3)
 P
+[ -z "${OVERBYTES:-}" ] || { echo "a trial file is over 10,000,000 bytes"; exit 4; }

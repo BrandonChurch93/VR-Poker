@@ -15,7 +15,7 @@ bytes is never committed, its sha256 and size are recorded (STATED: the lane's r
 |---|---|---|
 | 1 | `check_arrival.py <man> [file]` | bytes and sha256; generator named in the file; compression; meshes, primitives; its own rig and clips; triangles, points in the file and one per place; triangles with no area; pieces and their sizes; open edges, edges shared by over 2 triangles; box min, max, size, height; up axis and which way the toes point; scale to our standing height; images with their sizes; each material's maps; arms clear of the trunk (rows with arm, gap, trunk, gap, arm), the gaps; legs apart, crotch height; head in one piece with the body; layers of surface in the mouth box. A STOP (compressed geometry, arms not clear, legs joined) ends the run. |
 | 1b | `check_arrival.py <man> --head [file]` | the head file, if one came: the same file, mesh, box and texture numbers; a guess at which way the face points; open edges under the neck; the mouth box. No stance, no scale. Nothing is built from it. |
-| 2 | `build_body.sh <man>` | fit to our skeleton, reduction to the film and rough targets, bind; each file built twice and the two compared by sha256; triangles a mesh; bytes; that the skeleton and every performance are the same as the base file's. |
+| 2 | `build_body.sh <man>` | turn into our frame if another axis is up; the file's own rig dropped; fit to our skeleton, reduction to the film and rough targets, bind; each file built twice and the two compared by sha256; triangles a mesh; bytes against 10,000,000; which colour each file has (the file's own images on its own UV, or projected) with each image's size and bytes; that the skeleton and every performance are the same as the base file's. |
 | 3 | `measure_body.py` | every performance, every step: sleeve in trunk, sleeve in thigh, hand in trunk, hand in hand, hand in head, cloth and skin through the table (worst depth, how many performances over 5 mm); cloth stretch a bone, and the generated cloth's alone. `QUICK=N` plays every Nth step (a look, not a record). |
 | 4 | `capture_seat.mjs` | the seat still from the player's eye (film, 2720 x 1530) and its plate. Only for a man whose row in `men.json` says `seatScene` (today Sal), only from a commit with no uncommitted change. `SEAT=0` skips it. |
 | 5 | `seat_metrics.py` | the widths on rows 700/760/820/840 against V1's spans and the six colour patch distances of Pass 1. |
@@ -43,29 +43,77 @@ replaces at start) and in the scripts that made the derived inputs and Pass 1's 
 - MEASURED on the stand-in only: every number in `pipeline/look/bench/generated_men_pass2/`. A delivered mesh has its
   own folds, its own sleeve length and its own collar; the numbers are measured again on it.
 
+## What is written for a delivered file and tested on test files only
+
+No delivered file has been seen here. The test files are made by `make_uv_test.py` from the Hunyuan3D-2mv stand-in
+(stand-in, never shipped; Tencent Hunyuan 3D 2.0 Community License): thinned to 150,000 triangles, given a UV layout,
+a base colour image that is a code of place, a made-up normal image and a made-up roughness/metal/occlusion image.
+One command runs all of it: `bash pipeline/generated/test_carry.sh`. Its numbers are in
+`pipeline/look/bench/generated_men_pass3/`.
+
+1. The file's own UV and images (lead, B363 3a). `prep_mesh.py` carries the UV through the cuts and the reduction;
+   `bind_body.py` writes the file's base colour image into our file on the file's own UV (points are split at the
+   seams), and the normal, metal-roughness and occlusion images each on a page of their own (`GEN_MAPS` names which;
+   an image two maps share stays one image; a map smaller than the page is not blown up). Film pages 2048 x 2048,
+   rough pages 1024 x 1024, JPEG. The build prints each file's images, their sizes and bytes, and the file's bytes
+   against 10,000,000 (`repo.hostedFileMaxMb` 10); over that it exits 4. `GEN_COLOUR=projected` forces the old
+   projected colour. MEASURED on the test file only: film 3 images, rough 3 images, both files under 10,000,000
+   bytes; colour off along the surface at the film body's points median 0.73 mm, 0.9 % of points over 10 mm (3.3 %
+   of the points on seams). UNKNOWN: the bytes of a real delivered image (the made-up normal and roughness images are
+   smooth and pack small; a photographic normal map packs larger), whether a delivered file has one material and one
+   UV set (only that case is carried: more than one image a map, or a second UV set, falls back to projected colour
+   and the record's `texture.fileOwn` says why), emissive and other maps (named in `notCarried`, not written).
+2. Another axis up (B363 3b). `turn.py` reads which way the man stands from the mesh alone (up = the box's longest
+   axis; feet = the end with two-leg rows; front = the toes) and gives a whole-number rotation, never a mirror. The
+   arrival check, the fit and the reduction use it; `fit.json` records it under `turn`. MEASURED on the test file
+   written with x up and with z up: the fit's joints within 0.03 mm of the y-up fit's; the built points within
+   0.03 mm (x) and 0.7 mm (z) of the y-up build's surface at the 99th percentile, the z-up file's worst 18 mm (film)
+   and 28 mm (rough) at the hips and thigh tops, under 0.8 % of points over 1 mm. The files are not the same bytes:
+   the turn rounds the numbers differently and the reduction then takes some other edges. UNKNOWN: a file that
+   stands at an angle that is not a quarter turn, a man who is not in the A-pose (arm span over height), a file
+   whose feet end cannot be told (the record says so and takes the low end).
+3. A rig of the file's own (B363 3b). The arrival check records its bones (count, first names) and clips;
+   `prep_mesh.py` deletes the armature, the bone groups, the shape keys and the clips before anything is read, and
+   prints what it dropped. A delivered rig is not used. Why (STATED, lead): the men keep the game's skeleton and its
+   143 performances; the bind here puts the delivered surface on that skeleton. MEASURED on the test file with 3
+   bones and one clip of its own: its two built files are the same bytes as the files built from the same mesh with
+   no rig. UNKNOWN: a delivered file whose rig holds the mesh in a pose other than the file's rest (the mesh is read
+   as the file stores it, at rest).
+4. Long triangles. The fit reads outlines from rows of points 8 mm tall. A file thinned to long triangles leaves rows
+   with no point of the back in them: MEASURED on the z-up test file before the change, the collar cut landed 28 cm
+   too low while the same mesh with y up read right, by a rounding of 0.00000007 m. Now every triangle with an edge
+   over 8 mm gets sample points no more than 4 mm apart for the fit's readings (`fit.json` `longTriangles`). The
+   stand-in has no such triangle (longest edge 6.87 mm) and its two files are the same bytes as Pass 2's record.
+
 ## What is not built yet (said before the file comes)
 
-1. The file's own texture. STATED: Tripo delivers base colour (and, at the higher settings, normal and
-   roughness/metallic maps) on its own UV layout. Today `prep_mesh.py` drops UV and `bind_body.py` projects colour
-   from the derived working inputs (front and back A-pose pictures; derived working input, lead, Dec 4, 3:00 PM MT).
-   Carrying the file's UV through the reduction and writing its images into our file is not written. Until it is,
-   a delivered body is shown with projected colour and the record says so. The arrival check prints what maps came.
-2. Vince and Donnie on their own base. MEASURED: Sal's stand-in pushed through Vince's and Donnie's base files as a
+1. Vince and Donnie on their own base. MEASURED: Sal's stand-in pushed through Vince's and Donnie's base files as a
    plumbing test (no generator run, 3 tries) reads their tables without error up to the bind and then fails: the fit
    finds a lower-trunk stretch of 0.50 on Vince and no elbow for Donnie's right forearm. UNKNOWN whether their own
-   mesh goes through; it is the first thing run when one arrives.
-3. A seat still of Vince or Donnie. STATED: the seat scene at `agent/blender-sal 2a7d9c65` has a built head for Sal
+   mesh goes through; it is the first thing run when one arrives. STATED (lead, B363 5): nothing more with Sal's
+   stand-in through their bases.
+2. A seat still of Vince or Donnie. STATED: the seat scene at `agent/blender-sal 2a7d9c65` has a built head for Sal
    only. Steps 4 and 5 are skipped for the other two and the run says so.
-4. A delivered head. STATED (lead, Dec 4, 3:01 PM MT): "the head is ours". Step 1b checks and records a head file;
-   this lane builds nothing from it. STATED by the head unit (`/root/head_try2_depth_six`, Dec 4, 5:32 PM MT; not
-   run here): `pipeline/heads/sal/wrap_head_to_target.py` on `agent/blender-look` `d10e27b8` wraps our head (27,680
-   points, 68 shape keys) to a target head file and was tried on this lane's shape-only head trial in
-   `trial/sal_head/`. UNKNOWN here: its result on a Tripo head, and who runs it on arrival (the lead's call).
-5. Axes. MEASURED on the stand-in: up is y and the toes point to +z, as our files. A file with another up axis or
-   front is named by the arrival check; the turn before the fit is not written (the fit asserts and stops).
-6. A file with several pieces (hair, props, loose shells). The arrival check counts them; the fit takes the largest
+3. A delivered head. STATED (lead, B363 3c): a delivered head file goes through the head unit's wrap tool
+   (`pipeline/heads/sal/wrap_head_to_target.py` on `agent/blender-look`, `d10e27b8` when last named), not through a
+   second fit of this lane's. Until the lead sends the commit at which the head unit's Step 5 is proved, step 1b
+   only checks and records a head file; nothing is built from it.
+4. A file with several pieces (hair, props, loose shells). The arrival check counts them; the fit takes the largest
    piece's outline as the man's. UNKNOWN what a delivered file holds.
-7. Geometry compression (Draco, meshopt). The reader cannot open it: STOP, ask for an export without compression.
+5. Geometry compression (Draco, meshopt). The reader cannot open it: STOP, ask for an export without compression.
+6. Texture compression (KTX2/Basis, WebP) in a delivered file. UNKNOWN whether the image reader opens them; the
+   arrival check prints each image's type.
+
+## To measure first on the first delivered file (lead, B363 1 and 2)
+
+- The stand-in's list, each against the hand-built body with the same script: chest stretch (stand-in +31 %), upper
+  arm stretch (+15 % and +12 %), row 760 of the seat still (+12.5 % against V1's span), sleeve in trunk (0.8 cm
+  deeper), how much of the shirt front the generated cloth covers, the colour under the chin, the shoulder tops,
+  whether the waistcoat reads darker than the jacket. The stand-in's numbers are not a delivered file's.
+- The shoulder caps both ways in one sheet: `GEN_BALL=1` (the default) and `GEN_BALL=0`, each with its stretch
+  numbers and row 700. STATED (lead): no choice is made on a stand-in; the blind pair's reviewer sees both.
+- The blind pair (delivered body against the hand-built one, same framing, key outside `blind/`): not made before
+  the first delivered body.
 
 ## Rules that stand
 

@@ -14,6 +14,7 @@ rigged hands, wrists and neck) and <man>_ring. Added: one skinned mesh <man>_gen
   colour   PROJECTED, NOT GENERATED: the derived front picture is thrown on the faces that look forward, the derived
            back picture on the rest, straight along the depth. The pictures' painted light is kept as it is.
 """
+import base64
 import sys, os, json, io, hashlib
 import numpy as np
 from PIL import Image
@@ -113,6 +114,31 @@ def picture(path, half_w, h):
     idx = ndimage.distance_transform_edt(~a_in, return_distances=False, return_indices=True)
     rgb = im[..., :3][idx[0], idx[1]][r0:r1, c0:c1]
     return np.array(Image.fromarray(rgb).resize((half_w, h), Image.LANCZOS)), (int(c0), int(c1), int(r0), int(r1))
+
+def own_images(raw_path):
+    """The delivered file's own maps: (dict kind -> PIL image, record). A map is carried only where every material of
+    the file names the same one image for it (one UV layout, one picture); otherwise the record says why not."""
+    g = Glb(raw_path); j = g.j; mats = j.get("materials", []); rec = dict(materials=len(mats), images=len(j.get("images", []))); out = {}
+    def image(ti):
+        im = j["images"][j["textures"][ti]["source"]]
+        if "bufferView" in im:
+            bv = j["bufferViews"][im["bufferView"]]; data = bytes(g.bin[bv.get("byteOffset", 0):bv.get("byteOffset", 0) + bv["byteLength"]])
+        elif im.get("uri", "").startswith("data:"): data = base64.b64decode(im["uri"].split(",", 1)[1])
+        else: data = open(os.path.join(os.path.dirname(raw_path), im["uri"]), "rb").read()
+        return Image.open(io.BytesIO(data)), im.get("mimeType") or im.get("uri", "")[:20], len(data)
+    for kind, get in (("baseColor", lambda m: m.get("pbrMetallicRoughness", {}).get("baseColorTexture")), ("normal", lambda m: m.get("normalTexture")),
+                      ("metallicRoughness", lambda m: m.get("pbrMetallicRoughness", {}).get("metallicRoughnessTexture")), ("occlusion", lambda m: m.get("occlusionTexture")), ("emissive", lambda m: m.get("emissiveTexture"))):
+        refs = [get(m) for m in mats]; have = [r for r in refs if r]
+        if not have: continue
+        srcs = {j["textures"][r["index"]]["source"] for r in have}; sets = {r.get("texCoord", 0) for r in have}
+        if len(srcs) != 1 or len(have) != len(mats) or sets != {0}:
+            rec[kind] = dict(carried=False, why=f"{len(srcs)} images over {len(have)} of {len(mats)} materials, UV sets {sorted(sets)}: this path carries one image on UV set 0 shared by every material"); continue
+        im, mime, n = image(have[0]["index"]); out[kind] = im; rec[kind] = dict(px=list(im.size), mime=mime, bytes=n, mode=im.mode, imageIndex=int(next(iter(srcs))))
+        if kind == "normal": rec[kind]["scale"] = have[0].get("scale", 1.0)
+        if kind == "occlusion": rec[kind]["strength"] = have[0].get("strength", 1.0)
+    pm = [m.get("pbrMetallicRoughness", {}) for m in mats]
+    rec["factors"] = dict(metallic=sorted({float(x.get("metallicFactor", 1.0)) for x in pm}), roughness=sorted({float(x.get("roughnessFactor", 1.0)) for x in pm}), baseColor=[x.get("baseColorFactor") for x in pm if x.get("baseColorFactor")])
+    return out, rec
 
 def loops(f):
     """boundary loops of a triangle mesh: lists of point indices in order"""
@@ -365,15 +391,40 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     Wg /= Wg.sum(1, keepdims=True)        # a point no triangle uses has no neighbours and would lose its weights round by round
     top = np.argsort(-Wg, 1)[:, :4]; tw = np.take_along_axis(Wg, top, 1); tw[tw < 0.01] = 0; tw /= tw.sum(1, keepdims=True)
     top[tw == 0] = 0
-    # --- colour: front picture on forward faces, back picture on the rest
-    half = tex // 2
-    fimg, fbox = picture(front_png, half, tex); bimg, bbox = picture(back_png, half, tex)
-    atlas = np.concatenate([fimg, bimg], 1); atlas[-12:, :12] = DARK
-    bmin, bmax = np.array(fit["bounds"][0]), np.array(fit["bounds"][1])
-    fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); front = fn[:, 2] >= 0
-    ux = (v[:, 0] - bmin[0]) / (bmax[0] - bmin[0]); uy = 1.0 - (v[:, 1] - bmin[1]) / (bmax[1] - bmin[1])      # 0..1 in the cut-out's box, y down
-    inset = lambda t: 0.5 / half + t * (1 - 1.0 / half)
-    uv_f = np.stack([inset(ux) * 0.5, uy], 1); uv_b = np.stack([0.5 + inset(1 - ux) * 0.5, uy], 1)
+    # --- colour. The file's own base colour image on the file's own UV where both came through (prep_mesh carried
+    # the UV a triangle corner); otherwise the front picture on forward faces and the back picture on the rest.
+    own = None; own_rec = None; half = tex // 2; STRIP = 16        # the lowest 16 rows of the page hold the caps' 12 px patches
+    if "uv" in d.files and os.environ.get("GEN_COLOUR", "own") != "projected":
+        maps, own_rec = own_images(fit["raw"])
+        if "baseColor" in maps: own = maps["baseColor"]
+        else: own_rec["left"] = "no base colour image to carry: colour projected"
+    if own is not None:
+        uvc = d["uv"].astype(float); outside = int(((uvc < 0) | (uvc > 1)).any(2).any(1).sum())
+        if outside: uvc = np.where((uvc < 0) | (uvc > 1), uvc - np.floor(uvc), uvc)        # a repeating layout is folded into the one page
+        atlas = np.zeros((tex, tex, 3), np.uint8); atlas[:tex - STRIP] = np.array(own.convert("RGB").resize((tex, tex - STRIP), Image.LANCZOS))
+        atlas[tex - STRIP:] = atlas[tex - STRIP - 1][None]; atlas[-12:, :12] = DARK
+        uvp = uvc * np.array([1.0, (tex - STRIP) / tex])        # the image fills the page's rows above the strip
+        uv_f = np.zeros((len(v), 2)); uv_f[f.ravel()] = uvp.reshape(-1, 2); xmax = tex        # one of its corners' UV a point: only to read a rim's colour
+        own_rec.update(trianglesWithUvOutside0to1=outside, pagePx=[tex, tex], imageRowsOnPage=tex - STRIP)
+        # the file's other maps on the same UV, each on a page of its own: the strip under them is flat (a normal map's
+        # straight-out blue, the other maps' own lowest row)
+        extra = {}; want = os.environ.get("GEN_MAPS", "normal,metallicRoughness,occlusion").split(",")
+        for kind in ("normal", "metallicRoughness", "occlusion"):
+            if kind not in maps or kind not in want: continue
+            side = tex        # a map smaller than the page is not blown up: the page is halved while it still holds the map whole
+            while side // 2 >= max(maps[kind].size) and side // 2 >= 128 and (STRIP * (side // 2)) % tex == 0: side //= 2
+            st = STRIP * side // tex        # the same share of the page as the base colour's strip, so the one UV fits every page
+            pg = np.zeros((side, side, 3), np.uint8); pg[:side - st] = np.array(maps[kind].convert("RGB").resize((side, side - st), Image.LANCZOS))
+            pg[side - st:] = (128, 128, 255) if kind == "normal" else pg[side - st - 1][None]; extra[kind] = pg
+        fbox = bbox = None; front = np.ones(len(f), bool)
+    else:
+        fimg, fbox = picture(front_png, half, tex); bimg, bbox = picture(back_png, half, tex)
+        atlas = np.concatenate([fimg, bimg], 1); atlas[-12:, :12] = DARK
+        bmin, bmax = np.array(fit["bounds"][0]), np.array(fit["bounds"][1])
+        fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); front = fn[:, 2] >= 0
+        ux = (v[:, 0] - bmin[0]) / (bmax[0] - bmin[0]); uy = 1.0 - (v[:, 1] - bmin[1]) / (bmax[1] - bmin[1])      # 0..1 in the cut-out's box, y down
+        inset = lambda t: 0.5 / half + t * (1 - 1.0 / half)
+        uv_f = np.stack([inset(ux) * 0.5, uy], 1); uv_b = np.stack([0.5 + inset(1 - ux) * 0.5, uy], 1); xmax = half
     # --- caps on the three cut rims, sunk 3 cm: the collar's dark, a cuff's in the cuff rim's own colour at 0.6
     cap_v = []; cap_w = []; cap_j = []; cap_f = []; cap_loops = []; cap_n = 0; base_n = len(v); cap_rec = []; cap_slot = [0]; cap_slots_used = []        # slot 0 = the dark patch
     rims = [("collar", np.array(fit["nape"]), None)] + [(a, np.array(fit[a]["cuff_end"]), np.array(fit[a]["axis"])) for a in ("arm_L", "arm_R")]
@@ -386,7 +437,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
         if kind is None: cap_rec.append(dict(rim="other (left open)", points=len(lp))); continue
         nm, nvec = kind; k0 = base_n + cap_n; slot = 1 + len(cap_slots_used)
         if nm != "collar":        # inside of a cuff: the colour of the cut rim itself (the picture's cuff), 0.6 as bright; its own 12 px patch
-            px = np.array([atlas[min(tex - 1, int(uv_f[i, 1] * tex)), min(half - 1, int(uv_f[i, 0] * tex))] for i in lp], float)
+            px = np.array([atlas[min(tex - 1, int(uv_f[i, 1] * tex)), min(xmax - 1, int(uv_f[i, 0] * tex))] for i in lp], float)
             atlas[-12:, 12 * slot:12 * slot + 12] = np.clip(np.median(px, 0) * 0.6, 0, 255).astype(np.uint8)
         else: slot = 0
         cap_slot += [slot if nm != "collar" else 0] * (len(lp) + 1)
@@ -431,10 +482,16 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
             cj = np.array(cj); cw = np.array(cw)
     if os.environ.get("GEN_DUMP"): np.savez(os.environ["GEN_DUMP"], v=v, rest=rest, f=f, top=top, tw=tw, names=np.array(names))
     rn = vertex_normals(rest, f)
-    chunks = []
-    for sel, uv in ((front, uv_f), (~front, uv_b)):
-        ff = f[sel]; used = np.unique(ff); remap = -np.ones(len(v), np.int64); remap[used] = np.arange(len(used))
-        chunks.append((rest[used], rn[used], uv[used], top[used], tw[used], remap[ff]))
+    chunks = []; came_from = []
+    if own is not None:        # a point is split wherever its corners carry different UV (the file's seams)
+        key = np.concatenate([f.reshape(-1, 1), np.round(uvp.reshape(-1, 2) * 65535).astype(np.int64)], 1); uq, inv = np.unique(key, axis=0, return_inverse=True)
+        vi = uq[:, 0]; chunks.append((rest[vi], rn[vi], uq[:, 1:] / 65535.0, top[vi], tw[vi], inv.reshape(-1, 3))); came_from.append(vi)
+        own_rec.update(pointsAfterSeamSplit=int(len(vi)), pointsBefore=int(len(np.unique(f))))
+    else:
+        for sel, uv in ((front, uv_f), (~front, uv_b)):
+            ff = f[sel]; used = np.unique(ff); remap = -np.ones(len(v), np.int64); remap[used] = np.arange(len(used))
+            chunks.append((rest[used], rn[used], uv[used], top[used], tw[used], remap[ff])); came_from.append(used)
+    if os.environ.get("GEN_FROM"): np.savez(out_path + ".from.npz", came_from=np.concatenate(came_from), v=v)        # for check_colour_carry.py
     if cap_n:
         cf = np.array(cap_f) - base_n
         duv = np.stack([(12 * np.array(cap_slot[1:]) + 6.0) / tex, np.full(len(cv), 1 - 6.0 / tex)], 1)
@@ -450,8 +507,23 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
         for i, a0, n0 in F0_span:
             if not ours_keep[a0:a0 + n0].all(): g.keep_faces(i, ours_keep[a0:a0 + n0])
     buf = io.BytesIO(); Image.fromarray(atlas).save(buf, "JPEG", quality=88, optimize=False, subsampling=0); jpg = buf.getvalue()
-    t = g.add_image(jpg, "image/jpeg", f"{man}_gen_projected")
-    g.j["materials"].append({"name": f"{man}_gen_projected", "doubleSided": True, "pbrMetallicRoughness": {"baseColorTexture": {"index": t}, "metallicFactor": 0.0, "roughnessFactor": 0.85}})
+    mat = f"{man}_gen_projected" if own is None else f"{man}_gen_own"
+    t = g.add_image(jpg, "image/jpeg", mat); more = {}; pages = {}
+    if own is not None:
+        by_src = {}        # one page a source image: a file whose occlusion and roughness share an image keeps them shared
+        for kind, pg in extra.items():
+            src = own_rec[kind]["imageIndex"]
+            if src not in by_src:
+                b2 = io.BytesIO(); Image.fromarray(pg).save(b2, "JPEG", quality=90, optimize=False, subsampling=0); by_src[src] = (g.add_image(b2.getvalue(), "image/jpeg", f"{mat}_{kind}"), len(b2.getvalue()))
+            more[kind] = by_src[src][0]; pages[kind] = dict(px=[int(pg.shape[1]), int(pg.shape[0])], bytes=by_src[src][1], sharedPage=f"image {src} of the file")
+    g.j["materials"].append({"name": mat, "doubleSided": True, "pbrMetallicRoughness": {"baseColorTexture": {"index": t}, "metallicFactor": 0.0, "roughnessFactor": 0.85}})
+    if more:
+        m_ = g.j["materials"][-1]; fa = own_rec["factors"]
+        if "normal" in more: m_["normalTexture"] = {"index": more["normal"], "scale": own_rec["normal"]["scale"]}
+        if "metallicRoughness" in more:
+            m_["pbrMetallicRoughness"]["metallicRoughnessTexture"] = {"index": more["metallicRoughness"]}
+            m_["pbrMetallicRoughness"]["metallicFactor"] = fa["metallic"][0] if len(fa["metallic"]) == 1 else 1.0; m_["pbrMetallicRoughness"]["roughnessFactor"] = fa["roughness"][0] if len(fa["roughness"]) == 1 else 1.0
+        if "occlusion" in more: m_["occlusionTexture"] = {"index": more["occlusion"], "strength": own_rec["occlusion"]["strength"]}
     prim = {"attributes": {"POSITION": g.add_accessor(Pn, 5126, "VEC3", 34962, minmax=True), "NORMAL": g.add_accessor(Nn, 5126, "VEC3", 34962),
                            "TEXCOORD_0": g.add_accessor(UV, 5126, "VEC2", 34962), "JOINTS_0": g.add_accessor(Jn, 5121, "VEC4", 34962), "WEIGHTS_0": g.add_accessor(Wn, 5126, "VEC4", 34962)},
             "indices": g.add_accessor(Fn.ravel(), 5125, "SCALAR", 34963), "material": len(g.j["materials"]) - 1}
@@ -464,7 +536,9 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     tris = {n["name"]: int(len(g2.mesh_arrays(i)[2])) for i, n in g2.mesh_nodes()}
     R = {k: np.array(x) for k, x in fit["rest"].items()}; Jf = {k: np.array(x) for k, x in fit["joints"].items()}
     rec = dict(file=os.path.basename(out_path), sha256=sha, bytes=os.path.getsize(out_path), triangles=tris, trianglesTotal=int(sum(tris.values())),
-               points=int(len(Pn)), texture=dict(px=[tex, tex], bytes=len(jpg), kind="projected, not generated", frontBox=fbox, backBox=bbox, frontFaces=int(front.sum()), backFaces=int((~front).sum())),
+               points=int(len(Pn)), texture=(dict(px=[tex, tex], bytes=len(jpg), kind="projected, not generated", frontBox=fbox, backBox=bbox, frontFaces=int(front.sum()), backFaces=int((~front).sum()), fileOwn=own_rec) if own is None else
+                        dict(px=[tex, tex], bytes=len(jpg), kind="the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG", images=1 + len({p_["sharedPage"] for p_ in pages.values()}), otherMaps=pages, fileOwn=own_rec,
+                             notCarried=[k for k in own_rec if k in ("normal", "metallicRoughness", "occlusion", "emissive") and k not in pages])),
                skeletonDigest=dig1[0], performancesDigest=dig1[1], performances=dig1[2], sameAsBase=True, base=dict(file=base_path, sha256=hashlib.sha256(open(base_path, "rb").read()).hexdigest()),
                caps=cap_rec, kept=MEN[man]["keep"] + ([f"{man}_{c}" for c in MEN[man].get("ours", [])] if mode != "pass1" else []), removed=[f"{man}_{c}" for c in MEN[man]["cloth"]] + ([f"{man}_{c}" for c in MEN[man].get("ours", [])] if mode == "pass1" else []),
                stretchAlongBone={n: round(float(B[names.index(n)]["k"]), 4) for n in ("spine_1", "upper_arm_L", "forearm_L", "upper_arm_R", "forearm_R", "thigh_L", "shin_L", "thigh_R", "shin_R")},

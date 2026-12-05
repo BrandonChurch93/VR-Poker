@@ -23,6 +23,7 @@ from scipy import sparse
 from scipy.sparse import csgraph
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbio import Glb
+from turn import find_turn, apply as turn_apply
 
 MEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "men.json")))        # one row a man
 HEIGHT = {k: m["standingM"] for k, m in MEN.items() if isinstance(m, dict)}        # our standing height of each man, metres
@@ -59,7 +60,8 @@ def file_part(path):
             "nodes": len(j.get("nodes", [])), "mesh_nodes": len([n for n in j.get("nodes", []) if "mesh" in n]), "meshes": len(j.get("meshes", [])), "primitives": len(prims),
             "triangle_primitives_only": all(p.get("mode", 4) == 4 for p in prims), "attributes": attrs, "has_uv": "TEXCOORD_0" in attrs, "has_point_colour": "COLOR_0" in attrs,
             "shape_keys": max([len(p.get("targets", [])) for p in prims] or [0]),
-            "own_rig": {"skins": len(j.get("skins", [])), "joints": [len(s["joints"]) for s in j.get("skins", [])], "clips": len(j.get("animations", []))},
+            "own_rig": {"skins": len(j.get("skins", [])), "joints": [len(s["joints"]) for s in j.get("skins", [])], "clips": len(j.get("animations", [])),
+                        "joint_names_first_12": [j["nodes"][n].get("name") for sk in j.get("skins", []) for n in sk["joints"]][:12], "clip_names_first_6": [a.get("name") for a in j.get("animations", [])][:6]},
             "images": imgs, "materials": mats}
 
 def mesh_part(path, man, kind="body"):
@@ -78,6 +80,10 @@ def mesh_part(path, man, kind="body"):
                 "share_of_triangles_in_largest_piece": round(float(sizes[main] / max(1, len(fw))), 5),
                 "times_over_film_budget": round(len(f) / (BUDGET["film"] if kind == "body" else HEAD_BUDGET), 1)})
     # the box and the axes
+    lo_f, hi_f, ext_f = lo, hi, ext; turn_rec = None
+    if kind == "body":        # a body with another axis up is read in our frame from here on: the same turn the fit makes
+        M, turn_rec = find_turn(v)
+        if not turn_rec["isOurFrame"]: v = turn_apply(M, v); lo, hi = v.min(0), v.max(0); ext = hi - lo
     up = int(np.argmax(ext)); rest = [a for a in range(3) if a != up]; side = rest[int(np.argmax(ext[rest]))]; fwd = [a for a in rest if a != side][0]
     H = float(ext[up])
     P = np.zeros((n, 3)); P[inv] = v                                             # the welded points
@@ -87,6 +93,10 @@ def mesh_part(path, man, kind="body"):
                   "up_axis": AX[up], "up_is_y_as_glb_expects": up == 1, "widest_level_axis": AX[side], "depth_axis": AX[fwd], "toes_point_to": toes, "toes_ahead_of_trunk_share_of_height": round(abs(toe) / H, 4),
                   "faces_plus_z_as_our_files_do": toes == "+z", "span_over_height": round(float(ext[side] / H), 3), "depth_over_height": round(float(ext[fwd] / H), 3),
                   "our_standing_height_m": HEIGHT.get(man, "not set for this man yet"), "scale_to_our_height": round(HEIGHT[man] / H, 5) if man in HEIGHT else "not set for this man yet"}
+    out["box"].update({"min": [round(float(x), 4) for x in lo_f], "max": [round(float(x), 4) for x in hi_f], "size": [round(float(x), 4) for x in ext_f]})        # the box as the file has it
+    if turn_rec:
+        out["box"].update({"up_axis": turn_rec["upAxisInFile"], "up_is_y_as_glb_expects": turn_rec["upAxisInFile"] == "+y", "toes_point_to": turn_rec["frontInFile"], "faces_plus_z_as_our_files_do": turn_rec["frontInFile"] == "+z"})
+        out["turn"] = turn_rec
     tri = P[fw]
     if kind == "head":
         # a bust: the neck sits behind the middle of the head, so the face is on the far side of the box from the lowest eighth
@@ -166,9 +176,9 @@ def main():
         if kind == "body" and not mp["stance"]["arms_clear_of_trunk"]: stop.append("arms are not clear of the trunk on enough rows: the sleeves cannot be cut free")
         if kind == "body" and not mp["stance"]["legs_apart"]: stop.append("legs are joined: no crotch found")
         if mp["share_of_triangles_in_largest_piece"] < 0.9: note.append(f"{mp['pieces']} pieces, the largest holds {100 * mp['share_of_triangles_in_largest_piece']:.1f} % of the triangles: the smaller ones need a look (loose shells, hair, props)")
-        if not mp["box"]["up_is_y_as_glb_expects"]: note.append(f"up axis is {mp['box']['up_axis']}, not y: turned before the fit")
-        if kind == "body" and not mp["box"]["faces_plus_z_as_our_files_do"]: note.append(f"toes point to {mp['box']['toes_point_to']}, not +z: turned before the fit")
-        if fp["own_rig"]["skins"] or fp["own_rig"]["clips"]: note.append("the file carries its own rig or clips: ignored, the body goes on our skeleton")
+        if not mp["box"]["up_is_y_as_glb_expects"]: note.append(f"up axis is {mp['box']['up_axis']}, not +y: " + ("the fit turns the file into our frame (turn.py)" if kind == "body" else "a head file, not turned here"))
+        if kind == "body" and not mp["box"]["faces_plus_z_as_our_files_do"]: note.append(f"toes point to {mp['box']['toes_point_to']}, not +z: the fit turns the file into our frame (turn.py)")
+        if fp["own_rig"]["skins"] or fp["own_rig"]["clips"]: note.append(f"the file carries its own rig ({sum(fp['own_rig']['joints'])} bones, first: {', '.join(str(x) for x in fp['own_rig']['joint_names_first_12'][:4])}) and {fp['own_rig']['clips']} clips: recorded here and dropped by the build; the man keeps the game's skeleton and its performances")
         if mp["open_edges"]: note.append(f"{mp['open_edges']} open edges: holes or cut rims in the surface")
         if kind == "head":
             note.append("a head file: no step of this lane puts a delivered head on our face shapes; it is checked and recorded, and the body's build goes on with OUR head on the mount (lead, Dec 4, 3:01 PM MT: 'the head is ours')")

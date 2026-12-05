@@ -13,6 +13,7 @@ import numpy as np, trimesh
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbio import Glb
+from turn import find_turn, apply as turn_apply
 
 RES = 0.005  # metres per cell of the outline grid
 MEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "men.json")))
@@ -25,13 +26,29 @@ def runs(row):
     d = np.diff(np.concatenate([[0], row.astype(np.int8), [0]]))
     return list(zip(np.where(d == 1)[0], np.where(d == -1)[0] - 1))
 
+LONG = 0.008  # metres: a triangle with an edge over this gets sample points for the outline readings (a row is 8 mm tall)
+
+def with_samples(v, tri):
+    """The mesh's points and, on every triangle with an edge over LONG, a lattice of points no more than 4 mm apart.
+    The fit reads outlines from rows of points 8 mm tall; a delivered file thinned to long triangles leaves rows with
+    no point of the back or the front in them. A file with no such triangle is returned untouched."""
+    e = np.stack([np.linalg.norm(tri[:, i] - tri[:, (i + 1) % 3], axis=1) for i in range(3)], 1).max(1); big = e > LONG
+    rec = dict(longestEdgeMm=round(float(e.max()) * 1000, 2), trianglesOverMm=LONG * 1000, triangles=int(big.sum()), pointsAdded=0)
+    if not big.any(): return v, rec
+    n = np.ceil(e[big] / 0.004).astype(int); t = tri[big]; add = []
+    for k in np.unique(n):
+        tk = t[n == k]; ij = np.array([(i, j) for i in range(k + 1) for j in range(k + 1 - i) if (i, j) not in ((0, 0), (k, 0), (0, k))], float) / k
+        add.append((tk[:, None, 0] * (1 - ij[:, 0] - ij[:, 1])[None, :, None] + tk[:, None, 1] * ij[None, :, 0, None] + tk[:, None, 2] * ij[None, :, 1, None]).reshape(-1, 3))
+    add = np.concatenate(add); rec["pointsAdded"] = int(len(add))
+    return np.concatenate([v, add]), rec
+
 def fit(raw_path, base_path, height_m, out, widen=1.0):
     os.makedirs(out, exist_ok=True)
     g = Glb(base_path); names, par, W, _ = g.skeleton(); R = {n: W[i][:3, 3].copy() for i, n in enumerate(names)}
     shoes = next(g.mesh_arrays(i)[0] for i, n in g.mesh_nodes() if n["name"].endswith("shoes"))        # every man's table row has a mesh named <man>_shoes
     ankle_h = float(R["foot_L"][1] - shoes[:, 1].min())
     m = trimesh.load(raw_path, force="mesh", process=False)
-    v = np.asarray(m.vertices, float)
+    v = np.asarray(m.vertices, float); M, turn_rec = find_turn(v); v = turn_apply(M, v)        # a file with another axis up is turned into our frame
     s = height_m / (v[:, 1].max() - v[:, 1].min())
     v = v * s; v[:, 1] -= v[:, 1].min()
     v[:, 0] *= widen       # see fit_widen() below
@@ -39,6 +56,7 @@ def fit(raw_path, base_path, height_m, out, widen=1.0):
     x0 = v[:, 0].min() - 0.02; nx = int((v[:, 0].max() - x0 + 0.04) / RES); ny = int(height_m / RES) + 2
     grid = np.zeros((ny, nx), bool)
     tri = v[np.asarray(m.faces)]
+    v, coarse = with_samples(v, tri)        # the readings below take rows of points: a file of long triangles gets points on them
     for a in (0.0, 0.5, 1.0):      # corners and edge midpoints fill the grid at this size
         for b in (0.0, 0.5):
             if a + b > 1: continue
@@ -175,7 +193,7 @@ def fit(raw_path, base_path, height_m, out, widen=1.0):
     i_n = np.where(up)[0][np.argmax(back[up])]; nape = [0.0, float(ys[i_n]), float(back[i_n])]
     lo = (ys > sh_y - 0.10) & (ys < ys[i_n] + 0.06)
     i_c = np.where(lo)[0][np.argmin(front[lo])]; notch = [0.0, float(ys[i_c]), float(front[i_c])]
-    rec = dict(raw=raw_path, base=base_path, standing_height_m=height_m, scale=float(s), widen=float(widen), shift_x=float(-cx), shift_z=float(dz), floor_y_raw=float(np.asarray(m.vertices)[:, 1].min()),
+    rec = dict(raw=raw_path, base=base_path, standing_height_m=height_m, scale=float(s), widen=float(widen), shift_x=float(-cx), shift_z=float(dz), floor_y_raw=float(turn_apply(M, np.asarray(m.vertices, float))[:, 1].min()), turn=turn_rec, longTriangles=coarse,
                ankle_height_m=ankle_h, crotch_y=float(crotch_y), hip_y=float(hip_y), shoulder_y=float(sh_y), lower_trunk_stretch=float(1 / k_tr), chest_drop_m=float(drop),
                arm_L=armL, arm_R=armR, leg_L=legL, leg_R=legR, nape=nape, chin_notch=notch,
                joints={k: [float(x) for x in p] for k, p in J.items()}, rest={k: [float(x) for x in p] for k, p in R.items()},

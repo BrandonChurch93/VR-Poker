@@ -40,7 +40,7 @@ row() { python3 -c "import json; print(json.load(open('$HERE/men.json'))['$MAN']
 echo "== 1 arrival check: $FILE"
 python3 "$HERE/check_arrival.py" "$MAN" "$FILE" --json "$OUT/arrival.json"
 head_check
-echo "== 2 on our skeleton (colour: projected from the derived working inputs, not the file's own texture; see TRIPO_ARRIVAL.md)"
+echo "== 2 on our skeleton (colour: the file's own images on its own UV where it has them, else projected from the derived working inputs; the lines under each file say which. A rig or clips of the file's own are dropped, a file with another axis up is turned)"
 RAW="$FILE" OUT="$OUT/build" bash "$HERE/build_body.sh" "$MAN"
 python3 - "$OUT/build/record.film.json" <<'P'
 import json, sys; r = json.load(open(sys.argv[1]))
