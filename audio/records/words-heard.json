@@ -34900,6 +34900,282 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:48 AM MT",
    "file": "out/work/sound/rest-cuts/C12.01.take1/C12.01.wav"
+  },
+  "87b62d8b0f3ecbabedf37a43878f231e4ed3985d5f873931a4028ff966bb974a:small.en": {
+   "text": "See the line on the felt, push one stack past it, that's your ante.",
+   "words": [
+    {
+     "w": "See",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.933
+    },
+    {
+     "w": "the",
+     "start": 0.3,
+     "end": 0.48,
+     "p": 0.997
+    },
+    {
+     "w": "line",
+     "start": 0.48,
+     "end": 0.68,
+     "p": 0.997
+    },
+    {
+     "w": "on",
+     "start": 0.68,
+     "end": 0.86,
+     "p": 0.994
+    },
+    {
+     "w": "the",
+     "start": 0.86,
+     "end": 0.98,
+     "p": 0.998
+    },
+    {
+     "w": "felt,",
+     "start": 0.98,
+     "end": 1.22,
+     "p": 0.963
+    },
+    {
+     "w": "push",
+     "start": 1.88,
+     "end": 2,
+     "p": 0.984
+    },
+    {
+     "w": "one",
+     "start": 2,
+     "end": 2.4,
+     "p": 0.981
+    },
+    {
+     "w": "stack",
+     "start": 2.4,
+     "end": 2.78,
+     "p": 0.995
+    },
+    {
+     "w": "past",
+     "start": 2.78,
+     "end": 3.2,
+     "p": 0.959
+    },
+    {
+     "w": "it,",
+     "start": 3.2,
+     "end": 3.58,
+     "p": 0.992
+    },
+    {
+     "w": "that's",
+     "start": 3.84,
+     "end": 4.2,
+     "p": 0.976
+    },
+    {
+     "w": "your",
+     "start": 4.2,
+     "end": 4.32,
+     "p": 0.995
+    },
+    {
+     "w": "ante.",
+     "start": 4.32,
+     "end": 4.56,
+     "p": 0.641
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:49 AM MT",
+   "file": "audio/voice/source/E2.01.take1.wav"
+  },
+  "bdb2358b8cd62668267f4b66baf23763074276d110f7c33321593c1ce38f0980:small.en": {
+   "text": "See the line on the felt push one stack past it. That's your auntie",
+   "words": [
+    {
+     "w": "See",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.929
+    },
+    {
+     "w": "the",
+     "start": 0.24,
+     "end": 0.42,
+     "p": 0.997
+    },
+    {
+     "w": "line",
+     "start": 0.42,
+     "end": 0.64,
+     "p": 0.997
+    },
+    {
+     "w": "on",
+     "start": 0.64,
+     "end": 0.82,
+     "p": 0.995
+    },
+    {
+     "w": "the",
+     "start": 0.82,
+     "end": 0.96,
+     "p": 0.998
+    },
+    {
+     "w": "felt",
+     "start": 0.96,
+     "end": 1.18,
+     "p": 0.957
+    },
+    {
+     "w": "push",
+     "start": 1.18,
+     "end": 1.94,
+     "p": 0.126
+    },
+    {
+     "w": "one",
+     "start": 1.94,
+     "end": 2.34,
+     "p": 0.952
+    },
+    {
+     "w": "stack",
+     "start": 2.34,
+     "end": 2.74,
+     "p": 0.993
+    },
+    {
+     "w": "past",
+     "start": 2.74,
+     "end": 3.16,
+     "p": 0.937
+    },
+    {
+     "w": "it.",
+     "start": 3.16,
+     "end": 3.6,
+     "p": 0.979
+    },
+    {
+     "w": "That's",
+     "start": 3.7,
+     "end": 4.14,
+     "p": 0.99
+    },
+    {
+     "w": "your",
+     "start": 4.14,
+     "end": 4.28,
+     "p": 0.995
+    },
+    {
+     "w": "auntie",
+     "start": 4.28,
+     "end": 4.7,
+     "p": 0.577
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:49 AM MT",
+   "file": "out/work/sound/rest-cuts/E2.01.take1/E2.01.wav"
+  },
+  "bdb2358b8cd62668267f4b66baf23763074276d110f7c33321593c1ce38f0980:medium.en": {
+   "text": "See the line on the felt? Push one stack past it. That's your ante.",
+   "words": [
+    {
+     "w": "See",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.967
+    },
+    {
+     "w": "the",
+     "start": 0.26,
+     "end": 0.46,
+     "p": 0.996
+    },
+    {
+     "w": "line",
+     "start": 0.46,
+     "end": 0.68,
+     "p": 0.997
+    },
+    {
+     "w": "on",
+     "start": 0.68,
+     "end": 0.84,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 0.84,
+     "end": 0.98,
+     "p": 0.997
+    },
+    {
+     "w": "felt?",
+     "start": 0.98,
+     "end": 1.28,
+     "p": 0.98
+    },
+    {
+     "w": "Push",
+     "start": 1.84,
+     "end": 2,
+     "p": 0.988
+    },
+    {
+     "w": "one",
+     "start": 2,
+     "end": 2.36,
+     "p": 0.962
+    },
+    {
+     "w": "stack",
+     "start": 2.36,
+     "end": 2.78,
+     "p": 0.996
+    },
+    {
+     "w": "past",
+     "start": 2.78,
+     "end": 3.14,
+     "p": 0.969
+    },
+    {
+     "w": "it.",
+     "start": 3.14,
+     "end": 3.5,
+     "p": 0.998
+    },
+    {
+     "w": "That's",
+     "start": 3.88,
+     "end": 4.18,
+     "p": 0.992
+    },
+    {
+     "w": "your",
+     "start": 4.18,
+     "end": 4.32,
+     "p": 0.993
+    },
+    {
+     "w": "ante.",
+     "start": 4.32,
+     "end": 4.6,
+     "p": 0.575
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:49 AM MT",
+   "file": "out/work/sound/rest-cuts/E2.01.take1/E2.01.wav"
   }
  },
  "rows": {
@@ -47419,6 +47695,115 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:48 AM MT"
+  },
+  "E2.01": {
+   "id": "E2.01",
+   "piece": "rest9",
+   "take": "E2.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "See the line on the felt? Push one stack past it. That's your ante.",
+   "cut": {
+    "file": "audio/voice/source/E2.01.take1.wav",
+    "start": 0.05,
+    "end": 4.85
+   },
+   "sha256": "bdb2358b8cd62668",
+   "first": {
+    "model": "small.en",
+    "heard": "See the line on the felt push one stack past it. That's your auntie",
+    "pass": false,
+    "want": [
+     "see",
+     "the",
+     "line",
+     "on",
+     "the",
+     "felt",
+     "push",
+     "one",
+     "stack",
+     "past",
+     "it",
+     "thats",
+     "your",
+     "ante"
+    ],
+    "got": [
+     "see",
+     "the",
+     "line",
+     "on",
+     "the",
+     "felt",
+     "push",
+     "one",
+     "stack",
+     "past",
+     "it",
+     "thats",
+     "your",
+     "auntie"
+    ],
+    "missing": [
+     "ante"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "auntie"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "See the line on the felt? Push one stack past it. That's your ante.",
+    "pass": true,
+    "want": [
+     "see",
+     "the",
+     "line",
+     "on",
+     "the",
+     "felt",
+     "push",
+     "one",
+     "stack",
+     "past",
+     "it",
+     "thats",
+     "your",
+     "ante"
+    ],
+    "got": [
+     "see",
+     "the",
+     "line",
+     "on",
+     "the",
+     "felt",
+     "push",
+     "one",
+     "stack",
+     "past",
+     "it",
+     "thats",
+     "your",
+     "ante"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 5:49 AM MT"
   }
  }
 }
