@@ -1364,8 +1364,8 @@ def builder_shapes(H):
         ax = np.array(cg["direction"], dtype=float) * (side, 1, 1)
         ax /= np.linalg.norm(ax)
         if MAN == "Sal":
-            # Unified Pass 13: tuck cigar ~8.5mm deeper into the mouth corner along its own axis
-            # so it is genuinely clamped between the upper/lower lips (not pasted onto the lip front)
+            # Pass 20 (b) 3: tuck cigar 8.5 mm into the mouth corner along its nearly-level axis
+            # so the lips grip it firmly and ride with it cleanly while the band stays outside the lips.
             a0 = a0 - ax * 0.0085
         hz = np.cross(ax, (0, 0, 1.0)); hz /= np.linalg.norm(hz)      # along the line of the lips
         up = np.cross(hz, ax); up /= np.linalg.norm(up)
@@ -1532,17 +1532,20 @@ def cigar_mesh(c, axis):
     """the cigar's own points (from its place a0), faces, materials, vertex colours and UVs."""
     V, P, M, C, UVs = [], [], [], [], []
     seg, r, L = 32, c["radiusM"] * 0.96, c["lengthM"]
-    # Call 232 pt 5(h): wide gold + pale cream label band nearer the mouth, dense glowing ember inside dark wrinkled crust
+    # Pass 20 (b) 3: intermediate wrap rings at the lip collar (0.06, 0.14 L) so lip-ride probes hit the collar,
+    # band placed cleanly outside the lips (0.30..0.42 L), glowing ember inside charred ash crust
     stations = [
         (-c["insideM"], 1.00, "wrap", 0.0),
+        (L * 0.06, 1.00, "wrap", 0.0),
         (L * 0.14, 1.00, "wrap", 0.0),
-        (L * 0.14, 1.05, "band_gold", 0.0),
-        (L * 0.165, 1.05, "band_gold", 0.0),
-        (L * 0.165, 1.055, "band_white", 0.0),
-        (L * 0.225, 1.055, "band_white", 0.0),
-        (L * 0.225, 1.05, "band_gold", 0.0),
-        (L * 0.25, 1.05, "band_gold", 0.0),
-        (L * 0.25, 1.00, "wrap", 0.0),
+        (L * 0.30, 1.00, "wrap", 0.0),
+        (L * 0.30, 1.05, "band_gold", 0.0),
+        (L * 0.325, 1.05, "band_gold", 0.0),
+        (L * 0.325, 1.055, "band_white", 0.0),
+        (L * 0.395, 1.055, "band_white", 0.0),
+        (L * 0.395, 1.05, "band_gold", 0.0),
+        (L * 0.42, 1.05, "band_gold", 0.0),
+        (L * 0.42, 1.00, "wrap", 0.0),
         (L - 0.0078, 1.00, "wrap", 0.0),
         (L - 0.0070, 0.992, "char", -0.01),
         (L - 0.0046, 0.972, "char_ash", -0.45),

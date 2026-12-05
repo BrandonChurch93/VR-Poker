@@ -2583,9 +2583,37 @@ def apply_pass19_laugh_smile_shapes(H):
         t = np.clip((x - a) / (b - a), 0.0, 1.0)
         return t * t * (3.0 - 2.0 * t)
 
-    def _apply_to(V_ref, shapes_dict, part_arr, log=False):
+    def _apply_to(V_ref, shapes_dict, part_arr, faces_arr=None, log=False):
         x, y, z = V_ref[:, 0], V_ref[:, 1], V_ref[:, 2]
         is_skin = np.array([str(p) == "skin" for p in part_arr], dtype=bool)
+        # Precompute skin-only vertex adjacency for smooth delta filtering in corner/nasolabial zone
+        adj_src, adj_dst, adj_deg = None, None, None
+        if faces_arr is not None and len(faces_arr) > 0:
+            edge_set = set()
+            for poly in faces_arr:
+                n = len(poly)
+                for ii in range(n):
+                    a, b = int(poly[ii]), int(poly[(ii + 1) % n])
+                    if a < len(V_ref) and b < len(V_ref) and is_skin[a] and is_skin[b] and a != b:
+                        edge_set.add((a, b))
+                        edge_set.add((b, a))
+            if edge_set:
+                ea = np.array(list(edge_set), dtype=np.int32)
+                adj_src, adj_dst = ea[:, 0], ea[:, 1]
+                adj_deg = np.bincount(adj_src, minlength=len(V_ref)).astype(np.float64)
+
+        def _lap_smooth_delta(D_in, w_mask, iters=8, lam=0.55):
+            if adj_src is None:
+                return D_in
+            D_cur = D_in.copy()
+            valid = adj_deg > 0
+            for _ in range(iters):
+                acc = np.zeros_like(D_cur)
+                np.add.at(acc, adj_src, D_cur[adj_dst])
+                avg = D_cur.copy()
+                avg[valid] = acc[valid] / adj_deg[valid, None]
+                D_cur = D_cur + (lam * w_mask)[:, None] * (avg - D_cur)
+            return D_cur
         is_teeth_u = np.array([str(p) == "teeth_upper" for p in part_arr], dtype=bool)
         is_teeth_l = np.array([str(p) == "teeth_lower" for p in part_arr], dtype=bool)
         is_lower_oral = is_teeth_l | (
@@ -2782,32 +2810,44 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 0] += sgn * 0.0068 * cigar_side_boost * w_llip_lat
             D[:, 1] -= 0.0022 * w_llip_lat
 
-            # (d) Pass 20 (b) 1: Keep mouth_interior moving coherently with the lip seam (no torn corner stripes).
+            # (d) Pass 20 (b) 3 (B389 pt 3): Removed conflicting forward -Y push (w_cor_clean) that
+            # fought w_cor_back on the exact same corner vertices and caused the sharp pinch above each corner.
+            # Keep only a gentle upward-lift damp right at the corner seam.
             w_cor_clean = (
                 is_skin.astype(np.float64)
-                * _sm(0.020, 0.028, ax) * (1.0 - _sm(0.040, 0.052, ax))
-                * _sm(-0.076, -0.068, z) * (1.0 - _sm(-0.056, -0.046, z))
-                * (1.0 - _sm(-0.014, 0.004, y))
+                * _sm(0.020, 0.032, ax) * (1.0 - _sm(0.044, 0.060, ax))
+                * _sm(-0.080, -0.068, z) * (1.0 - _sm(-0.054, -0.042, z))
+                * (1.0 - _sm(-0.014, 0.008, y))
             )
-            right_tri_boost = 1.65 if sgn < 0.0 else 1.0
-            D[:, 1] -= 0.0036 * right_tri_boost * w_cor_clean
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.35 * w_cor_clean), D[:, 2])
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.30 * w_cor_clean), D[:, 2])
 
-            # (e) Pass 20 (b) 2 (the cheeks): Remove horizontal ear-to-ear cheek shelf & lateral silhouette
-            # flare, keep every cheek point inside the head's outline, and sculpt one clean diagonal
-            # nasolabial fold from the nostril wing down round the mouth corner.
+            # (e) Pass 20 (b) 2 & (b) 3 (B389 pt 3): Smooth diagonal nasolabial fold with no hard-edged
+            # shelf over the upper lip and no pinch above either mouth corner, inside the head's outline.
+            # Keep w_ms_cliff above z=-72 mm near the lip rim (preserving 0-px lip back-face guard), and
+            # damp the outer corner +20..24 mm upward spikes (ax > 40 mm, rest z=-82..-78 mm) separately.
             w_ms_cliff = (
                 is_skin.astype(np.float64)
-                * _sm(0.022, 0.036, ax) * (1.0 - _sm(0.082, 0.104, ax))
-                * _sm(-0.070, -0.052, z) * (1.0 - _sm(-0.020, -0.008, z))
+                * _sm(0.020, 0.036, ax) * (1.0 - _sm(0.082, 0.104, ax))
+                * _sm(-0.072, -0.052, z) * (1.0 - _sm(-0.020, -0.008, z))
                 * (1.0 - _sm(0.010, 0.036, y))
             )
-            # Damp raw horizontal forward (-dY) shelf by 85% and raw outer mid-cheek upward (+dZ) shelf by 70%
-            D[:, 1] = np.where(D[:, 1] < 0.0, D[:, 1] * (1.0 - 0.85 * w_ms_cliff), D[:, 1])
-            w_ms_outer_z = w_ms_cliff * _sm(0.038, 0.054, ax)
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.70 * w_ms_outer_z), D[:, 2])
-            # Also damp backward (+dY) hollowing on the outer lower cheek (ax > 46 mm) so the
-            # cheek mass flows smoothly down into the jowl with no level under-cheek crease
+            D[:, 1] = np.where(D[:, 1] < 0.0, D[:, 1] * (1.0 - 0.88 * w_ms_cliff), D[:, 1])
+            w_ms_outer_z = (
+                is_skin.astype(np.float64)
+                * _sm(0.038, 0.050, ax) * (1.0 - _sm(0.082, 0.104, ax))
+                * _sm(-0.096, -0.076, z) * (1.0 - _sm(-0.020, -0.008, z))
+                * (1.0 - _sm(0.010, 0.036, y))
+            )
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.78 * np.maximum(w_ms_cliff * _sm(0.036, 0.052, ax), w_ms_outer_z)), D[:, 2])
+            # Also soften raw backward (+dY) corner-fold inward tuck right above the mouth corner (z in -66..-40 mm)
+            w_cor_inward = (
+                is_skin.astype(np.float64)
+                * _sm(0.028, 0.040, ax) * (1.0 - _sm(0.058, 0.074, ax))
+                * _sm(-0.070, -0.058, z) * (1.0 - _sm(-0.044, -0.032, z))
+                * (1.0 - _sm(0.004, 0.024, y))
+            )
+            D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.65 * w_cor_inward), D[:, 1])
+            # Damp backward (+dY) hollowing on the outer lower cheek (ax > 46 mm)
             w_outer_hollow = (
                 is_skin.astype(np.float64)
                 * _sm(0.044, 0.058, ax) * (1.0 - _sm(0.088, 0.106, ax))
@@ -2816,36 +2856,36 @@ def apply_pass19_laugh_smile_shapes(H):
             )
             D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.72 * w_outer_hollow), D[:, 1])
 
-            # Pull mouth corner neatly back into the cheek (+Y) under the nasolabial fold (P1)
-            # and gently wider toward the cigar side (+X), tightly localized so no shelf forms above it
+            # Pull mouth corner smoothly back into the cheek (+Y) with a wide soft falloff so no shelf
+            # or pinch forms above either corner
             w_cor_back = (
                 is_skin.astype(np.float64)
-                * _sm(0.024, 0.034, ax) * (1.0 - _sm(0.048, 0.060, ax))
-                * _sm(-0.084, -0.072, z) * (1.0 - _sm(-0.056, -0.046, z))
-                * (1.0 - _sm(0.004, 0.022, y))
+                * _sm(0.022, 0.036, ax) * (1.0 - _sm(0.052, 0.068, ax))
+                * _sm(-0.090, -0.070, z) * (1.0 - _sm(-0.052, -0.034, z))
+                * (1.0 - _sm(0.006, 0.026, y))
             )
             cigar_side_bonus = 1.25 if sgn > 0.0 else 1.0
-            D[:, 1] += 0.0058 * w_cor_back
-            D[:, 0] += sgn * 0.0045 * cigar_side_bonus * w_cor_back
+            D[:, 1] += 0.0032 * w_cor_back
+            D[:, 0] += sgn * 0.0040 * cigar_side_bonus * w_cor_back
 
-            # One clean diagonal nasolabial fold from nostril wing (ax=22 mm, z=-36 mm)
-            # sweeping smoothly down round the mouth corner (ax=52 mm, z=-78 mm) without pinching
+            # One smooth diagonal nasolabial fold from nostril wing (ax=22 mm, z=-36 mm)
+            # sweeping softly down round the mouth corner (ax=52 mm, z=-78 mm) without a hard shelf
             t_nl = np.clip((-z - 0.036) / 0.046, 0.0, 1.0)
             x_fold = 0.022 + 0.032 * (t_nl ** 0.90)
-            w_fold_z = _sm(-0.088, -0.070, z) * (1.0 - _sm(-0.038, -0.026, z))
-            w_fold_y = 1.0 - _sm(0.000, 0.024, y)
-            w_crease = is_skin.astype(np.float64) * np.exp(-(((ax - x_fold) / 0.0085) ** 2)) * w_fold_z * w_fold_y
-            # Smooth round cheek fullness strictly above/outside the diagonal crease, well inside head outline (ax < 68 mm)
+            w_fold_z = _sm(-0.092, -0.070, z) * (1.0 - _sm(-0.038, -0.024, z))
+            w_fold_y = 1.0 - _sm(0.002, 0.028, y)
+            w_crease = is_skin.astype(np.float64) * np.exp(-(((ax - x_fold) / 0.0120) ** 2)) * w_fold_z * w_fold_y
+            # Smooth round cheek fullness gently above/outside the diagonal crease, well inside head outline (ax < 68 mm)
             w_roll = (
                 is_skin.astype(np.float64)
-                * np.exp(-(((ax - (x_fold + 0.020)) / 0.018) ** 2))
-                * np.exp(-(((z - (-0.044)) / 0.022) ** 2))
-                * _sm(0.022, 0.032, ax) * (1.0 - _sm(0.062, 0.076, ax))
-                * (1.0 - _sm(0.002, 0.024, y))
+                * np.exp(-(((ax - (x_fold + 0.022)) / 0.024) ** 2))
+                * np.exp(-(((z - (-0.042)) / 0.026) ** 2))
+                * _sm(0.022, 0.034, ax) * (1.0 - _sm(0.062, 0.078, ax))
+                * (1.0 - _sm(0.004, 0.028, y))
             )
-            D[:, 1] += 0.0030 * w_crease
-            D[:, 1] -= 0.0032 * w_roll
-            D[:, 2] += 0.0024 * w_roll
+            D[:, 1] += 0.0020 * w_crease
+            D[:, 1] -= 0.0018 * w_roll
+            D[:, 2] += 0.0018 * w_roll
 
             # (f) Pass 20 (b) 2: Strict lateral silhouette guard — damp outward +X on lateral cheeks/jowls
             # so cheeks NEVER bulge outside the head's outline at any step of the ramp (0..100%).
@@ -2861,6 +2901,16 @@ def apply_pass19_laugh_smile_shapes(H):
             m_lat_cap = is_skin & (ax > 0.060) & (z > -0.120) & (z < 0.010) & (y < 0.040)
             over_x = np.maximum(0.0, (ax + sgn * D[:, 0]) - (ax + 0.0005))
             D[:, 0] -= sgn * np.where(m_lat_cap, over_x, 0.0)
+
+            # Local Laplacian delta smoothing across the corner & nasolabial skin zone to eliminate
+            # single-edge cliffs and self-folding pinches while preserving inner lip back-face & head outline
+            w_cor_smooth = (
+                is_skin.astype(np.float64)
+                * _sm(0.036, 0.046, ax) * (1.0 - _sm(0.078, 0.094, ax))
+                * _sm(-0.098, -0.084, z) * (1.0 - _sm(-0.034, -0.022, z))
+                * (1.0 - _sm(0.006, 0.028, y))
+            )
+            D = _lap_smooth_delta(D, w_cor_smooth, iters=10, lam=0.55)
 
             shapes_dict[k] = D
             if log:
@@ -2986,29 +3036,18 @@ def apply_pass19_laugh_smile_shapes(H):
             w_cs_below_lid = w_cs_cliff * (1.0 - _sm(-0.024, -0.016, z))
             D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.60 * w_cs_below_lid), D[:, 2])
 
-            # Separate round apple cheek strictly under its own eye (ax=46 mm, z=-33 mm, compact 22x20 mm radius),
-            # cleanly separated from the nose (ax > 22 mm) and strictly inside the head outline (ax < 68 mm)
-            r2_apple = (((ax - 0.046) / 0.022) ** 2) + (((z - (-0.033)) / 0.020) ** 2)
+            # Separate round apple cheek strictly under its own eye (ax=46 mm, z=-28 mm), fading smoothly
+            # above the upper lip (z > -48 mm) so NO hard-edged shelf overhangs the nasolabial fold or corner!
+            r2_apple = (((ax - 0.046) / 0.022) ** 2) + (((z - (-0.028)) / 0.015) ** 2)
             w_apple = (
                 is_skin.astype(np.float64)
                 * np.exp(-0.5 * r2_apple)
                 * _sm(0.020, 0.030, ax) * (1.0 - _sm(0.064, 0.078, ax))
-                * (1.0 - _sm(-0.014, -0.006, z))
+                * _sm(-0.052, -0.038, z) * (1.0 - _sm(-0.014, -0.006, z))
                 * (1.0 - _sm(0.004, 0.026, y))
             )
-            D[:, 2] += 0.0060 * w_apple
-            D[:, 1] -= 0.0068 * w_apple
-
-            # Soft lower-cheek taper immediately below the apple cheek so no horizontal crease forms underneath
-            r2_taper = (((ax - 0.050) / 0.018) ** 2) + (((z - (-0.052)) / 0.018) ** 2)
-            w_taper = (
-                is_skin.astype(np.float64)
-                * np.exp(-0.5 * r2_taper)
-                * _sm(0.024, 0.034, ax) * (1.0 - _sm(0.064, 0.078, ax))
-                * (1.0 - _sm(0.004, 0.026, y))
-            )
-            D[:, 2] += 0.0014 * w_taper
-            D[:, 1] -= 0.0020 * w_taper
+            D[:, 2] += 0.0048 * w_apple
+            D[:, 1] -= 0.0038 * w_apple
 
             # Strict lateral silhouette guard: damp outward +X on lateral cheeks by 90% + hard outline cap
             w_cs_lat_x = (
@@ -3082,12 +3121,13 @@ def apply_pass19_laugh_smile_shapes(H):
                 mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
                 print(f"[pass19_step4e] {k} max delta edit: {mx:.2f} mm")
 
-    _apply_to(H["verts"], H["shapes"], H["part"], log=True)
+    _apply_to(H["verts"], H["shapes"], H["part"], faces_arr=H.get("faces"), log=True)
     if "rest0" in H and "shapes0" in H:
         p0 = H.get("part0", H["part"])
         if len(p0) != len(H["rest0"]):
             p0 = ["skin"] * len(H["rest0"])
-        _apply_to(H["rest0"], H["shapes0"], p0, log=False)
+        f0 = H.get("faces0", H.get("faces")) if len(H["rest0"]) == len(H["verts"]) else None
+        _apply_to(H["rest0"], H["shapes0"], p0, faces_arr=f0, log=False)
 
 
 def apply_pass19_step3_rest_sculpt(H):
