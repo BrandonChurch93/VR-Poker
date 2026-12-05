@@ -4,13 +4,17 @@
  *     head is still (not actively panning), <= 2 of 16 lines move and no line moves more than once.
  * (2) Lying ranking_card, pot money, and served order obstacles push a caption clear of the obstacle.
  */
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { gamePresets } from "../src/capture/presets";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
+import { readTheList } from "../src/sound/testing/listread";
 import { eyesView, overlaps, placeCaption, rectOfBox, rectOfPlacement, stillInView, type Box } from "../src/ui/placer";
 
 describe("caption stability and table-obstacle avoidance (B420 2, B461 7c)", () => {
+  beforeAll(async () => {
+    await readTheList();
+  });
   it("keeps hand.whole captions stable (0 noPlace, 0 outside view, <= 2 of 16 still-head moves, <= 1 per line)", () => {
     const night = startNight({ preset: "hand.whole", seed: config.seed });
     const ticks = Math.round(gamePresets["hand.whole"].seconds * config.clock.tickHz);

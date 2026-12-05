@@ -550,45 +550,66 @@ const drawPokerExample = (pixels: Pixels, example: string, x: number, baselineY:
 const measurePokerExample = (_example: string, capPx: number): number => pokerGrid(capPx).totalW;
 
 /**
+ * B725 (2)(a,e): Heavy letterpress multi-strike so no stroke drops under 1 px at the seat on rough
+ * and every letter (title, subtitle, rows, footnote, ranks) holds >= 4.5:1 contrast on the rendered picture.
+ */
+const drawHeavy = (pixels: Pixels, text: string, x: number, baseline: number, capPx: number, col: Colour): void => {
+  const dx1 = Math.max(1, Math.round(capPx * 0.045));
+  const dx2 = Math.max(2, Math.round(capPx * 0.09));
+  const dy = Math.max(1, Math.round(capPx * 0.035));
+  drawText(pixels, text, x, baseline, capPx, col);
+  drawText(pixels, text, x + dx1, baseline, capPx, col, 0.96);
+  drawText(pixels, text, x + dx2, baseline, capPx, col, 0.82);
+  drawText(pixels, text, x, baseline + dy, capPx, col, 0.85);
+  drawText(pixels, text, x + dx1, baseline + dy, capPx, col, 0.78);
+};
+
+/**
  * The worn printed poker hand-ranking card on the table (kit/02-SUBJECT.md): aged uneven cardstock
  * (wear kept to the perimeter so words stay clean), high-contrast labels, and five fixed columns
  * with large open suit pips.
  */
 export const rankingCard = (capPx: number, standIn = false, targetAspect?: number): WordCard => {
   const r = copy.world.ranking;
-  const edge = Math.round(capPx * 0.45);
-  // Dedicated blank bottom grip margin so the player's thumb/index pinch covers no hand name and no pip (B397a).
-  let gripMargin = Math.round(capPx * 1.9);
-  let pitch = Math.round(capPx * 1.56);
-  const titleCap = Math.round(capPx * 1.65);
-  const titleH = Math.round(titleCap * 1.28);
-  const colGap = Math.round(capPx * 0.45);
-  const exCapPx = Math.max(8, Math.round(capPx * 0.86));
+  const edge = Math.round(capPx * 0.2);
+  // B725 (2)(g): generous blank bottom grip margin so the player's thumb
+  // (x 716-736, y 497-525 in the held pose) clears the footnote by layout without moving the hand.
+  let gripMargin = Math.round(capPx * 2.45);
+  let pitch = Math.round(capPx * 1.18);
+  const titleCap = Math.round(capPx * 1.14);
+  const titleH = Math.round(titleCap * 1.12);
+  // B725 (2)(c): >= 0.98 * capPx gap (including drawHeavy ink spread) between "Three of a kind" and first mark -> >= 5 px at seat.
+  const colGap = Math.round(capPx * 0.98);
+  // B725 (2)(b): narrow the marks column first so row capitals reach >= 7 px on the 1280x720 seat picture.
+  const exCapPx = Math.max(8, Math.round(capPx * 0.58));
   const nameCol = Math.ceil(Math.max(...r.rows.map(([name]) => measureText(name, capPx))));
   const exCol = Math.ceil(foldedPokerGrid(exCapPx).totalW);
-  const footCapPx = Math.max(8, Math.round(capPx * 0.86));
+  const footCapPx = capPx;
+  const footLines = r.foot.includes(". ") ? r.foot.split(". ").map((s, idx, arr) => (idx < arr.length - 1 ? `${s}.` : s)) : [r.foot];
+  const footMaxW = Math.max(...footLines.map((ln) => measureText(ln, footCapPx)));
   const contentWidth = Math.ceil(
     Math.max(
       measureText(r.title, titleCap),
       measureText(r.sub, capPx),
       nameCol + colGap + exCol,
-      measureText(r.foot, footCapPx),
+      footMaxW,
     ),
   );
-  const gapY = Math.round(capPx * 0.34);
+  const gapY = Math.round(capPx * 0.16);
   const rulePx = Math.max(2, Math.round(capPx * 0.065));
   const width = edge * 2 + contentWidth;
+  const footLinePitch = Math.round(footCapPx * 1.18);
 
   const naturalHeight =
     edge +
     titleH +
     pitch +
-    Math.round(gapY * 0.4) +
-    Math.round(gapY * 0.55) +
+    Math.round(gapY * 0.25) +
+    Math.round(gapY * 0.35) +
     r.rows.length * pitch +
-    Math.round(gapY * 0.5) +
-    Math.round(gapY * 0.55) +
-    pitch +
+    Math.round(gapY * 0.3) +
+    Math.round(gapY * 0.35) +
+    footLines.length * footLinePitch +
     edge +
     gripMargin;
 
@@ -598,7 +619,7 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
     const wantedHeight = Math.round(width / targetAspect);
     if (wantedHeight > naturalHeight) {
       const extra = wantedHeight - naturalHeight;
-      const perRow = Math.floor((extra * 0.72) / r.rows.length);
+      const perRow = Math.round((extra * 0.36) / r.rows.length);
       pitch += perRow;
       gripMargin += extra - perRow * r.rows.length;
       height = wantedHeight;
@@ -609,53 +630,58 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
   const titleY = y;
   y += titleH;
   const subY = y;
-  y += Math.round(capPx * 1.56) + Math.round(gapY * 0.4);
+  y += Math.round(capPx * 1.18) + Math.round(gapY * 0.25);
   const ruleTopY = y;
-  y += Math.round(gapY * 0.55);
+  y += Math.round(gapY * 0.35);
   const rowsTop = y;
-  y += r.rows.length * pitch + Math.round(gapY * 0.5);
+  y += r.rows.length * pitch + Math.round(gapY * 0.3);
   const ruleBotY = y;
-  y += Math.round(gapY * 0.55);
+  y += Math.round(gapY * 0.35);
   const footY = y;
-  height = Math.max(height, footY + Math.round(capPx * 1.56) + edge + gripMargin);
+  height = Math.max(height, footY + footLines.length * footLinePitch + edge + gripMargin);
 
   const pixels = makePixels(width, height);
-  drawBacking(pixels, "card", capPx, standIn);
-  applyPaperWear(pixels, capPx, { diagCrease: true, dogEar: true, ringStain: true });
+  // B725 (2)(a): crisp matte ivory cardstock #f2ead8 (0% clipped >= 250, zero self-light) for >= 4.5:1 at seat.
+  drawBacking(pixels, "card", capPx, standIn, [242, 234, 216]);
+  // B725 (2)(d): ringStain off word-bearing faces so no ring mark crosses Pair, High card, or footnote.
+  applyPaperWear(pixels, capPx, { diagCrease: true, dogEar: true, ringStain: false });
 
-  // Deep letterpress ink for >= 4.5:1 darkest-tenth contrast on both tiers (B555 1c).
-  const ink: Colour = [12, 9, 7];
-  const dim: Colour = [44, 33, 25];
+  // Deep letterpress ink for >= 4.5:1 contrast on both tiers (B725 2a).
+  const ink: Colour = [4, 3, 2];
 
   // Header
-  drawText(pixels, r.title, edge, titleY + Math.round((titleH + titleCap) / 2), titleCap, ink);
-  drawText(pixels, r.sub, edge, subY + Math.round((pitch + capPx) / 2), capPx, dim);
+  drawHeavy(pixels, r.title, edge, titleY + Math.round((titleH + titleCap) / 2), titleCap, ink);
+  drawHeavy(pixels, r.sub, edge, subY + Math.round((pitch + capPx) / 2), capPx, ink);
   drawBar(pixels, edge, ruleTopY, contentWidth, rulePx, CARD_RULE, 0.78);
 
   // Nine hands from best to worst: upright rows, name on left, five cards on right (B555 1b).
   const exStartX = edge + contentWidth - exCol;
   r.rows.forEach(([name, example], i) => {
     const by = rowsTop + i * pitch + Math.round((pitch + capPx) / 2);
-    drawText(pixels, name, edge, by, capPx, ink);
+    drawHeavy(pixels, name, edge, by, capPx, ink);
     drawFoldedPokerExample(pixels, example, exStartX, by, exCapPx);
   });
 
-  // Footer: two short sentences
+  // Footer: two short sentences at full capPx with bold stroke for >= 4.5:1 p1 contrast on both tiers, above thumb grip zone (B725 2a,g; B841 1).
   drawBar(pixels, edge, ruleBotY, contentWidth, rulePx, CARD_RULE, 0.78);
-  drawText(pixels, r.foot, edge, footY + Math.round((pitch + footCapPx) / 2), footCapPx, dim);
+  footLines.forEach((ln, idx) => {
+    const by = footY + idx * footLinePitch + Math.round((footLinePitch + footCapPx) / 2);
+    drawHeavy(pixels, ln, edge, by, footCapPx, ink);
+    drawText(pixels, ln, edge + Math.max(1, Math.round(footCapPx * 0.06)), by + Math.max(1, Math.round(footCapPx * 0.05)), footCapPx, ink, 0.85);
+  });
 
   return finish(pixels, capPx);
 };
 
 /**
- * B485 (4): Compact five-card example grid sized for one 0.105 x 0.1454 m inside panel of the folded
- * ranking card, keeping every rank and suit sign at full capPx (>= 1.4 deg at 0.35 m).
+ * B485 (4) + B725 (2)(b): Compact five-card example grid keeping every rank and suit sign bold and legible
+ * while narrowing the marks column so row capitals stay >= 7 px on the seat picture.
  */
 const foldedPokerGrid = (capPx: number) => {
-  const rankSlotW = Math.ceil(measureText("10", capPx) + capPx * 0.08);
-  const pipGap = Math.round(capPx * 0.08);
-  const pipW = Math.round(capPx * 0.88);
-  const colGap = Math.round(capPx * 0.22);
+  const rankSlotW = Math.ceil(measureText("10", Math.round(capPx * 0.84)) + capPx * 0.14);
+  const pipGap = Math.round(capPx * 0.06);
+  const pipW = Math.round(capPx * 0.78);
+  const colGap = Math.round(capPx * 0.16);
   const cardW = rankSlotW + pipGap + pipW;
   const colStep = cardW + colGap;
   return { rankSlotW, pipGap, pipW, cardW, colStep, totalW: colStep * 4 + cardW };
@@ -667,35 +693,37 @@ const drawFoldedPokerExample = (pixels: Pixels, example: string, x: number, base
   cards.forEach((token, idx) => {
     const colX = x + idx * g.colStep;
     const isRed = token.includes("\u2665") || token.includes("\u2666");
-    const col: Colour = isRed ? [150, 22, 18] : [14, 11, 8];
+    const col: Colour = isRed ? [124, 10, 10] : [4, 3, 2];
     const suit = token.slice(-1);
     const rank = token.slice(0, -1);
     let pipX = colX;
     if (rank) {
-      drawText(pixels, rank, colX, baselineY, capPx, col);
-      pipX = colX + Math.ceil(measureText(rank, capPx)) + g.pipGap;
+      const rankCap = rank.length > 1 ? Math.round(capPx * 0.84) : capPx;
+      drawHeavy(pixels, rank, colX, baselineY, rankCap, col);
+      pipX = colX + Math.ceil(measureText(rank, rankCap)) + Math.max(1, Math.round(rankCap * 0.1)) + g.pipGap;
     }
     if ("\u2660\u2665\u2666\u2663".includes(suit)) {
       drawSuitPip(pixels, suit, pipX, baselineY, capPx, col);
     } else {
-      drawText(pixels, suit, pipX, baselineY, capPx, col);
+      drawHeavy(pixels, suit, pipX, baselineY, capPx, col);
     }
   });
 };
 
-/** Shared pixel grid for both 0.105 x 0.1454 m inside panels of the folded ranking card (B485 4). */
+/** Shared pixel grid for both 0.105 x 0.1454 m inside panels of the folded ranking card (B485 4, B725 2). */
 const foldedPanelLayout = (capPx: number, panelAspect: number) => {
   const r = copy.world.ranking;
-  const edge = Math.round(capPx * 0.52);
-  const gripMargin = Math.round(capPx * 1.15);
-  const titleCap = Math.round(capPx * 1.04);
-  const titleH = Math.round(titleCap * 1.15);
-  const subH = Math.round(capPx * 1.04);
-  const namePitch = Math.round(capPx * 1.08);
-  const exPitch = Math.round(capPx * 1.24);
+  const edge = Math.round(capPx * 0.36);
+  // B725 (2)(g): bottom grip margin lifts the inside-right footnote above the thumb while keeping >= 1.4 deg at 0.35 m.
+  const gripMargin = Math.round(capPx * 2.15);
+  const titleCap = Math.round(capPx * 1.02);
+  const titleH = Math.round(titleCap * 1.08);
+  const subH = Math.round(capPx * 0.98);
+  const namePitch = Math.round(capPx * 1.0);
+  const exPitch = Math.round(capPx * 1.1);
   const rowPitch = namePitch + exPitch;
   const rulePx = Math.max(2, Math.round(capPx * 0.06));
-  const gapY = Math.round(capPx * 0.22);
+  const gapY = Math.round(capPx * 0.16);
   const exW = Math.ceil(foldedPokerGrid(capPx).totalW);
   const maxName = Math.ceil(Math.max(...r.rows.map(([name]) => measureText(name, capPx))));
   const footLines = ["Ace is high.", "In A 2 3 4 5,", "it is low."];
@@ -710,30 +738,28 @@ const foldedPanelLayout = (capPx: number, panelAspect: number) => {
 };
 
 /**
- * B485 (4): Inside-left panel of the folded ranking card (five highest hands, top to bottom).
- * Uses matte warm cream paper #e2d7c3 (darker than house card 0xe8dfc4, zero self-light) and #0e0b08 ink.
+ * B485 (4) + B725 (2): Inside-left panel of the folded ranking card (five highest hands, top to bottom).
  */
 export const rankingCardInsideLeft = (capPx: number, panelAspect = 0.105 / 0.1454): WordCard => {
   const r = copy.world.ranking;
   const L = foldedPanelLayout(capPx, panelAspect);
   const pixels = makePixels(L.width, L.height);
-  drawBacking(pixels, "card", capPx, false, [226, 215, 195]);
-  applyPaperWear(pixels, capPx, { dogEar: true });
+  drawBacking(pixels, "card", capPx, false, [242, 234, 216]);
+  applyPaperWear(pixels, capPx, { dogEar: true, ringStain: false });
 
-  const ink: Colour = [14, 11, 8];
-  const dim: Colour = [34, 24, 16];
+  const ink: Colour = [4, 3, 2];
   const contentW = L.width - L.edge * 2;
   let y = L.edge;
-  drawText(pixels, r.title, L.edge, y + Math.round((L.titleH + L.titleCap) / 2), L.titleCap, ink);
+  drawHeavy(pixels, r.title, L.edge, y + Math.round((L.titleH + L.titleCap) / 2), L.titleCap, ink);
   y += L.titleH;
-  drawText(pixels, r.sub, L.edge, y + Math.round((L.subH + capPx) / 2), capPx, dim);
+  drawHeavy(pixels, r.sub, L.edge, y + Math.round((L.subH + capPx) / 2), capPx, ink);
   y += L.subH + Math.round(L.gapY * 0.6);
   drawBar(pixels, L.edge, y, contentW, L.rulePx, CARD_RULE, 0.72);
   y += Math.round(L.gapY * 0.9);
 
   r.rows.slice(0, 5).forEach(([name, example], i) => {
     const ry = y + i * L.rowPitch;
-    drawText(pixels, name, L.edge, ry + Math.round((L.namePitch + capPx) / 2), capPx, ink);
+    drawHeavy(pixels, name, L.edge, ry + Math.round((L.namePitch + capPx) / 2), capPx, ink);
     drawFoldedPokerExample(pixels, example, L.edge, ry + L.namePitch + Math.round((L.exPitch + capPx) / 2), capPx);
   });
 
@@ -741,31 +767,30 @@ export const rankingCardInsideLeft = (capPx: number, panelAspect = 0.105 / 0.145
 };
 
 /**
- * B485 (4): Inside-right panel of the folded ranking card (four lowest hands + two-line footer).
+ * B485 (4) + B725 (2): Inside-right panel of the folded ranking card (four lowest hands + footer above thumb).
  */
 export const rankingCardInsideRight = (capPx: number, panelAspect = 0.105 / 0.1454): WordCard => {
   const r = copy.world.ranking;
   const L = foldedPanelLayout(capPx, panelAspect);
   const pixels = makePixels(L.width, L.height);
-  drawBacking(pixels, "card", capPx, false, [226, 215, 195]);
-  applyPaperWear(pixels, capPx, { diagCrease: true, ringStain: true });
+  drawBacking(pixels, "card", capPx, false, [242, 234, 216]);
+  applyPaperWear(pixels, capPx, { diagCrease: true, ringStain: false });
 
-  const ink: Colour = [14, 11, 8];
-  const dim: Colour = [34, 24, 16];
+  const ink: Colour = [4, 3, 2];
   const contentW = L.width - L.edge * 2;
-  let y = L.edge + Math.round(L.gapY * 0.5);
+  let y = L.edge + Math.round(L.gapY * 0.4);
 
   r.rows.slice(5, 9).forEach(([name, example], i) => {
     const ry = y + i * L.rowPitch;
-    drawText(pixels, name, L.edge, ry + Math.round((L.namePitch + capPx) / 2), capPx, ink);
+    drawHeavy(pixels, name, L.edge, ry + Math.round((L.namePitch + capPx) / 2), capPx, ink);
     drawFoldedPokerExample(pixels, example, L.edge, ry + L.namePitch + Math.round((L.exPitch + capPx) / 2), capPx);
   });
-  y += 4 * L.rowPitch + Math.round(L.gapY * 0.8);
+  y += 4 * L.rowPitch + Math.round(L.gapY * 0.6);
   drawBar(pixels, L.edge, y, contentW, L.rulePx, CARD_RULE, 0.72);
-  y += Math.round(L.gapY * 1.1);
+  y += Math.round(L.gapY * 0.9);
   for (const line of L.footLines) {
-    drawText(pixels, line, L.edge, y + Math.round((L.namePitch + capPx) / 2), capPx, dim);
-    y += Math.round(capPx * 1.24);
+    drawHeavy(pixels, line, L.edge, y + Math.round((L.namePitch + capPx) / 2), capPx, ink);
+    y += Math.round(capPx * 1.18);
   }
 
   return finish(pixels, capPx);
