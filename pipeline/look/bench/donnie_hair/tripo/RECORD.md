@@ -411,3 +411,36 @@ The file's hair: 3.609 / 3.095 / 3.631. The control stands within 0.04 of the 1.
 Read plainly: at 1.5 x 1.5 the stretched crown reads 3.14 in 100 against 4.27 and the relief rises by 0.18 / 0.04 / 0.15; the dots over all do not fall (1.64 against 1.60). The crown's texels are 1.92 times the control's; the chart's covered texels rise from 192,731 to 206,088 (the square is better filled). At 1 texel the stretched crown is still over the bar (8.14). The stills are front, side and back: none looks down on the crown, so the relief reading does not say what the crown itself gained; that is UNKNOWN.
 
 Not built: a rough piece file with this uv. It would be a new npz and glb (the same points and triangles; new uv, new tangents, both pictures drawn again), and Donnie's builder would lay the new pictures in. Sheet `donnie.hair.crown.views.jpg` (the file, the control, the stretched crown); pictures `donnie.hair.crown.pictures.jpg` (control left, stretched right).
+
+## B1068 (1): Donnie's rough hair drawn straight into HIS rough atlas; the 394 px lay-in beside it (2:43 to 2:51 PM MT)
+
+The lead's worry: the 1.5 footprint was taken on rows at 512; laid in at 394 px a strand of 1.5 texels becomes about 1.15 of his. Ruled: draw straight into his atlas at his texel size, 1.5 of HIS texels, no laying in or resampling after; one row of the lay-in as it stands beside it.
+
+His file, read (not written) from origin/agent/head-donnie at dc6730dd by `tripo_hair_place.py` (new), MEASURED (`donnie.hair.inhisatlas.place.json`): the `head` primitive carries NO TANGENT; material donnie_clay_face, doubleSided true; atlas 1024 x 1024; the hair is _PART over 5: 1,531 points, 2,861 triangles, my rough piece in the same order (within 0.025 mm with his move taken off); his square side 0.385224, corner [0.001724, 0.583755] (found from the file, the same as he stated). STATED by him at 2:45: the page lights the rough hair by the frame the shader makes from the slopes, normalScale [1, -1], flipY false, mipmaps on.
+
+So the picture laid in until now (drawn for Blender's tangents on my own uv) is read by the page in another frame. Both rows below are read the same way by `tripo_hair_redraw_back.py` (rewritten): the picture put through the shader's frame at each texel centre to normals in the file's frame; dots counted on those (crown: triangles whose points' mean y is over 0.74); relief from stills of `tripo_hair_views.py --space object` (new switch), lit by those read-back normals, his file's colour picture under both.
+
+| picture in his atlas | dots, all | dots, crown | dots, rest | relief front / side / back | against the rays' own normals, degrees: middle / 95th; over 10 degrees |
+|---|---|---|---|---|---|
+| the lay-in as it stands in dc6730dd (my 512 picture at 1.5, brought to 394 px by his `hair_in.py`) | 1.28 | 2.63 | 1.00 | 2.170 / 1.942 / 2.221 | 5.74 / 20.51; 26.22 in 100 |
+| drawn straight in, 1.5 x 1.5 of his texels (sent) | 1.75 | 3.58 | 1.37 | 2.240 / 2.145 / 2.320 | 2.03 / 12.43; 8.79 in 100 |
+| drawn straight in, 1.25 x 1.25 (not sent) | 3.63 | 8.24 | 2.67 | 2.383 / 2.262 / 2.477 | 2.11 / 10.58; 5.84 in 100 |
+| the rays' own means, one texel of his (no picture made) | 6.22 | 13.65 | 4.66 | - | - |
+
+The file's hair: 3.609 / 3.095 / 3.631. His texels a mm on the hair: 0.48 / 0.63 / 1.13 (5th / middle / 95th by area).
+
+Read plainly: the lay-in was NOT over the dots bar (the bringing down to 394 px means again, so its dots fell, not rose); what was wrong with it is the frame, a middle of 5.74 degrees off the rays' normals against 2.03. The straight drawing at 1.5 is under 5 at both places and has 0.07 / 0.20 / 0.10 more relief than the lay-in; at 1.25 the crown is over the bar (8.24), so 1.5 stands and B1068 (2)'s larger share for the crown is not called for. Against the 512 rows the relief is lower (2.553 / 2.461 / 2.691 for the 512 control): his 394 px hold fewer texels a mm. Both rows stay under the file's; that difference stays open.
+
+Sent to Donnie's builder at 2:51: `donnie_hair_normal_in_his_atlas.rough.png`, sha256 a60639892d59221106fb29356fd8980135d810c1dd1926dd09d2151cc9cf6f07, 289,839 bytes, RGBA 1024 x 1024, alpha 255 on 119,512 texels (114,527 under his hair triangles, a ring of 4 px), none of them on a triangle of his that is not hair (MEASURED). Sheet `donnie.hair.inhisatlas.views.jpg`: the file; the lay-in; the straight drawing. UNSEEN on a page by me.
+
+Limit of the reading: the stills are Blender's, lit by normals I computed from the picture with the shader's formula as I understand it (three.js getTangentFrame; green up with normalScale y -1); the page itself has not drawn them. Mipmaps are not modelled.
+
+## B1068 (6): what draws the thin wavy line under the front of the rough rows
+
+MEASURED on the delivered rough piece's front still (`/tmp` views of 1:45): the line lies between the side locks 149 to 163 mm under the eye line, 2 px thick in the middle (5 at most), 329 pixels. A plain z-buffer of the piece in the same camera gives the nearest triangle at each of them: 302 a rim triangle facing the camera, 23 a body triangle facing the camera, 3 facing away, 1 none. So it is the turned-in rim of the piece's lower edge at the back (1.6 mm deep), seen from the front through the open inside where the still has no head or neck. It is geometry: not the alpha's edge (the piece has no alpha) and not the normal picture's border, so drawing into his atlas does not remove it. On the page the material is double-sided, so the inside of the back hair is drawn there too; how the line reads on his head is his still's to say.
+
+Also MEASURED in my own pieces: triangles whose winding opposes their normals: rough 209 (199 of the 398 rim triangles, 10 body triangles, 258 mm2 in all), film 519 (508 of 1,016 rim, 11 body, 4.9 mm2). Double-sided, the page turns the normal inward on them. Not mended.
+
+## B1068 (5): the 7 turned triangles of the fit on Donnie's film piece: tried, NOT mended
+
+The 7 (MEASURED): thin triangles near the edge, 1.6 to 7.5 mm2 with heights of 0.4 to 1.5 mm, their points moved 0.03 to 5.7 mm; five have two or three edge points. Tried in `tripo_hair_fit.py --mend 1` (off unless asked): the moves of their points and neighbours meaned, edge points laid again, then the three points of each still-turned triangle given one move. Result: 7 came to 2 by the tenth round and stayed at 2 to the sixtieth, and 7 points went under the scalp, the laid edge up to 4.05 mm off it. Worse than unmended on what the fit is for, so it is not the default. Also tried without the mend: the edge's pull reach 6 and 3 mm (6 and 7 turned), the gap's ramp 12 mm (6 turned). The rough piece's fit has none turned. The fitted film piece as it stands: 7 of 21,258 triangles turned, none under the scalp, none short of the gap.

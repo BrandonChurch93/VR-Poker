@@ -6,7 +6,8 @@
 --mm: millimetres to one unit of the file; --eye: the middle of the face on the eye line and the front of the eye, in the file's units
 (both STATED by the head's builder from his cut). Each picture is --frame millimetres wide and high at --px pixels a millimetre,
 the eye line at its middle row; front and back are centred on the face's middle, side on a column --sideCentre mm behind the eye's front,
-the face toward the left (his left side seen), as the sheet's profile. A side of the hair seen from inside is drawn as the grey ground.
+the face toward the left (his left side seen), as the sheet's profile. --space object: the tiers' normal pictures are read as
+<tier>.normal.object.png, normals in the file's frame (written by tripo_hair_redraw_back.py --views), not in a tangent frame. A side of the hair seen from inside is drawn as the grey ground.
 The lamp stands 35 degrees up and 30 degrees to the left of the camera in every view.
 """
 import sys, json, math
@@ -29,6 +30,7 @@ def material(name, colour, normal, rough):
     ic = nt.nodes.new("ShaderNodeTexImage"); ic.image = bpy.data.images.load(colour); nt.links.new(ic.outputs["Color"], bs.inputs["Base Color"])
     inn = nt.nodes.new("ShaderNodeTexImage"); inn.image = bpy.data.images.load(normal); inn.image.colorspace_settings.name = "Non-Color"
     nm = nt.nodes.new("ShaderNodeNormalMap"); nt.links.new(inn.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], bs.inputs["Normal"])
+    if normal.endswith(".object.png"): nm.space = "OBJECT"   # --space object: the picture holds normals in the file's frame (Blender's axes), not in a tangent frame
     bs.inputs["Roughness"].default_value = rough; bs.inputs["Metallic"].default_value = 0.0
     em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (GREY, GREY, GREY, 1); geo = nt.nodes.new("ShaderNodeNewGeometry"); mix = nt.nodes.new("ShaderNodeMixShader")
     nt.links.new(geo.outputs["Backfacing"], mix.inputs["Fac"]); nt.links.new(bs.outputs["BSDF"], mix.inputs[1]); nt.links.new(em.outputs["Emission"], mix.inputs[2]); nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
@@ -52,7 +54,7 @@ if arg.get("--whole", "0") == "1":   # the whole of his file, as it is (its own 
 else:
     obs = {"his": mesh("his", Z["co"], Z["no"], Z["tri"], Z["uv"], material("his", D + "image0.jpg", D + "image2.png", rough))}
     for t in ("film", "rough"):
-        z = np.load(H + t + ".npz"); obs[t] = mesh(t, z["co"], z["no"], z["tri"], z["uv"][z["tri"].ravel()], material(t, H + t + ".colour.jpg", H + t + ".normal.jpg", rough))
+        z = np.load(H + t + ".npz"); obs[t] = mesh(t, z["co"], z["no"], z["tri"], z["uv"][z["tri"].ravel()], material(t, H + t + ".colour.jpg", H + t + (".normal.object.png" if arg.get("--space") == "object" else ".normal.jpg"), rough))
 del Z
 
 sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = int(arg.get("--samples", 24)); sc.cycles.use_denoising = False

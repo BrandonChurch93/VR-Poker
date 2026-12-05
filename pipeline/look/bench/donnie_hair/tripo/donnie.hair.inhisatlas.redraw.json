@@ -1,0 +1,56 @@
+{
+ "mesh": "donnie_head_hair_place.rough.npz",
+ "points": 1531,
+ "pointsUsed": 1531,
+ "triangles": 2861,
+ "normals": "his, as given",
+ "undo": null,
+ "atlas": [
+  1024,
+  1024
+ ],
+ "boxOfTheHair_x0_y0_w_h": [
+  0,
+  595,
+  394,
+  400
+ ],
+ "raysATexelEachWay": 4,
+ "cage": 0.012,
+ "raysReach": 0.03,
+ "frame": "three",
+ "tangents": "Blender's (MikkTSpace) for his normals and his uv (in the mesh npz as `ta`; the picture is drawn in them only with --frame mikk)",
+ "cornersTangentsPartFromThePoints_deg_mean_p99": [
+  2.17,
+  58.03
+ ],
+ "pointsWithCornersOfBothSigns": 0,
+ "normalsFootprintInTexels": 1.5,
+ "ringOfFillInTexels": 4,
+ "texelsOfTheRing": 4985,
+ "raysInTrianglesWhoseWindingOpposesTheNormals": 1690,
+ "raysFoundHairOutsideEveryTriangle": 1745,
+ "texelsAHairTriangleCovers": 114527,
+ "ofThemWithARayOfTheirOwn": 113357,
+ "shareOfTheAtlas": 0.1092,
+ "raysThatMetASideTurnedAway": 0.00088,
+ "keptTexelsHeldToTheMostTilt": 0.00091,
+ "mostTiltKeptDeg": 85.0,
+ "dotsInTheNormals": [
+  0.03642,
+  5.85
+ ],
+ "texelsToAMm_5_50_95_byArea": [
+  0.48,
+  0.63,
+  1.13
+ ],
+ "files": {
+  "his.normal.png": {
+   "bytes": 289839
+  },
+  "his.colour.png": {
+   "bytes": 125945
+  }
+ }
+}

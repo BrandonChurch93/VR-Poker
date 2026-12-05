@@ -114,7 +114,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--piece", required=True); ap.add_argument("--scalp", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--scale", type=float, default=1.0); ap.add_argument("--origin", default="0,0,0"); ap.add_argument("--mm", type=float, required=True, help="mm to a unit of the scalp's frame")
     ap.add_argument("--gap", type=float, default=1.5); ap.add_argument("--ramp", type=float, default=6.0); ap.add_argument("--reach", type=float, default=30.0); ap.add_argument("--pull", type=float, default=12.0)
-    ap.add_argument("--freeBelow", type=float, default=-1e9); ap.add_argument("--glb", default=""); ap.add_argument("--scalpOutward", type=int, default=-1)
+    ap.add_argument("--freeBelow", type=float, default=-1e9); ap.add_argument("--mendGap", type=float, default=0.0); ap.add_argument("--mend", type=int, default=0); ap.add_argument("--glb", default=""); ap.add_argument("--scalpOutward", type=int, default=-1)
     a = ap.parse_args(); z = np.load(a.piece); co = z["co"].astype(np.float64); T = z["tri"].astype(np.int64); nf = int(z["trianglesBeforeTheRim"]); TH = T[:nf]; TR = T[nf:]
     org = np.array([float(x) for x in a.origin.split(",")]); k = a.scale * a.mm; P0 = (co - org) * k            # the piece in the scalp's frame, in mm
     S = np.load(a.scalp); surf = Surface(S["co"].astype(np.float64) * a.mm, S["tri"], None if a.scalpOutward < 0 else bool(a.scalpOutward))
@@ -137,6 +137,24 @@ def main():
         env = short.copy()
         for _ in range(its): env = np.maximum(short, W @ env); env[bb] = 0
         P[H] += env[:, None] * n1[H]
+    # 4b (only with --mend 1; tried on Donnie's film piece at 2:49 PM MT on the 5th of December: 7 turned triangles came to 2 and 7 points went
+    # under the scalp, so it is off unless asked). Triangles the move turned over: the move of their points, and of the points next to them, is meaned with their neighbours' moves
+    # until none is turned; the edge points among them are laid on the scalp again and the rest kept from under it. After 6 rounds
+    # the three points of each triangle still turned take one move (the mean of theirs) and the edge points among them are no longer laid
+    # again, only kept from under the scalp
+    tnr = lambda Q: np.cross(Q[TH[:, 1]] - Q[TH[:, 0]], Q[TH[:, 2]] - Q[TH[:, 0]]); t0n = tnr(P0); mend = []; touched = np.zeros(len(H), bool)
+    for r in range(60 if a.mend else 0):
+        bad = (t0n * tnr(P)).sum(1) < 0; mend.append(int(bad.sum()))
+        if not bad.any(): break
+        sel = np.zeros(len(co), bool); sel[TH[bad].ravel()] = True; sl = sel[H] | ((A @ sel[H].astype(np.float64)) > 0); touched |= sl
+        Dh = (P - P0)[H]; Dh[sl] = (W @ Dh)[sl]
+        if r >= 6:   # meaning alone has not untangled them: the three points of each turned triangle take one move, the mean of theirs
+            for t in TH[bad]: Dh[loc[t]] = Dh[loc[t]].mean(0)
+        P[H] = P0[H] + Dh; idx = H[sl]; cm, nm, dm = surf.nearest(P[idx]); pe = pulled[idx]
+        if r < 6: P[idx[pe]] = cm[pe]
+        else: P[idx[pe]] += np.maximum(0.0, -dm[pe])[:, None] * nm[pe]
+        # the points the mend touches are held off the scalp by --mendGap at most (the full gap's push is what turned thin triangles over)
+        sh = np.maximum(0.0, np.minimum(need[idx], a.mendGap) - dm); sh[pe] = 0; P[idx] += sh[:, None] * nm
     c1, n1, d1 = surf.nearest(P)
     # 5. the rim's second ring with its edge points; normals and tangents with the surface
     if rimonly.any():
@@ -171,7 +189,7 @@ def main():
                 before=dict(edgeToTheScalp_mm_5_50_95=pc(d0[edge]), laidEdgeToTheScalp_mm_5_50_95=pc(d0[pulled]) if pulled.any() else None, restToTheScalp_mm_5_50_95=pc(d0[hh]), pointsUnderTheScalp=int((d0[hair] < 0).sum()), pointsNearerThanTheGap=int((d0[hh] < a.gap).sum()), **scalp_out(P0)),
                 after=dict(edgeToTheScalp_mm_5_50_95=pc(d1[edge]), laidEdgeToTheScalp_mm_most=round(float(np.abs(d1[pulled]).max()), 3) if pulled.any() else None, restToTheScalp_mm_5_50_95=pc(d1[hh]), pointsUnderTheScalp=int((d1[hair] < -0.01).sum()), pointsShortOfTheirGapByOver_0_05mm=int(((need - d1)[hair] > 0.05).sum()), **scalp_out(P)),
                 moved_mm_5_50_95_most=pc(np.linalg.norm(P - P0, axis=1)[hair]) + [round(float(np.linalg.norm(P - P0, axis=1).max()), 2)], roundsOfThePush=rounds, spreadingStepsARound=its,
-                trianglesTurnedOverByTheMove=flips, edgesLengthAfterOverBefore_5_50_95=pc(l1 / np.maximum(l0, 1e-9)), normalsTurned_deg_50_95_most=[round(float(v), 2) for v in np.percentile(np.degrees(np.arccos(np.clip((gn0 * gn1).sum(1), -1, 1)))[hair], [50, 95, 100])], glb=glb)
+                trianglesTurnedOverByTheMove=flips, turnedTrianglesByRoundOfTheMend=mend, pointsTheMendTouched=int(touched.sum()), edgesLengthAfterOverBefore_5_50_95=pc(l1 / np.maximum(l0, 1e-9)), normalsTurned_deg_50_95_most=[round(float(v), 2) for v in np.percentile(np.degrees(np.arccos(np.clip((gn0 * gn1).sum(1), -1, 1)))[hair], [50, 95, 100])], glb=glb)
     json.dump(said, open(stem + ".fit.json", "w"), indent=1); print(json.dumps(said))
 
 
