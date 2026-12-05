@@ -1,0 +1,313 @@
+{
+ "what": "B501 (3): the outline rule of B490 (2)(a) read on the proof pictures themselves, through the proof's camera (110 mm on 24 mm; 2.51 m in front, 2.0 m at the side). This is the judge of a pair beside the sheet. In 0651utc_table_seed42_against_929f7b60.json every row of 'outline' and of 'shrunkAboutTheNoseTip' was DRAWN FLAT (no camera), for my head and for the generated shape alike: its front rows over-read the width of what lies behind the face by 4 to 7 %. Its side rows and its distances in space (againstGenerated) are not touched by this.",
+ "headTrueWidthAcrossTheEars": "UNKNOWN in metres: 289 mm drawn flat, 268 mm through the proof's camera, F2 reads 270 mm; nothing is built on it",
+ "pictures": "rest front and rest side rendered from 6db0c49309ca069e16bf6517731b7d61cd9fe74f with 0 changes, 32 samples (the head's outline there equals 929f7b60's: only the eyeballs differ)",
+ "front": {
+  "points": 1340,
+  "shareWithin2Percent": 0.895,
+  "meanMm": 3.3,
+  "p95Mm": 8.76,
+  "tolMm": 7.52,
+  "sectors": [
+   {
+    "fromDeg": 0,
+    "points": 125,
+    "meanSignedMm": 0.8,
+    "p95Mm": 3.1,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 30,
+    "points": 137,
+    "meanSignedMm": -3.3,
+    "p95Mm": 9.1,
+    "share": 0.839
+   },
+   {
+    "fromDeg": 60,
+    "points": 148,
+    "meanSignedMm": -4.9,
+    "p95Mm": 7.4,
+    "share": 0.966
+   },
+   {
+    "fromDeg": 90,
+    "points": 149,
+    "meanSignedMm": -8.0,
+    "p95Mm": 9.8,
+    "share": 0.396
+   },
+   {
+    "fromDeg": 120,
+    "points": 139,
+    "meanSignedMm": -4.7,
+    "p95Mm": 10.3,
+    "share": 0.827
+   },
+   {
+    "fromDeg": 150,
+    "points": 122,
+    "meanSignedMm": 0.3,
+    "p95Mm": 1.8,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 180,
+    "points": 112,
+    "meanSignedMm": -3.2,
+    "p95Mm": 4.5,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 210,
+    "points": 127,
+    "meanSignedMm": -0.7,
+    "p95Mm": 4.3,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 240,
+    "points": 22,
+    "meanSignedMm": -1.6,
+    "p95Mm": 5.2,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 270,
+    "points": 23,
+    "meanSignedMm": -2.4,
+    "p95Mm": 6.4,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 300,
+    "points": 127,
+    "meanSignedMm": -0.4,
+    "p95Mm": 3.1,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 330,
+    "points": 109,
+    "meanSignedMm": -2.3,
+    "p95Mm": 3.7,
+    "share": 1.0
+   }
+  ],
+  "rowsTileRightLeftRenderRightLeftMm": {
+   "100": [
+    41.0,
+    30.0,
+    15.3,
+    13.5
+   ],
+   "130": [
+    72.2,
+    66.1,
+    58.8,
+    56.3
+   ],
+   "160": [
+    96.7,
+    94.3,
+    82.6,
+    81.4
+   ],
+   "190": [
+    107.7,
+    105.9,
+    99.8,
+    98.5
+   ],
+   "220": [
+    115.7,
+    114.5,
+    111.4,
+    109.6
+   ],
+   "250": [
+    121.8,
+    118.1,
+    120.6,
+    120.0
+   ],
+   "280": [
+    122.4,
+    121.2,
+    123.6,
+    122.4
+   ],
+   "310": [
+    124.9,
+    123.0,
+    124.2,
+    123.6
+   ],
+   "340": [
+    124.2,
+    121.8,
+    124.2,
+    123.0
+   ],
+   "370": [
+    126.7,
+    129.1,
+    128.5,
+    127.3
+   ],
+   "400": [
+    135.9,
+    134.0,
+    134.0,
+    132.8
+   ],
+   "430": [
+    135.3,
+    133.4,
+    132.8,
+    131.6
+   ],
+   "460": [
+    133.4,
+    131.6,
+    128.5,
+    127.9
+   ],
+   "490": [
+    126.7,
+    124.2,
+    123.0,
+    121.8
+   ],
+   "520": [
+    114.5,
+    112.6,
+    112.0,
+    110.8
+   ],
+   "550": [
+    93.0,
+    92.4,
+    94.3,
+    94.3
+   ],
+   "580": [
+    89.4,
+    88.1,
+    88.7,
+    87.5
+   ],
+   "610": [
+    80.2,
+    79.6,
+    79.6,
+    78.3
+   ]
+  }
+ },
+ "side": {
+  "points": 2005,
+  "shareWithin2Percent": 0.901,
+  "meanMm": 2.92,
+  "p95Mm": 12.66,
+  "tolMm": 7.52,
+  "sectors": [
+   {
+    "fromDeg": 0,
+    "points": 158,
+    "meanSignedMm": -0.9,
+    "p95Mm": 1.5,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 30,
+    "points": 137,
+    "meanSignedMm": -0.7,
+    "p95Mm": 1.1,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 60,
+    "points": 160,
+    "meanSignedMm": -0.2,
+    "p95Mm": 1.0,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 90,
+    "points": 185,
+    "meanSignedMm": 0.0,
+    "p95Mm": 1.0,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 120,
+    "points": 191,
+    "meanSignedMm": -0.8,
+    "p95Mm": 3.7,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 150,
+    "points": 151,
+    "meanSignedMm": 0.9,
+    "p95Mm": 2.8,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 180,
+    "points": 209,
+    "meanSignedMm": 0.5,
+    "p95Mm": 1.5,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 210,
+    "points": 281,
+    "meanSignedMm": 0.6,
+    "p95Mm": 6.2,
+    "share": 0.982
+   },
+   {
+    "fromDeg": 240,
+    "points": 176,
+    "meanSignedMm": 2.0,
+    "p95Mm": 12.2,
+    "share": 0.716
+   },
+   {
+    "fromDeg": 270,
+    "points": 42,
+    "meanSignedMm": 27.1,
+    "p95Mm": 32.2,
+    "share": 0.0
+   },
+   {
+    "fromDeg": 300,
+    "points": 166,
+    "meanSignedMm": 10.8,
+    "p95Mm": 25.7,
+    "share": 0.392
+   },
+   {
+    "fromDeg": 330,
+    "points": 149,
+    "meanSignedMm": -1.1,
+    "p95Mm": 1.5,
+    "share": 1.0
+   }
+  ]
+ },
+ "flatRowsOfTheTableForMyHead": {
+  "front": {
+   "shareWithin2Percent": 0.814,
+   "meanMm": 4.87,
+   "p95Mm": 9.79
+  },
+  "side": {
+   "shareWithin2Percent": 0.905,
+   "meanMm": 3.01,
+   "p95Mm": 12.69
+  }
+ }
+}
