@@ -2,16 +2,16 @@
 
 For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node pipeline/sound/listenfirst.mjs --write`; no call. Nobody in the build can hear: each reason is a measured number (MEASURED) or a tool's words (STATED), never a judgement of how a line sounds.
 
-84 of the 137 rows of Job 3 that have a file in the game's list are named here.
+94 of the 154 rows of Job 3 that have a file in the game's list are named here.
 
 ## By reason
 
 - 14: a voice row heard with another word: `A1.01`, `A4.07`, `A5.08`, `A5.09`, `A6.05`, `A6.12`, `A6.18`, `A9.03`, `A9.22`, `A10.22a`, `A13.01`, `B5.04`, `D3.07`, `E4.08`
-- 57: the first word starts late after the file's first sound: `A1.01`, `A3.16`, `A4.07`, `A4.09`, `A5.05`, `A5.09`, `A5.13`, `A5.15`, `A5.21`, `A5.26`, `A6.04`, `A6.07`, `A6.12`, `A6.23`, `A6.33`, `A6.45`, `A6.54`, `A6.64`, `A6.70`, `A6.76`, `A6.82`, `A7.05`, `A7.19`, `A9.01`, `A9.05`, `A9.11`, `A9.24`, `A9.30`, `A10.08`, `A10.13`, `A10.20`, `A10.22`, `A10.22a`, `A10.38`, `A10.39`, `A11.11`, `A12.04`, `A13.04`, `A13.06`, `A13.08a`, `B1.03`, `B1.09`, `B1.10`, `B2.03`, `B3.07`, `B6.01`, `B6.06`, `C2.10`, `C11.06`, `D1.42`, `D1.46`, `D1.124`, `D1.125`, `D1.150`, `D3.07`, `D3.27`, `E4.06`
-- 6: the words were placed by a second way, a hearing's word times: `A1.10`, `A2.07`, `A3.02`, `A7.11`, `B1.06`, `B1.11`
+- 64: the first word starts late after the file's first sound: `A1.01`, `A3.16`, `A4.07`, `A4.09`, `A5.05`, `A5.09`, `A5.13`, `A5.15`, `A5.21`, `A5.26`, `A6.04`, `A6.07`, `A6.12`, `A6.23`, `A6.33`, `A6.45`, `A6.54`, `A6.64`, `A6.70`, `A6.76`, `A6.82`, `A7.05`, `A7.19`, `A9.01`, `A9.05`, `A9.11`, `A9.24`, `A9.30`, `A10.08`, `A10.13`, `A10.20`, `A10.22`, `A10.22a`, `A10.27`, `A10.38`, `A10.39`, `A11.11`, `A12.04`, `A13.04`, `A13.06`, `A13.08a`, `B1.03`, `B1.09`, `B1.10`, `B2.03`, `B2.13`, `B3.07`, `B6.01`, `B6.06`, `C2.10`, `C11.01`, `C11.06`, `C11.08`, `D1.42`, `D1.46`, `D1.106`, `D1.107`, `D1.124`, `D1.125`, `D1.150`, `D3.07`, `D3.08`, `D3.27`, `E4.06`
+- 8: the words were placed by a second way, a hearing's word times: `A1.10`, `A2.07`, `A3.02`, `A7.11`, `B1.06`, `B1.11`, `B12.06`, `D1.105`
 - 6: the timing that ships did not pass the check: `A3.16`, `A9.11`, `A9.20`, `A13.06`, `B6.04`, `C11.06`
-- 7: a voice row held by its peak: `A6.01`, `A6.29`, `A7.07`, `A9.03`, `A12.04`, `B6.04`, `B6.06`
-- 2: a one-word take with a short sound after its word: `A6.01`, `A6.39`
+- 8: a voice row held by its peak: `A6.01`, `A6.29`, `A7.07`, `A9.03`, `A12.04`, `B3.01`, `B6.04`, `B6.06`
+- 3: a one-word take with a short sound after its word: `A6.01`, `A6.39`, `A10.27`
 - 1: the stretch kept ends in a short sound counted as the word's own stop and release: `A6.12`
 - 7: a row with no word, bought alone and first on the lead's word: `F1.03`, `F1.04`, `F1.31`, `F1.32`, `F1.33`, `F1.34`, `F1.35`
 - 2: near a line of the stop-start check, so heard first among the rows with no word: `F1.03`, `F1.04`
@@ -124,6 +124,9 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
 - `A10.22a` Vince, "Now is good." (`public/audio/opus/voice/A10.22a.ogg`, `public/audio/mp3/voice/A10.22a.mp3`)
     - a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row "Now is good."; small.en heard "That was good."; medium.en heard "That was good.": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended
     - the first word starts late after the file's first sound (Decision B48): "Now" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `A10.27` Vince, "Hm." (`public/audio/opus/voice/A10.27.ogg`, `public/audio/mp3/voice/A10.27.mp3`)
+    - the first word starts late after the file's first sound (Decision B48): "Hm." starts at 0.162 s, the file sounds from 0.03 s, 0.132 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+    - a one-word take with a short sound after its word (MEASURED): 0.630 s of sound, a silence of 0.240 s, then 0.010 s of sound; less than 0.1 s is not counted as a second saying of the word (the lead's ruling B559, Dec 5, 2026, 2:34 AM MT, point 3; the number is the sound owner's). UNKNOWN what the short sound is
 - `A10.38` Vince, "Damn." (`public/audio/opus/voice/A10.38.ogg`, `public/audio/mp3/voice/A10.38.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Damn." starts at 0.805 s, the file sounds from 0.03 s, 0.775 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `A10.39` Vince, "Well played." (`public/audio/opus/voice/A10.39.ogg`, `public/audio/mp3/voice/A10.39.mp3`)
@@ -154,6 +157,10 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
     - the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of "guy!" (score 0, at 1.989 to 2.049 s): its own score for the word is under 0.1; its 5 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words
 - `B2.03` Vince, "Beginner's luck." (`public/audio/opus/voice/B2.03.ogg`, `public/audio/mp3/voice/B2.03.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Beginner's" starts at 0.73 s, the file sounds from 0.03 s, 0.7 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `B2.13` Donnie, "I taught him everything he knows." (`public/audio/opus/voice/B2.13.ogg`, `public/audio/mp3/voice/B2.13.mp3`)
+    - the first word starts late after the file's first sound (Decision B48): "I" starts at 0.141 s, the file sounds from 0.02 s, 0.121 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `B3.01` Donnie, "Tough break, pal." (`public/audio/opus/voice/B3.01.ogg`, `public/audio/mp3/voice/B3.01.mp3`)
+    - a voice row held by its peak (Decision B50): the file that ships measures -23.6 LUFS with its loudest sample at -3.3 dB. To reach mix.voiceLufs (-19) it would be turned up 4.6 dB; mix.truePeakMaxDb (-1) lets it be turned up 2.3 dB. It plays 2.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again
 - `B3.07` Vince, "Should have folded." (`public/audio/opus/voice/B3.07.ogg`, `public/audio/mp3/voice/B3.07.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Should" starts at 1.24 s, the file sounds from 0.03 s, 1.21 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `B5.04` Vince, "Brave." (`public/audio/opus/voice/B5.04.ogg`, `public/audio/mp3/voice/B5.04.mp3`)
@@ -166,15 +173,27 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
 - `B6.06` Vince, "The cards won't change." (`public/audio/opus/voice/B6.06.ogg`, `public/audio/mp3/voice/B6.06.mp3`)
     - a voice row held by its peak (Decision B50): the file that ships measures -22.1 LUFS with its loudest sample at -2.8 dB. To reach mix.voiceLufs (-19) it would be turned up 3.1 dB; mix.truePeakMaxDb (-1) lets it be turned up 1.8 dB. It plays 1.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again
     - the first word starts late after the file's first sound (Decision B48): "The" starts at 0.867 s, the file sounds from 0.03 s, 0.837 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `B12.06` Donnie, "Pal, don't... do it. No, don't." (`public/audio/opus/voice/B12.06.ogg`, `public/audio/mp3/voice/B12.06.mp3`)
+    - the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of "Pal," (score 0.021, at 0.1 to 0.381 s): its own score for the word is under 0.1; its 6 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words
 - `C2.10` Vince, "Obliged." (`public/audio/opus/voice/C2.10.ogg`, `public/audio/mp3/voice/C2.10.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Obliged." starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `C11.01` Sal, "What?" (`public/audio/opus/voice/C11.01.ogg`, `public/audio/mp3/voice/C11.01.mp3`)
+    - the first word starts late after the file's first sound (Decision B48): "What?" starts at 0.404 s, the file sounds from 0.03 s, 0.374 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `C11.06` Vince, "Help you?" (`public/audio/opus/voice/C11.06.ogg`, `public/audio/mp3/voice/C11.06.mp3`)
     - the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of "you?" (score 0.091, at 0.471 to 0.697 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)
     - the first word starts late after the file's first sound (Decision B48): "Help" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `C11.08` Vince, "Still looking." (`public/audio/opus/voice/C11.08.ogg`, `public/audio/mp3/voice/C11.08.mp3`)
+    - the first word starts late after the file's first sound (Decision B48): "Still" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `D1.42` Sal, "Vince, that thing Thursday." (`public/audio/opus/voice/D1.42.ogg`, `public/audio/mp3/voice/D1.42.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Vince," starts at 0.182 s, the file sounds from 0 s, 0.182 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `D1.46` Donnie, "What thing?" (`public/audio/opus/voice/D1.46.ogg`, `public/audio/mp3/voice/D1.46.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "What" starts at 0.163 s, the file sounds from 0.03 s, 0.133 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `D1.105` Sal, "I owned a piece of a racehorse once." (`public/audio/opus/voice/D1.105.ogg`, `public/audio/mp3/voice/D1.105.mp3`)
+    - the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of "a" (score 0.023, at 0.504 to 0.525 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words
+- `D1.106` Vince, "Which piece?" (`public/audio/opus/voice/D1.106.ogg`, `public/audio/mp3/voice/D1.106.mp3`)
+    - the first word starts late after the file's first sound (Decision B48): "Which" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `D1.107` Sal, "The slow piece." (`public/audio/opus/voice/D1.107.ogg`, `public/audio/mp3/voice/D1.107.mp3`)
+    - the first word starts late after the file's first sound (Decision B48): "The" starts at 0.157 s, the file sounds from 0.03 s, 0.127 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `D1.124` Donnie, "Vince, you ever been in love?" (`public/audio/opus/voice/D1.124.ogg`, `public/audio/mp3/voice/D1.124.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Vince," starts at 0.722 s, the file sounds from 0.03 s, 0.692 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `D1.125` Vince, "Once." (`public/audio/opus/voice/D1.125.ogg`, `public/audio/mp3/voice/D1.125.mp3`)
@@ -184,6 +203,8 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
 - `D3.07` Vince, "Anyway." (`public/audio/opus/voice/D3.07.ogg`, `public/audio/mp3/voice/D3.07.mp3`)
     - a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row "Anyway."; small.en heard "...anyway.": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first
     - the first word starts late after the file's first sound (Decision B48): "Anyway." starts at 0.323 s, the file sounds from 0.15 s, 0.173 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
+- `D3.08` Donnie, "Where was I?" (`public/audio/opus/voice/D3.08.ogg`, `public/audio/mp3/voice/D3.08.mp3`)
+    - the first word starts late after the file's first sound (Decision B48): "Where" starts at 0.181 s, the file sounds from 0 s, 0.181 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `D3.27` Donnie, "You believe me, right, pal?" (`public/audio/opus/voice/D3.27.ogg`, `public/audio/mp3/voice/D3.27.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "You" starts at 0.23 s, the file sounds from 0.03 s, 0.2 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `E4.06` Donnie, "I told you he's alright!" (`public/audio/opus/voice/E4.06.ogg`, `public/audio/mp3/voice/E4.06.mp3`)

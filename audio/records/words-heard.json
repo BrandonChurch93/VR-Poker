@@ -32872,6 +32872,316 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:27 AM MT",
    "file": "out/work/sound/rest-cuts/B3.01.take1/B3.01.wav"
+  },
+  "db6b74b19b3e8d11a25fd7af737963a70ce7ed1227aaa726beb279ae83f01be8:small.en": {
+   "text": "Kid, who is this guy? You bring a shark to my table? I taught him everything he knows. Then how's he winning?",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.879
+    },
+    {
+     "w": "who",
+     "start": 0.6,
+     "end": 0.8,
+     "p": 0.974
+    },
+    {
+     "w": "is",
+     "start": 0.8,
+     "end": 1.02,
+     "p": 0.988
+    },
+    {
+     "w": "this",
+     "start": 1.02,
+     "end": 1.28,
+     "p": 0.998
+    },
+    {
+     "w": "guy?",
+     "start": 1.28,
+     "end": 1.62,
+     "p": 0.998
+    },
+    {
+     "w": "You",
+     "start": 2,
+     "end": 2.14,
+     "p": 0.986
+    },
+    {
+     "w": "bring",
+     "start": 2.14,
+     "end": 2.32,
+     "p": 0.996
+    },
+    {
+     "w": "a",
+     "start": 2.32,
+     "end": 2.48,
+     "p": 0.994
+    },
+    {
+     "w": "shark",
+     "start": 2.48,
+     "end": 2.86,
+     "p": 0.914
+    },
+    {
+     "w": "to",
+     "start": 2.86,
+     "end": 3.1,
+     "p": 0.998
+    },
+    {
+     "w": "my",
+     "start": 3.1,
+     "end": 3.28,
+     "p": 0.998
+    },
+    {
+     "w": "table?",
+     "start": 3.28,
+     "end": 3.66,
+     "p": 0.998
+    },
+    {
+     "w": "I",
+     "start": 3.98,
+     "end": 4.2,
+     "p": 0.959
+    },
+    {
+     "w": "taught",
+     "start": 4.2,
+     "end": 4.42,
+     "p": 0.99
+    },
+    {
+     "w": "him",
+     "start": 4.42,
+     "end": 4.56,
+     "p": 0.993
+    },
+    {
+     "w": "everything",
+     "start": 4.56,
+     "end": 4.88,
+     "p": 0.996
+    },
+    {
+     "w": "he",
+     "start": 4.88,
+     "end": 5.2,
+     "p": 0.997
+    },
+    {
+     "w": "knows.",
+     "start": 5.2,
+     "end": 5.54,
+     "p": 0.998
+    },
+    {
+     "w": "Then",
+     "start": 6.12,
+     "end": 6.24,
+     "p": 0.974
+    },
+    {
+     "w": "how's",
+     "start": 6.24,
+     "end": 6.56,
+     "p": 0.958
+    },
+    {
+     "w": "he",
+     "start": 6.56,
+     "end": 6.7,
+     "p": 0.999
+    },
+    {
+     "w": "winning?",
+     "start": 6.7,
+     "end": 7.04,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:33 AM MT",
+   "file": "audio/voice/source/rest.B2.m03.take1.wav"
+  },
+  "33d964acec946d73c457de1e9a86abc86b17ba784d276526d96ec154a8f1620e:small.en": {
+   "text": "Kid, who is this guy? You bring a shark to my table?",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.788
+    },
+    {
+     "w": "who",
+     "start": 0.6,
+     "end": 0.78,
+     "p": 0.959
+    },
+    {
+     "w": "is",
+     "start": 0.78,
+     "end": 1.02,
+     "p": 0.987
+    },
+    {
+     "w": "this",
+     "start": 1.02,
+     "end": 1.26,
+     "p": 0.997
+    },
+    {
+     "w": "guy?",
+     "start": 1.26,
+     "end": 1.58,
+     "p": 0.998
+    },
+    {
+     "w": "You",
+     "start": 2,
+     "end": 2.12,
+     "p": 0.98
+    },
+    {
+     "w": "bring",
+     "start": 2.12,
+     "end": 2.32,
+     "p": 0.996
+    },
+    {
+     "w": "a",
+     "start": 2.32,
+     "end": 2.46,
+     "p": 0.997
+    },
+    {
+     "w": "shark",
+     "start": 2.46,
+     "end": 2.84,
+     "p": 0.797
+    },
+    {
+     "w": "to",
+     "start": 2.84,
+     "end": 3.1,
+     "p": 0.997
+    },
+    {
+     "w": "my",
+     "start": 3.1,
+     "end": 3.28,
+     "p": 0.998
+    },
+    {
+     "w": "table?",
+     "start": 3.28,
+     "end": 3.6,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:33 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B2.m03.take1/B2.12.wav"
+  },
+  "f29c186df52c3876d065a74319be3abee489cb6f5524a77f7e4490bc7e3e2e54:small.en": {
+   "text": "I taught him everything he knows.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.934
+    },
+    {
+     "w": "taught",
+     "start": 0.22,
+     "end": 0.44,
+     "p": 0.997
+    },
+    {
+     "w": "him",
+     "start": 0.44,
+     "end": 0.6,
+     "p": 0.991
+    },
+    {
+     "w": "everything",
+     "start": 0.6,
+     "end": 0.92,
+     "p": 0.996
+    },
+    {
+     "w": "he",
+     "start": 0.92,
+     "end": 1.2,
+     "p": 0.996
+    },
+    {
+     "w": "knows.",
+     "start": 1.2,
+     "end": 1.52,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:33 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B2.m03.take1/B2.13.wav"
+  },
+  "9c8f9292a4284751fbac55368533f62e646999204a16f2dc78d6c20b477ed4c1:small.en": {
+   "text": "Then how's he winning?",
+   "words": [
+    {
+     "w": "Then",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.45
+    },
+    {
+     "w": "how's",
+     "start": 0.2,
+     "end": 0.54,
+     "p": 0.916
+    },
+    {
+     "w": "he",
+     "start": 0.54,
+     "end": 0.64,
+     "p": 0.998
+    },
+    {
+     "w": "winning?",
+     "start": 0.64,
+     "end": 0.94,
+     "p": 0.96
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:33 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B2.m03.take1/B2.14.wav"
+  },
+  "9bf9edc8efd7e1c7634c44e1c721313783c33927ae7557fe48f83f6705de1ef5:small.en": {
+   "text": "Hahaha",
+   "words": [
+    {
+     "w": "Hahaha",
+     "start": 0,
+     "end": 1.18,
+     "p": 0.359
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:33 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B2.m03.take1/B2.r01.wav"
   }
  },
  "rows": {
@@ -44251,6 +44561,158 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:27 AM MT"
+  },
+  "B2.12": {
+   "id": "B2.12",
+   "piece": "rest.B2.m03",
+   "take": "rest.B2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Kid, who is this guy? You bring a shark to my table?",
+   "cut": {
+    "file": "audio/voice/source/rest.B2.m03.take1.wav",
+    "start": 0.01,
+    "end": 3.915
+   },
+   "sha256": "33d964acec946d73",
+   "first": {
+    "model": "small.en",
+    "heard": "Kid, who is this guy? You bring a shark to my table?",
+    "pass": true,
+    "want": [
+     "kid",
+     "who",
+     "is",
+     "this",
+     "guy",
+     "you",
+     "bring",
+     "a",
+     "shark",
+     "to",
+     "my",
+     "table"
+    ],
+    "got": [
+     "kid",
+     "who",
+     "is",
+     "this",
+     "guy",
+     "you",
+     "bring",
+     "a",
+     "shark",
+     "to",
+     "my",
+     "table"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:33 AM MT"
+  },
+  "B2.13": {
+   "id": "B2.13",
+   "piece": "rest.B2.m03",
+   "take": "rest.B2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I taught him everything he knows.",
+   "cut": {
+    "file": "audio/voice/source/rest.B2.m03.take1.wav",
+    "start": 3.98,
+    "end": 5.91
+   },
+   "sha256": "f29c186df52c3876",
+   "first": {
+    "model": "small.en",
+    "heard": "I taught him everything he knows.",
+    "pass": true,
+    "want": [
+     "i",
+     "taught",
+     "him",
+     "everything",
+     "he",
+     "knows"
+    ],
+    "got": [
+     "i",
+     "taught",
+     "him",
+     "everything",
+     "he",
+     "knows"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:33 AM MT"
+  },
+  "B2.14": {
+   "id": "B2.14",
+   "piece": "rest.B2.m03",
+   "take": "rest.B2.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Then how's he winning?",
+   "cut": {
+    "file": "audio/voice/source/rest.B2.m03.take1.wav",
+    "start": 6.05,
+    "end": 7.34
+   },
+   "sha256": "9c8f9292a4284751",
+   "first": {
+    "model": "small.en",
+    "heard": "Then how's he winning?",
+    "pass": true,
+    "want": [
+     "then",
+     "hows",
+     "he",
+     "winning"
+    ],
+    "got": [
+     "then",
+     "hows",
+     "he",
+     "winning"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:33 AM MT"
   }
  }
 }

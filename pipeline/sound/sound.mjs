@@ -57,7 +57,7 @@ import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, roadRow, laughEnd, lau
 import { hearing } from "./lib/words.mjs";
 import { REST9, isRest9Row, rest9Charged, rest9Guard, B626, shipOrStay } from "./lib/rest.mjs";
 import { writeFaceFields } from "./facefields.mjs";
-import { NOWORD9, burstsOf, burstsLine, STOPSTART9, MEASURED_AGAIN, noWordReasons } from "./lib/noword.mjs";
+import { NOWORD9, burstsOf, burstsLine, burstsWords, STOPSTART9, MEASURED_AGAIN, noWordReasons, SCENE_NOWORD9, sceneKeep } from "./lib/noword.mjs";
 import { restNow } from "./restplan.mjs";
 import { NOTE, NOTE_VOICE, NOTE_LAUGH, notePiece, noteGuard, noteMayBuy, noteCharged, marksOfPiece, notePlan, laughPlan, unitOf, VOICE_UNIT, isNoteRow, noteWhy } from "./lib/note.mjs";
 import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
@@ -1191,11 +1191,27 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
     const said = oneWordTwice(d.mono, d.rate, sceneRows[0].spoken ?? sceneRows[0].text ?? "");
     if (said.applies) lines.push({ name: ONE_WORD_ONCE, pass: !said.twice, detail: said.twice ? `MEASURED: the take holds ${said.soundBefore} s and ${said.soundAfter} s of sound with a silence of ${said.silence} s between: its one word more than once, or another sound beside it. Missed, whatever the two hearings say (${B559.rule}, point 3)` : `MEASURED: ${said.silence ? `the longest silence between two sounds is ${said.silence} s, with ${said.soundBefore} s of sound before it and ${said.soundAfter} s after: less than ${B559.wordSoundSeconds} s on one side is no second saying of the word` : `no silence of ${HALVES.minBetweenSeconds} s or longer between two sounds`} (${B559.rule}, point 3)` });
   }
+  // A row with no word inside a scene (a cue, or a sound row among lines): the four lines of B612 (2) read its cut
+  // as they read a row made alone. Named: that row's cut is not kept and it is not bought again in this pass (B597);
+  // the scene's other rows are not touched and the scene fails nothing by it.
+  const keepAsked = (take.rest?.keep ?? unit.keep).filter((id) => sceneRows.some((r) => r.id === id));
+  const sceneWordless = unit.how === "line" ? [] : sceneRows.filter((r) => r.kind !== "line" && keepAsked.includes(r.id)).map((r) => {
+    const cut = decode(path.join(work, `${r.id}.wav`));
+    return { id: r.id, seconds: cut.seconds, bursts: burstsOf(cut.mono, cut.rate) };
+  });
+  const inScene = sceneKeep(keepAsked, sceneWordless);
+  if (sceneWordless.length) lines.push({ name: `a row with no word inside a scene is not stop-start (${SCENE_NOWORD9.rule}): A FLAG for that row alone, it fails no other row of the scene`, pass: true, detail: `MEASURED on each cut: ${sceneWordless.map((w) => { const n = inScene.named.find((x) => x.id === w.id); return `${w.id} (${f(w.seconds, 2)} s) ${burstsWords(w.bursts)}: ${n ? `NAMED by ${n.stopStart.why.join("; ")}: its cut is NOT KEPT and the row is not bought again in this pass` : "not named, kept"}`; }).join(". ")}. A first sort and not a judgement of how a take sounds. UNKNOWN how any sounds` });
   const passed = lines.every((l) => l.pass);
   rows = noteChecks(rows, index, lines);
+  if (passed && inScene.named.length) {
+    rows = rows.map((r) => ({ ...r }));
+    rows[index].note = `${rows[index].note}; a row with no word named stop-start in the scene, its cut not kept, not bought again in this pass (${SCENE_NOWORD9.rule}): ${inScene.named.map((n) => `${n.id} by ${n.stopStart.by.join(", ")}`).join("; ")}`;
+    writeLedger(P.ledger, rows);
+  }
   const row = rows[index];
-  const keep = (take.rest?.keep ?? unit.keep).filter((id) => sceneRows.some((r) => r.id === id));
-  const notKept = sceneRows.map((r) => r.id).filter((id) => !keep.includes(id));
+  const keep = inScene.keep;
+  const namedIds = inScene.named.map((n) => n.id);
+  const notKept = sceneRows.map((r) => r.id).filter((id) => !keep.includes(id) && !namedIds.includes(id));
   const keptCuts = [];
   if (passed) {
     fs.mkdirSync(P.voiceCuts, { recursive: true });
@@ -1208,7 +1224,25 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
         const record = JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8"));
         fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, noWord: { rule: NOWORD9.rule, stopStart: STOPSTART9.rule, bursts, seconds: cut.seconds, listenFirst: noWordReasons(bursts, cut.seconds)[0] }, ...pulsesFields(cut.mono, cut.rate) }, null, 1) + "\n");
       }
+      // A row with no word kept from inside a scene carries its bursts too, for the listen-first list.
+      const within = sceneWordless.find((w) => w.id === id);
+      if (within) {
+        const record = JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8"));
+        fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, noWord: { rule: SCENE_NOWORD9.rule, stopStart: STOPSTART9.rule, inScene: true, bursts: within.bursts, seconds: within.seconds, listenFirst: noWordReasons(within.bursts, within.seconds, { inScene: true })[0] } }, null, 1) + "\n");
+      }
       keptCuts.push({ id, sha256: sha(path.join(P.voiceCuts, `${id}.wav`)).slice(0, 16) });
+    }
+    // The rows not kept so are listed for the plan (a scene left with only such rows is held) and for the reports.
+    if (inScene.named.length) {
+      const listFile = path.join(base, SCENE_NOWORD9.file);
+      const list = fs.existsSync(listFile) ? JSON.parse(fs.readFileSync(listFile, "utf8")) : { note: `Rows with no word that came inside a scene of the lines without a voice and that the stop-start check named: the cut is not kept and the row is not bought again in this pass (${SCENE_NOWORD9.rule}). Written by \`scene --rest <unit> --measure\`; read by restplan.mjs. MEASURED; UNKNOWN how any sounds.`, rows: [] };
+      for (const n of inScene.named) {
+        const w = sceneWordless.find((x) => x.id === n.id);
+        list.rows = list.rows.filter((x) => x.id !== n.id);
+        list.rows.push({ id: n.id, unit: key, take: stem, sentAs: inputs[sceneRows.findIndex((r) => r.id === n.id)].text, seconds: w.seconds, lengths: n.bursts.lengths, gaps: n.bursts.gaps, by: n.stopStart.by, why: n.stopStart.why, measured: mtNow(), cutInWorkFolder: rel(path.join(work, `${n.id}.wav`)) });
+      }
+      fs.mkdirSync(path.dirname(listFile), { recursive: true });
+      fs.writeFileSync(listFile, JSON.stringify(list, null, 1) + "\n");
     }
   }
   fs.writeFileSync(takeFile, JSON.stringify({ ...take, failedRows, cutBy: CUT_BY_WORDS, wordsHeard: { tool: STT_TOOL, model: words.model, scene: words.sceneText, faults: words.faults, listenFirst: words.listen, remakeOfALineAlone: words.remake }, rest: { ...(take.rest ?? {}), measured: mtNow(), passed, keptCuts: keptCuts.map((x) => x.id), cutsNotKept: notKept } }, null, 1) + "\n");
@@ -1241,7 +1275,7 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
     ...lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`),
     `- Rows that failed a check: ${failedRows.length ? failedRows.join(", ") : "none"}`,
     passed
-      ? `- KEPT under \`audio/voice/cuts/\` (16-bit WAV at the scene's own rate, a 5 ms fade at both ends placed in the silence): ${keptCuts.map((x) => `${x.id} (sha256 ${x.sha256})`).join(", ")}${notKept.length ? `. NOT KEPT, each has its voice already and was sent only so that the men answer each other; its cut of this take lies in a work folder and its own file is not touched: ${notKept.join(", ")}` : ""}`
+      ? `- KEPT under \`audio/voice/cuts/\` (16-bit WAV at the scene's own rate, a 5 ms fade at both ends placed in the silence): ${keptCuts.map((x) => `${x.id} (sha256 ${x.sha256})`).join(", ")}${notKept.length ? `. NOT KEPT, each has its voice already and was sent only so that the men answer each other; its cut of this take lies in a work folder and its own file is not touched: ${notKept.join(", ")}` : ""}${namedIds.length ? `. NOT KEPT, a row with no word that the stop-start check named (${SCENE_NOWORD9.rule}); it stays without a file and is not bought again in this pass: ${namedIds.join(", ")}` : ""}`
       : "- NOT KEPT: a check was missed, so no cut of this take is put under `audio/voice/cuts/` and none ships. One second take at most, once, after the whole first pass (the brief, Job 3)",
     `- How the cuts were placed: by the scene's measured silences, found by the words ${words.model} heard on the scene (\`kit/addenda/009\`, section 3, M22), with no hand${take.joinRule ? `; the join before a wordless sound by the rule ${take.joinRule}` : ""}. The scene as heard (STATED by a tool): "${words.sceneText.trim()}"`,
     ...cuts.filter((c) => c.boundaryAfter).map((c) => `  - after ${c.id}: ${c.boundaryAfter.how}; ${c.boundaryAfter.silent ? `silence ${f(c.boundaryAfter.silenceAt.from, 3)} to ${f(c.boundaryAfter.silenceAt.to, 3)}` : "NO MEASURED SILENCE"}${c.boundaryAfter.withoutWords ? "; PLACED WITHOUT PROOF BY WORDS, both rows to listen to first" : ""}`),

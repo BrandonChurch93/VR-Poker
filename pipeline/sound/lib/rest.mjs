@@ -67,11 +67,14 @@ export const playsOf = (playRow, runs = REST9.runs) => (playRow ? runs.reduce((t
  * from it. A moment that answers a row (`reply_to`) is one scene: the row answered, then the moment's replies.
  * Returns units sorted in the order of buying, each { key, how, ids, keep, characters, credits, plays, place, held }.
  *
+ *   namedInScene: ids of rows with no word that the stop-start check named inside their scene's take
+ *   (pipeline/sound/rest/not-kept-in-scene.json). A unit whose rows without a voice are all such rows is held.
+ *
  *   first: ids the lead ordered bought first, in his order (B582 (1), B591: the rows with no word that a man's body
  *   laughs to). Each is a unit alone at the head of the order, whatever the table's plays say of it (`first`: its
  *   place in that list; null on every other unit).
  */
-export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxCharacters, first = [] }) => {
+export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxCharacters, first = [], namedInScene = [] }) => {
   const byId = new Map(lines.map((l) => [l.id, l]));
   const playById = new Map(plays.map((p) => [p.id, p]));
   const chars = (id) => textSent(byId.get(id)).length;
@@ -95,6 +98,9 @@ export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxChara
     const held = [];
     if (notOnList.length) held.push(`shop rows not on the lead's list: ${notOnList.join(" ")}`);
     if (characters > maxCharacters) held.push(`${characters} characters, over elevenlabs.dialogueMaxCharacters (${maxCharacters}): it is cut into scenes first`);
+    // A scene left with only rows that have no word and that the stop-start check named in the scene's own take:
+    // such a row is not kept and not bought twice in this pass (the lead's mails B597 and B612 (2)).
+    if (keep.every((id) => namedInScene.includes(id))) held.push(`its only rows without a voice (${keep.join(" ")}) have no word and were named stop-start in their scene's take: not kept, not bought twice in this pass (the lead's mails B597 and B612 (2), Dec 5, 2026)`);
     units.push({ key, how, moment: moment?.id ?? null, ids, keep, characters, credits, plays: playsKept, mostPlayed: most, place, perCredit: playsKept / credits, held, first: how === "line" && first.includes(key) ? first.indexOf(key) : null });
   };
   // The rows ordered first are made alone, before any scene could take them in.

@@ -200,10 +200,30 @@ export const nearTheLines = ({ lengths, gaps }) => {
   return out;
 };
 
+/**
+ * A ROW WITH NO WORD INSIDE A SCENE (a cue, or a sound row among lines; sent by the kit's rule as its bracket and
+ * the filler " ..."). The four lines read its cut as they read a row made alone. Named: its cut is not kept and the
+ * row is not bought again in this pass (the lead's mails B597 and B612 (2): "a take that ... reads as separate
+ * bursts with pauses is not kept and is not bought twice in this pass"); the scene's other rows are not touched.
+ * Not named: kept, with its bursts, on the listen-first list. A first sort, not a judgement of how it sounds.
+ * The rows not kept so are written to `file`, which the plan reads: a scene left with only such rows is held.
+ */
+export const SCENE_NOWORD9 = { rule: "the lead's mails B597 and B612 (2), Dec 5, 2026", file: "pipeline/sound/rest/not-kept-in-scene.json" };
+/**
+ * Which rows of a scene's `keep` stay. `wordless`: [{ id, bursts }], `bursts` as `burstsOf` gives them, one for each
+ * row of the scene that has no word. Returns { keep, named: [{ id, bursts, stopStart }], kept: ids with no word that stay }. Pure.
+ */
+export const sceneKeep = (keep, wordless) => {
+  const mine = wordless.filter((w) => keep.includes(w.id)).map((w) => ({ id: w.id, bursts: w.bursts, stopStart: stopStartOf(w.bursts) }));
+  const named = mine.filter((w) => w.stopStart.named);
+  const out = new Set(named.map((w) => w.id));
+  return { keep: keep.filter((id) => !out.has(id)), named, kept: mine.filter((w) => !out.has(w.id)).map((w) => w.id) };
+};
+
 /** The listen-first reasons of a kept row with no word, made alone: its length, its bursts, and its length again where it is over 6.0 s (B612 (3), (5)). */
-export const noWordReasons = (bursts, seconds) => {
+export const noWordReasons = (bursts, seconds, { inScene = false } = {}) => {
   const ss = stopStartOf(bursts);
-  const out = [`a row with no word, bought alone and first on the lead's word (${NOWORD9.rule}): ${Number(seconds).toFixed(2)} s long; ${burstsWords(bursts)} (MEASURED); ${ss.named ? `named stop-start by ${ss.why.join("; ")}` : "not named stop-start by any of the four lines of B612 (2)"}. UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it`];
+  const out = [`${inScene ? `a row with no word, made inside its scene and sent as its bracket and the filler (${SCENE_NOWORD9.rule})` : `a row with no word, bought alone and first on the lead's word (${NOWORD9.rule})`}: ${Number(seconds).toFixed(2)} s long; ${burstsWords(bursts)} (MEASURED); ${ss.named ? `named stop-start by ${ss.why.join("; ")}` : "not named stop-start by any of the four lines of B612 (2)"}. UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it`];
   const near = nearTheLines(bursts);
   if (near.length) out.push(`near a line of the stop-start check, so heard first among the rows with no word (the lead's mail B622 (3)): ${near.join("; ")} (MEASURED). It stays as the lines read it`);
   if (seconds > STOPSTART9.longRowSeconds + 1e-9) out.push(`a wordless row over ${STOPSTART9.longRowSeconds.toFixed(1)} s (the lead's mail B612 (5)): ${Number(seconds).toFixed(2)} s (MEASURED). It is kept whole: a cut inside a run cannot be judged in the build. Brandon to say`);

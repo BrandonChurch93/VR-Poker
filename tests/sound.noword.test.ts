@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { NOWORD9, STOPSTART9, NAMED_AND_STANDS, MEASURED_AGAIN, FACE_FIELDS, faceFields, nearTheLines, stopStartOf, noWordReasons, burstsOf, burstsLine, burstsWords, BURSTS_BESIDE, firstFaults, withFirst, isNoWord } from "../pipeline/sound/lib/noword.mjs";
+import { NOWORD9, STOPSTART9, NAMED_AND_STANDS, MEASURED_AGAIN, FACE_FIELDS, SCENE_NOWORD9, sceneKeep, faceFields, nearTheLines, stopStartOf, noWordReasons, burstsOf, burstsLine, burstsWords, BURSTS_BESIDE, firstFaults, withFirst, isNoWord } from "../pipeline/sound/lib/noword.mjs";
 // @ts-expect-error a plain module with no types
 import { restUnits, restWalk, rest9Guard, REST9 } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
@@ -347,5 +347,58 @@ describe("what B622 adds to the check and the list", () => {
     for (const [id, seconds] of Object.entries(whole)) expect(m.items[id]?.pieces[0].seconds, id).toBe(seconds);
     const src = readFileSync(join(root, "pipeline/sound/sound.mjs"), "utf8");
     expect(src).toContain("if (!MEASURED_AGAIN.keys.includes(key)) fail(");
+  });
+});
+
+describe("a row with no word inside a scene (the lead's mails B597 and B612 (2))", () => {
+  // B2.r01 (Sal, a cue), the last row of the scene rest.B2.m03, sent as "[a short laugh through the nose] ...":
+  // MEASURED on its cut of take 1 (Dec 5, 2026, 5:28 AM MT; 1.35 s): bursts 0.15-0.36, 0.80-0.96, 1.15-1.22 s.
+  const b2r01 = { count: 3, lengths: [0.21, 0.16, 0.07], gaps: [0.44, 0.19] };
+  it("the four lines read it as they read a row made alone: B2.r01's cut is named by (c) and (d)", () => {
+    const ss = stopStartOf(b2r01) as { named: boolean; by: string[] };
+    expect(ss.named).toBe(true);
+    expect(ss.by).toEqual(["c", "d"]);
+  });
+
+  it("a named row leaves the scene's keep alone; the scene's lines and a row not named stay", () => {
+    const one = { count: 1, lengths: [0.57], gaps: [] };
+    const got = sceneKeep(["B2.12", "B2.13", "B2.14", "B2.r01", "X.r09"], [{ id: "B2.r01", bursts: b2r01 }, { id: "X.r09", bursts: one }]) as { keep: string[]; named: { id: string; stopStart: { by: string[] } }[]; kept: string[] };
+    expect(got.keep).toEqual(["B2.12", "B2.13", "B2.14", "X.r09"]);
+    expect(got.named.map((n) => n.id)).toEqual(["B2.r01"]);
+    expect(got.named[0].stopStart.by).toEqual(["c", "d"]);
+    expect(got.kept).toEqual(["X.r09"]);
+    // A row with no word that the scene does not keep (it has its voice already) is not read at all.
+    expect((sceneKeep(["B2.12"], [{ id: "B2.r01", bursts: b2r01 }]) as { keep: string[]; named: unknown[] }).named).toEqual([]);
+    // A cut of one burst is never named, here as everywhere.
+    expect((sceneKeep(["Y.r01"], [{ id: "Y.r01", bursts: { count: 1, lengths: [0.05], gaps: [] } }]) as { keep: string[] }).keep).toEqual(["Y.r01"]);
+  });
+
+  it("its listen-first reason says where it was made; the measure writes the rows not kept where the plan reads them", () => {
+    const reasons = noWordReasons({ count: 1, lengths: [0.57], gaps: [] }, 0.74, { inScene: true }) as string[];
+    expect(reasons[0]).toContain("made inside its scene and sent as its bracket and the filler");
+    expect(reasons[0]).not.toContain("bought alone");
+    expect((noWordReasons({ count: 1, lengths: [0.57], gaps: [] }, 0.74) as string[])[0]).toContain("bought alone and first on the lead's word");
+    expect(SCENE_NOWORD9.file).toBe("pipeline/sound/rest/not-kept-in-scene.json");
+    const src = readFileSync(join(root, "pipeline/sound/sound.mjs"), "utf8");
+    expect(src).toContain("const inScene = sceneKeep(keepAsked, sceneWordless);");
+    expect(src).toContain("const keep = inScene.keep;");
+    expect(readFileSync(join(root, "pipeline/sound/restplan.mjs"), "utf8")).toContain("namedInScene");
+  });
+
+  it("every row the list of rows not kept names has no file and no cut, and the plan holds a scene left with only such rows", () => {
+    const file = join(root, SCENE_NOWORD9.file);
+    if (!existsSync(file)) return;
+    const list = JSON.parse(readFileSync(file, "utf8")) as { rows: { id: string; lengths: number[]; gaps: number[]; by: string[] }[] };
+    const m = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8")) as { items: Record<string, unknown> };
+    const now = restNow() as { units: { key: string; keep: string[]; held: string[] }[] };
+    for (const r of list.rows) {
+      expect((stopStartOf({ lengths: r.lengths, gaps: r.gaps }) as { by: string[] }).by, r.id).toEqual(r.by);
+      expect(r.by.length, r.id).toBeGreaterThan(0);
+      expect(m.items[r.id], r.id).toBeUndefined();
+      expect(existsSync(join(root, "audio/voice/cuts", `${r.id}.wav`)), r.id).toBe(false);
+      expect(existsSync(join(root, "public/audio/opus/voice", `${r.id}.ogg`)), r.id).toBe(false);
+      const unit = now.units.find((u) => u.keep.includes(r.id));
+      if (unit && unit.keep.every((id) => list.rows.some((x) => x.id === id))) expect(unit.held.join(" "), unit.key).toContain("not bought twice in this pass");
+    }
   });
 });

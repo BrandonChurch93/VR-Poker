@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 228 cut files heard; 215 pass (15 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
+Counts: 231 cut files heard; 218 pass (15 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -50,7 +50,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (215)
+## Passed (218)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -128,6 +128,9 @@ None.
 | `B2.01` | rest.B2.m01 | Look at that, the new guy can play. | Look at that! The new guy can play! | not needed | passed |
 | `B2.02` | rest.B2.m01 | That's my buddy! I brought him! | That's my buddy! I brought him! | not needed | passed |
 | `B2.03` | rest.B2.m01 | Beginner's luck. | Heh, begin his luck. | Heh. Beginner's luck. | passed |
+| `B2.12` | rest.B2.m03 | Kid, who is this guy? You bring a shark to my table? | Kid, who is this guy? You bring a shark to my table? | not needed | passed |
+| `B2.13` | rest.B2.m03 | I taught him everything he knows. | I taught him everything he knows. | not needed | passed |
+| `B2.14` | rest.B2.m03 | Then how's he winning? | Then how's he winning? | not needed | passed |
 | `B3.07` | rest.B3.m02 | Should have folded. | Tsk, tsk, should've folded. | Should have folded. | passed |
 | `D1.42` | rest.D1.m07 | Vince, that thing Thursday. | Vince that thing Thursday | not needed | passed |
 | `D1.43` | rest.D1.m07 | Handled. | handled | not needed | passed |
