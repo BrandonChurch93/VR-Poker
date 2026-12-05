@@ -1,0 +1,160 @@
+{
+ "id": "D2.105",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D2.m05",
+ "take": "rest.D2.m05.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[dry, dead level] This one packed.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+  "start": 11.57,
+  "end": 12.89
+ },
+ "seconds": 1.32,
+ "words": {
+  "start": -0.53,
+  "end": 0.79
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "T",
+   "start": 0.081,
+   "end": 0.102
+  },
+  {
+   "c": "h",
+   "start": 0.102,
+   "end": 0.183
+  },
+  {
+   "c": "i",
+   "start": 0.183,
+   "end": 0.223
+  },
+  {
+   "c": "s",
+   "start": 0.223,
+   "end": 0.244
+  },
+  {
+   "c": " ",
+   "start": 0.244,
+   "end": 0.426
+  },
+  {
+   "c": "o",
+   "start": 0.426,
+   "end": 0.467
+  },
+  {
+   "c": "n",
+   "start": 0.467,
+   "end": 0.508
+  },
+  {
+   "c": "e",
+   "start": 0.508,
+   "end": 0.548
+  },
+  {
+   "c": " ",
+   "start": 0.548,
+   "end": 0.67
+  },
+  {
+   "c": "p",
+   "start": 0.67,
+   "end": 0.853
+  },
+  {
+   "c": "a",
+   "start": 0.853,
+   "end": 0.894
+  },
+  {
+   "c": "c",
+   "start": 0.894,
+   "end": 0.975
+  },
+  {
+   "c": "k",
+   "start": 0.975,
+   "end": 1.036
+  },
+  {
+   "c": "e",
+   "start": 1.036,
+   "end": 1.056
+  },
+  {
+   "c": "d",
+   "start": 1.056,
+   "end": 1.076
+  },
+  {
+   "c": ".",
+   "start": 1.076,
+   "end": 1.076
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "This",
+   "start": 0.081,
+   "end": 0.244
+  },
+  {
+   "w": "one",
+   "start": 0.426,
+   "end": 0.548
+  },
+  {
+   "w": "packed.",
+   "start": 0.67,
+   "end": 1.076
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e41e4b391cd78602",
+  "sound": {
+   "from": 0.03,
+   "to": 1.23
+  },
+  "firstWordAfterSound": 0.051,
+  "movedBy": {
+   "start": {
+    "w": "one",
+    "by": 0.716,
+    "timing": -0.29,
+    "tool": 0.426
+   },
+   "end": {
+    "w": "This",
+    "by": 0.614,
+    "timing": -0.37,
+    "tool": 0.244
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "This",
+   "one"
+  ]
+ }
+}

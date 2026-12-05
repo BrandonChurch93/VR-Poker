@@ -1,0 +1,426 @@
+{
+ "id": "D2.57",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D2.m03",
+ "take": "rest.D2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[grand, settling in to tell it] [clears throat] You know how I got this bar, new guy? Poker game, one hand.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m03.take1.wav",
+  "start": 0.05,
+  "end": 5.7
+ },
+ "seconds": 5.65,
+ "words": {
+  "start": 1.15,
+  "end": 5.87
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.142,
+   "end": 1.142
+  },
+  {
+   "c": " ",
+   "start": 1.142,
+   "end": 1.142
+  },
+  {
+   "c": "Y",
+   "start": 1.142,
+   "end": 1.162
+  },
+  {
+   "c": "o",
+   "start": 1.162,
+   "end": 1.182
+  },
+  {
+   "c": "u",
+   "start": 1.182,
+   "end": 1.202
+  },
+  {
+   "c": " ",
+   "start": 1.202,
+   "end": 1.262
+  },
+  {
+   "c": "k",
+   "start": 1.262,
+   "end": 1.282
+  },
+  {
+   "c": "n",
+   "start": 1.282,
+   "end": 1.322
+  },
+  {
+   "c": "o",
+   "start": 1.322,
+   "end": 1.342
+  },
+  {
+   "c": "w",
+   "start": 1.342,
+   "end": 1.382
+  },
+  {
+   "c": " ",
+   "start": 1.382,
+   "end": 1.423
+  },
+  {
+   "c": "h",
+   "start": 1.423,
+   "end": 1.483
+  },
+  {
+   "c": "o",
+   "start": 1.483,
+   "end": 1.503
+  },
+  {
+   "c": "w",
+   "start": 1.503,
+   "end": 1.523
+  },
+  {
+   "c": " ",
+   "start": 1.523,
+   "end": 1.623
+  },
+  {
+   "c": "I",
+   "start": 1.623,
+   "end": 1.643
+  },
+  {
+   "c": " ",
+   "start": 1.643,
+   "end": 1.743
+  },
+  {
+   "c": "g",
+   "start": 1.743,
+   "end": 1.823
+  },
+  {
+   "c": "o",
+   "start": 1.823,
+   "end": 1.883
+  },
+  {
+   "c": "t",
+   "start": 1.883,
+   "end": 1.943
+  },
+  {
+   "c": " ",
+   "start": 1.943,
+   "end": 1.984
+  },
+  {
+   "c": "t",
+   "start": 1.984,
+   "end": 2.004
+  },
+  {
+   "c": "h",
+   "start": 2.004,
+   "end": 2.064
+  },
+  {
+   "c": "i",
+   "start": 2.064,
+   "end": 2.104
+  },
+  {
+   "c": "s",
+   "start": 2.104,
+   "end": 2.124
+  },
+  {
+   "c": " ",
+   "start": 2.124,
+   "end": 2.244
+  },
+  {
+   "c": "b",
+   "start": 2.244,
+   "end": 2.384
+  },
+  {
+   "c": "a",
+   "start": 2.384,
+   "end": 2.404
+  },
+  {
+   "c": "r",
+   "start": 2.404,
+   "end": 2.444
+  },
+  {
+   "c": ",",
+   "start": 2.444,
+   "end": 2.444
+  },
+  {
+   "c": " ",
+   "start": 2.444,
+   "end": 2.585
+  },
+  {
+   "c": "n",
+   "start": 2.585,
+   "end": 2.645
+  },
+  {
+   "c": "e",
+   "start": 2.645,
+   "end": 2.665
+  },
+  {
+   "c": "w",
+   "start": 2.665,
+   "end": 2.685
+  },
+  {
+   "c": " ",
+   "start": 2.685,
+   "end": 2.765
+  },
+  {
+   "c": "g",
+   "start": 2.765,
+   "end": 2.885
+  },
+  {
+   "c": "u",
+   "start": 2.885,
+   "end": 2.925
+  },
+  {
+   "c": "y",
+   "start": 2.925,
+   "end": 2.945
+  },
+  {
+   "c": "?",
+   "start": 2.945,
+   "end": 2.945
+  },
+  {
+   "c": " ",
+   "start": 2.945,
+   "end": 3.646
+  },
+  {
+   "c": "P",
+   "start": 3.646,
+   "end": 3.747
+  },
+  {
+   "c": "o",
+   "start": 3.747,
+   "end": 3.847
+  },
+  {
+   "c": "k",
+   "start": 3.847,
+   "end": 3.947
+  },
+  {
+   "c": "e",
+   "start": 3.947,
+   "end": 3.967
+  },
+  {
+   "c": "r",
+   "start": 3.967,
+   "end": 3.987
+  },
+  {
+   "c": " ",
+   "start": 3.987,
+   "end": 4.047
+  },
+  {
+   "c": "g",
+   "start": 4.047,
+   "end": 4.167
+  },
+  {
+   "c": "a",
+   "start": 4.167,
+   "end": 4.227
+  },
+  {
+   "c": "m",
+   "start": 4.227,
+   "end": 4.268
+  },
+  {
+   "c": "e",
+   "start": 4.268,
+   "end": 4.288
+  },
+  {
+   "c": ",",
+   "start": 4.288,
+   "end": 4.288
+  },
+  {
+   "c": " ",
+   "start": 4.288,
+   "end": 4.869
+  },
+  {
+   "c": "o",
+   "start": 4.869,
+   "end": 4.889
+  },
+  {
+   "c": "n",
+   "start": 4.889,
+   "end": 4.929
+  },
+  {
+   "c": "e",
+   "start": 4.929,
+   "end": 4.969
+  },
+  {
+   "c": " ",
+   "start": 4.969,
+   "end": 5.069
+  },
+  {
+   "c": "h",
+   "start": 5.069,
+   "end": 5.249
+  },
+  {
+   "c": "a",
+   "start": 5.249,
+   "end": 5.289
+  },
+  {
+   "c": "n",
+   "start": 5.289,
+   "end": 5.37
+  },
+  {
+   "c": "d",
+   "start": 5.37,
+   "end": 5.39
+  },
+  {
+   "c": ".",
+   "start": 5.39,
+   "end": 5.39
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You",
+   "start": 1.142,
+   "end": 1.202
+  },
+  {
+   "w": "know",
+   "start": 1.262,
+   "end": 1.382
+  },
+  {
+   "w": "how",
+   "start": 1.423,
+   "end": 1.523
+  },
+  {
+   "w": "I",
+   "start": 1.623,
+   "end": 1.643
+  },
+  {
+   "w": "got",
+   "start": 1.743,
+   "end": 1.943
+  },
+  {
+   "w": "this",
+   "start": 1.984,
+   "end": 2.124
+  },
+  {
+   "w": "bar,",
+   "start": 2.244,
+   "end": 2.444
+  },
+  {
+   "w": "new",
+   "start": 2.585,
+   "end": 2.685
+  },
+  {
+   "w": "guy?",
+   "start": 2.765,
+   "end": 2.945
+  },
+  {
+   "w": "Poker",
+   "start": 3.646,
+   "end": 3.987
+  },
+  {
+   "w": "game,",
+   "start": 4.047,
+   "end": 4.288
+  },
+  {
+   "w": "one",
+   "start": 4.869,
+   "end": 4.969
+  },
+  {
+   "w": "hand.",
+   "start": 5.069,
+   "end": 5.39
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "cb5d483c45a18d4c",
+  "sound": {
+   "from": 0.03,
+   "to": 5.53
+  },
+  "firstWordAfterSound": 1.112,
+  "movedBy": {
+   "start": {
+    "w": "got",
+    "by": 0.127,
+    "timing": 1.87,
+    "tool": 1.743
+   },
+   "end": {
+    "w": "I",
+    "by": 0.147,
+    "timing": 1.79,
+    "tool": 1.643
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

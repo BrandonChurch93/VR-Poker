@@ -1,0 +1,178 @@
+{
+ "id": "C4.04",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "C4.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C4.04.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, mild, in no hurry] Opener's on the crate.",
+ "scene": {
+  "file": "audio/voice/source/C4.04.take1.wav",
+  "start": 0.1,
+  "end": 1.52
+ },
+ "seconds": 1.42,
+ "words": {
+  "start": 0.06,
+  "end": 1.5
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.051,
+   "end": 0.06
+  },
+  {
+   "c": "O",
+   "start": 0.06,
+   "end": 0.14
+  },
+  {
+   "c": "p",
+   "start": 0.14,
+   "end": 0.22
+  },
+  {
+   "c": "e",
+   "start": 0.22,
+   "end": 0.26
+  },
+  {
+   "c": "n",
+   "start": 0.26,
+   "end": 0.3
+  },
+  {
+   "c": "e",
+   "start": 0.3,
+   "end": 0.34
+  },
+  {
+   "c": "r",
+   "start": 0.34,
+   "end": 0.38
+  },
+  {
+   "c": "'",
+   "start": 0.38,
+   "end": 0.42
+  },
+  {
+   "c": "s",
+   "start": 0.42,
+   "end": 0.46
+  },
+  {
+   "c": " ",
+   "start": 0.46,
+   "end": 0.54
+  },
+  {
+   "c": "o",
+   "start": 0.54,
+   "end": 0.58
+  },
+  {
+   "c": "n",
+   "start": 0.58,
+   "end": 0.62
+  },
+  {
+   "c": " ",
+   "start": 0.62,
+   "end": 0.66
+  },
+  {
+   "c": "t",
+   "start": 0.66,
+   "end": 0.673
+  },
+  {
+   "c": "h",
+   "start": 0.673,
+   "end": 0.687
+  },
+  {
+   "c": "e",
+   "start": 0.687,
+   "end": 0.7
+  },
+  {
+   "c": " ",
+   "start": 0.7,
+   "end": 0.78
+  },
+  {
+   "c": "c",
+   "start": 0.78,
+   "end": 0.86
+  },
+  {
+   "c": "r",
+   "start": 0.86,
+   "end": 0.94
+  },
+  {
+   "c": "a",
+   "start": 0.94,
+   "end": 1.02
+  },
+  {
+   "c": "t",
+   "start": 1.02,
+   "end": 1.1
+  },
+  {
+   "c": "e",
+   "start": 1.1,
+   "end": 1.18
+  },
+  {
+   "c": ".",
+   "start": 1.18,
+   "end": 1.5
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Opener's",
+   "start": 0.06,
+   "end": 0.46
+  },
+  {
+   "w": "on",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "w": "the",
+   "start": 0.66,
+   "end": 0.7
+  },
+  {
+   "w": "crate.",
+   "start": 0.78,
+   "end": 1.18
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "71403f2d4eea4834",
+  "sound": {
+   "from": 0.03,
+   "to": 1.3
+  },
+  "firstWordAfterSound": 0.03
+ }
+}

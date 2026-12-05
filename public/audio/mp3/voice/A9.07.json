@@ -1,0 +1,100 @@
+{
+ "id": "A9.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A9.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[plain, hoping it holds] Pair.",
+ "scene": {
+  "file": "audio/voice/source/A9.07.take1.wav",
+  "start": 0.15,
+  "end": 0.63
+ },
+ "seconds": 0.48,
+ "words": {
+  "start": 0.25,
+  "end": 0.97
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.063,
+   "end": 0.063
+  },
+  {
+   "c": "P",
+   "start": 0.063,
+   "end": 0.167
+  },
+  {
+   "c": "a",
+   "start": 0.167,
+   "end": 0.25
+  },
+  {
+   "c": "i",
+   "start": 0.25,
+   "end": 0.271
+  },
+  {
+   "c": "r",
+   "start": 0.271,
+   "end": 0.292
+  },
+  {
+   "c": ".",
+   "start": 0.292,
+   "end": 0.292
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "firstTakeShips": {
+  "rule": "kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026",
+  "heard": "A9.07: the row \"Pair.\"; small.en heard \"Huh.\"; medium.en heard \"Huh.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake)"
+ },
+ "wordTimes": [
+  {
+   "w": "Pair.",
+   "start": 0.063,
+   "end": 0.292
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "fce8eb0937a769bc",
+  "sound": {
+   "from": 0.03,
+   "to": 0.36
+  },
+  "firstWordAfterSound": 0.033,
+  "movedBy": {
+   "start": {
+    "w": "Pair.",
+    "by": 0.187,
+    "timing": 0.25,
+    "tool": 0.063
+   },
+   "end": {
+    "w": "Pair.",
+    "by": 0.438,
+    "timing": 0.73,
+    "tool": 0.292
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Pair."
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "id": "A11.05",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A11.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A11.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, quiet] You'll never know.",
+ "scene": {
+  "file": "audio/voice/source/A11.05.take1.wav",
+  "start": 0.11,
+  "end": 1.39
+ },
+ "seconds": 1.28,
+ "words": {
+  "start": 0.11,
+  "end": 1.41
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.09,
+   "end": 0.11
+  },
+  {
+   "c": "Y",
+   "start": 0.11,
+   "end": 0.117
+  },
+  {
+   "c": "o",
+   "start": 0.117,
+   "end": 0.123
+  },
+  {
+   "c": "u",
+   "start": 0.123,
+   "end": 0.13
+  },
+  {
+   "c": "'",
+   "start": 0.13,
+   "end": 0.183
+  },
+  {
+   "c": "l",
+   "start": 0.183,
+   "end": 0.237
+  },
+  {
+   "c": "l",
+   "start": 0.237,
+   "end": 0.29
+  },
+  {
+   "c": " ",
+   "start": 0.29,
+   "end": 0.41
+  },
+  {
+   "c": "n",
+   "start": 0.41,
+   "end": 0.434
+  },
+  {
+   "c": "e",
+   "start": 0.434,
+   "end": 0.458
+  },
+  {
+   "c": "v",
+   "start": 0.458,
+   "end": 0.482
+  },
+  {
+   "c": "e",
+   "start": 0.482,
+   "end": 0.506
+  },
+  {
+   "c": "r",
+   "start": 0.506,
+   "end": 0.53
+  },
+  {
+   "c": " ",
+   "start": 0.53,
+   "end": 0.61
+  },
+  {
+   "c": "k",
+   "start": 0.61,
+   "end": 0.69
+  },
+  {
+   "c": "n",
+   "start": 0.69,
+   "end": 0.77
+  },
+  {
+   "c": "o",
+   "start": 0.77,
+   "end": 0.85
+  },
+  {
+   "c": "w",
+   "start": 0.85,
+   "end": 0.93
+  },
+  {
+   "c": ".",
+   "start": 0.93,
+   "end": 1.41
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You'll",
+   "start": 0.11,
+   "end": 0.29
+  },
+  {
+   "w": "never",
+   "start": 0.41,
+   "end": 0.53
+  },
+  {
+   "w": "know.",
+   "start": 0.61,
+   "end": 0.93
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "aeeb921ba8234d30",
+  "sound": {
+   "from": 0.03,
+   "to": 1.16
+  },
+  "firstWordAfterSound": 0.08
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "id": "C11.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "C11.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C11.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[quiet, disgusted with himself] [exhales] Damn.",
+ "scene": {
+  "file": "audio/voice/source/C11.05.take1.wav",
+  "start": 0.06,
+  "end": 1.76
+ },
+ "seconds": 1.7,
+ "words": {
+  "start": 0.98,
+  "end": 1.78
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.992,
+   "end": 0.992
+  },
+  {
+   "c": " ",
+   "start": 0.992,
+   "end": 0.992
+  },
+  {
+   "c": "D",
+   "start": 0.992,
+   "end": 1.235
+  },
+  {
+   "c": "a",
+   "start": 1.235,
+   "end": 1.295
+  },
+  {
+   "c": "m",
+   "start": 1.295,
+   "end": 1.336
+  },
+  {
+   "c": "n",
+   "start": 1.336,
+   "end": 1.356
+  },
+  {
+   "c": ".",
+   "start": 1.356,
+   "end": 1.356
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Damn.",
+   "start": 0.992,
+   "end": 1.356
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "58b9c82f8599fc2b",
+  "sound": {
+   "from": 0.03,
+   "to": 1.58
+  },
+  "firstWordAfterSound": 0.962,
+  "movedBy": {
+   "start": {
+    "w": "Damn.",
+    "by": 0.012,
+    "timing": 0.98,
+    "tool": 0.992
+   },
+   "end": {
+    "w": "Damn.",
+    "by": 0.104,
+    "timing": 1.46,
+    "tool": 1.356
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

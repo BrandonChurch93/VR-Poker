@@ -1,0 +1,674 @@
+{
+ "id": "C6.02",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.C6.m01",
+ "take": "rest.C6.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[defensive, sure of his facts] They're fine, a peanut can't go bad. It's got a shell.",
+ "scene": {
+  "file": "audio/voice/source/rest.C6.m01.take1.wav",
+  "start": 2.74,
+  "end": 6.58
+ },
+ "seconds": 3.84,
+ "words": {
+  "start": 0.061,
+  "end": 3.981
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "T",
+   "start": 0.03,
+   "end": 0.04
+  },
+  {
+   "c": "h",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "c": "e",
+   "start": 0.08,
+   "end": 0.101
+  },
+  {
+   "c": "y",
+   "start": 0.101,
+   "end": 0.161
+  },
+  {
+   "c": "'",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": "r",
+   "start": 0.181,
+   "end": 0.221
+  },
+  {
+   "c": "e",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": " ",
+   "start": 0.241,
+   "end": 0.362
+  },
+  {
+   "c": "f",
+   "start": 0.362,
+   "end": 0.704
+  },
+  {
+   "c": "i",
+   "start": 0.704,
+   "end": 0.764
+  },
+  {
+   "c": "n",
+   "start": 0.764,
+   "end": 0.804
+  },
+  {
+   "c": "e",
+   "start": 0.804,
+   "end": 0.824
+  },
+  {
+   "c": ",",
+   "start": 0.824,
+   "end": 0.824
+  },
+  {
+   "c": " ",
+   "start": 0.824,
+   "end": 1.166
+  },
+  {
+   "c": "a",
+   "start": 1.166,
+   "end": 1.186
+  },
+  {
+   "c": " ",
+   "start": 1.186,
+   "end": 1.267
+  },
+  {
+   "c": "p",
+   "start": 1.267,
+   "end": 1.347
+  },
+  {
+   "c": "e",
+   "start": 1.347,
+   "end": 1.367
+  },
+  {
+   "c": "a",
+   "start": 1.367,
+   "end": 1.448
+  },
+  {
+   "c": "n",
+   "start": 1.448,
+   "end": 1.508
+  },
+  {
+   "c": "u",
+   "start": 1.508,
+   "end": 1.588
+  },
+  {
+   "c": "t",
+   "start": 1.588,
+   "end": 1.608
+  },
+  {
+   "c": " ",
+   "start": 1.608,
+   "end": 1.669
+  },
+  {
+   "c": "c",
+   "start": 1.669,
+   "end": 1.769
+  },
+  {
+   "c": "a",
+   "start": 1.769,
+   "end": 1.809
+  },
+  {
+   "c": "n",
+   "start": 1.809,
+   "end": 1.85
+  },
+  {
+   "c": "'",
+   "start": 1.85,
+   "end": 1.87
+  },
+  {
+   "c": "t",
+   "start": 1.87,
+   "end": 1.89
+  },
+  {
+   "c": " ",
+   "start": 1.89,
+   "end": 1.95
+  },
+  {
+   "c": "g",
+   "start": 1.95,
+   "end": 2.031
+  },
+  {
+   "c": "o",
+   "start": 2.031,
+   "end": 2.051
+  },
+  {
+   "c": " ",
+   "start": 2.051,
+   "end": 2.212
+  },
+  {
+   "c": "b",
+   "start": 2.212,
+   "end": 2.392
+  },
+  {
+   "c": "a",
+   "start": 2.392,
+   "end": 2.493
+  },
+  {
+   "c": "d",
+   "start": 2.493,
+   "end": 2.513
+  },
+  {
+   "c": ".",
+   "start": 2.513,
+   "end": 2.513
+  },
+  {
+   "c": " ",
+   "start": 2.513,
+   "end": 2.915
+  },
+  {
+   "c": "I",
+   "start": 2.915,
+   "end": 2.955
+  },
+  {
+   "c": "t",
+   "start": 2.955,
+   "end": 2.975
+  },
+  {
+   "c": "'",
+   "start": 2.975,
+   "end": 2.996
+  },
+  {
+   "c": "s",
+   "start": 2.996,
+   "end": 3.036
+  },
+  {
+   "c": " ",
+   "start": 3.036,
+   "end": 3.056
+  },
+  {
+   "c": "g",
+   "start": 3.056,
+   "end": 3.116
+  },
+  {
+   "c": "o",
+   "start": 3.116,
+   "end": 3.177
+  },
+  {
+   "c": "t",
+   "start": 3.177,
+   "end": 3.197
+  },
+  {
+   "c": " ",
+   "start": 3.197,
+   "end": 3.257
+  },
+  {
+   "c": "a",
+   "start": 3.257,
+   "end": 3.277
+  },
+  {
+   "c": " ",
+   "start": 3.277,
+   "end": 3.357
+  },
+  {
+   "c": "s",
+   "start": 3.357,
+   "end": 3.378
+  },
+  {
+   "c": "h",
+   "start": 3.378,
+   "end": 3.538
+  },
+  {
+   "c": "e",
+   "start": 3.538,
+   "end": 3.559
+  },
+  {
+   "c": "l",
+   "start": 3.559,
+   "end": 3.639
+  },
+  {
+   "c": "l",
+   "start": 3.639,
+   "end": 3.679
+  },
+  {
+   "c": ".",
+   "start": 3.679,
+   "end": 3.679
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "They're",
+   "start": 0.03,
+   "end": 0.241
+  },
+  {
+   "w": "fine,",
+   "start": 0.362,
+   "end": 0.824
+  },
+  {
+   "w": "a",
+   "start": 1.166,
+   "end": 1.186
+  },
+  {
+   "w": "peanut",
+   "start": 1.267,
+   "end": 1.608
+  },
+  {
+   "w": "can't",
+   "start": 1.669,
+   "end": 1.89
+  },
+  {
+   "w": "go",
+   "start": 1.95,
+   "end": 2.051
+  },
+  {
+   "w": "bad.",
+   "start": 2.212,
+   "end": 2.513
+  },
+  {
+   "w": "It's",
+   "start": 2.915,
+   "end": 3.036
+  },
+  {
+   "w": "got",
+   "start": 3.056,
+   "end": 3.197
+  },
+  {
+   "w": "a",
+   "start": 3.257,
+   "end": 3.277
+  },
+  {
+   "w": "shell.",
+   "start": 3.357,
+   "end": 3.679
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0d5aa74c518159b5",
+  "sound": {
+   "from": 0.03,
+   "to": 3.72
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "can't",
+    "by": 0.072,
+    "timing": 1.741,
+    "tool": 1.669
+   },
+   "end": {
+    "w": "go",
+    "by": 0.09,
+    "timing": 2.141,
+    "tool": 2.051
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "shell."
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "They're",
+    "edge": "start",
+    "from": 0.02,
+    "to": 0.03
+   }
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.056,
+   "end": 0.061
+  },
+  {
+   "c": "T",
+   "start": 0.061,
+   "end": 0.091
+  },
+  {
+   "c": "h",
+   "start": 0.091,
+   "end": 0.121
+  },
+  {
+   "c": "e",
+   "start": 0.121,
+   "end": 0.151
+  },
+  {
+   "c": "y",
+   "start": 0.151,
+   "end": 0.181
+  },
+  {
+   "c": "'",
+   "start": 0.181,
+   "end": 0.221
+  },
+  {
+   "c": "r",
+   "start": 0.221,
+   "end": 0.261
+  },
+  {
+   "c": "e",
+   "start": 0.261,
+   "end": 0.301
+  },
+  {
+   "c": " ",
+   "start": 0.301,
+   "end": 0.381
+  },
+  {
+   "c": "f",
+   "start": 0.381,
+   "end": 0.501
+  },
+  {
+   "c": "i",
+   "start": 0.501,
+   "end": 0.621
+  },
+  {
+   "c": "n",
+   "start": 0.621,
+   "end": 0.741
+  },
+  {
+   "c": "e",
+   "start": 0.741,
+   "end": 0.861
+  },
+  {
+   "c": ",",
+   "start": 0.861,
+   "end": 0.981
+  },
+  {
+   "c": " ",
+   "start": 0.981,
+   "end": 1.101
+  },
+  {
+   "c": "a",
+   "start": 1.101,
+   "end": 1.181
+  },
+  {
+   "c": " ",
+   "start": 1.181,
+   "end": 1.261
+  },
+  {
+   "c": "p",
+   "start": 1.261,
+   "end": 1.301
+  },
+  {
+   "c": "e",
+   "start": 1.301,
+   "end": 1.341
+  },
+  {
+   "c": "a",
+   "start": 1.341,
+   "end": 1.421
+  },
+  {
+   "c": "n",
+   "start": 1.421,
+   "end": 1.501
+  },
+  {
+   "c": "u",
+   "start": 1.501,
+   "end": 1.581
+  },
+  {
+   "c": "t",
+   "start": 1.581,
+   "end": 1.661
+  },
+  {
+   "c": " ",
+   "start": 1.661,
+   "end": 1.741
+  },
+  {
+   "c": "c",
+   "start": 1.741,
+   "end": 1.768
+  },
+  {
+   "c": "a",
+   "start": 1.768,
+   "end": 1.794
+  },
+  {
+   "c": "n",
+   "start": 1.794,
+   "end": 1.821
+  },
+  {
+   "c": "'",
+   "start": 1.821,
+   "end": 1.861
+  },
+  {
+   "c": "t",
+   "start": 1.861,
+   "end": 1.901
+  },
+  {
+   "c": " ",
+   "start": 1.901,
+   "end": 2.021
+  },
+  {
+   "c": "g",
+   "start": 2.021,
+   "end": 2.081
+  },
+  {
+   "c": "o",
+   "start": 2.081,
+   "end": 2.141
+  },
+  {
+   "c": " ",
+   "start": 2.141,
+   "end": 2.221
+  },
+  {
+   "c": "b",
+   "start": 2.221,
+   "end": 2.328
+  },
+  {
+   "c": "a",
+   "start": 2.328,
+   "end": 2.434
+  },
+  {
+   "c": "d",
+   "start": 2.434,
+   "end": 2.541
+  },
+  {
+   "c": ".",
+   "start": 2.541,
+   "end": 2.701
+  },
+  {
+   "c": " ",
+   "start": 2.701,
+   "end": 2.861
+  },
+  {
+   "c": "I",
+   "start": 2.861,
+   "end": 2.901
+  },
+  {
+   "c": "t",
+   "start": 2.901,
+   "end": 2.941
+  },
+  {
+   "c": "'",
+   "start": 2.941,
+   "end": 2.981
+  },
+  {
+   "c": "s",
+   "start": 2.981,
+   "end": 3.021
+  },
+  {
+   "c": " ",
+   "start": 3.021,
+   "end": 3.101
+  },
+  {
+   "c": "g",
+   "start": 3.101,
+   "end": 3.128
+  },
+  {
+   "c": "o",
+   "start": 3.128,
+   "end": 3.154
+  },
+  {
+   "c": "t",
+   "start": 3.154,
+   "end": 3.181
+  },
+  {
+   "c": " ",
+   "start": 3.181,
+   "end": 3.221
+  },
+  {
+   "c": "a",
+   "start": 3.221,
+   "end": 3.261
+  },
+  {
+   "c": " ",
+   "start": 3.261,
+   "end": 3.341
+  },
+  {
+   "c": "s",
+   "start": 3.341,
+   "end": 3.421
+  },
+  {
+   "c": "h",
+   "start": 3.421,
+   "end": 3.501
+  },
+  {
+   "c": "e",
+   "start": 3.501,
+   "end": 3.581
+  },
+  {
+   "c": "l",
+   "start": 3.581,
+   "end": 3.661
+  },
+  {
+   "c": "l",
+   "start": 3.661,
+   "end": 3.741
+  },
+  {
+   "c": ".",
+   "start": 3.741,
+   "end": 3.981
+  }
+ ]
+}

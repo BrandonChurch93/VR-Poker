@@ -1,0 +1,399 @@
+{
+ "id": "D2.63",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D2.m03",
+ "take": "rest.D2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, unbothered, adds detail] Bank loan. I drove him there.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m03.take1.wav",
+  "start": 22.51,
+  "end": 24.38
+ },
+ "seconds": 1.87,
+ "words": {
+  "start": 0.052,
+  "end": 2.059
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "B",
+   "start": 0.03,
+   "end": 0.101
+  },
+  {
+   "c": "a",
+   "start": 0.101,
+   "end": 0.141
+  },
+  {
+   "c": "n",
+   "start": 0.141,
+   "end": 0.201
+  },
+  {
+   "c": "k",
+   "start": 0.201,
+   "end": 0.221
+  },
+  {
+   "c": " ",
+   "start": 0.221,
+   "end": 0.322
+  },
+  {
+   "c": "l",
+   "start": 0.322,
+   "end": 0.442
+  },
+  {
+   "c": "o",
+   "start": 0.442,
+   "end": 0.462
+  },
+  {
+   "c": "a",
+   "start": 0.462,
+   "end": 0.523
+  },
+  {
+   "c": "n",
+   "start": 0.523,
+   "end": 0.543
+  },
+  {
+   "c": ".",
+   "start": 0.543,
+   "end": 0.543
+  },
+  {
+   "c": " ",
+   "start": 0.543,
+   "end": 1.005
+  },
+  {
+   "c": "I",
+   "start": 1.005,
+   "end": 1.025
+  },
+  {
+   "c": " ",
+   "start": 1.025,
+   "end": 1.106
+  },
+  {
+   "c": "d",
+   "start": 1.106,
+   "end": 1.146
+  },
+  {
+   "c": "r",
+   "start": 1.146,
+   "end": 1.247
+  },
+  {
+   "c": "o",
+   "start": 1.247,
+   "end": 1.287
+  },
+  {
+   "c": "v",
+   "start": 1.287,
+   "end": 1.307
+  },
+  {
+   "c": "e",
+   "start": 1.307,
+   "end": 1.347
+  },
+  {
+   "c": " ",
+   "start": 1.347,
+   "end": 1.408
+  },
+  {
+   "c": "h",
+   "start": 1.408,
+   "end": 1.428
+  },
+  {
+   "c": "i",
+   "start": 1.428,
+   "end": 1.448
+  },
+  {
+   "c": "m",
+   "start": 1.448,
+   "end": 1.488
+  },
+  {
+   "c": " ",
+   "start": 1.488,
+   "end": 1.528
+  },
+  {
+   "c": "t",
+   "start": 1.528,
+   "end": 1.548
+  },
+  {
+   "c": "h",
+   "start": 1.548,
+   "end": 1.629
+  },
+  {
+   "c": "e",
+   "start": 1.629,
+   "end": 1.649
+  },
+  {
+   "c": "r",
+   "start": 1.649,
+   "end": 1.689
+  },
+  {
+   "c": "e",
+   "start": 1.689,
+   "end": 1.709
+  },
+  {
+   "c": ".",
+   "start": 1.709,
+   "end": 1.709
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Bank",
+   "start": 0.03,
+   "end": 0.221
+  },
+  {
+   "w": "loan.",
+   "start": 0.322,
+   "end": 0.543
+  },
+  {
+   "w": "I",
+   "start": 1.005,
+   "end": 1.025
+  },
+  {
+   "w": "drove",
+   "start": 1.106,
+   "end": 1.347
+  },
+  {
+   "w": "him",
+   "start": 1.408,
+   "end": 1.488
+  },
+  {
+   "w": "there.",
+   "start": 1.528,
+   "end": 1.709
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "7af4a584c997b537",
+  "sound": {
+   "from": 0.03,
+   "to": 1.75
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "there.",
+    "by": 0.244,
+    "timing": 1.772,
+    "tool": 1.528
+   },
+   "end": {
+    "w": "there.",
+    "by": 0.343,
+    "timing": 2.052,
+    "tool": 1.709
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "there."
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "Bank",
+    "edge": "start",
+    "from": 0.02,
+    "to": 0.03
+   }
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.047,
+   "end": 0.052
+  },
+  {
+   "c": "B",
+   "start": 0.052,
+   "end": 0.112
+  },
+  {
+   "c": "a",
+   "start": 0.112,
+   "end": 0.172
+  },
+  {
+   "c": "n",
+   "start": 0.172,
+   "end": 0.232
+  },
+  {
+   "c": "k",
+   "start": 0.232,
+   "end": 0.292
+  },
+  {
+   "c": " ",
+   "start": 0.292,
+   "end": 0.372
+  },
+  {
+   "c": "l",
+   "start": 0.372,
+   "end": 0.432
+  },
+  {
+   "c": "o",
+   "start": 0.432,
+   "end": 0.492
+  },
+  {
+   "c": "a",
+   "start": 0.492,
+   "end": 0.552
+  },
+  {
+   "c": "n",
+   "start": 0.552,
+   "end": 0.612
+  },
+  {
+   "c": ".",
+   "start": 0.612,
+   "end": 0.812
+  },
+  {
+   "c": " ",
+   "start": 0.812,
+   "end": 1.012
+  },
+  {
+   "c": "I",
+   "start": 1.012,
+   "end": 1.092
+  },
+  {
+   "c": " ",
+   "start": 1.092,
+   "end": 1.172
+  },
+  {
+   "c": "d",
+   "start": 1.172,
+   "end": 1.199
+  },
+  {
+   "c": "r",
+   "start": 1.199,
+   "end": 1.225
+  },
+  {
+   "c": "o",
+   "start": 1.225,
+   "end": 1.252
+  },
+  {
+   "c": "v",
+   "start": 1.252,
+   "end": 1.292
+  },
+  {
+   "c": "e",
+   "start": 1.292,
+   "end": 1.332
+  },
+  {
+   "c": " ",
+   "start": 1.332,
+   "end": 1.412
+  },
+  {
+   "c": "h",
+   "start": 1.412,
+   "end": 1.439
+  },
+  {
+   "c": "i",
+   "start": 1.439,
+   "end": 1.465
+  },
+  {
+   "c": "m",
+   "start": 1.465,
+   "end": 1.492
+  },
+  {
+   "c": " ",
+   "start": 1.492,
+   "end": 1.772
+  },
+  {
+   "c": "t",
+   "start": 1.772,
+   "end": 1.828
+  },
+  {
+   "c": "h",
+   "start": 1.828,
+   "end": 1.884
+  },
+  {
+   "c": "e",
+   "start": 1.884,
+   "end": 1.94
+  },
+  {
+   "c": "r",
+   "start": 1.94,
+   "end": 1.996
+  },
+  {
+   "c": "e",
+   "start": 1.996,
+   "end": 2.052
+  },
+  {
+   "c": ".",
+   "start": 2.052,
+   "end": 2.059
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "id": "D5.08a",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "D5.08a",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D5.08a.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[small, caught] Sorry.",
+ "scene": {
+  "file": "audio/voice/source/D5.08a.take1.wav",
+  "start": 0.06,
+  "end": 1.23
+ },
+ "seconds": 1.17,
+ "words": {
+  "start": 0.687,
+  "end": 1.06
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.303,
+   "end": 0.303
+  },
+  {
+   "c": "S",
+   "start": 0.303,
+   "end": 0.484
+  },
+  {
+   "c": "o",
+   "start": 0.484,
+   "end": 0.504
+  },
+  {
+   "c": "r",
+   "start": 0.504,
+   "end": 0.585
+  },
+  {
+   "c": "r",
+   "start": 0.585,
+   "end": 0.706
+  },
+  {
+   "c": "y",
+   "start": 0.706,
+   "end": 0.726
+  },
+  {
+   "c": ".",
+   "start": 0.726,
+   "end": 0.726
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Sorry.",
+   "start": 0.303,
+   "end": 0.726
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "3620c96da1da683b",
+  "sound": {
+   "from": 0.03,
+   "to": 1.05
+  },
+  "firstWordAfterSound": 0.273,
+  "movedBy": {
+   "start": {
+    "w": "Sorry.",
+    "by": 0.384,
+    "timing": 0.687,
+    "tool": 0.303
+   },
+   "end": {
+    "w": "Sorry.",
+    "by": 0.094,
+    "timing": 0.82,
+    "tool": 0.726
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.553,
+   "end": 0.687
+  },
+  {
+   "c": "S",
+   "start": 0.687,
+   "end": 0.713
+  },
+  {
+   "c": "o",
+   "start": 0.713,
+   "end": 0.74
+  },
+  {
+   "c": "r",
+   "start": 0.74,
+   "end": 0.767
+  },
+  {
+   "c": "r",
+   "start": 0.767,
+   "end": 0.793
+  },
+  {
+   "c": "y",
+   "start": 0.793,
+   "end": 0.82
+  },
+  {
+   "c": ".",
+   "start": 0.82,
+   "end": 1.06
+  }
+ ]
+}

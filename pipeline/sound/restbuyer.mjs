@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { readLedger, runningTotal, num } from "./lib/ledger.mjs";
-import { REST9, isRest9Row, rest9Charged, restWalk } from "./lib/rest.mjs";
+import { REST9, isRest9Row, rest9Charged, restWalk, secondWhy, secondWhySetting, secondWhyKit, secondNowOrder, firstShips } from "./lib/rest.mjs";
 import { restNow } from "./restplan.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -81,13 +81,22 @@ for (;;) {
     unit = onWord;
     second = `failed check, ${missedOf(mine(unit.key).pop().note)}`.slice(0, 300);
   }
+  // The lead's mails B766 (1), B777 and B778 (6): the second takes now, before the first takes that are left: the ten
+  // sent with the setting, the most spoken first, then the kit's own remakes in the lead's order.
+  const nowUnit = onWord ? null : secondNowOrder(now.units).find((u) => oneMissed(u)) ?? null;
+  if (nowUnit) {
+    unit = nowUnit;
+    const missed = missedOf(mine(unit.key).pop().note);
+    second = (REST9.secondNow.keys.includes(unit.key) ? secondWhySetting({ unit, missed, lines: now.lines }) : secondWhyKit({ unit, missed })).slice(0, 1400);
+  }
   if (!unit && secondPass) {
     // The second pass: the first unit of the order whose one take missed a check and that has had no second take.
     unit = now.units.find((u) => {
       const rows = mine(u.key).filter((r) => (num(r.credits_charged) ?? 0) > 0 && !/failed call|refused|thrown away|cut off/i.test(r.note));
       return rows.length === 1 && says(rows[0].note) === "not passed" && !u.held.length && charged + u.credits <= REST9.ceiling;
     }) ?? null;
-    if (unit) second = `failed check, ${missedOf(mine(unit.key).pop().note)}`.slice(0, 300);
+    // The lead's mail B676 (4): the second take's words and one line of why stand in the plan's row.
+    if (unit) second = secondWhy({ unit, missed: missedOf(mine(unit.key).pop().note), lines: now.lines });
   }
   if (!unit) stop(secondPass ? "no unit of the first pass and no second take fits what is left of the ceiling" : `no unit of the first pass fits what is left of the ceiling (${REST9.ceiling - charged} credits); held ${walk.held.length}, spoken in no night ${walk.unplayed.length}, over the ceiling ${walk.over.length}`);
   if (dryDir && !dryPlan.answers?.[unit.key]) stop(`the dry run holds no made-up answer for the order's next unit ${unit.key}`, 19);
@@ -120,11 +129,26 @@ for (;;) {
   }
   const measured = readLedger(ledgerFile);
   const row = measured[measured.length - 1];
+  // kit/addenda/009, section 5, and the lead's mail B777 (1): a line alone whose one remake is not kept ships its
+  // first take, named to listen to first; measured again with no call. Any other second take that misses stays as
+  // it stands (B766 (1)); a scene's remake that misses stops the loop (kit/11-TALK.md, section 7, is done by hand).
+  let firstNote = "";
+  let firstShipped = false;
+  if (nowUnit && keptTake && says(row.note) === "not passed" && !dryDir) {
+    const fsOk = unit.how === "line" && firstShips(measured, unit.key);
+    if (fsOk && fsOk.ok) {
+      const again = sound("scene", "--rest", unit.key, "--measure", "--first-ships");
+      log(`---- ${mt()} the first take measured again to ship (exit ${again.status})\n${again.stdout || ""}${again.stderr || ""}`);
+      const firstRow = readLedger(ledgerFile).find((r) => isRest9Row(r) && r.row_id === unit.key && !/^remake of take 1\b/.test(r.note));
+      firstShipped = again.status === 0 && says(firstRow.note) === "passed";
+      firstNote = firstShipped ? " | THE FIRST TAKE SHIPS, named to listen to first (kit/addenda/009, section 5; B777 (1))" : ` | the first take could not ship (exit ${again.status}; ${missedOf(firstRow.note)}): the row stays silent`;
+    } else firstNote = unit.how === "line" ? ` | stays as it stands today, silent (B766 (1))${fsOk && fsOk.why ? `: ${fsOk.why}` : ""}` : " | A SCENE'S REMAKE MISSED: kit/11-TALK.md, section 7, by hand";
+  }
   const verdict = !keptTake ? `NO KEPT TAKE: ${row.note.slice(-200)}` : says(row.note) === "passed" ? "checks passed" : says(row.note) === "not passed" ? `CHECK NOT PASSED: ${missedOf(row.note)}` : `NOT MEASURED (exit ${measure.status}): ${(measure.stderr || measure.stdout || "").trim().split("\n").pop().slice(0, 200)}`;
   // 4. What passed is shipped into the two sets (no call), and the gate's table is written again.
   let shipNote = "";
   let pins = "";
-  if (keptTake && says(row.note) === "passed" && !dryDir) {
+  if (keptTake && (says(row.note) === "passed" || firstShipped) && !dryDir) {
     const ship = sound("ship", "--piece", unit.key);
     log(`---- ${mt()} ship (exit ${ship.status})\n${ship.stdout || ""}${ship.stderr || ""}`);
     if (ship.status !== 0) shipNote = ` | SHIP exit ${ship.status}: ${(ship.stdout || ship.stderr || "").trim().split("\n").pop().slice(0, 200)}`;
@@ -149,9 +173,9 @@ for (;;) {
       git("add", ...PINNED_TESTS);
     }
     // 5. Commit, main merged, push: before the next call.
-    git("add", "-A", "audio", "public/audio");
+    git("add", "-A", "audio", "public/audio", "pipeline/sound/rest/not-kept-in-scene.json");
     if (git("status", "--short", "references/approved").stdout.trim()) stop("references/approved shows a change: nothing is committed", 13);
-    const msg = `Sound: the lines without a voice, ${unit.how === "line" ? `the ${what} ${unit.key}` : `the scene ${unit.key} (${unit.keep.join(" ")})`}${second ? ", the one second take" : ""}: ${row.credits_charged} credits, the job ${job} of ${REST9.ceiling}, ledger ${total} of ${cap}\n\n${verdict}\n${row.note.slice(0, 700)}${pins ? `\n\n${pins}` : ""}\n\n${TRAILER}`;
+    const msg = `Sound: the lines without a voice, ${unit.how === "line" ? `the ${what} ${unit.key}` : `the scene ${unit.key} (${unit.keep.join(" ")})`}${second ? ", the one second take" : ""}: ${row.credits_charged} credits, the job ${job} of ${REST9.ceiling}, ledger ${total} of ${cap}\n\n${verdict}${firstNote}\n${row.note.slice(0, 700)}${pins ? `\n\n${pins}` : ""}\n\n${TRAILER}`;
     const c = git("commit", "-q", "-m", msg);
     if (c.status !== 0) stop(`the commit failed: ${(c.stderr || c.stdout).slice(0, 300)}`, 14);
     const fetched = git("fetch", "-q", "origin", "main");
@@ -165,10 +189,11 @@ for (;;) {
     const p = git("push", "-q", "origin", branch);
     if (p.status !== 0) stop(`the push failed: ${(p.stderr || "").slice(0, 300)}`, 15);
   }
-  console.log(`${dryDir ? "DRY, no call | " : ""}${mt()} | ${unit.key}${unit.how === "scene" ? ` (${unit.ids.length} rows, kept ${unit.keep.length})` : ""}${second ? " SECOND" : ""} | planned ${row.planned_credits} charged ${row.credits_charged} | job ${job} | total ${total} | ${verdict}${shipNote} | call ${callSeconds.toFixed(0)} s, all ${((Date.now() - started) / 1000).toFixed(0)} s`);
+  console.log(`${dryDir ? "DRY, no call | " : ""}${mt()} | ${unit.key}${unit.how === "scene" ? ` (${unit.ids.length} rows, kept ${unit.keep.length})` : ""}${second ? " SECOND" : ""} | planned ${row.planned_credits} charged ${row.credits_charged} | job ${job} | total ${total} | ${verdict}${firstNote}${shipNote} | call ${callSeconds.toFixed(0)} s, all ${((Date.now() - started) / 1000).toFixed(0)} s`);
   // What stops the buying.
   if (!dryDir && onWord && says(row.note) !== "passed") stop(`${unit.key}'s one second take on the lead's word did not pass (${verdict.slice(0, 200)}): stop and report; no third take without the lead's word (${REST9.secondOnTheLeadsWord.rule})`, 24);
   if (/HTTP 40[13]\b/.test(row.note) || /HTTP 40[13]\b/.test(out)) stop("the service answered 401 or 403: the spending stops and the lead is told", 20);
+  if (nowUnit && unit.how !== "line" && says(row.note) === "not passed") stop(`the remake of the scene ${unit.key} missed too (${verdict.slice(0, 200)}): kit/11-TALK.md, section 7, says what is kept and cut, by hand, no third take`, 25);
   if (!keptTake) stop(`the call kept no take: ${row.note.slice(-300)}`, 16);
   if ((num(row.credits_charged) ?? 0) > (num(row.planned_credits) ?? 0) * (1 + REST9.chargeOverPlanStops)) stop(`${unit.key} was charged ${row.credits_charged} against ${row.planned_credits} planned, more than 10 in 100 over: the lead is told at once (B514)`, 21);
   if (says(row.note) === "not measured") stop(`the kept take of ${unit.key} was not measured`, 17);

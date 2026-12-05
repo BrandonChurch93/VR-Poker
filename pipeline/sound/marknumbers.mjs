@@ -81,6 +81,23 @@ export const NO_WORD = ["C6.21", "D1.r01", "D1.r03", "D2.r01", "D2.r04"];
 /** The passed rows with no word that may not be written: neither one of the five nor a row of `first` (ids). Pure. */
 export const noWordStrangers = (passedWithNoWord, first = []) => [...passedWithNoWord.filter((id) => !NO_WORD.includes(id) && !first.includes(id)), ...NO_WORD.filter((id) => !passedWithNoWord.includes(id)).map((id) => `${id} (gone)`)];
 
+// The rows tests/talk.wordtimes.test.ts names as "shared out by characters as before": rows that did not pass, rows
+// with no word, and rows with no timing at all (no file). A line that gets its own file with word times that passed
+// is no longer one of them (the loop stopped itself on E1.14, Dec 5, 2026, 7:02 AM MT): it leaves the list. If that
+// leaves no row with no timing in it, the script's first line with no timing joins, so the list keeps all three
+// kinds. Nothing else of the assertion changes.
+const SHARED_RE = /(for \(const id of )\[([^\]]*)\](\) \{\n\s+if \(LINE\.get\(id\)!\.kind !== "line"\) continue;)/;
+/** The ids that list names in a text of the test, or null. Pure. */
+export const sharedOutIn = (wordText) => { const m = SHARED_RE.exec(wordText); return m ? m[2].split(",").map((x) => x.trim().replace(/^"|"$/g, "")).filter(Boolean) : null; };
+/** The list as it must stand on a list of files: `named` the ids it names now, `rows` the script's rows. Pure. */
+export const sharedOutOf = (named, list, rows) => {
+  const hasWords = (id) => { const t = list.items[id]?.timing; return Boolean(t && t.passed && Array.isArray(t.words) && t.words.length); };
+  const noTiming = (id) => !list.items[id]?.timing;
+  const stay = named.filter((id) => !hasWords(id));
+  if (!stay.some(noTiming)) { const next = rows.find((r) => r.kind === "line" && noTiming(r.id) && !stay.includes(r.id)); if (next) stay.push(next.id); }
+  return stay.sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+};
+
 /**
  * The pinned numbers written into the text of the two tests: each pattern must stand exactly once, and only its
  * numbers (and the ids of the rows not passed) are replaced. No assertion is removed, loosened or skipped
@@ -102,6 +119,7 @@ export const writePins = (wordText, listText, n) => {
   w = once(w, /expect\(read\)\.toEqual\(\{ rows: \d+, kept: \d+ \}\);/, `expect(read).toEqual({ rows: ${n.rows}, kept: ${n.kept} });`, "rows and kept");
   w = once(w, /(expect\(timed\.filter\(\(\[, item\]\) => !item\.timing!\.passed\)\.map\(\(\[id\]\) => id\)\.sort\(\)\)\.toEqual\()\[[^\]]*\](\);)/, `$1${quoted(np)}$2`, "the rows not passed");
   w = once(w, /(for \(const id of )\[[^\]]*\](\) expect\(wordTimesOf\(id\)\)\.toBeNull\(\);)/, `$1${quoted([...np, "C6.21"].sort())}$2`, "the rows with no word times");
+  if (n.sharedOut) w = once(w, SHARED_RE, `$1${quoted(n.sharedOut)}$3`, "the rows shared out by characters as before");
   w = once(w, /on \d+ of the \d+ rows, \d+ of them among the \d+ that passed\./, `on ${n.late} of the ${n.rows} rows, ${n.latePassed} of them among the ${n.passed} that passed.`, "the comment of the late first words");
   w = once(w, /(lateBy\(item\.timing!\) > 0\.1\)\.length\)\.toBe\()\d+(\);\n\s+expect\(timed\.filter\(\(\[, item\]\) => item\.timing!\.passed && lateBy\(item\.timing!\) > 0\.1\)\.length\)\.toBe\()\d+(\);)/, `$1${n.late}$2${n.latePassed}$3`, "the late first words");
   let l = listText;
@@ -127,6 +145,7 @@ export const pinsLine = (a, b, lengths, cause) => {
   num("kept", a.kept, b.kept);
   if (a.notPassed.join(" ") !== b.notPassed.join(" ")) moved.push(`not passed [${a.notPassed.join(" ")}] -> [${b.notPassed.join(" ")}]`);
   if (a.passedWithNoWord && b.passedWithNoWord && a.passedWithNoWord.join(" ") !== b.passedWithNoWord.join(" ")) moved.push(`passed with no word [${a.passedWithNoWord.join(" ")}] -> [${b.passedWithNoWord.join(" ")}]`);
+  if (a.sharedOut && b.sharedOut && a.sharedOut.join(" ") !== b.sharedOut.join(" ")) moved.push(`the rows named as shared out by characters [${a.sharedOut.join(" ")}] -> [${b.sharedOut.join(" ")}] (a row that got word times that passed leaves that list)`);
   num("late first words", a.late, b.late);
   num("late among the passed", a.latePassed, b.latePassed);
   num("seed 2's last tick", a.tick, b.tick);
@@ -163,6 +182,10 @@ if (isMain) {
     if (strangers.length) { console.error(`The passed rows with no word are not the five the test names and rows of pipeline/sound/rest/first.json (${strangers.join(" ")}): that is not a number to write again. Nothing written.`); process.exit(4); }
     const kindOf = new Map(lines.map((l) => [l.id, l.kind]));
     b.noWordKinds = b.passedWithNoWord.map((id) => `${id} ${kindOf.get(id)}`).sort();
+    const namedShared = sharedOutIn(fs.readFileSync(path.join(root, WORD_TEST), "utf8"));
+    if (!namedShared) { console.error(`The rows shared out by characters are not found in ${WORD_TEST}. Nothing written.`); process.exit(5); }
+    a.sharedOut = namedShared;
+    b.sharedOut = sharedOutOf(namedShared, listNow, lines);
     let texts;
     try { texts = writePins(fs.readFileSync(path.join(root, WORD_TEST), "utf8"), fs.readFileSync(path.join(root, LIST_TEST), "utf8"), b); } catch (e) { console.error(`${e.message}. Nothing written.`); process.exit(5); }
     fs.writeFileSync(path.join(root, WORD_TEST), texts.wordText);

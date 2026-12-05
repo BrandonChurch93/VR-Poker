@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { writePins, pinsLine, pinnedNight, lateOfList, wordTimesOfList, noWordStrangers, NO_WORD } from "../pipeline/sound/marknumbers.mjs";
+import { writePins, pinsLine, pinnedNight, lateOfList, wordTimesOfList, noWordStrangers, NO_WORD, sharedOutIn, sharedOutOf } from "../pipeline/sound/marknumbers.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const wordText = readFileSync(join(root, "tests/talk.wordtimes.test.ts"), "utf8");
@@ -81,5 +81,40 @@ describe("the pinned numbers of the list are written by a tool that changes numb
     const list = { items: { a: { timing: { passed: true, words: [{ w: "x", start: 0.3, end: 0.5 }], sound: { from: 0.1, to: 0.6 } } }, b: { timing: { passed: false, words: [{ w: "x", start: 0.3, end: 0.5 }], sound: { from: 0.1, to: 0.6 } } }, c: { timing: { passed: true, words: [], sound: { from: 0, to: 1 } } }, d: {} } };
     expect(lateOfList(list)).toEqual({ late: 2, latePassed: 1 });
     expect(wordTimesOfList(list)).toMatchObject({ rows: 3, passed: 2, kept: 1, notPassed: ["b"], passedWithNoWord: ["c"] });
+  });
+});
+
+describe("the rows the word test names as shared out by characters (the loop stopped itself on E1.14, Dec 5, 2026, 7:02 AM MT)", () => {
+  const timing = (passed: boolean, words: number) => ({ timing: { passed, words: Array.from({ length: words }, () => ({ w: "a", start: 0, end: 1 })) } });
+  const list = { items: { "A5.07": timing(false, 1), "C6.21": timing(true, 0), "D1.13": timing(false, 5), "E1.14": timing(true, 14) } };
+  const rows = [{ id: "A1.01", kind: "sound" }, { id: "A5.07", kind: "line" }, { id: "B9.01", kind: "line" }, { id: "D1.154", kind: "line" }, { id: "E2.03", kind: "line" }];
+
+  it("reads the ids the test names now", () => {
+    const named = sharedOutIn(wordText)!;
+    expect(named.length).toBeGreaterThanOrEqual(3);
+    expect(named).toContain("A5.07");
+    expect(named).toContain("C6.21");
+    expect(sharedOutIn("no such list")).toBeNull();
+  });
+
+  it("a line that got word times that passed leaves the list; a row not passed, a row with no word and a row with no timing stay", () => {
+    expect(sharedOutOf(["A5.07", "C6.21", "D1.13", "D1.154", "E1.14", "E2.03"], list, rows)).toEqual(["A5.07", "C6.21", "D1.13", "D1.154", "E2.03"]);
+  });
+
+  it("when no row with no timing is left in it, the script's first line with no timing joins, never a sound row", () => {
+    const all = { items: { ...list.items, "D1.154": timing(true, 3), "E2.03": timing(true, 2) } };
+    expect(sharedOutOf(["A5.07", "C6.21", "D1.13", "D1.154", "E2.03"], all, rows)).toEqual(["A5.07", "B9.01", "C6.21", "D1.13"]);
+  });
+
+  it("is written into the test's text in place, the assertion beside it untouched, and the commit's line names the change", () => {
+    const named: string[] = sharedOutIn(wordText)!;
+    const to = [...named.filter((id: string) => id !== named[named.length - 1]), "Z9.99"];
+    const out = writePins(wordText, listText, { ...pins, sharedOut: to });
+    expect(sharedOutIn(out.wordText)).toEqual(to);
+    expect(shape(out.wordText)).toBe(shape(wordText));
+    expect(out.wordText).toContain("expect(captionParts(id, 100, 700), id).toEqual(captionParts(id, 100, 700, config, null));");
+    const line = pinsLine({ ...pins, sharedOut: named }, { ...pins, sharedOut: to }, { moved: [], sum: 0 }, "");
+    expect(line).toContain(`the rows named as shared out by characters [${named.join(" ")}] -> [${to.join(" ")}]`);
+    expect(pinsLine({ ...pins, sharedOut: named }, { ...pins, sharedOut: named }, { moved: [], sum: 0 }, "")).toBe("Pinned numbers (B565 (4)): none moved.");
   });
 });

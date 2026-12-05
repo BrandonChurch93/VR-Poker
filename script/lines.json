@@ -10177,11 +10177,11 @@
   "lands": "a beat",
   "gap_seconds": 0.75,
   "tone_shared": false,
-  "tag": "[flat, that's the whole answer]",
+  "tag": "[flat, curt]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[flat, that's the whole answer] Big."
+  "v4": "[flat, curt] Big."
  },
  {
   "id": "D2.100",
@@ -10225,11 +10225,11 @@
   "lands": "a beat",
   "gap_seconds": 0.75,
   "tone_shared": false,
-  "tag": "[flat, that was the name]",
+  "tag": "[flat, matter-of-fact]",
   "added": false,
   "sound_lead": "",
   "sound_mid": [],
-  "v4": "[flat, that was the name] Dog."
+  "v4": "[flat, matter-of-fact] Dog."
  },
  {
   "id": "D2.102",

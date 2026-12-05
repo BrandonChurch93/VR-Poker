@@ -1,0 +1,175 @@
+{
+ "id": "D2.97",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D2.m05",
+ "take": "rest.D2.m05.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, out of nowhere] I had a dog once.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+  "start": 0.08,
+  "end": 1.55
+ },
+ "seconds": 1.47,
+ "words": {
+  "start": 0,
+  "end": 1.604
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "I",
+   "start": 0.081,
+   "end": 0.101
+  },
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.201
+  },
+  {
+   "c": "h",
+   "start": 0.201,
+   "end": 0.262
+  },
+  {
+   "c": "a",
+   "start": 0.262,
+   "end": 0.302
+  },
+  {
+   "c": "d",
+   "start": 0.302,
+   "end": 0.342
+  },
+  {
+   "c": " ",
+   "start": 0.342,
+   "end": 0.403
+  },
+  {
+   "c": "a",
+   "start": 0.403,
+   "end": 0.423
+  },
+  {
+   "c": " ",
+   "start": 0.423,
+   "end": 0.503
+  },
+  {
+   "c": "d",
+   "start": 0.503,
+   "end": 0.685
+  },
+  {
+   "c": "o",
+   "start": 0.685,
+   "end": 0.745
+  },
+  {
+   "c": "g",
+   "start": 0.745,
+   "end": 0.765
+  },
+  {
+   "c": " ",
+   "start": 0.765,
+   "end": 0.987
+  },
+  {
+   "c": "o",
+   "start": 0.987,
+   "end": 1.027
+  },
+  {
+   "c": "n",
+   "start": 1.027,
+   "end": 1.087
+  },
+  {
+   "c": "c",
+   "start": 1.087,
+   "end": 1.108
+  },
+  {
+   "c": "e",
+   "start": 1.108,
+   "end": 1.208
+  },
+  {
+   "c": ".",
+   "start": 1.208,
+   "end": 1.208
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.081,
+   "end": 0.101
+  },
+  {
+   "w": "had",
+   "start": 0.201,
+   "end": 0.342
+  },
+  {
+   "w": "a",
+   "start": 0.403,
+   "end": 0.423
+  },
+  {
+   "w": "dog",
+   "start": 0.503,
+   "end": 0.765
+  },
+  {
+   "w": "once.",
+   "start": 0.987,
+   "end": 1.208
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e3b0208c67897fbd",
+  "sound": {
+   "from": 0.03,
+   "to": 1.38
+  },
+  "firstWordAfterSound": 0.051,
+  "movedBy": {
+   "start": {
+    "w": "once.",
+    "by": 0.107,
+    "timing": 0.88,
+    "tool": 0.987
+   },
+   "end": {
+    "w": "once.",
+    "by": 0.392,
+    "timing": 1.6,
+    "tool": 1.208
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "I",
+   "once."
+  ]
+ }
+}

@@ -1,0 +1,911 @@
+{
+ "id": "E1.14",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E1.m02",
+ "take": "rest.E1.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[brisk, he's said it before] Five-card draw, that's two hundred in front of you. Every stack is ten bucks.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m02.take1.wav",
+  "start": 0.03,
+  "end": 4.405
+ },
+ "seconds": 4.375,
+ "words": {
+  "start": 0.051,
+  "end": 4.458
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "F",
+   "start": 0.04,
+   "end": 0.161
+  },
+  {
+   "c": "i",
+   "start": 0.161,
+   "end": 0.221
+  },
+  {
+   "c": "v",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": "e",
+   "start": 0.241,
+   "end": 0.321
+  },
+  {
+   "c": "-",
+   "start": 0.321,
+   "end": 0.321
+  },
+  {
+   "c": "c",
+   "start": 0.321,
+   "end": 0.421
+  },
+  {
+   "c": "a",
+   "start": 0.421,
+   "end": 0.442
+  },
+  {
+   "c": "r",
+   "start": 0.442,
+   "end": 0.502
+  },
+  {
+   "c": "d",
+   "start": 0.502,
+   "end": 0.522
+  },
+  {
+   "c": " ",
+   "start": 0.522,
+   "end": 0.602
+  },
+  {
+   "c": "d",
+   "start": 0.602,
+   "end": 0.662
+  },
+  {
+   "c": "r",
+   "start": 0.662,
+   "end": 0.823
+  },
+  {
+   "c": "a",
+   "start": 0.823,
+   "end": 0.843
+  },
+  {
+   "c": "w",
+   "start": 0.843,
+   "end": 0.863
+  },
+  {
+   "c": ",",
+   "start": 0.863,
+   "end": 0.863
+  },
+  {
+   "c": " ",
+   "start": 0.863,
+   "end": 1.064
+  },
+  {
+   "c": "t",
+   "start": 1.064,
+   "end": 1.084
+  },
+  {
+   "c": "h",
+   "start": 1.084,
+   "end": 1.124
+  },
+  {
+   "c": "a",
+   "start": 1.124,
+   "end": 1.164
+  },
+  {
+   "c": "t",
+   "start": 1.164,
+   "end": 1.204
+  },
+  {
+   "c": "'",
+   "start": 1.204,
+   "end": 1.224
+  },
+  {
+   "c": "s",
+   "start": 1.224,
+   "end": 1.264
+  },
+  {
+   "c": " ",
+   "start": 1.264,
+   "end": 1.345
+  },
+  {
+   "c": "t",
+   "start": 1.345,
+   "end": 1.385
+  },
+  {
+   "c": "w",
+   "start": 1.385,
+   "end": 1.445
+  },
+  {
+   "c": "o",
+   "start": 1.445,
+   "end": 1.465
+  },
+  {
+   "c": " ",
+   "start": 1.465,
+   "end": 1.585
+  },
+  {
+   "c": "h",
+   "start": 1.585,
+   "end": 1.626
+  },
+  {
+   "c": "u",
+   "start": 1.626,
+   "end": 1.646
+  },
+  {
+   "c": "n",
+   "start": 1.646,
+   "end": 1.686
+  },
+  {
+   "c": "d",
+   "start": 1.686,
+   "end": 1.726
+  },
+  {
+   "c": "r",
+   "start": 1.726,
+   "end": 1.766
+  },
+  {
+   "c": "e",
+   "start": 1.766,
+   "end": 1.806
+  },
+  {
+   "c": "d",
+   "start": 1.806,
+   "end": 1.826
+  },
+  {
+   "c": " ",
+   "start": 1.826,
+   "end": 1.886
+  },
+  {
+   "c": "i",
+   "start": 1.886,
+   "end": 1.907
+  },
+  {
+   "c": "n",
+   "start": 1.907,
+   "end": 1.927
+  },
+  {
+   "c": " ",
+   "start": 1.927,
+   "end": 2.007
+  },
+  {
+   "c": "f",
+   "start": 2.007,
+   "end": 2.047
+  },
+  {
+   "c": "r",
+   "start": 2.047,
+   "end": 2.107
+  },
+  {
+   "c": "o",
+   "start": 2.107,
+   "end": 2.127
+  },
+  {
+   "c": "n",
+   "start": 2.127,
+   "end": 2.167
+  },
+  {
+   "c": "t",
+   "start": 2.167,
+   "end": 2.188
+  },
+  {
+   "c": " ",
+   "start": 2.188,
+   "end": 2.228
+  },
+  {
+   "c": "o",
+   "start": 2.228,
+   "end": 2.248
+  },
+  {
+   "c": "f",
+   "start": 2.248,
+   "end": 2.268
+  },
+  {
+   "c": " ",
+   "start": 2.268,
+   "end": 2.308
+  },
+  {
+   "c": "y",
+   "start": 2.308,
+   "end": 2.348
+  },
+  {
+   "c": "o",
+   "start": 2.348,
+   "end": 2.368
+  },
+  {
+   "c": "u",
+   "start": 2.368,
+   "end": 2.388
+  },
+  {
+   "c": ".",
+   "start": 2.388,
+   "end": 2.388
+  },
+  {
+   "c": " ",
+   "start": 2.388,
+   "end": 2.79
+  },
+  {
+   "c": "E",
+   "start": 2.79,
+   "end": 2.83
+  },
+  {
+   "c": "v",
+   "start": 2.83,
+   "end": 2.85
+  },
+  {
+   "c": "e",
+   "start": 2.85,
+   "end": 2.89
+  },
+  {
+   "c": "r",
+   "start": 2.89,
+   "end": 2.95
+  },
+  {
+   "c": "y",
+   "start": 2.95,
+   "end": 2.97
+  },
+  {
+   "c": " ",
+   "start": 2.97,
+   "end": 3.03
+  },
+  {
+   "c": "s",
+   "start": 3.03,
+   "end": 3.091
+  },
+  {
+   "c": "t",
+   "start": 3.091,
+   "end": 3.211
+  },
+  {
+   "c": "a",
+   "start": 3.211,
+   "end": 3.251
+  },
+  {
+   "c": "c",
+   "start": 3.251,
+   "end": 3.291
+  },
+  {
+   "c": "k",
+   "start": 3.291,
+   "end": 3.311
+  },
+  {
+   "c": " ",
+   "start": 3.311,
+   "end": 3.412
+  },
+  {
+   "c": "i",
+   "start": 3.412,
+   "end": 3.432
+  },
+  {
+   "c": "s",
+   "start": 3.432,
+   "end": 3.492
+  },
+  {
+   "c": " ",
+   "start": 3.492,
+   "end": 3.552
+  },
+  {
+   "c": "t",
+   "start": 3.552,
+   "end": 3.632
+  },
+  {
+   "c": "e",
+   "start": 3.632,
+   "end": 3.673
+  },
+  {
+   "c": "n",
+   "start": 3.673,
+   "end": 3.713
+  },
+  {
+   "c": " ",
+   "start": 3.713,
+   "end": 3.833
+  },
+  {
+   "c": "b",
+   "start": 3.833,
+   "end": 3.954
+  },
+  {
+   "c": "u",
+   "start": 3.954,
+   "end": 3.974
+  },
+  {
+   "c": "c",
+   "start": 3.974,
+   "end": 4.014
+  },
+  {
+   "c": "k",
+   "start": 4.014,
+   "end": 4.074
+  },
+  {
+   "c": "s",
+   "start": 4.074,
+   "end": 4.094
+  },
+  {
+   "c": ".",
+   "start": 4.094,
+   "end": 4.094
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Five-card",
+   "start": 0.04,
+   "end": 0.522
+  },
+  {
+   "w": "draw,",
+   "start": 0.602,
+   "end": 0.863
+  },
+  {
+   "w": "that's",
+   "start": 1.064,
+   "end": 1.264
+  },
+  {
+   "w": "two",
+   "start": 1.345,
+   "end": 1.465
+  },
+  {
+   "w": "hundred",
+   "start": 1.585,
+   "end": 1.826
+  },
+  {
+   "w": "in",
+   "start": 1.886,
+   "end": 1.927
+  },
+  {
+   "w": "front",
+   "start": 2.007,
+   "end": 2.188
+  },
+  {
+   "w": "of",
+   "start": 2.228,
+   "end": 2.268
+  },
+  {
+   "w": "you.",
+   "start": 2.308,
+   "end": 2.388
+  },
+  {
+   "w": "Every",
+   "start": 2.79,
+   "end": 2.97
+  },
+  {
+   "w": "stack",
+   "start": 3.03,
+   "end": 3.311
+  },
+  {
+   "w": "is",
+   "start": 3.412,
+   "end": 3.492
+  },
+  {
+   "w": "ten",
+   "start": 3.552,
+   "end": 3.713
+  },
+  {
+   "w": "bucks.",
+   "start": 3.833,
+   "end": 4.094
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c1a3c99d47d79fe3",
+  "sound": {
+   "from": 0.01,
+   "to": 4.26
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "stack",
+    "by": 0.141,
+    "timing": 3.171,
+    "tool": 3.03
+   },
+   "end": {
+    "w": "bucks.",
+    "by": 0.357,
+    "timing": 4.451,
+    "tool": 4.094
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "bucks."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.046,
+   "end": 0.051
+  },
+  {
+   "c": "F",
+   "start": 0.051,
+   "end": 0.091
+  },
+  {
+   "c": "i",
+   "start": 0.091,
+   "end": 0.131
+  },
+  {
+   "c": "v",
+   "start": 0.131,
+   "end": 0.171
+  },
+  {
+   "c": "e",
+   "start": 0.171,
+   "end": 0.211
+  },
+  {
+   "c": "-",
+   "start": 0.211,
+   "end": 0.275
+  },
+  {
+   "c": "c",
+   "start": 0.275,
+   "end": 0.339
+  },
+  {
+   "c": "a",
+   "start": 0.339,
+   "end": 0.403
+  },
+  {
+   "c": "r",
+   "start": 0.403,
+   "end": 0.467
+  },
+  {
+   "c": "d",
+   "start": 0.467,
+   "end": 0.531
+  },
+  {
+   "c": " ",
+   "start": 0.531,
+   "end": 0.611
+  },
+  {
+   "c": "d",
+   "start": 0.611,
+   "end": 0.671
+  },
+  {
+   "c": "r",
+   "start": 0.671,
+   "end": 0.731
+  },
+  {
+   "c": "a",
+   "start": 0.731,
+   "end": 0.791
+  },
+  {
+   "c": "w",
+   "start": 0.791,
+   "end": 0.851
+  },
+  {
+   "c": ",",
+   "start": 0.851,
+   "end": 0.971
+  },
+  {
+   "c": " ",
+   "start": 0.971,
+   "end": 1.091
+  },
+  {
+   "c": "t",
+   "start": 1.091,
+   "end": 1.111
+  },
+  {
+   "c": "h",
+   "start": 1.111,
+   "end": 1.131
+  },
+  {
+   "c": "a",
+   "start": 1.131,
+   "end": 1.151
+  },
+  {
+   "c": "t",
+   "start": 1.151,
+   "end": 1.171
+  },
+  {
+   "c": "'",
+   "start": 1.171,
+   "end": 1.251
+  },
+  {
+   "c": "s",
+   "start": 1.251,
+   "end": 1.331
+  },
+  {
+   "c": " ",
+   "start": 1.331,
+   "end": 1.411
+  },
+  {
+   "c": "t",
+   "start": 1.411,
+   "end": 1.438
+  },
+  {
+   "c": "w",
+   "start": 1.438,
+   "end": 1.464
+  },
+  {
+   "c": "o",
+   "start": 1.464,
+   "end": 1.491
+  },
+  {
+   "c": " ",
+   "start": 1.491,
+   "end": 1.571
+  },
+  {
+   "c": "h",
+   "start": 1.571,
+   "end": 1.691
+  },
+  {
+   "c": "u",
+   "start": 1.691,
+   "end": 1.711
+  },
+  {
+   "c": "n",
+   "start": 1.711,
+   "end": 1.731
+  },
+  {
+   "c": "d",
+   "start": 1.731,
+   "end": 1.751
+  },
+  {
+   "c": "r",
+   "start": 1.751,
+   "end": 1.771
+  },
+  {
+   "c": "e",
+   "start": 1.771,
+   "end": 1.791
+  },
+  {
+   "c": "d",
+   "start": 1.791,
+   "end": 1.811
+  },
+  {
+   "c": " ",
+   "start": 1.811,
+   "end": 1.891
+  },
+  {
+   "c": "i",
+   "start": 1.891,
+   "end": 1.931
+  },
+  {
+   "c": "n",
+   "start": 1.931,
+   "end": 1.971
+  },
+  {
+   "c": " ",
+   "start": 1.971,
+   "end": 2.051
+  },
+  {
+   "c": "f",
+   "start": 2.051,
+   "end": 2.067
+  },
+  {
+   "c": "r",
+   "start": 2.067,
+   "end": 2.083
+  },
+  {
+   "c": "o",
+   "start": 2.083,
+   "end": 2.099
+  },
+  {
+   "c": "n",
+   "start": 2.099,
+   "end": 2.115
+  },
+  {
+   "c": "t",
+   "start": 2.115,
+   "end": 2.131
+  },
+  {
+   "c": " ",
+   "start": 2.131,
+   "end": 2.211
+  },
+  {
+   "c": "o",
+   "start": 2.211,
+   "end": 2.251
+  },
+  {
+   "c": "f",
+   "start": 2.251,
+   "end": 2.291
+  },
+  {
+   "c": " ",
+   "start": 2.291,
+   "end": 2.331
+  },
+  {
+   "c": "y",
+   "start": 2.331,
+   "end": 2.344
+  },
+  {
+   "c": "o",
+   "start": 2.344,
+   "end": 2.358
+  },
+  {
+   "c": "u",
+   "start": 2.358,
+   "end": 2.371
+  },
+  {
+   "c": ".",
+   "start": 2.371,
+   "end": 2.571
+  },
+  {
+   "c": " ",
+   "start": 2.571,
+   "end": 2.771
+  },
+  {
+   "c": "E",
+   "start": 2.771,
+   "end": 2.819
+  },
+  {
+   "c": "v",
+   "start": 2.819,
+   "end": 2.867
+  },
+  {
+   "c": "e",
+   "start": 2.867,
+   "end": 2.915
+  },
+  {
+   "c": "r",
+   "start": 2.915,
+   "end": 2.963
+  },
+  {
+   "c": "y",
+   "start": 2.963,
+   "end": 3.011
+  },
+  {
+   "c": " ",
+   "start": 3.011,
+   "end": 3.171
+  },
+  {
+   "c": "s",
+   "start": 3.171,
+   "end": 3.203
+  },
+  {
+   "c": "t",
+   "start": 3.203,
+   "end": 3.235
+  },
+  {
+   "c": "a",
+   "start": 3.235,
+   "end": 3.267
+  },
+  {
+   "c": "c",
+   "start": 3.267,
+   "end": 3.299
+  },
+  {
+   "c": "k",
+   "start": 3.299,
+   "end": 3.331
+  },
+  {
+   "c": " ",
+   "start": 3.331,
+   "end": 3.411
+  },
+  {
+   "c": "i",
+   "start": 3.411,
+   "end": 3.451
+  },
+  {
+   "c": "s",
+   "start": 3.451,
+   "end": 3.491
+  },
+  {
+   "c": " ",
+   "start": 3.491,
+   "end": 3.571
+  },
+  {
+   "c": "t",
+   "start": 3.571,
+   "end": 3.624
+  },
+  {
+   "c": "e",
+   "start": 3.624,
+   "end": 3.678
+  },
+  {
+   "c": "n",
+   "start": 3.678,
+   "end": 3.731
+  },
+  {
+   "c": " ",
+   "start": 3.731,
+   "end": 3.811
+  },
+  {
+   "c": "b",
+   "start": 3.811,
+   "end": 3.939
+  },
+  {
+   "c": "u",
+   "start": 3.939,
+   "end": 4.067
+  },
+  {
+   "c": "c",
+   "start": 4.067,
+   "end": 4.195
+  },
+  {
+   "c": "k",
+   "start": 4.195,
+   "end": 4.323
+  },
+  {
+   "c": "s",
+   "start": 4.323,
+   "end": 4.451
+  },
+  {
+   "c": ".",
+   "start": 4.451,
+   "end": 4.458
+  }
+ ]
+}
