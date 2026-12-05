@@ -193,26 +193,50 @@ describe("the end of a sleeve from the seat", () => {
   });
 
   // B440 (3): a person who reads his watch lifts his elbow out to the side; a living wrist bends 20 to 30 degrees sideways.
-  it("the elbow is by the seat for rest, a carried thing, the knock and the reach; with the fan held up or the watch raised it is on the arm's circle, the wrist bent sideways no more than 20 degrees", () => {
+  // B650 (2): the elbow is found from a shoulder fixed to the seat by a two-bone solve.
+  it("the elbow is on the arm's circle from the shoulder while the wrist is inside the arm's reach and by the seat past it, 0.20 m or more below the eyes on its own side; with the fan held up or the watch raised the wrist bends sideways no more than 20 degrees", () => {
     const deg = (r: number) => (r * 180) / Math.PI;
     const dist = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    const reach = SLEEVE.upperArmM + SLEEVE.forearmM;
     for (const side of SIDES) {
+      const S = shoulderOf(side);
       for (const [name, pose] of posesOf(side)) {
         const e = elbowFor(side, { p: pose.p, q: pose.q });
+        const d = dist(pose.p, S);
+        const arm = rot([-pose.q[0], -pose.q[1], -pose.q[2], pose.q[3]], [e.elbow[0] - pose.p[0], e.elbow[1] - pose.p[1], e.elbow[2] - pose.p[2]]);
+        const whole = deg(Math.acos(arm[2] / Math.hypot(arm[0], arm[1], arm[2])));
+        console.log(`[sleeve-end] ${side}, ${name}: wrist ${d.toFixed(3)} m from the shoulder (reach ${reach.toFixed(2)}), elbow (${e.elbow.map((x) => x.toFixed(3)).join(", ")}), lifted ${e.lifted.toFixed(2)}, swivel ${e.swivel === null ? "none" : deg(e.swivel).toFixed(1)}, sideways ${deg(e.side).toFixed(1)}, whole bend ${whole.toFixed(1)}`);
+        // every pose: below the eyes and on its own side, the sleeve run to it
+        expect(e.elbow[1], `${side}, ${name}: the elbow's height`).toBeLessThanOrEqual(config.seat.eyeHeightM - 0.2);
+        expect(e.elbow[0] * sx(side), `${side}, ${name}: the elbow from the middle, on its own side`).toBeGreaterThan(0);
+        const line = rot(pose.q, rot(sleeveAim(side, { p: pose.p, q: pose.q }).q, [0, 0, 1]));
+        const to = [e.elbow[0] - pose.p[0], e.elbow[1] - pose.p[1], e.elbow[2] - pose.p[2]];
+        expect(deg(Math.acos(Math.min(1, (line[0] * to[0] + line[1] * to[1] + line[2] * to[2]) / Math.hypot(...to)))), `${side}, ${name}: the sleeve's line from the line to the elbow, degrees`).toBeLessThanOrEqual(0.01);
+        if (d >= reach) {
+          // past the arm's reach the two bones have no place for it: a forearm's length up the line to the seat's
+          const seat = elbowOf(side);
+          const k = SLEEVE.forearmM / dist(seat, pose.p);
+          const want: Vec3 = [pose.p[0] + (seat[0] - pose.p[0]) * k, pose.p[1] + (seat[1] - pose.p[1]) * k, pose.p[2] + (seat[2] - pose.p[2]) * k];
+          expect(dist(e.elbow, want), `${side}, ${name}: the elbow from its place on the line to the seat's`).toBeLessThanOrEqual(1e-9);
+          expect(e.lifted, `${side}, ${name}: lifted`).toBe(0);
+          continue;
+        }
+        if (d <= reach - SLEEVE.reachFadeM) {
+          // well inside the reach: the two bones their own lengths
+          expect(e.lifted, `${side}, ${name}: lifted`).toBe(1);
+          expect(Math.abs(dist(e.elbow, S) - SLEEVE.upperArmM), `${side}, ${name}: the upper arm's length`).toBeLessThanOrEqual(0.001);
+          expect(Math.abs(dist(e.elbow, pose.p) - SLEEVE.forearmM), `${side}, ${name}: the forearm's length`).toBeLessThanOrEqual(0.001);
+        }
         if (name === "the watch raised to read") continue;
         if (name === "holding the fan up to look" || name === "holding the fan to the men") {
-          // the fan held up (B417 2c, B450 6): the hand stands on its edge, so the elbow is lifted onto the arm's circle,
-          // all the way, to where the wrist bends sideways 20 degrees
-          const arm = rot([-pose.q[0], -pose.q[1], -pose.q[2], pose.q[3]], [e.elbow[0] - pose.p[0], e.elbow[1] - pose.p[1], e.elbow[2] - pose.p[2]]);
-          const whole = deg(Math.acos(arm[2] / Math.hypot(arm[0], arm[1], arm[2])));
-          console.log(`[sleeve-end] ${side}, ${name}: elbow (${e.elbow.map((x) => x.toFixed(3)).join(", ")}), lifted ${e.lifted.toFixed(2)}, swivel ${deg(e.swivel ?? 0).toFixed(1)}, sideways ${deg(e.side).toFixed(1)}, whole bend ${whole.toFixed(1)}`);
+          // the fan held up (B417 2c, B450 6): the hand stands on its edge; the elbow is where the wrist bends
+          // sideways no more than 20 degrees
           expect(e.lifted, `${side}, ${name}: how far the elbow is lifted to the arm's circle`).toBeGreaterThanOrEqual(0.99);
           expect(deg(e.side), `${side}, ${name}: the wrist's sideways bend, degrees`).toBeLessThanOrEqual(20.01);
           expect(whole, `${side}, ${name}: the whole bend at the wrist, degrees`).toBeLessThanOrEqual(name === "holding the fan up to look" ? 30 : 50);
           continue;
         }
-        expect(dist(e.elbow, elbowOf(side)), `${side}, ${name}: the elbow from the seat's`).toBeLessThanOrEqual(1e-9);
-        expect(deg(e.side), `${side}, ${name}: the wrist's sideways bend, degrees`).toBeLessThanOrEqual(deg(SLEEVE.sideFromRad));
+        expect(deg(e.side), `${side}, ${name}: the wrist's sideways bend, degrees`).toBeLessThanOrEqual(deg(SLEEVE.sideBarRad));
       }
     }
     const watch = watchPose(config, VIEW.from);
@@ -227,7 +251,7 @@ describe("the end of a sleeve from the seat", () => {
       const bySeat = deg(Math.abs(Math.asin(rot(wrist.q, [1, 0, 0]).reduce((sum, x, i) => sum + x * toSeat[i]!, 0) / Math.hypot(...toSeat))));
       said.push(`lean ${lean}: elbow (${e.elbow.map((x) => x.toFixed(3)).join(", ")}), swivel ${e.swivel === null ? "none" : deg(e.swivel).toFixed(1)}, sideways ${deg(e.side).toFixed(1)} (by the seat ${bySeat.toFixed(1)}), forearm ${level.toFixed(1)} from the level`);
       // leant either way the bend stays inside what a living wrist bends; the pose as it stands is held to the whole rule
-      expect(deg(e.side), `lean ${lean}: the wrist's sideways bend, degrees`).toBeLessThanOrEqual(lean === 0 ? 20.01 : deg(SLEEVE.sideFromRad));
+      expect(deg(e.side), `lean ${lean}: the wrist's sideways bend, degrees`).toBeLessThanOrEqual(lean === 0 ? 20.01 : deg(SLEEVE.sideBarRad));
       if (lean !== 0) continue;
       expect(e.lifted, "how far the elbow is over to the arm's circle").toBe(1);
       expect(Math.abs(dist(e.elbow, S) - SLEEVE.upperArmM), "the upper arm's length").toBeLessThanOrEqual(0.001);
