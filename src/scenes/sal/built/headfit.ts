@@ -65,8 +65,6 @@ type ClipFit = {
 export type HeadFit = {
   /** Apply cached head-driven arm adjustment for `(name, step)` in O(1) time. */
   apply: (name: string, step: number) => void;
-  /** One-time calibration wall-clock time in ms (for B666 (3) reporting). */
-  loadMs: number;
 };
 
 const cardCorners = (p: readonly [number, number, number], q: readonly [number, number, number, number], hx: number, hz: number): [number, number, number][] => {
@@ -360,8 +358,6 @@ export const makeHeadFit = (
   root.updateMatrixWorld(true);
 
   return {
-    // B751: men's code reads no wall clock; kept at 0 for interface compatibility.
-    loadMs: 0,
     apply: (name: string, step: number): void => {
       const fit = fits.get(name);
       if (!fit) return;

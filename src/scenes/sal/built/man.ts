@@ -191,8 +191,6 @@ export interface BuiltSal {
   cigar: Readonly<Record<string, CigarStepsRow>>;
   /** The face in steps (true) or smooth (false); may be changed between frames. */
   stepped: boolean;
-  /** One-time load calibration time (ms) for head-relative clip adjustments (B641 / B666). */
-  headFitMs: number;
   drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawOptions): Shown;
   /** Step 1 alone: the performance's pose on every bone. */
   pose(name: string, step: number): void;
@@ -1036,7 +1034,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     root.parent?.remove(root);
   };
 
-  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, headFitMs: headFit.loadMs, drawAt, pose, dispose };
+  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose, dispose };
   return man;
 };
 
