@@ -5854,6 +5854,54 @@
     ]
    }
   },
+  "A7.10": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A7.10",
+     "seconds": 1.28,
+     "loop": null,
+     "lufs": -18.6,
+     "peakDb": -1.5,
+     "index": 0,
+     "id": "A7.10",
+     "take": 1,
+     "source": "audio/voice/cuts/A7.10.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.16
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "New",
+      "start": 0.08,
+      "end": 0.16
+     },
+     {
+      "w": "guy",
+      "start": 0.24,
+      "end": 0.48
+     },
+     {
+      "w": "takes",
+      "start": 0.56,
+      "end": 0.88
+     },
+     {
+      "w": "it.",
+      "start": 0.96,
+      "end": 1.04
+     }
+    ]
+   }
+  },
   "A7.12": {
    "kind": "line",
    "pieces": [
@@ -36349,6 +36397,89 @@
      "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Vince, again.\"; small.en heard \"Ah, Vince, again.\"; medium.en heard \"Ah, Vince again.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
      "the first word starts late after the file's first sound (Decision B48): \"Vince,\" starts at 0.843 s, the file sounds from 0.03 s, 0.813 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "A7.10",
+    "piece": "A7.10",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A7.10.wav",
+    "gainDb": 0,
+    "seconds": 1.28,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.16
+     },
+     "firstWordAfterSound": 0.05,
+     "words": [
+      {
+       "w": "New",
+       "start": 0.08,
+       "end": 0.16
+      },
+      {
+       "w": "guy",
+       "start": 0.24,
+       "end": 0.48
+      },
+      {
+       "w": "takes",
+       "start": 0.56,
+       "end": 0.88
+      },
+      {
+       "w": "it.",
+       "start": 0.96,
+       "end": 1.04
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A7.10.ogg",
+      "bytes": 12932,
+      "sha256": "eae7e53a44043fc1",
+      "seconds": 1.28,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 61440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.280 s on disk against 1.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/opus/voice/A7.10.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A7.10.mp3",
+      "bytes": 10772,
+      "sha256": "fa936559be6b4b50",
+      "seconds": 1.28,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 61440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.280 s on disk against 1.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.8,
+      "timing": "public/audio/mp3/voice/A7.10.json"
+     }
+    }
    },
    {
     "id": "A7.12",
