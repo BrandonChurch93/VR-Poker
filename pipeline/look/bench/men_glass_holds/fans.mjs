@@ -6,6 +6,9 @@
 // With --tick the night (of --seed, default 2) is stepped to exactly that tick, the picture of --man (default
 // both) is drawn there on --tier (default rough) and named fan_<man>_<tag>_<tier>_s<seed>_t<tick>.png; nothing
 // is timed. For the tick the night's tool names (npm run men:glassnight: "the fan:").
+//   ... --eye 0.30,1.05,0.55
+// With --eye the picture is drawn from that place (a place of the seat's box, SEAT_HEAD_BOX of
+// src/scenes/men/holds.ts) and not from the seat's eye place, and `_e<x>_<y>_<z>` is added to its name.
 // The night night.first at seed 2 is started live on the rough tier (1280x720) with the made-up player playing
 // the player's moves, and stepped to the first tick at which the game has a card in Vince's fan and one in
 // Donnie's. There one picture of each man is drawn from the seat's eye place at 3 times the seat view's size,
@@ -37,7 +40,10 @@ const fullCommit = () => git("rev-parse", "HEAD") + (git("status", "--porcelain"
 const untracked = () => git("ls-files", "--others", "--exclude-standard", "--directory").split("\n").filter(Boolean);
 const SEED = Number(a.flag("seed", "2"));
 const PRESET = "night.first";
-const EYE = [0, 1.2, 0.9];
+const eyeFlag = a.flag("eye", "");
+const EYE = eyeFlag === "" ? [0, 1.2, 0.9] : eyeFlag.split(",").map(Number);
+if (EYE.length !== 3 || EYE.some((v) => !Number.isFinite(v))) throw new Error("--eye is three numbers, as 0.30,1.05,0.55");
+const eyeName = eyeFlag === "" ? "" : `_e${EYE.map((v) => v.toFixed(2)).join("_")}`;
 const FOV = 70;
 const TIMES = 3;
 const fov3 = (2 * Math.atan(Math.tan((FOV * Math.PI) / 360) / TIMES) * 180) / Math.PI;
@@ -89,7 +95,7 @@ try {
     const dataUrl = await page.evaluate(() => window.vrPoker.still("room.v1"));
     const stats = await page.evaluate(() => window.vrPoker.stats());
     await page.evaluate(() => window.vrPoker.setCamera(null));
-    const out = join(outDir, `fan_${man.toLowerCase()}_${tag}_${tier}${atTick === "" ? "" : `_s${SEED}_t${atTick}`}.png`);
+    const out = join(outDir, `fan_${man.toLowerCase()}_${tag}_${tier}${atTick === "" ? "" : `_s${SEED}_t${atTick}`}${eyeName}.png`);
     writeFileSync(out, pngOf(dataUrl));
     writeRecord(out, { commit: fullCommit(), untracked: untracked(), what: `one fan in each man's hand: ${man}, ${tag}`, tier, format, seed: SEED, preset: PRESET, live: { tick: first.tick }, view: "free camera", camera, times: TIMES, leftHold: at, cardsOfTheGame: first.cards[man], action: first.actions[man], draws: stats.calls, triangles: stats.triangles });
     console.log(`  ${relative(root, out)}  ${stats.calls} draws, ${stats.triangles} triangles`);
