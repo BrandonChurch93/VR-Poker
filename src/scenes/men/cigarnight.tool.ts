@@ -57,6 +57,13 @@ if (seeds.some((s) => !Number.isFinite(s))) throw new Error("--seeds is a list o
  * that the two ways can be compared on one head.
  */
 const LIPS_BY_UPDOWN: LipShapes = { upper: ["mouthUpperUpLeft", "mouthUpperUpRight"], lower: ["mouthLowerDownLeft", "mouthLowerDownRight"] };
+/**
+ * `--along <mm>`: the cigar is read as if its node were moved that many mm of the room along its own long line
+ * before every tick's reading (over 0: toward its tip, out of his mouth; under 0: deeper in). Nothing in the
+ * game is moved; it is a trial of a seat, so that the seat's builder need not search for it (the lead's B1074).
+ */
+const ALONG_MM = Number(flag("along", "0"));
+if (!Number.isFinite(ALONG_MM)) throw new Error("--along is a number of mm");
 const lipsFlag = flag("lips", "");
 if (lipsFlag && lipsFlag !== "roll" && lipsFlag !== "updown") throw new Error(`--lips is roll or updown, not ${lipsFlag}`);
 
@@ -237,6 +244,12 @@ const prevNear = new THREE.Vector3();
 const d = new THREE.Vector3();
 const q = new THREE.Vector3();
 const toNode = new THREE.Matrix4();
+const seatW = new THREE.Matrix4();
+/** The mouth end through the lips in his mouth outside the ticks after a return, in whole mm: how many ticks at each. */
+const throughAt = new Map<number, number>();
+/** The share of a move along the cigar's long line that goes through the lips (the line against the lips' forward). */
+let shareLeast = Infinity;
+let shareMost = -Infinity;
 const cand: { first: number; t: number; x: number; y: number; way: number }[] = [];
 let cigar: ReturnType<typeof cigarOf> | null = null;
 let readLips: ReturnType<typeof lipsReaderOf> | null = null;
@@ -269,8 +282,17 @@ for (const seed of seeds) {
     }
     ticksAll += 1;
     own.node.updateWorldMatrix(true, false);
-    nearW.copy(cigar.near).applyMatrix4(own.node.matrixWorld);
-    tipW.copy(cigar.tip).applyMatrix4(own.node.matrixWorld);
+    seatW.copy(own.node.matrixWorld);
+    if (ALONG_MM !== 0) {
+      nearW.copy(cigar.near).applyMatrix4(seatW);
+      tipW.copy(cigar.tip).applyMatrix4(seatW);
+      d.copy(tipW).sub(nearW).normalize().multiplyScalar(ALONG_MM / 1000);
+      seatW.elements[12] += d.x;
+      seatW.elements[13] += d.y;
+      seatW.elements[14] += d.z;
+    }
+    nearW.copy(cigar.near).applyMatrix4(seatW);
+    tipW.copy(cigar.tip).applyMatrix4(seatW);
     const long = nearW.distanceTo(tipW);
     const radius = (cigar.radius * long) / cigar.near.distanceTo(cigar.tip);
     lengthMm = long * 1000;
@@ -291,7 +313,7 @@ for (const seed of seeds) {
     }
     // a lip's point inside the cigar's OWN SURFACE: how deep, by its least way to that surface or to an end's plane
     const os = cigar.own;
-    toNode.copy(own.node.matrixWorld).invert();
+    toNode.copy(seatW).invert();
     cand.length = 0;
     for (const p of lips.points) {
       q.copy(p).applyMatrix4(toNode).sub(cigar.near);
@@ -343,6 +365,12 @@ for (const seed of seeds) {
     s.ticks += 1;
     if (ownDeep * 1000 > INSIDE_MM) s.ownIn += 1;
     if (ownDeep > 0 && (!s.ownInWorst || ownDeep * 1000 > s.ownInWorst.mm)) s.ownInWorst = row(ownDeep * 1000);
+    if (s === inMouth) {
+      const share = line.dot(lips.forward);
+      shareLeast = Math.min(shareLeast, share);
+      shareMost = Math.max(shareMost, share);
+      if (through !== null) throughAt.set(Math.round(through), (throughAt.get(Math.round(through)) ?? 0) + 1);
+    }
     if (through === null) s.outside += 1;
     else {
       if (through < 0) {
@@ -422,8 +450,37 @@ if (cigar) {
     `  the cigar's own surface: ${o.triangles} triangles laid on ${o.cells} cells of ${(OWN_ALONG_M * 1000).toFixed(0)} mm along the line by ${OWN_ROUND} of ${OWN_ROUND_DEG} degrees round it, ${o.filled} of ${o.cells * OWN_ROUND} hold surface; its way from the long line ${(o.least * 1000 * k).toFixed(1)} to ${(o.most * 1000 * k).toFixed(1)} mm in the room (the round bar of before: ${radiusMm.toFixed(1)} mm everywhere)`,
   );
 }
+if (ALONG_MM !== 0) console.log(`  A TRIAL OF A SEAT (--along ${ALONG_MM}): every reading below is of the cigar moved ${Math.abs(ALONG_MM)} mm along its own long line ${ALONG_MM > 0 ? "toward its tip, out of his mouth" : "toward its mouth end, deeper in"}; nothing in the game is moved`);
 console.log(`  the lips: ${lipPoints} points, found by ${lipsBy === "roll" ? "the roll shapes (mouthRollUpper, mouthRollLower), as for Vince and Donnie" : "the shapes mouthUpperUpLeft/Right and mouthLowerDownLeft/Right (this head carries no roll shapes, or --lips updown)"}`);
 print(`IN HIS MOUTH (not within ${AFTER_BACK} ticks of coming back from a hand)`, inMouth);
+{
+  // where the mouth end stands through the lips over the ticks in his mouth, and what a move along the line would give
+  const at = [...throughAt.entries()].sort((a, b) => a[0] - b[0]);
+  const all = at.reduce((n, [, c]) => n + c, 0);
+  if (all > 0) {
+    const part = (f: number): number => {
+      let n = 0;
+      for (const [mm, c] of at) {
+        n += c;
+        if (n >= f * all) return mm;
+      }
+      return at[at.length - 1]![0];
+    };
+    const most = at.reduce((m, e) => (e[1] > m[1] ? e : m));
+    const within = (move: number): number => at.reduce((n, [mm, c]) => n + (mm - move >= BEHIND_MM[0] && mm - move <= BEHIND_MM[1] ? c : 0), 0);
+    let best = 0;
+    for (let move = -80; move <= 80; move++) if (within(move) > within(best)) best = move;
+    const same: number[] = [];
+    for (let move = -80; move <= 80; move++) if (within(move) === within(best)) same.push(move);
+    console.log(
+      `      where the mouth end stands through the lips, in whole mm, over those ${all} ticks: at ${most[0]} mm in ${most[1]} of them (the most of any one mm); 1 in 100 under ${part(0.01)}, the middle ${part(0.5)}, 1 in 100 over ${part(0.99)} mm` +
+        `; a move of 1 mm along the cigar's long line toward its tip takes ${shareLeast.toFixed(3)} to ${shareMost.toFixed(3)} mm off that (the line against the lips' forward)`,
+    );
+    console.log(
+      `      BY SUBTRACTION ONLY (no tick read again; the lips' nearest point taken as unmoved): with ${best} mm taken off the mouth end's way through the lips (${same[0]} to ${same[same.length - 1]} mm give the same count) ${within(best)} of ${all} ticks stand within ${BEHIND_MM[0]} to ${BEHIND_MM[1]} mm; that is a move of ${(best / shareMost).toFixed(1)} to ${(best / shareLeast).toFixed(1)} mm along the line toward the tip. Read it with --along <mm>.`,
+    );
+  }
+}
 print(`IN HIS MOUTH BY HIS DRAW'S WORD, the ${AFTER_BACK} ticks from the tick it is back from a hand`, inMouthAfter);
 for (const [k, s] of [...inHand.entries()].sort((a, b) => b[1].ticks - a[1].ticks)) print(`IN A HAND, ${k}`, s);
 console.log(`  what he is doing in the ticks with the cigar in a hand: ${[...doing.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `${k} at ${n}`).join("; ") || "nothing: it never leaves his mouth"}`);
