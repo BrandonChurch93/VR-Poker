@@ -132,6 +132,8 @@ const EXPECTED_WORLD_LIGHT_NAMES = new Set([
   "world.light.neon",
   "world.light.fill",
   "world.light.lamp-bounce",
+  // B627 (3) / B539 (7) Way 2: non-shadow player left-hand fill at seat (10 -> 11 lights), dimmed with lamp.
+  "world.light.seat-left-fill",
   ...SEAT_NAMES.flatMap((seat) => [`world.light.man-top-${seat}`, `world.light.man-fill-${seat}`]),
 ]);
 

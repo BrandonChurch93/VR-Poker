@@ -26,7 +26,7 @@ describe("the live lights on what moves", () => {
     lights.group.traverse((o) => {
       if ((o as THREE.SpotLight).isSpotLight) spotCount++;
     });
-    expect(spotCount).toBe(7); // 1 shadowed lamp + 6 non-shadow men spots
+    expect(spotCount).toBe(8); // 1 shadowed lamp + 6 non-shadow men spots + 1 non-shadow seat-left-fill (B627 (3))
 
     lights.set(now(1), frame());
     for (const seat of SEAT_NAMES) {
@@ -82,6 +82,7 @@ describe("the live lights on what moves", () => {
       expect(lights.men[seat].fill.intensity).toBe(0);
     }
     expect((lights.group.getObjectByName("world.light.lamp-bounce") as THREE.Light).intensity).toBe(0);
+    expect((lights.group.getObjectByName("world.light.seat-left-fill") as THREE.Light).intensity).toBe(0);
     expect(lights.neon.intensity).toBe(on.neon);
     expect((lights.group.getObjectByName("world.light.fill") as THREE.Light).intensity).toBe(on.fill);
     expect(on.fill).toBe(look.lightGroups.fill.live);

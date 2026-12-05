@@ -258,6 +258,36 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   fill.name = "world.light.fill";
   const bounce = new THREE.HemisphereLight(new THREE.Color(g.lamp.bounce.sky), new THREE.Color(g.lamp.bounce.ground), 0);
   bounce.name = "world.light.lamp-bounce";
+  const seatLeftCfg = (
+    g.lamp as {
+      seatLeftFill?: {
+        position: readonly number[];
+        target: readonly number[];
+        angleDegrees: number;
+        softness: number;
+        reachM: number;
+        decay: number;
+        strength: number;
+      };
+    }
+  ).seatLeftFill;
+  const seatLeftFill = seatLeftCfg
+    ? new THREE.SpotLight(
+        new THREE.Color(g.lamp.colour),
+        0,
+        seatLeftCfg.reachM,
+        THREE.MathUtils.degToRad(seatLeftCfg.angleDegrees),
+        seatLeftCfg.softness,
+        seatLeftCfg.decay,
+      )
+    : null;
+  if (seatLeftFill && seatLeftCfg) {
+    seatLeftFill.name = "world.light.seat-left-fill";
+    seatLeftFill.castShadow = false;
+    seatLeftFill.position.set(seatLeftCfg.position[0], seatLeftCfg.position[1], seatLeftCfg.position[2]);
+    seatLeftFill.target.position.set(seatLeftCfg.target[0], seatLeftCfg.target[1], seatLeftCfg.target[2]);
+    group.add(seatLeftFill, seatLeftFill.target);
+  }
   group.add(lamp, lamp.target, neon, fill, bounce);
   if (g.lamp.wide.strength > 0) group.add(wide, wide.target);
   parent.add(group);
@@ -322,6 +352,9 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     neon.intensity = live.neon;
     fill.intensity = live.fill;
     bounce.intensity = live.bounce;
+    if (seatLeftFill && seatLeftCfg) {
+      seatLeftFill.intensity = seatLeftCfg.strength * Math.max(0, now.lamp);
+    }
     const eyeCfg = eyesPointConfig();
     eyePoint.uEyeBulbPos.value.set(now.bulb[0], now.bulb[1], now.bulb[2]);
     if (eyeCfg) {
