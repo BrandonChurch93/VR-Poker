@@ -1,0 +1,259 @@
+{
+  "commit": "e56229ad",
+  "captions": {
+    "Sal": {
+      "text": "Five-card draw, that's two\nhundred in front of you.",
+      "tick": 1910,
+      "rollDeg": 0,
+      "widthM": 0.6698,
+      "heightM": 0.1766,
+      "p": [
+        -0.0453,
+        0.8011,
+        -0.2408
+      ],
+      "contrast": {
+        "darkRGB": [
+          12,
+          5,
+          3
+        ],
+        "darkL": 0.0019,
+        "brightRGB": [
+          213,
+          165,
+          99
+        ],
+        "brightL": 0.4196,
+        "blackPaperCR": 9.04,
+        "redCount": 54099,
+        "redRGB": [
+          79,
+          27,
+          14
+        ],
+        "redL": 0.0248,
+        "redPaperCR": 6.28
+      }
+    },
+    "Vince": {
+      "text": "And don't touch the pot.",
+      "tick": 2240,
+      "rollDeg": 0,
+      "widthM": 0.4749,
+      "heightM": 0.1314,
+      "p": [
+        -0.4376,
+        0.9158,
+        0.1627
+      ],
+      "contrast": {
+        "darkRGB": [
+          10,
+          4,
+          2
+        ],
+        "darkL": 0.0016,
+        "brightRGB": [
+          192,
+          167,
+          156
+        ],
+        "brightL": 0.4124,
+        "blackPaperCR": 8.97,
+        "redCount": 65647,
+        "redRGB": [
+          112,
+          69,
+          46
+        ],
+        "redL": 0.079,
+        "redPaperCR": 3.59
+      }
+    },
+    "Donnie": {
+      "text": "Yeah, the last guy touched the pot.",
+      "tick": 2345,
+      "rollDeg": 0,
+      "widthM": 0.6256,
+      "heightM": 0.1335,
+      "p": [
+        0.3561,
+        0.8543,
+        0.1547
+      ],
+      "contrast": {
+        "darkRGB": [
+          11,
+          5,
+          3
+        ],
+        "darkL": 0.0019,
+        "brightRGB": [
+          200,
+          164,
+          131
+        ],
+        "brightL": 0.4047,
+        "blackPaperCR": 8.77,
+        "redCount": 60381,
+        "redRGB": [
+          78,
+          25,
+          41
+        ],
+        "redL": 0.0248,
+        "redPaperCR": 6.08
+      }
+    }
+  },
+  "splitLine": [
+    {
+      "lineId": "E1.14",
+      "text": "Five-card draw, that's two\nhundred in front of you.",
+      "tick": 1910,
+      "sec": 31.83,
+      "widthM": 0.6698,
+      "p": [
+        -0.0453,
+        0.8011,
+        -0.2408
+      ]
+    },
+    {
+      "lineId": "E1.14",
+      "text": "Every stack is ten bucks.",
+      "tick": 2120,
+      "sec": 35.33,
+      "widthM": 0.6698,
+      "p": [
+        -0.0453,
+        0.8011,
+        -0.2408
+      ]
+    }
+  ],
+  "readingPoseRough": {
+    "distM": 0.261,
+    "help": {
+      "darkRGB": [
+        0,
+        0,
+        0
+      ],
+      "darkL": 0,
+      "brightRGB": [
+        175,
+        139,
+        106
+      ],
+      "brightL": 0.2862,
+      "blackPaperCR": 6.72,
+      "redCount": 191074,
+      "redRGB": [
+        162,
+        121,
+        89
+      ],
+      "redL": 0.2208,
+      "redPaperCR": 1.24
+    },
+    "watch": {
+      "darkRGB": [
+        1,
+        0,
+        0
+      ],
+      "darkL": 0.0001,
+      "brightRGB": [
+        169,
+        133,
+        100
+      ],
+      "brightL": 0.2613,
+      "blackPaperCR": 6.22,
+      "redCount": 60263,
+      "redRGB": [
+        130,
+        98,
+        70
+      ],
+      "redL": 0.1392,
+      "redPaperCR": 1.65
+    },
+    "handName": "ace high"
+  },
+  "ranking": {
+    "heldDist": 0.645,
+    "heldBy": "glass.You",
+    "held": {
+      "darkRGB": [
+        14,
+        24,
+        10
+      ],
+      "darkL": 0.0077,
+      "brightRGB": [
+        239,
+        195,
+        89
+      ],
+      "brightL": 0.581,
+      "blackPaperCR": 10.94,
+      "redCount": 37833,
+      "redRGB": [
+        233,
+        170,
+        133
+      ],
+      "redL": 0.4777,
+      "redPaperCR": 1.2
+    },
+    "table": {
+      "darkRGB": [
+        43,
+        67,
+        34
+      ],
+      "darkL": 0.0464,
+      "brightRGB": [
+        247,
+        216,
+        198
+      ],
+      "brightL": 0.7296,
+      "blackPaperCR": 8.08,
+      "redCount": 84412,
+      "redRGB": [
+        125,
+        63,
+        27
+      ],
+      "redL": 0.0799,
+      "redPaperCR": 6
+    },
+    "heldColors": {
+      "paperRGB": [
+        243,
+        206,
+        174
+      ],
+      "paperL": 0.6625,
+      "blackRGB": [
+        4,
+        7,
+        13
+      ],
+      "blackL": 0.0021,
+      "blackPaperCR": 13.68,
+      "redCount": 1834,
+      "redRGB": [
+        247,
+        47,
+        38
+      ],
+      "redL": 0.2195,
+      "redPaperCR": 2.64
+    }
+  }
+}
