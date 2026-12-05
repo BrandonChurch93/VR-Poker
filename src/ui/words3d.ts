@@ -169,9 +169,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
           transparent: true,
           depthWrite: !overAll,
           depthTest: !overAll,
-          side: THREE.DoubleSide,
+          side: THREE.FrontSide,
         })
-      : new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.DoubleSide });
+      : new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.FrontSide });
     const mesh = new THREE.Mesh(square, material);
     mesh.name = name;
     mesh.visible = false;
