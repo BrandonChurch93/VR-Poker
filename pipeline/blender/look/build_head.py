@@ -425,7 +425,7 @@ def with_modifier(H, parts, kind, protect_mask=None, **kw):
         pm_sel = protect_mask[sel]
         for idx_local in np.where(pm_sel > 0.01)[0]:
             vg.add([int(idx_local)], float(pm_sel[idx_local]), "REPLACE")
-        kw = dict(kw, vertex_group="protect", invert_vertex_group=True, vertex_group_factor=1.0)
+        kw = dict(kw, vertex_group="protect", invert_vertex_group=True, vertex_group_factor=3.5)
     mod = ob.modifiers.new("m", kind)
     for k, v in kw.items():
         setattr(mod, k, v)
@@ -551,16 +551,16 @@ def reduce(H, budget, keep_names):
         if "skin" in grp:
             V_all = H["verts"]
             pmask = np.zeros(len(V_all), dtype=np.float64)
-            # Protect eyelid closure rings and upper/lower lip roll during rough decimation,
-            # while keeping a floor weight on the rest of the head so DECIMATE never collapses dome/chin/neck.
-            pmask[:] = 0.25
+            # B583 (5): Protect eyelid closure seams (smooth lid-seam edge in rough-tier blink)
+            # and lip/nostril roll while keeping a 0.32 floor on cheeks/nose so no coarse cheek creases form.
+            pmask[:] = 0.32
             for side in ("L", "R"):
                 if "eyes" in H and side in H["eyes"]:
                     ec = H["eyes"][side]["c"]
-                    d_eye = ((V_all[:, 0] - ec[0]) / 0.023) ** 2 + ((V_all[:, 2] - ec[2]) / 0.015) ** 2
-                    pmask = np.maximum(pmask, 0.90 * ((d_eye < 1.25) & (V_all[:, 1] < ec[1] + 0.010)))
-            in_lip = (np.abs(V_all[:, 0]) < 0.042) & (V_all[:, 2] > -0.096) & (V_all[:, 2] < -0.048) & (V_all[:, 1] < 0.010)
-            pmask = np.maximum(pmask, 0.95 * in_lip.astype(np.float64))
+                    d_eye = ((V_all[:, 0] - ec[0]) / 0.022) ** 2 + ((V_all[:, 2] - ec[2]) / 0.014) ** 2
+                    pmask = np.maximum(pmask, 1.00 * ((d_eye < 1.25) & (V_all[:, 1] < ec[1] + 0.010)))
+            in_lip = (np.abs(V_all[:, 0]) < 0.042) & (V_all[:, 2] > -0.096) & (V_all[:, 2] < -0.044) & (V_all[:, 1] < 0.010)
+            pmask = np.maximum(pmask, 0.92 * in_lip.astype(np.float64))
         ev, done, order, sel = with_modifier(H, grp, "DECIMATE", protect_mask=pmask, ratio=min(1.0, aim / have))
         V, polys, uvs, mi = ev(full=True)
         done()
@@ -1856,8 +1856,8 @@ def build_objects(H, names, one_material=False, extra=None, single_prim_parts=Fa
             M = [0] * len(P)
             ob = new_object("cigar", V, P, None, cm, M)
         else:
-            ember_base, ember_emit = make_ember_textures(512)
-            ash_base = make_ash_texture(512, 256)
+            ember_base, ember_emit = make_ember_textures(256)
+            ash_base = make_ash_texture(256, 128)
             cm = [
                 clay("clay_cigar", CLAY["cigar"], vertex_colour=True, rough=0.92),
                 clay("clay_band", CLAY["band"], vertex_colour=True, rough=0.55),

@@ -4239,6 +4239,25 @@ def apply_pass19_step3_rest_sculpt(H):
             # Damp forward (-Y) push on the solid nose bulb by 88% while keeping subtle upward/side wing motion
             fwd_push = np.minimum(0.0, d_k[:, 1])
             d_k[:, 1] -= 0.88 * fwd_push * w_nose_rigid
+        if k in ("eyeBlinkLeft", "eyeBlinkRight") and "polys" in H and "part" in H:
+            # B583 (5): Smooth jagged upper-to-lower lid seam scallops in eyeBlink on both film and rough tiers
+            # while never pushing vertices inward (+Y) toward the eyeball (preserving 0/288 blink clearance).
+            _sgn_b = +1.0 if k == "eyeBlinkLeft" else -1.0
+            _ex_b = _sgn_b * (0.0445)
+            _w_bl_sm = (
+                (np.asarray(H["part"]) == "skin").astype(np.float64)
+                * np.exp(-0.5 * (((V_new[:, 0] - _ex_b) / 0.022) ** 2))
+                * np.exp(-0.5 * (((V_new[:, 2] - (_eye_z0 - 0.002)) / 0.012) ** 2))
+                * (1.0 - _sm(_eye_y0 - 0.006, _eye_y0 + 0.006, V_new[:, 1]))
+            )
+            _P_bl = V_new + d_k
+            for _ in range(5):
+                _P_avg = np.array([_P_bl[nb].mean(axis=0) if len(nb) else _P_bl[ii] for ii, nb in enumerate(adj_c)])
+                _step = 0.45 * _w_bl_sm[:, None] * (_P_avg - _P_bl)
+                # Never push inward (+Y) into the eyeball during smoothing
+                _step[:, 1] = np.minimum(0.0, _step[:, 1])
+                _P_bl = _P_bl + _step
+            d_k = _P_bl - V_new
         H["shapes"][k] = d_k
     if "rest0" in H:
         V0 = H["rest0"].copy()
