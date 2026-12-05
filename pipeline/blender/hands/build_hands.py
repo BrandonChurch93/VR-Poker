@@ -156,10 +156,19 @@ HAND = {
     "wristRadius": 0.026,
 }
 
-# Watch seated right at the left cuff's edge (kit/02 line 133 & kit/03 line 117):
-# In Blender coords: y_b = -0.002 (right at the wrist crease / cuff lip), z_b = +0.0185 dorsal.
-# Cuff ends at y_b = -0.001 around the palm/sides and drapes over the proximal watch edge on the dorsal side.
-WATCH_CENTER_B = np.array([0.0, -0.002, 0.0185], dtype=np.float64)
+# Watch seated at the left cuff's edge (kit/02 line 133 & kit/03 line 117):
+# In Blender coords: y_b = -0.0125 (12.5 mm up the arm from the wrist), z_b = +0.0185 dorsal.
+# The strap is 17.5 mm wide, so it runs from y_b = -0.02125 to -0.00375: behind the cuff's rim (y_b = -0.0005 to
+# +0.0014 round the palm and the two sides), where at y_b = -0.002 it stood 5.4 to 7.3 mm out past the rim as a dark
+# band between the hand and the cuff (ruling B417, 2b). On the back of the wrist the cuff's lip arches back over the
+# watch (WATCH_LIP_BACK_M) as far as it did, so the same share of the case shows there.
+WATCH_CENTER_B = np.array([0.0, -0.0125, 0.0185], dtype=np.float64)
+# How far the left cuff's lip arches back at the middle of the back of the wrist, metres (11 mm with the watch at
+# y_b = -0.002; 10.5 mm more with the watch 10.5 mm further up the arm).
+WATCH_LIP_BACK_M = 0.0215
+# The left cuff's lining, least half width and half depth, metres: it stands clear of the strap (37.5 by 24.5 mm on
+# the palm's side) and of its buckle (26.5 mm), which the narrower lining of the right cuff would cut through.
+LEFT_LINING_CLEAR_M = (0.0392, 0.0272)
 
 FINGER_NAMES = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"]
 
@@ -1680,14 +1689,17 @@ def build_denim_cuff(side, level):
             y_local = y_start_base + dy
             rad_x = rx
             rad_z = rz
+            if side == "left" and region == "inner":
+                rad_x = max(rad_x, LEFT_LINING_CLEAR_M[0])
+                rad_z = max(rad_z, LEFT_LINING_CLEAR_M[1])
 
             # Left cuff: smoothly drape over the proximal watch strap/case on the dorsal side (cz > 0)
             # without clipping the watch dial or bezel!
             if side == "left" and cz > 0.0:
                 dorsal_w = cz ** 1.6  # peaks at top dorsal center (cz = +1)
-                # Arch dorsal lip slightly back (-11 mm at peak) so watch sits right at the cuff edge
+                # Arch dorsal lip back (WATCH_LIP_BACK_M at peak) so watch sits right at the cuff edge
                 cuff_fade_y = max(0.0, 1.0 - max(0.0, -dy) / 0.085)
-                y_local -= 0.0110 * dorsal_w * cuff_fade_y
+                y_local -= WATCH_LIP_BACK_M * dorsal_w * cuff_fade_y
                 # Lift cuff radially over the watch strap/back bezel (+4.2 mm at cuff lip)
                 if region in ("lip", "cuff", "seam"):
                     rad_z += 0.0044 * dorsal_w
@@ -1829,7 +1841,7 @@ def build_denim_cuff(side, level):
 def build_wristwatch(level):
     """
     Keep the approved watch design (round cream dial, brass case, dark leather strap),
-    now seated right at the left cuff's edge (WATCH_CENTER_B = [0, 0.001, 0.0175]):
+    now seated at the left cuff's edge (WATCH_CENTER_B, above):
     - Proximal lug/strap tucks cleanly under the lifted dorsal cuff lip (zero clipping);
     - Covered/partially covered in H3-H5 poses, clearly readable when wrist is turned to face!
     """
@@ -1926,7 +1938,8 @@ def build_wristwatch(level):
     bmesh.ops.create_cone(bm_c, cap_ends=True, cap_tris=False, segments=14, radius1=0.0024, radius2=0.0024, depth=0.0032, matrix=M_crown)
 
     # Small brass buckle on underside of wrist (-Z, tucked inside cuff)
-    M_buck = Matrix.Translation(Vector((wc[0], wc[1], z_off - rz_out - 0.0010))) @ Matrix.Diagonal((0.011, strap_w + 0.003, 0.0028, 1.0))
+    # (1 mm wider than the strap and 2 mm deep, so that it lies wholly behind the cuff's rim and inside its lining)
+    M_buck = Matrix.Translation(Vector((wc[0], wc[1], z_off - rz_out - 0.0010))) @ Matrix.Diagonal((0.011, strap_w + 0.001, 0.0020, 1.0))
     bmesh.ops.create_cube(bm_c, size=1.0, matrix=M_buck)
 
     bmesh.ops.recalc_face_normals(bm_c, faces=bm_c.faces)
