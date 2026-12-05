@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 152 cut files heard; 140 pass (9 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 11 not failed and named to listen to first.
+Counts: 155 cut files heard; 143 pass (10 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 11 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -40,7 +40,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (140)
+## Passed (143)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -107,6 +107,9 @@ None.
 | `A13.06` | rest.A13.m02 | Still you. | Still you. | not needed | passed |
 | `A13.08` | rest.A13.m02 | It's you, uncle Sal. It's always been you. | It's you, Uncle Sal. It's always been you. | not needed | passed |
 | `A4.09` | rest.A4.m03 | I know it's me, I'm thinking. | I know it's me! I'm thinking! | not needed | passed |
+| `B2.01` | rest.B2.m01 | Look at that, the new guy can play. | Look at that! The new guy can play! | not needed | passed |
+| `B2.02` | rest.B2.m01 | That's my buddy! I brought him! | That's my buddy! I brought him! | not needed | passed |
+| `B2.03` | rest.B2.m01 | Beginner's luck. | Heh, begin his luck. | Heh. Beginner's luck. | passed |
 | `D1.99` | rest.D1.m10 | Are these cards sticky? | Are these cards sticky? | not needed | passed |
 | `D1.100` | rest.D1.m10 | They're seasoned. | They're seasoned! | not needed | passed |
 | `A1.10` | rest9 | One stack past the line, new guy. | One stack past the line, new guy. | not needed | passed |
