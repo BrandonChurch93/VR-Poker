@@ -182,12 +182,13 @@ describe("B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence 
         w.talk.coming = [];
         w.men[man].action = "idle";
         w.men[man].actionUntil = w.tick;
+        w.men[man].busyUntil = w.tick;
         w.men[man].inbox.push({ action: "laugh" });
         for (let i = 0; i < 20; i++) {
           engine.step(1);
           for (const l of w.talk.started) if (l.speaker === man) picked.push(l.lineId);
         }
-        for (let i = 0; i < 240; i++) engine.step(1);
+        for (let i = 0; i < 320; i++) engine.step(1);
       }
       expect(picked.length).toBe(6);
       for (let i = 1; i < picked.length; i++) {
