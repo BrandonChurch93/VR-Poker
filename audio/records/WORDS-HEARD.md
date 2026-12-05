@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 285 cut files heard; 270 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
+Counts: 287 cut files heard; 272 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -52,7 +52,7 @@ None.
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (270)
+## Passed (272)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -131,6 +131,8 @@ None.
 | `B12.08` | rest.B12.m01 | It's nice! It's... it runs. | It's nice. It's... it runs. | not needed | passed |
 | `B12.09` | rest.B12.m02 | Now it's a card game. | Now it's a card game! | not needed | passed |
 | `B12.10` | rest.B12.m02 | I could use a second car. | I could use a second car. | not needed | passed |
+| `B13.05` | rest.B13.m02 | You tried to bluff me? I invented lying. | You tried to bluff me? I invented lying! | not needed | passed |
+| `B13.06` | rest.B13.m02 | Gutsy, pal. Dumb, but gutsy. | Gutsy, pal. Dumb, but gutsy. | not needed | passed |
 | `B2.01` | rest.B2.m01 | Look at that, the new guy can play. | Look at that! The new guy can play! | not needed | passed |
 | `B2.02` | rest.B2.m01 | That's my buddy! I brought him! | That's my buddy! I brought him! | not needed | passed |
 | `B2.03` | rest.B2.m01 | Beginner's luck. | Heh, begin his luck. | Heh. Beginner's luck. | passed |
