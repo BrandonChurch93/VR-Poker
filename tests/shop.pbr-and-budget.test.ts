@@ -62,6 +62,7 @@ const makeMockCanvas = (width: number, height: number): HTMLCanvasElement => {
     save: vi.fn(),
     restore: vi.fn(),
     translate: vi.fn(),
+    scale: vi.fn(),
     rotate: vi.fn(),
     beginPath: vi.fn(),
     closePath: vi.fn(),

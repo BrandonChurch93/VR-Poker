@@ -63,6 +63,7 @@ const makeTrackedMockCanvas = (width = 256, height = 160): MockCanvasHandle => {
     save: vi.fn(countOp),
     restore: vi.fn(countOp),
     translate: vi.fn(countOp),
+    scale: vi.fn(countOp),
     rotate: vi.fn(countOp),
     beginPath: vi.fn(countOp),
     closePath: vi.fn(countOp),

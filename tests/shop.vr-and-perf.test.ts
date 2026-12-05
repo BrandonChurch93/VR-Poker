@@ -52,6 +52,7 @@ const makeMockCanvas = (width = 256, height = 160): HTMLCanvasElement => {
     save: noop,
     restore: noop,
     translate: noop,
+    scale: noop,
     rotate: noop,
     beginPath: noop,
     closePath: noop,

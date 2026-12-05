@@ -5,7 +5,7 @@
 // One take: the things of --things are bought one after another until eight stand in the room, the head looking at
 // the table as it does with no hands on (the take's own still head). Then --ninth is bought; it waits under the
 // table while the head's view holds every thing. --look ticks later the head turns --yaw degrees to the player's
-// left (8 degrees a tick) and comes level, stays turned --away ticks and turns back. The take's rows of things say on which tick
+// left (a number below 0: to his right; 8 degrees a tick) and comes level, stays turned --away ticks and turns back. The take's rows of things say on which tick
 // an order went: the first tick a bought thing is "away".
 // Written, each with its record:
 //   <name>_1  the drawn frame before the head starts to turn: the player's eyes
@@ -53,13 +53,13 @@ const headQ = (yawDeg, pitchDeg) => {
   const p = (pitchDeg * Math.PI) / 360;
   return [Math.cos(y) * Math.sin(p), Math.sin(y) * Math.cos(p), -Math.sin(y) * Math.sin(p), Math.cos(y) * Math.cos(p)];
 };
-const headAt = (yawDeg) => ({ p: EYE, q: headQ(yawDeg, PITCH * (1 - yawDeg / YAW)) });
+const headAt = (yawDeg) => ({ p: EYE, q: headQ(yawDeg, PITCH * (1 - Math.abs(yawDeg) / Math.abs(YAW))) });
 const buyNinth = START + (things.length - 1) * GAP;
 const turnAt = buyNinth + LOOK + Math.round((cfg.shop.reachUnderSeconds + 0.5) * cfg.clock.tickHz);
-const turnTicks = Math.ceil(YAW / STEP);
+const turnTicks = Math.ceil(Math.abs(YAW) / STEP);
 const backAt = turnAt + turnTicks + AWAY;
 const lastTick = backAt + turnTicks + BACK;
-const yawOn = (tick) => (tick < turnAt ? 0 : tick < backAt ? Math.min(YAW, (tick - turnAt + 1) * STEP) : Math.max(0, YAW - (tick - backAt + 1) * STEP));
+const yawOn = (tick) => Math.sign(YAW) * (tick < turnAt ? 0 : tick < backAt ? Math.min(Math.abs(YAW), (tick - turnAt + 1) * STEP) : Math.max(0, Math.abs(YAW) - (tick - backAt + 1) * STEP));
 const script = [
   ...things.slice(1).map((t, i) => ({ tick: START + i * GAP, presses: [`shop.buy:${t}`] })),
   { tick: buyNinth, presses: [`shop.buy:${NINTH}`] },
