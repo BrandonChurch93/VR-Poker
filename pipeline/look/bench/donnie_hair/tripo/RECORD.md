@@ -320,3 +320,26 @@ The cause is in the piece's make and holds for all three men: the piece is the o
 MEASURED so far: the tool's mechanics only, on a made-up scalp (an ellipsoid fitted to Vince's hair with a ripple, which is not a head): the laid edge ends 0.0 mm from it, no point of the piece under it, none short of its gap; the GLB written holds the same POSITION, NORMAL and TANGENT as the npz. That says the tool runs and does what its steps say; it says nothing of a real head.
 
 UNKNOWN: what it does on Vince's or Donnie's scalp. Both head builders were asked at 2:08 PM MT for their scalp (skin with no hair, `co` and `tri`), its frame and the gap they want; nothing has come yet. Corrected here: the rim's second ring stands 0.003 units under the edge, which is 1.4 mm on Vince and 1.6 mm on Donnie, not the 3 mm written in those two messages.
+
+## B1055 (2): the footprint of Donnie's rough normals, dots and relief together (2:13 to 2:16 PM MT)
+
+Vince's head builder's trial (STATED by him 2:13 PM MT) did not keep the piece on Vince; the first cause he gave is relief, read as the mean step of luma in the hair. So the same reading was taken here, on the stills of `tripo_hair_views.py` (the piece alone, this bench's light, the piece's own normal picture and tangents): the mean absolute step of luma between neighbouring pixels, both inside the hair (the drawn pixels, three px in from the outline), across and down.
+
+MEASURED, front / side / back:
+
+| | the Tripo file's hair | film tier | rough tier |
+|---|---|---|---|
+| Vince | 2.945 / 7.789 / 4.451 | 3.116 / 7.906 / 4.526 | 3.242 / 7.537 / 4.732 |
+| Donnie (rough with 2 x 2 texels, as sent 1:44) | 3.609 / 3.095 / 3.631 | 3.328 / 2.963 / 3.421 | 2.340 / 2.284 / 2.441 |
+
+Donnie's rough piece (1,531 points, 2,861 triangles; npz 38900209..., glb 990caae1..., neither changes) with its normal picture drawn three ways. Dots: `lone()`'s count, share of texels over 30 degrees off the middle of their eight neighbours, in 100; crown is y over 0.74 in the file's frame.
+
+| the texel's normal is the mean of the rays over | dots, all | dots, crown | dots, the rest | relief front / side / back | sha256 of the normal PNG |
+|---|---|---|---|---|---|
+| 1 texel | 4.88 | 11.93 | 3.43 | 2.904 / 2.717 / 3.008 | 61ceefa087ce95c4dde543ca4395feb0738ed5b5a752d94d7ab0e1b31c7ad883 |
+| 1.5 x 1.5 texels | 1.59 | 4.31 | 1.04 | 2.587 / 2.493 / 2.715 | baafc8b75cdbae81eda339c8c4eb8a70deaf12b6f205df34cc5c8952cd3bc6dd |
+| 2 x 2 texels | 0.20 | 0.56 | 0.15 | 2.340 / 2.284 / 2.441 | 4f36372c59306fbd448a9ed2a1304f929844490693038088fbf1ece50234201c |
+
+The 2 x 2 run gave the same bytes as the picture sent at 1:44 (the run repeats). Read plainly: each step of the dots' mend costs relief; the one-texel picture is a fifth under the file's reading, the 2 x 2 picture a third under. Against the bar "under 5 in 100" over the rough hair, the one-texel picture passes by 0.12 and has the most relief, but its crown, where the dots were seen, reads 11.93; the 1.5 picture is the first that is under 5 on the crown too. All three pictures went to Donnie's head builder at 2:16 PM MT as attachments.
+
+UNKNOWN: what his own count reads on any of the three; how any of them draws on his head.
