@@ -118,8 +118,24 @@ def strand_height(U, Vv):
     lsoft = (1.0 + sp["lockGrooveSwing"] * dice.uniform(-1, 1, len(le)))[q]     # and in how dark and wide their groove reads
     fine = top[k] * (1 - (1 - rod) * g)
     h = sp["lockDeepMm"] * ltop * lrod + sp["fineDeepMm"] * fine * (0.35 + 0.65 * lrod)
+    # the locks are gathered again into fat clumps of clumpLocks[0] to [1] locks: a broad rounded back with a cleft at each side
+    cdice = np.random.default_rng(sp["seed"] + 3)
+    cs = [0]
+    while True:
+        nx = cs[-1] + int(cdice.integers(sp["clumpLocks"][0], sp["clumpLocks"][1] + 1))
+        if nx >= len(starts) - 1:
+            break
+        cs.append(nx)
+    ce = np.r_[edges[starts[cs]], edges[starts[0]] + 1.0]
+    Uc = np.where(Uw < ce[0], Uw + 1.0, Uw)
+    qc = np.clip(np.searchsorted(ce, Uc, side="right") - 1, 0, len(ce) - 2)
+    tcl = (Uc - ce[qc]) / (ce[qc + 1] - ce[qc])
+    crod = np.clip(1 - (2 * tcl - 1) ** 2, 0, 1)
+    ctop = (1.0 - 0.4 * cdice.uniform(0, 1, len(ce)))[qc]
+    h = h + sp["clumpDeepMm"] * ctop * crod
     sc = sp["colour"]
     light = (sc["grooveTimes"] + (1 - sc["grooveTimes"]) * lrod ** (sc["gamma"] * lsoft)) * (sc["fineGrooveTimes"] + (1 - sc["fineGrooveTimes"]) * fine)
+    light = light * (sc["clumpGrooveTimes"] + (1 - sc["clumpGrooveTimes"]) * crod ** 0.6)
     streak = 0.5 + 0.5 * np.sin(2 * math.pi * (waves[k] * Vv + phase[k] + 0.3))   # the crest of a strand catches the light in streaks along it
     light = light * (1 + sc["crestTimes"] * rod ** 3 * top[k] * (0.4 + 0.6 * streak))
     return h, k, light

@@ -485,7 +485,7 @@
   "fanEvenAtMm": 90.0
  },
  "strandPicture": {
-  "note": "one repeat across (tileAcrossMm) holds `strands` fine strands of uneven width (widthSwing, a share of the mean width), gathered into locks of lockStrands[0] to [1] strands. A lock is a rounded bundle lockDeepMm high (lockSquare: how flat its top is) with a deep groove on each side; each strand on it is a fine roll fineDeepMm high; the groove between two strands of one lock goes down a share of that drawn between grooveShare[0] and [1] and swells and fades along the strand (fadeAlong). MEASURED on a 6 px/mm copy of F3 (tools/measure.py): 33 grooves across 100 mm of the crown, with finer lines about 1.1 mm apart inside them. colour: the points' colour is multiplied by a grey picture: 1 on a lock's top down to grooveTimes in the groove between two locks, times 1 on a strand's top down to fineGrooveTimes between two strands; each strand lighter or darker by at most strandSwing. On the rough head (px 256 or under) the picture does not change along the strand. B825 (4): the grooves are not to read as evenly spaced: the strands' widths differ by widthSwing, the locks hold 2 to 9 strands, differ in height (lockTopSwing) and in how dark and wide their groove reads (lockGrooveSwing). wanderShare is 0: the picture repeats along the strand often enough that a sideways wander read as a regular wiggle (STATED on the 2 px/mm pair). rodPower: the shape of one strand seen across (1.0 = a parabola: its slope runs evenly from crest to groove, so the whole strand is shaded; 0.4 was flat on top with dark edges only, which read as flat bands, STATED on the 6 px/mm strip of c3). colour.crestTimes: how much lighter the crest of a strand is than its flank, in streaks along it.",
+  "note": "one repeat across (tileAcrossMm) holds `strands` fine strands of uneven width (widthSwing, a share of the mean width), gathered into locks of lockStrands[0] to [1] strands. A lock is a rounded bundle lockDeepMm high (lockSquare: how flat its top is) with a deep groove on each side; each strand on it is a fine roll fineDeepMm high; the groove between two strands of one lock goes down a share of that drawn between grooveShare[0] and [1] and swells and fades along the strand (fadeAlong). MEASURED on a 6 px/mm copy of F3 (tools/measure.py): 33 grooves across 100 mm of the crown, with finer lines about 1.1 mm apart inside them. colour: the points' colour is multiplied by a grey picture: 1 on a lock's top down to grooveTimes in the groove between two locks, times 1 on a strand's top down to fineGrooveTimes between two strands; each strand lighter or darker by at most strandSwing. On the rough head (px 256 or under) the picture does not change along the strand. B825 (4): the grooves are not to read as evenly spaced: the strands' widths differ by widthSwing, the locks hold 2 to 9 strands, differ in height (lockTopSwing) and in how dark and wide their groove reads (lockGrooveSwing). wanderShare is 0: the picture repeats along the strand often enough that a sideways wander read as a regular wiggle (STATED on the 2 px/mm pair). rodPower: the shape of one strand seen across (1.0 = a parabola: its slope runs evenly from crest to groove, so the whole strand is shaded; 0.4 was flat on top with dark edges only, which read as flat bands, STATED on the 6 px/mm strip of c3). colour.crestTimes: how much lighter the crest of a strand is than its flank, in streaks along it. clumpLocks: the locks are gathered again into fat clumps of this many locks, each a broad rounded back clumpDeepMm high with a cleft at each side, darker by colour.clumpGrooveTimes in the cleft (P3 and F3 show fat locks 10 to 20 mm wide over the fine strands).",
   "px": {
    "film": 512,
    "rough": 256
@@ -508,7 +508,8 @@
    "jpegQuality": 88,
    "seed": 11,
    "fineGrooveTimes": 0.6,
-   "crestTimes": 0.7
+   "crestTimes": 1.0,
+   "clumpGrooveTimes": 0.38
   },
   "lockStrands": [
    1,
@@ -519,7 +520,12 @@
   "lockSquare": 2.0,
   "lockTopSwing": 0.55,
   "lockGrooveSwing": 0.6,
-  "rodPower": 1.0
+  "rodPower": 1.0,
+  "clumpLocks": [
+   2,
+   4
+  ],
+  "clumpDeepMm": 2.0
  },
  "fringe": {
   "note": "fat locks that come out from under the roll and hang over the forehead, read off F3 on a millimetre grid: root and tip are [x, z] on the front view; widthMm at the belly; bend bows the lock sideways (mm); layer: which lies in front. Each is a rounded arch of clay thickMm high at its belly with a round tip (tipFromShare: where along the lock the narrowing to the tip starts). The root is sunk rootSunkMm into the roll; the tip stands tipStandMm in front of the forehead (P3: the fringe's front is 12 to 20 mm in front of the skin at 66 to 78 mm over the eye line), less toward the temples (tipStandSideMm at |x| = 90). strandScale: how many millimetres of the strand picture one millimetre across a lock shows (under 1 = wider strands than the hair's).",
@@ -629,11 +635,11 @@
     "layer": 1
    }
   ],
-  "thickMm": 6.5,
+  "thickMm": 8.0,
   "tipFromShare": 0.45,
-  "rootShare": 0.8,
+  "rootShare": 1.0,
   "rootSunkMm": 4.0,
-  "tipStandMm": 12.5,
+  "tipStandMm": 11.5,
   "tipStandSideMm": 11.0,
   "layerMm": 1.6,
   "bulgeMm": 3.0,
