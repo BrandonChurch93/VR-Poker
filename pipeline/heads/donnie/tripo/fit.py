@@ -16,11 +16,11 @@ import glbio
 ap = argparse.ArgumentParser()
 for k in ('tier', 'old', 'src', 'marks-old', 'marks-new', 'out'):
     ap.add_argument('--' + k, required=True)
-ap.add_argument('--report', default=''); ap.add_argument('--hair-triangles', type=int, default=0); ap.add_argument('--settings', default=''); ap.add_argument('--hair-piece', default=''); ap.add_argument('--hair-glb', default='')
+ap.add_argument('--report', default=''); ap.add_argument('--hair-triangles', type=int, default=0); ap.add_argument('--settings', default=''); ap.add_argument('--hair-piece', default=''); ap.add_argument('--hair-glb', default=''); ap.add_argument('--leave-out', default='')
 a = ap.parse_args()
 S = dict(pxPerMm=2.0, eyeRow=440.0, midCol=420.0, marksFrom=33, sinkMm=5.0, sinkSlope=0.8, neckFreeUnderMm=-196.0,
          alphas=[30, 10, 4, 1.5, 0.6, 0.25, 0.1, 0.05], reachMm=[25, 20, 15, 12, 10, 8, 8, 8], hairDropUnderMm=-162.4,
-         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), noseLiningBoxMm=[42, 30, 14], liningTexel=0.992, noseLiningBackMm=25.0, noseLiningBehindMm=2.5, atlasPx=dict(film=2048, rough=1024),
+         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, rimInMm=1.5, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), noseLiningBoxMm=[42, 30, 14], liningTexel=0.992, noseLiningBackMm=25.0, noseLiningBehindMm=2.5, atlasPx=dict(film=2048, rough=1024),
          pictureShare=dict(behindDeg=105.0, behind=0.12, lowUnderMm=-150.0, low=0.35, underHair=0.08, lining=0.25, hairRough=0.5, hairMost=0.4, mainTall=dict(film=0.95, rough=0.6)),
          fileFrame=dict(mmAUnit=529.262, origin=[-0.0012, 0.51888, 0.2155], rollDeg=-0.089, yawDeg=-0.041, irisFrontMm=6.0))
 if a.settings: S.update(json.load(open(a.settings)))
@@ -248,6 +248,10 @@ if a.hair_piece:
     Fh = hp['tri'].astype(np.int64); Nhh = hp['no'].astype(np.float64) @ Rf.T
     ta_ = hp['ta'].astype(np.float64); ta_ = np.c_[ta_[:, :3] @ Rf.T, ta_[:, 3]]
     hair_given = dict(uv=hp['uv'].astype(np.float64), ta=ta_)
+    used_ = np.zeros(len(Vh), bool); used_[Fh] = True     # points no triangle uses (the rim he left out) are not written; the others keep his order
+    if not used_.all():
+        rn_ = np.cumsum(used_) - 1; Vh = Vh[used_]; Nhh = Nhh[used_]; Fh = rn_[Fh]; hair_given['uv'] = hair_given['uv'][used_]; hair_given['ta'] = ta_[used_]
+    hair_given['left'] = dict(pointsOfHisNoTriangleUsesLeftOut=int((~used_).sum()), pointsKeptInHisOrder=int(used_.sum()), triangles=int(len(Fh)))
     d_h = cKDTree(P[kp == 2]).query(Vh)[0]; hair_given['off'] = dict(toHisHairPointsMmMean=round(float(d_h.mean()), 3), most=round(float(d_h.max()), 3))
 else:
     import fast_simplification, xatlas
@@ -283,8 +287,8 @@ Cs = np.ones((n, 4)); Cs[~ext, :3] = np.clip(Cw[~ext, :3] / med, 0, 1)
 # under his hair and the linings of the sockets, nostrils and mouth a share of it
 imp = np.ones(n); ang_ = np.degrees(np.abs(np.arctan2(X[:, 0] - centre[0], X[:, 2] - centre[2]))); Wt = S['pictureShare']
 imp[ang_ > Wt['behindDeg']] = Wt['behind']; low_ = X[:, 1] < Wt['lowUnderMm']; imp[low_] = np.minimum(imp[low_], Wt['low']); imp[under_hair] = Wt['underHair']; imp[~ext] = Wt['lining']
-# the linings (every triangle with a point not seen from outside) are not unwrapped: all their corners read one texel of
-# the fill at the picture's far corner, so no seam doubles their points; they keep their own colour at each point
+# only the triangles whose three points are seen from outside at rest are unwrapped and own texels. Every other triangle
+# (rims, linings, the skin a shape uncovers) is given the texels of the skin beside it, below; there is no fill texel
 lin_t = ~ext[Tw].all(1); T_out = Tw[~lin_t]; T_lin = Tw[lin_t]
 if hair_given and tier == 'rough':
     (o_s, o_h), at = unwrap.unwrap([dict(X=X, T=T_out, imp=imp, main=True), dict(X=Vh, T=Fh, imp=np.full(len(Vh), Wt['hairRough']), uv=hair_given['uv'], most=Wt['hairMost'])], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
@@ -297,15 +301,94 @@ else:
     (o_s,), at = unwrap.unwrap([dict(X=X, T=T_out, imp=imp, main=True)], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
     (o_h,), at2 = unwrap.unwrap([dict(X=Vh, T=Fh, imp=np.ones(len(Vh)))], centre, 1024); info['hairPieces'] = at2['pieces']
 vm, Fs, uv = o_s; vm2, F2, uv2 = o_h
-lu = np.unique(T_lin); rl = np.full(n, -1); rl[lu] = len(vm) + np.arange(len(lu)); spot = S['liningTexel']
-assert not ((uv[:, 0] > spot - 0.02) & (uv[:, 1] > spot - 0.02)).any() and not ((uv2[:, 0] > spot - 0.02) & (uv2[:, 1] > spot - 0.02)).any() or tier == 'film' and not ((uv[:, 0] > spot - 0.02) & (uv[:, 1] > spot - 0.02)).any()
-info['linings'] = dict(triangles=int(len(T_lin)), points=int(len(lu)), ofThemAlsoOnTheOuterSkin=int(ext[lu].sum()), texel=[spot, spot], outerPointsWithTheSeams=int(len(vm)))
-vm = np.r_[vm, lu]; Fs = np.r_[Fs, rl[T_lin]]; uv = np.r_[uv, np.full((len(lu), 2), spot)]
+# ---- the skin beside: each point that is in no unwrapped triangle takes the uv of the unwrapped point nearest to it along
+# the edges among those that lie rimInMm or more in from the rim (so a rim triangle reads the skin just inside the rim, turned
+# over, and a triangle further in reads the skin next to that). A point is doubled only where its triangles need the uv of
+# different pieces of the unwrapping; a corner whose source has no copy on its triangle's piece takes another corner's uv.
+import scipy.sparse as _sp, scipy.sparse.csgraph as _cg
+from collections import Counter
+nO = len(vm); in_vm = np.zeros(n, bool); in_vm[vm] = True
+_e = np.r_[Fs[:, [0, 1]], Fs[:, [1, 2]]]; isl = _cg.connected_components(_sp.coo_matrix((np.ones(len(_e)), (_e[:, 0], _e[:, 1])), shape=(nO, nO)), directed=False)[1]
+copies = [[] for _ in range(n)]
+for g_, p_ in enumerate(vm): copies[p_].append(g_)
+E_ = np.r_[Tw[:, [0, 1]], Tw[:, [1, 2]], Tw[:, [2, 0]]]; G_ = _sp.coo_matrix((np.maximum(np.linalg.norm(X[E_[:, 0]] - X[E_[:, 1]], axis=1), 1e-6), (E_[:, 0], E_[:, 1])), shape=(n, n)).tocsr()
+from_rim = _cg.dijkstra(G_, directed=False, indices=np.nonzero(~in_vm)[0], min_only=True)
+src_ok = in_vm & (from_rim >= S['rimInMm'])
+far2, _p2, near2 = _cg.dijkstra(G_, directed=False, indices=np.nonzero(src_ok)[0], min_only=True, return_predecessors=True)
+lost = ~np.isfinite(far2); si_ = np.nonzero(src_ok)[0]
+if lost.any(): near2[lost] = si_[cKDTree(X[si_]).query(X[lost])[1]]
+near2[src_ok] = np.nonzero(src_ok)[0]
+# one piece for each hidden point: among the copies of its source, the one on the piece that most of the seen corners of its
+# triangles also lie on; a triangle then lies on the piece most of its corners name, and a corner is doubled only when its
+# own piece is another
+vote = [Counter() for _ in range(n)]
+for t_ in T_lin:
+    for p_ in t_:
+        if in_vm[p_]: continue
+        for q_ in t_:
+            if in_vm[q_]:
+                for c_ in copies[q_]: vote[p_][int(isl[c_])] += 1
+d0 = np.full(n, -1)
+for p_ in np.unique(T_lin):
+    if in_vm[p_]: continue
+    cs_ = copies[int(near2[p_])]; d0[p_] = max(cs_, key=lambda c_: vote[p_][int(isl[c_])])
+# the triangles' pieces and the hidden points' pieces are settled together in a few rounds (a hidden point goes to the piece most
+# of its triangles lie on), so that as few points as can be are doubled
+T_lin = np.asarray(T_lin); hid_pts = np.unique(T_lin[~in_vm[T_lin]]); lab = {int(p_): int(isl[d0[p_]]) for p_ in hid_pts}
+seen_pc = {int(p_): set(int(isl[c_]) for c_ in copies[p_]) for p_ in np.unique(T_lin[in_vm[T_lin]])}
+def tri_piece(t_):
+    cnt = Counter()
+    for p_ in t_:
+        if in_vm[p_]:
+            for q_ in seen_pc[int(p_)]: cnt[q_] += 1
+        else: cnt[lab[int(p_)]] += 1.01
+    return max(sorted(cnt), key=lambda q_: cnt[q_])
+for _round in range(6):
+    tp = [tri_piece(t_) for t_ in T_lin]; pv = {}
+    for t_, I_ in zip(T_lin, tp):
+        for p_ in t_:
+            if not in_vm[p_]: pv.setdefault(int(p_), Counter())[I_] += 1
+    ch = 0
+    for p_, c_ in pv.items():
+        b_ = max(sorted(c_), key=lambda q_: (c_[q_], q_ == lab[p_]))
+        if b_ != lab[p_]: lab[p_] = b_; ch += 1
+    if not ch: break
+tp = [tri_piece(t_) for t_ in T_lin]
+# the source of a point on a piece: its own copy there; else its nearest source's copy there; else the nearest source point of
+# that piece (in space), one for the point on that piece whichever triangle asks
+_trees = {}; out_src = np.nonzero(src_ok[vm])[0]
+def on_piece(p_, I_):
+    k_ = (int(p_), int(I_))
+    if k_ in _don: return _don[k_]
+    c_ = next((c_ for c_ in copies[p_] if isl[c_] == I_), None) if in_vm[p_] else None
+    if c_ is None: c_ = next((c_ for c_ in copies[int(near2[p_])] if isl[c_] == I_), None)
+    if c_ is None:
+        if I_ not in _trees:
+            g_ = out_src[isl[out_src] == I_]
+            if len(g_) == 0: g_ = np.nonzero(isl == I_)[0]
+            _trees[I_] = (cKDTree(X[vm[g_]]), g_)
+        c_ = int(_trees[I_][1][_trees[I_][0].query(X[p_])[1]]); _off.add(k_)
+    _don[k_] = int(c_); return _don[k_]
+_don = {}; _off = set(); made = {}; made_p = []; made_d = []; F_lin = []; off_piece = 0; no_common = 0
+for t_, I_ in zip(T_lin, tp):
+    tri_ = []; off_ = False
+    for p_ in t_:
+        d_ = on_piece(p_, I_); off_ |= (int(p_), int(I_)) in _off
+        if in_vm[p_] and vm[d_] == p_: tri_.append(d_); continue
+        k_ = (int(p_), int(d_))
+        if k_ not in made: made[k_] = nO + len(made_p); made_p.append(int(p_)); made_d.append(int(d_))
+        tri_.append(made[k_])
+    off_piece += off_; F_lin.append(tri_)
+made_p = np.array(made_p, int); made_d = np.array(made_d, int); F_lin = np.array(F_lin, int).reshape(-1, 3)
+info['linings'] = dict(trianglesWithAPointNotSeenAtRest=int(len(T_lin)), theirPointsOutsideTheUnwrapping=int((~in_vm[np.unique(T_lin)]).sum()), pointsMadeForThem=int(len(made_p)),
+                       ofThemDoubles=int(len(made_p) - len(np.unique(made_p))), sourcesInFromTheRimMm=S['rimInMm'], pointsWithNoSourceAlongTheEdges=int((lost & ~in_vm).sum()),
+                       trianglesWithACornerOffTheirPiece=int(off_piece), trianglesWhoseSeenCornersShareNoPiece=int(no_common), fillTexel=None, outerPointsWithTheSeams=int(nO), trianglesThatOwnTexels=int(len(Fs)))
+vm = np.r_[vm, made_p]; Fs = np.r_[Fs, F_lin]; uv = np.r_[uv, uv[made_d]]
 skin = dict(P=X[vm] / mm, N=N1[vm], UV=uv, C=Cs[vm], T=Fs, S=Sn[:, vm] / mm, names=names)
 info['noseLinings'] = info_nose; info['skin']['pointsWithTheNewSeams'] = int(len(vm)); info['unwrapping'] = dict(at, pictureShare=Wt)
 hair = dict(P=Vh[vm2] / mm, N=Nhh[vm2], UV=uv2, T=F2)
 if hair_given and tier == 'film': hair['TAN'] = hair_given['ta'][vm2]
-if hair_given: info['hairPiece'] = dict(file=os.path.basename(a.hair_piece), sha256=hashlib.sha256(open(a.hair_piece, 'rb').read()).hexdigest(), frame=S['fileFrame'], **hair_given['off'])
+if hair_given: info['hairPiece'] = dict(file=os.path.basename(a.hair_piece), sha256=hashlib.sha256(open(a.hair_piece, 'rb').read()).hexdigest(), frame=S['fileFrame'], **hair_given['off'], **hair_given['left'])
 info['hair'] = dict(points=int(len(hair['P'])), triangles=int(len(hair['T'])), pointsBeforeTheSeams=int(len(Vh)))
 
 # ---- the file
@@ -354,13 +437,19 @@ def add(name, m, material, extras=None, translation=None):
     nodes.append(nd)
 for nm in ('eyeball_L', 'eyeball_R'):
     add(nm, old[nm], old[nm]['material'], {k: v for k, v in old[nm]['extras'].items() if k != 'targetNames'}, [float(v) / mm for v in eye_c[nm]['c']])
+left_out = [x for x in a.leave_out.split(',') if x]
+def less(m):
+    """a mesh without the shapes named by --leave-out"""
+    if not left_out or not m.get('names'): return m
+    keep = [i for i, x in enumerate(m['names']) if x not in left_out]; o = dict(m); o['names'] = [m['names'][i] for i in keep]; o['S'] = m['S'][keep]; return o
+if left_out: info['shapesLeftOut'] = dict(asked=left_out, ofTheHead=[x for x in names if x in left_out], headKeeps=len([x for x in names if x not in left_out]))
 ex_head = {k: v for k, v in head['extras'].items() if k != 'targetNames'}
 if tier == 'rough':
     nS = len(skin['P']); nH = len(hair['P'])
     both = dict(P=np.r_[skin['P'], hair['P']], N=np.r_[skin['N'], hair['N']], UV=np.r_[skin['UV'], hair['UV']], C=np.r_[skin['C'], np.ones((nH, 4))],
                 part=np.r_[np.zeros(nS), np.full(nH, 6.0)], T=np.r_[skin['T'], hair['T'] + nS], S=np.concatenate([skin['S'], np.zeros((len(names), nH, 3))], 1), names=names)
-    add('head', both, 'donnie_clay_face', ex_head)
-    add('mouth', moved(old['mouth']), old['mouth']['material'], {k: v for k, v in old['mouth']['extras'].items() if k != 'targetNames'})
+    add('head', less(both), 'donnie_clay_face', ex_head)
+    add('mouth', less(moved(old['mouth'])), old['mouth']['material'], {k: v for k, v in old['mouth']['extras'].items() if k != 'targetNames'})
 else:
     add('hair', hair, 'donnie_clay_hair')
     add('head', skin, 'donnie_clay_face', ex_head)
