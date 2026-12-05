@@ -202,3 +202,22 @@ The pixels are the glass's shadow on the felt: with the wall not casting, what i
 - Two runs of the same `src/` give the same value: the lighter's seat picture at `0a525d89` against the one at `6b25ed20`, 0 pixels differ. So it is not a flicker between runs either.
 - UNKNOWN what decides it. A guess, not tested: a tie in the order two shapes are drawn in, decided by the numbers three gives its objects, which move when a thing is made of fewer shapes. It is not on a bought thing (they stand near 760, 430).
 
+
+### One shadow shape for all resting bought things, behind a flag (MEASURED; B719, 2)
+
+`ROUGH_THINGS_ONE_SHADOW_SHAPE` in `roughthing.ts` is "off": nothing in the game changes until it is set. The settings are "shape", "range" and "layer"; a page can ask for one with `?shopOneShadow=`, which is how the bench draws all four from one commit. A bought thing rests when it sleeps, no hand holds it, it is not on its way, it lies on the felt or by the floor, and its pose is the last draw's. The casting corners of every resting thing go into one shape (`shop.things.shadow`), remade only when the set of resting things changes; the things themselves then do not cast. A thing that moves casts by itself again from that draw on.
+
+Measured at `63a4a2d06d36145a9c1bfb9bf2324281abf65a95`; the tables and pictures are in `pipeline/look/bench/shop_pass44/` (`MEASURES.md`, `63a4a2d0/`).
+
+| Things | The shop's draws now | with "range" | Whole frame now | with "range" | Pixels that differ at the seat and in the 3x |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 3 | 3 | 117 | 117 | 0 and 0 |
+| 4 | 8 | 4 | 123 | 119 | 0 and 0 |
+| 9 | 14 | 5 | 133 | 124 | 0 and 0 |
+| 21 (stood on the felt by the tool, all in view) | 46 | 25 | 160 | 139 | 1 and 2 (largest step 16 and 2) |
+
+- "shape" hands the shape to the main pass too (no colour, no depth written): one draw and the shape's triangles more than "range" in every frame.
+- "range" gives the shape nothing to draw outside the lamp's shadow pass. It is the one that keeps the shape out of the main pass.
+- "layer" (a layer the main camera does not draw) casts nothing: three's shadow pass tests a shape against the main camera's layers. 818 pixels differ at the seat at one thing, largest step 114.
+- The triangles do not fall (the shape has the corners the things cast with). With the lamp out no shadow pass is drawn and "range" costs nothing.
+- The one pixel at (254, 677) moves between two runs of one commit (MEASURED here: the 21's seat picture drawn twice at "off", 1 pixel, step 16). The line above that says two runs give the same value held for the lighter's picture only.

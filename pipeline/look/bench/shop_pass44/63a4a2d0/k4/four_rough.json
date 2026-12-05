@@ -1,0 +1,143 @@
+{
+ "commit": "63a4a2d06d36145a9c1bfb9bf2324281abf65a95",
+ "what": "several bought things in the room at once, from the seat",
+ "tier": "rough",
+ "format": {
+  "width": 1280,
+  "height": 720
+ },
+ "seed": 1987,
+ "preset": "shop.camera",
+ "script": [
+  {
+   "tick": 300,
+   "presses": [
+    "shop.buy:lighter"
+   ]
+  },
+  {
+   "tick": 360,
+   "presses": [
+    "shop.buy:glass"
+   ]
+  },
+  {
+   "tick": 420,
+   "presses": [
+    "shop.buy:whiskey_bottle"
+   ]
+  }
+ ],
+ "frame": 4020,
+ "tick": 8040,
+ "takeSha256": "e8249405d13d8b47085d4ec4ac94c4768b1ada10f95c8fe5f96c59578ecbc32f",
+ "asked": [
+  "camera",
+  "lighter",
+  "glass",
+  "whiskey_bottle"
+ ],
+ "refused": null,
+ "oneShadowAsked": "layer",
+ "lamp": {
+  "on": true,
+  "level": 1,
+  "pulls": 0
+ },
+ "stoodByTheTool": [],
+ "wholeFrame": {
+  "draws": 118,
+  "triangles": 204856
+ },
+ "shopWithNoThingInView": {
+  "draws": 0,
+  "triangles": 0
+ },
+ "oneShadowShape": {
+  "things": 4,
+  "triangles": 1364,
+  "made": 1,
+  "layersMask": 2,
+  "visible": true
+ },
+ "shapesOfBoughtThingsCastingByThemselves": 0,
+ "shop": {
+  "draws": 3,
+  "triangles": 400,
+  "inShadowPass": 0,
+  "withoutShadow": 3
+ },
+ "boughtThingsAlone": {
+  "draws": 2,
+  "triangles": 388
+ },
+ "shapesOfTheShop": 7,
+ "shapesOfBoughtThings": 5,
+ "thingsSeen": 4,
+ "things": [
+  {
+   "thing": "bought.1",
+   "item": "camera",
+   "shapes": 1,
+   "casting": 0,
+   "seeThrough": 0,
+   "triangles": 248,
+   "draws": 1,
+   "mainPass": 1,
+   "inShadowPass": 0,
+   "at": [
+    0.21,
+    0.74,
+    0.108
+   ]
+  },
+  {
+   "thing": "bought.2",
+   "item": "lighter",
+   "shapes": 1,
+   "casting": 0,
+   "seeThrough": 0,
+   "triangles": 140,
+   "draws": 1,
+   "mainPass": 1,
+   "inShadowPass": 0,
+   "at": [
+    -0.17,
+    0.74,
+    0.024
+   ]
+  },
+  {
+   "thing": "bought.3",
+   "item": "glass",
+   "shapes": 2,
+   "casting": 0,
+   "seeThrough": 1,
+   "triangles": 664,
+   "draws": 0,
+   "mainPass": 0,
+   "inShadowPass": 0,
+   "at": [
+    0.352,
+    0,
+    0.86
+   ]
+  },
+  {
+   "thing": "bought.4",
+   "item": "whiskey_bottle",
+   "shapes": 1,
+   "casting": 0,
+   "seeThrough": 0,
+   "triangles": 272,
+   "draws": 0,
+   "mainPass": 0,
+   "inShadowPass": 0,
+   "at": [
+    0.352,
+    0,
+    0.86
+   ]
+  }
+ ]
+}
