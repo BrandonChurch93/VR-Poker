@@ -55599,6 +55599,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:00 PM MT",
    "file": "out/work/sound/rest-cuts/B2.r01.take1.remake/B2.r01.wav"
+  },
+  "fd5f6390cf780c16e49ac14e73a7d67dff8dfa101f748d7b499a0410920388dd:small.en": {
+   "text": "Hahahaha",
+   "words": [
+    {
+     "w": "Hahahaha",
+     "start": 0,
+     "end": 1.58,
+     "p": 0.391
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:00 PM MT",
+   "file": "audio/voice/source/D2.r02.take1.remake.wav"
+  },
+  "dc33352257194bbdb0fcaf76410430fa7b78697e7790360736bd7d5046941caf:small.en": {
+   "text": "Hahahaha",
+   "words": [
+    {
+     "w": "Hahahaha",
+     "start": 0,
+     "end": 1.44,
+     "p": 0.378
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:01 PM MT",
+   "file": "out/work/sound/rest-cuts/D2.r02.take1.remake/D2.r02.wav"
   }
  },
  "rows": {
