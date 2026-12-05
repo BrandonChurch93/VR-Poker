@@ -60773,6 +60773,254 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:44 PM MT",
    "file": "out/work/sound/rest-cuts/rest.E8.m03.take1/E8.06.wav"
+  },
+  "f34beb23b4a49e1328ecc41dc3546531ed93a653b1dac6a4ea36c567517eb9d1:small.en": {
+   "text": "That's me! I made that! Turn it up! Turn it up! Ugh, turn it down. Turn it off.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.898
+    },
+    {
+     "w": "me!",
+     "start": 0.4,
+     "end": 0.68,
+     "p": 0.987
+    },
+    {
+     "w": "I",
+     "start": 0.94,
+     "end": 1.2,
+     "p": 0.994
+    },
+    {
+     "w": "made",
+     "start": 1.2,
+     "end": 1.46,
+     "p": 0.993
+    },
+    {
+     "w": "that!",
+     "start": 1.46,
+     "end": 1.76,
+     "p": 0.997
+    },
+    {
+     "w": "Turn",
+     "start": 2.06,
+     "end": 2.16,
+     "p": 0.966
+    },
+    {
+     "w": "it",
+     "start": 2.16,
+     "end": 2.3,
+     "p": 0.994
+    },
+    {
+     "w": "up!",
+     "start": 2.3,
+     "end": 2.5,
+     "p": 0.997
+    },
+    {
+     "w": "Turn",
+     "start": 2.68,
+     "end": 2.76,
+     "p": 0.931
+    },
+    {
+     "w": "it",
+     "start": 2.76,
+     "end": 2.92,
+     "p": 0.995
+    },
+    {
+     "w": "up!",
+     "start": 2.92,
+     "end": 3.16,
+     "p": 0.988
+    },
+    {
+     "w": "Ugh,",
+     "start": 3.48,
+     "end": 3.94,
+     "p": 0.742
+    },
+    {
+     "w": "turn",
+     "start": 4.44,
+     "end": 4.48,
+     "p": 0.984
+    },
+    {
+     "w": "it",
+     "start": 4.48,
+     "end": 4.72,
+     "p": 0.998
+    },
+    {
+     "w": "down.",
+     "start": 4.72,
+     "end": 5.1,
+     "p": 0.987
+    },
+    {
+     "w": "Turn",
+     "start": 5.74,
+     "end": 5.94,
+     "p": 0.935
+    },
+    {
+     "w": "it",
+     "start": 5.94,
+     "end": 6.1,
+     "p": 0.993
+    },
+    {
+     "w": "off.",
+     "start": 6.1,
+     "end": 6.44,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:45 PM MT",
+   "file": "audio/voice/source/rest.G3.m17.take1.wav"
+  },
+  "15985916f48d48d58a094c1253b0e9b400e47faef7fd9f29234ebb329f2427e9:small.en": {
+   "text": "That's me! I made that! Turn it up! Turn it up!",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.911
+    },
+    {
+     "w": "me!",
+     "start": 0.4,
+     "end": 0.68,
+     "p": 0.99
+    },
+    {
+     "w": "I",
+     "start": 0.94,
+     "end": 1.2,
+     "p": 0.995
+    },
+    {
+     "w": "made",
+     "start": 1.2,
+     "end": 1.46,
+     "p": 0.993
+    },
+    {
+     "w": "that!",
+     "start": 1.46,
+     "end": 1.76,
+     "p": 0.997
+    },
+    {
+     "w": "Turn",
+     "start": 2.08,
+     "end": 2.16,
+     "p": 0.965
+    },
+    {
+     "w": "it",
+     "start": 2.16,
+     "end": 2.3,
+     "p": 0.994
+    },
+    {
+     "w": "up!",
+     "start": 2.3,
+     "end": 2.5,
+     "p": 0.997
+    },
+    {
+     "w": "Turn",
+     "start": 2.66,
+     "end": 2.76,
+     "p": 0.848
+    },
+    {
+     "w": "it",
+     "start": 2.76,
+     "end": 2.9,
+     "p": 0.993
+    },
+    {
+     "w": "up!",
+     "start": 2.9,
+     "end": 3.16,
+     "p": 0.986
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:45 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G3.m17.take1/G3.19.wav"
+  },
+  "c28e43ddbefa16d87620b7061a12989a15562a55ca95233e6839d1d8099ad1fc:small.en": {
+   "text": "Ugh, turn it down!",
+   "words": [
+    {
+     "w": "Ugh,",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.713
+    },
+    {
+     "w": "turn",
+     "start": 1.02,
+     "end": 1.04,
+     "p": 0.968
+    },
+    {
+     "w": "it",
+     "start": 1.04,
+     "end": 1.26,
+     "p": 0.998
+    },
+    {
+     "w": "down!",
+     "start": 1.26,
+     "end": 1.68,
+     "p": 0.954
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:45 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G3.m17.take1/G3.20.wav"
+  },
+  "1b10340a6d9d5e62006faf520fc1e7e6dfd96f7a49ecfc2f237a2c555e3745da:small.en": {
+   "text": "Turn it off.",
+   "words": [
+    {
+     "w": "Turn",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.581
+    },
+    {
+     "w": "it",
+     "start": 0.24,
+     "end": 0.4,
+     "p": 0.979
+    },
+    {
+     "w": "off.",
+     "start": 0.4,
+     "end": 0.78,
+     "p": 0.987
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:45 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G3.m17.take1/G3.21.wav"
   }
  },
  "rows": {
@@ -85634,6 +85882,150 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:44 PM MT"
+  },
+  "G3.19": {
+   "id": "G3.19",
+   "piece": "rest.G3.m17",
+   "take": "rest.G3.m17.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "That's me! I made that! Turn it up, turn it up!",
+   "cut": {
+    "file": "audio/voice/source/rest.G3.m17.take1.wav",
+    "start": 0,
+    "end": 3.365
+   },
+   "sha256": "15985916f48d48d5",
+   "first": {
+    "model": "small.en",
+    "heard": "That's me! I made that! Turn it up! Turn it up!",
+    "pass": true,
+    "want": [
+     "thats",
+     "me",
+     "i",
+     "made",
+     "that",
+     "turn",
+     "it",
+     "up",
+     "turn",
+     "it",
+     "up"
+    ],
+    "got": [
+     "thats",
+     "me",
+     "i",
+     "made",
+     "that",
+     "turn",
+     "it",
+     "up",
+     "turn",
+     "it",
+     "up"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:45 PM MT"
+  },
+  "G3.20": {
+   "id": "G3.20",
+   "piece": "rest.G3.m17",
+   "take": "rest.G3.m17.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Turn it down.",
+   "cut": {
+    "file": "audio/voice/source/rest.G3.m17.take1.wav",
+    "start": 3.43,
+    "end": 5.5
+   },
+   "sha256": "c28e43ddbefa16d8",
+   "first": {
+    "model": "small.en",
+    "heard": "Ugh, turn it down!",
+    "pass": true,
+    "want": [
+     "turn",
+     "it",
+     "down"
+    ],
+    "got": [
+     "turn",
+     "it",
+     "down"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ugh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:45 PM MT"
+  },
+  "G3.21": {
+   "id": "G3.21",
+   "piece": "rest.G3.m17",
+   "take": "rest.G3.m17.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Turn it off.",
+   "cut": {
+    "file": "audio/voice/source/rest.G3.m17.take1.wav",
+    "start": 5.7,
+    "end": 6.88
+   },
+   "sha256": "1b10340a6d9d5e62",
+   "first": {
+    "model": "small.en",
+    "heard": "Turn it off.",
+    "pass": true,
+    "want": [
+     "turn",
+     "it",
+     "off"
+    ],
+    "got": [
+     "turn",
+     "it",
+     "off"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:45 PM MT"
   }
  }
 }
