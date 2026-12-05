@@ -47706,6 +47706,84 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 8:10 AM MT",
    "file": "out/work/sound/rest-cuts/A8.03.take1.remake/A8.03.wav"
+  },
+  "611a154680475a4c6be397432f6ac71b2c864c47764983967961234462a01ada:small.en": {
+   "text": "New Guide Bets!",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.806
+    },
+    {
+     "w": "Guide",
+     "start": 0.38,
+     "end": 0.64,
+     "p": 0.315
+    },
+    {
+     "w": "Bets!",
+     "start": 0.64,
+     "end": 1.08,
+     "p": 0.864
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:12 AM MT",
+   "file": "audio/voice/source/B1.04.take1.remake.wav"
+  },
+  "611a154680475a4c6be397432f6ac71b2c864c47764983967961234462a01ada:medium.en": {
+   "text": "New Guy Bets!",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.686
+    },
+    {
+     "w": "Guy",
+     "start": 0.4,
+     "end": 0.64,
+     "p": 0.459
+    },
+    {
+     "w": "Bets!",
+     "start": 0.64,
+     "end": 1.06,
+     "p": 0.811
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:12 AM MT",
+   "file": "audio/voice/source/B1.04.take1.remake.wav"
+  },
+  "d482be12946de681e77089fe718404b3115d3f0e619ecb256d0408a6eac6f435:small.en": {
+   "text": "New guy bets.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.823
+    },
+    {
+     "w": "guy",
+     "start": 0.24,
+     "end": 0.46,
+     "p": 0.22
+    },
+    {
+     "w": "bets.",
+     "start": 0.46,
+     "end": 0.8,
+     "p": 0.93
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:12 AM MT",
+   "file": "out/work/sound/rest-cuts/B1.04.take1.remake/B1.04.wav"
   }
  },
  "rows": {
@@ -65990,6 +66068,48 @@
    "listenFirst": true,
    "by": "both hearings",
    "when": "Dec 5, 2026, 8:10 AM MT"
+  },
+  "B1.04": {
+   "id": "B1.04",
+   "piece": "rest9",
+   "take": "B1.04.take1.remake",
+   "kind": "line",
+   "alone": true,
+   "spoken": "New guy bets.",
+   "cut": {
+    "file": "audio/voice/source/B1.04.take1.remake.wav",
+    "start": 0.16,
+    "end": 1.52
+   },
+   "sha256": "d482be12946de681",
+   "first": {
+    "model": "small.en",
+    "heard": "New guy bets.",
+    "pass": true,
+    "want": [
+     "new",
+     "guy",
+     "bets"
+    ],
+    "got": [
+     "new",
+     "guy",
+     "bets"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:12 AM MT"
   }
  }
 }

@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 364 cut files heard; 344 pass (17 of them by the second hearing only); 0 a fault by both hearings; 1 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
+Counts: 365 cut files heard; 345 pass (17 of them by the second hearing only); 0 a fault by both hearings; 1 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -58,7 +58,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (344)
+## Passed (345)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -338,6 +338,7 @@ None.
 | `A12.04` | rest9 | Don't ask. | Don't ask. | not needed | passed |
 | `B1.01` | rest9 | New guy checks. | New guide checks. | New Guy Checks! | passed |
 | `B1.03` | rest9 | Check from the quiet one. | Check from the quiet one! | not needed | passed |
+| `B1.04` | rest9 | New guy bets. | New guy bets. | not needed | passed |
 | `B1.06` | rest9 | Bet from the new guy. Look at him go. | Bet from the new guy! Look at him go! | not needed | passed |
 | `B1.07` | rest9 | New guy calls. | New Guy Calls | not needed | passed |
 | `B1.09` | rest9 | New guy pays to see it. | New guy pays to see it! | not needed | passed |

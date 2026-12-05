@@ -10241,6 +10241,49 @@
     ]
    }
   },
+  "B1.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B1.04",
+     "seconds": 1.36,
+     "loop": null,
+     "lufs": -20.9,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "B1.04",
+     "take": 1,
+     "source": "audio/voice/cuts/B1.04.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.36
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+     {
+      "w": "New",
+      "start": 0.101,
+      "end": 0.223
+     },
+     {
+      "w": "guy",
+      "start": 0.304,
+      "end": 0.447
+     },
+     {
+      "w": "bets.",
+      "start": 0.568,
+      "end": 0.853
+     }
+    ]
+   }
+  },
   "B1.06": {
    "kind": "line",
    "pieces": [
@@ -58957,6 +59000,98 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Check\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "B1.04",
+    "piece": "B1.04",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B1.04.wav",
+    "gainDb": 0,
+    "seconds": 1.36,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.36
+     },
+     "firstWordAfterSound": 0.071,
+     "movedBy": {
+      "start": {
+       "w": "guy",
+       "by": 0.064,
+       "timing": 0.24,
+       "tool": 0.304
+      },
+      "end": {
+       "w": "bets.",
+       "by": 0.107,
+       "timing": 0.96,
+       "tool": 0.853
+      }
+     },
+     "words": [
+      {
+       "w": "New",
+       "start": 0.101,
+       "end": 0.223
+      },
+      {
+       "w": "guy",
+       "start": 0.304,
+       "end": 0.447
+      },
+      {
+       "w": "bets.",
+       "start": 0.568,
+       "end": 0.853
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B1.04.ogg",
+      "bytes": 12815,
+      "sha256": "ac588eb39b4fa6e8",
+      "seconds": 1.36,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 65280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.360 s on disk against 1.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.9,
+      "timing": "public/audio/opus/voice/B1.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B1.04.mp3",
+      "bytes": 11348,
+      "sha256": "8fea36f41c070fb8",
+      "seconds": 1.36,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 65280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.360 s on disk against 1.360 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -21.2,
+      "timing": "public/audio/mp3/voice/B1.04.json"
+     }
+    }
    },
    {
     "id": "B1.06",
