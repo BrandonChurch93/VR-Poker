@@ -552,7 +552,39 @@ for nm, sgn in (("teeth_upper", 1.0), ("teeth_lower", -1.0)):
             V[ii[edge], 2] += sgn * lift; on_edge += int(edge.sum())
         if not (crossings(V[ii], soft_tr) % 2 == 1).any():
             break
-    REC["teethRoots"][nm] = {"pointsMovedOffAnEdge": on_edge, "setBackM": round(back, 4), "throughBefore": first, "throughAfter": int((crossings(V[ii], soft_tr) % 2 == 1).sum()), "pressedFlatAtZM": float(lim) if first else None}
+    # the gums go back with their row of teeth: left where they were they stand in front of the crowns, and show as a
+    # pink notch between the front teeth when the lips part. The lower jaw's gums are those the open jaw carries.
+    g_all = np.where(part == "gums")[0]
+    g_low = np.linalg.norm(shapes["jawOpen"][g_all], axis=1) > 1e-3
+    g_row = g_all[g_low] if sgn < 0 else g_all[~g_low]
+    V[g_row, 1] += back
+    # and beside the crowns (the 12 mm of each tooth that the parted lips show) no gum stands nearer the outside of the
+    # arch than 3 mm inside the crowns' own faces: the tongue of gum between the two front teeth was the pink notch
+    T = V[ii]
+    crown_end = T[:, 2].min() if sgn > 0 else T[:, 2].max()
+    mid = np.array([0.0, 0.5 * (T[:, 1].min() + T[:, 1].max())])
+    gi = g_row[np.abs(V[g_row, 2] - crown_end) < 0.012]
+    tucked_g = 0
+    if len(gi):
+        dist = np.linalg.norm(V[gi][:, None, :] - T[None, :, :], axis=2)
+        r_t = np.linalg.norm(T[:, :2] - mid, axis=1)
+        r_near = np.where(dist < 0.005, r_t[None, :], -1.0).max(axis=1)      # the outermost crown point within 5 mm
+        off = V[gi, :2] - mid
+        r_g = np.linalg.norm(off, axis=1)
+        want = r_near - 0.003
+        hit = (r_near > 0) & (r_g > want)
+        V[gi[hit], :2] = mid + off[hit] * (want[hit] / np.maximum(r_g[hit], 1e-9))[:, None]
+        tucked_g = int(hit.sum())
+    # between the two front teeth: the tongue of gum that hung down the gap is lifted to the gum line (under the lip in
+    # every face), and the gap between the two crowns above their touching point is closed
+    FG, lifted_g, closed_t = SC["teeth"]["frontGap"], 0, 0
+    if sgn > 0:
+        z_line = crown_end + FG["gumLineAboveCrownEndMm"] / 1000
+        gm = g_row[(np.abs(V[g_row, 0]) < FG["halfWideMm"] / 1000) & (V[g_row, 1] < T[:, 1].min() + FG["frontDeepMm"] / 1000) & (V[g_row, 2] < z_line) & (V[g_row, 2] > crown_end - 0.002)]
+        V[gm, 2] = z_line; lifted_g = int(len(gm))
+        tm = ii[(np.abs(V[ii, 0]) < FG["closeHalfWideMm"] / 1000) & (V[ii, 1] < T[:, 1].min() + FG["frontDeepMm"] / 1000) & (V[ii, 2] > crown_end + FG["closeAboveCrownEndMm"] / 1000)]
+        V[tm, 0] *= FG["closeTo"]; closed_t = int(len(tm))
+    REC["teethRoots"][nm] = {"gumPointsSetBackWithThem": int(len(g_row)), "gumPointsDrawnInBesideTheCrowns": tucked_g, "gumPointsLiftedFromTheFrontGap": lifted_g, "toothPointsClosingTheFrontGap": closed_t, "pointsMovedOffAnEdge": on_edge, "setBackM": round(back, 4), "throughBefore": first, "throughAfter": int((crossings(V[ii], soft_tr) % 2 == 1).sum()), "pressedFlatAtZM": float(lim) if first else None}
 lap("teeth roots " + json.dumps(REC["teethRoots"]))
 
 # ------------------------------------------------------------------ the shapes the template lacks

@@ -113,7 +113,10 @@
     "bite": {"mouthPressLeft": 0.7, "mouthDimpleLeft": 0.4, "mouthStretchLeft": 0.12, "mouthRollLower": 0.15}
   },
   "tongue": {"outTaperM": 0.03, "outOpens": {"jawOpen": 0.25, "mouthLowerDownLeft": 0.3, "mouthLowerDownRight": 0.3, "mouthUpperUpLeft": 0.15, "mouthUpperUpRight": 0.15}},
-  "teeth": {"offAnEdgeM": 0.0006, "note": "MEASURED Dec 4: one point of an upper front tooth lay level with the line where the lips meet (z -109.29 mm): a line to the front crossed the lips 0 times 0.1 mm lower and 2 times 0.1 mm higher, and the exporter counted it as 1 point through. A tooth point that lies level with such an edge is moved this far into its own row (upper up, lower down)."},
+  "teeth": {"offAnEdgeM": 0.0006,
+    "frontGap": {"halfWideMm": 6.0, "frontDeepMm": 9.0, "gumLineAboveCrownEndMm": 13.5, "closeHalfWideMm": 2.6, "closeAboveCrownEndMm": 2.5, "closeTo": 0.12,
+      "note": "MEASURED Dec 4 in the laugh: between the two upper front teeth a tongue of gum hung from z -100 to z -108.1 mm (front y -38.3 to -40.2, the crowns' faces at -39.2 to -41.3) and the crowns stood 3 mm apart above z -106; the lifted lip's edge is at z -102.4, so both showed as a pink notch. The gum there is lifted to the gum line and the crowns' inner edges are drawn to the middle."},
+    "note": "MEASURED Dec 4: one point of an upper front tooth lay level with the line where the lips meet (z -109.29 mm): a line to the front crossed the lips 0 times 0.1 mm lower and 2 times 0.1 mm higher, and the exporter counted it as 1 point through. A tooth point that lies level with such an edge is moved this far into its own row (upper up, lower down)."},
   "colours": {
     "note": "sRGB 0-255, read off the sheets by eye; turned to linear in the file",
     "skin": [212, 160, 138], "hair": [50, 46, 50], "brow": [56, 52, 58], "teeth": [226, 216, 190], "tongue": [186, 104, 100], "gums": [168, 88, 88],
