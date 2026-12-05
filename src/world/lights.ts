@@ -208,10 +208,15 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const SAL_RIM_OFF = trialQuery?.get("salrim") === "0";
   const SAL_HAND_OFF = trialQuery?.get("salhand") === "0";
   const DONNIE_WRAP_OFF = trialQuery?.get("donniewrap") === "0";
+  const DONNIE_HAIR_OFF = trialQuery?.get("donniehair") === "0";
   const HEAD_WRAP_BY_MAT: Record<string, number> = {
     donnie_clay_face: 0.05,
   };
   const uHeadWrapScale = { value: 0 };
+  const uDonnieHairGain = { value: 0 };
+  const donnieHairSeen = new WeakSet<THREE.Material>();
+  let donnieHairTaggedCount = 0;
+  let donnieHairScanCalls = 0;
   const salHandSeen = new WeakSet<THREE.Material>();
   let salHandTaggedCount = 0;
   let salHandScanCalls = 0;
@@ -464,23 +469,25 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
               : null;
           const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
           const wrapBase = !DONNIE_WRAP_OFF ? (HEAD_WRAP_BY_MAT[mat.name] ?? 0) : 0;
+          const donnieHairMaskOn = !DONNIE_HAIR_OFF && mat.name === "donnie_clay_face";
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|headFeltV2:${mat.name}${gradeScale ? "|mg1" : ""}${salRimOn ? "|sr2" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}`;
+            `${prevKey ? prevKey() : ""}|headFeltV2:${mat.name}${gradeScale ? "|mg1" : ""}${salRimOn ? "|sr2" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
             if (salRimOn) shader.uniforms.uSalRimColor = uSalRimColor;
             if (wrapBase > 0) shader.uniforms.uHeadWrapScale = uHeadWrapScale;
+            if (donnieHairMaskOn) shader.uniforms.uDonnieHairGain = uDonnieHairGain;
             shader.vertexShader = shader.vertexShader
               .replace(
                 "#include <common>",
-                "#include <common>\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;\nvarying float vHeadOriginWorldX;",
+                `#include <common>\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;\nvarying float vHeadOriginWorldX;${donnieHairMaskOn ? "\nvarying vec3 vHeadLocalPos;" : ""}`,
               )
               .replace(
                 "#include <worldpos_vertex>",
-                "#include <worldpos_vertex>\n{\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vHeadOriginWorldX = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).x;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));\n}",
+                `#include <worldpos_vertex>\n{\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vHeadOriginWorldX = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).x;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));${donnieHairMaskOn ? "\n  vHeadLocalPos = transformed;" : ""}\n}`,
               );
             const gradeSnippet = gradeScale
               ? `\n  if (dot(uHeadFeltLamp, vec3(1.0)) > 0.0001) {\n    reflectedLight.directDiffuse *= ${gradeScale};\n    reflectedLight.indirectDiffuse *= ${gradeScale};\n  }`
@@ -488,14 +495,17 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
             const rimSnippet = salRimOn
               ? `\n  {\n    float srDir = smoothstep(0.42, 0.85, dot(hfN, normalize(vec3(0.95, 0.04, 0.22))));\n    float srFres = pow(1.0 - clamp(abs(normal.z), 0.0, 1.0), 3.5);\n    float srUp = smoothstep(-0.45, 0.10, hfN.y);\n    float srSide = smoothstep(0.056, 0.086, vHeadFeltWorldPos.x - vHeadOriginWorldX);\n    reflectedLight.indirectDiffuse += uSalRimColor * (srDir * srFres * srUp * srSide * 2.55);\n  }`
               : "";
+            const donnieHairSnippet = donnieHairMaskOn
+              ? `\n  if (uDonnieHairGain > 0.0001) {\n    float dhL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float dhRegion = max(smoothstep(0.050, 0.062, vHeadLocalPos.y), smoothstep(-0.035, -0.055, vHeadLocalPos.z));\n    float dhMask = dhRegion * (1.0 - smoothstep(0.08, 0.14, dhL));\n    vec3 dhScale = mix(vec3(1.0), vec3(0.560, 0.715, 1.640), uDonnieHairGain * dhMask);\n    reflectedLight.directDiffuse *= dhScale;\n    reflectedLight.indirectDiffuse *= dhScale;\n  }`
+              : "";
             let fs = shader.fragmentShader
               .replace(
                 "#include <common>",
-                `#include <common>\nuniform vec3 uHeadFeltLamp;${salRimOn ? "\nuniform vec3 uSalRimColor;" : ""}${wrapBase > 0 ? `\nuniform float uHeadWrapScale;\nconst float HEAD_WRAP_W = ${wrapBase.toFixed(4)};` : ""}\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;\nvarying float vHeadOriginWorldX;`,
+                `#include <common>\nuniform vec3 uHeadFeltLamp;${salRimOn ? "\nuniform vec3 uSalRimColor;" : ""}${wrapBase > 0 ? `\nuniform float uHeadWrapScale;\nconst float HEAD_WRAP_W = ${wrapBase.toFixed(4)};` : ""}${donnieHairMaskOn ? "\nuniform float uDonnieHairGain;\nvarying vec3 vHeadLocalPos;" : ""}\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;\nvarying float vHeadOriginWorldX;`,
               )
               .replace(
                 "#include <lights_fragment_end>",
-                `#include <lights_fragment_end>\n{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${spec.feltLo.toFixed(3)}, ${spec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${spec.downCap.toFixed(3)} * smoothstep(-0.10, -0.70, hfN.y);\n  float hfPitchCap = 1.0 - ${spec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${spec.shadowHi.toFixed(3)}, ${spec.shadowLo.toFixed(3)}, hfDirectY);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${spec.strength.toFixed(3)}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap);${gradeSnippet}${rimSnippet}\n}`,
+                `#include <lights_fragment_end>\n{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${spec.feltLo.toFixed(3)}, ${spec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${spec.downCap.toFixed(3)} * smoothstep(-0.10, -0.70, hfN.y);\n  float hfPitchCap = 1.0 - ${spec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${spec.shadowHi.toFixed(3)}, ${spec.shadowLo.toFixed(3)}, hfDirectY);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${spec.strength.toFixed(3)}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap);${gradeSnippet}${rimSnippet}${donnieHairSnippet}\n}`,
               );
             if (wrapBase > 0) {
               fs = fs.replace(
@@ -560,6 +570,39 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
     }
     salHandScanCalls++;
     uSalHandTint.value = !SAL_HAND_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
+    if (!DONNIE_HAIR_OFF && donnieHairTaggedCount < 2 && (donnieHairScanCalls < 4 || donnieHairScanCalls % 30 === 0)) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh) return;
+        const m = o as THREE.Mesh;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || donnieHairSeen.has(mat) || mat.name !== "donnie_clay_hair") continue;
+          donnieHairSeen.add(mat);
+          donnieHairTaggedCount++;
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|donnieHairV2`;
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.uniforms.uDonnieHairGain = uDonnieHairGain;
+            shader.vertexShader = shader.vertexShader
+              .replace("#include <common>", "#include <common>\nvarying vec3 vDonnieHairLocalPos;")
+              .replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvDonnieHairLocalPos = transformed;");
+            shader.fragmentShader = shader.fragmentShader
+              .replace("#include <common>", "#include <common>\nuniform float uDonnieHairGain;\nvarying vec3 vDonnieHairLocalPos;")
+              .replace(
+                "#include <lights_fragment_end>",
+                "#include <lights_fragment_end>\n{\n  if (uDonnieHairGain > 0.0001) {\n    float dhRegion = max(smoothstep(0.050, 0.062, vDonnieHairLocalPos.y), smoothstep(-0.035, -0.055, vDonnieHairLocalPos.z));\n    vec3 dhScale = mix(vec3(1.0), vec3(0.560, 0.715, 1.640), uDonnieHairGain * dhRegion);\n    reflectedLight.directDiffuse *= dhScale;\n    reflectedLight.indirectDiffuse *= dhScale;\n  }\n}",
+              );
+          };
+          mat.needsUpdate = true;
+        }
+      });
+    }
+    donnieHairScanCalls++;
+    uDonnieHairGain.value = !DONNIE_HAIR_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
   };
   return { group, lamp, wide, men, neon, eyePoint, set };
 };
