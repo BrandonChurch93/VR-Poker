@@ -63,8 +63,9 @@ The watch
 
 - Fingers too close. Under about twice the fit's own error between two skins, a point takes the other finger's
   bones and tears off in a grip. The gap bar (2 mm) and the spread pose are for this.
-- Jumps in the built hand's own weights. The built film hand's weights are not smooth everywhere: 692 of its edges
-  carry a jump over 0.3 between their two ends, most at the thumb's root, where the wrist's points and the thumb's
+- Jumps in the built hand's own weights. The built film hand's weights are not smooth everywhere: 692 of its
+  401,730 triangle sides (an edge counted from each of its two triangles: about 346 of its 204,554 edges) carry a
+  jump over 0.3 between their two ends, most at the thumb's root, where the wrist's points and the thumb's
   lie an edge apart. A grip stretches those edges on the built hand itself (prove.mts prints them, was and now:
   edges longer by over 2 mm, and the longest). A file's point that blended both sides stood in the middle of the
   stretch: on the fatter stand-in (0.5 mm out along the normals, 60,000 triangles, spread) 69 of 33,244 points

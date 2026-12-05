@@ -212,7 +212,7 @@ def fit_turns(rig, ref, wd4, X, rng, thumb_sign):
 def carry_weights(X, XN, ref, refn, wd, k=8, eps=1e-5, apart=0.3):
     """Each point's weights from the built points nearest it that face its way. The built hand's weights are not
     smooth everywhere: at the thumb's root the wrist's points and the thumb's lie side by side, an edge apart (692
-    edges of the left film hand carry a jump over 0.3), and in a grip those edges stretch. A point that blended both
+    of the left film hand's 401,730 triangle sides, about 346 of its 204,554 edges, carry a jump over 0.3), and in a grip those edges stretch. A point that blended both
     sides would stand in the middle of the stretch, off both. So a point takes one side: the donors whose weights
     lie within `apart` (half the summed difference) of its nearest same-facing donor's, and no others."""
     d, i = cKDTree(ref).query(X, k=k)
