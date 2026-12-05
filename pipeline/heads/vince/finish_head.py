@@ -1102,56 +1102,98 @@ def add_part(Vn, Pn, name, rgb, bind=None, uv=None):
     ADD_BIND.append(bind)
 
 
-# ------------------------------------------------------------------ brows: raised dark clay, bound to the skin under them
+# ------------------------------------------------------------------ brows: a roll of dark clay stood on the skin, bound to it
+# Each brow's edges are F2's own (sculpt.json brows.sheet). A point of the roll stands a height h off the skin along the
+# skin's normal; h is a wall straight off the skin at the edge, a quarter-round rim over it and a low crown, by the point's
+# distance from the brow's outline. The foot of each point is found so that the STANDING point, with the rest face's shapes
+# on, lies where the proof's front camera shows it on F2.
 B = SC["brows"]
+Nb = vnormals(V, stris)
+mid_b = (eyes["L"]["c"] + eyes["R"]["c"]) / 2
+bc = np.array(B["frontFrame"]["centreM"]); bD = B["frontFrame"]["distanceM"]
+rest_face = json.load(open(os.path.join(HERE, "presets.json")))["faces"]["rest"]
+rest_d = np.zeros_like(V)
+for k, w in rest_face.items():
+    rest_d += w * shapes[k]
+bx = np.abs(V[stris][:, :, 0]).max(1); bz0 = V[stris][:, :, 2].min(1); bz1 = V[stris][:, :, 2].max(1)
+bsel = np.where((bx > 0.008) & (bz1 > mid_b[2] + 0.010) & (bz0 < mid_b[2] + 0.080) & (V[stris][:, :, 1].min(1) < 0.07))[0]
+btris = stris[bsel]
+REC["brows"] = {}
 for side in ("left", "right"):
-    sp = np.array(B[side], dtype=float) * 1e-3
-    t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(sp[:, :2], axis=0), axis=1))]; t /= t[-1]
-    u = np.linspace(0, 1, B["along"])
-    cx, cz, hw = (np.interp(u, t, sp[:, j]) for j in range(3))
-    # a smooth run through the stated points
-    for _ in range(3):
-        cx[1:-1] = (cx[:-2] + 2 * cx[1:-1] + cx[2:]) / 4; cz[1:-1] = (cz[:-2] + 2 * cz[1:-1] + cz[2:]) / 4; hw[1:-1] = (hw[:-2] + 2 * hw[1:-1] + hw[2:]) / 4
-    tx, tz = np.gradient(cx), np.gradient(cz)
-    blen = float(np.hypot(np.diff(cx), np.diff(cz)).sum())
-    ln = np.hypot(tx, tz); nx, nz = -tz / ln, tx / ln
-    if nz.mean() < 0:
-        nx, nz = -nx, -nz
-    na = B["across"]
-    grid, lift = [], []
-    for i in range(len(u)):
-        endf = min(1.0, math.sin(math.pi * min(u[i] * 14, 0.5)), math.sin(math.pi * min((1 - u[i]) * 5, 0.5))) if 0 < i < len(u) - 1 else 0.0
-        for j in range(na):
-            v = -1 + 2 * j / (na - 1)
-            grid.append((cx[i] + nx[i] * hw[i] * v, cz[i] + nz[i] * hw[i] * v))
-            # combed hairs: grooves that lean outward as they climb
-            run = u[i] * blen - B["hairsLean"] * v * hw[i]
-            hairs = 0.5 - 0.5 * math.cos(2 * math.pi * run / B["hairsPitchM"])
-            lift.append(endf * ((1 - v ** 4) ** 0.6 - (B["hairsDepthM"] / B["thickM"]) * hairs * (1 - v ** 4)))
-    grid = np.array(grid); lift = np.array(lift)
-    y, ti, bw = first_hit_y(grid, V, stris)
-    ok = ~np.isnan(y)
+    st = np.array(B["sheet"][side], dtype=float)
+    sa = np.abs(st[:, 0] - st[0, 0]); Lb = float(sa[-1]); sg = 1.0 if side == "left" else -1.0
+    na, nal = B["across"], B["along"]
+    al = np.r_[0.0, 0.0, 0.35, 0.9, 1.7, 2.7, 4.0, np.linspace(5.4, Lb - 4.2, nal - 13), Lb - 2.8, Lb - 1.6, Lb - 0.8, Lb - 0.3, Lb, Lb]
+    lo, hi = np.interp(al, sa, st[:, 1]), np.interp(al, sa, st[:, 2])
+    wide = np.maximum(hi - lo, 0.05)
+    wide_f = np.where(al <= B["noseEndFullMm"], np.interp(B["noseEndFullMm"], sa, st[:, 2] - st[:, 1]), wide)
+    f = np.clip(wide_f / B["fullAtWideMm"], 0.0, 1.0)
+    dense = np.linspace(0, Lb, 240)
+    ring = np.r_[np.c_[dense, np.interp(dense, sa, st[:, 1])], np.c_[dense, np.interp(dense, sa, st[:, 2])][::-1]]
+    ring = np.vstack([ring, ring[:1]])
+    rim = np.minimum(B["rimRadiusMm"] * f, 0.3 * wide)
+    pic, hh, under = [], [], []
+    for i in range(len(al)):
+        e = np.r_[0.0, 0.0, 0.12 * rim[i], 0.45 * rim[i], rim[i]]
+        zs = np.r_[lo[i] + e, lo[i] + wide[i] * np.array([0.35, 0.5, 0.65]), (hi[i] - e)[::-1]]
+        dd = seg_dist(np.c_[np.full(na, al[i]), zs], ring)
+        dd[[0, 1, na - 2, na - 1]] = 0.0
+        h = f[i] * B["wallMm"] + np.sqrt(np.maximum(rim[i] ** 2 - (rim[i] - np.minimum(dd, rim[i])) ** 2, 0.0))
+        up = np.clip((dd - rim[i]) / max(wide[i] / 2 - rim[i], 1e-6), 0.0, 1.0)
+        h += f[i] * B["crownMm"] * np.sin(0.5 * math.pi * up)
+        # combed hairs: grooves across the crown that lean outward as they climb
+        run = al[i] * 1e-3 - B["hairsLean"] * (zs - (lo[i] + hi[i]) / 2) * 1e-3
+        h -= f[i] * B["hairsDepthM"] * 1e3 * (0.5 - 0.5 * np.cos(2 * math.pi * run / B["hairsPitchM"])) * up
+        skirt = np.zeros(na, dtype=bool); skirt[[0, na - 1]] = True
+        if i in (0, len(al) - 1):
+            skirt[:] = True
+        pic.extend(np.c_[st[0, 0] + sg * al[i] + np.zeros(na), zs]); hh.extend(np.where(skirt, 0.0, h)); under.extend(skirt)
+    pic = np.array(pic) * 1e-3; hh = np.array(hh) * 1e-3; under = np.array(under)
+    foot = pic + mid_b[[0, 2]]
+    for rnd in range(6):
+        y, ti, bw = first_hit_y(foot, V, btris)
+        ok = ~np.isnan(y)
+        if not ok.all():
+            j_ok = np.where(ok)[0]
+            for i in np.where(~ok)[0]:
+                j = j_ok[np.argmin(np.linalg.norm(foot[j_ok] - foot[i], axis=1))]
+                y[i], ti[i], bw[i] = y[j], ti[j], bw[j]
+        base = (V[btris[ti]] * bw[:, :, None]).sum(1)
+        nrm = (Nb[btris[ti]] * bw[:, :, None]).sum(1); nrm /= np.maximum(np.linalg.norm(nrm, axis=1), 1e-9)[:, None]
+        top = base + nrm * hh[:, None]
+        if rnd == 5:
+            break
+        shown = top + (rest_d[btris[ti]] * bw[:, :, None]).sum(1) - mid_b
+        kk = bD / (shown[:, 1] - bc[1] + bD)
+        want = bc[[0, 2]] + (pic - bc[[0, 2]]) / kk[:, None]
+        foot = foot + (want - shown[:, [0, 2]])
+    miss = float(np.abs(want - shown[:, [0, 2]]).max())
     if not ok.all():
         REC["notes"].append(f"brow {side}: {int((~ok).sum())} points found no skin and sit on the nearest that did")
-        j_ok = np.where(ok)[0]
-        for i in np.where(~ok)[0]:
-            j = j_ok[np.argmin(np.linalg.norm(grid[j_ok] - grid[i], axis=1))]
-            y[i], ti[i], bw[i] = y[j], ti[j], bw[j]
-    base = (V[stris[ti]] * bw[:, :, None]).sum(1)
-    nrm = (N[stris[ti]] * bw[:, :, None]).sum(1); nrm /= np.maximum(np.linalg.norm(nrm, axis=1), 1e-9)[:, None]
-    Pb = base + nrm * (B["thickM"] * lift - 0.0006 * (lift <= 0))[:, None]
-    Pb[:, 0], Pb[:, 2] = np.where(lift > 0, grid[:, 0], Pb[:, 0]), np.where(lift > 0, grid[:, 1], Pb[:, 2])
+    Pb = top - nrm * (B["underSkinMm"] * 1e-3 * under)[:, None]
     fs = []
-    for i in range(len(u) - 1):
+    for i in range(len(al) - 1):
         for j in range(na - 1):
             a = i * na + j
-            q = (a, a + na, a + na + 1, a + 1)
-            fs.append(q)
+            fs.append((a, a + na, a + na + 1, a + 1))
     # wound to face the front
-    q = fs[len(fs) // 2]
+    q = fs[len(fs) // 2 + na // 2]
     if np.cross(Pb[q[1]] - Pb[q[0]], Pb[q[2]] - Pb[q[0]])[1] > 0:
-        fs = [f[::-1] for f in fs]
-    add_part(Pb, fs, "brow", COL["brow"], (ti, bw))
+        fs = [f_[::-1] for f_ in fs]
+    add_part(Pb, fs, "brow", COL["brow"], (bsel[ti], bw))
+    # how far the roll stands off the skin 1.0 mm in from its edge, station by station (both edges)
+    g = hh.reshape(len(al), na) * 1e3; e1 = []
+    for i in range(2, len(al) - 2):
+        e = np.r_[0.0, 0.12 * rim[i], 0.45 * rim[i], rim[i]]
+        for hrow in (g[i, 1:5], g[i, -2:-6:-1]):
+            e1.append(float(np.interp(1.0, e, hrow)) if rim[i] >= 1.0 else float(hrow[-1]))
+    e1 = np.array(e1).reshape(-1, 2); seg = np.gradient(al[2:-2])
+    REC["brows"][side] = {"points": int(len(Pb)), "longMm": round(Lb, 1), "widestMm": round(float(wide.max()), 1), "highestOffSkinMm": round(float(g.max()), 2),
+                          "offSkin1mmInFromTheEdgeMm": {"least": round(float(e1.min()), 2), "median": round(float(np.median(e1)), 2),
+                                                        "shareOfLengthWith2mmOrMore": round(float(seg[(e1.min(1) >= 2.0)].sum() / seg.sum()), 3),
+                                                        "with2mmOrMoreUpToMmFromTheNoseEnd": round(float(al[2:-2][e1.min(1) >= 2.0].max()), 1)},
+                          "wallAtTheEdgeMm": round(float(B["wallMm"]), 2), "rimRadiusMm": round(float(B["rimRadiusMm"]), 2),
+                          "frontCameraMissMm": round(miss * 1e3, 3)}
 lap("brows")
 
 # ------------------------------------------------------------------ under the jaw and the neck
