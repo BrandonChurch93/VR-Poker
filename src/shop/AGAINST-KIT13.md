@@ -125,3 +125,4 @@ See items 8 and 10 above.
 
 - B421 (2): the three answers 1.50 s later are traced (`src/shop/LATE.md`); B429 accepts the cause and rules the mend a commit of its own after the second talk commit, the use's tick carried and not a constant.
 - B421 (3): a bought thing is drawn once, by the shop, at the pose of its entry in `world.things`; the table's draw skips a thing by its own `data.bought`. In work.
+- B421 (3), 9:33 PM MT: in the tree, not yet committed: a model for each bought thing by its `data.bought`, the table's skip behind the mark the shop leaves on the stage's root, `tests/shop.onecopy.test.ts`. The shop's older tests that counted eleven models are being moved to 21 (two dice, three darts), each with a line naming the ruling. No code is pushed until the shop's own test files pass.
