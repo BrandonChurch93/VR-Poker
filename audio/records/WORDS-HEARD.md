@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 563 cut files heard; 532 pass (31 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
+Counts: 564 cut files heard; 533 pass (31 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -71,7 +71,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (532)
+## Passed (533)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -590,6 +590,7 @@ None.
 | `H1.02` | rest9 | Feel better? | Feel better? | not needed | passed |
 | `H1.03` | rest9 | Ow! What did I do... what did I do this time? | Ow! What did I do? What did I do this time? | not needed | passed |
 | `H1.05` | rest9 | Slow. | Slow | not needed | passed |
+| `H1.07` | rest9 | Yeah, yeah, I like you too. Play cards. | Yeah, yeah, I like you too. Play cards! | not needed | passed |
 | `H1.08` | rest9 | We're not there yet. | We're not there yet. | not needed | passed |
 | `H1.09` | rest9 | Thanks, pal, I needed that. | Thanks, pal. I needed that. | not needed | passed |
 | `H1.11` | rest9 | You missed the glass. | You missed the glass. | not needed | passed |

@@ -1,0 +1,500 @@
+{
+ "id": "H1.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "H1.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "H1.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[gruff, waving it off] Yeah, yeah, I like you too. Play cards.",
+ "scene": {
+  "file": "audio/voice/source/H1.07.take1.wav",
+  "start": 0.03,
+  "end": 3.28
+ },
+ "seconds": 3.25,
+ "words": {
+  "start": 0.21,
+  "end": 3.33
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "Y",
+   "start": 0.06,
+   "end": 0.381
+  },
+  {
+   "c": "e",
+   "start": 0.381,
+   "end": 0.401
+  },
+  {
+   "c": "a",
+   "start": 0.401,
+   "end": 0.441
+  },
+  {
+   "c": "h",
+   "start": 0.441,
+   "end": 0.461
+  },
+  {
+   "c": ",",
+   "start": 0.461,
+   "end": 0.461
+  },
+  {
+   "c": " ",
+   "start": 0.461,
+   "end": 0.582
+  },
+  {
+   "c": "y",
+   "start": 0.582,
+   "end": 0.782
+  },
+  {
+   "c": "e",
+   "start": 0.782,
+   "end": 0.823
+  },
+  {
+   "c": "a",
+   "start": 0.823,
+   "end": 0.883
+  },
+  {
+   "c": "h",
+   "start": 0.883,
+   "end": 0.903
+  },
+  {
+   "c": ",",
+   "start": 0.903,
+   "end": 0.903
+  },
+  {
+   "c": " ",
+   "start": 0.903,
+   "end": 1.184
+  },
+  {
+   "c": "I",
+   "start": 1.184,
+   "end": 1.204
+  },
+  {
+   "c": " ",
+   "start": 1.204,
+   "end": 1.324
+  },
+  {
+   "c": "l",
+   "start": 1.324,
+   "end": 1.384
+  },
+  {
+   "c": "i",
+   "start": 1.384,
+   "end": 1.424
+  },
+  {
+   "c": "k",
+   "start": 1.424,
+   "end": 1.465
+  },
+  {
+   "c": "e",
+   "start": 1.465,
+   "end": 1.485
+  },
+  {
+   "c": " ",
+   "start": 1.485,
+   "end": 1.545
+  },
+  {
+   "c": "y",
+   "start": 1.545,
+   "end": 1.605
+  },
+  {
+   "c": "o",
+   "start": 1.605,
+   "end": 1.625
+  },
+  {
+   "c": "u",
+   "start": 1.625,
+   "end": 1.645
+  },
+  {
+   "c": " ",
+   "start": 1.645,
+   "end": 1.785
+  },
+  {
+   "c": "t",
+   "start": 1.785,
+   "end": 1.826
+  },
+  {
+   "c": "o",
+   "start": 1.826,
+   "end": 1.906
+  },
+  {
+   "c": "o",
+   "start": 1.906,
+   "end": 1.946
+  },
+  {
+   "c": ".",
+   "start": 1.946,
+   "end": 1.946
+  },
+  {
+   "c": " ",
+   "start": 1.946,
+   "end": 2.367
+  },
+  {
+   "c": "P",
+   "start": 2.367,
+   "end": 2.387
+  },
+  {
+   "c": "l",
+   "start": 2.387,
+   "end": 2.468
+  },
+  {
+   "c": "a",
+   "start": 2.468,
+   "end": 2.508
+  },
+  {
+   "c": "y",
+   "start": 2.508,
+   "end": 2.528
+  },
+  {
+   "c": " ",
+   "start": 2.528,
+   "end": 2.608
+  },
+  {
+   "c": "c",
+   "start": 2.608,
+   "end": 2.809
+  },
+  {
+   "c": "a",
+   "start": 2.809,
+   "end": 2.849
+  },
+  {
+   "c": "r",
+   "start": 2.849,
+   "end": 2.909
+  },
+  {
+   "c": "d",
+   "start": 2.909,
+   "end": 2.969
+  },
+  {
+   "c": "s",
+   "start": 2.969,
+   "end": 3.009
+  },
+  {
+   "c": ".",
+   "start": 3.009,
+   "end": 3.009
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Yeah,",
+   "start": 0.06,
+   "end": 0.461
+  },
+  {
+   "w": "yeah,",
+   "start": 0.582,
+   "end": 0.903
+  },
+  {
+   "w": "I",
+   "start": 1.184,
+   "end": 1.204
+  },
+  {
+   "w": "like",
+   "start": 1.324,
+   "end": 1.485
+  },
+  {
+   "w": "you",
+   "start": 1.545,
+   "end": 1.645
+  },
+  {
+   "w": "too.",
+   "start": 1.785,
+   "end": 1.946
+  },
+  {
+   "w": "Play",
+   "start": 2.367,
+   "end": 2.528
+  },
+  {
+   "w": "cards.",
+   "start": 2.608,
+   "end": 3.009
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "5c231463b0532555",
+  "sound": {
+   "from": 0.03,
+   "to": 3.15
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "Yeah,",
+    "by": 0.15,
+    "timing": 0.21,
+    "tool": 0.06
+   },
+   "end": {
+    "w": "too.",
+    "by": 0.344,
+    "timing": 2.29,
+    "tool": 1.946
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.197,
+   "end": 0.21
+  },
+  {
+   "c": "Y",
+   "start": 0.21,
+   "end": 0.27
+  },
+  {
+   "c": "e",
+   "start": 0.27,
+   "end": 0.33
+  },
+  {
+   "c": "a",
+   "start": 0.33,
+   "end": 0.39
+  },
+  {
+   "c": "h",
+   "start": 0.39,
+   "end": 0.45
+  },
+  {
+   "c": ",",
+   "start": 0.45,
+   "end": 0.53
+  },
+  {
+   "c": " ",
+   "start": 0.53,
+   "end": 0.61
+  },
+  {
+   "c": "y",
+   "start": 0.61,
+   "end": 0.71
+  },
+  {
+   "c": "e",
+   "start": 0.71,
+   "end": 0.81
+  },
+  {
+   "c": "a",
+   "start": 0.81,
+   "end": 0.91
+  },
+  {
+   "c": "h",
+   "start": 0.91,
+   "end": 1.01
+  },
+  {
+   "c": ",",
+   "start": 1.01,
+   "end": 1.13
+  },
+  {
+   "c": " ",
+   "start": 1.13,
+   "end": 1.25
+  },
+  {
+   "c": "I",
+   "start": 1.25,
+   "end": 1.29
+  },
+  {
+   "c": " ",
+   "start": 1.29,
+   "end": 1.33
+  },
+  {
+   "c": "l",
+   "start": 1.33,
+   "end": 1.37
+  },
+  {
+   "c": "i",
+   "start": 1.37,
+   "end": 1.41
+  },
+  {
+   "c": "k",
+   "start": 1.41,
+   "end": 1.45
+  },
+  {
+   "c": "e",
+   "start": 1.45,
+   "end": 1.49
+  },
+  {
+   "c": " ",
+   "start": 1.49,
+   "end": 1.57
+  },
+  {
+   "c": "y",
+   "start": 1.57,
+   "end": 1.623
+  },
+  {
+   "c": "o",
+   "start": 1.623,
+   "end": 1.677
+  },
+  {
+   "c": "u",
+   "start": 1.677,
+   "end": 1.73
+  },
+  {
+   "c": " ",
+   "start": 1.73,
+   "end": 1.81
+  },
+  {
+   "c": "t",
+   "start": 1.81,
+   "end": 1.97
+  },
+  {
+   "c": "o",
+   "start": 1.97,
+   "end": 2.13
+  },
+  {
+   "c": "o",
+   "start": 2.13,
+   "end": 2.29
+  },
+  {
+   "c": ".",
+   "start": 2.29,
+   "end": 2.33
+  },
+  {
+   "c": " ",
+   "start": 2.33,
+   "end": 2.37
+  },
+  {
+   "c": "P",
+   "start": 2.37,
+   "end": 2.41
+  },
+  {
+   "c": "l",
+   "start": 2.41,
+   "end": 2.45
+  },
+  {
+   "c": "a",
+   "start": 2.45,
+   "end": 2.49
+  },
+  {
+   "c": "y",
+   "start": 2.49,
+   "end": 2.53
+  },
+  {
+   "c": " ",
+   "start": 2.53,
+   "end": 2.61
+  },
+  {
+   "c": "c",
+   "start": 2.61,
+   "end": 2.706
+  },
+  {
+   "c": "a",
+   "start": 2.706,
+   "end": 2.802
+  },
+  {
+   "c": "r",
+   "start": 2.802,
+   "end": 2.898
+  },
+  {
+   "c": "d",
+   "start": 2.898,
+   "end": 2.994
+  },
+  {
+   "c": "s",
+   "start": 2.994,
+   "end": 3.09
+  },
+  {
+   "c": ".",
+   "start": 3.09,
+   "end": 3.33
+  }
+ ]
+}

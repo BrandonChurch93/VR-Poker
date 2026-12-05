@@ -69545,6 +69545,118 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:17 PM MT",
    "file": "out/work/sound/rest-cuts/rest.G5.m02.take1/G5.r01.wav"
+  },
+  "3c78514aaa30bb2b0a526267e34ffdf889e54c1d98d9900abb2237ddedbf8f5e:small.en": {
+   "text": "Yeah, yeah, I like you too. Play cards.",
+   "words": [
+    {
+     "w": "Yeah,",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.856
+    },
+    {
+     "w": "yeah,",
+     "start": 0.76,
+     "end": 0.9,
+     "p": 0.942
+    },
+    {
+     "w": "I",
+     "start": 1.08,
+     "end": 1.28,
+     "p": 0.991
+    },
+    {
+     "w": "like",
+     "start": 1.28,
+     "end": 1.5,
+     "p": 0.998
+    },
+    {
+     "w": "you",
+     "start": 1.5,
+     "end": 1.74,
+     "p": 0.996
+    },
+    {
+     "w": "too.",
+     "start": 1.74,
+     "end": 2.06,
+     "p": 0.76
+    },
+    {
+     "w": "Play",
+     "start": 2.36,
+     "end": 2.54,
+     "p": 0.987
+    },
+    {
+     "w": "cards.",
+     "start": 2.54,
+     "end": 2.9,
+     "p": 0.942
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:18 PM MT",
+   "file": "audio/voice/source/H1.07.take1.wav"
+  },
+  "5c231463b05325551976827b942307b9282435c504defee6d798c9f3998e2e07:small.en": {
+   "text": "Yeah, yeah, I like you too. Play cards!",
+   "words": [
+    {
+     "w": "Yeah,",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.864
+    },
+    {
+     "w": "yeah,",
+     "start": 0.7,
+     "end": 0.86,
+     "p": 0.944
+    },
+    {
+     "w": "I",
+     "start": 1.04,
+     "end": 1.26,
+     "p": 0.989
+    },
+    {
+     "w": "like",
+     "start": 1.26,
+     "end": 1.46,
+     "p": 0.998
+    },
+    {
+     "w": "you",
+     "start": 1.46,
+     "end": 1.72,
+     "p": 0.995
+    },
+    {
+     "w": "too.",
+     "start": 1.72,
+     "end": 2.04,
+     "p": 0.774
+    },
+    {
+     "w": "Play",
+     "start": 2.4,
+     "end": 2.52,
+     "p": 0.986
+    },
+    {
+     "w": "cards!",
+     "start": 2.52,
+     "end": 2.88,
+     "p": 0.94
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:18 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.07.take1/H1.07.wav"
   }
  },
  "rows": {
@@ -97959,6 +98071,58 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:17 PM MT"
+  },
+  "H1.07": {
+   "id": "H1.07",
+   "piece": "rest9",
+   "take": "H1.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Yeah, yeah, I like you too. Play cards.",
+   "cut": {
+    "file": "audio/voice/source/H1.07.take1.wav",
+    "start": 0.03,
+    "end": 3.28
+   },
+   "sha256": "5c231463b0532555",
+   "first": {
+    "model": "small.en",
+    "heard": "Yeah, yeah, I like you too. Play cards!",
+    "pass": true,
+    "want": [
+     "yeah",
+     "yeah",
+     "i",
+     "like",
+     "you",
+     "too",
+     "play",
+     "cards"
+    ],
+    "got": [
+     "yeah",
+     "yeah",
+     "i",
+     "like",
+     "you",
+     "too",
+     "play",
+     "cards"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:18 PM MT"
   }
  }
 }
