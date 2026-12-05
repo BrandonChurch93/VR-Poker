@@ -5,7 +5,7 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { faceStep } from "../core/tick";
 import { lineAt, lineMood } from "./line";
-import { HEAD_NUMBERS_STATED, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick } from "./live";
+import { HEAD_NUMBERS_STATED, LAUGH_SHAKE_PITCH_LID_BY_MAN, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { lookMarkedAt } from "./performance";
 import { restOf } from "./rest";
@@ -73,8 +73,8 @@ export const faceAt = (input: FaceInput): Face => {
       else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
     }
   }
-  // B1133 (2)(b): Vince's laugh mix owns his upper lid during a laugh; don't let laugh-shake headPitch floor it above 0.10.
-  const lidPitch = man === "Vince" && laughSoundActive ? pitch - headPitch : pitch;
+  // B1151 (3): Per-man laugh-shake lid floor flag from live.ts (no man's name in face.ts).
+  const lidPitch = laughSoundActive && !LAUGH_SHAKE_PITCH_LID_BY_MAN[man] ? pitch - headPitch : pitch;
   const pitchLid = lidPitch > 0 ? Math.min(PITCH_LID_MAX, lidPitch * PITCH_LID_PER_RAD) : 0;
 
   // Lids. A blink always goes through, downward head pitch carries the upper lids with the dip (combined by the largest with blinks and laugh lids), and a wide eye gives way to a blink.
