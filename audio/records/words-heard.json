@@ -59669,6 +59669,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:52 PM MT",
    "file": "out/work/sound/rest-cuts/E8.01.take1/E8.01.wav"
+  },
+  "678a084479fbac9f98925e715820c68c8f91c33800757f6cca9f58150b8f74e8:small.en": {
+   "text": "Finally somebody paying me",
+   "words": [
+    {
+     "w": "Finally",
+     "start": 0,
+     "end": 0.72,
+     "p": 0.749
+    },
+    {
+     "w": "somebody",
+     "start": 0.72,
+     "end": 1.58,
+     "p": 0.238
+    },
+    {
+     "w": "paying",
+     "start": 1.58,
+     "end": 2.1,
+     "p": 0.952
+    },
+    {
+     "w": "me",
+     "start": 2.1,
+     "end": 2.42,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:53 PM MT",
+   "file": "audio/voice/source/C10.01.take1.wav"
+  },
+  "6c6c39ee2a36dbd95dd1fa6f66589496fac75b7a6ea10610cdd5188df62f684b:small.en": {
+   "text": "Finally, somebody paying me!",
+   "words": [
+    {
+     "w": "Finally,",
+     "start": 0,
+     "end": 0.7,
+     "p": 0.712
+    },
+    {
+     "w": "somebody",
+     "start": 1.28,
+     "end": 1.56,
+     "p": 0.969
+    },
+    {
+     "w": "paying",
+     "start": 1.56,
+     "end": 2.04,
+     "p": 0.938
+    },
+    {
+     "w": "me!",
+     "start": 2.04,
+     "end": 2.38,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:53 PM MT",
+   "file": "out/work/sound/rest-cuts/C10.01.take1/C10.01.wav"
   }
  },
  "rows": {
@@ -83859,6 +83923,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:52 PM MT"
+  },
+  "C10.01": {
+   "id": "C10.01",
+   "piece": "rest9",
+   "take": "C10.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Finally, somebody paying me.",
+   "cut": {
+    "file": "audio/voice/source/C10.01.take1.wav",
+    "start": 0.03,
+    "end": 2.62
+   },
+   "sha256": "6c6c39ee2a36dbd9",
+   "first": {
+    "model": "small.en",
+    "heard": "Finally, somebody paying me!",
+    "pass": true,
+    "want": [
+     "finally",
+     "somebody",
+     "paying",
+     "me"
+    ],
+    "got": [
+     "finally",
+     "somebody",
+     "paying",
+     "me"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:53 PM MT"
   }
  }
 }

@@ -1,0 +1,208 @@
+{
+ "id": "C10.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "C10.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C10.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, pleased] Finally, somebody paying me.",
+ "scene": {
+  "file": "audio/voice/source/C10.01.take1.wav",
+  "start": 0.03,
+  "end": 2.62
+ },
+ "seconds": 2.59,
+ "words": {
+  "start": 0.21,
+  "end": 2.69
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.187,
+   "end": 0.21
+  },
+  {
+   "c": "F",
+   "start": 0.21,
+   "end": 0.29
+  },
+  {
+   "c": "i",
+   "start": 0.29,
+   "end": 0.37
+  },
+  {
+   "c": "n",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "c": "a",
+   "start": 0.45,
+   "end": 0.53
+  },
+  {
+   "c": "l",
+   "start": 0.53,
+   "end": 0.61
+  },
+  {
+   "c": "l",
+   "start": 0.61,
+   "end": 0.69
+  },
+  {
+   "c": "y",
+   "start": 0.69,
+   "end": 0.77
+  },
+  {
+   "c": ",",
+   "start": 0.77,
+   "end": 1.01
+  },
+  {
+   "c": " ",
+   "start": 1.01,
+   "end": 1.25
+  },
+  {
+   "c": "s",
+   "start": 1.25,
+   "end": 1.31
+  },
+  {
+   "c": "o",
+   "start": 1.31,
+   "end": 1.37
+  },
+  {
+   "c": "m",
+   "start": 1.37,
+   "end": 1.43
+  },
+  {
+   "c": "e",
+   "start": 1.43,
+   "end": 1.49
+  },
+  {
+   "c": "b",
+   "start": 1.49,
+   "end": 1.55
+  },
+  {
+   "c": "o",
+   "start": 1.55,
+   "end": 1.61
+  },
+  {
+   "c": "d",
+   "start": 1.61,
+   "end": 1.67
+  },
+  {
+   "c": "y",
+   "start": 1.67,
+   "end": 1.73
+  },
+  {
+   "c": " ",
+   "start": 1.73,
+   "end": 1.81
+  },
+  {
+   "c": "p",
+   "start": 1.81,
+   "end": 1.89
+  },
+  {
+   "c": "a",
+   "start": 1.89,
+   "end": 1.97
+  },
+  {
+   "c": "y",
+   "start": 1.97,
+   "end": 2.05
+  },
+  {
+   "c": "i",
+   "start": 2.05,
+   "end": 2.103
+  },
+  {
+   "c": "n",
+   "start": 2.103,
+   "end": 2.157
+  },
+  {
+   "c": "g",
+   "start": 2.157,
+   "end": 2.21
+  },
+  {
+   "c": " ",
+   "start": 2.21,
+   "end": 2.33
+  },
+  {
+   "c": "m",
+   "start": 2.33,
+   "end": 2.39
+  },
+  {
+   "c": "e",
+   "start": 2.39,
+   "end": 2.45
+  },
+  {
+   "c": ".",
+   "start": 2.45,
+   "end": 2.69
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Finally,",
+   "start": 0.21,
+   "end": 0.77
+  },
+  {
+   "w": "somebody",
+   "start": 1.25,
+   "end": 1.73
+  },
+  {
+   "w": "paying",
+   "start": 1.81,
+   "end": 2.21
+  },
+  {
+   "w": "me.",
+   "start": 2.33,
+   "end": 2.45
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6c6c39ee2a36dbd9",
+  "sound": {
+   "from": 0.03,
+   "to": 2.47
+  },
+  "firstWordAfterSound": 0.18
+ }
+}
