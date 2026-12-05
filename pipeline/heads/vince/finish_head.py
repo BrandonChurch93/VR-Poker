@@ -452,7 +452,13 @@ bed = np.zeros(len(V))                               # how deep in a groove's be
 #   lip down to the foot is steep and of one width all along; the hood's skin behind the strip is stretched evenly out to
 #   outMm. (Tried first, Dec 5, and dropped: the foot tucked back under the lip. Seen at 4 times the size as a row of
 #   teeth along the fold, the skin's points under the lip lying now near it and now far.) All of it dies out over
-#   endFadeMm at the line's two ends.
+#   endFadeMm at the line's two ends (a pair: the first end and the last by themselves).
+def fold_ends(F, Al, total):
+    """1 along the fold, falling to 0 over endFadeMm at its ends (one number for both, or one for the first end and one for the last)"""
+    e = F["endFadeMm"]; e0, e1 = (e if isinstance(e, list) else (e, e))
+    return smooth(0.0, e0 * 1e-3, Al) * smooth(0.0, e1 * 1e-3, total - Al)
+
+
 def fold_field(xz, pts, mid):
     """signed distance from the line (metres; + on the far side from mid), the unit way of growing s, the place along the line"""
     best = np.full(len(xz), np.inf); S = np.zeros(len(xz)); Dir = np.zeros((len(xz), 2)); Al = np.zeros(len(xz))
@@ -535,7 +541,7 @@ def fold_move(xz, pts, F, lip):
     back = np.where(S <= 0, np.exp(-(S / (F["riseMm"] * 1e-3)) ** 2), 0.0)       # 1 on the line, the fold's foot; 0 on the hood
     s2 = np.where(S <= 0, S, np.where(S < ga, l0 + (l1 - l0) * S / ga, np.interp(S, [ga, so], [l1, so])))
     s2 = np.where(S > so, S, s2)
-    ends = smooth(0.0, F["endFadeMm"] * 1e-3, np.minimum(Al, total - Al))
+    ends = fold_ends(F, Al, total)
     return Dir * ((s2 - S) * ends)[:, None], F["deepMm"] * 1e-3 * back * ends, S, Al, total
 
 
@@ -617,7 +623,7 @@ if FOLDS:
         # the clay is darkest on the fold's floor, which lies on the lid's side of the line
         _b = bk / (F_["deepMm"] * 1e-3)                                  # 1 on the foot, falling as the lid comes forward and toward the fold's ends
         # and a share of it on the hood's lip, which the fold's own shadow reaches (F2: the hood is darker just over the crease)
-        _ends = smooth(0.0, F_["endFadeMm"] * 1e-3, np.minimum(Al_, tot_ - Al_))
+        _ends = fold_ends(F_, Al_, tot_)
         _b = np.maximum(_b, F_.get("lipTint", 0.0) * _ends * np.where(S_ > 0, np.exp(-(S_ / (F_["gatherMm"] * 1e-3)) ** 2), 0.0))
         bed[fi] = np.maximum(bed[fi], _b * min(1.0, g["depth"] / 3.0))
         if "tint" in g:
