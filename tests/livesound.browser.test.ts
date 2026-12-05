@@ -372,6 +372,17 @@ describe("the live player on the browser's own graph, rendered offline", () => {
     await guardWorstCase(0);
   }, 180_000);
 
+  // So that the case cannot change unseen as more voice rows are bought: the list's second and third line by peak
+  // over loudness are tried as the held line too, each a test of its own, each printing its case. With the test
+  // above that is the three lines with the highest peak over loudness, whatever the list holds on the day.
+  it("B74 (b): the same over the list's SECOND line by peak over loudness as the held line", async () => {
+    await guardWorstCase(1);
+  }, 180_000);
+
+  it("B74 (b): the same over the list's THIRD line by peak over loudness as the held line", async () => {
+    await guardWorstCase(2);
+  }, 180_000);
+
   // The case that failed on 5 December 2026 (12:34 AM MT) once a new C6.21 made D1.r01 the list's first line by peak
   // over loudness: its take ends at tick 136 (frame 108,800) while two of the one-shots sound on, and three frames
   // (153,710 to 153,712) stand over mix.truePeakMaxDb in the render's last second, where no tick came and the
