@@ -32134,6 +32134,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:23 AM MT",
    "file": "out/work/sound/rest-cuts/A10.27.take1/A10.27.wav"
+  },
+  "ac6d626d13ddebde604875f560dc810ad5d25d28be7b105464a701e1997706a1:small.en": {
+   "text": "still looking",
+   "words": [
+    {
+     "w": "still",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.245
+    },
+    {
+     "w": "looking",
+     "start": 0.58,
+     "end": 1.04,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:24 AM MT",
+   "file": "audio/voice/source/C11.08.take1.wav"
+  },
+  "13acfd6210320444e69f7c731e5540ac4991762ce16cf99e6cc6f54c848b87e7:small.en": {
+   "text": "Still looking.",
+   "words": [
+    {
+     "w": "Still",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.558
+    },
+    {
+     "w": "looking.",
+     "start": 0.48,
+     "end": 0.86,
+     "p": 0.733
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:24 AM MT",
+   "file": "out/work/sound/rest-cuts/C11.08.take1/C11.08.wav"
   }
  },
  "rows": {
@@ -43033,6 +43073,46 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:23 AM MT"
+  },
+  "C11.08": {
+   "id": "C11.08",
+   "piece": "rest9",
+   "take": "C11.08.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Still looking.",
+   "cut": {
+    "file": "audio/voice/source/C11.08.take1.wav",
+    "start": 0.13,
+    "end": 1.59
+   },
+   "sha256": "13acfd6210320444",
+   "first": {
+    "model": "small.en",
+    "heard": "Still looking.",
+    "pass": true,
+    "want": [
+     "still",
+     "looking"
+    ],
+    "got": [
+     "still",
+     "looking"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:24 AM MT"
   }
  }
 }
