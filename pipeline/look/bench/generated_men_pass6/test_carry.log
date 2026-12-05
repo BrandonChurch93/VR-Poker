@@ -1,0 +1,83 @@
+code commit 8022ba7ee1ea66958c764dbe7d6845aaa753ffba; uncommitted changes: 0 lines; Dec 4, 8:28 PM MT
+== 1 the stand-in, built again
+film: 6133680 bytes  sha256 541a8d2977945d9fafcebaacbfa66c3f972be28b528abf5101215468afc939c8  second build SAME  against repo.hostedFileMaxM
+rough: 3671912 bytes  sha256 de75b1f75355cd71f202f3fcea7f5124c6eb929cccfb31487573c7a67d22cbc8  second build SAME  against repo.hostedFileMax
+rough body, joined: 2 meshes with 2 materials (sal_body 1656, sal_gen_cloth 8232); draws 2 in the main pass, 1 in the lamp's shadow pass onc
+film body: 54967 triangles against the budget of 55038: within
+exit 0
+rough body, joined: 2 meshes with 2 materials (sal_body 1656, sal_gen_cloth 8232); draws 2 in the main pass, 1 in the lamp's shadow pass once the loader reads extras.castShadow; 9888 triangles against 10000: within
+  film (standin) against Pass 2's record: SAME
+  film (standin_unjoined, GEN_JOIN=0) against Pass 2's record: SAME
+  rough (standin_unjoined, GEN_JOIN=0) against Pass 2's record: SAME
+== 2-5 test file test_y (up y)
+  bytes / sha256                                 18,816,344 / 0007ad6b4ed32f49a995ae41803651bdca0df37060e9d5fb8cbfde4d81f7648c
+  own rig: skins, joints, clips                  0, [], 0
+  up axis / toes point to                        +y / +z
+film: 7545092 bytes  sha256 1e9b112fba10f114f7a3787d05908a78cea2e89cd29b4fb5979e1777755e2322  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 2454908
+  film colour: the file's images baked onto a layout made for the thinned mesh, saved as JPEG; images in the file 3: base colour 2048x2048 707,643 bytes; normal 2048x2048 1,140,798 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+rough: 4231344 bytes  sha256 ca220d87842b13dbcd1a39e7a2c24c4cf48261011b3777804a8e918f32bcf9b3  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 5768656
+  rough colour: the file's images baked onto a layout made for the thinned mesh, saved as JPEG; images in the file 3: base colour 1024x1024 267,304 bytes; normal 1024x1024 396,420 bytes; metallicRoughness+occlusion 1024x1024 29,340 bytes
+rough body, joined: 2 meshes with 2 materials (sal_body 1656, sal_gen_cloth 8234); draws 2 in the main pass, 1 in the lamp's shadow pass once the loader reads extras.castShadow; 9890 triangles against 10000: within
+film body: 54997 triangles against the budget of 55038: within
+exit 0
+  film colour off along the surface: points median 0.6 mm, p95 1.41, p99 2.21, 0.00 % over 10 mm, worst 5.1 mm (the 4961 points on seams: 0.00 % over 10 mm, worst 5.1; the 13587 off seams: 0.00 %, worst 3.7); aim (under 1 % over 10 mm, worst under 20 mm) met; triangle middles median 0.54, p95 1.15, worst 6.4; if the layout were lost: median 88.97 mm, 99.8 % over 10 mm
+  rough colour off along the surface: points median 0.94 mm, p95 3.03, p99 5.07, 0.05 % over 10 mm, worst 11.2 mm (the 2037 points on seams: 0.10 % over 10 mm, worst 11.2; the 2229 off seams: 0.00 %, worst 7.7); aim (under 1 % over 10 mm, worst under 20 mm) met; triangle middles median 0.75, p95 1.8, worst 11.8; if the layout were lost: median 89.87 mm, 99.7 % over 10 mm
+== 2-5 test file test_x (up x)
+  bytes / sha256                                 18,816,024 / 450a5b3a0897b5e7cc3dd59dd41b63ea2ea1339165e7aa0f957944ac1616a950
+  own rig: skins, joints, clips                  0, [], 0
+  up axis / toes point to                        +x / +z
+  NOTE  up axis is +x, not +y: the fit turns the file into our frame (turn.py)
+film: 7539900 bytes  sha256 dc3c2bd306a62dcc5113fadfb1a59186bbd0570216383ed2fb5b2ec8af55521f  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 2460100
+  film colour: the file's images baked onto a layout made for the thinned mesh, saved as JPEG; images in the file 3: base colour 2048x2048 699,539 bytes; normal 2048x2048 1,143,714 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+rough: 4231192 bytes  sha256 c1a136c53c4282a85416bf2d4c80a5cde43ae9a589c01d48ae436b1be7dca26f  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 5768808
+  rough colour: the file's images baked onto a layout made for the thinned mesh, saved as JPEG; images in the file 3: base colour 1024x1024 265,410 bytes; normal 1024x1024 398,158 bytes; metallicRoughness+occlusion 1024x1024 29,340 bytes
+rough body, joined: 2 meshes with 2 materials (sal_body 1656, sal_gen_cloth 8234); draws 2 in the main pass, 1 in the lamp's shadow pass once the loader reads extras.castShadow; 9890 triangles against 10000: within
+film body: 54997 triangles against the budget of 55038: within
+exit 0
+PREP turned into our frame: +x up in the file
+  film colour off along the surface: points median 0.59 mm, p95 1.43, p99 2.23, 0.00 % over 10 mm, worst 8.7 mm (the 4961 points on seams: 0.00 % over 10 mm, worst 8.7; the 13587 off seams: 0.00 %, worst 3.1); aim (under 1 % over 10 mm, worst under 20 mm) met; triangle middles median 0.54, p95 1.14, worst 7.0; if the layout were lost: median 89.08 mm, 99.8 % over 10 mm
+  rough colour off along the surface: points median 0.94 mm, p95 3.13, p99 5.15, 0.09 % over 10 mm, worst 13.2 mm (the 2037 points on seams: 0.20 % over 10 mm, worst 13.2; the 2229 off seams: 0.00 %, worst 5.8); aim (under 1 % over 10 mm, worst under 20 mm) met; triangle middles median 0.74, p95 1.82, worst 6.8; if the layout were lost: median 89.87 mm, 99.6 % over 10 mm
+  turn a: +y up, front +z   turn b: +x up, front +z
+  fits: joints differ by at most 0.0199 mm (forearm_L); collar cut by 0.0 mm; widen by 0.000000
+  film: different bytes (7545092 / 7539900); points to the other file's surface: median 0.0 mm, p99 0.026 mm, worst 1.818 mm, 0.004 % over 1 mm
+  rough: different bytes (4231344 / 4231192); points to the other file's surface: median 0.0 mm, p99 0.02 mm, worst 0.023 mm, 0.000 % over 1 mm
+== 2-5 test file test_z (up z)
+  bytes / sha256                                 18,815,832 / 781b45aab660db1cf253c5fab515641d0fc47aac0ae02d5e6ed7304226a5e999
+  own rig: skins, joints, clips                  0, [], 0
+  up axis / toes point to                        +z / -y
+  NOTE  up axis is +z, not +y: the fit turns the file into our frame (turn.py)
+  NOTE  toes point to -y, not +z: the fit turns the file into our frame (turn.py)
+film: 7559596 bytes  sha256 48a703895f8e8b39c5431d7158b584932999eb13843239b425f825d64e128d59  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 2440404
+  film colour: the file's images baked onto a layout made for the thinned mesh, saved as JPEG; images in the file 3: base colour 2048x2048 717,431 bytes; normal 2048x2048 1,151,862 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+rough: 4236348 bytes  sha256 98f379ebfc14a99ab3a6d0abeefaeaf4be492632aac0c83690a0882c32ebfc0d  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 5763652
+  rough colour: the file's images baked onto a layout made for the thinned mesh, saved as JPEG; images in the file 3: base colour 1024x1024 269,622 bytes; normal 1024x1024 395,716 bytes; metallicRoughness+occlusion 1024x1024 29,340 bytes
+rough body, joined: 2 meshes with 2 materials (sal_body 1656, sal_gen_cloth 8234); draws 2 in the main pass, 1 in the lamp's shadow pass once the loader reads extras.castShadow; 9890 triangles against 10000: within
+film body: 54997 triangles against the budget of 55038: within
+exit 0
+PREP turned into our frame: +z up in the file
+  film colour off along the surface: points median 0.58 mm, p95 1.42, p99 2.28, 0.01 % over 10 mm, worst 11.9 mm (the 4763 points on seams: 0.04 % over 10 mm, worst 11.9; the 13663 off seams: 0.00 %, worst 2.9); aim (under 1 % over 10 mm, worst under 20 mm) met; triangle middles median 0.54, p95 1.13, worst 8.7; if the layout were lost: median 88.96 mm, 99.8 % over 10 mm
+  rough colour off along the surface: points median 0.96 mm, p95 3.11, p99 5.23, 0.07 % over 10 mm, worst 17.2 mm (the 2140 points on seams: 0.14 % over 10 mm, worst 17.2; the 2179 off seams: 0.00 %, worst 4.4); aim (under 1 % over 10 mm, worst under 20 mm) met; triangle middles median 0.75, p95 1.91, worst 6.9; if the layout were lost: median 89.86 mm, 99.8 % over 10 mm
+  turn a: +y up, front +z   turn b: +z up, front -y
+  fits: joints differ by at most 0.025 mm (toe_L); collar cut by 0.0 mm; widen by 0.000000
+  film: different bytes (7545092 / 7559596); points to the other file's surface: median 0.0 mm, p99 0.701 mm, worst 18.2 mm, 0.776 % over 1 mm
+  rough: different bytes (4231344 / 4236348); points to the other file's surface: median 0.0001 mm, p99 8.836 mm, worst 28.661 mm, 5.011 % over 1 mm
+== 2-5 test file test_yrig (up y, with a rig of its own)
+  bytes / sha256                                 27,814,844 / ae37f6137a68d82b6941e7482aeb1541828820ba70d77ffecd8869a653afc113
+  own rig: skins, joints, clips                  1, [3], 1
+  up axis / toes point to                        +y / +z
+  NOTE  the file carries its own rig (3 bones, first: Hips, Spine, Head) and 1 clips: recorded here and dropped by the build; the man keeps the game's skeleton and its performances
+film: 7545092 bytes  sha256 1e9b112fba10f114f7a3787d05908a78cea2e89cd29b4fb5979e1777755e2322  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 2454908
+  film colour: the file's images baked onto a layout made for the thinned mesh, saved as JPEG; images in the file 3: base colour 2048x2048 707,643 bytes; normal 2048x2048 1,140,798 bytes; metallicRoughness+occlusion 1024x1024 29,302 bytes
+rough: 4231344 bytes  sha256 ca220d87842b13dbcd1a39e7a2c24c4cf48261011b3777804a8e918f32bcf9b3  second build SAME  against repo.hostedFileMaxMb 10 (10,000,000 bytes): under by 5768656
+  rough colour: the file's images baked onto a layout made for the thinned mesh, saved as JPEG; images in the file 3: base colour 1024x1024 267,304 bytes; normal 1024x1024 396,420 bytes; metallicRoughness+occlusion 1024x1024 29,340 bytes
+rough body, joined: 2 meshes with 2 materials (sal_body 1656, sal_gen_cloth 8234); draws 2 in the main pass, 1 in the lamp's shadow pass once the loader reads extras.castShadow; 9890 triangles against 10000: within
+film body: 54997 triangles against the budget of 55038: within
+exit 0
+PREP dropped the file's own rig: {"armatures": ["deliveredRig"], "boneGroups": 3, "shapeKeys": 0, "clips": 1}
+  film colour off along the surface: points median 0.6 mm, p95 1.41, p99 2.21, 0.00 % over 10 mm, worst 5.1 mm (the 4961 points on seams: 0.00 % over 10 mm, worst 5.1; the 13587 off seams: 0.00 %, worst 3.7); aim (under 1 % over 10 mm, worst under 20 mm) met; triangle middles median 0.54, p95 1.15, worst 6.4; if the layout were lost: median 88.97 mm, 99.8 % over 10 mm
+  rough colour off along the surface: points median 0.94 mm, p95 3.03, p99 5.07, 0.05 % over 10 mm, worst 11.2 mm (the 2037 points on seams: 0.10 % over 10 mm, worst 11.2; the 2229 off seams: 0.00 %, worst 7.7); aim (under 1 % over 10 mm, worst under 20 mm) met; triangle middles median 0.75, p95 1.8, worst 11.8; if the layout were lost: median 89.87 mm, 99.7 % over 10 mm
+  turn a: +y up, front +z   turn b: +y up, front +z
+  fits: joints differ by at most 0.0 mm (root); collar cut by 0.0 mm; widen by 0.000000
+  film: the same bytes
+  rough: the same bytes
+done 8:51 PM MT; records in /tmp/gen/pass6

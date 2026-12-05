@@ -122,6 +122,46 @@ One command runs all of it: `bash pipeline/generated/test_carry.sh`. Its numbers
    in, over the generated suit (so it is in the five-mesh rough files of Passes 2 to 4, which `GEN_JOIN=0` still
    builds to the same bytes). The film tier is not joined and its bytes are unchanged.
 
+## Notes for the next reader: what was found on the stand-in and what was ruled out (lead, B412 2)
+
+So that nobody searches these again. The stand-in is never shipped; no further pass is made on it.
+
+1. The shirt's front panel in the five-mesh rough files of Passes 2 to 4. MEASURED: with the hidden share of a
+   hand-built piece read at its triangles' middles (the old way), the rough shirt's large triangles read 0.238 hidden
+   and the whole front panel stays in the file, over the generated suit; read at points 3 mm apart
+   (`under_ours(fine=True)`) the same piece reads 0.775 hidden and the panel goes. The joined rough build uses the
+   fine reading. `GEN_JOIN=0` still builds the old five-mesh rough file to the same bytes, panel and all: it is kept
+   only so those passes' records can be rebuilt, and is not the build to look at.
+2. The axis is ruled out as a cause of anything. MEASURED (`test_axis.sh`, Pass 5 at `88a59c9d` and again at
+   `8022ba7e`): a test file turned exactly to z up or to x up (`exact_turn.py`: whole quarter turns, no rounding)
+   builds to the SAME bytes as the y-up file, film and rough. The x-up and z-up files of `test_carry.sh` differ
+   from the y-up one only because they are not exact turns of it: their numbers differ in the last digit, the
+   thinning then keeps other corners, 7 corners get other first weights and 55 points get mixed weights. Those 55
+   sit where the jacket's skirt meets the trousers, between the knee (0.27 m) and the hip (0.50 m), with weights of
+   spine_1, hips, thigh and shin mixed by the bind's smoothing; the hand-built meshes have no such points.
+3. The seam's worst places were a fault in the bake, mended at `8022ba7e` (not a tuning of the stand-in, which is
+   not baked: its bytes are unchanged). A texel whose middle lies just off its triangle read the triangle's corner
+   shares clipped at 0; on a sliver triangle that place is up to the sliver's length away. It now reads the nearest
+   place on the triangle (`GEN_RIM_CLIPPED=1` gives the old reading). MEASURED on the test files, worst colour off
+   along the surface, before to after (`pipeline/look/bench/generated_men_pass5/test_carry.log` to
+   `generated_men_pass6/test_carry.log`): y up, film 11.2 to 5.1 mm, joined rough 16.5 to 11.2 mm; x up, film 12.0
+   to 8.7 mm, rough 29.0 to 13.2 mm; z up, rough 22.5 to 17.2 mm, film 11.8 to 11.9 mm (0.1 mm more). Share over 10 mm after: 0.00
+   to 0.01 % film, 0.05 to 0.09 % rough. Those are test files. STATED (lead, B412 2): the aim (under 1 % of points
+   over 10 mm, worst under 20 mm, both tiers) is measured again on the first delivered file and stays open until
+   then.
+4. The ring (lead, B412 3). On the stand-in it stays in the cloth mesh. On a delivered file it sits in whichever of
+   the two meshes keeps the body at 2 draws, and a cut at three times the size from the seat then shows whether it
+   still reads as a ring.
+5. OPEN, to do before a delivered file's rough body is built: the triangle count. `roughBudget` is held against the
+   triangles in the two meshes (9,888 on the stand-in). The share is counted with BOTH passes
+   (`drawlines.mjs`: what the renderer draws; `config/showcase.json`, `budgets.rough.shares`), and the cloth mesh
+   casts, so it is drawn twice: MEASURED 18,120 on the stand-in (9,888 + 8,232), over 10,000 by 8,120. The sum to
+   hold is 2 x (the mesh that casts) + (the mesh that does not) under 10,000. Two ways: ask the generated cloth for
+   about 2,100 triangles with the shirt, tie and ring still in it; or put the shirt, tie and ring into the skin mesh
+   as painted corners (the way `tools/sal_rough_pack.mjs` on `agent/scene-sal-body` and
+   `pipeline/blender/rough_pack.mjs` on `agent/rough-bodies` do), which leaves the generated cloth about 3,170.
+   Not done on the stand-in (no further pass on it).
+
 ## What is not built yet (said before the file comes)
 
 1. Vince and Donnie on their own base. MEASURED: Sal's stand-in pushed through Vince's and Donnie's base files as a
