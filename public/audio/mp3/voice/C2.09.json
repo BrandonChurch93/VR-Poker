@@ -1,0 +1,361 @@
+{
+ "id": "C2.09",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "C2.09",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C2.09.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[coaxing, unhurried, then abrupt] Little more... little more... I'll say when. When!",
+ "scene": {
+  "file": "audio/voice/source/C2.09.take1.wav",
+  "start": 0.09,
+  "end": 4.93
+ },
+ "seconds": 4.84,
+ "words": {
+  "start": 0.15,
+  "end": 4.95
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "L",
+   "start": 0.141,
+   "end": 0.181
+  },
+  {
+   "c": "i",
+   "start": 0.181,
+   "end": 0.221
+  },
+  {
+   "c": "t",
+   "start": 0.221,
+   "end": 0.281
+  },
+  {
+   "c": "t",
+   "start": 0.281,
+   "end": 0.321
+  },
+  {
+   "c": "l",
+   "start": 0.321,
+   "end": 0.341
+  },
+  {
+   "c": "e",
+   "start": 0.341,
+   "end": 0.361
+  },
+  {
+   "c": " ",
+   "start": 0.361,
+   "end": 0.442
+  },
+  {
+   "c": "m",
+   "start": 0.442,
+   "end": 0.723
+  },
+  {
+   "c": "o",
+   "start": 0.723,
+   "end": 0.783
+  },
+  {
+   "c": "r",
+   "start": 0.783,
+   "end": 0.843
+  },
+  {
+   "c": "e",
+   "start": 0.843,
+   "end": 0.904
+  },
+  {
+   "c": ".",
+   "start": 0.904,
+   "end": 0.904
+  },
+  {
+   "c": ".",
+   "start": 0.904,
+   "end": 0.904
+  },
+  {
+   "c": ".",
+   "start": 0.904,
+   "end": 0.904
+  },
+  {
+   "c": " ",
+   "start": 0.904,
+   "end": 1.587
+  },
+  {
+   "c": "l",
+   "start": 1.587,
+   "end": 1.627
+  },
+  {
+   "c": "i",
+   "start": 1.627,
+   "end": 1.647
+  },
+  {
+   "c": "t",
+   "start": 1.647,
+   "end": 1.707
+  },
+  {
+   "c": "t",
+   "start": 1.707,
+   "end": 1.747
+  },
+  {
+   "c": "l",
+   "start": 1.747,
+   "end": 1.787
+  },
+  {
+   "c": "e",
+   "start": 1.787,
+   "end": 1.807
+  },
+  {
+   "c": " ",
+   "start": 1.807,
+   "end": 1.868
+  },
+  {
+   "c": "m",
+   "start": 1.868,
+   "end": 2.129
+  },
+  {
+   "c": "o",
+   "start": 2.129,
+   "end": 2.189
+  },
+  {
+   "c": "r",
+   "start": 2.189,
+   "end": 2.249
+  },
+  {
+   "c": "e",
+   "start": 2.249,
+   "end": 2.269
+  },
+  {
+   "c": ".",
+   "start": 2.269,
+   "end": 2.269
+  },
+  {
+   "c": ".",
+   "start": 2.269,
+   "end": 2.269
+  },
+  {
+   "c": ".",
+   "start": 2.269,
+   "end": 2.269
+  },
+  {
+   "c": " ",
+   "start": 2.269,
+   "end": 3.073
+  },
+  {
+   "c": "I",
+   "start": 3.073,
+   "end": 3.113
+  },
+  {
+   "c": "'",
+   "start": 3.113,
+   "end": 3.153
+  },
+  {
+   "c": "l",
+   "start": 3.153,
+   "end": 3.213
+  },
+  {
+   "c": "l",
+   "start": 3.213,
+   "end": 3.253
+  },
+  {
+   "c": " ",
+   "start": 3.253,
+   "end": 3.334
+  },
+  {
+   "c": "s",
+   "start": 3.334,
+   "end": 3.454
+  },
+  {
+   "c": "a",
+   "start": 3.454,
+   "end": 3.494
+  },
+  {
+   "c": "y",
+   "start": 3.494,
+   "end": 3.515
+  },
+  {
+   "c": " ",
+   "start": 3.515,
+   "end": 3.655
+  },
+  {
+   "c": "w",
+   "start": 3.655,
+   "end": 3.675
+  },
+  {
+   "c": "h",
+   "start": 3.675,
+   "end": 3.796
+  },
+  {
+   "c": "e",
+   "start": 3.796,
+   "end": 3.816
+  },
+  {
+   "c": "n",
+   "start": 3.816,
+   "end": 3.856
+  },
+  {
+   "c": ".",
+   "start": 3.856,
+   "end": 3.856
+  },
+  {
+   "c": " ",
+   "start": 3.856,
+   "end": 4.378
+  },
+  {
+   "c": "W",
+   "start": 4.378,
+   "end": 4.398
+  },
+  {
+   "c": "h",
+   "start": 4.398,
+   "end": 4.539
+  },
+  {
+   "c": "e",
+   "start": 4.539,
+   "end": 4.659
+  },
+  {
+   "c": "n",
+   "start": 4.659,
+   "end": 4.72
+  },
+  {
+   "c": "!",
+   "start": 4.72,
+   "end": 4.72
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Little",
+   "start": 0.141,
+   "end": 0.361
+  },
+  {
+   "w": "more...",
+   "start": 0.442,
+   "end": 0.904
+  },
+  {
+   "w": "little",
+   "start": 1.587,
+   "end": 1.807
+  },
+  {
+   "w": "more...",
+   "start": 1.868,
+   "end": 2.269
+  },
+  {
+   "w": "I'll",
+   "start": 3.073,
+   "end": 3.253
+  },
+  {
+   "w": "say",
+   "start": 3.334,
+   "end": 3.515
+  },
+  {
+   "w": "when.",
+   "start": 3.655,
+   "end": 3.856
+  },
+  {
+   "w": "When!",
+   "start": 4.378,
+   "end": 4.72
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ba2f5f12878d0dbc",
+  "sound": {
+   "from": 0.03,
+   "to": 4.72
+  },
+  "firstWordAfterSound": 0.111,
+  "movedBy": {
+   "start": {
+    "w": "more...",
+    "by": 0.242,
+    "timing": 2.11,
+    "tool": 1.868
+   },
+   "end": {
+    "w": "more...",
+    "by": 0.206,
+    "timing": 1.11,
+    "tool": 0.904
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "When!",
+    "edge": "end",
+    "from": 4.74,
+    "to": 4.72
+   }
+  ]
+ }
+}

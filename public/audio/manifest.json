@@ -13401,6 +13401,74 @@
     ]
    }
   },
+  "C2.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C2.09",
+     "seconds": 4.84,
+     "loop": null,
+     "lufs": -18,
+     "peakDb": -1.8,
+     "index": 0,
+     "id": "C2.09",
+     "take": 1,
+     "source": "audio/voice/cuts/C2.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 4.72
+    },
+    "firstWordAfterSound": 0.111,
+    "words": [
+     {
+      "w": "Little",
+      "start": 0.141,
+      "end": 0.361
+     },
+     {
+      "w": "more...",
+      "start": 0.442,
+      "end": 0.904
+     },
+     {
+      "w": "little",
+      "start": 1.587,
+      "end": 1.807
+     },
+     {
+      "w": "more...",
+      "start": 1.868,
+      "end": 2.269
+     },
+     {
+      "w": "I'll",
+      "start": 3.073,
+      "end": 3.253
+     },
+     {
+      "w": "say",
+      "start": 3.334,
+      "end": 3.515
+     },
+     {
+      "w": "when.",
+      "start": 3.655,
+      "end": 3.856
+     },
+     {
+      "w": "When!",
+      "start": 4.378,
+      "end": 4.72
+     }
+    ]
+   }
+  },
   "C2.10": {
    "kind": "line",
    "pieces": [
@@ -29581,6 +29649,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool placed 6 of 7 words; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+   ]
+  },
+  {
+   "row": "C2.09",
+   "id": "C2.09",
+   "piece": "C2.09",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Little\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -69377,6 +69454,126 @@
     },
     "listenFirst": [
      "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool placed 6 of 7 words; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+    ]
+   },
+   {
+    "id": "C2.09",
+    "piece": "C2.09",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C2.09.wav",
+    "gainDb": 0,
+    "seconds": 4.84,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 4.72
+     },
+     "firstWordAfterSound": 0.111,
+     "movedBy": {
+      "start": {
+       "w": "more...",
+       "by": 0.242,
+       "timing": 2.11,
+       "tool": 1.868
+      },
+      "end": {
+       "w": "more...",
+       "by": 0.206,
+       "timing": 1.11,
+       "tool": 0.904
+      }
+     },
+     "words": [
+      {
+       "w": "Little",
+       "start": 0.141,
+       "end": 0.361
+      },
+      {
+       "w": "more...",
+       "start": 0.442,
+       "end": 0.904
+      },
+      {
+       "w": "little",
+       "start": 1.587,
+       "end": 1.807
+      },
+      {
+       "w": "more...",
+       "start": 1.868,
+       "end": 2.269
+      },
+      {
+       "w": "I'll",
+       "start": 3.073,
+       "end": 3.253
+      },
+      {
+       "w": "say",
+       "start": 3.334,
+       "end": 3.515
+      },
+      {
+       "w": "when.",
+       "start": 3.655,
+       "end": 3.856
+      },
+      {
+       "w": "When!",
+       "start": 4.378,
+       "end": 4.72
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C2.09.ogg",
+      "bytes": 40912,
+      "sha256": "0b9ae28ea71bac48",
+      "seconds": 4.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 232320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.840 s on disk against 4.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -1.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18,
+      "timing": "public/audio/opus/voice/C2.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C2.09.mp3",
+      "bytes": 39188,
+      "sha256": "df8caa8f30530ee2",
+      "seconds": 4.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 232320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.840 s on disk against 4.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -1.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.3,
+      "timing": "public/audio/mp3/voice/C2.09.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Little\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

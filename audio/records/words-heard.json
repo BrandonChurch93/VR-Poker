@@ -55867,6 +55867,118 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:13 PM MT",
    "file": "out/work/sound/rest-cuts/G3.10.take1/G3.10.wav"
+  },
+  "07f380a2382c5d4a062508ebb2fef9a4d533b3d86880e0106ab68dae0c7f70fe:small.en": {
+   "text": "Little more. Little more. I'll say when. When!",
+   "words": [
+    {
+     "w": "Little",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.619
+    },
+    {
+     "w": "more.",
+     "start": 0.38,
+     "end": 1,
+     "p": 0.965
+    },
+    {
+     "w": "Little",
+     "start": 1.66,
+     "end": 1.78,
+     "p": 0.94
+    },
+    {
+     "w": "more.",
+     "start": 1.78,
+     "end": 2.32,
+     "p": 0.98
+    },
+    {
+     "w": "I'll",
+     "start": 3.02,
+     "end": 3.32,
+     "p": 0.981
+    },
+    {
+     "w": "say",
+     "start": 3.32,
+     "end": 3.58,
+     "p": 0.996
+    },
+    {
+     "w": "when.",
+     "start": 3.58,
+     "end": 3.94,
+     "p": 0.809
+    },
+    {
+     "w": "When!",
+     "start": 4.48,
+     "end": 4.64,
+     "p": 0.516
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:14 PM MT",
+   "file": "audio/voice/source/C2.09.take1.wav"
+  },
+  "ba2f5f12878d0dbc6bba40ed34a30ed7131bdde1d31b50bb25a804a5b66683dc:small.en": {
+   "text": "Little more, little more, I'll say when, when!",
+   "words": [
+    {
+     "w": "Little",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.716
+    },
+    {
+     "w": "more,",
+     "start": 0.28,
+     "end": 0.9,
+     "p": 0.971
+    },
+    {
+     "w": "little",
+     "start": 1.56,
+     "end": 1.68,
+     "p": 0.937
+    },
+    {
+     "w": "more,",
+     "start": 1.68,
+     "end": 2.34,
+     "p": 0.998
+    },
+    {
+     "w": "I'll",
+     "start": 3.02,
+     "end": 3.22,
+     "p": 0.977
+    },
+    {
+     "w": "say",
+     "start": 3.22,
+     "end": 3.5,
+     "p": 0.997
+    },
+    {
+     "w": "when,",
+     "start": 3.5,
+     "end": 3.86,
+     "p": 0.882
+    },
+    {
+     "w": "when!",
+     "start": 4.3,
+     "end": 4.56,
+     "p": 0.846
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:14 PM MT",
+   "file": "out/work/sound/rest-cuts/C2.09.take1/C2.09.wav"
   }
  },
  "rows": {
@@ -78124,6 +78236,58 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:13 PM MT"
+  },
+  "C2.09": {
+   "id": "C2.09",
+   "piece": "rest9",
+   "take": "C2.09.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Little more... little more... I'll say when. When!",
+   "cut": {
+    "file": "audio/voice/source/C2.09.take1.wav",
+    "start": 0.09,
+    "end": 4.93
+   },
+   "sha256": "ba2f5f12878d0dbc",
+   "first": {
+    "model": "small.en",
+    "heard": "Little more, little more, I'll say when, when!",
+    "pass": true,
+    "want": [
+     "little",
+     "more",
+     "little",
+     "more",
+     "ill",
+     "say",
+     "when",
+     "when"
+    ],
+    "got": [
+     "little",
+     "more",
+     "little",
+     "more",
+     "ill",
+     "say",
+     "when",
+     "when"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:14 PM MT"
   }
  }
 }
