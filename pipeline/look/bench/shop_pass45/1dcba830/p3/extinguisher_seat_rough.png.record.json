@@ -1,0 +1,130 @@
+{
+  "made": "Dec 5, 2026, 8:49 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "1dcba830ab9a7985c61e984828c014e196f23191",
+  "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the shop from the seat: seat",
+  "tier": "rough",
+  "samples": 4,
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "name": "1280x720"
+  },
+  "seed": 1987,
+  "preset": "shop.extinguisher",
+  "frame": 560,
+  "takeSha256": "84695c6484ffbe36109fd2b4f01f7976ae0c4360425fef57fc96cb6f2b2be426",
+  "view": "room.v1",
+  "drawSeconds": 16.92086084,
+  "stats": {
+    "calls": 121,
+    "triangles": 205878,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 86,
+    "textures": 122,
+    "programs": 71,
+    "perSample": {
+      "calls": 119,
+      "triangles": 205874
+    }
+  },
+  "shop": {
+    "meshes": [
+      {
+        "mesh": "shop.house-card.lit",
+        "thing": "",
+        "underThings": false,
+        "seen": true,
+        "castShadow": false,
+        "receiveShadow": true,
+        "materials": 1,
+        "material": {
+          "type": "MeshStandardMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": true,
+          "roughnessMap": false,
+          "vertexColors": true
+        },
+        "groups": 0,
+        "triangles": 12
+      },
+      {
+        "mesh": "shop.prop.extinguisher.rough",
+        "thing": "bought.1",
+        "underThings": true,
+        "seen": true,
+        "castShadow": false,
+        "receiveShadow": true,
+        "materials": 1,
+        "material": {
+          "type": "MeshStandardMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": true,
+          "roughnessMap": true,
+          "vertexColors": true
+        },
+        "groups": 0,
+        "triangles": 698
+      },
+      {
+        "mesh": "shop.things.shadow",
+        "thing": "",
+        "underThings": false,
+        "seen": true,
+        "castShadow": true,
+        "receiveShadow": false,
+        "materials": 1,
+        "material": {
+          "type": "MeshBasicMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": false,
+          "roughnessMap": false,
+          "vertexColors": false
+        },
+        "groups": 0,
+        "triangles": 698
+      }
+    ],
+    "card": {
+      "at": [
+        0,
+        0.766,
+        0.24
+      ],
+      "size": [
+        0.1899999976158142,
+        0.0015999999595806003,
+        0.125
+      ]
+    },
+    "things": {
+      "shapes": 1,
+      "at": [
+        0.22000000000000003,
+        0.93,
+        0.13
+      ],
+      "size": [
+        0.12501678350608184,
+        0.3800000000000001,
+        0.08996426365092615
+      ]
+    }
+  }
+}
