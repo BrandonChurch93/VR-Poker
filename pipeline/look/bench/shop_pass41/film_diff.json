@@ -1,0 +1,20 @@
+{
+ "shop_card_3x_film.png": {
+  "size": [
+   2720,
+   1530
+  ],
+  "pixels": 4161600,
+  "differ": 0,
+  "largestStep": 0
+ },
+ "shop_seat_film.png": {
+  "size": [
+   2720,
+   1530
+  ],
+  "pixels": 4161600,
+  "differ": 0,
+  "largestStep": 0
+ }
+}

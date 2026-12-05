@@ -411,6 +411,8 @@ export interface ThingDone extends Base {
   readonly kind: "thing_done";
   readonly name: string;
   readonly man: ManName | null;
+  /** The tick the thing happened on, where the game was given it later than that (see PlayerInput, `thing`). Left out where it is this event's own tick. */
+  readonly happenedTick?: number;
 }
 
 /** Money that leaves the player's pile outside a hand: a thing bought from Sal, or money thrown at a man. */
