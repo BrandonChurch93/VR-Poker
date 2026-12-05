@@ -85,6 +85,9 @@ def pchip(xs, ys):
     return f
 
 
+PAD_FWD = {}        # eye.sidePads: how far forward the last call of eye_forms brought each point, mm
+
+
 def smooth01(t):
     t = np.clip(t, 0.0, 1.0)
     return t * t * (3 - 2 * t)
@@ -266,6 +269,7 @@ def make_warp(T):
         eye, mirrored on the other), a ridge (outMm > 0) or a groove (outMm < 0) of that width."""
         e = D["eye"]
         out = np.array(P, float)
+        pad0 = None
         for sgn in (1.0, -1.0):
             c2 = np.array([sgn * 32 * S, EYE_BACK, 0.0])
             u = P - c2
@@ -297,6 +301,8 @@ def make_warp(T):
                     wv = wv * smooth01(along / fe) * smooth01((run - along) / fe)
                 amt += fo["outMm"] * wv * smooth01((hs - 0.6) / 1.0) * (1 - smooth01((hs - fo.get("withinMm", 22.0)) / 8.0))
             out[sel] += n[sel] * (amt * smooth01((-u[sel, 1] + 6.0) / 8.0))[:, None]
+            if pad0 is None:
+                pad0 = out[:, 1].copy()
             for sp in e.get("sidePads", []):
                 # the skin beside the eye toward the temple stands forward: seen from the side (P3) the lids and the
                 # skin behind the eye hide the white, which a ball this wide otherwise shows as a wedge behind the
@@ -307,6 +313,7 @@ def make_warp(T):
                     smooth01((P[sel, 2] - sp["lowMm"]) / sp["upDownFadeMm"] + 1) * (1 - smooth01((P[sel, 2] - sp["highMm"]) / sp["upDownFadeMm"])) * \
                     smooth01((hs - sp["offBallFromMm"]) / sp["offBallOverMm"]) * smooth01((-u[sel, 1] + 6.0) / 8.0)
                 out[sel, 1] -= np.minimum(sp["share"] * np.maximum(behind - sp["keepBehindMm"], 0.0), sp["mostMm"]) * w
+        PAD_FWD["mm"] = pad0 - out[:, 1] if len(e.get("sidePads", [])) else np.zeros(len(out))
         return out
 
     P1 = p1(V)
@@ -518,6 +525,7 @@ def build_core(T):
     keep = np.where((part != "eye_L") & (part != "eye_R"))[0]
     remap = -np.ones(len(V), int); remap[keep] = np.arange(len(keep))
     P = warp(V[keep])
+    pad_fwd = PAD_FWD["mm"].copy()          # how far forward eye.sidePads brought each point (the lids below read the rim by distance from the ball without it)
     PW = warp.flat(V[keep])             # the rest face without the forms round the eye: what a shape's move is taken from
     part_k = part[keep]
     polys = [tuple(int(remap[i]) for i in p) for p in T["polys"] if all(remap[i] >= 0 for i in p)]
@@ -711,7 +719,8 @@ def build_core(T):
         d = shapes[nm]
         reg = skin_i[(np.linalg.norm(P[skin_i] - c, axis=1) < 1.6 * R_EYE) & (P[skin_i, 1] < c[1])]
         # the corners of the opening: the ends, along x, of the skin the template's blink moves by a millimetre or more
-        rim = reg[(d[reg, 2] < -1.0) & (np.linalg.norm(P[reg] - c, axis=1) < R_EYE + 5.0)]
+        off = lambda idx: np.linalg.norm(P[idx] + pad_fwd[idx, None] * np.array([0.0, 1.0, 0.0]) - c, axis=1)     # from the ball's middle, eye.sidePads left out
+        rim = reg[(d[reg, 2] < -1.0) & (off(reg) < R_EYE + 5.0)]
         ci, co = rim[np.argmin(P[rim, 0])], rim[np.argmax(P[rim, 0])]
         x0, x1 = P[ci, 0], P[co, 0]
         mid = lambda x: P[ci, 2] + (P[co, 2] - P[ci, 2]) * (x - x0) / (x1 - x0)
@@ -729,7 +738,7 @@ def build_core(T):
             for j, x in enumerate(xs):
                 u = idx[np.abs(P[idx, 0] - x) < ld["colHalfMm"]]
                 if near is not None and len(u):
-                    u = u[np.linalg.norm(P[u] - c, axis=1) < near]
+                    u = u[off(u) < near]
                 if len(u):
                     out[j] = Q[u, 2].min() if low else Q[u, 2].max()
             okc = ~np.isnan(out)
@@ -764,7 +773,7 @@ def build_core(T):
         Qs = P + d
         rs_ = np.full(len(xs), np.nan)
         for j, x in enumerate(xs):
-            u = up[(np.abs(Qs[up, 0] - x) < 1.2) & (np.linalg.norm(P[up] - c, axis=1) < R_EYE + 6.0)]
+            u = up[(np.abs(Qs[up, 0] - x) < 1.2) & (off(up) < R_EYE + 6.0)]
             if len(u):
                 e_ = u[Qs[u, 2] < Qs[u, 2].min() + ld["tuckMm"] + 1.5]
                 rs_[j] = np.linalg.norm(Qs[e_] - c, axis=1).max()
