@@ -970,6 +970,18 @@ def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
     Wk = np.exp(-0.5 * ((u[:, None] - cen[None, :]) / sig) ** 2) if K > 1 else np.ones((len(V), 1))
     Wk /= Wk.sum(1, keepdims=True)
     Wfit = np.exp(-0.5 * ((u[:, None] - cen[None, :]) / (sig * f.get("fitWide", 1.0))) ** 2) if K > 1 else np.ones((len(V), 1))
+    # the mix: hair is rooted in the skin. The row of points along the upper edge of the piece (under the nose) goes
+    # with the skin beneath it point by point; the free edge that hangs over the lip goes with the stiff lengths;
+    # between the two the share stuck to the skin falls off smoothly. Only over the upper lip: the ends that hang
+    # past the corners of the mouth have no root in the skin behind them, which drops with the jaw.
+    rooted = np.zeros(len(V))
+    if "root" in f:
+        ro = f["root"]
+        up = np.linspace(-1, 1, nv)[np.arange(len(V)) % nv] * np.where(np.arange(len(V)) // per == 0, 1.0, -1.0)
+        across = smooth01((up - ro["freeAt"]) / (ro["rootAt"] - ro["freeAt"])) ** ro.get("power", 1.0)
+        on_lip = smooth01((f["steerHalfSpanMm"] + ro.get("pastCornersMm", 0.0) - np.abs(under[:, 0])) / ro["fadeAtCornersMm"]) * \
+            smooth01((under[:, 2] - D["mouthLineMm"] - f["steerAboveMouthMm"]) / ro["fadeAtLipEdgeMm"])
+        rooted = ro["share"] * (np.ones(len(V)) if ro.get("everywhere") else across * on_lip)
     out = {}
     for name, d in core["shapes"].items():
         g = (d[tri] * w[:, :, None]).sum(1)
@@ -986,7 +998,7 @@ def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
             sgn = np.sign(np.linalg.det(Vt.T @ U.T))
             R = Vt.T @ np.diag([1, 1, sgn]) @ U.T
             X += Wk[:, k][:, None] * ((V - a) @ R.T + b)
-        o = X - V
+        o = (1 - rooted[:, None]) * (X - V) + rooted[:, None] * g
         o[np.linalg.norm(o, axis=1) < floor] = 0
         if np.abs(o).max() > 0:
             out[name] = o
@@ -1734,7 +1746,7 @@ def main():
             record["mustacheStretch"] = stretch_of(m["V"], mt, full, st["stretchedOver"], st["squeezedUnder"])
             np.savez_compressed(os.path.join(out_dir, "core.npz"), P=core["P"], part=core["part"].astype(str), tris=skin.tris,
                                 names=np.array(core["names"]), shapes=np.stack([core["shapes"][n] for n in core["names"]]).astype(np.float32),
-                                eyeC=core["eyeC"], mustV=m["V"], mustTri=np.array([b[0] for b in m["binds"]]), mustW=np.array([b[1] for b in m["binds"]]),
+                                eyeC=core["eyeC"], mustV=m["V"], mustTri=np.array([b[0] for b in m["binds"]]), mustW=np.array([b[1] for b in m["binds"]]), mustShapes=np.stack([full[n] for n in core["names"]]).astype(np.float32),
                                 polys=np.array([p + (-1,) * (4 - len(p)) for p in core["polys"]]))
     json.dump(record, open(os.path.join(out_dir, "build_record.json"), "w"), indent=1)
     print("BUILD_RECORD", json.dumps({k: record[k] for k in ("fitted", "names", "film", "rough")}))
