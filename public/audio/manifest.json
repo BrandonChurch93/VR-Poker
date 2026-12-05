@@ -30297,6 +30297,200 @@
     ]
    }
   },
+  "G4.12": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G4.12",
+     "seconds": 3.5,
+     "loop": null,
+     "lufs": -16.3,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "G4.12",
+     "take": 1,
+     "source": "audio/voice/cuts/G4.12.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 3.38
+    },
+    "firstWordAfterSound": 0.081,
+    "words": [
+     {
+      "w": "That",
+      "start": 0.101,
+      "end": 0.322
+     },
+     {
+      "w": "is",
+      "start": 0.523,
+      "end": 0.583
+     },
+     {
+      "w": "a",
+      "start": 0.724,
+      "end": 0.744
+     },
+     {
+      "w": "road",
+      "start": 0.885,
+      "end": 1.187
+     },
+     {
+      "w": "flare!",
+      "start": 1.328,
+      "end": 1.73
+     },
+     {
+      "w": "You",
+      "start": 2.112,
+      "end": 2.193
+     },
+     {
+      "w": "see",
+      "start": 2.273,
+      "end": 2.394
+     },
+     {
+      "w": "a",
+      "start": 2.494,
+      "end": 2.514
+     },
+     {
+      "w": "road",
+      "start": 2.595,
+      "end": 2.856
+     },
+     {
+      "w": "in",
+      "start": 2.937,
+      "end": 2.977
+     },
+     {
+      "w": "here?",
+      "start": 3.057,
+      "end": 3.38
+     }
+    ]
+   }
+  },
+  "G4.13": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G4.13",
+     "seconds": 2.69,
+     "loop": null,
+     "lufs": -23,
+     "peakDb": -7.5,
+     "index": 0,
+     "id": "G4.13",
+     "take": 1,
+     "source": "audio/voice/cuts/G4.13.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.01,
+     "to": 2.59
+    },
+    "firstWordAfterSound": 0.11,
+    "words": [
+     {
+      "w": "Everybody",
+      "start": 0.12,
+      "end": 0.542
+     },
+     {
+      "w": "looks",
+      "start": 0.622,
+      "end": 0.843
+     },
+     {
+      "w": "so",
+      "start": 1.004,
+      "end": 1.164
+     },
+     {
+      "w": "cool",
+      "start": 1.465,
+      "end": 1.867
+     },
+     {
+      "w": "right",
+      "start": 1.947,
+      "end": 2.128
+     },
+     {
+      "w": "now.",
+      "start": 2.208,
+      "end": 2.429
+     }
+    ]
+   }
+  },
+  "G4.14": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G4.14",
+     "seconds": 1.97,
+     "loop": null,
+     "lufs": -16.3,
+     "peakDb": -1.1,
+     "index": 0,
+     "id": "G4.14",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/G4.14.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.85
+    },
+    "firstWordAfterSound": 0.171,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.201,
+      "end": 0.221
+     },
+     {
+      "w": "can't",
+      "start": 0.362,
+      "end": 0.603
+     },
+     {
+      "w": "see",
+      "start": 0.683,
+      "end": 0.844
+     },
+     {
+      "w": "my",
+      "start": 0.925,
+      "end": 1.005
+     },
+     {
+      "w": "cards.",
+      "start": 1.166,
+      "end": 1.668
+     }
+    ]
+   }
+  },
   "G4.15": {
    "kind": "line",
    "pieces": [
@@ -34734,6 +34928,24 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Not\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G4.13",
+   "id": "G4.13",
+   "piece": "rest.G4.m08",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Everybody\" starts at 0.12 s, the file sounds from 0.01 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G4.14",
+   "id": "G4.14",
+   "piece": "rest.G4.m08",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.201 s, the file sounds from 0.03 s, 0.171 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -105625,6 +105837,353 @@
       "timing": "public/audio/mp3/voice/G4.09.json"
      }
     }
+   },
+   {
+    "id": "G4.12",
+    "piece": "rest.G4.m08",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G4.12.wav",
+    "gainDb": 0,
+    "seconds": 3.5,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 3.38
+     },
+     "firstWordAfterSound": 0.081,
+     "movedBy": {
+      "start": {
+       "w": "road",
+       "by": 0.155,
+       "timing": 1.04,
+       "tool": 0.885
+      },
+      "end": {
+       "w": "a",
+       "by": 0.096,
+       "timing": 0.84,
+       "tool": 0.744
+      }
+     },
+     "words": [
+      {
+       "w": "That",
+       "start": 0.101,
+       "end": 0.322
+      },
+      {
+       "w": "is",
+       "start": 0.523,
+       "end": 0.583
+      },
+      {
+       "w": "a",
+       "start": 0.724,
+       "end": 0.744
+      },
+      {
+       "w": "road",
+       "start": 0.885,
+       "end": 1.187
+      },
+      {
+       "w": "flare!",
+       "start": 1.328,
+       "end": 1.73
+      },
+      {
+       "w": "You",
+       "start": 2.112,
+       "end": 2.193
+      },
+      {
+       "w": "see",
+       "start": 2.273,
+       "end": 2.394
+      },
+      {
+       "w": "a",
+       "start": 2.494,
+       "end": 2.514
+      },
+      {
+       "w": "road",
+       "start": 2.595,
+       "end": 2.856
+      },
+      {
+       "w": "in",
+       "start": 2.937,
+       "end": 2.977
+      },
+      {
+       "w": "here?",
+       "start": 3.057,
+       "end": 3.38
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G4.12.ogg",
+      "bytes": 31872,
+      "sha256": "8f9d934d4aa49ca8",
+      "seconds": 3.5,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 168000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.500 s on disk against 3.500 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -16.3,
+      "timing": "public/audio/opus/voice/G4.12.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G4.12.mp3",
+      "bytes": 28436,
+      "sha256": "80a2080bdb84e4d8",
+      "seconds": 3.5,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 168000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.500 s on disk against 3.500 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -16.6,
+      "timing": "public/audio/mp3/voice/G4.12.json"
+     }
+    }
+   },
+   {
+    "id": "G4.13",
+    "piece": "rest.G4.m08",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/G4.13.wav",
+    "gainDb": 0,
+    "seconds": 2.69,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.01,
+      "to": 2.59
+     },
+     "firstWordAfterSound": 0.11,
+     "movedBy": {
+      "start": {
+       "w": "Everybody",
+       "by": 0.45,
+       "timing": -0.33,
+       "tool": 0.12
+      },
+      "end": {
+       "w": "cool",
+       "by": 0.437,
+       "timing": 1.43,
+       "tool": 1.867
+      }
+     },
+     "words": [
+      {
+       "w": "Everybody",
+       "start": 0.12,
+       "end": 0.542
+      },
+      {
+       "w": "looks",
+       "start": 0.622,
+       "end": 0.843
+      },
+      {
+       "w": "so",
+       "start": 1.004,
+       "end": 1.164
+      },
+      {
+       "w": "cool",
+       "start": 1.465,
+       "end": 1.867
+      },
+      {
+       "w": "right",
+       "start": 1.947,
+       "end": 2.128
+      },
+      {
+       "w": "now.",
+       "start": 2.208,
+       "end": 2.429
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G4.13.ogg",
+      "bytes": 22207,
+      "sha256": "fecdeef4dcb37d3d",
+      "seconds": 2.69,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -7.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 129120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.690 s on disk against 2.690 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.5 dB against -6.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -23,
+      "timing": "public/audio/opus/voice/G4.13.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G4.13.mp3",
+      "bytes": 22100,
+      "sha256": "e501771c9b98d21d",
+      "seconds": 2.69,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 129120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.690 s on disk against 2.690 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.5 dB against -6.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -23,
+      "timing": "public/audio/mp3/voice/G4.13.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Everybody\" starts at 0.12 s, the file sounds from 0.01 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "G4.14",
+    "piece": "rest.G4.m08",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/G4.14.wav",
+    "gainDb": -0.2,
+    "seconds": 1.97,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.85
+     },
+     "firstWordAfterSound": 0.171,
+     "movedBy": {
+      "start": {
+       "w": "I",
+       "by": 0.451,
+       "timing": -0.25,
+       "tool": 0.201
+      },
+      "end": {
+       "w": "see",
+       "by": 0.374,
+       "timing": 0.47,
+       "tool": 0.844
+      }
+     },
+     "words": [
+      {
+       "w": "I",
+       "start": 0.201,
+       "end": 0.221
+      },
+      {
+       "w": "can't",
+       "start": 0.362,
+       "end": 0.603
+      },
+      {
+       "w": "see",
+       "start": 0.683,
+       "end": 0.844
+      },
+      {
+       "w": "my",
+       "start": 0.925,
+       "end": 1.005
+      },
+      {
+       "w": "cards.",
+       "start": 1.166,
+       "end": 1.668
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G4.14.ogg",
+      "bytes": 18548,
+      "sha256": "c990513f7b932bf6",
+      "seconds": 1.97,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 94560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.970 s on disk against 1.970 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.1 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -16.3,
+      "timing": "public/audio/opus/voice/G4.14.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G4.14.mp3",
+      "bytes": 16340,
+      "sha256": "4e96edfab09d2d07",
+      "seconds": 1.97,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 94560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.970 s on disk against 1.970 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -16.5,
+      "timing": "public/audio/mp3/voice/G4.14.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.201 s, the file sounds from 0.03 s, 0.171 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "G4.15",

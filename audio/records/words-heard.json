@@ -63791,6 +63791,302 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:07 PM MT",
    "file": "out/work/sound/rest-cuts/D5.05a.take1/D5.05a.wav"
+  },
+  "0835d0d409cec44452924453f66f6fa992db0b4b556ebb177f863ae229d66267:small.en": {
+   "text": "That is a road flare! You see a road in here? Everybody looks so cool right now. I can't see my cards.",
+   "words": [
+    {
+     "w": "That",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.776
+    },
+    {
+     "w": "is",
+     "start": 0.34,
+     "end": 0.62,
+     "p": 0.981
+    },
+    {
+     "w": "a",
+     "start": 0.62,
+     "end": 0.92,
+     "p": 0.99
+    },
+    {
+     "w": "road",
+     "start": 0.92,
+     "end": 1.2,
+     "p": 0.905
+    },
+    {
+     "w": "flare!",
+     "start": 1.2,
+     "end": 1.64,
+     "p": 0.765
+    },
+    {
+     "w": "You",
+     "start": 2.12,
+     "end": 2.24,
+     "p": 0.976
+    },
+    {
+     "w": "see",
+     "start": 2.24,
+     "end": 2.42,
+     "p": 0.996
+    },
+    {
+     "w": "a",
+     "start": 2.42,
+     "end": 2.6,
+     "p": 0.994
+    },
+    {
+     "w": "road",
+     "start": 2.6,
+     "end": 2.84,
+     "p": 0.996
+    },
+    {
+     "w": "in",
+     "start": 2.84,
+     "end": 3.04,
+     "p": 0.997
+    },
+    {
+     "w": "here?",
+     "start": 3.04,
+     "end": 3.36,
+     "p": 0.998
+    },
+    {
+     "w": "Everybody",
+     "start": 3.76,
+     "end": 4.18,
+     "p": 0.94
+    },
+    {
+     "w": "looks",
+     "start": 4.18,
+     "end": 4.54,
+     "p": 0.974
+    },
+    {
+     "w": "so",
+     "start": 4.54,
+     "end": 4.98,
+     "p": 0.996
+    },
+    {
+     "w": "cool",
+     "start": 4.98,
+     "end": 5.56,
+     "p": 0.974
+    },
+    {
+     "w": "right",
+     "start": 5.56,
+     "end": 5.84,
+     "p": 0.993
+    },
+    {
+     "w": "now.",
+     "start": 5.84,
+     "end": 6.3,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 6.68,
+     "end": 6.9,
+     "p": 0.968
+    },
+    {
+     "w": "can't",
+     "start": 6.9,
+     "end": 7.26,
+     "p": 0.993
+    },
+    {
+     "w": "see",
+     "start": 7.26,
+     "end": 7.5,
+     "p": 0.996
+    },
+    {
+     "w": "my",
+     "start": 7.5,
+     "end": 7.72,
+     "p": 0.999
+    },
+    {
+     "w": "cards.",
+     "start": 7.72,
+     "end": 8.2,
+     "p": 0.974
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:08 PM MT",
+   "file": "audio/voice/source/rest.G4.m08.take1.wav"
+  },
+  "168d81fddb9af913966ef2eaf645e94eac3bbc31e10b5c850afadb8c75ea639a:small.en": {
+   "text": "That is a road flare! You see a road in here?",
+   "words": [
+    {
+     "w": "That",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.808
+    },
+    {
+     "w": "is",
+     "start": 0.32,
+     "end": 0.58,
+     "p": 0.99
+    },
+    {
+     "w": "a",
+     "start": 0.58,
+     "end": 0.82,
+     "p": 0.989
+    },
+    {
+     "w": "road",
+     "start": 0.82,
+     "end": 1.18,
+     "p": 0.924
+    },
+    {
+     "w": "flare!",
+     "start": 1.18,
+     "end": 1.6,
+     "p": 0.739
+    },
+    {
+     "w": "You",
+     "start": 2.06,
+     "end": 2.2,
+     "p": 0.971
+    },
+    {
+     "w": "see",
+     "start": 2.2,
+     "end": 2.38,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 2.38,
+     "end": 2.54,
+     "p": 0.997
+    },
+    {
+     "w": "road",
+     "start": 2.54,
+     "end": 2.8,
+     "p": 0.996
+    },
+    {
+     "w": "in",
+     "start": 2.8,
+     "end": 3,
+     "p": 0.998
+    },
+    {
+     "w": "here?",
+     "start": 3,
+     "end": 3.28,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:08 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m08.take1/G4.12.wav"
+  },
+  "6020e19fde6ca1598df9f738258949fa7661de1bcbb2c06a918943be8e2119d5:small.en": {
+   "text": "Everybody looks so cool right now.",
+   "words": [
+    {
+     "w": "Everybody",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.924
+    },
+    {
+     "w": "looks",
+     "start": 0.46,
+     "end": 0.78,
+     "p": 0.973
+    },
+    {
+     "w": "so",
+     "start": 0.78,
+     "end": 1.22,
+     "p": 0.994
+    },
+    {
+     "w": "cool",
+     "start": 1.22,
+     "end": 1.8,
+     "p": 0.955
+    },
+    {
+     "w": "right",
+     "start": 1.8,
+     "end": 2.06,
+     "p": 0.987
+    },
+    {
+     "w": "now.",
+     "start": 2.06,
+     "end": 2.5,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:08 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m08.take1/G4.13.wav"
+  },
+  "96c2e9cb4036d0b5d196678f4896513c9b8d52c371ef97a8ad55cfb10b5e723e:small.en": {
+   "text": "I can't see my cards.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.906
+    },
+    {
+     "w": "can't",
+     "start": 0.26,
+     "end": 0.6,
+     "p": 0.979
+    },
+    {
+     "w": "see",
+     "start": 0.6,
+     "end": 0.84,
+     "p": 0.993
+    },
+    {
+     "w": "my",
+     "start": 0.84,
+     "end": 1.06,
+     "p": 0.997
+    },
+    {
+     "w": "cards.",
+     "start": 1.06,
+     "end": 1.56,
+     "p": 0.988
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:08 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G4.m08.take1/G4.14.wav"
   }
  },
  "rows": {
@@ -89920,6 +90216,158 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:07 PM MT"
+  },
+  "G4.12": {
+   "id": "G4.12",
+   "piece": "rest.G4.m08",
+   "take": "rest.G4.m08.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "That is a road flare! You see a road in here?",
+   "cut": {
+    "file": "audio/voice/source/rest.G4.m08.take1.wav",
+    "start": 0.04,
+    "end": 3.54
+   },
+   "sha256": "168d81fddb9af913",
+   "first": {
+    "model": "small.en",
+    "heard": "That is a road flare! You see a road in here?",
+    "pass": true,
+    "want": [
+     "that",
+     "is",
+     "a",
+     "road",
+     "flare",
+     "you",
+     "see",
+     "a",
+     "road",
+     "in",
+     "here"
+    ],
+    "got": [
+     "that",
+     "is",
+     "a",
+     "road",
+     "flare",
+     "you",
+     "see",
+     "a",
+     "road",
+     "in",
+     "here"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:08 PM MT"
+  },
+  "G4.13": {
+   "id": "G4.13",
+   "piece": "rest.G4.m08",
+   "take": "rest.G4.m08.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Everybody looks so cool right now.",
+   "cut": {
+    "file": "audio/voice/source/rest.G4.m08.take1.wav",
+    "start": 3.77,
+    "end": 6.46
+   },
+   "sha256": "6020e19fde6ca159",
+   "first": {
+    "model": "small.en",
+    "heard": "Everybody looks so cool right now.",
+    "pass": true,
+    "want": [
+     "everybody",
+     "looks",
+     "so",
+     "cool",
+     "right",
+     "now"
+    ],
+    "got": [
+     "everybody",
+     "looks",
+     "so",
+     "cool",
+     "right",
+     "now"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:08 PM MT"
+  },
+  "G4.14": {
+   "id": "G4.14",
+   "piece": "rest.G4.m08",
+   "take": "rest.G4.m08.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I can't see my cards.",
+   "cut": {
+    "file": "audio/voice/source/rest.G4.m08.take1.wav",
+    "start": 6.65,
+    "end": 8.62
+   },
+   "sha256": "96c2e9cb4036d0b5",
+   "first": {
+    "model": "small.en",
+    "heard": "I can't see my cards.",
+    "pass": true,
+    "want": [
+     "i",
+     "cant",
+     "see",
+     "my",
+     "cards"
+    ],
+    "got": [
+     "i",
+     "cant",
+     "see",
+     "my",
+     "cards"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:08 PM MT"
   }
  }
 }
