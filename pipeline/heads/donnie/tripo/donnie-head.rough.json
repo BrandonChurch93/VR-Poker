@@ -1,0 +1,89 @@
+{
+ "tool": "bake_normal.py",
+ "film": "source.glb",
+ "rough": "donnie-head.rough.glb",
+ "picture": {
+  "wasPx": [
+   4,
+   4
+  ],
+  "isPx": [
+   1024,
+   1024
+  ],
+  "bytes": 1253979,
+  "format": "PNG",
+  "wasBytes": 74,
+  "onTheCardMB": 5.59,
+  "onTheCardWasMB": 0.0
+ },
+ "fileBytes": {
+  "was": null,
+  "is": 2168548
+ },
+ "normalScaleOfTheMaterial": {
+  "rough": 1.0,
+  "film": 1.0
+ },
+ "unwrapping": "TEXCOORD_0",
+ "trianglesOfSkin": 8999,
+ "trianglesLeftOutAsSweptAcrossTheSeam": 0,
+ "trianglesTheWrongWayRound": 4488,
+ "texelsOfSkin": 357843,
+ "texelsBaked": 357322,
+ "texelsTwoSkinsOver3MmApartShare": {
+  "texels": 0,
+  "baked": "for the outer skin"
+ },
+ "texelsLeftFlat": {
+  "noFilmSkinWithin6Mm": 521,
+  "frameWithoutArea": 0,
+  "over84DegreesOffTheRoughNormal": 216
+ },
+ "found": {
+  "rayOutward": 217509,
+  "rayInward": 138790,
+  "nearestPlace": 1023
+ },
+ "turnFromRoughsOwnNormalDeg": {
+  "median": 12.97,
+  "p90": 40.86,
+  "p99": 65.29
+ },
+ "errorAfter8BitsDeg": {
+  "median": 0.168,
+  "p99": 0.306
+ },
+ "filmDetailPictureRead": true,
+ "settings": {
+  "material": "donnie_clay_face",
+  "skinPart": null,
+  "size": 1024,
+  "reachMm": 6.0,
+  "minAgree": 0.2,
+  "longestEdgeUv": 0.2,
+  "contestedMm": 3.0,
+  "sharedBakedForTheOuter": true,
+  "borderPx": 6,
+  "filmDetail": true,
+  "grow": true,
+  "colour": true
+ },
+ "colourPicture": {
+  "isPx": [
+   1024,
+   1024
+  ],
+  "bytesAsPng": 604790,
+  "texelsDrawn": 357322,
+  "meanOfTheDrawn": [
+   0.4603,
+   0.2745,
+   0.2773
+  ]
+ },
+ "surface": {
+  "points": 7942,
+  "triangles": 8999
+ }
+}

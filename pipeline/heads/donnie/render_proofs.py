@@ -92,7 +92,8 @@ def main():
     root.matrix_world = M @ root.matrix_local.copy()      # the file's own step forward is kept, as on the page
     M = root.matrix_world.copy()
     bpy.context.view_layer.update()
-    head_mats = {m.material for o in new if o.type == "MESH" for m in o.material_slots if m.material}
+    # a mesh whose points carry no colour (the head reduced from Brandon's file) keeps its material as the file has it
+    head_mats = {m.material for o in new if o.type == "MESH" and len(o.data.color_attributes) > 0 for m in o.material_slots if m.material}
     for mat in head_mats:
         colour_from_points(mat)
     for o in new:

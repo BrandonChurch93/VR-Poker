@@ -49,26 +49,19 @@
   ]
  },
  "clothes": {
-  "rule": {
-   "underMm": -110.0,
-   "allUnderMm": -200.0,
-   "darkRedUnder": 58,
-   "lightRedOver": 150,
-   "lightGreenOverRedOver": 0.78,
-   "pieceTrianglesOver": 20000
-  },
+  "rule": "kinds [7, 8, 9] of donnie.kinds.tri.npz",
   "pointsOfClothColour": 1082553,
-  "trianglesCutAsClothes": 2107449,
-  "trianglesOfClothColourKept": 2066,
-  "trianglesDroppedAsLoosePieces": 27248
+  "trianglesCutAsClothes": 2105028,
+  "trianglesOfClothColourKept": 4487,
+  "trianglesDroppedAsLoosePieces": 0
  },
  "source": {
-  "points": 1459217,
-  "triangles": 2860887,
+  "points": 1474634,
+  "triangles": 2890556,
   "boxMm": {
    "min": [
     -128.4,
-    -201.8,
+    -210.2,
     -256.5
    ],
    "max": [
@@ -80,26 +73,26 @@
  },
  "tiers": {
   "film": {
-   "points": 29851,
-   "triangles": 38000,
-   "pointsBeforeTheSeams": 19127,
-   "charts": 1243,
+   "points": 29927,
+   "triangles": 37999,
+   "pointsBeforeTheSeams": 19124,
+   "charts": 1256,
    "atlasPx": [
-    1963,
-    1985
+    1993,
+    1989
    ],
-   "filled": 0.731
+   "filled": 0.728
   },
   "rough": {
-   "points": 7979,
-   "triangles": 9000,
-   "pointsBeforeTheSeams": 4564,
-   "charts": 493,
+   "points": 7942,
+   "triangles": 8999,
+   "pointsBeforeTheSeams": 4565,
+   "charts": 492,
    "atlasPx": [
-    1060,
-    1069
+    1078,
+    1066
    ],
-   "filled": 0.742
+   "filled": 0.734
   }
  }
 }

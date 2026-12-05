@@ -20,7 +20,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--in', dest='src', required=True); ap.add_argument('--out', required=True); ap.add_argument('--points', required=True)
 ap.add_argument('--film-triangles', type=int, default=38000); ap.add_argument('--rough-triangles', type=int, default=9000)
 ap.add_argument('--film-px', type=int, default=2048); ap.add_argument('--rough-px', type=int, default=1024)
-ap.add_argument('--material', default='donnie_clay_face')
+ap.add_argument('--material', default='donnie_clay_face'); ap.add_argument('--kinds', default='')
 a = ap.parse_args()
 PT = json.load(open(a.points))
 IPD_MM = PT.get('irisesApartMm', 92.16)
@@ -91,6 +91,12 @@ size = np.bincount(tl, minlength=lab.max() + 1)
 lowest = np.full(lab.max() + 1, np.inf); np.minimum.at(lowest, tl, y[T[cloth_t]].min(1))
 big = (size > CR['pieceTrianglesOver']) | (lowest < CR['allUnderMm'])
 gone = np.zeros(len(T), bool); gone[np.nonzero(cloth_t)[0]] = big[tl]
+if a.kinds:
+    # the hair's builder's reading of each triangle (agent/head-donnie-hair f810ca74): 7 cloth, 8 chain, 9 not told
+    # (loose scraps inside the head) go; the colour rule above is then not used
+    kind = np.load(a.kinds)['kind']
+    assert len(kind) == len(T), 'the kinds are not of this file'
+    gone = np.isin(kind, PT.get('kindsCut', [7, 8, 9]))
 keep = ~gone
 lab2 = pieces(Tw[keep], nw)
 tl2 = lab2[Tw[keep][:, 0]]
@@ -152,7 +158,7 @@ info = dict(file=a.src.split('/')[-1], points=int(len(P)), triangles=int(len(T))
             mmAUnit=round(unit_mm, 3), rollDeg=round(float(np.degrees(roll)), 3), yawDeg=round(float(np.degrees(yaw)), 3), levelled=bool(PT.get('levelTheIrises', True)),
             originInTheFilesUnits=[round(float(v), 5) for v in mid], irisFrontMm=front_mm,
             boxMm=dict(min=[round(float(v), 1) for v in Pm.min(0)], max=[round(float(v), 1) for v in Pm.max(0)]),
-            clothes=dict(rule=PT['clothes'], pointsOfClothColour=int(cloth_v.sum()), trianglesCutAsClothes=int(gone.sum()), trianglesOfClothColourKept=int(cloth_t.sum() - gone.sum()),
+            clothes=dict(rule=('kinds ' + str(PT.get('kindsCut', [7, 8, 9])) + ' of ' + a.kinds.split('/')[-1]) if a.kinds else PT['clothes'], pointsOfClothColour=int(cloth_v.sum()), trianglesCutAsClothes=int(gone.sum()), trianglesOfClothColourKept=int(cloth_t.sum() - gone.sum()),
                          trianglesDroppedAsLoosePieces=int(keep.sum() - k2.sum())),
             source=dict(points=int(len(Ps)), triangles=int(len(Ts)), boxMm=dict(min=[round(float(v) * 1000, 1) for v in Ps.min(0)], max=[round(float(v) * 1000, 1) for v in Ps.max(0)])),
             tiers=out)
