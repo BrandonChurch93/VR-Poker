@@ -1,6 +1,6 @@
 # B843 (2): how far a wrist of Vince's and Donnie's goes in one tick
 
-Written 9:43 AM MT, Dec 5, 2026. Made on commit `4f81dcf137e58f80a617563b0b78075ffb953dec` (the merge of the join's tip `4a1e7ed3` into `agent/rough-bodies`, the giver `920940b7` in it); `git status --short` listed only this folder's three probes before the runs. Numbers, not pictures; nothing here is approved.
+Written 9:42 AM MT, Dec 5, 2026 (the clock read 9:41:42 before the last two runs and 9:42:52 at the commit). Made on commit `4f81dcf137e58f80a617563b0b78075ffb953dec` (the merge of the join's tip `4a1e7ed3` into `agent/rough-bodies`, the giver `920940b7` in it); `git status --short` listed only this folder's three probes before the runs. Numbers, not pictures; nothing here is approved.
 
 LIST READ: the nights are nights of the page (`readTheList()` before `startNight`); the list read is the tree's at `4f81dcf1`.
 
