@@ -8,6 +8,7 @@ import { createRandom, valueAt } from "../core/random";
 import type { Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
 import { MEN } from "./names";
+import { LAUGH_TAIL_EASE_SECONDS, laughSoundAt, type LaughSound } from "./laugh-sound";
 import type { Accent, BodyFace, FaceWorld, HeadNumbers, Performance, Seat, Turn } from "./types";
 
 /** A mix of shapes: a value for each shape name it moves. */
@@ -615,7 +616,8 @@ export const addsAt = (
   c: ShowcaseConfig,
   body: BodyFace | undefined,
   line?: LaughLineContext,
-): { adds: Record<string, number>; headYaw: number } => {
+  laughSound?: LaughSound | null,
+): { adds: Record<string, number>; headYaw: number; headPitch: number; laughSoundActive: boolean } => {
   const adds: Record<string, number> = {};
   const L = liveOf(c);
   const m = world.men[man];
@@ -627,21 +629,42 @@ export const addsAt = (
   const listen = listenAt(world, man, tick, c);
   add(adds, listen.mix, listen.amount);
   let headYaw = listen.headYaw;
+  let headPitch = 0;
+  let laughSoundActive = false;
+  const tailTicks = Math.ceil(LAUGH_TAIL_EASE_SECONDS * c.clock.tickHz);
+  const soundLaughRow = laughSound
+    ? world.talk.speaking.find(
+        (l) => l.speaker === man && l.cutTick === null && l.startTick <= tick && tick <= l.endTick + tailTicks,
+      )
+    : undefined;
+  if (soundLaughRow && laughSound) {
+    // B613: wordless laugh row driven directly by sound's bursts and 30 Hz level (including 0.55 s tail ease after last sound).
+    const byMan = L.laughByMan?.[man] ?? { hold: 1, pulse: 1 };
+    const holdMix = L.laughHoldMix ?? DEFAULT_LAUGH_HOLD;
+    const pulseMix = L.laughPulseMix ?? DEFAULT_LAUGH_PULSE;
+    const tSec = (tick - soundLaughRow.startTick) / c.clock.tickHz;
+    const ls = laughSoundAt(laughSound, tSec);
+    add(adds, holdMix, ls.hold * byMan.hold);
+    add(adds, pulseMix, ls.jaw * byMan.pulse);
+    headPitch += ls.shake * 3.5 * RAD;
+    headYaw += ls.shake * 1.5 * RAD;
+    laughSoundActive = true;
+  }
   if (body) {
     add(adds, L.puffMix, clamp(body.puff ?? 0, 0, 1));
-    if (body.laugh) {
+    if (body.laugh && !laughSoundActive) {
       const easeSec = Math.max(0.2, L.laughEaseSeconds ?? 0.25);
       const easeTicks = easeSec * c.clock.tickHz;
       const speakingRow = world.talk.speaking.find(
         (l) => l.speaker === man && l.cutTick === null && l.startTick <= tick && l.endTick > tick,
       );
       if (speakingRow) {
+        const byMan = L.laughByMan?.[man] ?? { hold: 1, pulse: 1 };
+        const holdMix = L.laughHoldMix ?? DEFAULT_LAUGH_HOLD;
+        const pulseMix = L.laughPulseMix ?? DEFAULT_LAUGH_PULSE;
         // B582 (2): when a sound row is spoken, the laugh face starts and ends with the sound row.
         const env = laughEnvelope(tick, speakingRow.startTick, speakingRow.endTick, easeTicks);
         if (env > 0) {
-          const byMan = L.laughByMan?.[man] ?? { hold: 1, pulse: 1 };
-          const holdMix = L.laughHoldMix ?? DEFAULT_LAUGH_HOLD;
-          const pulseMix = L.laughPulseMix ?? DEFAULT_LAUGH_PULSE;
           const lineActive = !!(line && line.file && line.values && line.ease < 1);
           let pulse = 0;
           if (lineActive) {
@@ -670,11 +693,11 @@ export const addsAt = (
           headYaw += Math.sin(phase) * 2.5 * RAD * env;
         }
       }
-    } else {
+    } else if (!laughSoundActive) {
       add(adds, L.smileMix, clamp(body.smile ?? 0, 0, 1));
     }
     const brow = clamp(body.brow ?? 0, -1, 1);
     add(adds, brow >= 0 ? L.browUpMix : L.browDownMix, Math.abs(brow));
   }
-  return { adds, headYaw };
+  return { adds, headYaw, headPitch, laughSoundActive };
 };
