@@ -6069,6 +6069,69 @@
     ]
    }
   },
+  "A7.11": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A7.11",
+     "seconds": 2.53,
+     "loop": null,
+     "lufs": -16.9,
+     "peakDb": -2.6,
+     "index": 0,
+     "id": "A7.11",
+     "take": 1,
+     "source": "audio/voice/cuts/A7.11.wav"
+    }
+   ],
+   "timing": {
+    "passed": false,
+    "state": "not timed: the tool could not place the words",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 2.41
+    },
+    "firstWordAfterSound": -0.04,
+    "words": [
+     {
+      "w": "Pot's",
+      "start": -0.01,
+      "end": 0.31
+     },
+     {
+      "w": "yours,",
+      "start": 0.39,
+      "end": 0.63
+     },
+     {
+      "w": "new",
+      "start": 0.71,
+      "end": 0.87
+     },
+     {
+      "w": "guy.",
+      "start": 0.95,
+      "end": 1.19
+     },
+     {
+      "w": "Rake",
+      "start": 1.67,
+      "end": 1.91
+     },
+     {
+      "w": "it",
+      "start": 1.95,
+      "end": 1.99
+     },
+     {
+      "w": "in.",
+      "start": 2.15,
+      "end": 2.31
+     }
+    ]
+   }
+  },
   "A7.12": {
    "kind": "line",
    "pieces": [
@@ -11730,6 +11793,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Moment\" starts at 0.242 s, the file sounds from 0.03 s, 0.212 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A7.11",
+   "id": "A7.11",
+   "piece": "A7.11",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"in.\" (score 0, at 2.289 to 2.329 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
    ]
   },
   {
@@ -37046,6 +37118,107 @@
       "timing": "public/audio/mp3/voice/A7.10.json"
      }
     }
+   },
+   {
+    "id": "A7.11",
+    "piece": "A7.11",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A7.11.wav",
+    "gainDb": 0,
+    "seconds": 2.53,
+    "timing": {
+     "passed": false,
+     "state": "not timed: the tool could not place the words",
+     "by": "the service's letter times as they came",
+     "why": "the tool is not sure of \"in.\" (score 0, at 2.289 to 2.329 s): its own score for the word is under 0.1",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.41
+     },
+     "firstWordAfterSound": -0.04,
+     "words": [
+      {
+       "w": "Pot's",
+       "start": -0.01,
+       "end": 0.31
+      },
+      {
+       "w": "yours,",
+       "start": 0.39,
+       "end": 0.63
+      },
+      {
+       "w": "new",
+       "start": 0.71,
+       "end": 0.87
+      },
+      {
+       "w": "guy.",
+       "start": 0.95,
+       "end": 1.19
+      },
+      {
+       "w": "Rake",
+       "start": 1.67,
+       "end": 1.91
+      },
+      {
+       "w": "it",
+       "start": 1.95,
+       "end": 1.99
+      },
+      {
+       "w": "in.",
+       "start": 2.15,
+       "end": 2.31
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A7.11.ogg",
+      "bytes": 23190,
+      "sha256": "1811839c2cc28b4d",
+      "seconds": 2.53,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 121440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.530 s on disk against 2.530 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -16.9,
+      "timing": "public/audio/opus/voice/A7.11.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A7.11.mp3",
+      "bytes": 20756,
+      "sha256": "86e59c27f6b5059f",
+      "seconds": 2.53,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 121440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.530 s on disk against 2.530 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.2 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.3,
+      "timing": "public/audio/mp3/voice/A7.11.json"
+     }
+    },
+    "listenFirst": [
+     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"in.\" (score 0, at 2.289 to 2.329 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+    ]
    },
    {
     "id": "A7.12",

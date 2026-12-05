@@ -18478,6 +18478,156 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 1:44 AM MT",
    "file": "out/work/sound/rest-cuts/A5.24.take1/A5.24.wav"
+  },
+  "188b71942e5d67816016dcf9579cdbd4e97dc71ef7157292751270ce556e83b3:small.en": {
+   "text": "That's yours, new guy. Rake it in.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.561
+    },
+    {
+     "w": "yours,",
+     "start": 0.54,
+     "end": 0.7,
+     "p": 0.96
+    },
+    {
+     "w": "new",
+     "start": 1,
+     "end": 1.04,
+     "p": 0.947
+    },
+    {
+     "w": "guy.",
+     "start": 1.04,
+     "end": 1.34,
+     "p": 0.997
+    },
+    {
+     "w": "Rake",
+     "start": 1.92,
+     "end": 2.06,
+     "p": 0.813
+    },
+    {
+     "w": "it",
+     "start": 2.06,
+     "end": 2.2,
+     "p": 0.992
+    },
+    {
+     "w": "in.",
+     "start": 2.2,
+     "end": 2.48,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:44 AM MT",
+   "file": "audio/voice/source/A7.11.take1.wav"
+  },
+  "188b71942e5d67816016dcf9579cdbd4e97dc71ef7157292751270ce556e83b3:medium.en": {
+   "text": "Pot's yours, new guy. Rake it in!",
+   "words": [
+    {
+     "w": "Pot's",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.712
+    },
+    {
+     "w": "yours,",
+     "start": 0.58,
+     "end": 0.78,
+     "p": 0.992
+    },
+    {
+     "w": "new",
+     "start": 0.98,
+     "end": 1.06,
+     "p": 0.962
+    },
+    {
+     "w": "guy.",
+     "start": 1.06,
+     "end": 1.38,
+     "p": 0.999
+    },
+    {
+     "w": "Rake",
+     "start": 1.92,
+     "end": 2.1,
+     "p": 0.755
+    },
+    {
+     "w": "it",
+     "start": 2.1,
+     "end": 2.22,
+     "p": 0.998
+    },
+    {
+     "w": "in!",
+     "start": 2.22,
+     "end": 2.46,
+     "p": 0.998
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:45 AM MT",
+   "file": "audio/voice/source/A7.11.take1.wav"
+  },
+  "67fe439d37f14d2541d05145ee082774c6f31b9c43c12672d1249540f7dcc839:small.en": {
+   "text": "Pot's yours, new guy! Rake it in!",
+   "words": [
+    {
+     "w": "Pot's",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.516
+    },
+    {
+     "w": "yours,",
+     "start": 0.4,
+     "end": 0.56,
+     "p": 0.973
+    },
+    {
+     "w": "new",
+     "start": 0.8,
+     "end": 0.86,
+     "p": 0.967
+    },
+    {
+     "w": "guy!",
+     "start": 0.86,
+     "end": 1.18,
+     "p": 0.996
+    },
+    {
+     "w": "Rake",
+     "start": 1.72,
+     "end": 1.9,
+     "p": 0.82
+    },
+    {
+     "w": "it",
+     "start": 1.9,
+     "end": 2.04,
+     "p": 0.991
+    },
+    {
+     "w": "in!",
+     "start": 2.04,
+     "end": 2.28,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:45 AM MT",
+   "file": "out/work/sound/rest-cuts/A7.11.take1/A7.11.wav"
   }
  },
  "rows": {
@@ -24649,6 +24799,56 @@
    "listenFirst": true,
    "by": "both hearings",
    "when": "Dec 5, 2026, 1:42 AM MT"
+  },
+  "A7.11": {
+   "id": "A7.11",
+   "piece": "rest9",
+   "take": "A7.11.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Pot's yours, new guy. Rake it in.",
+   "cut": {
+    "file": "audio/voice/source/A7.11.take1.wav",
+    "start": 0.17,
+    "end": 2.7
+   },
+   "sha256": "67fe439d37f14d25",
+   "first": {
+    "model": "small.en",
+    "heard": "Pot's yours, new guy! Rake it in!",
+    "pass": true,
+    "want": [
+     "pots",
+     "yours",
+     "new",
+     "guy",
+     "rake",
+     "it",
+     "in"
+    ],
+    "got": [
+     "pots",
+     "yours",
+     "new",
+     "guy",
+     "rake",
+     "it",
+     "in"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:45 AM MT"
   }
  }
 }

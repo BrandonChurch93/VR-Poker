@@ -1,0 +1,251 @@
+{
+ "id": "A7.11",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.11",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A7.11.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[fair, a little grudging] Pot's yours, new guy. Rake it in.",
+ "scene": {
+  "file": "audio/voice/source/A7.11.take1.wav",
+  "start": 0.17,
+  "end": 2.7
+ },
+ "seconds": 2.53,
+ "words": {
+  "start": -0.01,
+  "end": 2.63
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.017,
+   "end": -0.01
+  },
+  {
+   "c": "P",
+   "start": -0.01,
+   "end": 0.07
+  },
+  {
+   "c": "o",
+   "start": 0.07,
+   "end": 0.15
+  },
+  {
+   "c": "t",
+   "start": 0.15,
+   "end": 0.23
+  },
+  {
+   "c": "'",
+   "start": 0.23,
+   "end": 0.27
+  },
+  {
+   "c": "s",
+   "start": 0.27,
+   "end": 0.31
+  },
+  {
+   "c": " ",
+   "start": 0.31,
+   "end": 0.39
+  },
+  {
+   "c": "y",
+   "start": 0.39,
+   "end": 0.51
+  },
+  {
+   "c": "o",
+   "start": 0.51,
+   "end": 0.54
+  },
+  {
+   "c": "u",
+   "start": 0.54,
+   "end": 0.57
+  },
+  {
+   "c": "r",
+   "start": 0.57,
+   "end": 0.6
+  },
+  {
+   "c": "s",
+   "start": 0.6,
+   "end": 0.63
+  },
+  {
+   "c": ",",
+   "start": 0.63,
+   "end": 0.67
+  },
+  {
+   "c": " ",
+   "start": 0.67,
+   "end": 0.71
+  },
+  {
+   "c": "n",
+   "start": 0.71,
+   "end": 0.763
+  },
+  {
+   "c": "e",
+   "start": 0.763,
+   "end": 0.817
+  },
+  {
+   "c": "w",
+   "start": 0.817,
+   "end": 0.87
+  },
+  {
+   "c": " ",
+   "start": 0.87,
+   "end": 0.95
+  },
+  {
+   "c": "g",
+   "start": 0.95,
+   "end": 1.07
+  },
+  {
+   "c": "u",
+   "start": 1.07,
+   "end": 1.13
+  },
+  {
+   "c": "y",
+   "start": 1.13,
+   "end": 1.19
+  },
+  {
+   "c": ".",
+   "start": 1.19,
+   "end": 1.43
+  },
+  {
+   "c": " ",
+   "start": 1.43,
+   "end": 1.67
+  },
+  {
+   "c": "R",
+   "start": 1.67,
+   "end": 1.75
+  },
+  {
+   "c": "a",
+   "start": 1.75,
+   "end": 1.803
+  },
+  {
+   "c": "k",
+   "start": 1.803,
+   "end": 1.857
+  },
+  {
+   "c": "e",
+   "start": 1.857,
+   "end": 1.91
+  },
+  {
+   "c": " ",
+   "start": 1.91,
+   "end": 1.95
+  },
+  {
+   "c": "i",
+   "start": 1.95,
+   "end": 1.97
+  },
+  {
+   "c": "t",
+   "start": 1.97,
+   "end": 1.99
+  },
+  {
+   "c": " ",
+   "start": 1.99,
+   "end": 2.15
+  },
+  {
+   "c": "i",
+   "start": 2.15,
+   "end": 2.23
+  },
+  {
+   "c": "n",
+   "start": 2.23,
+   "end": 2.31
+  },
+  {
+   "c": ".",
+   "start": 2.31,
+   "end": 2.63
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pot's",
+   "start": -0.01,
+   "end": 0.31
+  },
+  {
+   "w": "yours,",
+   "start": 0.39,
+   "end": 0.63
+  },
+  {
+   "w": "new",
+   "start": 0.71,
+   "end": 0.87
+  },
+  {
+   "w": "guy.",
+   "start": 0.95,
+   "end": 1.19
+  },
+  {
+   "w": "Rake",
+   "start": 1.67,
+   "end": 1.91
+  },
+  {
+   "w": "it",
+   "start": 1.95,
+   "end": 1.99
+  },
+  {
+   "w": "in.",
+   "start": 2.15,
+   "end": 2.31
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"in.\" (score 0, at 2.289 to 2.329 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "67fe439d37f14d25",
+  "sound": {
+   "from": 0.03,
+   "to": 2.41
+  },
+  "firstWordAfterSound": -0.04,
+  "outsideTheSoundAsItCame": [
+   "Pot's"
+  ]
+ }
+}
