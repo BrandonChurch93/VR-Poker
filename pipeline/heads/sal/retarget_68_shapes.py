@@ -497,20 +497,20 @@ def make_sal_alt_iris_texture(size=256):
     r = np.sqrt(u * u + v * v)
     ang = np.arctan2(v, u)
 
-    # Dark charcoal-slate iris matching Approved F1 (blind reader Target: 48-77, 45-66, 44-63)
+    # B516 (a): Near black-brown iris all through matching F1 (F1 mean RGB ~ [36.5, 26.6, 24.6])
     fibers = (
         0.5
         + 0.25 * np.sin(ang * 28.0 + r * 6.0)
         + 0.15 * np.sin(ang * 47.0 - r * 4.0)
         + 0.10 * np.cos(ang * 13.0)
     )
-    inner_rgb = np.array([84.0, 80.0, 80.0], dtype=np.float64)
-    mid_rgb = np.array([58.0, 56.0, 58.0], dtype=np.float64)
-    limbal_rgb = np.array([22.0, 22.0, 24.0], dtype=np.float64)
+    inner_rgb = np.array([46.0, 35.0, 31.0], dtype=np.float64)
+    mid_rgb = np.array([34.0, 26.0, 23.0], dtype=np.float64)
+    limbal_rgb = np.array([15.0, 12.0, 11.0], dtype=np.float64)
 
     t_rad = np.clip((r - 0.38) / 0.46, 0.0, 1.0)
     iris = inner_rgb[None, None, :] * (1.0 - t_rad[:, :, None]) + mid_rgb[None, None, :] * t_rad[:, :, None]
-    iris = iris * (0.86 + 0.24 * fibers[:, :, None])
+    iris = iris * (0.90 + 0.18 * fibers[:, :, None])
     # Dark limbal ring near outer iris edge
     limbal = _smooth(0.76, 0.94, r)
     iris = iris * (1.0 - limbal[:, :, None]) + limbal_rgb[None, None, :] * limbal[:, :, None]
@@ -519,20 +519,15 @@ def make_sal_alt_iris_texture(size=256):
     outer = _smooth(0.92, 1.00, r)
     rgb = iris * (1.0 - outer[:, :, None]) + sclera_rgb[None, None, :] * outer[:, :, None]
 
-    # Clean round centered deep-black pupil (r <= 0.40)
-    pupil = 1.0 - _smooth(0.38, 0.43, r)
-    pupil_rgb = np.array([7.0, 6.0, 6.0], dtype=np.float64)
+    # Clean round centered deep-black pupil (r <= 0.40) blending seamlessly into near-black-brown iris
+    pupil = 1.0 - _smooth(0.38, 0.44, r)
+    pupil_rgb = np.array([10.0, 9.0, 9.0], dtype=np.float64)
     rgb = rgb * (1.0 - pupil[:, :, None]) + pupil_rgb[None, None, :] * pupil[:, :, None]
 
-    # ONE crisp specular white catchlight at viewer's upper-right (-X, +Z), cleanly outside the pupil
-    d_catch = np.sqrt((u + 0.35) ** 2 + (v - 0.35) ** 2)
-    catch = 1.0 - _smooth(0.075, 0.115, d_catch)
+    # ONE crisp small point of light at viewer's upper-right (-X, +Z), matching F1
+    d_catch = np.sqrt((u + 0.34) ** 2 + (v - 0.34) ** 2)
+    catch = 1.0 - _smooth(0.065, 0.100, d_catch)
     rgb = rgb * (1.0 - catch[:, :, None]) + np.array([255.0, 253.0, 250.0])[None, None, :] * catch[:, :, None]
-
-    # Tiny secondary subtle glint at viewer's lower-left iris edge (+X, -Z)
-    d_glint = np.sqrt((u - 0.42) ** 2 + (v + 0.36) ** 2)
-    glint = 0.24 * (1.0 - _smooth(0.04, 0.08, d_glint))
-    rgb = rgb * (1.0 - glint[:, :, None]) + np.array([220.0, 210.0, 200.0])[None, None, :] * glint[:, :, None]
 
     return np.clip(np.round(rgb), 0, 255).astype(np.uint8)
 
@@ -2450,21 +2445,30 @@ def assign_retargeted_uvs_and_bake_albedo(
         lid_ao = np.exp(-0.5 * ((np.sqrt(eye_r2) - 0.96) / 0.28) ** 2) * _smooth(-0.002, 0.009, sz) * _smooth(0.005, -0.018, sy)
         # Sharp arched palpebral lid crease directly under the hooded upper-lid fold + crisp upper lashline
         _dx_cr = np.abs(sx) - _eye_x_ao
-        _z_cr = _eye_z_ao + 0.0070 - 0.0024 * ((_dx_cr / 0.017) ** 2)
+        _z_cr = _eye_z_ao + 0.0052 - 0.0022 * ((_dx_cr / 0.017) ** 2)
         crease_ao = (
-            np.exp(-0.5 * ((_dx_cr / 0.0155) ** 2))
+            np.exp(-0.5 * ((_dx_cr / 0.0160) ** 2))
             * np.exp(-0.5 * (((sz - _z_cr) / 0.0014) ** 2))
             * _smooth(0.006, -0.016, sy)
         )
-        _z_lash = _eye_z_ao + 0.0046 - 0.0026 * ((_dx_cr / 0.016) ** 2)
+        _z_lash = _eye_z_ao + 0.0028 - 0.0024 * ((_dx_cr / 0.016) ** 2)
         lash_ao = (
-            np.exp(-0.5 * ((_dx_cr / 0.0145) ** 2))
-            * np.exp(-0.5 * (((sz - _z_lash) / 0.0011) ** 2))
+            np.exp(-0.5 * ((_dx_cr / 0.0150) ** 2))
+            * np.exp(-0.5 * (((sz - _z_lash) / 0.0012) ** 2))
             * _smooth(0.004, -0.016, sy)
         )
+        # B512 (1) + B516 (a): dark sub-brow fold shadow between brow & upper lid + crisp arched crease + lower bag line
+        _z_subbrow = _eye_z_ao + 0.0118 - 0.0020 * ((_dx_cr / 0.018) ** 2)
+        subbrow_ao = (
+            np.exp(-0.5 * ((_dx_cr / 0.0190) ** 2))
+            * np.exp(-0.5 * (((sz - _z_subbrow) / 0.0042) ** 2))
+            * _smooth(0.008, -0.016, sy)
+        )
+        # B512 (1): crisp curved under-eye bag crease right below the raised lower-lid cushion (matching F1's hard line)
+        _z_bag = _eye_z_ao - 0.0162 + 0.0038 * ((_dx_cr / 0.017) ** 2)
         bag_ao = (
-            np.exp(-0.5 * ((np.abs(sx) - _eye_x_ao) / 0.019) ** 2)
-            * np.exp(-0.5 * ((sz - (-0.0225)) / 0.0038) ** 2)
+            np.exp(-0.5 * ((_dx_cr / 0.0185) ** 2))
+            * np.exp(-0.5 * (((sz - _z_bag) / 0.0016) ** 2))
             * _smooth(0.005, -0.016, sy)
         )
         glab_ao = (
@@ -2484,9 +2488,9 @@ def assign_retargeted_uvs_and_bake_albedo(
         subm_ao = np.exp(-0.5 * (sx / 0.052) ** 2) * np.exp(-0.5 * ((sz - (-0.114)) / 0.0065) ** 2) * _smooth(0.025, -0.010, sy)
 
         ao_k = np.clip(
-            0.08 * lid_ao + 0.42 * crease_ao + 0.34 * lash_ao + 0.10 * bag_ao + 0.11 * glab_ao + 0.07 * fh_ao + 0.05 * alar_ao + 0.07 * subm_ao,
+            0.08 * lid_ao + 0.48 * crease_ao + 0.36 * subbrow_ao + 0.36 * lash_ao + 0.42 * bag_ao + 0.11 * glab_ao + 0.07 * fh_ao + 0.05 * alar_ao + 0.07 * subm_ao,
             0.0,
-            0.46,
+            0.54,
         )
         # Warm-tinted AO (darken G/B slightly more than R so shadows read warm clay, never muddy grey)
         sc[:, 0] *= (1.0 - 0.78 * ao_k)
@@ -3804,34 +3808,84 @@ def apply_pass19_step3_rest_sculpt(H):
         w_shift = np.maximum(w_ipd, 0.65 * w_brow_ipd)
         Q[:, 0] += np.sign(x) * _dx_ipd * w_shift
 
-        # Palpebral lid crease & hooded upper lid fold in post-shift eye coordinates (centered at _ex1 = 0.0424 m)
+        # B504 3(b) + B512 (1):
+        # 1. Bring rest upper lid DOWN across the top of each iris (-3.6 mm -Z, wrapped over eyeball)
+        #    and raise lower lid rim UP (+1.4 mm +Z) so aperture matches F1's heavy-lidded look.
+        # 2. Arched palpebral lid crease + hooded upper-lid fold.
+        # 3. Plump forward lower-lid bag (-3.6 mm -Y) + crisp incised under-bag crease (+3.2 mm +Y).
         _ex1 = _ex0 + _dx_ipd
         _qx = np.abs(Q[:, 0])
         _qy = Q[:, 1]
         _qz = Q[:, 2]
-        _r_eb = np.sqrt((_qx - _ex1) ** 2 + (_qy - _ey0) ** 2 + (_qz - _ez0) ** 2)
-        # Strictly outside the eyeball + inner lid rim so blink closure stays 0/288
-        _w_out = _sm(_er0 + 0.0012, _er0 + 0.0028, _r_eb) * (1.0 - _sm(0.004, 0.020, _qy))
         _dx_e = _qx - _ex1
-        _z_cr = _ez0 + 0.0070 - 0.0024 * ((_dx_e / 0.017) ** 2)
-        # Indented arched palpebral lid crease (+3.6 mm inward +Y)
+        _w_eye_front = 1.0 - _sm(0.004, 0.020, _qy)
+
+        _w_ulid = (
+            _w_eye_front
+            * np.exp(-0.5 * ((_dx_e / 0.0165) ** 2))
+            * np.exp(-0.5 * (((_qz - (_ez0 + 0.0065)) / 0.0055) ** 2))
+            * _sm(_ez0 + 0.0005, _ez0 + 0.0035, _qz)
+        )
+        _w_llid = (
+            _w_eye_front
+            * np.exp(-0.5 * ((_dx_e / 0.0160) ** 2))
+            * np.exp(-0.5 * (((_qz - (_ez0 - 0.0075)) / 0.0045) ** 2))
+            * (1.0 - _sm(_ez0 - 0.0035, _ez0 - 0.0005, _qz))
+        )
+        Q[:, 2] -= 0.0013 * _w_ulid
+        Q[:, 2] += 0.0006 * _w_llid
+        # Keep moved lid vertices cleanly outside eyeball surface (r_eye + 0.9 mm)
+        _rv = np.column_stack([np.abs(Q[:, 0]) - _ex1, Q[:, 1] - _ey0, Q[:, 2] - _ez0])
+        _rn = np.linalg.norm(_rv, axis=1)
+        _lid_moved = (_w_ulid + _w_llid) > 0.02
+        _min_r = _er0 + 0.0009
+        _push = _lid_moved & (_rn < _min_r) & (_rn > 1e-6)
+        if np.any(_push):
+            _sc = (_min_r / _rn[_push])
+            Q[_push, 0] = np.sign(Q[_push, 0]) * (_ex1 + _rv[_push, 0] * _sc)
+            Q[_push, 1] = _ey0 + _rv[_push, 1] * _sc
+            Q[_push, 2] = _ez0 + _rv[_push, 2] * _sc
+
+        _qx = np.abs(Q[:, 0])
+        _qy = Q[:, 1]
+        _qz = Q[:, 2]
+        _dx_e = _qx - _ex1
+        _r_eb = np.sqrt((_qx - _ex1) ** 2 + (_qy - _ey0) ** 2 + (_qz - _ez0) ** 2)
+        _w_out = _sm(_er0 + 0.0010, _er0 + 0.0026, _r_eb) * (1.0 - _sm(0.004, 0.020, _qy))
+        _z_cr = _ez0 + 0.0052 - 0.0022 * ((_dx_e / 0.017) ** 2)
         w_crease = (
             _w_out
             * np.exp(-0.5 * ((_dx_e / 0.0160) ** 2))
             * np.exp(-0.5 * (((_qz - _z_cr) / 0.0018) ** 2))
         )
         Q[:, 1] += 0.0036 * w_crease
-        # Full, heavy hooded upper-lid fold directly above the crease (-4.8 mm forward -Y, -3.0 mm downward -Z)
-        _z_hd = _z_cr + 0.0046
+        _z_hd = _z_cr + 0.0044
         _outer_bias = 1.0 + 0.28 * _sm(-0.004, 0.012, _dx_e)
         w_hood = (
             _w_out
             * np.exp(-0.5 * ((_dx_e / 0.0180) ** 2))
-            * np.exp(-0.5 * (((_qz - _z_hd) / 0.0044) ** 2))
+            * np.exp(-0.5 * (((_qz - _z_hd) / 0.0042) ** 2))
             * _outer_bias
         )
-        Q[:, 1] -= 0.0048 * w_hood
-        Q[:, 2] -= 0.0030 * w_hood
+        Q[:, 1] -= 0.0056 * w_hood
+        Q[:, 2] -= 0.0034 * w_hood
+
+        # Full lower-lid bag cushion (-4.0 mm forward -Y) + crisp incised under-bag crease (+3.5 mm +Y)
+        _z_bag_puff = _ez0 - 0.0108 + 0.0028 * ((_dx_e / 0.017) ** 2)
+        w_bag_puff = (
+            _w_out
+            * np.exp(-0.5 * ((_dx_e / 0.0175) ** 2))
+            * np.exp(-0.5 * (((_qz - _z_bag_puff) / 0.0034) ** 2))
+        )
+        Q[:, 1] -= 0.0040 * w_bag_puff
+        Q[:, 2] += 0.0010 * w_bag_puff
+        _z_bag_cr = _ez0 - 0.0162 + 0.0038 * ((_dx_e / 0.017) ** 2)
+        w_bag_cr = (
+            _w_out
+            * np.exp(-0.5 * ((_dx_e / 0.0185) ** 2))
+            * np.exp(-0.5 * (((_qz - _z_bag_cr) / 0.0020) ** 2))
+        )
+        Q[:, 1] += 0.0035 * w_bag_cr
 
         # B504 3(c) NOSE GEOMETRY: larger, BLUNT-ROUNDED, overhanging potato bulb +
         # defined alar wings + deeper subnasale overhang (matching F1 & P1; stays strictly
