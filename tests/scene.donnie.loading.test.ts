@@ -46,12 +46,12 @@ const makeFakeMan = (): BuiltDonnie => {
 };
 
 describe("Donnie scene loading & tier wiring", () => {
-  it("ships Donnie's Phase 4 body files on main and keeps Phase 5 head disabled", () => {
+  it("ships Donnie's body files and his built head's files on main (B480)", () => {
     expect(BODY_FILES_ON_MAIN).toBe(true);
-    expect(HEAD_FILES_ON_MAIN).toBe(false);
+    expect(HEAD_FILES_ON_MAIN).toBe(true);
     const files = shippedDonnieFiles("/");
     expect(files.body).toBe("/assets/men/donnie-body");
-    expect(files.head).toBeUndefined();
+    expect(files.head).toBe("/assets/men/donnie-head");
   });
 
   it("loads Donnie at both film and rough tiers, seats him at Donnie's seat, draws, and disposes cleanly", async () => {
