@@ -651,9 +651,49 @@ const qBetween = (a: Quat, b: Quat, s: number): Quat => {
 };
 
 /**
+ * From the turn `a` to the turn `b` with the card's FACE going the straight way: the face's normal (the
+ * card's own y) goes along the great arc from where `a` has it to where `b` has it, and the card turns about
+ * its own normal for what is left, both in step with `s`. So at every `s` the face's normal lies between
+ * its two ends, and a place that sees the face at neither end sees it at none between (the lead's B1008,
+ * Dec 5, 2026). `qBetween` turns about one axis for the whole of it, and where the turn about the normal is
+ * large that axis leans, and the normal swings out to the side on the way. MEASURED on the night of seed 2
+ * (the ends of every way, read from the drawn cards): Sal's normal swings 108.7 degrees between row and hand
+ * and the whole turn is 159.0 to 178.8 (his card lies with its long side to him and stands on end in his
+ * hand: near a half turn about the normal besides); Vince's 26.9 of a whole 27.3 to 48.3; Donnie's 100.3 of
+ * a whole 100.3 to 104.7. So Sal's alone went under 90 degrees on the way: by the holds' builder on the
+ * join's ad6669fb, three nights, 541 ticks to the place [-0.30, 1.05, 0.55] of the seat's box, the least
+ * 80.1; by tests/table.fansteps.test.ts on the code before this, 156 steps, the least 82.5.
+ */
+export const qFaceBetween = (a: Quat, b: Quat, s: number): Quat => {
+  const na = qTurn(a, [0, 1, 0]);
+  const nb = qTurn(b, [0, 1, 0]);
+  const axis = cross(na, nb);
+  const sin = Math.hypot(axis[0], axis[1], axis[2]);
+  const cos = na[0] * nb[0] + na[1] * nb[1] + na[2] * nb[2];
+  // The same normal at both ends (a turn about it alone), or the opposite one (no one straight way): one axis.
+  if (sin < 1e-6) return qBetween(a, b, s);
+  const swing = Math.atan2(sin, cos);
+  const about: Vec3 = [axis[0] / sin, axis[1] / sin, axis[2] / sin];
+  // `b` is `a` swung the whole way and then turned about `nb`: by how much.
+  const swung = qMul(qAxis(about, swing), a);
+  const rest = qMul(b, [-swung[0], -swung[1], -swung[2], swung[3]]);
+  // Which way round about the normal: a half turn is as short one way as the other, and Sal's is near one
+  // (MEASURED over the night of seed 2, the turn left about the normal between his row and his hand at the
+  // ends of 265 ways up: over 150 degrees in 159, under -150 in 53, to 178.0 on the one side of the half
+  // turn and -170.5 on the other; Vince's and Donnie's -41 to 41). So it is not the shorter way, which would
+  // go the other way round from one tick to the next as his hand moves: it is the way that is more than -90
+  // and at the most 270 degrees.
+  let twist = 2 * Math.atan2(rest[0] * nb[0] + rest[1] * nb[1] + rest[2] * nb[2], rest[3]);
+  while (twist > 1.5 * Math.PI) twist -= 2 * Math.PI;
+  while (twist <= -0.5 * Math.PI) twist += 2 * Math.PI;
+  return qUnit(qMul(qAxis(about, swing * s), qMul(qAxis(na, twist * s), a)));
+};
+
+/**
  * A fan card on its way: `share` of the straight line from its place in the row to its place in the hand (0 the
  * row, 1 the hand). `holdL` is the man's left hold now; the card keeps the row's turn while its middle is
- * farther than FAN_TURN_NEAR_M from it, and turns to the hand's over the rest (the shorter way round).
+ * farther than FAN_TURN_NEAR_M from it, and turns to the hand's over the rest, its face the straight way
+ * (`qFaceBetween`).
  */
 export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readonly<Vec3>): Pose => {
   const s = Math.min(1, Math.max(0, share));
@@ -663,10 +703,10 @@ export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readon
   const near = Math.hypot(p[0] - holdL[0], p[1] - holdL[1], p[2] - holdL[2]);
   const end = Math.hypot(inHand.p[0] - holdL[0], inHand.p[1] - holdL[1], inHand.p[2] - holdL[2]);
   const turn = near >= FAN_TURN_NEAR_M ? 0 : end >= FAN_TURN_NEAR_M ? s : Math.min(1, (FAN_TURN_NEAR_M - near) / (FAN_TURN_NEAR_M - end));
-  return { p, q: turn <= 0 ? row.q : qBetween(row.q, inHand.q, turn) };
+  return { p, q: turn <= 0 ? row.q : qFaceBetween(row.q, inHand.q, turn) };
 };
 
-const WAY_KEYS = ["fanUp", "fanOf", "fanDx", "fanDy", "fanDz", "fanI", "fanN", "fanSeat"] as const;
+const WAY_KEYS = ["fanUp", "fanOf", "fanDx", "fanDy", "fanDz", "fanI", "fanN", "fanSeat", "fanAt"] as const;
 /** A card that rides on a path gives up this much of its way from the hand in a tick, at the most, metres. */
 const RIDE_STEP_M = 0.02;
 /** Takes a card's way off it: it is at the end its spot names, or where its path has it. */
@@ -696,14 +736,15 @@ export const wayShareOf = (t: Readonly<Thing>): number => {
   return Number.isFinite(s) ? Math.min(1, Math.max(0, s)) : 0;
 };
 /**
- * Whose fan such a card left, which card of how many it was there, and where the world had it in that hand
- * (its path's start and the whole of its way): what the drawer needs to draw it from the built man's hand.
+ * Whose fan such a card left, which card of how many it was there, where the world had it in that hand
+ * (its path's start and the whole of its way) and the tick it left on (`at`): what the drawer needs to draw
+ * it from the built man's hand as that hand was on that tick.
  */
-export const wayFromOf = (t: Readonly<Thing>): { seat: SeatName; i: number; n: number; hand: Vec3 } | null => {
+export const wayFromOf = (t: Readonly<Thing>): { seat: SeatName; i: number; n: number; hand: Vec3; at: number | null } | null => {
   const d = t.data;
   if (wayShareOf(t) <= 0 || typeof d.fanSeat !== "string" || !(d.fanSeat in SEATS) || typeof d.fanI !== "number" || typeof d.fanN !== "number" || !(d.fanN >= 1)) return null;
   const hand: Vec3 = [Number(d.fromX) + Number(d.fanDx), Number(d.fromY) + Number(d.fanDy), Number(d.fromZ) + Number(d.fanDz)];
-  return hand.every(Number.isFinite) ? { seat: d.fanSeat as SeatName, i: d.fanI, n: d.fanN, hand } : null;
+  return hand.every(Number.isFinite) ? { seat: d.fanSeat as SeatName, i: d.fanI, n: d.fanN, hand, at: typeof d.fanAt === "number" && Number.isFinite(d.fanAt) ? d.fanAt : null } : null;
 };
 /**
  * Where such a card is drawn: at `base` (its path's place with the world's ride on it: `drawnOnMove`, or `t.p`)
@@ -717,7 +758,7 @@ export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>,
   const near = Math.hypot(p[0] - holdL[0], p[1] - holdL[1], p[2] - holdL[2]);
   const end = Math.hypot(inHand.p[0] - holdL[0], inHand.p[1] - holdL[1], inHand.p[2] - holdL[2]);
   const turn = near >= FAN_TURN_NEAR_M ? 0 : end >= FAN_TURN_NEAR_M ? s : Math.min(1, (FAN_TURN_NEAR_M - near) / (FAN_TURN_NEAR_M - end));
-  return { p, q: turn <= 0 ? base.q : qBetween(base.q, inHand.q, turn) };
+  return { p, q: turn <= 0 ? base.q : qFaceBetween(base.q, inHand.q, turn) };
 };
 /**
  * A card with a way left has just been put on a path: the way is stretched so that it gives up RIDE_STEP_M a
@@ -732,6 +773,13 @@ const rideOn = (t: Thing, tick: number) => {
   if (!(d.fanUp > 0) || !Number.isFinite(far) || !Number.isFinite(of)) return dropWay(t);
   d.fanUp = Math.max(1, Math.round((d.fanUp / FAN_WAY_TICKS) * of));
   d.fanOf = of;
+  // The tick it left the hand on: the drawer draws it from the hand as it was then (draw.ts, `holdLThen`).
+  if (Number.isFinite(tick)) d.fanAt = tick;
+  // On a man's move: what it gives up of the way in a tick is kept with the stamp (`HandMove.ride`), so a
+  // card that goes alone goes that much slower (handsteps.ts, `firstStepOf`). MEASURED Dec 5, 2026 on the
+  // join with the men's 4f81dcf1 (Vince's giver, no steps for his folds and discards): 175 such cards of his
+  // on three nights stepped 60.2 to 62.1 mm, the go's 48 mm and the way's 19.6 mm in one tick.
+  if (typeof d.mvSeat === "string") d.mvRide = far / of;
 };
 /**
  * A man's card that is on its way down from his hand and is now put on a path: it lies in his row for the
@@ -758,16 +806,28 @@ const salSliceBefore = (s: SalCardActionState): SalCardActionState | null => {
  * One tick of the ways of the men's cards between row and hand. `data.fanUp` is how many ticks of the way from
  * its place in the row (0) to its place in the hand (FAN_WAY_TICKS) a card has gone; it is written where the
  * card is taken up (`takeRowUp`: 0) or laid down (`layFanOnItsWay`: FAN_WAY_TICKS), goes one a tick toward the end
- * its spot names, and is taken off there: a card with none is at the end its spot names. Kept in the world, so
+ * its spot names (a man's: none on a tick his body steps and a third more on the others, see below), and is
+ * taken off there: a card with none is at the end its spot names. Kept in the world, so
  * the drawer keeps nothing: a fan laid down in the middle of its way up goes down from where it had got to.
  * The world's own place of the card (`t.p`) goes the same way: on the straight line between where it lies in
  * the row and where the world has it in the fan (at the seat's fixed hold, `holdPoseOf`), so no reader of the
  * world sees it go the whole way in one tick either. Its turn, `where` and the rest are its spot's from the
  * first tick, as before.
  */
-export const stepFanWays = (things: ThingsSlice): void => {
+export const stepFanWays = (things: ThingsSlice, bodySteps?: (seat: SeatName) => boolean | null, ticksPerStep = DEFAULT_TICKS_PER_STEP): void => {
   const seats = new Set<SeatName>();
   const landed: Thing[] = [];
+  // How much of the way a card of the seat goes on this tick, in ticks of the way: 1 for a seat with no built
+  // body; for a man none on the tick his body steps and `ticksPerStep / (ticksPerStep - 1)` on the others.
+  const shares = new Map<SeatName, number>();
+  const shareOf = (seat: SeatName): number => {
+    let share = shares.get(seat);
+    if (share === undefined) {
+      const stepsNow = ticksPerStep > 1 ? (bodySteps?.(seat) ?? null) : null;
+      shares.set(seat, (share = stepsNow === null ? 1 : stepsNow ? 0 : ticksPerStep / (ticksPerStep - 1)));
+    }
+    return share;
+  };
   for (const t of things.list) {
     if (!t || t.kind !== "card" || typeof t.data?.fanUp !== "number") continue;
     const spot = spotOf(t);
@@ -785,7 +845,21 @@ export const stepFanWays = (things: ThingsSlice): void => {
       continue;
     }
     const on = (spot === "fan" || spot === "row") && free;
-    const next = !on ? -1 : spot === "fan" ? t.data.fanUp + 1 : t.data.fanUp - 1;
+    // THE WAY TAKES NO STEP OF ITS OWN ON THE TICK HIS BODY STEPS (`bodySteps`). The hand end of the way is
+    // drawn at his hold, and his hold goes a whole puppet step on one tick in four: a card that is `s` of
+    // the way up takes `s` of that step with it. MEASURED Dec 5, 2026, the list-read night of seed 2 with
+    // Sal's b5a45067: five cards of his at 8 of 12 of a way of 396 mm (33 mm a tick) went 59.6 to 60.4 mm on
+    // the tick his hold stepped 38.1 mm ("look at his cards.2", tick 10380), ten such steps in the night. So
+    // on that tick the card goes with the hand alone, and on the three ticks between two steps of his it
+    // goes four ticks' worth of the way: the way is still FAN_WAY_TICKS ticks long while he keeps to one
+    // action (a tick more or less where he begins another on the way).
+    const share = on ? shareOf(t.data.seat as SeatName) : 1;
+    if (on && share === 0) {
+      seats.add(t.data.seat as SeatName);
+      continue;
+    }
+    const gone = Math.round((spot === "fan" ? t.data.fanUp + share : t.data.fanUp - share) * 1e6) / 1e6;
+    const next = !on ? -1 : gone;
     if (!on || next >= FAN_WAY_TICKS || next <= 0) {
       dropWay(t);
       if (on) landed.push(t);

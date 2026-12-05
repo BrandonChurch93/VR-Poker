@@ -131,6 +131,7 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
       let holdWas: THREE.Vector3[] | null = null;
       const byWhat = new Map<string, number>();
       const glassSteps: string[] = [];
+      const withHolds: { d: number; line: string }[] = [];
       let glasses = 0;
       let table = 0;
       let players = 0;
@@ -191,7 +192,13 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
           }
           const withHold = holdWas !== null && holds.some((_, h) => holdNow[h]!.distanceTo(holdWas![h]!) > STEP_MOST_M && Math.hypot(at[0] - holdNow[h]!.x, at[1] - holdNow[h]!.y, at[2] - holdNow[h]!.z) <= WITH_HOLD_M);
           if (withHold) {
-            if (over) holdsOwn += 1;
+            if (over) {
+              holdsOwn += 1;
+              // Which hold went, and how far: the men's builders' to read (the ten largest are printed).
+              const h = holds.findIndex((_, k) => holdNow[k]!.distanceTo(holdWas![k]!) > STEP_MOST_M && Math.hypot(at[0] - holdNow[k]!.x, at[1] - holdNow[k]!.y, at[2] - holdNow[k]!.z) <= WITH_HOLD_M);
+              const man = holds[h]!.man;
+              withHolds.push({ d, line: `${t.id} ${(d * 1000).toFixed(1)} mm at tick ${world.tick}, ${man}'s ${holds[h]!.side} hold went ${(holdNow[h]!.distanceTo(holdWas![h]!) * 1000).toFixed(1)} mm, ${man} doing "${world.men[man].action}"` });
+            }
             continue;
           }
           const who = typeof t.data.mvSeat === "string" ? t.data.mvSeat : typeof t.data.fanSeat === "string" ? t.data.fanSeat : String(t.data.seat ?? t.owner ?? "");
@@ -219,6 +226,7 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
       console.log(
         `MEASURED rough, seed ${SEED}, ${read.timed} (${read.said}), ${ticks} ticks, ${steps} steps of drawn things (${onPath} on a path, ${riding} of those a card with some of its way from a hand left): over ${STEP_MOST_M * 1000} mm by the table ${table}${named.length ? ` (${named.join("; ")})` : ""}, its largest step ${(largest * 1000).toFixed(1)} mm${largestAt ? ` at ${largestAt}` : ""}; with a man's hold that itself went over ${STEP_MOST_M * 1000} mm ${holdsOwn}; in the player's hands ${players}`,
       );
+      console.log(`MEASURED the same night, the ten largest steps over ${STEP_MOST_M * 1000} mm of a thing that went with a man's hold: ${withHolds.sort((a, b) => b.d - a.d).slice(0, 10).map((w) => w.line).join("; ") || "none"}`);
       console.log(`MEASURED the same night, a man's glass drawn in his hand: steps over ${STEP_MOST_M * 1000} mm ${glasses}${glassSteps.length ? `: ${glassSteps.join("; ")}` : ""}`);
       expect(onPath, "things were drawn on paths in this night").toBeGreaterThan(10000);
       expect(riding, "cards rode from a hand onto a path in this night").toBeGreaterThan(100);

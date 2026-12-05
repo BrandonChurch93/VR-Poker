@@ -25,7 +25,7 @@ import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
 import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
-import { stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
+import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
 export * from "./kinds";
@@ -247,6 +247,8 @@ export const system: System = {
     world.things.happened = [];
     world.things.waitingDeal = null;
     setTable(world.things);
+    // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
+    forgetSteps();
     for (const side of HAND_SIDES) world.things.handWas[side] = { p: safeVec3(handPoint(world, side)), holds: null };
   },
 
@@ -304,7 +306,17 @@ export const system: System = {
 
     // 3 and 4. Paths, then the free things.
     stepPaths(things, safeTick);
-    stepFanWays(things);
+    // A man's body steps on the ticks that are whole puppet steps from his action's start (src/scenes/men/drawn.ts).
+    // This step makes the state of `safeTick + 1`, which is the tick it is drawn at.
+    const perStep = clock.tickHz / clock.puppetStepHz;
+    stepFanWays(
+      things,
+      (seat) => {
+        const man = world.men?.[seat as ManName];
+        return man && Number.isFinite(man.actionSince) ? (((safeTick + 1 - man.actionSince) % perStep) + perStep) % perStep === 0 : null;
+      },
+      perStep,
+    );
     stepFreeThings(things, clock, safeTick);
 
     // 5. Liquids and strays.

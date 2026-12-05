@@ -60,6 +60,14 @@ const collectMaterialTextures = (mat: THREE.Material, out: Set<THREE.Texture>): 
  */
 const grabHoldCache = new WeakMap<object, Map<string, Pose>>();
 
+/**
+ * Per built man: his left hold as his slice and a tick give it (`holdLThen`). What is kept is the answer of a
+ * question with one answer, under the whole of the question as its key, so a still is the same whether the
+ * night was played to it or stepped to it from any tick before.
+ */
+const thenHoldCache = new WeakMap<object, Map<string, Pose>>();
+const THEN_HOLDS_MOST = 48;
+
 /** Teardown handle for the currently mounted table scene, if any. */
 let activeDispose: (() => void) | null = null;
 
@@ -1390,6 +1398,35 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     // How far it is from the row (0) to the hand (1) is the lesser of two: the card's own `fanUpOf` (cards.ts:
     // kept in the world by the table's step from the tick the game takes it up or lays it down) and `byPlay`,
     // what the man plays at this tick (he lays the fan down for a step of his own). `fanWayPose` is its place there.
+    // A CARD THAT HAS LEFT A HAND TAKES NONE OF THE HAND'S LATER STEPS (the lead's B960 (2)). His left hold as
+    // it was on a tick gone by: his slice is read back to the start he was in on that tick (`before`,
+    // `befores`), he is posed on it, the hold is read, and he is posed again as he is now. MEASURED Dec 5, 2026
+    // on the list-read night of seed 2 with the holds' 08a649a8 and Sal's c77db17f merged: card.37, six ticks
+    // out of Vince's fan, stepped 60.5 mm at tick 45264, 43.0 mm of it the world's and the rest 11/17 of his
+    // left hold's step of 31.6 mm with what the built hand is away from the world's coming off.
+    const holdLThen = (name: "Sal" | "Vince" | "Donnie", man: HeldBody, tick: number): Pose => {
+      type Start = { action: string; variant: number; since: number; line?: unknown; lineSince?: unknown };
+      type Slice = { action: string; variant: number; actionSince: number; actionUntil?: number; before?: Start | null; befores?: Start[] };
+      let slice = world.men[name] as unknown as Slice;
+      for (let n = 0; n < 12 && tick < slice.actionSince; n++) {
+        const before = slice.befores && slice.befores.length > 0 ? slice.befores[0] : slice.before;
+        if (!before) break;
+        const rest = (slice.befores ?? []).slice(1);
+        slice = { ...slice, action: before.action, variant: before.variant, actionSince: before.since, actionUntil: slice.actionSince, before: rest[0] ?? null, befores: rest };
+      }
+      const starts = (slice.befores && slice.befores.length > 0 ? slice.befores : slice.before ? [slice.before] : []).map((b) => `${b.action}.${b.variant}.${b.since}`).join(",");
+      const key = `${tick}|${slice.action}.${slice.variant}.${slice.actionSince}.${slice.actionUntil ?? ""}|${starts}`;
+      let kept = thenHoldCache.get(man);
+      if (!kept) thenHoldCache.set(man, (kept = new Map()));
+      const had = kept.get(key);
+      if (had) return had;
+      man.drawAt({ ...world, men: { ...world.men, [name]: slice } } as never, tick);
+      const pose = readHoldLPose(man.body.holds.L as THREE.Object3D);
+      shownOf.set(man, man.drawAt(world as never, frame.tick).now);
+      if (kept.size >= THEN_HOLDS_MOST) kept.clear();
+      kept.set(key, pose);
+      return pose;
+    };
     const carryFan = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, byPlay: (now: () => HeldNow) => number, fanAt: (holdL: Pose) => Pose): void => {
       if (!man || !world.men?.[name] || !frame || !Number.isFinite(frame.tick)) return;
       const inFan = (t: Thing): boolean => spotOf(t) === "fan";
@@ -1398,17 +1435,18 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         .filter((t) => t && t.kind === "card" && t.data?.seat === name && (inFan(t) || (spotOf(t) === "row" && !t.data.path && t.where !== "away" && t.heldBy === null && fanUpOf(t) > 0)))
         .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
       // The cards that left his fan on a path with some of their way from his hand still on them (a fold, a
-      // discard, a gather: cards.ts, wayLeftOf): drawn from his built hand, not from the world's fixed hold.
+      // discard, a gather: cards.ts, wayLeftOf): drawn from his built hand as it was on the tick they left it,
+      // not from the world's fixed hold.
       const riders = list.filter((t) => t && t.kind === "card" && t.where !== "away" && wayFromOf(t)?.seat === name);
       if (riders.length > 0) {
         nowOf(man);
         const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
-        const hold = fanAt(holdL);
         for (const t of riders) {
           const from = wayFromOf(t)!;
           const onMove = drawnOnMove(world, t, frame.tick);
           if (onMove?.hidden) continue;
-          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(hold, from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), holdL.p));
+          const then = from.at !== null && from.at < frame.tick ? holdLThen(name, man, from.at) : holdL;
+          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), then.p));
         }
       }
       if (fan.length === 0) return;
