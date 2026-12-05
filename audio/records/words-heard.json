@@ -17378,6 +17378,46 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:32 AM MT",
    "file": "out/work/sound/rest-cuts/A7.08.take1/A7.08.wav"
+  },
+  "5e27c7cdfc427d8788a7ecc2a00dfcb0377d1d5bd149fef8ced0852f5f9a8f7c:small.en": {
+   "text": "2-Pair",
+   "words": [
+    {
+     "w": "2",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.406
+    },
+    {
+     "w": "-Pair",
+     "start": 0.4,
+     "end": 0.84,
+     "p": 0.654
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:32 AM MT",
+   "file": "audio/voice/source/A9.13.take1.wav"
+  },
+  "db51d4dae57e3037f7c3f840a6cd45d2a50163564bc686208f33231260d90642:small.en": {
+   "text": "Two pair!",
+   "words": [
+    {
+     "w": "Two",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.299
+    },
+    {
+     "w": "pair!",
+     "start": 0.22,
+     "end": 0.48,
+     "p": 0.594
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:32 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.13.take1/A9.13.wav"
   }
  },
  "rows": {
@@ -22970,6 +23010,46 @@
      "vince",
      "takes",
      "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:32 AM MT"
+  },
+  "A9.13": {
+   "id": "A9.13",
+   "piece": "rest9",
+   "take": "A9.13.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Two pair.",
+   "cut": {
+    "file": "audio/voice/source/A9.13.take1.wav",
+    "start": 0.18,
+    "end": 1.05
+   },
+   "sha256": "db51d4dae57e3037",
+   "first": {
+    "model": "small.en",
+    "heard": "Two pair!",
+    "pass": true,
+    "want": [
+     "two",
+     "pair"
+    ],
+    "got": [
+     "two",
+     "pair"
     ],
     "missing": [],
     "twice": [],

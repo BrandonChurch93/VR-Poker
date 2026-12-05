@@ -5766,6 +5766,44 @@
     ]
    }
   },
+  "A9.13": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A9.13",
+     "seconds": 0.87,
+     "loop": null,
+     "lufs": -19.3,
+     "peakDb": -3.9,
+     "index": 0,
+     "id": "A9.13",
+     "take": 1,
+     "source": "audio/voice/cuts/A9.13.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 0.75
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "Two",
+      "start": 0.06,
+      "end": 0.22
+     },
+     {
+      "w": "pair.",
+      "start": 0.3,
+      "end": 0.62
+     }
+    ]
+   }
+  },
   "A9.16": {
    "kind": "line",
    "pieces": [
@@ -35889,6 +35927,79 @@
      "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"Pair!\" (score 0, at 0.552 to 0.654 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
      "the first word starts late after the file's first sound (Decision B48): \"Pair!\" starts at 0.15 s, the file sounds from 0.03 s, 0.12 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "A9.13",
+    "piece": "A9.13",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A9.13.wav",
+    "gainDb": 0,
+    "seconds": 0.87,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.75
+     },
+     "firstWordAfterSound": 0.03,
+     "words": [
+      {
+       "w": "Two",
+       "start": 0.06,
+       "end": 0.22
+      },
+      {
+       "w": "pair.",
+       "start": 0.3,
+       "end": 0.62
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A9.13.ogg",
+      "bytes": 8704,
+      "sha256": "1c78af2aa8145810",
+      "seconds": 0.87,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -3.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -19.3,
+      "timing": "public/audio/opus/voice/A9.13.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A9.13.mp3",
+      "bytes": 7508,
+      "sha256": "4bdab6c3594fdcb5",
+      "seconds": 0.87,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.3 dB against -3.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.6,
+      "timing": "public/audio/mp3/voice/A9.13.json"
+     }
+    }
    },
    {
     "id": "A9.16",
