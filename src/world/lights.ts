@@ -297,12 +297,12 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const MEN_LIGHT_TRIAL_TABLE: Record<"rough" | "film", Record<SeatName, { top: number; fill: number; shadow: number | null }>> = {
     rough: {
       sal: { top: 0.98, fill: 0.38, shadow: null },
-      vince: { top: 1.65, fill: 0.0, shadow: null },
+      vince: { top: 1.78, fill: 0.0, shadow: null },
       donnie: { top: 2.45, fill: 0.0, shadow: null },
     },
     film: {
       sal: { top: 1.15, fill: 1.65, shadow: 1.0 },
-      vince: { top: 2.20, fill: 0.65, shadow: 0.92 },
+      vince: { top: 2.35, fill: 0.65, shadow: 0.92 },
       donnie: { top: 3.50, fill: 0.0, shadow: 0.05 },
     },
   };
@@ -311,7 +311,25 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     vince: 0.88,
     donnie: 0.0,
   };
+  // B1086 (1)(b) Per-man, per-tier baked rest-pose skin AO strength (multiplies skin direct+indirect diffuse; OFF unless ?menlight=trial).
+  const HEAD_AO_STRENGTH: Record<"rough" | "film", Record<ManKey, number>> = {
+    rough: {
+      sal: parseNumParam("sal_ao") ?? 6.2,
+      vince: parseNumParam("vince_ao") ?? 0.65,
+      donnie: parseNumParam("donnie_ao") ?? 0.0,
+    },
+    film: {
+      sal: parseNumParam("sal_ao") ?? 10.5,
+      vince: parseNumParam("vince_ao") ?? 1.25,
+      donnie: parseNumParam("donnie_ao") ?? 0.0,
+    },
+  };
+  const headAoSeen = new WeakSet<THREE.Material>();
+  let headAoTaggedCount = 0;
+  let headAoScanCalls = 0;
   const HEAD_SHADOW_OFF = trialQuery?.get("headshadow") === "0";
+  const HEAD_FELT_OFF = trialQuery?.get("headfelt") === "0";
+  const FLAT_HEAD_ON = trialQuery?.get("flathead") === "1";
   const NEON_OFF = trialQuery?.get("neon") === "0";
   const menLightGainOf = (seat: SeatName, tier: string): { top: number; fill: number; shadow: number | null } => {
     const ov = MEN_LIGHT_OVERRIDES[seat];
@@ -674,11 +692,38 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
     headFeltScanCalls++;
     if (frame.tier === "rough" && now.lamp > 0) {
       const fs = Math.min(1, now.lamp);
-      uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs);
+      uHeadFeltLamp.value.set(
+        HEAD_FELT_OFF ? 0 : lampColour.r * fs,
+        HEAD_FELT_OFF ? 0 : lampColour.g * fs,
+        HEAD_FELT_OFF ? 0 : lampColour.b * fs,
+      );
       uHeadWrapScale.value = !DONNIE_WRAP_OFF ? fs : 0;
     } else {
       uHeadFeltLamp.value.set(0, 0, 0);
       uHeadWrapScale.value = 0;
+    }
+    if (FLAT_HEAD_ON && headAoScanCalls < 4) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh) return;
+        if (!manKeyFromObject(o)) return;
+        const m = o as THREE.Mesh;
+        if ((m.userData as Record<string, unknown>).__flatApplied) return;
+        (m.userData as Record<string, unknown>).__flatApplied = true;
+        const toBasic = (mat: THREE.Material) => {
+          const std = mat as THREE.MeshStandardMaterial;
+          return new THREE.MeshBasicMaterial({
+            name: mat.name,
+            map: std.map ?? null,
+            color: std.color ? std.color.clone() : new THREE.Color(0xffffff),
+            side: mat.side,
+            transparent: mat.transparent,
+            opacity: mat.opacity,
+          });
+        };
+        m.material = Array.isArray(m.material) ? m.material.map(toBasic) : toBasic(m.material);
+      });
     }
     if (frame.tier === "rough" && now.neon > 0) {
       const ns = Math.min(1, now.neon);
@@ -686,6 +731,44 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
     } else {
       uSalRimColor.value.set(0, 0, 0);
     }
+    if (MEN_LIGHT_TRIAL_ON && headAoTaggedCount < 3 && (headAoScanCalls < 4 || headAoScanCalls % 30 === 0)) {
+      const tierKey: "rough" | "film" = frame.tier === "film" ? "film" : "rough";
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh) return;
+        const manKey = manKeyFromObject(o);
+        if (!manKey) return;
+        const m = o as THREE.Mesh;
+        if (!m.geometry || !m.geometry.attributes || !m.geometry.attributes._head_ao) return;
+        const strength = Math.max(0, Math.min(14.0, HEAD_AO_STRENGTH[tierKey][manKey]));
+        if (strength <= 0) return;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || headAoSeen.has(mat)) continue;
+          if (!HEAD_SKIN_MATS.has(mat.name)) continue;
+          headAoSeen.add(mat);
+          headAoTaggedCount++;
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|headAoV2:${tierKey}:${manKey}:${strength.toFixed(3)}`;
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.vertexShader = shader.vertexShader
+              .replace("#include <common>", "#include <common>\nattribute float _head_ao;\nvarying float vHeadAo;")
+              .replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvHeadAo = _head_ao;");
+            shader.fragmentShader = shader.fragmentShader
+              .replace("#include <common>", "#include <common>\nvarying float vHeadAo;")
+              .replace(
+                "#include <aomap_fragment>",
+                `#include <aomap_fragment>\n{\n  float headAoMul = pow(clamp(vHeadAo, 0.05, 1.0), ${strength.toFixed(3)});\n  reflectedLight.directDiffuse *= headAoMul;\n  reflectedLight.indirectDiffuse *= headAoMul;\n}`,
+              );
+          };
+          mat.needsUpdate = true;
+        }
+      });
+    }
+    headAoScanCalls++;
     if (!SAL_HAND_OFF && salHandTaggedCount < 2 && (salHandScanCalls < 4 || salHandScanCalls % 30 === 0)) {
       let rootObj: THREE.Object3D = parent;
       while (rootObj.parent) rootObj = rootObj.parent;
