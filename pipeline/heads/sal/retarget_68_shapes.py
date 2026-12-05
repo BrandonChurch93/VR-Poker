@@ -2504,6 +2504,50 @@ def assign_retargeted_uvs_and_bake_albedo(
         sc[:, 1] *= (1.155 + 0.295 * w_lower_lift + 0.080 * w_left_cheek)
         sc[:, 2] *= (1.235 + 0.355 * w_lower_lift + 0.135 * w_left_cheek)
 
+        # B504 3(c) NOSE ALBEDO:
+        # (a) Remove thin dark drawn nostril-seam/outline artifacts baked onto the front of the nose bulb
+        #     from the target mesh (blind reader line 125: "thin dark drawn outlines on the nose").
+        _nose_clean_zone = (
+            (np.abs(sx) < 0.036)
+            & (sz > -0.057)
+            & (sz < -0.014)
+            & (sy < -0.020)
+        )
+        if np.any(_nose_clean_zone):
+            _n_rgb = sc[_nose_clean_zone]
+            _n_lum = 0.299 * _n_rgb[:, 0] + 0.587 * _n_rgb[:, 1] + 0.114 * _n_rgb[:, 2]
+            _med_rgb = np.percentile(_n_rgb, 60, axis=0)
+            _med_lum = float(np.percentile(_n_lum, 60))
+            # Any dark drawn stroke on the front-facing bulb (y < -0.030 or z > -0.052) is replaced smoothly
+            _dark_drop = np.clip((_med_lum - _n_lum - 0.018) / 0.055, 0.0, 1.0)
+            _front_keep = np.maximum(
+                _smooth(-0.055, -0.049, sz[_nose_clean_zone]),
+                _smooth(-0.048, -0.058, sy[_nose_clean_zone]),
+            )
+            _fix_w = _dark_drop * _front_keep
+            sc[_nose_clean_zone] = _n_rgb * (1.0 - _fix_w[:, None]) + _med_rgb[None, :] * _fix_w[:, None]
+
+        # (b) Ruddy warm terracotta nose bulb & alar wings (Target F1 nose tip ~ 158..174, 112..115, 93..98),
+        #     applied AFTER w_lower_lift so it is not washed out into pale beige.
+        _nose_red = (
+            np.exp(-0.5 * (sx / 0.024) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.039)) / 0.016) ** 2)
+            * _smooth(-0.018, -0.042, sy)
+            * _smooth(-0.057, -0.047, sz)
+        )
+        sc[:, 0] *= (1.0 - 0.08 * _nose_red)
+        sc[:, 1] *= (1.0 - 0.18 * _nose_red)
+        sc[:, 2] *= (1.0 - 0.22 * _nose_red)
+        # Subtle warm alar-wing crease definition along outer nostril flanks
+        _alar_crease = (
+            np.exp(-0.5 * ((np.abs(sx) - 0.025) / 0.0040) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.045)) / 0.0080) ** 2)
+            * _smooth(-0.018, -0.038, sy)
+        )
+        sc[:, 0] *= (1.0 - 0.10 * _alar_crease)
+        sc[:, 1] *= (1.0 - 0.16 * _alar_crease)
+        sc[:, 2] *= (1.0 - 0.18 * _alar_crease)
+
         albedo[skin_mask] = np.clip(sc, 0.0, 1.0).astype(np.float32)
 
         # Smooth lower back/side neck below the ear with a smooth Y ramp (no hard vertical cutoff at y=0.015)
@@ -3788,6 +3832,53 @@ def apply_pass19_step3_rest_sculpt(H):
         )
         Q[:, 1] -= 0.0048 * w_hood
         Q[:, 2] -= 0.0030 * w_hood
+
+        # B504 3(c) NOSE GEOMETRY: larger, BLUNT-ROUNDED, overhanging potato bulb +
+        # defined alar wings + deeper subnasale overhang (matching F1 & P1; stays strictly
+        # above upper lip z > -0.056 so jawOpen cigar ride & blink 0/288 stay intact).
+        _nx = np.abs(Q[:, 0])
+        _ny = Q[:, 1]
+        _nz = Q[:, 2]
+        _w_nose_front = (1.0 - _sm(-0.028, -0.012, _ny)) * _sm(-0.056, -0.048, _nz)
+        # Broad blunt-rounded nose ball (super-Gaussian in Z so tip is a round dome, NOT a point!)
+        _r_bulb = np.sqrt((_nx / 0.020) ** 2 + ((_nz - (-0.041)) / 0.017) ** 2)
+        _w_bulb = _w_nose_front * np.exp(-0.5 * (_r_bulb ** 2.6))
+        Q[:, 1] -= 0.0074 * _w_bulb
+        # Extra forward fullness on upper & lower flanks of the bulb (blunts the tip radius!)
+        _w_blunt = _w_nose_front * np.exp(-0.5 * ((_r_bulb - 0.72) / 0.42) ** 2)
+        Q[:, 1] -= 0.0022 * _w_blunt
+        # Heavy downward droop on the lower bulb (-3.6 mm -Z)
+        Q[:, 2] -= 0.0036 * _w_bulb * _sm(-0.024, -0.040, _nz)
+        # Moderate outward broadening of bulb & alar wings (+2.8 mm bulb, +2.6 mm alae)
+        Q[:, 0] += np.sign(Q[:, 0]) * 0.0028 * _w_bulb * _sm(0.002, 0.014, _nx)
+        _w_alae = (
+            _w_nose_front
+            * np.exp(-0.5 * ((_nx - 0.017) / 0.0075) ** 2)
+            * np.exp(-0.5 * ((_nz - (-0.044)) / 0.0085) ** 2)
+        )
+        Q[:, 0] += np.sign(Q[:, 0]) * 0.0026 * _w_alae
+        Q[:, 1] -= 0.0032 * _w_alae
+        # Smooth upper-bridge carry from nasion into the bulb (-3.4 mm forward -Y)
+        _w_bridge = (
+            (1.0 - _sm(-0.024, -0.008, _ny))
+            * np.exp(-0.5 * (_nx / 0.013) ** 2)
+            * np.exp(-0.5 * ((_nz - (-0.022)) / 0.013) ** 2)
+        )
+        Q[:, 1] -= 0.0034 * _w_bridge
+        # Crisp alar groove tuck (+1.8 mm inward +Y) and subnasale setback (+1.5 mm +Y) for overhanging bulb
+        _w_alar_groove = (
+            _w_nose_front
+            * np.exp(-0.5 * ((_nx - 0.0265) / 0.0040) ** 2)
+            * np.exp(-0.5 * ((_nz - (-0.044)) / 0.0075) ** 2)
+        )
+        Q[:, 1] += 0.0018 * _w_alar_groove
+        _w_subnasale = (
+            (1.0 - _sm(-0.036, -0.020, _ny))
+            * np.exp(-0.5 * (_nx / 0.014) ** 2)
+            * np.exp(-0.5 * ((_nz - (-0.0555)) / 0.0035) ** 2)
+            * _sm(-0.058, -0.054, _nz)
+        )
+        Q[:, 1] += 0.0015 * _w_subnasale
 
         return Q
 
