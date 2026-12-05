@@ -633,9 +633,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         drawer = Object.assign((world: Readonly<World>, _frame: FrameInfo) => built.draw(world), { dispose: () => built.dispose() });
         return;
       }
-      const { buildHands } = await import("./draw");
+      // (worded so that a merge with the join's older build() here stops and asks, rather than joining the two)
+      const { buildHands: buildSkeleton } = await import("./draw");
       if (gen !== buildGen) return;
-      drawer = buildHands(stage);
+      drawer = buildSkeleton(stage);
     },
     draw(world, frame) {
       drawer?.(world, frame);
