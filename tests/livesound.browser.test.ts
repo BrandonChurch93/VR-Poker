@@ -294,27 +294,37 @@ describe("the live player on the browser's own graph, rendered offline", () => {
     }
   }, 60_000);
 
-  it("B74 (b): the three loudest one-shots of the list in one tick over a held line, the five beds and the radio stay at or under -0.1 dB of true peak", async () => {
+  /**
+   * The guard's worst case made up from the list: the three loudest one-shots in one tick over a held
+   * line, the five beds and the radio. `held` picks the held line: a number n is the line with the
+   * n-th highest peak over loudness of the list as it stands (0 the highest), a string is that line by name.
+   * The count by hand is made over the WHOLE render, its last second after the take's last tick too:
+   * `renderTake` reads the player's count on through that second (found and mended 5 December 2026).
+   */
+  const guardWorstCase = async (held: number | string): Promise<void> => {
     const list = JSON.parse(readFileSync(resolve("public/audio/manifest.json"), "utf8")) as { items: Record<string, { kind: string; group?: string; pieces: { peakDb?: number; lufs?: number; seconds: number; loop?: boolean }[] }> };
     const shots: { id: string; n: number; peakDb: number }[] = [];
-    const lines: { id: string; seconds: number; crest: number }[] = [];
+    const lines: { id: string; seconds: number; crest: number; lufs: number; peakDb: number }[] = [];
     let music: string | null = null;
     for (const [id, item] of Object.entries(list.items)) {
       if (item.kind === "music" && music === null) music = id;
-      if (item.kind === "line" && typeof item.pieces[0].lufs === "number" && typeof item.pieces[0].peakDb === "number") lines.push({ id, seconds: item.pieces[0].seconds, crest: item.pieces[0].peakDb - item.pieces[0].lufs });
+      if (item.kind === "line" && typeof item.pieces[0].lufs === "number" && typeof item.pieces[0].peakDb === "number") lines.push({ id, seconds: item.pieces[0].seconds, crest: item.pieces[0].peakDb - item.pieces[0].lufs, lufs: item.pieces[0].lufs, peakDb: item.pieces[0].peakDb });
       if (item.kind !== "sound" || id.startsWith("bed.") || item.pieces.some((p) => p.loop)) continue;
       item.pieces.forEach((p, n) => typeof p.peakDb === "number" && shots.push({ id, n, peakDb: p.peakDb }));
     }
     const loud = shots.sort((a, b) => b.peakDb - a.peakDb || (a.id < b.id ? -1 : 1)).slice(0, 3);
-    // The held line: the one whose peak stands highest once it is brought to mix.voiceLufs.
-    const line = lines.sort((a, b) => b.crest - a.crest || (a.id < b.id ? -1 : 1))[0];
+    // The held line: the one whose peak stands highest once it is brought to mix.voiceLufs, or one of those after it, or the one named.
+    lines.sort((a, b) => b.crest - a.crest || (a.id < b.id ? -1 : 1));
+    const line = (typeof held === "number" ? lines[held] : lines.find((l) => l.id === held)) as (typeof lines)[number];
     expect(loud.length).toBe(3);
-    expect(line).toBeDefined();
+    expect(line, `the held line (${held}) is not on the list with a loudness and a peak`).toBeDefined();
     const beds = ["bed.room_tone", "bed.fan_motor", "bed.neon", "bed.street", "bed.radio_static"];
     const ticks = Math.ceil((line.seconds + 1) * config.clock.tickHz);
-    // Tick 20: early in the line. Tick 177: the worst of every seventh tick over the line, found by a search on 2 December 2026.
-    for (const at of [20, 177]) {
-      if (at >= ticks - 30) continue;
+    // Tick 20: early in the line. Tick 177: the worst of every seventh tick over the line, found by a search on 2 December 2026 (the held line was the C6.21 of that day).
+    const tried = [20, 177].filter((at) => at < ticks - 30);
+    console.log(`The guard's worst case, THE CASE (read from the list, public/audio/manifest.json): the held line is ${line.id}, number ${lines.indexOf(line) + 1} of ${lines.length} lines by peak over loudness (${line.seconds} s, ${line.lufs} LUFS, peak ${line.peakDb} dB: ${line.crest.toFixed(1)} dB); the take lasts ${ticks} ticks and its render ${(ticks * 48000) / config.clock.tickHz + 48000} frames; the one-shots ${loud.map((s) => `${s.id} piece ${s.n} (${s.peakDb} dB)`).join(", ")} start in tick ${tried.join(" and, in a second take, in tick ")}.`);
+    expect(tried.length).toBeGreaterThan(0);
+    for (const at of tried) {
       const take: MadeUpTake = {
         ticks,
         rows: [
@@ -326,6 +336,7 @@ describe("the live player on the browser's own graph, rendered offline", () => {
       } as MadeUpTake;
       const peaks: number[] = [];
       let byHand: GuardCounts | null = null;
+      let frames = 0;
       let kept: TakeAnswer["stats"] | null = null;
       for (const guard of [false, true]) {
         const a = await page.evaluate(([t, g]) => soundOffline.renderTake(t, "audio/manifest.json", { guard: g }), [take, guard] as [MadeUpTake, boolean]);
@@ -333,6 +344,7 @@ describe("the live player on the browser's own graph, rendered offline", () => {
         expect(a.stats.notLoaded).toBe(0);
         expect(a.stats.started).toBe(take.rows.length);
         const samples = (await pull(a)) as Float32Array[];
+        frames = samples[0].length;
         peaks.push(truePeakDb(samples));
         if (!guard) {
           // The count in plain numbers, on the samples as they stand before the guard (this render has none).
@@ -343,7 +355,7 @@ describe("the live player on the browser's own graph, rendered offline", () => {
         } else kept = a.stats;
       }
       // M37: the player's own count, read off its graph at every tick, is the count made by hand.
-      console.log(`The guard's count, MEASURED on the same case (M37): the player's stats say it held ${kept?.guardHolds} times, ${((kept?.guardHeldSeconds ?? 0) * 1000).toFixed(2)} ms in all, deepest ${kept?.guardDeepestDb.toFixed(3)} dB, ${kept?.guardUnseenSeconds.toFixed(3)} s not seen; counted by hand on the samples before the guard: ${byHand?.holds} times, ${((byHand?.heldSeconds ?? 0) * 1000).toFixed(2)} ms, deepest ${byHand?.deepestDb.toFixed(3)} dB.`);
+      console.log(`The guard's count, MEASURED on the same case (M37), ${line.id}, tick ${at}: the player's stats say it held ${kept?.guardHolds} times, ${((kept?.guardHeldSeconds ?? 0) * 1000).toFixed(2)} ms in all, deepest ${kept?.guardDeepestDb.toFixed(3)} dB, ${kept?.guardUnseenSeconds.toFixed(3)} s not seen; counted by hand on the samples before the guard, all ${frames} of the render: ${byHand?.holds} times, ${((byHand?.heldSeconds ?? 0) * 1000).toFixed(2)} ms, deepest ${byHand?.deepestDb.toFixed(3)} dB.`);
       expect(kept?.guardWatched).toBe(true);
       expect(kept?.guardUnseenSeconds).toBe(0);
       expect(kept?.guardHolds).toBe(byHand?.holds);
@@ -354,6 +366,18 @@ describe("the live player on the browser's own graph, rendered offline", () => {
       // Where the sum stays under mix.truePeakMaxDb the guard leaves its peak alone.
       if (peaks[0] < config.mix.truePeakMaxDb - 0.1) expect(Math.abs(peaks[1] - peaks[0])).toBeLessThan(0.1);
     }
+  };
+
+  it("B74 (b): the three loudest one-shots of the list in one tick over a held line, the five beds and the radio stay at or under -0.1 dB of true peak", async () => {
+    await guardWorstCase(0);
+  }, 180_000);
+
+  // The case that failed on 5 December 2026 (12:34 AM MT) once a new C6.21 made D1.r01 the list's first line by peak
+  // over loudness: its take ends at tick 136 (frame 108,800) while two of the one-shots sound on, and three frames
+  // (153,710 to 153,712) stand over mix.truePeakMaxDb in the render's last second, where no tick came and the
+  // player's count did not read: "expected 1 to be 2". Named, so that it is tried on every list that has it.
+  it("B74 (b), M37: the same over D1.r01, a line of 1.26 s whose take ends under the one-shots: the player's count reads the render's last second too", async () => {
+    await guardWorstCase("D1.r01");
   }, 180_000);
 
   it("B74 (c): the guard's delay is under one tick, and is the number written in the README", async () => {
