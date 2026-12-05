@@ -5,6 +5,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { SEATS, TABLE } from "../../table/layout";
 import type { Clip } from "./man";
 import type { Now } from "./played";
+import { tableDrawsFans, tableDrawsGlasses } from "../../men/switch";
 
 export type PropPlacement = "hand" | "table";
 
@@ -467,6 +468,10 @@ export const attachDonnieProps = (
     state.glass = next.glass;
     placeCards(state.cards);
     placeGlass(state.glass);
+    // His own fan and his own glass are drawn only where the table draws none for him (B505, B510): the state
+    // says where his action has them, the switch says who draws them.
+    cards.visible = !tableDrawsFans();
+    glass.visible = !tableDrawsGlasses();
     return { ...state };
   };
 

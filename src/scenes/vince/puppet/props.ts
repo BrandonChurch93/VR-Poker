@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { ShowcaseConfig, Tier } from "../../../core/config";
 import type { Body } from "../../../faces/body";
+import { tableDrawsFans, tableDrawsGlasses } from "../../men/switch";
 import { TABLE } from "../../table/layout";
 
 export interface VincePropState {
@@ -300,7 +301,10 @@ export const attachVinceProps = (
     const next = propStateFor(actionName, step, holdingCards);
     state.showCards = next.showCards;
     state.glassMode = next.glassMode;
-    cardFan.visible = next.showCards;
+    // His own fan and his own glass are drawn only where the table draws none for him (B505, B510): the state
+    // above says what his action does with them, the switch says who draws them.
+    cardFan.visible = next.showCards && !tableDrawsFans();
+    whiskeyGlass.visible = !tableDrawsGlasses();
     const desiredParent = next.glassMode === "hand" ? handGlassAnchor : tableAnchor;
     if (whiskeyGlass.parent !== desiredParent) {
       desiredParent.add(whiskeyGlass);
