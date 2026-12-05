@@ -49,6 +49,7 @@ import { SHOP_ITEMS } from "../../../../src/shop/catalog";
 import { plateFromWorld } from "../../../../src/shop/plate";
 import { TAKE_OFF } from "../../../../src/shop/takeoff";
 import { readTheList } from "../../../../src/sound/testing/listread";
+import { MOMENT } from "../../../../src/talk/data";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
 const argv = process.argv.slice(2);
@@ -110,7 +111,13 @@ const sweepYaw = (tick: number): number => {
   return Math.max(0, SWEEP.yaw - (t - SWEEP.rest - turn - SWEEP.away + 1) * SWEEP.step);
 };
 
-interface OrderRow { orderId: string; left: null | { tick: number; from: string; playerDollars: number; priceDollars: number; nightOver: boolean; events: string[] }; uid: string; item: string; pressedTick: number; waitTicks: number; servedTick: number | null; byFloor: boolean; stillWaiting: boolean; dropped: boolean; lastPhase: string; lastTick: number; heldTicks: number; firstTicks: number; paidWaitTicks: number; reachTick: number | null; byGuard: boolean }
+interface OrderRow { orderId: string; left: null | { tick: number; from: string; playerDollars: number; priceDollars: number; nightOver: boolean; events: string[] }; uid: string; item: string; pressedTick: number; waitTicks: number; servedTick: number | null; byFloor: boolean; stillWaiting: boolean; dropped: boolean; lastPhase: string; lastTick: number; heldTicks: number; firstTicks: number; paidWaitTicks: number; reachTick: number | null; byGuard: boolean; firstWhile: FirstWhile; afterTakeOff: (FirstWhile & { fromTick: number; dollarsFirst: number; dollarsLeast: number; dollarsLeastTick: number }) | null; namings: { since: number; tick: number; thing: string; dollars: number; priceDollars: number; stage: string }[] }
+/**
+ * The ticks an order is first in line and not begun, by what the world shows at the end of that tick: Sal's hand
+ * taking a thing off (world.shop.takeOff), Sal dealing, a level-1 line being spoken (the serve's gate, read as
+ * src/shop/system.ts reads it, but after the tick's step and not inside it), or none of the three.
+ */
+interface FirstWhile { ticks: number; takeOff: number; dealing: number; talk: number; none: number }
 interface NightRow { seed: number; ticks: number; over: boolean; presses: number; orders: OrderRow[]; mostStanding: number; mostByFloor: number; headYawMoved: number; refusedSpends: number; named: number; namedThings: number; nearestNamedDegrees: number | null; leftInPicture: string[]; leftInCapView: string[]; cameWithNoServe: string[]; takeOff: { named: number; done: number; takenByPlayer: number; gaveUp: number; orderLeft: number; each: string[] }; line: LineRow; leaving: LeavingRow[] }
 /** A thing of an order named to go, read on every tick from its naming to its end (the lead's B993, 2). */
 interface LeavingRow { seed: number; thing: string; kind: string; namedTick: number; endTick: number | null; atNamingDegrees: number; nearestDegrees: number; nearestTick: number }
@@ -177,6 +184,7 @@ for (const seed of NIGHTS.seeds) {
     },
   });
   const orders = new Map<string, OrderRow>();
+  const tookFor = new Set<string>();
   const servedByUid = new Map<string, OrderRow>();
   let mostStanding = 0; let mostByFloor = 0; let refusedSpends = 0; let named = 0; let namedThings = 0; let nearestNamed: number | null = null;
   const yaw0 = [...world.hands.head.q];
@@ -198,7 +206,28 @@ for (const seed of NIGHTS.seeds) {
     for (const [at, o] of shop.buying.queue.entries()) {
       let row = orders.get(o.orderId);
       if (!row && pending && pending.item === o.itemId) pending = null;
-      if (!row) { row = { orderId: o.orderId, left: null, uid: o.uid, item: o.itemId, pressedTick: tick, waitTicks: 0, servedTick: null, byFloor: false, stillWaiting: false, dropped: false, lastPhase: o.phase, lastTick: tick, heldTicks: 0, firstTicks: 0, paidWaitTicks: 0, reachTick: null, byGuard: false }; orders.set(o.orderId, row); }
+      if (!row) { row = { orderId: o.orderId, left: null, uid: o.uid, item: o.itemId, pressedTick: tick, waitTicks: 0, servedTick: null, byFloor: false, stillWaiting: false, dropped: false, lastPhase: o.phase, lastTick: tick, heldTicks: 0, firstTicks: 0, paidWaitTicks: 0, reachTick: null, byGuard: false, firstWhile: { ticks: 0, takeOff: 0, dealing: 0, talk: 0, none: 0 }, afterTakeOff: null, namings: [] }; orders.set(o.orderId, row); }
+      if ((o.phase === "queued" || o.phase === "waiting") && at === 0) {
+        const dollars = world.game.view?.seats.You.dollars ?? -1;
+        const takes = world.shop.takeOff !== null;
+        const dealing = world.men.Sal.action === "deal" || world.game.view?.stage === "deal";
+        const talk = world.talk.speaking.some((l) => l.momentId !== null && MOMENT.get(l.momentId)?.level === 1);
+        const count = (w: FirstWhile): void => { w.ticks += 1; if (takes) w.takeOff += 1; else if (dealing) w.dealing += 1; else if (talk) w.talk += 1; else w.none += 1; };
+        count(row.firstWhile);
+        // from the tick after the last thing taken off for it is done, to the order's end (B1029, 3: the cause of a
+        // thing taken off for an order then not served)
+        if (takes) {
+          tookFor.add(o.orderId); row.afterTakeOff = null;
+          // the player's dollars on the tick each thing is named for it (the lead's B1070, 3)
+          const since = world.shop.takeOff?.since ?? -1;
+          if (!row.namings.some((n) => n.since === since)) row.namings.push({ since, tick, thing: world.shop.takeOff?.thing ?? "?", dollars, priceDollars: SHOP_ITEMS.find((i) => i.id === o.itemId)?.price ?? 0, stage: String(world.game.view?.stage ?? "none") });
+        }
+        else if (tookFor.has(o.orderId)) {
+          if (row.afterTakeOff === null) row.afterTakeOff = { fromTick: tick, dollarsFirst: dollars, dollarsLeast: dollars, dollarsLeastTick: tick, ticks: 0, takeOff: 0, dealing: 0, talk: 0, none: 0 };
+          count(row.afterTakeOff);
+          if (dollars < row.afterTakeOff.dollarsLeast) { row.afterTakeOff.dollarsLeast = dollars; row.afterTakeOff.dollarsLeastTick = tick; }
+        }
+      }
       if (o.phase === "waiting") row.waitTicks += 1;
       // the guard (B907, 2a): the ticks an order is `queued` or `waiting`, the ticks it waits paid for, the tick its reach begins
       if (o.phase === "queued" || o.phase === "waiting") row.heldTicks += 1;
@@ -281,7 +310,7 @@ for (const seed of NIGHTS.seeds) {
     if (l.did !== "done") continue;
     const row = l.orderId === null ? undefined : orders.get(l.orderId);
     if (row && row.servedTick !== null) continue;
-    line.takenOffForUnserved.push(`seed ${seed} ${l.thing} taken off by tick ${l.tick} for ${row ? `${row.item} (in the queue from tick ${row.pressedTick})` : `order ${l.orderId}`}: ${!row ? "no such order seen" : row.left === null ? `still in the queue ("${row.lastPhase}") on the night's last tick ${tick}` : row.byGuard ? `dropped by the guard on tick ${row.left.tick}` : `gone from "${row.left.from}" on tick ${row.left.tick}${row.left.nightOver ? ", the night over" : ""}`}`);
+    line.takenOffForUnserved.push(`seed ${seed} ${l.thing} taken off by tick ${l.tick} for ${row ? `${row.item} (in the queue from tick ${row.pressedTick})` : `order ${l.orderId}`}: ${!row ? "no such order seen" : row.left === null ? `still in the queue ("${row.lastPhase}") on the night's last tick ${tick}` : row.byGuard ? `dropped by the guard on tick ${row.left.tick}` : `gone from "${row.left.from}" on tick ${row.left.tick}${row.left.nightOver ? ", the night over" : ""}${row.left.events.length ? ` with ${row.left.events.join(", ")}` : ""}, the player's dollars ${row.left.playerDollars} against ${row.left.priceDollars}`}${row && row.afterTakeOff ? `; first in line and not begun from tick ${row.afterTakeOff.fromTick} for ${row.afterTakeOff.ticks} ticks (Sal dealing ${row.afterTakeOff.dealing}, a level-1 line ${row.afterTakeOff.talk}, neither ${row.afterTakeOff.none}), the player's dollars ${row.afterTakeOff.dollarsFirst} at first and ${row.afterTakeOff.dollarsLeast} at least (tick ${row.afterTakeOff.dollarsLeastTick})` : ""}${row && row.namings.length ? `; named ${row.namings.map((n) => `${n.thing} on tick ${n.tick} with the player's dollars ${n.dollars} (stage ${n.stage})`).join(", ")}` : ""}`);
   }
   const takeOff = { named: log.filter((l) => l.did === "named").length, done: log.filter((l) => l.did === "done").length, takenByPlayer: log.filter((l) => l.did === "taken_by_player").length, gaveUp: log.filter((l) => l.did === "gave_up").length, orderLeft: log.filter((l) => l.did === "order_left").length, each: log.map((l) => `seed ${seed} ${l.did} ${l.thing} on tick ${l.tick - night.startTick} for ${l.orderId}`) };
   nights.push({ leaving: [...leaving.values()], line, leftInPicture, leftInCapView, cameWithNoServe, takeOff, seed, ticks: tick, over: world.game.over, presses, orders: [...orders.values()], mostStanding, mostByFloor, headYawMoved: +headYawMoved.toFixed(1), refusedSpends, named, namedThings, nearestNamedDegrees: nearestNamed === null ? null : +(nearestNamed as number).toFixed(1) });

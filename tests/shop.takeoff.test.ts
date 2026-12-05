@@ -119,6 +119,7 @@ describe("the take-off (B930, 2): the rule", () => {
       ["with every thing gone that may be taken off the order would still wait for the floor's room", { capWithout: () => ({ waits: true, floor: true }) }],
       ["too few things may be taken off: with every one of them gone the count is still over", { capWithout: () => ({ waits: true }) }],
       ["the order needs three things gone and the table says yes for two", { mayTakeOff: (_l, t) => t.id === "bought.1" || t.id === "bought.2", capWithout: (gone) => ({ waits: gone.length < 3 }) }],
+      ["the player's dollars do not cover the order's price on this tick (B1077, 1)", { covered: false }],
     ];
     for (const [why, over] of stops) {
       const st = createTakeOffState();
@@ -127,6 +128,11 @@ describe("the take-off (B930, 2): the rule", () => {
     }
     // B1029, 3. With one thing gone the order still waits, with two it does not (an order of two things): the
     // oldest is named. The cap is asked with the oldest one, then the oldest two, and no further.
+    // THE CLAIM CHANGED HERE (the lead's B1041, 1 and B1070, 1). Up to 0cd74f2b this test said: "with the thing
+    // gone the order still waits for the count (an order of two things): it is named", whatever more things gone
+    // would do. Now a thing is named only when the things that may go make room: here two gone make it. The old
+    // claim's other half is the stop above, "too few things may be taken off", and the count's case (b) below:
+    // when the order would wait for the count even with every such thing gone, nothing is named.
     const two = createTakeOffState();
     const asked: string[] = [];
     expect(stepTakeOff(two, ask(100 + WAIT, { capWithout: (gone) => { asked.push(gone.map((t) => t.id).join("+")); return { waits: gone.length < 2 }; } }))).toBe("named");
@@ -249,7 +255,12 @@ describe("the take-off (B930, 2): the rule", () => {
  */
 const EIGHT: readonly ShopItemId[] = ["lighter", "glass", "whiskey_bottle", "peanuts", "hairspray", "beer", "ball", "quarters"];
 const EIGHT_STAND: readonly string[] = ["bought.1:table", "bought.2:table", "bought.3:floor", "bought.4:floor", "bought.5:table", "bought.6:table", "bought.7:table", "bought.8:floor"];
-/** Eight things in seven orders, one order by the floor: an order of three more can come once three are off the felt. */
+/**
+ * Eight things in seven orders, one order by the floor: an order of three more can come once three are off the felt.
+ * The lead's B1029, 3 (c) asked for a night with TWO orders by the floor (B1070, 5): tried and not reached with
+ * eight single things. Every list of eight single things tried put five on the felt and three orders by the
+ * floor, as EIGHT does; this night, with the dice as one order of two things, has one order by the floor.
+ */
 const ONE_BY_FLOOR: readonly ShopItemId[] = ["lighter", "glass", "hairspray", "beer", "ball", "dice", "quarters"];
 const ONE_BY_FLOOR_STAND: readonly string[] = ["bought.1:table", "bought.2:table", "bought.3:table", "bought.4:table", "bought.5:table", "bought.6:table", "bought.6:table", "bought.7:floor"];
 const nightOfEight = (mayTakeOff: ((list: readonly Thing[], thing: Thing) => boolean) | null, eight: readonly ShopItemId[] = EIGHT, stand: readonly string[] = EIGHT_STAND) => {
@@ -647,6 +658,61 @@ describe("the guard's clock (B993, 3): it counts the ticks in which an order is 
     expect(reach - pressed, "the reach begins on the tick the fifth is done, under the guard's limit").toBe(at(4) + REST);
     expect(reach - pressed).toBeLessThan(LIMIT);
     expect(w.things.list.filter(isBought).map((t) => `${t.data.bought}:${t.where}`)).toEqual(["bought.3:floor", "bought.4:floor", "bought.8:floor", `${camera.uid}:table`]);
+  }, 60_000);
+
+  it(`the price (B1077, 1): the ninth order pressed, the player's dollars then one stack under its price. On the tick a thing would be named (${WAIT} ticks waited) nothing is named, and on no tick after while the dollars are under the price; all eight stand. On the tick the dollars are at the price again the oldest thing is named, and the order is served as any other`, () => {
+    const night = nightOfEight(yes);
+    const { shop, w, step, fields } = night;
+    const pressed = night.tick;
+    const order = shop.buyDirect("lighter").order!;
+    const had = shop.wallet.looseStacks;
+    const priceStacks = order.paidStacks;
+    // the money goes after the press (lost at cards): one stack short of the price
+    shop.wallet.looseStacks = priceStacks - 1;
+    for (let i = 0; i < WAIT + 300; i++) {
+      step();
+      expect(w.shop.takeOff, `tick ${night.tick}: ${night.tick - pressed - 1} ticks waited, the dollars under the price`).toBeNull();
+    }
+    expect(shop.takeOffLog).toEqual([]);
+    expect(shop.buying.queue.map((o) => `${o.orderId}:${o.phase}:${o.paid}`), "it keeps its place in the line").toEqual([`${order.orderId}:waiting:false`]);
+    expect(night.standingNow()).toEqual(EIGHT.map((_x, i) => `bought.${i + 1}`));
+    // the dollars are at the price again: a thing is named on that tick
+    shop.wallet.looseStacks = priceStacks;
+    step();
+    const since = night.tick;
+    expect(fields[since]).toEqual({ thing: "bought.1", since });
+    let reach = 0;
+    let ran = 0;
+    while ((w.shop.serve !== null || shop.buying.queue.length > 0) && ran < 2_000) {
+      step();
+      ran += 1;
+      if (reach === 0 && w.shop.serve?.phase === "reaching_under") reach = night.tick;
+    }
+    for (let i = 0; i < 300; i++) step();
+    expect(reach, "the reach begins on the tick his hand is at rest").toBe(since + REST);
+    expect(shop.fullOrders, "the guard dropped nothing").toEqual([]);
+    expect(shop.takeOffLog.map((l) => `${l.did}@${l.tick - since}:${l.thing}:${l.orderId}`)).toEqual([`named@0:bought.1:${order.orderId}`, `done@${REST}:bought.1:${order.orderId}`]);
+    expect(shop.wallet.looseStacks, "the price is taken once, at the reach").toBe(0);
+    expect(had).toBeGreaterThan(priceStacks);
+    expect(night.standingNow()).toEqual([...EIGHT.slice(1).map((_x, i) => `bought.${i + 2}`), order.uid]);
+  }, 60_000);
+
+  it(`the price (B1077, 1), the dollars never back: nothing is named, nothing leaves the felt, and the order is dropped by the guard ${LIMIT} ticks after its press as an order with no take-off is`, () => {
+    const night = nightOfEight(yes);
+    const { shop, w, step } = night;
+    const pressed = night.tick;
+    const order = shop.buyDirect("lighter").order!;
+    shop.wallet.looseStacks = 0;
+    let left = 0;
+    for (let i = 0; i < LIMIT + 400; i++) {
+      step();
+      expect(w.shop.takeOff, `tick ${night.tick}`).toBeNull();
+      if (left === 0 && shop.buying.queue.length === 0) left = night.tick;
+    }
+    expect(shop.takeOffLog).toEqual([]);
+    expect(left - pressed).toBe(LIMIT);
+    expect(shop.fullOrders.map((f) => f.orderId)).toEqual([order.orderId]);
+    expect(night.standingNow()).toEqual(EIGHT.map((_x, i) => `bought.${i + 1}`));
   }, 60_000);
 
   it(`an order first in line for which no thing can be named still drops ${LIMIT} ticks after its press; the order pressed with it, behind it, drops ${LIMIT} ticks after that and not with it`, () => {

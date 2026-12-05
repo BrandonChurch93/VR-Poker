@@ -11,7 +11,13 @@
 //   nothing may go by the cap, and the room CAN BE MADE by take-offs (below),
 //   no serve and no take-off runs,
 //   the serve's gate is open (no level-1 line spoken, Sal not dealing, the night not over),
+//   the player's dollars cover the order's price on that tick (the lead's B1077, 1),
 //   and every thing the order still needs gone can be away before the guard's limit on that order.
+// THE PRICE (B1077, 1). Nothing is named for an order the player cannot pay for on that tick: its thing would
+// leave the felt and the order then leave the line unpaid (seed 2 of the ten nights, looking round: a thing named
+// with the player's dollars at 0 against $10, the order gone with `buy.short` 360 ticks later). The order keeps
+// its place in the line. If his dollars are at or over the price again on a later tick, a thing is named then,
+// as for any order. The price is not set aside: dollars that go between the naming and the reach are not held.
 // WHICH THING: the oldest bought thing on the table for which the table's `mayTakeOff(list, thing)` is true (the
 // table's own function says no for a thing with a card or a stack on it). None passes: nothing is named.
 //
@@ -94,6 +100,11 @@ export interface TakeOffAsk<T extends TakeOffThing = TakeOffThing> {
    * thing gone is taken to make the room unless the missing room is the floor's.
    */
   readonly capWithout?: (gone: readonly T[]) => { readonly waits: boolean; readonly floor?: boolean };
+  /**
+   * The player's dollars are at or over the order's price on this tick, or the order is paid for (B1077, 1).
+   * False: nothing is named. Not given: taken as true.
+   */
+  readonly covered?: boolean;
   /** A serve is under way (the price being taken, the reach, the slide). */
   readonly serveRuns: boolean;
   /** The serve's gate: no level-1 line spoken, Sal not dealing, the night not over. */
@@ -196,6 +207,8 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
   if (!ask.cap.waits) return "none";
   if (ask.serveRuns || !ask.gateOpen) return "none";
   if (tick < state.notBefore || state.gaveUpFor === first.orderId) return "none";
+  // An order he cannot pay for on this tick sends nothing off the felt (B1077, 1).
+  if (ask.covered === false) return "none";
   // The room must be one take-offs can make (B1029, 3): with the oldest `needed` things gone the cap no longer
   // waits. If even every thing the table says yes for does not make it, nothing leaves the felt.
   const things = takeOffChoices(ask.list, ask.mayTakeOff);

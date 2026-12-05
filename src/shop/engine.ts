@@ -15,6 +15,7 @@ import { plateOf, type ShopPlate } from "./plate";
 import {
   createBuyingState,
   netAvailableDollars,
+  nonPotDollars,
   orderUid,
   placePurchaseOrder,
   readLooseFromWorld,
@@ -823,6 +824,7 @@ export class ShopEngine {
       cap: asks && next ? this.capOf(next.itemId) : { waits: false },
       capWithout: (gone) => (next && this.roomThings ? this.capOn(this.roomThings.filter((t) => !gone.includes(t)), next.itemId) : { waits: false }),
       serveRuns: q.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding"),
+      covered: next === null || next.paid || nonPotDollars(this.wallet, this.config) >= next.paidDollars,
       gateOpen: !gate.level1TalkActive && !gate.salDealing && !gate.nightOver,
       limitTicks: secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, this.config),
       list: this.roomThings,
