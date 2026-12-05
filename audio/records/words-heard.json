@@ -49782,6 +49782,86 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 8:31 AM MT",
    "file": "out/work/sound/rest-cuts/E2.05.take1.remake/E2.05.wav"
+  },
+  "2c97c4a097fca582f3ac3b8ef705ad430d663f0e06bccd6e4d21bd64d609a27d:small.en": {
+   "text": "Oh, man.",
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.544
+    },
+    {
+     "w": "man.",
+     "start": 0.64,
+     "end": 1.08,
+     "p": 0.987
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:32 AM MT",
+   "file": "audio/voice/source/A10.30.take1.remake.wav"
+  },
+  "2c97c4a097fca582f3ac3b8ef705ad430d663f0e06bccd6e4d21bd64d609a27d:medium.en": {
+   "text": "Oh, man.",
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.327
+    },
+    {
+     "w": "man.",
+     "start": 0.78,
+     "end": 1.1,
+     "p": 0.985
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:32 AM MT",
+   "file": "audio/voice/source/A10.30.take1.remake.wav"
+  },
+  "0fcb1c165ac0ec10876c33b77389e49750360419a216a7fb890d26537dbf373a:small.en": {
+   "text": "Oh, man.",
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.464
+    },
+    {
+     "w": "man.",
+     "start": 0.64,
+     "end": 1.08,
+     "p": 0.985
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:32 AM MT",
+   "file": "out/work/sound/rest-cuts/A10.30.take1.remake/A10.30.wav"
+  },
+  "0fcb1c165ac0ec10876c33b77389e49750360419a216a7fb890d26537dbf373a:medium.en": {
+   "text": "Oh, man.",
+   "words": [
+    {
+     "w": "Oh,",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.325
+    },
+    {
+     "w": "man.",
+     "start": 0.76,
+     "end": 1.08,
+     "p": 0.986
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:32 AM MT",
+   "file": "out/work/sound/rest-cuts/A10.30.take1.remake/A10.30.wav"
   }
  },
  "rows": {
@@ -69265,6 +69345,71 @@
    "listenFirst": true,
    "by": "both hearings",
    "when": "Dec 5, 2026, 8:31 AM MT"
+  },
+  "A10.30": {
+   "id": "A10.30",
+   "piece": "rest9",
+   "take": "A10.30.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Aw, man.",
+   "cut": {
+    "file": "audio/voice/source/A10.30.take1.wav",
+    "start": 0.03,
+    "end": 1.6
+   },
+   "sha256": "16007bfb9565fad3",
+   "first": {
+    "model": "small.en",
+    "heard": "Oh, man.",
+    "pass": false,
+    "want": [
+     "aw",
+     "man"
+    ],
+    "got": [
+     "oh",
+     "man"
+    ],
+    "missing": [
+     "aw"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "oh"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Oh, man...",
+    "pass": false,
+    "want": [
+     "aw",
+     "man"
+    ],
+    "got": [
+     "oh",
+     "man"
+    ],
+    "missing": [
+     "aw"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "oh"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+   "pass": false,
+   "fault": false,
+   "remake": true,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 8:32 AM MT"
   }
  }
 }
