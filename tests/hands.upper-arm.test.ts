@@ -138,6 +138,27 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
       expect(left(z)).toBeLessThanOrEqual(last);
       last = left(z);
     }
+    // the cloth's inner side (ruling B866, 2): whole up to thinInsideFromM, thinner and thinner from there, and
+    // nothing of it drawn anywhere the outer side is thinned at all, so no inside shows through the outside's dots
+    const inside = (z: number): number => {
+      let n = 0;
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) if (sleeveThinDrawn(sleeveThin(z, true), x + 0.5, y + 0.5)) n++;
+      return n;
+    };
+    expect(inside(0)).toBe(16);
+    expect(inside(SLEEVE.thinInsideFromM)).toBe(16);
+    // half-way (7 or 8 of the 16: the middle falls on a level's own edge)
+    expect(inside((SLEEVE.thinInsideFromM + SLEEVE.endM - SLEEVE.thinM) / 2)).toBeGreaterThanOrEqual(7);
+    expect(inside((SLEEVE.thinInsideFromM + SLEEVE.endM - SLEEVE.thinM) / 2)).toBeLessThanOrEqual(8);
+    let lastInside = 16;
+    for (let z = SLEEVE.thinInsideFromM; z <= SLEEVE.endM; z += 0.001) {
+      expect(inside(z)).toBeLessThanOrEqual(lastInside);
+      lastInside = inside(z);
+      if (left(z) < 16) expect(inside(z), `${z.toFixed(3)} m up the arm: the outer side is thinned and the inner side is still drawn`).toBe(0);
+    }
+    expect(inside(SLEEVE.endM - SLEEVE.thinM)).toBe(0);
+    expect(SLEEVE.thinInsideFromM).toBeLessThan(SLEEVE.endM - SLEEVE.thinM);
+    expect(SLEEVE_THIN_GLSL.fragmentBody).toContain("gl_FrontFacing");
     // the upper-arm piece is longer than the thinned stretch: the elbow and the forearm are whole cloth
     expect(SLEEVE.endM - SLEEVE.thinM).toBeGreaterThanOrEqual(SLEEVE.forearmM + SLEEVE.elbowBlendM);
     console.log(`[upper-arm] the files as made ready: ${capSaid.join("; ")}`);
