@@ -1872,6 +1872,10 @@ def build_objects(H, names, one_material=False, extra=None, single_prim_parts=Fa
         iris_img = bpy.data.images.load(_iris_path, check_existing=True)
         iris_img.colorspace_settings.name = "sRGB"
         iris_img.pack()
+        _iris_emit_path = RETARGET.save_sal_alt_iris_emit_texture(size=256)
+        iris_emit_img = bpy.data.images.load(_iris_emit_path, check_existing=True)
+        iris_emit_img.colorspace_settings.name = "sRGB"
+        iris_emit_img.pack()
         _eye_rough, _eye_coat, _eye_coat_rough = 0.05, 1.0, 0.025
     else:
         iris_img = TRY2.make_f1_iris_texture(256) if MAN == "Sal" else None
@@ -1921,15 +1925,15 @@ def build_objects(H, names, one_material=False, extra=None, single_prim_parts=Fa
                         iris_base = (0.095, 0.092, 0.098) if MAN == "Sal" else CLAY["iris"]
                         C.append((iris_base[0] * limbal, iris_base[1] * limbal, iris_base[2] * limbal))
                 else:
-                    # Warm shaded clay sclera matching F1 (rich lid-shadow & corner falloff, never glaring uniform white)
+                    # Warm shaded clay sclera matching F1 (bright ~202 peak with natural lid-shadow & corner falloff)
                     u_top = max(0.0, min(1.0, (zn + 0.06) / 0.34))
-                    top_k = 1.0 - 0.62 * (u_top ** 1.05)
+                    top_k = 1.0 - 0.36 * (u_top ** 1.05)
                     u_bot = max(0.0, min(1.0, (-zn - 0.08) / 0.40))
-                    bot_k = 1.0 - 0.30 * (u_bot ** 1.25)
+                    bot_k = 1.0 - 0.24 * (u_bot ** 1.25)
                     u_cor = max(0.0, min(1.0, (xn - 0.28) / 0.42))
-                    corner_k = 1.0 - 0.44 * (u_cor ** 1.20)
+                    corner_k = 1.0 - 0.38 * (u_cor ** 1.20)
                     k = top_k * bot_k * corner_k
-                    eye_white = (0.64, 0.59, 0.56) if MAN == "Sal" else CLAY["eye"]
+                    eye_white = (0.95, 0.90, 0.87) if MAN == "Sal" else CLAY["eye"]
                     # Slight warm tint shift in AO corners/upper shadow so sclera reads warm like F1, never stark grey
                     ao_amt = 1.0 - k
                     warm_r = 1.0 + 0.04 * ao_amt
