@@ -60121,6 +60121,34 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 12:59 PM MT",
    "file": "out/work/halves/C9.04.take1.remake.second.wav"
+  },
+  "c152c971f42973db9f284c4a9180448c149883cd5cbf0707051ef2a0ab3e2dbf:small.en": {
+   "text": "Ha!",
+   "words": [
+    {
+     "w": "Ha!",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.282
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:11 PM MT",
+   "file": "audio/voice/source/F1.26.take1.third.wav"
+  },
+  "5d8a26c38b8ccf8d15f15518881e28cba2bdc9f88df60d34f5984a9222b0a943:small.en": {
+   "text": "Ha!",
+   "words": [
+    {
+     "w": "Ha!",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.418
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:11 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.26.take1.third/F1.26.wav"
   }
  },
  "rows": {
@@ -84606,6 +84634,42 @@
    "listenFirst": true,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:01 PM MT"
+  },
+  "F1.26": {
+   "id": "F1.26",
+   "piece": "rest9",
+   "take": "F1.26.take1.third",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.26.take1.third.wav",
+    "start": 0.05,
+    "end": 0.64
+   },
+   "sha256": "5d8a26c38b8ccf8d",
+   "first": {
+    "model": "small.en",
+    "heard": "Ha!",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:11 PM MT"
   }
  }
 }

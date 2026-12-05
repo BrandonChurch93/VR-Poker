@@ -39,6 +39,23 @@ describe("the listen-first rows of Job 3, one list with reasons (B559 (6))", () 
     expect(r[0]).toContain("UNKNOWN to the build whether it is the release or a breath");
   });
 
+  it("C9.04's other saying is named as the other choice at no call (B1003 (2)); a third take with other words is named with its words and its sound (B979 (3))", () => {
+    const halves = { kept: "second", other: { file: "audio/voice/cuts/other/C9.04.wav", start: 0, end: 1.07 }, heard: { first: { "small.en": "I quit.", "medium.en": "I quit." }, second: { "small.en": "I quit.", "medium.en": "I quit." } }, b544: { measures: { first: {}, second: {} } } };
+    const both = measuredReasons({ id: "C9.04", of: "rest9", made: "one line alone", halves }, "I quit.", null);
+    expect(both.length).toBe(1);
+    expect(both[0]).toContain("B1003 (2)");
+    expect(both[0]).toContain("the second saying of its take ships");
+    expect(both[0]).toContain("audio/voice/cuts/other/C9.04.wav (1.07 s)");
+    expect(both[0]).toContain('"I quit."');
+    expect(both[0]).toContain("STATED by a tool");
+    expect(both[0]).toContain("at no call");
+    // No other row cut by this road is named so.
+    expect(measuredReasons({ id: "A5.07", of: "rest9", made: "one line alone", halves }, "I quit.", null)).toEqual([]);
+    const third = measuredReasons({ id: "F1.26", of: "rest9", made: "one line alone", take: "F1.26.take1.third", seconds: 0.59, noWord: { bursts: { count: 1, lengths: [0.15], gaps: [] } } }, "", null);
+    expect(third.some((w: string) => w.includes("its one third take") && w.includes('"[dry] Hah!"') && w.includes("B979 (3)") && w.includes("0.15 s") && w.includes("0.30 s"))).toBe(true);
+    expect(measuredReasons({ id: "F1.26", of: "rest9", made: "one line alone", take: "F1.26.take1.remake", seconds: 0.59, noWord: { bursts: { count: 1, lengths: [0.15], gaps: [] } } }, "", null).some((w: string) => w.includes("third take"))).toBe(false);
+  });
+
   it("a cut of Job 3 is a line made alone for it, or a row of one of its scenes", () => {
     expect(ofJob3({ of: "rest9", take: "A6.39.take1" })).toBe(true);
     expect(ofJob3({ take: "rest.A13.m02.take1" })).toBe(true);

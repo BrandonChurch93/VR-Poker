@@ -2,7 +2,7 @@
 
 For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node pipeline/sound/listenfirst.mjs --write`; no call. Nobody in the build can hear: each reason is a measured number (MEASURED) or a tool's words (STATED), never a judgement of how a line sounds.
 
-233 of the 412 rows of Job 3 that have a file in the game's list are named here.
+234 of the 413 rows of Job 3 that have a file in the game's list are named here.
 
 ## By reason
 
@@ -16,16 +16,18 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
 - 1: the stretch kept ends in a short sound counted as the word's own stop and release: `A6.12`
 - 3: its first take, shipped because its one remake was not kept: `A8.03`, `A10.30`, `B7.17`
 - 1: its one second take, cut at its measured silence at no call, in the place of the first take that had shipped: `A9.07`
-- 18: a row with no word, bought alone and first on the lead's word: `B2.r01`, `C10.r01`, `F1.03`, `F1.04`, `F1.18`, `F1.19`, `F1.20`, `F1.22`, `F1.23`, `F1.24`, `F1.25`, `F1.27`, `F1.29`, `F1.31`, `F1.32`, `F1.33`, `F1.34`, `F1.35`
+- 19: a row with no word, bought alone and first on the lead's word: `B2.r01`, `C10.r01`, `F1.03`, `F1.04`, `F1.18`, `F1.19`, `F1.20`, `F1.22`, `F1.23`, `F1.24`, `F1.25`, `F1.26`, `F1.27`, `F1.29`, `F1.31`, `F1.32`, `F1.33`, `F1.34`, `F1.35`
 - 4: a row with no word, made inside its scene and sent as its bracket and the filler: `B6.r01`, `C8.r01`, `D1.r02`, `D2.106`
 - 3: near a line of the stop-start check, so heard first among the rows with no word: `B6.r01`, `F1.03`, `F1.04`
 - 2: a voice row passed with a breath heard where it asks for a wordless sound: `C4.05`, `D5.01`
 - 2: a spoken row whose file starts with a sound that is no word of it: `C4.05`, `D2.41`
 - 1: a first take that passes only by a pair of the same words said, measured again with no call after the pair 'ohh' and 'oh' was added to the config's short list of the same words said: `C5.02`
+- 1: the second saying of its take ships, by the kit's rule: `C9.04`
 - 1: a second take that passes only by a pair of the same words said, measured again with no call after the pair 'in to' and 'into' was added to the config's short list of the same words said: `E2.03`
 - 3: a wordless row over 6.0 s: `F1.03`, `F1.32`, `F1.33`
 - 3: a first take kept whole by its bursts: `F1.03`, `F1.32`, `F1.35`
 - 4: one sound cut from a take of two, at no call: `F1.22`, `F1.25`, `F1.27`, `F1.29`
+- 1: its one third take, bought with other words in its bracket, "[dry] Hah!", after its take and its remake each came as two sounds: `F1.26`
 
 ## By row
 
@@ -313,6 +315,7 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
     - a row with no word, made inside its scene and sent as its bracket and the filler (the lead's mails B597 and B612 (2), Dec 5, 2026): 0.52 s long; 1 burst of 0.30 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
 - `C9.04` Vince, "I quit." (`public/audio/opus/voice/C9.04.ogg`, `public/audio/mp3/voice/C9.04.mp3`)
     - a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row "I quit."; small.en heard "I quit.": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first
+    - the second saying of its take ships, by the kit's rule (the stretch the service's letters lie in; kit/addenda/009, section 6). The first saying is the other choice, at no call: audio/voice/cuts/other/C9.04.wav (1.07 s), not shipped; it held every measure of B544 (3) (MEASURED) and small.en wrote "I quit.", medium.en wrote "I quit." for it (STATED by a tool, not a hearing). UNKNOWN to the build how either sounds. Brandon to say which he would rather have (the lead's mail B1003 (2), Dec 5, 2026)
 - `C10.01` Sal, "Finally, somebody paying me." (`public/audio/opus/voice/C10.01.ogg`, `public/audio/mp3/voice/C10.01.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Finally," starts at 0.21 s, the file sounds from 0.03 s, 0.18 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `C10.05` Vince, "For the kid's debt." (`public/audio/opus/voice/C10.05.ogg`, `public/audio/mp3/voice/C10.05.mp3`)
@@ -519,6 +522,9 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
 - `F1.25` Vince, "" (`public/audio/opus/voice/F1.25.ogg`, `public/audio/mp3/voice/F1.25.mp3`)
     - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.90 s long; 1 burst of 0.46 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
     - one sound cut from a take of two, at no call (the lead's mail B937 (2), Dec 5, 2026, 11:26 AM MT): the take F1.25.take1 holds two sounds with a silence of 0.26 s between them (MEASURED), and the second one is kept (peaks: first -6.3 dBFS, second -1.7 dBFS; sounds of 0.44 and 0.46 s). UNKNOWN to the build whether the sound left out is the row a second time or a part of it; every other stretch is under pipeline/sound/proposals/vince-one-sound/ and can be put in at no call. It is not called a laugh. Brandon to say
+- `F1.26` Vince, "" (`public/audio/opus/voice/F1.26.ogg`, `public/audio/mp3/voice/F1.26.mp3`)
+    - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.59 s long; 1 burst of 0.15 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
+    - its one third take, bought with other words in its bracket, "[dry] Hah!", after its take and its remake each came as two sounds (the lead's mails B953 (2) and B979 (3), Dec 5, 2026; B979 (3): kept only if the tool does not name it stop-start). MEASURED: 1 burst, 0.15 s of sound in a file of 0.59 s; that is under the 0.30 s the lead's rule for a stretch cut from a take of two asks (B937 (2)), which is not the rule of this take. UNKNOWN to the build how it sounds; no fourth take is bought. Brandon to say
 - `F1.27` Vince, "" (`public/audio/opus/voice/F1.27.ogg`, `public/audio/mp3/voice/F1.27.mp3`)
     - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.86 s long; 1 burst of 0.54 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
     - one sound cut from a take of two, at no call (the lead's mail B937 (2), Dec 5, 2026, 11:26 AM MT): the take F1.27.take1 holds two sounds with a silence of 0.28 s between them (MEASURED), and the first one is kept (peaks: first -12.7 dBFS, second -0.5 dBFS; sounds of 0.54 and 0.11 s). UNKNOWN to the build whether the sound left out is the row a second time or a part of it; every other stretch is under pipeline/sound/proposals/vince-one-sound/ and can be put in at no call. It is not called a laugh. Brandon to say

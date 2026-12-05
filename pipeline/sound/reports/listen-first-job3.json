@@ -1,6 +1,6 @@
 {
-  "rows": 233,
-  "withFile": 412,
+  "rows": 234,
+  "withFile": 413,
   "list": [
     {
       "id": "A1.01",
@@ -1523,7 +1523,8 @@
         "public/audio/mp3/voice/C9.04.mp3"
       ],
       "reasons": [
-        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"I quit.\"; small.en heard \"I quit.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"I quit.\"; small.en heard \"I quit.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+        "the second saying of its take ships, by the kit's rule (the stretch the service's letters lie in; kit/addenda/009, section 6). The first saying is the other choice, at no call: audio/voice/cuts/other/C9.04.wav (1.07 s), not shipped; it held every measure of B544 (3) (MEASURED) and small.en wrote \"I quit.\", medium.en wrote \"I quit.\" for it (STATED by a tool, not a hearing). UNKNOWN to the build how either sounds. Brandon to say which he would rather have (the lead's mail B1003 (2), Dec 5, 2026)"
       ]
     },
     {
@@ -2660,6 +2661,19 @@
       "reasons": [
         "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.90 s long; 1 burst of 0.46 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it",
         "one sound cut from a take of two, at no call (the lead's mail B937 (2), Dec 5, 2026, 11:26 AM MT): the take F1.25.take1 holds two sounds with a silence of 0.26 s between them (MEASURED), and the second one is kept (peaks: first -6.3 dBFS, second -1.7 dBFS; sounds of 0.44 and 0.46 s). UNKNOWN to the build whether the sound left out is the row a second time or a part of it; every other stretch is under pipeline/sound/proposals/vince-one-sound/ and can be put in at no call. It is not called a laugh. Brandon to say"
+      ]
+    },
+    {
+      "id": "F1.26",
+      "speaker": "Vince",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.26.ogg",
+        "public/audio/mp3/voice/F1.26.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.59 s long; 1 burst of 0.15 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it",
+        "its one third take, bought with other words in its bracket, \"[dry] Hah!\", after its take and its remake each came as two sounds (the lead's mails B953 (2) and B979 (3), Dec 5, 2026; B979 (3): kept only if the tool does not name it stop-start). MEASURED: 1 burst, 0.15 s of sound in a file of 0.59 s; that is under the 0.30 s the lead's rule for a stretch cut from a take of two asks (B937 (2)), which is not the rule of this take. UNKNOWN to the build how it sounds; no fourth take is bought. Brandon to say"
       ]
     },
     {

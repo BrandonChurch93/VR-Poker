@@ -17,7 +17,9 @@ import { stopStartOf } from "../pipeline/sound/lib/noword.mjs";
 
 const s = (peakDb: number, soundSeconds: number, stopStart = false) => ({ peakDb, soundSeconds, stopStart });
 const CUT = ["F1.22", "F1.25", "F1.27", "F1.29"];
-const SILENT = ["F1.26"];
+// F1.26 was the row that stayed silent (B937 (2)) until the lead's mail B979 (3) gave it one third take, worded
+// "[dry] Hah!", "kept only if the tool does not name it stop-start". It was bought Dec 5, 2026, 1:10 PM MT, and kept.
+const THIRD = ["F1.26"];
 
 describe("one sound cut from a take of two (B937 (2))", () => {
   it("keeps the stretch with the higher peak if its sound is 0.30 s or longer and the stop-start check does not name it, else the other", () => {
@@ -74,11 +76,16 @@ describe("one sound cut from a take of two (B937 (2))", () => {
     }
   });
 
-  it("a row whose takes hold no silence by the tool's own rule stays silent: no cut, no file in the game", () => {
+  it("a row whose takes hold no silence by the tool's own rule is not cut: it is silent, or it holds its one third take whole (B979 (3))", () => {
     const manifest = JSON.parse(readFileSync("public/audio/manifest.json", "utf8"));
-    for (const id of SILENT) {
-      expect(existsSync(`audio/voice/cuts/${id}.wav`)).toBe(false);
-      expect(manifest.items[id]).toBeUndefined();
+    for (const id of THIRD) {
+      const cut = JSON.parse(readFileSync(`audio/voice/cuts/${id}.json`, "utf8"));
+      expect(cut.oneSound, id).toBeUndefined(); // nothing was cut from a take of two
+      expect(cut.take, id).toBe(`${id}.take1.third`);
+      expect(cut.noWord.bursts.count, id).toBe(1);
+      expect(cut.noWord.bursts.stopStart.named, id).toBe(false);
+      expect(existsSync(`audio/voice/cuts/${id}.wav`)).toBe(true);
+      expect(manifest.items[id].pieces[0].file).toBe(`voice/${id}`);
     }
   });
 });

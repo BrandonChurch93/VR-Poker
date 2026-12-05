@@ -20,6 +20,9 @@ import { noWordReasons, MEASURED_AGAIN } from "./lib/noword.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const f3 = (x) => Number(x).toFixed(3);
 
+/** The row whose other saying is named beside the one that ships (the lead's mail B1003 (2)). */
+export const OTHER_SAYING = { rows: ["C9.04"], rule: "the lead's mail B1003 (2), Dec 5, 2026" };
+
 /** The reasons measured here for one cut of Job 3. `take`: { samples, rate } of the take, or null. Pure. */
 export const measuredReasons = (cut, spoken, take) => {
   const out = [];
@@ -49,6 +52,19 @@ export const measuredReasons = (cut, spoken, take) => {
   if (cut.timing?.wordlessStart) out.push(`a spoken row whose file starts with a sound that is no word of it (${cut.timing.wordlessStart.rule}): from ${f3(cut.timing.wordlessStart.start)} to ${f3(cut.timing.wordlessStart.end)} s, before the row's first word (MEASURED: the file's first sounding slice, and the first word's start as placed), ${cut.timing.wordlessStart.by} wrote "${cut.timing.wordlessStart.heard}" (STATED by a tool, not a hearing). The row's words were placed after it by that hearing's word times. UNKNOWN to the build what the sound is`);
   // The lead's mails B827 (9) and B927 (1): "shipped named to listen to first, kept on Brandon's list".
   if (cut.secondTakeCut) out.push(`its one second take, cut at its measured silence at no call, in the place of the first take that had shipped (${cut.secondTakeCut.rule}): the take holds the row's words twice (MEASURED) and the stretch kept is the one in which the service's letters lie. On the stretch kept: ${cut.secondTakeCut.heard} (STATED by a tool, not a hearing). The first take, which shipped until then: ${cut.secondTakeCut.firstTake} (STATED by a tool). UNKNOWN to the build which word is said`);
+  // The lead's mail B1003 (2), Dec 5, 2026: "The listen-first list names both: the shipped second with its reason, and
+  // the first as the other choice at no call, so Brandon can say which he would rather have."
+  if (OTHER_SAYING.rows.includes(cut.id) && cut.halves?.other?.file) {
+    const other = cut.halves.kept === "second" ? "first" : "second";
+    const heard = Object.entries(cut.halves.heard?.[other] ?? {}).map(([m, w]) => `${m} wrote "${w}"`).join(", ");
+    out.push(`the ${cut.halves.kept} saying of its take ships, by the kit's rule (the stretch the service's letters lie in; kit/addenda/009, section 6). The ${other} saying is the other choice, at no call: ${cut.halves.other.file} (${(cut.halves.other.end - cut.halves.other.start).toFixed(2)} s), not shipped; it held every measure of B544 (3) (MEASURED) and ${heard || "both hearings wrote the row's words once"} for it (STATED by a tool, not a hearing). UNKNOWN to the build how either sounds. Brandon to say which he would rather have (${OTHER_SAYING.rule})`);
+  }
+  // The lead's mails B953 (2) and B979 (3): one third take of F1.26 with other words, "kept only if the tool does not
+  // name it stop-start".
+  if (/\.third$/.test(String(cut.take ?? "")) && REST9.thirdOnTheLeadsWord.sentAs[cut.id]) {
+    const sound = (cut.noWord?.bursts?.lengths ?? []).reduce((t, l) => t + l, 0);
+    out.push(`its one third take, bought with other words in its bracket, "${REST9.thirdOnTheLeadsWord.sentAs[cut.id]}", after its take and its remake each came as two sounds (${REST9.thirdOnTheLeadsWord.rule}; B979 (3): kept only if the tool does not name it stop-start). MEASURED: ${cut.noWord?.bursts?.count ?? "?"} burst, ${sound.toFixed(2)} s of sound in a file of ${Number(cut.seconds).toFixed(2)} s; that is under the 0.30 s the lead's rule for a stretch cut from a take of two asks (B937 (2)), which is not the rule of this take. UNKNOWN to the build how it sounds; no fourth take is bought. Brandon to say`);
+  }
   const kept = cut.halves?.b544?.measures?.[cut.halves?.kept];
   if (kept?.release) out.push(`the stretch kept ends in a short sound counted as the word's own stop and release (MEASURED; ${B559.rule}, point 2): ${f3(kept.release.seconds)} s of sound after a quiet of ${f3(kept.release.quietBefore)} s. UNKNOWN to the build whether it is the release or a breath`);
   return out;

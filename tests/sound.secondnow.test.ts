@@ -10,7 +10,7 @@ import { REST9, FIRST_SHIPS9, firstShips, restWalk, restSettings, secondWhySetti
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
-import { keptFileId } from "../pipeline/sound/lib/plan.mjs";
+import { keptFileId, unitState, keptTake } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
 import { hearing, readSameWords } from "../pipeline/sound/lib/words.mjs";
 // @ts-expect-error a plain module with no types
@@ -263,6 +263,22 @@ describe("the kit's remake right after a miss (the lead's mail B827 (2)), and a 
     expect(keptFileId("F1.26.take1.third.wav")).toBe("F1.26");
     expect(keptFileId("F1.26.take1.third.json")).toBe("F1.26");
     expect(keptFileId("F1.26.take1.remake.wav")).toBe("F1.26");
+  });
+
+  it("the ship reads a row whose take and remake missed and whose one third take passed as bought; a third that missed as failed (B979 (3))", () => {
+    const missed = "check not passed: a row with no word is not stop-start";
+    const led = (n: string) => ({ row_id: "F1.26", kind: "voice", planned_credits: "5", credits_charged: "5", note: n });
+    const take = led(`${REST9.reason}: take 1 of 1; kept F1.26.take1.wav; ${missed}`);
+    const remake = led(`remake of take 1 of 1: x; ${REST9.reason}; kept F1.26.take1.remake.wav; ${missed}`);
+    const third = (says: string) => led(`third take of the row: other words; ${REST9.reason}: one third take with other words, on the lead's word; kept F1.26.take1.third.wav; ${says}`);
+    expect(unitState([take, remake], "F1.26", "voice", 1).state).toBe("failed");
+    expect(unitState([take, remake, third("checks passed")], "F1.26", "voice", 1).state).toBe("bought");
+    const bad = unitState([take, remake, third(missed)], "F1.26", "voice", 1);
+    expect(bad.state).toBe("failed");
+    expect(bad.why).toContain("third take");
+    expect(unitState([take, remake, third("checks passed")], "F1.26", "voice", 1).calls).toBe(3);
+    // Which take's file is cut and shipped: the one the ledger says passed.
+    expect(keptTake(["F1.26.take1", "F1.26.take1.remake", "F1.26.take1.third"], [take, remake, third("checks passed")])).toBe("F1.26.take1.third");
   });
 
   it("the why-line holds no verdict phrase and no semicolon, and says what the remake is", () => {

@@ -73,12 +73,16 @@ export const checksSay = (note) => (lastIndex(note, "check not passed") > lastIn
  * waiting, retry due (one failed call), remake due (a take that failed a check), bought, failed.
  */
 export const unitState = (ledger, id, kind, take, paidRetries = 1, label = "take") => {
-  const mine = ledger.filter((r) => r.row_id === id && r.kind === kind && new RegExp(`\\b${label} ${take} of\\b`).test(r.note));
+  // The one third take of a row the lead names (the lead's mails B953 (2) and B979 (3), Dec 5, 2026; the guard is
+  // rest9Guard's): its ledger row begins "third take of the row". It belongs to take 1 and is read after the remake.
+  const isThird = (r) => /^third take of the row\b/.test(r.note);
+  const mine = ledger.filter((r) => r.row_id === id && r.kind === kind && (new RegExp(`\\b${label} ${take} of\\b`).test(r.note) || (label === "take" && Number(take) === 1 && isThird(r))));
   const spent = mine.reduce((t, r) => t + (num(r.credits_charged) ?? 0), 0);
   const good = mine.filter((r) => num(r.credits_charged) > 0 && !BAD.test(r.note));
   const badCalls = mine.filter((r) => num(r.credits_charged) !== null && BAD.test(r.note));
   const isRemake = (r) => /^remake of (take|piece)/.test(r.note);
-  const first = good.filter((r) => !isRemake(r)).pop();
+  const first = good.filter((r) => !isRemake(r) && !isThird(r)).pop();
+  const third = good.filter(isThird).pop();
   const remade = good.filter(isRemake).pop();
   const badFirst = badCalls.filter((r) => !isRemake(r)).length;
   const badRemake = badCalls.filter(isRemake).length;
@@ -86,8 +90,8 @@ export const unitState = (ledger, id, kind, take, paidRetries = 1, label = "take
   let why = "";
   if (remade) {
     // Decision B30: a first take that passes when it is checked again is kept, whatever its remake says.
-    state = checksSay(remade.note) === "passed" || (first && checksSay(first.note) === "passed") ? "bought" : "failed";
-    if (state === "failed") why = "the take and its one remake both failed a check";
+    state = checksSay(remade.note) === "passed" || (first && checksSay(first.note) === "passed") || (third && checksSay(third.note) === "passed") ? "bought" : "failed";
+    if (state === "failed") why = third ? "the take, its one remake and its one third take all failed a check" : "the take and its one remake both failed a check";
   } else if (first) {
     if (checksSay(first.note) === "passed") state = "bought";
     else if (badRemake > paidRetries) {

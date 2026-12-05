@@ -1,0 +1,165 @@
+{
+ "piece": "F1.26",
+ "take": "F1.26.take1.third",
+ "when": "Dec 5, 2026, 1:10:59 PM MT",
+ "model_sent": "eleven_v4",
+ "model_named": [
+  {
+   "where": "the service's history item of the call (keqkUh3neGBddh5WWz8q, found by the request id)",
+   "model": "eleven_v4"
+  }
+ ],
+ "output_format": "pcm_48000",
+ "inputs": [
+  {
+   "text": "[dry] Hah!",
+   "voice_id": "C9irrDLknTy8Zt3d9QPK"
+  }
+ ],
+ "headers": {
+  "date": "Sat, 05 Dec 2026 20:10:56 GMT",
+  "request-id": "P0KjJXKfK9ozAXYnZGlk",
+  "history-item-id": "keqkUh3neGBddh5WWz8q",
+  "character-cost": "4",
+  "content-type": "application/json",
+  "content-length": "113408"
+ },
+ "history": {
+  "found": true,
+  "by": "the request id",
+  "history_item_id": "keqkUh3neGBddh5WWz8q",
+  "request_id": "P0KjJXKfK9ozAXYnZGlk",
+  "model_id": "eleven_v4",
+  "source": "TTS",
+  "settings": {
+   "stability": 0.5
+  },
+  "charged": 4
+ },
+ "failedRows": [],
+ "joinRule": "M81",
+ "rest": {
+  "unit": "F1.26",
+  "how": "line",
+  "moment": null,
+  "ids": [
+   "F1.26"
+  ],
+  "keep": [
+   "F1.26"
+  ],
+  "mostPlayed": "F1.26",
+  "place": 0,
+  "planned": 5,
+  "charged": 4,
+  "chargedBy": "the API's character-cost header",
+  "accountBefore": 74056,
+  "accountAfter": 74056,
+  "drop": 0,
+  "shape": "raw 16-bit PCM at 48000 Hz, read as 1 channel: 0.880 s that way, and the timing data's last moment is at 0.880 s (as two channels it would be 0.440 s); channel ratio 1.02 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1), which by itself says: UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it); the channel count of a scene is told from its timing data, not from the ratio",
+  "modelLine": "sent as `model_id` `eleven_v4`; named `eleven_v4` by the service's history item of the call (keqkUh3neGBddh5WWz8q, found by the request id) (MEASURED)",
+  "measured": "Dec 5, 2026, 1:13:22 PM MT",
+  "passed": true,
+  "keptCuts": [
+   "F1.26"
+  ],
+  "cutsNotKept": []
+ },
+ "answer": {
+  "alignment": {
+   "characters": [
+    "[",
+    "d",
+    "r",
+    "y",
+    "]",
+    " ",
+    "H",
+    "a",
+    "h",
+    "!"
+   ],
+   "character_start_times_seconds": [
+    0,
+    0.06,
+    0.08,
+    0.107,
+    0.133,
+    0.187,
+    0.24,
+    0.32,
+    0.4,
+    0.48
+   ],
+   "character_end_times_seconds": [
+    0.06,
+    0.08,
+    0.107,
+    0.133,
+    0.187,
+    0.24,
+    0.32,
+    0.4,
+    0.48,
+    0.88
+   ]
+  },
+  "normalized_alignment": {
+   "characters": [
+    "[",
+    "d",
+    "r",
+    "y",
+    "]",
+    " ",
+    "H",
+    "a",
+    "h",
+    "!"
+   ],
+   "character_start_times_seconds": [
+    0,
+    0.06,
+    0.08,
+    0.107,
+    0.133,
+    0.187,
+    0.24,
+    0.32,
+    0.4,
+    0.48
+   ],
+   "character_end_times_seconds": [
+    0.06,
+    0.08,
+    0.107,
+    0.133,
+    0.187,
+    0.24,
+    0.32,
+    0.4,
+    0.48,
+    0.88
+   ]
+  },
+  "voice_segments": [
+   {
+    "voice_id": "C9irrDLknTy8Zt3d9QPK",
+    "start_time_seconds": 0,
+    "end_time_seconds": 0.88,
+    "character_start_index": 0,
+    "character_end_index": 10,
+    "dialogue_input_index": 0
+   }
+  ]
+ },
+ "cutBy": "the sound, and the words heard (kit/addenda/009, section 3)",
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "model": "small.en",
+  "scene": "Ha!",
+  "faults": [],
+  "listenFirst": [],
+  "remakeOfALineAlone": []
+ }
+}
