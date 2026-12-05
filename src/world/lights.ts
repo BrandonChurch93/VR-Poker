@@ -296,21 +296,23 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   };
   const MEN_LIGHT_TRIAL_TABLE: Record<"rough" | "film", Record<SeatName, { top: number; fill: number; shadow: number | null }>> = {
     rough: {
-      sal: { top: 0.85, fill: 0.0, shadow: null },
-      vince: { top: 1.55, fill: 0.0, shadow: null },
-      donnie: { top: 2.35, fill: 0.0, shadow: null },
+      sal: { top: 0.98, fill: 0.38, shadow: null },
+      vince: { top: 1.65, fill: 0.0, shadow: null },
+      donnie: { top: 2.45, fill: 0.0, shadow: null },
     },
     film: {
-      sal: { top: 0.92, fill: 1.15, shadow: 0.95 },
-      vince: { top: 1.62, fill: 0.62, shadow: 0.82 },
-      donnie: { top: 3.70, fill: 0.05, shadow: 0.05 },
+      sal: { top: 1.15, fill: 1.65, shadow: 1.0 },
+      vince: { top: 2.20, fill: 0.65, shadow: 0.92 },
+      donnie: { top: 3.50, fill: 0.0, shadow: 0.05 },
     },
   };
   const HEAD_FELT_TRIAL_SCALE: Record<ManKey, number> = {
     sal: 0.90,
-    vince: 0.72,
+    vince: 0.88,
     donnie: 0.0,
   };
+  const HEAD_SHADOW_OFF = trialQuery?.get("headshadow") === "0";
+  const NEON_OFF = trialQuery?.get("neon") === "0";
   const menLightGainOf = (seat: SeatName, tier: string): { top: number; fill: number; shadow: number | null } => {
     const ov = MEN_LIGHT_OVERRIDES[seat];
     if (ov) return ov;
@@ -500,7 +502,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       ? (g.neon as { reachWhenLitM: number }).reachWhenLitM
       : g.neon.reachM;
     neon.distance = THREE.MathUtils.lerp(g.neon.reachM, neonReachLit, Math.min(1, Math.max(0, now.lamp)));
-    neon.intensity = live.neon;
+    neon.intensity = NEON_OFF ? 0 : live.neon;
     fill.intensity = live.fill;
     bounce.intensity = live.bounce;
     const eyeCfg = eyesPointConfig();
@@ -847,6 +849,22 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
       });
     }
     hairRoughScanCalls++;
+    if (HEAD_SHADOW_OFF && frame.tier === "rough") {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh || (o as THREE.SkinnedMesh).isSkinnedMesh) return;
+        if (!manKeyFromObject(o)) return;
+        let cur: THREE.Object3D | null = o;
+        while (cur) {
+          if (cur.name === "head" || cur.name.includes("head") || (o as THREE.Mesh).morphTargetDictionary) {
+            (o as THREE.Mesh).castShadow = false;
+            break;
+          }
+          cur = cur.parent;
+        }
+      });
+    }
     if (NEON_MASK_ON && neonMaskTaggedCount < 6 && (neonMaskScanCalls < 4 || neonMaskScanCalls % 30 === 0)) {
       let rootObj: THREE.Object3D = parent;
       while (rootObj.parent) rootObj = rootObj.parent;
