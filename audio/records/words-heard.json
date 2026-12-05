@@ -58169,6 +58169,70 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 12:37 PM MT",
    "file": "out/work/sound/rest-cuts/G4.20.take1/G4.20.wav"
+  },
+  "5955f167deff13b221eec48a4e3cd4e5afd2a88275383d4e1b67d4aba3aa39db:small.en": {
+   "text": "We're not there yet.",
+   "words": [
+    {
+     "w": "We're",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.921
+    },
+    {
+     "w": "not",
+     "start": 0.48,
+     "end": 0.6,
+     "p": 0.995
+    },
+    {
+     "w": "there",
+     "start": 0.6,
+     "end": 0.92,
+     "p": 0.995
+    },
+    {
+     "w": "yet.",
+     "start": 0.92,
+     "end": 1.22,
+     "p": 0.963
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:38 PM MT",
+   "file": "audio/voice/source/H1.08.take1.wav"
+  },
+  "a1df1a535a64cdfb2392e20f08a9b7dc0d1f88ea0022b653c65d2377f5264b9b:small.en": {
+   "text": "We're not there yet.",
+   "words": [
+    {
+     "w": "We're",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.919
+    },
+    {
+     "w": "not",
+     "start": 0.34,
+     "end": 0.46,
+     "p": 0.996
+    },
+    {
+     "w": "there",
+     "start": 0.46,
+     "end": 0.76,
+     "p": 0.996
+    },
+    {
+     "w": "yet.",
+     "start": 0.76,
+     "end": 1.06,
+     "p": 0.97
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:38 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.08.take1/H1.08.wav"
   }
  },
  "rows": {
@@ -81594,6 +81658,50 @@
    "listenFirst": false,
    "by": "the second hearing",
    "when": "Dec 5, 2026, 12:37 PM MT"
+  },
+  "H1.08": {
+   "id": "H1.08",
+   "piece": "rest9",
+   "take": "H1.08.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "We're not there yet.",
+   "cut": {
+    "file": "audio/voice/source/H1.08.take1.wav",
+    "start": 0.14,
+    "end": 1.56
+   },
+   "sha256": "a1df1a535a64cdfb",
+   "first": {
+    "model": "small.en",
+    "heard": "We're not there yet.",
+    "pass": true,
+    "want": [
+     "were",
+     "not",
+     "there",
+     "yet"
+    ],
+    "got": [
+     "were",
+     "not",
+     "there",
+     "yet"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:38 PM MT"
   }
  }
 }
