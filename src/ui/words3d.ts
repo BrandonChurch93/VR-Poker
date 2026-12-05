@@ -11,7 +11,7 @@ import type { Pixels } from "./lettering/lettering";
 import { handsTuning } from "../hands/tuning";
 import { helpOnWrist } from "./help";
 import { capMetresFor, turnedTo } from "./placer";
-import { captionRows, playerCardsBox } from "./system";
+import { captionRows, helpFoldStateOf, playerCardsBox } from "./system";
 import { ui } from "./tuning";
 import { captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
 import { buildWatch3D, WATCH_LOCAL_POS } from "./watch3d";
@@ -172,13 +172,21 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         group.add(body);
         return body;
       });
-  const helpSheet = sheet("ui.help", false, true);
-  // Thin cream cardstock backing behind the folded-out help card, 100% lit by the room (no self-light).
+  // B461 (3)(ii): helpSheet has receiveShadow = false so the face never takes its own back's shadow,
+  // while helpBack keeps castShadow = true so the card still casts its shadow onto the wrist, sleeve, and table.
+  const helpSheet = sheet("ui.help", false, true, 0, false);
+  if (!roughBatch) {
+    const hm = (helpSheet as THREE.Mesh).material as THREE.MeshStandardMaterial;
+    hm.transparent = false;
+    hm.alphaTest = 0.5;
+    hm.roughness = 0.85;
+    hm.envMapIntensity = 0.25;
+  }
   const helpBack = roughBatch
     ? null
     : new THREE.Mesh(
         new THREE.BoxGeometry(1, 1, 0.0012),
-        new THREE.MeshStandardMaterial({ color: 0xdfd3b8, emissive: 0x000000, roughness: 0.9, metalness: 0.0 }),
+        new THREE.MeshStandardMaterial({ color: 0xd8ceba, emissive: 0x000000, emissiveIntensity: 0, roughness: 0.9, metalness: 0.0 }),
       );
   if (helpBack) {
     helpBack.name = "ui.help.back";
@@ -187,6 +195,21 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     helpBack.castShadow = true;
     helpBack.receiveShadow = true;
     group.add(helpBack);
+  }
+  // Fault 17 (B401 4c): visible cream cardstock fold tab joining the help card's bottom crease under the watch strap.
+  const helpTab = roughBatch
+    ? null
+    : new THREE.Mesh(
+        new THREE.BoxGeometry(0.026, 0.022, 0.0014),
+        new THREE.MeshStandardMaterial({ color: 0xd8ceba, emissive: 0x000000, emissiveIntensity: 0, roughness: 0.9, metalness: 0.0 }),
+      );
+  if (helpTab) {
+    helpTab.name = "ui.help.tab";
+    helpTab.visible = false;
+    helpTab.frustumCulled = false;
+    helpTab.castShadow = true;
+    helpTab.receiveShadow = true;
+    group.add(helpTab);
   }
   const handSheet = sheet("ui.handName", false);
   // Built parts (B441): no stand-in flags on captions, watch-help, or handName.
@@ -256,6 +279,11 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   const watchQuat = new THREE.Quaternion();
   const watchScale = new THREE.Vector3(1, 1, 1);
   const watchMatrix = new THREE.Matrix4();
+  const helpTabMatrix = new THREE.Matrix4();
+  const helpTabPos = new THREE.Vector3();
+  const helpTabQuat = new THREE.Quaternion();
+  const helpFoldRot = new THREE.Quaternion();
+  const Z_AXIS = new THREE.Vector3(0, 0, 1);
 
   const draw = (world: Readonly<World>, frame: FrameInfo): void => {
     const u = world.ui;
@@ -325,8 +353,15 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     const foldTicks = Math.max(1, Math.round(ui.watch.foldSeconds * ctx.clock.tickHz));
     const since = Math.min(1, Math.max(0, (frame.tick - u.helpSince) / foldTicks));
     const open = u.helpOpen ? since : 1 - since;
+    // Fault 6 (B401 4a): when dial > 40 deg off eye, fold flat along the forearm in 0.25 s; inside 30 deg stand again in 0.25 s.
+    const foldSt = helpFoldStateOf(world);
+    const downTicks = Math.max(1, Math.round(0.25 * ctx.clock.tickHz));
+    const downSince = Math.min(1, Math.max(0, (frame.tick - foldSt.foldSince) / downTicks));
+    const downRaw = foldSt.foldedDown ? downSince : foldSt.foldSince > 0 ? 1 - downSince : 0;
+    const foldDown = downRaw * downRaw * (3 - 2 * downRaw);
     helpSheet.visible = false;
     if (helpBack) helpBack.visible = false;
+    if (helpTab) helpTab.visible = false;
     let roughHelpKey: string | null = null;
     let roughHelpPixels: WordCard["pixels"] | null = null;
     if (open > 0 && (u.helpOpen || u.helpSince > 0)) {
@@ -339,21 +374,37 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       const wrist = world.hands.left.wrist;
       wristTurn.fromArray(wrist.q);
       show(helpSheet, texture, card);
-      helpSheet.quaternion.copy(wristTurn).multiply(onWrist);
-      // It unfolds from its lower edge, which stays at the watch's brass folding hinge.
-      offset.set(on.foot[0], on.foot[1], on.foot[2]).applyQuaternion(wristTurn);
+      // Standing pose rotates smoothly -86 deg around local Z (along the forearm) and folds to 22% height when foldDown = 1.
+      helpFoldRot.setFromAxisAngle(Z_AXIS, -foldDown * ((86 * Math.PI) / 180));
+      helpSheet.quaternion.copy(wristTurn).multiply(onWrist).multiply(helpFoldRot);
+      const effHeight = on.heightM * open * (1 - 0.78 * foldDown);
+      // It unfolds from its lower edge, which stays at the watch's fold tab.
+      // When folded along the forearm (foldDown -> 1), slide 36 mm toward the elbow so it sits clear of the watch bezel.
+      offset.set(on.foot[0] - 0.012 * foldDown, on.foot[1], on.foot[2] + 0.036 * foldDown).applyQuaternion(wristTurn);
       helpSheet.position.fromArray(wrist.p).add(offset);
-      offset.set(0, (on.heightM * open) / 2, 0).applyQuaternion(helpSheet.quaternion);
+      offset.set(0, effHeight / 2, 0).applyQuaternion(helpSheet.quaternion);
       helpSheet.position.add(offset);
-      helpSheet.scale.set(on.widthM, on.heightM * open, 1);
+      helpSheet.scale.set(on.widthM, effHeight, 1);
+
+      // Fault 17 (B401 4c): cardstock fold tab running from the card's bottom hinge under the watch strap.
+      helpTabQuat.copy(wristTurn).multiply(onWrist);
+      offset.set(on.foot[0] + 0.011, on.foot[1] - 0.0022, on.foot[2]).applyQuaternion(wristTurn);
+      helpTabPos.fromArray(wrist.p).add(offset);
+      helpTabMatrix.compose(helpTabPos, helpTabQuat, watchScale);
 
       if (helpBack) {
         helpBack.visible = true;
         helpBack.quaternion.copy(helpSheet.quaternion);
         offset.set(0, 0, -0.0009).applyQuaternion(helpSheet.quaternion);
         helpBack.position.copy(helpSheet.position).add(offset);
-        helpBack.scale.set(on.widthM, on.heightM * open, 1);
-      } else {
+        helpBack.scale.set(on.widthM, effHeight, 1);
+      }
+      if (helpTab) {
+        helpTab.visible = true;
+        helpTab.position.copy(helpTabPos);
+        helpTab.quaternion.copy(helpTabQuat);
+      }
+      if (!helpBack) {
         helpSheet.updateMatrix();
         roughHelpKey = helpKey;
         roughHelpPixels = card.pixels;
@@ -377,6 +428,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         dialSecond,
         helpVisible: helpSheet.visible,
         helpMatrixWorld: helpSheet.matrix,
+        helpTabMatrixWorld: helpTabMatrix,
         helpKey: roughHelpKey,
         helpPixels: roughHelpPixels,
       });

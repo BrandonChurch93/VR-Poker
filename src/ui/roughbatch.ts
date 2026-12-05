@@ -470,6 +470,7 @@ export interface RoughLitUpdate {
   dialSecond: number;
   helpVisible: boolean;
   helpMatrixWorld: THREE.Matrix4;
+  helpTabMatrixWorld: THREE.Matrix4;
   helpKey: string | null;
   helpPixels: RgbaPixels | null;
 }
@@ -484,6 +485,7 @@ export class RoughLitWordsBatch {
   private readonly watchPart: BakedPart;
   private readonly helpFrontPart: BakedPart;
   private readonly helpBackPart: BakedPart;
+  private readonly helpTabPart: BakedPart;
   private readonly geometry: THREE.BufferGeometry;
   private readonly material: THREE.MeshStandardMaterial;
   private readonly positions: Float32Array;
@@ -535,10 +537,12 @@ export class RoughLitWordsBatch {
     }
     this.watchPart = mergeParts(watchParts);
     this.helpFrontPart = bakePart(new THREE.PlaneGeometry(1, 1), trs([0, 0, 0]), 0xffffff, whiteUv, false);
-    this.helpBackPart = bakePart(new THREE.BoxGeometry(1, 1, 0.0009), trs([0, 0, -0.0006]), 0xdfd3b8, whiteUv, true);
+    this.helpBackPart = bakePart(new THREE.BoxGeometry(1, 1, 0.0009), trs([0, 0, -0.0006]), 0xd8ceba, whiteUv, true);
+    // Fault 17 (B401 4c): cardstock fold tab joining the help card's bottom crease under the watch strap.
+    this.helpTabPart = bakePart(new THREE.BoxGeometry(0.026, 0.022, 0.0014), trs([0, 0, 0]), 0xd8ceba, whiteUv, true);
 
-    const maxVerts = this.watchPart.vertexCount + this.helpFrontPart.vertexCount + this.helpBackPart.vertexCount;
-    const maxIndices = this.watchPart.indices.length + this.helpFrontPart.indices.length + this.helpBackPart.indices.length;
+    const maxVerts = this.watchPart.vertexCount + this.helpFrontPart.vertexCount + this.helpBackPart.vertexCount + this.helpTabPart.vertexCount;
+    const maxIndices = this.watchPart.indices.length + this.helpFrontPart.indices.length + this.helpBackPart.indices.length + this.helpTabPart.indices.length;
     this.positions = new Float32Array(maxVerts * 3);
     this.normals = new Float32Array(maxVerts * 3);
     this.uvs = new Float32Array(maxVerts * 2);
@@ -648,8 +652,9 @@ export class RoughLitWordsBatch {
       }
       const front = this.appendPart(this.helpFrontPart, u.helpMatrixWorld, vOff, iOff, this.helpUv);
       const back = this.appendPart(this.helpBackPart, u.helpMatrixWorld, front.vOff, front.iOff);
-      vOff = back.vOff;
-      iOff = back.iOff;
+      const tab = this.appendPart(this.helpTabPart, u.helpTabMatrixWorld, back.vOff, back.iOff);
+      vOff = tab.vOff;
+      iOff = tab.iOff;
     }
 
     this.geometry.setDrawRange(0, iOff);

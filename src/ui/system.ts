@@ -86,15 +86,29 @@ export const playerCardsBox = (world: Readonly<World>): Box | null => {
   return box;
 };
 
-/** Is the watch's face turned to the eyes? The watch sits on the back of the left wrist, whose own y axis points out of it. */
-const watchIsUp = (world: Readonly<World>, eye: Vec3): boolean => {
+/** Angle in degrees between the left watch dial's face normal (+y in wrist space) and the eye. */
+export const watchAngleDeg = (world: Readonly<World>, eye: Vec3): number => {
   const wrist = world.hands.left.wrist;
   const out = turn([0, 1, 0], wrist.q);
   const to: Vec3 = [eye[0] - wrist.p[0], eye[1] - wrist.p[1], eye[2] - wrist.p[2]];
   const l = Math.hypot(to[0], to[1], to[2]);
-  if (l <= 0) return false;
-  const cos = (out[0] * to[0] + out[1] * to[1] + out[2] * to[2]) / l;
-  return cos >= Math.cos((ui.watch.upWithinDegrees * Math.PI) / 180);
+  if (l <= 0) return 180;
+  const cos = Math.max(-1, Math.min(1, (out[0] * to[0] + out[1] * to[1] + out[2] * to[2]) / l));
+  return (Math.acos(cos) * 180) / Math.PI;
+};
+
+/** Is the watch's face turned to the eyes? The watch sits on the back of the left wrist, whose own y axis points out of it. */
+const watchIsUp = (world: Readonly<World>, eye: Vec3): boolean => watchAngleDeg(world, eye) <= ui.watch.upWithinDegrees;
+
+/** Per-world help-card forearm-fold state (Fault 6, B401 4a), kept internal to the UI unit without changing UiSlice. */
+const helpFoldMap = new WeakMap<object, { foldedDown: boolean; foldSince: number }>();
+export const helpFoldStateOf = (world: Readonly<World>): { foldedDown: boolean; foldSince: number } => {
+  let st = helpFoldMap.get(world);
+  if (!st) {
+    st = { foldedDown: false, foldSince: 0 };
+    helpFoldMap.set(world, st);
+  }
+  return st;
 };
 
 /** The rows of a caption, parted from its text. */
@@ -156,6 +170,7 @@ const init = (world: World, ctx: Ctx): void => {
   const on = world.ui ? world.ui.captionsOn : ctx.config.captions.on;
   world.ui = { captionsOn: on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
   uiCacheMap.set(world, { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "" });
+  helpFoldMap.set(world, { foldedDown: false, foldSince: 0 });
 };
 
 const MAX_SLIDE_DEG_PER_TICK = 0.75; // <= 45 deg/s; never jumps (> 1 deg in one tick), B405 item 4
@@ -199,9 +214,29 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
 
   // The watch: one press opens the help, the next closes it.
   const presses = world.hands.presses;
+  const foldSt = helpFoldStateOf(world);
   if (presses.includes(PRESS_HELP)) {
     u.helpOpen = !u.helpOpen;
     u.helpSince = tick;
+    if (u.helpOpen) {
+      const ang = watchAngleDeg(world, inputs.head.p);
+      foldSt.foldedDown = ang > 40;
+      foldSt.foldSince = tick;
+    } else {
+      foldSt.foldedDown = false;
+      foldSt.foldSince = tick;
+    }
+  } else if (u.helpOpen) {
+    // Fault 6 (B401 4a): outside the reading pose (> 40 deg off the eye) the card folds flat along the forearm;
+    // inside 30 deg it stands again (0.25 s each way). helpOpen and handName do not change.
+    const ang = watchAngleDeg(world, inputs.head.p);
+    if (!foldSt.foldedDown && ang > 40) {
+      foldSt.foldedDown = true;
+      foldSt.foldSince = tick;
+    } else if (foldSt.foldedDown && ang < 30) {
+      foldSt.foldedDown = false;
+      foldSt.foldSince = tick;
+    }
   }
   // The hands say what a fingertip rests on and since when (world.hands.more.watch); the ui only shows it.
   const watch = world.hands.more ? world.hands.more.watch : null;

@@ -277,14 +277,16 @@ export const helpCard = (args: {
     return measureText(word, capPx) + preColonGap + colonW + postColonGap + measureText(rest, capPx);
   };
   const boxPadX = Math.round(capPx * 0.55);
+  const pressPadW = Math.round(capPx * 3.1);
+  const pressGap = Math.round(capPx * 0.55);
   const contentWidth = Math.ceil(
     Math.max(
       measureText(h.title, titleCap),
       ...h.lines.map(measureHelpLine),
       measureText(h.holdHint, capPx),
-      measureText(h.setSeat, capPx) + boxPadX * 2,
-      measureText(h.leave, capPx) + boxPadX * 2,
-      capPx * 12.2,
+      measureText(h.setSeat, capPx) + boxPadX * 2 + pressGap + pressPadW,
+      measureText(h.leave, capPx) + boxPadX * 2 + pressGap + pressPadW,
+      capPx * 13.5,
     ),
   );
   const barH = Math.max(7, Math.round(capPx * 0.32));
@@ -313,14 +315,20 @@ export const helpCard = (args: {
   const height = foldCreaseY + Math.round(capPx * 0.46);
 
   const pixels = makePixels(width, height);
-  drawBacking(pixels, "card", capPx, args.standIn);
+  // B461 (3)(i): lighter cream paper #d8ceba (zero self-light, lit only by room).
+  drawBacking(pixels, "card", capPx, args.standIn, [216, 206, 186]);
   applyPaperWear(pixels, capPx, { creaseY: foldCreaseY });
 
-  const ink = ui.backing.card.ink;
-  const dim = ui.backing.card.dim;
+  // B461 (3)(iii): ink #0e0b08 and ~1.3x horizontal stroke weight (letter height unchanged).
+  const ink: Colour = [14, 11, 8];
+  const dim: Colour = [22, 18, 14];
+  const drawBold = (text: string, tx: number, baseline: number, sz: number, col: Colour) => {
+    drawText(pixels, text, tx, baseline, sz, col);
+    drawText(pixels, text, tx + 1, baseline, sz, col, 0.85);
+  };
 
   // Title ("How to play") + matching inset sepia rule
-  drawText(pixels, h.title, edge, titleY + Math.round((titleH + titleCap) / 2), titleCap, ink);
+  drawBold(h.title, edge, titleY + Math.round((titleH + titleCap) / 2), titleCap, ink);
   drawBar(pixels, edge, ruleTopY, contentWidth, rulePx, CARD_RULE, 0.72);
 
   const drawBox = (item: "setSeat" | "leave", label: string, by: number, destructive: boolean) => {
@@ -337,15 +345,25 @@ export const helpCard = (args: {
       drawBar(pixels, edge + barInset, barY, Math.max(3, Math.round(barMaxW * held)), barH, SUIT_RED, 0.96);
     }
     const textAreaH = boxH - barH - barInset * 2;
-    const lw = measureText(label, capPx);
-    const tx = edge + Math.round((contentWidth - lw) / 2);
+    // Fault 15 (B401 4b): label left-aligned, dedicated press spot strictly to the right of the words
+    // so a pressing fingertip covers NO letter of its own label.
+    const tx = edge + boxPadX;
     const baseline = by + Math.round((textAreaH + capPx) / 2);
-    drawText(pixels, label, tx, baseline, capPx, destructive ? [124, 18, 14] : ink);
+    drawBold(label, tx, baseline, capPx, destructive ? [112, 14, 10] : ink);
+
+    const padX = edge + contentWidth - pressPadW - barInset;
+    const padY = by + barInset;
+    const padH = Math.max(6, textAreaH - barInset);
+    const padBg: Colour = held > 0 ? SUIT_RED : destructive ? [196, 152, 142] : [192, 178, 152];
+    drawRoundedBox(pixels, padX, padY, pressPadW, padH, Math.max(2, padH * 0.35), padBg, held > 0 ? 0.85 : 0.72, borderCol, 0.92, Math.max(1.5, capPx * 0.07));
+    const dotR = Math.max(2.5, Math.min(pressPadW, padH) * 0.22);
+    const dotCol: Colour = held > 0 ? [246, 238, 224] : destructive ? SUIT_RED : ink;
+    drawRoundedBox(pixels, padX + pressPadW / 2 - dotR, padY + padH / 2 - dotR, dotR * 2, dotR * 2, dotR, dotCol, 0.95, dotCol, 0, 0);
     return {
-      x0: edge / width,
-      y0: by / height,
-      x1: (edge + contentWidth) / width,
-      y1: (by + boxH) / height,
+      x0: padX / width,
+      y0: padY / height,
+      x1: (padX + pressPadW) / width,
+      y1: (padY + padH) / height,
     };
   };
 
@@ -360,18 +378,18 @@ export const helpCard = (args: {
     if (colon > 0) {
       const word = line.slice(0, colon);
       const rest = line.slice(colon + 1).trimStart();
-      drawText(pixels, word, edge, by, capPx, SUIT_RED);
+      drawBold(word, edge, by, capPx, SUIT_RED);
       const colonX = edge + measureText(word, capPx) + preColonGap;
-      drawText(pixels, ":", colonX, by, capPx, SUIT_RED);
-      drawText(pixels, rest, colonX + colonW + postColonGap, by, capPx, ink);
+      drawBold(":", colonX, by, capPx, SUIT_RED);
+      drawBold(rest, colonX + colonW + postColonGap, by, capPx, ink);
     } else {
-      drawText(pixels, line, edge, by, capPx, ink);
+      drawBold(line, edge, by, capPx, ink);
     }
   });
 
   // Separator rule + "Hold for a second" + "Leave the table" set apart at the bottom
   drawBar(pixels, edge, sepRuleY, contentWidth, rulePx, CARD_RULE, 0.72);
-  drawText(pixels, h.holdHint, edge, holdHintY + Math.round((rowPitch + capPx) / 2), capPx, dim);
+  drawBold(h.holdHint, edge, holdHintY + Math.round((rowPitch + capPx) / 2), capPx, dim);
   const leaveSpot = drawBox("leave", h.leave, leaveY, true);
 
   return finish(pixels, capPx, { setSeat: setSeatSpot, leave: leaveSpot });
