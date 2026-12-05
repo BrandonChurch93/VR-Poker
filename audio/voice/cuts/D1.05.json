@@ -1,0 +1,476 @@
+{
+ "id": "D1.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D1.m02",
+ "take": "rest.D1.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[grumbling, plaintive] [sighs] Doctor says I gotta quit the cigars.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m02.take1.wav",
+  "start": 0.02,
+  "end": 3.95
+ },
+ "seconds": 3.93,
+ "words": {
+  "start": 1.5,
+  "end": 4.069
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.524,
+   "end": 1.524
+  },
+  {
+   "c": " ",
+   "start": 1.524,
+   "end": 1.524
+  },
+  {
+   "c": "D",
+   "start": 1.524,
+   "end": 1.624
+  },
+  {
+   "c": "o",
+   "start": 1.624,
+   "end": 1.664
+  },
+  {
+   "c": "c",
+   "start": 1.664,
+   "end": 1.724
+  },
+  {
+   "c": "t",
+   "start": 1.724,
+   "end": 1.785
+  },
+  {
+   "c": "o",
+   "start": 1.785,
+   "end": 1.805
+  },
+  {
+   "c": "r",
+   "start": 1.805,
+   "end": 1.845
+  },
+  {
+   "c": " ",
+   "start": 1.845,
+   "end": 1.945
+  },
+  {
+   "c": "s",
+   "start": 1.945,
+   "end": 2.025
+  },
+  {
+   "c": "a",
+   "start": 2.025,
+   "end": 2.045
+  },
+  {
+   "c": "y",
+   "start": 2.045,
+   "end": 2.085
+  },
+  {
+   "c": "s",
+   "start": 2.085,
+   "end": 2.125
+  },
+  {
+   "c": " ",
+   "start": 2.125,
+   "end": 2.186
+  },
+  {
+   "c": "I",
+   "start": 2.186,
+   "end": 2.226
+  },
+  {
+   "c": " ",
+   "start": 2.226,
+   "end": 2.306
+  },
+  {
+   "c": "g",
+   "start": 2.306,
+   "end": 2.346
+  },
+  {
+   "c": "o",
+   "start": 2.346,
+   "end": 2.386
+  },
+  {
+   "c": "t",
+   "start": 2.386,
+   "end": 2.426
+  },
+  {
+   "c": "t",
+   "start": 2.426,
+   "end": 2.466
+  },
+  {
+   "c": "a",
+   "start": 2.466,
+   "end": 2.486
+  },
+  {
+   "c": " ",
+   "start": 2.486,
+   "end": 2.627
+  },
+  {
+   "c": "q",
+   "start": 2.627,
+   "end": 2.647
+  },
+  {
+   "c": "u",
+   "start": 2.647,
+   "end": 2.707
+  },
+  {
+   "c": "i",
+   "start": 2.707,
+   "end": 2.767
+  },
+  {
+   "c": "t",
+   "start": 2.767,
+   "end": 2.807
+  },
+  {
+   "c": " ",
+   "start": 2.807,
+   "end": 2.867
+  },
+  {
+   "c": "t",
+   "start": 2.867,
+   "end": 2.887
+  },
+  {
+   "c": "h",
+   "start": 2.887,
+   "end": 2.907
+  },
+  {
+   "c": "e",
+   "start": 2.907,
+   "end": 2.927
+  },
+  {
+   "c": " ",
+   "start": 2.927,
+   "end": 3.008
+  },
+  {
+   "c": "c",
+   "start": 3.008,
+   "end": 3.088
+  },
+  {
+   "c": "i",
+   "start": 3.088,
+   "end": 3.168
+  },
+  {
+   "c": "g",
+   "start": 3.168,
+   "end": 3.389
+  },
+  {
+   "c": "a",
+   "start": 3.389,
+   "end": 3.449
+  },
+  {
+   "c": "r",
+   "start": 3.449,
+   "end": 3.589
+  },
+  {
+   "c": "s",
+   "start": 3.589,
+   "end": 3.689
+  },
+  {
+   "c": ".",
+   "start": 3.689,
+   "end": 3.689
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Doctor",
+   "start": 1.524,
+   "end": 1.845
+  },
+  {
+   "w": "says",
+   "start": 1.945,
+   "end": 2.125
+  },
+  {
+   "w": "I",
+   "start": 2.186,
+   "end": 2.226
+  },
+  {
+   "w": "gotta",
+   "start": 2.306,
+   "end": 2.486
+  },
+  {
+   "w": "quit",
+   "start": 2.627,
+   "end": 2.807
+  },
+  {
+   "w": "the",
+   "start": 2.867,
+   "end": 2.927
+  },
+  {
+   "w": "cigars.",
+   "start": 3.008,
+   "end": 3.689
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "710eac970f112b8c",
+  "sound": {
+   "from": 0.01,
+   "to": 3.81
+  },
+  "firstWordAfterSound": 1.514,
+  "movedBy": {
+   "start": {
+    "w": "says",
+    "by": 0.075,
+    "timing": 2.02,
+    "tool": 1.945
+   },
+   "end": {
+    "w": "cigars.",
+    "by": 0.371,
+    "timing": 4.06,
+    "tool": 3.689
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "cigars."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.887,
+   "end": 0.94
+  },
+  {
+   "c": " ",
+   "start": 1.473,
+   "end": 1.5
+  },
+  {
+   "c": "D",
+   "start": 1.5,
+   "end": 1.567
+  },
+  {
+   "c": "o",
+   "start": 1.567,
+   "end": 1.633
+  },
+  {
+   "c": "c",
+   "start": 1.633,
+   "end": 1.7
+  },
+  {
+   "c": "t",
+   "start": 1.7,
+   "end": 1.767
+  },
+  {
+   "c": "o",
+   "start": 1.767,
+   "end": 1.833
+  },
+  {
+   "c": "r",
+   "start": 1.833,
+   "end": 1.9
+  },
+  {
+   "c": " ",
+   "start": 1.9,
+   "end": 2.02
+  },
+  {
+   "c": "s",
+   "start": 2.02,
+   "end": 2.05
+  },
+  {
+   "c": "a",
+   "start": 2.05,
+   "end": 2.08
+  },
+  {
+   "c": "y",
+   "start": 2.08,
+   "end": 2.11
+  },
+  {
+   "c": "s",
+   "start": 2.11,
+   "end": 2.14
+  },
+  {
+   "c": " ",
+   "start": 2.14,
+   "end": 2.22
+  },
+  {
+   "c": "I",
+   "start": 2.22,
+   "end": 2.26
+  },
+  {
+   "c": " ",
+   "start": 2.26,
+   "end": 2.3
+  },
+  {
+   "c": "g",
+   "start": 2.3,
+   "end": 2.42
+  },
+  {
+   "c": "o",
+   "start": 2.42,
+   "end": 2.45
+  },
+  {
+   "c": "t",
+   "start": 2.45,
+   "end": 2.48
+  },
+  {
+   "c": "t",
+   "start": 2.48,
+   "end": 2.51
+  },
+  {
+   "c": "a",
+   "start": 2.51,
+   "end": 2.54
+  },
+  {
+   "c": " ",
+   "start": 2.54,
+   "end": 2.62
+  },
+  {
+   "c": "q",
+   "start": 2.62,
+   "end": 2.66
+  },
+  {
+   "c": "u",
+   "start": 2.66,
+   "end": 2.7
+  },
+  {
+   "c": "i",
+   "start": 2.7,
+   "end": 2.74
+  },
+  {
+   "c": "t",
+   "start": 2.74,
+   "end": 2.78
+  },
+  {
+   "c": " ",
+   "start": 2.78,
+   "end": 2.86
+  },
+  {
+   "c": "t",
+   "start": 2.86,
+   "end": 2.887
+  },
+  {
+   "c": "h",
+   "start": 2.887,
+   "end": 2.913
+  },
+  {
+   "c": "e",
+   "start": 2.913,
+   "end": 2.94
+  },
+  {
+   "c": " ",
+   "start": 2.94,
+   "end": 2.98
+  },
+  {
+   "c": "c",
+   "start": 2.98,
+   "end": 3.02
+  },
+  {
+   "c": "i",
+   "start": 3.02,
+   "end": 3.14
+  },
+  {
+   "c": "g",
+   "start": 3.14,
+   "end": 3.26
+  },
+  {
+   "c": "a",
+   "start": 3.26,
+   "end": 3.527
+  },
+  {
+   "c": "r",
+   "start": 3.527,
+   "end": 3.793
+  },
+  {
+   "c": "s",
+   "start": 3.793,
+   "end": 4.06
+  },
+  {
+   "c": ".",
+   "start": 4.06,
+   "end": 4.069
+  }
+ ]
+}

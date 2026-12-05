@@ -1,0 +1,260 @@
+{
+ "id": "D1.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D1.m02",
+ "take": "rest.D1.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[proud, big finish] I told him I quit the doctor.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m02.take1.wav",
+  "start": 5.26,
+  "end": 7.57
+ },
+ "seconds": 2.31,
+ "words": {
+  "start": 0.1,
+  "end": 2.46
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "I",
+   "start": 0.03,
+   "end": 0.26
+  },
+  {
+   "c": " ",
+   "start": 0.26,
+   "end": 0.26
+  },
+  {
+   "c": "t",
+   "start": 0.26,
+   "end": 0.325
+  },
+  {
+   "c": "o",
+   "start": 0.325,
+   "end": 0.39
+  },
+  {
+   "c": "l",
+   "start": 0.39,
+   "end": 0.455
+  },
+  {
+   "c": "d",
+   "start": 0.455,
+   "end": 0.52
+  },
+  {
+   "c": " ",
+   "start": 0.52,
+   "end": 0.52
+  },
+  {
+   "c": "h",
+   "start": 0.52,
+   "end": 0.6
+  },
+  {
+   "c": "i",
+   "start": 0.6,
+   "end": 0.68
+  },
+  {
+   "c": "m",
+   "start": 0.68,
+   "end": 0.76
+  },
+  {
+   "c": " ",
+   "start": 0.76,
+   "end": 0.76
+  },
+  {
+   "c": "I",
+   "start": 0.76,
+   "end": 0.96
+  },
+  {
+   "c": " ",
+   "start": 0.96,
+   "end": 0.96
+  },
+  {
+   "c": "q",
+   "start": 0.96,
+   "end": 1.045
+  },
+  {
+   "c": "u",
+   "start": 1.045,
+   "end": 1.13
+  },
+  {
+   "c": "i",
+   "start": 1.13,
+   "end": 1.215
+  },
+  {
+   "c": "t",
+   "start": 1.215,
+   "end": 1.3
+  },
+  {
+   "c": " ",
+   "start": 1.3,
+   "end": 1.3
+  },
+  {
+   "c": "t",
+   "start": 1.3,
+   "end": 1.387
+  },
+  {
+   "c": "h",
+   "start": 1.387,
+   "end": 1.473
+  },
+  {
+   "c": "e",
+   "start": 1.473,
+   "end": 1.56
+  },
+  {
+   "c": " ",
+   "start": 1.56,
+   "end": 1.56
+  },
+  {
+   "c": "d",
+   "start": 1.56,
+   "end": 1.617
+  },
+  {
+   "c": "o",
+   "start": 1.617,
+   "end": 1.673
+  },
+  {
+   "c": "c",
+   "start": 1.673,
+   "end": 1.73
+  },
+  {
+   "c": "t",
+   "start": 1.73,
+   "end": 1.787
+  },
+  {
+   "c": "o",
+   "start": 1.787,
+   "end": 1.843
+  },
+  {
+   "c": "r",
+   "start": 1.843,
+   "end": 1.9
+  },
+  {
+   "c": ".",
+   "start": 1.9,
+   "end": 1.9
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.03,
+   "end": 0.26
+  },
+  {
+   "w": "told",
+   "start": 0.26,
+   "end": 0.52
+  },
+  {
+   "w": "him",
+   "start": 0.52,
+   "end": 0.76
+  },
+  {
+   "w": "I",
+   "start": 0.76,
+   "end": 0.96
+  },
+  {
+   "w": "quit",
+   "start": 0.96,
+   "end": 1.3
+  },
+  {
+   "w": "the",
+   "start": 1.3,
+   "end": 1.56
+  },
+  {
+   "w": "doctor.",
+   "start": 1.56,
+   "end": 1.9
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool's \"doctor.\" (1.647 to 2.169 s) holds a measured silence of 0.11 s, longer than the tolerance: one word is not said across a silence; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "0be13c75e005ed65",
+  "sound": {
+   "from": 0.03,
+   "to": 2.21
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "doctor.",
+    "by": 0.46,
+    "timing": 2.02,
+    "tool": 1.56
+   },
+   "end": {
+    "w": "doctor.",
+    "by": 0.52,
+    "timing": 2.42,
+    "tool": 1.9
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "doctor."
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "I",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

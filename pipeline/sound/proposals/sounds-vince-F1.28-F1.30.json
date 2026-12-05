@@ -1,0 +1,60 @@
+{
+  "what": "Two rows proposed for sound/sounds.json, by the lead's word (his mails B854 (4) and B869 (3), Dec 5, 2026). They are the game's own sounds, not voices: script/lines.json has them as Vince's rows F1.28 and F1.30 of kind `sound`, with no spoken word. No call is made for them and sound/sounds.json is not edited before the lead's word. Until then both rows are silent in the game and no nearest row stands in.",
+  "written": "Dec 5, 2026, 10:02 AM MT",
+  "by": "the sound's ninth owner (agent/pipeline-sound)",
+  "model": "eleven_text_to_sound_v3 (sound/sounds.json, `model`; the ledger's last sound row names it too)",
+  "cost": {
+    "MEASURED": "audio/LEDGER.csv, every sound row with a charge: 11 credits a second charged (1 s 11, 2 s 22, 3 s 33, 4 s 44 ... 30 s 330). sound/sounds.json plans at 40 credits a second (`credits_per_second`), so its own `credits` field would read 160 for the two takes of the first row and 240 for the second.",
+    "aCallForEach": {
+      "vince.toothpick_click": "one call of 2 s: 22 credits charged by the ledger's rate (80 by the file's planning rate); two takes as the file's other 2 s one-shots have: 44 (160)",
+      "vince.sip_swallow": "one call of 3 s: 33 credits charged by the ledger's rate (120 by the file's planning rate); two takes: 66 (240)"
+    },
+    "UNKNOWN": "whether the service still charges 11 credits a second today: the last sound row of the ledger is of Dec 2, 2026, 1:37 PM MT."
+  },
+  "whatIsLeft": {
+    "MEASURED": "when this was written (Dec 5, 2026, 10:02 AM MT; the ledger has moved since, read audio/LEDGER.csv) the ledger stood at 18,665 of 25,000 credits: 8,459 on 339 sound rows, 10,206 on 268 voice rows. Job 3 of the ninth owner's brief has 7,496 charged of its ceiling of 11,800, which keeps the ledger at or under 23,000 and 2,000 back for Brandon's asks (the lead's mail B827 (2)).",
+    "STATED": "the ninth owner's brief gives its Job 2 (the branch made ready for the join) no credits of its own, so nothing is left 'of Job 2' as a sum: a call for these two rows comes out of the 2,000 kept back, or out of what Job 3 leaves under its ceiling, as the lead says.",
+    "UNKNOWN": "which sum the lead means by 'what Job 2 has left', if not that."
+  },
+  "rows": [
+    {
+      "id": "vince.toothpick_click",
+      "script_row": "F1.28",
+      "group": "small",
+      "order": 3,
+      "kind": "perf",
+      "seconds": 2,
+      "takes": 2,
+      "keep": 3,
+      "source": "Vince's mouth (the toothpick)",
+      "when": "What triggers it: Vince's row F1.28 of script/lines.json, block F1 (\"the toothpick clicking against his teeth\"), played by the game where it plays his other F1 rows; kit/14-FACES.md has the toothpick rolling from side to side while he thinks and stopping dead when his hand is good (`game.men.Vince.tell`), so it is never played while the toothpick is stopped. The code that plays it is not this owner's and none names F1.28 today (MEASURED: no hit for F1.28 under src/ or config/).",
+      "sounds_like": "a wooden toothpick tapped lightly against front teeth: two or three small dry ticks, close",
+      "must_not": "a voice, a breath, a tongue click, lip smacks, chewing, a pen or a clock",
+      "prompt": "A thin wooden toothpick tapped lightly against front teeth, two or three small dry ticks. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices.",
+      "prompt_influence": 0.6,
+      "loop": false
+    },
+    {
+      "id": "vince.sip_swallow",
+      "script_row": "F1.30",
+      "group": "drinks",
+      "order": 3,
+      "kind": "one",
+      "seconds": 3,
+      "takes": 2,
+      "keep": 1,
+      "source": "Vince's mouth (his glass)",
+      "when": "What triggers it: Vince's row F1.30 of script/lines.json, block F1 (\"a sip and a quiet swallow\"), with his action `sip` (config/showcase.json, `acting.frequentActions`), as the glass reaches his mouth. The code that plays it is not this owner's and none names F1.30 today (MEASURED: no hit for F1.30 under src/ or config/).",
+      "sounds_like": "a man takes one small sip of whiskey from a tumbler and swallows quietly",
+      "must_not": "a slurp, a gulp, ice, a sigh or any voiced sound after it, a glass set down",
+      "prompt": "A man takes one small sip of whiskey from a glass tumbler and swallows quietly once. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices.",
+      "prompt_influence": 0.6,
+      "loop": false
+    }
+  ],
+  "notes": [
+    "The ids, the groups and the fields follow the rows of sound/sounds.json as they stand (`pour.short`, `fan.tick`); `seconds` is the length asked of the service, and the kept piece is cut from it as the file's other rows are.",
+    "Both prompts say 'no voices': the service's text-to-sound model is asked for a thing's sound, and a take in which a voice is heard is not kept.",
+    "Nobody in the build can hear: nothing here says what either sound will be like; a take, if bought, is measured (length, peaks, loudness) and goes to Brandon's ear."
+  ]
+}

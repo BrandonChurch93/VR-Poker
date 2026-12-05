@@ -20,14 +20,18 @@ export const REST9 = {
   // The kit's remake, bought right after the miss (B827 (2); kit/11-TALK.md, section 7: "at once, once, logged with
   // the reason ... A line voiced alone is remade alone"; a scene is its whole call again). `owed`: the remake the lead
   // names as owed. `afterRows`: the ledger held 607 rows when B827 came; a unit whose first take is a later row has
-  // its remake so. `none`: the three cues bought alone have no remake (B827 (6)). `notRemade`: units set aside by
+  // its remake so. `none`: a cue bought alone has no remake (B827 (6)); since B937 (3) that is
+  // C10.r01 alone, and `cuesOnWord` names the two that have one. `notRemade`: units set aside by
   // hand, each with its cause (B869 (2): "a row in which a tag's word is spoken aloud comes to me with its old tag
   // before a second call").
   kitRemake: {
     rule: "the lead's mail B827 (2), Dec 5, 2026",
     owed: ["B7.17"],
     afterRows: 607,
-    none: ["B2.r01", "D2.r02", "C10.r01"],
+    none: ["C10.r01"],
+    // The lead's mail B937 (3): "B2.r01 and D2.r02 (bought once, missed): a second take each inside Job 3's
+    // ceiling". The two cues bought alone that missed have their one second take after all; C10.r01 passed and has none.
+    cuesOnWord: { ids: ["B2.r01", "D2.r02"], rule: "the lead's mail B937 (3), Dec 5, 2026, 11:26 AM MT" },
     notRemade: {},
     tagRule: "the lead's mail B869 (2), Dec 5, 2026",
   },
@@ -348,7 +352,8 @@ export const kitRemakeOf = (rows, unit) => {
 /** The why-line of the kit's remake bought right after a miss (B827 (2)). Pure; no verdict phrase, no semicolon. */
 export const secondWhyKitNow = ({ unit, missed }) => {
   const what = unit.how !== "line" ? "the kit's one remake of a scene with a fault, the whole scene as the kit has it (kit/11-TALK.md, section 7)" : (unit.first ?? null) !== null ? "the kit's one remake of a row with no word made alone, alone, as sent the first time, no setting (kit/11-TALK.md, section 7)" : "the kit's one remake of a line voiced alone, alone, as sent the first time, no setting (kit/11-TALK.md, section 7, kit/addenda/009, section 5)";
-  return `failed check, ${String(missed).replace(/checks? (not )?passed/g, "check").replace(/;/g, ",")}. The second take (${REST9.kitRemake.rule}): ${what} -- nothing is changed in what is sent: the kit buys this remake at once, as one more draw, and there is no third take of anything`;
+  const cue = REST9.kitRemake.cuesOnWord.ids.includes(unit.key) ? ` -- a cue bought alone, which had no remake by the lead's mail B827 (6): its one second take is on the lead's word (${REST9.kitRemake.cuesOnWord.rule})` : "";
+  return `failed check, ${String(missed).replace(/checks? (not )?passed/g, "check").replace(/;/g, ",")}. The second take (${REST9.kitRemake.rule}): ${what}${cue} -- nothing is changed in what is sent: the kit buys this remake at once, as one more draw, and there is no third take of anything`;
 };
 
 /**

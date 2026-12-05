@@ -1,0 +1,358 @@
+{
+ "id": "C1.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "C1.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C1.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[sharp, then honest] Glass! We're not animals. We're mostly not animals.",
+ "scene": {
+  "file": "audio/voice/source/C1.07.take1.wav",
+  "start": 0.05,
+  "end": 4.24
+ },
+ "seconds": 4.19,
+ "words": {
+  "start": 0.03,
+  "end": 4.27
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "G",
+   "start": 0.06,
+   "end": 0.1
+  },
+  {
+   "c": "l",
+   "start": 0.1,
+   "end": 0.281
+  },
+  {
+   "c": "a",
+   "start": 0.281,
+   "end": 0.301
+  },
+  {
+   "c": "s",
+   "start": 0.301,
+   "end": 0.381
+  },
+  {
+   "c": "s",
+   "start": 0.381,
+   "end": 0.421
+  },
+  {
+   "c": "!",
+   "start": 0.421,
+   "end": 0.421
+  },
+  {
+   "c": " ",
+   "start": 0.421,
+   "end": 0.842
+  },
+  {
+   "c": "W",
+   "start": 0.842,
+   "end": 0.902
+  },
+  {
+   "c": "e",
+   "start": 0.902,
+   "end": 0.942
+  },
+  {
+   "c": "'",
+   "start": 0.942,
+   "end": 0.962
+  },
+  {
+   "c": "r",
+   "start": 0.962,
+   "end": 1.002
+  },
+  {
+   "c": "e",
+   "start": 1.002,
+   "end": 1.022
+  },
+  {
+   "c": " ",
+   "start": 1.022,
+   "end": 1.042
+  },
+  {
+   "c": "n",
+   "start": 1.042,
+   "end": 1.083
+  },
+  {
+   "c": "o",
+   "start": 1.083,
+   "end": 1.163
+  },
+  {
+   "c": "t",
+   "start": 1.163,
+   "end": 1.183
+  },
+  {
+   "c": " ",
+   "start": 1.183,
+   "end": 1.423
+  },
+  {
+   "c": "a",
+   "start": 1.423,
+   "end": 1.463
+  },
+  {
+   "c": "n",
+   "start": 1.463,
+   "end": 1.544
+  },
+  {
+   "c": "i",
+   "start": 1.544,
+   "end": 1.604
+  },
+  {
+   "c": "m",
+   "start": 1.604,
+   "end": 1.664
+  },
+  {
+   "c": "a",
+   "start": 1.664,
+   "end": 1.704
+  },
+  {
+   "c": "l",
+   "start": 1.704,
+   "end": 1.804
+  },
+  {
+   "c": "s",
+   "start": 1.804,
+   "end": 1.844
+  },
+  {
+   "c": ".",
+   "start": 1.844,
+   "end": 1.844
+  },
+  {
+   "c": " ",
+   "start": 1.844,
+   "end": 2.546
+  },
+  {
+   "c": "W",
+   "start": 2.546,
+   "end": 2.606
+  },
+  {
+   "c": "e",
+   "start": 2.606,
+   "end": 2.666
+  },
+  {
+   "c": "'",
+   "start": 2.666,
+   "end": 2.706
+  },
+  {
+   "c": "r",
+   "start": 2.706,
+   "end": 2.747
+  },
+  {
+   "c": "e",
+   "start": 2.747,
+   "end": 2.767
+  },
+  {
+   "c": " ",
+   "start": 2.767,
+   "end": 2.807
+  },
+  {
+   "c": "m",
+   "start": 2.807,
+   "end": 2.907
+  },
+  {
+   "c": "o",
+   "start": 2.907,
+   "end": 2.967
+  },
+  {
+   "c": "s",
+   "start": 2.967,
+   "end": 3.007
+  },
+  {
+   "c": "t",
+   "start": 3.007,
+   "end": 3.127
+  },
+  {
+   "c": "l",
+   "start": 3.127,
+   "end": 3.208
+  },
+  {
+   "c": "y",
+   "start": 3.208,
+   "end": 3.228
+  },
+  {
+   "c": " ",
+   "start": 3.228,
+   "end": 3.328
+  },
+  {
+   "c": "n",
+   "start": 3.328,
+   "end": 3.408
+  },
+  {
+   "c": "o",
+   "start": 3.408,
+   "end": 3.468
+  },
+  {
+   "c": "t",
+   "start": 3.468,
+   "end": 3.508
+  },
+  {
+   "c": " ",
+   "start": 3.508,
+   "end": 3.609
+  },
+  {
+   "c": "a",
+   "start": 3.609,
+   "end": 3.649
+  },
+  {
+   "c": "n",
+   "start": 3.649,
+   "end": 3.709
+  },
+  {
+   "c": "i",
+   "start": 3.709,
+   "end": 3.749
+  },
+  {
+   "c": "m",
+   "start": 3.749,
+   "end": 3.809
+  },
+  {
+   "c": "a",
+   "start": 3.809,
+   "end": 3.829
+  },
+  {
+   "c": "l",
+   "start": 3.829,
+   "end": 3.889
+  },
+  {
+   "c": "s",
+   "start": 3.889,
+   "end": 3.929
+  },
+  {
+   "c": ".",
+   "start": 3.929,
+   "end": 3.929
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Glass!",
+   "start": 0.06,
+   "end": 0.421
+  },
+  {
+   "w": "We're",
+   "start": 0.842,
+   "end": 1.022
+  },
+  {
+   "w": "not",
+   "start": 1.042,
+   "end": 1.183
+  },
+  {
+   "w": "animals.",
+   "start": 1.423,
+   "end": 1.844
+  },
+  {
+   "w": "We're",
+   "start": 2.546,
+   "end": 2.767
+  },
+  {
+   "w": "mostly",
+   "start": 2.807,
+   "end": 3.228
+  },
+  {
+   "w": "not",
+   "start": 3.328,
+   "end": 3.508
+  },
+  {
+   "w": "animals.",
+   "start": 3.609,
+   "end": 3.929
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "148d9c7d4fe844df",
+  "sound": {
+   "from": 0.03,
+   "to": 4.09
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "mostly",
+    "by": 0.183,
+    "timing": 2.99,
+    "tool": 2.807
+   },
+   "end": {
+    "w": "animals.",
+    "by": 0.101,
+    "timing": 4.03,
+    "tool": 3.929
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

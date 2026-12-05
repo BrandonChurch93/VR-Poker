@@ -1,0 +1,371 @@
+{
+ "id": "E5.08",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.E5.m03",
+ "take": "rest.E5.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[eager, egging you on] [giggles] Do the peanut thing again. I want to see Vince laugh.",
+ "scene": {
+  "file": "audio/voice/source/rest.E5.m03.take1.wav",
+  "start": 0.02,
+  "end": 4.11
+ },
+ "seconds": 4.09,
+ "words": {
+  "start": 1.26,
+  "end": 4.22
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.607,
+   "end": 0.62
+  },
+  {
+   "c": " ",
+   "start": 1.22,
+   "end": 1.26
+  },
+  {
+   "c": "D",
+   "start": 1.26,
+   "end": 1.3
+  },
+  {
+   "c": "o",
+   "start": 1.3,
+   "end": 1.34
+  },
+  {
+   "c": " ",
+   "start": 1.34,
+   "end": 1.42
+  },
+  {
+   "c": "t",
+   "start": 1.42,
+   "end": 1.447
+  },
+  {
+   "c": "h",
+   "start": 1.447,
+   "end": 1.473
+  },
+  {
+   "c": "e",
+   "start": 1.473,
+   "end": 1.5
+  },
+  {
+   "c": " ",
+   "start": 1.5,
+   "end": 1.58
+  },
+  {
+   "c": "p",
+   "start": 1.58,
+   "end": 1.62
+  },
+  {
+   "c": "e",
+   "start": 1.62,
+   "end": 1.66
+  },
+  {
+   "c": "a",
+   "start": 1.66,
+   "end": 1.72
+  },
+  {
+   "c": "n",
+   "start": 1.72,
+   "end": 1.78
+  },
+  {
+   "c": "u",
+   "start": 1.78,
+   "end": 1.84
+  },
+  {
+   "c": "t",
+   "start": 1.84,
+   "end": 1.9
+  },
+  {
+   "c": " ",
+   "start": 1.9,
+   "end": 1.98
+  },
+  {
+   "c": "t",
+   "start": 1.98,
+   "end": 1.996
+  },
+  {
+   "c": "h",
+   "start": 1.996,
+   "end": 2.012
+  },
+  {
+   "c": "i",
+   "start": 2.012,
+   "end": 2.028
+  },
+  {
+   "c": "n",
+   "start": 2.028,
+   "end": 2.044
+  },
+  {
+   "c": "g",
+   "start": 2.044,
+   "end": 2.06
+  },
+  {
+   "c": " ",
+   "start": 2.06,
+   "end": 2.14
+  },
+  {
+   "c": "a",
+   "start": 2.14,
+   "end": 2.236
+  },
+  {
+   "c": "g",
+   "start": 2.236,
+   "end": 2.332
+  },
+  {
+   "c": "a",
+   "start": 2.332,
+   "end": 2.428
+  },
+  {
+   "c": "i",
+   "start": 2.428,
+   "end": 2.524
+  },
+  {
+   "c": "n",
+   "start": 2.524,
+   "end": 2.62
+  },
+  {
+   "c": ".",
+   "start": 2.62,
+   "end": 2.7
+  },
+  {
+   "c": " ",
+   "start": 2.7,
+   "end": 2.78
+  },
+  {
+   "c": "I",
+   "start": 2.78,
+   "end": 2.82
+  },
+  {
+   "c": " ",
+   "start": 2.82,
+   "end": 2.86
+  },
+  {
+   "c": "w",
+   "start": 2.86,
+   "end": 2.88
+  },
+  {
+   "c": "a",
+   "start": 2.88,
+   "end": 2.9
+  },
+  {
+   "c": "n",
+   "start": 2.9,
+   "end": 2.92
+  },
+  {
+   "c": "t",
+   "start": 2.92,
+   "end": 2.94
+  },
+  {
+   "c": " ",
+   "start": 2.94,
+   "end": 2.98
+  },
+  {
+   "c": "t",
+   "start": 2.98,
+   "end": 3
+  },
+  {
+   "c": "o",
+   "start": 3,
+   "end": 3.02
+  },
+  {
+   "c": " ",
+   "start": 3.02,
+   "end": 3.1
+  },
+  {
+   "c": "s",
+   "start": 3.1,
+   "end": 3.127
+  },
+  {
+   "c": "e",
+   "start": 3.127,
+   "end": 3.153
+  },
+  {
+   "c": "e",
+   "start": 3.153,
+   "end": 3.18
+  },
+  {
+   "c": " ",
+   "start": 3.18,
+   "end": 3.26
+  },
+  {
+   "c": "V",
+   "start": 3.26,
+   "end": 3.38
+  },
+  {
+   "c": "i",
+   "start": 3.38,
+   "end": 3.41
+  },
+  {
+   "c": "n",
+   "start": 3.41,
+   "end": 3.44
+  },
+  {
+   "c": "c",
+   "start": 3.44,
+   "end": 3.47
+  },
+  {
+   "c": "e",
+   "start": 3.47,
+   "end": 3.5
+  },
+  {
+   "c": " ",
+   "start": 3.5,
+   "end": 3.58
+  },
+  {
+   "c": "l",
+   "start": 3.58,
+   "end": 3.66
+  },
+  {
+   "c": "a",
+   "start": 3.66,
+   "end": 3.74
+  },
+  {
+   "c": "u",
+   "start": 3.74,
+   "end": 3.793
+  },
+  {
+   "c": "g",
+   "start": 3.793,
+   "end": 3.847
+  },
+  {
+   "c": "h",
+   "start": 3.847,
+   "end": 3.9
+  },
+  {
+   "c": ".",
+   "start": 3.9,
+   "end": 4.22
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Do",
+   "start": 1.26,
+   "end": 1.34
+  },
+  {
+   "w": "the",
+   "start": 1.42,
+   "end": 1.5
+  },
+  {
+   "w": "peanut",
+   "start": 1.58,
+   "end": 1.9
+  },
+  {
+   "w": "thing",
+   "start": 1.98,
+   "end": 2.06
+  },
+  {
+   "w": "again.",
+   "start": 2.14,
+   "end": 2.62
+  },
+  {
+   "w": "I",
+   "start": 2.78,
+   "end": 2.82
+  },
+  {
+   "w": "want",
+   "start": 2.86,
+   "end": 2.94
+  },
+  {
+   "w": "to",
+   "start": 2.98,
+   "end": 3.02
+  },
+  {
+   "w": "see",
+   "start": 3.1,
+   "end": 3.18
+  },
+  {
+   "w": "Vince",
+   "start": 3.26,
+   "end": 3.5
+  },
+  {
+   "w": "laugh.",
+   "start": 3.58,
+   "end": 3.9
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"the\" (score 0.065, at 1.423 to 1.524 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a578433750e9b74e",
+  "sound": {
+   "from": 0.03,
+   "to": 3.99
+  },
+  "firstWordAfterSound": 1.23
+ }
+}

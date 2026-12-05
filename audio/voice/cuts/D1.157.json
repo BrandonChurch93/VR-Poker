@@ -1,0 +1,231 @@
+{
+ "id": "D1.157",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D1.m14",
+ "take": "rest.D1.m14.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[quiet, to himself] Jag älskar dig.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m14.take1.wav",
+  "start": 9.76,
+  "end": 11.52
+ },
+ "seconds": 1.76,
+ "words": {
+  "start": 0.08,
+  "end": 2.006
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.072,
+   "end": 0.08
+  },
+  {
+   "c": "J",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "c": "a",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "c": "g",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.8
+  },
+  {
+   "c": "ä",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": "l",
+   "start": 0.88,
+   "end": 1
+  },
+  {
+   "c": "s",
+   "start": 1,
+   "end": 1.12
+  },
+  {
+   "c": "k",
+   "start": 1.12,
+   "end": 1.173
+  },
+  {
+   "c": "a",
+   "start": 1.173,
+   "end": 1.227
+  },
+  {
+   "c": "r",
+   "start": 1.227,
+   "end": 1.28
+  },
+  {
+   "c": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "c": "d",
+   "start": 1.36,
+   "end": 1.573
+  },
+  {
+   "c": "i",
+   "start": 1.573,
+   "end": 1.72
+  },
+  {
+   "c": "g",
+   "start": 1.72,
+   "end": 1.72
+  },
+  {
+   "c": ".",
+   "start": 1.72,
+   "end": 1.72
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Jag",
+   "start": 0.08,
+   "end": 0.48
+  },
+  {
+   "w": "älskar",
+   "start": 0.8,
+   "end": 1.28
+  },
+  {
+   "w": "dig.",
+   "start": 1.36,
+   "end": 1.72
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"dig.\" (score 0.088, at 1.376 to 1.639 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0ba1c82b3cfd26fd",
+  "sound": {
+   "from": 0.01,
+   "to": 1.72
+  },
+  "firstWordAfterSound": 0.07,
+  "outsideTheSoundAsItCame": [
+   "dig."
+  ],
+  "endMovedToTheSound": {
+   "words": [
+    {
+     "w": "dig.",
+     "from": 2,
+     "to": 1.72
+    }
+   ],
+   "note": "the manager's call M33: the word as it came ended after the file's last sounding slice (slices of 0.01 s, within 40 dB of the file's peak); its end is moved to that edge, in seconds from the file's start. Nothing else of the row's timing is changed and the row stays not passed."
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.072,
+   "end": 0.08
+  },
+  {
+   "c": "J",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "c": "a",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "c": "g",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.8
+  },
+  {
+   "c": "ä",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": "l",
+   "start": 0.88,
+   "end": 1
+  },
+  {
+   "c": "s",
+   "start": 1,
+   "end": 1.12
+  },
+  {
+   "c": "k",
+   "start": 1.12,
+   "end": 1.173
+  },
+  {
+   "c": "a",
+   "start": 1.173,
+   "end": 1.227
+  },
+  {
+   "c": "r",
+   "start": 1.227,
+   "end": 1.28
+  },
+  {
+   "c": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "c": "d",
+   "start": 1.36,
+   "end": 1.573
+  },
+  {
+   "c": "i",
+   "start": 1.573,
+   "end": 1.787
+  },
+  {
+   "c": "g",
+   "start": 1.787,
+   "end": 2
+  },
+  {
+   "c": ".",
+   "start": 2,
+   "end": 2.006
+  }
+ ]
+}

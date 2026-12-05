@@ -1,0 +1,84 @@
+{
+ "id": "C15.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.C15.m01",
+ "take": "rest.C15.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[flat, instant] No.",
+ "scene": {
+  "file": "audio/voice/source/rest.C15.m01.take1.wav",
+  "start": 5.5,
+  "end": 6.04
+ },
+ "seconds": 0.54,
+ "words": {
+  "start": -0.14,
+  "end": 0.34
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.166,
+   "end": 0.166
+  },
+  {
+   "c": "N",
+   "start": 0.166,
+   "end": 0.291
+  },
+  {
+   "c": "o",
+   "start": 0.291,
+   "end": 0.312
+  },
+  {
+   "c": ".",
+   "start": 0.312,
+   "end": 0.312
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "No.",
+   "start": 0.166,
+   "end": 0.312
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "05f16d7fed0a53fc",
+  "sound": {
+   "from": 0.03,
+   "to": 0.43
+  },
+  "firstWordAfterSound": 0.136,
+  "movedBy": {
+   "start": {
+    "w": "No.",
+    "by": 0.306,
+    "timing": -0.14,
+    "tool": 0.166
+   },
+   "end": {
+    "w": "No.",
+    "by": 0.212,
+    "timing": 0.1,
+    "tool": 0.312
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "No."
+  ]
+ }
+}

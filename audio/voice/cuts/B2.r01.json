@@ -1,0 +1,169 @@
+{
+ "id": "B2.r01",
+ "speaker": "Sal",
+ "kind": "cue",
+ "piece": "B2.r01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B2.r01.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[chuckles] Hmhmhm.",
+ "scene": {
+  "file": "audio/voice/source/B2.r01.take1.remake.wav",
+  "start": 0,
+  "end": 1.37
+ },
+ "seconds": 1.37,
+ "words": null,
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.56
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "noWord": {
+  "rule": "the lead's mails B582 (1) and B591, Dec 5, 2026",
+  "stopStart": "the lead's mail B612 (2), Dec 5, 2026: the lead's own decision, a first sort and not a judgement of how a take sounds",
+  "bursts": {
+   "count": 2,
+   "lengths": [
+    0.71,
+    0.07
+   ],
+   "gaps": [
+    0.15
+   ],
+   "widest": 0.15,
+   "stopStart": {
+    "named": false,
+    "by": [],
+    "why": []
+   },
+   "apart": false
+  },
+  "seconds": 1.37,
+  "listenFirst": "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.37 s long; 2 bursts of 0.71, 0.07 s, gaps of 0.15 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+ },
+ "pulses": [
+  {
+   "start": 0.29,
+   "peak": 0.34,
+   "end": 0.38,
+   "level": -14.4,
+   "underLoudest": 0
+  },
+  {
+   "start": 0.5,
+   "peak": 0.55,
+   "end": 0.59,
+   "level": -15.4,
+   "underLoudest": 1
+  },
+  {
+   "start": 0.7,
+   "peak": 0.77,
+   "end": 0.8,
+   "level": -17.6,
+   "underLoudest": 3.2
+  },
+  {
+   "start": 0.93,
+   "peak": 0.99,
+   "end": 1.02,
+   "level": -24.2,
+   "underLoudest": 9.8
+  },
+  {
+   "start": 1.2,
+   "peak": 1.22,
+   "end": 1.24,
+   "level": -29.6,
+   "underLoudest": 15.2
+  }
+ ],
+ "pulsesBy": {
+  "how": "slices of 10 ms by RMS, evened over 3 slices; a slice sounds within 25 dB of the loudest; two tops are two pulses where the level between them falls 6 dB or more under the lower top (pipeline/sound/lib/laugh.mjs, laughPulses)",
+  "times": "seconds from the start of this file, to 10 ms: where the pulse starts, where it is loudest (peak), where it ends",
+  "level": "the pulse's loudest evened slice, RMS, in dB against full scale, read on the cut before the ship's level (the shipped file is lower by the ship's gain, the same for every pulse); underLoudest is how far that is under the loudest pulse of this file, and holds at any gain",
+  "note": "MEASURED from the cut. The row has no word, so this is what a face can wear (the lead's mail B511, Dec 5, 2026). Whether each pulse is heard as a beat of the laugh is UNKNOWN: nobody has heard it."
+ },
+ "wordTimes": [],
+ "timing": {
+  "passed": true,
+  "state": "no words",
+  "by": "nothing to time",
+  "why": "the row has no spoken word",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": null,
+  "cut": "998689f6518f38ec",
+  "sound": {
+   "from": 0.01,
+   "to": 1.25
+  },
+  "firstWordAfterSound": null
+ },
+ "bursts": [
+  [
+   0.3,
+   1.01
+  ],
+  [
+   1.16,
+   1.23
+  ]
+ ],
+ "level30": [
+  -55,
+  -55,
+  -52.9,
+  -51.6,
+  -51.9,
+  -51.2,
+  -49.6,
+  -43.3,
+  -41.6,
+  -16.4,
+  -16.7,
+  -41.6,
+  -53.7,
+  -54.6,
+  -57.3,
+  -20.1,
+  -15.6,
+  -26.9,
+  -61,
+  -63.3,
+  -63.8,
+  -29.6,
+  -19.3,
+  -20.5,
+  -52,
+  -63.6,
+  -71.3,
+  -68.2,
+  -32,
+  -24.3,
+  -32.2,
+  -64.2,
+  -73.1,
+  -73,
+  -41.1,
+  -46.2,
+  -30,
+  -49.9,
+  -75.7,
+  -85.9,
+  -87.9
+ ],
+ "faceFieldsBy": {
+  "rule": "the lead's mails B612 (5) and B622 (5), Dec 5, 2026",
+  "bursts": "[start, end] in seconds from the file's start; slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined: the stop-start check's own count",
+  "level30": "number i is the mean level (RMS, dB against full scale) of the cut from i/30 s to (i+1)/30 s; pure silence reads -100",
+  "of": "the cut under audio/voice/cuts/, before the game's own gain for the row. MEASURED; UNKNOWN how it sounds"
+ }
+}

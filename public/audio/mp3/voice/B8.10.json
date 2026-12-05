@@ -1,0 +1,343 @@
+{
+ "id": "B8.10",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B8.10",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B8.10.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[stern, then honest] At my table we look at our own cards — mostly.",
+ "scene": {
+  "file": "audio/voice/source/B8.10.take1.wav",
+  "start": 0.05,
+  "end": 3.9
+ },
+ "seconds": 3.85,
+ "words": {
+  "start": 0.03,
+  "end": 3.95
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "c": "A",
+   "start": 0.12,
+   "end": 0.14
+  },
+  {
+   "c": "t",
+   "start": 0.14,
+   "end": 0.16
+  },
+  {
+   "c": " ",
+   "start": 0.16,
+   "end": 0.281
+  },
+  {
+   "c": "m",
+   "start": 0.281,
+   "end": 0.421
+  },
+  {
+   "c": "y",
+   "start": 0.421,
+   "end": 0.441
+  },
+  {
+   "c": " ",
+   "start": 0.441,
+   "end": 0.582
+  },
+  {
+   "c": "t",
+   "start": 0.582,
+   "end": 0.702
+  },
+  {
+   "c": "a",
+   "start": 0.702,
+   "end": 0.782
+  },
+  {
+   "c": "b",
+   "start": 0.782,
+   "end": 0.842
+  },
+  {
+   "c": "l",
+   "start": 0.842,
+   "end": 0.882
+  },
+  {
+   "c": "e",
+   "start": 0.882,
+   "end": 0.922
+  },
+  {
+   "c": " ",
+   "start": 0.922,
+   "end": 1.123
+  },
+  {
+   "c": "w",
+   "start": 1.123,
+   "end": 1.203
+  },
+  {
+   "c": "e",
+   "start": 1.203,
+   "end": 1.223
+  },
+  {
+   "c": " ",
+   "start": 1.223,
+   "end": 1.303
+  },
+  {
+   "c": "l",
+   "start": 1.303,
+   "end": 1.343
+  },
+  {
+   "c": "o",
+   "start": 1.343,
+   "end": 1.424
+  },
+  {
+   "c": "o",
+   "start": 1.424,
+   "end": 1.444
+  },
+  {
+   "c": "k",
+   "start": 1.444,
+   "end": 1.464
+  },
+  {
+   "c": " ",
+   "start": 1.464,
+   "end": 1.544
+  },
+  {
+   "c": "a",
+   "start": 1.544,
+   "end": 1.564
+  },
+  {
+   "c": "t",
+   "start": 1.564,
+   "end": 1.584
+  },
+  {
+   "c": " ",
+   "start": 1.584,
+   "end": 1.684
+  },
+  {
+   "c": "o",
+   "start": 1.684,
+   "end": 1.704
+  },
+  {
+   "c": "u",
+   "start": 1.704,
+   "end": 1.745
+  },
+  {
+   "c": "r",
+   "start": 1.745,
+   "end": 1.785
+  },
+  {
+   "c": " ",
+   "start": 1.785,
+   "end": 1.985
+  },
+  {
+   "c": "o",
+   "start": 1.985,
+   "end": 2.005
+  },
+  {
+   "c": "w",
+   "start": 2.005,
+   "end": 2.065
+  },
+  {
+   "c": "n",
+   "start": 2.065,
+   "end": 2.105
+  },
+  {
+   "c": " ",
+   "start": 2.105,
+   "end": 2.226
+  },
+  {
+   "c": "c",
+   "start": 2.226,
+   "end": 2.446
+  },
+  {
+   "c": "a",
+   "start": 2.446,
+   "end": 2.466
+  },
+  {
+   "c": "r",
+   "start": 2.466,
+   "end": 2.527
+  },
+  {
+   "c": "d",
+   "start": 2.527,
+   "end": 2.607
+  },
+  {
+   "c": "s",
+   "start": 2.607,
+   "end": 2.647
+  },
+  {
+   "c": " ",
+   "start": 2.647,
+   "end": 3.228
+  },
+  {
+   "c": "—",
+   "start": 2.647,
+   "end": 3.228
+  },
+  {
+   "c": " ",
+   "start": 2.647,
+   "end": 3.228
+  },
+  {
+   "c": "m",
+   "start": 3.228,
+   "end": 3.329
+  },
+  {
+   "c": "o",
+   "start": 3.329,
+   "end": 3.389
+  },
+  {
+   "c": "s",
+   "start": 3.389,
+   "end": 3.429
+  },
+  {
+   "c": "t",
+   "start": 3.429,
+   "end": 3.549
+  },
+  {
+   "c": "l",
+   "start": 3.549,
+   "end": 3.629
+  },
+  {
+   "c": "y",
+   "start": 3.629,
+   "end": 3.71
+  },
+  {
+   "c": ".",
+   "start": 3.71,
+   "end": 3.71
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "At",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "w": "my",
+   "start": 0.281,
+   "end": 0.441
+  },
+  {
+   "w": "table",
+   "start": 0.582,
+   "end": 0.922
+  },
+  {
+   "w": "we",
+   "start": 1.123,
+   "end": 1.223
+  },
+  {
+   "w": "look",
+   "start": 1.303,
+   "end": 1.464
+  },
+  {
+   "w": "at",
+   "start": 1.544,
+   "end": 1.584
+  },
+  {
+   "w": "our",
+   "start": 1.684,
+   "end": 1.785
+  },
+  {
+   "w": "own",
+   "start": 1.985,
+   "end": 2.105
+  },
+  {
+   "w": "cards",
+   "start": 2.226,
+   "end": 2.647
+  },
+  {
+   "w": "mostly.",
+   "start": 3.228,
+   "end": 3.71
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "605eb8747039dd80",
+  "sound": {
+   "from": 0.03,
+   "to": 3.73
+  },
+  "firstWordAfterSound": 0.09,
+  "movedBy": {
+   "start": {
+    "w": "At",
+    "by": 0.09,
+    "timing": 0.03,
+    "tool": 0.12
+   },
+   "end": {
+    "w": "cards",
+    "by": 0.103,
+    "timing": 2.75,
+    "tool": 2.647
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

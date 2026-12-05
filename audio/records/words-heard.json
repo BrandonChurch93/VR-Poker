@@ -50748,6 +50748,4885 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 10:18 AM MT",
    "file": "out/work/sound/note-cuts/peanut.note.laugh4/C6.21.wav"
+  },
+  "33677dc828e31b5239fd218224746b76170a5ea6c9980439b9dbacac4ac80f9e:small.en": {
+   "text": "Race, no reason.",
+   "words": [
+    {
+     "w": "Race,",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.882
+    },
+    {
+     "w": "no",
+     "start": 1.02,
+     "end": 1.26,
+     "p": 0.986
+    },
+    {
+     "w": "reason.",
+     "start": 1.26,
+     "end": 1.54,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:50 AM MT",
+   "file": "audio/voice/source/B7.17.take1.remake.wav"
+  },
+  "33677dc828e31b5239fd218224746b76170a5ea6c9980439b9dbacac4ac80f9e:medium.en": {
+   "text": "Race. No reason.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.941
+    },
+    {
+     "w": "No",
+     "start": 1.16,
+     "end": 1.3,
+     "p": 0.988
+    },
+    {
+     "w": "reason.",
+     "start": 1.3,
+     "end": 1.56,
+     "p": 0.987
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 10:50 AM MT",
+   "file": "audio/voice/source/B7.17.take1.remake.wav"
+  },
+  "91e4a231977b272e006e39f0c7350f25bec563a66c1e9a4a75548afee2221136:small.en": {
+   "text": "Race. No reason.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.834
+    },
+    {
+     "w": "No",
+     "start": 0.92,
+     "end": 1.1,
+     "p": 0.976
+    },
+    {
+     "w": "reason.",
+     "start": 1.1,
+     "end": 1.34,
+     "p": 0.967
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:50 AM MT",
+   "file": "out/work/sound/rest-cuts/B7.17.take1.remake/B7.17.wav"
+  },
+  "91e4a231977b272e006e39f0c7350f25bec563a66c1e9a4a75548afee2221136:medium.en": {
+   "text": "Race. No reason.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.919
+    },
+    {
+     "w": "No",
+     "start": 1,
+     "end": 1.14,
+     "p": 0.986
+    },
+    {
+     "w": "reason.",
+     "start": 1.14,
+     "end": 1.4,
+     "p": 0.99
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 10:50 AM MT",
+   "file": "out/work/sound/rest-cuts/B7.17.take1.remake/B7.17.wav"
+  },
+  "a4ea4128153d7c5b96ce9b416b2dd4ca1704231d57273c8737da7fddad3e42aa:small.en": {
+   "text": "Hm.",
+   "words": [
+    {
+     "w": "Hm.",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.421
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:51 AM MT",
+   "file": "audio/voice/source/F1.18.take1.wav"
+  },
+  "c10a3ee0670ce842bc7b71e14d07102078f7062501d41a67b590fc6b70700f95:small.en": {
+   "text": "Hm.",
+   "words": [
+    {
+     "w": "Hm.",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.445
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:51 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.18.take1/F1.18.wav"
+  },
+  "9e62e721effccc6eecc8f796b6ae8195c2c02a8cec2d9fbeed7c54e542462431:small.en": {
+   "text": "Hm?",
+   "words": [
+    {
+     "w": "Hm?",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.468
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:52 AM MT",
+   "file": "audio/voice/source/F1.19.take1.wav"
+  },
+  "c289538f143bf6aec82caaf253d20af54ffb18dcd8b7bb2979c4e6ccede6f6c3:small.en": {
+   "text": "Hm?",
+   "words": [
+    {
+     "w": "Hm?",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.491
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:52 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.19.take1/F1.19.wav"
+  },
+  "61f36458c8bc1c3ead680d239354d51d028c0d62926dc166d2a206654f60ef06:small.en": {
+   "text": "Mmm, mmm.",
+   "words": [
+    {
+     "w": "Mmm,",
+     "start": 0,
+     "end": 0.98,
+     "p": 0.37
+    },
+    {
+     "w": "mmm.",
+     "start": 1.08,
+     "end": 1.68,
+     "p": 0.807
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:53 AM MT",
+   "file": "audio/voice/source/F1.20.take1.wav"
+  },
+  "3e3833948b1440f80097107b061585364719363f2df48736a56e6aee5b627d94:small.en": {
+   "text": "Mmm. Mmm.",
+   "words": [
+    {
+     "w": "Mmm.",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.383
+    },
+    {
+     "w": "Mmm.",
+     "start": 1.06,
+     "end": 1.56,
+     "p": 0.773
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:53 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.20.take1/F1.20.wav"
+  },
+  "db699e55f81e202be7cfda540eeef6b452a9bae0859cb9af9c69bf93b467c5b0:small.en": {
+   "text": "Hmm",
+   "words": [
+    {
+     "w": "Hmm",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.323
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:54 AM MT",
+   "file": "audio/voice/source/F1.20.take1.remake.wav"
+  },
+  "8d53a4c6f2ee271d4cfbdb33528b54f1a0ab2ffb69a369abb183e05f03cc5d01:small.en": {
+   "text": "Hmm",
+   "words": [
+    {
+     "w": "Hmm",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.344
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:54 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.20.take1.remake/F1.20.wav"
+  },
+  "6cc689226ca3f2d0d770b62aeeacd952b5d05cdd86f72a99cfc75f41ecc28cdb:small.en": {
+   "text": "Heh. Heh.",
+   "words": [
+    {
+     "w": "Heh.",
+     "start": 0,
+     "end": 1.2,
+     "p": 0.518
+    },
+    {
+     "w": "Heh.",
+     "start": 1.2,
+     "end": 1.7,
+     "p": 0.711
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:55 AM MT",
+   "file": "audio/voice/source/F1.22.take1.wav"
+  },
+  "15e2b2205c4217eca81af22e1f0295b662460e0984a4910f27b29aa880dbfc29:small.en": {
+   "text": "Heh. Heh.",
+   "words": [
+    {
+     "w": "Heh.",
+     "start": 0.68,
+     "end": 1.24,
+     "p": 0.516
+    },
+    {
+     "w": "Heh.",
+     "start": 1.28,
+     "end": 1.56,
+     "p": 0.688
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:55 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.22.take1/F1.22.wav"
+  },
+  "068f4fce15c7d7f0d4c2e713c9d6c0845e739f3f947bc682486adfa334fb0f70:small.en": {
+   "text": "Ugh. Hah.",
+   "words": [
+    {
+     "w": "Ugh.",
+     "start": 0,
+     "end": 0.74,
+     "p": 0.452
+    },
+    {
+     "w": "Hah.",
+     "start": 1.16,
+     "end": 1.44,
+     "p": 0.476
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:55 AM MT",
+   "file": "audio/voice/source/F1.22.take1.remake.wav"
+  },
+  "8e62349742fc9a5bc1273a496cd013809b287d8ec73059cd699ea8b94291e945:small.en": {
+   "text": "Ugh... Hah!",
+   "words": [
+    {
+     "w": "Ugh...",
+     "start": 0,
+     "end": 1.12,
+     "p": 0.424
+    },
+    {
+     "w": "Hah!",
+     "start": 1.12,
+     "end": 1.4,
+     "p": 0.405
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:55 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.22.take1.remake/F1.22.wav"
+  },
+  "648a6d25f8567e5aececde5a9e1d0802c88c1c5cdc7b7f6ee2a66a0b43df3fd2:small.en": {
+   "text": "Tch.",
+   "words": [
+    {
+     "w": "Tch.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.546
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:55 AM MT",
+   "file": "audio/voice/source/F1.23.take1.wav"
+  },
+  "23b679b8ce22c0d4cdf18cf3533acedfa27cc152271b94605b8c98b64b6450cb:small.en": {
+   "text": "Tch.",
+   "words": [
+    {
+     "w": "Tch.",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.418
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:55 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.23.take1/F1.23.wav"
+  },
+  "23b679b8ce22c0d4cdf18cf3533acedfa27cc152271b94605b8c98b64b6450cb:medium.en": {
+   "text": "",
+   "words": [],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 10:55 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.23.take1/F1.23.wav"
+  },
+  "c0f8b735adeaba8dab0d8739411574d85af83550e2164d6b6c7030f5755089cc:small.en": {
+   "text": "Huh?",
+   "words": [
+    {
+     "w": "Huh?",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.728
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:56 AM MT",
+   "file": "audio/voice/source/F1.24.take1.wav"
+  },
+  "dc89e2e0f0cdbb5efea5fe2796ccb2889db6324ad6c07a434190d0bbc0c6e74a:small.en": {
+   "text": "Huh?",
+   "words": [
+    {
+     "w": "Huh?",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.703
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:56 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.24.take1/F1.24.wav"
+  },
+  "784f76abfd850af4abd29651d586ca3e2de8186095b20faf5cd0481e8aebfaf8:small.en": {
+   "text": "ahem ahem",
+   "words": [
+    {
+     "w": "ahem",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.565
+    },
+    {
+     "w": "ahem",
+     "start": 0.58,
+     "end": 1.16,
+     "p": 0.707
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:57 AM MT",
+   "file": "audio/voice/source/F1.25.take1.wav"
+  },
+  "8011e69f302bdd6f94a33e15c02bb90c5390b57ee0a44ef8b8c5c099014be3c1:small.en": {
+   "text": "ahem ahem",
+   "words": [
+    {
+     "w": "ahem",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.566
+    },
+    {
+     "w": "ahem",
+     "start": 0.57,
+     "end": 1.14,
+     "p": 0.717
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:57 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.25.take1/F1.25.wav"
+  },
+  "77a51a53aeec73a46f231deb3e3629e0b3a82e0fb8747cd4aedac2e23a0e6049:small.en": {
+   "text": "Ahem! Ahem!",
+   "words": [
+    {
+     "w": "Ahem!",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.502
+    },
+    {
+     "w": "Ahem!",
+     "start": 0.72,
+     "end": 0.98,
+     "p": 0.918
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:58 AM MT",
+   "file": "audio/voice/source/F1.25.take1.remake.wav"
+  },
+  "42d40a646f2261a16ab729f67018b6431c6f698b06a112bd01de9f0a680b1ce7:small.en": {
+   "text": "Ahem! Ahem!",
+   "words": [
+    {
+     "w": "Ahem!",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.501
+    },
+    {
+     "w": "Ahem!",
+     "start": 0.72,
+     "end": 0.98,
+     "p": 0.931
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:58 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.25.take1.remake/F1.25.wav"
+  },
+  "37aa45ce77ab7f33d5b01e07dbe9251db2fe66999aeebff4dcde01128e9a0dfc:small.en": {
+   "text": "Pfft! Ha!",
+   "words": [
+    {
+     "w": "Pfft!",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.344
+    },
+    {
+     "w": "Ha!",
+     "start": 0.72,
+     "end": 0.88,
+     "p": 0.269
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:58 AM MT",
+   "file": "audio/voice/source/F1.26.take1.wav"
+  },
+  "d76d935b54d17fd807d8820f42a61731d11759c954b60d79c2332ee721cbb467:small.en": {
+   "text": "Ha!",
+   "words": [
+    {
+     "w": "Ha!",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.063
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:58 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.26.take1/F1.26.wav"
+  },
+  "52c857e5ab44c545b6017884928f9a7f5fd6794bba1a85a5e8fc8f61691df30a:small.en": {
+   "text": "Ha!",
+   "words": [
+    {
+     "w": "Ha!",
+     "start": 0,
+     "end": 0.84,
+     "p": 0.147
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:58 AM MT",
+   "file": "audio/voice/source/F1.26.take1.remake.wav"
+  },
+  "435c43bcdf7d3cecab885cb6e56f0749c91eb12bdc5a2ac10db02bb7cc4bc196:small.en": {
+   "text": "Ha!",
+   "words": [
+    {
+     "w": "Ha!",
+     "start": 0,
+     "end": 0.8,
+     "p": 0.14
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:58 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.26.take1.remake/F1.26.wav"
+  },
+  "b2e6466737e03d731b39e709c36ccbdd5c26ca4d4cef601352610a766777744d:small.en": {
+   "text": "Whew. Ha!",
+   "words": [
+    {
+     "w": "Whew.",
+     "start": 0,
+     "end": 0.92,
+     "p": 0.493
+    },
+    {
+     "w": "Ha!",
+     "start": 1.22,
+     "end": 1.32,
+     "p": 0.417
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:59 AM MT",
+   "file": "audio/voice/source/F1.27.take1.wav"
+  },
+  "e74898d3cfd926b7e0369f7d09ca43d7d20114042728ca0617bca68aa321745a:small.en": {
+   "text": "Phew... Hah!",
+   "words": [
+    {
+     "w": "Phew...",
+     "start": 0.9,
+     "end": 1.18,
+     "p": 0.39
+    },
+    {
+     "w": "Hah!",
+     "start": 1.18,
+     "end": 1.32,
+     "p": 0.389
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:59 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.27.take1/F1.27.wav"
+  },
+  "79da10bb6f6f1ddf83b568fcc7ba8b1887e3c1227860d94eb1f4de7f0d8e284e:small.en": {
+   "text": "Phew. Heh.",
+   "words": [
+    {
+     "w": "Phew.",
+     "start": 0,
+     "end": 0.7,
+     "p": 0.479
+    },
+    {
+     "w": "Heh.",
+     "start": 1.12,
+     "end": 1.32,
+     "p": 0.661
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:59 AM MT",
+   "file": "audio/voice/source/F1.27.take1.remake.wav"
+  },
+  "287e28c4b6a297395c78b93a1fd1a48c0e35e5444021594dab4699465d62f82c:small.en": {
+   "text": "Whew. Heh.",
+   "words": [
+    {
+     "w": "Whew.",
+     "start": 0.46,
+     "end": 0.86,
+     "p": 0.514
+    },
+    {
+     "w": "Heh.",
+     "start": 1.12,
+     "end": 1.26,
+     "p": 0.612
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:59 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.27.take1.remake/F1.27.wav"
+  },
+  "94b086535d17c26cecf37ed8183ea0ac49128bcb5a30141450a149b1f5c7cdd6:small.en": {
+   "text": "Ugh, ugh.",
+   "words": [
+    {
+     "w": "Ugh,",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.456
+    },
+    {
+     "w": "ugh.",
+     "start": 0.9,
+     "end": 1.64,
+     "p": 0.856
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:59 AM MT",
+   "file": "audio/voice/source/F1.29.take1.wav"
+  },
+  "875ecdf317e772fa6a4b91f14d6810be9f3cd33cd4d106e958a2661237f5381d:small.en": {
+   "text": "Ugh. Ugh.",
+   "words": [
+    {
+     "w": "Ugh.",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.442
+    },
+    {
+     "w": "Ugh.",
+     "start": 1.04,
+     "end": 1.54,
+     "p": 0.863
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:59 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.29.take1/F1.29.wav"
+  },
+  "b2609ba5eff243fd60d74ba5149da8299d6eb1a50d715e32c966fbe0c3b43342:small.en": {
+   "text": "Ugh... Ugh...",
+   "words": [
+    {
+     "w": "Ugh...",
+     "start": 0,
+     "end": 1.08,
+     "p": 0.385
+    },
+    {
+     "w": "Ugh...",
+     "start": 1.08,
+     "end": 2.14,
+     "p": 0.772
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:59 AM MT",
+   "file": "audio/voice/source/F1.29.take1.remake.wav"
+  },
+  "e2cbc772cf9c35518f951f37a5c8fe7ad3b795477b78e66f66ac06fb026a4ecd:small.en": {
+   "text": "Ugh! Ugh!",
+   "words": [
+    {
+     "w": "Ugh!",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.475
+    },
+    {
+     "w": "Ugh!",
+     "start": 1,
+     "end": 1.44,
+     "p": 0.834
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:59 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.29.take1.remake/F1.29.wav"
+  },
+  "fc516e15941d2a68f20088020cc019d9d330c6eb93cd562b826ff6ba0b606801:small.en": {
+   "text": "Ha ha ha ha",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.011
+    },
+    {
+     "w": "ha",
+     "start": 0.5,
+     "end": 0.76,
+     "p": 0.633
+    },
+    {
+     "w": "ha",
+     "start": 0.76,
+     "end": 1.12,
+     "p": 0.927
+    },
+    {
+     "w": "ha",
+     "start": 1.12,
+     "end": 1.32,
+     "p": 0.518
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:00 AM MT",
+   "file": "audio/voice/source/B2.r01.take1.wav"
+  },
+  "e7cfb1ab75aa63353021d3f40e703f47f25ed185c5faff458bd18e94e9435c02:small.en": {
+   "text": "Hahahaha",
+   "words": [
+    {
+     "w": "Hahahaha",
+     "start": 0,
+     "end": 1.16,
+     "p": 0.396
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:00 AM MT",
+   "file": "out/work/sound/rest-cuts/B2.r01.take1/B2.r01.wav"
+  },
+  "830e0b4de9f597c2506afafda2a230b6503919b73d522a6ead5a66ba9a41d4cc:small.en": {
+   "text": "Hahahaha",
+   "words": [
+    {
+     "w": "Hahahaha",
+     "start": 0,
+     "end": 1.52,
+     "p": 0.37
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:00 AM MT",
+   "file": "audio/voice/source/D2.r02.take1.wav"
+  },
+  "33df13ca7a18e80c8402bbfcaebc58aa26d36691a43f6714c0948733543ee108:small.en": {
+   "text": "Hahahaha",
+   "words": [
+    {
+     "w": "Hahahaha",
+     "start": 0,
+     "end": 1.5,
+     "p": 0.366
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:00 AM MT",
+   "file": "out/work/sound/rest-cuts/D2.r02.take1/D2.r02.wav"
+  },
+  "ac4f5c9af7dbe4019709d36e8acf604adc754920b1b4db43f7fac1e1f7fcfc34:small.en": {
+   "text": "Ha ha ha ha ha ha ha!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0.28,
+     "end": 0.52,
+     "p": 0.032
+    },
+    {
+     "w": "ha",
+     "start": 0.52,
+     "end": 0.6,
+     "p": 0.757
+    },
+    {
+     "w": "ha",
+     "start": 0.6,
+     "end": 1.58,
+     "p": 0.914
+    },
+    {
+     "w": "ha",
+     "start": 1.58,
+     "end": 1.82,
+     "p": 0.904
+    },
+    {
+     "w": "ha",
+     "start": 1.82,
+     "end": 1.98,
+     "p": 0.817
+    },
+    {
+     "w": "ha",
+     "start": 1.98,
+     "end": 2.04,
+     "p": 0.672
+    },
+    {
+     "w": "ha!",
+     "start": 2.04,
+     "end": 2.1,
+     "p": 0.562
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:00 AM MT",
+   "file": "audio/voice/source/C10.r01.take1.wav"
+  },
+  "fcbde3318bd5bfb9767b6cfd4375ebaeff282775161e1d19a556f1cebe612112:small.en": {
+   "text": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA",
+   "words": [
+    {
+     "w": "HA",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.063
+    },
+    {
+     "w": "HA",
+     "start": 0.52,
+     "end": 1.22,
+     "p": 0.159
+    },
+    {
+     "w": "HA",
+     "start": 1.22,
+     "end": 1.6,
+     "p": 0.969
+    },
+    {
+     "w": "HA",
+     "start": 1.6,
+     "end": 1.82,
+     "p": 0.946
+    },
+    {
+     "w": "HA",
+     "start": 1.82,
+     "end": 1.94,
+     "p": 0.922
+    },
+    {
+     "w": "HA",
+     "start": 1.94,
+     "end": 2.02,
+     "p": 0.899
+    },
+    {
+     "w": "HA",
+     "start": 2.02,
+     "end": 2.16,
+     "p": 0.853
+    },
+    {
+     "w": "HA",
+     "start": 2.16,
+     "end": 2.16,
+     "p": 0.858
+    },
+    {
+     "w": "HA",
+     "start": 2.16,
+     "end": 2.16,
+     "p": 0.875
+    },
+    {
+     "w": "HA",
+     "start": 2.16,
+     "end": 2.18,
+     "p": 0.899
+    },
+    {
+     "w": "HA",
+     "start": 2.18,
+     "end": 2.18,
+     "p": 0.925
+    },
+    {
+     "w": "HA",
+     "start": 2.18,
+     "end": 2.18,
+     "p": 0.942
+    },
+    {
+     "w": "HA",
+     "start": 2.18,
+     "end": 2.2,
+     "p": 0.952
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.2,
+     "p": 0.96
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.2,
+     "p": 0.963
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.2,
+     "p": 0.966
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.2,
+     "p": 0.972
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.2,
+     "p": 0.972
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.2,
+     "p": 0.971
+    },
+    {
+     "w": "HA",
+     "start": 2.2,
+     "end": 2.22,
+     "p": 0.972
+    },
+    {
+     "w": "HA",
+     "start": 2.22,
+     "end": 2.22,
+     "p": 0.972
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:00 AM MT",
+   "file": "out/work/sound/rest-cuts/C10.r01.take1/C10.r01.wav"
+  },
+  "cc0136da0b2140a81de8f46ae9b3f519bf2c2ccf6971bf7bb4299523e5c096f9:small.en": {
+   "text": "Pear",
+   "words": [
+    {
+     "w": "Pear",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.481
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:01 AM MT",
+   "file": "out/work/halves/A9.07.take1.remake.first.wav"
+  },
+  "cc0136da0b2140a81de8f46ae9b3f519bf2c2ccf6971bf7bb4299523e5c096f9:medium.en": {
+   "text": "Pear.",
+   "words": [
+    {
+     "w": "Pear.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.476
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:01 AM MT",
+   "file": "out/work/halves/A9.07.take1.remake.first.wav"
+  },
+  "0b77655180b887bb54c75edef6864f7b7c0c7090388ea0fb4b7407b11869a298:small.en": {
+   "text": "Pear",
+   "words": [
+    {
+     "w": "Pear",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.252
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:01 AM MT",
+   "file": "out/work/halves/A9.07.take1.remake.second.wav"
+  },
+  "0b77655180b887bb54c75edef6864f7b7c0c7090388ea0fb4b7407b11869a298:medium.en": {
+   "text": "PAIR",
+   "words": [
+    {
+     "w": "PAIR",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.577
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:02 AM MT",
+   "file": "out/work/halves/A9.07.take1.remake.second.wav"
+  },
+  "b0f0f705d68b778f73e10c3ed1bc9c86bfa1174135f9162da4a0dac8c2937573:small.en": {
+   "text": "Heh, there he is. Now you look like you belong here. Can I have one? No.",
+   "words": [
+    {
+     "w": "Heh,",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.594
+    },
+    {
+     "w": "there",
+     "start": 0.62,
+     "end": 0.96,
+     "p": 0.957
+    },
+    {
+     "w": "he",
+     "start": 0.96,
+     "end": 1.18,
+     "p": 0.996
+    },
+    {
+     "w": "is.",
+     "start": 1.18,
+     "end": 1.5,
+     "p": 1
+    },
+    {
+     "w": "Now",
+     "start": 2.1,
+     "end": 2.28,
+     "p": 0.971
+    },
+    {
+     "w": "you",
+     "start": 2.28,
+     "end": 2.5,
+     "p": 0.962
+    },
+    {
+     "w": "look",
+     "start": 2.5,
+     "end": 2.68,
+     "p": 0.985
+    },
+    {
+     "w": "like",
+     "start": 2.68,
+     "end": 2.9,
+     "p": 0.997
+    },
+    {
+     "w": "you",
+     "start": 2.9,
+     "end": 3.06,
+     "p": 0.997
+    },
+    {
+     "w": "belong",
+     "start": 3.06,
+     "end": 3.4,
+     "p": 0.999
+    },
+    {
+     "w": "here.",
+     "start": 3.4,
+     "end": 3.86,
+     "p": 0.997
+    },
+    {
+     "w": "Can",
+     "start": 4.24,
+     "end": 4.38,
+     "p": 0.954
+    },
+    {
+     "w": "I",
+     "start": 4.38,
+     "end": 4.58,
+     "p": 0.989
+    },
+    {
+     "w": "have",
+     "start": 4.58,
+     "end": 4.82,
+     "p": 0.999
+    },
+    {
+     "w": "one?",
+     "start": 4.82,
+     "end": 5.1,
+     "p": 0.999
+    },
+    {
+     "w": "No.",
+     "start": 5.5,
+     "end": 5.84,
+     "p": 0.966
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:12 AM MT",
+   "file": "audio/voice/source/rest.C15.m01.take1.wav"
+  },
+  "788fa16f427c17ec0fcf62f9cca78176141d9a13448015ad9f9e40afde41d733:small.en": {
+   "text": "Heh, there he is. Now you look like you belong here.",
+   "words": [
+    {
+     "w": "Heh,",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.556
+    },
+    {
+     "w": "there",
+     "start": 0.54,
+     "end": 0.9,
+     "p": 0.96
+    },
+    {
+     "w": "he",
+     "start": 0.9,
+     "end": 1.14,
+     "p": 0.997
+    },
+    {
+     "w": "is.",
+     "start": 1.14,
+     "end": 1.48,
+     "p": 1
+    },
+    {
+     "w": "Now",
+     "start": 2.02,
+     "end": 2.24,
+     "p": 0.971
+    },
+    {
+     "w": "you",
+     "start": 2.24,
+     "end": 2.44,
+     "p": 0.968
+    },
+    {
+     "w": "look",
+     "start": 2.44,
+     "end": 2.62,
+     "p": 0.966
+    },
+    {
+     "w": "like",
+     "start": 2.62,
+     "end": 2.86,
+     "p": 0.998
+    },
+    {
+     "w": "you",
+     "start": 2.86,
+     "end": 3.02,
+     "p": 0.997
+    },
+    {
+     "w": "belong",
+     "start": 3.02,
+     "end": 3.34,
+     "p": 0.999
+    },
+    {
+     "w": "here.",
+     "start": 3.34,
+     "end": 3.78,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:12 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C15.m01.take1/C15.03.wav"
+  },
+  "5c61d4b7f136ab984420464ebf2f6eded1b8c77b5282eab1e2848f2f9c0b21c1:small.en": {
+   "text": "Can I have one?",
+   "words": [
+    {
+     "w": "Can",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.816
+    },
+    {
+     "w": "I",
+     "start": 0.2,
+     "end": 0.4,
+     "p": 0.985
+    },
+    {
+     "w": "have",
+     "start": 0.4,
+     "end": 0.64,
+     "p": 0.993
+    },
+    {
+     "w": "one?",
+     "start": 0.64,
+     "end": 0.9,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:12 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C15.m01.take1/C15.04.wav"
+  },
+  "05f16d7fed0a53fc11620f2a1b2d6896b67656765622dd8e8ccfcbf2a0400fce:small.en": {
+   "text": "No.",
+   "words": [
+    {
+     "w": "No.",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.762
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:12 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C15.m01.take1/C15.05.wav"
+  },
+  "2fefd1bd1ce0333ffb1ab187e82165d80223d2aa8a472b200a7632d77510fa26:small.en": {
+   "text": "Hey, hey! Hands out of the pot!",
+   "words": [
+    {
+     "w": "Hey,",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.871
+    },
+    {
+     "w": "hey!",
+     "start": 0.54,
+     "end": 0.6,
+     "p": 0.885
+    },
+    {
+     "w": "Hands",
+     "start": 1.02,
+     "end": 1.22,
+     "p": 0.961
+    },
+    {
+     "w": "out",
+     "start": 1.22,
+     "end": 1.46,
+     "p": 0.993
+    },
+    {
+     "w": "of",
+     "start": 1.46,
+     "end": 1.56,
+     "p": 0.71
+    },
+    {
+     "w": "the",
+     "start": 1.56,
+     "end": 1.68,
+     "p": 0.997
+    },
+    {
+     "w": "pot!",
+     "start": 1.68,
+     "end": 1.98,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:13 AM MT",
+   "file": "audio/voice/source/B9.01.take1.wav"
+  },
+  "e6a37b826896f3632b4eeb0f30f888a29ffa577c48996ab0ab67667996d13521:small.en": {
+   "text": "Hey, hey, hands out of the pot!",
+   "words": [
+    {
+     "w": "Hey,",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.87
+    },
+    {
+     "w": "hey,",
+     "start": 0.5,
+     "end": 0.58,
+     "p": 0.882
+    },
+    {
+     "w": "hands",
+     "start": 1,
+     "end": 1.18,
+     "p": 0.967
+    },
+    {
+     "w": "out",
+     "start": 1.18,
+     "end": 1.44,
+     "p": 0.997
+    },
+    {
+     "w": "of",
+     "start": 1.44,
+     "end": 1.54,
+     "p": 0.899
+    },
+    {
+     "w": "the",
+     "start": 1.54,
+     "end": 1.64,
+     "p": 0.999
+    },
+    {
+     "w": "pot!",
+     "start": 1.64,
+     "end": 1.96,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:13 AM MT",
+   "file": "out/work/sound/rest-cuts/B9.01.take1/B9.01.wav"
+  },
+  "fc903822c120090dfdc52131e658f588fe2c61fced1f6514b775795eec9ea79a:small.en": {
+   "text": "I dated a Swedish girl once. She taught me to say I love you in Swedish. So say it! I forget. It was a long time ago, but I meant it. Jörg Delskade. How do you know that? Consulting.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.903
+    },
+    {
+     "w": "dated",
+     "start": 0.24,
+     "end": 0.5,
+     "p": 0.993
+    },
+    {
+     "w": "a",
+     "start": 0.5,
+     "end": 0.7,
+     "p": 0.997
+    },
+    {
+     "w": "Swedish",
+     "start": 0.7,
+     "end": 0.96,
+     "p": 0.898
+    },
+    {
+     "w": "girl",
+     "start": 0.96,
+     "end": 1.32,
+     "p": 0.994
+    },
+    {
+     "w": "once.",
+     "start": 1.32,
+     "end": 1.68,
+     "p": 0.988
+    },
+    {
+     "w": "She",
+     "start": 2.12,
+     "end": 2.24,
+     "p": 0.987
+    },
+    {
+     "w": "taught",
+     "start": 2.24,
+     "end": 2.4,
+     "p": 0.977
+    },
+    {
+     "w": "me",
+     "start": 2.4,
+     "end": 2.58,
+     "p": 0.998
+    },
+    {
+     "w": "to",
+     "start": 2.58,
+     "end": 2.7,
+     "p": 0.994
+    },
+    {
+     "w": "say",
+     "start": 2.7,
+     "end": 2.86,
+     "p": 0.998
+    },
+    {
+     "w": "I",
+     "start": 2.86,
+     "end": 3.12,
+     "p": 0.282
+    },
+    {
+     "w": "love",
+     "start": 3.12,
+     "end": 3.36,
+     "p": 0.957
+    },
+    {
+     "w": "you",
+     "start": 3.36,
+     "end": 3.62,
+     "p": 0.998
+    },
+    {
+     "w": "in",
+     "start": 3.62,
+     "end": 3.8,
+     "p": 0.969
+    },
+    {
+     "w": "Swedish.",
+     "start": 3.8,
+     "end": 4.12,
+     "p": 0.98
+    },
+    {
+     "w": "So",
+     "start": 4.72,
+     "end": 4.86,
+     "p": 0.932
+    },
+    {
+     "w": "say",
+     "start": 4.86,
+     "end": 5.22,
+     "p": 0.904
+    },
+    {
+     "w": "it!",
+     "start": 5.22,
+     "end": 5.44,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 5.76,
+     "end": 6.14,
+     "p": 0.985
+    },
+    {
+     "w": "forget.",
+     "start": 6.14,
+     "end": 6.58,
+     "p": 0.978
+    },
+    {
+     "w": "It",
+     "start": 7.14,
+     "end": 7.4,
+     "p": 0.982
+    },
+    {
+     "w": "was",
+     "start": 7.4,
+     "end": 7.5,
+     "p": 0.999
+    },
+    {
+     "w": "a",
+     "start": 7.5,
+     "end": 7.64,
+     "p": 0.993
+    },
+    {
+     "w": "long",
+     "start": 7.64,
+     "end": 7.8,
+     "p": 0.999
+    },
+    {
+     "w": "time",
+     "start": 7.8,
+     "end": 8.08,
+     "p": 0.999
+    },
+    {
+     "w": "ago,",
+     "start": 8.08,
+     "end": 8.36,
+     "p": 0.999
+    },
+    {
+     "w": "but",
+     "start": 8.58,
+     "end": 8.86,
+     "p": 0.994
+    },
+    {
+     "w": "I",
+     "start": 8.86,
+     "end": 9,
+     "p": 0.99
+    },
+    {
+     "w": "meant",
+     "start": 9,
+     "end": 9.2,
+     "p": 0.997
+    },
+    {
+     "w": "it.",
+     "start": 9.2,
+     "end": 9.56,
+     "p": 0.998
+    },
+    {
+     "w": "Jörg",
+     "start": 10,
+     "end": 10.38,
+     "p": 0.571
+    },
+    {
+     "w": "Delskade.",
+     "start": 10.38,
+     "end": 11.22,
+     "p": 0.528
+    },
+    {
+     "w": "How",
+     "start": 11.7,
+     "end": 11.96,
+     "p": 0.986
+    },
+    {
+     "w": "do",
+     "start": 11.96,
+     "end": 12.08,
+     "p": 0.988
+    },
+    {
+     "w": "you",
+     "start": 12.08,
+     "end": 12.2,
+     "p": 0.998
+    },
+    {
+     "w": "know",
+     "start": 12.2,
+     "end": 12.48,
+     "p": 0.998
+    },
+    {
+     "w": "that?",
+     "start": 12.48,
+     "end": 12.8,
+     "p": 0.999
+    },
+    {
+     "w": "Consulting.",
+     "start": 13.8,
+     "end": 14.1,
+     "p": 0.382
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "audio/voice/source/rest.D1.m14.take1.wav"
+  },
+  "fc903822c120090dfdc52131e658f588fe2c61fced1f6514b775795eec9ea79a:medium.en": {
+   "text": "I dated a Swedish girl once. She taught me to say I love you in Swedish. So say it! I forget. It was a long time ago, but I meant it. Jorg Delskade. How do you know that? Consulting.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.967
+    },
+    {
+     "w": "dated",
+     "start": 0.24,
+     "end": 0.5,
+     "p": 0.996
+    },
+    {
+     "w": "a",
+     "start": 0.5,
+     "end": 0.74,
+     "p": 0.997
+    },
+    {
+     "w": "Swedish",
+     "start": 0.74,
+     "end": 1.02,
+     "p": 0.971
+    },
+    {
+     "w": "girl",
+     "start": 1.02,
+     "end": 1.34,
+     "p": 0.995
+    },
+    {
+     "w": "once.",
+     "start": 1.34,
+     "end": 1.72,
+     "p": 0.993
+    },
+    {
+     "w": "She",
+     "start": 2.16,
+     "end": 2.26,
+     "p": 0.993
+    },
+    {
+     "w": "taught",
+     "start": 2.26,
+     "end": 2.44,
+     "p": 0.995
+    },
+    {
+     "w": "me",
+     "start": 2.44,
+     "end": 2.58,
+     "p": 0.997
+    },
+    {
+     "w": "to",
+     "start": 2.58,
+     "end": 2.7,
+     "p": 0.996
+    },
+    {
+     "w": "say",
+     "start": 2.7,
+     "end": 2.88,
+     "p": 0.997
+    },
+    {
+     "w": "I",
+     "start": 2.88,
+     "end": 3.16,
+     "p": 0.066
+    },
+    {
+     "w": "love",
+     "start": 3.16,
+     "end": 3.38,
+     "p": 0.962
+    },
+    {
+     "w": "you",
+     "start": 3.38,
+     "end": 3.64,
+     "p": 0.998
+    },
+    {
+     "w": "in",
+     "start": 3.64,
+     "end": 3.82,
+     "p": 0.99
+    },
+    {
+     "w": "Swedish.",
+     "start": 3.82,
+     "end": 4.34,
+     "p": 0.996
+    },
+    {
+     "w": "So",
+     "start": 4.74,
+     "end": 4.86,
+     "p": 0.903
+    },
+    {
+     "w": "say",
+     "start": 4.86,
+     "end": 5.22,
+     "p": 0.926
+    },
+    {
+     "w": "it!",
+     "start": 5.22,
+     "end": 5.5,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 5.8,
+     "end": 6.14,
+     "p": 0.968
+    },
+    {
+     "w": "forget.",
+     "start": 6.14,
+     "end": 6.62,
+     "p": 0.976
+    },
+    {
+     "w": "It",
+     "start": 7.18,
+     "end": 7.42,
+     "p": 0.987
+    },
+    {
+     "w": "was",
+     "start": 7.42,
+     "end": 7.54,
+     "p": 0.999
+    },
+    {
+     "w": "a",
+     "start": 7.54,
+     "end": 7.68,
+     "p": 0.994
+    },
+    {
+     "w": "long",
+     "start": 7.68,
+     "end": 7.8,
+     "p": 0.999
+    },
+    {
+     "w": "time",
+     "start": 7.8,
+     "end": 8.12,
+     "p": 0.999
+    },
+    {
+     "w": "ago,",
+     "start": 8.12,
+     "end": 8.42,
+     "p": 0.999
+    },
+    {
+     "w": "but",
+     "start": 8.76,
+     "end": 8.88,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 8.88,
+     "end": 9,
+     "p": 0.989
+    },
+    {
+     "w": "meant",
+     "start": 9,
+     "end": 9.2,
+     "p": 0.996
+    },
+    {
+     "w": "it.",
+     "start": 9.2,
+     "end": 9.58,
+     "p": 0.999
+    },
+    {
+     "w": "Jorg",
+     "start": 9.94,
+     "end": 10.3,
+     "p": 0.379
+    },
+    {
+     "w": "Delskade.",
+     "start": 10.3,
+     "end": 11.24,
+     "p": 0.379
+    },
+    {
+     "w": "How",
+     "start": 11.74,
+     "end": 11.98,
+     "p": 0.98
+    },
+    {
+     "w": "do",
+     "start": 11.98,
+     "end": 12.1,
+     "p": 0.994
+    },
+    {
+     "w": "you",
+     "start": 12.1,
+     "end": 12.24,
+     "p": 0.998
+    },
+    {
+     "w": "know",
+     "start": 12.24,
+     "end": 12.48,
+     "p": 0.997
+    },
+    {
+     "w": "that?",
+     "start": 12.48,
+     "end": 12.88,
+     "p": 0.999
+    },
+    {
+     "w": "Consulting.",
+     "start": 13.76,
+     "end": 14.18,
+     "p": 0.908
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "audio/voice/source/rest.D1.m14.take1.wav"
+  },
+  "3108219840d6ff512dc9da99bbd2cd5b6016c78f224b5403071f43b6f7874a83:small.en": {
+   "text": "I dated a Swedish girl once. She taught me to say, I love you in Swedish.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.856
+    },
+    {
+     "w": "dated",
+     "start": 0.18,
+     "end": 0.44,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 0.44,
+     "end": 0.64,
+     "p": 0.997
+    },
+    {
+     "w": "Swedish",
+     "start": 0.64,
+     "end": 0.92,
+     "p": 0.92
+    },
+    {
+     "w": "girl",
+     "start": 0.92,
+     "end": 1.26,
+     "p": 0.994
+    },
+    {
+     "w": "once.",
+     "start": 1.26,
+     "end": 1.62,
+     "p": 0.99
+    },
+    {
+     "w": "She",
+     "start": 2.1,
+     "end": 2.18,
+     "p": 0.99
+    },
+    {
+     "w": "taught",
+     "start": 2.18,
+     "end": 2.36,
+     "p": 0.986
+    },
+    {
+     "w": "me",
+     "start": 2.36,
+     "end": 2.52,
+     "p": 0.998
+    },
+    {
+     "w": "to",
+     "start": 2.52,
+     "end": 2.64,
+     "p": 0.995
+    },
+    {
+     "w": "say,",
+     "start": 2.64,
+     "end": 2.82,
+     "p": 0.997
+    },
+    {
+     "w": "I",
+     "start": 2.9,
+     "end": 3.06,
+     "p": 0.181
+    },
+    {
+     "w": "love",
+     "start": 3.06,
+     "end": 3.3,
+     "p": 0.99
+    },
+    {
+     "w": "you",
+     "start": 3.3,
+     "end": 3.56,
+     "p": 0.999
+    },
+    {
+     "w": "in",
+     "start": 3.56,
+     "end": 3.72,
+     "p": 0.917
+    },
+    {
+     "w": "Swedish.",
+     "start": 3.72,
+     "end": 4.06,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.154.wav"
+  },
+  "c0698be9b162784feb8e8f054d5af62395fb688784c02798329d3cb0a42f9d73:small.en": {
+   "text": "So say it!",
+   "words": [
+    {
+     "w": "So",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.845
+    },
+    {
+     "w": "say",
+     "start": 0.28,
+     "end": 0.62,
+     "p": 0.757
+    },
+    {
+     "w": "it!",
+     "start": 0.62,
+     "end": 0.86,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.155.wav"
+  },
+  "1ba5d348742a1eebaedddbb6463d72ef6c3951fdc981c117846606ed1f9db8aa:small.en": {
+   "text": "I forget. It was a long time ago, but I meant it.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.917
+    },
+    {
+     "w": "forget.",
+     "start": 0.4,
+     "end": 0.86,
+     "p": 0.976
+    },
+    {
+     "w": "It",
+     "start": 1.42,
+     "end": 1.66,
+     "p": 0.985
+    },
+    {
+     "w": "was",
+     "start": 1.66,
+     "end": 1.76,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 1.76,
+     "end": 1.9,
+     "p": 0.992
+    },
+    {
+     "w": "long",
+     "start": 1.9,
+     "end": 2.06,
+     "p": 0.998
+    },
+    {
+     "w": "time",
+     "start": 2.06,
+     "end": 2.34,
+     "p": 0.999
+    },
+    {
+     "w": "ago,",
+     "start": 2.34,
+     "end": 2.64,
+     "p": 0.998
+    },
+    {
+     "w": "but",
+     "start": 2.94,
+     "end": 3.12,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 3.12,
+     "end": 3.26,
+     "p": 0.989
+    },
+    {
+     "w": "meant",
+     "start": 3.26,
+     "end": 3.46,
+     "p": 0.998
+    },
+    {
+     "w": "it.",
+     "start": 3.46,
+     "end": 3.72,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.156.wav"
+  },
+  "0ba1c82b3cfd26fd19c5da54073e3baffa90b7e6df3cfecb346c3ce04ed48d22:small.en": {
+   "text": "Yogelskade",
+   "words": [
+    {
+     "w": "Yogelskade",
+     "start": 0,
+     "end": 1.44,
+     "p": 0.438
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.157.wav"
+  },
+  "3d1acd18434f110bf04cfcbd0441d27cd1b76f9fa145c963e7d591a66874e301:small.en": {
+   "text": "How do you know that?",
+   "words": [
+    {
+     "w": "How",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.839
+    },
+    {
+     "w": "do",
+     "start": 0.2,
+     "end": 0.32,
+     "p": 0.991
+    },
+    {
+     "w": "you",
+     "start": 0.32,
+     "end": 0.44,
+     "p": 0.995
+    },
+    {
+     "w": "know",
+     "start": 0.44,
+     "end": 0.68,
+     "p": 0.991
+    },
+    {
+     "w": "that?",
+     "start": 0.68,
+     "end": 1.02,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.158.wav"
+  },
+  "2d59111a663d474d75b04d533488c85f8d99e92a27f62e40b668a269383643f6:small.en": {
+   "text": "Consulting.",
+   "words": [
+    {
+     "w": "Consulting.",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.273
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.159.wav"
+  },
+  "0ba1c82b3cfd26fd19c5da54073e3baffa90b7e6df3cfecb346c3ce04ed48d22:medium.en": {
+   "text": "Jörg Elsgårdet",
+   "words": [
+    {
+     "w": "Jörg",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.532
+    },
+    {
+     "w": "Elsgårdet",
+     "start": 0.64,
+     "end": 1.64,
+     "p": 0.366
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:15 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m14.take1/D1.157.wav"
+  },
+  "e28645acadb92d615aa81cf307205d7edf1984506d56359bb20524b1310cc5cb:small.en": {
+   "text": "Kid, your friend doesn't say much. He's shy. I like him already.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.874
+    },
+    {
+     "w": "your",
+     "start": 0.74,
+     "end": 0.98,
+     "p": 0.972
+    },
+    {
+     "w": "friend",
+     "start": 0.98,
+     "end": 1.26,
+     "p": 0.995
+    },
+    {
+     "w": "doesn't",
+     "start": 1.26,
+     "end": 1.62,
+     "p": 0.99
+    },
+    {
+     "w": "say",
+     "start": 1.62,
+     "end": 1.92,
+     "p": 0.998
+    },
+    {
+     "w": "much.",
+     "start": 1.92,
+     "end": 2.24,
+     "p": 0.999
+    },
+    {
+     "w": "He's",
+     "start": 2.62,
+     "end": 2.88,
+     "p": 0.978
+    },
+    {
+     "w": "shy.",
+     "start": 2.88,
+     "end": 3.18,
+     "p": 0.99
+    },
+    {
+     "w": "I",
+     "start": 3.68,
+     "end": 3.9,
+     "p": 0.984
+    },
+    {
+     "w": "like",
+     "start": 3.9,
+     "end": 4.16,
+     "p": 0.996
+    },
+    {
+     "w": "him",
+     "start": 4.16,
+     "end": 4.34,
+     "p": 0.931
+    },
+    {
+     "w": "already.",
+     "start": 4.34,
+     "end": 4.78,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:16 AM MT",
+   "file": "audio/voice/source/rest.D1.m03.take1.wav"
+  },
+  "0f02f6f3db474995d902430e903453902f15d5ff1959ab486bf0ecf630861d74:small.en": {
+   "text": "Kid, your friend doesn't say much.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.788
+    },
+    {
+     "w": "your",
+     "start": 0.72,
+     "end": 0.92,
+     "p": 0.974
+    },
+    {
+     "w": "friend",
+     "start": 0.92,
+     "end": 1.2,
+     "p": 0.995
+    },
+    {
+     "w": "doesn't",
+     "start": 1.2,
+     "end": 1.62,
+     "p": 0.992
+    },
+    {
+     "w": "say",
+     "start": 1.62,
+     "end": 1.86,
+     "p": 0.998
+    },
+    {
+     "w": "much.",
+     "start": 1.86,
+     "end": 2.16,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:16 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m03.take1/D1.08.wav"
+  },
+  "69d5f6d9077ca3a226b4ff5b75d1ccff047028e717b626bca9b5a9087f6cb560:small.en": {
+   "text": "He's shy.",
+   "words": [
+    {
+     "w": "He's",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.934
+    },
+    {
+     "w": "shy.",
+     "start": 0.34,
+     "end": 0.62,
+     "p": 0.914
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:16 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m03.take1/D1.09.wav"
+  },
+  "06bc04c5ee31a1f7a0f893de6182b038f5e6dcb4d39ac3b2031656f17b98eed9:small.en": {
+   "text": "I like him already.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.909
+    },
+    {
+     "w": "like",
+     "start": 0.26,
+     "end": 0.5,
+     "p": 0.99
+    },
+    {
+     "w": "him",
+     "start": 0.5,
+     "end": 0.7,
+     "p": 0.299
+    },
+    {
+     "w": "already.",
+     "start": 0.7,
+     "end": 1.12,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:16 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m03.take1/D1.10.wav"
+  },
+  "dd1169a18263750f86c0fae26381ee36dd54fc01dfd1eba370a86f7a74362c50:small.en": {
+   "text": "At my table, we look at our own cards, mostly.",
+   "words": [
+    {
+     "w": "At",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.945
+    },
+    {
+     "w": "my",
+     "start": 0.24,
+     "end": 0.52,
+     "p": 0.98
+    },
+    {
+     "w": "table,",
+     "start": 0.52,
+     "end": 0.96,
+     "p": 0.998
+    },
+    {
+     "w": "we",
+     "start": 1.1,
+     "end": 1.3,
+     "p": 0.996
+    },
+    {
+     "w": "look",
+     "start": 1.3,
+     "end": 1.5,
+     "p": 0.997
+    },
+    {
+     "w": "at",
+     "start": 1.5,
+     "end": 1.64,
+     "p": 0.997
+    },
+    {
+     "w": "our",
+     "start": 1.64,
+     "end": 1.86,
+     "p": 0.997
+    },
+    {
+     "w": "own",
+     "start": 1.86,
+     "end": 2.14,
+     "p": 0.937
+    },
+    {
+     "w": "cards,",
+     "start": 2.14,
+     "end": 2.72,
+     "p": 0.998
+    },
+    {
+     "w": "mostly.",
+     "start": 3.22,
+     "end": 3.58,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:17 AM MT",
+   "file": "audio/voice/source/B8.10.take1.wav"
+  },
+  "605eb8747039dd80f849048e129b64e741d093ee2505df9e57ecc8e96abf7e32:small.en": {
+   "text": "At my table, we look at our own cards, mostly.",
+   "words": [
+    {
+     "w": "At",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.946
+    },
+    {
+     "w": "my",
+     "start": 0.18,
+     "end": 0.46,
+     "p": 0.985
+    },
+    {
+     "w": "table,",
+     "start": 0.46,
+     "end": 0.9,
+     "p": 0.998
+    },
+    {
+     "w": "we",
+     "start": 1.08,
+     "end": 1.24,
+     "p": 0.996
+    },
+    {
+     "w": "look",
+     "start": 1.24,
+     "end": 1.44,
+     "p": 0.997
+    },
+    {
+     "w": "at",
+     "start": 1.44,
+     "end": 1.6,
+     "p": 0.997
+    },
+    {
+     "w": "our",
+     "start": 1.6,
+     "end": 1.8,
+     "p": 0.996
+    },
+    {
+     "w": "own",
+     "start": 1.8,
+     "end": 2.08,
+     "p": 0.943
+    },
+    {
+     "w": "cards,",
+     "start": 2.08,
+     "end": 2.68,
+     "p": 0.998
+    },
+    {
+     "w": "mostly.",
+     "start": 3.14,
+     "end": 3.5,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:17 AM MT",
+   "file": "out/work/sound/rest-cuts/B8.10.take1/B8.10.wav"
+  },
+  "ce23da7da05c054321b745409e2e62c059787556276e0145c082bad86e5c6259:small.en": {
+   "text": "Nobody move. Nobody breathe. Look at these cards.",
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.94
+    },
+    {
+     "w": "move.",
+     "start": 0.48,
+     "end": 0.9,
+     "p": 0.986
+    },
+    {
+     "w": "Nobody",
+     "start": 1.76,
+     "end": 1.76,
+     "p": 0.998
+    },
+    {
+     "w": "breathe.",
+     "start": 1.76,
+     "end": 2.22,
+     "p": 0.928
+    },
+    {
+     "w": "Look",
+     "start": 2.98,
+     "end": 3.14,
+     "p": 0.99
+    },
+    {
+     "w": "at",
+     "start": 3.14,
+     "end": 3.3,
+     "p": 0.997
+    },
+    {
+     "w": "these",
+     "start": 3.3,
+     "end": 3.5,
+     "p": 0.99
+    },
+    {
+     "w": "cards.",
+     "start": 3.5,
+     "end": 3.9,
+     "p": 0.701
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:18 AM MT",
+   "file": "audio/voice/source/A9.36.take1.wav"
+  },
+  "fd8e21af4699b50b2169fcc6bd9cae95decaa7f2eca1d23fbf333fb15f6f2a47:small.en": {
+   "text": "Nobody move. Nobody breathe. Look at these cards.",
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.934
+    },
+    {
+     "w": "move.",
+     "start": 0.48,
+     "end": 0.9,
+     "p": 0.984
+    },
+    {
+     "w": "Nobody",
+     "start": 1.76,
+     "end": 1.76,
+     "p": 0.998
+    },
+    {
+     "w": "breathe.",
+     "start": 1.76,
+     "end": 2.22,
+     "p": 0.936
+    },
+    {
+     "w": "Look",
+     "start": 2.98,
+     "end": 3.14,
+     "p": 0.992
+    },
+    {
+     "w": "at",
+     "start": 3.14,
+     "end": 3.3,
+     "p": 0.997
+    },
+    {
+     "w": "these",
+     "start": 3.3,
+     "end": 3.5,
+     "p": 0.99
+    },
+    {
+     "w": "cards.",
+     "start": 3.5,
+     "end": 3.9,
+     "p": 0.649
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:18 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.36.take1/A9.36.wav"
+  },
+  "58a148f97ce37aad527fa753d626eb9e0e6c77c61d8934155b9ba52e21e74859:small.en": {
+   "text": "Dr. says I gotta quit the cigars. What'd you tell him? I told him I'd quit the doctor!",
+   "words": [
+    {
+     "w": "Dr.",
+     "start": 1.12,
+     "end": 1.68,
+     "p": 0.062
+    },
+    {
+     "w": "says",
+     "start": 2.1,
+     "end": 2.1,
+     "p": 0.796
+    },
+    {
+     "w": "I",
+     "start": 2.1,
+     "end": 2.3,
+     "p": 0.929
+    },
+    {
+     "w": "gotta",
+     "start": 2.3,
+     "end": 2.46,
+     "p": 0.664
+    },
+    {
+     "w": "quit",
+     "start": 2.46,
+     "end": 2.78,
+     "p": 0.993
+    },
+    {
+     "w": "the",
+     "start": 2.78,
+     "end": 2.98,
+     "p": 0.992
+    },
+    {
+     "w": "cigars.",
+     "start": 2.98,
+     "end": 3.5,
+     "p": 0.991
+    },
+    {
+     "w": "What'd",
+     "start": 4.12,
+     "end": 4.34,
+     "p": 0.808
+    },
+    {
+     "w": "you",
+     "start": 4.34,
+     "end": 4.44,
+     "p": 0.911
+    },
+    {
+     "w": "tell",
+     "start": 4.44,
+     "end": 4.7,
+     "p": 0.998
+    },
+    {
+     "w": "him?",
+     "start": 4.7,
+     "end": 4.88,
+     "p": 0.811
+    },
+    {
+     "w": "I",
+     "start": 5.44,
+     "end": 5.5,
+     "p": 0.991
+    },
+    {
+     "w": "told",
+     "start": 5.5,
+     "end": 5.78,
+     "p": 0.931
+    },
+    {
+     "w": "him",
+     "start": 5.78,
+     "end": 6.02,
+     "p": 0.981
+    },
+    {
+     "w": "I'd",
+     "start": 6.02,
+     "end": 6.28,
+     "p": 0.599
+    },
+    {
+     "w": "quit",
+     "start": 6.28,
+     "end": 6.56,
+     "p": 0.995
+    },
+    {
+     "w": "the",
+     "start": 6.56,
+     "end": 6.86,
+     "p": 0.992
+    },
+    {
+     "w": "doctor!",
+     "start": 6.86,
+     "end": 7.32,
+     "p": 0.955
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:19 AM MT",
+   "file": "audio/voice/source/rest.D1.m02.take1.wav"
+  },
+  "58a148f97ce37aad527fa753d626eb9e0e6c77c61d8934155b9ba52e21e74859:medium.en": {
+   "text": "Mmm. Doctor says I gotta quit the cigars. What'd you tell him? I told him I quit the doctor!",
+   "words": [
+    {
+     "w": "Mmm.",
+     "start": 0,
+     "end": 0.94,
+     "p": 0.478
+    },
+    {
+     "w": "Doctor",
+     "start": 1.6,
+     "end": 1.82,
+     "p": 0.926
+    },
+    {
+     "w": "says",
+     "start": 1.82,
+     "end": 2.14,
+     "p": 0.985
+    },
+    {
+     "w": "I",
+     "start": 2.14,
+     "end": 2.34,
+     "p": 0.979
+    },
+    {
+     "w": "gotta",
+     "start": 2.34,
+     "end": 2.5,
+     "p": 0.827
+    },
+    {
+     "w": "quit",
+     "start": 2.5,
+     "end": 2.8,
+     "p": 0.995
+    },
+    {
+     "w": "the",
+     "start": 2.8,
+     "end": 3.02,
+     "p": 0.998
+    },
+    {
+     "w": "cigars.",
+     "start": 3.02,
+     "end": 3.66,
+     "p": 0.993
+    },
+    {
+     "w": "What'd",
+     "start": 4.2,
+     "end": 4.38,
+     "p": 0.885
+    },
+    {
+     "w": "you",
+     "start": 4.38,
+     "end": 4.46,
+     "p": 0.844
+    },
+    {
+     "w": "tell",
+     "start": 4.46,
+     "end": 4.74,
+     "p": 0.999
+    },
+    {
+     "w": "him?",
+     "start": 4.74,
+     "end": 4.92,
+     "p": 0.743
+    },
+    {
+     "w": "I",
+     "start": 5.32,
+     "end": 5.5,
+     "p": 0.993
+    },
+    {
+     "w": "told",
+     "start": 5.5,
+     "end": 5.8,
+     "p": 0.984
+    },
+    {
+     "w": "him",
+     "start": 5.8,
+     "end": 6.04,
+     "p": 0.977
+    },
+    {
+     "w": "I",
+     "start": 6.04,
+     "end": 6.22,
+     "p": 0.978
+    },
+    {
+     "w": "quit",
+     "start": 6.22,
+     "end": 6.6,
+     "p": 0.93
+    },
+    {
+     "w": "the",
+     "start": 6.6,
+     "end": 6.9,
+     "p": 0.994
+    },
+    {
+     "w": "doctor!",
+     "start": 6.9,
+     "end": 7.4,
+     "p": 0.944
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:19 AM MT",
+   "file": "audio/voice/source/rest.D1.m02.take1.wav"
+  },
+  "710eac970f112b8c2dd4196d46c84426a673b976c34877b3b91fc023611d8773:small.en": {
+   "text": "Dr. says I gotta quit the cigars.",
+   "words": [
+    {
+     "w": "Dr.",
+     "start": 1.16,
+     "end": 1.64,
+     "p": 0.043
+    },
+    {
+     "w": "says",
+     "start": 1.88,
+     "end": 2.08,
+     "p": 0.924
+    },
+    {
+     "w": "I",
+     "start": 2.08,
+     "end": 2.28,
+     "p": 0.941
+    },
+    {
+     "w": "gotta",
+     "start": 2.28,
+     "end": 2.42,
+     "p": 0.629
+    },
+    {
+     "w": "quit",
+     "start": 2.42,
+     "end": 2.76,
+     "p": 0.993
+    },
+    {
+     "w": "the",
+     "start": 2.76,
+     "end": 2.96,
+     "p": 0.992
+    },
+    {
+     "w": "cigars.",
+     "start": 2.96,
+     "end": 3.42,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:19 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m02.take1/D1.05.wav"
+  },
+  "9d0866517b87580389707ef6d54b9b15b339201df9d18a2fabdc9eb3ca0e6e75:small.en": {
+   "text": "What'd you tell him?",
+   "words": [
+    {
+     "w": "What'd",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.722
+    },
+    {
+     "w": "you",
+     "start": 0.26,
+     "end": 0.36,
+     "p": 0.773
+    },
+    {
+     "w": "tell",
+     "start": 0.36,
+     "end": 0.6,
+     "p": 0.997
+    },
+    {
+     "w": "him?",
+     "start": 0.6,
+     "end": 0.8,
+     "p": 0.54
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:19 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m02.take1/D1.06.wav"
+  },
+  "0be13c75e005ed6551d3d94abe573f7b3a915eca3802a0feaa8a1fa1a8b34d0b:small.en": {
+   "text": "I told him I quit the doctor!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.906
+    },
+    {
+     "w": "told",
+     "start": 0.26,
+     "end": 0.52,
+     "p": 0.922
+    },
+    {
+     "w": "him",
+     "start": 0.52,
+     "end": 0.76,
+     "p": 0.856
+    },
+    {
+     "w": "I",
+     "start": 0.76,
+     "end": 0.96,
+     "p": 0.952
+    },
+    {
+     "w": "quit",
+     "start": 0.96,
+     "end": 1.3,
+     "p": 0.78
+    },
+    {
+     "w": "the",
+     "start": 1.3,
+     "end": 1.56,
+     "p": 0.991
+    },
+    {
+     "w": "doctor!",
+     "start": 1.56,
+     "end": 1.9,
+     "p": 0.948
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:19 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m02.take1/D1.07.wav"
+  },
+  "c12953f8c6efa9275e7e56b5dfd8645c459d1a21927462e474fcbb96b54b22d3:small.en": {
+   "text": "Hahahaha",
+   "words": [
+    {
+     "w": "Hahahaha",
+     "start": 0,
+     "end": 0.74,
+     "p": 0.41
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:19 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m02.take1/D1.r02.wav"
+  },
+  "710eac970f112b8c2dd4196d46c84426a673b976c34877b3b91fc023611d8773:medium.en": {
+   "text": "Mmm. Doctor says I gotta quit the cigars.",
+   "words": [
+    {
+     "w": "Mmm.",
+     "start": 0,
+     "end": 0.88,
+     "p": 0.464
+    },
+    {
+     "w": "Doctor",
+     "start": 1.58,
+     "end": 1.8,
+     "p": 0.922
+    },
+    {
+     "w": "says",
+     "start": 1.8,
+     "end": 2.12,
+     "p": 0.984
+    },
+    {
+     "w": "I",
+     "start": 2.12,
+     "end": 2.32,
+     "p": 0.987
+    },
+    {
+     "w": "gotta",
+     "start": 2.32,
+     "end": 2.5,
+     "p": 0.815
+    },
+    {
+     "w": "quit",
+     "start": 2.5,
+     "end": 2.78,
+     "p": 0.992
+    },
+    {
+     "w": "the",
+     "start": 2.78,
+     "end": 3,
+     "p": 0.998
+    },
+    {
+     "w": "cigars.",
+     "start": 3,
+     "end": 3.46,
+     "p": 0.993
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:20 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m02.take1/D1.05.wav"
+  },
+  "9bbdd697189d5ed7b3780723431a4d873446dd9907e20a723db3efd6d9cdc17a:small.en": {
+   "text": "That's the good stuff. Well, that's the stuff.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.917
+    },
+    {
+     "w": "the",
+     "start": 0.44,
+     "end": 0.58,
+     "p": 0.995
+    },
+    {
+     "w": "good",
+     "start": 0.58,
+     "end": 0.88,
+     "p": 0.967
+    },
+    {
+     "w": "stuff.",
+     "start": 0.88,
+     "end": 1.32,
+     "p": 1
+    },
+    {
+     "w": "Well,",
+     "start": 1.88,
+     "end": 2.04,
+     "p": 0.703
+    },
+    {
+     "w": "that's",
+     "start": 2.44,
+     "end": 2.78,
+     "p": 0.992
+    },
+    {
+     "w": "the",
+     "start": 2.78,
+     "end": 2.9,
+     "p": 0.996
+    },
+    {
+     "w": "stuff.",
+     "start": 2.9,
+     "end": 3.26,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:21 AM MT",
+   "file": "audio/voice/source/C1.01.take1.wav"
+  },
+  "e410046797f3c8b09a0a2ebc38f38057e8a1595199a6b09c4a83ddc0f23c84fb:small.en": {
+   "text": "That's the good stuff. Well, that's the stuff.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.915
+    },
+    {
+     "w": "the",
+     "start": 0.44,
+     "end": 0.58,
+     "p": 0.994
+    },
+    {
+     "w": "good",
+     "start": 0.58,
+     "end": 0.88,
+     "p": 0.964
+    },
+    {
+     "w": "stuff.",
+     "start": 0.88,
+     "end": 1.32,
+     "p": 0.999
+    },
+    {
+     "w": "Well,",
+     "start": 1.88,
+     "end": 2.04,
+     "p": 0.622
+    },
+    {
+     "w": "that's",
+     "start": 2.44,
+     "end": 2.78,
+     "p": 0.991
+    },
+    {
+     "w": "the",
+     "start": 2.78,
+     "end": 2.9,
+     "p": 0.997
+    },
+    {
+     "w": "stuff.",
+     "start": 2.9,
+     "end": 3.26,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:21 AM MT",
+   "file": "out/work/sound/rest-cuts/C1.01.take1/C1.01.wav"
+  },
+  "21e4571e06e64b0d665b7db9f0158863522231f4791917e14ae91c6812c3ae8e:small.en": {
+   "text": "You want a staring contest? I blink for nobody.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.849
+    },
+    {
+     "w": "want",
+     "start": 0.28,
+     "end": 0.46,
+     "p": 0.824
+    },
+    {
+     "w": "a",
+     "start": 0.46,
+     "end": 0.58,
+     "p": 0.99
+    },
+    {
+     "w": "staring",
+     "start": 0.58,
+     "end": 0.94,
+     "p": 0.966
+    },
+    {
+     "w": "contest?",
+     "start": 0.94,
+     "end": 1.5,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 2.18,
+     "end": 2.36,
+     "p": 0.995
+    },
+    {
+     "w": "blink",
+     "start": 2.36,
+     "end": 2.62,
+     "p": 0.968
+    },
+    {
+     "w": "for",
+     "start": 2.62,
+     "end": 2.88,
+     "p": 0.99
+    },
+    {
+     "w": "nobody.",
+     "start": 2.88,
+     "end": 3.28,
+     "p": 0.953
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:22 AM MT",
+   "file": "audio/voice/source/C11.04.take1.wav"
+  },
+  "d10aaafffdce36e3017dcd3a2c43badebd69293a69d7fe3b6265f2e3f679e218:small.en": {
+   "text": "You want a staring contest? I blink for nobody.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.14,
+     "p": 0.88
+    },
+    {
+     "w": "want",
+     "start": 0.14,
+     "end": 0.3,
+     "p": 0.85
+    },
+    {
+     "w": "a",
+     "start": 0.3,
+     "end": 0.42,
+     "p": 0.994
+    },
+    {
+     "w": "staring",
+     "start": 0.42,
+     "end": 0.8,
+     "p": 0.968
+    },
+    {
+     "w": "contest?",
+     "start": 0.8,
+     "end": 1.34,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 2.04,
+     "end": 2.2,
+     "p": 0.997
+    },
+    {
+     "w": "blink",
+     "start": 2.2,
+     "end": 2.46,
+     "p": 0.974
+    },
+    {
+     "w": "for",
+     "start": 2.46,
+     "end": 2.72,
+     "p": 0.995
+    },
+    {
+     "w": "nobody.",
+     "start": 2.72,
+     "end": 3.12,
+     "p": 0.963
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:22 AM MT",
+   "file": "out/work/sound/rest-cuts/C11.04.take1/C11.04.wav"
+  },
+  "b9a875ae5c63be3c1f549c2d26415da79cfa3b83197219996e4f895b9a0b65bd:small.en": {
+   "text": "Vince, what do you actually do? Consulting who? People who ask too many questions.",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.896
+    },
+    {
+     "w": "what",
+     "start": 0.74,
+     "end": 1.14,
+     "p": 0.962
+    },
+    {
+     "w": "do",
+     "start": 1.14,
+     "end": 1.24,
+     "p": 0.917
+    },
+    {
+     "w": "you",
+     "start": 1.24,
+     "end": 1.38,
+     "p": 0.998
+    },
+    {
+     "w": "actually",
+     "start": 1.38,
+     "end": 1.72,
+     "p": 0.997
+    },
+    {
+     "w": "do?",
+     "start": 1.72,
+     "end": 2.24,
+     "p": 0.992
+    },
+    {
+     "w": "Consulting",
+     "start": 4.68,
+     "end": 5.08,
+     "p": 0.949
+    },
+    {
+     "w": "who?",
+     "start": 5.08,
+     "end": 5.68,
+     "p": 0.97
+    },
+    {
+     "w": "People",
+     "start": 6.08,
+     "end": 6.5,
+     "p": 0.975
+    },
+    {
+     "w": "who",
+     "start": 6.5,
+     "end": 6.8,
+     "p": 0.99
+    },
+    {
+     "w": "ask",
+     "start": 6.8,
+     "end": 7.16,
+     "p": 0.985
+    },
+    {
+     "w": "too",
+     "start": 7.16,
+     "end": 7.5,
+     "p": 0.992
+    },
+    {
+     "w": "many",
+     "start": 7.5,
+     "end": 7.8,
+     "p": 0.999
+    },
+    {
+     "w": "questions.",
+     "start": 7.8,
+     "end": 8.42,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:23 AM MT",
+   "file": "audio/voice/source/rest.D1.m05.take1.wav"
+  },
+  "b9a875ae5c63be3c1f549c2d26415da79cfa3b83197219996e4f895b9a0b65bd:medium.en": {
+   "text": "Vince, what do you actually do? Consulting. Consulting who? People who ask too many questions.",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.952
+    },
+    {
+     "w": "what",
+     "start": 1.04,
+     "end": 1.14,
+     "p": 0.973
+    },
+    {
+     "w": "do",
+     "start": 1.14,
+     "end": 1.24,
+     "p": 0.989
+    },
+    {
+     "w": "you",
+     "start": 1.24,
+     "end": 1.4,
+     "p": 0.999
+    },
+    {
+     "w": "actually",
+     "start": 1.4,
+     "end": 1.78,
+     "p": 0.998
+    },
+    {
+     "w": "do?",
+     "start": 1.78,
+     "end": 2.32,
+     "p": 0.997
+    },
+    {
+     "w": "Consulting.",
+     "start": 3.42,
+     "end": 3.98,
+     "p": 0.864
+    },
+    {
+     "w": "Consulting",
+     "start": 4.62,
+     "end": 5.22,
+     "p": 0.978
+    },
+    {
+     "w": "who?",
+     "start": 5.22,
+     "end": 5.64,
+     "p": 0.942
+    },
+    {
+     "w": "People",
+     "start": 6.14,
+     "end": 6.5,
+     "p": 0.986
+    },
+    {
+     "w": "who",
+     "start": 6.5,
+     "end": 6.88,
+     "p": 0.996
+    },
+    {
+     "w": "ask",
+     "start": 6.88,
+     "end": 7.22,
+     "p": 0.995
+    },
+    {
+     "w": "too",
+     "start": 7.22,
+     "end": 7.52,
+     "p": 0.994
+    },
+    {
+     "w": "many",
+     "start": 7.52,
+     "end": 7.84,
+     "p": 0.999
+    },
+    {
+     "w": "questions.",
+     "start": 7.84,
+     "end": 8.46,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:23 AM MT",
+   "file": "audio/voice/source/rest.D1.m05.take1.wav"
+  },
+  "98d3eaef1544cd99ccf3ff967b98177d291706c61b750f2b23aa9b21a98662d6:small.en": {
+   "text": "Vince, what do you actually do?",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.919
+    },
+    {
+     "w": "what",
+     "start": 0.74,
+     "end": 1.14,
+     "p": 0.982
+    },
+    {
+     "w": "do",
+     "start": 1.14,
+     "end": 1.24,
+     "p": 0.961
+    },
+    {
+     "w": "you",
+     "start": 1.24,
+     "end": 1.38,
+     "p": 0.999
+    },
+    {
+     "w": "actually",
+     "start": 1.38,
+     "end": 1.72,
+     "p": 0.999
+    },
+    {
+     "w": "do?",
+     "start": 1.72,
+     "end": 2.2,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:23 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m05.take1/D1.15.wav"
+  },
+  "26f28368fc67f8c64e879c1ea8a3d66ecd51ff812f7c40f4648677d1c08a5b71:small.en": {
+   "text": "Consulting.",
+   "words": [
+    {
+     "w": "Consulting.",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.653
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:23 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m05.take1/D1.16.wav"
+  },
+  "d106cc2647f51174abfd0f7729aad98c3d2ce36eb988079440c9dc6555e4e906:small.en": {
+   "text": "Consulting who?",
+   "words": [
+    {
+     "w": "Consulting",
+     "start": 0,
+     "end": 0.7,
+     "p": 0.464
+    },
+    {
+     "w": "who?",
+     "start": 0.7,
+     "end": 1.18,
+     "p": 0.876
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:23 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m05.take1/D1.17.wav"
+  },
+  "082fa2dedaff9aea821273612d578aa3ff2e2bc9fe47c95d56f1d22728508d62:small.en": {
+   "text": "people who ask too many questions.",
+   "words": [
+    {
+     "w": "people",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.355
+    },
+    {
+     "w": "who",
+     "start": 0.42,
+     "end": 0.76,
+     "p": 0.992
+    },
+    {
+     "w": "ask",
+     "start": 0.76,
+     "end": 1.08,
+     "p": 0.981
+    },
+    {
+     "w": "too",
+     "start": 1.08,
+     "end": 1.42,
+     "p": 0.993
+    },
+    {
+     "w": "many",
+     "start": 1.42,
+     "end": 1.72,
+     "p": 0.998
+    },
+    {
+     "w": "questions.",
+     "start": 1.72,
+     "end": 2.34,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:23 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m05.take1/D1.18.wav"
+  },
+  "d3579244123f1110a2f22a95deb8c613150b19f54f8ca22d085f893a8edb905a:small.en": {
+   "text": "Flush beats a straight. Saved you some time.",
+   "words": [
+    {
+     "w": "Flush",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.844
+    },
+    {
+     "w": "beats",
+     "start": 0.4,
+     "end": 0.64,
+     "p": 0.624
+    },
+    {
+     "w": "a",
+     "start": 0.64,
+     "end": 0.8,
+     "p": 0.399
+    },
+    {
+     "w": "straight.",
+     "start": 0.8,
+     "end": 1.14,
+     "p": 0.933
+    },
+    {
+     "w": "Saved",
+     "start": 1.74,
+     "end": 1.96,
+     "p": 0.943
+    },
+    {
+     "w": "you",
+     "start": 1.96,
+     "end": 2.04,
+     "p": 0.909
+    },
+    {
+     "w": "some",
+     "start": 2.04,
+     "end": 2.2,
+     "p": 0.993
+    },
+    {
+     "w": "time.",
+     "start": 2.2,
+     "end": 2.5,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:24 AM MT",
+   "file": "audio/voice/source/B11.02.take1.wav"
+  },
+  "597c4fb89702daf8bfcd24d4121a1dc2eb47207f6f53f0fd0b349ecf9e07a518:small.en": {
+   "text": "Flush beats a straight, saved you some time.",
+   "words": [
+    {
+     "w": "Flush",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.874
+    },
+    {
+     "w": "beats",
+     "start": 0.38,
+     "end": 0.6,
+     "p": 0.474
+    },
+    {
+     "w": "a",
+     "start": 0.6,
+     "end": 0.76,
+     "p": 0.482
+    },
+    {
+     "w": "straight,",
+     "start": 0.76,
+     "end": 1.1,
+     "p": 0.939
+    },
+    {
+     "w": "saved",
+     "start": 1.54,
+     "end": 1.82,
+     "p": 0.958
+    },
+    {
+     "w": "you",
+     "start": 1.82,
+     "end": 2.02,
+     "p": 0.938
+    },
+    {
+     "w": "some",
+     "start": 2.02,
+     "end": 2.16,
+     "p": 0.988
+    },
+    {
+     "w": "time.",
+     "start": 2.16,
+     "end": 2.48,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:24 AM MT",
+   "file": "out/work/sound/rest-cuts/B11.02.take1/B11.02.wav"
+  },
+  "df43a58e5b86f1361a783673ad2a49ad9e776b0b5b6fc56b72e89401ffc8b944:small.en": {
+   "text": "Those are for paying customers. Go ahead.",
+   "words": [
+    {
+     "w": "Those",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.855
+    },
+    {
+     "w": "are",
+     "start": 0.36,
+     "end": 0.62,
+     "p": 0.99
+    },
+    {
+     "w": "for",
+     "start": 0.62,
+     "end": 0.82,
+     "p": 0.999
+    },
+    {
+     "w": "paying",
+     "start": 0.82,
+     "end": 1.2,
+     "p": 0.989
+    },
+    {
+     "w": "customers.",
+     "start": 1.2,
+     "end": 1.9,
+     "p": 0.995
+    },
+    {
+     "w": "Go",
+     "start": 3.18,
+     "end": 3.6,
+     "p": 0.854
+    },
+    {
+     "w": "ahead.",
+     "start": 3.6,
+     "end": 3.94,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:25 AM MT",
+   "file": "audio/voice/source/C4.03.take1.wav"
+  },
+  "a4ad7cdb737fe2a520828efd7cfac126e98cc1273debc39fffc96131ee3ee1f1:small.en": {
+   "text": "Those are for paying customers. Go ahead.",
+   "words": [
+    {
+     "w": "Those",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.781
+    },
+    {
+     "w": "are",
+     "start": 0.3,
+     "end": 0.56,
+     "p": 0.991
+    },
+    {
+     "w": "for",
+     "start": 0.56,
+     "end": 0.76,
+     "p": 0.999
+    },
+    {
+     "w": "paying",
+     "start": 0.76,
+     "end": 1.14,
+     "p": 0.99
+    },
+    {
+     "w": "customers.",
+     "start": 1.14,
+     "end": 1.84,
+     "p": 0.995
+    },
+    {
+     "w": "Go",
+     "start": 2.9,
+     "end": 3.54,
+     "p": 0.791
+    },
+    {
+     "w": "ahead.",
+     "start": 3.54,
+     "end": 3.86,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:25 AM MT",
+   "file": "out/work/sound/rest-cuts/C4.03.take1/C4.03.wav"
+  },
+  "b468ab78d5ba3de950025097f0748f7ef29e515df70fe3fba5f32f4613c0516a:small.en": {
+   "text": "Do the peanut thing again. I want to see Vince laugh. I didn't laugh.",
+   "words": [
+    {
+     "w": "Do",
+     "start": 0.86,
+     "end": 1.38,
+     "p": 0.2
+    },
+    {
+     "w": "the",
+     "start": 1.38,
+     "end": 1.54,
+     "p": 0.992
+    },
+    {
+     "w": "peanut",
+     "start": 1.54,
+     "end": 1.84,
+     "p": 0.846
+    },
+    {
+     "w": "thing",
+     "start": 1.84,
+     "end": 2.1,
+     "p": 0.983
+    },
+    {
+     "w": "again.",
+     "start": 2.1,
+     "end": 2.38,
+     "p": 0.994
+    },
+    {
+     "w": "I",
+     "start": 2.82,
+     "end": 2.84,
+     "p": 0.991
+    },
+    {
+     "w": "want",
+     "start": 2.84,
+     "end": 2.98,
+     "p": 0.519
+    },
+    {
+     "w": "to",
+     "start": 2.98,
+     "end": 3.08,
+     "p": 0.998
+    },
+    {
+     "w": "see",
+     "start": 3.08,
+     "end": 3.24,
+     "p": 0.999
+    },
+    {
+     "w": "Vince",
+     "start": 3.24,
+     "end": 3.44,
+     "p": 0.979
+    },
+    {
+     "w": "laugh.",
+     "start": 3.44,
+     "end": 3.84,
+     "p": 0.983
+    },
+    {
+     "w": "I",
+     "start": 4.36,
+     "end": 4.38,
+     "p": 0.973
+    },
+    {
+     "w": "didn't",
+     "start": 4.38,
+     "end": 4.72,
+     "p": 0.997
+    },
+    {
+     "w": "laugh.",
+     "start": 4.72,
+     "end": 4.98,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:27 AM MT",
+   "file": "audio/voice/source/rest.E5.m03.take1.wav"
+  },
+  "a578433750e9b74e329d6b8d16e575538df23f78421717f94d99a70523bf5fa9:small.en": {
+   "text": "Do the peanut thing again. I want to see Vince laugh.",
+   "words": [
+    {
+     "w": "Do",
+     "start": 0.84,
+     "end": 1.36,
+     "p": 0.257
+    },
+    {
+     "w": "the",
+     "start": 1.36,
+     "end": 1.52,
+     "p": 0.992
+    },
+    {
+     "w": "peanut",
+     "start": 1.52,
+     "end": 1.82,
+     "p": 0.834
+    },
+    {
+     "w": "thing",
+     "start": 1.82,
+     "end": 2.08,
+     "p": 0.987
+    },
+    {
+     "w": "again.",
+     "start": 2.08,
+     "end": 2.36,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 2.82,
+     "end": 2.82,
+     "p": 0.991
+    },
+    {
+     "w": "want",
+     "start": 2.82,
+     "end": 2.96,
+     "p": 0.586
+    },
+    {
+     "w": "to",
+     "start": 2.96,
+     "end": 3.08,
+     "p": 0.998
+    },
+    {
+     "w": "see",
+     "start": 3.08,
+     "end": 3.22,
+     "p": 0.999
+    },
+    {
+     "w": "Vince",
+     "start": 3.22,
+     "end": 3.4,
+     "p": 0.983
+    },
+    {
+     "w": "laugh.",
+     "start": 3.4,
+     "end": 3.8,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E5.m03.take1/E5.08.wav"
+  },
+  "5b7bc5ce4ad95f09e8096d05286c7caf36c73c187cc5b52c98fa6871360723bc:small.en": {
+   "text": "I didn't laugh.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.917
+    },
+    {
+     "w": "didn't",
+     "start": 0.2,
+     "end": 0.52,
+     "p": 0.989
+    },
+    {
+     "w": "laugh.",
+     "start": 0.52,
+     "end": 0.8,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:27 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.E5.m03.take1/E5.09.wav"
+  },
+  "51219815fbe783a9a38889b07367120cad58ab5155e445e2f04290521254d153:small.en": {
+   "text": "Straight, five in a row, like ducks.",
+   "words": [
+    {
+     "w": "Straight,",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.84
+    },
+    {
+     "w": "five",
+     "start": 1.08,
+     "end": 1.4,
+     "p": 0.811
+    },
+    {
+     "w": "in",
+     "start": 1.4,
+     "end": 1.58,
+     "p": 0.967
+    },
+    {
+     "w": "a",
+     "start": 1.58,
+     "end": 1.66,
+     "p": 0.998
+    },
+    {
+     "w": "row,",
+     "start": 1.66,
+     "end": 2,
+     "p": 1
+    },
+    {
+     "w": "like",
+     "start": 2.22,
+     "end": 2.48,
+     "p": 0.997
+    },
+    {
+     "w": "ducks.",
+     "start": 2.48,
+     "end": 2.92,
+     "p": 0.961
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:28 AM MT",
+   "file": "audio/voice/source/A9.25.take1.wav"
+  },
+  "c07044dc3b69bfbb5bdb9974f8f14ba92bf09ba643aac17c248e9d5409f098bc:small.en": {
+   "text": "Straight five in a row like ducks",
+   "words": [
+    {
+     "w": "Straight",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.836
+    },
+    {
+     "w": "five",
+     "start": 0.6,
+     "end": 1.38,
+     "p": 0.101
+    },
+    {
+     "w": "in",
+     "start": 1.38,
+     "end": 1.54,
+     "p": 0.946
+    },
+    {
+     "w": "a",
+     "start": 1.54,
+     "end": 1.64,
+     "p": 0.999
+    },
+    {
+     "w": "row",
+     "start": 1.64,
+     "end": 1.98,
+     "p": 0.999
+    },
+    {
+     "w": "like",
+     "start": 1.98,
+     "end": 2.44,
+     "p": 0.863
+    },
+    {
+     "w": "ducks",
+     "start": 2.44,
+     "end": 2.9,
+     "p": 0.941
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:28 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.25.take1/A9.25.wav"
+  },
+  "34d39224835dcd0c882163837bebff005aae80899234f8990a119fac3c1d2058:small.en": {
+   "text": "Whatever happened to Lou? He used to sit right there. Lou moved to Florida. Suddenly. Very suddenly.",
+   "words": [
+    {
+     "w": "Whatever",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.604
+    },
+    {
+     "w": "happened",
+     "start": 0.4,
+     "end": 0.8,
+     "p": 0.993
+    },
+    {
+     "w": "to",
+     "start": 0.8,
+     "end": 1.04,
+     "p": 0.999
+    },
+    {
+     "w": "Lou?",
+     "start": 1.04,
+     "end": 1.24,
+     "p": 0.617
+    },
+    {
+     "w": "He",
+     "start": 1.66,
+     "end": 1.86,
+     "p": 0.989
+    },
+    {
+     "w": "used",
+     "start": 1.86,
+     "end": 1.98,
+     "p": 0.993
+    },
+    {
+     "w": "to",
+     "start": 1.98,
+     "end": 2.14,
+     "p": 0.999
+    },
+    {
+     "w": "sit",
+     "start": 2.14,
+     "end": 2.3,
+     "p": 0.998
+    },
+    {
+     "w": "right",
+     "start": 2.3,
+     "end": 2.52,
+     "p": 0.994
+    },
+    {
+     "w": "there.",
+     "start": 2.52,
+     "end": 2.88,
+     "p": 0.998
+    },
+    {
+     "w": "Lou",
+     "start": 3.36,
+     "end": 3.5,
+     "p": 0.897
+    },
+    {
+     "w": "moved",
+     "start": 3.5,
+     "end": 3.74,
+     "p": 0.979
+    },
+    {
+     "w": "to",
+     "start": 3.74,
+     "end": 3.96,
+     "p": 0.998
+    },
+    {
+     "w": "Florida.",
+     "start": 3.96,
+     "end": 4.4,
+     "p": 0.986
+    },
+    {
+     "w": "Suddenly.",
+     "start": 5.04,
+     "end": 5.42,
+     "p": 0.964
+    },
+    {
+     "w": "Very",
+     "start": 6.42,
+     "end": 6.76,
+     "p": 0.994
+    },
+    {
+     "w": "suddenly.",
+     "start": 6.76,
+     "end": 7.22,
+     "p": 0.987
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:29 AM MT",
+   "file": "audio/voice/source/rest.D1.m06.take1.wav"
+  },
+  "ac3bb828843f76618468501a569a418de322113375ff012e15328d457bfc5443:small.en": {
+   "text": "Whatever happened to Lou? He used to sit right there.",
+   "words": [
+    {
+     "w": "Whatever",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.558
+    },
+    {
+     "w": "happened",
+     "start": 0.34,
+     "end": 0.74,
+     "p": 0.996
+    },
+    {
+     "w": "to",
+     "start": 0.74,
+     "end": 0.96,
+     "p": 0.999
+    },
+    {
+     "w": "Lou?",
+     "start": 0.96,
+     "end": 1.16,
+     "p": 0.398
+    },
+    {
+     "w": "He",
+     "start": 1.64,
+     "end": 1.8,
+     "p": 0.99
+    },
+    {
+     "w": "used",
+     "start": 1.8,
+     "end": 1.92,
+     "p": 0.992
+    },
+    {
+     "w": "to",
+     "start": 1.92,
+     "end": 2.08,
+     "p": 0.999
+    },
+    {
+     "w": "sit",
+     "start": 2.08,
+     "end": 2.24,
+     "p": 0.998
+    },
+    {
+     "w": "right",
+     "start": 2.24,
+     "end": 2.46,
+     "p": 0.994
+    },
+    {
+     "w": "there.",
+     "start": 2.46,
+     "end": 2.76,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:29 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m06.take1/D1.19.wav"
+  },
+  "467e10ddedbbc3aa1cdc4d032d00fd12efdcd1637590da7e434681534e364f54:small.en": {
+   "text": "Low move to Florida.",
+   "words": [
+    {
+     "w": "Low",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.617
+    },
+    {
+     "w": "move",
+     "start": 0.28,
+     "end": 0.5,
+     "p": 0.705
+    },
+    {
+     "w": "to",
+     "start": 0.5,
+     "end": 0.7,
+     "p": 0.997
+    },
+    {
+     "w": "Florida.",
+     "start": 0.7,
+     "end": 1.12,
+     "p": 0.978
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:29 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m06.take1/D1.20.wav"
+  },
+  "e05e5f25b81b18f8149895be754b9c22b1d5ac5f68bc3660bba3533e5836402b:small.en": {
+   "text": "Suddenly...",
+   "words": [
+    {
+     "w": "Suddenly...",
+     "start": 0,
+     "end": 1,
+     "p": 0.561
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:29 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m06.take1/D1.21.wav"
+  },
+  "a62668c5402a16e0b3fc5a7997bdbf32220dacf13f43e13174bcc4b0d9a6eab3:small.en": {
+   "text": "very suddenly.",
+   "words": [
+    {
+     "w": "very",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.534
+    },
+    {
+     "w": "suddenly.",
+     "start": 0.46,
+     "end": 0.94,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:29 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m06.take1/D1.22.wav"
+  },
+  "467e10ddedbbc3aa1cdc4d032d00fd12efdcd1637590da7e434681534e364f54:medium.en": {
+   "text": "Lou moved to Florida.",
+   "words": [
+    {
+     "w": "Lou",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.502
+    },
+    {
+     "w": "moved",
+     "start": 0.28,
+     "end": 0.56,
+     "p": 0.908
+    },
+    {
+     "w": "to",
+     "start": 0.56,
+     "end": 0.78,
+     "p": 0.999
+    },
+    {
+     "w": "Florida.",
+     "start": 0.78,
+     "end": 1.18,
+     "p": 0.998
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 11:29 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m06.take1/D1.20.wav"
+  },
+  "46794cf66e0815bb90f76143c70dbd08391d098f4acfaedab6f04b9a50d680c7:small.en": {
+   "text": "You're raising me? In my bar? Good. I respect it. I'll remember it.",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.844
+    },
+    {
+     "w": "raising",
+     "start": 0.52,
+     "end": 0.82,
+     "p": 0.905
+    },
+    {
+     "w": "me?",
+     "start": 0.82,
+     "end": 1.22,
+     "p": 0.998
+    },
+    {
+     "w": "In",
+     "start": 1.56,
+     "end": 1.76,
+     "p": 0.951
+    },
+    {
+     "w": "my",
+     "start": 1.76,
+     "end": 2.04,
+     "p": 0.971
+    },
+    {
+     "w": "bar?",
+     "start": 2.04,
+     "end": 2.48,
+     "p": 0.952
+    },
+    {
+     "w": "Good.",
+     "start": 2.96,
+     "end": 3.2,
+     "p": 0.963
+    },
+    {
+     "w": "I",
+     "start": 3.68,
+     "end": 3.76,
+     "p": 0.996
+    },
+    {
+     "w": "respect",
+     "start": 3.76,
+     "end": 4.18,
+     "p": 0.991
+    },
+    {
+     "w": "it.",
+     "start": 4.18,
+     "end": 4.5,
+     "p": 0.998
+    },
+    {
+     "w": "I'll",
+     "start": 4.86,
+     "end": 5.06,
+     "p": 0.99
+    },
+    {
+     "w": "remember",
+     "start": 5.06,
+     "end": 5.42,
+     "p": 0.994
+    },
+    {
+     "w": "it.",
+     "start": 5.42,
+     "end": 5.74,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:30 AM MT",
+   "file": "audio/voice/source/B5.09.take1.wav"
+  },
+  "6d1d50b3f18973840156563864d8bcd7f00610577b72be1a61d75ce1c56dfcad:small.en": {
+   "text": "You're raising me? In my bar? Good. I respect it. I'll remember it.",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.877
+    },
+    {
+     "w": "raising",
+     "start": 0.46,
+     "end": 0.76,
+     "p": 0.93
+    },
+    {
+     "w": "me?",
+     "start": 0.76,
+     "end": 1.16,
+     "p": 0.999
+    },
+    {
+     "w": "In",
+     "start": 1.5,
+     "end": 1.7,
+     "p": 0.947
+    },
+    {
+     "w": "my",
+     "start": 1.7,
+     "end": 1.98,
+     "p": 0.964
+    },
+    {
+     "w": "bar?",
+     "start": 1.98,
+     "end": 2.42,
+     "p": 0.96
+    },
+    {
+     "w": "Good.",
+     "start": 2.9,
+     "end": 3.16,
+     "p": 0.97
+    },
+    {
+     "w": "I",
+     "start": 3.62,
+     "end": 3.7,
+     "p": 0.995
+    },
+    {
+     "w": "respect",
+     "start": 3.7,
+     "end": 4.12,
+     "p": 0.993
+    },
+    {
+     "w": "it.",
+     "start": 4.12,
+     "end": 4.42,
+     "p": 0.998
+    },
+    {
+     "w": "I'll",
+     "start": 4.8,
+     "end": 5,
+     "p": 0.988
+    },
+    {
+     "w": "remember",
+     "start": 5,
+     "end": 5.36,
+     "p": 0.994
+    },
+    {
+     "w": "it.",
+     "start": 5.36,
+     "end": 5.68,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:30 AM MT",
+   "file": "out/work/sound/rest-cuts/B5.09.take1/B5.09.wav"
+  },
+  "6baa52f67843e770c5b32d96613c2769fe187e432ddda0a1bb8b0d76391f11f6:small.en": {
+   "text": "Hmm, nobody talk to me for one hand.",
+   "words": [
+    {
+     "w": "Hmm,",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.096
+    },
+    {
+     "w": "nobody",
+     "start": 1.7,
+     "end": 1.7,
+     "p": 0.983
+    },
+    {
+     "w": "talk",
+     "start": 1.7,
+     "end": 2.1,
+     "p": 0.475
+    },
+    {
+     "w": "to",
+     "start": 2.1,
+     "end": 2.32,
+     "p": 0.994
+    },
+    {
+     "w": "me",
+     "start": 2.32,
+     "end": 2.44,
+     "p": 0.999
+    },
+    {
+     "w": "for",
+     "start": 2.44,
+     "end": 2.68,
+     "p": 0.991
+    },
+    {
+     "w": "one",
+     "start": 2.68,
+     "end": 2.94,
+     "p": 0.994
+    },
+    {
+     "w": "hand.",
+     "start": 2.94,
+     "end": 3.32,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:31 AM MT",
+   "file": "audio/voice/source/A10.37.take1.wav"
+  },
+  "2e222aad72ffc2e1e3d68d3914ef96d7406be4361f56ede4bc24e8caecb52a16:small.en": {
+   "text": "Hmm, nobody talk to me for one hand.",
+   "words": [
+    {
+     "w": "Hmm,",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.106
+    },
+    {
+     "w": "nobody",
+     "start": 1.68,
+     "end": 1.68,
+     "p": 0.985
+    },
+    {
+     "w": "talk",
+     "start": 1.68,
+     "end": 2.1,
+     "p": 0.495
+    },
+    {
+     "w": "to",
+     "start": 2.1,
+     "end": 2.32,
+     "p": 0.995
+    },
+    {
+     "w": "me",
+     "start": 2.32,
+     "end": 2.44,
+     "p": 0.999
+    },
+    {
+     "w": "for",
+     "start": 2.44,
+     "end": 2.66,
+     "p": 0.991
+    },
+    {
+     "w": "one",
+     "start": 2.66,
+     "end": 2.94,
+     "p": 0.992
+    },
+    {
+     "w": "hand.",
+     "start": 2.94,
+     "end": 3.32,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:31 AM MT",
+   "file": "out/work/sound/rest-cuts/A10.37.take1/A10.37.wav"
+  },
+  "c406b88249f3e855ec4087bfec88a645e9706b5e631c13abd94a7d608d95dc38:small.en": {
+   "text": "Glass. We're not animals. We're mostly not animals.",
+   "words": [
+    {
+     "w": "Glass.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.896
+    },
+    {
+     "w": "We're",
+     "start": 0.98,
+     "end": 1.08,
+     "p": 0.989
+    },
+    {
+     "w": "not",
+     "start": 1.08,
+     "end": 1.22,
+     "p": 0.996
+    },
+    {
+     "w": "animals.",
+     "start": 1.22,
+     "end": 1.76,
+     "p": 0.995
+    },
+    {
+     "w": "We're",
+     "start": 2.6,
+     "end": 2.82,
+     "p": 0.992
+    },
+    {
+     "w": "mostly",
+     "start": 2.82,
+     "end": 3.12,
+     "p": 0.993
+    },
+    {
+     "w": "not",
+     "start": 3.12,
+     "end": 3.52,
+     "p": 0.997
+    },
+    {
+     "w": "animals.",
+     "start": 3.52,
+     "end": 3.9,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:32 AM MT",
+   "file": "audio/voice/source/C1.07.take1.wav"
+  },
+  "148d9c7d4fe844df31c29f9935632a3763f2fa693740ffae3dcba2a14cdf740c:small.en": {
+   "text": "Glass. We're not animals. We're mostly not animals.",
+   "words": [
+    {
+     "w": "Glass.",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.92
+    },
+    {
+     "w": "We're",
+     "start": 0.92,
+     "end": 1.04,
+     "p": 0.987
+    },
+    {
+     "w": "not",
+     "start": 1.04,
+     "end": 1.18,
+     "p": 0.994
+    },
+    {
+     "w": "animals.",
+     "start": 1.18,
+     "end": 1.72,
+     "p": 0.996
+    },
+    {
+     "w": "We're",
+     "start": 2.54,
+     "end": 2.78,
+     "p": 0.992
+    },
+    {
+     "w": "mostly",
+     "start": 2.78,
+     "end": 3.04,
+     "p": 0.994
+    },
+    {
+     "w": "not",
+     "start": 3.04,
+     "end": 3.48,
+     "p": 0.996
+    },
+    {
+     "w": "animals.",
+     "start": 3.48,
+     "end": 3.84,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:32 AM MT",
+   "file": "out/work/sound/rest-cuts/C1.07.take1/C1.07.wav"
+  },
+  "b55fc53a4042ac146534f57bef528c90f498eef12f0659ab1626446f49506fd1:small.en": {
+   "text": "It's a lamp, not a toy.",
+   "words": [
+    {
+     "w": "It's",
+     "start": 0,
+     "end": 0.9,
+     "p": 0.724
+    },
+    {
+     "w": "a",
+     "start": 0.9,
+     "end": 1.02,
+     "p": 0.991
+    },
+    {
+     "w": "lamp,",
+     "start": 1.02,
+     "end": 1.5,
+     "p": 0.951
+    },
+    {
+     "w": "not",
+     "start": 1.76,
+     "end": 2.04,
+     "p": 0.994
+    },
+    {
+     "w": "a",
+     "start": 2.04,
+     "end": 2.2,
+     "p": 0.996
+    },
+    {
+     "w": "toy.",
+     "start": 2.2,
+     "end": 2.56,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:33 AM MT",
+   "file": "audio/voice/source/C8.07.take1.wav"
+  },
+  "eaa6e31b7341bf286756ac797c98a63d4e44d05f79c28acd0250ade6d4794e5f:small.en": {
+   "text": "It's a lamp, not a toy.",
+   "words": [
+    {
+     "w": "It's",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.769
+    },
+    {
+     "w": "a",
+     "start": 0.86,
+     "end": 0.98,
+     "p": 0.992
+    },
+    {
+     "w": "lamp,",
+     "start": 0.98,
+     "end": 1.44,
+     "p": 0.941
+    },
+    {
+     "w": "not",
+     "start": 1.72,
+     "end": 1.98,
+     "p": 0.995
+    },
+    {
+     "w": "a",
+     "start": 1.98,
+     "end": 2.14,
+     "p": 0.997
+    },
+    {
+     "w": "toy.",
+     "start": 2.14,
+     "end": 2.52,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:33 AM MT",
+   "file": "out/work/sound/rest-cuts/C8.07.take1/C8.07.wav"
+  },
+  "71baba269698d33f15275cfd060dbf007b7f187f6cfcfde117a03d6ece1b4d1f:small.en": {
+   "text": "Ahh...",
+   "words": [
+    {
+     "w": "Ahh...",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.264
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:38 AM MT",
+   "file": "audio/voice/cuts/F1.22.wav"
+  },
+  "645354767a3a657ff07024220135d7e83271a361af1a6a2d9aeec778e8379e70:small.en": {
+   "text": "ahem",
+   "words": [
+    {
+     "w": "ahem",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.579
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:38 AM MT",
+   "file": "audio/voice/cuts/F1.25.wav"
+  },
+  "bda742b6ce5f64e3a68cd35055b3ad3f72396fe0bad37771c8b3e6ba4232fe26:small.en": {
+   "text": "Whew!",
+   "words": [
+    {
+     "w": "Whew!",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.498
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:38 AM MT",
+   "file": "audio/voice/cuts/F1.27.wav"
+  },
+  "47ca2fadc2d55f2a790ae8ec5ead205e8ec6672cfcddbcd9fba8763b0b665bdf:small.en": {
+   "text": "Ugh...",
+   "words": [
+    {
+     "w": "Ugh...",
+     "start": 0,
+     "end": 0.98,
+     "p": 0.487
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:38 AM MT",
+   "file": "audio/voice/cuts/F1.29.wav"
+  },
+  "8f7f0ba8f8883d143cc6e3639d22a7117c2e3b0d55e9142394c0424200cd1b52:small.en": {
+   "text": "Hahaha",
+   "words": [
+    {
+     "w": "Hahaha",
+     "start": 0,
+     "end": 0.92,
+     "p": 0.447
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:59 AM MT",
+   "file": "audio/voice/source/B2.r01.take1.remake.wav"
+  },
+  "998689f6518f38ec7cef9fe39c42277a12acfd4255a543d0384d09af16c3db89:small.en": {
+   "text": "Hahaha",
+   "words": [
+    {
+     "w": "Hahaha",
+     "start": 0,
+     "end": 0.92,
+     "p": 0.444
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:00 PM MT",
+   "file": "out/work/sound/rest-cuts/B2.r01.take1.remake/B2.r01.wav"
+  },
+  "fd5f6390cf780c16e49ac14e73a7d67dff8dfa101f748d7b499a0410920388dd:small.en": {
+   "text": "Hahahaha",
+   "words": [
+    {
+     "w": "Hahahaha",
+     "start": 0,
+     "end": 1.58,
+     "p": 0.391
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:00 PM MT",
+   "file": "audio/voice/source/D2.r02.take1.remake.wav"
+  },
+  "dc33352257194bbdb0fcaf76410430fa7b78697e7790360736bd7d5046941caf:small.en": {
+   "text": "Hahahaha",
+   "words": [
+    {
+     "w": "Hahahaha",
+     "start": 0,
+     "end": 1.44,
+     "p": 0.378
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:01 PM MT",
+   "file": "out/work/sound/rest-cuts/D2.r02.take1.remake/D2.r02.wav"
   }
  },
  "rows": {
@@ -70010,63 +74889,40 @@
   "A9.07": {
    "id": "A9.07",
    "piece": "rest9",
-   "take": "A9.07.take1",
+   "take": "A9.07.take1.remake",
    "kind": "line",
    "alone": true,
    "spoken": "Pair.",
    "cut": {
-    "file": "audio/voice/source/A9.07.take1.wav",
-    "start": 0.15,
-    "end": 0.63
+    "file": "audio/voice/source/A9.07.take1.remake.wav",
+    "start": 1.14,
+    "end": 1.93
    },
-   "sha256": "fce8eb0937a769bc",
+   "sha256": "0b77655180b887bb",
    "first": {
     "model": "small.en",
-    "heard": "Huh.",
-    "pass": false,
+    "heard": "Pear",
+    "pass": true,
     "want": [
-     "pair"
+     "pear"
     ],
     "got": [
-     "huh"
+     "pear"
     ],
-    "missing": [
-     "pair"
-    ],
+    "missing": [],
     "twice": [],
     "neighbour": [],
-    "other": [
-     "huh"
-    ],
+    "other": [],
     "syllablesLeftOut": []
    },
-   "second": {
-    "model": "medium.en",
-    "heard": "Huh.",
-    "pass": false,
-    "want": [
-     "pair"
-    ],
-    "got": [
-     "huh"
-    ],
-    "missing": [
-     "pair"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [
-     "huh"
-    ],
-    "syllablesLeftOut": []
-   },
-   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
-   "pass": false,
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
    "fault": false,
-   "remake": true,
+   "remake": false,
    "listenFirst": true,
-   "by": "both hearings",
-   "when": "Dec 5, 2026, 8:30 AM MT"
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:06 AM MT"
   },
   "E2.05": {
    "id": "E2.05",
@@ -70467,6 +75323,2427 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 9:47 AM MT"
+  },
+  "B7.17": {
+   "id": "B7.17",
+   "piece": "rest9",
+   "take": "B7.17.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Raise. No reason.",
+   "cut": {
+    "file": "audio/voice/source/B7.17.take1.wav",
+    "start": 0.14,
+    "end": 1.8
+   },
+   "sha256": "0c2841f8558b8492",
+   "first": {
+    "model": "small.en",
+    "heard": "Race. No reason.",
+    "pass": false,
+    "want": [
+     "raise",
+     "no",
+     "reason"
+    ],
+    "got": [
+     "race",
+     "no",
+     "reason"
+    ],
+    "missing": [
+     "raise"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "race"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Race. No reason.",
+    "pass": false,
+    "want": [
+     "raise",
+     "no",
+     "reason"
+    ],
+    "got": [
+     "race",
+     "no",
+     "reason"
+    ],
+    "missing": [
+     "raise"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "race"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+   "pass": false,
+   "fault": false,
+   "remake": true,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 10:50 AM MT"
+  },
+  "F1.18": {
+   "id": "F1.18",
+   "piece": "rest9",
+   "take": "F1.18.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.18.take1.wav",
+    "start": 0.03,
+    "end": 0.8
+   },
+   "sha256": "c10a3ee0670ce842",
+   "first": {
+    "model": "small.en",
+    "heard": "Hm.",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hm"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 10:51 AM MT"
+  },
+  "F1.19": {
+   "id": "F1.19",
+   "piece": "rest9",
+   "take": "F1.19.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.19.take1.wav",
+    "start": 0.04,
+    "end": 0.76
+   },
+   "sha256": "c289538f143bf6ae",
+   "first": {
+    "model": "small.en",
+    "heard": "Hm?",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hm"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 10:52 AM MT"
+  },
+  "F1.20": {
+   "id": "F1.20",
+   "piece": "rest9",
+   "take": "F1.20.take1.remake",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.20.take1.remake.wav",
+    "start": 0.07,
+    "end": 0.93
+   },
+   "sha256": "8d53a4c6f2ee271d",
+   "first": {
+    "model": "small.en",
+    "heard": "Hmm",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hmm"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 10:54 AM MT"
+  },
+  "F1.23": {
+   "id": "F1.23",
+   "piece": "rest9",
+   "take": "F1.23.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.23.take1.wav",
+    "start": 0.12,
+    "end": 0.73
+   },
+   "sha256": "23b679b8ce22c0d4",
+   "first": {
+    "model": "small.en",
+    "heard": "Tch.",
+    "pass": false,
+    "want": [],
+    "got": [
+     "tch"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "tch"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 10:55 AM MT"
+  },
+  "F1.24": {
+   "id": "F1.24",
+   "piece": "rest9",
+   "take": "F1.24.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.24.take1.wav",
+    "start": 0.07,
+    "end": 0.84
+   },
+   "sha256": "dc89e2e0f0cdbb5e",
+   "first": {
+    "model": "small.en",
+    "heard": "Huh?",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "huh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 10:56 AM MT"
+  },
+  "C10.r01": {
+   "id": "C10.r01",
+   "piece": "rest9",
+   "take": "C10.r01.take1",
+   "kind": "cue",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/C10.r01.take1.wav",
+    "start": 0,
+    "end": 2.24
+   },
+   "sha256": "fcbde3318bd5bfb9",
+   "first": {
+    "model": "small.en",
+    "heard": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:00 AM MT"
+  },
+  "C15.03": {
+   "id": "C15.03",
+   "piece": "rest.C15.m01",
+   "take": "rest.C15.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "There he is. Now you look like you belong here.",
+   "cut": {
+    "file": "audio/voice/source/rest.C15.m01.take1.wav",
+    "start": 0.05,
+    "end": 3.98
+   },
+   "sha256": "788fa16f427c17ec",
+   "first": {
+    "model": "small.en",
+    "heard": "Heh, there he is. Now you look like you belong here.",
+    "pass": true,
+    "want": [
+     "there",
+     "he",
+     "is",
+     "now",
+     "you",
+     "look",
+     "like",
+     "you",
+     "belong",
+     "here"
+    ],
+    "got": [
+     "there",
+     "he",
+     "is",
+     "now",
+     "you",
+     "look",
+     "like",
+     "you",
+     "belong",
+     "here"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "heh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:12 AM MT"
+  },
+  "C15.04": {
+   "id": "C15.04",
+   "piece": "rest.C15.m01",
+   "take": "rest.C15.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Can I have one?",
+   "cut": {
+    "file": "audio/voice/source/rest.C15.m01.take1.wav",
+    "start": 4.18,
+    "end": 5.425
+   },
+   "sha256": "5c61d4b7f136ab98",
+   "first": {
+    "model": "small.en",
+    "heard": "Can I have one?",
+    "pass": true,
+    "want": [
+     "can",
+     "i",
+     "have",
+     "one"
+    ],
+    "got": [
+     "can",
+     "i",
+     "have",
+     "one"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:12 AM MT"
+  },
+  "C15.05": {
+   "id": "C15.05",
+   "piece": "rest.C15.m01",
+   "take": "rest.C15.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "No.",
+   "cut": {
+    "file": "audio/voice/source/rest.C15.m01.take1.wav",
+    "start": 5.5,
+    "end": 6.04
+   },
+   "sha256": "05f16d7fed0a53fc",
+   "first": {
+    "model": "small.en",
+    "heard": "No.",
+    "pass": true,
+    "want": [
+     "no"
+    ],
+    "got": [
+     "no"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:12 AM MT"
+  },
+  "B9.01": {
+   "id": "B9.01",
+   "piece": "rest9",
+   "take": "B9.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Hey, hey! Hands out of the pot.",
+   "cut": {
+    "file": "audio/voice/source/B9.01.take1.wav",
+    "start": 0.03,
+    "end": 2.27
+   },
+   "sha256": "e6a37b826896f363",
+   "first": {
+    "model": "small.en",
+    "heard": "Hey, hey, hands out of the pot!",
+    "pass": true,
+    "want": [
+     "hey",
+     "hey",
+     "hands",
+     "out",
+     "of",
+     "the",
+     "pot"
+    ],
+    "got": [
+     "hey",
+     "hey",
+     "hands",
+     "out",
+     "of",
+     "the",
+     "pot"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:13 AM MT"
+  },
+  "D1.154": {
+   "id": "D1.154",
+   "piece": "rest.D1.m14",
+   "take": "rest.D1.m14.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I dated a Swedish girl once. She taught me to say \"I love you\" in Swedish.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m14.take1.wav",
+    "start": 0.05,
+    "end": 4.525
+   },
+   "sha256": "3108219840d6ff51",
+   "first": {
+    "model": "small.en",
+    "heard": "I dated a Swedish girl once. She taught me to say, I love you in Swedish.",
+    "pass": true,
+    "want": [
+     "i",
+     "dated",
+     "a",
+     "swedish",
+     "girl",
+     "once",
+     "she",
+     "taught",
+     "me",
+     "to",
+     "say",
+     "i",
+     "love",
+     "you",
+     "in",
+     "swedish"
+    ],
+    "got": [
+     "i",
+     "dated",
+     "a",
+     "swedish",
+     "girl",
+     "once",
+     "she",
+     "taught",
+     "me",
+     "to",
+     "say",
+     "i",
+     "love",
+     "you",
+     "in",
+     "swedish"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:15 AM MT"
+  },
+  "D1.155": {
+   "id": "D1.155",
+   "piece": "rest.D1.m14",
+   "take": "rest.D1.m14.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "So say it.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m14.take1.wav",
+    "start": 4.58,
+    "end": 5.61
+   },
+   "sha256": "c0698be9b162784f",
+   "first": {
+    "model": "small.en",
+    "heard": "So say it!",
+    "pass": true,
+    "want": [
+     "so",
+     "say",
+     "it"
+    ],
+    "got": [
+     "so",
+     "say",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:15 AM MT"
+  },
+  "D1.156": {
+   "id": "D1.156",
+   "piece": "rest.D1.m14",
+   "take": "rest.D1.m14.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I forget. It was a long time ago, but I meant it.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m14.take1.wav",
+    "start": 5.74,
+    "end": 9.6
+   },
+   "sha256": "1ba5d348742a1eeb",
+   "first": {
+    "model": "small.en",
+    "heard": "I forget. It was a long time ago, but I meant it.",
+    "pass": true,
+    "want": [
+     "i",
+     "forget",
+     "it",
+     "was",
+     "a",
+     "long",
+     "time",
+     "ago",
+     "but",
+     "i",
+     "meant",
+     "it"
+    ],
+    "got": [
+     "i",
+     "forget",
+     "it",
+     "was",
+     "a",
+     "long",
+     "time",
+     "ago",
+     "but",
+     "i",
+     "meant",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:15 AM MT"
+  },
+  "D1.157": {
+   "id": "D1.157",
+   "piece": "rest.D1.m14",
+   "take": "rest.D1.m14.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Jag älskar dig.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m14.take1.wav",
+    "start": 9.76,
+    "end": 11.52
+   },
+   "sha256": "0ba1c82b3cfd26fd",
+   "first": {
+    "model": "small.en",
+    "heard": "Yogelskade",
+    "pass": false,
+    "want": [
+     "jag",
+     "lskar",
+     "dig"
+    ],
+    "got": [
+     "yogelskade"
+    ],
+    "missing": [
+     "jag",
+     "lskar",
+     "dig"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "yogelskade"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Jörg Elsgårdet",
+    "pass": false,
+    "want": [
+     "jag",
+     "lskar",
+     "dig"
+    ],
+    "got": [
+     "j",
+     "rg",
+     "elsg",
+     "rdet"
+    ],
+    "missing": [
+     "jag",
+     "lskar",
+     "dig"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "j",
+     "rg",
+     "elsg",
+     "rdet"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 11:15 AM MT"
+  },
+  "D1.158": {
+   "id": "D1.158",
+   "piece": "rest.D1.m14",
+   "take": "rest.D1.m14.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "How do you know that?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m14.take1.wav",
+    "start": 11.77,
+    "end": 13.63
+   },
+   "sha256": "3d1acd18434f110b",
+   "first": {
+    "model": "small.en",
+    "heard": "How do you know that?",
+    "pass": true,
+    "want": [
+     "how",
+     "do",
+     "you",
+     "know",
+     "that"
+    ],
+    "got": [
+     "how",
+     "do",
+     "you",
+     "know",
+     "that"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:15 AM MT"
+  },
+  "D1.159": {
+   "id": "D1.159",
+   "piece": "rest.D1.m14",
+   "take": "rest.D1.m14.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Consulting.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m14.take1.wav",
+    "start": 13.73,
+    "end": 14.68
+   },
+   "sha256": "2d59111a663d474d",
+   "first": {
+    "model": "small.en",
+    "heard": "Consulting.",
+    "pass": true,
+    "want": [
+     "consulting"
+    ],
+    "got": [
+     "consulting"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:15 AM MT"
+  },
+  "D1.08": {
+   "id": "D1.08",
+   "piece": "rest.D1.m03",
+   "take": "rest.D1.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Kid, your friend doesn't say much.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m03.take1.wav",
+    "start": 0.05,
+    "end": 2.485
+   },
+   "sha256": "0f02f6f3db474995",
+   "first": {
+    "model": "small.en",
+    "heard": "Kid, your friend doesn't say much.",
+    "pass": true,
+    "want": [
+     "kid",
+     "your",
+     "friend",
+     "doesnt",
+     "say",
+     "much"
+    ],
+    "got": [
+     "kid",
+     "your",
+     "friend",
+     "doesnt",
+     "say",
+     "much"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:16 AM MT"
+  },
+  "D1.09": {
+   "id": "D1.09",
+   "piece": "rest.D1.m03",
+   "take": "rest.D1.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "He's shy.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m03.take1.wav",
+    "start": 2.54,
+    "end": 3.54
+   },
+   "sha256": "69d5f6d9077ca3a2",
+   "first": {
+    "model": "small.en",
+    "heard": "He's shy.",
+    "pass": true,
+    "want": [
+     "hes",
+     "shy"
+    ],
+    "got": [
+     "hes",
+     "shy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:16 AM MT"
+  },
+  "D1.10": {
+   "id": "D1.10",
+   "piece": "rest.D1.m03",
+   "take": "rest.D1.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I like him already.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m03.take1.wav",
+    "start": 3.65,
+    "end": 5.15
+   },
+   "sha256": "06bc04c5ee31a1f7",
+   "first": {
+    "model": "small.en",
+    "heard": "I like him already.",
+    "pass": true,
+    "want": [
+     "i",
+     "like",
+     "him",
+     "already"
+    ],
+    "got": [
+     "i",
+     "like",
+     "him",
+     "already"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:16 AM MT"
+  },
+  "B8.10": {
+   "id": "B8.10",
+   "piece": "rest9",
+   "take": "B8.10.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "At my table we look at our own cards — mostly.",
+   "cut": {
+    "file": "audio/voice/source/B8.10.take1.wav",
+    "start": 0.05,
+    "end": 3.9
+   },
+   "sha256": "605eb8747039dd80",
+   "first": {
+    "model": "small.en",
+    "heard": "At my table, we look at our own cards, mostly.",
+    "pass": true,
+    "want": [
+     "at",
+     "my",
+     "table",
+     "we",
+     "look",
+     "at",
+     "our",
+     "own",
+     "cards",
+     "mostly"
+    ],
+    "got": [
+     "at",
+     "my",
+     "table",
+     "we",
+     "look",
+     "at",
+     "our",
+     "own",
+     "cards",
+     "mostly"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:17 AM MT"
+  },
+  "A9.36": {
+   "id": "A9.36",
+   "piece": "rest9",
+   "take": "A9.36.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Nobody move, nobody breathe. Look at these cards.",
+   "cut": {
+    "file": "audio/voice/source/A9.36.take1.wav",
+    "start": 0,
+    "end": 4.27
+   },
+   "sha256": "fd8e21af4699b50b",
+   "first": {
+    "model": "small.en",
+    "heard": "Nobody move. Nobody breathe. Look at these cards.",
+    "pass": true,
+    "want": [
+     "nobody",
+     "move",
+     "nobody",
+     "breathe",
+     "look",
+     "at",
+     "these",
+     "cards"
+    ],
+    "got": [
+     "nobody",
+     "move",
+     "nobody",
+     "breathe",
+     "look",
+     "at",
+     "these",
+     "cards"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:18 AM MT"
+  },
+  "D1.05": {
+   "id": "D1.05",
+   "piece": "rest.D1.m02",
+   "take": "rest.D1.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Doctor says I gotta quit the cigars.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m02.take1.wav",
+    "start": 0.02,
+    "end": 3.95
+   },
+   "sha256": "710eac970f112b8c",
+   "first": {
+    "model": "small.en",
+    "heard": "Dr. says I gotta quit the cigars.",
+    "pass": false,
+    "want": [
+     "doctor",
+     "says",
+     "i",
+     "gotta",
+     "quit",
+     "the",
+     "cigars"
+    ],
+    "got": [
+     "dr",
+     "says",
+     "i",
+     "gotta",
+     "quit",
+     "the",
+     "cigars"
+    ],
+    "missing": [
+     "doctor"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "dr"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Mmm. Doctor says I gotta quit the cigars.",
+    "pass": true,
+    "want": [
+     "doctor",
+     "says",
+     "i",
+     "gotta",
+     "quit",
+     "the",
+     "cigars"
+    ],
+    "got": [
+     "doctor",
+     "says",
+     "i",
+     "gotta",
+     "quit",
+     "the",
+     "cigars"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "mmm"
+    ]
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 11:20 AM MT"
+  },
+  "D1.06": {
+   "id": "D1.06",
+   "piece": "rest.D1.m02",
+   "take": "rest.D1.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "What'd you tell him?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m02.take1.wav",
+    "start": 4.09,
+    "end": 5.11
+   },
+   "sha256": "9d0866517b875803",
+   "first": {
+    "model": "small.en",
+    "heard": "What'd you tell him?",
+    "pass": true,
+    "want": [
+     "whatd",
+     "you",
+     "tell",
+     "him"
+    ],
+    "got": [
+     "whatd",
+     "you",
+     "tell",
+     "him"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:20 AM MT"
+  },
+  "D1.07": {
+   "id": "D1.07",
+   "piece": "rest.D1.m02",
+   "take": "rest.D1.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I told him I quit the doctor.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m02.take1.wav",
+    "start": 5.26,
+    "end": 7.57
+   },
+   "sha256": "0be13c75e005ed65",
+   "first": {
+    "model": "small.en",
+    "heard": "I told him I quit the doctor!",
+    "pass": true,
+    "want": [
+     "i",
+     "told",
+     "him",
+     "i",
+     "quit",
+     "the",
+     "doctor"
+    ],
+    "got": [
+     "i",
+     "told",
+     "him",
+     "i",
+     "quit",
+     "the",
+     "doctor"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:20 AM MT"
+  },
+  "D1.r02": {
+   "id": "D1.r02",
+   "piece": "rest.D1.m02",
+   "take": "rest.D1.m02.take1",
+   "kind": "cue",
+   "alone": false,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m02.take1.wav",
+    "start": 7.64,
+    "end": 8.52
+   },
+   "sha256": "c12953f8c6efa927",
+   "first": {
+    "model": "small.en",
+    "heard": "Hahahaha",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hahahaha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:20 AM MT"
+  },
+  "C1.01": {
+   "id": "C1.01",
+   "piece": "rest9",
+   "take": "C1.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "That's the good stuff. Well, that's the stuff.",
+   "cut": {
+    "file": "audio/voice/source/C1.01.take1.wav",
+    "start": 0,
+    "end": 3.61
+   },
+   "sha256": "e410046797f3c8b0",
+   "first": {
+    "model": "small.en",
+    "heard": "That's the good stuff. Well, that's the stuff.",
+    "pass": true,
+    "want": [
+     "thats",
+     "the",
+     "good",
+     "stuff",
+     "well",
+     "thats",
+     "the",
+     "stuff"
+    ],
+    "got": [
+     "thats",
+     "the",
+     "good",
+     "stuff",
+     "well",
+     "thats",
+     "the",
+     "stuff"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:21 AM MT"
+  },
+  "C11.04": {
+   "id": "C11.04",
+   "piece": "rest9",
+   "take": "C11.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "You want a staring contest? I blink for nobody.",
+   "cut": {
+    "file": "audio/voice/source/C11.04.take1.wav",
+    "start": 0.15,
+    "end": 3.74
+   },
+   "sha256": "d10aaafffdce36e3",
+   "first": {
+    "model": "small.en",
+    "heard": "You want a staring contest? I blink for nobody.",
+    "pass": true,
+    "want": [
+     "you",
+     "want",
+     "a",
+     "staring",
+     "contest",
+     "i",
+     "blink",
+     "for",
+     "nobody"
+    ],
+    "got": [
+     "you",
+     "want",
+     "a",
+     "staring",
+     "contest",
+     "i",
+     "blink",
+     "for",
+     "nobody"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:22 AM MT"
+  },
+  "D1.15": {
+   "id": "D1.15",
+   "piece": "rest.D1.m05",
+   "take": "rest.D1.m05.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Vince, what do you actually do?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m05.take1.wav",
+    "start": 0,
+    "end": 3.16
+   },
+   "sha256": "98d3eaef1544cd99",
+   "first": {
+    "model": "small.en",
+    "heard": "Vince, what do you actually do?",
+    "pass": true,
+    "want": [
+     "vince",
+     "what",
+     "do",
+     "you",
+     "actually",
+     "do"
+    ],
+    "got": [
+     "vince",
+     "what",
+     "do",
+     "you",
+     "actually",
+     "do"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:23 AM MT"
+  },
+  "D1.16": {
+   "id": "D1.16",
+   "piece": "rest.D1.m05",
+   "take": "rest.D1.m05.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Consulting.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m05.take1.wav",
+    "start": 3.35,
+    "end": 4.34
+   },
+   "sha256": "26f28368fc67f8c6",
+   "first": {
+    "model": "small.en",
+    "heard": "Consulting.",
+    "pass": true,
+    "want": [
+     "consulting"
+    ],
+    "got": [
+     "consulting"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:23 AM MT"
+  },
+  "D1.17": {
+   "id": "D1.17",
+   "piece": "rest.D1.m05",
+   "take": "rest.D1.m05.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Consulting who?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m05.take1.wav",
+    "start": 4.5,
+    "end": 5.96
+   },
+   "sha256": "d106cc2647f51174",
+   "first": {
+    "model": "small.en",
+    "heard": "Consulting who?",
+    "pass": true,
+    "want": [
+     "consulting",
+     "who"
+    ],
+    "got": [
+     "consulting",
+     "who"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:23 AM MT"
+  },
+  "D1.18": {
+   "id": "D1.18",
+   "piece": "rest.D1.m05",
+   "take": "rest.D1.m05.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "People who ask too many questions.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m05.take1.wav",
+    "start": 6.07,
+    "end": 8.9
+   },
+   "sha256": "082fa2dedaff9aea",
+   "first": {
+    "model": "small.en",
+    "heard": "people who ask too many questions.",
+    "pass": true,
+    "want": [
+     "people",
+     "who",
+     "ask",
+     "too",
+     "many",
+     "questions"
+    ],
+    "got": [
+     "people",
+     "who",
+     "ask",
+     "too",
+     "many",
+     "questions"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:23 AM MT"
+  },
+  "B11.02": {
+   "id": "B11.02",
+   "piece": "rest9",
+   "take": "B11.02.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Flush beats a straight. Saved you some time.",
+   "cut": {
+    "file": "audio/voice/source/B11.02.take1.wav",
+    "start": 0.04,
+    "end": 2.79
+   },
+   "sha256": "597c4fb89702daf8",
+   "first": {
+    "model": "small.en",
+    "heard": "Flush beats a straight, saved you some time.",
+    "pass": true,
+    "want": [
+     "flush",
+     "beats",
+     "a",
+     "straight",
+     "saved",
+     "you",
+     "some",
+     "time"
+    ],
+    "got": [
+     "flush",
+     "beats",
+     "a",
+     "straight",
+     "saved",
+     "you",
+     "some",
+     "time"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:24 AM MT"
+  },
+  "C4.03": {
+   "id": "C4.03",
+   "piece": "rest9",
+   "take": "C4.03.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Those are for paying customers. Go ahead.",
+   "cut": {
+    "file": "audio/voice/source/C4.03.take1.wav",
+    "start": 0.07,
+    "end": 4.27
+   },
+   "sha256": "a4ad7cdb737fe2a5",
+   "first": {
+    "model": "small.en",
+    "heard": "Those are for paying customers. Go ahead.",
+    "pass": true,
+    "want": [
+     "those",
+     "are",
+     "for",
+     "paying",
+     "customers",
+     "go",
+     "ahead"
+    ],
+    "got": [
+     "those",
+     "are",
+     "for",
+     "paying",
+     "customers",
+     "go",
+     "ahead"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:26 AM MT"
+  },
+  "E5.08": {
+   "id": "E5.08",
+   "piece": "rest.E5.m03",
+   "take": "rest.E5.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Do the peanut thing again. I want to see Vince laugh.",
+   "cut": {
+    "file": "audio/voice/source/rest.E5.m03.take1.wav",
+    "start": 0.02,
+    "end": 4.11
+   },
+   "sha256": "a578433750e9b74e",
+   "first": {
+    "model": "small.en",
+    "heard": "Do the peanut thing again. I want to see Vince laugh.",
+    "pass": true,
+    "want": [
+     "do",
+     "the",
+     "peanut",
+     "thing",
+     "again",
+     "i",
+     "want",
+     "to",
+     "see",
+     "vince",
+     "laugh"
+    ],
+    "got": [
+     "do",
+     "the",
+     "peanut",
+     "thing",
+     "again",
+     "i",
+     "want",
+     "to",
+     "see",
+     "vince",
+     "laugh"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:27 AM MT"
+  },
+  "E5.09": {
+   "id": "E5.09",
+   "piece": "rest.E5.m03",
+   "take": "rest.E5.m03.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I didn't laugh.",
+   "cut": {
+    "file": "audio/voice/source/rest.E5.m03.take1.wav",
+    "start": 4.19,
+    "end": 5.34
+   },
+   "sha256": "5b7bc5ce4ad95f09",
+   "first": {
+    "model": "small.en",
+    "heard": "I didn't laugh.",
+    "pass": true,
+    "want": [
+     "i",
+     "didnt",
+     "laugh"
+    ],
+    "got": [
+     "i",
+     "didnt",
+     "laugh"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:27 AM MT"
+  },
+  "A9.25": {
+   "id": "A9.25",
+   "piece": "rest9",
+   "take": "A9.25.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Straight — five in a row, like ducks.",
+   "cut": {
+    "file": "audio/voice/source/A9.25.take1.wav",
+    "start": 0.02,
+    "end": 3.36
+   },
+   "sha256": "c07044dc3b69bfbb",
+   "first": {
+    "model": "small.en",
+    "heard": "Straight five in a row like ducks",
+    "pass": true,
+    "want": [
+     "straight",
+     "five",
+     "in",
+     "a",
+     "row",
+     "like",
+     "ducks"
+    ],
+    "got": [
+     "straight",
+     "five",
+     "in",
+     "a",
+     "row",
+     "like",
+     "ducks"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:28 AM MT"
+  },
+  "D1.19": {
+   "id": "D1.19",
+   "piece": "rest.D1.m06",
+   "take": "rest.D1.m06.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Whatever happened to Lou? He used to sit right there.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m06.take1.wav",
+    "start": 0.06,
+    "end": 3.06
+   },
+   "sha256": "ac3bb828843f7661",
+   "first": {
+    "model": "small.en",
+    "heard": "Whatever happened to Lou? He used to sit right there.",
+    "pass": true,
+    "want": [
+     "whatever",
+     "happened",
+     "to",
+     "lou",
+     "he",
+     "used",
+     "to",
+     "sit",
+     "right",
+     "there"
+    ],
+    "got": [
+     "whatever",
+     "happened",
+     "to",
+     "lou",
+     "he",
+     "used",
+     "to",
+     "sit",
+     "right",
+     "there"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:29 AM MT"
+  },
+  "D1.20": {
+   "id": "D1.20",
+   "piece": "rest.D1.m06",
+   "take": "rest.D1.m06.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Lou moved to Florida.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m06.take1.wav",
+    "start": 3.24,
+    "end": 4.74
+   },
+   "sha256": "467e10ddedbbc3aa",
+   "first": {
+    "model": "small.en",
+    "heard": "Low move to Florida.",
+    "pass": false,
+    "want": [
+     "lou",
+     "moved",
+     "to",
+     "florida"
+    ],
+    "got": [
+     "low",
+     "move",
+     "to",
+     "florida"
+    ],
+    "missing": [
+     "lou",
+     "moved"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "low",
+     "move"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Lou moved to Florida.",
+    "pass": true,
+    "want": [
+     "lou",
+     "moved",
+     "to",
+     "florida"
+    ],
+    "got": [
+     "lou",
+     "moved",
+     "to",
+     "florida"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 11:29 AM MT"
+  },
+  "D1.21": {
+   "id": "D1.21",
+   "piece": "rest.D1.m06",
+   "take": "rest.D1.m06.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Suddenly.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m06.take1.wav",
+    "start": 4.95,
+    "end": 5.97
+   },
+   "sha256": "e05e5f25b81b18f8",
+   "first": {
+    "model": "small.en",
+    "heard": "Suddenly...",
+    "pass": true,
+    "want": [
+     "suddenly"
+    ],
+    "got": [
+     "suddenly"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:29 AM MT"
+  },
+  "D1.22": {
+   "id": "D1.22",
+   "piece": "rest.D1.m06",
+   "take": "rest.D1.m06.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Very suddenly.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m06.take1.wav",
+    "start": 6.33,
+    "end": 7.67
+   },
+   "sha256": "a62668c5402a16e0",
+   "first": {
+    "model": "small.en",
+    "heard": "very suddenly.",
+    "pass": true,
+    "want": [
+     "very",
+     "suddenly"
+    ],
+    "got": [
+     "very",
+     "suddenly"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:29 AM MT"
+  },
+  "B5.09": {
+   "id": "B5.09",
+   "piece": "rest9",
+   "take": "B5.09.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "You're raising me? In my bar? Good, I respect it. I'll remember it.",
+   "cut": {
+    "file": "audio/voice/source/B5.09.take1.wav",
+    "start": 0.06,
+    "end": 5.91
+   },
+   "sha256": "6d1d50b3f1897384",
+   "first": {
+    "model": "small.en",
+    "heard": "You're raising me? In my bar? Good. I respect it. I'll remember it.",
+    "pass": true,
+    "want": [
+     "youre",
+     "raising",
+     "me",
+     "in",
+     "my",
+     "bar",
+     "good",
+     "i",
+     "respect",
+     "it",
+     "ill",
+     "remember",
+     "it"
+    ],
+    "got": [
+     "youre",
+     "raising",
+     "me",
+     "in",
+     "my",
+     "bar",
+     "good",
+     "i",
+     "respect",
+     "it",
+     "ill",
+     "remember",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:30 AM MT"
+  },
+  "A10.37": {
+   "id": "A10.37",
+   "piece": "rest9",
+   "take": "A10.37.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Nobody talk to me for one hand.",
+   "cut": {
+    "file": "audio/voice/source/A10.37.take1.wav",
+    "start": 0.01,
+    "end": 3.59
+   },
+   "sha256": "2e222aad72ffc2e1",
+   "first": {
+    "model": "small.en",
+    "heard": "Hmm, nobody talk to me for one hand.",
+    "pass": true,
+    "want": [
+     "nobody",
+     "talk",
+     "to",
+     "me",
+     "for",
+     "one",
+     "hand"
+    ],
+    "got": [
+     "nobody",
+     "talk",
+     "to",
+     "me",
+     "for",
+     "one",
+     "hand"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hmm"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:31 AM MT"
+  },
+  "C1.07": {
+   "id": "C1.07",
+   "piece": "rest9",
+   "take": "C1.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Glass! We're not animals. We're mostly not animals.",
+   "cut": {
+    "file": "audio/voice/source/C1.07.take1.wav",
+    "start": 0.05,
+    "end": 4.24
+   },
+   "sha256": "148d9c7d4fe844df",
+   "first": {
+    "model": "small.en",
+    "heard": "Glass. We're not animals. We're mostly not animals.",
+    "pass": true,
+    "want": [
+     "glass",
+     "were",
+     "not",
+     "animals",
+     "were",
+     "mostly",
+     "not",
+     "animals"
+    ],
+    "got": [
+     "glass",
+     "were",
+     "not",
+     "animals",
+     "were",
+     "mostly",
+     "not",
+     "animals"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:32 AM MT"
+  },
+  "C8.07": {
+   "id": "C8.07",
+   "piece": "rest9",
+   "take": "C8.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "It's a lamp, not a toy.",
+   "cut": {
+    "file": "audio/voice/source/C8.07.take1.wav",
+    "start": 0.05,
+    "end": 2.89
+   },
+   "sha256": "eaa6e31b7341bf28",
+   "first": {
+    "model": "small.en",
+    "heard": "It's a lamp, not a toy.",
+    "pass": true,
+    "want": [
+     "its",
+     "a",
+     "lamp",
+     "not",
+     "a",
+     "toy"
+    ],
+    "got": [
+     "its",
+     "a",
+     "lamp",
+     "not",
+     "a",
+     "toy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:33 AM MT"
+  },
+  "F1.22": {
+   "id": "F1.22",
+   "piece": "rest9",
+   "take": "F1.22.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.22.take1.wav",
+    "start": 0,
+    "end": 0.9
+   },
+   "sha256": "71baba269698d33f",
+   "first": {
+    "model": "small.en",
+    "heard": "Ahh...",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ahh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:38 AM MT"
+  },
+  "F1.25": {
+   "id": "F1.25",
+   "piece": "rest9",
+   "take": "F1.25.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.25.take1.wav",
+    "start": 0.76,
+    "end": 1.66
+   },
+   "sha256": "645354767a3a657f",
+   "first": {
+    "model": "small.en",
+    "heard": "ahem",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ahem"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:38 AM MT"
+  },
+  "F1.27": {
+   "id": "F1.27",
+   "piece": "rest9",
+   "take": "F1.27.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.27.take1.wav",
+    "start": 0,
+    "end": 0.86
+   },
+   "sha256": "bda742b6ce5f64e3",
+   "first": {
+    "model": "small.en",
+    "heard": "Whew!",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "whew"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:38 AM MT"
+  },
+  "F1.29": {
+   "id": "F1.29",
+   "piece": "rest9",
+   "take": "F1.29.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.29.take1.wav",
+    "start": 0.91,
+    "end": 1.92
+   },
+   "sha256": "47ca2fadc2d55f2a",
+   "first": {
+    "model": "small.en",
+    "heard": "Ugh...",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ugh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:38 AM MT"
+  },
+  "B2.r01": {
+   "id": "B2.r01",
+   "piece": "rest9",
+   "take": "B2.r01.take1.remake",
+   "kind": "cue",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/B2.r01.take1.remake.wav",
+    "start": 0,
+    "end": 1.37
+   },
+   "sha256": "998689f6518f38ec",
+   "first": {
+    "model": "small.en",
+    "heard": "Hahaha",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hahaha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:00 PM MT"
   }
  }
 }

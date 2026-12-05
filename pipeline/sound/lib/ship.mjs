@@ -980,7 +980,7 @@ export const shipVoice = (rowId, ctx) => {
   const t = timing.timing;
   return {
     id: rowId, piece: timing.piece, speaker: timing.speaker, kind: timing.kind, source: path.relative(ctx.root, own), gainDb: r1(g.gainDb + made.extraDb), ...(made.peakHold ? { peakHold: made.peakHold } : {}), seconds: timing.seconds,
-    timing: { passed: t.passed, state: t.state, by: t.by, why: t.why, toleranceSeconds: t.toleranceSeconds, sound: t.sound, firstWordAfterSound: t.firstWordAfterSound, ...(t.endMovedToTheSound ? { endMovedToTheSound: t.endMovedToTheSound.words } : {}), ...(t.secondWay ? { secondWay: { model: t.secondWay.model, rule: t.secondWay.rule } } : {}), ...(t.movedBy ? { movedBy: { start: t.movedBy.start, end: t.movedBy.end } } : {}), words: timing.wordTimes },
+    timing: { passed: t.passed, state: t.state, by: t.by, why: t.why, toleranceSeconds: t.toleranceSeconds, sound: t.sound, firstWordAfterSound: t.firstWordAfterSound, ...(t.wordlessStart ? { wordlessStart: { start: t.wordlessStart.start, end: t.wordlessStart.end, heard: t.wordlessStart.heard } } : {}), ...(t.endMovedToTheSound ? { endMovedToTheSound: t.endMovedToTheSound.words } : {}), ...(t.secondWay ? { secondWay: { model: t.secondWay.model, rule: t.secondWay.rule } } : {}), ...(t.movedBy ? { movedBy: { start: t.movedBy.start, end: t.movedBy.end } } : {}), words: timing.wordTimes },
     files,
     ...(byLevel ? { joinByLevel: byLevel } : {}),
   };
@@ -1082,7 +1082,7 @@ export const gameManifest = (m) => {
     // start (Decision B48). A voice row shipped before the check existed says so: passed false.
     const t = e.timing;
     items[e.id].timing = t
-      ? { passed: t.passed === true, state: t.state, by: t.by, sound: t.sound, firstWordAfterSound: t.firstWordAfterSound, words: t.words }
+      ? { passed: t.passed === true, state: t.state, by: t.by, sound: t.sound, firstWordAfterSound: t.firstWordAfterSound, ...(t.wordlessStart ? { wordlessStart: t.wordlessStart } : {}), words: t.words }
       : { passed: false, state: "not checked: shipped before the check was part of ship", by: null, sound: null, firstWordAfterSound: null, words: [] };
   }
   // The music (kit/12-SOUND.md, section 7): the radio's pieces and the tape, each one item of kind "music". The

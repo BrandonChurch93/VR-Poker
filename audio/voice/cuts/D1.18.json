@@ -1,0 +1,438 @@
+{
+ "id": "D1.18",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D1.m05",
+ "take": "rest.D1.m05.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[quiet, slow, not joking] People who ask too many questions.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m05.take1.wav",
+  "start": 6.07,
+  "end": 8.9
+ },
+ "seconds": 2.83,
+ "words": {
+  "start": 0.09,
+  "end": 2.89
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "P",
+   "start": 0.08,
+   "end": 0.14
+  },
+  {
+   "c": "e",
+   "start": 0.14,
+   "end": 0.221
+  },
+  {
+   "c": "o",
+   "start": 0.221,
+   "end": 0.281
+  },
+  {
+   "c": "p",
+   "start": 0.281,
+   "end": 0.361
+  },
+  {
+   "c": "l",
+   "start": 0.361,
+   "end": 0.401
+  },
+  {
+   "c": "e",
+   "start": 0.401,
+   "end": 0.421
+  },
+  {
+   "c": " ",
+   "start": 0.421,
+   "end": 0.582
+  },
+  {
+   "c": "w",
+   "start": 0.582,
+   "end": 0.602
+  },
+  {
+   "c": "h",
+   "start": 0.602,
+   "end": 0.662
+  },
+  {
+   "c": "o",
+   "start": 0.662,
+   "end": 0.682
+  },
+  {
+   "c": " ",
+   "start": 0.682,
+   "end": 0.903
+  },
+  {
+   "c": "a",
+   "start": 0.903,
+   "end": 0.943
+  },
+  {
+   "c": "s",
+   "start": 0.943,
+   "end": 1.024
+  },
+  {
+   "c": "k",
+   "start": 1.024,
+   "end": 1.044
+  },
+  {
+   "c": " ",
+   "start": 1.044,
+   "end": 1.264
+  },
+  {
+   "c": "t",
+   "start": 1.264,
+   "end": 1.285
+  },
+  {
+   "c": "o",
+   "start": 1.285,
+   "end": 1.425
+  },
+  {
+   "c": "o",
+   "start": 1.425,
+   "end": 1.465
+  },
+  {
+   "c": " ",
+   "start": 1.465,
+   "end": 1.525
+  },
+  {
+   "c": "m",
+   "start": 1.525,
+   "end": 1.626
+  },
+  {
+   "c": "a",
+   "start": 1.626,
+   "end": 1.646
+  },
+  {
+   "c": "n",
+   "start": 1.646,
+   "end": 1.726
+  },
+  {
+   "c": "y",
+   "start": 1.726,
+   "end": 1.746
+  },
+  {
+   "c": " ",
+   "start": 1.746,
+   "end": 1.887
+  },
+  {
+   "c": "q",
+   "start": 1.887,
+   "end": 1.927
+  },
+  {
+   "c": "u",
+   "start": 1.927,
+   "end": 2.067
+  },
+  {
+   "c": "e",
+   "start": 2.067,
+   "end": 2.107
+  },
+  {
+   "c": "s",
+   "start": 2.107,
+   "end": 2.228
+  },
+  {
+   "c": "t",
+   "start": 2.228,
+   "end": 2.268
+  },
+  {
+   "c": "i",
+   "start": 2.268,
+   "end": 2.348
+  },
+  {
+   "c": "o",
+   "start": 2.348,
+   "end": 2.368
+  },
+  {
+   "c": "n",
+   "start": 2.368,
+   "end": 2.509
+  },
+  {
+   "c": "s",
+   "start": 2.509,
+   "end": 2.529
+  },
+  {
+   "c": ".",
+   "start": 2.529,
+   "end": 2.529
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "People",
+   "start": 0.08,
+   "end": 0.421
+  },
+  {
+   "w": "who",
+   "start": 0.582,
+   "end": 0.682
+  },
+  {
+   "w": "ask",
+   "start": 0.903,
+   "end": 1.044
+  },
+  {
+   "w": "too",
+   "start": 1.264,
+   "end": 1.465
+  },
+  {
+   "w": "many",
+   "start": 1.525,
+   "end": 1.746
+  },
+  {
+   "w": "questions.",
+   "start": 1.887,
+   "end": 2.529
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "082fa2dedaff9aea",
+  "sound": {
+   "from": 0.03,
+   "to": 2.72
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "ask",
+    "by": 0.093,
+    "timing": 0.81,
+    "tool": 0.903
+   },
+   "end": {
+    "w": "questions.",
+    "by": 0.121,
+    "timing": 2.65,
+    "tool": 2.529
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.084,
+   "end": 0.09
+  },
+  {
+   "c": "P",
+   "start": 0.09,
+   "end": 0.157
+  },
+  {
+   "c": "e",
+   "start": 0.157,
+   "end": 0.223
+  },
+  {
+   "c": "o",
+   "start": 0.223,
+   "end": 0.29
+  },
+  {
+   "c": "p",
+   "start": 0.29,
+   "end": 0.357
+  },
+  {
+   "c": "l",
+   "start": 0.357,
+   "end": 0.423
+  },
+  {
+   "c": "e",
+   "start": 0.423,
+   "end": 0.49
+  },
+  {
+   "c": " ",
+   "start": 0.49,
+   "end": 0.57
+  },
+  {
+   "c": "w",
+   "start": 0.57,
+   "end": 0.623
+  },
+  {
+   "c": "h",
+   "start": 0.623,
+   "end": 0.677
+  },
+  {
+   "c": "o",
+   "start": 0.677,
+   "end": 0.73
+  },
+  {
+   "c": " ",
+   "start": 0.73,
+   "end": 0.81
+  },
+  {
+   "c": "a",
+   "start": 0.81,
+   "end": 0.917
+  },
+  {
+   "c": "s",
+   "start": 0.917,
+   "end": 1.023
+  },
+  {
+   "c": "k",
+   "start": 1.023,
+   "end": 1.13
+  },
+  {
+   "c": " ",
+   "start": 1.13,
+   "end": 1.29
+  },
+  {
+   "c": "t",
+   "start": 1.29,
+   "end": 1.343
+  },
+  {
+   "c": "o",
+   "start": 1.343,
+   "end": 1.397
+  },
+  {
+   "c": "o",
+   "start": 1.397,
+   "end": 1.45
+  },
+  {
+   "c": " ",
+   "start": 1.45,
+   "end": 1.53
+  },
+  {
+   "c": "m",
+   "start": 1.53,
+   "end": 1.57
+  },
+  {
+   "c": "a",
+   "start": 1.57,
+   "end": 1.61
+  },
+  {
+   "c": "n",
+   "start": 1.61,
+   "end": 1.65
+  },
+  {
+   "c": "y",
+   "start": 1.65,
+   "end": 1.69
+  },
+  {
+   "c": " ",
+   "start": 1.69,
+   "end": 1.93
+  },
+  {
+   "c": "q",
+   "start": 1.93,
+   "end": 2.01
+  },
+  {
+   "c": "u",
+   "start": 2.01,
+   "end": 2.09
+  },
+  {
+   "c": "e",
+   "start": 2.09,
+   "end": 2.17
+  },
+  {
+   "c": "s",
+   "start": 2.17,
+   "end": 2.25
+  },
+  {
+   "c": "t",
+   "start": 2.25,
+   "end": 2.33
+  },
+  {
+   "c": "i",
+   "start": 2.33,
+   "end": 2.41
+  },
+  {
+   "c": "o",
+   "start": 2.41,
+   "end": 2.49
+  },
+  {
+   "c": "n",
+   "start": 2.49,
+   "end": 2.57
+  },
+  {
+   "c": "s",
+   "start": 2.57,
+   "end": 2.65
+  },
+  {
+   "c": ".",
+   "start": 2.65,
+   "end": 2.89
+  }
+ ]
+}

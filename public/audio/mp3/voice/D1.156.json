@@ -1,0 +1,366 @@
+{
+ "id": "D1.156",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D1.m14",
+ "take": "rest.D1.m14.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[stalling, then earnest] I forget. It was a long time ago, but I meant it.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m14.take1.wav",
+  "start": 5.74,
+  "end": 9.6
+ },
+ "seconds": 3.86,
+ "words": {
+  "start": 0.34,
+  "end": 4.02
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.342,
+   "end": 0.342
+  },
+  {
+   "c": "I",
+   "start": 0.342,
+   "end": 0.362
+  },
+  {
+   "c": " ",
+   "start": 0.362,
+   "end": 0.543
+  },
+  {
+   "c": "f",
+   "start": 0.543,
+   "end": 0.603
+  },
+  {
+   "c": "o",
+   "start": 0.603,
+   "end": 0.623
+  },
+  {
+   "c": "r",
+   "start": 0.623,
+   "end": 0.704
+  },
+  {
+   "c": "g",
+   "start": 0.704,
+   "end": 0.864
+  },
+  {
+   "c": "e",
+   "start": 0.864,
+   "end": 0.925
+  },
+  {
+   "c": "t",
+   "start": 0.925,
+   "end": 0.965
+  },
+  {
+   "c": ".",
+   "start": 0.965,
+   "end": 0.965
+  },
+  {
+   "c": " ",
+   "start": 0.965,
+   "end": 1.608
+  },
+  {
+   "c": "I",
+   "start": 1.608,
+   "end": 1.628
+  },
+  {
+   "c": "t",
+   "start": 1.628,
+   "end": 1.649
+  },
+  {
+   "c": " ",
+   "start": 1.649,
+   "end": 1.709
+  },
+  {
+   "c": "w",
+   "start": 1.709,
+   "end": 1.729
+  },
+  {
+   "c": "a",
+   "start": 1.729,
+   "end": 1.769
+  },
+  {
+   "c": "s",
+   "start": 1.769,
+   "end": 1.789
+  },
+  {
+   "c": " ",
+   "start": 1.789,
+   "end": 1.85
+  },
+  {
+   "c": "a",
+   "start": 1.85,
+   "end": 1.87
+  },
+  {
+   "c": " ",
+   "start": 1.87,
+   "end": 1.91
+  },
+  {
+   "c": "l",
+   "start": 1.91,
+   "end": 1.99
+  },
+  {
+   "c": "o",
+   "start": 1.99,
+   "end": 2.01
+  },
+  {
+   "c": "n",
+   "start": 2.01,
+   "end": 2.051
+  },
+  {
+   "c": "g",
+   "start": 2.051,
+   "end": 2.071
+  },
+  {
+   "c": " ",
+   "start": 2.071,
+   "end": 2.171
+  },
+  {
+   "c": "t",
+   "start": 2.171,
+   "end": 2.312
+  },
+  {
+   "c": "i",
+   "start": 2.312,
+   "end": 2.332
+  },
+  {
+   "c": "m",
+   "start": 2.332,
+   "end": 2.352
+  },
+  {
+   "c": "e",
+   "start": 2.352,
+   "end": 2.392
+  },
+  {
+   "c": " ",
+   "start": 2.392,
+   "end": 2.453
+  },
+  {
+   "c": "a",
+   "start": 2.453,
+   "end": 2.513
+  },
+  {
+   "c": "g",
+   "start": 2.513,
+   "end": 2.593
+  },
+  {
+   "c": "o",
+   "start": 2.593,
+   "end": 2.614
+  },
+  {
+   "c": ",",
+   "start": 2.614,
+   "end": 2.614
+  },
+  {
+   "c": " ",
+   "start": 2.614,
+   "end": 3.016
+  },
+  {
+   "c": "b",
+   "start": 3.016,
+   "end": 3.076
+  },
+  {
+   "c": "u",
+   "start": 3.076,
+   "end": 3.116
+  },
+  {
+   "c": "t",
+   "start": 3.116,
+   "end": 3.136
+  },
+  {
+   "c": " ",
+   "start": 3.136,
+   "end": 3.197
+  },
+  {
+   "c": "I",
+   "start": 3.197,
+   "end": 3.217
+  },
+  {
+   "c": " ",
+   "start": 3.217,
+   "end": 3.317
+  },
+  {
+   "c": "m",
+   "start": 3.317,
+   "end": 3.357
+  },
+  {
+   "c": "e",
+   "start": 3.357,
+   "end": 3.398
+  },
+  {
+   "c": "a",
+   "start": 3.398,
+   "end": 3.438
+  },
+  {
+   "c": "n",
+   "start": 3.438,
+   "end": 3.478
+  },
+  {
+   "c": "t",
+   "start": 3.478,
+   "end": 3.518
+  },
+  {
+   "c": " ",
+   "start": 3.518,
+   "end": 3.639
+  },
+  {
+   "c": "i",
+   "start": 3.639,
+   "end": 3.659
+  },
+  {
+   "c": "t",
+   "start": 3.659,
+   "end": 3.739
+  },
+  {
+   "c": ".",
+   "start": 3.739,
+   "end": 3.739
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.342,
+   "end": 0.362
+  },
+  {
+   "w": "forget.",
+   "start": 0.543,
+   "end": 0.965
+  },
+  {
+   "w": "It",
+   "start": 1.608,
+   "end": 1.649
+  },
+  {
+   "w": "was",
+   "start": 1.709,
+   "end": 1.789
+  },
+  {
+   "w": "a",
+   "start": 1.85,
+   "end": 1.87
+  },
+  {
+   "w": "long",
+   "start": 1.91,
+   "end": 2.071
+  },
+  {
+   "w": "time",
+   "start": 2.171,
+   "end": 2.392
+  },
+  {
+   "w": "ago,",
+   "start": 2.453,
+   "end": 2.614
+  },
+  {
+   "w": "but",
+   "start": 3.016,
+   "end": 3.136
+  },
+  {
+   "w": "I",
+   "start": 3.197,
+   "end": 3.217
+  },
+  {
+   "w": "meant",
+   "start": 3.317,
+   "end": 3.518
+  },
+  {
+   "w": "it.",
+   "start": 3.639,
+   "end": 3.739
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "1ba5d348742a1eeb",
+  "sound": {
+   "from": 0.03,
+   "to": 3.74
+  },
+  "firstWordAfterSound": 0.312,
+  "movedBy": {
+   "start": {
+    "w": "forget.",
+    "by": 0.437,
+    "timing": 0.98,
+    "tool": 0.543
+   },
+   "end": {
+    "w": "forget.",
+    "by": 0.495,
+    "timing": 1.46,
+    "tool": 0.965
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}
