@@ -49,7 +49,17 @@
           "angleDegrees": 16,
           "softness": 0.35,
           "decay": 0,
-          "strength": 6.2
+          "strength": 6.2,
+          "shadow": {
+            "mapPx": 512,
+            "bias": -0.0008,
+            "normalBias": 0.024,
+            "radius": 2.0,
+            "nearM": 0.4,
+            "farM": 1.65,
+            "intensity": 0.55,
+            "note": "B588 (1): dedicated 512 shadow map on men.<who>.top for film tier only (rough stays unshadowed at +0 draws); intensity 0.55 keeps brow/nose/fringe shade clear without closing Sal's eye sockets into dark bands."
+          }
         },
         "fill": {
           "dy": -0.34,

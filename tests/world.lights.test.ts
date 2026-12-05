@@ -170,4 +170,26 @@ describe("the live lights on what moves", () => {
     lights.set(now(0), frame());
     expect(lights.neon.distance).toBeCloseTo(look.lightGroups.neon.reachM, 12);
   });
+
+  it("enables 512 head shadows on men.<who>.top only on film tier with lamp on, keeping rough unshadowed and lamp map untouched (B588)", () => {
+    const lights = built();
+    const filmFrame = (): FrameInfo => ({ ...frame(), tier: "film" });
+    lights.set(now(1), filmFrame());
+    expect(lights.lamp.shadow.mapSize.x).toBe(2048);
+    expect(lights.lamp.shadow.mapSize.y).toBe(2048);
+    for (const seat of SEAT_NAMES) {
+      expect(lights.men[seat].top.castShadow).toBe(true);
+      expect(lights.men[seat].top.shadow.mapSize.x).toBe(512);
+      expect(lights.men[seat].top.shadow.mapSize.y).toBe(512);
+      expect(lights.men[seat].fill.castShadow).toBe(false);
+    }
+    lights.set(now(0), filmFrame());
+    for (const seat of SEAT_NAMES) {
+      expect(lights.men[seat].top.castShadow).toBe(false);
+    }
+    lights.set(now(1), frame());
+    for (const seat of SEAT_NAMES) {
+      expect(lights.men[seat].top.castShadow).toBe(false);
+    }
+  });
 });
