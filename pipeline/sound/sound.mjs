@@ -55,8 +55,9 @@ import { writeGate } from "./gate.mjs";
 import { oneWordTwice, ONE_WORD_ONCE, B559, HALVES, restCutOf } from "./halves.mjs";
 import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, roadRow, laughEnd, laughWords, laughLevel, laughRuns, pulsesFields } from "./lib/laugh.mjs";
 import { hearing } from "./lib/words.mjs";
-import { REST9, isRest9Row, rest9Charged, rest9Guard } from "./lib/rest.mjs";
-import { NOWORD9, burstsOf, burstsLine } from "./lib/noword.mjs";
+import { REST9, isRest9Row, rest9Charged, rest9Guard, B626, shipOrStay } from "./lib/rest.mjs";
+import { writeFaceFields } from "./facefields.mjs";
+import { NOWORD9, burstsOf, burstsLine, STOPSTART9, MEASURED_AGAIN, noWordReasons } from "./lib/noword.mjs";
 import { restNow } from "./restplan.mjs";
 import { NOTE, NOTE_VOICE, NOTE_LAUGH, notePiece, noteGuard, noteMayBuy, noteCharged, marksOfPiece, notePlan, laughPlan, unitOf, VOICE_UNIT, isNoteRow, noteWhy } from "./lib/note.mjs";
 import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
@@ -1144,6 +1145,16 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
   rows.forEach((r, i) => {
     if (r.row_id === key && r.kind === "voice" && isRest9Row(r) && /\bkept [^\s;]+\.wav/.test(r.note) && !/check not passed|checks passed/.test(r.note)) index = i;
   });
+  // The lead's mail B612 (3): three first takes that missed the old 0.3 s number are measured again by the four
+  // lines of B612 (2), with no call. Only those three, only with --again, only while the old check is the last word.
+  const again = flag("again") === true;
+  if (again) {
+    if (!MEASURED_AGAIN.keys.includes(key)) fail(`${key} is not a row the lead's mail names to be measured again (${MEASURED_AGAIN.keys.join(", ")}). Nothing was done.`, 7);
+    rows.forEach((r, i) => {
+      if (r.row_id === key && r.kind === "voice" && isRest9Row(r) && /\bkept [^\s;]+\.wav/.test(r.note) && r.note.lastIndexOf("check not passed") > r.note.lastIndexOf("checks passed") && !r.note.includes(MEASURED_AGAIN.says)) index = i;
+    });
+    if (index >= 0) { rows = rows.map((r) => ({ ...r })); rows[index].note = `${rows[index].note}; ${MEASURED_AGAIN.says}`; }
+  }
   if (index < 0) fail(`${key} has no kept take of the lines without a voice that waits to be measured. Nothing was done.`, 7);
   const stem = /\bkept ([^\s;]+)\.wav/.exec(rows[index].note)[1];
   const kept = path.join(P.voiceSource, `${stem}.wav`);
@@ -1167,8 +1178,8 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
   // two hearings say. Measured on the take's own sound. `halves.mjs --line <row>` may then cut it with no call, if
   // a stretch of it holds every measure (B544 (3)); if none does, the row waits for its one second take.
   // The lead's mail B591: a row with no word, made alone. Its bursts are counted on its cut, printed beside the
-  // same numbers of Vince's old cut and of versions A, B and C; a take that reads as separate bursts with pauses
-  // like the old one is said so and is not kept without a second take.
+  // same numbers of Vince's old cut and of versions A, B and C; a take the four lines of B612 (2) name stop-start
+  // (short sounds with long pauses, as the old one) is said so and is not kept without a second take.
   const noWord = unit.how === "line" && sceneRows[0].kind !== "line";
   let bursts = null;
   if (noWord) {
@@ -1195,7 +1206,7 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
       if (noWord) {
         const cut = decode(path.join(P.voiceCuts, `${id}.wav`));
         const record = JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8"));
-        fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, noWord: { rule: NOWORD9.rule, bursts, listenFirst: `a row with no word, bought alone and first on the lead's word (${NOWORD9.rule}): ${bursts.count} burst${bursts.count === 1 ? "" : "s"} of ${bursts.lengths.join(", ")} s${bursts.gaps.length ? `, gaps of ${bursts.gaps.join(", ")} s` : ", no gap"} (MEASURED). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it` }, ...pulsesFields(cut.mono, cut.rate) }, null, 1) + "\n");
+        fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, noWord: { rule: NOWORD9.rule, stopStart: STOPSTART9.rule, bursts, seconds: cut.seconds, listenFirst: noWordReasons(bursts, cut.seconds)[0] }, ...pulsesFields(cut.mono, cut.rate) }, null, 1) + "\n");
       }
       keptCuts.push({ id, sha256: sha(path.join(P.voiceCuts, `${id}.wav`)).slice(0, 16) });
     }
@@ -2054,6 +2065,14 @@ const cmdShip = () => {
       if (held) m.notShipped.push({ row: id, take: 1, heldForItsWords: true, why: `the line \`${id}\` has more than ${SECOND_WAY.moreWordsThan} words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (${SECOND_WAY.rule}); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in` });
       if (!sceneOk.get(scene) || held) {
         const old = m.voice.find((v) => v.id === id);
+        // The lead's ruling B626 (a): a row that is in the list is not taken out before its replacement is in.
+        // Its entry, its two files and its cut stay as they are until a new take of it passes.
+        const inList = Boolean(old) && ctx.sets.every((set) => fs.existsSync(path.join(root, old.files?.[set.name]?.file ?? path.join("public/audio", set.name, "voice", `${id}.${set.ext}`))));
+        if (shipOrStay({ inList, passes: sceneOk.get(scene), held }) === B626.stays) {
+          m.notShipped = m.notShipped.filter((x) => x.row !== id);
+          console.log(`${id}: ${held ? "it is held for its words" : "its take does not pass"}, and it is in the list: its old file stays until a new take passes (${B626.rule}).`);
+          continue;
+        }
         for (const set of ctx.sets) fs.rmSync(path.join(root, old?.files?.[set.name]?.file ?? path.join("public/audio", set.name, "voice", `${id}.${set.ext}`)), { force: true });
         for (const set of ctx.sets) fs.rmSync(path.join(P.ship, set.name, "voice", `${id}.json`), { force: true });
         m.voice = m.voice.filter((v) => v.id !== id);
@@ -2074,6 +2093,8 @@ const cmdShip = () => {
         continue;
       }
       const e = shipVoice(id, ctx);
+      // A row with no word carries `bursts` and `level30` for the faces, in its record and beside its file in each set (B622 (5)).
+      if (e) writeFaceFields(id, { dir: P.voiceCuts, ship: P.ship });
       if (e) m.voice = [...m.voice.filter((v) => v.id !== id), e];
       if (e) readBackOf(e.id, e.files);
     }

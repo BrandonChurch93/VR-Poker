@@ -3,11 +3,11 @@
 // head whatever the table's plays say; the bursts of a cut, counted as the kit's laugh marks count runs; and the
 // same numbers of Vince's old cut and of versions A, B and C, the last three measured again from their files.
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { NOWORD9, burstsOf, burstsLine, burstsWords, BURSTS_BESIDE, firstFaults, withFirst, isNoWord } from "../pipeline/sound/lib/noword.mjs";
+import { NOWORD9, STOPSTART9, NAMED_AND_STANDS, MEASURED_AGAIN, FACE_FIELDS, faceFields, nearTheLines, stopStartOf, noWordReasons, burstsOf, burstsLine, burstsWords, BURSTS_BESIDE, firstFaults, withFirst, isNoWord } from "../pipeline/sound/lib/noword.mjs";
 // @ts-expect-error a plain module with no types
 import { restUnits, restWalk, rest9Guard, REST9 } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
@@ -18,6 +18,8 @@ import { restNow, firstRows } from "../pipeline/sound/restplan.mjs";
 import { decode } from "../pipeline/sound/lib/files.mjs";
 // @ts-expect-error a plain module with no types
 import { measuredReasons } from "../pipeline/sound/listenfirst.mjs";
+// @ts-expect-error a plain module with no types
+import { wordlessIds } from "../pipeline/sound/facefields.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const rate = 48000;
@@ -140,23 +142,27 @@ describe("the bursts of a cut, beside Vince's old cut and versions A, B and C (B
     const old = burstsOf(sound(2.54, [[0.05, 0.24], [0.78, 0.87], [1.43, 1.49], [2.15, 2.26]]), rate);
     expect(old.count).toBe(4);
     expect(old.apart).toBe(true);
+    expect(old.stopStart.by).toEqual(["a", "b", "c", "d"]);
     expect(old.widest).toBeGreaterThanOrEqual(0.5);
     const line = burstsLine(old, 2.54);
     expect(line.pass).toBe(false);
     expect(line.name).toBe(NOWORD9.check);
-    expect(line.detail).toContain("It reads as separate bursts with pauses, as Vince's old cut does");
+    expect(line.detail).toContain("It is named stop-start, as Vince's old cut is, by (a) a silence of");
     expect(line.detail).toContain("Not kept without a second take");
     // One unbroken run.
     const one = burstsOf(sound(2.0, [[0.05, 1.9]]), rate);
     expect(one.count).toBe(1);
     expect(one.gaps).toEqual([]);
     expect(burstsLine(one, 2.0).pass).toBe(true);
-    // Two bursts 0.2 s apart: under the kit's 0.3 s, not "pauses like the old one".
+    // Two bursts 0.2 s apart: no line names them.
     const near = burstsOf(sound(2.0, [[0.05, 0.9], [1.1, 1.9]]), rate);
     expect(near.count).toBe(2);
     expect(near.apart).toBe(false);
-    // Two bursts 0.4 s apart miss it.
-    expect(burstsOf(sound(2.0, [[0.05, 0.7], [1.1, 1.9]]), rate).apart).toBe(true);
+    // Two long runs with one pause for breath of 0.4 s between them are not that fault (B612 (2)).
+    expect(burstsOf(sound(2.0, [[0.05, 0.7], [1.1, 1.9]]), rate).apart).toBe(false);
+    // The same pause beside a burst shorter than 0.6 s is named by (c); a pause of 0.5 s or longer by (a).
+    expect(burstsOf(sound(2.0, [[0.05, 0.5], [0.9, 1.9]]), rate).stopStart.by).toEqual(["c"]);
+    expect(burstsOf(sound(2.4, [[0.05, 0.75], [1.25, 2.3]]), rate).stopStart.by).toEqual(["a"]);
     // Every line prints the four cuts beside it, and never how a cut sounds.
     for (const l of [line, burstsLine(one, 2.0)]) {
       for (const x of BURSTS_BESIDE) expect(l.detail).toContain(`${x.name} (${x.seconds.toFixed(2)} s) ${burstsWords(x)}`);
@@ -164,6 +170,69 @@ describe("the bursts of a cut, beside Vince's old cut and versions A, B and C (B
       expect(l.detail).not.toMatch(/\b(sounds good|sounds right|natural|is good)\b/i);
     }
     expect(NOWORD9.pauseSeconds).toBe(0.3);
+  });
+
+  it("the four lines of B612 (2) read the sound owner's own table as the lead's mail does", () => {
+    // Each row: the bursts and gaps MEASURED on Dec 5, 2026 (mails of 3:48, 3:52 and 4:07 AM MT), and the lines that name it.
+    const table: [string, number[], number[], string[]][] = [
+      ["Vince's old cut", [0.19, 0.09, 0.06, 0.11], [0.54, 0.56, 0.66], ["a", "b", "c", "d"]],
+      ["version A", [1.93], [], []],
+      ["version B", [1.93, 1.55, 0.11], [0.2, 0.16], []],
+      ["version C", [0.75, 2.81], [0.18], []],
+      ["F1.31 take 1", [0.59, 1.47, 0.43, 0.03], [0.23, 0.36, 0.17], ["c"]],
+      ["F1.32 take 1", [1.42, 1.06, 0.68, 2.06], [0.29, 0.15, 0.32], []],
+      ["F1.33 take 1", [7.32, 0.06], [0.18], []],
+      ["F1.34 take 1", [2.04], [], []],
+      ["F1.35 take 1", [0.77, 0.19, 0.82, 1.42, 1.14], [0.16, 0.19, 0.4, 0.17], []],
+      ["F1.03 take 1", [1.1, 0.16, 0.14, 1.4, 1.47, 1.02, 0.58, 0.1, 0.18, 0.46], [0.18, 0.2, 0.19, 0.49, 0.25, 0.16, 0.18, 0.2, 0.15], []],
+      ["F1.04 take 1", [1.29, 0.17, 0.9, 0.08, 0.04], [0.17, 0.15, 0.15, 0.19], []],
+      ["F1.05 take 1", [0.44, 0.28, 0.06], [0.9, 0.15], ["a", "c"]],
+      ["D1.r01", [0.4, 0.05], [0.16], []],
+      ["D1.r03", [1.11, 0.06, 0.05, 0.03, 0.01], [0.17, 0.19, 0.23, 0.25], ["d"]],
+      ["D2.r04", [0.57], [], []],
+    ];
+    for (const [name, lengths, gaps, by] of table) {
+      const r = stopStartOf({ lengths, gaps });
+      expect(r.by, name).toEqual(by);
+      expect(r.named, name).toBe(by.length > 0);
+      expect(r.why.length, name).toBe(by.length);
+    }
+    // The lead's mail names the old cut by (a, c, d); (b) holds too, three silences of 0.3 s or longer. Told to the lead.
+    // The numbers stand as the mail gives them.
+    expect(STOPSTART9).toMatchObject({ longSilenceSeconds: 0.5, silenceSeconds: 0.3, besideBurstSeconds: 0.6, shortBurstSeconds: 0.25, shortShareMax: 0.15, shortInARow: 3, longRowSeconds: 6.0 });
+    // The edges: at the number is named for a silence; a burst of exactly 0.6 s or 0.25 s is not short.
+    expect(stopStartOf({ lengths: [1, 1], gaps: [0.5] }).by).toEqual(["a"]);
+    expect(stopStartOf({ lengths: [1, 1], gaps: [0.49] }).by).toEqual([]);
+    expect(stopStartOf({ lengths: [0.6, 1], gaps: [0.3] }).by).toEqual([]);
+    expect(stopStartOf({ lengths: [0.59, 1], gaps: [0.3] }).by).toEqual(["c"]);
+    expect(stopStartOf({ lengths: [1, 1, 1], gaps: [0.3, 0.3] }).by).toEqual(["b"]);
+    expect(stopStartOf({ lengths: [1, 0.25, 0.25, 0.25], gaps: [0.1, 0.1, 0.1] }).by).toEqual([]);
+    expect(stopStartOf({ lengths: [2, 0.1, 0.1, 0.1], gaps: [0.1, 0.1, 0.1] }).by).toEqual(["d"]);
+    expect(stopStartOf({ lengths: [1, 0.2], gaps: [0.1] }).by).toEqual(["d"]);
+    // One burst has no silence and no stop and start: never named, however short (the sound owner's reading of (d)).
+    expect(stopStartOf({ lengths: [0.2], gaps: [] }).named).toBe(false);
+  });
+
+  it("the rows the check names that stand on the lead's word: D1.r03, measured from its cut, named by (d), not cut", () => {
+    expect(NAMED_AND_STANDS.map((x: { id: string }) => x.id)).toEqual(["D1.r03"]);
+    const d = decode(join(root, "audio/voice/cuts/D1.r03.wav"));
+    const b = burstsOf(d.mono, d.rate);
+    expect({ lengths: b.lengths, gaps: b.gaps }).toEqual({ lengths: [1.11, 0.06, 0.05, 0.03, 0.01], gaps: [0.17, 0.19, 0.23, 0.25] });
+    expect(b.stopStart.by).toEqual(NAMED_AND_STANDS[0].by);
+    expect(Math.abs(d.seconds - 2.28)).toBeLessThan(0.006);
+    expect(NAMED_AND_STANDS[0].why).toContain("B612 (6)");
+    // The two beside it that the faces speak are not named.
+    for (const id of ["D1.r01", "D2.r04"]) { const x = decode(join(root, "audio/voice/cuts", `${id}.wav`)); expect(burstsOf(x.mono, x.rate).apart, id).toBe(false); }
+  });
+
+  it("every kept row of the list that goes first is not named by the four lines, as its cut measures now", () => {
+    const first = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { rows: { id: string }[] };
+    for (const r of first.rows) {
+      const wav = join(root, "audio/voice/cuts", `${r.id}.wav`);
+      if (!existsSync(wav)) continue;
+      const d = decode(wav);
+      expect(burstsOf(d.mono, d.rate).apart, r.id).toBe(false);
+    }
   });
 
   it("versions A, B and C, measured again from the files made for Brandon's ear, read as the numbers printed beside every take", () => {
@@ -185,6 +254,14 @@ describe("the bursts of a cut, beside Vince's old cut and versions A, B and C (B
   it("a kept row with no word is named in the listen-first list of Job 3 by the reason its record carries", () => {
     const reason = "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1 burst of 1.2 s, no gap (MEASURED). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it";
     expect(measuredReasons({ of: REST9.of, made: "one line alone", noWord: { listenFirst: reason } }, "", null)).toEqual([reason]);
+    // With its bursts and its length in the record, the list says its length and what the four lines say; over 6.0 s it is marked (B612 (3), (5)).
+    const short = measuredReasons({ of: REST9.of, made: "one line alone", seconds: 2.18, noWord: { bursts: { count: 1, lengths: [2.04], gaps: [] }, listenFirst: reason } }, "", null) as string[];
+    expect(short).toHaveLength(1);
+    expect(short[0]).toContain("2.18 s long; 1 burst of 2.04 s, no gap (MEASURED); not named stop-start");
+    const long = measuredReasons({ of: REST9.of, made: "one line alone", seconds: 7.93, noWord: { bursts: { count: 2, lengths: [7.32, 0.06], gaps: [0.18] } } }, "", null) as string[];
+    expect(long).toHaveLength(2);
+    expect(long[1]).toContain("a wordless row over 6.0 s (the lead's mail B612 (5)): 7.93 s (MEASURED). It is kept whole");
+    expect(noWordReasons({ count: 1, lengths: [6.0], gaps: [] }, 6.0)).toHaveLength(1);
     expect(measuredReasons({ of: REST9.of, made: "one line alone" }, "", null)).toEqual([]);
   });
 });
@@ -203,5 +280,72 @@ describe("what a hearing of a row with no word, made alone, counts as a word (he
     for (const heard of ["Ahahahahaha!", "Ha ha ha ha ha.", "Hehehehe!", "A-ha-ha-ha-ha!", "Ahehehehe.", ""]) expect(lay(heard).pass, heard).toBe(true);
     expect(lay("Oh my god, hahaha").other).toEqual(["oh", "my", "god"]);
     expect(lay("Stop it.").pass).toBe(false);
+  });
+});
+
+describe("the two fields the faces read beside a row with no word: bursts and level30 (B612 (5), B622 (5))", () => {
+  const ids = wordlessIds() as string[];
+  it("every row with no word that has a cut carries them, in its record and in the copy beside its file in each set", () => {
+    // The rows of today, at the least: the F1 rows kept, the D rows with no word, C6.21.
+    for (const id of ["C6.21", "D1.r01", "D1.r03", "D2.r01", "D2.r04", "F1.03", "F1.04", "F1.32", "F1.33", "F1.34", "F1.35"]) expect(ids, id).toContain(id);
+    for (const id of ids) {
+      const cut = decode(join(root, "audio/voice/cuts", `${id}.wav`));
+      const record = JSON.parse(readFileSync(join(root, "audio/voice/cuts", `${id}.json`), "utf8"));
+      // `bursts` equals the check's own count.
+      const b = burstsOf(cut.mono, cut.rate);
+      expect(record.bursts.length, id).toBe(b.count);
+      expect(record.bursts.map(([from, to]: number[]) => Math.round((to - from) * 100) / 100), id).toEqual(b.lengths);
+      expect(record.bursts.slice(1).map(([from]: number[], i: number) => Math.round((from - record.bursts[i][1]) * 100) / 100), id).toEqual(b.gaps);
+      // `level30` holds the row's length times 30 numbers, within 1.
+      expect(Math.abs(record.level30.length - cut.seconds * 30), id).toBeLessThanOrEqual(1);
+      expect(Math.abs(record.level30.length - record.seconds * 30), id).toBeLessThanOrEqual(1);
+      for (const x of record.level30) { expect(Number.isFinite(x), id).toBe(true); expect(x, id).toBeLessThanOrEqual(0); expect(x, id).toBeGreaterThanOrEqual(FACE_FIELDS.floorDb); }
+      // Measured again here they are the same, and the copies in the two sets are the record's own bytes.
+      const again = faceFields(cut.mono, cut.rate);
+      expect(record.bursts, id).toEqual(again.bursts);
+      expect(record.level30, id).toEqual(again.level30);
+      expect(record.faceFieldsBy.rule, id).toBe(FACE_FIELDS.rule);
+      for (const set of ["opus", "mp3"]) {
+        const beside = join(root, "public/audio", set, "voice", `${id}.json`);
+        if (existsSync(beside)) expect(readFileSync(beside, "utf8"), `${id} ${set}`).toBe(readFileSync(join(root, "audio/voice/cuts", `${id}.json`), "utf8"));
+      }
+    }
+  });
+
+  it("the level is loud inside a burst and low in the silence between two", () => {
+    const d = sound(2.0, [[0.1, 0.8], [1.3, 1.9]]);
+    const f = faceFields(d, rate);
+    expect(f.bursts).toEqual([[0.1, 0.8], [1.3, 1.9]]);
+    expect(f.level30).toHaveLength(60);
+    expect(f.level30[12]).toBeGreaterThan(-30); // 0.40 to 0.43 s, inside the first burst
+    expect(f.level30[30]).toBe(FACE_FIELDS.floorDb); // 1.00 to 1.03 s, in the silence
+    expect(f.level30[45]).toBeGreaterThan(-30); // 1.50 to 1.53 s, inside the second
+  });
+});
+
+describe("what B622 adds to the check and the list", () => {
+  it("how near a row that is not named sits to the lines: F1.04 by its short bursts, F1.03 by its widest silence", () => {
+    expect(nearTheLines({ lengths: [1.29, 0.17, 0.9, 0.08, 0.04], gaps: [0.17, 0.15, 0.15, 0.19] })).toEqual(["its bursts shorter than 0.25 s make 12 in 100 of the voiced time against (d)'s 15"]);
+    expect(nearTheLines({ lengths: [1.1, 0.16, 0.14, 1.4, 1.47, 1.02, 0.58, 0.1, 0.18, 0.46], gaps: [0.18, 0.2, 0.19, 0.49, 0.25, 0.16, 0.18, 0.2, 0.15] })).toEqual(["its widest silence is 0.49 s against (a)'s 0.50 s"]);
+    // Not near: F1.32, F1.33, F1.34, F1.35, D1.r01's 11 in 100 is near by the sound owner's 5 in 100.
+    expect(nearTheLines({ lengths: [1.42, 1.06, 0.68, 2.06], gaps: [0.29, 0.15, 0.32] })).toEqual([]);
+    expect(nearTheLines({ lengths: [7.32, 0.06], gaps: [0.18] })).toEqual([]);
+    expect(nearTheLines({ lengths: [2.04], gaps: [] })).toEqual([]);
+    expect(nearTheLines({ lengths: [0.77, 0.19, 0.82, 1.42, 1.14], gaps: [0.16, 0.19, 0.4, 0.17] })).toEqual([]);
+    // A named cut is named, not near.
+    expect(nearTheLines({ lengths: [0.44, 0.28, 0.06], gaps: [0.9, 0.15] })).toEqual([]);
+    const reasons = noWordReasons({ count: 10, lengths: [1.1, 0.16, 0.14, 1.4, 1.47, 1.02, 0.58, 0.1, 0.18, 0.46], gaps: [0.18, 0.2, 0.19, 0.49, 0.25, 0.16, 0.18, 0.2, 0.15] }, 8.89) as string[];
+    expect(reasons).toHaveLength(3);
+    expect(reasons[1]).toContain("heard first among the rows with no word (the lead's mail B622 (3)): its widest silence is 0.49 s against (a)'s 0.50 s");
+    expect(reasons[2]).toContain("a wordless row over 6.0 s (the lead's mail B612 (5)): 8.89 s");
+  });
+
+  it("the three first takes B612 (3) keeps whole are the only ones measured again, and each is in the list of what ships", () => {
+    expect(MEASURED_AGAIN.keys).toEqual(["F1.32", "F1.35", "F1.03"]);
+    const m = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8")) as { items: Record<string, { pieces: { seconds: number }[] }> };
+    const whole: Record<string, number> = { "F1.32": 6.48, "F1.35": 5.68, "F1.03": 8.89 };
+    for (const [id, seconds] of Object.entries(whole)) expect(m.items[id]?.pieces[0].seconds, id).toBe(seconds);
+    const src = readFileSync(join(root, "pipeline/sound/sound.mjs"), "utf8");
+    expect(src).toContain("if (!MEASURED_AGAIN.keys.includes(key)) fail(");
   });
 });

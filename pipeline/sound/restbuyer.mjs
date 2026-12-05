@@ -71,6 +71,16 @@ for (;;) {
   const walk = restWalk(now.units.filter((u) => !mine(u.key).length), REST9.ceiling, charged);
   let unit = walk.buy[0] ?? null;
   let second = null;
+  // The lead's mail B612 (4): the one second take of the rows it names goes before the order's next unit.
+  const oneMissed = (u) => {
+    const rows = mine(u.key).filter((r) => (num(r.credits_charged) ?? 0) > 0 && !/failed call|refused|thrown away|cut off/i.test(r.note));
+    return rows.length === 1 && says(rows[0].note) === "not passed" && !mine(u.key).some((r) => /^remake of take 1\b/.test(r.note)) && !u.held.length && charged + u.credits <= REST9.ceiling;
+  };
+  const onWord = now.units.find((u) => REST9.secondOnTheLeadsWord.keys.includes(u.key) && oneMissed(u)) ?? null;
+  if (onWord) {
+    unit = onWord;
+    second = `failed check, ${missedOf(mine(unit.key).pop().note)}`.slice(0, 300);
+  }
   if (!unit && secondPass) {
     // The second pass: the first unit of the order whose one take missed a check and that has had no second take.
     unit = now.units.find((u) => {
@@ -157,6 +167,7 @@ for (;;) {
   }
   console.log(`${dryDir ? "DRY, no call | " : ""}${mt()} | ${unit.key}${unit.how === "scene" ? ` (${unit.ids.length} rows, kept ${unit.keep.length})` : ""}${second ? " SECOND" : ""} | planned ${row.planned_credits} charged ${row.credits_charged} | job ${job} | total ${total} | ${verdict}${shipNote} | call ${callSeconds.toFixed(0)} s, all ${((Date.now() - started) / 1000).toFixed(0)} s`);
   // What stops the buying.
+  if (!dryDir && onWord && says(row.note) !== "passed") stop(`${unit.key}'s one second take on the lead's word did not pass (${verdict.slice(0, 200)}): stop and report; no third take without the lead's word (${REST9.secondOnTheLeadsWord.rule})`, 24);
   if (/HTTP 40[13]\b/.test(row.note) || /HTTP 40[13]\b/.test(out)) stop("the service answered 401 or 403: the spending stops and the lead is told", 20);
   if (!keptTake) stop(`the call kept no take: ${row.note.slice(-300)}`, 16);
   if ((num(row.credits_charged) ?? 0) > (num(row.planned_credits) ?? 0) * (1 + REST9.chargeOverPlanStops)) stop(`${unit.key} was charged ${row.credits_charged} against ${row.planned_credits} planned, more than 10 in 100 over: the lead is told at once (B514)`, 21);

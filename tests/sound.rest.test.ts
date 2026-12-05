@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
 import { unitState } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
-import { REST9, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
@@ -175,6 +175,18 @@ describe("the job's guard", () => {
     const missed = bought([], "A1.01", 8, 7, "kept x.wav; check not passed: words heard");
     // The first pass is not over.
     expect(rest9Guard(missed, first, u, 8, { second: "words heard" }).why).toContain("the first pass is not over");
+    // Two rows alone may have it before the pass is over, on the lead's word (B612 (4)); each once, and only after a missed check.
+    expect(REST9.secondOnTheLeadsWord.keys).toEqual(["F1.31", "F1.05", "A6.18"]);
+    for (const key of REST9.secondOnTheLeadsWord.keys) {
+      const named = { ...first, key };
+      const one = bought([], key, 20, 20, "kept x.wav; check not passed: stop-start");
+      const g = rest9Guard(one, named, u, 20, { second: "stop-start" });
+      expect(g.ok, key).toBe(true);
+      expect(g.note, key).toContain("before the first pass is over on the lead's word (the lead's mails B612 (4) and B637 (1), Dec 5, 2026)");
+      expect(rest9Guard(bought([], key, 20, 20, "kept x.wav; checks passed"), named, u, 20, { second: "x" }).why, key).toContain("missed no check");
+      expect(rest9Guard(bought(one, key, 20, 20, g.note), named, u, 20, { second: "x" }).why, key).toContain("has had its one second take");
+      expect(rest9Guard(one, named, u, 20, { second: "x", ceiling: 30 }).ok, key).toBe(false);
+    }
     // With every other unit that has plays bought, it is allowed, once.
     let rows = missed;
     for (const x of u.slice(1, 5)) rows = bought(rows, x.key, x.credits, x.credits);
@@ -253,5 +265,27 @@ describe("the plan on the real files", () => {
     expect(t.asRounded044).toBe(t.calls);
     expect(t.ledgerCountsSent).toBe(t.calls);
     expect(t.perOutside.most / t.perOutside.least).toBeGreaterThan(2);
+  });
+});
+
+describe("a row that is in the list is not taken out before its replacement is in (B626 (a))", () => {
+  it("a take that passes ships; a row in the list whose take does not pass, or that is held, stays with its old file; a row not in the list stays out", () => {
+    expect(shipOrStay({ inList: true, passes: true, held: false })).toBe(B626.ships);
+    expect(shipOrStay({ inList: false, passes: true, held: false })).toBe(B626.ships);
+    expect(shipOrStay({ inList: true, passes: false, held: false })).toBe(B626.stays);
+    expect(shipOrStay({ inList: true, passes: true, held: true })).toBe(B626.stays);
+    expect(shipOrStay({ inList: false, passes: false, held: false })).toBe(B626.out);
+    expect(shipOrStay({ inList: false, passes: true, held: true })).toBe(B626.out);
+  });
+
+  it("ship asks it before it takes a row's files and entry away", () => {
+    const src = readFileSync(join(root, "pipeline/sound/sound.mjs"), "utf8");
+    const at = src.indexOf("if (shipOrStay({ inList, passes: sceneOk.get(scene), held }) === B626.stays)");
+    expect(at).toBeGreaterThan(0);
+    const removes = src.indexOf("m.voice = m.voice.filter((v) => v.id !== id);", at);
+    expect(removes).toBeGreaterThan(at);
+    // Nothing between the question and the removal takes a file away, and the question ends in `continue`.
+    expect(src.slice(at, removes)).toContain("continue;");
+    expect(src.slice(0, at).lastIndexOf("fs.rmSync(path.join(P.ship, set.name, \"voice\"")).toBeLessThan(src.slice(0, at).lastIndexOf("if (!sceneOk.get(scene) || held) {"));
   });
 });

@@ -15,6 +15,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { oneWordTwice, wordsSpoken, B559 } from "./halves.mjs";
 import { REST9 } from "./lib/rest.mjs";
+import { noWordReasons, MEASURED_AGAIN } from "./lib/noword.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const f3 = (x) => Number(x).toFixed(3);
@@ -28,7 +29,12 @@ export const measuredReasons = (cut, spoken, take) => {
   }
   // A row with no word, bought alone and first (B582 (1): "each in the listen-first list"). Its reason is the one
   // its cut's record carries: its bursts, measured, and that nobody has heard it.
-  if (cut.noWord?.listenFirst) out.push(cut.noWord.listenFirst);
+  // Written here from the bursts its record carries, so that every such row has its length and what the four lines
+  // of B612 (2) say of it, and a row over 6.0 s is marked with its length (B612 (3), (5)).
+  if (cut.noWord?.bursts && typeof cut.seconds === "number") out.push(...noWordReasons(cut.noWord.bursts, cut.seconds));
+  else if (cut.noWord?.listenFirst) out.push(cut.noWord.listenFirst);
+  // The lead's mails B612 (3) and B637 (2): "marked as first takes kept by the bursts, with a snort or a cough UNKNOWN to the tool".
+  if (MEASURED_AGAIN.keys.includes(cut.id)) out.push(`a first take kept whole by its bursts (the lead's mails B612 (3) and B637 (2)): it missed the 0.3 s number of B591 and was measured again with no call by the four lines of B612 (2), which do not name it (MEASURED). Both hearings write only "ha" on it (STATED by a tool): no word of its bracket is heard. The tool writes no token for a snort or a cough: UNKNOWN whether it holds one`);
   const kept = cut.halves?.b544?.measures?.[cut.halves?.kept];
   if (kept?.release) out.push(`the stretch kept ends in a short sound counted as the word's own stop and release (MEASURED; ${B559.rule}, point 2): ${f3(kept.release.seconds)} s of sound after a quiet of ${f3(kept.release.quietBefore)} s. UNKNOWN to the build whether it is the release or a breath`);
   return out;
