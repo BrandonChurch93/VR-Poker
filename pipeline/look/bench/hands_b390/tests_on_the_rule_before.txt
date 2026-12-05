@@ -1,0 +1,46 @@
+     ✓ the table of picture T is set once: one of each thing 15ms
+     ✓ a fist brought down on the felt beside the player's glass knocks and takes nothing, however the fist is made  996ms
+     ✓ a controller's grip squeezed as the hand comes down beside the glass is a knock too 38ms
+     ✓ a hand that closes on the glass from over the same spots takes it, stopped or still arriving  911ms
+     × beside the player's cards, the house card and his roll: the fist knocks, the hand that closes on the thing takes it 470ms
+     ✓ a fist that has struck the felt is spent: lifted and brought to the glass still shut, it takes nothing until it opens and closes 99ms
+     ✓ an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: left box, the near half  6585ms
+     ✓ an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: left box, the far half  7449ms
+     ✓ an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: right box, the near half  4969ms
+     ✓ an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: right box, the far half  7127ms
+     ✓ a reach at the knock's speed for a stack of his, his cards, the house card, his roll and his glass sends no knock move  305ms
+     ✓ an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the near half  2493ms
+     ✓ an open hand that strikes and stays down sends none, at every spot: left box, the near half  3764ms
+     ✓ an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the far half  3965ms
+     ✓ an open hand that strikes and stays down sends none, at every spot: left box, the far half  3873ms
+     ✓ an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the near half  2269ms
+     ✓ an open hand that strikes and stays down sends none, at every spot: right box, the near half  2188ms
+     ✓ an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the far half  1265ms
+     ✓ an open hand that strikes and stays down sends none, at every spot: right box, the far half  1904ms
+     ✓ a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the near half  7325ms
+     ✓ a fist that strikes and stays down sends none, at every spot: left box, the near half  6280ms
+     × a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the far half 516ms
+     ✓ a fist that strikes and stays down sends none, at every spot: left box, the far half  6646ms
+     ✓ a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the near half  5044ms
+     ✓ a fist that strikes and stays down sends none, at every spot: right box, the near half  8741ms
+     × a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the far half 160ms
+     ✓ a fist that strikes and stays down sends none, at every spot: right box, the far half  5987ms
+     ✓ an open hand tapped on bare felt sends exactly one knock move, on the tick it has come up 2 cm again 97ms
+     ✓ a fist rapped on the same bare felt sends exactly one, on the lift and not on the strike  447ms
+     ✓ the move follows the lift: a hand down longer comes later, and a lift later than the time sends none  9152ms
+     ✓ a hand lowered through the table to the lap sends none, open or fist; one that dips under the felt and comes back above it sends one  1046ms
+     ✓ an open hand that strikes bare felt, closes there and then comes up was reaching: no knock move 130ms
+     ✓ an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: left box, the near half  5302ms
+     ✓ an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: left box, the far half  6038ms
+     ✓ an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: right box, the near half  6449ms
+     ✓ an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: right box, the far half  3286ms
+       ✓ the table has his five lying cards and the house card 0ms
+       × rapped on the middle of each of his five cards and of the house card and lifted: one knock move, on the lift 47ms
+       ✓ an open hand tapped on the same cards and lifted sends none 106ms
+       ✓ a fist that raps a card and stays down, or lifts late, sends none  691ms
+       × a card that moves more than 2 mm under the fist between the strike and the lift: none; 1 mm: one 92ms
+       ✓ a fist's rap that lands on his roll still sends none 65ms
+     ✓ an open hand tapped on the bare felt beside his glass sends one knock move, and so does a fist there; on the glass, none 90ms
+     ✓ a touch on a card of his, or a slide of it past the line, sends no knock move, the hand landing on the card or on the felt beside it  6134ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 39 passed (44)
