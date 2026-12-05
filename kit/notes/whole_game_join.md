@@ -541,6 +541,10 @@ The table's triangles went from 57,550 to 57,708 (158 more): the ranking card's 
 `drawlines.mjs --tier rough --preset night.first --frame 300 --help-open` on `cf6bd1b1` (`drawlines_rough_night.first_300_help.json` and its record). At the frame drawn: 1 caption up (Sal's, placed), the help open.
 
 - `ui.words.rough.lit`: 1 draw, 468 triangles, none in the shadow pass.
-- `ui.words.rough.unlit`: 2 draws, 4 triangles counted (8 in its shape), none in the shadow pass. It is one mesh with one material; the renderer draws it twice. Why: UNKNOWN (not looked into; it is the words unit's mesh).
+- `ui.words.rough.unlit`: 2 draws, 4 triangles counted (8 in its shape), none in the shadow pass. It is one mesh with one material; the renderer draws it twice. Read in the code, not tested: its material (`src/ui/roughbatch.ts`, lines 183 to 190) is `transparent: true` with `side: THREE.DoubleSide` and no `forceSinglePass`, and three.js draws such a mesh once for its back and once for its front (`WebGLRenderer.js`, line 2147). It is the words unit's mesh: not changed by me.
 - The words together: 3 draws of 2, 472 triangles, 0 in the shadow pass. STATED by the words unit for its own tree: 2 draws, 476 triangles.
 - The whole frame there: 188 draws, 368,178 triangles.
+
+### Heartbeat, 8:47 PM MT
+
+The whole `npm test` on `cf6bd1b1` has run 16 minutes of about 47; no line of its log reads FAIL so far. Nothing else is drawing on this machine. Stage 4 (rough and film stills, the per-unit counts on both tiers, the smoke alone) starts when it ends.
