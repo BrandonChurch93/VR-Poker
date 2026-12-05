@@ -69213,6 +69213,338 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:47 PM MT",
    "file": "out/work/sound/rest-cuts/B9.11.take1/B9.11.wav"
+  },
+  "054d67ccb3ae3383f7e193ccfa60b70216bb5396eeb94c29421fa654eb792fab:small.en": {
+   "text": "Not the back! Pal, the back is the whole look! Kid, you're gonna want a hat!",
+   "words": [
+    {
+     "w": "Not",
+     "start": 0,
+     "end": 0.88,
+     "p": 0.228
+    },
+    {
+     "w": "the",
+     "start": 0.88,
+     "end": 1.14,
+     "p": 0.988
+    },
+    {
+     "w": "back!",
+     "start": 1.14,
+     "end": 1.64,
+     "p": 0.99
+    },
+    {
+     "w": "Pal,",
+     "start": 2.42,
+     "end": 2.42,
+     "p": 0.818
+    },
+    {
+     "w": "the",
+     "start": 2.6,
+     "end": 2.7,
+     "p": 0.988
+    },
+    {
+     "w": "back",
+     "start": 2.7,
+     "end": 2.92,
+     "p": 0.996
+    },
+    {
+     "w": "is",
+     "start": 2.92,
+     "end": 3.1,
+     "p": 0.991
+    },
+    {
+     "w": "the",
+     "start": 3.1,
+     "end": 3.24,
+     "p": 0.994
+    },
+    {
+     "w": "whole",
+     "start": 3.24,
+     "end": 3.5,
+     "p": 0.994
+    },
+    {
+     "w": "look!",
+     "start": 3.5,
+     "end": 3.96,
+     "p": 0.989
+    },
+    {
+     "w": "Kid,",
+     "start": 7.18,
+     "end": 7.72,
+     "p": 0.211
+    },
+    {
+     "w": "you're",
+     "start": 9.96,
+     "end": 10.36,
+     "p": 0.96
+    },
+    {
+     "w": "gonna",
+     "start": 10.36,
+     "end": 10.48,
+     "p": 0.802
+    },
+    {
+     "w": "want",
+     "start": 10.48,
+     "end": 10.74,
+     "p": 0.981
+    },
+    {
+     "w": "a",
+     "start": 10.74,
+     "end": 10.9,
+     "p": 0.992
+    },
+    {
+     "w": "hat!",
+     "start": 10.9,
+     "end": 11.18,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:17 PM MT",
+   "file": "audio/voice/source/rest.G5.m02.take1.wav"
+  },
+  "98e90f338b29b9d15c78372c18386e986c9a46b5da0d8ad7ba140eeacbbe538a:small.en": {
+   "text": "Not the back! Pal, the back is the whole look!",
+   "words": [
+    {
+     "w": "Not",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.16
+    },
+    {
+     "w": "the",
+     "start": 0.86,
+     "end": 1.14,
+     "p": 0.988
+    },
+    {
+     "w": "back!",
+     "start": 1.14,
+     "end": 1.62,
+     "p": 0.988
+    },
+    {
+     "w": "Pal,",
+     "start": 2.4,
+     "end": 2.4,
+     "p": 0.854
+    },
+    {
+     "w": "the",
+     "start": 2.62,
+     "end": 2.68,
+     "p": 0.986
+    },
+    {
+     "w": "back",
+     "start": 2.68,
+     "end": 2.9,
+     "p": 0.994
+    },
+    {
+     "w": "is",
+     "start": 2.9,
+     "end": 3.08,
+     "p": 0.991
+    },
+    {
+     "w": "the",
+     "start": 3.08,
+     "end": 3.24,
+     "p": 0.995
+    },
+    {
+     "w": "whole",
+     "start": 3.24,
+     "end": 3.48,
+     "p": 0.995
+    },
+    {
+     "w": "look!",
+     "start": 3.48,
+     "end": 3.86,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:17 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G5.m02.take1/G5.03.wav"
+  },
+  "dd24fbf33c8faf1456e6b1d598cdb1aa4e6fb4ccf9c137745d5a3cae444fa5d4:small.en": {
+   "text": "Ha ha, kid, you're gonna want a hat.",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.145
+    },
+    {
+     "w": "ha,",
+     "start": 0.24,
+     "end": 0.56,
+     "p": 0.632
+    },
+    {
+     "w": "kid,",
+     "start": 1.54,
+     "end": 1.96,
+     "p": 0.766
+    },
+    {
+     "w": "you're",
+     "start": 2.52,
+     "end": 2.82,
+     "p": 0.955
+    },
+    {
+     "w": "gonna",
+     "start": 2.82,
+     "end": 2.94,
+     "p": 0.822
+    },
+    {
+     "w": "want",
+     "start": 2.94,
+     "end": 3.18,
+     "p": 0.974
+    },
+    {
+     "w": "a",
+     "start": 3.18,
+     "end": 3.38,
+     "p": 0.987
+    },
+    {
+     "w": "hat.",
+     "start": 3.38,
+     "end": 3.64,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:17 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G5.m02.take1/G5.04.wav"
+  },
+  "057df9a594a2e9990c6359d2b1cca844d1ab48387f298f96e86bbe948da991b4:small.en": {
+   "text": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA",
+   "words": [
+    {
+     "w": "HA",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.152
+    },
+    {
+     "w": "HA",
+     "start": 0.62,
+     "end": 0.96,
+     "p": 0.108
+    },
+    {
+     "w": "HA",
+     "start": 0.96,
+     "end": 1.52,
+     "p": 0.969
+    },
+    {
+     "w": "HA",
+     "start": 1.52,
+     "end": 2.02,
+     "p": 0.905
+    },
+    {
+     "w": "HA",
+     "start": 2.02,
+     "end": 2.28,
+     "p": 0.856
+    },
+    {
+     "w": "HA",
+     "start": 2.28,
+     "end": 2.44,
+     "p": 0.872
+    },
+    {
+     "w": "HA",
+     "start": 2.44,
+     "end": 2.72,
+     "p": 0.821
+    },
+    {
+     "w": "HA",
+     "start": 2.72,
+     "end": 3,
+     "p": 0.822
+    },
+    {
+     "w": "HA",
+     "start": 3,
+     "end": 3.26,
+     "p": 0.844
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.874
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.898
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.924
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.944
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.954
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.961
+    },
+    {
+     "w": "HA",
+     "start": 3.26,
+     "end": 3.26,
+     "p": 0.963
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:17 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G5.m02.take1/G5.r01.wav"
   }
  },
  "rows": {
@@ -97469,6 +97801,164 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:47 PM MT"
+  },
+  "G5.03": {
+   "id": "G5.03",
+   "piece": "rest.G5.m02",
+   "take": "rest.G5.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Not the back! Pal, the back is the whole look!",
+   "cut": {
+    "file": "audio/voice/source/rest.G5.m02.take1.wav",
+    "start": 0.01,
+    "end": 4.195
+   },
+   "sha256": "98e90f338b29b9d1",
+   "first": {
+    "model": "small.en",
+    "heard": "Not the back! Pal, the back is the whole look!",
+    "pass": true,
+    "want": [
+     "not",
+     "the",
+     "back",
+     "pal",
+     "the",
+     "back",
+     "is",
+     "the",
+     "whole",
+     "look"
+    ],
+    "got": [
+     "not",
+     "the",
+     "back",
+     "pal",
+     "the",
+     "back",
+     "is",
+     "the",
+     "whole",
+     "look"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:17 PM MT"
+  },
+  "G5.04": {
+   "id": "G5.04",
+   "piece": "rest.G5.m02",
+   "take": "rest.G5.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Kid, you're gonna want a hat.",
+   "cut": {
+    "file": "audio/voice/source/rest.G5.m02.take1.wav",
+    "start": 7.545,
+    "end": 11.46
+   },
+   "sha256": "dd24fbf33c8faf14",
+   "first": {
+    "model": "small.en",
+    "heard": "Ha ha, kid, you're gonna want a hat.",
+    "pass": true,
+    "want": [
+     "kid",
+     "youre",
+     "gonna",
+     "want",
+     "a",
+     "hat"
+    ],
+    "got": [
+     "kid",
+     "youre",
+     "gonna",
+     "want",
+     "a",
+     "hat"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ha",
+     "ha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:17 PM MT"
+  },
+  "G5.r01": {
+   "id": "G5.r01",
+   "piece": "rest.G5.m02",
+   "take": "rest.G5.m02.take1",
+   "kind": "cue",
+   "alone": false,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/rest.G5.m02.take1.wav",
+    "start": 4.26,
+    "end": 7.545
+   },
+   "sha256": "057df9a594a2e999",
+   "first": {
+    "model": "small.en",
+    "heard": "HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:17 PM MT"
   }
  }
 }
