@@ -1973,7 +1973,7 @@
   "lowerIsJawShare": 0.5
  },
  "lipsPaint": {
-  "note": "the lips' colour, drawn on the front view [x, z] in mm (x from the middle, the other side mirrored) and kept in the file as the skin's colour picture. upperTop is the upper edge of the upper lip, lowerBottom the lower edge of the lower lip (both read off F3 at rest); both run to the corner of the mouth at cornerXMm, where the meeting line ends. The colour ends at an edge over edgeMm. The meeting line is found from the head itself and painted lineColour within lineHalfMm (soft over lineSoftMm); above it the upper lip is shaded toward lineColour, falling off over shadeOverLineMm. Colours are what the lip would be as a colour of the points.",
+  "note": "the lips' colour, drawn on the front view [x, z] in mm (x from the middle, the other side mirrored) and kept in the file as the skin's colour picture. upperTop is the upper edge of the upper lip, lowerBottom the lower edge of the lower lip (both read off F3 at rest); both run to the corner of the mouth at cornerXMm, where the meeting line ends. The colour ends at an edge over edgeMm. The meeting line is found from the head itself and painted lineColour within lineHalfMm (soft over lineSoftMm); above it the upper lip is shaded toward lineColour, falling off over shadeOverLineMm. Colours are what the lip would be as a colour of the points. The lower lip's colour turns from lowerColour to lowerColourAtItsLowerEdge on the way down, beginning lowerColourTurnsFrom of the way (F3: the lip is redder toward its lower edge). lineStrengthAcross [x mm, share] makes the drawn line weaker toward the sides, where the fold between the lips is already dark by itself.",
   "cornerXMm": 36.5,
   "upperTop": [
    [
@@ -2041,25 +2041,43 @@
    140,
    123
   ],
-  "lineColour": [
-   95,
-   30,
-   28
-  ],
-  "edgeMm": 2.6,
-  "lineHalfMm": 0.4,
-  "lineSoftMm": 0.45,
-  "lineStrength": 1.0,
-  "lineFadeAtCornerMm": 4.0,
-  "shadeOverLineMm": 2.5,
-  "shadeOverLineStrength": 0.45,
-  "jpegQuality": 88,
   "lowerColourAtItsLowerEdge": [
    208,
    124,
    108
   ],
-  "lowerColourTurnsFrom": 0.35
+  "lowerColourTurnsFrom": 0.35,
+  "lineColour": [
+   100,
+   24,
+   22
+  ],
+  "edgeMm": 2.6,
+  "lineHalfMm": 0.5,
+  "lineSoftMm": 0.45,
+  "lineStrength": 1.0,
+  "lineStrengthAcross": [
+   [
+    0,
+    1.0
+   ],
+   [
+    8,
+    0.8
+   ],
+   [
+    15,
+    0.35
+   ],
+   [
+    32,
+    0.35
+   ]
+  ],
+  "lineFadeAtCornerMm": 4.0,
+  "shadeOverLineMm": 2.5,
+  "shadeOverLineStrength": 0.45,
+  "jpegQuality": 88
  },
  "sculpt": [
   {
@@ -2291,16 +2309,16 @@
    "at": [
     0,
     -40,
-    -118
+    -119
    ],
    "radius": [
     22,
     8,
-    5.5
+    7.5
    ],
    "push": [
     0,
-    3.0,
+    2.4,
     0
    ]
   }

@@ -1557,6 +1557,7 @@ def lips_picture(marks, core, path):
     skin_c = np.array(COL["skin"])
     r_up, r_lo, r_line = (np.minimum(np.array(srgb(lp[k_])) / skin_c, 1.0) for k_ in ("upperColour", "lowerColour", "lineColour"))
     r_lo_edge = np.minimum(np.array(srgb(lp.get("lowerColourAtItsLowerEdge", lp["lowerColour"]))) / skin_c, 1.0)
+    across = np.array(lp.get("lineStrengthAcross", [[0, 1.0]]), float)   # where the lips press less the fold itself is dark: the drawn line is weaker there
     turn_from = lp.get("lowerColourTurnsFrom", 0.0)                 # share of the way down the lower lip where its colour begins to turn
 
     def paint(q):
@@ -1571,7 +1572,7 @@ def lips_picture(marks, core, path):
         f = 1 + w[:, None] * (np.where(upper[:, None], r_up[None], lower) - 1)
         dl = dist(q, line_b)
         ends = 1 - smooth01((ax - (corner - lp["lineFadeAtCornerMm"])) / lp["lineFadeAtCornerMm"])
-        wl = (1 - smooth01((dl - lp["lineHalfMm"]) / lp["lineSoftMm"])) * lp["lineStrength"]
+        wl = (1 - smooth01((dl - lp["lineHalfMm"]) / lp["lineSoftMm"])) * lp["lineStrength"] * np.interp(ax, across[:, 0], across[:, 1])
         wl = np.maximum(wl, upper * lp["shadeOverLineStrength"] * np.exp(-np.maximum(z - zl, 0) / lp["shadeOverLineMm"]) * w) * ends
         return f * (1 - wl[:, None]) + r_line[None] * wl[:, None]
 
