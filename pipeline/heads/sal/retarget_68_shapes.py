@@ -2460,11 +2460,12 @@ def assign_retargeted_uvs_and_bake_albedo(
     pid_map[iy0:iy1, ix0:ix1] = 2
 
     part_colors = {
-        3: clay_colors.get("mouth_interior", (0.015, 0.007, 0.007)),
-        4: clay_colors.get("gums", (0.12, 0.045, 0.045)),
-        5: clay_colors.get("tongue", (0.48, 0.165, 0.155)),
-        6: clay_colors.get("teeth_upper", (0.86, 0.82, 0.72)),
-        7: clay_colors.get("teeth_lower", (0.86, 0.82, 0.72)),
+        # Pass 20 (b) 1: warm deep mouth cavity (no flat black void), warm ivory teeth, natural pink tongue
+        3: (0.068, 0.025, 0.022),
+        4: (0.105, 0.038, 0.035),
+        5: (0.44, 0.165, 0.150),
+        6: (0.85, 0.77, 0.63),
+        7: (0.81, 0.73, 0.60),
     }
     for pid, lin_rgb in part_colors.items():
         m = pid_map == pid
@@ -2474,6 +2475,18 @@ def assign_retargeted_uvs_and_bake_albedo(
                 dtype=np.float32,
             )
             albedo[m] = np.clip(srgb, 0.0, 1.0)
+            # Subtle per-tooth vertical groove + gum-line shading so teeth read as separate rounded ivory teeth
+            if pid in (6, 7):
+                pos_t = pos_map[m]
+                # 14 teeth across ~54 mm arch (~7.4 mm pitch for front incisors/canines)
+                tooth_phase = np.cos(pos_t[:, 0] * (2.0 * math.pi / 0.0074))
+                # Groove dips gently between teeth, bright on each tooth's rounded center
+                groove = np.clip((tooth_phase + 0.35) / 1.35, 0.0, 1.0)
+                shade = 0.80 + 0.20 * (groove ** 0.65)
+                # Subtle warmth/shadow near gum-line
+                z_ref = -0.061 if pid == 6 else -0.077
+                gum_fade = 0.90 + 0.10 * np.clip(np.abs(pos_t[:, 2] - z_ref) / 0.008, 0.0, 1.0)
+                albedo[m] = np.clip(albedo[m] * (shade * gum_fade)[:, None], 0.0, 1.0)
 
     valid = pid_map >= 0
     for _ in range(12):
@@ -2546,7 +2559,9 @@ def apply_pass19_upper_lip_guard(H):
             if k in shapes_dict:
                 side_w = _sm(-0.006, 0.004, V_ref[:, 0]) if k.endswith("Left") else _sm(-0.006, 0.004, -V_ref[:, 0])
                 w_lip = w_base * np.maximum(side_w, 0.5)
-                shapes_dict[k][:, 2] += 0.0045 * w_lip
+                shapes_dict[k][:, 2] += 0.0085 * w_lip
+        if "jawOpen" in shapes_dict:
+            shapes_dict["jawOpen"][:, 2] += 0.0035 * w_base
 
     _apply_to(H["verts"], H["shapes"])
     if "rest0" in H and "shapes0" in H:
@@ -2620,13 +2635,26 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 1] *= (1.0 - w_nose)
             D[:, 2] *= (1.0 - w_nose)
 
-            # (b) Forward-translating jaw hinge: reduce backward +dY slide by 65% on chin/jaw/lower-lip/lower-oral
+            # (b) Pass 20 (b) 1: True jaw drop with forward-translating hinge (F1 open oval laugh).
+            # Reduce backward +dY slide by 65% so chin stays forward in profile, and restore full
+            # vertical jaw drop (0.98x instead of Step 2b's 0.82x cut) so chin & lower lip drop cleanly
+            # to match F1's open oval share (~0.12-0.14 of brow-to-chin) without over-dropping on bigPulse.
             w_jaw = (1.0 - _sm(-0.070, -0.062, z)) * (is_skin | is_lower_oral).astype(np.float64)
             D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.65 * w_jaw), D[:, 1])
-            # Step 2b (#5): moderate vertical mouth opening (0.82x drop) & push lower lip forward/full like F1
-            D[:, 2] = np.where(D[:, 2] < 0.0, D[:, 2] * (1.0 - 0.18 * w_jaw), D[:, 2])
+            D[:, 2] = np.where(D[:, 2] < 0.0, D[:, 2] * (1.0 - 0.02 * w_jaw), D[:, 2])
+            # Keep lower lip full & forward like F1/P1
             w_llip_out = w_llip_center * (1.0 - _sm(-0.022, -0.015, y)) * (1.0 - _sm(0.010, 0.020, x))
-            D[:, 1] -= 0.0034 * w_llip_out
+            D[:, 1] -= 0.0036 * w_llip_out
+            # Keep lower teeth & tongue slightly higher/forward inside the dropped jaw so both are
+            # visible inside the open laugh (no flat black void), and tuck gums cleanly back (+Y)
+            # so gums never stripe across mouth_interior at the open corners.
+            is_tongue = np.array([str(p) == "tongue" for p in part_arr], dtype=bool)
+            is_gums = np.array([str(p) == "gums" for p in part_arr], dtype=bool)
+            D[is_teeth_l, 2] += 0.0038
+            D[is_teeth_l, 1] -= 0.0022
+            D[is_tongue, 2] += 0.0045
+            D[is_tongue, 1] -= 0.0030
+            D[is_gums, 1] += 0.0045
 
             # (c) Step 4(d): Jowls spread wider and chin doubles when jaw opens in the laugh (F1).
             # Below z=-0.105 (well away from the cigar corner), add a fleshy double-chin cushion
@@ -2709,36 +2737,52 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.92 * w_outer_ulip_w), D[:, 1])
             D[:, 1] -= 0.0036 * w_outer_ulip_c * (0.5 + 0.5 * w_side)
 
-            # (c) Lower lip: thick, full, lifted gently from narrow U into a wide horizontal wedge (F1)
+            # (c) Pass 20 (b) 1: Stop mouthSmile from fighting jawOpen!
+            # Previously mouthSmile lifted the lower lip center +10.99 mm UP and chin +4.1 mm UP,
+            # cancelling 62% of jawOpen and turning the laugh into a closed-jaw grin.
+            # Damp all upward (+Z) lift on lower lip, chin, and mouth_interior by 85%, push lower lip
+            # gently forward & slightly down into a wide lopsided open oval pulled toward the cigar (+X).
+            is_mint = np.array([str(p) == "mouth_interior" for p in part_arr], dtype=bool)
             w_outer_llip_c = w_llip_center * (1.0 - _sm(-0.023, -0.018, y))
+            # Damp upward (+Z) lift on chin & lower lip (strictly z < -0.082, below upper lip seam,
+            # smooth across full lip depth y < 0.015 so outer & inner lip move together with zero fold-over).
+            w_lower_face = (
+                (is_skin | is_mint).astype(np.float64)
+                * (1.0 - _sm(-0.088, -0.080, z))
+                * (1.0 - _sm(0.004, 0.020, y))
+            )
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.85 * w_lower_face), D[:, 2])
             D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.92 * w_outer_llip_c), D[:, 1])
-            D[:, 1] -= 0.0046 * w_outer_llip_c * (0.5 + 0.5 * w_side)
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.45 * w_outer_llip_c), D[:, 2])
-            # Lift center lower lip slightly & pull outer lower lip wide to turn narrow U into F1's wide wedge
-            D[:, 2] += 0.0028 * w_outer_llip_c * (0.5 + 0.5 * w_side)
+            D[:, 1] -= 0.0040 * w_outer_llip_c * (0.5 + 0.5 * w_side)
+            # Slight downward droop (-1.8 mm) on outer lower lip center so laugh opens into a hearty oval
+            D[:, 2] -= 0.0018 * w_outer_llip_c * (0.5 + 0.5 * w_side)
+            # Damp excessive upward (+Z) Joker-crescent haul on mouth corners across FULL depth (y < 0.015)
+            # so outer corner and inner corner move coherently without folding the corner inside-out!
+            w_cor_z_damp = (
+                (is_skin | is_mint).astype(np.float64)
+                * _sm(0.020, 0.030, ax) * (1.0 - _sm(0.048, 0.062, ax))
+                * _sm(-0.088, -0.078, z) * (1.0 - _sm(-0.056, -0.046, z))
+                * (1.0 - _sm(0.004, 0.020, y))
+            )
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.50 * w_cor_z_damp), D[:, 2])
             w_llip_lat = (
-                is_skin.astype(np.float64)
+                (is_skin | is_mint).astype(np.float64)
                 * _sm(0.014, 0.024, ax) * (1.0 - _sm(0.046, 0.058, ax))
                 * (1.0 - _sm(-0.014, 0.004, y))
                 * _sm(-0.094, -0.082, z) * (1.0 - _sm(-0.068, -0.060, z))
             )
-            D[:, 0] += sgn * 0.0068 * w_llip_lat
+            # Lopsided pull toward cigar side (+X, sgn > 0) matching F1's open oval
+            cigar_side_boost = 1.25 if sgn > 0.0 else 0.82
+            D[:, 0] += sgn * 0.0068 * cigar_side_boost * w_llip_lat
             D[:, 1] -= 0.0022 * w_llip_lat
 
-            # (d) Step 4(g): Eliminate small dark triangle at the viewer's left (anatomical Right, sgn<0)
-            # inner corner of the mouth: tuck mouth_interior further back/inward and cushion the outer
-            # vermilion corner where upper and lower lips meet so no dark inner-pocket triangle shows.
-            is_mint = np.array([str(p) == "mouth_interior" for p in part_arr], dtype=bool)
-            w_mint_cor = is_mint.astype(np.float64) * _sm(0.014, 0.024, ax)
-            D[:, 1] += 0.0075 * w_mint_cor
-            D[:, 0] -= sgn * 0.0055 * w_mint_cor
+            # (d) Pass 20 (b) 1: Keep mouth_interior moving coherently with the lip seam (no torn corner stripes).
             w_cor_clean = (
                 is_skin.astype(np.float64)
                 * _sm(0.020, 0.028, ax) * (1.0 - _sm(0.040, 0.052, ax))
                 * _sm(-0.076, -0.068, z) * (1.0 - _sm(-0.056, -0.046, z))
                 * (1.0 - _sm(-0.014, 0.004, y))
             )
-            # Extra cushion on anatomical Right (viewer's left, sgn < 0) where the dark corner triangle sits
             right_tri_boost = 1.65 if sgn < 0.0 else 1.0
             D[:, 1] -= 0.0036 * right_tri_boost * w_cor_clean
             D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.35 * w_cor_clean), D[:, 2])
