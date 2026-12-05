@@ -1,0 +1,2524 @@
+{
+ "note": "Sal's head in millimetres from the point between the eyes: X right (+ is Sal's left / viewer-right), Y back (front of face is negative), Z up. Measures from F1 (rest front) for outline at cheeks, jowls, jaw and feature heights/widths; P1 (side profile) for crown, brow, glabella, nose bridge/tip, chin and nape roll. Because P1 is laughing, below the nose the closed-mouth rest lip heights and chin offset come from F1 and Sal's existing rest measures.",
+ "scale": 1.27,
+ "scaleNote": "MEASURED on the sheets: pupils 155 px apart on F3 at 0.594 mm a px = 92 mm; the template's eyes are 64 mm apart; 92 / 64 = 1.44",
+ "eyeballRadiusMm": 17.4,
+ "profileShiftMm": 5.0,
+ "profileShiftNote": "the profile's depths are moved 5 mm back: the place of the cornea on P3 is read off a slit of iris and is uncertain by about that much",
+ "backSqueeze": 0.08,
+ "rbfRidge": 0.5,
+ "lidClearMm": 0.4,
+ "heights": [
+  [
+   -260,
+   -230
+  ],
+  [
+   -210,
+   -182
+  ],
+  [
+   -162,
+   -132
+  ],
+  [
+   -148,
+   -118
+  ],
+  [
+   -122,
+   -98
+  ],
+  [
+   -108,
+   -86
+  ],
+  [
+   -93,
+   -72
+  ],
+  [
+   -70,
+   -53
+  ],
+  [
+   -52,
+   -37
+  ],
+  [
+   -20,
+   -15
+  ],
+  [
+   0,
+   0
+  ],
+  [
+   25,
+   21
+  ],
+  [
+   70,
+   56
+  ],
+  [
+   138,
+   100
+  ],
+  [
+   165,
+   105
+  ]
+ ],
+ "heightsNote": "[the template's height times scale, Donnie's height]: chin, under the lower lip, the line of the mouth, top of the upper lip, under the nose, nose tip, the eye band kept, brow. The mouth's line is 91 under the eyes and the lower lip ends at 106 (read again on F3's rest panel with a ruled grid)",
+ "profile": [
+  [
+   100,
+   28.0
+  ],
+  [
+   92,
+   11.0
+  ],
+  [
+   82,
+   -2.0
+  ],
+  [
+   72,
+   -10.5
+  ],
+  [
+   60,
+   -15.5
+  ],
+  [
+   48,
+   -20.0
+  ],
+  [
+   35,
+   -24.5
+  ],
+  [
+   22,
+   -29.0
+  ],
+  [
+   14,
+   -31.0
+  ],
+  [
+   8,
+   -29.5
+  ],
+  [
+   3,
+   -29.0
+  ],
+  [
+   -5,
+   -35.0
+  ],
+  [
+   -13,
+   -40.5
+  ],
+  [
+   -20,
+   -45.5
+  ],
+  [
+   -26,
+   -51.0
+  ],
+  [
+   -32,
+   -55.0
+  ],
+  [
+   -37,
+   -56.5
+  ],
+  [
+   -43,
+   -56.0
+  ],
+  [
+   -48,
+   -52.0
+  ],
+  [
+   -52,
+   -45.0
+  ],
+  [
+   -55,
+   -38.5
+  ],
+  [
+   -62,
+   -39.0
+  ],
+  [
+   -69,
+   -38.0
+  ],
+  [
+   -72,
+   -33.5
+  ],
+  [
+   -78,
+   -36.5
+  ],
+  [
+   -86,
+   -35.5
+  ],
+  [
+   -93,
+   -32.5
+  ],
+  [
+   -100,
+   -31.0
+  ],
+  [
+   -110,
+   -35.5
+  ],
+  [
+   -118,
+   -36.5
+  ],
+  [
+   -128,
+   -31.0
+  ],
+  [
+   -138,
+   -24.0
+  ],
+  [
+   -150,
+   -12.0
+  ],
+  [
+   -162,
+   6.0
+  ]
+ ],
+ "widths": [
+  [
+   100,
+   38
+  ],
+  [
+   92,
+   54
+  ],
+  [
+   82,
+   68
+  ],
+  [
+   72,
+   77
+  ],
+  [
+   60,
+   85
+  ],
+  [
+   48,
+   91
+  ],
+  [
+   35,
+   96
+  ],
+  [
+   20,
+   100
+  ],
+  [
+   10,
+   103
+  ],
+  [
+   0,
+   105
+  ],
+  [
+   -15,
+   108
+  ],
+  [
+   -30,
+   111
+  ],
+  [
+   -45,
+   113
+  ],
+  [
+   -60,
+   113
+  ],
+  [
+   -75,
+   111
+  ],
+  [
+   -90,
+   108
+  ],
+  [
+   -105,
+   102
+  ],
+  [
+   -120,
+   92
+  ],
+  [
+   -135,
+   82
+  ],
+  [
+   -150,
+   76
+  ],
+  [
+   -170,
+   74
+  ]
+ ],
+ "widthLevels": [],
+ "widthsFrontOfMm": 62,
+ "landmarkX": {
+  "31": -25,
+  "35": 25
+ },
+ "colours": {
+  "skin": [
+   240,
+   198,
+   174
+  ],
+  "cheek": [
+   226,
+   144,
+   122
+  ],
+  "noseTip": [
+   228,
+   142,
+   120
+  ],
+  "nose": [
+   222,
+   160,
+   138
+  ],
+  "lip": [
+   206,
+   134,
+   120
+  ],
+  "nostril": [
+   86,
+   48,
+   42
+  ],
+  "hair": [
+   108,
+   84,
+   72
+  ],
+  "brow": [
+   96,
+   74,
+   62
+  ],
+  "mouth": [
+   76,
+   24,
+   22
+  ],
+  "teeth": [
+   235,
+   228,
+   212
+  ],
+  "sclera": [
+   242,
+   240,
+   232
+  ],
+  "iris": [
+   62,
+   38,
+   24
+  ],
+  "pupil": [
+   6,
+   6,
+   6
+  ],
+  "gums": [
+   170,
+   90,
+   85
+  ],
+  "tongue": [
+   200,
+   120,
+   115
+  ],
+  "eye": [
+   210,
+   198,
+   188
+  ],
+  "irisRim": [
+   40,
+   26,
+   24
+  ],
+  "lipInside": [
+   104,
+   42,
+   40
+  ],
+  "mustache": [
+   121,
+   75,
+   68
+  ]
+ },
+ "paint": [
+  {
+   "colour": "cheek",
+   "at": [
+    60,
+    -20,
+    -36
+   ],
+   "radius": [
+    34,
+    44,
+    30
+   ],
+   "strength": 0.7,
+   "both": true
+  },
+  {
+   "colour": "noseTip",
+   "at": [
+    0,
+    -55,
+    -38
+   ],
+   "radius": [
+    22,
+    20,
+    17
+   ],
+   "strength": 0.72
+  },
+  {
+   "colour": "nose",
+   "at": [
+    112,
+    110,
+    -24
+   ],
+   "radius": [
+    14,
+    30,
+    34
+   ],
+   "strength": 0.28,
+   "both": true
+  },
+  {
+   "colour": "lip",
+   "at": [
+    0,
+    -37,
+    -80
+   ],
+   "radius": [
+    30,
+    14,
+    8
+   ],
+   "strength": 0.68
+  },
+  {
+   "colour": "lip",
+   "at": [
+    0,
+    -38,
+    -66
+   ],
+   "radius": [
+    26,
+    14,
+    5
+   ],
+   "strength": 0.58
+  },
+  {
+   "colour": "nostril",
+   "at": [
+    14,
+    -41,
+    -47
+   ],
+   "radius": [
+    4.0,
+    4.5,
+    2.5
+   ],
+   "strength": 0.68,
+   "both": true
+  }
+ ],
+ "pieces": {
+  "brow_R": {
+   "line": [
+    [
+     -11,
+     14.0
+    ],
+    [
+     -24,
+     21.0
+    ],
+    [
+     -38,
+     24.5
+    ],
+    [
+     -52,
+     23.5
+    ],
+    [
+     -64,
+     19.0
+    ],
+    [
+     -73,
+     13.0
+    ]
+   ],
+   "half": [
+    5.0,
+    7.2,
+    7.6,
+    6.6,
+    4.8,
+    2.4
+   ],
+   "thick": 4.4,
+   "groove": 0.0,
+   "strands": 3,
+   "lean": 0.65,
+   "endRound": 0.3,
+   "across": {
+    "periodMm": 3.4,
+    "deep": 0.0,
+    "slantMm": -2.5
+   },
+   "hairs": {
+    "tileMm": 28,
+    "slantMm": -4.0
+   }
+  },
+  "brow_L": {
+   "line": [
+    [
+     11,
+     14.0
+    ],
+    [
+     24,
+     21.0
+    ],
+    [
+     38,
+     24.5
+    ],
+    [
+     52,
+     23.5
+    ],
+    [
+     64,
+     19.0
+    ],
+    [
+     73,
+     13.0
+    ]
+   ],
+   "half": [
+    5.0,
+    7.2,
+    7.6,
+    6.6,
+    4.8,
+    2.4
+   ],
+   "thick": 4.4,
+   "groove": 0.0,
+   "strands": 3,
+   "lean": 0.65,
+   "endRound": 0.3,
+   "across": {
+    "periodMm": 3.4,
+    "deep": 0.0,
+    "slantMm": 2.5
+   },
+   "hairs": {
+    "tileMm": 28,
+    "slantMm": 4.0
+   }
+  }
+ },
+ "hair": {
+  "slicesNote": "Sal's bald-dome side/back horseshoe [z_mm, half_width_mm, front_y_mm, back_y_mm] from z=+52 down to z=-84",
+  "slices": [
+   [
+    60,
+    88,
+    96,
+    168
+   ],
+   [
+    52,
+    100,
+    78,
+    186
+   ],
+   [
+    42,
+    110,
+    66,
+    200
+   ],
+   [
+    32,
+    115,
+    60,
+    208
+   ],
+   [
+    20,
+    117,
+    60,
+    212
+   ],
+   [
+    8,
+    118,
+    64,
+    214
+   ],
+   [
+    -4,
+    118,
+    72,
+    214
+   ],
+   [
+    -16,
+    116,
+    84,
+    212
+   ],
+   [
+    -28,
+    113,
+    98,
+    208
+   ],
+   [
+    -42,
+    108,
+    108,
+    202
+   ],
+   [
+    -54,
+    100,
+    114,
+    194
+   ],
+   [
+    -64,
+    88,
+    122,
+    184
+   ]
+  ],
+  "squareTop": 1.8,
+  "squareMullet": 1.8,
+  "lockMm": 13,
+  "lockDeepMm": 0.6,
+  "dropInsideMm": 4,
+  "ear": {
+   "centre": [
+    126,
+    -22
+   ],
+   "radius": [
+    17,
+    27
+   ],
+   "fromHalfWidthMm": 88,
+   "rimMm": 2.5,
+   "growPerMm": 0.9
+  },
+  "edge": {
+   "fromPoint": 1,
+   "thickMm": 3.5,
+   "growPerMm": 0.85,
+   "mostMm": 40,
+   "note": "behind the hairline (from its point fromPoint on: the forehead's part of the line limits nothing, the roll stands off the brow) the hair may stand thickMm off the skin, growing by growPerMm for each millimetre back"
+  },
+  "sideburn": {
+   "topMm": 24,
+   "lowMm": -22,
+   "growPerMm": 0.25
+  },
+  "rollFromMm": 200,
+  "dome": [
+   [
+    0.72,
+    1.2
+   ],
+   [
+    0.4,
+    2.0
+   ]
+  ],
+  "lumpMm": 0.8,
+  "topCalmMm": 22,
+  "lumpFrontMm": 50,
+  "relaxRounds": 24,
+  "hairlineNote": "P3's hairline as [depth from the cornea, height]: across the forehead under the roll, down the temple, the sideburn's front, its foot, up the front of the ear (the ear's own hole takes over there), then the front of the mullet behind the ear. The face side of this line is cut out of the lump.",
+  "hairline": [
+   [
+    98,
+    62
+   ],
+   [
+    76,
+    50
+   ],
+   [
+    62,
+    34
+   ],
+   [
+    62,
+    16
+   ],
+   [
+    72,
+    0
+   ],
+   [
+    82,
+    -16
+   ],
+   [
+    96,
+    -24
+   ],
+   [
+    106,
+    -34
+   ],
+   [
+    114,
+    -50
+   ],
+   [
+    124,
+    -70
+   ]
+  ],
+  "flow": {
+   "note": "a strand is where the hair meets a flat sheet hinged on a line. `through` is a line from the root of the fringe back and down through the head: round it the strands of the sides, top and back sweep back and hang. `front` is a line in the air in front of the mouth: round it the strands of the roll rise from its lower edge and fan a little. mix: in front of frontAtY (depth, mm) only `front` counts, behind throughAtY only `through`. tilesRound is how many times the strand picture repeats round each line, locksPerTile how many grooves are cut in the clay per repeat, tileAlongMm the picture's length along a strand; frontWithinX: the `front` line counts only on the middle of the roll, fading out between these two distances from the middle",
+   "through": {
+    "from": [
+     0,
+     -88,
+     101
+    ],
+    "axis": [
+     0,
+     0.62,
+     -0.78
+    ],
+    "tilesRound": 14
+   },
+   "front": {
+    "from": [
+     0,
+     -100,
+     -20
+    ],
+    "axis": [
+     0,
+     0.62,
+     -0.78
+    ],
+    "tilesRound": 24
+   },
+   "mix": {
+    "frontAtY": -72,
+    "throughAtY": -15,
+    "frontWithinX": [
+     50,
+     85
+    ]
+   },
+   "locksPerTile": 2,
+   "tileAlongMm": 70
+  },
+  "strandPicture": {
+   "note": "layers are [strands across one repeat, depth in mm, sharpness of the groove]; tileAcrossMm is what one repeat spans on the side of the head; wander is [waves along one repeat, waves across, sideways swing as a share of the repeat]; uneven is [waves across one repeat, how far the strands are pushed sideways as a share of the repeat]: it makes locks of different widths; ownSwing lets each layer swing a little by itself",
+   "px": {
+    "film": 512,
+    "rough": 256
+   },
+   "layers": [
+    [
+     5,
+     0.6,
+     0.9
+    ],
+    [
+     20,
+     0.5,
+     1.0
+    ],
+    [
+     60,
+     0.08,
+     0.8
+    ]
+   ],
+   "tileAcrossMm": 60,
+   "tileAlongMm": 70,
+   "strength": 1.0,
+   "wander": [
+    [
+     1,
+     1,
+     0.005
+    ],
+    [
+     2,
+     -1,
+     0.002
+    ]
+   ],
+   "ownSwing": 0.04,
+   "uneven": [
+    [
+     1,
+     0.035
+    ],
+    [
+     2,
+     0.03
+    ],
+    [
+     3,
+     0.02
+    ],
+    [
+     5,
+     0.012
+    ]
+   ],
+   "colour": {
+    "lightTimes": 1.6,
+    "darkTimes": 0.3,
+    "gamma": 1.0,
+    "jpegQuality": 85,
+    "note": "across the strands the colour runs from darkTimes in the groove to lightTimes on the crown, then is scaled so the middle strand has the piece's own colour; kept in the file as a grey picture the points' colour is multiplied by; strandTimes is [darkest, lightest] for the locks and for the strands in them (the first two layers): each gets its own share between the two",
+    "strandTimes": [
+     [
+      0.85,
+      1.2
+     ],
+     [
+      0.9,
+      1.12
+     ]
+    ],
+    "seed": 11
+   }
+  },
+  "relaxAfterLayingRounds": 10
+ },
+ "eye": {
+  "pupilDeg": 11.8,
+  "irisDeg": 21.2,
+  "rimDeg": 2.3,
+  "ringsDeg": {
+   "film": [
+    1.5,
+    4.5,
+    7.3,
+    10,
+    11.3,
+    12.3,
+    14.5,
+    17.5,
+    20.7,
+    21.7,
+    23.0,
+    24.0,
+    26.5,
+    30,
+    36,
+    60,
+    100,
+    150
+   ],
+   "rough": [
+    4.5,
+    11.3,
+    12.3,
+    20.7,
+    24.0,
+    26.5,
+    36,
+    90,
+    150
+   ]
+  },
+  "radiusMm": 23.5,
+  "openingHeightTimes": 0.84,
+  "fullWithinMm": 4,
+  "fadeOverMm": 26,
+  "note": "radiusMm: Donnie's eyeball (the template's, scaled, is eyeballRadiusMm; its cornea's place is kept). The opening's width follows radiusMm / eyeballRadiusMm; openingHeightTimes multiplies its height, openingUpMm carries it up the ball, cornersDown lowers its two corners, cornersBlunt carries the upper lid up beside each corner and cornersClose lays the lids on the ball there (see eyes in build_head.py). Angles are measured at the ball's middle from straight ahead: the pupil ends at pupilDeg, the iris at irisDeg, its dark rim rimDeg further. cornea.domeMm is the raised dome over the iris, cosine squared out to overDeg, as on Sal's head (agent/blender-look, HANDOVER.md, letter I2; 2 mm there); the lids are kept off it as off the ball, and lidLayers keeps a lid's inner rim and outer skin apart where it lies over the dome. roughness, coat, coatRoughness: Sal's numbers (0.05, coat 1.0, coat roughness 0.075), a wet eye with nothing painted on it; its highlight is the lamp's (B404). cornersOut turns what lies toward a corner about the ball's upright line, by that many millimetres on the ball (minus: toward the pupil). whiteShade: the white runs to this colour between fromDeg and toDeg from straight ahead. lidThick and forms: see eye_forms; paintLines: lines of colour on the skin along the same lines; lashLine: the dark edge of the upper lid, faded toward the corners. sidePads: skin beside each eye brought forward, one zone after another: lengths from the eye's middle (toward the temple; up); a point further than keepBehindMm behind the ball's front comes forward by share of the rest, at most mostMm; the lid's inner rim (within offBallFromMm of the ball) stays on the ball. The lids' shapes (blink, squint) read the lid's rim by its distance from the ball with the pads left out, so a pad does not change which points are the rim. colourStops: the pupil, the iris and its rim as colours at angles from straight ahead, run together between (F3: a soft-edged dark brown pupil, an iris lighter in its outer half, a thin dark rim); past the last stop the white and its shade as before. pupilDeg, irisDeg and rimDeg still say where each ends for the measures.",
+  "openingUpMm": 0.25,
+  "frontFadeMm": 14,
+  "roughness": 0.05,
+  "coat": 1.0,
+  "coatRoughness": 0.075,
+  "cornea": {
+   "domeMm": 1.6,
+   "overDeg": 25.6
+  },
+  "lidThick": {
+   "outMm": 1.2,
+   "fromMm": 0.5,
+   "overMm": 1.2,
+   "keepToMm": 4,
+   "fadeMm": 6
+  },
+  "forms": [
+   {
+    "what": "the fold above the upper lid: a groove that follows the lid's edge",
+    "line": [
+     [
+      -22,
+      -0.3
+     ],
+     [
+      -15,
+      7.5
+     ],
+     [
+      -7.5,
+      11.1
+     ],
+     [
+      0,
+      11.6
+     ],
+     [
+      7.5,
+      11.3
+     ],
+     [
+      14,
+      8.8
+     ],
+     [
+      20,
+      3.9
+     ],
+     [
+      24.5,
+      -0.8
+     ]
+    ],
+    "widthMm": 0.9,
+    "outMm": -2.2,
+    "fadeEndsMm": 5,
+    "withinMm": 12
+   },
+   {
+    "what": "the soft roll over that fold, under the brow",
+    "line": [
+     [
+      -20,
+      5
+     ],
+     [
+      -12,
+      11.2
+     ],
+     [
+      -3,
+      14.6
+     ],
+     [
+      6,
+      14.6
+     ],
+     [
+      15,
+      12.0
+     ],
+     [
+      23,
+      6
+     ]
+    ],
+    "widthMm": 3.0,
+    "outMm": 1.0,
+    "fadeEndsMm": 6
+   },
+   {
+    "what": "the bag under the eye",
+    "line": [
+     [
+      -18,
+      -9.5
+     ],
+     [
+      -9,
+      -14.0
+     ],
+     [
+      2,
+      -15.3
+     ],
+     [
+      12,
+      -14.2
+     ],
+     [
+      20,
+      -9.5
+     ]
+    ],
+    "widthMm": 4.6,
+    "outMm": 2.8,
+    "fadeEndsMm": 6
+   },
+   {
+    "what": "the crease under the bag",
+    "line": [
+     [
+      -21,
+      -8.8
+     ],
+     [
+      -15.5,
+      -14.0
+     ],
+     [
+      -5.5,
+      -19.4
+     ],
+     [
+      2,
+      -20.7
+     ],
+     [
+      11.5,
+      -20.8
+     ],
+     [
+      20.5,
+      -14.0
+     ],
+     [
+      23,
+      -8
+     ]
+    ],
+    "widthMm": 1.3,
+    "outMm": -2.0,
+    "fadeEndsMm": 6
+   }
+  ],
+  "lashLine": {
+   "colour": [
+    128,
+    80,
+    68
+   ],
+   "withinMm": 3.0,
+   "fullWithinMm": 2.2,
+   "aboveMm": -0.5,
+   "overMm": 1.5,
+   "strength": 1.0,
+   "note": "the edge of the upper lid (F3): skin of the lid's rim that lies within withinMm of the ball (in full within fullWithinMm) and above aboveMm on the eye line takes this colour; band is the brown of the rim's skin over that edge, laid first, by the same rule; both fade toward the corners from fadeFromMm over fadeOverMm",
+   "fadeFromMm": 12.0,
+   "fadeOverMm": 7.0,
+   "band": {
+    "colour": [
+     150,
+     92,
+     76
+    ],
+    "fullWithinMm": 3.6,
+    "withinMm": 4.8,
+    "strength": 1.0
+   }
+  },
+  "whiteShade": {
+   "fromDeg": 25.6,
+   "toDeg": 58,
+   "colour": [
+    172,
+    124,
+    110
+   ]
+  },
+  "cornersDown": {
+   "outerMm": 2.4,
+   "innerMm": 0.2,
+   "fromShare": 0.3,
+   "fullShare": 0.85
+  },
+  "cornersBlunt": {
+   "outerMm": 1.8,
+   "innerMm": 1.2,
+   "fromShare": 0.35,
+   "peakShare": 0.78,
+   "softMm": 1.0
+  },
+  "paintLines": [
+   {
+    "what": "the fold above the upper lid",
+    "line": [
+     [
+      -22,
+      0.9
+     ],
+     [
+      -15,
+      8.7
+     ],
+     [
+      -7.5,
+      12.3
+     ],
+     [
+      0,
+      12.8
+     ],
+     [
+      7.5,
+      12.5
+     ],
+     [
+      14,
+      10.0
+     ],
+     [
+      20,
+      5.1
+     ],
+     [
+      24.5,
+      0.4
+     ]
+    ],
+    "widthMm": 0.8,
+    "strength": 0.55,
+    "fadeEndsMm": 5,
+    "colour": [
+     150,
+     96,
+     82
+    ],
+    "note": "laid 1.2 mm over the fold's own line: the fold's dark in a picture is the wall over the groove, which faces down, and the lid's skin under it is as light as the rest of the lid (F3)"
+   },
+   {
+    "what": "the crease under the bag",
+    "line": [
+     [
+      -21,
+      -8.8
+     ],
+     [
+      -15.5,
+      -14.0
+     ],
+     [
+      -5.5,
+      -19.4
+     ],
+     [
+      2,
+      -20.7
+     ],
+     [
+      11.5,
+      -20.8
+     ],
+     [
+      20.5,
+      -14.0
+     ],
+     [
+      23,
+      -8
+     ]
+    ],
+    "widthMm": 1.8,
+    "strength": 0.4,
+    "fadeEndsMm": 6,
+    "colour": [
+     176,
+     118,
+     100
+    ],
+    "note": "softened in the colour commit (was 1.0 mm at 0.65): F3's crease under the bag is a soft shade, not a drawn line; paint alone, no point moved"
+   }
+  ],
+  "lidLayers": {
+   "keepToMm": 3.0,
+   "noneFromMm": 7.0
+  },
+  "cornersClose": {
+   "byMm": 3.0,
+   "fromShare": 0.6,
+   "overMm": 6.0
+  },
+  "cornersOut": {
+   "innerMm": 0.0,
+   "outerMm": -6.5,
+   "fromShare": 0.05,
+   "pastShare": 1.2
+  },
+  "sidePads": [
+   {
+    "fromMm": 4,
+    "overMm": 12,
+    "holdToMm": 30,
+    "fadeMm": 12,
+    "lowMm": -22,
+    "highMm": 4,
+    "upDownFadeMm": 14,
+    "offBallFromMm": 1.0,
+    "offBallOverMm": 2.0,
+    "keepBehindMm": 3.0,
+    "share": 0.7,
+    "mostMm": 9.0,
+    "what": "the skin beside the eye, toward the temple"
+   }
+  ],
+  "colourStops": [
+   [
+    0,
+    [
+     42,
+     25,
+     26
+    ]
+   ],
+   [
+    10,
+    [
+     42,
+     25,
+     26
+    ]
+   ],
+   [
+    11.3,
+    [
+     50,
+     30,
+     31
+    ]
+   ],
+   [
+    12.3,
+    [
+     72,
+     46,
+     44
+    ]
+   ],
+   [
+    14.5,
+    [
+     82,
+     53,
+     50
+    ]
+   ],
+   [
+    17.5,
+    [
+     96,
+     65,
+     61
+    ]
+   ],
+   [
+    20.7,
+    [
+     86,
+     56,
+     52
+    ]
+   ],
+   [
+    21.7,
+    [
+     54,
+     33,
+     31
+    ]
+   ],
+   [
+    23.0,
+    [
+     54,
+     33,
+     31
+    ]
+   ]
+  ]
+ },
+ "stretch": {
+  "stretchedOver": 1.25,
+  "squeezedUnder": 0.8
+ },
+ "tiers": {
+  "film": {
+   "skinRatio": 1.0,
+   "teethRatio": 0.35,
+   "gumsRatio": 0.3,
+   "pieceGrid": {
+    "brow_R": [
+     30,
+     9
+    ],
+    "brow_L": [
+     30,
+     9
+    ]
+   },
+   "hairGrid": [
+    96,
+    70
+   ],
+   "eyeSegments": 24,
+   "hairSkinMm": 6.2,
+   "hairPointsMost": 9000,
+   "tongueRatio": 1.0
+  },
+  "rough": {
+   "skinRatio": 0.355,
+   "teethRatio": 0.12,
+   "gumsRatio": 0.1,
+   "pieceGrid": {
+    "brow_R": [
+     12,
+     5
+    ],
+    "brow_L": [
+     12,
+     5
+    ]
+   },
+   "hairGrid": [
+    64,
+    48
+   ],
+   "eyeSegments": 12,
+   "hairSkinMm": 8.5,
+   "hairPointsMost": 900,
+   "tongueRatio": 1.0
+  }
+ },
+ "widen": {
+  "note": "Sal's F1 outline widened before fine fit",
+  "outlineDepth": [
+   [
+    28,
+    58
+   ],
+   [
+    16,
+    64
+   ],
+   [
+    4,
+    68
+   ],
+   [
+    -14,
+    70
+   ],
+   [
+    -28,
+    72
+   ],
+   [
+    -40,
+    74
+   ],
+   [
+    -60,
+    75
+   ],
+   [
+    -75,
+    78
+   ],
+   [
+    -90,
+    88
+   ],
+   [
+    -110,
+    102
+   ],
+   [
+    -150,
+    115
+   ]
+  ],
+  "neckLevelMm": -205,
+  "crownLevelMm": 106,
+  "innerMm": 64,
+  "innerShare": 0.6,
+  "fullToMm": 122,
+  "noneFromMm": 192,
+  "earFromMm": 112,
+  "earKeep": 1.0
+ },
+ "neck": {
+  "note": "Sal's thick neck column",
+  "fromMm": -155,
+  "fullMm": -185,
+  "axis": [
+   0,
+   98
+  ],
+  "radiusMm": 74
+ },
+ "mountOffsetMm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "mountOffsetNote": "MEASURED: the body's stand-in head is an ovoid centred on the mount (124 mm in front of it and behind), so the mount is the middle of the head, not the eyes; on P3 the collar's front edge is about 55 mm behind the chin's front. The head file therefore carries its own step forward (Blender -Y) at its root, so the eyes stay at the mount's height.",
+ "stillUnderMm": 1.2,
+ "ears": {
+  "note": "Sal's ear height/depth from P1",
+  "heights": [
+   [
+    -210,
+    -210
+   ],
+   [
+    -145,
+    -145
+   ],
+   [
+    -90,
+    -58
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    70,
+    62
+   ],
+   [
+    160,
+    150
+   ]
+  ],
+  "fromDepthMm": 72,
+  "fullDepthMm": 106,
+  "outsideMm": 94,
+  "depth": {
+   "outsideFromMm": 104,
+   "outsideFullMm": 114,
+   "fromMm": 98,
+   "gain": 1.35,
+   "shiftMm": 4
+  }
+ },
+ "lids": {
+  "closeHarder": {},
+  "upperMovesOverMm": 3.0,
+  "restBlink": 0.0,
+  "note": "Shut, the lids meet meetShareUp of the way up the opening: the upper lid's travel is the template's times upperTravelTimes, then it is turned about the eye's centre so its edge ends tuckMm under that line (fading over upperFadeMm above its edge); the lower lid turns up to the line (fading over lowerFadeMm below its edge) and is brought out to the upper lid's surface plus lowerProudMm. restBlink: this share of a blink is his face at rest (F3: the upper lid lies on the top of the iris)",
+  "meetShareUp": 0.38,
+  "colHalfMm": 2.0,
+  "tuckMm": 1.5,
+  "lowerFadeMm": 11,
+  "lowerProudMm": 0.3,
+  "upperTravelTimes": 0.7,
+  "upperFadeMm": 16
+ },
+ "mouthLineMm": -91,
+ "sculpt": [
+  {
+   "what": "smooth mid-crown egg dome lift (eliminates saddle dip cleanly)",
+   "at": [
+    0,
+    56,
+    94
+   ],
+   "radius": [
+    78,
+    50,
+    28
+   ],
+   "push": [
+    0.0,
+    0.0,
+    16.0
+   ]
+  },
+  {
+   "what": "gently round rear crown peak into one smooth stocky dome",
+   "at": [
+    0,
+    132,
+    108
+   ],
+   "radius": [
+    84,
+    58,
+    30
+   ],
+   "push": [
+    0.0,
+    0.0,
+    -14.0
+   ]
+  },
+  {
+   "what": "narrow upper-side nasal bridge so ball stands out round",
+   "at": [
+    17,
+    -42,
+    -16
+   ],
+   "radius": [
+    8,
+    12,
+    13
+   ],
+   "push": [
+    -3.0,
+    4.0,
+    0.0
+   ],
+   "both": true
+  },
+  {
+   "what": "bulbous nose upper-ball fullness",
+   "at": [
+    0,
+    -53,
+    -29
+   ],
+   "radius": [
+    16,
+    15,
+    11
+   ],
+   "push": [
+    0.0,
+    -4.5,
+    0.5
+   ]
+  },
+  {
+   "what": "bulbous nose main potato ball \u2014 big, wide, soft, round",
+   "at": [
+    0,
+    -55,
+    -37
+   ],
+   "radius": [
+    19,
+    17,
+    16
+   ],
+   "push": [
+    0.0,
+    -5.0,
+    -3.0
+   ]
+  },
+  {
+   "what": "bulbous nose lower-ball rounding (fills underside pinch into round ball)",
+   "at": [
+    0,
+    -54,
+    -44
+   ],
+   "radius": [
+    16,
+    15,
+    11
+   ],
+   "push": [
+    0.0,
+    -5.5,
+    -2.5
+   ]
+  },
+  {
+   "what": "bulbous nose side-ball cheeks",
+   "at": [
+    11,
+    -50,
+    -38
+   ],
+   "radius": [
+    12,
+    12,
+    11
+   ],
+   "push": [
+    3.5,
+    -3.5,
+    -2.0
+   ],
+   "both": true
+  },
+  {
+   "what": "compact round nose wings hugging the ball",
+   "at": [
+    24,
+    -44,
+    -42
+   ],
+   "radius": [
+    9,
+    10,
+    9
+   ],
+   "push": [
+    -2.0,
+    -2.0,
+    -2.0
+   ],
+   "both": true
+  },
+  {
+   "what": "under-eye bags \u2014 puffy crescent pouch below lower lid",
+   "at": [
+    36,
+    -24,
+    -13
+   ],
+   "radius": [
+    19,
+    14,
+    8.5
+   ],
+   "push": [
+    0.0,
+    -5.0,
+    -1.5
+   ],
+   "both": true
+  },
+  {
+   "what": "upper cheeks \u2014 full round apple",
+   "at": [
+    64,
+    -20,
+    -30
+   ],
+   "radius": [
+    32,
+    36,
+    28
+   ],
+   "push": [
+    2.0,
+    -5.5,
+    0.0
+   ],
+   "both": true
+  },
+  {
+   "what": "jowls \u2014 heavy drooping wide U-shaped mobster jowls",
+   "at": [
+    60,
+    -12,
+    -88
+   ],
+   "radius": [
+    40,
+    44,
+    34
+   ],
+   "push": [
+    3.5,
+    -6.0,
+    -7.0
+   ],
+   "both": true
+  },
+  {
+   "what": "chin pad \u2014 wide, round, compact",
+   "at": [
+    0,
+    -36,
+    -114
+   ],
+   "radius": [
+    30,
+    18,
+    15
+   ],
+   "push": [
+    0.0,
+    -4.0,
+    -2.0
+   ]
+  },
+  {
+   "what": "double chin \u2014 big fleshy rounded cushion right under chin",
+   "at": [
+    0,
+    6,
+    -128
+   ],
+   "radius": [
+    58,
+    48,
+    22
+   ],
+   "push": [
+    0.0,
+    -28.0,
+    -14.0
+   ]
+  },
+  {
+   "what": "nape roll \u2014 thick horizontal fat roll below hairline",
+   "at": [
+    0,
+    182,
+    -88
+   ],
+   "radius": [
+    70,
+    34,
+    22
+   ],
+   "push": [
+    0.0,
+    24.0,
+    -4.0
+   ]
+  },
+  {
+   "what": "gruff slight downturn at mouth corners (F1 rest expression)",
+   "at": [
+    30,
+    -38,
+    -72
+   ],
+   "radius": [
+    12,
+    12,
+    10
+   ],
+   "push": [
+    0.0,
+    1.5,
+    -3.2
+   ],
+   "both": true
+  },
+  {
+   "what": "lower lip fuller",
+   "at": [
+    0,
+    -36,
+    -80
+   ],
+   "radius": [
+    22,
+    10,
+    6.5
+   ],
+   "push": [
+    0.0,
+    -3.0,
+    -1.0
+   ]
+  },
+  {
+   "what": "upper lip slight cushion",
+   "at": [
+    0,
+    -38,
+    -65
+   ],
+   "radius": [
+    22,
+    10,
+    6.0
+   ],
+   "push": [
+    0.0,
+    -2.0,
+    0.0
+   ]
+  }
+ ],
+ "sculptNote": "clay put on and taken off, as numbers: at [x, y, z] (y is minus toward his front), each lobe moves the space round it by push, fading over radius; 'both' does the same on the other side",
+ "claySmooth": {
+  "note": "the skin is smoothed this many rounds (each a step in and a step out, so it keeps its size); nothing moves within eyeKeepR eyeball radii of an eye; 'keep' holds back a share at the lips' line, the under side of the nose and the ears",
+  "rounds": 30,
+  "lambda": 0.5,
+  "mu": -0.52,
+  "eyeKeepR": 1.35,
+  "eyeFadeR": 0.5,
+  "keep": [
+   {
+    "at": [
+     0,
+     -42,
+     -91
+    ],
+    "radius": [
+     40,
+     14,
+     5
+    ],
+    "share": 0.9
+   },
+   {
+    "at": [
+     0,
+     -55,
+     -54
+    ],
+    "radius": [
+     22,
+     14,
+     6
+    ],
+    "share": 0.25
+   },
+   {
+    "at": [
+     118,
+     125,
+     -28
+    ],
+    "radius": [
+     12,
+     40,
+     50
+    ],
+    "share": 0.85,
+    "both": true
+   }
+  ]
+ },
+ "lipsOffTeeth": {
+  "box": {
+   "xHalf": 75,
+   "zLow": -150,
+   "zTop": -40,
+   "yBack": 25
+  },
+  "rounds": 6,
+  "tolMm": 0.15,
+  "clearMm": 1.4,
+  "sigmaMm": 6,
+  "restClearMm": 0.5,
+  "softMostMm": 4.0,
+  "shares": [
+   1.0,
+   0.85,
+   0.7,
+   0.55,
+   0.4,
+   0.3,
+   0.2,
+   0.1
+  ],
+  "note": "box: the skin that may be carried; a tooth point deeper than tolMm inside skin is a fault; the skin is pushed clearMm past it with a spread of sigmaMm, up to rounds times; a shape that would need more than softMostMm of push is held back to the largest of shares that needs less"
+ },
+ "tongueOut": {
+  "note": "the tongue's own move out is the template recipe's; as it comes out it narrows and flattens by these shares, and the shape opens the jaw by opensJaw (more if it would still touch a tooth); the floor of the tongue's box (over floorStaysOverM, template metres) and its back end (over backStaysOverM) do not come out with it; what of the tongue is in front of the back of the lower teeth (plus behindTeethMm) is lifted until its underside is clearMm over the tops of those teeth and of the lower lip (skin within lipBandMm under the mouth's line), fading out over liftFadeMm further back",
+  "opensJaw": 0.3,
+  "narrow": 0.55,
+  "flatten": 0.45,
+  "floorStaysOverM": 0.005,
+  "backStaysOverM": 0.02,
+  "lipBandMm": 22.0,
+  "behindTeethMm": 3.0,
+  "clearMm": 3.0,
+  "liftFadeMm": 30.0,
+  "overTeethFromMm": 1.0,
+  "comesOutShare": 0.3,
+  "evenShare": 0.6,
+  "restsFromMm": [
+   4.0,
+   10.0
+  ],
+  "thinnedApartOverMm": 3.0
+ },
+ "presets": {
+  "note": "The four faces of F3 as mixes of the 67 shapes (names as in config/showcase.json faces.shapes). Left and Right are his own. The eyeballs turn by the eyeLook shares times eyeTurnDegrees, as on the page.",
+  "neutral": {},
+  "open laugh": {
+   "jawOpen": 0.62,
+   "mouthSmileLeft": 0.9,
+   "mouthSmileRight": 0.9,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "eyeSquintLeft": 0.0,
+   "eyeSquintRight": 0.0,
+   "browInnerUp": 0.5,
+   "browOuterUpLeft": 0.5,
+   "browOuterUpRight": 0.5,
+   "mouthUpperUpLeft": 0.3,
+   "mouthUpperUpRight": 0.3,
+   "mouthLowerDownLeft": 0.3,
+   "mouthLowerDownRight": 0.3,
+   "mouthStretchLeft": 0.2,
+   "mouthStretchRight": 0.2
+  },
+  "scowl": {
+   "browDownLeft": 1.0,
+   "browDownRight": 1.0,
+   "eyeSquintLeft": 0.5,
+   "eyeSquintRight": 0.5,
+   "noseSneerLeft": 0.3,
+   "noseSneerRight": 0.3,
+   "mouthFrownLeft": 1.0,
+   "mouthFrownRight": 1.0,
+   "mouthShrugLower": 0.9,
+   "mouthPressLeft": 0.4,
+   "mouthPressRight": 0.4,
+   "mouthShrugUpper": 0.3
+  },
+  "sceptical side-eye": {
+   "browDownRight": 1.0,
+   "browOuterUpLeft": 1.0,
+   "browInnerUp": 0.2,
+   "eyeSquintRight": 0.3,
+   "eyeSquintLeft": 0.2,
+   "cheekSquintRight": 0.3,
+   "mouthFrownRight": 0.5,
+   "mouthSmileLeft": 0.35,
+   "mouthLeft": 0.35,
+   "mouthUpperUpLeft": 0.25,
+   "mouthShrugLower": 0.4,
+   "eyeLookOutLeft": 0.85,
+   "eyeLookInRight": 0.85
+  }
+ },
+ "shapeTimes": {
+  "note": "the template's own travel for these shapes times this, so the four faces of F3 can be reached with no share over 1",
+  "browDownLeft": 2.0,
+  "browDownRight": 2.0,
+  "browInnerUp": 1.5,
+  "browOuterUpLeft": 1.7,
+  "browOuterUpRight": 1.7,
+  "mouthFrownLeft": 1.6,
+  "mouthFrownRight": 1.6,
+  "eyeSquintLeft": 1.5,
+  "eyeSquintRight": 1.5,
+  "cheekSquintLeft": 1.4,
+  "cheekSquintRight": 1.4,
+  "noseSneerLeft": 1.4,
+  "noseSneerRight": 1.4,
+  "mouthShrugLower": 1.3
+ },
+ "presetLidCarriers": {
+  "open laugh": "cheekSquint",
+  "scowl": "eyeSquint",
+  "sceptical side-eye": "eyeSquint"
+ },
+ "gumTopLeansBack": {
+  "fromZ": -80,
+  "fullZ": -73,
+  "frontOfY": -5,
+  "backMm": 5.0
+ },
+ "faceRelief": {
+  "note": "The marks in the clay of the face, written into the file as a normal map that rides the skin (so they stay on the surface when the face moves). px is [across, up] per tier. The skin is unrolled round an upright axis at y = axisYMm; the turn within frontDeg each side of straight ahead takes frontShare of the picture's width; zSpanMm is the height the picture covers. grain is [size of a lump in mm, its height in mm (root mean square)]. thumbs are shallow oval dishes with a soft rim; tools are short straight grooves; both are scattered by `seed`. creases are lines on the front view [x, z] in mm (z from the eye line, x to his left), carried straight back onto the skin; fromEye measures the line from the middle of the eye; both does the other side too. Nothing here moves a point of the head: the forms themselves (lid, fold, chin) are `sculpt`.",
+  "px": {
+   "film": [
+    1024,
+    1024
+   ],
+   "rough": [
+    512,
+    512
+   ]
+  },
+  "axisYMm": 75.0,
+  "zSpanMm": [
+   -225.0,
+   160.0
+  ],
+  "frontDeg": 100.0,
+  "frontShare": 0.8,
+  "nominalRadiusMm": 115.0,
+  "strength": 1.0,
+  "jpegQuality": 85,
+  "seed": 11,
+  "grain": [
+   [
+    1.2,
+    0.048
+   ],
+   [
+    3.2,
+    0.02
+   ],
+   [
+    14.0,
+    0.05
+   ]
+  ],
+  "thumbs": {
+   "count": 44,
+   "sizeMm": [
+    11,
+    22
+   ],
+   "deepMm": 0.16,
+   "rimMm": 0.04
+  },
+  "tools": {
+   "count": 36,
+   "lengthMm": [
+    6,
+    24
+   ],
+   "widthMm": 0.8,
+   "deepMm": 0.12
+  },
+  "creases": [
+   {
+    "what": "fold of the upper lid",
+    "fromEye": true,
+    "both": true,
+    "line": [
+     [
+      -22,
+      -0.3
+     ],
+     [
+      -15,
+      7.5
+     ],
+     [
+      -7.5,
+      11.1
+     ],
+     [
+      0,
+      11.6
+     ],
+     [
+      7.5,
+      11.3
+     ],
+     [
+      14,
+      8.8
+     ],
+     [
+      20,
+      3.9
+     ],
+     [
+      24.5,
+      -0.8
+     ]
+    ],
+    "widthMm": 1.0,
+    "deepMm": 0.5
+   },
+   {
+    "what": "fold from the wing of the nose down past the corner of the mouth",
+    "both": true,
+    "line": [
+     [
+      33,
+      -40
+     ],
+     [
+      38,
+      -52
+     ],
+     [
+      46,
+      -68
+     ],
+     [
+      55,
+      -84
+     ],
+     [
+      60,
+      -97
+     ]
+    ],
+    "widthMm": 3.4,
+    "deepMm": 1.7,
+    "fadeEndsMm": 10
+   },
+   {
+    "what": "line of the second chin",
+    "line": [
+     [
+      -58,
+      -152
+     ],
+     [
+      -40,
+      -161
+     ],
+     [
+      -20,
+      -166
+     ],
+     [
+      0,
+      -168
+     ],
+     [
+      20,
+      -166
+     ],
+     [
+      40,
+      -161
+     ],
+     [
+      58,
+      -152
+     ]
+    ],
+    "widthMm": 2.8,
+    "deepMm": 1.5,
+    "fadeEndsMm": 14
+   },
+   {
+    "what": "dip under the lower lip",
+    "line": [
+     [
+      -16,
+      -112
+     ],
+     [
+      0,
+      -114
+     ],
+     [
+      16,
+      -112
+     ]
+    ],
+    "widthMm": 3.5,
+    "deepMm": 0.7,
+    "fadeEndsMm": 8
+   }
+  ]
+ },
+ "insideOfLips": {
+  "note": "skin of the lips that lies inside the mouth is painted `colour` (not the lining's own colour, so the measure that tells lining from skin still counts it as skin). A point is inside when a line from it straight out to the front meets skin within withinMm; the paint comes in over overMm of that skin's thickness from fromMm.",
+  "box": {
+   "xHalf": 70,
+   "z": [
+    -135,
+    -65
+   ],
+   "yBehind": 0
+  },
+  "colour": "lipInside",
+  "startMm": 0.4,
+  "withinMm": 45,
+  "fromMm": 0.6,
+  "overMm": 2.5
+ },
+ "mouthSocket": {
+  "note": "points of the gums part farther than gumBandMm from any tooth are the socket of the mouth and are painted `colour` over fadeMm; the tongue keeps its own colour",
+  "colour": "mouth",
+  "gumBandMm": 5.0,
+  "fadeMm": 6.0,
+  "everyNthToothPoint": 3
+ },
+ "mouthDepth": {
+  "note": "MEASURED on public/assets/men/donnie-body.film.glb (donnie_skin), in the head's frame with the head's own step applied: the neck is a column x -78..78 mm whose front stands at y +22 mm from 75 to 150 mm under the eye line and +11 mm below that; its top is 75 mm under the eye line, 16 mm above the mouth line. The mouth's own back wall stood at y +101 mm, so the neck's front showed through the open lips as a skin-coloured wall. The mouth (teeth, gums, tongue, lining) is drawn in to end in front of it; the body is not touched.",
+  "neckFrontAtYMm": 22,
+  "fromYMm": 0.0,
+  "reachMm": 19.0
+ },
+ "shapeForms": {
+  "note": "forms of our own laid on a shape, in millimetres at the shape's value 1: a lobe of skin about `at` (his left side; `sides` does shapeLeft there and shapeRight mirrored) of size `radius` is pushed by `push`. `under` [height, fade] keeps the push to skin below that height. `over` [height, rise] keeps it to skin above that height (full `rise` mm higher). folds: a groove deepMm deep and widthMm wide (one sigma) along `line`, points [x, z] on the front view of the face with that shape at 1 (his left; mirrored for the right); the skin beyond the line stands forward by cheekMm about cheekAtMm from it, over cheekWideMm; both fade out over fadeEndsMm at the line's ends.",
+  "lobes": [
+   {
+    "shape": "cheekSquint",
+    "sides": true,
+    "what": "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
+    "at": [
+     54,
+     -22,
+     -42
+    ],
+    "radius": [
+     26,
+     26,
+     22
+    ],
+    "push": [
+     2.7,
+     -6.0,
+     10.7
+    ],
+    "over": [
+     -74,
+     14
+    ]
+   },
+   {
+    "shape": "browDown",
+    "sides": true,
+    "what": "the scowl's brow: its inner end goes down and a little in (the template takes the outer end down and in instead; F3 scowl)",
+    "at": [
+     16,
+     -30,
+     22
+    ],
+    "radius": [
+     11,
+     40,
+     13
+    ],
+    "push": [
+     -2.0,
+     -1.0,
+     -9.0
+    ],
+    "over": [
+     -3,
+     17
+    ]
+   },
+   {
+    "shape": "browDown",
+    "sides": true,
+    "what": "the scowl's brow: its outer end keeps its height and its place",
+    "at": [
+     60,
+     -10,
+     24
+    ],
+    "radius": [
+     15,
+     45,
+     15
+    ],
+    "push": [
+     8.5,
+     5.0,
+     8.0
+    ],
+    "over": [
+     5,
+     13
+    ]
+   }
+  ],
+  "folds": [
+   {
+    "shape": "mouthSmile",
+    "what": "the laugh's one fold: from the wing of the nose out and down past the corner of the mouth, the cheek standing over it (F3 laugh)",
+    "line": [
+     [
+      27,
+      -46
+     ],
+     [
+      40,
+      -56
+     ],
+     [
+      53,
+      -68
+     ],
+     [
+      61,
+      -82
+     ],
+     [
+      63,
+      -97
+     ],
+     [
+      58,
+      -112
+     ]
+    ],
+    "deepMm": 4.0,
+    "widthMm": 3.0,
+    "cheekMm": 6.5,
+    "cheekAtMm": 10,
+    "cheekWideMm": 9,
+    "fadeEndsMm": 10
+   },
+   {
+    "shape": "browDown",
+    "what": "the scowl's furrow: an upright groove between the brows on each side of the middle, the skin over the brow's inner end bunched beside it (F3 scowl)",
+    "line": [
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      16
+     ],
+     [
+      7.5,
+      28
+     ],
+     [
+      10,
+      42
+     ]
+    ],
+    "deepMm": 4.5,
+    "widthMm": 2.2,
+    "cheekMm": 3.6,
+    "cheekAtMm": 7,
+    "cheekWideMm": 4.5,
+    "fadeEndsMm": 8
+   },
+   {
+    "shape": "browDown",
+    "what": "the scowl's crease across the root of the nose",
+    "line": [
+     [
+      -1,
+      3.5
+     ],
+     [
+      10,
+      2.5
+     ]
+    ],
+    "deepMm": 2.8,
+    "widthMm": 1.9,
+    "cheekMm": 0.0,
+    "cheekAtMm": 5,
+    "cheekWideMm": 4,
+    "fadeEndsMm": 4
+   },
+   {
+    "shape": "cheekSquint",
+    "what": "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)",
+    "line": [
+     [
+      26,
+      -4
+     ],
+     [
+      33,
+      -10
+     ],
+     [
+      42,
+      -14.5
+     ],
+     [
+      52,
+      -15
+     ],
+     [
+      62,
+      -11.5
+     ],
+     [
+      69,
+      -5
+     ]
+    ],
+    "deepMm": 3.0,
+    "widthMm": 2.4,
+    "cheekMm": 3.6,
+    "cheekAtMm": 6,
+    "cheekWideMm": 3.6,
+    "fadeEndsMm": 5,
+    "swellSide": "up",
+    "afterLids": true
+   }
+  ],
+  "spread": {
+   "note": "the travel of these shapes (and their Left and Right) is spread over the cheek: inside the region (rest place, |x| and z in mm, faded over fadeMm at its rim, front-facing skin only) a point's move is eased by `ease` toward the mean of its neighbours' moves, `rounds` times",
+   "region": {
+    "x": [
+     36,
+     92
+    ],
+    "z": [
+     -102,
+     -26
+    ],
+    "fadeMm": 7
+   },
+   "rounds": 80,
+   "ease": 0.6,
+   "shapes": [
+    "mouthSmile",
+    "jawOpen",
+    "mouthUpperUp",
+    "mouthStretch",
+    "cheekSquint",
+    "mouthDimple",
+    "mouthLeft",
+    "mouthRight",
+    "mouthFrown"
+   ]
+  }
+ },
+ "lidForms": {
+  "note": "lids in shapes other than the blink, as shares of the eye's opening at rest (middle of the eye; nothing at the corners): lowerUpShare turns the lower lid's edge up the ball by that share, upperDownShare the upper lid's down; the turn fades out over lowerFadeMm / upperFadeMm from the lid's edge",
+  "shapes": {
+   "cheekSquint": {
+    "lowerUpShare": 0.55,
+    "lowerFadeMm": 18,
+    "upperDownShare": 0.0
+   },
+   "eyeSquint": {
+    "lowerUpShare": 0.2,
+    "upperDownShare": 0.15
+   },
+   "browDown": {
+    "upperDownShare": 0.14
+   }
+  }
+ },
+ "back": {
+  "note": "P1 back of head profile [height_mm, back_y_mm], including Sal's nape roll below z=-70",
+  "profile": [
+   [
+    100,
+    106
+   ],
+   [
+    88,
+    134
+   ],
+   [
+    74,
+    156
+   ],
+   [
+    54,
+    172
+   ],
+   [
+    34,
+    182
+   ],
+   [
+    14,
+    188
+   ],
+   [
+    -8,
+    190
+   ],
+   [
+    -28,
+    188
+   ],
+   [
+    -48,
+    182
+   ],
+   [
+    -64,
+    178
+   ],
+   [
+    -78,
+    192
+   ],
+   [
+    -94,
+    206
+   ],
+   [
+    -112,
+    208
+   ],
+   [
+    -142,
+    196
+   ],
+   [
+    -180,
+    182
+   ]
+  ],
+  "fromDepthMm": 95,
+  "fullDepthMm": 140
+ },
+ "cigar": {
+  "note": "Sal's clay cigar at mouth's right corner (+X = Sal's left / viewer-right), riding the lips",
+  "anchorMm": [
+   30.0,
+   -37.0,
+   -72.0
+  ],
+  "axis": [
+   0.58,
+   -0.8,
+   -0.14
+  ],
+  "radiusMm": 11.2,
+  "lengthMm": 84.0,
+  "insideMm": 16.0
+ }
+}
