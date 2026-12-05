@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 220 cut files heard; 207 pass (13 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
+Counts: 222 cut files heard; 209 pass (13 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -50,7 +50,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (207)
+## Passed (209)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -141,6 +141,8 @@ None.
 | `D1.127` | rest.D1.m12 | She testified. | She testified. | not needed | passed |
 | `D1.149` | rest.D1.m13 | I'm a great dancer, ask anybody. | I'm a great dancer. Ask anybody. | not needed | passed |
 | `D1.150` | rest.D1.m13 | I asked. | I asked. | not needed | passed |
+| `D3.08` | rest.D3.m02 | Where was I? | Where was I? | not needed | passed |
+| `D3.09` | rest.D3.m02 | Lying. | Lying | not needed | passed |
 | `D3.27` | rest.D3.m06 | You believe me, right, pal? | You believe me, right pal? | not needed | passed |
 | `D3.30` | rest.D3.m06 | He believes me, I can tell. He's got honest eyes. | He believes me, I can tell. He's got honest eyes. | not needed | passed |
 | `E4.04` | rest.E4.m01 | You know something, new guy? You're alright. | You know something, new guy? You're alright. | not needed | passed |

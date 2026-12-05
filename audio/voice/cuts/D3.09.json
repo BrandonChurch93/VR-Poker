@@ -1,0 +1,136 @@
+{
+ "id": "D3.09",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D3.m02",
+ "take": "rest.D3.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, instant] Lying.",
+ "scene": {
+  "file": "audio/voice/source/rest.D3.m02.take1.wav",
+  "start": 1.52,
+  "end": 2.35
+ },
+ "seconds": 0.83,
+ "words": {
+  "start": -0.183,
+  "end": 0.56
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.121
+  },
+  {
+   "c": "L",
+   "start": 0.121,
+   "end": 0.364
+  },
+  {
+   "c": "y",
+   "start": 0.364,
+   "end": 0.466
+  },
+  {
+   "c": "i",
+   "start": 0.466,
+   "end": 0.506
+  },
+  {
+   "c": "n",
+   "start": 0.506,
+   "end": 0.526
+  },
+  {
+   "c": "g",
+   "start": 0.526,
+   "end": 0.628
+  },
+  {
+   "c": ".",
+   "start": 0.628,
+   "end": 0.628
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Lying.",
+   "start": 0.121,
+   "end": 0.628
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a90184621ce8b60d",
+  "sound": {
+   "from": 0.03,
+   "to": 0.71
+  },
+  "firstWordAfterSound": 0.091,
+  "movedBy": {
+   "start": {
+    "w": "Lying.",
+    "by": 0.304,
+    "timing": -0.183,
+    "tool": 0.121
+   },
+   "end": {
+    "w": "Lying.",
+    "by": 0.388,
+    "timing": 0.24,
+    "tool": 0.628
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Lying."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.206,
+   "end": -0.183
+  },
+  {
+   "c": "L",
+   "start": -0.183,
+   "end": -0.16
+  },
+  {
+   "c": "y",
+   "start": -0.16,
+   "end": -0.06
+  },
+  {
+   "c": "i",
+   "start": -0.06,
+   "end": 0.04
+  },
+  {
+   "c": "n",
+   "start": 0.04,
+   "end": 0.14
+  },
+  {
+   "c": "g",
+   "start": 0.14,
+   "end": 0.24
+  },
+  {
+   "c": ".",
+   "start": 0.24,
+   "end": 0.56
+  }
+ ]
+}
