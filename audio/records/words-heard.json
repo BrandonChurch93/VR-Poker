@@ -14796,6 +14796,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:17 AM MT",
    "file": "out/work/sound/rest-cuts/A6.08.take1/A6.08.wav"
+  },
+  "458b0f54f68ec6369523b4bcb184b7c754ae863e9f7b202555177e8527eaf576:small.en": {
+   "text": "20 to you.",
+   "words": [
+    {
+     "w": "20",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.655
+    },
+    {
+     "w": "to",
+     "start": 0.4,
+     "end": 0.64,
+     "p": 0.931
+    },
+    {
+     "w": "you.",
+     "start": 0.64,
+     "end": 0.82,
+     "p": 0.98
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:17 AM MT",
+   "file": "audio/voice/source/A3.10.take1.wav"
+  },
+  "0f5ef6c512e8f4b27baa54ecdf0cdc2864e221fc35b28389b9e5d93826cc8d5b:small.en": {
+   "text": "20 to you.",
+   "words": [
+    {
+     "w": "20",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.626
+    },
+    {
+     "w": "to",
+     "start": 0.3,
+     "end": 0.54,
+     "p": 0.929
+    },
+    {
+     "w": "you.",
+     "start": 0.54,
+     "end": 0.7,
+     "p": 0.982
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:17 AM MT",
+   "file": "out/work/sound/rest-cuts/A3.10.take1/A3.10.wav"
   }
  },
  "rows": {
@@ -18884,6 +18936,48 @@
     ],
     "got": [
      "check"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:17 AM MT"
+  },
+  "A3.10": {
+   "id": "A3.10",
+   "piece": "rest9",
+   "take": "A3.10.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Twenty to you.",
+   "cut": {
+    "file": "audio/voice/source/A3.10.take1.wav",
+    "start": 0.1,
+    "end": 1.03
+   },
+   "sha256": "0f5ef6c512e8f4b2",
+   "first": {
+    "model": "small.en",
+    "heard": "20 to you.",
+    "pass": true,
+    "want": [
+     "twenty",
+     "to",
+     "you"
+    ],
+    "got": [
+     "twenty",
+     "to",
+     "you"
     ],
     "missing": [],
     "twice": [],
