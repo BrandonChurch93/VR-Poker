@@ -39,7 +39,9 @@ thing of it (the shop's scene not up, or a thing of the kind with no `data.bough
 
 What still differs from `kit/13-SHOP.md`, section 9, for all twelve (the lead reads the list against the
 pictures; these are facts, not a judgement): each is flat-coloured shapes with no wear; the working sheet of
-section 9 was never sent and no score of the unit exists; four are larger than their kind's row by more than 1 mm, as the drawer sizes them (measured again on
+section 9 was not sent by this builder (an earlier builder's commit `c94ea656` names one, and the picture
+`out/shop/VR Poker - The Buy Menu And Its Things 01 - 2400x1792.jpg` is on the branch from then; whether it was
+sent or scored is UNKNOWN) and this builder knows of no score of the unit; four are larger than their kind's row by more than 1 mm, as the drawer sizes them (measured again on
 `5297bc02` from `buildShopKindMesh` and `KINDS`): the extinguisher 65.4 mm in x and 3.6 mm in z, the peanut
 bowl 20.3 mm up, a dart 11.1 mm in x and 8.2 mm up, the lighter 8.9 mm in x; the other eight are within 0.7 mm.
 
