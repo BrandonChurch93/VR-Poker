@@ -436,6 +436,14 @@ def through_table(H, names):
 
 
 # ---------------------------------------------------------------- pictures
+GROUND = json.load(open(os.path.join(HERE, "vince.json")))["proofs"]["groundRgb"]
+
+
+def lin8(c):
+    c = c / 255.0
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
 def studio(samples):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
@@ -450,7 +458,7 @@ def studio(samples):
     bg = nt.nodes["Background"]
     bg.inputs[0].default_value = (0.8, 0.8, 0.8, 1); bg.inputs[1].default_value = 0.5
     seen = nt.nodes.new("ShaderNodeBackground")
-    seen.inputs[0].default_value = (0.5, 0.5, 0.5, 1)
+    seen.inputs[0].default_value = tuple(lin8(c) for c in GROUND) + (1,)       # the sheets' own light grey ground (vince.json proofs.groundRgb)
     mix, lp = nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeLightPath")
     nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
     nt.links.new(bg.outputs[0], mix.inputs[1]); nt.links.new(seen.outputs[0], mix.inputs[2])
@@ -524,9 +532,9 @@ def main():
     mw = mount.matrix_world.copy()
     rot = mw.to_quaternion().to_matrix().to_4x4(); loc = Matrix.Translation(mw.translation)
     arm.matrix_world = off @ (loc @ rot).inverted() @ arm.matrix_world
-    for n in ("vince_standin_head",):
-        if n in bpy.data.objects:
-            bpy.data.objects[n].hide_render = True
+    for o in bpy.data.objects:                              # the stand-in head and any block at a mount stay out of the picture
+        if o.name == "vince_standin_head" or (o.type == "MESH" and "mount" in o.name.lower()):
+            o.hide_render = True
     cam = studio(samples)
     S = (920, 920)
     views = {"front": ((0, -0.045, -0.045), 0.56, (0, -1, 0)), "side": ((0, 0.06, -0.045), 0.56, (1, 0, 0)), "threequarter": ((0, 0.02, -0.045), 0.56, (0.62, -0.78, 0.06))}
@@ -541,12 +549,23 @@ def main():
             _, nm, view, ws = a.split(":", 3)
             shots.append((nm, view, {k: float(x) for k, x in (kv.split("=") for kv in ws.split(",") if kv)}))
             only.append(nm)
+    framed = {}
+    for a in ARGS[5:]:                                      # a shot framed to a sheet's tile: frame:<name>:<view>:<wide>x<high>:<cx>,<cy>,<cz>:<height m>:<shape>=<weight>,...
+        if a.startswith("frame:"):
+            _, nm, view, wh, cen, hm, ws = a.split(":", 6)
+            shots.append((nm, view, {k: float(x) for k, x in (kv.split("=") for kv in ws.split(",") if kv)}))
+            framed[nm] = (tuple(int(x) for x in wh.split("x")), tuple(float(x) for x in cen.split(",")), float(hm))
+            only.append(nm)
+    only = [a for a in only if not a.startswith("frame:")]
     rec = {"metresPerPixel": 0.56 / S[1], "eyeRow": {}, "views": {}}
     for name, view, weights in shots:
         if only and name not in only:
             continue
         pose(H, objs, weights)
         c, h, d = views[view]
+        S = (920, 920)
+        if name in framed:
+            S, c, h = framed[name]
         shoot(cam, os.path.join(out, name + ".png"), c, h, S, d)
         rec["views"][name] = {"view": view, "centreM": list(c), "heightM": h, "direction": list(d), "weights": weights, "size": list(S),
                               "eyeLineRow": S[1] / 2 + c[2] / (h / S[1]), "samples": samples}

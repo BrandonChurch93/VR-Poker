@@ -1,6 +1,12 @@
 {
   "note": "Vince's head: every number of the two-view fit and of the sculpt. Pixels are pixels of a COPY of the named sheet. Metres in the builder's frame: +x his left, -y the way he faces, +z up, the origin on the eye line.",
   "template": "ict_facekit",
+  "proofs": {
+    "groundRgb": [209, 205, 206],
+    "groundNote": "MEASURED on a copy of F2: the mean of its plain ground at seven places off the heads is 208 to 212, 204 to 208, 205 to 209 (sRGB, 0 to 255). Every still is rendered on this ground.",
+    "p2ProfileBox": [900, 83, 1500, 531],
+    "p2ProfileNote": "the tile of P2 that holds the head and shoulders of the left profile (pixels of P2): 600 x 448, the shape of an F2 panel, the eye line on its middle row"
+  },
   "chinBelowEyeLineM": 0.185,
   "chinNote": "STATED by pipeline/blender/vince/body.json standinHead.chinBelowEyeM: the body's collar and neck were built for a chin this far under the eyes",
   "fit": {
