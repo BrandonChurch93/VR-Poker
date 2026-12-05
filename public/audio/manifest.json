@@ -11133,6 +11133,54 @@
     ]
    }
   },
+  "C11.15": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C11.15",
+     "seconds": 1.86,
+     "loop": null,
+     "lufs": -17.7,
+     "peakDb": -3.3,
+     "index": 0,
+     "id": "C11.15",
+     "take": 1,
+     "source": "audio/voice/cuts/C11.15.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.74
+    },
+    "firstWordAfterSound": 0.031,
+    "words": [
+     {
+      "w": "Kid!",
+      "start": 0.061,
+      "end": 0.384
+     },
+     {
+      "w": "Don't",
+      "start": 0.788,
+      "end": 1.011
+     },
+     {
+      "w": "tell",
+      "start": 1.112,
+      "end": 1.395
+     },
+     {
+      "w": "him!",
+      "start": 1.496,
+      "end": 1.678
+     }
+    ]
+   }
+  },
   "C12.01": {
    "kind": "line",
    "pieces": [
@@ -53855,6 +53903,103 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Still\" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "C11.15",
+    "piece": "C11.15",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C11.15.wav",
+    "gainDb": 0,
+    "seconds": 1.86,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.74
+     },
+     "firstWordAfterSound": 0.031,
+     "movedBy": {
+      "start": {
+       "w": "Kid!",
+       "by": 0.299,
+       "timing": 0.36,
+       "tool": 0.061
+      },
+      "end": {
+       "w": "tell",
+       "by": 0.035,
+       "timing": 1.36,
+       "tool": 1.395
+      }
+     },
+     "words": [
+      {
+       "w": "Kid!",
+       "start": 0.061,
+       "end": 0.384
+      },
+      {
+       "w": "Don't",
+       "start": 0.788,
+       "end": 1.011
+      },
+      {
+       "w": "tell",
+       "start": 1.112,
+       "end": 1.395
+      },
+      {
+       "w": "him!",
+       "start": 1.496,
+       "end": 1.678
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C11.15.ogg",
+      "bytes": 16861,
+      "sha256": "c0e9e04f525a993d",
+      "seconds": 1.86,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 89280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.860 s on disk against 1.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.7,
+      "timing": "public/audio/opus/voice/C11.15.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C11.15.mp3",
+      "bytes": 15380,
+      "sha256": "84202fa90c552bd5",
+      "seconds": 1.86,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 89280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.860 s on disk against 1.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/mp3/voice/C11.15.json"
+     }
+    }
    },
    {
     "id": "C12.01",

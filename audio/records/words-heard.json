@@ -35308,6 +35308,70 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 5:50 AM MT",
    "file": "out/work/sound/rest-cuts/D5.01.take1/D5.01.wav"
+  },
+  "055d27a375d288f9e1130ff7503576860715130977394124efc4ad146a4e0a8c:small.en": {
+   "text": "KID! Don't tell him!",
+   "words": [
+    {
+     "w": "KID!",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.716
+    },
+    {
+     "w": "Don't",
+     "start": 0.82,
+     "end": 1.1,
+     "p": 0.54
+    },
+    {
+     "w": "tell",
+     "start": 1.1,
+     "end": 1.32,
+     "p": 0.967
+    },
+    {
+     "w": "him!",
+     "start": 1.32,
+     "end": 1.62,
+     "p": 0.955
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:51 AM MT",
+   "file": "audio/voice/source/C11.15.take1.wav"
+  },
+  "c7f9e6c61cbba3906a3be9f97544fe61d3f891fc8e4fffff0f82f59c5481286f:small.en": {
+   "text": "KID! Don't tell him!",
+   "words": [
+    {
+     "w": "KID!",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.744
+    },
+    {
+     "w": "Don't",
+     "start": 0.88,
+     "end": 1.1,
+     "p": 0.534
+    },
+    {
+     "w": "tell",
+     "start": 1.1,
+     "end": 1.32,
+     "p": 0.959
+    },
+    {
+     "w": "him!",
+     "start": 1.32,
+     "end": 1.62,
+     "p": 0.952
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:51 AM MT",
+   "file": "out/work/sound/rest-cuts/C11.15.take1/C11.15.wav"
   }
  },
  "rows": {
@@ -48008,6 +48072,50 @@
    "by": "the first hearing",
    "tail": true,
    "when": "Dec 5, 2026, 5:50 AM MT"
+  },
+  "C11.15": {
+   "id": "C11.15",
+   "piece": "rest9",
+   "take": "C11.15.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Kid! Don't tell him!",
+   "cut": {
+    "file": "audio/voice/source/C11.15.take1.wav",
+    "start": 0,
+    "end": 1.86
+   },
+   "sha256": "c7f9e6c61cbba390",
+   "first": {
+    "model": "small.en",
+    "heard": "KID! Don't tell him!",
+    "pass": true,
+    "want": [
+     "kid",
+     "dont",
+     "tell",
+     "him"
+    ],
+    "got": [
+     "kid",
+     "dont",
+     "tell",
+     "him"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:51 AM MT"
   }
  }
 }
