@@ -11,6 +11,7 @@ import {
   mostFillAt, pastTheLine, pathEnd, pickUpRow, placeOf, potOf, pushToPot, qAxis, radiusOf, release, rowPlace, spotOf, stacksWorth, stepFreeThings, stepPaths, system,
   thingById, tiltOf, tipOver, undersideOf, lineFromPlayersEdgeM, PLACES, REACH_LINE, SEATS, VIEW_FROM_ABOVE, VIEW_FROM_SEAT,
 } from "../src/scenes/table";
+import { SAL_FLAT_TABLE_ACTIONS, salActionLaysCardsDown } from "../src/scenes/table/cards";
 
 const clock = clockNumbers();
 const tol = config.seat.layoutToleranceM;
@@ -472,5 +473,15 @@ describe("glasses", () => {
     n.step(120);
     expect(other.asleep).toBe(true);
     expect(insideASolid(other.p, halfOf(other), radiusOf(other))).toBeNull();
+  });
+});
+
+describe("Sal's fan lies flat while his hands are at other work", () => {
+  it("through gathering the cards, sliding and taking stacks back and serving (Sal's scene, the lead's B726)", () => {
+    for (const action of ["gather the cards", "slide stacks back", "take stacks back", "serve"]) {
+      expect(SAL_FLAT_TABLE_ACTIONS.has(action), action).toBe(true);
+      expect(salActionLaysCardsDown(action, 0), action).toBe(true);
+    }
+    expect(salActionLaysCardsDown("idle", 0)).toBe(false);
   });
 });
