@@ -145,9 +145,14 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
   };
 };
 
-/** True when the thing can be used now: it was in the room from the start, or one served tonight is loose and Vince has not taken it. */
+/**
+ * True when the thing can be used now: it was in the room from the start, or one served tonight is loose and
+ * Vince has not taken it, or (the quarters) a roll was cracked tonight: the roll is gone and its quarters are loose.
+ */
 const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
-  IN_THE_ROOM_FROM_THE_START.includes(item) || engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true);
+  IN_THE_ROOM_FROM_THE_START.includes(item) ||
+  engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true) ||
+  (item === "quarters" && engine.looseQuartersMade > 0);
 
 const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[]): void => {
   if (press.startsWith(USE_PRESS)) {

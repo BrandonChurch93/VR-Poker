@@ -10,21 +10,21 @@ import {
   type Stage,
   type World,
 } from "../src/core/world";
-import { KINDS } from "../src/scenes/table/kinds";
 import { system as tableSystem } from "../src/scenes/table/index";
-import { PLACES, ROOM, TABLE } from "../src/scenes/table/layout";
+import { TABLE } from "../src/scenes/table/layout";
 import { MEN_NAMES, SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
 import { isFlareLit, isManFrosted, isManSooty, isManWet } from "../src/shop/comeback";
-import { buildShopScene } from "../src/shop/draw3d";
+import { buildShopScene as buildShopSceneAlone } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
-import {
-  ACTIVE_PROP_SLOTS,
-  buildShopPropMesh,
-  disposeObject3D,
-  SHOWCASE_PROP_IDS,
-} from "../src/shop/props3d";
 import { shopSystem } from "../src/shop/system";
 import { buildLights } from "../src/world/lights";
+import { SHOP_DRAWN_ITEMS, withTable } from "./shop.things-helper";
+
+// The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
+// game (tests/shop.things-helper.ts). Of the eighteen things on the menu the shop draws a model for eleven; the
+// other seven are the table's own things.
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
+const DRAWN_ITEMS = SHOP_ITEMS.filter((item) => SHOP_DRAWN_ITEMS.includes(item.id));
 
 const makeStage = (tier: Stage["tier"]): Stage => {
   const scene = new THREE.Scene();
@@ -115,76 +115,6 @@ const makeMockCanvas = (width: number, height: number): HTMLCanvasElement => {
   } as unknown as HTMLCanvasElement;
 };
 
-const aabbCornersXZ = (box: THREE.Box3): readonly [number, number][] => [
-  [box.min.x, box.min.z],
-  [box.max.x, box.min.z],
-  [box.min.x, box.max.z],
-  [box.max.x, box.max.z],
-];
-
-const CORE_TABLE_PROP_IDS = new Set([
-  "ashtray",
-  "lighter",
-  "cards.You",
-  "glass.You",
-  "money.You",
-]);
-
-/**
- * Builds 3D AABBs for the five core player-side table props (`ashtray`, `lighter`, `cards.You`,
- * `glass.You`, `money.You`) from the real initialized `tableSystem` (`world.things.list`) plus
- * `PLACES` layout slots (since `cards.You` are dealt into their layout row during a hand).
- */
-const buildCoreTablePropBoxes = (world: Readonly<World>): Array<{ name: string; box: THREE.Box3 }> => {
-  const boxes: Array<{ name: string; box: THREE.Box3 }> = [];
-
-  // 1. Live things initialized by tableSystem.init()
-  const coreThingPredicates: ReadonlyArray<{
-    label: string;
-    match: (t: World["things"]["list"][number]) => boolean;
-  }> = [
-    { label: "ashtray", match: (t) => t.kind === "ashtray" },
-    { label: "lighter", match: (t) => t.kind === "lighter" },
-    { label: "glass.You", match: (t) => t.kind === "glass" && t.owner === "You" },
-    {
-      label: "money.You",
-      match: (t) => (t.kind === "stack" || t.kind === "roll") && t.owner === "You",
-    },
-  ];
-  for (const { label, match } of coreThingPredicates) {
-    const matched = world.things.list.filter((t) => t.where === "table" && match(t));
-    expect(matched.length, `tableSystem should initialize ${label}`).toBeGreaterThan(0);
-    for (const t of matched) {
-      const k = KINDS[t.kind];
-      const geo = new THREE.BoxGeometry(k.size[0], k.size[1], k.size[2]);
-      const mesh = new THREE.Mesh(geo);
-      mesh.position.set(t.p[0], t.p[1], t.p[2]);
-      mesh.quaternion.set(t.q[0], t.q[1], t.q[2], t.q[3]);
-      mesh.updateMatrixWorld(true);
-      boxes.push({ name: `${label}:${t.id}`, box: new THREE.Box3().setFromObject(mesh) });
-      geo.dispose();
-    }
-  }
-
-  // 2. Layout-measured core slots (including cards.You row when dealt)
-  for (const place of PLACES) {
-    if (!CORE_TABLE_PROP_IDS.has(place.id)) continue;
-    for (let i = 0; i < place.parts.length; i++) {
-      const part = place.parts[i];
-      const k = KINDS[part.kind];
-      const geo = new THREE.BoxGeometry(k.size[0], k.size[1], k.size[2]);
-      const mesh = new THREE.Mesh(geo);
-      mesh.position.set(part.at[0], TABLE.feltY + k.size[1] / 2, part.at[1]);
-      mesh.rotation.y = part.yaw;
-      mesh.updateMatrixWorld(true);
-      boxes.push({ name: `layout:${place.id}[${i}]`, box: new THREE.Box3().setFromObject(mesh) });
-      geo.dispose();
-    }
-  }
-
-  return boxes;
-};
-
 const defaultOpenCardState = (): HouseCardState => ({
   open: true,
   pickedUpTonight: true,
@@ -195,119 +125,12 @@ const defaultOpenCardState = (): HouseCardState => ({
 });
 
 describe("Shop Pass 20 — End-to-end 18-prop table clearance, active-effect wiring & film/rough parity", () => {
-  it("mounts all 18 catalog props alongside real tableSystem with zero sinking, <=1mm float, inside feltRadius/room bounds, and zero core-prop or pairwise collisions across film and rough tiers", () => {
-    const ctx = makeCtx();
-    const tiers: readonly Stage["tier"][] = ["film", "rough"];
-    const orderings: ReadonlyArray<{ label: string; ids: readonly ShopItemId[] }> = [
-      { label: "SHOP_ITEMS", ids: SHOP_ITEMS.map((item) => item.id) },
-      { label: "SHOWCASE_PROP_IDS", ids: SHOWCASE_PROP_IDS },
-    ];
-
-    for (const tier of tiers) {
-      for (const { label, ids } of orderings) {
-        const world = emptyWorld(config, config.seed, "capture", "hand.before-draw");
-        tableSystem.init(world, ctx);
-        const coreBoxes = buildCoreTablePropBoxes(world);
-
-        world.shop.bought = ids.map((item, idx) => ({ uid: `bought.${idx + 1}`, item, tick: 100 + idx }));
-
-        const stage = makeStage(tier);
-        const drawer = buildShopScene(stage, ctx, { createCanvas: makeMockCanvas });
-        drawer.draw(world, makeFrame(tier, 1), defaultOpenCardState(), 500);
-        drawer.activePropsGroup.updateMatrixWorld(true);
-
-        expect(drawer.activePropsGroup.children, `${tier}/${label} mounted count`).toHaveLength(18);
-
-        const mounted: Array<{ id: ShopItemId; slot: number; box: THREE.Box3 }> = [];
-        for (let i = 0; i < 18; i++) {
-          const propObj = drawer.activePropsGroup.children[i];
-          const box = new THREE.Box3().setFromObject(propObj);
-          const id = ids[i];
-          mounted.push({ id, slot: i, box });
-
-          // Zero felt-sinking and zero floating > 1 mm
-          expect(
-            box.min.y,
-            `${tier}/${label} slot ${i} (${id}) sinks below felt: minY=${box.min.y.toFixed(6)}`,
-          ).toBeGreaterThanOrEqual(TABLE.feltY - 1e-5);
-          expect(
-            box.min.y,
-            `${tier}/${label} slot ${i} (${id}) floats > 1 mm above felt: minY=${box.min.y.toFixed(6)}`,
-          ).toBeLessThanOrEqual(TABLE.feltY + 0.001);
-          expect(
-            box.max.y,
-            `${tier}/${label} slot ${i} (${id}) positive height`,
-          ).toBeGreaterThan(TABLE.feltY + 0.005);
-
-          // Inside TABLE.feltRadius and valid room bounds
-          for (const [cx, cz] of aabbCornersXZ(box)) {
-            const r = Math.hypot(cx, cz);
-            expect(
-              r,
-              `${tier}/${label} slot ${i} (${id}) exceeds TABLE.feltRadius (${r.toFixed(4)} > ${TABLE.feltRadius})`,
-            ).toBeLessThanOrEqual(TABLE.feltRadius);
-          }
-          expect(box.min.x).toBeGreaterThan(ROOM.x0);
-          expect(box.max.x).toBeLessThan(ROOM.x1);
-          expect(box.min.z).toBeGreaterThan(ROOM.z0);
-          expect(box.max.z).toBeLessThan(ROOM.z1);
-          expect(box.max.y).toBeLessThan(ROOM.ceiling);
-
-          // Zero overlap with core table props (ashtray, lighter, cards.You, glass.You, money.You)
-          for (const core of coreBoxes) {
-            expect(
-              box.intersectsBox(core.box),
-              `${tier}/${label} slot ${i} (${id}) overlaps core table prop ${core.name}`,
-            ).toBe(false);
-          }
-        }
-
-        // Zero pairwise collisions when all 18 are mounted simultaneously
-        for (let a = 0; a < mounted.length; a++) {
-          for (let b = a + 1; b < mounted.length; b++) {
-            expect(
-              mounted[a].box.intersectsBox(mounted[b].box),
-              `${tier}/${label} collision between slot ${a} (${mounted[a].id}) and slot ${b} (${mounted[b].id})`,
-            ).toBe(false);
-          }
-        }
-
-        drawer.dispose();
-      }
-    }
-  });
-
-  it("guarantees every 18x18 prop-to-slot assignment clears all 5 core table props and sits within [0, 1 mm] of TABLE.feltY", () => {
-    const ctx = makeCtx();
-    const world = emptyWorld(config, config.seed, "capture", "hand.before-draw");
-    tableSystem.init(world, ctx);
-    const coreBoxes = buildCoreTablePropBoxes(world);
-
-    for (let si = 0; si < ACTIVE_PROP_SLOTS.length; si++) {
-      const slot = ACTIVE_PROP_SLOTS[si];
-      for (const item of SHOP_ITEMS) {
-        const mesh = buildShopPropMesh(item.id);
-        mesh.position.set(slot.x, TABLE.feltY, slot.z);
-        mesh.rotation.y = slot.yaw;
-        mesh.updateMatrixWorld(true);
-        const box = new THREE.Box3().setFromObject(mesh);
-
-        expect(box.min.y, `${item.id}@slot${si} no sinking`).toBeGreaterThanOrEqual(
-          TABLE.feltY - 1e-5,
-        );
-        expect(box.min.y, `${item.id}@slot${si} <= 1mm float`).toBeLessThanOrEqual(
-          TABLE.feltY + 0.001,
-        );
-        for (const core of coreBoxes) {
-          expect(
-            box.intersectsBox(core.box),
-            `${item.id}@slot${si} overlaps ${core.name}`,
-          ).toBe(false);
-        }
-        disposeObject3D(mesh);
-      }
-    }
-  });
+  // Two tests stood here until the shop stopped placing bought things itself (the lead's ruling B357, Dec 4, 2026):
+  // "mounts all 18 catalog props alongside real tableSystem with zero sinking ... zero core-prop or pairwise
+  // collisions" and "guarantees every 18x18 prop-to-slot assignment clears all 5 core table props". Both measured
+  // the shop's eighteen fixed places, which are gone: where a bought thing lands is the table's system's to choose
+  // and to test. What is still the shop's (a model's foot on its thing's foot, its size, how far it reaches past
+  // the thing's box) is measured in tests/shop.things3d.test.ts.
 
   it("verifies film vs rough parity (identical slot placement, world bounds, bounded draw calls) and zero unintended emissive materials at ?lamp=0", () => {
     const ctx = makeCtx();
@@ -364,16 +187,19 @@ describe("Shop Pass 20 — End-to-end 18-prop table clearance, active-effect wir
       }
     }
 
-    expect(film.drawer.activePropsGroup.children).toHaveLength(18);
-    expect(rough.drawer.activePropsGroup.children).toHaveLength(18);
+    expect(DRAWN_ITEMS).toHaveLength(11);
+    expect(film.drawer.activePropsGroup.children).toHaveLength(DRAWN_ITEMS.length);
+    expect(rough.drawer.activePropsGroup.children).toHaveLength(DRAWN_ITEMS.length);
 
     let filmTotalDraws = 0;
     let roughTotalDraws = 0;
 
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < DRAWN_ITEMS.length; i++) {
       const fp = film.drawer.activePropsGroup.children[i];
       const rp = rough.drawer.activePropsGroup.children[i];
-      const itemId = SHOP_ITEMS[i].id;
+      const itemId = DRAWN_ITEMS[i].id;
+      expect(fp.name).toBe(`shop.prop.${itemId}`);
+      expect(rp.name).toBe(`shop.prop.${itemId}`);
 
       // Identical slot placement
       expect(fp.position.distanceTo(rp.position), `${itemId} slot position parity`).toBeLessThan(
@@ -561,10 +387,10 @@ describe("Shop Pass 20 — End-to-end 18-prop table clearance, active-effect wir
     expect(engine.onShuffleStart()).toBe(true);
     expect(engine.recovery.hair.salShufflePending).toBe(false);
 
-    // Mount all 18 bought props on the felt before hand end + night rollover
+    // All 18 bought things on the felt (eleven of them the shop's models) before hand end + night rollover
     world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ uid: `bought.${idx + 1}`, item: item.id, tick: 70 + idx }));
     drawer.draw(world, makeFrame("film", 70), engine.menu, engine.availableDollars);
-    expect(drawer.activePropsGroup.children).toHaveLength(18);
+    expect(drawer.activePropsGroup.children).toHaveLength(DRAWN_ITEMS.length);
 
     // Hand end tidies between-hands mess and keeps all state finite
     stepTick(80, [

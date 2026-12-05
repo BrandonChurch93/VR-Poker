@@ -3,7 +3,7 @@
 // tungsten lamp, bounce, neon, fill (src/world/lights.ts) and G3 grade (src/world/look.ts).
 import * as THREE from "three";
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
-import type { Ctx, FrameInfo, Stage, World } from "../core/world";
+import type { Ctx, FrameInfo, Stage, Thing, World } from "../core/world";
 import { shell as roomShell } from "../scenes/room/index";
 import { SEATS, TABLE } from "../scenes/table/layout";
 import {
@@ -21,11 +21,10 @@ import {
   type HouseCardState,
 } from "./menu";
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
-import { ACTIVE_PROP_SLOTS, buildShopPropMesh, disposeObject3D, type ActivePropSlot } from "./props3d";
+import { KINDS } from "../scenes/table/kinds";
+import { buildShopPropMesh, buildShopThingMesh, disposeObject3D } from "./props3d";
 import { buildFlareFx } from "./flare3d";
-import { servePoseAt } from "./serve";
-
-export { ACTIVE_PROP_SLOTS, type ActivePropSlot };
+import { drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 
 export {
   applyHouseCardHoverHit,
@@ -1352,11 +1351,17 @@ export const buildShopScene = (
   cardMesh.visible = false;
   group.add(cardMesh);
 
-  // Live active props spawned on the felt when bought via world.shop.bought.
+  // The shop's models of the loose things that are the shop's to draw (src/shop/things.ts), each at the pose of
+  // its thing in world.things (the lead's ruling B357: the table makes, slides and takes away every bought thing;
+  // the shop draws its model where the thing is, held or loose, and places none itself).
   const activePropsGroup = new THREE.Group();
   activePropsGroup.name = "shop.active.props";
   group.add(activePropsGroup);
-  const spawnedProps = new Map<string, THREE.Group>();
+  const thingModels = new Map<string, THREE.Group>();
+  /** The table's plain shapes of the kinds the shop draws ("every <kind>"), hidden while the shop draws them. */
+  const hiddenKindShapes = new Map<string, THREE.Object3D>();
+  let lastThings: readonly Thing[] = [];
+  let lastServe: World["shop"]["serve"] = null;
 
   // Optional bench-only 3D miniature shop props showcase (only built if ?shopbench=1).
   let benchOverride: ShopBenchOverride | null = null;
@@ -1449,36 +1454,33 @@ export const buildShopScene = (
 
   // For the capture tools (pipeline/look/bench/shop_tools): where a bought thing is put and how big it is,
   // so a tool can aim a camera at it. Read-only; play never calls it.
+  const thingForTools = (t: Thing | undefined) => {
+    if (!t || t.where === "away") return null;
+    const size = (Object.prototype.hasOwnProperty.call(KINDS, t.kind) ? KINDS[t.kind].size : [0, 0, 0]) as readonly [number, number, number];
+    return {
+      id: t.id,
+      kind: t.kind,
+      centre: [t.p[0], t.p[1], t.p[2]] as [number, number, number],
+      q: [t.q[0], t.q[1], t.q[2], t.q[3]] as [number, number, number, number],
+      size: [size[0], size[1], size[2]] as [number, number, number],
+      radius: Math.hypot(size[0], size[1], size[2]) / 2,
+      where: t.where,
+      heldBy: t.heldBy,
+      model: thingModels.has(t.id),
+    };
+  };
   const toolHandle = {
-    info: () => ({ slots: ACTIVE_PROP_SLOTS.length, feltY: TABLE.feltY }),
+    info: () => ({ models: thingModels.size, feltY: TABLE.feltY }),
     /** Where the card was drawn on the last frame: its middle in the room, and whether it was shown. */
     card: () => ({ shown: cardMesh.visible, centre: [cardMesh.position.x, cardMesh.position.y, cardMesh.position.z] as [number, number, number], scale: cardMesh.scale.x }),
     /** The flare as it was drawn in the frame last drawn: its light, its smoke, how many puffs and sparks, and the burning end. */
     flare: () => flareFx.last(),
-    /** The thing that is sliding across the felt in the frame last drawn: what it is and where its foot is. Null when none slides. */
-    sliding: () => {
-      const m = group.getObjectByName("shop.serve.sliding");
-      return m && m.visible ? { item: m.userData.item ?? null, p: [m.position.x, m.position.y, m.position.z], yaw: m.rotation.y } : null;
-    },
-    /** The thing `id` as the `index`-th thing bought tonight: the middle of its box in the room and the radius of the ball around it. */
-    landing: (id: string, index = 0) => {
-      const slot = ACTIVE_PROP_SLOTS[Math.min(Math.max(0, Math.floor(index)), ACTIVE_PROP_SLOTS.length - 1)];
-      const mesh = buildShopPropMesh(id as ShopItemId);
-      if (!mesh) return null;
-      mesh.position.set(slot.x, TABLE.feltY, slot.z);
-      mesh.rotation.y = slot.yaw;
-      mesh.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(mesh);
-      const centre = box.getCenter(new THREE.Vector3());
-      const size = box.getSize(new THREE.Vector3());
-      disposeObject3D(mesh);
-      return {
-        slot: { x: slot.x, z: slot.z, yaw: slot.yaw },
-        centre: [centre.x, centre.y, centre.z] as [number, number, number],
-        size: [size.x, size.y, size.z] as [number, number, number],
-        radius: size.length() / 2,
-      };
-    },
+    /** The thing of the serve that is sliding in the frame last drawn, as the table has it in world.things. Null when none slides or the table has made none. */
+    sliding: () => (lastServe && lastServe.phase === "sliding" ? thingForTools(lastThings.find((t) => t.id === lastServe?.uid)) : null),
+    /** A thing of world.things by its id, in the frame last drawn: the middle of its box in the room, its kind's size, the radius of the ball around it, and whether the shop drew a model for it. */
+    thing: (id: string) => thingForTools(lastThings.find((t) => t.id === id)),
+    /** The ids of the things the shop drew a model for in the frame last drawn. */
+    models: () => [...thingModels.keys()],
   };
   if (typeof window !== "undefined") (window as unknown as { vrPokerShop?: unknown }).vrPokerShop = toolHandle;
 
@@ -1490,73 +1492,91 @@ export const buildShopScene = (
     }
   };
 
-  const syncActiveProps = (
-    safeBought: readonly { item: ShopItemId; tick: number }[],
-    hideForBench: boolean,
-  ): void => {
+  /**
+   * One of the shop's models, made the size of its thing's kind. The model is made small with its foot at its
+   * own origin (a miniature on a tray); the thing is the size the table's list of kinds gives it and its `p` is
+   * the middle of its box. One scale for all three directions, set by the kind's longest side. `userData.middle`
+   * is the point of the scaled model that is put at the thing's `p`: the middle of the model's box across and
+   * along, and half the kind's height above the model's foot, so that the model's foot is the box's foot and a
+   * thing that stands or lies on the felt neither sinks into it nor floats.
+   */
+  const buildThingModel = (t: Thing): THREE.Group | null => {
+    const item = SHOP_MODEL_OF_KIND[t.kind] as ShopItemId;
+    const model = buildShopThingMesh(item);
+    if (!model) return null;
+    model.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    const centre = box.getCenter(new THREE.Vector3());
+    const want = KINDS[t.kind].size;
+    const axis = want[0] >= want[1] && want[0] >= want[2] ? 0 : want[1] >= want[2] ? 1 : 2;
+    const have = size.getComponent(axis);
+    const k = have > 1e-6 ? want[axis] / have : 1;
+    model.scale.setScalar(k);
+    model.userData.thing = t.id;
+    model.userData.kind = t.kind;
+    model.userData.item = item;
+    model.userData.scale = k;
+    model.userData.middle = [centre.x * k, box.min.y * k + want[1] / 2, centre.z * k];
+    return model;
+  };
+  const scratchMiddle = new THREE.Vector3();
+
+  const hideKindShape = (kind: string): void => {
+    let shape = hiddenKindShapes.get(kind);
+    if (!shape || !shape.parent) {
+      shape = stage.root.getObjectByName(`every ${kind}`) ?? undefined;
+      if (shape) hiddenKindShapes.set(kind, shape);
+      else hiddenKindShapes.delete(kind);
+    }
+    if (shape) shape.visible = false;
+  };
+  const showKindShapes = (): void => {
+    for (const shape of hiddenKindShapes.values()) shape.visible = true;
+    hiddenKindShapes.clear();
+  };
+
+  const syncThings = (world: Readonly<World>, hideForBench: boolean): void => {
     activePropsGroup.visible = !hideForBench;
-    const activeKeys = new Set<string>();
-    let spawnedAny = false;
-    safeBought.slice(0, ACTIVE_PROP_SLOTS.length).forEach((entry, idx) => {
-      const propKey = `${entry.item}:${entry.tick}:${idx}`;
-      activeKeys.add(propKey);
-      if (!spawnedProps.has(propKey)) {
-        const mesh = buildShopPropMesh(entry.item);
-        if (!mesh) return;
-        const slot = ACTIVE_PROP_SLOTS[idx];
-        mesh.position.set(slot.x, TABLE.feltY, slot.z);
-        mesh.rotation.y = slot.yaw;
-        activePropsGroup.add(mesh);
-        spawnedProps.set(propKey, mesh);
-        spawnedAny = true;
+    lastThings = Array.isArray(world.things?.list) ? world.things.list : [];
+    lastServe = world.shop?.serve ?? null;
+    const list = drawnThings(lastThings);
+    let changed = false;
+    for (const t of list) {
+      let holder: THREE.Group | undefined = thingModels.get(t.id);
+      if (holder && holder.userData.kind !== t.kind) {
+        activePropsGroup.remove(holder);
+        disposeObject3D(holder);
+        thingModels.delete(t.id);
+        holder = undefined;
       }
-    });
-    for (const [key, mesh] of spawnedProps.entries()) {
-      if (!activeKeys.has(key)) {
-        activePropsGroup.remove(mesh);
-        disposeObject3D(mesh);
-        spawnedProps.delete(key);
+      if (!holder) {
+        holder = buildThingModel(t) ?? undefined;
+        if (!holder) continue;
+        activePropsGroup.add(holder);
+        thingModels.set(t.id, holder);
+      }
+      const safeQ = sanitizeQuaternionTuple4(t.q);
+      const middle = holder.userData.middle as [number, number, number];
+      holder.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
+      scratchMiddle.set(middle[0], middle[1], middle[2]).applyQuaternion(holder.quaternion);
+      holder.position.set(t.p[0] - scratchMiddle.x, t.p[1] - scratchMiddle.y, t.p[2] - scratchMiddle.z);
+      hideKindShape(t.kind);
+      changed = true;
+    }
+    if (thingModels.size > list.length) {
+      for (const [id, holder] of thingModels.entries()) {
+        if (list.some((t) => t.id === id)) continue;
+        activePropsGroup.remove(holder);
+        disposeObject3D(holder);
+        thingModels.delete(id);
       }
     }
-    if (spawnedAny) {
-      group.updateMatrixWorld(true);
-    }
+    if (changed) activePropsGroup.updateMatrixWorld(true);
   };
 
   // The struck flare's light, glare, sparks and smoke (world.shop.flare).
   const flareFx = buildFlareFx(group, TABLE.feltY, cfg);
-
-  // The thing Sal is sliding across the felt (world.shop.serve): one mesh, made when a slide of that thing is first
-  // drawn, placed from the world and the frame alone.
-  let serveMesh: THREE.Group | null = null;
-  let serveMeshItem: string | null = null;
-  const syncServe = (world: Readonly<World>, frame: FrameInfo | undefined, hideForBench: boolean): void => {
-    const serve = hideForBench ? null : world.shop?.serve;
-    const shutter = Number.isFinite(frame?.shutter) ? (frame as FrameInfo).shutter : 0;
-    const pose = servePoseAt(serve, Array.isArray(world.shop?.bought) ? world.shop.bought.length : 0, (Number.isFinite(world.tick) ? world.tick : 0) + shutter, cfg);
-    if (!pose || !serve) {
-      if (serveMesh) serveMesh.visible = false;
-      return;
-    }
-    if (serveMeshItem !== serve.item || !serveMesh) {
-      if (serveMesh) {
-        group.remove(serveMesh);
-        disposeObject3D(serveMesh);
-      }
-      serveMesh = buildShopPropMesh(serve.item as ShopItemId);
-      serveMeshItem = serve.item;
-      if (serveMesh) {
-        serveMesh.name = "shop.serve.sliding";
-        serveMesh.userData.item = serve.item;
-        group.add(serveMesh);
-      }
-    }
-    if (!serveMesh) return;
-    serveMesh.visible = true;
-    serveMesh.position.set(pose.x, TABLE.feltY, pose.z);
-    serveMesh.rotation.set(0, pose.yaw, 0);
-    serveMesh.updateMatrixWorld(true);
-  };
 
   return {
     group,
@@ -1604,8 +1624,7 @@ export const buildShopScene = (
         if (all18PropsItems) all18PropsItems.visible = isAll18;
         if (showBenchProps) propsGroup.updateMatrixWorld(true);
       }
-      syncActiveProps(activeBought, showBenchProps);
-      syncServe(world, _frame, showBenchProps);
+      syncThings(world, showBenchProps);
       flareFx.draw(showBenchProps ? ({ ...world, shop: { ...world.shop, flare: null } } as World) : world, _frame);
 
       const hc = benchOverride?.cardPose
@@ -1723,13 +1742,14 @@ export const buildShopScene = (
       cardMesh.visible = false;
       activePropsGroup.visible = false;
       syncStandInCardVisibility(false);
-      for (const mesh of spawnedProps.values()) {
-        activePropsGroup.remove(mesh);
-        disposeObject3D(mesh);
+      for (const holder of thingModels.values()) {
+        activePropsGroup.remove(holder);
+        disposeObject3D(holder);
       }
-      spawnedProps.clear();
-      serveMesh = null;
-      serveMeshItem = null;
+      thingModels.clear();
+      showKindShapes();
+      lastThings = [];
+      lastServe = null;
       flareFx.dispose();
       disposeObject3D(group);
       // tex is already disposed via cardFaceMat.map inside disposeObject3D(group);

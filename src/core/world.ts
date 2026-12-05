@@ -598,14 +598,29 @@ export interface ShopBought {
   item: string;
   tick: number;
 }
+/**
+ * What a use of a bought thing makes (the loose quarters of a cracked roll, a print out of the camera, one
+ * cracker pulled off the string). The shop names it for one tick; the table's system makes the things in
+ * world.things on the next: `count` things of `kind` with the ids `<id>`, `<id>.2` ... `<id>.<count>`, at the
+ * pose of the thing `from`. src/shop writes nothing in world.things.
+ */
+export interface ShopMade {
+  /** A name unique in the night: `made.<n>`, n counting from 1. */
+  id: string;
+  /** A row of the table's list of kinds: `quarter`, `print` or `firecracker`. */
+  kind: string;
+  count: number;
+  /** The id in world.things of the thing they come out of. */
+  from: string;
+}
 /** The flare that burns, or whose smoke still hangs (kit/13-SHOP.md, section 5: "Red light and smoke fill the room"). */
 export interface ShopFlare {
   /** The tick of the first state in which it burns. */
   since: number;
   /** The tick it goes out: burnt down after shop.flareBurnSeconds, or put out before. */
   until: number;
-  /** Which of tonight's bought things the flare is, from 0: where it lies follows from it. */
-  slot: number;
+  /** The id in world.things of the flare that burns (its order's `uid`), or null when none was bought: the burning end is at that thing's pose. */
+  thing: string | null;
 }
 /** What the shop's things have left on one man. Each is the tick it lasts until, or null when it is not on him.
  *  A man's unit draws it; the shop only says so (kit/13-SHOP.md, section 7: "No one is hurt"). */
@@ -656,8 +671,14 @@ export interface ShopSlice {
   bought: ShopBought[];
   /** The orders that wait for Sal, oldest first. With `serve` and `bought` a take holds every order of the night. */
   orders: ShopOrder[];
-  /** The ids of the things the shop's rule shop.maxLooseOfAKind sends away THIS tick; the table takes them away. Emptied every tick. */
+  /**
+   * What the shop sends away THIS tick; the table takes the things away. Emptied every tick. Each is the `uid` of
+   * an order (by the rule shop.maxLooseOfAKind, or a roll of quarters that was cracked: that one is also the `from`
+   * of a `made` row of the same tick and leaves a hand too) or the `id` of a `made` row (a print no longer kept).
+   */
   gone: string[];
+  /** What a use made THIS tick, for the table to make in world.things on the next. Emptied every tick. */
+  made: ShopMade[];
   /** Spends raised by the shop on this tick, consumed by src/game on the next tick. */
   spends: ShopSpend[];
   /** Current temper step for each man, read by each man's scene to update world.men.<man>.temper (CONTRACT.md:18). */
@@ -871,6 +892,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       bought: [],
       orders: [],
       gone: [],
+      made: [],
       spends: [],
       temper: { Sal: 0, Vince: 0, Donnie: 0 },
       vinceDodging: false,

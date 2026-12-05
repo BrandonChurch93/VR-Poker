@@ -8,8 +8,7 @@ import { JOINT_NAMES, jointsOf } from "../src/hands/skeleton";
 import { PLACES, SEATS, TABLE } from "../src/scenes/table/layout";
 import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
 import {
-  ACTIVE_PROP_SLOTS,
-  buildShopScene,
+  buildShopScene as buildShopSceneAlone,
   CARD_HEIGHT_M,
   CARD_THICKNESS_M,
   CARD_WIDTH_M,
@@ -21,6 +20,11 @@ import {
 } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
 import { buildShopPropMesh, disposeObject3D, SHOWCASE_PROP_IDS } from "../src/shop/props3d";
+import { withTable } from "./shop.things-helper";
+
+// Every scene of this file is given the things of world.shop.bought before each draw, as the table's system
+// gives them in the game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself).
+const buildShopScene = (...args: Parameters<typeof buildShopSceneAlone>) => withTable(buildShopSceneAlone(...args));
 
 interface RecordedCanvas {
   canvas: HTMLCanvasElement;
@@ -505,59 +509,14 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     drawer.dispose();
   });
 
-  it("places all ACTIVE_PROP_SLOTS flush on the felt and clear of pot, glasses, chips, cards, ashtray, hands, and house card", () => {
-    expect(ACTIVE_PROP_SLOTS.length).toBeGreaterThanOrEqual(8);
-
-    // Every showcase prop has local bounding-box base flush on y = 0 so feltY sits without floating or sinking
+  it("every one of the eighteen models has its foot at its own origin, so a model set on a top neither floats nor sinks", () => {
+    // Where a bought thing lands is the table's to choose (the lead's ruling B357); what is the shop's is that
+    // each model's lowest point is at y = 0 of the model, which is what puts its foot on the foot of its thing's box.
     for (const id of SHOWCASE_PROP_IDS) {
       const prop = buildShopPropMesh(id);
       const box = new THREE.Box3().setFromObject(prop);
       expect(Math.abs(box.min.y)).toBeLessThanOrEqual(0.002);
       disposeObject3D(prop);
-    }
-
-    const leftRest = restPose("left", config);
-    const rightRest = restPose("right", config);
-    const hazards: Array<{ name: string; x: number; z: number; minClear: number }> = [
-      { name: "pot", x: 0, z: 0, minClear: 0.19 },
-      { name: "open_house_card", x: OPEN_CARD_FELT_POSE.p[0], z: OPEN_CARD_FELT_POSE.p[2], minClear: 0.16 },
-      { name: "left_hand", x: leftRest.p[0], z: leftRest.p[2], minClear: 0.18 },
-      { name: "right_hand", x: rightRest.p[0], z: rightRest.p[2], minClear: 0.18 },
-    ];
-    for (const place of PLACES) {
-      if (place.on !== "felt" || place.id === "pot") continue;
-      const minClear =
-        place.id === "whiskey_bottle"
-          ? 0.13
-          : place.id === "ashtray" || place.id === "house_card"
-            ? 0.11
-            : 0.085;
-      if (place.parts.length > 0) {
-        for (let pi = 0; pi < place.parts.length; pi++) {
-          const part = place.parts[pi];
-          hazards.push({ name: `${place.id}[${pi}]`, x: part.at[0], z: part.at[1], minClear });
-        }
-      } else {
-        hazards.push({ name: place.id, x: place.at[0], z: place.at[1], minClear });
-      }
-    }
-
-    for (let i = 0; i < ACTIVE_PROP_SLOTS.length; i++) {
-      const s = ACTIVE_PROP_SLOTS[i];
-      // Inside felt with margin from wooden rail
-      expect(Math.hypot(s.x, s.z)).toBeLessThan(TABLE.feltRadius - 0.05);
-
-      // Pairwise separation between prop slots
-      for (let j = i + 1; j < ACTIVE_PROP_SLOTS.length; j++) {
-        const o = ACTIVE_PROP_SLOTS[j];
-        expect(Math.hypot(s.x - o.x, s.z - o.z)).toBeGreaterThanOrEqual(0.14);
-      }
-
-      // Clearance against every felt hazard in PLACES + pot + resting hands + open card
-      for (const h of hazards) {
-        const d = Math.hypot(s.x - h.x, s.z - h.z);
-        expect(d, `slot ${i} (${s.x}, ${s.z}) too close to ${h.name}`).toBeGreaterThanOrEqual(h.minClear);
-      }
     }
   });
 
