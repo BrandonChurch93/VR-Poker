@@ -2507,9 +2507,9 @@ def assign_retargeted_uvs_and_bake_albedo(
         _ulip_lum = (0.299 * sc[:, 0] + 0.587 * sc[:, 1] + 0.114 * sc[:, 2]) / max(
             float(0.299 * cheek_clean_rgb[0] + 0.587 * cheek_clean_rgb[1] + 0.114 * cheek_clean_rgb[2]), 1e-6
         )
-        _ulip_lum_smooth = np.clip(0.55 * _ulip_lum + 0.45 * 1.0, 0.72, 1.12)
+        _ulip_lum_smooth = np.clip(0.35 * _ulip_lum + 0.65 * 1.0, 0.78, 1.08)
         _ulip_clean = np.clip(cheek_clean_rgb[None, :] * _ulip_lum_smooth[:, None], 0.0, 1.0)
-        sc = sc * (1.0 - 0.78 * _ulip_clean_zone[:, None]) + _ulip_clean * (0.78 * _ulip_clean_zone[:, None])
+        sc = sc * (1.0 - 0.92 * _ulip_clean_zone[:, None]) + _ulip_clean * (0.92 * _ulip_clean_zone[:, None])
 
         # Clean ragged pink edge below lower lip (z < z_seam - 15.5 mm) back to clean warm chin skin
         _sublip_clean_zone = (
@@ -4002,20 +4002,19 @@ def apply_pass19_step3_rest_sculpt(H):
         Q[:, 0] += np.sign(x) * (0.0065 * w_ear_all + 0.0075 * w_ear_top - 0.0015 * w_ear_low)
         Q[:, 1] -= 0.0040 * w_ear_all + 0.0025 * w_ear_top
 
-        # Pull sideways temple hair flaps flat against the skull above the ears
+        # Pull sideways temple hair flaps gently inward (-2.0 mm X) so hair stays outside skull with zero skin poke-through
         w_thair_flap = _sm(0.088, 0.100, ax) * _sm(0.068, 0.082, y) * (1.0 - _sm(0.138, 0.158, y)) * _sm(-0.006, 0.008, z) * (1.0 - _sm(0.056, 0.072, z))
-        Q[:, 0] -= np.sign(x) * 0.0095 * w_thair_flap
+        Q[:, 0] -= np.sign(x) * 0.0020 * w_thair_flap
 
-        # Shorten hanging saw-tooth sideburn (y < 110 mm, z < 16 mm) up & back behind ear's front rim
+        # Shorten hanging saw-tooth sideburn (y < 110 mm, z < 16 mm) up & back behind ear's front rim (keep outside skull X)
         w_sideburn = _sm(0.086, 0.098, ax) * _sm(0.065, 0.076, y) * (1.0 - _sm(0.098, 0.112, y)) * _sm(-0.045, -0.032, z) * (1.0 - _sm(0.006, 0.018, z))
-        Q[:, 2] += 0.0155 * w_sideburn
-        Q[:, 1] += 0.0135 * w_sideburn
-        Q[:, 0] -= np.sign(x) * 0.0055 * w_sideburn
+        Q[:, 2] += 0.0110 * w_sideburn
+        Q[:, 1] += 0.0085 * w_sideburn
 
-        # Round pointed forelock peak smoothly back along temple
+        # Round pointed forelock peak smoothly back along temple (keep outside skull X)
         w_forelock = _sm(0.074, 0.088, ax) * _sm(0.065, 0.076, y) * (1.0 - _sm(0.096, 0.112, y)) * _sm(0.014, 0.026, z) * (1.0 - _sm(0.058, 0.070, z))
-        Q[:, 1] += 0.0095 * w_forelock
-        Q[:, 0] -= np.sign(x) * 0.0050 * w_forelock
+        Q[:, 1] += 0.0055 * w_forelock
+        Q[:, 0] -= np.sign(x) * 0.0010 * w_forelock
 
         # 2. B618 (1): Egg silhouette running cleanly from cheeks down to lower jaw (zero pear bulge at mouth line)
         #    while keeping width at 0.85 H >= 0.90 W (F1 0.94) and hanging jowl cushion in side view.
@@ -4338,22 +4337,22 @@ def apply_pass19_step3_rest_sculpt(H):
             _ax = _ax / max(float(np.linalg.norm(_ax)), 1e-8)
             _skin_i = np.where(_skin_m)[0]
             _S = V_new[_skin_i]
-            # Radial clearance around cigar barrel [t in -0.006..+0.060]: push any penetrating lip vertex cleanly outside r=10.6 mm
+            # Radial clearance around cigar barrel [t in -0.018..+0.060]: push any penetrating lip vertex cleanly outside r=11.4 mm
+            # and tuck the inner corner back (+Y) so ZERO lip skin clips or flares across the cigar root!
             _rel = _S - _a0[None, :]
             _t_raw = _rel @ _ax
-            _in_bar = (_t_raw >= -0.006) & (_t_raw <= 0.060)
+            _in_bar = (_t_raw >= -0.018) & (_t_raw <= 0.060)
             if _in_bar.any():
                 _proj = _a0[None, :] + _t_raw[_in_bar, None] * _ax[None, :]
                 _rad_v = _S[_in_bar] - _proj
                 _rad_d = np.linalg.norm(_rad_v, axis=1)
-                _r_min = 0.0106
+                _r_min = 0.0114
                 _pen = _rad_d < _r_min
                 if _pen.any():
                     _idx_pen = _skin_i[np.where(_in_bar)[0][_pen]]
                     _dir = _rad_v[_pen] / np.maximum(_rad_d[_pen, None], 1e-6)
-                    # Bias push vertically (+Z above, -Z below) & slightly back (+Y) for a clean dark pocket around cigar root
                     _push = (_r_min - _rad_d[_pen, None]) * _dir
-                    _push[:, 1] += 0.0018
+                    _push[:, 1] += 0.0045
                     V_new[_idx_pen] += _push
                     _S = V_new[_skin_i]
                     _rel = _S - _a0[None, :]
