@@ -629,6 +629,14 @@ def reduce(H, budget, keep_names):
                 * np.clip((0.055 - V_all[:, 1]) / 0.025, 0.0, 1.0)
             )
             pmask = np.maximum(pmask, 0.90 * np.maximum(w_outline, w_crown))
+            # Forehead skin directly behind the 3D brows so decimated skin never bows through _brows_keep
+            w_brow = (
+                np.clip((0.072 - ax_a) / 0.012, 0.0, 1.0)
+                * np.clip((V_all[:, 2] - 0.008) / 0.010, 0.0, 1.0)
+                * np.clip((0.052 - V_all[:, 2]) / 0.012, 0.0, 1.0)
+                * np.clip((0.010 - V_all[:, 1]) / 0.018, 0.0, 1.0)
+            )
+            pmask = np.maximum(pmask, 0.96 * w_brow)
             # Cigar contact ring — keep balanced upper+lower lip vertex density around cigar seat
             if H.get("cigar") is not None and len(H["cigar"].get("ring", [])) > 0:
                 _cg_c = V_all[H["cigar"]["ring"]].mean(axis=0)
