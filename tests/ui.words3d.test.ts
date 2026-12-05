@@ -18,6 +18,7 @@ import { captionSize, capPxFor, handNameCard, helpCard, rankingCard } from "../s
 import { capMetresFor, seatView } from "../src/ui/placer";
 import { PRESS_HELP } from "../src/ui/system";
 import { handsTuning } from "../src/hands/tuning";
+import { KINDS } from "../src/scenes/table/kinds";
 import { ui } from "../src/ui/tuning";
 import type { BenchSpec, makeBench } from "../src/ui/words3d.harness";
 
@@ -237,7 +238,8 @@ describe("the words in the room, as drawn", () => {
     expect(seen.rect.y0).toBeGreaterThanOrEqual(0);
     expect(seen.rect.x1).toBeLessThanOrEqual(got.size.width);
     expect(seen.rect.y1).toBeLessThanOrEqual(got.size.height);
-    const card = rankingCard(capPxFor("rough"));
+    const [rw, , rh] = KINDS.ranking_card.size;
+    const card = rankingCard(capPxFor("rough"), false, rw / rh);
     expect(smallestCapital(seen.corners, card.heightCaps)).toBeGreaterThanOrEqual(config.captions.textHeightDegrees - 1e-4);
     // How bright each band of the card's own picture is, from its top down, against what the frame shows.
     const { data, width, height } = card.pixels;
