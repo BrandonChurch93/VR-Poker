@@ -777,7 +777,7 @@ Code commit: 43aa6b5f. The head files are c8's (6e9c7639), not built again.
 
 ## c9: the mullet's lower locks as fat round-ended locks on the lump; the ends beside the neck; the rough tail (B905 (b))
 
-Code commit: the commit that adds this section (its hash is written under this heading by the commit after it). Proof pictures: 6 px/mm, 24 samples, the head's own camera and light.
+Code commit: b236138a. The built hair stops here by ruling B972 (4) and B981: Brandon's own head of Donnie replaces the built one. What follows is in `tripo/RECORD.md`. Proof pictures: 6 px/mm, 24 samples, the head's own camera and light.
 
 | Picture | What |
 |---|---|
