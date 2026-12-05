@@ -57707,6 +57707,66 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:31 PM MT",
    "file": "out/work/sound/rest-cuts/G5.17.take1/G5.17.wav"
+  },
+  "2134e20a8580c76934c229d1a75520491ab69890f883f0641100fb91507eee85:small.en": {
+   "text": "BAH! BAH!",
+   "words": [
+    {
+     "w": "BAH!",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.364
+    },
+    {
+     "w": "BAH!",
+     "start": 1.12,
+     "end": 1.52,
+     "p": 0.929
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:32 PM MT",
+   "file": "audio/voice/source/A10.23.take1.wav"
+  },
+  "cb902592ce001b898ac52f3be6891ca40360306e0ae724b599a4840f540d1b60:small.en": {
+   "text": "BAH! BAH!",
+   "words": [
+    {
+     "w": "BAH!",
+     "start": 0,
+     "end": 0.54,
+     "p": 0.325
+    },
+    {
+     "w": "BAH!",
+     "start": 1.06,
+     "end": 1.44,
+     "p": 0.915
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:32 PM MT",
+   "file": "out/work/sound/rest-cuts/A10.23.take1/A10.23.wav"
+  },
+  "cb902592ce001b898ac52f3be6891ca40360306e0ae724b599a4840f540d1b60:medium.en": {
+   "text": "Bleh. Bleh.",
+   "words": [
+    {
+     "w": "Bleh.",
+     "start": 0,
+     "end": 0.9,
+     "p": 0.473
+    },
+    {
+     "w": "Bleh.",
+     "start": 1.04,
+     "end": 1.64,
+     "p": 0.775
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:32 PM MT",
+   "file": "out/work/sound/rest-cuts/A10.23.take1/A10.23.wav"
   }
  },
  "rows": {
