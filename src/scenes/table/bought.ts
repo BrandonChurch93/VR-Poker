@@ -25,12 +25,12 @@
 import type { Quat, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import { config } from "../../core/config";
-import { BOUGHT, kindOf, type Kind } from "./kinds";
+import { BOUGHT, hasKind, kindOf, type Kind } from "./kinds";
 import { SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
 import { halfOf, makeThing, wake } from "./things";
 import { START_FILL } from "./setup";
-import { footprintOf, foundSteps, insideGrew, insideHolds, landingAgain, landingQ, tableState, type Found, type Landing, type TableState } from "./landing";
+import { footprintOf, foundSteps, insideGrew, insideHolds, landingAgain, landingQ, tableState, type Carry, type Found, type Landing, type TableState } from "./landing";
 
 export const SERVE = {
   /**
@@ -50,8 +50,72 @@ export const SERVE = {
 /** The ids of the things one order is made as: the first is the order's own name. */
 export const boughtIds = (uid: string, count: number): string[] => Array.from({ length: Math.max(1, Math.floor(count)) }, (_, n) => (n === 0 ? uid : `${uid}.${n + 1}`));
 
-/** Where a thing of this kind leaves Sal for the felt: over the rail at his edge, beside his left hand. */
-export const serveStart = (kind: Kind): Vec3 => {
+/**
+ * Sal's reach as he leans to serve (ruling B368), MEASURED by Sal's scene on his seated film skeleton
+ * (`src/scenes/sal/built/places.json`, `reach`, at `fd0c73de` on `agent/scene-sal-body`; the numbers are
+ * copied here until that file is on this branch): his two shoulders at a lean of 25 degrees, in the room,
+ * and how far his palm and his fingertips reach from them. His left is the player's right (+x).
+ *
+ * What a place must give him: at the come-down his palm is on the thing (the point of the thing nearest
+ * his shoulder is within the palm's reach) and his fingertips reach its middle, so the hand is on it the
+ * whole carried part. With the come-down config.table.serve.comeDownShortM (0.07) short of the place, the
+ * same point of the thing is still within his fingertips' reach at rest (0.6577 + 0.07 < 0.7369): the last
+ * stretch is a push with the fingers that never leave it.
+ */
+export const SAL_REACH = {
+  leanDegrees: 25,
+  shoulder: { left: [0.3313, 0.9484, -0.6092] as Vec3, right: [-0.3347, 0.9478, -0.6079] as Vec3 },
+  palmM: 0.6577,
+  fingertipM: 0.7369,
+} as const;
+
+/** Which of Sal's hands carries a thing to a place: his left (1) to the player's right, his right (-1) to the player's left. */
+export const serveSide = (restX: number): 1 | -1 => (restX < 0 ? -1 : 1);
+
+/**
+ * Where on a thing of this kind Sal's palm is as it comes down at `down` on the felt in the turn `yaw`,
+ * and how far that is from the carrying shoulder: the point of the thing nearest that shoulder (of its
+ * box, or of its round side and its top when it is a disc). `middle` is how far the thing's middle is.
+ */
+export const servePalm = (kind: Kind, side: 1 | -1, down: Flat, yaw = 0): { at: Vec3; far: number; middle: number } => {
+  const sh = side === 1 ? SAL_REACH.shoulder.left : SAL_REACH.shoulder.right;
+  const [w, h, d] = kind.size;
+  const dx = sh[0] - down[0];
+  const dz = sh[2] - down[1];
+  const y = Math.min(TABLE.feltY + h, Math.max(TABLE.feltY, sh[1]));
+  let x: number;
+  let z: number;
+  if (kind.shape === "disc") {
+    const off = Math.hypot(dx, dz);
+    const k = off > w / 2 ? w / 2 / off : 1;
+    x = down[0] + dx * k;
+    z = down[1] + dz * k;
+  } else {
+    // The shoulder in the box's own frame (landingQ: a turn of `yaw` about +y), held to the box, and back.
+    const c = Math.cos(yaw);
+    const s = Math.sin(yaw);
+    const lx = Math.min(w / 2, Math.max(-w / 2, dx * c - dz * s));
+    const lz = Math.min(d / 2, Math.max(-d / 2, dx * s + dz * c));
+    x = down[0] + lx * c + lz * s;
+    z = down[1] - lx * s + lz * c;
+  }
+  return { at: [x, y, z], far: Math.hypot(x - sh[0], y - sh[1], z - sh[2]), middle: Math.hypot(dx, TABLE.feltY + h / 2 - sh[1], dz) };
+};
+
+/** Sal as the carrier of a thing of this kind (landing.ts, `Carry`). */
+export const serveCarry = (kind: Kind): Carry => ({
+  from: (at) => serveStart(kind, serveSide(at[0])),
+  reaches: (at, down, yaw) => {
+    const palm = servePalm(kind, serveSide(at[0]), down, yaw);
+    return palm.far <= SAL_REACH.palmM && palm.middle <= SAL_REACH.fingertipM;
+  },
+});
+
+/**
+ * Where a thing of this kind leaves Sal for the felt: over the rail at his edge, beside his left hand
+ * (`side` 1) or, the same place mirrored, beside his right (`side` -1).
+ */
+export const serveStart = (kind: Kind, side: 1 | -1 = 1): Vec3 => {
   const sal = SEATS.Sal;
   const far = Math.hypot(sal.at[0], sal.at[1]);
   const out: Flat = [sal.at[0] / far, sal.at[1] / far];
@@ -59,8 +123,8 @@ export const serveStart = (kind: Kind): Vec3 => {
   const a = (SERVE.roundTheRailDegrees * Math.PI) / 180;
   const left: Flat = [sal.facing[1], -sal.facing[0]];
   const r = (TABLE.feltRadius + TABLE.radius) / 2;
-  const x = (out[0] * Math.cos(a) + left[0] * Math.sin(a)) * r;
-  const z = (out[1] * Math.cos(a) + left[1] * Math.sin(a)) * r;
+  const x = (out[0] * Math.cos(a) + side * left[0] * Math.sin(a)) * r;
+  const z = (out[1] * Math.cos(a) + side * left[1] * Math.sin(a)) * r;
   return [x, TABLE.feltY + SERVE.undersideOverFeltM + kind.size[1] / 2, z];
 };
 
@@ -104,7 +168,7 @@ const toCome = (kindName: string, kind: Kind, n: number, landing: Landing): Thin
  */
 export function* orderFoundSteps(list: readonly Thing[], kindName: string, count: number): Generator<void, Found[], void> {
   const kind = kindOf(kindName);
-  const from = serveStart(kind);
+  const from = serveCarry(kind);
   const meter = { spent: 0 };
   const out: Found[] = [];
   const given: Flat[][] = [];
@@ -131,7 +195,7 @@ export function* orderLandingSteps(list: readonly Thing[], kindName: string, cou
  */
 const landingsAgain = (list: readonly Thing[], kindName: string, founds: readonly Found[]): Landing[] | null => {
   const kind = kindOf(kindName);
-  const from = serveStart(kind);
+  const from = serveCarry(kind);
   const out: Landing[] = [];
   const standing: Thing[] = [];
   for (let n = 0; n < founds.length; n++) {
@@ -191,7 +255,6 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
   const kind = kindOf(row.kind);
   const end = Math.max(tick + SERVE.leastTicks, (Number.isFinite(since) ? since : tick) + slideTicksOf(clock));
   const total = end - tick;
-  const from = serveStart(kind);
   const made: Thing[] = [];
   const ids = boughtIds(uid, row.count);
   let found = landings;
@@ -203,7 +266,8 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
     const data: Thing["data"] = { bought: uid, item };
     if (row.kind in SERVE.fill) data.fill = SERVE.fill[row.kind];
     if (landing.on === "felt") {
-      const t = makeThing(things, row.kind, from, { id, q, owner: "You", where: "air", data });
+      // Sal's hand on that side of him carries it: his left to the player's right, his right to the player's left.
+      const t = makeThing(things, row.kind, serveStart(kind, serveSide(landing.at[0])), { id, q, owner: "You", where: "air", data });
       startPath(t, landing.at, q, tick, clock);
       // The way ends on the tick the shop's phase ends; its last stretch is the slide landing.ts tested clear.
       const slide = Math.min(Math.max(1, Math.round(config.table.serve.pushSeconds * clock.tickHz)), total - 1);
@@ -251,6 +315,13 @@ export interface ServeWay {
   arc: number;
   /** Its turn, the same the whole way. */
   q: Quat;
+  /** Which of Sal's hands carries it: 1 his left (the player's right), -1 his right; 0 by the floor (no hand is on it in view). */
+  side: 1 | -1 | 0;
+  /**
+   * Where on the thing his palm is, as a step from the thing's middle in the room's axes, the same the
+   * whole way (`servePalm` at the come-down): his palm is at `servePoseAt(...).p` plus this. Null by the floor.
+   */
+  palm: Vec3 | null;
 }
 
 /** The way of a bought thing that is on its way, or null: a thing at rest, taken by a hand, or not bought. */
@@ -264,7 +335,16 @@ export const serveWayOf = (list: readonly Thing[], t: Thing): ServeWay | null =>
   const byFloor = fly === 0;
   const from: Vec3 = [Number(t.data.fromX), Number(t.data.fromY), Number(t.data.fromZ)];
   const down = byFloor ? from : pathAt(list, t, t0 + fly).p;
-  return { id: t.id, uid: t.data.bought, byFloor, from, fromTick: t0, down, downTick: t0 + fly, rest: end.p, restTick: t0 + fly + slide, arc: byFloor ? 0 : Number(t.data.arc) || 0, q: end.q };
+  const side = byFloor ? 0 : serveSide(end.p[0]);
+  let palm: Vec3 | null = null;
+  if (side !== 0 && hasKind(t.kind)) {
+    const q = end.q;
+    // The turn about the upright axis of a thing that stands upright (landingQ).
+    const yaw = 2 * Math.atan2(q[1], q[3]);
+    const at = servePalm(kindOf(t.kind), side, [down[0], down[2]], yaw).at;
+    palm = [at[0] - down[0], at[1] - down[1], at[2] - down[2]];
+  }
+  return { id: t.id, uid: t.data.bought, byFloor, from, fromTick: t0, down, downTick: t0 + fly, rest: end.p, restTick: t0 + fly + slide, arc: byFloor ? 0 : Number(t.data.arc) || 0, q: end.q, side, palm };
 };
 
 /** Where a thing being served is at a tick of its way (cards.ts, `pathAt`): the pose Sal's hand goes with. */

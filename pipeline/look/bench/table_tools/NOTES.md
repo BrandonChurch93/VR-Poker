@@ -274,3 +274,47 @@ tick (`out/work/worst.ts`, not in the repo; the test measures the same):
 - a played night (`night.later`, flare, darts, dice bought at ticks 30 to 32): each serve had its place before
   the slide; the dice's search began twice (Vince's stack left his pile for the pot while Sal reached under).
 On the headset: UNKNOWN.
+
+## Dec 4, 2026, 6:43 PM MT: Sal's hand on the thing (ruling B368), and what it found
+
+Ruled: his hand stays on the thing for the whole carried part and the last stretch is a push with the
+fingers. Built in `landing.ts` and `bought.ts`:
+
+- Which hand: `serveSide(rest x)`: his left (the player's right) for x >= 0, his right for x < 0.
+  `serveStart(kind, side)` is the same place mirrored. `Carry` (landing.ts) gives the search the start for
+  each place and turns away a place his hand does not reach.
+- The reach (`SAL_REACH`): Sal's scene's measurement on his seated skeleton leaning 25 degrees
+  (`src/scenes/sal/built/places.json` at `fd0c73de` on `agent/scene-sal-body`; the file is not on this branch,
+  the numbers are copied): shoulders L [0.3313, 0.9484, -0.6092], R [-0.3347, 0.9478, -0.6079], palm 0.6577 m,
+  fingertip 0.7369 m.
+- What "the palm is on the thing" is taken to mean (`servePalm`), said plainly because it decides which
+  places there are: the point of the thing nearest the carrying shoulder (of its box in its turn, or of its
+  round side, no higher than its top) is within 0.6577 m, and its middle is within 0.7369 m. `serveWayOf`
+  gives that point as `palm` (a step from the thing's middle, the same the whole way) and the hand as `side`.
+  MEASURED with the stricter reading (the thing's MIDDLE within 0.6577 m): peanuts, camera, firecrackers,
+  extinguisher and clippers have no place on the felt at any come-down from 0.03 to 0.30 m, and the glass
+  none from 0.12 m on.
+- With the come-down 0.07 m short, the same point of the thing is within his fingertips' reach at rest
+  (0.6577 + 0.07 < 0.7369): his fingers need never leave it. With 0.12 m they would, by up to 4 cm.
+- The trial of `comeDownShortM` 0.12 (B368, a), on T's table, 1 cm grid: camera and extinguisher have no place
+  on the felt (the longest clear push: camera 0.10 m with 2 mm of room, 0.09 m with 7 mm; extinguisher 0.11 m
+  with 3 mm); peanuts are left 2.9 mm of room. So 0.07 stays. At 0.07 every menu thing but the boombox has a
+  place on the felt, the least room 7.4 mm (camera).
+
+Found on the way, and mended in the same commit because the mirrored start fell into it:
+- `arcOver` measured the lift with a round bound and skipped a thing whose bound still overlapped at the
+  come-down. A dart turned 150 degrees, carried from Sal's right, went through Vince's roll 1.4 mm under its
+  top (the old test of "touching nothing" caught it). The lift is now measured against the outlines
+  themselves, for exactly the stretch the thing is over each (`overStretch`).
+- With exact lifts nearly every way passes over nothing, so the old rule "the finer grid's place only if its
+  arc is no higher" turned on a millimetre of plain arc. It now compares the lift forced by what is passed
+  over (`liftOf`). The camera's place is the same as before (7.4 mm of room).
+- Test numbers measured again, none loosened: a stick has a place on the felt up to 0.32 m (was 0.28: the
+  round bound turned 0.29 to 0.32 away for their arcs); the bottle rocket (0.30 m row) is on the felt.
+
+NOT true today and not mended: the things of one order leave Sal from one place at one tick. Two darts that
+land on the same side pass through each other for the first 34 of 78 ticks. One hand cannot carry three
+things to three places; put to the lead.
+
+`config.table.serve.searchWorkATick` (700) replaces `LANDING.sliceWork` (ruling B371, 3): a slice ends by a
+count of the search's own steps, never by the clock.
