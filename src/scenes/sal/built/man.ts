@@ -801,7 +801,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";
       liftBlendClearance(offSide);
-      if (!servePlan.underTable && !servePlan.carrying) liftBlendClearance(servePlan.side);
+      if (!servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
+        liftBlendClearance(servePlan.side);
+      }
       order.push("serve");
     }
     root.updateMatrixWorld(true);

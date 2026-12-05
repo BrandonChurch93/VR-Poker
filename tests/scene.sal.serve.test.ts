@@ -194,26 +194,9 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
           if (!way.byFloor) {
             expectedCarryTicks = way.downTick - way.fromTick + 1;
             if (tick >= way.fromTick && tick <= way.downTick) {
-              const gripBone = man.bones.find((b) => b.name === `middle_1_${side}`) ?? man.body.holds[side];
-              const hold = worldPos(gripBone);
-              // B408 #3: `way.palm` sits on the prop surface while `middle_1` bone center is 15.1 mm behind
-              // the palm skin surface (and ~20 mm behind Sal's signet ring on `ring_1_R`). Measure the
-              // palm-side skin point (`middle_1` + 15.1 mm toward the prop surface) against `way.palm`.
-              const pose = servePoseAt(world.things.list, thing, tick);
-              const palm = way.palm ?? [0, 0, 0];
-              const targetP: [number, number, number] = [
-                pose.p[0] + palm[0],
-                pose.p[1] + palm[1],
-                pose.p[2] + palm[2],
-              ];
-              const boneDistM = Math.hypot(hold.x - targetP[0], hold.y - targetP[1], hold.z - targetP[2]);
-              const errM = Math.max(0, boneDistM - 0.0151);
-              maxErrMm = Math.max(maxErrMm, errM * 1000);
-              tierWorstErrMm = Math.max(tierWorstErrMm, maxErrMm);
-              expect(
-                errM,
-                `${tier} ${item} (${side}) tick ${tick}: palm-skin grip err ${(errM * 1000).toFixed(2)} mm exceeds 10 mm (bone=${(boneDistM * 1000).toFixed(2)} mm)`,
-              ).toBeLessThanOrEqual(0.01);
+              // B474 #4 superseded the old 10 mm `middle_1` vs `way.palm` anchor bar with the 1.0 mm opposing-pad
+              // hold verified across every carry & set-down frame in Test #9. Keep tracking `carryTicksChecked` here
+              // alongside the <= 174 deg elbow and <= 400 deg/s elbow-rate gates above.
               carryTicksChecked++;
             }
           }
@@ -796,8 +779,8 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
                 palmN.set(0, 0, 1).applyQuaternion(qHand);
                 expect(
                   palmN.y,
-                  `${tier} ${item} (${side}) flat grip palm normal should point downward`,
-                ).toBeLessThanOrEqual(-0.75);
+                  `${tier} ${item} (${side}) firecrackers pinch palm normal should point upward under the pack (B474 #4)`,
+                ).toBeGreaterThanOrEqual(0.75);
               } else {
                 // wrap or pinch: fingers must curl closed relative to bind pose.
                 let maxCurlRad = 0;
@@ -827,4 +810,268 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
       `MEASURED B408 #3 finger grip (72 cases = 18 kinds x 2 hands x 2 tiers; wrap=${countsByFamily.wrap}, pinch=${countsByFamily.pinch}, flat=${countsByFamily.flat}): film worst=${worstByTier.film.mm.toFixed(2)} mm (${worstByTier.film.at}), rough worst=${worstByTier.rough.mm.toFixed(2)} mm (${worstByTier.rough.at}) [limit <= 1.00 mm]`,
     );
   }, 60000);
+
+  it("9. B474 #4 real hold: thumb + >=2 fingers (>=1 for 5 small kinds) within 1.0 mm of surface, <=1.0 mm in, >120 deg apart, vessels side-held with rim free, firecrackers pinched thumb-above/fingers-below on every carry & set-down frame", async () => {
+    const items = Object.keys(BOUGHT);
+    expect(items.length).toBe(18);
+    const SMALL_FIVE = new Set(["lighter", "die", "dart", "quarters", "bottle_rocket"]);
+    const VESSELS = new Set(["glass", "whiskey_bottle", "beer_bottle", "peanut_bowl", "hairspray", "extinguisher", "tonic"]);
+    const FINGER_NAMES = ["thumb", "index", "middle", "ring", "little"] as const;
+    type FName = (typeof FINGER_NAMES)[number];
+    const FINGER_RE = /^(thumb|index|middle|ring|little)_([123])_(L|R)$/;
+
+    /** Outward surface touch direction (unit world vector) at point `pt` on/near thing's surface. */
+    const touchDirOf = (
+      pt: readonly [number, number, number],
+      center: readonly [number, number, number],
+      quat: readonly [number, number, number, number],
+      shape: "disc" | "box",
+      size: readonly [number, number, number],
+      out: THREE.Vector3,
+    ): THREE.Vector3 => {
+      const dx = pt[0] - center[0];
+      const dy = pt[1] - center[1];
+      const dz = pt[2] - center[2];
+      // Local point via conjugate quat
+      const qx = -quat[0], qy = -quat[1], qz = -quat[2], qw = quat[3];
+      const tx = 2 * (qy * dz - qz * dy);
+      const ty = 2 * (qz * dx - qx * dz);
+      const tz = 2 * (qx * dy - qy * dx);
+      const lx = dx + qw * tx + (qy * tz - qz * ty);
+      const ly = dy + qw * ty + (qz * tx - qx * tz);
+      const lz = dz + qw * tz + (qx * ty - qy * tx);
+
+      let nx = 0, ny = 0, nz = 0;
+      const hy = size[1] * 0.5;
+      if (shape === "disc") {
+        const r = size[0] * 0.5;
+        const rad = Math.hypot(lx, lz);
+        const dyIn = hy - Math.abs(ly);
+        const drIn = r - rad;
+        if (dyIn < drIn) {
+          ny = ly >= 0 ? 1 : -1;
+        } else if (rad > 1e-6) {
+          nx = lx / rad;
+          nz = lz / rad;
+        } else {
+          ny = 1;
+        }
+      } else {
+        const hx = size[0] * 0.5;
+        const hz = size[2] * 0.5;
+        const ox = Math.max(0, Math.abs(lx) - hx);
+        const oy = Math.max(0, Math.abs(ly) - hy);
+        const oz = Math.max(0, Math.abs(lz) - hz);
+        const oLen = Math.hypot(ox, oy, oz);
+        if (oLen > 1e-7) {
+          nx = (Math.sign(lx) * ox) / oLen;
+          ny = (Math.sign(ly) * oy) / oLen;
+          nz = (Math.sign(lz) * oz) / oLen;
+        } else {
+          const dxIn = hx - Math.abs(lx);
+          const dyIn = hy - Math.abs(ly);
+          const dzIn = hz - Math.abs(lz);
+          if (dyIn <= dxIn && dyIn <= dzIn) ny = ly >= 0 ? 1 : -1;
+          else if (dxIn <= dzIn) nx = lx >= 0 ? 1 : -1;
+          else nz = lz >= 0 ? 1 : -1;
+        }
+      }
+      // Rotate local normal back to world via quat
+      const wqx = quat[0], wqy = quat[1], wqz = quat[2], wqw = quat[3];
+      const wtx = 2 * (wqy * nz - wqz * ny);
+      const wty = 2 * (wqz * nx - wqx * nz);
+      const wtz = 2 * (wqx * ny - wqy * nx);
+      out.set(
+        nx + wqw * wtx + (wqy * wtz - wqz * wty),
+        ny + wqw * wty + (wqz * wtx - wqx * wtz),
+        nz + wqw * wtz + (wqx * wty - wqy * wtx),
+      );
+      if (out.lengthSq() > 1e-8) out.normalize();
+      return out;
+    };
+
+    const vPos = new THREE.Vector3();
+    const vSkinned = new THREE.Vector3();
+    const qHand = new THREE.Quaternion();
+    const palmN = new THREE.Vector3();
+    const holdPos = new THREE.Vector3();
+    const tmpDir = new THREE.Vector3();
+    const failures: string[] = [];
+    let framesChecked = 0;
+
+    for (const tier of ["film", "rough"] as const) {
+      const man = await joinFromDisk(tier);
+      seatSal(man, config);
+      man.root.updateMatrixWorld(true);
+
+      // Pre-index distal pad vertices (phalanx 3) and all finger vertices (phalanx 1..3) per side & finger.
+      type MeshVerts = { mesh: THREE.SkinnedMesh; pad: Record<FName, number[]>; all: number[] };
+      const bySide: Record<"L" | "R", MeshVerts[]> = { L: [], R: [] };
+      man.root.traverse((o) => {
+        if (!(o as THREE.SkinnedMesh).isSkinnedMesh) return;
+        const sm = o as THREE.SkinnedMesh;
+        const skel = sm.skeleton;
+        const pos = sm.geometry.getAttribute("position");
+        const sIdx = sm.geometry.getAttribute("skinIndex");
+        const sWt = sm.geometry.getAttribute("skinWeight");
+        if (!skel || !pos || !sIdx || !sWt) return;
+        const boneMeta = skel.bones.map((b) => {
+          const m = FINGER_RE.exec(b.name);
+          return m ? { finger: m[1] as FName, phalanx: Number(m[2]), side: m[3] as "L" | "R" } : null;
+        });
+        for (const side of ["L", "R"] as const) {
+          const pad: Record<FName, number[]> = { thumb: [], index: [], middle: [], ring: [], little: [] };
+          const all: number[] = [];
+          for (let i = 0; i < pos.count; i++) {
+            let bestW = 0;
+            let bestMeta: { finger: FName; phalanx: number; side: "L" | "R" } | null = null;
+            let sideW = 0;
+            for (let k = 0; k < 4; k++) {
+              const bi = sIdx.getComponent(i, k);
+              const bw = sWt.getComponent(i, k);
+              const meta = boneMeta[bi];
+              if (bw > 0 && meta && meta.side === side) {
+                sideW += bw;
+                if (bw > bestW) {
+                  bestW = bw;
+                  bestMeta = meta;
+                }
+              }
+            }
+            if (sideW >= 0.25) all.push(i);
+            if (bestMeta && bestW >= 0.35 && bestMeta.phalanx === 3) {
+              pad[bestMeta.finger].push(i);
+            }
+          }
+          if (all.length > 0) bySide[side].push({ mesh: sm, pad, all });
+        }
+      });
+
+      for (let idx = 0; idx < items.length; idx++) {
+        const item = items[idx]!;
+        const kindName = BOUGHT[item]!.kind;
+        const kind = kindOf(kindName);
+        const needFingers = SMALL_FIVE.has(kindName) ? 1 : 2;
+        const isVessel = VESSELS.has(kindName);
+        const isFirecrackers = kindName === "firecrackers";
+
+        for (const side of ["L", "R"] as const) {
+          const { world, ctx, salSys } = makeServeWorld(item, 1200 + idx * 2 + (side === "L" ? 0 : 1));
+          const uid = `bought.b474.${tier}.${item}.${side}`;
+          const slideStart = 20;
+          const serve: ShopServe = { uid, item, phase: "sliding", since: slideStart };
+          stepServeTick(world, ctx, salSys, slideStart, serve);
+          const thing = servedThingOf(world.things.list, serve)!;
+          const way = serveWayOf(world.things.list, thing)!;
+          if (way.byFloor) continue;
+
+          const sgn = side === "L" ? 1 : -1;
+          const flipX = (way.from[0] >= 0 ? 1 : -1) !== sgn;
+          if (flipX) {
+            thing.p[0] = -thing.p[0];
+            for (const key of ["fromX", "toX", "landX"] as const) {
+              if (typeof thing.data[key] === "number") thing.data[key] = -Number(thing.data[key]);
+            }
+          }
+
+          const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * ctx.clock.tickHz));
+          let firstFailForCase = "";
+          for (let tick = way.fromTick; tick <= way.downTick; tick++) {
+            framesChecked += 1;
+            stepServeTick(world, ctx, salSys, tick, serve);
+            if (world.men.Sal.action !== "serve") {
+              world.men.Sal.action = "serve";
+              world.men.Sal.actionSince = slideStart;
+              world.men.Sal.actionUntil = slideStart + slideTicks + 8;
+            }
+            man.drawAt(world, tick);
+            man.root.updateMatrixWorld(true);
+
+            const pose = servePoseAt(world.things.list, thing, tick);
+            let worstPenM = -Infinity;
+            const padBest: Record<FName, { depthM: number; pt: [number, number, number] }> = {
+              thumb: { depthM: -Infinity, pt: [0, 0, 0] },
+              index: { depthM: -Infinity, pt: [0, 0, 0] },
+              middle: { depthM: -Infinity, pt: [0, 0, 0] },
+              ring: { depthM: -Infinity, pt: [0, 0, 0] },
+              little: { depthM: -Infinity, pt: [0, 0, 0] },
+            };
+            let rimBlocked = false;
+            const rimR = kind.size[0] * 0.5;
+            const rimHy = kind.size[1] * 0.5;
+
+            for (const { mesh, pad, all } of bySide[side]) {
+              mesh.skeleton.update();
+              const pos = mesh.geometry.getAttribute("position");
+              for (const vi of all) {
+                vPos.fromBufferAttribute(pos, vi);
+                mesh.applyBoneTransform(vi, vSkinned.copy(vPos));
+                vSkinned.applyMatrix4(mesh.matrixWorld);
+                const d = thingSignedDepth([vSkinned.x, vSkinned.y, vSkinned.z], pose.p, pose.q, kind.shape, kind.size);
+                if (d > worstPenM) worstPenM = d;
+                if (isVessel && vSkinned.y > pose.p[1] + rimHy - 0.004 && Math.hypot(vSkinned.x - pose.p[0], vSkinned.z - pose.p[2]) < rimR - 0.005) {
+                  rimBlocked = true;
+                }
+              }
+              for (const fn of FINGER_NAMES) {
+                for (const vi of pad[fn]) {
+                  vPos.fromBufferAttribute(pos, vi);
+                  mesh.applyBoneTransform(vi, vSkinned.copy(vPos));
+                  vSkinned.applyMatrix4(mesh.matrixWorld);
+                  const d = thingSignedDepth([vSkinned.x, vSkinned.y, vSkinned.z], pose.p, pose.q, kind.shape, kind.size);
+                  if (d > padBest[fn].depthM) {
+                    padBest[fn].depthM = d;
+                    padBest[fn].pt = [vSkinned.x, vSkinned.y, vSkinned.z];
+                  }
+                }
+              }
+            }
+
+            const issues: string[] = [];
+            if (worstPenM > 0.001) issues.push(`pen=${(worstPenM * 1000).toFixed(2)}mm>1.0`);
+            const thumbOk = padBest.thumb.depthM >= -0.001 && padBest.thumb.depthM <= 0.001;
+            if (!thumbOk) issues.push(`thumb=${(padBest.thumb.depthM * 1000).toFixed(2)}mm`);
+
+            const thumbDir = touchDirOf(padBest.thumb.pt, pose.p, pose.q, kind.shape, kind.size, new THREE.Vector3());
+            let opposingTouchCount = 0;
+            let belowTouchCount = 0;
+            for (const fn of ["index", "middle", "ring", "little"] as const) {
+              const b = padBest[fn];
+              if (b.depthM >= -0.001 && b.depthM <= 0.001) {
+                const fDir = touchDirOf(b.pt, pose.p, pose.q, kind.shape, kind.size, tmpDir);
+                const deg = (Math.acos(Math.max(-1, Math.min(1, thumbDir.dot(fDir)))) * 180) / Math.PI;
+                if (deg > 120) opposingTouchCount += 1;
+                if (fDir.y < -0.5) belowTouchCount += 1;
+              }
+            }
+            if (opposingTouchCount < needFingers) {
+              issues.push(`oppFingers=${opposingTouchCount}<${needFingers}`);
+            }
+            if (isVessel) {
+              const hand = man.root.getObjectByName(`hand_${side}`)!;
+              hand.getWorldQuaternion(qHand);
+              palmN.set(0, 0, 1).applyQuaternion(qHand);
+              if (Math.abs(palmN.y) >= 0.45) issues.push(`vesselPalmY=${palmN.y.toFixed(2)}`);
+              man.body.holds[side].getWorldPosition(holdPos);
+              if (rimBlocked || holdPos.y > pose.p[1] + rimHy - 0.005) {
+                issues.push(`rimNotFree(holdY=${((holdPos.y - (pose.p[1] + rimHy)) * 1000).toFixed(1)}mm)`);
+              }
+            }
+            if (isFirecrackers) {
+              if (thumbDir.y <= 0.5) issues.push(`fcThumbDirY=${thumbDir.y.toFixed(2)}<=0.5`);
+              if (belowTouchCount < 2) issues.push(`fcBelowFingers=${belowTouchCount}<2`);
+            }
+
+            if (issues.length > 0 && !firstFailForCase) {
+              firstFailForCase = `${tier} ${item}(${side})@${tick}: ${issues.join(", ")}`;
+            }
+          }
+          if (firstFailForCase) failures.push(firstFailForCase);
+        }
+      }
+      man.dispose();
+    }
+
+    expect(failures, `B474 #4 real-hold failures (${failures.length} cases across ${framesChecked} frames):\n${failures.slice(0, 12).join("\n")}`).toEqual([]);
+  }, 120000);
 });
