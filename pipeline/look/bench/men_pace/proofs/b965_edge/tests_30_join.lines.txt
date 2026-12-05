@@ -1,0 +1,74 @@
+ ✓  unit  tests/men.lookstand.test.ts (3 tests) 119959ms
+     ✓ seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  29846ms
+     ✓ seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  40403ms
+     ✓ seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives  49708ms
+pierces while the hand has a stack 0 of 9461 drawings; at other times of a push clip 0 of 19632
+pierces while the hand has a stack 0 of 331 drawings; at other times of a push clip 0 of 737
+ ✓  unit  tests/men.sip.test.ts (4 tests) 250263ms
+     ✓ from the grab to the step the glass is back the head is the clip's; the hold is the clip's at every pick-up and set-down; a cut takes the glass home in the hand; the breath is eased off and comes back with no jump  250248ms
+pierces while the hand has a stack 0 of 9461 drawings; at other times of a push clip 0 of 19632
+pierces while the hand has a stack 0 of 331 drawings; at other times of a push clip 0 of 737
+ ✓  unit  tests/men.reach.test.ts (6 tests) 359705ms
+     ✓ rough: three whole nights of the page (night.first, seeds 2, 1987, 3)  144474ms
+     ✓ rough: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same  27192ms
+     ✓ film: three whole nights of the page (night.first, seeds 2, 1987, 3)  161015ms
+     ✓ film: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same  26980ms
+ ✓  unit  tests/men.test.ts (27 tests) 248992ms
+     ✓ the same seed gives the same poses at every puppet step, and another seed gives others  5087ms
+     ✓ the men look at the player more when his hand moves than when he sits still  590ms
+     ✓ put into the engine's own list of systems in place of the stand-in men, they do not move one happening of a night by a tick  221133ms
+ ✓  unit  tests/men.cuts.test.ts (5 tests) 229877ms
+     ✓ at a cut no hand and no held thing moves further in one puppet step than the same man's largest move of it inside a whole action  229620ms
+ ✓  unit  tests/men.idle.test.ts (2 tests) 29316ms
+     ✓ each idle that begins draws the next number of the stream <unit>.idle, and nothing else reads that stream  29314ms
+ ✓  unit  tests/men.rowseconds.test.ts (6 tests) 19569ms
+     ✓ in a night with the key true (a trial in memory): each of Sal's draws lasts its own row by place and count, and never less than the engine's seconds  10423ms
+     ✓ in a night with key true and drawPieces (silent lengths): Sal's draw rows follow way (ii) piece sums and engine floor  9133ms
+ ✓  unit  tests/men.headturn.test.ts (2 tests) 167882ms
+     ✓ Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported against 0.60 and does not fail  167878ms
+ ✓  unit  tests/men.rest.test.ts (5 tests) 9837ms
+     ✓ in a night every look at a man goes to his point, and every line's `at` is the pinned or rest mouth of its speaker  7583ms
+     ✓ the numbers are the same with and without the built files on the machine  2219ms
+ ✓  unit  tests/men.clips.test.ts (3 tests) 21065ms
+     ✓ in a night: every action of his ends on its clip's last step; no change of action is drawn as a cut; the game's own wait for him is not moved  7377ms
+     ✓ in a night: a business he picked himself is not cut by an action of his that was known when it began  13404ms
+ ✓  unit  tests/men.sipcut.test.ts (1 test) 8324ms
+     ✓ in a night: after the puppet step that sees his line none of them runs and his hand holds no glass, cigar or peanut; a puff with no hand runs on under his line  8322ms
+ ✓  unit  tests/table.carryfan.test.ts (2 tests) 5693ms
+     ✓ rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own  1973ms
+     ✓ film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own  3717ms
+ ✓  unit  tests/men.tells.test.ts (3 tests) 3832ms
+     ✓ a man with no tell has empty tellSince and tellUntil, and they are plain data  390ms
+     ✓ tellSince and tellUntil track every put-on and take-off across whole nights (silent lengths)  3438ms
+ ✓  unit  tests/men.seconds.test.ts (2 tests) 8158ms
+     ✓ in a night each of Sal's lasts the ticks of the performance drawn for its variant; Vince's and Donnie's last the steps of the performance their own file draws  8154ms
+ ✓  unit  tests/scene.men.heads.test.ts (12 tests) 2921ms
+     ✓ a head's meshes cast unless the head's file says they cast none (real loaders, each head and tier)  2138ms
+ ✓  unit  tests/scene.donnie.body.test.ts (6 tests) 2558ms
+     ✓ satisfies GLB budgets, outward winding, watertightness, and finite geometry on both film and rough  1853ms
+     ✓ enforces skeleton contract, stand-in head socket, 15 Hz STEP animations, and 0 neck/head keys  527ms
+ ✓  unit  tests/scene.men.holds.test.ts (10 tests) 1790ms
+     ✓ Vince: holds.measured.json is what is measured on his files now  665ms
+     ✓ Donnie: holds.measured.json is what is measured on his files now  774ms
+ ✓  unit  tests/men.lean.test.ts (5 tests) 1020ms
+ ✓  unit  tests/men.asked.test.ts (2 tests) 877ms
+     ✓ lastLineId is null until he speaks, is the line he is saying while he says it, and stays when it ends  851ms
+ ✓  unit  tests/men.fold.test.ts (4 tests) 496ms
+ ✓  unit  tests/scene.donnie.actions.test.ts (4 tests) 578ms
+ ✓  unit  tests/scene.vince.actions.test.ts (4 tests) 286ms
+ ✓  unit  tests/scene.vince.body.test.ts (10 tests) 297ms
+ ✓  unit  tests/join.fans.test.ts (2 tests) 42ms
+ ✓  unit  tests/men.squeeze.test.ts (3 tests) 284ms
+ ✓  unit  tests/scene.donnie.loading.test.ts (4 tests) 40ms
+ ✓  unit  tests/men.limit.test.ts (6 tests) 14ms
+ ✓  unit  tests/scene.vince.loading.test.ts (5 tests | 1 skipped) 12ms
+ ✓  unit  tests/men.mix.test.ts (4 tests) 9ms
+     ✓ the key is false today 2ms
+     × with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written 26121ms
+     ✓ with the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length  196805ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: seed 2, the chained sha256 of world.game and world.talk: expected 'ef3ac5353cd495b4' to be '3908ea50de4f0f16' // Object.is equality
+ Test Files  1 failed | 29 passed (30)
+      Tests  1 failed | 153 passed | 1 skipped (155)
+   Duration  585.48s (transform 4.70s, setup 0ms, import 13.30s, tests 1716.62s, environment 3ms)
+EXIT 1

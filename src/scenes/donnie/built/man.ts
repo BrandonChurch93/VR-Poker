@@ -10,7 +10,7 @@ import { applyFace, type Head } from "../../../faces/head";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
-import { enteredOf, performanceAt, playedFor, type Now } from "./played";
+import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
@@ -56,6 +56,8 @@ export interface DrawDonnieOptions {
 
 export interface ShownDonnie {
   now: Now;
+  /** What he was posed as: `now`, or the same performance on another step of its clip where a push's first touch comes later (src/scenes/men/reach.ts, rule (a)). */
+  drawn: Now;
   face: Face;
   props: DonniePropState;
   order: string[];
@@ -241,7 +243,9 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
     // 1. Action pose resets every bone and writes the STEP performance frame.
     // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
-    poseDrawn(now);
+    // A push whose first touch comes later than its clip's (src/scenes/men/reach.ts, rule (a)): the clip's step for this step of the performance.
+    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world as ThingsOf, s, now, () => enteredOf(s, k, names)) : now;
+    poseDrawn(drawn);
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
     const off = lookOffAt(sips, now);
@@ -354,10 +358,10 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     if (reached) order.push("reach");
 
     // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
-    const propState = props.apply(now, clips);
+    const propState = props.apply(drawn, clips);
     order.push("props");
     root.updateMatrixWorld(true);
-    return { now, face, props: propState, order, breathM, sipOff: off };
+    return { now, drawn, face, props: propState, order, breathM, sipOff: off };
   };
 
   const dispose = (): void => {
@@ -419,6 +423,6 @@ export const seatDonnie = (man: Pick<BuiltDonnie, "root">, c: ShowcaseConfig): v
  * giver with the table (`registerReach`) so the stacks go with the hand.
  */
 export const reachDonnie = (man: BuiltDonnie, c: ShowcaseConfig): Reach | null => {
-  man.reach = makeReach(man, "Donnie", c, (action, variant) => playedFor(action, variant, man.names).name, "");
+  man.reach = makeReach(man, "Donnie", c, (action, variant) => playedFor(action, variant, man.names).name, "", HOME_PERFORMANCE);
   return man.reach;
 };

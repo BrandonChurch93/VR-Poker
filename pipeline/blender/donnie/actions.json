@@ -1,5 +1,6 @@
 {
   "about": "Donnie's seated table actions and scripted acts, solved at 15 Hz (config.clock.puppetStepHz) as STEP-keyed animations with zero keys on neck or head (left free for the live look layer per src/faces/CONTRACT.md).",
+  "restNote": "The left hand that holds the fan clears his two piles (the lead's rulings B1005 (1), B1027 (3), Dec 5, 2026; V1: his left holds the fan before his chest). The rest (home) L.at was [0.195, -0.345, 0.835]: its pads lay over the pile spot at (0.388, 0.070). It and the L of the 15 other poses that held the fan within 40 mm of it are 46 mm nearer him (y + 0.046): 40 cleared the spot in the files by 10.5 mm, and a night's looks carry the pads up to 25 mm from the file's place. The right hand lies on the rail (V1): the rest R.at was [-0.215, -0.320, 0.785], its fingers up to 27.7 mm under the rail's top (33.9 mm in idle.3's drumming); it and the R of the other poses at rest within 30 mm of it are 35 mm higher (z + 0.035), and so are drum_up and drum_down; nothing of R moves nearer him or further. MEASURED with out/work/probe/restpile.ts on the rebuilt files (the record in pipeline/look/bench/men_pace/proofs/b698_rest). The pushes' holds after the let-go give 2 steps to the way home (push-a-bet.1, .2, call.1, .3; raise.3 gives 2), and ask-for-cards.2's gesture arrives one step later, on the same lengths (B1027 (3): no wrist step over 60 mm added); no touch or let-go step and none of the steps props.ts reads move.",
   "leanNote": "A pose's lean is the angle his spine is DRAWN at from upright, in radians, positive toward the table (the lead's rulings B607 (2), B611, B614, Dec 5, 2026). The rest (home) is -0.06: back, as it was drawn before. Before that ruling the builder turned the spine the other way than the number said and the numbers were written as moves from a rest of +0.06; they were rewritten once, each less 0.12, so that every pose travels from the rest as drawn by what it was written to travel from the rest as written. Twelve poses of the two men were kept as they were drawn (the number's sign turned): here the three money poses money_reach, bet_push, raise_push and the three set against his own head or body, chain_touch, pocket_reach, glass_sip. tests/men.lean.test.ts holds every pose to its number in the built file.",
   "leanHeld": "Held short of the chair (the lead's ruling B614 (4), Dec 5, 2026): lean_back was -0.28, laugh_back -0.26 and fold_back -0.22 by the rule in leanNote; at -0.28 fourteen vertices of his back passed through his chair's back, the deepest by 13.5 mm (pipeline/look/bench/men_pace/clear.ts, rough tier), and his back met the chair at about -0.21. His rest itself stands 9.4 mm from the chair, so the ruling's 10 mm cannot be had at any lean back; the three are held at -0.16, 0.10 rad back from the rest, where nothing passes through.",
   "grips": {
@@ -16,23 +17,23 @@
   "poses": {
     "home": {
       "lean": -0.06, "side": 0.0, "twist": 0.0,
-      "L": {"at": [0.195, -0.345, 0.835], "grip": "cards", "roll": -0.35},
-      "R": {"at": [-0.215, -0.320, 0.785], "grip": "rest",  "roll": 0.15}
+      "L": {"at": [0.195, -0.299, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.215, -0.320, 0.820], "grip": "rest",  "roll": 0.15}
     },
     "chain_touch": {
       "lean": -0.04, "side": -0.02, "twist": 0.04,
-      "L": {"at": [0.185, -0.335, 0.820], "grip": "cards", "roll": -0.30},
+      "L": {"at": [0.185, -0.289, 0.82], "grip": "cards", "roll": -0.30},
       "R": {"at": [-0.015, -0.175, 1.020], "grip": "pinch", "roll": -0.45}
     },
     "drum_up": {
       "lean": -0.04, "side": 0.02, "twist": -0.03,
-      "L": {"at": [0.195, -0.345, 0.835], "grip": "cards", "roll": -0.35},
-      "R": {"at": [-0.205, -0.335, 0.820], "grip": "open",  "roll": 0.10}
+      "L": {"at": [0.195, -0.299, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.205, -0.335, 0.855], "grip": "open",  "roll": 0.10}
     },
     "drum_down": {
       "lean": -0.04, "side": 0.02, "twist": -0.03,
-      "L": {"at": [0.195, -0.345, 0.835], "grip": "cards", "roll": -0.35},
-      "R": {"at": [-0.205, -0.335, 0.778], "grip": "rest",  "roll": 0.15}
+      "L": {"at": [0.195, -0.299, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.205, -0.335, 0.813], "grip": "rest",  "roll": 0.15}
     },
     "cards_up": {
       "lean": 0.00, "side": 0.03, "twist": 0.04,
@@ -42,37 +43,37 @@
     "cards_peek": {
       "lean": 0.04, "side": -0.02, "twist": 0.06,
       "L": {"at": [0.115, -0.315, 0.970], "grip": "cards", "roll": -0.60},
-      "R": {"at": [-0.195, -0.330, 0.790], "grip": "rest",  "roll": 0.15}
+      "R": {"at": [-0.195, -0.330, 0.825], "grip": "rest",  "roll": 0.15}
     },
     "money_reach": {
       "lean": -0.14, "side": -0.03, "twist": 0.06,
-      "L": {"at": [0.205, -0.330, 0.835], "grip": "cards", "roll": -0.35},
+      "L": {"at": [0.205, -0.284, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.025, -0.455, 0.778], "grip": "pinch", "roll": 0.10}
     },
     "bet_push": {
       "lean": -0.22, "side": -0.02, "twist": 0.08,
-      "L": {"at": [0.200, -0.320, 0.830], "grip": "cards", "roll": -0.30},
+      "L": {"at": [0.2, -0.274, 0.83], "grip": "cards", "roll": -0.30},
       "R": {"at": [0.005, -0.545, 0.776], "grip": "push",  "roll": 0.05}
     },
     "raise_push": {
       "lean": -0.28, "side": -0.04, "twist": 0.10,
-      "L": {"at": [0.195, -0.310, 0.825], "grip": "cards", "roll": -0.30},
+      "L": {"at": [0.195, -0.264, 0.825], "grip": "cards", "roll": -0.30},
       "R": {"at": [0.015, -0.585, 0.775], "grip": "push",  "roll": 0.05}
     },
     "knock_up": {
       "lean": -0.02, "side": -0.02, "twist": 0.03,
-      "L": {"at": [0.195, -0.340, 0.835], "grip": "cards", "roll": -0.35},
+      "L": {"at": [0.195, -0.294, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.155, -0.395, 0.845], "grip": "knock", "roll": 0.05}
     },
     "knock_hit": {
       "lean": 0.00, "side": -0.02, "twist": 0.04,
-      "L": {"at": [0.195, -0.340, 0.835], "grip": "cards", "roll": -0.35},
+      "L": {"at": [0.195, -0.294, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.155, -0.395, 0.774], "grip": "knock", "roll": 0.05}
     },
     "fold_toss": {
       "lean": 0.04, "side": 0.04, "twist": -0.08,
       "L": {"at": [0.045, -0.515, 0.785], "grip": "open",  "roll": -0.15},
-      "R": {"at": [-0.220, -0.305, 0.785], "grip": "rest",  "roll": 0.15}
+      "R": {"at": [-0.220, -0.305, 0.820], "grip": "rest",  "roll": 0.15}
     },
     "fold_back": {
       "lean": -0.16, "side": 0.02, "twist": -0.04,
@@ -81,7 +82,7 @@
     },
     "ask_gesture": {
       "lean": 0.00, "side": -0.04, "twist": -0.12,
-      "L": {"at": [0.180, -0.355, 0.855], "grip": "cards", "roll": -0.35},
+      "L": {"at": [0.18, -0.309, 0.855], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.175, -0.405, 0.945], "grip": "two",   "roll": 0.20}
     },
     "swap_scoop": {
@@ -106,17 +107,17 @@
     },
     "pocket_reach": {
       "lean": 0.05, "side": 0.06, "twist": 0.08,
-      "L": {"at": [0.195, -0.330, 0.835], "grip": "cards", "roll": -0.35},
+      "L": {"at": [0.195, -0.284, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.215, -0.145, 0.625], "grip": "pinch", "roll": 0.30}
     },
     "glass_grab": {
       "lean": -0.02, "side": -0.05, "twist": -0.08,
-      "L": {"at": [0.195, -0.340, 0.835], "grip": "cards", "roll": -0.35},
+      "L": {"at": [0.195, -0.294, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.155, -0.455, 0.790], "grip": "glass", "roll": 0.25}
     },
     "glass_sip": {
       "lean": 0.04, "side": -0.02, "twist": -0.04,
-      "L": {"at": [0.195, -0.330, 0.830], "grip": "cards", "roll": -0.35},
+      "L": {"at": [0.195, -0.284, 0.83], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.055, -0.245, 1.185], "grip": "glass", "roll": 0.45}
     },
     "lean_back": {
@@ -131,18 +132,18 @@
     },
     "laugh_slap": {
       "lean": 0.02, "side": 0.03, "twist": -0.04,
-      "L": {"at": [0.195, -0.345, 0.835], "grip": "cards", "roll": -0.35},
+      "L": {"at": [0.195, -0.299, 0.835], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.200, -0.355, 0.775], "grip": "open",  "roll": 0.10}
     },
     "lean_player": {
       "lean": 0.06, "side": 0.08, "twist": 0.18,
-      "L": {"at": [0.215, -0.345, 0.840], "grip": "cards", "roll": -0.35},
+      "L": {"at": [0.215, -0.299, 0.84], "grip": "cards", "roll": -0.35},
       "R": {"at": [-0.145, -0.355, 0.790], "grip": "open",  "roll": 0.15}
     },
     "look_man": {
       "lean": -0.04, "side": -0.05, "twist": -0.16,
-      "L": {"at": [0.195, -0.340, 0.835], "grip": "cards", "roll": -0.35},
-      "R": {"at": [-0.215, -0.320, 0.785], "grip": "rest",  "roll": 0.15}
+      "L": {"at": [0.195, -0.294, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.215, -0.320, 0.820], "grip": "rest",  "roll": 0.15}
     },
     "tell_eager": {
       "lean": 0.08, "side": 0.02, "twist": 0.05,
@@ -159,17 +160,17 @@
     {"id": "donnie.action.look-at-his-cards.2", "keys": [[0, "home"], [5, "cards_peek"], [15, "cards_peek"], [21, "home"]]},
     {"id": "donnie.action.look-at-his-cards.3", "keys": [[0, "home"], [6, "cards_up"], [12, "cards_peek"], [18, "cards_up"], [24, "home"]]},
 
-    {"id": "donnie.action.push-a-bet.1", "keys": [[0, "home"], [5, "money_reach"], [12, "bet_push"], [16, "bet_push"], [22, "home"]]},
-    {"id": "donnie.action.push-a-bet.2", "keys": [[0, "home"], [4, "money_reach"], [10, "bet_push"], [14, "bet_push"], [20, "home"]]},
+    {"id": "donnie.action.push-a-bet.1", "keys": [[0, "home"], [5, "money_reach"], [12, "bet_push"], [14, "bet_push"], [22, "home"]]},
+    {"id": "donnie.action.push-a-bet.2", "keys": [[0, "home"], [4, "money_reach"], [10, "bet_push"], [12, "bet_push"], [20, "home"]]},
     {"id": "donnie.action.push-a-bet.3", "keys": [[0, "home"], [6, "money_reach"], [13, "raise_push"], [17, "bet_push"], [23, "home"]]},
 
-    {"id": "donnie.action.call.1", "keys": [[0, "home"], [5, "money_reach"], [11, "bet_push"], [15, "bet_push"], [20, "home"]]},
+    {"id": "donnie.action.call.1", "keys": [[0, "home"], [5, "money_reach"], [11, "bet_push"], [13, "bet_push"], [20, "home"]]},
     {"id": "donnie.action.call.2", "keys": [[0, "home"], [4, "money_reach"], [10, "bet_push"], [18, "home"]]},
-    {"id": "donnie.action.call.3", "keys": [[0, "home"], [6, "money_reach"], [12, "bet_push"], [16, "bet_push"], [22, "home"]]},
+    {"id": "donnie.action.call.3", "keys": [[0, "home"], [6, "money_reach"], [12, "bet_push"], [14, "bet_push"], [22, "home"]]},
 
     {"id": "donnie.action.raise.1", "keys": [[0, "home"], [5, "money_reach"], [12, "raise_push"], [17, "raise_push"], [24, "home"]]},
     {"id": "donnie.action.raise.2", "keys": [[0, "home"], [5, "money_reach"], [11, "raise_push"], [16, "bet_push"], [22, "home"]]},
-    {"id": "donnie.action.raise.3", "keys": [[0, "home"], [4, "money_reach"], [10, "raise_push"], [15, "raise_push"], [21, "home"]]},
+    {"id": "donnie.action.raise.3", "keys": [[0, "home"], [4, "money_reach"], [10, "raise_push"], [13, "raise_push"], [21, "home"]]},
 
     {"id": "donnie.action.check.1", "keys": [[0, "home"], [4, "knock_up"], [7, "knock_hit"], [10, "knock_up"], [13, "knock_hit"], [19, "home"]]},
     {"id": "donnie.action.check.2", "keys": [[0, "home"], [4, "knock_up"], [7, "knock_hit"], [11, "knock_up"], [14, "knock_hit"], [20, "home"]]},
@@ -180,7 +181,7 @@
     {"id": "donnie.action.fold.3", "keys": [[0, "home"], [7, "fold_toss"], [14, "lean_back"], [22, "home"]]},
 
     {"id": "donnie.action.ask-for-cards.1", "keys": [[0, "home"], [6, "ask_gesture"], [15, "ask_gesture"], [22, "home"]]},
-    {"id": "donnie.action.ask-for-cards.2", "keys": [[0, "home"], [5, "fold_toss"], [11, "ask_gesture"], [18, "ask_gesture"], [24, "home"]]},
+    {"id": "donnie.action.ask-for-cards.2", "keys": [[0, "home"], [5, "fold_toss"], [12, "ask_gesture"], [18, "ask_gesture"], [24, "home"]]},
     {"id": "donnie.action.ask-for-cards.3", "keys": [[0, "home"], [6, "ask_gesture"], [12, "swap_scoop"], [20, "home"]]},
 
     {"id": "donnie.action.swap-cards.1", "keys": [[0, "home"], [6, "fold_toss"], [12, "swap_scoop"], [18, "cards_up"], [24, "home"]]},
