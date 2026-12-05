@@ -85,7 +85,6 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
   group.name = "ui.watch";
   group.visible = false;
   stage.root.add(group);
-  stage.standIn("table.words.watch", group);
 
   // Align watch local space to the reading orientation on the left wrist:
   // +x = right (along forearm toward fingers, wrist -z), +y = up (across wrist, wrist -x), +z = out of wrist (+y).

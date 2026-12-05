@@ -52,7 +52,6 @@ export const textureOf = (card: WordCard): THREE.DataTexture => {
  * on it stands at least captions.textHeightDegrees tall from the reading distance of the card.
  */
 export const rankingCardTexture = (tier: Stage["tier"], c: ShowcaseConfig = config): { texture: THREE.DataTexture; card: WordCard; widthM: number; heightM: number } => {
-  standIn("table.words.ranking-card");
   const card = rankingCard(capPxFor(tier, c));
   const { data, width, height } = card.pixels;
   const turned = new Uint8ClampedArray(data.length);
@@ -190,9 +189,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     group.add(helpBack);
   }
   const handSheet = sheet("ui.handName", false);
-  for (const s of captionSheets) stage.standIn("table.words.captions", s);
-  stage.standIn("table.words.watch-help", helpSheet);
-  stage.standIn("table.words.watch-help", handSheet);
+  // Built parts (B441): no stand-in flags on captions, watch-help, or handName.
 
   const roughUnlit = roughBatch ? new RoughUnlitWordsBatch() : null;
   const roughLit = roughBatch ? new RoughLitWordsBatch() : null;

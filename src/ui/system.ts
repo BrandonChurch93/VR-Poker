@@ -3,7 +3,6 @@
 // the help is open, the name of the player's hand, and which screen the page is on.
 // init and step run with no browser; the drawing is in words3d.ts, loaded only by build.
 import type { ManName } from "../game/events";
-import { standIn } from "../core/parts";
 import type { ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
@@ -218,7 +217,6 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   const before = u.captions;
   const now: Caption[] = [];
   if (u.captionsOn && world.talk.speaking.length) {
-    standIn("table.words.captions");
     const cache = uiCacheOf(world);
     const slideTargets = cache.slideTargets;
     // Resolve active caption parts first (cheap cached lookup; avoids calling `manPose` when captions are steady).
