@@ -1,0 +1,200 @@
+{
+ "renderedFrom": {
+  "commit": "226c546a21fa1847e1863a0c510dcf954a1215f3",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 32 samples"
+ },
+ "filmBytes": 9152896,
+ "roughBytes": 2407708,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image, so the wet iris mirrors the small lamp only; a setting of the proof's light, nothing in the eye",
+ "light": "the built panels: the side setting of the proof lamp (vince.json proofs.lampSide, the lamp at 0.55 of its watts; B415), for pairs against P2 only",
+ "tier": "film",
+ "outlineRuleOnThisPicture": {
+  "points": 2005,
+  "shareWithin2Percent": 0.991,
+  "meanMm": 2.47,
+  "p95Mm": 6.33,
+  "tolMm": 7.52,
+  "sectors": [
+   {
+    "fromDeg": 0,
+    "points": 158,
+    "meanSignedMm": 1.4,
+    "p95Mm": 2.5,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 30,
+    "points": 137,
+    "meanSignedMm": 3.6,
+    "p95Mm": 4.9,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 60,
+    "points": 160,
+    "meanSignedMm": 5.3,
+    "p95Mm": 6.0,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 90,
+    "points": 185,
+    "meanSignedMm": 5.9,
+    "p95Mm": 6.8,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 120,
+    "points": 191,
+    "meanSignedMm": 2.4,
+    "p95Mm": 6.6,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 150,
+    "points": 151,
+    "meanSignedMm": 0.9,
+    "p95Mm": 2.8,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 180,
+    "points": 209,
+    "meanSignedMm": 0.5,
+    "p95Mm": 1.5,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 210,
+    "points": 281,
+    "meanSignedMm": 1.3,
+    "p95Mm": 6.2,
+    "share": 0.982
+   },
+   {
+    "fromDeg": 240,
+    "points": 176,
+    "meanSignedMm": -1.7,
+    "p95Mm": 8.2,
+    "share": 0.926
+   },
+   {
+    "fromDeg": 270,
+    "points": 42,
+    "meanSignedMm": -0.9,
+    "p95Mm": 6.9,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 300,
+    "points": 166,
+    "meanSignedMm": -0.6,
+    "p95Mm": 2.4,
+    "share": 1.0
+   },
+   {
+    "fromDeg": 330,
+    "points": 149,
+    "meanSignedMm": -1.0,
+    "p95Mm": 1.5,
+    "share": 1.0
+   }
+  ]
+ },
+ "how": "read on the picture: the side frame is 0.4868 mm a pixel; y is mm behind the eye middle, z is mm from the eye line (minus is under it). 'this' is this commit; 'was' is the same frame at 7bd885f6",
+ "chinFrontAndUnderEdge_P2_then_this": [
+  "chin front edge by height (y of the first head column):",
+  "  -140 P2 -48.8 mine -50.3 -1.5",
+  "  -146 P2 -49.3 mine -53.2 -3.9",
+  "  -152 P2 -51.7 mine -54.7 -3.0",
+  "  -158 P2 -53.2 mine -55.6 -2.4",
+  "  -164 P2 -53.2 mine -55.6 -2.4",
+  "  -170 P2 -53.2 mine -53.2 0.0",
+  "  -176 P2 -50.8 mine -50.3 0.5",
+  "  -182 P2 -46.4 mine -45.9 0.5",
+  "  -188 P2 -38.6 mine -38.1 0.5",
+  "under edge by y (z of the lowest head row in rows 700 to 880):",
+  "  -28 P2 -190.9 mine -190.9 0.0",
+  "  -22 P2 -191.4 mine -191.4 0.0",
+  "  -16 P2 -190.9 mine -190.9 0.0",
+  "  -10 P2 -190.0 mine -190.4 -0.4",
+  "  -4 P2 -189.0 mine -187.5 1.5",
+  "  2 P2 -186.1 mine -185.1 1.0",
+  "  8 P2 -183.1 mine -182.2 0.9",
+  "  14 P2 -180.2 mine -180.2 0.0",
+  "  20 P2 -178.3 mine -178.3 0.0",
+  "  26 P2 -178.8 mine -175.8 3.0",
+  "  32 P2 -183.1 mine -173.9 9.2",
+  "  38 P2 None mine -171.9 None",
+  "  44 P2 None mine -170.0 None"
+ ],
+ "chinFrontAndUnderEdge_P2_then_was": [
+  "chin front edge by height (y of the first head column):",
+  "  -140 P2 -48.8 mine -50.3 -1.5",
+  "  -146 P2 -49.3 mine -53.2 -3.9",
+  "  -152 P2 -51.7 mine -55.1 -3.4",
+  "  -158 P2 -53.2 mine -55.6 -2.4",
+  "  -164 P2 -53.2 mine -53.7 -0.5",
+  "  -170 P2 -53.2 mine -50.8 2.4",
+  "  -176 P2 -50.8 mine -45.9 4.9",
+  "  -182 P2 -46.4 mine -37.1 9.3",
+  "  -188 P2 -38.6 mine -12.8 25.8",
+  "under edge by y (z of the lowest head row in rows 700 to 880):",
+  "  -28 P2 -190.9 mine -184.6 6.3",
+  "  -22 P2 -191.4 mine -186.1 5.3",
+  "  -16 P2 -190.9 mine -187.0 3.9",
+  "  -10 P2 -190.0 mine -188.0 2.0",
+  "  -4 P2 -189.0 mine -189.0 0.0",
+  "  2 P2 -186.1 mine -189.5 -3.4",
+  "  8 P2 -183.1 mine -190.0 -6.9",
+  "  14 P2 -180.2 mine -190.4 -10.2",
+  "  20 P2 -178.3 mine -190.4 -12.1",
+  "  26 P2 -178.8 mine -190.9 -12.1",
+  "  32 P2 -183.1 mine -191.9 -8.8",
+  "  38 P2 None mine None None",
+  "  44 P2 None mine None None"
+ ],
+ "brightnessDownThreeColumnsAcrossTheJawsEdge_z:P2/this": [
+  "y 70 -100:156/112 -108:145/109 -116:138/105 -124:123/102 -132:106/97 -140:92/90 -148:105/89 -156:113/90 -164:111/95 -172:97/106",
+  "y 85 -100:169/109 -108:162/107 -116:148/104 -124:120/97 -132:99/91 -140:112/88 -148:127/90 -156:128/96 -164:117/105 -172:153/114",
+  "y 100 -100:134/103 -108:152/100 -116:142/93 -124:133/90 -132:139/89 -140:145/93 -148:148/99 -156:146/106 -164:154/112 -172:152/118"
+ ],
+ "brightnessDownThreeColumnsAcrossTheJawsEdge_z:P2/was": [
+  "y 70 -100:156/112 -108:145/109 -116:138/105 -124:123/103 -132:106/99 -140:92/97 -148:105/95 -156:113/94 -164:111/95 -172:97/96",
+  "y 85 -100:169/109 -108:162/107 -116:148/105 -124:120/103 -132:99/102 -140:112/102 -148:127/102 -156:128/100 -164:117/99 -172:153/104",
+  "y 100 -100:134/103 -108:152/104 -116:142/105 -124:133/104 -132:139/100 -140:145/96 -148:148/94 -156:146/93 -164:154/98 -172:152/110"
+ ],
+ "frame": {
+  "view": "side",
+  "centreM": [
+   0.0,
+   0.056333,
+   -0.004
+  ],
+  "heightM": 0.436211,
+  "direction": [
+   1,
+   0,
+   0
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 439.78379270582354,
+  "samples": 32,
+  "lampWattsShare": 0.55
+ },
+ "picture": "0932utc_226c546a_rest_from_the_side_P2_left_this_commit_right.png"
+}
