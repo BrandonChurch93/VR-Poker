@@ -69077,6 +69077,142 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:45 PM MT",
    "file": "out/work/sound/rest-cuts/H1.13.take1/H1.13.wav"
+  },
+  "243abb0b8881baf6ab137539af0870d2c71428ad40d87cdd1c9c9d45b948f959:small.en": {
+   "text": "Buddy! I need that! That's all I got till Friday!",
+   "words": [
+    {
+     "w": "Buddy!",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.961
+    },
+    {
+     "w": "I",
+     "start": 0.8,
+     "end": 1.1,
+     "p": 0.993
+    },
+    {
+     "w": "need",
+     "start": 1.1,
+     "end": 1.4,
+     "p": 0.983
+    },
+    {
+     "w": "that!",
+     "start": 1.4,
+     "end": 1.78,
+     "p": 0.998
+    },
+    {
+     "w": "That's",
+     "start": 2.12,
+     "end": 2.38,
+     "p": 0.987
+    },
+    {
+     "w": "all",
+     "start": 2.38,
+     "end": 2.48,
+     "p": 0.998
+    },
+    {
+     "w": "I",
+     "start": 2.48,
+     "end": 2.62,
+     "p": 0.989
+    },
+    {
+     "w": "got",
+     "start": 2.62,
+     "end": 2.88,
+     "p": 0.939
+    },
+    {
+     "w": "till",
+     "start": 2.88,
+     "end": 3.08,
+     "p": 0.334
+    },
+    {
+     "w": "Friday!",
+     "start": 3.08,
+     "end": 3.44,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:47 PM MT",
+   "file": "audio/voice/source/B9.11.take1.wav"
+  },
+  "ba562479720ab2c0572b9d8eb0b996871195f3ca550f62fc6e22d6d3a6ad6ac1:small.en": {
+   "text": "Buddy, I need that. That's all I got till Friday.",
+   "words": [
+    {
+     "w": "Buddy,",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.935
+    },
+    {
+     "w": "I",
+     "start": 0.74,
+     "end": 1.06,
+     "p": 0.986
+    },
+    {
+     "w": "need",
+     "start": 1.06,
+     "end": 1.36,
+     "p": 0.99
+    },
+    {
+     "w": "that.",
+     "start": 1.36,
+     "end": 1.74,
+     "p": 0.999
+    },
+    {
+     "w": "That's",
+     "start": 2.1,
+     "end": 2.32,
+     "p": 0.992
+    },
+    {
+     "w": "all",
+     "start": 2.32,
+     "end": 2.44,
+     "p": 0.998
+    },
+    {
+     "w": "I",
+     "start": 2.44,
+     "end": 2.58,
+     "p": 0.993
+    },
+    {
+     "w": "got",
+     "start": 2.58,
+     "end": 2.84,
+     "p": 0.949
+    },
+    {
+     "w": "till",
+     "start": 2.84,
+     "end": 3.02,
+     "p": 0.433
+    },
+    {
+     "w": "Friday.",
+     "start": 3.02,
+     "end": 3.4,
+     "p": 0.988
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:47 PM MT",
+   "file": "out/work/sound/rest-cuts/B9.11.take1/B9.11.wav"
   }
  },
  "rows": {
@@ -97277,6 +97413,62 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:45 PM MT"
+  },
+  "B9.11": {
+   "id": "B9.11",
+   "piece": "rest9",
+   "take": "B9.11.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Buddy! I need that! That's all I got till Friday!",
+   "cut": {
+    "file": "audio/voice/source/B9.11.take1.wav",
+    "start": 0.04,
+    "end": 4
+   },
+   "sha256": "ba562479720ab2c0",
+   "first": {
+    "model": "small.en",
+    "heard": "Buddy, I need that. That's all I got till Friday.",
+    "pass": true,
+    "want": [
+     "buddy",
+     "i",
+     "need",
+     "that",
+     "thats",
+     "all",
+     "i",
+     "got",
+     "till",
+     "friday"
+    ],
+    "got": [
+     "buddy",
+     "i",
+     "need",
+     "that",
+     "thats",
+     "all",
+     "i",
+     "got",
+     "till",
+     "friday"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:47 PM MT"
   }
  }
 }
