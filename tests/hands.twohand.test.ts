@@ -6,18 +6,18 @@
 // 3. Rapid left <-> right prop handoffs (both same-tick and next-tick release+pinch) over 120 ticks with zero NaN,
 //    zero felt/rail clipping, zero false felt knocks, no stuck props, and two-run bit-exact determinism.
 import { describe, expect, it } from "vitest";
+import { setPictureTOnce } from "./hands.helpers";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { stillInputs, type FiveFingers, type HandInput, type HandSide, type Inputs, type InputSource, type Pose, type Vec3, type World } from "../src/core/world";
 import { DRAWN } from "../src/hands/draw";
-import { add, dist, rot } from "../src/hands/math";
+import { add, dist, qSlerp, rot } from "../src/hands/math";
 import { CURLS, carryPose, graspPose, knockPose, pressPose, restPose, watchPose, type HandPose } from "../src/hands/poses";
 import { HAND, handPoints } from "../src/hands/skeleton";
 import { handsSystem, moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { FAN_ID, system as tableSystem } from "../src/scenes/table";
 import { TABLE } from "../src/scenes/table/layout";
-import { setPictureT } from "../src/scenes/table/setup";
 
 const HEAD_POSE: Pose = { p: [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3], q: [0, 0, 0, 1] };
 
@@ -120,7 +120,7 @@ describe("Simultaneous same-prop contention", () => {
         systems: [handsSystem(tablePort), tableSystem],
         source: directSource(() => ({ left: leftIn, right: rightIn })),
       });
-      setPictureT(engine.world.things);
+      setPictureTOnce(engine.world);
 
       let targetId: string;
       if (kind === "chip") {
@@ -214,7 +214,7 @@ describe("Simultaneous same-prop contention", () => {
       systems: [handsSystem(tablePort), tableSystem],
       source: directSource(() => ({ left: leftIn, right: rightIn })),
     });
-    setPictureT(engine.world.things);
+    setPictureTOnce(engine.world);
 
     const targetId = "house_card";
     const shape = tablePort.shape(engine.world, targetId)!;
@@ -252,7 +252,7 @@ describe("Independent two-hand play", () => {
       systems: [handsSystem(tablePort), tableSystem],
       source: directSource(() => ({ left: leftIn, right: rightIn })),
     });
-    setPictureT(engine.world.things);
+    setPictureTOnce(engine.world);
 
     // 1. Left hand grabs the card fan and lifts it to a comfortable hold pose
     const fanShape = tablePort.shape(engine.world, FAN_ID)!;
@@ -314,8 +314,29 @@ describe("Independent two-hand play", () => {
     const knockSpot: Vec3 = [0.18, TABLE.feltY, 0.36];
     const aboveKnock = knockPose("right", config, knockSpot, 0.06);
     const hitKnock = knockPose("right", config, knockSpot, -0.01);
+    // The fist is brought over the spot as a player brings it (ruling B357): made as the hand sets off from where it
+    // let the stack go, and carried over real ticks at a reach's own speed (hands.motion.reachSecondsPerMetre, its
+    // middle), eased at both ends. Not set there in one tick. The spot is 28 mm from the edge of the player's glass.
+    const fromToss: HandPose = { ...stackGrasp, p: tossReleaseP, pinch: 0, curl: CURLS.open };
+    const secondsPerMetre = (config.hands.motion.reachSecondsPerMetre[0] + config.hands.motion.reachSecondsPerMetre[1]) / 2;
+    const carryTicks = Math.ceil(dist(fromToss.p, aboveKnock.p) * secondsPerMetre * config.clock.tickHz);
+    expect(carryTicks, "the carry to the knock takes real ticks").toBeGreaterThanOrEqual(8);
+    for (let i = 1; i <= carryTicks; i++) {
+      const t = i / carryTicks;
+      const e = t * t * (3 - 2 * t);
+      const made = Math.min(1, i / 6);
+      rightIn = toHandInput({
+        p: [fromToss.p[0] + (aboveKnock.p[0] - fromToss.p[0]) * e, fromToss.p[1] + (aboveKnock.p[1] - fromToss.p[1]) * e, fromToss.p[2] + (aboveKnock.p[2] - fromToss.p[2]) * e],
+        q: qSlerp(fromToss.q, aboveKnock.q, e),
+        pinch: 0,
+        curl: [0, 1, 2, 3, 4].map((f) => fromToss.curl[f]! + (aboveKnock.curl[f]! - fromToss.curl[f]!) * made) as FiveFingers,
+      });
+      engine.step(1);
+      expect(engine.world.hands.left.holds, "left still holds fan while right carries its fist").toBe(FAN_ID);
+    }
     rightIn = toHandInput(aboveKnock);
     engine.step(12);
+    expect(engine.world.hands.right.holds, "a fist carried to the felt beside the glass took nothing").toBeNull();
     let rightKnocks = 0;
     let leftKnocks = 0;
     for (let i = 1; i <= 5; i++) {
@@ -334,6 +355,7 @@ describe("Independent two-hand play", () => {
       expect(engine.world.hands.left.holds, "left still holds fan during right knock").toBe(FAN_ID);
     }
     expect(rightKnocks, "right hand registered a felt knock").toBeGreaterThanOrEqual(1);
+    expect(engine.world.hands.right.holds, "the knocking fist took nothing").toBeNull();
     expect(leftKnocks, "left hand produced zero false knocks").toBe(0);
 
     // 4. While left STILL holds the fan, raise left wrist to watch pose and tap watch with right index finger
@@ -404,7 +426,7 @@ describe("Rapid left <-> right prop handoffs & bit-exact determinism", () => {
       systems: [handsSystem(tablePort), tableSystem],
       source: directSource(() => ({ left: leftIn, right: rightIn })),
     });
-    setPictureT(engine.world.things);
+    setPictureTOnce(engine.world);
 
     const targetId = propKind === "house_card" ? "house_card" : topChipStackId(engine.world);
     const shape = tablePort.shape(engine.world, targetId)!;

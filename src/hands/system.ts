@@ -89,6 +89,10 @@ export const keepOut = (
 };
 
 const fistOf = (curl: FiveFingers) => (curl[2] + curl[3] + curl[4]) / 3;
+/** How far short of the last three fingers' curl the index may be and still be curled in with them. A controller's full squeeze leaves it 0.2 short; a pinch with the rest curled in, 0.6. */
+const FIST_INDEX_SHORT = 0.25;
+/** A fist: the last three fingers closed and the index curled in with them. A pinch, whose index stays out on the thumb, is not one. */
+const isFist = (h: Pick<HandInput, "curl">) => fistOf(h.curl) >= T.grabFist && h.curl[1] >= fistOf(h.curl) - FIST_INDEX_SHORT;
 const isClosed = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch >= T.grabPinch || fistOf(h.curl) >= T.grabFist;
 const isOpen = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch <= T.releasePinch && fistOf(h.curl) <= T.releaseFist;
 
@@ -155,8 +159,33 @@ const handColliderOffsets = (
   return offsets;
 };
 
+/** A fist is striking the felt from this far above it, metres (the tallest thing on the table is the whiskey bottle, 0.28). */
+const STRIKE_FROM_M = 0.3;
+/** A thing the whole hand takes is where the palm faces when it is within this of the palm's own direction (cosine; 60 degrees). */
+const PALM_FACES = 0.5;
+
 /** A thing is taken in its whole-hand core grip when its own axis is within this of lying across the palm, radians. */
 const WRAP_WITHIN = Math.PI / 3;
+
+/**
+ * Whether a thing the whole hand takes is where this hand can close on it. From the palm's grip point to the nearest
+ * point of the thing's own axis (its +y, bottom to top): inside the thing's round, or within PALM_FACES of the way
+ * the palm faces. That is the strict reading: a fist made palm down beside the player's glass is not a hand on the
+ * glass. A thing a core grip goes round (a glass, a bottle, a roll) is in the fingers' way as well as the palm's when
+ * the palm is turned from the felt to it, or when its axis lies across the palm: it has then only to be on the palm's side.
+ */
+const palmFacesThing = (side: HandSide, clay: Pose, s: ThingShape): boolean => {
+  const palmAt = toRoom(clay, palmPointLocal(side));
+  const axis = norm(rot(qSafe(s.q), [0, 1, 0]));
+  const along = Math.max(-s.halfHeight, Math.min(s.halfHeight, dot(sub(palmAt, s.p), axis)));
+  const to = sub(add(s.p, scale(axis, along)), palmAt);
+  const far = len(to);
+  if (far <= s.radius) return true;
+  const faces = rot(clay.q, [0, -1, 0]);
+  const round = isWrapped(s) && (-faces[1] < PALM_FACES || wrapAxis(side, qMul(qConj(clay.q), qSafe(s.q))).angle <= WRAP_WITHIN);
+  return dot(faces, to) >= (round ? 0 : PALM_FACES) * far;
+};
+
 /** The thumb starts to get ready when the thing is this far from its place in the grip, and is ready at the second distance, metres. */
 const PRESHAPE_FROM = 0.14;
 const PRESHAPE_FULL = 0.04;
@@ -272,9 +301,32 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const axis = norm([turn[0], turn[1], turn[2]]);
     m.w = tidy3(scale(axis, (turn[3] < 0 ? -angle : angle) * hz));
 
+    // ---- how the real hand comes down on the felt (read here for the grab, and below for the knock) ----
+    const realPoints = handPoints(side, m.real, inPinch, inCurl);
+    let lowest = Infinity;
+    let lowestAt: Vec3 = m.real.p;
+    for (const p of [...realPoints.tips.slice(1), ...realPoints.knuckles]) {
+      if (p[1] < lowest) {
+        lowest = p[1];
+        lowestAt = p;
+      }
+    }
+    const height = lowest - HAND.tipRadius - layout.feltY;
+    const overTable = Math.hypot(lowestAt[0], lowestAt[2]) <= layout.tableRadius && lowestAt[2] > 0;
+    // The strike is the hand's own, not a finger curling: the same point of the hand, carried by the wrist of the tick before.
+    const heightBefore = toRoom(before, toLocal(m.real, lowestAt))[1] - HAND.tipRadius - layout.feltY;
+    const teleported = dist(m.real.p, before.p) > TELEPORT_STEP_M;
+    const speed = Math.min((heightBefore - height) * hz, MAX_HAND_SPEED);
+
     // ---- what the hand holds ----
     const closed = isClosed({ pinch: inPinch, curl: inCurl });
     if (closed && !m.wasClosed) m.closedAt = tick;
+    // A knock or a grab (kit/02-SUBJECT.md, Check: "knocks on the table with knuckles or fingertips"). A fist on its
+    // way down to the felt at a knock's speed is striking the felt: it takes nothing while it comes down, and once it
+    // has struck, that fist is spent (it takes nothing until the fingers have opened and closed again). A hand that
+    // closes on a thing, or that closed and then comes to rest at one, takes it as before.
+    const striking = closed && isFist({ curl: inCurl }) && !teleported && overTable && height <= STRIKE_FROM_M && speed >= T.knockMetresPerSecond;
+    if (striking && height <= 0 && heightBefore > 0) m.closedAt = -1;
     const blendTicks = ticksOf(ctx.config.hands.checks.blendInSeconds, ctx);
     let letGo = false;
     if (st.holds !== null) {
@@ -284,7 +336,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     }
     if (letGo) releaseHold(st, m, tick);
     if (st.holds === null && !letGo) {
-      const wants = typeof input.holds === "string" ? input.holds : input.holds === undefined && closed && m.closedAt >= 0 && tick - m.closedAt <= ticksOf(T.closeWindowSeconds, ctx) ? "" : null;
+      const wants = typeof input.holds === "string" ? input.holds : input.holds === undefined && closed && !striking && m.closedAt >= 0 && tick - m.closedAt <= ticksOf(T.closeWindowSeconds, ctx) ? "" : null;
       if (wants !== null) {
         const clay: Pose = { p: finiteBounded3(st.wrist?.p) ? st.wrist.p : nextReal.p, q: qSafe(st.wrist?.q ?? nextReal.q) };
         const pinchAt = toRoom(clay, gp);
@@ -294,7 +346,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) return false;
           if (otherHolds !== null && s.id === otherHolds) return false;
           if (wants !== "" && s.id !== wants) return false;
-          const from = gripOf(side, s).name === "fist" ? palmAt : pinchAt;
+          const whole = gripOf(side, s).name === "fist";
+          const from = whole ? palmAt : pinchAt;
+          // A thing the whole hand takes is taken by the palm: it has to lie where the palm faces, not beside the
+          // knuckles or behind the back of the hand (a fist made beside the player's glass is not a hand on the glass).
+          if (wants === "" && whole && !palmFacesThing(side, clay, s)) return false;
           // a flat thing is reached in its own frame: across its face, and off it
           const off = rot(qConj(qSafe(s.q)), sub(from, s.p));
           const reach = s.flat ? Math.max(Math.hypot(off[0], off[2]) - s.radius, Math.abs(off[1]) - s.halfHeight) : dist(from, s.p) - Math.max(s.radius, s.halfHeight);
@@ -384,21 +440,6 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     m.wasClosed = closed;
 
     // ---- a knock: the real, empty hand meets the felt on the player's side ----
-    const realPoints = handPoints(side, m.real, inPinch, inCurl);
-    let lowest = Infinity;
-    let lowestAt: Vec3 = m.real.p;
-    for (const p of [...realPoints.tips.slice(1), ...realPoints.knuckles]) {
-      if (p[1] < lowest) {
-        lowest = p[1];
-        lowestAt = p;
-      }
-    }
-    const height = lowest - HAND.tipRadius - layout.feltY;
-    const overTable = Math.hypot(lowestAt[0], lowestAt[2]) <= layout.tableRadius && lowestAt[2] > 0;
-    // The strike is the hand's own, not a finger curling: the same point of the hand, carried by the wrist of the tick before.
-    const heightBefore = toRoom(before, toLocal(m.real, lowestAt))[1] - HAND.tipRadius - layout.feltY;
-    const teleported = dist(m.real.p, before.p) > TELEPORT_STEP_M;
-    const speed = Math.min((heightBefore - height) * hz, MAX_HAND_SPEED);
     if (!teleported && st.holds === null && !letGo && overTable && height <= 0 && heightBefore > 0 && speed >= T.knockMetresPerSecond && (m.knockAt < 0 || tick - m.knockAt >= ticksOf(T.knockAgainSeconds, ctx)) && (m.letGoAt < 0 || tick - m.letGoAt >= ticksOf(T.knockAgainSeconds, ctx))) {
       m.knockAt = tick;
       moreOf(world).knocks.push({ side, at: tidy3([lowestAt[0], layout.feltY, lowestAt[2]]), speed: tidy(speed) });

@@ -8,6 +8,7 @@
 //    with zero GPU resource leaks and finite bone/joint/palm transforms.
 // 4. Bit-exact two-run determinism across the full 500-tick fuzz stream.
 import { describe, expect, it, vi } from "vitest";
+import { setPictureTOnce } from "./hands.helpers";
 import * as THREE from "three";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
@@ -29,7 +30,7 @@ import {
 } from "../src/core/world";
 import { captureClayHandRest, disposeClayHandRig, poseClayHand } from "../src/hands/clay-pose";
 import { buildHands, DRAWN } from "../src/hands/draw";
-import { add, qAxis, qMul, rot, sub } from "../src/hands/math";
+import { add, dist, qAxis, qMul, rot, sub } from "../src/hands/math";
 import { CURLS, graspPose, pressPose, restPose, watchPose, type HandPose } from "../src/hands/poses";
 import { HAND, handPoints, jointsOf } from "../src/hands/skeleton";
 import { GRIP_TO_WRIST, controllerHand, type ControllerState } from "../src/hands/sources/controllers";
@@ -40,7 +41,6 @@ import { handsSystem, moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { system as tableSystem } from "../src/scenes/table";
 import { ROOM, TABLE } from "../src/scenes/table/layout";
-import { setPictureT } from "../src/scenes/table/setup";
 
 const HEAD_POSE: Pose = { p: [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3], q: [0, 0, 0, 1] };
 
@@ -153,6 +153,16 @@ const collectGpuResources = (root: THREE.Object3D) => {
 
 type FuzzMode = "tracked" | "controller" | "mouse" | "scripted";
 
+/** The directed watch press of the fuzz stream (ruling B357): see where it is made, in createFuzzSource. */
+const DIRECTED_FROM = 428;
+const DIRECTED_HOLD_AT_LEAST = 10;
+const DIRECTED_PRESS_TICKS = 6;
+const DIRECTED_ARRIVED_M = 0.005;
+/** `since` is the tick the press began (-1: not yet); `heldTicks` how long the hands were held before it. */
+interface DirectedPress { phase: "hold" | "press" | "done"; since: number; press: HandPose | null; heldTicks: number }
+/** Each fuzz source's directed press, so a test can read whether and when it was made. */
+const directedOf = new WeakMap<InputSource, DirectedPress>();
+
 /** Builds a deterministic 500-tick multi-source fuzz InputSource that mixes all 4 sources,
  * dropouts, extreme/OOB wrist positions, NaN/Infinity injections, pinch/curl spam, and watch touches. */
 const createFuzzSource = (seed: number): InputSource => {
@@ -169,6 +179,8 @@ const createFuzzSource = (seed: number): InputSource => {
 
   let lastLeft: HandInput = stillInputs(0, config).hands.left;
   let lastRight: HandInput = stillInputs(0, config).hands.right;
+
+  const directed: DirectedPress = { phase: "hold", since: -1, press: null, heldTicks: -1 };
 
   const pick = <T>(arr: readonly T[]): T => arr[Math.floor(s.next() * arr.length)]!;
   const randRange = (lo: number, hi: number) => s.range(lo, hi);
@@ -252,7 +264,7 @@ const createFuzzSource = (seed: number): InputSource => {
     return controllerHand(side, { grip, trigger: pinch, squeeze: curl[2] }, side === "left" ? lastLeft : lastRight);
   };
 
-  return {
+  const source: InputSource = {
     name: "tracked",
     at(tick: number, world: Readonly<World>): Inputs {
       // Feed occasional fuzzed mouse events (including NaN/Infinity coordinates and wheel deltas)
@@ -300,6 +312,31 @@ const createFuzzSource = (seed: number): InputSource => {
         return { tick, head: HEAD_POSE, hands: { left: lastLeft, right: lastRight }, presses: [] };
       }
 
+      // One directed watch press (ruling B357), so that a press in the stream is certain by design and does not rest on
+      // where the fuzz happened to leave the hands. From DIRECTED_FROM (the tick after the grab burst of ticks 410..427)
+      // the left hand is held in the watch pose and the right hand at rest until both drawn hands have arrived at the
+      // given ones and the watch is up; then the right index is put on the watch's own spot for DIRECTED_PRESS_TICKS.
+      // It reads only the world, so two runs are the same. If the drawn hands never arrive it presses nothing and the
+      // check below fails, as it should.
+      if (tick >= DIRECTED_FROM && directed.phase !== "done") {
+        const wPose = watchPose(config, HEAD_POSE.p);
+        const rest = restPose("right", config);
+        if (directed.phase === "hold") {
+          const arrived = dist(world.hands.left.wrist.p, wPose.p) <= DIRECTED_ARRIVED_M && dist(world.hands.right.wrist.p, rest.p) <= DIRECTED_ARRIVED_M && moreOf(world).watch.up;
+          if (arrived && tick - DIRECTED_FROM >= DIRECTED_HOLD_AT_LEAST) {
+            directed.phase = "press";
+            directed.since = tick;
+            directed.press = pressPose(config, world.hands.left.wrist, "watch", 0);
+            directed.heldTicks = tick - DIRECTED_FROM;
+          }
+        }
+        const right = directed.phase === "press" && directed.press ? directed.press : rest;
+        lastLeft = trackedHand("left", jointsOf("left", { p: wPose.p, q: wPose.q }, wPose.pinch, wPose.curl), lastLeft);
+        lastRight = trackedHand("right", jointsOf("right", { p: right.p, q: right.q }, right.pinch, right.curl), lastRight);
+        if (directed.phase === "press" && tick - directed.since + 1 >= DIRECTED_PRESS_TICKS) directed.phase = "done";
+        return { tick, head: HEAD_POSE, hands: { left: lastLeft, right: lastRight }, presses: [] };
+      }
+
       // Simultaneous watch-touch burst every 60 ticks for 12 ticks
       if (tick % 60 >= 40 && tick % 60 < 52) {
         const wPose = watchPose(config, HEAD_POSE.p);
@@ -333,16 +370,20 @@ const createFuzzSource = (seed: number): InputSource => {
       return { tick, head, hands: { left, right }, presses: [] };
     },
   };
+  directedOf.set(source, directed);
+  return source;
 };
 
 describe("500-tick multi-source fuzz stream", () => {
   it("survives 500 fuzzed ticks across all 4 sources with zero exceptions, zero NaNs, strict felt/rail clearance, and zero stuck props on tracking loss", () => {
+    // Seeds: the fuzz stream 1501, the engine 15.
     const source = createFuzzSource(1501);
     const engine = createEngine({ seed: 15, config, systems: [handsSystem(tablePort), tableSystem], source });
-    setPictureT(engine.world.things);
+    setPictureTOnce(engine.world);
 
     let trackedDropouts = 0;
     let watchPresses = 0;
+    let directedPresses = 0;
     let heldTicks = 0;
 
     for (let t = 0; t < 500; t++) {
@@ -368,10 +409,18 @@ describe("500-tick multi-source fuzz stream", () => {
       }
       assertPropsFinite(`tick ${t}`, w);
       watchPresses += w.hands.presses.filter((p) => p.startsWith("watch.")).length;
+      const press = directedOf.get(source)!;
+      if (press.since >= 0 && t >= press.since && t < press.since + DIRECTED_PRESS_TICKS) directedPresses += w.hands.presses.filter((p) => p.startsWith("watch.")).length;
     }
 
     expect(trackedDropouts).toBeGreaterThan(20);
     expect(heldTicks).toBeGreaterThan(0);
+    // The directed press was made inside the 500 ticks, after both drawn hands had arrived, and the watch read it once
+    // (MEASURED with these seeds: held 10 ticks, pressed from tick 438, 2 watch presses in the stream in all).
+    const made = directedOf.get(source)!;
+    expect(made.phase, "the directed watch press was made and finished").toBe("done");
+    expect(made.since + DIRECTED_PRESS_TICKS, "the directed watch press ends inside the stream").toBeLessThanOrEqual(500);
+    expect(directedPresses, "the watch read the directed press once").toBe(1);
     expect(watchPresses).toBeGreaterThan(0);
   });
 
@@ -379,7 +428,7 @@ describe("500-tick multi-source fuzz stream", () => {
     const run = () => {
       const source = createFuzzSource(1501);
       const engine = createEngine({ seed: 15, config, systems: [handsSystem(tablePort), tableSystem], source });
-      setPictureT(engine.world.things);
+      setPictureTOnce(engine.world);
       const snapshots: string[] = [];
       for (let t = 0; t < 500; t++) {
         if (t % 60 === 40) engine.world.ui.helpOpen = (t / 60) % 2 === 0;
@@ -475,7 +524,7 @@ describe("repeated buildHands -> draw -> dispose & clay rig stress cycles", () =
   it("completes 25 buildHands -> draw -> dispose cycles with zero GPU resource leaks and finite transforms", () => {
     const source = createFuzzSource(1502);
     const engine = createEngine({ seed: 15, config, systems: [handsSystem(tablePort), tableSystem], source });
-    setPictureT(engine.world.things);
+    setPictureTOnce(engine.world);
     const frame = { diagnostic: "none" } as unknown as FrameInfo;
 
     for (let cycle = 0; cycle < 25; cycle++) {
