@@ -1,0 +1,238 @@
+{
+ "what": "Each point's light now over its light in the still of the commit before (luminance, linear). Stills of 33319d92f30dc3ef033e049da0747fe00f5adae2 against stills of 224097ec6254ff42f10e120645bdca8c413a07c7 (the two commits between change no picture: the 1280x720 film still from above of 4ccd654a has the sha256 of 224097ec's). hand.before-draw, frame 33, the lamp on. From above, a darker point is counted to the nearest thing of the table within 80 mm of its outline; a man's hand or sleeve over or beside that thing is counted to it.",
+ "made": "Dec 5, 2026, 1:02 AM MT",
+ "commit": "33319d92f30dc3ef033e049da0747fe00f5adae2",
+ "changes": 0,
+ "views": {
+  "top_film_lamp1": {
+   "size": [
+    2720,
+    1530
+   ],
+   "before": {
+    "sha256": "d4909cbc846972455cec1ef4d728ca5ed04d8cee2727d6edb985a28cdcd44efa"
+   },
+   "now": {
+    "sha256": "5c97786b30806fe34ea6c548344812f1a4a5291bfe4714838619ca612a49934d"
+   },
+   "pointsRead": 3384641,
+   "darkerThan0.95": 10165,
+   "brighterThan1.05": 0,
+   "leastShare": 0.125,
+   "mostShare": 1.0,
+   "darkerPointsWithNoDarkerPointBeside": 71,
+   "byThing": {
+    "ashtray": {
+     "points": 2684,
+     "meanShare": 0.869,
+     "leastShare": 0.756
+    },
+    "stack": {
+     "points": 1784,
+     "meanShare": 0.717,
+     "leastShare": 0.235
+    },
+    "glass.Donnie": {
+     "points": 951,
+     "meanShare": 0.728,
+     "leastShare": 0.261
+    },
+    "glass.You": {
+     "points": 702,
+     "meanShare": 0.87,
+     "leastShare": 0.533
+    },
+    "card": {
+     "points": 687,
+     "meanShare": 0.808,
+     "leastShare": 0.385
+    },
+    "glass.Sal": {
+     "points": 536,
+     "meanShare": 0.882,
+     "leastShare": 0.808
+    },
+    "roll": {
+     "points": 513,
+     "meanShare": 0.84,
+     "leastShare": 0.434
+    },
+    "glass.Vince": {
+     "points": 427,
+     "meanShare": 0.836,
+     "leastShare": 0.237
+    },
+    "nothing of the table within 80 mm, on the table": {
+     "points": 375,
+     "meanShare": 0.859,
+     "leastShare": 0.505
+    },
+    "nothing of the table within 80 mm, off the table": {
+     "points": 345,
+     "meanShare": 0.816,
+     "leastShare": 0.202
+    },
+    "lighter": {
+     "points": 323,
+     "meanShare": 0.686,
+     "leastShare": 0.125
+    },
+    "keys": {
+     "points": 318,
+     "meanShare": 0.687,
+     "leastShare": 0.205
+    },
+    "whiskey_bottle": {
+     "points": 306,
+     "meanShare": 0.913,
+     "leastShare": 0.829
+    },
+    "house_card": {
+     "points": 196,
+     "meanShare": 0.775,
+     "leastShare": 0.466
+    },
+    "cigar_box": {
+     "points": 18,
+     "meanShare": 0.842,
+     "leastShare": 0.646
+    }
+   },
+   "ashtrayItsFloorAnd60mmRoundIt": {
+    "points": 16509,
+    "darker": 2751,
+    "meanShareOfThose": 0.868,
+    "leastShare": 0.574
+   }
+  },
+  "v1_film_lamp1": {
+   "size": [
+    2720,
+    1530
+   ],
+   "before": {
+    "sha256": "3ce56122d410c3897aea81929d4fb7433d5685dd16e0b1f8e557ac7fe85d323d"
+   },
+   "now": {
+    "sha256": "3f745baf98b1c289ddab53656ddce2421e18e697295d983613b11f35e4b3261c"
+   },
+   "pointsRead": 3957701,
+   "darkerThan0.95": 47155,
+   "brighterThan1.05": 0,
+   "leastShare": 0.0,
+   "mostShare": 1.0,
+   "darkerPointsWithNoDarkerPointBeside": 58,
+   "darkerInTheUpperHalfOfThePicture (the three men's heads, the wall, the lamp)": 0
+  },
+  "top_rough_lamp1": {
+   "size": [
+    1280,
+    720
+   ],
+   "before": {
+    "sha256": "367ec6c6a58201ad53ff62b9091cb1e45b40825607cb608bfa28e1c0fc045245"
+   },
+   "now": {
+    "sha256": "05e31431409e86c3fefa59d5367ba9952d058b91de0f6dbf6d68d307cf682b56"
+   },
+   "pointsRead": 744769,
+   "darkerThan0.95": 702,
+   "brighterThan1.05": 0,
+   "leastShare": 0.006,
+   "mostShare": 1.0,
+   "darkerPointsWithNoDarkerPointBeside": 103,
+   "byThing": {
+    "stack": {
+     "points": 266,
+     "meanShare": 0.578,
+     "leastShare": 0.144
+    },
+    "glass.Donnie": {
+     "points": 115,
+     "meanShare": 0.561,
+     "leastShare": 0.221
+    },
+    "card": {
+     "points": 76,
+     "meanShare": 0.675,
+     "leastShare": 0.189
+    },
+    "nothing of the table within 80 mm, off the table": {
+     "points": 46,
+     "meanShare": 0.78,
+     "leastShare": 0.006
+    },
+    "keys": {
+     "points": 38,
+     "meanShare": 0.506,
+     "leastShare": 0.214
+    },
+    "lighter": {
+     "points": 38,
+     "meanShare": 0.477,
+     "leastShare": 0.076
+    },
+    "roll": {
+     "points": 30,
+     "meanShare": 0.568,
+     "leastShare": 0.315
+    },
+    "glass.You": {
+     "points": 29,
+     "meanShare": 0.672,
+     "leastShare": 0.307
+    },
+    "nothing of the table within 80 mm, on the table": {
+     "points": 27,
+     "meanShare": 0.783,
+     "leastShare": 0.606
+    },
+    "house_card": {
+     "points": 21,
+     "meanShare": 0.506,
+     "leastShare": 0.223
+    },
+    "glass.Vince": {
+     "points": 12,
+     "meanShare": 0.786,
+     "leastShare": 0.223
+    },
+    "ashtray": {
+     "points": 2,
+     "meanShare": 0.91,
+     "leastShare": 0.903
+    },
+    "cigar_box": {
+     "points": 2,
+     "meanShare": 0.834,
+     "leastShare": 0.813
+    }
+   },
+   "ashtrayItsFloorAnd60mmRoundIt": {
+    "points": 3658,
+    "darker": 14,
+    "meanShareOfThose": 0.587,
+    "leastShare": 0.315
+   }
+  },
+  "v1_rough_lamp1": {
+   "size": [
+    1280,
+    720
+   ],
+   "before": {
+    "sha256": "1dd0f34df414670426caca7d9a393c78b35f7649197b0e31a442dbd317c958d3"
+   },
+   "now": {
+    "sha256": "fe66023b543e5fa11aa92672c54535ebb43f7c2a0735550b08874eba083260a2"
+   },
+   "pointsRead": 877402,
+   "darkerThan0.95": 5345,
+   "brighterThan1.05": 0,
+   "leastShare": 0.0,
+   "mostShare": 1.0,
+   "darkerPointsWithNoDarkerPointBeside": 28,
+   "darkerInTheUpperHalfOfThePicture (the three men's heads, the wall, the lamp)": 0
+  }
+ }
+}

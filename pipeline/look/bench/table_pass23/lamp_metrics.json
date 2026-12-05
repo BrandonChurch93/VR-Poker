@@ -1,0 +1,1056 @@
+{
+ "commit": "33319d92f30dc3ef033e049da0747fe00f5adae2",
+ "changes": 0,
+ "made": "Dec 5, 2026, 1:00 AM MT",
+ "preset": "hand.before-draw",
+ "frame": 33,
+ "views": {
+  "top_film_lamp1": {
+   "whole": {
+    "build": {
+     "L": 25.47,
+     "a": 8.87,
+     "b": 12.73,
+     "C": 15.51,
+     "h": 55.1,
+     "L_p05": 0.0,
+     "L_p95": 71.88,
+     "L_std": 22.99,
+     "detail": 0.673
+    },
+    "approved": {
+     "L": 88.11,
+     "a": -0.37,
+     "b": 6.5,
+     "C": 6.51,
+     "h": 93.3,
+     "L_p05": 41.55,
+     "L_p95": 98.0,
+     "L_std": 19.14,
+     "detail": 1.474
+    },
+    "dE2000_of_means": 58.82,
+    "dL": -62.64,
+    "dC": 9.0,
+    "detail_ratio_build_over_approved": 0.457,
+    "L_spread_ratio_build_over_approved": 1.273
+   }
+  },
+  "top_film_lamp0": {
+   "whole": {
+    "build": {
+     "L": 3.77,
+     "a": 4.85,
+     "b": 3.26,
+     "C": 5.84,
+     "h": 33.9,
+     "L_p05": 0.0,
+     "L_p95": 20.17,
+     "L_std": 6.51,
+     "detail": 0.142
+    },
+    "approved": {
+     "L": 88.11,
+     "a": -0.37,
+     "b": 6.5,
+     "C": 6.51,
+     "h": 93.3,
+     "L_p05": 41.55,
+     "L_p95": 98.0,
+     "L_std": 19.14,
+     "detail": 1.474
+    },
+    "dE2000_of_means": 81.41,
+    "dL": -84.34,
+    "dC": -0.67,
+    "detail_ratio_build_over_approved": 0.096,
+    "L_spread_ratio_build_over_approved": 0.357
+   }
+  },
+  "v1_film_lamp1": {
+   "whole": {
+    "build": {
+     "L": 40.38,
+     "a": 10.85,
+     "b": 16.64,
+     "C": 19.87,
+     "h": 56.9,
+     "L_p05": 0.96,
+     "L_p95": 85.76,
+     "L_std": 24.95,
+     "detail": 1.138
+    },
+    "approved": {
+     "L": 38.7,
+     "a": 12.12,
+     "b": 15.3,
+     "C": 19.51,
+     "h": 51.6,
+     "L_p05": 6.25,
+     "L_p95": 76.0,
+     "L_std": 19.58,
+     "detail": 1.927
+    },
+    "dE2000_of_means": 2.28,
+    "dL": 1.68,
+    "dC": 0.36,
+    "detail_ratio_build_over_approved": 0.591,
+    "L_spread_ratio_build_over_approved": 1.216
+   }
+  },
+  "v1_film_lamp0": {
+   "whole": {
+    "build": {
+     "L": 6.96,
+     "a": 8.59,
+     "b": 4.97,
+     "C": 9.92,
+     "h": 30.0,
+     "L_p05": 0.0,
+     "L_p95": 21.25,
+     "L_std": 10.0,
+     "detail": 0.365
+    },
+    "approved": {
+     "L": 38.7,
+     "a": 12.12,
+     "b": 15.3,
+     "C": 19.51,
+     "h": 51.6,
+     "L_p05": 6.25,
+     "L_p95": 76.0,
+     "L_std": 19.58,
+     "detail": 1.927
+    },
+    "dE2000_of_means": 23.78,
+    "dL": -31.74,
+    "dC": -9.59,
+    "detail_ratio_build_over_approved": 0.189,
+    "L_spread_ratio_build_over_approved": 0.305
+   }
+  },
+  "top_rough_lamp1": {
+   "whole": {
+    "build": {
+     "L": 25.54,
+     "a": 8.84,
+     "b": 12.72,
+     "C": 15.49,
+     "h": 55.2,
+     "L_p05": 0.0,
+     "L_p95": 71.96,
+     "L_std": 23.05,
+     "detail": 1.525
+    },
+    "approved": {
+     "L": 88.11,
+     "a": -0.39,
+     "b": 6.47,
+     "C": 6.48,
+     "h": 93.4,
+     "L_p05": 41.93,
+     "L_p95": 98.0,
+     "L_std": 18.43,
+     "detail": 2.518
+    },
+    "dE2000_of_means": 58.73,
+    "dL": -62.57,
+    "dC": 9.01,
+    "detail_ratio_build_over_approved": 0.606,
+    "L_spread_ratio_build_over_approved": 1.283
+   }
+  },
+  "top_rough_lamp0": {
+   "whole": {
+    "build": {
+     "L": 3.79,
+     "a": 4.86,
+     "b": 3.27,
+     "C": 5.86,
+     "h": 34.0,
+     "L_p05": 0.0,
+     "L_p95": 20.35,
+     "L_std": 6.55,
+     "detail": 0.307
+    },
+    "approved": {
+     "L": 88.11,
+     "a": -0.39,
+     "b": 6.47,
+     "C": 6.48,
+     "h": 93.4,
+     "L_p05": 41.93,
+     "L_p95": 98.0,
+     "L_std": 18.43,
+     "detail": 2.518
+    },
+    "dE2000_of_means": 81.4,
+    "dL": -84.32,
+    "dC": -0.62,
+    "detail_ratio_build_over_approved": 0.122,
+    "L_spread_ratio_build_over_approved": 0.363
+   }
+  },
+  "v1_rough_lamp1": {
+   "whole": {
+    "build": {
+     "L": 40.42,
+     "a": 10.81,
+     "b": 16.68,
+     "C": 19.87,
+     "h": 57.0,
+     "L_p05": 1.02,
+     "L_p95": 85.67,
+     "L_std": 24.85,
+     "detail": 2.006
+    },
+    "approved": {
+     "L": 38.71,
+     "a": 12.11,
+     "b": 15.29,
+     "C": 19.5,
+     "h": 51.6,
+     "L_p05": 6.37,
+     "L_p95": 75.3,
+     "L_std": 19.39,
+     "detail": 2.577
+    },
+    "dE2000_of_means": 2.34,
+    "dL": 1.71,
+    "dC": 0.37,
+    "detail_ratio_build_over_approved": 0.778,
+    "L_spread_ratio_build_over_approved": 1.228
+   }
+  },
+  "v1_rough_lamp0": {
+   "whole": {
+    "build": {
+     "L": 6.93,
+     "a": 8.59,
+     "b": 4.97,
+     "C": 9.93,
+     "h": 30.1,
+     "L_p05": 0.0,
+     "L_p95": 21.15,
+     "L_std": 9.85,
+     "detail": 0.659
+    },
+    "approved": {
+     "L": 38.71,
+     "a": 12.11,
+     "b": 15.29,
+     "C": 19.5,
+     "h": 51.6,
+     "L_p05": 6.37,
+     "L_p95": 75.3,
+     "L_std": 19.39,
+     "detail": 2.577
+    },
+    "dE2000_of_means": 23.8,
+    "dL": -31.78,
+    "dC": -9.57,
+    "detail_ratio_build_over_approved": 0.256,
+    "L_spread_ratio_build_over_approved": 0.307
+   }
+  }
+ },
+ "crops": {
+  "top_film_lamp1": [
+   {
+    "what": "the table from above",
+    "build": {
+     "L": 46.86,
+     "a": 6.02,
+     "b": 19.01,
+     "C": 19.94,
+     "h": 72.4,
+     "L_p05": 2.49,
+     "L_p95": 84.38,
+     "L_std": 25.0,
+     "detail": 1.135
+    },
+    "approved": {
+     "L": 64.43,
+     "a": -6.73,
+     "b": 13.21,
+     "C": 14.82,
+     "h": 117.0,
+     "L_p05": 24.81,
+     "L_p95": 94.6,
+     "L_std": 25.26,
+     "detail": 2.283
+    },
+    "dE2000_of_means": 22.42,
+    "dL": -17.57,
+    "dC": 5.12,
+    "detail_ratio_build_over_approved": 0.497,
+    "L_spread_ratio_build_over_approved": 1.173,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/top_film_lamp1.png",
+     "stillSha256": "d4909cbc846972455cec1ef4d728ca5ed04d8cee2727d6edb985a28cdcd44efa",
+     "pointsRead": 336236,
+     "pointsDarkerBy3PercentOrMore": 11737,
+     "leastShareOfLightLeft": 0.125,
+     "meanShareWhereDarker": 0.835,
+     "meanShareOverTheBox": 0.9932
+    }
+   },
+   {
+    "what": "the player's glass, the bottle and the ashtray, from above",
+    "build": {
+     "L": 58.23,
+     "a": 2.41,
+     "b": 21.08,
+     "C": 21.22,
+     "h": 83.5,
+     "L_p05": 28.05,
+     "L_p95": 85.39,
+     "L_std": 18.86,
+     "detail": 1.334
+    },
+    "approved": {
+     "L": 55.95,
+     "a": -10.7,
+     "b": 15.74,
+     "C": 19.04,
+     "h": 124.2,
+     "L_p05": 19.36,
+     "L_p95": 94.6,
+     "L_std": 21.15,
+     "detail": 2.896
+    },
+    "dE2000_of_means": 14.21,
+    "dL": 2.28,
+    "dC": 2.18,
+    "detail_ratio_build_over_approved": 0.461,
+    "L_spread_ratio_build_over_approved": 0.762,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/top_film_lamp1.png",
+     "stillSha256": "d4909cbc846972455cec1ef4d728ca5ed04d8cee2727d6edb985a28cdcd44efa",
+     "pointsRead": 114490,
+     "pointsDarkerBy3PercentOrMore": 5757,
+     "leastShareOfLightLeft": 0.363,
+     "meanShareWhereDarker": 0.873,
+     "meanShareOverTheBox": 0.9936
+    }
+   }
+  ],
+  "top_film_lamp0": [
+   {
+    "what": "the table from above",
+    "build": {
+     "L": 4.44,
+     "a": 8.48,
+     "b": 4.39,
+     "C": 9.55,
+     "h": 27.4,
+     "L_p05": 0.37,
+     "L_p95": 18.37,
+     "L_std": 6.31,
+     "detail": 0.435
+    },
+    "approved": {
+     "L": 64.43,
+     "a": -6.73,
+     "b": 13.21,
+     "C": 14.82,
+     "h": 117.0,
+     "L_p05": 24.81,
+     "L_p95": 94.6,
+     "L_std": 25.26,
+     "detail": 2.283
+    },
+    "dE2000_of_means": 53.32,
+    "dL": -59.99,
+    "dC": -5.27,
+    "detail_ratio_build_over_approved": 0.191,
+    "L_spread_ratio_build_over_approved": 0.258,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/top_film_lamp0.png",
+     "stillSha256": "ccb5c28368341761752541ecfd9530f4ffb135a3776d9ba96bf9ec949300ca07",
+     "pointsRead": 35122,
+     "pointsDarkerBy3PercentOrMore": 0,
+     "leastShareOfLightLeft": 1.0,
+     "meanShareWhereDarker": null,
+     "meanShareOverTheBox": 1.0
+    }
+   },
+   {
+    "what": "the player's glass, the bottle and the ashtray, from above",
+    "build": {
+     "L": 4.96,
+     "a": 8.43,
+     "b": 4.94,
+     "C": 9.77,
+     "h": 30.4,
+     "L_p05": 0.58,
+     "L_p95": 16.89,
+     "L_std": 5.98,
+     "detail": 0.523
+    },
+    "approved": {
+     "L": 55.95,
+     "a": -10.7,
+     "b": 15.74,
+     "C": 19.04,
+     "h": 124.2,
+     "L_p05": 19.36,
+     "L_p95": 94.6,
+     "L_std": 21.15,
+     "detail": 2.896
+    },
+    "dE2000_of_means": 46.78,
+    "dL": -50.99,
+    "dC": -9.27,
+    "detail_ratio_build_over_approved": 0.181,
+    "L_spread_ratio_build_over_approved": 0.217,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/top_film_lamp0.png",
+     "stillSha256": "ccb5c28368341761752541ecfd9530f4ffb135a3776d9ba96bf9ec949300ca07",
+     "pointsRead": 8073,
+     "pointsDarkerBy3PercentOrMore": 0,
+     "leastShareOfLightLeft": 1.0,
+     "meanShareWhereDarker": null,
+     "meanShareOverTheBox": 1.0
+    }
+   }
+  ],
+  "v1_film_lamp1": [
+   {
+    "what": "the bottle and two glasses",
+    "build": {
+     "L": 44.8,
+     "a": 10.43,
+     "b": 20.45,
+     "C": 22.96,
+     "h": 63.0,
+     "L_p05": 10.29,
+     "L_p95": 84.94,
+     "L_std": 23.35,
+     "detail": 1.635
+    },
+    "approved": {
+     "L": 40.71,
+     "a": 18.75,
+     "b": 16.37,
+     "C": 24.89,
+     "h": 41.1,
+     "L_p05": 16.0,
+     "L_p95": 75.0,
+     "L_std": 17.95,
+     "detail": 3.259
+    },
+    "dE2000_of_means": 8.93,
+    "dL": 4.09,
+    "dC": -1.93,
+    "detail_ratio_build_over_approved": 0.502,
+    "L_spread_ratio_build_over_approved": 1.265,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/v1_film_lamp1.png",
+     "stillSha256": "3ce56122d410c3897aea81929d4fb7433d5685dd16e0b1f8e557ac7fe85d323d",
+     "pointsRead": 176627,
+     "pointsDarkerBy3PercentOrMore": 7118,
+     "leastShareOfLightLeft": 0.0,
+     "meanShareWhereDarker": 0.696,
+     "meanShareOverTheBox": 0.9868
+    }
+   },
+   {
+    "what": "a whiskey glass (build: the glass at the left seat; approved: the player's)",
+    "build": {
+     "L": 46.85,
+     "a": 11.73,
+     "b": 22.55,
+     "C": 25.42,
+     "h": 62.5,
+     "L_p05": 12.04,
+     "L_p95": 85.37,
+     "L_std": 25.9,
+     "detail": 2.047
+    },
+    "approved": {
+     "L": 41.16,
+     "a": 1.88,
+     "b": 21.53,
+     "C": 21.62,
+     "h": 85.0,
+     "L_p05": 22.55,
+     "L_p95": 60.4,
+     "L_std": 11.84,
+     "detail": 1.381
+    },
+    "dE2000_of_means": 10.55,
+    "dL": 5.69,
+    "dC": 3.8,
+    "detail_ratio_build_over_approved": 1.482,
+    "L_spread_ratio_build_over_approved": 1.937,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/v1_film_lamp1.png",
+     "stillSha256": "3ce56122d410c3897aea81929d4fb7433d5685dd16e0b1f8e557ac7fe85d323d",
+     "pointsRead": 49272,
+     "pointsDarkerBy3PercentOrMore": 2233,
+     "leastShareOfLightLeft": 0.091,
+     "meanShareWhereDarker": 0.684,
+     "meanShareOverTheBox": 0.9894
+    }
+   },
+   {
+    "what": "the ashtray",
+    "build": {
+     "L": 56.16,
+     "a": -4.57,
+     "b": 22.14,
+     "C": 22.6,
+     "h": 101.7,
+     "L_p05": 35.0,
+     "L_p95": 84.81,
+     "L_std": 15.68,
+     "detail": 1.883
+    },
+    "approved": {
+     "L": 41.67,
+     "a": 5.58,
+     "b": 13.87,
+     "C": 14.95,
+     "h": 68.1,
+     "L_p05": 19.07,
+     "L_p95": 74.54,
+     "L_std": 16.1,
+     "detail": 3.344
+    },
+    "dE2000_of_means": 19.17,
+    "dL": 14.49,
+    "dC": 7.65,
+    "detail_ratio_build_over_approved": 0.563,
+    "L_spread_ratio_build_over_approved": 0.898,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/v1_film_lamp1.png",
+     "stillSha256": "3ce56122d410c3897aea81929d4fb7433d5685dd16e0b1f8e557ac7fe85d323d",
+     "pointsRead": 57031,
+     "pointsDarkerBy3PercentOrMore": 9303,
+     "leastShareOfLightLeft": 0.078,
+     "meanShareWhereDarker": 0.741,
+     "meanShareOverTheBox": 0.9631
+    }
+   }
+  ],
+  "v1_film_lamp0": [
+   {
+    "what": "the bottle and two glasses",
+    "build": {
+     "L": 5.68,
+     "a": 9.12,
+     "b": 4.61,
+     "C": 10.22,
+     "h": 26.8,
+     "L_p05": 0.12,
+     "L_p95": 19.13,
+     "L_std": 7.58,
+     "detail": 0.585
+    },
+    "approved": {
+     "L": 40.71,
+     "a": 18.75,
+     "b": 16.37,
+     "C": 24.89,
+     "h": 41.1,
+     "L_p05": 16.0,
+     "L_p95": 75.0,
+     "L_std": 17.95,
+     "detail": 3.259
+    },
+    "dE2000_of_means": 26.74,
+    "dL": -35.03,
+    "dC": -14.67,
+    "detail_ratio_build_over_approved": 0.18,
+    "L_spread_ratio_build_over_approved": 0.322,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/v1_film_lamp0.png",
+     "stillSha256": "95059682134af11c85360f974c32d778c692b5c1b15aac0e9b79819d6d3f41f6",
+     "pointsRead": 17258,
+     "pointsDarkerBy3PercentOrMore": 0,
+     "leastShareOfLightLeft": 1.0,
+     "meanShareWhereDarker": null,
+     "meanShareOverTheBox": 1.0
+    }
+   },
+   {
+    "what": "a whiskey glass (build: the glass at the left seat; approved: the player's)",
+    "build": {
+     "L": 4.71,
+     "a": 8.74,
+     "b": 5.16,
+     "C": 10.15,
+     "h": 30.5,
+     "L_p05": 0.12,
+     "L_p95": 16.48,
+     "L_std": 5.84,
+     "detail": 0.563
+    },
+    "approved": {
+     "L": 41.16,
+     "a": 1.88,
+     "b": 21.53,
+     "C": 21.62,
+     "h": 85.0,
+     "L_p05": 22.55,
+     "L_p95": 60.4,
+     "L_std": 11.84,
+     "detail": 1.381
+    },
+    "dE2000_of_means": 30.19,
+    "dL": -36.45,
+    "dC": -11.47,
+    "detail_ratio_build_over_approved": 0.408,
+    "L_spread_ratio_build_over_approved": 0.432,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/v1_film_lamp0.png",
+     "stillSha256": "95059682134af11c85360f974c32d778c692b5c1b15aac0e9b79819d6d3f41f6",
+     "pointsRead": 6186,
+     "pointsDarkerBy3PercentOrMore": 0,
+     "leastShareOfLightLeft": 1.0,
+     "meanShareWhereDarker": null,
+     "meanShareOverTheBox": 1.0
+    }
+   },
+   {
+    "what": "the ashtray",
+    "build": {
+     "L": 3.9,
+     "a": 5.97,
+     "b": 3.82,
+     "C": 7.09,
+     "h": 32.6,
+     "L_p05": 0.59,
+     "L_p95": 14.88,
+     "L_std": 4.75,
+     "detail": 0.416
+    },
+    "approved": {
+     "L": 41.67,
+     "a": 5.58,
+     "b": 13.87,
+     "C": 14.95,
+     "h": 68.1,
+     "L_p05": 19.07,
+     "L_p95": 74.54,
+     "L_std": 16.1,
+     "detail": 3.344
+    },
+    "dE2000_of_means": 28.06,
+    "dL": -37.77,
+    "dC": -7.86,
+    "detail_ratio_build_over_approved": 0.124,
+    "L_spread_ratio_build_over_approved": 0.258,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/v1_film_lamp0.png",
+     "stillSha256": "95059682134af11c85360f974c32d778c692b5c1b15aac0e9b79819d6d3f41f6",
+     "pointsRead": 1531,
+     "pointsDarkerBy3PercentOrMore": 0,
+     "leastShareOfLightLeft": 1.0,
+     "meanShareWhereDarker": null,
+     "meanShareOverTheBox": 1.0
+    }
+   }
+  ],
+  "top_rough_lamp1": [
+   {
+    "what": "the table from above",
+    "build": {
+     "L": 46.58,
+     "a": 5.75,
+     "b": 18.89,
+     "C": 19.75,
+     "h": 73.1,
+     "L_p05": 2.5,
+     "L_p95": 84.4,
+     "L_std": 25.08,
+     "detail": 2.472
+    },
+    "approved": {
+     "L": 64.53,
+     "a": -6.74,
+     "b": 13.2,
+     "C": 14.82,
+     "h": 117.1,
+     "L_p05": 29.93,
+     "L_p95": 94.6,
+     "L_std": 24.61,
+     "detail": 3.888
+    },
+    "dE2000_of_means": 22.52,
+    "dL": -17.95,
+    "dC": 4.93,
+    "detail_ratio_build_over_approved": 0.636,
+    "L_spread_ratio_build_over_approved": 1.266,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/top_rough_lamp1.png",
+     "stillSha256": "367ec6c6a58201ad53ff62b9091cb1e45b40825607cb608bfa28e1c0fc045245",
+     "pointsRead": 74101,
+     "pointsDarkerBy3PercentOrMore": 702,
+     "leastShareOfLightLeft": 0.076,
+     "meanShareWhereDarker": 0.62,
+     "meanShareOverTheBox": 0.9957
+    }
+   },
+   {
+    "what": "the player's glass, the bottle and the ashtray, from above",
+    "build": {
+     "L": 57.95,
+     "a": 2.02,
+     "b": 20.95,
+     "C": 21.05,
+     "h": 84.5,
+     "L_p05": 26.47,
+     "L_p95": 85.39,
+     "L_std": 19.12,
+     "detail": 2.889
+    },
+    "approved": {
+     "L": 55.96,
+     "a": -10.8,
+     "b": 15.8,
+     "C": 19.14,
+     "h": 124.4,
+     "L_p05": 27.29,
+     "L_p95": 94.6,
+     "L_std": 20.1,
+     "detail": 4.773
+    },
+    "dE2000_of_means": 13.82,
+    "dL": 1.99,
+    "dC": 1.91,
+    "detail_ratio_build_over_approved": 0.605,
+    "L_spread_ratio_build_over_approved": 0.875,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/top_rough_lamp1.png",
+     "stillSha256": "367ec6c6a58201ad53ff62b9091cb1e45b40825607cb608bfa28e1c0fc045245",
+     "pointsRead": 25380,
+     "pointsDarkerBy3PercentOrMore": 193,
+     "leastShareOfLightLeft": 0.189,
+     "meanShareWhereDarker": 0.645,
+     "meanShareOverTheBox": 0.9981
+    }
+   }
+  ],
+  "top_rough_lamp0": [
+   {
+    "what": "the table from above",
+    "build": {
+     "L": 4.4,
+     "a": 8.29,
+     "b": 4.33,
+     "C": 9.35,
+     "h": 27.6,
+     "L_p05": 0.35,
+     "L_p95": 18.4,
+     "L_std": 6.4,
+     "detail": 0.923
+    },
+    "approved": {
+     "L": 64.53,
+     "a": -6.74,
+     "b": 13.2,
+     "C": 14.82,
+     "h": 117.1,
+     "L_p05": 29.93,
+     "L_p95": 94.6,
+     "L_std": 24.61,
+     "detail": 3.888
+    },
+    "dE2000_of_means": 53.38,
+    "dL": -60.13,
+    "dC": -5.47,
+    "detail_ratio_build_over_approved": 0.237,
+    "L_spread_ratio_build_over_approved": 0.279,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/top_rough_lamp0.png",
+     "stillSha256": "2138abff00839956b7b4ed7885ee0f78296d8602326f4984d23de25c37f7d7b3",
+     "pointsRead": 7844,
+     "pointsDarkerBy3PercentOrMore": 0,
+     "leastShareOfLightLeft": 1.0,
+     "meanShareWhereDarker": null,
+     "meanShareOverTheBox": 1.0
+    }
+   },
+   {
+    "what": "the player's glass, the bottle and the ashtray, from above",
+    "build": {
+     "L": 4.89,
+     "a": 8.21,
+     "b": 4.83,
+     "C": 9.53,
+     "h": 30.5,
+     "L_p05": 0.52,
+     "L_p95": 17.01,
+     "L_std": 6.09,
+     "detail": 1.089
+    },
+    "approved": {
+     "L": 55.96,
+     "a": -10.8,
+     "b": 15.8,
+     "C": 19.14,
+     "h": 124.4,
+     "L_p05": 27.29,
+     "L_p95": 94.6,
+     "L_std": 20.1,
+     "detail": 4.773
+    },
+    "dE2000_of_means": 46.75,
+    "dL": -51.07,
+    "dC": -9.61,
+    "detail_ratio_build_over_approved": 0.228,
+    "L_spread_ratio_build_over_approved": 0.245,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/top_rough_lamp0.png",
+     "stillSha256": "2138abff00839956b7b4ed7885ee0f78296d8602326f4984d23de25c37f7d7b3",
+     "pointsRead": 1897,
+     "pointsDarkerBy3PercentOrMore": 0,
+     "leastShareOfLightLeft": 1.0,
+     "meanShareWhereDarker": null,
+     "meanShareOverTheBox": 1.0
+    }
+   }
+  ],
+  "v1_rough_lamp1": [
+   {
+    "what": "the bottle and two glasses",
+    "build": {
+     "L": 45.24,
+     "a": 10.1,
+     "b": 20.52,
+     "C": 22.87,
+     "h": 63.8,
+     "L_p05": 8.5,
+     "L_p95": 84.73,
+     "L_std": 23.53,
+     "detail": 3.171
+    },
+    "approved": {
+     "L": 40.74,
+     "a": 18.72,
+     "b": 16.37,
+     "C": 24.87,
+     "h": 41.2,
+     "L_p05": 16.84,
+     "L_p95": 73.53,
+     "L_std": 17.39,
+     "detail": 4.324
+    },
+    "dE2000_of_means": 9.36,
+    "dL": 4.5,
+    "dC": -2.0,
+    "detail_ratio_build_over_approved": 0.733,
+    "L_spread_ratio_build_over_approved": 1.345,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/v1_rough_lamp1.png",
+     "stillSha256": "1dd0f34df414670426caca7d9a393c78b35f7649197b0e31a442dbd317c958d3",
+     "pointsRead": 38654,
+     "pointsDarkerBy3PercentOrMore": 723,
+     "leastShareOfLightLeft": 0.0,
+     "meanShareWhereDarker": 0.5,
+     "meanShareOverTheBox": 0.9884
+    }
+   },
+   {
+    "what": "a whiskey glass (build: the glass at the left seat; approved: the player's)",
+    "build": {
+     "L": 48.73,
+     "a": 10.9,
+     "b": 21.7,
+     "C": 24.28,
+     "h": 63.3,
+     "L_p05": 12.19,
+     "L_p95": 85.0,
+     "L_std": 26.28,
+     "detail": 3.636
+    },
+    "approved": {
+     "L": 41.14,
+     "a": 1.8,
+     "b": 21.49,
+     "C": 21.56,
+     "h": 85.2,
+     "L_p05": 22.52,
+     "L_p95": 60.22,
+     "L_std": 11.78,
+     "detail": 2.124
+    },
+    "dE2000_of_means": 11.3,
+    "dL": 7.59,
+    "dC": 2.72,
+    "detail_ratio_build_over_approved": 1.712,
+    "L_spread_ratio_build_over_approved": 1.931,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/v1_rough_lamp1.png",
+     "stillSha256": "1dd0f34df414670426caca7d9a393c78b35f7649197b0e31a442dbd317c958d3",
+     "pointsRead": 11036,
+     "pointsDarkerBy3PercentOrMore": 270,
+     "leastShareOfLightLeft": 0.09,
+     "meanShareWhereDarker": 0.525,
+     "meanShareOverTheBox": 0.9902
+    }
+   },
+   {
+    "what": "the ashtray",
+    "build": {
+     "L": 57.14,
+     "a": -4.58,
+     "b": 22.1,
+     "C": 22.57,
+     "h": 101.7,
+     "L_p05": 34.57,
+     "L_p95": 84.99,
+     "L_std": 15.68,
+     "detail": 3.384
+    },
+    "approved": {
+     "L": 41.6,
+     "a": 5.47,
+     "b": 13.8,
+     "C": 14.84,
+     "h": 68.4,
+     "L_p05": 19.27,
+     "L_p95": 73.08,
+     "L_std": 15.65,
+     "detail": 4.565
+    },
+    "dE2000_of_means": 19.95,
+    "dL": 15.54,
+    "dC": 7.73,
+    "detail_ratio_build_over_approved": 0.741,
+    "L_spread_ratio_build_over_approved": 0.937,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/v1_rough_lamp1.png",
+     "stillSha256": "1dd0f34df414670426caca7d9a393c78b35f7649197b0e31a442dbd317c958d3",
+     "pointsRead": 12700,
+     "pointsDarkerBy3PercentOrMore": 171,
+     "leastShareOfLightLeft": 0.084,
+     "meanShareWhereDarker": 0.324,
+     "meanShareOverTheBox": 0.9924
+    }
+   }
+  ],
+  "v1_rough_lamp0": [
+   {
+    "what": "the bottle and two glasses",
+    "build": {
+     "L": 5.57,
+     "a": 8.91,
+     "b": 4.54,
+     "C": 10.0,
+     "h": 27.0,
+     "L_p05": 0.06,
+     "L_p95": 18.72,
+     "L_std": 7.49,
+     "detail": 1.096
+    },
+    "approved": {
+     "L": 40.74,
+     "a": 18.72,
+     "b": 16.37,
+     "C": 24.87,
+     "h": 41.2,
+     "L_p05": 16.84,
+     "L_p95": 73.53,
+     "L_std": 17.39,
+     "detail": 4.324
+    },
+    "dE2000_of_means": 26.87,
+    "dL": -35.17,
+    "dC": -14.87,
+    "detail_ratio_build_over_approved": 0.253,
+    "L_spread_ratio_build_over_approved": 0.329,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/v1_rough_lamp0.png",
+     "stillSha256": "96d84db07f57723005609aca4501fcf7aa806564682534b9d6ef1ff5402b262f",
+     "pointsRead": 3844,
+     "pointsDarkerBy3PercentOrMore": 0,
+     "leastShareOfLightLeft": 1.0,
+     "meanShareWhereDarker": null,
+     "meanShareOverTheBox": 1.0
+    }
+   },
+   {
+    "what": "a whiskey glass (build: the glass at the left seat; approved: the player's)",
+    "build": {
+     "L": 5.06,
+     "a": 9.0,
+     "b": 5.32,
+     "C": 10.46,
+     "h": 30.6,
+     "L_p05": 0.12,
+     "L_p95": 16.27,
+     "L_std": 5.83,
+     "detail": 0.966
+    },
+    "approved": {
+     "L": 41.14,
+     "a": 1.8,
+     "b": 21.49,
+     "C": 21.56,
+     "h": 85.2,
+     "L_p05": 22.52,
+     "L_p95": 60.22,
+     "L_std": 11.78,
+     "detail": 2.124
+    },
+    "dE2000_of_means": 30.08,
+    "dL": -36.08,
+    "dC": -11.1,
+    "detail_ratio_build_over_approved": 0.455,
+    "L_spread_ratio_build_over_approved": 0.428,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/v1_rough_lamp0.png",
+     "stillSha256": "96d84db07f57723005609aca4501fcf7aa806564682534b9d6ef1ff5402b262f",
+     "pointsRead": 1206,
+     "pointsDarkerBy3PercentOrMore": 0,
+     "leastShareOfLightLeft": 1.0,
+     "meanShareWhereDarker": null,
+     "meanShareOverTheBox": 1.0
+    }
+   },
+   {
+    "what": "the ashtray",
+    "build": {
+     "L": 3.95,
+     "a": 6.06,
+     "b": 3.85,
+     "C": 7.18,
+     "h": 32.5,
+     "L_p05": 0.59,
+     "L_p95": 14.88,
+     "L_std": 4.84,
+     "detail": 0.767
+    },
+    "approved": {
+     "L": 41.6,
+     "a": 5.47,
+     "b": 13.8,
+     "C": 14.84,
+     "h": 68.4,
+     "L_p05": 19.27,
+     "L_p95": 73.08,
+     "L_std": 15.65,
+     "detail": 4.565
+    },
+    "dE2000_of_means": 27.98,
+    "dL": -37.65,
+    "dC": -7.66,
+    "detail_ratio_build_over_approved": 0.168,
+    "L_spread_ratio_build_over_approved": 0.266,
+    "againstEarlierCommit": {
+     "still": "/tmp/felt/before23/v1_rough_lamp0.png",
+     "stillSha256": "96d84db07f57723005609aca4501fcf7aa806564682534b9d6ef1ff5402b262f",
+     "pointsRead": 391,
+     "pointsDarkerBy3PercentOrMore": 0,
+     "leastShareOfLightLeft": 1.0,
+     "meanShareWhereDarker": null,
+     "meanShareOverTheBox": 1.0
+    }
+   }
+  ]
+ },
+ "against": {}
+}

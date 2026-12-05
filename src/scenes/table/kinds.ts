@@ -94,8 +94,11 @@ export const KINDS: Record<string, Kind> = {
   tonic: k("shop.item.tonic", "box", [0.064, 0.16, 0.052], 0.3, "fist", 0x3f7f5a, { tips: true, bounce: 0.1 }),
 };
 
+/** The kinds' names as they were when this file loaded: the quick answer for a name that is one of them. */
+const KIND_NAMES: ReadonlySet<string> = new Set(Object.keys(KINDS));
+/** True for the name of a kind. Asked for every thing on every tick: the set answers first, the list itself for any other name. */
 export const hasKind = (name: unknown): name is string =>
-  typeof name === "string" && Object.prototype.hasOwnProperty.call(KINDS, name);
+  typeof name === "string" && (KIND_NAMES.has(name) || Object.prototype.hasOwnProperty.call(KINDS, name));
 
 export const kindOf = (name: string): Kind => {
   const kind = hasKind(name) ? KINDS[name] : undefined;
