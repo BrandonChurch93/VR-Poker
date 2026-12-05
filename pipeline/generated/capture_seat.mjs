@@ -172,7 +172,15 @@ try {
       let headMesh = null, headTris = 0, bodyTris = 0; const meshes = {};
       sal.traverse((o) => {
         if (!o.isMesh) return; const g = o.geometry; const tris = (g.index ? g.index.count : g.getAttribute("position").count) / 3;
-        if (o.morphTargetDictionary && o.morphTargetInfluences) { headMesh = o; headTris += tris; } else { bodyTris += tris; meshes[o.name] = { tris, material: o.material && o.material.name }; }
+        if (o.morphTargetDictionary && o.morphTargetInfluences) { headMesh = o; headTris += tris; } else {
+          // which images the page bound to this mesh (not what the file names: what the page's own material holds when the still is drawn)
+          const mt = o.material || {}; const bound = {};
+          for (const k of ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap"]) {
+            const t = mt[k]; bound[k] = t ? { name: t.name || null, px: t.image ? [t.image.width ?? null, t.image.height ?? null] : null, colorSpace: t.colorSpace ?? null, flipY: t.flipY, uvSet: t.channel ?? 0 } : null;
+          }
+          bodyTris += tris; meshes[o.name] = { tris, material: mt.name, materialType: mt.type ?? null, bound, roughness: mt.roughness ?? null, metalness: mt.metalness ?? null, color: mt.color ? "#" + mt.color.getHexString() : null,
+            normalScale: mt.normalScale ? mt.normalScale.toArray() : null, aoMapIntensity: mt.aoMapIntensity ?? null, envMapIntensity: mt.envMapIntensity ?? null, side: mt.side ?? null, castShadow: o.castShadow, receiveShadow: o.receiveShadow, visible: o.visible };
+        }
       });
       if (headMesh && !hooked) {
         const before = headMesh.onBeforeRender;

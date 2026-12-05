@@ -13,6 +13,10 @@ rigged hands, wrists and neck) and <man>_ring. Added: one skinned mesh <man>_gen
            stretches are blended linearly, the turns with dual quaternions (no pinch at the seated hip and knee).
   colour   PROJECTED, NOT GENERATED: the derived front picture is thrown on the faces that look forward, the derived
            back picture on the rest, straight along the depth. The pictures' painted light is kept as it is.
+           A DELIVERED FILE WITH UV AND IMAGES: its images are baked onto a layout made for the thinned mesh
+           (prep_mesh.py's `uv2`): each texel reads the nearest place of the delivered surface, so no colour hangs on
+           how the delivered seams came through the thinning. GEN_COLOUR=carried keeps the file's own layout instead,
+           GEN_COLOUR=projected throws the two pictures on as for a file with no images.
 """
 import base64
 import sys, os, json, io, hashlib
@@ -143,6 +147,151 @@ def own_images(raw_path):
     pm = [m.get("pbrMetallicRoughness", {}) for m in mats]
     rec["factors"] = dict(metallic=sorted({float(x.get("metallicFactor", 1.0)) for x in pm}), roughness=sorted({float(x.get("roughnessFactor", 1.0)) for x in pm}), baseColor=[x.get("baseColorFactor") for x in pm if x.get("baseColorFactor")])
     return out, rec
+
+# ---- baking a delivered file's images onto a layout made for the thinned mesh (prep_mesh.py's `uv2`) ----
+# Each texel of the made layout lies at one place on the thinned mesh; the nearest place on the delivered surface is
+# found there (facing the same way where there is a choice), and the delivered images are read at that place's own UV.
+# So no colour depends on how the delivered seams came through the thinning: a made seam's two sides read the same
+# delivered place. The normal map is turned from the delivered surface's frame into the thinned mesh's frame; both
+# frames are the ones three.js builds when a file has no tangents (from the UV's slopes over the surface, the image's
+# green pointing up the image).
+BAKE = dict(nearest=8, opposedCostM=0.004, longEdgeM=0.008)
+
+def delivered_mesh(raw_path, fit, v):
+    """the delivered surface in the fit's frame: points, triangles, a UV a point, a normal a point, record"""
+    g = Glb(raw_path); par = g.parents(); P = []; N = []; F = []; UV = []; base = 0; frames = []
+    probe = v[:: max(1, len(v) // 4000)]
+    for i, n in g.mesh_nodes():
+        p, nr, fc, _, _, uv = g.mesh_arrays(i); M = g.world(i, par); P.append(p); N.append(nr); UV.append(uv); F.append(fc + base); base += len(p); frames.append(M)
+    def placed(use_node):
+        ps = []; ns = []
+        for p, nr, M in zip(P, N, frames):
+            A = M[:3, :3] if use_node else np.eye(3); t = M[:3, 3] if use_node else np.zeros(3); ps.append(p @ A.T + t); ns.append(nr @ np.linalg.inv(A))
+        p = np.concatenate(ps); nr = np.concatenate(ns)
+        T = np.array((fit.get("turn") or {}).get("matrix", np.eye(3)), float); A = np.diag([fit["widen"], 1.0, 1.0]) @ (fit["scale"] * T)
+        q = p @ T.T * fit["scale"]; q[:, 1] -= q[:, 1].min(); q[:, 0] *= fit["widen"]; q[:, 0] += fit["shift_x"]; q[:, 2] += fit["shift_z"]
+        return q, nr @ np.linalg.inv(A)
+    tries = {}        # a mesh under a rig may stand in its node's frame or not, by the file: the frame is taken in which the thinned mesh lies on it
+    for name, use in (("mesh data with its node's place", True), ("mesh data as it is", False)):
+        q, nr = placed(use); tries[name] = (float(np.median(cKDTree(q).query(probe)[0])), q, nr)
+        if all(np.allclose(M, np.eye(4)) for M in frames): break
+    name = min(tries, key=lambda k: tries[k][0]); _, q, nr = tries[name]
+    F = np.concatenate(F); UV = np.concatenate(UV); has_n = bool((np.abs(nr).sum(1) > 0).mean() > 0.99)
+    if not has_n:        # no normals in the file: the faces' own, joined over points at one place
+        _, first, inv = np.unique(np.round(q, 6), axis=0, return_index=True, return_inverse=True); nr = vertex_normals(q[first], inv.reshape(-1)[F])[inv.reshape(-1)]
+    l = np.linalg.norm(nr, axis=1, keepdims=True); l[l == 0] = 1
+    rec = dict(points=int(len(q)), triangles=int(len(F)), frame=name, framesTried={k: round(t[0] * 1000, 3) for k, t in tries.items()}, frameRule="median distance in mm from 4,000 points of the thinned mesh to the nearest delivered point",
+               normals="the file's own" if has_n else "none in the file: made from its faces")
+    return q, F, UV, nr / l, rec
+
+def surface_samples(P, F, long_edge):
+    """points on every triangle for the nearest search: its middle, three points towards its corners, and a lattice on a long one"""
+    a, b, c = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]; pts = [(a + b + c) / 3]; tri = [np.arange(len(F))]
+    for w in ((2 / 3, 1 / 6, 1 / 6), (1 / 6, 2 / 3, 1 / 6), (1 / 6, 1 / 6, 2 / 3)): pts.append(w[0] * a + w[1] * b + w[2] * c); tri.append(np.arange(len(F)))
+    edge = np.maximum(np.maximum(np.linalg.norm(b - a, axis=1), np.linalg.norm(c - b, axis=1)), np.linalg.norm(a - c, axis=1))
+    steps = np.where(edge > long_edge, np.minimum(40, np.ceil(edge / long_edge)).astype(np.int64) + 1, 0)
+    for n in np.unique(steps[steps > 0]):
+        i = np.nonzero(steps == n)[0]; st = np.array([(s, t, n - s - t) for s in range(n + 1) for t in range(n + 1 - s)], float) / n
+        pts.append((a[i][:, None] * st[None, :, :1] + b[i][:, None] * st[None, :, 1:2] + c[i][:, None] * st[None, :, 2:]).reshape(-1, 3)); tri.append(np.repeat(i, len(st)))
+    return np.concatenate(pts), np.concatenate(tri)
+
+def closest_on_triangles(p, a, b, c):
+    """nearest place to p on triangle abc (all (..., 3)): its three shares of the corners, and the distance"""
+    ab = b - a; ac = c - a; ap = p - a
+    d00 = (ab * ab).sum(-1); d01 = (ab * ac).sum(-1); d11 = (ac * ac).sum(-1); d20 = (ap * ab).sum(-1); d21 = (ap * ac).sum(-1)
+    den = d00 * d11 - d01 * d01; den = np.where(np.abs(den) < 1e-30, 1e-30, den)
+    w1 = (d11 * d20 - d01 * d21) / den; w2 = (d00 * d21 - d01 * d20) / den; w0 = 1 - w1 - w2
+    best = np.stack([w0, w1, w2], -1); inside = (w0 >= 0) & (w1 >= 0) & (w2 >= 0)
+    q = best[..., :1] * a + best[..., 1:2] * b + best[..., 2:] * c; bd = np.where(inside, ((p - q) ** 2).sum(-1), np.inf)
+    for (x, y, ix, iy) in ((a, b, 0, 1), (b, c, 1, 2), (c, a, 2, 0)):
+        e = y - x; ll = (e * e).sum(-1); t = np.clip(((p - x) * e).sum(-1) / np.where(ll == 0, 1, ll), 0, 1); q = x + t[..., None] * e; dd = ((p - q) ** 2).sum(-1)
+        w = np.zeros(best.shape); w[..., ix] = 1 - t; w[..., iy] = t; take = (~inside) & (dd < bd); best = np.where(take[..., None], w, best); bd = np.where(take, dd, bd)
+    return best, np.sqrt(bd)
+
+def bilinear(A, uv):
+    """A (H, W, C) read at uv (n, 2), texel middles at (i + 0.5) / size, the page repeating"""
+    H, W = A.shape[:2]; x = uv[:, 0] * W - 0.5; y = uv[:, 1] * H - 0.5; x0 = np.floor(x).astype(np.int64); y0 = np.floor(y).astype(np.int64); fx = (x - x0)[:, None]; fy = (y - y0)[:, None]
+    xa = np.clip(x0, 0, W - 1); xb = np.clip(x0 + 1, 0, W - 1); ya = np.clip(y0, 0, H - 1); yb = np.clip(y0 + 1, 0, H - 1)
+    return (A[ya, xa] * (1 - fx) + A[ya, xb] * fx) * (1 - fy) + (A[yb, xa] * (1 - fx) + A[yb, xb] * fx) * fy
+
+def frame_no_tangents(e1, e2, d1, d2, N):
+    """three.js's frame for a surface with no tangents: columns (along u, up the image, out), from a triangle's two edges, their UV steps, the normal"""
+    q1p = np.cross(e2, N); q0p = np.cross(N, e1); T = q1p * d1[:, :1] + q0p * d2[:, :1]; B = q1p * d1[:, 1:] + q0p * d2[:, 1:]
+    det = np.maximum((T * T).sum(1), (B * B).sum(1)); s = np.where(det > 0, 1 / np.sqrt(np.where(det > 0, det, 1)), 0.0)[:, None]
+    return np.stack([T * s, -B * s, N], 2)        # the loader turns the green channel over when a file has no tangents (v runs down the image)
+
+class Baker:
+    def __init__(self, raw_path, fit, v, f, uvp):
+        self.v = v; self.f = f; self.uvp = uvp; self.vn = vertex_normals(v, f)
+        self.P, self.F, self.UV, self.N, self.rec = delivered_mesh(raw_path, fit, v)
+        fold = (self.UV < 0) | (self.UV > 1); self.rec["pointsWithUvOutside0to1"] = int(fold.any(1).sum()); self.UV = np.where(fold, self.UV - np.floor(self.UV), self.UV)
+        S, self.S_tri = surface_samples(self.P, self.F, BAKE["longEdgeM"]); self.tree = cKDTree(S); self.rec["searchPoints"] = int(len(S))
+        fn = np.cross(self.P[self.F[:, 1]] - self.P[self.F[:, 0]], self.P[self.F[:, 2]] - self.P[self.F[:, 0]]); l = np.linalg.norm(fn, axis=1, keepdims=True); l[l == 0] = 1; self.FN = fn / l
+        self.looks = {}
+
+    def look(self, side, rows):
+        """for a page side x rows: the texels the made layout covers, and for each the delivered triangle and place it reads"""
+        if (side, rows) in self.looks: return self.looks[(side, rows)]
+        from PIL import ImageDraw
+        v, f = self.v, self.f; px = self.uvp * np.array([side, side]) - 0.5        # a texel's middle at whole numbers
+        ids = Image.new("I", (side, rows), -1); dr = ImageDraw.Draw(ids)
+        for t in range(len(f)): dr.polygon([tuple(px[t, 0]), tuple(px[t, 1]), tuple(px[t, 2])], outline=t)        # first every triangle's rim (a texel a rim only touches reads that rim),
+        for t in range(len(f)): dr.polygon([tuple(px[t, 0]), tuple(px[t, 1]), tuple(px[t, 2])], fill=t)        # then every triangle's inside over them, so no rim of one island stands on another's inside
+        ids = np.array(ids); ys, xs = np.nonzero(ids >= 0); tid = ids[ys, xs]
+        a = px[tid, 0]; e1 = px[tid, 1] - a; e2 = px[tid, 2] - a; pp = np.stack([xs, ys], 1) - a
+        den = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]; ok = np.abs(den) > 1e-12; den = np.where(ok, den, 1)
+        w1 = (pp[:, 0] * e2[:, 1] - pp[:, 1] * e2[:, 0]) / den; w2 = (e1[:, 0] * pp[:, 1] - e1[:, 1] * pp[:, 0]) / den
+        w = np.clip(np.stack([1 - w1 - w2, w1, w2], 1), 0, None); w[~ok] = 1 / 3; w /= w.sum(1, keepdims=True)        # a texel whose middle is just off its triangle reads the triangle's edge
+        q = (v[f[tid]] * w[:, :, None]).sum(1); qn = (self.vn[f[tid]] * w[:, :, None]).sum(1); l = np.linalg.norm(qn, axis=1, keepdims=True); l[l == 0] = 1; qn /= l
+        k = BAKE["nearest"]; dtri = np.empty(len(q), np.int64); dw = np.empty((len(q), 3)); dd = np.empty(len(q)); opposed = np.empty(len(q), bool)
+        for s in range(0, len(q), 100000):
+            e = min(len(q), s + 100000); cand = self.S_tri[self.tree.query(q[s:e], k=k)[1]]; A = self.P[self.F[cand]]
+            bw, dist = closest_on_triangles(q[s:e, None, :], A[:, :, 0], A[:, :, 1], A[:, :, 2])
+            opp = (self.FN[cand] * qn[s:e, None, :]).sum(-1) < 0; pick = np.argmin(dist + BAKE["opposedCostM"] * opp, 1); r = np.arange(e - s)
+            dtri[s:e] = cand[r, pick]; dw[s:e] = bw[r, pick]; dd[s:e] = dist[r, pick]; opposed[s:e] = opp[r, pick]
+        L = dict(ys=ys, xs=xs, tid=tid, w=w, qn=qn, dtri=dtri, dw=dw, dist=dd, opposed=opposed, side=side, rows=rows,
+                 duv=(self.UV[self.F[dtri]] * dw[:, :, None]).sum(1))
+        self.looks[(side, rows)] = L; return L
+
+    def page(self, L, values, fill_rows):
+        """texel values onto a page of L's side, the texels no triangle covers filled from the nearest covered one, the strip under the layout from its last row"""
+        side, rows = L["side"], L["rows"]; pg = np.zeros((rows, side, values.shape[1])); have = np.zeros((rows, side), bool); pg[L["ys"], L["xs"]] = values; have[L["ys"], L["xs"]] = True
+        iy, ix = ndimage.distance_transform_edt(~have, return_distances=False, return_indices=True); pg = pg[iy, ix]
+        out = np.zeros((side, side, values.shape[1]), np.uint8); out[:rows] = np.clip(np.round(pg), 0, 255).astype(np.uint8); out[rows:] = fill_rows if fill_rows is not None else out[rows - 1][None]
+        return out
+
+    def source(self, im, side):
+        """the delivered image as numbers, made smaller first where the page is smaller than it (so a texel reads an average, not one point)"""
+        im = im.convert("RGB"); k = side / max(im.size)
+        if k < 1: im = im.resize((max(1, round(im.size[0] * k)), max(1, round(im.size[1] * k))), Image.LANCZOS)
+        return np.asarray(im).astype(np.float64)
+
+    def colour(self, im, side, rows): L = self.look(side, rows); return self.page(L, bilinear(self.source(im, side), L["duv"]), None)
+
+    def normal(self, im, side, rows, scale):
+        L = self.look(side, rows); t = bilinear(self.source(im, side), L["duv"]) / 127.5 - 1.0; t[:, :2] *= scale
+        F = self.F[L["dtri"]]; P = self.P[F]; U = self.UV[F]; Nd = (self.N[F] * L["dw"][:, :, None]).sum(1); l = np.linalg.norm(Nd, axis=1, keepdims=True); l[l == 0] = 1; Nd /= l
+        Md = frame_no_tangents(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0], U[:, 1] - U[:, 0], U[:, 2] - U[:, 0], Nd)
+        n = np.einsum("nij,nj->ni", Md, t); l = np.linalg.norm(n, axis=1, keepdims=True); flat = l[:, 0] < 1e-9; n = np.where(flat[:, None], Nd, n / np.where(l == 0, 1, l))
+        n = np.where(L["opposed"][:, None], L["qn"], n)        # read from a face turned the other way: the thinned mesh's own normal stands
+        fr = self.f[L["tid"]]; pr = self.v[fr]; ur = self.uvp[L["tid"]]
+        Mr = frame_no_tangents(pr[:, 1] - pr[:, 0], pr[:, 2] - pr[:, 0], ur[:, 1] - ur[:, 0], ur[:, 2] - ur[:, 0], L["qn"])
+        good = np.abs(np.linalg.det(Mr)) > 1e-9; out = np.tile(np.array([0.0, 0.0, 1.0]), (len(n), 1)); out[good] = np.linalg.solve(Mr[good], n[good][:, :, None])[:, :, 0]
+        out[:, 2] = np.maximum(out[:, 2], 0.05); out /= np.linalg.norm(out, axis=1, keepdims=True)
+        val = np.clip(np.round(127.5 + 127.5 * out), 0, 255)
+        back = np.einsum("nij,nj->ni", Mr, val / 127.5 - 1.0); back /= np.maximum(np.linalg.norm(back, axis=1, keepdims=True), 1e-12)
+        ang = np.degrees(np.arccos(np.clip((back * n).sum(1), -1, 1))); tilt = np.degrees(np.arccos(np.clip((n * L["qn"]).sum(1), -1, 1)))
+        rec = dict(readBackOffDeg=dict(median=round(float(np.median(ang)), 3), p99=round(float(np.percentile(ang, 99)), 3), worst=round(float(ang.max()), 2)),
+                   tiltFromTheThinnedMeshDeg=dict(median=round(float(np.median(tilt)), 2), p99=round(float(np.percentile(tilt, 99)), 2)),
+                   texelsWithNoFrame=int((~good).sum()), fileScaleBakedIn=float(scale),
+                   frames="three.js's frame for a file with no tangents on both surfaces (UV slopes over the surface, green up the image); read back = the page's 8-bit value turned into space again, before JPEG")
+        return self.page(L, val, (128, 128, 255)), rec
+
+    def record(self, L):
+        mm = L["dist"] * 1000
+        return dict(self.rec, settings=BAKE, pagePx=[L["side"], L["side"]], layoutRows=L["rows"], texelsCovered=int(len(mm)), shareOfThePageCovered=round(len(mm) / (L["side"] * L["rows"]), 4),
+                    fromTheThinnedMeshToTheDeliveredSurfaceMm=dict(median=round(float(np.median(mm)), 3), p99=round(float(np.percentile(mm, 99)), 3), worst=round(float(mm.max()), 2)),
+                    texelsReadFromAFaceTurnedTheOtherWay=int(L["opposed"].sum()))
 
 def loops(f):
     """boundary loops of a triangle mesh: lists of point indices in order"""
@@ -397,17 +546,25 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     top[tw == 0] = 0
     # --- colour. The file's own base colour image on the file's own UV where both came through (prep_mesh carried
     # the UV a triangle corner); otherwise the front picture on forward faces and the back picture on the rest.
-    own = None; own_rec = None; half = tex // 2; STRIP = 16        # the lowest 16 rows of the page hold the caps' 12 px patches
-    if "uv" in d.files and os.environ.get("GEN_COLOUR", "own") != "projected":
+    # GEN_COLOUR: baked (the file's images baked onto a layout made for the thinned mesh; the way a file with UV and a
+    # base colour image goes unless told otherwise), carried (the file's own UV as it came through the thinning, the
+    # images only resized), projected (the two pictures thrown on, as for a file with no images).
+    own = None; own_rec = None; baker = None; bake_rec = None; half = tex // 2; STRIP = 16        # the lowest 16 rows of the page hold the caps' 12 px patches
+    how = os.environ.get("GEN_COLOUR", "baked"); how = "carried" if how == "own" else how
+    if "uv" in d.files and how != "projected":
         maps, own_rec = own_images(fit["raw"])
         if "baseColor" in maps: own = maps["baseColor"]
         else: own_rec["left"] = "no base colour image to carry: colour projected"
     if own is not None:
-        uvc = d["uv"].astype(float); outside = int(((uvc < 0) | (uvc > 1)).any(2).any(1).sum())
+        baked = how == "baked" and "uv2" in d.files
+        uvc = d["uv2" if baked else "uv"].astype(float); outside = int(((uvc < 0) | (uvc > 1)).any(2).any(1).sum())
         if outside: uvc = np.where((uvc < 0) | (uvc > 1), uvc - np.floor(uvc), uvc)        # a repeating layout is folded into the one page
-        atlas = np.zeros((tex, tex, 3), np.uint8); atlas[:tex - STRIP] = np.array(own.convert("RGB").resize((tex, tex - STRIP), Image.LANCZOS))
+        uvp = uvc * np.array([1.0, (tex - STRIP) / tex])        # the layout fills the page's rows above the strip
+        if baked:
+            baker = Baker(fit["raw"], fit, v, f, uvp); atlas = baker.colour(own, tex, tex - STRIP); bake_rec = baker.record(baker.look(tex, tex - STRIP)); bake_rec["layout"] = json.loads(str(d["made"])) if "made" in d.files else None
+        else:
+            atlas = np.zeros((tex, tex, 3), np.uint8); atlas[:tex - STRIP] = np.array(own.convert("RGB").resize((tex, tex - STRIP), Image.LANCZOS))
         atlas[tex - STRIP:] = atlas[tex - STRIP - 1][None]; atlas[-12:, :12] = DARK
-        uvp = uvc * np.array([1.0, (tex - STRIP) / tex])        # the image fills the page's rows above the strip
         uv_f = np.zeros((len(v), 2)); uv_f[f.ravel()] = uvp.reshape(-1, 2); xmax = tex        # one of its corners' UV a point: only to read a rim's colour
         own_rec.update(trianglesWithUvOutside0to1=outside, pagePx=[tex, tex], imageRowsOnPage=tex - STRIP)
         # the file's other maps on the same UV, each on a page of its own: the strip under them is flat (a normal map's
@@ -418,6 +575,8 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
             side = tex        # a map smaller than the page is not blown up: the page is halved while it still holds the map whole
             while (side // 2 >= max(maps[kind].size) or (IMG["MAP_PX"] and side > IMG["MAP_PX"])) and side // 2 >= 128 and (STRIP * (side // 2)) % tex == 0: side //= 2
             st = STRIP * side // tex        # the same share of the page as the base colour's strip, so the one UV fits every page
+            if baked and kind == "normal": extra[kind], bake_rec["normal"] = baker.normal(maps[kind], side, side - st, own_rec["normal"]["scale"]); continue
+            if baked: extra[kind] = baker.colour(maps[kind], side, side - st); continue
             pg = np.zeros((side, side, 3), np.uint8); pg[:side - st] = np.array(maps[kind].convert("RGB").resize((side, side - st), Image.LANCZOS))
             pg[side - st:] = (128, 128, 255) if kind == "normal" else pg[side - st - 1][None]; extra[kind] = pg
         fbox = bbox = None; front = np.ones(len(f), bool)
@@ -490,7 +649,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     if own is not None:        # a point is split wherever its corners carry different UV (the file's seams)
         key = np.concatenate([f.reshape(-1, 1), np.round(uvp.reshape(-1, 2) * 65535).astype(np.int64)], 1); uq, inv = np.unique(key, axis=0, return_inverse=True)
         vi = uq[:, 0]; chunks.append((rest[vi], rn[vi], uq[:, 1:] / 65535.0, top[vi], tw[vi], inv.reshape(-1, 3))); came_from.append(vi)
-        own_rec.update(pointsAfterSeamSplit=int(len(vi)), pointsBefore=int(len(np.unique(f))))
+        own_rec.update(pointsAfterSeamSplit=int(len(vi)), pointsBefore=int(len(np.unique(f))), seamsOf="the made layout" if baker else "the file's own layout")
     else:
         for sel, uv in ((front, uv_f), (~front, uv_b)):
             ff = f[sel]; used = np.unique(ff); remap = -np.ones(len(v), np.int64); remap[used] = np.arange(len(used))
@@ -511,7 +670,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
         for i, a0, n0 in F0_span:
             if not ours_keep[a0:a0 + n0].all(): g.keep_faces(i, ours_keep[a0:a0 + n0])
     buf = io.BytesIO(); Image.fromarray(atlas).save(buf, "JPEG", quality=IMG["Q_COLOUR"], optimize=False, subsampling=0); jpg = buf.getvalue()
-    mat = f"{man}_gen_projected" if own is None else f"{man}_gen_own"
+    mat = f"{man}_gen_projected" if own is None else f"{man}_gen_baked" if baker else f"{man}_gen_own"
     t = g.add_image(jpg, "image/jpeg", mat); more = {}; pages = {}
     if own is not None:
         by_src = {}        # one page a source image: a file whose occlusion and roughness share an image keeps them shared
@@ -523,7 +682,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     g.j["materials"].append({"name": mat, "doubleSided": True, "pbrMetallicRoughness": {"baseColorTexture": {"index": t}, "metallicFactor": 0.0, "roughnessFactor": 0.85}})
     if more:
         m_ = g.j["materials"][-1]; fa = own_rec["factors"]
-        if "normal" in more: m_["normalTexture"] = {"index": more["normal"], "scale": own_rec["normal"]["scale"]}
+        if "normal" in more: m_["normalTexture"] = {"index": more["normal"], "scale": 1.0 if baker else own_rec["normal"]["scale"]}
         if "metallicRoughness" in more:
             m_["pbrMetallicRoughness"]["metallicRoughnessTexture"] = {"index": more["metallicRoughness"]}
             m_["pbrMetallicRoughness"]["metallicFactor"] = fa["metallic"][0] if len(fa["metallic"]) == 1 else 1.0; m_["pbrMetallicRoughness"]["roughnessFactor"] = fa["roughness"][0] if len(fa["roughness"]) == 1 else 1.0
@@ -541,7 +700,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     R = {k: np.array(x) for k, x in fit["rest"].items()}; Jf = {k: np.array(x) for k, x in fit["joints"].items()}
     rec = dict(file=os.path.basename(out_path), sha256=sha, bytes=os.path.getsize(out_path), triangles=tris, trianglesTotal=int(sum(tris.values())),
                points=int(len(Pn)), texture=(dict(px=[tex, tex], bytes=len(jpg), kind="projected, not generated", frontBox=fbox, backBox=bbox, frontFaces=int(front.sum()), backFaces=int((~front).sum()), fileOwn=own_rec) if own is None else
-                        dict(px=[tex, tex], bytes=len(jpg), kind="the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG", images=1 + len({p_["sharedPage"] for p_ in pages.values()}), otherMaps=pages, imageSettings=IMG, fileOwn=own_rec,
+                        dict(px=[tex, tex], bytes=len(jpg), kind=("the file's images baked onto a layout made for the thinned mesh, saved as JPEG" if baker else "the file's own base colour image on the file's own UV, resized to the page and saved again as JPEG"), bake=bake_rec, images=1 + len({p_["sharedPage"] for p_ in pages.values()}), otherMaps=pages, imageSettings=IMG, fileOwn=own_rec,
                              notCarried=[k for k in own_rec if k in ("normal", "metallicRoughness", "occlusion", "emissive") and k not in pages])),
                skeletonDigest=dig1[0], performancesDigest=dig1[1], performances=dig1[2], sameAsBase=True, base=dict(file=base_path, sha256=hashlib.sha256(open(base_path, "rb").read()).hexdigest()),
                caps=cap_rec, kept=MEN[man]["keep"] + ([f"{man}_{c}" for c in MEN[man].get("ours", [])] if mode != "pass1" else []), removed=[f"{man}_{c}" for c in MEN[man]["cloth"]] + ([f"{man}_{c}" for c in MEN[man].get("ours", [])] if mode == "pass1" else []),

@@ -7,14 +7,41 @@ metres, feet on y = 0), cuts it at the collar plane (through the nape and the no
 cuff planes (square to the arm at the cuff's end), drops every loose piece but the largest, and thins it to the
 asked number of triangles (the part under the table top is thinned first). Writes points and triangles as .npz.
 If the file has a UV layer, the cut and the thinning carry it (Blender interpolates it a triangle corner) and the .npz
-also holds `uv`: one pair a triangle corner, in the file's own convention (v down).
+also holds `uv`: one pair a triangle corner, in the file's own convention (v down), and `uv2`: a layout made for
+the thinned mesh itself (same shape, same convention), with `made`, the settings it was made with.
 """
-import bpy, bmesh, sys, json
+import bpy, bmesh, sys, json, math, os
 import numpy as np
 from mathutils import Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 fit = json.load(open(argv[0])); outs = [(argv[i], int(argv[i + 1])) for i in range(1, len(argv), 2)]
+
+# the made layout: islands split where faces turn more than angleDeg; the gap between islands, a share of the page; the
+# page on which the layout is checked, how near (in its texels) two parts may come, how far apart on the body two places
+# must lie to count as two parts, and the most rounds of mending
+MADE = dict(angleDeg=66.0, islandMargin=float(os.environ.get("GEN_MADE_MARGIN", 0.004)), marginMethod="FRACTION", checkPx=1024, nearPx=1.5, apartM=0.010, rounds=6)
+
+def laid_over(uv, pos, px, near, apart):
+    """the triangles of a layout (corner UV (n, 3, 2), corner places (n, 3, 3)) that come within `near` texels of where an
+    earlier triangle already lies with a place of the body more than `apart` metres away, and the count of texels where
+    that happens: two places of the body on one texel, or side by side with no gap (what a read between texels would mix).
+    Every triangle is told by points 0.6 texel apart on it; a texel keeps the point of the earliest triangle on it."""
+    P = uv * px; edge = np.maximum(np.maximum(np.linalg.norm(P[:, 1] - P[:, 0], axis=1), np.linalg.norm(P[:, 2] - P[:, 1], axis=1)), np.linalg.norm(P[:, 0] - P[:, 2], axis=1))
+    steps = np.maximum(1, np.ceil(edge / 0.6).astype(np.int64)); S = []; Q = []; T = []
+    for n in np.unique(steps):
+        i = np.nonzero(steps == n)[0]; st = np.array([(a, b, n - a - b) for a in range(n + 1) for b in range(n + 1 - a)], float) / n
+        S.append(np.einsum("sk,tkc->tsc", st, P[i]).reshape(-1, 2)); Q.append(np.einsum("sk,tkc->tsc", st, pos[i]).reshape(-1, 3)); T.append(np.repeat(i, len(st)))
+    S = np.concatenate(S); Q = np.concatenate(Q); T = np.concatenate(T); c = np.clip(np.floor(S).astype(np.int64), 0, px - 1); cid = c[:, 1] * px + c[:, 0]
+    o = np.lexsort((T, cid)); first = o[np.unique(cid[o], return_index=True)[1]]        # a texel's point: the earliest triangle's
+    own = np.full(px * px, -1, np.int64); own[cid[first]] = T[first]; ouv = np.zeros((px * px, 2)); ouv[cid[first]] = S[first]; opl = np.zeros((px * px, 3)); opl[cid[first]] = Q[first]
+    later = np.zeros(len(uv), bool); cells = np.zeros(px * px, bool); r = int(np.ceil(near))
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            x = c[:, 0] + dx; y = c[:, 1] + dy; ok = (x >= 0) & (x < px) & (y >= 0) & (y < px); nb = np.where(ok, y * px + x, 0)
+            ok &= (own[nb] >= 0) & (own[nb] < T); ok[ok] &= np.linalg.norm(S[ok] - ouv[nb[ok]], axis=1) <= near; ok[ok] &= np.linalg.norm(Q[ok] - opl[nb[ok]], axis=1) > apart
+            later[T[ok]] = True; cells[cid[ok]] = True
+    return later, int(cells.sum())
 
 def G2B(p): return Vector((p[0], -p[2], p[1]))        # glb frame -> Blender frame
 
@@ -97,5 +124,34 @@ for path, tris in outs:
         luv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers.active.data.foreach_get("uv", luv); luv = luv.reshape(-1, 2).astype(np.float64)
         tl = np.empty(nt * 3, np.int32); me.loop_triangles.foreach_get("loops", tl); uv = luv[tl.reshape(-1, 3)]; uv[..., 1] = 1.0 - uv[..., 1]
         rows = np.arange(nt); uv = np.stack([uv[rows, (k + i) % 3] for i in range(3)], 1)[o]
-        np.savez(path, v=v, f=f.astype(np.int32), uv=uv); uvn = "UV layer '%s' carried" % me.uv_layers.active.name
+        # a second layout, made for the thinned mesh itself (bind_body.py bakes the file's images onto it, so no colour
+        # hangs on how the file's own seams came through the thinning): Blender's smart projection of the sorted mesh,
+        # the same islands and the same packing every run (MEASURED: the same bytes over two runs)
+        m2 = bpy.data.meshes.new("made"); m2.from_pydata(np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1).tolist(), [], f.tolist()); m2.update()
+        o2 = bpy.data.objects.new("made", m2); bpy.context.collection.objects.link(o2)
+        bpy.ops.object.select_all(action="DESELECT"); o2.select_set(True); bpy.context.view_layer.objects.active = o2; m2.uv_layers.new(name="made")
+        bpy.context.scene.tool_settings.use_uv_select_sync = True
+        project = lambda: bpy.ops.uv.smart_project(angle_limit=math.radians(MADE["angleDeg"]), island_margin=MADE["islandMargin"], margin_method=MADE["marginMethod"], area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
+        def corners():
+            a = np.empty(len(m2.loops) * 2, np.float32); m2.uv_layers.active.data.foreach_get("uv", a); return a.reshape(-1, 3, 2).astype(np.float64)
+        bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); project(); bpy.ops.object.mode_set(mode="OBJECT")
+        lv = np.empty(len(m2.loops), np.int32); m2.loops.foreach_get("vertex_index", lv); assert (lv.reshape(-1, 3) == f).all(), "the made layout's corners are not in the triangles' order"
+        # a projection can lay a folded part of an island over itself, or two parts of it side by side with no gap (the
+        # two sides of a step, the step's own face gone to another island). The triangles that come that near an earlier
+        # one are projected again on their own, then every island is brought to one scale and packed again, until no
+        # texel has two places of the body within nearPx of its middle
+        rounds = []
+        for _ in range(MADE["rounds"] + 1):
+            later, texels = laid_over(corners(), v[f], MADE["checkPx"], MADE["nearPx"], MADE["apartM"]); rounds.append(dict(texelsWithTwoPlaces=texels, trianglesProjectedAgain=int(later.sum())))
+            if not later.any() or len(rounds) > MADE["rounds"]: break
+            m2.polygons.foreach_set("select", later); ve = np.zeros(len(m2.vertices), bool); ve[f[later].ravel()] = True; m2.vertices.foreach_set("select", ve)
+            ed = np.empty(len(m2.edges) * 2, np.int32); m2.edges.foreach_get("vertices", ed); ed = ed.reshape(-1, 2); m2.edges.foreach_set("select", ve[ed[:, 0]] & ve[ed[:, 1]]); m2.update()
+            bpy.ops.object.mode_set(mode="EDIT"); project(); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.uv.select_all(action="SELECT")
+            bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(rotate=True, margin=MADE["islandMargin"], margin_method=MADE["marginMethod"]); bpy.ops.object.mode_set(mode="OBJECT")
+        uv2 = corners(); uv2[..., 1] = 1.0 - uv2[..., 1]
+        bpy.data.objects.remove(o2, do_unlink=True); bpy.data.meshes.remove(m2)
+        bpy.ops.object.select_all(action="DESELECT"); ob.select_set(True); bpy.context.view_layer.objects.active = ob
+        e1 = uv2[:, 1] - uv2[:, 0]; e2 = uv2[:, 2] - uv2[:, 0]; share = float(np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]).sum() / 2)
+        np.savez(path, v=v, f=f.astype(np.int32), uv=uv, uv2=uv2, made=np.array(json.dumps(dict(MADE, by="Blender %s uv.smart_project, then uv.average_islands_scale and uv.pack_islands where a part lay over another" % bpy.app.version_string, shareOfThePage=round(share, 4), rounds=rounds))))
+        uvn = "UV layer '%s' carried; a layout made for this mesh beside it (%.0f %% of the page; texels with two places of the body, round by round: %s)" % (me.uv_layers.active.name, 100 * share, [r["texelsWithTwoPlaces"] for r in rounds])
     print("PREP", path, "points", nv, "triangles", nt, "asked", tris, "from", now, "|", uvn)

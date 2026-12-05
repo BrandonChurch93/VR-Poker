@@ -10,7 +10,9 @@
 #    path with no UV, no turn and no rig as it was)
 # 2  four test files (make_uv_test.py): y up; x up; z up; y up with 3 bones and a clip of its own
 # 3  each checked on arrival, built twice (film and rough), bytes against 10,000,000
-# 4  check_colour_carry.py: how far off the colour under each point's UV is, along the surface
+# 4  check_colour_carry.py: how far off the colour under each point's UV is, along the surface (the build bakes the
+#    file's images onto a layout made for the thinned mesh; GEN_COLOUR=carried in the environment builds the file's
+#    own layout as it came through the thinning instead, for the same measure)
 # 5  check_turn.py: the turned and the rigged builds against the y-up build
 # Every number printed is MEASURED on the files named. Nothing here says how a man looks.
 set -uo pipefail
@@ -33,7 +35,7 @@ for v in y: x: z: y:rig; do
     python3 "$HERE/check_colour_carry.py" "$OUT/b_$n/sal-body.gen.$t.glb" "$OUT/b_$n/sal-body.gen.$t.glb.from.npz" "$OUT/b_$n/fit.json" "$f.json" "$OUT/carry.$n.$t.json" sal > "$OUT/carry.$n.$t.txt" 2>&1 || tail -3 "$OUT/carry.$n.$t.txt"
     python3 - "$OUT/carry.$n.$t.json" "$t" <<'P'
 import json, sys; c = json.load(open(sys.argv[1])); p, m, s, o, l = (c[k] for k in ("points", "trianglesMiddle", "pointsOnSeams", "pointsOffSeams", "ifTheLayoutWereLost"))
-print(f"  {sys.argv[2]} colour off along the surface: points median {p['medianMm']} mm, p95 {p['p95Mm']}, p99 {p['p99Mm']}, {100 * p['shareOver10Mm']:.2f} % over 10 mm (on seams {100 * s['shareOver10Mm']:.1f} %, off seams {100 * o['shareOver10Mm']:.2f} %); triangle middles median {m['medianMm']}, p95 {m['p95Mm']}; if the layout were lost: median {l['medianMm']} mm, {100 * l['shareOver10Mm']:.1f} % over 10 mm")
+print(f"  {sys.argv[2]} colour off along the surface: points median {p['medianMm']} mm, p95 {p['p95Mm']}, p99 {p['p99Mm']}, {100 * p['shareOver10Mm']:.2f} % over 10 mm, worst {p['worstMm']} mm (the {s['count']} points on seams: {100 * s['shareOver10Mm']:.2f} % over 10 mm, worst {s['worstMm']}; the {o['count']} off seams: {100 * o['shareOver10Mm']:.2f} %, worst {o['worstMm']}); aim (under 1 % over 10 mm, worst under 20 mm) {'met' if c['aim']['met'] else 'NOT met'}; triangle middles median {m['medianMm']}, p95 {m['p95Mm']}, worst {m['worstMm']}; if the layout were lost: median {l['medianMm']} mm, {100 * l['shareOver10Mm']:.1f} % over 10 mm")
 P
   done
   [ "$n" = test_y ] || python3 "$HERE/check_turn.py" "$OUT/b_test_y" "$OUT/b_$n" sal "$OUT/turn.$n.json" | sed 's/^/  /'

@@ -57,6 +57,8 @@ rec = dict(built=os.path.basename(built), bytes=os.path.getsize(built), testFile
            generatedMesh=dict(points=int(n), triangles=int(main.sum()), capPoints=int(len(UV) - n)),
            rule="distance along the surface that the colour under a point's UV is off by, from the code of place (largest of 3 channels)",
            points=pts, trianglesMiddle=mid, pointsOnSeams=on, pointsOffSeams=off, ifTheLayoutWereLost=lost,
+           seams="a point is on a seam where the built file holds it more than once (the seams of the layout the built file uses: the made layout for a baked build, the file's own for a carried one)",
+           aim=dict(rule="lead, B372: under 1 % of all points over 10 mm, worst under 20 mm, on both tiers", shareOver10Mm=pts["shareOver10Mm"], worstMm=pts["worstMm"], met=bool(pts["shareOver10Mm"] < 0.01 and pts["worstMm"] < 20.0)),
            madeAt=dict(codeCommit=git("rev-parse", "HEAD"), uncommittedChanges=git("status", "--short") or "none"))
 json.dump(rec, open(out_path, "w"), indent=1)
 print(f"COLOUR CARRY {rec['built']}  material {mat['name']}  images in the file {rec['imagesInTheBuiltFile']}  bytes {rec['bytes']:,}")
