@@ -131,3 +131,27 @@ in `--out-dir` with their sleeve replaced. No bone is moved, no Blender.
    sheets for both rough hands.
 
 Not yet read by any test. Tried on the stand-in only; no real file has come.
+
+## The watch's intake (`watch.py`, ruling B1033 3c)
+
+One unrigged GLB of a watch goes in; `watch.film.glb` and `watch.rough.glb` come out in `--out-dir`, the watch as its
+own object in its own frame. No hand file is written, no bone is moved, no Blender.
+
+    python3 pipeline/hands_intake/watch.py --in <watch.glb> --out-dir <folder> [--turn-deg 180] [--report r.json]
+    python3 pipeline/hands_intake/stand_in_watch.py --out /tmp/x.glb       # a stand-in until a real file comes
+
+1. The file is laid onto the built left watch (case, dial, strap): scale, axes, place.
+2. The bezel's rim is found on the file itself: 72 slices round the axis, the highest of the file between 13.6 and
+   19.1 mm out in each. The face's plane is laid through that rim.
+3. THE FRAME: the origin is the middle of the made face; +z out of the face; +x toward the fingers (3 o'clock); +y
+   across the wrist (12 o'clock). This is the page's own watch (`src/ui/watch3d.ts`) and the built dial's picture. On
+   the left arm the thumb then lies on −y: the tool prints the thumb's tip in the frame so this is read, not taken on
+   trust. A file whose crown lies on −x is a MISS that names `--turn-deg 180`.
+4. The file's own face is cut away wherever it stands over the made face, and the made face is laid in: a flat disc
+   27.2 mm across, 0.32 mm under the lowest of the rim, carrying the built `watch_dial` picture at the built scale.
+5. The film body is held at 12,000 triangles, the rough at 1,500.
+6. It prints MB, draws and triangles for each file, and PASS or MISS for: the face 27.2 mm across; flat to 0.1 mm;
+   0.3 mm or more under the rim in all 72 slices; its normal +z; 3 along +x and 12 along +y; nothing of the file over
+   the face; no more draws than the built watch's 3.
+
+Not yet read by any test and not yet hung on the arm by the page. Tried on the stand-in only; no real file has come.
