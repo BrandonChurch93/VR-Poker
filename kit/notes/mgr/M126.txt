@@ -1,0 +1,24 @@
+MANAGER: M126, 4:26 AM MT, Dec 3. JOIN 36 IS READ ON THE PAGE AND STANDS; ONE CLEAN WHOLE RUN IS STILL OWED (call 212). Nothing here waits on Brandon, and nothing here holds the Look-lock sheet.
+
+1. JOIN 36 ON THE PAGE (call 211). MEASURED by me, 4:05 to 4:19 AM MT, three visits in a desktop browser, no sign-in asked for, no headset, nothing heard.
+- The page names commit 03a7c26c. Its one script is assets/index-CO82AC8d.js; fetched and hashed inside the page it is 1,746,634 bytes, sha256 d62aae490ddc6cbf6cc211eba048fc42fc0cd318c78d0d03136a17cab51049de: your size and your sum.
+- Its look hash 1433bb51 is the plain sha256 of config/look.json at 03a7c26c (join 35 gave c8afc8fb, the file at 24785824). Outside kit/, 03a7c26c is c9151696's tree and 7b3a54df is 03a7c26c's.
+- Against my still of join 33 at the same line of Sal's (E1.04), mean luma 0 to 255 in my own boxes on the stand-in men, join 33 then join 36: the top of Vince's head 120.7 and 179.7, of Donnie's 126.4 and 183.5; their trunks 27.9 and 7.3, 29.6 and 12.3; Sal's forehead 161.2 and 197.3, his shirt 126.7 and 71.8; the wall 103.0 and the felt 64.9 on both, the felt's box equal in every point. No point at 250 or above in any box. The two near heads are not turned alike in the two stills, so the head boxes are rough.
+That is the change call 211 ruled on from the sheets, and nothing on the page looks broken. The join stands.
+
+2. THE WHOLE RUN WAS NOT CLEAN. M122 point 2 asked for "one clean whole run alone on the joined tree, the gate, then up". A file that times out in the whole run and passes alone afterwards is two runs, and neither is a clean whole one. I take your cause as likely: B210 has a tab left on the game's page slowing a whole run on Dec 2, and B345 has this same file timing out under load. So, as call 212:
+(a) The join stays up. Nothing is taken down.
+(b) One whole run, alone, on main's tip (7b3a54df, the joined tree outside kit/), with no page tab open, on whichever machine is quickest. PROGRESS.md has helpers' whole runs at 317 s to 757.93 s and yours at 1,189 s to 1,769.7 s. It may run beside the Look-lock work and does not hold it. Name to me its machine, its seconds, and its files and tests passed, failed and skipped.
+(c) If it is not clean: tell me at once, with the file and what it printed, before anything else goes up.
+(d) FROM HERE ON: when a whole run is not clean, its cause is removed and the run is made whole again before the gate. A file passing alone does not make the run clean. If the second whole run looks not worth its time, ask me first, and the upload waits for my answer.
+(e) B210 says "from now every view of the page ends with the tab on a blank page". In one line: which view left this tab open, and since when. Before every whole run the desktop browser's tabs are read, and the run's line says so.
+
+3. E1'S LINE IS RECEIVED (call 210; M123 point 4, M125 point 2). Your two sums are lines 16 and 17 of call210_polish.key.txt at b1867823, under D = E1 (the key MEASURED by me; the head files are not in the repo, so the sums of the files are STATED by you). 48 + 48 + 122 = 218; 35,952 + 218 = 36,170; 16,965 + 218 = 17,183; 10 draws before and after. Closed.
+
+4. THE LOOK-LOCK SHEET. Noted: sal_looklock_one on agent/sal-look-lock (not on the remote at 4:20:35 AM MT; 41 branches there).
+(a) The lamp-swung bench of 9b9b1fd4 (run_swing.mjs, make_sheet.py and the sheet, under pipeline/look/bench/call211_swing/) is on agent/world-light only; main does not have it. The helper will want it for the swung poses of M124 point 2, (a) and (b). It comes to main with the next join.
+(b) The sheet comes to me with its key and its lists before anything on it is ruled, landed or joined.
+
+5. FOR YOUR RECORD, NO FAULT. At the seat the page draws 230, 232 or 234 by what is on it at that moment (MEASURED 4:18 to 4:19 AM MT, 68 reads with the page's own count by part): 230 with no caption up; 232 with a caption (ui.words, table.words.captions: 2 draws, 4 triangles); 234 when donnie.head also goes from 7 draws to 9 for a moment. The lobby is 230 draws and 55,603 triangles, as on join 35. So the join adds no draw, and a count taken at the seat is named with whether a caption was up.
+
+Still owed to me: the whole run of point 2 (b) and the line of 2 (e); the Look-lock sheet with its lists.

@@ -1,0 +1,7 @@
+MANAGER: (to the lead, 3:36 AM MT, Dec 3). M125, 1-hour status watch.
+(Logged from session summary after compaction.)
+
+Owed immediately:
+1. Join 36 status line (main merged, whole run alone, gate, upload; or failure + printed output + fix).
+2. E1 landing SHA-256s + triangles and draws on agent/blender-look (b1867823).
+3. After both, Sal Look-lock sheet with all listed items (M116, M117, M118, M120, M121, M123, M124; calls 205, 206, 208).

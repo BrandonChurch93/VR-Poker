@@ -332,6 +332,12 @@ export interface ManState {
    * as `actionSince` is. A word that is taken off loses its key. A word already showing keeps its tick.
    */
   tellSince: Record<string, number>;
+  /**
+   * The last showing of each tell word that was taken off (CONTRACT.md section M): `since` is the tick it was
+   * put on (from `tellSince` before removal) and `until` is the puppet step it was taken off. Cleared when the
+   * word is put on again. A stateless drawer reads it to ease out of a tell row taken off part way.
+   */
+  tellUntil: Record<string, { since: number; until: number }>;
   lookSince: number;
   lookUntil: number;
   lookVariant: number;
@@ -449,6 +455,8 @@ export interface RoomSlice {
   marks: { kind: string; at: Vec3; size: number; tick: number }[];
   /** Where the player's wrists were a tick ago, to tell how fast a hand strikes the lamp. */
   handsWas: Record<HandSide, Vec3>;
+  /** Last tick each rate-limited interactive room sound fired, kept on world.room so copied worlds carry cooldown state. */
+  soundLastAt?: Record<string, number>;
 }
 
 /** One line being said or just said. */
@@ -686,6 +694,7 @@ const stillMan = (): ManState => ({
   lookFromShoulders: null,
   lookFromStand: null,
   tellSince: {},
+  tellUntil: {},
   lookSince: 0,
   lookUntil: 0,
   lookVariant: 0,
@@ -732,6 +741,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       radioQueue: { order: [], index: -1, offsetTicks: 0, endsAt: 0, nextAt: 0 },
       marks: [],
       handsWas: { left: [...stillHand("left", y).wrist.p], right: [...stillHand("right", y).wrist.p] },
+      soundLastAt: {},
     },
     talk: { started: [], speaking: [], coming: [], said: 0, memory: { nightsPlayed: 0, lastNightBust: false, heard: [] } },
     sound: { events: [] },

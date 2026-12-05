@@ -10,6 +10,11 @@
       "strength": 9.0,
       "angleDegrees": 72,
       "softness": 0.55,
+      "liveAngleDegrees": 38,
+      "liveSoftness": 0.22,
+      "liveShadowFocus": 0.95,
+      "liveScale": 0.43,
+      "liveNote": "The live spot's own cone, shadow focus, and live scale (M144 pt 2 table lock, moved into game code in Call 242 / M151 pt 2b): 38 deg, softness 0.22, shadowFocus 0.95, liveScale 0.43 (4.107 cd = 2.4 * 3.98 * 0.43). Separate from `angleDegrees` (72) and `softness` (0.55) which stay untouched for the room bake (pipeline/blender/room/bake_light.py) and smoke (src/world/smoke.ts).",
       "shadowMapPx": 2048,
       "baked": 2.4,
       "candelaPerBaked": 3.98,
@@ -18,17 +23,51 @@
       "shadowBias": -0.002,
       "shadowRadius": 1.5,
       "bounce": {
-        "sky": "#4a382a",
-        "ground": "#5d6e48",
-        "strength": 1.0,
-        "note": "STAND-IN for the lamp's bounce light stored per group (kit/03): what the lit felt and floor throw back up at what moves. Goes out with the lamp. Lowered from 4.0 to 1.0 on the manager's word M46 (the bounce from below lowered): MEASURED on the built head at the three men's places with 4.0, the box under the chin was L* 47 to 50 and greenish, lighter than the forehead (33 to 37); with 1.0 it is 32 to 43 (the copies of V1 and F1: 28.6 and 34.7)."
+        "sky": "#ffe6c2",
+        "ground": "#000000",
+        "strength": 0.49,
+        "note": "Overhead warm bounce inside the lamp group (M144 pt 2 table lock, moved into game code in Call 242 / M151 pt 2b): a HemisphereLight with warm lamp-coloured sky (#ffe6c2) and black ground (#000000). Intensity is lamp level * baked (2.4) * strength (0.49) = 1.176 (0.35x of the prior 3.36), so it dims and turns off with the lamp."
       },
       "wide": {
-        "strength": 3.0,
+        "strength": 0,
         "angleDegrees": 89,
         "softness": 0.1,
         "decay": 0,
-        "note": "The men's light (the manager's word M46): a second, wide light at the bulb for what moves, with NO shadow of its own, so that faces are lit from above. Its strength on the page is the lamp's level times `strength`, so it dims and goes out with the lamp. `decay` 0: it does not fall with distance (the three men's heads are 0.83 to 0.87 m from the bulb). The lamp's own spot keeps its one shadow. MEASURED on the built head at the three places from the seat (src/world/bench/men.mjs): see pipeline/look/bench/MEN-LIGHT.md. Not judged."
+        "note": "Replaced by lightGroups.lamp.men (M144 pt 2 / Call 242 M151 pt 2); kept at strength 0 so the legacy 89 deg unshadowed spill stays OFF and is omitted from the production scene graph."
+      },
+      "men": {
+        "seats": {
+          "sal": 1.0,
+          "vince": 1.0,
+          "donnie": 1.0
+        },
+        "top": {
+          "dy": 0.9,
+          "dr": 0.76,
+          "ty": 1.03,
+          "tr": 0.88,
+          "angleDegrees": 16,
+          "softness": 0.35,
+          "decay": 0,
+          "strength": 6.2
+        },
+        "fill": {
+          "dy": -0.34,
+          "dr": -0.25,
+          "ty": 0.95,
+          "tr": 0.82,
+          "angleDegrees": 14.0,
+          "softness": 0.45,
+          "decay": 0,
+          "strength": 1.88
+        },
+        "swing": {
+          "perMetre": 1.0,
+          "min": 0.45,
+          "max": 1.35,
+          "note": "Anchored overhead per-seat rig (Call 242, M151 pt 3): lights stay anchored to the rest bulb position and room-space seat target so lamp swing never flips which side a man is lit from. Each seat's intensity scales by clamp(1 + perMetre * dot(bulbDeltaXZ, seatDirXZ), min, max), giving a man more light as the lamp nears him and less as it leaves."
+        },
+        "note": "The men's light rig (Trial L6c carried forward in M151 pt 2, moved into game code in Call 242): two non-shadow SpotLights per seat (steep overhead crown `top` + back-set chest/chin `fill`), three per-seat strength multipliers (`seats`: sal, vince, donnie, all 1.00 until Vince and Donnie heads are judged). Scales by lamp level and goes out cleanly at lamp_out."
       },
       "shadowNormalBias": 0.012,
       "shadowFocus": 0.7,
@@ -107,9 +146,9 @@
   "background": "#0b0806",
   "grade": {
     "gain": [
-      1,
-      1,
-      1
+      1.13,
+      0.93,
+      0.93
     ],
     "lift": [
       0,

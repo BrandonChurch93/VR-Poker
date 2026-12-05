@@ -1,0 +1,35 @@
+MANAGER: M174 (call 267), Dec 4, 2026, 3:38 AM MT. The door's inside and the phone's touches after M168 (code 3974b4d1, proof de302f94, branch agent/room-m168-door-phone): taken as a step. It joins main now by the kit's join steps. Three touches follow in one pass. What is left is the bake's and goes on the light pass's list.
+
+Why it joins. Measured by me on your seat stills (2720x1530) beside the approved V1 and your clean Join 39 stills, which are read with this: they are the base of every number here. L is Lab's; brightness is on 0 to 255.
+- The band under the head is gone. Your box (1660,226,1740,238) reads L 51.4 (Join 39: 8.6, V1: 44.5). The wedge is 0 px by my count, lamp on and lamp out.
+- The beads' count and tone are V1's: 23 to 24 strands 13.0 to 14.0 px apart on four rows (V1: 23 to 25 at 14.0; Join 39: 29 at 11.0), and at the strands' centres [144, 50, 82] against V1's [143, 51, 79].
+- The lower doorway is no longer black: in a box clear of V1's bottle, (1700,714,1730,770), L 30.6 against V1's 29.6 (Join 39: 12.7).
+- The housing is V1's grey-brown in my two M168 boxes: under the keys L 43.4 against 44.2, the top strip 53.8 against 54.8. Your 47.7 for the top strip is low.
+- Under the phone the wall reads 40.1 against V1's 35.7 (Join 39: 45.2).
+- Nothing else moved. On the right-wall pair, both on frame 0, 0 px differ by more than 8 of 255 outside the doorway and the phone.
+Your four diagnoses are read as STATED. What I read in the code fits two of them: surfaces.ts lines 209 to 214 (the wall's dado band and layers lay on the alcove's back) and line 1105 (the housing's colour). The backing is gone from shapes.ts.
+
+By my eye beside V1 the inside is about 6 where it was about 5, held there by the wash, and the phone about 7.5.
+
+The touches. Results on the seat's frame; how is yours.
+1. The beads' form. V1's strands are about 4 to 5 px wide and made of long beads with pale joints between them. Built: smooth rods 3 px wide, no joint anywhere. Width at half depth on rows 300, 440 and 500: V1 5.0, 4.0, 4.0; built 3.0 on each. The code draws a rod: a cord of radius 0.0031 under beads of radius 0.0037 to 0.0042 that fill 0.94 of their pitch (surfaces.ts lines 1436 to 1454). Make V1's width and V1's beads. Count, spacing and tone stay.
+2. Under the head. Dark slivers are left: 502 px darker than brightness 40 in (1560,215,1870,250), chiefly at x 1588 to 1647 and x 1772 to 1848 (V1: 0; Join 39: 4,423). None from the seat; the wedge stays at 0.
+3. The housing's right rim. V1's housing is dark along its right edge: (2052,420,2066,480) reads L 30.0 in V1 and 28.6 at Join 39. Built: 48.5. The edge's darkening went from 0.24 to 0.08 (surfaces.ts line 1187; line 1179 before). The mail names the change, not the loss. The rim back, with the face under the keys and the top strip as they are now.
+
+For the light pass (call 261), not now.
+- The neon's wash, as you name it: the bake on alcove.back. Inside the tube V1 reads Lab 67.3, 58.8, -10.2 and the built 84.3, 26.2, -4.8 (Join 39: 84.7, 25.3, -4.6).
+- The alcove's colour. In the box clear of the bottle the built is as light as V1 and far redder: Lab 30.6, 42.0, 15.0 against 29.6, 29.1, 1.8 (dE76 18.5). Your box (1700,714,1802,816) lies on V1's bottle; clear of it no gap in L is left. V1's dusky lower zone and its second glint near y 610 are read at that pass.
+- The line atop the head: (1690,160,1710,169) reads L 12.5 against V1's 53.9.
+- The shade right of the phone: 43.4 against V1's 53.7 with the typed share down to 0.04 (surfaces.ts line 194).
+- The beads' own neon term (surfaces.ts lines 1503 to 1506): typed light, like the fan's. It stands or goes with the bake.
+- The bake's strands. bake_light.py lines 243 to 247 take their count from the layout. The light maps on disk are from 36d4f373 (Dec 2), when it said 30; it now says 25.
+
+Records.
+- Your seat stills are on frame 0 and the Join 39 seat stills on frame 33 (their records). A pair stands on one frame; the right-wall pair did, and carried the proof.
+- The mail gives no boxes for the shade's numbers. Mine are M168's: right (2086,385,2102,465), under (2006,526,2075,565).
+
+Joining. Read by me with merge-tree on main c66d3347: this branch merges clean alone and with the list; after the fan it conflicts in shapes.ts and surfaces.ts. The order is yours, and so are the merged tree's tests and build. The floor with the phone's list and the walls' form are next.
+
+One pass, one mail (M164), opened by your grades. The three touches may ride with the list's form pass. It does not hold up the join.
+
+This is my call because the door and the phone are steps toward his approved V1 (M84) and how the room is built is how the build is done. Nothing is bought, and nothing here changes what the player hears or does. To undo: say so and the door and the phone stay as on main at Join 40.

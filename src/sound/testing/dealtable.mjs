@@ -1,11 +1,16 @@
 #!/usr/bin/env node
-// npm run sound:dealtable -- --preset hand.whole --seed 2 [--out FILE.md]
+// npm run sound:dealtable -- --preset hand.whole --seed 2 [--out FILE.md] [--keep] [--silent-lengths]
 // THE TABLE OF THE CARDS DEALT (the manager's call M49; the lead's B174, point 6). The game is run in
 // node from the preset's start for the preset's own length (startNight of src/capture/worldtake.ts,
 // as `npm run take` runs it), tick by tick. On every tick the table's `dealt` rows are read from
 // world.things.happened; at the end the rows of cards.deal are read from the game's own sound log.
 // A card's sound is the row of the log at the card's own place that starts inside its flight.
 // Nothing is changed and nothing is heard: the answer is numbers. It goes to out/work/sound/.
+// HOW THE TAKE'S LINES ARE TIMED (the manager's M100, Dec 2, 2026). By default the sound's list is read
+// before the take, as the page does in a capture (readTheList of src/sound/testing/listread.ts): each line
+// with a voice file lasts its file's length ("the list read"). --silent-lengths: no list is read and every
+// line lasts its silent length, Node's old take, which the page never plays. The first printed line, the
+// table's head and the record say which. The records of the two ways have different names (".silent").
 // With --keep the take's record also goes to src/sound/dealt/<preset>.s<seed>.json, and src/sound/DEALT.md
 // is made again from every record there: one line a take with all the counts, then each take's table
 // (the lead's mail of 11:18 AM MT, Dec 2, 2026, point 4: made by the tool, not typed).
@@ -84,14 +89,17 @@ export const offValues = (rows) => {
 };
 
 /** DEALT.md from the kept records: one line a take, then each take's own table. Pure. */
+/** How a record's lines were timed. A record with no word on it was made before the tool read the list (Dec 2, 2026, 7:50 PM MT). */
+const timedText = (r) => (r.linesTimed ? `${r.linesTimed} (${r.linesTimedFromList} of ${r.lines} lines timed from the list)` : "silent lengths (the record is older than the word: the tool read no list then)");
+
 export const summaryText = (records) => {
   const out = [];
   out.push("# The cards dealt: the counts of each take in one place", "");
-  out.push("MADE BY A TOOL, not typed: `npm run sound:dealtable -- --preset P --seed N --keep` (src/sound/testing/dealtable.mjs) keeps a take's record in src/sound/dealt/ and makes this file again from every record there. Every number is MEASURED by that run on the tree named in its line; a tree named \"with changes not committed\" or a commit that is on no pushed branch is a trial, and its line says so. Nobody has heard any of it.", "");
-  out.push("| take | tree it ran on | cards | sounds | equal | same piece as the one before: by rest, by the log | starts before the leaving | mark to rest, worst, ms | mark to rest, each value in ms (cards) | piece longer than the flight | tail still running at the next start of the same seat | rule 3 shut-outs | no piece left |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+  out.push("MADE BY A TOOL, not typed: `npm run sound:dealtable -- --preset P --seed N --keep` (src/sound/testing/dealtable.mjs) keeps a take's record in src/sound/dealt/ and makes this file again from every record there. Each line says how the take's lines were timed: the list read (the page's take; the tool's way from Dec 2, 2026, 8 PM MT on) or silent lengths (Node's old take, which the page never plays; `--silent-lengths`). Every number is MEASURED by that run on the tree named in its line; a tree named \"with changes not committed\" or a commit that is on no pushed branch is a trial, and its line says so. Nobody has heard any of it.", "");
+  out.push("| take | how its lines were timed | tree it ran on | cards | sounds | equal | same piece as the one before: by rest, by the log | starts before the leaving | mark to rest, worst, ms | mark to rest, each value in ms (cards) | piece longer than the flight | tail still running at the next start of the same seat | rule 3 shut-outs | no piece left |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
   for (const r of records) {
     const c = r.counts;
-    out.push(`| ${r.preset}, seed ${r.seed} | ${r.tree} | ${c.cards} | ${c.sounds} | ${c.cards === c.sounds && c.cardsWithOneSound === c.cards ? "yes, one a card" : "NO"} | ${c.sameAsBeforeByRest}, ${c.sameAsBeforeInLog} | ${c.startBeforeLeaving} | ${fixed(c.worstOffMs, 1)} | ${offValues(r.rows)} | ${c.longerThanFlight} | ${c.tailIntoNext} | ${r.plan.shutOut} | ${r.plan.noneLeft} |`);
+    out.push(`| ${r.preset}, seed ${r.seed} | ${timedText(r)} | ${r.tree} | ${c.cards} | ${c.sounds} | ${c.cards === c.sounds && c.cardsWithOneSound === c.cards ? "yes, one a card" : "NO"} | ${c.sameAsBeforeByRest}, ${c.sameAsBeforeInLog} | ${c.startBeforeLeaving} | ${fixed(c.worstOffMs, 1)} | ${offValues(r.rows)} | ${c.longerThanFlight} | ${c.tailIntoNext} | ${r.plan.shutOut} | ${r.plan.noneLeft} |`);
   }
   out.push("", "Rule 3 (B174): a piece whose start would fall before the card leaves the hand is not in that card's draw; a shut-out is a card that had at least one such piece. No piece left: every piece was shut out, the card takes today's draw and starts on its leaving tick.", "");
   for (const r of records) out.push(r.text.replace(/^# /, "## ").trimEnd(), "", `Made ${r.made} on the tree ${r.tree}.`, "");
@@ -147,6 +155,12 @@ export const tableText = (head, t, plan) => {
 const main = async () => {
   register();
   const at = (p) => pathToFileURL(join(root, p)).href;
+  // The first line: how the take's lines are timed.
+  const silent = process.argv.includes("--silent-lengths");
+  const way = silent ? ".silent" : "";
+  const { readTheList, silentLengths } = await import(at("src/sound/testing/listread.ts"));
+  const read = silent ? silentLengths() : await readTheList();
+  console.log(read.said);
   const { startNight } = await import(at("src/capture/worldtake.ts"));
   const { gamePresets } = await import(at("src/capture/presets.ts"));
   const { TUNING } = await import(at("src/sound/tuning.ts"));
@@ -186,9 +200,9 @@ const main = async () => {
   for (const r of t.rows) r.force = forceOfFlight(r.flight, hz, map);
   const forces = forceText(t.rows, { map, hz, plainForce: TUNING.plainForce, spreadDb: TUNING.levelSpreadDb, gainOfForce, trimDb: trimDbOf("cards.deal", config.mix) });
   t.counts.levelOutsideForce = forces.outside;
-  const head = `preset ${night.preset}, seed ${night.seed}, ${ticks} ticks from the night's tick ${night.startTick}`;
+  const head = `preset ${night.preset}, seed ${night.seed}, ${ticks} ticks from the night's tick ${night.startTick}, ${read.timed} (${read.linesTimed} of ${read.lines} lines timed from the list)`;
   const text = tableText(head, t, plan) + forces.text + `\nThe game's own happenings in the take: ${happenings.join("; ") || "none"}.\nBefore the take's first tick (${firstTick}) the game had already run from the night's start: ${before.cards} cards read and ${earlier} sounds of cards.deal still in the log there; they are not in the counts above.\n`;
-  const out = resolve(flag("out", join(root, "out/work/sound", `dealtable.${night.preset}.s${night.seed}.md`)));
+  const out = resolve(flag("out", join(root, "out/work/sound", `dealtable.${night.preset}.s${night.seed}${way}.md`)));
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, text);
   console.log(text);
@@ -201,10 +215,10 @@ const main = async () => {
     const made = execFileSync("date", ["+%b %-d, %Y, %-I:%M %p MT"], { env: { ...process.env, TZ: "America/Boise" }, encoding: "utf8" }).trim();
     const dir = join(root, "src/sound/dealt");
     mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, `${night.preset}.s${night.seed}.json`), JSON.stringify({ preset: night.preset, seed: night.seed, tree, made, counts: t.counts, plan, rows: t.rows, text }, null, 1) + "\n");
+    writeFileSync(join(dir, `${night.preset}.s${night.seed}${way}.json`), JSON.stringify({ preset: night.preset, seed: night.seed, linesTimed: read.timed, linesTimedFromList: read.linesTimed, lines: read.lines, startTick: night.startTick, tree, made, counts: t.counts, plan, rows: t.rows, text }, null, 1) + "\n");
     const records = readdirSync(dir).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")));
     writeFileSync(join(root, "src/sound/DEALT.md"), summaryText(records));
-    console.log(`Kept in src/sound/dealt/${night.preset}.s${night.seed}.json; src/sound/DEALT.md made again from ${records.length} record(s).`);
+    console.log(`Kept in src/sound/dealt/${night.preset}.s${night.seed}${way}.json (${read.timed}); src/sound/DEALT.md made again from ${records.length} record(s).`);
   }
   if (!cards.length) console.log("NO `dealt` ROW was written in this take: the table of this tree does not write them.");
   return t.counts.cards === t.counts.sounds && t.counts.cardsWithOneSound === t.counts.cards && cards.length > 0 ? 0 : 1;

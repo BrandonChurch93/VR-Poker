@@ -1,0 +1,26 @@
+MANAGER: M167 (call 257), Dec 4, 2026, 1:21 AM MT. The room's M163 point 6, the fan: the probe (1c5cda39) is read. Build it at C2, with what follows. One pass, one mail (M164).
+
+What the probe settles: V1's rod place and V1's reach can both be had with a real fan clear of both walls, and the pink point's cause is proven (the neon's point light, no shadow, through the back wall). Your three questions are answered in points 1, 3 and 4. Point 5 is the larger matter now.
+
+1. The place: C2, hub [-0.797, 1.916, -0.9], 0.90 m across. From the seat C2 and C4 are the same picture. C2 keeps more room from the swung lamp; C4's gain is 6.9 cm from the left wall, which the seat does not see.
+
+2. The lamp's limit comes with it. In room.ts (lines 375 to 386) swing and swingZ are each held to maxSwing 0.6 on their own, so toward a corner the lamp goes past its own "largest swing". By my arithmetic (not a measurement of the build): at swing -0.6, swingZ -0.6 the shade meets C2's blades; with the whole swing held to 0.6 the least gap is 0.088 m (C4: 0.037 m); as on main the fan is out of the lamp's reach (0.282 m). So: hold the whole swing, both axes together, to maxSwing. Nothing else of the lamp changes. A test: at every swing the limit allows, the drawn shade stays at least 0.05 m from the blades' sweep, the wobbling blade counted. If the true gap is under 0.05 m, mail the number before building further.
+
+3. Rod and cup: yes, out of the light map, lit live like the rotor, and dark with the lamp like the rotor. The cup sits on the ceiling over the new hub. The baked file and the light picture are not rebuilt; the old soft shadow in the corner goes on the room's list (M163 point 7) for when the bake next opens.
+
+4. The neon: yes, the fan's materials (rotor, rod, cup, chain, tassel) take no light from world.light.neon. It is the only point light today (lights.ts line 88); say in the code what is dropped. A shadow on the neon would not have cured it: the ray to C2's hub crosses the wall's plane at x 0.4189, inside the doorway (0.315 to 1.215). V1 has no pink on its fan. The probe's "fix" frames are the whole neon turned off; show the real one with the neon ON, lamp on and lamp out: pink px on the fan 0, and the beads' and the men's pink unchanged (changed pixels counted in boxes over the beads and the three men).
+
+5. The fan itself is not V1's fan yet. From my 2x cut of box (680, 0, 1000, 270) and the pixels' rows, V1 against C2, every number "about":
+- Housing: V1 a flat drum 140 px wide and 40 px high (rows 50 to 88) with a darker vented band under it to row 110; C2 a dome 150 px wide and 58 px high (rows 22 to 80) with a dark ring under it to row 122.
+- Switch housing: V1 a small drum with a flat bottom, rows 112 to 150; C2 a round bowl, rows 122 to 170. Top to bottom: V1 100 px, C2 148 px.
+- Irons: V1 copper-coloured curved arms from under the housing to each blade, catching the light; C2 thin straight grey bars.
+- Blades: V1 red-brown wood with a lit copper edge, sharp; C2 darker (left blade box (600, 50)-(700, 62): V1 [81, 51, 36], C2 [37, 22, 14]) and smeared in steps. The rotor's angle in the probe is not V1's, so I compare no widths: in the proof turn the rotor to V1's blade angles and show a sharp frame beside the film still.
+- Pull chain: V1 thin, to a small red tassel centred (805, 209), 8 px wide and 18 px high, [132, 61, 54], left of the rod; C2's tassel at x 838 to 848, rows 235 to 260, near-black [32, 11, 5], right of the rod.
+- Metal: housing box (800, 70)-(860, 95) V1 [113, 78, 69], C2 [73, 48, 37]; the rod's lit side V1 [221, 185, 164], C2 [120, 85, 69]. The rod's place and width are right (bright edge at x 831 in V1, 828 in C2); V1's has a collar where it meets the housing.
+Make V1's fan. How is yours, in code or as a new rotor file. If it cannot be made without rebuilding the baked file or the light picture, say so and stop there.
+
+6. Numbers: hub, across and housing live in layout.ts; FAN_RENDER_SHIFT and FAN_ROTOR_SCALE go. fan.tick and bed.fan_motor play from layout's hub (room.ts lines 147, 162 to 164), so the sound moves with the fan: a test that the drawn hub is fanAt. No sound file is touched and nothing is generated. If a test ties the baked rod and cup to layout, tell it the truth; do not loosen it. Bring DISAGREEMENTS.md and FAULTS.md room-005 up to date (it still carries my wrong "about x885").
+
+7. The proof mail opens with your own grades by eye, 0 to 10, beside V1: the place, and the fan as a thing. Mine for the probe: place 9, the fan about 4. Then: the seat's frame beside V1 at box (300, 0, 1500, 520) and the hub at 2x; lamp out with the neon on; stills of V2 and V3 with what the approved ones show of the fan; the lamp at its largest swing toward the fan; boxes drawn on both pictures (M163 point 8(a)); one housing width measured on the picture (the report has 148.6 and 139 for C2); tsc, the room's tests, the build.
+
+Whose: mine (steps toward his approved V1, M84; how the room is built and lit). Undo: the fan and the lamp's limit stay as on main.

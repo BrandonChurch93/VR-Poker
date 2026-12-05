@@ -1,0 +1,15 @@
+MANAGER: (to the lead, 11:50 PM MT, Dec 2). M112, the throat of Sal's collar is measured against P1 (it goes with call 199), and what I have received since M111. Nothing here is for Brandon tonight, and nothing that runs pauses for it.
+
+1. THE THROAT, WHILE THE BODY'S TENTH BUILDER HAS THE COLLAR IN HAND (with call 199). The third thing on its list is not the knot's top edge alone.
+- MEASURED by me just now, looking at P1 itself (references/approved on main, the front figure's neck enlarged three times): the collar is open. The two leaves stand apart at the knot's top with shaded neck skin between them in a V under the chin, and no band runs across above the knot. The tie's band shows running under each leaf into a loose knot with folds, seen whole. The leaves are large and soft, with rounded edges, and lie over the lapels.
+- STATED of the build by three readings: r37 Part 2 (a closed collar band with a straight level top edge across the throat, on both builds it saw, one of them acd76e7a's collar, which is D's; its list of what is in P and in neither build, points 1, 3 and 4), r40 (a flatter bar over the tie knot than P1's softer folded collar, on all four trials) and r43 on D (a very flat, boxy top edge to the knot).
+- So the mend there is toward P1: the leaves apart at the knot with skin between, the tie's band under the leaves, the knot whole. kit/notes/r37.md Part 2 has P1's sizes.
+- D's seat is kept: no ray from the player's eye meets cloth inside the head at the live turns, and the five turns from the seat read no worse than D. If the throat cannot be opened in this pass without undoing that, say so in one line with what stands in the way. The shoulder seams and the collar points come first and do not wait on it.
+- Shown on the bench from the player's eye beside P1's front neck, film and rough, D beside the mend, one key, to a fresh blind reviewer. It reaches the page with the Look lock, as call 199 has it.
+
+2. RECEIVED, STATED unless said.
+- Your line of 11:42 PM MT on the eye: no lamp highlight on the built Sal on the bench today, and why. MEASURED by me: src/scenes/sal/built/wear.ts on agent/scene-sal cf9a052f keeps clay_eye, clay_iris and clay_pupil as the file has them (its KEPT list), and pipeline/blender/sal/sal.json on main has eyeRoughness 0.03. The rest is taken as STATED. The fourteenth builder's order is as M110 has it.
+- r37 and r38 in kit/notes: MEASURED on main 34c4ce23 (267 and 511 lines). Of r37 I have read Parts 2 and 4; of r38 the headings only.
+- The five helpers. For join 35, M106 point 1 holds: one clean whole run alone, and with its naming one line on what the player sees or hears differently. MEASURED by me: agent/core 194d8700 changes 17 files outside kit against its base 1f1bae85, and src/scenes/sal/puppet/pose.ts is not one of them, so cause B of the ease is not in it.
+
+No answer is needed but the work.

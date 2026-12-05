@@ -1,3 +1,476 @@
+# HAND-OVER of src/sound (the sound engine's tenth owner, sound_engine_ten)
+
+Written Dec 2, 2026, 10:30 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
+I started at 9:34 PM MT from `20a8bdc3` (the ninth owner's last commit on `agent/sound-limiter`) and
+`1503a7ad` (on `agent/sound-street`), later merging `origin/main` `a8fecb8b` (Status 51: Join 33
+live) into `agent/sound-limiter` and merging `agent/sound-limiter` into `agent/sound-street`. Nobody
+in the build can hear: nothing here says how anything sounds. Every number is marked MEASURED,
+STATED, or UNKNOWN. Every number of a night or a take states how its lines were timed (`the list
+read` or `silent lengths`, M100). `references/approved/` was never opened or touched. This part
+stands on top; the ninth owner's hand-over and earlier owners' hand-overs follow whole below.
+
+## What is pushed
+
+Two branches. Neither is on `main`: only the lead writes `main`. `agent/sound-street` is NEVER
+merged into `agent/sound-limiter`.
+
+`origin/agent/sound-limiter` (the branch for Call 193, street off):
+
+| Commit | What |
+|---|---|
+| `9dd14b46` | Call 193 fade measurement tool (`src/sound/testing/fadesall.mjs`) and `--stand-up` flag on `nightguard.mjs` and `takepeak.mjs` (ends a night via `player.standUp()` on `endedAt`, prints ending on first line, writes `.standup` suffix) |
+| `84886c76` | Merge of `origin/main` `a8fecb8b` (Status 51: Join 33 live, r40 collar notes) |
+| `16c78ca6` | `src/sound/README.md`: Call 193 `ramp()` mend and measurements, `fadesall.mjs`, `--stand-up` on `nightguard.mjs` and `takepeak.mjs` |
+| Tip (`git log -1 origin/agent/sound-limiter`) | This `HAND-OVER.md` update |
+
+`origin/agent/sound-street` (the side branch, street on; `agent/sound-limiter` merged in):
+
+| Commit | What |
+|---|---|
+| `6729ebb4` | Merge of `agent/sound-limiter` `9dd14b46` into `agent/sound-street` `1503a7ad` (street-on guard seeds 2, 3, 1987 measured on this tree) |
+| Tip (`git log -1 origin/agent/sound-street`) | Merge of `agent/sound-limiter` tip (`16c78ca6` + this `HAND-OVER.md`) into `agent/sound-street` |
+
+## Job 1 — Call 193 fade measurements, before (`3e75656c`) vs after (`c66436f6` / `20a8bdc3`) (ALL MEASURED)
+
+Tool: `node src/sound/testing/fadesall.mjs --tree DIR --label NAME` (1 ms steps, 48 kHz
+`OfflineAudioContext`, room off, guard off; no night, made-up ticks — no line timed from the list or
+silent lengths; voice `A5.16` plays from its file and is cut at 1.0 s). Each straight line is
+counted from exact `startFrame` (first frame differing > 1e-7). Records on disk (not committed):
+`out/work/sound/fadesall.before_3e75656c.json` and `out/work/sound/fadesall.after_20a8bdc3.json`.
+
+| Fade (`ramp()` caller) | Before (`3e75656c`): within 1 dB (or 1%), max err | After (`20a8bdc3`): within 1 dB (or 1%), max err | Steps > 1 dB (or > 1%) after & exact cause |
+|---|---|---|---|
+| Stopped key (50 ms = 3 ticks, 1000 Hz sine, 10 s in, unplaced) | 0/50, 46.2405 dB (ms 0: -46.151 vs -0.087 dB) | 50/50, 0.1678 dB (ms 0..47: 0.000 dB; ms 49: -38.919 vs -38.751 dB) | 0 steps > 1 dB. Tiny 0.168 dB at ms 49 is solely the 1-frame (0.021 ms) `startOffset` because sample 0 of the ramp has gain 1.0. |
+| Stopped key (50 ms = 3 ticks, 1000 Hz sine, 10 s in, placed at RADIO HRTF) | 0/50, 45.9962 dB (ms 0: -2.778 dB; ms 10: -48.037 dB) | 45/50 (ms 0..44 max err 0.4328 dB; ms 45..49 zero) | 5 steps > 1 dB (ms 45..49 all-zero, `firstZero=45`, `startOffset=5.8125 ms` = 279 frames). Cause (MEASURED): HRTF panner adds 5.81 ms latency while `source.stop(now + 0.05)` stops the source at 50.0 ms (`frame 482400`), so HRTF output zeros at `frame 482439` (45 ms after `startFrame`). Proves `ramp()` is exact to 0.000 dB and `fadeshape.mjs` >1 dB steps on music were music + HRTF + whole-ms alignment. |
+| Cut line (`TUNING.lineCutFadeSeconds = 0.06 s` -> `cutFade = 4` ticks = 66.667 ms, 1000 Hz sine, 10 s in, unplaced) | 0/67, 43.9335 dB (ms 0: -43.645 vs -0.065 dB) | 67/67, 0.3454 dB (ms 0..64: 0.000 dB; ms 66: -46.879 vs -46.533 dB) | 0 steps > 1 dB (0.345 dB at ms 66 from 1-frame 0.021 ms `startOffset`). |
+| Cut line (`cutFade = 4` ticks = 66.667 ms, real voice `A5.16` cut at 1.0 s, unplaced) | 0/67, 27.2177 dB (ms 0: -24.120 vs -0.065 dB) | 65/67 (ms 65: -33.742 vs -34.881 dB, +1.139 dB; ms 66: -50.024 vs -46.533 dB, -3.491 dB) | 2 steps > 1 dB (ms 65, 66). Cause (MEASURED): speech envelope variation inside the final 1 ms bins where the linear ramp drops ~12 dB/ms (steady tone is 67/67 within 0.35 dB). |
+| Table's turn under a voice (`turnTable`, `duckSeconds = 0.08 s` = 80 ms, -10 dB, 1000 Hz sine): duck down (10.0 s) | 5/80 (75 > 1 dB), 9.8160 dB (ms 0: -9.853 vs -0.037 dB) | 80/80, 0.0000 dB | 0 steps > 1 dB. |
+| Table's turn under a voice (`turnTable`, 80 ms, -10 -> 0 dB): duck up (11.0 s) | 14/80 (66 > 1 dB), 9.3977 dB (ms 0: -0.485 vs -9.883 dB) | 80/80, 0.0000 dB | 0 steps > 1 dB. |
+| Row setting level (`action: "set"`, `gain: 1 -> 0.25`, `fadeTicks: 18` = 300 ms, 10 s in) | 13/300 (287 > 1 dB), 11.3039 dB (ms 0: -11.315 vs -0.011 dB) | 300/300, 0.0000 dB | 0 steps > 1 dB. |
+| Row setting rate (`action: "set"`, `rate: 1 -> 2` = 1000 -> 2000 Hz, `fadeTicks: 18` = 300 ms, 10 s in) | 0/300 within 1%, 969.36 Hz (96.774%; ms 0: 1971.02 vs 1001.67 Hz) | 300/300 within 1%, 8.44 Hz (0.778%) | 0 steps > 1% (quantized by Web Audio's 128-frame = 2.667 ms k-rate quantum). |
+| One pass of `street.siren_pass` (120 rows: 1 play + 119 `set` rows every 6 ticks, `fadeTicks: 0`, `gain: 1`, `rate: 1`, `[-9,1,5]` to `[7,1,5]`) | peakRmsDb -35.1562 dB | peakRmsDb -35.1562 dB; 0.0000 dB max diff across all 12,000 1-ms steps, 0 steps > 0.01 dB | 0 diff: `street.ts` writes `fadeTicks: 0`, taking `ramp()`'s `else p.setValueAtTime(to, now)` branch. |
+| Master at Sit down (`player.resume()`, `bedFadeSeconds = 0.5 s` = 500 ms, 1000 Hz sine): first Sit down (`t = 0`) | 500/500, 0.1678 dB | 500/500, 0.1678 dB | 0 steps > 1 dB (last event was already at `t = 0`). |
+| Master at Sit down (`player.resume()`, 500 ms): second Sit down (`t = 5.0 s`, after `standUp` at `t = 2.0 s`) | 62/500 (438 > 1 dB), 57.3926 dB (ms 0: -1.358 vs -58.751 dB) | 500/500, 0.1678 dB | 0 steps > 1 dB (0.168 dB at ms 0 from 1-frame 0.021 ms `startOffset`). |
+
+## Jobs 2 & 3 — Guard's three nights on mended `agent/sound-limiter` (street off, `--page`, THE LIST READ, ALL MEASURED)
+
+Compared beside Call 191 (`4f9fd1af` / `c3611e68`). First run: standard ending (`ending: no standUp`,
+`20a8bdc3`). Second run: `--stand-up` (`ending: standUp on tick <endedAt> (as the page ends it)`,
+`9dd14b46`). Lines timed with THE LIST READ (76 of 657 lines timed from `public/audio/manifest.json`)
+in all six runs.
+
+| Seed (street off, THE LIST READ) | Ending | Last tick | Holds | Samples changed | Held ms | Deepest change dB | Holds w/ no voice | Limiter stretches (no voice) | Deepest limiter dB | Over -1 dB before / after | Max over -1 dB after page guard (<= 0.00001 dB?) | Rows / started | Late / not loaded |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 (Call 191 `4f9fd1af`, STATED from nine) | no standUp | 68,407 | 21 | 918 | 711 | -3.050 | 0 | 17 (0) | -3.250 | 956 / 0 | held | 1,892 / 1,581 | 0 / 0 |
+| 2 (mended `20a8bdc3`, MEASURED) | no standUp | 68,407 | 21 | 918 | 711 | -3.050 | 0 | 17 (0) | -3.250 | 956 / 0 | 1.45e-6 dB (held) | 1,892 / 1,581 | 0 / 0 |
+| 2 (`--stand-up`, `9dd14b46`, MEASURED) | standUp on tick 68407 | 68,407 | 21 | 918 | 711 | -3.050 | 0 | 17 (0) | -3.250 | 956 / 0 | 2.91e-7 dB (held) | 1,892 / 1,580 (-1) | 0 / 0 |
+| 3 (Call 191 `4f9fd1af`, STATED from nine) | no standUp | 97,198 | 24 | 944 | 656 | -2.723 | 0 | 20 (0) | -2.923 | 1,001 / 0 | held | 2,709 / 2,278 | 0 / 0 |
+| 3 (mended `20a8bdc3`, MEASURED) | no standUp | 97,198 | 24 | 944 | 656 | -2.723 | 0 | 20 (0) | -2.923 | 1,001 / 0 | 1.45e-6 dB (held) | 2,709 / 2,278 | 0 / 0 |
+| 3 (`--stand-up`, `9dd14b46`, MEASURED) | standUp on tick 97198 | 97,198 | 24 | 944 | 656 | -2.723 | 0 | 20 (0) | -2.923 | 1,001 / 0 | 2.91e-7 dB (held) | 2,709 / 2,276 (-2) | 0 / 0 |
+| 1987 (Call 191 `4f9fd1af`, STATED from nine) | no standUp | 115,189 | 25 | 1,207 | 934 | -2.696 | 0 | 22 (0) | -2.896 | 1,244 / 0 | held | 3,275 / 2,729 | 0 / 0 |
+| 1987 (mended `20a8bdc3`, MEASURED) | no standUp | 115,189 | 25 | 1,207 | 934 | -2.696 | 0 | 22 (0) | -2.896 | 1,244 / 0 | 2.91e-7 dB (held) | 3,275 / 2,729 | 0 / 0 |
+| 1987 (`--stand-up`, `9dd14b46`, MEASURED) | standUp on tick 115189 | 115,189 | 25 | 1,207 | 934 | -2.696 | 0 | 22 (0) | -2.896 | 1,244 / 0 | 1.45e-6 dB (held) | 3,275 / 2,727 (-2) | 0 / 0 |
+
+Result (MEASURED): ZERO numbers moved between Call 191 (`4f9fd1af`) and mended `agent/sound-limiter`
+(`20a8bdc3`). With `--stand-up`, every guard and limiter number is identical; only `started` drops by
+1–2 rows that fall in the 2-second tail after `endedAt`. Zero late rows and zero not-loaded rows in
+all six runs.
+
+## Job 4 — Mended `agent/sound-street` (street on, `--page`, THE LIST READ, ALL MEASURED)
+
+Measured on `agent/sound-street` `6729ebb4` (after merging `agent/sound-limiter` `9dd14b46` into
+`1503a7ad`). `npx tsc --noEmit`: exit 0. `npx vitest run tests/livesound`: 27 files, 318 passed,
+0 failed (67.44 s). `sound:played -- --check` (88 rows, 22 played today, 66 planned RULED, 0 UNKNOWN,
+202 files read), `sound:ranked -- --check`, `sound:dealmark -- --check`: all exit 0.
+
+| Seed (street on, THE LIST READ, `no standUp`) | Last tick | Holds | Samples changed | Held ms | Deepest change dB | Holds w/ no voice | Limiter stretches (no voice) | Deepest limiter dB | Over -1 dB before / after | Max over -1 dB after page guard (<= 0.00001 dB?) | Rows / started | Late / not loaded |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 (mended `6729ebb4`, MEASURED) | 68,427 | 22 | 922 | 749 | -2.690 | 0 | 18 (0) | -2.890 | 960 / 0 | 2.91e-7 dB (held) | 2,454 / 1,588 | 0 / 0 |
+| 3 (mended `6729ebb4`, MEASURED) | 97,825 | 21 | 918 | 725 | -2.641 | 0 | 18 (0) | -2.841 | 950 / 0 | 2.91e-7 dB (held) | 3,603 / 2,293 | 0 / 0 |
+| 1987 (mended `6729ebb4`, MEASURED) | 115,189 | 25 | 1,207 | 934 | -2.696 | 0 | 22 (0) | -2.896 | 1,244 / 0 | 1.45e-6 dB (held) | 4,159 / 2,740 | 0 / 0 |
+
+Result (MEASURED): Every guard and limiter count matches `sound_engine_nine`'s street-on table
+(`14af2d3c`, THE LIST READ) to every digit. Zero late rows, zero not-loaded rows, zero holds with no
+voice, 0 samples over -1 dB after the limiter, and max sample over -1 dB after the page's guard
+`<= 1.45e-6 dB` (`<= 0.00001 dB`, held).
+
+## Job 5 — Clean whole `npx vitest run` on `agent/sound-limiter` tip (`16c78ca6`, ALONE, MEASURED)
+
+- `npx tsc --noEmit`: exit 0.
+- `sound:played -- --check` (88 rows, 19 played today, 69 planned RULED, 0 UNKNOWN, 194 files read),
+  `sound:ranked -- --check`, `sound:dealmark -- --check`: all exit 0.
+- `npx vitest run` (alone, no other vitest or browser running, `891.36 s` = 14.9 min):
+  - **Test Files**: `176 passed | 3 skipped (179)`, `0 failed`.
+  - **Tests**: `1,863 passed | 38 skipped (1,901)`, `0 failed`.
+  - **3 skipped files (1 skipped test each, all due to no built Blender/Sal GLB assets on this machine)**:
+    - `tests/scene.sal.played.test.ts` (1 skipped: no `out/work/sal/sal-body.film.glb`)
+    - `tests/scene.sal.loading.test.ts` (1 skipped: no built files of Sal)
+    - `tests/scene.sal.places.test.ts` (1 skipped: no built files of Sal)
+  - **5 partially skipped files (35 skipped tests total, all due to no built Blender/Sal/ICT-FaceKit/dictionary assets on this machine)**:
+    - `tests/faces.body.sal.test.ts` (8 skipped: film + rough Sal body GLBs)
+    - `tests/faces.head.test.ts` (8 skipped: film + rough Sal head GLBs)
+    - `tests/scene.sal.joined.test.ts` (13 skipped: film + rough Sal body/head GLBs)
+    - `tests/pipeline-faces.test.ts` (2 skipped: pinned dictionary + Sal head)
+    - `tests/look.winding.test.ts` (4 skipped: film + rough Sal head GLBs)
+
+---
+
+# HAND-OVER of src/sound (the sound engine's ninth owner, sound_engine_nine)
+
+Written Dec 2, 2026, 9:00 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
+I started at 7:50 PM MT from e6168aac (the eighth owner's last commit on the branch), with main
+8f7245d7 merged first. Nobody in the build can hear: nothing here says how anything sounds. Every
+number is marked MEASURED (I ran it and read it), STATED (someone else said it, or it follows from
+reading code and was not run) or UNKNOWN. EVERY NUMBER OF A NIGHT OR A TAKE SAYS HOW ITS LINES WERE
+TIMED: THE LIST READ, OR SILENT LENGTHS (the manager's call M100). This part is new and stands on
+top. The eighth owner's hand-over follows it whole under its own title, then the seventh's and the
+sixth's; where they differ, the upper part is the newer. `HANDOVER.md` beside this file is a
+one-line pointer to this file; leave it.
+
+## What is pushed
+
+Two branches. Neither is on `main`: only the lead writes `main`.
+
+`origin/agent/sound-limiter` (the branch that is joined). Read `git log -1 origin/agent/sound-limiter`
+for the last hash (this file's commit).
+
+| Commit | What |
+|---|---|
+| 6a18b01a | Merge of `origin/main` 8f7245d7 |
+| c31e50e6 | THE LIST READ IN NODE (M100): `testing/listread.ts` (`readTheList()`, `silentLengths()`); `sound:nightguard` reads the list by default and takes `--silent-lengths`; `tests/livesound.listread.test.ts`. PUSHED at 7:58 PM MT |
+| c3611e68 | CALL 191 (M101), THE RADIO'S FIRST ROW: `system.ts`, `const into = Math.max(0, tick - world.room.radio.since);`. Before, the first row started at twice the room's place in the piece. `player.ts` keeps the late rows by name (`stats().lateRows`); `nightguard.mjs` names every row late or not loaded and holds "no sample over the line by more than 0.00001 dB" (`page.overHeld`); `tests/livesound.radiofirst.test.ts` (4 tests, 201 seeds) |
+| 4f9fd1af | `tools/radiosampler.mjs` line 107 and `tests/tools.radiosampler.test.ts` lines 87, 88, 92: the room's `since` said as the room says it (the lead's leave of 8:14 PM MT for these two files and nothing more). PUSHED at 8:16 PM MT. JOIN 33 IS THESE COMMITS, in this order, and nothing of the street |
+| 2d27c745 | JOB 3 (M100): `sound:dealtable` reads the list by default and takes `--silent-lengths`; new `testing/taketimed.mjs`; `takepeak.mjs`, `peakplaces.mjs`, `drawdiff.mjs` print first how the take they read was timed and write it in their records |
+| f1e57da3 | README.md: "Every tool of this folder: what it runs, and how its lines are timed today" (one table). One line at the head of each table that is not made again: 1 in README.md, 14 in this file (in the older owners' parts below; no number of them is changed) |
+| 24797439 | `DEALT.md` and `dealt/*.json` made again on f1e57da3 with the list read. PUSHED at 8:23 PM MT |
+| 10e73aba | `testing/nightend.mjs` and `standUpAtTick` in `testing/offline.ts` (the tool of the stand-up's measure; nothing that plays), one row in README.md. Committed AFTER the whole run |
+| after the hand-over mail | `testing/fadeshape.mjs` (one stopped key's fade, measured; a tool, nothing that plays), one row in README.md, the part "After the hand-over mail" below |
+| 3e75656c, c66436f6 | Merge of `origin/main` f2ad87be (kit texts); CALL 193: `ramp()` mended in `player.ts`, `tests/livesound.fadestart.test.ts` (the part "Call 193" below) |
+| the last one | This file |
+
+`origin/agent/sound-street` (THE SIDE BRANCH: never merged into `agent/sound-limiter`, never joined).
+It starts from `origin/agent/core-street` e5a7c725 (50d82484 merged in before the push) and has `agent/sound-limiter` merged in.
+
+| Commit | What |
+|---|---|
+| da05446f | Merge of `agent/sound-limiter` 24797439 into `origin/agent/core-street` e5a7c725 |
+| 2382e100 | The three rows of the street leave `plan.json` (69 entries to 66); `npm run sound:played` wrote PLAYED.md (played 19 to 22, planned 69 to 66); two tests mended to what is true with the street on (below) |
+| 14af2d3c | Two tools that read and change nothing: `testing/nightend.mjs` (a night's last seconds rendered two ways; a new option `standUpAtTick` of `renderTake` in `testing/offline.ts`) and `testing/sirencount.mjs` (the sirens of many nights) |
+| c4af0d0c | Merge of `origin/agent/core-street` 50d82484 (it adds only `src/core/HANDOVER.md`). PUSHED at 8:41 PM MT |
+| f81d86eb | Merge of `agent/sound-limiter` 559b2383 (the tool of the stand-up's measure on the joined branch, and this file as it stood then). MEASURED on it: tsc 0; `npx vitest run tests/livesound` 26 files, 314 passed; the three `--check` exit 0. PUSHED at 9:01 PM MT. It is the side branch's tip; this row was written after it, so the side branch's copy of this file lacks it |
+
+## Call 191: the radio's first row (all MEASURED, the list read, street off)
+
+The room's place in the piece on the first tick, and the first row's place, before the mend: seed 2
+2,019 and 4,038 ticks; seed 3 1,390 and 2,780; seed 1987 5,243 and 10,486. After: equal, each seed.
+The three nights' guard before and after (`npm run sound:nightguard -- --seeds N --page`):
+
+| seed, the list read, street off | holds | samples | ms | deepest change dB | over -1 dB before the limiter, after | stretches, with no voice | the limiter's deepest dB | rows, started | late rows |
+|---|---|---|---|---|---|---|---|---|---|
+| 2, before (c31e50e6) | 19 | 908 | 674 | -3.050 | 947, 0 | 16, 0 | -3.250 | 1,892, 1,581 | 0 |
+| 2, after (c3611e68) | 21 | 918 | 711 | -3.050 | 956, 0 | 17, 0 | -3.250 | 1,892, 1,581 | 0 |
+| 3, before | 24 | 946 | 656 | -2.723 | 1,007, 0 | 20, 0 | -2.923 | 2,709, 2,278 | 0 |
+| 3, after | 24 | 944 | 656 | -2.723 | 1,001, 0 | 20, 0 | -2.923 | 2,709, 2,278 | 0 |
+| 1987, before (the lead's record) | 25 | 1,207 | 934 | -2.696 | 1,244, 0 | 22, 0 | -2.896 | 3,275, 2,728 | 1 |
+| 1987, after | 25 | 1,207 | 934 | -2.696 | 1,244, 0 | 22, 0 | -2.896 | 3,275, 2,729 | 0 |
+
+The nights end in ticks 68,407 / 97,198 / 115,189 before and after. No sample over the line by
+more than 0.00001 dB in any of them. Takes of the page (`npm run take`, the list read) moved by one
+row each (`sound[4].offsetTicks`): review.hand seed 27, hand.whole seed 1987.
+
+## Job 3: every tool says how its lines were timed
+
+The table is in README.md. `DEALT.md` made again with the list read: no count moved; only ticks of
+cards (hand.whole seed 2: the 7 drawn cards 46 ticks later; review.hand seed 27: the 20 dealt cards
+8 ticks later, the 7 drawn cards 44 ticks later). The old records (silent lengths, tree cb4ce944)
+are in git at 89ef5797.
+
+`tests/livesound.deal.test.ts`, one line mended: it held `| made.up, seed 2 | abc1234 | 26 | 26 |`;
+it holds `| made.up, seed 2 | the list read (76 of 657 lines timed from the list) | abc1234 | 26 | 26 |`
+and a line for a record with no word in it (silent lengths). The check `| 26 | 25 | NO |` is kept.
+
+## Job 4: the street's side branch (all MEASURED on `agent/sound-street`, tree 14af2d3c, street on)
+
+THE MENDED TESTS, side branch only. `tests/livesound.played.test.ts` held 69 entries, 68 by B234,
+ten entries with the lead's words, and the three of the street as the room's in Phase 4; it holds
+66, 65 by B234, seven, and for each of the three no entry, the cell "plays today" and a line of
+`src/scenes/room/street.ts`. `tests/livesound.listread.test.ts` held seed 2 ending in tick 68,407
+with 1,892 rows (the list read) and 67,059 with 1,869 (silent lengths); it holds 68,427 with 2,454
+and 67,079 with 2,431. On `agent/sound-limiter` neither test is touched.
+
+(a) The three nights' guard with the street on, `npm run sound:nightguard -- --seeds N --page --keep-take`,
+and the same with `--silent-lengths`. Each cell: THE LIST READ / SILENT LENGTHS.
+
+| street on | seed 2 | seed 3 | seed 1987 |
+|---|---|---|---|
+| last tick | 68,427 / 67,079 | 97,825 / 96,875 | 115,189 / 113,921 |
+| rows | 2,454 / 2,431 | 3,603 / 3,590 | 4,159 / 4,142 |
+| started | 1,588 / 1,569 | 2,293 / 2,281 | 2,740 / 2,724 |
+| holds | 22 / 24 | 21 / 21 | 25 / 25 |
+| samples | 922 / 910 | 918 / 901 | 1,207 / 1,197 |
+| ms | 749 / 757 | 725 / 652 | 934 / 984 |
+| deepest change, dB | -2.690 / -2.800 | -2.641 / -2.722 | -2.696 / -2.833 |
+| holds with no voice | 0 / 0 | 0 / 0 | 0 / 0 |
+| over -1 dB before the limiter, after | 960, 0 / 961, 0 | 950, 0 / 933, 0 | 1,244, 0 / 1,238, 0 |
+| stretches, with no voice | 18, 0 / 20, 0 | 18, 0 / 18, 0 | 22, 0 / 21, 0 |
+| the limiter's deepest, dB | -2.890 / -3.000 | -2.841 / -2.922 | -2.896 / -3.033 |
+| rows late, not loaded | 0, 0 / 0, 0 | 0, 0 / 0, 0 | 0, 0 / 0, 0 |
+| largest sample over the line, dB | 2.91e-7 / 2.91e-7 | 1.45e-6 / 1.45e-6 | 1.45e-6 / 8.72e-7 |
+
+No sample over the line by more than 0.00001 dB in any of the six. M41's mark: no deepest change
+over 5 dB, no hold with no voice. Holds with a row of the street sounding in them: 0 / 0, 0 / 0,
+1 / 0. With the list read the last ticks equal the engine's tenth owner's 68,427 / 97,825 / 115,189
+(STATED by him). With the street off and the list read (the table of call 191 above) the nights end
+in 68,407 / 97,198 / 115,189.
+
+(b) The street's rows of each night, from the kept takes. THE LIST READ / SILENT LENGTHS.
+
+| street on | seed 2 | seed 3 | seed 1987 |
+|---|---|---|---|
+| `street.siren_pass` starts, ticks | 32,044 and 67,800 / 31,318 and 66,452 | 22,121 and 65,935 / 21,929 and 64,971 | 38,722 and 75,982 / 38,108 and 74,967 |
+| `street.car_pass` starts | 4 / 4 | 8 / 8 | 8 / 8 |
+| `street.horn_far` starts | 0 / 0 | 1 / 1 (tick 84,762) | 1 / 1 (tick 85,442) |
+
+Each siren also writes 119 rows that move it and each car 79. Seed 2's four cars start on the same
+ticks both ways (16,187, 27,863, 38,371, 50,869).
+
+(c) Seed 2 ends inside its second siren. `node src/sound/testing/nightend.mjs` on the kept take, THE
+LIST READ. The level of a step is the root mean square of both sides, in dB against full scale.
+
+- The night's last tick is 68,427; the second siren starts on tick 67,800 and its file lasts 12 s:
+  the end is 627 ticks = 10.450 s into it. Its last place: [6.393, 1, 5], written on tick 68,424.
+- The last 2 s before the night's end: -33.27 dB; the 10 ms steps run from -40.34 to -28.98 dB.
+- AS THE TOOLS RENDER IT: nobody stands up. `renderTake` never calls `standUp`. The render goes on
+  3,000.0 ms after the night's end and stops with the sound standing (last step -33.16 dB). So a
+  night that ends by the player standing up is NOT rendered as the page ends it.
+- AS THE PAGE ENDS IT (`standUpAtTick`, which calls `player.standUp()`): the step 0 to 10 ms holds
+  -34.05 dB, the next -99.91 dB, then -121.88, -124.81, -131.38, -145.40; every sample is 0 from
+  60 ms on.
+
+THE FINDING (MEASURED at 1 ms steps on the page's take review.hand seed 27, the list read STATED,
+160.0 s long: `node src/sound/testing/nightend.mjs --take <take> --step 1 --last 0.2`): for 9 ms
+after the stand-up nothing moves; then the level falls to 71 to 74 dB under the render with nobody
+standing up inside about one millisecond, sinks on, and every sample is 0 from 62 ms. It does not
+fall along a 0.05 s line from where it stood. WHY, STATED from the code and the Web Audio rule and
+not proven by a test of its own: `ramp()` in `player.ts` calls `cancelAndHoldAtTime(now)` and then
+`linearRampToValueAtTime`. With no later event on the gain the hold adds no event, so the line runs
+from the gain's LAST event (the master's fade-in at the night's start) to now + 0.05 s; at `now` it
+already stands at 0.05 / (now + 0.05 - 0.5) of the level: -70.1 dB for 160 s and -87.2 dB for
+1,140 s. The measured falls agree to about 1 dB. The 9 ms: UNKNOWN. The same `ramp()` serves a cut
+line and a stopped key (line 482), the table's duck (428 to 429), a row that sets level and rate
+(630 to 631, every move of the street's siren and cars) and the master's fade-in (689): STATED from
+the code, NOT measured. Nothing is changed: the lead's rule was "change no number of the mix and
+nothing that plays". Told to the lead at 8:36 PM MT with the exact request.
+
+(d) The sirens of a night counted over more seeds (the manager's call M88), street on,
+`node src/sound/testing/sirencount.mjs --from 21 --to 60` and the same with `--silent-lengths`. Both
+were stopped by their process numbers at 10 min 01 s of machine time each, so the tool wrote no
+record; the counts are read from its printed lines (`out/work/logs/sirencount.*.log`).
+
+| street on | nights | no siren | one | two |
+|---|---|---|---|---|
+| the list read, seeds 21 to 55 | 35 | 6 | 23 | 6 |
+| silent lengths, seeds 21 to 55 | 35 | 6 | 23 | 6 |
+| silent lengths, seeds 21 to 56 | 36 | 6 | 24 | 6 |
+| the engine's tenth owner, seeds 1 to 20 (STATED) | 20 | 0 | 8 | 12 |
+| the room's 300 Node nights, silent lengths (STATED) | 300 | 30 | 165 | 105 |
+
+Seed by seed the count is the same both ways for all 35 seeds. No siren: seeds 21, 26, 27, 35, 45,
+55. Two: 23, 24, 33, 34, 43, 47. Why my shares (17 %, 66 %, 17 %) differ from the room's (10 %,
+55 %, 35 %) and the engine owner's (0 %, 40 %, 60 %): UNKNOWN.
+
+## Job 5: the whole `npx vitest run`, once, alone (MEASURED)
+
+On `agent/sound-limiter` 24797439, started 8:43:17 PM MT with nothing else running, ended 8:57:40 PM:
+178 files: 175 passed, 3 skipped, 0 failed. 1,897 tests: 1,859 passed, 38 skipped, 0 failed.
+861.68 s (14.4 min). Two short reads of records (under 2 s each) ran beside its first minutes.
+
+AGAINST THE LEAD'S COUNT FOR `main` 8f7245d7 (STATED by him: 176 files, 173 passed, 3 skipped;
+1,887 tests, 1,850 passed, 37 skipped): 2 files more (`tests/livesound.listread.test.ts`, 5 tests;
+`tests/livesound.radiofirst.test.ts`, 4 tests) and 1 test more in `tests/livesound.player.test.ts`:
+10 tests more, all 10 passed. Passed is 9 more and skipped 1 more, so one test that he counts as
+passed is skipped here. Which one: UNKNOWN (I did not run `main`).
+
+THE SKIPPED, by name: whole files `tests/faces.body.sal.test.ts` (8 tests), `tests/faces.head.test.ts`
+(8), `tests/look.winding.test.ts` (4); in part `tests/scene.sal.joined.test.ts` (13 of 14),
+`tests/pipeline-faces.test.ts` (2 of 13), `tests/scene.sal.played.test.ts` (1 of 7),
+`tests/scene.sal.loading.test.ts` (1 of 7), `tests/scene.sal.places.test.ts` (1 of 2). Sum 38.
+
+AFTER THE WHOLE RUN the branch gained two commits. 10e73aba: `testing/nightend.mjs` and the option `standUpAtTick` of `renderTake` in
+`testing/offline.ts` (tools only; the same bytes as on the side branch), and one row in README.md's table
+of tools. Then this file. MEASURED on 10e73aba at 8:59 PM MT: `npx tsc --noEmit` exit 0; `npx vitest run tests/livesound`
+26 files, 314 tests passed, 0 failed, 48 s; the three `--check` exit 0; `references/approved` untouched;
+`origin/main` still 8f7245d7. `nightend.mjs` on review.hand seed 27 gave on this tree the numbers it
+gave on the side branch (step 9: -83.62 dB, step 10: -105.03 dB), 30 s alone.
+
+## Call 193: the fades are mended (9:23 to 9:29 PM MT; the lead's grant, the manager's M104 point 3)
+
+PUSHED: c66436f6 on `agent/sound-limiter` (on the merge 3e75656c of `origin/main` f2ad87be, kit
+texts). `src/sound/player.ts`, `ramp()`: the player keeps for each level the line it last wrote
+(from, to, start, end), works out the level standing now from it, and on BOTH roads writes that
+level at `now` before the new line. No number of the mix or of the tuning moved; the stand-up's
+length is 0.05 s. New `tests/livesound.fadestart.test.ts`: 4 tests, two on each road (the made-up
+audio is given `cancelAndHoldAtTime` in the test): the stand-up after 160 s, and a stand-up a quarter
+of the way through the opening. MEASURED: on the code before the mend 3 of the 4 fail (both on the
+road with `cancelAndHoldAtTime`, and the second on the other road); after it 4 pass. No older test
+was mended. Before the push: tsc 0; `npx vitest run tests/livesound` 27 files, 318 passed, 55 s; the
+three `--check` exit 0; `references/approved` clean.
+
+BEFORE AND AFTER (all MEASURED, 1 ms steps; each number is the render with the fade against the
+render without it, in dB; "the line" is a straight line over the fade):
+
+| What | How its lines were timed | Before | After |
+|---|---|---|---|
+| The stand-up, review.hand seed 27, 160.0 s (`nightend.mjs --step 1 --last 0.2`) | the list read (STATED by the take) | step 9 ms -83.62 dB, step 10 ms -105.03 dB (levels, not against) | 48 of 50 steps within 0.54 dB of the line (9 ms: -0.06 against -0.09; 34 ms: -6.19 against -6.20; 55 ms: -22.56 against -23.10); the last two: 57 ms -29.08 against -30.46, 58 ms -42.67 against -40.00; under -90 dB from 59 ms, every sample 0 from 64 ms |
+| A stopped key after 1 s (`fadeshape.mjs --guard no --room no --stop 60`) | no line of a man in it | 12 ms into the fade -28.53 | 11 ms in -1.92 against -2.27; 14 of 50 steps over 1 dB from the line, the largest +9.57 at 49 ms in |
+| after 10 s (`--stop 600`) | the same | -48.25 | 10 ms in -1.98 against -2.05; 6 of 50 over 1 dB, the largest -4.80 at 48 ms in |
+| after 60 s (`--stop 3600`) | the same | -64.27 (11 ms in) | 11 ms in -2.06 against -2.27; 12 of 50 over 1 dB, the largest +10.86 at 49 ms in |
+| The static's 18 ticks = 300 ms (`--id bed.radio_static --kind sound --fade 18 --stop 600`) | the same | 12 ms in -31.07 against -0.37 | 294 of 300 steps within 0.72 dB of the line (10 ms in -0.34 against -0.31; 60 ms in -1.99 against -1.96); the last 6 (294 to 299 ms in) off by -1.12 to -6.10 |
+| The 10 s key with the guard and the room on, as the page has them | the same | 38 ms after the tick -27.39 | first moved step 35 ms after the tick; 9 ms in -1.78 against -1.83; 10 of 50 over 1 dB, the largest +15.83 at 49 ms in |
+
+THE MANAGER'S MARK (within 1 dB of the line at every step read) IS NOT MET AT EVERY STEP, and here
+is each number's cause as far as it is known. STATED, not proved: (1) at the line's last
+milliseconds it falls 4 to 10 dB in one step, and `fadeshape.mjs` counts its line from the first
+step that moved by 0.01 dB, a whole millisecond, so half a millisecond of error is worth several dB
+there (the static: only its last 6 steps; the stand-up: only its last 2); (2) a placed sound goes
+through the head's table, which spreads each sample over some milliseconds, and the piece of music
+changes fast, so one 1 ms step of one render against the other is not the level alone (the stopped
+key's steps before the last 5 ms, from -1.21 to +3.33 dB off); (3) with the room on, the room after the sound stands
+over the line near its end. The static, a steady sound, holds the line; the master, which has no
+table after it, holds the line. A sharper measure for the key: a steady made-up tone in place of the
+music, and the line counted from the sample the fade starts on. NOT DONE.
+
+NOT MEASURED, FOR `sound_engine_ten` (call 193 point 3, the four that are left): a cut line; the
+table's turn under a voice; a row that sets level and rate (one pass of a siren, on the side
+branch); the master at Sit down (the opening, `bedFadeSeconds` 0.5). NOT DONE, point 4: the guard's
+three nights with `--page` after the mend (seeds 2, 3, 1987, the list read) beside call 191's table,
+and once more ended as the page ends it (a flag that hands `standUpAtTick` to `renderTake`; the
+first line says which ending). DONE AT 9:30 PM MT, on the lead's word: the side branch holds the mend. `origin/agent/sound-street`
+= 1503a7ad, the merge of `agent/sound-limiter` c5954aef into it (never the other way). MEASURED on
+it: tsc 0; `npx vitest run tests/livesound` 27 files, 318 passed, 50 s; the three `--check` exit 0.
+NOT DONE: README.md says nothing of call 193 yet.
+
+M104 point 4, the sirens' count of 35 nights (`sirencount.mjs`): the player's hands were played by
+the engine's own autoplay: `sirenNight` of `src/capture/testing/sirens.ts` calls
+`startNight({ preset: "night.first", seed, mode: "capture", autoplay: true })` (STATED, read in the
+code; not the driver of a browser, not a script of mine). It ran on the side branch, tree 14af2d3c;
+the merge c4af0d0c came near its end and moved only `src/core/HANDOVER.md`. Whether the run ended
+before that merge: UNKNOWN.
+
+## After the hand-over mail: one stopped key's fade (MEASURED, 9:04 to 9:08 PM MT)
+
+`node src/sound/testing/fadeshape.mjs --guard no --room no --stop N` (5 s each; a new tool that
+changes nothing and plays nothing). A made-up take of two rows: `radio.last_kiss_goodnight` played
+under a key on tick 0 at the radio's place, and the row that stops that key on tick N with a fade of
+3 ticks = 50.0 ms. Rendered twice, with the stop row and without it; each number is the stopped
+render against the other in the same 1 ms step, in dB. No line of a man is in the take: nothing in it
+is timed by the list or by silent lengths. Guard off and room off, so that what is left is the sound
+itself. "A straight line" is counted from the first step that moved.
+
+| The sound played before the stop | First step that moved, after the stop's tick | 5 ms later | 9 ms later | 12 ms later | 24 ms later | First step with every sample 0 |
+|---|---|---|---|---|---|---|
+| 1 s (`--stop 60`) | 24 ms | -24.38 dB | -28.08 dB | -28.53 dB | -31.59 dB | 86 ms |
+| 10 s (`--stop 600`) | 24 ms | -30.34 dB | -46.02 dB | -48.25 dB | -50.94 dB | 86 ms |
+| 60 s (`--stop 3600`) | 25 ms | -23.87 dB (4 ms later) | -52.95 dB (8 ms later) | -64.27 dB (11 ms later) | -66.83 dB (23 ms later) | 86 ms |
+| a straight line over 50 ms would give (STATED, arithmetic) | | -1.01 dB | -1.83 dB | -2.50 dB | -5.85 dB | 50 ms after the first |
+
+The longer the sound has played, the deeper the fall: the same shape as the stand-up's. STATED, by
+the same reading of `ramp()`: the line runs from the gain's last event (the sound's start) to the
+fade's end, so 12 ms into a 50 ms fade the gain is 38 / (1,000 x seconds played + 50): -28.83 dB
+after 1 s, -48.45 dB after 10 s, -63.97 dB after 60 s (11 ms in: -63.75 dB). MEASURED beside it:
+-28.53, -48.25, -64.27 dB. Differences 0.30, 0.20 and 0.52 dB.
+
+With the guard and the room on, as the page has them (`node src/sound/testing/fadeshape.mjs`, the
+10 s case): the first moved step is 28 ms after the stop's tick; 36 ms: -4.42 dB, 37 ms: -12.32 dB,
+38 ms: -27.39 dB; from 39 ms to 109 ms the stopped render stands between -12.38 and -41.47 dB under
+the other and no step is all zeros in the 110 ms read. What that later part is made of (the room
+after the sound, or more): UNKNOWN, not taken apart.
+
+In a real take this is the radio's own stop row (review.hand seed 27, tick 9,864, `fadeTicks` 3) and
+the static's (tick 10,055, `fadeTicks` 18). NOT measured: the fade of 18 ticks, a cut line, the
+table's duck, a row that sets a level, the master's second fade-in. Nothing that plays is changed.
+Records: `out/work/sound/fadeshape.*.json` (not in git).
+
+## What is not done
+
+- (Written before call 193; the fall IS mended now, see "Call 193".) THE STAND-UP'S FALL IS NOT MENDED (job 4 (c), the finding). It is `player.ts`, so it is this
+  folder's, but it moves what plays and the lead's rule for this sitting was to change nothing that
+  plays. It waits for his word. Of the other fades that go through `ramp()`, one is measured after
+  the hand-over mail (a stopped key, the part above); the rest are NOT measured.
+- THE TOOLS DO NOT RENDER A STAND-UP. `sound:nightguard`, `sound:takepeak` and `sound:peakplaces`
+  render a take to its last tick and one second more with the sound standing. Only
+  `testing/nightend.mjs` renders the page's ending.
+- (d) stopped at seed 55 (the list read) and 56 (silent lengths), not 60: the 20 machine minutes
+  were used. `sirencount.mjs` writes its record only at its end, so a stopped run leaves none.
+- `nightend.mjs`, `fadeshape.mjs` and `sirencount.mjs` have no test, and README.md's table of tools does not name
+  `sirencount.mjs` (it lives on the side branch only).
+- The records of the nights are in `out/work/` of my sandbox, which git does not keep: the six
+  guard records and the kept takes of the street, the before and after records of call 191. Every
+  one is made again by the command beside its table.
+- NOT READ by me: `sound/SOUNDS.md`, the addenda 005, 010, 011, 012, `kit/shared/quality-bar.md`.
+  Read in part: addendum 014, this folder's README.md.
+- The lengths of the four radio pieces in the config and in the list differ by up to 0.049 s
+  (MEASURED; told to the lead; neither file is mine; nothing changed).
+
+## Every command, with its minutes (MEASURED on this machine: 4 cores, 7 GB)
+
+| Command | Time |
+|---|---|
+| `npx tsc --noEmit` | 14 to 30 s |
+| `npx vitest run tests/livesound` (26 files, 314 tests) | 50 to 65 s |
+| `npm run sound:nightguard -- --seeds 2 --page` (the list read, street off) | 191 to 195 s |
+| the same, seed 3 | 270 to 329 s |
+| the same, seed 1987 | 310 to 377 s |
+| the same on the side branch (street on, the list read): seed 2; seeds 3 and 1987 side by side with other work | 196 s; 412 s and 461 s |
+| the same with `--silent-lengths` (street on): seeds 2, 3, 1987 | 182 s, 283 s, 323 s |
+| `npm run sound:nightguard -- --seeds 2 --take-only` | 13 s |
+| `npm run sound:dealtable -- --preset hand.whole --seed 2 --keep` | 34 s |
+| `npm run sound:dealtable -- --preset review.hand --seed 27 --keep` | 5 s |
+| `npm run take -- --preset review.hand --seed 27` | 22 to 46 s |
+| `node src/sound/testing/sirencount.mjs --from A --to B` (side branch) | about 17 s of machine time a night with other work running; the engine owner STATES 2.6 min for 20 nights alone |
+| `node src/sound/testing/nightend.mjs` (seed 2's night, on the side branch) | 140 s with two guards running; `--take review.hand.s27.take.json --step 1 --last 0.2`: 49 s |
+| the whole `npx vitest run`, alone | 861.68 s (14.4 min) |
+
+A WARNING, MEASURED: three renders of a night at once take all 7 GB (each browser 2.5 to 2.7 GB) and
+the machine stops answering. Run two at the most. Two nights in one process cannot be timed two ways:
+the page's `sound` keeps its list, so the list read and silent lengths need a process each.
+
+## The exact next steps for a fresh owner
+
+1. Read the lead's answer on `ramp()` (my mail of 8:36 PM MT). If he rules the mend: in `player.ts`,
+   `ramp()`, after `p.cancelAndHoldAtTime(now)` write the gain's own value at `now`
+   (`p.setValueAtTime(<the value it holds>, now)`), so the line starts at `now`. BEFORE and AFTER,
+   measure: `node src/sound/testing/nightend.mjs --take out/work/takes/review.hand.s27.take.json --step 1 --last 0.2`
+   (49 s; make the take first with `npm run take -- --preset review.hand --seed 27`). Before: step 9
+   holds -83.62 dB and step 10 -105.03 dB. Then the three nights' guard again
+   (`npm run sound:nightguard -- --seeds 2 --page`, then 3, then 1987; two at once at the most) and
+   say every number that moved beside the table of call 191 above. The made-up audio of the tests
+   (`testing/fake-audio.ts`) has no `cancelAndHoldAtTime`, so the tests take the other road of
+   `ramp()` and do not see this: give the made-up audio that function in one test and hold the line's
+   start there.
+2. Measure the other fades of `ramp()` before saying anything of them: a cut line (line 482,
+   `lineCutFadeSeconds` 0.06), a stopped key (`stopFadeSeconds` 0.05), the table's duck (428 to
+   429), a row that sets a level (630 to 631). `testing/mouthguard.mjs` plays one line alone; a
+   made-up take of two rows (a play, then a stop of its key) through `renderTake` and `chunk` reads
+   the fall at 1 ms steps the same way `nightend.mjs` does.
+3. If the lead wants the nights rendered as the page ends them: give `nightguard.mjs` and
+   `takepeak.mjs` a flag that hands `standUpAtTick` to `renderTake`. Say in the first line which
+   ending was rendered.
+4. THE STREET. The side branch `agent/sound-street` is never merged into `agent/sound-limiter`. When
+   the lead joins the street into `main`, the tree needs what commit 2382e100 holds: the three
+   entries out of `plan.json`, PLAYED.md written by `npm run sound:played`, and the two tests' lines.
+   Before any push of the side branch: `git fetch origin`, merge `origin/agent/core-street` and
+   `agent/sound-limiter` into it (`git merge --no-ff -m ... -m "Co-authored-by: ..."`), `npx tsc --noEmit`,
+   `npx vitest run tests/livesound`, the three `--check`.
+5. M88: to count more seeds, `node src/sound/testing/sirencount.mjs --from 56 --to 120` on the side
+   branch, and the same with `--silent-lengths`, in two shells (about 17 s of machine time a night).
+   Let it end by itself so it writes its record.
+6. Every number of a night or a take says "the list read" or "silent lengths". A new tool that makes
+   a night in Node calls `readTheList()` of `testing/listread.ts` first and prints its `said`.
+7. Before every commit: `git status --short references/approved` prints nothing. Before every push:
+   `git fetch origin`, `git merge --no-ff ... origin/main`, `npx tsc --noEmit`, `npx vitest run tests/livesound`,
+   `npm run -s sound:played -- --check`, `sound:ranked -- --check`, `sound:dealmark -- --check`.
+
 # HAND-OVER of src/sound (the sound engine's eighth owner, sound_engine_eight)
 
 Written Dec 2, 2026, 4:53 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
@@ -107,6 +580,8 @@ them. The seventh owner's first part of it (the tool and the file, 950d6fc6) is 
   `tools/` calls `useBook(`.
 - WHAT CHANGED IN THE TAKES (MEASURED by `sound:drawdiff`, main 7c7f3f10 against step 1):
 
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
+
 | Take | Rows | Plays | Plays whose piece changed | By sound (changed of plays) |
 |---|---|---|---|---|
 | review.hand, seed 27 | 365 | 338 | 86 | cards.deal 45 of 56, money.push 26 of 26, cards.slide 8 of 8, cards.toss 3 of 3, cards.flip 2 of 5, table.knock 2 of 4 |
@@ -156,6 +631,8 @@ them. The seventh owner's first part of it (the tool and the file, 950d6fc6) is 
 
 Asked by the lead at 4:32 PM MT. MEASURED on the takes' own rows of the sound log, row against row.
 A row is one line of the sound log: a tick, a sound, a piece, a level.
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | Take | Rows of the log | Rows that differ | Of them `cards.deal` | Rows of any other sound that differ | Piece changed | Tick changed | Level -0.90 dB (flight 30 ticks) | +0.30 dB (38) | +0.45 dB (39) | +0.75 dB (41) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -243,12 +720,16 @@ Every `cards.deal` row of the review hand (seed 27), in the log's order:
 
 Takes' sha256:
 
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
+
 | Take | main 7c7f3f10 | step 1 (ef6c1b4d) | step 2 (89ef5797) |
 |---|---|---|---|
 | review.hand, seed 27 | 1b1cbd67706e330f1aab5c9b93510a1d32e2c13601c043cace5b40b9ef158d9d | 91bec63a1814e122dc0ad08d4a767a2ad1d55bd5b0b75390343f6ed0f7496473 | 9dbb9a2a9e946ebaaeba741f50deec327a5a613229774c43d493c927490b1246 |
 | night, seed 2 | 10d25168509e1535b99d3933b3511e155cd90b6c4b9e40db6d950a314ecc77db | f2b7f81c299521fd77b63c7535e47cb4a32d70972fdd6f53ed960376b47c0f66 | 82b2d4383724590cd0a54f85c8980d326ad269511225db2229cdcb2a8bd1f392 |
 
 The three join commands on the review hand (all exit 0, all MEASURED):
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | | step 1 | step 2 |
 |---|---|---|
@@ -261,6 +742,8 @@ The three join commands on the review hand (all exit 0, all MEASURED):
 | `sound:takepeak -- --take ...`: true peak, verdict, loudness | -0.82 dB (-0.8153), "No fault", -20.268 LUFS | -0.82 dB (-0.8153), "No fault", -20.268 LUFS |
 
 The nights through `sound:nightguard -- --seeds <n> --page`, one at a time (all exit 0, MEASURED):
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays).
 
 | Night | | Holds | Samples | Time | Deepest change | Stretches, with no voice | Rows, started | Hair samples |
 |---|---|---|---|---|---|---|---|---|
@@ -304,6 +787,8 @@ whole run and his own on the join's worktree pass; otherwise he joins at ef6c1b4
   (3) Step 2's naming to the manager, with the tables above.
 
 ## Every command I ran, with its time (MEASURED on this machine: 4 cores)
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | Command | Time |
 |---|---|
@@ -479,6 +964,8 @@ WHERE THE TRUE PEAK STANDS OVER -1 dB (the brief's job 2 (a)), MEASURED with
 nothing more of it. The true peak is the mixer's own measure (`tools/lib/mixer.mjs` lines 172 to
 204): the samples and three points between each pair, by a sinc of 12 samples.
 
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
+
 | take, tree | true peak | highest sample | points over -1 dB | places | largest over | loudness, gate / no gate |
 |---|---|---|---|---|---|---|
 | review hand s27, first set (opus), e50fbfb1's sound | -0.8153 dB | -0.999999 dB | 54 (53 between samples) | 14 | 0.185 dB, tick 6856, A6.11 | -20.263 / -22.330 LUFS |
@@ -494,6 +981,8 @@ on my machine (`peakplaces.*.json`); they go with it.
 
 MEASURED on a clean worktree of main fd119af6 (join 31), 2:43 to 2:59 PM MT, set beside the sixth
 owner's rows of join 31's trial tree (below, "JOIN 31's TREE"):
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | take | holds | samples | ms | deepest change | limiter stretches, with no voice | rows, started | samples over -1 dB after the page's guard |
 |---|---|---|---|---|---|---|---|
@@ -675,6 +1164,8 @@ a lower force will, and then the mark of piece 1 is used.
 
 ## Every command I ran, with its time (MEASURED on this machine: 4 cores, 7.9 GB)
 
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
+
 | Command | Time |
 |---|---|
 | `npm ci` | 5 s |
@@ -771,6 +1262,8 @@ Everything of mine is on `origin/agent/sound-limiter`. None of it is on `main`: 
 MEASURED at 12:30 PM MT on a worktree of main 02c76266 with nothing else changed in it. Both runs of
 `npm run -s sound:dealtable -- --preset P --seed N --keep` exit 0. The records name the tree
 "02c76266 (a merge of 7dcc3ef2 and ada20a52)".
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a take: SILENT LENGTHS (the take `npm run sound:dealtable` made in Node, which read no list before Dec 2, 2026, 8:20 PM MT).
 
 | take | cards | sounds | equal | same piece as the one before: by rest, by the log | starts before the leaving | mark to rest, worst | each value in ms (cards) | piece longer than the flight | tail still running at the next start of the same seat | rule 3 shut-outs | no piece left |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -882,6 +1375,8 @@ BEFORE is main 02c76266. AFTER is a trial merge, commit b6a4d32a, of 02c76266 wi
 `origin/agent/core` at 76db676a, which holds the engine's de3358a1 ("B205 (b) and (c)"; checked
 with `git merge-base --is-ancestor`). It merged with no conflict, was never pushed, and nothing
 under `src/sound` differs in it from 02c76266. All MEASURED:
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | run | tree | holds | samples | ms | deepest change dB | limiter stretches, with no voice | holds with no voice | highest sample left / right dB (tick) | rows | started |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1000,6 +1495,8 @@ phase 4, B234). Each static `play` is on the tick of a piece's `stop` (14961, 26
 
 MEASURED, the page's guard (M41), before (02c76266, 12:35 and 12:50 PM MT) and after (e5103986):
 
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
+
 | | holds | deepest change (the count, M37) | the limiter's deepest | holds or stretches with no voice |
 |---|---|---|---|---|
 | take hand.whole seed 2, before | 5 (161 ms) | -1.705 dB | -1.905 dB | 0 |
@@ -1048,6 +1545,8 @@ HOLDS A NUMBER THAT THE MERGE MOVES; `npm run -s sound:played -- --check` exit 0
 played today, 69 planned, 0 UNKNOWN; 190 files read, where my branch reads 174).
 
 M41 on it, beside main 02c76266 and my own branch. All MEASURED, the page's guard on:
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | run | tree | holds | samples | ms | deepest change dB | limiter stretches, with no voice | holds with no voice | rows | started |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1202,6 +1701,8 @@ nothing before every commit.
 ## How to work here
 
 Every command I ran, with its time (MEASURED on this machine: 4 cores, 7 GB of memory):
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | Command | Time |
 |---|---|
