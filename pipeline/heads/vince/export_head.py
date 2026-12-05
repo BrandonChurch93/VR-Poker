@@ -13,6 +13,9 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 WORK, MODE = ARGS[0], ARGS[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,6 +65,35 @@ def margin():
     raise SystemExit("the skin's pictures have no flat margin for the rough head's hair")
 T0 = time.time()
 
+# The rough head's normal picture (lead's B826 (3)): the film head's shaded normal baked into the rough head's own tangent
+# space (bake_normal.py). The skin's first unwrapping is a view from the front that lays everything behind the ears on one
+# flat margin, so the picture has an unwrapping of its own, one UV a point (no point is split): the direction of each
+# point from a centre between the ears, laid out as a disc with the face's forward direction in the middle. linearToDeg
+# of it take linearShare of the half picture; what lies further round (the scalp under the hair, the nape) is pressed
+# into the rim. Hair, brows, teeth, gums and tongue lie on one flat texel in the picture's corner.
+# The picture goes into the file as a PNG: MEASURED on the first bake, the exporter's JPEG at 88 (colour at half size)
+# turned the picture's normals by a median 0.64, 1 in 10 over 3.0 and 1 in 100 over 11.5 degrees. So the rough file keeps
+# each picture in its source's format, and the skin's colour picture is handed over as the JPEG at 88 it was before.
+ROUGH_NORMAL = {"file": "rough_skin_normal.png", "flatFile": "rough_flat_normal.png", "colourFile": "skin_colour_q88.jpg", "uvMap": "UVMap2", "size": 1024,
+                "centreM": [0.0, 0.09, 0.0], "linearToDeg": 130.0, "linearShare": 0.44, "rim": 0.49, "flatUv": [0.03, 0.03],
+                "reachMm": 4.0, "minAgree": 0.2, "longestEdgeUv": 0.2, "borderPx": 8}
+ROUGH_NORMAL_NOW = {"file": ROUGH_NORMAL["file"]}
+
+
+def far_uv(H):
+    """The rough head's second unwrapping (see ROUGH_NORMAL), in Blender's UV (v up)."""
+    S = ROUGH_NORMAL
+    d = H["verts"] - np.array(S["centreM"])                  # the head's frame: +x his left, +y back, +z up
+    r = np.maximum(np.linalg.norm(d, axis=1), 1e-9)
+    th = np.degrees(np.arccos(np.clip(-d[:, 1] / r, -1, 1)))
+    ph = np.arctan2(d[:, 2], d[:, 0])
+    rad = np.where(th <= S["linearToDeg"], S["linearShare"] * th / S["linearToDeg"],
+                   S["linearShare"] + (S["rim"] - S["linearShare"]) * (th - S["linearToDeg"]) / (180.0 - S["linearToDeg"]))
+    uv = np.c_[0.5 + rad * np.cos(ph), 0.5 + rad * np.sin(ph)]
+    flat = ~np.isin(H["part"], ("skin", "mouth_interior"))
+    uv[flat] = S["flatUv"]
+    return uv
+
 
 CAPPED = {}
 BROW_RIM = {}
@@ -98,7 +130,7 @@ def picture(name, colour_data):
     return im
 
 
-def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None, coat=0.0, coat_rough=0.05):
+def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None, coat=0.0, coat_rough=0.05, normal_uv=None):
     """normal, colour: file names of maps.py's pictures in the work folder (the head's own UVs)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -126,7 +158,10 @@ def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None, c
             nt.links.new(a.outputs["Color"], b.inputs["Base Color"])
     if normal:
         t = nt.nodes.new("ShaderNodeTexImage"); t.image = picture(normal, False)
-        nm = nt.nodes.new("ShaderNodeNormalMap"); nm.uv_map = "UVMap"
+        nm = nt.nodes.new("ShaderNodeNormalMap"); nm.uv_map = normal_uv or "UVMap"
+        if normal_uv:                                       # the picture's own unwrapping: the file's normalTexture.texCoord
+            um = nt.nodes.new("ShaderNodeUVMap"); um.uv_map = normal_uv
+            nt.links.new(um.outputs["UV"], t.inputs["Vector"])
         nt.links.new(t.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
     return m
 
@@ -273,7 +308,7 @@ def build_objects(H, names, ball_rings=10, one_draw=False):
         uv[hairy] = mg["uv"]
         uv[browy] = 0.004                        # the flat, plain place of the skin's pictures: the rough head's brow has no strands
         colour[hairy] /= mg["pictureLinear"]
-        head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True, normal="skin_normal.png", colour="skin_colour.png")])
+        head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True, normal=ROUGH_NORMAL_NOW["file"], colour=ROUGH_NORMAL["colourFile"], normal_uv=ROUGH_NORMAL["uvMap"])])
     else:
         head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True, normal="skin_normal.png", colour="skin_colour.png"),
                                                            clay("clay_hair", GEO["colours"]["hair"], vertex_colour=True, rough=HAIR_ROUGH, normal="hair_normal.png"),
@@ -285,6 +320,10 @@ def build_objects(H, names, ball_rings=10, one_draw=False):
     uvl = head.data.uv_layers.new(name="UVMap")
     li = np.zeros(len(head.data.loops), dtype=np.int32); head.data.loops.foreach_get("vertex_index", li)
     uvl.data.foreach_set("uv", uv[li].astype(np.float32).ravel())
+    if one_draw:
+        uv2 = head.data.uv_layers.new(name=ROUGH_NORMAL["uvMap"])
+        uv2.data.foreach_set("uv", far_uv(H)[li].astype(np.float32).ravel())
+        head.data.uv_layers.active = uvl; uvl.active_render = True
     head.data.name = "head"
     col = head.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
     col.data.foreach_set("color", np.c_[colour, np.ones(len(colour))].astype(np.float32).ravel())
@@ -409,7 +448,7 @@ def export(H, names, path, ball_rings, one_draw=False):
                               export_texcoords=True, export_normals=True, export_tangents=False, export_materials="EXPORT",
                               export_morph=True, export_morph_normal=False, export_morph_tangent=False,
                               export_try_sparse_sk=True, export_try_omit_sparse_sk=False, export_animations=False, export_vertex_color="ACTIVE",
-                              export_image_format="JPEG", export_image_quality=88, export_jpeg_quality=88, export_skins=False, export_cameras=False, export_lights=False, export_extras=True, export_attributes=True)
+                              export_image_format="AUTO" if one_draw else "JPEG", export_image_quality=88, export_jpeg_quality=88, export_skins=False, export_cameras=False, export_lights=False, export_extras=True, export_attributes=True)
     pts, found = glb_points(path)
     return dict(file=os.path.basename(path), bytes=os.path.getsize(path), mb=round(os.path.getsize(path) / 1e6, 3), points=pts,
                 points_all=int(sum(pts.values())), shapes_in_file=len(found), shapes_wanted=len(names), missing=[n for n in names if n not in found])
@@ -893,6 +932,62 @@ def shoot(cam, path, centre, height, size, direction):
     bpy.ops.render.render(write_still=True)
 
 
+def flat_picture(name, size, rows=None):
+    """Writes a normal picture into the work folder: rows from the top (size, size, 3) in 0..1, or flat."""
+    px = np.ones((size, size, 4), dtype=np.float32)
+    px[:, :, :3] = (0.5, 0.5, 1.0) if rows is None else rows[::-1]
+    for im in [i for i in bpy.data.images if i.name == name]:
+        bpy.data.images.remove(im)
+    im = bpy.data.images.new(name, size, size, alpha=False)
+    im.colorspace_settings.name = "Non-Color"
+    im.pixels.foreach_set(px.ravel())
+    im.filepath_raw = os.path.join(WORK, name); im.file_format = "PNG"; im.save(quality=100)
+    bpy.data.images.remove(im)
+
+
+def colour_as_jpeg():
+    """The skin's colour picture as the JPEG at 88 the exporter used to make of it, for the rough file (see ROUGH_NORMAL)."""
+    name = ROUGH_NORMAL["colourFile"]
+    for im in [i for i in bpy.data.images if i.name == name]:
+        bpy.data.images.remove(im)
+    src = picture("skin_colour.png", True)
+    w, h = src.size
+    px = np.empty(w * h * 4, dtype=np.float32); src.pixels.foreach_get(px)
+    im = bpy.data.images.new(name, w, h, alpha=False)
+    im.colorspace_settings.name = "sRGB"
+    im.pixels.foreach_set(px)
+    im.filepath_raw = os.path.join(WORK, name); im.file_format = "JPEG"; im.save(quality=88)
+    bpy.data.images.remove(im)
+
+
+def rough_normal_picture(R, film):
+    """The rough file once with a flat picture, the bake on that file's own points, normals and second unwrapping, and
+    the picture into the work folder for the second export."""
+    import bake_normal
+    S = ROUGH_NORMAL
+    flat_picture(S["flatFile"], 8)
+    colour_as_jpeg()
+    ROUGH_NORMAL_NOW["file"] = S["flatFile"]
+    first = os.path.join(WORK, "rough_flat.glb")
+    export(R, NAMES, first, 5, one_draw=True)
+    ROUGH_NORMAL_NOW["file"] = S["file"]
+    im = picture("skin_normal.png", False)
+    w, h = im.size
+    px = np.empty(w * h * 4, dtype=np.float32); im.pixels.foreach_get(px)
+    detail = px.reshape(h, w, 4)[::-1, :, :3].astype(float)
+    pic, info = bake_normal.bake(film, first, detail, dict(S, centreFileM=yup(S["centreM"])))
+    flat_picture(S["file"], S["size"], pic)
+    info["settings"] = dict(S)
+    lap("rough normal picture baked: " + json.dumps(info))
+    return info
+
+
+def same_geometry(a, b):
+    import bake_normal
+    A, B = bake_normal.read(a), bake_normal.read(b)
+    return bool(all(np.array_equal(A[k], B[k]) for k in ("P", "N", "UV0", "UV1", "T", "part")))
+
+
 def main():
     H = reduce(load(), NAMES, FILM)
     for o in list(bpy.data.objects):
@@ -920,7 +1015,14 @@ def main():
         lap("rough: drawn out and counted")
         # the toothpick rides the same lip place on the rough head
         rec["lowerLidLipNormals"] = {"film": dict(LIP_TURNED), "settings": LIP}
+        rec["roughNormalPicture"] = rough_normal_picture(R, film)
+        for o in list(bpy.data.objects):
+            bpy.data.objects.remove(o)
         rec["rough"] = export(R, NAMES, rough, 5, one_draw=True)
+        same = same_geometry(os.path.join(WORK, "rough_flat.glb"), rough)
+        rec["roughNormalPicture"]["bakedOnTheFilesOwnPointsNormalsAndUnwrapping"] = same
+        if not same:
+            raise SystemExit("the rough file's points, normals or unwrapping differ from the ones its normal picture was baked on")
         rec["lowerLidLipNormals"]["rough"] = dict(LIP_TURNED)
         rec["roughHairOnTheSkinsMargin"] = dict(margin())
         rec["draws"] = {"film": glb_draws(film), "rough": glb_draws(rough)}
