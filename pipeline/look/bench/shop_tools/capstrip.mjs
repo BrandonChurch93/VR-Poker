@@ -31,6 +31,10 @@
 //   --ground  (with --plates) beside each still, <name>_c<number>_plate.png: the plate's part of the drawn frame,
 //             pixel for pixel, and in its record the mean, least and most RGB of a patch of the plate's ground
 //             left of its word (the patch's place in the frame and in that file is written).
+//   --times 1,3  (with --plates; the lead's B993, 6) each still at each of these: 3 is the field of view of 70
+//             degrees narrowed three times (the default, <name>_c<number>), 1 is 70 degrees itself
+//             (<name>_c<number>_x1); both by the free camera at the seat's eye place aimed at the card's middle.
+//             A thing named twice in --things is bought twice (the page of a thing owned twice says OWNED x2).
 // A drawn frame is 2 ticks. Nothing is said of how a picture looks.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -62,6 +66,8 @@ const LAMP = a.flag("lamp", "on");
 if (LAMP !== "on" && LAMP !== "off") { console.error(`capstrip.mjs: --lamp on | off, not ${LAMP}`); process.exit(2); }
 if (LAMP === "off" && a.flag("plates", "") === "") { console.error("capstrip.mjs: --lamp off goes with --plates alone"); process.exit(2); }
 const GROUND = a.has("ground");
+const TIMES = a.flag("times", "3").split(",").map((n) => Number(n)).filter((n) => Number.isFinite(n) && n >= 1);
+if (TIMES.length === 0) { console.error("capstrip.mjs: --times 1,3"); process.exit(2); }
 // The plate's part of the frame and the patch of its ground, in parts of the frame's width and height (the camera
 // is aimed at the card's middle from the seat's eye, so the card lies on the same part of every frame of 16 by 9).
 const PLATE_PART = { x0: 0.4750, y0: 0.4861, x1: 0.6250, y1: 0.5556 };
@@ -143,13 +149,15 @@ try {
       return { at: [e[0] * cx + e[4] * cy + e[8] * cz + e[12], e[1] * cx + e[5] * cy + e[9] * cz + e[13], e[2] * cx + e[6] * cy + e[10] * cz + e[14]] };
     }, "shop.house-card.lit");
     if (!cardAt) { console.error("capstrip.mjs: no shop.house-card.lit under shop.scene"); process.exit(1); }
-    const fov3 = (2 * Math.atan(Math.tan((70 * Math.PI) / 360) / 3) * 180) / Math.PI;
+    const fovOf = (times) => (2 * Math.atan(Math.tan((70 * Math.PI) / 360) / times) * 180) / Math.PI;
     const shopOn = (tick) => { let row = null; for (const r of made.shopRows) if (r.tick <= tick) row = r; return row; };
-    const camera = { place: EYE, aim: cardAt.at, fov: fov3 };
+    const cameraOf = (times) => ({ place: EYE, aim: cardAt.at, fov: fovOf(times) });
     const said = `${script.length} rows: buys ${things.slice(1).join(", ")} every ${GAP} ticks from ${START}, ${NINTH} at ${buyNinth}${AGAIN > 0 ? ` and again at ${buyNinth + AGAIN}` : ""}, the head ${PITCH} degrees down and still`;
     const pictures = [];
-    for (const n of PLATES) {
+    for (const n of PLATES) for (const times of TIMES) {
       const frame = frameOf(n);
+      const camera = cameraOf(times);
+      const tail = times === 3 ? "" : `_x${times}`;
       await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), camera);
       const got = await page.evaluate(({ frame, jpeg, ground, platePart, groundPart }) => {
         const png = window.vrPoker.still("room.v1", frame);
@@ -169,13 +177,13 @@ try {
         for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) { sum[k] += d[i + k]; least[k] = Math.min(least[k], d[i + k]); most[k] = Math.max(most[k], d[i + k]); }
         const n = d.length / 4;
         return { url, plate: { png: c.toDataURL("image/png"), frame: { width: W, height: H }, partOfFrame: pr, patchOfFrame: gr, patchInThisFile: { x: gr.x - pr.x, y: gr.y - pr.y, w: gr.w, h: gr.h }, pixels: n, rgbMean: sum.map((v) => Math.round((v / n) * 10) / 10), rgbLeast: least, rgbMost: most } };
-      }, { frame, jpeg: JPEG, ground: GROUND, platePart: PLATE_PART, groundPart: GROUND_PART });
+      }, { frame, jpeg: JPEG, ground: GROUND && times === 3, platePart: PLATE_PART, groundPart: GROUND_PART });
       const url = got.url;
       await page.evaluate(() => window.vrPoker.setCamera(null));
-      const name = `${NAME}_c${n}.${ext}`;
+      const name = `${NAME}_c${n}${tail}.${ext}`;
       const file = join(outDir, name);
       writeFileSync(file, JPEG ? Buffer.from(url.split(",")[1], "base64") : pngOf(url));
-      const row = { file: name, frame, tick: frame * per, ticksAfterTheNinthsPress: frame * per - buyNinth, shop: shopOn(frame * per), view: "free camera", camera, lamp: lampSaid };
+      const row = { file: name, frame, tick: frame * per, ticksAfterTheNinthsPress: frame * per - buyNinth, shop: shopOn(frame * per), view: "free camera", times, camera, lamp: lampSaid };
       if (got.plate) {
         const { png, ...ground } = got.plate;
         const plateName = `${NAME}_c${n}_plate.png`;
@@ -186,9 +194,9 @@ try {
         writeRecord(plateFile, { commit: fullCommit(), what: "the plate's part of the drawn frame of the house card at 3x from the seat, pixel for pixel; the ground's RGB is read from the patch named, in this file's pixels", tier, format, seed: cfg.seed, preset, takeSha256: made.sha256, script: said, file: plateName, of: name, frameIndex: frame, tick: frame * per, ticksAfterTheNinthsPress: frame * per - buyNinth, lamp: lampSaid, shop: shopOn(frame * per), camera, ground });
       }
       pictures.push(row);
-      writeRecord(file, { commit: fullCommit(), what: "the house card at 3x, from the seat", tier, format, seed: cfg.seed, preset, takeSha256: made.sha256, script: said, ...row });
+      writeRecord(file, { commit: fullCommit(), what: `the house card at ${times}x, from the seat`, tier, format, seed: cfg.seed, preset, takeSha256: made.sha256, script: said, ...row });
     }
-    const out = { commit: fullCommit(), what: "the house card at 3x, from the seat", tier, preset, seed: cfg.seed, takeSha256: made.sha256, lamp: lampSaid, bought: [...things, NINTH], ninthBoughtAtTick: buyNinth, againAtTick: AGAIN > 0 ? buyNinth + AGAIN : null, lastTick, mostStandingOnAnyTick: made.most, ticksPerFrame: per, times: 3, fovDegrees: fov3, pictures };
+    const out = { commit: fullCommit(), what: "the house card at 3x, from the seat", tier, preset, seed: cfg.seed, takeSha256: made.sha256, lamp: lampSaid, bought: [...things, NINTH], ninthBoughtAtTick: buyNinth, againAtTick: AGAIN > 0 ? buyNinth + AGAIN : null, lastTick, mostStandingOnAnyTick: made.most, ticksPerFrame: per, times: TIMES, fovDegrees: TIMES.map(fovOf), pictures };
     const json = join(outDir, `${NAME}.json`);
     writeFileSync(json, `${JSON.stringify(out, null, 1)}\n`);
     writeRecord(json, { commit: out.commit, what: out.what, tier, preset, takeSha256: made.sha256 });
