@@ -55515,6 +55515,62 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:33 AM MT",
    "file": "out/work/sound/rest-cuts/C8.07.take1/C8.07.wav"
+  },
+  "71baba269698d33f15275cfd060dbf007b7f187f6cfcfde117a03d6ece1b4d1f:small.en": {
+   "text": "Ahh...",
+   "words": [
+    {
+     "w": "Ahh...",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.264
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:38 AM MT",
+   "file": "audio/voice/cuts/F1.22.wav"
+  },
+  "645354767a3a657ff07024220135d7e83271a361af1a6a2d9aeec778e8379e70:small.en": {
+   "text": "ahem",
+   "words": [
+    {
+     "w": "ahem",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.579
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:38 AM MT",
+   "file": "audio/voice/cuts/F1.25.wav"
+  },
+  "bda742b6ce5f64e3a68cd35055b3ad3f72396fe0bad37771c8b3e6ba4232fe26:small.en": {
+   "text": "Whew!",
+   "words": [
+    {
+     "w": "Whew!",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.498
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:38 AM MT",
+   "file": "audio/voice/cuts/F1.27.wav"
+  },
+  "47ca2fadc2d55f2a790ae8ec5ead205e8ec6672cfcddbcd9fba8763b0b665bdf:small.en": {
+   "text": "Ugh...",
+   "words": [
+    {
+     "w": "Ugh...",
+     "start": 0,
+     "end": 0.98,
+     "p": 0.487
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:38 AM MT",
+   "file": "audio/voice/cuts/F1.29.wav"
   }
  },
  "rows": {
@@ -77452,6 +77508,150 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:33 AM MT"
+  },
+  "F1.22": {
+   "id": "F1.22",
+   "piece": "rest9",
+   "take": "F1.22.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.22.take1.wav",
+    "start": 0,
+    "end": 0.9
+   },
+   "sha256": "71baba269698d33f",
+   "first": {
+    "model": "small.en",
+    "heard": "Ahh...",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ahh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:38 AM MT"
+  },
+  "F1.25": {
+   "id": "F1.25",
+   "piece": "rest9",
+   "take": "F1.25.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.25.take1.wav",
+    "start": 0.76,
+    "end": 1.66
+   },
+   "sha256": "645354767a3a657f",
+   "first": {
+    "model": "small.en",
+    "heard": "ahem",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ahem"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:38 AM MT"
+  },
+  "F1.27": {
+   "id": "F1.27",
+   "piece": "rest9",
+   "take": "F1.27.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.27.take1.wav",
+    "start": 0,
+    "end": 0.86
+   },
+   "sha256": "bda742b6ce5f64e3",
+   "first": {
+    "model": "small.en",
+    "heard": "Whew!",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "whew"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:38 AM MT"
+  },
+  "F1.29": {
+   "id": "F1.29",
+   "piece": "rest9",
+   "take": "F1.29.take1",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.29.take1.wav",
+    "start": 0.91,
+    "end": 1.92
+   },
+   "sha256": "47ca2fadc2d55f2a",
+   "first": {
+    "model": "small.en",
+    "heard": "Ugh...",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ugh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:38 AM MT"
   }
  }
 }
