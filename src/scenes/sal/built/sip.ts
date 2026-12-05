@@ -30,7 +30,7 @@ interface SipWindow {
 export const SIP_LIPS_WINDOWS: Readonly<Record<string, SipWindow>> = {
   "sal.action.sip.1": { liftStart: 12, holdStart: 26, holdEnd: 30, lowerEnd: 45 },
   "sal.action.sip.2": { liftStart: 26, holdStart: 38, holdEnd: 40, lowerEnd: 58 },
-  "sal.action.sip.3": { liftStart: 13, holdStart: 27, holdEnd: 27, lowerEnd: 44 },
+  "sal.action.sip.3": { liftStart: 13, holdStart: 28, holdEnd: 28, lowerEnd: 44 },
 };
 
 const GLASS_KIND = kindOf("glass");
@@ -411,7 +411,7 @@ export const makeSipRig = (
       // ever flipping sign mid-arc when his right hand moves the cigar across center (B1038 (3)).
       if (w > 0 && w < 1) {
         const s = Math.sin(Math.PI * w);
-        _vBlendHoldP.x += 0.048 * s * s;
+        _vBlendHoldP.x += 0.028 * s * s;
       }
 
       // Convert blended holdL pose -> hand_L world pose via rigid localHold offset.

@@ -574,7 +574,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
 
   const posesMatch = (a: Now, b: Now): boolean => {
     if (a.name === b.name && a.step === b.step) return true;
-    if (a.name.includes(".idle-at-the-table.") !== b.name.includes(".idle-at-the-table.")) return false;
+    if (Math.abs(restRightWeightAt(a.name, a.step) - restRightWeightAt(b.name, b.step)) > 1e-3) return false;
     poseRaw(a.name, a.step);
     for (let i = 0; i < bones.length; i++) {
       const o = bones[i]!;
@@ -1125,15 +1125,34 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const gRow = steps === SIP_GLASS_WINDOWS[p.name]?.steps ? SIP_GLASS_WINDOWS[p.name] : undefined;
       return Math.min(lookWeight(p.step, cRow), sipLookWeight(p.step, gRow));
     };
+    // B798 / B1129: ease shoulders.yaw across the full pre-grab (0..grab) and post-back (back..steps-1)
+    // spans of a sip so shoulder turn-back never stacks onto sip.3's R-hand cigar reach (> 60 mm/tick).
+    const shoulderLookOf = (p: Now): number => {
+      const base = lookOf(p);
+      if (p.as !== "PLAYS") return base;
+      const steps = clips.get(p.name)?.steps;
+      const gRow = steps === SIP_GLASS_WINDOWS[p.name]?.steps ? SIP_GLASS_WINDOWS[p.name] : undefined;
+      if (!gRow) return base;
+      if (p.step >= gRow.grab && p.step <= gRow.back) return 0;
+      if (p.step < gRow.grab) {
+        const span = Math.max(1, gRow.grab);
+        return Math.min(base, 1 - smoothstep01(p.step / span));
+      }
+      const span = Math.max(1, gRow.steps - 1 - gRow.back);
+      return Math.min(base, smoothstep01((p.step - gRow.back) / span));
+    };
     let look = lookOf(now);
+    let shoulderLook = shoulderLookOf(now);
     if (blendBase && blendChain.length > 0) {
       look = lookOf(blendBase);
+      shoulderLook = shoulderLookOf(blendBase);
       for (let bi = blendChain.length - 1; bi >= 0; bi--) {
         const seg = blendChain[bi]!;
         look = look + (lookOf(seg.pose) - look) * seg.weight;
+        shoulderLook = shoulderLook + (shoulderLookOf(seg.pose) - shoulderLook) * seg.weight;
       }
     }
-    if (look < 1) {
+    if (look < 1 || shoulderLook < 1) {
       const from: Face = face;
       const lim = head.numbers.eyeTurnDegrees;
       const use = c.faces.live.eyeUse;
@@ -1147,7 +1166,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         ...from,
         eyes: { left: eye(from.eyes.left, true), right: eye(from.eyes.right, false) },
         head: { yaw: from.head.yaw * look, pitch: from.head.pitch * look, roll: from.head.roll * look },
-        shoulders: { yaw: from.shoulders.yaw * look },
+        shoulders: { yaw: from.shoulders.yaw * shoulderLook },
       };
     }
     // 3 and 4.
