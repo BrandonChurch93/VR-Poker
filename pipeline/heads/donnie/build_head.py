@@ -664,6 +664,129 @@ NECK_RING = {}                 # the points of the neck's open edge, which no sh
 UNDER_JAW_SPREAD = {}          # the points under_jaw() spread over its outline, for spreading their moves in the shapes the same way
 
 
+def pieces_of(idx, polys):
+    """the joined pieces (single teeth) among the points idx: a list of index arrays."""
+    inside = set(int(i) for i in idx)
+    par = {i: i for i in inside}
+
+    def root(i):
+        while par[i] != i:
+            par[i] = par[par[i]]; i = par[i]
+        return i
+    for q in polys:
+        q = [int(i) for i in q]
+        if all(i in inside for i in q):
+            for b_ in q[1:]:
+                ra, rb = root(q[0]), root(b_)
+                if ra != rb:
+                    par[ra] = rb
+    out = {}
+    for i in inside:
+        out.setdefault(root(i), []).append(i)
+    return [np.array(sorted(v)) for v in out.values()]
+
+
+def teeth_arch(P, part_k, aw, polys):
+    """the rows of teeth laid on a wider, flatter arch with narrower teeth (see donnie.json teethArch). The template's
+    row carried onto Donnie turns straight back behind the canines, so the front shows six broad teeth and the side
+    teeth edge-on. Every tooth point is read against the upper row's outer face (the largest distance from `centre`
+    of the upper crowns at each angle about it, seen from above, evened): its place along that face and how far it
+    stands inside or outside it. It is set on the face (the same one, or `faceLine` if given) at `alongShare` times
+    that place, standing as far inside or outside as before; heights are not changed. The gum goes with the teeth it holds, less the further it is from
+    one. Returns what was measured."""
+    yc = aw["centreYMm"]
+    ut = np.where(part_k == "teeth_upper")[0]
+    teeth = np.where(np.isin(part_k, ["teeth_upper", "teeth_lower"]))[0]
+    gums = np.where(part_k == "gums")[0]
+    phi = lambda Q: np.arctan2(np.abs(Q[:, 0]), -(Q[:, 1] - yc))
+    rad = lambda Q: np.hypot(Q[:, 0], Q[:, 1] - yc)
+    crown = ut[(P[ut, 2] > aw["crownZMm"][0]) & (P[ut, 2] < aw["crownZMm"][1])]
+    edges = np.linspace(0.0, np.radians(aw["toDeg"]), aw["bins"] + 1)
+    mid = 0.5 * (edges[:-1] + edges[1:])
+    cp_, cr_ = phi(P[crown]), rad(P[crown])
+    r_old = np.array([cr_[(cp_ >= a) & (cp_ < b)].max() if ((cp_ >= a) & (cp_ < b)).any() else np.nan for a, b in zip(edges[:-1], edges[1:])])
+    ok = np.isfinite(r_old)
+    r_old = np.interp(mid, mid[ok], r_old[ok])
+    for _ in range(aw["evenRounds"]):
+        r_old = np.convolve(np.pad(r_old, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
+    ox, oy = r_old * np.sin(mid), yc - r_old * np.cos(mid)
+    s_old = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(ox), np.diff(oy)))]) + ox[0]      # from the middle line
+    mid_s, s_old_s = np.concatenate([[0.0], mid]), np.concatenate([[0.0], s_old])               # ... where it is nought
+    if "faceLine" in aw:
+        line = np.array(aw["faceLine"], float)                                                 # a new outer face, [x, y] from the middle back
+        for _ in range(3):                                                                     # corners rounded (each segment cut in two, twice smoothed)
+            m = 0.5 * (line[:-1] + line[1:])
+            new = np.empty((len(line) + len(m), 2)); new[0::2] = line; new[1::2] = m
+            new[1:-1] = 0.25 * new[:-2] + 0.5 * new[1:-1] + 0.25 * new[2:]
+            line = new
+    else:                                                                                      # the row keeps its own outer face
+        line = np.concatenate([[[0.0, oy[0]]], np.stack([ox, oy], 1)])
+    seg = np.hypot(np.diff(line[:, 0]), np.diff(line[:, 1]))
+    s_new = np.concatenate([[0.0], np.cumsum(seg)])
+    tan = np.gradient(line, s_new, axis=0); tan /= np.linalg.norm(tan, axis=1)[:, None]
+    nor = np.stack([tan[:, 1] * -1.0, tan[:, 0]], 1) * -1.0                                    # outward: to the front at the middle, to the side at the back
+    if nor[0, 1] > 0:
+        nor = -nor
+
+    def moved(idx, pieces=None):
+        Q = P[idx]
+        f = phi(Q)
+        n = rad(Q) - np.interp(f, mid, r_old)
+        s = np.interp(f, mid_s, s_old_s)
+        if pieces:                                  # each tooth stands upright along the row: its place along the row no longer changes with height
+            where = {int(i): k for k, i in enumerate(idx)}
+            for pc in pieces:
+                k_ = np.array([where[int(i)] for i in pc])
+                if (np.abs(Q[k_, 0]) < 0.5).any() and (Q[k_, 0].max() > 0.5) and (Q[k_, 0].min() < -0.5):
+                    continue                        # a piece that lies across the middle line
+                z_ = Q[k_, 2]
+                up_ = part_k[pc[0]] == "teeth_upper"
+                tip = z_.min() if up_ else z_.max()
+                if np.abs(Q[k_, 0]).min() > aw["uprightNotWithinMmOfTheMiddle"]:               # the two middle teeth keep their lean: they meet on the middle line
+                    b_ = float(np.polyfit(z_, s[k_], 1)[0])
+                    s[k_] = s[k_] - b_ * (z_ - tip)
+                    leans.append(round(float(np.degrees(np.arctan(b_))), 1))
+                ew = aw.get("evenWidth")
+                if ew:                              # a crown as wide at its neck as at its widest: no dark wedge between two necks
+                    from_tip = np.abs(z_ - tip)
+                    c_ = 0.5 * (s[k_].min() + s[k_].max())
+                    cuts = np.arange(0.0, ew["crownMm"] + ew["bandMm"], ew["bandMm"])
+                    half = np.array([np.abs(s[k_][(from_tip >= a_) & (from_tip < a_ + ew["bandMm"])] - c_).max() if ((from_tip >= a_) & (from_tip < a_ + ew["bandMm"])).any() else np.nan for a_ in cuts])
+                    if np.isfinite(half).sum() >= 2:
+                        okh = np.isfinite(half)
+                        grow = np.minimum(np.nanmax(half) / np.maximum(half[okh], 1e-6), ew["most"])
+                        g_ = np.interp(from_tip, cuts[okh] + 0.5 * ew["bandMm"], grow)
+                        if np.abs(Q[k_, 0]).min() <= aw["uprightNotWithinMmOfTheMiddle"]:      # a middle tooth widens away from the middle line only
+                            c_ = s[k_].min()
+                        s[k_] = c_ + (s[k_] - c_) * g_
+                        widened.append(round(float(g_.max()), 2))
+                if np.abs(Q[k_, 0]).min() <= aw["uprightNotWithinMmOfTheMiddle"]:              # the two middle teeth meet on the middle line
+                    s[k_] = s[k_] - (s[k_].min() - aw["middleTeethApartMm"] * 0.5 / aw["alongShare"])
+        s = aw["alongShare"] * np.maximum(s, 0.0)
+        bx, by = np.interp(s, s_new, line[:, 0]), np.interp(s, s_new, line[:, 1])
+        nx, ny = np.interp(s, s_new, nor[:, 0]), np.interp(s, s_new, nor[:, 1])
+        out = Q.copy()
+        out[:, 0] = np.sign(Q[:, 0]) * (bx + n * nx)
+        out[:, 1] = by + n * ny
+        return out
+
+    T0 = P[teeth].copy()
+    leans, widened = [], []
+    newT = moved(teeth, pieces_of(teeth, polys) if aw.get("upright") else None)
+    nearest = np.full(len(gums), 1e9)
+    for a_ in range(0, len(teeth), 400):
+        nearest = np.minimum(nearest, np.linalg.norm(P[gums][:, None] - T0[a_:a_ + 400][None], axis=2).min(1))
+    wg = 1.0 - smooth01((nearest - aw["gumWholeWithinMm"]) / (aw["gumNoneBeyondMm"] - aw["gumWholeWithinMm"]))
+    newG = P[gums] + wg[:, None] * (moved(gums) - P[gums])
+    P[teeth] = newT
+    P[gums] = newG
+    cr2 = P[crown]
+    return dict(upperCrownsOuterFaceBeforeMm=[[round(float(a), 1), round(float(b), 1)] for a, b in zip(ox[::6], oy[::6])],
+                rowLengthBeforeMm=round(float(s_old[-1]), 1), teethPointsMoved=int(len(teeth)), mostATeethPointMovedMm=round(float(np.linalg.norm(newT - T0, axis=1).max()), 1),
+                gumPointsMoved=int((wg > 0.02).sum()), teethSetUpright=len(leans), mostACrownWasWidenedAtItsNeck=max(widened, default=1.0), mostAToothLeanedAlongTheRowDeg=max([abs(v) for v in leans], default=0.0),
+                upperCrownsWithin38MmOfTheMiddleFrontOfYMm=round(float(cr2[np.abs(cr2[:, 0]) < 38, 1].max()), 1))
+
+
 def build_core(T):
     """skin, mouth and teeth carried onto Donnie; the 67 shapes; lids kept off the eyeballs."""
     warp, fitted = make_warp(T)
@@ -1425,6 +1548,8 @@ def build_core(T):
         P = P2
     if D.get("lipsMeet"):
         fitted["lipsMeetAtRest"] = lips_meet(P, shapes["jawOpen"], skin_i)
+    if D.get("teethArch"):
+        fitted["teethArch"] = teeth_arch(P, part_k, D["teethArch"], polys)
     # the lower side teeth under the bite: the template carried onto Donnie leaves the tops of the lower side teeth
     # above the lower edge of the upper row (they stand in among the upper teeth), and an open mouth shows them as
     # blocks high beside the tongue. Each column of the lower row is set down until its top is clearMm under the
@@ -1446,7 +1571,11 @@ def build_core(T):
             nearest = np.minimum(nearest, np.linalg.norm(P[lg_][:, None] - P[lt_[a_:a_ + 500]][None], axis=2).min(1))
         wg = 1.0 - smooth01((nearest - ub["gumWholeWithinMm"]) / (ub["gumNoneBeyondMm"] - ub["gumWholeWithinMm"]))
         P[lg_, 2] -= fall(lg_) * wg
-        P[lt_, 2] -= fall(lt_)
+        if ub.get("toothByTooth"):                  # each tooth goes down whole, by what its own middle asks (a tooth set down column by column is sheared)
+            for pc in pieces_of(lt_, polys):
+                P[pc, 2] -= float(np.interp(abs(float(P[pc, 0].mean())), xs_, drop))
+        else:
+            P[lt_, 2] -= fall(lt_)
         fitted["lowerTeethSetUnderTheBite"] = dict(upperRowsLowerEdgeMm=round(bite, 2), setDownByMmAtX={str(int(x)): round(float(v), 2) for x, v in zip(xs_, drop)},
                                                    gumPointsMoved=int((wg * fall(lg_) > 0.05).sum()))
     fitted["teethBroughtOutOfTissueAtRest"] = out_of_lining(P, polys, part_k, D["lipsOffTeeth"]["restClearMm"])

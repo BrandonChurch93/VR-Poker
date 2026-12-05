@@ -4,8 +4,8 @@
   python3 pipeline/heads/donnie/lip_band.py --pair <pair.png> [--half 600 --gap 12 --pxmm 2 --eyerow 250]
   python3 pipeline/heads/donnie/lip_band.py --pair <mouth pair at 3x> --half 900 --gap 16 --pxmm 6 --top-mm -38
 
-It reads pictures only. The middle column of each half is the middle of the face; the colour of a row is the mean of
-the 3 mm about it. Going UP from the dark inside
+It reads pictures only. The middle column of each half is the middle of the face; the colour of a row is the median
+of the 3 mm about it (the seam between the two middle teeth lies on that column; a mean takes its dark in). Going UP from the dark inside
 of the mouth (the first run of 3 mm or more, lower than 84 mm under the eye line, with lightness, the mean of r, g, b,
 under 60):
   teeth       red less green under 48 and lightness over 100: the run that ends on the dark inside (or within 1.5 mm of it: a line of shade lies between)
@@ -37,7 +37,7 @@ def read(im, x0, half, pxmm, top_mm):
     mm = lambda r: top_mm - r / pxmm
     def col(xmm):
         c = x0 + half // 2 + int(round(xmm * pxmm)); w = max(1, int(round(1.5 * pxmm)))
-        return im[:, c - w:c + w + 1].mean(1)
+        return np.median(im[:, c - w:c + w + 1], axis=1)
     def read_col(c):
         """(band, teeth) as (first row, row after the last) or None: upward from the dark inside of the mouth."""
         lum, rg = c.mean(1), c[:, 0] - c[:, 1]
