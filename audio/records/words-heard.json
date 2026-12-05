@@ -55627,6 +55627,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:01 PM MT",
    "file": "out/work/sound/rest-cuts/D2.r02.take1.remake/D2.r02.wav"
+  },
+  "656274b288074f4ca47ad570a83592b71ae699eb0f3d0d1fce4ba57fdd6a988c:small.en": {
+   "text": "slow.",
+   "words": [
+    {
+     "w": "slow.",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.546
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:10 PM MT",
+   "file": "audio/voice/source/H1.05.take1.wav"
+  },
+  "4c8c11147fcb27ee40715d8579e975bb5ea97a08c3bceece25cc9548bd557cd4:small.en": {
+   "text": "Slow",
+   "words": [
+    {
+     "w": "Slow",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.303
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:10 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.05.take1/H1.05.wav"
   }
  },
  "rows": {
@@ -77744,6 +77772,44 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:00 PM MT"
+  },
+  "H1.05": {
+   "id": "H1.05",
+   "piece": "rest9",
+   "take": "H1.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Slow.",
+   "cut": {
+    "file": "audio/voice/source/H1.05.take1.wav",
+    "start": 0.08,
+    "end": 1.28
+   },
+   "sha256": "4c8c11147fcb27ee",
+   "first": {
+    "model": "small.en",
+    "heard": "Slow",
+    "pass": true,
+    "want": [
+     "slow"
+    ],
+    "got": [
+     "slow"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:10 PM MT"
   }
  }
 }

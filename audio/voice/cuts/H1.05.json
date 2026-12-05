@@ -1,0 +1,125 @@
+{
+ "id": "H1.05",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "H1.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "H1.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a verdict] Slow.",
+ "scene": {
+  "file": "audio/voice/source/H1.05.take1.wav",
+  "start": 0.08,
+  "end": 1.28
+ },
+ "seconds": 1.2,
+ "words": {
+  "start": 0.667,
+  "end": 0.96
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.163,
+   "end": 0.163
+  },
+  {
+   "c": "S",
+   "start": 0.163,
+   "end": 0.305
+  },
+  {
+   "c": "l",
+   "start": 0.305,
+   "end": 0.508
+  },
+  {
+   "c": "o",
+   "start": 0.508,
+   "end": 0.61
+  },
+  {
+   "c": "w",
+   "start": 0.61,
+   "end": 0.712
+  },
+  {
+   "c": ".",
+   "start": 0.712,
+   "end": 0.712
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Slow.",
+   "start": 0.163,
+   "end": 0.712
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "4c8c11147fcb27ee",
+  "sound": {
+   "from": 0.03,
+   "to": 0.92
+  },
+  "firstWordAfterSound": 0.133,
+  "movedBy": {
+   "start": {
+    "w": "Slow.",
+    "by": 0.504,
+    "timing": 0.667,
+    "tool": 0.163
+   },
+   "end": {
+    "w": "Slow.",
+    "by": 0.008,
+    "timing": 0.72,
+    "tool": 0.712
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.613,
+   "end": 0.667
+  },
+  {
+   "c": "S",
+   "start": 0.667,
+   "end": 0.68
+  },
+  {
+   "c": "l",
+   "start": 0.68,
+   "end": 0.693
+  },
+  {
+   "c": "o",
+   "start": 0.693,
+   "end": 0.707
+  },
+  {
+   "c": "w",
+   "start": 0.707,
+   "end": 0.72
+  },
+  {
+   "c": ".",
+   "start": 0.72,
+   "end": 0.96
+  }
+ ]
+}

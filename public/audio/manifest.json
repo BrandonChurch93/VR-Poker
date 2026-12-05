@@ -26823,6 +26823,39 @@
     ]
    }
   },
+  "H1.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/H1.05",
+     "seconds": 1.2,
+     "loop": null,
+     "lufs": -18.4,
+     "peakDb": -3.6,
+     "index": 0,
+     "id": "H1.05",
+     "take": 1,
+     "source": "audio/voice/cuts/H1.05.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.92
+    },
+    "firstWordAfterSound": 0.133,
+    "words": [
+     {
+      "w": "Slow.",
+      "start": 0.163,
+      "end": 0.712
+     }
+    ]
+   }
+  },
   "radio.last_kiss_goodnight": {
    "kind": "music",
    "pieces": [
@@ -30139,6 +30172,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Brisk.\" starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "H1.05",
+   "id": "H1.05",
+   "piece": "H1.05",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Slow.\" starts at 0.163 s, the file sounds from 0.03 s, 0.133 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -94569,6 +94611,91 @@
       "timing": "public/audio/mp3/voice/G5.12.json"
      }
     }
+   },
+   {
+    "id": "H1.05",
+    "piece": "H1.05",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/H1.05.wav",
+    "gainDb": 0,
+    "seconds": 1.2,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.92
+     },
+     "firstWordAfterSound": 0.133,
+     "movedBy": {
+      "start": {
+       "w": "Slow.",
+       "by": 0.504,
+       "timing": 0.667,
+       "tool": 0.163
+      },
+      "end": {
+       "w": "Slow.",
+       "by": 0.008,
+       "timing": 0.72,
+       "tool": 0.712
+      }
+     },
+     "words": [
+      {
+       "w": "Slow.",
+       "start": 0.163,
+       "end": 0.712
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/H1.05.ogg",
+      "bytes": 9794,
+      "sha256": "a4ad1ca4d61628a1",
+      "seconds": 1.2,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 57600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.200 s on disk against 1.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/opus/voice/H1.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/H1.05.mp3",
+      "bytes": 10004,
+      "sha256": "7acf3e3d15e0ac6d",
+      "seconds": 1.2,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 57600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.200 s on disk against 1.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.0 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/mp3/voice/H1.05.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Slow.\" starts at 0.163 s, the file sounds from 0.03 s, 0.133 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    }
   ],
   "music": [
