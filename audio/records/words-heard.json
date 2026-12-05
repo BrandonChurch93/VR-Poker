@@ -50110,6 +50110,110 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 8:46 AM MT",
    "file": "out/work/sound/rest-cuts/rest.C2.m02.take1/C2.05.wav"
+  },
+  "697810f7a2eb886940cfea64d44fd218588620b37d99fba8b77842d42036bef1:small.en": {
+   "text": "Race, no reason.",
+   "words": [
+    {
+     "w": "Race,",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.887
+    },
+    {
+     "w": "no",
+     "start": 1.02,
+     "end": 1.22,
+     "p": 0.989
+    },
+    {
+     "w": "reason.",
+     "start": 1.22,
+     "end": 1.52,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:47 AM MT",
+   "file": "audio/voice/source/B7.17.take1.wav"
+  },
+  "697810f7a2eb886940cfea64d44fd218588620b37d99fba8b77842d42036bef1:medium.en": {
+   "text": "Race. No reason.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.936
+    },
+    {
+     "w": "No",
+     "start": 1.1,
+     "end": 1.24,
+     "p": 0.988
+    },
+    {
+     "w": "reason.",
+     "start": 1.24,
+     "end": 1.54,
+     "p": 0.992
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:47 AM MT",
+   "file": "audio/voice/source/B7.17.take1.wav"
+  },
+  "0c2841f8558b84922054cb25be3046b967cf65a07f53ab4a55278872f4a4df26:small.en": {
+   "text": "Race. No reason.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.763
+    },
+    {
+     "w": "No",
+     "start": 0.94,
+     "end": 1.08,
+     "p": 0.975
+    },
+    {
+     "w": "reason.",
+     "start": 1.08,
+     "end": 1.34,
+     "p": 0.965
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:47 AM MT",
+   "file": "out/work/sound/rest-cuts/B7.17.take1/B7.17.wav"
+  },
+  "0c2841f8558b84922054cb25be3046b967cf65a07f53ab4a55278872f4a4df26:medium.en": {
+   "text": "Race. No reason.",
+   "words": [
+    {
+     "w": "Race.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.927
+    },
+    {
+     "w": "No",
+     "start": 0.98,
+     "end": 1.1,
+     "p": 0.982
+    },
+    {
+     "w": "reason.",
+     "start": 1.1,
+     "end": 1.4,
+     "p": 0.991
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:47 AM MT",
+   "file": "out/work/sound/rest-cuts/B7.17.take1/B7.17.wav"
   }
  },
  "rows": {
