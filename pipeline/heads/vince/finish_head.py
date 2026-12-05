@@ -1202,6 +1202,26 @@ V[moveN, 1] = meN[1] + y0n + (yy[moveN] - y0n) * fN[moveN]
 REC["nape"].update({"pointsMoved": int((np.abs(V[:, 1] - yN) > 5e-5).sum()), "largestMoveMm": round(float(np.abs(V[:, 1] - yN).max()) * 1000, 1)})
 REC["nape"]["backEdgeAfterMm"] = [[round(float(z_) * 1000), round(float(y_) * 1000, 1)] for z_, y_ in zip(zb[::3], back_now(V[:, 1] - meN[1])[::3])]
 lap("the nape " + json.dumps(REC["nape"]))
+# ------------------------------------------------------------------ the jaw's under edge from the chin back
+# P2: under the chin the outline rises toward the neck; here the floor under the jaw lay level from the chin to the neck's
+# front. The floor is raised to P2's line; what hangs between the floor and liftSpanM above it is drawn up with it, and
+# the neck's front under it is stretched down to where the ring begins, which does not move.
+JU = J["underEdge"]
+ue = np.array(JU["line"], dtype=float) * 1e-3                        # [y, z] from the eye middle
+yy, zz = V[:, 1] - meN[1], V[:, 2] - meN[2]
+yb = np.arange(-0.020, JU["floorUntilYM"] + 1e-6, 0.004)
+midj = skin & (np.abs(V[:, 0]) < 0.008) & (zz < -0.150)
+fl = np.array([zz[midj & (np.abs(yy - y_) < 0.003)].min() if (midj & (np.abs(yy - y_) < 0.003)).any() else np.nan for y_ in yb])
+fl = np.interp(yb, yb[~np.isnan(fl)], fl[~np.isnan(fl)])
+for _ in range(2):
+    fl[1:-1] = (fl[:-2] + 2 * fl[1:-1] + fl[2:]) / 4
+floor_y = np.interp(yy, yb, fl)                                      # behind floorUntilYM: the floor's last height
+lift = np.maximum(np.interp(yy, ue[:, 0], ue[:, 1]) - floor_y, 0.0) * smooth(JU["fadeYM"][1], JU["fadeYM"][0], yy)
+gj = np.where(zz >= floor_y, smooth(floor_y + JU["liftSpanM"], floor_y, zz), smooth(JU["stillBelowZM"], floor_y, zz))
+dz = skin * lift * gj
+V[:, 2] += dz
+REC["jawUnderEdge"] = {"floorBeforeMm": [[round(float(y_) * 1000), round(float(z_) * 1000, 1)] for y_, z_ in zip(yb[::2], fl[::2])], "pointsMoved": int((dz > 5e-5).sum()), "largestLiftMm": round(float(dz.max()) * 1000, 1)}
+lap("the jaw's under edge " + json.dumps(REC["jawUnderEdge"]))
 # ------------------------------------------------------------------ hair: combed strands, a grid that runs along them
 Hh = SC["hair"]
 HL = np.array(Hh["hairline"], dtype=float) * 1e-3
