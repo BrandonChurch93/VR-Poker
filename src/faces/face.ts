@@ -29,7 +29,8 @@ export const faceAt = (input: FaceInput): Face => {
 
   const line = lineAt(input, c);
   const look = lookAtTick(world, man, tick, c, input.seat, numbers);
-  const { adds, headYaw } = addsAt(world, man, tick, c, input.body, line);
+  const laughSound = input.laughSound ?? input.performance?.sound ?? line.file?.sound ?? input.lastPerformance?.sound ?? null;
+  const { adds, headYaw, headPitch, laughSoundActive } = addsAt(world, man, tick, c, input.body, line, laughSound);
   // A blink always goes through (except none starts in a laugh's first 0.4 s): stepped, the step shows the most shut the lids are inside it.
   const laughSince = input.body?.laugh?.since ?? null;
   let blink = 0;
@@ -45,8 +46,8 @@ export const faceAt = (input: FaceInput): Face => {
     // The live side: his resting face and what the night adds to it.
     const live = (rest[name] ?? 0) + (adds[name] ?? 0);
     let v = live;
-    const fileValue = line.values ? line.values[name] : undefined;
-    if (line.values) {
+    const fileValue = !laughSoundActive && line.values ? line.values[name] : undefined;
+    if (!laughSoundActive && line.values) {
       let mine: number;
       // A spoken line owns the mouth: nothing is added to a mouth shape while it has it.
       if (isMouthShape(name, man, c)) mine = fileValue ?? 0;
@@ -70,8 +71,8 @@ export const faceAt = (input: FaceInput): Face => {
     shapes[name] = v > top ? top : v > 0 ? v : 0;
   }
 
-  // The head: where the look aims it, the listening, and the line's nods.
-  let pitch = look.head.pitch;
+  // The head: where the look aims it, the listening, the laugh shake, and the line's nods.
+  let pitch = look.head.pitch + headPitch;
   const accentsOf = line.file && (line.state === "playing" || line.state === "over") ? line.file : null;
   if (accentsOf) {
     const at = line.at;

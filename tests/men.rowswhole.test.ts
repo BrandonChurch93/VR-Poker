@@ -19,10 +19,16 @@ const k = hz / config.clock.puppetStepHz;
 const SEEDS = [2, 3, 1987] as const;
 const LONG = 600_000;
 /** The standing readings: the chained sha256 of world.game and world.talk (tests/men.cuts.test.ts prints them). */
+// RE-READ on the merge of the join's tip 5a52e082 into agent/rough-bodies (Dec 5, 2026, 7:06 AM MT): the chains
+// were e2a102439332e890 / ce02366e72ee7eff / a62cb5907cf039ee (seeds 2 / 1987 / 3) and are the three below; the
+// last ticks are the same. MEASURED apart: the chain of world.game alone is the same before and after the merge
+// on all three seeds (ea2edb93d2ecbb64 / d1abd424e7e25f96 / e90043609c05ff53); the chain of world.talk alone is
+// not (9b388a2f093dd50a / 34d9fd8844c18993 / 797b796a9e5fb894 after). So the game did not move and the talk
+// did, with the join's own changes of src/talk (the faces' bd7f06a7 in it), none of them this branch's.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
-  2: { chain: "e2a102439332e890", lastTick: 67059 },
-  1987: { chain: "ce02366e72ee7eff", lastTick: 113921 },
-  3: { chain: "a62cb5907cf039ee", lastTick: 96524 },
+  2: { chain: "3908ea50de4f0f16", lastTick: 67059 },
+  1987: { chain: "55e2397091923303", lastTick: 113921 },
+  3: { chain: "7d9f3c93f6967826", lastTick: 96524 },
 };
 const ON = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
 // The key false is named too, so that the nights of "today" stay today's when the join turns the key in the config.

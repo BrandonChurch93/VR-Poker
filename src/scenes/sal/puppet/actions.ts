@@ -81,6 +81,38 @@ export const PLAIN_MOVE = 0.2;
  */
 export const runMostSeconds = (seconds: readonly number[]): number => seconds[seconds.length - 1] ?? 0;
 
+/**
+ * A PUSH SQUEEZED INTO A RUN IS DRAWN AS A VARIANT THAT CAN BE DRAWN IN ITS TICKS (the lead's ruling B752,
+ * Dec 5, 2026). The pose is drawn on puppet steps; a release's mark stands on the tick its key is reached. In
+ * few ticks the toss's lift and drop fall between two drawn steps: on the tick of the release the drawn hand
+ * is still over his money (MEASURED: Donnie's raise, the toss, squeezed with a top up to 28 ticks: his hand
+ * 0.2908 m from the table's middle on the tick of the release, the line's ring 0.16 m).
+ * For each push and each variant (0 the straight push, 1 the toss, 2 the slide): the least ticks at which
+ * the hand is inside the line's ring on the tick of every release, and at every length above it up to the
+ * action's own. MEASURED over the three men by tests/men.squeeze.test.ts, which reads them again from the
+ * pose itself; the largest of the three men is written.
+ */
+export const PUSH_LEAST_TICKS: Readonly<Record<string, readonly number[]>> = {
+  ante: [24, 15, 8],
+  "push a bet": [24, 15, 8],
+  call: [24, 15, 8],
+  raise: [23, 47, 22],
+};
+
+/**
+ * The variant a push is drawn as when the run gives it `ticks`: the picked one where its releases can be
+ * drawn in them, else the next variant after it that can; the picked one where none can. No stream is read.
+ */
+export const pushVariantFor = (action: string, picked: number, ticks: number): number => {
+  const least = PUSH_LEAST_TICKS[action];
+  if (!least || least[picked] === undefined || ticks >= least[picked]) return picked;
+  for (let i = 1; i < least.length; i++) {
+    const v = (picked + i) % least.length;
+    if (ticks >= least[v]) return v;
+  }
+  return picked;
+};
+
 function low(v: number | readonly [number, number]): number {
   return typeof v === "number" ? v : v[0];
 }
@@ -714,6 +746,18 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
       { at: 0.68, open: 0.4 },
       { at: 0.8, open: 0.05 },
       { at: 0.9, open: 0.3 },
+    ],
+  },
+  serve: {
+    kind: "react",
+    seconds: fixed(4.0),
+    variants: 1,
+    look: "You",
+    keys: (_v, _a, ch) => [
+      { at: 0.1, L: R("line", 0.06), lean: 0.06 * ch.gesture },
+      { at: 0.4, L: R("restL", -0.18, -0.06, -0.04), lean: 0.08 * ch.gesture },
+      { at: 0.78, L: R("pot", 0.04), lean: 0.16 * ch.gesture },
+      { at: 1, L: R("restL"), lean: 0 },
     ],
   },
 };

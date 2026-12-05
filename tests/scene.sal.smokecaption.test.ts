@@ -340,17 +340,19 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
     }
   });
 
-  it("Call 251: stand-in fallback when built Sal is absent returns null cigarTip and stand-in headBox", async () => {
+  it("Call 251 / B441 #3: absent built Sal fails loudly, leaves cigarTip null and smoke on fallback start", async () => {
     const root = new THREE.Group();
-    await builtSal({
-      files: { body: "missing-body", head: "missing-head" },
-      load: async () => {
-        throw new Error("built files absent");
-      },
-      standIn: () => ({ draw() {} }),
-    })(SAL, { tier: "rough", root } as never, { config } as never);
+    await expect(
+      builtSal({
+        files: { body: "missing-body", head: "missing-head" },
+        load: async () => {
+          throw new Error("built files absent");
+        },
+        standIn: () => ({ draw() {} }),
+      })(SAL, { tier: "rough", root } as never, { config } as never),
+    ).rejects.toThrow(/built files absent/);
 
-    expect(builtState().drawn).toBe("stand-in");
+    expect(builtState().drawn).toBe("not built yet");
     expect(builtCigarTip()).toBeNull();
 
     const fallback0 = look.smoke.thread.starts[0]!;

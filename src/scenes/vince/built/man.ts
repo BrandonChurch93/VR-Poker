@@ -13,6 +13,8 @@ import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
 import { performanceAt, type Now } from "./played";
+import { makePoser } from "../../men/mix";
+import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -36,8 +38,12 @@ export interface JoinOptions {
   /** The body file's scene and its performances, as GLTFLoader gives them. */
   body: THREE.Object3D;
   animations: readonly THREE.AnimationClip[];
-  /** The tier drawn. Given as "rough", his glass is made without three.js `transmission` (puppet/props.ts). */
+  /** The tier drawn. Given as "rough", his own glass (only with `ownGlass`) is made without three.js `transmission` (puppet/props.ts). */
   tier?: Tier;
+  /** True: his own glass is built (a bench with no table). Left out, as in the game: no glass of his; the table's is the one (B510). */
+  ownGlass?: boolean;
+  /** True: his own fan of five is built (a bench with no table). Left out, as in the game: no fan of his; the table's cards are his hand (B505). */
+  ownFan?: boolean;
   /** His built head (src/faces/head.ts). Left out (a test of the body alone), the stand-in ovoid stays on the mount. */
   head?: Head;
   /** The baked faces of his lines, by line id. Left out: every line plays with a resting mouth. */
@@ -59,6 +65,10 @@ export interface Shown {
   face: Face | null;
   /** What was done, in the order it was done: the tests read it. */
   order: string[];
+  /** The breath's rise laid on the chest on this step, metres (eased off through a sip: src/scenes/men/sip.ts). */
+  breathM: number;
+  /** The share of the look's turn and of the breath's rise taken off on this step (0 outside a sip). */
+  sipOff: number;
 }
 
 export interface BuiltVince {
@@ -76,12 +86,16 @@ export interface BuiltVince {
   props: VinceSeatProps;
   /** Every performance name of the body's file. */
   names: ReadonlySet<string>;
+  /** His sips' rows by the clip's name: the step the hand is at the glass and the step the glass is back (src/scenes/men/sip.ts). */
+  sips: ReadonlyMap<string, SipRow>;
   clips: ReadonlyMap<string, Clip>;
   /** The bones the performance writes: every bone of the body's file. */
   bones: readonly THREE.Object3D[];
   drawAt(world: Readonly<World>, tick: number, options?: DrawOptions): Shown;
   /** Apply one performance's STEP pose to every bone from rest. */
   pose(name: string, step: number): void;
+  /** Poses the bones for what `performanceAt` answers: a performance's step, or the going-over from the pose he was in (src/scenes/men/drawn.ts). The face and the breath are not laid on. */
+  showNow(now: Readonly<Now>): void;
   /** Disposes every geometry and material under root. */
   dispose(): void;
 }
@@ -149,7 +163,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   if (!chest) throw new Error(`built Vince: the body's file holds no bone named ${CHEST}`);
   const standinHead = options.body.getObjectByName(STANDIN_HEAD_NAME);
   if (!standinHead) throw new Error(`built Vince: the body's file holds no stand-in head named ${STANDIN_HEAD_NAME}`);
-  const props = attachVinceProps(root, body, c, options.tier);
+  const props = attachVinceProps(root, body, c, options.tier, options.ownGlass === true, options.ownFan === true);
   const head = options.head ?? null;
   if (head) {
     // The built head takes the stand-in's place on the mount: the ovoid leaves the scene (B480), it is not hidden.
@@ -209,14 +223,38 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     bone.position.addScaledVector(_v, m);
   };
 
+  // His sips' rows (the step the hand is at the glass, the step the glass is back), read from the clips as
+  // posed, and the look's turn taken off the head and the shoulders for those steps: src/scenes/men/sip.ts.
+  const sips = new Map<string, SipRow>();
+  for (const name of names) {
+    if (!name.startsWith("vince.action.sip.")) continue;
+    const held: HoldPose[] = [];
+    for (let step = 0; step < clips.get(name)!.steps; step++) {
+      pose(name, step);
+      root.updateMatrixWorld(true);
+      body.holds.R.getWorldPosition(_v);
+      body.holds.R.getWorldQuaternion(_now);
+      held.push({ p: [_v.x, _v.y, _v.z], q: [_now.x, _now.y, _now.z, _now.w] });
+    }
+    const row = sipRowOf(held);
+    if (row) sips.set(name, row);
+  }
+  pose("", 0);
+  root.updateMatrixWorld(true);
+
+  const poseDrawn = makePoser(bones, pose);
+
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Vince;
     const order: string[] = [];
     const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
 
     // 1. Apply action pose cleanly from rest to every bone.
-    pose(now.name, now.step);
+    // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
+    poseDrawn(now);
     root.updateMatrixWorld(true);
+    // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
+    const off = lookOffAt(sips, now);
     order.push("action");
 
     // 2. With his built head: the faces' reader gives the face of this tick (his line's shapes, the blink, where
@@ -256,7 +294,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
             stepped: man.stepped,
             head: head.numbers,
           });
-        face = read();
+        face = lookEased(read(), off);
         if (head.eyes.left && head.eyes.right) {
           // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
           // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
@@ -281,7 +319,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           body.head.quaternion.copy(_keepHead);
           chest.quaternion.copy(_keepChest);
           root.updateMatrixWorld(true);
-          face = read();
+          face = lookEased(read(), off);
         }
       }
       order.push("faceAt");
@@ -299,7 +337,10 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     const stepTick = Math.floor(tick / k) * k;
     const tSec = stepTick / clock.tickHz;
     const breathPhase = Math.sin((2 * Math.PI * tSec) / VINCE.idle.breathSeconds);
-    riseOnTop(chest, BREATH_M * breathPhase);
+    // The breath's rise lifts the arms and the head alike; through a sip it is eased off with the look's turn, so
+    // the hand is at the glass where the clip puts it and the glass is let go at its place (src/scenes/men/sip.ts).
+    const breathM = BREATH_M * breathPhase * (1 - Math.min(1, off));
+    riseOnTop(chest, breathM);
     order.push("breath");
 
     // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
@@ -308,7 +349,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     order.push("props");
 
     root.updateMatrixWorld(true);
-    return { now, face, order };
+    return { now, face, order, breathM, sipOff: off };
   };
 
   const dispose = (): void => {
@@ -327,7 +368,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     for (const m of mats) m.dispose();
   };
 
-  const man: BuiltVince = { root, body, head, standinHead, stepped: options.stepped !== false, props, names, clips, bones, drawAt, pose, dispose };
+  const man: BuiltVince = { root, body, head, standinHead, stepped: options.stepped !== false, props, names, sips, clips, bones, drawAt, pose, showNow: poseDrawn, dispose };
   return man;
 };
 

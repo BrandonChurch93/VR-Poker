@@ -3,12 +3,16 @@
 // Moves focus smoothly to the target within 0.2 s and back to config/look.json's base focusM
 // within 0.2 s when lowered or looked away from. Headset rendering (drawHeadset) never uses the lens.
 import type { Quat, Vec3, World } from "../core/world";
+import { WATCH_SEAT, watchSeat } from "../hands";
+import { kindOf } from "../scenes/table/kinds";
 import { helpOnWrist } from "../ui/help";
 
 export interface FocusRamp {
   blend: number;
   nearM: number;
   heldEngaged?: boolean;
+  /** Max |1/z_corner - 1/focusM| (1/m) across the four corners of the active read face. */
+  maxInvDelta?: number;
 }
 
 export interface LensConfig {
@@ -19,11 +23,29 @@ export interface LensConfig {
 export interface FocusTarget {
   depthM: number | null;
   heldEngaged: boolean;
+  /** Max |1/z_corner - 1/focusM| (1/m) across the four corners of the winning read face. */
+  maxInvDelta: number;
 }
 
 const COS_IN_15 = Math.cos((15 * Math.PI) / 180);
 const COS_OUT_20 = Math.cos((20 * Math.PI) / 180);
 const COS_FACE_60 = Math.cos((60 * Math.PI) / 180);
+const FOCUS_COC_PX = 1;
+const FOCUS_REF_HEIGHT_PX = 1530;
+const FOCUS_TAN_HALF_FOV = Math.tan(((70 * Math.PI) / 180) / 2);
+const FOCUS_MIN_RADIUS_SHARE = 0.15;
+
+/**
+ * B725 (1): Largest lens radius share in [0.15, 1] at which every corner of the read face
+ * has a thin-lens blur circle diameter of 1 px or less at 2720x1530 (70 deg vertical FOV).
+ */
+export const readingRadiusShare = (maxInvDelta: number, baseRadiusM: number): number => {
+  if (!Number.isFinite(maxInvDelta) || maxInvDelta <= 1e-6 || !Number.isFinite(baseRadiusM) || baseRadiusM <= 0) {
+    return 1;
+  }
+  const maxRadiusM = (FOCUS_COC_PX * FOCUS_TAN_HALF_FOV) / (FOCUS_REF_HEIGHT_PX * maxInvDelta);
+  return Math.max(FOCUS_MIN_RADIUS_SHARE, Math.min(1, maxRadiusM / baseRadiusM));
+};
 
 const turn = (v: Vec3, q: Quat): Vec3 => {
   const [qx, qy, qz, qw] = q;
@@ -51,33 +73,72 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
   const eye = world.hands.head.p;
   const rawFwd = turn([0, 0, -1], world.hands.head.q);
   const fl = Math.hypot(rawFwd[0], rawFwd[1], rawFwd[2]);
-  if (fl < 1e-6) return { depthM: null, heldEngaged: false };
+  if (fl < 1e-6) return { depthM: null, heldEngaged: false, maxInvDelta: 0 };
   const fx = rawFwd[0] / fl;
   const fy = rawFwd[1] / fl;
   const fz = rawFwd[2] / fl;
   const depthOf = (p: Vec3): number => (p[0] - eye[0]) * fx + (p[1] - eye[1]) * fy + (p[2] - eye[2]) * fz;
+  const maxInvDeltaOf = (focusM: number, corners: Vec3[]): number => {
+    const invF = 1 / Math.max(0.05, focusM);
+    let m = 0;
+    for (const c of corners) {
+      const invZ = 1 / Math.max(0.05, depthOf(c));
+      const d = Math.abs(invZ - invF);
+      if (d > m) m = d;
+    }
+    return m;
+  };
+  const worldPt = (p: Vec3, q: Quat, local: Vec3): Vec3 => {
+    const o = turn(local, q);
+    return [p[0] + o[0], p[1] + o[1], p[2] + o[2]];
+  };
 
   let best: number | null = null;
-  const consider = (d: number, maxM: number) => {
-    if (d >= 0.15 && d <= maxM && (best === null || d < best)) best = d;
+  let bestInvDelta = 0;
+  const consider = (d: number, maxM: number, corners: Vec3[]) => {
+    if (d >= 0.15 && d <= maxM && (best === null || d < best)) {
+      best = d;
+      bestInvDelta = maxInvDeltaOf(d, corners);
+    }
   };
 
   const u = world.ui;
   if (u && (u.helpOpen || u.watchUp)) {
     const wrist = world.hands.left.wrist;
-    let local: Vec3;
     if (u.helpOpen) {
       const on = helpOnWrist();
-      local = [
+      const centerLocal: Vec3 = [
         on.foot[0] + on.up[0] * (on.heightM / 2),
         on.foot[1] + on.up[1] * (on.heightM / 2),
         on.foot[2] + on.up[2] * (on.heightM / 2),
       ];
+      const hw = on.widthM / 2;
+      const corners: Vec3[] = [];
+      for (const sx of [-1, 1]) {
+        for (const sy of [0, 1]) {
+          corners.push(
+            worldPt(wrist.p, wrist.q, [
+              on.foot[0] + on.right[0] * (sx * hw) + on.up[0] * (sy * on.heightM),
+              on.foot[1] + on.right[1] * (sx * hw) + on.up[1] * (sy * on.heightM),
+              on.foot[2] + on.right[2] * (sx * hw) + on.up[2] * (sy * on.heightM),
+            ]),
+          );
+        }
+      }
+      consider(depthOf(worldPt(wrist.p, wrist.q, centerLocal)), 0.85, corners);
     } else {
-      local = [-0.02, 0.025, 0.008];
+      const seat = watchSeat(wrist);
+      const dialY = WATCH_SEAT.dialAboveSeatMm / 1000;
+      const r = WATCH_SEAT.dialDiameterMm / 2000;
+      const center = worldPt(seat.p, seat.q, [0, dialY, 0]);
+      const corners: Vec3[] = [
+        worldPt(seat.p, seat.q, [-r, dialY, -r]),
+        worldPt(seat.p, seat.q, [r, dialY, -r]),
+        worldPt(seat.p, seat.q, [-r, dialY, r]),
+        worldPt(seat.p, seat.q, [r, dialY, r]),
+      ];
+      consider(depthOf(center), 0.85, corners);
     }
-    const off = turn(local, wrist.q);
-    consider(depthOf([wrist.p[0] + off[0], wrist.p[1] + off[1], wrist.p[2] + off[2]]), 0.85);
   }
 
   const cosGazeLimit = prevHeldEngaged ? COS_OUT_20 : COS_IN_15;
@@ -101,32 +162,44 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
     const cosFace = (rawNormal[0] * -dx + rawNormal[1] * -dy + rawNormal[2] * -dz) / (nl * dist);
     if (cosFace < COS_FACE_60) continue;
     heldHit = true;
-    consider(d, 0.7);
+    const [w, thick, h] = kindOf(t.kind).size;
+    const hw = w / 2;
+    const hh = h / 2;
+    const hy = thick / 2;
+    const corners: Vec3[] = [
+      worldPt(t.p, t.q, [-hw, hy, -hh]),
+      worldPt(t.p, t.q, [hw, hy, -hh]),
+      worldPt(t.p, t.q, [-hw, hy, hh]),
+      worldPt(t.p, t.q, [hw, hy, hh]),
+    ];
+    consider(d, 0.7, corners);
   }
 
-  return { depthM: best, heldEngaged: heldHit };
+  return { depthM: best, heldEngaged: heldHit, maxInvDelta: bestInvDelta };
 };
 
 export const readingFocusDepthM = (world: Readonly<World>, prevHeldEngaged = false): number | null =>
   readingFocusTarget(world, prevHeldEngaged).depthM;
 
-/** Advances the 0.2 s focus ramp one simulation tick and returns the eased { blend, nearM, heldEngaged }. */
+/** Advances the 0.2 s focus ramp one simulation tick and returns the eased { blend, nearM, heldEngaged, maxInvDelta }. */
 export const stepReadingFocus = (
   state: FocusRamp,
   targetM: number | null,
   tickHz: number,
   heldEngaged = false,
+  maxInvDelta = 0,
 ): FocusRamp => {
   const rate = 1 / Math.max(1, Math.round(0.2 * tickHz));
   state.heldEngaged = heldEngaged;
   if (targetM !== null) {
     state.nearM = targetM;
+    state.maxInvDelta = maxInvDelta;
     state.blend = Math.min(1, state.blend + rate);
   } else {
     state.blend = Math.max(0, state.blend - rate);
   }
   const s = state.blend;
-  return { blend: s * s * (3 - 2 * s), nearM: state.nearM, heldEngaged };
+  return { blend: s * s * (3 - 2 * s), nearM: state.nearM, heldEngaged, maxInvDelta: state.maxInvDelta ?? 0 };
 };
 
 /** Resolves the thin-lens focus for the player's eyes view on desktop tier=film. */
@@ -134,5 +207,9 @@ export const lensForEyes = (world: Readonly<World>, base: LensConfig): LensConfi
   const f = (world.ui as { focus?: FocusRamp } | undefined)?.focus;
   if (!f || f.blend <= 0 || !Number.isFinite(f.nearM)) return base;
   const t = Math.max(0, Math.min(1, f.blend));
-  return { radiusM: base.radiusM, focusM: base.focusM + (f.nearM - base.focusM) * t };
+  const share = readingRadiusShare(f.maxInvDelta ?? 0, base.radiusM);
+  return {
+    radiusM: base.radiusM * (1 + (share - 1) * t),
+    focusM: base.focusM + (f.nearM - base.focusM) * t,
+  };
 };

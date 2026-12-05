@@ -390,6 +390,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     focusTarget.depthM,
     ctx.clock.tickHz,
     focusTarget.heldEngaged,
+    focusTarget.maxInvDelta,
   );
 
   // Captions: every spoken line being said shows the part of its words that is due now.

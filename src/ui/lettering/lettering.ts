@@ -278,6 +278,17 @@ export const drawBacking = (target: Pixels, kind: BackingKind, capPx: number, st
         r = ground[0] * mul;
         g = ground[1] * mul;
         bl = ground[2] * mul;
+        // B690 (2)(d): one clean warm-brass hairline inside all four edges of every speaking & refusal plate
+        // so both rough and film keep identical, unbroken four-sided edges with the lamp on or out.
+        const softRimAt = feather + Math.max(2, capPx * 0.08);
+        const softRimW = Math.max(1.6, capPx * 0.048);
+        const dRim = Math.abs(inside - softRimAt);
+        if (dRim < softRimW) {
+          const a = (1 - dRim / softRimW) * 0.58;
+          r = r + (128 - r) * a;
+          g = g + (104 - g) * a;
+          bl = bl + (76 - bl) * a;
+        }
       } else {
         // Worn 1980s cardstock: weathered edges & subtle perimeter thumb-wear, keeping the word interior clean & even.
         const fiber = fiberY + Math.sin(x * 1.35) * 0.008;

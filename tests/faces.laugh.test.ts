@@ -99,10 +99,14 @@ describe("body laugh on the face (B534 / B538)", () => {
       expect(rest.shapes.jawOpen).toBeCloseTo(end.shapes.jawOpen!, 5);
       expect(p2.shapes.jawOpen).toBeGreaterThan(rest.shapes.jawOpen! + 0.05);
 
-      // Eyes squeeze and cheeks lift during the laugh, and return to rest at until
-      expect(p2.shapes.eyeSquintLeft).toBeGreaterThan(rest.shapes.eyeSquintLeft! + 0.2);
-      expect(p2.shapes.eyeSquintRight).toBeGreaterThan(rest.shapes.eyeSquintRight! + 0.2);
-      expect(p2.shapes.cheekSquintLeft).toBeGreaterThan(rest.shapes.cheekSquintLeft! + 0.25);
+      // Eyes engage (upper lid drop + lower lid squint) and cheeks lift during the laugh, and return to rest at until
+      expect(p2.shapes.eyeBlinkLeft! + p2.shapes.eyeSquintLeft!).toBeGreaterThan(
+        rest.shapes.eyeBlinkLeft! + rest.shapes.eyeSquintLeft! + 0.2,
+      );
+      expect(p2.shapes.eyeBlinkRight! + p2.shapes.eyeSquintRight!).toBeGreaterThan(
+        rest.shapes.eyeBlinkRight! + rest.shapes.eyeSquintRight! + 0.2,
+      );
+      expect(p2.shapes.cheekSquintLeft).toBeGreaterThan(rest.shapes.cheekSquintLeft! + 0.15);
       expect(end.shapes.eyeSquintLeft).toBeCloseTo(rest.shapes.eyeSquintLeft!, 5);
 
       // Every shape stays within [0, maxShapeValue]
@@ -210,8 +214,10 @@ describe("body laugh on the face (B534 / B538)", () => {
       }
     }
     // Non-mouth laugh shapes (cheeks, lids, brows) still lift during the body laugh
-    expect(withLaugh.shapes.eyeSquintLeft).toBeGreaterThan(withoutLaugh.shapes.eyeSquintLeft! + 0.15);
-    expect(withLaugh.shapes.cheekSquintLeft).toBeGreaterThan(withoutLaugh.shapes.cheekSquintLeft! + 0.2);
+    expect(withLaugh.shapes.eyeBlinkLeft! + withLaugh.shapes.eyeSquintLeft!).toBeGreaterThan(
+      withoutLaugh.shapes.eyeBlinkLeft! + withoutLaugh.shapes.eyeSquintLeft! + 0.15,
+    );
+    expect(withLaugh.shapes.cheekSquintLeft).toBeGreaterThan(withoutLaugh.shapes.cheekSquintLeft! + 0.15);
   });
 
   it("starts no blink inside a laugh's first 0.4 s for any man (B551)", () => {

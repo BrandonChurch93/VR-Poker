@@ -52,10 +52,12 @@ const run = async (openedAt: Tier, then: Tier[]): Promise<Said[]> => {
 };
 
 describe("setTier at the page draws the scene of that tier (B208, 2a)", () => {
-  it(
-    "after setTier(X) the page says and draws what a page opened at tier X says and draws; going back gives the first bytes again",
-    async () => {
-      for (const x of ["film", "rough"] as Tier[]) {
+  // B779 (5): split the two symmetric directions (to film, to rough) into two tests in the same file
+  // so each stays well under the 480 s bar (limit 600 s unchanged; no assertion lost or weakened).
+  for (const x of ["film", "rough"] as Tier[]) {
+    it(
+      `after setTier(${x}) the page says and draws what a page opened at tier ${x} says and draws; going back gives the first bytes again`,
+      async () => {
         const [openedAtX] = await run(x, []);
         const [before, after, back] = await run(other(x), [x, other(x)]);
         expect(openedAtX!.tier).toBe(x);
@@ -77,8 +79,8 @@ describe("setTier at the page draws the scene of that tier (B208, 2a)", () => {
         console.log(
           `MEASURED setTier(${x}) on a page opened at ${other(x)} (hand.ante, seed 2, 640 by 360, view room.v1, software drawing): still sha256 ${after!.still.slice(0, 16)} = the page opened at ${x} (${openedAtX!.still.slice(0, 16)}); before setTier ${before!.still.slice(0, 16)} (${before!.still === after!.still ? "the same bytes as after" : "other bytes than after"}); back at ${other(x)} ${back!.still.slice(0, 16)}; info().assets ${after!.assets}, info().men ${JSON.stringify(after!.men)}; shapes held on the card: opened at ${x} ${openedAtX!.geometries}, opened at ${other(x)} ${before!.geometries}, after setTier(${x}) ${after!.geometries}, back ${back!.geometries}`,
         );
-      }
-    },
-    600_000,
-  );
+      },
+      600_000,
+    );
+  }
 });

@@ -1,0 +1,34 @@
+vince (rough): 8516 vertices of vince_body (4992, skinned); vince_jacket (2870, skinned); vince_standin_head (298, skinned); vince.prop.cards (120); vince.prop.glassWall (124); vince.prop.whiskeyLiquid (112)
+  behind him: table.chairs (234 triangles within 1.2 m), room.walls (874 triangles within 1.2 m), room.kegs (3220 triangles within 1.2 m), room.crates (776 triangles within 1.2 m), room.shelf (1168 triangles within 1.2 m); before him: table.rail (994), table.felt (1129), table.table (2031), table.chairs (234)
+  farthest back: vince.action.lean-back.1 step 5, head -52.9 mm toward the table from the rest
+    back and shoulders | table.chairs: 4477 vertices; through 0; least gap 11.1 mm (chest); in the rest 28.5 mm (chest)
+    back and shoulders | room.walls: 4477 vertices; through 0; least gap 273.4 mm (chest); in the rest 296.3 mm (chest)
+    back and shoulders | room.kegs: 4477 vertices; through 0; least gap none within 1.5 m; in the rest none within 1.5 m
+    back and shoulders | room.crates: 4477 vertices; through 0; least gap none within 1.5 m; in the rest none within 1.5 m
+    back and shoulders | room.shelf: 4477 vertices; through 0; least gap none within 1.5 m; in the rest none within 1.5 m
+    head | table.chairs: 631 vertices; through 0; least gap none within 1.5 m; in the rest none within 1.5 m
+    head | room.walls: 631 vertices; through 0; least gap 242.3 mm (head); in the rest 297.8 mm (head)
+    head | room.kegs: 631 vertices; through 0; least gap none within 1.5 m; in the rest none within 1.5 m
+    head | room.crates: 631 vertices; through 0; least gap none within 1.5 m; in the rest none within 1.5 m
+    head | room.shelf: 631 vertices; through 0; least gap 166.4 mm (head); in the rest 178.6 mm (head)
+  farthest forward: vince.action.idle-at-the-table.1 step 0, head 0 mm toward the table from the rest
+    chest and arms | table.rail: 6271 vertices; through 0; inside 429 (196.8 mm under, thumb_1_L); under its top 14 (deepest 9.4 mm, forearm_R); least gap 2.3 mm (forearm_R); in the rest 2.3 mm (forearm_R)
+    chest and arms | table.felt: 6271 vertices; through 0; inside 1150 (217.1 mm under, index_1_L); under its top 288 (deepest 34.4 mm, ring_3_R); least gap none within 1.5 m; in the rest none within 1.5 m
+    chest and arms | table.table: 6271 vertices; through 0; inside 1354 (341.1 mm under, index_1_L); under its top 0; least gap 25.5 mm (thumb_1_R); in the rest 25.5 mm (thumb_1_R)
+    chest and arms | table.chairs: 6271 vertices; through 0; inside 0; under its top 0; least gap 119.4 mm (spine_1); in the rest 119.4 mm (spine_1)
+donnie (rough): 7179 vertices of donnie_body (5575, skinned); donnie_sleeves (1016, skinned); donnie_standin_head (146); donnie_cards (160);  (100);  (34);  (100);  (24);  (24)
+  behind him: table.chairs (234 triangles within 1.2 m), room.walls (72 triangles within 1.2 m), room.kegs (454 triangles within 1.2 m), room.crates (32 triangles within 1.2 m); before him: table.rail (996), table.felt (1133), table.table (2035), table.chairs (234)
+  farthest back: donnie.action.lean-back.1 step 8, head -50.6 mm toward the table from the rest
+    back and shoulders | table.chairs: 3942 vertices; through 0; least gap 4.7 mm (spine_2); in the rest 9.4 mm (spine_1)
+    back and shoulders | room.walls: 3942 vertices; through 0; least gap none within 1.5 m; in the rest none within 1.5 m
+    back and shoulders | room.kegs: 3942 vertices; through 0; least gap none within 1.5 m; in the rest none within 1.5 m
+    back and shoulders | room.crates: 3942 vertices; through 0; least gap 1103.1 mm (upper_arm_R); in the rest 1137.6 mm (upper_arm_R)
+    head | table.chairs: 196 vertices; through 0; least gap none within 1.5 m; in the rest none within 1.5 m
+    head | room.walls: 196 vertices; through 0; least gap none within 1.5 m; in the rest none within 1.5 m
+    head | room.kegs: 196 vertices; through 0; least gap none within 1.5 m; in the rest none within 1.5 m
+    head | room.crates: 196 vertices; through 0; least gap none within 1.5 m; in the rest none within 1.5 m
+  farthest forward: donnie.action.idle-at-the-table.1 step 0, head 0 mm toward the table from the rest
+    chest and arms | table.rail: 5479 vertices; through 0; inside 206 (161.6 mm under, hand_L); under its top 39 (deepest 24.0 mm, thumb_3_R); least gap 3.2 mm (forearm_R); in the rest 3.2 mm (forearm_R)
+    chest and arms | table.felt: 5479 vertices; through 0; inside 958 (187.4 mm under, hand_L); under its top 242 (deepest 26.1 mm, ring_3_R); least gap none within 1.5 m; in the rest none within 1.5 m
+    chest and arms | table.table: 5479 vertices; through 0; inside 1161 (311.4 mm under, hand_L); under its top 14 (deepest 2.5 mm, thumb_3_R); least gap 0.0 mm (thumb_3_R); in the rest 0.0 mm (thumb_3_R)
+    chest and arms | table.chairs: 5479 vertices; through 0; inside 0; under its top 0; least gap 154.8 mm (spine_1); in the rest 154.8 mm (spine_1)

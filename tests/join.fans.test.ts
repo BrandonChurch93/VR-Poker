@@ -98,7 +98,9 @@ describe("the men's held cards are one mesh with one material each (whole-game j
   it("Vince's fan: the five boxes where they stood, edge, face and back coloured as before; 60 triangles", () => {
     const root = new THREE.Group();
     const body = { holds: { L: new THREE.Group(), R: new THREE.Group() } } as unknown as Body;
-    const props = attachVinceProps(root, body, config, "rough");
+    // His own fan is built only where it is asked for (`ownFan`: a bench with no table; never in the game, B505).
+    expect(attachVinceProps(new THREE.Group(), body, config, "rough").cardFan).toBeNull();
+    const props = attachVinceProps(root, body, config, "rough", false, true) as ReturnType<typeof attachVinceProps> & { cardFan: THREE.Group };
     expect(props.cardFan.name).toBe("vince.prop.cardFan");
     expect(props.cardFan.parent).toBe(body.holds.L);
     const mesh = oneMeshOf(props.cardFan);
@@ -127,7 +129,9 @@ describe("the men's held cards are one mesh with one material each (whole-game j
   it("Donnie's fan: each card's box, back and inset where they stood, coloured as before; 80 triangles", () => {
     const root = new THREE.Group();
     const holdL = new THREE.Group();
-    const props = attachDonnieProps(root, holdL, new THREE.Group());
+    // His own fan is built only where it is asked for (`ownFan`: a bench with no table; never in the game, B505).
+    expect(attachDonnieProps(new THREE.Group(), new THREE.Group(), new THREE.Group()).cards).toBeNull();
+    const props = attachDonnieProps(root, holdL, new THREE.Group(), false, true) as ReturnType<typeof attachDonnieProps> & { cards: THREE.Group };
     expect(props.cards.name).toBe("donnie_prop_cards");
     expect(props.cards.parent).toBe(holdL);
     const mesh = oneMeshOf(props.cards);

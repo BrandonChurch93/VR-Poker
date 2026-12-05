@@ -192,4 +192,17 @@ describe("the live lights on what moves", () => {
       expect(lights.men[seat].top.castShadow).toBe(false);
     }
   });
+
+  it("uses a 1024x1024 lamp shadow map on rough tier and keeps 2048x2048 on film tier (B784-3)", () => {
+    const lights = built();
+    lights.set(now(1), frame());
+    expect(lights.lamp.shadow.mapSize.x).toBe(1024);
+    expect(lights.lamp.shadow.mapSize.y).toBe(1024);
+    lights.set(now(1), { ...frame(), tier: "film" });
+    expect(lights.lamp.shadow.mapSize.x).toBe(2048);
+    expect(lights.lamp.shadow.mapSize.y).toBe(2048);
+    lights.set(now(1), frame());
+    expect(lights.lamp.shadow.mapSize.x).toBe(1024);
+    expect(lights.lamp.shadow.mapSize.y).toBe(1024);
+  });
 });
