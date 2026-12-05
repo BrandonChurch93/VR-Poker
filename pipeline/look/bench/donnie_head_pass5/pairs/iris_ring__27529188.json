@@ -1,0 +1,299 @@
+{
+ "rule": "In a pair made by compose_pack.py (two halves 600 x 680, 2 pixels a millimetre, the eye line on row 250, the pupils\n92.16 mm apart): for each eye of each half the pupil's middle is the middle of the pixels darker than `PUPIL_UNDER`\nwithin 14 pixels of where the frame puts it. The ring is every pixel between `RING` pixels of that middle (the pupil\nends at 9.6 pixels and the iris at 17.0 by donnie.json's eye angles on a 23.5 mm ball) lying within 40 degrees of\nlevel on either side, so the part of the iris under the upper lid and its shadow is not read; pixels lighter than the\nring's median by more than 50 (the lamp's point of light) are left out. Mean sRGB, 0 to 255, and the pupil's own mean\n(pixels within 6 pixels of the middle) for comparison.\n\nIn a head file (the eyeballs carry no picture; their colour is COLOR_0 on their points): the eyeball's points lying\nbetween the pupil's angle + 0.5 degree and the iris's angle + 0.5 degree from straight ahead (the rows of points of\nthe iris: four in the film file, two in the rough one, which has none between); their COLOR_0 (linear in the file)\nturned to sRGB; mean over the points, and the pupil's points (inside the pupil's angle - 1 degree) likewise. No light\nis in that number.",
+ "pairs": {
+  "rest_front__mustache_after_dad56743.png": {
+   "sheet": {
+    "pictureLeft": {
+     "middle": [
+      208.2,
+      248.1
+     ],
+     "pixels": 146,
+     "leftOutAsLight": 7,
+     "ringMeanSRGB": [
+      76.1,
+      47.3,
+      44.2
+     ],
+     "pupilMeanSRGB": [
+      43.5,
+      26.3,
+      27.0
+     ]
+    },
+    "pictureRight": {
+     "middle": [
+      392.0,
+      248.5
+     ],
+     "pixels": 146,
+     "leftOutAsLight": 6,
+     "ringMeanSRGB": [
+      74.9,
+      52.4,
+      51.7
+     ],
+     "pupilMeanSRGB": [
+      38.0,
+      25.2,
+      29.2
+     ]
+    },
+    "bothEyesRingMeanSRGB": [
+     75.5,
+     49.8,
+     48.0
+    ],
+    "bothEyesPupilMeanSRGB": [
+     40.8,
+     25.8,
+     28.1
+    ]
+   },
+   "render": {
+    "pictureLeft": {
+     "middle": [
+      208.2,
+      249.2
+     ],
+     "pixels": 152,
+     "leftOutAsLight": 0,
+     "ringMeanSRGB": [
+      90.0,
+      58.0,
+      54.1
+     ],
+     "pupilMeanSRGB": [
+      44.2,
+      25.8,
+      26.8
+     ]
+    },
+    "pictureRight": {
+     "middle": [
+      392.5,
+      249.5
+     ],
+     "pixels": 152,
+     "leftOutAsLight": 0,
+     "ringMeanSRGB": [
+      83.2,
+      54.3,
+      50.8
+     ],
+     "pupilMeanSRGB": [
+      40.9,
+      23.9,
+      24.8
+     ]
+    },
+    "bothEyesRingMeanSRGB": [
+     86.6,
+     56.1,
+     52.5
+    ],
+    "bothEyesPupilMeanSRGB": [
+     42.5,
+     24.9,
+     25.8
+    ]
+   },
+   "renderLessSheet": [
+    11.1,
+    6.3,
+    4.5
+   ],
+   "eachChannelWithin15": true
+  },
+  "rest_front__rough_mustache_after_dad56743.png": {
+   "sheet": {
+    "pictureLeft": {
+     "middle": [
+      208.2,
+      248.1
+     ],
+     "pixels": 146,
+     "leftOutAsLight": 7,
+     "ringMeanSRGB": [
+      76.1,
+      47.3,
+      44.2
+     ],
+     "pupilMeanSRGB": [
+      43.5,
+      26.3,
+      27.0
+     ]
+    },
+    "pictureRight": {
+     "middle": [
+      392.0,
+      248.5
+     ],
+     "pixels": 146,
+     "leftOutAsLight": 6,
+     "ringMeanSRGB": [
+      74.9,
+      52.4,
+      51.7
+     ],
+     "pupilMeanSRGB": [
+      38.0,
+      25.2,
+      29.2
+     ]
+    },
+    "bothEyesRingMeanSRGB": [
+     75.5,
+     49.8,
+     48.0
+    ],
+    "bothEyesPupilMeanSRGB": [
+     40.8,
+     25.8,
+     28.1
+    ]
+   },
+   "render": {
+    "pictureLeft": {
+     "middle": [
+      209.0,
+      250.4
+     ],
+     "pixels": 143,
+     "leftOutAsLight": 8,
+     "ringMeanSRGB": [
+      84.0,
+      55.0,
+      51.2
+     ],
+     "pupilMeanSRGB": [
+      45.9,
+      26.7,
+      27.6
+     ]
+    },
+    "pictureRight": {
+     "middle": [
+      392.5,
+      250.5
+     ],
+     "pixels": 152,
+     "leftOutAsLight": 0,
+     "ringMeanSRGB": [
+      76.1,
+      48.8,
+      45.5
+     ],
+     "pupilMeanSRGB": [
+      42.9,
+      25.2,
+      26.0
+     ]
+    },
+    "bothEyesRingMeanSRGB": [
+     80.0,
+     51.9,
+     48.4
+    ],
+    "bothEyesPupilMeanSRGB": [
+     44.4,
+     25.9,
+     26.8
+    ]
+   },
+   "renderLessSheet": [
+    4.5,
+    2.1,
+    0.4
+   ],
+   "eachChannelWithin15": true
+  }
+ },
+ "files": {
+  "donnie-head.film.glb": {
+   "eyeball_L": {
+    "ringRowsDegrees": [
+     12.7,
+     15.0,
+     18.1,
+     21.4
+    ],
+    "ringPoints": 96,
+    "ringMeanSRGB": [
+     84.0,
+     55.0,
+     51.7
+    ],
+    "pupilPoints": 97,
+    "pupilMeanSRGB": [
+     42.0,
+     25.0,
+     26.0
+    ],
+    "hasAPicture": false
+   },
+   "eyeball_R": {
+    "ringRowsDegrees": [
+     12.7,
+     15.0,
+     18.1,
+     21.4
+    ],
+    "ringPoints": 96,
+    "ringMeanSRGB": [
+     84.0,
+     55.0,
+     51.7
+    ],
+    "pupilPoints": 97,
+    "pupilMeanSRGB": [
+     42.0,
+     25.0,
+     26.0
+    ],
+    "hasAPicture": false
+   }
+  },
+  "donnie-head.rough.glb": {
+   "eyeball_L": {
+    "ringRowsDegrees": [
+     12.7,
+     21.4
+    ],
+    "ringPoints": 24,
+    "ringMeanSRGB": [
+     79.0,
+     51.0,
+     48.0
+    ],
+    "pupilPoints": 13,
+    "pupilMeanSRGB": [
+     42.0,
+     25.0,
+     26.0
+    ],
+    "hasAPicture": false
+   },
+   "eyeball_R": {
+    "ringRowsDegrees": [
+     12.7,
+     21.4
+    ],
+    "ringPoints": 24,
+    "ringMeanSRGB": [
+     79.0,
+     51.0,
+     48.0
+    ],
+    "pupilPoints": 13,
+    "pupilMeanSRGB": [
+     42.0,
+     25.0,
+     26.0
+    ],
+    "hasAPicture": false
+   }
+  }
+ }
+}

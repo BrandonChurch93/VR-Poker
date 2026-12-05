@@ -1,0 +1,202 @@
+{
+ "what": "The mustache's ride after `follow.hairs.stuck` and `follow.builtWith` (B546 (6), (7)); the iris ring's colour (B557).",
+ "commits": {
+  "headFiles": "dad56743490081f8fdd0a47843a83e0bd700b515 (build_head.py, donnie.json, both .glb files, build_record.json)",
+  "renders": "dad56743490081f8fdd0a47843a83e0bd700b515, 0 changes (each render's own record beside it in out/work says so; the KEY files carry it per picture)",
+  "measures": "27529188f7e3d0ceb65f61b563e10be0e23b9035, 0 changes (metrics.py with --tier, iris_ring.py; the head's files are the same bytes as at dad56743)"
+ },
+ "changes": 0,
+ "headFiles": {
+  "public/assets/men/donnie-head.film.glb": {
+   "bytes": 9211064,
+   "sha256": "44b2f52e8303e6d61fc362d61cd0ee5a1570f32273a1253a8c7e64d344c97dfb"
+  },
+  "public/assets/men/donnie-head.rough.glb": {
+   "bytes": 2667460,
+   "sha256": "f713c4c075def8f808c8450b0c0638560ca96630c4b1728f8845be8698b8e2bf"
+  }
+ },
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "whatTheProofLightDoes": "One wide round lamp at the viewer's left and an even sky light the clay; their numbers are those of the light commit aba87f47. A mirror-like surface (the wet eye's coat) does not see that lamp, the sky, the ground or the head itself: what it mirrors is one small round lamp (0.6 m across at 2.6 m, 7 W, 15 degrees to the viewer's left and 24 up), which gives the eye its gleam and adds no light to the clay's colour. Nothing is added to the head's file; the eye's material is the file's own (roughness 0.05, coat 1.0, coat roughness 0.075).",
+ "MEASURED": {
+  "film, every point of the piece over the lip against the skin straight behind it, worst shape played alone, mm": {
+   "now": "6.47 mouthShrugLower (2.39 of it along the skin); every other shape 0.58 or less",
+   "before": "9.26 mouthSmileRight (metrics__rough_f165a587.json)"
+  },
+  "film, jawOpen + mouthClose together": {
+   "now": {
+    "slideMm": 2.41,
+    "alongTheSkinMm": 1.3,
+    "meanMm": 0.38,
+    "pointsUnderSkin": 0,
+    "stretch99": 2.35,
+    "squeeze01": 0.078
+   },
+   "before": {
+    "slideMm": 8.33,
+    "meanMm": 3.72,
+    "pointsUnderSkin": 14,
+    "stretch99": 1.993,
+    "squeeze01": 0.623
+   }
+  },
+  "film, rule (a) rows from the root row to the upper edge, slide along the skin, mm (build_record.json mustacheRide)": {
+   "now": "0.5 worst (mouthShrugLower), no shape over 1; mouthClose judged with jawOpen",
+   "before": "3.38 in mouthClose alone, others under 1"
+  },
+  "film, rule (b) skin through the piece": {
+   "now": "0 points in every shape played alone and in jawOpen + mouthClose; mouthClose played alone: 634 points, 3.72 mm deep",
+   "before": "0 alone, 14 points in jawOpen + mouthClose"
+  },
+  "film, rule (c) height in the open laugh over at rest, straight from edge to edge, columns over the lip": {
+   "now": "least 0.685, most 1.289; past the lip's last column 0.54 at 37.5 mm from the middle at rest",
+   "before": "least 0.932, most 1.056",
+   "rule": "within 15 %"
+  },
+  "film, the piece's own stretch per shape": {
+   "now": "99th hundredth: mouthClose alone 2.839, jawOpen 1.809, noseSneerRight 1.734; 1st hundredth of squeeze: mouthClose alone 0.134, noseSneerRight 0.34, mouthSmileRight 0.358",
+   "before": "99th: jawOpen 1.831, mouthClose 1.72, mouthSmileRight 1.606; squeeze: mouthFunnel 0.388 lowest"
+  },
+  "film, lower edge in the open laugh, mm under the eye line at 0/10/20/30/40/50/55/60 mm from the middle (the piece's points)": {
+   "now": [
+    75.7,
+    75.8,
+    76.1,
+    76.1,
+    76.3,
+    78.1,
+    90.4,
+    95.8
+   ],
+   "F3": [
+    75.5,
+    75.5,
+    75,
+    76,
+    77,
+    78,
+    92.5,
+    97
+   ],
+   "before": [
+    73.8,
+    74.6,
+    75.8,
+    77.4,
+    80.6,
+    85.3,
+    90.5,
+    95.8
+   ]
+  },
+  "film, laugh_bar item 5, the end less the middle of the lower edge, mm": {
+   "now": 21.5,
+   "F3": 21.5,
+   "before": 23.0
+  },
+  "film, passing through": "0 cases in 67 shapes, 0 in the four faces",
+  "rough, every point of the piece over the lip against the skin straight behind it (the file's own thinned skin), worst shape played alone, mm": {
+   "now": "3.87 mouthShrugLower; along the skin 2.40 mouthFrownLeft; 20 shapes over 1 mm along the skin",
+   "before": "8.18 noseSneerRight; along the skin 7.43; 37 shapes over 1 mm along the skin (the file of f165a587)"
+  },
+  "rough, jawOpen + mouthClose together": {
+   "now": {
+    "slideMm": 2.8,
+    "alongTheSkinMm": 2.78,
+    "meanMm": 0.7,
+    "pointsUnderSkin": 0
+   },
+   "before": {
+    "slideMm": 6.06,
+    "alongTheSkinMm": 5.57,
+    "meanMm": 3.08,
+    "pointsUnderSkin": 0
+   }
+  },
+  "rough, rule (a) against the build's skin before thinning (build_record.json)": "0.73 mm worst, no shape over 1",
+  "rough, skin through the piece": "0 points in every shape played alone and in jawOpen + mouthClose; mouthClose played alone 63 points, 3.96 mm",
+  "rough, passing through": "19 cases, the same 19 in the file of f165a587 (this step did not make them): lower teeth 1 to 3 points in 12 shapes, deepest 2.18 mm (mouthSmileLeft); gums 1 point in 6 shapes, deepest 1.16; one point of the upper teeth 5.52 mm in viseme_E; in the open laugh 7 points, deepest 0.82; at rest 1 point of the upper teeth (0.29 mm) and 3 of the gums (0.40) lie in tissue",
+  "rough, stretch on the file's own triangles": "skin: 99th hundredth worst mouthClose 2.969; mustache: 99th mouthClose alone 2.67, viseme_U 1.731; squeeze 1st hundredth mouthClose alone 0.128, mouthSmileRight 0.259 (before: 0.585 lowest)",
+  "lids, lines reaching the eyeball with both blinks at 1": {
+   "film": [
+    7,
+    9
+   ],
+   "rough": [
+    13,
+    5
+   ]
+  },
+  "iris ring, mean sRGB (iris_ring__27529188.json)": {
+   "sheetF3": [
+    75.5,
+    49.8,
+    48.0
+   ],
+   "filmRenderUnderTheProofLight": [
+    86.6,
+    56.1,
+    52.5
+   ],
+   "roughRenderUnderTheProofLight": [
+    80.0,
+    51.9,
+    48.4
+   ],
+   "filmFilePointColours": [
+    84.0,
+    55.0,
+    51.7
+   ],
+   "roughFilePointColours": [
+    79.0,
+    51.0,
+    48.0
+   ],
+   "pupilSheet": [
+    40.8,
+    25.8,
+    28.1
+   ],
+   "pupilInBothFiles": [
+    42.0,
+    25.0,
+    26.0
+   ],
+   "eachChannelWithin15OfTheSheet": true
+  }
+ },
+ "STATED": {
+  "why the rough file's slide is over 1 mm where its build record says 0.73": "the piece is laid on the build's skin and that skin is thinned afterwards to the rough tier's triangles; the file's skin then moves a little differently under it. Not measured apart.",
+  "mouthShrugLower": "the lower lip rises before the upper one and build_head.py's out_of_skin carries the piece's lower edge out before it (180 points, most 6.49 mm in build_record.json)"
+ },
+ "UNKNOWN": [
+  "what the iris reads from the seat under the table's lamp (not drawn by me in this step)",
+  "whether the 19 cases in the rough file show at the seat"
+ ],
+ "differsFromF3InMyEyes": [
+  "in the open laugh the piece narrows to a neck beside each corner of the mouth before the hanging end, where F3's keeps its thickness to a square corner",
+  "the ends are rounded and taper; F3's are blunt bars",
+  "the rough file's piece has a wedge-shaped gap in its middle wider than the film file's; F3 has a shallow notch"
+ ]
+}
