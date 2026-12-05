@@ -1,0 +1,269 @@
+{
+  "commit": "caff94ecc4cbdc8f7fe66878f5e486d9a76a44da",
+  "tier": "film",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "handsDir": "/home/user/workspace/VR-Poker/public/models/hands",
+  "smallShadows": true,
+  "sleeve": "as the shot says",
+  "studio": {
+    "mmPerPx": 0.29100000000000004,
+    "z": -0.6,
+    "y": 1.12,
+    "camBack": 1.9
+  },
+  "seatCam": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      0,
+      0.86,
+      0.05
+    ],
+    "fov": 70
+  },
+  "shots": {
+    "end_watch": {
+      "file": "end_watch_film.png",
+      "seconds": 444.2,
+      "calls": 342.3125,
+      "triangles": 2212857.375,
+      "hands": [
+        {
+          "side": "left",
+          "grip": "the watch raised to read (watchPose)",
+          "tipErrs": {
+            "thumb-tip": 0,
+            "index-finger-tip": 0,
+            "middle-finger-tip": 0,
+            "ring-finger-tip": 0,
+            "pinky-finger-tip": 0
+          },
+          "inside": [],
+          "joints": {
+            "wrist": [
+              0.07,
+              1.06,
+              0.668
+            ],
+            "thumb-tip": [
+              0.15585,
+              1.02534,
+              0.67411
+            ],
+            "index-finger-tip": [
+              0.15517,
+              1.00459,
+              0.66961
+            ],
+            "middle-finger-tip": [
+              0.15989,
+              1.01673,
+              0.6498
+            ],
+            "ring-finger-tip": [
+              0.15934,
+              1.03857,
+              0.64444
+            ],
+            "pinky-finger-tip": [
+              0.15764,
+              1.06639,
+              0.64464
+            ],
+            "middle-finger-phalanx-proximal": [
+              0.13733,
+              1.05291,
+              0.6941
+            ]
+          }
+        },
+        {
+          "side": "right",
+          "grip": "at rest (restPose)",
+          "tipErrs": {
+            "thumb-tip": 0,
+            "index-finger-tip": 0,
+            "middle-finger-tip": 0,
+            "ring-finger-tip": 0,
+            "pinky-finger-tip": 0
+          },
+          "inside": [],
+          "joints": {
+            "wrist": [
+              0.14,
+              0.825,
+              0.52
+            ],
+            "thumb-tip": [
+              0.08017,
+              0.80615,
+              0.43647
+            ],
+            "index-finger-tip": [
+              0.09513,
+              0.80287,
+              0.3992
+            ],
+            "middle-finger-tip": [
+              0.11938,
+              0.79512,
+              0.38967
+            ],
+            "ring-finger-tip": [
+              0.14527,
+              0.79879,
+              0.3986
+            ],
+            "pinky-finger-tip": [
+              0.16923,
+              0.80931,
+              0.41403
+            ],
+            "middle-finger-phalanx-proximal": [
+              0.12469,
+              0.83219,
+              0.44944
+            ]
+          }
+        }
+      ]
+    },
+    "end_watch_x3": {
+      "file": "end_watch_x3_film.png",
+      "seconds": 202.9,
+      "calls": 177.3125,
+      "triangles": 1205783.375,
+      "hands": [
+        {
+          "side": "left",
+          "grip": "the watch raised to read (watchPose)",
+          "tipErrs": {
+            "thumb-tip": 0,
+            "index-finger-tip": 0,
+            "middle-finger-tip": 0,
+            "ring-finger-tip": 0,
+            "pinky-finger-tip": 0
+          },
+          "inside": [],
+          "joints": {
+            "wrist": [
+              0.07,
+              1.06,
+              0.668
+            ],
+            "thumb-tip": [
+              0.15585,
+              1.02534,
+              0.67411
+            ],
+            "index-finger-tip": [
+              0.15517,
+              1.00459,
+              0.66961
+            ],
+            "middle-finger-tip": [
+              0.15989,
+              1.01673,
+              0.6498
+            ],
+            "ring-finger-tip": [
+              0.15934,
+              1.03857,
+              0.64444
+            ],
+            "pinky-finger-tip": [
+              0.15764,
+              1.06639,
+              0.64464
+            ],
+            "middle-finger-phalanx-proximal": [
+              0.13733,
+              1.05291,
+              0.6941
+            ]
+          }
+        },
+        {
+          "side": "right",
+          "grip": "at rest (restPose)",
+          "tipErrs": {
+            "thumb-tip": 0,
+            "index-finger-tip": 0,
+            "middle-finger-tip": 0,
+            "ring-finger-tip": 0,
+            "pinky-finger-tip": 0
+          },
+          "inside": [],
+          "joints": {
+            "wrist": [
+              0.14,
+              0.825,
+              0.52
+            ],
+            "thumb-tip": [
+              0.08017,
+              0.80615,
+              0.43647
+            ],
+            "index-finger-tip": [
+              0.09513,
+              0.80287,
+              0.3992
+            ],
+            "middle-finger-tip": [
+              0.11938,
+              0.79512,
+              0.38967
+            ],
+            "ring-finger-tip": [
+              0.14527,
+              0.79879,
+              0.3986
+            ],
+            "pinky-finger-tip": [
+              0.16923,
+              0.80931,
+              0.41403
+            ],
+            "middle-finger-phalanx-proximal": [
+              0.12469,
+              0.83219,
+              0.44944
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "seatLoaded": {
+    "left.0": {
+      "meshes": [
+        "left_cuff_button",
+        "left_denim_cuff",
+        "left_hand_clay",
+        "left_hand_nails",
+        "left_watch_case",
+        "left_watch_dial",
+        "left_watch_strap"
+      ],
+      "triangles": 144740,
+      "bones": 25
+    },
+    "right.0": {
+      "meshes": [
+        "right_cuff_button",
+        "right_denim_cuff",
+        "right_hand_clay",
+        "right_hand_nails"
+      ],
+      "triangles": 143562,
+      "bones": 25
+    }
+  },
+  "madeSeconds": 1143.6
+}
