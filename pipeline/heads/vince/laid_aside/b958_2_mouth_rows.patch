@@ -1,0 +1,155 @@
+diff --git a/pipeline/heads/vince/export_head.py b/pipeline/heads/vince/export_head.py
+index 94193a55..8594475f 100644
+--- a/pipeline/heads/vince/export_head.py
++++ b/pipeline/heads/vince/export_head.py
+@@ -150,7 +150,8 @@ def load():
+     D = np.load(os.path.join(WORK, "head.npz"))
+     return dict(verts=D["verts"].astype(float), part=D["part"].astype(object), colour=D["colour"].astype(float), uv=D["uv"].astype(float),
+                 polys=[tuple(int(i) for i in p if i >= 0) for p in D["polys"]],
+-                shapes={k[6:]: D[k].astype(float) for k in D.files if k.startswith("shape_")})
++                shapes={k[6:]: D[k].astype(float) for k in D.files if k.startswith("shape_")},
++                pieces={k[11:-2]: (D[k].astype(float), [tuple(int(i) for i in p if i >= 0) for p in D[k[:-1] + "F"]]) for k in D.files if k.startswith("roughpiece_") and k.endswith("_V")})
+ 
+ 
+ def new_object(name, verts, polys, mats=None, mat_of_poly=None):
+@@ -516,6 +517,8 @@ def reduce(H, keep_names, plan=None):
+     counts = {p: int((part == p).sum()) for p in sorted(set(part))}
+     if plan is None:
+         want = {p: min(counts[p], ROUGH["parts"].get(p, counts[p])) for p in counts if p != "skin"}
++        for q in H.get("pieces", {}):                          # a part built for the rough head by numbers goes in as it is
++            want[q] = len(H["pieces"][q][0])
+         want["skin"] = ROUGH["budget"] - sum(want.values())
+         groups = [[q for q in g if q in counts] for g in (("skin", "mouth_interior"), ("gums", "tongue"))] + \
+                  [[q] for q in counts if q not in ("skin", "mouth_interior", "gums", "tongue")]
+@@ -533,7 +536,8 @@ def reduce(H, keep_names, plan=None):
+         remap = -np.ones(len(part), dtype=np.int64); remap[sel] = np.arange(len(sel))
+         pp = [tuple(int(remap[i]) for i in q) for q in H["polys"] if remap[q[0]] >= 0]
+         assert min(min(q) for q in pp) >= 0, p
+-        if counts[p] <= want[p]:                               # kept point for point
++        piece = H.get("pieces", {}).get(p) if plan is None else None
++        if piece is None and counts[p] <= want[p]:             # kept point for point
+             for k in keep_names:
+                 Sn[k].append(H["shapes"][k][sel])
+             coln.append(H["colour"][sel]); Vn.append(H["verts"][sel]); uvn.append(H["uv"][sel]); Nn.append(np.full((len(sel), 3), np.nan))
+@@ -541,16 +545,20 @@ def reduce(H, keep_names, plan=None):
+             partn += list(part[sel])
+             off += len(sel)
+             continue
+-        ob = new_object("tmp", H["verts"][sel], pp)
+-        md = ob.modifiers.new("d", "DECIMATE"); md.ratio = min(1.0, want[p] / counts[p])
+-        dg = bpy.context.evaluated_depsgraph_get()
+-        dg.update()
+-        eo = ob.evaluated_get(dg)
+-        me = eo.to_mesh()
+-        V = np.array([v.co[:] for v in me.vertices]); polys = [tuple(int(i) for i in q.vertices) for q in me.polygons]
+-        eo.to_mesh_clear()
+-        bpy.data.objects.remove(ob)
+-        lap(f"reduced {p}: {counts[p]} -> {len(V)}")
++        if piece is not None:
++            V, polys = piece[0].copy(), list(piece[1])
++            lap(f"built by numbers {p}: {counts[p]} -> {len(V)}")
++        else:
++            ob = new_object("tmp", H["verts"][sel], pp)
++            md = ob.modifiers.new("d", "DECIMATE"); md.ratio = min(1.0, want[p] / counts[p])
++            dg = bpy.context.evaluated_depsgraph_get()
++            dg.update()
++            eo = ob.evaluated_get(dg)
++            me = eo.to_mesh()
++            V = np.array([v.co[:] for v in me.vertices]); polys = [tuple(int(i) for i in q.vertices) for q in me.polygons]
++            eo.to_mesh_clear()
++            bpy.data.objects.remove(ob)
++            lap(f"reduced {p}: {counts[p]} -> {len(V)}")
+         old = H["verts"][sel]
+         if grp == ["brow"]:
+             # The brow's roll is open only along its foot, which lies under the skin all round (film: 0 of each brow's 114
+@@ -672,7 +680,7 @@ def reduce(H, keep_names, plan=None):
+         Pn += [tuple(int(i) + off for i in q) for q in polys]
+         partn += list(part[sel][idx[np.arange(len(V)), wts.argmax(1)]])
+         off += len(V)
+-    return dict(verts=np.vstack(Vn), polys=Pn, part=np.array(partn, dtype=object), shapes={k: np.vstack(v) for k, v in Sn.items()}, colour=np.vstack(coln), uv=np.vstack(uvn),
++    return dict(verts=np.vstack(Vn), polys=Pn, part=np.array(partn, dtype=object), shapes={k: np.vstack(v) for k, v in Sn.items()}, colour=np.vstack(coln), uv=np.vstack(uvn), pieces=H.get("pieces", {}),
+                 normals=np.vstack(Nn))
+ 
+ 
+diff --git a/pipeline/heads/vince/finish_head.py b/pipeline/heads/vince/finish_head.py
+index 2f45f812..922ecc44 100644
+--- a/pipeline/heads/vince/finish_head.py
++++ b/pipeline/heads/vince/finish_head.py
+@@ -1918,6 +1918,33 @@ under = np.zeros(len(V), dtype=bool); under[sk_i] = sd[sk_i] > 0.012
+ polys = [p for p in polys if not all(under[i] for i in p)]
+ lap(f"hair {len(hv)} points")
+ 
++# ------------------------------------------------------------------ the two rows of teeth from numbers (mouth.py)
++# B958 (2), a trial. The template's rows have been laid out and the lips and gums settled on them above; here they are
++# dropped and two rows built from sculpt.json "mouth" take their place: one closed rounded block a tooth, each a little
++# wider than its place so no slot is left between two. The rough head's rows are built from the same numbers with fewer
++# rings and go to the exporter as they are (nothing is thinned).
++MOUTH = SC.get("mouth", {})
++ROUGH_PIECES = {}
++if MOUTH.get("use"):
++    import mouth as mouth_py
++    _mid = (eyes["L"]["c"] + eyes["R"]["c"]) / 2
++    _uv0 = maps.uv_skin(UV_XZ, UV_BEHIND, SC["maps"]["box"])
++    _rows = {nm: np.where(part == nm)[0] for nm in ("teeth_upper", "teeth_lower")}
++    polys = [p for p in polys if part[p[0]] not in _rows]
++    _arch = {"teeth_upper": mouth_py.Arch(MOUTH["arch"]["halfWidthMm"], MOUTH["arch"]["depthMm"], MOUTH["arch"]["frontYMm"]),
++             "teeth_lower": mouth_py.Arch(MOUTH["arch"]["halfWidthMm"], MOUTH["arch"]["depthMm"], MOUTH["arch"]["frontYMm"], inset=MOUTH["lower"]["insideTheUpperRowMm"])}
++    REC["mouth"] = {}
++    for _nm, _key in (("teeth_upper", "upper"), ("teeth_lower", "lower")):
++        _ii = _rows[_nm]
++        for _tier in ("film", "rough"):
++            _v, _f, _places = mouth_py.row(_arch[_nm], MOUTH[_key], _tier, _nm == "teeth_upper")
++            if _tier == "film":
++                add_part(_v / 1000.0 + _mid, _f, _nm, colour[_ii[0]], bind=("row", _ii), uv=np.repeat(np.median(_uv0[_ii], axis=0)[None], len(_v), axis=0))
++            else:
++                ROUGH_PIECES[_nm] = (_v / 1000.0, _f)                   # in the head's own frame (the origin at the eyes' middle)
++            REC["mouth"][_nm + "_" + _tier] = {"teeth": len(_places), "points": int(len(_v)), "triangles": int(sum(len(q) - 2 for q in _f))}
++    lap("rows of teeth from numbers " + json.dumps(REC["mouth"]))
++
+ # ------------------------------------------------------------------ all parts into one head
+ nV0 = len(V)
+ allV = np.vstack([V] + ADD_V)
+@@ -1932,6 +1959,12 @@ for k, d in shapes.items():
+     for Vn, bind in zip(ADD_V, ADD_BIND):
+         if bind is None:
+             blocks.append(np.zeros_like(Vn))
++        elif isinstance(bind[0], str):                         # a row of teeth: the old row's own move, as one turn-and-slide fitted to its points
++            _ii = bind[1]
++            _X = np.linalg.lstsq(np.c_[V[_ii], np.ones(len(_ii))], d[_ii], rcond=None)[0]
++            dd = np.c_[Vn, np.ones(len(Vn))] @ _X
++            dd[np.linalg.norm(dd, axis=1) < LOOK["deltaFloorM"]] = 0.0
++            blocks.append(dd)
+         else:
+             ti, bw = bind
+             dd = (d[stris[ti]] * bw[:, :, None]).sum(1)
+@@ -2059,6 +2092,8 @@ REC["maps"] = maps.write(OUT, SC, lip_z)
+ lap("maps")
+ np.savez_compressed(os.path.join(OUT, "head.npz"), verts=allV, part=allpart.astype(str), colour=allcol, uv=alluv.astype(np.float32),
+                     polys=np.array([tuple(p) + (-1,) * (4 - len(p)) for p in allpolys]),
++                    **{"roughpiece_" + k + "_V": v for k, (v, q) in ROUGH_PIECES.items()},
++                    **{"roughpiece_" + k + "_F": np.array([tuple(p) + (-1,) * (4 - len(p)) for p in q]) for k, (v, q) in ROUGH_PIECES.items()},
+                     **{"shape_" + k: v.astype(np.float32) for k, v in allshapes.items()})
+ GEO = {"names": NAMES, "eyes": {s: {"c": [float(x) for x in e["c"]], "r": e["r"]} for s, e in eyes.items()},
+        "eye": {k: E[k] for k in ("irisHalfAngleDeg", "pupilHalfAngleDeg", "corneaBulgeM", "corneaPastIrisDeg", "restUpDeg", "wet")} | {"restOutDeg": REST_OUT_DEG, "corneaPower": E.get("corneaPower", 2.0)},
+diff --git a/pipeline/heads/vince/sculpt.json b/pipeline/heads/vince/sculpt.json
+index c27dc330..34c5507e 100644
+--- a/pipeline/heads/vince/sculpt.json
++++ b/pipeline/heads/vince/sculpt.json
+@@ -162,6 +162,17 @@
+     "bite": {"mouthPressLeft": 0.7, "mouthDimpleLeft": 0.4, "mouthStretchLeft": 0.12, "mouthRollLower": 0.15}
+   },
+   "tongue": {"outTaperM": 0.03, "outOpens": {"jawOpen": 0.25, "mouthLowerDownLeft": 0.3, "mouthLowerDownRight": 0.3, "mouthUpperUpLeft": 0.15, "mouthUpperUpRight": 0.15}},
++  "mouth": {"use": true,
++    "note": "B958 (2), a trial: Vince's two rows of teeth built from numbers by mouth.py (a copy of Donnie's builder's at agent/head-donnie 44bee597; only its Arch and row are called; gums, tongue and lining stay the head's own). The template's rows are laid out as before (teeth.row) so the lips and gums settle on them, then dropped; these rows take their place, the lower row moving with the lower jaw by each shape's own move of the old lower row (a fit of one turn-and-slide to its points). MEASURED on 8d815493's build (mm, the head's frame from the eye line): the old upper row's outer face from above lies on a quarter of an ellipse 51.8 wide at the back, its front at y -49.1, about 77 to 86 deep; its crowns' ends at z -112.3 at the middle rising to -103 at the back; the lower row's front at y -47.2, its edge at -110 at the middle. The arch here stands just inside that face. F2's laugh shows about eight to ten upper teeth, seen 17.6, 12.2, 9.1 and 6.6 mm wide from the middle out (0.612 mm a sheet pixel): teeth 18.5, 16.2, 16.2 and 17.0 mm along this arch are seen 17.6, 12.2, 9.1 and 6.6 mm wide from the front. A tooth is [its place along the row mm, its height end to end mm, its biting edge above the row's edge mm, its thickness at the edge mm, at the neck mm], from the middle out, the same both sides.",
++    "arch": {"halfWidthMm": 51.5, "depthMm": 84.0, "frontYMm": -49.0},
++    "upper": {"edgeZMm": -112.3, "leanMmPerMm": 0.08, "cornerPower": 6.0, "roundPower": 3.0, "widerBy": 0.06,
++      "teeth": [[18.5, 24.0, 0.0, 2.5, 9.0], [16.2, 23.0, 2.9, 2.5, 8.5], [16.2, 21.0, 6.3, 3.5, 9.0], [17.0, 19.0, 12.0, 6.0, 10.0], [14.0, 17.0, 15.0, 7.0, 10.5], [13.0, 15.0, 17.0, 8.0, 11.0], [12.5, 13.0, 18.0, 8.0, 11.0]],
++      "film": {"fineTeeth": 5, "rings": [-0.985, -0.93, -0.6, 0.0, 0.6, 0.93, 0.985], "round": 10, "ringsBehind": [-0.93, 0.0, 0.93], "roundBehind": 6},
++      "rough": {"fineTeeth": 5, "rings": [-0.96, -0.7, 0.0, 0.7, 0.96], "round": 8, "ringsBehind": [-0.93, 0.0, 0.93], "roundBehind": 6}},
++    "lower": {"insideTheUpperRowMm": 5.0, "edgeZMm": -110.3, "leanMmPerMm": 0.05, "cornerPower": 6.0, "roundPower": 3.0, "widerBy": 0.06,
++      "teeth": [[11.0, 16.0, 0.0, 2.0, 7.0], [12.0, 16.0, 0.6, 2.0, 7.0], [13.0, 16.0, 1.4, 2.8, 8.0], [16.0, 14.0, 0.1, 5.5, 9.0], [18.0, 13.0, 1.1, 6.5, 10.0], [20.0, 12.0, 3.5, 7.5, 10.5]],
++      "film": {"fineTeeth": 5, "rings": [-0.97, -0.8, 0.0, 0.8, 0.97], "round": 8, "ringsBehind": [-0.93, 0.0, 0.93], "roundBehind": 6},
++      "rough": {"fineTeeth": 5, "rings": [-0.93, 0.0, 0.93], "round": 6, "ringsBehind": [-0.93, 0.0, 0.93], "roundBehind": 5}}},
+   "teeth": {"offAnEdgeM": 0.0006,
+     "row": {"rows": ["teeth_upper"], "frontWidthsMm": [11.5, 10.8, 10.6, 10.3, 10.3], "overlap": 1.04, "crown": {"sliceMm": 4.0, "sliceStepMm": 1.5, "blockToMm": [9.0, 14.0], "leastHalfShare": 0.45, "square": 0.85, "turnIfLongerBy": 99.0, "turnAtMostDeg": 40.0, "innerOverlap": 1.25, "innerFromShare": [0.1, 0.4]},
+       "face": {"outerShare": 0.5, "keep": 0.4, "crownMm": [8.0, 13.0]}, "cusps": {"withinMm": 3.0, "blendToMm": 9.0, "keep": 0.35},
