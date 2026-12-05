@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // One glass at each place and one fan in each man's hand (the lead's B510, B505, B621, B651): the pictures and
 // the frame's cost at Vince's and Donnie's place, taken the same way on any commit so that two commits compare.
-//   node pipeline/look/bench/men_glass_holds/proofs.mjs --tier rough|film --tag before|after [--man donnie|vince] [--rest-only] [--rows <holds.measured.json>] [--from <another tree of the repo>]
-// With --from the page is built from another tree (a worktree at an earlier commit, for the picture before) and
-// the records name that tree's commit; "+changes" there counts tracked files only (such a worktree has its
-// node_modules as an untracked link).
+//   node pipeline/look/bench/men_glass_holds/proofs.mjs --tier rough|film --tag before|after [--man donnie|vince] [--rest-only] [--rows <holds.measured.json>] [--out <folder>]
+// For the pictures before, the same file is copied to the same place in a worktree at the earlier commit and run
+// there with --rows and --out naming this tree's; the records name the commit of the tree that drew them, with
+// "+changes" when a tracked file differs, and list the untracked files beside it (the copy of this script, the
+// worktree's node_modules link).
 // The night night.first at seed 2 is started live with the made-up player playing the player's moves, as a take
 // of the whole night. For each man the night is stepped to the next sip of his that is still his at its last
 // step, and four frames are drawn at ticks of that sip: at rest (its first step), lifted (the step the glass is
@@ -32,9 +33,9 @@ const rowsFile = resolve(a.flag("rows", join(root, "src", "scenes", "men", "hold
 const format = tier === "film" ? { width: 2720, height: 1530, name: "2720x1530" } : { width: 1280, height: 720, name: "1280x720" };
 const outDir = resolve(a.flag("out", join(root, "out", "work", "men_glass_holds")));
 mkdirSync(outDir, { recursive: true });
-const from = resolve(a.flag("from", root));
-const git = (...argv) => execFileSync("git", argv, { cwd: from, encoding: "utf8" }).trim();
-const fullCommit = () => git("rev-parse", "HEAD") + (git("status", "--porcelain", ...(from === resolve(root) ? [] : ["--untracked-files=no"])).length > 0 ? "+changes" : "");
+const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
+const fullCommit = () => git("rev-parse", "HEAD") + (git("status", "--porcelain", "--untracked-files=no").length > 0 ? "+changes" : "");
+const untracked = () => git("ls-files", "--others", "--exclude-standard", "--directory").split("\n").filter(Boolean);
 const SEED = 2;
 const PRESET = "night.first";
 // room.v1 as src/scenes/room/views.ts gives it: the eye place and the upright field of view.
@@ -47,9 +48,9 @@ const MEN = [["Donnie", "donnie"], ["Vince", "vince"]].filter(([, low]) => !only
 const measured = JSON.parse(readFileSync(rowsFile, "utf8"));
 const LAST_TICK = 60000;
 
-const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed: SEED, query: { preset: PRESET }, from });
+const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed: SEED, query: { preset: PRESET } });
 let code = 0;
-const counts = { commit: fullCommit(), script: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(), tier, tag, seed: SEED, preset: PRESET, format, rows: relative(root, rowsFile), men: {} };
+const counts = { commit: fullCommit(), untracked: untracked(), tier, tag, seed: SEED, preset: PRESET, format, rows: relative(root, rowsFile), men: {} };
 try {
   await page.evaluate(async ({ seed, preset }) => {
     window.vrPoker.reset(seed, preset);
@@ -130,14 +131,14 @@ try {
       writeFileSync(out, pngOf(dataUrl));
       const frame = { step: stepRaw, tick: read.tick, action: read.action, variant: read.variant, ownGlass: read.own.glass, ownFan: read.own.fan, fanCardsOfTheGame: read.fanCards, glass: drawnGlass, draws: stats.calls, triangles: stats.triangles, perSample: stats.perSample };
       row.frames[name] = frame;
-      writeRecord(out, { commit: fullCommit(), what: `men's glass and fan holds: ${seat}, ${name}, ${tag}`, tier, format, seed: SEED, preset: PRESET, live: { tick: read.tick }, view: "free camera", camera, times: TIMES, sip: found, frame });
+      writeRecord(out, { commit: fullCommit(), untracked: untracked(), what: `men's glass and fan holds: ${seat}, ${name}, ${tag}`, tier, format, seed: SEED, preset: PRESET, live: { tick: read.tick }, view: "free camera", camera, times: TIMES, sip: found, frame });
       files.push(out);
       console.log(`${tier} ${tag} ${seat} ${name}: step ${stepRaw}, tick ${read.tick}, action ${read.action}; own glass ${read.own.glass.length} (${read.own.glass.join(", ") || "none"}), own fan ${read.own.fan.length} (${read.own.fan.join(", ") || "none"}), the game's cards in his fan ${read.fanCards}; the table's glass tilted ${drawnGlass ? drawnGlass.tiltDegrees.toFixed(1) : "?"} degrees; ${stats.calls} draws, ${stats.triangles} triangles  ${relative(root, out)}`);
     }
     if (!restOnly && files.length === 4) {
       const strip = join(outDir, `${low}_strip_${tag}_${tier}.png`);
       execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...files.flatMap((f) => ["-i", f]), "-filter_complex", "hstack=inputs=4", strip]);
-      writeRecord(strip, { commit: fullCommit(), what: `men's glass and fan holds: ${seat}, four frames of one sip side by side (at rest, lifted, at the lips, set down), ${tag}`, tier, format: { width: format.width * 4, height: format.height }, seed: SEED, preset: PRESET, sip: found, frames: row.frames, times: TIMES });
+      writeRecord(strip, { commit: fullCommit(), untracked: untracked(), what: `men's glass and fan holds: ${seat}, four frames of one sip side by side (at rest, lifted, at the lips, set down), ${tag}`, tier, format: { width: format.width * 4, height: format.height }, seed: SEED, preset: PRESET, sip: found, frames: row.frames, times: TIMES });
       console.log(`  ${relative(root, strip)}`);
     }
   }
