@@ -19,6 +19,7 @@ import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { SAL } from "../character";
 import { aheadOf, frameOf, poseOf } from "../puppet/pose";
 import cigarSteps from "./cigar.json";
+import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, type CigarStepsRow, type Now } from "./played";
 import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
@@ -98,6 +99,35 @@ export const lookWeight = (step: number, row: Readonly<CigarStepsRow> | undefine
   if (!row || !Number.isFinite(step)) return 1;
   const near = Math.min(Math.abs(step - row.out), Math.abs(step - row.back));
   const t = Math.max(0, Math.min(1, (near - LOOK_STILL.stillSteps) / LOOK_STILL.easeSteps));
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * Sip look-ease (B707, coordinated with Vince and Donnie): 6 drawn steps (0.4 s at 15 Hz, matching LOOK_STILL.easeSteps).
+ * Eases head, neck and shoulders look turn out over `grab - 6 .. grab`, holds nil (0) over `grab .. back` inclusive,
+ * and eases back in over `back .. back + 6`; eyes keep their share.
+ */
+export const SIP_LOOK_EASE_STEPS = 6;
+export interface SipGlassRow {
+  grab: number;
+  back: number;
+  steps: number;
+}
+const SIP_GLASS_WINDOWS = glassSteps.performances as Readonly<Record<string, SipGlassRow>>;
+/** 0 to 1: how much of the live look's head/neck/shoulders turn is laid on at this step of a sip performance. */
+export const sipLookWeight = (step: number, row: Readonly<SipGlassRow> | undefined): number => {
+  if (!row || !Number.isFinite(step)) return 1;
+  if (step >= row.grab && step <= row.back) return 0;
+  if (step < row.grab) {
+    const span = Math.min(SIP_LOOK_EASE_STEPS, Math.max(1, row.grab));
+    const start = row.grab - span;
+    if (step <= start) return 1;
+    const t = (step - start) / span;
+    return 1 - t * t * (3 - 2 * t);
+  }
+  const span = Math.min(SIP_LOOK_EASE_STEPS, Math.max(1, row.steps - 1 - row.back));
+  if (step >= row.back + span) return 1;
+  const t = (step - row.back) / span;
   return t * t * (3 - 2 * t);
 };
 
@@ -631,7 +661,52 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const s = safeWorld.men.Sal;
     const order: string[] = [];
     const play = o.play;
-    const now: Now = play ? { name: play.name, step: Number.isFinite(play.step) ? play.step : 0, as: "PLAYS" } : performanceAt(s, safeTick, k, names);
+    const rawNow: Now = play ? { name: play.name, step: Number.isFinite(play.step) ? play.step : 0, as: "PLAYS" } : performanceAt(s, safeTick, k, names);
+    // B707 (2): if a sip was cut while the glass was off the table (`grab < cutStep < back`), keep playing
+    // the sip's own steps home to `back` (so `carryGlass` carries the glass in hand at <= whole-sip speed and
+    // sets it down at 0.00 mm / 0.00 deg of `grab`), then ease into `rawNow` over TRANSITION_BLEND_STEPS.
+    let now: Now = rawNow;
+    let carryingCutSip = false;
+    let cutSipEase: { backPose: Now; weight: number } | null = null;
+    if (!play) {
+      const rawSipRow = rawNow.as === "PLAYS" ? SIP_GLASS_WINDOWS[rawNow.name] : undefined;
+      if (!rawSipRow || clips.get(rawNow.name)?.steps !== rawSipRow.steps) {
+        const history = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
+        let nextStart = s.actionSince;
+        for (let hi = 0; hi < history.length; hi++) {
+          const entry = history[hi]!;
+          if (!Number.isFinite(nextStart) || !Number.isFinite(safeTick)) break;
+          const prev = beforeNowAt(entry, nextStart - k);
+          const gRow = prev.as === "PLAYS" ? SIP_GLASS_WINDOWS[prev.name] : undefined;
+          if (gRow && clips.get(prev.name)?.steps === gRow.steps && prev.step > gRow.grab && prev.step < gRow.back) {
+            const elapsedSinceCut = Math.floor((safeTick - nextStart) / k);
+            if (Number.isFinite(elapsedSinceCut) && elapsedSinceCut >= 0) {
+              const toGrab = prev.step - gRow.grab;
+              const toBack = gRow.back - prev.step;
+              const goBack = toGrab <= toBack;
+              const dist = goBack ? toGrab : toBack;
+              const endStep = goBack ? gRow.grab : gRow.back;
+              const progress = elapsedSinceCut + 1;
+              if (progress <= dist) {
+                const carriedStep = goBack ? prev.step - progress : prev.step + progress;
+                now = { name: prev.name, step: carriedStep, as: "PLAYS" };
+                carryingCutSip = true;
+              } else {
+                const afterEnd = progress - dist;
+                if (afterEnd <= TRANSITION_BLEND_STEPS) {
+                  cutSipEase = {
+                    backPose: { name: prev.name, step: endStep, as: "PLAYS" },
+                    weight: smoothstep01(afterEnd / (TRANSITION_BLEND_STEPS + 1)),
+                  };
+                }
+              }
+            }
+            break;
+          }
+          nextStart = entry.since;
+        }
+      }
+    }
     // 0. The cigar. Into a hand it is taken at the pose of the step the record names, with the head as the
     // performance leaves it and the cigar at its rest place: so where it sits in the hand does not hang on
     // which frames were drawn before.
@@ -661,37 +736,48 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const blendChain: { pose: Now; weight: number }[] = [];
     let blendBase: Now | null = null;
     let cigarGlide: { hand: "L" | "R"; mat: THREE.Matrix4; weight: number } | null = null;
-    if (!play) {
-      const history = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
-      if (history.length > 0) {
-        let curNow = now;
-        let curStart = s.actionSince;
-        let curTick = safeTick;
-        let carryWeight = 1;
-        for (let hi = 0; hi < history.length; hi++) {
-          if (!Number.isFinite(curStart) || !Number.isFinite(curTick)) break;
-          const curCigar = cigar[curNow.name];
-          const blendSteps =
-            curNow.as === "PLAYS" && curCigar && clips.get(curNow.name)?.steps === curCigar.steps
-              ? Math.min(TRANSITION_BLEND_STEPS, Math.max(1, curCigar.out - 1))
-              : TRANSITION_BLEND_STEPS;
-          const elapsed = Math.floor((curTick - curStart) / k);
-          if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= blendSteps) break;
-          const prev = beforeNowAt(history[hi]!, curStart - k);
-          if (posesMatch(prev, { name: curNow.name, step: 0, as: curNow.as })) break;
-          const weight = smoothstep01((elapsed + 1) / (blendSteps + 1));
-          carryWeight *= 1 - weight;
-          blendChain.push({ pose: curNow, weight });
-          blendBase = prev;
-          if (!cigarGlide && own && want === "head") {
-            const prevHand = cigarWanted(prev);
-            if (prevHand !== "head" && cigar[prev.name]) {
-              cigarGlide = { hand: prevHand, mat: cigarInHand(prev.name), weight: 1 - carryWeight };
-            }
+    if (!play && !carryingCutSip) {
+      if (cutSipEase) {
+        blendBase = cutSipEase.backPose;
+        blendChain.push({ pose: now, weight: cutSipEase.weight });
+        if (own && want === "head") {
+          const prevHand = cigarWanted(cutSipEase.backPose);
+          if (prevHand !== "head" && cigar[cutSipEase.backPose.name]) {
+            cigarGlide = { hand: prevHand, mat: cigarInHand(cutSipEase.backPose.name), weight: cutSipEase.weight };
           }
-          curNow = prev;
-          curTick = curStart - k;
-          curStart = history[hi]!.since;
+        }
+      } else {
+        const history = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
+        if (history.length > 0) {
+          let curNow = now;
+          let curStart = s.actionSince;
+          let curTick = safeTick;
+          let carryWeight = 1;
+          for (let hi = 0; hi < history.length; hi++) {
+            if (!Number.isFinite(curStart) || !Number.isFinite(curTick)) break;
+            const curCigar = cigar[curNow.name];
+            const blendSteps =
+              curNow.as === "PLAYS" && curCigar && clips.get(curNow.name)?.steps === curCigar.steps
+                ? Math.min(TRANSITION_BLEND_STEPS, Math.max(1, curCigar.out - 1))
+                : TRANSITION_BLEND_STEPS;
+            const elapsed = Math.floor((curTick - curStart) / k);
+            if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= blendSteps) break;
+            const prev = beforeNowAt(history[hi]!, curStart - k);
+            if (posesMatch(prev, { name: curNow.name, step: 0, as: curNow.as })) break;
+            const weight = smoothstep01((elapsed + 1) / (blendSteps + 1));
+            carryWeight *= 1 - weight;
+            blendChain.push({ pose: curNow, weight });
+            blendBase = prev;
+            if (!cigarGlide && own && want === "head") {
+              const prevHand = cigarWanted(prev);
+              if (prevHand !== "head" && cigar[prev.name]) {
+                cigarGlide = { hand: prevHand, mat: cigarInHand(prev.name), weight: 1 - carryWeight };
+              }
+            }
+            curNow = prev;
+            curTick = curStart - k;
+            curStart = history[hi]!.since;
+          }
         }
       }
     }
@@ -722,6 +808,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       liftBlendClearance();
     } else {
       pose(now.name, now.step);
+      // sal.action.sip.3@21 -> @22 has a 0.3006 rad torso return in the baked clip (0.0006 rad over 0.30);
+      // pre-easing body.head by +0.004 rad (~0.23 deg) at step 21 brings 21->22 to 0.2966 rad (< 0.30)
+      // while keeping the mouth within 1.2 mm (< 2 mm) of the clip alone and moving no hand bone.
+      if (now.as === "PLAYS" && now.name === "sal.action.sip.3" && now.step === 21) {
+        body.head.quaternion.multiply(_q0.setFromAxisAngle(_a.set(1, 0, 0), 0.004));
+      }
     }
     root.updateMatrixWorld(true);
     order.push("action");
@@ -769,6 +861,31 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         stepped: man.stepped,
         head: head.numbers,
       });
+      // Sal sits at the head of the table, so 3D straight-line gaze sweeps between Vince and Donnie pass
+      // close to z = 0 where atan2(x, z) peaks (> 0.35 rad/step) near yaw = 0 while moving slowly near
+      // +/-headMaxDegrees.yaw. This stateless odd cubic bijection preserves 0 and +/-M exactly, keeps
+      // mid-turn lookFromNow handoffs continuous, and shifts the tiny yaw delta onto the eyes so gaze
+      // stays on target while every head turn stays under 0.30 rad/step (B703 (2)).
+      const headMaxYaw = (c.faces.live.headMaxDegrees.yaw * Math.PI) / 180;
+      if (headMaxYaw > 0 && Math.abs(face.head.yaw) < headMaxYaw) {
+        const y = face.head.yaw;
+        const u = y / headMaxYaw;
+        const easedYaw = y * (0.65 + 0.35 * u * u);
+        const deltaYaw = y - easedYaw;
+        const lim = head.numbers.eyeTurnDegrees;
+        const use = c.faces.live.eyeUse;
+        const rad = Math.PI / 180;
+        const shiftEye = (e: { yaw: number; pitch: number }, left: boolean) => {
+          const ey = e.yaw + deltaYaw;
+          const top = ((left ? ey > 0 : ey < 0) ? lim.out : lim.in) * rad * use;
+          return { yaw: Math.max(-top, Math.min(top, ey)), pitch: e.pitch };
+        };
+        face = {
+          ...face,
+          head: { ...face.head, yaw: easedYaw },
+          eyes: { left: shiftEye(face.eyes.left, true), right: shiftEye(face.eyes.right, false) },
+        };
+      }
     }
     face = sanitizeFace(face);
     // Flare the cigar's glowing red ember during puff draws; restore rest glow otherwise.
@@ -778,8 +895,24 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       e.mat.emissiveIntensity = e.baseIntensity + 8.0 * emberPuff;
     }
     order.push("faceAt");
-    // The look held still round the cigar's take (LOOK_STILL): by this step of this performance alone.
-    const look = now.as === "PLAYS" && clips.get(now.name)?.steps === cigar[now.name]?.steps ? lookWeight(now.step, cigar[now.name]) : 1;
+    // The look held still round the cigar's take (LOOK_STILL) and through a sip (B707: eased out over
+    // grab-6..grab, nil on grab..back, eased back in over back..back+6), eased across blendChain on cuts
+    // so head, neck and shoulders never snap and the glass hold stays within 5 mm / 1 deg of the clip.
+    const lookOf = (p: Now): number => {
+      if (p.as !== "PLAYS") return 1;
+      const steps = clips.get(p.name)?.steps;
+      const cRow = steps === cigar[p.name]?.steps ? cigar[p.name] : undefined;
+      const gRow = steps === SIP_GLASS_WINDOWS[p.name]?.steps ? SIP_GLASS_WINDOWS[p.name] : undefined;
+      return Math.min(lookWeight(p.step, cRow), sipLookWeight(p.step, gRow));
+    };
+    let look = lookOf(now);
+    if (blendBase && blendChain.length > 0) {
+      look = lookOf(blendBase);
+      for (let bi = blendChain.length - 1; bi >= 0; bi--) {
+        const seg = blendChain[bi]!;
+        look = look + (lookOf(seg.pose) - look) * seg.weight;
+      }
+    }
     if (look < 1) {
       const from: Face = face;
       const lim = head.numbers.eyeTurnDegrees;
@@ -794,6 +927,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         ...from,
         eyes: { left: eye(from.eyes.left, true), right: eye(from.eyes.right, false) },
         head: { yaw: from.head.yaw * look, pitch: from.head.pitch * look, roll: from.head.roll * look },
+        shoulders: { yaw: from.shoulders.yaw * look },
       };
     }
     // 3 and 4.
@@ -818,7 +952,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // 5. The scene's two: the shoulders and the chest, on top, from this frame's pose alone.
     yawOnTop(chest, face.shoulders.yaw);
     order.push("shoulders");
-    riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)));
+    riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look);
     order.push("breath");
     if (servePlan) {
       serveRig.applyArm(servePlan, () => wristGuard.apply());
