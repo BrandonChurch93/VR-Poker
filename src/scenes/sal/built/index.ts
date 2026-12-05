@@ -54,30 +54,29 @@ export const shippedFiles = (site: string): BuiltFiles => ({ body: `${site}asset
 
 /**
  * The drawer of the built Sal, for `makeManSystem(SAL, { drawer: builtSal() })`.
- * It gives the stand-in's own drawer when the files are not shipped, are not found, or do not join.
+ * Fails loudly when built files are missing or fail to join (B441 #3: nothing ships with a silent stand-in).
  */
 export const builtSal =
   (options: BuiltSalOptions = {}) =>
-  async (ch: Character, stage: Stage, ctx: Ctx): Promise<Drawer> => {
+  async (_ch: Character, stage: Stage, ctx: Ctx): Promise<Drawer> => {
     if (options.stepped !== undefined) stepped = options.stepped;
-    const asBefore = async (why: string): Promise<Drawer> => {
-      state.drawn = "stand-in";
+    const failLoudly = (why: string): Error => {
+      state.drawn = "not built yet";
       state.why = why;
       state.man = null;
       liveCigarTip = null;
-      const build = options.standIn ?? (await import("../puppet/draw")).buildMan;
-      return build(ch, stage, ctx);
+      return new Error(`Built Sal failed to load (${why})`);
     };
     const site = options.site ?? import.meta.env.BASE_URL;
     const isShipped = options.shipped ?? BUILT_FILES_ON_MAIN;
     const files = options.files ?? (isShipped ? shippedFiles(site) : null);
-    if (!files) return asBefore("the four built files are not on main (src/scenes/sal/built/shipped.ts): none was asked for");
+    if (!files) throw failLoudly("the four built files are not configured (src/scenes/sal/built/shipped.ts)");
     let man: BuiltSal;
     try {
       const load = options.load ?? (await import("./load")).loadBuiltSal;
       man = await load({ files, tier: stage.tier, config: ctx.config, facesUrl: `${site}faces`, stepped });
     } catch (e) {
-      return asBefore(`a built file was not found or did not join: ${e instanceof Error ? e.message : String(e)}`);
+      throw failLoudly(`a built file was not found or did not join: ${e instanceof Error ? e.message : String(e)}`);
     }
     const { seatSal } = await import("./man");
     const { cigarTipNow, cigarTipOf } = await import("./measure");
