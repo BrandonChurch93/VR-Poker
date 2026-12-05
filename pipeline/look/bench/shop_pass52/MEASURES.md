@@ -345,3 +345,16 @@ The page's draws (`*_rough.json`, the renderer's own count for one sample, the j
   culled alone before and are now sent with the three on the felt.
 - `tests/shop.onestill.test.ts` holds the 21 things' numbers (22 to 9, 14 things, 5,998 corners, 4,932 triangles)
   and the names.
+
+## Old heads in this pass's pictures (B1181)
+
+- Every `*_seat_*` picture in `26f54d59/still/` and `53919cfa/still/`, and every seat picture of this pass before
+  them, was drawn from a tree that carries the men's old heads: OLD HEAD. The three men's heads are in the frame.
+  The pictures from above (`*_aimed_*`) show no head (read on `53919cfa/still/nine_aimed_rough.png`: arms, bodies
+  and the felt; no head in the frame), but the tree they were drawn from carries the old heads all the same.
+- Numbers of the section above that read a head: the whole frame's draws and triangles (130, 117, 109, 107;
+  211,760, 200,442, 200,666): OLD HEAD. The shop's own draws (24 to 11, 4 to 2), the shapes of bought things (22
+  to 9) and what is in the one shape read no head.
+- The pixel counts are of bought things, but the pictures they are counted on show heads: they are drawn again.
+- Being drawn again now: the same six takes on scratch merges, never pushed, of `26f54d59` and of `9f00c282` onto
+  origin agent/tripo-heads-in-game at `9969ad3d0397af56b2a0dd2e630be93eae7037af`.
