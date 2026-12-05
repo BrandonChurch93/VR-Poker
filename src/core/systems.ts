@@ -49,11 +49,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   // read by the talk in a capture alone (src/talk/system.ts).
   // `soundingSpan`: given by a test alone, in place of the sound's own.
   const { playerByHands, picks, config: _config, soundingSpan, ...rest } = setup;
-  let talkRef: TalkJoin | null = null;
-  const shop = shopSystem({
-    config: setup.config ?? showcase,
-    getTalk: () => talkRef?.talk() ?? null,
-  });
+  const shop = shopSystem({ config: setup.config ?? showcase });
   const talk = talkJoin({
     lineSeconds: pageSound.lineSeconds,
     lineReady: pageSound.lineReady,
@@ -62,7 +58,6 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     salBald: () => shop.engine().salBald(),
     donnieMustacheWhole: () => shop.engine().donnieMustacheWhole(),
   });
-  talkRef = talk;
   const game = gameSystem({ ...rest, hook: talk.hook });
   const systems: System[] = [
     // The hands: the real system of src/hands, in every night. With both hands still its step is cheap
@@ -77,6 +72,9 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     // 1 to 9 and 1987 each give the night on paper, event for event (996 to 2,013 events a night).
     movesSystem(tablePort),
     ...(playerByHands ? [] : [madeUpPlayerByName()]),
+    // The shop's events of the tick before, given to the game as the player's `thing` (the lead's ruling B381,
+    // point 3): the game says `thing_done`, and the men's scenes and the talk hear it there. Last in the slot.
+    shop.gives,
     game, //                                src/game (real)
     sal, //                                  src/scenes/sal (real)
     vince, //                                src/scenes/vince (real)

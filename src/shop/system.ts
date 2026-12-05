@@ -1,9 +1,15 @@
 // Live System wrapper for ShopEngine (slot "shop", right before "talk" in SYSTEM_ORDER).
-// Bridges inputs.presses, world.game.happenings, ServeGate, TalkJoin, and world.shop / world.men[man].temper.
+// Bridges inputs.presses, world.game.happenings, ServeGate, and world.shop / world.men[man].temper.
+//
+// THE SHOP'S EVENTS GO THROUGH THE GAME (the lead's ruling B381, point 3, Dec 4, 2026). An event the shop raises
+// on tick N is given to the game on tick N + 1 as the player's `thing` (name, man), on the list the move reader
+// fills (`world.hands.moves`), by the system `gives` below, which stands in the slot "moves" after the reader.
+// The game says `thing_done`; it is in `world.game.happenings` on tick N + 1, where a man's scene reads it as it
+// reads every other happening, it is in the night's transcript, and the talk hears it there through its own
+// hook. The shop tells the talk nothing itself and calls no code of the game: one event, one happening, one moment.
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import type { Ctx, FrameInfo, Inputs, Stage, System, World } from "../core/world";
-import type { HookLine, ManName, TableView } from "../game/events";
-import type { NightTalk } from "../talk/adapter";
+import type { ManName, TableView } from "../game/events";
 import { MOMENT } from "../talk/data";
 import type { PlayerWallet, ServeGate } from "./buying";
 import {
@@ -31,15 +37,15 @@ export interface DispatchedShopEvent {
   readonly man: ManName | null;
   readonly moment: string | null;
   readonly raisedTick: number;
+  /** The tick the shop's step took the event up: the tick of the use or the buy. */
   readonly dispatchedTick: number;
-  readonly lines: readonly HookLine[];
+  /** The tick it was put on `world.hands.moves` as the player's `thing`, one after `dispatchedTick`; null until then. */
+  givenTick: number | null;
 }
 
 export interface ShopSystemOptions {
   readonly config?: ShowcaseConfig;
-  /** Supplies the live night's NightTalk adapter so raised shop events flow into Talk. */
-  readonly getTalk?: () => NightTalk | null;
-  /** Optional observer called each time a shop event is dispatched to Talk. */
+  /** Optional observer called each time the shop's step takes up an event it raised. */
   readonly onEventDispatched?: (record: DispatchedShopEvent) => void;
 }
 
@@ -64,8 +70,14 @@ export interface ShopSystem extends System {
   refusedPresses(): readonly RefusedShopPress[];
   /** What the card's touch reader read on its last step: where the card is, each free index fingertip against it, the presses it gave. */
   cardTouch(): ReturnType<CardTouchReader["last"]>;
-  /** Every shop event dispatched to Talk during this night, with its returned HookLines. */
+  /** Every event the shop raised during this night, in order, each with the tick it was given to the game on. */
   dispatchedEvents(): readonly DispatchedShopEvent[];
+  /**
+   * The system that gives the shop's events to the game (slot "moves", after the move reader): on each tick it
+   * puts every event raised since its last step on `world.hands.moves` as `{ do: "thing", name, man }`.
+   * It belongs in the night's list beside this system (src/core/systems.ts).
+   */
+  readonly gives: System;
   /** Releases any live 3D shop drawer GPU resources (idempotent). */
   dispose(): void;
 }
@@ -443,39 +455,43 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     dispose(): void;
   } | null = null;
 
-  const dispatchNewEvents = (world: Readonly<World>, tick: number): void => {
-    if (eventCursor >= engine.raisedEvents.length) return;
-    const nightTalk = options.getTalk?.() ?? null;
-    const view = world.game.view;
-    const hand = view?.handNumber ?? 0;
+  /** Events taken up and not yet given to the game: `dispatched` from this index on. */
+  let givenCursor = 0;
 
+  // The events raised before or during this tick are taken up, in order. Nobody is told here: `gives` hands
+  // them to the game on the next tick.
+  const dispatchNewEvents = (tick: number): void => {
     while (eventCursor < engine.raisedEvents.length) {
       const ev: RaisedShopEvent = engine.raisedEvents[eventCursor++];
-      let lines: readonly HookLine[] = [];
-      if (nightTalk && view) {
-        const res = nightTalk.tell(
-          {
-            kind: "thing_done",
-            tick,
-            hand,
-            name: ev.event,
-            man: ev.man,
-          },
-          view,
-        );
-        if (res) lines = res;
-      }
       const record: DispatchedShopEvent = {
         event: ev.event,
         man: ev.man,
         moment: ev.moment,
         raisedTick: ev.tick,
         dispatchedTick: tick,
-        lines,
+        givenTick: null,
       };
       dispatched.push(record);
       options.onEventDispatched?.(record);
     }
+  };
+
+  const gives: System = {
+    // Two systems may not share a name; the reader is "moves".
+    name: "moves.shopGives",
+    slot: "moves",
+    init(): void {
+      // The shop's own init (it runs after this one: its slot is later) starts the night's lists.
+    },
+    step(world: World, _inputs: Inputs, tick: number): void {
+      // world.hands.moves is the reader's, emptied by it before this system on every tick. The game takes the
+      // list on this tick, after the reader's own moves of the tick.
+      for (; givenCursor < dispatched.length; givenCursor++) {
+        const e = dispatched[givenCursor];
+        world.hands.moves.push({ do: "thing", name: e.event, man: e.man });
+        e.givenTick = tick;
+      }
+    },
   };
 
   return {
@@ -483,6 +499,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     slot: "shop",
     engine: () => engine,
     dispatchedEvents: () => dispatched,
+    gives,
     playGag(name: string): boolean {
       if (!Object.prototype.hasOwnProperty.call(SHOP_GAGS, name)) return false;
       gag = { name, steps: SHOP_GAGS[name].steps, next: 0, readyAt: null };
@@ -500,6 +517,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       soundCursor = 0;
       eventCursor = 0;
       dispatched = [];
+      givenCursor = 0;
       refused = [];
       gag = null;
       touch = createCardTouchReader(ctx.config);
@@ -560,8 +578,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // Step serve queue and recovery aligned with engine tick.
       engine.step(gate);
 
-      // Dispatch any shop events raised before or during this tick into Talk (which steps next).
-      dispatchNewEvents(world, safeTick);
+      // Take up the events raised before or during this tick. The game is given them on the next tick.
+      dispatchNewEvents(safeTick);
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);
