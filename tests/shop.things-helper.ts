@@ -174,3 +174,12 @@ export const picturesOf = (root: Drawn): string[] => {
  * label, and the pips of the two dice (each die is a thing of its own and has its own).
  */
 export const PICTURES_WITH_ALL_BOUGHT: readonly string[] = ["shop.flare.smoke", "shop.flare.spot", "shop.house-card.lit", "thing.beer", "thing.dice", "thing.dice", "thing.extinguisher", "thing.tonic", "thing.whiskey_bottle"];
+
+/**
+ * The same by tier (the lead's B605 and B656, Dec 5): on the rough tier a bought thing is one shape with one
+ * material, and the roughness and metalness of its parts are read from one small picture the shop keeps for all
+ * its things (src/shop/roughthing.ts), named `shop.rough-table`. One picture more on the rough tier, by name; the
+ * film tier's nine are as they were.
+ */
+export const picturesWithAllBought = (tier: "rough" | "film" | "preview"): readonly string[] =>
+  tier === "rough" ? [...PICTURES_WITH_ALL_BOUGHT, "shop.rough-table"].sort() : PICTURES_WITH_ALL_BOUGHT;
