@@ -2652,8 +2652,8 @@ def apply_pass19_laugh_smile_shapes(H):
             # (a) Zero nose-tip displacement
             D *= (1.0 - w_nose[:, None])
 
-            # (b) Upper lip: keep outer lip thick & forward under nose (Step 2b #2) while keeping
-            # inner lip lining tucked ABOVE the outer rim (0 backface px).
+            # (b) Step 4(c): Wide wedge mouth — keep upper lip thick & forward while showing
+            # the full row of upper teeth, and keep inner lip lining tucked above outer rim (0 backface px).
             w_outer_ulip_c = w_ulip_center * (1.0 - _sm(-0.024, -0.019, y))
             w_outer_ulip_w = w_ulip_wide * (1.0 - _sm(-0.024, -0.019, y))
             w_inner_ulip = (
@@ -2664,17 +2664,36 @@ def apply_pass19_laugh_smile_shapes(H):
                 * _sm(-0.082, -0.072, z)
                 * (1.0 - _sm(-0.056, -0.048, z))
             )
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.56 * w_outer_ulip_c), D[:, 2])
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.38 * w_outer_ulip_c), D[:, 2])
             D[:, 2] += 0.0055 * w_inner_ulip * (0.5 + 0.5 * w_side)
+            # Lift outer upper lip gently so wide upper teeth row shows across the wedge
+            w_ulip_lat = (
+                is_skin.astype(np.float64)
+                * _sm(0.014, 0.024, ax) * (1.0 - _sm(0.044, 0.056, ax))
+                * (1.0 - _sm(-0.018, -0.006, y))
+                * _sm(-0.072, -0.064, z) * (1.0 - _sm(-0.052, -0.044, z))
+            )
+            D[:, 2] += 0.0024 * w_ulip_lat
+            D[:, 0] += sgn * 0.0045 * w_ulip_lat
             # Remove backward +dY pull on outer upper lip & philtrum and push forward (-3.6 mm)
             D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.92 * w_outer_ulip_w), D[:, 1])
             D[:, 1] -= 0.0036 * w_outer_ulip_c * (0.5 + 0.5 * w_side)
 
-            # (c) Lower lip: remove backward +dY tuck and push forward/full (Step 2b #5)
+            # (c) Lower lip: thick, full, lifted gently from narrow U into a wide horizontal wedge (F1)
             w_outer_llip_c = w_llip_center * (1.0 - _sm(-0.023, -0.018, y))
             D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.92 * w_outer_llip_c), D[:, 1])
-            D[:, 1] -= 0.0032 * w_outer_llip_c * (0.5 + 0.5 * w_side)
-            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.65 * w_outer_llip_c), D[:, 2])
+            D[:, 1] -= 0.0046 * w_outer_llip_c * (0.5 + 0.5 * w_side)
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.45 * w_outer_llip_c), D[:, 2])
+            # Lift center lower lip slightly & pull outer lower lip wide to turn narrow U into F1's wide wedge
+            D[:, 2] += 0.0028 * w_outer_llip_c * (0.5 + 0.5 * w_side)
+            w_llip_lat = (
+                is_skin.astype(np.float64)
+                * _sm(0.014, 0.024, ax) * (1.0 - _sm(0.046, 0.058, ax))
+                * (1.0 - _sm(-0.014, 0.004, y))
+                * _sm(-0.094, -0.082, z) * (1.0 - _sm(-0.068, -0.060, z))
+            )
+            D[:, 0] += sgn * 0.0068 * w_llip_lat
+            D[:, 1] -= 0.0022 * w_llip_lat
 
             # (d) Step 2b (#4): Eliminate dark corner-of-mouth blotch (keep mouth_interior tucked behind skin)
             is_mint = np.array([str(p) == "mouth_interior" for p in part_arr], dtype=bool)
@@ -2690,9 +2709,9 @@ def apply_pass19_laugh_smile_shapes(H):
             D[:, 1] -= 0.0026 * w_cor_clean
             D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.30 * w_cor_clean), D[:, 2])
 
-            # (e) Step 4(b): Remove horizontal mid-cheek forward cliff in mouthSmile &
-            # sculpt one continuous diagonal nasolabial fold from the wing of the nose down
-            # past the mouth corner, with the cheek mass smoothly outside the fold (F1/P1).
+            # (e) Step 4(b) & 4(c): Remove horizontal mid-cheek forward cliff in mouthSmile,
+            # pull mouth corner well back into the cheek under the fold (P1) & wider toward
+            # the cigar side (F1), and sculpt one continuous diagonal nasolabial fold.
             w_ms_cliff = (
                 is_skin.astype(np.float64)
                 * _sm(0.024, 0.038, ax) * (1.0 - _sm(0.078, 0.098, ax))
@@ -2711,14 +2730,17 @@ def apply_pass19_laugh_smile_shapes(H):
             )
             D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.65 * w_outer_hollow), D[:, 1])
 
+            # Pull mouth corner well back into the cheek (+Y) under the nasolabial fold (P1)
+            # and wide sideways (+X), with extra pull on the cigar side (Left, +X) like F1
             w_cor_back = (
                 is_skin.astype(np.float64)
-                * _sm(0.036, 0.048, ax) * (1.0 - _sm(0.060, 0.078, ax))
+                * _sm(0.024, 0.036, ax) * (1.0 - _sm(0.056, 0.074, ax))
                 * _sm(-0.088, -0.074, z) * (1.0 - _sm(-0.056, -0.044, z))
                 * (1.0 - _sm(0.006, 0.026, y))
             )
-            D[:, 1] += 0.0048 * w_cor_back
-            D[:, 0] += sgn * 0.0036 * w_cor_back
+            cigar_side_bonus = 1.25 if sgn > 0.0 else 1.0
+            D[:, 1] += 0.0095 * w_cor_back
+            D[:, 0] += sgn * 0.0082 * cigar_side_bonus * w_cor_back
 
             # One deep diagonal nasolabial fold from nostril wing (ax=21 mm, z=-35 mm)
             # sweeping smoothly down past the mouth corner (ax=48 mm, z=-72 mm) to jowl
