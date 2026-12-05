@@ -42054,6 +42054,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:26 AM MT",
    "file": "out/work/sound/rest-cuts/A10.01.take1/A10.01.wav"
+  },
+  "5df24e036342fc51b47c9d3769819eaa664938022c83e8168e2511b5e37411e7:small.en": {
+   "text": "Everybody's out. Take it down new guy",
+   "words": [
+    {
+     "w": "Everybody's",
+     "start": 0,
+     "end": 0.8,
+     "p": 0.956
+    },
+    {
+     "w": "out.",
+     "start": 0.8,
+     "end": 1.02,
+     "p": 0.996
+    },
+    {
+     "w": "Take",
+     "start": 1.38,
+     "end": 1.6,
+     "p": 0.98
+    },
+    {
+     "w": "it",
+     "start": 1.6,
+     "end": 1.76,
+     "p": 0.994
+    },
+    {
+     "w": "down",
+     "start": 1.76,
+     "end": 2.02,
+     "p": 0.998
+    },
+    {
+     "w": "new",
+     "start": 2.02,
+     "end": 2.2,
+     "p": 0.463
+    },
+    {
+     "w": "guy",
+     "start": 2.2,
+     "end": 2.48,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:26 AM MT",
+   "file": "audio/voice/source/A7.14.take1.wav"
+  },
+  "750fa338ce42ddf99a53fd505e740909389ccf14b3d0a717e904c0c28211f4f9:small.en": {
+   "text": "Everybody's out. Take it down new guy",
+   "words": [
+    {
+     "w": "Everybody's",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.955
+    },
+    {
+     "w": "out.",
+     "start": 0.64,
+     "end": 0.84,
+     "p": 0.993
+    },
+    {
+     "w": "Take",
+     "start": 1.3,
+     "end": 1.42,
+     "p": 0.976
+    },
+    {
+     "w": "it",
+     "start": 1.42,
+     "end": 1.58,
+     "p": 0.995
+    },
+    {
+     "w": "down",
+     "start": 1.58,
+     "end": 1.84,
+     "p": 0.998
+    },
+    {
+     "w": "new",
+     "start": 1.84,
+     "end": 2.02,
+     "p": 0.436
+    },
+    {
+     "w": "guy",
+     "start": 2.02,
+     "end": 2.3,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:27 AM MT",
+   "file": "out/work/sound/rest-cuts/A7.14.take1/A7.14.wav"
   }
  },
  "rows": {
@@ -57871,6 +57971,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:26 AM MT"
+  },
+  "A7.14": {
+   "id": "A7.14",
+   "piece": "rest9",
+   "take": "A7.14.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Everybody's out. Take it down, new guy.",
+   "cut": {
+    "file": "audio/voice/source/A7.14.take1.wav",
+    "start": 0.18,
+    "end": 2.69
+   },
+   "sha256": "750fa338ce42ddf9",
+   "first": {
+    "model": "small.en",
+    "heard": "Everybody's out. Take it down new guy",
+    "pass": true,
+    "want": [
+     "everybodys",
+     "out",
+     "take",
+     "it",
+     "down",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "everybodys",
+     "out",
+     "take",
+     "it",
+     "down",
+     "new",
+     "guy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:27 AM MT"
   }
  }
 }

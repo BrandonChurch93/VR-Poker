@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 317 cut files heard; 301 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
+Counts: 318 cut files heard; 302 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -53,7 +53,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (301)
+## Passed (302)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -256,6 +256,7 @@ None.
 | `A7.11` | rest9 | Pot's yours, new guy. Rake it in. | Pot's yours, new guy! Rake it in! | not needed | passed |
 | `A7.12` | rest9 | Mine. | Mine. | not needed | passed |
 | `A7.13` | rest9 | Dealer wins, funny how that works. | Dealer wins. Funny how that works. | not needed | passed |
+| `A7.14` | rest9 | Everybody's out. Take it down, new guy. | Everybody's out. Take it down new guy | not needed | passed |
 | `A7.19` | rest9 | Same hand, high card settles it. | Same hand, high card settles it. | not needed | passed |
 | `A8.01` | rest9 | New guy's got nothing. | New guy's got nothing. | not needed | passed |
 | `A8.05` | rest9 | Two pair over here. | Two pair over here. | not needed | passed |

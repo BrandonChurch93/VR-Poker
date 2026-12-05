@@ -7217,6 +7217,69 @@
     ]
    }
   },
+  "A7.14": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A7.14",
+     "seconds": 2.51,
+     "loop": null,
+     "lufs": -19,
+     "peakDb": -1.2,
+     "index": 0,
+     "id": "A7.14",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/A7.14.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
+    "sound": {
+     "from": 0.03,
+     "to": 2.39
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "Everybody's",
+      "start": 0.03,
+      "end": 0.64
+     },
+     {
+      "w": "out.",
+      "start": 0.64,
+      "end": 0.84
+     },
+     {
+      "w": "Take",
+      "start": 1.3,
+      "end": 1.42
+     },
+     {
+      "w": "it",
+      "start": 1.42,
+      "end": 1.58
+     },
+     {
+      "w": "down,",
+      "start": 1.58,
+      "end": 1.84
+     },
+     {
+      "w": "new",
+      "start": 1.84,
+      "end": 2.02
+     },
+     {
+      "w": "guy.",
+      "start": 2.02,
+      "end": 2.3
+     }
+    ]
+   }
+  },
   "A7.19": {
    "kind": "line",
    "pieces": [
@@ -22074,6 +22137,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"in.\" (score 0, at 2.289 to 2.329 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+   ]
+  },
+  {
+   "row": "A7.14",
+   "id": "A7.14",
+   "piece": "A7.14",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"guy.\" (score 0, at 2.329 to 2.39 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
    ]
   },
   {
@@ -50121,6 +50193,139 @@
       "timing": "public/audio/mp3/voice/A7.13.json"
      }
     }
+   },
+   {
+    "id": "A7.14",
+    "piece": "A7.14",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/A7.14.wav",
+    "gainDb": -0.6,
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.9,
+      "mp3": -1.5
+     },
+     "turnedDownDb": 0.2,
+     "after": {
+      "opus": -1.2,
+      "mp3": -1.6
+     },
+     "steps": 1,
+     "held": true
+    },
+    "seconds": 2.51,
+    "timing": {
+     "passed": true,
+     "state": "placed by a second way: the word times of a hearing",
+     "by": "the word times of a speech-to-text hearing of the file (small.en)",
+     "why": "the tool is not sure of \"guy.\" (score 0, at 2.329 to 2.39 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.39
+     },
+     "firstWordAfterSound": 0,
+     "secondWay": {
+      "model": "small.en",
+      "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT"
+     },
+     "movedBy": {
+      "start": {
+       "w": "down,",
+       "by": 0.12,
+       "timing": 1.7,
+       "tool": 1.58
+      },
+      "end": {
+       "w": "Everybody's",
+       "by": 0.1,
+       "timing": 0.54,
+       "tool": 0.64
+      }
+     },
+     "words": [
+      {
+       "w": "Everybody's",
+       "start": 0.03,
+       "end": 0.64
+      },
+      {
+       "w": "out.",
+       "start": 0.64,
+       "end": 0.84
+      },
+      {
+       "w": "Take",
+       "start": 1.3,
+       "end": 1.42
+      },
+      {
+       "w": "it",
+       "start": 1.42,
+       "end": 1.58
+      },
+      {
+       "w": "down,",
+       "start": 1.58,
+       "end": 1.84
+      },
+      {
+       "w": "new",
+       "start": 1.84,
+       "end": 2.02
+      },
+      {
+       "w": "guy.",
+       "start": 2.02,
+       "end": 2.3
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A7.14.ogg",
+      "bytes": 23693,
+      "sha256": "db732c33de63b715",
+      "seconds": 2.51,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 120480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.510 s on disk against 2.510 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19,
+      "timing": "public/audio/opus/voice/A7.14.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A7.14.mp3",
+      "bytes": 20564,
+      "sha256": "c770e41418666e8b",
+      "seconds": 2.51,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 120480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.510 s on disk against 2.510 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.4,
+      "timing": "public/audio/mp3/voice/A7.14.json"
+     }
+    },
+    "listenFirst": [
+     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"guy.\" (score 0, at 2.329 to 2.39 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+    ]
    },
    {
     "id": "A7.19",
