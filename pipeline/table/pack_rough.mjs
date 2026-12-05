@@ -96,23 +96,29 @@ const TOOL = "pipeline/table/pack_rough.mjs";
 // ---------------------------------------------------------------- arguments
 const argv = process.argv.slice(2);
 const usage = () => {
-  console.error(`usage: node ${TOOL} (--keep-shapes | --merge-table) <table.rough.glb> <table_props.rough.glb> <table out.glb> <props out.glb>\n       [--size <sheet>=<W>x<H>]... [--scale <material>=<factor>]... [--quality <1-100>] [--gutter <pixels>]\n       [--names cast=<name>,flat=<name>] [--pack-cards] [--sheet <name>=<material>,...]... [--keep <material>,...] [--align <power of two>]\n       [--lossless] [--no-specular-picture] [--own-materials] [--own-samplers] [--pictures <folder>] [--record <file.json>]\n       sheets: ${SHEETS.join(", ")}`);
+  console.error(`usage: node ${TOOL} [--merge-table | --keep-shapes] <table.rough.glb> <table_props.rough.glb> <table out.glb> <props out.glb>\n       [--size <sheet>=<W>x<H>]... [--scale <material>=<factor>]... [--quality <1-100>] [--gutter <pixels>]\n       [--names cast=<name>,flat=<name>] [--pack-cards] [--sheet <name>=<material>,... | --sheet none]... [--keep <material>,... | --keep none] [--pack-clear] [--align <power of two>]\n       [--lossless] [--no-specular-picture] [--own-materials] [--own-samplers] [--pictures <folder>] [--record <file.json>]\n       sheets: ${SHEETS.join(", ")}`);
   process.exit(2);
 };
-const opt = { keep: [], sheet: {}, mode: null, size: {}, scale: {}, quality: 90, gutter: 4, names: { cast: "table.cast", flat: "table.flat" }, packCards: false, pictures: null, record: null, lossless: false, own: false, ownSamplers: false, specularPicture: true, align: 1 };
+// What stands when an option is not given (the lead's ruling B727, Dec 5, 2026: "(e) with --merge-table"): the table
+// merged to two shapes; --align 16 --gutter 8; the stacks and the rolls on a sheet of their own (`sharp`); every
+// see-through material (alphaMode BLEND) and the lighter and the keys left on their own pictures, so no `clear` sheet.
+const DEFAULT = { mode: "merge-table", gutter: 8, align: 16, sheet: "sharp=prop.stack.mat,prop.roll.mat", keep: ["prop.lighter.mat", "prop.keys.mat"] };
+const opt = { keep: null, packClear: false, sheetGiven: false, sheet: {}, mode: null, size: {}, scale: {}, quality: 90, gutter: DEFAULT.gutter, names: { cast: "table.cast", flat: "table.flat" }, packCards: false, pictures: null, record: null, lossless: false, own: false, ownSamplers: false, specularPicture: true, align: DEFAULT.align };
+const sheetOption = (text) => { const m = /^([\w-]+)=(.+)$/.exec(text); if (!m) usage(); if (!SHEETS.includes(m[1])) { SHEETS.push(m[1]); WIDTH[m[1]] = 2048; } for (const name of m[2].split(",")) opt.sheet[name] = m[1]; };
 const paths = [];
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   const next = () => (i + 1 < argv.length ? argv[++i] : usage());
   if (a === "--keep-shapes" || a === "--merge-table") { if (opt.mode) usage(); opt.mode = a.slice(2); }
   else if (a === "--size") { const m = /^(\w+)=(\d+)x(\d+)$/.exec(next()); if (!m || !SHEETS.includes(m[1])) usage(); opt.size[m[1]] = [Number(m[2]), Number(m[3])]; }
-  else if (a === "--sheet") { const m = /^([\w-]+)=(.+)$/.exec(next()); if (!m) usage(); if (!SHEETS.includes(m[1])) { SHEETS.push(m[1]); WIDTH[m[1]] = 2048; } for (const name of m[2].split(",")) opt.sheet[name] = m[1]; }
+  else if (a === "--sheet") { const text = next(); opt.sheetGiven = true; if (text !== "none") sheetOption(text); }
   else if (a === "--scale") { const m = /^(.+)=([0-9.]+)$/.exec(next()); if (!m || !(Number(m[2]) > 0)) usage(); opt.scale[m[1]] = Number(m[2]); }
   else if (a === "--quality") { opt.quality = Number(next()); if (!(opt.quality >= 1 && opt.quality <= 100)) usage(); }
   else if (a === "--gutter") { opt.gutter = Number(next()); if (!Number.isInteger(opt.gutter) || opt.gutter < 0) usage(); }
   else if (a === "--names") { for (const part of next().split(",")) { const m = /^(cast|flat)=(.+)$/.exec(part); if (!m) usage(); opt.names[m[1]] = m[2]; } }
   else if (a === "--pack-cards") opt.packCards = true;
-  else if (a === "--keep") opt.keep.push(...next().split(","));
+  else if (a === "--keep") { const text = next(); opt.keep ??= []; if (text !== "none") opt.keep.push(...text.split(",")); }
+  else if (a === "--pack-clear") opt.packClear = true;
   else if (a === "--lossless") opt.lossless = true;
   else if (a === "--own-materials") opt.own = true;
   else if (a === "--own-samplers") opt.ownSamplers = true;
@@ -123,7 +129,10 @@ for (let i = 0; i < argv.length; i++) {
   else if (a.startsWith("--")) usage();
   else paths.push(a);
 }
-if (!opt.mode || paths.length !== 4) usage();
+if (paths.length !== 4) usage();
+opt.mode ??= DEFAULT.mode;
+opt.keep ??= [...DEFAULT.keep];
+if (!opt.sheetGiven) sheetOption(DEFAULT.sheet);
 const [tableIn, propsIn, tableOut, propsOut] = paths;
 for (const p of [...paths, opt.pictures, opt.record]) if (p && /\.film\./.test(basename(p))) throw new Error(`pack_rough: ${p} is a film file; this tool opens none`);
 if (resolve(tableIn) === resolve(tableOut) || resolve(propsIn) === resolve(propsOut) || resolve(tableOut) === resolve(propsOut)) throw new Error("pack_rough: an output path is one of the inputs, or both outputs are one path");
@@ -434,7 +443,7 @@ const placeLowest = (rects, W) => {
 };
 
 // ---------------------------------------------------------------- one file
-const record = { tool: TOOL, mode: opt.mode, arguments: { size: opt.size, sheet: opt.sheet, keep: opt.keep, scale: opt.scale, quality: opt.quality, gutter: opt.gutter, names: opt.names, packCards: opt.packCards, lossless: opt.lossless, specularPicture: opt.specularPicture, ownMaterials: opt.own, ownSamplers: opt.ownSamplers, align: opt.align }, files: [], sheets: [], shapes: [] };
+const record = { tool: TOOL, mode: opt.mode, arguments: { size: opt.size, sheet: opt.sheet, keep: opt.keep, packClear: opt.packClear, scale: opt.scale, quality: opt.quality, gutter: opt.gutter, names: opt.names, packCards: opt.packCards, lossless: opt.lossless, specularPicture: opt.specularPicture, ownMaterials: opt.own, ownSamplers: opt.ownSamplers, align: opt.align }, files: [], sheets: [], shapes: [] };
 const pictureFiles = [];
 
 const keepMet = new Set();
@@ -451,6 +460,9 @@ const pack = (inPath, outPath, sheetOf, merge) => {
   gltf.meshes.forEach((mesh) => { if (KEPT.includes(mesh.name) && !opt.packCards) for (const p of mesh.primitives) keptMaterials.add(p.material); });
   // --keep <material>,...: a material left out of the sheets, on its own pictures byte for byte, as the cards are.
   gltf.materials.forEach((m, i) => { if (opt.keep.includes(m.name)) { keptMaterials.add(i); keepMet.add(m.name); } });
+  // Every see-through material is kept the same way unless --pack-clear is given: the glass shader of draw.ts reads
+  // the picture's alpha between bars, and a neighbour's pixels at the smaller copies of a shared sheet move it (B709).
+  if (!opt.packClear) gltf.materials.forEach((m, i) => { if (m.alphaMode === "BLEND") keptMaterials.add(i); });
   const runs = [];
   gltf.meshes.forEach((mesh, meshIndex) => {
     mesh.primitives.forEach((p, primitiveIndex) => {
