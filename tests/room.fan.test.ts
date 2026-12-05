@@ -192,14 +192,14 @@ describe("M167 ceiling fan & 2D lamp swing clamp (room-005)", () => {
       });
       return found;
     };
-    const fanRod = findMesh("room.fan")!;
+    const fanRod = findMesh("room.fan") ?? findMesh("room.fan+room.beads.rail")!;
     const fanRotor = findMesh("room.fan.rotor")!;
     const fanTassel = findMesh("room.fan.tassel")!;
     expect(fanRod).toBeDefined();
     expect(fanRotor).toBeDefined();
     expect(fanTassel).toBeDefined();
 
-    for (const mesh of [fanRod, fanRotor, fanTassel]) {
+    for (const mesh of [fanRotor, fanTassel]) {
       const wp = new THREE.Vector3();
       mesh.getWorldPosition(wp);
       expect(wp.x, `${mesh.name}.x`).toBeCloseTo(fan.hub[0], 6);
@@ -208,6 +208,16 @@ describe("M167 ceiling fan & 2D lamp swing clamp (room-005)", () => {
       expect(mesh.scale.x, `${mesh.name}.scale.x`).toBe(1);
       expect(mesh.scale.y, `${mesh.name}.scale.y`).toBe(1);
       expect(mesh.scale.z, `${mesh.name}.scale.z`).toBe(1);
+    }
+    if (fanRod.name === "room.fan") {
+      const wp = new THREE.Vector3();
+      fanRod.getWorldPosition(wp);
+      expect(wp.x, `${fanRod.name}.x`).toBeCloseTo(fan.hub[0], 6);
+      expect(wp.y, `${fanRod.name}.y`).toBeCloseTo(fan.hub[1], 6);
+      expect(wp.z, `${fanRod.name}.z`).toBeCloseTo(fan.hub[2], 6);
+    } else {
+      // Merged room.fan+room.beads.rail sits at room origin with fan vertices baked at fan.hub.
+      expect(fanRod.position.lengthSq()).toBe(0);
     }
 
     // Ceiling cup sits flush on shell.ceiling over fan.hub.

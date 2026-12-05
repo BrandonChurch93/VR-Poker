@@ -380,8 +380,8 @@ describe("room floorMaterial shader, contact AO & draw-call budget regression", 
         if ((obj as THREE.Mesh).isMesh) roomMeshes++;
       });
       totalRoomMeshCounts.push(roomMeshes);
-      // Film: 22 room meshes + 2 smoke = 24. Rough: 20 room meshes (tassel & phone cradle merged) + 2 smoke = 22.
-      const expectedMeshes = set === "rough" ? PROPOSED_SHARE.drawCalls + 2 : PROPOSED_SHARE.drawCalls + 4;
+      // B1064 merged default: Film: 13 room meshes + 2 smoke = 15. Rough: 11 room meshes + 2 smoke = 13 (-9 draws vs unmerged).
+      const expectedMeshes = set === "rough" ? 13 : 15;
       expect(roomMeshes, `${set} total room mesh count`).toBe(expectedMeshes);
 
       // Drive ?lamp=0 and verify floor lampLevel drops to 0 with all floor AO uniforms wired.
@@ -415,9 +415,39 @@ describe("room floorMaterial shader, contact AO & draw-call budget regression", 
       expect(mapDisposed).toBe(true);
       expect(stage.root.children.length).toBe(0);
     }
-    // Rough merges room.fan.tassel and room.phone.cradle (-2 draws vs film) to stay within the 20-draw room share.
-    expect(totalRoomMeshCounts[0]).toBe(PROPOSED_SHARE.drawCalls + 2);
-    expect(totalRoomMeshCounts[1]).toBe(PROPOSED_SHARE.drawCalls + 4);
+    // B1064 merged default: rough has 11 room + 2 smoke = 13 meshes; film has 13 room + 2 smoke = 15 meshes.
+    expect(totalRoomMeshCounts[0]).toBe(13);
+    expect(totalRoomMeshCounts[1]).toBe(15);
+  });
+
+  it("B1064 flag-off road ({ mergeDraws: false }) keeps all unmerged room draws intact and disposes cleanly", async () => {
+    for (const set of ["rough", "film"] as const) {
+      const shapes = await shapesOf(set);
+      const record = recordOf(set);
+      const lightMap = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+      const stage = makeStage(set);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+      const world = emptyWorld(config, config.seed);
+      initRoom(world, ctx);
+      const drawing = buildRoomShapes(stage, ctx, shapes, { record, map: lightMap }, { mergeDraws: false });
+      drawing.draw(world, makeFrame(set));
+
+      let roomMeshes = 0;
+      const names = new Set<string>();
+      stage.root.traverse((obj) => {
+        if ((obj as THREE.Mesh).isMesh) {
+          roomMeshes++;
+          names.add(obj.name);
+        }
+      });
+      // Unmerged: rough = 20 room + 2 smoke = 22; film = 22 room + 2 smoke = 24.
+      expect(roomMeshes, `${set} unmerged mesh count`).toBe(set === "rough" ? PROPOSED_SHARE.drawCalls + 2 : PROPOSED_SHARE.drawCalls + 4);
+      for (const expected of ["room.radio", "room.crates", "room.lamp.bulb", "room.lamp.inside", "room.fan", "room.beads.rail"]) {
+        expect(names.has(expected), `${set} unmerged has ${expected}`).toBe(true);
+      }
+      drawing.dispose();
+      expect(stage.root.children.length).toBe(0);
+    }
   });
 
   it("M176 Touch 5: wallsMaterial plaster/albedo fade uses fixed seat eye, never live cameraPosition", () => {

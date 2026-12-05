@@ -19,8 +19,8 @@ import { BULB_HDR_GAIN } from "./lamp";
 import { door, lamp, places, shell } from "./layout";
 import { calendarTexture, DOOR_HEAD_DRAWN_HIGH } from "./surfaces";
 
-/** Off by default (B901 3b); enable with `?roomMerge=1` or `{ mergeDraws: true }`. */
-export const ROOM_MERGE_DEFAULT = false;
+/** On by default (B1064); override with `?roomMerge=0` / `?roomMerge=1` or `{ mergeDraws }`. */
+export const ROOM_MERGE_DEFAULT = true;
 
 export const MERGED_BAKED_PROP_NAMES = [
   "room.radio",

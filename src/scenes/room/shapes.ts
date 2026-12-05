@@ -586,7 +586,7 @@ export const buildRoomShapes = (
   let mergedLampGlowMesh: THREE.Mesh | null = null;
   if (mergedLampGlow) {
     mergedLampGlowMesh = new THREE.Mesh(mergeLampGlowGeometry(lampGeoms.inside, lampGeoms.bulb), mergedLampGlow.material);
-    mergedLampGlowMesh.name = "room.lamp.inside+bulb";
+    mergedLampGlowMesh.name = "room.lamp.inside+room.lamp.bulb";
     mergedLampGlowMesh.position.set(0, 0, 0);
     swinging.add(mergedLampGlowMesh);
   } else {

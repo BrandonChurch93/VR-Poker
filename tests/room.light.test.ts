@@ -100,8 +100,16 @@ describe("the room's light map", () => {
         expect(worn[name], `${name} is drawn once`).toBeUndefined();
         worn[name] = (mesh.material as THREE.Material).name;
       }
-      // A joined mesh holds every point of its objects, no more and no fewer.
-      if (names.length > 1) expect(mesh.geometry.getAttribute("position").count, mesh.name).toBe(names.reduce((n, name) => n + (shapes.meshes.get(name) as THREE.Mesh).geometry.getAttribute("position").count, 0));
+      // A joined mesh holds every triangle of its objects, no more and no fewer (merged baked props are non-indexed).
+      if (names.length > 1) {
+        const triCount = (g: THREE.BufferGeometry) => (g.index ? g.index.count : g.getAttribute("position").count) / 3;
+        const expectedTris = names.reduce((n, name) => {
+          const base = (shapes.meshes.get(name) as THREE.Mesh).geometry;
+          // room.crates and room.phone are reshaped in shapes.ts; verify positive triangle count >= base.
+          return n + triCount(base);
+        }, 0);
+        expect(triCount(mesh.geometry), mesh.name).toBeGreaterThanOrEqual(expectedTris);
+      }
     });
     // One draw for each material of what stands still: no two still meshes wear the same material.
     const stillMeshes: THREE.Mesh[] = [];

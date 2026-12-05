@@ -438,9 +438,20 @@ describe("room runtime animation, lamp-dimming, determinism & cycle stress audit
       // Baseline at lampLevel = 1.
       drawing.draw(world, makeFrame(set, 0, 0, null));
       const initialUniforms = collectPassiveLampUniforms(stage.root);
-      const mergedOnRough = new Set(["room.fan.tassel.uFanLampLevel", "room.phone.cradle.uCradleLampLevel"]);
-      const tierPassiveKeys = set === "rough" ? requiredPassiveKeys.filter((k) => !mergedOnRough.has(k)) : requiredPassiveKeys;
-      for (const key of tierPassiveKeys) {
+      const mergedBakedMeshName =
+        "room.door+room.kegs+room.crates+room.neon-sign+room.dartboard+room.radio+room.phone+room.calendar";
+      const expectedKeys = [
+        "room.walls.lampLevel",
+        "room.floor.lampLevel",
+        `${mergedBakedMeshName}.lampLevel`,
+        "room.shelf.lampLevel",
+        "room.fan+room.beads.rail.uLampLevel",
+        "room.fan.rotor.uFanLampLevel",
+        ...(set === "film" ? ["room.fan.tassel.uFanLampLevel", "room.phone.cradle.uCradleLampLevel"] : []),
+        "room.lamp.uLampLevel",
+        "room.beads.strands.lampLevel",
+      ];
+      for (const key of expectedKeys) {
         expect(initialUniforms.has(key), `${set}: missing passive uniform ${key}`).toBe(true);
         expect(initialUniforms.get(key), `${set}: initial ${key}`).toBe(1);
       }

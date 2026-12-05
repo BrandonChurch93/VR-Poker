@@ -323,8 +323,9 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
 
       drawing.draw(world, makeFrame(tier, tick));
       const offUniforms = collectLampUniforms(stage.root);
-      // On rough, room.phone.cradle is merged into room.phone (driven by lampLevel instead of separate uCradleLampLevel).
-      const minLampUniforms = tier === "rough" ? LAMP_LEVEL_UNIFORM_KEYS.length - 1 : LAMP_LEVEL_UNIFORM_KEYS.length;
+      // With B1064 merged room draws, fan rod + beads rail share uLampLevel (replacing uRailLampLevel),
+      // and on rough room.phone.cradle is merged into room.phone (replacing uCradleLampLevel).
+      const minLampUniforms = tier === "rough" ? LAMP_LEVEL_UNIFORM_KEYS.length - 2 : LAMP_LEVEL_UNIFORM_KEYS.length - 1;
       expect(offUniforms.size).toBeGreaterThanOrEqual(minLampUniforms);
       for (const [key, vals] of offUniforms) {
         for (const v of vals) expect(v, `${tier}:${key} at lamp-out`).toBe(0);
@@ -368,9 +369,12 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
       const phoneGroup = drawing.parts["room.phone"];
       expect(phoneGroup, `${tier}: room.phone part group`).toBeDefined();
 
-      const phoneMesh = phoneGroup.children.find((c) => (c as THREE.Mesh).isMesh && c.name === "room.phone") as
-        | THREE.Mesh
-        | undefined;
+      let phoneMesh: THREE.Mesh | undefined;
+      stage.root.traverse((c) => {
+        if (!phoneMesh && (c as THREE.Mesh).isMesh && c.name.split("+").includes("room.phone")) {
+          phoneMesh = c as THREE.Mesh;
+        }
+      });
       const cradleMesh = phoneGroup.children.find((c) => (c as THREE.Mesh).isMesh && c.name === "room.phone.cradle") as
         | THREE.Mesh
         | undefined;
@@ -387,7 +391,22 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
       stage.root.updateMatrixWorld(true);
       assertTransformsFinite(phoneGroup, `${tier}:phone-init`);
 
-      const phoneBox = new THREE.Box3().setFromObject(phoneMesh!);
+      let phoneBox: THREE.Box3;
+      const propTag = phoneMesh!.geometry.getAttribute("aRoomProp") as THREE.BufferAttribute | undefined;
+      if (propTag) {
+        // Merged baked-props mesh: isolate room.phone vertices (aRoomProp == 7).
+        phoneMesh!.updateWorldMatrix(true, false);
+        const pos = phoneMesh!.geometry.getAttribute("position") as THREE.BufferAttribute;
+        const v = new THREE.Vector3();
+        phoneBox = new THREE.Box3();
+        for (let i = 0; i < pos.count; i++) {
+          if (Math.round(propTag.getX(i)) !== 7) continue;
+          v.fromBufferAttribute(pos, i).applyMatrix4(phoneMesh!.matrixWorld);
+          phoneBox.expandByPoint(v);
+        }
+      } else {
+        phoneBox = new THREE.Box3().setFromObject(phoneMesh!);
+      }
       expect(phoneBox.isEmpty()).toBe(false);
       // Grounded on back wall (shell.zBack) with no floating gap
       expect(Math.abs(phoneBox.min.z - shell.zBack)).toBeLessThan(0.06);
@@ -587,7 +606,8 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
 
       // --- Bead curtain sway/displacement ---
       const curtain = stage.root.getObjectByName("room.beads.strands") as THREE.InstancedMesh;
-      const rail = stage.root.getObjectByName("room.beads.rail") as THREE.Mesh;
+      const rail = (stage.root.getObjectByName("room.beads.rail") ??
+        stage.root.getObjectByName("room.fan+room.beads.rail")) as THREE.Mesh;
       expect(curtain).toBeDefined();
       expect(curtain.count).toBe(beads.strands);
       expect(rail).toBeDefined();

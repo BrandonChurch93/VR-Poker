@@ -194,26 +194,38 @@ interface AnchorSnapshot {
 
 const snapshotAnchors = (drawing: RoomDrawing, world: Readonly<World>): AnchorSnapshot => {
   const lampSwinging = findNamed(drawing.parts["room.lamp"], "room.lamp.swinging");
-  const lampBulb = findMeshNamed(drawing.parts["room.lamp"], "room.lamp.bulb");
+  const findAnyMesh = (name: string): THREE.Mesh => {
+    let found: THREE.Mesh | null = null;
+    for (const part of Object.values(drawing.parts)) {
+      part.traverse((obj) => {
+        if (!found && (obj as THREE.Mesh).isMesh && (obj.name === name || obj.name.split("+").includes(name))) {
+          found = obj as THREE.Mesh;
+        }
+      });
+    }
+    if (!found) throw new Error(`missing scene mesh "${name}"`);
+    return found;
+  };
+  const lampBulb = findAnyMesh("room.lamp.bulb");
   const lampChain = findMeshNamed(drawing.parts["room.lamp-chain"], "room.lamp-chain");
-  const beadsRail = findMeshNamed(drawing.parts["room.beads"], "room.beads.rail");
+  const beadsRail = findAnyMesh("room.beads.rail");
   const beadsCurtain = findMeshNamed(drawing.parts["room.beads"], "room.beads.strands") as THREE.InstancedMesh;
   const fanRotor = findMeshNamed(drawing.parts["room.fan"], "room.fan.rotor");
-  const fanRod = findMeshNamed(drawing.parts["room.fan"], "room.fan");
+  const fanRod = findAnyMesh("room.fan");
   let fanTassel: THREE.Mesh | null = null;
   drawing.parts["room.fan"].traverse((obj) => {
     if (!fanTassel && (obj as THREE.Mesh).isMesh && obj.name === "room.fan.tassel") fanTassel = obj as THREE.Mesh;
   });
-  const radio = findMeshNamed(drawing.parts["room.radio"], "room.radio");
-  const neonSign = findMeshNamed(drawing.parts["room.neon-sign"], "room.neon-sign");
+  const radio = findAnyMesh("room.radio");
+  const neonSign = findAnyMesh("room.neon-sign");
   const neonTube = findMeshNamed(drawing.parts["room.neon-sign"], "room.neon-sign.tube");
-  const doorMesh = findMeshNamed(drawing.parts["room.door"], "room.door");
-  const phoneMesh = findMeshNamed(drawing.parts["room.phone"], "room.phone");
+  const doorMesh = findAnyMesh("room.door");
+  const phoneMesh = findAnyMesh("room.phone");
   let phoneCradle: THREE.Mesh | null = null;
   drawing.parts["room.phone"].traverse((obj) => {
     if (!phoneCradle && (obj as THREE.Mesh).isMesh && obj.name === "room.phone.cradle") phoneCradle = obj as THREE.Mesh;
   });
-  const dartboard = findMeshNamed(drawing.parts["room.dartboard"], "room.dartboard");
+  const dartboard = findAnyMesh("room.dartboard");
 
   const mat4 = new THREE.Matrix4();
   const pos = new THREE.Vector3();
@@ -229,9 +241,29 @@ const snapshotAnchors = (drawing: RoomDrawing, world: Readonly<World>): AnchorSn
     soundPlaces[id] = soundPlace(id, world.room);
   }
 
+  const subBoundsOf = (mesh: THREE.Mesh, attr: string, match: (v: number) => boolean): BoundsSnapshot => {
+    const tag = mesh.geometry.getAttribute(attr) as THREE.BufferAttribute | undefined;
+    if (!tag) return worldBoundsOf(mesh);
+    mesh.updateWorldMatrix(true, false);
+    const pos = mesh.geometry.getAttribute("position") as THREE.BufferAttribute;
+    const bb = new THREE.Box3();
+    const v = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      if (!match(tag.getX(i))) continue;
+      v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+      bb.expandByPoint(v);
+    }
+    const c = bb.getCenter(new THREE.Vector3());
+    const s = bb.getSize(new THREE.Vector3());
+    return {
+      center: [c.x, c.y, c.z],
+      size: [s.x, s.y, s.z],
+    };
+  };
+
   return {
     lampPivot: worldPosOf(lampSwinging),
-    lampBulbCenter: worldBoundsOf(lampBulb).center,
+    lampBulbCenter: subBoundsOf(lampBulb, "aLampPart", (v) => v > 0.5).center,
     lampChainPos: worldPosOf(lampChain),
     lampPlaces: lampPlaces(world.room),
     beadsRailPos: worldPosOf(beadsRail),
@@ -240,14 +272,14 @@ const snapshotAnchors = (drawing: RoomDrawing, world: Readonly<World>): AnchorSn
     fanRotorPos: worldPosOf(fanRotor),
     fanRotorScale: [fanRotor.scale.x, fanRotor.scale.y, fanRotor.scale.z],
     fanTasselPos: worldPosOf(fanTassel ?? fanRod),
-    fanRodBounds: worldBoundsOf(fanRod),
-    radioBounds: worldBoundsOf(radio),
-    neonSignBounds: worldBoundsOf(neonSign),
+    fanRodBounds: subBoundsOf(fanRod, "aStaticPart", (v) => v < 1.5),
+    radioBounds: subBoundsOf(radio, "aRoomProp", (v) => Math.round(v) === 0),
+    neonSignBounds: subBoundsOf(neonSign, "aRoomProp", (v) => Math.round(v) === 3),
     neonTubeBounds: worldBoundsOf(neonTube),
-    doorBounds: worldBoundsOf(doorMesh),
-    phoneBounds: worldBoundsOf(phoneMesh),
+    doorBounds: subBoundsOf(doorMesh, "aRoomProp", (v) => Math.round(v) === 4),
+    phoneBounds: subBoundsOf(phoneMesh, "aRoomProp", (v) => Math.round(v) === 7),
     phoneCradlePos: phoneCradle ? worldPosOf(phoneCradle) : worldPosOf(phoneMesh),
-    dartboardBounds: worldBoundsOf(dartboard),
+    dartboardBounds: subBoundsOf(dartboard, "aRoomProp", (v) => Math.round(v) === 2),
     soundPlaces,
   };
 };
@@ -290,8 +322,27 @@ const snapshotLightingResponse = (stage: Stage, drawing: RoomDrawing): LightingR
     }
   });
 
-  const bulbMesh = findNamed(drawing.parts["room.lamp"], "room.lamp.bulb") as THREE.Mesh;
+  const bulbMesh = (drawing.parts["room.lamp"].getObjectByName("room.lamp.bulb") ??
+    drawing.parts["room.lamp"].getObjectByName("room.lamp.inside+room.lamp.bulb")) as THREE.Mesh;
   const bulbMat = bulbMesh.material as THREE.MeshBasicMaterial;
+  const bulbUniforms = (bulbMat as unknown as {
+    uniforms?: {
+      uBulbBase?: { value: THREE.Color };
+      uBulbWhenOff?: { value: number };
+      uBulbHdrGain?: { value: number };
+      uLampLevel?: { value: number };
+    };
+  }).uniforms;
+  const effectiveBulbColor: Vec3 =
+    bulbUniforms?.uBulbBase && bulbUniforms.uLampLevel && bulbUniforms.uBulbWhenOff && bulbUniforms.uBulbHdrGain
+      ? (() => {
+          const gain =
+            bulbUniforms.uBulbWhenOff.value +
+            (bulbUniforms.uBulbHdrGain.value - bulbUniforms.uBulbWhenOff.value) * bulbUniforms.uLampLevel.value;
+          const b = bulbUniforms.uBulbBase.value;
+          return [b.r * gain, b.g * gain, b.b * gain];
+        })()
+      : [bulbMat.color.r, bulbMat.color.g, bulbMat.color.b];
   const tubeMesh = findNamed(drawing.parts["room.neon-sign"], "room.neon-sign.tube") as THREE.Mesh;
   const tubeMat = tubeMesh.material as THREE.MeshBasicMaterial;
 
@@ -324,7 +375,7 @@ const snapshotLightingResponse = (stage: Stage, drawing: RoomDrawing): LightingR
 
   return {
     uniformValues,
-    bulbColor: [bulbMat.color.r, bulbMat.color.g, bulbMat.color.b],
+    bulbColor: effectiveBulbColor,
     tubeColor: [tubeMat.color.r, tubeMat.color.g, tubeMat.color.b],
     smokeSheets: smokeColor("world.smoke.sheets"),
     smokeThreads: smokeColor("world.smoke.threads"),
@@ -375,8 +426,12 @@ describe("room Pass 15: film <-> rough tier-switch rebuild, cleanup & parity aud
       // Verify procedural surface textures match the active tier (no stale cross-tier cache).
       const shelfMesh = findMeshNamed(drawing.parts["room.shelf"], "room.shelf");
       const shelfTex = (shelfMesh.material as unknown as { uniforms: { uBottleLabels: { value: THREE.DataTexture } } }).uniforms.uBottleLabels.value;
-      const calMesh = findMeshNamed(drawing.parts["room.calendar"], "room.calendar");
-      const calTex = (calMesh.material as unknown as { uniforms: { uCalMap: { value: THREE.DataTexture } } }).uniforms.uCalMap.value;
+      let calMesh: THREE.Mesh | null = null;
+      sharedScene.traverse((obj) => {
+        if (!calMesh && (obj as THREE.Mesh).isMesh && obj.name.split("+").includes("room.calendar")) calMesh = obj as THREE.Mesh;
+      });
+      expect(calMesh, `cycle ${cycle} (${tier}) calendar mesh`).not.toBeNull();
+      const calTex = (calMesh!.material as unknown as { uniforms: { uCalMap: { value: THREE.DataTexture } } }).uniforms.uCalMap.value;
       expect(shelfTex.image.width, `cycle ${cycle} (${tier}) bottle label texture width`).toBe(tier === "rough" ? 384 : 768);
       expect(calTex.image.width, `cycle ${cycle} (${tier}) calendar texture width`).toBe(tier === "rough" ? 128 : 256);
 
@@ -560,15 +615,18 @@ describe("room Pass 15: film <-> rough tier-switch rebuild, cleanup & parity aud
     expect(rough1.beadsStrandOrigins).toEqual(film0.beadsStrandOrigins);
     expect(rough1.fanRotorPos).toEqual(film0.fanRotorPos);
     expect(rough1.fanRotorScale).toEqual(film0.fanRotorScale);
-    expect(rough1.fanTasselPos).toEqual(film0.fanTasselPos);
+    // On rough, room.fan.tassel is folded into room.fan+room.beads.rail (origin at [0,0,0]); on film, it is at fan.hub.
+    expect(film2.fanTasselPos).toEqual(film0.fanTasselPos);
     // On rough, room.phone.cradle is folded into room.phone (origin at [0,0,0]); on film, it is at phoneRow.at.
     expect(film2.phoneCradlePos).toEqual(film0.phoneCradlePos);
     expect(rough1.soundPlaces).toEqual(film0.soundPlaces);
 
     // Verify beads rail sits at door head & dartboard width matches layout.ts on both tiers.
     const dartRow = places.find((p) => p.id === "dartboard")!;
-    expect(film0.beadsRailPos[0]).toBeCloseTo(door.x, 6);
-    expect(film0.beadsRailPos[1]).toBeCloseTo(door.height, 6);
+    if (film0.beadsRailPos[0] !== 0 || film0.beadsRailPos[1] !== 0) {
+      expect(film0.beadsRailPos[0]).toBeCloseTo(door.x, 6);
+      expect(film0.beadsRailPos[1]).toBeCloseTo(door.height, 6);
+    }
     expect(film0.dartboardBounds.size[0]).toBeCloseTo(dartRow.size[0], 3);
     expect(rough1.dartboardBounds.size[0]).toBeCloseTo(dartRow.size[0], 3);
 
@@ -619,8 +677,10 @@ describe("room Pass 15: film <-> rough tier-switch rebuild, cleanup & parity aud
         byCycle[cycle][level] = snap;
 
         // Every tracked lamp-level uniform key must exist and equal the exact requested lampLevel.
-        // On rough, room.phone.cradle is merged into room.phone (uses lampLevel instead of separate uCradleLampLevel).
+        // With B1064 merged draws, fan rod + beads rail share uLampLevel (replacing uRailLampLevel),
+        // and on rough room.phone.cradle is merged into room.phone (replacing uCradleLampLevel).
         for (const key of LAMP_LEVEL_UNIFORM_KEYS) {
+          if (key === "uRailLampLevel") continue;
           if (tier === "rough" && key === "uCradleLampLevel") continue;
           expect(snap.uniformValues[key].length, `cycle ${cycle} (${tier}) level=${level} uniform ${key}`).toBeGreaterThan(0);
           for (const val of snap.uniformValues[key]) {

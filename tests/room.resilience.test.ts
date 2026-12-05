@@ -318,8 +318,9 @@ describe("room pass-13 resilience, out-of-range uniform guards & 360-degree VR f
         assertSceneFinite(stage, `${tier}:draw:${tc.label}`);
 
         const lampUniforms = collectUniformValues(stage.root, LAMP_LEVEL_UNIFORM_KEYS);
-        // On rough, room.phone.cradle is merged into room.phone (uses lampLevel instead of separate uCradleLampLevel).
-        const expectedLampKeys = tier === "rough" ? LAMP_LEVEL_UNIFORM_KEYS.length - 1 : LAMP_LEVEL_UNIFORM_KEYS.length;
+        // With B1064 merged room draws, fan rod + beads rail share uLampLevel (replacing uRailLampLevel),
+        // and on rough room.phone.cradle is merged into room.phone (replacing uCradleLampLevel).
+        const expectedLampKeys = tier === "rough" ? LAMP_LEVEL_UNIFORM_KEYS.length - 2 : LAMP_LEVEL_UNIFORM_KEYS.length - 1;
         expect(lampUniforms.size).toBe(expectedLampKeys);
         for (const [k, vals] of lampUniforms) {
           expect(vals.length, `${tier}:${tc.label}:${k}`).toBeGreaterThan(0);

@@ -146,17 +146,18 @@ describe("room pass-10 audit: zero-emissive, geometry integrity, seating, and de
       const { stage, world, drawing } = await buildAuditedRoom(tier);
       try {
         const meshes = collectMeshes(stage.root);
-        // On rough, room.fan.tassel and room.phone.cradle are merged into room.fan and room.phone (-2 draws).
+        // B1064 merged default: -9 draws on both rough (22 -> 13) and film (24 -> 15).
         const expectedCount =
-          GLOW_OR_SPECIAL_MESHES.size + PASSIVE_PBR_MESHES.size - (tier === "rough" ? 2 : 0);
+          GLOW_OR_SPECIAL_MESHES.size + PASSIVE_PBR_MESHES.size - (tier === "rough" ? 2 : 0) - 9;
         expect(meshes.length, `${tier} mesh count`).toBe(expectedCount);
 
         const seenNames = new Set<string>();
         for (const mesh of meshes) {
-          seenNames.add(mesh.name);
+          const parts = mesh.name.split("+");
+          for (const p of parts) seenNames.add(p);
           const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
 
-          if (PASSIVE_PBR_MESHES.has(mesh.name)) {
+          if (parts.every((p) => PASSIVE_PBR_MESHES.has(p))) {
             for (const mat of mats) {
               const pbr = mat as THREE.MeshStandardMaterial;
               expect(pbr.isMeshStandardMaterial, `${tier} ${mesh.name} should be PBR`).toBe(true);
@@ -175,7 +176,7 @@ describe("room pass-10 audit: zero-emissive, geometry integrity, seating, and de
               );
             }
           } else {
-            expect(GLOW_OR_SPECIAL_MESHES.has(mesh.name), `${tier} unexpected mesh ${mesh.name}`).toBe(true);
+            expect(parts.every((p) => GLOW_OR_SPECIAL_MESHES.has(p)), `${tier} unexpected mesh ${mesh.name}`).toBe(true);
           }
         }
 
@@ -204,20 +205,31 @@ describe("room pass-10 audit: zero-emissive, geometry integrity, seating, and de
           }
         }
 
-        const bulbMesh = stage.root.getObjectByName("room.lamp.bulb") as THREE.Mesh;
+        const bulbMesh = (stage.root.getObjectByName("room.lamp.bulb") ??
+          stage.root.getObjectByName("room.lamp.inside+room.lamp.bulb")) as THREE.Mesh;
         const bulbMat = bulbMesh.material as THREE.MeshBasicMaterial;
-        const expectedOffBulb = new THREE.Color(look.lightGroups.lamp.bulb).multiplyScalar(
-          look.lightGroups.lamp.bulbWhenOff,
-        );
-        expect(bulbMat.color.r, `${tier} bulb.r at ?lamp=0`).toBeCloseTo(expectedOffBulb.r, 5);
-        expect(bulbMat.color.g, `${tier} bulb.g at ?lamp=0`).toBeCloseTo(expectedOffBulb.g, 5);
-        expect(bulbMat.color.b, `${tier} bulb.b at ?lamp=0`).toBeCloseTo(expectedOffBulb.b, 5);
+        if (bulbMesh.name === "room.lamp.bulb") {
+          const expectedOffBulb = new THREE.Color(look.lightGroups.lamp.bulb).multiplyScalar(
+            look.lightGroups.lamp.bulbWhenOff,
+          );
+          expect(bulbMat.color.r, `${tier} bulb.r at ?lamp=0`).toBeCloseTo(expectedOffBulb.r, 5);
+          expect(bulbMat.color.g, `${tier} bulb.g at ?lamp=0`).toBeCloseTo(expectedOffBulb.g, 5);
+          expect(bulbMat.color.b, `${tier} bulb.b at ?lamp=0`).toBeCloseTo(expectedOffBulb.b, 5);
+        } else {
+          const u = (bulbMat as unknown as { uniforms: { uLampLevel: { value: number } } }).uniforms;
+          expect(u.uLampLevel.value, `${tier} merged lamp glow uLampLevel at ?lamp=0`).toBe(0);
+        }
 
         // When lit, bulb and neon tube carry strictly positive colour intensity.
         world.room.lamp.level = 1;
         world.room.neon.level = 1;
         drawing.draw(world, makeFrame(tier));
-        expect(bulbMat.color.r + bulbMat.color.g + bulbMat.color.b, `${tier} lit bulb`).toBeGreaterThan(1);
+        if (bulbMesh.name === "room.lamp.bulb") {
+          expect(bulbMat.color.r + bulbMat.color.g + bulbMat.color.b, `${tier} lit bulb`).toBeGreaterThan(1);
+        } else {
+          const u = (bulbMat as unknown as { uniforms: { uLampLevel: { value: number } } }).uniforms;
+          expect(u.uLampLevel.value, `${tier} merged lamp glow uLampLevel lit`).toBe(1);
+        }
         const tubeMesh = stage.root.getObjectByName("room.neon-sign.tube") as THREE.Mesh;
         const tubeMat = tubeMesh.material as THREE.MeshBasicMaterial;
         expect(tubeMat.color.r + tubeMat.color.g + tubeMat.color.b, `${tier} lit neon tube`).toBeGreaterThan(0.1);
@@ -306,9 +318,45 @@ describe("room pass-10 audit: zero-emissive, geometry integrity, seating, and de
     for (const tier of TIERS) {
       const { stage, drawing } = await buildAuditedRoom(tier);
       try {
-        const meshByName = new Map(collectMeshes(stage.root).map((m) => [m.name, m]));
+        const allMeshes = collectMeshes(stage.root);
+        const meshByName = new Map(allMeshes.map((m) => [m.name, m]));
+        const mergedPropNames = [
+          "room.radio",
+          "room.calendar",
+          "room.dartboard",
+          "room.neon-sign",
+          "room.door",
+          "room.crates",
+          "room.kegs",
+          "room.phone",
+        ];
+        const subBox = (mesh: THREE.Mesh, attrName: string, match: (v: number) => boolean): THREE.Box3 => {
+          mesh.updateWorldMatrix(true, false);
+          const pos = mesh.geometry.getAttribute("position") as THREE.BufferAttribute;
+          const tag = mesh.geometry.getAttribute(attrName) as THREE.BufferAttribute;
+          const bb = new THREE.Box3();
+          const v = new THREE.Vector3();
+          for (let i = 0; i < pos.count; i++) {
+            if (!match(tag.getX(i))) continue;
+            v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
+            bb.expandByPoint(v);
+          }
+          return bb;
+        };
         const box = (name: string) => {
           const obj = meshByName.get(name);
+          if (obj) return worldBoxOf(obj);
+          const propIdx = mergedPropNames.indexOf(name);
+          if (propIdx >= 0) {
+            const merged = allMeshes.find((m) => m.name.split("+").includes(name));
+            expect(merged, `${tier} missing merged mesh for ${name}`).toBeDefined();
+            return subBox(merged!, "aRoomProp", (v) => Math.round(v) === propIdx);
+          }
+          if (name === "room.fan" || name === "room.beads.rail") {
+            const merged = meshByName.get("room.fan+room.beads.rail");
+            expect(merged, `${tier} missing merged mesh for ${name}`).toBeDefined();
+            return subBox(merged!, "aStaticPart", (v) => (name === "room.beads.rail" ? v > 1.5 : v < 1.5));
+          }
           expect(obj, `${tier} missing mesh ${name}`).toBeDefined();
           return worldBoxOf(obj!);
         };
