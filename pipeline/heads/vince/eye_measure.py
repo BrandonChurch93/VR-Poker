@@ -10,7 +10,12 @@ blind pack A. The same rule is run on both, with no number that belongs to one o
             filled between its ends (a lit spot on the iris is iris)
   pupils    the middle of each iris blob's box; their distance is the measure every size is a share of
   opening   the iris with the white of the eye joined to it (blue over red above 0.73, largest channel over 100;
-            clay skin is under 0.72), less any thread thinner than 5 pixels; both pictures are enlarged by 4 first, so an edge is read to a quarter pixel: its box's width, and its tallest column
+            clay skin is under 0.72), less any thread thinner than 5 pixels; then each row of it runs on at both ends
+            while blue over red stays above 0.70, at most 9 pixels (the white's shaded ends: on F2's tile the white is 0.84, the skin and
+            the lid line beside it 0.40 to 0.66). Both pictures are enlarged by 4 first, so an edge is read to a quarter
+            pixel: its box's width, and its height as the middle one of its columns' heights over the middle third of that width
+  whites    from the iris's box to the opening's box on the outer side and on the inner side; the mean sRGB of the white
+            (the opening less the iris, two pixels in from every edge) and of the iris (two pixels in)
   eye line  the line through the middles of the two openings' boxes
   bag       under each opening's middle (a band 0.16 of the pupils' distance wide), from 0.12 to 0.42 of that
             distance under the opening's middle: the row where the smoothed brightness is least, if it is brighter
@@ -42,6 +47,7 @@ mx, mn = A.max(2), A.min(2)
 lum = 0.2126 * A[:, :, 0] + 0.7152 * A[:, :, 1] + 0.0722 * A[:, :, 2]
 dark = mx < 105
 white = (A[:, :, 2] / np.maximum(A[:, :, 0], 1) > 0.73) & (mx > 100)
+shaded = (A[:, :, 2] / np.maximum(A[:, :, 0], 1) > 0.70) & (mx > 100)
 band = np.zeros((H, W), bool)
 band[int(0.39 * H):int(0.50 * H), int(0.33 * W):int(0.67 * W)] = True
 
@@ -79,6 +85,18 @@ for half in (0, 1):
     opening = ndi.binary_opening(opening, structure=np.ones((3, 3), bool), iterations=2 * UP)      # a thread of pale pixels out of the eye is not eye
     l3, _ = ndi.label(opening)
     opening = l3 == l3[int(ys.mean()), int(xs.mean())]
+    reach = int(0.0075 * W)                                # no farther than 0.0075 of the frame's width (9 pixels of the 1200)
+    for r in np.nonzero(opening.any(1))[0]:                # the white's shaded ends: each row runs on while it is still more white than skin
+        xs_ = np.nonzero(opening[r])[0]
+        a_, b_ = xs_[0], xs_[-1]
+        while a_ > 0 and shaded[r, a_ - 1] and xs_[0] - a_ < reach:
+            a_ -= 1
+        while b_ < W - 1 and shaded[r, b_ + 1] and b_ - xs_[-1] < reach:
+            b_ += 1
+        opening[r, a_:b_ + 1] = True
+    opening = ndi.binary_opening(opening, structure=np.ones((3, 3), bool), iterations=UP)
+    l3, _ = ndi.label(opening)
+    opening = l3 == l3[int(ys.mean()), int(xs.mean())]
     oy, ox = np.nonzero(opening)
     obox = (ox.min(), oy.min(), ox.max() + 1, oy.max() + 1)
     eyes.append(dict(iris=iris, ibox=ibox, opening=opening, obox=obox,
@@ -88,7 +106,8 @@ out = {"picture": args[0], "box": args[1:5] if len(args) >= 5 else None, "pupils
 paint = np.asarray(im).copy()
 for e in eyes:
     cx, cy = e["mid"]
-    tall = int(e["opening"].sum(0).max())
+    third = (e["obox"][2] - e["obox"][0]) // 3
+    tall = float(np.median(e["opening"][:, e["obox"][0] + third:e["obox"][2] - third].sum(0)))
     # the bag's lower edge
     x0, x1 = int(cx - 0.08 * ipd), int(cx + 0.08 * ipd)
     r0, r1 = int(cy + 0.12 * ipd), int(cy + 0.42 * ipd)
@@ -101,7 +120,13 @@ for e in eyes:
     rim = box & ~ndi.binary_dilation(e["opening"], iterations=2 * UP) & ~dark
     row = {"openingWide": round((e["obox"][2] - e["obox"][0]) / ipd, 4), "openingHigh": round(tall / ipd, 4), "irisWide": round((e["ibox"][2] - e["ibox"][0]) / ipd, 4),
            "bagUnderEyeLine": None if bag is None else round((bag - cy) / ipd, 4), "rimMeanSrgb": [round(float(A[:, :, k][rim].mean()), 1) for k in range(3)],
-           "px": {"opening": [round(v / UP, 2) for v in e["obox"]], "iris": [round(v / UP, 2) for v in e["ibox"]], "tallestColumn": round(tall / UP, 2), "bagRow": None if bag is None else round(bag / UP, 2), "rimPixels": int(rim.sum() / UP / UP)}}
+           "px": {"opening": [round(v / UP, 2) for v in e["obox"]], "iris": [round(v / UP, 2) for v in e["ibox"]], "high": round(tall / UP, 2), "bagRow": None if bag is None else round(bag / UP, 2), "rimPixels": int(rim.sum() / UP / UP)}}
+    outer_left = cx < W / 2                                 # his right eye is the picture's left: its outer corner is on the left
+    wl, wr = (e["ibox"][0] - e["obox"][0]) / ipd, (e["obox"][2] - e["ibox"][2]) / ipd
+    row["whiteOutsideIris"], row["whiteInsideIris"] = (round(wl, 4), round(wr, 4)) if outer_left else (round(wr, 4), round(wl, 4))
+    wh = e["opening"] & ~ndi.binary_dilation(e["iris"], iterations=2 * UP) & ndi.binary_erosion(e["opening"], iterations=2 * UP)
+    row["whiteMeanSrgb"] = [round(float(A[:, :, k][wh].mean()), 1) for k in range(3)]
+    row["irisMeanSrgb"] = [round(float(A[:, :, k][ndi.binary_erosion(e["iris"], iterations=2 * UP)].mean()), 1) for k in range(3)]
     out["eyes"].append(row)
     paint[e["opening"] & ~e["iris"]] = (0, 200, 255); paint[e["iris"]] = (255, 0, 200)
     if bag is not None:
@@ -113,11 +138,13 @@ fh = [round(float(A[:, :, k][f].mean()), 1) for k in range(3)]
 out["foreheadMeanSrgb"] = fh
 paint[f] = (paint[f] * 0.7 + np.array([255, 255, 0]) * 0.3).astype(np.uint8)
 mean = {}
-for k in ("openingWide", "openingHigh", "irisWide", "bagUnderEyeLine"):
+for k in ("openingWide", "openingHigh", "irisWide", "bagUnderEyeLine", "whiteOutsideIris", "whiteInsideIris"):
     v = [e[k] for e in out["eyes"] if e[k] is not None]
     mean[k] = round(sum(v) / len(v), 4) if len(v) == 2 else None
 rimm = [round((out["eyes"][0]["rimMeanSrgb"][k] + out["eyes"][1]["rimMeanSrgb"][k]) / 2, 1) for k in range(3)]
 mean["rimMeanSrgb"] = rimm
+for k in ("whiteMeanSrgb", "irisMeanSrgb"):
+    mean[k] = [round((out["eyes"][0][k][i] + out["eyes"][1][k][i]) / 2, 1) for i in range(3)]
 mean["rimOverForehead"] = [round(rimm[k] / fh[k], 4) for k in range(3)]
 out["mean"] = mean
 if mask_out:
