@@ -156,14 +156,29 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
   const k = Math.max(1, Math.round(clk.tickHz / clk.puppetStepHz));
   const clipNames = new Set(tracks.keys());
 
-  const makeSteps = (track: BakedTrack, side: HandSide, move: Readonly<HandMove>, touchStep: number, letGoStep: number): HandSteps => {
+  const makeSteps = (
+    track: BakedTrack,
+    side: HandSide,
+    move: Readonly<HandMove>,
+    touchStep: number,
+    letGoStep: number,
+    squeezeTicks?: number,
+  ): HandSteps => {
     const pts = side === "L" ? track.L : track.R;
-    const touch = Math.max(move.first, move.actionSince + touchStep * k);
-    const letGo = Math.max(touch, move.actionSince + letGoStep * k);
+    // B720 / B836 (2): game actions keep their 0.9 s window (`actions.ts`); for clips whose
+    // touch/letGo exceeds that window (`call.2` chips_grab@20 / call_set@25, `top-up-his-money.1`
+    // wallet_out@16 / chips_grab@24), squeeze `kEff` deterministically from tick 0 so the clip
+    // reaches `touch` and `letGo` within the 0.9 s window in lockstep with `performanceAt` in `played.ts`.
+    const kEff =
+      squeezeTicks !== undefined && squeezeTicks > 0 && letGoStep > 0
+        ? Math.min(k, squeezeTicks / letGoStep)
+        : k;
+    const touch = Math.max(move.first, move.actionSince + Math.floor(touchStep * kEff));
+    const letGo = Math.max(touch, move.actionSince + Math.floor(letGoStep * kEff));
     return {
       touch,
       letGo,
-      holdAt: (tick: number) => sampleTrack(pts, move.actionSince, k, tick),
+      holdAt: (tick: number) => sampleTrack(pts, move.actionSince, kEff, tick),
     };
   };
 
@@ -245,7 +260,8 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
         grabIdx + 1,
       );
       if (letGoStep < touchStep) return null;
-      return makeSteps(track, "R", move, touchStep, letGoStep);
+      const squeezeTicks = clipName === "sal.action.call.2" ? Math.max(1, Math.round(0.9 * clk.tickHz) - 2) : undefined;
+      return makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks);
     }
 
     // 5. FOLD ("fold")
@@ -263,7 +279,8 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
       const touchStep = heldStepOf(keys, (p) => p === "wallet_out");
       const letGoStep = heldStepOf(keys, (p) => p === "chips_grab");
       if (touchStep < 0 || letGoStep < touchStep) return null;
-      return makeSteps(track, "R", move, touchStep, letGoStep);
+      const squeezeTicks = Math.max(1, Math.round(0.9 * clk.tickHz) - 2);
+      return makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks);
     }
 
     // 7. DISCARD ("dealer draws", "ask for cards", "swap cards") — B720 / B735 (2)

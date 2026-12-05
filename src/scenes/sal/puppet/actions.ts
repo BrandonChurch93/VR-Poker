@@ -378,23 +378,12 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
   // ---- every man ----
   ante: { kind: "game", seconds: fixed(P.beforeShuffle * 0.9), variants: 3, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture) },
   "push a bet": { kind: "game", seconds: fixed(low(P.manMove) * 0.9), variants: 3, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture) },
-  call: {
-    kind: "game",
-    // B720: sal.action.call.2 (variant 1) raps twice (steps 4..13) before chips_grab@20 (+80t);
-    // keep Sal's actionUntil at 22/15 s (+88t) so touch (+80t) never falls after cutAt (+52t)
-    // while still finishing before the tightest next game action in night 1987 (+88t).
-    seconds: (_a, drawn) => (drawn?.unit === "sal" && drawn.variant === 1 ? Math.max(low(P.manMove) * 0.9, 22 / 15) : low(P.manMove) * 0.9),
-    variants: 3,
-    look: "pot",
-    keys: (v, _a, ch) => push(v, ch.gesture),
-  },
+  call: { kind: "game", seconds: fixed(low(P.manMove) * 0.9), variants: 3, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture) },
   raise: { kind: "game", seconds: fixed(low(P.manMove) * 0.95), variants: 3, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture, true) },
   "match the keys": { kind: "game", seconds: fixed(P.manMatchesKeys * 0.6), variants: 1, look: "pot", keys: (v, _a, ch) => push(v, ch.gesture) },
   "top up": {
     kind: "game",
-    // B720: sal.action.top-up-his-money.1 reaches wallet_out@16 (+64t);
-    // keep Sal's actionUntil at wallet_out@16 (16/15 s) when unsqueezed so touch (+64t) never falls after cutAt (+52t).
-    seconds: (_a, drawn) => (drawn?.unit === "sal" && drawn.variant === 0 ? Math.max(low(P.manMove) * 0.9, 16 / 15) : low(P.manMove) * 0.9),
+    seconds: fixed(low(P.manMove) * 0.9),
     variants: 1,
     look: "table",
     keys: () => [
