@@ -4493,6 +4493,59 @@
     ]
    }
   },
+  "A5.26": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A5.26",
+     "seconds": 1.25,
+     "loop": null,
+     "lufs": -17.3,
+     "peakDb": -1.9,
+     "index": 0,
+     "id": "A5.26",
+     "take": 1,
+     "source": "audio/voice/cuts/A5.26.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.13
+    },
+    "firstWordAfterSound": 0.111,
+    "words": [
+     {
+      "w": "One",
+      "start": 0.141,
+      "end": 0.242
+     },
+     {
+      "w": "for",
+      "start": 0.302,
+      "end": 0.383
+     },
+     {
+      "w": "the",
+      "start": 0.444,
+      "end": 0.504
+     },
+     {
+      "w": "new",
+      "start": 0.565,
+      "end": 0.685
+     },
+     {
+      "w": "guy.",
+      "start": 0.766,
+      "end": 0.968
+     }
+    ]
+   }
+  },
   "A5.27": {
    "kind": "line",
    "pieces": [
@@ -11165,6 +11218,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Gimme\" starts at 0.241 s, the file sounds from 0.03 s, 0.211 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A5.26",
+   "id": "A5.26",
+   "piece": "A5.26",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"One\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -33377,6 +33439,111 @@
       "timing": "public/audio/mp3/voice/A5.22.json"
      }
     }
+   },
+   {
+    "id": "A5.26",
+    "piece": "A5.26",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A5.26.wav",
+    "gainDb": 0,
+    "seconds": 1.25,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.13
+     },
+     "firstWordAfterSound": 0.111,
+     "movedBy": {
+      "start": {
+       "w": "One",
+       "by": 0.081,
+       "timing": 0.06,
+       "tool": 0.141
+      },
+      "end": {
+       "w": "guy.",
+       "by": 0.132,
+       "timing": 1.1,
+       "tool": 0.968
+      }
+     },
+     "words": [
+      {
+       "w": "One",
+       "start": 0.141,
+       "end": 0.242
+      },
+      {
+       "w": "for",
+       "start": 0.302,
+       "end": 0.383
+      },
+      {
+       "w": "the",
+       "start": 0.444,
+       "end": 0.504
+      },
+      {
+       "w": "new",
+       "start": 0.565,
+       "end": 0.685
+      },
+      {
+       "w": "guy.",
+       "start": 0.766,
+       "end": 0.968
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A5.26.ogg",
+      "bytes": 11404,
+      "sha256": "cc81679157f2c8d8",
+      "seconds": 1.25,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 60000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.250 s on disk against 1.250 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.3,
+      "timing": "public/audio/opus/voice/A5.26.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A5.26.mp3",
+      "bytes": 10580,
+      "sha256": "8aac661b52877d86",
+      "seconds": 1.25,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 60000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.250 s on disk against 1.250 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.8,
+      "timing": "public/audio/mp3/voice/A5.26.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"One\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A5.27",

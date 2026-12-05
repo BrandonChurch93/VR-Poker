@@ -17522,6 +17522,82 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:33 AM MT",
    "file": "out/work/sound/rest-cuts/B1.10.take1/B1.10.wav"
+  },
+  "4effb78c53b5b1b07816860a86ec1c6843af6ecbc7ad0ce4c3220a1bb5cc2e69:small.en": {
+   "text": "One for the new guy.",
+   "words": [
+    {
+     "w": "One",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.727
+    },
+    {
+     "w": "for",
+     "start": 0.38,
+     "end": 0.58,
+     "p": 0.99
+    },
+    {
+     "w": "the",
+     "start": 0.58,
+     "end": 0.7,
+     "p": 0.99
+    },
+    {
+     "w": "new",
+     "start": 0.7,
+     "end": 0.86,
+     "p": 0.968
+    },
+    {
+     "w": "guy.",
+     "start": 0.86,
+     "end": 1.14,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:33 AM MT",
+   "file": "audio/voice/source/A5.26.take1.wav"
+  },
+  "70607e7f9e9fc5918aa765eac3da5382231885de440a21dc49bc635e9316f300:small.en": {
+   "text": "One for the new guy.",
+   "words": [
+    {
+     "w": "One",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.783
+    },
+    {
+     "w": "for",
+     "start": 0.2,
+     "end": 0.4,
+     "p": 0.991
+    },
+    {
+     "w": "the",
+     "start": 0.4,
+     "end": 0.52,
+     "p": 0.99
+    },
+    {
+     "w": "new",
+     "start": 0.52,
+     "end": 0.68,
+     "p": 0.975
+    },
+    {
+     "w": "guy.",
+     "start": 0.68,
+     "end": 0.94,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:33 AM MT",
+   "file": "out/work/sound/rest-cuts/A5.26.take1/A5.26.wav"
   }
  },
  "rows": {
@@ -23237,6 +23313,52 @@
      "new",
      "guy",
      "raises"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:33 AM MT"
+  },
+  "A5.26": {
+   "id": "A5.26",
+   "piece": "rest9",
+   "take": "A5.26.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "One for the new guy.",
+   "cut": {
+    "file": "audio/voice/source/A5.26.take1.wav",
+    "start": 0.18,
+    "end": 1.43
+   },
+   "sha256": "70607e7f9e9fc591",
+   "first": {
+    "model": "small.en",
+    "heard": "One for the new guy.",
+    "pass": true,
+    "want": [
+     "one",
+     "for",
+     "the",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "one",
+     "for",
+     "the",
+     "new",
+     "guy"
     ],
     "missing": [],
     "twice": [],
