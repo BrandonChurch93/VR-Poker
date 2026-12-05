@@ -1,0 +1,288 @@
+{
+ "id": "H1.16",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "H1.16",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "H1.16.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[through his teeth, annoyed] Get your own. The box is right there.",
+ "scene": {
+  "file": "audio/voice/source/H1.16.take1.wav",
+  "start": 0.07,
+  "end": 2.79
+ },
+ "seconds": 2.72,
+ "words": {
+  "start": 0.011,
+  "end": 2.811
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "G",
+   "start": 0.06,
+   "end": 0.121
+  },
+  {
+   "c": "e",
+   "start": 0.121,
+   "end": 0.161
+  },
+  {
+   "c": "t",
+   "start": 0.161,
+   "end": 0.201
+  },
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.282
+  },
+  {
+   "c": "y",
+   "start": 0.282,
+   "end": 0.343
+  },
+  {
+   "c": "o",
+   "start": 0.343,
+   "end": 0.363
+  },
+  {
+   "c": "u",
+   "start": 0.363,
+   "end": 0.423
+  },
+  {
+   "c": "r",
+   "start": 0.423,
+   "end": 0.463
+  },
+  {
+   "c": " ",
+   "start": 0.463,
+   "end": 0.625
+  },
+  {
+   "c": "o",
+   "start": 0.625,
+   "end": 0.665
+  },
+  {
+   "c": "w",
+   "start": 0.665,
+   "end": 0.745
+  },
+  {
+   "c": "n",
+   "start": 0.745,
+   "end": 0.766
+  },
+  {
+   "c": ".",
+   "start": 0.766,
+   "end": 0.766
+  },
+  {
+   "c": " ",
+   "start": 0.766,
+   "end": 1.249
+  },
+  {
+   "c": "T",
+   "start": 1.249,
+   "end": 1.269
+  },
+  {
+   "c": "h",
+   "start": 1.269,
+   "end": 1.31
+  },
+  {
+   "c": "e",
+   "start": 1.31,
+   "end": 1.33
+  },
+  {
+   "c": " ",
+   "start": 1.33,
+   "end": 1.471
+  },
+  {
+   "c": "b",
+   "start": 1.471,
+   "end": 1.572
+  },
+  {
+   "c": "o",
+   "start": 1.572,
+   "end": 1.632
+  },
+  {
+   "c": "x",
+   "start": 1.632,
+   "end": 1.652
+  },
+  {
+   "c": " ",
+   "start": 1.652,
+   "end": 1.793
+  },
+  {
+   "c": "i",
+   "start": 1.793,
+   "end": 1.813
+  },
+  {
+   "c": "s",
+   "start": 1.813,
+   "end": 1.854
+  },
+  {
+   "c": " ",
+   "start": 1.854,
+   "end": 1.954
+  },
+  {
+   "c": "r",
+   "start": 1.954,
+   "end": 2.015
+  },
+  {
+   "c": "i",
+   "start": 2.015,
+   "end": 2.055
+  },
+  {
+   "c": "g",
+   "start": 2.055,
+   "end": 2.075
+  },
+  {
+   "c": "h",
+   "start": 2.075,
+   "end": 2.116
+  },
+  {
+   "c": "t",
+   "start": 2.116,
+   "end": 2.136
+  },
+  {
+   "c": " ",
+   "start": 2.136,
+   "end": 2.216
+  },
+  {
+   "c": "t",
+   "start": 2.216,
+   "end": 2.236
+  },
+  {
+   "c": "h",
+   "start": 2.236,
+   "end": 2.377
+  },
+  {
+   "c": "e",
+   "start": 2.377,
+   "end": 2.418
+  },
+  {
+   "c": "r",
+   "start": 2.418,
+   "end": 2.458
+  },
+  {
+   "c": "e",
+   "start": 2.458,
+   "end": 2.579
+  },
+  {
+   "c": ".",
+   "start": 2.579,
+   "end": 2.579
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Get",
+   "start": 0.06,
+   "end": 0.201
+  },
+  {
+   "w": "your",
+   "start": 0.282,
+   "end": 0.463
+  },
+  {
+   "w": "own.",
+   "start": 0.625,
+   "end": 0.766
+  },
+  {
+   "w": "The",
+   "start": 1.249,
+   "end": 1.33
+  },
+  {
+   "w": "box",
+   "start": 1.471,
+   "end": 1.652
+  },
+  {
+   "w": "is",
+   "start": 1.793,
+   "end": 1.854
+  },
+  {
+   "w": "right",
+   "start": 1.954,
+   "end": 2.136
+  },
+  {
+   "w": "there.",
+   "start": 2.216,
+   "end": 2.579
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "b04eff3a7e6a884f",
+  "sound": {
+   "from": 0.03,
+   "to": 2.6
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "there.",
+    "by": 0.155,
+    "timing": 2.371,
+    "tool": 2.216
+   },
+   "end": {
+    "w": "own.",
+    "by": 0.125,
+    "timing": 0.891,
+    "tool": 0.766
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

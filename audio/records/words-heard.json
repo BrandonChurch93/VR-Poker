@@ -68287,6 +68287,118 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:41 PM MT",
    "file": "out/work/sound/rest-cuts/G3.12.take1/G3.12.wav"
+  },
+  "47de69b7fb9c5d8cf8730cf4bb8ecf5c46321a49c9ea64f260bf26fd9f10b5f0:small.en": {
+   "text": "Get your own! The box is right there!",
+   "words": [
+    {
+     "w": "Get",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.932
+    },
+    {
+     "w": "your",
+     "start": 0.26,
+     "end": 0.5,
+     "p": 0.983
+    },
+    {
+     "w": "own!",
+     "start": 0.5,
+     "end": 0.9,
+     "p": 0.996
+    },
+    {
+     "w": "The",
+     "start": 1.28,
+     "end": 1.42,
+     "p": 0.979
+    },
+    {
+     "w": "box",
+     "start": 1.42,
+     "end": 1.72,
+     "p": 0.944
+    },
+    {
+     "w": "is",
+     "start": 1.72,
+     "end": 1.92,
+     "p": 0.992
+    },
+    {
+     "w": "right",
+     "start": 1.92,
+     "end": 2.14,
+     "p": 0.995
+    },
+    {
+     "w": "there!",
+     "start": 2.14,
+     "end": 2.54,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:42 PM MT",
+   "file": "audio/voice/source/H1.16.take1.wav"
+  },
+  "b04eff3a7e6a884f8e2c7ec1c230f1656ae647210ebf3fcd15cea3e030649c02:small.en": {
+   "text": "Get your own. The box is right there.",
+   "words": [
+    {
+     "w": "Get",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.92
+    },
+    {
+     "w": "your",
+     "start": 0.18,
+     "end": 0.42,
+     "p": 0.98
+    },
+    {
+     "w": "own.",
+     "start": 0.42,
+     "end": 0.82,
+     "p": 0.995
+    },
+    {
+     "w": "The",
+     "start": 1.2,
+     "end": 1.38,
+     "p": 0.988
+    },
+    {
+     "w": "box",
+     "start": 1.38,
+     "end": 1.64,
+     "p": 0.946
+    },
+    {
+     "w": "is",
+     "start": 1.64,
+     "end": 1.84,
+     "p": 0.992
+    },
+    {
+     "w": "right",
+     "start": 1.84,
+     "end": 2.06,
+     "p": 0.996
+    },
+    {
+     "w": "there.",
+     "start": 2.06,
+     "end": 2.46,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:42 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.16.take1/H1.16.wav"
   }
  },
  "rows": {
@@ -96180,6 +96292,58 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:41 PM MT"
+  },
+  "H1.16": {
+   "id": "H1.16",
+   "piece": "rest9",
+   "take": "H1.16.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Get your own. The box is right there.",
+   "cut": {
+    "file": "audio/voice/source/H1.16.take1.wav",
+    "start": 0.07,
+    "end": 2.79
+   },
+   "sha256": "b04eff3a7e6a884f",
+   "first": {
+    "model": "small.en",
+    "heard": "Get your own. The box is right there.",
+    "pass": true,
+    "want": [
+     "get",
+     "your",
+     "own",
+     "the",
+     "box",
+     "is",
+     "right",
+     "there"
+    ],
+    "got": [
+     "get",
+     "your",
+     "own",
+     "the",
+     "box",
+     "is",
+     "right",
+     "there"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:42 PM MT"
   }
  }
 }
