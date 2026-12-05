@@ -1051,13 +1051,13 @@
       "teeth_upper": 460,
       "teeth_lower": 234,
       "gums": 124,
-      "tongue": 42
+      "tongue": 50
      },
      "triangles": {
       "teeth_upper": 872,
       "teeth_lower": 420,
       "gums": 240,
-      "tongue": 80
+      "tongue": 96
      }
     }
    },
@@ -1072,7 +1072,7 @@
    "pointsInsideTissueAtRest": {}
   },
   "tongueOutOpensJawBy": 0.3,
-  "tongueOutLiftedOverTeethAndLipMm": 10.82,
+  "tongueOutLiftedOverTeethAndLipMm": 10.21,
   "presetLidsSettledInto": {
    "carriers": {
     "open laugh": "cheekSquint",
@@ -3965,12 +3965,12 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2572808,
+  "bytes": 2575204,
   "blenderPoints": {
    "head": 4507,
    "teeth_upper": 460,
    "teeth_lower": 234,
-   "gums": 166,
+   "gums": 174,
    "brow_R": 60,
    "brow_L": 60,
    "mustache": 160,
@@ -3983,7 +3983,7 @@
    "head": 8968,
    "teeth_upper": 872,
    "teeth_lower": 420,
-   "gums": 320,
+   "gums": 336,
    "brow_R": 88,
    "brow_L": 88,
    "mustache": 240,
@@ -3992,7 +3992,7 @@
    "eyeball_L": 216,
    "eyeball_R": 216
   },
-  "triangles": 13662,
+  "triangles": 13678,
   "draws": {
    "head": [
     "head",

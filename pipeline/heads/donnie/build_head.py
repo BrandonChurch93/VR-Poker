@@ -1628,6 +1628,7 @@ def build_core(T):
         new_jaw = np.concatenate([[m_["jaw"]] * len(m_["V"]) for m_ in made_])
         new_front = np.concatenate([m_.get("front", np.zeros(len(m_["V"]))) for m_ in made_])
         new_stays = np.concatenate([m_.get("stays", np.zeros(len(m_["V"]))) for m_ in made_])
+        new_follows = np.concatenate([m_.get("follows", np.ones(len(m_["V"]))) for m_ in made_])     # the share of the jaw's move a point takes
         new_polys, at_ = [], head_n
         for m_ in made_:
             new_polys += [tuple(int(i) + at_ for i in f_) for f_ in m_["F"]]
@@ -1640,7 +1641,7 @@ def build_core(T):
         for nm in list(shapes):
             add = np.zeros_like(newV)
             if nm in jaw_fit:
-                add[new_jaw] = Aj @ jaw_fit[nm]
+                add[new_jaw] = (Aj @ jaw_fit[nm]) * new_follows[new_jaw][:, None]
             shapes[nm] = np.vstack([shapes[nm][:head_n], add]).astype(shapes[nm].dtype)
         tongue = part_k == "tongue"
         # at rest: is any of it inside the head's tissue? (nothing is moved for it: the numbers are set so that none is)

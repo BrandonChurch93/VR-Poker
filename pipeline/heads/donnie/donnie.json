@@ -2801,7 +2801,7 @@
  "insideDarkens": {
   "note": "B839 (2), B834 (2): the inside of the mouth carries its own dark. The game's light does not shade the inside of the mouth (no lip casts on it there), so the tongue, the gums and the walls read as one pale pink field on the page. F3's inside, read on the 3x mouth pair down the middle: (52, 19, 17) behind the upper teeth, (124, 55, 48) 6 mm over the lower teeth, (202, 118, 103) at them. The colour of each point of these parts goes to `colour` by `share` between fromYMm and toYMm (y, minus is the front: the lower front teeth stand at -33, the tongue's tip at -29, its back at 18).",
   "liningNote": "the mouth's lining (mouth_interior) keeps colours.mouth untouched: metrics.py tells the lining from the skin by that colour, and with the lining darkened (c8a37f0d) it counted 64 cases of teeth inside skin that were teeth beside the lining",
-  "parts": {"tongue": {"fromYMm": -15.0, "toYMm": 6.0, "share": 1.0, "sideMm": [15.0, 25.0], "colour": "tongueBack"}},
+  "parts": {"tongue": {"fromYMm": -22.0, "toYMm": 16.0, "share": 0.9, "sideMm": [20.0, 30.0], "colour": "tongueBack"}},
   "tongueBody": {"zMm": [-103.0, -78.0], "xHalfMm": 29.0, "yBackMm": 18.0, "edgeMm": 3.0, "note": "the box at rest that holds the tongue's top and back where they lie in the gums' part (the roof lies over -70, the floor under -108, the back wall at 18.8)"},
   "colour": "mouthDeep"
  },
@@ -3499,11 +3499,12 @@
    "roughNote": "MEASURED at the open laugh on the rough head with the gum's front standing 0.8 mm outside the teeth's: 6 of its points at the middle (x within 8.4 mm, 73.6 to 80.1 mm under the eye line) lay up to 2.35 mm inside the thinned upper lip. The rough gum's front now leans back from the neck up."
   },
   "tongue": {
-   "tipYMm": -25.5, "widestYMm": -4.0, "backYMm": 34.0, "halfWidthMm": 22.0, "floorZMm": -105.0,
-   "topLine": [[-25.5, -96.5], [-18.0, -94.0], [-8.0, -91.0], [4.0, -88.5], [12.0, -88.5], [22.0, -91.0], [34.0, -96.0]],
-   "tipRoundPower": 0.6, "tipNarrows": 0.25, "domePower": 2.4, "tipReachMm": 30.0, "footStaysOverMm": 5.0, "backStaysOverMm": 15.0,
+   "tipYMm": -25.5, "widestYMm": 6.0, "backYMm": 34.0, "halfWidthMm": 28.0, "floorZMm": -105.0,
+   "topLine": [[-25.5, -95.0], [-18.0, -93.0], [-8.0, -90.5], [4.0, -88.5], [14.0, -88.5], [24.0, -91.0], [34.0, -96.0]],
+   "tipRoundPower": 0.6, "tipNarrows": 0.3, "domePower": 2.3, "tipReachMm": 30.0, "footStaysOverMm": 5.0, "backStaysOverMm": 15.0,
+   "jawFollow": {"fromYMm": -22.0, "toYMm": 10.0, "backShare": 0.5, "note": "MEASURED on the 3x laughing mouth with the whole tongue riding the jaw: its top stood 6.7 mm over the lower teeth and the space over it was dark for 16 mm; F3's pink reaches to about 6 mm under the upper teeth. The jaw's move read from the template is nearly a slide (24 mm down at the front teeth, 21 mm at y 10)."},
    "film": {"rings": [0.2, 0.4, 0.58, 0.74, 0.86, 0.94, 0.985, 1.0], "round": 20},
-   "rough": {"rings": [0.4, 0.75, 0.95, 1.0], "round": 10}
+   "rough": {"rings": [0.35, 0.7, 0.9, 1.0], "round": 12}
   }
  }
 }

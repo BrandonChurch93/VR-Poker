@@ -182,7 +182,12 @@ def tongue(spec, tier):
     inside = np.array([0.0, yc, zf + 1.0])
     front = _smooth01((yt + spec["tipReachMm"] - V[:, 1]) / spec["tipReachMm"])
     stays = _smooth01((V[:, 2] - zf) / spec["footStaysOverMm"]) * _smooth01((yb - V[:, 1]) / spec["backStaysOverMm"])
-    return V, _outward(V, F, inside), front, stays
+    # how much of the lower jaw's move each point takes: all of it at the tip, `backShare` from `toYMm` back. The
+    # tongue's root hangs on the throat, not on the jaw: with the jaw down its back stays up and its top is seen as a
+    # slope rising from behind the lower teeth
+    jf = spec.get("jawFollow")
+    follows = np.ones(len(V)) if not jf else 1.0 - (1.0 - jf["backShare"]) * _smooth01((V[:, 1] - jf["fromYMm"]) / (jf["toYMm"] - jf["fromYMm"]))
+    return V, _outward(V, F, inside), front, stays, follows
 
 
 def build(M):
@@ -201,8 +206,8 @@ def build(M):
         gl, gfl = gum(lo_arch, M["gums"], M["lower"], tier, False)
         pieces.append(dict(part="gums", tier=tier, V=gu, F=gfu, jaw=False))
         pieces.append(dict(part="gums", tier=tier, V=gl, F=gfl, jaw=True))
-        tv, tf, front, stays = tongue(M["tongue"], tier)
-        pieces.append(dict(part="tongue", tier=tier, V=tv, F=tf, jaw=True, front=front, stays=stays))
+        tv, tf, front, stays, follows = tongue(M["tongue"], tier)
+        pieces.append(dict(part="tongue", tier=tier, V=tv, F=tf, jaw=True, front=front, stays=stays, follows=follows))
         tri = lambda F_: int(sum(len(q) - 2 for q in F_))
         said[tier] = dict(upperTeeth=len(M["upper"]["teeth"]) * 2, lowerTeeth=len(M["lower"]["teeth"]) * 2,
                           points=dict(teeth_upper=len(v), teeth_lower=len(vl), gums=len(gu) + len(gl), tongue=len(tv)),
