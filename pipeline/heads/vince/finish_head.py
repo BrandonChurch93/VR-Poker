@@ -445,10 +445,13 @@ bed = np.zeros(len(V))                               # how deep in a groove's be
 #   view has its nearer end slid along the edge on to the line; a four-sided face left with the line as its diagonal is
 #   cut in two along it. After that a row of points and edges lies on the line and no face crosses it.
 # 2 (fold_move). s is a point's distance from the line in the front view, positive on the far side from 'mid' (the hood),
-#   negative on the near side (the lid). The row on the line is the hood's lip: it and the hood's skin are drawn overMm
-#   past the line, level. On the lid's side the clay goes back deepMm at the line and comes forward again over riseMm,
-#   and the wall's foot is tucked underMm back under the lip. The skin either side is stretched or pressed evenly out
-#   to outMm and inMm. All of it dies out over endFadeMm at the line's two ends.
+#   negative on the near side (the lid). The row on the line is the fold's foot: it goes back deepMm, and the lid comes
+#   forward again from it over riseMm. The hood's skin stays level and is drawn up to the line: its points within
+#   gatherMm of the line are gathered to a strip lipMm (from, to) off it, which is the hood's lip, so the wall from the
+#   lip down to the foot is steep and of one width all along; the hood's skin behind the strip is stretched evenly out to
+#   outMm. (Tried first, Dec 5, and dropped: the foot tucked back under the lip. Seen at 4 times the size as a row of
+#   teeth along the fold, the skin's points under the lip lying now near it and now far.) All of it dies out over
+#   endFadeMm at the line's two ends.
 def fold_field(xz, pts, mid):
     """signed distance from the line (metres; + on the far side from mid), the unit way of growing s, the place along the line"""
     best = np.full(len(xz), np.inf); S = np.zeros(len(xz)); Dir = np.zeros((len(xz), 2)); Al = np.zeros(len(xz))
@@ -525,16 +528,17 @@ def fold_move(xz, pts, F, lip):
     m = np.array(F["mid"], dtype=float) * 1e-3
     S, Dir, Al, total = fold_field(xz, pts, m)
     S = np.where(lip, 0.0, S)
-    o_, so, si = F["overMm"] * 1e-3, F["outMm"] * 1e-3, -F["inMm"] * 1e-3
-    D_, L2, u_ = F["deepMm"] * 1e-3, F["riseMm"] * 1e-3, F["underMm"] * 1e-3
-    under = np.where(S < 0, np.exp(-(S / L2) ** 2), 0.0)                 # 1 at the wall's foot, 0 on the lip and the hood
-    s2 = np.where(S >= 0, np.interp(S, [0.0, so], [-o_, so]), np.interp(S, [si, 0.0], [si, -o_]) + u_ * under)
-    s2 = np.where((S > so) | (S < si), S, s2)
+    so, ga = F["outMm"] * 1e-3, F["gatherMm"] * 1e-3
+    l0, l1 = F["lipMm"][0] * 1e-3, F["lipMm"][1] * 1e-3
+    back = np.where(S <= 0, np.exp(-(S / (F["riseMm"] * 1e-3)) ** 2), 0.0)       # 1 on the line, the fold's foot; 0 on the hood
+    s2 = np.where(S <= 0, S, np.where(S < ga, l0 + (l1 - l0) * S / ga, np.interp(S, [ga, so], [l1, so])))
+    s2 = np.where(S > so, S, s2)
     ends = smooth(0.0, F["endFadeMm"] * 1e-3, np.minimum(Al, total - Al))
-    return Dir * ((s2 - S) * ends)[:, None], D_ * under * ends, S
+    return Dir * ((s2 - S) * ends)[:, None], F["deepMm"] * 1e-3 * back * ends, S
 
 
 fold_xz = np.zeros((len(V), 2)); fold_y = np.zeros(len(V)); FOLDS = []
+tint = np.zeros((len(V), 3))                         # how much of each colour a groove or a fold takes from the clay in its bed (0..1)
 for g in SC["grooves"]["lines"]:
     for sgn in ((1, -1) if g["both"] else (1,)):
         pts = maps.rounded(g["pts"]) * 1e-3 * np.array([sgn, 1])
@@ -543,6 +547,8 @@ for g in SC["grooves"]["lines"]:
         if "fold" in g:
             FOLDS.append((g, pts))
             continue
+        if "tint" in g:                              # a groove with a colour of its own in its bed
+            tint[face] = np.maximum(tint[face], (np.exp(-(d / (0.8 * w)) ** 2))[:, None] * np.array(g["tint"])[None])
         disp[face] += g["depth"] * 1e-3 * np.exp(-(d / w) ** 2) - g.get("ridge", SC["grooves"]["ridge"]) * g["depth"] * 1e-3 * np.exp(-((d - 2.2 * w) / (1.3 * w)) ** 2)
         bed[face] = np.maximum(bed[face], np.exp(-(d / (0.8 * w)) ** 2) * min(1.0, g["depth"] / 3.0))
 for sp in SC["swells"]["spots"]:
@@ -607,12 +613,15 @@ if FOLDS:
         mv, bk, S_ = fold_move(V[fi][:, [0, 2]], pts, F_, lipm[fi])
         fold_xz[fi] += mv; fold_y[fi] += bk
         # the clay is darkest on the fold's floor, which lies on the lid's side of the line
-        bed[fi] = np.maximum(bed[fi], np.exp(-((S_ + 1.2e-3) / (0.8 * g["w"] * 1e-3)) ** 2) * min(1.0, g["depth"] / 3.0))
+        _b = np.where(S_ <= 0, np.exp(-(S_ / (F_["riseMm"] * 1e-3)) ** 2), 0.0) * (bk > 0)
+        bed[fi] = np.maximum(bed[fi], _b * min(1.0, g["depth"] / 3.0))
+        if "tint" in g:
+            tint[fi] = np.maximum(tint[fi], _b[:, None] * np.array(g["tint"])[None])
         REC.setdefault("folds", {})[g["name"]] = {"pointsLaidOnTheLine": int(len(row)), "slidAtMostMm": round(most * 1e3, 2), "fourSidedFacesCutAlongIt": cut,
                                                  "pointsSetBack": int((bk > 1e-5).sum())}
 V[:, 1] += disp * guard + disp_sw * guard_sw + fold_y * guard
 V[:, 0] += fold_xz[:, 0] * guard; V[:, 2] += fold_xz[:, 1] * guard
-bed *= guard
+bed *= guard; tint *= guard[:, None]
 for sp in SC["pushes"]["spots"]:
     for sgn in (1, -1):
         c = np.array(sp["c"]) * 1e-3 * np.array([sgn, 1])
@@ -1253,6 +1262,7 @@ colour = np.zeros((len(V), 3))
 for p in set(part):
     colour[part == p] = COL.get(p, COL.get("teeth" if str(p).startswith("teeth") else "skin"))
 colour[skin] *= (1.0 - SC["grooves"]["dark"] * bed[skin])[:, None]
+colour[skin] *= 1.0 - tint[skin]
 
 # ------------------------------------------------------------------ helpers to add a part bound to the skin
 stris = tris_of([p for p in polys if skin[p[0]]])
