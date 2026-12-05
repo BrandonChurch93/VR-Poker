@@ -20,16 +20,16 @@
 // A giver must answer the same for the same move whenever it is asked (it is asked again after the action
 // is over, for a still). It reads the move, not the world of the moment.
 import type { ManName } from "../../game/events";
-import type { Vec3 } from "../../core/world";
+import type { ManState, Thing, Vec3 } from "../../core/world";
 
 /** The kinds of move a man's hand makes with the table's things. */
-export type MoveKind = "deal" | "gather" | "pot" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "top_up";
+export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up";
 
 /** One move of one thing by a man's hand, as the table knows it on the tick the thing's way begins. */
 export interface HandMove {
   /** Whose hand moves it. */
   seat: ManName;
-  kind: MoveKind;
+  kind: HandMoveKind;
   /** The thing's id and kind in world.things ("card.17", "card"; a stack's id, "stack"). */
   thing: string;
   thingKind: string;
@@ -170,4 +170,115 @@ export const landingTickOf = (move: Readonly<HandMove>, steps: HandSteps, tickHz
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
   return leaves + goTicks(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz));
+};
+
+// ---- the stamp: what the world keeps of a move, on the thing itself (world.things is the table's) ----
+// Plain data in `thing.data`, written on the tick the thing's way begins and never by a drawing:
+//   mvSeat, mvKind, mvFirst, mvNth, mvOf   the move, as `MoveBy` and the tick say it
+//   mvFx, mvFy, mvFz, mvFace                where the thing lay, and (a card) whether its face was up
+//   mvAction, mvVariant, mvSince, mvKnown   his action for the move, and the tick it was written (stampMen)
+//   mvCut                                   the first tick he was doing another, or null (stampMen)
+// The landing place is the way's own (toX, toZ of the path).
+
+/** Who moves a thing and how: given by the table's own code where it starts the thing's way. */
+export interface MoveBy {
+  seat: ManName;
+  kind: HandMoveKind;
+  nth: number;
+  of: number;
+}
+
+/** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
+export const STAMP_KEPT_SECONDS = 20;
+
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvFace", "mvAction", "mvVariant", "mvSince", "mvKnown", "mvCut"] as const;
+
+/** Takes the stamp off a thing: its next way is nobody's hand's. */
+export const unstampMove = (t: Thing) => {
+  if (!("mvSeat" in t.data)) return;
+  for (const key of STAMP_KEYS) delete t.data[key];
+};
+
+/** Writes the stamp of a move on a thing, on the tick its way begins, from where it lies now. */
+export const stampMove = (t: Thing, by: MoveBy, tick: number) => {
+  unstampMove(t);
+  t.data.mvSeat = by.seat;
+  t.data.mvKind = by.kind;
+  t.data.mvFirst = tick;
+  t.data.mvNth = by.nth;
+  t.data.mvOf = by.of;
+  t.data.mvFx = t.p[0];
+  t.data.mvFy = t.p[1];
+  t.data.mvFz = t.p[2];
+  t.data.mvFace = t.data.faceUp === true;
+};
+
+/**
+ * Each tick, after the table has started the tick's ways.
+ *
+ * A new stamp gets the man's action. The game says a move on one tick; the table shows it on the next
+ * (`first`); the man's own action for it begins on his next puppet step, which is `first` itself or up to
+ * `waitTicks` after it (MEASURED Dec 5, 2026, hand.whole seed 2: 0 to 3 ticks after). So: an action that
+ * began on `first - 1` or later is the move's and is written at once; otherwise the stamp waits, at most
+ * `waitTicks`, for him to begin one, and takes the action he is doing then if he begins none.
+ * An older stamp gets the tick on which he first did another action (`mvCut`); one older than
+ * `STAMP_KEPT_SECONDS` is taken off.
+ */
+export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<ManName, ManState>>>, tick: number, tickHz: number, waitTicks: number) => {
+  for (const t of list) {
+    if (!t || !t.data || typeof t.data.mvSeat !== "string") continue;
+    const first = Number(t.data.mvFirst);
+    if (tick - first > STAMP_KEPT_SECONDS * tickHz) {
+      unstampMove(t);
+      continue;
+    }
+    const man = men[t.data.mvSeat as ManName];
+    if (!man) continue;
+    if (typeof t.data.mvSince !== "number") {
+      if (man.actionSince < first - 1 && tick - first < waitTicks) continue;
+      t.data.mvAction = man.action;
+      t.data.mvVariant = man.variant;
+      t.data.mvSince = man.actionSince;
+      t.data.mvKnown = tick;
+      t.data.mvCut = null;
+    } else if (t.data.mvCut === null && man.actionSince !== t.data.mvSince) t.data.mvCut = tick;
+  }
+};
+
+/** A stamped thing whose man's action is not written yet (`stampMen` waits for him to begin it): where it lay, or null. */
+export const waitingForHisAction = (t: Readonly<Thing>): Vec3 | null => {
+  const d = t.data;
+  return d && typeof d.mvSeat === "string" && typeof d.mvSince !== "number" ? [Number(d.mvFx), Number(d.mvFy), Number(d.mvFz)] : null;
+};
+
+/** Whether a seat's scene has registered a giver. */
+export const hasGiver = (seat: ManName): boolean => givers.has(seat);
+
+/**
+ * A move with no steps whose man's action was written late: by then the thing has waited where it lay, so
+ * it does not move as before (that way is some ticks on already, and joining it would be a step in one
+ * tick). It goes alone from the tick the action was written, as a move cut before the touch does.
+ */
+export const aloneSteps = (move: Readonly<HandMove>, known: number): { move: HandMove; steps: HandSteps } | null =>
+  known > move.first ? { move: { ...move, cutAt: known }, steps: { touch: Number.MAX_SAFE_INTEGER, letGo: Number.MAX_SAFE_INTEGER, holdAt: () => [move.from[0], move.from[1], move.from[2]] } } : null;
+
+/** The move a thing carries, with its landing place `to`, or null: no stamp, or one whose man's action is not written yet. */
+export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
+  const d = t.data;
+  if (!d || typeof d.mvSeat !== "string" || typeof d.mvSince !== "number") return null;
+  return {
+    seat: d.mvSeat as ManName,
+    kind: d.mvKind as HandMoveKind,
+    thing: t.id,
+    thingKind: t.kind,
+    first: Number(d.mvFirst),
+    nth: Number(d.mvNth),
+    of: Number(d.mvOf),
+    from: [Number(d.mvFx), Number(d.mvFy), Number(d.mvFz)],
+    to,
+    action: String(d.mvAction),
+    variant: Number(d.mvVariant),
+    actionSince: d.mvSince,
+    cutAt: typeof d.mvCut === "number" ? d.mvCut : null,
+  };
 };

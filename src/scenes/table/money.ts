@@ -12,6 +12,7 @@ import { LINE, SEATS, TABLE, moneySpots, type Flat } from "./layout";
 import { kindOf, qLying } from "./kinds";
 import { layAt, makeThing } from "./things";
 import { holdPointOf, startPath } from "./cards";
+import type { MoveBy } from "./handsteps";
 
 const game = config.game;
 
@@ -94,7 +95,7 @@ export const potPlace = (n: number): { at: Flat; yaw: number } => {
 };
 
 /** New stacks for a seat, brought into the world through its own hand (a man pulls out more money; Sal breaks a roll). */
-export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName, count: number, tick: number, clock: ClockNumbers): Thing[] => {
+export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName, count: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): Thing[] => {
   const out: Thing[] = [];
   const hold = holdPointOf(from);
   for (let n = 0; n < count; n++) {
@@ -103,7 +104,7 @@ export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName,
     things.made[`stack.${seat}`] = made + 1;
     const spot = pileAt(seat, pile, made);
     const t = makeThing(things, "stack", [hold[0], hold[1], hold[2]], { id: `stack.${seat}.${made}`, owner: seat, where: "man", data: { spot: "pile", pile } });
-    startPath(t, spot.at, qLying(spot.yaw), tick, clock, { delayTicks: 1 + n * 4, waitsWith: "man" });
+    startPath(t, spot.at, qLying(spot.yaw), tick, clock, { delayTicks: 1 + n * 4, waitsWith: "man", ...(by ? { by: { ...by, nth: n, of: count } } : {}) });
     out.push(t);
   }
   return out;
@@ -126,24 +127,24 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
  * the middle along a computed path. If he has too few loose stacks a roll of his is broken first, and if
  * he still has too few he pulls out more: the table shows what the game says, it does not decide it.
  */
-export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers): Thing[] => {
+export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): Thing[] => {
   const loose = () => moneyOf(things, seat).filter((t) => t.kind === "stack");
   while (loose().length < stacks && moneyOf(things, seat).some((t) => t.kind === "roll")) breakRoll(things, seat, tick, clock);
   if (loose().length < stacks) bringStacks(things, seat, seat, stacks - loose().length, tick, clock);
   // From the top of the piles down: the highest first.
   const take = loose().sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1)).slice(0, stacks);
-  take.forEach((t, n) => toPot(things, t, tick, clock, n * 3));
+  take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : undefined));
   return take;
 };
 
 /** One piece of money becomes the pot's and goes to its place in the middle. */
-export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, delayTicks = 0) => {
+export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, delayTicks = 0, by?: MoveBy) => {
   const n = potOf(things).length;
   const place = potPlace(n);
   t.data.spot = "pot";
   t.data.pile = -1;
   t.owner = null;
-  startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true, delayTicks });
+  startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true, delayTicks, ...(by ? { by } : {}) });
 };
 
 /** Money of the player's that lies past the line becomes the pot's where it lies (the game has taken the move). */
@@ -162,9 +163,11 @@ export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
 };
 
 /** `stacks` worth of the pot goes to a seat's piles (the pot pushed to the winner, or stacks slid back). */
-export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers): number => {
+export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): number => {
   let left = stacks;
   let n = 0;
+  // The stamp's count is of the pieces that go, known only when all are chosen: written after the loop.
+  const went: Thing[] = [];
   // Rolls first while they fit, then stacks: the nearest to the seat first, so the heap is pulled apart from his side.
   const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || (a.id < b.id ? -1 : 1));
   for (const t of pot) {
@@ -176,16 +179,18 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
       const spot = moneySpots(seat).roll;
       const have = moneyOf(things, seat).filter((x) => x.kind === "roll" && x !== t).length;
       t.data.pile = -1;
-      startPath(t, [spot.at[0] + have * (ROLL.size[0] + 0.004), spot.at[1]], qLying(0), tick, clock, { delayTicks: n * 3 });
+      startPath(t, [spot.at[0] + have * (ROLL.size[0] + 0.004), spot.at[1]], qLying(0), tick, clock, { delayTicks: n * 3, ...(by ? { by: { ...by, nth: n, of: 0 } } : {}) });
     } else {
       const pile = nextPile(things, seat);
       t.data.pile = pile;
       const spot = pileAt(seat, pile, Number(things.made[`stack.${seat}`] ?? 0) + n);
-      startPath(t, spot.at, qLying(spot.yaw), tick, clock, { delayTicks: n * 3 });
+      startPath(t, spot.at, qLying(spot.yaw), tick, clock, { delayTicks: n * 3, ...(by ? { by: { ...by, nth: n, of: 0 } } : {}) });
     }
+    went.push(t);
     left -= worth;
     n++;
     if (left <= 0) break;
   }
+  if (by) for (const t of went) t.data.mvOf = went.length;
   return stacks - left;
 };
