@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 231 cut files heard; 218 pass (15 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
+Counts: 232 cut files heard; 219 pass (15 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -50,7 +50,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (218)
+## Passed (219)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -254,6 +254,7 @@ None.
 | `D3.01` | rest9 | Anyway. | Anyway... | not needed | passed |
 | `D3.04` | rest9 | Where was I? | Where was I? | not needed | passed |
 | `D3.07` | rest9 | Anyway. | ...anyway. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
+| `D3.10` | rest9 | Kid, finish the story. | Kid, finish the story. | not needed | passed |
 | `E4.08` | rest9 | Here. | Here. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `F1.03` | rest9 | (no words: a cue or a wordless sound) | HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA | not needed | passed |
 | `F1.04` | rest9 | (no words: a cue or a wordless sound) | HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA | not needed | passed |

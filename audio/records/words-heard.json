@@ -33182,6 +33182,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:33 AM MT",
    "file": "out/work/sound/rest-cuts/rest.B2.m03.take1/B2.r01.wav"
+  },
+  "b8b4344be2caa2b45db78454ee4c515d0082cc63f8ddeec98cc60f69922d772a:small.en": {
+   "text": "Kid, finish the story.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.843
+    },
+    {
+     "w": "finish",
+     "start": 0.98,
+     "end": 1.12,
+     "p": 0.879
+    },
+    {
+     "w": "the",
+     "start": 1.12,
+     "end": 1.38,
+     "p": 0.955
+    },
+    {
+     "w": "story.",
+     "start": 1.38,
+     "end": 1.68,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:37 AM MT",
+   "file": "audio/voice/source/D3.10.take1.wav"
+  },
+  "79c26f3e7b14a880433760eef2d2335db23ce2f2d0091137ca03452252a1fb8d:small.en": {
+   "text": "Kid, finish the story.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.783
+    },
+    {
+     "w": "finish",
+     "start": 0.8,
+     "end": 0.94,
+     "p": 0.84
+    },
+    {
+     "w": "the",
+     "start": 0.94,
+     "end": 1.2,
+     "p": 0.963
+    },
+    {
+     "w": "story.",
+     "start": 1.2,
+     "end": 1.5,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:37 AM MT",
+   "file": "out/work/sound/rest-cuts/D3.10.take1/D3.10.wav"
   }
  },
  "rows": {
@@ -44713,6 +44777,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:33 AM MT"
+  },
+  "D3.10": {
+   "id": "D3.10",
+   "piece": "rest9",
+   "take": "D3.10.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Kid, finish the story.",
+   "cut": {
+    "file": "audio/voice/source/D3.10.take1.wav",
+    "start": 0.18,
+    "end": 2.04
+   },
+   "sha256": "79c26f3e7b14a880",
+   "first": {
+    "model": "small.en",
+    "heard": "Kid, finish the story.",
+    "pass": true,
+    "want": [
+     "kid",
+     "finish",
+     "the",
+     "story"
+    ],
+    "got": [
+     "kid",
+     "finish",
+     "the",
+     "story"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:37 AM MT"
   }
  }
 }
