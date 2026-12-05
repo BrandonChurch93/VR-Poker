@@ -63,3 +63,47 @@ right ear, seatR his left). Marks: red opposed winding, yellow a fold over 120 d
 dark blue no texel, violet shared texels; the earlier colour wins. `rewind.<tier>.<view>.<seat|soft>.jpg`: before | after proposal 1.
 Limits: the camera and both lights are this bench's (a sun as in the B1131 pairs; "soft" is an even sky with one lamp 34 degrees to the side, a
 stand-in for a studio light), not the game's page and not his proof light.
+
+## His new tip d946d098 (4:42 PM): both tools run again by place
+
+His head files changed at d946d098 (points of the head's mesh film 16,589 -> 16,548, rough 6,354 -> 6,206; whole file film 9,977,896 B sha256 180d6a20…,
+rough 3,068,752 B sha256 7b0f7b3b…). Everything from here on is read on those files; the json of this section is in `d946d098/`. The ears' triangles,
+points, opposed triangles and folds count the same as at 0011d5b0 (MEASURED: 1,811 / 1,810 and 768 / 762 triangles; 45 / 35 and 32 / 24 opposed;
+92 / 72 and 47 / 49 folds over 120 degrees).
+
+## Proposal 2: `ear_repaint.py` (the two pictures of the face's material only), run after proposal 1
+
+The rule is in the tool's head. In short: only ear triangles whose middle stands over 5 mm from the hair's surface are mended (MEASURED at 0011d5b0: beyond
+5 mm no ear triangle has a fifth or more of its texels under 100, so the skin under the hair keeps its dark texels). A texel one of them reads is
+repainted when two triangles read it at places over 1 mm apart or facing over 90 degrees apart, or when it is under 100 and only such triangles read it, or when the triangle reading it
+is squeezed (under a fifth of the ear's middle count of texels a mm in its thinnest direction; its inside and a band of one texel), with the gutter
+texels beside those. Colour: the mean of the 6 nearest sound texels of the ear in space. Normal picture: flat, so the point's own normal lights it.
+
+MEASURED at d946d098 (`d946d098/repaint.<tier>.json`, his left / his right):
+
+| | film | rough |
+|---|---|---|
+| ear triangles clear of the hair | 909 / 891 of 1,811 / 1,810 | 437 / 435 of 768 / 762 |
+| texels repainted | 9,079 / 8,145 of 97,871 / 98,988 the ear reads | 1,838 / 1,880 of 16,453 / 16,527 |
+| of them: shared or faces turned / squeezed more / gutter | 6,816 + 1,788 + 475 / 5,570 + 2,144 + 431 | 1,312 + 399 + 127 / 1,321 + 378 + 181 |
+| reach to the sound texels, middle and largest | 0.99, 4.03 mm / 0.93, 4.16 mm | 1.39, 5.62 mm / 1.43, 5.73 mm |
+| left because a triangle outside the box reads them | 0 / 0 | 0 / 0 |
+| colour picture, bytes before -> after | 452,105 -> 454,207 (JPEG, the file's own tables) | 421,701 -> 422,008 (PNG) |
+| normal picture, bytes before -> after | 1,275,897 -> 1,269,274 | 853,871 -> 848,732 |
+| the file, bytes before -> after both proposals | 9,977,896 -> 9,973,372 (4,524 fewer) | 3,068,752 -> 3,063,916 (4,836 fewer) |
+| blocks of the file byte for byte the same | 240 of 242 (the two pictures written again) | 163 of 165 |
+| texels not repainted that moved by writing the JPEG again | colour: 27,042, largest 17, 780 over 4; normal: 430,889, largest 32, 7,757 over 4 (mean 0.08) | 0 (PNG) |
+| shapes before / after | 67 / 67 | 57 / 57 |
+| largest ear-point move at eyeBlink 1, before = after | 0.0 / 0.0 mm | 0.000273 / 0.000219 mm |
+| largest ear-point move at the laugh, before = after | 1.5198 / 1.574317 mm | 1.526123 / 1.574595 mm |
+
+No point, index or shape block changes (they are among the blocks that are byte for byte the same; proposal 1 before it changes 208 film and 160 rough
+index bytes). The film file does not grow, so no cut is named. The cost on film: the JPEG is written again, so texels outside the ear move a little
+(the row above); on rough nothing outside the repainted texels moves.
+
+By eye (`pairs/pair6.*.jpg` at 6 times, `pairs/pair3.*.jpg` at 3 times with the head at rest, turned to his left and to his right; before | after both
+proposals): on both tiers the streaks and the flat lighter facets of the ear's rim and outer bowl are gone or much less and that part reads as one
+smooth pink form. What stays: the creased fold through the hollow of the ear with its dark slits and the creases at the lobe's root (the shape, part 3);
+on film a small dark stepped mark by the lobe of his left ear, there before as well; on rough, under the soft light, two small stepped blocks on the rim
+of his left ear that the streaks covered before (cause not yet read). The ear after is plainer than a drawn ear: where it was repainted it has no
+drawn detail, only the points' own normals.

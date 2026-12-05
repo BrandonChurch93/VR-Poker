@@ -1,0 +1,36 @@
+{
+ "file": "donnie-head.film.glb",
+ "bytesBefore": 9977896,
+ "sha256Before": "180d6a20d562f63aba62eabc75af45cad734d814bfbba8b7d24b9981f7503655",
+ "mesh": "head",
+ "points": 16548,
+ "triangles": 26772,
+ "shapes": 67,
+ "box_mm": [
+  50.0,
+  -34.0,
+  38.0,
+  -98.0,
+  -44.0
+ ],
+ "ears": {
+  "hisLeft": {
+   "trianglesInTheBox": 1811,
+   "woundTheOtherWay": 45,
+   "their_mm2": 30.3,
+   "largest_mm2": 3.53
+  },
+  "hisRight": {
+   "trianglesInTheBox": 1810,
+   "woundTheOtherWay": 35,
+   "their_mm2": 23.82,
+   "largest_mm2": 4.63
+  }
+ },
+ "opposedInTheBoxesAfter": 0,
+ "bytesAfter": 9977896,
+ "sha256After": "993adc3ebb464cc2e712af749aff87c5288b0759167c411abbb1ea26aadf2301",
+ "bytesChanged": 208,
+ "bytesChangedAllInsideTheIndexBlock": true,
+ "pointRowsChanged": 0
+}

@@ -1,0 +1,121 @@
+{
+ "file": "donnie-head.film.p1.glb",
+ "bytesBefore": 9977896,
+ "sha256Before": "993adc3ebb464cc2e712af749aff87c5288b0759167c411abbb1ea26aadf2301",
+ "mesh": "head",
+ "points": 16548,
+ "triangles": 26772,
+ "shapes": 67,
+ "picture": 2048,
+ "rule": {
+  "box_mm": [
+   50.0,
+   -34.0,
+   38.0,
+   -98.0,
+   -44.0
+  ],
+  "hairClear_mm": 5.0,
+  "apart_mm": 1.0,
+  "facingApart_deg": 90.0,
+  "thinUnderOneIn": 5.0,
+  "nearestSoundTexels": 6
+ },
+ "ears": {
+  "hisLeft": {
+   "trianglesInTheBox": 1811,
+   "clearOfTheHair": 909,
+   "squeezedAndClear": 210,
+   "earTexels": 97871,
+   "soundTexels": 25756,
+   "texelsSharedByPlacesApartOrFacesTurned": 6816,
+   "ofThemByFacesTurnedOnly": 335,
+   "ofThemDarkInAClearTriangle": 21,
+   "texelsOfSqueezedTrianglesMore": 1788,
+   "gutterTexelsBesideThem": 475,
+   "leftBecauseATriangleOutsideTheBoxReadsThem": 0,
+   "texelsRepainted": 9079,
+   "reachToTheSoundTexels_mm_50_95_max": [
+    0.99,
+    3.17,
+    4.03
+   ],
+   "colourBefore_mean": [
+    218.2,
+    138.3,
+    131.4
+   ],
+   "colourAfter_mean": [
+    204.9,
+    131.5,
+    125.2
+   ],
+   "repaintedThatWereUnder100": 21
+  },
+  "hisRight": {
+   "trianglesInTheBox": 1810,
+   "clearOfTheHair": 891,
+   "squeezedAndClear": 212,
+   "earTexels": 98988,
+   "soundTexels": 26968,
+   "texelsSharedByPlacesApartOrFacesTurned": 5570,
+   "ofThemByFacesTurnedOnly": 361,
+   "ofThemDarkInAClearTriangle": 1,
+   "texelsOfSqueezedTrianglesMore": 2144,
+   "gutterTexelsBesideThem": 431,
+   "leftBecauseATriangleOutsideTheBoxReadsThem": 0,
+   "texelsRepainted": 8145,
+   "reachToTheSoundTexels_mm_50_95_max": [
+    0.93,
+    3.22,
+    4.16
+   ],
+   "colourBefore_mean": [
+    217.1,
+    136.4,
+    129.6
+   ],
+   "colourAfter_mean": [
+    205.6,
+    131.2,
+    124.9
+   ],
+   "repaintedThatWereUnder100": 1
+  }
+ },
+ "pictures": {
+  "colour": {
+   "name": "donnie_clay_face-colour.film",
+   "format": "JPEG",
+   "bytesBefore": 452105,
+   "bytesAfter": 454207,
+   "texelsRepainted": 17224,
+   "texelsNotRepaintedMovedByWritingAgain": {
+    "largest": 17,
+    "mean": 0.0077,
+    "texelsMoved": 27042,
+    "movedOver4": 780
+   }
+  },
+  "normal": {
+   "name": "donnie_clay_face-normal.film",
+   "format": "JPEG",
+   "bytesBefore": 1275897,
+   "bytesAfter": 1269274,
+   "texelsRepainted": 17224,
+   "texelsNotRepaintedMovedByWritingAgain": {
+    "largest": 32,
+    "mean": 0.0818,
+    "texelsMoved": 430889,
+    "movedOver4": 7757
+   }
+  }
+ },
+ "bytesAfter": 9973372,
+ "growsBy": -4524,
+ "sha256After": "ef5a5e324d795ef33edfe6ed7ab55dd36aa5937480cb3b00e33e0a2b3edfab7c",
+ "blocksByteForByteTheSame": 240,
+ "blocks": 242,
+ "blocksWrittenAgain": 2,
+ "pointRowsChanged": 0
+}

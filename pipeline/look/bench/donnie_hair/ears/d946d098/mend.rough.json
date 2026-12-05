@@ -1,0 +1,36 @@
+{
+ "file": "donnie-head.rough.glb",
+ "bytesBefore": 3068752,
+ "sha256Before": "7b0f7b3b34ac70f829c44698f78a41d2b092a862d3da385ab8ac3f473736b7c6",
+ "mesh": "head",
+ "points": 6206,
+ "triangles": 10634,
+ "shapes": 57,
+ "box_mm": [
+  50.0,
+  -34.0,
+  38.0,
+  -98.0,
+  -44.0
+ ],
+ "ears": {
+  "hisLeft": {
+   "trianglesInTheBox": 768,
+   "woundTheOtherWay": 32,
+   "their_mm2": 22.27,
+   "largest_mm2": 2.28
+  },
+  "hisRight": {
+   "trianglesInTheBox": 762,
+   "woundTheOtherWay": 24,
+   "their_mm2": 21.56,
+   "largest_mm2": 3.06
+  }
+ },
+ "opposedInTheBoxesAfter": 0,
+ "bytesAfter": 3068752,
+ "sha256After": "de29246b73d9951f67af074e6bdb16fe79291c600b967d1e5e8eaac2ad2e4cfc",
+ "bytesChanged": 160,
+ "bytesChangedAllInsideTheIndexBlock": true,
+ "pointRowsChanged": 0
+}
