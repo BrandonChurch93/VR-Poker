@@ -64423,6 +64423,186 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:11 PM MT",
    "file": "out/work/sound/rest-cuts/G4.04.take1/G4.04.wav"
+  },
+  "2bd543fadc31e5d8a1ad8aa9030b6b946c8d67b6a9e6a24449cf18c1f653c184:small.en": {
+   "text": "Hey! It was just getting to the good part! There's a good part?",
+   "words": [
+    {
+     "w": "Hey!",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.868
+    },
+    {
+     "w": "It",
+     "start": 0.9,
+     "end": 1.08,
+     "p": 0.977
+    },
+    {
+     "w": "was",
+     "start": 1.08,
+     "end": 1.22,
+     "p": 0.991
+    },
+    {
+     "w": "just",
+     "start": 1.22,
+     "end": 1.44,
+     "p": 0.991
+    },
+    {
+     "w": "getting",
+     "start": 1.44,
+     "end": 1.7,
+     "p": 0.992
+    },
+    {
+     "w": "to",
+     "start": 1.7,
+     "end": 1.92,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 1.92,
+     "end": 2.02,
+     "p": 0.993
+    },
+    {
+     "w": "good",
+     "start": 2.02,
+     "end": 2.3,
+     "p": 0.913
+    },
+    {
+     "w": "part!",
+     "start": 2.3,
+     "end": 2.74,
+     "p": 0.999
+    },
+    {
+     "w": "There's",
+     "start": 3.3,
+     "end": 3.56,
+     "p": 0.967
+    },
+    {
+     "w": "a",
+     "start": 3.56,
+     "end": 3.64,
+     "p": 0.997
+    },
+    {
+     "w": "good",
+     "start": 3.64,
+     "end": 3.94,
+     "p": 0.955
+    },
+    {
+     "w": "part?",
+     "start": 3.94,
+     "end": 4.24,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:14 PM MT",
+   "file": "audio/voice/source/rest.G3.m18.take1.wav"
+  },
+  "24ff7c9ee5c798aa75a5c06b4ad126e739863b17beb0dc55f2f8b90bfec9f31b:small.en": {
+   "text": "Hey! It was just getting to the good part!",
+   "words": [
+    {
+     "w": "Hey!",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.863
+    },
+    {
+     "w": "It",
+     "start": 0.88,
+     "end": 1.06,
+     "p": 0.969
+    },
+    {
+     "w": "was",
+     "start": 1.06,
+     "end": 1.2,
+     "p": 0.993
+    },
+    {
+     "w": "just",
+     "start": 1.2,
+     "end": 1.42,
+     "p": 0.99
+    },
+    {
+     "w": "getting",
+     "start": 1.42,
+     "end": 1.68,
+     "p": 0.992
+    },
+    {
+     "w": "to",
+     "start": 1.68,
+     "end": 1.9,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 1.9,
+     "end": 2,
+     "p": 0.996
+    },
+    {
+     "w": "good",
+     "start": 2,
+     "end": 2.28,
+     "p": 0.926
+    },
+    {
+     "w": "part!",
+     "start": 2.28,
+     "end": 2.72,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:15 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G3.m18.take1/G3.22.wav"
+  },
+  "7410aab0dc3623104e6fe93a69e1275bba02d80d2f87df85520bdb1c122325c3:small.en": {
+   "text": "There's a good part?",
+   "words": [
+    {
+     "w": "There's",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.891
+    },
+    {
+     "w": "a",
+     "start": 0.28,
+     "end": 0.38,
+     "p": 0.993
+    },
+    {
+     "w": "good",
+     "start": 0.38,
+     "end": 0.66,
+     "p": 0.973
+    },
+    {
+     "w": "part?",
+     "start": 0.66,
+     "end": 0.94,
+     "p": 0.558
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:15 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.G3.m18.take1/G3.23.wav"
   }
  },
  "rows": {
@@ -90841,6 +91021,104 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:11 PM MT"
+  },
+  "G3.22": {
+   "id": "G3.22",
+   "piece": "rest.G3.m18",
+   "take": "rest.G3.m18.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Hey! It was just getting to the good part!",
+   "cut": {
+    "file": "audio/voice/source/rest.G3.m18.take1.wav",
+    "start": 0.02,
+    "end": 3.1
+   },
+   "sha256": "24ff7c9ee5c798aa",
+   "first": {
+    "model": "small.en",
+    "heard": "Hey! It was just getting to the good part!",
+    "pass": true,
+    "want": [
+     "hey",
+     "it",
+     "was",
+     "just",
+     "getting",
+     "to",
+     "the",
+     "good",
+     "part"
+    ],
+    "got": [
+     "hey",
+     "it",
+     "was",
+     "just",
+     "getting",
+     "to",
+     "the",
+     "good",
+     "part"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:15 PM MT"
+  },
+  "G3.23": {
+   "id": "G3.23",
+   "piece": "rest.G3.m18",
+   "take": "rest.G3.m18.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "There's a good part?",
+   "cut": {
+    "file": "audio/voice/source/rest.G3.m18.take1.wav",
+    "start": 3.27,
+    "end": 4.49
+   },
+   "sha256": "7410aab0dc362310",
+   "first": {
+    "model": "small.en",
+    "heard": "There's a good part?",
+    "pass": true,
+    "want": [
+     "theres",
+     "a",
+     "good",
+     "part"
+    ],
+    "got": [
+     "theres",
+     "a",
+     "good",
+     "part"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:15 PM MT"
   }
  }
 }
