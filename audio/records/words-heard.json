@@ -31732,6 +31732,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:14 AM MT",
    "file": "out/work/sound/rest-cuts/F1.31.take1.remake/F1.31.wav"
+  },
+  "9a46ea9b78f1a8774106c50222554284a1cd3ea9d20438419c1e582124474cbc:small.en": {
+   "text": "Hehehehehehehehehe",
+   "words": [
+    {
+     "w": "Hehehehehehehehehe",
+     "start": 1.54,
+     "end": 2.94,
+     "p": 0.637
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:15 AM MT",
+   "file": "audio/voice/source/F1.05.take1.remake.wav"
+  },
+  "0326b71f92a7342c4849ca32cb0877f05e3410e5e1ca5418d3e04fe82a11b75d:small.en": {
+   "text": "Hehehehehehehehehe",
+   "words": [
+    {
+     "w": "Hehehehehehehehehe",
+     "start": 1.6,
+     "end": 3,
+     "p": 0.648
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:15 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.05.take1.remake/F1.05.wav"
   }
  },
  "rows": {
