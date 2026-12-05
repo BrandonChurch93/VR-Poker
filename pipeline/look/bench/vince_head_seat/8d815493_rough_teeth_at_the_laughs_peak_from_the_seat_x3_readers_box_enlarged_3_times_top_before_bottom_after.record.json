@@ -1,0 +1,138 @@
+{
+ "renderedFrom": {
+  "commit": "8d8154933b0bbb0ee1066123815466c70e9db959",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb and vince-head.film.glb of this commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page; the 'before' frames are the files of 22324f87 drawn the same way when that commit was the clean tip"
+ },
+ "filmBytes": 9557516,
+ "roughBytes": 2901760,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 frame"
+ },
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "face": "the laugh's peak, head back",
+ "layout": "top: rough before (22324f87); bottom: rough of this commit; the reader's box x495-730 y420-510 with a margin",
+ "cutOfTheFrame": [
+  470,
+  395,
+  760,
+  535
+ ],
+ "enlarged": 3,
+ "fileFormat": "JPEG at quality 90 (B906 (7)); the numbers are read from the frames' own PNG pixels before the cut, not from this file",
+ "howMeasured": "the pixels of the upper teeth are those where a second pass draws the head with each point's part number (_PART 1) as a flat colour; level is 0.2126 R + 0.7152 G + 0.0722 B of the lit frame, 0 to 255; p95 is the level 1 pixel in 20 is brighter than; edge steps are the change of the row's highest (lowest) tooth pixel from one pixel column to the next; notToothBetweenTeethPx counts, line by line, pixels between the row's first and last tooth pixel that are not upper tooth",
+ "picture": "8d815493_rough_teeth_at_the_laughs_peak_from_the_seat_x3_readers_box_enlarged_3_times_top_before_bottom_after.jpg",
+ "sha256": "9ef139ed17a59ab0138ec05c255d2dc2523ef39a80c20ac48dbb3bcb63c78a50",
+ "measuredBefore": {
+  "levelsOfTheUpperTeethsPixels": {
+   "px": 9492,
+   "mean": 113.8,
+   "p50": 93.7,
+   "p95": 219.5,
+   "top5mean": 228.1,
+   "p5": 37.5,
+   "rgbmean": [
+    131.6,
+    111.8,
+    81.3
+   ]
+  },
+  "row": {
+   "upperPx": 9492,
+   "columnsWithoutTooth": 0,
+   "upperEdgeLargestStepPx": 45,
+   "upperEdgeStepsOver2": 13,
+   "lowerEdgeLargestStepPx": 34,
+   "lowerEdgeStepsOver2": 8,
+   "notToothBetweenTeethPx": 1664,
+   "shareDarkerThan60": 0.158,
+   "p5": 37.5,
+   "p95": 219.5,
+   "box": [
+    509,
+    423,
+    732,
+    515
+   ]
+  }
+ },
+ "measuredAfter": {
+  "levelsOfTheUpperTeethsPixels": {
+   "px": 9492,
+   "mean": 164.0,
+   "p50": 173.8,
+   "p95": 211.4,
+   "top5mean": 214.7,
+   "p5": 94.5,
+   "rgbmean": [
+    188.7,
+    161.2,
+    118.9
+   ]
+  },
+  "row": {
+   "upperPx": 9492,
+   "columnsWithoutTooth": 0,
+   "upperEdgeLargestStepPx": 45,
+   "upperEdgeStepsOver2": 13,
+   "lowerEdgeLargestStepPx": 34,
+   "lowerEdgeStepsOver2": 8,
+   "notToothBetweenTeethPx": 1664,
+   "shareDarkerThan60": 0.0,
+   "p5": 94.5,
+   "p95": 211.4,
+   "box": [
+    509,
+    423,
+    732,
+    515
+   ]
+  }
+ },
+ "filmSameCameraAfter": {
+  "levelsOfTheUpperTeethsPixels": {
+   "px": 9635,
+   "mean": 117.1,
+   "p50": 105.9,
+   "p95": 199.2,
+   "top5mean": 211.3,
+   "p5": 34.8,
+   "rgbmean": [
+    135.5,
+    115.0,
+    83.7
+   ]
+  },
+  "row": {
+   "upperPx": 9635,
+   "columnsWithoutTooth": 0,
+   "upperEdgeLargestStepPx": 11,
+   "upperEdgeStepsOver2": 16,
+   "lowerEdgeLargestStepPx": 28,
+   "lowerEdgeStepsOver2": 18,
+   "notToothBetweenTeethPx": 1463,
+   "shareDarkerThan60": 0.136,
+   "p5": 34.8,
+   "p95": 199.2,
+   "box": [
+    503,
+    423,
+    727,
+    509
+   ]
+  }
+ }
+}
