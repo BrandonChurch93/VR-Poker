@@ -42806,6 +42806,128 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:30 AM MT",
    "file": "out/work/sound/rest-cuts/C11.14.take1/C11.14.wav"
+  },
+  "6275872fdd281ded65cb51671ea873276aa5c671d442974ff0dac96bb25682c5:small.en": {
+   "text": "Kid the hand I was protecting it",
+   "words": [
+    {
+     "w": "Kid",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.835
+    },
+    {
+     "w": "the",
+     "start": 0.64,
+     "end": 1.58,
+     "p": 0.441
+    },
+    {
+     "w": "hand",
+     "start": 1.58,
+     "end": 2.02,
+     "p": 0.908
+    },
+    {
+     "w": "I",
+     "start": 2.02,
+     "end": 2.62,
+     "p": 0.486
+    },
+    {
+     "w": "was",
+     "start": 2.62,
+     "end": 2.78,
+     "p": 0.996
+    },
+    {
+     "w": "protecting",
+     "start": 2.78,
+     "end": 3.24,
+     "p": 0.936
+    },
+    {
+     "w": "it",
+     "start": 3.24,
+     "end": 3.86,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:31 AM MT",
+   "file": "audio/voice/source/rest.C8.m02.take1.wav"
+  },
+  "63873b218cdcc71e72d487733afc23413d9aedb54ff7ddbb647810f750e3dbab:small.en": {
+   "text": "Kid. The Hand.",
+   "words": [
+    {
+     "w": "Kid.",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.631
+    },
+    {
+     "w": "The",
+     "start": 1.16,
+     "end": 1.42,
+     "p": 0.967
+    },
+    {
+     "w": "Hand.",
+     "start": 1.42,
+     "end": 1.84,
+     "p": 0.72
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:31 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C8.m02.take1/C8.04.wav"
+  },
+  "77aeb862c2c942950c2d48d21eee40ab1a10decc555c6d1b719c4e6280376af6:small.en": {
+   "text": "I was protecting it!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.91
+    },
+    {
+     "w": "was",
+     "start": 0.18,
+     "end": 0.32,
+     "p": 0.755
+    },
+    {
+     "w": "protecting",
+     "start": 0.32,
+     "end": 0.74,
+     "p": 0.565
+    },
+    {
+     "w": "it!",
+     "start": 0.74,
+     "end": 1.16,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:31 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C8.m02.take1/C8.05.wav"
+  },
+  "300db17b2e4676d845ed18b040c9defa421c0a6093cbfc45eac574e15132cd31:small.en": {
+   "text": "Hah!",
+   "words": [
+    {
+     "w": "Hah!",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.369
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:31 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C8.m02.take1/C8.r01.wav"
   }
  },
  "rows": {
@@ -59019,6 +59141,128 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:30 AM MT"
+  },
+  "C8.04": {
+   "id": "C8.04",
+   "piece": "rest.C8.m02",
+   "take": "rest.C8.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Kid — the hand.",
+   "cut": {
+    "file": "audio/voice/source/rest.C8.m02.take1.wav",
+    "start": 0.15,
+    "end": 2.4
+   },
+   "sha256": "63873b218cdcc71e",
+   "first": {
+    "model": "small.en",
+    "heard": "Kid. The Hand.",
+    "pass": true,
+    "want": [
+     "kid",
+     "the",
+     "hand"
+    ],
+    "got": [
+     "kid",
+     "the",
+     "hand"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:31 AM MT"
+  },
+  "C8.05": {
+   "id": "C8.05",
+   "piece": "rest.C8.m02",
+   "take": "rest.C8.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I was protecting it!",
+   "cut": {
+    "file": "audio/voice/source/rest.C8.m02.take1.wav",
+    "start": 2.47,
+    "end": 3.855
+   },
+   "sha256": "77aeb862c2c94295",
+   "first": {
+    "model": "small.en",
+    "heard": "I was protecting it!",
+    "pass": true,
+    "want": [
+     "i",
+     "was",
+     "protecting",
+     "it"
+    ],
+    "got": [
+     "i",
+     "was",
+     "protecting",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:31 AM MT"
+  },
+  "C8.r01": {
+   "id": "C8.r01",
+   "piece": "rest.C8.m02",
+   "take": "rest.C8.m02.take1",
+   "kind": "cue",
+   "alone": false,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/rest.C8.m02.take1.wav",
+    "start": 3.89,
+    "end": 4.41
+   },
+   "sha256": "300db17b2e4676d8",
+   "first": {
+    "model": "small.en",
+    "heard": "Hah!",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hah"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:31 AM MT"
   }
  }
 }

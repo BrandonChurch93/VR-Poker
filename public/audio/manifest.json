@@ -12766,6 +12766,124 @@
     ]
    }
   },
+  "C8.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C8.04",
+     "seconds": 2.25,
+     "loop": null,
+     "lufs": -24.3,
+     "peakDb": -6.1,
+     "index": 0,
+     "id": "C8.04",
+     "take": 1,
+     "source": "audio/voice/cuts/C8.04.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.15
+    },
+    "firstWordAfterSound": 0.07,
+    "words": [
+     {
+      "w": "Kid",
+      "start": 0.1,
+      "end": 0.482
+     },
+     {
+      "w": "the",
+      "start": 1.266,
+      "end": 1.386
+     },
+     {
+      "w": "hand.",
+      "start": 1.487,
+      "end": 2.069
+     }
+    ]
+   }
+  },
+  "C8.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C8.05",
+     "seconds": 1.385,
+     "loop": null,
+     "lufs": -16.9,
+     "peakDb": -1.4,
+     "index": 0,
+     "id": "C8.05",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/C8.05.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.32
+    },
+    "firstWordAfterSound": 0.09,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.12,
+      "end": 0.141
+     },
+     {
+      "w": "was",
+      "start": 0.201,
+      "end": 0.301
+     },
+     {
+      "w": "protecting",
+      "start": 0.381,
+      "end": 0.963
+     },
+     {
+      "w": "it!",
+      "start": 1.104,
+      "end": 1.224
+     }
+    ]
+   }
+  },
+  "C8.r01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C8.r01",
+     "seconds": 0.52,
+     "loop": null,
+     "lufs": -24.1,
+     "peakDb": -6,
+     "index": 0,
+     "id": "C8.r01",
+     "take": 1,
+     "source": "audio/voice/cuts/C8.r01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.03,
+     "to": 0.41
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
   "C10.07": {
    "kind": "line",
    "pieces": [
@@ -61309,6 +61427,271 @@
       },
       "lufs": -18.9,
       "timing": "public/audio/mp3/voice/C8.03.json"
+     }
+    }
+   },
+   {
+    "id": "C8.04",
+    "piece": "rest.C8.m02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C8.04.wav",
+    "gainDb": 0,
+    "seconds": 2.25,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.15
+     },
+     "firstWordAfterSound": 0.07,
+     "movedBy": {
+      "start": {
+       "w": "the",
+       "by": 0.051,
+       "timing": 1.317,
+       "tool": 1.266
+      },
+      "end": {
+       "w": "hand.",
+       "by": 0.261,
+       "timing": 2.33,
+       "tool": 2.069
+      }
+     },
+     "words": [
+      {
+       "w": "Kid",
+       "start": 0.1,
+       "end": 0.482
+      },
+      {
+       "w": "the",
+       "start": 1.266,
+       "end": 1.386
+      },
+      {
+       "w": "hand.",
+       "start": 1.487,
+       "end": 2.069
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C8.04.ogg",
+      "bytes": 18513,
+      "sha256": "ecaef77d59b6a742",
+      "seconds": 2.25,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 108000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.250 s on disk against 2.250 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.1 dB against -5.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -24.3,
+      "timing": "public/audio/opus/voice/C8.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C8.04.mp3",
+      "bytes": 18452,
+      "sha256": "7e601fcae45d1671",
+      "seconds": 2.25,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 108000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.250 s on disk against 2.250 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.0 dB against -5.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -24.7,
+      "timing": "public/audio/mp3/voice/C8.04.json"
+     }
+    }
+   },
+   {
+    "id": "C8.05",
+    "piece": "rest.C8.m02",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/C8.05.wav",
+    "gainDb": -0.4,
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -1.1,
+      "mp3": -0.7
+     },
+     "turnedDownDb": 0.4,
+     "after": {
+      "opus": -1.4,
+      "mp3": -1.6
+     },
+     "steps": 1,
+     "held": true
+    },
+    "seconds": 1.385,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.32
+     },
+     "firstWordAfterSound": 0.09,
+     "movedBy": {
+      "start": {
+       "w": "protecting",
+       "by": 0.189,
+       "timing": 0.57,
+       "tool": 0.381
+      },
+      "end": {
+       "w": "it!",
+       "by": 0.226,
+       "timing": 1.45,
+       "tool": 1.224
+      }
+     },
+     "words": [
+      {
+       "w": "I",
+       "start": 0.12,
+       "end": 0.141
+      },
+      {
+       "w": "was",
+       "start": 0.201,
+       "end": 0.301
+      },
+      {
+       "w": "protecting",
+       "start": 0.381,
+       "end": 0.963
+      },
+      {
+       "w": "it!",
+       "start": 1.104,
+       "end": 1.224
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C8.05.ogg",
+      "bytes": 13336,
+      "sha256": "0a4d29b96884adf7",
+      "seconds": 1.385,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 66480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.385 s on disk against 1.385 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -16.9,
+      "timing": "public/audio/opus/voice/C8.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C8.05.mp3",
+      "bytes": 11540,
+      "sha256": "bc78d3a95d9c0762",
+      "seconds": 1.385,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 66480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.385 s on disk against 1.385 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.2,
+      "timing": "public/audio/mp3/voice/C8.05.json"
+     }
+    }
+   },
+   {
+    "id": "C8.r01",
+    "piece": "rest.C8.m02",
+    "speaker": "Vince",
+    "kind": "cue",
+    "source": "audio/voice/cuts/C8.r01.wav",
+    "gainDb": 0,
+    "seconds": 0.52,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.41
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C8.r01.ogg",
+      "bytes": 4683,
+      "sha256": "c843426b716358ea",
+      "seconds": 0.52,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 24960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.520 s on disk against 0.520 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.0 dB against -6.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -24.1,
+      "timing": "public/audio/opus/voice/C8.r01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C8.r01.mp3",
+      "bytes": 4628,
+      "sha256": "4013af0ead6a2fd6",
+      "seconds": 0.52,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 24960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.520 s on disk against 0.520 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.6 dB against -6.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -24.5,
+      "timing": "public/audio/mp3/voice/C8.r01.json"
      }
     }
    },
