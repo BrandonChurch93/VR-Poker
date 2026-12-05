@@ -6,8 +6,9 @@
 // and nothing is drawn in the hands' place. With no browser (a test) there is nothing to load and null comes back.
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { HAND_SIDES, type FiveFingers, type HandSide, type Pose, type Stage, type World } from "../core/world";
-import { captureClayHandRest, disposeClayHandRig, poseClayHand, type ClayHandRig } from "./clay-pose";
+import { captureClayHandRest, disposeClayHandRig, poseClayHand, showClayWatch, type ClayHandRig } from "./clay-pose";
 import { clamp01 } from "./math";
+import { pageWatchDrawn } from "./watch-seat";
 
 export interface BuiltHands {
   draw(world: Readonly<World>): void;
@@ -63,6 +64,8 @@ export const loadBuiltHands = async (
         // no forearm is given: the poser aims the sleeve at the elbow (./sleeve.ts)
         poseClayHand(rigs[side], side, g.wrist, g.pinch, g.curl, g.around);
       }
+      // one watch only (ruling B561, 3): the hand's own case and face are not drawn while the page draws its watch
+      showClayWatch(rigs.left, !pageWatchDrawn(world));
     },
     dispose() {
       if (disposed) return;

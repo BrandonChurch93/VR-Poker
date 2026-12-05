@@ -1,0 +1,146 @@
+{
+ "id": "A7.06",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.06",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A7.06.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] Kid takes it.",
+ "scene": {
+  "file": "audio/voice/source/A7.06.take1.wav",
+  "start": 0.18,
+  "end": 1.23
+ },
+ "seconds": 1.05,
+ "words": {
+  "start": -0.02,
+  "end": 1.26
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "K",
+   "start": 0.04,
+   "end": 0.121
+  },
+  {
+   "c": "i",
+   "start": 0.121,
+   "end": 0.202
+  },
+  {
+   "c": "d",
+   "start": 0.202,
+   "end": 0.222
+  },
+  {
+   "c": " ",
+   "start": 0.222,
+   "end": 0.323
+  },
+  {
+   "c": "t",
+   "start": 0.323,
+   "end": 0.444
+  },
+  {
+   "c": "a",
+   "start": 0.444,
+   "end": 0.485
+  },
+  {
+   "c": "k",
+   "start": 0.485,
+   "end": 0.525
+  },
+  {
+   "c": "e",
+   "start": 0.525,
+   "end": 0.565
+  },
+  {
+   "c": "s",
+   "start": 0.565,
+   "end": 0.606
+  },
+  {
+   "c": " ",
+   "start": 0.606,
+   "end": 0.707
+  },
+  {
+   "c": "i",
+   "start": 0.707,
+   "end": 0.727
+  },
+  {
+   "c": "t",
+   "start": 0.727,
+   "end": 0.767
+  },
+  {
+   "c": ".",
+   "start": 0.767,
+   "end": 0.767
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Kid",
+   "start": 0.04,
+   "end": 0.222
+  },
+  {
+   "w": "takes",
+   "start": 0.323,
+   "end": 0.606
+  },
+  {
+   "w": "it.",
+   "start": 0.707,
+   "end": 0.767
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "4b28edf7a4d2ed96",
+  "sound": {
+   "from": 0.03,
+   "to": 0.93
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "Kid",
+    "by": 0.06,
+    "timing": -0.02,
+    "tool": 0.04
+   },
+   "end": {
+    "w": "takes",
+    "by": 0.014,
+    "timing": 0.62,
+    "tool": 0.606
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Kid"
+  ]
+ }
+}

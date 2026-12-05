@@ -1,0 +1,311 @@
+{
+ "id": "A13.08",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.A13.m02",
+ "take": "rest.A13.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[gentle, breaking it to him] It's you, uncle Sal. It's always been you.",
+ "scene": {
+  "file": "audio/voice/source/rest.A13.m02.take1.wav",
+  "start": 5.02,
+  "end": 8.19
+ },
+ "seconds": 3.17,
+ "words": {
+  "start": 0.021,
+  "end": 3.301
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "I",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "c": "t",
+   "start": 0.12,
+   "end": 0.181
+  },
+  {
+   "c": "'",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "c": "s",
+   "start": 0.201,
+   "end": 0.241
+  },
+  {
+   "c": " ",
+   "start": 0.241,
+   "end": 0.341
+  },
+  {
+   "c": "y",
+   "start": 0.341,
+   "end": 0.461
+  },
+  {
+   "c": "o",
+   "start": 0.461,
+   "end": 0.502
+  },
+  {
+   "c": "u",
+   "start": 0.502,
+   "end": 0.542
+  },
+  {
+   "c": ",",
+   "start": 0.542,
+   "end": 0.542
+  },
+  {
+   "c": " ",
+   "start": 0.542,
+   "end": 0.702
+  },
+  {
+   "c": "u",
+   "start": 0.702,
+   "end": 0.742
+  },
+  {
+   "c": "n",
+   "start": 0.742,
+   "end": 0.803
+  },
+  {
+   "c": "c",
+   "start": 0.803,
+   "end": 0.883
+  },
+  {
+   "c": "l",
+   "start": 0.883,
+   "end": 0.923
+  },
+  {
+   "c": "e",
+   "start": 0.923,
+   "end": 0.943
+  },
+  {
+   "c": " ",
+   "start": 0.943,
+   "end": 1.003
+  },
+  {
+   "c": "S",
+   "start": 1.003,
+   "end": 1.164
+  },
+  {
+   "c": "a",
+   "start": 1.164,
+   "end": 1.204
+  },
+  {
+   "c": "l",
+   "start": 1.204,
+   "end": 1.224
+  },
+  {
+   "c": ".",
+   "start": 1.224,
+   "end": 1.224
+  },
+  {
+   "c": " ",
+   "start": 1.224,
+   "end": 1.946
+  },
+  {
+   "c": "I",
+   "start": 1.946,
+   "end": 1.966
+  },
+  {
+   "c": "t",
+   "start": 1.966,
+   "end": 2.006
+  },
+  {
+   "c": "'",
+   "start": 2.006,
+   "end": 2.046
+  },
+  {
+   "c": "s",
+   "start": 2.046,
+   "end": 2.067
+  },
+  {
+   "c": " ",
+   "start": 2.067,
+   "end": 2.167
+  },
+  {
+   "c": "a",
+   "start": 2.167,
+   "end": 2.207
+  },
+  {
+   "c": "l",
+   "start": 2.207,
+   "end": 2.307
+  },
+  {
+   "c": "w",
+   "start": 2.307,
+   "end": 2.367
+  },
+  {
+   "c": "a",
+   "start": 2.367,
+   "end": 2.388
+  },
+  {
+   "c": "y",
+   "start": 2.388,
+   "end": 2.428
+  },
+  {
+   "c": "s",
+   "start": 2.428,
+   "end": 2.468
+  },
+  {
+   "c": " ",
+   "start": 2.468,
+   "end": 2.548
+  },
+  {
+   "c": "b",
+   "start": 2.548,
+   "end": 2.568
+  },
+  {
+   "c": "e",
+   "start": 2.568,
+   "end": 2.648
+  },
+  {
+   "c": "e",
+   "start": 2.648,
+   "end": 2.668
+  },
+  {
+   "c": "n",
+   "start": 2.668,
+   "end": 2.709
+  },
+  {
+   "c": " ",
+   "start": 2.709,
+   "end": 2.769
+  },
+  {
+   "c": "y",
+   "start": 2.769,
+   "end": 2.849
+  },
+  {
+   "c": "o",
+   "start": 2.849,
+   "end": 2.949
+  },
+  {
+   "c": "u",
+   "start": 2.949,
+   "end": 3.03
+  },
+  {
+   "c": ".",
+   "start": 3.03,
+   "end": 3.03
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "It's",
+   "start": 0.1,
+   "end": 0.241
+  },
+  {
+   "w": "you,",
+   "start": 0.341,
+   "end": 0.542
+  },
+  {
+   "w": "uncle",
+   "start": 0.702,
+   "end": 0.943
+  },
+  {
+   "w": "Sal.",
+   "start": 1.003,
+   "end": 1.224
+  },
+  {
+   "w": "It's",
+   "start": 1.946,
+   "end": 2.067
+  },
+  {
+   "w": "always",
+   "start": 2.167,
+   "end": 2.468
+  },
+  {
+   "w": "been",
+   "start": 2.548,
+   "end": 2.709
+  },
+  {
+   "w": "you.",
+   "start": 2.769,
+   "end": 3.03
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "34caeb043dff832e",
+  "sound": {
+   "from": 0.02,
+   "to": 3.08
+  },
+  "firstWordAfterSound": 0.08,
+  "movedBy": {
+   "start": {
+    "w": "It's",
+    "by": 0.085,
+    "timing": 1.861,
+    "tool": 1.946
+   },
+   "end": {
+    "w": "Sal.",
+    "by": 0.157,
+    "timing": 1.381,
+    "tool": 1.224
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

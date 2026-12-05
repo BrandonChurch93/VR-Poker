@@ -1,0 +1,223 @@
+{
+ "tool": "pipeline/look/bench/hands_tools/band_measure.py",
+ "what": "the dark strip between skin and cloth along lines drawn from the hand onto the cuff, in px of the full frame (2720 wide)",
+ "rows": [
+  {
+   "picture": "approved H5 (a /tmp copy)",
+   "file": "/tmp/appr/H5.png",
+   "from": "440,1352",
+   "to": "530,1308",
+   "lines": 9,
+   "px on each line": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1
+   ],
+   "median px": 1.0,
+   "most px": 2,
+   "strip median rgb": [
+    140,
+    128,
+    136
+   ]
+  },
+  {
+   "picture": "pack_play rough, d1ef1630",
+   "file": "pipeline/look/bench/hands_pass28/pack_play_rough.png",
+   "from": "300,682",
+   "to": "414,613",
+   "lines": 9,
+   "px on each line": [
+    2,
+    29,
+    31,
+    1,
+    21,
+    39,
+    40,
+    33,
+    31
+   ],
+   "median px": 31.0,
+   "most px": 40,
+   "strip median rgb": [
+    29,
+    5,
+    3
+   ]
+  },
+  {
+   "picture": "pack_play rough, c4219608",
+   "file": "pipeline/look/bench/hands_pass29/pack_play_rough.png",
+   "from": "300,682",
+   "to": "414,613",
+   "lines": 9,
+   "px on each line": [
+    2,
+    2,
+    2,
+    1,
+    3,
+    0,
+    0,
+    2,
+    0
+   ],
+   "median px": 2.0,
+   "most px": 3,
+   "strip median rgb": [
+    63,
+    39,
+    53
+   ]
+  },
+  {
+   "picture": "seat rough, d1ef1630",
+   "file": "pipeline/look/bench/hands_pass28/seat_rough.png",
+   "from": "440,1074",
+   "to": "538,1021",
+   "lines": 7,
+   "px on each line": [
+    22,
+    26,
+    20,
+    32,
+    25,
+    25,
+    27
+   ],
+   "median px": 25.0,
+   "most px": 32,
+   "strip median rgb": [
+    31,
+    5,
+    3
+   ]
+  },
+  {
+   "picture": "seat rough, c4219608",
+   "file": "pipeline/look/bench/hands_pass29/seat_rough.png",
+   "from": "440,1074",
+   "to": "538,1021",
+   "lines": 7,
+   "px on each line": [
+    1,
+    2,
+    1,
+    1,
+    0,
+    0,
+    2
+   ],
+   "median px": 1.0,
+   "most px": 2,
+   "strip median rgb": [
+    48,
+    32,
+    46
+   ]
+  },
+  {
+   "picture": "pack_play film, d1ef1630",
+   "file": "pipeline/look/bench/hands_pass28/pack_play_film.png",
+   "from": "300,682",
+   "to": "414,613",
+   "lines": 9,
+   "px on each line": [
+    25,
+    29,
+    31,
+    41,
+    22,
+    38,
+    40,
+    32,
+    33
+   ],
+   "median px": 32.0,
+   "most px": 41,
+   "strip median rgb": [
+    32,
+    7,
+    4
+   ]
+  },
+  {
+   "picture": "pack_play film, c4219608",
+   "file": "pipeline/look/bench/hands_pass29/pack_play_film.png",
+   "from": "300,682",
+   "to": "414,613",
+   "lines": 9,
+   "px on each line": [
+    2,
+    1,
+    3,
+    4,
+    2,
+    2,
+    2,
+    3,
+    4
+   ],
+   "median px": 2.0,
+   "most px": 4,
+   "strip median rgb": [
+    72,
+    43,
+    48
+   ]
+  },
+  {
+   "picture": "seat film, d1ef1630",
+   "file": "pipeline/look/bench/hands_pass28/seat_film.png",
+   "from": "440,1074",
+   "to": "538,1021",
+   "lines": 7,
+   "px on each line": [
+    23,
+    26,
+    20,
+    34,
+    27,
+    27,
+    28
+   ],
+   "median px": 27.0,
+   "most px": 34,
+   "strip median rgb": [
+    32,
+    7,
+    4
+   ]
+  },
+  {
+   "picture": "seat film, c4219608",
+   "file": "pipeline/look/bench/hands_pass29/seat_film.png",
+   "from": "440,1074",
+   "to": "538,1021",
+   "lines": 7,
+   "px on each line": [
+    2,
+    3,
+    2,
+    1,
+    1,
+    2,
+    1
+   ],
+   "median px": 2.0,
+   "most px": 3,
+   "strip median rgb": [
+    75,
+    43,
+    47
+   ]
+  }
+ ]
+}

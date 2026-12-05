@@ -1,0 +1,20 @@
+BROKEN ON PURPOSE 1: src/hands/built.ts with its call of showClayWatch taken out (the hand's own case and face drawn always, as before).
+     ✓ rough: the strap's outer face, the face's middle and size, the strap's width and middle line 62ms
+     ✓ film: the strap's outer face, the face's middle and size, the strap's width and middle line 43ms
+     ✓ rough, at rest: every point of the face stands where the seat says, within 0.2 mm 32ms
+     ✓ rough, the watch raised: every point of the face stands where the seat says, within 0.2 mm 18ms
+     ✓ rough, turned over and lifted: every point of the face stands where the seat says, within 0.2 mm 17ms
+     ✓ film, at rest: every point of the face stands where the seat says, within 0.2 mm 45ms
+     ✓ film, the watch raised: every point of the face stands where the seat says, within 0.2 mm 27ms
+     ✓ film, turned over and lifted: every point of the face stands where the seat says, within 0.2 mm 38ms
+     ✓ the page's watch is drawn while the watch is up or the help is open 1ms
+     × rough: built.ts leaves the case and the face out with the watch up or the help open, keeps the strap, and brings them back 50ms
+     × film: built.ts leaves the case and the face out with the watch up or the help open, keeps the strap, and brings them back 163ms
+     ✓ a hand with no watch is left as it is 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/hands.one-watch.test.ts > while the page draws its watch the hand's own case and face are not drawn > rough: built.ts leaves the case and the face out with the watch up or the help open, keeps the strap, and br
+AssertionError: case triangles drawn, watchUp true, helpOpen false: expected 324 to be +0 // Object.is equality
+ FAIL   unit  tests/hands.one-watch.test.ts > while the page draws its watch the hand's own case and face are not drawn > film: built.ts leaves the case and the face out with the watch up or the help open, keeps the strap, and bri
+AssertionError: case triangles drawn, watchUp true, helpOpen false: expected 492 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)

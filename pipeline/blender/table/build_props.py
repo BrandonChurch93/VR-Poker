@@ -1726,7 +1726,7 @@ def main() -> None:
         # Whiskey bottle roughness & normal (clear glossy glass 0.05 + matte paper label 0.88 at u in [0.63..0.87] = +Z seat side with u_flip=True, v in [0.15..0.54])
         uu_w, vv_w = ptex._grid(ts)
         wb_lbl = (uu_w >= 0.63) & (uu_w <= 0.87) & (vv_w >= 0.15) & (vv_w <= 0.54)
-        wb_cap = vv_w >= 0.80
+        wb_cap = (vv_w >= 0.79) & (vv_w <= 0.865)  # the dark band alone; the threads above it are glass
         wb_rough = np.full((ts, ts), 0.05, dtype=np.float32)
         wb_rough[wb_lbl] = 0.88
         wb_rough[wb_cap] = 0.42

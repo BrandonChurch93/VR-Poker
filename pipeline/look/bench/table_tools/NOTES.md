@@ -376,3 +376,21 @@ every order of the menu alone on each table (1,080 orders):
   60, camera 17, extinguisher 17).
 - with the rule and the lists remade: 6,054 clear places, 0 lifted, 0 over 0.15 m; the highest taken arc
   0.094 m; 116 orders by the floor (the 94, and peanuts 7, firecrackers 7, clippers 8).
+
+The clear things (pass 24; B522 6, place 3). One drawing each, `transmission` 0 on both tiers, no new draw:
+the glass and the whiskey are drawn by their own materials' shaders in src/scenes/table/draw.ts
+(`GLASS_LOOK`, `WHISKEY_LOOK`; the numbers are this unit's choices, set by eye on V1 at 1280x720 and read
+again at 2720x1530).
+- Why not alpha alone: three.js's blending lays a pale veil of the glass's paint over what is behind, and a
+  wall that turns from the eye is as pale as one that faces it. V1's glass is dark at its outline, has a
+  bright line just inside it, and is its own colour over what is behind (amber bottle, grey ashtray).
+- The lamp's light on this table is strong enough that any paint over about 0.3 of white draws as white.
+  So the whiskey's numbers are multiples of its own painted colour and stay under 1.25; the first try with
+  plain colours drew one flat orange (MEASURED: 239, 162, 79 through the middle).
+- The whiskey's side that is turned from the lamp was near black with the light on its skin (MEASURED 116,
+  51, 23 against V1's 146, 87, 46 below the label); its light is taken as on a level top, `through` 0.8.
+- Rough tier, `node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough`, MEASURED on f6610afe:
+  the table 53 draws (24 in the lamp's shadow pass) and 57,556 triangles, as before the pass in draws
+  (57,708 triangles before: the props file's glass changed by 152). Its share is 20 and 45,000 (B371, 5).
+- A second glass with an orange column stands at Vince's and Donnie's places in room.v1: the men's own
+  (B510 takes it away); the pink sheet on it is not the table's whiskey.

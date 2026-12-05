@@ -1191,3 +1191,36 @@ The lead's B540 (1:55 AM MT): the sixth whole test is taken as measured; neither
 
 - The 583 stacks with a step over 60 mm are all moves of 30 to 32 ticks: 350 in `pull in the pot`, 147 in `gather the cards`, 71 while the man idles, 15 others. Largest: `stack.You.13`, seed 9, tick 111,140.
 - B528 (6), the UNKNOWN named: a stack that moves in one tick (105: Sal's 44, Vince's 39, the player's 19, Donnie's 3) moves 6.0 or 12.0 mm and no further, table to table; no stack crosses the table in one tick. My reading, not traced in the table's source: a stack settling when its neighbour is taken. The keys' 37 one-tick moves are 6.0 mm each.
+
+## Dec 5, 2:55 AM to 3:22 AM MT: six takes before the seventh whole test
+
+**Rulings (the lead).** B570: the bias round taken as measured, the bias stands; the magenta edge on the hair goes to the light's owner from the lead; Donnie's 4-draw rough file is taken after the faces' laugh, with his draws and triangles by `drawlines.mjs` before and after. B576: the sound's hold lifts for a tip without A6.18 (`ad0ea2f7` itself is not taken; the next named tip is taken on its naming, then the night's length in ticks for seeds 2, 5, 9 before and after and the probe once); the seventh whole test starts when the smoke's renders end, alone on the machine, on the tip as it then stands; Sal's scene's builder is `/root/sal_scene_m194`.
+
+| Take | Named commit | Merge on the join | The builder's numbers on its merge with the join (STATED) | By the joiner (MEASURED) |
+|---|---|---|---|---|
+| The table's pass 24 (the clear things) | `50624161` | `07656965` | tsc 0; dealjoin 5 of 5 84.7 s; economy-stress 4 of 4 100.9 s; playthrough 5 of 5 47.0 s (on `e41568b2`) | tsc 0 alone and merged; 0 conflicts; `10d0e034` not an ancestor; all files the table's own |
+| The faces' laugh | `36cf310e` (of `1bb006ec`) | `01fa3a1c` | tsc 0; 85.6 s, 102.0 s, 46.6 s, 14 of 14 (on `753f8074`) | tsc 0 alone and merged; 0 conflicts; `faces.laugh` 4 of 4. Outside `src/faces/`: `src/scenes/sal/built/man.ts`, `src/scenes/donnie/built/man.ts` (7 lines each); owners told |
+| The light's eyes' point | `142ddddb` | `fff96166` | tsc 0; `world.eyespoint` 4 of 4; `world.lights` 6 of 6; 47.3 s, 86.2 s, 101.1 s (cut from `753f8074`) | tsc 0 alone and merged; 0 conflicts; `shadowBias` still -0.0002; the two world tests 10 of 10 |
+| Donnie's rough head, 4 draws | the file of `f165a587` only (sha256 `7c3a056a…`, 2,668,168 bytes) | commit `436d5adf` | tsc 0; 88 s, 104 s, 49 s; `join.heads` 2 of 2 96 s; `join.portraits` 4 of 4 (on `07656965`) | tsc 0; the film file unchanged (`11897f75…`) |
+| The hands' pass 29 and one watch | `39592203` (`c4219608`, `38c28c95`) | `b6795e97` | tsc 0; `vitest run hands` 37 files 344 tests; 86.8 s, 102.8 s, 47.5 s (on `fff96166`) | tsc 0 alone and merged; 0 conflicts; all files the hands' own |
+| Vince's laugh line | `c71a95fc` | `22f62790` | tsc 0; `faces.laugh` 4 of 4; 99.9 s, 119.3 s, 58.5 s, a clip drawing beside (on `fff96166`) | tsc 0 alone and merged; one file, `src/scenes/vince/built/man.ts` |
+
+**Donnie on the rough tier, `drawlines.mjs --tier rough`** (MEASURED; `hand.before-draw` frame 33, 1280x720):
+
+| | Before (`fff96166`) | After (`436d5adf`) | His share |
+|---|---|---|---|
+| Donnie, whole | 17 draws, 25,104 triangles | 10 draws, 24,088 triangles | 12 draws, 25,000 |
+| His head group | 11 draws, 14,883 triangles | 4 draws, 13,867 triangles | 4 draws, 14,000 |
+| The whole frame | 136 draws, 210,732 triangles | 129 draws, 209,716 triangles | 100 draws, 200,000 |
+
+- After, still over their share on the rough tier: the room 22 of 20 draws and 44,410 of 40,000 triangles; the table 53 of 20 draws and 57,556 of 45,000; Sal 13 of 12 and 28,724 of 25,000; the shop 12 of 10 draws; the whole frame. Within: Vince 10 of 12 and 24,064; Donnie; the hands 5 of 6 and 29,826 of 30,000; the smoke 4 of 4. The tool exits 1.
+- STATED by Donnie's head builder: the rough head's skin material is named `donnie_clay_head`, which `src/scenes/donnie/built/wear.ts` does not list in KEPT, so `wearWorld` leaves it as the file has it. Not measured by me.
+
+**Not taken.** The sound's `ad0ea2f7` (B576 2: A6.18 is in its list). The depth head (newest named `d9d43773`; B508). The words' `4f0fcf64` (B550).
+
+## Dec 5, 3:22 AM to 3:27 AM MT: the sound taken; the seventh whole test started
+
+- **The sound** (B576 2): `2694a919` (agent/pipeline-sound), named at 3:24 AM MT, is on the join as merge `64089422`. STATED by its owner: tsc 0; its 69 files that read the sound's files, 940 tests, 0 failed, 264.6 s; on a merge with `fff96166` tsc 0, dealjoin 86 s, economy-stress 101 s, playthrough 48 s, 14 of 14; the whole test was not run on this tip (its last whole test, 0 failed, is on `ad0ea2f7`). MEASURED by the joiner: tsc 0 alone and merged; 0 conflicts; 908 files (349 `public/audio/`, 366 `audio/voice`, 94 `audio/records`, 34 `pipeline/sound`, 24 `audio/trials`, 4 `src/sound`, 19 tests, 2 tools); `A6.18.ogg` not in the tree, `A6.12.ogg` in it; no file over 10 MB under `public/` or `audio/`; `public/audio/` 70 MB on disk; `npm run sound:played` 88 rows, 19 played, 69 planned, 0 UNKNOWN, `src/sound/PLAYED.md` unchanged. `00563cd9` was not on the join before, so the merge brings the sound's whole branch since its base, and with it from `main` `90610a28`: `kit/CLOCK.json`, `kit/PROGRESS.md`, 10 files under `kit/notes/`. Outside the sound's folders also `tools/talkreview.mjs`, `tools/lib/audiochecks.mjs`. No sound row of the register is changed.
+- **Held**: the table's `5345c025` (the reader of hand steps; named 3:23 AM MT with B446's numbers on `fff96166`), because B528 (5) has the men's and the table's commits taken together and the men's is not named. Asked the lead in one line.
+- **The smoke three ways** (B449 3), film, `room.v1`, `hand.before-draw` frame 33, 16 samples, lamp on (read from the page's state in each record): `smoke3_join_film.png` from `f059374f` (852.4 s), `smoke3_trial_film.png` from `f059374f+changes` (855.0 s; the two changed keys: `smoke.sheet.density` 0.058 to 0.03, `smoke.sheet.wisp` 0.52 to 0.6, the light builder's values at `7fef7e24`; not committed), `smoke3_none_film.png` from `f059374f` (416.5 s, the smoke's shapes left out by their layers). The row and the lumas are made after the whole test.
+- **The seventh whole test** started at 3:26:02 AM MT on `64089422`, `npm test`, alone on the machine, clean tree.
