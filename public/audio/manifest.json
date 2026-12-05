@@ -6696,6 +6696,49 @@
     ]
    }
   },
+  "A10.20": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A10.20",
+     "seconds": 2.74,
+     "loop": null,
+     "lufs": -19.9,
+     "peakDb": -4.7,
+     "index": 0,
+     "id": "A10.20",
+     "take": 1,
+     "source": "audio/voice/cuts/A10.20.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 2.62
+    },
+    "firstWordAfterSound": 0.181,
+    "words": [
+     {
+      "w": "I'm",
+      "start": 0.201,
+      "end": 0.322
+     },
+     {
+      "w": "rich",
+      "start": 0.604,
+      "end": 0.967
+     },
+     {
+      "w": "temporarily.",
+      "start": 1.733,
+      "end": 2.498
+     }
+    ]
+   }
+  },
   "A10.38": {
    "kind": "line",
    "pieces": [
@@ -12204,6 +12247,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"'em.\" (score 0, at 2.178 to 2.218 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+   ]
+  },
+  {
+   "row": "A10.20",
+   "id": "A10.20",
+   "piece": "A10.20",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I'm\" starts at 0.201 s, the file sounds from 0.02 s, 0.181 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -38746,6 +38798,101 @@
       "timing": "public/audio/mp3/voice/A10.18.json"
      }
     }
+   },
+   {
+    "id": "A10.20",
+    "piece": "A10.20",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/A10.20.wav",
+    "gainDb": 0,
+    "seconds": 2.74,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 2.62
+     },
+     "firstWordAfterSound": 0.181,
+     "movedBy": {
+      "start": {
+       "w": "I'm",
+       "by": 0.121,
+       "timing": 0.08,
+       "tool": 0.201
+      },
+      "end": {
+       "w": "temporarily.",
+       "by": 0.098,
+       "timing": 2.4,
+       "tool": 2.498
+      }
+     },
+     "words": [
+      {
+       "w": "I'm",
+       "start": 0.201,
+       "end": 0.322
+      },
+      {
+       "w": "rich",
+       "start": 0.604,
+       "end": 0.967
+      },
+      {
+       "w": "temporarily.",
+       "start": 1.733,
+       "end": 2.498
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A10.20.ogg",
+      "bytes": 24823,
+      "sha256": "f79bff7ae5393788",
+      "seconds": 2.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 131520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.740 s on disk against 2.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.7 dB against -4.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19.9,
+      "timing": "public/audio/opus/voice/A10.20.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A10.20.mp3",
+      "bytes": 22484,
+      "sha256": "04ab3e5476f2fb63",
+      "seconds": 2.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 131520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.740 s on disk against 2.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -4.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.8,
+      "timing": "public/audio/mp3/voice/A10.20.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I'm\" starts at 0.201 s, the file sounds from 0.02 s, 0.181 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A10.38",

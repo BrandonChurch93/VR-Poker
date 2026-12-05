@@ -19230,6 +19230,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:57 AM MT",
    "file": "out/work/sound/rest-cuts/B10.01.take1/B10.01.wav"
+  },
+  "c9532f895420d98bcc7ff5e3f98ca3605f02b539baef557ab335a8c33398a794:small.en": {
+   "text": "I'm rich, temporarily.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.924
+    },
+    {
+     "w": "rich,",
+     "start": 0.6,
+     "end": 0.88,
+     "p": 0.945
+    },
+    {
+     "w": "temporarily.",
+     "start": 1.6,
+     "end": 2.22,
+     "p": 0.985
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:58 AM MT",
+   "file": "audio/voice/source/A10.20.take1.wav"
+  },
+  "0db1646613cfb6ae5444de87a6cb6e0b646076bdd000e154fba7f0f1bed30652:small.en": {
+   "text": "I'm rich, temporarily.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.919
+    },
+    {
+     "w": "rich,",
+     "start": 0.6,
+     "end": 0.88,
+     "p": 0.94
+    },
+    {
+     "w": "temporarily.",
+     "start": 1.66,
+     "end": 2.22,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:58 AM MT",
+   "file": "out/work/sound/rest-cuts/A10.20.take1/A10.20.wav"
   }
  },
  "rows": {
@@ -25795,6 +25847,48 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:57 AM MT"
+  },
+  "A10.20": {
+   "id": "A10.20",
+   "piece": "rest9",
+   "take": "A10.20.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I'm rich — temporarily.",
+   "cut": {
+    "file": "audio/voice/source/A10.20.take1.wav",
+    "start": 0,
+    "end": 2.74
+   },
+   "sha256": "0db1646613cfb6ae",
+   "first": {
+    "model": "small.en",
+    "heard": "I'm rich, temporarily.",
+    "pass": true,
+    "want": [
+     "im",
+     "rich",
+     "temporarily"
+    ],
+    "got": [
+     "im",
+     "rich",
+     "temporarily"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:58 AM MT"
   }
  }
 }
