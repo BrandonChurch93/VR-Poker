@@ -199,4 +199,34 @@ describe("ui.words rough-tier draw and shadow budget (B373, B384)", () => {
     expect(stats.meshes.some((m) => m.name === "ui.help")).toBe(true);
     expect(stats.meshes.some((m) => m.name === "ui.watch.dial")).toBe(true);
   });
+
+  it("B779 Road B: Sampler allocates only msaaSample on rough (no sample or sum) and releases all targets on headset start", async () => {
+    const { Sampler } = await import("../src/core/sampler");
+    const fakeRenderer = {
+      getContext: () => ({ getExtension: () => ({}) }),
+      capabilities: { maxSamples: 4 },
+      autoClear: true,
+      toneMapping: THREE.NoToneMapping,
+      setRenderTarget: () => {},
+      setClearColor: () => {},
+      clear: () => {},
+      render: () => {},
+    } as unknown as THREE.WebGLRenderer;
+    const sampler = new Sampler(fakeRenderer);
+    expect(sampler.targetState()).toEqual({ sample: false, msaaSample: false, sum: false });
+    sampler.setSize(1280, 720);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.05, 50);
+    const grade = { exposure: 1, gain: [1, 1, 1] as [number, number, number], lift: [0, 0, 0] as [number, number, number], saturation: 1, toneCurve: "aces" as const };
+    // Rough 4-sample frame: only msaaSample is allocated; sample and sum stay unallocated.
+    sampler.render({ scene, camera, samples: 1, msaaSamples: 4, grade });
+    expect(sampler.targetState()).toEqual({ sample: false, msaaSample: true, sum: false });
+    // Headset session start: all sampler targets are released.
+    sampler.releaseTargets();
+    expect(sampler.targetState()).toEqual({ sample: false, msaaSample: false, sum: false });
+    // Film frame: sample + sum allocated; msaaSample stays unallocated.
+    sampler.render({ scene, camera, samples: 2, msaaSamples: 0, grade });
+    expect(sampler.targetState()).toEqual({ sample: true, msaaSample: false, sum: true });
+    sampler.dispose();
+  });
 });
