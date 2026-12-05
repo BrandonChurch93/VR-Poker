@@ -55427,6 +55427,94 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:32 AM MT",
    "file": "out/work/sound/rest-cuts/C1.07.take1/C1.07.wav"
+  },
+  "b55fc53a4042ac146534f57bef528c90f498eef12f0659ab1626446f49506fd1:small.en": {
+   "text": "It's a lamp, not a toy.",
+   "words": [
+    {
+     "w": "It's",
+     "start": 0,
+     "end": 0.9,
+     "p": 0.724
+    },
+    {
+     "w": "a",
+     "start": 0.9,
+     "end": 1.02,
+     "p": 0.991
+    },
+    {
+     "w": "lamp,",
+     "start": 1.02,
+     "end": 1.5,
+     "p": 0.951
+    },
+    {
+     "w": "not",
+     "start": 1.76,
+     "end": 2.04,
+     "p": 0.994
+    },
+    {
+     "w": "a",
+     "start": 2.04,
+     "end": 2.2,
+     "p": 0.996
+    },
+    {
+     "w": "toy.",
+     "start": 2.2,
+     "end": 2.56,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:33 AM MT",
+   "file": "audio/voice/source/C8.07.take1.wav"
+  },
+  "eaa6e31b7341bf286756ac797c98a63d4e44d05f79c28acd0250ade6d4794e5f:small.en": {
+   "text": "It's a lamp, not a toy.",
+   "words": [
+    {
+     "w": "It's",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.769
+    },
+    {
+     "w": "a",
+     "start": 0.86,
+     "end": 0.98,
+     "p": 0.992
+    },
+    {
+     "w": "lamp,",
+     "start": 0.98,
+     "end": 1.44,
+     "p": 0.941
+    },
+    {
+     "w": "not",
+     "start": 1.72,
+     "end": 1.98,
+     "p": 0.995
+    },
+    {
+     "w": "a",
+     "start": 1.98,
+     "end": 2.14,
+     "p": 0.997
+    },
+    {
+     "w": "toy.",
+     "start": 2.14,
+     "end": 2.52,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:33 AM MT",
+   "file": "out/work/sound/rest-cuts/C8.07.take1/C8.07.wav"
   }
  },
  "rows": {
@@ -77316,6 +77404,54 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:32 AM MT"
+  },
+  "C8.07": {
+   "id": "C8.07",
+   "piece": "rest9",
+   "take": "C8.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "It's a lamp, not a toy.",
+   "cut": {
+    "file": "audio/voice/source/C8.07.take1.wav",
+    "start": 0.05,
+    "end": 2.89
+   },
+   "sha256": "eaa6e31b7341bf28",
+   "first": {
+    "model": "small.en",
+    "heard": "It's a lamp, not a toy.",
+    "pass": true,
+    "want": [
+     "its",
+     "a",
+     "lamp",
+     "not",
+     "a",
+     "toy"
+    ],
+    "got": [
+     "its",
+     "a",
+     "lamp",
+     "not",
+     "a",
+     "toy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:33 AM MT"
   }
  }
 }

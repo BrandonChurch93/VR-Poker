@@ -14670,6 +14670,64 @@
     ]
    }
   },
+  "C8.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C8.07",
+     "seconds": 2.84,
+     "loop": null,
+     "lufs": -20.4,
+     "peakDb": -1.4,
+     "index": 0,
+     "id": "C8.07",
+     "take": 1,
+     "source": "audio/voice/cuts/C8.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 2.72
+    },
+    "firstWordAfterSound": 0.667,
+    "words": [
+     {
+      "w": "It's",
+      "start": 0.697,
+      "end": 0.83
+     },
+     {
+      "w": "a",
+      "start": 0.91,
+      "end": 0.99
+     },
+     {
+      "w": "lamp,",
+      "start": 1.07,
+      "end": 1.55
+     },
+     {
+      "w": "not",
+      "start": 1.87,
+      "end": 1.95
+     },
+     {
+      "w": "a",
+      "start": 2.03,
+      "end": 2.11
+     },
+     {
+      "w": "toy.",
+      "start": 2.19,
+      "end": 2.67
+     }
+    ]
+   }
+  },
   "C8.r01": {
    "kind": "line",
    "pieces": [
@@ -29170,6 +29228,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Seven,\" starts at 0.161 s, the file sounds from 0.01 s, 0.151 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C8.07",
+   "id": "C8.07",
+   "piece": "C8.07",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"It's\" starts at 0.697 s, the file sounds from 0.03 s, 0.667 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -71246,6 +71313,102 @@
       "timing": "public/audio/mp3/voice/C8.05.json"
      }
     }
+   },
+   {
+    "id": "C8.07",
+    "piece": "C8.07",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C8.07.wav",
+    "gainDb": 0,
+    "seconds": 2.84,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.72
+     },
+     "firstWordAfterSound": 0.667,
+     "words": [
+      {
+       "w": "It's",
+       "start": 0.697,
+       "end": 0.83
+      },
+      {
+       "w": "a",
+       "start": 0.91,
+       "end": 0.99
+      },
+      {
+       "w": "lamp,",
+       "start": 1.07,
+       "end": 1.55
+      },
+      {
+       "w": "not",
+       "start": 1.87,
+       "end": 1.95
+      },
+      {
+       "w": "a",
+       "start": 2.03,
+       "end": 2.11
+      },
+      {
+       "w": "toy.",
+       "start": 2.19,
+       "end": 2.67
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C8.07.ogg",
+      "bytes": 24863,
+      "sha256": "55a0cc3c2e189a66",
+      "seconds": 2.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 136320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.840 s on disk against 2.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.4,
+      "timing": "public/audio/opus/voice/C8.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C8.07.mp3",
+      "bytes": 23252,
+      "sha256": "8d9e1917b8abe9f0",
+      "seconds": 2.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 136320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.840 s on disk against 2.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -1.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.7,
+      "timing": "public/audio/mp3/voice/C8.07.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"It's\" starts at 0.697 s, the file sounds from 0.03 s, 0.667 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "C8.r01",
