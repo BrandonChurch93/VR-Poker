@@ -64,12 +64,15 @@ import salGlass from "../sal/built/glass.json";
 import { joinFromDisk as joinSalFromDisk, parseGlb } from "../sal/built/testing";
 import { SAL } from "../sal/character";
 import { system as tableSystem } from "../table";
+import { kindOf } from "../table/kinds";
 import { TABLE } from "../table/layout";
 import { builtState as builtVinceState, builtVince } from "../vince/built";
 import vinceGlass from "../vince/built/glass.json";
 import { joinVince } from "../vince/built/man";
 import { VINCE } from "../vince/character";
+import type { Head } from "../../faces/head";
 import { FACE_AWAY_DEGREES, FACE_BACK_DEGREES, faceToSeat, SEAT_HEAD_BOX, SEAT_HEAD_PLACES } from "./holds";
+import { LIPS_BY_ROLL, type Lips, type LipShapes, lipsReaderOf, throughLipsMm } from "./holds.tool";
 
 export const JUMP_MM = 5;
 export const JUMP_DEG = 1;
@@ -191,7 +194,16 @@ const sceneOf = async (): Promise<{ root: THREE.Group; draw(world: Readonly<Worl
   };
 };
 
+/**
+ * The tick of a sip at which the glass's rim stood nearest the point between the man's lips, read in the night at
+ * every tick the glass is carried (the lead's B1006 (1)): for a man whose file names no lips' step (Sal). `mm`: the
+ * rim's circle to that point, as `rimToLipsLeastMm` of holds.tool.ts; `throughMm`: the rim's farthest point through
+ * the lips (over 0: through; under 0: in front; null: no rim point within the lips' width and height).
+ */
+interface SipNear { mm: number; throughMm: number | null; tick: number; step: number; tilt: number; gapMm: number | null; none: boolean; fill: number }
 interface Sip {
+  /** Where the rim stood nearest the lips in this sip; null where no reader of his lips was made or the glass was not carried. */
+  near: SipNear | null;
   name: string;
   since: number;
   lifted: boolean;
@@ -285,10 +297,105 @@ const closeRun = (holdKey: string, key: string): void => {
 };
 /** A pad against the table's own solid (the lead's B954 (3)): the table is a drum about the world's middle line, TABLE.radius out, its top the felt to TABLE.feltRadius and the rail's top (TABLE.railRise higher) beyond. */
 interface WoodPad { mm: number; x: number; z: number; overFeltMm: number; fromCentreMm: number; finger: string; seed: number; tick: number; name: string; step: number }
-interface WoodRow { ticks: number; inWood: number; worst: WoodPad | null; lowest: WoodPad | null; lowOutside: number }
+interface WoodRow { ticks: number; inWood: number; worst: WoodPad | null; lowest: WoodPad | null; lowOutside: number; drawnIn: number; drawnWorst: DrawnPad | null; drawnUnder: number; drawnOff: number }
 const woodRows = new Map<string, WoodRow>();
+/** The readers of the lips of the men whose sips name no lips' step (filled where the night is walked). */
+const nightLips: Partial<Record<Man, { read: () => Lips; by: string; points: number }>> = {};
 /** A pad counts as in the table's solid when it is more than this under the table's top there, inside the outer edge (mm). */
 const WOOD_INSIDE_MM = 2;
+/**
+ * THE TABLE AS DRAWN (the lead's B1006 (2)): public/models/table/table.<tier>.glb, which the table's draw loads with
+ * no turn and no shift of its own (STATED by the table's builder: the file's metres are the world's). Its top at a
+ * place x, z: the highest point of the meshes `table.felt` and `table.rail` over that place; its underside: the
+ * lowest point of those two and of `table.table` there. Read once into a grid of DRAWN_CELL_M cells by laying
+ * every triangle of those meshes down on it (a cell takes a triangle whose flat shape holds the cell's middle).
+ */
+const DRAWN_CELL_M = 0.002;
+const DRAWN_HALF_M = 0.8;
+interface DrawnTable { n: number; top: Float32Array; low: Float32Array; rail: Uint8Array; file: string; cells: number; railCells: number; feltTop: [number, number]; railTop: [number, number] }
+interface DrawnPad extends WoodPad { topOverFeltMm: number; thickMm: number; on: "felt" | "rail" }
+const drawnCell = (d: DrawnTable, x: number, z: number): number => {
+  const i = Math.floor((x + DRAWN_HALF_M) / DRAWN_CELL_M);
+  const k = Math.floor((z + DRAWN_HALF_M) / DRAWN_CELL_M);
+  return i < 0 || k < 0 || i >= d.n || k >= d.n ? -1 : k * d.n + i;
+};
+const drawnTableOf = async (): Promise<DrawnTable> => {
+  const file = join(repo, "public", "models", "table", `table.${tier}.glb`);
+  const glb = await parseGlb(file);
+  glb.scene.updateMatrixWorld(true);
+  const n = Math.round((2 * DRAWN_HALF_M) / DRAWN_CELL_M);
+  const top = new Float32Array(n * n).fill(-Infinity);
+  const low = new Float32Array(n * n).fill(Infinity);
+  const rail = new Uint8Array(n * n);
+  const partOf = (o: THREE.Object3D | null): "felt" | "rail" | "body" | null => {
+    for (let at = o; at; at = at.parent) {
+      // The loader strips the dots of a node's name (`table.felt` arrives as `tablefelt`). The exact three names:
+      // `table.rail.tape`, `table.side-table`, `table.side-crate`, `table.chairs` and `table.the-line` are not read.
+      const name = at.name.replace(/\./g, "");
+      if (name === "tablefelt") return "felt";
+      if (name === "tablerail") return "rail";
+      if (name === "tabletable") return "body";
+    }
+    return null;
+  };
+  const found = new Set<string>();
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  const c = new THREE.Vector3();
+  glb.scene.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const part = partOf(mesh);
+    if (!part) return;
+    found.add(part);
+    const at = mesh.geometry.attributes.position!;
+    const index = mesh.geometry.index;
+    const count = index ? index.count : at.count;
+    for (let t = 0; t + 2 < count; t += 3) {
+      a.fromBufferAttribute(at, index ? index.getX(t) : t).applyMatrix4(mesh.matrixWorld);
+      b.fromBufferAttribute(at, index ? index.getX(t + 1) : t + 1).applyMatrix4(mesh.matrixWorld);
+      c.fromBufferAttribute(at, index ? index.getX(t + 2) : t + 2).applyMatrix4(mesh.matrixWorld);
+      const det = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z);
+      if (Math.abs(det) < 1e-12) continue;
+      const i0 = Math.max(0, Math.floor((Math.min(a.x, b.x, c.x) + DRAWN_HALF_M) / DRAWN_CELL_M));
+      const i1 = Math.min(n - 1, Math.floor((Math.max(a.x, b.x, c.x) + DRAWN_HALF_M) / DRAWN_CELL_M));
+      const k0 = Math.max(0, Math.floor((Math.min(a.z, b.z, c.z) + DRAWN_HALF_M) / DRAWN_CELL_M));
+      const k1 = Math.min(n - 1, Math.floor((Math.max(a.z, b.z, c.z) + DRAWN_HALF_M) / DRAWN_CELL_M));
+      for (let k = k0; k <= k1; k++) {
+        const z = (k + 0.5) * DRAWN_CELL_M - DRAWN_HALF_M;
+        for (let i = i0; i <= i1; i++) {
+          const x = (i + 0.5) * DRAWN_CELL_M - DRAWN_HALF_M;
+          const wa = ((b.z - c.z) * (x - c.x) + (c.x - b.x) * (z - c.z)) / det;
+          const wb = ((c.z - a.z) * (x - c.x) + (a.x - c.x) * (z - c.z)) / det;
+          const wc = 1 - wa - wb;
+          if (wa < -1e-9 || wb < -1e-9 || wc < -1e-9) continue;
+          const y = wa * a.y + wb * b.y + wc * c.y;
+          const cell = k * n + i;
+          if (y < low[cell]!) low[cell] = y;
+          if (part !== "body" && y > top[cell]!) {
+            top[cell] = y;
+            rail[cell] = part === "rail" ? 1 : 0;
+          }
+        }
+      }
+    }
+  });
+  for (const part of ["felt", "rail", "body"]) if (!found.has(part)) throw new Error(`${file} holds no mesh named table.${part === "body" ? "table" : part}`);
+  let cells = 0;
+  let railCells = 0;
+  const feltTop: [number, number] = [Infinity, -Infinity];
+  const railTop: [number, number] = [Infinity, -Infinity];
+  for (let cell = 0; cell < n * n; cell++) {
+    if (top[cell]! === -Infinity) continue;
+    cells += 1;
+    const span = rail[cell] ? railTop : feltTop;
+    if (rail[cell]) railCells += 1;
+    span[0] = Math.min(span[0], top[cell]!);
+    span[1] = Math.max(span[1], top[cell]!);
+  }
+  return { n, top, low, rail, file: `public/models/table/table.${tier}.glb`, cells, railCells, feltTop, railTop };
+};
+const drawnTable = reach ? await drawnTableOf() : null;
 interface ReachRow { ticks: number; inside: number; over: number; overStack: number; worst: ReachWorst | null; box: number[] | null; still: number; stillBox: number[] | null }
 const reachRowsOut = new Map<string, ReachRow>();
 const reachPerfOut = new Map<string, ReachRow>();
@@ -297,6 +404,29 @@ try {
   const every = scene.root.getObjectByName("every glass") as THREE.InstancedMesh | undefined;
   if (!every) throw new Error("the table drew no mesh named `every glass`");
   const hold = Object.fromEntries(MEN.map((m) => [m, scene.man[m].body.holds[GLASS[m].hand]])) as Record<Man, THREE.Object3D>;
+  // THE RIM AGAINST THE LIPS IN THE NIGHT (the lead's B1006 (1)), for a man whose sips name no lips' step in
+  // holds.measured.json (Sal: `npm run men:holds` measures Vince and Donnie alone). At every tick his glass is
+  // carried in a sip the rim is read against the point between his lips as they are drawn at that tick; the
+  // tick it is nearest stands for the lips' step. His lips: by the roll shapes where his head carries them, as
+  // for Vince and Donnie; else by the shapes that lift the upper lip and lower the lower one (Sal's rough head).
+  const glassKind = kindOf("glass");
+  const rimR = glassKind.size[0] / 2;
+  const rimH = glassKind.size[1] / 2;
+  const rimPts = Array.from({ length: 360 }, (_, k) => new THREE.Vector3(rimR * Math.cos((k * Math.PI) / 180), rimH, rimR * Math.sin((k * Math.PI) / 180)));
+  const LIPS_BY_UPDOWN: LipShapes = { upper: ["mouthUpperUpLeft", "mouthUpperUpRight"], lower: ["mouthLowerDownLeft", "mouthLowerDownRight"] };
+  for (const m of men) {
+    if (Object.keys(GLASS[m].performances).some((name) => rowFor(m, name)?.lips !== null)) continue;
+    const head = (scene.man[m] as unknown as { head?: Head | null }).head;
+    if (!head) continue;
+    const hasRoll = head.skins.some((sk) => sk.at.mouthRollUpper !== undefined && sk.at.mouthRollLower !== undefined);
+    const read = lipsReaderOf(head, hasRoll ? LIPS_BY_ROLL : LIPS_BY_UPDOWN);
+    scene.root.updateMatrixWorld(true);
+    nightLips[m] = { read, by: hasRoll ? "the roll shapes (mouthRollUpper, mouthRollLower)" : "the shapes mouthUpperUpLeft/Right and mouthLowerDownLeft/Right (his head carries no roll shapes)", points: read().points.length };
+  }
+  const GM = new THREE.Matrix4();
+  const GI = new THREE.Matrix4();
+  const ONE = new THREE.Vector3(1, 1, 1);
+  const mouthV = new THREE.Vector3();
   const everyCard = scene.root.getObjectByName("every card") as THREE.InstancedMesh | undefined;
   if (!everyCard) throw new Error("the table drew no mesh named `every card`");
   const C = new THREE.Matrix4();
@@ -436,6 +566,11 @@ try {
         let woodPad: WoodPad | null = null;
         let lowPad: WoodPad | null = null;
         let lowOut = false;
+        // Against the table as drawn: the deepest pad under its top and over its underside; a pad under its underside; a pad over no part of its top and lower than the rules' felt.
+        let drawnDeep = 0;
+        let drawnPad: DrawnPad | null = null;
+        let drawnUnder = false;
+        let drawnOff = false;
         let deepest = 0;
         let deepestStack = 0;
         let found: ReachWorst | null = null;
@@ -456,6 +591,17 @@ try {
                     woodPad = pad(under * 1000);
                   }
                 } else if (rv.y < TABLE.feltY) lowOut = true;
+                if (drawnTable) {
+                  const cell = drawnCell(drawnTable, rv.x, rv.z);
+                  const top = cell < 0 ? -Infinity : drawnTable.top[cell]!;
+                  if (top === -Infinity) {
+                    if (rv.y < TABLE.feltY) drawnOff = true;
+                  } else if (rv.y < drawnTable.low[cell]!) drawnUnder = true;
+                  else if (top - rv.y > drawnDeep) {
+                    drawnDeep = top - rv.y;
+                    drawnPad = { ...pad(drawnDeep * 1000), topOverFeltMm: (top - TABLE.feltY) * 1000, thickMm: (top - drawnTable.low[cell]!) * 1000, on: drawnTable.rail[cell] ? "rail" : "felt" };
+                  }
+                }
               }
               if (rv.y - TABLE.feltY < 0.25) {
                 box[0] = Math.min(box[0]!, rv.x);
@@ -525,10 +671,15 @@ try {
         }
         if (atRest) {
           let wood = woodRows.get(keys[0]!);
-          if (!wood) woodRows.set(keys[0]!, (wood = { ticks: 0, inWood: 0, worst: null, lowest: null, lowOutside: 0 }));
+          if (!wood) woodRows.set(keys[0]!, (wood = { ticks: 0, inWood: 0, worst: null, lowest: null, lowOutside: 0, drawnIn: 0, drawnWorst: null, drawnUnder: 0, drawnOff: 0 }));
           wood.ticks += 1;
           if (woodDeep * 1000 > WOOD_INSIDE_MM) wood.inWood += 1;
           if (lowOut) wood.lowOutside += 1;
+          if (drawnDeep * 1000 > WOOD_INSIDE_MM) wood.drawnIn += 1;
+          if (drawnUnder) wood.drawnUnder += 1;
+          if (drawnOff) wood.drawnOff += 1;
+          const dp = drawnPad as DrawnPad | null;
+          if (dp && (!wood.drawnWorst || dp.mm > wood.drawnWorst.mm)) wood.drawnWorst = dp;
           const wp = woodPad as WoodPad | null;
           const lp = lowPad as WoodPad | null;
           if (wp && (!wood.worst || wp.mm > wood.worst.mm)) wood.worst = wp;
@@ -663,7 +814,7 @@ try {
         if (sipping || heldNow || s.held) now = scene.man[m].drawAt(world as never, world.tick).now;
         if (sipping && (!s.cur || s.cur.since !== a.actionSince)) {
           if (s.cur && s.cur.end === "") s.cur.end = "ended";
-          s.cur = { name: now!.name, since: a.actionSince, lifted: false, tiltMost: 0, tiltAtLips: null, cross: 0, overMm: 0, fastest: 0, end: "", gapAtLips: null, noneAtLips: false, fillBegun: Number(thing.data.fill), fillAtLips: null, fillDown: null };
+          s.cur = { name: now!.name, since: a.actionSince, lifted: false, tiltMost: 0, tiltAtLips: null, cross: 0, overMm: 0, fastest: 0, end: "", near: null, gapAtLips: null, noneAtLips: false, fillBegun: Number(thing.data.fill), fillAtLips: null, fillDown: null };
           s.sips.push(s.cur);
           s.begun += 1;
         }
@@ -702,6 +853,17 @@ try {
           const crosses = lv === null ? true : lv ? lv.crossesRim : false;
           if (crosses) s.cur.cross += 1;
           if (lv) s.cur.overMm = Math.max(s.cur.overMm, (lv.nominalTopY - lv.rimLowY) * 1000);
+          const nl = nightLips[m];
+          if (nl) {
+            GM.compose(p, q, ONE);
+            GI.copy(GM).invert();
+            const lips = nl.read();
+            mouthV.copy(lips.mouth).applyMatrix4(GI);
+            const rim = Math.hypot(Math.hypot(mouthV.x, mouthV.z) - rimR, mouthV.y - rimH) * 1000;
+            if (!s.cur.near || rim < s.cur.near.mm) {
+              s.cur.near = { mm: rim, throughMm: throughLipsMm(lips, rimPts.map((v) => v.clone().applyMatrix4(GM))), tick: world.tick, step: now.step, tilt, gapMm: lv ? (lv.rimLowY - lv.nominalTopY) * 1000 : null, none: lv === null, fill: Number(thing.data.fill) };
+            }
+          }
           if (row && row.lips !== null && now.step === row.lips) {
             s.cur.fillAtLips = Number(thing.data.fill);
             if (lv) s.cur.gapAtLips = (lv.rimLowY - lv.nominalTopY) * 1000;
@@ -738,6 +900,18 @@ try {
           `      at the lips' step the level top stands ${range(reached.filter((x) => x.gapAtLips !== null).map((x) => x.gapAtLips!), 1)} mm under the rim's lowest point (under 0: over it) in ${reached.filter((x) => x.gapAtLips !== null).length}, nothing of the whiskey drawn in ${reached.filter((x) => x.noneAtLips).length}, no level read in ${reached.filter((x) => x.gapAtLips === null && !x.noneAtLips).length}; ` +
             `the fill when the sip began ${range(list.map((x) => x.fillBegun), 3)}, at the lips ${range(reached.filter((x) => x.fillAtLips !== null).map((x) => x.fillAtLips!), 3)}, when set down ${range(list.filter((x) => x.fillDown !== null).map((x) => x.fillDown!), 3)}`,
         );
+        if (nightLips[m]) {
+          for (const [what, some] of [["whole", wholeOf], ["cut or unended", list.filter((x) => x.end !== "whole")]] as const) {
+            const near = some.filter((x) => x.near).map((x) => x.near!);
+            if (near.length === 0) continue;
+            const through = near.filter((x) => x.throughMm !== null).map((x) => x.throughMm!);
+            console.log(
+              `      the rim nearest the point between his lips, read in the night, ${what} sips (${near.length}): ${range(near.map((x) => x.mm), 1)} mm at step ${range(near.map((x) => x.step), 0)}; tilt there ${range(near.map((x) => x.tilt), 1)} deg; ` +
+                `the rim's farthest point through the lips ${range(through, 1)} mm (under 0: in front of them) in ${through.length}, no rim point within the lips' width and height in ${near.length - through.length}; ` +
+                `the level top there ${range(near.filter((x) => x.gapMm !== null).map((x) => x.gapMm!), 1)} mm under the rim's lowest point (under 0: over it) in ${near.filter((x) => x.gapMm !== null).length}, nothing of the whiskey drawn in ${near.filter((x) => x.none).length}, no level read in ${near.filter((x) => x.gapMm === null && !x.none).length}; the fill there ${range(near.map((x) => x.fill), 3)}`,
+            );
+          }
+        }
       }
       all[m].begun += s.begun;
       all[m].sips.push(...s.sips);
@@ -786,6 +960,20 @@ for (const m of men) {
       `outside 0 to ${LIPS_UNDER_MM} mm under it: ${off.length}; the glass's fill in his sips ${range(fills, 3)}; the fill a whole sip takes ${range(drops, 3)}${atLips.length === 0 ? "; NOT MEASURED: no sip of his names a lips' step that the glass reaches" : ""}`,
   );
   if (off.length > 0) failures.push(`${m}: at the lips' step the level top is not within 0 to ${LIPS_UNDER_MM} mm under the rim's lowest point in ${off.length} of ${atLips.length} sips (${range(gaps, 1)} mm under it; nothing drawn in ${none})`);
+  const nl = nightLips[m];
+  if (nl) {
+    // A man with no lips' step in the file: the bar is read at the tick of each whole sip with the rim nearest his lips.
+    const whole = a.sips.filter((x) => x.lifted && x.end === "whole" && x.near).map((x) => x.near!);
+    const offNear = whole.filter((x) => x.gapMm === null || x.gapMm < -1e-6 || x.gapMm > LIPS_UNDER_MM + 1e-6);
+    const through = whole.filter((x) => x.throughMm !== null).map((x) => x.throughMm!);
+    const worst = [...whole].sort((x, y) => y.mm - x.mm)[0];
+    console.log(
+      `    at the tick of each whole sip with the rim nearest the point between his lips (${whole.length} whole sips of ${a.sips.filter((x) => x.lifted).length} lifted; no step of his file; his lips: ${nl.points} points by ${nl.by}): the rim ${range(whole.map((x) => x.mm), 1)} mm from that point` +
+        `${worst ? ` (the farthest at tick ${worst.tick} of its night, step ${worst.step})` : ""}; the rim's farthest point through the lips ${range(through, 1)} mm (under 0: in front) in ${through.length}; tilt ${range(whole.map((x) => x.tilt), 1)} deg; ` +
+        `the level top ${range(whole.filter((x) => x.gapMm !== null).map((x) => x.gapMm!), 1)} mm under the rim's lowest point (under 0: over it) in ${whole.filter((x) => x.gapMm !== null).length}, nothing of the whiskey drawn in ${whole.filter((x) => x.none).length}, no level read in ${whole.filter((x) => x.gapMm === null && !x.none).length}; outside 0 to ${LIPS_UNDER_MM} mm under it: ${offNear.length}`,
+    );
+    if (offNear.length > 0) failures.push(`${m}: at the tick the rim is nearest his lips the level top is not within 0 to ${LIPS_UNDER_MM} mm under the rim's lowest point in ${offNear.length} of ${whole.length} whole sips`);
+  }
 }
 if (reach) {
   const line = (key: string, r: ReachRow): string =>
@@ -795,6 +983,10 @@ if (reach) {
       : "");
   for (const holdKey of [...moveRunOpen.keys()]) closeRun(holdKey, holdKey.split(":").slice(1).join(" "));
   console.log(`THE PADS AGAINST THE MONEY (${tier}, seeds ${seeds.join(", ")}; --reach):`);
+  if (drawnTable) {
+    const mm = (y: number): string => ((y - TABLE.feltY) * 1000).toFixed(1);
+    console.log(`  the table as drawn (${drawnTable.file}): ${drawnTable.cells} cells of ${(DRAWN_CELL_M * 1000).toFixed(0)} mm under its top, ${drawnTable.railCells} of them under \`table.rail\`; the top of \`table.felt\` ${mm(drawnTable.feltTop[0])} to ${mm(drawnTable.feltTop[1])} mm over the rules' felt, of \`table.rail\` ${mm(drawnTable.railTop[0])} to ${mm(drawnTable.railTop[1])} mm over it (the rules' rail: ${(TABLE.railRise * 1000).toFixed(0)} mm)`);
+  }
   for (const m of men) {
     for (const side of ["L", "R"] as const) {
       const pads = (reachPadsCount[m]?.[side] ?? 0);
@@ -848,6 +1040,15 @@ if (reach) {
         const padOf = (w: WoodPad): string => `${w.finger}, x ${w.x.toFixed(3)}, z ${w.z.toFixed(3)}, ${w.overFeltMm.toFixed(1)} mm over the felt's top, ${w.fromCentreMm.toFixed(1)} mm from the table's middle line (the outer edge ${(TABLE.radius * 1000).toFixed(0)} mm, the felt's ${(TABLE.feltRadius * 1000).toFixed(0)} mm), seed ${w.seed} tick ${w.tick}, ${w.name} step ${w.step}`;
         console.log(`      his ${side} pads against the table's solid at rest (${wood.ticks} ticks with money near): the lowest pad: ${wood.lowest ? `${padOf(wood.lowest)}: ${wood.lowest.fromCentreMm > TABLE.radius * 1000 ? `OUTSIDE the outer edge by ${(wood.lowest.fromCentreMm - TABLE.radius * 1000).toFixed(1)} mm` : `INSIDE the outer edge by ${(TABLE.radius * 1000 - wood.lowest.fromCentreMm).toFixed(1)} mm`}` : "none"}`);
         console.log(`        a pad more than ${WOOD_INSIDE_MM} mm under the table's top inside the outer edge at ${wood.inWood} ticks${wood.worst && wood.worst.mm > WOOD_INSIDE_MM ? `; the deepest ${wood.worst.mm.toFixed(1)} mm under the top there (${padOf(wood.worst)})` : ""}; a pad lower than the felt's top outside the outer edge at ${wood.lowOutside} ticks`);
+        if (drawnTable) {
+          const w = wood.drawnWorst;
+          console.log(
+            `      his ${side} pads against the table AS DRAWN at rest (${drawnTable.file}: the top of \`table.felt\` and \`table.rail\` under each pad's x and z, on a grid of ${(DRAWN_CELL_M * 1000).toFixed(0)} mm cells; the underside the lowest of those two and \`table.table\` there): ` +
+              `a pad more than ${WOOD_INSIDE_MM} mm under the drawn top and over the underside at ${wood.drawnIn} of ${wood.ticks} ticks` +
+              (w && w.mm > WOOD_INSIDE_MM ? `; the deepest ${w.mm.toFixed(1)} mm under the drawn top (${w.finger}, x ${w.x.toFixed(3)}, z ${w.z.toFixed(3)}, ${w.fromCentreMm.toFixed(1)} mm from the table's middle line, under \`table.${w.on}\`, the drawn top there ${w.topOverFeltMm.toFixed(1)} mm over the rules' felt and ${w.thickMm.toFixed(1)} mm over the drawn underside, the pad ${w.overFeltMm.toFixed(1)} mm over the rules' felt, seed ${w.seed} tick ${w.tick}, ${w.name} step ${w.step})` : "") +
+              `; a pad under the drawn underside at ${wood.drawnUnder} ticks; a pad over no part of the drawn top and lower than the rules' felt at ${wood.drawnOff} ticks`,
+          );
+        }
       }
       if (rest.overStack > 0) failures.push(`${m} ${side}: at rest a pad stands more than ${REACH_INSIDE_MM} mm inside a pile of stacks at ${rest.overStack} of ${rest.ticks} ticks`);
     }
