@@ -54,3 +54,10 @@ number that trades the two: lower it and the free edge slides less and the piece
 The worst stretch and squeeze of the hairs routes sit on edges 0.3 to 0.5 mm long at rest, on the tucked free rim near
 x 9 mm, where two points of the rim lie almost on each other at rest; the 99th in a hundred of stretch in mouthSmileLeft
 is 1.574 and the 1st in a hundred of squeeze in mouthRight 0.532.
+
+## After the rest form changed (commit `28a97ffd`)
+
+The same route (hairs, root row at 0.45, turn over 5 columns) on the piece's new rest form, whose drawn line has its
+corners rounded so that no two rim points lie on each other: MEASURED worst slide 10.8 mm (mouthFunnel), worst stretch
+1.953 (viseme_U), worst squeeze 0.307 (viseme_U). The shortest edges along the rim are 0.93 mm at rest (0.3 mm before).
+The other rows of the table above were not measured again on the new rest form.
