@@ -111,12 +111,14 @@ export const timeCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), ids = 
   // The second way (B544 (5)) is for the lines without a voice only: what the two hearings heard on the cut file
   // itself, read from the record (audio/records/words-heard.json, by the file's sha256); nothing is heard here.
   const heard = readData().heard ?? {};
-  const { same } = sameWords();
+  const { same, wordless } = sameWords();
   const sameWord = (a, b) => JSON.stringify(wordsOf(a, same)) === JSON.stringify(wordsOf(b, same));
+  // B827 (5), B854 (3): only a row whose `sound_lead` asks for a wordless sound at its start may have one written.
+  const leadRows = new Set(JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8")).filter((l) => l.sound_lead).map((l) => l.id));
   for (const r of rows) {
     r.sound = soundOfFile(r.wav);
     r.aligned = answers.get(r.wav) ?? null;
-    const second = isRestCut(r.cut) && r.cut.kind === "line" ? { hearings: MODELS.map((m) => heard[`${shaOf(r.wav)}:${m}`]).filter((h) => h && Array.isArray(h.words)).map((h) => ({ model: h.model, words: h.words })), sameWord } : null;
+    const second = isRestCut(r.cut) && r.cut.kind === "line" ? { hearings: MODELS.map((m) => heard[`${shaOf(r.wav)}:${m}`]).filter((h) => h && Array.isArray(h.words)).map((h) => ({ model: h.model, words: h.words })), sameWord, syllables: leadRows.has(r.id) ? wordless.syllables : [] } : null;
     r.verdict = timeRow({ kind: r.cut.kind, characters: r.came }, r.aligned, r.sound, TIMING, second);
     if (write) {
       const next = { ...r.cut, characters: r.verdict.characters, wordTimes: r.verdict.wordTimes, timing: timingOf(r.verdict, r.sound, shaOf(r.wav).slice(0, 16)) };
@@ -150,6 +152,7 @@ export const timingOf = (v, sound, cutSha = null) => ({
   cut: cutSha,
   sound: { from: sound.from, to: sound.to },
   firstWordAfterSound: firstWordGap(v.wordTimes, sound),
+  ...(v.wordlessStart ? { wordlessStart: { ...v.wordlessStart, note: "the file starts with a sound that is no word of the row: `start` is the file's first sounding slice (MEASURED), `end` the start of the row's first word as the hearing places it, `heard` what that hearing wrote for it (STATED by a tool, not a hearing by a person); every syllable of it is on the config's list of wordless syllables and the script's `sound_lead` asks for a wordless sound there" } } : {}),
   ...(v.moved ? { movedBy: { start: v.moved.start, end: v.moved.end, note: "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end" } } : {}),
   ...(v.came && !v.came.inside ? { outsideTheSoundAsItCame: v.came.outside } : {}),
   ...(v.trimmed?.length ? { trimmedToTheSound: v.trimmed } : {}),

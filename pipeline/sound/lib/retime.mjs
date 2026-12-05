@@ -33,6 +33,8 @@ export const STATE = {
 export const BY = { service: "the service's letter times as they came", tool: "the forced aligner", none: "nothing to time", heard: "the word times of a speech-to-text hearing of the file" };
 
 /** The second way of the lead's ruling B544 (5): for lines of more words than this, when the forced aligner cannot place them. */
+/** The lead's mails B827 (5) and B854 (3): the wordless start of a spoken row, written into its times. */
+export const WORDLESS_START = { rule: "the lead's mails B827 (5) and B854 (3), Dec 5, 2026" };
 export const SECOND_WAY = { moreWordsThan: 3, rule: "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT" };
 
 const isLetter = (c) => /[\p{L}\p{N}]/u.test(c);
@@ -231,12 +233,31 @@ export const charactersFromAligned = (asCame, toolWords) => {
 };
 
 /**
+ * The lead's mails B827 (5) and B854 (3), Dec 5, 2026 (the rows C4.05 and D2.41): a hearing that writes wordless
+ * syllables BEFORE a row's first word ("Ah, ah, best sound there is.") has more words than the row, and so placed
+ * nothing. Such syllables are no word of the row where every one of them is on the config's list
+ * (elevenlabs.checks.sameWords.wordless.syllables; letters only, case aside) and they stand at the row's START:
+ * the hearing's words beyond the row's count are taken off its front, never off its middle or its end.
+ * `wordCount`: the row's words. Returns null where there is none or one of them is not on the list; else
+ * { count, heard, start, end, words }: `heard` as the hearing wrote them, times in seconds from the file's start. Pure.
+ */
+export const leadingSyllables = (wordCount, heardWords, syllables = []) => {
+  const heard = (heardWords ?? []).filter((w) => [...String(w.w)].some(isLetter));
+  const surplus = heard.length - wordCount;
+  if (!(wordCount > 0) || !(surplus > 0) || !syllables.length) return null;
+  const lead = heard.slice(0, surplus);
+  const lettersOf = (w) => [...String(w).toLowerCase()].filter(isLetter).join("");
+  if (!lead.every((w) => syllables.includes(lettersOf(w.w)))) return null;
+  return { count: surplus, heard: lead.map((w) => String(w.w).trim()).join(" ").replace(/[\s,.;:!?\u2026-]+$/u, ""), start: lead[0].start, end: lead[lead.length - 1].end, words: lead.map((w) => ({ w: String(w.w).trim(), start: r3(w.start), end: r3(w.end) })) };
+};
+
+/**
  * The words a hearing heard on a file, as the tool's words are written (`n`: the word's number among the runs
  * between spaces; its letters spread evenly from the word's start to its end, for a hearing times words, not
  * letters). Null when the hearing's words are not the row's words, one for one and in order (`sameWord` says
  * whether two words are the same word). Pure.
  */
-export const heardAsToolWords = (asCame, heardWords, sameWord = (a, b) => a.toLowerCase() === b.toLowerCase()) => {
+export const heardAsToolWords = (asCame, heardWords, sameWord = (a, b) => a.toLowerCase() === b.toLowerCase(), syllables = []) => {
   const runs = [];
   let cur = null;
   let n = -1;
@@ -253,7 +274,8 @@ export const heardAsToolWords = (asCame, heardWords, sameWord = (a, b) => a.toLo
     cur.chars.push(ch.c);
   }
   const lettered = runs.filter((r) => r.chars.some(isLetter));
-  const heard = (heardWords ?? []).filter((w) => [...String(w.w)].some(isLetter));
+  const lead = leadingSyllables(lettered.length, heardWords, syllables);
+  const heard = (heardWords ?? []).filter((w) => [...String(w.w)].some(isLetter)).slice(lead ? lead.count : 0);
   if (!lettered.length || lettered.length !== heard.length) return null;
   const out = [];
   for (let i = 0; i < lettered.length; i++) {
@@ -289,7 +311,9 @@ export const endAtSound = (characters, sound) => {
  *   row:     { kind, characters }: the timing as it came (the service's letters, moved to the cut's start)
  *   aligned: the tool's answer for this file ({ words, fault }), or null when none is kept and the tool is not there
  *   sound:   where the file sounds ({ from, to, runs })
- *   second:  null, or { hearings: [{ model, words }], sameWord }: what the hearings heard on this same file. Read
+ *   second:  null, or { hearings: [{ model, words }], sameWord, syllables }: what the hearings heard on this same
+ *            file; `syllables`: the config's wordless syllables where the row's `sound_lead` asks for a wordless
+ *            sound at its start, else none (see leadingSyllables). Read
  *            only where the tool's answer cannot be used and the row has more than SECOND_WAY.moreWordsThan words.
  * Returns { passed, state, by, why, characters, wordTimes, came, moved, toolFault }.
  */
@@ -311,14 +335,19 @@ export const timeRow = (row, aligned, sound, n = TIMING, second = null) => {
     // tool's are (every word inside the sound, none said across a silence). The first hearing that holds is used.
     if (second && cameWords.length > SECOND_WAY.moreWordsThan) {
       for (const h of second.hearings ?? []) {
-        const as = heardAsToolWords(came, h.words, second.sameWord);
+        const as = heardAsToolWords(came, h.words, second.sameWord, second.syllables ?? []);
         if (!as) continue;
         const fitted = fitToSound(as, sound, n);
         if (toolFault({ words: fitted.words }, cameWords.length, sound, n)) continue;
         const characters = charactersFromAligned(came, fitted.words);
         const wordTimes = wordsOfTiming(characters);
         const against = compareWords(cameWords, fitted.words, sound, n);
-        return { passed: true, state: STATE.second, by: `${BY.heard} (${h.model})`, why: `${fault}; its ${cameWords.length} words were placed by the word times of ${h.model}, at no cost (${SECOND_WAY.rule})`, characters, wordTimes: words3(wordTimes), came: { ...against, inside: out.length === 0, outside: out.map((w) => w.w) }, moved: { start: against.worstStart, end: against.worstEnd }, trimmed: fitted.trimmed, toolFault: fault, secondWay: { model: h.model, rule: SECOND_WAY.rule, tried: (second.hearings ?? []).map((x) => x.model) } };
+        // B827 (5), B854 (3): the wordless start is written into the row's times. It runs from the file's first
+        // sounding slice (MEASURED) to the start of the row's first word as the hearing places it.
+        const lead = leadingSyllables(cameWords.length, h.words, second.syllables ?? []);
+        const wordlessStart = lead && wordTimes.length && wordTimes[0].start > sound.from + EPS ? { start: r3(sound.from), end: r3(wordTimes[0].start), heard: lead.heard, by: h.model, syllables: lead.words, rule: WORDLESS_START.rule } : null;
+        if (lead && !wordlessStart) continue;
+        return { ...(wordlessStart ? { wordlessStart } : {}), passed: true, state: STATE.second, by: `${BY.heard} (${h.model})`, why: `${fault}; its ${cameWords.length} words were placed by the word times of ${h.model}, at no cost (${SECOND_WAY.rule})`, characters, wordTimes: words3(wordTimes), came: { ...against, inside: out.length === 0, outside: out.map((w) => w.w) }, moved: { start: against.worstStart, end: against.worstEnd }, trimmed: fitted.trimmed, toolFault: fault, secondWay: { model: h.model, rule: SECOND_WAY.rule, tried: (second.hearings ?? []).map((x) => x.model) } };
       }
     }
     // The manager's call M33: the row ships the service's times, not passed, but no word of it may end after the
