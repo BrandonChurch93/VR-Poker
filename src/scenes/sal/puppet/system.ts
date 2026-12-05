@@ -381,18 +381,18 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   };
 
   const MAX_REACTIVE_LAUGHS_PER_NIGHT = 4;
-  type LaughMemory = { lastLaughRow: string | null; pendingLaugh: boolean; laughsThisNight: number; lastLaughRowAt: Map<string, number> };
+  type LaughMemory = { lastLaughRow: string | null; pendingLaugh: boolean; laughsThisNight: number; lastLaughRowAt: Map<string, number>; seenScriptedStarts: Set<number> };
   const laughMem = new WeakMap<World, LaughMemory>();
   const laughOf = (world: World): LaughMemory => {
     let m = laughMem.get(world);
     if (!m) {
-      m = { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map() };
+      m = { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() };
       laughMem.set(world, m);
     }
     return m;
   };
   const init = (world: World, ctx: Ctx): void => {
-    laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map() });
+    laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() });
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
@@ -514,12 +514,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (act && !may) may = { action: act.action };
     const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
     const lm = laughOf(world);
-    for (const started of world.talk.started) {
-      if (started.speaker === me && started.momentId !== null && laughRowsFor(world, me).shipped.includes(started.lineId)) {
-        lm.laughsThisNight++;
-        lm.lastLaughRow = started.lineId;
-        lm.lastLaughRowAt.set(started.lineId, T);
-      }
+    if (mine && mine.momentId !== null && !lm.seenScriptedStarts.has(mine.startTick) && laughRowsFor(world, me).shipped.includes(mine.lineId)) {
+      lm.seenScriptedStarts.add(mine.startTick);
+      lm.laughsThisNight++;
+      lm.lastLaughRow = mine.lineId;
+      lm.lastLaughRowAt.set(mine.lineId, mine.startTick);
     }
     if (musts.length > 0 && may?.action === "laugh") lm.pendingLaugh = true;
     if (musts.length === 0 && free && !may && lm.pendingLaugh) {
