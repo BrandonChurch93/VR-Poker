@@ -6263,6 +6263,64 @@
     ]
    }
   },
+  "A7.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A7.07",
+     "seconds": 3.04,
+     "loop": null,
+     "lufs": -23,
+     "peakDb": -1.7,
+     "index": 0,
+     "id": "A7.07",
+     "take": 1,
+     "source": "audio/voice/cuts/A7.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.92
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "Pot",
+      "start": 0.06,
+      "end": 0.322
+     },
+     {
+      "w": "goes",
+      "start": 0.423,
+      "end": 0.624
+     },
+     {
+      "w": "to",
+      "start": 0.664,
+      "end": 0.745
+     },
+     {
+      "w": "the",
+      "start": 0.825,
+      "end": 0.906
+     },
+     {
+      "w": "kid.",
+      "start": 1.007,
+      "end": 1.288
+     },
+     {
+      "w": "Unbelievable.",
+      "start": 1.933,
+      "end": 2.92
+     }
+    ]
+   }
+  },
   "A7.08": {
    "kind": "line",
    "pieces": [
@@ -11309,6 +11367,15 @@
    "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
    "why": [
     "a voice row held by its peak (Decision B50): the file that ships measures -20.5 LUFS with its loudest sample at -1.4 dB. To reach mix.voiceLufs (-19) it would be turned up 1.5 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.4 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A7.07",
+   "id": "A7.07",
+   "piece": "A7.07",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -23 LUFS with its loudest sample at -1.7 dB. To reach mix.voiceLufs (-19) it would be turned up 4 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.7 dB. It plays 3.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
    ]
   },
   {
@@ -38524,6 +38591,116 @@
       "timing": "public/audio/mp3/voice/A7.06.json"
      }
     }
+   },
+   {
+    "id": "A7.07",
+    "piece": "A7.07",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A7.07.wav",
+    "gainDb": 0,
+    "seconds": 3.04,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.92
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "Unbelievable.",
+       "by": 0.103,
+       "timing": 1.83,
+       "tool": 1.933
+      },
+      "end": {
+       "w": "kid.",
+       "by": 0.062,
+       "timing": 1.35,
+       "tool": 1.288
+      }
+     },
+     "words": [
+      {
+       "w": "Pot",
+       "start": 0.06,
+       "end": 0.322
+      },
+      {
+       "w": "goes",
+       "start": 0.423,
+       "end": 0.624
+      },
+      {
+       "w": "to",
+       "start": 0.664,
+       "end": 0.745
+      },
+      {
+       "w": "the",
+       "start": 0.825,
+       "end": 0.906
+      },
+      {
+       "w": "kid.",
+       "start": 1.007,
+       "end": 1.288
+      },
+      {
+       "w": "Unbelievable.",
+       "start": 1.933,
+       "end": 2.92
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A7.07.ogg",
+      "bytes": 28506,
+      "sha256": "53cdabcbafd9d435",
+      "seconds": 3.04,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 145920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.040 s on disk against 3.040 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -23,
+      "timing": "public/audio/opus/voice/A7.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A7.07.mp3",
+      "bytes": 24788,
+      "sha256": "7cac99fa85dd1d1f",
+      "seconds": 3.04,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 145920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.040 s on disk against 3.040 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -23.3,
+      "timing": "public/audio/mp3/voice/A7.07.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -23 LUFS with its loudest sample at -1.7 dB. To reach mix.voiceLufs (-19) it would be turned up 4 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.7 dB. It plays 3.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
    },
    {
     "id": "A7.08",
