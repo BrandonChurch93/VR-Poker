@@ -3,7 +3,7 @@
   "panels": {"rest": "neutral", "laugh": "open laugh", "scowl": "scowl", "sideEye": "sceptical side-eye"},
   "faces": {
     "rest": {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5},
-    "laugh": {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "jawOpen": 0.5, "mouthUpperUpLeft": 0.35, "mouthUpperUpRight": 0.35, "mouthLowerDownLeft": 0.12, "mouthLowerDownRight": 0.12,
+    "laugh": {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "jawOpen": 0.3, "mouthUpperUpLeft": 0.35, "mouthUpperUpRight": 0.35, "mouthLowerDownLeft": 1.0, "mouthLowerDownRight": 1.0,
               "cheekSquintLeft": 1.0, "cheekSquintRight": 1.0, "eyeSquintLeft": 0.5, "eyeSquintRight": 0.5, "eyeBlinkLeft": 0.1, "eyeBlinkRight": 0.1, "browInnerUp": 0.3, "browOuterUpLeft": 0.3, "browOuterUpRight": 0.3},
     "scowl": {"browDownLeft": 1.0, "browDownRight": 1.0, "mouthFrownLeft": 1.0, "mouthFrownRight": 1.0, "mouthShrugLower": 0.8, "mouthShrugUpper": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3,
               "eyeSquintLeft": 0.35, "eyeSquintRight": 0.35, "noseSneerLeft": 0.6, "noseSneerRight": 0.6, "eyeLookDownLeft": 0.15, "eyeLookDownRight": 0.15},

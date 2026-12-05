@@ -5,6 +5,11 @@
       "pair": true,
       "why": "MEASURED Dec 5 on the laugh beside F2 (same metres a pixel, a 10 mm grid over both): my mouth corners at x -49 / +49, z -100 mm; the sheet's at about -57 / +53, z -92 to -95. The template's smile moves the corner (11.9, 15.0, 17.1) mm; it is made larger round the corner.",
       "ops": [{"do": "amplify", "c": [43, -112], "r": 32, "by": 0.45}]
+    },
+    "mouthLowerDown": {
+      "pair": true,
+      "why": "MEASURED Dec 5 in the laugh's points at the middle: with the jaw at 0.5 the lower teeth's tops were at z -138.1 mm and the lower lip's top at -131.9, so no lower tooth showed; the sheet's lower teeth top is at about -125, its lower lip's top at about -131 and its chin about 10 mm higher than mine. The laugh now opens the jaw 0.3 (lower teeth top -126.8) and draws the lower lip down at 1; the template's move (lip top down 9.3 mm with both sides) is made larger here so the lip clears the teeth.",
+      "ops": [{"do": "amplify", "c": [12, -116], "r": 34, "by": 0.35}]
     }
   }
 }

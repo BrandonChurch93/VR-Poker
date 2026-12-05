@@ -312,6 +312,7 @@ def reduce(H, keep_names, plan=None):
 
 # ---------------------------------------------------------------- teeth and tongue through the flesh
 HARD = ("teeth_upper", "teeth_lower", "tongue")
+TUCK = {"rounds": 12, "stepM": 0.0005, "fullM": 0.003, "reachM": 0.010}
 
 
 def odd_points(P, polys, hard):
@@ -348,12 +349,44 @@ def tuck(H, names, rounds=5):
     V = H["verts"]
     polys, hard = soft_and_hard(H)
     rest = odd_points(V, polys, hard)
-    out = {"restThrough": {n: int(f.sum()) for n, (f, _) in rest.items()}, "shapes": {}, "left": {}}
+    out = {"restThrough": {n: int(f.sum()) for n, (f, _) in rest.items()}, "fleshMovedOff": {}, "shapes": {}, "left": {}}
+    soft_i = np.where(np.isin(H["part"], SOFT))[0]
+    tu = V[hard["teeth_upper"]]
+    arch_mid = (0.0, 0.5 * (tu[:, 1].min() + tu[:, 1].max()))
     for k in names:
         d = H["shapes"][k]
         if not np.abs(d).any():
             continue
         drawn = 0
+        # first the flesh gives way: teeth are hard. Drawing a tooth point back dents the tooth at every weight between
+        # 0 and 1 (MEASURED Dec 5: two dark slits on the upper front teeth with the jaw at 0.3, none of them through there).
+        # The soft points within reachM of a point that is through are moved outward off the arch, a step a round.
+        pushed = 0
+        for _ in range(TUCK["rounds"]):
+            P = V + d
+            now = odd_points(P, polys, hard)
+            bad = np.concatenate([ii[now[n][0] & ~rest[n][0]] for n, ii in hard.items()])
+            if not len(bad):
+                break
+            pushed = max(pushed, len(bad))
+            Q = P[bad]
+            dist = np.full(len(soft_i), 9.0)
+            near = np.zeros(len(soft_i), int)
+            for a0 in range(0, len(Q), 64):
+                dd = np.linalg.norm(P[soft_i][:, None, :] - Q[None, a0:a0 + 64, :], axis=2)
+                j = dd.argmin(1)
+                m = dd[np.arange(len(soft_i)), j]
+                near = np.where(m < dist, j + a0, near)
+                dist = np.minimum(dist, m)
+            t = np.clip((dist - TUCK["fullM"]) / (TUCK["reachM"] - TUCK["fullM"]), 0, 1)
+            w = 1.0 - t * t * (3 - 2 * t)
+            out_dir = np.zeros((len(soft_i), 3))
+            out_dir[:, 0] = Q[near, 0] - arch_mid[0]
+            out_dir[:, 1] = Q[near, 1] - arch_mid[1]
+            out_dir /= np.maximum(np.linalg.norm(out_dir, axis=1), 1e-9)[:, None]
+            d[soft_i] += out_dir * (w * TUCK["stepM"])[:, None]
+        if pushed:
+            out["fleshMovedOff"][k] = pushed
         for _ in range(rounds):
             P = V + d
             now = odd_points(P, polys, hard)
