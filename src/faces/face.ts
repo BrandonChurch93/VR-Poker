@@ -73,7 +73,9 @@ export const faceAt = (input: FaceInput): Face => {
       else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
     }
   }
-  const pitchLid = pitch > 0 ? Math.min(PITCH_LID_MAX, pitch * PITCH_LID_PER_RAD) : 0;
+  // B1133 (2)(b): Vince's laugh mix owns his upper lid during a laugh; don't let laugh-shake headPitch floor it above 0.10.
+  const lidPitch = man === "Vince" && laughSoundActive ? pitch - headPitch : pitch;
+  const pitchLid = lidPitch > 0 ? Math.min(PITCH_LID_MAX, lidPitch * PITCH_LID_PER_RAD) : 0;
 
   // Lids. A blink always goes through, downward head pitch carries the upper lids with the dip (combined by the largest with blinks and laugh lids), and a wide eye gives way to a blink.
   const lidFloor = Math.max(blink, pitchLid);
