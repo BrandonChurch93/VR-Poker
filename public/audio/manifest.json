@@ -5685,6 +5685,39 @@
     ]
    }
   },
+  "A6.18": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.18",
+     "seconds": 0.78,
+     "loop": null,
+     "lufs": -20.7,
+     "peakDb": -3.2,
+     "index": 0,
+     "id": "A6.18",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.18.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.15,
+     "to": 0.63
+    },
+    "firstWordAfterSound": -0.02,
+    "words": [
+     {
+      "w": "Bet.",
+      "start": 0.13,
+      "end": 0.53
+     }
+    ]
+   }
+  },
   "A6.22": {
    "kind": "line",
    "pieces": [
@@ -14329,11 +14362,6 @@
    "why": "take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
   },
   {
-   "row": "A6.18",
-   "take": 1,
-   "why": "the scene `A6.18` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
    "row": "B3.05",
    "take": 1,
    "heldForItsWords": true,
@@ -14790,6 +14818,15 @@
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Bet.\"; small.en heard \"Bet.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
     "the first word starts late after the file's first sound (Decision B48): \"Bet.\" starts at 0.264 s, the file sounds from 0.15 s, 0.114 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A6.18",
+   "id": "A6.18",
+   "piece": "A6.18",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Bet.\"; small.en heard \"Bet.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
    ]
   },
   {
@@ -40757,6 +40794,77 @@
     ]
    },
    {
+    "id": "A6.18",
+    "piece": "A6.18",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.18.wav",
+    "gainDb": 0,
+    "seconds": 0.78,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.15,
+      "to": 0.63
+     },
+     "firstWordAfterSound": -0.02,
+     "words": [
+      {
+       "w": "Bet.",
+       "start": 0.13,
+       "end": 0.53
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.18.ogg",
+      "bytes": 6856,
+      "sha256": "90ee3d1f9417ed40",
+      "seconds": 0.78,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 37440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.780 s on disk against 0.780 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.2 dB against -3.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -20.7,
+      "timing": "public/audio/opus/voice/A6.18.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.18.mp3",
+      "bytes": 6740,
+      "sha256": "818c112f075a5c7d",
+      "seconds": 0.78,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 37440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.780 s on disk against 0.780 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.7 dB against -3.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.2,
+      "timing": "public/audio/mp3/voice/A6.18.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Bet.\"; small.en heard \"Bet.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
+    ]
+   },
+   {
     "id": "A6.22",
     "piece": "A6.22",
     "speaker": "Vince",
@@ -57771,11 +57879,6 @@
     "row": "rocket.launch",
     "take": 2,
     "why": "take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "A6.18",
-    "take": 1,
-    "why": "the scene `A6.18` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    },
    {
     "row": "B3.05",

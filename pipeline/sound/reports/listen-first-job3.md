@@ -2,18 +2,18 @@
 
 For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node pipeline/sound/listenfirst.mjs --write`; no call. Nobody in the build can hear: each reason is a measured number (MEASURED) or a tool's words (STATED), never a judgement of how a line sounds.
 
-82 of the 135 rows of Job 3 that have a file in the game's list are named here.
+84 of the 137 rows of Job 3 that have a file in the game's list are named here.
 
 ## By reason
 
-- 13: a voice row heard with another word: `A1.01`, `A4.07`, `A5.08`, `A5.09`, `A6.05`, `A6.12`, `A9.03`, `A9.22`, `A10.22a`, `A13.01`, `B5.04`, `D3.07`, `E4.08`
+- 14: a voice row heard with another word: `A1.01`, `A4.07`, `A5.08`, `A5.09`, `A6.05`, `A6.12`, `A6.18`, `A9.03`, `A9.22`, `A10.22a`, `A13.01`, `B5.04`, `D3.07`, `E4.08`
 - 57: the first word starts late after the file's first sound: `A1.01`, `A3.16`, `A4.07`, `A4.09`, `A5.05`, `A5.09`, `A5.13`, `A5.15`, `A5.21`, `A5.26`, `A6.04`, `A6.07`, `A6.12`, `A6.23`, `A6.33`, `A6.45`, `A6.54`, `A6.64`, `A6.70`, `A6.76`, `A6.82`, `A7.05`, `A7.19`, `A9.01`, `A9.05`, `A9.11`, `A9.24`, `A9.30`, `A10.08`, `A10.13`, `A10.20`, `A10.22`, `A10.22a`, `A10.38`, `A10.39`, `A11.11`, `A12.04`, `A13.04`, `A13.06`, `A13.08a`, `B1.03`, `B1.09`, `B1.10`, `B2.03`, `B3.07`, `B6.01`, `B6.06`, `C2.10`, `C11.06`, `D1.42`, `D1.46`, `D1.124`, `D1.125`, `D1.150`, `D3.07`, `D3.27`, `E4.06`
 - 6: the words were placed by a second way, a hearing's word times: `A1.10`, `A2.07`, `A3.02`, `A7.11`, `B1.06`, `B1.11`
 - 6: the timing that ships did not pass the check: `A3.16`, `A9.11`, `A9.20`, `A13.06`, `B6.04`, `C11.06`
 - 7: a voice row held by its peak: `A6.01`, `A6.29`, `A7.07`, `A9.03`, `A12.04`, `B6.04`, `B6.06`
 - 2: a one-word take with a short sound after its word: `A6.01`, `A6.39`
 - 1: the stretch kept ends in a short sound counted as the word's own stop and release: `A6.12`
-- 6: a row with no word, bought alone and first on the lead's word: `F1.03`, `F1.04`, `F1.32`, `F1.33`, `F1.34`, `F1.35`
+- 7: a row with no word, bought alone and first on the lead's word: `F1.03`, `F1.04`, `F1.31`, `F1.32`, `F1.33`, `F1.34`, `F1.35`
 - 2: near a line of the stop-start check, so heard first among the rows with no word: `F1.03`, `F1.04`
 - 3: a wordless row over 6.0 s: `F1.03`, `F1.32`, `F1.33`
 - 3: a first take kept whole by its bursts: `F1.03`, `F1.32`, `F1.35`
@@ -65,6 +65,8 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
     - a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row "Bet."; small.en heard "Bet.": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first
     - the first word starts late after the file's first sound (Decision B48): "Bet." starts at 0.264 s, the file sounds from 0.15 s, 0.114 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
     - the stretch kept ends in a short sound counted as the word's own stop and release (MEASURED; the lead's ruling B559, Dec 5, 2026, 2:34 AM MT, point 2): 0.070 s of sound after a quiet of 0.060 s. UNKNOWN to the build whether it is the release or a breath
+- `A6.18` Vince, "Bet." (`public/audio/opus/voice/A6.18.ogg`, `public/audio/mp3/voice/A6.18.mp3`)
+    - a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row "Bet."; small.en heard "Bet.": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first
 - `A6.23` Donnie, "Bet!" (`public/audio/opus/voice/A6.23.ogg`, `public/audio/mp3/voice/A6.23.mp3`)
     - the first word starts late after the file's first sound (Decision B48): "Bet!" starts at 0.16 s, the file sounds from 0.02 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again
 - `A6.29` Sal, "Call." (`public/audio/opus/voice/A6.29.ogg`, `public/audio/mp3/voice/A6.29.mp3`)
@@ -196,6 +198,8 @@ For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node
 - `F1.04` Sal, "" (`public/audio/opus/voice/F1.04.ogg`, `public/audio/mp3/voice/F1.04.mp3`)
     - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 3.55 s long; 5 bursts of 1.29, 0.17, 0.90, 0.08, 0.04 s, gaps of 0.17, 0.15, 0.15, 0.19 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
     - near a line of the stop-start check, so heard first among the rows with no word (the lead's mail B622 (3)): its bursts shorter than 0.25 s make 12 in 100 of the voiced time against (d)'s 15 (MEASURED). It stays as the lines read it
+- `F1.31` Donnie, "" (`public/audio/opus/voice/F1.31.ogg`, `public/audio/mp3/voice/F1.31.mp3`)
+    - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 2.07 s long; 1 burst of 1.79 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
 - `F1.32` Donnie, "" (`public/audio/opus/voice/F1.32.ogg`, `public/audio/mp3/voice/F1.32.mp3`)
     - a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 6.48 s long; 4 bursts of 1.42, 1.06, 0.68, 2.06 s, gaps of 0.29, 0.15, 0.32 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
     - a wordless row over 6.0 s (the lead's mail B612 (5)): 6.48 s (MEASURED). It is kept whole: a cut inside a run cannot be judged in the build. Brandon to say

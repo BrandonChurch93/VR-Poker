@@ -79,3 +79,27 @@ MEASURED: the take `A6.18.take1.wav` holds 0.580 s and 0.490 s of sound with a s
   - A6.18: the row "Bet."; small.en heard "That. That."; medium.en heard "Bet. Bet." (the two hearings differ from the row and from each other: not a failed take, no remake unattended)
 - The timing that ships: checked against each file's own sound when the row is shipped (`kit/addenda/009`, section 4; `audio/records/TIMING.md`)
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Cut at the silence between its two halves (Dec 5, 2026, 5:18:26 AM MT)
+
+- Rule: `kit/addenda/009`, section 6 (M27). No call was made and no credits were spent: `node pipeline/sound/halves.mjs --line A6.18`
+- The row's words: "Bet.". Sent: "[flat, even] Bet."
+- Take `audio/voice/source/A6.18.take1.remake.wav` (sha256 ff17359917ba5ee3): sounding runs 0.130 to 0.730, 1.220 to 1.700 s; the silence between the halves 0.730 to 1.220 s (0.490 s; silence is 40 dB under the take's own peak, in slices of 10 ms, MEASURED); the service's letters lie at 1.200 to 1.600 s, in the second stretch
+  - A6.18.take1.remake, first stretch, 0.000 to 0.880 s: small.en heard "Bet."; medium.en heard "Bet." (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+  - A6.18.take1.remake, second stretch, 1.070 to 1.850 s: small.en heard "Bet."; medium.en heard "Bet." (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+- Measured on each stretch (the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT; the pitch by autocorrelation, frames of 0.04 s every 0.005 s, the sound owner's numbers):
+  - A6.18.take1.remake, first stretch: 1 sound in it (PASS: one only); quiet kept 0.130 s before and 0.150 s after its sound (PASS: 0.04 s or more each side); both ends of the cut in a slice under the silence line (PASS); the loudest sample outside its sound 41.0 dB under the take's peak; the pitch over its last voiced 145 ms rises: 6.35 semitones, 88 to 127 Hz by the line through 29 frames (FAIL: falls, or holds within 1 semitone); level of its sound -20.0 dB against -25.9 to -16.7 dB over Vince's 54 other kept lines (PASS); both hearings hear the row's words once (PASS)
+  - A6.18.take1.remake, second stretch: 1 sound in it (PASS: one only); quiet kept 0.150 s before and 0.150 s after its sound (PASS: 0.04 s or more each side); both ends of the cut in a slice under the silence line (PASS); the loudest sample outside its sound 40.5 dB under the take's peak; the pitch over its last voiced 95 ms falls: -3.66 semitones, 107 to 86 Hz by the line through 19 frames (PASS: falls, or holds within 1 semitone); level of its sound -20.0 dB against -25.9 to -16.7 dB over Vince's 54 other kept lines (PASS); both hearings hear the row's words once (PASS)
+- Both stretches are kept in the work folder (not in git): `out/work/halves/A6.18.take1.remake.first.wav`, `out/work/halves/A6.18.take1.remake.second.wav`
+- Kept: the second stretch of `A6.18.take1.remake`, 1.070 to 1.850 s (0.780 s), the one in which the service's letters lie: `audio/voice/cuts/A6.18.wav` (sha256 fea4f66b8b5721cb)
+- The other stretch, kept for Brandon and not shipped: `audio/voice/cuts/other/A6.18.wav` (0.000 to 0.880 s). The whole takes stay in `audio/voice/source/`
+- Timing data of the file: the service's times, moved to the file's start; letters 0.130 to 0.530 s
+- Checks that need no ears, on the file written:
+  - PASS: no clipping: 0 samples at full scale
+  - PASS: not silent: the file's loudest sample is -3.2 dB
+  - PASS: the file holds its cut: 0.780 s on disk against 0.780 s cut
+  - PASS: the file holds the row's words once: no second silence between two sounds: 1 sounding run, no silence of 0.2 s or longer between two
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: the file's first sound is at 0.150 s and its first letter at 0.130 s
+  - PASS: the timing data starts with the sound (kit/addenda/009, section 4, M23: 0.1 s): 0.020 s apart
+- The row ships named among those to listen to first (M27).
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)

@@ -1,6 +1,6 @@
 {
-  "rows": 82,
-  "withFile": 135,
+  "rows": 84,
+  "withFile": 137,
   "list": [
     {
       "id": "A1.01",
@@ -235,6 +235,18 @@
         "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Bet.\"; small.en heard \"Bet.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
         "the first word starts late after the file's first sound (Decision B48): \"Bet.\" starts at 0.264 s, the file sounds from 0.15 s, 0.114 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again",
         "the stretch kept ends in a short sound counted as the word's own stop and release (MEASURED; the lead's ruling B559, Dec 5, 2026, 2:34 AM MT, point 2): 0.070 s of sound after a quiet of 0.060 s. UNKNOWN to the build whether it is the release or a breath"
+      ]
+    },
+    {
+      "id": "A6.18",
+      "speaker": "Vince",
+      "spoken": "Bet.",
+      "files": [
+        "public/audio/opus/voice/A6.18.ogg",
+        "public/audio/mp3/voice/A6.18.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Bet.\"; small.en heard \"Bet.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
       ]
     },
     {
@@ -956,6 +968,18 @@
       "reasons": [
         "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 3.55 s long; 5 bursts of 1.29, 0.17, 0.90, 0.08, 0.04 s, gaps of 0.17, 0.15, 0.15, 0.19 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it",
         "near a line of the stop-start check, so heard first among the rows with no word (the lead's mail B622 (3)): its bursts shorter than 0.25 s make 12 in 100 of the voiced time against (d)'s 15 (MEASURED). It stays as the lines read it"
+      ]
+    },
+    {
+      "id": "F1.31",
+      "speaker": "Donnie",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/F1.31.ogg",
+        "public/audio/mp3/voice/F1.31.mp3"
+      ],
+      "reasons": [
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 2.07 s long; 1 burst of 1.79 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
       ]
     },
     {

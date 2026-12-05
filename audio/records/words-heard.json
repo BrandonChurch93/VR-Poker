@@ -31820,6 +31820,62 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 5:17 AM MT",
    "file": "out/work/sound/rest-cuts/A6.18.take1.remake/A6.18.wav"
+  },
+  "fe22cb97a128c99ef3eeb33d9d5d6a55cfa90e96001900d62b784297a8f4da3c:small.en": {
+   "text": "Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.61
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:17 AM MT",
+   "file": "out/work/halves/A6.18.take1.remake.first.wav"
+  },
+  "fe22cb97a128c99ef3eeb33d9d5d6a55cfa90e96001900d62b784297a8f4da3c:medium.en": {
+   "text": "Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.616
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:17 AM MT",
+   "file": "out/work/halves/A6.18.take1.remake.first.wav"
+  },
+  "fea4f66b8b5721cb7f5b29c1f68227d175eaa4240c72d47f85f1e035b505b31b:small.en": {
+   "text": "Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.682
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:17 AM MT",
+   "file": "out/work/halves/A6.18.take1.remake.second.wav"
+  },
+  "fea4f66b8b5721cb7f5b29c1f68227d175eaa4240c72d47f85f1e035b505b31b:medium.en": {
+   "text": "Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.713
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:17 AM MT",
+   "file": "out/work/halves/A6.18.take1.remake.second.wav"
   }
  },
  "rows": {
@@ -37933,64 +37989,40 @@
   "A6.18": {
    "id": "A6.18",
    "piece": "rest9",
-   "take": "A6.18.take1",
+   "take": "A6.18.take1.remake",
    "kind": "line",
    "alone": true,
    "spoken": "Bet.",
    "cut": {
-    "file": "audio/voice/source/A6.18.take1.wav",
-    "start": 0.13,
-    "end": 1.9
+    "file": "audio/voice/source/A6.18.take1.remake.wav",
+    "start": 1.07,
+    "end": 1.85
    },
-   "sha256": "845ab9d77b1048d5",
+   "sha256": "fea4f66b8b5721cb",
    "first": {
     "model": "small.en",
-    "heard": "That. That.",
-    "pass": false,
+    "heard": "Bet.",
+    "pass": true,
     "want": [
      "bet"
     ],
     "got": [
-     "that",
-     "that"
-    ],
-    "missing": [
-     "bet"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [
-     "that",
-     "that"
-    ],
-    "syllablesLeftOut": []
-   },
-   "second": {
-    "model": "medium.en",
-    "heard": "Bet. Bet.",
-    "pass": false,
-    "want": [
-     "bet"
-    ],
-    "got": [
-     "bet",
      "bet"
     ],
     "missing": [],
-    "twice": [
-     "bet"
-    ],
+    "twice": [],
     "neighbour": [],
     "other": [],
     "syllablesLeftOut": []
    },
-   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
-   "pass": null,
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
    "fault": false,
    "remake": false,
    "listenFirst": true,
-   "by": "both hearings",
-   "when": "Dec 5, 2026, 1:42 AM MT"
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:20 AM MT"
   },
   "A7.11": {
    "id": "A7.11",
