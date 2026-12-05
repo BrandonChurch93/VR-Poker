@@ -37136,6 +37136,328 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:58 AM MT",
    "file": "out/work/sound/rest-cuts/E4.09.take1/E4.09.wav"
+  },
+  "21a77e108b1ab139a6a5c0a6a59d6e096b79250ef7e9da7655f85868d5d65134:small.en": {
+   "text": "Kid, go get the cards. Aw, why me? You're closest to the floor. That's you, Sal.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.879
+    },
+    {
+     "w": "go",
+     "start": 0.62,
+     "end": 0.86,
+     "p": 0.976
+    },
+    {
+     "w": "get",
+     "start": 0.86,
+     "end": 1.02,
+     "p": 0.996
+    },
+    {
+     "w": "the",
+     "start": 1.02,
+     "end": 1.18,
+     "p": 0.996
+    },
+    {
+     "w": "cards.",
+     "start": 1.18,
+     "end": 1.52,
+     "p": 0.979
+    },
+    {
+     "w": "Aw,",
+     "start": 2.1,
+     "end": 2.32,
+     "p": 0.096
+    },
+    {
+     "w": "why",
+     "start": 3.12,
+     "end": 3.14,
+     "p": 0.864
+    },
+    {
+     "w": "me?",
+     "start": 3.14,
+     "end": 3.56,
+     "p": 0.979
+    },
+    {
+     "w": "You're",
+     "start": 4.06,
+     "end": 4.32,
+     "p": 0.958
+    },
+    {
+     "w": "closest",
+     "start": 4.32,
+     "end": 4.5,
+     "p": 0.993
+    },
+    {
+     "w": "to",
+     "start": 4.5,
+     "end": 4.82,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 4.82,
+     "end": 4.96,
+     "p": 0.998
+    },
+    {
+     "w": "floor.",
+     "start": 4.96,
+     "end": 5.32,
+     "p": 0.995
+    },
+    {
+     "w": "That's",
+     "start": 5.82,
+     "end": 6.12,
+     "p": 0.994
+    },
+    {
+     "w": "you,",
+     "start": 6.12,
+     "end": 6.36,
+     "p": 0.992
+    },
+    {
+     "w": "Sal.",
+     "start": 6.64,
+     "end": 6.72,
+     "p": 0.865
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:59 AM MT",
+   "file": "audio/voice/source/rest.C10.m04.take1.wav"
+  },
+  "5e65bbbc02a5b455b1f163d1bbcb7070ed518978b1a32c2f56ecd792b090c89f:small.en": {
+   "text": "Kid, go get the cards.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.76
+    },
+    {
+     "w": "go",
+     "start": 0.62,
+     "end": 0.82,
+     "p": 0.983
+    },
+    {
+     "w": "get",
+     "start": 0.82,
+     "end": 0.98,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 0.98,
+     "end": 1.14,
+     "p": 0.997
+    },
+    {
+     "w": "cards.",
+     "start": 1.14,
+     "end": 1.42,
+     "p": 0.936
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:59 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C10.m04.take1/C10.10.wav"
+  },
+  "8ee68ee0b009c1cff6ef350d6bfaf8f5f9a01018272af9bd8c8a6de73e662b27:small.en": {
+   "text": "Aww, why me?",
+   "words": [
+    {
+     "w": "Aww,",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.423
+    },
+    {
+     "w": "why",
+     "start": 0.88,
+     "end": 1.26,
+     "p": 0.654
+    },
+    {
+     "w": "me?",
+     "start": 1.26,
+     "end": 1.72,
+     "p": 0.981
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:59 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C10.m04.take1/C10.11.wav"
+  },
+  "bb8241ec4dc6b90fb068dd2434e8096cc996a53e550d9b27ccd16ce5e8e5578e:small.en": {
+   "text": "Closest to the floor.",
+   "words": [
+    {
+     "w": "Closest",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.841
+    },
+    {
+     "w": "to",
+     "start": 0.46,
+     "end": 0.6,
+     "p": 0.947
+    },
+    {
+     "w": "the",
+     "start": 0.6,
+     "end": 0.7,
+     "p": 0.989
+    },
+    {
+     "w": "floor.",
+     "start": 0.7,
+     "end": 1.04,
+     "p": 0.917
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:59 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C10.m04.take1/C10.12.wav"
+  },
+  "29e0722f413519e5db00ee3581b0a56477fa9022150bde5c22d00f360ffc9bae:small.en": {
+   "text": "That's you, Sal.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.936
+    },
+    {
+     "w": "you,",
+     "start": 0.38,
+     "end": 0.56,
+     "p": 0.931
+    },
+    {
+     "w": "Sal.",
+     "start": 0.82,
+     "end": 0.92,
+     "p": 0.623
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:59 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C10.m04.take1/C10.13.wav"
+  },
+  "3fb5fc216e6da04221cf58879f03f53d74d6dadf5ed14ae1d37e71c1d5bb3852:small.en": {
+   "text": "Ha ha ha ha ha!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.68,
+     "p": 0.013
+    },
+    {
+     "w": "ha",
+     "start": 0.68,
+     "end": 1.1,
+     "p": 0.7
+    },
+    {
+     "w": "ha",
+     "start": 1.1,
+     "end": 1.52,
+     "p": 0.919
+    },
+    {
+     "w": "ha",
+     "start": 1.52,
+     "end": 1.94,
+     "p": 0.741
+    },
+    {
+     "w": "ha!",
+     "start": 1.94,
+     "end": 2,
+     "p": 0.631
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:59 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C10.m04.take1/C10.r01.wav"
+  },
+  "8ee68ee0b009c1cff6ef350d6bfaf8f5f9a01018272af9bd8c8a6de73e662b27:medium.en": {
+   "text": "Aww, why me?",
+   "words": [
+    {
+     "w": "Aww,",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.452
+    },
+    {
+     "w": "why",
+     "start": 0.96,
+     "end": 1.28,
+     "p": 0.955
+    },
+    {
+     "w": "me?",
+     "start": 1.28,
+     "end": 1.8,
+     "p": 0.991
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:59 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C10.m04.take1/C10.11.wav"
+  },
+  "bb8241ec4dc6b90fb068dd2434e8096cc996a53e550d9b27ccd16ce5e8e5578e:medium.en": {
+   "text": "closest to the floor.",
+   "words": [
+    {
+     "w": "closest",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.692
+    },
+    {
+     "w": "to",
+     "start": 0.36,
+     "end": 0.64,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 0.64,
+     "end": 0.76,
+     "p": 0.996
+    },
+    {
+     "w": "floor.",
+     "start": 0.76,
+     "end": 1.08,
+     "p": 0.997
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:59 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C10.m04.take1/C10.12.wav"
   }
  },
  "rows": {
