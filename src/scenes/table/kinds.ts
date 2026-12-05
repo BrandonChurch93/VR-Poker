@@ -85,7 +85,7 @@ export const KINDS: Record<string, Kind> = {
   firecrackers: k("shop.item.firecrackers", "box", [0.089, 0.0143, 0.15], 0.05, "pinch", 0xb8302a, { drag: 0.6, bounce: 0.05, air: 0.1 }),
   firecracker: k("shop.item.firecrackers", "box", [0.008, 0.008, 0.04], 0.002, "pinch", 0xb8302a, { drag: 0.5, bounce: 0.2, air: 0.1 }),
   // A bottle rocket lying on its stick, its head toward +x.
-  bottle_rocket: k("shop.item.bottle-rocket", "box", [0.3, 0.04, 0.04], 0.02, "pinch", 0xd8c24a, { bounce: 0.1, air: 0.1 }),
+  bottle_rocket: k("shop.item.bottle-rocket", "box", [0.28, 0.04, 0.04], 0.02, "pinch", 0xd8c24a, { bounce: 0.1, air: 0.1 }),
   // A small fire extinguisher standing.
   extinguisher: k("shop.item.extinguisher", "disc", [0.13, 0.38, 0.13], 2.5, "fist", 0xc0281f, { tips: true, bounce: 0.05 }),
   // Barber's clippers lying, the blade toward +z.
