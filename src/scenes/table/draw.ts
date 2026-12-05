@@ -315,6 +315,17 @@ export const THIN_SHADOW_COVER: Readonly<Record<string, number>> = { glass: 0.37
 /** The share for a kind on a tier: none on the rough tier, none for a kind that is not clear glass. */
 export const thinShadowCover = (kindName: string, tier: Stage["tier"]): number | undefined => (tier === "film" ? THIN_SHADOW_COVER[kindName] : undefined);
 
+/**
+ * WHAT LIES FLAT ON THE TABLE'S TOP (the lead's B584 a and B657 1, Dec 5, 2026), by the name of its shape as it is
+ * drawn: the felt, the line, the tape on the rail, the cards and the ranking card. On the rough tier none of them
+ * is drawn into the lamp's shadow picture: each was one draw there, with its triangles a second time, for a
+ * shadow no taller than the thing is thick. On the film tier each casts as before.
+ */
+export const FLAT_ON_THE_TOP: ReadonlySet<string> = new Set(["tablefelt", "tablethe-line", "tablerailtape", "every card", "ranking_card"]);
+
+/** Whether a solid shape of the table is drawn into the lamp's shadow picture on a tier. */
+export const castsOnTier = (shape: string, tier: Stage["tier"]): boolean => tier === "film" || !FLAT_ON_THE_TOP.has(shape);
+
 /** The depth material of a thin shadow: three.js's own, less the points the pattern leaves out. */
 export const thinShadowMaterial = (cover: number): THREE.MeshDepthMaterial => {
   const m = new THREE.MeshDepthMaterial();
@@ -661,7 +672,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
     tableGltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
         ensureBounds(obj.geometry);
-        obj.castShadow = true;
+        obj.castShadow = castsOnTier(obj.name, tier);
         obj.receiveShadow = true;
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         for (const m of mats) {
@@ -1040,7 +1051,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           }
           m.mesh.receiveShadow = true;
         } else {
-          m.mesh.castShadow = true;
+          m.mesh.castShadow = castsOnTier(name, stage.tier);
           m.mesh.receiveShadow = true;
         }
       }
@@ -1071,7 +1082,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         const mesh = new THREE.Mesh(geometryOf(t.kind), materialOf(t.kind));
         mesh.name = t.id;
         if (glb) {
-          mesh.castShadow = true;
+          mesh.castShadow = castsOnTier(t.kind, stage.tier);
           mesh.receiveShadow = true;
         }
         root.add(mesh);
