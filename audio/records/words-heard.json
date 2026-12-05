@@ -55655,6 +55655,166 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:10 PM MT",
    "file": "out/work/sound/rest-cuts/H1.05.take1/H1.05.wav"
+  },
+  "2f457380eea06cc8647220705fd3d263ab02609c5fa4babf15f5c748764e192c:small.en": {
+   "text": "What? Something on my face? Is it the mustache? It's the mustache.",
+   "words": [
+    {
+     "w": "What?",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.861
+    },
+    {
+     "w": "Something",
+     "start": 0.58,
+     "end": 0.86,
+     "p": 0.962
+    },
+    {
+     "w": "on",
+     "start": 0.86,
+     "end": 1.08,
+     "p": 0.989
+    },
+    {
+     "w": "my",
+     "start": 1.08,
+     "end": 1.2,
+     "p": 0.995
+    },
+    {
+     "w": "face?",
+     "start": 1.2,
+     "end": 1.38,
+     "p": 0.999
+    },
+    {
+     "w": "Is",
+     "start": 1.74,
+     "end": 2,
+     "p": 0.916
+    },
+    {
+     "w": "it",
+     "start": 2,
+     "end": 2.12,
+     "p": 0.964
+    },
+    {
+     "w": "the",
+     "start": 2.12,
+     "end": 2.22,
+     "p": 0.99
+    },
+    {
+     "w": "mustache?",
+     "start": 2.22,
+     "end": 2.56,
+     "p": 0.865
+    },
+    {
+     "w": "It's",
+     "start": 3.02,
+     "end": 3.22,
+     "p": 0.984
+    },
+    {
+     "w": "the",
+     "start": 3.22,
+     "end": 3.34,
+     "p": 0.993
+    },
+    {
+     "w": "mustache.",
+     "start": 3.34,
+     "end": 3.7,
+     "p": 0.97
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:11 PM MT",
+   "file": "audio/voice/source/C11.10.take1.wav"
+  },
+  "bc46d2843d204fe8ea881ff040de3aa88305108929faa27be43ca9bd969b9eef:small.en": {
+   "text": "What? Something on my face? Is it the mustache? It's the mustache.",
+   "words": [
+    {
+     "w": "What?",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.856
+    },
+    {
+     "w": "Something",
+     "start": 0.52,
+     "end": 0.82,
+     "p": 0.95
+    },
+    {
+     "w": "on",
+     "start": 0.82,
+     "end": 1.02,
+     "p": 0.992
+    },
+    {
+     "w": "my",
+     "start": 1.02,
+     "end": 1.14,
+     "p": 0.995
+    },
+    {
+     "w": "face?",
+     "start": 1.14,
+     "end": 1.34,
+     "p": 0.999
+    },
+    {
+     "w": "Is",
+     "start": 1.74,
+     "end": 1.96,
+     "p": 0.903
+    },
+    {
+     "w": "it",
+     "start": 1.96,
+     "end": 2.08,
+     "p": 0.965
+    },
+    {
+     "w": "the",
+     "start": 2.08,
+     "end": 2.18,
+     "p": 0.986
+    },
+    {
+     "w": "mustache?",
+     "start": 2.18,
+     "end": 2.5,
+     "p": 0.828
+    },
+    {
+     "w": "It's",
+     "start": 3,
+     "end": 3.16,
+     "p": 0.982
+    },
+    {
+     "w": "the",
+     "start": 3.16,
+     "end": 3.28,
+     "p": 0.993
+    },
+    {
+     "w": "mustache.",
+     "start": 3.28,
+     "end": 3.66,
+     "p": 0.962
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:11 PM MT",
+   "file": "out/work/sound/rest-cuts/C11.10.take1/C11.10.wav"
   }
  },
  "rows": {
@@ -77810,6 +77970,66 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:10 PM MT"
+  },
+  "C11.10": {
+   "id": "C11.10",
+   "piece": "rest9",
+   "take": "C11.10.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "What? Something on my face? Is it the mustache? It's the mustache.",
+   "cut": {
+    "file": "audio/voice/source/C11.10.take1.wav",
+    "start": 0.05,
+    "end": 4.04
+   },
+   "sha256": "bc46d2843d204fe8",
+   "first": {
+    "model": "small.en",
+    "heard": "What? Something on my face? Is it the mustache? It's the mustache.",
+    "pass": true,
+    "want": [
+     "what",
+     "something",
+     "on",
+     "my",
+     "face",
+     "is",
+     "it",
+     "the",
+     "mustache",
+     "its",
+     "the",
+     "mustache"
+    ],
+    "got": [
+     "what",
+     "something",
+     "on",
+     "my",
+     "face",
+     "is",
+     "it",
+     "the",
+     "mustache",
+     "its",
+     "the",
+     "mustache"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:11 PM MT"
   }
  }
 }
