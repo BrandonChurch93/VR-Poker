@@ -1534,3 +1534,23 @@ Browser files in the eighth against the seventh, MEASURED: `engine.headset` 921.
 - **Named for the batch after the tenth, since the last list**: the sound's `b7330004` (B446's form on `dd426531`; 51 new ids; one conflict STATED, the pinned numbers of `livesound.listread`; with the faces' re-written test); Sal's `eac64a73` (over `f4ddd9d4`; his merge was with `ae8f3cf5`, which holds the OLD code tip `4a1e7ed3`: asked 12:15 PM MT to run again on `ad6669fb`); the faces' `7e37ecf7` (`faces.laugh-sound` written again; Vince's smile eyeSquint 0.18 -> 0.20; not yet in B446's form: asked 12:22 PM MT).
 - B459 (4) lines and the proof rule of B908 (3b) sent 12:12 PM MT to the faces', the words', Sal's, the light's, the men's, the sound's, the table's and Vince's head's builders. Files outside a unit's folders on this batch: the faces' `1fb310a0` in `src/scenes/sal/puppet/respond.ts`, `puppet/system.ts`; the faces' `65ff9779` in `src/main.ts`, `src/sound/index.ts`, `src/sound/manifest.ts` and twelve proofs under `out/faces_laugh/b871/` (9.2 MB); the words' `eec832df` in `tests/talk.wordtimes.test.ts`; the table's `75477be0` in `src/scenes/men/glassnight.tool.ts`, `holds.ts`, three `tests/scene.sal.*` files and `tests/join.oneglass.test.ts`.
 - The tenth at 12:21 PM MT: 9 files in; the seven failed files so far are the seven of the list, with the list's counts (MEASURED from its log).
+
+## Dec 5, 12:25 to 12:32 PM MT: the batch after the tenth, begun on `wg-batch3` (unpushed) while the tenth runs
+
+Merges only (git and `tsc`, 4 s each); no test of theirs is run until the tenth ends. Over the two pins (`2c96050b`, `52c961a8`), tsc exit 0 MEASURED after each:
+
+| merge | what | files outside the unit's folders (B459 (4)) |
+|---|---|---|
+| the table's `6a54a970` (`92c5e65f` under it) | the stamps, HandMove.top, new `tests/table.twonights.test.ts` (limits 120 s and 300 s, its own) | none; `tests/table.loosesteps.test.ts` gains a printed list, its bar unmoved |
+| the hands' `d8774e92` (B935; NOT MET stands: one tick of 17.0 degrees, reach 0.815 m against 0.56 m, STATED) | 32 commits; new `tests/hands.ease`, `hands.reach`, `hands.upper-arm` | `src/capture/api.ts` (+9 -7), `src/capture/worldtake.ts` (+22 -4), `src/core/engine.ts` (+3), `src/core/world.ts` (+44): the lead's folders |
+| the shop's `753ab209` (the eight named under it) | `src/shop/plate.ts`, `tests/shop.guard.test.ts` new; `shop.economy-stress`'s near-limit test made two of 90 s each (B851 (5)) | `src/core/world.ts` (B930) |
+| the light's `aeb730f9` | `src/world/lights.ts` alone | none |
+| Sal's `f4ddd9d4` | the gather on hand_ended | `tests/men.test.ts` (one row of the pace table: gather from `hand_ended` to `ante_called` / `night_ended`; the men's file) |
+| `e36f2452` | `PLAYED.md` by its tool (one line) | |
+| Sal's `b5a45067` (`eac64a73` under it; named in B446's form on `ad6669fb`, 54 of 54 STATED) | Sal's body both tiers (film 5.37 MB), `tests/scene.sal.b798-holdsteps.test.ts` new | none |
+
+- `npm run men:holds` after Sal's `b5a45067`: writes nothing (MEASURED). Tip of `wg-batch3`: `c9e85acb`.
+- **The hands' proofs, MEASURED by `git cat-file`**: `d8774e92` brings 350 proof files, 281.2 MB, under `pipeline/look/bench/`; the largest 6.02 MB (`hands_pass30/reading/pair_x3.png`). Seven of its commits are proofs commits over 20 MB (B908 (3b) asks a ruling's number for each): `89dc70f2` 38.9 MB (7:01 AM MT), `2adacd8b` 23.2, `5ce0bd68` 52.5, `5fe75830` 42.8, `c97679ef` 42.7, `6d1d2346` 36.9, `cd7f88d7` 21.7 (11:03 AM MT, after B908). No file is over 10 MB; none is loaded by the page. Told to the lead; I shrink nothing.
+- The shop's proofs in `753ab209`: 47 files, 2.3 MB.
+- Owed on this tree after the tenth ends (they render, so not beside it): the portraits by the tool (Sal's body moved), the probe, the whole unit project.
+- The tenth at 12:28 PM MT: 13 files in; failed so far the seven of the list alone.
