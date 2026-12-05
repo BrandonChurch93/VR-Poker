@@ -2066,7 +2066,23 @@
   "lowerFadeMm": 11,
   "lowerProudMm": 0.3,
   "upperTravelTimes": 0.7,
-  "upperFadeMm": 16
+  "upperFadeMm": 16,
+  "corners": {
+   "note": "the eye's corners at rest (see THE CORNERS AT REST in build_head.py). hollow: skin from fromMm to toMm toward the nose of the inner corner one sees (the first column whose opening is openMm or more), within halfHeightMm of the corner's height and more than frontOfMiddleMm in front of the ball's middle, is brought forward until no point lies behind the mean of its neighbours (rounds passes). outerEndDeg: past this angle round the ball the two lids are turned to meet, outerMeetShareUp of the way up the opening there, over outerRampMm before it, the turn fading over outerFadeMm from each lid's edge. broughtOutOverOpeningMm: in the blink the lower lid is brought out to the upper lid's surface in full only where the opening at rest is this tall, and not at all where there is none.",
+   "openMm": 1.2,
+   "hollow": {
+    "fromMm": -1.0,
+    "toMm": 14,
+    "halfHeightMm": 9,
+    "frontOfMiddleMm": 9,
+    "rounds": 400
+   },
+   "outerEndDeg": 55,
+   "outerRampMm": 1.5,
+   "outerMeetShareUp": 0.5,
+   "outerFadeMm": 6,
+   "broughtOutOverOpeningMm": 2.0
+  }
  },
  "mouthLineMm": -91,
  "lipsMeet": {

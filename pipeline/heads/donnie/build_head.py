@@ -883,6 +883,58 @@ def build_core(T):
             out = np.interp(xs, xs[okc], out[okc])
             return np.convolve(np.pad(out, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
         col = lambda arr, x: np.interp(x, xs, arr)
+        kc = ld.get("corners")
+        if kc:
+            # THE CORNERS AT REST. (a) The inner corner: the template leaves a hollow there (the tear duct's), skin
+            # 4 to 5 mm deeper than the skin round it; in the lids' shade it reads as a darker, pinker patch beside
+            # the eye, and when a lid moves the skin over it is torn open. It is filled: each point of the skin
+            # toward the nose of the corner one sees is brought forward until none lies behind the mean of its
+            # neighbours (a skin drawn over the hollow's rim; what stands forward is left). (b) The outer corner:
+            # the opening ran on round the ball past the angle where the white has taken its side's colour
+            # (eye.whiteShade.toDeg), so its last millimetre showed that colour. Past outerEndDeg round the ball the
+            # two lids are turned to meet, over outerRampMm.
+            sg = 1.0 if c[0] > 0 else -1.0
+            zu0 = by_column(up, P, True, R_EYE + 6.0); zl0 = by_column(lo, P, False, R_EYE + 6.0)
+            op0 = zu0 - zl0
+            seen_x = xs[op0 >= kc["openMm"]]
+            xin = seen_x.min() if sg > 0 else seen_x.max()                 # the inner corner one sees
+            hk = kc["hollow"]
+            un = -sg * (P[skin_i, 0] - xin)                                 # mm toward the nose of it
+            hz = P[ci, 2]
+            hol = skin_i[(un > hk["fromMm"]) & (un < hk["toMm"]) & (np.abs(P[skin_i, 2] - hz) < hk["halfHeightMm"]) & (P[skin_i, 1] < c[1] - hk["frontOfMiddleMm"])]
+            E_, _cnt = edges_of(polys)
+            inh = np.zeros(len(P), bool); inh[hol] = True
+            E_ = E_[inh[E_[:, 0]] | inh[E_[:, 1]]]
+            deg_ = np.maximum(np.bincount(E_.ravel(), minlength=len(P)).astype(float), 1.0)
+            y0 = P[:, 1].copy(); y = y0.copy()
+            for _ in range(hk["rounds"]):
+                m = np.zeros(len(P))
+                np.add.at(m, E_[:, 0], y[E_[:, 1]]); np.add.at(m, E_[:, 1], y[E_[:, 0]])
+                y[hol] = np.minimum(y[hol], (m / deg_)[hol])
+            P[:, 1] = y
+            got_c = dict(hollowPoints=int(len(hol)), broughtForward=int((y0 - y > 0.05).sum()), mostMm=round(float((y0 - y).max()), 2))
+            # (b)
+            oe = kc.get("outerEndDeg")
+            if oe:
+                xe = c[0] + sg * R_EYE * math.sin(math.radians(oe))        # where that angle lies on the eye line, about
+                tt = np.clip(sg * (xs - xe) / kc["outerRampMm"] + 1.0, 0.0, 1.0) * (sg * (xs - c[0]) > 0)
+                zu0 = by_column(up, P, True, R_EYE + 6.0); zl0 = by_column(lo, P, False, R_EYE + 6.0)
+                zm = zl0 + kc["outerMeetShareUp"] * np.maximum(zu0 - zl0, 0.0)
+                dP = np.zeros_like(P)
+                for idx, edge, sign, share in ((up, zu0, 1, 1.0), (lo, zl0, -1, 1.0)):
+                    Qi = P[idx].copy()
+                    dz = col((zm - edge) * tt, P[idx, 0])
+                    w_ = 1 - smooth01(sign * (P[idx, 2] - col(edge, P[idx, 0])) / kc["outerFadeMm"])
+                    rho = np.hypot(Qi[:, 1] - c[1], Qi[:, 2] - c[2])
+                    zn = np.clip(Qi[:, 2] + dz * w_ - c[2], -rho, rho)
+                    Qi[:, 2] = c[2] + zn
+                    Qi[:, 1] = c[1] - np.sqrt(np.maximum(rho ** 2 - zn ** 2, 0.0))
+                    dP[idx] = Qi - P[idx]
+                both_ = np.concatenate([up, lo])
+                P[both_] += dP[both_]
+                P[:] = off_eyes(P, both_)
+                got_c.update(outerEndAtXMm=round(float(xe), 1), lidsTurnedToMeetByUpToMm=round(float(np.abs(dP[both_, 2]).max()), 2))
+            lid_rec[nm + " corners at rest"] = got_c
         d[up] *= ld["upperTravelTimes"]
         zu_rest = by_column(up, P, True, R_EYE + 6.0)             # the upper lid's edge at rest
         zl_rest = by_column(lo, P, False, R_EYE + 6.0)            # the lower lid's edge at rest
@@ -921,6 +973,11 @@ def build_core(T):
         v = Ql - c
         r = np.linalg.norm(v, axis=1)
         rn = r + np.maximum(rseam - r, 0.0) * w
+        if kc:
+            # ... but not beyond the corners, where no lid comes down: there the "upper lid's surface" read was the
+            # skin over the inner corner, 4 to 5 mm off the ball, and the lower lid's points next the corner were
+            # thrown out to it (4 to 4.7 mm toward the nose) while their neighbours stayed: a hole in the blink.
+            rn = r + (rn - r) * np.clip(col(opening, P[lo, 0]) / kc["broughtOutOverOpeningMm"], 0.0, 1.0)
         Ql = c + v / r[:, None] * rn[:, None]
         d[lo] = Ql - P[lo]
         Q = off_eyes(P + d, lo, rest=P)
@@ -937,7 +994,8 @@ def build_core(T):
             if lf.get("lowerUpShare"):
                 # even: the same rise in every column (the share of the opening at its tallest), so the lid's line keeps its form
                 rise = lf["lowerUpShare"] * (opening.max() if lf.get("even") else opening)
-                got["lowerLidRisesUpToMm"] = round(turn(lo, np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd)[0], 2)
+                # (never under where it lies at rest: beside the corners, where the lids lie together, the 0.5 mm kept under the upper lid had drawn it down and opened a slit)
+                got["lowerLidRisesUpToMm"] = round(turn(lo, np.maximum(np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest) if kc else np.minimum(zl_rest + rise, zu_rest - 0.5), zl_rest, lf.get("lowerFadeMm", ld["lowerFadeMm"]), -1, dd)[0], 2)
             if "upperDownShare" in lf:                                    # 0 holds the upper lid's edge where it is at rest
                 got["upperLidComesDownUpToMm"] = round(turn(up, zu_rest - lf["upperDownShare"] * opening, zu_rest, lf.get("upperFadeMm", ld["upperFadeMm"]), 1, dd)[0], 2)
             both = np.concatenate([up, lo])
