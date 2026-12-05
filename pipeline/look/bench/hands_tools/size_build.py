@@ -36,13 +36,13 @@ def load(p):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--side", default="left"); ap.add_argument("--tier", default="film"); ap.add_argument("--json", default="")
+    ap = argparse.ArgumentParser(); ap.add_argument("--side", default="left"); ap.add_argument("--tier", default="film"); ap.add_argument("--json", default=""); ap.add_argument("--dir", default="public/models/hands", help="where the hand files are; a trial build can stand outside the repo")
     a = ap.parse_args()
     kinds = (ROOT / "src/scenes/table/kinds.ts").read_text()
     m = re.search(r'card: k\("table\.thing\.cards", "box", \[([\d.]+), ([\d.]+), ([\d.]+)\]', kinds)
     if not m: sys.exit("size_build: src/scenes/table/kinds.ts no longer gives the card's size as three numbers")
     short, long_ = float(m.group(1)) * 1000, float(m.group(3)) * 1000
-    path = ROOT / f"public/models/hands/{a.side}-hand.{a.tier}.glb"
+    path = (ROOT / a.dir) / f"{a.side}-hand.{a.tier}.glb"
     j, acc = load(path)
     par = {}
     for i, nd in enumerate(j["nodes"]):
@@ -78,7 +78,7 @@ def main():
     band = band[(band[:, 0] > lo) & (band[:, 0] < hi)]
     row = float(band[:, 0].max() - band[:, 0].min())
     res = {
-        "file": str(path.relative_to(ROOT)), "cardMm": {"short": short, "long": long_, "longOverShort": long_ / short},
+        "file": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path), "cardMm": {"short": short, "long": long_, "longOverShort": long_ / short},
         "thumb": {"endBoneMm": float(L * 1000), "tipToEndJointMm": reach * 1000, "tipToEndJointOverLong": reach * 1000 / long_,
                   "breadthMm": across[1] * 1000, "thicknessMm": across[0] * 1000, "breadthOverShort": across[1] * 1000 / short},
         "knuckles": {"jointsIndexToLittleMm": float(np.linalg.norm(kn[0] - kn[3]) * 1000), "rowMm": row * 1000, "rowOverShort": row * 1000 / short},
