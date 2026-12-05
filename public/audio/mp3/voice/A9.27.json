@@ -1,0 +1,278 @@
+{
+ "id": "A9.27",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A9.27",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.27.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[excited, anxious to be right] Straight! Count it, I counted it twice.",
+ "scene": {
+  "file": "audio/voice/source/A9.27.take1.wav",
+  "start": 0.03,
+  "end": 2.9
+ },
+ "seconds": 2.87,
+ "words": {
+  "start": 0.13,
+  "end": 2.93
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.12,
+   "end": 0.13
+  },
+  {
+   "c": "S",
+   "start": 0.13,
+   "end": 0.19
+  },
+  {
+   "c": "t",
+   "start": 0.19,
+   "end": 0.25
+  },
+  {
+   "c": "r",
+   "start": 0.25,
+   "end": 0.31
+  },
+  {
+   "c": "a",
+   "start": 0.31,
+   "end": 0.37
+  },
+  {
+   "c": "i",
+   "start": 0.37,
+   "end": 0.43
+  },
+  {
+   "c": "g",
+   "start": 0.43,
+   "end": 0.49
+  },
+  {
+   "c": "h",
+   "start": 0.49,
+   "end": 0.55
+  },
+  {
+   "c": "t",
+   "start": 0.55,
+   "end": 0.61
+  },
+  {
+   "c": "!",
+   "start": 0.61,
+   "end": 0.77
+  },
+  {
+   "c": " ",
+   "start": 0.77,
+   "end": 0.93
+  },
+  {
+   "c": "C",
+   "start": 0.93,
+   "end": 0.978
+  },
+  {
+   "c": "o",
+   "start": 0.978,
+   "end": 1.026
+  },
+  {
+   "c": "u",
+   "start": 1.026,
+   "end": 1.074
+  },
+  {
+   "c": "n",
+   "start": 1.074,
+   "end": 1.122
+  },
+  {
+   "c": "t",
+   "start": 1.122,
+   "end": 1.17
+  },
+  {
+   "c": " ",
+   "start": 1.17,
+   "end": 1.25
+  },
+  {
+   "c": "i",
+   "start": 1.25,
+   "end": 1.29
+  },
+  {
+   "c": "t",
+   "start": 1.29,
+   "end": 1.33
+  },
+  {
+   "c": ",",
+   "start": 1.33,
+   "end": 1.45
+  },
+  {
+   "c": " ",
+   "start": 1.45,
+   "end": 1.57
+  },
+  {
+   "c": "I",
+   "start": 1.57,
+   "end": 1.65
+  },
+  {
+   "c": " ",
+   "start": 1.65,
+   "end": 1.77
+  },
+  {
+   "c": "c",
+   "start": 1.77,
+   "end": 1.794
+  },
+  {
+   "c": "o",
+   "start": 1.794,
+   "end": 1.818
+  },
+  {
+   "c": "u",
+   "start": 1.818,
+   "end": 1.842
+  },
+  {
+   "c": "n",
+   "start": 1.842,
+   "end": 1.866
+  },
+  {
+   "c": "t",
+   "start": 1.866,
+   "end": 1.89
+  },
+  {
+   "c": "e",
+   "start": 1.89,
+   "end": 1.93
+  },
+  {
+   "c": "d",
+   "start": 1.93,
+   "end": 1.97
+  },
+  {
+   "c": " ",
+   "start": 1.97,
+   "end": 2.05
+  },
+  {
+   "c": "i",
+   "start": 2.05,
+   "end": 2.09
+  },
+  {
+   "c": "t",
+   "start": 2.09,
+   "end": 2.13
+  },
+  {
+   "c": " ",
+   "start": 2.13,
+   "end": 2.21
+  },
+  {
+   "c": "t",
+   "start": 2.21,
+   "end": 2.25
+  },
+  {
+   "c": "w",
+   "start": 2.25,
+   "end": 2.29
+  },
+  {
+   "c": "i",
+   "start": 2.29,
+   "end": 2.423
+  },
+  {
+   "c": "c",
+   "start": 2.423,
+   "end": 2.557
+  },
+  {
+   "c": "e",
+   "start": 2.557,
+   "end": 2.69
+  },
+  {
+   "c": ".",
+   "start": 2.69,
+   "end": 2.93
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Straight!",
+   "start": 0.13,
+   "end": 0.61
+  },
+  {
+   "w": "Count",
+   "start": 0.93,
+   "end": 1.17
+  },
+  {
+   "w": "it,",
+   "start": 1.25,
+   "end": 1.33
+  },
+  {
+   "w": "I",
+   "start": 1.57,
+   "end": 1.65
+  },
+  {
+   "w": "counted",
+   "start": 1.77,
+   "end": 1.97
+  },
+  {
+   "w": "it",
+   "start": 2.05,
+   "end": 2.13
+  },
+  {
+   "w": "twice.",
+   "start": 2.21,
+   "end": 2.69
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "de640327feb37ef5",
+  "sound": {
+   "from": 0.03,
+   "to": 2.75
+  },
+  "firstWordAfterSound": 0.1
+ }
+}

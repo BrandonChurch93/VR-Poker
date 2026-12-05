@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 315 cut files heard; 299 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
+Counts: 316 cut files heard; 300 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -53,7 +53,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (299)
+## Passed (300)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -274,6 +274,7 @@ None.
 | `A9.22` | rest9 | Trips. | Trips. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A9.24` | rest9 | Trips! I got trips, look, trips! | Trips! I got trips! Look! Trips! | not needed | passed |
 | `A9.26` | rest9 | Straight. | Straight | not needed | passed |
+| `A9.27` | rest9 | Straight! Count it, I counted it twice. | Straight! Count it! I counted it twice! | not needed | passed |
 | `A9.28` | rest9 | Flush — beautiful. | Flush, beautiful. | not needed | passed |
 | `A9.30` | rest9 | Flush! They all match! | Flush they all match | not needed | passed |
 | `A9.31` | rest9 | Full house, this is why I own the building. | Full House! This is why I own the building! | not needed | passed |

@@ -41902,6 +41902,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:24 AM MT",
    "file": "out/work/sound/rest-cuts/A8.10.take1/A8.10.wav"
+  },
+  "ad6bcea2d0b4a2335900095491a82e89a0d169fb9a4287477d288b6feb2ba21b:small.en": {
+   "text": "Straight! Count it! I counted it twice!",
+   "words": [
+    {
+     "w": "Straight!",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.775
+    },
+    {
+     "w": "Count",
+     "start": 1.18,
+     "end": 1.18,
+     "p": 0.928
+    },
+    {
+     "w": "it!",
+     "start": 1.18,
+     "end": 1.36,
+     "p": 0.991
+    },
+    {
+     "w": "I",
+     "start": 1.58,
+     "end": 1.68,
+     "p": 0.995
+    },
+    {
+     "w": "counted",
+     "start": 1.68,
+     "end": 1.92,
+     "p": 0.975
+    },
+    {
+     "w": "it",
+     "start": 1.92,
+     "end": 2.16,
+     "p": 0.997
+    },
+    {
+     "w": "twice!",
+     "start": 2.16,
+     "end": 2.42,
+     "p": 0.983
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:25 AM MT",
+   "file": "audio/voice/source/A9.27.take1.wav"
+  },
+  "de640327feb37ef5a208c64c06ef550fa0bedcb5a8f65c2626335a0fb2755a46:small.en": {
+   "text": "Straight! Count it! I counted it twice!",
+   "words": [
+    {
+     "w": "Straight!",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.719
+    },
+    {
+     "w": "Count",
+     "start": 1.12,
+     "end": 1.14,
+     "p": 0.935
+    },
+    {
+     "w": "it!",
+     "start": 1.14,
+     "end": 1.32,
+     "p": 0.992
+    },
+    {
+     "w": "I",
+     "start": 1.56,
+     "end": 1.66,
+     "p": 0.995
+    },
+    {
+     "w": "counted",
+     "start": 1.66,
+     "end": 1.9,
+     "p": 0.977
+    },
+    {
+     "w": "it",
+     "start": 1.9,
+     "end": 2.12,
+     "p": 0.997
+    },
+    {
+     "w": "twice!",
+     "start": 2.12,
+     "end": 2.4,
+     "p": 0.986
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:25 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.27.take1/A9.27.wav"
   }
  },
  "rows": {
@@ -57627,6 +57727,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:24 AM MT"
+  },
+  "A9.27": {
+   "id": "A9.27",
+   "piece": "rest9",
+   "take": "A9.27.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Straight! Count it, I counted it twice.",
+   "cut": {
+    "file": "audio/voice/source/A9.27.take1.wav",
+    "start": 0.03,
+    "end": 2.9
+   },
+   "sha256": "de640327feb37ef5",
+   "first": {
+    "model": "small.en",
+    "heard": "Straight! Count it! I counted it twice!",
+    "pass": true,
+    "want": [
+     "straight",
+     "count",
+     "it",
+     "i",
+     "counted",
+     "it",
+     "twice"
+    ],
+    "got": [
+     "straight",
+     "count",
+     "it",
+     "i",
+     "counted",
+     "it",
+     "twice"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:25 AM MT"
   }
  }
 }
