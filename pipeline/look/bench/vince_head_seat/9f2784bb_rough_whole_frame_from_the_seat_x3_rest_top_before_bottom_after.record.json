@@ -1,0 +1,28 @@
+{
+ "renderedFrom": {
+  "commit": "9f2784bbb87680ce33bc5d7ec227cc1fa8a26867",
+  "changes": 0,
+  "how": "as the teeth's pairs of this commit"
+ },
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67
+ },
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "face": "rest",
+ "layout": "top: rough before (f56bb9a6); bottom: rough of this commit; whole 960 x 960 frames, not resized",
+ "fileFormat": "JPEG at quality 90; no number read from this file",
+ "picture": "9f2784bb_rough_whole_frame_from_the_seat_x3_rest_top_before_bottom_after.jpg",
+ "sha256": "fe21933a3f2df5064850db011ac97f8088fc571ac8cec13f3153ecff54223c7f"
+}
