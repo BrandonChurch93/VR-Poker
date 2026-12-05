@@ -95,7 +95,12 @@ export interface PlayerStats {
   guardHolds: number;
   guardHeldSeconds: number;
   guardDeepestDb: number;
-  /** Sound the count did not see: a drawn frame took longer than TUNING.guardWatchFrames. In seconds. */
+  /**
+   * Sound the count did not see, in seconds: the frames between two readings that neither reached,
+   * because more than TUNING.guardWatchFrames came between them. A reading is taken at every drawn
+   * frame while the player runs, and once more when these stats are asked for, so the numbers speak
+   * for every frame up to that moment. While the player does not run nothing is read.
+   */
   guardUnseenSeconds: number;
   /** false: this context cannot be watched, or the player was made without the guard. The four numbers above are then 0 and mean nothing. */
   guardWatched: boolean;
@@ -443,7 +448,12 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     ramp(feeds.effects.gain, to, seconds);
   };
 
+  // The stats speak for every frame up to the moment they are asked for: a reading is taken first, so
+  // what sounded since the last drawn frame is counted, or, where it is more than the look-back holds
+  // (TUNING.guardWatchFrames), is added to `guardUnseenSeconds`. Without it a stretch after the last
+  // drawn frame was in neither number (found Dec 5, 2026: the last second of a render of the tools).
   const guardStats = () => {
+    if (running) watchGuard();
     const c = counter.counts();
     return { guardHolds: c.holds, guardHeldSeconds: c.heldSeconds, guardDeepestDb: c.deepestDb, guardUnseenSeconds: c.unseenSeconds, guardWatched: watchers.length > 0, limiter: limiter.state, limiterWhy: limiter.why };
   };
