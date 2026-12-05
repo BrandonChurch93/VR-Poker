@@ -856,13 +856,15 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
         if (!(o as THREE.Mesh).isMesh || (o as THREE.SkinnedMesh).isSkinnedMesh) return;
         if (!manKeyFromObject(o)) return;
         let cur: THREE.Object3D | null = o;
+        let inHead = Boolean((o as THREE.Mesh).morphTargetDictionary);
+        let isCigar = false;
         while (cur) {
-          if (cur.name === "head" || cur.name.includes("head") || (o as THREE.Mesh).morphTargetDictionary) {
-            (o as THREE.Mesh).castShadow = false;
-            break;
-          }
+          const nm = cur.name.toLowerCase();
+          if (nm.includes("cigar")) isCigar = true;
+          if (cur.name === "head" || nm.includes("head")) inHead = true;
           cur = cur.parent;
         }
+        if (inHead && !isCigar) (o as THREE.Mesh).castShadow = false;
       });
     }
     if (NEON_MASK_ON && neonMaskTaggedCount < 6 && (neonMaskScanCalls < 4 || neonMaskScanCalls % 30 === 0)) {
