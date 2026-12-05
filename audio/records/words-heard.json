@@ -17418,6 +17418,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:32 AM MT",
    "file": "out/work/sound/rest-cuts/A9.13.take1/A9.13.wav"
+  },
+  "241c34cc4fe81110517f997db3a6106ee425b8245cae7cc60c6c5a9e4824541b:small.en": {
+   "text": "Ugh... Ugh... Fold...",
+   "words": [
+    {
+     "w": "Ugh...",
+     "start": 0,
+     "end": 1.08,
+     "p": 0.432
+    },
+    {
+     "w": "Ugh...",
+     "start": 1.08,
+     "end": 1.74,
+     "p": 0.686
+    },
+    {
+     "w": "Fold...",
+     "start": 1.74,
+     "end": 2.58,
+     "p": 0.551
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:32 AM MT",
+   "file": "audio/voice/source/A6.76.take1.wav"
+  },
+  "d406b155cbf254f277720004b8d827f4470f3befd1300ce0411649334dca8610:small.en": {
+   "text": "Ugh... Ugh... Fold.",
+   "words": [
+    {
+     "w": "Ugh...",
+     "start": 0,
+     "end": 1.04,
+     "p": 0.42
+    },
+    {
+     "w": "Ugh...",
+     "start": 1.04,
+     "end": 1.74,
+     "p": 0.68
+    },
+    {
+     "w": "Fold.",
+     "start": 1.74,
+     "end": 1.98,
+     "p": 0.671
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:32 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.76.take1/A6.76.wav"
   }
  },
  "rows": {
@@ -23056,6 +23108,47 @@
     "neighbour": [],
     "other": [],
     "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:32 AM MT"
+  },
+  "A6.76": {
+   "id": "A6.76",
+   "piece": "rest9",
+   "take": "A6.76.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Fold.",
+   "cut": {
+    "file": "audio/voice/source/A6.76.take1.wav",
+    "start": 0.04,
+    "end": 2.59
+   },
+   "sha256": "d406b155cbf254f2",
+   "first": {
+    "model": "small.en",
+    "heard": "Ugh... Ugh... Fold.",
+    "pass": true,
+    "want": [
+     "fold"
+    ],
+    "got": [
+     "fold"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ugh",
+     "ugh"
+    ]
    },
    "second": null,
    "verdict": "passed",

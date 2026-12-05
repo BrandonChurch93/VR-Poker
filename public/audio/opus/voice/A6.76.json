@@ -1,0 +1,83 @@
+{
+ "id": "A6.76",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A6.76",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.76.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[let down, sighing] [sighs] Fold.",
+ "scene": {
+  "file": "audio/voice/source/A6.76.take1.wav",
+  "start": 0.04,
+  "end": 2.59
+ },
+ "seconds": 2.55,
+ "words": {
+  "start": 1.72,
+  "end": 2.68
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.8,
+   "end": 0.92
+  },
+  {
+   "c": " ",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "c": "F",
+   "start": 1.72,
+   "end": 1.86
+  },
+  {
+   "c": "o",
+   "start": 1.86,
+   "end": 2
+  },
+  {
+   "c": "l",
+   "start": 2,
+   "end": 2.14
+  },
+  {
+   "c": "d",
+   "start": 2.14,
+   "end": 2.28
+  },
+  {
+   "c": ".",
+   "start": 2.28,
+   "end": 2.68
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Fold.",
+   "start": 1.72,
+   "end": 2.28
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d406b155cbf254f2",
+  "sound": {
+   "from": 0.03,
+   "to": 2.43
+  },
+  "firstWordAfterSound": 1.69
+ }
+}
