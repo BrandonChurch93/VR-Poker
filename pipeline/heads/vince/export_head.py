@@ -535,7 +535,12 @@ def main():
     PRE = json.load(open(os.path.join(HERE, "presets.json")))
     for nm, mix in list(PRE["faces"].items()) + list(PRE.get("more", {}).items()):
         shots.append(("preset_" + nm, "front", mix))
-    only = [a for a in ARGS[5:]]
+    only = [a for a in ARGS[5:] if not a.startswith("mix:")]
+    for a in ARGS[5:]:                                      # any mix of shapes as a shot: mix:<name>:<view>:<shape>=<weight>,...
+        if a.startswith("mix:"):
+            _, nm, view, ws = a.split(":", 3)
+            shots.append((nm, view, {k: float(x) for k, x in (kv.split("=") for kv in ws.split(",") if kv)}))
+            only.append(nm)
     rec = {"metresPerPixel": 0.56 / S[1], "eyeRow": {}, "views": {}}
     for name, view, weights in shots:
         if only and name not in only:

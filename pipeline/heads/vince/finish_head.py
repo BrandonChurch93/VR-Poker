@@ -558,6 +558,109 @@ for side, k in (("L", "eyeBlinkLeft"), ("R", "eyeBlinkRight")):
     REC["blink"][k] = {"lengthenedBy": round(float(f), 2), "showingAt1": share, "openHeightAt1M": hgt}
 lap("lids clear of the balls")
 
+
+# ------------------------------------------------------------------ lids clear of the balls in mixes of shapes too
+# Each shape alone was cleared above. Shapes add in straight lines while the eye turns in an arc and the dome over the
+# iris goes with it, so a lid can stand in the ball in a mix that no shape alone shows: a look up with a look aside,
+# a look at half, a look under a half blink, the faces of presets.json. Each such mix is cleared as a whole and what
+# it takes is shared out over the shapes of the mix that move the point (by their weights), round after round.
+def gaze_mix(w):
+    g = {}
+    for side, nm in (("L", "Left"), ("R", "Right")):
+        pitch = math.radians(TURN["down"] * w.get("eyeLookDown" + nm, 0.0) - TURN["up"] * w.get("eyeLookUp" + nm, 0.0))
+        yaw = math.radians((1.0 if side == "L" else -1.0) * (TURN["out"] * w.get("eyeLookOut" + nm, 0.0) - TURN["in"] * w.get("eyeLookIn" + nm, 0.0)))
+        g[side] = np.array([math.cos(pitch) * math.sin(yaw), -math.cos(pitch) * math.cos(yaw), -math.sin(pitch)])
+    return g
+
+
+def mix_list():
+    out = []
+    for nm, other in (("Left", {"In": "In", "Out": "Out"}), ("Right", {"In": "In", "Out": "Out"})):
+        looks = []
+        for a in ("Up", "Down", None):
+            for b in ("In", "Out", None):
+                if a or b:
+                    looks.append({("eyeLook%s%s" % (x, nm)): 1.0 for x in (a, b) if x})
+        with_ = [{}, {"eyeSquint" + nm: 1.0}, {"eyeBlink" + nm: 0.5}, {"eyeWide" + nm: 1.0}, {"browDown" + nm: 1.0}, {"cheekSquint" + nm: 1.0}]
+        for lk in looks:
+            for share in (1.0, 0.75, 0.5, 0.25):
+                for more in with_:
+                    w = {k: share * x for k, x in lk.items()}
+                    w.update(more)
+                    out.append(w)
+        for more in with_[1:]:
+            for more2 in with_[1:]:
+                if more is not more2:
+                    w = dict(more); w.update(more2); out.append(w)
+    _pr = json.load(open(os.path.join(HERE, "presets.json")))
+    for grp in ("faces", "more"):
+        for nm, w in _pr.get(grp, {}).items():
+            w = {k: float(x) for k, x in w.items() if k in shapes}
+            out.append(w)
+            out.append({k: 0.5 * x for k, x in w.items()})
+    return out
+
+
+def mix_through(w):
+    """skin points of the mix that stand inside a ball (its dome counted, turned as the mix turns it), and how deep."""
+    P = V.copy()
+    for k, x in w.items():
+        P += x * shapes[k]
+    gz, n, deep = gaze_mix(w), 0, 0.0
+    for s_, e in eyes.items():
+        d = P[sk_i] - e["c"]
+        r = np.linalg.norm(d, axis=1)
+        rb = e["r"] + cornea(d / np.maximum(r, 1e-9)[:, None], gz[s_])
+        n += int((r < rb - 1e-6).sum()); deep = max(deep, float((rb - r).max()))
+    return n, max(deep, 0.0)
+
+
+MIXES = mix_list()
+alone0 = {k: shapes[k].copy() for k in shapes}
+first = [mix_through(w) for w in MIXES]
+REC["eyeballThroughLidMixes"] = {
+    "mixes": len(MIXES),
+    "note": "looks up, down, in, out and their pairs at 1, 0.75, 0.5 and 0.25, each alone and with a squint, a half blink, a wide eye, a low brow or a raised cheek; those five in pairs; every face of presets.json at 1 and at 0.5",
+    "before": {"mixesWithPoints": int(sum(1 for n, _ in first if n)), "mostPoints": int(max(n for n, _ in first)), "deepestMm": round(max(dp for _, dp in first) * 1000, 3)},
+}
+MIX_CLEAR = os.environ.get("VINCE_NO_MIX_CLEAR") != "1"        # switched off only to make the "before" still of a pair
+REC["eyeballThroughLidMixes"]["cleared"] = MIX_CLEAR
+for rnd in range(12 if MIX_CLEAR else 0):
+    hit = 0
+    for w in MIXES:
+        P = V.copy()
+        for k, x in w.items():
+            P += x * shapes[k]
+        gz, c = gaze_mix(w), np.zeros((len(sk_i), 3))
+        for s_, e in eyes.items():
+            d = P[sk_i] - e["c"]
+            r = np.linalg.norm(d, axis=1)
+            least = e["r"] + E["lidGapM"] + LID_T + cornea(d / np.maximum(r, 1e-9)[:, None], gz[s_])
+            ins = r < least - 1e-7
+            c[ins] = d[ins] / np.maximum(r[ins], 1e-9)[:, None] * (least[ins] - r[ins])[:, None]
+        if not c.any():
+            continue
+        hit += 1
+        ks = [k for k, x in w.items() if x > 0]
+        mv = np.array([(np.abs(shapes[k][sk_i]).max(1) > 1e-5) * w[k] for k in ks])         # the share of each shape at each point
+        none = mv.sum(0) <= 0
+        mv[:, none] = np.array([w[k] for k in ks])[:, None]
+        den = (mv * np.array([w[k] for k in ks])[:, None]).sum(0)
+        for i, k in enumerate(ks):
+            shapes[k][sk_i] += c * (mv[i] / den)[:, None]
+    if not hit:
+        break
+last = [mix_through(w) for w in MIXES]
+grown = {k: round(float(np.linalg.norm(shapes[k] - alone0[k], axis=1).max()) * 1000, 3) for k in shapes}
+REC["eyeballThroughLidMixes"].update({
+    "rounds": (rnd + 1) if MIX_CLEAR else 0,
+    "after": {"mixesWithPoints": int(sum(1 for n, _ in last if n)), "mostPoints": int(max(n for n, _ in last)), "deepestMm": round(max(dp for _, dp in last) * 1000, 3)},
+    "shapesMovedMm": {k: v for k, v in sorted(grown.items(), key=lambda kv: -kv[1]) if v > 0},
+    "shapesMovedNote": "the farthest any lid point of the shape was moved off the ball to clear the mixes: at that shape alone the lid stands that much farther off the ball than the shape alone needs",
+})
+del alone0
+lap("lids clear in mixes " + json.dumps({k: REC["eyeballThroughLidMixes"][k] for k in ("mixes", "before", "rounds", "after")}))
+
 # ------------------------------------------------------------------ teeth: no root stands through the mouth's lining at rest
 def crossings(P, soft_tr):
     """for each point: how many times a line from it straight to the front crosses the soft surface (skin and mouth lining)."""
