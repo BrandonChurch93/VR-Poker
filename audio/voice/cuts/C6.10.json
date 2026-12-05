@@ -1,0 +1,145 @@
+{
+ "id": "C6.10",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "C6.10",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C6.10.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, unbothered] Thanks.",
+ "scene": {
+  "file": "audio/voice/source/C6.10.take1.wav",
+  "start": 0.04,
+  "end": 0.95
+ },
+ "seconds": 0.91,
+ "words": {
+  "start": 0.531,
+  "end": 1.08
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.121
+  },
+  {
+   "c": "T",
+   "start": 0.121,
+   "end": 0.142
+  },
+  {
+   "c": "h",
+   "start": 0.142,
+   "end": 0.243
+  },
+  {
+   "c": "a",
+   "start": 0.243,
+   "end": 0.283
+  },
+  {
+   "c": "n",
+   "start": 0.283,
+   "end": 0.344
+  },
+  {
+   "c": "k",
+   "start": 0.344,
+   "end": 0.425
+  },
+  {
+   "c": "s",
+   "start": 0.425,
+   "end": 0.465
+  },
+  {
+   "c": ".",
+   "start": 0.465,
+   "end": 0.465
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Thanks.",
+   "start": 0.121,
+   "end": 0.465
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "3f7455728247615a",
+  "sound": {
+   "from": 0.03,
+   "to": 0.79
+  },
+  "firstWordAfterSound": 0.091,
+  "movedBy": {
+   "start": {
+    "w": "Thanks.",
+    "by": 0.41,
+    "timing": 0.531,
+    "tool": 0.121
+   },
+   "end": {
+    "w": "Thanks.",
+    "by": 0.135,
+    "timing": 0.6,
+    "tool": 0.465
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.463,
+   "end": 0.531
+  },
+  {
+   "c": "T",
+   "start": 0.531,
+   "end": 0.543
+  },
+  {
+   "c": "h",
+   "start": 0.543,
+   "end": 0.554
+  },
+  {
+   "c": "a",
+   "start": 0.554,
+   "end": 0.566
+  },
+  {
+   "c": "n",
+   "start": 0.566,
+   "end": 0.577
+  },
+  {
+   "c": "k",
+   "start": 0.577,
+   "end": 0.589
+  },
+  {
+   "c": "s",
+   "start": 0.589,
+   "end": 0.6
+  },
+  {
+   "c": ".",
+   "start": 0.6,
+   "end": 1.08
+  }
+ ]
+}

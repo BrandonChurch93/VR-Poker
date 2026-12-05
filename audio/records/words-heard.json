@@ -70951,6 +70951,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:40 PM MT",
    "file": "out/work/sound/rest-cuts/A3.19.take1/A3.19.wav"
+  },
+  "115179e317bfe73f1c47bb6539173edab30dfaeab93df78241f359df793f3d1c:small.en": {
+   "text": "Thanks.",
+   "words": [
+    {
+     "w": "Thanks.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.919
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:41 PM MT",
+   "file": "audio/voice/source/C6.10.take1.wav"
+  },
+  "3f7455728247615ac099787a2775ccdcc97e0d71264ec44777745daf3cad936e:small.en": {
+   "text": "Thanks.",
+   "words": [
+    {
+     "w": "Thanks.",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.921
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:41 PM MT",
+   "file": "out/work/sound/rest-cuts/C6.10.take1/C6.10.wav"
   }
  },
  "rows": {
@@ -99836,6 +99864,44 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:40 PM MT"
+  },
+  "C6.10": {
+   "id": "C6.10",
+   "piece": "rest9",
+   "take": "C6.10.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Thanks.",
+   "cut": {
+    "file": "audio/voice/source/C6.10.take1.wav",
+    "start": 0.04,
+    "end": 0.95
+   },
+   "sha256": "3f7455728247615a",
+   "first": {
+    "model": "small.en",
+    "heard": "Thanks.",
+    "pass": true,
+    "want": [
+     "thanks"
+    ],
+    "got": [
+     "thanks"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:41 PM MT"
   }
  }
 }
