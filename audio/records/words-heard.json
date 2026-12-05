@@ -51233,6 +51233,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 10:58 AM MT",
    "file": "out/work/sound/rest-cuts/F1.26.take1/F1.26.wav"
+  },
+  "52c857e5ab44c545b6017884928f9a7f5fd6794bba1a85a5e8fc8f61691df30a:small.en": {
+   "text": "Ha!",
+   "words": [
+    {
+     "w": "Ha!",
+     "start": 0,
+     "end": 0.84,
+     "p": 0.147
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:58 AM MT",
+   "file": "audio/voice/source/F1.26.take1.remake.wav"
+  },
+  "435c43bcdf7d3cecab885cb6e56f0749c91eb12bdc5a2ac10db02bb7cc4bc196:small.en": {
+   "text": "Ha!",
+   "words": [
+    {
+     "w": "Ha!",
+     "start": 0,
+     "end": 0.8,
+     "p": 0.14
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 10:58 AM MT",
+   "file": "out/work/sound/rest-cuts/F1.26.take1.remake/F1.26.wav"
   }
  },
  "rows": {
