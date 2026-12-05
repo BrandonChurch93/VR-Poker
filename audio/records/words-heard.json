@@ -48456,6 +48456,34 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 8:17 AM MT",
    "file": "out/work/sound/rest-cuts/A6.60.take1.remake/A6.60.wav"
+  },
+  "d54be95048c6b4cf650162640810d94e8d7102af3905580b79a3f6a8268912aa:small.en": {
+   "text": "Flush",
+   "words": [
+    {
+     "w": "Flush",
+     "start": 0,
+     "end": 0.82,
+     "p": 0.799
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:17 AM MT",
+   "file": "audio/voice/source/A9.29.take1.remake.wav"
+  },
+  "7aa4f3ae43c5534d543c11babc93bd24a4b5157cb4dce736cc27ad0b3e09e79f:small.en": {
+   "text": "Flush.",
+   "words": [
+    {
+     "w": "Flush.",
+     "start": 0,
+     "end": 0.68,
+     "p": 0.806
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:17 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.29.take1.remake/A9.29.wav"
   }
  },
  "rows": {
@@ -66989,6 +67017,44 @@
    "listenFirst": true,
    "by": "both hearings",
    "when": "Dec 5, 2026, 8:16 AM MT"
+  },
+  "A9.29": {
+   "id": "A9.29",
+   "piece": "rest9",
+   "take": "A9.29.take1.remake",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Flush.",
+   "cut": {
+    "file": "audio/voice/source/A9.29.take1.remake.wav",
+    "start": 0.13,
+    "end": 1.14
+   },
+   "sha256": "7aa4f3ae43c5534d",
+   "first": {
+    "model": "small.en",
+    "heard": "Flush.",
+    "pass": true,
+    "want": [
+     "flush"
+    ],
+    "got": [
+     "flush"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:17 AM MT"
   }
  }
 }

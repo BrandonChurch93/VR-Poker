@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 368 cut files heard; 347 pass (17 of them by the second hearing only); 0 a fault by both hearings; 2 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
+Counts: 369 cut files heard; 348 pass (17 of them by the second hearing only); 0 a fault by both hearings; 2 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -59,7 +59,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (347)
+## Passed (348)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -320,6 +320,7 @@ None.
 | `A9.26` | rest9 | Straight. | Straight | not needed | passed |
 | `A9.27` | rest9 | Straight! Count it, I counted it twice. | Straight! Count it! I counted it twice! | not needed | passed |
 | `A9.28` | rest9 | Flush — beautiful. | Flush, beautiful. | not needed | passed |
+| `A9.29` | rest9 | Flush. | Flush. | not needed | passed |
 | `A9.30` | rest9 | Flush! They all match! | Flush they all match | not needed | passed |
 | `A9.31` | rest9 | Full house, this is why I own the building. | Full House! This is why I own the building! | not needed | passed |
 | `A9.32` | rest9 | Full house. Sorry. | Full House, sorry. | not needed | passed |
