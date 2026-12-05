@@ -683,9 +683,11 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     _, (iy, ix) = ndimage.distance_transform_edt(~done, return_indices=True)
     pic = pic[iy, ix]
     rpic = rpic[iy, ix]; rpic[S - pa:, S - pa:] = T["roughness"]
-    k3 = S // S3; rsmall = rpic.reshape(S3, k3, S3, k3).mean(axis=(1, 3))
-    r8 = np.zeros((S3, S3, 3), dtype=np.uint8); r8[:, :, 0] = 255; r8[:, :, 1] = np.clip(rsmall * 255 + 0.5, 0, 255).astype(np.uint8)
-    rb_ = io.BytesIO(); Image.fromarray(r8).save(rb_, format="PNG", optimize=True)
+    rb_ = io.BytesIO()
+    if S3:                                                              # 0: no roughness picture, one roughness for the whole head (the rough tier, lead's B1054 (4))
+        k3 = S // S3; rsmall = rpic.reshape(S3, k3, S3, k3).mean(axis=(1, 3))
+        r8 = np.zeros((S3, S3, 3), dtype=np.uint8); r8[:, :, 0] = 255; r8[:, :, 1] = np.clip(rsmall * 255 + 0.5, 0, 255).astype(np.uint8)
+        Image.fromarray(r8).save(rb_, format="PNG", optimize=True)
     pic[S - pa:, S - pa:] = 255.0                                       # the mouth's parts carry their own colours over white
     # the normal picture, in the frame the page builds at each pixel (no tangents in the file; the picture's green flipped)
     sc = S2 / S
@@ -784,6 +786,8 @@ def write(Hd, G, name, toothpick_t, ride):
         return keep_m[i]
     # the head's own material: his colour, the normal picture
     head_m = {"name": "clay_head", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": 1.0, "metallicRoughnessTexture": {"index": 2}}, "normalTexture": {"index": 1}}
+    if not G["roughness"]:
+        head_m["pbrMetallicRoughness"] = {"baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": T["roughness"]}
     new_mats.append(head_m)
     meshes, nodes = [], []
     for nm, c in (("eyeball_L", balls_new[0]), ("eyeball_R", balls_new[1])):
@@ -823,8 +827,8 @@ def write(Hd, G, name, toothpick_t, ride):
     root = dict(Hd["node"]["vince_head"]); root["children"] = [3]
     nodes.append(root)
     g = {"asset": {"version": "2.0", "generator": "pipeline/heads/vince/tripo/fit_head.py"}, "scene": 0, "scenes": [{"nodes": [4]}], "nodes": nodes, "meshes": meshes, "materials": new_mats,
-         "textures": [{"source": 0, "sampler": 0}, {"source": 1, "sampler": 0}, {"source": 2, "sampler": 0}], "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
-         "images": [{"name": "his_colour", "bufferView": view(G["colour"]), "mimeType": "image/jpeg"}, {"name": "his_normal", "bufferView": view(G["normal"]), "mimeType": "image/jpeg" if G["normal"][:2] == b"\xff\xd8" else "image/png"}, {"name": "his_roughness", "bufferView": view(G["roughness"]), "mimeType": "image/png"}],
+         "textures": [{"source": 0, "sampler": 0}, {"source": 1, "sampler": 0}] + ([{"source": 2, "sampler": 0}] if G["roughness"] else []), "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
+         "images": [{"name": "his_colour", "bufferView": view(G["colour"]), "mimeType": "image/jpeg"}, {"name": "his_normal", "bufferView": view(G["normal"]), "mimeType": "image/jpeg" if G["normal"][:2] == b"\xff\xd8" else "image/png"}] + ([{"name": "his_roughness", "bufferView": view(G["roughness"]), "mimeType": "image/png"}] if G["roughness"] else []),
          "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": sum(len(x) for x in blobs)}]}
     for k_ in ("extensionsUsed", "extensionsRequired"):
         if k_ in j:
