@@ -3,7 +3,8 @@
   python3 pipeline/heads/vince/blind_pack.py frames <work folder>
       prints the frame:... arguments for export_head.py render, one shot a line (each framed as its tile is framed)
   python3 pipeline/heads/vince/blind_pack.py pack <work folder> <copy of F2> <copy of P2> <out folder> <shots folder>...
-      writes A.png ... F.png and key.json into the out folder
+      writes A.png ... F.png and key.json into the out folder; a shot whose still is not in the shots folders is left out, and
+      G.png is the eyes of A.png enlarged three times, the tile above and the render below
 
 Nothing is written on a picture and no file name says what it is; key.json says it. The left half of every pair is a
 copy of the tile it claims to be: the pack is not written unless each left half, read back from the written file, equals
@@ -96,7 +97,10 @@ key = {"made": NOW.strftime("%b %-d, %Y, %H:%M UTC"), "agent": "vince_head_build
        "engine": "Cycles, CPU", "ground": VJ["proofs"]["groundRgb"], "light": VJ["proofs"]["lightSaid"], "lamp": VJ["proofs"]["lamp"],
        "layout": "each pair: Target on the left (a copy of the sheet's tile), the render on the right, both %d x %d, nothing between them, nothing written on them" % (W, Hh),
        "filmSha256": sha(os.path.join(ROOT, "public", "assets", "men", "vince-head.film.glb")), "pictures": {}}
+EYES = {"code": "G", "of": "A", "box": [410, 290, 800, 480], "times": 3}        # the eyes of the rest pair, enlarged (lead's B563)
 for code, face, view in SHOTS:
+    if code not in stills:                                  # a pack of fewer pairs: only the shots that were rendered
+        continue
     path, v = stills[code]
     still = Image.open(path).convert("RGB")
     assert still.size == (W, Hh), still.size
@@ -123,5 +127,17 @@ for code, face, view in SHOTS:
     row["sha256"] = sha(out)
     key["pictures"][code + ".png"] = row
     print(out)
+    if code == EYES["of"]:
+        bx, k = tuple(EYES["box"]), EYES["times"]
+        w, h = (bx[2] - bx[0]) * k, (bx[3] - bx[1]) * k
+        fresh, _, _, _, _ = tile(face, view)
+        can = Image.new("RGB", (w, 2 * h + 8), (255, 255, 255))
+        can.paste(fresh.crop(bx).resize((w, h), Image.LANCZOS), (0, 0)); can.paste(still.crop(bx).resize((w, h), Image.LANCZOS), (0, h + 8))
+        out = os.path.join(OUT, EYES["code"] + ".png")
+        can.save(out)
+        key["pictures"][EYES["code"] + ".png"] = {"face": face, "view": view, "weights": v["weights"], "samples": v["samples"], "metresPerPixel": mpp / k, "target": sheet, "tile": what,
+            "boxInTheFrame": list(bx), "enlargedBy": k, "what": "the eyes of %s.png, both halves cut by one box and enlarged %d times by one resampling: the sheet's tile above, the render below, a white strip of 8 pixels between" % (code, k),
+            "sha256": sha(out)}
+        print(out)
 json.dump(key, open(os.path.join(OUT, "key.json"), "w"), indent=1)
 print(os.path.join(OUT, "key.json"))
