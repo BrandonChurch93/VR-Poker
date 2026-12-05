@@ -45,7 +45,7 @@
   "fit": {
    "profileWorstMm": [
     -56,
-    -17.92797125174898
+    -17.927971251464975
    ],
    "profileMeanAbsMm": 2.37,
    "profileErrByHeightMm": {
@@ -110,7 +110,7 @@
    }
   },
   "travelSpreadOverTheCheek": {
-   "skinPointsInTheRegion": 392,
+   "skinPointsInTheRegion": 390,
    "mostAPointsMoveChangedMm": {
     "jawOpen": 7.38,
     "mouthLeft": 7.18,
@@ -205,7 +205,7 @@
    "cheekSquintLeft": [
     {
      "what": "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)",
-     "skinPointsWithinOneWidthOfTheLine": 62,
+     "skinPointsWithinOneWidthOfTheLine": 56,
      "deepestAtAPointMm": 2.24,
      "cheekFurthestForwardAtAPointMm": 3.49
     }
@@ -213,7 +213,7 @@
    "cheekSquintRight": [
     {
      "what": "the laugh's pouch under the eye: a crease across under the lower lid, the skin between it and the lid's edge standing forward as a roll (F3 laugh)",
-     "skinPointsWithinOneWidthOfTheLine": 61,
+     "skinPointsWithinOneWidthOfTheLine": 58,
      "deepestAtAPointMm": 2.24,
      "cheekFurthestForwardAtAPointMm": 3.49
     }
@@ -221,38 +221,38 @@
   },
   "lidsSeam": {
    "eyeBlinkLeft": {
-    "upperLidTurnedByUpToMm": 2.07,
-    "lowerLidRisesUpToMm": 6.64,
-    "lowerLidBroughtOutByUpToMm": 5.76,
-    "upperEdgeStandsOffTheBallMm": 6.97
+    "upperLidTurnedByUpToMm": 2.45,
+    "lowerLidRisesUpToMm": 6.93,
+    "lowerLidBroughtOutByUpToMm": 5.54,
+    "upperEdgeStandsOffTheBallMm": 6.69
    },
    "cheekSquintLeft": {
-    "lowerLidRisesUpToMm": 1.96,
-    "upperLidComesDownUpToMm": 1.02
+    "lowerLidRisesUpToMm": 1.79,
+    "upperLidComesDownUpToMm": 1.12
    },
    "eyeSquintLeft": {
-    "lowerLidRisesUpToMm": 2.73,
-    "upperLidComesDownUpToMm": 2.1
+    "lowerLidRisesUpToMm": 2.48,
+    "upperLidComesDownUpToMm": 2.13
    },
    "browDownLeft": {
-    "upperLidComesDownUpToMm": 1.95
+    "upperLidComesDownUpToMm": 2.48
    },
    "eyeBlinkRight": {
-    "upperLidTurnedByUpToMm": 2.43,
-    "lowerLidRisesUpToMm": 6.67,
-    "lowerLidBroughtOutByUpToMm": 5.76,
-    "upperEdgeStandsOffTheBallMm": 7.05
+    "upperLidTurnedByUpToMm": 3.27,
+    "lowerLidRisesUpToMm": 6.45,
+    "lowerLidBroughtOutByUpToMm": 5.74,
+    "upperEdgeStandsOffTheBallMm": 6.86
    },
    "cheekSquintRight": {
-    "lowerLidRisesUpToMm": 1.93,
-    "upperLidComesDownUpToMm": 1.11
+    "lowerLidRisesUpToMm": 2.7,
+    "upperLidComesDownUpToMm": 1.81
    },
    "eyeSquintRight": {
-    "lowerLidRisesUpToMm": 2.66,
-    "upperLidComesDownUpToMm": 2.19
+    "lowerLidRisesUpToMm": 2.56,
+    "upperLidComesDownUpToMm": 1.92
    },
    "browDownRight": {
-    "upperLidComesDownUpToMm": 2.48
+    "upperLidComesDownUpToMm": 1.72
    }
   },
   "teethBroughtOutOfTissueAtRest": 343,
@@ -339,7 +339,7 @@
  "names": 67,
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 9021608,
+  "bytes": 9021292,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -356,116 +356,116 @@
  },
  "stretch": {
   "eyeBlinkLeft": {
-   "worstStretch": 52.328,
-   "worstSqueeze": 0.018,
-   "stretch99": 1.797,
-   "squeeze01": 0.615,
-   "stretchedShare": 0.0396,
-   "squeezedShare": 0.0235
+   "worstStretch": 52.6,
+   "worstSqueeze": 0.016,
+   "stretch99": 1.869,
+   "squeeze01": 0.592,
+   "stretchedShare": 0.0399,
+   "squeezedShare": 0.0244
   },
   "eyeLookDownLeft": {
-   "worstStretch": 17.249,
-   "worstSqueeze": 0.116,
-   "stretch99": 1.44,
-   "squeeze01": 0.736,
-   "stretchedShare": 0.0159,
-   "squeezedShare": 0.0163
+   "worstStretch": 17.201,
+   "worstSqueeze": 0.016,
+   "stretch99": 1.489,
+   "squeeze01": 0.743,
+   "stretchedShare": 0.0162,
+   "squeezedShare": 0.0162
   },
   "eyeLookInLeft": {
-   "worstStretch": 24.141,
-   "worstSqueeze": 0.062,
-   "stretch99": 1.259,
-   "squeeze01": 0.801,
-   "stretchedShare": 0.0108,
-   "squeezedShare": 0.0098
+   "worstStretch": 21.585,
+   "worstSqueeze": 0.079,
+   "stretch99": 1.287,
+   "squeeze01": 0.785,
+   "stretchedShare": 0.0125,
+   "squeezedShare": 0.0112
   },
   "eyeLookOutLeft": {
-   "worstStretch": 5.754,
+   "worstStretch": 20.052,
    "worstSqueeze": 0.104,
-   "stretch99": 1.231,
-   "squeeze01": 0.771,
-   "stretchedShare": 0.0082,
-   "squeezedShare": 0.0128
+   "stretch99": 1.256,
+   "squeeze01": 0.759,
+   "stretchedShare": 0.0106,
+   "squeezedShare": 0.0136
   },
   "eyeLookUpLeft": {
-   "worstStretch": 6.331,
-   "worstSqueeze": 0.098,
-   "stretch99": 1.159,
-   "squeeze01": 0.826,
-   "stretchedShare": 0.0038,
-   "squeezedShare": 0.0074
+   "worstStretch": 8.716,
+   "worstSqueeze": 0.111,
+   "stretch99": 1.165,
+   "squeeze01": 0.829,
+   "stretchedShare": 0.0048,
+   "squeezedShare": 0.0071
   },
   "eyeSquintLeft": {
-   "worstStretch": 17.823,
-   "worstSqueeze": 0.089,
-   "stretch99": 1.284,
-   "squeeze01": 0.665,
-   "stretchedShare": 0.0129,
-   "squeezedShare": 0.0204
+   "worstStretch": 15.798,
+   "worstSqueeze": 0.07,
+   "stretch99": 1.267,
+   "squeeze01": 0.662,
+   "stretchedShare": 0.0117,
+   "squeezedShare": 0.0222
   },
   "eyeWideLeft": {
-   "worstStretch": 4.8,
-   "worstSqueeze": 0.356,
-   "stretch99": 1.107,
-   "squeeze01": 0.853,
-   "stretchedShare": 0.0022,
-   "squeezedShare": 0.0056
+   "worstStretch": 5.675,
+   "worstSqueeze": 0.349,
+   "stretch99": 1.123,
+   "squeeze01": 0.852,
+   "stretchedShare": 0.0033,
+   "squeezedShare": 0.0059
   },
   "eyeBlinkRight": {
-   "worstStretch": 56.555,
-   "worstSqueeze": 0.029,
-   "stretch99": 1.796,
-   "squeeze01": 0.605,
-   "stretchedShare": 0.0394,
-   "squeezedShare": 0.0242
+   "worstStretch": 55.12,
+   "worstSqueeze": 0.042,
+   "stretch99": 1.877,
+   "squeeze01": 0.617,
+   "stretchedShare": 0.04,
+   "squeezedShare": 0.0244
   },
   "eyeLookDownRight": {
-   "worstStretch": 26.07,
-   "worstSqueeze": 0.146,
-   "stretch99": 1.456,
-   "squeeze01": 0.736,
-   "stretchedShare": 0.0164,
-   "squeezedShare": 0.0161
+   "worstStretch": 18.387,
+   "worstSqueeze": 0.015,
+   "stretch99": 1.495,
+   "squeeze01": 0.747,
+   "stretchedShare": 0.0165,
+   "squeezedShare": 0.0159
   },
   "eyeLookInRight": {
-   "worstStretch": 26.33,
-   "worstSqueeze": 0.043,
-   "stretch99": 1.264,
-   "squeeze01": 0.8,
-   "stretchedShare": 0.0112,
-   "squeezedShare": 0.01
+   "worstStretch": 11.557,
+   "worstSqueeze": 0.077,
+   "stretch99": 1.284,
+   "squeeze01": 0.785,
+   "stretchedShare": 0.0123,
+   "squeezedShare": 0.0115
   },
   "eyeLookOutRight": {
-   "worstStretch": 8.689,
-   "worstSqueeze": 0.101,
-   "stretch99": 1.238,
-   "squeeze01": 0.771,
-   "stretchedShare": 0.0087,
-   "squeezedShare": 0.0128
+   "worstStretch": 18.731,
+   "worstSqueeze": 0.103,
+   "stretch99": 1.26,
+   "squeeze01": 0.756,
+   "stretchedShare": 0.0111,
+   "squeezedShare": 0.0138
   },
   "eyeLookUpRight": {
-   "worstStretch": 6.715,
-   "worstSqueeze": 0.159,
-   "stretch99": 1.161,
-   "squeeze01": 0.828,
-   "stretchedShare": 0.0038,
-   "squeezedShare": 0.0076
+   "worstStretch": 8.308,
+   "worstSqueeze": 0.162,
+   "stretch99": 1.162,
+   "squeeze01": 0.831,
+   "stretchedShare": 0.0046,
+   "squeezedShare": 0.0068
   },
   "eyeSquintRight": {
-   "worstStretch": 19.191,
-   "worstSqueeze": 0.092,
-   "stretch99": 1.277,
-   "squeeze01": 0.67,
-   "stretchedShare": 0.0125,
-   "squeezedShare": 0.0202
+   "worstStretch": 8.426,
+   "worstSqueeze": 0.016,
+   "stretch99": 1.284,
+   "squeeze01": 0.663,
+   "stretchedShare": 0.0126,
+   "squeezedShare": 0.0228
   },
   "eyeWideRight": {
-   "worstStretch": 5.117,
-   "worstSqueeze": 0.303,
-   "stretch99": 1.108,
-   "squeeze01": 0.854,
-   "stretchedShare": 0.0023,
-   "squeezedShare": 0.0057
+   "worstStretch": 5.334,
+   "worstSqueeze": 0.299,
+   "stretch99": 1.12,
+   "squeeze01": 0.853,
+   "stretchedShare": 0.0031,
+   "squeezedShare": 0.006
   },
   "jawForward": {
    "worstStretch": 11.789,
@@ -541,19 +541,19 @@
   },
   "mouthSmileLeft": {
    "worstStretch": 20.511,
-   "worstSqueeze": 0.144,
-   "stretch99": 1.639,
-   "squeeze01": 0.651,
-   "stretchedShare": 0.0556,
-   "squeezedShare": 0.0356
+   "worstSqueeze": 0.113,
+   "stretch99": 1.64,
+   "squeeze01": 0.649,
+   "stretchedShare": 0.0557,
+   "squeezedShare": 0.0363
   },
   "mouthSmileRight": {
    "worstStretch": 20.526,
    "worstSqueeze": 0.11,
-   "stretch99": 1.634,
-   "squeeze01": 0.649,
-   "stretchedShare": 0.0552,
-   "squeezedShare": 0.0354
+   "stretch99": 1.641,
+   "squeeze01": 0.648,
+   "stretchedShare": 0.0555,
+   "squeezedShare": 0.0361
   },
   "mouthFrownLeft": {
    "worstStretch": 8.697,
@@ -591,17 +591,17 @@
    "worstStretch": 3.744,
    "worstSqueeze": 0.089,
    "stretch99": 1.42,
-   "squeeze01": 0.758,
-   "stretchedShare": 0.0372,
+   "squeeze01": 0.757,
+   "stretchedShare": 0.0373,
    "squeezedShare": 0.015
   },
   "mouthStretchRight": {
    "worstStretch": 3.746,
    "worstSqueeze": 0.089,
-   "stretch99": 1.421,
+   "stretch99": 1.431,
    "squeeze01": 0.757,
-   "stretchedShare": 0.0371,
-   "squeezedShare": 0.015
+   "stretchedShare": 0.038,
+   "squeezedShare": 0.0151
   },
   "mouthRollLower": {
    "worstStretch": 1.581,
@@ -630,21 +630,21 @@
   "mouthShrugUpper": {
    "worstStretch": 3.089,
    "worstSqueeze": 0.455,
-   "stretch99": 1.344,
+   "stretch99": 1.348,
    "squeeze01": 0.623,
-   "stretchedShare": 0.0201,
-   "squeezedShare": 0.0344
+   "stretchedShare": 0.0205,
+   "squeezedShare": 0.0346
   },
   "mouthPressLeft": {
    "worstStretch": 5.024,
    "worstSqueeze": 0.186,
-   "stretch99": 1.137,
+   "stretch99": 1.136,
    "squeeze01": 0.857,
    "stretchedShare": 0.0019,
    "squeezedShare": 0.0046
   },
   "mouthPressRight": {
-   "worstStretch": 5.616,
+   "worstStretch": 5.031,
    "worstSqueeze": 0.186,
    "stretch99": 1.137,
    "squeeze01": 0.857,
@@ -672,96 +672,96 @@
    "worstSqueeze": 0.421,
    "stretch99": 1.571,
    "squeeze01": 0.667,
-   "stretchedShare": 0.0254,
-   "squeezedShare": 0.0284
+   "stretchedShare": 0.0255,
+   "squeezedShare": 0.0288
   },
   "mouthUpperUpRight": {
    "worstStretch": 14.829,
-   "worstSqueeze": 0.307,
-   "stretch99": 1.572,
-   "squeeze01": 0.666,
-   "stretchedShare": 0.0253,
-   "squeezedShare": 0.0287
+   "worstSqueeze": 0.381,
+   "stretch99": 1.595,
+   "squeeze01": 0.664,
+   "stretchedShare": 0.0261,
+   "squeezedShare": 0.0289
   },
   "browDownLeft": {
-   "worstStretch": 4.866,
-   "worstSqueeze": 0.213,
-   "stretch99": 1.475,
-   "squeeze01": 0.645,
-   "stretchedShare": 0.0296,
-   "squeezedShare": 0.0299
+   "worstStretch": 10.965,
+   "worstSqueeze": 0.157,
+   "stretch99": 1.474,
+   "squeeze01": 0.643,
+   "stretchedShare": 0.0304,
+   "squeezedShare": 0.0309
   },
   "browDownRight": {
-   "worstStretch": 8.156,
-   "worstSqueeze": 0.122,
-   "stretch99": 1.479,
-   "squeeze01": 0.644,
+   "worstStretch": 11.372,
+   "worstSqueeze": 0.158,
+   "stretch99": 1.48,
+   "squeeze01": 0.645,
    "stretchedShare": 0.0304,
-   "squeezedShare": 0.0297
+   "squeezedShare": 0.0305
   },
   "browInnerUp": {
-   "worstStretch": 1.957,
-   "worstSqueeze": 0.503,
-   "stretch99": 1.359,
-   "squeeze01": 0.756,
-   "stretchedShare": 0.0206,
-   "squeezedShare": 0.015
+   "worstStretch": 1.999,
+   "worstSqueeze": 0.334,
+   "stretch99": 1.355,
+   "squeeze01": 0.749,
+   "stretchedShare": 0.0212,
+   "squeezedShare": 0.0157
   },
   "browOuterUpLeft": {
-   "worstStretch": 4.882,
-   "worstSqueeze": 0.204,
-   "stretch99": 1.651,
-   "squeeze01": 0.701,
-   "stretchedShare": 0.0265,
-   "squeezedShare": 0.0192
+   "worstStretch": 7.104,
+   "worstSqueeze": 0.194,
+   "stretch99": 1.676,
+   "squeeze01": 0.699,
+   "stretchedShare": 0.0272,
+   "squeezedShare": 0.0204
   },
   "browOuterUpRight": {
-   "worstStretch": 4.795,
-   "worstSqueeze": 0.404,
-   "stretch99": 1.653,
-   "squeeze01": 0.701,
-   "stretchedShare": 0.0266,
-   "squeezedShare": 0.0193
+   "worstStretch": 7.871,
+   "worstSqueeze": 0.403,
+   "stretch99": 1.682,
+   "squeeze01": 0.7,
+   "stretchedShare": 0.027,
+   "squeezedShare": 0.0201
   },
   "cheekPuff": {
    "worstStretch": 7.454,
    "worstSqueeze": 0.065,
    "stretch99": 1.639,
-   "squeeze01": 0.591,
-   "stretchedShare": 0.0602,
-   "squeezedShare": 0.0719
+   "squeeze01": 0.587,
+   "stretchedShare": 0.0604,
+   "squeezedShare": 0.073
   },
   "cheekSquintLeft": {
-   "worstStretch": 24.282,
-   "worstSqueeze": 0.094,
-   "stretch99": 1.446,
-   "squeeze01": 0.577,
-   "stretchedShare": 0.0277,
-   "squeezedShare": 0.0414
+   "worstStretch": 21.677,
+   "worstSqueeze": 0.125,
+   "stretch99": 1.455,
+   "squeeze01": 0.551,
+   "stretchedShare": 0.029,
+   "squeezedShare": 0.0428
   },
   "cheekSquintRight": {
-   "worstStretch": 25.903,
-   "worstSqueeze": 0.09,
-   "stretch99": 1.462,
-   "squeeze01": 0.579,
-   "stretchedShare": 0.0274,
-   "squeezedShare": 0.0412
+   "worstStretch": 15.592,
+   "worstSqueeze": 0.068,
+   "stretch99": 1.541,
+   "squeeze01": 0.556,
+   "stretchedShare": 0.0292,
+   "squeezedShare": 0.0428
   },
   "noseSneerLeft": {
    "worstStretch": 16.531,
-   "worstSqueeze": 0.139,
-   "stretch99": 1.82,
-   "squeeze01": 0.53,
-   "stretchedShare": 0.0456,
-   "squeezedShare": 0.0734
+   "worstSqueeze": 0.092,
+   "stretch99": 1.822,
+   "squeeze01": 0.518,
+   "stretchedShare": 0.046,
+   "squeezedShare": 0.0737
   },
   "noseSneerRight": {
    "worstStretch": 16.53,
-   "worstSqueeze": 0.161,
-   "stretch99": 1.82,
-   "squeeze01": 0.533,
-   "stretchedShare": 0.0455,
-   "squeezedShare": 0.0739
+   "worstSqueeze": 0.089,
+   "stretch99": 1.818,
+   "squeeze01": 0.518,
+   "stretchedShare": 0.0464,
+   "squeezedShare": 0.0745
   },
   "tongueOut": {
    "worstStretch": 14.668,
@@ -788,10 +788,10 @@
    "squeezedShare": 0.0075
   },
   "viseme_FF": {
-   "worstStretch": 3.96,
+   "worstStretch": 3.967,
    "worstSqueeze": 0.374,
    "stretch99": 1.288,
-   "squeeze01": 0.786,
+   "squeeze01": 0.787,
    "stretchedShare": 0.0119,
    "squeezedShare": 0.0132
   },
@@ -808,12 +808,12 @@
    "worstSqueeze": 0.699,
    "stretch99": 1.486,
    "squeeze01": 0.844,
-   "stretchedShare": 0.0197,
-   "squeezedShare": 0.0015
+   "stretchedShare": 0.0198,
+   "squeezedShare": 0.0014
   },
   "viseme_kk": {
    "worstStretch": 13.759,
-   "worstSqueeze": 0.605,
+   "worstSqueeze": 0.593,
    "stretch99": 1.496,
    "squeeze01": 0.832,
    "stretchedShare": 0.0213,
@@ -825,19 +825,19 @@
    "stretch99": 1.809,
    "squeeze01": 0.623,
    "stretchedShare": 0.0528,
-   "squeezedShare": 0.0419
+   "squeezedShare": 0.0418
   },
   "viseme_SS": {
    "worstStretch": 9.125,
    "worstSqueeze": 0.323,
    "stretch99": 1.549,
    "squeeze01": 0.71,
-   "stretchedShare": 0.0491,
-   "squeezedShare": 0.0304
+   "stretchedShare": 0.0496,
+   "squeezedShare": 0.0307
   },
   "viseme_nn": {
    "worstStretch": 7.621,
-   "worstSqueeze": 0.597,
+   "worstSqueeze": 0.589,
    "stretch99": 1.264,
    "squeeze01": 0.912,
    "stretchedShare": 0.0103,
@@ -861,19 +861,19 @@
   },
   "viseme_E": {
    "worstStretch": 18.187,
-   "worstSqueeze": 0.408,
+   "worstSqueeze": 0.513,
    "stretch99": 1.873,
    "squeeze01": 0.727,
-   "stretchedShare": 0.06,
+   "stretchedShare": 0.0604,
    "squeezedShare": 0.0379
   },
   "viseme_I": {
    "worstStretch": 11.413,
-   "worstSqueeze": 0.355,
+   "worstSqueeze": 0.381,
    "stretch99": 1.642,
    "squeeze01": 0.694,
-   "stretchedShare": 0.0703,
-   "squeezedShare": 0.0349
+   "stretchedShare": 0.0707,
+   "squeezedShare": 0.0353
   },
   "viseme_O": {
    "worstStretch": 17.996,
@@ -1432,7 +1432,7 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2844528,
+  "bytes": 2847188,
   "blenderPoints": {
    "head": 4789,
    "teeth_upper": 293,

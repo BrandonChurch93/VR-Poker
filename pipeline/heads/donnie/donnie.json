@@ -1359,10 +1359,10 @@
    ]
   },
   "radiusMm": 21.4,
-  "openingHeightTimes": 0.93,
+  "openingHeightTimes": 0.9,
   "fullWithinMm": 4,
   "fadeOverMm": 26,
-  "note": "radiusMm: Donnie's eyeball (the template's, scaled, is eyeballRadiusMm; its cornea's place is kept). The opening's width follows radiusMm / eyeballRadiusMm; openingHeightTimes multiplies its height and openingUpMm carries it up the ball. Angles are measured at the ball's middle from straight ahead: the pupil ends at pupilDeg, the iris at irisDeg, its dark rim rimDeg further. roughness, coat and coatRoughness are the numbers Sal's head settled on (agent/blender-look, HANDOVER.md, letter I2: 0.05, 1.0, 0.075), and cornea.domeMm is Sal's raised dome over the iris (cosine squared, 2 mm there); the lids are kept off it as off the ball. cornea.highlight is this head's own: see build_eye. whiteShade: the white runs to this colour between fromDeg and toDeg from straight ahead. lidThick and forms: see eye_forms in build_head.py. lashLine: the dark edge of the upper lid.",
+  "note": "radiusMm: Donnie's eyeball (the template's, scaled, is eyeballRadiusMm; its cornea's place is kept). The opening's width follows radiusMm / eyeballRadiusMm; openingHeightTimes multiplies its height, openingUpMm carries it up the ball, cornersDown lowers its two corners, cornersBlunt carries the upper lid up beside each corner and cornersClose lays the lids on the ball there (see eyes in build_head.py). Angles are measured at the ball's middle from straight ahead: the pupil ends at pupilDeg, the iris at irisDeg, its dark rim rimDeg further. cornea.domeMm is the raised dome over the iris, cosine squared out to overDeg, as on Sal's head (agent/blender-look, HANDOVER.md, letter I2; 2 mm there); the lids are kept off it as off the ball, and lidLayers keeps a lid's inner rim and outer skin apart where it lies over the dome. roughness, specularLevel, coat: Sal's numbers (0.05, coat 1.0, coat roughness 0.075) were tried on this head and are not taken: under the proofs' lamp, 3.6 m across at 2.6 m and so about 70 degrees wide from the head, a ball that glossy carries the lamp's picture as a grey patch about 13 mm across over the iris. The eye here is matte (roughness 0.45, the mirror share halved, no coat) and its one point of light is catchlight, a dab of white clay on the dome: its middle atDeg from straight ahead toward the viewer's upper left (upDeg above level), longMm by wideMm, tilted tiltDeg, proudMm off the dome. whiteShade: the white runs to this colour between fromDeg and toDeg from straight ahead. lidThick and forms: see eye_forms; paintLines: lines of colour on the skin along the same lines; lashLine: the dark edge of the upper lid, faded toward the corners.",
   "openingUpMm": 1.3,
   "frontFadeMm": 14,
   "roughness": 0.45,
@@ -1385,35 +1385,35 @@
     "line": [
      [
       -22,
-      -1.0
+      -0.3
      ],
      [
       -15,
-      6.6
+      7.3
      ],
      [
       -7.5,
-      10.6
+      11.3
      ],
      [
       0,
-      11.8
+      12.5
      ],
      [
       7.5,
-      10.8
+      11.5
      ],
      [
       14,
-      7.6
+      8.3
      ],
      [
       20,
-      2.6
+      3.3
      ],
      [
       24.5,
-      -1.5
+      -0.8
      ]
     ],
     "widthMm": 1.2,
@@ -1458,26 +1458,26 @@
     "line": [
      [
       -18,
-      -8.5
+      -9.5
      ],
      [
       -9,
-      -12.5
+      -14.0
      ],
      [
       2,
-      -13.5
+      -15.3
      ],
      [
       12,
-      -12.5
+      -14.2
      ],
      [
       20,
-      -8.5
+      -9.5
      ]
     ],
-    "widthMm": 4.6,
+    "widthMm": 5.2,
     "outMm": 2.8,
     "fadeEndsMm": 6
    },
@@ -1486,27 +1486,27 @@
     "line": [
      [
       -22,
-      -7.5
+      -8.5
      ],
      [
       -15,
-      -15.5
+      -17.5
      ],
      [
       -5,
-      -19.5
+      -22.3
      ],
      [
       5,
-      -20.5
+      -23.3
      ],
      [
       15,
-      -17
+      -19.5
      ],
      [
       22.5,
-      -9
+      -10.5
      ]
     ],
     "widthMm": 2.0,
@@ -1571,35 +1571,35 @@
     "line": [
      [
       -22,
-      -1.0
+      -0.3
      ],
      [
       -15,
-      6.6
+      7.3
      ],
      [
       -7.5,
-      10.6
+      11.3
      ],
      [
       0,
-      11.8
+      12.5
      ],
      [
       7.5,
-      10.8
+      11.5
      ],
      [
       14,
-      7.6
+      8.3
      ],
      [
       20,
-      2.6
+      3.3
      ],
      [
       24.5,
-      -1.5
+      -0.8
      ]
     ],
     "widthMm": 0.8,
@@ -1616,32 +1616,32 @@
     "line": [
      [
       -22,
-      -7.5
+      -8.5
      ],
      [
       -15,
-      -15.5
+      -17.5
      ],
      [
       -5,
-      -19.5
+      -22.3
      ],
      [
       5,
-      -20.5
+      -23.3
      ],
      [
       15,
-      -17
+      -19.5
      ],
      [
       22.5,
-      -9
+      -10.5
      ]
     ],
     "widthMm": 1.6,
-    "strength": 0.3,
-    "fadeEndsMm": 6,
+    "strength": 0.25,
+    "fadeEndsMm": 11,
     "colour": [
      176,
      118,
@@ -1653,6 +1653,11 @@
   "lidLayers": {
    "keepToMm": 3.0,
    "noneFromMm": 7.0
+  },
+  "cornersClose": {
+   "byMm": 3.0,
+   "fromShare": 0.6,
+   "overMm": 6.0
   }
  },
  "stretch": {
@@ -2292,35 +2297,35 @@
     "line": [
      [
       -22,
-      -1.0
+      -0.3
      ],
      [
       -15,
-      6.6
+      7.3
      ],
      [
       -7.5,
-      10.6
+      11.3
      ],
      [
       0,
-      11.8
+      12.5
      ],
      [
       7.5,
-      10.8
+      11.5
      ],
      [
       14,
-      7.6
+      8.3
      ],
      [
       20,
-      2.6
+      3.3
      ],
      [
       24.5,
-      -1.5
+      -0.8
      ]
     ],
     "widthMm": 1.0,

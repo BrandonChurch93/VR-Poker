@@ -230,7 +230,18 @@ def make_warp(T):
             nz = np.clip(nzt * e["openingHeightTimes"] * R_T / R_EYE + (e.get("openingUpMm", 0.0) - down) / R_EYE, -1, 1)
             f = np.sqrt(1 - nz ** 2) / np.maximum(np.hypot(n[:, 0], n[:, 1]), 1e-6)
             n2 = np.stack([n[:, 0] * f, n[:, 1] * f, nz], axis=1)
-            tgt = c2 + n2 * (R_EYE + (r - R_T))[:, None]
+            h = r - R_T
+            cc = e.get("cornersClose")
+            if cc and sgn in CORNER:
+                # at its corners the template's lids stand off the ball and the gap between is a black wedge from the
+                # front; F3's lids lie on the ball to their ends. Near each corner a point close over the ball is
+                # brought down toward it by up to byMm (off_eyes then keeps lidClearMm).
+                nxs = n[:, 0] * sgn
+                gc = np.zeros(len(P))
+                for way, key in ((1.0, "outer"), (-1.0, "inner")):
+                    gc = np.maximum(gc, smooth01((way * nxs / abs(CORNER[sgn][key][0]) - cc["fromShare"]) / (1.0 - cc["fromShare"])))
+                h = h - np.clip(h, 0.0, cc["byMm"]) * gc * (1 - smooth01(h / cc["overMm"]))
+            tgt = c2 + n2 * (R_EYE + h)[:, None]
             w = (1 - smooth01((r - R_T - e["fullWithinMm"]) / e["fadeOverMm"])) * smooth01((-u[:, 1] + e["frontFadeMm"]) / e["frontFadeMm"])
             out += w[:, None] * (tgt - P)
         return out
