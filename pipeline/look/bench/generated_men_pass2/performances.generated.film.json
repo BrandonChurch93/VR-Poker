@@ -1,0 +1,393 @@
+{
+ "file": "sal-body.gen.film.glb",
+ "bytes": 6133680,
+ "triangles": {
+  "sal_body": 3272,
+  "sal_ring": 256,
+  "sal_shirt": 15184,
+  "sal_tie": 4587,
+  "sal_gen_suit": 31668
+ },
+ "trianglesTotal": 54967,
+ "performances": 143,
+ "stepsPlayed": 2436,
+ "tableMiddleInFrontM": 0.859,
+ "atRest": {
+  "sleeveInTrunk": {
+   "worstM": 0.0592,
+   "points": 409,
+   "bone": "upper_arm_L"
+  },
+  "sleeveInThigh": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  },
+  "handInTrunk": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  },
+  "handInHand": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  },
+  "handInHead": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  },
+  "throughTable.cloth": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  },
+  "throughTable.generatedCloth": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  },
+  "throughTable.skin": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  }
+ },
+ "worstOverPerformances": {
+  "sleeveInTrunk": {
+   "worstM": 0.06,
+   "points": 160,
+   "performance": "sal.answer.use.quarters.hit.sal.1",
+   "step": 5,
+   "bone": "upper_arm_R",
+   "performancesOver5mm": 143
+  },
+  "sleeveInThigh": {
+   "worstM": 0.0,
+   "points": 0,
+   "performance": "",
+   "step": null,
+   "bone": "",
+   "performancesOver5mm": 0
+  },
+  "handInTrunk": {
+   "worstM": 0.0573,
+   "points": 31,
+   "performance": "sal.action.swap-cards.1",
+   "step": 13,
+   "bone": "ring_3_L",
+   "performancesOver5mm": 24
+  },
+  "handInHand": {
+   "worstM": 0.0098,
+   "points": 12,
+   "performance": "sal.action.laugh.3",
+   "step": 2,
+   "bone": "little_3_L",
+   "performancesOver5mm": 6
+  },
+  "handInHead": {
+   "worstM": 0.0038,
+   "points": 14,
+   "performance": "sal.action.look-at-his-cards.1",
+   "step": 3,
+   "bone": "ring_3_L",
+   "performancesOver5mm": 0
+  },
+  "throughTable.cloth": {
+   "worstM": 0.0049,
+   "points": 5,
+   "performance": "sal.action.push-a-bet.3",
+   "step": 11,
+   "bone": "forearm_R",
+   "performancesOver5mm": 0
+  },
+  "throughTable.generatedCloth": {
+   "worstM": 0.0049,
+   "points": 5,
+   "performance": "sal.action.push-a-bet.3",
+   "step": 11,
+   "bone": "forearm_R",
+   "performancesOver5mm": 0
+  },
+  "throughTable.skin": {
+   "worstM": 0.0151,
+   "points": 33,
+   "performance": "sal.action.look-at-his-cards.3",
+   "step": 6,
+   "bone": "hand_L",
+   "performancesOver5mm": 40
+  }
+ },
+ "clothStretchPerBone": {
+  "upper_arm_L": {
+   "longest": 2.785,
+   "shortest": 0.191,
+   "longestAt": [
+    "sal.act.E5.04.1",
+    3
+   ],
+   "shortestAt": [
+    "sal.answer.use.tonic.grow.sal.1",
+    10
+   ]
+  },
+  "upper_arm_R": {
+   "longest": 2.689,
+   "shortest": 0.213,
+   "longestAt": [
+    "sal.act.G5.04.1",
+    6
+   ],
+   "shortestAt": [
+    "sal.answer.hands.hair.sal.1",
+    7
+   ]
+  },
+  "chest": {
+   "longest": 1.946,
+   "shortest": 0.44,
+   "longestAt": [
+    "sal.act.E5.04.1",
+    3
+   ],
+   "shortestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ]
+  },
+  "shoulder_R": {
+   "longest": 1.927,
+   "shortest": 0.129,
+   "longestAt": [
+    "sal.action.pull-in-the-pot.1",
+    4
+   ],
+   "shortestAt": [
+    "sal.answer.use.clippers.newhair.sal.1",
+    12
+   ]
+  },
+  "shoulder_L": {
+   "longest": 1.767,
+   "shortest": 0.107,
+   "longestAt": [
+    "sal.trial.draw.sweep-you.1",
+    1
+   ],
+   "shortestAt": [
+    "sal.answer.use.tonic.grow.sal.1",
+    7
+   ]
+  },
+  "spine_2": {
+   "longest": 1.701,
+   "shortest": 0.148,
+   "longestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ],
+   "shortestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ]
+  },
+  "forearm_R": {
+   "longest": 1.502,
+   "shortest": 0.246,
+   "longestAt": [
+    "sal.answer.use.clippers.sides.sal.1",
+    5
+   ],
+   "shortestAt": [
+    "sal.answer.use.clippers.sides.sal.1",
+    5
+   ]
+  },
+  "forearm_L": {
+   "longest": 1.489,
+   "shortest": 0.329,
+   "longestAt": [
+    "sal.act.H1.15.1",
+    7
+   ],
+   "shortestAt": [
+    "sal.act.H1.15.1",
+    10
+   ]
+  },
+  "spine_1": {
+   "longest": 1.281,
+   "shortest": 0.782,
+   "longestAt": [
+    "sal.answer.hands.fist.sal.1",
+    2
+   ],
+   "shortestAt": [
+    "sal.answer.use.camera.shot.sal.1",
+    7
+   ]
+  },
+  "shin_L": {
+   "longest": 1.064,
+   "shortest": 0.93,
+   "longestAt": [
+    "sal.action.look-at-another-man.1",
+    3
+   ],
+   "shortestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ]
+  },
+  "shin_R": {
+   "longest": 1.057,
+   "shortest": 0.97,
+   "longestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ],
+   "shortestAt": [
+    "sal.answer.use.camera.shot.sal.1",
+    3
+   ]
+  },
+  "thigh_L": {
+   "longest": 1.037,
+   "shortest": 0.96,
+   "longestAt": [
+    "sal.action.look-at-another-man.1",
+    3
+   ],
+   "shortestAt": [
+    "sal.act.G3.14.1",
+    7
+   ]
+  },
+  "foot_L": {
+   "longest": 1.02,
+   "shortest": 0.996,
+   "longestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ],
+   "shortestAt": [
+    "sal.answer.use.camera.shot.sal.1",
+    7
+   ]
+  },
+  "foot_R": {
+   "longest": 1.014,
+   "shortest": 0.995,
+   "longestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ],
+   "shortestAt": [
+    "sal.answer.use.camera.shot.sal.1",
+    7
+   ]
+  }
+ },
+ "generatedClothStretchPerBone": {
+  "upper_arm_L": {
+   "longest": 2.785,
+   "longestAt": [
+    "sal.act.E5.04.1",
+    3
+   ]
+  },
+  "upper_arm_R": {
+   "longest": 2.689,
+   "longestAt": [
+    "sal.act.G5.04.1",
+    6
+   ]
+  },
+  "chest": {
+   "longest": 2.232,
+   "longestAt": [
+    "sal.action.pull-in-the-pot.1",
+    4
+   ]
+  },
+  "shoulder_R": {
+   "longest": 1.927,
+   "longestAt": [
+    "sal.action.pull-in-the-pot.1",
+    4
+   ]
+  },
+  "shoulder_L": {
+   "longest": 1.767,
+   "longestAt": [
+    "sal.trial.draw.sweep-you.1",
+    1
+   ]
+  },
+  "spine_2": {
+   "longest": 1.705,
+   "longestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ]
+  },
+  "forearm_R": {
+   "longest": 1.508,
+   "longestAt": [
+    "sal.answer.use.clippers.sides.sal.1",
+    5
+   ]
+  },
+  "forearm_L": {
+   "longest": 1.503,
+   "longestAt": [
+    "sal.act.H1.15.1",
+    7
+   ]
+  },
+  "spine_1": {
+   "longest": 1.281,
+   "longestAt": [
+    "sal.answer.hands.fist.sal.1",
+    2
+   ]
+  },
+  "shin_L": {
+   "longest": 1.064,
+   "longestAt": [
+    "sal.action.look-at-another-man.1",
+    3
+   ]
+  },
+  "shin_R": {
+   "longest": 1.057,
+   "longestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ]
+  },
+  "thigh_L": {
+   "longest": 1.037,
+   "longestAt": [
+    "sal.action.look-at-another-man.1",
+    3
+   ]
+  },
+  "foot_L": {
+   "longest": 1.02,
+   "longestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ]
+  },
+  "foot_R": {
+   "longest": 1.014,
+   "longestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ]
+  }
+ }
+}

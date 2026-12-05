@@ -1,0 +1,110 @@
+{
+ "man": "sal",
+ "kind": "body",
+ "file_part": {
+  "file": "/tmp/gen/sal_body_apose_fb.hy2mv.shape.glb",
+  "bytes": 14431368,
+  "sha256": "55405ab899442612c7f7b00fb61b4f281498942bd2e2e1d7b0f9535db4250d1a",
+  "over_10MB_not_committed": true,
+  "generator": "https://github.com/mikedh/trimesh",
+  "extensions_used": [],
+  "extensions_required": [],
+  "compressed_geometry": [],
+  "nodes": 2,
+  "mesh_nodes": 1,
+  "meshes": 1,
+  "primitives": 1,
+  "triangle_primitives_only": true,
+  "attributes": [
+   "POSITION"
+  ],
+  "has_uv": false,
+  "has_point_colour": false,
+  "shape_keys": 0,
+  "own_rig": {
+   "skins": 0,
+   "joints": [],
+   "clips": 0
+  },
+  "images": [],
+  "materials": []
+ },
+ "mesh_part": {
+  "points_in_file": 257464,
+  "triangles": 945044,
+  "points_one_per_place": 257405,
+  "triangles_with_no_area_dropped": 430238,
+  "open_edges": 0,
+  "edges_shared_by_over_2_triangles": 0,
+  "closed_surface": true,
+  "pieces": 1,
+  "largest_pieces_triangles": [
+   514806
+  ],
+  "share_of_triangles_in_largest_piece": 1.0,
+  "times_over_film_budget": 17.2,
+  "box": {
+   "min": [
+    -0.8288,
+    -1.0004,
+    -0.2975
+   ],
+   "max": [
+    0.8025,
+    0.9744,
+    0.2647
+   ],
+   "size": [
+    1.6313,
+    1.9747,
+    0.5621
+   ],
+   "height_in_file_units": 1.9747,
+   "up_axis": "y",
+   "up_is_y_as_glb_expects": true,
+   "widest_level_axis": "x",
+   "depth_axis": "z",
+   "toes_point_to": "+z",
+   "toes_ahead_of_trunk_share_of_height": 0.0431,
+   "faces_plus_z_as_our_files_do": true,
+   "span_over_height": 0.826,
+   "depth_over_height": 0.285,
+   "our_standing_height_m": 1.494,
+   "scale_to_our_height": 0.75657
+  },
+  "stance": {
+   "arms_clear_of_trunk": true,
+   "rows_with_arm_gap_trunk_gap_arm_share_of_height": 0.278,
+   "armpit_at_share_of_height": 0.625,
+   "lowest_clear_row_share_of_height": 0.35,
+   "gap_arm_to_trunk_at_middle_of_that_range_share_of_height": [
+    0.1125,
+    0.115
+   ],
+   "gap_at_10_cells_below_armpit_share_of_height": [
+    0.03,
+    0.0325
+   ],
+   "legs_apart": true,
+   "crotch_at_share_of_height": 0.325
+  },
+  "head": {
+   "zone": "top 13.5 % of the height",
+   "triangles": 35445,
+   "top_point_is_in_the_largest_piece": true,
+   "pieces_wholly_in_the_zone": 0,
+   "open_edges_in_the_zone": 0,
+   "mouth_box": {
+    "where": "middle third of the head's width, 12 % to 50 % up the zone (mouth and chin of a level head)",
+    "cells": 1128,
+    "cells_with_over_2_layers_of_surface": 0,
+    "share": 0.0,
+    "reading": "0 = one shell front and back there; over 2 layers = a pocket (open mouth, hollow) or loose shells inside"
+   }
+  }
+ },
+ "stop": [],
+ "notes": [
+  "no base colour texture on the mesh: colour would have to be projected from the pictures, as on the stand-in"
+ ]
+}

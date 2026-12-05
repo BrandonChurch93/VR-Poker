@@ -1,0 +1,98 @@
+{
+ "man": "sal",
+ "kind": "head",
+ "file_part": {
+  "file": "/tmp/gen/sal_head_hy2mv.shape.glb",
+  "bytes": 19649860,
+  "sha256": "dc6bf9d9c8c44d363752fb4b898276af801def691c8ab6edb1e520d7c6d3ce2e",
+  "over_10MB_not_committed": true,
+  "generator": "https://github.com/mikedh/trimesh",
+  "extensions_used": [],
+  "extensions_required": [],
+  "compressed_geometry": [],
+  "nodes": 2,
+  "mesh_nodes": 1,
+  "meshes": 1,
+  "primitives": 1,
+  "triangle_primitives_only": true,
+  "attributes": [
+   "POSITION"
+  ],
+  "has_uv": false,
+  "has_point_colour": false,
+  "shape_keys": 0,
+  "own_rig": {
+   "skins": 0,
+   "joints": [],
+   "clips": 0
+  },
+  "images": [],
+  "materials": []
+ },
+ "mesh_part": {
+  "points_in_file": 338466,
+  "triangles": 1298916,
+  "points_one_per_place": 338401,
+  "triangles_with_no_area_dropped": 622122,
+  "open_edges": 0,
+  "edges_shared_by_over_2_triangles": 0,
+  "closed_surface": true,
+  "pieces": 2,
+  "largest_pieces_triangles": [
+   676558,
+   236
+  ],
+  "share_of_triangles_in_largest_piece": 0.99965,
+  "times_over_film_budget": 36.5,
+  "box": {
+   "min": [
+    -0.9995,
+    -0.6852,
+    -0.666
+   ],
+   "max": [
+    0.9739,
+    0.6625,
+    0.6338
+   ],
+   "size": [
+    1.9733,
+    1.3477,
+    1.2997
+   ],
+   "height_in_file_units": 1.9733,
+   "up_axis": "x",
+   "up_is_y_as_glb_expects": false,
+   "widest_level_axis": "y",
+   "depth_axis": "z",
+   "span_over_height": 0.683,
+   "depth_over_height": 0.659,
+   "upper_half_ahead_of_lowest_eighth": "+z",
+   "by_share_of_height": 0.0799,
+   "reading": "a guess at which way the face points (a neck sits behind the middle of a head); the picture decides",
+   "widest_row_at_share_of_height": 0.475
+  },
+  "head": {
+   "zone": "the whole file",
+   "triangles": 676794,
+   "top_point_is_in_the_largest_piece": true,
+   "pieces_wholly_in_the_zone": 2,
+   "open_edges_in_the_zone": 0,
+   "open_edges_in_lowest_tenth": 0,
+   "mouth_box": {
+    "where": "middle third of the head's width, 35 % to 60 % up the file (where a bust's mouth and chin usually lie: UNKNOWN for this file until seen)",
+    "cells": 1440,
+    "cells_with_over_2_layers_of_surface": 81,
+    "share": 0.0563,
+    "reading": "0 = one shell front and back there; over 2 layers = a pocket (open mouth, hollow) or loose shells inside"
+   }
+  }
+ },
+ "stop": [],
+ "notes": [
+  "no base colour texture on the mesh: colour would have to be projected from the pictures, as on the stand-in",
+  "up axis is x, not y: turned before the fit",
+  "a head file: no step of this lane puts a delivered head on our face shapes; it is checked and recorded, and the body's build goes on with OUR head on the mount (lead, Dec 4, 3:01 PM MT: 'the head is ours')",
+  "0 open edges in the lowest tenth (0 = closed under the neck)"
+ ]
+}

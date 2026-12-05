@@ -1,0 +1,311 @@
+{
+ "file": "sal-body.gen.film.glb",
+ "sha256": "541a8d2977945d9fafcebaacbfa66c3f972be28b528abf5101215468afc939c8",
+ "bytes": 6133680,
+ "triangles": {
+  "sal_body": 3272,
+  "sal_ring": 256,
+  "sal_shirt": 15184,
+  "sal_tie": 4587,
+  "sal_gen_suit": 31668
+ },
+ "trianglesTotal": 54967,
+ "points": 16724,
+ "texture": {
+  "px": [
+   2048,
+   2048
+  ],
+  "bytes": 572557,
+  "kind": "projected, not generated",
+  "frontBox": [
+   233,
+   1792,
+   76,
+   1949
+  ],
+  "backBox": [
+   255,
+   1768,
+   75,
+   1949
+  ],
+  "frontFaces": 15587,
+  "backFaces": 15912
+ },
+ "skeletonDigest": "af47bc5a02b5279f944d1791827b1142ff543caf90be62dc8309d63463b46965",
+ "performancesDigest": "f65b8c508873355092f8cf2ea54a5373b81c7a733897e10bc15218720ed3fe1a",
+ "performances": 143,
+ "sameAsBase": true,
+ "base": {
+  "file": "/tmp/gen/base/sal-body.film.glb",
+  "sha256": "f514b61164791291e610a2364055c4112d7fdeb6f00e81c47a9926421780c2d5"
+ },
+ "caps": [
+  {
+   "rim": "arm_R",
+   "points": 45
+  },
+  {
+   "rim": "collar",
+   "points": 83
+  },
+  {
+   "rim": "arm_L",
+   "points": 41
+  }
+ ],
+ "kept": [
+  "sal_body",
+  "sal_ring",
+  "sal_shirt",
+  "sal_tie"
+ ],
+ "removed": [
+  "sal_jacket",
+  "sal_waistcoat",
+  "sal_trousers",
+  "sal_buttons",
+  "sal_pocket_square",
+  "sal_shoes"
+ ],
+ "stretchAlongBone": {
+  "spine_1": 1.0256,
+  "upper_arm_L": 1.0871,
+  "forearm_L": 1.1323,
+  "upper_arm_R": 1.0834,
+  "forearm_R": 1.1281,
+  "thigh_L": 1.1287,
+  "shin_L": 1.1462,
+  "thigh_R": 1.1299,
+  "shin_R": 1.1462
+ },
+ "shoulderMoveM": {
+  "_L": [
+   0.0539,
+   0.0007,
+   0.1078
+  ],
+  "_R": [
+   -0.0548,
+   -0.0007,
+   0.1088
+  ]
+ },
+ "widen": 1.1912649841746554,
+ "mode": "pass2",
+ "envelope": {
+  "trunk": {
+   "handBuiltCellsWithPoints": 474,
+   "cells": 768,
+   "generatedCellsWithPoints": 466,
+   "ratioMean": 1.145,
+   "ratioLeast": 0.55,
+   "ratioMost": 1.569,
+   "generatedRadiusMeanM": 0.2525,
+   "handBuiltRadiusThereM": 0.2891
+  },
+  "upper_arm_L": {
+   "handBuiltCellsWithPoints": 58,
+   "cells": 176,
+   "generatedCellsWithPoints": 103,
+   "ratioMean": 0.702,
+   "ratioLeast": 0.55,
+   "ratioMost": 1.06,
+   "generatedRadiusMeanM": 0.0868,
+   "handBuiltRadiusThereM": 0.0584
+  },
+  "forearm_L": {
+   "handBuiltCellsWithPoints": 62,
+   "cells": 192,
+   "cuffRows": 3,
+   "pointsHeldOutsideOurCuff": 73,
+   "generatedCellsWithPoints": 123,
+   "ratioMean": 0.645,
+   "ratioLeast": 0.55,
+   "ratioMost": 0.761,
+   "generatedRadiusMeanM": 0.0849,
+   "handBuiltRadiusThereM": 0.0544
+  },
+  "upper_arm_R": {
+   "handBuiltCellsWithPoints": 57,
+   "cells": 176,
+   "generatedCellsWithPoints": 106,
+   "ratioMean": 0.686,
+   "ratioLeast": 0.55,
+   "ratioMost": 1.011,
+   "generatedRadiusMeanM": 0.0879,
+   "handBuiltRadiusThereM": 0.0581
+  },
+  "forearm_R": {
+   "handBuiltCellsWithPoints": 63,
+   "cells": 192,
+   "cuffRows": 3,
+   "pointsHeldOutsideOurCuff": 55,
+   "generatedCellsWithPoints": 122,
+   "ratioMean": 0.648,
+   "ratioLeast": 0.55,
+   "ratioMost": 0.77,
+   "generatedRadiusMeanM": 0.0853,
+   "handBuiltRadiusThereM": 0.0548
+  },
+  "shoulderCaps": {
+   "shoulder_L": {
+    "cellsWithBoth": 97,
+    "cells": 160,
+    "points": 1970,
+    "ratioMeanWithin11cm": 0.927,
+    "ratioLeast": 0.6,
+    "ratioMost": 1.4,
+    "movedMostM": 0.0419
+   },
+   "shoulder_R": {
+    "cellsWithBoth": 99,
+    "cells": 160,
+    "points": 2026,
+    "ratioMeanWithin11cm": 0.944,
+    "ratioLeast": 0.6,
+    "ratioMost": 1.4,
+    "movedMostM": 0.0417
+   }
+  },
+  "eased": {
+   "lo": 0.9,
+   "hi": 99.0,
+   "rounds": 60,
+   "edges": 47333,
+   "edgesOutsideBefore": 1041,
+   "edgesOutsideAfterBy5pct": 280,
+   "movedM": {
+    "mean": 0.0002,
+    "most": 0.042,
+    "pointsOver5mm": 170
+   }
+  },
+  "settings": {
+   "EASE": 60,
+   "LO": 0.9,
+   "HI": 99.0,
+   "REST_W": 24,
+   "MU": 0.3,
+   "FINER": 2,
+   "FOREARM": 0.97,
+   "CUFF": 0.003,
+   "WINDOW": 1,
+   "DEPTH": 0.004,
+   "BALL": 1
+  },
+  "movedM": {
+   "mean": 0.0228,
+   "most": 0.1182
+  },
+  "underOurs": {
+   "cells": [
+    137,
+    180
+   ],
+   "cellsUnderOurs": 800,
+   "pointsPressedUnder": 245,
+   "deepestM": 0.0596,
+   "depthUnderOursM": 0.004,
+   "piecesOfOurs": [
+    {
+     "triangles": 4856,
+     "hiddenShare": 0.13,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 4856,
+     "hiddenShare": 0.13,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 3276,
+     "hiddenShare": 0.15,
+     "onTrunkFrontShare": 0.316,
+     "takenOut": 0
+    },
+    {
+     "triangles": 1792,
+     "hiddenShare": 0.001,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 1
+    },
+    {
+     "triangles": 1320,
+     "hiddenShare": 0.244,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 322
+    },
+    {
+     "triangles": 1320,
+     "hiddenShare": 0.244,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 322
+    },
+    {
+     "triangles": 1116,
+     "hiddenShare": 0.803,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": "whole"
+    },
+    {
+     "triangles": 984,
+     "hiddenShare": 0.146,
+     "onTrunkFrontShare": 0.317,
+     "takenOut": 0
+    },
+    {
+     "triangles": 800,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 1.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 636,
+     "hiddenShare": 0.192,
+     "onTrunkFrontShare": 0.192,
+     "takenOut": 0
+    },
+    {
+     "triangles": 288,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 0.0,
+     "takenOut": 0
+    },
+    {
+     "triangles": 288,
+     "hiddenShare": 0.0,
+     "onTrunkFrontShare": 0.0,
+     "takenOut": 0
+    }
+   ],
+   "piecesOfOursCount": 12,
+   "trianglesOfOursTakenOut": 1761,
+   "trianglesOfOursKept": 19771
+  }
+ },
+ "budget": {
+  "triangles": 55038,
+  "within": true
+ },
+ "weights": {
+  "forUnposing": "nearest 6 posed base cloth points, place + 0.05 x facing, 12 smoothing rounds",
+  "inTheFile": "nearest 6 points of the hand-built cloth (made finer) in our rest pose, place + 0.05 x facing + MU x part, REST_W smoothing rounds",
+  "bonesPerPoint": 4
+ },
+ "restBounds": [
+  [
+   -0.5048999786376953,
+   0.16820000112056732,
+   -0.23119999468326569
+  ],
+  [
+   0.5008000135421753,
+   1.2847000360488892,
+   0.5281999707221985
+  ]
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "codeCommit": "074cb42e2c840f6b760ef95d4f076382136a8882",
+ "uncommittedChanges": "none",
+ "pass2SeatDir": "/tmp/gen/arrive_sal/seat",
+ "pass1SeatDir": "/tmp/gen/cap_gen",
+ "handSeatDir": "/tmp/gen/cap_hand",
+ "handMomentsDir": "/tmp/wt-sal/pipeline/look/bench/sal_body_pass26",
+ "v1": "/tmp/approved_copy/V1.png",
+ "note": "V1 read from a copy under /tmp; no blind pair in this pass (lead, Dec 4, 4:27 PM MT)"
+}

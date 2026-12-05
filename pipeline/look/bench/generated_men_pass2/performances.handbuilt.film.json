@@ -1,0 +1,310 @@
+{
+ "file": "sal-body.film.glb",
+ "bytes": 5444764,
+ "triangles": {
+  "sal_body": 3272,
+  "sal_buttons": 650,
+  "sal_jacket": 20616,
+  "sal_pocket_square": 428,
+  "sal_ring": 256,
+  "sal_shirt": 16300,
+  "sal_shoes": 1260,
+  "sal_tie": 5232,
+  "sal_trousers": 3768,
+  "sal_waistcoat": 3256
+ },
+ "trianglesTotal": 55038,
+ "performances": 143,
+ "stepsPlayed": 2436,
+ "tableMiddleInFrontM": 0.859,
+ "atRest": {
+  "sleeveInTrunk": {
+   "worstM": 0.05,
+   "points": 75,
+   "bone": "upper_arm_L"
+  },
+  "sleeveInThigh": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  },
+  "handInTrunk": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  },
+  "handInHand": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  },
+  "handInHead": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  },
+  "throughTable.cloth": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  },
+  "throughTable.skin": {
+   "worstM": 0.0,
+   "points": 0,
+   "bone": ""
+  }
+ },
+ "worstOverPerformances": {
+  "sleeveInTrunk": {
+   "worstM": 0.0521,
+   "points": 15,
+   "performance": "sal.act.A9.13.1",
+   "step": 3,
+   "bone": "forearm_L",
+   "performancesOver5mm": 143
+  },
+  "sleeveInThigh": {
+   "worstM": 0.0,
+   "points": 0,
+   "performance": "",
+   "step": null,
+   "bone": "",
+   "performancesOver5mm": 0
+  },
+  "handInTrunk": {
+   "worstM": 0.0566,
+   "points": 8,
+   "performance": "sal.action.look-at-his-cards.1",
+   "step": 3,
+   "bone": "hand_L",
+   "performancesOver5mm": 40
+  },
+  "handInHand": {
+   "worstM": 0.0098,
+   "points": 12,
+   "performance": "sal.action.laugh.3",
+   "step": 2,
+   "bone": "little_3_L",
+   "performancesOver5mm": 6
+  },
+  "handInHead": {
+   "worstM": 0.0038,
+   "points": 14,
+   "performance": "sal.action.look-at-his-cards.1",
+   "step": 3,
+   "bone": "ring_3_L",
+   "performancesOver5mm": 0
+  },
+  "throughTable.cloth": {
+   "worstM": 0.0043,
+   "points": 36,
+   "performance": "sal.action.look-at-another-man.3",
+   "step": 3,
+   "bone": "spine_2",
+   "performancesOver5mm": 0
+  },
+  "throughTable.skin": {
+   "worstM": 0.0151,
+   "points": 33,
+   "performance": "sal.action.look-at-his-cards.3",
+   "step": 6,
+   "bone": "hand_L",
+   "performancesOver5mm": 40
+  }
+ },
+ "clothStretchPerBone": {
+  "upper_arm_L": {
+   "longest": 2.422,
+   "shortest": 0.171,
+   "longestAt": [
+    "sal.trial.draw.sweep-you.1",
+    1
+   ],
+   "shortestAt": [
+    "sal.answer.use.tonic.grow.sal.1",
+    9
+   ]
+  },
+  "upper_arm_R": {
+   "longest": 2.4,
+   "shortest": 0.167,
+   "longestAt": [
+    "sal.act.E5.04.1",
+    3
+   ],
+   "shortestAt": [
+    "sal.action.shuffle.2",
+    37
+   ]
+  },
+  "shoulder_L": {
+   "longest": 1.962,
+   "shortest": 0.123,
+   "longestAt": [
+    "sal.act.E5.04.1",
+    3
+   ],
+   "shortestAt": [
+    "sal.answer.use.clippers.newhair.sal.1",
+    10
+   ]
+  },
+  "shoulder_R": {
+   "longest": 1.962,
+   "shortest": 0.133,
+   "longestAt": [
+    "sal.act.E5.04.1",
+    3
+   ],
+   "shortestAt": [
+    "sal.action.call-the-ante.1",
+    7
+   ]
+  },
+  "spine_2": {
+   "longest": 1.824,
+   "shortest": 0.128,
+   "longestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ],
+   "shortestAt": [
+    "sal.action.laugh.2",
+    21
+   ]
+  },
+  "forearm_R": {
+   "longest": 1.567,
+   "shortest": 0.385,
+   "longestAt": [
+    "sal.answer.use.clippers.newhair.sal.1",
+    11
+   ],
+   "shortestAt": [
+    "sal.answer.use.clippers.sides.sal.1",
+    10
+   ]
+  },
+  "forearm_L": {
+   "longest": 1.525,
+   "shortest": 0.386,
+   "longestAt": [
+    "sal.act.G5.13.1",
+    7
+   ],
+   "shortestAt": [
+    "sal.answer.use.clippers.newhair.sal.1",
+    10
+   ]
+  },
+  "chest": {
+   "longest": 1.48,
+   "shortest": 0.29,
+   "longestAt": [
+    "sal.action.pull-in-the-pot.1",
+    4
+   ],
+   "shortestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ]
+  },
+  "spine_1": {
+   "longest": 1.312,
+   "shortest": 0.744,
+   "longestAt": [
+    "sal.act.H1.04.1",
+    2
+   ],
+   "shortestAt": [
+    "sal.answer.use.clippers.newhair.sal.1",
+    11
+   ]
+  },
+  "hips": {
+   "longest": 1.166,
+   "shortest": 0.825,
+   "longestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ],
+   "shortestAt": [
+    "sal.answer.hands.head.sal.1",
+    2
+   ]
+  },
+  "foot_L": {
+   "longest": 1.0,
+   "shortest": 1.0,
+   "longestAt": [
+    "sal.answer.temper.sal.3.1",
+    13
+   ],
+   "shortestAt": [
+    "sal.answer.temper.sal.3.1",
+    13
+   ]
+  },
+  "foot_R": {
+   "longest": 1.0,
+   "shortest": 1.0,
+   "longestAt": [
+    "sal.answer.temper.sal.3.1",
+    13
+   ],
+   "shortestAt": [
+    "sal.answer.temper.sal.3.1",
+    13
+   ]
+  },
+  "shin_L": {
+   "longest": 1.0,
+   "shortest": 1.0,
+   "longestAt": [
+    "sal.answer.temper.sal.3.1",
+    13
+   ],
+   "shortestAt": [
+    "sal.answer.temper.sal.3.1",
+    13
+   ]
+  },
+  "shin_R": {
+   "longest": 1.0,
+   "shortest": 1.0,
+   "longestAt": [
+    "sal.answer.temper.sal.3.1",
+    13
+   ],
+   "shortestAt": [
+    "sal.answer.temper.sal.3.1",
+    13
+   ]
+  },
+  "thigh_L": {
+   "longest": 1.0,
+   "shortest": 1.0,
+   "longestAt": [
+    "sal.answer.temper.sal.3.1",
+    13
+   ],
+   "shortestAt": [
+    "sal.answer.temper.sal.3.1",
+    13
+   ]
+  },
+  "thigh_R": {
+   "longest": 1.0,
+   "shortest": 1.0,
+   "longestAt": [
+    "sal.answer.temper.sal.3.1",
+    13
+   ],
+   "shortestAt": [
+    "sal.answer.temper.sal.3.1",
+    13
+   ]
+  }
+ },
+ "generatedClothStretchPerBone": "the file's cloth is all of one kind: see clothStretchPerBone"
+}

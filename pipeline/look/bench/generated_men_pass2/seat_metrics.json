@@ -1,0 +1,134 @@
+{
+ "label": "sal, sal_body_apose_fb.hy2mv.shape.glb",
+ "still": "/tmp/gen/arrive_sal/seat/rest.film.png",
+ "widthsPx": {
+  "v1SpansStatedBySalPass26": {
+   "700": 510,
+   "760": 558,
+   "820": 632,
+   "840": 667
+  },
+  "handBuiltSpansStatedBySalPass26": {
+   "700": 530,
+   "760": 578,
+   "820": 636,
+   "840": 650
+  },
+  "pass1GeneratedMeasured": {
+   "700": 603,
+   "760": 608,
+   "820": 623,
+   "840": 648
+  },
+  "built": {
+   "700": {
+    "xL": 1076,
+    "xR": 1545,
+    "span": 470,
+    "pctVsV1": -7.84
+   },
+   "760": {
+    "xL": 1032,
+    "xR": 1659,
+    "span": 628,
+    "pctVsV1": 12.54
+   },
+   "820": {
+    "xL": 1045,
+    "xR": 1656,
+    "span": 612,
+    "pctVsV1": -3.16
+   },
+   "840": {
+    "xL": 1030,
+    "xR": 1642,
+    "span": 613,
+    "pctVsV1": -8.1
+   }
+  }
+ },
+ "colourPatches": {
+  "sleeve (his right upper arm)": {
+   "built": [
+    44,
+    23,
+    20
+   ],
+   "v1": [
+    83,
+    48,
+    55
+   ],
+   "distToV1": 58.1
+  },
+  "lapel (his right)": {
+   "built": [
+    99,
+    54,
+    51
+   ],
+   "v1": [
+    106,
+    63,
+    66
+   ],
+   "distToV1": 18.8
+  },
+  "waistcoat": {
+   "built": [
+    110,
+    62,
+    58
+   ],
+   "v1": [
+    68,
+    35,
+    41
+   ],
+   "distToV1": 52.7
+  },
+  "shirt": {
+   "built": [
+    238,
+    199,
+    169
+   ],
+   "v1": [
+    243,
+    166,
+    129
+   ],
+   "distToV1": 52.1
+  },
+  "tie": {
+   "built": [
+    140,
+    66,
+    72
+   ],
+   "v1": [
+    140,
+    57,
+    72
+   ],
+   "distToV1": 9.0
+  },
+  "back of his right hand": {
+   "built": [
+    229,
+    114,
+    81
+   ],
+   "v1": [
+    247,
+    165,
+    118
+   ],
+   "distToV1": 65.5
+  }
+ },
+ "madeAt": {
+  "codeCommit": "074cb42e2c840f6b760ef95d4f076382136a8882",
+  "uncommittedChanges": "none"
+ }
+}
