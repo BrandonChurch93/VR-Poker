@@ -619,7 +619,7 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
     const wantedHeight = Math.round(width / targetAspect);
     if (wantedHeight > naturalHeight) {
       const extra = wantedHeight - naturalHeight;
-      const perRow = Math.floor((extra * 0.36) / r.rows.length);
+      const perRow = Math.round((extra * 0.36) / r.rows.length);
       pitch += perRow;
       gripMargin += extra - perRow * r.rows.length;
       height = wantedHeight;
