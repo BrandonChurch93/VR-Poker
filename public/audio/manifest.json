@@ -9426,6 +9426,44 @@
     ]
    }
   },
+  "A10.34": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A10.34",
+     "seconds": 0.72,
+     "loop": null,
+     "lufs": -18.1,
+     "peakDb": -2.6,
+     "index": 0,
+     "id": "A10.34",
+     "take": 1,
+     "source": "audio/voice/cuts/A10.34.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.6
+    },
+    "firstWordAfterSound": 0.011,
+    "words": [
+     {
+      "w": "Damn",
+      "start": 0.041,
+      "end": 0.329
+     },
+     {
+      "w": "it!",
+      "start": 0.391,
+      "end": 0.473
+     }
+    ]
+   }
+  },
   "A10.38": {
    "kind": "line",
    "pieces": [
@@ -57720,6 +57758,93 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Hm.\" starts at 0.162 s, the file sounds from 0.03 s, 0.132 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "A10.34",
+    "piece": "A10.34",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A10.34.wav",
+    "gainDb": 0,
+    "seconds": 0.72,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.6
+     },
+     "firstWordAfterSound": 0.011,
+     "movedBy": {
+      "start": {
+       "w": "Damn",
+       "by": 0.061,
+       "timing": -0.02,
+       "tool": 0.041
+      },
+      "end": {
+       "w": "it!",
+       "by": 0.067,
+       "timing": 0.54,
+       "tool": 0.473
+      }
+     },
+     "words": [
+      {
+       "w": "Damn",
+       "start": 0.041,
+       "end": 0.329
+      },
+      {
+       "w": "it!",
+       "start": 0.391,
+       "end": 0.473
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A10.34.ogg",
+      "bytes": 7112,
+      "sha256": "1853cd3187387c6e",
+      "seconds": 0.72,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 34560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.720 s on disk against 0.720 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/opus/voice/A10.34.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A10.34.mp3",
+      "bytes": 6164,
+      "sha256": "a6501f8155c66733",
+      "seconds": 0.72,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 34560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.720 s on disk against 0.720 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.0 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/mp3/voice/A10.34.json"
+     }
+    }
    },
    {
     "id": "A10.38",

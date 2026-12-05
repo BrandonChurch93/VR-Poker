@@ -67055,6 +67055,44 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 8:17 AM MT"
+  },
+  "A10.34": {
+   "id": "A10.34",
+   "piece": "rest9",
+   "take": "A10.34.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Damn it!",
+   "cut": {
+    "file": "audio/voice/source/A10.34.take1.wav",
+    "start": 0.18,
+    "end": 0.9
+   },
+   "sha256": "73e6735fc28e21c0",
+   "first": {
+    "model": "small.en",
+    "heard": "DAMMIT!",
+    "pass": true,
+    "want": [
+     "dammit"
+    ],
+    "got": [
+     "dammit"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:25 AM MT"
   }
  }
 }

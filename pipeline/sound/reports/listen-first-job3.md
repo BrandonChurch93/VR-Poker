@@ -2,7 +2,7 @@
 
 For the samplers at Review stop 2 (the lead's ruling B559 (6)). Written by `node pipeline/sound/listenfirst.mjs --write`; no call. Nobody in the build can hear: each reason is a measured number (MEASURED) or a tool's words (STATED), never a judgement of how a line sounds.
 
-160 of the 290 rows of Job 3 that have a file in the game's list are named here.
+160 of the 291 rows of Job 3 that have a file in the game's list are named here.
 
 ## By reason
 
