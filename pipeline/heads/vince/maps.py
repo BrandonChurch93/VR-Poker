@@ -91,13 +91,16 @@ def write(out, SC, lip_z):
     # short tool strokes, seeded: the clay was worked with a tool and it shows
     rng = np.random.default_rng(M["strokes"]["seed"])
     st = M["strokes"]
-    for _ in range(st["count"]):
+    for i_st in range(st["count"]):
         c = np.array([rng.uniform(-0.1, 0.1), rng.uniform(box["z"][0] + 0.02, box["z"][1] - 0.02)])
         a = rng.uniform(0, np.pi); L = rng.uniform(*st["lengthMm"]) * 1e-3
         pts = np.array([c - 0.5 * L * np.array([np.cos(a), np.sin(a)]), c + 0.5 * L * np.array([np.cos(a), np.sin(a)])])
         w = st["wideMm"] * 1e-3
+        deep = st["deepMm"] * 1e-3 * rng.uniform(0.5, 1.0)
+        if i_st in st.get("leftOut", []):                           # its numbers are drawn all the same, so every other stroke stays where it was
+            continue
         d = _line_field(X, Z, pts, 4 * w)
-        h -= st["deepMm"] * 1e-3 * rng.uniform(0.5, 1.0) * np.exp(-(d / w) ** 2)
+        h -= deep * np.exp(-(d / w) ** 2)
     # the lips: a low edge all round, and the colour
     L = M["lips"]
     up = np.array(L["upper"], dtype=float) * 1e-3; lo = np.array(L["lower"], dtype=float) * 1e-3
@@ -167,5 +170,5 @@ def write(out, SC, lip_z):
     nbm = np.stack([-gb * Bm["strength"], np.zeros(nb), np.ones(nb)], axis=-1)
     nbm /= np.linalg.norm(nbm, axis=-1, keepdims=True)
     Image.fromarray(np.repeat(np.clip((nbm * 0.5 + 0.5) * 255 + 0.5, 0, 255).astype(np.uint8)[None], 8, axis=0)).save(f"{out}/brow_normal.png")
-    return {"skin": {"size": n, "lines": len(lines), "strokes": st["count"], "lipsInsidePixels": int(ins.sum())}, "hair": {"size": [nu, 8], "linesATile": k_lines},
+    return {"skin": {"size": n, "lines": len(lines), "strokes": st["count"] - len(st.get("leftOut", [])), "lipsInsidePixels": int(ins.sum())}, "hair": {"size": [nu, 8], "linesATile": k_lines},
             "brow": {"size": [nb, 8], "strands": Bm["strands"], "steepestMmPerMm": round(float(np.abs(gb).max()), 3)}}

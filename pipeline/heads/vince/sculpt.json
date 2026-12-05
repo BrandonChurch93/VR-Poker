@@ -121,7 +121,7 @@
       {"name": "philtrum", "pts": [[5, -82], [6.5, -99]], "w": 1.6, "depth": 0.35},
       {"name": "lipCorner", "pts": [[49, -110], [56, -115]], "w": 1.0, "depth": 0.5}
     ],
-    "strokes": {"count": 110, "seed": 5, "lengthMm": [5, 13], "wideMm": 0.6, "deepMm": 0.12},
+    "strokes": {"count": 110, "seed": 5, "lengthMm": [5, 13], "wideMm": 0.6, "deepMm": 0.12, "leftOut": [17, 35], "leftOutNote": "strokes 17 and 35 (counted from 0 in the seeded order) lay one over the other low on his left cheek, 92 and 91 mm out and 90 and 96 mm under the eye line, where the skin turns to the side and the front picture is drawn out wide on it, and read as one dent there; P2 shows none (lead's B580 (3)). Found by putting every stroke's middle through the three-quarter still's camera: these two fall 2 and 10 pixels from the dent, the next nearest 49. Their random numbers are still drawn, so the other 108 lie where they lay"},
     "lips": {"note": "the lips' outline from his right corner to the middle [x, z] mm on a face whose lips meet at lineZMm (moved to where the built lips meet); mirrored", "lineZMm": -109.2,
              "upper": [[-47, -110.5], [-30, -106], [-9, -103.5], [0, -104.5]], "lower": [[-47, -110.5], [-32, -116.5], [-14, -120], [0, -120.5]], "softMm": 2.5, "edgeHighMm": 0.4, "tint": [0.97, 0.88, 0.87]},
     "colour": {"bed": [0.08, 0.14, 0.15],
