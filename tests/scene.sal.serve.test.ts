@@ -209,6 +209,37 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
           expect(carryTicksChecked, `${tier} ${item} carry ticks`).toBeGreaterThan(10);
         }
       }
+      // Also verify Sal's right hand (`R`) when the first-choice `+X` spot is already occupied (second order takes `-X`).
+      {
+        const { world, ctx, salSys } = makeServeWorld("lighter", 11);
+        const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * ctx.clock.tickHz));
+        const firstServe: ShopServe = { uid: "bought.lighter.1", item: "lighter", phase: "sliding", since: 20 };
+        stepServeTick(world, ctx, salSys, 20, firstServe);
+        const secondStart = 20 + slideTicks + 20;
+        const secondServe: ShopServe = { uid: "bought.lighter.2", item: "lighter", phase: "sliding", since: secondStart };
+        let prevElb: number | null = null;
+        for (let tick = secondStart; tick <= secondStart + slideTicks; tick++) {
+          stepServeTick(world, ctx, salSys, tick, secondServe);
+          if (world.men.Sal.action !== "serve") {
+            world.men.Sal.action = "serve";
+            world.men.Sal.actionSince = secondStart;
+            world.men.Sal.actionUntil = secondStart + slideTicks + 8;
+          }
+          const thing = servedThingOf(world.things.list, secondServe);
+          if (!thing) continue;
+          const way = serveWayOf(world.things.list, thing);
+          if (!way) continue;
+          const side = serveSideOf(world.things.list, secondServe);
+          seenHands.add(side);
+          man.drawAt(world, tick);
+          const elb = elbowAngleDeg(man.root, side);
+          expect(elb).toBeLessThanOrEqual(174.0);
+          if (prevElb !== null) {
+            expect(Math.abs(elb - prevElb) * ctx.clock.tickHz).toBeLessThanOrEqual(400.0);
+          }
+          prevElb = elb;
+        }
+      }
       expect(feltCount).toBeGreaterThanOrEqual(17);
       expect(floorCount).toBeGreaterThanOrEqual(1);
       console.log(
@@ -502,7 +533,9 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
 
       let table = 0;
       const tableGroup =
-        stageRoot.getObjectByName("table") ?? stageRoot.getObjectByName("table (stand-ins)");
+        stageRoot.getObjectByName("table") ??
+        stageRoot.getObjectByName("table (stand-ins)") ??
+        stageRoot.getObjectByName("table (plain shapes, no browser)");
       expect(tableGroup, "table root must be mounted on stage").toBeDefined();
       if (tableGroup) {
         tableGroup.traverse((o) => {

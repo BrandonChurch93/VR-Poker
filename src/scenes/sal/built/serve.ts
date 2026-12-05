@@ -508,7 +508,7 @@ export const servePlanAt = (
       // Narrow/small side-held items (hairspray, ball, bottle_rocket, flare, quarters, dice, lighter, darts):
       let tFwd = Math.min(0.002, Math.max(-0.016, rHalf * 0.25 - 0.015));
       const rOff = rHalf + 0.016;
-      if (thing.kind === "die") tFwd -= 0.006;
+      if (thing.kind === "die") tFwd -= 0.0078;
       return [
         outSideXZ[0] * rOff + tangXZ[0] * tFwd,
         0,
@@ -1983,7 +1983,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
       arm.upper.getWorldPosition(_sh);
       const reachDist = _sh.distanceTo(_tgt);
       const protractFrac = smoothstep01(clamp((reachDist - 0.37) / 0.17, 0, 1));
-      const protractRad = protractFrac * ((27 * Math.PI) / 180) * w;
+      const protractRad = protractFrac * ((27.5 * Math.PI) / 180) * w;
       if (protractRad > 1e-4) {
         const sgn = plan.side === "L" ? 1 : -1;
         _palmWant.set(0, 1, 0);
@@ -2307,8 +2307,27 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         const isVessel = VESSEL_KINDS.has(plan.grip.thingKind);
         // Ordered shifts `[dOut, dTang, dY]` in metres (vessels never shift upward so the rim stays free).
         const shifts: ReadonlyArray<readonly [number, number, number]> = [
+          [0, -0.001, 0],
+          [0, 0.001, 0],
+          [0, 0, isVessel ? -0.001 : 0.001],
+          [0, 0, -0.001],
+          [0.0015, 0, 0],
+          [-0.0015, 0, 0],
+          [0, -0.002, 0],
+          [0, 0.002, 0],
+          [0, 0, isVessel ? -0.002 : 0.002],
+          [0, 0, -0.002],
+          [0.003, 0, 0],
+          [-0.003, 0, 0],
+          [0, -0.004, 0],
+          [0, 0.004, 0],
+          [0, 0, isVessel ? -0.004 : 0.004],
+          [0, 0, -0.004],
           [0, -0.006, 0],
           [0, 0.006, 0],
+          [0.006, 0, 0],
+          [-0.006, 0, 0],
+          [0, 0, isVessel ? -0.006 : 0.006],
           [0.010, 0, 0],
           [0.014, 0, 0],
           [0.014, -0.008, 0],

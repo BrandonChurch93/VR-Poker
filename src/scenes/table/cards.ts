@@ -466,7 +466,10 @@ export const SAL_FLAT_TABLE_ACTIONS: ReadonlySet<string> = new Set([
   "shuffle",
   "sip",
   "fold",
+  "gather the cards",
   "push the pot",
+  "slide stacks back",
+  "take stacks back",
   "serve",
 ]);
 

@@ -80,7 +80,9 @@ export const builtSal =
     }
     const { seatSal } = await import("./man");
     const { cigarTipNow, cigarTipOf } = await import("./measure");
+    const { registerSalHandSteps } = await import("./handsteps");
     seatSal(man, ctx.config);
+    const unregSteps = registerSalHandSteps(man, ctx.config);
     const tip = cigarTipOf(man.head);
     liveCigarTip = tip ? () => cigarTipNow(man.head, tip) : null;
     stage.root.add(man.root);
@@ -97,6 +99,7 @@ export const builtSal =
       dispose() {
         if (disposed) return;
         disposed = true;
+        unregSteps();
         man.dispose();
         if (state.man === man) {
           state.man = null;

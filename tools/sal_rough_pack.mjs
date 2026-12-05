@@ -306,10 +306,10 @@ const tuckOverlapAgainstPostJacket = (meshName, pos, norm, vertState, postJacket
     for (let i = 0; i < vCount; i++) {
       const px = pos[i * 3], py = pos[i * 3 + 1], pz = pos[i * 3 + 2];
       const vnx = norm[i * 3], vny = norm[i * 3 + 1], vnz = norm[i * 3 + 2];
-      const inJacketZone = py >= 0.56 && py <= 1.07 && Math.abs(px) <= 0.33 && !(Math.abs(px) < 0.11 && pz > 0.16 && py < 1.02);
+      const inJacketZone = py >= 0.50 && py <= 1.12 && Math.abs(px) <= 0.42 && !(Math.abs(px) < 0.11 && pz > 0.16 && py < 1.02);
       // Direct poke-through guard against post-thinned jacket triangles for any vertex in the under-jacket torso/shoulder zone.
       if (inJacketZone) {
-        const pokeTri = findCoveringTri(px, py, pz, vnx, vny, vnz, postJacketTris, -0.012, -0.0002, 0.20);
+        const pokeTri = findCoveringTri(px, py, pz, vnx, vny, vnz, postJacketTris, -0.025, -0.0001, 0.20);
         if (pokeTri) {
           const q = closestPointOnTri(px, py, pz, pokeTri);
           const sd = (px - q[0]) * pokeTri.nx + (py - q[1]) * pokeTri.ny + (pz - q[2]) * pokeTri.nz;
@@ -524,6 +524,32 @@ for (const m of gltf.meshes) {
 
 const clothMerged = mergeParts(clothParts, false);
 const bodyMerged = mergeParts(bodyParts, true);
+
+// Final poke-through guard on the merged inner mesh against the merged outer cloth (jacket + trousers),
+// preserving exterior pocket square, black jacket buttons, open front V, collar, and cuffs.
+const mergedClothTris = buildTriList(clothMerged.pos, clothMerged.norm, clothMerged.idx);
+for (let pass = 0; pass < 4; pass++) {
+  let fixed = 0;
+  for (let i = 0; i < bodyMerged.vCount; i++) {
+    const px = bodyMerged.pos[i * 3], py = bodyMerged.pos[i * 3 + 1], pz = bodyMerged.pos[i * 3 + 2];
+    if (py < 0.66 || py > 1.07 || Math.abs(px) > 0.33) continue;
+    if (px > 0.24 && px < 0.34 && py > 0.90 && py < 0.98 && pz > 0.14) continue;
+    if (bodyMerged.col[i * 3] < 0.025 && bodyMerged.col[i * 3 + 1] < 0.025 && bodyMerged.col[i * 3 + 2] < 0.025) continue;
+    if (Math.abs(px) < 0.11 && pz > 0.16 && py < 1.02) continue;
+    const vnx = bodyMerged.norm[i * 3], vny = bodyMerged.norm[i * 3 + 1], vnz = bodyMerged.norm[i * 3 + 2];
+    const pokeTri = findCoveringTri(px, py, pz, vnx, vny, vnz, mergedClothTris, -0.009, -0.0002, 0.20);
+    if (pokeTri) {
+      const q = closestPointOnTri(px, py, pz, pokeTri);
+      const sd = (px - q[0]) * pokeTri.nx + (py - q[1]) * pokeTri.ny + (pz - q[2]) * pokeTri.nz;
+      const push = Math.max(0, sd) + 0.008;
+      bodyMerged.pos[i * 3] -= pokeTri.nx * push;
+      bodyMerged.pos[i * 3 + 1] -= pokeTri.ny * push;
+      bodyMerged.pos[i * 3 + 2] -= pokeTri.nz * push;
+      fixed++;
+    }
+  }
+  if (fixed === 0) break;
+}
 
 console.log(`MERGED sal_jacket: ${clothMerged.idx.length / 3} tris (${clothMerged.vCount} verts)`);
 console.log(`MERGED sal_body:   ${bodyMerged.idx.length / 3} tris (${bodyMerged.vCount} verts)`);
