@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // The shop from the seat, and at 3 times that view's size (the lead's B586).
 //   VRPOKER_AGENT=<name> node pipeline/look/bench/shop_tools/seat3x.mjs --tier rough|film --out <folder outside the repo>
+//     [--preset <take> --frame <n>] [--aim card|things] [--name <first word of the file names>] [--only seat|3x] [--size <w>x<h>]
+// With --aim things the second picture is aimed at the middle of the bought things the shop draws (the seen shapes
+// under shop.active.props) on that frame, e.g. --preset shop.camera --frame 560 --aim things --name camera.
 // The frame is the one the join's draw count stands on (pipeline/look/bench/whole_game_join1/drawlines.mjs):
 // the take hand.before-draw, frame 33, the view room.v1. Two pictures: the seat's own still, and the free
 // camera of capture at the seat's own eye place, aimed at the middle of the house card as the page holds it on
@@ -21,11 +24,18 @@ const outFlag = a.flag("out", "");
 if (!outFlag) { console.error("seat3x.mjs: give --out <folder>"); process.exit(2); }
 const outDir = resolve(outFlag);
 mkdirSync(outDir, { recursive: true });
-const format = tier === "film" ? { width: 2720, height: 1530, name: "2720x1530" } : { width: 1280, height: 720, name: "1280x720" };
+const sizeFlag = a.flag("size", "");
+const sizeOf = /^(\d+)x(\d+)$/.exec(sizeFlag);
+if (sizeFlag && !sizeOf) { console.error("seat3x.mjs: --size is <width>x<height>"); process.exit(2); }
+const format = sizeOf ? { width: Number(sizeOf[1]), height: Number(sizeOf[2]), name: sizeFlag } : tier === "film" ? { width: 2720, height: 1530, name: "2720x1530" } : { width: 1280, height: 720, name: "1280x720" };
 const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
 const fullCommit = () => git("rev-parse", "HEAD") + (git("status", "--porcelain").length > 0 ? "+changes" : "");
-const HAND = "hand.before-draw";
-const FRAME = 33;
+const HAND = a.flag("preset", "hand.before-draw");
+const FRAME = Number(a.flag("frame", "33"));
+const AIM = a.flag("aim", "card");
+const ONLY = a.flag("only", "");
+const NAME = a.flag("name", "shop");
+if (!Number.isInteger(FRAME) || FRAME < 0 || !["card", "things"].includes(AIM) || !["", "seat", "3x"].includes(ONLY)) { console.error("seat3x.mjs: --frame is a whole number, --aim is card or things, --only is seat or 3x"); process.exit(2); }
 // room.v1 as src/scenes/room/views.ts gives it: the eye place and the upright field of view.
 const EYE = [0, 1.2, 0.9];
 const FOV = 70;
@@ -49,14 +59,36 @@ try {
     const shop = scene.getObjectByName("shop.scene");
     if (!shop) return null;
     const meshes = [];
+    const lo = [Infinity, Infinity, Infinity];
+    const hi = [-Infinity, -Infinity, -Infinity];
+    let thingShapes = 0;
+    shop.updateWorldMatrix(true, true);
     shop.traverse((x) => {
       if (!x.isMesh) return;
       let seen = true;
-      for (let p = x; p; p = p.parent) if (!p.visible) seen = false;
+      let thing = "";
+      let underThings = false;
+      for (let p = x; p; p = p.parent) {
+        if (!p.visible) seen = false;
+        if (!thing && p.userData && typeof p.userData.thing === "string") thing = p.userData.thing;
+        if (p.name === "shop.active.props") underThings = true;
+      }
       const g = x.geometry;
       const triangles = g?.index ? g.index.count / 3 : (g?.attributes?.position?.count ?? 0) / 3;
-      meshes.push({ mesh: x.name, seen, castShadow: !!x.castShadow, materials: Array.isArray(x.material) ? x.material.length : 1, groups: g?.groups?.length ?? 0, triangles });
+      const one = (m) => ({ type: m.type, seeThrough: !!m.transparent, side: m.side, map: !!m.map, roughnessMap: !!m.roughnessMap, vertexColors: !!m.vertexColors });
+      meshes.push({ mesh: x.name, thing, underThings, seen, castShadow: !!x.castShadow, receiveShadow: !!x.receiveShadow, materials: Array.isArray(x.material) ? x.material.length : 1, material: Array.isArray(x.material) ? x.material.map(one) : one(x.material), groups: g?.groups?.length ?? 0, triangles });
+      if (underThings && seen && g?.attributes?.position) {
+        g.computeBoundingBox();
+        const b = g.boundingBox;
+        const e = x.matrixWorld.elements;
+        for (const cx of [b.min.x, b.max.x]) for (const cy of [b.min.y, b.max.y]) for (const cz of [b.min.z, b.max.z]) {
+          const w = [e[0] * cx + e[4] * cy + e[8] * cz + e[12], e[1] * cx + e[5] * cy + e[9] * cz + e[13], e[2] * cx + e[6] * cy + e[10] * cz + e[14]];
+          for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], w[i]); hi[i] = Math.max(hi[i], w[i]); }
+        }
+        thingShapes += 1;
+      }
     });
+    const things = thingShapes > 0 ? { shapes: thingShapes, at: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], size: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]] } : null;
     const card = shop.getObjectByName(cardName);
     let at = null;
     let size = null;
@@ -69,7 +101,7 @@ try {
       at = [e[0] * cx + e[4] * cy + e[8] * cz + e[12], e[1] * cx + e[5] * cy + e[9] * cz + e[13], e[2] * cx + e[6] * cy + e[10] * cz + e[14]];
       size = [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z];
     }
-    return { meshes, card: card ? { at, size } : null };
+    return { meshes, card: card ? { at, size } : null, things };
   }, CARD);
   const save = async (name, extra, draw) => {
     const started = now();
@@ -77,23 +109,33 @@ try {
     const drawSeconds = seconds(started);
     const stats = await page.evaluate(() => window.vrPoker.stats());
     const shop = await shopOf();
-    const out = join(outDir, `${name}_${tier}.png`);
+    const out = join(outDir, `${NAME}_${name}_${tier}.png`);
     writeFileSync(out, pngOf(dataUrl));
     writeRecord(out, { commit: fullCommit(), what: `the shop from the seat: ${name}`, tier, samples: info.samples, format, seed: cfg.seed, preset: HAND, frame: FRAME, takeSha256, ...extra, drawSeconds, stats, shop });
     console.log(`${out}  ${drawSeconds.toFixed(1)} s  commit ${fullCommit()}`);
     return shop;
   };
-  const shop = await save("shop_seat", { view: "room.v1" }, () => page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME }));
-  if (!shop || !shop.card) {
-    console.error(`seat3x.mjs: no ${CARD} under shop.scene on this frame`);
+  // The page's shop as it is on the frame: read after a still has been drawn (the seat's own, kept or not).
+  let shop;
+  if (ONLY === "3x") {
+    await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME });
+    shop = await shopOf();
+  } else {
+    shop = await save("seat", { view: "room.v1" }, () => page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME }));
+  }
+  const target = !shop ? null : AIM === "things" ? shop.things : shop.card;
+  if (!target) {
+    console.error(AIM === "things" ? "seat3x.mjs: no seen shape under shop.active.props on this frame" : `seat3x.mjs: no ${CARD} under shop.scene on this frame`);
     code = 1;
   } else {
-    const camera = { place: EYE, aim: shop.card.at, fov: fov3 };
-    await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), camera);
-    await save("shop_card_3x", { view: "free camera", camera, times: TIMES, card: shop.card }, () => page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME }));
-    await page.evaluate(() => window.vrPoker.setCamera(null));
-    console.log(`the card's middle at ${shop.card.at.map((v) => v.toFixed(4)).join(", ")}; size ${shop.card.size.map((v) => v.toFixed(4)).join(" x ")} m`);
-    for (const m of shop.meshes.filter((m) => m.seen)) console.log(`  seen: ${m.mesh}  materials ${m.materials}  groups ${m.groups}  triangles ${m.triangles}  castShadow ${m.castShadow}`);
+    if (ONLY !== "seat") {
+      const camera = { place: EYE, aim: target.at, fov: fov3 };
+      await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), camera);
+      await save(AIM === "things" ? "3x" : "card_3x", { view: "free camera", camera, times: TIMES, aim: AIM, target }, () => page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME }));
+      await page.evaluate(() => window.vrPoker.setCamera(null));
+    }
+    console.log(`${AIM === "things" ? "the bought things' middle" : "the card's middle"} at ${target.at.map((v) => v.toFixed(4)).join(", ")}; size ${target.size.map((v) => v.toFixed(4)).join(" x ")} m`);
+    for (const m of shop.meshes.filter((m) => m.seen)) console.log(`  seen: ${m.mesh || "(no name)"}${m.thing ? " of " + m.thing : ""}  materials ${m.materials}  groups ${m.groups}  triangles ${m.triangles}  castShadow ${m.castShadow}`);
     console.log(`  meshes under shop.scene: ${shop.meshes.length}, seen ${shop.meshes.filter((m) => m.seen).length}`);
   }
   for (const l of consoleLines.filter((l) => /^(error|pageerror)/.test(l)).slice(-8)) { console.log("  page " + l); code = 1; }

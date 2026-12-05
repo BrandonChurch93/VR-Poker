@@ -259,7 +259,9 @@ export const disposeObject3D = (root: THREE.Object3D): void => {
       if (!m) continue;
       materials.add(m);
       for (const value of Object.values(m)) {
-        if (value && typeof value === "object" && (value as THREE.Texture).isTexture) {
+        // The rough tier's small picture of roughness and metalness is the shop's, one for all its things
+        // (src/shop/roughthing.ts): a thing put away leaves it; the shop's scene disposes of it.
+        if (value && typeof value === "object" && (value as THREE.Texture).isTexture && !(value as THREE.Texture).userData?.shopKeeps) {
           textures.add(value as THREE.Texture);
         }
       }

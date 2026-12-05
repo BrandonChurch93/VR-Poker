@@ -14,7 +14,7 @@ import {
 } from "../src/shop";
 import { buildShopScene as buildShopSceneAlone } from "../src/shop/draw3d";
 import { buildShopPropMesh, disposeObject3D } from "../src/shop/props3d";
-import { drawnCountOf, picturesOf, PICTURES_WITH_ALL_BOUGHT, tableStandIn, withTable } from "./shop.things-helper";
+import { drawnCountOf, picturesOf, PICTURES_WITH_ALL_BOUGHT, picturesWithAllBought, tableStandIn, withTable } from "./shop.things-helper";
 
 // Every scene of this file is given the things of world.shop.bought before each draw, as the table's system
 // gives them in the game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself).
@@ -377,8 +377,11 @@ describe("Shop Pass 15: GPU resource disposal audit", () => {
       expect(activeProps.children.length).toBe(DRAWN_OF_18);
 
       prevSnap = collectResources(curGroup);
-      expect(picturesOf(curGroup)).toEqual(PICTURES_WITH_ALL_BOUGHT);
-      expect(prevSnap.textures.size).toBe(PICTURES_WITH_ALL_BOUGHT.length);
+      // By tier (B605, B656): the rough tier has one picture more, the shop's small picture of roughness and
+      // metalness (`shop.rough-table`); the film tier's are the nine. Each is disposed of once on the rebuild.
+      expect(picturesOf(curGroup)).toEqual(picturesWithAllBought(tiers[i]));
+      expect(prevSnap.textures.size).toBe(picturesWithAllBought(tiers[i]).length);
+      expect(picturesWithAllBought("rough").length).toBe(PICTURES_WITH_ALL_BOUGHT.length + 1);
     }
 
     // Final teardown via shopSystem.dispose() (idempotent).
