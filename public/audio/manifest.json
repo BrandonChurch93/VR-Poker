@@ -13312,10 +13312,10 @@
    "pieces": [
     {
      "file": "voice/C6.21",
-     "seconds": 2.08,
+     "seconds": 3.91,
      "loop": null,
-     "lufs": -17.9,
-     "peakDb": -1.6,
+     "lufs": -16.7,
+     "peakDb": -1.4,
      "index": 0,
      "id": "C6.21",
      "take": 1,
@@ -13328,7 +13328,7 @@
     "by": "nothing to time",
     "sound": {
      "from": 0.03,
-     "to": 2.08
+     "to": 3.83
     },
     "firstWordAfterSound": null,
     "words": []
@@ -66313,22 +66313,8 @@
     "speaker": "Vince",
     "kind": "line",
     "source": "audio/voice/cuts/levelled/C6.21.wav",
-    "gainDb": -1.2,
-    "peakHold": {
-     "limitDb": -1,
-     "before": {
-      "opus": -1,
-      "mp3": -0.6
-     },
-     "turnedDownDb": 0.5,
-     "after": {
-      "opus": -1.6,
-      "mp3": -1.8
-     },
-     "steps": 1,
-     "held": true
-    },
-    "seconds": 2.08,
+    "gainDb": -1,
+    "seconds": 3.91,
     "timing": {
      "passed": true,
      "state": "no words",
@@ -66337,7 +66323,7 @@
      "toleranceSeconds": 0.1,
      "sound": {
       "from": 0.03,
-      "to": 2.08
+      "to": 3.83
      },
      "firstWordAfterSound": null,
      "words": []
@@ -66345,40 +66331,40 @@
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C6.21.ogg",
-      "bytes": 18744,
-      "sha256": "1bc55aad82e4aa23",
-      "seconds": 2.08,
+      "bytes": 35370,
+      "sha256": "e4b548cf39ec0151",
+      "seconds": 3.91,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -1.6,
+      "peakDb": -1.4,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 99840 samples at 48000 Hz",
-        "PASS: the shipped file's length: 2.080 s on disk against 2.080 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+        "PASS: the shipped file decodes: 187680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.910 s on disk against 3.910 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
        ]
       },
-      "lufs": -17.9,
+      "lufs": -16.7,
       "timing": "public/audio/opus/voice/C6.21.json"
      },
      "mp3": {
       "file": "public/audio/mp3/voice/C6.21.mp3",
-      "bytes": 17108,
-      "sha256": "3433a89152b9eef0",
-      "seconds": 2.08,
+      "bytes": 31700,
+      "sha256": "a2d14d8f32ea108c",
+      "seconds": 3.91,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -1.8,
+      "peakDb": -1,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 99840 samples at 48000 Hz",
-        "PASS: the shipped file's length: 2.080 s on disk against 2.080 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+        "PASS: the shipped file decodes: 187680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.910 s on disk against 3.910 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
        ]
       },
-      "lufs": -18.1,
+      "lufs": -16.9,
       "timing": "public/audio/mp3/voice/C6.21.json"
      }
     }

@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 5, 2026, 10:18 AM MT)
+# The Phase 5 gate, measured (Dec 5, 2026, 10:26 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -77,7 +77,7 @@ Kept takes that ship: 298 source files of 130 rows; shipped files read: 1386 (tw
 
 - Rows (calls): 608. Credits charged, summed row by row: 18676. The last row's running total: 18676. They agree. Cap: 25000; at or under it.
 - Rows that name a kept file: 606. Kept takes that ship and have no ledger row: 0.
-- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 3293 of the 18676 spent, in 74 ledger rows.
+- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 3290 of the 18676 spent, in 74 ledger rows.
 
 ## 5. The music lines
 
