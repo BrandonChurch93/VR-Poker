@@ -362,8 +362,19 @@ def odd_points(P, polys, hard):
 
 
 def soft_and_hard(H):
+    """the soft surface AS THE FILE DRAWS IT, in triangles, and the hard points by part. A four-cornered face is drawn as
+    two triangles, and which corners the cut joins moves the surface between them (MEASURED Dec 5 on the rough head, whose
+    faces are large: counted on four-cornered faces 0 points through in every face; counted on the shipped file's own
+    triangles by tests/faces.head.vince.test.ts, 9 in the smile, the deepest 0.99 mm). Blender cuts each face by the
+    rest points alone, the same for the file, so the cut is asked of Blender here."""
     soft = np.isin(H["part"], SOFT)
-    return [p for p in H["polys"] if soft[p[0]]], {n: np.where(H["part"] == n)[0] for n in HARD if (H["part"] == n).any()}
+    polys = [p for p in H["polys"] if soft[p[0]]]
+    me = bpy.data.meshes.new("soft_as_drawn")
+    me.from_pydata([tuple(float(x) for x in v) for v in H["verts"]], [], [tuple(p) for p in polys])
+    me.update(); me.calc_loop_triangles()
+    tris = [tuple(int(i) for i in t.vertices) for t in me.loop_triangles]
+    bpy.data.meshes.remove(me)
+    return tris, {n: np.where(H["part"] == n)[0] for n in HARD if (H["part"] == n).any()}
 
 
 def tuck(H, names, rounds=5):
