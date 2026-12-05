@@ -59147,6 +59147,158 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:47 PM MT",
    "file": "out/work/sound/rest-cuts/E5.04.take1/E5.04.wav"
+  },
+  "3f65d74192c7d9a9a717ae9d05639556742e047f08b73bad0f8e39487c92c04c:small.en": {
+   "text": "Lowe used to do that.",
+   "words": [
+    {
+     "w": "Lowe",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.281
+    },
+    {
+     "w": "used",
+     "start": 0.44,
+     "end": 0.68,
+     "p": 0.986
+    },
+    {
+     "w": "to",
+     "start": 0.68,
+     "end": 0.92,
+     "p": 0.999
+    },
+    {
+     "w": "do",
+     "start": 0.92,
+     "end": 1.06,
+     "p": 0.998
+    },
+    {
+     "w": "that.",
+     "start": 1.06,
+     "end": 1.36,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:48 PM MT",
+   "file": "audio/voice/source/B9.05.take1.wav"
+  },
+  "3f65d74192c7d9a9a717ae9d05639556742e047f08b73bad0f8e39487c92c04c:medium.en": {
+   "text": "Lo used to do that.",
+   "words": [
+    {
+     "w": "Lo",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.302
+    },
+    {
+     "w": "used",
+     "start": 0.44,
+     "end": 0.72,
+     "p": 0.994
+    },
+    {
+     "w": "to",
+     "start": 0.72,
+     "end": 0.94,
+     "p": 0.999
+    },
+    {
+     "w": "do",
+     "start": 0.94,
+     "end": 1.1,
+     "p": 0.997
+    },
+    {
+     "w": "that.",
+     "start": 1.1,
+     "end": 1.38,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:49 PM MT",
+   "file": "audio/voice/source/B9.05.take1.wav"
+  },
+  "e93300e115940cbf6d4fab5bc5a53e9fea2ca89fa9c8149637c03fce448609b7:small.en": {
+   "text": "Lowe used to do that.",
+   "words": [
+    {
+     "w": "Lowe",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.264
+    },
+    {
+     "w": "used",
+     "start": 0.3,
+     "end": 0.54,
+     "p": 0.99
+    },
+    {
+     "w": "to",
+     "start": 0.54,
+     "end": 0.76,
+     "p": 0.999
+    },
+    {
+     "w": "do",
+     "start": 0.76,
+     "end": 0.9,
+     "p": 0.998
+    },
+    {
+     "w": "that.",
+     "start": 0.9,
+     "end": 1.2,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:49 PM MT",
+   "file": "out/work/sound/rest-cuts/B9.05.take1/B9.05.wav"
+  },
+  "e93300e115940cbf6d4fab5bc5a53e9fea2ca89fa9c8149637c03fce448609b7:medium.en": {
+   "text": "Lo used to do that.",
+   "words": [
+    {
+     "w": "Lo",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.378
+    },
+    {
+     "w": "used",
+     "start": 0.3,
+     "end": 0.58,
+     "p": 0.996
+    },
+    {
+     "w": "to",
+     "start": 0.58,
+     "end": 0.8,
+     "p": 0.999
+    },
+    {
+     "w": "do",
+     "start": 0.8,
+     "end": 0.96,
+     "p": 0.997
+    },
+    {
+     "w": "that.",
+     "start": 0.96,
+     "end": 1.24,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 12:49 PM MT",
+   "file": "out/work/sound/rest-cuts/B9.05.take1/B9.05.wav"
   }
  },
  "rows": {
@@ -83072,6 +83224,83 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:47 PM MT"
+  },
+  "B9.05": {
+   "id": "B9.05",
+   "piece": "rest9",
+   "take": "B9.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Lou used to do that.",
+   "cut": {
+    "file": "audio/voice/source/B9.05.take1.wav",
+    "start": 0.15,
+    "end": 1.64
+   },
+   "sha256": "e93300e115940cbf",
+   "first": {
+    "model": "small.en",
+    "heard": "Lowe used to do that.",
+    "pass": false,
+    "want": [
+     "lou",
+     "used",
+     "to",
+     "do",
+     "that"
+    ],
+    "got": [
+     "lowe",
+     "used",
+     "to",
+     "do",
+     "that"
+    ],
+    "missing": [
+     "lou"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "lowe"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Lo used to do that.",
+    "pass": false,
+    "want": [
+     "lou",
+     "used",
+     "to",
+     "do",
+     "that"
+    ],
+    "got": [
+     "lo",
+     "used",
+     "to",
+     "do",
+     "that"
+    ],
+    "missing": [
+     "lou"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "lo"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+   "pass": null,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 12:49 PM MT"
   }
  }
 }

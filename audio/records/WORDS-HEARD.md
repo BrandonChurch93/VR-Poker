@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 480 cut files heard; 455 pass (24 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 28 not failed and named to listen to first.
+Counts: 481 cut files heard; 455 pass (24 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 29 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -22,7 +22,7 @@ None.
 | `B7.17` | rest9 | Raise. No reason. | Race. No reason. | Race. No reason. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `E2.05` | rest9 | After the draw it's two stacks a bet. That's when it hurts. | After the draw, it's two stacks of bet, that's when it hurts. | After the draw, it's two stacks of bet. Heh, that's when it hurts. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
-## Not failed, to listen to first, with what was heard (28)
+## Not failed, to listen to first, with what was heard (29)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -49,6 +49,7 @@ None.
 | `A9.22` | rest9 | Trips. | Trips. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A10.23` | rest9 | Bah. | BWAH! | Bleh! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `B5.04` | rest9 | Brave. | BOOF! | Ralph. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
+| `B9.05` | rest9 | Lou used to do that. | Lowe used to do that. | Lo used to do that. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `D3.07` | rest9 | Anyway. | ...anyway. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `E4.08` | rest9 | Here. | Here. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `D2.02` | weather | Oh, here we go. | Ah, here we go. | Ah, here we go. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |

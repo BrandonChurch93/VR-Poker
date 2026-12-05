@@ -12927,6 +12927,59 @@
     ]
    }
   },
+  "B9.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B9.05",
+     "seconds": 1.49,
+     "loop": null,
+     "lufs": -21.2,
+     "peakDb": -3.4,
+     "index": 0,
+     "id": "B9.05",
+     "take": 1,
+     "source": "audio/voice/cuts/B9.05.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.37
+    },
+    "firstWordAfterSound": 0.06,
+    "words": [
+     {
+      "w": "Lou",
+      "start": 0.09,
+      "end": 0.33
+     },
+     {
+      "w": "used",
+      "start": 0.41,
+      "end": 0.57
+     },
+     {
+      "w": "to",
+      "start": 0.65,
+      "end": 0.73
+     },
+     {
+      "w": "do",
+      "start": 0.81,
+      "end": 0.89
+     },
+     {
+      "w": "that.",
+      "start": 0.97,
+      "end": 1.29
+     }
+    ]
+   }
+  },
   "B10.01": {
    "kind": "line",
    "pieces": [
@@ -29767,6 +29820,15 @@
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Raise. No reason.\"; small.en heard \"Race. No reason.\"; medium.en heard \"Race. No reason.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake"
+   ]
+  },
+  {
+   "row": "B9.05",
+   "id": "B9.05",
+   "piece": "B9.05",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Lou used to do that.\"; small.en heard \"Lowe used to do that.\"; medium.en heard \"Lo used to do that.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
    ]
   },
   {
@@ -70525,6 +70587,97 @@
       "timing": "public/audio/mp3/voice/B9.01.json"
      }
     }
+   },
+   {
+    "id": "B9.05",
+    "piece": "B9.05",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/B9.05.wav",
+    "gainDb": 0,
+    "seconds": 1.49,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.37
+     },
+     "firstWordAfterSound": 0.06,
+     "words": [
+      {
+       "w": "Lou",
+       "start": 0.09,
+       "end": 0.33
+      },
+      {
+       "w": "used",
+       "start": 0.41,
+       "end": 0.57
+      },
+      {
+       "w": "to",
+       "start": 0.65,
+       "end": 0.73
+      },
+      {
+       "w": "do",
+       "start": 0.81,
+       "end": 0.89
+      },
+      {
+       "w": "that.",
+       "start": 0.97,
+       "end": 1.29
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B9.05.ogg",
+      "bytes": 13498,
+      "sha256": "c0b864202fd1c19d",
+      "seconds": 1.49,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 71520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.490 s on disk against 1.490 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -21.2,
+      "timing": "public/audio/opus/voice/B9.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B9.05.mp3",
+      "bytes": 12500,
+      "sha256": "d09efbaa683dc677",
+      "seconds": 1.49,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 71520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.490 s on disk against 1.490 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.8 dB against -3.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.5,
+      "timing": "public/audio/mp3/voice/B9.05.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Lou used to do that.\"; small.en heard \"Lowe used to do that.\"; medium.en heard \"Lo used to do that.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+    ]
    },
    {
     "id": "B10.01",
