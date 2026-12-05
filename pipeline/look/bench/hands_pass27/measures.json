@@ -1,0 +1,523 @@
+{
+ "what": "numbers read off this folder's pictures; every one is MEASURED by the line of code named; pixel values are of 255",
+ "seam": {
+  "how": "places of 150 px or more that are darker by 10 than the sleeve's own tone about them (a 164 px median), inside the denim; the measure is rough: it also counts the sleeve's own shadowed underside",
+  "pictures": {
+   "near_raised": {
+    "1": {
+     "patches": 9,
+     "pixels": 6282,
+     "largest": 1363,
+     "denimPixels": 624577
+    },
+    "2": {
+     "patches": 3,
+     "pixels": 2777,
+     "largest": 1409,
+     "denimPixels": 627536
+    },
+    "partsApartSeamClosed": {
+     "patches": 2,
+     "pixels": 2550,
+     "largest": 1364,
+     "denimPixels": 624628
+    }
+   },
+   "close_sleeve_left": {
+    "1": {
+     "patches": 6,
+     "pixels": 12453,
+     "largest": 4351,
+     "denimPixels": 1946859
+    },
+    "2": {
+     "patches": 0,
+     "pixels": 0,
+     "largest": 0,
+     "denimPixels": 1968057
+    },
+    "partsApartSeamClosed": {
+     "patches": 1,
+     "pixels": 162,
+     "largest": 162,
+     "denimPixels": 1948538
+    }
+   },
+   "close_sleeve_right": {
+    "1": {
+     "patches": 21,
+     "pixels": 18381,
+     "largest": 4481,
+     "denimPixels": 2046962
+    },
+    "2": {
+     "patches": 22,
+     "pixels": 7804,
+     "largest": 2182,
+     "denimPixels": 2055583
+    },
+    "partsApartSeamClosed": {
+     "patches": 17,
+     "pixels": 5471,
+     "largest": 1290,
+     "denimPixels": 2046765
+    }
+   }
+  },
+  "keys": {
+   "1": "seam/<view>_1.png",
+   "2": "seam/<view>_2.png",
+   "partsApartSeamClosed": "sheen/<view>_1.png"
+  }
+ },
+ "sheenAndShadowHand": {
+  "sheen_close_sleeve_left": {
+   "denimPx": 1940333,
+   "denimMeanApart": [
+    15.5,
+    20.6,
+    28.8
+   ],
+   "denimMeanOne": [
+    17.2,
+    23.3,
+    31.9
+   ],
+   "denimMeanAbsDiff": 2.7,
+   "denimP99": 9.0,
+   "skinPx": 186966,
+   "skinMeanAbsDiff": 0.23,
+   "outsidePx": 1762528,
+   "outsideMeanAbsDiff": 0.0,
+   "outsideOver8": 0
+  },
+  "sheen_close_sleeve_right": {
+   "denimPx": 2029934,
+   "denimMeanApart": [
+    15.0,
+    20.2,
+    28.1
+   ],
+   "denimMeanOne": [
+    16.9,
+    22.9,
+    31.3
+   ],
+   "denimMeanAbsDiff": 2.63,
+   "denimP99": 8.0,
+   "skinPx": 204460,
+   "skinMeanAbsDiff": 0.23,
+   "outsidePx": 1761112,
+   "outsideMeanAbsDiff": 0.0,
+   "outsideOver8": 0
+  },
+  "sheen_near_raised": {
+   "denimPx": 642774,
+   "denimMeanApart": [
+    15.1,
+    20.1,
+    28.1
+   ],
+   "denimMeanOne": [
+    16.8,
+    22.7,
+    31.2
+   ],
+   "denimMeanAbsDiff": 2.63,
+   "denimP99": 8.0,
+   "skinPx": 205271,
+   "skinMeanAbsDiff": 0.09,
+   "outsidePx": 3230625,
+   "outsideMeanAbsDiff": 0.0,
+   "outsideOver8": 0
+  },
+  "sheen_seat": {
+   "denimPx": 220373,
+   "denimMeanApart": [
+    19.8,
+    24.6,
+    33.7
+   ],
+   "denimMeanOne": [
+    20.8,
+    26.6,
+    36.3
+   ],
+   "denimMeanAbsDiff": 2.69,
+   "denimP99": 12.0,
+   "skinPx": 63546,
+   "skinMeanAbsDiff": 0.14,
+   "outsidePx": 3860559,
+   "outsideMeanAbsDiff": 0.001,
+   "outsideOver8": 144
+  },
+  "smallShadows_seat": {
+   "meanAbsDiff": 0.0001,
+   "over8": 1,
+   "over2": 60,
+   "max": 9.0,
+   "box": [
+    748,
+    1527,
+    748,
+    1527
+   ]
+  },
+  "apart0.38_to_one_seat": {
+   "meanAbsDiff": 0.1895,
+   "over8": 9531,
+   "max": 251.0
+  },
+  "smallShadows_seat_x3_right": {
+   "meanAbsDiff": 0.0,
+   "over8": 0,
+   "over2": 0,
+   "max": 0.0,
+   "box": null
+  },
+  "apart0.38_to_one_seat_x3_right": {
+   "meanAbsDiff": 0.545,
+   "over8": 71916,
+   "max": 251.0
+  }
+ },
+ "sheenAndShadowHandHow": "sheen_<view>: sheen/<view>_1.png against its pair (key.json); denim = pixels inside the hands' mask with blue over red by 4 and a sum under 330; skin = red over blue by 25; outside = every pixel outside the hands' mask. smallShadows_<view>: shadows/<view>_1.png against _2.png, whole frame. apart0.38_to_one_<view>: shadows/<view>_2.png against _3.png, whole frame.",
+ "outsideTheHandsAtTheSeat": {
+  "what": "sheen/seat_1.png against shadows/seat_3.png, pixels outside the hands' mask that differ by more than 8",
+  "pixels": 144,
+  "groupsOf5OrMore": [
+   {
+    "box": [
+     1596,
+     1152,
+     1607,
+     1167
+    ],
+    "pixels": 24,
+    "max": 46
+   },
+   {
+    "box": [
+     1603,
+     1166,
+     1613,
+     1176
+    ],
+    "pixels": 9,
+    "max": 33
+   },
+   {
+    "box": [
+     1562,
+     1169,
+     1597,
+     1196
+    ],
+    "pixels": 72,
+    "max": 57
+   },
+   {
+    "box": [
+     1533,
+     1203,
+     1545,
+     1223
+    ],
+    "pixels": 27,
+    "max": 37,
+    "pxFromTheHand": 24.7
+   }
+  ],
+  "note": "all four lie at the right hand's edge in a box 80 by 71 px; the first three touch the hands' mask"
+ },
+ "outlineWorstPlaces": {
+  "how": "count_trial.py's own outline measure, the place of its greatest value",
+  "near_raised": {
+   "0.06": {
+    "px": 27.0,
+    "at": [
+     1350,
+     624
+    ]
+   },
+   "0.04": {
+    "px": 24.0,
+    "at": [
+     1350,
+     621
+    ]
+   },
+   "seen": "between the two fists where their knuckles meet: the film files touch with a notch, both rough counts leave a slit about 10 px wide and 55 px tall"
+  },
+  "seat": {
+   "0.06": {
+    "px": 4.12,
+    "at": [
+     1030,
+     899
+    ],
+    "over3px": 6
+   },
+   "0.04": {
+    "px": 10.0,
+    "at": [
+     1037,
+     904
+    ],
+    "over3px": 23
+   },
+   "seen": "the left hand's fingertip beside the card"
+  },
+  "near_glass": {
+   "0.06": {
+    "px": 5.66,
+    "at": [
+     1911,
+     656
+    ],
+    "over3px": 18
+   },
+   "0.04": {
+    "px": 6.71,
+    "at": [
+     1904,
+     655
+    ],
+    "over3px": 52
+   }
+  },
+  "seat_x3_right": {
+   "0.06": {
+    "px": 5.0,
+    "at": [
+     1145,
+     852
+    ],
+    "over3px": 67
+   },
+   "0.04": {
+    "px": 6.32,
+    "at": [
+     1357,
+     696
+    ],
+    "over3px": 96
+   }
+  }
+ },
+ "packTiles": {
+  "how": "mean colour of a 40 by 40 px box at the place named, target tile then build tile (pack/<n>.png)",
+  "boxes": {
+   "5.png": {
+    "palm": {
+     "targetAt": [
+      250,
+      400
+     ],
+     "targetRGB": [
+      218.7,
+      162.1,
+      137.7
+     ],
+     "buildAt": [
+      814,
+      400
+     ],
+     "buildRGB": [
+      103.2,
+      52.1,
+      32.1
+     ]
+    },
+    "cuff": {
+     "targetAt": [
+      230,
+      650
+     ],
+     "targetRGB": [
+      90.1,
+      105.7,
+      130.3
+     ],
+     "buildAt": [
+      804,
+      650
+     ],
+     "buildRGB": [
+      11.8,
+      17.0,
+      24.2
+     ]
+    }
+   },
+   "3.png": {
+    "hand": {
+     "targetAt": [
+      250,
+      470
+     ],
+     "targetRGB": [
+      215.3,
+      163.1,
+      141.1
+     ],
+     "buildAt": [
+      640,
+      430
+     ],
+     "buildRGB": [
+      156.3,
+      89.8,
+      59.8
+     ]
+    },
+    "cuff": {
+     "targetAt": [
+      200,
+      660
+     ],
+     "targetRGB": [
+      73.9,
+      88.4,
+      112.1
+     ],
+     "buildAt": [
+      650,
+      690
+     ],
+     "buildRGB": [
+      54.0,
+      53.2,
+      61.3
+     ]
+    }
+   },
+   "1.png": {
+    "back of hand": {
+     "targetAt": [
+      390,
+      190
+     ],
+     "targetRGB": [
+      216.3,
+      153.5,
+      129.8
+     ],
+     "buildAt": [
+      1756,
+      250
+     ],
+     "buildRGB": [
+      230.7,
+      163.5,
+      126.1
+     ]
+    },
+    "cuff": {
+     "targetAt": [
+      800,
+      300
+     ],
+     "targetRGB": [
+      76.1,
+      81.8,
+      102.5
+     ],
+     "buildAt": [
+      1800,
+      400
+     ],
+     "buildRGB": [
+      36.2,
+      41.9,
+      55.5
+     ]
+    }
+   },
+   "4.png": {
+    "back of hand": {
+     "targetAt": [
+      390,
+      190
+     ],
+     "targetRGB": [
+      216.3,
+      153.5,
+      129.8
+     ],
+     "buildAt": [
+      1780,
+      255
+     ],
+     "buildRGB": [
+      244.7,
+      185.2,
+      151.4
+     ]
+    },
+    "cuff": {
+     "targetAt": [
+      800,
+      300
+     ],
+     "targetRGB": [
+      76.1,
+      81.8,
+      102.5
+     ],
+     "buildAt": [
+      1830,
+      400
+     ],
+     "buildRGB": [
+      76.3,
+      75.9,
+      89.2
+     ]
+    }
+   },
+   "2.png": {
+    "hand": {
+     "targetAt": [
+      640,
+      560
+     ],
+     "targetRGB": [
+      68.3,
+      41.4,
+      33.0
+     ],
+     "buildAt": [
+      1860,
+      580
+     ],
+     "buildRGB": [
+      109.1,
+      55.9,
+      35.0
+     ]
+    },
+    "cuff": {
+     "targetAt": [
+      250,
+      600
+     ],
+     "targetRGB": [
+      103.2,
+      109.8,
+      131.7
+     ],
+     "buildAt": [
+      1790,
+      700
+     ],
+     "buildRGB": [
+      13.6,
+      19.2,
+      26.8
+     ]
+    }
+   }
+  }
+ }
+}

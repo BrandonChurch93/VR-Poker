@@ -85,12 +85,12 @@ const parseGlbThree = async (path: string) => {
 };
 
 describe("Donnie Phase 4 body, skeleton, actions, and stand-in head", () => {
-  it("ships Donnie's film and rough body GLBs on disk while keeping finished head unbuilt (Stop 1 boundary)", () => {
+  it("ships Donnie's film and rough body GLBs and his built head's two files on disk (B480)", () => {
     expect(BODY_FILES_ON_MAIN).toBe(true);
-    expect(HEAD_FILES_ON_MAIN).toBe(false);
+    expect(HEAD_FILES_ON_MAIN).toBe(true);
     for (const p of BODY_FILES) expect(existsSync(p)).toBe(true);
-    for (const p of HEAD_FILES) expect(existsSync(p)).toBe(false);
-    expect(shippedDonnieFiles("/")).toEqual({ body: "/assets/men/donnie-body" });
+    for (const p of HEAD_FILES) expect(existsSync(p)).toBe(true);
+    expect(shippedDonnieFiles("/")).toEqual({ body: "/assets/men/donnie-body", head: "/assets/men/donnie-head" });
   });
 
   it("satisfies GLB budgets, outward winding, watertightness, and finite geometry on both film and rough", () => {

@@ -1,3 +1,7 @@
+// WHAT THIS FILE HOLDS OF THE BALLS AND STICKS (the lead's ruling B473, item 3, Dec 4, 2026): where it builds the
+// skeleton's drawing of src/hands/draw.ts (buildHands, or handsSystem.build with no browser), it holds the joints'
+// reckoning and that builder's own safety, NOT what a player is drawn. In a browser the hands' system builds the two
+// clay hands only and never calls that builder (tests/hands.built.test.ts).
 // Player Hands Pass 18 regression suite:
 // 1. 1,000-tick zero-GPU-allocation stability across both `film` and `rough` GLB hand rigs and the
 //    stand-in hands drawer (exercising open/pinch/fist/fan/card/chip/knock grips, watch raise/tap
@@ -17,7 +21,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import type { FiveFingers, FrameInfo, HandInput, HandSide, Inputs, Pose, Stage, Vec3 } from "../src/core/world";
-import { captureClayHandRest, disposeClayHandRig, poseClayHand, type ClayHandRig } from "../src/hands/clay-pose";
+import { HAND_PART, captureClayHandRest, disposeClayHandRig, poseClayHand, type ClayHandRig } from "../src/hands/clay-pose";
 import { buildHands } from "../src/hands/draw";
 import { gripFor } from "../src/hands/grips";
 import { qAxis, qMul } from "../src/hands/math";
@@ -27,6 +31,12 @@ import { tablePort } from "../src/hands/table-port";
 import { TABLE } from "../src/scenes/table/layout";
 
 type Tier = "film" | "rough";
+/**
+ * The meshes of the two hands together (so too their geometries and their materials). Film: 7 on the left (clay,
+ * nails, cuff, button, the watch's case, face and strap) and 4 on the right. Rough: each hand one mesh with one
+ * material, and the watch's face on the left.
+ */
+const HAND_MESHES: Record<Tier, number> = { film: 11, rough: 3 };
 
 interface GpuSnapshot {
   geometries: Set<THREE.BufferGeometry>;
@@ -222,11 +232,12 @@ describe("Pass 18: 1,000-tick zero-GPU-allocation stability", () => {
       const right = await loadGlbHandRig("right", tier);
       scene.add(left.root, right.root);
       const baseline = collectGpuResources(scene);
-      // 7 skinned meshes on left (clay, nails, cuff, button, watch case/dial/strap) + 4 on right = 11 draw calls.
-      expect(baseline.meshCount, `${tier} GLB mesh count`).toBe(11);
-      expect(baseline.skinnedMeshCount, `${tier} GLB skinned mesh count`).toBe(11);
-      expect(baseline.geometries.size, `${tier} unique geometries`).toBe(11);
-      expect(baseline.materials.size, `${tier} unique materials`).toBe(11);
+      // Film: 7 skinned meshes on left (clay, nails, cuff, button, watch case/dial/strap) + 4 on right = 11 draw calls.
+      // Rough: each hand one mesh with one material, and the watch's face on the left = 3.
+      expect(baseline.meshCount, `${tier} GLB mesh count`).toBe(HAND_MESHES[tier]);
+      expect(baseline.skinnedMeshCount, `${tier} GLB skinned mesh count`).toBe(HAND_MESHES[tier]);
+      expect(baseline.geometries.size, `${tier} unique geometries`).toBe(HAND_MESHES[tier]);
+      expect(baseline.materials.size, `${tier} unique materials`).toBe(HAND_MESHES[tier]);
       tierRigs[tier] = { scene, left, right, baseline };
     }
 
@@ -380,8 +391,8 @@ describe("Pass 18: Repeated film <-> rough tier-switch build -> animate -> dispo
       }
 
       const snap = collectGpuResources(scene);
-      expect(snap.geometries.size).toBe(11);
-      expect(snap.materials.size).toBe(11);
+      expect(snap.geometries.size).toBe(HAND_MESHES[tier]);
+      expect(snap.materials.size).toBe(HAND_MESHES[tier]);
       expect(snap.skeletons.size).toBeGreaterThan(0);
       expect(snap.textures.size).toBeGreaterThan(0);
 
@@ -508,15 +519,27 @@ describe("Pass 18: 360-degree VR frustum-culling safety (72 yaw/pitch headings x
       scene.traverse((o) => {
         if ((o as THREE.SkinnedMesh).isSkinnedMesh) skinnedMeshes.push(o as THREE.SkinnedMesh);
       });
-      expect(skinnedMeshes.length, `${tier} total skinned meshes (hand + nails + cuff + button + watch)`).toBe(11);
+      expect(skinnedMeshes.length, `${tier} total skinned meshes (hand + nails + cuff + button + watch)`).toBe(HAND_MESHES[tier]);
 
-      // Verify watch meshes are present on left hand.
+      // Verify the watch and the cuffs are present: meshes of their own on the film tier, parts of the hand's one
+      // mesh on the rough tier (each vertex says its part in `_part`), where the watch's face is still its own mesh.
       const names = skinnedMeshes.map((m) => m.name);
-      expect(names).toContain("left_watch_case");
       expect(names).toContain("left_watch_dial");
-      expect(names).toContain("left_watch_strap");
-      expect(names).toContain("left_denim_cuff");
-      expect(names).toContain("right_denim_cuff");
+      if (tier === "film") {
+        expect(names).toContain("left_watch_case");
+        expect(names).toContain("left_watch_strap");
+        expect(names).toContain("left_denim_cuff");
+        expect(names).toContain("right_denim_cuff");
+      } else {
+        const partsOf = (name: string): number[] => {
+          const part = skinnedMeshes.find((m) => m.name === name)!.geometry.getAttribute("_part");
+          const seen = new Set<number>();
+          for (let i = 0; i < part.count; i++) seen.add(Math.round(part.getX(i)));
+          return [...seen].sort();
+        };
+        expect(partsOf("left_hand")).toEqual([HAND_PART.clay, HAND_PART.cuff, HAND_PART.nails, HAND_PART.button, HAND_PART.strap, HAND_PART.case]);
+        expect(partsOf("right_hand")).toEqual([HAND_PART.clay, HAND_PART.cuff, HAND_PART.nails, HAND_PART.button]);
+      }
 
       for (const p of poses) {
         poseClayHand(left, "left", p.left, p.pinch, p.curl);

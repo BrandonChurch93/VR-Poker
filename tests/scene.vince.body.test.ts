@@ -66,7 +66,7 @@ describe("vince built body: shipped flag and safe fallback loading", () => {
     } else {
       expect(present.every(Boolean)).toBe(false);
     }
-    expect(shippedFiles("/")).toEqual({ body: "/assets/men/vince-body" });
+    expect(shippedFiles("/")).toEqual({ body: "/assets/men/vince-body", head: "/assets/men/vince-head" });
   });
 
   it("falls back cleanly to stand-in without throwing when files are not shipped or fail to load", async () => {

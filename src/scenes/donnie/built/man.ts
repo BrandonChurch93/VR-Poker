@@ -36,7 +36,7 @@ export interface JoinDonnieOptions {
   config: ShowcaseConfig;
   body: THREE.Object3D;
   animations: readonly THREE.AnimationClip[];
-  /** Optional Phase 5 finished head. Omitted in Phase 4 so `donnie_standin_head` stays on `donnie_head_mount`. */
+  /** His built head. Left out (a test of the body alone), `donnie_standin_head` stays on `donnie_head_mount`. */
   head?: Head;
   lines?: { get(id: string | null | undefined): Performance | null };
   stepped?: boolean;
@@ -79,6 +79,11 @@ const _v = new THREE.Vector3();
 const _a = new THREE.Vector3();
 const _b = new THREE.Vector3();
 const UP = new THREE.Vector3(0, 1, 0);
+const _keepNeck = new THREE.Quaternion();
+const _keepHead = new THREE.Quaternion();
+const _keepChest = new THREE.Quaternion();
+const _turn = new THREE.Quaternion();
+const _euler = new THREE.Euler();
 
 const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
   const clips = new Map<string, Clip>();
@@ -136,7 +141,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   const standInHead = options.body.getObjectByName(STANDIN_HEAD_NODE) ?? null;
   const head = options.head ?? null;
   if (head) {
-    if (standInHead) standInHead.visible = false;
+    // The built head takes the stand-in's place on the mount: the ovoid leaves the scene (B480), it is not hidden.
+    standInHead?.removeFromParent();
     mountHead(body, head);
   }
 
@@ -208,24 +214,64 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       } else {
         body.mount.getWorldPosition(_v);
       }
-      body.head.getWorldQuaternion(_now);
-      root.getWorldQuaternion(_man);
-      _want.copy(_man).multiply(headRest).invert().premultiply(_now).multiply(_man);
-      const forward = _a.set(0, 0, 1).applyQuaternion(_want);
-      const up = _b.set(0, 1, 0).applyQuaternion(_want);
+      if (head) {
+        // With his built head: the seat's frame is the mount's own, as the action left it (the head's file hangs
+        // on the mount with no turn, so its +z is where the face points before any look).
+        body.mount.getWorldQuaternion(_want);
+      } else {
+        body.head.getWorldQuaternion(_now);
+        root.getWorldQuaternion(_man);
+        _want.copy(_man).multiply(headRest).invert().premultiply(_now).multiply(_man);
+      }
+      const forward = _a.set(0, 0, 1).applyQuaternion(_want).toArray();
+      const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
       const told = poseOf(s, tick, world.seed, DONNIE, c);
-      face = faceAt({
-        man: "Donnie",
-        world,
-        tick,
-        config: c,
-        performance: options.lines?.get(s.lineId) ?? null,
-        lastPerformance: options.lines?.get(s.lastLineId) ?? null,
-        seat: { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z] },
-        body: { puff: told.puff, smile: told.smile, brow: told.brow },
-        stepped: man.stepped,
-        head: head?.numbers,
-      });
+      let eyeHalfM: number | undefined;
+      const read = (): Face =>
+        faceAt({
+          man: "Donnie",
+          world,
+          tick,
+          config: c,
+          performance: options.lines?.get(s.lineId) ?? null,
+          lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+          seat: { eyes: [_v.x, _v.y, _v.z], forward, up, eyeHalfM },
+          body: {
+            puff: told.puff,
+            smile: told.smile,
+            brow: told.brow,
+            laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined,
+          },
+          stepped: man.stepped,
+          head: head?.numbers,
+        });
+      face = read();
+      if (head && head.eyes.left && head.eyes.right) {
+        // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
+        // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
+        // they stood before it the eyeballs came to rest 2 to 4 degrees off the point (MEASURED). The bones are
+        // put back before the second reading is applied, so every turn is still made once.
+        _keepNeck.copy(body.neck.quaternion);
+        _keepHead.copy(body.head.quaternion);
+        _keepChest.copy(chest.quaternion);
+        applyBody(body, face);
+        yawOnTop(chest, face.shoulders.yaw);
+        root.updateMatrixWorld(true);
+        _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
+        eyeHalfM = _a.distanceTo(_b) / 2;
+        // The frame of the second reading: the one from which the reader's own turn of the head and the shoulders
+        // lands on the mount as the bones really left it. (The bones turn about the man's upright; the mount
+        // leans some degrees with the action's pose, and read from the leaning frame the eyes came out low.)
+        _turn.setFromEuler(_euler.set(face.head.pitch, face.head.yaw + face.shoulders.yaw, 0, "YXZ")).invert();
+        body.mount.getWorldQuaternion(_want).multiply(_turn);
+        _a.set(0, 0, 1).applyQuaternion(_want).toArray(forward);
+        _b.set(0, 1, 0).applyQuaternion(_want).toArray(up);
+        body.neck.quaternion.copy(_keepNeck);
+        body.head.quaternion.copy(_keepHead);
+        chest.quaternion.copy(_keepChest);
+        root.updateMatrixWorld(true);
+        face = read();
+      }
     }
     order.push("faceAt");
 

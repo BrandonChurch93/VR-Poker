@@ -986,3 +986,208 @@ Who calls the made-up player: `src/game/night.ts:101` (a night on paper), `src/c
 - The head's builder (12:48 AM MT): a newer commit `c8c8c95d` on `agent/blender-look` (film sha256 `1c321562...`, 42,672 head points; rough `0e6e3d0d...`, 7,961 points; STATED). Not tried here. The head stays held (B508).
 - The words' builder sent its list of four `table.words.*` rows again (12:49 and 12:56 AM MT), saved in `/tmp/wgj/words_rows.json`: `table.words.captions`, `table.words.watch` and `table.words.watch-help` name files that all exist on the join and are written when the whole test has ended; `table.words.caption-face-pictures` waits for its commit `0761149a` (the flag call at `src/ui/words3d.ts:374` dropped), which is not named with B446's numbers yet; `table.words.ranking-card` waits (B494 5).
 - B483 (3), read on `e786454d` (MEASURED by reading, no run): the page as shipped (`live`) reads the player's moves from the hands by default: `src/capture/api.ts:114` sets `liveByHands = engineMode === "live"` and `:133` starts the night with `byHands: true`, so `makeSystems({ playerByHands: true })` leaves the made-up player out of the list (`src/core/systems.ts:65`). `autopilot` and `capture` take the preset's `byHands`: true for `hand.whole` and one more preset (`src/capture/presets.ts:93, 107`), else the made-up player plays by name. The made-up player's flag call (`src/core/standins/moves.ts:37`) carries the hands' id `hands.move-reading`; its own id and the wrist balls of `src/capture/gamescene.ts:68` go in the commit that joins the hands.
+
+## Dec 5, 1:01 AM to 1:21 AM MT (the sixth whole test still running)
+
+- The lead's B522 (1:09 AM MT) read: the table's lamp bias (`config/look.json` `lightGroups.lamp.shadowBias` -0.002 to -0.0002, commit `33319d92`) is judged here at 3x on the three men's faces and the player's hands, film and rough, before and after, before it goes on the join; the shop's one-copy drawer `88b92ff4` comes only through the table's branch; never the shop's tip.
+- The table's builder (1:11 AM MT) named `agent/blender-table` tip `f2c4fb04effee4b168e762cb9df62df2c207aa4f` with its numbers on the merge with `6cfe8b18` (STATED): `tsc` exit 0; `tests/table.dealjoin.test.ts` 5 of 5 in 86.0 s; `tests/shop.economy-stress.test.ts` 4 of 4 in 101.7 s; `tests/hands.playthrough.test.ts` 4 of 5 in 48.3 s (line 513, the hands' own). B446's terms are met: taken after the whole test ends.
+  - MEASURED by git here: `git merge-tree --write-tree` of the join's tip with `f2c4fb04` gives a tree with no conflict. Outside the table's folders and its bench folders it changes one file, `config/look.json`, one number (`shadowBias`, by the lead's B507).
+- The hands' builder (1:13 AM MT) named its merge `1495864da73a864b640240e0d0a0125d150f63b8` with `tsc` 0 and 35 files 317 of 317 (STATED). Refused for now under B446: `tests/table.dealjoin.test.ts` and `tests/shop.economy-stress.test.ts` were not run on that merge. Its builder runs both and sends the numbers.
+- The sound's builder (1:12 AM MT) named `00563cd987d6402a87986b66029f7f565e13af2f`; by the lead's B514 it is not joined until its whole test reads 0 failed. Not taken.
+- The head's builder: newest `99a6d8f3` (film sha256 `8af7fcc2...`, 42,672 points; rough `8fa99706...`, 7,961 points; STATED). Not tried; the head stays held (B508).
+- The sixth whole test at 1:20 AM MT (MEASURED, the run not ended): 282 files reported; two files with one failed test each so far: `tests/hands.playthrough.test.ts` (line 513, known, the hands' own) and `tests/table.draw.test.ts` ("lays the page's ranking card picture on the ranking card, whole and unstretched, inside the card's box"; the error's first line is read when the run ends).
+- B522 (4), MEASURED by git, no run: `tests/world.shade.test.ts` was added by commit `850b9c04` (Dec 2), with 50 lines in `src/world/lights.ts` (`wideShade`, `wideShadeLines`, `WIDE_SHADOW_INDEX`) and one key in `config/look.json` (`takeBelow: true`). It lies on `origin/agent/world` only (40 commits that `agent/world-light-m193` does not hold; not in `main`). The join took the light from `agent/world-light-m193` at `d48e7977`, the commit named in Stage 1. No ruling sent to me names `agent/world`, so it was not left out by a ruling known to me. Whether the light's builder left it behind on purpose: UNKNOWN.
+
+## Dec 5, 1:21 AM to 1:46 AM MT
+
+### The sixth whole `npm test` (MEASURED)
+
+One run, alone on the machine, on `11bd7dc894c2e8ad2ab9f5205cdb613f466807c5` (code the same as `6cfe8b18`; the hands on it are the join's own). Exit 1. Files 302: 295 passed, 2 failed, 5 skipped. Tests 3,086: 3,040 passed, 2 failed, 44 skipped. 2,977.95 s.
+
+| File | Test | First line of the error | Sort |
+|---|---|---|---|
+| `tests/hands.playthrough.test.ts` | drives createEngine/makeSystems through 3 consecutive hands via mouseHands ... | `AssertionError: expected true to be false` (line 513, `houseCardMovedPoker`) | (b) the hands' own; STATED by its builder: passes on its merge `1495864d` |
+| `tests/table.draw.test.ts` | lays the page's ranking card picture on the ranking card, whole and unstretched, inside the card's box | `AssertionError: expected 1 to be less than 1` (line 189, `expect(shrink).toBeLessThan(1)`) | two units' rulings meet; reported, not mended here |
+
+The second, read: `src/scenes/table/draw.ts:788` makes `shrink` the kind's box over the picture's read size. Since the words' `893db22d` ("read single size from kinds.ts", B465 1, 3; on the join by merge `85a1308a`) `rankingCardTexture` (`src/ui/words3d.ts:67`) takes its read size from `KINDS.ranking_card.size`, so `shrink` is 1 by construction. The table's test still expects the card on the felt to be smaller than its read size. The table's `f2c4fb04` carries the same line (201). Told the lead and the table's builder.
+
+### Taken
+
+- The table's `f2c4fb04` as merge `302b2c573012ca9bb09d89aac2a701f6d8503c78`: 0 conflicts. `lightGroups.lamp.shadowBias` held at -0.002 in the merge; the table's number alone is commit `ea4856370c3f4182ac4fdfe44c0f3ffa2bd7448c`, not pushed until judged (B522 1). MEASURED: `npx tsc --noEmit` exit 0 on `f2c4fb04` alone and on the merge; `tests/table.*` on the merge: 27 files, 26 passed, 1 failed (the line above); 481 tests, 480 passed; 211.6 s (two renders beside it). Files outside the table's folders: `config/look.json` (that one number, held).
+- The words' `0761149a` (with `274857db`) as merge `924590808c75bf71db2ba7a17e2ad34cdeccf5d1`: 0 conflicts. Its builder's numbers on its merge with `249f894c` (STATED): tsc 0; `table.dealjoin` 5 of 5, 93.67 s; `shop.economy-stress` 4 of 4, 108.91 s; `hands.playthrough` 4 of 5, 50.03 s (line 513). MEASURED here: tsc exit 0 on `0761149a` alone and on the merge; `tests/ui.*` on the merge 14 files, 69 of 69 tests, 56.0 s. Files outside `src/ui/`: `src/copy.ts` (10 lines added: the seven refusal lines), `tests/ui.refusal.test.ts` (new).
+- Register (B441), commit `ebac94072a3cf25941e6b25de9241a96bb0c1702`: the table's 24 rows of `BUILT_PARTS` (`src/scenes/table/draw.ts:162`) set to built with the two model files of each (`public/models/table/table.{film,rough}.glb` for the 7 of the table, `table_props.{film,rough}.glb` for the 17 things; MEASURED: each id is a node's name in the rough file) and `src/scenes/table/draw.ts`; the words' four rows `table.words.captions`, `table.words.caption-face-pictures`, `table.words.watch`, `table.words.watch-help` on the words' builder's list. `table.words.ranking-card` waits (B494 5). `node parts/make-parts.mjs --check` exit 0: 1,836 rows, 32 built, 1,804 stand-in. `npm run parts -- --unit table` (exit 1):
+
+```
+PASS  the register: parts/PARTS.json, 1836 rows, every row in the shape of src/core/CONTRACT.md, section F
+FAIL  table: 28 of 30 parts pass; 2 in state stand-in
+      table.thing.banded-stack: its state is stand-in; flagged as a stand-in in src/scenes/table/draw.ts:195
+      table.words.ranking-card: its state is stand-in
+PASS  flags in src: 180 stand-in calls, every id in the register
+NOT MEASURED  table, no flagged pixel in the standins view: give the unit's stills drawn with --diagnostic standins as --standins
+Parts, table: FAIL, 28 of 30 parts pass. Record: out/work/parts/parts.table.json
+```
+
+### Named and not taken
+
+- The men's `83cba7ff` (agent/rough-bodies; Vince's and Donnie's built heads on their bodies, B480): named without tsc on the merge and without the three whole-night files. Refused for now under B446; told its builder and the lead. STATED by its builder: Donnie rough 17 draws / 25,104 triangles against 12 / 25,000.
+- The hands' `83ab8507` (the merge `1495864d` plus one tool file): its builder's numbers (STATED): tsc 0; `table.dealjoin` 5 of 5, 92.1 s; `shop.economy-stress` 4 of 4, 110.8 s; `hands.playthrough` 5 of 5, 127.7 s; rough hands 5 draws and 29,826 triangles. B446 is met: taken next, with the flags of B448 (4b, c) and B483 (3).
+- The sound engine's `34943872` (agent/sound-guardcount) and the sound's `00563cd9`: sound is not joined until the lead says.
+- The head's newest `cca403c6` (film sha256 `597b276e...`, rough `fb1a8f9c...`, STATED): held (B508).
+
+### The probe with the joints (B520 2): the baseline
+
+MEASURED on `81f725524623224f59d8c03e5455efd638d2b14d`, tree clean (+0), seeds 2, 5, 9 (13, 18 and 24 hands; 67,059, 93,156 and 138,154 ticks), 148.6 s. The json is `kit/notes/pace-against-drawn.json`. 2,989 actions; 5,657 changes of a man's action or of what is drawn of him; at each the largest turn of any bone between the puppet step before and that step. The largest: 113.69 degrees, Sal, `forearm_R`, idle to `call for the cards`, seed 9, tick 136,612. 653 changes turn a joint more than 30 degrees in one step; 363 more than 60.
+
+Asked = the median seconds the action had; clip = the median seconds of the clip drawn; share = the share of the clip's steps reached (median / least); under = how many reached less than 0.95; none = how many times no clip of the file was drawn; into / out of = the largest turn at the step the action begins / ends, in degrees, with the joint.
+
+| Man | Action | Count | None | Asked s | Clip s | Share | Under | Cuts | Into | Out of |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Donnie | ante | 53 | 0 | 0.87 | 1.53 | 0.57 / 0.54 | 53 | 0 | 71.99 `head` | 60.62 `forearm_R` |
+| Donnie | ask for cards | 53 | 0 | 0.87 | 1.53 | 0.57 / 0.52 | 53 | 0 | 1.72 `head` | 63.1 `forearm_L` |
+| Donnie | call | 40 | 0 | 0.87 | 1.4 | 0.62 / 0.26 | 40 | 0 | 65.6 `upper_arm_R` | 60.61 `forearm_R` |
+| Donnie | drum the rail | 180 | 0 | 1.2 | 1.13 | 1 / 0.18 | 10 | 10 | 72.44 `head` | 40 `chest` |
+| Donnie | eat a peanut | 89 | 0 | 1.8 | 1.13 | 1 / 0.06 | 7 | 13 | 60.62 `forearm_R` | 72 `head` |
+| Donnie | fix his hair | 121 | 0 | 1.4 | 1.4 | 1 / 0.05 | 6 | 6 | 71.72 `head` | 72 `head` |
+| Donnie | fold | 7 | 0 | 0.8 | 1.53 | 0.52 / 0.52 | 7 | 0 | 0.77 `head` | 21.68 `forearm_R` |
+| Donnie | knock | 35 | 0 | 0.67 | 1.33 | 0.5 / 0.48 | 35 | 0 | 2.56 `head` | 29.93 `forearm_R` |
+| Donnie | laugh | 19 | 0 | 1.6 | 1.67 | 0.96 / 0.86 | 9 | 0 | 72 `head` | 14.95 `forearm_R` |
+| Donnie | lean back | 79 | 0 | 1.47 | 1.93 | 0.76 / 0.08 | 79 | 4 | 72 `head` | 72.91 `head` |
+| Donnie | lean in | 1 | 0 | 1 | 1.53 | 0.65 / 0.65 | 1 | 0 | 2.84 `forearm_R` | 25.02 `forearm_L` |
+| Donnie | look at his cards | 54 | 0 | 1.33 | 1.67 | 0.8 / 0.8 | 54 | 0 | 71.76 `head` | 23.36 `upper_arm_R` |
+| Donnie | match the keys | 1 | 0 | 0.87 | 1.53 | 0.57 / 0.57 | 1 | 0 | 0.04 `index_2_L` | 60.61 `forearm_R` |
+| Donnie | play with his chain | 134 | 0 | 1.6 | 1.27 | 1 / 0.11 | 7 | 7 | 72.6 `head` | 72.44 `head` |
+| Donnie | pull in the pot | 17 | 0 | 1.8 | 1.53 | 1 / 1 | 0 | 0 | 65.6 `upper_arm_R` | 0.04 `index_2_L` |
+| Donnie | push a bet | 70 | 0 | 0.87 | 1.53 | 0.57 / 0.25 | 70 | 0 | 72.01 `head` | 60.62 `forearm_R` |
+| Donnie | raise | 15 | 0 | 0.93 | 1.53 | 0.61 / 0.56 | 15 | 0 | 2.41 `head` | 60.62 `forearm_R` |
+| Donnie | show his cards | 47 | 0 | 1.2 | 1.67 | 0.72 / 0.72 | 47 | 0 | 72 `head` | 65.37 `forearm_L` |
+| Donnie | sip | 93 | 0 | 2.2 | 2.4 | 0.87 / 0.03 | 72 | 22 | 71.36 `head` | 65.6 `upper_arm_R` |
+| Donnie | take stacks back | 2 | 2 | 0.87 |  |  | 0 | 0 | 3.02 `head` | 0.04 `index_2_L` |
+| Donnie | top up | 2 | 0 | 0.4 | 1.4 | 0.29 / 0.29 | 2 | 0 | 0.04 `index_2_L` | 24.44 `forearm_R` |
+| Sal | ante | 53 | 0 | 0.87 | 2.4 | 0.36 / 0.25 | 53 | 0 | 17.51 `head` | 1.07 `head` |
+| Sal | break a roll | 2 | 2 | 0.87 |  |  | 0 | 0 | 7.57 `head` | 1.14 `head` |
+| Sal | call | 56 | 0 | 0.87 | 2.6 | 0.33 / 0.15 | 56 | 0 | 40 `chest` | 10.28 `hand_R` |
+| Sal | call for the cards | 54 | 54 | 0.87 |  |  | 0 | 0 | 113.69 `forearm_R` | 2.08 `chest` |
+| Sal | call the ante | 53 | 0 | 0.4 | 2.2 | 0.18 / 0.18 | 53 | 0 | 72 `head` | 18.33 `head` |
+| Sal | deal | 54 | 0 | 4.8 | 4.2 | 1 / 0.99 | 0 | 0 | 72.44 `head` | 2.14 `forearm_R` |
+| Sal | deal the draw | 136 | 0 | 1.33 | 4.13 | 0.32 / 0.32 | 136 | 0 | 72.44 `head` | 2.88 `forearm_L` |
+| Sal | dealer draws | 51 | 0 | 1.33 | 4.13 | 0.32 / 0.32 | 51 | 0 | 72.41 `head` | 2.88 `forearm_L` |
+| Sal | fold | 19 | 0 | 0.8 | 2.4 | 0.33 / 0.32 | 19 | 0 | 1.71 `upper_arm_L` | 16.83 `chest` |
+| Sal | gather the cards | 54 | 54 | 1.8 |  |  | 0 | 0 | 67.89 `forearm_R` | 1.11 `head` |
+| Sal | good night | 1 | 1 | 2 |  |  | 0 | 0 | 0.36 `forearm_L` |  |
+| Sal | knock | 11 | 11 | 0.67 |  |  | 0 | 0 | 2.4 `head` | 1.31 `head` |
+| Sal | laugh | 1 | 0 | 1.6 | 2.93 | 0.55 / 0.55 | 1 | 0 | 0.04 `forearm_L` | 0.61 `upper_arm_R` |
+| Sal | lean back | 26 | 0 | 1.47 | 2.93 | 0.45 / 0.06 | 26 | 11 | 16 `head` | 5.13 `head` |
+| Sal | lean in | 1 | 0 | 1 | 2.2 | 0.45 / 0.45 | 1 | 0 | 0.04 `forearm_L` | 0.21 `chest` |
+| Sal | look at his cards | 54 | 0 | 1.33 | 3.53 | 0.38 / 0.38 | 54 | 0 | 72.44 `head` | 1.69 `forearm_L` |
+| Sal | match the keys | 1 | 0 | 0.87 | 2.4 | 0.36 / 0.36 | 1 | 0 | 40 `chest` | 0.92 `upper_arm_R` |
+| Sal | nudge | 23 | 23 | 0.8 |  |  | 0 | 0 | 82 `forearm_R` | 0.77 `head` |
+| Sal | offer the keys hand | 2 | 2 | 1.2 |  |  | 0 | 0 | 0.2 `forearm_R` | 0.05 `forearm_L` |
+| Sal | puff his cigar | 169 | 0 | 3.07 | 3.07 | 0.5 / 0.02 | 117 | 119 | 84.55 `forearm_R` | 72.44 `head` |
+| Sal | push a bet | 9 | 0 | 0.87 | 2.4 | 0.36 / 0.25 | 9 | 0 | 0.07 `forearm_L` | 0.92 `upper_arm_R` |
+| Sal | push the pot | 54 | 0 | 2.27 | 2.47 | 0.92 / 0.92 | 54 | 0 | 40 `chest` | 2.14 `forearm_R` |
+| Sal | raise | 20 | 0 | 0.93 | 3.2 | 0.29 / 0.15 | 20 | 0 | 40 `chest` | 3.45 `hand_R` |
+| Sal | read a hand | 122 | 122 | 0.87 |  |  | 0 | 0 | 40 `chest` | 2.49 `chest` |
+| Sal | show his cards | 35 | 35 | 1.2 |  |  | 0 | 0 | 40 `chest` | 40 `chest` |
+| Sal | shuffle | 54 | 0 | 3.8 | 4 | 0.95 / 0.77 | 18 | 0 | 72.44 `head` | 2.88 `forearm_L` |
+| Sal | sip | 43 | 0 | 4 | 4 | 0.35 / 0.02 | 36 | 36 | 14.77 `chest` | 77.2 `forearm_R` |
+| Sal | square the deck | 66 | 0 | 2.93 | 2.93 | 0.64 / 0.02 | 37 | 38 | 72.44 `head` | 40 `chest` |
+| Sal | take a fold | 40 | 40 | 0.87 |  |  | 0 | 0 | 20 `chest` | 2.49 `chest` |
+| Sal | top up | 3 | 0 | 0.4 | 2.67 | 0.15 / 0.15 | 3 | 0 | 0.04 `forearm_L` | 1.75 `head` |
+| Sal | wave it back | 22 | 22 | 0.8 |  |  | 0 | 0 | 72.41 `head` | 5.63 `chest` |
+| Vince | ante | 53 | 0 | 0.87 | 1.73 | 0.5 / 0.42 | 53 | 0 | 7.87 `forearm_R` | 54.62 `forearm_R` |
+| Vince | ask for cards | 40 | 40 | 0.87 |  |  | 0 | 0 | 0.05 `chest` | 0.05 `chest` |
+| Vince | call | 66 | 0 | 0.87 | 1.6 | 0.54 / 0.5 | 66 | 0 | 7.87 `forearm_R` | 54.62 `forearm_R` |
+| Vince | fold | 20 | 20 | 0.8 |  |  | 0 | 0 | 0.05 `chest` | 0.05 `chest` |
+| Vince | knock | 19 | 19 | 0.67 |  |  | 0 | 0 | 0.05 `chest` | 0.05 `chest` |
+| Vince | laugh | 12 | 12 | 1.6 |  |  | 0 | 0 | 0.05 `chest` | 0.05 `chest` |
+| Vince | lean back | 51 | 51 | 1.47 |  |  | 0 | 1 | 54.45 `forearm_R` | 0.05 `chest` |
+| Vince | lean in | 5 | 0 | 1 | 1.33 | 0.75 / 0.75 | 5 | 0 | 4.51 `forearm_L` | 32.62 `forearm_L` |
+| Vince | look at his cards | 54 | 54 | 1.33 |  |  | 0 | 0 | 0.05 `chest` | 0.05 `chest` |
+| Vince | match the keys | 1 | 0 | 0.4 | 1.47 | 0.27 / 0.27 | 1 | 0 | 52.66 `forearm_R` | 54.89 `forearm_R` |
+| Vince | nod | 3 | 0 | 0.8 | 0.93 | 0.86 / 0.86 | 3 | 0 | 1.01 `forearm_R` | 0.05 `chest` |
+| Vince | pull in the pot | 12 | 12 | 1.8 |  |  | 0 | 0 | 0.05 `chest` | 0.05 `chest` |
+| Vince | push a bet | 5 | 0 | 0.87 | 1.73 | 0.5 / 0.42 | 5 | 0 | 7.87 `forearm_R` | 54.62 `forearm_R` |
+| Vince | raise | 9 | 0 | 0.93 | 1.87 | 0.5 / 0.4 | 9 | 0 | 7.87 `forearm_R` | 54.65 `forearm_R` |
+| Vince | shoot his cuffs | 88 | 0 | 1.6 | 0.6 | 1 / 1 | 0 | 2 | 54.62 `forearm_R` | 7.87 `forearm_R` |
+| Vince | show his cards | 34 | 34 | 1.2 |  |  | 0 | 0 | 0.05 `chest` | 0.05 `chest` |
+| Vince | sip | 61 | 61 | 2.2 |  |  | 0 | 7 | 54.62 `forearm_R` | 7.87 `forearm_R` |
+| Vince | smooth his jacket | 54 | 0 | 1.6 | 0.6 | 1 / 0.44 | 1 | 5 | 54.62 `forearm_R` | 7.87 `forearm_R` |
+| Vince | top up | 1 | 0 | 0.4 | 1.73 | 0.23 / 0.23 | 1 | 0 | 6.1 `forearm_R` | 52.66 `forearm_R` |
+
+- The lead's B528 (1:33 AM MT): a thing moves when the hand that moves it is at it. For the joiner: the three numbers of (5) (nothing leaves before the hand is at it; within 30 mm of the hold at that step; no step over 60 mm in a tick) go into this probe, and the men's and the table's commits for it are taken together; which stack moves in one tick is named at the probe's next run.
+- A time written wrong: three mails of mine headed "1:44 AM MT" (to the lead, the table's builder, the hands' builder) were sent at about 1:41 AM MT; that time was not read from the clock.
+
+## Dec 5, 1:55 AM to 2:12 AM MT: the hands, the table's `3dddb46a`, the hands' rows
+
+The lead's B540 (1:55 AM MT): the sixth whole test is taken as measured; neither of its two failed lines is the joiner's to mend. Order of takes: the hands' `83ab8507`; the table's tip; the men's built heads `83cba7ff` after the men's builder sends its B446 run; then the seventh whole test. Sound: `00563cd9` only is held, nothing joins. The lamp's bias `ea485637` is not pushed until the lead has the film stills. B548 (2:09 AM MT): the FOR NOW keys of `src/main.ts` stay until `tests/hands.playthrough.test.ts` itself shows all five moves by mouse hands.
+
+| Take | Merge | Conflicts | tsc alone / on the merge | Tests on the merge (MEASURED) | Files outside the unit's folders |
+|---|---|---|---|---|---|
+| hands `83ab8507` | `f332b609` | 0 | 0 / 0 | `tests/hands.*`, `engine.*`, `men.limit`, `capture.*`: 44 files, 334 of 334, 654 s beside two film renders; `hands.playthrough` 5 of 5 | `src/core/CONTRACT.md` (+6), `src/core/world.ts` (+9) |
+| table `3dddb46a` | `e6d6c7cc` | 0 | 0 / 0 | `tests/table.*` and `tests/shop.*`: 65 files, 63 passed; 919 tests, 916 passed, 3 failed, 643.9 s beside two film renders (see below) | `src/shop/draw3d.ts`, `props3d.ts`, `things.ts`, `LATE.md`, `AGAINST-KIT13.md`, 14 `tests/shop.*` files, `pipeline/look/bench/shop_pass37/` |
+
+- In the hands' merge, the joiner's: `src/capture/gamescene.ts` draws no ball at a wrist and no longer calls the flag `hands.scripted-hands`; `src/core/standins/moves.ts` flags `code.made-up-player` (a new row, written by `parts/make-parts.mjs`) in place of `hands.move-reading`; one sentence in `src/core/CONTRACT.md` section J. The page as shipped (`live`) reads the player's moves from the hands by default (`src/capture/api.ts:114,133`, `src/core/systems.ts:65`; MEASURED by reading).
+- In the table's merge: `10d0e034` is not an ancestor of `3dddb46a`; `88b92ff4` is (MEASURED, `git merge-base --is-ancestor`). `npm run sound:played` after it: 88 rows, 19 played, 69 planned, 0 UNKNOWN; `src/sound/PLAYED.md` comes out with no change. `config/look.json` `lightGroups.lamp.shadowBias` is -0.002 on the join.
+- The three failed lines of that run are all the test's own time limit, with two film renders and 65 files on 4 cores (MEASURED): `tests/shop.economy-stress.test.ts:626` "Test timed out in 60000ms" (it ran 89.2 s); `tests/shop.economy-stress.test.ts:1048` "Test timed out in 90000ms" (147.2 s); `tests/shop.engine-integration.test.ts:365` "Test timed out in 60000ms" (80.8 s). No limit is moved. The two files are run again with nothing beside them; UNKNOWN until then whether they pass on this merge.
+- The register at `62e0c1da`: 12 rows of the hands written built on the hands' builder's list of 2:07 AM MT (`hands.left-hand`, `right-hand`, `denim-cuffs`, `mouse-hands`, `scripted-hands`, `tracked-hands`, `move-reading`, `grip.card-fan`, `grip.roll`, `grip.whiskey-glass`, `grip.whiskey-bottle`, `grip.beer-bottle`). MEASURED before writing: no call of any of those twelve flags is left under `src/`; the two calls left in `src/hands/` are `hands.controllers` (`sources/controllers.ts:41`) and `hands.grip.pinch` / `hands.grip.fist` (`grips.ts:313`). 1,837 rows, 44 built, 1,793 stand-in; `node parts/make-parts.mjs --check` exit 0. `npm run parts -- --unit hands`: exit 1, "Parts, hands: FAIL, 12 of 27 parts pass"; the 15 left are stand-in rows (controllers, pinch, fist and the twelve things held by a generic grip); "NOT MEASURED hands, no flagged pixel in the standins view". The hands' note, STATED by its builder: built, not passed; the last blind scores (B417) were 2.5 to 4.5 against a minimum of 7.
+
+## Dec 5, 2:13 AM to 2:34 AM MT: the lamp's bias on the film tier, the men's heads, two join tests
+
+**The lamp's bias, film** (the lead's B522 1, B540 4, B556). Before = `302b2c57` (`lightGroups.lamp.shadowBias` -0.002), after = `ea485637` (-0.0002, that one key). 2720x1530, take `hand.before-draw` frame 33, the seat's eye. Darker = luma ratio after/before under 0.95; brighter = over 1.05; speckle = a darker point with none of its 8 neighbours darker. All MEASURED (`biascount.py`; the seat's whole frame by the same rule).
+
+| View | Points | Darker | Brighter | Speckle | Same value |
+|---|---|---|---|---|---|
+| Seat, whole frame | 4,161,600 | 42,431 | 0 | 41 | 4,103,592 |
+| Sal's built head, 3x, ellipse | 392,968 | 1 | 1 | 1 | 392,964 |
+| Vince, 3x, ellipse (a stand-in ball in these stills) | 383,398 | 0 | 0 | 0 | 383,398 |
+| Donnie, 3x, ellipse (a stand-in ball in these stills) | 272,037 | 0 | 0 | 0 | 272,037 |
+| The player's hands' view, region | 2,330,496 | 65,576 | 0 | 25 | 2,250,168 |
+| In it, the denim sleeves (by colour, y over 480) | 464,702 | 1 | 0 | 0 | |
+
+- Where: in the seat still no darker point in the upper 4 of 9 rows of the frame; all on the table's top: strips at the foot of stacks, rolls, chips, glasses, the bottle; a ring on the felt inside the ashtray's rim (the thin shade of the ashtray's glass, `src/scenes/table/draw.ts` `THIN_SHADOW_COVER`, which lay within the old bias); strips along the inner edge of the player's forearms; between the fingers of Sal's card hand. Mean luma of the seat frame 95.914 before, 95.509 after.
+- One dark four-cornered patch, after only: the hands' still, points x 1003 to 1030, y 505 to 520, on the felt just outside the ash's edge under the filter end of the nearest butt. Which part throws it is UNKNOWN (my reading: that butt's end). Sent to the table's builder with the crop at 5x (B556 3); it does not hold the bias back (the lead).
+- The tooth pattern in the base of the whiskey glass is in both stills.
+- The records of the four "before" stills of this round other than the seat's name `302b2c57+changes`: the one change was the untracked `node_modules` link of that work tree (`git status --short` printed only `?? node_modules`). `node_modules` is in git's exclude list since 2:22 AM MT. Those stills are not committed as proofs.
+- B556 (2): the bias is pushed in a commit of its own, with B446's three files run on it, when the round on the three built faces (film and rough, 3x, before and after, on the tip with the heads) shows under 50 darker points on each face and no speck or band at 3x. That round: before `5094c878`, after `fe8a106d` (the bias cherry-picked on that tip).
+
+**The men's heads.** `83cba7ff` (agent/rough-bodies) is on the join as merge `28d62745`, 0 conflicts. Named by the men's builder at 2:22 AM MT on its merge with `45d5ac9b` (STATED: tsc 0; `hands.playthrough` 5 of 5 in 50.8 s, `table.dealjoin` 5 of 5 in 88.9 s, `shop.economy-stress` 4 of 4 in 105.9 s). MEASURED: tsc exit 0 on `83cba7ff` alone and on the merge; head files 9,062,912 and 2,856,632 bytes (Donnie film, rough), 9,131,808 and 2,408,644 bytes (Vince); no file outside the men's folders and their bench folder. STATED by the builder: Donnie's rough share is 17 draws / 25,104 triangles against 12 / 25,000; no test reads it, `drawlines.mjs` does. Owed by the men's builder (B552 1): `laugh: body.laugh` in `src/scenes/vince/built/man.ts`.
+
+**`tests/join.heads.test.ts`** (`fa568410`, browser list; B483 1): in the seated frame on both tiers each man's head mount carries a shown mesh with a face's shapes, no three.js ball, over 1,000 triangles, and no shown mesh is named as a stand-in head. MEASURED on the join: 2 of 2, 90.1 s. Rough: Sal 10,767 triangles / 53 shapes, Vince 13,864 / 68, Donnie 14,883 / 67. Film: Sal 42,209 / 68, Vince 49,675 / 68, Donnie 56,869 / 67. Shown failing once on `ea485637` (no heads): 2 of 2 failed, "vince: a shown mesh with a face's shapes hangs on the mount: expected 0 to be greater than 0".
+
+**The portraits** (`5094c878`; B498 3, B556 4): `node tools/render-portraits.mjs --sal-commit efec0f75 --vince-commit 233d9335 --donnie-commit b60e7983`, 10.7 s. `public/assets/ui/portraits.json` holds the sha256 of each film head under `public/assets/men/`: Sal `b994b0240bfc…`, Vince `fabb442c8a7e…`, Donnie `11897f753b7c…` (MEASURED). `tests/join.portraits.test.ts`: 4 of 4; shown failing once before the redraw (2 of 4 failed; all three men named). The tool as it stands draws the head alone; the words' builder is ordered to change it and give it a `--check` mode (B555 2, B556 5).
+
+**Not taken.** The faces' `1bb006ec` (agent/faces-laugh): named at 2:17 AM MT with a run on a side merge with `30ba1208`, not the join's tip, and without times; asked for its run on the join's tip (B446; B552 2: 5 of 5 on the playthrough or it is not taken). The words' `4f0fcf64` (B550, the lead). The depth head: newest named `45bab12f` on `agent/blender-look` (film 9,413,672 bytes, sha256 `ae0cf01f…`), held by B508.
+
+## Dec 5, 2:34 AM to 2:52 AM MT: the bias round on the three built faces; the bias on the join
+
+**Rulings in this stretch (the lead).** B548: the FOR NOW keys stay until the hands' playthrough itself shows all five moves by mouse hands (`stake_keys`); when that commit is on the join the joiner takes the keys out in a commit of their own, runs the whole test on it and says in one line each what a desktop player without a headset uses for the five moves. B552 (2): the order is the men's heads, the faces' `1bb006ec` (5 of 5 on `hands.playthrough` on the join or not taken), the seventh whole test; the words' `4f0fcf64` is not taken (B550); the light's `agent/eyes-point` when its owner names it. B556: the bias goes on the join after this round if it is quiet (each face under 50 darker points, no speck or band at 3x); the square patch by the ashtray does not hold it back; the seventh whole test runs alone on the machine. B560: `tests/join.portraits.test.ts` is the portraits' only check; the portraits are drawn again at every join that takes a head or a body.
+
+**The probe** (`325bfaec`, `kit/notes/pace-against-drawn.probe.ts`; B528 5, 6): beside each action it now writes every move of a loose thing that no hand of the player holds: the ticks it took, its largest step in one tick in mm, and its distance in mm from the acting man's hold when it leaves. A trial of 6,000 ticks on seed 2 (MEASURED, not the three-seed run): 148 moves, 55 with a step over 60 mm, all of them cards, 33 done in one tick, largest `card.17` 373.3 mm from the table to the man in one tick; the antes' stacks took 30 ticks each, largest step 29 to 35 mm, and were 430 to 600 mm from the hold when they left; no stack stepped over 60 mm.
+
+**The bias, round 2** (B556 2). Before = `5094c878` (the three built heads on, `shadowBias` -0.002), after = `fe8a106d` (the same tree plus the one number, -0.0002). 3x on each face, take `hand.before-draw` frame 33, `bias.mjs --tier film|rough --tag before|after --no-hands`. All twelve records name their full commit with no `+changes`. `biascount.py` at `1df0ba61`: the ellipses hold the whole built head, and the whole frame is counted beside. Darker = luma ratio under 0.95, brighter = over 1.05. All MEASURED.
+
+| Face, tier | Points in the ellipse | Darker | Brighter | Whole frame: points | Darker | Brighter | Points that differ at all |
+|---|---|---|---|---|---|---|---|
+| Sal, film | 529,520 | 1 | 1 | 4,161,600 | 2 | 1 | 42 |
+| Vince, film | 743,527 | 0 | 0 | 4,161,600 | 0 | 0 | 0 |
+| Donnie, film | 915,182 | 0 | 0 | 4,161,600 | 0 | 0 | 0 |
+| Sal, rough | 117,274 | 0 | 0 | 921,600 | 0 | 0 | 0 |
+| Vince, rough | 164,686 | 0 | 0 | 921,600 | 0 | 0 | 0 |
+| Donnie, rough | 202,658 | 0 | 1 | 921,600 | 0 | 1 | 1 |
+
+- Sal's three film points: x 1568 y 809 (the lip's corner by the cigar) luma 55.9 to 53.0; x 1575 y 862, 28.9 to 31.0; x 1932 y 1529 (the frame's bottom row, the lapel), 54.2 to 51.3. Donnie's one rough point: x 587 y 435 (by the mouth), 70.3 to 117.1.
+- By eye at 3x, the six pairs: no speck and no band seen on any of the three faces, before or after.
+- In the same stills, the same before and after: a magenta edge on Donnie's hair (the left rim and behind the ear; film and rough) and on Vince's hair at the crown (seen in the film pair; not seen by me in the rough pair). Not measured; whose it is (the head's material or the room's rim light) is UNKNOWN.
+- The bias is on the join as merge `4ec00d17` (one number in `config/look.json`). On it: `npx tsc --noEmit` exit 0; B446's three files alone on the machine, 3 files, 14 of 14, exit 0, 106.6 s (`hands.playthrough` 5 of 5 in 49.4 s, `table.dealjoin` 5 of 5 in 87.6 s, `shop.economy-stress` 4 of 4 in 105.0 s). Proofs `a9365f6d`: `bias_{before,after}_{sal,vince,donnie}_3x_{film,rough}.png`, `bias_pair_*`, `bias_counts_{film,rough}.json`.
+
+**The probe on `4ec00d17`, seeds 2, 5, 9** (`f059374f`; 162.2 s, exit 0; B528 5, 6). All MEASURED. Per action nothing differs from the baseline on `81f72552` (71 rows; 2,989 actions; 281 cuts; 1,457 actions under 0.95 reached; 671 with no clip drawn; largest joint turn 113.69 degrees). The moves of loose things no hand of the player holds, before the men's and the table's change:
+
+| Kind | Moves | In one tick | With a step over 60 mm | Largest step, mm | Hold measured on | Within 30 mm of the hold when it leaves | Least, mm | Median, mm |
+|---|---|---|---|---|---|---|---|---|
+| Card | 15,758 | 10,073 | 5,660 | 374.1 | 14,593 | 0 | 38.6 | 714.6 |
+| Stack | 2,150 | 105 | 583 | 234.0 | 2,090 | 4 | 18.6 | 428 |
+| Keys | 48 | 37 | 0 | 20.6 | 45 | 0 | 288 | 427.9 |
+| Roll | 9 | 0 | 0 | 36.0 | 9 | 0 | 100.1 | 396.3 |
+
+- The 583 stacks with a step over 60 mm are all moves of 30 to 32 ticks: 350 in `pull in the pot`, 147 in `gather the cards`, 71 while the man idles, 15 others. Largest: `stack.You.13`, seed 9, tick 111,140.
+- B528 (6), the UNKNOWN named: a stack that moves in one tick (105: Sal's 44, Vince's 39, the player's 19, Donnie's 3) moves 6.0 or 12.0 mm and no further, table to table; no stack crosses the table in one tick. My reading, not traced in the table's source: a stack settling when its neighbour is taken. The keys' 37 one-tick moves are 6.0 mm each.

@@ -4,15 +4,15 @@
 // hands.checks.blendInSeconds, keeps the clay hand out of the table, the walls and the men, reads a
 // knock and the watch, and says where the held thing is and how fast the real hand moves, so the
 // table can carry it and throw it.
-import { standIn } from "../core/parts";
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, isWrapped, wrapAxis, type Grip } from "./grips";
+import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrapped, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
 import { emptyHandsMore, type HandMore, type HandsMore } from "./state";
 import { touchedSpot } from "./watch";
+import { landPad, lyingCards, overThing, struckThing } from "./bare";
 import { handsTuning as T } from "./tuning";
 
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
@@ -198,7 +198,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
   const grips = new Map<string, Grip>();
   /** `wrapped` false: the generic grip, for a thing a whole-hand core grip cannot take the way the hand has come to it. */
   const gripOf = (side: HandSide, shape: ThingShape, wrapped = true): Grip => {
-    const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}|${wrapped}`;
+    const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}|${wrapped}|${shape.count ?? ""}`;
     let g = grips.get(key);
     if (!g) grips.set(key, (g = wrapped ? gripFor(side, shape) : genericGripFor(side, shape)));
     return g;
@@ -236,6 +236,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       m.seen = undefined;
       m.closedAt = -1;
       m.wasClosed = true;
+      if (m.tapAt >= 0 && m.strike) m.strike = { ...m.strike, move: "hand lost", cards: [] };
+      m.tapAt = -1;
+      m.cardsTap = null;
       if (st.holds !== null) releaseHold(st, m, tick);
       const layout = port.layout(world);
       const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
@@ -285,7 +288,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       options.onSkip?.(side, tick);
       return true;
     }
-    const was = { holds: st.holds, wrist: st.wrist, pinch: st.pinch, curl: st.curl, real: m.real, lag: m.lag, blocked: m.blocked, height: m.heightBefore, closed: m.wasClosed, knockAt: m.knockAt };
+    const was = { holds: st.holds, wrist: st.wrist, pinch: st.pinch, curl: st.curl, real: m.real, lag: m.lag, blocked: m.blocked, height: m.heightBefore, closed: m.wasClosed, knockAt: m.knockAt, tapAt: m.tapAt, cardsTap: m.cardsTap };
     const hz = Number.isFinite(ctx.clock.tickHz) && ctx.clock.tickHz > 0 ? ctx.clock.tickHz : 60;
     const layout = port.layout(world);
     const nextReal: Pose = { p: [input.wrist.p[0], input.wrist.p[1], input.wrist.p[2]], q: qSafe(input.wrist.q) };
@@ -327,6 +330,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // closes on a thing, or that closed and then comes to rest at one, takes it as before.
     const striking = closed && isFist({ curl: inCurl }) && !teleported && overTable && height <= STRIKE_FROM_M && speed >= T.knockMetresPerSecond;
     if (striking && height <= 0 && heightBefore > 0) m.closedAt = -1;
+    // How fast the real palm is going over the table, sideways (a hand being carried, not one coming down on a thing).
+    const palmNow = toRoom(nextReal, palmPointLocal(side));
+    const palmWas = toRoom(before, palmPointLocal(side));
+    const carried = !teleported && Math.hypot(palmNow[0] - palmWas[0], palmNow[2] - palmWas[2]) * hz > T.carryMetresPerSecond;
     const blendTicks = ticksOf(ctx.config.hands.checks.blendInSeconds, ctx);
     let letGo = false;
     if (st.holds !== null) {
@@ -351,6 +358,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           // A thing the whole hand takes is taken by the palm: it has to lie where the palm faces, not beside the
           // knuckles or behind the back of the hand (a fist made beside the player's glass is not a hand on the glass).
           if (wants === "" && whole && !palmFacesThing(side, clay, s)) return false;
+          // nor is a closed hand that is being carried past it
+          if (wants === "" && whole && carried) return false;
           // a flat thing is reached in its own frame: across its face, and off it
           const off = rot(qConj(qSafe(s.q)), sub(from, s.p));
           const reach = s.flat ? Math.max(Math.hypot(off[0], off[2]) - s.radius, Math.abs(off[1]) - s.halfHeight) : dist(from, s.p) - Math.max(s.radius, s.halfHeight);
@@ -410,14 +419,16 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const k = smooth(st.gripBlend);
       // the thing moves from where it was taken into the grip's own place, turning with it
       const from = m.thingFrom ?? m.thingInHand;
+      // the card fan's place in the hand and its curls go with the wrist's turn (grips.ts, heldAs); every other grip's are its own
+      const as = heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
-      const turn = heldShape.flat ? qSlerp(from.q, grip.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : from.q;
-      m.thingInHand = { p: tidy3(lerp3(from.p, grip.thingInHand.p, k)), q: tidyQ(turn) };
+      const turn = heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : from.q;
+      m.thingInHand = { p: tidy3(lerp3(from.p, as.thingInHand.p, k)), q: tidyQ(turn) };
       // the thumb goes on round the thing from wherever it had got ready
       m.around = wrap ? tidy(Math.max(m.around ?? 0, k)) : 0;
       // the fingers go from where the real ones are into the grip, and never further than the thing's skin
-      const limit = st.gripBlend < 1 ? (wrap ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : grip.curl;
-      st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, grip.curl[i]), grip.curl[i], k), Math.max(limit[i], 0)))) as FiveFingers;
+      const limit = st.gripBlend < 1 ? (wrap ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : as.curl;
+      st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, as.curl[i]), as.curl[i], k), Math.max(limit[i], 0)))) as FiveFingers;
       st.pinch = tidy(lerp(Math.min(inPinch, grip.pinch), grip.pinch, k));
     } else {
       st.curl = shown.map(tidy) as FiveFingers;
@@ -443,6 +454,75 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (!teleported && st.holds === null && !letGo && overTable && height <= 0 && heightBefore > 0 && speed >= T.knockMetresPerSecond && (m.knockAt < 0 || tick - m.knockAt >= ticksOf(T.knockAgainSeconds, ctx)) && (m.letGoAt < 0 || tick - m.letGoAt >= ticksOf(T.knockAgainSeconds, ctx))) {
       m.knockAt = tick;
       moreOf(world).knocks.push({ side, at: tidy3([lowestAt[0], layout.feltY, lowestAt[2]]), speed: tidy(speed) });
+      // Is the strike the player's knock (his check)? Not when it landed on a thing. On bare felt or rail it is
+      // one if the hand comes up again and has done nothing else by then: what tells a tap from a reach is what
+      // the hand does next. The move waits for the lift, a fist's as an open hand's.
+      const fist = closed && isFist({ curl: inCurl });
+      const cards = lyingCards(port, world);
+      const on = struckThing(port, world, cards, lowestAt);
+      // A fist's rap that lands on a card lying flat (one of his, the house card, the ranking card) counts as on
+      // the felt: a rap with the knuckles has no other meaning. It still sends nothing if a card moves under it.
+      const onShape = on === null ? null : (cards.find((c) => c.id === on) ?? port.shape(world, on));
+      const onPaper = fist && onShape !== null && landPad(onShape, layout.feltY) === 0;
+      const waits = on === null || onPaper;
+      const watched = waits ? (onPaper && onShape && !cards.some((c) => c.id === onShape.id) ? [...cards, onShape] : cards) : [];
+      const onRail = layout.feltRadius !== undefined && layout.railRise !== undefined && Math.hypot(lowestAt[0], lowestAt[2]) > layout.feltRadius;
+      const surfaceY = layout.feltY + (onRail ? (layout.railRise ?? 0) : 0);
+      m.strike = { tick, fist, surfaceY: tidy(surfaceY), on, move: waits ? "waits" : "on a thing", liftTick: -1, cards: watched.map((c) => ({ id: c.id, x: c.p[0], z: c.p[2] })) };
+      m.tapAt = waits ? tick : -1;
+      // An open hand that lands on one of his own lying cards sends no move (B399, point 3). If it comes up again
+      // as a tap does, world.hands.cardsTapped says so for one tick, so the words can tell him to knock on the felt.
+      m.cardsTap = !fist && on !== null && cards.some((c) => c.id === on) ? { tick, surfaceY: tidy(surfaceY), cards: cards.map((c) => ({ id: c.id, x: c.p[0], z: c.p[2] })) } : null;
+    }
+    if (m.tapAt >= 0 && m.strike) {
+      // The strike waits for the lift. The tracked hand's own height is read, not the clay hand's stopped one: a
+      // hand that went through the felt has to come back above it.
+      const end = (move: NonNullable<HandMore["strike"]>["move"], liftTick = -1) => {
+        if (m.strike) m.strike = { ...m.strike, move, liftTick, cards: [] };
+        m.tapAt = -1;
+      };
+      const cards = lyingCards(port, world);
+      // A fingertip is on a card when its middle is over the card and it is down with the hand: no more than
+      // tapTouchM above the felt, or above the hand's lowest point when the tracked hand has gone into the felt.
+      // A fist's fingers are folded on themselves: what a fist touches is what it struck.
+      const sunk = Math.min(0, height);
+      const touches = !isFist({ curl: inCurl }) && cards.some((c) => realPoints.tips.some((tip) => tip[1] - HAND.tipRadius - layout.feltY - sunk <= T.tapTouchM && overThing(c, tip, 0)));
+      const slid = m.strike.cards.some((was) => {
+        // one of his lying cards, or the flat card of the table a fist rapped on (still lying on the table)
+        const lying = cards.find((x) => x.id === was.id);
+        const other = lying ? undefined : port.shape(world, was.id);
+        const c = lying ?? (other && other.where === "table" ? other : undefined);
+        return !c || Math.hypot(c.p[0] - was.x, c.p[2] - was.z) > T.tapSlidM;
+      });
+      if (st.holds !== null) end("took a thing");
+      else if (tick > m.tapAt && closed && !was.closed) end("closed after");
+      else if (touches) {
+        // a tap on bare felt with a fingertip on one of his cards: no move, and the same one-tick word if it lifts as a tap
+        if (!m.strike.fist) m.cardsTap = { tick: m.tapAt, surfaceY: m.strike.surfaceY, cards: m.strike.cards };
+        end("touched a card");
+      }
+      else if (slid) end("slid a card");
+      else if (tick - m.tapAt > ticksOf(T.tapLiftSeconds, ctx)) end("stayed down");
+      else if (tick > m.tapAt && lowest - HAND.tipRadius - m.strike.surfaceY >= T.tapLiftM) {
+        moreOf(world).knockMoves.push({ side, struckAt: m.tapAt });
+        end("sent", tick);
+      }
+    }
+    if (m.cardsTap) {
+      // The same reading as a knock's lift, with his cards under the hand: nothing taken, no close after the strike,
+      // no card moved, up again in time. It tells; it never sends a move.
+      const t = m.cardsTap;
+      const cards = lyingCards(port, world);
+      const slid = t.cards.some((was) => {
+        const c = cards.find((x) => x.id === was.id);
+        return !c || Math.hypot(c.p[0] - was.x, c.p[2] - was.z) > T.tapSlidM;
+      });
+      if (st.holds !== null || (tick > t.tick && closed && !was.closed) || slid || tick - t.tick > ticksOf(T.tapLiftSeconds, ctx)) m.cardsTap = null;
+      else if (tick > t.tick && lowest - HAND.tipRadius - t.surfaceY >= T.tapLiftM) {
+        const g = world.game;
+        if (g.pending?.actor === "You" && g.pending.what === "turn" && g.view?.turn === "You" && g.view.toCallStacks === 0) world.hands.cardsTapped = side;
+        m.cardsTap = null;
+      }
     }
     m.heightBefore = tidy(height);
     const settled =
@@ -459,7 +539,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       was.lag === m.lag &&
       was.blocked === m.blocked &&
       was.height === m.heightBefore &&
-      was.knockAt === m.knockAt;
+      was.knockAt === m.knockAt &&
+      was.tapAt < 0 &&
+      m.tapAt < 0 &&
+      !was.cardsTap &&
+      !m.cardsTap;
     m.seen = { pinch: inPinch, curl: [...inCurl] as FiveFingers, holds: input.holds, solids: solidsNow, settled };
     return false;
   };
@@ -509,8 +593,6 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     name: "hands",
     slot: "hands",
     init(world) {
-      standIn("hands.left-hand");
-      standIn("hands.right-hand");
       lastValidTick = 0;
       world.hands.more = emptyHandsMore(world.hands.left.wrist, world.hands.right.wrist);
     },
@@ -519,6 +601,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       if (safeTick === tick) lastValidTick = tick;
       const more = moreOf(world);
       more.knocks = [];
+      more.knockMoves = [];
+      world.hands.cardsTapped = null;
       world.hands.presses = Array.isArray(inputs.presses) ? inputs.presses.filter((name) => !name.startsWith("move:")) : [];
       const fallbackHead: Pose = finiteBounded3(world.hands.head?.p)
         ? { p: world.hands.head.p, q: qSafe(world.hands.head.q) }
@@ -533,35 +617,28 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const w = more.watch;
       if (!(allSkipped && headStill && w.helpOpen === world.ui.helpOpen && (w.touching === null || w.given))) stepWatch(world, safeTick, ctx);
     },
-    // Drawing, in a browser only: the stand-in hands of draw.ts (three.js is loaded there, not here).
+    // Drawing (three.js is loaded in ./built and ./draw, not here). In a browser: the two built clay hands of the
+    // tier (./built.ts). A file that does not load is an error thrown from here, by name: no stand-in is drawn in
+    // the hands' place. With no browser (a test) there is no file to load and nothing is ever drawn; the joints'
+    // balls and bones of ./draw.ts are built there, so that a test can read the skeleton off a scene.
     async build(stage) {
       const gen = ++buildGen;
       drawer?.dispose();
       drawer = null;
-      const { buildHands } = await import("./draw");
-      if (gen !== buildGen) return;
-      const standIns = buildHands(stage);
-      drawer = standIns;
-      // The whole-game join: the unit's built clay hands in place of the stand-ins, where their files load (./built.ts).
       const { loadBuiltHands } = await import("./built");
       const built = await loadBuiltHands(stage);
-      if (!built) return;
       if (gen !== buildGen) {
-        built.dispose();
+        built?.dispose();
         return;
       }
-      drawer = Object.assign(
-        (world: Readonly<World>, frame: FrameInfo) => {
-          standIns(world, frame);
-          built.draw(world);
-        },
-        {
-          dispose() {
-            built.dispose();
-            standIns.dispose();
-          },
-        },
-      );
+      if (built) {
+        drawer = Object.assign((world: Readonly<World>, _frame: FrameInfo) => built.draw(world), { dispose: () => built.dispose() });
+        return;
+      }
+      // (worded so that a merge with the join's older build() here stops and asks, rather than joining the two)
+      const { buildHands: buildSkeleton } = await import("./draw");
+      if (gen !== buildGen) return;
+      drawer = buildSkeleton(stage);
     },
     draw(world, frame) {
       drawer?.(world, frame);
