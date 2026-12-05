@@ -13,6 +13,7 @@ import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow
 import { setDrawer } from "./index";
 import { builtState } from "../sal/built";
 import { heldBy, type GlassRow, type HeldBody, type HeldNow } from "../men/holds";
+import { levelLiquidOf, levelLiquidRoom } from "./level";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
@@ -1066,6 +1067,32 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     "table.thing.liquid",
   );
   liquidInstances.mesh.visible = false;
+  // The whiskey of the glasses the men carry (B651, 3): the inside of each glass cut by a level plane, so its top
+  // stays level in the room while the glass tilts (level.ts). One mesh for the three men's, shown only while one
+  // is carried; the corners are written each draw. The material is the table's liquid's own.
+  const CARRIED_GLASSES = 3;
+  const carriedRoom = levelLiquidRoom();
+  const carriedGeometry = new THREE.BufferGeometry();
+  carriedGeometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(CARRIED_GLASSES * carriedRoom * 3), 3).setUsage(THREE.DynamicDrawUsage));
+  carriedGeometry.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(CARRIED_GLASSES * carriedRoom * 3), 3).setUsage(THREE.DynamicDrawUsage));
+  carriedGeometry.setDrawRange(0, 0);
+  // Its corners move every draw, so its bounds are the room over the table (2.5 m around a point 1 m over the
+  // floor's middle), set once: every place a man can carry a glass to is inside, and so is the unwritten corner.
+  carriedGeometry.boundingBox = new THREE.Box3(new THREE.Vector3(-2.5, -1.5, -2.5), new THREE.Vector3(2.5, 3.5, 2.5));
+  carriedGeometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 2.5);
+  trackGeometry(carriedGeometry);
+  const carriedLiquid = new THREE.Mesh(carriedGeometry, liquidMaterial);
+  carriedLiquid.name = "carried liquid";
+  carriedLiquid.visible = false;
+  carriedLiquid.frustumCulled = false;
+  carriedLiquid.castShadow = false;
+  carriedLiquid.receiveShadow = Boolean(glb);
+  carriedLiquid.renderOrder = liquidInstances.mesh.renderOrder;
+  carriedLiquid.userData.rows = [] as string[];
+  carriedLiquid.userData.levels = [] as { topY: number; nominalTopY: number; rimLowY: number; crossesRim: boolean; tilt: number; middle: [number, number, number]; first: number; corners: number }[];
+  root.add(carriedLiquid);
+  if (!glb?.props.has("liquid")) flagOrFail(carriedLiquid, "table.thing.liquid", "the whiskey of a carried glass");
+  let carriedCorners = 0;
 
   const MAX_DRAW_COORD = 1e4;
   const drawPos: [number, number, number] = [0, 0, 0];
@@ -1131,6 +1158,11 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     if (disposed) return;
     guides.visible = (frame?.diagnostic ?? "none") !== "none";
     for (const obj of shapes.values()) obj.visible = false;
+    carriedCorners = 0;
+    carriedLiquid.visible = false;
+    carriedGeometry.setDrawRange(0, 0);
+    (carriedLiquid.userData.rows as string[]).length = 0;
+    (carriedLiquid.userData.levels as unknown[]).length = 0;
     for (const m of many.values()) {
       m.clear();
       (m.mesh.userData.rows as string[]).length = 0;
@@ -1233,20 +1265,19 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const baseLift = glb ? (t.kind === "glass" ? 0.0155 : t.kind === "whiskey_bottle" ? 0.012 : 0) : 0;
       const rad = t.kind === "whiskey_bottle" ? kind.size[0] * 0.44 : kind.size[0] * 0.41;
       if (override) {
-        // Sal's sipping glass (scene-sal-body): the column stays on the glass's own axis so it never pokes through the wall.
-        // Its width and the lift over the thick glass base are the table's (blender-table).
+        // A glass a man carries (carryGlass; B651, 3): the inside of the glass cut by a level plane, so the top of
+        // the whiskey stays level in the room at every tilt and none of it is outside the wall (level.ts). Its
+        // width and the lift over the thick glass base are the table's (blender-table).
         const liquid = liquidOf({ ...t, p: [pos[0], pos[1], pos[2]], q: [quat[0], quat[1], quat[2], quat[3]] });
         if (!Number.isFinite(liquid.fill) || liquid.fill <= 0) continue;
-        const tall = Math.max(0.001, Math.min(kind.size[1], kind.size[1] * liquid.fill - baseLift));
-        const axis = qTurn([quat[0], quat[1], quat[2], quat[3]], [0, 1, 0]);
-        const shift = -kind.size[1] / 2 + baseLift + tall / 2;
-        liquidPos[0] = pos[0] + axis[0] * shift;
-        liquidPos[1] = pos[1] + axis[1] * shift;
-        liquidPos[2] = pos[2] + axis[2] * shift;
-        liquidScale[0] = rad;
-        liquidScale[1] = tall;
-        liquidScale[2] = rad;
-        (liquidInstances.mesh.userData.rows as string[])[liquidInstances.put(liquidPos, quat, liquidScale)] = `${t.id ?? ""} liquid`;
+        const level = levelLiquidOf(pos, quat, { tall: kind.size[1], baseLift, radius: rad, fill: liquid.fill });
+        const corners = level.positions.length / 3;
+        if (corners === 0 || level.topY === null || level.middle === null || carriedCorners + corners > CARRIED_GLASSES * carriedRoom) continue;
+        (carriedGeometry.getAttribute("position").array as Float32Array).set(level.positions, carriedCorners * 3);
+        (carriedGeometry.getAttribute("normal").array as Float32Array).set(level.normals, carriedCorners * 3);
+        (carriedLiquid.userData.rows as string[]).push(`${t.id ?? ""} liquid`);
+        (carriedLiquid.userData.levels as unknown[]).push({ topY: level.topY, nominalTopY: level.nominalTopY, rimLowY: level.rimLowY, crossesRim: level.crossesRim, tilt: level.tilt, middle: level.middle, first: carriedCorners, corners });
+        carriedCorners += corners;
         continue;
       }
       // Level and tilt only: a level-topped column from above the thick glass base up to the liquid's top.
@@ -1267,6 +1298,12 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       (liquidInstances.mesh.userData.rows as string[])[liquidInstances.put(liquidPos, UPRIGHT, liquidScale)] = `${t.id ?? ""} liquid`;
     }
     for (const m of many.values()) m.mesh.visible = m.count() > 0;
+    if (carriedCorners > 0) {
+      carriedGeometry.setDrawRange(0, carriedCorners);
+      carriedGeometry.getAttribute("position").needsUpdate = true;
+      carriedGeometry.getAttribute("normal").needsUpdate = true;
+      carriedLiquid.visible = true;
+    }
   });
 
   const disposeMount = (): void => {
