@@ -53,11 +53,6 @@ export const LANDING = {
   pileM: 0.012,
   /** The finer grid of the field that says, before anything is measured, which places are too tight. */
   fieldM: 0.005,
-  /**
-   * The search is done in slices of about this much work, counted in rough microseconds of the build
-   * machine, one slice a tick (ruling B365: no tick spends more than config.table.serve.searchTickMsMost on it).
-   */
-  sliceWork: 700,
   /** Places are put in order in shelves this deep of the room the field gives them. */
   shelfM: 0.0005,
   /** The most discs a long thing's length is filled with when the field is read for it. */
@@ -321,7 +316,7 @@ export interface Landing {
  * THE SEARCH IN SLICES (ruling B365). The whole search of one thing costs 3 to 40 ms on the build machine
  * (two dice 61 ms, three darts 48 ms: MEASURED), too much for the one tick the slide starts. So every
  * function of the search is written as steps: it counts its own work in rough microseconds of the build
- * machine (`COST`) and stops (`yield`) each time `LANDING.sliceWork` of it is done. `landingFor` runs the
+ * machine (`COST`) and stops (`yield`) each time `config.table.serve.searchWorkATick` of it is done. `landingFor` runs the
  * steps to their end at once; bought.ts runs one slice a tick while Sal takes the price and reaches under.
  * The steps are the same code either way, so the place found is the same.
  */
@@ -341,6 +336,8 @@ const COST = {
   /** One place measured exactly: its outline (and each point of it), its gap at rest, its gap on its last stretch, its arc. */
   shape: 1,
   point: 1,
+  /** One place turned away because Sal's hand does not reach its come-down. */
+  reach: 0.15,
   /** In a gap measured: one blocker's circle looked at, and one pair of edges of two outlines. */
   circle: 0.075,
   pair: 0.094,
@@ -348,7 +345,7 @@ const COST = {
 } as const;
 const due = (m: Meter, cost: number): boolean => {
   m.spent += cost;
-  if (m.spent < LANDING.sliceWork) return false;
+  if (m.spent < config.table.serve.searchWorkATick) return false;
   m.spent = 0;
   return true;
 };
@@ -450,9 +447,33 @@ function* fieldSteps(blockers: readonly Blocker[], h: number, m: Meter): Steps<{
  * Otherwise the floor at the player's right.
  * `also` are footprints to stay clear of besides the things: the places already given to the other things
  * of the same order (the second die, the second and third dart).
- * In steps: one slice of `LANDING.sliceWork` between stops.
+ * In steps: one slice of `config.table.serve.searchWorkATick` between stops.
  */
-export function* landingSteps(list: readonly Thing[], kind: Kind, from: Vec3, also: readonly Poly[] = [], except: ReadonlySet<string> = new Set(), m: Meter = { spent: 0 }): Steps<Landing> {
+/**
+ * Who carries the thing over (ruling B368): where it leaves him for a place (`from`: Sal's left hand for a
+ * place on the player's right, his right hand for one on the player's left), and whether his palm can be
+ * on it as far as its come-down point (`reaches`). A place whose come-down point he cannot reach is no place.
+ * A bare point is a carrier that starts there and reaches everywhere.
+ */
+export interface Carry {
+  from(at: Flat): Vec3;
+  reaches?(at: Flat, down: Flat, yaw: number): boolean;
+}
+const carryOf = (from: Vec3 | Carry): Carry => (Array.isArray(from) ? { from: () => from as Vec3 } : (from as Carry));
+/** The arc every way of this length has, with nothing to pass over. */
+const plainArc = (far: number): number => PATH.arcPerMetre * far + 0.02;
+/**
+ * How much of a landing's arc is forced by what it passes over: its arc less the plain arc of a way as long.
+ * The finer grid's place, which has at least the coarse one's room, is taken when this is no more than the
+ * coarse place's (ruling B361, 2: the finer grid where it lowers the arc, and never raises it). The plain
+ * arc itself grows by a millimetre with each centimetre of way and is not what that rule weighs.
+ */
+const liftOf = (l: Landing, carry: Carry): number => {
+  const from = carry.from(l.at);
+  return l.arc - plainArc(Math.hypot(l.down[0] - from[0], l.down[1] - from[2]));
+};
+
+export function* landingSteps(list: readonly Thing[], kind: Kind, from: Vec3 | Carry, also: readonly Poly[] = [], except: ReadonlySet<string> = new Set(), m: Meter = { spent: 0 }): Steps<Landing> {
   return (yield* foundSteps(list, kind, from, also, except, m)).landing;
 }
 
@@ -464,7 +485,8 @@ export interface Found {
 }
 
 /** The landing with the search's working beside it (`landingAgain`). In steps, as `landingSteps`. */
-export function* foundSteps(list: readonly Thing[], kind: Kind, from: Vec3, also: readonly Poly[] = [], except: ReadonlySet<string> = new Set(), m: Meter = { spent: 0 }): Steps<Found> {
+export function* foundSteps(list: readonly Thing[], kind: Kind, carrier: Vec3 | Carry, also: readonly Poly[] = [], except: ReadonlySet<string> = new Set(), m: Meter = { spent: 0 }): Steps<Found> {
+  const carry = carryOf(carrier);
   const extra: Blocker[] = also.map((poly, n) => blocker(`thing ${n + 1} of the same order`, poly));
   const restBlockers = [...blockersOf(list, true, except), ...extra];
   if (due(m, restBlockers.length * COST.outline)) yield;
@@ -535,14 +557,23 @@ export function* foundSteps(list: readonly Thing[], kind: Kind, from: Vec3, also
       if (best && (shelf + 1) * LANDING.shelfM <= best.room) break; // nothing on it or below has more room
       // A long shelf is put in order in a slice of its own.
       const ordering = tries.length * Math.log2(tries.length + 1) * COST.order;
-      if (m.spent > 0 && m.spent + ordering >= LANDING.sliceWork) { m.spent = 0; yield; }
+      if (m.spent > 0 && m.spent + ordering >= config.table.serve.searchWorkATick) { m.spent = 0; yield; }
       tries.sort(byOrder);
       if (due(m, ordering)) yield;
       for (const t of tries) {
         if (best && t.most <= best.room) return best; // nothing later has more room
+        const yaw = (turns[t.turn] * Math.PI) / 180;
+        // Where it comes down: short of the place on the line from where it leaves Sal, and within his reach.
+        const from = carry.from(t.at);
+        const far = Math.hypot(t.at[0] - from[0], t.at[1] - from[2]);
+        const slide = Math.min(config.table.serve.comeDownShortM, far * 0.4);
+        const down: Flat = far > 1e-9 ? [t.at[0] - ((t.at[0] - from[0]) / far) * slide, t.at[1] - ((t.at[1] - from[2]) / far) * slide] : t.at;
+        if (carry.reaches && !carry.reaches(t.at, down, yaw)) {
+          if (due(m, COST.reach)) yield;
+          continue;
+        }
         if (due(m, COST.shape + points * COST.point)) yield;
         const floor: number = best ? best.room : LANDING.clearLeastM - 1e-12;
-        const yaw = (turns[t.turn] * Math.PI) / 180;
         const poly = shapeAt(kind, t.at[0], t.at[1], yaw);
         let edge = Infinity;
         let within = true;
@@ -556,14 +587,11 @@ export function* foundSteps(list: readonly Thing[], kind: Kind, from: Vec3, also
         // The last stretch: from where it comes down, straight to the place, already in its turn. What the
         // footprint sweeps on a straight stretch is the outline around its two ends.
         m.spent += 2 * points * COST.point;
-        const far = Math.hypot(t.at[0] - from[0], t.at[1] - from[2]);
-        const slide = Math.min(config.table.serve.comeDownShortM, far * 0.4);
-        const down: Flat = far > 1e-9 ? [t.at[0] - ((t.at[0] - from[0]) / far) * slide, t.at[1] - ((t.at[1] - from[2]) / far) * slide] : t.at;
         const swept = leastGap(hullOf([...shapeAt(kind, down[0], down[1], yaw), ...poly]), wayBlockers, floor, rest.gap, m).gap;
         const room = Math.min(edge, rest.gap, swept);
         if (room <= floor) continue;
         m.spent += COST.arc;
-        const arc = arcOver(list, kind, from, down, except);
+        const arc = arcOver(list, kind, from, down, except, yaw);
         if (arc > LANDING.arcMostM) continue;
         best = { on: "felt", at: t.at, yaw, gap: rest.gap, nearest: rest.what, room, down, arc };
       }
@@ -573,7 +601,7 @@ export function* foundSteps(list: readonly Thing[], kind: Kind, from: Vec3, also
   const coarse = yield* search(LANDING.gridM, 0);
   // The fine grid holds every place of the coarse one, so its best has at least the coarse best's room.
   const fine = yield* search(LANDING.fineGridM, coarse ? coarse.room : 0);
-  if (fine && (!coarse || fine.arc <= coarse.arc + 1e-9)) return { landing: fine, coarse, fine };
+  if (fine && (!coarse || liftOf(fine, carry) <= liftOf(coarse, carry) + 1e-9)) return { landing: fine, coarse, fine };
   if (coarse) return { landing: coarse, coarse, fine };
   const long = kind.shape === "box" && kind.size[0] > kind.size[2];
   const across = kind.shape === "disc" ? kind.size[0] : Math.min(kind.size[0], kind.size[2]);
@@ -590,18 +618,19 @@ export function* foundSteps(list: readonly Thing[], kind: Kind, from: Vec3, also
  * measured again, is still allowed: the two are measured again and the choice between them made again.
  * Null when one of them is no longer allowed, and the whole search must be done again.
  */
-export const landingAgain = (list: readonly Thing[], kind: Kind, from: Vec3, found: Found, except: ReadonlySet<string> = new Set()): Landing | null => {
-  const again = (l: Landing | null): Landing | null => (l ? { ...l, arc: arcOver(list, kind, from, l.down, except) } : null);
+export const landingAgain = (list: readonly Thing[], kind: Kind, carrier: Vec3 | Carry, found: Found, except: ReadonlySet<string> = new Set()): Landing | null => {
+  const carry = carryOf(carrier);
+  const again = (l: Landing | null): Landing | null => (l ? { ...l, arc: arcOver(list, kind, carry.from(l.at), l.down, except, l.yaw) } : null);
   const coarse = again(found.coarse);
   const fine = again(found.fine);
   if ((coarse && coarse.arc > LANDING.arcMostM) || (fine && fine.arc > LANDING.arcMostM)) return null;
-  if (fine && (!coarse || fine.arc <= coarse.arc + 1e-9)) return fine;
+  if (fine && (!coarse || liftOf(fine, carry) <= liftOf(coarse, carry) + 1e-9)) return fine;
   if (coarse) return coarse;
   return found.landing;
 };
 
 /** The same search run to its end at once (`landingSteps`). */
-export const landingFor = (list: readonly Thing[], kind: Kind, from: Vec3, also: readonly Poly[] = [], except: ReadonlySet<string> = new Set()): Landing =>
+export const landingFor = (list: readonly Thing[], kind: Kind, from: Vec3 | Carry, also: readonly Poly[] = [], except: ReadonlySet<string> = new Set()): Landing =>
   toEnd(landingSteps(list, kind, from, also, except));
 
 /** A thing as the search counts it: where it is, or, on a computed way, where and how it will stop. */
@@ -662,33 +691,77 @@ export const tableState = (list: readonly Thing[], except: ReadonlySet<string> =
 export const tableNumber = (list: readonly Thing[], except: ReadonlySet<string> = new Set()): number => tableState(list, except).number;
 
 /**
+ * For how much of a straight way an outline is over another: `a` is the moving outline as it stands at the
+ * way's start, (ux, uz) the way's direction, and the answer the stretch of the way, in metres from its start,
+ * on which `a` is within `clear` of `b` seen from above; null when it never is. Both outlines bulge
+ * everywhere, so the stretch is one piece and its two ends are found exactly: on every edge's normal the two
+ * shadows must overlap.
+ */
+const overStretch = (a: Poly, b: Poly, ux: number, uz: number, clear: number): [number, number] | null => {
+  let lo = -Infinity;
+  let hi = Infinity;
+  for (const poly of [a, b]) {
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i];
+      const q = poly[(i + 1) % poly.length];
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (len < 1e-12) continue;
+      const nx = (q[1] - p[1]) / len;
+      const nz = -(q[0] - p[0]) / len;
+      let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+      for (const c of a) { const d = c[0] * nx + c[1] * nz; if (d < a0) a0 = d; if (d > a1) a1 = d; }
+      for (const c of b) { const d = c[0] * nx + c[1] * nz; if (d < b0) b0 = d; if (d > b1) b1 = d; }
+      const v = ux * nx + uz * nz;
+      if (Math.abs(v) < 1e-12) {
+        if (a0 >= b1 + clear || a1 <= b0 - clear) return null;
+        continue;
+      }
+      const d1 = (b0 - clear - a1) / v;
+      const d2 = (b1 + clear - a0) / v;
+      lo = Math.max(lo, Math.min(d1, d2));
+      hi = Math.min(hi, Math.max(d1, d2));
+      if (lo >= hi) return null;
+    }
+  }
+  return [lo, hi];
+};
+
+/**
  * How high the middle of the arc must be lifted (cards.ts, `pathAt`: the lift at the middle is `arc`) for a
  * thing carried from `from` (a point in the room) to come down at `down` without touching anything it
- * passes over: every outline within the thing's sweep of the straight line, at its own height. A thing on a
- * computed way counts where it will stop, as in `blockersOf`.
+ * passes over: its own outline in the turn `yaw` (its round sweep when no turn is given) against every
+ * outline it comes over, at that outline's own height, for exactly the stretch it is over it. A thing it is
+ * still beside as it comes down (within `LANDING.clearM` of it at `down`, as a place with less room allows)
+ * is cleared for the stretch it is truly over it. A thing on a computed way counts where it will stop, as
+ * in `blockersOf`.
  */
-export const arcOver = (list: readonly Thing[], kind: Kind, from: Vec3, down: Flat, except: ReadonlySet<string> = new Set()): number => {
+export const arcOver = (list: readonly Thing[], kind: Kind, from: Vec3, down: Flat, except: ReadonlySet<string> = new Set(), yaw?: number): number => {
   const half = kind.size[1] / 2;
   const sweep = sweepOf(kind);
   const far = Math.hypot(down[0] - from[0], down[1] - from[2]);
   const endY = TABLE.feltY + half;
-  let arc = PATH.arcPerMetre * far + 0.02;
+  let arc = plainArc(far);
   if (far < 1e-9) return arc;
   const ux = (down[0] - from[0]) / far;
   const uz = (down[1] - from[2]) / far;
+  const own = yaw === undefined ? roundPoly(from[0], from[2], sweep) : shapeAt(kind, from[0], from[2], yaw);
   for (const thing of list) {
     if (!thing || !hasKind(thing.kind) || except.has(thing.id) || thing.heldBy !== null || (thing.where !== "table" && thing.where !== "air")) continue;
     const t = asCounted(list, thing);
     const k = kindOf(t.kind);
     const upright = Math.abs(qTurn(qUnit(t.q), [0, 1, 0])[1]) > 0.99;
     const r = upright ? (k.shape === "disc" ? k.size[0] / 2 : Math.hypot(k.size[0], k.size[2]) / 2) : Math.hypot(k.size[0], k.size[1], k.size[2]) / 2;
-    const along = (t.p[0] - from[0]) * ux + (t.p[2] - from[2]) * uz;
     const off = Math.abs((t.p[0] - from[0]) * -uz + (t.p[2] - from[2]) * ux);
     if (off > sweep + r + LANDING.clearM) continue;
+    const other = footprintOf(t);
+    let over = overStretch(own, other, ux, uz, LANDING.clearM);
+    // Beside it still as it comes down: what counts is the stretch it is truly over it.
+    if (over && over[1] >= far) over = overStretch(own, other, ux, uz, 0);
+    if (!over) continue;
     const top = t.p[1] + (upright ? k.size[1] : Math.max(k.size[0], k.size[1], k.size[2])) / 2;
     // The thing's underside must be over this top for as long as it is over the outline: at both ends of it.
-    for (const at of [along - r - sweep, along + r + sweep]) {
-      const s = Math.min(1, Math.max(0, at / far));
+    for (const at of over) {
+      const s = at / far;
       if (s <= 0 || s >= 1) continue;
       const straight = from[1] + (endY - from[1]) * s;
       const need = (top + LANDING.clearM + half - straight) / (4 * s * (1 - s));

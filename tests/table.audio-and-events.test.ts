@@ -347,12 +347,12 @@ describe("Pass 18: Table & Props spatial audio placement, gain/rate bounds & sou
     // per frame). The names: the table's own read-only `seen` cache in things.ts, and Sal's
     // `grabHoldCache` in draw.ts (his hold pose at the grab row, kept per built Sal; ruled by the lead
     // on Dec 4, 2026, 3:47 PM MT). `seen` must be there; `grabHoldCache` is there only on a tree
-    // that carries Sal's scene. And `servePlans` in bought.ts: the search for a bought thing's landing
-    // place, done in slices over the ticks before the slide (the lead's ruling B365, Dec 4, 2026). It
-    // is work done early and nothing else: the world of any tick makes the same things at the same
-    // places with it or without it, which tests/table.bought.spread.test.ts holds it to ("a world that
-    // meets the slide with no search done"). The name was added with the spread and is put to the lead
-    // in that pass's report.
+    // that carries Sal's scene. And `servePlans` in bought.ts, by the lead's ruling B371 (Dec 4, 2026):
+    // the search for a bought thing's landing place, done in slices over the ticks before the slide. It
+    // holds work done early and nothing else, and nothing reads it but the code that would otherwise do
+    // the same work on the slide's tick. The promise: a world that meets the slide with no plan lands the
+    // same things at the same places, which tests/table.bought.spread.test.ts holds it to ("a world that
+    // meets the slide with no search done", and "a world copied in the middle of a search").
     const ALLOWED_WEAKMAPS: Record<string, string> = { seen: "things.ts", grabHoldCache: "draw.ts", servePlans: "bought.ts" };
     const tableDir = join(process.cwd(), "src", "scenes", "table");
     const tsFiles = readdirSync(tableDir).filter((f) => f.endsWith(".ts")).sort();

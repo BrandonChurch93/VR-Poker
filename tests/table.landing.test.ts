@@ -54,7 +54,7 @@ describe("where a thing sent across the table lands", () => {
     // The arc lifts it over what lies between, and no more than the most allowed.
     expect(l.arc).toBeGreaterThan(0);
     expect(l.arc).toBeLessThanOrEqual(LANDING.arcMostM);
-    expect(l.arc).toBe(arcOver(things.list, kindOf(kindName), sal, l.down));
+    expect(l.arc).toBe(arcOver(things.list, kindOf(kindName), sal, l.down, undefined, l.yaw));
     // The room it has is the least of the three gaps, and it is the gap wanted or more.
     expect(l.room).toBeLessThanOrEqual(l.gap + 1e-12);
     expect(l.room).toBeGreaterThanOrEqual(LANDING.clearM);
@@ -71,8 +71,11 @@ describe("where a thing sent across the table lands", () => {
   });
 
   it("the finer grid is used where it lowers the arc, and never raises it", () => {
-    // MEASURED from where Sal serves (bought.ts, serveStart): the camera's arc is 0.345 m at the 2 cm grid's
-    // place and 0.19 m at the 1 cm grid's, where it also has 7.4 mm of room for 2.3 mm (ruling B361, 2).
+    // MEASURED from where Sal serves (bought.ts, serveStart), with the arc measured against the outlines
+    // themselves (ruling B368's commit; a round bound before it gave 0.345 m and 0.19 m): the camera has
+    // 2.3 mm of room at the 2 cm grid's place and 7.4 mm at the 1 cm grid's, and neither way passes over
+    // anything, so each arc is the plain arc of its length (0.089 m, 0.090 m) and the roomier place is taken
+    // (ruling B361, 2).
     const camera = kindOf("camera");
     const from = serveStart(camera);
     const l = landingFor(things.list, camera, from);
@@ -86,11 +89,14 @@ describe("where a thing sent across the table lands", () => {
     expect(LANDING.fineGridM).toBeLessThan(LANDING.gridM);
   });
 
-  it("a stick 0.28 m long has a place on the felt and one 0.29 m long has none", () => {
-    // The bottle rocket (ruling B361, 3: 0.28 m, on the felt).
+  it("a stick 0.32 m long has a place on the felt and one 0.33 m long has none", () => {
+    // The bottle rocket (ruling B361, 3: 0.28 m, on the felt). MEASURED again with the arc measured against
+    // the outlines themselves: 0.29 to 0.32 m, turned away before for an arc the round bound made too high,
+    // have a place.
     const from = serveStart(made("box", 0.28, 0.04, 0.04));
     expect(landingFor(things.list, made("box", 0.28, 0.04, 0.04), from).on).toBe("felt");
-    expect(landingFor(things.list, made("box", 0.29, 0.04, 0.04), from).on).toBe("floor");
+    expect(landingFor(things.list, made("box", 0.32, 0.04, 0.04), from).on).toBe("felt");
+    expect(landingFor(things.list, made("box", 0.33, 0.04, 0.04), from).on).toBe("floor");
   });
 
   it("the same table gives the same place twice", () => {

@@ -157,11 +157,11 @@ describe("the bought things are the table's from the slide", () => {
       where[item] = ofOrder(n.world, "bought.1").map((t) => t.where).join(",");
     }
     const byFloor = Object.keys(where).filter((item) => where[item].includes("floor"));
-    // MEASURED: a thing up to 0.28 m long has a place on the felt and a longer one has none (landing test).
-    // The boombox is 0.45 m. The bottle rocket is ruled 0.28 m and on the felt (B361, 3); while its row
-    // still says 0.30 m it goes by the floor.
+    // MEASURED: a thing up to 0.32 m long has a place on the felt and a longer one has none (landing test).
+    // The boombox is 0.45 m. The bottle rocket is on the felt (ruling B361, 3).
     const longest = (item: string) => Math.max(kindOf(BOUGHT[item].kind).size[0], kindOf(BOUGHT[item].kind).size[2]);
-    expect(byFloor.sort()).toEqual(Object.keys(BOUGHT).filter((item) => longest(item) > 0.28 + 1e-9).sort());
+    expect(byFloor.sort()).toEqual(Object.keys(BOUGHT).filter((item) => longest(item) > 0.32 + 1e-9).sort());
+    expect(byFloor).not.toContain("bottle_rocket");
     expect(byFloor).toContain("boombox");
     for (const item of Object.keys(where)) if (!byFloor.includes(item)) expect(where[item].split(",").every((w) => w === "table"), `${item}: ${where[item]}`).toBe(true);
   });

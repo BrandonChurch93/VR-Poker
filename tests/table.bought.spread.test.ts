@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type World } from "../src/core/world";
-import { BOUGHT, boughtIds, kindOf, landingFor, landingQ, orderLandings, orderLandingSteps, servePlanOf, serveStart, serveWayOf, setPictureT, system, tableNumber, thingById, type Flat, type Landing } from "../src/scenes/table";
+import { BOUGHT, boughtIds, kindOf, landingFor, landingQ, orderLandings, orderLandingSteps, serveCarry, servePlanOf, serveWayOf, setPictureT, system, tableNumber, thingById, type Flat, type Landing } from "../src/scenes/table";
 import { footprintOf } from "../src/scenes/table/landing";
 import { TABLE } from "../src/scenes/table/layout";
 import { startNight } from "../src/capture/worldtake";
@@ -33,7 +33,7 @@ const ofOrder = (world: World, uid: string): Thing[] => world.things.list.filter
 const atOnce = (list: readonly Thing[], item: string): Landing[] => {
   const row = BOUGHT[item];
   const kind = kindOf(row.kind);
-  const from = serveStart(kind);
+  const from = serveCarry(kind);
   const out: Landing[] = [];
   const given: Flat[][] = [];
   const standing: Thing[] = [];
@@ -276,6 +276,44 @@ describe("a serve cut short, a table moved, a world taken up in the middle", () 
       cold.step(1);
       expect(ofOrder(cold.world, "bought.1"), item).toEqual(ofOrder(spread.world, "bought.1"));
       expect(ofOrder(cold.world, "bought.1").length, item).toBe(BOUGHT[item].count);
+    }
+  });
+});
+
+describe("a world copied in the middle of a search (ruling B371, 2)", () => {
+  // `servePlans` holds work done early and nothing else. The copy has the world and no plan: it begins the
+  // search again from the tick of the copy, does what is left of it on the slide's tick if the ticks run
+  // out, and lands the same things at the same places as the world it was copied from.
+  it.each(ITEMS)("%s: copied at three ticks of the search and played on beside the original, the copy lands the same", (item) => {
+    for (const at of [1, Math.floor(reachTicks / 2), reachTicks - 1]) {
+      const first = night();
+      first.step(3);
+      first.phase("bought.1", item, "taking_payment");
+      first.step(2);
+      first.phase("bought.1", item, "reaching_under");
+      first.step(at);
+      // The copy is the world alone, as a take holds it.
+      const world: World = structuredClone(first.world);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      expect(servePlanOf(first.world.things)).not.toBeNull();
+      expect(servePlanOf(world.things)).toBeNull();
+      let tick = first.tick();
+      const both = (ticks: number) => {
+        for (let i = 0; i < ticks; i++, tick++) {
+          first.step(1);
+          world.tick = tick;
+          system.step(world, stillInputs(tick, config), tick, ctx);
+          world.shop.gone = [];
+        }
+      };
+      both(reachTicks - at);
+      first.phase("bought.1", item, "sliding");
+      world.shop.serve = structuredClone(first.world.shop.serve);
+      both(1);
+      expect(ofOrder(world, "bought.1").length, `${item} copied at ${at}`).toBe(BOUGHT[item].count);
+      expect(ofOrder(world, "bought.1"), `${item} copied at ${at}`).toEqual(ofOrder(first.world, "bought.1"));
+      both(slideTicks + 2);
+      expect(world.things.list, `${item} copied at ${at}: the whole table at rest`).toEqual(first.world.things.list);
     }
   });
 });
