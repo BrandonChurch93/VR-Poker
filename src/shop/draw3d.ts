@@ -1509,9 +1509,23 @@ export const buildShopScene = (
     model.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(model);
     if (box.isEmpty()) return null;
+    const want = row.size;
+    // The lighter (B535, 1): the table's kind stands now (0.0684 x 0.0694 x 0.013 m, src/scenes/table/kinds.ts)
+    // and the model comes laid on its back with its lid toward -z. While the kind's box is taller than it is
+    // deep and the model lies, the model is turned up again, lid on top, to stand in its kind's box. Without
+    // this the lying model, 0.016 m high, was scaled until that height was the box's 0.0694 m: drawn
+    // 0.247 x 0.069 x 0.300 m (MEASURED by tests/shop.props3d.audit.test.ts and tests/shop.things3d.test.ts).
+    if (t.kind === "lighter" && want[1] > want[2]) {
+      const lying = box.getSize(new THREE.Vector3());
+      if (lying.y < lying.z) {
+        const up = new THREE.Matrix4().makeRotationX(Math.PI / 2);
+        for (const child of model.children) child.applyMatrix4(up);
+        model.updateMatrixWorld(true);
+        box.setFromObject(model);
+      }
+    }
     const size = box.getSize(new THREE.Vector3());
     const centre = box.getCenter(new THREE.Vector3());
-    const want = row.size;
     const axis = want[0] >= want[1] && want[0] >= want[2] ? 0 : want[1] >= want[2] ? 1 : 2;
     const have = size.getComponent(axis);
     const k = have > 1e-6 ? want[axis] / have : 1;
