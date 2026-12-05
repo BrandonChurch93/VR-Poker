@@ -30896,6 +30896,66 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 4:09 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D1.m13.take1/D1.150.wav"
+  },
+  "2d09099e4a4c62e061ba3747242066ab431bdf0a4b67065d9bf99d87fbec5ca6:small.en": {
+   "text": "Flush. Flush.",
+   "words": [
+    {
+     "w": "Flush.",
+     "start": 0,
+     "end": 1.24,
+     "p": 0.74
+    },
+    {
+     "w": "Flush.",
+     "start": 2.08,
+     "end": 2.42,
+     "p": 0.974
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:10 AM MT",
+   "file": "audio/voice/source/A9.29.take1.wav"
+  },
+  "b305274a636ef17077254f511218d744a53099557a20ae717bf0fde791686498:small.en": {
+   "text": "Flush, flush.",
+   "words": [
+    {
+     "w": "Flush,",
+     "start": 0,
+     "end": 1.14,
+     "p": 0.73
+    },
+    {
+     "w": "flush.",
+     "start": 2,
+     "end": 2.14,
+     "p": 0.811
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:10 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.29.take1/A9.29.wav"
+  },
+  "b305274a636ef17077254f511218d744a53099557a20ae717bf0fde791686498:medium.en": {
+   "text": "Flush. Flush.",
+   "words": [
+    {
+     "w": "Flush.",
+     "start": 0,
+     "end": 1.16,
+     "p": 0.85
+    },
+    {
+     "w": "Flush.",
+     "start": 1.74,
+     "end": 2.32,
+     "p": 0.977
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 4:10 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.29.take1/A9.29.wav"
   }
  },
  "rows": {
