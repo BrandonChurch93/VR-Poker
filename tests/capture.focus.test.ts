@@ -179,4 +179,32 @@ describe("desktop film-tier reading focus (B542 2 & B550 3-4)", () => {
     expect(lens.radiusM).toBeCloseTo(base.radiusM * expectedShare, 6);
     expect(lens.radiusM).toBeGreaterThanOrEqual(base.radiusM * 0.15 - 1e-9);
   });
+
+  it("B934 (4): eases focus to a close-held ranking_card or house_card at 0.29 m reading angle (~20 deg below gaze) over 12-18 ticks and eases back when lowered", () => {
+    const { world, ctx, inputs } = makeWorld();
+    const base = look.lens;
+    const ticks = Math.round(0.2 * ctx.clock.tickHz);
+    expect(ticks).toBeGreaterThanOrEqual(12);
+    expect(ticks).toBeLessThanOrEqual(18);
+
+    // Held at 0.29 m reading pose (~19.8 deg below horizontal gaze: dx=0.04, dy=-0.09, dz=-0.27 from eye [0, 1.32, 0.72]).
+    (world.things as unknown as { list: unknown[] }).list = [
+      { id: "ranking_card", kind: "ranking_card", where: "hand", heldBy: "right", owner: "You", p: [0.04, 1.32 - 0.09, 0.72 - 0.27], q: FACE_TO_EYE },
+    ];
+    for (let i = 1; i <= ticks; i++) {
+      world.tick = i;
+      uiSystem.step(world, inputs, world.tick, ctx);
+    }
+    expect(lensForEyes(world, base).focusM).toBeCloseTo(0.27, 2);
+
+    // Lowered back to table: eases back to base.focusM within 12-18 ticks.
+    (world.things as unknown as { list: unknown[] }).list = [
+      { id: "ranking_card", kind: "ranking_card", where: "table", heldBy: null, owner: null, p: [0.1, 0.76, 0.2], q: [0, 0, 0, 1] },
+    ];
+    for (let i = 1; i <= ticks; i++) {
+      world.tick = ticks + i;
+      uiSystem.step(world, inputs, world.tick, ctx);
+    }
+    expect(lensForEyes(world, base).focusM).toBeCloseTo(base.focusM, 4);
+  });
 });

@@ -108,6 +108,8 @@ export const captionCard = (
     standIn?: boolean;
     /** Fixed width in capital-letter heights so multi-part lines keep one plate width and the face disc never hops. */
     minWidthCaps?: number;
+    /** B912 (2): scales portrait luminance when lamp is out (1.0 lit, ~0.5 dark). */
+    portraitDim?: number;
   },
   cfg?: ShowcaseConfig,
 ): WordCard => {
@@ -127,10 +129,23 @@ export const captionCard = (
   const pixels = makePixels(width, height);
   drawBacking(pixels, "soft", capPx, args.standIn);
   if (c.captions.facePicture) {
-    const portrait = args.face ?? speakerPortrait(args.speaker, Math.max(88, faceSize));
+    let portrait = args.face ?? speakerPortrait(args.speaker, Math.max(88, faceSize));
+    const dim = args.portraitDim ?? 1;
+    if (dim < 0.999) {
+      const scaled = new Uint8ClampedArray(portrait.data.length);
+      for (let i = 0; i < portrait.data.length; i += 4) {
+        scaled[i] = Math.round(portrait.data[i] * dim);
+        scaled[i + 1] = Math.round(portrait.data[i + 1] * dim);
+        scaled[i + 2] = Math.round(portrait.data[i + 2] * dim);
+        scaled[i + 3] = portrait.data[i + 3];
+      }
+      portrait = { width: portrait.width, height: portrait.height, data: scaled };
+    }
     drawRound(pixels, edgeX + faceSize / 2, height / 2, faceSize / 2, portrait, PORTRAIT_RIM);
   }
-  const textX = edgeX + faceSize + gap;
+  const roomLeft = edgeX + faceSize + gap;
+  const roomW = Math.max(wordsWidth, width - edgeX - roomLeft);
+  const textX = roomLeft + Math.round((roomW - wordsWidth) / 2);
   const textTop = Math.round((height - wordsHeight) / 2);
   for (let i = 0; i < shown.length; i++) {
     const by = baselineOf(textTop, i, capPx);
@@ -294,16 +309,16 @@ export const helpCard = (args: {
 }): WordCard => {
   const { capPx, hold = null } = args;
   const h = copy.world.help;
-  const edge = Math.round(capPx * 0.52);
-  const rowPitch = Math.round(capPx * 1.42);
+  const edge = Math.round(capPx * 0.44);
+  const rowPitch = Math.round(capPx * 1.38);
   const titleCap = Math.round(capPx * 1.05);
-  const titleH = Math.round(titleCap * 1.32);
-  const gapY = Math.round(capPx * 0.36);
+  const titleH = Math.round(titleCap * 1.28);
+  const gapY = Math.round(capPx * 0.32);
   const rulePx = Math.max(2, Math.round(capPx * 0.065));
 
   // B690 (2)(b): clear space between the red action word and its black colon so colons never merge into 'Bet' or 'Fold'.
-  const preColonGap = Math.round(capPx * 0.28);
-  const postColonGap = Math.round(capPx * 0.52);
+  const preColonGap = Math.round(capPx * 0.26);
+  const postColonGap = Math.round(capPx * 0.44);
   const colonW = measureText(":", capPx);
   const measureHelpLine = (line: string): number => {
     const colon = line.indexOf(":");
@@ -312,9 +327,9 @@ export const helpCard = (args: {
     const rest = line.slice(colon + 1).trimStart();
     return measureText(word, capPx) + preColonGap + colonW + postColonGap + measureText(rest, capPx);
   };
-  const boxPadX = Math.round(capPx * 0.55);
-  const pressPadW = Math.round(capPx * 3.1);
-  const pressGap = Math.round(capPx * 0.55);
+  const boxPadX = Math.round(capPx * 0.46);
+  const pressPadW = Math.round(capPx * 2.6);
+  const pressGap = Math.round(capPx * 0.42);
   const contentWidth = Math.ceil(
     Math.max(
       measureText(h.title, titleCap),
@@ -356,9 +371,9 @@ export const helpCard = (args: {
   drawBacking(pixels, "card", capPx, args.standIn, [242, 234, 218]);
   applyPaperWear(pixels, capPx, { creaseY: foldCreaseY });
 
-  const ink: Colour = [6, 5, 4];
-  const dim: Colour = [16, 13, 10];
-  const helpRed: Colour = [128, 16, 16];
+  const ink: Colour = [2, 2, 2];
+  const dim: Colour = [10, 8, 6];
+  const helpRed: Colour = [96, 10, 8];
   const drawBold = (text: string, tx: number, baseline: number, sz: number, col: Colour) => {
     drawText(pixels, text, tx, baseline, sz, col);
     drawText(pixels, text, tx + 1, baseline, sz, col, 0.95);
@@ -571,19 +586,14 @@ const drawHeavy = (pixels: Pixels, text: string, x: number, baseline: number, ca
  */
 export const rankingCard = (capPx: number, standIn = false, targetAspect?: number): WordCard => {
   const r = copy.world.ranking;
-  const edge = Math.round(capPx * 0.2);
-  // B725 (2)(g): generous blank bottom grip margin so the player's thumb
-  // (x 716-736, y 497-525 in the held pose) clears the footnote by layout without moving the hand.
-  let gripMargin = Math.round(capPx * 2.45);
-  let pitch = Math.round(capPx * 1.18);
-  const titleCap = Math.round(capPx * 1.14);
-  const titleH = Math.round(titleCap * 1.12);
-  // B725 (2)(c): >= 0.98 * capPx gap (including drawHeavy ink spread) between "Three of a kind" and first mark -> >= 5 px at seat.
-  const colGap = Math.round(capPx * 0.98);
-  // B725 (2)(b): narrow the marks column first so row capitals reach >= 7 px on the 1280x720 seat picture.
-  const exCapPx = Math.max(8, Math.round(capPx * 0.58));
+  // B912 (1): left margin >= 1.0 capital height on screen; drop unreadable tiny example cards so all 13 lines
+  // reach >= 12 px capitals at 1280x720 in the 0.30 m reading pose with strokes L <= 40.
+  const edge = Math.round(capPx * 1.35);
+  let gripMargin = Math.round(capPx * 1.9);
+  let pitch = Math.round(capPx * 1.15);
+  const titleCap = Math.round(capPx * 1.12);
+  const titleH = Math.round(titleCap * 1.1);
   const nameCol = Math.ceil(Math.max(...r.rows.map(([name]) => measureText(name, capPx))));
-  const exCol = Math.ceil(foldedPokerGrid(exCapPx).totalW);
   const footCapPx = capPx;
   const footLines = r.foot.includes(". ") ? r.foot.split(". ").map((s, idx, arr) => (idx < arr.length - 1 ? `${s}.` : s)) : [r.foot];
   const footMaxW = Math.max(...footLines.map((ln) => measureText(ln, footCapPx)));
@@ -591,30 +601,31 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
     Math.max(
       measureText(r.title, titleCap),
       measureText(r.sub, capPx),
-      nameCol + colGap + exCol,
+      nameCol,
       footMaxW,
     ),
   );
-  const gapY = Math.round(capPx * 0.16);
+  const gapY = Math.round(capPx * 0.34);
   const rulePx = Math.max(2, Math.round(capPx * 0.065));
   const width = edge * 2 + contentWidth;
-  const footLinePitch = Math.round(footCapPx * 1.18);
+  const footLinePitch = Math.round(footCapPx * 1.2);
 
   const naturalHeight =
     edge +
     titleH +
     pitch +
-    Math.round(gapY * 0.25) +
-    Math.round(gapY * 0.35) +
+    Math.round(gapY * 0.7) +
+    Math.round(gapY * 0.55) +
     r.rows.length * pitch +
-    Math.round(gapY * 0.3) +
-    Math.round(gapY * 0.35) +
+    Math.round(gapY * 0.65) +
+    Math.round(gapY * 0.55) +
     footLines.length * footLinePitch +
     edge +
     gripMargin;
 
   // B465 (1): match the upright portrait aspect of KINDS.ranking_card.size with zero texture stretching.
   let height = naturalHeight;
+  let finalWidth = width;
   if (targetAspect && targetAspect > 0) {
     const wantedHeight = Math.round(width / targetAspect);
     if (wantedHeight > naturalHeight) {
@@ -623,6 +634,9 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
       pitch += perRow;
       gripMargin += extra - perRow * r.rows.length;
       height = wantedHeight;
+    } else {
+      // Natural height slightly taller than width/aspect: widen symmetrically so aspect matches cleanly
+      finalWidth = Math.round(naturalHeight * targetAspect);
     }
   }
 
@@ -630,44 +644,50 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
   const titleY = y;
   y += titleH;
   const subY = y;
-  y += Math.round(capPx * 1.18) + Math.round(gapY * 0.25);
+  y += pitch + Math.round(gapY * 0.7);
   const ruleTopY = y;
-  y += Math.round(gapY * 0.35);
+  y += Math.round(gapY * 0.55);
   const rowsTop = y;
-  y += r.rows.length * pitch + Math.round(gapY * 0.3);
+  y += r.rows.length * pitch + Math.round(gapY * 0.65);
   const ruleBotY = y;
-  y += Math.round(gapY * 0.35);
+  y += Math.round(gapY * 0.55);
   const footY = y;
   height = Math.max(height, footY + footLines.length * footLinePitch + edge + gripMargin);
+  if (targetAspect && targetAspect > 0) {
+    const aspectW = Math.round(height * targetAspect);
+    if (aspectW > finalWidth) finalWidth = aspectW;
+  }
 
-  const pixels = makePixels(width, height);
+  const pixels = makePixels(finalWidth, height);
   // B725 (2)(a): crisp matte ivory cardstock #f2ead8 (0% clipped >= 250, zero self-light) for >= 4.5:1 at seat.
   drawBacking(pixels, "card", capPx, standIn, [242, 234, 216]);
   // B725 (2)(d): ringStain off word-bearing faces so no ring mark crosses Pair, High card, or footnote.
   applyPaperWear(pixels, capPx, { diagCrease: true, dogEar: true, ringStain: false });
 
-  // Deep letterpress ink for >= 4.5:1 contrast on both tiers (B725 2a).
-  const ink: Colour = [4, 3, 2];
+  // Deep crisp ink (L <= 40 on lit card across both tiers, open counters, zero letter crowding; B912 1).
+  const ink: Colour = [2, 2, 2];
+  const ruleW = finalWidth - edge * 2;
+  const drawCrisp = (text: string, tx: number, by: number, sz: number) => {
+    drawText(pixels, text, tx, by, sz, ink);
+    drawText(pixels, text, tx + Math.max(1, Math.round(sz * 0.025)), by, sz, ink, 0.75);
+  };
 
   // Header
-  drawHeavy(pixels, r.title, edge, titleY + Math.round((titleH + titleCap) / 2), titleCap, ink);
-  drawHeavy(pixels, r.sub, edge, subY + Math.round((pitch + capPx) / 2), capPx, ink);
-  drawBar(pixels, edge, ruleTopY, contentWidth, rulePx, CARD_RULE, 0.78);
+  drawCrisp(r.title, edge, titleY + Math.round((titleH + titleCap) / 2), titleCap);
+  drawCrisp(r.sub, edge, subY + Math.round((pitch + capPx) / 2), capPx);
+  drawBar(pixels, edge, ruleTopY, ruleW, rulePx, CARD_RULE, 0.78);
 
-  // Nine hands from best to worst: upright rows, name on left, five cards on right (B555 1b).
-  const exStartX = edge + contentWidth - exCol;
-  r.rows.forEach(([name, example], i) => {
+  // Nine hands from best to worst: upright rows, left-aligned with >= 1 capPx margin (B912 1).
+  r.rows.forEach(([name], i) => {
     const by = rowsTop + i * pitch + Math.round((pitch + capPx) / 2);
-    drawHeavy(pixels, name, edge, by, capPx, ink);
-    drawFoldedPokerExample(pixels, example, exStartX, by, exCapPx);
+    drawCrisp(name, edge, by, capPx);
   });
 
-  // Footer: two short sentences at full capPx with bold stroke for >= 4.5:1 p1 contrast on both tiers, above thumb grip zone (B725 2a,g; B841 1).
-  drawBar(pixels, edge, ruleBotY, contentWidth, rulePx, CARD_RULE, 0.78);
+  // Footer: two short sentences at full capPx above thumb grip zone (B725 2a,g; B841 1; B912 1).
+  drawBar(pixels, edge, ruleBotY, ruleW, rulePx, CARD_RULE, 0.78);
   footLines.forEach((ln, idx) => {
     const by = footY + idx * footLinePitch + Math.round((footLinePitch + footCapPx) / 2);
-    drawHeavy(pixels, ln, edge, by, footCapPx, ink);
-    drawText(pixels, ln, edge + Math.max(1, Math.round(footCapPx * 0.06)), by + Math.max(1, Math.round(footCapPx * 0.05)), footCapPx, ink, 0.85);
+    drawCrisp(ln, edge, by, footCapPx);
   });
 
   return finish(pixels, capPx);
@@ -839,9 +859,9 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
   const cy = (s - 1) / 2;
   const r = s * 0.485;
 
-  // Game clock starting at 10:10:00 (B401 (5): no start hour in script/kit) + elapsed game time.
+  // Game clock starting at 10:10:35 (classic 10-and-2 hands wide apart, second hand clear of 12/3/6/9; B912 4) + elapsed time.
   const sec = Math.max(0, tick) / Math.max(1, tickHz);
-  const totalSec = 10 * 3600 + 10 * 60 + sec;
+  const totalSec = 10 * 3600 + 10 * 60 + 35 + sec;
   const secAngle = ((totalSec % 60) / 60) * Math.PI * 2 - Math.PI / 2;
   const minAngle = (((totalSec / 60) % 60) / 60) * Math.PI * 2 - Math.PI / 2;
   const hrAngle = (((totalSec / 3600) % 12) / 12) * Math.PI * 2 - Math.PI / 2;
@@ -913,39 +933,35 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
     }
   }
 
-  // 2. Heavy classic 1980s numerals 12, 3, 6, 9 clearly readable at seat distance and 30 cm wrist view.
-  const numCap = Math.max(12, Math.round(s * 0.19));
-  const numInk: Colour = [12, 8, 6];
+  // 2. Large, crisp 1980s numerals 12, 3, 6, 9 pushed cleanly toward the chapter ring (B912 4).
+  const numCap = Math.max(14, Math.round(s * 0.25));
+  const numInk: Colour = [6, 4, 3];
   const drawNum = (label: string, nx: number, ny: number) => {
     const w = measureText(label, numCap);
     const tx = cx + nx - w / 2;
-    const ty = cy + ny + numCap * 0.46;
-    // Slight double-strike emboldening so numerals stay thick and unmistakable even at seat distance.
+    const ty = cy + ny + numCap * 0.42;
     drawText(pixels, label, tx, ty, numCap, numInk);
-    drawText(pixels, label, tx + 0.8, ty, numCap, numInk, 0.72);
+    drawText(pixels, label, tx + 0.7, ty, numCap, numInk, 0.7);
   };
-  drawNum("12", 0, -r * 0.61);
-  drawNum("3", r * 0.62, 0);
-  drawNum("6", 0, r * 0.61);
-  drawNum("9", -r * 0.62, 0);
+  drawNum("12", 0, -r * 0.65);
+  drawNum("3", r * 0.66, 0);
+  drawNum("6", 0, r * 0.65);
+  drawNum("9", -r * 0.66, 0);
 
-  // 3. Heavy high-contrast hands (minute hand cleanly inside tick ring, short clean counterweights under brass cap).
-  const hx = cx + Math.cos(hrAngle) * r * 0.48;
-  const hy = cy + Math.sin(hrAngle) * r * 0.48;
-  const hbx = cx - Math.cos(hrAngle) * r * 0.04;
-  const hby = cy - Math.sin(hrAngle) * r * 0.04;
-  const mx = cx + Math.cos(minAngle) * r * 0.67;
-  const my = cy + Math.sin(minAngle) * r * 0.67;
-  const mbx = cx - Math.cos(minAngle) * r * 0.04;
-  const mby = cy - Math.sin(minAngle) * r * 0.04;
-  const sx = cx + Math.cos(secAngle) * r * 0.74;
-  const sy = cy + Math.sin(secAngle) * r * 0.74;
-  const sbx = cx - Math.cos(secAngle) * r * 0.08;
-  const sby = cy - Math.sin(secAngle) * r * 0.08;
+  // 3. Slim, crisp hands (no dark wedge over the centre; hour & minute stop inside numeral ring so no numeral
+  // is ever covered by more than the thin second hand; B912 4).
+  const hx = cx + Math.cos(hrAngle) * r * 0.34;
+  const hy = cy + Math.sin(hrAngle) * r * 0.34;
+  const mx = cx + Math.cos(minAngle) * r * 0.44;
+  const my = cy + Math.sin(minAngle) * r * 0.44;
+  const sx = cx + Math.cos(secAngle) * r * 0.68;
+  const sy = cy + Math.sin(secAngle) * r * 0.68;
+  const sbx = cx - Math.cos(secAngle) * r * 0.06;
+  const sby = cy - Math.sin(secAngle) * r * 0.06;
 
-  const hrW = s * 0.045;
-  const minW = s * 0.032;
-  const secW = s * 0.013;
+  const hrW = s * 0.032;
+  const minW = s * 0.020;
+  const secW = s * 0.008;
 
   for (let y = 0; y < s; y++) {
     for (let x = 0; x < s; x++) {
@@ -956,21 +972,21 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
       let pg = data[i + 1];
       let pb = data[i + 2];
 
-      const dHr = segDist(x, y, hbx, hby, hx, hy);
+      const dHr = segDist(x, y, cx, cy, hx, hy);
       if (dHr < hrW + 1) {
         const a = Math.min(1, Math.max(0, hrW + 0.5 - dHr));
-        const lume = dHr < hrW * 0.34 && dist > r * 0.14 && dist < r * 0.4 ? 1 : 0;
-        const hc = lume ? [216, 208, 176] : [24, 20, 16];
+        const lume = dHr < hrW * 0.36 && dist > r * 0.09 && dist < r * 0.30 ? 1 : 0;
+        const hc = lume ? [216, 208, 176] : [18, 14, 11];
         pr = pr + (hc[0] - pr) * a;
         pg = pg + (hc[1] - pg) * a;
         pb = pb + (hc[2] - pb) * a;
       }
 
-      const dMin = segDist(x, y, mbx, mby, mx, my);
+      const dMin = segDist(x, y, cx, cy, mx, my);
       if (dMin < minW + 1) {
         const a = Math.min(1, Math.max(0, minW + 0.5 - dMin));
-        const lume = dMin < minW * 0.32 && dist > r * 0.14 && dist < r * 0.57 ? 1 : 0;
-        const mc = lume ? [216, 208, 176] : [24, 20, 16];
+        const lume = dMin < minW * 0.34 && dist > r * 0.09 && dist < r * 0.39 ? 1 : 0;
+        const mc = lume ? [216, 208, 176] : [18, 14, 11];
         pr = pr + (mc[0] - pr) * a;
         pg = pg + (mc[1] - pg) * a;
         pb = pb + (mc[2] - pb) * a;
@@ -984,11 +1000,121 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
         pb = pb + (28 - pb) * a;
       }
 
-      if (dist < s * 0.056) {
-        const a = Math.min(1, Math.max(0, s * 0.056 - dist));
+      if (dist < s * 0.036) {
+        const a = Math.min(1, Math.max(0, s * 0.036 - dist));
         pr = pr + (178 - pr) * a;
         pg = pg + (148 - pg) * a;
         pb = pb + (88 - pb) * a;
+      }
+
+      data[i] = clampB(pr);
+      data[i + 1] = clampB(pg);
+      data[i + 2] = clampB(pb);
+    }
+  }
+
+  return pixels;
+};
+
+/**
+ * B912 (2): Dark-room lume emissive map for the 1980s analog watch dial.
+ * Pure black everywhere except the 12/3/6/9 numerals and the hour/minute/second hand lume bars
+ * in warm greenish-yellow 1980s tritium/radium lume, scaled by (1 - lampLevel) so lit rooms are untouched.
+ */
+export const watchFaceLume = (size: number, tick: number, tickHz = 60): Pixels => {
+  const s = Math.max(128, Math.round(size));
+  const pixels = makePixels(s, s);
+  const { data } = pixels;
+  // Clear to opaque black so non-lume dial area emits 0 in the dark
+  for (let i = 0; i < data.length; i += 4) {
+    data[i] = 0;
+    data[i + 1] = 0;
+    data[i + 2] = 0;
+    data[i + 3] = 255;
+  }
+  const cx = (s - 1) / 2;
+  const cy = (s - 1) / 2;
+  const r = s * 0.485;
+
+  const baseSec = 10 * 3600 + 10 * 60 + 35;
+  const elapsed = Math.max(0, tick) / Math.max(1, tickHz);
+  const totalSec = baseSec + elapsed;
+  const sec = Math.floor(totalSec) % 60;
+  const min = (totalSec / 60) % 60;
+  const hr = (totalSec / 3600) % 12;
+
+  const hrAngle = (hr / 12) * Math.PI * 2 - Math.PI / 2;
+  const minAngle = (min / 60) * Math.PI * 2 - Math.PI / 2;
+  const secAngle = (sec / 60) * Math.PI * 2 - Math.PI / 2;
+
+  // 1980s greenish-yellow lume for numerals 12, 3, 6, 9 matching watchFaceCard (B912 4).
+  const numCap = Math.max(14, Math.round(s * 0.25));
+  const lumeNum: Colour = [190, 224, 132];
+  const drawNum = (label: string, nx: number, ny: number) => {
+    const w = measureText(label, numCap);
+    const tx = cx + nx - w / 2;
+    const ty = cy + ny + numCap * 0.42;
+    drawText(pixels, label, tx, ty, numCap, lumeNum);
+    drawText(pixels, label, tx + 0.7, ty, numCap, lumeNum, 0.7);
+  };
+  drawNum("12", 0, -r * 0.65);
+  drawNum("3", r * 0.66, 0);
+  drawNum("6", 0, r * 0.65);
+  drawNum("9", -r * 0.66, 0);
+
+  // Slim hour, minute, and faint second hand lume bars matching watchFaceCard
+  const hx = cx + Math.cos(hrAngle) * r * 0.34;
+  const hy = cy + Math.sin(hrAngle) * r * 0.34;
+  const mx = cx + Math.cos(minAngle) * r * 0.44;
+  const my = cy + Math.sin(minAngle) * r * 0.44;
+  const sx = cx + Math.cos(secAngle) * r * 0.68;
+  const sy = cy + Math.sin(secAngle) * r * 0.68;
+  const sbx = cx - Math.cos(secAngle) * r * 0.06;
+  const sby = cy - Math.sin(secAngle) * r * 0.06;
+
+  const hrW = s * 0.028;
+  const minW = s * 0.018;
+  const secW = s * 0.008;
+  const clampB = (v: number) => (v < 0 ? 0 : v > 255 ? 255 : Math.round(v));
+  const segDist = (px: number, py: number, ax: number, ay: number, bx: number, by: number): number => {
+    const vx = bx - ax;
+    const vy = by - ay;
+    const l2 = vx * vx + vy * vy;
+    const t = l2 > 1e-6 ? Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / l2)) : 0;
+    return Math.hypot(px - (ax + t * vx), py - (ay + t * vy));
+  };
+
+  for (let y = 0; y < s; y++) {
+    for (let x = 0; x < s; x++) {
+      const dist = Math.hypot(x - cx, y - cy);
+      if (dist > r * 0.92) continue;
+      const i = (y * s + x) * 4;
+      let pr = data[i];
+      let pg = data[i + 1];
+      let pb = data[i + 2];
+
+      const dHr = segDist(x, y, cx, cy, hx, hy);
+      if (dHr < hrW + 1) {
+        const a = Math.min(1, Math.max(0, hrW + 0.5 - dHr));
+        pr = pr + (212 - pr) * a;
+        pg = pg + (240 - pg) * a;
+        pb = pb + (150 - pb) * a;
+      }
+
+      const dMin = segDist(x, y, cx, cy, mx, my);
+      if (dMin < minW + 1) {
+        const a = Math.min(1, Math.max(0, minW + 0.5 - dMin));
+        pr = pr + (212 - pr) * a;
+        pg = pg + (240 - pg) * a;
+        pb = pb + (150 - pb) * a;
+      }
+
+      const dSec = segDist(x, y, sbx, sby, sx, sy);
+      if (dSec < secW + 1) {
+        const a = Math.min(1, Math.max(0, secW + 0.5 - dSec));
+        pr = pr + (156 - pr) * a;
+        pg = pg + (196 - pg) * a;
+        pb = pb + (108 - pb) * a;
       }
 
       data[i] = clampB(pr);

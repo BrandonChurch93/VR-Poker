@@ -29,8 +29,9 @@ const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => headBox(world, man, c);
 
 /** Extract both face boxes and hand/fan obstacle boxes from a single `manPose` pass per man (3 poses total instead of 9). */
-const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { faces: Box[]; obstacles: Box[] } => {
+const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { faces: Box[]; menHands: Box[]; obstacles: Box[] } => {
   const faces: Box[] = [];
+  const menHands: Box[] = [];
   const obstacles: Box[] = [];
   for (const man of MEN) {
     const p = manPose(world, man, c);
@@ -52,6 +53,11 @@ const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { face
       obstacles.push({
         min: [hp[0] - r, hp[1] - r, hp[2] - r],
         max: [hp[0] + r, hp[1] + r + topExtra, hp[2] + r],
+      });
+      const tr = Math.max(limb, holdingCards ? 0.065 : 0.045);
+      menHands.push({
+        min: [hp[0] - tr, hp[1] - tr, hp[2] - tr],
+        max: [hp[0] + tr, hp[1] + tr, hp[2] + tr],
       });
     }
   }
@@ -91,23 +97,25 @@ const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { face
       max: [thing.p[0] + hx, thing.p[1] + hy, thing.p[2] + hz],
     });
   }
-  return { faces, obstacles };
+  return { faces, menHands, obstacles };
 };
 
 /** Boxes around every man's two hands and every man's held card/fan (B401 1d, Fault 5). */
 export const menHandsAndFansBoxes = (world: Readonly<World>, c: ShowcaseConfig): Box[] => menFacesAndObstacles(world, c).obstacles;
 
 /** Boxes around the player's own left & right hands (wrist + palm/fingers) and any player-held card (B555 4c). */
-const playerHandObstacles = (world: Readonly<World>): Box[] => {
+const playerHandObstacles = (world: Readonly<World>, r = 0.065, wristOnly = false): Box[] => {
   const out: Box[] = [];
-  const r = 0.065;
   for (const side of ["left", "right"] as const) {
     const h = world.hands[side];
     if (!h?.wrist) continue;
     const wp = h.wrist.p;
-    const fwd = turn([0, 0, -0.09], h.wrist.q);
-    const palm: Vec3 = [wp[0] + fwd[0], wp[1] + fwd[1], wp[2] + fwd[2]];
-    for (const pt of [wp, palm]) {
+    const pts: Vec3[] = [wp];
+    if (!wristOnly) {
+      const fwd = turn([0, 0, -0.09], h.wrist.q);
+      pts.push([wp[0] + fwd[0], wp[1] + fwd[1], wp[2] + fwd[2]]);
+    }
+    for (const pt of pts) {
       out.push({
         min: [pt[0] - r, pt[1] - r, pt[2] - r],
         max: [pt[0] + r, pt[1] + r, pt[2] + r],
@@ -542,26 +550,44 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   if (activeRefusal) {
     const eyes = eyesView(inputs.head, c);
     const drawn = { ...world, tick: tick + 1 };
-    const { faces, obstacles } = menFacesAndObstacles(drawn, c);
-    const pHands = playerHandObstacles(world);
+    const { faces, menHands } = menFacesAndObstacles(drawn, c);
+    const pHands = playerHandObstacles(world, 0.065, true);
     const cards = playerCardsBox(world);
     const taken = now.filter((cap) => cap.place).map((cap) => boxOfPlacement(cap.place!));
     const size = handNameSize(activeRefusal);
-    const anchor: Box = {
+    // B912 (6): anchor refusal plate beside the reaching hand (20–60 px from hand box at 1280x720),
+    // on the side away from the men's faces, never over a face or active speech plate.
+    const lWrist = world.hands.left?.wrist;
+    const rWrist = world.hands.right?.wrist;
+    const reachSide: "left" | "right" =
+      lWrist && rWrist ? (lWrist.p[2] <= rWrist.p[2] ? "left" : "right") : lWrist ? "left" : "right";
+    const reachWrist = reachSide === "left" ? lWrist : rWrist;
+    let anchor: Box = {
       min: [-0.001, c.seat.tableHeightM + 0.28, -0.45],
       max: [0.001, c.seat.tableHeightM + 0.282, -0.448],
     };
+    if (reachWrist) {
+      const fwd = turn([0, 0, -0.09], reachWrist.q);
+      const palm: Vec3 = [reachWrist.p[0] + fwd[0], reachWrist.p[1] + fwd[1], reachWrist.p[2] + fwd[2]];
+      const awayX = reachSide === "left" ? -0.145 : 0.145;
+      anchor = {
+        min: [palm[0] + awayX - 0.001, palm[1] - 0.06, palm[2] - 0.001],
+        max: [palm[0] + awayX + 0.001, palm[1] - 0.058, palm[2] + 0.001],
+      };
+    }
     const baseInput: PlacerInput = {
       view: eyes,
       speaker: anchor,
       faces,
-      obstacles: [...obstacles, ...pHands],
+      obstacles: [...menHands, ...pHands],
       cards,
       taken,
       widthCaps: size.widthCaps,
       heightCaps: size.heightCaps,
       distanceM: look.lens.focusM,
-      bottomMarginDegrees: 3.0,
+      bottomMarginDegrees: 2.4,
+      ignoreHeldMargin: true,
+      headRoomDegrees: 2.5,
     };
     let placed = placeCaption(baseInput, c);
     if (placed.forced) {
