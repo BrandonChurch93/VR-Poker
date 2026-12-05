@@ -7,6 +7,7 @@ import { config, type ShowcaseConfig } from "../core/config";
 import { standIn } from "../core/parts";
 import type { Ctx, FrameInfo, Stage, Vec3, World } from "../core/world";
 import { capPxFor, captionCard, captionSize, handNameCard, helpCard, rankingCard, type WordCard } from "./cards";
+import { KINDS } from "../scenes/table/kinds";
 import type { Pixels } from "./lettering/lettering";
 import { handsTuning } from "../hands/tuning";
 import { helpOnWrist } from "./help";
@@ -52,12 +53,12 @@ export const textureOf = (card: WordCard): THREE.DataTexture => {
  * on it stands at least captions.textHeightDegrees tall from the reading distance of the card.
  */
 export const rankingCardTexture = (tier: Stage["tier"], c: ShowcaseConfig = config): { texture: THREE.DataTexture; card: WordCard; widthM: number; heightM: number } => {
-  const card = rankingCard(capPxFor(tier, c));
+  const [widthM, , heightM] = KINDS.ranking_card.size;
+  const card = rankingCard(capPxFor(tier, c), false, widthM / heightM);
   const { data, width, height } = card.pixels;
   const turned = new Uint8ClampedArray(data.length);
   for (let y = 0; y < height; y++) turned.set(data.subarray(y * width * 4, (y + 1) * width * 4), (height - 1 - y) * width * 4);
-  const capM = capMetresFor(card.widthCaps, card.heightCaps, ui.ranking.readingDistanceM, c.captions.textHeightDegrees);
-  return { texture: textureOf({ ...card, pixels: { ...card.pixels, data: turned } }), card, widthM: card.widthCaps * capM, heightM: card.heightCaps * capM };
+  return { texture: textureOf({ ...card, pixels: { ...card.pixels, data: turned } }), card, widthM, heightM };
 };
 
 export const buildWords = (stage: Stage, ctx: Ctx) => {

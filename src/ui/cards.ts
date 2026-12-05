@@ -516,12 +516,12 @@ const measurePokerExample = (_example: string, capPx: number): number => pokerGr
  * (wear kept to the perimeter so words stay clean), high-contrast labels, and five fixed columns
  * with large open suit pips.
  */
-export const rankingCard = (capPx: number, standIn = false): WordCard => {
+export const rankingCard = (capPx: number, standIn = false, targetAspect?: number): WordCard => {
   const r = copy.world.ranking;
   const edge = Math.round(capPx * 0.72);
   // Dedicated blank bottom grip margin so the player's thumb/index pinch covers no hand name and no pip (B397a).
-  const gripMargin = Math.round(capPx * 2.1);
-  const pitch = Math.round(capPx * 1.56);
+  let gripMargin = Math.round(capPx * 2.1);
+  let pitch = Math.round(capPx * 1.56);
   const titleCap = Math.round(capPx * 1.32);
   const titleH = Math.round(titleCap * 1.38);
   const colGap = Math.round(capPx * 0.95);
@@ -539,11 +539,37 @@ export const rankingCard = (capPx: number, standIn = false): WordCard => {
   const rulePx = Math.max(2, Math.round(capPx * 0.065));
   const width = edge * 2 + contentWidth;
 
+  const naturalHeight =
+    edge +
+    titleH +
+    pitch +
+    Math.round(gapY * 0.4) +
+    Math.round(gapY * 0.55) +
+    r.rows.length * pitch +
+    Math.round(gapY * 0.5) +
+    Math.round(gapY * 0.55) +
+    pitch +
+    edge +
+    gripMargin;
+
+  // B465 (1): match the upright portrait aspect of KINDS.ranking_card.size with zero texture stretching.
+  let height = naturalHeight;
+  if (targetAspect && targetAspect > 0) {
+    const wantedHeight = Math.round(width / targetAspect);
+    if (wantedHeight > naturalHeight) {
+      const extra = wantedHeight - naturalHeight;
+      const perRow = Math.floor((extra * 0.7) / r.rows.length);
+      pitch += perRow;
+      gripMargin += extra - perRow * r.rows.length;
+      height = wantedHeight;
+    }
+  }
+
   let y = edge;
   const titleY = y;
   y += titleH;
   const subY = y;
-  y += pitch + Math.round(gapY * 0.4);
+  y += Math.round(capPx * 1.56) + Math.round(gapY * 0.4);
   const ruleTopY = y;
   y += Math.round(gapY * 0.55);
   const rowsTop = y;
@@ -551,7 +577,7 @@ export const rankingCard = (capPx: number, standIn = false): WordCard => {
   const ruleBotY = y;
   y += Math.round(gapY * 0.55);
   const footY = y;
-  const height = footY + pitch + edge + gripMargin;
+  height = Math.max(height, footY + Math.round(capPx * 1.56) + edge + gripMargin);
 
   const pixels = makePixels(width, height);
   drawBacking(pixels, "card", capPx, standIn);
