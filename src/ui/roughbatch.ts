@@ -141,7 +141,46 @@ const QUAD_LOCAL_CORNERS = [
 ] as const;
 
 /**
+ * Room-lamp shading tint (linear RGB) for a caption card at world position p with outward normal n
+ * (B401 1b, Faults 3 & 8). With lampOn=false, returns the self-lit floor keeping letters >= 7:1.
+ * With lampOn=true, adds the overhead table lamp's diffuse + spot cone contribution so each
+ * speaker's plate varies with place and facing.
+ */
+export const captionRoomTint = (
+  p: readonly [number, number, number],
+  n: readonly [number, number, number],
+  lampOn: boolean,
+): [number, number, number] => {
+  // Floor in linear space: keeps ivory ink on dark matte card >= 7.5:1 even with lamp off.
+  const floorR = 0.46;
+  const floorG = 0.43;
+  const floorB = 0.38;
+  if (!lampOn) return [floorR, floorG, floorB];
+  // Overhead table lamp bulb at [0, 1.61, 0], pointing [0, -1, 0], 38 deg spot half-angle.
+  const lx = 0 - p[0];
+  const ly = 1.61 - p[1];
+  const lz = 0 - p[2];
+  const d2 = lx * lx + ly * ly + lz * lz;
+  const d = Math.sqrt(Math.max(1e-6, d2));
+  const ux = lx / d;
+  const uy = ly / d;
+  const uz = lz / d;
+  const ndotl = Math.max(0, n[0] * ux + n[1] * uy + n[2] * uz);
+  // Spot cone around -Y: cos(38 deg) = 0.788, soft penumbra out to cos(52 deg) = 0.616.
+  const cosSpot = Math.max(0, uy);
+  const spot = Math.min(1, Math.max(0, (cosSpot - 0.50) / (0.92 - 0.50)));
+  const atten = 1.0 / (0.35 + d2);
+  const diff = Math.min(1, (0.15 + 0.85 * ndotl) * (0.2 + 0.8 * spot) * atten);
+  return [
+    Math.min(1, floorR + 0.54 * diff),
+    Math.min(1, floorG + 0.49 * diff),
+    Math.min(1, floorB + 0.40 * diff),
+  ];
+};
+
+/**
  * Single unlit draw call for all captions (with portraits) and the hand-name plate on the rough tier.
+ * Uses per-vertex linear RGB tinting so each caption responds to the room's overhead lamp (B401 1b).
  */
 export class RoughUnlitWordsBatch {
   readonly mesh: THREE.Mesh;
@@ -150,8 +189,10 @@ export class RoughUnlitWordsBatch {
   private readonly material: THREE.MeshBasicMaterial;
   private readonly positions = new Float32Array(UNLIT_SLOTS.length * 4 * 3);
   private readonly uvs = new Float32Array(UNLIT_SLOTS.length * 4 * 2);
+  private readonly colors = new Float32Array(UNLIT_SLOTS.length * 4 * 3);
   private readonly posAttr: THREE.BufferAttribute;
   private readonly uvAttr: THREE.BufferAttribute;
+  private readonly colorAttr: THREE.BufferAttribute;
   private readonly slotKeys: (string | null)[] = UNLIT_SLOTS.map(() => null);
   private readonly slotUvs: UvRect[] = UNLIT_SLOTS.map(() => ({ u0: 0, v0: 0, u1: 0, v1: 0 }));
   private readonly tmp = new THREE.Vector3();
@@ -163,8 +204,11 @@ export class RoughUnlitWordsBatch {
     this.posAttr.setUsage(THREE.DynamicDrawUsage);
     this.uvAttr = new THREE.BufferAttribute(this.uvs, 2);
     this.uvAttr.setUsage(THREE.DynamicDrawUsage);
+    this.colorAttr = new THREE.BufferAttribute(this.colors, 3);
+    this.colorAttr.setUsage(THREE.DynamicDrawUsage);
     geom.setAttribute("position", this.posAttr);
     geom.setAttribute("uv", this.uvAttr);
+    geom.setAttribute("color", this.colorAttr);
     const indices = new Uint16Array(UNLIT_SLOTS.length * 6);
     for (let q = 0; q < UNLIT_SLOTS.length; q++) {
       const v = q * 4;
@@ -182,6 +226,7 @@ export class RoughUnlitWordsBatch {
 
     this.material = new THREE.MeshBasicMaterial({
       map: this.atlas.texture,
+      vertexColors: true,
       transparent: true,
       depthWrite: false,
       depthTest: false,
@@ -203,7 +248,13 @@ export class RoughUnlitWordsBatch {
     this.activeQuads = 0;
   }
 
-  addQuad(slotIndex: number, key: string, pixels: RgbaPixels, matrixWorld: THREE.Matrix4): void {
+  addQuad(
+    slotIndex: number,
+    key: string,
+    pixels: RgbaPixels,
+    matrixWorld: THREE.Matrix4,
+    tint: readonly [number, number, number] = [1, 1, 1],
+  ): void {
     if (this.slotKeys[slotIndex] !== key) {
       const slot = UNLIT_SLOTS[slotIndex];
       this.slotUvs[slotIndex] = this.atlas.blit(pixels, slot.x, slot.y, slot.maxW, slot.maxH);
@@ -218,6 +269,9 @@ export class RoughUnlitWordsBatch {
       this.positions[pOff] = this.tmp.x;
       this.positions[pOff + 1] = this.tmp.y;
       this.positions[pOff + 2] = this.tmp.z;
+      this.colors[pOff] = tint[0];
+      this.colors[pOff + 1] = tint[1];
+      this.colors[pOff + 2] = tint[2];
     }
     const uOff = vBase * 2;
     this.uvs[uOff] = uv.u0;
@@ -236,6 +290,7 @@ export class RoughUnlitWordsBatch {
     if (this.activeQuads > 0) {
       this.posAttr.needsUpdate = true;
       this.uvAttr.needsUpdate = true;
+      this.colorAttr.needsUpdate = true;
     }
     this.atlas.flush();
   }

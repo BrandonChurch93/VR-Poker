@@ -13,7 +13,7 @@ import { helpOnWrist } from "./help";
 import { capMetresFor, turnedTo } from "./placer";
 import { captionRows, playerCardsBox } from "./system";
 import { ui } from "./tuning";
-import { RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
+import { captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
 import { buildWatch3D, WATCH_LOCAL_POS } from "./watch3d";
 
 const turnByQ = (v: Vec3, q: readonly [number, number, number, number]): Vec3 => {
@@ -88,7 +88,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     return have;
   };
 
-  const sheet = (name: string, overAll: boolean, roomLit = false): THREE.Object3D => {
+  const sheet = (name: string, overAll: boolean, roomLit = false, emissiveFloor = 0, castShadow = true): THREE.Object3D => {
     if (roughBatch) {
       // Logical pose proxy on rough tier (0 draw calls; pixels are drawn by the two batched meshes).
       const proxy = new THREE.Object3D();
@@ -100,12 +100,12 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     const material = roomLit
       ? new THREE.MeshStandardMaterial({
           color: 0xffffff,
-          emissive: 0x000000,
-          emissiveIntensity: 0,
+          emissive: emissiveFloor > 0 ? 0xffffff : 0x000000,
+          emissiveIntensity: emissiveFloor,
           roughness: 0.88,
           metalness: 0.0,
           transparent: true,
-          depthWrite: true,
+          depthWrite: !overAll,
           depthTest: !overAll,
           side: THREE.DoubleSide,
         })
@@ -114,9 +114,12 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     mesh.name = name;
     mesh.visible = false;
     mesh.frustumCulled = false;
-    if (roomLit) {
+    if (roomLit && castShadow) {
       mesh.castShadow = true;
       mesh.receiveShadow = true;
+    } else {
+      mesh.castShadow = false;
+      mesh.receiveShadow = false;
     }
     mesh.renderOrder = overAll ? 1000 : 900;
     group.add(mesh);
@@ -127,6 +130,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       const m = (obj as THREE.Mesh).material as THREE.MeshBasicMaterial | THREE.MeshStandardMaterial;
       if (m.map !== texture) {
         m.map = texture;
+        if (m instanceof THREE.MeshStandardMaterial && m.emissiveIntensity > 0) {
+          m.emissiveMap = texture;
+        }
         m.needsUpdate = true;
       }
     } else {
@@ -135,8 +141,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     obj.visible = true;
   };
 
-  // A caption is never hidden by a glass or a sleeve; the cards on the wrist and under the fan are things of the room.
-  const captionSheets = Object.keys(c.elevenlabs.voices).map((man) => sheet(`ui.caption.${man}`, true));
+  // B401 1(b): Captions are printed cards shaded by the room's lamp with a self-lit floor keeping >= 7:1 lamp-out;
+  // they cast no shadow on a man's hands or cards.
+  const captionSheets = Object.keys(c.elevenlabs.voices).map((man) => sheet(`ui.caption.${man}`, true, true, 0.42, false));
   const helpSheet = sheet("ui.help", false, true);
   // Thin cream cardstock backing behind the folded-out help card, 100% lit by the room (no self-light).
   const helpBack = roughBatch
@@ -231,6 +238,20 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     if (roughUnlit) roughUnlit.begin();
 
     // Captions, where the ui system hung them. Switched off by the address in a capture (captions.captureSwitch).
+    let lampOn = true;
+    if (roughUnlit) {
+      let top: THREE.Object3D = stage.root;
+      while (top.parent) top = top.parent;
+      let sawLamp = false;
+      let anyLit = false;
+      top.traverse((o) => {
+        if ((o as THREE.SpotLight).isSpotLight || (o as THREE.PointLight).isPointLight) {
+          sawLamp = true;
+          if ((o as THREE.Light).intensity > 0.01 && o.visible) anyLit = true;
+        }
+      });
+      if (sawLamp) lampOn = anyLit;
+    }
     captionSheets.forEach((s) => (s.visible = false));
     if (frame.captions && u.captionsOn) {
       u.captions.forEach((caption, i) => {
@@ -251,7 +272,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         s.scale.set(caption.place.widthM, caption.place.heightM, 1);
         if (roughUnlit) {
           s.updateMatrix();
-          roughUnlit.addQuad(i, capKey, card.pixels, s.matrix);
+          const normal = turnByQ([0, 0, 1], caption.place.q);
+          const tint = captionRoomTint(caption.place.p, normal, lampOn);
+          roughUnlit.addQuad(i, capKey, card.pixels, s.matrix, tint);
         }
       });
     }
