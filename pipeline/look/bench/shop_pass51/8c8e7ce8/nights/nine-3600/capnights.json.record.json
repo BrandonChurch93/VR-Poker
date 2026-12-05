@@ -1,0 +1,9 @@
+{
+ "agent": "shop_builder_thirtyone",
+ "commit": "8c8e7ce863736137e426a28a7ded6c6eb18c9137",
+ "what": "the cap on bought things: waits counted over the ten played nights, an order told by its orderId; nothing drawn, no browser",
+ "command": "npx tsx pipeline/look/bench/shop_tools/capnights.ts --out <folder outside the repo>/nine-3600 --menu nine --to 3600",
+ "tree": "clean (the tool stops on a changed tree unless --allow-changes is given; it was not given)",
+ "linesTimed": "THE LIST READ (411 items, from public/audio/manifest.json on disk): 276 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 276 lines handed to the captions, 256 kept.",
+ "note": "this record was written after the run from the commit the tool wrote into capnights.json"
+}
