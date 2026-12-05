@@ -2,8 +2,8 @@
   "about": "Made by `npm run men:holds` from Donnie's built body files (public/assets/men/donnie-body.{rough,film}.glb; their sha256 is in `body`). Do not edit by hand. The steps of each sip between which the table's one glass (`glass.Donnie`, B510) is carried in his right hand (`donnie_hold_R`): at rest up to and at `grab`, carried while grab < step < back, at rest again from `back`. The form of src/scenes/sal/built/glass.json, with the hand named.",
   "hand": "R",
   "body": {
-    "rough": "7f30f077a8f17e6f69f3417eb153085c9f276c7af3fdbcb5ac54722417ff12d5",
-    "film": "7a9e6454875b651b054279b00bf09f75be2b19e23773c237fabf71139f5b7065"
+    "rough": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c",
+    "film": "d99db701b803bbaa37424e26e8acff7692049f818f96cea64936fa6d54ef5386"
   },
   "performances": {
     "donnie.action.sip.1": {
