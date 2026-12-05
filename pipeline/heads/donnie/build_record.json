@@ -175,12 +175,12 @@
    "cheekSquintLeft": [
     "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
     "the laugh's pouch under the eye: a bag between the lower lid's edge and a crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a row of points every 4 to 10 mm at rest and the cheek's rise presses 22 mm of it into 12: the line is the rest face's own crease under the bag (lineAtRest: read off the rest shape column by column), which the lids' rule now keeps 11 to 12 mm under the lid's edge in the laugh (lidForms creaseAtMm); the crease is cut a little deeper and the bag over it stands forward (cheekMm at cheekAtMm over the line, in rest millimetres)",
-    "the laugh's fold beside the eye: a crease that runs from the eye's outer corner out and a little down, with the risen cheek standing under it (F3 laugh: about 10 mm past the corner). It starts 2 mm outside the corner and comes in over fadeEndsMm, so no point of either lid is moved by it"
+    "the laugh's fold beside the eye: the upper lid's line runs on past the corner, out and a little down, as a crease with the lid's skin standing over it (F3 laugh: about 10 mm past the corner, in both eyes). The line starts where the laugh's lids meet and comes in over fadeEndsMm; the skin within clear of the ball is kept off it afterwards as every lid point is"
    ],
    "cheekSquintRight": [
     "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
     "the laugh's pouch under the eye: a bag between the lower lid's edge and a crease that hangs under it from one corner to the other, deepest under the eye's middle (F3 laugh). The skin under the eye has a row of points every 4 to 10 mm at rest and the cheek's rise presses 22 mm of it into 12: the line is the rest face's own crease under the bag (lineAtRest: read off the rest shape column by column), which the lids' rule now keeps 11 to 12 mm under the lid's edge in the laugh (lidForms creaseAtMm); the crease is cut a little deeper and the bag over it stands forward (cheekMm at cheekAtMm over the line, in rest millimetres)",
-    "the laugh's fold beside the eye: a crease that runs from the eye's outer corner out and a little down, with the risen cheek standing under it (F3 laugh: about 10 mm past the corner). It starts 2 mm outside the corner and comes in over fadeEndsMm, so no point of either lid is moved by it"
+    "the laugh's fold beside the eye: the upper lid's line runs on past the corner, out and a little down, as a crease with the lid's skin standing over it (F3 laugh: about 10 mm past the corner, in both eyes). The line starts where the laugh's lids meet and comes in over fadeEndsMm; the skin within clear of the ball is kept off it afterwards as every lid point is"
    ],
    "browDownLeft": [
     "the scowl's brow: its inner end goes down and a little in (the template takes the outer end down and in instead; F3 scowl)",
@@ -266,10 +266,10 @@
      "cheekFurthestForwardAtAPointMm": 2.79
     },
     {
-     "what": "the laugh's fold beside the eye: a crease that runs from the eye's outer corner out and a little down, with the risen cheek standing under it (F3 laugh: about 10 mm past the corner). It starts 2 mm outside the corner and comes in over fadeEndsMm, so no point of either lid is moved by it",
-     "skinPointsWithinOneWidthOfTheLine": 20,
-     "deepestAtAPointMm": 1.18,
-     "cheekFurthestForwardAtAPointMm": 0.93
+     "what": "the laugh's fold beside the eye: the upper lid's line runs on past the corner, out and a little down, as a crease with the lid's skin standing over it (F3 laugh: about 10 mm past the corner, in both eyes). The line starts where the laugh's lids meet and comes in over fadeEndsMm; the skin within clear of the ball is kept off it afterwards as every lid point is",
+     "skinPointsWithinOneWidthOfTheLine": 16,
+     "deepestAtAPointMm": 1.71,
+     "cheekFurthestForwardAtAPointMm": 0.66
     }
    ],
    "cheekSquintRight": [
@@ -280,10 +280,10 @@
      "cheekFurthestForwardAtAPointMm": 2.79
     },
     {
-     "what": "the laugh's fold beside the eye: a crease that runs from the eye's outer corner out and a little down, with the risen cheek standing under it (F3 laugh: about 10 mm past the corner). It starts 2 mm outside the corner and comes in over fadeEndsMm, so no point of either lid is moved by it",
-     "skinPointsWithinOneWidthOfTheLine": 21,
-     "deepestAtAPointMm": 1.18,
-     "cheekFurthestForwardAtAPointMm": 0.93
+     "what": "the laugh's fold beside the eye: the upper lid's line runs on past the corner, out and a little down, as a crease with the lid's skin standing over it (F3 laugh: about 10 mm past the corner, in both eyes). The line starts where the laugh's lids meet and comes in over fadeEndsMm; the skin within clear of the ball is kept off it afterwards as every lid point is",
+     "skinPointsWithinOneWidthOfTheLine": 16,
+     "deepestAtAPointMm": 1.74,
+     "cheekFurthestForwardAtAPointMm": 0.66
     }
    ]
   },
@@ -1771,17 +1771,17 @@
    "worstStretch": 11.506,
    "worstSqueeze": 0.063,
    "stretch99": 1.49,
-   "squeeze01": 0.605,
-   "stretchedShare": 0.03,
-   "squeezedShare": 0.0398
+   "squeeze01": 0.603,
+   "stretchedShare": 0.0297,
+   "squeezedShare": 0.0395
   },
   "cheekSquintRight": {
    "worstStretch": 9.74,
-   "worstSqueeze": 0.021,
-   "stretch99": 1.476,
-   "squeeze01": 0.601,
-   "stretchedShare": 0.0299,
-   "squeezedShare": 0.0401
+   "worstSqueeze": 0.047,
+   "stretch99": 1.481,
+   "squeeze01": 0.599,
+   "stretchedShare": 0.0294,
+   "squeezedShare": 0.04
   },
   "noseSneerLeft": {
    "worstStretch": 16.894,
