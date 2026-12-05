@@ -513,7 +513,7 @@ The same three lines print on the words unit's own tree at `1b8f9ae1` (checked o
 | `npm run build` | 0 | `dist/` 1,631 files, 157,135,486 bytes (157.14 MB of 400 MB) |
 | `npm run hostcheck -- --strict` | 0 | 14 of 14 lines PASS; first load 2 files, 1,912,266 bytes; until ready 426 files, 30,634,971 bytes, 17.2 s |
 | `npm run parts` | 1 | 0 of 1,836 parts pass: all 1,836 rows read `stand-in` |
-| the whole `npm test` | running since 8:31 PM MT | to be written here |
+| the whole `npm test` | 1 | files 281 passed, 1 failed, 5 skipped (287); tests 2,590 passed, 1 failed, 44 skipped (2,635); 2,962.02 s; `page.contextlost` 80.7, 81.2, 127.1 s |
 
 Largest hosted files: `models/hands/left-hand.film.glb` 9,351,456 bytes; `models/hands/right-hand.film.glb` 8,951,516; `assets/men/sal-head.film.glb` 8,671,736. None is over 9.5 MB.
 
@@ -554,3 +554,46 @@ The whole `npm test` on `cf6bd1b1` has run 16 minutes of about 47; no line of it
 The whole `npm test` on `cf6bd1b1` has run 33 minutes. One line of its log reads failed so far (MEASURED): `tests/hands.gestures.test.ts`, "detects glance angle and distance thresholds accurately for watch.up". That file is the hands unit's (not on the words unit's tree at `1b8f9ae1`); the words' merge changes `watchPose` in `src/hands/poses.ts`, the hands unit's file, which this test reads. To be looked into when the run ends; nothing is changed until then.
 
 The shop's builder mailed at 8:52 PM MT that `7511cb53a53ba9d6ba34844601a983fc3bf4c8f3` on `agent/shop-unit` is whole-test clean on its machine (STATED: 226 files passed, 3 skipped, 2,368 tests passed, 38 skipped, 0 failed, 1,963 s). The round's whole test was already running on `f4a8ab12`: `7511cb53` opens the next round.
+
+### The whole test on `cf6bd1b1`: the one failure (reported 9:22 PM MT; ruled in B430)
+
+`tests/hands.gestures.test.ts` > "detects glance angle and distance thresholds accurately for watch.up": `AssertionError: expected false to be true`, line 577. The file is the hands unit's and is not on the words unit's tree at `1b8f9ae1`. The words' commit changes `watchPose` in `src/hands/poses.ts`: the raised wrist is 0.386 m from the eyes and square to them (0.462 m before). The test turned the wrist 45 degrees about the room's z axis. The facing after that turn (limit `watchFacing` 0.85): 0.749 with the hands' own pose, 0.934 with the words' pose. About the room's x axis: 0.657 and 0.720.
+
+Ten slowest files of that run: `engine.headset` 664.9 s; `page.settier` 388.6; `engine` 342.0; `page.contextlost` 325.7; `talk.siren` 306.9; `men` 228.0; `men.cuts` 214.7; `men.rowswhole` 202.0; `page.seatpress` 138.2; `shop.economy-stress` 115.7.
+
+## Fifth round, from 9:22 PM MT (the lead's note with B421, rulings B430 and B435)
+
+| # | what | commit | conflicts |
+|---|---|---|---|
+| 1 | the shop `7511cb53a53ba9d6ba34844601a983fc3bf4c8f3` in place of `f4a8ab12` (it holds it, and `5c8bb3ab` with its mend) | merge `38e5d628d851ddc19ae590bfe4eb9933b134bab4` | none |
+| 2 | the watch test's axis, way (i) of B430 (1): `tests/hands.gestures.test.ts` line 551, the turn about the room's x axis | `950a12a178570cf741c1eba9853254781dded6d7` (one commit of its own) | |
+| 3 | the words `0188e2e9164351619186b40c5be143c374393be8` (the type mend and the eight commits before it), taken on tsc alone by B435 | merge `f75ff834cd09d093e943a74fc7af24606da83e93` | none |
+
+- Merge 1: outside the shop's folders it brings `src/core/systems.ts` and `tests/talk-system.test.ts`. No other file of this tree finds the game's system by its slot (searched `src`, `tests`, `tools`, `pipeline` for `.slot`; the one other reader is `src/core/engine.ts`, which orders every system by its slot). `npm run sound:played` run: `PLAYED.md` left as it was, sha256 `42074fb7...e8fb`; not edited by hand. Targeted tests after it (`tests/shop. tests/talk tests/engine.test.ts tests/core.`, unit project): 47 files, 602 tests, 0 failed, 363.65 s. (The merge was first made on `cf6bd1b1` as `6a98842d`, a commit that is on no branch; `38e5d628` is the same merge made on top of the notes' commits, the same code tree.)
+- Commit 2: after it `tests/hands.gestures.test.ts` alone: 10 of 10 passed.
+- Merge 3: `npx tsc --noEmit` on `0188e2e9` alone, in the scratch worktree: exit 0. On the joined tree `f75ff834`: exit 0. Kept as before: the ranking card's face casts no shadow; the words' watch pose; commit 2. What it brings after `1b8f9ae1`, by commit:
+
+| commit | what | files outside `pipeline/` and `kit/notes/` |
+|---|---|---|
+| `bd099bad` | captions clear of the men's hands and fans | `src/ui/placer.ts`, `src/ui/system.ts`, `tests/ui.captions.clear.test.ts` |
+| `db3991fc` | opaque caption backing | `src/ui/lettering/lettering.ts`, `src/ui/tuning.ts`, `tests/ui.lettering.test.ts` |
+| `5625f31e` | captions shaded by the lamp | `src/ui/roughbatch.ts`, `src/ui/words3d.ts`, `tests/ui.captions.lighting.test.ts` |
+| `e8839384` | captions slide | `src/ui/placer.ts`, `src/ui/system.ts`, `tests/ui.captions.nojump.test.ts` |
+| `c67d2f2d` | a 6 mm lit body | `src/ui/roughbatch.ts`, `src/ui/words3d.ts`, `tests/ui.captions.lighting.test.ts` |
+| `138147c0` | one plate width | `src/talk/captions.ts`, `src/ui/cards.ts`, `src/ui/placer.ts`, `tests/ui.lettering.test.ts` |
+| `6261bbae` | three portraits from the built heads | `public/assets/ui/portrait-sal.png`, `portrait-vince.png`, `portrait-donnie.png`, `src/ui/words3d.ts`, `tools/render-portraits.mjs`, three tests |
+| `b287e4b2` | the held ranking card | outside the words' folders: `src/hands/grips.ts` (the card gripped in its bottom margin), `src/hands/poses.ts` (`lookPose` takes the kind; the ranking card held lower and tilted 47 degrees), `src/hands/sources/mouse.ts`, `src/scenes/table/kinds.ts` (the ranking card's box 0.1127 m deep becomes 0.1259 m, its colour `0xeee4ce` becomes `0xb6aa92`); and `src/ui/cards.ts`, `src/ui/tuning.ts`, `tests/ui.ranking.held.test.ts` |
+| `0188e2e9` | types | `src/ui/system.ts` and three tests |
+
+Named by builders after this tree was made, not taken: the words' `3b49f911` and `6c47a435` (STATED by `page_perf_join50`: the unlit mesh in one pass, the ranking card's face 2 by 2 on the rough tier; tsc 0; no whole test).
+
+### `npm run parts`, as numbers (B430, 4)
+
+- What the tool reads (`tools/parts.mjs`, lines 5 to 10): a row of `parts/PARTS.json` passes only when (1) its `state` is not `stand-in`, (2) the hash of the files it names differs from its `standInHash` and every file exists, and (3) no call that flags its id as a stand-in is left under `src/`. For (3) the call's text is searched for; whether that line runs is not asked.
+- The register: 1,836 rows, every one with `state: "stand-in"`, `files: []` and `standInHash` `e3b0c442...b855` (the sha256 of nothing). The file has one commit in its history, `f29afa43` (Dec 2, "every part as a stand-in, made by parts/make-parts.mjs"); its sha256 is `52adaa88620e015d1f61868cf12acf23795dec2df55b2eff1a2cbe44135d1bc2` on this tree and on Join 36 alike. No row has been changed by anyone since it was made.
+- By unit on `cf6bd1b1`: sound 783, Sal 398, Donnie 274, Vince 263, shop 38, table 30, hands 27, room 17, code 6: 0 pass in each. 214 stand-in calls under `src/`, every id in the register.
+- `room.walls`: "its state is stand-in" and "flagged as a stand-in in `src/scenes/room/build.ts:212`, `src/scenes/room/shapes.ts:553`".
+- `sal.body`: "its state is stand-in" and "flagged as a stand-in in `src/scenes/sal/parts.ts:63`" (that call is made from the puppet's drawing, `src/scenes/sal/puppet/draw.ts:100`).
+- `table.rail`: "its state is stand-in" and "flagged as a stand-in in `src/scenes/table/draw.ts:516`" (that call is in the branch of `buildTable` taken when no built model is loaded, the `else` of line 481).
+- So each of the three fails on two counts: the register's row was never moved from `stand-in` (no files named, no new hash), and a flag call with its id is still in the source.
+- The same command on Join 36 (`03a7c26caa09192059cf342b2e5f3a7f58200775`, run in the scratch worktree): exit 1, 0 of 1,836 pass, all 1,836 `stand-in`; 202 stand-in calls under `src/`; the same three rows fail with the same two reasons (`build.ts:207` and `shapes.ts:413`; `parts.ts:63`; `draw.ts:159`).
