@@ -312,7 +312,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const engineTicks = Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
     const variantSeconds = def.seconds(args, { unit: ch.unit, variant: v });
     const baseSeconds = def.seconds(args);
-    const holdTicks = variantSeconds > baseSeconds ? Math.max(engineTicks, Math.floor(ticksOf(variantSeconds, ctx) / k) * k) : engineTicks;
+    const squeezed = ticks !== undefined && ticks < ticksOf(baseSeconds, ctx);
+    const holdTicks = !squeezed && variantSeconds > baseSeconds ? Math.max(engineTicks, Math.floor(ticksOf(variantSeconds, ctx) / k) * k) : engineTicks;
     s.actionUntil = T + holdTicks;
     let busyTicks = engineTicks;
     if (ctx.config.game.orderedRowsWhole === true) {
