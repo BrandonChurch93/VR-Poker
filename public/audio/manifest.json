@@ -4290,6 +4290,39 @@
     ]
    }
   },
+  "A6.23": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.23",
+     "seconds": 0.8,
+     "loop": null,
+     "lufs": -19.1,
+     "peakDb": -2.8,
+     "index": 0,
+     "id": "A6.23",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.23.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.02,
+     "to": 0.7
+    },
+    "firstWordAfterSound": 0.14,
+    "words": [
+     {
+      "w": "Bet!",
+      "start": 0.16,
+      "end": 0.56
+     }
+    ]
+   }
+  },
   "A6.27": {
    "kind": "line",
    "pieces": [
@@ -9443,6 +9476,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Let's\" starts at 0.221 s, the file sounds from 0.03 s, 0.191 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A6.23",
+   "id": "A6.23",
+   "piece": "A6.23",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Bet!\" starts at 0.16 s, the file sounds from 0.02 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -31034,6 +31076,77 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Let's\" starts at 0.221 s, the file sounds from 0.03 s, 0.191 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A6.23",
+    "piece": "A6.23",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.23.wav",
+    "gainDb": 0,
+    "seconds": 0.8,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 0.7
+     },
+     "firstWordAfterSound": 0.14,
+     "words": [
+      {
+       "w": "Bet!",
+       "start": 0.16,
+       "end": 0.56
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.23.ogg",
+      "bytes": 7435,
+      "sha256": "718e57673f4be372",
+      "seconds": 0.8,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 38400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.800 s on disk against 0.800 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/opus/voice/A6.23.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.23.mp3",
+      "bytes": 6932,
+      "sha256": "ad34f1230bc5ba6a",
+      "seconds": 0.8,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 38400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.800 s on disk against 0.800 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.3,
+      "timing": "public/audio/mp3/voice/A6.23.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Bet!\" starts at 0.16 s, the file sounds from 0.02 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

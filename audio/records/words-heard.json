@@ -14656,6 +14656,62 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 12:02 AM MT",
    "file": "out/work/sound/note-cuts/peanut.note.laugh3/C6.21.laugh.2.wav"
+  },
+  "f1b26f0fd729d0c8323ca275d69ec576c4bfc0bb9eba7ab11e493c14ff2d2c33:small.en": {
+   "text": "That!",
+   "words": [
+    {
+     "w": "That!",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.473
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:12 AM MT",
+   "file": "audio/voice/source/A6.23.take1.wav"
+  },
+  "f1b26f0fd729d0c8323ca275d69ec576c4bfc0bb9eba7ab11e493c14ff2d2c33:medium.en": {
+   "text": "Bet!",
+   "words": [
+    {
+     "w": "Bet!",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.599
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:12 AM MT",
+   "file": "audio/voice/source/A6.23.take1.wav"
+  },
+  "0beb9661ca687f2def319e6d9181b28bce56506075a1f7dbd850fb1853f66925:small.en": {
+   "text": "That!",
+   "words": [
+    {
+     "w": "That!",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.468
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:13 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.23.take1/A6.23.wav"
+  },
+  "0beb9661ca687f2def319e6d9181b28bce56506075a1f7dbd850fb1853f66925:medium.en": {
+   "text": "Bet!",
+   "words": [
+    {
+     "w": "Bet!",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.612
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:13 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.23.take1/A6.23.wav"
   }
  },
  "rows": {
@@ -18588,6 +18644,63 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 2, 2026, 3:56 AM MT"
+  },
+  "A6.23": {
+   "id": "A6.23",
+   "piece": "rest9",
+   "take": "A6.23.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Bet!",
+   "cut": {
+    "file": "audio/voice/source/A6.23.take1.wav",
+    "start": 0,
+    "end": 0.8
+   },
+   "sha256": "0beb9661ca687f2d",
+   "first": {
+    "model": "small.en",
+    "heard": "That!",
+    "pass": false,
+    "want": [
+     "bet"
+    ],
+    "got": [
+     "that"
+    ],
+    "missing": [
+     "bet"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "that"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Bet!",
+    "pass": true,
+    "want": [
+     "bet"
+    ],
+    "got": [
+     "bet"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 1:13 AM MT"
   }
  }
 }
