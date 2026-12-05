@@ -18,6 +18,7 @@ import type { ManName } from "../src/game/events";
 import { CHARACTERS, MEN } from "../src/scenes/sal/puppet/api";
 import { CUT_MOVE_MOST_SECONDS, frameOf, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "../src/scenes/sal/puppet/pose";
 import { BEFORES_STEPS, cutsForTest } from "../src/scenes/sal/puppet/system";
+import { readTheList } from "../src/sound/testing/listread";
 
 type V = readonly [number, number, number];
 const k = config.clock.tickHz / config.clock.puppetStepHz;
@@ -239,48 +240,74 @@ describe("every cut eased (B237): whole nights of seeds 2, 1987 and 3", () => {
     }
   }, 900_000);
 
-  // THE NIGHT THIS IS READ ON. Until Dec 5, 2026 it was seed 27, Vince, tick 3896 (his sip cut by his own line).
-  // The lead's ruling B520 (2) of that day makes each of Vince's and Donnie's actions last the performance drawn
-  // for it and lets a business of theirs begin only if it can end before their next known action, so on that
-  // night Vince is at rest on tick 3892 and nothing is cut there (MEASURED on the whole test of 4:04 to 4:55 AM
-  // MT: "expected 'idle' to be 'sip'"). The same case is read where it now stands: MEASURED by a sweep of seeds
-  // 1 to 160, 8,000 ticks each, on code commit 72d7d99b: the earliest cut of a sip on the exact puppet step its
-  // own release key fires is Sal's, seed 26, tick 1260 (sip #2, begun on tick 1152, cut by his rest). In those
-  // 160 sweeps no such cut of Vince's or Donnie's was found; on whole nights one of Donnie's is at seed 1987,
-  // tick 52600 (not read here: 52,600 ticks before the case).
-  const CASE = { seed: 26, man: "Sal", tick: 1260 } as const;
-  it(`a cut on the exact puppet step the cut action's own release key fires does not spuriously carry the released thing (CONTRACT.md section K, seed ${CASE.seed} ${CASE.man} tick ${CASE.tick})`, () => {
+  // THE NIGHT THIS IS READ ON IS FOUND HERE, NOT WRITTEN DOWN (the lead's ruling B1080 of Dec 5, 2026; asked by
+  // the joiner at 2:50 PM MT). It was written down twice and fell twice with a change of a performance: seed 27,
+  // Vince, tick 3896 until B520 (2) made Vince's and Donnie's actions last the performance drawn for them; then
+  // seed 26, Sal, tick 1260, until Sal's scene's b5a45067 moved his sip ("expected 'glass' to be null" on the
+  // joiner's batch 474ca190). The case is a cut of a sip on the exact puppet step the sip's own release key
+  // fires: on the puppet step before the sip still held the glass and had not run out, and on the cut's own tick
+  // its keys have let the glass go. The test looks for the first such cut in the openings of the nights below,
+  // WITH THE LIST READ (B810), in this order, and holds section K on it. It fails when none is found, saying
+  // what it searched: then the case is to be built by hand or the list of nights widened.
+  // MEASURED by sweeps of 8,000 ticks a seed, the list read, Dec 5, 2026, 2:54 to 3:00 PM MT, where the first
+  // nights of this list have such a cut (all Sal's, each cut by his rest, `carried` empty):
+  //   156098f8 (agent/rough-bodies alone), seeds 1 to 19: seed 3 tick 1072; seed 4 tick 4944.
+  //   5a41ef15 (156098f8 on the joined ad6669fb, a scratch not for joining), seeds 1 to 15: seed 3 tick 1072.
+  //   ad13e4d7 (that scratch + Sal's scene's b5a45067), seeds 1 to 75: seed 14 tick 2676; seed 16 tick 2676.
+  //   5ce781ce (that scratch + Sal's scene's 34a1a580), seeds 1 to 18: seed 16 tick 2676 (seed 14: none).
+  // With silent lengths the nights are other nights (seed 26 tick 1260 on 5a41ef15; none on ad13e4d7 in seed 26).
+  const SEARCH = { seeds: [16, 3, 14, 26, 4, 1], ticks: 5000 } as const;
+  interface Found { seed: number; man: ManName; tick: number; prevSlice: ManState; now: ManState; glassMm: number }
+  const findTheCase = (): { found: Found | null; stepped: number } => {
     cutsForTest.eased = true;
-    const before = CASE.tick - k;
-    const night = startNight({ preset: "night.first", seed: CASE.seed, mode: "capture", autoplay: true });
-    let prevSlice: ManState | null = null;
-    let prevGlass: V | null = null;
-    while ((night.engine.world as World).tick < CASE.tick) {
-      night.engine.step(1);
-      const w = night.engine.world as World;
-      if (w.tick === before) {
-        prevSlice = { ...w.men[CASE.man] };
-        prevGlass = placesOf(CASE.man, w).p.glass;
+    let stepped = 0;
+    for (const seed of SEARCH.seeds) {
+      const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const prev = {} as Record<ManName, { slice: ManState; glass: V }>;
+      for (let n = 0; n < SEARCH.ticks; n++) {
+        night.engine.step(1);
+        stepped++;
+        const w = night.engine.world as World;
+        if (w.game.over) break;
+        if (w.tick % k !== 0) continue;
+        for (const man of MEN) {
+          const s = w.men[man];
+          const p = prev[man];
+          if (p && s.cut && s.cutOf?.action === "sip" && s.actionSince === w.tick && p.slice.action === "sip" && p.slice.actionUntil > w.tick) {
+            const heldBefore = toldAt(p.slice, w.tick - k, CHARACTERS[man], config).holdR;
+            const heldAtTheCut = toldAt(p.slice, w.tick, CHARACTERS[man], config).holdR;
+            if (heldBefore === "glass" && heldAtTheCut === null) {
+              return { found: { seed, man, tick: w.tick, prevSlice: p.slice, now: { ...s }, glassMm: mm(placesOf(man, w).p.glass, p.glass) }, stepped };
+            }
+          }
+          prev[man] = { slice: { ...s }, glass: placesOf(man, w).p.glass };
+        }
       }
     }
-    const w = night.engine.world as World;
-    const s = w.men[CASE.man];
-    expect(w.tick).toBe(CASE.tick);
-    expect(prevSlice).not.toBeNull();
+    return { found: null, stepped };
+  };
+  it("a cut on the exact puppet step the cut action's own release key fires does not spuriously carry the released thing (CONTRACT.md section K; the case found by a search of the nights' openings, the list read)", async () => {
+    const list = await readTheList();
+    console.log(list.said);
+    const { found, stepped } = findTheCase();
+    const searched = `seeds ${SEARCH.seeds.join(", ")}, the first ${SEARCH.ticks} ticks of each, ${list.timed}`;
+    expect(found, `no cut of a sip on its own release key's puppet step in ${searched} (${stepped} ticks stepped): build the case by hand or widen the list`).not.toBeNull();
+    const c = found!;
+    const before = c.tick - k;
     // On the puppet step before, his sip still held the glass, and it had not run out.
-    expect(prevSlice!.action).toBe("sip");
-    expect(prevSlice!.actionUntil).toBeGreaterThan(CASE.tick);
-    expect(toldAt(prevSlice!, before, CHARACTERS[CASE.man], config).holdR).toBe("glass");
+    expect(c.prevSlice.action).toBe("sip");
+    expect(c.prevSlice.actionUntil).toBeGreaterThan(c.tick);
+    expect(toldAt(c.prevSlice, before, CHARACTERS[c.man], config).holdR).toBe("glass");
     // On the cut's own tick the sip's release key has already released the glass (holdR: null).
-    expect(toldAt(prevSlice!, CASE.tick, CHARACTERS[CASE.man], config).holdR).toBeNull();
-    // The sip is cut to his rest on that tick: cut is true, cutOf is sip, and carried is empty.
-    expect(s.cut).toBe(true);
-    expect(s.cutOf?.action).toBe("sip");
-    expect(s.action).toBe("idle");
-    expect(s.carried).toEqual([]);
+    expect(toldAt(c.prevSlice, c.tick, CHARACTERS[c.man], config).holdR).toBeNull();
+    // The sip is cut on that tick: cut is true, cutOf is the sip, and the glass is not carried.
+    expect(c.now.cut).toBe(true);
+    expect(c.now.cutOf?.action).toBe("sip");
+    expect(c.now.cutOf?.since).toBe(c.prevSlice.actionSince);
+    expect(c.now.actionSince).toBe(c.tick);
+    expect(c.now.carried.filter((x) => x.what === "glass"), `seed ${c.seed}, ${c.man}, tick ${c.tick}: the glass among the carried things`).toEqual([]);
     // The glass moves only the normal release offset from his hand on the step before to its own place, not a teleport.
-    const nowGlass = placesOf(CASE.man, w).p.glass;
-    console.log(`MEASURED seed ${CASE.seed}, ${CASE.man}, tick ${CASE.tick}: the glass moves ${mm(nowGlass, prevGlass!).toFixed(1)} mm in that puppet step`);
-    expect(mm(nowGlass, prevGlass!)).toBeLessThan(60);
+    console.log(`MEASURED (${searched}; ${stepped} ticks stepped to the first case): seed ${c.seed}, ${c.man}, tick ${c.tick}: sip #${c.prevSlice.variant} begun on tick ${c.prevSlice.actionSince}, cut to ${c.now.action}; carried ${JSON.stringify(c.now.carried)}; the glass moves ${c.glassMm.toFixed(1)} mm in that puppet step`);
+    expect(c.glassMm).toBeLessThan(60);
   });
 });
