@@ -1,0 +1,6 @@
+/tmp/b586/film_after/shop_seat_film.png  439.4 s  commit 39d73ab8cb3325f030e7d8184144b11049b79f16
+/tmp/b586/film_after/shop_card_3x_film.png  310.4 s  commit 39d73ab8cb3325f030e7d8184144b11049b79f16
+the card's middle at 0.0550, 0.7414, 0.2900; size 0.1900 x 0.0016 x 0.1250 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow true
+  meshes under shop.scene: 1, seen 1
+EXIT 0
