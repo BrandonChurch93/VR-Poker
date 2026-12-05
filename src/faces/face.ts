@@ -13,6 +13,9 @@ import type { Face, FaceInput } from "./types";
 
 const RAD = Math.PI / 180;
 const LID_OF_THE_LINE = /^eye(Blink|Squint|Wide)/;
+/** Downward head pitch (rad, positive = down) carries the upper lids down with the dip, clamped so it never shuts the eye. */
+const PITCH_LID_PER_RAD = 1.1;
+const PITCH_LID_MAX = 0.35;
 
 export const faceAt = (input: FaceInput): Face => {
   const { man, world, config: c } = input;
@@ -60,17 +63,6 @@ export const faceAt = (input: FaceInput): Face => {
     if (isEyeLook(name)) v = eyeLook[name] ?? 0;
     shapes[name] = v;
   }
-  // Lids. A blink always goes through, and a wide eye gives way to it.
-  for (const [name, shut] of [["eyeBlinkLeft", numbers.blinkShutAt.left], ["eyeBlinkRight", numbers.blinkShutAt.right]] as const) {
-    if (name in shapes) shapes[name] = Math.max(shapes[name]!, blink * shut);
-  }
-  for (const name of ["eyeWideLeft", "eyeWideRight"]) if (name in shapes) shapes[name] = shapes[name]! * (1 - blink);
-  // Kept inside what the face can do.
-  for (const name of names) {
-    const v = shapes[name]!;
-    shapes[name] = v > top ? top : v > 0 ? v : 0;
-  }
-
   // The head: where the look aims it, the listening, the laugh shake, and the line's nods.
   let pitch = look.head.pitch + headPitch;
   const accentsOf = line.file && (line.state === "playing" || line.state === "over") ? line.file : null;
@@ -81,6 +73,20 @@ export const faceAt = (input: FaceInput): Face => {
       else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
     }
   }
+  const pitchLid = pitch > 0 ? Math.min(PITCH_LID_MAX, pitch * PITCH_LID_PER_RAD) : 0;
+
+  // Lids. A blink always goes through, downward head pitch carries the upper lids with the dip (combined by the largest with blinks and laugh lids), and a wide eye gives way to a blink.
+  const lidFloor = Math.max(blink, pitchLid);
+  for (const [name, shut] of [["eyeBlinkLeft", numbers.blinkShutAt.left], ["eyeBlinkRight", numbers.blinkShutAt.right]] as const) {
+    if (name in shapes) shapes[name] = Math.max(shapes[name]!, lidFloor * shut);
+  }
+  for (const name of ["eyeWideLeft", "eyeWideRight"]) if (name in shapes) shapes[name] = shapes[name]! * (1 - blink);
+  // Kept inside what the face can do.
+  for (const name of names) {
+    const v = shapes[name]!;
+    shapes[name] = v > top ? top : v > 0 ? v : 0;
+  }
+
   const laughLine = line.file ?? input.performance ?? input.lastPerformance ?? null;
   const breath = breathAt(world, man, tick, c, laughLine);
 
