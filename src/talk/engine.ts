@@ -123,6 +123,18 @@ interface Play {
   ahead: boolean;
   /** An exchange on a buy: what is left unsaid of it is dropped for the night once an answer that goes ahead has started in front of it. */
   givesWay?: boolean;
+  /** An answer to a thing used or done with the hands: the words on a buy give way to it (Fire.overtakes). */
+  overtakes?: boolean;
+  /** The thing of the menu a buy or a use is of (Fire.thing). */
+  thing?: string;
+  /** The event of the shop that set it off (Fire.event). */
+  event?: string;
+  /**
+   * A moment of level 2 whose first line lands "cuts in" (kit/11-TALK.md, section 4, the last line under
+   * Interruption; the lead's ruling B394, point 3): it goes before every other waiting moment of its level, so
+   * its first line starts as the line being said ends, and what is unsaid of the exchange it cut into is dropped.
+   */
+  cutsIn: boolean;
   /** A paused story whose hand ended: it waits for the next shuffle (D3.m04, then D3.m03). */
   held: boolean;
   /** Its first line does not start before this tick (D1.m15: its own wait after the siren's fall). */
@@ -255,8 +267,10 @@ export const createTalk = (options: TalkOptions): Talk => {
   let bags = new Map<string, string[]>();
   let startedTonight = new Set<string>();
   let heardTonight = new Set<string>();
+  /** The moments cut tonight by an answer or by a line that cut in: not finished and not started again this night. */
+  let cutTonight = new Set<string>();
   let lastLine: string | null = null;
-  let lastStart: { tick: number; cause: number } | null = null;
+  let lastStart: { tick: number; cause: number; play: Play | null } | null = null;
   let quietFrom = 0;
   let lastFillerMan: Man | null = null;
   let armed = new Map<string, number>(); // name -> the last hand it holds for
@@ -297,6 +311,7 @@ export const createTalk = (options: TalkOptions): Talk => {
     bags = new Map();
     startedTonight = new Set();
     heardTonight = new Set();
+    cutTonight = new Set();
     lastLine = null;
     lastStart = null;
     quietFrom = now;
@@ -519,6 +534,10 @@ export const createTalk = (options: TalkOptions): Talk => {
   /** A moment is set off: choose its lines now and put them in the one queue. */
   const raise = (row: TriggerRow, fire: Fire, cause: number, why: string): Play | null => {
     const m = MOMENT.get(row.moment) as Moment;
+    if (cutTonight.has(m.id)) {
+      note(m.id, "not said: it was cut earlier tonight, and an exchange that is cut is not started again that night");
+      return null;
+    }
     if (!needsTrue(m.needs)) {
       note(m.id, `not said: its conditions are not true (${m.needs.join(", ")})`);
       return null;
@@ -570,12 +589,21 @@ export const createTalk = (options: TalkOptions): Talk => {
       keepUntilHand: fire.keepUntilHand ?? 0,
       ahead: !!fire.ahead,
       held: false,
+      cutsIn: level === 2 && items[0].mode === "cuts" && !items[0].actOnly,
       ...(fire.givesWay ? { givesWay: true } : {}),
+      ...(fire.overtakes ? { overtakes: true } : {}),
+      ...(fire.thing ? { thing: fire.thing } : {}),
+      ...(fire.event ? { event: fire.event } : {}),
     };
     queue.push(play);
     return play;
   };
 
+  /** An exchange that is cut is dropped for the night: it is not finished and not started again that night. */
+  const cut = (play: Play, why: string) => {
+    cutTonight.add(play.moment.id);
+    drop(play, why);
+  };
   const drop = (play: Play, why: string) => {
     const i = queue.indexOf(play);
     if (i >= 0) queue.splice(i, 1);
@@ -640,8 +668,11 @@ export const createTalk = (options: TalkOptions): Talk => {
     saidTonight.add(item.lineId);
     saidAt.set(item.lineId, now);
     if (row.kind === "line") lastLine = item.lineId;
+    /** The play whose line had the floor last, before this one. */
+    const before = lastStart?.play ?? null;
+    const firstOfIt = !play.started;
     if (!under) {
-      lastStart = { tick: now, cause: play.cause };
+      lastStart = { tick: now, cause: play.cause, play };
       play.lastStart = now;
       play.lastEnd = end;
     }
@@ -669,15 +700,25 @@ export const createTalk = (options: TalkOptions): Talk => {
         if (other.kind === "story") pause(other);
         else drop(other, "cut by a line of level 1 or 2 and dropped for the night");
       }
-    // A line of an answer that goes ahead has the floor now. An exchange on a buy that had started, and has
-    // lines not yet said, is dropped for the night by the same rule: it is not
-    // finished and not started again that night (the lead's ruling B369). No line is stopped by this: the answer
-    // waited for the line that was being said to end, as any line of its level does.
-    if (!under && play.ahead)
+    // A line of an answer to a thing used or done with the hands has the floor now. An exchange on a buy that
+    // had started, and has lines not yet said, is dropped for the night by the same rule: it is not finished and
+    // not started again that night (the lead's ruling B369). The words on a buy that have not started are dropped
+    // unsaid only when the answer is to a use of the very thing bought: the thing was used before the remark on
+    // buying it was said (the lead's ruling B394, point 2 (1)); for any other answer they are said whole after it.
+    // No line is stopped by this: the answer waited for the line that was being said to end.
+    if (!under && play.overtakes)
       for (const other of [...queue]) {
-        if (other === play || !other.givesWay || !other.started || other.level !== play.level) continue;
-        drop(other, `an answer to what the player did (${play.moment.id}) went ahead of the rest of it: dropped for the night`);
+        if (other === play || !other.givesWay || other.level !== play.level) continue;
+        if (other.started) cut(other, `an answer to what the player did (${play.moment.id}) went ahead of the rest of it: dropped for the night`);
+        else if (other.thing && other.thing === play.thing) cut(other, `the thing was used before the words on buying it were said (${play.moment.id} answers the use): dropped unsaid for the night`);
       }
+    // The first line of a moment that cut in has the floor now. What is unsaid of the exchange of its level whose
+    // line was said last is dropped for the night, as an exchange that is cut is (the lead's ruling B394, point 3
+    // (c)). One exception: the exchange on a use is not dropped by a man's own answer to that same use, and is
+    // said on after it (point 2 (c)). A story is of level 3: it pauses and goes on by rule 9, in the loop above.
+    if (!under && play.cutsIn && firstOfIt && before && before !== play && before.started && before.level === play.level && queue.includes(before)) {
+      if (!(before.event && play.event && play.event.startsWith(`${before.event}.`))) cut(before, `cut into by ${play.moment.id}, whose first line lands "cuts in": what was not yet said of it is dropped for the night`);
+    }
   };
 
   // ---- one line on request ------------------------------------------------------------------
@@ -713,7 +754,7 @@ export const createTalk = (options: TalkOptions): Talk => {
     const entry = MOMENT_OF_ENTRY.get(a.lineId)?.entries.find((e) => e.id === a.lineId);
     const loaded = ready(a.lineId);
     const end = now + lengthTicks(a.lineId, !loaded);
-    const play: Play = { seq: -1, moment: ASKED_MOMENT, level: 1, cause: a.cause, raised: a.raised, items: [], idx: 0, started: true, lastStart: now, lastEnd: end, kind: "plain", paused: false, pausedHand: 0, resumes: 0, reason: ASKED_WHY, keepUntilHand: 0, ahead: true, held: false };
+    const play: Play = { seq: -1, moment: ASKED_MOMENT, level: 1, cause: a.cause, raised: a.raised, items: [], idx: 0, started: true, lastStart: now, lastEnd: end, kind: "plain", paused: false, pausedHand: 0, resumes: 0, reason: ASKED_WHY, keepUntilHand: 0, ahead: true, held: false, cutsIn: false };
     speaking.push({ lineId: a.lineId, speaker: row.speaker as Man, start: now, end, level: 1, play, under: false, cut: false, nudged: false });
     out.push({
       what: row.kind === "line" ? "line" : row.kind === "cue" ? "cue" : "sound",
@@ -731,7 +772,7 @@ export const createTalk = (options: TalkOptions): Talk => {
       asked: true,
       ...(loaded ? {} : { notLoaded: true as const }),
     });
-    lastStart = { tick: now, cause: a.cause };
+    lastStart = { tick: now, cause: a.cause, play: null };
     quietFrom = Math.max(quietFrom, end);
   };
   const sayLine = (lineId: string, tick = now): { ok: boolean; said: Said[] } => {
@@ -814,7 +855,25 @@ export const createTalk = (options: TalkOptions): Talk => {
   const tryStart = () => {
     for (let guard = 0; guard < 64; guard++) {
       let head: Play | null = null;
-      const goesFirst = (a: Play, b: Play) => (a.level !== b.level ? a.level < b.level : a.ahead !== b.ahead ? a.ahead : a.seq < b.seq);
+      // Within a level: a moment whose first line cuts in and has not started, then an answer that goes ahead,
+      // then the rest; each in the order set off. A moment holds the first place for its first line only. Once
+      // that has started it is an exchange being said: the next first line that cuts in goes before the rest
+      // of it; among the others of its own place it is finished first, the one that started a line last before
+      // the one it cut into. (The words on a buy are not finished first: they give way, the lead's ruling B369.)
+      // One case where two rulings meet (B394, points 2 (1) and 3 (a)): the words on a buy whose first line cuts
+      // in (the boombox's, G3.m16) have not started, and an answer to a use of the very thing bought waits. The
+      // thing was used before the remark on buying it was said: the answer keeps its place, and the words on the
+      // buy, which that answer drops unsaid as it starts, do not go in front of it.
+      const usedFirst = (p: Play) => !!p.givesWay && !p.started && queue.some((o) => o !== p && !!o.overtakes && o.level === p.level && !!o.thing && o.thing === p.thing);
+      const place = (p: Play) => (p.cutsIn && !p.started && !usedFirst(p) ? 0 : p.ahead ? 1 : 2);
+      const beingSaid = (p: Play) => p.cutsIn && p.started && !p.givesWay;
+      const goesFirst = (a: Play, b: Play) => {
+        if (a.level !== b.level) return a.level < b.level;
+        if (place(a) !== place(b)) return place(a) < place(b);
+        if (beingSaid(a) !== beingSaid(b)) return beingSaid(a);
+        if (beingSaid(a) && a.lastStart !== b.lastStart) return a.lastStart > b.lastStart;
+        return a.seq < b.seq;
+      };
       for (const p of queue) {
         if (p.held) continue;
         // The men are quiet while a siren passes (kit/addenda/014, section 3.4): the start of every line of

@@ -244,6 +244,40 @@ all 98 is `pipeline/look/bench/shop_pass37/late.md`. Beside `f4a8ab12` (`shop_pa
   systems of its slot: `5c8bb3ab` had the same tick.
 - No answer's first line changed, and no answer starts earlier.
 
+## The order of what is said, as the engine keeps it (B394, points 2 and 3; B407, point 3)
+
+Kept by `src/talk/engine.ts` and `src/talk/triggers.ts`, with a test for each in `tests/talk.cutsin.test.ts` and
+`tests/talk.ahead.test.ts`. A line of level 1 goes first and is never cut; no line of level 1 or 2 that is being
+said is ever stopped; one voice at a time; `talk.betweenCausesSeconds` holds between two causes. Within level 2
+the next line to start is, in this order: (1) the first line of a moment whose first entry lands "cuts in" and
+has not started, so it starts as the line being said ends, before the next entry of the exchange being said and
+before every other waiting moment of level 2, whether that one goes ahead or not; two such keep the order they
+were set off in; (2) an answer that goes ahead (`use.*`, `hands.*`, `buy.short`, `temper.*`); (3) the rest. Within (2) and
+within (3) the order is the order set off, but an exchange whose first line cut in and has been said is finished
+before another of its place starts; of two such, the one that started a line last. When the first line of a moment that cut in starts, what is unsaid of the
+level 2 exchange whose line was said last is dropped for the night ("not finished and not started again that
+night", kit/11) in every case but two, in which it is said afterwards: a story, which pauses and resumes by
+rule 9; and the exchange on a use that a man's own answer to that same use cut into (Donnie's G4.m07 into
+G4.m04: G4.05, G4.10, G4.11, G4.06, G4.07). Sal's and Vince's own answers to the hairspray's fire (G4.m05,
+G4.m06) do not land "cuts in": they wait for G4.m04 to end, late by the writing. The words on a buy
+(`buy.<thing>`): once started, what is unsaid of them is dropped for the night by any answer to a `use.*` or
+`hands.*`; not yet started, they are dropped unsaid for the night only by an answer to a `use.*` of the same
+thing, and are said whole after any other answer. `buy.again`, `buy.short` and `buy.card` name no thing and are
+never dropped so. `buy.short` goes ahead, drops nothing and stops nothing. A `temper.*` goes ahead and is said
+after the answer to the event that raised it. Level 1 and level 3 are as they were: the cut-in place is level 2
+only. Lines of level 3 and 4 are stopped as before.
+
+One more case, kept by `usedFirst` in `tryStart`: where an answer to a use of the very thing bought is waiting,
+the unstarted words on that buy that land "cuts in" do not take the cut-in place in front of it; the answer to
+the use goes first and, by the rule above, those words are then dropped unsaid for the night (the boombox:
+`use.boombox.stop` before `buy.boombox`).
+
+What moved Sal's G3.13 (the words on the camera) from tick 650 to 772 in the night of `temper.vince.3`: MEASURED
+by a list of every line of that night on `7511cb53` and on this commit. `temper.vince.2` is raised at tick 561
+with the second slap. Before, its line H2.04 ("Last time.") waited behind G3.13, G3.15 and A1.10 and started at
+1148; now a `temper.*` goes ahead, so H2.04 is said at 682 to 754 and G3.13 starts at 772, after it. Nothing
+else in that night moved it.
+
 ## A first line that lands "cuts in", outside the shop's moments (B369, point 5): MEASURED, nothing changed
 
 The same is seen outside the shop. One example, with the talk's bench (`createBench`, seed 3, a second night,
