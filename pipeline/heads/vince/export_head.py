@@ -87,13 +87,13 @@ def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None, c
     return m
 
 
-def ball(r, rings, cols=24):
+def ball(r, rings, cols=24, out_sign=0.0):
     V, P, M = [], [], []
     ia, pa = math.radians(GEO["eye"]["irisHalfAngleDeg"]), math.radians(GEO["eye"]["pupilHalfAngleDeg"])
     ca, cb = ia + math.radians(GEO["eye"]["corneaPastIrisDeg"]), GEO["eye"]["corneaBulgeM"]
     th_all = [0.0, pa * 0.5, pa, pa + (ia - pa) * 0.5, ia, ca] + [ca + (math.pi - ca) * (i + 1) / rings for i in range(rings)]
     for th in th_all:                              # pole on -Y: the way he looks
-        rr = r + (cb * math.cos(0.5 * math.pi * th / ca) ** 2 if th < ca else 0.0)        # the clear dome over the iris (finish_head.py cornea)
+        rr = r + (cb * math.cos(0.5 * math.pi * th / ca) ** GEO["eye"].get("corneaPower", 2.0) if th < ca else 0.0)        # the clear dome over the iris (finish_head.py cornea)
         for j in range(cols):
             ph = 2 * math.pi * j / cols
             V.append((rr * math.sin(th) * math.cos(ph), -rr * math.cos(th), rr * math.sin(th) * math.sin(ph)))
@@ -108,6 +108,9 @@ def ball(r, rings, cols=24):
     # the iris. It is built turned, so the node's own turn at rest stays nought and the page's turns (src/faces) add to it.
     up = math.radians(GEO["eye"].get("restUpDeg", 0.0))
     V = [(x, y * math.cos(up) + z * math.sin(up), -y * math.sin(up) + z * math.cos(up)) for x, y, z in V]
+    # and turned out a little (eyes.towardNoseM, finish_head.py): the ball's middle stands nearer the nose, the iris where it was
+    t = out_sign * math.radians(GEO["eye"].get("restOutDeg", 0.0))
+    V = [(x * math.cos(t) - y * math.sin(t), x * math.sin(t) + y * math.cos(t), z) for x, y, z in V]
     return V, P, M
 
 
@@ -152,7 +155,7 @@ def build_objects(H, names, ball_rings=10):
     em = [clay("clay_eye", GEO["colours"]["eye"], rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"]),
           clay("clay_iris", GEO["colours"]["iris"], rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"])]
     for side, e in GEO["eyes"].items():
-        V, P, M = ball(e["r"], ball_rings)
+        V, P, M = ball(e["r"], ball_rings, out_sign=1.0 if side == "L" else -1.0)
         ob = new_object("eyeball_" + side, V, P, em, M)
         ob.location = e["c"]; ob.parent = head
         objs["eyeball_" + side] = ob
@@ -560,6 +563,8 @@ def through_faces(H):
 # ---------------------------------------------------------------- pictures
 GROUND = json.load(open(os.path.join(HERE, "vince.json")))["proofs"]["groundRgb"]
 LAMP = json.load(open(os.path.join(HERE, "vince.json")))["proofs"]["lamp"]
+# for a pair against P2 only (B415): the lamp's share of its watts in a view from the side, set by measure_light_side.py
+LAMP_SIDE = json.load(open(os.path.join(HERE, "vince.json")))["proofs"].get("lampSide", {"wattsShare": 1.0})
 
 
 def lin8(c):
@@ -588,7 +593,7 @@ def studio(samples):
     nt.links.new(mix.outputs[0], nt.nodes["World Output"].inputs["Surface"])
     sc.world = w
     L = bpy.data.lights.new("key", "AREA")
-    L.energy, L.size = LAMP["watts"], LAMP["sizeM"]
+    L.energy, L.size = LAMP["watts"], LAMP["sizeM"]; L["fullWatts"] = LAMP["watts"]
     lo = bpy.data.objects.new("key", L)
     lo.location = tuple(LAMP["atM"])
     sc.collection.objects.link(lo)
@@ -611,7 +616,7 @@ def studio(samples):
         for name, size, watts, at, diffuse, glossy in (("key_eyes_lit", LAMP["sizeM"], LAMP["watts"], LAMP["atM"], True, False),
                                                        ("key_eyes_mirrored", LAMP["mirrorSizeM"], LAMP["watts"] * LAMP["mirrorGain"] * (LAMP["mirrorSizeM"] / LAMP["sizeM"]) ** 2, LAMP["mirrorAtM"], False, True)):
             L2 = bpy.data.lights.new(name, "AREA")
-            L2.energy, L2.size, L2.shape = watts, size, "DISK"
+            L2.energy, L2.size, L2.shape = watts, size, "DISK"; L2["fullWatts"] = watts
             o2 = bpy.data.objects.new(name, L2)
             o2.location = tuple(at)
             o2.rotation_euler = (Vector((0, 0, -0.03)) - o2.location).to_track_quat("-Z", "Y").to_euler()
@@ -734,13 +739,17 @@ def main():
         if only and name not in only:
             continue
         pose(H, objs, weights)
+        share = LAMP_SIDE["wattsShare"] if view == "side" else 1.0
+        for L_ in bpy.data.lights:
+            if L_.name.startswith("key"):
+                L_.energy = L_.get("fullWatts", L_.energy) * share if "fullWatts" in L_ else L_.energy
         c, h, d = views[view]
         S = (920, 920)
         if name in framed:
             S, c, h = framed[name]
         shoot(cam, os.path.join(out, name + ".png"), c, h, S, d)
         rec["views"][name] = {"view": view, "centreM": list(c), "heightM": h, "direction": list(d), "weights": weights, "size": list(S),
-                              "eyeLineRow": S[1] / 2 + c[2] / (h / S[1]), "samples": samples}
+                              "eyeLineRow": S[1] / 2 + c[2] / (h / S[1]), "samples": samples, "lampWattsShare": share}
         lap("shot " + name)
     json.dump(rec, open(os.path.join(out, "shots.json"), "w"), indent=1)
 

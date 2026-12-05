@@ -135,6 +135,10 @@ eyes = {}
 for side, name in (("L", "eye_L"), ("R", "eye_R")):
     P = V[part == name]
     cx = float((P[:, 0].min() + P[:, 0].max()) / 2)
+    # the ball's middle stands eyes.towardNoseM nearer the nose than the template's, and the ball is built turned out by
+    # the angle that leaves the iris where it was from the front (export_head.py ball): the outer corner then lies
+    # farther round the ball's side, so deeper, which shows from the side only
+    cx -= math.copysign(E.get("towardNoseM", 0.0), cx)
     front = float(P[:, 1].min())
     # the ball is set so that the lids lie on it: for the skin in front of the eye, the depth at which a ball of this
     # radius would just touch each point; the ball takes the depth that E["lidShare"] of them are inside of
@@ -269,15 +273,28 @@ AHEAD = np.array([0.0, -1.0, 0.0])
 TURN = LOOK["eyeTurnDegrees"]
 
 
+# the ball is built turned out by the angle that leaves the iris where it was when its middle went towardNoseM nearer
+# the nose, less eyes.restOutLessDeg (read off the front pair)
+REST_OUT_DEG = math.degrees(math.asin(E.get("towardNoseM", 0.0) / E["radiusM"])) - E.get("restOutLessDeg", 0.0)
+
+
 def gaze_of(k):
-    """the way each eye looks when shape k is at 1: an eyeLook shape turns its own eye as the page does (src/faces)."""
-    g = {"L": AHEAD, "R": AHEAD}
+    """the way each eye looks when shape k is at 1: an eyeLook shape turns its own eye as the page does (src/faces). The
+    ball is built looking restUpDeg up (export_head.py ball), and the page's turn comes on top of that."""
+    up = math.radians(E.get("restUpDeg", 0.0))
+
+    def way_of(pitch, yaw):
+        return np.array([math.cos(pitch) * math.sin(yaw), -math.cos(pitch) * math.cos(yaw), -math.sin(pitch)])
+
+    out = math.radians(REST_OUT_DEG)
+    rest = {"L": out, "R": -out}
+    g = {"L": way_of(-up, rest["L"]), "R": way_of(-up, rest["R"])}
     if k and k.startswith("eyeLook"):
         side = "L" if k.endswith("Left") else "R"
         way = k[len("eyeLook"):-len("Left" if side == "L" else "Right")]
         pitch = math.radians({"Down": TURN["down"], "Up": -TURN["up"]}.get(way, 0.0))
         yaw = math.radians((1.0 if side == "L" else -1.0) * {"Out": TURN["out"], "In": -TURN["in"]}.get(way, 0.0))
-        g[side] = np.array([math.cos(pitch) * math.sin(yaw), -math.cos(pitch) * math.cos(yaw), -math.sin(pitch)])
+        g[side] = way_of(pitch - up, yaw + rest[side])
     return g
 
 
@@ -285,7 +302,7 @@ def cornea(dh, g):
     """how far the ball's clear dome over the iris stands off the ball along the unit rays dh, when the eye looks along g."""
     ang = np.arccos(np.clip(dh @ g, -1.0, 1.0))
     lim = math.radians(E["irisHalfAngleDeg"] + E["corneaPastIrisDeg"])
-    return np.where(ang < lim, E["corneaBulgeM"] * np.cos(0.5 * math.pi * ang / lim) ** 2, 0.0)
+    return np.where(ang < lim, E["corneaBulgeM"] * np.cos(0.5 * math.pi * np.minimum(ang, lim) / lim) ** E.get("corneaPower", 2.0), 0.0)
 
 
 def clear_balls(P, k=None):
@@ -1489,7 +1506,7 @@ np.savez_compressed(os.path.join(OUT, "head.npz"), verts=allV, part=allpart.asty
                     polys=np.array([tuple(p) + (-1,) * (4 - len(p)) for p in allpolys]),
                     **{"shape_" + k: v.astype(np.float32) for k, v in allshapes.items()})
 GEO = {"names": NAMES, "eyes": {s: {"c": [float(x) for x in e["c"]], "r": e["r"]} for s, e in eyes.items()},
-       "eye": {k: E[k] for k in ("irisHalfAngleDeg", "pupilHalfAngleDeg", "corneaBulgeM", "corneaPastIrisDeg", "restUpDeg", "wet")},
+       "eye": {k: E[k] for k in ("irisHalfAngleDeg", "pupilHalfAngleDeg", "corneaBulgeM", "corneaPastIrisDeg", "restUpDeg", "wet")} | {"restOutDeg": REST_OUT_DEG, "corneaPower": E.get("corneaPower", 2.0)},
        "colours": {k: [float(x) for x in v] for k, v in COL.items()},
        "toothpick": {"a0": [float(x) for x in a0], "axis": [float(x) for x in axis], "lengthM": TP["lengthM"], "insideM": TP["insideM"], "radiusM": TP["radiusM"], "sides": TP["sides"],
                      "ride": {k: [float(x) for x in v] for k, v in ride.items() if np.linalg.norm(v) > 1e-5}},
