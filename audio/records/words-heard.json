@@ -21700,6 +21700,94 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 3:26 AM MT",
    "file": "out/work/sound/rest-cuts/A10.30.take1/A10.30.wav"
+  },
+  "56ebbe4b14fcf13b70110d59780ca602e43bd9f62ba27594c5fcbd79a5c70579:small.en": {
+   "text": "Trips! I got trips! Look! Trips!",
+   "words": [
+    {
+     "w": "Trips!",
+     "start": 0,
+     "end": 1.06,
+     "p": 0.718
+    },
+    {
+     "w": "I",
+     "start": 1.48,
+     "end": 1.5,
+     "p": 0.968
+    },
+    {
+     "w": "got",
+     "start": 1.5,
+     "end": 1.66,
+     "p": 0.949
+    },
+    {
+     "w": "trips!",
+     "start": 1.66,
+     "end": 1.98,
+     "p": 0.839
+    },
+    {
+     "w": "Look!",
+     "start": 2.38,
+     "end": 2.38,
+     "p": 0.9
+    },
+    {
+     "w": "Trips!",
+     "start": 2.82,
+     "end": 3.1,
+     "p": 0.965
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:26 AM MT",
+   "file": "audio/voice/source/A9.24.take1.wav"
+  },
+  "dac1bee4cc05e45070e7ec754420dd36c64402fdab77990adaf332295b95fbe3:small.en": {
+   "text": "Trips! I got trips! Look! Trips!",
+   "words": [
+    {
+     "w": "Trips!",
+     "start": 0,
+     "end": 1.04,
+     "p": 0.713
+    },
+    {
+     "w": "I",
+     "start": 1.42,
+     "end": 1.48,
+     "p": 0.974
+    },
+    {
+     "w": "got",
+     "start": 1.48,
+     "end": 1.64,
+     "p": 0.948
+    },
+    {
+     "w": "trips!",
+     "start": 1.64,
+     "end": 1.94,
+     "p": 0.86
+    },
+    {
+     "w": "Look!",
+     "start": 2.34,
+     "end": 2.34,
+     "p": 0.929
+    },
+    {
+     "w": "Trips!",
+     "start": 2.8,
+     "end": 3.06,
+     "p": 0.962
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:26 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.24.take1/A9.24.wav"
   }
  },
  "rows": {
@@ -29798,6 +29886,54 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:24 AM MT"
+  },
+  "A9.24": {
+   "id": "A9.24",
+   "piece": "rest9",
+   "take": "A9.24.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Trips! I got trips, look, trips!",
+   "cut": {
+    "file": "audio/voice/source/A9.24.take1.wav",
+    "start": 0.03,
+    "end": 3.34
+   },
+   "sha256": "dac1bee4cc05e450",
+   "first": {
+    "model": "small.en",
+    "heard": "Trips! I got trips! Look! Trips!",
+    "pass": true,
+    "want": [
+     "trips",
+     "i",
+     "got",
+     "trips",
+     "look",
+     "trips"
+    ],
+    "got": [
+     "trips",
+     "i",
+     "got",
+     "trips",
+     "look",
+     "trips"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:26 AM MT"
   }
  }
 }

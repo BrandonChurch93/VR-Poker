@@ -1,0 +1,243 @@
+{
+ "id": "A9.24",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A9.24",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.24.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[breathless, can't believe it] [gasps] Trips! I got trips, look, trips!",
+ "scene": {
+  "file": "audio/voice/source/A9.24.take1.wav",
+  "start": 0.03,
+  "end": 3.34
+ },
+ "seconds": 3.31,
+ "words": {
+  "start": 0.53,
+  "end": 3.33
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.119,
+   "end": 0.125
+  },
+  {
+   "c": " ",
+   "start": 0.49,
+   "end": 0.53
+  },
+  {
+   "c": "T",
+   "start": 0.53,
+   "end": 0.61
+  },
+  {
+   "c": "r",
+   "start": 0.61,
+   "end": 0.69
+  },
+  {
+   "c": "i",
+   "start": 0.69,
+   "end": 0.77
+  },
+  {
+   "c": "p",
+   "start": 0.77,
+   "end": 0.89
+  },
+  {
+   "c": "s",
+   "start": 0.89,
+   "end": 1.01
+  },
+  {
+   "c": "!",
+   "start": 1.01,
+   "end": 1.21
+  },
+  {
+   "c": " ",
+   "start": 1.21,
+   "end": 1.41
+  },
+  {
+   "c": "I",
+   "start": 1.41,
+   "end": 1.45
+  },
+  {
+   "c": " ",
+   "start": 1.45,
+   "end": 1.49
+  },
+  {
+   "c": "g",
+   "start": 1.49,
+   "end": 1.543
+  },
+  {
+   "c": "o",
+   "start": 1.543,
+   "end": 1.597
+  },
+  {
+   "c": "t",
+   "start": 1.597,
+   "end": 1.65
+  },
+  {
+   "c": " ",
+   "start": 1.65,
+   "end": 1.73
+  },
+  {
+   "c": "t",
+   "start": 1.73,
+   "end": 1.77
+  },
+  {
+   "c": "r",
+   "start": 1.77,
+   "end": 1.81
+  },
+  {
+   "c": "i",
+   "start": 1.81,
+   "end": 1.89
+  },
+  {
+   "c": "p",
+   "start": 1.89,
+   "end": 1.97
+  },
+  {
+   "c": "s",
+   "start": 1.97,
+   "end": 2.05
+  },
+  {
+   "c": ",",
+   "start": 2.05,
+   "end": 2.09
+  },
+  {
+   "c": " ",
+   "start": 2.09,
+   "end": 2.13
+  },
+  {
+   "c": "l",
+   "start": 2.13,
+   "end": 2.19
+  },
+  {
+   "c": "o",
+   "start": 2.19,
+   "end": 2.25
+  },
+  {
+   "c": "o",
+   "start": 2.25,
+   "end": 2.31
+  },
+  {
+   "c": "k",
+   "start": 2.31,
+   "end": 2.37
+  },
+  {
+   "c": ",",
+   "start": 2.37,
+   "end": 2.49
+  },
+  {
+   "c": " ",
+   "start": 2.49,
+   "end": 2.61
+  },
+  {
+   "c": "t",
+   "start": 2.61,
+   "end": 2.69
+  },
+  {
+   "c": "r",
+   "start": 2.69,
+   "end": 2.77
+  },
+  {
+   "c": "i",
+   "start": 2.77,
+   "end": 2.877
+  },
+  {
+   "c": "p",
+   "start": 2.877,
+   "end": 2.983
+  },
+  {
+   "c": "s",
+   "start": 2.983,
+   "end": 3.09
+  },
+  {
+   "c": "!",
+   "start": 3.09,
+   "end": 3.33
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Trips!",
+   "start": 0.53,
+   "end": 1.01
+  },
+  {
+   "w": "I",
+   "start": 1.41,
+   "end": 1.45
+  },
+  {
+   "w": "got",
+   "start": 1.49,
+   "end": 1.65
+  },
+  {
+   "w": "trips,",
+   "start": 1.73,
+   "end": 2.05
+  },
+  {
+   "w": "look,",
+   "start": 2.13,
+   "end": 2.37
+  },
+  {
+   "w": "trips!",
+   "start": 2.61,
+   "end": 3.09
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "dac1bee4cc05e450",
+  "sound": {
+   "from": 0.03,
+   "to": 3.19
+  },
+  "firstWordAfterSound": 0.5
+ }
+}
