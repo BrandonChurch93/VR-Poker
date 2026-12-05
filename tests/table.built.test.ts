@@ -11,7 +11,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { STAND_IN_MARK, markStandIn } from "../src/core/parts";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { KINDS, START_FILL, TABLE, kindOf, makeThing, setPictureT, system } from "../src/scenes/table";
-import { BUILT_PARTS, FLAGGED_PARTS, GLASS_LOOK, WHISKEY_FIT, WHISKEY_FIT_ATTR, buildTable, disposeTable, SHOP_DRAWN_PARTS, whiskeyFitOf, whiskeyOutline } from "../src/scenes/table/draw";
+import { BUILT_PARTS, FLAGGED_PARTS, GLASS_LOOK, WHISKEY_FIT, WHISKEY_LOOK, WHISKEY_FIT_ATTR, buildTable, disposeTable, SHOP_DRAWN_PARTS, whiskeyFitOf, whiskeyOutline } from "../src/scenes/table/draw";
 
 const FRAME = { diagnostic: "none" } as FrameInfo;
 const TABLE_PARTS = ["table.table", "table.felt", "table.rail", "table.the-line", "table.chairs", "table.side-table", "table.side-crate"];
@@ -333,5 +333,21 @@ describe("the glass over the whiskey is clear glass, not a brown film", () => {
       expect(Math.min(r, g, b)).toBeGreaterThanOrEqual(0.8);
       expect(look.body).toBeLessThanOrEqual(0.3);
     }
+  });
+});
+
+describe("the whiskey falls from pale to amber", () => {
+  it("its level top is paler and more see-through at the far edge than toward the eye, and its wall glows over the inner floor", () => {
+    const w = WHISKEY_LOOK;
+    console.log(`MEASURED top ${w.top.join(", ")}; far ${w.topFar.join(", ")}; cover far ${w.coverFar}; core ${w.core.join(", ")}; glow ${w.glow.join(", ")}`);
+    for (let c = 0; c < 3; c++) {
+      expect(w.topFar[c]).toBeGreaterThan(w.top[c]);
+      expect(w.glow[c]).toBeGreaterThan(w.core[c]);
+    }
+    // Paler, not only brighter: green and blue rise by more than red does.
+    expect(w.topFar[1] / w.top[1]).toBeGreaterThan(w.topFar[0] / w.top[0]);
+    expect(w.topFar[2] / w.top[2]).toBeGreaterThan(w.topFar[0] / w.top[0]);
+    expect(w.coverFar).toBeLessThan(0.92);
+    expect(w.coverFar).toBeGreaterThanOrEqual(0.5);
   });
 });

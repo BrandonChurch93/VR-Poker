@@ -494,13 +494,22 @@ const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: st
  */
 export const WHISKEY_LOOK = {
   /** Each is a multiple of the whiskey's own painted colour (the props file's picture), red, green, blue. */
-  core: [0.28, 0.25, 0.09],
+  core: [0.3, 0.22, 0.03],
   side: [0.9, 1.0, 0.5],
   /** How far the light on the column's side is taken as the light on a level top, 0 to 1. */
   through: 0.8,
   foot: [1.25, 1.5, 0.9],
-  top: [1.8, 2.6, 0.05],
-  line: [3.2, 4.5, 1.2],
+  /** The whiskey's wall glows in its lowest 7 mm over the vessel's inner floor (V1's reads (210,119,23) there, (105,47,13) over it). */
+  glow: [1.3, 1.5, 0.1],
+  /**
+   * The level top falls from pale to amber (the lead's B714, 2): pale and more see-through at its far edge
+   * (`topFar`, `coverFar`), amber at the edge toward the eye (`top`); V1's reads (157,120,77) far and
+   * (117,52,10) near. `line` is the line where it meets the wall.
+   */
+  top: [1.7, 2.1, 0.05],
+  topFar: [2.5, 4.6, 2.0],
+  coverFar: 0.6,
+  line: [2.4, 3.2, 0.6],
   /** The bright bent streaks on the whiskey's top (the approved seat view's: gold on amber): how much brighter than the top, red, green, blue. */
   streak: [1.6, 1.0, 0.3],
   /** How much of the room's mirrored picture the whiskey keeps (the props file gives 1). */
@@ -601,14 +610,21 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
         #else
           float wTurn = 0.0;
         #endif
-        vWhiskeyOver = vec4( wOver, ${WHISKEY_FIT_ATTR}.w, wTall, wTurn );`;
+        vWhiskeyOver = vec4( wOver, ${WHISKEY_FIT_ATTR}.w, wTall, wTurn );
+        // How far over the column's middle line this point lies from the eye, in the column's radius: 1 at the far edge.
+        #ifdef USE_INSTANCING
+          mat4 wSet = modelViewMatrix * instanceMatrix;
+        #else
+          mat4 wSet = modelViewMatrix;
+        #endif
+        vWhiskeyFar = ( ( wSet * vec4( 0.0, transformed.y, 0.0, 1.0 ) ).z - ( wSet * vec4( transformed, 1.0 ) ).z ) / max( length( wSet[ 0 ].xyz ) * wWide, 0.00001 );`;
     const turned = `
         if ( ${WHISKEY_FIT_ATTR}.x < 0.0 && abs( normal.y ) < 0.5 && length( position.xz ) > 0.00001 ) {
           // The bottle's rounded square: its side faces the way that shape's own slope turns.
           vec2 wFace = pow( abs( normalize( position.xz ) ), vec2( - ${WHISKEY_FIT_ATTR}.x - 1.0 ) ) * sign( position.xz );
           objectNormal = normalize( vec3( wFace.x, objectNormal.y, wFace.y ) );
         }`;
-    const declared = `#include <common>\nattribute vec4 ${WHISKEY_FIT_ATTR};\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;\nvarying vec4 vWhiskeyOver;`;
+    const declared = `#include <common>\nattribute vec4 ${WHISKEY_FIT_ATTR};\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;\nvarying vec4 vWhiskeyOver;\nvarying float vWhiskeyFar;`;
     const read = shader.vertexShader.includes("#include <begin_vertex>") && shader.vertexShader.includes("#include <beginnormal_vertex>");
     if (!read) throw new Error("table: three.js's vertex program is not as it was read (r185); the whiskey cannot be fitted to its vessel.");
     shader.vertexShader = shader.vertexShader
@@ -616,7 +632,7 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
       .replace("#include <beginnormal_vertex>", `#include <beginnormal_vertex>${turned}`)
       .replace("#include <begin_vertex>", `#include <begin_vertex>${fitted}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;\nvarying vec4 vWhiskeyOver;")
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;\nvarying vec4 vWhiskeyOver;\nvarying float vWhiskeyFar;")
       .replace(
         "#include <normal_fragment_maps>",
         `#include <normal_fragment_maps>
@@ -634,7 +650,10 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
           float wFoot = vWhiskeyOver.y > 0.0 ? 1.0 - smoothstep( vWhiskeyOver.y - 0.003, vWhiskeyOver.y + 0.001, vWhiskeyOver.x ) : smoothstep( -0.2, -0.5, vWhiskeyAt.y );
           vec3 wWall = mix( ${vec3Of(w.side)}, ${vec3Of(w.core)}, wDeep );
           wWall = mix( wWall, ${vec3Of(w.foot)}, wFoot * 0.7 );
-          vec3 wLevel = mix( ${vec3Of(w.top)}, ${vec3Of(w.line)}, smoothstep( 0.84, 0.98, length( vWhiskeyAt.xz ) ) );
+          float wGlow = vWhiskeyOver.y > 0.0 ? ( 1.0 - smoothstep( vWhiskeyOver.y + 0.001, vWhiskeyOver.y + 0.008, vWhiskeyOver.x ) ) * ( 1.0 - wFoot ) : 0.0;
+          wWall = mix( wWall, ${vec3Of(w.glow)}, wGlow * 0.8 );
+          float wFar = smoothstep( -0.7, 0.9, vWhiskeyFar );
+          vec3 wLevel = mix( mix( ${vec3Of(w.top)}, ${vec3Of(w.topFar)}, wFar ), ${vec3Of(w.line)}, smoothstep( 0.84, 0.98, length( vWhiskeyAt.xz ) ) * 0.6 );
           // Three bent streaks of light on the top, turned by the vessel's own turn.
           vec2 wOn = mat2( cos( vWhiskeyOver.w ), sin( vWhiskeyOver.w ), - sin( vWhiskeyOver.w ), cos( vWhiskeyOver.w ) ) * vWhiskeyAt.xz;
           vec2 wA = wOn - vec2( 0.0, 0.9 );
@@ -645,12 +664,12 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
           wStreak += smoothstep( 0.055, 0.0, abs( length( wC ) - 0.45 ) ) * smoothstep( 0.5, 0.25, abs( atan( - wC.y, - wC.x ) + 0.54 ) );
           wLevel *= 1.0 + ${vec3Of(w.streak)} * min( wStreak, 1.0 );
           diffuseColor.rgb *= mix( wWall, wLevel, wTop );
-          diffuseColor.a = mix( mix( ${glsl(w.coverSide)}, ${glsl(w.coverCore)}, wDeep ), 0.92, wTop );
+          diffuseColor.a = mix( mix( ${glsl(w.coverSide)}, ${glsl(w.coverCore)}, wDeep ), mix( 0.92, ${glsl(w.coverFar)}, wFar ), wTop );
         }
         #include <emissivemap_fragment>`,
       );
   };
-  mat.customProgramCacheKey = () => "table/whiskey-v5";
+  mat.customProgramCacheKey = () => "table/whiskey-v6";
   return mat;
 };
 
