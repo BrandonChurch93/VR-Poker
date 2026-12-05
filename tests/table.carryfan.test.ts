@@ -5,7 +5,9 @@
 // hold (`fanHoldOf` of src/scenes/men/holds.ts, `fanCardPose`), as many as the game says (five; three after a
 // draw), at every step of a performance with the cards in his hand; at the steps where his own scene's rule
 // has them out of his hand (`fanDownAt`) they lie face down in his row; and the man has no fan of his own in the
-// scene. Both tiers. No browser: the body files are joined from this machine's disk.
+// scene. Within FAN_WAY_TICKS ticks of the tick he lays the fan down or takes it up (`fanFlipTicks`) a card is
+// on its way between the two places (B785, 4): on the straight line between them, at the share of the way
+// that is gone. Both tiers. No browser: the body files are joined from this machine's disk.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -17,7 +19,7 @@ import { DONNIE } from "../src/scenes/donnie/character";
 import { fanDownAt, fanHoldOf, heldBy } from "../src/scenes/men/holds";
 import { HELD_MEN, joinHeld, type FileSet, type HeldManName } from "../src/scenes/men/holds.tool";
 import { system as tableSystem } from "../src/scenes/table";
-import { fanCardPose, rowCardPose } from "../src/scenes/table/cards";
+import { FAN_WAY_TICKS, fanCardPose, rowCardPose } from "../src/scenes/table/cards";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
 import { VINCE } from "../src/scenes/vince/character";
 
@@ -63,6 +65,7 @@ describe("the table carries each man's fan of the game's cards in his left hand"
         const tick = 4000;
         const deck = world.things.list.filter((t) => t.kind === "card");
         let next = 0;
+        let wayOfAll = 0;
         for (const who of HELD_MEN as readonly HeldManName[]) {
           const held = heldBy(who)!;
           expect(held, `${who} is built`).not.toBeNull();
@@ -93,9 +96,29 @@ describe("the table carries each man's fan of the game's cards in his left hand"
           let up = 0;
           let down = 0;
           let far = 0;
+          let way = 0;
           const downAt: string[] = [];
           const check = (label: string, cards: typeof hand, now: { name: string; step: number; as: string }): void => {
-            if (fanDownAt(who, now, held.man.clips)) {
+            const isDown = fanDownAt(who, now, held.man.clips);
+            // How much of the way between row and hand is gone at this tick (B785, 4): FAN_WAY_TICKS ticks from
+            // the tick he lays his fan down or takes it up in what he plays, that tick the first.
+            const gone = Math.min(1, (held.fanFlipTicks(world.men[who], tick) + 1) / FAN_WAY_TICKS);
+            const holdL = holdPose(held.man.body.holds.L as THREE.Object3D);
+            const hold = fanHoldOf(who, holdL);
+            if (gone < 1) {
+              // On its way: on the straight line between its place in the row and its place in the hand, at
+              // the share of the way that is gone.
+              way += 1;
+              const share = isDown ? 1 - gone : gone;
+              cards.forEach((t, i) => {
+                const row = rowCardPose(who, Number(t.data.slot), false);
+                const inHand = fanCardPose(hold, i, cards.length);
+                const want = [0, 1, 2].map((a) => row.p[a]! + (inHand.p[a]! - row.p[a]!) * share);
+                expect(dist3(drawn(t.id).p, want) * 1000, `${label}: ${t.id} is ${share.toFixed(3)} of its way from row to hand, mm`).toBeLessThan(0.01);
+              });
+              return;
+            }
+            if (isDown) {
               down += 1;
               if (!downAt.includes(now.name)) downAt.push(now.name);
               for (const t of cards) {
@@ -107,8 +130,6 @@ describe("the table carries each man's fan of the game's cards in his left hand"
               return;
             }
             up += 1;
-            const holdL = holdPose(held.man.body.holds.L as THREE.Object3D);
-            const hold = fanHoldOf(who, holdL);
             cards.forEach((t, i) => {
               const want = fanCardPose(hold, i, cards.length);
               const got = drawn(t.id);
@@ -116,6 +137,7 @@ describe("the table carries each man's fan of the game's cards in his left hand"
               far = Math.max(far, dist3(got.p, holdL.p));
             });
           };
+
           // Every action the game can give him, each of its variants, at every fourth step and the last.
           const actions = ["idle", "look at his cards", "sip", "fold", "show his cards", "pull in the pot", "laugh", "lean back", "ask for cards", "swap cards", "call", "raise", "check"];
           for (const action of actions) {
@@ -130,9 +152,11 @@ describe("the table carries each man's fan of the game's cards in his left hand"
           check(`${tier} ${who} idle with three`, hand.slice(0, 3), play("idle", 0, 3, 44));
           for (const t of gave) expect(dist3(drawn(t.id).p, t.p), `${who}: a card he gave is drawn where the game has it`).toBeLessThan(1e-6);
           expect(up, `${who}: steps with the fan in his hand`).toBeGreaterThan(50);
+          wayOfAll += way;
           expect(far, `${who}: a card's middle from his left hold, m`).toBeLessThan(0.15);
-          console.log(`MEASURED ${tier} ${who}: the table's fan drawn at his left hold at ${up} steps read, laid in his row at ${down} (${downAt.join(", ") || "none"}); the farthest card's middle from his left hold ${(far * 1000).toFixed(1)} mm; no mesh of a fan of his own`);
+          console.log(`MEASURED ${tier} ${who}: the table's fan drawn at his left hold at ${up} steps read, on their way at ${way}, laid in his row at ${down} (${downAt.join(", ") || "none"}); the farthest card's middle from his left hold ${(far * 1000).toFixed(1)} mm; no mesh of a fan of his own`);
         }
+        expect(wayOfAll, "steps read with a man's cards on their way between row and hand").toBeGreaterThan(0);
       } finally {
         vince.dispose?.();
         donnie.dispose?.();

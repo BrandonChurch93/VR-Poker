@@ -14,7 +14,7 @@ import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, sanitizeSpin, stepFreeThings } from "./things";
-import { DEAL_GAP_SECONDS, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanDown, leavesOf, pickUpRow, salLaysCardsDown, spotOf, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { DEAL_GAP_SECONDS, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanOnItsWay, leavesOf, salLaysCardsDown, spotOf, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
@@ -25,7 +25,7 @@ import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
 import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
-import { stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
+import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
 export * from "./kinds";
@@ -85,7 +85,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "move": {
       if (e.kind === "move" && e.move === "fold") {
         let n = 0;
-        if (cardsAt(things, "fan", e.seat).length > 0 && e.seat !== "You") layFanDown(things, e.seat, false);
+        if (cardsAt(things, "fan", e.seat).length > 0 && e.seat !== "You") layFanOnItsWay(things, e.seat, false);
         const folded = handOf(things, e.seat).filter((t) => t.heldBy === null);
         for (const t of folded) {
           discard(things, t, tick, clock, n * 4, e.seat === "You" ? undefined : { seat: e.seat, kind: "fold", nth: n, of: folded.length });
@@ -129,19 +129,24 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     }
     case "cards_swapped":
       if (e.count > 0) {
-        if (e.seat !== "You" && cardsAt(things, "fan", e.seat).length > 0) layFanDown(things, e.seat, false);
+        if (e.seat !== "You" && cardsAt(things, "fan", e.seat).length > 0) layFanOnItsWay(things, e.seat, false);
         matchHand(world, e.seat, tick, clock);
       }
       break;
     case "turn_started":
       // A man looks at his cards when his turn comes: his row comes up as a fan. (A snap for now: his reach is the men's units' acting.)
-      if (e.seat !== "You" && cardsAt(things, "row", e.seat).some((t) => !t.data.path)) pickUpRow(things, e.seat, holdPoseOf(e.seat));
+      if (e.seat !== "You" && cardsAt(things, "row", e.seat).some((t) => !t.data.path)) takeRowUp(things, e.seat);
       break;
     case "hand_shown":
       // His cards go down face up in his row. The player's are left alone while a hand of his holds them.
       if (cardsAt(things, "fan", e.seat).every((t) => t.heldBy === null)) {
-        for (const t of cardsAt(things, "row", e.seat)) if (!t.data.path) t.data.spot = "fan";
-        layFanDown(things, e.seat, true);
+        for (const t of cardsAt(things, "row", e.seat)) {
+          if (t.data.path) continue;
+          t.data.spot = "fan";
+          // It lies in the row already: it is turned over where it lies, with no way down from the hand.
+          if (e.seat !== "You" && typeof t.data.fanUp !== "number") t.data.fanUp = 0;
+        }
+        layFanOnItsWay(things, e.seat, true);
       }
       break;
     case "pot_pushed": {
@@ -219,13 +224,13 @@ const syncSalFan = (world: World, tick: number) => {
   if (!sal) return;
   const things = world.things;
   if (salLaysCardsDown(sal, tick)) {
-    if (cardsAt(things, "fan", "Sal").length > 0) layFanDown(things, "Sal", false);
+    if (cardsAt(things, "fan", "Sal").length > 0) layFanOnItsWay(things, "Sal", false);
     return;
   }
   if (sal.cards === "held") {
     const row = cardsAt(things, "row", "Sal");
     if (row.length > 0 && row.every((t) => !t.data.path && t.data.faceUp !== true)) {
-      pickUpRow(things, "Sal", holdPoseOf("Sal"));
+      takeRowUp(things, "Sal");
     }
   }
 };
@@ -242,6 +247,8 @@ export const system: System = {
     world.things.happened = [];
     world.things.waitingDeal = null;
     setTable(world.things);
+    // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
+    forgetSteps();
     for (const side of HAND_SIDES) world.things.handWas[side] = { p: safeVec3(handPoint(world, side)), holds: null };
   },
 
@@ -299,6 +306,7 @@ export const system: System = {
 
     // 3 and 4. Paths, then the free things.
     stepPaths(things, safeTick);
+    stepFanWays(things);
     stepFreeThings(things, clock, safeTick);
 
     // 5. Liquids and strays.
