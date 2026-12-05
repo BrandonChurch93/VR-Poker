@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 277 cut files heard; 262 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
+Counts: 279 cut files heard; 264 pass (16 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 22 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -52,7 +52,7 @@ None.
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (262)
+## Passed (264)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -169,6 +169,8 @@ None.
 | `D2.114` | rest.D2.m06 | No he doesn't. That was the long version. | No, he doesn't. That was the long version. | not needed | passed |
 | `D3.08` | rest.D3.m02 | Where was I? | Where was I? | not needed | passed |
 | `D3.09` | rest.D3.m02 | Lying. | Lying | not needed | passed |
+| `D3.14` | rest.D3.m04 | I'll finish that later. It gets better. | I'll finish that later. It gets better. | not needed | passed |
+| `D3.14a` | rest.D3.m04 | It doesn't. | It doesn't. | not needed | passed |
 | `D3.27` | rest.D3.m06 | You believe me, right, pal? | You believe me, right pal? | not needed | passed |
 | `D3.30` | rest.D3.m06 | He believes me, I can tell. He's got honest eyes. | He believes me, I can tell. He's got honest eyes. | not needed | passed |
 | `E1.01` | rest.E1.m01 | There he is! Guys, this is my buddy I was telling you about. | There he is! Guys, this is my buddy I was telling you about! | not needed | passed |

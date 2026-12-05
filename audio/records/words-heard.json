@@ -37458,6 +37458,150 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 5:59 AM MT",
    "file": "out/work/sound/rest-cuts/rest.C10.m04.take1/C10.12.wav"
+  },
+  "9a7afc8b63e6972f386b27b8fa818a47c33449355daa131c0a525caac011e937:small.en": {
+   "text": "I'll finish that later. It gets better. It doesn't. It doesn't.",
+   "words": [
+    {
+     "w": "I'll",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.964
+    },
+    {
+     "w": "finish",
+     "start": 0.36,
+     "end": 0.54,
+     "p": 0.996
+    },
+    {
+     "w": "that",
+     "start": 0.54,
+     "end": 0.78,
+     "p": 0.992
+    },
+    {
+     "w": "later.",
+     "start": 0.78,
+     "end": 1.08,
+     "p": 0.993
+    },
+    {
+     "w": "It",
+     "start": 1.5,
+     "end": 1.62,
+     "p": 0.99
+    },
+    {
+     "w": "gets",
+     "start": 1.62,
+     "end": 1.8,
+     "p": 0.978
+    },
+    {
+     "w": "better.",
+     "start": 1.8,
+     "end": 2.12,
+     "p": 0.999
+    },
+    {
+     "w": "It",
+     "start": 2.66,
+     "end": 2.8,
+     "p": 0.967
+    },
+    {
+     "w": "doesn't.",
+     "start": 2.8,
+     "end": 3.36,
+     "p": 0.992
+    },
+    {
+     "w": "It",
+     "start": 3.86,
+     "end": 4.04,
+     "p": 0.962
+    },
+    {
+     "w": "doesn't.",
+     "start": 4.04,
+     "end": 4.62,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:51 AM MT",
+   "file": "audio/voice/source/rest.D3.m04.take1.wav"
+  },
+  "3c409d029585feb8a6f3d55049b2f559cc045c9b73a6c6c5b47a17859c307f50:small.en": {
+   "text": "I'll finish that later. It gets better.",
+   "words": [
+    {
+     "w": "I'll",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.967
+    },
+    {
+     "w": "finish",
+     "start": 0.28,
+     "end": 0.48,
+     "p": 0.997
+    },
+    {
+     "w": "that",
+     "start": 0.48,
+     "end": 0.72,
+     "p": 0.994
+    },
+    {
+     "w": "later.",
+     "start": 0.72,
+     "end": 1.02,
+     "p": 0.993
+    },
+    {
+     "w": "It",
+     "start": 1.46,
+     "end": 1.56,
+     "p": 0.991
+    },
+    {
+     "w": "gets",
+     "start": 1.56,
+     "end": 1.74,
+     "p": 0.988
+    },
+    {
+     "w": "better.",
+     "start": 1.74,
+     "end": 2.02,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:51 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D3.m04.take1/D3.14.wav"
+  },
+  "cc29d9baf59201ea65efb69f9a3498b3a3c4f94049979e6e80fa5eac4d519d11:small.en": {
+   "text": "It doesn't.",
+   "words": [
+    {
+     "w": "It",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.893
+    },
+    {
+     "w": "doesn't.",
+     "start": 0.24,
+     "end": 0.86,
+     "p": 0.975
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:51 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D3.m04.take1/D3.14a.wav"
   }
  },
  "rows": {
@@ -51273,6 +51417,96 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:58 AM MT"
+  },
+  "D3.14": {
+   "id": "D3.14",
+   "piece": "rest.D3.m04",
+   "take": "rest.D3.m04.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I'll finish that later. It gets better.",
+   "cut": {
+    "file": "audio/voice/source/rest.D3.m04.take1.wav",
+    "start": 0.06,
+    "end": 2.41
+   },
+   "sha256": "3c409d029585feb8",
+   "first": {
+    "model": "small.en",
+    "heard": "I'll finish that later. It gets better.",
+    "pass": true,
+    "want": [
+     "ill",
+     "finish",
+     "that",
+     "later",
+     "it",
+     "gets",
+     "better"
+    ],
+    "got": [
+     "ill",
+     "finish",
+     "that",
+     "later",
+     "it",
+     "gets",
+     "better"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 6:51 AM MT"
+  },
+  "D3.14a": {
+   "id": "D3.14a",
+   "piece": "rest.D3.m04",
+   "take": "rest.D3.m04.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "It doesn't.",
+   "cut": {
+    "file": "audio/voice/source/rest.D3.m04.take1.wav",
+    "start": 2.58,
+    "end": 4.8
+   },
+   "sha256": "cc29d9baf59201ea",
+   "first": {
+    "model": "small.en",
+    "heard": "It doesn't.",
+    "pass": true,
+    "want": [
+     "it",
+     "doesnt"
+    ],
+    "got": [
+     "it",
+     "doesnt"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 6:51 AM MT"
   }
  }
 }

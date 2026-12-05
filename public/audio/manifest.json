@@ -15951,6 +15951,107 @@
     ]
    }
   },
+  "D3.14": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D3.14",
+     "seconds": 2.35,
+     "loop": null,
+     "lufs": -20.4,
+     "peakDb": -2.4,
+     "index": 0,
+     "id": "D3.14",
+     "take": 1,
+     "source": "audio/voice/cuts/D3.14.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.23
+    },
+    "firstWordAfterSound": 0.091,
+    "words": [
+     {
+      "w": "I'll",
+      "start": 0.121,
+      "end": 0.281
+     },
+     {
+      "w": "finish",
+      "start": 0.321,
+      "end": 0.522
+     },
+     {
+      "w": "that",
+      "start": 0.603,
+      "end": 0.703
+     },
+     {
+      "w": "later.",
+      "start": 0.783,
+      "end": 1.024
+     },
+     {
+      "w": "It",
+      "start": 1.506,
+      "end": 1.547
+     },
+     {
+      "w": "gets",
+      "start": 1.607,
+      "end": 1.788
+     },
+     {
+      "w": "better.",
+      "start": 1.868,
+      "end": 2.149
+     }
+    ]
+   }
+  },
+  "D3.14a": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D3.14a",
+     "seconds": 2.22,
+     "loop": null,
+     "lufs": -20.2,
+     "peakDb": -1,
+     "index": 0,
+     "id": "D3.14a",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/D3.14a.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.11
+    },
+    "firstWordAfterSound": 0.091,
+    "words": [
+     {
+      "w": "It",
+      "start": 0.121,
+      "end": 0.182
+     },
+     {
+      "w": "doesn't.",
+      "start": 1.554,
+      "end": 2.018
+     }
+    ]
+   }
+  },
   "D3.27": {
    "kind": "line",
    "pieces": [
@@ -18023,6 +18124,15 @@
    "why": [
     "a voice row held by its peak (Decision B50): the file that ships measures -20.9 LUFS with its loudest sample at -1.2 dB. To reach mix.voiceLufs (-19) it would be turned up 1.9 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.2 dB. It plays 1.7 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
     "the first word starts late after the file's first sound (Decision B48): \"He\" starts at 1.044 s, the file sounds from 0.03 s, 1.014 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D3.14a",
+   "id": "D3.14a",
+   "piece": "rest.D3.m04",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -20.2 LUFS with its loudest sample at -1 dB. To reach mix.voiceLufs (-19) it would be turned up 1.2 dB; mix.truePeakMaxDb (-1) lets it be turned up 0 dB. It plays 1.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
    ]
   },
   {
@@ -64424,6 +64534,208 @@
       "timing": "public/audio/mp3/voice/D3.10.json"
      }
     }
+   },
+   {
+    "id": "D3.14",
+    "piece": "rest.D3.m04",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D3.14.wav",
+    "gainDb": 0,
+    "seconds": 2.35,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.23
+     },
+     "firstWordAfterSound": 0.091,
+     "movedBy": {
+      "start": {
+       "w": "later.",
+       "by": 0.117,
+       "timing": 0.9,
+       "tool": 0.783
+      },
+      "end": {
+       "w": "better.",
+       "by": 0.351,
+       "timing": 2.5,
+       "tool": 2.149
+      }
+     },
+     "words": [
+      {
+       "w": "I'll",
+       "start": 0.121,
+       "end": 0.281
+      },
+      {
+       "w": "finish",
+       "start": 0.321,
+       "end": 0.522
+      },
+      {
+       "w": "that",
+       "start": 0.603,
+       "end": 0.703
+      },
+      {
+       "w": "later.",
+       "start": 0.783,
+       "end": 1.024
+      },
+      {
+       "w": "It",
+       "start": 1.506,
+       "end": 1.547
+      },
+      {
+       "w": "gets",
+       "start": 1.607,
+       "end": 1.788
+      },
+      {
+       "w": "better.",
+       "start": 1.868,
+       "end": 2.149
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D3.14.ogg",
+      "bytes": 22653,
+      "sha256": "9cd679cba2d948e5",
+      "seconds": 2.35,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 112800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.350 s on disk against 2.350 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -20.4,
+      "timing": "public/audio/opus/voice/D3.14.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D3.14.mp3",
+      "bytes": 19220,
+      "sha256": "3f0c9bbb04c5f7d5",
+      "seconds": 2.35,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 112800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.350 s on disk against 2.350 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.6,
+      "timing": "public/audio/mp3/voice/D3.14.json"
+     }
+    }
+   },
+   {
+    "id": "D3.14a",
+    "piece": "rest.D3.m04",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/D3.14a.wav",
+    "gainDb": -0.6,
+    "seconds": 2.22,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.11
+     },
+     "firstWordAfterSound": 0.091,
+     "movedBy": {
+      "start": {
+       "w": "It",
+       "by": 1.139,
+       "timing": 1.26,
+       "tool": 0.121
+      },
+      "end": {
+       "w": "It",
+       "by": 1.318,
+       "timing": 1.5,
+       "tool": 0.182
+      }
+     },
+     "words": [
+      {
+       "w": "It",
+       "start": 0.121,
+       "end": 0.182
+      },
+      {
+       "w": "doesn't.",
+       "start": 1.554,
+       "end": 2.018
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D3.14a.ogg",
+      "bytes": 18418,
+      "sha256": "1065be2f5473b1d6",
+      "seconds": 2.22,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 106560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.220 s on disk against 2.220 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.2,
+      "timing": "public/audio/opus/voice/D3.14a.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D3.14a.mp3",
+      "bytes": 18260,
+      "sha256": "a02b97f03726a614",
+      "seconds": 2.22,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 106560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.220 s on disk against 2.220 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.6,
+      "timing": "public/audio/mp3/voice/D3.14a.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -20.2 LUFS with its loudest sample at -1 dB. To reach mix.voiceLufs (-19) it would be turned up 1.2 dB; mix.truePeakMaxDb (-1) lets it be turned up 0 dB. It plays 1.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
    },
    {
     "id": "D3.27",
