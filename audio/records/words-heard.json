@@ -49438,6 +49438,350 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 8:30 AM MT",
    "file": "out/work/sound/rest-cuts/A9.07.take1.remake/A9.07.wav"
+  },
+  "617d3aefab56fa7d88fc701647729de6e6649e99742963201c5ddb8bde8a2613:small.en": {
+   "text": "After the draw, it's two stacks of bet. Heh, that's when it hurts.",
+   "words": [
+    {
+     "w": "After",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.91
+    },
+    {
+     "w": "the",
+     "start": 0.42,
+     "end": 0.62,
+     "p": 0.994
+    },
+    {
+     "w": "draw,",
+     "start": 0.62,
+     "end": 0.96,
+     "p": 0.981
+    },
+    {
+     "w": "it's",
+     "start": 1.18,
+     "end": 1.44,
+     "p": 0.981
+    },
+    {
+     "w": "two",
+     "start": 1.44,
+     "end": 1.74,
+     "p": 0.857
+    },
+    {
+     "w": "stacks",
+     "start": 1.74,
+     "end": 2.24,
+     "p": 0.995
+    },
+    {
+     "w": "of",
+     "start": 2.24,
+     "end": 2.48,
+     "p": 0.855
+    },
+    {
+     "w": "bet.",
+     "start": 2.48,
+     "end": 2.84,
+     "p": 0.557
+    },
+    {
+     "w": "Heh,",
+     "start": 3.18,
+     "end": 3.4,
+     "p": 0.521
+    },
+    {
+     "w": "that's",
+     "start": 3.68,
+     "end": 4.18,
+     "p": 0.979
+    },
+    {
+     "w": "when",
+     "start": 4.18,
+     "end": 4.34,
+     "p": 0.996
+    },
+    {
+     "w": "it",
+     "start": 4.34,
+     "end": 4.5,
+     "p": 0.998
+    },
+    {
+     "w": "hurts.",
+     "start": 4.5,
+     "end": 4.78,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:31 AM MT",
+   "file": "audio/voice/source/E2.05.take1.remake.wav"
+  },
+  "617d3aefab56fa7d88fc701647729de6e6649e99742963201c5ddb8bde8a2613:medium.en": {
+   "text": "After the draw, it's two stacks of bet. Heh, that's when it hurts.",
+   "words": [
+    {
+     "w": "After",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.963
+    },
+    {
+     "w": "the",
+     "start": 0.42,
+     "end": 0.64,
+     "p": 0.995
+    },
+    {
+     "w": "draw,",
+     "start": 0.64,
+     "end": 1,
+     "p": 0.992
+    },
+    {
+     "w": "it's",
+     "start": 1.26,
+     "end": 1.56,
+     "p": 0.99
+    },
+    {
+     "w": "two",
+     "start": 1.56,
+     "end": 1.78,
+     "p": 0.93
+    },
+    {
+     "w": "stacks",
+     "start": 1.78,
+     "end": 2.3,
+     "p": 0.996
+    },
+    {
+     "w": "of",
+     "start": 2.3,
+     "end": 2.52,
+     "p": 0.934
+    },
+    {
+     "w": "bet.",
+     "start": 2.52,
+     "end": 2.92,
+     "p": 0.728
+    },
+    {
+     "w": "Heh,",
+     "start": 3.2,
+     "end": 3.66,
+     "p": 0.637
+    },
+    {
+     "w": "that's",
+     "start": 3.82,
+     "end": 4.24,
+     "p": 0.969
+    },
+    {
+     "w": "when",
+     "start": 4.24,
+     "end": 4.36,
+     "p": 0.996
+    },
+    {
+     "w": "it",
+     "start": 4.36,
+     "end": 4.54,
+     "p": 0.998
+    },
+    {
+     "w": "hurts.",
+     "start": 4.54,
+     "end": 4.8,
+     "p": 0.993
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:31 AM MT",
+   "file": "audio/voice/source/E2.05.take1.remake.wav"
+  },
+  "86f237ed45d7a3a25c4c52aa8278e7ed774a80b3bef0f11231e4f74b1a97daad:small.en": {
+   "text": "After the draw, it's two stacks of bet. Heh, that's when it hurts.",
+   "words": [
+    {
+     "w": "After",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.922
+    },
+    {
+     "w": "the",
+     "start": 0.38,
+     "end": 0.58,
+     "p": 0.994
+    },
+    {
+     "w": "draw,",
+     "start": 0.58,
+     "end": 0.92,
+     "p": 0.978
+    },
+    {
+     "w": "it's",
+     "start": 1.14,
+     "end": 1.38,
+     "p": 0.978
+    },
+    {
+     "w": "two",
+     "start": 1.38,
+     "end": 1.7,
+     "p": 0.839
+    },
+    {
+     "w": "stacks",
+     "start": 1.7,
+     "end": 2.2,
+     "p": 0.996
+    },
+    {
+     "w": "of",
+     "start": 2.2,
+     "end": 2.44,
+     "p": 0.886
+    },
+    {
+     "w": "bet.",
+     "start": 2.44,
+     "end": 2.8,
+     "p": 0.506
+    },
+    {
+     "w": "Heh,",
+     "start": 3.14,
+     "end": 3.32,
+     "p": 0.482
+    },
+    {
+     "w": "that's",
+     "start": 3.66,
+     "end": 4.16,
+     "p": 0.976
+    },
+    {
+     "w": "when",
+     "start": 4.16,
+     "end": 4.3,
+     "p": 0.996
+    },
+    {
+     "w": "it",
+     "start": 4.3,
+     "end": 4.46,
+     "p": 0.998
+    },
+    {
+     "w": "hurts.",
+     "start": 4.46,
+     "end": 4.74,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:31 AM MT",
+   "file": "out/work/sound/rest-cuts/E2.05.take1.remake/E2.05.wav"
+  },
+  "86f237ed45d7a3a25c4c52aa8278e7ed774a80b3bef0f11231e4f74b1a97daad:medium.en": {
+   "text": "After the draw, it's two stacks of bet. Heh, that's when it hurts.",
+   "words": [
+    {
+     "w": "After",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.962
+    },
+    {
+     "w": "the",
+     "start": 0.38,
+     "end": 0.6,
+     "p": 0.995
+    },
+    {
+     "w": "draw,",
+     "start": 0.6,
+     "end": 0.96,
+     "p": 0.992
+    },
+    {
+     "w": "it's",
+     "start": 1.2,
+     "end": 1.54,
+     "p": 0.988
+    },
+    {
+     "w": "two",
+     "start": 1.54,
+     "end": 1.74,
+     "p": 0.925
+    },
+    {
+     "w": "stacks",
+     "start": 1.74,
+     "end": 2.26,
+     "p": 0.996
+    },
+    {
+     "w": "of",
+     "start": 2.26,
+     "end": 2.48,
+     "p": 0.945
+    },
+    {
+     "w": "bet.",
+     "start": 2.48,
+     "end": 2.88,
+     "p": 0.753
+    },
+    {
+     "w": "Heh,",
+     "start": 3.16,
+     "end": 3.58,
+     "p": 0.627
+    },
+    {
+     "w": "that's",
+     "start": 3.76,
+     "end": 4.2,
+     "p": 0.967
+    },
+    {
+     "w": "when",
+     "start": 4.2,
+     "end": 4.32,
+     "p": 0.996
+    },
+    {
+     "w": "it",
+     "start": 4.32,
+     "end": 4.5,
+     "p": 0.998
+    },
+    {
+     "w": "hurts.",
+     "start": 4.5,
+     "end": 4.76,
+     "p": 0.992
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 8:31 AM MT",
+   "file": "out/work/sound/rest-cuts/E2.05.take1.remake/E2.05.wav"
   }
  },
  "rows": {
@@ -68814,6 +69158,113 @@
    "listenFirst": true,
    "by": "both hearings",
    "when": "Dec 5, 2026, 8:30 AM MT"
+  },
+  "E2.05": {
+   "id": "E2.05",
+   "piece": "rest9",
+   "take": "E2.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "After the draw it's two stacks a bet. That's when it hurts.",
+   "cut": {
+    "file": "audio/voice/source/E2.05.take1.wav",
+    "start": 0.03,
+    "end": 5.28
+   },
+   "sha256": "b7c58d6edd16cebf",
+   "first": {
+    "model": "small.en",
+    "heard": "After the draw, it's two stacks of bet, that's when it hurts.",
+    "pass": false,
+    "want": [
+     "after",
+     "the",
+     "draw",
+     "its",
+     "two",
+     "stacks",
+     "a",
+     "bet",
+     "thats",
+     "when",
+     "it",
+     "hurts"
+    ],
+    "got": [
+     "after",
+     "the",
+     "draw",
+     "its",
+     "two",
+     "stacks",
+     "of",
+     "bet",
+     "thats",
+     "when",
+     "it",
+     "hurts"
+    ],
+    "missing": [
+     "a"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "of"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "After the draw, it's two stacks of bet. Heh, that's when it hurts.",
+    "pass": false,
+    "want": [
+     "after",
+     "the",
+     "draw",
+     "its",
+     "two",
+     "stacks",
+     "a",
+     "bet",
+     "thats",
+     "when",
+     "it",
+     "hurts"
+    ],
+    "got": [
+     "after",
+     "the",
+     "draw",
+     "its",
+     "two",
+     "stacks",
+     "of",
+     "bet",
+     "thats",
+     "when",
+     "it",
+     "hurts"
+    ],
+    "missing": [
+     "a"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "of"
+    ],
+    "syllablesLeftOut": [
+     "heh"
+    ]
+   },
+   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+   "pass": false,
+   "fault": false,
+   "remake": true,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 5, 2026, 8:31 AM MT"
   }
  }
 }

@@ -24103,6 +24103,12 @@
    "take": 1,
    "heldForItsWords": true,
    "why": "the line `D2.41` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
+  },
+  {
+   "row": "E2.05",
+   "take": 1,
+   "heldForItsWords": true,
+   "why": "the line `E2.05` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
   }
  ],
  "listenFirst": [
@@ -86470,6 +86476,12 @@
     "take": 1,
     "heldForItsWords": true,
     "why": "the line `D2.41` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
+   },
+   {
+    "row": "E2.05",
+    "take": 1,
+    "heldForItsWords": true,
+    "why": "the line `E2.05` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
    }
   ]
  }
