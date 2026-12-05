@@ -130,7 +130,7 @@ export const makeBench = (canvas: HTMLCanvasElement) => {
     rankingMesh.visible = spec.ranking === true;
     if (rankingMesh.visible) {
       const capM = worn.heightM / worn.card.heightCaps;
-      const distForFloor = (capM / (2 * Math.tan(((config.captions.textHeightDegrees * Math.PI) / 180) / 2))) * 0.82;
+      const distForFloor = (capM / (2 * Math.tan(((config.captions.textHeightDegrees * Math.PI) / 180) / 2))) * 0.76;
       const readDist = Math.min(ui.ranking.readingDistanceM, distForFloor);
       rankingMesh.position.set(0, 0, -readDist).applyMatrix4(camera.matrixWorld);
       rankingMesh.quaternion.copy(camera.quaternion);
