@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 184 cut files heard; 171 pass (11 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 20 not failed and named to listen to first.
+Counts: 185 cut files heard; 172 pass (11 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 20 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -49,7 +49,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (171)
+## Passed (172)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -162,6 +162,7 @@ None.
 | `A6.12` | rest9 | Bet. | Bet. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A6.23` | rest9 | Bet! | That! | Bet! | passed |
 | `A6.29` | rest9 | Call. | Call. | not needed | passed |
+| `A6.33` | rest9 | I'm in, it's all my money anyway. You're just holding it. | I'm in. It's all my money anyway. You're just holding it. | not needed | passed |
 | `A6.39` | rest9 | Call. | Call. | not needed | passed |
 | `A6.45` | rest9 | Raise. | RAISE | not needed | passed |
 | `A6.50` | rest9 | Raise. | Raise. | not needed | passed |

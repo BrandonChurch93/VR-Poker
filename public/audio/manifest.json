@@ -5784,6 +5784,89 @@
     ]
    }
   },
+  "A6.33": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.33",
+     "seconds": 3.74,
+     "loop": null,
+     "lufs": -18,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "A6.33",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.33.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.63
+    },
+    "firstWordAfterSound": 0.131,
+    "words": [
+     {
+      "w": "I'm",
+      "start": 0.161,
+      "end": 0.282
+     },
+     {
+      "w": "in,",
+      "start": 0.422,
+      "end": 0.483
+     },
+     {
+      "w": "it's",
+      "start": 0.945,
+      "end": 1.086
+     },
+     {
+      "w": "all",
+      "start": 1.166,
+      "end": 1.287
+     },
+     {
+      "w": "my",
+      "start": 1.347,
+      "end": 1.448
+     },
+     {
+      "w": "money",
+      "start": 1.568,
+      "end": 1.79
+     },
+     {
+      "w": "anyway.",
+      "start": 1.91,
+      "end": 2.252
+     },
+     {
+      "w": "You're",
+      "start": 2.654,
+      "end": 2.835
+     },
+     {
+      "w": "just",
+      "start": 2.875,
+      "end": 3.016
+     },
+     {
+      "w": "holding",
+      "start": 3.097,
+      "end": 3.438
+     },
+     {
+      "w": "it.",
+      "start": 3.519,
+      "end": 3.619
+     }
+    ]
+   }
+  },
   "A6.34": {
    "kind": "line",
    "pieces": [
@@ -14568,6 +14651,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Bet!\" starts at 0.16 s, the file sounds from 0.02 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A6.33",
+   "id": "A6.33",
+   "piece": "A6.33",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I'm\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -39491,6 +39583,141 @@
     },
     "listenFirst": [
      "a voice row held by its peak (Decision B50): the file that ships measures -20.5 LUFS with its loudest sample at -1.4 dB. To reach mix.voiceLufs (-19) it would be turned up 1.5 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.4 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A6.33",
+    "piece": "A6.33",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.33.wav",
+    "gainDb": 0,
+    "seconds": 3.74,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.63
+     },
+     "firstWordAfterSound": 0.131,
+     "movedBy": {
+      "start": {
+       "w": "holding",
+       "by": 0.123,
+       "timing": 3.22,
+       "tool": 3.097
+      },
+      "end": {
+       "w": "in,",
+       "by": 0.137,
+       "timing": 0.62,
+       "tool": 0.483
+      }
+     },
+     "words": [
+      {
+       "w": "I'm",
+       "start": 0.161,
+       "end": 0.282
+      },
+      {
+       "w": "in,",
+       "start": 0.422,
+       "end": 0.483
+      },
+      {
+       "w": "it's",
+       "start": 0.945,
+       "end": 1.086
+      },
+      {
+       "w": "all",
+       "start": 1.166,
+       "end": 1.287
+      },
+      {
+       "w": "my",
+       "start": 1.347,
+       "end": 1.448
+      },
+      {
+       "w": "money",
+       "start": 1.568,
+       "end": 1.79
+      },
+      {
+       "w": "anyway.",
+       "start": 1.91,
+       "end": 2.252
+      },
+      {
+       "w": "You're",
+       "start": 2.654,
+       "end": 2.835
+      },
+      {
+       "w": "just",
+       "start": 2.875,
+       "end": 3.016
+      },
+      {
+       "w": "holding",
+       "start": 3.097,
+       "end": 3.438
+      },
+      {
+       "w": "it.",
+       "start": 3.519,
+       "end": 3.619
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.33.ogg",
+      "bytes": 33826,
+      "sha256": "370a7da196e34153",
+      "seconds": 3.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 179520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.740 s on disk against 3.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18,
+      "timing": "public/audio/opus/voice/A6.33.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.33.mp3",
+      "bytes": 30356,
+      "sha256": "0e56231b400f1934",
+      "seconds": 3.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 179520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.740 s on disk against 3.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/mp3/voice/A6.33.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I'm\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

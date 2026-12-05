@@ -23168,6 +23168,154 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 3:37 AM MT",
    "file": "out/work/sound/rest-cuts/A6.60.take1/A6.60.wav"
+  },
+  "c82414626e955733289336cde4dc851ff071143123089e675de8d740d2133aaf:small.en": {
+   "text": "I'm in. It's all my money anyway. You're just holding it.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.941
+    },
+    {
+     "w": "in.",
+     "start": 0.38,
+     "end": 0.56,
+     "p": 0.989
+    },
+    {
+     "w": "It's",
+     "start": 0.86,
+     "end": 1.16,
+     "p": 0.988
+    },
+    {
+     "w": "all",
+     "start": 1.16,
+     "end": 1.28,
+     "p": 0.998
+    },
+    {
+     "w": "my",
+     "start": 1.28,
+     "end": 1.5,
+     "p": 0.996
+    },
+    {
+     "w": "money",
+     "start": 1.5,
+     "end": 1.76,
+     "p": 0.999
+    },
+    {
+     "w": "anyway.",
+     "start": 1.76,
+     "end": 2.1,
+     "p": 0.923
+    },
+    {
+     "w": "You're",
+     "start": 2.68,
+     "end": 2.84,
+     "p": 0.989
+    },
+    {
+     "w": "just",
+     "start": 2.84,
+     "end": 3,
+     "p": 0.999
+    },
+    {
+     "w": "holding",
+     "start": 3,
+     "end": 3.32,
+     "p": 0.996
+    },
+    {
+     "w": "it.",
+     "start": 3.32,
+     "end": 3.6,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:37 AM MT",
+   "file": "audio/voice/source/A6.33.take1.wav"
+  },
+  "72adec7158c1c237e9dc6df52b9eeedf8c5f0e6dba98e43a55d67f3a448bfc9d:small.en": {
+   "text": "I'm in. It's all my money anyway. You're just holding it.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.941
+    },
+    {
+     "w": "in.",
+     "start": 0.36,
+     "end": 0.54,
+     "p": 0.99
+    },
+    {
+     "w": "It's",
+     "start": 0.84,
+     "end": 1.14,
+     "p": 0.988
+    },
+    {
+     "w": "all",
+     "start": 1.14,
+     "end": 1.28,
+     "p": 0.997
+    },
+    {
+     "w": "my",
+     "start": 1.28,
+     "end": 1.48,
+     "p": 0.996
+    },
+    {
+     "w": "money",
+     "start": 1.48,
+     "end": 1.74,
+     "p": 0.999
+    },
+    {
+     "w": "anyway.",
+     "start": 1.74,
+     "end": 2.08,
+     "p": 0.914
+    },
+    {
+     "w": "You're",
+     "start": 2.66,
+     "end": 2.82,
+     "p": 0.988
+    },
+    {
+     "w": "just",
+     "start": 2.82,
+     "end": 2.98,
+     "p": 0.999
+    },
+    {
+     "w": "holding",
+     "start": 2.98,
+     "end": 3.3,
+     "p": 0.996
+    },
+    {
+     "w": "it.",
+     "start": 3.3,
+     "end": 3.58,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:37 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.33.take1/A6.33.wav"
   }
  },
  "rows": {
@@ -31999,6 +32147,64 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:36 AM MT"
+  },
+  "A6.33": {
+   "id": "A6.33",
+   "piece": "rest9",
+   "take": "A6.33.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I'm in, it's all my money anyway. You're just holding it.",
+   "cut": {
+    "file": "audio/voice/source/A6.33.take1.wav",
+    "start": 0.02,
+    "end": 3.76
+   },
+   "sha256": "72adec7158c1c237",
+   "first": {
+    "model": "small.en",
+    "heard": "I'm in. It's all my money anyway. You're just holding it.",
+    "pass": true,
+    "want": [
+     "im",
+     "in",
+     "its",
+     "all",
+     "my",
+     "money",
+     "anyway",
+     "youre",
+     "just",
+     "holding",
+     "it"
+    ],
+    "got": [
+     "im",
+     "in",
+     "its",
+     "all",
+     "my",
+     "money",
+     "anyway",
+     "youre",
+     "just",
+     "holding",
+     "it"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:37 AM MT"
   }
  }
 }
