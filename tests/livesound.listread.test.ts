@@ -2,7 +2,7 @@
 // before a night in a capture (src/main.ts, `start`), so a line with a voice file lasts its file's length.
 // `readTheList` of src/sound/testing/listread.ts does the same in Node, for every tool and test that wants
 // the page's night. Held here: what it reads, that it fails loudly, that it leaves `fetch` as it found it,
-// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 70,363)
+// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 70,380)
 // and Node's old one with `--silent-lengths` (tick 67,059). Nothing is rendered and nothing is heard.
 // The list-read numbers are the list's as it stands on this commit; they were tick 68,407 and 1,892 rows before
 // the ninth owner's Job 3 (Dec 5, 2026). The lead's rulings B544 (2) and B565 (4): only the pinned numbers change,
@@ -106,12 +106,12 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
       execFile(process.execPath, [join(root, "src/sound/testing/nightguard.mjs"), "--seeds", "2", "--take-only", "--takes-dir", dir, ...more], { cwd: root, maxBuffer: 1 << 24 }, (error, stdout, stderr) => (error ? fail(new Error(`${error.message}\n${stderr}`)) : done(stdout)));
     });
 
-  it("seed 2: the list read ends in tick 70,363 with 1,923 sound rows; silent lengths in tick 67,059 with 1,869; each says which in its first line and in its kept take, under two names", async () => {
+  it("seed 2: the list read ends in tick 70,380 with 1,923 sound rows; silent lengths in tick 67,059 with 1,869; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
     expect(first(list)).toContain(`${timedOnDisk} of ${lines.length} lines timed from the list`);
-    expect(first(list)).toContain("ends in tick 70363");
+    expect(first(list)).toContain("ends in tick 70380");
     expect(first(list)).not.toMatch(/silent lengths/i);
     expect(first(silent)).toContain("NIGHT OF SEED 2, SILENT LENGTHS");
     expect(first(silent)).toContain(`0 of ${lines.length} lines timed from the list`);
@@ -120,7 +120,7 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: unknown[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70363, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 1923 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70380, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 1923 });
     expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 1869 });
   }, 240_000);
 });

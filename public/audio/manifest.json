@@ -16114,6 +16114,114 @@
     ]
    }
   },
+  "E2.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E2.02",
+     "seconds": 5.02,
+     "loop": null,
+     "lufs": -19.1,
+     "peakDb": -1.9,
+     "index": 0,
+     "id": "E2.02",
+     "take": 1,
+     "source": "audio/voice/cuts/E2.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 4.9
+    },
+    "firstWordAfterSound": 0.111,
+    "words": [
+     {
+      "w": "On",
+      "start": 0.141,
+      "end": 0.201
+     },
+     {
+      "w": "you.",
+      "start": 0.261,
+      "end": 0.382
+     },
+     {
+      "w": "Knock",
+      "start": 0.964,
+      "end": 1.145
+     },
+     {
+      "w": "on",
+      "start": 1.265,
+      "end": 1.305
+     },
+     {
+      "w": "the",
+      "start": 1.365,
+      "end": 1.426
+     },
+     {
+      "w": "table",
+      "start": 1.506,
+      "end": 1.767
+     },
+     {
+      "w": "to",
+      "start": 1.847,
+      "end": 1.928
+     },
+     {
+      "w": "check.",
+      "start": 2.008,
+      "end": 2.249
+     },
+     {
+      "w": "Push",
+      "start": 2.811,
+      "end": 2.972
+     },
+     {
+      "w": "a",
+      "start": 3.052,
+      "end": 3.072
+     },
+     {
+      "w": "stack",
+      "start": 3.173,
+      "end": 3.454
+     },
+     {
+      "w": "past",
+      "start": 3.574,
+      "end": 3.835
+     },
+     {
+      "w": "the",
+      "start": 3.936,
+      "end": 4.016
+     },
+     {
+      "w": "line",
+      "start": 4.076,
+      "end": 4.337
+     },
+     {
+      "w": "to",
+      "start": 4.418,
+      "end": 4.518
+     },
+     {
+      "w": "bet.",
+      "start": 4.598,
+      "end": 4.819
+     }
+    ]
+   }
+  },
   "E4.04": {
    "kind": "line",
    "pieces": [
@@ -19135,6 +19243,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Kid,\" starts at 0.83 s, the file sounds from 0.03 s, 0.8 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "E2.02",
+   "id": "E2.02",
+   "piece": "E2.02",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"On\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -63443,6 +63560,166 @@
       "timing": "public/audio/mp3/voice/E2.01.json"
      }
     }
+   },
+   {
+    "id": "E2.02",
+    "piece": "E2.02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/E2.02.wav",
+    "gainDb": 0,
+    "seconds": 5.02,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 4.9
+     },
+     "firstWordAfterSound": 0.111,
+     "movedBy": {
+      "start": {
+       "w": "stack",
+       "by": 0.157,
+       "timing": 3.33,
+       "tool": 3.173
+      },
+      "end": {
+       "w": "you.",
+       "by": 0.108,
+       "timing": 0.49,
+       "tool": 0.382
+      }
+     },
+     "words": [
+      {
+       "w": "On",
+       "start": 0.141,
+       "end": 0.201
+      },
+      {
+       "w": "you.",
+       "start": 0.261,
+       "end": 0.382
+      },
+      {
+       "w": "Knock",
+       "start": 0.964,
+       "end": 1.145
+      },
+      {
+       "w": "on",
+       "start": 1.265,
+       "end": 1.305
+      },
+      {
+       "w": "the",
+       "start": 1.365,
+       "end": 1.426
+      },
+      {
+       "w": "table",
+       "start": 1.506,
+       "end": 1.767
+      },
+      {
+       "w": "to",
+       "start": 1.847,
+       "end": 1.928
+      },
+      {
+       "w": "check.",
+       "start": 2.008,
+       "end": 2.249
+      },
+      {
+       "w": "Push",
+       "start": 2.811,
+       "end": 2.972
+      },
+      {
+       "w": "a",
+       "start": 3.052,
+       "end": 3.072
+      },
+      {
+       "w": "stack",
+       "start": 3.173,
+       "end": 3.454
+      },
+      {
+       "w": "past",
+       "start": 3.574,
+       "end": 3.835
+      },
+      {
+       "w": "the",
+       "start": 3.936,
+       "end": 4.016
+      },
+      {
+       "w": "line",
+       "start": 4.076,
+       "end": 4.337
+      },
+      {
+       "w": "to",
+       "start": 4.418,
+       "end": 4.518
+      },
+      {
+       "w": "bet.",
+       "start": 4.598,
+       "end": 4.819
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E2.02.ogg",
+      "bytes": 46143,
+      "sha256": "09262418d229abd6",
+      "seconds": 5.02,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 240960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 5.020 s on disk against 5.020 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -1.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/opus/voice/E2.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E2.02.mp3",
+      "bytes": 40724,
+      "sha256": "f91d2fc2499feb13",
+      "seconds": 5.02,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 240960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 5.020 s on disk against 5.020 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -1.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.3,
+      "timing": "public/audio/mp3/voice/E2.02.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"On\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "E4.04",
