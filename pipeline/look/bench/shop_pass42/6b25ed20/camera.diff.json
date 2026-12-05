@@ -1,0 +1,34 @@
+{
+ "camera_seat_rough.png": {
+  "a": "before_rough/camera_seat_rough.png",
+  "b": "B_rough/camera_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "differ": 0,
+  "largestStep": 0
+ },
+ "camera_3x_rough.png": {
+  "a": "before_rough/camera_3x_rough.png",
+  "b": "B_rough/camera_3x_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "differ": 1,
+  "largestStep": 1,
+  "box": [
+   603,
+   463,
+   603,
+   463
+  ],
+  "over1": 0,
+  "over4": 0,
+  "over16": 0,
+  "meanStepWhereDiffer": 1.0
+ }
+}

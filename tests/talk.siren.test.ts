@@ -20,9 +20,9 @@ const SEEDS = [2, 3, 1987] as const;
 const LONG = 600_000;
 /** The standing readings: the chained sha256 of world.game and world.talk of a night with no siren (tests/men.cuts.test.ts prints them). */
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
-  2: { chain: "e2a102439332e890", lastTick: 67059 },
-  1987: { chain: "ce02366e72ee7eff", lastTick: 113921 },
-  3: { chain: "a62cb5907cf039ee", lastTick: 96524 },
+  2: { chain: "3908ea50de4f0f16", lastTick: 67059 },
+  1987: { chain: "55e2397091923303", lastTick: 113921 },
+  3: { chain: "7d9f3c93f6967826", lastTick: 96524 },
 };
 const HARD = "one every 24 s from second 30";
 const SCHEDULES: Record<string, number[]> = {

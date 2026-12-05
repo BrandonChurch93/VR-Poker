@@ -1,0 +1,9 @@
+/tmp/b656/before_rough/clippers_seat_rough.png  13.9 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+/tmp/b656/before_rough/clippers_3x_rough.png  3.8 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+the bought things' middle at 0.2200, 0.7565, 0.1600; size 0.0644 x 0.0330 x 0.1700 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 12  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 12  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 12  castShadow true
+  meshes under shop.scene: 4, seen 4
+clippers EXIT 0

@@ -1,0 +1,10 @@
+/tmp/b656/before_rough/hairspray_seat_rough.png  16.1 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+/tmp/b656/before_rough/hairspray_3x_rough.png  4.3 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+the bought things' middle at 0.2200, 0.8275, 0.1300; size 0.0551 x 0.1750 x 0.0557 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 468  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 88  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 64  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 12  castShadow true
+  meshes under shop.scene: 5, seen 5
+hairspray EXIT 0

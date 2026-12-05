@@ -1,0 +1,9 @@
+/tmp/b656/before_rough/beer_seat_rough.png  15.4 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+/tmp/b656/before_rough/beer_3x_rough.png  3.8 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+the bought things' middle at 0.2200, 0.8550, 0.1300; size 0.0705 x 0.2300 x 0.0716 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 224  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 120  castShadow true
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 32  castShadow true
+  meshes under shop.scene: 4, seen 4
+beer EXIT 0

@@ -1,0 +1,8 @@
+/tmp/b656/B_rough/darts_seat_rough.png  18.1 s  commit 6b25ed20b158204a9ebda77b887b4ceb8149ce98
+/tmp/b656/B_rough/darts_3x_rough.png  6.6 s  commit 6b25ed20b158204a9ebda77b887b4ceb8149ce98
+the bought things' middle at 0.2200, 0.7501, 0.1500; size 0.0631 x 0.0202 x 0.1400 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.thing.dart.rough of bought.1  materials 1  groups 0  triangles 132  castShadow true
+  seen: shop.thing.dart.rough of bought.1.2  materials 1  groups 0  triangles 132  castShadow true
+  seen: shop.thing.dart.rough of bought.1.3  materials 1  groups 0  triangles 132  castShadow true
+  meshes under shop.scene: 4, seen 4
