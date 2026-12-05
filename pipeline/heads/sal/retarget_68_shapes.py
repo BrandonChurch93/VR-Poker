@@ -2165,7 +2165,7 @@ def assign_retargeted_uvs_and_bake_albedo(
     clay_colors,
     target_form,
     out_png_path,
-    tex_size=1536,
+    tex_size=2048,
     ear_poly_range=None,
     hair_poly_range=None,
     neck_poly_range=None,

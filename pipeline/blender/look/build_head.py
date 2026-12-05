@@ -1181,7 +1181,7 @@ def make(levels):
             RETARGET.apply_pass19_laugh_smile_shapes(H)
             albedo_path = os.path.join(RETARGET.RETARGET_WORK, "sal_retarget_albedo.png")
             RETARGET.assign_retargeted_uvs_and_bake_albedo(
-                H, CLAY, _RETARGET_OBJ, albedo_path, tex_size=1536,
+                H, CLAY, _RETARGET_OBJ, albedo_path, tex_size=2048,
                 ear_poly_range=(e_p0, e_p1), hair_poly_range=(h_p0, h_p1), neck_poly_range=(n_p0, n_p1),
                 brows_poly_range=(b_p0, b_p1) if use_glb_brows else None,
                 ear_v0=ear_v0, hair_v0=hair_v0, brows_v0=brows_v0,
