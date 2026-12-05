@@ -57,9 +57,11 @@ const getScratch = (rig: ClayHandRig): ClayScratch => {
  * and disables frustum culling on every hand/watch mesh (skinned or bone-attached) so
  * bone-deformed hands, cuffs, and the left wrist watch never falsely pop out in VR.
  *
- * `smallShadows: false` (the rough tier's caller says so): the nails, the cuff's button and the watch's three parts
- * cast no shadow; the clay and the cuff still do. Each of those small parts then costs one draw a frame, not two
- * (it is left out of the lamp's shadow map). Every mesh still receives shadow.
+ * Whether the small parts (the nails, the cuff's button and the watch's three parts) cast a shadow is the tier's, and
+ * the hand's own file says which tier it is (`isRoughHand`): a film hand's small parts cast, a rough hand's do not.
+ * No caller has to say so, and none can forget to (B416, 2). `smallShadows` overrides it for a bench that asks.
+ * With them off the clay and the cuff still cast, each small part costs one draw a frame, not two (it is left out of
+ * the lamp's shadow map), and every mesh still receives shadow.
  */
 export const SMALL_PARTS = /nail|button|watch/i;
 /** The mesh a hand's file carries for the lamp's shadow pass alone (the rough tier): a coarser hand and the cuff. */
@@ -154,9 +156,24 @@ function foldShadowHand(root: THREE.Object3D): boolean {
   return folded;
 }
 
+/**
+ * Whether a loaded hand is the rough tier's: its file is the one-mesh hand, whose vertices carry `_part`, or it brings
+ * a coarser hand for the lamp's shadow pass. The film tier's file has neither (pipeline/blender/hands/build_hands.py).
+ */
+export function isRoughHand(root: THREE.Object3D): boolean {
+  let rough = false;
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    if (SHADOW_HAND.test(m.name) || m.geometry?.getAttribute?.("_part") !== undefined || m.geometry?.userData?.shadowHand !== undefined) rough = true;
+  });
+  return rough;
+}
+
 export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?: boolean } = {}): ClayHandRig {
+  const rough = isRoughHand(root);
   foldShadowHand(root);
-  const smallShadows = opts.smallShadows ?? true;
+  const smallShadows = opts.smallShadows ?? !rough;
   const bones: Record<string, THREE.Bone> = {};
   const restQ: Record<string, THREE.Quaternion> = {};
   root.updateMatrixWorld(true);

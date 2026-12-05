@@ -17,7 +17,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { config } from "../src/core/config";
 import type { FrameInfo, HandSide, Stage } from "../src/core/world";
-import { captureClayHandRest, disposeClayHandRig, type ClayHandRig } from "../src/hands/clay-pose";
+import { SMALL_PARTS, captureClayHandRest, disposeClayHandRig, type ClayHandRig } from "../src/hands/clay-pose";
 import { buildHands } from "../src/hands/draw";
 import { handsSystem } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
@@ -487,7 +487,7 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
     expect(combinedRoughMeshes * 2).toBeLessThanOrEqual(ROUGH_HANDS_SHARE.draws);
   });
 
-  it("sets SkinnedMesh frustumCulled = false, finite bounds, and castShadow/receiveShadow = true across GLBs and buildHands", async () => {
+  it("sets SkinnedMesh frustumCulled = false, finite bounds, receiveShadow = true and castShadow by the tier across GLBs and buildHands", async () => {
     for (const tier of ["film", "rough"] as const) {
       for (const side of ["left", "right"] as const) {
         const { rig } = await loadHandGlb(side, tier);
@@ -496,7 +496,8 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
           const mesh = o as THREE.Mesh;
           if (!mesh.isMesh) return;
           meshCount++;
-          expect(mesh.castShadow, `${side}.${tier}.${mesh.name} castShadow`).toBe(true);
+          // the tier decides the small parts' shadows (B416, 2): film on; rough off, where the one small part left a mesh is the watch's face
+          expect(mesh.castShadow, `${side}.${tier}.${mesh.name} castShadow`).toBe(tier === "film" || !SMALL_PARTS.test(mesh.name));
           expect(mesh.receiveShadow, `${side}.${tier}.${mesh.name} receiveShadow`).toBe(true);
           if ((o as THREE.SkinnedMesh).isSkinnedMesh) {
             expect(o.frustumCulled, `${side}.${tier}.${mesh.name} SkinnedMesh frustumCulled`).toBe(false);

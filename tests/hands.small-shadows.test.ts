@@ -1,6 +1,7 @@
-// Which parts of a clay hand cast a shadow. Asked nothing, every mesh casts one (the film tier's look). Told
-// `smallShadows: false`, the nails, the cuff's button and the watch's three parts cast none, so each costs one draw a
-// frame and not two; the clay and the denim cuff still cast, and every mesh still receives.
+// Which parts of a clay hand cast a shadow. The tier decides, inside the hands' own library (B416, 2): asked nothing,
+// every mesh of a film hand casts one, and the small parts of a rough hand (the nails, the cuff's button, the watch's
+// three parts) cast none, so each costs one draw a frame and not two; the clay and the denim cuff still cast, and
+// every mesh still receives. `smallShadows` is only for a bench that asks for the other.
 //
 // The rough tier's hand is one mesh (the clay, the cuff, the nails, the button, the watch's strap and case) and the
 // watch's face. The lamp's shadow pass draws a coarser hand, with no nails, button or watch in it, out of the same
@@ -12,7 +13,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { HandSide } from "../src/core/world";
-import { HAND_PART, SHADOW_HAND, SMALL_PARTS, captureClayHandRest, disposeClayHandRig, type ClayHandRig } from "../src/hands/clay-pose";
+import { HAND_PART, SHADOW_HAND, SMALL_PARTS, captureClayHandRest, disposeClayHandRig, isRoughHand, type ClayHandRig } from "../src/hands/clay-pose";
 
 const SIDES: HandSide[] = ["left", "right"];
 const TIERS = ["rough", "film"] as const;
@@ -53,17 +54,25 @@ afterAll(() => {
 });
 
 describe("the clay hands' small parts and the lamp's shadow map", () => {
-  it("asked nothing, every mesh of both hands casts and receives shadow on both tiers", async () => {
+  it("asked nothing, the tier decides: every mesh of a film hand casts; a rough hand's small parts cast none; all receive", async () => {
     for (const tier of TIERS) for (const side of SIDES) {
-      for (const m of meshes(await load(side, tier))) {
-        expect(m.castShadow, `${side}.${tier}.${m.name} casts`).toBe(true);
+      const rig = await load(side, tier);
+      expect(isRoughHand(rig.root), `${side}.${tier} is told by its own file`).toBe(tier === "rough");
+      for (const m of meshes(rig)) {
+        expect(m.castShadow, `${side}.${tier}.${m.name} casts`).toBe(tier === "film" || !SMALL_PARTS.test(m.name));
         expect(m.receiveShadow, `${side}.${tier}.${m.name} receives`).toBe(true);
       }
     }
   });
 
-  it("smallShadows: true is the same as asking nothing", async () => {
-    for (const side of SIDES) for (const m of meshes(await load(side, "rough", { smallShadows: true }))) expect(m.castShadow, `${side}.${m.name}`).toBe(true);
+  it("smallShadows: true is the same as asking nothing on the film tier, and smallShadows: false on the rough tier", async () => {
+    const casts = (rig: ClayHandRig): string[] => meshes(rig).map((m) => `${m.name}:${m.castShadow}`).sort();
+    for (const side of SIDES) {
+      expect(casts(await load(side, "film", { smallShadows: true }))).toEqual(casts(await load(side, "film")));
+      expect(casts(await load(side, "rough", { smallShadows: false }))).toEqual(casts(await load(side, "rough")));
+      // a bench may still ask for the other
+      for (const m of meshes(await load(side, "rough", { smallShadows: true }))) expect(m.castShadow, `${side}.${m.name}`).toBe(true);
+    }
   });
 
   it("smallShadows: false, the film tier: the nails, the button and the watch cast none; the clay and the cuff still do; all receive", async () => {
@@ -150,11 +159,11 @@ describe("the clay hands' small parts and the lamp's shadow map", () => {
     }
   });
 
-  it("the rough hands keep the ruled share: both hands, both passes, in 6 draws and 30,000 triangles", async () => {
-    for (const smallShadows of [false, true]) {
+  it("the rough hands keep the ruled share: both hands, both passes, in 6 draws and 30,000 triangles; built with no option given they draw 5", async () => {
+    for (const smallShadows of [undefined, false, true]) {
       let draws = 0, triangles = 0;
       for (const side of SIDES) {
-        for (const m of meshes(await load(side, "rough", { smallShadows }))) {
+        for (const m of meshes(smallShadows === undefined ? await load(side, "rough") : await load(side, "rough", { smallShadows }))) {
           const g = m.geometry;
           // the main pass
           draws += 1;
