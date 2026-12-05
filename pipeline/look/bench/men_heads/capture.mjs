@@ -26,13 +26,17 @@ const cfg = config();
 const tier = a.flag("tier", "rough");
 const lamp = a.flag("lamp");
 const label = a.flag("label", lamp === undefined ? tier : `${tier}_lamp${lamp}`);
-const frame = Number(a.flag("frame", "1300"));
+// Frame 2638 of hand.whole: both men do "idle" and the engine has both look at "You" (Vince since frame 2400,
+// Donnie since 2620), between two of the reader's darts (eyes.mjs steps the frames round it).
+const frame = Number(a.flag("frame", "2638"));
 const only = a.flag("only", "seat,front,sides").split(",");
 const [width, height] = a.flag("size", "1280x720").split("x").map(Number);
 const TAKE = "hand.whole";
 /** The middle of each head's neck ring, in its mount's own space (metres), as its builder gave it (STATED). */
 const NECK = { vince: [0, -0.2379, -0.0136], donnie: [0, -0.2173, -0.0336] };
 const SIDE_M = 0.7;
+/** The x3 pictures aim this far above the neck ring, so that the collar and the whole head are both in. */
+const AIM_UP_M = 0.1;
 const outDir = join(root, "out", "work", "men_heads", label);
 mkdirSync(outDir, { recursive: true });
 const git = (...argv) => execFileSync("git", argv, { cwd: root, encoding: "utf8" }).trim();
@@ -52,20 +56,27 @@ try {
   }, { preset: TAKE, seed: cfg.seed });
   const info = await page.evaluate(() => window.vrPoker.info());
   const started = now();
-  const got = await page.evaluate(async ({ frame, NECK, SIDE_M, only }) => {
+  const got = await page.evaluate(async ({ frame, NECK, SIDE_M, AIM_UP_M, only }) => {
     const v = window.vrPoker;
     let scene = window.vrPokerWorld.lights.group;
     while (scene.parent) scene = scene.parent;
     v.still("room.v1", frame);
     const shapes = [];
     scene.traverse((o) => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) shapes.push({ o, mask: o.layers.mask }); });
+    // The camera, read as the renderer has it while it draws: from a mesh of the man in the picture, never culled.
     let cam = null;
-    const spy = shapes.find((s) => s.o.visible && s.o.isMesh).o;
-    const V3 = spy.position.constructor;
-    const Q = spy.quaternion.constructor;
-    const before = spy.onBeforeRender;
-    spy.frustumCulled = false;
-    spy.onBeforeRender = (_r, _s, camera) => { cam = { place: camera.getWorldPosition(new V3()).toArray(), fov: camera.fov, aspect: camera.aspect, worldInverse: camera.matrixWorldInverse.toArray(), projection: camera.projectionMatrix.toArray() }; };
+    const V3 = scene.position.constructor;
+    const Q = scene.quaternion.constructor;
+    const spies = {};
+    for (const man of ["vince", "donnie"]) {
+      const built = scene.getObjectByName(`${man}.built`);
+      if (!built) throw new Error(`${man}.built is not in the scene`);
+      let spy = null;
+      built.traverse((o) => { if (!spy && o.isSkinnedMesh && o.visible) spy = o; });
+      spies[man] = { o: spy, before: spy.onBeforeRender, culled: spy.frustumCulled };
+      spy.frustumCulled = false;
+      spy.onBeforeRender = (_r, _s, camera) => { cam = { place: camera.getWorldPosition(new V3()).toArray(), fov: camera.fov, aspect: camera.aspect, worldInverse: camera.matrixWorldInverse.toArray(), projection: camera.projectionMatrix.toArray() }; };
+    }
     const draw = () => { cam = null; const png = v.still("room.v1", frame); return { png, camera: cam }; };
     const pictures = {};
     const facts = { frame, tick: v.state().tick, men: {} };
@@ -116,7 +127,7 @@ try {
       };
       for (const [name, c] of Object.entries(cams)) {
         if (name === "front" ? !only.includes("front") : !only.includes("sides")) continue;
-        v.setCamera(c.eye, neck, c.fov);
+        v.setCamera(c.eye, [neck[0], neck[1] + AIM_UP_M, neck[2]], c.fov);
         pictures[`${man}_${name}_x3`] = draw();
         for (const s of shapes) { const keep = inMan(s.o); s.o.layers.mask = keep ? s.mask : 0; if (keep) lit(s.o); }
         pictures[`${man}_${name}_x3_man`] = draw();
@@ -126,12 +137,12 @@ try {
         v.setCamera(null);
       }
     }
-    spy.onBeforeRender = before;
+    for (const spy of Object.values(spies)) { spy.o.onBeforeRender = spy.before; spy.o.frustumCulled = spy.culled; }
     v.still("room.v1", frame);
     return { facts, pictures };
-  }, { frame, NECK, SIDE_M, only });
+  }, { frame, NECK, SIDE_M, AIM_UP_M, only });
   const drawSeconds = seconds(started);
-  const numbers = { tier, lamp: lamp ?? "on", label, size: { width, height }, take: TAKE, takeSha256: take.sha256, seed: cfg.seed, samples: info.samples, sideM: SIDE_M, ...got.facts, drawSeconds, cameras: {} };
+  const numbers = { tier, lamp: lamp ?? "on", label, size: { width, height }, take: TAKE, takeSha256: take.sha256, seed: cfg.seed, samples: info.samples, sideM: SIDE_M, aimUpM: AIM_UP_M, ...got.facts, drawSeconds, cameras: {} };
   for (const [name, p] of Object.entries(got.pictures)) {
     writeFileSync(join(outDir, `${name}.png`), pngOf(p.png));
     numbers.cameras[name] = p.camera;
