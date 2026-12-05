@@ -10,8 +10,8 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clockNumbers, config } from "../src/core/config";
 import { STAND_IN_MARK, markStandIn } from "../src/core/parts";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
-import { KINDS, makeThing, setPictureT, system } from "../src/scenes/table";
-import { BUILT_PARTS, FLAGGED_PARTS, buildTable, disposeTable, SHOP_DRAWN_PARTS } from "../src/scenes/table/draw";
+import { KINDS, START_FILL, TABLE, kindOf, makeThing, setPictureT, system } from "../src/scenes/table";
+import { BUILT_PARTS, FLAGGED_PARTS, WHISKEY_FIT_ATTR, buildTable, disposeTable, SHOP_DRAWN_PARTS, whiskeyFitOf, whiskeyOutline } from "../src/scenes/table/draw";
 
 const FRAME = { diagnostic: "none" } as FrameInfo;
 const TABLE_PARTS = ["table.table", "table.felt", "table.rail", "table.the-line", "table.chairs", "table.side-table", "table.side-crate"];
@@ -138,4 +138,154 @@ describe("the table's built parts", () => {
     expect(root.getObjectByName("every card")).toBeTruthy();
     expect(root.getObjectByName("every glass")).toBeTruthy();
   });
+});
+
+// THE WHISKEY REACHES ITS VESSEL'S WALL AND NEVER PASSES IT (the lead's B598, 1, Dec 5, 2026: before, a plug 0.77 of
+// the glass's width with a clear band under it). The outline the vertex program draws (`whiskeyOutline`, the same
+// sum) is held against the models of the glass and the bottle, cut level every 1.5 mm, toward every side the
+// whiskey's own model has a corner on.
+describe("the whiskey is fitted to its vessel", () => {
+  /** A model's mesh by the letters of its name, with its place in the file applied. */
+  const meshOf = (scene: THREE.Group, letters: string): THREE.BufferGeometry => {
+    let found: THREE.Mesh | null = null;
+    scene.updateMatrixWorld(true);
+    scene.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.name.replace(/[^a-z]/g, "").startsWith(letters) && !found) found = o as THREE.Mesh; });
+    expect(found, letters).toBeTruthy();
+    return found!.geometry.clone().applyMatrix4(found!.matrixWorld);
+  };
+  /** How far from the upright axis the model's outside is, at height `y`, toward `angle`: its triangles cut level. */
+  const wallOf = (g: THREE.BufferGeometry) => {
+    const p = g.getAttribute("position");
+    const index = g.getIndex()!;
+    return (y: number, angle: number): number => {
+      const ux = Math.cos(angle), uz = Math.sin(angle);
+      let far = 0;
+      for (let i = 0; i < index.count; i += 3) {
+        const cut: [number, number][] = [];
+        for (let e = 0; e < 3; e++) {
+          const a = index.getX(i + e), b = index.getX(i + ((e + 1) % 3));
+          const ya = p.getY(a), yb = p.getY(b);
+          if ((ya - y) * (yb - y) > 0 || ya === yb) continue;
+          const t = (y - ya) / (yb - ya);
+          cut.push([p.getX(a) + t * (p.getX(b) - p.getX(a)), p.getZ(a) + t * (p.getZ(b) - p.getZ(a))]);
+        }
+        if (cut.length < 2) continue;
+        // The ray from the axis toward `angle` against the cut's stretch.
+        const [a, b] = cut;
+        const dx = b[0] - a[0], dz = b[1] - a[1];
+        const den = ux * dz - uz * dx;
+        if (Math.abs(den) < 1e-12) continue;
+        const along = (a[0] * dz - a[1] * dx) / den;
+        const on = (a[0] * uz - a[1] * ux) / den;
+        if (along > far && on >= -1e-6 && on <= 1 + 1e-6) far = along;
+      }
+      return far;
+    };
+  };
+
+  for (const tier of ["film", "rough"] as const) {
+    it(`[${tier}] the outline the whiskey is drawn to lies inside the outer wall of the glass and of the bottle, no more than 2.5 mm from it, from its bottom to the tallest it is drawn`, async () => {
+      aBrowser(); // the file's pictures are read as a browser reads them
+      const { scene } = await parseGlbFromDisk(`public/models/table/table_props.${tier}.glb`);
+      const liquid = meshOf(scene, "tablethingliquid").getAttribute("position");
+      // The whiskey's model is the unit column: its side one unit from the axis, its ends half a unit up and down.
+      const angles = new Set<number>();
+      let low = Infinity, high = -Infinity, heelRing = 0;
+      for (let i = 0; i < liquid.count; i++) {
+        const r = Math.hypot(liquid.getX(i), liquid.getZ(i));
+        low = Math.min(low, liquid.getY(i));
+        high = Math.max(high, liquid.getY(i));
+        if (Math.abs(liquid.getY(i) + 0.47) < 1e-4) heelRing++;
+        expect(r, `[${tier}] nothing of the column is wider than its side`).toBeLessThanOrEqual(1 + 1e-5);
+        // The side's corners (the caps have corners nearer the axis too).
+        if (liquid.getY(i) < 0.4 && r > 0.999) {
+          angles.add(Math.round(Math.atan2(liquid.getZ(i), liquid.getX(i)) * 1e4) / 1e4);
+        }
+      }
+      expect(low).toBeCloseTo(-0.5, 5);
+      expect(high).toBeCloseTo(0.5, 5);
+      expect(heelRing).toBeGreaterThanOrEqual(angles.size);
+      expect(angles.size).toBe(tier === "film" ? 32 : 18);
+
+      const least: Record<string, number> = {};
+      const most: Record<string, number> = {};
+      for (const [kindName, letters] of [["glass", "tablethingwhiskeyglass"], ["whiskey_bottle", "tablethingwhiskeybottle"]] as const) {
+        const fit = whiskeyFitOf(kindName)!;
+        const tall = kindOf(kindName).size[1];
+        const wall = wallOf(meshOf(scene, letters));
+        least[kindName] = Infinity;
+        most[kindName] = 0;
+        let narrowest = Infinity;
+        for (let up = 0; up <= fit.most + 1e-9; up += 0.0015) {
+          for (const angle of angles) {
+            const out = whiskeyOutline(fit, up, angle);
+            const glass = wall(-tall / 2 + fit.bottom + up, angle);
+            const room = glass - out;
+            least[kindName] = Math.min(least[kindName], room);
+            most[kindName] = Math.max(most[kindName], room);
+            narrowest = Math.min(narrowest, out / glass);
+            expect(room, `[${tier}] ${kindName}: the whiskey ${Math.round(up * 1000)} mm up is ${(room * 1000).toFixed(2)} mm inside the wall`).toBeGreaterThan(0.0002);
+            expect(room, `[${tier}] ${kindName}: the whiskey ${Math.round(up * 1000)} mm up is ${(room * 1000).toFixed(2)} mm short of the wall`).toBeLessThan(0.0025);
+          }
+          // Between two of its corners the whiskey's side is straight: three points of each such stretch are inside too.
+          const round = [...angles].sort((a, b) => a - b);
+          for (let i = 0; i < round.length; i++) {
+            const a = round[i], b = round[(i + 1) % round.length];
+            const ra = whiskeyOutline(fit, up, a), rb = whiskeyOutline(fit, up, b);
+            for (const t of [0.25, 0.5, 0.75]) {
+              const x = ra * Math.cos(a) * (1 - t) + rb * Math.cos(b) * t, z = ra * Math.sin(a) * (1 - t) + rb * Math.sin(b) * t;
+              const room = wall(-tall / 2 + fit.bottom + up, Math.atan2(z, x)) - Math.hypot(x, z);
+              least[kindName] = Math.min(least[kindName], room);
+              expect(room, `[${tier}] ${kindName}: between two corners, ${Math.round(up * 1000)} mm up`).toBeGreaterThan(0.0002);
+            }
+          }
+        }
+        // Before: 0.77 of the glass's width. Now nowhere under 0.93 of the vessel's.
+        expect(narrowest, `[${tier}] ${kindName}`).toBeGreaterThan(0.93);
+        // A full vessel's whiskey stops where the wall turns in; the first fill of each is under that.
+        expect(START_FILL[kindName] * tall).toBeLessThan(fit.bottom + fit.most);
+      }
+      console.log(`[${tier}] MEASURED the whiskey's side inside its vessel's outer wall, mm: glass ${(least.glass * 1000).toFixed(2)} to ${(most.glass * 1000).toFixed(2)}, bottle ${(least.whiskey_bottle * 1000).toFixed(2)} to ${(most.whiskey_bottle * 1000).toFixed(2)}`);
+    });
+
+    it(`[${tier}] each whiskey drawn carries its vessel's fit: it begins just over the foot, an upright glass's is unturned, and one that leans keeps the plain column`, async () => {
+      aBrowser();
+      const { stage, ctx, root } = stageOf(tier);
+      await buildTable(stage, ctx);
+      const world = emptyWorld(config, 1987);
+      setPictureT(world.things);
+      system.draw!(world, FRAME);
+      const mesh = root.getObjectByName("every liquid") as THREE.InstancedMesh;
+      const rows = mesh.userData.rows as string[];
+      const fits = () => mesh.geometry.getAttribute(WHISKEY_FIT_ATTR) as THREE.InstancedBufferAttribute;
+      const place = (row: number): number[] => (mesh.userData.place as (r: number) => number[])(row);
+      for (const [id, kindName] of [["glass.You", "glass"], ["glass.Sal", "glass"], ["whiskey_bottle", "whiskey_bottle"]] as const) {
+        const row = rows.indexOf(`${id} liquid`);
+        expect(row, id).toBeGreaterThanOrEqual(0);
+        const fit = whiskeyFitOf(kindName)!;
+        expect(fits().getX(row)).toBeCloseTo(fit.shape, 4);
+        expect(fits().getY(row)).toBeCloseTo(fit.heel, 6);
+        expect(fits().getZ(row)).toBeCloseTo(fit.heelScale, 6);
+        expect(fits().getW(row)).toBeCloseTo(fit.floor, 6);
+        const m = place(row);
+        expect(m[0]).toBeCloseTo(fit.rad, 6);
+        // No clear band under it: its bottom is `bottom` over the felt (2 to 3 mm), its top at the fill.
+        expect(m[13] - m[5] / 2 - TABLE.feltY).toBeCloseTo(fit.bottom, 6);
+        expect(fit.bottom).toBeLessThanOrEqual(0.003);
+        expect(m[13] + m[5] / 2 - TABLE.feltY).toBeCloseTo(START_FILL[kindName] * kindOf(kindName).size[1], 6);
+      }
+      // A glass and the bottle have fits of different signs: a slope, and a rounded square.
+      expect(whiskeyFitOf("glass")!.shape).toBeGreaterThan(0);
+      expect(whiskeyFitOf("whiskey_bottle")!.shape).toBeLessThan(0);
+      expect(whiskeyFitOf("ashtray")).toBe(null);
+      // A glass that leans: the plain column, all four numbers 0, narrower than the fitted one.
+      const sal = world.things.list.find((t) => t.id === "glass.Sal")!;
+      sal.q = [Math.sin(0.2), 0, 0, Math.cos(0.2)];
+      system.draw!(world, FRAME);
+      const leaning = (mesh.userData.rows as string[]).indexOf("glass.Sal liquid");
+      expect(leaning).toBeGreaterThanOrEqual(0);
+      expect([fits().getX(leaning), fits().getY(leaning), fits().getZ(leaning), fits().getW(leaning)]).toEqual([0, 0, 0, 0]);
+      expect(place(leaning)[0]).toBeLessThan(whiskeyFitOf("glass")!.rad);
+    });
+  }
 });

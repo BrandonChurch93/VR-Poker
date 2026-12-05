@@ -454,28 +454,129 @@ const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: st
  */
 export const WHISKEY_LOOK = {
   /** Each is a multiple of the whiskey's own painted colour (the props file's picture), red, green, blue. */
-  core: [0.26, 0.27, 0.16],
-  side: [1.0, 1.25, 0.9],
+  core: [0.28, 0.25, 0.09],
+  side: [0.9, 1.0, 0.5],
   /** How far the light on the column's side is taken as the light on a level top, 0 to 1. */
   through: 0.8,
-  foot: [1.0, 1.2, 0.9],
-  top: [0.32, 0.3, 0.17],
+  foot: [1.25, 1.5, 0.9],
+  top: [0.7, 0.45, 0.06],
   line: [1.0, 1.1, 0.7],
+  /** The bright bent streaks on the whiskey's top (the approved seat view's: gold on amber): how much brighter than the top, red, green, blue. */
+  streak: [1.7, 2.0, 1.6],
   /** How much of the room's mirrored picture the whiskey keeps (the props file gives 1). */
-  mirror: 0.2,
+  mirror: 0.1,
   /** How much of what is behind the whiskey it covers, through its middle and at its two sides. */
   coverCore: 0.95,
   coverSide: 0.8,
 } as const;
+/**
+ * HOW THE WHISKEY IS FITTED TO ITS VESSEL (the lead's B598, 1: the whiskey reaches the walls, nothing floats).
+ * The whiskey is one unit column for every glass and the bottle, one draw on both tiers. Its vertex program
+ * gives each one the shape of its vessel: a glass's straight slope from foot to rim, the bottle's rounded
+ * square with its narrowed heel. It is drawn `inset` inside the vessel's OUTER wall: a round wall of glass
+ * shows what it holds out to its own outline, so a column drawn to the inner wall reads as a plug. The numbers
+ * are the vessels' as pipeline/blender/table/build_props.py builds them (build_whiskey_glass,
+ * build_whiskey_bottle); tests/table.built.test.ts holds this outline against the two models, both tiers.
+ * Heights are over the vessel's foot, metres. `top` is where the wall stops running straight (a glass's lip, the
+ * bottle's shoulder): the whiskey is drawn no higher, so a full bottle reads as filled to its shoulder.
+ */
+export const WHISKEY_FIT = {
+  glass: { inset: 0.0006, bottom: 0.003, heel: 0.0035, heelScale: 1, floor: 0.0155, top: 0.0795, round: { footR: 0.034, rimR: 0.039, footH: 0.0025, rimH: 0.0825 } },
+  whiskey_bottle: { inset: 0.0012, bottom: 0.002, heel: 0.008, heelScale: 0.9, floor: 0.012, top: 0.176, square: { half: 0.046 * 0.98, power: 3.3 } },
+} as const;
+export interface WhiskeyFit {
+  /** The column's radius where the wall begins to run straight (for the bottle: its half width, across a flat side). */
+  rad: number;
+  /** How high over the vessel's foot the column begins. */
+  bottom: number;
+  /** A round vessel: how much of `rad` the radius gains for each metre of height. The bottle: minus the power of its rounded square. */
+  shape: number;
+  /** How high over the column's bottom the wall begins to run straight, and how much narrower the bottom is. */
+  heel: number;
+  heelScale: number;
+  /** How high over the column's bottom the vessel's inner floor lies: under it the whiskey is seen through thick glass. */
+  floor: number;
+  /** The tallest the column is drawn: over it the wall turns in (a glass's lip, the bottle's shoulder). */
+  most: number;
+}
+/** The fit of a vessel that stands upright or is carried on its own axis; `null` for a kind that holds none. */
+export const whiskeyFitOf = (kindName: string): WhiskeyFit | null => {
+  if (kindName === "glass") {
+    const f = WHISKEY_FIT.glass;
+    const slope = (f.round.rimR - f.round.footR) / (f.round.rimH - f.round.footH);
+    const rad = f.round.footR + slope * (f.heel - f.round.footH) - f.inset;
+    return { rad, bottom: f.bottom, shape: slope / rad, heel: f.heel - f.bottom, heelScale: f.heelScale, floor: f.floor - f.bottom, most: f.top - f.bottom };
+  }
+  if (kindName === "whiskey_bottle") {
+    const f = WHISKEY_FIT.whiskey_bottle;
+    return { rad: f.square.half - f.inset, bottom: f.bottom, shape: -f.square.power, heel: f.heel - f.bottom, heelScale: f.heelScale, floor: f.floor - f.bottom, most: f.top - f.bottom };
+  }
+  return null;
+};
+/**
+ * The whiskey's outline as the vertex program draws it: how far from the vessel's axis its side is, `up`
+ * metres over the column's bottom, toward `angle` (radians about the axis; a flat side of the bottle is at 0).
+ * The same sum as the program's, in the same order.
+ */
+export const whiskeyOutline = (fit: WhiskeyFit, up: number, angle: number): number => {
+  const power = -fit.shape;
+  const turn = fit.shape < 0 ? 1 / (Math.abs(Math.cos(angle)) ** power + Math.abs(Math.sin(angle)) ** power) ** (1 / power) : 1;
+  const at = (h: number): number => fit.rad * turn * (fit.shape < 0 ? 1 : 1 + fit.shape * (h - fit.heel));
+  if (up >= fit.heel) return at(up);
+  const foot = at(0) * fit.heelScale;
+  return foot + ((at(fit.heel) - foot) * Math.max(0, up)) / fit.heel;
+};
+/** The name of the row each whiskey carries: [shape, heel, heelScale, floor] of its fit; all 0 for a plain column. */
+export const WHISKEY_FIT_ATTR = "whiskeyFit";
 const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
   const w = WHISKEY_LOOK;
   mat.envMapIntensity = w.mirror;
   mat.onBeforeCompile = (shader) => {
+    const fitted = `
+        vWhiskeyAt = position;
+        vWhiskeyUp = normal.y;
+        #ifdef USE_INSTANCING
+          float wTall = length( instanceMatrix[ 1 ].xyz );
+        #else
+          float wTall = 1.0;
+        #endif
+        float wY = position.y;
+        // The ring just over the foot is set where the vessel's wall begins to run straight.
+        if ( ${WHISKEY_FIT_ATTR}.y > 0.0 && wY > -0.49 && wY < -0.4 ) wY = -0.5 + min( ${WHISKEY_FIT_ATTR}.y / wTall, 0.45 );
+        float wOver = ( wY + 0.5 ) * wTall;
+        float wWide = 1.0;
+        if ( ${WHISKEY_FIT_ATTR}.x < 0.0 ) {
+          float wPower = - ${WHISKEY_FIT_ATTR}.x;
+          vec2 wTo = length( position.xz ) > 0.00001 ? abs( normalize( position.xz ) ) : vec2( 1.0, 0.0 );
+          wWide = 1.0 / pow( pow( wTo.x, wPower ) + pow( wTo.y, wPower ), 1.0 / wPower );
+        } else {
+          wWide = 1.0 + ${WHISKEY_FIT_ATTR}.x * ( wOver - ${WHISKEY_FIT_ATTR}.y );
+        }
+        if ( position.y < -0.49 && ${WHISKEY_FIT_ATTR}.z > 0.0 ) wWide *= ${WHISKEY_FIT_ATTR}.z;
+        transformed.y = wY;
+        transformed.xz *= wWide;
+        // The last is the turn of the streaks on its top: each vessel's own, by where it stands.
+        #ifdef USE_INSTANCING
+          float wTurn = dot( instanceMatrix[ 3 ].xz, vec2( 37.0, 23.0 ) );
+        #else
+          float wTurn = 0.0;
+        #endif
+        vWhiskeyOver = vec4( wOver, ${WHISKEY_FIT_ATTR}.w, wTall, wTurn );`;
+    const turned = `
+        if ( ${WHISKEY_FIT_ATTR}.x < 0.0 && abs( normal.y ) < 0.5 && length( position.xz ) > 0.00001 ) {
+          // The bottle's rounded square: its side faces the way that shape's own slope turns.
+          vec2 wFace = pow( abs( normalize( position.xz ) ), vec2( - ${WHISKEY_FIT_ATTR}.x - 1.0 ) ) * sign( position.xz );
+          objectNormal = normalize( vec3( wFace.x, objectNormal.y, wFace.y ) );
+        }`;
+    const declared = `#include <common>\nattribute vec4 ${WHISKEY_FIT_ATTR};\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;\nvarying vec4 vWhiskeyOver;`;
+    const read = shader.vertexShader.includes("#include <begin_vertex>") && shader.vertexShader.includes("#include <beginnormal_vertex>");
+    if (!read) throw new Error("table: three.js's vertex program is not as it was read (r185); the whiskey cannot be fitted to its vessel.");
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWhiskeyAt = position;\nvWhiskeyUp = normal.y;");
+      .replace("#include <common>", declared)
+      .replace("#include <beginnormal_vertex>", `#include <beginnormal_vertex>${turned}`)
+      .replace("#include <begin_vertex>", `#include <begin_vertex>${fitted}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;")
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWhiskeyAt;\nvarying float vWhiskeyUp;\nvarying vec4 vWhiskeyOver;")
       .replace(
         "#include <normal_fragment_maps>",
         `#include <normal_fragment_maps>
@@ -489,17 +590,27 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
         `{
           float wTop = smoothstep( 0.5, 0.9, vWhiskeyUp );
           float wDeep = smoothstep( 0.6, 0.95, abs( dot( wSkin, normalize( vViewPosition ) ) ) );
-          float wFoot = smoothstep( -0.2, -0.5, vWhiskeyAt.y );
+          // Under the vessel's inner floor the whiskey is seen through the thick foot; a plain column has none.
+          float wFoot = vWhiskeyOver.y > 0.0 ? 1.0 - smoothstep( vWhiskeyOver.y - 0.003, vWhiskeyOver.y + 0.001, vWhiskeyOver.x ) : smoothstep( -0.2, -0.5, vWhiskeyAt.y );
           vec3 wWall = mix( ${vec3Of(w.side)}, ${vec3Of(w.core)}, wDeep );
           wWall = mix( wWall, ${vec3Of(w.foot)}, wFoot * 0.7 );
           vec3 wLevel = mix( ${vec3Of(w.top)}, ${vec3Of(w.line)}, smoothstep( 0.84, 0.98, length( vWhiskeyAt.xz ) ) );
+          // Three bent streaks of light on the top, turned by the vessel's own turn.
+          vec2 wOn = mat2( cos( vWhiskeyOver.w ), sin( vWhiskeyOver.w ), - sin( vWhiskeyOver.w ), cos( vWhiskeyOver.w ) ) * vWhiskeyAt.xz;
+          vec2 wA = wOn - vec2( 0.0, 0.9 );
+          vec2 wB = wOn - vec2( -0.3, 0.6 );
+          vec2 wC = wOn - vec2( 0.5, 0.2 );
+          float wStreak = smoothstep( 0.085, 0.0, abs( length( wA ) - 0.75 ) ) * smoothstep( 0.6, 0.3, abs( atan( wA.x, - wA.y ) ) );
+          wStreak += smoothstep( 0.065, 0.0, abs( length( wB ) - 0.9 ) ) * smoothstep( 0.35, 0.17, abs( atan( wB.x, - wB.y ) - 0.37 ) );
+          wStreak += smoothstep( 0.055, 0.0, abs( length( wC ) - 0.45 ) ) * smoothstep( 0.5, 0.25, abs( atan( - wC.y, - wC.x ) + 0.54 ) );
+          wLevel *= 1.0 + ${vec3Of(w.streak)} * min( wStreak, 1.0 );
           diffuseColor.rgb *= mix( wWall, wLevel, wTop );
           diffuseColor.a = mix( mix( ${glsl(w.coverSide)}, ${glsl(w.coverCore)}, wDeep ), 0.92, wTop );
         }
         #include <emissivemap_fragment>`,
       );
   };
-  mat.customProgramCacheKey = () => "table/whiskey-v3";
+  mat.customProgramCacheKey = () => "table/whiskey-v4";
   return mat;
 };
 
@@ -1066,6 +1177,21 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     "table.thing.liquid",
   );
   liquidInstances.mesh.visible = false;
+  /** Writes one whiskey's fit into its row (WHISKEY_FIT_ATTR); `null` is a plain column. */
+  const putWhiskeyFit = (row: number, fit: WhiskeyFit | null): void => {
+    const geometry = liquidInstances.mesh.geometry;
+    let rows = geometry.getAttribute(WHISKEY_FIT_ATTR) as THREE.InstancedBufferAttribute | undefined;
+    if (!rows || row >= rows.count) {
+      const grown = new Float32Array(Math.max(row + 1, (rows?.count ?? 8) * 2) * 4);
+      if (rows) grown.set(rows.array as Float32Array);
+      rows = new THREE.InstancedBufferAttribute(grown, 4);
+      rows.setUsage(THREE.DynamicDrawUsage);
+      geometry.setAttribute(WHISKEY_FIT_ATTR, rows);
+    }
+    rows.setXYZW(row, fit ? fit.shape : 0, fit ? fit.heel : 0, fit ? fit.heelScale : 0, fit ? fit.floor : 0);
+    rows.needsUpdate = true;
+  };
+  putWhiskeyFit(0, null);
 
   const MAX_DRAW_COORD = 1e4;
   const drawPos: [number, number, number] = [0, 0, 0];
@@ -1233,14 +1359,18 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       }
       if (!holdsLiquid(t)) continue;
       const kind = kindOf(t.kind);
-      const baseLift = glb ? (t.kind === "glass" ? 0.0155 : t.kind === "whiskey_bottle" ? 0.012 : 0) : 0;
-      const rad = t.kind === "whiskey_bottle" ? kind.size[0] * 0.44 : kind.size[0] * 0.41;
+      // With the models: the whiskey is fitted to its vessel (WHISKEY_FIT). Without them the plain column of before.
+      const fit = glb ? whiskeyFitOf(t.kind) : null;
+      const plainRad = t.kind === "whiskey_bottle" ? kind.size[0] * 0.44 : kind.size[0] * 0.41;
+      const plainLift = glb ? (t.kind === "glass" ? 0.0155 : t.kind === "whiskey_bottle" ? 0.012 : 0) : 0;
       if (override) {
         // Sal's sipping glass (scene-sal-body): the column stays on the glass's own axis so it never pokes through the wall.
-        // Its width and the lift over the thick glass base are the table's (blender-table).
+        // Its width and the lift over the glass's foot are the table's (blender-table).
         const liquid = liquidOf({ ...t, p: [pos[0], pos[1], pos[2]], q: [quat[0], quat[1], quat[2], quat[3]] });
         if (!Number.isFinite(liquid.fill) || liquid.fill <= 0) continue;
-        const tall = Math.max(0.001, Math.min(kind.size[1], kind.size[1] * liquid.fill - baseLift));
+        const baseLift = fit ? fit.bottom : plainLift;
+        const rad = fit ? fit.rad : plainRad;
+        const tall = Math.max(0.001, Math.min(fit ? fit.most : kind.size[1], kind.size[1] * liquid.fill - baseLift));
         const axis = qTurn([quat[0], quat[1], quat[2], quat[3]], [0, 1, 0]);
         const shift = -kind.size[1] / 2 + baseLift + tall / 2;
         liquidPos[0] = pos[0] + axis[0] * shift;
@@ -1249,25 +1379,39 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         liquidScale[0] = rad;
         liquidScale[1] = tall;
         liquidScale[2] = rad;
-        (liquidInstances.mesh.userData.rows as string[])[liquidInstances.put(liquidPos, quat, liquidScale)] = `${t.id ?? ""} liquid`;
+        const row = liquidInstances.put(liquidPos, quat, liquidScale);
+        (liquidInstances.mesh.userData.rows as string[])[row] = `${t.id ?? ""} liquid`;
+        putWhiskeyFit(row, fit);
         continue;
       }
-      // Level and tilt only: a level-topped column from above the thick glass base up to the liquid's top.
+      // Level and tilt only: a level-topped column from the glass's foot up to the liquid's top.
       const liquid = liquidOf(t);
       if (!Number.isFinite(liquid.fill) || liquid.fill <= 0) continue;
       const tilt = Number.isFinite(liquid.tilt) ? liquid.tilt : 0;
+      // A vessel that leans keeps the plain, narrower column: an upright column fitted to a leaning wall would pass through it.
+      const fitted = fit && tilt < 0.02 ? fit : null;
+      const baseLift = fitted ? fitted.bottom : plainLift;
+      const rad = fitted ? fitted.rad : plainRad;
       const lean = Math.cos(tilt);
       const topY = pos[1] + lean * kind.size[1] * (liquid.fill - 0.5);
       const bottomY = pos[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(tilt) + baseLift;
       const maxTall = Math.hypot(kind.size[0], kind.size[1]);
-      const tall = Math.max(0.001, Math.min(maxTall, topY - bottomY));
+      const tall = Math.max(0.001, Math.min(fitted ? fitted.most : maxTall, topY - bottomY));
       liquidPos[0] = pos[0];
       liquidPos[1] = bottomY + tall / 2;
       liquidPos[2] = pos[2];
       liquidScale[0] = rad;
       liquidScale[1] = tall;
       liquidScale[2] = rad;
-      (liquidInstances.mesh.userData.rows as string[])[liquidInstances.put(liquidPos, UPRIGHT, liquidScale)] = `${t.id ?? ""} liquid`;
+      // The bottle is not round: its whiskey is turned about the upright as the bottle is. A glass's stays unturned.
+      let turned: readonly number[] = UPRIGHT;
+      if (fitted && fitted.shape < 0) {
+        const about = Math.hypot(quat[1], quat[3]);
+        if (about > 1e-6) turned = [0, quat[1] / about, 0, quat[3] / about];
+      }
+      const row = liquidInstances.put(liquidPos, turned, liquidScale);
+      (liquidInstances.mesh.userData.rows as string[])[row] = `${t.id ?? ""} liquid`;
+      putWhiskeyFit(row, fitted);
     }
     for (const m of many.values()) m.mesh.visible = m.count() > 0;
   });

@@ -512,12 +512,17 @@ def build_whiskey_glass(detail: str, mat: bpy.types.Material) -> bpy.types.Objec
 
     # Heavy-bottomed rocks tumbler: outer wall + smooth rounded lip + inner wall down to 15.5 mm thick solid base.
     # Concentric flat rings on outer bottom & inner floor with flat_caps=True eliminate white triangle-fan streaks (M153 4a).
+    # The outer wall is one straight slope from the foot's corner (r_bot, 2.5 mm up) to the rim's (r_top, 2.5 mm
+    # under the top): the whiskey is drawn to that slope (src/scenes/table/draw.ts, WHISKEY_FIT; the lead's B598, 1).
+    def outer(y_up: float) -> float:
+        return r_bot + (r_top - r_bot) * (y_up - 0.0025) / (h - 0.005)
+
     profile = [
         (r_bot * 0.72, -hh, 0.02),
         (r_bot * 0.90, -hh, 0.03),
-        (r_bot * 0.99, -hh + 0.0025, 0.05),
-        (r_bot * 1.01, -hh + 0.0155, 0.18),
-        (r_top * 0.97,  0.004, 0.55),
+        (r_bot, -hh + 0.0025, 0.05),
+        (outer(0.0155), -hh + 0.0155, 0.18),
+        (outer(hh + 0.004), 0.004, 0.55),
         (r_top,         hh - 0.0025, 0.95),
         (r_top - 0.0018, hh, 0.98),
         (r_top - 0.0036, hh - 0.0025, 0.95),
@@ -532,20 +537,22 @@ def build_whiskey_glass(detail: str, mat: bpy.types.Material) -> bpy.types.Objec
 
 
 # =============================================================================
-# 5. table.thing.liquid (liquid — unit cylinder scaled by [size[0]*0.42, tall, size[0]*0.42])
+# 5. table.thing.liquid (liquid — the unit column; draw.ts fits it to its glass or the bottle, WHISKEY_FIT)
 # =============================================================================
 def build_liquid(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
-    seg = 14 if detail == "rough" else 24
-    # Full unit vertical bounds [-0.50, +0.50] so liquid rests flush on the glass inner floor at full 27.0 mm height (M153 4a).
-    # Softened top bevel prevents razor-sharp specular ring from the far neon.
+    # As many sides as the glass has, and begun on the same side, so that the whiskey's corners lie under the
+    # glass's (the lead's B598, 1: the whiskey reaches the walls).
+    seg = 18 if detail == "rough" else 32
+    # The unit column: y from -0.50 to +0.50, radius 1, straight sides. src/scenes/table/draw.ts (asWhiskey) fits it
+    # to its vessel in the vertex program: the lowest ring is the foot, the ring at -0.47 is set at the height
+    # where the vessel's wall becomes straight, and the radius follows the wall's slope (a glass) or its rounded
+    # square (the bottle). A soft top edge keeps the far neon from drawing a sharp ring on it.
     profile = [
-        (0.92, -0.50, 0.02),
-        (0.95, -0.15, 0.34),
-        (0.985, 0.22, 0.68),
-        (1.00,  0.44, 0.86),
-        (0.985, 0.49, 0.92),
-        (0.94,  0.50, 0.95),
-        (0.72,  0.485, 0.94),
+        (1.00, -0.50, 0.02),
+        (1.00, -0.47, 0.06),
+        (1.00,  0.47, 0.86),
+        (0.985, 0.495, 0.92),
+        (0.95,  0.50, 0.95),
     ]
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
