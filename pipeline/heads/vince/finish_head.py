@@ -1152,7 +1152,8 @@ for side in ("left", "right"):
     ring = np.r_[np.c_[dense, np.interp(dense, sa, st[:, 1])], np.c_[dense, np.interp(dense, sa, st[:, 2])][::-1]]
     ring = np.vstack([ring, ring[:1]])
     rim = np.minimum(B["rimRadiusMm"] * f, 0.3 * wide)
-    pic, hh, under = [], [], []
+    pic, hh, under, buv = [], [], [], []
+    tile_b = SC["maps"]["brow"]["strands"] * SC["maps"]["brow"]["pitchMm"]
     for i in range(len(al)):
         e = np.r_[0.0, 0.0, 0.12 * rim[i], 0.45 * rim[i], rim[i]]
         zs = np.r_[lo[i] + e, lo[i] + wide[i] * np.array([0.35, 0.5, 0.65]), (hi[i] - e)[::-1]]
@@ -1168,6 +1169,8 @@ for side in ("left", "right"):
         if i in (0, len(al) - 1):
             skirt[:] = True
         pic.extend(np.c_[st[0, 0] + sg * al[i] + np.zeros(na), zs]); hh.extend(np.where(skirt, 0.0, h)); under.extend(skirt)
+        # where the point lies on the brow's own picture (maps.py brow_normal.png): u along the brow, leaning outward as it climbs
+        buv.extend(np.c_[(al[i] - SC["maps"]["brow"]["lean"] * (zs - (lo[i] + hi[i]) / 2)) / tile_b + (0.37 if side == "left" else 0.0), (zs - lo[i]) / tile_b])
     pic = np.array(pic) * 1e-3; hh = np.array(hh) * 1e-3; under = np.array(under)
     foot = pic + mid_b[[0, 2]]
     for rnd in range(6):
@@ -1203,7 +1206,7 @@ for side in ("left", "right"):
     q = fs[len(fs) // 2 + na // 2]
     if np.cross(Pb[q[1]] - Pb[q[0]], Pb[q[2]] - Pb[q[0]])[1] > 0:
         fs = [f_[::-1] for f_ in fs]
-    add_part(Pb, fs, "brow", COL["brow"], (bsel[ti], bw))
+    add_part(Pb, fs, "brow", COL["brow"], (bsel[ti], bw), uv=np.array(buv))
     # how far the roll stands off the skin 1.0 mm in from its edge, station by station (both edges)
     g = hh.reshape(len(al), na) * 1e3; e1 = []
     for i in range(2, len(al) - 2):

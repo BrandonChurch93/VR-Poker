@@ -3,6 +3,7 @@
   skin_normal.jpg   the creases' sharp beds, short tool strokes, the lips' edge: a tangent-space normal map
   skin_colour.jpg   the clay's colour: darker and redder in a crease's bed, the lips, a little red on the cheeks and the nose
   hair_normal.jpg   fine comb lines inside each strand; tiles across the strands
+  brow_normal.png   the brow's combed strands; tiles along the brow (the film head only)
 
 The skin's picture is the face seen from the front: u runs with x (his left), v with z (up), over sculpt.json maps.box.
 A point of the back of the head is given a place on the picture's flat margin (see uv_skin).
@@ -151,4 +152,20 @@ def write(out, SC, lip_z):
     nh = np.stack([-g * Hm["strength"], np.zeros(nu), np.ones(nu)], axis=-1)
     nh /= np.linalg.norm(nh, axis=-1, keepdims=True)
     Image.fromarray(np.repeat(np.clip((nh * 0.5 + 0.5) * 255 + 0.5, 0, 255).astype(np.uint8)[None], 8, axis=0)).save(f"{out}/hair_normal.png")
-    return {"skin": {"size": n, "lines": len(lines), "strokes": st["count"], "lipsInsidePixels": int(ins.sum())}, "hair": {"size": [nu, 8], "linesATile": k_lines}}
+    # the brow: rounded strands side by side, the same all along a strand; the picture tiles along the brow
+    Bm = M["brow"]
+    nb = Bm["size"]
+    rngb = np.random.default_rng(Bm["seed"])
+    wb = 1.0 + rngb.uniform(-0.22, 0.22, Bm["strands"])
+    eb = np.r_[0.0, np.cumsum(wb) / wb.sum()]
+    ub = (np.arange(nb) + 0.5) / nb
+    hb = np.zeros(nb)
+    for e0, e1, a in zip(eb[:-1], eb[1:], rngb.uniform(0.6, 1.0, Bm["strands"])):
+        inside = (ub >= e0) & (ub < e1)
+        hb[inside] = a * Bm["deepMm"] * np.sin(np.pi * (ub[inside] - e0) / (e1 - e0)) ** Bm["round"]
+    gb = np.gradient(np.r_[hb[-1], hb, hb[0]])[1:-1] / (Bm["strands"] * Bm["pitchMm"] / nb)   # mm per mm
+    nbm = np.stack([-gb * Bm["strength"], np.zeros(nb), np.ones(nb)], axis=-1)
+    nbm /= np.linalg.norm(nbm, axis=-1, keepdims=True)
+    Image.fromarray(np.repeat(np.clip((nbm * 0.5 + 0.5) * 255 + 0.5, 0, 255).astype(np.uint8)[None], 8, axis=0)).save(f"{out}/brow_normal.png")
+    return {"skin": {"size": n, "lines": len(lines), "strokes": st["count"], "lipsInsidePixels": int(ins.sum())}, "hair": {"size": [nu, 8], "linesATile": k_lines},
+            "brow": {"size": [nb, 8], "strands": Bm["strands"], "steepestMmPerMm": round(float(np.abs(gb).max()), 3)}}

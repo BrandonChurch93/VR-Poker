@@ -24,6 +24,7 @@ PART_NUMBER = {"skin": 0, "teeth_upper": 1, "teeth_lower": 2, "tongue": 3, "gums
 SOFT = ("skin", "mouth_interior")
 FILM = {"teeth_upper": 1250, "teeth_lower": 1250, "gums": 900, "tongue": 420}     # the film head's hidden parts are thinned; skin, hair and brows keep every point
 HAIR_ROUGH = 0.46
+BROW_ROUGH = 0.5        # the brow is the hair's clay, worked as smooth: its strands catch the light as F2's do
 ROUGH = {"budget": 6600, "parts": {"hair": 1200, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 240, "tongue": 120, "mouth_interior": 220}}
 # The rough file is drawn in 4 draws and under 14,000 triangles (lead's B383 (5), B496 (4)): the skin with the hair, the
 # teeth and the tongue as ONE primitive under the skin's material, each eyeball one primitive, the pick one. So on the
@@ -172,16 +173,21 @@ def build_objects(H, names, ball_rings=10, one_draw=False):
     """one_draw: the rough file's way (see ROUGH): the head one primitive, each eyeball one."""
     # the hair is the same clay worked smoother: its own material on the same mesh, so the comb marks catch the light
     hairy = H["part"] == "hair"
+    browy = H["part"] == "brow"
     uv, colour = H["uv"].copy(), H["colour"].copy()
     if one_draw:
         mg = margin()
         uv[hairy] = mg["uv"]
+        uv[browy] = 0.004                        # the flat, plain place of the skin's pictures: the rough head's brow has no strands
         colour[hairy] /= mg["pictureLinear"]
         head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True, normal="skin_normal.png", colour="skin_colour.png")])
     else:
         head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True, normal="skin_normal.png", colour="skin_colour.png"),
-                                                           clay("clay_hair", GEO["colours"]["hair"], vertex_colour=True, rough=HAIR_ROUGH, normal="hair_normal.png")],
-                          [1 if hairy[p[0]] else 0 for p in H["polys"]])
+                                                           clay("clay_hair", GEO["colours"]["hair"], vertex_colour=True, rough=HAIR_ROUGH, normal="hair_normal.png"),
+                                                           clay("clay_brow", GEO["colours"]["brow"], vertex_colour=True, rough=BROW_ROUGH, normal="brow_normal.png")],
+                          [1 if hairy[p[0]] else 2 if browy[p[0]] else 0 for p in H["polys"]])
+        # the brow's own material has no colour picture, so its points drop the headroom the skin's colour picture carries
+        colour[browy] /= json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sculpt.json")))["maps"]["colour"].get("headroom", 1.0)
     uvl = head.data.uv_layers.new(name="UVMap")
     li = np.zeros(len(head.data.loops), dtype=np.int32); head.data.loops.foreach_get("vertex_index", li)
     uvl.data.foreach_set("uv", uv[li].astype(np.float32).ravel())
