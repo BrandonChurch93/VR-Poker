@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 248 cut files heard; 235 pass (15 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
+Counts: 249 cut files heard; 236 pass (15 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -50,7 +50,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (235)
+## Passed (236)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -235,6 +235,7 @@ None.
 | `A9.26` | rest9 | Straight. | Straight | not needed | passed |
 | `A9.30` | rest9 | Flush! They all match! | Flush they all match | not needed | passed |
 | `A9.32` | rest9 | Full house. Sorry. | Full House, sorry. | not needed | passed |
+| `A10.06` | rest9 | I'll take that. | I'll take that. | not needed | passed |
 | `A10.08` | rest9 | Yes! | Yes! | not needed | passed |
 | `A10.13` | rest9 | Look at that pile. That's a boat payment. | Look at that pile! That's a boat payment! | not needed | passed |
 | `A10.20` | rest9 | I'm rich — temporarily. | I'm rich, temporarily. | not needed | passed |
