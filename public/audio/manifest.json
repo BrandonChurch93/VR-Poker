@@ -7295,6 +7295,59 @@
     ]
    }
   },
+  "B10.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B10.01",
+     "seconds": 1.5,
+     "loop": null,
+     "lufs": -19.5,
+     "peakDb": -2.6,
+     "index": 0,
+     "id": "B10.01",
+     "take": 1,
+     "source": "audio/voice/cuts/B10.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.38
+    },
+    "firstWordAfterSound": 0.051,
+    "words": [
+     {
+      "w": "Not",
+      "start": 0.081,
+      "end": 0.223
+     },
+     {
+      "w": "your",
+      "start": 0.264,
+      "end": 0.405
+     },
+     {
+      "w": "turn,",
+      "start": 0.507,
+      "end": 0.77
+     },
+     {
+      "w": "new",
+      "start": 0.892,
+      "end": 1.014
+     },
+     {
+      "w": "guy.",
+      "start": 1.074,
+      "end": 1.338
+     }
+    ]
+   }
+  },
   "C6.19": {
    "kind": "line",
    "pieces": [
@@ -39913,6 +39966,108 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"On\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "B10.01",
+    "piece": "B10.01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B10.01.wav",
+    "gainDb": 0,
+    "seconds": 1.5,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.38
+     },
+     "firstWordAfterSound": 0.051,
+     "movedBy": {
+      "start": {
+       "w": "turn,",
+       "by": 0.113,
+       "timing": 0.62,
+       "tool": 0.507
+      },
+      "end": {
+       "w": "guy.",
+       "by": 0.078,
+       "timing": 1.26,
+       "tool": 1.338
+      }
+     },
+     "words": [
+      {
+       "w": "Not",
+       "start": 0.081,
+       "end": 0.223
+      },
+      {
+       "w": "your",
+       "start": 0.264,
+       "end": 0.405
+      },
+      {
+       "w": "turn,",
+       "start": 0.507,
+       "end": 0.77
+      },
+      {
+       "w": "new",
+       "start": 0.892,
+       "end": 1.014
+      },
+      {
+       "w": "guy.",
+       "start": 1.074,
+       "end": 1.338
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B10.01.ogg",
+      "bytes": 15716,
+      "sha256": "7bb2459758405a76",
+      "seconds": 1.5,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 72000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.500 s on disk against 1.500 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19.5,
+      "timing": "public/audio/opus/voice/B10.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B10.01.mp3",
+      "bytes": 12500,
+      "sha256": "d49d56af1271bf97",
+      "seconds": 1.5,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 72000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.500 s on disk against 1.500 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.9,
+      "timing": "public/audio/mp3/voice/B10.01.json"
+     }
+    }
    },
    {
     "id": "C6.19",

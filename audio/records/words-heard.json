@@ -19154,6 +19154,82 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 1:57 AM MT",
    "file": "out/work/sound/rest-cuts/D3.07.take1/D3.07.wav"
+  },
+  "d0045eed5d4ec7d8d2ccad53ef698b5868de11358e755cf2216f730cad032bd7:small.en": {
+   "text": "Not your turn, new guy.",
+   "words": [
+    {
+     "w": "Not",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.893
+    },
+    {
+     "w": "your",
+     "start": 0.22,
+     "end": 0.4,
+     "p": 0.994
+    },
+    {
+     "w": "turn,",
+     "start": 0.4,
+     "end": 0.8,
+     "p": 1
+    },
+    {
+     "w": "new",
+     "start": 0.94,
+     "end": 1,
+     "p": 0.963
+    },
+    {
+     "w": "guy.",
+     "start": 1,
+     "end": 1.24,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:57 AM MT",
+   "file": "audio/voice/source/B10.01.take1.wav"
+  },
+  "e7441e38ad893629b81ed9784b4b5e0ef85a791034cb4c3ab48ddbab467ccd53:small.en": {
+   "text": "Not your turn, new guy.",
+   "words": [
+    {
+     "w": "Not",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.879
+    },
+    {
+     "w": "your",
+     "start": 0.2,
+     "end": 0.38,
+     "p": 0.994
+    },
+    {
+     "w": "turn,",
+     "start": 0.38,
+     "end": 0.78,
+     "p": 1
+    },
+    {
+     "w": "new",
+     "start": 0.96,
+     "end": 0.98,
+     "p": 0.964
+    },
+    {
+     "w": "guy.",
+     "start": 0.98,
+     "end": 1.22,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:57 AM MT",
+   "file": "out/work/sound/rest-cuts/B10.01.take1/B10.01.wav"
   }
  },
  "rows": {
@@ -25673,6 +25749,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:55 AM MT"
+  },
+  "B10.01": {
+   "id": "B10.01",
+   "piece": "rest9",
+   "take": "B10.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Not your turn, new guy.",
+   "cut": {
+    "file": "audio/voice/source/B10.01.take1.wav",
+    "start": 0.02,
+    "end": 1.52
+   },
+   "sha256": "e7441e38ad893629",
+   "first": {
+    "model": "small.en",
+    "heard": "Not your turn, new guy.",
+    "pass": true,
+    "want": [
+     "not",
+     "your",
+     "turn",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "not",
+     "your",
+     "turn",
+     "new",
+     "guy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:57 AM MT"
   }
  }
 }
