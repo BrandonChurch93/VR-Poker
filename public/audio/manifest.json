@@ -4546,6 +4546,59 @@
     ]
    }
   },
+  "A5.18": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A5.18",
+     "seconds": 2.06,
+     "loop": null,
+     "lufs": -20.1,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "A5.18",
+     "take": 1,
+     "source": "audio/voice/cuts/A5.18.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.94
+    },
+    "firstWordAfterSound": 0.09,
+    "words": [
+     {
+      "w": "I'm",
+      "start": 0.12,
+      "end": 0.2
+     },
+     {
+      "w": "good.",
+      "start": 0.28,
+      "end": 0.52
+     },
+     {
+      "w": "Yeah,",
+      "start": 0.92,
+      "end": 1.08
+     },
+     {
+      "w": "I'm",
+      "start": 1.48,
+      "end": 1.56
+     },
+     {
+      "w": "good.",
+      "start": 1.64,
+      "end": 1.8
+     }
+    ]
+   }
+  },
   "A5.20": {
    "kind": "line",
    "pieces": [
@@ -34024,6 +34077,94 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Gimme\" starts at 0.241 s, the file sounds from 0.03 s, 0.211 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "A5.18",
+    "piece": "A5.18",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/A5.18.wav",
+    "gainDb": 0,
+    "seconds": 2.06,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.94
+     },
+     "firstWordAfterSound": 0.09,
+     "words": [
+      {
+       "w": "I'm",
+       "start": 0.12,
+       "end": 0.2
+      },
+      {
+       "w": "good.",
+       "start": 0.28,
+       "end": 0.52
+      },
+      {
+       "w": "Yeah,",
+       "start": 0.92,
+       "end": 1.08
+      },
+      {
+       "w": "I'm",
+       "start": 1.48,
+       "end": 1.56
+      },
+      {
+       "w": "good.",
+       "start": 1.64,
+       "end": 1.8
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A5.18.ogg",
+      "bytes": 17811,
+      "sha256": "9b5a4a38df0dfb0e",
+      "seconds": 2.06,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 98880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.060 s on disk against 2.060 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -20.1,
+      "timing": "public/audio/opus/voice/A5.18.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A5.18.mp3",
+      "bytes": 16916,
+      "sha256": "392695307754b236",
+      "seconds": 2.06,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 98880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.060 s on disk against 2.060 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -20.4,
+      "timing": "public/audio/mp3/voice/A5.18.json"
+     }
+    }
    },
    {
     "id": "A5.20",

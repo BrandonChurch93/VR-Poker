@@ -18628,6 +18628,82 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:45 AM MT",
    "file": "out/work/sound/rest-cuts/A7.11.take1/A7.11.wav"
+  },
+  "9102bad13e4074c13efae3f01cd0dd1aa81ad8d8ad4bd355b9062d5524940760:small.en": {
+   "text": "I'm good. Yeah, I'm good.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.948
+    },
+    {
+     "w": "good.",
+     "start": 0.3,
+     "end": 0.46,
+     "p": 0.988
+    },
+    {
+     "w": "Yeah,",
+     "start": 0.94,
+     "end": 1.14,
+     "p": 0.953
+    },
+    {
+     "w": "I'm",
+     "start": 1.4,
+     "end": 1.64,
+     "p": 0.993
+    },
+    {
+     "w": "good.",
+     "start": 1.64,
+     "end": 1.8,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:46 AM MT",
+   "file": "audio/voice/source/A5.18.take1.wav"
+  },
+  "f1b8027a3bdc68dc7a98e5fdf6e410db59d944ac66a644be1a5d8893a974da95:small.en": {
+   "text": "I'm good. Yeah, I'm good.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.946
+    },
+    {
+     "w": "good.",
+     "start": 0.28,
+     "end": 0.42,
+     "p": 0.986
+    },
+    {
+     "w": "Yeah,",
+     "start": 0.9,
+     "end": 1.1,
+     "p": 0.946
+    },
+    {
+     "w": "I'm",
+     "start": 1.4,
+     "end": 1.6,
+     "p": 0.994
+    },
+    {
+     "w": "good.",
+     "start": 1.6,
+     "end": 1.76,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:46 AM MT",
+   "file": "out/work/sound/rest-cuts/A5.18.take1/A5.18.wav"
   }
  },
  "rows": {
@@ -24849,6 +24925,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:45 AM MT"
+  },
+  "A5.18": {
+   "id": "A5.18",
+   "piece": "rest9",
+   "take": "A5.18.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I'm good. Yeah, I'm good.",
+   "cut": {
+    "file": "audio/voice/source/A5.18.take1.wav",
+    "start": 0.04,
+    "end": 2.1
+   },
+   "sha256": "f1b8027a3bdc68dc",
+   "first": {
+    "model": "small.en",
+    "heard": "I'm good. Yeah, I'm good.",
+    "pass": true,
+    "want": [
+     "im",
+     "good",
+     "yeah",
+     "im",
+     "good"
+    ],
+    "got": [
+     "im",
+     "good",
+     "yeah",
+     "im",
+     "good"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:46 AM MT"
   }
  }
 }
