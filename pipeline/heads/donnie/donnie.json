@@ -1759,6 +1759,21 @@
    "fromShare": 0.05,
    "pastShare": 1.2
   },
+  "cornersEnd": {
+   "note": "each end of the opening drawn in round the ball (see cornersEnd in eyes()): what lies between fromDeg and endDeg from straight ahead is drawn in evenly so that endDeg comes to toDeg; past endDeg the move dies away over pastDeg. endDeg is where the opening ended (MEASURED with eye_map.py); toDeg is kept under eye.whiteShade.toDeg.",
+   "outer": {
+    "fromDeg": 42,
+    "endDeg": 67,
+    "toDeg": 54,
+    "pastDeg": 30
+   },
+   "inner": {
+    "fromDeg": 48,
+    "endDeg": 60,
+    "toDeg": 55,
+    "pastDeg": 20
+   }
+  },
   "sidePads": [
    {
     "fromMm": 4,
@@ -2068,7 +2083,7 @@
   "upperTravelTimes": 0.7,
   "upperFadeMm": 16,
   "corners": {
-   "note": "the eye's corners at rest (see THE CORNERS AT REST in build_head.py). hollow: skin from fromMm to toMm toward the nose of the inner corner one sees (the first column whose opening is openMm or more), within halfHeightMm of the corner's height and more than frontOfMiddleMm in front of the ball's middle, is brought forward until no point lies behind the mean of its neighbours (rounds passes). outerEndDeg: past this angle round the ball the two lids are turned to meet, outerMeetShareUp of the way up the opening there, over outerRampMm before it, the turn fading over outerFadeMm from each lid's edge. broughtOutOverOpeningMm: in the blink the lower lid is brought out to the upper lid's surface in full only where the opening at rest is this tall, and not at all where there is none.",
+   "note": "the eye's corners at rest (see WHICH POINTS ARE THE UPPER LID'S and THE CORNERS AT REST in build_head.py). The line that parts the upper lid's points from the lower lid's is the middle of the opening, column by column, level beyond each corner one sees (the end of the run of columns, from the eye's middle, whose opening is openMm or more); found in lineRounds rounds from a level line firstLineMm from the eye line. hollow: skin from fromMm to toMm toward the nose of the inner corner one sees, within halfHeightMm of that corner's height and more than frontOfMiddleMm in front of the ball's middle, is brought forward until no point lies behind the mean of its neighbours (rounds passes). broughtOutOverOpeningMm: in the blink the lower lid is brought out to the upper lid's surface in full only where the opening at rest is this tall, and not at all where there is none. outerOverCloseMm: in the blink each lid goes this much past the meeting line at the outer corner one sees and beyond it, from nothing overFromMm inside it.",
    "openMm": 1.2,
    "hollow": {
     "fromMm": -1.0,
@@ -2077,11 +2092,11 @@
     "frontOfMiddleMm": 9,
     "rounds": 400
    },
-   "outerEndDeg": 55,
-   "outerRampMm": 1.5,
-   "outerMeetShareUp": 0.5,
-   "outerFadeMm": 6,
-   "broughtOutOverOpeningMm": 2.0
+   "broughtOutOverOpeningMm": 2.0,
+   "firstLineMm": -3.0,
+   "lineRounds": 4,
+   "outerOverCloseMm": 1.5,
+   "overFromMm": 3.0
   }
  },
  "mouthLineMm": -91,
