@@ -21,6 +21,8 @@ import { hearing } from "./lib/words.mjs";
 import { readLedger, writeLedger } from "./lib/ledger.mjs";
 import { isRest9Row } from "./lib/rest.mjs";
 import { checksSay } from "./lib/plan.mjs";
+import { REST9 } from "./lib/rest.mjs";
+import { voicedFrames, endOfPitch, PITCH } from "./lib/pitch.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const P = { source: path.join(root, "audio/voice/source"), cuts: path.join(root, "audio/voice/cuts"), records: path.join(root, "audio/records"), ledger: path.join(root, "audio/LEDGER.csv"), work: path.join(root, "out/work/halves") };
@@ -31,6 +33,72 @@ const mtNow = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/Boise"
 
 /** The numbers of the cut. Silence is kit/12-SOUND.md, section 6: 40 dB under the file's own peak, in 10 ms slices. */
 export const HALVES = { sliceSeconds: 0.01, silenceDbUnderPeak: 40, joinGapSeconds: 0.05, minBetweenSeconds: 0.2, keepSilenceSeconds: 0.15, fadeSeconds: 0.005, lettersOffSeconds: 0.1 };
+
+/** The lead's conditions for a first take of Job 3 cut by this road (B544 (3), Dec 5, 2026, 1:55 AM MT). */
+export const B544 = { quietKeptSeconds: 0.04, rule: "the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT" };
+
+/** The level of the sounding slices of a file's samples, in dB under full scale (root mean square), and its loudest sample. Pure. */
+export const levelOfSound = (samples, rate, from = 0, to = samples.length / rate, n = HALVES) => {
+  const step = Math.round(rate * n.sliceSeconds);
+  let top = 0;
+  for (let i = Math.round(from * rate); i < Math.min(samples.length, Math.round(to * rate)); i++) top = Math.max(top, Math.abs(samples[i]));
+  const line = top * 10 ** (-n.silenceDbUnderPeak / 20);
+  let sum = 0;
+  let count = 0;
+  for (let s = Math.round(from * rate); s < Math.min(samples.length, Math.round(to * rate)); s += step) {
+    let m = 0;
+    let q = 0;
+    const end = Math.min(samples.length, s + step);
+    for (let i = s; i < end; i++) {
+      m = Math.max(m, Math.abs(samples[i]));
+      q += samples[i] * samples[i];
+    }
+    if (m < line || top === 0) continue;
+    sum += q;
+    count += end - s;
+  }
+  return { rmsDb: count ? 10 * Math.log10(sum / count / (32768 * 32768)) : -Infinity, peakDb: 20 * Math.log10(Math.max(1, top) / 32768) };
+};
+
+/**
+ * What B544 (3)(a) asks of one stretch, measured on the take. `runs`: the take's sounding runs; `s`: the stretch.
+ * One sound only in the stretch (nothing of the other stretch, no breath over the silence line); the quiet kept on
+ * each side of that sound; both ends of the cut in a slice with no sound; how the pitch ends. Pure.
+ */
+export const stretchMeasures = (samples, rate, runs, s, n = HALVES, b = B544) => {
+  const inside = runs.filter((r) => r.to > s.start && r.from < s.end);
+  const step = Math.round(rate * n.sliceSeconds);
+  let top = 0;
+  for (let i = 0; i < samples.length; i++) top = Math.max(top, Math.abs(samples[i]));
+  const line = top * 10 ** (-n.silenceDbUnderPeak / 20);
+  const quietAt = (t) => {
+    const a = Math.max(0, Math.min(samples.length - step, Math.round(t * rate) - Math.floor(step / 2)));
+    let m = 0;
+    for (let i = a; i < a + step; i++) m = Math.max(m, Math.abs(samples[i]));
+    return m < line;
+  };
+  // The loudest slice of the stretch outside its sound, in dB under the take's peak: what a breath would raise.
+  let outside = 0;
+  for (let i = Math.round(s.start * rate); i < Math.min(samples.length, Math.round(s.end * rate)); i++) {
+    const t = i / rate;
+    if (inside.some((r) => t >= r.from && t < r.to)) continue;
+    outside = Math.max(outside, Math.abs(samples[i]));
+  }
+  const before = s.sound.from - s.start;
+  const after = s.end - s.sound.to;
+  const pitch = endOfPitch(voicedFrames(samples, rate, s.sound.from, s.sound.to));
+  return {
+    sounds: inside.length,
+    oneSound: inside.length === 1,
+    quietBefore: r3(before),
+    quietAfter: r3(after),
+    quietKept: before >= b.quietKeptSeconds - 1e-9 && after >= b.quietKeptSeconds - 1e-9,
+    cutInQuiet: quietAt(s.start) && quietAt(s.end),
+    outsideDbUnderPeak: outside > 0 && top > 0 ? Math.round(-20 * Math.log10(outside / top) * 10) / 10 : null,
+    pitch,
+    endsDownOrHeld: pitch.ends === "down" || pitch.ends === "held",
+  };
+};
 
 /** The sounding runs of one channel of samples, and the longest silence between two of them. Pure. */
 export const twoHalves = (samples, rate, from = 0, to = samples.length / rate, n = HALVES) => {
@@ -114,9 +182,27 @@ if (isMain) {
   const row = JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8")).find((l) => l.id === id);
   if (!row) fail(`${id} is not in script/lines.json.`);
   const spoken = row.spoken ?? row.text ?? "";
+  // A first take of Job 3 is cut under the lead's conditions (B544 (3)); so is any line asked for with --b544.
+  const strict = cut.of === REST9.of || Boolean(flag("b544"));
   const { same, wordless } = sameWords();
   const data = readData();
   fs.mkdirSync(P.work, { recursive: true });
+
+  // The level of the man's other kept lines: the sounding slices' root mean square, lowest and highest (B544 (3)(b)).
+  let manRange = null;
+  const rangeOfMan = (man, not) => {
+    const all = [];
+    for (const n of fs.readdirSync(P.cuts).filter((x) => x.endsWith(".json"))) {
+      const c = JSON.parse(fs.readFileSync(path.join(P.cuts, n), "utf8"));
+      if (c.speaker !== man || c.id === not || c.kind !== "line" || !fs.existsSync(path.join(P.cuts, `${c.id}.wav`))) continue;
+      const raw = spawnSync("ffmpeg", ["-v", "error", "-i", path.join(P.cuts, `${c.id}.wav`), "-f", "s16le", "-ac", "1", "-"], { maxBuffer: 1 << 28 }).stdout;
+      const x = new Int16Array(raw.buffer, raw.byteOffset, raw.length >> 1);
+      const rate = Number(spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=sample_rate", "-of", "csv=p=0", path.join(P.cuts, `${c.id}.wav`)], { encoding: "utf8" }).stdout.trim());
+      all.push({ id: c.id, db: levelOfSound(x, rate).rmsDb });
+    }
+    all.sort((a, b) => a.db - b.db);
+    return { man, lines: all.length, min: all[0]?.db ?? -Infinity, max: all[all.length - 1]?.db ?? Infinity, lowest: all[0]?.id ?? null, highest: all[all.length - 1]?.id ?? null };
+  };
 
   // The take the cut stands on first; then the row's other take (both are kept; neither is bought again).
   const base = cut.halves ? cut.halves.takeBefore : cut.take;
@@ -164,32 +250,46 @@ if (isMain) {
       return { first: a, second: b, once: a.pass && b.pass, either: a.pass || b.pass };
     });
     writeData(data);
-    const entry = { stem, wav, rate, take, al, spokenAt, letters, h, lettered, files, heard };
+    const measures = strict ? h.stretches.map((s) => stretchMeasures(samples, rate, h.runs, s)) : null;
+    const levels = strict ? h.stretches.map((s) => levelOfSound(samples, rate, s.start, s.end)) : null;
+    const range = strict ? (manRange ??= rangeOfMan(row.speaker, id)) : null;
+    const fits = (i) => heard[i].once && measures[i].oneSound && measures[i].quietKept && measures[i].cutInQuiet && measures[i].endsDownOrHeld && levels[i].rmsDb >= range.min - 1e-9 && levels[i].rmsDb <= range.max + 1e-9;
+    const entry = { stem, wav, rate, take, al, spokenAt, letters, h, lettered, files, heard, measures, levels, range };
     tried.push(entry);
     // The stretch with the letters if it is heard as the row's words once; else the other, if that one is.
-    const pick = order.find((i) => heard[i].once) ?? order.find((i) => heard[i].either);
+    // Under B544 (3): the stretch with the letters if both hearings hear the row's words once in it and every
+    // measure holds (one sound, the quiet kept, the cut in quiet, the pitch ends down or held, the level in the
+    // man's range); else the other, if that one does; else neither, and the line waits for its second take.
+    const pick = strict ? order.find(fits) : order.find((i) => heard[i].once) ?? order.find((i) => heard[i].either);
     if (pick !== undefined) {
       chosen = { ...entry, pick };
       break;
     }
   }
 
+  const measureLine = (t, i) => {
+    const m = t.measures[i];
+    const l = t.levels[i];
+    const p = m.pitch;
+    return `${m.sounds} sound${m.sounds === 1 ? "" : "s"} in it (${m.oneSound ? "PASS" : "FAIL"}: one only); quiet kept ${f3(m.quietBefore)} s before and ${f3(m.quietAfter)} s after its sound (${m.quietKept ? "PASS" : "FAIL"}: ${B544.quietKeptSeconds} s or more each side); both ends of the cut in a slice under the silence line (${m.cutInQuiet ? "PASS" : "FAIL"}); the loudest sample outside its sound ${m.outsideDbUnderPeak === null ? "none" : `${m.outsideDbUnderPeak.toFixed(1)} dB under the take's peak`}; the pitch over its last voiced ${Math.round(p.frames * PITCH.hopSeconds * 1000)} ms ${p.ends === null ? `could not be measured (${p.why})` : `${p.ends === "down" ? "falls" : p.ends === "held" ? "holds" : "rises"}: ${p.semitones.toFixed(2)} semitones, ${p.hzFrom.toFixed(0)} to ${p.hzTo.toFixed(0)} Hz by the line through ${p.frames} frames`} (${m.endsDownOrHeld ? "PASS" : "FAIL"}: falls, or holds within ${PITCH.holdsWithinSemitones} semitone); level of its sound ${l.rmsDb.toFixed(1)} dB against ${t.range.min.toFixed(1)} to ${t.range.max.toFixed(1)} dB over ${t.range.man}'s ${t.range.lines} other kept lines (${l.rmsDb >= t.range.min && l.rmsDb <= t.range.max ? "PASS" : "FAIL"}); both hearings hear the row's words once (${t.heard[i].once ? "PASS" : "FAIL"})`;
+  };
   for (const t of tried) {
     if (!t.h) {
       console.log(`${t.stem}: ${t.why}`);
       continue;
     }
     console.log(`${t.stem}: sounding runs ${t.h.runs.map((r) => `${f3(r.from)} to ${f3(r.to)}`).join(", ")}; the silence between the halves ${f3(t.h.silence.from)} to ${f3(t.h.silence.to)} (${f3(t.h.silence.to - t.h.silence.from)} s); the service's letters ${f3(t.letters.start)} to ${f3(t.letters.end)}: in the ${t.lettered === 0 ? "first" : "second"} stretch`);
+    if (t.measures) t.h.stretches.forEach((s, i) => console.log(`  ${i === 0 ? "first" : "second"} stretch, measured (${B544.rule}): ${measureLine(t, i)}`));
     t.h.stretches.forEach((s, i) => console.log(`  ${i === 0 ? "first" : "second"} stretch ${f3(s.start)} to ${f3(s.end)} (sound ${f3(s.sound.from)} to ${f3(s.sound.to)}): ${t.heard[i].first.model} heard "${t.heard[i].first.heard}" (${t.heard[i].first.pass ? "the row's words once" : "not the row's words once"}); ${t.heard[i].second.model} heard "${t.heard[i].second.heard}" (${t.heard[i].second.pass ? "the row's words once" : "not the row's words once"})`));
   }
   if (!chosen) {
-    console.log(`${id}: neither stretch of any kept take is heard as the row's words once. Nothing was written; the row stays failed and with the manager (kit/addenda/009, M27).`);
+    console.log(strict ? `${id}: neither stretch of its take holds every measure of ${B544.rule}. Nothing was written; the line waits for its one second take, after the whole first pass.` : `${id}: neither stretch of any kept take is heard as the row's words once. Nothing was written; the row stays failed and with the manager (kit/addenda/009, M27).`);
     process.exit(3);
   }
   const s = chosen.h.stretches[chosen.pick];
   const other = chosen.h.stretches[1 - chosen.pick];
   const which = chosen.pick === 0 ? "first" : "second";
-  console.log(`${id}: kept the ${which} stretch of ${chosen.stem} (${chosen.pick === chosen.lettered ? "the one in which the service's letters lie" : "the other one: the stretch with the letters is not heard as the row's words once"}).`);
+  console.log(`${id}: kept the ${which} stretch of ${chosen.stem} (${chosen.pick === chosen.lettered ? "the one in which the service's letters lie" : strict ? "the other one: the stretch with the letters does not hold every measure" : "the other one: the stretch with the letters is not heard as the row's words once"}).`);
   if (flag("look")) process.exit(0);
 
   // The cut file and the other stretch (kept for Brandon; it does not ship).
@@ -232,6 +332,18 @@ if (isMain) {
       other: { file: rel(otherFile), start: r3(other.start), end: r3(other.end) },
       heard: Object.fromEntries(chosen.heard.map((x, i) => [i === 0 ? "first" : "second", { [x.first.model]: x.first.heard, [x.second.model]: x.second.heard }])),
       tried: tried.map((t) => t.stem),
+      ...(strict
+        ? {
+            b544: {
+              rule: B544.rule,
+              firstTake: !/\.remake$/.test(chosen.stem),
+              measures: Object.fromEntries(chosen.measures.map((m, i) => [i === 0 ? "first" : "second", { ...m, levelDb: Math.round(chosen.levels[i].rmsDb * 10) / 10 }])),
+              rangeOfTheMan: { ...chosen.range, min: Math.round(chosen.range.min * 10) / 10, max: Math.round(chosen.range.max * 10) / 10 },
+              pitchNumbers: PITCH,
+              bothStretchesKept: chosen.files.map((f) => rel(f)),
+            },
+          }
+        : {}),
     },
   };
   fs.writeFileSync(cutFile, JSON.stringify(now, null, 1) + "\n");
@@ -278,7 +390,8 @@ if (isMain) {
         : `- Take ${t.stem}: ${t.why}`,
     ),
     ...tried.filter((t) => t.h).flatMap((t) => t.h.stretches.map((x, i) => `  - ${t.stem}, ${i === 0 ? "first" : "second"} stretch, ${f3(x.start)} to ${f3(x.end)} s: ${t.heard[i].first.model} heard "${t.heard[i].first.heard}"; ${t.heard[i].second.model} heard "${t.heard[i].second.heard}" (STATED by a tool, ${TOOL}; not a hearing by a person)`)),
-    `- Kept: the ${which} stretch of \`${chosen.stem}\`, ${f3(s.start)} to ${f3(s.end)} s (${f3(len)} s), ${chosen.pick === chosen.lettered ? "the one in which the service's letters lie" : "the other one, because the stretch with the letters is not heard as the row's words once"}: \`${rel(out)}\` (sha256 ${sha(out).slice(0, 16)})`,
+    ...(strict ? [`- Measured on each stretch (${B544.rule}; the pitch by autocorrelation, frames of ${PITCH.frameSeconds} s every ${PITCH.hopSeconds} s, the sound owner's numbers):`, ...tried.filter((t) => t.measures).flatMap((t) => t.h.stretches.map((_, i) => `  - ${t.stem}, ${i === 0 ? "first" : "second"} stretch: ${measureLine(t, i)}`)), `- Both stretches are kept in the work folder (not in git): ${chosen.files.map((f) => `\`${rel(f)}\``).join(", ")}`] : []),
+    `- Kept: the ${which} stretch of \`${chosen.stem}\`, ${f3(s.start)} to ${f3(s.end)} s (${f3(len)} s), ${chosen.pick === chosen.lettered ? "the one in which the service's letters lie" : strict ? "the other one, because the stretch with the letters does not hold every measure" : "the other one, because the stretch with the letters is not heard as the row's words once"}: \`${rel(out)}\` (sha256 ${sha(out).slice(0, 16)})`,
     `- The other stretch, kept for Brandon and not shipped: \`${rel(otherFile)}\` (${f3(other.start)} to ${f3(other.end)} s). The whole takes stay in \`audio/voice/source/\``,
     `- Timing data of the file: ${off ? "timed again by the file's own sound at no cost (M23): the letters spread evenly over the measured sound" : "the service's times, moved to the file's start"}; letters ${f3(lettersNow[0].start)} to ${f3(lettersNow[lettersNow.length - 1].end)} s`,
     "- Checks that need no ears, on the file written:",

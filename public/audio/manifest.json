@@ -3864,49 +3864,49 @@
     }
    ],
    "timing": {
-    "passed": false,
-    "state": "not timed: the tool could not place the words",
-    "by": "the service's letter times as they came",
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
     "sound": {
      "from": 0.03,
      "to": 2.21
     },
-    "firstWordAfterSound": 0.1,
+    "firstWordAfterSound": 0,
     "words": [
      {
       "w": "One",
-      "start": 0.13,
-      "end": 0.29
+      "start": 0.03,
+      "end": 0.32
      },
      {
       "w": "stack",
-      "start": 0.37,
-      "end": 0.69
+      "start": 0.32,
+      "end": 0.66
      },
      {
       "w": "past",
-      "start": 0.77,
-      "end": 1.01
+      "start": 0.66,
+      "end": 1
      },
      {
       "w": "the",
-      "start": 1.09,
-      "end": 1.17
+      "start": 1,
+      "end": 1.22
      },
      {
       "w": "line,",
-      "start": 1.25,
-      "end": 1.57
+      "start": 1.22,
+      "end": 1.54
      },
      {
       "w": "new",
-      "start": 1.65,
-      "end": 1.81
+      "start": 1.72,
+      "end": 1.78
      },
      {
       "w": "guy.",
-      "start": 1.89,
-      "end": 2.13
+      "start": 1.78,
+      "end": 2.02
      }
     ]
    }
@@ -4043,54 +4043,54 @@
     }
    ],
    "timing": {
-    "passed": false,
-    "state": "not timed: the tool could not place the words",
-    "by": "the service's letter times as they came",
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
     "sound": {
      "from": 0.03,
      "to": 2.79
     },
-    "firstWordAfterSound": 0.1,
+    "firstWordAfterSound": 0,
     "words": [
      {
       "w": "Fresh",
-      "start": 0.13,
-      "end": 0.37
+      "start": 0.03,
+      "end": 0.36
      },
      {
       "w": "hand,",
-      "start": 0.45,
-      "end": 0.85
+      "start": 0.36,
+      "end": 0.8
      },
      {
       "w": "fresh",
-      "start": 1.09,
-      "end": 1.41
+      "start": 1.16,
+      "end": 1.32
      },
      {
       "w": "chance",
-      "start": 1.49,
-      "end": 1.73
+      "start": 1.32,
+      "end": 1.68
      },
      {
       "w": "to",
-      "start": 1.81,
-      "end": 1.89
+      "start": 1.68,
+      "end": 1.94
      },
      {
       "w": "lose",
-      "start": 1.97,
-      "end": 2.21
+      "start": 1.94,
+      "end": 2.12
      },
      {
       "w": "to",
-      "start": 2.29,
-      "end": 2.37
+      "start": 2.12,
+      "end": 2.36
      },
      {
       "w": "me.",
-      "start": 2.53,
-      "end": 2.69
+      "start": 2.36,
+      "end": 2.64
      }
     ]
    }
@@ -4111,34 +4111,34 @@
     }
    ],
    "timing": {
-    "passed": false,
-    "state": "not timed: the tool could not place the words",
-    "by": "the service's letter times as they came",
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
     "sound": {
      "from": 0.03,
      "to": 1.29
     },
-    "firstWordAfterSound": 0.02,
+    "firstWordAfterSound": 0,
     "words": [
      {
       "w": "Your",
-      "start": 0.05,
-      "end": 0.21
+      "start": 0.03,
+      "end": 0.22
      },
      {
       "w": "move,",
-      "start": 0.29,
-      "end": 0.61
+      "start": 0.22,
+      "end": 0.54
      },
      {
       "w": "new",
-      "start": 0.69,
-      "end": 0.77
+      "start": 0.72,
+      "end": 0.8
      },
      {
       "w": "guy.",
-      "start": 0.85,
-      "end": 1.17
+      "start": 0.8,
+      "end": 1.06
      }
     ]
    }
@@ -4531,6 +4531,72 @@
       "w": "One.",
       "start": 0.23,
       "end": 0.63
+     }
+    ]
+   }
+  },
+  "A5.08": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A5.08",
+     "seconds": 0.84,
+     "loop": null,
+     "lufs": -18.4,
+     "peakDb": -3.4,
+     "index": 0,
+     "id": "A5.08",
+     "take": 1,
+     "source": "audio/voice/cuts/A5.08.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.14,
+     "to": 0.69
+    },
+    "firstWordAfterSound": 0.044,
+    "words": [
+     {
+      "w": "Two.",
+      "start": 0.184,
+      "end": 0.533
+     }
+    ]
+   }
+  },
+  "A5.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A5.09",
+     "seconds": 0.87,
+     "loop": null,
+     "lufs": -19.8,
+     "peakDb": -4.1,
+     "index": 0,
+     "id": "A5.09",
+     "take": 1,
+     "source": "audio/voice/cuts/A5.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.15,
+     "to": 0.74
+    },
+    "firstWordAfterSound": 0.113,
+    "words": [
+     {
+      "w": "Three.",
+      "start": 0.263,
+      "end": 0.546
      }
     ]
    }
@@ -5259,6 +5325,39 @@
       "w": "now.",
       "start": 1.694,
       "end": 1.936
+     }
+    ]
+   }
+  },
+  "A6.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A6.05",
+     "seconds": 0.81,
+     "loop": null,
+     "lufs": -23.1,
+     "peakDb": -4.1,
+     "index": 0,
+     "id": "A6.05",
+     "take": 1,
+     "source": "audio/voice/cuts/A6.05.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.15,
+     "to": 0.66
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "Check.",
+      "start": 0.18,
+      "end": 0.5
      }
     ]
    }
@@ -6534,49 +6633,49 @@
     }
    ],
    "timing": {
-    "passed": false,
-    "state": "not timed: the tool could not place the words",
-    "by": "the service's letter times as they came",
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
     "sound": {
      "from": 0.03,
      "to": 2.41
     },
-    "firstWordAfterSound": -0.04,
+    "firstWordAfterSound": 0,
     "words": [
      {
       "w": "Pot's",
-      "start": -0.01,
-      "end": 0.31
+      "start": 0.03,
+      "end": 0.4
      },
      {
       "w": "yours,",
-      "start": 0.39,
-      "end": 0.63
+      "start": 0.4,
+      "end": 0.56
      },
      {
       "w": "new",
-      "start": 0.71,
-      "end": 0.87
+      "start": 0.8,
+      "end": 0.86
      },
      {
       "w": "guy.",
-      "start": 0.95,
-      "end": 1.19
+      "start": 0.86,
+      "end": 1.18
      },
      {
       "w": "Rake",
-      "start": 1.67,
-      "end": 1.91
+      "start": 1.72,
+      "end": 1.9
      },
      {
       "w": "it",
-      "start": 1.95,
-      "end": 1.99
+      "start": 1.9,
+      "end": 2.04
      },
      {
       "w": "in.",
-      "start": 2.15,
-      "end": 2.31
+      "start": 2.04,
+      "end": 2.28
      }
     ]
    }
@@ -6836,6 +6935,39 @@
     ]
    }
   },
+  "A9.03": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A9.03",
+     "seconds": 0.84,
+     "loop": null,
+     "lufs": -20.5,
+     "peakDb": -1.3,
+     "index": 0,
+     "id": "A9.03",
+     "take": 1,
+     "source": "audio/voice/cuts/A9.03.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.15,
+     "to": 0.73
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "Nothing.",
+      "start": 0.2,
+      "end": 0.6
+     }
+    ]
+   }
+  },
   "A9.09": {
    "kind": "line",
    "pieces": [
@@ -7075,6 +7207,39 @@
       "w": "'em.",
       "start": 2.083,
       "end": 2.19
+     }
+    ]
+   }
+  },
+  "A9.22": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A9.22",
+     "seconds": 0.87,
+     "loop": null,
+     "lufs": -20.8,
+     "peakDb": -5.8,
+     "index": 0,
+     "id": "A9.22",
+     "take": 1,
+     "source": "audio/voice/cuts/A9.22.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.15,
+     "to": 0.79
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "Trips.",
+      "start": 0.15,
+      "end": 0.63
      }
     ]
    }
@@ -7770,38 +7935,38 @@
     }
    ],
    "timing": {
-    "passed": false,
-    "state": "not timed: the tool could not place the words",
-    "by": "the service's letter times as they came",
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
     "sound": {
      "from": 0.03,
      "to": 2.13
     },
-    "firstWordAfterSound": 0.19,
+    "firstWordAfterSound": 0,
     "words": [
      {
       "w": "Raise",
-      "start": 0.22,
-      "end": 0.62
+      "start": 0.03,
+      "end": 0.64
      },
      {
       "w": "from",
-      "start": 0.7,
+      "start": 0.64,
       "end": 0.86
      },
      {
       "w": "the",
-      "start": 0.94,
-      "end": 1.02
+      "start": 0.86,
+      "end": 1.06
      },
      {
       "w": "new",
-      "start": 1.18,
-      "end": 1.34
+      "start": 1.06,
+      "end": 1.36
      },
      {
       "w": "guy!",
-      "start": 1.42,
+      "start": 1.36,
       "end": 1.98
      }
     ]
@@ -11732,6 +11897,16 @@
    ]
   },
   {
+   "row": "A9.03",
+   "id": "A9.03",
+   "piece": "A9.03",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Nothing.\"; small.en heard \"Nothing.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+    "a voice row held by its peak (Decision B50): the file that ships measures -20.5 LUFS with its loudest sample at -1.3 dB. To reach mix.voiceLufs (-19) it would be turned up 1.5 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.3 dB. It plays 1.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
    "row": "D1.81",
    "id": "D1.81",
    "piece": "bottle",
@@ -12039,6 +12214,43 @@
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+   ]
+  },
+  {
+   "row": "A5.08",
+   "id": "A5.08",
+   "piece": "A5.08",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Two.\"; small.en heard \"2\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first"
+   ]
+  },
+  {
+   "row": "A5.09",
+   "id": "A5.09",
+   "piece": "A5.09",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Three.\"; small.en heard \"3\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+    "the first word starts late after the file's first sound (Decision B48): \"Three.\" starts at 0.263 s, the file sounds from 0.15 s, 0.113 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A6.05",
+   "id": "A6.05",
+   "piece": "A6.05",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Check.\"; small.en heard \"Check.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
+   ]
+  },
+  {
+   "row": "A9.22",
+   "id": "A9.22",
+   "piece": "A9.22",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Trips.\"; small.en heard \"Trips.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
    ]
   },
   {
@@ -13023,7 +13235,7 @@
    "piece": "A1.10",
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
-    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"guy.\" (score 0, at 2.109 to 2.169 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+    "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"guy.\" (score 0, at 2.109 to 2.169 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
    ]
   },
   {
@@ -13032,7 +13244,7 @@
    "piece": "A2.07",
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
-    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"me.\" (score 0, at 2.729 to 2.77 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+    "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"me.\" (score 0, at 2.729 to 2.77 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
    ]
   },
   {
@@ -13041,7 +13253,7 @@
    "piece": "A3.02",
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
-    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"guy.\" (score 0, at 1.128 to 1.188 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+    "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"guy.\" (score 0, at 1.128 to 1.188 s): its own score for the word is under 0.1; its 4 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
    ]
   },
   {
@@ -13240,7 +13452,7 @@
    "piece": "A7.11",
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
-    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"in.\" (score 0, at 2.289 to 2.329 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+    "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"in.\" (score 0, at 2.289 to 2.329 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
    ]
   },
   {
@@ -13359,8 +13571,7 @@
    "piece": "B1.11",
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
-    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"guy!\" (score 0, at 1.989 to 2.049 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
-    "the first word starts late after the file's first sound (Decision B48): \"Raise\" starts at 0.22 s, the file sounds from 0.03 s, 0.19 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"guy!\" (score 0, at 1.989 to 2.049 s): its own score for the word is under 0.1; its 5 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
    ]
   },
   {
@@ -34099,51 +34310,69 @@
     "gainDb": 0,
     "seconds": 2.33,
     "timing": {
-     "passed": false,
-     "state": "not timed: the tool could not place the words",
-     "by": "the service's letter times as they came",
-     "why": "the tool is not sure of \"guy.\" (score 0, at 2.109 to 2.169 s): its own score for the word is under 0.1",
+     "passed": true,
+     "state": "placed by a second way: the word times of a hearing",
+     "by": "the word times of a speech-to-text hearing of the file (small.en)",
+     "why": "the tool is not sure of \"guy.\" (score 0, at 2.109 to 2.169 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
      "toleranceSeconds": 0.1,
      "sound": {
       "from": 0.03,
       "to": 2.21
      },
-     "firstWordAfterSound": 0.1,
+     "firstWordAfterSound": 0,
+     "secondWay": {
+      "model": "small.en",
+      "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT"
+     },
+     "movedBy": {
+      "start": {
+       "w": "past",
+       "by": 0.11,
+       "timing": 0.77,
+       "tool": 0.66
+      },
+      "end": {
+       "w": "guy.",
+       "by": 0.11,
+       "timing": 2.13,
+       "tool": 2.02
+      }
+     },
      "words": [
       {
        "w": "One",
-       "start": 0.13,
-       "end": 0.29
+       "start": 0.03,
+       "end": 0.32
       },
       {
        "w": "stack",
-       "start": 0.37,
-       "end": 0.69
+       "start": 0.32,
+       "end": 0.66
       },
       {
        "w": "past",
-       "start": 0.77,
-       "end": 1.01
+       "start": 0.66,
+       "end": 1
       },
       {
        "w": "the",
-       "start": 1.09,
-       "end": 1.17
+       "start": 1,
+       "end": 1.22
       },
       {
        "w": "line,",
-       "start": 1.25,
-       "end": 1.57
+       "start": 1.22,
+       "end": 1.54
       },
       {
        "w": "new",
-       "start": 1.65,
-       "end": 1.81
+       "start": 1.72,
+       "end": 1.78
       },
       {
        "w": "guy.",
-       "start": 1.89,
-       "end": 2.13
+       "start": 1.78,
+       "end": 2.02
       }
      ]
     },
@@ -34188,7 +34417,7 @@
      }
     },
     "listenFirst": [
-     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"guy.\" (score 0, at 2.109 to 2.169 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"guy.\" (score 0, at 2.109 to 2.169 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
     ]
    },
    {
@@ -34428,56 +34657,74 @@
     "gainDb": 0,
     "seconds": 2.91,
     "timing": {
-     "passed": false,
-     "state": "not timed: the tool could not place the words",
-     "by": "the service's letter times as they came",
-     "why": "the tool is not sure of \"me.\" (score 0, at 2.729 to 2.77 s): its own score for the word is under 0.1",
+     "passed": true,
+     "state": "placed by a second way: the word times of a hearing",
+     "by": "the word times of a speech-to-text hearing of the file (small.en)",
+     "why": "the tool is not sure of \"me.\" (score 0, at 2.729 to 2.77 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
      "toleranceSeconds": 0.1,
      "sound": {
       "from": 0.03,
       "to": 2.79
      },
-     "firstWordAfterSound": 0.1,
+     "firstWordAfterSound": 0,
+     "secondWay": {
+      "model": "small.en",
+      "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT"
+     },
+     "movedBy": {
+      "start": {
+       "w": "chance",
+       "by": 0.17,
+       "timing": 1.49,
+       "tool": 1.32
+      },
+      "end": {
+       "w": "fresh",
+       "by": 0.09,
+       "timing": 1.41,
+       "tool": 1.32
+      }
+     },
      "words": [
       {
        "w": "Fresh",
-       "start": 0.13,
-       "end": 0.37
+       "start": 0.03,
+       "end": 0.36
       },
       {
        "w": "hand,",
-       "start": 0.45,
-       "end": 0.85
+       "start": 0.36,
+       "end": 0.8
       },
       {
        "w": "fresh",
-       "start": 1.09,
-       "end": 1.41
+       "start": 1.16,
+       "end": 1.32
       },
       {
        "w": "chance",
-       "start": 1.49,
-       "end": 1.73
+       "start": 1.32,
+       "end": 1.68
       },
       {
        "w": "to",
-       "start": 1.81,
-       "end": 1.89
+       "start": 1.68,
+       "end": 1.94
       },
       {
        "w": "lose",
-       "start": 1.97,
-       "end": 2.21
+       "start": 1.94,
+       "end": 2.12
       },
       {
        "w": "to",
-       "start": 2.29,
-       "end": 2.37
+       "start": 2.12,
+       "end": 2.36
       },
       {
        "w": "me.",
-       "start": 2.53,
-       "end": 2.69
+       "start": 2.36,
+       "end": 2.64
       }
      ]
     },
@@ -34522,7 +34769,7 @@
      }
     },
     "listenFirst": [
-     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"me.\" (score 0, at 2.729 to 2.77 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"me.\" (score 0, at 2.729 to 2.77 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
     ]
    },
    {
@@ -34534,36 +34781,54 @@
     "gainDb": 0,
     "seconds": 1.41,
     "timing": {
-     "passed": false,
-     "state": "not timed: the tool could not place the words",
-     "by": "the service's letter times as they came",
-     "why": "the tool is not sure of \"guy.\" (score 0, at 1.128 to 1.188 s): its own score for the word is under 0.1",
+     "passed": true,
+     "state": "placed by a second way: the word times of a hearing",
+     "by": "the word times of a speech-to-text hearing of the file (small.en)",
+     "why": "the tool is not sure of \"guy.\" (score 0, at 1.128 to 1.188 s): its own score for the word is under 0.1; its 4 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
      "toleranceSeconds": 0.1,
      "sound": {
       "from": 0.03,
       "to": 1.29
      },
-     "firstWordAfterSound": 0.02,
+     "firstWordAfterSound": 0,
+     "secondWay": {
+      "model": "small.en",
+      "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT"
+     },
+     "movedBy": {
+      "start": {
+       "w": "move,",
+       "by": 0.07,
+       "timing": 0.29,
+       "tool": 0.22
+      },
+      "end": {
+       "w": "guy.",
+       "by": 0.11,
+       "timing": 1.17,
+       "tool": 1.06
+      }
+     },
      "words": [
       {
        "w": "Your",
-       "start": 0.05,
-       "end": 0.21
+       "start": 0.03,
+       "end": 0.22
       },
       {
        "w": "move,",
-       "start": 0.29,
-       "end": 0.61
+       "start": 0.22,
+       "end": 0.54
       },
       {
        "w": "new",
-       "start": 0.69,
-       "end": 0.77
+       "start": 0.72,
+       "end": 0.8
       },
       {
        "w": "guy.",
-       "start": 0.85,
-       "end": 1.17
+       "start": 0.8,
+       "end": 1.06
       }
      ]
     },
@@ -34608,7 +34873,7 @@
      }
     },
     "listenFirst": [
-     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"guy.\" (score 0, at 1.128 to 1.188 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"guy.\" (score 0, at 1.128 to 1.188 s): its own score for the word is under 0.1; its 4 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
     ]
    },
    {
@@ -35404,6 +35669,177 @@
     "listenFirst": [
      "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
      "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+    ]
+   },
+   {
+    "id": "A5.08",
+    "piece": "A5.08",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A5.08.wav",
+    "gainDb": 0,
+    "seconds": 0.84,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.14,
+      "to": 0.69
+     },
+     "firstWordAfterSound": 0.044,
+     "movedBy": {
+      "start": {
+       "w": "Two.",
+       "by": 0.044,
+       "timing": 0.14,
+       "tool": 0.184
+      },
+      "end": {
+       "w": "Two.",
+       "by": 0.157,
+       "timing": 0.69,
+       "tool": 0.533
+      }
+     },
+     "words": [
+      {
+       "w": "Two.",
+       "start": 0.184,
+       "end": 0.533
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A5.08.ogg",
+      "bytes": 6861,
+      "sha256": "6822a48c696e1a0d",
+      "seconds": 0.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.840 s on disk against 0.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/opus/voice/A5.08.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A5.08.mp3",
+      "bytes": 7124,
+      "sha256": "5745830e65027fd3",
+      "seconds": 0.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.840 s on disk against 0.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.0 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.7,
+      "timing": "public/audio/mp3/voice/A5.08.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Two.\"; small.en heard \"2\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first"
+    ]
+   },
+   {
+    "id": "A5.09",
+    "piece": "A5.09",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A5.09.wav",
+    "gainDb": 0,
+    "seconds": 0.87,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.15,
+      "to": 0.74
+     },
+     "firstWordAfterSound": 0.113,
+     "movedBy": {
+      "start": {
+       "w": "Three.",
+       "by": 0.113,
+       "timing": 0.15,
+       "tool": 0.263
+      },
+      "end": {
+       "w": "Three.",
+       "by": 0.174,
+       "timing": 0.72,
+       "tool": 0.546
+      }
+     },
+     "words": [
+      {
+       "w": "Three.",
+       "start": 0.263,
+       "end": 0.546
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A5.09.ogg",
+      "bytes": 7475,
+      "sha256": "dd374961d8f3a598",
+      "seconds": 0.87,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.1 dB against -4.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19.8,
+      "timing": "public/audio/opus/voice/A5.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A5.09.mp3",
+      "bytes": 7508,
+      "sha256": "d145807e438eec5a",
+      "seconds": 0.87,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.9 dB against -4.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -20.2,
+      "timing": "public/audio/mp3/voice/A5.09.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Three.\"; small.en heard \"3\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+     "the first word starts late after the file's first sound (Decision B48): \"Three.\" starts at 0.263 s, the file sounds from 0.15 s, 0.113 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
@@ -36870,6 +37306,77 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"I'll\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A6.05",
+    "piece": "A6.05",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A6.05.wav",
+    "gainDb": 0,
+    "seconds": 0.81,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.15,
+      "to": 0.66
+     },
+     "firstWordAfterSound": 0.03,
+     "words": [
+      {
+       "w": "Check.",
+       "start": 0.18,
+       "end": 0.5
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A6.05.ogg",
+      "bytes": 6680,
+      "sha256": "2713c2547d6594d9",
+      "seconds": 0.81,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 38880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.810 s on disk against 0.810 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.1 dB against -4.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -23.1,
+      "timing": "public/audio/opus/voice/A6.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A6.05.mp3",
+      "bytes": 6932,
+      "sha256": "4ad7e4005a7447f1",
+      "seconds": 0.81,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 38880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.810 s on disk against 0.810 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -23.4,
+      "timing": "public/audio/mp3/voice/A6.05.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Check.\"; small.en heard \"Check.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
     ]
    },
    {
@@ -39449,51 +39956,69 @@
     "gainDb": 0,
     "seconds": 2.53,
     "timing": {
-     "passed": false,
-     "state": "not timed: the tool could not place the words",
-     "by": "the service's letter times as they came",
-     "why": "the tool is not sure of \"in.\" (score 0, at 2.289 to 2.329 s): its own score for the word is under 0.1",
+     "passed": true,
+     "state": "placed by a second way: the word times of a hearing",
+     "by": "the word times of a speech-to-text hearing of the file (small.en)",
+     "why": "the tool is not sure of \"in.\" (score 0, at 2.289 to 2.329 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
      "toleranceSeconds": 0.1,
      "sound": {
       "from": 0.03,
       "to": 2.41
      },
-     "firstWordAfterSound": -0.04,
+     "firstWordAfterSound": 0,
+     "secondWay": {
+      "model": "small.en",
+      "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT"
+     },
+     "movedBy": {
+      "start": {
+       "w": "in.",
+       "by": 0.11,
+       "timing": 2.15,
+       "tool": 2.04
+      },
+      "end": {
+       "w": "Pot's",
+       "by": 0.09,
+       "timing": 0.31,
+       "tool": 0.4
+      }
+     },
      "words": [
       {
        "w": "Pot's",
-       "start": -0.01,
-       "end": 0.31
+       "start": 0.03,
+       "end": 0.4
       },
       {
        "w": "yours,",
-       "start": 0.39,
-       "end": 0.63
+       "start": 0.4,
+       "end": 0.56
       },
       {
        "w": "new",
-       "start": 0.71,
-       "end": 0.87
+       "start": 0.8,
+       "end": 0.86
       },
       {
        "w": "guy.",
-       "start": 0.95,
-       "end": 1.19
+       "start": 0.86,
+       "end": 1.18
       },
       {
        "w": "Rake",
-       "start": 1.67,
-       "end": 1.91
+       "start": 1.72,
+       "end": 1.9
       },
       {
        "w": "it",
-       "start": 1.95,
-       "end": 1.99
+       "start": 1.9,
+       "end": 2.04
       },
       {
        "w": "in.",
-       "start": 2.15,
-       "end": 2.31
+       "start": 2.04,
+       "end": 2.28
       }
      ]
     },
@@ -39538,7 +40063,7 @@
      }
     },
     "listenFirst": [
-     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"in.\" (score 0, at 2.289 to 2.329 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"in.\" (score 0, at 2.289 to 2.329 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
     ]
    },
    {
@@ -40029,6 +40554,78 @@
       "timing": "public/audio/mp3/voice/A8.07.json"
      }
     }
+   },
+   {
+    "id": "A9.03",
+    "piece": "A9.03",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A9.03.wav",
+    "gainDb": 0,
+    "seconds": 0.84,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.15,
+      "to": 0.73
+     },
+     "firstWordAfterSound": 0.05,
+     "words": [
+      {
+       "w": "Nothing.",
+       "start": 0.2,
+       "end": 0.6
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A9.03.ogg",
+      "bytes": 7619,
+      "sha256": "e4a9351c9c2d63f4",
+      "seconds": 0.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.840 s on disk against 0.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.5,
+      "timing": "public/audio/opus/voice/A9.03.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A9.03.mp3",
+      "bytes": 7124,
+      "sha256": "22c4d28b255e9a37",
+      "seconds": 0.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.840 s on disk against 0.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -21,
+      "timing": "public/audio/mp3/voice/A9.03.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Nothing.\"; small.en heard \"Nothing.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+     "a voice row held by its peak (Decision B50): the file that ships measures -20.5 LUFS with its loudest sample at -1.3 dB. To reach mix.voiceLufs (-19) it would be turned up 1.5 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.3 dB. It plays 1.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
    },
    {
     "id": "A9.09",
@@ -40530,6 +41127,77 @@
     },
     "listenFirst": [
      "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"'em.\" (score 0, at 2.178 to 2.218 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+    ]
+   },
+   {
+    "id": "A9.22",
+    "piece": "A9.22",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A9.22.wav",
+    "gainDb": 0,
+    "seconds": 0.87,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.15,
+      "to": 0.79
+     },
+     "firstWordAfterSound": 0,
+     "words": [
+      {
+       "w": "Trips.",
+       "start": 0.15,
+       "end": 0.63
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A9.22.ogg",
+      "bytes": 7802,
+      "sha256": "644ce77d00b1ee76",
+      "seconds": 0.87,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.8 dB against -6.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.8,
+      "timing": "public/audio/opus/voice/A9.22.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A9.22.mp3",
+      "bytes": 7508,
+      "sha256": "9452e0a6beb7a8fe",
+      "seconds": 0.87,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.870 s on disk against 0.870 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.3 dB against -6.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.9,
+      "timing": "public/audio/mp3/voice/A9.22.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Trips.\"; small.en heard \"Trips.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
     ]
    },
    {
@@ -41940,40 +42608,58 @@
     "gainDb": 0,
     "seconds": 2.25,
     "timing": {
-     "passed": false,
-     "state": "not timed: the tool could not place the words",
-     "by": "the service's letter times as they came",
-     "why": "the tool is not sure of \"guy!\" (score 0, at 1.989 to 2.049 s): its own score for the word is under 0.1",
+     "passed": true,
+     "state": "placed by a second way: the word times of a hearing",
+     "by": "the word times of a speech-to-text hearing of the file (small.en)",
+     "why": "the tool is not sure of \"guy!\" (score 0, at 1.989 to 2.049 s): its own score for the word is under 0.1; its 5 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
      "toleranceSeconds": 0.1,
      "sound": {
       "from": 0.03,
       "to": 2.13
      },
-     "firstWordAfterSound": 0.19,
+     "firstWordAfterSound": 0,
+     "secondWay": {
+      "model": "small.en",
+      "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT"
+     },
+     "movedBy": {
+      "start": {
+       "w": "Raise",
+       "by": 0.19,
+       "timing": 0.22,
+       "tool": 0.03
+      },
+      "end": {
+       "w": "the",
+       "by": 0.04,
+       "timing": 1.02,
+       "tool": 1.06
+      }
+     },
      "words": [
       {
        "w": "Raise",
-       "start": 0.22,
-       "end": 0.62
+       "start": 0.03,
+       "end": 0.64
       },
       {
        "w": "from",
-       "start": 0.7,
+       "start": 0.64,
        "end": 0.86
       },
       {
        "w": "the",
-       "start": 0.94,
-       "end": 1.02
+       "start": 0.86,
+       "end": 1.06
       },
       {
        "w": "new",
-       "start": 1.18,
-       "end": 1.34
+       "start": 1.06,
+       "end": 1.36
       },
       {
        "w": "guy!",
-       "start": 1.42,
+       "start": 1.36,
        "end": 1.98
       }
      ]
@@ -42019,8 +42705,7 @@
      }
     },
     "listenFirst": [
-     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"guy!\" (score 0, at 1.989 to 2.049 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
-     "the first word starts late after the file's first sound (Decision B48): \"Raise\" starts at 0.22 s, the file sounds from 0.03 s, 0.19 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"guy!\" (score 0, at 1.989 to 2.049 s): its own score for the word is under 0.1; its 5 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
     ]
    },
    {

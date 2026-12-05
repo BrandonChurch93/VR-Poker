@@ -1,0 +1,203 @@
+{
+ "id": "A5.09",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A5.09",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.09.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, no hurry] Three.",
+ "scene": {
+  "file": "audio/voice/source/A5.09.take1.wav",
+  "start": 1.03,
+  "end": 1.9
+ },
+ "seconds": 0.87,
+ "words": {
+  "start": 0.15,
+  "end": 0.72
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.263,
+   "end": 0.263
+  },
+  {
+   "c": "T",
+   "start": 0.263,
+   "end": 0.283
+  },
+  {
+   "c": "h",
+   "start": 0.283,
+   "end": 0.364
+  },
+  {
+   "c": "r",
+   "start": 0.364,
+   "end": 0.405
+  },
+  {
+   "c": "e",
+   "start": 0.405,
+   "end": 0.506
+  },
+  {
+   "c": "e",
+   "start": 0.506,
+   "end": 0.546
+  },
+  {
+   "c": ".",
+   "start": 0.546,
+   "end": 0.546
+  }
+ ],
+ "matched": "timed again by the file's own sound, at no cost (kit/addenda/009, section 4, M23)",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "halves": {
+  "decision": "M27",
+  "rule": "kit/addenda/009, section 6: the take holds the row's words twice with a measured silence between; it was cut at that silence at no cost",
+  "when": "Dec 5, 2026, 2:14:34 AM MT",
+  "takeBefore": "A5.09.take1",
+  "silence": {
+   "from": 0.75,
+   "to": 1.18
+  },
+  "kept": "second",
+  "lettersLieIn": "second",
+  "lettersInTake": {
+   "start": 1.28,
+   "end": 1.68
+  },
+  "timedAgain": true,
+  "other": {
+   "file": "audio/voice/cuts/other/A5.09.wav",
+   "start": 0,
+   "end": 0.9
+  },
+  "heard": {
+   "first": {
+    "small.en": "3",
+    "medium.en": "3."
+   },
+   "second": {
+    "small.en": "3",
+    "medium.en": "3"
+   }
+  },
+  "tried": [
+   "A5.09.take1"
+  ],
+  "b544": {
+   "rule": "the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT",
+   "firstTake": true,
+   "measures": {
+    "first": {
+     "sounds": 1,
+     "oneSound": true,
+     "quietBefore": 0.09,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 41.4,
+     "pitch": {
+      "ends": "down",
+      "semitones": -6.9506712995901685,
+      "frames": 30,
+      "from": 0.335,
+      "to": 0.565,
+      "hzFrom": 116.2110376029447,
+      "hzTo": 77.78287645847817
+     },
+     "endsDownOrHeld": true,
+     "levelDb": -18
+    },
+    "second": {
+     "sounds": 1,
+     "oneSound": true,
+     "quietBefore": 0.15,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 42,
+     "pitch": {
+      "ends": "down",
+      "semitones": -7.581690937087521,
+      "frames": 29,
+      "from": 1.335,
+      "to": 1.51,
+      "hzFrom": 128.33864396963622,
+      "hzTo": 82.82556625568618
+     },
+     "endsDownOrHeld": true,
+     "levelDb": -19.7
+    }
+   },
+   "rangeOfTheMan": {
+    "man": "Vince",
+    "lines": 33,
+    "min": -25.9,
+    "max": -16.9,
+    "lowest": "A10.38",
+    "highest": "A6.38"
+   },
+   "pitchNumbers": {
+    "frameSeconds": 0.04,
+    "hopSeconds": 0.005,
+    "minHz": 55,
+    "maxHz": 400,
+    "clarity": 0.5,
+    "silenceDbUnderPeak": 40,
+    "aroundMedian": 1.5,
+    "lastSeconds": 0.15,
+    "leastFrames": 6,
+    "holdsWithinSemitones": 1
+   },
+   "bothStretchesKept": [
+    "out/work/halves/A5.09.take1.first.wav",
+    "out/work/halves/A5.09.take1.second.wav"
+   ]
+  }
+ },
+ "wordTimes": [
+  {
+   "w": "Three.",
+   "start": 0.263,
+   "end": 0.546
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a1e43c68ce535b0f",
+  "sound": {
+   "from": 0.15,
+   "to": 0.74
+  },
+  "firstWordAfterSound": 0.113,
+  "movedBy": {
+   "start": {
+    "w": "Three.",
+    "by": 0.113,
+    "timing": 0.15,
+    "tool": 0.263
+   },
+   "end": {
+    "w": "Three.",
+    "by": 0.174,
+    "timing": 0.72,
+    "tool": 0.546
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

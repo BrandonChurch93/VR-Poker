@@ -49,7 +49,7 @@ import { checksFor, NO_CUT_PASSES, ROADS_TRIED, oneRoads, roadsMeasure, mayRuleO
 import { readWholeEvents, planWholeEvents, countedNote, shortWords } from "./lib/events.mjs";
 import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept, keptTake, keptFileId, BAD as BAD_CALL } from "./lib/plan.mjs";
-import { timeCuts, alignerThere, ALIGN_SETUP } from "./timing.mjs";
+import { timeCuts, alignerThere, ALIGN_SETUP, heldForItsWords, SECOND_WAY } from "./timing.mjs";
 import { joinBeforeOf, joinFlagsByRow } from "./lib/joins.mjs";
 import { writeGate } from "./gate.mjs";
 import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, roadRow, laughEnd, laughWords, laughLevel, laughRuns, pulsesFields } from "./lib/laugh.mjs";
@@ -2018,7 +2018,12 @@ const cmdShip = () => {
         m.notShipped = (m.notShipped ?? []).filter((x) => x.row !== scene);
         if (!ok) m.notShipped.push({ row: scene, take: 1, why: `the scene \`${scene}\` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins` });
       }
-      if (!sceneOk.get(scene)) {
+      // The lead's ruling B544 (5): a line of the lines without a voice with more than three words whose words no
+      // way has placed is held out of the game's list; its cut stays under audio/voice/cuts/ on the branch.
+      m.notShipped = (m.notShipped ?? []).filter((x) => !(x.row === id && x.heldForItsWords));
+      const held = sceneOk.get(scene) && heldForItsWords(JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8")));
+      if (held) m.notShipped.push({ row: id, take: 1, heldForItsWords: true, why: `the line \`${id}\` has more than ${SECOND_WAY.moreWordsThan} words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (${SECOND_WAY.rule}); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in` });
+      if (!sceneOk.get(scene) || held) {
         const old = m.voice.find((v) => v.id === id);
         for (const set of ctx.sets) fs.rmSync(path.join(root, old?.files?.[set.name]?.file ?? path.join("public/audio", set.name, "voice", `${id}.${set.ext}`)), { force: true });
         for (const set of ctx.sets) fs.rmSync(path.join(P.ship, set.name, "voice", `${id}.json`), { force: true });

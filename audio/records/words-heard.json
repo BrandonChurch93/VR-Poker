@@ -20818,6 +20818,398 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:11 AM MT",
    "file": "out/work/sound/rest-cuts/rest.B2.m01.take1/B2.03.wav"
+  },
+  "8ce0af9a9f91fb4566d9641d0d435ff31316f1996b309a9aefa15948fccc9732:small.en": {
+   "text": "3",
+   "words": [
+    {
+     "w": "3",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.372
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:14 AM MT",
+   "file": "out/work/halves/A5.09.take1.first.wav"
+  },
+  "8ce0af9a9f91fb4566d9641d0d435ff31316f1996b309a9aefa15948fccc9732:medium.en": {
+   "text": "3.",
+   "words": [
+    {
+     "w": "3.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.557
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:14 AM MT",
+   "file": "out/work/halves/A5.09.take1.first.wav"
+  },
+  "a1e43c68ce535b0f5f197cf29c342b2b80197954347d2345d481b8bff2b17953:small.en": {
+   "text": "3",
+   "words": [
+    {
+     "w": "3",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.403
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:14 AM MT",
+   "file": "out/work/halves/A5.09.take1.second.wav"
+  },
+  "a1e43c68ce535b0f5f197cf29c342b2b80197954347d2345d481b8bff2b17953:medium.en": {
+   "text": "3",
+   "words": [
+    {
+     "w": "3",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.534
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:14 AM MT",
+   "file": "out/work/halves/A5.09.take1.second.wav"
+  },
+  "e6ee3525a6b3f6620b30ee8055789bbd5b241b0c6a336ccba506b950533ab41f:small.en": {
+   "text": "2",
+   "words": [
+    {
+     "w": "2",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.245
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:14 AM MT",
+   "file": "out/work/halves/A5.08.take1.first.wav"
+  },
+  "e6ee3525a6b3f6620b30ee8055789bbd5b241b0c6a336ccba506b950533ab41f:medium.en": {
+   "text": "2.",
+   "words": [
+    {
+     "w": "2.",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.718
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:14 AM MT",
+   "file": "out/work/halves/A5.08.take1.first.wav"
+  },
+  "4251214e6485f95b222eaae0a6b0fccee35e8d4f0c9e4e674c5e92b13dad3bdb:small.en": {
+   "text": "2",
+   "words": [
+    {
+     "w": "2",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.258
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:14 AM MT",
+   "file": "out/work/halves/A5.08.take1.second.wav"
+  },
+  "4251214e6485f95b222eaae0a6b0fccee35e8d4f0c9e4e674c5e92b13dad3bdb:medium.en": {
+   "text": "2.",
+   "words": [
+    {
+     "w": "2.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.723
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:15 AM MT",
+   "file": "out/work/halves/A5.08.take1.second.wav"
+  },
+  "06347a911626bf2606e8da2575d9c3694e08c1147797dee60e76517eac9f0cac:small.en": {
+   "text": "Nothing.",
+   "words": [
+    {
+     "w": "Nothing.",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.725
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:15 AM MT",
+   "file": "out/work/halves/A9.03.take1.first.wav"
+  },
+  "06347a911626bf2606e8da2575d9c3694e08c1147797dee60e76517eac9f0cac:medium.en": {
+   "text": "Nothing.",
+   "words": [
+    {
+     "w": "Nothing.",
+     "start": 0,
+     "end": 0.56,
+     "p": 0.75
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:15 AM MT",
+   "file": "out/work/halves/A9.03.take1.first.wav"
+  },
+  "5d6fecdcb8d3494f4968c7e1ce594d62d4019ffa06ef038bfab51b07360264a2:small.en": {
+   "text": "Nothing.",
+   "words": [
+    {
+     "w": "Nothing.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.717
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:15 AM MT",
+   "file": "out/work/halves/A9.03.take1.second.wav"
+  },
+  "5d6fecdcb8d3494f4968c7e1ce594d62d4019ffa06ef038bfab51b07360264a2:medium.en": {
+   "text": "Nothing.",
+   "words": [
+    {
+     "w": "Nothing.",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.771
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:15 AM MT",
+   "file": "out/work/halves/A9.03.take1.second.wav"
+  },
+  "f5451ddced5552d9a4975736fc5d0efe50f1786e9488bb26b593319700571c87:small.en": {
+   "text": "Trips",
+   "words": [
+    {
+     "w": "Trips",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.862
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:15 AM MT",
+   "file": "out/work/halves/A9.22.take1.first.wav"
+  },
+  "f5451ddced5552d9a4975736fc5d0efe50f1786e9488bb26b593319700571c87:medium.en": {
+   "text": "Trips",
+   "words": [
+    {
+     "w": "Trips",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.757
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:15 AM MT",
+   "file": "out/work/halves/A9.22.take1.first.wav"
+  },
+  "08009b9ef498d891bde93a6e0fa0aed40bf14d12e3b9bd00b3ead66cfa14e325:small.en": {
+   "text": "Trips.",
+   "words": [
+    {
+     "w": "Trips.",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.8
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:15 AM MT",
+   "file": "out/work/halves/A9.22.take1.second.wav"
+  },
+  "08009b9ef498d891bde93a6e0fa0aed40bf14d12e3b9bd00b3ead66cfa14e325:medium.en": {
+   "text": "trips",
+   "words": [
+    {
+     "w": "trips",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.299
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:15 AM MT",
+   "file": "out/work/halves/A9.22.take1.second.wav"
+  },
+  "bcb9f3a785ea2e0a11e6d2dff095be9ec0d0113aecd11dfabb0674216ea90acc:small.en": {
+   "text": "Check.",
+   "words": [
+    {
+     "w": "Check.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.85
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:16 AM MT",
+   "file": "out/work/halves/A6.05.take1.first.wav"
+  },
+  "bcb9f3a785ea2e0a11e6d2dff095be9ec0d0113aecd11dfabb0674216ea90acc:medium.en": {
+   "text": "Check.",
+   "words": [
+    {
+     "w": "Check.",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.733
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:16 AM MT",
+   "file": "out/work/halves/A6.05.take1.first.wav"
+  },
+  "fae44418a5045e204c453303958c46e3685c51b72f7cab495b4d44eee02a4ba4:small.en": {
+   "text": "Check.",
+   "words": [
+    {
+     "w": "Check.",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.774
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:16 AM MT",
+   "file": "out/work/halves/A6.05.take1.second.wav"
+  },
+  "fae44418a5045e204c453303958c46e3685c51b72f7cab495b4d44eee02a4ba4:medium.en": {
+   "text": "Check.",
+   "words": [
+    {
+     "w": "Check.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.814
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:16 AM MT",
+   "file": "out/work/halves/A6.05.take1.second.wav"
+  },
+  "79eb7b82b4f2af554de805b15ce82185c53157b81c025a0f2a5101e1b68c5695:small.en": {
+   "text": "Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.664
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:16 AM MT",
+   "file": "out/work/halves/A6.12.take1.first.wav"
+  },
+  "79eb7b82b4f2af554de805b15ce82185c53157b81c025a0f2a5101e1b68c5695:medium.en": {
+   "text": "Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.56
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:16 AM MT",
+   "file": "out/work/halves/A6.12.take1.first.wav"
+  },
+  "6053f7665e5c15f9d69fe904e5997733cf87e7c44b33dc458e86113554a766a9:small.en": {
+   "text": "Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.544
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:16 AM MT",
+   "file": "out/work/halves/A6.12.take1.second.wav"
+  },
+  "6053f7665e5c15f9d69fe904e5997733cf87e7c44b33dc458e86113554a766a9:medium.en": {
+   "text": "Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.399
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:16 AM MT",
+   "file": "out/work/halves/A6.12.take1.second.wav"
+  },
+  "5180d92278f0bbd1d893504b631d67f3aa5dba4b80d6a2ab206acf581a6b5edf:small.en": {
+   "text": "...that.",
+   "words": [
+    {
+     "w": "...that.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.469
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:16 AM MT",
+   "file": "out/work/halves/A6.18.take1.first.wav"
+  },
+  "5180d92278f0bbd1d893504b631d67f3aa5dba4b80d6a2ab206acf581a6b5edf:medium.en": {
+   "text": "Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.589
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:17 AM MT",
+   "file": "out/work/halves/A6.18.take1.first.wav"
+  },
+  "ba14de6f669bf16933fd327e5812efd74a52a73f3ad55f6e2e27a0a9c7b48ae5:small.en": {
+   "text": "Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.686
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:17 AM MT",
+   "file": "out/work/halves/A6.18.take1.second.wav"
+  },
+  "ba14de6f669bf16933fd327e5812efd74a52a73f3ad55f6e2e27a0a9c7b48ae5:medium.en": {
+   "text": "Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.512
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:17 AM MT",
+   "file": "out/work/halves/A6.18.take1.second.wav"
   }
  },
  "rows": {
@@ -28337,6 +28729,196 @@
    "listenFirst": false,
    "by": "the second hearing",
    "when": "Dec 5, 2026, 2:11 AM MT"
+  },
+  "A5.09": {
+   "id": "A5.09",
+   "piece": "rest9",
+   "take": "A5.09.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Three.",
+   "cut": {
+    "file": "audio/voice/source/A5.09.take1.wav",
+    "start": 1.03,
+    "end": 1.9
+   },
+   "sha256": "a1e43c68ce535b0f",
+   "first": {
+    "model": "small.en",
+    "heard": "3",
+    "pass": true,
+    "want": [
+     "three"
+    ],
+    "got": [
+     "three"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:17 AM MT"
+  },
+  "A5.08": {
+   "id": "A5.08",
+   "piece": "rest9",
+   "take": "A5.08.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Two.",
+   "cut": {
+    "file": "audio/voice/source/A5.08.take1.wav",
+    "start": 0,
+    "end": 0.84
+   },
+   "sha256": "e6ee3525a6b3f662",
+   "first": {
+    "model": "small.en",
+    "heard": "2",
+    "pass": true,
+    "want": [
+     "two"
+    ],
+    "got": [
+     "two"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:17 AM MT"
+  },
+  "A9.03": {
+   "id": "A9.03",
+   "piece": "rest9",
+   "take": "A9.03.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Nothing.",
+   "cut": {
+    "file": "audio/voice/source/A9.03.take1.wav",
+    "start": 1.24,
+    "end": 2.08
+   },
+   "sha256": "5d6fecdcb8d3494f",
+   "first": {
+    "model": "small.en",
+    "heard": "Nothing.",
+    "pass": true,
+    "want": [
+     "nothing"
+    ],
+    "got": [
+     "nothing"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:18 AM MT"
+  },
+  "A9.22": {
+   "id": "A9.22",
+   "piece": "rest9",
+   "take": "A9.22.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Trips.",
+   "cut": {
+    "file": "audio/voice/source/A9.22.take1.wav",
+    "start": 1.21,
+    "end": 2.08
+   },
+   "sha256": "08009b9ef498d891",
+   "first": {
+    "model": "small.en",
+    "heard": "Trips.",
+    "pass": true,
+    "want": [
+     "trips"
+    ],
+    "got": [
+     "trips"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:18 AM MT"
+  },
+  "A6.05": {
+   "id": "A6.05",
+   "piece": "rest9",
+   "take": "A6.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Check.",
+   "cut": {
+    "file": "audio/voice/source/A6.05.take1.wav",
+    "start": 1.1,
+    "end": 1.91
+   },
+   "sha256": "fae44418a5045e20",
+   "first": {
+    "model": "small.en",
+    "heard": "Check.",
+    "pass": true,
+    "want": [
+     "check"
+    ],
+    "got": [
+     "check"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:18 AM MT"
   }
  }
 }
