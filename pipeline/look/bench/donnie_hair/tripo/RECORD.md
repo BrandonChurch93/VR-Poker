@@ -117,3 +117,42 @@ MEASURED: sha256 `cafbfc00...89cc`, as in his list. 2,533,952 points (2,499,942 
 - MEASURED: the shirt is cream (about (208, 159, 136) to (230, 188, 163)), close to his skin in colour, and is told by roughness: 190 and over against the skin's 120 to 150.
 - STATED from `sal.kinds.chest.jpg`: a few skin-coloured specks stay on the collar's edges and on the tie's knot; the nostrils' shadow under the nose shows as a dot of not told.
 - Weak: the lip (a band at the mouth's line, the lower lip mostly). The eye as for Donnie. Light streaks in the brows were given to the brow by their neighbours.
+
+## Donnie's hair as a piece of its own (B972 (5)(b) and (c)), run 12:49 to 1:03 PM MT
+
+The two files are outside git, in `/tmp/tripo/out/hair/` (sha256 in `donnie.hair.SHA256SUMS.txt`); they are made again from his file by the five tools below and `donnie.kinds.tri.npz`.
+
+How it is made:
+1. `tripo_hair_prep.py`: the triangles of kind 2 (hair of the head), welded by place. MEASURED: one joined piece, 2,358,419 triangles, 1,182,162 points, area 0.88833 square units, 5,919 edges on the cut, no edge shared by more than two triangles; box x -0.2445 to 0.2404, y 0.1961 to 0.8528, z -0.2805 to 0.2420; his mean roughness on it 0.638, metal 0.008, mean colour (71.9, 37.1, 41.3) of 255. His normals at points welded to one place part by 0.03 degrees at most.
+2. `tripo_hair_reduce.py` (Blender): reduced by edge collapse to 240,000 triangles, then for each tier the cut's edge evened (its edges shorter than 0.006 units for film, 0.014 for rough, drawn together to their middles: the cut is a saw of his tiny triangles and the reducer does not move an edge, so without this the film tier spent 3,070 of its edges on the saw; with it 364), then reduced to the tier's count. MEASURED (`donnie.hair.reduce.json`): one piece each, no edge of more than two triangles.
+3. `tripo_hair_bake.py` (Blender): unwrapped by Blender's minimum-stretch unwrapping with no seam at all (the piece is a sheet with holes, so it opens flat as one chart), packed in the unit square; his colour and his normals (his file's own normals at the points and his normal picture on top) drawn onto it by Cycles' rays from a cage 0.012 units (film) or 0.02 (rough) outside the tier inward, 16 rays to a kept texel (drawn at 4 times the kept size); then the rim: every point of the cut's edge again, 0.003 units inward along the surface's normal, one band of triangles, with the edge's own unwrapping and normals (no new chart, no seam, no bend in the light).
+4. `tripo_hair_pack.py`: the rays reduced to the kept pictures and the GLB written (one mesh, one primitive, POSITION, NORMAL, TEXCOORD_0, no tangents, one material `donnie_clay_hair` with roughness 0.638, metal 0, one-sided), in the file's own frame and units.
+5. `tripo_hair_check.py`, `tripo_hair_views.py`, `tripo_hair_sheet.py`: the measures and the pictures.
+
+MEASURED (`donnie.hair.film.json`, `donnie.hair.rough.json`, `donnie.hair.check.json`; counts read back by Blender's own glTF reader as well):
+
+| | film | rough |
+|---|---|---|
+| points in the file (after unwrapping and rim) | 11,295 | 1,906 |
+| triangles (of them the rim) | 22,228 (728) | 3,691 (242) |
+| charts; seam edges | 2 (one large, one scrap that hangs by a point); 0 | 2 (the same); 0 |
+| share of the square the charts fill; any triangle over another | 78.0%; none (drawn 0.7802 against summed 0.7798) | 78.2%; none (0.7816 against 0.7813) |
+| stretch by area at the 5th, 50th, 95th hundredth (1 = mean) | 0.46, 0.79, 2.19 | 0.41, 0.80, 2.30 |
+| points to his nearest point: mean, 99th hundredth, most (mm at 529.262 to a unit) | 0.19, 0.46, 1.34 | 0.44, 1.38, 2.61 |
+| the cut's loops (points) | 328, 30, 3, 3 | 113, 8 |
+| pictures | 1024 colour JPEG 94,599 bytes and 1024 normal JPEG 496,718 bytes, inside the GLB | none inside; 512 colour and normal beside it as files |
+| GLB bytes (points and triangles alone) | 1,087,684 (494,811) | 84,336 (83,140) |
+| rays inside the chart that found no hair | 0.27% | 0.82% |
+| rays that met a side of his hair turned away (not meaned in) | 1.33% | 0.58% |
+| kept texels held to the most tilt of 70 degrees | 0.09% | 0.39% |
+| texels more than 30 degrees off the middle of their eight neighbours: mean of 16 rays against one ray a texel | 0.85% against 2.02% | 4.40% against 8.83% |
+| normal JPEG against the PNG, degrees, mean and 99th hundredth | 1.89, 6.99 | 2.61, 8.28 |
+
+Budgets, STATED by Donnie's head builder at 12:50 PM: film at most 13,000 points after seams, one draw, pictures at most 1024, under 1.5 MB with pictures; rough at most 2,600 points and 3,800 triangles, no draw and no pictures of its own, few large charts in the unit square. The old hair's budget was 10,895 points for film; this film tier is 400 over that and 1,705 under his.
+
+The second loop (30 points on film) is a hole at the hair's lower edge on his left, middle (0.216, 0.212, -0.084); the two loops of 3 points are single missing triangles.
+
+`donnie.hair.views.jpg` (rows front, side, back; columns the sheet's panels from copies in /tmp/ref, his file whole, his file's hair cut out, film, rough; 1.5 px a mm, 340 by 400 mm, eye line on the middle row; lamp 35 degrees up and 30 degrees left of the camera in every view; a side of the hair seen from inside is drawn as the ground). STATED from the picture: the three hair columns show the same outline and the same strands at this size; the rough tier shows a thin dark upright line inside the opening in the front view; small dark scraps of the lower edge show along the collar line in all three; the file's hair is maroon and the sheet's is brown; the sheet's profile draws larger than his file at the same millimetres to the pixel.
+`donnie.hair.pictures.jpg`: the film tier's colour and normal pictures and the rough tier's, each drawn at 512. STATED from it: outside the chart the fill shows light streaks in places: the cut's outermost texels carry his skin's or his shirt's colour there (the kinds' border runs a little past the hair), so light specks can show at the hair's edge.
+
+UNKNOWN: how either tier draws in the game (no game build was made); how three.js' own tangents (none are in the file) agree with the tangents the normals were drawn in; whether the one-sided material shows a gap from below the fringe.

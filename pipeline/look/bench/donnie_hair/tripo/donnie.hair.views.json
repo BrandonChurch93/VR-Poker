@@ -1,0 +1,116 @@
+{
+ "file": "donnie.hair.views.jpg",
+ "rows": [
+  "front",
+  "side",
+  "back"
+ ],
+ "columns": [
+  "the sheet (copy): F3 rest / P3 profile / P3 back",
+  "his file, whole",
+  "his file's hair, cut out",
+  "film tier",
+  "rough tier"
+ ],
+ "pxPerMm": 1.5,
+ "frameMm": [
+  340.0,
+  400.0
+ ],
+ "eyeLine": "the middle row of every picture",
+ "sheetPanels": {
+  "front": {
+   "sheet": "F3.png",
+   "mmPerPx": 0.594,
+   "midX": 597.5,
+   "eyeY": 362,
+   "clip": [
+    0,
+    0,
+    1196,
+    892
+   ]
+  },
+  "side": {
+   "sheet": "P3.png",
+   "mmPerPx": 1.0595,
+   "midX": 1110,
+   "eyeY": 258,
+   "centreMm": 132.4,
+   "clip": [
+    960,
+    0,
+    1500,
+    700
+   ]
+  },
+  "backMidX": 1980.5
+ },
+ "views": {
+  "mmToAUnit": 529.262,
+  "eye": [
+   -0.0012,
+   0.51888,
+   0.2268
+  ],
+  "pxPerMm": 1.5,
+  "frameMm": [
+   340.0,
+   400.0
+  ],
+  "sideCentreMm": 130.0,
+  "views": {
+   "front": {
+    "lookAlong": [
+     0,
+     0,
+     -1
+    ],
+    "picturesRight": [
+     1,
+     0,
+     0
+    ],
+    "centre": [
+     -0.0012,
+     0.51888,
+     0
+    ]
+   },
+   "back": {
+    "lookAlong": [
+     0,
+     0,
+     1
+    ],
+    "picturesRight": [
+     -1,
+     0,
+     0
+    ],
+    "centre": [
+     -0.0012,
+     0.51888,
+     0
+    ]
+   },
+   "side": {
+    "lookAlong": [
+     -1,
+     0,
+     0
+    ],
+    "picturesRight": [
+     0,
+     0,
+     -1
+    ],
+    "centre": [
+     0,
+     0.51888,
+     -0.01882504015024697
+    ]
+   }
+  }
+ }
+}

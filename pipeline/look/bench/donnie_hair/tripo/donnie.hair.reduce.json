@@ -1,0 +1,32 @@
+{
+ "hair_film": {
+  "points": 10939,
+  "edges": 32445,
+  "triangles": 21500,
+  "edgesOnTheCut": 364,
+  "edgesOfMoreThanTwo": 0,
+  "pieces": 1,
+  "eulerNumber": -6,
+  "scrapPointsDropped": 0,
+  "edgesOnTheCutBeforeAndAfterEvening": [
+   5442,
+   432
+  ],
+  "leastEdgeOnTheCut": 0.006
+ },
+ "hair_rough": {
+  "points": 1794,
+  "edges": 5249,
+  "triangles": 3449,
+  "edgesOnTheCut": 121,
+  "edgesOfMoreThanTwo": 0,
+  "pieces": 1,
+  "eulerNumber": -6,
+  "scrapPointsDropped": 0,
+  "edgesOnTheCutBeforeAndAfterEvening": [
+   5442,
+   184
+  ],
+  "leastEdgeOnTheCut": 0.014
+ }
+}
