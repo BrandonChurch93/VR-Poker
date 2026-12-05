@@ -450,6 +450,42 @@ def build_core(T):
             Q = off_eyes(Q, sk, rest=P)
             out[mv] = Q[mv] - P[mv]
         shapes[name] = out
+    # The template carries a mouth's corner a long way and the cheek just above it hardly at all, so in a wide smile
+    # a band of cheek is crushed into a jagged pinch beside the corner. Each shape's travel is therefore spread over
+    # the cheek: inside the region the move of a point is eased toward the mean of its neighbours' moves, round after
+    # round (the region's rim keeps its own move). It is done shape by shape, so a mix of them is spread the same.
+    sp = D["shapeForms"]["spread"]
+    fn0 = np.zeros_like(P)
+    for q in polys:
+        if all(part_k[i] == "skin" for i in q):
+            n_ = np.cross(P[q[1]] - P[q[0]], P[q[2]] - P[q[0]])
+            for i in q:
+                fn0[i] += n_
+    fn0 /= np.maximum(np.linalg.norm(fn0, axis=1), 1e-9)[:, None]
+    E_, _c = edges_of(polys)
+    E_ = E_[(part_k[E_[:, 0]] == "skin") & (part_k[E_[:, 1]] == "skin")]
+    deg_ = np.maximum(np.bincount(E_.ravel(), minlength=len(P)).astype(float), 1.0)
+    rg = sp["region"]
+    ax = np.abs(P[:, 0])
+    w_sp = (part_k == "skin") * smooth01((-fn0[:, 1] - 0.05) / 0.3)
+    w_sp = w_sp * smooth01((ax - rg["x"][0]) / rg["fadeMm"]) * smooth01((rg["x"][1] - ax) / rg["fadeMm"])
+    w_sp = w_sp * smooth01((P[:, 2] - rg["z"][0]) / rg["fadeMm"]) * smooth01((rg["z"][1] - P[:, 2]) / rg["fadeMm"])
+    spread_rec = {}
+    for nm in list(shapes):
+        if not any(nm == b or nm == b + "Left" or nm == b + "Right" for b in sp["shapes"]):
+            continue
+        d0 = shapes[nm]
+        d1 = d0.copy()
+        for _ in range(sp["rounds"]):
+            L_ = np.zeros_like(d1)
+            np.add.at(L_, E_[:, 0], d1[E_[:, 1]]); np.add.at(L_, E_[:, 1], d1[E_[:, 0]])
+            d1 += sp["ease"] * w_sp[:, None] * (L_ / deg_[:, None] - d1)
+        sk_ = skin_i[w_sp[skin_i] > 0]
+        Q = off_eyes(P + d1, sk_, rest=P)
+        d1[sk_] = Q[sk_] - P[sk_]
+        spread_rec[nm] = round(float(np.linalg.norm(d1 - d0, axis=1).max()), 2)
+        shapes[nm] = d1
+    fitted["travelSpreadOverTheCheek"] = dict(skinPointsInTheRegion=int((w_sp > 0.5).sum()), mostAPointsMoveChangedMm=spread_rec)
     # forms of our own laid on a shape (the template's travel alone is a mild, young face): each is a soft lobe of
     # skin pushed by so much when the shape is at 1. A shape named without its side is done on both, mirrored.
     form_rec = {}

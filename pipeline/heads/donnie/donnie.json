@@ -2278,7 +2278,34 @@
     "cheekWideMm": 9,
     "fadeEndsMm": 10
    }
-  ]
+  ],
+  "spread": {
+   "note": "the travel of these shapes (and their Left and Right) is spread over the cheek: inside the region (rest place, |x| and z in mm, faded over fadeMm at its rim, front-facing skin only) a point's move is eased by `ease` toward the mean of its neighbours' moves, `rounds` times",
+   "region": {
+    "x": [
+     36,
+     92
+    ],
+    "z": [
+     -102,
+     -26
+    ],
+    "fadeMm": 7
+   },
+   "rounds": 80,
+   "ease": 0.6,
+   "shapes": [
+    "mouthSmile",
+    "jawOpen",
+    "mouthUpperUp",
+    "mouthStretch",
+    "cheekSquint",
+    "mouthDimple",
+    "mouthLeft",
+    "mouthRight",
+    "mouthFrown"
+   ]
+  }
  },
  "lidForms": {
   "note": "lids in shapes other than the blink, as shares of the eye's opening at rest (middle of the eye; nothing at the corners): lowerUpShare turns the lower lid's edge up the ball by that share, upperDownShare the upper lid's down; the turn fades out over lowerFadeMm / upperFadeMm from the lid's edge",
