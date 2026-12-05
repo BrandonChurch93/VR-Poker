@@ -12177,6 +12177,74 @@
     ]
    }
   },
+  "B11.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B11.02",
+     "seconds": 2.75,
+     "loop": null,
+     "lufs": -18.7,
+     "peakDb": -3.3,
+     "index": 0,
+     "id": "B11.02",
+     "take": 1,
+     "source": "audio/voice/cuts/B11.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.63
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "Flush",
+      "start": 0.08,
+      "end": 0.341
+     },
+     {
+      "w": "beats",
+      "start": 0.442,
+      "end": 0.642
+     },
+     {
+      "w": "a",
+      "start": 0.723,
+      "end": 0.743
+     },
+     {
+      "w": "straight.",
+      "start": 0.783,
+      "end": 1.124
+     },
+     {
+      "w": "Saved",
+      "start": 1.686,
+      "end": 1.907
+     },
+     {
+      "w": "you",
+      "start": 1.927,
+      "end": 2.007
+     },
+     {
+      "w": "some",
+      "start": 2.047,
+      "end": 2.188
+     },
+     {
+      "w": "time.",
+      "start": 2.248,
+      "end": 2.549
+     }
+    ]
+   }
+  },
   "B11.05": {
    "kind": "line",
    "pieces": [
@@ -65942,6 +66010,123 @@
       },
       "lufs": -19.9,
       "timing": "public/audio/mp3/voice/B10.01.json"
+     }
+    }
+   },
+   {
+    "id": "B11.02",
+    "piece": "B11.02",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/B11.02.wav",
+    "gainDb": 0,
+    "seconds": 2.75,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.63
+     },
+     "firstWordAfterSound": 0.05,
+     "movedBy": {
+      "start": {
+       "w": "time.",
+       "by": 0.112,
+       "timing": 2.36,
+       "tool": 2.248
+      },
+      "end": {
+       "w": "you",
+       "by": 0.047,
+       "timing": 1.96,
+       "tool": 2.007
+      }
+     },
+     "words": [
+      {
+       "w": "Flush",
+       "start": 0.08,
+       "end": 0.341
+      },
+      {
+       "w": "beats",
+       "start": 0.442,
+       "end": 0.642
+      },
+      {
+       "w": "a",
+       "start": 0.723,
+       "end": 0.743
+      },
+      {
+       "w": "straight.",
+       "start": 0.783,
+       "end": 1.124
+      },
+      {
+       "w": "Saved",
+       "start": 1.686,
+       "end": 1.907
+      },
+      {
+       "w": "you",
+       "start": 1.927,
+       "end": 2.007
+      },
+      {
+       "w": "some",
+       "start": 2.047,
+       "end": 2.188
+      },
+      {
+       "w": "time.",
+       "start": 2.248,
+       "end": 2.549
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B11.02.ogg",
+      "bytes": 24513,
+      "sha256": "491e341fee4b04ce",
+      "seconds": 2.75,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 132000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.750 s on disk against 2.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.7,
+      "timing": "public/audio/opus/voice/B11.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B11.02.mp3",
+      "bytes": 22484,
+      "sha256": "097ed5cb8bd11721",
+      "seconds": 2.75,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 132000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.750 s on disk against 2.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19,
+      "timing": "public/audio/mp3/voice/B11.02.json"
      }
     }
    },

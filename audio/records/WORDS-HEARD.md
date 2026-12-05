@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 426 cut files heard; 402 pass (20 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
+Counts: 427 cut files heard; 403 pass (20 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 27 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -63,7 +63,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (402)
+## Passed (403)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -408,6 +408,7 @@ None.
 | `B8.10` | rest9 | At my table we look at our own cards — mostly. | At my table, we look at our own cards, mostly. | not needed | passed |
 | `B9.01` | rest9 | Hey, hey! Hands out of the pot. | Hey, hey, hands out of the pot! | not needed | passed |
 | `B10.01` | rest9 | Not your turn, new guy. | Not your turn, new guy. | not needed | passed |
+| `B11.02` | rest9 | Flush beats a straight. Saved you some time. | Flush beats a straight, saved you some time. | not needed | passed |
 | `B11.05` | rest9 | You got somewhere to be, new guy? | You got somewhere to be, new guy? | not needed | passed |
 | `C1.01` | rest9 | That's the good stuff. Well, that's the stuff. | That's the good stuff. Well, that's the stuff. | not needed | passed |
 | `C2.10` | rest9 | Obliged. | obliged. | not needed | passed |

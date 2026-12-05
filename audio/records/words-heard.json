@@ -54251,6 +54251,118 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:23 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D1.m05.take1/D1.18.wav"
+  },
+  "d3579244123f1110a2f22a95deb8c613150b19f54f8ca22d085f893a8edb905a:small.en": {
+   "text": "Flush beats a straight. Saved you some time.",
+   "words": [
+    {
+     "w": "Flush",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.844
+    },
+    {
+     "w": "beats",
+     "start": 0.4,
+     "end": 0.64,
+     "p": 0.624
+    },
+    {
+     "w": "a",
+     "start": 0.64,
+     "end": 0.8,
+     "p": 0.399
+    },
+    {
+     "w": "straight.",
+     "start": 0.8,
+     "end": 1.14,
+     "p": 0.933
+    },
+    {
+     "w": "Saved",
+     "start": 1.74,
+     "end": 1.96,
+     "p": 0.943
+    },
+    {
+     "w": "you",
+     "start": 1.96,
+     "end": 2.04,
+     "p": 0.909
+    },
+    {
+     "w": "some",
+     "start": 2.04,
+     "end": 2.2,
+     "p": 0.993
+    },
+    {
+     "w": "time.",
+     "start": 2.2,
+     "end": 2.5,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:24 AM MT",
+   "file": "audio/voice/source/B11.02.take1.wav"
+  },
+  "597c4fb89702daf8bfcd24d4121a1dc2eb47207f6f53f0fd0b349ecf9e07a518:small.en": {
+   "text": "Flush beats a straight, saved you some time.",
+   "words": [
+    {
+     "w": "Flush",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.874
+    },
+    {
+     "w": "beats",
+     "start": 0.38,
+     "end": 0.6,
+     "p": 0.474
+    },
+    {
+     "w": "a",
+     "start": 0.6,
+     "end": 0.76,
+     "p": 0.482
+    },
+    {
+     "w": "straight,",
+     "start": 0.76,
+     "end": 1.1,
+     "p": 0.939
+    },
+    {
+     "w": "saved",
+     "start": 1.54,
+     "end": 1.82,
+     "p": 0.958
+    },
+    {
+     "w": "you",
+     "start": 1.82,
+     "end": 2.02,
+     "p": 0.938
+    },
+    {
+     "w": "some",
+     "start": 2.02,
+     "end": 2.16,
+     "p": 0.988
+    },
+    {
+     "w": "time.",
+     "start": 2.16,
+     "end": 2.48,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:24 AM MT",
+   "file": "out/work/sound/rest-cuts/B11.02.take1/B11.02.wav"
   }
  },
  "rows": {
@@ -75517,6 +75629,58 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:23 AM MT"
+  },
+  "B11.02": {
+   "id": "B11.02",
+   "piece": "rest9",
+   "take": "B11.02.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Flush beats a straight. Saved you some time.",
+   "cut": {
+    "file": "audio/voice/source/B11.02.take1.wav",
+    "start": 0.04,
+    "end": 2.79
+   },
+   "sha256": "597c4fb89702daf8",
+   "first": {
+    "model": "small.en",
+    "heard": "Flush beats a straight, saved you some time.",
+    "pass": true,
+    "want": [
+     "flush",
+     "beats",
+     "a",
+     "straight",
+     "saved",
+     "you",
+     "some",
+     "time"
+    ],
+    "got": [
+     "flush",
+     "beats",
+     "a",
+     "straight",
+     "saved",
+     "you",
+     "some",
+     "time"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:24 AM MT"
   }
  }
 }
