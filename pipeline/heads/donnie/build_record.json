@@ -88,10 +88,14 @@
   },
   "formsLaidOnShapes": {
    "cheekSquintLeft": [
-    "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)"
+    "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
+    "the bag of the lower lid: a roll of skin under the lid's edge stands forward (F3 laugh)",
+    "the crease under that roll, between it and the cheek"
    ],
    "cheekSquintRight": [
-    "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)"
+    "the laugh's raised cheek: the ball of the cheek goes up under the eye and forward (F3 laugh)",
+    "the bag of the lower lid: a roll of skin under the lid's edge stands forward (F3 laugh)",
+    "the crease under that roll, between it and the cheek"
    ]
   },
   "lidsSeam": {
@@ -102,8 +106,8 @@
     "upperEdgeStandsOffTheBallMm": 6.94
    },
    "cheekSquintLeft": {
-    "lowerLidRisesUpToMm": 5.09,
-    "upperLidComesDownUpToMm": 2.38
+    "lowerLidRisesUpToMm": 4.15,
+    "upperLidComesDownUpToMm": 3.04
    },
    "eyeSquintLeft": {
     "lowerLidRisesUpToMm": 1.89,
@@ -116,8 +120,8 @@
     "upperEdgeStandsOffTheBallMm": 6.95
    },
    "cheekSquintRight": {
-    "lowerLidRisesUpToMm": 5.07,
-    "upperLidComesDownUpToMm": 2.39
+    "lowerLidRisesUpToMm": 4.16,
+    "upperLidComesDownUpToMm": 3.03
    },
    "eyeSquintRight": {
     "lowerLidRisesUpToMm": 1.99,
@@ -327,10 +331,10 @@
   "eyeSquintRight": {
    "worstStretch": 3.916,
    "worstSqueeze": 0.06,
-   "stretch99": 1.208,
-   "squeeze01": 0.683,
-   "stretchedShare": 0.006,
-   "squeezedShare": 0.021
+   "stretch99": 1.207,
+   "squeeze01": 0.691,
+   "stretchedShare": 0.0058,
+   "squeezedShare": 0.0206
   },
   "eyeWideRight": {
    "worstStretch": 6.416,
@@ -606,19 +610,19 @@
   },
   "cheekSquintLeft": {
    "worstStretch": 6.016,
-   "worstSqueeze": 0.043,
-   "stretch99": 1.476,
-   "squeeze01": 0.563,
-   "stretchedShare": 0.0285,
-   "squeezedShare": 0.0408
+   "worstSqueeze": 0.027,
+   "stretch99": 1.447,
+   "squeeze01": 0.555,
+   "stretchedShare": 0.0252,
+   "squeezedShare": 0.0425
   },
   "cheekSquintRight": {
    "worstStretch": 6.018,
-   "worstSqueeze": 0.041,
-   "stretch99": 1.472,
-   "squeeze01": 0.566,
-   "stretchedShare": 0.0286,
-   "squeezedShare": 0.0413
+   "worstSqueeze": 0.037,
+   "stretch99": 1.439,
+   "squeeze01": 0.56,
+   "stretchedShare": 0.0252,
+   "squeezedShare": 0.0427
   },
   "noseSneerLeft": {
    "worstStretch": 16.248,

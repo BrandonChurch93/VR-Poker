@@ -1883,9 +1883,7 @@
    "mouthLowerDownLeft": 0.3,
    "mouthLowerDownRight": 0.3,
    "mouthStretchLeft": 0.2,
-   "mouthStretchRight": 0.2,
-   "eyeWideLeft": 0.3,
-   "eyeWideRight": 0.3
+   "mouthStretchRight": 0.2
   },
   "scowl": {
    "browDownLeft": 1.0,
@@ -2201,6 +2199,46 @@
      -74,
      14
     ]
+   },
+   {
+    "shape": "cheekSquint",
+    "sides": true,
+    "what": "the bag of the lower lid: a roll of skin under the lid's edge stands forward (F3 laugh)",
+    "at": [
+     46,
+     -17,
+     -10.5
+    ],
+    "radius": [
+     15,
+     20,
+     3.8
+    ],
+    "push": [
+     0,
+     -3.6,
+     1.0
+    ]
+   },
+   {
+    "shape": "cheekSquint",
+    "sides": true,
+    "what": "the crease under that roll, between it and the cheek",
+    "at": [
+     47,
+     -17,
+     -18.5
+    ],
+    "radius": [
+     17,
+     20,
+     2.4
+    ],
+    "push": [
+     0,
+     2.6,
+     0
+    ]
    }
   ]
  },
@@ -2208,9 +2246,9 @@
   "note": "lids in shapes other than the blink, as shares of the eye's opening at rest (middle of the eye; nothing at the corners): lowerUpShare turns the lower lid's edge up the ball by that share, upperDownShare the upper lid's down; the turn fades out over lowerFadeMm / upperFadeMm from the lid's edge",
   "shapes": {
    "cheekSquint": {
-    "lowerUpShare": 0.83,
+    "lowerUpShare": 0.4,
     "lowerFadeMm": 18,
-    "upperDownShare": 0.0
+    "upperDownShare": 0.2
    },
    "eyeSquint": {
     "lowerUpShare": 0.2,
