@@ -1171,6 +1171,37 @@ cut = J["cutBelowEyeLineM"]
 gone_low = skin & (V[:, 2] < -cut)
 polys = [p for p in polys if not (skin[p[0]] and all(gone_low[i] for i in p))]
 REC["neck"] = {"cutBelowEyeLineM": cut, "radiusM": nr, "halfDeepM": nry, "middleYM": ncy}
+# ------------------------------------------------------------------ the back of the skull under the ears, and the nape
+# P2's back edge: the hair's lower back leans in to the neck and the neck stands well in front of it. The skin behind a
+# pivot is drawn toward it by the share that brings the middle line's own back edge to the sheet's (sculpt.json "nape").
+NP = SC["nape"]
+meN = (eyes["L"]["c"] + eyes["R"]["c"]) / 2                       # sculpt.json "nape" is written from the eye middle, as the proofs measure
+nb = np.array(NP["back"], dtype=float)[::-1] * 1e-3                 # rising z
+y0n = NP["pivotYM"]
+yy, zz = V[:, 1] - meN[1], V[:, 2] - meN[2]
+zb = np.arange(NP["fadeOutZM"][1] - 0.008, NP["fadeInZM"][0] + 0.0081, 0.004)
+mid = skin & (np.abs(V[:, 0]) < 0.015) & (yy > y0n)
+
+
+def back_now(y_):
+    yc = np.array([y_[mid & (np.abs(zz - z_) < 0.004)].max() if (mid & (np.abs(zz - z_) < 0.004)).any() else np.nan for z_ in zb])
+    return np.interp(zb, zb[~np.isnan(yc)], yc[~np.isnan(yc)])
+
+
+yc = back_now(yy)
+for _ in range(2):
+    yc[1:-1] = (yc[:-2] + 2 * yc[1:-1] + yc[2:]) / 4
+REC["nape"] = {"backEdgeBeforeMm": [[round(float(z_) * 1000), round(float(y_) * 1000, 1)] for z_, y_ in zip(zb[::3], yc[::3])]}
+share = (np.interp(zz, nb[:, 0], nb[:, 1]) - y0n) / np.maximum(np.interp(zz, zb, yc) - y0n, 1e-3)
+wz = smooth(NP["fadeInZM"][0], NP["fadeInZM"][1], zz) * smooth(NP["fadeOutZM"][1], NP["fadeOutZM"][0], zz)
+wx = np.where(zz > NP["earsBelowZM"], smooth(NP["earsXM"][1], NP["earsXM"][0], np.abs(V[:, 0])), 1.0)
+fN = 1 + wz * wx * (np.minimum(share, 1.0) - 1)
+moveN = skin & (yy > y0n)
+yN = V[:, 1].copy()
+V[moveN, 1] = meN[1] + y0n + (yy[moveN] - y0n) * fN[moveN]
+REC["nape"].update({"pointsMoved": int((np.abs(V[:, 1] - yN) > 5e-5).sum()), "largestMoveMm": round(float(np.abs(V[:, 1] - yN).max()) * 1000, 1)})
+REC["nape"]["backEdgeAfterMm"] = [[round(float(z_) * 1000), round(float(y_) * 1000, 1)] for z_, y_ in zip(zb[::3], back_now(V[:, 1] - meN[1])[::3])]
+lap("the nape " + json.dumps(REC["nape"]))
 # ------------------------------------------------------------------ hair: combed strands, a grid that runs along them
 Hh = SC["hair"]
 HL = np.array(Hh["hairline"], dtype=float) * 1e-3
@@ -1362,7 +1393,9 @@ sdq[~inside.reshape(-1)] = 0.0
 low = smooth(0.075, 0.03, Q[:, 2]) * smooth(0.04, 0.085, np.abs(Q[:, 0]))
 tmax = Hh["thickMostM"] - (Hh["thickMostM"] - Hh["thickSideM"]) * np.maximum(low, 0.8 * smooth(170, 215, gth))
 T = np.clip(table(Ro_tab, gth, gjj) - Rs, Hh["thickLeastM"], tmax)
-e = smooth(0.0, Hh["edgeM"], sdq) ** 0.6
+# at the nape the hair's end rolls in under over a longer run than the lip elsewhere (P2: a round end, not a cut one)
+at_nape = smooth(Hh["napeBelowZM"][0], Hh["napeBelowZM"][1], Q[:, 2]) * smooth(Hh["napeBehindYM"][0], Hh["napeBehindYM"][1], Q[:, 1])
+e = smooth(0.0, Hh["edgeM"] + (Hh["napeEdgeM"] - Hh["edgeM"]) * at_nape, sdq) ** (0.6 - 0.1 * at_nape)
 col_of = np.tile(np.arange(Mc), nrow)
 g = np.where(col_of % Hh["columnsAStrand"] == 0, depth_j[col_of] * e, 0.0)
 HPall = Ch + dv * (Rs + e * T - (1 - e) * Hh["tuckM"] - g)[:, None]
