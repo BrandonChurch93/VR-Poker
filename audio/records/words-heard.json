@@ -40710,6 +40710,118 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:13 AM MT",
    "file": "out/work/sound/rest-cuts/E2.04.take1/E2.04.wav"
+  },
+  "23189ac6884258d3955b747b1bbec3bec52f6b324e43f166d9cc8e6878c22d0d:small.en": {
+   "text": "He sends a postcard. Well, he sent one.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.816
+    },
+    {
+     "w": "sends",
+     "start": 0.38,
+     "end": 0.7,
+     "p": 0.953
+    },
+    {
+     "w": "a",
+     "start": 0.7,
+     "end": 0.92,
+     "p": 0.997
+    },
+    {
+     "w": "postcard.",
+     "start": 0.92,
+     "end": 1.66,
+     "p": 0.97
+    },
+    {
+     "w": "Well,",
+     "start": 2.2,
+     "end": 2.4,
+     "p": 0.976
+    },
+    {
+     "w": "he",
+     "start": 2.8,
+     "end": 2.9,
+     "p": 0.987
+    },
+    {
+     "w": "sent",
+     "start": 2.9,
+     "end": 3.16,
+     "p": 0.984
+    },
+    {
+     "w": "one.",
+     "start": 3.16,
+     "end": 3.44,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:14 AM MT",
+   "file": "audio/voice/source/D4.02.take1.wav"
+  },
+  "31c9567ea0782c675bfdd0a9bb9386f0082f4f6819d4e2832867b2a70480e5e7:small.en": {
+   "text": "He sends a postcard. Well, he sent one.",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.791
+    },
+    {
+     "w": "sends",
+     "start": 0.3,
+     "end": 0.6,
+     "p": 0.958
+    },
+    {
+     "w": "a",
+     "start": 0.6,
+     "end": 0.84,
+     "p": 0.997
+    },
+    {
+     "w": "postcard.",
+     "start": 0.84,
+     "end": 1.58,
+     "p": 0.974
+    },
+    {
+     "w": "Well,",
+     "start": 2.16,
+     "end": 2.3,
+     "p": 0.972
+    },
+    {
+     "w": "he",
+     "start": 2.66,
+     "end": 2.82,
+     "p": 0.989
+    },
+    {
+     "w": "sent",
+     "start": 2.82,
+     "end": 3.06,
+     "p": 0.985
+    },
+    {
+     "w": "one.",
+     "start": 3.06,
+     "end": 3.34,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:14 AM MT",
+   "file": "out/work/sound/rest-cuts/D4.02.take1/D4.02.wav"
   }
  },
  "rows": {
@@ -55853,6 +55965,58 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:13 AM MT"
+  },
+  "D4.02": {
+   "id": "D4.02",
+   "piece": "rest9",
+   "take": "D4.02.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "He sends a postcard. Well, he sent one.",
+   "cut": {
+    "file": "audio/voice/source/D4.02.take1.wav",
+    "start": 0.09,
+    "end": 3.65
+   },
+   "sha256": "31c9567ea0782c67",
+   "first": {
+    "model": "small.en",
+    "heard": "He sends a postcard. Well, he sent one.",
+    "pass": true,
+    "want": [
+     "he",
+     "sends",
+     "a",
+     "postcard",
+     "well",
+     "he",
+     "sent",
+     "one"
+    ],
+    "got": [
+     "he",
+     "sends",
+     "a",
+     "postcard",
+     "well",
+     "he",
+     "sent",
+     "one"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:14 AM MT"
   }
  }
 }
