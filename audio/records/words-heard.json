@@ -30776,6 +30776,126 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 4:08 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D1.m12.take1/D1.127.wav"
+  },
+  "58325ce5fb497b8ffd03badc0b69729d67b831bab82e0b9e47c8ea13b6613899:small.en": {
+   "text": "I'm a great dancer. Ask anybody. I asked.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.915
+    },
+    {
+     "w": "a",
+     "start": 0.24,
+     "end": 0.42,
+     "p": 0.994
+    },
+    {
+     "w": "great",
+     "start": 0.42,
+     "end": 0.64,
+     "p": 0.979
+    },
+    {
+     "w": "dancer.",
+     "start": 0.64,
+     "end": 1.12,
+     "p": 0.993
+    },
+    {
+     "w": "Ask",
+     "start": 1.5,
+     "end": 1.6,
+     "p": 0.987
+    },
+    {
+     "w": "anybody.",
+     "start": 1.6,
+     "end": 2.02,
+     "p": 0.984
+    },
+    {
+     "w": "I",
+     "start": 2.62,
+     "end": 2.88,
+     "p": 0.96
+    },
+    {
+     "w": "asked.",
+     "start": 2.88,
+     "end": 3.34,
+     "p": 0.983
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:09 AM MT",
+   "file": "audio/voice/source/rest.D1.m13.take1.wav"
+  },
+  "3677fd9b3bcaf3250271cfcc045573a16aad2e3e07122ec7d618585a216690e5:small.en": {
+   "text": "I'm a great dancer. Ask anybody.",
+   "words": [
+    {
+     "w": "I'm",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.963
+    },
+    {
+     "w": "a",
+     "start": 0.2,
+     "end": 0.32,
+     "p": 0.993
+    },
+    {
+     "w": "great",
+     "start": 0.32,
+     "end": 0.56,
+     "p": 0.979
+    },
+    {
+     "w": "dancer.",
+     "start": 0.56,
+     "end": 1.06,
+     "p": 0.996
+    },
+    {
+     "w": "Ask",
+     "start": 1.46,
+     "end": 1.54,
+     "p": 0.995
+    },
+    {
+     "w": "anybody.",
+     "start": 1.54,
+     "end": 1.9,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:09 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m13.take1/D1.149.wav"
+  },
+  "671411d6382784d47fb1b705a42c3cf3fc785a1495e6ad80da3ca3a72d71b38f:small.en": {
+   "text": "I asked.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.969
+    },
+    {
+     "w": "asked.",
+     "start": 0.3,
+     "end": 0.76,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:09 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m13.take1/D1.150.wav"
   }
  },
  "rows": {
@@ -40429,6 +40549,94 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 4:08 AM MT"
+  },
+  "D1.149": {
+   "id": "D1.149",
+   "piece": "rest.D1.m13",
+   "take": "rest.D1.m13.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I'm a great dancer, ask anybody.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m13.take1.wav",
+    "start": 0.06,
+    "end": 2.36
+   },
+   "sha256": "3677fd9b3bcaf325",
+   "first": {
+    "model": "small.en",
+    "heard": "I'm a great dancer. Ask anybody.",
+    "pass": true,
+    "want": [
+     "im",
+     "a",
+     "great",
+     "dancer",
+     "ask",
+     "anybody"
+    ],
+    "got": [
+     "im",
+     "a",
+     "great",
+     "dancer",
+     "ask",
+     "anybody"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:09 AM MT"
+  },
+  "D1.150": {
+   "id": "D1.150",
+   "piece": "rest.D1.m13",
+   "take": "rest.D1.m13.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "I asked.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m13.take1.wav",
+    "start": 2.57,
+    "end": 3.71
+   },
+   "sha256": "671411d6382784d4",
+   "first": {
+    "model": "small.en",
+    "heard": "I asked.",
+    "pass": true,
+    "want": [
+     "i",
+     "asked"
+    ],
+    "got": [
+     "i",
+     "asked"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:09 AM MT"
   }
  }
 }
